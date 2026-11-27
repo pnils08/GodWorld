@@ -1587,7 +1587,7 @@ function startBiz(bi) {
   if (b.key) lines.push('Key people: ' + b.key + '.');
   $('pName').textContent = b.n; $('pMeta').textContent = ''; lines.forEach(function (l, i) { if (i) $('pMeta').appendChild(document.createElement('br')); $('pMeta').appendChild(document.createTextNode(l)); });
   $('pBio').hidden = true; body.textContent = '';
-  if (b.inn || b.staff) {
+  if (b.inn || (b.staff || []).some(function (m) { return !m.st; })) {
     var inIds = {}, inN = 0; (b.inn || []).forEach(function (r) { if (!inIds[r.id]) { inIds[r.id] = 1; inN++; } });
     var gi = mk('button', 'Go inside'); gi.type = 'button'; gi.addEventListener('click', function () { goInside(bi); });
     var gp = mk('p'); gp.appendChild(gi); gp.appendChild(mk('span', inN ? ' ' + inN + (inN === 1 ? ' person\u2019s week names this place.' : ' people\u2019s weeks name this place.') : ' No line of this week names this place; the staff are in.', 'quiet')); body.appendChild(gp);

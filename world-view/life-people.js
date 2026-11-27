@@ -221,7 +221,7 @@ LIFE.people = function (k, list) {
         }
         continue;
       }
-      if (A.hold || B.hold || simT - ln.t0 > 80) { endTalk(ln, 20); continue; }
+      if (!ln.t.keep && (A.hold || B.hold || simT - ln.t0 > 80)) { endTalk(ln, 20); continue; }
       if (ln.st === 1) {
         // one is on the way over; the other waits once they are in sight of each other
         var S = ln.seeker, Q = other(ln, S);
@@ -343,12 +343,12 @@ LIFE.people = function (k, list) {
   });
   // the street is already going: some of those who know each other are mid-conversation when you arrive
   links.forEach(function (ln) {
-    if (ln.bad || ln.A.s !== ln.B.s || ln.A.link || ln.B.link || R2() > 0.08 + 0.14 * ln.w) return;
+    if (ln.bad || ln.A.s !== ln.B.s || ln.A.link || ln.B.link || (!ln.t.keep && R2() > 0.08 + 0.14 * ln.w)) return; // keep: the two are together for as long as the room is on screen (inside a business)
     var M = ln.A, N = ln.B; if (!M.amp || M.post || M.size) { M = ln.B; N = ln.A; } if (!M.amp || M.post || M.size) return; // one of them has to be free to go over, alone
     var z = clamp(N.z + standoff(M, N), zMin, zMax), lane = clamp(Math.abs(N.x), LO, HI);
     M.link = N.link = ln; if (!free(M, z, lane)) { M.link = N.link = null; return; }
     M.z = z; M.x = M.s * lane; M.st = N.st = 0; M.v = N.v = 0; M.until = N.until = 60;
-    begin(ln); ln.until = 3 + R2() * (6 + 14 * ln.w);
+    begin(ln); ln.until = ln.t.keep ? Infinity : 3 + R2() * (6 + 14 * ln.w);
     M.yaw = M.yawT = face(M, theirs(ln, M)); N.yaw = N.yawT = face(N, theirs(ln, N));
   });
   list.forEach(function (p) { if (p.lead) { p.x = p.lead.x + p.ox; p.z = p.lead.z + p.oz; p.yaw = p.yawT = p.lead.yaw; p.dir = p.lead.dir; p.st = p.lead.st; } });

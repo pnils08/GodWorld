@@ -458,6 +458,23 @@ function checkWorldView(build, sources, engine, secondBuild, reports = []) {
       }
     }
     if (n) reports.push(`DAY ${n} timed lines matched to their own rows (${walked} at a business on the person's street)`);
+    // inside a business (2026-11-27): every line the page puts inside a business is a row of this Cycle that names
+    // that business, on that person's record, word for word, in the row's own part and with the row's own person;
+    // parts run morning, afternoon, evening, then untimed; and every row naming a business on a street is inside it.
+    const placed = new Map(); for (const r of arr(sources.life, 'LifeHistory_Log')) { if (String(r.Cycle) !== String(build.CYCLE) || !r.EventText || /^CareerState/.test(r.EventTag || '') || !r.POPID) continue; const f = facts(r); if (!f.pl) continue; if (!placed.has(f.pl)) placed.set(f.pl, []); placed.get(f.pl).push(Object.assign({ id: r.POPID }, f)); }
+    let inN = 0, inB = 0;
+    for (const h of hoods) for (const b of arr(h?.biz || [], `${h?.name}.biz`)) {
+      const mine = (placed.get(b?.id) || []).slice(), inn = arr(b?.inn || [], `${h.name}.${b?.id}.inn`);
+      if (inn.length !== mine.length) fail('inside', `${h.name}/${b?.id}`, `${mine.length} rows this cycle name the business, ${inn.length} inside it`);
+      let last = 0; if (inn.length) inB++;
+      for (const m of inn) {
+        const ord = m.w < 0 ? 9 : m.w; if (ord < last) fail('inside', `${h.name}/${b.id}`, 'not in morning, afternoon, evening, untimed order'); last = ord;
+        const i = mine.findIndex(f => f.id === m.id && f.w === m.w && f.x === m.x && (f.wi || '') === (m.wi || ''));
+        if (i < 0) { fail('inside', `${h.name}/${b.id}`, `no row of ${m.id} says this, here, then, with them: ${String(m.x).slice(0, 60)}`); continue; }
+        mine.splice(i, 1); inN++;
+      }
+    }
+    if (inN) reports.push(`INSIDE ${inN} lines matched to rows naming the business, in ${inB} businesses`);
   }
   // notices: every notice on a street is a row of this cycle (a Faith_Ledger row of that neighborhood, or a sports
   // feed row whose HomeNeighborhood it is), word for word; a faith notice at a building is at the business of the

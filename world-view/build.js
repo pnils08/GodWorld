@@ -37,12 +37,13 @@ const weather = rd('Cycle_Weather').filter(r => String(r.CycleID) === CYCLE)[0] 
 // it names by id (the PlaceId cell, else the line's first place:<id> tag) and the person (WithPopId, else
 // contactPopId:). A line with no when: tag has no part and is not on the day. Nothing is worked out here.
 const DAY_PARTS = ['morning', 'afternoon', 'evening'];
-function dayOf(r) {
+// momentOf: the same three reads for any line, timed or not (w = -1 when the line has no when: tag).
+function momentOf(r) {
   const tags = String(r.EventTag || '').split('|'), tag = pre => { const t = tags.find(x => x.indexOf(pre) === 0); return t ? t.slice(pre.length).trim() : ''; };
-  const w = DAY_PARTS.indexOf(tag('when:')); if (w < 0) return null;
   const tagPlace = tags.filter(x => x.indexOf('place:') === 0).map(x => x.slice(6).trim()).find(x => x && !/^(employer|their-home|congregation)$/.test(x)) || '';
-  return { w, pl: String(r.PlaceId || '').trim() || tagPlace, wi: String(r.WithPopId || '').trim() || tag('contactPopId:') };
+  return { w: DAY_PARTS.indexOf(tag('when:')), pl: String(r.PlaceId || '').trim() || tagPlace, wi: String(r.WithPopId || '').trim() || tag('contactPopId:') };
 }
+function dayOf(r) { const m = momentOf(r); return m.w < 0 ? null : m; }
 const byHood = {};
 life.forEach(r => {
   const h = (byHood[r.Neighborhood] = byHood[r.Neighborhood] || { lines: 0, people: {} });
@@ -137,6 +138,20 @@ loose.forEach((rows, id) => {
 // A business's own ledger figures, and the tracked citizens the ledger says work there (EmployerBizId).
 const staffOf = new Map();
 ledger.forEach((L, id) => { const e = L.EmployerBizId; if (!e || !bizById.has(e)) return; if (!staffOf.has(e)) staffOf.set(e, []); staffOf.get(e).push({ id, n: nameOf(id), role: String(L.RoleType || '').trim(), st: String(L.Status || '').trim() }); });
+// Inside a business (2026-11-27): every line of the Cycle that names the business by id, whoever's record it is
+// on and whichever street they are shown on — the person, the part of the day (w, -1 when the line has none), the
+// engine's line whole, the person it names. Morning, afternoon, evening, then untimed; the log's order inside a
+// part. g / ab are the ledger's sex and age band, for the figure. A line shared by two people is on both records
+// (the engine's shared:both twin), so both are here.
+function looks(id) { const L = ledger.get(id), o = {}; if (L) { const g = String(L.Gender || '').trim().toLowerCase(); o.g = /^m/.test(g) ? 'm' : /^f/.test(g) ? 'f' : ''; o.ab = band(L.BirthYear); } return o; }
+const insideOf = new Map();
+lifeAll.forEach((r, i) => {
+  const m = momentOf(r); if (!m.pl || !bizById.has(m.pl) || !r.POPID) return;
+  const o = Object.assign({ id: r.POPID, n: r.Name || nameOf(r.POPID), w: m.w, x: r.EventText, i }, looks(r.POPID));
+  if (m.wi) { o.wi = m.wi; const wn = nameOf(m.wi); if (wn) o.wn = wn; }
+  if (!insideOf.has(m.pl)) insideOf.set(m.pl, []); insideOf.get(m.pl).push(o);
+});
+insideOf.forEach(list => { list.sort((a, b) => (a.w < 0 ? 9 : a.w) - (b.w < 0 ? 9 : b.w) || a.i - b.i); list.forEach(o => { delete o.i; }); });
 function bizDetail(b) {
   const o = {}, num = v => (v === '' || v == null || isNaN(Number(v)) ? null : Number(v));
   if (num(b.Avg_Salary) != null) o.pay = num(b.Avg_Salary);
@@ -145,7 +160,8 @@ function bizDetail(b) {
   const kp = String(b.Key_Personnel || ''); const keyP = []; kp.replace(/(POP-\d+)\s+([^,;]+)/g, (m, id, label) => { keyP.push({ id, n: label.trim() }); return m; });
   if (keyP.length) o.keyP = keyP; else { const key = kp.replace(/POP-\d+\s*/g, '').trim(); if (key) o.key = key; }
   const st = (staffOf.get(b.BIZ_ID) || []).filter(x => x.n).sort((x, y) => (x.n < y.n ? -1 : 1));
-  if (st.length) o.staff = st.map(x => ({ id: x.id, n: x.n, role: x.role, st: x.st === 'Active' ? '' : x.st }));
+  if (st.length) o.staff = st.map(x => Object.assign({ id: x.id, n: x.n, role: x.role, st: x.st === 'Active' ? '' : x.st }, looks(x.id)));
+  const inn = insideOf.get(b.BIZ_ID); if (inn) o.inn = inn;
   return o;
 }
 

@@ -443,6 +443,7 @@
         "closing": "the line that holds — an aphorism the piece has earned, not a summary"
       },
       "authorizedTexture": [
+        "real ballplayers of the past set beside the man — their names, years and careers as baseball history holds them; the historian's comparison is his job, and nothing about real-world baseball is gated",
         "the sensory ground of a place the archive names — the fields, the docks, the hometown lights — adding no named person, business or event",
         "the frame around a recorded quote and the pacing of short lines",
         "the nickname the archive or the Packet holds, used as the city's memory",
@@ -458,7 +459,6 @@
       ],
       "canonBlockers": [
         "a real-world Oakland place or landmark imported as if it were this city",
-        "a real-world fact the archive and the Packet do not hold",
         "an invented current-cycle statistic, season, roster move, injury, contract, result or player line",
         "a quote, interview or scene composed for a living person",
         "an origin, hometown, family, nickname or predecessor the archive does not hold for the named man",

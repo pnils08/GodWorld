@@ -269,7 +269,7 @@ function withLine(p) {
 }
 var DBG = window.WV_DEBUG || null; // look-test hook: { cam: [x,y,z], look: [x,y,z], t0: seconds, hide: true, manual: true (the clock only moves on __wv.step(dt)), follow: { who: name or index, off: [x,y,z], aim: height } }
 if (DBG && DBG.hide) document.body.classList.add('bare');
-if (DBG) window.__wv = { spotsAt: function () { var w = window.innerWidth, h = window.innerHeight; return inside.spots.map(function (sp) { IV.set(sp.x, sp.y, sp.z).project(camera); return [Math.round((IV.x * 0.5 + 0.5) * w), Math.round((-IV.y * 0.5 + 0.5) * h), +IV.z.toFixed(3)]; }); }, locker: function (i) { clubLocker(i); }, roster: function () { clubRoster(); }, goInside: function (bi, w) { goInside(bi, w); }, goHome: function (k, w) { goHome(k, w); }, goProg: function (ni, li, w) { var a = world.notes[ni]; goProg(a, a.nt.list[li], w); }, get inside() { return inside; }, get world() { return world; }, get camera() { return camera; }, get data() { return DATA; }, get state() { return { labels: labels, visiting: !!visiting, bizView: !!bizView, busy: busy, walking: walking }; }, WALK: WALK, home: function (hh) { openHome(hh); }, map: function () { $('bPlaces').click(); }, nums: function () { startNums(); }, note: function (i) { if (world && world.notes[i]) startNote(world.notes[i]); }, withLine: function (p) { return withLine(p); }, visit: function (id) { if (BYID[id]) startVisit(BYID[id].d); }, step: function (dt) { if (!world || busy) return false; step(dt); if (frame++ % 6 === 0) pickNames(); placeNames(); placeChaos(); placeNotes(); draw(); return true; } };
+if (DBG) window.__wv = { spotsAt: function () { var w = window.innerWidth, h = window.innerHeight; return inside.spots.map(function (sp) { IV.set(sp.x, sp.y, sp.z).project(camera); return [Math.round((IV.x * 0.5 + 0.5) * w), Math.round((-IV.y * 0.5 + 0.5) * h), +IV.z.toFixed(3)]; }); }, locker: function (i) { clubLocker(i); }, roster: function () { clubRoster(); }, goInside: function (bi, w) { goInside(bi, w); }, goHome: function (k, w) { goHome(k, w); }, goProg: function (ni, li, w) { var a = world.notes[ni]; goProg(a, a.nt.list[li], w); }, get inside() { return inside; }, get world() { return world; }, get camera() { return camera; }, get data() { return DATA; }, get state() { return { labels: labels, visiting: !!visiting, bizView: !!bizView, busy: busy, walking: walking }; }, WALK: WALK, home: function (hh) { openHome(hh); }, map: function () { $('bPlaces').click(); }, nums: function () { startNums(); }, note: function (i) { if (world && world.notes[i]) startNote(world.notes[i]); }, withLine: function (p) { return withLine(p); }, draw: function () { draw(); }, visit: function (id) { if (BYID[id]) startVisit(BYID[id].d); }, step: function (dt) { if (!world || busy) return false; step(dt); if (frame++ % 6 === 0) pickNames(); placeNames(); placeChaos(); placeNotes(); draw(); return true; } };
 var DEF = { wall: 'stucco', tone: [30, 0.15, 0.5], h: [4, 9], w: [6, 11], gap: [0.6, 2.1], lit: 0.45, fill: 'box', trees: 0, slope: 0, neon: 0, set: [] };
 
 // ---------- seeded random ----------
@@ -921,6 +921,11 @@ function build(idx, onBlk) {
 
   // parked cars
   for (var cz = 4; cz > -L; cz -= 6.2 + r() * 2.5) [-1, 1].forEach(function (s) { if (r() < 0.34 && !LAY.places.some(function (p) { return (p.type === 'station' || p.type === 'rail') && Math.abs(p.z - cz) < 5; })) carSpots.push([s, cz]); });
+  // zebra crossings (work list R4): one about every sixty metres of the main street, kept clear of parked cars.
+  // life-traffic.js paints them and stops for whoever is on one; life-people.js walks people over.
+  var crossings = []; for (var xz = -22; xz > -((LAY.Lm || L) - 18); xz -= 62) crossings.push(xz);
+  for (var cs = carSpots.length - 1; cs >= 0; cs--) if (crossings.some(function (z) { return Math.abs(z - carSpots[cs][1]) < 4.6; })) carSpots.splice(cs, 1);
+  kit.crossings = crossings;
   if (carSpots.length && !(typeof LIFE.traffic === 'function' && LIFE.traffic.parks)) {
     var carB = new THREE.InstancedMesh(new THREE.BoxGeometry(1.75, 0.62, 4.1).translate(0, 0.6, 0), new THREE.MeshLambertMaterial({ color: 0xffffff }), carSpots.length);
     var carT = new THREE.InstancedMesh(new THREE.BoxGeometry(1.5, 0.52, 2.1).translate(0, 1.15, -0.1), flat([220, 0.2, 0.1]), carSpots.length);
@@ -1085,7 +1090,7 @@ function build(idx, onBlk) {
     if (sw) { var ts = o.s, tx = o.x, tz = o.z0; o.s = sw.s; o.x = sw.x; o.z0 = o.z = sw.z0; sw.s = ts; sw.x = tx; sw.z0 = sw.z = tz; o.moved = sw.moved = true; }
   });
   people.forEach(function (o) {
-    if (!o.want) return; var ok = o.want.filter(function (sp) { if (!sp.meet) return sp.s === o.s; var q = people.filter(function (u) { return u.d.id === sp.wi; })[0]; if (!q || q === o || q.s !== o.s || q.lead || q.post) return false; sp.s = o.s; return true; }); if (!ok.length) return;
+    if (!o.want) return; var canX = crossings.length > 0 && !o.lead, ok = o.want.filter(function (sp) { if (!sp.meet) return sp.s === o.s || canX; var q = people.filter(function (u) { return u.d.id === sp.wi; })[0]; if (!q || q === o || (q.s !== o.s && !canX) || q.lead || q.post) return false; sp.s = q.s; return true; }); /* a place across the road is reached over a crossing */ if (!ok.length) return;
     o.spots = ok;
     // their day, in order: the places of it on their side of the road, morning first (life-people.js walks these one after the other)
     var rt = ok.filter(function (sp) { return sp.kind === 'moment'; }); if (rt.length) o.route = rt;

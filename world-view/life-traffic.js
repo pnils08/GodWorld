@@ -329,6 +329,26 @@ LIFE.traffic = function (k) {
     }
   }
 
+  // zebra crossings (the page's k.crossings, world z): stripes across the road. Traffic stops for anyone on the road
+  // at one (k.crossers, kept by life-people.js), and k.roadClear tells a person at the kerb when they can step out:
+  // nothing on the stripes, and nothing coming that could not stop short of them.
+  var XS = k.crossings || [];
+  if (XS.length) {
+    var zp = [], zO = new T.Object3D();
+    XS.forEach(function (zw) { for (var zx = -ROAD + 0.75; zx <= ROAD - 0.7; zx += 1.0) zp.push([zx, loc(zw)]); });
+    var zm = new T.InstancedMesh(new T.BoxGeometry(0.5, 0.02, 2.6), new T.MeshLambertMaterial({ color: 0x8e8e88 }), zp.length);
+    zp.forEach(function (q, j) { zO.position.set(q[0], 0.014, q[1]); zO.updateMatrix(); zm.setMatrixAt(j, zO.matrix); });
+    zm.frustumCulled = false; G.add(zm);
+  }
+  var xu = [];
+  function uAt(lane, x, zWorld) { tmp.set(x, 0, zWorld); G.worldToLocal(tmp); return lane.side > 0 ? zTop - tmp.z : tmp.z - zBot; }
+  k.roadClear = function (zWorld) {
+    for (var li = 0; li < lanes.length; li++) {
+      var lane = lanes[li], wu = uAt(lane, 0, zWorld), list = lane.list;
+      for (var j = 0; j < list.length; j++) { var o = list[j], len = TYPES[o.type].l, gap = wu - o.u - len / 2 - 1.3; if (gap > -(len + 2.6) && gap < o.v * o.v / 3.6 + (o.v < 0.3 ? 0.4 : 4)) return false; }
+    }
+    return true;
+  };
   var dbg = null;
   // where the stops are, for the street module (it runs after this one): [[side, world z]]
   k.busStops = lanes.filter(function (l) { return l.stopZ != null; }).map(function (l) { return [l.side, 10 + l.stopZ * cosT]; });
@@ -435,6 +455,7 @@ LIFE.traffic = function (k) {
       var wu = null;
       if (Math.abs(walkerX - lane.side * LANE) < 1.7) wu = lane.side > 0 ? zTop - walkerZ : walkerZ - zBot;
       var list = lane.list; list.sort(byU);
+      xu.length = 0; (k.crossers || []).forEach(function (c) { xu.push(uAt(lane, c.x, c.z)); });
       for (var j = 0; j < list.length; j++) {
         var o = list[j], len = TYPES[o.type].l, acc;
         // the nearest vehicle ahead that is in the lane
@@ -442,6 +463,7 @@ LIFE.traffic = function (k) {
         for (var m = j - 1; m >= 0; m--) if (inLane(list[m], o)) { lead = list[m]; break; }
         acc = lead ? idm(o.v, o.v0, lead.u - o.u - (TYPES[lead.type].l + len) / 2, o.v - lead.v) : idm(o.v, o.v0, 1e4, 0);
         if (wu != null && wu > o.u) acc = Math.min(acc, idm(o.v, o.v0, wu - o.u - len / 2 - 1.2, o.v));
+        for (var xi = 0; xi < xu.length; xi++) { var xgap = xu[xi] - o.u - len / 2 - 1.8; if (xgap > 0) acc = Math.min(acc, idm(o.v, o.v0, xgap, o.v)); } // (one already on the stripes drives on off them)
         if (o.bus) {
           var stop = lane.stops[o.stopI];
           if (o.st === 'run' && stop != null && stop - o.u < 40 && stop > o.u) o.st = 'in';

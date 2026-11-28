@@ -169,7 +169,7 @@ LIFE.people = function (k, list) {
   function theirs(ln, p) { return ln.A === p ? ln.b : ln.a; } // the one of the other household the tie is with
   // where p stands to talk to q: a pace off along the street, further when a household is standing on that side
   function standoff(p, q) { var side = p.z >= q.z ? 1 : -1; return side * (0.95 + (side > 0 ? (q.size ? 1.9 : 0) : (p.size ? 1.9 : 0))); }
-  function hush(p, ln) { p.link = ln; p.errand = null; p.at = null; if (p.st === 1) p.tz = p.z + p.dir * 0.35; else p.until = simT + 60; } // come to a stop and wait
+  function hush(p, ln) { if (p.st !== 2) p.xing = null; p.link = ln; p.errand = null; p.at = null; if (p.st === 1) p.tz = p.z + p.dir * 0.35; else p.until = simT + 60; } // come to a stop and wait
   function gather(ln) { ln.st = 2; ln.t0 = simT; hush(ln.A, ln); hush(ln.B, ln); }
   function begin(ln) {
     ln.st = 3; ln.t0 = simT; ln.until = simT + 6 + 14 * ln.w + R2() * 6; if (ln.t.keep) ln.until = Infinity; ln.speak = R2() < 0.5 ? 0 : 1; ln.turnAt = 0;
@@ -209,7 +209,7 @@ LIFE.people = function (k, list) {
   }
   function meetTick() {
     for (var i = 0; i < links.length; i++) {
-      var ln = links[i], A = ln.A, B = ln.B; if (A.s !== B.s) continue; // nobody crosses the road
+      var ln = links[i], A = ln.A, B = ln.B; if (A.s !== B.s) { if (ln.st !== 0 && !ln.t.keep) endTalk(ln, 15); continue; } // across the road from each other (one of them may have just crossed)
       var d = Math.abs(A.z - B.z);
       if (ln.bad) { shunTick(ln, A, B, d); continue; }
       if (ln.st === 0) {
@@ -217,7 +217,7 @@ LIFE.people = function (k, list) {
         if (d > 4) ln.near = false;
         else if (d < 2.4 && !ln.near && Math.abs(Math.abs(A.x) - Math.abs(B.x)) < 2.2) {
           ln.near = true;
-          if (simT >= ln.cool && !A.hold && !B.hold && !A.link && !B.link && (A.st === 1 || B.st === 1) && R2() < 0.35 + 0.5 * ln.w) gather(ln);
+          if (simT >= ln.cool && !A.hold && !B.hold && !A.link && !B.link && A.st !== 2 && B.st !== 2 && (A.st === 1 || B.st === 1) && R2() < 0.35 + 0.5 * ln.w) gather(ln);
         }
         continue;
       }
@@ -230,6 +230,7 @@ LIFE.people = function (k, list) {
           S.tz = clamp(Q.z + standoff(S, Q), zMin, zMax); S.laneT = clamp(Math.abs(Q.x), LO, HI);
           var nd = S.tz > S.z ? 1 : -1; if (nd !== S.dir && Math.abs(S.tz - S.z) > 0.6) S.dir = nd;
         }
+        if (Q.st === 2) { endTalk(ln, 15); continue; }
         if (d < 12 && !Q.link) hush(Q, ln);
       } else if (ln.st === 2) {
         if ((A.link && A.link !== ln) || (B.link && B.link !== ln)) { endTalk(ln, 15); continue; }
@@ -254,7 +255,8 @@ LIFE.people = function (k, list) {
     p.until = simT + (long ? 6 + R2() * 12 : 3 + R2() * 7);
   }
   function arrive(p, why) {
-    p.st = 0; if (dbg && !p.link && !free(p, p.z, Math.abs(p.x))) dbg.push((why || 'arrived') + ' onto someone at t=' + simT.toFixed(1) + ' #' + p.i + ' z' + p.z.toFixed(2) + ' x' + Math.abs(p.x).toFixed(2) + ' tz' + p.tz.toFixed(2) + ' v' + p.v.toFixed(2));
+    if (p.xing && p.xing.ph === 0 && !p.link && Math.abs(p.z - p.xing.z) < 2.2) { p.xing.ph = 1; p.xing.t = simT + 0.7 + R2() * 0.8; p.st = 2; p.v = 0; p.yawT = p.s * Math.PI / 2; return; } // at the crossing: wait at the kerb
+    if (p.xing) { p.xing = null; p.errand = null; } p.st = 0; if (dbg && !p.link && !free(p, p.z, Math.abs(p.x))) dbg.push((why || 'arrived') + ' onto someone at t=' + simT.toFixed(1) + ' #' + p.i + ' z' + p.z.toFixed(2) + ' x' + Math.abs(p.x).toFixed(2) + ' tz' + p.tz.toFixed(2) + ' v' + p.v.toFixed(2));
     if (p.link) { p.until = simT + 60; if (p.link.st === 1 && p.link.seeker === p) p.link.st = 2; return; } // come to see someone, or stopped for them
     if (p.errand) { // at their door, or outside their work: stand a while, facing it
       var er = p.errand; p.errand = null;
@@ -263,15 +265,17 @@ LIFE.people = function (k, list) {
     if (p.shop || R2() < 0.5) settle(p, p.shop); else p.until = simT + 0.3 + R2() * 1.2;
   }
   // is there room to stand at z, this far from the road, on this side? (nobody standing there, nobody on their way there)
-  function free(p, z, lane) {
+  function free(p, z, lane, side) {
     for (var j = 0; j < n; j++) {
-      var o = list[j]; if (o === p || o.s !== p.s || (p.group && o.group === p.group)) continue;
+      var o = list[j]; if (o === p || o.s !== (side || p.s) || (p.group && o.group === p.group)) continue;
       if (p.link && (boss(o) === p.link.A || boss(o) === p.link.B)) continue; // the one they have come to stand with
       if (Math.abs(o.z - z) < 1.1 && Math.abs(Math.abs(o.x) - lane) < 0.75 && (o.st !== 1 || o.v < 0.2)) return false;
       if (!o.lead && o.st === 1 && Math.abs(o.tz - z) < 1.1 && Math.abs(o.laneT - lane) < 0.75) return false;
     }
     return true;
   }
+  var XS = k.crossings || [], CR = k.crossers = [];
+  function canCross(p) { return XS.length > 0 && !p.size && !p.lead && !p.post; }
   function depart(p) {
     var lo = Math.max(zMin, p.z0 - p.amp), hi = Math.min(zMax, p.z0 + p.amp), tz, lane, tries = 0;
     p.at = null; p.errand = null;
@@ -280,7 +284,7 @@ LIFE.people = function (k, list) {
       var best = null, bs = 0;
       p.links.forEach(function (ln) {
         if (ln.bad || ln.st !== 0 || simT < ln.cool) return;
-        var q = other(ln, p), dd = Math.abs(q.z - p.z); if (q.s !== p.s || q.hold || q.link || dd > 60 || dd < 2.5) return;
+        var q = other(ln, p), dd = Math.abs(q.z - p.z); if (q.s !== p.s || q.st === 2 || q.hold || q.link || dd > 60 || dd < 2.5) return;
         var sc = ln.w / (1 + dd / 20) * (0.5 + R2()); if (sc > bs) { bs = sc; best = ln; }
       });
       if (best) {
@@ -298,24 +302,28 @@ LIFE.people = function (k, list) {
       // (a place of the day somebody is already standing at waits for the next setting-off: the order holds)
       if (sp.meet) { // a moment with someone and no place: the spot is beside where they stand now, if they are free
         var mq = null; for (var mi = 0; mi < n; mi++) if (list[mi].d && list[mi].d.id === sp.wi && list[mi] !== p) { mq = list[mi]; break; }
-        if (mq && mq.s === p.s && !mq.lead && !mq.post && !mq.size && mq.amp && !mq.link && !mq.hold && !mq.errand && mq.st <= 1 && Math.abs(mq.z - p.z) > 4) sp.z = clamp(mq.z + (p.z < mq.z ? -2.6 : 0), zMin, zMax);
-        else { sp.z = p.z; if (p.route) p.ri = ((p.ri == null ? -1 : p.ri) + 1) % p.route.length; } // not now: on to the next of the day
+        if (mq && (mq.s === p.s || canCross(p)) && !mq.lead && !mq.post && !mq.size && mq.amp && !mq.link && !mq.hold && !mq.errand && mq.st <= 1 && (mq.s !== p.s || Math.abs(mq.z - p.z) > 4)) { sp.z = clamp(mq.z + (p.z < mq.z ? -2.6 : 0), zMin, zMax); sp.s = mq.s; }
+        else { sp.z = p.z; sp.s = p.s; if (p.route) p.ri = ((p.ri == null ? -1 : p.ri) + 1) % p.route.length; } // not now: on to the next of the day
       }
-      if (Math.abs(sp.z - p.z) > 3 && !(sp.kind === 'work' && p.size) && (sp.kind !== 'moment' || free(p, clamp(sp.z, zMin, zMax), HI - 0.1))) {
+      var over = !!sp.s && sp.s !== p.s; // across the road: over the nearest crossing on the way, when there is one and they are on their own
+      if ((over ? canCross(p) : Math.abs(sp.z - p.z) > 3) && !(sp.kind === 'work' && p.size) && (sp.kind !== 'moment' || free(p, clamp(sp.z, zMin, zMax), HI - 0.1, sp.s))) {
         if (p.route) p.ri = ((p.ri == null ? -1 : p.ri) + 1) % p.route.length;
         // the person the moment names, when they are on this side and free to come: they go there too, a pace along
         if (sp.kind === 'moment' && sp.wi) {
           for (var qi = 0; qi < n; qi++) {
             var q = list[qi];
             if (!q.d || q.d.id !== sp.wi || q === p) continue;
-            if (q.s === p.s && !q.lead && !q.post && !q.size && q.amp && !q.link && !q.hold && !q.errand && (q.st === 0 || (sp.meet && q.st === 1)) && free(q, clamp(sp.z + 1.3, zMin, zMax), HI - 0.1)) {
+            if (q.s === (sp.s || p.s) && !q.lead && !q.post && !q.size && q.amp && !q.link && !q.hold && !q.errand && (q.st === 0 || (sp.meet && q.st === 1)) && free(q, clamp(sp.z + 1.3, zMin, zMax), HI - 0.1)) {
               q.at = null; q.errand = { kind: 'with', s: sp.s, z: clamp(sp.z + 1.3, zMin, zMax), who: p.d.n, w: sp.w };
               q.shop = false; q.tz = q.errand.z; q.laneT = HI - 0.1; q.dir = q.tz > q.z ? 1 : -1; q.yawT = heading(q); q.st = 1;
             }
             break;
           }
         }
-        p.errand = sp; p.shop = false; p.tz = clamp(sp.z, zMin, zMax); p.laneT = HI - 0.1; p.dir = p.tz > p.z ? 1 : -1; p.yawT = heading(p); p.st = 1;
+        p.errand = sp; p.shop = false; p.tz = clamp(sp.z, zMin, zMax); p.laneT = HI - 0.1;
+        if (over) { var cz = XS[0], cb = 1e9; XS.forEach(function (z) { var c = Math.abs(z - p.z) + Math.abs(z - sp.z); if (c < cb) { cb = c; cz = z; } }); p.xing = { ph: 0, z: cz }; p.tz = clamp(cz + (R2() - 0.5) * 1.6, zMin, zMax); p.laneT = LO; }
+        p.dir = p.tz > p.z ? 1 : -1; p.yawT = heading(p); p.st = 1;
+        if (over && Math.abs(p.tz - p.z) < 0.3) arrive(p);
         return;
       }
     }
@@ -343,7 +351,7 @@ LIFE.people = function (k, list) {
   // and some are at their own door, or outside their work
   list.forEach(function (p) {
     if (p.lead || !p.spots || p.post || !p.amp || R2() > (p.spots[0].far ? 0.5 : 0.2)) return; // (a home on the residential stretch is a long walk: more of those start at it)
-    var sp = p.spots[0]; if (sp.meet) return; if (sp.kind === 'work' && p.size) return; if (!free(p, sp.z, HI - 0.1)) return; // (a moment with no place has no spot until they set off for it)
+    var sp = p.spots[0]; if (sp.meet || (sp.s && sp.s !== p.s)) return; if (sp.kind === 'work' && p.size) return; if (!free(p, sp.z, HI - 0.1)) return; // (a moment with no place has no spot until they set off for it)
     p.z = sp.z; p.x = p.s * (HI - 0.1); p.st = 0; p.v = 0; p.at = sp; p.yaw = p.yawT = -p.s * Math.PI / 2; p.until = 2 + R2() * 14;
   });
   // the street is already going: some of those who know each other are mid-conversation when you arrive
@@ -451,6 +459,22 @@ LIFE.people = function (k, list) {
         p.gest = p.chat ? smooth(0.5 + 0.8 * Math.sin(simT * 0.33 + p.seed)) : 0;
         turnAndStep(p, h, 0); continue;
       }
+      if (p.st === 2) { // at a crossing: wait at the kerb for the road, then walk over; the traffic stops for them
+        var xg = p.xing, xx0 = p.x;
+        if (!xg) { p.st = 0; p.until = simT + 1; continue; }
+        if (xg.ph === 1) { p.v = 0; p.yawT = p.s * Math.PI / 2; if (simT >= xg.t) { if (CR.indexOf(p) < 0) CR.push(p); if (!k.roadClear || k.roadClear(p.z)) xg.ph = 2; } } // standing at the stripes: what can stop for them does, and they step out when nothing is coming that cannot
+        else {
+          p.x -= p.s * 1.4 * p.sc * h; p.yawT = p.s * Math.PI / 2;
+          if (p.x * p.s <= -LO) { // over: this is their side now
+            if (window.WV_DEBUG) (window.__wvX = window.__wvX || []).push([p.d && p.d.n, +(simT - xg.t).toFixed(1), p.errand ? p.errand.kind : '-']);
+            p.s = -p.s; p.x = p.s * LO; p.xing = null; p.z0 = p.z; var ci = CR.indexOf(p); if (ci >= 0) CR.splice(ci, 1);
+            if (p.link) { p.st = 0; p.until = simT + 60; }
+            else if (p.errand) { p.tz = clamp(p.errand.z, zMin, zMax); p.laneT = HI - 0.1; p.dir = p.tz > p.z ? 1 : -1; p.st = 1; p.v = 0; if (Math.abs(p.tz - p.z) < 0.3) arrive(p); }
+            else { p.st = 0; p.until = simT + 0.5 + R2(); }
+          }
+        }
+        turnAndStep(p, h, Math.abs(p.x - xx0)); continue;
+      }
       var hold = !!p.hold, z0 = p.z, x0 = p.x;
       if (p.st === 1) {
         var rem = (p.tz - p.z) * p.dir, want = hold ? 0 : Math.max(0, Math.min(p.cruise * (p.brisk || 1), p.vcap == null ? 9 : p.vcap));
@@ -550,7 +574,7 @@ LIFE.people = function (k, list) {
     }
   }
   function pose(p, t) {
-    var i = p.i, sc = p.sc, gy = k.yAt(p.z) + 0.16, cyw = Math.cos(p.yaw), syw = Math.sin(p.yaw);
+    var i = p.i, sc = p.sc, gy = k.yAt(p.z) + (Math.abs(p.x) < ROAD ? 0.02 : 0.16), cyw = Math.cos(p.yaw), syw = Math.sin(p.yaw);
     var be = B.elements;
     be[0] = cyw * sc; be[1] = 0; be[2] = -syw * sc; be[3] = 0; be[4] = 0; be[5] = sc; be[6] = 0; be[7] = 0;
     be[8] = syw * sc; be[9] = 0; be[10] = cyw * sc; be[11] = 0; be[12] = p.x; be[13] = gy; be[14] = p.z; be[15] = 1;

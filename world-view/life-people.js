@@ -428,7 +428,13 @@ LIFE.people = function (k, list) {
     for (i = 0; i < n; i++) {
       p = list[i]; if (p.lead) continue;
       if (p.fix) { // seated, or on the dance floor (the room put them there): they keep their place and their facing
-        if (!p.fix0) { p.fix0 = 1; p.yaw = p.fyaw; }
+        if (!p.fix0) { p.fix0 = 1; p.yaw = p.drill ? (p.drill.dir < 0 ? 0 : Math.PI) : p.fyaw; }
+        if (p.drill) { // a shuttle run up and down their lane of the field
+          var dr = p.drill, nz = p.fz + dr.dir * dr.v * h;
+          if (nz > dr.z1) { nz = dr.z1; dr.dir = -1; } else if (nz < dr.z0) { nz = dr.z0; dr.dir = 1; }
+          var mv = Math.abs(nz - p.fz); p.fz = p.z = nz; p.x = p.fx; p.dir = dr.dir; p.v = dr.v; p.st = 1; p.vx = 0; p.yawT = heading(p); p.gest = 0;
+          turnAndStep(p, h, mv); continue;
+        }
         p.x = p.fx; p.z = p.fz; p.v = 0; p.st = 0; p.vx = 0;
         p.yawT = p.fyaw + (p.dance ? 0.55 * Math.sin(simT * 0.7 + p.seed) : 0);
         p.gest = p.chat ? smooth(0.5 + 0.8 * Math.sin(simT * 0.33 + p.seed)) : 0;
@@ -563,6 +569,7 @@ LIFE.people = function (k, list) {
     var breath = Math.sin(t * 1.5 + p.seed * 3) * 0.004 * still, nod = dz ? 0.09 * b1 : 0;
     var lean = -(0.02 + 0.06 * w) - p.stoop, yc = -0.11 * w * c2, cy0 = hipY + CH + breath, gx = p.girth, gs = p.shoulder * (0.94 + gx * 0.06);
     if (dz) yc -= 0.3 * tw;
+    if (p.drill) lean -= 0.13; // a runner leans into it
 
     body(px, hipY, 0, yp, 0, roll, p.hipW * (0.9 + gx * 0.1), 1, gx); P.hips.setMatrixAt(i, MO);
     body(px * 0.7, cy0, 0, yc, lean, -roll * 0.5, gs, 1, gx * (1 + breath * 3)); P.torso.setMatrixAt(i, MO);
@@ -600,6 +607,7 @@ LIFE.people = function (k, list) {
         if (p.sit) { ra = 0.5 + idle; rf = 0.95; rb = sg * 0.05; rb2 = -sg * 0.18; } // hands in the lap
         a1 = a1 * w + ra * still; flex = flex * w + rf * still; ab = ab * w + rb * still; ab2 = ab2 * w + rb2 * still;
       }
+      if (p.drill) { a1 *= 1.45; flex = 1.45; } // elbows bent, arms driving
       if (dz) { // three ways to dance, by the person: elbows in and pumping, hands in the air, loose from side to side
         var sty = Math.floor(p.seed) % 3, ap = Math.sin(bt + lg * Math.PI);
         if (sty === 0) { a1 = 0.5 + 0.35 * ap; flex = 1.5 + 0.3 * b1; ab = sg * 0.22; ab2 = -sg * 0.1; }

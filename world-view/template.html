@@ -1702,10 +1702,14 @@ function enterPlace(b, part) {
   else if (BAR) units = units.filter(function (u) { if (u.length === 1 && stools.length < 6) { stools.push(u[0]); return false; } return true; });
   else if (b.kind === 'home') units = units.filter(function (u) { if (u.length === 1 && sofa.length < 2) { sofa.push(u[0]); return false; } return true; });
   var DANCE = dancers.length ? 4.8 : 0; b.field = FIELD;
+  // on a field: whoever's own line says drills (or sprints, laps, practice, a scrimmage) runs shuttles in a lane, a
+  // pair side by side; the rest stand along the fence
+  var runners = [], fence = [], DRILL = /\bdrills?\b|sprint|\blaps?\b|scrimmage|practice/i;
+  if (FIELD) { units.forEach(function (u) { (u.some(function (o) { return o.lines.some(function (l) { return DRILL.test(l.x); }); }) ? runners : fence).push(u); }); units = []; }
   var ROWS = Math.max(DANCE ? 1 : b.kind === 'home' ? 2 : 3, Math.ceil(units.length / 3)), STEP = FIELD ? 3.6 : 2.6, LEN = Math.max(3.2 + ROWS * STEP, 3.4 + who.staff.length * 1.3), ST = [[1, 2.1], [-1, 1.9], [-1, 3.8]], TALL = COUNTER; // tall tables at a business only
   var recs = [], ties = [], tables = [], spots = [], NL = b.club ? b.club.lockers.length : 0, LW = 0.58, L0 = -4.6;
   if (NL) LEN = Math.max(LEN, -L0 + NL * LW + 0.8);
-  LEN = Math.max(LEN, 3.6 + Math.ceil(seated.length / 2) * 2.5, 3.8 + stools.length * 1.05) + DANCE; if (FIELD) LEN += 3;
+  LEN = Math.max(LEN, 3.6 + Math.ceil(seated.length / 2) * 2.5, 3.8 + stools.length * 1.05) + DANCE; if (FIELD) LEN = Math.max(LEN + 3, 4 + fence.length * 1.9);
   function spot(i) { return i === 2 ? [-1, 0.7] : ST[i % 3]; } // the near corner by the wall is out of the view: the third of the first row stands in the middle
   function rec(o, s, lane, z, post) {
     var d = { n: o.n, id: o.id, g: o.g, ab: o.ab || 'adult' };
@@ -1737,6 +1741,14 @@ function enterPlace(b, part) {
     var x = -2.7 + (j % 3) * 1.9 + (rr() - 0.5) * 0.4, z = DZ0 - 1.0 - Math.floor(j / 3) * 1.45 - (j % 3 === 1 ? 0.45 : 0);
     if (u[1]) { var a = fixRec(u[0], x - 0.48, z, yawTo(x - 0.48, z, x + 0.48, z)), c = fixRec(u[1], x + 0.48, z, yawTo(x + 0.48, z, x - 0.48, z)); a.dance = c.dance = 1; }
     else { var d1 = fixRec(u[0], x, z, yawTo(x, z, -4.3, 0.35)); d1.dance = 1; }
+  });
+  runners.forEach(function (u, j) {
+    var ln = j % 6, k = Math.floor(j / 6), z0 = -(LEN - 1.6), z1 = -1.8, fr = (k * 0.31 + ln * 0.13) % 1, z = z0 + fr * (z1 - z0), dir = ln % 2 ? 1 : -1, v = 2.7 + ((ln * 7) % 5) * 0.2;
+    u.forEach(function (o, m) { var r = fixRec(o, -3.7 + ln * 1.45 + (u[1] ? (m ? 0.38 : -0.38) : 0), z - m * 0.3, 0); r.drill = { z0: z0, z1: z1, v: v, dir: dir }; });
+  });
+  fence.forEach(function (u, j) {
+    var z = -2.2 - j * 1.9, a = fixRec(u[0], 5.7, z, yawTo(5.7, z, 2, z - 0.6));
+    if (u[1]) { var c = fixRec(u[1], 5.7, z - 0.95, yawTo(5.7, z - 0.95, 2, z + 0.3)); a.chat = c.chat = 1; }
   });
   // ---- the room ----
   function lam(c, basic) { return basic ? new THREE.MeshBasicMaterial({ color: c }) : new THREE.MeshLambertMaterial({ color: c }); }
@@ -1812,9 +1824,9 @@ function enterPlace(b, part) {
     var lineM = lam(0xe8eee0, true), fenceM = lam(0x3a3f47), coneM = lam(0xff7a2a, true);
     function flat(wd, dp, x, z) { var m = new THREE.Mesh(new THREE.PlaneGeometry(wd, dp), lineM); m.rotation.x = -Math.PI / 2; m.position.set(x, Y + 0.162, z); root.add(m); }
     flat(0.1, LEN + 4, -4.6, zc); flat(0.1, LEN + 4, 4.6, zc); flat(9.3, 0.1, 0, -1.0); flat(9.3, 0.1, 0, -LEN - 1); flat(9.3, 0.1, 0, zc);
-    slab(30, 1.3, 0.08, 0, 0.8, -LEN - 4, fenceM); slab(0.08, 1.3, LEN + 12, 8, 0.8, zc, fenceM);
+    slab(30, 1.3, 0.08, 0, 0.8, -LEN - 4, fenceM); slab(0.08, 1.3, LEN + 12, 6.5, 0.8, zc, fenceM);
     var coneG = new THREE.ConeGeometry(0.14, 0.34, 8);
-    for (var cn = 0; cn < 8; cn++) { var cone = new THREE.Mesh(coneG, coneM); cone.position.set(cn % 2 ? 4.2 : 3.2, Y + 0.33, -1.8 - Math.floor(cn / 2) * ((LEN - 2) / 4)); root.add(cone); }
+    for (var cn = 0; cn < 8; cn++) { var cone = new THREE.Mesh(coneG, coneM); cone.position.set(cn % 2 ? 4.6 : -4.6, Y + 0.33, -1.8 - Math.floor(cn / 2) * ((LEN - 2) / 4)); root.add(cone); }
   } else {
     var TL = Math.min(CLEN, 5);
     slab(0.8, 0.06, TL, 4.4, 0.92, -1.6 - TL / 2, lam(0x8a8478)); slab(0.06, 0.9, TL - 0.4, 4.4, 0.47, -1.6 - TL / 2, lam(0x2c2a30));
@@ -1891,7 +1903,7 @@ function insidePanel(who, behind) {
     clubList(body, 'Lockers (' + b.club.lockers.length + ')', b.club.lockers, true);
     body.appendChild(mk('p', (b.club.cards ? 'A locker is there for each card on the club\u2019s active roster.' : 'A locker is there for each player whose role names the club.') + ' A player is in the room only when a line of theirs names the building.', 'pmeta'));
   }
-  body.appendChild(mk('p', 'Who is in the room, when, and with whom is the week’s own record. The room, where anyone stands or sits, and any dancing are drawn; who dances is read off their own dials.', 'pmeta'));
+  body.appendChild(mk('p', 'Who is in the room, when, and with whom is the week’s own record. The room, where anyone stands, sits or runs, and any dancing are drawn; who dances is read off their own dials.', 'pmeta'));
   $('person').hidden = false; $('person').scrollTop = 0;
 }
 // ---- the locker room: lockers and the roster board (builder 2026-11-28) ----

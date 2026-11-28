@@ -7,9 +7,13 @@ LIFE.rooms = function (K) {
   var T = K.THREE, root = K.root, Y0 = K.Y + 0.16, R = K.r, col = new T.Color();
   var B = [], C = [], S = [], G = [];
   function hsl(h, s, l) { return col.setHSL((((h % 360) + 360) % 360) / 360, s, l).getHex(); }
-  function bx(w, h, d, x, y, z, c, ry) { B.push([x, y, z, w, h, d, ry || 0, c]); }
-  function cy(rad, h, x, y, z, c) { C.push([x, y, z, rad * 2, h, rad * 2, 0, c]); }
-  function ball(rad, x, y, z, c, sy) { S.push([x, y, z, rad * 2, rad * 2 * (sy || 1), rad * 2, 0, c]); }
+  // what stands on the floor is in the way: anything between shin and shoulder height leaves its outline here, and the
+  // floor map (nav, below) is drawn from the outlines
+  var FP = [];
+  function inWay(lo, hi) { return hi > 0.22 && lo < 1.5; }
+  function bx(w, h, d, x, y, z, c, ry) { B.push([x, y, z, w, h, d, ry || 0, c]); if (inWay(y - h / 2, y + h / 2)) FP.push([x, z, w / 2, d / 2, ry || 0]); }
+  function cy(rad, h, x, y, z, c) { C.push([x, y, z, rad * 2, h, rad * 2, 0, c]); if (inWay(y - h / 2, y + h / 2)) FP.push([x, z, rad]); }
+  function ball(rad, x, y, z, c, sy) { S.push([x, y, z, rad * 2, rad * 2 * (sy || 1), rad * 2, 0, c]); if (inWay(y - rad * (sy || 1), y + rad * (sy || 1))) FP.push([x, z, rad]); }
   function lit(w, h, d, x, y, z, c, ry) { G.push([x, y, z, w, h, d, ry || 0, c]); }
   // a piece set down at (x0, z0) and turned: its own -z is its front (the way someone sitting on it faces)
   function at(x0, z0, yaw) {
@@ -32,6 +36,77 @@ LIFE.rooms = function (K) {
 
   var WOOD = 0x6b4a30, DARK = 0x25222c, STEEL = 0x8d9199, CREAM = 0xd9d2c0, BRASS = 0xb08d3c, POT = 0x9a5a3a;
   var P = { hsl: hsl, bx: bx, cy: cy, ball: ball, lit: lit, at: at, halo: halo, flat: flat, own: own };
+  // something the room built itself (a wall, the counter, the lockers): in the way, not drawn here
+  P.solid = function (w, h, d, x, y, z) { if (inWay(y - h / 2, y + h / 2)) FP.push([x, z, w / 2, d / 2, 0]); };
+
+  // ---------- the floor map ----------
+  // The room from above in squares of 15 cm: a square is shut when anything in the way is within a body's half-width
+  // of it. People are routed over the open squares (life-people.js): the shortest way round the furniture, then
+  // straightened wherever there is a clear line.
+  P.nav = function (x0, x1, z0, z1) {
+    var CS = 0.15, PAD = 0.24, nx = Math.ceil((x1 - x0) / CS), nz = Math.ceil((z1 - z0) / CS), N = nx * nz, G0 = new Uint8Array(N);
+    function ix(x) { return Math.floor((x - x0) / CS); } function iz(z) { return Math.floor((z - z0) / CS); }
+    function cx(i) { return x0 + (i + 0.5) * CS; } function cz(j) { return z0 + (j + 0.5) * CS; }
+    function stamp(G, f, pad) {
+      var rect = f.length > 3, rad = rect ? Math.sqrt(f[2] * f[2] + f[3] * f[3]) + pad : f[2] + pad, cs = rect ? Math.cos(f[4]) : 1, sn = rect ? Math.sin(f[4]) : 0;
+      var i0 = Math.max(0, ix(f[0] - rad)), i1 = Math.min(nx - 1, ix(f[0] + rad)), j0 = Math.max(0, iz(f[1] - rad)), j1 = Math.min(nz - 1, iz(f[1] + rad));
+      for (var j = j0; j <= j1; j++) for (var i = i0; i <= i1; i++) {
+        var dx = cx(i) - f[0], dz = cz(j) - f[1];
+        if (rect ? Math.abs(dx * cs - dz * sn) <= f[2] + pad && Math.abs(dx * sn + dz * cs) <= f[3] + pad : dx * dx + dz * dz <= rad * rad) G[j * nx + i] = 1;
+      }
+    }
+    FP.forEach(function (f) { stamp(G0, f, PAD); });
+    function shut(G, x, z) { var i = ix(x), j = iz(z); return i < 0 || j < 0 || i >= nx || j >= nz || G[j * nx + i] === 1; }
+    // every open square that can be walked to from the door
+    function flood(G, sx, sz) {
+      var R2 = new Uint8Array(N), st = [], s = iz(sz) * nx + ix(sx); if (s < 0 || s >= N) return R2; R2[s] = 1; st.push(s);
+      while (st.length) { var c = st.pop(), ci = c % nx, cj = (c - ci) / nx; [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(function (d) { var i = ci + d[0], j = cj + d[1]; if (i < 0 || j < 0 || i >= nx || j >= nz) return; var q = j * nx + i; if (!R2[q] && !G[q]) { R2[q] = 1; st.push(q); } }); }
+      return R2;
+    }
+    var RE = null;
+    function clear(G, ax, az, bx2, bz2) { var d = Math.sqrt((bx2 - ax) * (bx2 - ax) + (bz2 - az) * (bz2 - az)), n = Math.ceil(d / (CS * 0.5)); for (var q = 0; q <= n; q++) { var u = n ? q / n : 0; if (shut(G, ax + (bx2 - ax) * u, az + (bz2 - az) * u)) return false; } return true; }
+    return {
+      CS: CS,
+      door: function (sx, sz) { RE = flood(G0, sx, sz); },
+      open: function (x, z) { return !shut(G0, x, z); },
+      // the open square nearest a point that can be reached from the door (and that ok() allows): a place to stand
+      near: function (x, z, ok, far) {
+        var best = null, bd = 1e9, r = Math.ceil((far || 3) / CS), ci = ix(x), cj = iz(z);
+        for (var j = Math.max(0, cj - r); j <= Math.min(nz - 1, cj + r); j++) for (var i = Math.max(0, ci - r); i <= Math.min(nx - 1, ci + r); i++) {
+          var q = j * nx + i; if (G0[q] || (RE && !RE[q])) continue; var px = cx(i), pz = cz(j), d = (px - x) * (px - x) + (pz - z) * (pz - z);
+          if (d < bd && (!ok || ok(px, pz))) { bd = d; best = [px, pz]; }
+        }
+        // a point already on an open square stays where it is
+        if (best && !shut(G0, x, z) && (!RE || RE[iz(z) * nx + ix(x)]) && (!ok || ok(x, z))) return [x, z];
+        return best;
+      },
+      // the way from a to b round what is in the way and round where others stand (stops: [x, z, radius]); null if there is none
+      path: function (ax, az, bx2, bz2, stops) {
+        var G = G0; if (stops && stops.length) { G = new Uint8Array(G0); stops.forEach(function (c) { stamp(G, c, 0); }); }
+        var s = iz(az) * nx + ix(ax), g = iz(bz2) * nx + ix(bx2); if (s < 0 || g < 0 || s >= N || g >= N) return null; G[s] = 0; G[g] = 0;
+        var gi = g % nx, gj = (g - gi) / nx, cost = new Float32Array(N).fill(1e9), from = new Int32Array(N).fill(-1), done = new Uint8Array(N), heap = [], hf = [];
+        function push(c, f) { var i = heap.length; heap.push(c); hf.push(f); while (i > 0) { var p2 = (i - 1) >> 1; if (hf[p2] <= f) break; heap[i] = heap[p2]; hf[i] = hf[p2]; i = p2; } heap[i] = c; hf[i] = f; }
+        function pop() { var top = heap[0], c = heap.pop(), f = hf.pop(), n2 = heap.length, i = 0; if (n2) { for (;;) { var l = 2 * i + 1; if (l >= n2) break; if (l + 1 < n2 && hf[l + 1] < hf[l]) l++; if (hf[l] >= f) break; heap[i] = heap[l]; hf[i] = hf[l]; i = l; } heap[i] = c; hf[i] = f; } return top; }
+        function est(i, j) { var a = Math.abs(i - gi), b = Math.abs(j - gj); return Math.max(a, b) + 0.4142 * Math.min(a, b); }
+        cost[s] = 0; push(s, est(s % nx, Math.floor(s / nx)));
+        while (heap.length) {
+          var c = pop(); if (done[c]) continue; done[c] = 1; if (c === g) break;
+          var ci = c % nx, cj = (c - ci) / nx;
+          for (var dj = -1; dj <= 1; dj++) for (var di = -1; di <= 1; di++) {
+            if (!di && !dj) continue; var i = ci + di, j = cj + dj; if (i < 0 || j < 0 || i >= nx || j >= nz) continue;
+            var q = j * nx + i; if (G[q] || done[q]) continue; if (di && dj && (G[cj * nx + i] || G[j * nx + ci])) continue; // no cutting a corner
+            var nc = cost[c] + (di && dj ? 1.4142 : 1); if (nc < cost[q]) { cost[q] = nc; from[q] = c; push(q, nc + est(i, j)); }
+          }
+        }
+        if (!done[g]) return null;
+        var cells = []; for (var w = g; w >= 0; w = from[w]) cells.push(w); cells.reverse();
+        var pts = cells.map(function (c2) { var i = c2 % nx; return [cx(i), cz((c2 - i) / nx)]; }); pts[0] = [ax, az]; pts[pts.length - 1] = [bx2, bz2];
+        var out = [pts[0]], a = 0;
+        while (a < pts.length - 1) { var b = pts.length - 1; while (b > a + 1 && !clear(G, pts[a][0], pts[a][1], pts[b][0], pts[b][1])) b--; out.push(pts[b]); a = b; }
+        return out;
+      }
+    };
+  };
 
   // ---------- seats and tables ----------
   P.chair = function (x, z, yaw, wood, seat) {

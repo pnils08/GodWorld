@@ -366,6 +366,51 @@ LIFE.people = function (k, list) {
   });
   list.forEach(function (p) { if (p.lead) { p.x = p.lead.x + p.ox; p.z = p.lead.z + p.oz; p.yaw = p.yawT = p.lead.yaw; p.dir = p.lead.dir; p.st = p.lead.st; } });
 
+  // ---------- inside a room: the floor map (life-rooms.js nav) ----------
+  // Where everyone will be once they are in is settled first: seats and the dance floor are the room's; anyone
+  // standing is moved to the nearest open floor clear of the furniture and of everyone else, a pair a pace apart.
+  // Each then walks in by a route over the open floor that also keeps clear of where the others will stand. On the
+  // way, whoever came in later holds back for whoever came in before. Nobody paces about once in.
+  var NAV = k.nav || null, stood = [], DOOR = null, navLog = k.navLog || null;
+  function clearOf(x, z, me, pal) { for (var i = 0; i < stood.length; i++) { var o = stood[i]; if (o[3] === me) continue; var lim = o[3] === pal ? 0.8 : Math.max(0.66, o[2]), dx = x - o[0], dz = z - o[1]; if (dx * dx + dz * dz < lim * lim) return false; } return true; }
+  if (NAV) (function () {
+    var first = null; list.forEach(function (p) { if (p.enter && !first) first = p; });
+    if (!first) { NAV = null; return; }
+    DOOR = NAV.near(first.enter.ax, 0.5) || [first.enter.ax, 0.5]; NAV.door(DOOR[0], DOOR[1]);
+    list.forEach(function (p) { if (p.lead || p.drill) return; if (p.fix && p.sit) stood.push([p.fx - Math.sin(p.fyaw) * 0.25, p.fz - Math.cos(p.fyaw) * 0.25, 0.45, p]); // seated: their knees are out in front of the seat
+      else if (p.fix) stood.push([p.fx, p.fz, 0.5, p]); else if (!p.enter) stood.push([p.x, p.z, 0.5, p]); });
+    var keep = links.filter(function (ln) { return ln.t.keep; });
+    list.filter(function (p) { return p.enter && !p.fix && !p.lead; }).sort(function (a, b) { return (a.amp ? 1 : 0) - (b.amp ? 1 : 0); }).forEach(function (p) {
+      var wx = p.x, wz = p.z, pal = null, sd = p.s;
+      keep.forEach(function (ln) { if (ln.A !== p && ln.B !== p) return; var q = other(ln, p); if (p.amp && !q.amp && !q.fix && q.s === p.s) pal = q; });
+      if (pal) { wx = pal.x; wz = pal.z + standoff(p, pal); }
+      var spot = NAV.near(wx, wz, function (x, z) { return x * sd >= 0.45 && clearOf(x, z, p, pal); });
+      if (spot) { p.x = spot[0]; p.z = p.z0 = p.tz = spot[1]; p.lane = Math.abs(p.x); } else if (navLog) navLog.push('no open floor for ' + (p.d && p.d.n));
+      stood.push([p.x, p.z, 0.5, p]);
+    });
+    keep.forEach(function (ln) { var A = ln.A, B = ln.B; if (ln.st === 3 || A.fix || B.fix || A.s !== B.s || A.link || B.link) return; A.link = B.link = ln; A.st = B.st = 0; A.v = B.v = 0; begin(ln); ln.until = Infinity; });
+    list.forEach(function (p) { p.amp = 0; });
+    list.filter(function (p) { return p.enter; }).sort(function (a, b) { return a.enter.t - b.enter.t || a.i - b.i; }).forEach(function (p, i) { p.enter.ord = i; });
+  })();
+  function route(p, en) {
+    var stops = [], tx = en.tx, tz = en.tz; stood.forEach(function (o) { if (o[3] !== p) stops.push([o[0], o[1], o[2]]); });
+    var g = NAV.near(tx, tz, function (x, z) { for (var i = 0; i < stops.length; i++) { var c = stops[i], dx = x - c[0], dz = z - c[1]; if (dx * dx + dz * dz < c[2] * c[2]) return false; } return true; }) || NAV.near(tx, tz) || [tx, tz];
+    var path = NAV.path(DOOR[0], DOOR[1], g[0], g[1], stops);
+    if (!path) { path = NAV.path(DOOR[0], DOOR[1], g[0], g[1]); if (navLog) navLog.push((path ? 'through where someone stands: ' : 'no way round for ') + (p.d && p.d.n)); }
+    if (!path) path = [[DOOR[0], DOOR[1]], g];
+    if (Math.abs(g[0] - tx) > 0.01 || Math.abs(g[1] - tz) > 0.01) path.push([tx, tz]); // the last step, into the seat
+    return path;
+  }
+  // someone who came in before them is in the way: just ahead (or, at the door, anywhere near it)
+  function crowd(p, x, z, dx, dz, door) {
+    for (var j = 0; j < n; j++) {
+      var q = list[j], e = q.enter; if (q === p || !e || !e.go || e.ord > p.enter.ord) continue;
+      var qx = q.x - x, qz = q.z - z, d2 = qx * qx + qz * qz; if (d2 > 0.72) continue;
+      if (door || d2 < 0.01 || qx * dx + qz * dz > 0.3 * Math.sqrt(d2)) return true;
+    }
+    return false;
+  }
+
   // Making way. Each walker (or household, taken as one body as wide as it stands) looks at everyone in the
   // next few paces and picks the nearest clear line past all of them. Two people meeting head-on each give
   // half the room, the one nearer the buildings going that way and the other toward the kerb (level with each
@@ -437,8 +482,20 @@ LIFE.people = function (k, list) {
       p = list[i]; if (p.lead) continue;
       if (p.enter) { // coming in from the street (work list I4): down the aisle to level with their place, then across to it
         var en = p.enter, ex0 = p.x, ez0 = p.z;
-        if (!en.on) { en.on = 1; en.tx = p.fix ? p.fx : p.x; en.tz = p.fix ? p.fz : p.z; p.x = ex0 = en.x0; p.z = ez0 = en.z0; p.yaw = p.yawT = 0; p.v = 0; p.st = 1; }
-        if (simT >= en.t) {
+        if (!en.on) {
+          en.on = 1; en.tx = p.fix ? p.fx : p.x; en.tz = p.fix ? p.fz : p.z; p.yaw = p.yawT = 0; p.v = 0; p.st = 1;
+          if (NAV) { en.path = route(p, en); en.wi = 1; en.held = 0; p.x = ex0 = DOOR[0]; p.z = ez0 = 40; } // out of sight, outside, until their turn at the door
+          else { p.x = ex0 = en.x0; p.z = ez0 = en.z0; }
+        }
+        if (simT >= en.t && NAV) { // by the route over the open floor (life-rooms.js nav)
+          if (!en.go) { if (!crowd(p, DOOR[0], DOOR[1], 0, -1, true)) { en.go = 1; p.x = ex0 = DOOR[0]; p.z = ez0 = DOOR[1]; } }
+          else {
+            var wp = en.path[en.wi], ddx = wp[0] - p.x, ddz = wp[1] - p.z, dd = Math.sqrt(ddx * ddx + ddz * ddz), stp = 1.45 * p.sc * h;
+            if (dd > 1e-6 && en.held < 6 && crowd(p, p.x, p.z, ddx / dd, ddz / dd)) { stp = 0; en.held += h; } else en.held = Math.max(0, en.held - h * 0.5); // (held six seconds: go on regardless, so a room never jams)
+            if (dd <= stp) { p.x = wp[0]; p.z = wp[1]; if (++en.wi >= en.path.length) { p.enter = null; p.came = 1; p.st = 0; p.v = 0; p.until = simT + 2 + R2() * 6; if (!p.fix) settle(p, true); } }
+            else if (stp > 0) { p.x += ddx / dd * stp; p.z += ddz / dd * stp; p.yawT = Math.atan2(-ddx, -ddz); }
+          }
+        } else if (simT >= en.t) {
           en.go = 1;
           var wx = en.leg ? en.tx : en.ax, wz = en.tz, ddx = wx - p.x, ddz = wz - p.z, dd = Math.sqrt(ddx * ddx + ddz * ddz), stp = 1.45 * p.sc * h;
           if (dd <= stp) { p.x = wx; p.z = wz; if (en.leg) { p.enter = null; p.came = 1; p.st = 0; p.v = 0; p.until = simT + 2 + R2() * 6; if (!p.fix) settle(p, true); } else en.leg = 1; }

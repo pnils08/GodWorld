@@ -1738,7 +1738,8 @@ function enterPlace(b, part) {
   if (nTab) LEN = Math.max(LEN, 3.6 + Math.ceil(nTab / 2) * 2.5 + DANCE); if (nStool) LEN = Math.max(LEN, 3.8 + nStool * 1.05 + DANCE); if (POOL) LEN += 3.8;
   var GEN = COUNTER && !BAR && !FOOD && !SHOP && !CLINIC && !OFFICE && !FAITH; // any other trade
   if (b.kind === 'home') LEN = Math.max(LEN, 11.4); if (b.kind === 'prog' && !FIELD) LEN = Math.max(LEN, 10) + 2.4; if (GEN) LEN += 1.4; if (OFFICE) LEN = Math.max(LEN, 10.5);
-  if (SHOP) LEN = Math.max(LEN, 10, 4.8 + Math.ceil(shoppers.length / 4) * 1.6); if (FAITH) LEN = Math.max(LEN, 7.6 + Math.max(3, Math.ceil(flockN / 4)) * 1.5); if (CLINIC) LEN = Math.max(LEN, 11.5); if (STAGE) LEN += 3.2;
+  if (SHOP) LEN = Math.max(LEN, 10, 4.8 + Math.ceil(shoppers.length / 4) * 1.6); if (FAITH) LEN = Math.max(LEN, 7.6 + Math.max(3, Math.ceil(flockN / 4)) * 1.5); var nWait = 0; waiting.forEach(function (u) { nWait += u.length; }); var WCAP = Math.max(6, Math.ceil(nWait / 2)); // waiting chairs: a row down the window side and a row facing it, as long as the wait
+  if (CLINIC) LEN = Math.max(LEN, 11.5, 6.6 + WCAP * 0.95); if (STAGE) LEN += 3.2;
   if (FIELD) LEN = Math.max(LEN + 3, 6 + fence.length * 1.9, 12);
   function spot(i) { return i === 2 ? [-1, 0.7] : ST[i % 3]; } // the near corner by the wall is out of the view: the third of the first row stands in the middle
   function rec(o, s, lane, z, post) {
@@ -1787,9 +1788,9 @@ function enterPlace(b, part) {
     u.forEach(function (o) { var x = PX[seatI % 4], row = Math.floor(seatI / 4), z = -3.2 - row * 1.5, r = fixRec(o, x, z, 0); if (RUGS) rugAt.push([x, z]); else r.sit = 0.5; pewRows = Math.max(pewRows, row + 1); seatI++; });
   });
   waiting.forEach(function (u) { u.forEach(function (o) { // the waiting chairs down the window wall, then a row facing them
-    var wall = wN < 6, x = wall ? -3.2 : -1.0, z = -4.6 - (wall ? wN : wN - 6) * 0.95, r = fixRec(o, x, z, yawTo(x, 0, x + (wall ? 1 : -1), 0)); r.sit = 0.55; chairs.push([x, z, wall ? 1 : -1]); wN++;
+    var wall = wN < WCAP, x = wall ? -3.2 : -1.0, z = -4.6 - (wall ? wN : wN - WCAP) * 0.95, r = fixRec(o, x, z, yawTo(x, 0, x + (wall ? 1 : -1), 0)); r.sit = 0.55; chairs.push([x, z, wall ? 1 : -1]); wN++;
   }); });
-  if (CLINIC) for (; wN < 10; wN++) chairs.push(wN < 6 ? [-3.2, -4.6 - wN * 0.95, 1] : [-1.0, -4.6 - (wN - 6) * 0.95, -1]);
+  if (CLINIC) for (; wN < WCAP + 4; wN++) chairs.push(wN < WCAP ? [-3.2, -4.6 - wN * 0.95, 1] : [-1.0, -4.6 - (wN - WCAP) * 0.95, -1]);
   dancers.forEach(function (u, j) {
     var x = -2.7 + (j % 3) * 1.9 + (rr() - 0.5) * 0.4, z = DZ0 - 1.0 - Math.floor(j / 3) * 1.45 - (j % 3 === 1 ? 0.45 : 0);
     if (u[1]) { var a = fixRec(u[0], x - 0.48, z, yawTo(x - 0.48, z, x + 0.48, z)), c = fixRec(u[1], x + 0.48, z, yawTo(x + 0.48, z, x - 0.48, z)); a.dance = c.dance = 1; }
@@ -1817,7 +1818,7 @@ function enterPlace(b, part) {
   });
   // ---- the room ----
   function lam(c, basic) { return basic ? new THREE.MeshBasicMaterial({ color: c }) : new THREE.MeshLambertMaterial({ color: c }); }
-  function slab(wd, ht, dp, x, y, z, mat) { var m = new THREE.Mesh(new THREE.BoxGeometry(wd, ht, dp), mat); m.position.set(x, Y + y, z); root.add(m); return m; }
+  function slab(wd, ht, dp, x, y, z, mat) { var m = new THREE.Mesh(new THREE.BoxGeometry(wd, ht, dp), mat); m.position.set(x, Y + y, z); root.add(m); F.solid(wd, ht, dp, x, y - 0.16, z); return m; } // (in the way, on the floor map)
   function own(tex) { var m = new THREE.MeshLambertMaterial({ map: tex }); m.userData.own = true; return m; }
   var col = new THREE.Color(), zc = -LEN / 2 + 0.5, PI = Math.PI;
   var F = LIFE.rooms({ THREE: THREE, root: root, Y: Y, r: rr, canvasTex: canvasTex, glowTex: TEX_GLOW }); // the furniture (life-rooms.js)
@@ -1897,7 +1898,7 @@ function enterPlace(b, part) {
     // a living room by the door: sofa, low table, a rug, an armchair, a lamp; books down the wall; a dining table and
     // the kitchen at the far end
     var sofaC = F.hsl(hue + 150, 0.28, 0.3);
-    F.rug(3.0, -3.2, 2.7, 3.4, 355); F.sofa(4.45, -3.2, PI / 2, sofaC); F.coffee(3.2, -3.2, PI / 2); F.armchair(3.0, -5.5, PI, F.hsl(hue + 190, 0.2, 0.34));
+    F.rug(3.0, -3.2, 2.7, 3.4, 355); F.sofa(4.45, -3.2, PI / 2, sofaC); F.coffee(3.05, -3.2, PI / 2); F.armchair(3.0, -5.5, PI, F.hsl(hue + 190, 0.2, 0.34));
     F.floorLamp(4.65, -1.7); F.plant(4.6, -4.95); F.bookcase(4.98, -6.9, PI / 2, 1.7, 2.0);
     F.rug(-2.3, -LEN + 3.5, 3.0, 2.6, 215); F.dining(-2.3, -LEN + 3.5, 0, 4); F.pendant(-2.3, -LEN + 3.5, F.hsl(hue + 30, 0.3, 0.3), 0.9);
     F.kitchen(1.9, -LEN + 0.45, 3.2); F.picture('N', -3.6, 1.95, -LEN + 0.12, 1.3, 0.9, hue); F.plant(-4.5, -LEN + 0.7, true);
@@ -2022,9 +2023,11 @@ function enterPlace(b, part) {
   var nl = Math.min(4, Math.max(2, Math.round(LEN / 4)));
   for (var li = 0; li < nl; li++) { var lz = -1.2 - (li + 0.5) * (LEN - 2) / nl; if (!FIELD) F.pendant(-0.6, lz, F.hsl(hue + 30, 0.3, 0.26), 0.32); var pl = new THREE.PointLight(0xffc48a, 0.5, 11, 1.6); pl.position.set(-0.6, Y + 2.8, lz); root.add(pl); }
   b.furn = F.flush();
+  // the floor map people are routed over: the room, or the pitch out to its fence
+  var NAVG = F.nav(FIELD ? -9 : -HWID - 0.2, FIELD ? 9 : HWID + 0.2, -LEN - (FIELD ? 5 : 0.4), 1.4), navLog = DBG ? [] : null;
   scene.add(root);
   if (recs.length && typeof LIFE.people === 'function') {
-    LIFE.people({ THREE: THREE, root: root, H: { name: b.id + '|inside', biz: [] }, LAY: { parcels: [] }, gz: -LEN - 13.2, ROAD: -0.3, WALK: 5.25, WX: 'clear', temp: 70, r: rr, yAt: function () { return Y; }, canvasTex: canvasTex, glowTex: TEX_GLOW, ticks: ticks, ties: ties, quality: function () { return quality; } }, recs);
+    LIFE.people({ THREE: THREE, root: root, H: { name: b.id + '|inside', biz: [] }, LAY: { parcels: [] }, gz: -LEN - 13.2, ROAD: -0.3, WALK: 5.25, WX: 'clear', temp: 70, r: rr, yAt: function () { return Y; }, canvasTex: canvasTex, glowTex: TEX_GLOW, ticks: ticks, ties: ties, nav: NAVG, navLog: navLog, quality: function () { return quality; } }, recs);
   }
   // names over heads; a tap opens that person's line
   var tags = recs.map(function (r) {
@@ -2039,7 +2042,7 @@ function enterPlace(b, part) {
     return t;
   });
   if (world) world.root.visible = false;
-  inside = { b: b, w: w, root: root, ticks: ticks, tags: tags, recs: recs, spots: spots, who: who, t: 0, len: LEN, vw: 0, vh: 0, ph: 0, front: frontW };
+  inside = { b: b, w: w, root: root, ticks: ticks, tags: tags, recs: recs, spots: spots, who: who, t: 0, len: LEN, vw: 0, vh: 0, ph: 0, front: frontW, nav: NAVG, navLog: navLog };
   bizView = keepView || bizView || { s: 1, z: W.z, cx: 0, cy: 3, cz: W.z, lx: 0, ly: 2, lz: W.z - 10 };
   document.body.classList.add('visit'); document.body.classList.add('inside'); CARDS.forEach(function (s) { setCard(s, null); }); CHIPS.forEach(function (s) { setChip(s, null); });
   insidePanel(who, behind);

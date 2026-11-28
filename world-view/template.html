@@ -151,6 +151,9 @@ body.words .tag .line, body.words .tag .more { order: 5; }
 @media (max-width: 720px) { #person { top: auto; left: 0; width: auto; max-height: 56%; border-left: 0; border-top: 1px solid var(--edge); border-radius: 16px 16px 0 0; padding-left: max(18px, env(safe-area-inset-left, 0px)); } }
 body.visit #bottom, body.visit #keys { display: none; }
 body.inside #top, body.inside #tags > :not(.itag) { display: none; }
+.nar { display: none; }
+/* a phone inside a room: the list is a short strip under the room until it is asked for */
+@media (max-width: 720px) { .nar { display: inline-block; } body.inside #person { max-height: 27%; } body.inside:not(.inlist) #pMeta { display: none; } body.inside.inlist #person { max-height: 62%; } }
 .tag.itag { opacity: 1; pointer-events: auto; cursor: pointer; transition: none; z-index: 2; }
 .tag.itag .card { padding: 4px 9px; }
 .tag.itag .who { font-size: 12px; }
@@ -1817,7 +1820,7 @@ function enterPlace(b, part) {
   if (!FIELD) { var ceil = new THREE.Mesh(new THREE.PlaneGeometry(HWID * 2, LEN + 1), lam(0x3a3038)); ceil.rotation.x = Math.PI / 2; ceil.position.set(0, Y + 3.5, zc); root.add(ceil); }
   col.setHSL(hue / 360, 0.3, 0.2); var wallM = lam(col.clone()); col.setHSL(hue / 360, 0.24, 0.3); var wallL = lam(col.clone());
   if (!FIELD) { slab(0.2, 3.4, LEN + 1, HWID, 1.85, zc, wallM); slab(0.2, 3.4, LEN + 1, -HWID, 1.85, zc, wallL);
-  slab(HWID * 2, 3.4, 0.2, 0, 1.85, -LEN, wallL); slab(HWID * 2, 3.4, 0.2, 0, 1.85, 1.0, wallM); }
+  slab(HWID * 2, 3.4, 0.2, 0, 1.85, -LEN, wallL); var frontW = slab(HWID * 2, 3.4, 0.2, 0, 1.85, 1.0, wallM); }
   // the street side: windows with the dusk in them
   var duskTex = canvasTex(64, 128, function (g, cw, ch) { var gr = g.createLinearGradient(0, 0, 0, ch); gr.addColorStop(0, '#27305c'); gr.addColorStop(0.6, '#8a5a7a'); gr.addColorStop(1, '#e79a62'); g.fillStyle = gr; g.fillRect(0, 0, cw, ch); g.fillStyle = 'rgba(10,10,20,.85)'; g.fillRect(0, ch * 0.5 - 2, cw, 4); g.fillRect(cw / 2 - 2, 0, 4, ch); });
   var duskM = new THREE.MeshBasicMaterial({ map: duskTex }); duskM.userData.own = true;
@@ -1975,7 +1978,7 @@ function enterPlace(b, part) {
     return t;
   });
   if (world) world.root.visible = false;
-  inside = { b: b, w: w, root: root, ticks: ticks, tags: tags, recs: recs, spots: spots, who: who, t: 0, len: LEN, vw: 0, vh: 0 };
+  inside = { b: b, w: w, root: root, ticks: ticks, tags: tags, recs: recs, spots: spots, who: who, t: 0, len: LEN, vw: 0, vh: 0, ph: 0, front: frontW };
   bizView = keepView || bizView || { s: 1, z: W.z, cx: 0, cy: 3, cz: W.z, lx: 0, ly: 2, lz: W.z - 10 };
   document.body.classList.add('visit'); document.body.classList.add('inside'); CARDS.forEach(function (s) { setCard(s, null); }); CHIPS.forEach(function (s) { setChip(s, null); });
   insidePanel(who, behind);
@@ -1984,6 +1987,7 @@ function insidePanel(who, behind) {
   var I = inside, b = I.b, body = $('pBody'), parts = insideParts(b);
   $('pName').textContent = b.n; $('pMeta').textContent = (b.kind === 'home' ? 'At home' : b.field ? (/hoop|basketball/i.test(b.n) ? 'On the court' : 'On the field') : 'Inside') + ' · ' + b.s + ' · ' + world.H.name; $('pBio').hidden = true; body.textContent = '';
   var out = mk('button', b.kind === 'biz' ? 'Back to the front of ' + b.n : 'Back outside', 'link'); out.type = 'button'; out.addEventListener('click', function () { b.back(); }); body.appendChild(mk('p')).appendChild(out);
+  var lt = mk('button', document.body.classList.contains('inlist') ? 'Hide the list' : 'Who is here', 'nar'); lt.type = 'button'; lt.addEventListener('click', function () { var on = document.body.classList.toggle('inlist'); lt.textContent = on ? 'Hide the list' : 'Who is here'; }); out.parentNode.appendChild(document.createTextNode(' ')); out.parentNode.appendChild(lt);
   if (parts.length > 1) {
     var row = mk('p', null, 'parts');
     parts.forEach(function (w) { var bt = mk('button', w < 0 ? 'No time on record' : DAY_WORD[w], w === I.w ? 'on' : ''); bt.type = 'button'; bt.setAttribute('aria-pressed', w === I.w ? 'true' : 'false'); bt.addEventListener('click', function () { enterPlace(b, w); }); row.appendChild(bt); });
@@ -2050,12 +2054,15 @@ function insidePick(px, py) { // a tap on a locker or on the board
 function insideStep(dt) {
   var I = inside, w = window.innerWidth, h = window.innerHeight, wide = w > 720, i;
   I.t += dt;
-  if (I.vw !== w || I.vh !== h) { // keep the room clear of the panel: to its left on a wide screen, above it on a phone
-    I.vw = w; I.vh = h; var px = wide ? Math.min(430, w) : 0, py = wide ? 0 : Math.round(h * 0.5);
-    camera.aspect = (w + px) / (h + py); camera.fov = wide ? 62 : 74; camera.setViewOffset(w + px, h + py, px, py, w, h); camera.updateProjectionMatrix();
+  var phNow = wide ? 0 : $('person').offsetHeight; // a phone: the room gets whatever the list leaves, measured
+  if (I.vw !== w || I.vh !== h || I.ph !== phNow) { // keep the room clear of the panel: to its left on a wide screen, above it on a phone
+    I.vw = w; I.vh = h; I.ph = phNow; var px = wide ? Math.min(430, w) : 0, py = wide ? 0 : phNow;
+    if (I.front) I.front.visible = wide; // a phone looks in from the doorway, further back: the street wall is not drawn
+    camera.aspect = (w + px) / (h + py); camera.fov = wide ? 62 : 68; camera.setViewOffset(w + px, h + py, px, py, w, h); camera.updateProjectionMatrix();
   }
   var sway = Math.sin(I.t * 0.12) * 0.5;
-  camera.position.set(-4.3 + sway * 0.4, IN_Y + 2.7, 0.35); camera.lookAt(1.3 + sway, IN_Y + 1.15, -Math.min(I.len * 0.55, 7.5));
+  if (wide) { camera.position.set(-4.3 + sway * 0.4, IN_Y + 2.7, 0.35); camera.lookAt(1.3 + sway, IN_Y + 1.15, -Math.min(I.len * 0.55, 7.5)); }
+  else { camera.position.set(-3.6 + sway * 0.4, IN_Y + 3.3, 4.6); camera.lookAt(0.4 + sway, IN_Y + 0.9, -Math.min(I.len * 0.5, 6.5)); }
   for (i = 0; i < I.ticks.length; i++) I.ticks[i](I.t, dt, camera.position);
   var put = [], cx = camera.position.x, cz2 = camera.position.z;
   I.tags.forEach(function (tg) { var r = tg.r; tg.d2 = (r.x - cx) * (r.x - cx) + (r.z - cz2) * (r.z - cz2); });

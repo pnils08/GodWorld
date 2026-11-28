@@ -137,7 +137,7 @@ loose.forEach((rows, id) => {
 
 // A business's own ledger figures, and the tracked citizens the ledger says work there (EmployerBizId).
 const staffOf = new Map();
-ledger.forEach((L, id) => { const e = L.EmployerBizId; if (!e || !bizById.has(e)) return; if (!staffOf.has(e)) staffOf.set(e, []); staffOf.get(e).push({ id, n: nameOf(id), role: String(L.RoleType || '').trim(), st: String(L.Status || '').trim() }); });
+ledger.forEach((L, id) => { const e = L.EmployerBizId; if (!e || !bizById.has(e)) return; if (!staffOf.has(e)) staffOf.set(e, []); staffOf.get(e).push({ id, n: nameOf(id), role: String(L.RoleType || '').trim(), st: String(L.Status || '').trim(), cm: String(L.ClockMode || '').trim() }); });
 // Inside a place (2026-11-27; homes and programs 11-28): every line of the Cycle that names a business, a
 // household or a community program by id (b.inn, a home's inn, a program's inn), whoever's record it is
 // on and whichever street they are shown on — the person, the part of the day (w, -1 when the line has none), the
@@ -154,6 +154,32 @@ lifeAll.forEach((r, i) => {
   if (!insideOf.has(m.pl)) insideOf.set(m.pl, []); insideOf.get(m.pl).push(o);
 });
 insideOf.forEach(list => { list.sort((a, b) => (a.w < 0 ? 9 : a.w) - (b.w < 0 ? 9 : b.w) || a.i - b.i); list.forEach(o => { delete o.i; }); });
+// The locker room (builder 2026-11-28: "Locker rooms would be active mlb or nba rosters" … "Go on the roster board").
+// A club is a business with Active people on the game clock. A locker: their role names the club and is not a staff
+// role. The roster board holds everyone Active on the game clock there, role verbatim, in three lists. A locker's
+// page is the player's own data page (output/player_truesource_mirror.json), minus its verification footer.
+const CLUB_WORDS = [[/athletics/i, /\bA['\u2019]?s\b/], [/\boaks\b/i, /\bOaks\b/]]; // how a role names the club, by the business's name
+const CLUB_STAFF = /coach|manager|scout|director/i;
+let truePages = {}; try { truePages = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'output', 'player_truesource_mirror.json'), 'utf8')); } catch (_) { truePages = {}; }
+function pageText(id) {
+  const c = truePages[id] && truePages[id].content; if (!c) return '';
+  const out = []; let skip = false, started = false;
+  String(c).split('\n').forEach(l => {
+    if (!started) { if (/^FILE:/.test(l)) started = true; else return; }
+    if (l.trim() === 'METADATA & VERIFICATION FOOTER') { skip = true; while (out.length && /^-+$/.test(out[out.length - 1].trim())) out.pop(); return; }
+    if (skip) { if (/^=+$/.test(l.trim())) skip = false; return; }
+    out.push(l);
+  });
+  return out.join('\n').trim();
+}
+const club = {};
+bizById.forEach((b, id) => {
+  const game = (staffOf.get(id) || []).filter(x => x.n && x.st === 'Active' && x.cm === 'GAME').sort((x, y) => (x.n < y.n ? -1 : 1)); if (!game.length) return;
+  const cw = CLUB_WORDS.find(w => w[0].test(String(b.Name || ''))); if (!cw) return;
+  const o = { lockers: [], staff: [], other: [] };
+  game.forEach(x => { const e = { id: x.id, n: x.n, role: x.role }; if (!cw[1].test(x.role)) o.other.push(e); else if (CLUB_STAFF.test(x.role)) o.staff.push(e); else { const pg = pageText(x.id); if (pg) e.page = pg; o.lockers.push(e); } });
+  club[id] = o;
+});
 function bizDetail(b) {
   const o = {}, num = v => (v === '' || v == null || isNaN(Number(v)) ? null : Number(v));
   if (num(b.Avg_Salary) != null) o.pay = num(b.Avg_Salary);
@@ -639,6 +665,7 @@ const data = {
   chaos: { read: chaosRead != null, total: (chaosRead || []).length, elsewhere: chaosElsewhere },
   ties,
   offStreet,
+  club,
   // inside a home / a community program (2026-11-28): the Cycle's lines that name the household or the program by
   // id, kept beside the home and notice records (those are checked field for field against their own rows).
   // inHome[household id] = { inn, look: sex and age band of each member in the Members order }; inProg[hood|name] = { id, inn }.

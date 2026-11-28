@@ -159,6 +159,7 @@ body.inside #top, body.inside #tags > :not(.itag) { display: none; }
 #person .parts { display: flex; flex-wrap: wrap; gap: 6px; }
 #person .parts button { padding: 6px 12px; font-size: 12px; }
 #person .parts button.on { background: var(--ink); color: #0b0d1a; }
+#person pre.page { font: 11px/1.35 ui-monospace, Menlo, monospace; white-space: pre; overflow-x: auto; margin: 6px 0; }
 #person .said { font: italic 400 15px/1.3 var(--story); margin: 2px 0 4px; }
 #note { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); max-width: 34ch; text-align: center; font: italic 400 18px/1.4 var(--story); }
 @media (max-width: 720px) { #top { flex-wrap: nowrap; flex-direction: column; } #keys { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; max-width: 100%; padding-bottom: 6px; padding-right: 36px; box-sizing: border-box; scrollbar-width: none; pointer-events: auto; -webkit-overflow-scrolling: touch; -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 44px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 44px), transparent); } #keys::-webkit-scrollbar { display: none; } #keys button { flex-shrink: 0; } #bMore { order: -1; } #keys.open { flex-wrap: wrap; overflow: visible; -webkit-mask-image: none; mask-image: none; padding-right: 0; } }
@@ -266,7 +267,7 @@ function withLine(p) {
 }
 var DBG = window.WV_DEBUG || null; // look-test hook: { cam: [x,y,z], look: [x,y,z], t0: seconds, hide: true, manual: true (the clock only moves on __wv.step(dt)), follow: { who: name or index, off: [x,y,z], aim: height } }
 if (DBG && DBG.hide) document.body.classList.add('bare');
-if (DBG) window.__wv = { goInside: function (bi, w) { goInside(bi, w); }, goHome: function (k, w) { goHome(k, w); }, goProg: function (ni, li, w) { var a = world.notes[ni]; goProg(a, a.nt.list[li], w); }, get inside() { return inside; }, get world() { return world; }, get camera() { return camera; }, get data() { return DATA; }, get state() { return { labels: labels, visiting: !!visiting, bizView: !!bizView, busy: busy, walking: walking }; }, WALK: WALK, home: function (hh) { openHome(hh); }, map: function () { $('bPlaces').click(); }, nums: function () { startNums(); }, note: function (i) { if (world && world.notes[i]) startNote(world.notes[i]); }, withLine: function (p) { return withLine(p); }, visit: function (id) { if (BYID[id]) startVisit(BYID[id].d); }, step: function (dt) { if (!world || busy) return false; step(dt); if (frame++ % 6 === 0) pickNames(); placeNames(); placeChaos(); placeNotes(); draw(); return true; } };
+if (DBG) window.__wv = { spotsAt: function () { var w = window.innerWidth, h = window.innerHeight; return inside.spots.map(function (sp) { IV.set(sp.x, sp.y, sp.z).project(camera); return [Math.round((IV.x * 0.5 + 0.5) * w), Math.round((-IV.y * 0.5 + 0.5) * h), +IV.z.toFixed(3)]; }); }, locker: function (i) { clubLocker(i); }, roster: function () { clubRoster(); }, goInside: function (bi, w) { goInside(bi, w); }, goHome: function (k, w) { goHome(k, w); }, goProg: function (ni, li, w) { var a = world.notes[ni]; goProg(a, a.nt.list[li], w); }, get inside() { return inside; }, get world() { return world; }, get camera() { return camera; }, get data() { return DATA; }, get state() { return { labels: labels, visiting: !!visiting, bizView: !!bizView, busy: busy, walking: walking }; }, WALK: WALK, home: function (hh) { openHome(hh); }, map: function () { $('bPlaces').click(); }, nums: function () { startNums(); }, note: function (i) { if (world && world.notes[i]) startNote(world.notes[i]); }, withLine: function (p) { return withLine(p); }, visit: function (id) { if (BYID[id]) startVisit(BYID[id].d); }, step: function (dt) { if (!world || busy) return false; step(dt); if (frame++ % 6 === 0) pickNames(); placeNames(); placeChaos(); placeNotes(); draw(); return true; } };
 var DEF = { wall: 'stucco', tone: [30, 0.15, 0.5], h: [4, 9], w: [6, 11], gap: [0.6, 2.1], lit: 0.45, fill: 'box', trees: 0, slope: 0, neon: 0, set: [] };
 
 // ---------- seeded random ----------
@@ -1545,7 +1546,8 @@ function listPeople() {
 }
 // what is under a tap: the nearest person or business sign/front, judged on screen
 function pick(px, py) {
-  if (!world || busy || inside) return;
+  if (inside) { insidePick(px, py); return; }
+  if (!world || busy) return;
   var W = world, w = window.innerWidth, h = window.innerHeight, k = h / (2 * Math.tan(camera.fov * Math.PI / 360)), best = null, bestScore = 1;
   function test(x, y, z, rad, far, minPx, weight, obj) {
     V.set(x, y, z).project(camera); if (V.z > 1) return;
@@ -1587,10 +1589,11 @@ function startBiz(bi) {
   if (b.key) lines.push('Key people: ' + b.key + '.');
   $('pName').textContent = b.n; $('pMeta').textContent = ''; lines.forEach(function (l, i) { if (i) $('pMeta').appendChild(document.createElement('br')); $('pMeta').appendChild(document.createTextNode(l)); });
   $('pBio').hidden = true; body.textContent = '';
-  if (b.inn) {
+  var cl = (DATA.club || {})[b.id];
+  if (b.inn || cl) {
     var inIds = {}, inN = 0; (b.inn || []).forEach(function (r) { if (!inIds[r.id]) { inIds[r.id] = 1; inN++; } });
     var gi = mk('button', 'Go inside'); gi.type = 'button'; gi.addEventListener('click', function () { goInside(bi); });
-    var gp = mk('p'); gp.appendChild(gi); gp.appendChild(mk('span', ' ' + inN + (inN === 1 ? ' person names this place in their week.' : ' people name this place in their week.'), 'quiet')); body.appendChild(gp);
+    var gp = mk('p'); gp.appendChild(gi); gp.appendChild(mk('span', (cl ? ' The locker room: ' + cl.lockers.length + ' lockers and the roster board.' : '') + (inN ? ' ' + inN + (inN === 1 ? ' person names this place in their week.' : ' people name this place in their week.') : ''), 'quiet')); body.appendChild(gp);
   }
   if (b.keyP) { section(body, 'Key people'); var kl = mk('ul'); b.keyP.forEach(function (m) { var li = mk('li'), ent = BYID[m.id]; if (ent) { var bt = mk('button', m.n, 'link'); bt.type = 'button'; bt.addEventListener('click', function () { go(ent.h, 0, ent.d); }); li.appendChild(bt); } else li.appendChild(mk('span', m.n, 'quiet')); kl.appendChild(li); }); body.appendChild(kl); }
   var staff = b.staff || [];
@@ -1653,7 +1656,8 @@ function leaveInside() {
 }
 function goInside(bi, part) { // a business
   var b = world && world.H.biz[bi]; if (!b) return;
-  enterPlace({ id: b.id, n: b.n, s: b.s, inn: b.inn, staff: b.staff, kind: 'biz', hostTitle: 'Behind the counter', hostWord: 'works here', back: function () { startBiz(bi); } }, part);
+  var cl = (DATA.club || {})[b.id]; // a club's building opens on its locker room: the lockers are furniture, a body still needs a line
+  enterPlace({ id: b.id, n: b.n, s: b.s, inn: b.inn, staff: b.staff, kind: cl ? 'club' : 'biz', club: cl, hostTitle: cl ? '' : 'Behind the counter', hostWord: 'works here', back: function () { startBiz(bi); } }, part);
 }
 function goHome(hk, part) { // a household: the members are at home
   var H = world && world.H, hm = H && H.homes[hk], hin = hm && (DATA.inHome || {})[hm.hh] || {}; if (!hm) return;
@@ -1667,7 +1671,7 @@ function goProg(a, it, part) { // a community program
 }
 function enterPlace(b, part) {
   var W = world; if (!W || !b) return;
-  var w = part != null ? part : insidePart(b); if (w == null) return; // no line names the place: there is no room to show
+  var w = part != null ? part : insidePart(b); if (w == null) { if (!b.club) return; w = -1; } // no line names the place: there is no room to show (a locker room has its lockers)
   var keepView = bizView; leaveInside(); if (walking) setWalk(false);
   var who = insideWho(b, w), COUNTER = b.kind === 'biz';
   var hue = sectorHue(b.s), rr = rng(hash(b.id + '|inside')), root = new THREE.Group(), ticks = [], Y = IN_Y, HWID = 5.2;
@@ -1681,7 +1685,8 @@ function enterPlace(b, part) {
   });
   units.sort(function (a, c) { return c.length - a.length; });
   var ROWS = Math.max(b.kind === 'home' ? 2 : 3, Math.ceil(units.length / 3)), STEP = 2.6, LEN = Math.max(3.2 + ROWS * STEP, 3.4 + who.staff.length * 1.3), ST = [[1, 2.1], [-1, 1.9], [-1, 3.8]], TALL = COUNTER; // tall tables at a business only
-  var recs = [], ties = [], tables = [];
+  var recs = [], ties = [], tables = [], spots = [], NL = b.club ? b.club.lockers.length : 0, LW = 0.58, L0 = -4.6;
+  if (NL) LEN = Math.max(LEN, -L0 + NL * LW + 0.8);
   function spot(i) { return i === 2 ? [-1, 0.7] : ST[i % 3]; } // the near corner by the wall is out of the view: the third of the first row stands in the middle
   function rec(o, s, lane, z, post) {
     var d = { n: o.n, id: o.id, g: o.g, ab: o.ab || 'adult' };
@@ -1738,6 +1743,25 @@ function enterPlace(b, part) {
   shelfTex.wrapS = THREE.RepeatWrapping; shelfTex.repeat.set(Math.max(1, Math.round(CLEN / 4)), 1);
   var shelfM = new THREE.MeshBasicMaterial({ map: shelfTex, color: 0xbbbbbb }); shelfM.userData.own = true;
   var shelf = new THREE.Mesh(new THREE.PlaneGeometry(CLEN, 2.0), shelfM); shelf.rotation.y = -Math.PI / 2; shelf.position.set(HWID - 0.11, Y + 1.9, cz); root.add(shelf);
+  } else if (b.club) {
+    // lockers down the wall, one per player on the roster, the name on the plate; then the roster board by the door
+    var lockM = lam(0x2b2f3a), innerM = lam(0x12141a); col.setHSL(hue / 360, 0.55, 0.42); var kitM = lam(col.clone());
+    b.club.lockers.forEach(function (pl, i) {
+      var z = L0 - (i + 0.5) * LW;
+      slab(0.55, 2.3, LW - 0.06, HWID - 0.38, 1.3, z, lockM); slab(0.06, 1.5, LW - 0.16, HWID - 0.68, 1.15, z, innerM); slab(0.05, 0.7, LW - 0.26, HWID - 0.72, 1.35, z, kitM);
+      var pm = new THREE.MeshBasicMaterial({ map: canvasTex(256, 64, function (g2, cw, ch) { g2.fillStyle = '#e9e4d6'; g2.fillRect(0, 0, cw, ch); g2.fillStyle = '#15171f'; g2.textAlign = 'center'; g2.textBaseline = 'middle'; var fs = 34; g2.font = '600 ' + fs + 'px sans-serif'; while (fs > 14 && g2.measureText(pl.n).width > cw - 14) { fs -= 2; g2.font = '600 ' + fs + 'px sans-serif'; } g2.fillText(pl.n, cw / 2, ch / 2 + 1); }) }); pm.userData.own = true;
+      var plate = new THREE.Mesh(new THREE.PlaneGeometry(LW - 0.08, 0.15), pm); plate.rotation.y = -Math.PI / 2; plate.position.set(HWID - 0.67, Y + 2.2, z); root.add(plate);
+      spots.push({ k: 'locker', i: i, x: HWID - 0.6, y: Y + 1.4, z: z });
+    });
+    slab(0.5, 0.08, NL * LW, HWID - 1.6, 0.55, L0 - NL * LW / 2, lam(0x6b4a30)); slab(0.4, 0.4, NL * LW - 0.6, HWID - 1.6, 0.33, L0 - NL * LW / 2, lam(0x25222c));
+    var rbM = new THREE.MeshBasicMaterial({ map: canvasTex(512, 320, function (g2, cw, ch) {
+      g2.fillStyle = '#f1ede1'; g2.fillRect(0, 0, cw, ch); g2.fillStyle = '#15171f'; g2.font = '700 34px sans-serif'; g2.fillText('ROSTER', 18, 42); g2.fillRect(18, 54, cw - 36, 3);
+      var per = Math.ceil(NL / 2); g2.font = '500 ' + (per > 10 ? 15 : 22) + 'px sans-serif';
+      b.club.lockers.forEach(function (pl, i) { g2.fillText(pl.n, 18 + Math.floor(i / per) * 250, 82 + (i % per) * ((ch - 90) / per)); });
+    }) }); rbM.userData.own = true;
+    var rboard = new THREE.Mesh(new THREE.PlaneGeometry(2.5, 1.56), rbM); rboard.rotation.y = -Math.PI / 2; rboard.position.set(HWID - 0.12, Y + 1.85, -2.9); root.add(rboard);
+    slab(0.04, 1.66, 2.6, HWID - 0.07, 1.85, -2.9, lam(0x4a3626));
+    spots.push({ k: 'board', x: HWID - 0.15, y: Y + 1.85, z: -2.9 });
   } else if (b.kind === 'home') {
     col.setHSL(((hue + 150) % 360) / 360, 0.3, 0.3); var sofaM = lam(col.clone());
     slab(0.95, 0.45, 2.3, 4.5, 0.4, -3.2, sofaM); slab(0.25, 0.85, 2.3, 4.95, 0.6, -3.2, sofaM); slab(0.95, 0.62, 0.22, 4.5, 0.5, -2.0, sofaM); slab(0.95, 0.62, 0.22, 4.5, 0.5, -4.4, sofaM);
@@ -1776,7 +1800,7 @@ function enterPlace(b, part) {
     return t;
   });
   if (world) world.root.visible = false;
-  inside = { b: b, w: w, root: root, ticks: ticks, tags: tags, recs: recs, t: 0, len: LEN, vw: 0, vh: 0 };
+  inside = { b: b, w: w, root: root, ticks: ticks, tags: tags, recs: recs, spots: spots, who: who, t: 0, len: LEN, vw: 0, vh: 0 };
   bizView = keepView || bizView || { s: 1, z: W.z, cx: 0, cy: 3, cz: W.z, lx: 0, ly: 2, lz: W.z - 10 };
   document.body.classList.add('visit'); document.body.classList.add('inside'); CARDS.forEach(function (s) { setCard(s, null); }); CHIPS.forEach(function (s) { setChip(s, null); });
   insidePanel(who, behind);
@@ -1803,8 +1827,46 @@ function insidePanel(who, behind) {
     var sl = mk('ul'); who.rest.forEach(function (o) { var li = mk('li'), bx = mk('div'); li.appendChild(bx); person(bx, o); if (o.role) bx.appendChild(mk('span', ' · ' + o.role, 'quiet')); sl.appendChild(li); }); body.appendChild(sl);
     body.appendChild(mk('p', 'No line of theirs names this place ' + (I.w >= 0 ? PART_HERE[I.w].toLowerCase() : 'this week') + ', so they are not in the room.', 'pmeta'));
   }
+  if (b.club) {
+    var rb = mk('button', 'Roster board'); rb.type = 'button'; rb.addEventListener('click', clubRoster); out.parentNode.appendChild(document.createTextNode(' ')); out.parentNode.appendChild(rb);
+    clubList(body, 'Lockers (' + b.club.lockers.length + ')', b.club.lockers, true);
+    body.appendChild(mk('p', 'A locker is there for each player whose role names the club. A player is in the room only when a line of theirs names the building.', 'pmeta'));
+  }
   body.appendChild(mk('p', 'Who is in the room, when, and with whom is the week’s own record. The room and where anyone stands in it are drawn.', 'pmeta'));
   $('person').hidden = false; $('person').scrollTop = 0;
+}
+// ---- the locker room: lockers and the roster board (builder 2026-11-28) ----
+function clubList(body, title, list, lockers) {
+  if (!list.length) return; section(body, title); var ul = mk('ul');
+  list.forEach(function (o, i) {
+    var li = mk('li'), bt = mk('button', o.n, 'link'), ent = BYID[o.id]; bt.type = 'button';
+    if (lockers) bt.addEventListener('click', function () { clubLocker(i); }); else if (ent) bt.addEventListener('click', function () { go(ent.h, 0, ent.d); });
+    li.appendChild(lockers || ent ? bt : mk('span', o.n)); if (o.role) li.appendChild(mk('span', ' · ' + o.role, 'quiet')); ul.appendChild(li);
+  });
+  body.appendChild(ul);
+}
+function clubBack(body) { var bk = mk('button', 'Back to the locker room', 'link'); bk.type = 'button'; bk.addEventListener('click', function () { insidePanel(inside.who); }); body.appendChild(mk('p')).appendChild(bk); }
+function clubLocker(i) {
+  var I = inside, b = I && I.b, pl = b && b.club && b.club.lockers[i], body = $('pBody'); if (!pl) return;
+  $('pName').textContent = pl.n; $('pMeta').textContent = (pl.role || 'No role on record') + ' · locker at ' + b.n; body.textContent = ''; clubBack(body);
+  var ent = BYID[pl.id]; if (ent) { var wk = mk('button', 'Their week on the street', 'link'); wk.type = 'button'; wk.addEventListener('click', function () { go(ent.h, 0, ent.d); }); body.appendChild(mk('p')).appendChild(wk); }
+  if (pl.page) { body.appendChild(mk('pre', pl.page, 'page')); body.appendChild(mk('p', 'The player\u2019s own data page as held, its verification footer left off.', 'pmeta')); }
+  else body.appendChild(mk('p', 'No data page is held for this player.', 'pmeta'));
+  $('person').scrollTop = 0;
+}
+function clubRoster() {
+  var I = inside, b = I && I.b, c = b && b.club, body = $('pBody'); if (!c) return;
+  $('pName').textContent = b.n + ' roster'; $('pMeta').textContent = 'The roster board · ' + world.H.name; body.textContent = ''; clubBack(body);
+  clubList(body, 'Lockers (' + c.lockers.length + ')', c.lockers, true);
+  clubList(body, 'Coaches and staff (' + c.staff.length + ')', c.staff, false);
+  clubList(body, 'On the payroll, the role names another club (' + c.other.length + ')', c.other, false);
+  body.appendChild(mk('p', 'Everyone active on the game clock on this club\u2019s payroll, each role as the ledger holds it.', 'pmeta'));
+  $('person').scrollTop = 0;
+}
+function insidePick(px, py) { // a tap on a locker or on the board
+  var I = inside, w = window.innerWidth, h = window.innerHeight, best = null, bd = 1e9;
+  (I.spots || []).forEach(function (sp) { IV.set(sp.x, sp.y, sp.z).project(camera); if (IV.z > 1) return; var dx = (IV.x * 0.5 + 0.5) * w - px, dy = (-IV.y * 0.5 + 0.5) * h - py, d = Math.sqrt(dx * dx + dy * dy); if (d < bd) { bd = d; best = sp; } });
+  if (best && bd < 70) { if (best.k === 'board') clubRoster(); else clubLocker(best.i); }
 }
 function insideStep(dt) {
   var I = inside, w = window.innerWidth, h = window.innerHeight, wide = w > 720, i;

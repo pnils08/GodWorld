@@ -115,6 +115,29 @@ function checkWorldView(build, sources, engine, secondBuild, reports = []) {
   if (build.SIM_YEAR !== simYear) fail('year', 'SIM_YEAR', `expected engine year ${simYear}, got ${build.SIM_YEAR}`);
   const ledger = index(sources.ledger, 'POPID', 'Simulation_Ledger');
   const businesses = index(sources.businesses, 'BIZ_ID', 'Business_Ledger');
+  // CLUB (2026-11-28): the roster board holds exactly the Active game-clock ledger rows on the club's payroll, once
+  // each, role verbatim; a locker's page is lines of that player's own data page.
+  {
+    let pages = {}; try { pages = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'output', 'player_truesource_mirror.json'), 'utf8')); } catch (_) { pages = {}; }
+    const club = build.data?.club || {}; let nLock = 0, nAll = 0;
+    for (const [bid, c] of Object.entries(club)) {
+      if (!businesses.has(bid)) { fail('club', bid, 'not a business on the ledger'); continue; }
+      const want = new Map(); for (const [id, L] of ledger) if (String(L.EmployerBizId || '').trim() === bid && String(L.Status || '').trim() === 'Active' && String(L.ClockMode || '').trim() === 'GAME') want.set(id, L);
+      const all = [...(c.lockers || []), ...(c.staff || []), ...(c.other || [])], seen = new Set();
+      for (const e of all) {
+        const L = want.get(e.id);
+        if (!L) { fail('club', bid, `${e.id} is on the board and is not Active on the game clock there`); continue; }
+        if (seen.has(e.id)) fail('club', bid, `${e.id} is on the board twice`); seen.add(e.id);
+        if (e.role !== String(L.RoleType || '').trim()) fail('club', bid, `${e.id} role shown "${e.role}"`);
+        if (e.n !== nameOf(L)) fail('club', bid, `${e.id} shown as "${e.n}"`);
+        if (e.page) { const src = new Set(String(pages[e.id]?.content || '').split('\n')); const bad = e.page.split('\n').find(l => !src.has(l)); if (bad !== undefined) fail('club', bid, `${e.id} page line not on their data page: ${bad.slice(0, 50)}`); }
+      }
+      for (const id of want.keys()) if (!seen.has(id)) fail('club', bid, `${id} is Active on the game clock there and not on the board`);
+      for (const e of c.staff || []) if ((c.lockers || []).some(l => l.id === e.id)) fail('club', bid, `${e.id} has a locker and is staff`);
+      nLock += (c.lockers || []).length; nAll += all.length;
+    }
+    if (nAll) reports.push(`CLUB ${Object.keys(club).length} clubs: ${nLock} lockers, ${nAll} on the roster boards, each a ledger row`);
+  }
   const households = index(sources.households, 'HouseholdId', 'Household_Ledger');
   const life = arr(sources.life, 'LifeHistory_Log').filter(r => String(r.Cycle) === String(build.CYCLE) && r.EventText && !/^CareerState/.test(r.EventTag || ''));
   const reflections = arr(sources.reflections, 'Reflection_Intake');

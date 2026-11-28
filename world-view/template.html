@@ -1749,14 +1749,14 @@ function enterPlace(b, part) {
     b.club.lockers.forEach(function (pl, i) {
       var z = L0 - (i + 0.5) * LW;
       slab(0.55, 2.3, LW - 0.06, HWID - 0.38, 1.3, z, lockM); slab(0.06, 1.5, LW - 0.16, HWID - 0.68, 1.15, z, innerM); slab(0.05, 0.7, LW - 0.26, HWID - 0.72, 1.35, z, kitM);
-      var pm = new THREE.MeshBasicMaterial({ map: canvasTex(256, 64, function (g2, cw, ch) { g2.fillStyle = '#e9e4d6'; g2.fillRect(0, 0, cw, ch); g2.fillStyle = '#15171f'; g2.textAlign = 'center'; g2.textBaseline = 'middle'; var fs = 34; g2.font = '600 ' + fs + 'px sans-serif'; while (fs > 14 && g2.measureText(pl.n).width > cw - 14) { fs -= 2; g2.font = '600 ' + fs + 'px sans-serif'; } g2.fillText(pl.n, cw / 2, ch / 2 + 1); }) }); pm.userData.own = true;
+      var pm = new THREE.MeshBasicMaterial({ map: canvasTex(256, 64, function (g2, cw, ch) { g2.fillStyle = '#e9e4d6'; g2.fillRect(0, 0, cw, ch); g2.fillStyle = '#15171f'; g2.textAlign = 'center'; g2.textBaseline = 'middle'; var fs = 34; g2.font = '600 ' + fs + 'px sans-serif'; while (fs > 14 && g2.measureText(pl.n).width > cw - 14) { fs -= 2; g2.font = '600 ' + fs + 'px sans-serif'; } g2.fillText(pl.n, cw / 2, ch / 2 + 1); }), color: 0xb8b8b8 }); pm.userData.own = true;
       var plate = new THREE.Mesh(new THREE.PlaneGeometry(LW - 0.08, 0.15), pm); plate.rotation.y = -Math.PI / 2; plate.position.set(HWID - 0.67, Y + 2.2, z); root.add(plate);
       spots.push({ k: 'locker', i: i, x: HWID - 0.6, y: Y + 1.4, z: z });
     });
     slab(0.5, 0.08, NL * LW, HWID - 1.6, 0.55, L0 - NL * LW / 2, lam(0x6b4a30)); slab(0.4, 0.4, NL * LW - 0.6, HWID - 1.6, 0.33, L0 - NL * LW / 2, lam(0x25222c));
     var rbM = new THREE.MeshBasicMaterial({ map: canvasTex(512, 320, function (g2, cw, ch) {
-      g2.fillStyle = '#f1ede1'; g2.fillRect(0, 0, cw, ch); g2.fillStyle = '#15171f'; g2.font = '700 34px sans-serif'; g2.fillText('ROSTER', 18, 42); g2.fillRect(18, 54, cw - 36, 3);
-      var per = Math.ceil(NL / 2); g2.font = '500 ' + (per > 10 ? 15 : 22) + 'px sans-serif';
+      g2.fillStyle = '#1d2b26'; g2.fillRect(0, 0, cw, ch); g2.fillStyle = '#e6dfc8'; g2.font = '700 34px sans-serif'; g2.fillText('ROSTER', 18, 42); g2.fillRect(18, 54, cw - 36, 3);
+      var per = Math.ceil(NL / 2); g2.font = '600 ' + (per > 10 ? 17 : 24) + 'px sans-serif';
       b.club.lockers.forEach(function (pl, i) { g2.fillText(pl.n, 18 + Math.floor(i / per) * 250, 82 + (i % per) * ((ch - 90) / per)); });
     }) }); rbM.userData.own = true;
     var rboard = new THREE.Mesh(new THREE.PlaneGeometry(2.5, 1.56), rbM); rboard.rotation.y = -Math.PI / 2; rboard.position.set(HWID - 0.12, Y + 1.85, -2.9); root.add(rboard);

@@ -77,3 +77,5 @@ pointers:
 - 2026-11-28 (research-build) — Per write model C115–C117: Sonnet 42 pieces avg 853 words, Grok 12 / 439, Luna 5.6 12 / 572, Haiku 4 / 777. Grade 93–100% except Luna 5.6 70%; the grade checks opening, purpose, length, not depth. List price per M in/out: Haiku 0.10/0.50, Grok 1.25/2.50, Sonnet 2/10.
 - 2026-11-28 (research-build) — Mason on Haiku wake 1 (Grok wrote): kitchen-workplace story, 4 interviewed, 706 words, vs live Oaks-fan story, 2 interviewed, 377. Haiku made 3 lookups in one scratch run, 0 on the test day. Not gated; scene details unchecked.
 - 2026-11-28 (research-build) — Celeste on Haiku wake 1 (Grok wrote): UNDOCKED rooms, 2 lookups, 4 interviewed, 452 words, vs live Fruitvale rent story, 1 interviewed, 341. Not gated; claims in the piece unchecked. Noah's day refused by the guard (slice builder writes to the live folder).
+- 2026-11-28 (research-build) — Builder read Mason's Haiku-planned piece: "the last Mason piece was better than the original". Celeste's piece sent on Discord; his read of it next. P2 holds on one sample for Mason.
+

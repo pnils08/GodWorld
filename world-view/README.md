@@ -37,6 +37,28 @@ Builder 2026-11-14, on the sheet review: "lets record these as items to add and 
 
 Left out: `Youth_Events` (no row since C102; `dumpBeatTabs.js` already leaves it out as dead by ruling) and the `Transit_Metrics` Corridor rows (no Neighborhood column, so a corridor on a street would be a guess).
 
+## The work list (builder 2026-11-27)
+
+Builder 2026-11-27, on the list put to him after the inside view: "I want these all if I'm being honest , repairs , new code , ideas ? Let's save and log this as the world-view work and start working through it , I'm here when judgement is needed , take the work as it suits the context and we can always hand off when a new arm better served Fresh, use sub agents when helpful , agy for adverse". Carried by engine-sheet from 2026-11-27. Counts are the sandbox week of stage 86 (scratch dump); the live C117 week has no placed rows.
+
+| # | Kind | Item | Count / evidence | State |
+|---|---|---|---|---|
+| R1 | repair | Staff disagree: the inside view and the business panel take staff from the ledger's `EmployerBizId`; the street (`p.wk`) takes them from `Employment_Roster`. West Side Cafe BIZ-00048: 1 by the ledger, 0 active roster rows | read both writers before choosing | open |
+| R2 | repair | Placed moments at a business on no street are lost | 10 of 324 rows | open |
+| R3 | repair | Two people with events and no place on the page (`missing-person` POP-01253, POP-01254) on the scratch week | may be the scratch dump against a newer ledger snapshot | open |
+| R4 | repair | A person's day is rarely seen on the street (nobody crosses the road) | 1 seen in 600 s (§A person's day) | open |
+| R5 | read | First live placed week: the live dump has had no `PlaceId` / `WithPopId` columns; the page falls back to tags | C118 Sun 2026-11-29 | open |
+| N1 | new | Inside a home: moments at a household (`place:<HH id>`) | 74 rows | open |
+| N2 | new | Inside a program: moments at a community program (`place:PRG-…`) | 107 rows | open |
+| N3 | new | A moment with a person and no place: the two together on the street with the line | 409 rows | open |
+| N4 | new | A bond-called moment marked on the pair (`bond:called`) | 683 rows | open |
+| N5 | new | Hospital stays, arrests, court cases: `Hospital_Ledger`, `Judicial_Ledger`, `Care_Justice_Census` are dumped and unread by `build.js` | what the street draws from them is the builder's | open |
+| N6 | new | Dial moves on a person's card: `Dial_Moves` is dumped and unread | — | open |
+| I1 | idea | Seats: a sitting pose (`life-people.js` has none) | — | open |
+| I2 | idea | A room per kind of place (bar, shop, congregation, club) | one room shape today | open |
+| I3 | idea | Regulars: a citizen's own pick (`Spot_Picks`) marked in the room | tab is header-only; not in the dump | waits on the first pick |
+| I4 | idea | Walk in from the street: tap the door; people seen going in | — | open |
+
 ## Builder rulings (2026-11-10)
 
 - Layout latitude: "The landmass doesn't need to be a 1 for 1 with real Oakland, who you set the hood parcel and where landmarks appear is your call based on fit." Where a street runs and where a set piece stands are drawing choices; names and character still come from canon.

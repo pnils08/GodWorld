@@ -627,7 +627,86 @@ function callModel(client, system, messages) {
 // Task 2.5.5 tool loop. Returns the parsed response body.
 // opts.timeoutMs (civic.47 M1): abort a request that runs past it — the
 // default is none, as before.
+// builder 2026-11-28: "I want to start making use of the $100 a month credit". GODWORLD_CLAUDE_DIRECT=1 sends every
+// anthropic/* model the loop asks for to the Anthropic Messages API on ANTHROPIC_API_KEY (the Claude subscription's
+// credits, same org); every other model stays on OpenRouter. The loop keeps speaking OpenAI-shape — this adapter
+// converts the request out and the reply back, so the tool loop, the traces and the callers do not change. Off by default.
+// Not carried over: the reasoning-effort field (seatReasoning) and OpenRouter's usage accounting (billedUsd stays null).
+function claudeDirect(model) { return process.env.GODWORLD_CLAUDE_DIRECT === '1' && /^anthropic\//.test(String(model || '')); }
+function anthropicModelId(model) { return String(model).replace(/^anthropic\//, '').replace(/(\d)\.(\d)/g, '$1-$2'); }
+function toAnthropicMessages(messages) {
+  const out = []; let system = '';
+  for (const m of messages) {
+    if (m.role === 'system') { system += (system ? '\n\n' : '') + String(m.content || ''); continue; }
+    if (m.role === 'tool') {
+      const block = { type: 'tool_result', tool_use_id: m.tool_call_id, content: String(m.content == null ? '' : m.content) };
+      const last = out[out.length - 1];
+      if (last && last.role === 'user' && Array.isArray(last.content) && last.content.every(b => b.type === 'tool_result')) last.content.push(block);
+      else out.push({ role: 'user', content: [block] });
+      continue;
+    }
+    if (m.role === 'assistant') {
+      const blocks = [];
+      if (m.content) blocks.push({ type: 'text', text: String(m.content) });
+      for (const tc of m.tool_calls || []) {
+        let input = {}; try { input = JSON.parse((tc.function && tc.function.arguments) || '{}'); } catch (_) {}
+        blocks.push({ type: 'tool_use', id: tc.id, name: tc.function.name, input });
+      }
+      out.push({ role: 'assistant', content: blocks.length ? blocks : [{ type: 'text', text: '(no reply)' }] });
+      continue;
+    }
+    out.push({ role: 'user', content: String(m.content == null ? '' : m.content) });
+  }
+  return { system, messages: out };
+}
+function callAnthropicDirect(payloadObj, opts) {
+  if (!process.env.ANTHROPIC_API_KEY) return Promise.reject(new Error('ANTHROPIC_API_KEY not set'));
+  const { system, messages } = toAnthropicMessages(payloadObj.messages || []);
+  const body = { model: anthropicModelId(payloadObj.model), max_tokens: payloadObj.max_tokens || 4096, messages };
+  if (system) body.system = system;
+  if (payloadObj.tools && payloadObj.tools.length) {
+    body.tools = payloadObj.tools.map(t => ({ name: t.function.name, description: t.function.description || '', input_schema: t.function.parameters || { type: 'object', properties: {} } }));
+    if (payloadObj.tool_choice === 'required') body.tool_choice = { type: 'any' };
+  }
+  const payload = JSON.stringify(body);
+  const timeoutMs = (opts && opts.timeoutMs) || 240000;
+  const once = () => new Promise((resolve, reject) => {
+    const req = https.request({
+      hostname: 'api.anthropic.com', path: '/v1/messages', method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Content-Length': Buffer.byteLength(payload),
+        'x-api-key': process.env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01' }
+    }, (res) => {
+      let data = '';
+      res.on('data', c => (data += c));
+      res.on('end', () => {
+        let j; try { j = JSON.parse(data); } catch (e) { return reject(new Error('Anthropic parse: ' + e.message + ' | ' + data.slice(0, 300))); }
+        if (j.type === 'error' || j.error) { const err = new Error('Anthropic: ' + ((j.error && j.error.message) || data.slice(0, 300))); err.status = res.statusCode; return reject(err); }
+        resolve(j);
+      });
+    });
+    req.on('error', reject);
+    req.setTimeout(timeoutMs, () => req.destroy(new Error('Anthropic: no response within ' + timeoutMs + 'ms')));
+    req.write(payload); req.end();
+  });
+  return (async () => {
+    let j;
+    for (let attempt = 0; ; attempt++) {
+      try { j = await once(); break; }
+      catch (e) { if (attempt < 3 && (e.status === 429 || e.status === 529 || e.status === 500 || /ECONNRESET|no response within/.test(e.message))) { await new Promise(r => setTimeout(r, 2000 * (attempt + 1))); continue; } throw e; }
+    }
+    const blocks = j.content || [];
+    const text = blocks.filter(b => b.type === 'text').map(b => b.text).join('');
+    const toolCalls = blocks.filter(b => b.type === 'tool_use').map(b => ({ id: b.id, type: 'function', function: { name: b.name, arguments: JSON.stringify(b.input || {}) } }));
+    const u = j.usage || {};
+    const message = { role: 'assistant', content: text };
+    if (toolCalls.length) message.tool_calls = toolCalls;
+    return { choices: [{ message, finish_reason: j.stop_reason === 'max_tokens' ? 'length' : (toolCalls.length ? 'tool_calls' : 'stop') }],
+      usage: { prompt_tokens: (u.input_tokens || 0) + (u.cache_read_input_tokens || 0) + (u.cache_creation_input_tokens || 0), completion_tokens: u.output_tokens || 0 } };
+  })();
+}
+
 function callOpenRouterRaw(payloadObj, opts) {
+  if (claudeDirect(payloadObj.model)) return callAnthropicDirect(payloadObj, opts);
   const timeoutMs = opts && opts.timeoutMs;
   // builder 2026-10-12: newer DeepSeek runs with its hidden reasoning off
   if (/^deepseek\/deepseek-v4/.test(payloadObj.model) && !payloadObj.reasoning) payloadObj = Object.assign({ reasoning: { enabled: false } }, payloadObj);

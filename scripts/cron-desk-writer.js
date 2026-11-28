@@ -1731,6 +1731,7 @@ async function main() {
         : BYLINE_POPID ? { popId: BYLINE_POPID, cycle }
         : (abPop ? { popId: abPop, cycle, dryNote: true } : null) });
     usageIn += r.usageIn; usageOut += r.usageOut; turns = 1 + r.trace.length;
+    if (typeof r.billedUsd === 'number') console.error('[writer] cost: $' + r.billedUsd.toFixed(4) + ' (' + r.usageIn + ' in, ' + r.usageOut + ' out)');
     if (SEAT_REASONING) console.error('[writer] thinking ' + SEAT_REASONING + ': ' + (r.thinkingOut || 0) + ' reasoning tokens of ' + r.usageOut + ' out');
     try {
       // codex pipeline.76 #6: one trace per seat — a desk+tag name was overwritten by the next

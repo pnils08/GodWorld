@@ -1737,6 +1737,7 @@ async function seatMorningPlan(asker, ask, model, maxTokens, cycle) {
     maxToolCalls: SEAT_MORNING_CALLS, maxTokens, timeoutMs: 180000, ...(seatReasoning() ? { body: { reasoning: { effort: seatReasoning() } } } : {}), toolset: nia ? [W.UNDOCKED_HISTORY_TOOL, W.OPENROUTER_TOOLS.find(t => t.function.name === 'citizen_lookup'), W.CANON_RECALL_TOOL]
       : W.OPENROUTER_TOOLS.concat([W.CANON_RECALL_TOOL, require('./workerAsk').askWorkerTool()], ACTIVE_WAKE_PACKAGE && ACTIVE_WAKE_PACKAGE.seatDossier === true ? [W.DOSSIER_TOOL] : [], ACTIVE_WAKE_PACKAGE && ACTIVE_WAKE_PACKAGE.seatMemory === true ? W.MEMORY_TOOLS.filter(t => t.function.name === 'memory_recall') : []), exec: nia ? niaExec : exec, traceResults: true });
   if (seatReasoning()) log('morning thinking ' + seatReasoning() + ': ' + (r.thinkingOut || 0) + ' reasoning tokens of ' + r.usageOut + ' out');
+  if (typeof r.billedUsd === 'number') log('morning cost: $' + r.billedUsd.toFixed(4) + ' (' + r.usageIn + ' in, ' + r.usageOut + ' out)');
   log('morning tools: ' + r.trace.length + ' call(s)' + (r.trace.length ? ' — ' + r.trace.map(c => c.tool + '(' + JSON.stringify(c.input).slice(0, 60) + ')').join('; ') : ''));
   SEAT_MORNING_TRACE = r.trace.map(({ resultHead, ...rest }) => rest);
   return { popId: asker.popid, name: asker.name, text: r.text,

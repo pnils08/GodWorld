@@ -12,7 +12,7 @@
  *   NODE_OPTIONS="--require /root/GodWorld/scripts/guard/nowrite.js" node scripts/<any>.js --dry-run ...
  *   (node children inherit NODE_OPTIONS, so a script that spawns node stays guarded)
  *
- * Allowed network: OpenRouter chat completions (POST); Supermemory search, list and GET; Google APIs GET and the
+ * Allowed network: OpenRouter chat completions and Anthropic messages (POST); Supermemory search, list and GET; Google APIs GET and the
  * token call. To let another read through, add it to netOk below; never widen it for a write.
  * Self-test: node scripts/guard/nowrite.selftest.js
  * With scripts/guard/bootswap.js (in-memory file swap) this is how boot tests run without touching a live file:
@@ -66,6 +66,7 @@ guardFs(fs.promises, 'open', [0], { async: true, open: true });
 function netOk(host, method, p) {
   host = String(host || '').toLowerCase(); method = String(method || 'GET').toUpperCase(); p = String(p || '/').split('?')[0];
   if (host === 'openrouter.ai') return method === 'POST' && p === '/api/v1/chat/completions';
+  if (host === 'api.anthropic.com') return method === 'POST' && p === '/v1/messages';   // the model call on the builder's own key (GODWORLD_CLAUDE_DIRECT, 2026-11-28)
   if (host.endsWith('supermemory.ai')) return method === 'GET' || (method === 'POST' && ['/v3/search', '/v4/search', '/v3/documents/list'].includes(p));
   if (host.endsWith('googleapis.com') || host === 'accounts.google.com') return method === 'GET' || (method === 'POST' && /\/token$/.test(p));
   return false;

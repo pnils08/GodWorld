@@ -211,7 +211,7 @@ assert.equal(packages['hal-richmond'].writerTools.maxToolCalls, 6);
 // "if taking out the voice file made her not sound like herself you can put it back" — it is back. The switch stays for any seat.
 assert.equal(packages['celeste-tran'].seatEssence, undefined);
 assert.equal(packages['celeste-tran'].seatFile, '.claude/agents/celeste-tran/SEAT.md');
-assert.equal(packagesApi.routeFor(packages['celeste-tran'], 'angle').model, 'x-ai/grok-4.3');
+assert.equal(packagesApi.routeFor(packages['celeste-tran'], 'angle').model, 'anthropic/claude-haiku-5.5');
 assert.throws(() => packagesApi.validatePackage('kai-marston', Object.assign({}, packages['kai-marston'], { seatEssence: true })), /seatEssence/);
 // pipeline.111 (builder 2026-11-24): thinking effort per seat — low/medium/high, only on a seat-file seat
 assert.throws(() => packagesApi.validatePackage('kai-marston', Object.assign({}, packages['kai-marston'], { seatReasoning: 'max' })), /seatReasoning/);
@@ -299,7 +299,7 @@ assert.equal(mason.active, true);
 assert.equal(mason.assignment.popid, 'POP-00160');
 assert.equal(mason.assignment.beatDomain, 'CULTURE');
 // pipeline.111 (builder 2026-11-22: "mason next"): morning on his writer's model, seat file, the fact reviewer.
-assert.equal(packagesApi.routeFor(mason, 'angle').model, 'x-ai/grok-4.3');
+assert.equal(packagesApi.routeFor(mason, 'angle').model, 'anthropic/claude-haiku-5.5');
 assert.equal(packagesApi.routeFor(mason, 'report').model, 'deepseek/deepseek-v4-flash-0731');
 assert.equal(mason.seatFile, '.claude/agents/mason-ortega/SEAT.md');
 assert.equal(mason.reviewProfile.articleContract.renderMode, 'SOURCE_BRIEF');
@@ -406,7 +406,7 @@ assert.equal(noah.version, 'NOAH-LEP2-2');
 assert.equal(noah.assignment.popid, 'POP-00157');
 assert.equal(noah.assignment.beatDomain, 'ENVIRONMENT');
 // pipeline.111 (builder 2026-11-23: "Same approach as the rest"): seat file, morning on his writer's model, the fact reviewer.
-assert.equal(packagesApi.routeFor(noah, 'angle').model, 'x-ai/grok-4.3');
+assert.equal(packagesApi.routeFor(noah, 'angle').model, 'anthropic/claude-haiku-5.5');
 assert.equal(noah.seatFile, '.claude/agents/noah-tan/SEAT.md');
 assert.equal(noah.reviewProfile.articleContract.renderMode, 'SOURCE_BRIEF');
 assert.deepStrictEqual(noah.reviewProfile.textureConditions, []);

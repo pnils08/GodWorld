@@ -35,7 +35,7 @@ pointers:
 | 3 | Noah's scratch day: his environment slice builder writes into the live folder, so the guard refuses it. Decide: make the builder honor the test folder, or skip him | rb | open — blocks Noah only |
 | 4 | The builder's read of the Mason and Celeste test pieces against the live ones | builder | waiting |
 | 5 | Design the model test from that read: which seats, which models at wake 1 and at writing, how many days each; the builder reads the pieces | rb | not started — waits on 4 |
-| 6 | If the builder rules it: wake 1 of the Grok seats (Mason, Celeste, Noah) to Haiku in `newsroom-wake-packages.json`; P Slayer already runs Haiku wake 1 + Grok writer | rb | not started — his word |
+| 6 | Wake 1 of the Grok seats to Haiku in `newsroom-wake-packages.json`: Mason, Celeste, Noah (Grok still writes them). Jax (freelance-firebrand) held: his Grok wake 1 is the builder's 11-24 ruling "grok 1 sonnet 2 and 3" | rb | done 2026-11-28 on his word; Jax waits on his say |
 
 ## Acceptance
 
@@ -79,4 +79,5 @@ pointers:
 - 2026-11-28 (research-build) — Celeste on Haiku wake 1 (Grok wrote): UNDOCKED rooms, 2 lookups, 4 interviewed, 452 words, vs live Fruitvale rent story, 1 interviewed, 341. Not gated; claims in the piece unchecked. Noah's day refused by the guard (slice builder writes to the live folder).
 - 2026-11-28 (research-build) — Builder read Mason's Haiku-planned piece: "the last Mason piece was better than the original". Celeste's piece sent on Discord; his read of it next. P2 holds on one sample for Mason.
 - 2026-11-28 (research-build) — Builder read Celeste's piece: "the runs using haiku for wake 1 read better". Celeste's UNDOCKED angle sits in her seat file and overlaps Nia's beat; he called it clever. P2 holds on one sample each for Mason and Celeste. No route changed yet.
+- 2026-11-28 (research-build) — Builder: "Switch all grok wake 1 to haiku, tell me which those are". Four seats had Grok on wake 1: Mason, Celeste, Noah, Jax. Switched the first three; routeFor reads Haiku, writers unchanged, packages test passes. Jax held (his 11-24 ruling). Live at their next runs.
 

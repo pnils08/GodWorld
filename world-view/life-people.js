@@ -329,7 +329,7 @@ LIFE.people = function (k, list) {
   // nobody starts on top of anybody: those who stay put are shuffled along until they have room
   list.forEach(function (p) { if (p.lead) { p.x = p.lead.x + p.ox; p.z = p.lead.z + p.oz; } });
   list.forEach(function (p) {
-    if (p.lead || p.amp) return;
+    if (p.lead || p.amp || p.fix) return;
     for (var tries = 0; tries < 8 && !free(p, p.z, Math.abs(p.x)); tries++) { p.z0 -= 1.15; p.z = p.z0; }
     list.forEach(function (o) { if (o.lead === p) o.z = p.z + o.oz; });
   });
@@ -427,6 +427,13 @@ LIFE.people = function (k, list) {
     if (tick++ % 6 === 0) { avoid(); if (links.length) meetTick(); }
     for (i = 0; i < n; i++) {
       p = list[i]; if (p.lead) continue;
+      if (p.fix) { // seated, or on the dance floor (the room put them there): they keep their place and their facing
+        if (!p.fix0) { p.fix0 = 1; p.yaw = p.fyaw; }
+        p.x = p.fx; p.z = p.fz; p.v = 0; p.st = 0; p.vx = 0;
+        p.yawT = p.fyaw + (p.dance ? 0.55 * Math.sin(simT * 0.7 + p.seed) : 0);
+        p.gest = p.chat ? smooth(0.5 + 0.8 * Math.sin(simT * 0.33 + p.seed)) : 0;
+        turnAndStep(p, h, 0); continue;
+      }
       var hold = !!p.hold, z0 = p.z, x0 = p.x;
       if (p.st === 1) {
         var rem = (p.tz - p.z) * p.dir, want = hold ? 0 : Math.max(0, Math.min(p.cruise * (p.brisk || 1), p.vcap == null ? 9 : p.vcap));
@@ -534,10 +541,15 @@ LIFE.people = function (k, list) {
     var lift = 0.02 * Math.max(w, p.turn) + 0.055 * w + 0.03 * p.turn * still;
     var wS = Math.max(w, p.turn * 0.35);
     foot(ph, Su, wS, lift, FA); var ph2 = ph + 0.5; if (ph2 >= 1) ph2 -= 1; foot(ph2, Su, wS, lift, FBk);
+    // seated: both feet on the floor ahead of the seat. Dancing: a beat of their own (bt), a slower sway (b2)
+    var dz = p.dance ? 1 : 0, bt = 0, b1 = 0, b2 = 0, tw = 0;
+    if (p.sit) { FA.f = 0.36; FBk.f = 0.33; FA.y = FBk.y = AH; FA.a = FBk.a = 0; }
+    if (dz) { bt = t * (5.2 + (p.seed % 7) * 0.14) + p.seed; b1 = Math.sin(bt); b2 = Math.sin(bt * 0.5); tw = Math.sin(bt * 0.5 + 0.8); FA.y += 0.06 * Math.max(0, b2); FBk.y += 0.06 * Math.max(0, -b2); }
     // standing weight moves from one leg to the other, slowly
     var sway = still * (0.03 * Math.sin(t * 0.37 + p.seed) + 0.012 * Math.sin(t * 0.83 + p.seed * 1.7));
     var px = 0.022 * w * Math.sin(ph * 6.2832 - 0.3) + sway;
     var yp = 0.09 * w * c2, roll = 0.04 * w * s2 + sway * 1.3, FW = 0.1 - 0.03 * w;
+    if (dz) { px += 0.05 * b2; roll += 0.065 * b2; yp += 0.24 * tw; }
     // the hips ride as high as the legs allow
     var hipY = p.cap, lg, F, dx, lim;
     for (lg = 0; lg < 2; lg++) {
@@ -546,8 +558,11 @@ LIFE.people = function (k, list) {
       lim = ft0.y + Math.sqrt(Math.max(0.04, LMAX * LMAX - F * F - dx * dx)) - sg0 * HW * Math.sin(roll);
       if (lim < hipY) hipY = lim;
     }
-    var breath = Math.sin(t * 1.5 + p.seed * 3) * 0.004 * still;
+    if (p.sit) hipY = Math.min(hipY, p.sit);
+    if (dz) hipY -= 0.02 + 0.035 * (0.5 + 0.5 * b1);
+    var breath = Math.sin(t * 1.5 + p.seed * 3) * 0.004 * still, nod = dz ? 0.09 * b1 : 0;
     var lean = -(0.02 + 0.06 * w) - p.stoop, yc = -0.11 * w * c2, cy0 = hipY + CH + breath, gx = p.girth, gs = p.shoulder * (0.94 + gx * 0.06);
+    if (dz) yc -= 0.3 * tw;
 
     body(px, hipY, 0, yp, 0, roll, p.hipW * (0.9 + gx * 0.1), 1, gx); P.hips.setMatrixAt(i, MO);
     body(px * 0.7, cy0, 0, yc, lean, -roll * 0.5, gs, 1, gx * (1 + breath * 3)); P.torso.setMatrixAt(i, MO);
@@ -557,8 +572,8 @@ LIFE.people = function (k, list) {
     else P.coat.setMatrixAt(i, ZERO);
     // head: carried on the lean of the chest, looking where it likes
     var sl = Math.sin(lean), cl = Math.cos(lean), hx = px * 0.7, hyy = cy0 + HD * cl, hz = HD * sl, hs = p.headS;
-    body(hx, hyy, hz, p.hy, lean * 0.35 + p.hp + p.stoop * 0.3, 0, hs, hs, hs); P.head.setMatrixAt(i, MO);
-    if (p.hair) { var hr = p.hair * hs; body(hx, hyy, hz, p.hy, lean * 0.35 + p.hp + p.stoop * 0.3, 0, hr, hr, hr); P.hair.setMatrixAt(i, MO); P.hairLong.setMatrixAt(i, p.long ? MO : ZERO); }
+    body(hx, hyy, hz, p.hy, lean * 0.35 + p.hp + p.stoop * 0.3 + nod, 0, hs, hs, hs); P.head.setMatrixAt(i, MO);
+    if (p.hair) { var hr = p.hair * hs; body(hx, hyy, hz, p.hy, lean * 0.35 + p.hp + p.stoop * 0.3 + nod, 0, hr, hr, hr); P.hair.setMatrixAt(i, MO); P.hairLong.setMatrixAt(i, p.long ? MO : ZERO); }
     else { P.hair.setMatrixAt(i, ZERO); P.hairLong.setMatrixAt(i, ZERO); }
 
     for (lg = 0; lg < 2; lg++) {
@@ -582,10 +597,17 @@ LIFE.people = function (k, list) {
         var idle = Math.sin(t * 0.5 + p.seed + lg * 2) * 0.025, ra = idle, rf = 0.14, rb = ab, rb2 = ab * 0.5;
         if (p.rest === 1) { ra = -0.1 + idle; rf = 0.55; rb = sg * 0.1; rb2 = -sg * 0.32; }
         else if (p.rest === 2) { ra = -0.45 + idle; rf = 0.35; rb = sg * 0.06; rb2 = -sg * 0.6; }
+        if (p.sit) { ra = 0.5 + idle; rf = 0.95; rb = sg * 0.05; rb2 = -sg * 0.18; } // hands in the lap
         a1 = a1 * w + ra * still; flex = flex * w + rf * still; ab = ab * w + rb * still; ab2 = ab2 * w + rb2 * still;
       }
+      if (dz) { // three ways to dance, by the person: elbows in and pumping, hands in the air, loose from side to side
+        var sty = Math.floor(p.seed) % 3, ap = Math.sin(bt + lg * Math.PI);
+        if (sty === 0) { a1 = 0.5 + 0.35 * ap; flex = 1.5 + 0.3 * b1; ab = sg * 0.22; ab2 = -sg * 0.1; }
+        else if (sty === 1) { a1 = 2.45 + 0.25 * ap; flex = 0.45 + 0.25 * b1; ab = sg * 0.3; ab2 = sg * 0.1; }
+        else { a1 = 0.25 + 0.5 * ap; flex = 0.9 + 0.2 * b1; ab = sg * 0.35 + 0.15 * b2; ab2 = 0; }
+      }
       // talking: one hand comes up and moves with the words
-      if (p.gw > 0.01 && lg === (Math.floor(p.seed) & 1)) {
+      if (p.gw > 0.01 && !dz && lg === (Math.floor(p.seed) & 1)) {
         var gq = p.gw, g1 = Math.sin(t * 2.7 + p.seed), g2 = Math.sin(t * 1.6 + p.seed * 2.3);
         a1 += (0.4 + 0.14 * g2 - a1) * gq; flex += (1.2 + 0.4 * g1 - flex) * gq; ab += (sg * 0.12 - ab) * gq; ab2 += (-sg * 0.2 - ab2) * gq;
       }

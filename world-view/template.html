@@ -1632,7 +1632,7 @@ function insideWho(b, w) { // b.staff: who belongs to the place (staff of a busi
   (b.staff || []).forEach(function (m) { if (!m.st) staffBy[m.id] = m; }); // active only: a retired former employee with a line here is a guest like any other
   (b.inn || []).forEach(function (r) {
     if (r.w !== w) return;
-    var o = by[r.id]; if (!o) { o = by[r.id] = { id: r.id, n: r.n, g: r.g, ab: r.ab, lines: [], mate: null, works: !!staffBy[r.id], role: (staffBy[r.id] || {}).role }; all.push(o); }
+    var o = by[r.id]; if (!o) { o = by[r.id] = { id: r.id, n: r.n, g: r.g, ab: r.ab, fun: r.fun, lines: [], mate: null, works: !!staffBy[r.id], role: (staffBy[r.id] || {}).role }; all.push(o); }
     o.lines.push(r);
   });
   // together: a moment the two share — the engine's shared:both line, on both records (sh), each naming the other,
@@ -1689,9 +1689,23 @@ function enterPlace(b, part) {
     else if (o.mate) { seen[o.mate.id] = 1; units.push([o, o.mate]); } else units.push([o]);
   });
   units.sort(function (a, c) { return c.length - a.length; });
-  var ROWS = Math.max(b.kind === 'home' ? 2 : 3, Math.ceil(units.length / 3)), STEP = 2.6, LEN = Math.max(3.2 + ROWS * STEP, 3.4 + who.staff.length * 1.3), ST = [[1, 2.1], [-1, 1.9], [-1, 3.8]], TALL = COUNTER; // tall tables at a business only
+  // the kind of room (work list I1, I2; builder 2026-11-28: "have fun with these , make them a pleasure to look at"),
+  // and who sits, stands or dances in it. Dancing: at a bar, in the evening, those whose own dials make them fun
+  // (build.js funOf) — a pair dances when both are. Seats: pairs at tables where food is served, singles on stools
+  // at the counter, one or two on the sofa at home. Everyone else stands as before.
+  var nm = (b.s || '') + ' ' + (b.n || ''), BAR = COUNTER && /tavern|\bpub\b|brew|lounge|nightlife|night ?club|dance club|tap ?room|cocktail|saloon|(sports|wine|dive) bar|^bar\b/i.test(b.s || ''); // by the sector, not the name: a supper club or a ramen bar is a place to eat
+  var FOOD = COUNTER && !BAR && /caf|coffee|dining|restaurant|kitchen|food|ramen|grill|baker|roast|taquer|deli|\btea|pizza|diner|eatery/i.test(nm);
+  var FIELD = b.kind === 'prog' && /sport|speed|league|athlet|soccer|basketball|baseball|softball|track|\brun|drill|football/i.test(nm);
+  var dancers = [], seated = [], stools = [], sofa = [];
+  if (BAR && w === 2) units = units.filter(function (u) { if (dancers.length < 9 && u.every(function (o) { return o.fun; })) { dancers.push(u); return false; } return true; });
+  if (FOOD) { units.forEach(function (u) { if (u.length === 2 || stools.length >= 5) seated.push(u); else stools.push(u[0]); }); units = []; }
+  else if (BAR) units = units.filter(function (u) { if (u.length === 1 && stools.length < 6) { stools.push(u[0]); return false; } return true; });
+  else if (b.kind === 'home') units = units.filter(function (u) { if (u.length === 1 && sofa.length < 2) { sofa.push(u[0]); return false; } return true; });
+  var DANCE = dancers.length ? 4.8 : 0; b.field = FIELD;
+  var ROWS = Math.max(DANCE ? 1 : b.kind === 'home' ? 2 : 3, Math.ceil(units.length / 3)), STEP = FIELD ? 3.6 : 2.6, LEN = Math.max(3.2 + ROWS * STEP, 3.4 + who.staff.length * 1.3), ST = [[1, 2.1], [-1, 1.9], [-1, 3.8]], TALL = COUNTER; // tall tables at a business only
   var recs = [], ties = [], tables = [], spots = [], NL = b.club ? b.club.lockers.length : 0, LW = 0.58, L0 = -4.6;
   if (NL) LEN = Math.max(LEN, -L0 + NL * LW + 0.8);
+  LEN = Math.max(LEN, 3.6 + Math.ceil(seated.length / 2) * 2.5, 3.8 + stools.length * 1.05) + DANCE; if (FIELD) LEN += 3;
   function spot(i) { return i === 2 ? [-1, 0.7] : ST[i % 3]; } // the near corner by the wall is out of the view: the third of the first row stands in the middle
   function rec(o, s, lane, z, post) {
     var d = { n: o.n, id: o.id, g: o.g, ab: o.ab || 'adult' };
@@ -1708,25 +1722,43 @@ function enterPlace(b, part) {
     if (u[1]) { var c = rec(u[1], st[0], st[1], z - 1.3); c.amp = 0.5; ties.push([a, c, { t: 'inside', i: 8, keep: 1 }]); if (TALL && st[0] < 0) tables.push([-(st[1] + 0.5), z - 0.5]); }
     else if (TALL && st[0] < 0 && rr() < 0.6) tables.push([-(st[1] + 0.55), z]);
   });
+  // seats and the dance floor: these keep the place the room gives them (life-people.js fix)
+  function yawTo(x, z, qx, qz) { return Math.atan2(qx - x, qz - z) + Math.PI; }
+  function fixRec(o, x, z, yaw) { var r = rec(o, x < 0 ? -1 : 1, Math.abs(x), z); r.fix = 1; r.fx = r.x = x; r.fz = r.z = r.z0 = z; r.fyaw = yaw; r.amp = 0; return r; }
+  var chairs = [], tops = [], stoolAt = [], DZ0 = -(LEN - DANCE) - 0.2;
+  seated.forEach(function (u, j) {
+    var tx = j % 2 ? 0.3 : -2.5, tz = -2.6 - Math.floor(j / 2) * 2.5; tops.push([tx, tz]); chairs.push([tx - 0.66, tz, 1], [tx + 0.66, tz, -1]);
+    var a = fixRec(u[0], tx - 0.66, tz, yawTo(tx - 0.66, tz, tx, tz)); a.sit = 0.55;
+    if (u[1]) { var c = fixRec(u[1], tx + 0.66, tz, yawTo(tx + 0.66, tz, tx, tz)); c.sit = 0.55; a.chat = c.chat = 1; }
+  });
+  stools.forEach(function (o, j) { var z = -2.3 - j * 1.05, r = fixRec(o, 2.5, z, yawTo(2.5, z, 3.5, z + (j % 2 ? 0.5 : -0.5))); r.sit = 0.78; stoolAt.push(z); });
+  sofa.forEach(function (o, j) { var z = -2.75 - j * 0.9, r = fixRec(o, 4.42, z, yawTo(4.42, z, 3.2, z - 0.4 + j * 0.8)); r.sit = 0.55; });
+  dancers.forEach(function (u, j) {
+    var x = -2.7 + (j % 3) * 1.9 + (rr() - 0.5) * 0.4, z = DZ0 - 1.0 - Math.floor(j / 3) * 1.45 - (j % 3 === 1 ? 0.45 : 0);
+    if (u[1]) { var a = fixRec(u[0], x - 0.48, z, yawTo(x - 0.48, z, x + 0.48, z)), c = fixRec(u[1], x + 0.48, z, yawTo(x + 0.48, z, x - 0.48, z)); a.dance = c.dance = 1; }
+    else { var d1 = fixRec(u[0], x, z, yawTo(x, z, -4.3, 0.35)); d1.dance = 1; }
+  });
   // ---- the room ----
   function lam(c, basic) { return basic ? new THREE.MeshBasicMaterial({ color: c }) : new THREE.MeshLambertMaterial({ color: c }); }
   function slab(wd, ht, dp, x, y, z, mat) { var m = new THREE.Mesh(new THREE.BoxGeometry(wd, ht, dp), mat); m.position.set(x, Y + y, z); root.add(m); return m; }
   function own(tex) { var m = new THREE.MeshLambertMaterial({ map: tex }); m.userData.own = true; return m; }
   var col = new THREE.Color(), zc = -LEN / 2 + 0.5;
   var floorTex = canvasTex(256, 256, function (g, cw, ch) {
+    if (FIELD) { g.fillStyle = '#2f6b33'; g.fillRect(0, 0, cw, ch); for (var gy2 = 0; gy2 < 4; gy2++) { g.fillStyle = gy2 % 2 ? '#2b6330' : '#357a3a'; g.fillRect(0, gy2 * 64, cw, 64); } for (var gb = 0; gb < 500; gb++) { g.fillStyle = 'rgba(' + (30 + rr() * 40) + ',' + (110 + rr() * 60) + ',40,.5)'; g.fillRect(rr() * cw, rr() * ch, 1.5, 3); } return; }
     g.fillStyle = '#5a3d27'; g.fillRect(0, 0, cw, ch);
     for (var py = 0; py < 8; py++) { var off = (py % 2) * 60; for (var px = -1; px < 3; px++) { g.fillStyle = 'hsl(' + (24 + rr() * 8) + ',' + (34 + rr() * 12) + '%,' + (22 + rr() * 9) + '%)'; g.fillRect(px * 120 + off + 1, py * 32 + 1, 118, 30); } }
   });
   floorTex.wrapS = floorTex.wrapT = THREE.RepeatWrapping; floorTex.repeat.set(4, Math.round(LEN / 2.5));
-  var floor = new THREE.Mesh(new THREE.PlaneGeometry(HWID * 2, LEN + 1), own(floorTex)); floor.rotation.x = -Math.PI / 2; floor.position.set(0, Y + 0.15, zc); root.add(floor);
-  var ceil = new THREE.Mesh(new THREE.PlaneGeometry(HWID * 2, LEN + 1), lam(0x3a3038)); ceil.rotation.x = Math.PI / 2; ceil.position.set(0, Y + 3.5, zc); root.add(ceil);
+  if (FIELD) floorTex.repeat.set(10, 12);
+  var floor = new THREE.Mesh(FIELD ? new THREE.PlaneGeometry(90, 90) : new THREE.PlaneGeometry(HWID * 2, LEN + 1), own(floorTex)); floor.rotation.x = -Math.PI / 2; floor.position.set(0, Y + 0.15, zc); root.add(floor);
+  if (!FIELD) { var ceil = new THREE.Mesh(new THREE.PlaneGeometry(HWID * 2, LEN + 1), lam(0x3a3038)); ceil.rotation.x = Math.PI / 2; ceil.position.set(0, Y + 3.5, zc); root.add(ceil); }
   col.setHSL(hue / 360, 0.3, 0.2); var wallM = lam(col.clone()); col.setHSL(hue / 360, 0.24, 0.3); var wallL = lam(col.clone());
-  slab(0.2, 3.4, LEN + 1, HWID, 1.85, zc, wallM); slab(0.2, 3.4, LEN + 1, -HWID, 1.85, zc, wallL);
-  slab(HWID * 2, 3.4, 0.2, 0, 1.85, -LEN, wallL); slab(HWID * 2, 3.4, 0.2, 0, 1.85, 1.0, wallM);
+  if (!FIELD) { slab(0.2, 3.4, LEN + 1, HWID, 1.85, zc, wallM); slab(0.2, 3.4, LEN + 1, -HWID, 1.85, zc, wallL);
+  slab(HWID * 2, 3.4, 0.2, 0, 1.85, -LEN, wallL); slab(HWID * 2, 3.4, 0.2, 0, 1.85, 1.0, wallM); }
   // the street side: windows with the dusk in them
   var duskTex = canvasTex(64, 128, function (g, cw, ch) { var gr = g.createLinearGradient(0, 0, 0, ch); gr.addColorStop(0, '#27305c'); gr.addColorStop(0.6, '#8a5a7a'); gr.addColorStop(1, '#e79a62'); g.fillStyle = gr; g.fillRect(0, 0, cw, ch); g.fillStyle = 'rgba(10,10,20,.85)'; g.fillRect(0, ch * 0.5 - 2, cw, 4); g.fillRect(cw / 2 - 2, 0, 4, ch); });
   var duskM = new THREE.MeshBasicMaterial({ map: duskTex }); duskM.userData.own = true;
-  for (var wz = -1.6; wz > -LEN + 1.2; wz -= 2.6) { var win = new THREE.Mesh(new THREE.PlaneGeometry(1.7, 1.7), duskM); win.rotation.y = Math.PI / 2; win.position.set(-HWID + 0.11, Y + 1.95, wz); root.add(win); }
+  for (var wz = -1.6; !FIELD && wz > -LEN + 1.2; wz -= 2.6) { var win = new THREE.Mesh(new THREE.PlaneGeometry(1.7, 1.7), duskM); win.rotation.y = Math.PI / 2; win.position.set(-HWID + 0.11, Y + 1.95, wz); root.add(win); }
   // the counter, and the shelves behind it
   var CLEN = LEN - 2.6, cz = -1.3 - CLEN / 2;
   if (COUNTER) {
@@ -1773,6 +1805,16 @@ function enterPlace(b, part) {
     slab(0.6, 0.06, 1.2, 3.45, 0.55, -3.2, lam(0x5e4a36)); slab(0.5, 0.36, 1.0, 3.45, 0.34, -3.2, lam(0x2c2622));
     var rug = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 2.6), lam(0x7a3b3b)); rug.rotation.x = -Math.PI / 2; rug.position.set(0.2, Y + 0.165, -3.4); root.add(rug);
     slab(0.4, 2.0, 1.6, 4.9, 1.15, -6.4, lam(0x4a3626));
+  } else if (FIELD) {
+    // a field at dusk: sky all round, a fence, lines and cones
+    var skyM = new THREE.MeshBasicMaterial({ map: canvasTex(8, 256, function (g2, cw, ch) { var gr = g2.createLinearGradient(0, 0, 0, ch); gr.addColorStop(0, '#1b2350'); gr.addColorStop(0.55, '#7a4f7c'); gr.addColorStop(0.82, '#e9945c'); gr.addColorStop(1, '#f2c27a'); g2.fillStyle = gr; g2.fillRect(0, 0, cw, ch); }), side: THREE.DoubleSide, fog: false }); skyM.userData.own = true;
+    [[0, -45, 0], [45, 0, -Math.PI / 2], [-45, 0, Math.PI / 2], [0, 45, Math.PI]].forEach(function (q) { var sk = new THREE.Mesh(new THREE.PlaneGeometry(92, 40), skyM); sk.position.set(q[0], Y + 19, q[1]); sk.rotation.y = q[2]; root.add(sk); });
+    var lineM = lam(0xe8eee0, true), fenceM = lam(0x3a3f47), coneM = lam(0xff7a2a, true);
+    function flat(wd, dp, x, z) { var m = new THREE.Mesh(new THREE.PlaneGeometry(wd, dp), lineM); m.rotation.x = -Math.PI / 2; m.position.set(x, Y + 0.162, z); root.add(m); }
+    flat(0.1, LEN + 4, -4.6, zc); flat(0.1, LEN + 4, 4.6, zc); flat(9.3, 0.1, 0, -1.0); flat(9.3, 0.1, 0, -LEN - 1); flat(9.3, 0.1, 0, zc);
+    slab(30, 1.3, 0.08, 0, 0.8, -LEN - 4, fenceM); slab(0.08, 1.3, LEN + 12, 8, 0.8, zc, fenceM);
+    var coneG = new THREE.ConeGeometry(0.14, 0.34, 8);
+    for (var cn = 0; cn < 8; cn++) { var cone = new THREE.Mesh(coneG, coneM); cone.position.set(cn % 2 ? 4.2 : 3.2, Y + 0.33, -1.8 - Math.floor(cn / 2) * ((LEN - 2) / 4)); root.add(cone); }
   } else {
     var TL = Math.min(CLEN, 5);
     slab(0.8, 0.06, TL, 4.4, 0.92, -1.6 - TL / 2, lam(0x8a8478)); slab(0.06, 0.9, TL - 0.4, 4.4, 0.47, -1.6 - TL / 2, lam(0x2c2a30));
@@ -1780,14 +1822,26 @@ function enterPlace(b, part) {
     boardM.userData.own = true; var board = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 1.4), boardM); board.rotation.y = -Math.PI / 2; board.position.set(HWID - 0.11, Y + 1.9, -4.2); root.add(board);
   }
   // the name on the far wall
-  if (b.kind !== 'home') { var signM = new THREE.MeshBasicMaterial({ map: signTex(b.n, hue) }); signM.userData.own = true; var sign = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 1.28), signM); sign.position.set(-0.6, Y + 2.25, -LEN + 0.12); root.add(sign); }
+  if (b.kind !== 'home' && !FIELD) { var signM = new THREE.MeshBasicMaterial({ map: signTex(b.n, hue) }); signM.userData.own = true; var sign = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 1.28), signM); sign.position.set(-0.6, Y + 2.25, -LEN + 0.12); root.add(sign); }
+  // tables and chairs, counter stools, the dance floor
+  var chM = lam(0x3a2c22), tbM = lam(0x7a5a3c), stM = lam(0x25222c);
+  tops.forEach(function (t) { slab(0.8, 0.05, 0.8, t[0], 0.9, t[1], tbM); slab(0.08, 0.72, 0.08, t[0], 0.52, t[1], stM); });
+  chairs.forEach(function (c) { slab(0.42, 0.05, 0.42, c[0], 0.59, c[1], chM); slab(0.34, 0.4, 0.34, c[0], 0.37, c[1], stM); slab(0.05, 0.46, 0.42, c[0] - c[2] * 0.2, 0.84, c[1], chM); });
+  stoolAt.forEach(function (z) { slab(0.34, 0.05, 0.34, 2.5, 0.85, z, tbM); slab(0.07, 0.68, 0.07, 2.5, 0.5, z, stM); });
+  if (DANCE) {
+    var dfM = new THREE.MeshBasicMaterial({ map: canvasTex(256, 256, function (g2, cw, ch) { for (var a = 0; a < 8; a++) for (var c = 0; c < 8; c++) { g2.fillStyle = 'hsl(' + Math.floor(rr() * 360) + ',70%,' + (22 + rr() * 22) + '%)'; g2.fillRect(a * 32, c * 32, 31, 31); } }), color: 0x9a9a9a }); dfM.userData.own = true;
+    var df = new THREE.Mesh(new THREE.PlaneGeometry(6.8, DANCE - 0.5), dfM); df.rotation.x = -Math.PI / 2; df.position.set(-0.9, Y + 0.165, DZ0 - (DANCE - 0.5) / 2 - 0.1); root.add(df);
+    var ball = new THREE.Mesh(new THREE.SphereGeometry(0.22, 12, 8), lam(0xdfe6ff, true)); ball.position.set(-0.9, Y + 3.0, DZ0 - DANCE / 2); root.add(ball);
+    var dl = [0xff3d81, 0x3dd6ff, 0xffd23d].map(function (hx, i) { var l = new THREE.PointLight(hx, 0.8, 9, 1.4); l.position.set(-3 + i * 2.1, Y + 2.7, DZ0 - DANCE / 2); root.add(l); return l; });
+    ticks.push(function (t) { dl.forEach(function (l, i) { l.intensity = 0.55 + 0.55 * Math.sin(t * 3.1 + i * 2.1); }); ball.rotation.y = t * 0.8; });
+  }
   // tall tables
   var topG = new THREE.CylinderGeometry(0.27, 0.27, 0.05, 14), legG = new THREE.CylinderGeometry(0.035, 0.05, 0.95, 6), topM = lam(0x6b4a30), legM = lam(0x25222c);
   tables.forEach(function (t) { var a = new THREE.Mesh(topG, topM); a.position.set(t[0], Y + 1.15, t[1]); root.add(a); var l = new THREE.Mesh(legG, legM); l.position.set(t[0], Y + 0.64, t[1]); root.add(l); });
   // lamps
   var lampM = new THREE.SpriteMaterial({ map: TEX_GLOW, color: 0xffc98a, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true });
   var nl = Math.min(4, Math.max(2, Math.round(LEN / 4)));
-  for (var li = 0; li < nl; li++) { var lz = -1.2 - (li + 0.5) * (LEN - 2) / nl, sp = new THREE.Sprite(lampM); sp.scale.set(0.8, 0.8, 1); sp.position.set(-0.6, Y + 2.9, lz); root.add(sp); var pl = new THREE.PointLight(0xffc48a, 0.5, 11, 1.6); pl.position.set(-0.6, Y + 2.8, lz); root.add(pl); }
+  for (var li = 0; li < nl; li++) { var lz = -1.2 - (li + 0.5) * (LEN - 2) / nl, sp = new THREE.Sprite(lampM); sp.scale.set(0.8, 0.8, 1); sp.position.set(-0.6, Y + 2.9, lz); if (!FIELD) root.add(sp); var pl = new THREE.PointLight(0xffc48a, 0.5, 11, 1.6); pl.position.set(-0.6, Y + 2.8, lz); root.add(pl); }
   scene.add(root);
   if (recs.length && typeof LIFE.people === 'function') {
     LIFE.people({ THREE: THREE, root: root, H: { name: b.id + '|inside', biz: [] }, LAY: { parcels: [] }, gz: -LEN - 13.2, ROAD: -0.3, WALK: 5.25, WX: 'clear', temp: 70, r: rr, yAt: function () { return Y; }, canvasTex: canvasTex, glowTex: TEX_GLOW, ticks: ticks, ties: ties, quality: function () { return quality; } }, recs);
@@ -1812,7 +1866,7 @@ function enterPlace(b, part) {
 }
 function insidePanel(who, behind) {
   var I = inside, b = I.b, body = $('pBody'), parts = insideParts(b);
-  $('pName').textContent = b.n; $('pMeta').textContent = (b.kind === 'home' ? 'At home' : 'Inside') + ' · ' + b.s + ' · ' + world.H.name; $('pBio').hidden = true; body.textContent = '';
+  $('pName').textContent = b.n; $('pMeta').textContent = (b.kind === 'home' ? 'At home' : b.field ? 'On the field' : 'Inside') + ' · ' + b.s + ' · ' + world.H.name; $('pBio').hidden = true; body.textContent = '';
   var out = mk('button', b.kind === 'biz' ? 'Back to the front of ' + b.n : 'Back outside', 'link'); out.type = 'button'; out.addEventListener('click', function () { b.back(); }); body.appendChild(mk('p')).appendChild(out);
   if (parts.length > 1) {
     var row = mk('p', null, 'parts');
@@ -1837,7 +1891,7 @@ function insidePanel(who, behind) {
     clubList(body, 'Lockers (' + b.club.lockers.length + ')', b.club.lockers, true);
     body.appendChild(mk('p', (b.club.cards ? 'A locker is there for each card on the club\u2019s active roster.' : 'A locker is there for each player whose role names the club.') + ' A player is in the room only when a line of theirs names the building.', 'pmeta'));
   }
-  body.appendChild(mk('p', 'Who is in the room, when, and with whom is the week’s own record. The room and where anyone stands in it are drawn.', 'pmeta'));
+  body.appendChild(mk('p', 'Who is in the room, when, and with whom is the week’s own record. The room, where anyone stands or sits, and any dancing are drawn; who dances is read off their own dials.', 'pmeta'));
   $('person').hidden = false; $('person').scrollTop = 0;
 }
 // ---- the locker room: lockers and the roster board (builder 2026-11-28) ----
@@ -1890,7 +1944,7 @@ function insideStep(dt) {
   var put = [], cx = camera.position.x, cz2 = camera.position.z;
   I.tags.forEach(function (tg) { var r = tg.r; tg.d2 = (r.x - cx) * (r.x - cx) + (r.z - cz2) * (r.z - cz2); });
   I.tags.slice().sort(function (a, c) { return a.d2 - c.d2; }).forEach(function (tg) {
-    var r = tg.r; IV.set(r.x, IN_Y + 0.16 + 1.86 * r.sc, r.z).project(camera);
+    var r = tg.r; IV.set(r.x, IN_Y + 0.16 + (r.sit ? r.sit + 0.92 : 1.86) * r.sc, r.z).project(camera);
     if (IV.z > 1) { tg.el.style.opacity = 0; return; }
     if (!tg.wd || I.t - (tg.at || 0) > 1) { tg.wd = tg.el.offsetWidth || 90; tg.ht = tg.el.offsetHeight || 24; tg.at = I.t; }
     var sx = (IV.x * 0.5 + 0.5) * w, sy = (-IV.y * 0.5 + 0.5) * h - 6, tries = 0, hit = true;

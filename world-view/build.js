@@ -145,7 +145,12 @@ ledger.forEach((L, id) => { const e = L.EmployerBizId; if (!e || !bizById.has(e)
 // engine's line whole, the person it names. Morning, afternoon, evening, then untimed; the log's order inside a
 // part. g / ab are the ledger's sex and age band, for the figure. A line shared by two people is on both records
 // (the engine's shared:both twin), so both are here.
-function looks(id) { const L = ledger.get(id), o = {}; if (L) { const g = String(L.Gender || '').trim().toLowerCase(); o.g = /^m/.test(g) ? 'm' : /^f/.test(g) ? 'f' : ''; o.ab = band(L.BirthYear); } return o; }
+// fun: who dances where there is dancing (builder 2026-11-28: "some can dance if they dials make them as a fun or
+// happy person"). Read off the person's own dials: sociability at or over FUN_BAR (60, the bar the builder's other
+// dial bars use — fandom, ambition, drive). The reading is the page's; the dial is the ledger's (DialState.base).
+const FUN_BAR = 60;
+function funOf(L) { try { const d = JSON.parse(L.DialState || '{}').base || {}; return Number(d.sociability) >= FUN_BAR; } catch (_) { return false; } }
+function looks(id) { const L = ledger.get(id), o = {}; if (L) { const g = String(L.Gender || '').trim().toLowerCase(); o.g = /^m/.test(g) ? 'm' : /^f/.test(g) ? 'f' : ''; o.ab = band(L.BirthYear); if (funOf(L)) o.fun = 1; } return o; }
 const insideOf = new Map();
 lifeAll.forEach((r, i) => {
   const m = momentOf(r); if (!m.pl || !(bizById.has(m.pl) || households.has(m.pl) || /^PRG-/.test(m.pl)) || !r.POPID) return; // a business, a household, a community program

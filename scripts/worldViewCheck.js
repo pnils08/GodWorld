@@ -517,6 +517,7 @@ function checkWorldView(build, sources, engine, secondBuild, reports = []) {
         const f = mine.splice(i, 1)[0]; inN++;
         // the names shown are the row's own Name (else the ledger's) and the ledger's name for the person the row names
         const ln = id => (ledger.get(id) ? nameOf(ledger.get(id)) : '');
+        { let soc = NaN; try { soc = Number(JSON.parse(ledger.get(m.id)?.DialState || '{}').base?.sociability); } catch (_) { soc = NaN; } if (!!m.fun !== (soc >= 60)) fail('inside', `${h.name}/${b.id}`, `${m.id} fun ${!!m.fun}, the ledger's sociability is ${soc}`); }
         if (m.n !== (f.rn || ln(m.id))) fail('inside', `${h.name}/${b.id}`, `${m.id} is shown as "${m.n}"`);
         if ((m.wn || '') !== (m.wi ? ln(m.wi) : '')) fail('inside', `${h.name}/${b.id}`, `${m.wi} is shown as "${m.wn}"`);
       }

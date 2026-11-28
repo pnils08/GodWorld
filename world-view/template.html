@@ -1587,7 +1587,7 @@ function startBiz(bi) {
   if (b.key) lines.push('Key people: ' + b.key + '.');
   $('pName').textContent = b.n; $('pMeta').textContent = ''; lines.forEach(function (l, i) { if (i) $('pMeta').appendChild(document.createElement('br')); $('pMeta').appendChild(document.createTextNode(l)); });
   $('pBio').hidden = true; body.textContent = '';
-  if (b.inn || (b.staff || []).some(function (m) { return !m.st; })) {
+  if (b.inn) {
     var inIds = {}, inN = 0; (b.inn || []).forEach(function (r) { if (!inIds[r.id]) { inIds[r.id] = 1; inN++; } });
     var gi = mk('button', 'Go inside'); gi.type = 'button'; gi.addEventListener('click', function () { goInside(bi); });
     var gp = mk('p'); gp.appendChild(gi); gp.appendChild(mk('span', inN ? ' ' + inN + (inN === 1 ? ' person\u2019s week names this place.' : ' people\u2019s weeks name this place.') : ' No line of this week names this place; the staff are in.', 'quiet')); body.appendChild(gp);
@@ -1632,9 +1632,10 @@ function insideWho(b, w) {
     if (o.mate) return;
     o.lines.some(function (l) { var q = l.wi && by[l.wi]; if (q && q !== o && !q.mate && !q.works && q.lines.some(function (m) { return m.wi === o.id; })) { o.mate = q; q.mate = o; return true; } return false; });
   });
-  // the rest of the staff the ledger holds as working here (no line here in this part): after those with one
-  (b.staff || []).forEach(function (m) { if (!by[m.id] && !m.st) staff.push({ id: m.id, n: m.n, g: m.g, ab: m.ab, lines: [], works: true, role: m.role }); });
-  return { guests: guests, staff: staff };
+  // Builder 2026-11-28: "maybe just a line that puts them there" — someone who works or lives here is in the room only
+  // when a line of theirs names the place in this part. The rest are named in the panel (rest), never drawn.
+  var rest = []; (b.staff || []).forEach(function (m) { if (!by[m.id] && !m.st) rest.push({ id: m.id, n: m.n, role: m.role }); });
+  return { guests: guests, staff: staff, rest: rest };
 }
 function insidePart(b) { // the part of the day with the most people on record here
   var best = null, bn = -1; insideParts(b).forEach(function (w) { var ids = {}, n = 0; b.inn.forEach(function (r) { if (r.w === w && !ids[r.id]) { ids[r.id] = 1; n++; } }); if (n > bn) { bn = n; best = w; } });
@@ -1756,7 +1757,7 @@ function enterPlace(b, part) {
     var el = mk('div', null, 'tag itag'), card = mk('div', null, 'card'), whoEl = mk('div', r.d.n, 'who'); card.appendChild(whoEl);
     var more = mk('div'); more.hidden = true; card.appendChild(more);
     if (r.o.lines.length) r.o.lines.forEach(function (l) { more.appendChild(mk('div', l.x, 'line')); });
-    else more.appendChild(mk('div', (b.kind === 'home' ? 'Lives here' : 'Works here') + (r.o.role ? ' · ' + r.o.role : '') + '. No line of theirs names this place ' + (w >= 0 ? PART_HERE[w].toLowerCase() : 'this week') + '.', 'meta'));
+    
     if (r.o.works && r.o.lines.length) more.appendChild(mk('div', b.kind === 'home' ? 'Lives here.' : 'Works here.', 'meta'));
     el.appendChild(card); $('tags').appendChild(el);
     var t = { el: el, r: r, more: more };
@@ -1786,10 +1787,10 @@ function insidePanel(who, behind) {
     here.forEach(function (o) { var li = mk('li'), bx = mk('div'); li.appendChild(bx); person(bx, o); if (o.works && b.hostWord) bx.appendChild(mk('span', ' · ' + b.hostWord, 'quiet')); o.lines.forEach(function (l) { bx.appendChild(mk('div', l.x, 'said')); }); ul.appendChild(li); });
     body.appendChild(ul);
   } else section(body, 'No line of week ' + DATA.cycle + ' names this place');
-  if (behind.length) {
-    section(body, b.hostTitle || 'Here');
-    var sl = mk('ul'); behind.forEach(function (o) { var li = mk('li'), bx = mk('div'); li.appendChild(bx); person(bx, o); if (o.role) bx.appendChild(mk('span', ' · ' + o.role, 'quiet')); sl.appendChild(li); }); body.appendChild(sl);
-    if (who.staff.length > behind.length) body.appendChild(mk('p', (who.staff.length - behind.length) + (b.kind === 'home' ? ' more live here and are not drawn.' : ' more work here by the ledger and are not drawn.'), 'pmeta'));
+  if (b.hostTitle && who.rest.length) {
+    section(body, b.kind === 'home' ? 'Also live here' : 'Also work here');
+    var sl = mk('ul'); who.rest.forEach(function (o) { var li = mk('li'), bx = mk('div'); li.appendChild(bx); person(bx, o); if (o.role) bx.appendChild(mk('span', ' · ' + o.role, 'quiet')); sl.appendChild(li); }); body.appendChild(sl);
+    body.appendChild(mk('p', 'No line of theirs names this place ' + (I.w >= 0 ? PART_HERE[I.w].toLowerCase() : 'this week') + ', so they are not in the room.', 'pmeta'));
   }
   body.appendChild(mk('p', 'Who was here, when, and with whom is the week’s own record. The room and where anyone stands in it are drawn.', 'pmeta'));
   $('person').hidden = false; $('person').scrollTop = 0;

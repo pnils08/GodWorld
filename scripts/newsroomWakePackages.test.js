@@ -176,7 +176,7 @@ assert.deepStrictEqual(anthony.reviewProfile.textureConditions, []);   // pipeli
 assert.ok(anthony.reviewProfile.canonBlockers.some(v => v.includes('wrong player')));
 
 const hal = packages['hal-richmond'];
-assert.equal(hal.version, 'HAL-LEP2-3');
+assert.equal(hal.version, 'HAL-LEP2-4');
 assert.equal(packagesApi.sourcingFor(hal), 'records');
 // One sourcing mode per registered package (builder ruling 2026-10-01).
 for (const key of ['anthony-raines', 'selena-grant', 'hal-richmond', 'elliot-marbury']) {
@@ -220,7 +220,7 @@ assert.throws(() => packagesApi.validatePackage('noah-tan', Object.assign({}, pa
 // pipeline.111 — Sharon wakes on her seat file; a seat file outside an agent folder is refused
 assert.equal(packages['sharon-okafor'].seatFile, '.claude/agents/sharon-okafor/SEAT.md');
 assert.throws(() => packagesApi.validatePackage('sharon-okafor', Object.assign({}, packages['sharon-okafor'], { seatFile: 'docs/x.md' })), /seatFile/);
-assert.equal(packages['hal-richmond'].version, 'HAL-LEP2-3');
+assert.equal(packages['hal-richmond'].version, 'HAL-LEP2-4');
 assert.throws(() => packagesApi.validatePackage(marbury.persona, Object.assign({}, marbury, { writerTools: { maxToolCalls: 9 } })), /writerTools/);
 assert.equal(jax.writerTools.maxToolCalls, 6);
 assert.equal(packages['carmen-delaine'].writerTools.maxToolCalls, 6);
@@ -235,7 +235,7 @@ assert.equal(hal.assignment.name, 'Hal Richmond');
 assert.equal(hal.assignment.popid, 'POP-00007');
 assert.equal(hal.assignment.beatDomain, 'SPORTS_HISTORY');
 assert.equal(hal.packetContract, 'v2');
-assert.equal(packagesApi.routeFor(hal, 'angle').model, 'meta-llama/llama-4-maverick');
+assert.equal(packagesApi.routeFor(hal, 'angle').model, 'anthropic/claude-haiku-5.5');
 assert.equal(packagesApi.routeFor(hal, 'report').model, 'meta-llama/llama-4-maverick');
 assert.equal(packagesApi.routeFor(hal, 'write').model, 'anthropic/claude-sonnet-5.5');
 assert.equal(hal.reviewProfile.articleContract.renderMode, 'SOURCE_BRIEF');

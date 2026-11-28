@@ -444,6 +444,7 @@ const BEAT_BUILDERS = {
   'luis-navarro': 'buildInvestigationsSlice',   // pipeline.111 (builder 2026-11-24)
   'farrah-del-rio': 'buildOpinionSlice',
   'p-slayer': 'buildPSlayerRecord',   // pipeline.111 (builder 2026-11-25): the A's and the Oaks, read live; off buildPSlayerSlice's scored pick
+  'hal-richmond': 'buildHalRecord',   // pipeline.118 fix 2 (builder 2026-11-28): the A's on the sports feed, read live; off buildHalSlice's scored pick
   'anthony-raines': 'buildAnthonyRecord',   // pipeline.111 (builder 2026-11-24): the A's on the sports feed, read live; off buildAnthonySlice's scored pick   // pipeline.111 (builder 2026-11-24)
   'freelance-firebrand': 'buildJaxRecordSlice',   // pipeline.111 (builder 2026-11-24)
   'sharon-okafor': 'buildLifestyleSlice',
@@ -685,7 +686,7 @@ async function buildFanout(date) {
 
   // grok pipeline.52: enrich Hal historian sports seat with archive pulse.
   let halEnrich = { enriched: false, reason: 'none' };
-  if (cycle != null) {
+  if (cycle != null && !BEAT_BUILDERS['hal-richmond']) {   // pipeline.118 fix 2: his own live record (BEAT_BUILDERS) replaces the scored pick
     try {
       const {
         enrichAssignment: enrichHal,

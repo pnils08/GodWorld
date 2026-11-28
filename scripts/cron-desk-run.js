@@ -72,6 +72,7 @@ const BEAT_BUILDERS = {
   'luis-navarro': 'buildInvestigationsSlice',   // pipeline.111 (builder 2026-11-24): his own record, off the anomaly pick
   'farrah-del-rio': 'buildOpinionSlice',
   'p-slayer': 'buildPSlayerRecord',   // pipeline.111 (builder 2026-11-25): the A's and the Oaks, read live; off buildPSlayerSlice's scored pick
+  'hal-richmond': 'buildHalRecord',   // pipeline.118 fix 2 (builder 2026-11-28): the A's on the sports feed, read live; off buildHalSlice's scored pick
   'anthony-raines': 'buildAnthonyRecord',   // pipeline.111 (builder 2026-11-24): the A's on the sports feed, read live; off buildAnthonySlice's scored pick   // pipeline.111 (builder 2026-11-24): the opinion column's week
   'freelance-firebrand': 'buildJaxRecordSlice',   // pipeline.111 (builder 2026-11-24): Jax's record, off the scored stink pick (buildJaxSlice kept for pipeline.115)
   'sharon-okafor': 'buildLifestyleSlice',
@@ -83,9 +84,10 @@ const BEAT_BUILDERS = {
   'tamsin-pruitt': 'buildLivesSlice',   // pipeline.73 Lives — daily, Mon–Fri grid
   'ines-sorensen': 'buildVoicesSlice'   // pipeline.73 Voices — Wed–Fri grid + own Sat/Sun crons
 };
-const BEAT_NAME_RE = /p\.?\s*slayer|anthony\s*raines|jax\s*caldera|carmen\s*delaine|luis\s*navarro|farrah\s*del\s*rio|elliot\s*marbury|trevor\s*shimizu|lila\s*mezran|angela\s*reyes|noah\s*tan|elliot\s*graye|rachel\s*torres|kai\s*marston|sharon\s*okafor|maria\s*keen|selena\s*grant|talia\s*finch|celeste\s*tran|tamsin\s*pruitt|ines\s*sorensen/i;
+const BEAT_NAME_RE = /hal\s*richmond|p\.?\s*slayer|anthony\s*raines|jax\s*caldera|carmen\s*delaine|luis\s*navarro|farrah\s*del\s*rio|elliot\s*marbury|trevor\s*shimizu|lila\s*mezran|angela\s*reyes|noah\s*tan|elliot\s*graye|rachel\s*torres|kai\s*marston|sharon\s*okafor|maria\s*keen|selena\s*grant|talia\s*finch|celeste\s*tran|tamsin\s*pruitt|ines\s*sorensen/i;
 function beatSlugForName(name) {
   const n = String(name || '');
+  if (/hal\s*richmond/i.test(n)) return 'hal-richmond';
   if (/p\.?\s*slayer/i.test(n)) return 'p-slayer';
   if (/anthony\s*raines/i.test(n)) return 'anthony-raines';
   if (/jax\s*caldera/i.test(n)) return 'freelance-firebrand';
@@ -867,7 +869,7 @@ function buildLaneState(desk, cycle, lane, byline, quotes, persona, angleRead, a
           if (ant.scene && ant.scene.colorRoom) L.push('COLOR: ' + ant.scene.colorRoom);
         }
       } catch (_) { /* optional */ }
-    } else if (persona.name && /hal\s*richmond/i.test(persona.name)) {
+    } else if (persona.name && /hal\s*richmond/i.test(persona.name) && !BEAT_BUILDERS['hal-richmond']) {
       L.push('STANCE: senior historian on the Origins bar. Third-person biography, first person at most once. Present fact then the ground the man came from. Literary, not wire.');
       L.push('Numbers plain as the record prints them. ONE piece — not multi-voice sports-desk average. Never business desk.');
       // grok pipeline.52: archive pack from shared sports substrate + HAL_ARCHIVE_BAG.
@@ -1860,7 +1862,7 @@ async function runAngle(assign) {
     } catch (e) {
       log('anthony slice load failed (non-fatal): ' + e.message);
     }
-  } else if (personaSlug === 'hal-richmond') {
+  } else if (personaSlug === 'hal-richmond' && !BEAT_BUILDERS[personaSlug]) {   // pipeline.118 fix 2: off BEAT_BUILDERS, the old scored pick
     try {
       const { loadHalSlice } = require(path.join(__dirname, 'buildHalSlice'));
       halSlice = loadHalSlice(cycle);
@@ -2101,7 +2103,7 @@ async function runAngle(assign) {
         (asker._wallSnippet ? '\n\n' + asker._wallSnippet : '') +
         '\n\nIn third person: what is the one evaluative claim, which bag tools you ride, and which feed line numbers ' +
         'must appear? Do not open with fan we or Hal elegy. Never invent x-stats. One argument spine.';
-    } else if (persona && personaSlug === 'hal-richmond' && story) {
+    } else if (persona && personaSlug === 'hal-richmond' && story && !BEAT_BUILDERS[personaSlug]) {
       const sceneBits = [];
       if (halSlice && !halSlice.empty) {
         if (halSlice.pulse) {

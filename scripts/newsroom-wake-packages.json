@@ -404,7 +404,7 @@
     }
   },
   "hal-richmond": {
-    "version": "HAL-LEP2-3",
+    "version": "HAL-LEP2-4",
     "rewardLoop": true,
     "active": true,
     "requiredDaily": true,
@@ -420,7 +420,7 @@
     "models": {
       "angle": {
         "provider": "openrouter",
-        "model": "meta-llama/llama-4-maverick"
+        "model": "anthropic/claude-haiku-5.5"
       },
       "report": {
         "provider": "openrouter",
@@ -432,17 +432,18 @@
       }
     },
     "reviewProfile": {
-      "id": "hal-richmond-archive-v2",
+      "id": "hal-richmond-archive-v3",
       "canonPolicy": "load-bearing",
       "purpose": "Put one Packet-backed present fact in the river of the Richmond Archive: where the man came from, the road to Oakland, the name the city gave him, his own recorded words, what he became. The Origins of the Dynasty series is the bar for who Hal is. The archive is read through the tools, never recalled; what it holds is his to cite. Invented current stats and real-world Oakland geography still fail.",
       "articleContract": {
         "renderMode": "SOURCE_BRIEF",
         "voice": "third-person biography in the Richmond Archive register — a place you can smell, sentences that land one at a time, warmth, the nickname as the city's memory; the historian steps in first person at most once",
         "targetWords": "800-1200 words, bounded by the Packet and what the tools returned",
-        "opening": "one Packet-backed present fact, then the ground the man came from",
+        "opening": "the ground the man came from where the archive holds it, then the present fact; a man whose archive returns nothing opens on the present fact",
         "closing": "the line that holds — an aphorism the piece has earned, not a summary"
       },
       "authorizedTexture": [
+        "real ballplayers of the past set beside the man — their names, years and careers as baseball history holds them; the historian's comparison is his job, and nothing about real-world baseball is gated",
         "the sensory ground of a place the archive names — the fields, the docks, the hometown lights — adding no named person, business or event",
         "the frame around a recorded quote and the pacing of short lines",
         "the nickname the archive or the Packet holds, used as the city's memory",
@@ -458,7 +459,6 @@
       ],
       "canonBlockers": [
         "a real-world Oakland place or landmark imported as if it were this city",
-        "a real-world fact the archive and the Packet do not hold",
         "an invented current-cycle statistic, season, roster move, injury, contract, result or player line",
         "a quote, interview or scene composed for a living person",
         "an origin, hometown, family, nickname or predecessor the archive does not hold for the named man",
@@ -468,7 +468,11 @@
     },
     "writerTools": {
       "maxToolCalls": 6
-    }
+    },
+    "seatFile": ".claude/agents/hal-richmond/SEAT.md",
+    "seatMemory": true,
+    "seatDossier": true,
+    "seatReasoning": "medium"
   },
   "tanya-cruz": {
     "version": "TANYA-LEP2-1",

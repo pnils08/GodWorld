@@ -104,6 +104,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 
 | # | Item | State | Terminal | Pointer |
 |---|------|-------|----------|---------|
+| pipeline.119 | Wake 1 and writer model test (builder 11-28): Grok seats' wake 1 to Haiku if he rules it; waits on his read of the Mason and Celeste test pieces | ready | research-build | [[../plans/2026-11-28-wake-1-model-test]] |
 | engine.367 | Who joins a congregation (builder 11-24): joining is a flat 8% on a drawn faith line; no dial says who has faith. Design the dial first | ready | engine-sheet | `docs/plans/2026-11-21-a-moment-has-a-place.md` changelog 11-24 |
 | infrastructure.20 | Shared sheet append starts at column A (builder 11-24): rows land shifted on sparse tabs, twice on the intake tab. Read the ~45 callers first | ready | engine-sheet | `output/production_log_run_cycle_c116_gaps.md` G-EC70 |
 | engine.369 | Retirement path (builder 11-25: "complete or recode the retirement path"): read every path first; 22 Retired rows keep an employer | ready | engine-sheet | `docs/for-claude-review/2026-11-25-es-map-retired-employer-key.md` + gap log G-EC75 |

@@ -78,4 +78,5 @@ pointers:
 - 2026-11-28 (research-build) — Mason on Haiku wake 1 (Grok wrote): kitchen-workplace story, 4 interviewed, 706 words, vs live Oaks-fan story, 2 interviewed, 377. Haiku made 3 lookups in one scratch run, 0 on the test day. Not gated; scene details unchecked.
 - 2026-11-28 (research-build) — Celeste on Haiku wake 1 (Grok wrote): UNDOCKED rooms, 2 lookups, 4 interviewed, 452 words, vs live Fruitvale rent story, 1 interviewed, 341. Not gated; claims in the piece unchecked. Noah's day refused by the guard (slice builder writes to the live folder).
 - 2026-11-28 (research-build) — Builder read Mason's Haiku-planned piece: "the last Mason piece was better than the original". Celeste's piece sent on Discord; his read of it next. P2 holds on one sample for Mason.
+- 2026-11-28 (research-build) — Builder read Celeste's piece: "the runs using haiku for wake 1 read better". Celeste's UNDOCKED angle sits in her seat file and overlaps Nia's beat; he called it clever. P2 holds on one sample each for Mason and Celeste. No route changed yet.
 

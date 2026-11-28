@@ -259,10 +259,12 @@ function tieWords(t) {
 // where each household lives: DATA.hoods[].homes (a parcel of the street, or a unit of one, chosen by the page's layout)
 var HOMES = {}; DATA.hoods.forEach(function (H, hi) { var bl = {}; ((H.block || {}).parcels || []).forEach(function (q) { bl[q.id] = 1; }); (H.homes || []).forEach(function (hm, k) { HOMES[hm.hh] = { h: hi, k: k, blk: !!bl[hm.lot] }; }); });
 var DAY_WORD = ['Morning', 'Afternoon', 'Evening']; // the engine's three parts of the day (a line's when: tag)
+// the engine's bond:called mark on a line: the tie between the two called for this moment (work list N4)
+function calledNote(m) { return m && m.bc ? (m.wk ? m.wk + ' · ' : '') + 'the bond called for it' : ''; }
 function tieName(id) { return BYID[id] ? BYID[id].d.n : (DATA.offStreet || {})[id] || id; }
 // what a card says while two people who know each other are stopped together, or passing each other on bad terms
 function withLine(p) {
-  var m = p.meet; if (!m) return !p.at ? '' : p.at.kind === 'moment' ? DAY_WORD[p.at.w] + ' this week: ' + p.at.x : p.at.kind === 'with' ? 'With ' + p.at.who + '.' : p.at.kind === 'home' ? 'At their own door.' : 'Outside ' + p.at.n + ', where they work.';
+  var m = p.meet; if (!m) return !p.at ? '' : p.at.kind === 'moment' ? DAY_WORD[p.at.w] + ' this week: ' + p.at.x + (p.at.bc ? ' (' + calledNote(p.at) + ')' : '') : p.at.kind === 'with' ? 'With ' + p.at.who + '.' : p.at.kind === 'home' ? 'At their own door.' : 'Outside ' + p.at.n + ', where they work.';
   return (m.bad ? 'Passing ' : 'With ') + m.q.d.n + ', ' + tieWords(m.t) + '.' + (!m.bad && m.t.talk ? ' They talked in week ' + m.t.talk.c + '.' : '');
 }
 var DBG = window.WV_DEBUG || null; // look-test hook: { cam: [x,y,z], look: [x,y,z], t0: seconds, hide: true, manual: true (the clock only moves on __wv.step(dt)), follow: { who: name or index, off: [x,y,z], aim: height } }
@@ -1069,10 +1071,10 @@ function build(idx, onBlk) {
       var ml = null, mn = '';
       if (m.b != null) { ml = LAY.parcels.filter(function (q) { return q.b === m.b; })[0]; mn = H.biz[m.b].n; }
       else if (m.hh && HOMES[m.hh] && DATA.hoods[HOMES[m.hh].h] === H0) ml = lotById[H.homes[HOMES[m.hh].k].lot];
-      if (ml) sp.push({ kind: 'moment', s: ml.s, z: ml.z + (m.b != null ? 1.6 : (ml.k === 'h' ? (ml.w - 2.5) * 0.25 : 0)), n: mn, w: m.w, x: m.x, wi: m.wi || '', ord: mi });
+      if (ml) sp.push({ kind: 'moment', s: ml.s, z: ml.z + (m.b != null ? 1.6 : (ml.k === 'h' ? (ml.w - 2.5) * 0.25 : 0)), n: mn, w: m.w, x: m.x, wi: m.wi || '', ord: mi, bc: m.bc, wk: m.wk });
       // a moment with someone and no place (work list N3): no spot of its own — they go to where that person is
       // standing, when both are on this side of this street (life-people.js sets the spot as they set off)
-      else if (m.wi && m.b == null && !m.hh && !m.el) sp.push({ kind: 'moment', meet: 1, s: 0, z: null, n: '', w: m.w, x: m.x, wi: m.wi, ord: mi });
+      else if (m.wi && m.b == null && !m.hh && !m.el) sp.push({ kind: 'moment', meet: 1, s: 0, z: null, n: '', w: m.w, x: m.x, wi: m.wi, ord: mi, bc: m.bc, wk: m.wk });
     });
     if (sp.length) o.want = sp;
   });
@@ -1794,7 +1796,7 @@ function enterPlace(b, part) {
   var tags = recs.map(function (r) {
     var el = mk('div', null, 'tag itag'), card = mk('div', null, 'card'), whoEl = mk('div', r.d.n, 'who'); card.appendChild(whoEl);
     var more = mk('div'); more.hidden = true; card.appendChild(more);
-    if (r.o.lines.length) r.o.lines.forEach(function (l) { more.appendChild(mk('div', l.x, 'line')); });
+    if (r.o.lines.length) r.o.lines.forEach(function (l) { more.appendChild(mk('div', l.x, 'line')); if (l.bc) more.appendChild(mk('div', calledNote(l), 'meta')); });
     
     if (r.o.works && r.o.lines.length) more.appendChild(mk('div', b.kind === 'home' ? 'Lives here.' : 'Works here.', 'meta'));
     el.appendChild(card); $('tags').appendChild(el);
@@ -1822,7 +1824,7 @@ function insidePanel(who, behind) {
   if (here.length) {
     section(body, (I.w >= 0 ? PART_HERE[I.w] : 'This week, no time on record') + ', week ' + DATA.cycle + ' (' + here.length + ')');
     var ul = mk('ul');
-    here.forEach(function (o) { var li = mk('li'), bx = mk('div'); li.appendChild(bx); person(bx, o); if (o.works && b.hostWord) bx.appendChild(mk('span', ' · ' + b.hostWord, 'quiet')); o.lines.forEach(function (l) { bx.appendChild(mk('div', l.x, 'said')); }); ul.appendChild(li); });
+    here.forEach(function (o) { var li = mk('li'), bx = mk('div'); li.appendChild(bx); person(bx, o); if (o.works && b.hostWord) bx.appendChild(mk('span', ' · ' + b.hostWord, 'quiet')); o.lines.forEach(function (l) { bx.appendChild(mk('div', l.x, 'said')); if (l.bc) bx.appendChild(mk('div', calledNote(l), 'pmeta')); }); ul.appendChild(li); });
     body.appendChild(ul);
   } else section(body, 'No line of week ' + DATA.cycle + ' names this place');
   if (b.hostTitle && who.rest.length) {
@@ -2154,7 +2156,7 @@ function startVisit(d) {
   section(body, 'This week (' + DATA.cycle + ')'); var ul = mk('ul');
   d.all.forEach(function (a) { var li = mk('li'), dot = mk('i'); dot.style.background = KIND[a[0]] || KIND.p; li.appendChild(dot); li.appendChild(mk('span', a[1])); ul.appendChild(li); }); body.appendChild(ul);
   // their day, in the order the engine timed it; each line whole
-  if (d.day) { section(body, 'Through the day'); var dl = mk('ul'); d.day.forEach(function (m) { var li = mk('li'), dot = mk('i'); dot.style.background = KIND.p; li.appendChild(dot); li.appendChild(mk('span', DAY_WORD[m.w] + ': ' + m.x)); dl.appendChild(li); }); body.appendChild(dl); }
+  if (d.day) { section(body, 'Through the day'); var dl = mk('ul'); d.day.forEach(function (m) { var li = mk('li'), dot = mk('i'); dot.style.background = KIND.p; li.appendChild(dot); li.appendChild(mk('span', DAY_WORD[m.w] + ': ' + m.x)); if (m.bc) li.appendChild(mk('span', ' · ' + calledNote(m), 'quiet')); dl.appendChild(li); }); body.appendChild(dl); }
   if (d.said) { section(body, 'In their words'); saidBlock(body, d.said); (d.saidMore || []).forEach(function (sd) { saidBlock(body, sd); }); }
   // the people the sim holds a tie to: strongest first, each with the tie in the wake's own words, where they are
   // this week, the engine's note on the bond when it carries one, and the pair's latest saved conversation

@@ -480,7 +480,7 @@ function checkWorldView(build, sources, engine, secondBuild, reports = []) {
   {
     const PARTS = ['morning', 'afternoon', 'evening'], WORDS = /^(employer|their-home|congregation)$/;
     const facts = r => { const t = String(r.EventTag || '').split('|'), tag = pre => { const x = t.find(y => y.indexOf(pre) === 0); return x ? x.slice(pre.length).trim() : ''; };
-      return { sh: t.indexOf('shared:both') >= 0, w: PARTS.indexOf(tag('when:')), x: r.EventText, pl: String(r.PlaceId || '').trim() || t.filter(y => y.indexOf('place:') === 0).map(y => y.slice(6).trim()).find(y => y && !WORDS.test(y)) || '', wi: String(r.WithPopId || '').trim() || tag('contactPopId:') }; };
+      return { bc: t.indexOf('bond:called') >= 0, wk: tag('with:'), sh: t.indexOf('shared:both') >= 0, w: PARTS.indexOf(tag('when:')), x: r.EventText, pl: String(r.PlaceId || '').trim() || t.filter(y => y.indexOf('place:') === 0).map(y => y.slice(6).trim()).find(y => y && !WORDS.test(y)) || '', wi: String(r.WithPopId || '').trim() || tag('contactPopId:') }; };
     const timed = new Map(); for (const r of arr(sources.life, 'LifeHistory_Log')) { if (String(r.Cycle) !== String(build.CYCLE) || !r.EventText || /^CareerState/.test(r.EventTag || '')) continue; const f = facts(r); if (f.w < 0) continue; if (!timed.has(r.POPID)) timed.set(r.POPID, []); timed.get(r.POPID).push(f); }
     let n = 0, walked = 0;
     for (const h of hoods) for (const p of arr(h?.people || [], `${h?.name}.people`)) {
@@ -489,8 +489,8 @@ function checkWorldView(build, sources, engine, secondBuild, reports = []) {
       let last = 0;
       for (const m of day) {
         if (!(m.w >= last && m.w <= 2)) fail('day', `${h.name}/${p.id}`, 'not in morning, afternoon, evening order'); last = m.w;
-        const i = mine.findIndex(f => f.w === m.w && f.x === m.x && (f.wi || '') === (m.wi || '') && (m.b != null ? biz[m.b]?.id === f.pl : m.hh ? m.hh === f.pl : true));
-        if (i < 0) { fail('day', `${h.name}/${p.id}`, `no timed row of theirs says this, there, with them: ${String(m.x).slice(0, 60)}`); continue; }
+        const i = mine.findIndex(f => f.w === m.w && f.x === m.x && (f.wi || '') === (m.wi || '') && !!f.bc === !!m.bc && (m.bc ? f.wk : '') === (m.wk || '') && (m.b != null ? biz[m.b]?.id === f.pl : m.hh ? m.hh === f.pl : true));
+        if (i < 0) { fail('day', `${h.name}/${p.id}`, `no timed row of theirs says this, there, with them, bond-called or not: ${String(m.x).slice(0, 60)}`); continue; }
         const f = mine.splice(i, 1)[0]; n++; if (m.b != null) walked++;
         if (m.b == null && biz.some(b => b?.id === f.pl)) fail('day', `${h.name}/${p.id}`, `the row names ${f.pl} on this street and the day does not point at it`);
       }
@@ -512,7 +512,7 @@ function checkWorldView(build, sources, engine, secondBuild, reports = []) {
       let last = 0; if (inn.length) inB++;
       for (const m of inn) {
         const ord = m.w < 0 ? 9 : m.w; if (ord < last) fail('inside', `${h.name}/${b.id}`, 'not in morning, afternoon, evening, untimed order'); last = ord;
-        const i = mine.findIndex(f => f.id === m.id && f.w === m.w && f.x === m.x && (f.wi || '') === (m.wi || '') && !!f.sh === !!m.sh);
+        const i = mine.findIndex(f => f.id === m.id && f.w === m.w && f.x === m.x && (f.wi || '') === (m.wi || '') && !!f.sh === !!m.sh && !!f.bc === !!m.bc && (m.bc ? f.wk : '') === (m.wk || ''));
         if (i < 0) { fail('inside', `${h.name}/${b.id}`, `no row of ${m.id} says this, here, then, with them, shared or not: ${String(m.x).slice(0, 60)}`); continue; }
         const f = mine.splice(i, 1)[0]; inN++;
         // the names shown are the row's own Name (else the ledger's) and the ledger's name for the person the row names

@@ -41,7 +41,8 @@ const DAY_PARTS = ['morning', 'afternoon', 'evening'];
 function momentOf(r) {
   const tags = String(r.EventTag || '').split('|'), tag = pre => { const t = tags.find(x => x.indexOf(pre) === 0); return t ? t.slice(pre.length).trim() : ''; };
   const tagPlace = tags.filter(x => x.indexOf('place:') === 0).map(x => x.slice(6).trim()).find(x => x && !/^(employer|their-home|congregation)$/.test(x)) || '';
-  return { sh: tags.indexOf('shared:both') >= 0, w: DAY_PARTS.indexOf(tag('when:')), pl: String(r.PlaceId || '').trim() || tagPlace, wi: String(r.WithPopId || '').trim() || tag('contactPopId:') };
+  // bc: the engine's bond:called — the tie itself called for this moment (engine.356); wk: its with:<kind>
+  return { bc: tags.indexOf('bond:called') >= 0, wk: tag('with:'), sh: tags.indexOf('shared:both') >= 0, w: DAY_PARTS.indexOf(tag('when:')), pl: String(r.PlaceId || '').trim() || tagPlace, wi: String(r.WithPopId || '').trim() || tag('contactPopId:') };
 }
 function dayOf(r) { const m = momentOf(r); return m.w < 0 ? null : m; }
 const byHood = {};
@@ -150,6 +151,7 @@ lifeAll.forEach((r, i) => {
   const m = momentOf(r); if (!m.pl || !(bizById.has(m.pl) || households.has(m.pl) || /^PRG-/.test(m.pl)) || !r.POPID) return; // a business, a household, a community program
   const o = Object.assign({ id: r.POPID, n: r.Name || nameOf(r.POPID), w: m.w, x: r.EventText, i }, looks(r.POPID));
   if (m.wi) { o.wi = m.wi; const wn = nameOf(m.wi); if (wn) o.wn = wn; }
+  if (m.bc) { o.bc = 1; if (m.wk) o.wk = m.wk; }
   if (m.sh) o.sh = 1; // the engine's shared:both — the same moment is on the other person's record
   if (!insideOf.has(m.pl)) insideOf.set(m.pl, []); insideOf.get(m.pl).push(o);
 });
@@ -225,6 +227,7 @@ const hoods = Object.keys(byHood).map(name => {
       if (bi >= 0) o.b = bi; else if (dd.pl && households.has(dd.pl)) o.hh = dd.pl;
       else if (dd.pl) o.el = 1; // names a place that is not on this street (another street's business, a program): not a moment with no place
       if (dd.wi) { o.wi = dd.wi; const wn = nameOf(dd.wi); if (wn) o.wn = wn; }
+      if (dd.bc) { o.bc = 1; if (dd.wk) o.wk = dd.wk; }
       return o;
     });
   };

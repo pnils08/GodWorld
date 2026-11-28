@@ -442,7 +442,7 @@ function checkWorldView(build, sources, engine, secondBuild, reports = []) {
   {
     const PARTS = ['morning', 'afternoon', 'evening'], WORDS = /^(employer|their-home|congregation)$/;
     const facts = r => { const t = String(r.EventTag || '').split('|'), tag = pre => { const x = t.find(y => y.indexOf(pre) === 0); return x ? x.slice(pre.length).trim() : ''; };
-      return { w: PARTS.indexOf(tag('when:')), x: r.EventText, pl: String(r.PlaceId || '').trim() || t.filter(y => y.indexOf('place:') === 0).map(y => y.slice(6).trim()).find(y => y && !WORDS.test(y)) || '', wi: String(r.WithPopId || '').trim() || tag('contactPopId:') }; };
+      return { sh: t.indexOf('shared:both') >= 0, w: PARTS.indexOf(tag('when:')), x: r.EventText, pl: String(r.PlaceId || '').trim() || t.filter(y => y.indexOf('place:') === 0).map(y => y.slice(6).trim()).find(y => y && !WORDS.test(y)) || '', wi: String(r.WithPopId || '').trim() || tag('contactPopId:') }; };
     const timed = new Map(); for (const r of arr(sources.life, 'LifeHistory_Log')) { if (String(r.Cycle) !== String(build.CYCLE) || !r.EventText || /^CareerState/.test(r.EventTag || '')) continue; const f = facts(r); if (f.w < 0) continue; if (!timed.has(r.POPID)) timed.set(r.POPID, []); timed.get(r.POPID).push(f); }
     let n = 0, walked = 0;
     for (const h of hoods) for (const p of arr(h?.people || [], `${h?.name}.people`)) {
@@ -461,7 +461,7 @@ function checkWorldView(build, sources, engine, secondBuild, reports = []) {
     // inside a business (2026-11-27): every line the page puts inside a business is a row of this Cycle that names
     // that business, on that person's record, word for word, in the row's own part and with the row's own person;
     // parts run morning, afternoon, evening, then untimed; and every row naming a business on a street is inside it.
-    const placed = new Map(); for (const r of arr(sources.life, 'LifeHistory_Log')) { if (String(r.Cycle) !== String(build.CYCLE) || !r.EventText || /^CareerState/.test(r.EventTag || '') || !r.POPID) continue; const f = facts(r); if (!f.pl) continue; if (!placed.has(f.pl)) placed.set(f.pl, []); placed.get(f.pl).push(Object.assign({ id: r.POPID }, f)); }
+    const placed = new Map(); for (const r of arr(sources.life, 'LifeHistory_Log')) { if (String(r.Cycle) !== String(build.CYCLE) || !r.EventText || /^CareerState/.test(r.EventTag || '') || !r.POPID) continue; const f = facts(r); if (!f.pl) continue; if (!placed.has(f.pl)) placed.set(f.pl, []); placed.get(f.pl).push(Object.assign({ id: r.POPID, rn: String(r.Name || '') }, f)); }
     let inN = 0, inB = 0;
     // (homes and community programs too, 2026-11-28: data.inHome by household id, data.inProg by hood|name with its Program_ID)
     const inHome = build.data?.inHome || {}, inProg = build.data?.inProg || {};
@@ -474,12 +474,23 @@ function checkWorldView(build, sources, engine, secondBuild, reports = []) {
       let last = 0; if (inn.length) inB++;
       for (const m of inn) {
         const ord = m.w < 0 ? 9 : m.w; if (ord < last) fail('inside', `${h.name}/${b.id}`, 'not in morning, afternoon, evening, untimed order'); last = ord;
-        const i = mine.findIndex(f => f.id === m.id && f.w === m.w && f.x === m.x && (f.wi || '') === (m.wi || ''));
-        if (i < 0) { fail('inside', `${h.name}/${b.id}`, `no row of ${m.id} says this, here, then, with them: ${String(m.x).slice(0, 60)}`); continue; }
-        mine.splice(i, 1); inN++;
+        const i = mine.findIndex(f => f.id === m.id && f.w === m.w && f.x === m.x && (f.wi || '') === (m.wi || '') && !!f.sh === !!m.sh);
+        if (i < 0) { fail('inside', `${h.name}/${b.id}`, `no row of ${m.id} says this, here, then, with them, shared or not: ${String(m.x).slice(0, 60)}`); continue; }
+        const f = mine.splice(i, 1)[0]; inN++;
+        // the names shown are the row's own Name (else the ledger's) and the ledger's name for the person the row names
+        const ln = id => (ledger.get(id) ? nameOf(ledger.get(id)) : '');
+        if (m.n !== (f.rn || ln(m.id))) fail('inside', `${h.name}/${b.id}`, `${m.id} is shown as "${m.n}"`);
+        if ((m.wn || '') !== (m.wi ? ln(m.wi) : '')) fail('inside', `${h.name}/${b.id}`, `${m.wi} is shown as "${m.wn}"`);
       }
     }
-    if (inN) reports.push(`INSIDE ${inN} lines matched to rows naming the place, in ${inB} businesses, homes and programs`);
+    // nothing rides in inHome / inProg that is not a home on the page or an active program of a street, by its id
+    const pageHomes = new Set(hoods.flatMap(h => arr(h?.homes || [], 'homes').map(x => x?.hh)));
+    for (const k of Object.keys(inHome)) if (!pageHomes.has(k)) fail('inside', k, 'lines inside a household that is not a home on the page');
+    const progKeys = new Map(); for (const r of arr(sources.programs || [], 'Community_Programs')) if (String(r?.Status || '').trim().toLowerCase() === 'active' && hoods.some(h => h.name === String(r?.Neighborhood || '').trim())) progKeys.set(String(r.Neighborhood).trim() + '|' + String(r.Name).trim(), String(r.Program_ID || '').trim());
+    for (const [k, e] of Object.entries(inProg)) { if (!progKeys.has(k)) fail('inside', k, 'lines inside a program that is not an active program of a street'); else if (!e?.id || e.id !== progKeys.get(k)) fail('inside', k, `held as "${e?.id}", the row is ${progKeys.get(k)}`); }
+    // rows that name a place the page has no room for (a business or program on no street, a household not on a parcel)
+    const roomIds = new Set(hoods.flatMap(h => spots(h).map(b => b?.id))); let lost = 0; for (const [k, rows] of placed) if (!roomIds.has(k)) lost += rows.length;
+    if (inN) reports.push(`INSIDE ${inN} lines matched to rows naming the place, in ${inB} businesses, homes and programs; ${lost} more name a place with no room on the page`);
   }
   // notices: every notice on a street is a row of this cycle (a Faith_Ledger row of that neighborhood, or a sports
   // feed row whose HomeNeighborhood it is), word for word; a faith notice at a building is at the business of the

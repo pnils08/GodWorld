@@ -41,7 +41,7 @@ const DAY_PARTS = ['morning', 'afternoon', 'evening'];
 function momentOf(r) {
   const tags = String(r.EventTag || '').split('|'), tag = pre => { const t = tags.find(x => x.indexOf(pre) === 0); return t ? t.slice(pre.length).trim() : ''; };
   const tagPlace = tags.filter(x => x.indexOf('place:') === 0).map(x => x.slice(6).trim()).find(x => x && !/^(employer|their-home|congregation)$/.test(x)) || '';
-  return { w: DAY_PARTS.indexOf(tag('when:')), pl: String(r.PlaceId || '').trim() || tagPlace, wi: String(r.WithPopId || '').trim() || tag('contactPopId:') };
+  return { sh: tags.indexOf('shared:both') >= 0, w: DAY_PARTS.indexOf(tag('when:')), pl: String(r.PlaceId || '').trim() || tagPlace, wi: String(r.WithPopId || '').trim() || tag('contactPopId:') };
 }
 function dayOf(r) { const m = momentOf(r); return m.w < 0 ? null : m; }
 const byHood = {};
@@ -150,6 +150,7 @@ lifeAll.forEach((r, i) => {
   const m = momentOf(r); if (!m.pl || !(bizById.has(m.pl) || households.has(m.pl) || /^PRG-/.test(m.pl)) || !r.POPID) return; // a business, a household, a community program
   const o = Object.assign({ id: r.POPID, n: r.Name || nameOf(r.POPID), w: m.w, x: r.EventText, i }, looks(r.POPID));
   if (m.wi) { o.wi = m.wi; const wn = nameOf(m.wi); if (wn) o.wn = wn; }
+  if (m.sh) o.sh = 1; // the engine's shared:both — the same moment is on the other person's record
   if (!insideOf.has(m.pl)) insideOf.set(m.pl, []); insideOf.get(m.pl).push(o);
 });
 insideOf.forEach(list => { list.sort((a, b) => (a.w < 0 ? 9 : a.w) - (b.w < 0 ? 9 : b.w) || a.i - b.i); list.forEach(o => { delete o.i; }); });
@@ -642,7 +643,7 @@ const data = {
   // id, kept beside the home and notice records (those are checked field for field against their own rows).
   // inHome[household id] = { inn, look: sex and age band of each member in the Members order }; inProg[hood|name] = { id, inn }.
   inHome: (() => { const o = {}; hoods.forEach(h => h.homes.forEach(x => { const inn = insideOf.get(x.hh); if (inn) o[x.hh] = { inn, look: x.mem.map(m => looks(m[0])) }; })); return o; })(),
-  inProg: (() => { const o = {}; progRows.forEach(r => { const inn = insideOf.get(ws(r.Program_ID)); if (inn) o[ws(r.Neighborhood) + '|' + ws(r.Name)] = { id: ws(r.Program_ID), inn }; }); return o; })(),
+  inProg: (() => { const o = {}; progRows.forEach(r => { const inn = hoods.some(h => h.name === ws(r.Neighborhood)) && insideOf.get(ws(r.Program_ID)); if (inn) o[ws(r.Neighborhood) + '|' + ws(r.Name)] = { id: ws(r.Program_ID), inn }; }); return o; })(),
   homesElsewhere,
   notesElsewhere,
   map: cityMap

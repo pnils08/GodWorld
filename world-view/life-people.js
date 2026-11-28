@@ -172,7 +172,7 @@ LIFE.people = function (k, list) {
   function hush(p, ln) { p.link = ln; p.errand = null; p.at = null; if (p.st === 1) p.tz = p.z + p.dir * 0.35; else p.until = simT + 60; } // come to a stop and wait
   function gather(ln) { ln.st = 2; ln.t0 = simT; hush(ln.A, ln); hush(ln.B, ln); }
   function begin(ln) {
-    ln.st = 3; ln.t0 = simT; ln.until = simT + 6 + 14 * ln.w + R2() * 6; ln.speak = R2() < 0.5 ? 0 : 1; ln.turnAt = 0;
+    ln.st = 3; ln.t0 = simT; ln.until = simT + 6 + 14 * ln.w + R2() * 6; if (ln.t.keep) ln.until = Infinity; ln.speak = R2() < 0.5 ? 0 : 1; ln.turnAt = 0;
     ln.a.meet = { q: ln.b, t: ln.t, bad: false }; ln.b.meet = { q: ln.a, t: ln.t, bad: false };
     ln.A.eye = ln.a.eye = ln.b; ln.B.eye = ln.b.eye = ln.a; ln.A.eyeAway = ln.B.eyeAway = ln.a.eyeAway = ln.b.eyeAway = false;
   }

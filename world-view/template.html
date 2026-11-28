@@ -1590,7 +1590,7 @@ function startBiz(bi) {
   if (b.inn) {
     var inIds = {}, inN = 0; (b.inn || []).forEach(function (r) { if (!inIds[r.id]) { inIds[r.id] = 1; inN++; } });
     var gi = mk('button', 'Go inside'); gi.type = 'button'; gi.addEventListener('click', function () { goInside(bi); });
-    var gp = mk('p'); gp.appendChild(gi); gp.appendChild(mk('span', inN ? ' ' + inN + (inN === 1 ? ' person\u2019s week names this place.' : ' people\u2019s weeks name this place.') : ' No line of this week names this place; the staff are in.', 'quiet')); body.appendChild(gp);
+    var gp = mk('p'); gp.appendChild(gi); gp.appendChild(mk('span', ' ' + inN + (inN === 1 ? ' person names this place in their week.' : ' people name this place in their week.'), 'quiet')); body.appendChild(gp);
   }
   if (b.keyP) { section(body, 'Key people'); var kl = mk('ul'); b.keyP.forEach(function (m) { var li = mk('li'), ent = BYID[m.id]; if (ent) { var bt = mk('button', m.n, 'link'); bt.type = 'button'; bt.addEventListener('click', function () { go(ent.h, 0, ent.d); }); li.appendChild(bt); } else li.appendChild(mk('span', m.n, 'quiet')); kl.appendChild(li); }); body.appendChild(kl); }
   var staff = b.staff || [];
@@ -1619,19 +1619,23 @@ function startBiz(bi) {
 var inside = null, IN_Y = -300, IV = new THREE.Vector3(), IN_SIZE = { child: 0.6, teen: 0.84, youth: 0.95, senior: 0.94 };
 var PART_HERE = ['In the morning', 'In the afternoon', 'In the evening'];
 function insideParts(b) { var has = {}; (b.inn || []).forEach(function (r) { has[r.w] = 1; }); return [0, 1, 2, -1].filter(function (w) { return has[w]; }); }
-function insideWho(b, w) {
-  var staffBy = {}, by = {}, guests = [], staff = [];
-  (b.staff || []).forEach(function (m) { staffBy[m.id] = m; });
+function insideWho(b, w) { // b.staff: who belongs to the place (staff of a business, members of a household)
+  var staffBy = {}, by = {}, all = [], guests = [], staff = [], counter = b.kind === 'biz';
+  (b.staff || []).forEach(function (m) { if (!m.st) staffBy[m.id] = m; }); // active only: a retired former employee with a line here is a guest like any other
   (b.inn || []).forEach(function (r) {
     if (r.w !== w) return;
-    var o = by[r.id]; if (!o) { o = by[r.id] = { id: r.id, n: r.n, g: r.g, ab: r.ab, lines: [], mate: null, works: !!staffBy[r.id] }; (o.works ? staff : guests).push(o); }
+    var o = by[r.id]; if (!o) { o = by[r.id] = { id: r.id, n: r.n, g: r.g, ab: r.ab, lines: [], mate: null, works: !!staffBy[r.id], role: (staffBy[r.id] || {}).role }; all.push(o); }
     o.lines.push(r);
   });
-  // together: each names the other on a line here in this part
-  guests.forEach(function (o) {
+  // together: a moment the two share — the engine's shared:both line, on both records (sh), each naming the other,
+  // here, in this part. Two one-sided lines that happen to name each other are not a shared moment. One mate each:
+  // someone who shared a moment with two people here stands with the first; the other stands alone with their line.
+  all.forEach(function (o) {
     if (o.mate) return;
-    o.lines.some(function (l) { var q = l.wi && by[l.wi]; if (q && q !== o && !q.mate && !q.works && q.lines.some(function (m) { return m.wi === o.id; })) { o.mate = q; q.mate = o; return true; } return false; });
+    o.lines.some(function (l) { var q = l.sh && l.wi && by[l.wi]; if (q && q !== o && !q.mate && q.lines.some(function (m) { return m.sh && m.wi === o.id; })) { o.mate = q; q.mate = o; return true; } return false; });
   });
+  // staff with a line stand behind the counter at a business; at a home or a program everyone is in the room
+  all.forEach(function (o) { (counter && o.works ? staff : guests).push(o); });
   // Builder 2026-11-28: "maybe just a line that puts them there" — someone who works or lives here is in the room only
   // when a line of theirs names the place in this part. The rest are named in the panel (rest), never drawn.
   var rest = []; (b.staff || []).forEach(function (m) { if (!by[m.id] && !m.st) rest.push({ id: m.id, n: m.n, role: m.role }); });
@@ -1663,14 +1667,20 @@ function goProg(a, it, part) { // a community program
 }
 function enterPlace(b, part) {
   var W = world; if (!W || !b) return;
+  var w = part != null ? part : insidePart(b); if (w == null) return; // no line names the place: there is no room to show
   var keepView = bizView; leaveInside(); if (walking) setWalk(false);
-  var w = part != null ? part : insidePart(b), who = insideWho(b, w == null ? -9 : w);
+  var who = insideWho(b, w), COUNTER = b.kind === 'biz';
   var hue = sectorHue(b.s), rr = rng(hash(b.id + '|inside')), root = new THREE.Group(), ticks = [], Y = IN_Y, HWID = 5.2;
-  // who stands where: pairs and singles take stations down the room, three to a row
-  var units = [], seen = {};
-  who.guests.forEach(function (o) { if (seen[o.id]) return; seen[o.id] = 1; if (o.mate) { seen[o.mate.id] = 1; units.push([o, o.mate]); } else units.push([o]); });
+  // who stands where: pairs and singles take stations down the room, three to a row; staff behind the counter, and a
+  // guest who shares a moment with one of them stands at the counter across from them
+  var units = [], seen = {}, atCounter = [];
+  who.guests.forEach(function (o) {
+    if (seen[o.id]) return; seen[o.id] = 1;
+    if (o.mate && COUNTER && o.mate.works) atCounter.push(o);
+    else if (o.mate) { seen[o.mate.id] = 1; units.push([o, o.mate]); } else units.push([o]);
+  });
   units.sort(function (a, c) { return c.length - a.length; });
-  var ROWS = Math.max(b.kind === 'home' ? 2 : 3, Math.ceil((units.length + (b.kind === 'biz' ? 0 : who.staff.length)) / 3)), STEP = 2.6, LEN = 3.2 + ROWS * STEP, ST = [[1, 2.1], [-1, 1.9], [-1, 3.8]], TALL = b.kind === 'biz'; // tall tables at a business only
+  var ROWS = Math.max(b.kind === 'home' ? 2 : 3, Math.ceil(units.length / 3)), STEP = 2.6, LEN = Math.max(3.2 + ROWS * STEP, 3.4 + who.staff.length * 1.3), ST = [[1, 2.1], [-1, 1.9], [-1, 3.8]], TALL = COUNTER; // tall tables at a business only
   var recs = [], ties = [], tables = [];
   function spot(i) { return i === 2 ? [-1, 0.7] : ST[i % 3]; } // the near corner by the wall is out of the view: the third of the first row stands in the middle
   function rec(o, s, lane, z, post) {
@@ -1678,15 +1688,16 @@ function enterPlace(b, part) {
     var r = { d: d, o: o, s: s, x: s * lane, z0: z, amp: 0, sc: (IN_SIZE[d.ab] || 1) * (0.95 + rr() * 0.12) * (d.g === 'f' ? 0.96 : 1), z: z, long: d.g === 'f' && rr() < 0.75, post: !!post, kc: '#000000' }; // kc black: no week light indoors
     recs.push(r); return r;
   }
-  units.forEach(function (u, i) {
-    var st = spot(i), z = -2.0 - Math.floor(i / 3) * STEP - (i % 3 === 2 ? 1.6 : i % 3 === 1 ? 0.8 : 0);
+  var behind = who.staff, zOf = {};
+  behind.forEach(function (o, i) { zOf[o.id] = -2.0 - (i + 0.5) * (LEN - 3.4) / behind.length; rec(o, 1, 4.25, zOf[o.id], true); });
+  atCounter.forEach(function (o) { rec(o, 1, 2.45, zOf[o.mate.id]); });
+  var skip = atCounter.length ? 1 : 0; // the counter side's stations are taken by whoever is at the counter
+  units.forEach(function (u, k) {
+    var i = skip ? k + Math.floor(k / 2) + 1 : k, st = spot(i), z = -2.0 - Math.floor(i / 3) * STEP - (i % 3 === 2 ? 1.6 : i % 3 === 1 ? 0.8 : 0);
     var a = rec(u[0], st[0], st[1], z);
     if (u[1]) { var c = rec(u[1], st[0], st[1], z - 1.3); c.amp = 0.5; ties.push([a, c, { t: 'inside', i: 8, keep: 1 }]); if (TALL && st[0] < 0) tables.push([-(st[1] + 0.5), z - 0.5]); }
     else if (TALL && st[0] < 0 && rr() < 0.6) tables.push([-(st[1] + 0.55), z]);
   });
-  var room = Math.max(1, Math.floor((LEN - 3) / 1.7)), behind = who.staff.slice(0, Math.min(room, 6)), COUNTER = b.kind === 'biz';
-  if (COUNTER) behind.forEach(function (o, i) { rec(o, 1, 4.25, -2.0 - (i + 0.5) * (LEN - 3.4) / behind.length, true); });
-  else behind.forEach(function (o, k) { var i = units.length + k, st = spot(i); rec(o, st[0], st[1], -2.0 - Math.floor(i / 3) * STEP - (i % 3 === 2 ? 1.6 : i % 3 === 1 ? 0.8 : 0)); }); // at home: in the room with their guests
   // ---- the room ----
   function lam(c, basic) { return basic ? new THREE.MeshBasicMaterial({ color: c }) : new THREE.MeshLambertMaterial({ color: c }); }
   function slab(wd, ht, dp, x, y, z, mat) { var m = new THREE.Mesh(new THREE.BoxGeometry(wd, ht, dp), mat); m.position.set(x, Y + y, z); root.add(m); return m; }
@@ -1792,7 +1803,7 @@ function insidePanel(who, behind) {
     var sl = mk('ul'); who.rest.forEach(function (o) { var li = mk('li'), bx = mk('div'); li.appendChild(bx); person(bx, o); if (o.role) bx.appendChild(mk('span', ' · ' + o.role, 'quiet')); sl.appendChild(li); }); body.appendChild(sl);
     body.appendChild(mk('p', 'No line of theirs names this place ' + (I.w >= 0 ? PART_HERE[I.w].toLowerCase() : 'this week') + ', so they are not in the room.', 'pmeta'));
   }
-  body.appendChild(mk('p', 'Who was here, when, and with whom is the week’s own record. The room and where anyone stands in it are drawn.', 'pmeta'));
+  body.appendChild(mk('p', 'Who is in the room, when, and with whom is the week’s own record. The room and where anyone stands in it are drawn.', 'pmeta'));
   $('person').hidden = false; $('person').scrollTop = 0;
 }
 function insideStep(dt) {

@@ -223,6 +223,7 @@ const hoods = Object.keys(byHood).map(name => {
     return rows.map(({ a }) => {
       const dd = a[3], o = { w: dd.w, x: a[2] }, bi = dd.pl ? hoodBiz.findIndex(b => b.BIZ_ID === dd.pl) : -1;
       if (bi >= 0) o.b = bi; else if (dd.pl && households.has(dd.pl)) o.hh = dd.pl;
+      else if (dd.pl) o.el = 1; // names a place that is not on this street (another street's business, a program): not a moment with no place
       if (dd.wi) { o.wi = dd.wi; const wn = nameOf(dd.wi); if (wn) o.wn = wn; }
       return o;
     });

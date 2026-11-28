@@ -50,7 +50,7 @@ Builder 2026-11-27, on the list put to him after the inside view: "I want these 
 | R5 | read | First live placed week: the live dump has had no `PlaceId` / `WithPopId` columns; the page falls back to tags | C118 Sun 2026-11-29 | open |
 | N1 | new | Inside a home: moments at a household (`place:<HH id>`) | 74 rows, 64 homes | built 11-28 (§Inside a business) |
 | N2 | new | Inside a program: moments at a community program (`place:PRG-…`) | 107 rows; 74 at 10 programs on a street | built 11-28; a sports program is drawn as a room — it wants a field (I2) |
-| N3 | new | A moment with a person and no place: the two together on the street with the line | 409 rows | open |
+| N3 | new | A moment with a person and no place (`contactPopId`, no `place:`) | scratch week: 371 timed lines on shown people, 210 with both on one street | built 11-28: the person walks to where the one their line names is standing or walking by, on their side of the street, in the day's order; that one turns to them a pace along (cards: the line; "With <name>."). `el` on a day entry = the line names a place not on this street (not this case). Five simulated minutes a street: a few arrive, one or two with the other free to stop — the rate is the street's pace, not a dial |
 | N4 | new | A bond-called moment marked on the pair (`bond:called`) | 683 rows | open |
 | N5 | new | Hospital stays, arrests, court cases: `Hospital_Ledger`, `Judicial_Ledger`, `Care_Justice_Census` are dumped and unread by `build.js` | what the street draws from them is the builder's | open |
 | N6 | new | Dial moves on a person's card: `Dial_Moves` is dumped and unread | — | open |

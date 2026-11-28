@@ -1070,17 +1070,20 @@ function build(idx, onBlk) {
       if (m.b != null) { ml = LAY.parcels.filter(function (q) { return q.b === m.b; })[0]; mn = H.biz[m.b].n; }
       else if (m.hh && HOMES[m.hh] && DATA.hoods[HOMES[m.hh].h] === H0) ml = lotById[H.homes[HOMES[m.hh].k].lot];
       if (ml) sp.push({ kind: 'moment', s: ml.s, z: ml.z + (m.b != null ? 1.6 : (ml.k === 'h' ? (ml.w - 2.5) * 0.25 : 0)), n: mn, w: m.w, x: m.x, wi: m.wi || '', ord: mi });
+      // a moment with someone and no place (work list N3): no spot of its own — they go to where that person is
+      // standing, when both are on this side of this street (life-people.js sets the spot as they set off)
+      else if (m.wi && m.b == null && !m.hh && !m.el) sp.push({ kind: 'moment', meet: 1, s: 0, z: null, n: '', w: m.w, x: m.x, wi: m.wi, ord: mi });
     });
     if (sp.length) o.want = sp;
   });
   singles.forEach(function (o) {
-    if (!o.want || o.want[0].s === o.s) return;
-    var tgt = o.want[0].s, sw = null, sdist = 1e9;
-    singles.forEach(function (u) { if (u === o || u.s !== tgt || u.moved || (u.want && u.want[0].s === tgt)) return; var dd = Math.abs(u.z0 - o.z0); if (dd < sdist) { sdist = dd; sw = u; } });
+    var w0 = o.want && o.want.filter(function (sp) { return !sp.meet; })[0]; if (!w0 || w0.s === o.s) return;
+    var tgt = w0.s, sw = null, sdist = 1e9;
+    singles.forEach(function (u) { if (u === o || u.s !== tgt || u.moved || (u.want && u.want.some(function (sp) { return !sp.meet && sp.s === tgt; }))) return; var dd = Math.abs(u.z0 - o.z0); if (dd < sdist) { sdist = dd; sw = u; } });
     if (sw) { var ts = o.s, tx = o.x, tz = o.z0; o.s = sw.s; o.x = sw.x; o.z0 = o.z = sw.z0; sw.s = ts; sw.x = tx; sw.z0 = sw.z = tz; o.moved = sw.moved = true; }
   });
   people.forEach(function (o) {
-    if (!o.want) return; var ok = o.want.filter(function (sp) { return sp.s === o.s; }); if (!ok.length) return;
+    if (!o.want) return; var ok = o.want.filter(function (sp) { if (!sp.meet) return sp.s === o.s; var q = people.filter(function (u) { return u.d.id === sp.wi; })[0]; if (!q || q === o || q.s !== o.s || q.lead || q.post) return false; sp.s = o.s; return true; }); if (!ok.length) return;
     o.spots = ok;
     // their day, in order: the places of it on their side of the road, morning first (life-people.js walks these one after the other)
     var rt = ok.filter(function (sp) { return sp.kind === 'moment'; }); if (rt.length) o.route = rt;

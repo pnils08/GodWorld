@@ -296,6 +296,11 @@ LIFE.people = function (k, list) {
       // someone whose day names places on this side goes to them in the day's order, round again after the last
       var sp = p.route ? p.route[((p.ri == null ? -1 : p.ri) + 1) % p.route.length] : p.spots[Math.floor(R2() * p.spots.length)];
       // (a place of the day somebody is already standing at waits for the next setting-off: the order holds)
+      if (sp.meet) { // a moment with someone and no place: the spot is beside where they stand now, if they are free
+        var mq = null; for (var mi = 0; mi < n; mi++) if (list[mi].d && list[mi].d.id === sp.wi && list[mi] !== p) { mq = list[mi]; break; }
+        if (mq && mq.s === p.s && !mq.lead && !mq.post && !mq.size && mq.amp && !mq.link && !mq.hold && !mq.errand && mq.st <= 1 && Math.abs(mq.z - p.z) > 4) sp.z = clamp(mq.z + (p.z < mq.z ? -2.6 : 0), zMin, zMax);
+        else { sp.z = p.z; if (p.route) p.ri = ((p.ri == null ? -1 : p.ri) + 1) % p.route.length; } // not now: on to the next of the day
+      }
       if (Math.abs(sp.z - p.z) > 3 && !(sp.kind === 'work' && p.size) && (sp.kind !== 'moment' || free(p, clamp(sp.z, zMin, zMax), HI - 0.1))) {
         if (p.route) p.ri = ((p.ri == null ? -1 : p.ri) + 1) % p.route.length;
         // the person the moment names, when they are on this side and free to come: they go there too, a pace along
@@ -303,7 +308,7 @@ LIFE.people = function (k, list) {
           for (var qi = 0; qi < n; qi++) {
             var q = list[qi];
             if (!q.d || q.d.id !== sp.wi || q === p) continue;
-            if (q.s === p.s && !q.lead && !q.post && !q.size && q.amp && !q.link && !q.hold && !q.errand && q.st === 0 && free(q, clamp(sp.z + 1.3, zMin, zMax), HI - 0.1)) {
+            if (q.s === p.s && !q.lead && !q.post && !q.size && q.amp && !q.link && !q.hold && !q.errand && (q.st === 0 || (sp.meet && q.st === 1)) && free(q, clamp(sp.z + 1.3, zMin, zMax), HI - 0.1)) {
               q.at = null; q.errand = { kind: 'with', s: sp.s, z: clamp(sp.z + 1.3, zMin, zMax), who: p.d.n, w: sp.w };
               q.shop = false; q.tz = q.errand.z; q.laneT = HI - 0.1; q.dir = q.tz > q.z ? 1 : -1; q.yawT = heading(q); q.st = 1;
             }
@@ -338,7 +343,7 @@ LIFE.people = function (k, list) {
   // and some are at their own door, or outside their work
   list.forEach(function (p) {
     if (p.lead || !p.spots || p.post || !p.amp || R2() > (p.spots[0].far ? 0.5 : 0.2)) return; // (a home on the residential stretch is a long walk: more of those start at it)
-    var sp = p.spots[0]; if (sp.kind === 'work' && p.size) return; if (!free(p, sp.z, HI - 0.1)) return;
+    var sp = p.spots[0]; if (sp.meet) return; if (sp.kind === 'work' && p.size) return; if (!free(p, sp.z, HI - 0.1)) return; // (a moment with no place has no spot until they set off for it)
     p.z = sp.z; p.x = p.s * (HI - 0.1); p.st = 0; p.v = 0; p.at = sp; p.yaw = p.yawT = -p.s * Math.PI / 2; p.until = 2 + R2() * 14;
   });
   // the street is already going: some of those who know each other are mid-conversation when you arrive

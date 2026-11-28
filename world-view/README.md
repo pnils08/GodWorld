@@ -58,6 +58,7 @@ Builder 2026-11-27, on the list put to him after the inside view: "I want these 
 | I2 | idea | A room per kind of place (bar, shop, congregation, club) | one room shape today | open |
 | I3 | idea | Regulars: a citizen's own pick (`Spot_Picks`) marked in the room | tab is header-only; not in the dump | waits on the first pick |
 | I4 | idea | Walk in from the street: tap the door; people seen going in | — | open |
+| I5 | idea | A locker room at the team's building: active players' lockers holding their stats and accolades (builder 2026-11-28: "maybe a locker room is an easier idea with active players lockers that hold their stats and accolades"; a game being played is the harder version) | read 11-28: 58 Active on the game clock (48 employer A's BIZ-00005, 10 Oaks BIZ-00074, coach and GM among them); `output/player_truesource_mirror.json` (dated 2026-09-26) has a data page for 26 of the A's and none of the Oaks; an AWARDS block on 2 pages, All-Star named on 14 | waits on his word: who counts as active, lockers with no page, an Oaks source |
 
 ## Builder rulings (2026-11-10)
 

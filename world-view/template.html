@@ -1603,10 +1603,10 @@ function startBiz(bi) {
   $('pName').textContent = b.n; $('pMeta').textContent = ''; lines.forEach(function (l, i) { if (i) $('pMeta').appendChild(document.createElement('br')); $('pMeta').appendChild(document.createTextNode(l)); });
   $('pBio').hidden = true; body.textContent = '';
   var cl = (DATA.club || {})[b.id];
-  if (b.inn || cl) {
+  if (true) { // every business can be gone into; the count says who is on record there this week
     var inIds = {}, inN = 0; (b.inn || []).forEach(function (r) { if (!inIds[r.id]) { inIds[r.id] = 1; inN++; } });
     var gi = mk('button', 'Go inside'); gi.type = 'button'; gi.addEventListener('click', function () { goInside(bi); });
-    var gp = mk('p'); gp.appendChild(gi); gp.appendChild(mk('span', (cl ? ' The locker room: ' + cl.lockers.length + ' lockers and the roster board.' : '') + (inN ? ' ' + inN + (inN === 1 ? ' person names this place in their week.' : ' people name this place in their week.') : ''), 'quiet')); body.appendChild(gp);
+    var gp = mk('p'); gp.appendChild(gi); gp.appendChild(mk('span', (cl ? ' The locker room: ' + cl.lockers.length + ' lockers and the roster board.' : '') + (inN ? ' ' + inN + (inN === 1 ? ' person names this place in their week.' : ' people name this place in their week.') : ' Nobody\u2019s line names it this week: the room is empty.'), 'quiet')); body.appendChild(gp);
   }
   if (b.keyP) { section(body, 'Key people'); var kl = mk('ul'); b.keyP.forEach(function (m) { var li = mk('li'), ent = BYID[m.id]; if (ent) { var bt = mk('button', m.n, 'link'); bt.type = 'button'; bt.addEventListener('click', function () { go(ent.h, 0, ent.d); }); li.appendChild(bt); } else li.appendChild(mk('span', m.n, 'quiet')); kl.appendChild(li); }); body.appendChild(kl); }
   var staff = b.staff || [];
@@ -1684,7 +1684,7 @@ function goProg(a, it, part) { // a community program
 }
 function enterPlace(b, part) {
   var W = world; if (!W || !b) return;
-  var w = part != null ? part : insidePart(b); if (w == null) { if (!b.club) return; w = -1; } // no line names the place: there is no room to show (a locker room has its lockers)
+  var w = part != null ? part : insidePart(b); if (w == null) w = -1; // no line names the place: the room is there, empty (builder 2026-11-28: every place can be gone into)
   var keepView = bizView; leaveInside(); if (walking) setWalk(false);
   var who = insideWho(b, w), COUNTER = b.kind === 'biz';
   var hue = sectorHue(b.s), rr = rng(hash(b.id + '|inside')), root = new THREE.Group(), ticks = [], Y = IN_Y, HWID = 5.2;
@@ -2165,7 +2165,7 @@ function startNote(a, one) {
       if (nt.k === 'p' && it.fn) { sd.appendChild(document.createTextNode((sub.length ? ' \u00B7 ' : '') + 'founded by ')); var fe = BYID[it.f]; if (fe) { var fb = mk('button', it.fn, 'link'); fb.type = 'button'; fb.addEventListener('click', function () { go(fe.h, 0, fe.d); }); sd.appendChild(fb); } else sd.appendChild(mk('span', it.fn)); }
       li.appendChild(sd);
       var prec = nt.k === 'p' && (DATA.inProg || {})[W.H.name + '|' + it.n];
-      if (prec) { var pin = {}, pn = 0; prec.inn.forEach(function (r) { if (!pin[r.id]) { pin[r.id] = 1; pn++; } }); var pb = mk('button', 'Go inside', 'link'); pb.type = 'button'; pb.addEventListener('click', function () { goProg(a, it); }); var pd = mk('div', null, 'pmeta'); pd.appendChild(pb); pd.appendChild(document.createTextNode(' ' + pn + (pn === 1 ? ' person names it in their week.' : ' people name it in their week.'))); li.appendChild(pd); }
+      { var pin = {}, pn = 0; ((prec || {}).inn || []).forEach(function (r) { if (!pin[r.id]) { pin[r.id] = 1; pn++; } }); var pb = mk('button', 'Go inside', 'link'); pb.type = 'button'; pb.addEventListener('click', function () { goProg(a, it); }); var pd = mk('div', null, 'pmeta'); pd.appendChild(pb); pd.appendChild(document.createTextNode(pn ? ' ' + pn + (pn === 1 ? ' person names it in their week.' : ' people name it in their week.') : ' Nobody\u2019s line names it this week.')); li.appendChild(pd); }
       ul.appendChild(li);
     });
     body.appendChild(ul);
@@ -2228,7 +2228,7 @@ function homeList(body, H, lot, title) {
     if (hm.since) sub.push('a household since week ' + hm.since);
     li.appendChild(mk('div', sub.join(' \u00B7 ') + '.', 'pmeta'));
     var hrec = (DATA.inHome || {})[hm.hh];
-    if (hrec) { var hin = {}, hn = 0; hrec.inn.forEach(function (r) { if (!hin[r.id]) { hin[r.id] = 1; hn++; } }); var hb = mk('button', 'Go inside', 'link'); hb.type = 'button'; hb.addEventListener('click', function () { goHome(k); }); var hd = mk('div', null, 'pmeta'); hd.appendChild(hb); hd.appendChild(document.createTextNode(' ' + hn + (hn === 1 ? ' person names this home in their week.' : ' people name this home in their week.'))); li.appendChild(hd); }
+    { var hin = {}, hn = 0; ((hrec || {}).inn || []).forEach(function (r) { if (!hin[r.id]) { hin[r.id] = 1; hn++; } }); var hb = mk('button', 'Go inside', 'link'); hb.type = 'button'; hb.addEventListener('click', function () { goHome(k); }); var hd = mk('div', null, 'pmeta'); hd.appendChild(hb); hd.appendChild(document.createTextNode(hn ? ' ' + hn + (hn === 1 ? ' person names this home in their week.' : ' people name this home in their week.') : ' Nobody\u2019s line names this home this week.')); li.appendChild(hd); }
     ul.appendChild(li);
   });
   body.appendChild(ul);

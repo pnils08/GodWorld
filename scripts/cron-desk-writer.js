@@ -631,7 +631,21 @@ function callModel(client, system, messages) {
 // anthropic/* model the loop asks for to the Anthropic Messages API on ANTHROPIC_API_KEY (the Claude subscription's
 // credits, same org); every other model stays on OpenRouter. The loop keeps speaking OpenAI-shape — this adapter
 // converts the request out and the reply back, so the tool loop, the traces and the callers do not change. Off by default.
-// Not carried over: the reasoning-effort field (seatReasoning) and OpenRouter's usage accounting (billedUsd stays null).
+// Thinking follows the package: a seat with seatReasoning (body.reasoning.effort low|medium|high) runs adaptive thinking at that
+// output_config.effort; unset runs thinking off, as on OpenRouter. The reply's cost is worked from the API's own token counts at
+// ANTHROPIC_PRICES (list prices per million tokens, checked 2026-11-28) and returned as usage.cost, so billedUsd is filled.
+// A thinking model's content blocks ride on the message (_anthropicContent) and are replayed unchanged on the next turn.
+const ANTHROPIC_PRICES = {   // [input, output] $ per million; Haiku 5.5 is dearer past 100K prompt tokens; cache read 0.1x, cache write 1.25x
+  'claude-haiku-5-5': { std: [0.10, 0.50], long: [0.50, 2.50] },
+  'claude-sonnet-5-5': { std: [2.00, 10.00], long: [2.00, 10.00] },
+  'claude-opus-5-5': { std: [4.00, 20.00], long: [4.00, 20.00] },
+};
+function anthropicCost(modelId, u) {
+  const t = ANTHROPIC_PRICES[modelId]; if (!t) return null;
+  const inTok = (u.input_tokens || 0) + (u.cache_read_input_tokens || 0) + (u.cache_creation_input_tokens || 0);
+  const [pin, pout] = inTok > 100000 ? t.long : t.std;
+  return ((u.input_tokens || 0) * pin + (u.cache_read_input_tokens || 0) * pin * 0.1 + (u.cache_creation_input_tokens || 0) * pin * 1.25 + (u.output_tokens || 0) * pout) / 1e6;
+}
 function claudeDirect(model) { return process.env.GODWORLD_CLAUDE_DIRECT === '1' && /^anthropic\//.test(String(model || '')); }
 function anthropicModelId(model) { return String(model).replace(/^anthropic\//, '').replace(/(\d)\.(\d)/g, '$1-$2'); }
 function toAnthropicMessages(messages) {
@@ -643,6 +657,10 @@ function toAnthropicMessages(messages) {
       const last = out[out.length - 1];
       if (last && last.role === 'user' && Array.isArray(last.content) && last.content.every(b => b.type === 'tool_result')) last.content.push(block);
       else out.push({ role: 'user', content: [block] });
+      continue;
+    }
+    if (m.role === 'assistant' && Array.isArray(m._anthropicContent) && m._anthropicContent.length) {
+      out.push({ role: 'assistant', content: m._anthropicContent });   // the model's own blocks, thinking included, unchanged
       continue;
     }
     if (m.role === 'assistant') {
@@ -666,8 +684,12 @@ function callAnthropicDirect(payloadObj, opts) {
   if (system) body.system = system;
   if (payloadObj.tools && payloadObj.tools.length) {
     body.tools = payloadObj.tools.map(t => ({ name: t.function.name, description: t.function.description || '', input_schema: t.function.parameters || { type: 'object', properties: {} } }));
-    if (payloadObj.tool_choice === 'required') body.tool_choice = { type: 'any' };
+    // forced tool_choice (any/tool) is a 400 on the current Claude models: a first-call lookup is asked for in the prompt, not forced here
   }
+  const effort = payloadObj.reasoning && /^(low|medium|high)$/.test(payloadObj.reasoning.effort || '') ? payloadObj.reasoning.effort : null;
+  if (effort) { body.thinking = { type: 'adaptive' }; body.output_config = { effort }; }
+  else if (/haiku/.test(body.model)) body.thinking = { type: 'disabled' };
+  else body.thinking = { type: 'between_tools' };   // Sonnet 5.5: thinking off is between_tools (disabled is a 400)
   const payload = JSON.stringify(body);
   const timeoutMs = (opts && opts.timeoutMs) || 240000;
   const once = () => new Promise((resolve, reject) => {
@@ -699,9 +721,10 @@ function callAnthropicDirect(payloadObj, opts) {
     const toolCalls = blocks.filter(b => b.type === 'tool_use').map(b => ({ id: b.id, type: 'function', function: { name: b.name, arguments: JSON.stringify(b.input || {}) } }));
     const u = j.usage || {};
     const message = { role: 'assistant', content: text };
+    Object.defineProperty(message, '_anthropicContent', { value: blocks, enumerable: false });
     if (toolCalls.length) message.tool_calls = toolCalls;
     return { choices: [{ message, finish_reason: j.stop_reason === 'max_tokens' ? 'length' : (toolCalls.length ? 'tool_calls' : 'stop') }],
-      usage: { prompt_tokens: (u.input_tokens || 0) + (u.cache_read_input_tokens || 0) + (u.cache_creation_input_tokens || 0), completion_tokens: u.output_tokens || 0 } };
+      usage: { prompt_tokens: (u.input_tokens || 0) + (u.cache_read_input_tokens || 0) + (u.cache_creation_input_tokens || 0), completion_tokens: u.output_tokens || 0, cost: anthropicCost(body.model, u) } };
   })();
 }
 

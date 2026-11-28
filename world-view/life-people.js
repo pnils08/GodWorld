@@ -427,8 +427,19 @@ LIFE.people = function (k, list) {
     if (tick++ % 6 === 0) { avoid(); if (links.length) meetTick(); }
     for (i = 0; i < n; i++) {
       p = list[i]; if (p.lead) continue;
+      if (p.enter) { // coming in from the street (work list I4): down the aisle to level with their place, then across to it
+        var en = p.enter, ex0 = p.x, ez0 = p.z;
+        if (!en.on) { en.on = 1; en.tx = p.fix ? p.fx : p.x; en.tz = p.fix ? p.fz : p.z; p.x = ex0 = en.x0; p.z = ez0 = en.z0; p.yaw = p.yawT = 0; p.v = 0; p.st = 1; }
+        if (simT >= en.t) {
+          en.go = 1;
+          var wx = en.leg ? en.tx : en.ax, wz = en.tz, ddx = wx - p.x, ddz = wz - p.z, dd = Math.sqrt(ddx * ddx + ddz * ddz), stp = 1.45 * p.sc * h;
+          if (dd <= stp) { p.x = wx; p.z = wz; if (en.leg) { p.enter = null; p.came = 1; p.st = 0; p.v = 0; p.until = simT + 2 + R2() * 6; if (!p.fix) settle(p, true); } else en.leg = 1; }
+          else { p.x += ddx / dd * stp; p.z += ddz / dd * stp; p.yawT = Math.atan2(-ddx, -ddz); }
+        }
+        p.gest = 0; turnAndStep(p, h, Math.sqrt((p.x - ex0) * (p.x - ex0) + (p.z - ez0) * (p.z - ez0))); continue;
+      }
       if (p.fix) { // seated, or on the dance floor (the room put them there): they keep their place and their facing
-        if (!p.fix0) { p.fix0 = 1; p.yaw = p.drill ? (p.drill.dir < 0 ? 0 : Math.PI) : p.fyaw; }
+        if (!p.fix0) { p.fix0 = 1; if (!p.came) p.yaw = p.drill ? (p.drill.dir < 0 ? 0 : Math.PI) : p.fyaw; }
         if (p.drill) { // a shuttle run up and down their lane of the field
           var dr = p.drill, nz = p.fz + dr.dir * dr.v * h;
           if (nz > dr.z1) { nz = dr.z1; dr.dir = -1; } else if (nz < dr.z0) { nz = dr.z0; dr.dir = 1; }
@@ -485,6 +496,7 @@ LIFE.people = function (k, list) {
     // where the eyes go: at whoever they have stopped with (or, on bad terms, at them and then pointedly away);
     // otherwise mostly ahead, now and then to one side
     p.gw = (p.gw || 0) + ((p.gest || 0) - (p.gw || 0)) * Math.min(1, h * 5);
+    p.sw = (p.sw || 0) + ((p.sit && !p.enter ? 1 : 0) - (p.sw || 0)) * Math.min(1, h * 3.5); // easing down into a seat
     if (p.eye && !p.hold) {
       var rel = wrap(face(p, p.eye) - p.yaw);
       p.hyT = p.eyeAway ? (rel < 0 ? 0.8 : -0.8) : clamp(rel, -1.15, 1.15);
@@ -548,8 +560,8 @@ LIFE.people = function (k, list) {
     var wS = Math.max(w, p.turn * 0.35);
     foot(ph, Su, wS, lift, FA); var ph2 = ph + 0.5; if (ph2 >= 1) ph2 -= 1; foot(ph2, Su, wS, lift, FBk);
     // seated: both feet on the floor ahead of the seat. Dancing: a beat of their own (bt), a slower sway (b2)
-    var dz = p.dance ? 1 : 0, bt = 0, b1 = 0, b2 = 0, tw = 0;
-    if (p.sit) { FA.f = 0.36; FBk.f = 0.33; FA.y = FBk.y = AH; FA.a = FBk.a = 0; }
+    var dz = p.dance && !p.enter ? 1 : 0, bt = 0, b1 = 0, b2 = 0, tw = 0, sitW = p.sit ? (p.sw == null ? 1 : p.sw) : 0;
+    if (sitW > 0.5) { FA.f = 0.36; FBk.f = 0.33; FA.y = FBk.y = AH; FA.a = FBk.a = 0; }
     if (dz) { bt = t * (5.2 + (p.seed % 7) * 0.14) + p.seed; b1 = Math.sin(bt); b2 = Math.sin(bt * 0.5); tw = Math.sin(bt * 0.5 + 0.8); FA.y += 0.06 * Math.max(0, b2); FBk.y += 0.06 * Math.max(0, -b2); }
     // standing weight moves from one leg to the other, slowly
     var sway = still * (0.03 * Math.sin(t * 0.37 + p.seed) + 0.012 * Math.sin(t * 0.83 + p.seed * 1.7));
@@ -564,7 +576,7 @@ LIFE.people = function (k, list) {
       lim = ft0.y + Math.sqrt(Math.max(0.04, LMAX * LMAX - F * F - dx * dx)) - sg0 * HW * Math.sin(roll);
       if (lim < hipY) hipY = lim;
     }
-    if (p.sit) hipY = Math.min(hipY, p.sit);
+    if (sitW) hipY += (Math.min(hipY, p.sit) - hipY) * sitW;
     if (dz) hipY -= 0.02 + 0.035 * (0.5 + 0.5 * b1);
     var breath = Math.sin(t * 1.5 + p.seed * 3) * 0.004 * still, nod = dz ? 0.09 * b1 : 0;
     var lean = -(0.02 + 0.06 * w) - p.stoop, yc = -0.11 * w * c2, cy0 = hipY + CH + breath, gx = p.girth, gs = p.shoulder * (0.94 + gx * 0.06);
@@ -605,7 +617,7 @@ LIFE.people = function (k, list) {
         var idle = Math.sin(t * 0.5 + p.seed + lg * 2) * 0.025, ra = idle, rf = 0.14, rb = ab, rb2 = ab * 0.5;
         if (p.rest === 1) { ra = -0.1 + idle; rf = 0.55; rb = sg * 0.1; rb2 = -sg * 0.32; }
         else if (p.rest === 2) { ra = -0.45 + idle; rf = 0.35; rb = sg * 0.06; rb2 = -sg * 0.6; }
-        if (p.sit) { ra = 0.5 + idle; rf = 0.95; rb = sg * 0.05; rb2 = -sg * 0.18; } // hands in the lap
+        if (sitW > 0.5) { ra = 0.5 + idle; rf = 0.95; rb = sg * 0.05; rb2 = -sg * 0.18; } // hands in the lap
         a1 = a1 * w + ra * still; flex = flex * w + rf * still; ab = ab * w + rb * still; ab2 = ab2 * w + rb2 * still;
       }
       if (p.drill) { a1 *= 1.45; flex = 1.45; } // elbows bent, arms driving

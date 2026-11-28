@@ -1758,6 +1758,14 @@ function enterPlace(b, part) {
     var z = -4.2 - j * 1.9, a = fixRec(u[0], 5.7, z, yawTo(5.7, z, 2, z - 0.6));
     if (u[1]) { var c = fixRec(u[1], 5.7, z - 0.95, yawTo(5.7, z - 0.95, 2, z + 0.3)); a.chat = c.chat = 1; }
   });
+  // coming in (work list I4): everyone with a line here walks in from the street door, a pair together, one after
+  // another, and takes the place the room gives them. Staff are already behind the counter; runners and rakers are
+  // already at it.
+  var comers = recs.filter(function (r) { return !r.post && !r.drill && !r.rake; }), gap = Math.min(0.9, 9 / Math.max(1, comers.length)), eAt = {}, en = 0;
+  comers.forEach(function (r) {
+    var m = r.o.mate && eAt[r.o.mate.id], ax = FIELD ? 5.0 : -1.1;
+    r.enter = { x0: ax + (m != null ? 0.55 : 0), z0: 0.75, ax: ax, t: m != null ? m + 0.15 : 0.5 + (en++) * gap }; eAt[r.o.id] = r.enter.t;
+  });
   // ---- the room ----
   function lam(c, basic) { return basic ? new THREE.MeshBasicMaterial({ color: c }) : new THREE.MeshLambertMaterial({ color: c }); }
   function slab(wd, ht, dp, x, y, z, mat) { var m = new THREE.Mesh(new THREE.BoxGeometry(wd, ht, dp), mat); m.position.set(x, Y + y, z); root.add(m); return m; }
@@ -1992,8 +2000,8 @@ function insideStep(dt) {
   var put = [], cx = camera.position.x, cz2 = camera.position.z;
   I.tags.forEach(function (tg) { var r = tg.r; tg.d2 = (r.x - cx) * (r.x - cx) + (r.z - cz2) * (r.z - cz2); });
   I.tags.slice().sort(function (a, c) { return a.d2 - c.d2; }).forEach(function (tg) {
-    var r = tg.r; IV.set(r.x, IN_Y + 0.16 + (r.sit ? r.sit + 0.92 : 1.86) * r.sc, r.z).project(camera);
-    if (IV.z > 1) { tg.el.style.opacity = 0; return; }
+    var r = tg.r; IV.set(r.x, IN_Y + 0.16 + (r.sit && !r.enter ? r.sit + 0.92 : 1.86) * r.sc, r.z).project(camera);
+    if (IV.z > 1 || (r.enter && !r.enter.go)) { tg.el.style.opacity = 0; return; }
     if (!tg.wd || I.t - (tg.at || 0) > 1) { tg.wd = tg.el.offsetWidth || 90; tg.ht = tg.el.offsetHeight || 24; tg.at = I.t; }
     var sx = (IV.x * 0.5 + 0.5) * w, sy = (-IV.y * 0.5 + 0.5) * h - 6, tries = 0, hit = true;
     while (hit && tries++ < 6) { hit = put.some(function (q) { return Math.abs(q[0] - sx) < (q[2] + tg.wd) / 2 + 3 && sy > q[1] - q[3] - 3 && sy - tg.ht < q[1] + 3; }); if (hit) sy -= 14; }

@@ -570,6 +570,7 @@ LIFE.people = function (k, list) {
     var lean = -(0.02 + 0.06 * w) - p.stoop, yc = -0.11 * w * c2, cy0 = hipY + CH + breath, gx = p.girth, gs = p.shoulder * (0.94 + gx * 0.06);
     if (dz) yc -= 0.3 * tw;
     if (p.drill) lean -= 0.13; // a runner leans into it
+    if (p.rake) lean -= 0.16;
 
     body(px, hipY, 0, yp, 0, roll, p.hipW * (0.9 + gx * 0.1), 1, gx); P.hips.setMatrixAt(i, MO);
     body(px * 0.7, cy0, 0, yc, lean, -roll * 0.5, gs, 1, gx * (1 + breath * 3)); P.torso.setMatrixAt(i, MO);
@@ -608,6 +609,7 @@ LIFE.people = function (k, list) {
         a1 = a1 * w + ra * still; flex = flex * w + rf * still; ab = ab * w + rb * still; ab2 = ab2 * w + rb2 * still;
       }
       if (p.drill) { a1 *= 1.45; flex = 1.45; } // elbows bent, arms driving
+      if (p.rake) { a1 = 0.62 + 0.2 * Math.sin(t * 2.2 + p.rk) + lg * 0.18; flex = 0.5 - lg * 0.2; ab = sg * 0.02; ab2 = -sg * 0.2; } // both hands on the rake, out and back
       if (dz) { // three ways to dance, by the person: elbows in and pumping, hands in the air, loose from side to side
         var sty = Math.floor(p.seed) % 3, ap = Math.sin(bt + lg * Math.PI);
         if (sty === 0) { a1 = 0.5 + 0.35 * ap; flex = 1.5 + 0.3 * b1; ab = sg * 0.22; ab2 = -sg * 0.1; }

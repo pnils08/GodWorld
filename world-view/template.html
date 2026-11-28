@@ -1705,11 +1705,15 @@ function enterPlace(b, part) {
   // on a field: whoever's own line says drills (or sprints, laps, practice, a scrimmage) runs shuttles in a lane, a
   // pair side by side; the rest stand along the fence
   var runners = [], fence = [], DRILL = /\bdrills?\b|sprint|\blaps?\b|scrimmage|practice/i;
-  if (FIELD) { units.forEach(function (u) { (u.some(function (o) { return o.lines.some(function (l) { return DRILL.test(l.x); }); }) ? runners : fence).push(u); }); units = []; }
+  var rakers = [], RAKE = /\brak(e|ed|ing)\b/i, says = function (u, re) { return u.some(function (o) { return o.lines.some(function (l) { return re.test(l.x); }); }); };
+  if (FIELD) { units.forEach(function (u) { (says(u, DRILL) ? runners : says(u, RAKE) ? rakers : fence).push(u); }); units = []; }
+  // the pitch is the sport's: a diamond for baseball (and wherever someone's line has them raking the infield),
+  // yard lines and posts for football, lanes otherwise. Nobody plays on it without a line that says so.
+  var DIAMOND = FIELD && (/baseball|softball/i.test(nm) || rakers.length > 0), GRID = FIELD && !DIAMOND && /football/i.test(nm), COURT = FIELD && !DIAMOND && !GRID && /hoop|basketball/i.test(nm);
   var ROWS = Math.max(DANCE ? 1 : b.kind === 'home' ? 2 : 3, Math.ceil(units.length / 3)), STEP = FIELD ? 3.6 : 2.6, LEN = Math.max(3.2 + ROWS * STEP, 3.4 + who.staff.length * 1.3), ST = [[1, 2.1], [-1, 1.9], [-1, 3.8]], TALL = COUNTER; // tall tables at a business only
   var recs = [], ties = [], tables = [], spots = [], NL = b.club ? b.club.lockers.length : 0, LW = 0.58, L0 = -4.6;
   if (NL) LEN = Math.max(LEN, -L0 + NL * LW + 0.8);
-  LEN = Math.max(LEN, 3.6 + Math.ceil(seated.length / 2) * 2.5, 3.8 + stools.length * 1.05) + DANCE; if (FIELD) LEN = Math.max(LEN + 3, 4 + fence.length * 1.9);
+  LEN = Math.max(LEN, 3.6 + Math.ceil(seated.length / 2) * 2.5, 3.8 + stools.length * 1.05) + DANCE; if (FIELD) LEN = Math.max(LEN + 3, 6 + fence.length * 1.9, 12);
   function spot(i) { return i === 2 ? [-1, 0.7] : ST[i % 3]; } // the near corner by the wall is out of the view: the third of the first row stands in the middle
   function rec(o, s, lane, z, post) {
     var d = { n: o.n, id: o.id, g: o.g, ab: o.ab || 'adult' };
@@ -1746,8 +1750,12 @@ function enterPlace(b, part) {
     var ln = j % 6, k = Math.floor(j / 6), z0 = -(LEN - 1.6), z1 = -1.8, fr = (k * 0.31 + ln * 0.13) % 1, z = z0 + fr * (z1 - z0), dir = ln % 2 ? 1 : -1, v = 2.7 + ((ln * 7) % 5) * 0.2;
     u.forEach(function (o, m) { var r = fixRec(o, -3.7 + ln * 1.45 + (u[1] ? (m ? 0.38 : -0.38) : 0), z - m * 0.3, 0); r.drill = { z0: z0, z1: z1, v: v, dir: dir }; });
   });
+  var rakeAt = [];
+  rakers.forEach(function (u, j) { u.forEach(function (o, m) {
+    var k2 = rakeAt.length, x = -1.9 + (k2 % 3) * 1.9, z = -LEN / 2 + 1.6 - Math.floor(k2 / 3) * 1.8 - (k2 % 3 === 1 ? 0.7 : 0), yaw = (k2 % 2 ? 2.6 : 0.5) + k2 * 0.9, r = fixRec(o, x, z, yaw); r.rake = 1; r.rk = k2 * 1.7; rakeAt.push(r);
+  }); });
   fence.forEach(function (u, j) {
-    var z = -2.2 - j * 1.9, a = fixRec(u[0], 5.7, z, yawTo(5.7, z, 2, z - 0.6));
+    var z = -4.2 - j * 1.9, a = fixRec(u[0], 5.7, z, yawTo(5.7, z, 2, z - 0.6));
     if (u[1]) { var c = fixRec(u[1], 5.7, z - 0.95, yawTo(5.7, z - 0.95, 2, z + 0.3)); a.chat = c.chat = 1; }
   });
   // ---- the room ----
@@ -1825,6 +1833,34 @@ function enterPlace(b, part) {
     function flat(wd, dp, x, z) { var m = new THREE.Mesh(new THREE.PlaneGeometry(wd, dp), lineM); m.rotation.x = -Math.PI / 2; m.position.set(x, Y + 0.162, z); root.add(m); }
     flat(0.1, LEN + 4, -4.6, zc); flat(0.1, LEN + 4, 4.6, zc); flat(9.3, 0.1, 0, -1.0); flat(9.3, 0.1, 0, -LEN - 1); flat(9.3, 0.1, 0, zc);
     slab(30, 1.3, 0.08, 0, 0.8, -LEN - 4, fenceM); slab(0.08, 1.3, LEN + 12, 6.5, 0.8, zc, fenceM);
+    if (DIAMOND) {
+      var dirtM = lam(0x6e4a2e), baseM = lam(0xf2efe6, true), dS = 6.2, dz0 = zc;
+      var dirt = new THREE.Mesh(new THREE.PlaneGeometry(dS, dS), dirtM); dirt.rotation.x = -Math.PI / 2; dirt.rotation.z = Math.PI / 4; dirt.position.set(0, Y + 0.158, dz0); root.add(dirt);
+      var inG = new THREE.Mesh(new THREE.PlaneGeometry(dS - 2.2, dS - 2.2), own(floorTex)); inG.rotation.x = -Math.PI / 2; inG.rotation.z = Math.PI / 4; inG.position.set(0, Y + 0.16, dz0); if (!rakers.length) root.add(inG);
+      var hd = dS / Math.SQRT2 - 0.35; [[0, hd], [hd, 0], [0, -hd], [-hd, 0]].forEach(function (q) { var bs = new THREE.Mesh(new THREE.PlaneGeometry(0.38, 0.38), baseM); bs.rotation.x = -Math.PI / 2; bs.rotation.z = Math.PI / 4; bs.position.set(q[0], Y + 0.165, dz0 + q[1]); root.add(bs); });
+      var mound = new THREE.Mesh(new THREE.CircleGeometry(0.75, 18), lam(0x7d5636)); mound.rotation.x = -Math.PI / 2; mound.position.set(0, Y + 0.163, dz0); root.add(mound);
+      var bkM = new THREE.MeshBasicMaterial({ color: 0x1c2026, transparent: true, opacity: 0.4 }); slab(3.6, 2.4, 0.05, 0, 1.36, dz0 - hd - 1.4, bkM); // the backstop, behind home at the far corner
+    }
+    if (GRID) {
+      for (var yz = -1.0 - (LEN / 8); yz > -LEN - 0.5; yz -= LEN / 8) flat(9.3, 0.07, 0, yz);
+      var postM = lam(0xf2c230, true); slab(0.09, 1.9, 0.09, 0, 1.1, -LEN - 1.6, postM); slab(2.4, 0.09, 0.09, 0, 2.05, -LEN - 1.6, postM); slab(0.09, 2.2, 0.09, -1.2, 3.15, -LEN - 1.6, postM); slab(0.09, 2.2, 0.09, 1.2, 3.15, -LEN - 1.6, postM);
+    }
+    if (COURT) { // an outdoor court: the painted floor, a key and a hoop at each end
+      var crt = new THREE.Mesh(new THREE.PlaneGeometry(9.2, LEN + 1.9), lam(0x2f5f8a)); crt.rotation.x = -Math.PI / 2; crt.position.set(0, Y + 0.156, zc - 0.5); root.add(crt);
+      var rimM = lam(0xff6a1f, true), bbM = lam(0x9a9a94), poM = lam(0x2c3038);
+      [-LEN - 0.8].forEach(function (hz) { var dn = 1;
+        var key = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 3.2), lam(0x8a3b28)); key.rotation.x = -Math.PI / 2; key.position.set(0, Y + 0.159, hz + dn * 1.6); root.add(key);
+        slab(0.12, 3.0, 0.12, 0, 1.65, hz - dn * 0.5, poM); slab(1.5, 0.95, 0.05, 0, 3.0, hz - dn * 0.1, bbM);
+        var rim = new THREE.Mesh(new THREE.TorusGeometry(0.23, 0.02, 6, 16), rimM); rim.rotation.x = Math.PI / 2; rim.position.set(0, Y + 2.75, hz + dn * 0.2); root.add(rim); });
+    }
+    // a rake for each of those raking: it goes out and back in front of them
+    var poleM = lam(0xb08a58), tineM = lam(0x555a62);
+    rakeAt.forEach(function (r, j) {
+      var gR = new THREE.Group(), pole = new THREE.Mesh(new THREE.BoxGeometry(0.035, 0.035, 1.5), poleM), head = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.05, 0.06), tineM);
+      pole.position.set(0, 0.47, -0.92); pole.rotation.x = -0.6; head.position.set(0, 0.04, -1.54); gR.add(pole); gR.add(head); gR.rotation.y = r.fyaw; root.add(gR);
+      var fx = -Math.sin(r.fyaw), fz = -Math.cos(r.fyaw);
+      ticks.push(function (t) { var u = 0.16 * Math.sin(t * 2.2 + j * 1.7); gR.position.set(r.fx + fx * u, Y + 0.16, r.fz + fz * u); });
+    });
     var coneG = new THREE.ConeGeometry(0.14, 0.34, 8);
     for (var cn = 0; cn < 8; cn++) { var cone = new THREE.Mesh(coneG, coneM); cone.position.set(cn % 2 ? 4.6 : -4.6, Y + 0.33, -1.8 - Math.floor(cn / 2) * ((LEN - 2) / 4)); root.add(cone); }
   } else {
@@ -1878,7 +1914,7 @@ function enterPlace(b, part) {
 }
 function insidePanel(who, behind) {
   var I = inside, b = I.b, body = $('pBody'), parts = insideParts(b);
-  $('pName').textContent = b.n; $('pMeta').textContent = (b.kind === 'home' ? 'At home' : b.field ? 'On the field' : 'Inside') + ' · ' + b.s + ' · ' + world.H.name; $('pBio').hidden = true; body.textContent = '';
+  $('pName').textContent = b.n; $('pMeta').textContent = (b.kind === 'home' ? 'At home' : b.field ? (/hoop|basketball/i.test(b.n) ? 'On the court' : 'On the field') : 'Inside') + ' · ' + b.s + ' · ' + world.H.name; $('pBio').hidden = true; body.textContent = '';
   var out = mk('button', b.kind === 'biz' ? 'Back to the front of ' + b.n : 'Back outside', 'link'); out.type = 'button'; out.addEventListener('click', function () { b.back(); }); body.appendChild(mk('p')).appendChild(out);
   if (parts.length > 1) {
     var row = mk('p', null, 'parts');
@@ -1903,7 +1939,7 @@ function insidePanel(who, behind) {
     clubList(body, 'Lockers (' + b.club.lockers.length + ')', b.club.lockers, true);
     body.appendChild(mk('p', (b.club.cards ? 'A locker is there for each card on the club\u2019s active roster.' : 'A locker is there for each player whose role names the club.') + ' A player is in the room only when a line of theirs names the building.', 'pmeta'));
   }
-  body.appendChild(mk('p', 'Who is in the room, when, and with whom is the week’s own record. The room, where anyone stands, sits or runs, and any dancing are drawn; who dances is read off their own dials.', 'pmeta'));
+  body.appendChild(mk('p', 'Who is in the room, when, and with whom is the week’s own record. The room, where anyone stands, sits, runs or rakes, and any dancing are drawn; who dances is read off their own dials.', 'pmeta'));
   $('person').hidden = false; $('person').scrollTop = 0;
 }
 // ---- the locker room: lockers and the roster board (builder 2026-11-28) ----

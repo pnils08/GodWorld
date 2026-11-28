@@ -154,30 +154,44 @@ lifeAll.forEach((r, i) => {
   if (!insideOf.has(m.pl)) insideOf.set(m.pl, []); insideOf.get(m.pl).push(o);
 });
 insideOf.forEach(list => { list.sort((a, b) => (a.w < 0 ? 9 : a.w) - (b.w < 0 ? 9 : b.w) || a.i - b.i); list.forEach(o => { delete o.i; }); });
-// The locker room (builder 2026-11-28: "Locker rooms would be active mlb or nba rosters" … "Go on the roster board").
-// A club is a business with Active people on the game clock. A locker: their role names the club and is not a staff
-// role. The roster board holds everyone Active on the game clock there, role verbatim, in three lists. A locker's
-// page is the player's own data page (output/player_truesource_mirror.json), minus its verification footer.
-const CLUB_WORDS = [[/athletics/i, /\bA['\u2019]?s\b/], [/\boaks\b/i, /\bOaks\b/]]; // how a role names the club, by the business's name
+// The locker room (builder 2026-11-28: "Locker rooms would be active mlb or nba rosters" … "Go on the roster board";
+// then, on the card folders: "these are the new true source files , from active , which I gave you , inactive ,
+// coaches , season stats"). A club is a business named in CLUB_WORDS. Its lockers are the cards in the team's
+// Players-active folder (output/truesource_cards.json, written by scripts/ingestPlayerTrueSource.js --team-folders):
+// one locker a card, the card its page, the ledger person's name and role when the card resolved to one. The board
+// also holds the coaches' cards, the inactive cards, the ledger's staff there, and anyone Active on the game clock
+// there with no active card. No cards file: the lockers fall back to the ledger (role names the club, not staff).
+const CLUB_WORDS = [[/athletics/i, /\bA['’]?s\b/, 'as'], [/\boaks\b/i, /\bOaks\b/, 'oaks']]; // business name, how a role names the club, the cards' team key
 const CLUB_STAFF = /coach|manager|scout|director/i;
-let truePages = {}; try { truePages = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'output', 'player_truesource_mirror.json'), 'utf8')); } catch (_) { truePages = {}; }
-function pageText(id) {
-  const c = truePages[id] && truePages[id].content; if (!c) return '';
-  const out = []; let skip = false, started = false;
-  String(c).split('\n').forEach(l => {
-    if (!started) { if (/^FILE:/.test(l)) started = true; else return; }
+let teamCards = null; try { teamCards = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'output', 'truesource_cards.json'), 'utf8')).teams || null; } catch (_) { teamCards = null; }
+function pageText(text) { // a card as held, its verification footer left off
+  const out = []; let skip = false;
+  String(text || '').split('\n').forEach(l => {
     if (l.trim() === 'METADATA & VERIFICATION FOOTER') { skip = true; while (out.length && /^-+$/.test(out[out.length - 1].trim())) out.pop(); return; }
     if (skip) { if (/^=+$/.test(l.trim())) skip = false; return; }
-    out.push(l);
+    out.push(l.replace(/\r$/, ''));
   });
   return out.join('\n').trim();
 }
 const club = {};
 bizById.forEach((b, id) => {
-  const game = (staffOf.get(id) || []).filter(x => x.n && x.st === 'Active' && x.cm === 'GAME').sort((x, y) => (x.n < y.n ? -1 : 1)); if (!game.length) return;
   const cw = CLUB_WORDS.find(w => w[0].test(String(b.Name || ''))); if (!cw) return;
+  const game = (staffOf.get(id) || []).filter(x => x.n && x.st === 'Active' && x.cm === 'GAME').sort((x, y) => (x.n < y.n ? -1 : 1));
+  const folders = (teamCards && teamCards[cw[2]] && teamCards[cw[2]].folders) || {}, folder = re => { const k = Object.keys(folders).find(n => re.test(n)); return k ? folders[k].filter(c => c.text) : []; };
+  const card = c => { const L = c.popId && ledger.get(c.popId), e = { n: (L && nameOf(c.popId)) || c.name || String(c.file).replace(/\.txt$/i, ''), page: pageText(c.text) }; if (L && nameOf(c.popId)) { e.id = c.popId; e.role = String(L.RoleType || '').trim(); } return e; };
+  const byN = (x, y) => (x.n < y.n ? -1 : x.n > y.n ? 1 : 0);
+  const active = folder(/^players-active$/i);
   const o = { lockers: [], staff: [], other: [] };
-  game.forEach(x => { const e = { id: x.id, n: x.n, role: x.role }; if (!cw[1].test(x.role)) o.other.push(e); else if (CLUB_STAFF.test(x.role)) o.staff.push(e); else { const pg = pageText(x.id); if (pg) e.page = pg; o.lockers.push(e); } });
+  if (active.length) {
+    o.cards = 1; o.lockers = active.map(card).sort(byN);
+    const inact = folder(/^players-inactive$/i).map(card).sort(byN); if (inact.length) o.inactive = inact;
+    const coach = folder(/^coaches-active$/i).map(c => ({ n: String(c.file).replace(/\.txt$/i, '').replace(/_/g, ' '), page: pageText(c.text) })); if (coach.length) o.coaches = coach;
+    const has = new Set(o.lockers.map(e => e.id).filter(Boolean));
+    game.forEach(x => { const e = { id: x.id, n: x.n, role: x.role }; if (has.has(x.id)) return; if (cw[1].test(x.role) && CLUB_STAFF.test(x.role)) o.staff.push(e); else o.other.push(e); });
+  } else {
+    if (!game.length) return;
+    game.forEach(x => { const e = { id: x.id, n: x.n, role: x.role }; if (!cw[1].test(x.role)) o.other.push(e); else if (CLUB_STAFF.test(x.role)) o.staff.push(e); else o.lockers.push(e); });
+  }
   club[id] = o;
 });
 function bizDetail(b) {

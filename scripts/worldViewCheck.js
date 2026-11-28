@@ -115,28 +115,43 @@ function checkWorldView(build, sources, engine, secondBuild, reports = []) {
   if (build.SIM_YEAR !== simYear) fail('year', 'SIM_YEAR', `expected engine year ${simYear}, got ${build.SIM_YEAR}`);
   const ledger = index(sources.ledger, 'POPID', 'Simulation_Ledger');
   const businesses = index(sources.businesses, 'BIZ_ID', 'Business_Ledger');
-  // CLUB (2026-11-28): the roster board holds exactly the Active game-clock ledger rows on the club's payroll, once
-  // each, role verbatim; a locker's page is lines of that player's own data page.
+  // CLUB (2026-11-28): with the cards file, a club's lockers are its Players-active cards, one each, the page lines
+  // from that card, the name and role the ledger's when the card resolved to a person; inactive and coach entries
+  // are cards of their folders; staff and "no active card" are Active game-clock ledger rows on the club's payroll,
+  // and every such row is a locker, staff or on that list, once. Without the file, the ledger rule (role verbatim).
   {
-    let pages = {}; try { pages = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'output', 'player_truesource_mirror.json'), 'utf8')); } catch (_) { pages = {}; }
-    const club = build.data?.club || {}; let nLock = 0, nAll = 0;
+    let teams = null; try { teams = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'output', 'truesource_cards.json'), 'utf8')).teams || null; } catch (_) { teams = null; }
+    const TEAM = [[/athletics/i, 'as'], [/\boaks\b/i, 'oaks']];
+    const club = build.data?.club || {}; let nLock = 0, nCard = 0;
     for (const [bid, c] of Object.entries(club)) {
-      if (!businesses.has(bid)) { fail('club', bid, 'not a business on the ledger'); continue; }
+      const B = businesses.get(bid); if (!B) { fail('club', bid, 'not a business on the ledger'); continue; }
+      const tk = (TEAM.find(t => t[0].test(String(B.Name || ''))) || [])[1], folders = (teams && tk && teams[tk]?.folders) || {};
+      const cardsOf = re => { const k = Object.keys(folders).find(n => re.test(n)); return k ? folders[k].filter(x => x.text) : []; };
       const want = new Map(); for (const [id, L] of ledger) if (String(L.EmployerBizId || '').trim() === bid && String(L.Status || '').trim() === 'Active' && String(L.ClockMode || '').trim() === 'GAME') want.set(id, L);
-      const all = [...(c.lockers || []), ...(c.staff || []), ...(c.other || [])], seen = new Set();
-      for (const e of all) {
-        const L = want.get(e.id);
-        if (!L) { fail('club', bid, `${e.id} is on the board and is not Active on the game clock there`); continue; }
-        if (seen.has(e.id)) fail('club', bid, `${e.id} is on the board twice`); seen.add(e.id);
-        if (e.role !== String(L.RoleType || '').trim()) fail('club', bid, `${e.id} role shown "${e.role}"`);
-        if (e.n !== nameOf(L)) fail('club', bid, `${e.id} shown as "${e.n}"`);
-        if (e.page) { const src = new Set(String(pages[e.id]?.content || '').split('\n')); const bad = e.page.split('\n').find(l => !src.has(l)); if (bad !== undefined) fail('club', bid, `${e.id} page line not on their data page: ${bad.slice(0, 50)}`); }
+      const seen = new Set();
+      const person = (e, where) => { const L = ledger.get(e.id); if (!L) { fail('club', bid, `${where}: ${e.id} is not on the ledger`); return; } if (e.n !== nameOf(L)) fail('club', bid, `${where}: ${e.id} shown as "${e.n}"`); if (e.role !== String(L.RoleType || '').trim()) fail('club', bid, `${where}: ${e.id} role shown "${e.role}"`); };
+      const matchCards = (list, cards, where) => {
+        const left = cards.slice();
+        for (const e of list || []) {
+          const lines = String(e.page || '').split('\n'); const k = left.findIndex(x => { const src = new Set(String(x.text).split('\n').map(l => l.replace(/\r$/, ''))); return (e.id ? x.popId === e.id : !x.popId || !ledger.has(x.popId)) && lines.every(l => src.has(l)) && lines.length > 3; });
+          if (k < 0) { fail('club', bid, `${where}: "${e.n}" is no card of that folder`); continue; }
+          const x = left.splice(k, 1)[0]; nCard++;
+          if (e.id) person(e, where); else if (where !== 'coaches' && e.n !== (x.name || String(x.file).replace(/\.txt$/i, ''))) fail('club', bid, `${where}: card "${x.name}" shown as "${e.n}"`);
+        }
+        if (left.length) fail('club', bid, `${where}: ${left.length} card(s) of the folder not shown (${left.slice(0, 3).map(x => x.name || x.file).join(', ')})`);
+      };
+      if (c.cards) {
+        matchCards(c.lockers, cardsOf(/^players-active$/i), 'lockers'); matchCards(c.inactive, cardsOf(/^players-inactive$/i), 'inactive'); matchCards(c.coaches, cardsOf(/^coaches-active$/i), 'coaches');
+        for (const e of c.lockers || []) if (e.id && want.has(e.id)) seen.add(e.id);
+      } else for (const e of c.lockers || []) { if (!want.has(e.id)) fail('club', bid, `${e.id} has a locker and is not Active on the game clock there`); else { person(e, 'lockers'); seen.add(e.id); } }
+      for (const e of [...(c.staff || []), ...(c.other || [])]) {
+        if (!want.has(e.id)) { fail('club', bid, `${e.id} is on the board and is not Active on the game clock there`); continue; }
+        if (seen.has(e.id)) fail('club', bid, `${e.id} is on the board twice`); seen.add(e.id); person(e, 'payroll');
       }
       for (const id of want.keys()) if (!seen.has(id)) fail('club', bid, `${id} is Active on the game clock there and not on the board`);
-      for (const e of c.staff || []) if ((c.lockers || []).some(l => l.id === e.id)) fail('club', bid, `${e.id} has a locker and is staff`);
-      nLock += (c.lockers || []).length; nAll += all.length;
+      nLock += (c.lockers || []).length;
     }
-    if (nAll) reports.push(`CLUB ${Object.keys(club).length} clubs: ${nLock} lockers, ${nAll} on the roster boards, each a ledger row`);
+    if (nLock) reports.push(`CLUB ${Object.keys(club).length} clubs: ${nLock} lockers; ${nCard} cards matched to their folder's file; payroll lists matched to the ledger`);
   }
   const households = index(sources.households, 'HouseholdId', 'Household_Ledger');
   const life = arr(sources.life, 'LifeHistory_Log').filter(r => String(r.Cycle) === String(build.CYCLE) && r.EventText && !/^CareerState/.test(r.EventTag || ''));

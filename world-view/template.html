@@ -1830,37 +1830,41 @@ function insidePanel(who, behind) {
   if (b.club) {
     var rb = mk('button', 'Roster board'); rb.type = 'button'; rb.addEventListener('click', clubRoster); out.parentNode.appendChild(document.createTextNode(' ')); out.parentNode.appendChild(rb);
     clubList(body, 'Lockers (' + b.club.lockers.length + ')', b.club.lockers, true);
-    body.appendChild(mk('p', 'A locker is there for each player whose role names the club. A player is in the room only when a line of theirs names the building.', 'pmeta'));
+    body.appendChild(mk('p', (b.club.cards ? 'A locker is there for each card on the club\u2019s active roster.' : 'A locker is there for each player whose role names the club.') + ' A player is in the room only when a line of theirs names the building.', 'pmeta'));
   }
   body.appendChild(mk('p', 'Who is in the room, when, and with whom is the week’s own record. The room and where anyone stands in it are drawn.', 'pmeta'));
   $('person').hidden = false; $('person').scrollTop = 0;
 }
 // ---- the locker room: lockers and the roster board (builder 2026-11-28) ----
-function clubList(body, title, list, lockers) {
-  if (!list.length) return; section(body, title); var ul = mk('ul');
-  list.forEach(function (o, i) {
+function clubList(body, title, list, cards) { // cards: a name opens that card; else a name goes to the person's week
+  if (!list || !list.length) return; section(body, title); var ul = mk('ul');
+  list.forEach(function (o) {
     var li = mk('li'), bt = mk('button', o.n, 'link'), ent = BYID[o.id]; bt.type = 'button';
-    if (lockers) bt.addEventListener('click', function () { clubLocker(i); }); else if (ent) bt.addEventListener('click', function () { go(ent.h, 0, ent.d); });
-    li.appendChild(lockers || ent ? bt : mk('span', o.n)); if (o.role) li.appendChild(mk('span', ' · ' + o.role, 'quiet')); ul.appendChild(li);
+    if (cards) bt.addEventListener('click', function () { clubCard(o); }); else if (ent) bt.addEventListener('click', function () { go(ent.h, 0, ent.d); });
+    li.appendChild(cards || ent ? bt : mk('span', o.n)); if (o.role) li.appendChild(mk('span', ' · ' + o.role, 'quiet')); ul.appendChild(li);
   });
   body.appendChild(ul);
 }
 function clubBack(body) { var bk = mk('button', 'Back to the locker room', 'link'); bk.type = 'button'; bk.addEventListener('click', function () { insidePanel(inside.who); }); body.appendChild(mk('p')).appendChild(bk); }
-function clubLocker(i) {
-  var I = inside, b = I && I.b, pl = b && b.club && b.club.lockers[i], body = $('pBody'); if (!pl) return;
-  $('pName').textContent = pl.n; $('pMeta').textContent = (pl.role || 'No role on record') + ' · locker at ' + b.n; body.textContent = ''; clubBack(body);
+function clubLocker(i) { var c = inside && inside.b.club; if (c && c.lockers[i]) clubCard(c.lockers[i]); }
+function clubCard(pl) {
+  var I = inside, b = I && I.b, body = $('pBody'); if (!b || !pl) return;
+  $('pName').textContent = pl.n; $('pMeta').textContent = (pl.role ? pl.role + ' · ' : '') + b.n; body.textContent = ''; clubBack(body);
+  var rb = mk('button', 'Roster board', 'link'); rb.type = 'button'; rb.addEventListener('click', clubRoster); body.lastChild.appendChild(document.createTextNode(' · ')); body.lastChild.appendChild(rb);
   var ent = BYID[pl.id]; if (ent) { var wk = mk('button', 'Their week on the street', 'link'); wk.type = 'button'; wk.addEventListener('click', function () { go(ent.h, 0, ent.d); }); body.appendChild(mk('p')).appendChild(wk); }
-  if (pl.page) { body.appendChild(mk('pre', pl.page, 'page')); body.appendChild(mk('p', 'The player\u2019s own data page as held, its verification footer left off.', 'pmeta')); }
-  else body.appendChild(mk('p', 'No data page is held for this player.', 'pmeta'));
+  if (pl.page) { body.appendChild(mk('pre', pl.page, 'page')); body.appendChild(mk('p', 'The card as held, its verification footer left off.', 'pmeta')); }
+  else body.appendChild(mk('p', 'No card is held for this player.', 'pmeta'));
   $('person').scrollTop = 0;
 }
 function clubRoster() {
   var I = inside, b = I && I.b, c = b && b.club, body = $('pBody'); if (!c) return;
   $('pName').textContent = b.n + ' roster'; $('pMeta').textContent = 'The roster board · ' + world.H.name; body.textContent = ''; clubBack(body);
   clubList(body, 'Lockers (' + c.lockers.length + ')', c.lockers, true);
-  clubList(body, 'Coaches and staff (' + c.staff.length + ')', c.staff, false);
-  clubList(body, 'On the payroll, the role names another club (' + c.other.length + ')', c.other, false);
-  body.appendChild(mk('p', 'Everyone active on the game clock on this club\u2019s payroll, each role as the ledger holds it.', 'pmeta'));
+  clubList(body, 'Coaches', c.coaches, true);
+  clubList(body, 'Staff on the payroll (' + c.staff.length + ')', c.staff, false);
+  clubList(body, 'Not active (' + (c.inactive || []).length + ')', c.inactive, true);
+  clubList(body, c.cards ? 'On the payroll, no active card (' + c.other.length + ')' : 'On the payroll, the role names another club (' + c.other.length + ')', c.other, false);
+  body.appendChild(mk('p', c.cards ? 'Lockers, coaches and not active are the club\u2019s cards. Staff and the last list are the ledger\u2019s: active on the game clock on this club\u2019s payroll.' : 'Everyone active on the game clock on this club\u2019s payroll, each role as the ledger holds it.', 'pmeta'));
   $('person').scrollTop = 0;
 }
 function insidePick(px, py) { // a tap on a locker or on the board

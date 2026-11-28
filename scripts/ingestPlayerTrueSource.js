@@ -30,6 +30,7 @@
  *   node scripts/ingestPlayerTrueSource.js --apply --include-prospects        # add Top_Prospects passes
  *   node scripts/ingestPlayerTrueSource.js --player "Danny Horn"              # one player only
  *   node scripts/ingestPlayerTrueSource.js --folder <ID> --apply              # override Drive root
+ *   node scripts/ingestPlayerTrueSource.js --team-folders [--apply]           # the new team folders (As, Oaks): cards file + mirror; --apply also world-data
  *   node scripts/ingestPlayerTrueSource.js --reconcile                        # dry-run: list pre-fix duplicate surplus (infrastructure.12)
  *   node scripts/ingestPlayerTrueSource.js --reconcile --apply                # delete the surplus (keeps newest per popId+type)
  *
@@ -64,6 +65,11 @@ const SKIP_SUBFOLDER = process.argv.includes('--skip-subfolder');       // skip 
 const WIPE_OLD = process.argv.includes('--wipe-old');                   // S183 R2 — pre-pass wipe of prior truesource docs
 const ALLOW_PARTIAL_WIPE = process.argv.includes('--allow-partial-wipe'); // engine.112 — deliberate override
 const WIPE_ONLY = process.argv.includes('--wipe-only');                 // S183 R2 — wipe and exit (no Drive walk, no writes)
+const TEAM_FOLDERS = process.argv.includes('--team-folders');           // infrastructure.19 — the new TrueSource team folders (builder 2026-11-28)
+// The new TrueSource layout (builder 2026-11-28: "these are the new true source files , from active , which I gave
+// you , inactive , coaches , season stats"): one root per team, flat cards in Players-active, Players-inactive,
+// Coaches-active, Coaches-inactive, Seasons, and a CARD_TRACKER at the root.
+const TEAM_ROOTS = { as: '1ovHubed9TCGH7oqfgJSYVFZLPPKbn2hl', oaks: '1Uqxdk619OwtvNQtV4CIX1DwHzJ5YPDzQ' };
 const RECONCILE = process.argv.includes('--reconcile');                 // infrastructure.12 — delete pre-fix duplicate surplus, no Drive walk
 
 // Local disk mirror of every resolved player's card content, keyed by POPID.
@@ -227,6 +233,11 @@ async function loadLedger() {
 // not an alias fix; they stay in popIdUnresolved by design until rostered.
 const NAME_ALIASES = {
   'travis cole': 'Travis Coles', // POP-00533, Starting Pitcher Oakland A's
+  // Oaks cards written with an initial (builder 2026-11-28, asked by name: "2 - yes")
+  'a dybantsa': 'AJ Dybantsa',          // POP-01024
+  'd brooks': 'Dillon Brooks',          // POP-01079
+  'h hayward': 'Harry Hayward',         // POP-01223
+  'w carter jr': 'Wendell Carter Jr.',  // POP-01028
 };
 
 async function resolvePopIdByName(playerName) {
@@ -872,6 +883,53 @@ async function runPassSubfolders(drive, results, resolvedPopIds, popIdMap) {
 // ---------------------------------------------------------------------------
 // Pass B — flat-file walk in MLB_Roster_Data_Cards (top-level files)
 // ---------------------------------------------------------------------------
+// Pass T — the team folders. Every card is kept, in its folder, in output/truesource_cards.json (the world-view
+// locker room reads it: a card with no ledger person still has a locker). A player card that resolves to a POPID
+// also goes through processPlayerGroup: the mirror on every run, world-data on --apply.
+async function fetchCardText(drive, f) {
+  if (f.mimeType === 'application/vnd.google-apps.document') {
+    const res = await drive.files.export({ fileId: f.id, mimeType: 'text/plain' }, { responseType: 'arraybuffer' });
+    return Buffer.from(res.data).toString('utf8');
+  }
+  if (f.mimeType === 'text/plain' || /\.(txt|md)$/i.test(f.name || '')) return downloadTextFile(drive, f.id);
+  return null;
+}
+async function runPassTeamFolders(drive, results, resolvedPopIds, popIdMap) {
+  const out = { fetchedAt: new Date().toISOString(), teams: {} };
+  for (const team of Object.keys(TEAM_ROOTS)) {
+    const rootChildren = await listFolderChildren(drive, TEAM_ROOTS[team]);
+    const t = out.teams[team] = { root: TEAM_ROOTS[team], rootFiles: [], folders: {} };
+    for (const child of rootChildren) {
+      if (child.mimeType !== 'application/vnd.google-apps.folder') {
+        const text = await fetchCardText(drive, child);
+        t.rootFiles.push({ file: child.name, modified: child.modifiedTime, mimeType: child.mimeType, text });
+        continue;
+      }
+      const files = (await listFolderChildren(drive, child.id)).filter(f => f.mimeType !== 'application/vnd.google-apps.folder');
+      const list = t.folders[child.name] = [];
+      console.log(`=== Pass T: ${team}/${child.name} — ${files.length} file(s) ===`);
+      for (const f of files) {
+        const text = await fetchCardText(drive, f);
+        if (text == null) { console.log(`  skip (not text): ${f.name} [${f.mimeType}]`); list.push({ file: f.name, modified: f.modifiedTime, mimeType: f.mimeType, text: null }); continue; }
+        const nm = (text.match(/^Name:[ \t]*(.+)$/m) || [])[1];
+        const entry = { file: f.name, modified: f.modifiedTime, name: nm ? nm.trim() : '', text };
+        if (/^players-/i.test(child.name) && entry.name && (!PLAYER_FILTER || entry.name.toLowerCase().includes(PLAYER_FILTER.toLowerCase()))) {
+          console.log(`[${team}/${child.name}] ${entry.name}`);
+          const popId = await processPlayerGroup(entry.name, [{ name: f.name, pathFromPlayer: team + '/' + child.name + '/' + f.name, modifiedTime: f.modifiedTime, content: text }],
+            { sourceLabel: 'TrueSource team folders — ' + team + '/' + child.name, recordType: 'player_truesource', sourceFolder: child.id, sourcePass: 'team_folders', alreadyResolvedPopIds: null, popIdMap }, results);
+          if (popId) { entry.popId = popId; resolvedPopIds.add(popId); }
+        }
+        list.push(entry);
+      }
+    }
+  }
+  if (!PLAYER_FILTER) {
+    const cardsPath = path.join(PROJECT_ROOT, 'output', 'truesource_cards.json');
+    fs.writeFileSync(cardsPath, JSON.stringify(out, null, 1));
+    console.log('Cards: ' + cardsPath);
+  }
+}
+
 async function runPassFlatMLB(drive, results, resolvedPopIds, popIdMap) {
   const rootChildren = await listFolderChildren(drive, FOLDER_OVERRIDE);
   const flatFiles = rootChildren.filter(f =>
@@ -1011,7 +1069,9 @@ async function main() {
   // one. APPLY-only — dry-run doesn't require SUPERMEMORY_CC_API_KEY at all.
   const popIdMap = APPLY ? await buildPopIdMap() : null;
 
-  if (!SKIP_SUBFOLDER) {
+  if (TEAM_FOLDERS) {
+    await runPassTeamFolders(drive, results, resolvedPopIds, popIdMap);
+  } else if (!SKIP_SUBFOLDER) {
     await runPassSubfolders(drive, results, resolvedPopIds, popIdMap);
   } else {
     // Pre-seed resolvedPopIds from the prior report (if present) so
@@ -1069,12 +1129,13 @@ async function main() {
         subfolder: results.filter(r => r.sourcePass === 'subfolder').length,
         flat_mlb: results.filter(r => r.sourcePass === 'flat_mlb').length,
         prospects: results.filter(r => r.sourcePass === 'prospects').length,
+        team_folders: results.filter(r => r.sourcePass === 'team_folders').length,
       },
       uniquePopIdsResolved: resolvedPopIds.size,
     },
     results,
   };
-  fs.writeFileSync(outPath, JSON.stringify(report, null, 2));
+  if (!(TEAM_FOLDERS && DRY_RUN)) fs.writeFileSync(outPath, JSON.stringify(report, null, 2));
 
   // Merge this run's mirror entries onto whatever is already on disk — a
   // filtered run (--player, --skip-subfolder) only touches a subset of
@@ -1085,7 +1146,11 @@ async function main() {
     existingMirror = JSON.parse(fs.readFileSync(mirrorPath, 'utf8'));
   } catch (_) { /* first run or corrupt file — start fresh */ }
   const mergedMirror = Object.assign({}, existingMirror, mirror);
-  fs.writeFileSync(mirrorPath, JSON.stringify(mergedMirror, null, 2));
+  // A --team-folders dry run refreshes the cards file only: the new cards are one file a player, and the desk
+  // readers of the mirror (sportsSubstrate dossierFactsFor) take the season line from the old "<Name>_YYYY.txt"
+  // file. The mirror and world-data move together, on --apply, once those readers read the new layout.
+  if (!(TEAM_FOLDERS && DRY_RUN)) fs.writeFileSync(mirrorPath, JSON.stringify(mergedMirror, null, 2));
+  else console.log('Mirror not written (--team-folders dry run).');
 
   console.log('---');
   console.log('Summary: ' + JSON.stringify(report.totals));

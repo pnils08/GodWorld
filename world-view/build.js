@@ -138,7 +138,8 @@ loose.forEach((rows, id) => {
 // A business's own ledger figures, and the tracked citizens the ledger says work there (EmployerBizId).
 const staffOf = new Map();
 ledger.forEach((L, id) => { const e = L.EmployerBizId; if (!e || !bizById.has(e)) return; if (!staffOf.has(e)) staffOf.set(e, []); staffOf.get(e).push({ id, n: nameOf(id), role: String(L.RoleType || '').trim(), st: String(L.Status || '').trim() }); });
-// Inside a business (2026-11-27): every line of the Cycle that names the business by id, whoever's record it is
+// Inside a place (2026-11-27; homes and programs 11-28): every line of the Cycle that names a business, a
+// household or a community program by id (b.inn, a home's inn, a program's inn), whoever's record it is
 // on and whichever street they are shown on — the person, the part of the day (w, -1 when the line has none), the
 // engine's line whole, the person it names. Morning, afternoon, evening, then untimed; the log's order inside a
 // part. g / ab are the ledger's sex and age band, for the figure. A line shared by two people is on both records
@@ -146,7 +147,7 @@ ledger.forEach((L, id) => { const e = L.EmployerBizId; if (!e || !bizById.has(e)
 function looks(id) { const L = ledger.get(id), o = {}; if (L) { const g = String(L.Gender || '').trim().toLowerCase(); o.g = /^m/.test(g) ? 'm' : /^f/.test(g) ? 'f' : ''; o.ab = band(L.BirthYear); } return o; }
 const insideOf = new Map();
 lifeAll.forEach((r, i) => {
-  const m = momentOf(r); if (!m.pl || !bizById.has(m.pl) || !r.POPID) return;
+  const m = momentOf(r); if (!m.pl || !(bizById.has(m.pl) || households.has(m.pl) || /^PRG-/.test(m.pl)) || !r.POPID) return; // a business, a household, a community program
   const o = Object.assign({ id: r.POPID, n: r.Name || nameOf(r.POPID), w: m.w, x: r.EventText, i }, looks(r.POPID));
   if (m.wi) { o.wi = m.wi; const wn = nameOf(m.wi); if (wn) o.wn = wn; }
   if (!insideOf.has(m.pl)) insideOf.set(m.pl, []); insideOf.get(m.pl).push(o);
@@ -637,6 +638,11 @@ const data = {
   chaos: { read: chaosRead != null, total: (chaosRead || []).length, elsewhere: chaosElsewhere },
   ties,
   offStreet,
+  // inside a home / a community program (2026-11-28): the Cycle's lines that name the household or the program by
+  // id, kept beside the home and notice records (those are checked field for field against their own rows).
+  // inHome[household id] = { inn, look: sex and age band of each member in the Members order }; inProg[hood|name] = { id, inn }.
+  inHome: (() => { const o = {}; hoods.forEach(h => h.homes.forEach(x => { const inn = insideOf.get(x.hh); if (inn) o[x.hh] = { inn, look: x.mem.map(m => looks(m[0])) }; })); return o; })(),
+  inProg: (() => { const o = {}; progRows.forEach(r => { const inn = insideOf.get(ws(r.Program_ID)); if (inn) o[ws(r.Neighborhood) + '|' + ws(r.Name)] = { id: ws(r.Program_ID), inn }; }); return o; })(),
   homesElsewhere,
   notesElsewhere,
   map: cityMap

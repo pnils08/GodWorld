@@ -43,13 +43,13 @@ Builder 2026-11-27, on the list put to him after the inside view: "I want these 
 
 | # | Kind | Item | Count / evidence | State |
 |---|---|---|---|---|
-| R1 | repair | Staff disagree: the inside view and the business panel take staff from the ledger's `EmployerBizId`; the street (`p.wk`) takes them from `Employment_Roster`. West Side Cafe BIZ-00048: 1 by the ledger, 0 active roster rows | read both writers before choosing | open |
-| R2 | repair | Placed moments at a business on no street are lost | 10 of 324 rows | open |
-| R3 | repair | Two people with events and no place on the page (`missing-person` POP-01253, POP-01254) on the scratch week | may be the scratch dump against a newer ledger snapshot | open |
+| R1 | repair | Staff: the inside view (ledger `EmployerBizId`) against the street (`Employment_Roster`) | read 11-28: the roster is built from the ledger (`lib/employmentRoster.js`), Active citizens at a `BIZ-` employer; the two differ only by Retired people, whom the panel labels and the room does not draw. West Side Cafe's one was a retired server. No defect | closed, no change |
+| R2 | repair | Placed moments at a business on no street: the room is unreachable | 10 of 324 rows; the line still shows on the person's day. Same for a City-wide program (33 of 107 program rows not on a street's list) | waits on a street for those places (`data.unplacedBiz`) |
+| R3 | repair | `missing-person` POP-01253, POP-01254 on the scratch week | read 11-28: both are sandbox mints (their only rows are in the scratch dump); the ledger snapshot of 11-25 ends at POP-01252 and no commit names them. Not on the live week; the live check passes | closed, no change |
 | R4 | repair | A person's day is rarely seen on the street (nobody crosses the road) | 1 seen in 600 s (§A person's day) | open |
 | R5 | read | First live placed week: the live dump has had no `PlaceId` / `WithPopId` columns; the page falls back to tags | C118 Sun 2026-11-29 | open |
-| N1 | new | Inside a home: moments at a household (`place:<HH id>`) | 74 rows | open |
-| N2 | new | Inside a program: moments at a community program (`place:PRG-…`) | 107 rows | open |
+| N1 | new | Inside a home: moments at a household (`place:<HH id>`) | 74 rows, 64 homes | built 11-28 (§Inside a business) |
+| N2 | new | Inside a program: moments at a community program (`place:PRG-…`) | 107 rows; 74 at 10 programs on a street | built 11-28; a sports program is drawn as a room — it wants a field (I2) |
 | N3 | new | A moment with a person and no place: the two together on the street with the line | 409 rows | open |
 | N4 | new | A bond-called moment marked on the pair (`bond:called`) | 683 rows | open |
 | N5 | new | Hospital stays, arrests, court cases: `Hospital_Ledger`, `Judicial_Ledger`, `Care_Justice_Census` are dumped and unread by `build.js` | what the street draws from them is the builder's | open |
@@ -264,6 +264,7 @@ Builder 2026-11-27: "we are just looking to add available code to appear as acti
 - How: the room is a group in the same scene 300 m under the street; the street is hidden while inside. The figures are `LIFE.people` again with a room-sized kit (`ROAD` / `WALK` set the standing lanes); a tie marked `keep` holds a pair together for as long as the room is up (`life-people.js`, three guards; a street tie is untouched).
 - Check: `worldViewCheck.js` `INSIDE` — every line inside a business is a row of that person naming that business, word for word, in its part, with its person; in order; every such row is inside.
 - Checked (headless, the sandbox week of stage 86 as a scratch dump; the live C117 week has no placed rows): 79 businesses with someone inside, 314 lines matched. West Side Cafe, evening: 10 people, 5 pairs, all five talking; Claremont Table, morning: a pair and two staff; Vance's Vintage, untimed: five alone and one staff. Desktop and 390 px stills. No page error. On the live week a business with staff shows the staff and says no line names it; the check passes.
+- Homes and programs (2026-11-28, work list N1 / N2): the same room for a household (`goHome`: "Go inside" on a household in the home panel; the members are in the room with whoever's line names the home; a sofa, a rug, no counter, no sign) and for a community program (`goProg`: "Go inside" on a program in the street's programs list; a long table and a board). Their lines ride beside the records, not in them — `data.inHome[household id] = { inn, look }`, `data.inProg[hood|name] = { id, inn }` — because the home and notice records are checked field for field against their own rows. That a member was at home when a line names their home is drawn; a line like "sat on X's steps" is one person's. Check `INSIDE` covers all three: 462 lines in 153 places on the scratch week. Stills: a home in Lake Merritt (two members and a visitor), Fruitvale Summer Speed Series, afternoon (26 people, 12 pairs).
 - Open: the look is the builder's. People stand (the figures have no seat); one room shape for every business; a place with no counter (a rowing club, a congregation) gets one anyway. First live placed week: C118.
 
 ## The street's numbers (2026-11-15)

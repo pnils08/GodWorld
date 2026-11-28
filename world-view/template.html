@@ -266,7 +266,7 @@ function withLine(p) {
 }
 var DBG = window.WV_DEBUG || null; // look-test hook: { cam: [x,y,z], look: [x,y,z], t0: seconds, hide: true, manual: true (the clock only moves on __wv.step(dt)), follow: { who: name or index, off: [x,y,z], aim: height } }
 if (DBG && DBG.hide) document.body.classList.add('bare');
-if (DBG) window.__wv = { goInside: function (bi, w) { goInside(bi, w); }, get inside() { return inside; }, get world() { return world; }, get camera() { return camera; }, get data() { return DATA; }, get state() { return { labels: labels, visiting: !!visiting, bizView: !!bizView, busy: busy, walking: walking }; }, WALK: WALK, home: function (hh) { openHome(hh); }, map: function () { $('bPlaces').click(); }, nums: function () { startNums(); }, note: function (i) { if (world && world.notes[i]) startNote(world.notes[i]); }, withLine: function (p) { return withLine(p); }, visit: function (id) { if (BYID[id]) startVisit(BYID[id].d); }, step: function (dt) { if (!world || busy) return false; step(dt); if (frame++ % 6 === 0) pickNames(); placeNames(); placeChaos(); placeNotes(); draw(); return true; } };
+if (DBG) window.__wv = { goInside: function (bi, w) { goInside(bi, w); }, goHome: function (k, w) { goHome(k, w); }, goProg: function (ni, li, w) { var a = world.notes[ni]; goProg(a, a.nt.list[li], w); }, get inside() { return inside; }, get world() { return world; }, get camera() { return camera; }, get data() { return DATA; }, get state() { return { labels: labels, visiting: !!visiting, bizView: !!bizView, busy: busy, walking: walking }; }, WALK: WALK, home: function (hh) { openHome(hh); }, map: function () { $('bPlaces').click(); }, nums: function () { startNums(); }, note: function (i) { if (world && world.notes[i]) startNote(world.notes[i]); }, withLine: function (p) { return withLine(p); }, visit: function (id) { if (BYID[id]) startVisit(BYID[id].d); }, step: function (dt) { if (!world || busy) return false; step(dt); if (frame++ % 6 === 0) pickNames(); placeNames(); placeChaos(); placeNotes(); draw(); return true; } };
 var DEF = { wall: 'stucco', tone: [30, 0.15, 0.5], h: [4, 9], w: [6, 11], gap: [0.6, 2.1], lit: 0.45, fill: 'box', trees: 0, slope: 0, neon: 0, set: [] };
 
 // ---------- seeded random ----------
@@ -1646,8 +1646,22 @@ function leaveInside() {
   inside = null; document.body.classList.remove('inside');
   camera.clearViewOffset(); resize(); if (world) world.root.visible = true;
 }
-function goInside(bi, part) {
-  var W = world, b = W && W.H.biz[bi]; if (!b) return;
+function goInside(bi, part) { // a business
+  var b = world && world.H.biz[bi]; if (!b) return;
+  enterPlace({ id: b.id, n: b.n, s: b.s, inn: b.inn, staff: b.staff, kind: 'biz', hostTitle: 'Behind the counter', hostWord: 'works here', back: function () { startBiz(bi); } }, part);
+}
+function goHome(hk, part) { // a household: the members are at home
+  var H = world && world.H, hm = H && H.homes[hk], hin = hm && (DATA.inHome || {})[hm.hh] || {}; if (!hm) return;
+  var qi = -1; H.lay.parcels.forEach(function (q, k) { if (q.hm && q.hm.indexOf(hk) >= 0) qi = k; });
+  var nm = hm.mem.length === 1 ? hm.mem[0][1] : hm.mem.length === 2 ? hm.mem[0][1] + ' and ' + hm.mem[1][1] : hm.mem.length ? hm.mem[0][1] + ' and family' : 'A household';
+  enterPlace({ id: hm.hh, n: nm, s: hm.own ? 'A home, owned' : 'A home, rented', inn: hin.inn, staff: hm.mem.map(function (m, k) { var lk = (hin.look || [])[k] || {}; return { id: m[0], n: m[1], g: lk.g, ab: lk.ab, st: '' }; }), kind: 'home', hostTitle: 'Who lives here', hostWord: 'lives here', back: function () { if (qi >= 0) startHome(qi); else endVisit(false); } }, part);
+}
+function goProg(a, it, part) { // a community program
+  var pi = (DATA.inProg || {})[world.H.name + '|' + it.n] || {};
+  enterPlace({ id: pi.id || it.n, n: it.n, s: 'Community program' + (it.type ? ' (' + words_(it.type) + ')' : ''), inn: pi.inn, staff: [], kind: 'prog', hostTitle: '', hostWord: '', back: function () { startNote(a); } }, part);
+}
+function enterPlace(b, part) {
+  var W = world; if (!W || !b) return;
   var keepView = bizView; leaveInside(); if (walking) setWalk(false);
   var w = part != null ? part : insidePart(b), who = insideWho(b, w == null ? -9 : w);
   var hue = sectorHue(b.s), rr = rng(hash(b.id + '|inside')), root = new THREE.Group(), ticks = [], Y = IN_Y, HWID = 5.2;
@@ -1655,21 +1669,23 @@ function goInside(bi, part) {
   var units = [], seen = {};
   who.guests.forEach(function (o) { if (seen[o.id]) return; seen[o.id] = 1; if (o.mate) { seen[o.mate.id] = 1; units.push([o, o.mate]); } else units.push([o]); });
   units.sort(function (a, c) { return c.length - a.length; });
-  var ROWS = Math.max(3, Math.ceil(units.length / 3)), STEP = 2.6, LEN = 2.4 + ROWS * STEP, ST = [[-1, 1.9], [1, 2.1], [-1, 3.8]];
+  var ROWS = Math.max(b.kind === 'home' ? 2 : 3, Math.ceil((units.length + (b.kind === 'biz' ? 0 : who.staff.length)) / 3)), STEP = 2.6, LEN = 3.2 + ROWS * STEP, ST = [[1, 2.1], [-1, 1.9], [-1, 3.8]], TALL = b.kind === 'biz'; // tall tables at a business only
   var recs = [], ties = [], tables = [];
+  function spot(i) { return i === 2 ? [-1, 0.7] : ST[i % 3]; } // the near corner by the wall is out of the view: the third of the first row stands in the middle
   function rec(o, s, lane, z, post) {
     var d = { n: o.n, id: o.id, g: o.g, ab: o.ab || 'adult' };
     var r = { d: d, o: o, s: s, x: s * lane, z0: z, amp: 0, sc: (IN_SIZE[d.ab] || 1) * (0.95 + rr() * 0.12) * (d.g === 'f' ? 0.96 : 1), z: z, long: d.g === 'f' && rr() < 0.75, post: !!post, kc: '#000000' }; // kc black: no week light indoors
     recs.push(r); return r;
   }
   units.forEach(function (u, i) {
-    var st = ST[i % 3], z = -2.0 - Math.floor(i / 3) * STEP - (i % 3 === 2 ? 0.9 : 0);
+    var st = spot(i), z = -2.0 - Math.floor(i / 3) * STEP - (i % 3 === 2 ? 1.6 : i % 3 === 1 ? 0.8 : 0);
     var a = rec(u[0], st[0], st[1], z);
-    if (u[1]) { var c = rec(u[1], st[0], st[1], z - 1.3); c.amp = 0.5; ties.push([a, c, { t: 'inside', i: 8, keep: 1 }]); if (st[0] < 0) tables.push([-(st[1] + 0.5), z - 0.5]); }
-    else if (st[0] < 0 && rr() < 0.6) tables.push([-(st[1] + 0.55), z]);
+    if (u[1]) { var c = rec(u[1], st[0], st[1], z - 1.3); c.amp = 0.5; ties.push([a, c, { t: 'inside', i: 8, keep: 1 }]); if (TALL && st[0] < 0) tables.push([-(st[1] + 0.5), z - 0.5]); }
+    else if (TALL && st[0] < 0 && rr() < 0.6) tables.push([-(st[1] + 0.55), z]);
   });
-  var room = Math.max(1, Math.floor((LEN - 3) / 1.7)), behind = who.staff.slice(0, Math.min(room, 6));
-  behind.forEach(function (o, i) { rec(o, 1, 4.25, -2.0 - (i + 0.5) * (LEN - 3.4) / behind.length, true); });
+  var room = Math.max(1, Math.floor((LEN - 3) / 1.7)), behind = who.staff.slice(0, Math.min(room, 6)), COUNTER = b.kind === 'biz';
+  if (COUNTER) behind.forEach(function (o, i) { rec(o, 1, 4.25, -2.0 - (i + 0.5) * (LEN - 3.4) / behind.length, true); });
+  else behind.forEach(function (o, k) { var i = units.length + k, st = spot(i); rec(o, st[0], st[1], -2.0 - Math.floor(i / 3) * STEP - (i % 3 === 2 ? 1.6 : i % 3 === 1 ? 0.8 : 0)); }); // at home: in the room with their guests
   // ---- the room ----
   function lam(c, basic) { return basic ? new THREE.MeshBasicMaterial({ color: c }) : new THREE.MeshLambertMaterial({ color: c }); }
   function slab(wd, ht, dp, x, y, z, mat) { var m = new THREE.Mesh(new THREE.BoxGeometry(wd, ht, dp), mat); m.position.set(x, Y + y, z); root.add(m); return m; }
@@ -1691,7 +1707,8 @@ function goInside(bi, part) {
   for (var wz = -1.6; wz > -LEN + 1.2; wz -= 2.6) { var win = new THREE.Mesh(new THREE.PlaneGeometry(1.7, 1.7), duskM); win.rotation.y = Math.PI / 2; win.position.set(-HWID + 0.11, Y + 1.95, wz); root.add(win); }
   // the counter, and the shelves behind it
   var CLEN = LEN - 2.6, cz = -1.3 - CLEN / 2;
-  col.setHSL(hue / 360, 0.35, 0.16); slab(0.6, 0.95, CLEN, 3.3, 0.62, cz, lam(col.clone()));
+  if (COUNTER) {
+    col.setHSL(hue / 360, 0.35, 0.16); slab(0.6, 0.95, CLEN, 3.3, 0.62, cz, lam(col.clone()));
   slab(0.74, 0.06, CLEN + 0.1, 3.3, 1.12, cz, lam(0x5e4a36));
   var food = /bar|pub|brew|loung|night|tap|club|caf|coffee|dining|restaurant|kitchen|food|ramen|grill|baker|roast|taquer|deli|tea/i.test(b.s || '');
   var shelfTex = canvasTex(512, 256, function (g, cw, ch) {
@@ -1709,9 +1726,20 @@ function goInside(bi, part) {
   shelfTex.wrapS = THREE.RepeatWrapping; shelfTex.repeat.set(Math.max(1, Math.round(CLEN / 4)), 1);
   var shelfM = new THREE.MeshBasicMaterial({ map: shelfTex, color: 0xbbbbbb }); shelfM.userData.own = true;
   var shelf = new THREE.Mesh(new THREE.PlaneGeometry(CLEN, 2.0), shelfM); shelf.rotation.y = -Math.PI / 2; shelf.position.set(HWID - 0.11, Y + 1.9, cz); root.add(shelf);
+  } else if (b.kind === 'home') {
+    col.setHSL(((hue + 150) % 360) / 360, 0.3, 0.3); var sofaM = lam(col.clone());
+    slab(0.95, 0.45, 2.3, 4.5, 0.4, -3.2, sofaM); slab(0.25, 0.85, 2.3, 4.95, 0.6, -3.2, sofaM); slab(0.95, 0.62, 0.22, 4.5, 0.5, -2.0, sofaM); slab(0.95, 0.62, 0.22, 4.5, 0.5, -4.4, sofaM);
+    slab(0.6, 0.06, 1.2, 3.45, 0.55, -3.2, lam(0x5e4a36)); slab(0.5, 0.36, 1.0, 3.45, 0.34, -3.2, lam(0x2c2622));
+    var rug = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 2.6), lam(0x7a3b3b)); rug.rotation.x = -Math.PI / 2; rug.position.set(0.2, Y + 0.165, -3.4); root.add(rug);
+    slab(0.4, 2.0, 1.6, 4.9, 1.15, -6.4, lam(0x4a3626));
+  } else {
+    var TL = Math.min(CLEN, 5);
+    slab(0.8, 0.06, TL, 4.4, 0.92, -1.6 - TL / 2, lam(0x8a8478)); slab(0.06, 0.9, TL - 0.4, 4.4, 0.47, -1.6 - TL / 2, lam(0x2c2a30));
+    var boardM = new THREE.MeshBasicMaterial({ map: canvasTex(256, 128, function (g2, cw, ch) { g2.fillStyle = '#8a6a44'; g2.fillRect(0, 0, cw, ch); for (var q = 0; q < 14; q++) { g2.fillStyle = 'hsl(' + Math.floor(rr() * 360) + ',40%,' + (70 + rr() * 20) + '%)'; g2.fillRect(8 + rr() * (cw - 50), 8 + rr() * (ch - 44), 22 + rr() * 22, 26 + rr() * 14); } }) });
+    boardM.userData.own = true; var board = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 1.4), boardM); board.rotation.y = -Math.PI / 2; board.position.set(HWID - 0.11, Y + 1.9, -4.2); root.add(board);
+  }
   // the name on the far wall
-  var signM = new THREE.MeshBasicMaterial({ map: signTex(b.n, hue) }); signM.userData.own = true;
-  var sign = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 1.28), signM); sign.position.set(-0.6, Y + 2.25, -LEN + 0.12); root.add(sign);
+  if (b.kind !== 'home') { var signM = new THREE.MeshBasicMaterial({ map: signTex(b.n, hue) }); signM.userData.own = true; var sign = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 1.28), signM); sign.position.set(-0.6, Y + 2.25, -LEN + 0.12); root.add(sign); }
   // tall tables
   var topG = new THREE.CylinderGeometry(0.27, 0.27, 0.05, 14), legG = new THREE.CylinderGeometry(0.035, 0.05, 0.95, 6), topM = lam(0x6b4a30), legM = lam(0x25222c);
   tables.forEach(function (t) { var a = new THREE.Mesh(topG, topM); a.position.set(t[0], Y + 1.15, t[1]); root.add(a); var l = new THREE.Mesh(legG, legM); l.position.set(t[0], Y + 0.64, t[1]); root.add(l); });
@@ -1728,26 +1756,26 @@ function goInside(bi, part) {
     var el = mk('div', null, 'tag itag'), card = mk('div', null, 'card'), whoEl = mk('div', r.d.n, 'who'); card.appendChild(whoEl);
     var more = mk('div'); more.hidden = true; card.appendChild(more);
     if (r.o.lines.length) r.o.lines.forEach(function (l) { more.appendChild(mk('div', l.x, 'line')); });
-    else more.appendChild(mk('div', 'Works here' + (r.o.role ? ' · ' + r.o.role : '') + '. No line of theirs names this place ' + (w >= 0 ? PART_HERE[w].toLowerCase() : 'this week') + '.', 'meta'));
-    if (r.o.works && r.o.lines.length) more.appendChild(mk('div', 'Works here.', 'meta'));
+    else more.appendChild(mk('div', (b.kind === 'home' ? 'Lives here' : 'Works here') + (r.o.role ? ' · ' + r.o.role : '') + '. No line of theirs names this place ' + (w >= 0 ? PART_HERE[w].toLowerCase() : 'this week') + '.', 'meta'));
+    if (r.o.works && r.o.lines.length) more.appendChild(mk('div', b.kind === 'home' ? 'Lives here.' : 'Works here.', 'meta'));
     el.appendChild(card); $('tags').appendChild(el);
     var t = { el: el, r: r, more: more };
     el.addEventListener('click', function () { var was = !more.hidden; tags.forEach(function (q) { q.more.hidden = true; q.el.classList.remove('open'); }); if (!was) { more.hidden = false; el.classList.add('open'); } });
     return t;
   });
   if (world) world.root.visible = false;
-  inside = { bi: bi, b: b, w: w, root: root, ticks: ticks, tags: tags, recs: recs, t: 0, len: LEN, vw: 0, vh: 0 };
+  inside = { b: b, w: w, root: root, ticks: ticks, tags: tags, recs: recs, t: 0, len: LEN, vw: 0, vh: 0 };
   bizView = keepView || bizView || { s: 1, z: W.z, cx: 0, cy: 3, cz: W.z, lx: 0, ly: 2, lz: W.z - 10 };
   document.body.classList.add('visit'); document.body.classList.add('inside'); CARDS.forEach(function (s) { setCard(s, null); }); CHIPS.forEach(function (s) { setChip(s, null); });
   insidePanel(who, behind);
 }
 function insidePanel(who, behind) {
   var I = inside, b = I.b, body = $('pBody'), parts = insideParts(b);
-  $('pName').textContent = b.n; $('pMeta').textContent = 'Inside · ' + b.s + ' · ' + world.H.name; $('pBio').hidden = true; body.textContent = '';
-  var out = mk('button', 'Back to the front of ' + b.n, 'link'); out.type = 'button'; out.addEventListener('click', function () { startBiz(I.bi); }); body.appendChild(mk('p')).appendChild(out);
+  $('pName').textContent = b.n; $('pMeta').textContent = (b.kind === 'home' ? 'At home' : 'Inside') + ' · ' + b.s + ' · ' + world.H.name; $('pBio').hidden = true; body.textContent = '';
+  var out = mk('button', b.kind === 'biz' ? 'Back to the front of ' + b.n : 'Back outside', 'link'); out.type = 'button'; out.addEventListener('click', function () { b.back(); }); body.appendChild(mk('p')).appendChild(out);
   if (parts.length > 1) {
     var row = mk('p', null, 'parts');
-    parts.forEach(function (w) { var bt = mk('button', w < 0 ? 'No time on record' : DAY_WORD[w], w === I.w ? 'on' : ''); bt.type = 'button'; bt.setAttribute('aria-pressed', w === I.w ? 'true' : 'false'); bt.addEventListener('click', function () { goInside(I.bi, w); }); row.appendChild(bt); });
+    parts.forEach(function (w) { var bt = mk('button', w < 0 ? 'No time on record' : DAY_WORD[w], w === I.w ? 'on' : ''); bt.type = 'button'; bt.setAttribute('aria-pressed', w === I.w ? 'true' : 'false'); bt.addEventListener('click', function () { enterPlace(b, w); }); row.appendChild(bt); });
     body.appendChild(row);
   }
   function person(li, o) { var ent = BYID[o.id]; if (ent) { var bt = mk('button', o.n, 'link'); bt.type = 'button'; bt.addEventListener('click', function () { go(ent.h, 0, ent.d); }); li.appendChild(bt); } else li.appendChild(mk('span', o.n)); }
@@ -1755,13 +1783,13 @@ function insidePanel(who, behind) {
   if (here.length) {
     section(body, (I.w >= 0 ? PART_HERE[I.w] : 'This week, no time on record') + ', week ' + DATA.cycle + ' (' + here.length + ')');
     var ul = mk('ul');
-    here.forEach(function (o) { var li = mk('li'), bx = mk('div'); li.appendChild(bx); person(bx, o); if (o.works) bx.appendChild(mk('span', ' · works here', 'quiet')); o.lines.forEach(function (l) { bx.appendChild(mk('div', l.x, 'said')); }); ul.appendChild(li); });
+    here.forEach(function (o) { var li = mk('li'), bx = mk('div'); li.appendChild(bx); person(bx, o); if (o.works && b.hostWord) bx.appendChild(mk('span', ' · ' + b.hostWord, 'quiet')); o.lines.forEach(function (l) { bx.appendChild(mk('div', l.x, 'said')); }); ul.appendChild(li); });
     body.appendChild(ul);
   } else section(body, 'No line of week ' + DATA.cycle + ' names this place');
   if (behind.length) {
-    section(body, 'Behind the counter');
+    section(body, b.hostTitle || 'Here');
     var sl = mk('ul'); behind.forEach(function (o) { var li = mk('li'), bx = mk('div'); li.appendChild(bx); person(bx, o); if (o.role) bx.appendChild(mk('span', ' · ' + o.role, 'quiet')); sl.appendChild(li); }); body.appendChild(sl);
-    if (who.staff.length > behind.length) body.appendChild(mk('p', (who.staff.length - behind.length) + ' more work here by the ledger and are not drawn.', 'pmeta'));
+    if (who.staff.length > behind.length) body.appendChild(mk('p', (who.staff.length - behind.length) + (b.kind === 'home' ? ' more live here and are not drawn.' : ' more work here by the ledger and are not drawn.'), 'pmeta'));
   }
   body.appendChild(mk('p', 'Who was here, when, and with whom is the week’s own record. The room and where anyone stands in it are drawn.', 'pmeta'));
   $('person').hidden = false; $('person').scrollTop = 0;
@@ -1875,7 +1903,10 @@ function startNote(a, one) {
       else { if (it.role) sub.push(it.role); if (it.cat) sub.push(it.cat); if (it.dom) sub.push(it.dom.toLowerCase()); if (it.tier) sub.push(it.tier.toLowerCase()); if (it.trend) sub.push(it.trend); }
       var sd = mk('div', sub.join(' \u00B7 '), 'pmeta');
       if (nt.k === 'p' && it.fn) { sd.appendChild(document.createTextNode((sub.length ? ' \u00B7 ' : '') + 'founded by ')); var fe = BYID[it.f]; if (fe) { var fb = mk('button', it.fn, 'link'); fb.type = 'button'; fb.addEventListener('click', function () { go(fe.h, 0, fe.d); }); sd.appendChild(fb); } else sd.appendChild(mk('span', it.fn)); }
-      li.appendChild(sd); ul.appendChild(li);
+      li.appendChild(sd);
+      var prec = nt.k === 'p' && (DATA.inProg || {})[W.H.name + '|' + it.n];
+      if (prec) { var pin = {}, pn = 0; prec.inn.forEach(function (r) { if (!pin[r.id]) { pin[r.id] = 1; pn++; } }); var pb = mk('button', 'Go inside', 'link'); pb.type = 'button'; pb.addEventListener('click', function () { goProg(a, it); }); var pd = mk('div', null, 'pmeta'); pd.appendChild(pb); pd.appendChild(document.createTextNode(' ' + pn + (pn === 1 ? ' person names it in their week.' : ' people name it in their week.'))); li.appendChild(pd); }
+      ul.appendChild(li);
     });
     body.appendChild(ul);
   } else if (nt.k === 't') {
@@ -1936,6 +1967,8 @@ function homeList(body, H, lot, title) {
     if (hm.unit && lot.k !== 'h') sub.push('floor ' + parseInt(hm.unit, 10));
     if (hm.since) sub.push('a household since week ' + hm.since);
     li.appendChild(mk('div', sub.join(' \u00B7 ') + '.', 'pmeta'));
+    var hrec = (DATA.inHome || {})[hm.hh];
+    if (hrec) { var hin = {}, hn = 0; hrec.inn.forEach(function (r) { if (!hin[r.id]) { hin[r.id] = 1; hn++; } }); var hb = mk('button', 'Go inside', 'link'); hb.type = 'button'; hb.addEventListener('click', function () { goHome(k); }); var hd = mk('div', null, 'pmeta'); hd.appendChild(hb); hd.appendChild(document.createTextNode(' ' + hn + (hn === 1 ? ' person names this home in their week.' : ' people name this home in their week.'))); li.appendChild(hd); }
     ul.appendChild(li);
   });
   body.appendChild(ul);

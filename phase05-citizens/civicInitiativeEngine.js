@@ -130,7 +130,7 @@ function civicCycleCell_(cell) {
 }
 
 /**
- * Every tracker cell the main loop cannot read, as `INIT-0xx: Column "value"` strings.
+ * Every tracker cell the main loop cannot read, as { row (index into rows), text `INIT-0xx: Column "value"` }.
  * A row with no id and no name is the used range's blank tail and is skipped, as in
  * the loop. Type is checked only on a row still ahead of its vote — a voted row's
  * Type is never routed again (INIT-007 reads `program`, passed).
@@ -144,18 +144,18 @@ function civicTrackerUnreadable_(rows, ix) {
     if (!id && !nm) continue;
     var key = id || nm;
     var st = String(row[ix.status] == null ? '' : row[ix.status]).trim().toLowerCase();
-    if (!CIVIC_TRACKER_STATUS_[st]) bad.push(key + ': Status ' + show(row[ix.status]));
-    if (!civicCycleCell_(row[ix.voteCycle]).ok) bad.push(key + ': VoteCycle ' + show(row[ix.voteCycle]));
+    if (!CIVIC_TRACKER_STATUS_[st]) bad.push({ row: v, text: key + ': Status ' + show(row[ix.status]) });
+    if (!civicCycleCell_(row[ix.voteCycle]).ok) bad.push({ row: v, text: key + ': VoteCycle ' + show(row[ix.voteCycle]) });
     if (CIVIC_TRACKER_OPEN_STATUS_[st]) {
       var ty = String(row[ix.type] == null ? '' : row[ix.type]).trim().toLowerCase();
-      if (ty && !CIVIC_TRACKER_TYPE_[ty]) bad.push(key + ': Type ' + show(row[ix.type]));
+      if (ty && !CIVIC_TRACKER_TYPE_[ty]) bad.push({ row: v, text: key + ': Type ' + show(row[ix.type]) });
     }
     // A vetoed row carries its override date. Not an education row: the council
     // cannot override there and the override loop blanks its date (civic.43 Task 3).
     if (st === 'vetoed' && !isBoardDomain_(ix.policyDomain >= 0 ? row[ix.policyDomain] : '')) {
-      if (ix.overrideVoteCycle < 0) { bad.push(key + ': vetoed and the tracker has no OverrideVoteCycle column'); continue; }
+      if (ix.overrideVoteCycle < 0) { bad.push({ row: v, text: key + ': vetoed and the tracker has no OverrideVoteCycle column' }); continue; }
       var oc = civicCycleCell_(row[ix.overrideVoteCycle]);
-      if (!oc.ok || oc.n < 1) bad.push(key + ': vetoed with OverrideVoteCycle ' + show(row[ix.overrideVoteCycle]));
+      if (!oc.ok || oc.n < 1) bad.push({ row: v, text: key + ': vetoed with OverrideVoteCycle ' + show(row[ix.overrideVoteCycle]) });
     }
   }
   return bad;
@@ -317,22 +317,24 @@ function runCivicInitiativeEngine_(ctx) {
   var examined = 0;   // rows entering the loop
   var inScope = 0;    // rows still in an open lifecycle (past the skip gates)
 
-  // civic.51 (builder 2026-11-29: "stop letting the engine run with broken logic ...
-  // the code fails the sim and the engine should crash on shit like that"): a
-  // tracker cell this engine cannot read stops the phase, before any row is touched.
-  // Each of these used to fall through every test below with no line written — a
-  // Status with a stray space or an unknown word matched nothing, a VoteCycle typed
-  // as `C118` read as undated, a Type outside the list was voted as a council bill
-  // and then skipped the veto and the stage step. The throw lands on Engine_Errors
-  // (safePhaseCall_) naming every bad cell; no vote is held that fire until the
-  // cell is right.
+  // civic.51 (builder 2026-11-29: "nothing should break a cycle run"; "broken code is
+  // left running in my project since you can apply a way for it to pass"): a row
+  // with a cell this engine cannot read is not processed this fire, says so on
+  // Engine_Errors naming the cell, and every other initiative runs. Each of these
+  // used to fall through every test below with no line written — a Status with an
+  // unknown word matched nothing, a VoteCycle typed as `C118` read as undated, a
+  // Type outside the list was voted as a council bill. The fire is never stopped.
+  var unreadableRow = {};
   var badCells = civicTrackerUnreadable_(rows, {
     id: iID, name: iName, status: iStatus, type: iType, voteCycle: iVoteCycle, overrideVoteCycle: iOverrideVoteCycle,
     policyDomain: iPolicyDomain
   });
-  if (badCells.length) {
-    throw new Error('civicInitiativeEngine: Initiative_Tracker has ' + badCells.length +
-                    ' cell(s) the engine cannot read — no initiative processed this fire: ' + badCells.join(' | '));
+  for (var bc = 0; bc < badCells.length; bc++) {
+    unreadableRow[badCells[bc].row] = true;
+    var unreadableErr = new Error('civicInitiativeEngine: ' + badCells[bc].text +
+      ' — the engine cannot read this cell; this initiative is not processed this fire, every other one is');
+    if (typeof logEngineError_ === 'function') logEngineError_(ctx, 'Phase5-Initiatives', unreadableErr);
+    else Logger.log(unreadableErr.message);   // the Node suites load this file without the engine's error log
   }
 
   for (var r = 0; r < rows.length; r++) {
@@ -348,6 +350,7 @@ function runCivicInitiativeEngine_(ctx) {
     // already fell through every gate below ('' is in no skip list, and both
     // auto-advance branches require voteCycle > 0).
     if (!initId && !name) continue;
+    if (unreadableRow[r]) continue;   // civic.51: said on Engine_Errors above
 
     examined++;
     var type = (row[iType] || 'vote').toString().trim().toLowerCase() || 'vote';
@@ -525,7 +528,7 @@ function runCivicInitiativeEngine_(ctx) {
         result = resolveVisioningPhase_(ctx, row, header);
       } else {
         // 'vote' / 'council-vote' / 'program' (CIVIC_TRACKER_BODY_VOTE_TYPE_) — no
-        // other Type reaches here: civicTrackerUnreadable_ stopped the phase on one.
+        // other Type reaches here: a row with one is not processed (civicTrackerUnreadable_).
         // civic.43 Task 3: an education initiative is the school board's vote — the
         // row's named swing voters are council members and do not apply.
         var body = voteBodyFor_(policyDomain);
@@ -542,13 +545,6 @@ function runCivicInitiativeEngine_(ctx) {
         result = resolveCouncilVote_(ctx, row, header, body.state, sentiment, swingInfo, demoContext, rng, body.opts);
       }
       
-      // A council pass goes to the veto roll, which reads the margin: check the
-      // counts are there before the row or the week's record is touched.
-      if (result && CIVIC_TRACKER_BODY_VOTE_TYPE_[type] && result.outcome === 'PASSED' && !result.board &&
-          !(typeof result.yesVotes === 'number' && typeof result.noVotes === 'number' && isFinite(result.yesVotes) && isFinite(result.noVotes))) {
-        throw new Error('civicInitiativeEngine: ' + initId + ' passed with no yes/no counts on the result — the veto roll cannot read its margin');
-      }
-
       // Update row with result
       if (result) {
         row[iStatus] = result.status;
@@ -660,13 +656,14 @@ function runCivicInitiativeEngine_(ctx) {
   // Separate loop for override votes (vetoed initiatives scheduled this cycle)
   for (var r = 0; r < rows.length; r++) {
     var row = rows[r];
+    if (unreadableRow[r]) continue;
     var status = (row[iStatus] || '').toString().trim().toLowerCase();
 
     // Only process vetoed initiatives with override scheduled this cycle
     if (status !== 'vetoed') continue;
 
-    // A vetoed row always carries its override date (civicTrackerUnreadable_ stops
-    // the phase otherwise); a date already behind the fire is held now, not skipped
+    // A vetoed row always carries its override date (a row without one is not
+    // processed — civicTrackerUnreadable_); a date already behind the fire is held now, not skipped
     // for good.
     // No date = an education row the loop below already answered (date blanked).
     var overrideVoteCycle = iOverrideVoteCycle >= 0 ? civicCycleCell_(row[iOverrideVoteCycle]).n : 0;
@@ -757,6 +754,7 @@ function runCivicInitiativeEngine_(ctx) {
   if (iRenewVote >= 0 && iRenewAmt >= 0 && iRenewOut >= 0) {
     for (var rr = 0; rr < rows.length; rr++) {
       var rRow = rows[rr];
+      if (unreadableRow[rr]) continue;
       // Due or overdue: a missed fire must not strand a staged vote (the Node
       // gate refuses a non-forward stage, so a past cycle can only be a skip).
       var rVoteCycle = Number(rRow[iRenewVote]) || 0;

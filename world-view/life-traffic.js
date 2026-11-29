@@ -313,6 +313,7 @@ LIFE.traffic = function (k) {
       var lamps = k.lampSpots || [];
       while (lamps.some(function (l) { return l[0] * s > 0 && Math.abs(loc(l[1]) - pz) < 1.4; })) pz -= s * 1.5;
       parts.push([s * (ROAD + 0.75), 1.45, pz, 0.08, 2.9, 0.08, [220, 0.05, 0.35]]);
+      if (k.solids) k.solids.push([s * (ROAD + 0.75), pz * cosT + 10, 0.06, 'stop']); // (world z: loc() undone) people walk round the pole
       parts.push([s * (ROAD - 0.12), 0.012, zl, 0.16, 0.02, 12.5, [48, 0.55, 0.55]]);
       parts.push([s * (ROAD - 2.95), 0.012, zl, 0.16, 0.02, 12.5, [48, 0.55, 0.55]]);
       parts.push([s * (ROAD - 1.53), 0.012, zl - 6.2, 2.9, 0.02, 0.16, [48, 0.55, 0.55]]);

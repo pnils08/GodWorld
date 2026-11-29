@@ -162,6 +162,12 @@ body.inside #top, body.inside #tags > :not(.itag) { display: none; }
 #person .parts { display: flex; flex-wrap: wrap; gap: 6px; }
 #person .parts button { padding: 6px 12px; font-size: 12px; }
 #person .parts button.on { background: var(--ink); color: #0b0d1a; }
+@media (pointer: coarse) {
+  #facts button.nums, #person button.link { position: relative; }
+  #facts button.nums::after, #person button.link::after { content: ''; position: absolute; left: -6px; right: -6px; top: -9px; bottom: -9px; }
+  #person .parts button { padding: 10px 14px; font-size: 13px; }
+  #top #keys button { padding-top: 11px; padding-bottom: 11px; }
+}
 #person pre.page { font: 11px/1.35 ui-monospace, Menlo, monospace; white-space: pre; overflow-x: auto; margin: 6px 0; }
 #person .said { font: italic 400 15px/1.3 var(--story); margin: 2px 0 4px; }
 #note { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); max-width: 34ch; text-align: center; font: italic 400 18px/1.4 var(--story); }
@@ -751,6 +757,7 @@ function build(idx, onBlk) {
 
   var carSpots = [], lampSpots = [];
   var kit = { pave: pave, THREE: THREE, root: root, ground: ground, H: H, ST: ST, LAY: LAY, L: L, gz: gz, water: water, slope: slope, WALK: WALK, ROAD: ROAD, LANE: LANE, WX: WX, temp: parseFloat(DATA.weather.temp), warm: warm, r: r, yAt: yAt, held: held, box: box, walled: walled, blade: blade, glow: glow, crane: crane, flat: flat, beacons: beacons, ticks: ticks, signs: signs, trees: trees, carSpots: carSpots, lampSpots: lampSpots, nameTex: nameTex, signTex: signTex, canvasTex: canvasTex, glowTex: TEX_GLOW, sectorHue: sectorHue, roofGeo: roofGeo, camera: camera, quality: function () { return quality; } };
+  kit.solids = []; // what stands on the pavement where people walk: [x, z, radius, what] (life-people.js keeps them off these)
 
   // water side (the water module may draw the surface itself)
   var glints = null;
@@ -892,6 +899,7 @@ function build(idx, onBlk) {
   }
   if (ST.trees >= 0.5) for (var tz = 6; tz > -L - 20; tz -= 9 + r() * 3) sides.forEach(function (s) { if (!held(s, tz - 1, tz + 1)) trees.push([s * (WALK - 0.5), tz + r() * 2, 5 + r() * 1.2]); });
   trees = trees.filter(function (t) { return Math.abs(t[0]) > WALK || !bySign(t[0] < 0 ? -1 : 1, t[1], 3); });
+  trees.forEach(function (t) { if (Math.abs(t[0]) < WALK) kit.solids.push([t[0], t[1], 0.16, 'tree']); });
   if (trees.length && !(LIFE.nature && LIFE.nature.trees && LIFE.nature.trees(kit, trees))) {
     var trunks = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.1, 0.16, 1, 5).translate(0, 0.5, 0), flat([25, 0.3, 0.12]), trees.length);
     var crowns = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 1), new THREE.MeshLambertMaterial({ color: 0xffffff }), trees.length), Q = new THREE.Quaternion(), P3 = new THREE.Vector3(), S3 = new THREE.Vector3();
@@ -948,7 +956,7 @@ function build(idx, onBlk) {
   for (i = 0; i < lampN; i++) {
     var ls = i % 2 ? 1 : -1, lx = ls * (ROAD + 0.45), lz = 12 - Math.floor(i / 2) * 14 - (i % 2 ? 7 : 0);
     while (bySign(ls, lz, 1.2)) lz -= 1.5;
-    M.makeTranslation(lx, 2.2 + yAt(lz), lz); lamps.setMatrixAt(i, M); glow(lx, 4.5 + yAt(lz), lz, 0xffd9a0, 3.2); lampSpots.push([lx, lz]);
+    M.makeTranslation(lx, 2.2 + yAt(lz), lz); lamps.setMatrixAt(i, M); glow(lx, 4.5 + yAt(lz), lz, 0xffd9a0, 3.2); lampSpots.push([lx, lz]); kit.solids.push([lx, lz, 0.08, 'lamp']);
     M.compose(PP.set(lx * 0.8, 0.2, lz - 10), QQ, SS.set(9, 1, wet ? 16 : 9)); pools.setMatrixAt(i, M);
   }
   root.add(lamps); ground.add(pools);
@@ -1115,7 +1123,7 @@ function build(idx, onBlk) {
   var label = new THREE.Sprite(nm); label.scale.set(12, 1.875, 1); label.position.set(0, 14.5 + gy, gz); root.add(label);
 
   scene.add(root);
-  return { H: H, ST: ST, root: root, L: L, gz: gz, yAt: yAt, people: people, notes: notes, diskMat: diskMat, glints: glints, ticks: ticks, beaconPts: beaconPts, gateName: label, places: LAY.places, sights: kit.sights || [], water: water, z: 10, x: 0, t: 0 };
+  return { H: H, ST: ST, root: root, L: L, gz: gz, yAt: yAt, solid: kit.solids, people: people, notes: notes, diskMat: diskMat, glints: glints, ticks: ticks, beaconPts: beaconPts, gateName: label, places: LAY.places, sights: kit.sights || [], water: water, z: 10, x: 0, t: 0 };
 }
 
 // ---------- names and cards ----------
@@ -1512,15 +1520,20 @@ window.addEventListener('blur', function () { held = {}; });
 // drag anywhere on the scene to look around (and take over, if it was flying)
 (function () {
   var st = $('stage'), drag = null;
-  st.addEventListener('pointerdown', function (e) { drag = { x: e.clientX, y: e.clientY, moved: false }; try { st.setPointerCapture(e.pointerId); } catch (err) {} });
-  st.addEventListener('pointermove', function (e) {
-    if (!drag) return; var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
-    if (!drag.moved && Math.abs(dx) + Math.abs(dy) < 6) return;
+  // One finger (or the mouse) at a time: a second finger down takes no part and spoils the tap (a first finger down
+  // always starts afresh, so a lift the browser never reported cannot leave the scene deaf). A finger's tap may
+  // drift further than a mouse's click before it counts as a drag.
+  st.addEventListener('pointerdown', function (e) { if (drag && !e.isPrimary) { drag.multi = true; return; } drag = { id: e.pointerId, x: e.clientX, y: e.clientY, moved: false, multi: false, slop: e.pointerType === 'mouse' ? 6 : 14 }; try { st.setPointerCapture(e.pointerId); } catch (err) {} });
+  function turn(e) { // the pointer has moved: past the slop it is a drag, and the view turns with it
+    var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    if (!drag.moved && Math.abs(dx) + Math.abs(dy) < drag.slop) return;
     if (!drag.moved) { drag.moved = true; if (!walking) setWalk(true); }
     yaw += dx * 0.005; pitch = Math.max(-0.5, Math.min(0.9, pitch + dy * 0.004)); drag.x = e.clientX; drag.y = e.clientY;
-  });
-  st.addEventListener('pointerup', function (e) { var tap = drag && !drag.moved; drag = null; if (tap) pick(e.clientX, e.clientY); });
-  st.addEventListener('pointercancel', function () { drag = null; });
+  }
+  st.addEventListener('pointermove', function (e) { if (drag && e.pointerId === drag.id) turn(e); });
+  // (a quick flick can lift before any move is reported: where it lifted says whether it was a tap)
+  st.addEventListener('pointerup', function (e) { if (!drag || e.pointerId !== drag.id) return; turn(e); var tap = !drag.moved && !drag.multi; drag = null; if (tap) pick(e.clientX, e.clientY); });
+  st.addEventListener('pointercancel', function (e) { if (drag && e.pointerId === drag.id) drag = null; });
 })();
 Array.prototype.forEach.call(document.querySelectorAll('#keys button'), function (b) { b.addEventListener('click', function (e) { if (e.detail) b.blur(); }); });
 $('places').addEventListener('click', function (e) { if (e.target.id === 'places') { $('places').hidden = true; $('bPlaces').textContent = 'Places'; } });
@@ -1752,7 +1765,8 @@ function enterPlace(b, part) {
     zOf[o.id] = -2.0 - (i + 0.5) * (LEN - 3.4) / behind.length;
     if (OFFICE) { var dr = fixRec(o, 3.95, zOf[o.id], yawTo(3.95, 0, 5, 0)); dr.sit = 0.55; dr.post = true; } // at their desk
     else if (FAITH) { var fr = fixRec(o, 0.9 + i * 1.0, -LEN + 2.1, yawTo(0, 0, 0, 1)); fr.post = true; fr.chat = 1; } // at the front, facing the room
-    else rec(o, 1, 4.25, zOf[o.id], true);
+    else { var sr = rec(o, 1, 4.25, zOf[o.id], true), bh = (LEN - 3.4) / behind.length / 2 - 0.45; // behind a counter they move along their own stretch of it (not while someone is at the counter with them)
+      if (COUNTER && bh > 0.3 && !atCounter.some(function (c) { return c.mate && c.mate.id === o.id; })) sr.beat = { z0: zOf[o.id] - bh, z1: zOf[o.id] + bh }; }
   });
   atCounter.forEach(function (o) { rec(o, 1, 2.45, zOf[o.mate.id]); });
   var skip = atCounter.length ? 1 : 0; // the counter side's stations are taken by whoever is at the counter
@@ -1970,14 +1984,14 @@ function enterPlace(b, part) {
   } else {
     // a program's room: a long table down the wall with what the program hands out or works on, folding chairs under
     // the windows, a noticeboard, shelves, a door to the back
-    var TL = Math.min(LEN - 4, 5.5), tzc = -1.8 - TL / 2, PT = (b.s || '') + ' ' + (b.n || '');
-    F.bx(0.85, 0.05, TL, 4.35, 0.74, tzc, 0x7d7669); [0, 1, 2].forEach(function (k) { F.bx(0.7, 0.72, 0.06, 4.35, 0.36, -2.0 - k * (TL - 0.4) / 2, 0x2c2a30); });
+    var TX = 3.45, TL = Math.min(LEN - 4, 5.5), tzc = -1.8 - TL / 2, PT = (b.s || '') + ' ' + (b.n || '');
+    F.bx(0.85, 0.05, TL, TX, 0.74, tzc, 0x7d7669); [0, 1, 2].forEach(function (k) { F.bx(0.7, 0.72, 0.06, TX, 0.36, -2.0 - k * (TL - 0.4) / 2, 0x2c2a30); });
     for (var ti = 0; ti < Math.floor(TL / 0.62); ti++) { var tz2 = -2.05 - ti * 0.62;
-      if (/tech|lab|code|digital/i.test(PT)) { F.bx(0.03, 0.26, 0.4, 4.5, 0.93, tz2, 0x101014); F.lit(0.01, 0.22, 0.36, 4.48, 0.93, tz2, 0x86b7d6); F.bx(0.14, 0.02, 0.32, 4.2, 0.775, tz2, 0x2c2a30); }
-      else if (/lunch|pantry|food|meal|aid/i.test(PT)) { if (ti % 2) { F.bx(0.42, 0.26, 0.34, 4.38, 0.9, tz2, 0x9a7a52); F.bx(0.44, 0.02, 0.36, 4.38, 1.04, tz2, 0x7a5a3c); } else { F.bx(0.5, 0.03, 0.36, 4.35, 0.78, tz2, 0x8d9199); F.cy(0.1, 0.04, 4.3, 0.81, tz2, F.hsl(20 + rr() * 60, 0.45, 0.42)); } }
-      else if (ti % 2) F.bx(0.3, 0.03 + rr() * 0.08, 0.22, 4.3, 0.8, tz2, F.hsl(rr() * 360, 0.3, 0.45)); else F.cy(0.04, 0.1, 4.3, 0.82, tz2, 0xd9d2c0);
+      if (/tech|lab|code|digital/i.test(PT)) { F.bx(0.03, 0.26, 0.4, TX + 0.15, 0.93, tz2, 0x101014); F.lit(0.01, 0.22, 0.36, TX + 0.13, 0.93, tz2, 0x86b7d6); F.bx(0.14, 0.02, 0.32, TX - 0.15, 0.775, tz2, 0x2c2a30); }
+      else if (/lunch|pantry|food|meal|aid/i.test(PT)) { if (ti % 2) { F.bx(0.42, 0.26, 0.34, TX + 0.03, 0.9, tz2, 0x9a7a52); F.bx(0.44, 0.02, 0.36, TX + 0.03, 1.04, tz2, 0x7a5a3c); } else { F.bx(0.5, 0.03, 0.36, TX, 0.78, tz2, 0x8d9199); F.cy(0.1, 0.04, TX - 0.05, 0.81, tz2, F.hsl(20 + rr() * 60, 0.45, 0.42)); } }
+      else if (ti % 2) F.bx(0.3, 0.03 + rr() * 0.08, 0.22, TX - 0.05, 0.8, tz2, F.hsl(rr() * 360, 0.3, 0.45)); else F.cy(0.04, 0.1, TX - 0.05, 0.82, tz2, 0xd9d2c0);
     }
-    F.cy(0.13, 0.36, 4.4, 0.95, -1.75 - TL + 0.1, 0x8d9199); F.cy(0.14, 0.03, 4.4, 1.14, -1.75 - TL + 0.1, 0x25222c); // the urn at the far end of the table
+    F.cy(0.13, 0.36, TX + 0.05, 0.95, -1.75 - TL + 0.1, 0x8d9199); F.cy(0.14, 0.03, TX + 0.05, 1.14, -1.75 - TL + 0.1, 0x25222c); // the urn at the far end of the table
     F.board(HWID - 0.13, 1.95, tzc, 2.6, 1.3, 'cork', 'E');
     for (var fc = 0; fc < 5; fc++) F.chair(-4.6, -1.9 - fc * 0.75, 1.5 * PI, 0x6c7178, F.hsl(hue, 0.3, 0.3));
     F.rug(-1.3, -LEN + 2.3, 3.8, 3.8, 215); F.ring(-1.3, -LEN + 2.3, 1.3, 7, 0x6c7178, F.hsl(hue, 0.3, 0.3)); // a ring of chairs at the far end, for whoever meets here

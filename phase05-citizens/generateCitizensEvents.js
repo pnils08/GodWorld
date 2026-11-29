@@ -359,7 +359,7 @@ var CITIZEN_VENUES_BY_CHARACTER_ = {
   'institutional': ["a public office lobby", "a civic plaza", "a bench outside the courthouse"],
   'clinic': ["a clinic waiting room", "a pharmacy counter", "a cafe near the clinics"],
   'schools-retail': ["the school gate", "a corner shop", "the main street sidewalk"],
-  'campus': ["a campus quad", "a student cafe", "a new-construction corner"],
+  'campus': ["a warehouse-campus yard", "a converted-warehouse cafe", "a new-construction corner"], // engine.371: a campus is a firm in an old warehouse (INSTITUTIONS.md West Oakland), not a college
   'transit-retail': ["the station plaza", "a vendor by the transit stop", "a market near the tracks"],
   'nightlife': ["a bar patio", "a venue doorway", "a late-night counter"],
   'professional': ["a cafe on the avenue", "a bookstore corner", "a tidy sidewalk stretch"],
@@ -394,7 +394,7 @@ var CITIZEN_INSTITUTIONS_BY_CHARACTER_ = {
   'institutional': ["a civic office", "a public service desk"],
   'clinic': ["a community clinic", "a health nonprofit"],
   'schools-retail': ["a school fundraiser", "a merchant association"],
-  'campus': ["a campus office", "a student organization"],
+  'campus': ["a campus office", "a warehouse-campus front desk"],
   'transit-retail': ["a transit desk", "a merchant association"],
   'nightlife': ["a venue coordinator", "a nightlife association"],
   'professional': ["a neighborhood association", "a small business association"],

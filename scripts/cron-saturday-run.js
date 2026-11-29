@@ -1566,6 +1566,20 @@ async function stepNarrate(cycle) {
 // Byline lines are emitted in the published form ingestEdition regexes
 // (`By <Name> | Bay Tribune <Desk>`) — the extractBylineMeta seam, plan §Phase 1.
 // ---------------------------------------------------------------------------
+// The compiled edition's article bodies. pipeline.121 task 1 (agy 2026-11-29 F8): the edition file is a
+// reader surface (NotebookLM source, Drive, the civic run's read) — prose only, as the swept canon docs are;
+// each article's INTAKE register stays in its staged file and canon metadata.
+function editionBody(selected, set) {
+  const byStem = {}; for (const e of set) byStem[e.stem] = e;
+  const cap = s => s ? s.charAt(0).toUpperCase() + s.slice(1) : '';
+  return selected.map(stem => {
+    const e = byStem[stem];
+    if (!e) return null;
+    return 'By ' + (e.sidecar.byline || 'Bay Tribune Staff') + (e.sidecar.desk ? ' | Bay Tribune ' + cap(e.sidecar.desk) : '') +
+      '\n\n' + readerCopy(e.text);
+  }).filter(Boolean).join('\n\n============================================================\n\n');
+}
+
 async function stepPublish(cycle) {
   console.log('--- step 4: publish (canon door) ---');
   const curation = readJsonSafe(path.join(ROOT, 'output', 'edition_curation_c' + cycle + '.json'));
@@ -1573,14 +1587,7 @@ async function stepPublish(cycle) {
   if (!curation) throw new Error('run --step curate first');
   if (!fs.existsSync(pulsePath)) throw new Error('run --step narrate first');
   const set = loadStagedSet(cycle);
-  const byStem = {}; for (const e of set) byStem[e.stem] = e;
-  const cap = s => s ? s.charAt(0).toUpperCase() + s.slice(1) : '';
-  const body = curation.selected.map(stem => {
-    const e = byStem[stem];
-    if (!e) return null;
-    return 'By ' + (e.sidecar.byline || 'Bay Tribune Staff') + (e.sidecar.desk ? ' | Bay Tribune ' + cap(e.sidecar.desk) : '') +
-      '\n\n' + e.text.trim();
-  }).filter(Boolean).join('\n\n============================================================\n\n');
+  const body = editionBody(curation.selected, set);
   const edition = [
     'THE CYCLE PULSE — ' + simClock(cycle),
     'The Bay Tribune — Oakland',
@@ -1877,7 +1884,7 @@ if (require.main === module) {
   main().catch(err => { console.error('[saturday] Fatal: ' + err.message); process.exit(1); });
 }
 
-module.exports = { writePrintedReporterRows, bylinePublishedRows, bylineResolves, magsPulseMemoryDoc, stepRemember, loadStagedSet, loadArcSeeds, excludeCanonViolations, stepSweep, stepDaily, dailyPending, retractionIds, articleCustomId, articleDoc, usageRowsFor, printedStems, printedOnly, citationSnippet, ROLE_TO_USAGE,
+module.exports = { editionBody, writePrintedReporterRows, bylinePublishedRows, bylineResolves, magsPulseMemoryDoc, stepRemember, loadStagedSet, loadArcSeeds, excludeCanonViolations, stepSweep, stepDaily, dailyPending, retractionIds, articleCustomId, articleDoc, usageRowsFor, printedStems, printedOnly, citationSnippet, ROLE_TO_USAGE,
   aggregateStorylineSignals, mergeStorylineLedger, STORYLINE_LEDGER_HEADERS, verifyStagedProof,
   attachStorylines, storylineAttachNames, stepAttach, commitAttaches, loadStorylineRegistryStrict, checkStorylineRegistry, primarySlug,
   isCodeRenderedBrief, stagedGrade, bylinePublishedRows, bylineResolves,

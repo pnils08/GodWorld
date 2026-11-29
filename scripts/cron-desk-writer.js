@@ -931,6 +931,8 @@ function seatToolsBlock(persona, n) {
 const SHEET_READ_ALLOWLIST = ['Initiative_Tracker', 'Neighborhood_Map', 'Oakland_Sports_Feed', 'Civic_Office_Ledger',
   'Faith_Organizations', 'Faith_Ledger', 'Business_Ledger', 'Transit_Metrics', 'Neighborhood_Demographics',
   'Care_Justice_Census', 'Community_Programs', 'Crime_Metrics'].concat(TEST_SEAT ? ['Cultural_Ledger'] : [], SEAT_DOSSIER ? ['As_Player_Data'] : []);   // As_Player_Data: the team cards' tab, for a seat that holds them (pipeline.111)
+// Tabs written a row per cycle (Cycle / Timestamp in column A or B): their newest rows are the last ones.
+const SHEET_READ_NEWEST_LAST = ['Oakland_Sports_Feed', 'Transit_Metrics'];
 // memory tools appear in the loop only when the run knows whose page it is
 // (--byline-popid from cron-desk-run, or the persona's own POPID).
 const MEMORY_TOOLS = [
@@ -1021,6 +1023,22 @@ async function toolSheetRead(input, opts) {
       const shownRows = rows.slice(-12);   // append-ordered tabs: the newest rows are the last ones
       const more = rows.length > shownRows.length ? '\n(' + shownRows.length + ' newest of ' + rows.length + ' rows naming "' + input.match + '")' : '';
       return cap([data[0]].concat(shownRows).map(r => r.join(' | ')).join('\n'), 6000) + more;
+    }
+    // pipeline.121 task 2 (agy 2026-11-29 F3): an append-ordered tab read whole gives its newest rows, not its
+    // oldest — Hal's C117 read of the feed came back with Cycle 30. Entity tabs (a row a hood, a business) read from the top.
+    // Newest rows run long (a feed row's Notes): they are taken newest-first until the 6000-char budget is spent,
+    // then printed in sheet order, so the cap never cuts the newest row off the end.
+    if (SHEET_READ_NEWEST_LAST.includes(tab) && data.length > 1) {
+      const head = data[0].join(' | '), picked = [];
+      let used = head.length;
+      for (let i = data.length - 1; i >= 1 && picked.length < 39; i--) {
+        const line = data[i].join(' | ');
+        if (picked.length && used + 1 + line.length > 6000) break;
+        picked.unshift(line); used += 1 + line.length;
+      }
+      const note = data.length - 1 > picked.length ? '\n(header and newest ' + picked.length + ' of ' + (data.length - 1) +
+        ' rows — pass match to pull a row by name)' : '';
+      return cap([head].concat(picked).join('\n'), 6000) + note;
     }
     const shown = data.slice(0, 40);
     const note = data.length > shown.length ? '\n(first ' + shown.length + ' of ' + data.length + ' rows — pass match to pull a row by name)' : '';

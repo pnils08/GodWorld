@@ -28,6 +28,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 
 | # | Item | State | Terminal | Pointer |
 |---|------|-------|----------|---------|
+| pipeline.121 | Reporter tools + filing records (builder 11-29): 6 fixes live. Read Sun 2026-11-29: Ines 09:15/12:15 logs; Sat 2026-12-05: C118 edition carries no INTAKE | live-observing | research-build | [[../plans/2026-11-29-reporter-tools-and-filing-records]] |
 | engine.340 | Seed class per kind (builder 11-08): LIVE stage 63. C117: SeedID holds as text; no initiative seed this week. Read C118 Sun 2026-11-29: the initiative split | live-observing | engine-sheet | [[../plans/2026-11-08-seed-builder-class-per-kind]] · `output/production_log_run_cycle_c117_gaps.md` G-EC45 |
 | engine.338 | A former player's next chapter: question wake is words-only (11-21). Read C118 Sun 2026-11-29: Varek, Ramos wakes (C117 rows) | live-observing | research-build | [[../plans/2026-11-07-former-player-next-chapter]] |
 | research.32 | Organic: the builder's next talk with Mags and Vinnie reads the log. Four record lookups, Sonnet 5.5 on the direct key (builder 11-05); restarted 11-05 01:33 | live-observing | research-build | [[../plans/2026-11-05-discord-voices-lookups]] |
@@ -92,7 +93,6 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | pipeline.110 | Role citizens wake as themselves (builder 11-10). 14 of 14 workers lean and live; next: media (reporter template); council on hold | in-progress | engine-sheet | [[../plans/2026-11-10-role-citizens-wake-as-themselves]] |
 | pipeline.113 | UNDOCKED: Nia and the pilots know the game (builder 11-21). Built, not flown; next: read the first flight after 11-21 (plan §Owed read) | in-progress | engine-sheet | [[../plans/2026-11-18-undocked-tells-its-nights-in-points]] |
 | pipeline.118 | City feed (builder 11-26): seeds lead 14 seat records (11-27). Open, his: the note a sports row carries — no engine row has one | in-progress | research-build | [[../plans/2026-11-26-city-feed]] |
-| pipeline.121 | Reporter tools and filing records (builder 11-29, agy review): 6 code fixes; then the last 4 seats. Read Sat 2026-12-05: C118 edition carries no INTAKE | in-progress | research-build | [[../plans/2026-11-29-reporter-tools-and-filing-records]] |
 | pipeline.109 | Cron feedback reaches the builder: one list at boot + ops report and Varek journal repaired (builder 11-09/11-10). Next: read the digest at boot | in-progress | research-build | [[../plans/2026-11-10-cron-feedback-to-builder]] |
 | pipeline.108 | Daily news on the day's sources alone (builder 11-13). Fri 11-13 show read, plan Task 10. Next: his call on the read; Sat 11-14 weekly | in-progress | research-build | [[../plans/2026-11-09-daily-news-articles-as-sources]] |
 | pipeline.101 | Daily news: evening write wake date fixed (builder 11-04), NotebookLM page written. Next: confirm the 11-04 18:15 wake writes and gates | in-progress | research-build | [[../reference/NotebookLM]] §Change log |

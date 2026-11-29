@@ -107,7 +107,8 @@ function collect(root, days, nowMs) {
       let row = null;
       try { row = line.trim() ? JSON.parse(line) : null; } catch (_) { row = null; }
       if (!row || !row.contractScore || !row.persona || String(row.date || '') < cutoffDay) continue;
-      runs.push({ name: row.persona, record: { contractScore: row.contractScore } });
+      const cs = row.contractScore;
+      runs.push({ name: row.persona, record: { contractScore: cs, gradeRecord: { line: 'graded: ' + cs.score + '/' + cs.max + (cs.short ? ' — ' + cs.short : '') } } });
     }
   }
   const graded = runs.length ? runs : wakes.filter((wake) => wake.record.contractScore);
@@ -174,7 +175,7 @@ function render(feedback) {
     'What the crons recorded about their own work. Read from disk by `scripts/cronFeedback.js`; nothing here is a filed job.', ''];
   lines.push('## What reporters were not given (' + feedback.lacked.length + ' distinct, ' + feedback.packets + ' story angles)', '');
   for (const lack of feedback.lacked) lines.push('- ' + lack.text + ' — ' + lack.seats.join(', '));
-  lines.push('', '## Where the grade falls (' + feedback.graded + ' graded pieces)', '');
+  lines.push('', '## Where the grade falls (' + feedback.graded + ' graded runs — a seat filing twice counts twice)', '');
   for (const part of feedback.parts) {
     lines.push('- ' + part.label + ': failed ' + part.failed + ' of ' + part.of + (part.seats.length ? ' — ' + part.seats.join(', ') : ''));
   }
@@ -205,7 +206,7 @@ function bootDigest(feedback) {
   const lines = ['CRON FEEDBACK (' + feedback.days + 'd, ' + feedback.wakes + ' write wakes) — full list: output/cron-feedback.md'];
   lines.push('  not given to reporters: ' + feedback.lacked.length + ' distinct' +
     (feedback.lacked[0] ? '; most shared: "' + feedback.lacked[0].text.slice(0, 90) + '" (' + feedback.lacked[0].seats.length + ' seats)' : ''));
-  if (worst && worst.of) lines.push('  grade: ' + worst.label + ' failed ' + worst.failed + ' of ' + worst.of + ' pieces');
+  if (worst && worst.of) lines.push('  grade: ' + worst.label + ' failed ' + worst.failed + ' of ' + worst.of + ' graded runs');
   lines.push('  gate held: ' + feedback.held.length + ' draft(s)');
   lines.push('  Varek journal: ' + (feedback.journal ? 'newest C' + feedback.journal.cycle + ', ' + feedback.journal.points.length + ' audit points' : 'none') +
     (feedback.unwritten.length ? '; no entry passed for C' + feedback.unwritten.map((w) => w.cycle).join(', C') : ''));

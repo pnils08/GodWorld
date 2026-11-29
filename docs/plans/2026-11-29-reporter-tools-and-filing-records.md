@@ -23,17 +23,17 @@ pointers:
 
 | # | Task | Owner | Status |
 |---|------|-------|--------|
-| 1 | Compiled edition carries prose only: `cron-saturday-run.js` edition body joins `readerCopy(e.text)`; per-article metadata still built from the whole text. Verified by assembling C117's body to the scratchpad (no publish replay) and by `cronSaturdayRun.test.js`. Forward-only: C117's published copies stay | rb | done (code-read; test held on the test guard) |
-| 2 | `toolSheetRead` with no `match` returns the header plus the newest rows on append-ordered tabs, note says which rows; check the tab allow-list first. Test: Hal's C117 `Oakland_Sports_Feed` call returns C117 rows, not C30 | rb | done (code-read; replay held on the spend guard) |
-| 3 | `toolCanonRecall`: an initial + surname query requires the initial on the matched name ("T. Jerome" never matches Jerome Lindqvist); duplicate copies of one piece take one slot; the hit text reaches the quote (longer slice or window round the match, within the result cap). Test: Selena's and Hal's C117 traces | rb | done (replayed live: "T. Jerome" is a stated miss; Aitken hits open at the query) |
+| 1 | Compiled edition carries prose only: `cron-saturday-run.js` edition body joins `readerCopy(e.text)`; per-article metadata still built from the whole text. Verified by assembling C117's body to the scratchpad (no publish replay) and by `cronSaturdayRun.test.js`. Forward-only: C117's published copies stay | rb | built `f1da19c0f`; proven by code read; test not written (test guard) |
+| 2 | `toolSheetRead` with no `match` returns the header plus the newest rows on append-ordered tabs, note says which rows; check the tab allow-list first. Test: Hal's C117 `Oakland_Sports_Feed` call returns C117 rows, not C30 | rb | built `f1da19c0f` + fold; replayed live: whole-feed read returns the newest rows, a `match: Aitken` read now keeps the C117 signing (it was cut) |
+| 3 | `toolCanonRecall`: an initial + surname query requires the initial on the matched name ("T. Jerome" never matches Jerome Lindqvist); duplicate copies of one piece take one slot; the hit text reaches the quote (longer slice or window round the match, within the result cap). Test: Selena's and Hal's C117 traces | rb | built `c671f5a8b` + fold; replayed live: "T. Jerome" a stated miss, "Measure A Bond" still answers (initial needs its period); Hal's Aitken hit runs past the old cut but holds no quote of Aitken's; title-level duplicates not proven |
 | 4 | INTAKE names: find why Rachel's quoted officials stage as `mentioned` and Hal's Aitken piece stages with no NAMES (the matcher reads as if it should pass — prove the cause before changing it). Any added name resolves against the ledger by name, never a model-supplied ID | rb | dropped (replayed: Rachel's piece predates the 11-25 matcher fix and passes today; Hal's and Selena's sidecars carry the ledger floor's names, which is what Saturday and Citizen_Media_Usage read) |
-| 5 | W2 Sheets 429: retry the Sheets read with backoff, not the quote pass (a re-run interview writes a citizen's record twice). Test: injected 429 | rb | done (code-read; the 11-25 read-once fix already stopped the repeat, none since) |
-| 6 | `cronFeedback.js` counts every graded run of the week (reads `reward-loop-c{N}.jsonl`), so a seat that fails four days shows four. Test: `cronFeedback.test.js` + C117 file | rb | done (run on C117: 38 graded, Ines four shortfalls each listed; suite held on the guard) |
+| 5 | W2 Sheets 429: retry the Sheets read with backoff, not the quote pass (a re-run interview writes a citizen's record twice). Test: injected 429 | rb | built `ce05177b9`; proven by code read only; worst case adds 75 s a read inside the 600 s quote-pass timeout |
+| 6 | `cronFeedback.js` counts every graded run of the week (reads `reward-loop-c{N}.jsonl`), so a seat that fails four days shows four. Test: `cronFeedback.test.js` + C117 file | rb | built `0c7d4aa39` + fold; run on C117: 38 graded runs, Ines 4 of 4 listed with their grade line; suite not run (test guard) |
 
 ## Acceptance
 
 1. C118's compiled edition has no `## INTAKE` / `CLAIM:` lines — proven at the Saturday fire, Sat 2026-12-05.
-2. Each of tasks 2–6 has a test written from its C117 case that failed before the fix and passes after.
+2. Each fix has a test from its C117 case — owed: the test guard is shut; replays stand in until it opens.
 3. Monday's write wake (Mon 2026-11-30) runs clean on the changed writer — read the fanout log and two tooltraces.
 
 ## Reviews reconciled
@@ -62,6 +62,8 @@ pointers:
 - F5 the four seats with no seat file (Tanya, Simon, Selena, Marbury) — next job after this one, on the builder's word above. agy's note that Marbury lacks tools is wrong: he has writerTools.
 
 ## Changelog
+
+- 2026-11-29 — Advisor fold: match reads keep their newest row (newestWithin); initials need the period; excerpts start on a word; feedback lines keep `graded: n/m` and say graded runs. Leo Valdez absent from the ledger, so task 4's drop stands. First live read: Ines 09:15 and 12:15 today.
 
 - 2026-11-29 — Task 6: the feedback report counts the reward loop's per-run rows when present (wake files otherwise). C117: 25 to 38 graded; Ines 4 of 4 shown. All six tasks closed or dropped; acceptance reads owed Mon 11-30 and Sat 12-05.
 

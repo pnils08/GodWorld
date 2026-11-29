@@ -1003,6 +1003,17 @@ function privateRowsOff(tab, data) {
   return [data[0]].concat(data.slice(1).filter((r) => !fp.isPrivateFeedRow(r, it)));
 }
 
+// The newest lines (the last ones) that fit with the header in a 6000-char read, in sheet order; the newest one always.
+function newestWithin(head, lines, max) {
+  const picked = [];
+  let used = head.length;
+  for (let i = lines.length - 1; i >= 0 && picked.length < max; i--) {
+    if (picked.length && used + 1 + lines[i].length > 6000) break;
+    picked.unshift(lines[i]); used += 1 + lines[i].length;
+  }
+  return picked;
+}
+
 async function toolSheetRead(input, opts) {
   const tab = String(input.tab || '').trim();
   // pipeline.111 (agy pass 2 #2.3): a seat reporter's morning passes { seat: true } — no process-wide env flag.
@@ -1020,22 +1031,19 @@ async function toolSheetRead(input, opts) {
     if (match) {
       const rows = data.slice(1).filter(r => r.join(' ').toLowerCase().includes(match));
       if (!rows.length) return 'no row in ' + tab + ' names "' + input.match + '" (' + Math.max(0, data.length - 1) + ' rows read)';
-      const shownRows = rows.slice(-12);   // append-ordered tabs: the newest rows are the last ones
+      // append-ordered tabs: the newest rows are the last ones. pipeline.121: taken newest-first inside the budget,
+      // so the cap never drops the newest match (the feed's C117 Aitken signing was cut off the end).
+      const shownRows = newestWithin(data[0].join(' | '), rows.slice(-12).map(r => r.join(' | ')), 12);
       const more = rows.length > shownRows.length ? '\n(' + shownRows.length + ' newest of ' + rows.length + ' rows naming "' + input.match + '")' : '';
-      return cap([data[0]].concat(shownRows).map(r => r.join(' | ')).join('\n'), 6000) + more;
+      return cap([data[0].join(' | ')].concat(shownRows).join('\n'), 6000) + more;
     }
     // pipeline.121 task 2 (agy 2026-11-29 F3): an append-ordered tab read whole gives its newest rows, not its
     // oldest — Hal's C117 read of the feed came back with Cycle 30. Entity tabs (a row a hood, a business) read from the top.
     // Newest rows run long (a feed row's Notes): they are taken newest-first until the 6000-char budget is spent,
     // then printed in sheet order, so the cap never cuts the newest row off the end.
     if (SHEET_READ_NEWEST_LAST.includes(tab) && data.length > 1) {
-      const head = data[0].join(' | '), picked = [];
-      let used = head.length;
-      for (let i = data.length - 1; i >= 1 && picked.length < 39; i--) {
-        const line = data[i].join(' | ');
-        if (picked.length && used + 1 + line.length > 6000) break;
-        picked.unshift(line); used += 1 + line.length;
-      }
+      const head = data[0].join(' | ');
+      const picked = newestWithin(head, data.slice(1).map(r => r.join(' | ')), 39);
       const note = data.length - 1 > picked.length ? '\n(header and newest ' + picked.length + ' of ' + (data.length - 1) +
         ' rows — pass match to pull a row by name)' : '';
       return cap([head].concat(picked).join('\n'), 6000) + note;
@@ -1104,9 +1112,9 @@ async function toolCanonRecall(input, cycleNow) {
   const STOP = new Set(['the', 'and', 'for', 'with', 'from', 'that', 'this', 'about', 'what', 'where', 'into', 'over']);
   const terms = Array.from(new Set(q.toLowerCase().split(/[^a-z0-9']+/).filter(t => t.length >= 3 && !STOP.has(t))));
   const need = terms.length <= 3 ? terms.length : Math.ceil(terms.length * 0.6);
-  // pipeline.121 task 3 (agy 2026-11-29 F2): an initial is part of the name. "T. Jerome" is a Jerome whose first
+  // pipeline.121 task 3 (agy 2026-11-29 F2): an initial (a capital and its period) is part of the name. "T. Jerome" is a Jerome whose first
   // name starts with T — Selena's C117 query matched Jerome Lindqvist and Jerome Banks once the T was dropped.
-  const initialed = Array.from(q.matchAll(/(?:^|[\s,(])([A-Z])\.?\s+([A-Z][A-Za-z'’-]{2,})/g))
+  const initialed = Array.from(q.matchAll(/(?:^|[\s,(])([A-Z])\.\s*([A-Z][A-Za-z'’-]{2,})/g))
     .map(m => new RegExp('\\b' + m[1] + '[A-Za-z\'’-]*\\.?\\s+' + m[2].replace(/[’']/g, '[’\']') + '\\b'));
   const seen = new Set(), seenText = new Set(), out = [];
   for (const x of raw || []) {
@@ -1137,7 +1145,8 @@ async function toolCanonRecall(input, cycleNow) {
     // the hit reads from just before the query's first appearance, not from the chunk's opening line: Hal's C117
     // recall of his own Aitken piece stopped at "He won the Nat" before Aitken's words. 800 x 6 sits inside the 5000 cap.
     const anchor = terms.slice().sort((a, b) => b.length - a.length).map(t => low.indexOf(t)).find(i => i >= 0);
-    const from = text.length > 800 && anchor > 250 ? Math.min(anchor - 250, text.length - 800) : 0;
+    let from = text.length > 800 && anchor > 250 ? Math.min(anchor - 250, text.length - 800) : 0;
+    if (from > 0) { const sp = text.indexOf(' ', from); if (sp > 0 && sp < from + 40) from = sp + 1; }   // start on a word
     const excerpt = (from > 0 ? '… ' : '') + text.slice(from, from + 800) + (from + 800 < text.length ? ' …' : '');
     const kind = m.source === 'saturday-sweep' ? 'daily' : (m.type || 'piece');
     const by = m.source === 'saturday-sweep' && m.byline ? ' · ' + m.byline : '';

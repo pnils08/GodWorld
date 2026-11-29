@@ -278,7 +278,7 @@ function collectNewsroomArtifacts(cycle, hours, nowMs, root = ROOT, options = {}
     // them"). The brief is a listening surface, never a canon write, so a
     // gated draft is safe to report on as long as it is labeled as gated.
     // pipeline.121 (agy 2026-11-29 #5): flagged/history/ holds superseded drafts (reconcileRheaDisposition), not live ones
-    { dir: path.join(compareDir, 'flagged'), re: /(?:^|\/)(?!history\/)(?!.*\.flags\.json$)(?!.*\.superseded-)[^/]*\.md$/, classification: 'FLAGGED' },
+    { dir: path.join(compareDir, 'flagged'), re: /(?:^|\/)flagged\/(?!.*\.flags\.json$)(?!.*\.superseded-)[^/]+\.md$/   /* the file sits directly in flagged/, not flagged/history/ (agy tasks 7-15 #6) */, classification: 'FLAGGED' },
   ];
 
   for (const spec of specs) {

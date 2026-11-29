@@ -531,6 +531,7 @@ GenericMicroEvents → GameModeMicroEvents → (ensure ledgers/bonds) → LoadBo
 - **Layer 2:** Populates event pools for civic, cultural, and corporate events.
 - **Cross-sheet:** Reads `Event_Ledger` tab.
 - **Full-read catches:** Built to prevent authoring errors in the ledger from crashing downstream simulation systems.
+- **Club run terms (2026-11-29):** `asstreak` / `oaksstreak` (num: the club's run after its last game row this Cycle, W3 → 3, L2 → −2, no game → 0) and `clubwon` (flag). Read from `S.sportsWeek[team].streakRun` (Phase 2 `markSportsStreakHeadline_`) by `clubStreakScopes_` in `generateCitizensEvents.js`, once per Cycle, into every citizen's `condScopes`. A library line that states a result waits for a week that has it.
 
 ### `applyCityDynamics.js` (applyCityDynamics_, Phase 2) — FULL-READ
 - **Gate:** Consumes outputs from weather, sports, editions, and holidays.

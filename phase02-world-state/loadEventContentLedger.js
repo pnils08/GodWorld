@@ -138,7 +138,14 @@ var CONTENT_LEDGER_DSL_FIELDS = {
   // engine.290 move 6: this working citizen drew a commute moment this cycle
   // (the transit gate — disruption or a chaos-train hood, 0.30 affected / 0.12
   // elsewhere — computed once in generateCitizensEvents_)
-  transitdisrupted: { kind: 'flag' }
+  transitdisrupted: { kind: 'flag' },
+  // The clubs' run this week (builder 2026-11-29: "id rather set conditions the be lazy and turn things of"):
+  // a library line that states a result is offered only in a week that has it. asstreak / oaksstreak = the
+  // run after the club's last game row this Cycle (S.sportsWeek[team].streakRun): W3 -> 3, L2 -> -2, no game
+  // or no Streak typed -> 0. clubwon = an Oakland club's last game this Cycle was a win.
+  asstreak:     { kind: 'num' },
+  oaksstreak:   { kind: 'num' },
+  clubwon:      { kind: 'flag' }
 };
 
 /**

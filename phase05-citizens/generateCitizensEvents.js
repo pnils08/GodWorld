@@ -471,6 +471,20 @@ function folkMemoryScopes_(memory, pop, hood, cycle, dialCell, bonds) {
   };
 }
 
+// The content-ledger club scopes (loadEventContentLedger.js DSL asstreak / oaksstreak / clubwon): the run
+// each club is on after its last game row this Cycle (markSportsStreakHeadline_ sets streakRun, Phase 2).
+// A W run is +n, an L run -n; a week with no game or no Streak typed is 0 — so "the A's third straight
+// win" (asstreak=3) is offered only in a week the A's are on W3. Pure.
+function clubStreakScopes_(weeks) {
+  function run(wk) {
+    if (!wk || !(wk.g > 0) || !wk.streakRun || !(wk.streakRun.n > 0)) return 0;
+    return wk.streakRun.dir === 'W' ? wk.streakRun.n : (wk.streakRun.dir === 'L' ? -wk.streakRun.n : 0);
+  }
+  var w = weeks || {};
+  var as = run(w["A's"]), oaks = run(w.Oaks);
+  return { asstreak: as, oaksstreak: oaks, clubwon: as > 0 || oaks > 0 };
+}
+
 function generateCitizensEvents_(ctx) {
   // Phase 42 §5.6: SL read/mutate via shared ctx.ledger; commit at Phase 10.
   if (!ctx.ledger) {
@@ -553,6 +567,7 @@ function generateCitizensEvents_(ctx) {
 
   var lifeLog = ctx.ss.getSheetByName("LifeHistory_Log");
   var S = ctx.summary || (ctx.summary = {});
+  var clubScopes = clubStreakScopes_(S.sportsWeek); // Phase 2 wrote the week; one read for every citizen
   S.spotPicks = spotPicks;   // engine.356 cut C
   var cycle = S.cycleId || (ctx.config && ctx.config.cycleCount) || 0;
 
@@ -4104,7 +4119,11 @@ function generateCitizensEvents_(ctx) {
         // (dragged along). The CURRENT value, as warmth/drive: how they feel this week.
         fandom: dialBands ? dialBands.current.fandom : null,
         // engine.290 move 6: this citizen drew a commute moment this cycle
-        transitdisrupted: transitDisruptedHit
+        transitdisrupted: transitDisruptedHit,
+        // the clubs' run this week: a line that states a result waits for a week that has it
+        asstreak: clubScopes.asstreak,
+        oaksstreak: clubScopes.oaksstreak,
+        clubwon: clubScopes.clubwon
       };
       for (var clk in contentLedger.lines) {
         if (!contentLedger.lines.hasOwnProperty(clk)) continue;

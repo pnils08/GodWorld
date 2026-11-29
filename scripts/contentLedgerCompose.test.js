@@ -784,5 +784,27 @@ console.log('═══ engine.291 (research.29 Move 4): the city names who is fl
   assert('"a $PILOTROLE" reads "an electrician" (' + anOk + ') and "a second baseman" (' + aOk + ')', anOk > 0 && aOk > 0 && artBad === 0, 'bad=' + artBad + ' e.g. ' + artFirstBad);
 }
 
+console.log('═══ club run scopes: a line that states a result waits for a week that has it (builder 2026-11-29)');
+{
+  const parse = new Function(loaderSrc + '\nreturn parseContentConditions_;')();
+  const t3 = parse('asstreak=3');
+  assert('loader accepts asstreak=3', Array.isArray(t3) && t3.length === 1 && t3[0].f === 'asstreak' && t3[0].v === 3 && !t3[0].soft);
+  assert('loader accepts oaksstreak<=-2', Array.isArray(parse('oaksstreak<=-2')));
+  assert('loader accepts the clubwon flag', Array.isArray(parse('clubwon')) && parse('clubwon')[0].op === 'flag');
+  assert('clubwon takes no operator', parse('clubwon=1') === null);
+  const scopes = new Function(genSrc + '\nreturn clubStreakScopes_;')();
+  // the C114–C118 live shape: the A's off-season (rows, no game), the Oaks playing
+  const off = scopes({ "A's": { g: 0, streakRun: null }, Oaks: { g: 3, streakRun: { dir: 'W', n: 1 } } });
+  assert('A\'s off-season week: asstreak 0, Oaks W1: oaksstreak 1, clubwon', off.asstreak === 0 && off.oaksstreak === 1 && off.clubwon === true);
+  const w3 = scopes({ "A's": { g: 2, streakRun: { dir: 'W', n: 3 } } });
+  assert('A\'s on W3: asstreak 3', w3.asstreak === 3 && w3.oaksstreak === 0 && w3.clubwon === true);
+  const l2 = scopes({ "A's": { g: 2, streakRun: { dir: 'L', n: 2 } }, Oaks: { g: 1, streakRun: { dir: 'L', n: 1 } } });
+  assert('both on L runs: negative, no clubwon', l2.asstreak === -2 && l2.oaksstreak === -1 && l2.clubwon === false);
+  const stale = scopes({ "A's": { g: 0, streakRun: { dir: 'W', n: 3 } } });
+  assert('a run with no game this week is 0 (no game, no streak line)', stale.asstreak === 0 && stale.clubwon === false);
+  const none = scopes(undefined);
+  assert('no sports week at all: 0, 0, no clubwon', none.asstreak === 0 && none.oaksstreak === 0 && none.clubwon === false);
+}
+
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

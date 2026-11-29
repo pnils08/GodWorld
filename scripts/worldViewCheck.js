@@ -157,6 +157,18 @@ function checkWorldView(build, sources, engine, secondBuild, reports = []) {
     }
     if (nLock) reports.push(`CLUB ${Object.keys(club).length} clubs: ${nLock} lockers; ${nCard} cards matched to their folder's file; payroll lists matched to the ledger`);
   }
+  // A street's own character (work list I9): converted works, lofts and the back row are drawn only where the sheet's
+  // EmployerCharacter is campus, the back row and the untracked works to no more than its BoomIndex allows (any at all
+  // needs a boom above 0), and never on a lot somebody on record lives or trades in unless it is a firm of the boom's.
+  build.data.hoods.forEach(h => {
+    const m = (h.nums && h.nums.map) || {}, lots = h.lay.parcels, wk = lots.filter(p => p.wk), works = lots.filter(p => p.wall === 'works'), loft = lots.filter(p => p.wall === 'loft'), back = h.lay.back || [];
+    if (!works.length && !loft.length && !back.length) return;
+    if (m.EmployerCharacter !== 'campus') { fail('character', h.name, `drawn as a campus street; the sheet has EmployerCharacter "${m.EmployerCharacter || ''}"`); return; }
+    if ((wk.length || back.length) && !(Number(m.BoomIndex) > 0)) fail('character', h.name, `works drawn with BoomIndex "${m.BoomIndex || ''}"`);
+    wk.forEach(p => { if (p.b != null || p.hm) fail('character', p.id, 'an untracked works on a lot somebody on record lives or trades in'); });
+    works.forEach(p => { if (!p.wk && !p.c) fail('character', p.id, 'a works wall on a lot that is neither a firm of the boom nor untracked'); });
+    reports.push(`${h.name}: campus, boom ${m.BoomIndex} — ${works.filter(p => p.c).length} firms and ${wk.length} untracked buildings as works, ${loft.length} homes and shops as lofts, ${back.length} works behind the row`);
+  });
   // The news choice: the file the page names is the small copy of a completed daily show, and the page says its week
   // and length as that copy has them. Whether it is the newest delivered show is reported, not failed: the page is as
   // fresh as its last publish.

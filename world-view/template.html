@@ -362,8 +362,11 @@ function canvasTex(w, h, draw) { var c = document.createElement('canvas'); c.wid
 // n by n windows; a building repeats it by bays and floors (walled()). The grid (n, win, tile) is also copied in
 // life-street.js, which lays its living windows over these: change one and the other must follow. What is
 // painted inside the grid (courses, frames, sills, curtains) is free.
+var BACK_OFF = 16; // metres from the pavement's back edge to a campus street's back row (build.js BACK.off)
 var WALLS = {
   brick: { n: 2, win: [30, 38], base: '#cbbfb4', tile: [6, 7], frame: '#4b453f', bars: 'cross' },
+  works: { n: 2, win: [46, 42], base: '#cbbfb4', tile: [6, 7], frame: '#2c3136', bars: 'grid' }, // a brick shed's factory sash: one wide many-paned window a bay (a converted works on a campus street; life-street.js keeps the same row)
+  loft: { n: 2, win: [46, 42], base: '#cbbfb4', tile: [6, 7], frame: '#3a3530', bars: 'grid' }, // the same shed lived or traded in: the sash, with rooms behind it
   stucco: { n: 3, win: [20, 24], base: '#d6d0c8', tile: [7, 8], frame: '#57524c', bars: 'rail' },
   concrete: { n: 4, win: [18, 18], base: '#c2c2c8', tile: [8, 9], frame: '#3d4148', bars: 'post' },
   glass: { n: 4, win: [27, 27], base: '#6f7986', tile: [8, 9] },
@@ -380,7 +383,7 @@ function wallPair(kind, lit) {
   var map = canvasTex(S, S, function (g) {
     var x, y, q;
     g.fillStyle = W.base; g.fillRect(0, 0, S, S);
-    if (kind === 'brick') {
+    if (kind === 'brick' || kind === 'works' || kind === 'loft') {
       // courses of brick, each a shade of its own, in a bed of mortar
       for (y = 0; y < S; y += 8) for (x = -8 + (y / 8 % 2) * 8; x < S; x += 16) { q = d(); g.fillStyle = q < 0.55 ? 'rgba(74,38,24,' + (0.03 + d() * 0.13).toFixed(3) + ')' : 'rgba(255,236,216,' + (0.02 + d() * 0.1).toFixed(3) + ')'; g.fillRect(x, y, 15, 7); }
       g.fillStyle = 'rgba(36,26,20,.3)'; for (y = 7; y < S; y += 8) g.fillRect(0, y, S, 1);
@@ -414,7 +417,7 @@ function wallPair(kind, lit) {
         return;
       }
       // the head and the sill, the shadow the sill throws, and the rain mark under it
-      if (kind === 'brick') { g.fillStyle = 'rgba(255,246,232,.42)'; g.fillRect(x0 - 8, y0 - 15, ww + 16, 15); g.fillStyle = 'rgba(0,0,0,.2)'; for (var s = x0 - 8; s < x0 + ww + 8; s += 8) g.fillRect(s, y0 - 15, 1, 15); }
+      if (kind === 'brick' || kind === 'works' || kind === 'loft') { g.fillStyle = 'rgba(255,246,232,.42)'; g.fillRect(x0 - 8, y0 - 15, ww + 16, 15); g.fillStyle = 'rgba(0,0,0,.2)'; for (var s = x0 - 8; s < x0 + ww + 8; s += 8) g.fillRect(s, y0 - 15, 1, 15); }
       else { g.fillStyle = 'rgba(0,0,0,.2)'; g.fillRect(x0 - 4, y0 - 5, ww + 8, 5); }
       g.fillStyle = 'rgba(255,250,240,.55)'; g.fillRect(x0 - 9, y0 + wh, ww + 18, 8);
       g.fillStyle = 'rgba(0,0,0,.34)'; g.fillRect(x0 - 9, y0 + wh + 8, ww + 18, 4);
@@ -427,6 +430,7 @@ function wallPair(kind, lit) {
       g.fillStyle = W.frame;
       if (W.bars === 'cross' || W.bars === 'post') g.fillRect(x0 + ww / 2 - 2.5, y0 + 8, 5, wh - 16);
       if (W.bars === 'cross' || W.bars === 'rail') g.fillRect(x0 + 8, y0 + wh * 0.45 - 2.5, ww - 16, 5);
+      if (W.bars === 'grid') { for (var gb = 1; gb < 4; gb++) g.fillRect(x0 + ww * gb / 4 - 2, y0 + 8, 4, wh - 16); for (gb = 1; gb < 3; gb++) g.fillRect(x0 + 8, y0 + wh * gb / 3 - 2, ww - 16, 4); }
     });
   });
   var em = canvasTex(S, S, function (g) {
@@ -435,13 +439,19 @@ function wallPair(kind, lit) {
       if (!on) return;
       var x = glassWall ? x0 : x0 + 8, y = glassWall ? y0 : y0 + 8, w = glassWall ? ww : ww - 16, h = glassWall ? wh : wh - 16, q = d(), gr, yy;
       g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip(); g.globalAlpha = on;
-      g.fillStyle = glassWall ? ['#ffe2ae', '#cfe4ff', '#fff1d6'][Math.floor(r() * 3)] : ['#ffd58a', '#ffbf6b', '#ffe7b8'][Math.floor(r() * 3)]; g.fillRect(x, y, w, h);
+      g.fillStyle = glassWall || kind === 'works' ? ['#ffe2ae', '#cfe4ff', '#fff1d6'][Math.floor(r() * 3)] : ['#ffd58a', '#ffbf6b', '#ffe7b8'][Math.floor(r() * 3)]; g.fillRect(x, y, w, h);
       g.globalAlpha = 1;
       if (glassWall) {
         // an office floor: the ceiling lights in a bright band, desks and screens dark along the bottom
         g.fillStyle = 'rgba(255,255,255,.25)'; g.fillRect(x, y + h * 0.1, w, h * 0.09);
         gr = g.createLinearGradient(0, y + h * 0.5, 0, y + h); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(1, 'rgba(0,0,0,.6)'); g.fillStyle = gr; g.fillRect(x, y + h * 0.5, w, h * 0.5);
         g.fillStyle = 'rgba(0,0,0,.55)'; for (yy = 0; yy < 3; yy++) if (d() < 0.6) g.fillRect(x + w * (0.08 + yy * 0.31), y + h * (0.72 + d() * 0.08), w * 0.2, h * 0.3);
+      } else if (kind === 'works') {
+        // a work floor behind factory sash: a row of ceiling lights, desks dark along the bottom, the sash bars against it
+        g.fillStyle = 'rgba(255,255,255,.3)'; g.fillRect(x, y + h * 0.12, w, h * 0.07);
+        gr = g.createLinearGradient(0, y + h * 0.55, 0, y + h); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(1, 'rgba(0,0,0,.5)'); g.fillStyle = gr; g.fillRect(x, y + h * 0.55, w, h * 0.45);
+        g.fillStyle = 'rgba(0,0,0,.5)'; for (yy = 0; yy < 4; yy++) if (d() < 0.6) g.fillRect(x + w * (0.05 + yy * 0.24), y + h * (0.76 + d() * 0.06), w * 0.15, h * 0.24);
+        g.fillStyle = '#000'; for (yy = 1; yy < 4; yy++) g.fillRect(x0 + ww * yy / 4 - 2, y, 4, h); for (yy = 1; yy < 3; yy++) g.fillRect(x, y0 + wh * yy / 3 - 2, w, 4);
       } else {
         // a room: the light falls off toward the floor; curtains part drawn, or a blind, or a lamp by the window
         gr = g.createLinearGradient(0, y, 0, y + h); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(1, 'rgba(0,0,0,.38)'); g.fillStyle = gr; g.fillRect(x, y, w, h);
@@ -452,6 +462,7 @@ function wallPair(kind, lit) {
         g.fillStyle = '#000';
         if (W.bars === 'cross' || W.bars === 'post') g.fillRect(x0 + ww / 2 - 2.5, y, 5, h);
         if (W.bars === 'cross' || W.bars === 'rail') g.fillRect(x, y0 + wh * 0.45 - 2.5, w, 5);
+        if (W.bars === 'grid') { for (yy = 1; yy < 4; yy++) g.fillRect(x0 + ww * yy / 4 - 2, y, 4, h); for (yy = 1; yy < 3; yy++) g.fillRect(x, y0 + wh * yy / 3 - 2, w, 4); }
       }
       g.restore();
     });
@@ -790,12 +801,12 @@ function build(idx, onBlk) {
   function flat(hsl, basic) { var k = hsl.join(',') + (basic ? 'b' : ''); if (!mats[k]) { col.setHSL(hsl[0] / 360, hsl[1], hsl[2]); mats[k] = basic ? new THREE.MeshBasicMaterial({ color: col.clone() }) : new THREE.MeshLambertMaterial({ color: col.clone() }); } return mats[k]; }
   function box(w, h, d, x, y, z, hsl, basic) { var m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), flat(hsl, basic)); m.position.set(x, y, z); m.castShadow = !basic; root.add(m); return m; }
   // a building with windows: w along the street, d back from it
-  function walled(w, h, d, x, z, kind, lit, tone, sink) {
+  function walled(w, h, d, x, z, kind, lit, tone, sink, jit) { // (jit: a shade of its own for a building that must not take a draw from the street's)
     var P = wallPair(kind, lit), geo = new THREE.BoxGeometry(d, h + sink, w), uv = geo.attributes.uv, house = kind === 'house';
     // whole bays across and whole floors up, the floors counted from the pavement (the part sunk below it is not a floor)
     var B = house ? P.n : Math.max(1, Math.round(w / (P.tile[0] / P.n))), F = house ? P.n : Math.max(1, Math.round(h / (P.tile[1] / P.n))), ux = B / P.n, uy = F / P.n;
     for (var k = 0; k < uv.count; k++) uv.setXY(k, uv.getX(k) * ux, (uv.getY(k) * (h + sink) - sink) / h * uy);
-    col.setHSL(tone[0] / 360, tone[1], Math.min(0.9, tone[2] * (0.88 + r() * 0.24)));
+    col.setHSL(tone[0] / 360, tone[1], Math.min(0.9, tone[2] * (0.88 + (jit == null ? r() : jit) * 0.24)));
     var m = new THREE.Mesh(geo, new THREE.MeshLambertMaterial({ color: col.clone(), map: P.map, emissive: 0xffffff, emissiveMap: P.em }));
     m.position.set(x, (h + sink) / 2 - sink + yAt(z), z); m.castShadow = true; m.receiveShadow = true; m.userData.B = B; m.userData.F = F; root.add(m); return m;
   }
@@ -947,8 +958,10 @@ function build(idx, onBlk) {
       g.fillText(name, w / 2, h / 2 - 2);
     }) }); sm.userData.own = true;
     var sg = new THREE.Mesh(new THREE.PlaneGeometry(sw, sh), sm); sg.position.set(p.s * (WALK - 0.12), y + gh - sh / 2, p.z); sg.rotation.y = -p.s * Math.PI / 2; root.add(sg);
-    if (glassW) return; // (a works roof is a brick shed's; a glass block keeps its flat top)
-    var nT = Math.max(2, Math.round(p.w / 4.2)), tw = p.w / nT, rise = 1.5, ry = y + p.h + 0.35;
+    if (!glassW) worksRoof(p); // (a works roof is a brick shed's; a glass block keeps its flat top)
+  }
+  function worksRoof(p) { // saw-tooth roof lights: a lit upright and a dark slope, shed after shed
+    var X = p.s * (WALK + p.d / 2), nT = Math.max(2, Math.round(p.w / 4.2)), tw = p.w / nT, rise = 1.5, ry = yAt(p.z) + p.h + 0.35, k;
     for (k = 0; k < nT; k++) {
       var zt = p.z + p.w / 2 - k * tw - 0.15;
       box(p.d - 0.8, rise, 0.1, X, ry + rise / 2, zt, [46, 0.6, 0.76], true);
@@ -967,7 +980,8 @@ function build(idx, onBlk) {
     }
     var wm = walled(p.w, p.h, p.d, s * (WALK + p.d / 2), p.z, p.wall, p.lit, p.tone, 3); p.B = wm.userData.B; p.F = wm.userData.F;
     if (p.wall !== 'glass') box(p.d + 0.5, 0.35, p.w + 0.3, s * (WALK + p.d / 2), p.h + 0.17 + yAt(p.z), p.z, [p.tone[0], p.tone[1] * 0.6, p.tone[2] * 0.5]);
-    if (p.h > 6 && r() < 0.5) { var rbx = box(1.6 + r() * 2, 1.2 + r(), 1.6 + r() * 2, s * (WALK + p.d / 2 + (r() - 0.5) * 3), p.h + 0.9 + yAt(p.z), p.z + (r() - 0.5) * p.w * 0.4, [240, 0.04, 0.2]); if (p.c && p.wall !== 'glass') { root.remove(rbx); rbx.geometry.dispose(); } } // (the same draws; a works roof has its lights where the plant box would stand)
+    if (p.h > 6 && r() < 0.5) { var rbx = box(1.6 + r() * 2, 1.2 + r(), 1.6 + r() * 2, s * (WALK + p.d / 2 + (r() - 0.5) * 3), p.h + 0.9 + yAt(p.z), p.z + (r() - 0.5) * p.w * 0.4, [240, 0.04, 0.2]); if ((p.c || p.wk) && p.wall !== 'glass') { root.remove(rbx); rbx.geometry.dispose(); } }
+    if (p.wk) worksRoof(p); // (a converted works nobody on record trades in: the shed's roof, no name and no lobby) // (the same draws; a works roof has its lights where the plant box would stand)
     if (b) {
       var bh = sectorHue(b.s), y0 = yAt(p.z);
       blade(b.n, bh, s, 4.5, p.z + p.w / 2 - 0.4, 3.4);
@@ -1028,8 +1042,26 @@ function build(idx, onBlk) {
     dress.forEach(function (q, n) { M.makeScale(q[3], q[4], q[5]); M.setPosition(q[0], q[1], q[2]); dm.setMatrixAt(n, M); dm.setColorAt(n, dc.setHSL(q[6][0] / 360, q[6][1], q[6][2])); });
     dm.castShadow = true; root.add(dm);
   }
+  // A campus street's working landscape (work list I9; build.js lay.back): a line of big converted works behind the
+  // row, their sash lit and their saw-tooth roof lights above the street's own roofs. Nobody's on record: no name, no
+  // tap. The sheds take no draw from the street's own random, and all their roofs are two draws.
+  var BACKS = LAY.back || [];
+  if (BACKS.length) {
+    var bj = rng(hash(H.name + '|back-shade')), ups = [], sls = [];
+    BACKS.forEach(function (q) {
+      var bx = q.s * (WALK + BACK_OFF + q.d / 2), by = yAt(q.z);
+      walled(q.w, q.h, q.d, bx, q.z, 'works', q.lit, [ST.tone[0], ST.tone[1] * 0.85, ST.tone[2] * 0.9], 3, bj());
+      var nT = Math.max(3, Math.round(q.w / 6.5)), tw = q.w / nT, rise = 2.4, ry = by + q.h + 0.1;
+      for (var k = 0; k < nT; k++) { var zt = q.z + q.w / 2 - k * tw - 0.15; ups.push([bx, ry + rise / 2, zt, q.d - 1, rise, 0.12, 0]); sls.push([bx, ry + rise / 2, zt - tw / 2, q.d - 1, 0.12, Math.sqrt(tw * tw + rise * rise) - 0.1, -Math.atan2(rise, tw - 0.1)]); }
+    });
+    [[ups, new THREE.MeshBasicMaterial({ color: new THREE.Color().setHSL(46 / 360, 0.6, 0.76) })], [sls, new THREE.MeshLambertMaterial({ color: new THREE.Color().setHSL(220 / 360, 0.05, 0.16) })]].forEach(function (pr) {
+      var im = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), pr[1], pr[0].length), Q = new THREE.Quaternion(), E = new THREE.Euler(), P3 = new THREE.Vector3(), S3 = new THREE.Vector3();
+      pr[0].forEach(function (q, n) { M.compose(P3.set(q[0], q[1], q[2]), Q.setFromEuler(E.set(q[6], 0, 0)), S3.set(q[3], q[4], q[5])); im.setMatrixAt(n, M); });
+      root.add(im);
+    });
+  }
   // scenery that is not a business
-  if (has('cranes')) for (i = 0; i < 7; i++) { var cs = water ? -water : (i % 2 ? 1 : -1), cz0 = -8 - (i + r()) / 7 * (L - 10), ch = 36 + r() * 22, cx0 = cs * (WALK + 17 + r() * 16); if (!LAY.places.some(function (p) { return p.half >= 20 && (p.s === cs) && Math.abs(p.z - cz0) < p.half + 30; })) crane(cx0, cz0, ch); }
+  if (has('cranes')) for (i = 0; i < 7; i++) { var cs = water ? -water : (i % 2 ? 1 : -1), cz0 = -8 - (i + r()) / 7 * (L - 10), ch = 36 + r() * 22, cx0 = cs * (WALK + 17 + r() * 16); BACKS.forEach(function (q) { if (q.s === cs && Math.abs(q.z - cz0) < q.w / 2 + 2) cx0 = cs * (WALK + BACK_OFF + q.d + 5); }); /* (a crane stands behind a works, not through it) */ if (!LAY.places.some(function (p) { return p.half >= 20 && (p.s === cs) && Math.abs(p.z - cz0) < p.half + 30; })) crane(cx0, cz0, ch); }
   if (has('pergola') && water) PLACES.pergola(kit, { s: water, z: -L * 0.5 }, { n: (DATA.landmarks || {}).pergola });
 
   // parked cars
@@ -1400,7 +1432,7 @@ function startWeek() {
 // The street's numbers: its own Neighborhood_Map row for the week and its Crime_Metrics row, as the engine holds
 // them, each beside the span the 22 streets run across. Nothing on the street is drawn from these except the
 // direction scale.
-var NUM_WORDS = { Sentiment: 'Mood', NightlifeProfile: 'Nightlife', NoiseIndex: 'Noise', RetailVitality: 'Retail', EventAttractiveness: 'Draw for events', CrimeIndex: 'Crime index', HousingPressure: 'Housing pressure', MigrationFlow: 'People moving in or out', MedianIncome: 'Median income', MedianRent: 'Median rent', DemographicMarker: 'Marker', IncomeTier: 'Income tier', EmployerCharacter: 'Employers', District: 'Council district',
+var NUM_WORDS = { Sentiment: 'Mood', NightlifeProfile: 'Nightlife', NoiseIndex: 'Noise', RetailVitality: 'Retail', EventAttractiveness: 'Draw for events', CrimeIndex: 'Crime index', HousingPressure: 'Housing pressure', MigrationFlow: 'People moving in or out', MedianIncome: 'Median income', MedianRent: 'Median rent', DemographicMarker: 'Marker', IncomeTier: 'Income tier', EmployerCharacter: 'Employers', BoomIndex: 'Boom index', District: 'Council district',
   IncidentCount: 'Incidents', PropertyCrimeIndex: 'Property crime index', ViolentCrimeIndex: 'Violent crime index', ResponseTimeAvg: 'Response time', ClearanceRate: 'Clearance rate', Trend: 'Trend', Hotspot: 'Hotspot', PressureRatio: 'Pressure ratio' };
 function startNums() {
   var W = world, H = W && W.H; if (!H || !H.nums) return;

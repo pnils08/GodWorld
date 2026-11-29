@@ -9,7 +9,7 @@
   // texture; how many bays and floors a building has comes from the page on each lot (p.B, p.F)
   function hash(s) { var h = 2166136261; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
   function rng(seed) { var a = seed >>> 0; return function () { a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
-  var WALLS = { brick: { n: 2, win: [30, 38], tile: [6, 7] }, stucco: { n: 3, win: [20, 24], tile: [7, 8] }, concrete: { n: 4, win: [18, 18], tile: [8, 9] }, glass: { n: 4, win: [27, 27], tile: [8, 9] } };
+  var WALLS = { brick: { n: 2, win: [30, 38], tile: [6, 7] }, works: { n: 2, win: [46, 42], tile: [6, 7] }, loft: { n: 2, win: [46, 42], tile: [6, 7] }, stucco: { n: 3, win: [20, 24], tile: [7, 8] }, concrete: { n: 4, win: [18, 18], tile: [8, 9] }, glass: { n: 4, win: [27, 27], tile: [8, 9] } };
   var CELLS = {};
   function cellsOf(kind, lit) { // which cells of the wall texture are lit, exactly as the page's wallPair draws them
     var key = kind + lit; if (CELLS[key]) return CELLS[key];
@@ -91,7 +91,8 @@
     ' }\n' +
     ' if (vK > 0.5) {\n' + // a window in a wall: the frame round it and the bars across it, dark against the room
     '  float ex = min(vU.x, 1.0 - vU.x) * vAsp, ey = min(vU.y, 1.0 - vU.y);\n' +
-    '  bool post = vK < 1.5 || vK > 2.5, rail = vK < 2.5;\n' +
+    '  bool grid = vK > 3.5, post = !grid && (vK < 1.5 || vK > 2.5), rail = vK < 2.5;\n' +
+    '  if (grid && (abs(fract(vU.x * 4.0 + 0.5) - 0.5) * vAsp < 0.05 && vU.x > 0.12 && vU.x < 0.88 || abs(fract(vU.y * 3.0 + 0.5) - 0.5) < 0.04 && vU.y > 0.16 && vU.y < 0.84)) col = vec3(0.05, 0.047, 0.045);\n' +
     '  if (min(ex, ey) < 0.075 || (post && abs(vU.x - 0.5) * vAsp < 0.018) || (rail && abs(vU.y - 0.55) < 0.017)) col = vec3(0.05, 0.047, 0.045);\n' +
     '  else if (vOn > 0.5) col *= 0.74 + 0.26 * smoothstep(0.0, 0.9, vU.y);\n' +
     ' }\n' +
@@ -249,7 +250,7 @@
     };
 
     // ===== 1. windows: rooms going on and off, televisions, people crossing, office floors =====
-    var KIND = { brick: 1, stucco: 2, concrete: 3 }; // which bars the page paints across that wall's windows
+    var KIND = { brick: 1, stucco: 2, concrete: 3, works: 4, loft: 4 }; // which bars the page paints across that wall's windows
     var WB = batch({ wa: 4, wg: 4, wc: 3, wk: 1 }), WARM = [[1, 0.835, 0.54], [1, 0.75, 0.42], [1, 0.906, 0.72]], GLASS = [[1, 0.886, 0.68], [0.81, 0.89, 1], [1, 0.945, 0.84]];
     function litCol(glass) { var c = (glass ? GLASS : WARM)[Math.floor(rr() * 3)], m = 0.55 + rr() * 0.4; return [c[0] * m, c[1] * m, c[2] * m]; }
     function period() { return P.per[0] + rr() * (P.per[1] - P.per[0]); }
@@ -273,7 +274,7 @@
       // the page's own grid: whole bays across, whole floors up from the pavement; the ground floor is the page's to draw
       var cells = cellsOf(p.wall, p.lit), n = W.n, B = p.B || Math.max(1, Math.round(p.w / (W.tile[0] / n))), F = p.F || Math.max(1, Math.round(p.h / (W.tile[1] / n)));
       var cw = p.w / B, ch = p.h / F, ww = W.win[0] / 128 * n * cw * 1.06, wh = W.win[1] / 128 * n * ch * 1.06, wk = [KIND[p.wall] || 0];
-      var Xf = s * (WALK - 0.05), glass = p.wall === 'glass', office = glass && p.h >= 15;
+      var Xf = s * (WALK - 0.05), glass = p.wall === 'glass', office = glass && p.h >= 15, desk = glass || p.wall === 'works'; // (a works floor: office light, no television)
       var fOn = P.off * p.lit / Math.max(0.2, 1 - p.lit), darkTower = office && lit <= 0.2;
       for (var fl = 1; fl < F; fl++) {
         var yi = n - 1 - (fl % n), yc = (fl + 0.5) * ch;
@@ -287,8 +288,8 @@
           } else if (darkTower) { // thinner after dark: most of the tower's lit rooms are out, a few come and go
             if (baked) quad(WB, facade(Xf, zc, yc + y0, ww, wh), { wa: [rr(), 0, 0, 1], wg: [period(), 0.2, 0, ww / wh], wc: litCol(true), wk: wk });
           } else if (rr() < P.live) {
-            var mode = !glass && rr() < P.tv ? 1 : 0;
-            quad(WB, facade(Xf, zc, yc + y0, ww, wh), { wa: [rr(), mode, baked, baked], wg: [period(), baked ? P.off : fOn, glass ? 0 : P.sil, ww / wh], wc: mode ? [0.5, 0.66, 1.0] : litCol(glass), wk: wk });
+            var mode = !desk && rr() < P.tv ? 1 : 0;
+            quad(WB, facade(Xf, zc, yc + y0, ww, wh), { wa: [rr(), mode, baked, baked], wg: [period(), baked ? P.off : fOn, glass ? 0 : P.sil, ww / wh], wc: mode ? [0.5, 0.66, 1.0] : litCol(desk), wk: wk });
           }
         }
       }

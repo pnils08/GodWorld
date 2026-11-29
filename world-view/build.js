@@ -279,7 +279,7 @@ if (nmap.length) console.log('direction scale: ' + [5, 4, 3, 2, 1, 0, -1, -2, -3
 // ---------- the street's numbers: its own Neighborhood_Map row for the cycle, and its Crime_Metrics row ----------
 // Shown as the engine holds them, behind the top line (add-list 1 and 10). Nothing is drawn from them except the
 // direction scale above: how a street should look for its nightlife, retail, noise, mood or crime is the builder's.
-const NUM_MAP = ['Sentiment', 'NightlifeProfile', 'NoiseIndex', 'RetailVitality', 'EventAttractiveness', 'CrimeIndex', 'HousingPressure', 'MigrationFlow', 'MedianIncome', 'MedianRent', 'DemographicMarker', 'IncomeTier', 'EmployerCharacter', 'District'];
+const NUM_MAP = ['Sentiment', 'NightlifeProfile', 'NoiseIndex', 'RetailVitality', 'EventAttractiveness', 'CrimeIndex', 'HousingPressure', 'MigrationFlow', 'MedianIncome', 'MedianRent', 'DemographicMarker', 'IncomeTier', 'EmployerCharacter', 'BoomIndex', 'District'];
 const NUM_CRIME = ['IncidentCount', 'PropertyCrimeIndex', 'ViolentCrimeIndex', 'ResponseTimeAvg', 'ClearanceRate', 'Trend', 'Hotspot', 'PressureRatio'];
 let crimeRows = []; try { crimeRows = rd('Crime_Metrics'); } catch (e) { console.warn('world-view: no Crime_Metrics in the dump; the street\'s numbers are shown without it'); }
 hoods.forEach(h => {
@@ -390,6 +390,21 @@ function homeRec(h) {
 }
 const r2 = x => Math.round(x * 100) / 100;
 const BLOCK_MIN = 60; // a residential block is at least this long, however few tracked households stand on it
+// The street's own character: Neighborhood_Map.EmployerCharacter, by label and never by neighbourhood (the engine's rule
+// for the same column, applyCityDynamics.js HOOD_CHARACTER_BY_EMPLOYER). A label with no row here draws as before.
+// campus (work list I9; builder 2026-11-29, of a still of West Oakland: "West Oakland doesn't look like a tech boom",
+// then "Start with west Oakland"): canon has "warehouses and rail yards that became the first campuses ... a working
+// landscape that got rich ... brick and crane, not glass" (docs/canon/INSTITUTIONS.md). So on a campus street a brick
+// building nobody on record lives or trades in is drawn as a converted works (wall 'works', mark wk), and so is a firm
+// of the boom's (mark c). How many of the untracked buildings, and how many of their windows are lit: the sheet's own BoomIndex (0..1) is the share.
+// lofts: the street's other brick buildings, the homes and shops, are the same old sheds lived and traded in (wall
+// 'loft': the works' factory sash with rooms behind it) — the builder's to rule; false keeps them plain brick. Every lot between a street's gates is somebody's on record (West Oakland:
+// the 11 untracked lots stand past its two ends), so the landscape itself is drawn behind the row: lay.back, a line
+// of big works on each landward side, taller than the street's own buildings; BoomIndex is again the share of the
+// line that is built and of its windows that are lit. Their sizes (BACK) are drawing numbers, the builder's to change. The engine's campus texture lines speak of students and lectures; nothing
+// here is drawn from those.
+const STREET_CHARACTER = { campus: { works: true, lofts: true } };
+const BACK = { w: [26, 42], h: [15, 22], d: [18, 26], gap: [5, 14], off: 16 }; // metres: along the street, tall, deep, between two, behind the pavement's back edge
 function layout(H) {
   const ST = Object.assign({}, DEF, STYLE[H.name]);
   const r = rng(hash(H.name + '|parcels')), rr = a => a[0] + r() * (a[1] - a[0]);
@@ -478,7 +493,32 @@ function layout(H) {
     bs.forEach(s => { while (cur[s] > -LB - 30) lot(s); });                // houses beyond its far end
     block = { L: r2(LB), Lm: r2(LB), water: 0, slope: ST.slope || 0, parcels: bout, places: [] };
   }
-  return { L: r2(L), Lm: r2(L), water, slope: water ? 0 : ST.slope, parcels: out, places: places.map(p => ({ b: p.i, type: p.type, half: p.half, s: p.s, z: p.z, end: p.end })), homes, block };
+  const nm = (H.nums && H.nums.map) || {}, chr = STREET_CHARACTER[String(nm.EmployerCharacter || '').trim()];
+  if (chr && chr.works) {
+    const boom = Math.max(0, Math.min(1, Number(nm.BoomIndex) || 0)), rw = rng(hash(H.name + '|works'));
+    out.forEach(o => {
+      if (o.k !== 'b' || o.wall !== 'brick') return;
+      if (o.c) { o.wall = 'works'; return; }
+      if (o.b != null || o.hm) { if (chr.lofts) o.wall = 'loft'; return; }
+      if (rw() < boom) { o.wall = 'works'; o.wk = 1; o.lit = Math.max(o.lit, Math.round(boom * 20) / 20); } // (its floors lit to the same share: people at work)
+      else if (chr.lofts) o.wall = 'loft';
+    });
+  }
+  let back = null;
+  if (chr && chr.works) {
+    const boom = Math.max(0, Math.min(1, Number(nm.BoomIndex) || 0)), rb = rng(hash(H.name + '|back')), span = a => a[0] + rb() * (a[1] - a[0]);
+    back = [];
+    (water ? [-water] : [-1, 1]).forEach(s => {
+      for (let z = 30 - rb() * 20; z > -(L + 30);) {
+        const w = r2(span(BACK.w)), h = r2(span(BACK.h)), d = r2(span(BACK.d)), g = span(BACK.gap), built = rb() < boom, zc = r2(z - w / 2);
+        // not across a rail line, a station or a big place on its side
+        const clear = !places.some(p => p.z != null && (p.type === 'rail' || p.type === 'station' ? Math.abs(p.z - zc) < w / 2 + 14 : p.half >= 20 && p.s === s && Math.abs(p.z - zc) < w / 2 + p.half + 6));
+        if (built && clear) back.push({ s, z: zc, w, h, d, lit: Math.round(boom * 20) / 20 });
+        z -= w + g;
+      }
+    });
+  }
+  return { back: back || undefined, L: r2(L), Lm: r2(L), water, slope: water ? 0 : ST.slope, parcels: out, places: places.map(p => ({ b: p.i, type: p.type, half: p.half, s: p.s, z: p.z, end: p.end })), homes, block };
 }
 hoods.forEach(h => { const lay = layout(h); h.homes = lay.homes; delete lay.homes; if (lay.block) h.block = lay.block; delete lay.block; h.lay = lay; if (RAIL[h.name]) h.rail = RAIL[h.name]; });
 const homesElsewhere = []; Object.keys(hhByHood).forEach(n => { if (!hoods.some(h => h.name === n)) hhByHood[n].forEach(h => homesElsewhere.push({ hh: h.HouseholdId, hood: n })); });

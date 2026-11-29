@@ -44,6 +44,9 @@ const REPAIR_CHROME = [
   { id: 'unapproved-quotes-removed', re: /unapproved quotes removed/i },
   { id: 'no-fabricated-speech', re: /no fabricated speech/i },
   { id: 'packet-narration', re: /\bthe Packet does not\b/i },
+  // pipeline.121 (agy Carmen review #5, builder-approved 2026-11-29): "The positions of the other six seats are not in the
+  // Packet" (Carmen C117) passed. The capital P is the reporters' word for their brief; a packet of seeds stays legal.
+  { id: 'packet-narration', re: /\b(?:in|from|on|per|by) the Packet\b(?![ \t]+[A-Z])/ },   // "the Packet Store" is a name
 ];
 
 // Persona bags place sports reporters in a room (Tanya: clubhouse dispatch;

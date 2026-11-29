@@ -516,8 +516,14 @@ function collectQuoteAsks(lane, persona, story, angleArt) {
   // proximity exclusion is gone. An office record is a document, not a citizen, and stays out; so does
   // a ledger fill-in no slice named (livedPacket.isLedgerFillCandidate).
   const packetCandidates = new Map();
+  // pipeline.121 (builder 2026-11-29: "live interview, its more entertaining that way"): a seat reporter who puts a
+  // question to an official is put through to them live, as Farrah is. Carmen's three C117 questions to Webb, Okoro and
+  // Carter were dropped for their office statements. The statement still rides as the record; the official answers too.
+  const askedOfficials = new Set(PACKET_ACTIVE && angleArt && angleArt.freeAngle && angleArt.angleRead && angleArt.angleRead.plan &&
+    Array.isArray(angleArt.angleRead.plan.targets) ? angleArt.angleRead.plan.targets.map(t => t && t.pop).filter(Boolean) : []);
   for (const c of filled) {
-    if (c && c.pop && c.sourceKind !== 'office-record' && !livedPacket.isLedgerFillCandidate(c)) packetCandidates.set(c.pop, c);
+    if (!c || !c.pop || livedPacket.isLedgerFillCandidate(c)) continue;
+    if (c.sourceKind !== 'office-record' || askedOfficials.has(c.pop)) packetCandidates.set(c.pop, c);
   }
   // pipeline.111: a free seat's own picks outside the record (written at W1, re-checked against the ledger here)
   if (PACKET_ACTIVE && angleArt && angleArt.freeAngle) {

@@ -522,6 +522,22 @@ const noOneAttached = runApi.collectQuoteAsks([], { name: 'Luis Navarro', popid:
     ] }, known: [], limits: {}, output: {} },
     angleRead: { plan: { focus: 'TEST-ONLY focus', targets: [], closeQuestion: 'TEST-ONLY close' } } });
 assert.deepStrictEqual(noOneAttached, [], 'a story with nobody attached asks nobody');
+// pipeline.121 (builder 2026-11-29 "live interview"): a seat reporter's question to an official goes to the official live;
+// an office record nobody asked stays a record (Carmen C117: three questions dropped for three statements)
+{
+  const office = (pop, name) => ({ pop, name, profile: name + ' profile', mode: 'offices', sourceKind: 'office-record', evidence: { source: 'TEST-ONLY-civic-voice', pop } });
+  const offices = [office('POP-92001', 'Test Official One'), office('POP-92002', 'Test Official Two')];
+  const art = (freeAngle) => Object.assign({ cycle: 999, desk: 'civic',
+    sourcingPool: { mode: 'offices', candidates: offices, officeRecords: [] },
+    inputPacket: { v: 'LEP/2', wake: 'W1', actor: {}, task: {}, signal: {}, exposure: { candidates: offices }, known: [], limits: {}, output: {} },
+    angleRead: { plan: { focus: 'TEST-ONLY focus', targets: [{ pop: 'POP-92001', question: 'TEST-ONLY was it signed first?', basis: 'assignment' }], closeQuestion: 'x' } } },
+    freeAngle ? { freeAngle } : {});
+  const st = { ref: 'TEST-ONLY-OFFICES', label: 'TEST-ONLY offices story' };
+  assert.deepStrictEqual(runApi.collectQuoteAsks([], { name: 'Luis Navarro', popid: 'POP-00636' }, st, art(null)), [],
+    'a fixed-pool seat still reads office statements');
+  const live = runApi.collectQuoteAsks([], { name: 'Luis Navarro', popid: 'POP-00636' }, st, art('free-rows'));
+  assert.deepStrictEqual(live.map(r => r.pop), ['POP-92001'], 'the official the seat reporter asked is interviewed; the other is not');
+}
 runApi.activateWakeContext(null, 'p-slayer');
 const fanAsks = runApi.collectQuoteAsks([], { name: 'P Slayer', popid: 'POP-00008' }, {
   ref: 'TEST-ONLY-SPORTS', label: 'TEST-ONLY no-hitter', popids: ['POP-90005'],

@@ -314,4 +314,17 @@ setTimeout(() => (async () => {
     if (realSm) require.cache[smPath] = realSm; else delete require.cache[smPath];
   }
   console.log('cron-desk-writer pipeline.121 sheet_read + canon_recall tests: PASS');
+  // the sheets the seat files name (builder 2026-11-29 "open them"): open to a seat, people tabs by name only, no OriginGame
+  {
+    const { toolSheetRead } = require('./cron-desk-writer');
+    const led = [['POPID', 'First', 'Last', 'OriginGame', 'Neighborhood'], ['POP-1', 'Test', 'Person', 'TEST-ONLY Game', 'Downtown']];
+    require.cache[sheetsPath] = { id: sheetsPath, filename: sheetsPath, loaded: true, exports: { getRawSheetData: async () => led } };
+    assert.match(await toolSheetRead({ tab: 'Simulation_Ledger' }, { seat: true }), /pass match/);
+    const row = await toolSheetRead({ tab: 'Simulation_Ledger', match: 'test person' }, { seat: true });
+    assert.ok(row.includes('Downtown') && !/OriginGame|TEST-ONLY Game/.test(row), row);
+    assert.match(await toolSheetRead({ tab: 'City_Treasury' }, { seat: true }), /POPID|Test/);
+    assert.match(await toolSheetRead({ tab: 'City_Treasury' }), /tab not allowed/, 'a non-seat run keeps the old list');
+    if (realSheets) require.cache[sheetsPath] = realSheets; else delete require.cache[sheetsPath];
+  }
+  console.log('cron-desk-writer pipeline.121 seat sheet tests: PASS');
 })().catch(e => { console.error(e); process.exit(1); }), 300);

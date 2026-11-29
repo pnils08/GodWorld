@@ -107,8 +107,12 @@ const ROLE_TO_USAGE = { subject: 'featured', mentioned: 'mentioned', 'quoted-sou
 // ---------------------------------------------------------------------------
 // Staged-set reader — every .staged.json for the cycle, with its article text.
 // ---------------------------------------------------------------------------
+// pipeline.121 (builder 2026-11-29: "your rec, it reporting i paid for"): a list inside a reported piece — Carmen's
+// nine-seat roll call, C117 — is reporting. The write stage has logged `fact-list` as a note since pipeline.62; the canon
+// door now reads it the same way, so a staged piece is never dropped here for it. The voice tells still keep a brief out.
 function isCodeRenderedBrief(articleText) {
-  return require('./livedArticleShape').isSummaryArticle(articleText).fail;
+  const shape = require('./livedArticleShape').isSummaryArticle(articleText);
+  return shape.fail && shape.reasons.some(r => r !== 'fact-list');
 }
 
 // The write wake scans against its packet, so a phrase grounded by the story's
@@ -209,6 +213,7 @@ const STAGED_SIDECAR_BY_STEM = new Map();   // stem -> the sidecar file loadStag
 
 function loadStagedSet(cycle) {
   const out = [];
+  const keptOut = [];   // pipeline.121: a staged piece kept out of canon is written down, so the feedback list shows it
   const seenSha = new Set(); // pipeline.78: one Article under two sidecar names lands once
   const seenStem = new Set();
   if (!fs.existsSync(STAGED)) return out;
@@ -233,6 +238,7 @@ function loadStagedSet(cycle) {
     const proof = verifyStagedProof(side, text, fallbackVerdict);
     if (!proof.ok) {
       console.log('[skip] unproved staged Article ' + f + ': ' + proof.reason);
+      keptOut.push({ sidecar: f, reason: proof.reason });
       continue;
     }
     if (seenSha.has(proof.articleSha256)) { console.log('[skip] duplicate Article bytes under a second sidecar: ' + f); continue; }
@@ -254,6 +260,11 @@ function loadStagedSet(cycle) {
       text,
       articleSha256: proof.articleSha256
     });
+  }
+  // the record of what this read kept out (cronFeedback reads it); a later read with none clears it
+  const keptPath = path.join(ROOT, 'output', 'cron-compare', 'kept-out-c' + cycle + '.json');
+  if (keptOut.length || fs.existsSync(keptPath)) {
+    try { fs.writeFileSync(keptPath, JSON.stringify({ cycle: String(cycle), keptOut }, null, 2)); } catch (_) { /* a record, never a blocker */ }
   }
   return out;
 }

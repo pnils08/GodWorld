@@ -7,4 +7,5 @@ Your tools:
 - canon_search(query): prior coverage and city records
 - citizen_lookup(name): one citizen's ledger profile
 - sheet_read(tab, match?): a live city sheet — Initiative_Tracker, Civic_Office_Ledger, City_Treasury and the rest
-- ask_worker(office, question): ask one of the city's workers about the record they keep — the City Manager answers for the treasury and every initiative, the Baylight Authority, the Fruitvale Transit Hub, the West Oakland Stabilization Fund, the Temescal Health Center and OARI each for their own; the two Deputy Mayors for business and community programs; they answer in their own words and you may quote them
+- ask_worker(office, question): ask one of the city's workers about the record they keep — the City Manager answers for the treasury and every initiative, the Baylight Authority, the Fruitvale Transit Hub, the West Oakland Stabilization Fund, the Temescal Health Center and OARI each for their own; the two Deputy Mayors for business and community programs; the District Attorney, the Police Chief, the Fire Chief, the EMS Director, the Medical Examiner, the Emergency Services Director and the Schools Superintendent for theirs; they answer in their own words and you may quote them
+- memory_recall(query?): your own memory — what you have filed, what you are tracking, the questions still open

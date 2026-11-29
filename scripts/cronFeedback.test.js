@@ -85,6 +85,11 @@ assert.deepStrictEqual({ failed: purpose.failed, of: purpose.of, seats: purpose.
 assert.deepStrictEqual(fromLoop.shortfalls.map((s) => s.line),
   ['graded: 2/3 — day one', 'graded: 1/3 — day two', 'graded: 2/3 — day three', 'graded: 1/3 — last day']);
 assert(render(fromLoop).includes('(5 graded runs'));
+// a staged piece the canon door kept out shows on the list (pipeline.121: four vanished C115-C117 with no line here)
+lw(compare + 'kept-out-c999.json', JSON.stringify({ cycle: '999', keptOut: [{ sidecar: 'civic_c999_seat-v_packet-v2_x.staged.json', reason: 'TEST-ONLY reason' }] }));
+const withKept = collect(loop, 7, Date.now());
+assert.deepStrictEqual(withKept.keptOut, [{ draft: 'civic_c999_seat-v_packet-v2_x.staged', reason: 'TEST-ONLY reason' }]);
+assert(render(withKept).includes('## Staged but kept out of canon (1)') && bootDigest(withKept).includes('kept out of canon after staging: 1'));
 fs.rmSync(loop, { recursive: true, force: true });
 
 // An empty server still renders.

@@ -129,6 +129,14 @@ function collect(root, days, nowMs) {
     const record = readJson(entry.file) || {};
     return { draft: String(record.draft || entry.name).replace(/\.md$/, ''), summary: String(record.summary || '').replace(/\s+/g, ' ').trim() };
   });
+  // pipeline.121: staged pieces the canon door kept out (cron-saturday-run loadStagedSet writes kept-out-c<N>.json) —
+  // four passed, graded pieces vanished C115-C117 with nothing on this list
+  const keptOut = [];
+  for (const entry of recent(compare, /^kept-out-c\d+\.json$/, cutoff)) {
+    for (const k of ((readJson(entry.file) || {}).keptOut || [])) {
+      keptOut.push({ draft: String(k.sidecar || '').replace(/\.json$/, ''), reason: String(k.reason || '') });
+    }
+  }
 
   // 4. Varek's journal: the newest entry's audit points, and weeks with none.
   const journalDir = path.join(root, 'output', 'civis-journal');
@@ -169,7 +177,7 @@ function collect(root, days, nowMs) {
     : [];
   const show = last ? { at: last.lastAttemptAt || last.generatedAt, cycle: last.cycle, kinds, opsReport: last.opsReportDelivered === true ? 'delivered' : last.opsReportPath ? 'made, not sent' : 'not produced' } : null;
 
-  return { days, wakes: wakes.length, packets: packets.length, lacked, parts, graded: graded.length, shortfalls, held, journal, unwritten, show, skipped };
+  return { days, wakes: wakes.length, packets: packets.length, lacked, parts, graded: graded.length, shortfalls, held, keptOut, journal, unwritten, show, skipped };
 }
 
 function render(feedback) {
@@ -185,6 +193,8 @@ function render(feedback) {
   for (const shortfall of feedback.shortfalls) lines.push('- ' + shortfall.seat + ' — ' + shortfall.line);
   lines.push('', '## What the gate held (' + feedback.held.length + ')', '');
   for (const draft of feedback.held) lines.push('- ' + draft.draft + ' — ' + draft.summary);
+  lines.push('', '## Staged but kept out of canon (' + (feedback.keptOut || []).length + ')', '');
+  for (const k of feedback.keptOut || []) lines.push('- ' + k.draft + ' — ' + k.reason);
   lines.push('', '## Varek\'s journal', '');
   if (feedback.journal) {
     lines.push('Newest entry: Cycle ' + feedback.journal.cycle + '. Its audit points:', '');
@@ -209,7 +219,7 @@ function bootDigest(feedback) {
   lines.push('  not given to reporters: ' + feedback.lacked.length + ' distinct' +
     (feedback.lacked[0] ? '; most shared: "' + feedback.lacked[0].text.slice(0, 90) + '" (' + feedback.lacked[0].seats.length + ' seats)' : ''));
   if (worst && worst.of) lines.push('  grade: ' + worst.label + ' failed ' + worst.failed + ' of ' + worst.of + ' graded runs');
-  lines.push('  gate held: ' + feedback.held.length + ' draft(s)');
+  lines.push('  gate held: ' + feedback.held.length + ' draft(s)' + ((feedback.keptOut || []).length ? '; kept out of canon after staging: ' + feedback.keptOut.length : ''));
   lines.push('  Varek journal: ' + (feedback.journal ? 'newest C' + feedback.journal.cycle + ', ' + feedback.journal.points.length + ' audit points' : 'none') +
     (feedback.unwritten.length ? '; no entry passed for C' + feedback.unwritten.map((w) => w.cycle).join(', C') : ''));
   if (feedback.show) {

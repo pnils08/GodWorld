@@ -562,6 +562,11 @@ console.log('Test 6: mergeStorylineLedger');
   assert('edition body: no INTAKE register, no CLAIM, no self-score', !/INTAKE|CLAIM:|NAMES:|SELF-SCORE/.test(ed), ed);
   assert('edition body: bylines, prose and separator kept, a missing stem skipped',
     ed === 'By Tanya Cruz | Bay Tribune Sports\n\nAitken signed.\n\n============================================================\n\nBy Bay Tribune Staff\n\nSecond piece.', ed);
+  // pipeline.121 (builder 2026-11-29 "your rec, it reporting i paid for"): a list in a reported piece is not a brief
+  const { isCodeRenderedBrief } = require('./cron-saturday-run');
+  const rollCall = 'Carmen opened on the money.\n\nThe council stands:\n- D1 yes\n- D2 no\n- D3 yes\n- D4 absent\n\nThe fund paid out anyway.';
+  assert('a roll call inside a reported piece reaches canon', isCodeRenderedBrief(rollCall) === false);
+  assert('an auditor-voice brief is still kept out', isCodeRenderedBrief('The supplied record establishes the fund.\n- a\n- b\n- c') === true);
   console.log(`\n${passed} passed, ${failed} failed`);
   process.exit(failed ? 1 : 0);
 })();

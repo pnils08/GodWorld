@@ -13,6 +13,8 @@ pointers:
 
 # Reporter Tools and Filing Records Plan
 
+**Builder's words (2026-11-29, Carmen review):** "1. your rec, it reporting i paid for. 2 - open them, 3 - give her them all and the workers, 4 - approved, 5 - live interview, its more entertaining that way, lets work" — tasks 7–11. Also: the C118 feed rows are fine (a staging sheet is his to make); Ines's gate stays off, unresolved; the shared quote is fine.
+
 **Builder's words (2026-11-29):** "yes I would start to take these now and once we get these fixed we can complete the final seats after these fixes"
 
 **Goal:** the six code defects agy found and research-build confirmed are fixed in the newsroom cron scripts, each proven on the C117 case that exposed it; the last four seats follow as their own job.
@@ -29,6 +31,11 @@ pointers:
 | 4 | INTAKE names: find why Rachel's quoted officials stage as `mentioned` and Hal's Aitken piece stages with no NAMES (the matcher reads as if it should pass — prove the cause before changing it). Any added name resolves against the ledger by name, never a model-supplied ID | rb | dropped (replayed: Rachel's piece predates the 11-25 matcher fix and passes today; Hal's and Selena's sidecars carry the ledger floor's names, which is what Saturday and Citizen_Media_Usage read) |
 | 5 | W2 Sheets 429: retry the Sheets read with backoff, not the quote pass (a re-run interview writes a citizen's record twice). Test: injected 429 | rb | built `ce05177b9`; proven by code read only; worst case adds 75 s a read inside the 600 s quote-pass timeout |
 | 6 | `cronFeedback.js` counts every graded run of the week (reads `reward-loop-c{N}.jsonl`), so a seat that fails four days shows four. Test: `cronFeedback.test.js` + C117 file | rb | built `0c7d4aa39` + fold; run on C117: 38 graded runs, Ines 4 of 4 listed with their grade line; test: four runs of one seat count four, fails on the pre-fix code |
+| 7 | A list inside a reported piece reaches canon: Saturday's brief check no longer drops `fact-list` (W3 has logged it as a note since pipeline.62); a staged piece kept out is written to `kept-out-c<N>.json` and listed in the feedback | rb | built; C115–C117 replay: Carmen, Jordan, Luis, Marbury all load; tests (Saturday, feedback) |
+| 8 | Seat sheets the seat files name open to seat runs: City_Treasury (newest-first), Simulation_Ledger / Household_Ledger / LifeHistory_Log by match only, OriginGame column never handed over | rb | built; replayed live; writer test |
+| 9 | Carmen's packet carries every office (the shared 8-fact cap left 5 of 12); her seat file names all 16 askable workers and memory_recall | rb | built; civic slice test |
+| 10 | Packet talk "in/from/on/per/by the Packet" caught (capital P, a following name excluded) | rb | built; contamination test; only Carmen C117 among staged C117/C118 pieces matches |
+| 11 | A seat reporter's question to an official in her pool is a live interview (the office statement still rides as the record) | rb | built; replayed on Carmen's C117 angle: Webb, Okoro, Carter asked with her three questions; wake-package test |
 
 ## Acceptance
 
@@ -41,6 +48,7 @@ pointers:
 | Review | Pointer | Disposition |
 |---|---|---|
 | agy media cron review | `output/antigravity/2026-11-29-review-media-cron-journalism-canon.md` | Confirmed against code 2026-11-29; F2, F3, F4, F7, F8 taken as tasks; F1 rules block, F6, F9 and F5 held (below) |
+| agy Carmen review (HOLD) | `output/antigravity/2026-11-29-review-carmen-delaine.md` | Checked against code; F1–F5 built as tasks 7–11 on the builder's rulings; F3 found wider (Luis, Tamsin, Ines) |
 | agy diff review (HOLD) | `docs/for-claude-review/2026-11-29-agy-pipeline121-diff-review.md` | All six checked against code and the live sheets; #1–#5 fixed, #6 anchor fixed, #6 header-divergent dedupe held |
 
 ### Agreed
@@ -67,6 +75,8 @@ pointers:
 - F5 the four seats with no seat file (Tanya, Simon, Selena, Marbury) — next job after this one, on the builder's word above. agy's note that Marbury lacks tools is wrong: he has writerTools.
 
 ## Changelog
+
+- 2026-11-29 — Tasks 7–11 built on the builder's rulings (Carmen review). The four pieces dropped C115–C117 stay out of canon unless the builder asks for a backfill; the daily ingest covers the current cycle only.
 
 - 2026-11-29 — agy diff review (HOLD, 6 findings) folded: five fixed, one part held; tests added for the failed-judge row, the lower-case initial and "A. J.". Writer and feedback suites pass. No re-review: review count is one.
 

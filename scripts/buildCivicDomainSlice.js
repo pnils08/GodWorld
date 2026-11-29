@@ -962,9 +962,10 @@ function attachCivicDump(packet, slug, deck, profiles) {
       String(row.OfficeId || '').trim() ||
       String(row.Title || '').trim() ||
       String(row.Holder || row.Name || '').trim());
-    const trackerFacts = moved.map(initiativeFact)
-      .concat(realOffices.map(officeFact))
-      .slice(0, 8);
+    // pipeline.121 (builder 2026-11-29: "give her them all"): every office, not the five a shared 8-fact cap left after
+    // the moved initiatives (C117: Mayor through District 2; she spent a tool call on Districts 3-9)
+    const trackerFacts = moved.map(initiativeFact).slice(0, 8)
+      .concat(realOffices.map(officeFact));
     packet.trackerFacts = trackerFacts;
     const storyId = (String(packet.story && packet.story.ref || '').match(/INIT-\d+/) || [])[0];
     const storyRow = storyId && deck && deck.ok

@@ -28,7 +28,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 
 | # | Item | State | Terminal | Pointer |
 |---|------|-------|----------|---------|
-| pipeline.121 | Reporter tools + filing records (builder 11-29): 6 fixes live. Read Sun 2026-11-29: Ines 09:15/12:15 logs; Sat 2026-12-05: C118 edition carries no INTAKE | live-observing | research-build | [[../plans/2026-11-29-reporter-tools-and-filing-records]] |
+| pipeline.121 | Reporter tools + filing records (builder 11-29): 11 fixes live. Read Sun 2026-11-29 Ines logs; Sat 2026-12-05 C118 edition, no INTAKE | live-observing | research-build | [[../plans/2026-11-29-reporter-tools-and-filing-records]] |
 | engine.340 | Seed class per kind (builder 11-08): LIVE stage 63. C117: SeedID holds as text; no initiative seed this week. Read C118 Sun 2026-11-29: the initiative split | live-observing | engine-sheet | [[../plans/2026-11-08-seed-builder-class-per-kind]] · `output/production_log_run_cycle_c117_gaps.md` G-EC45 |
 | engine.338 | A former player's next chapter: question wake is words-only (11-21). Read C118 Sun 2026-11-29: Varek, Ramos wakes (C117 rows) | live-observing | research-build | [[../plans/2026-11-07-former-player-next-chapter]] |
 | research.32 | Organic: the builder's next talk with Mags and Vinnie reads the log. Four record lookups, Sonnet 5.5 on the direct key (builder 11-05); restarted 11-05 01:33 | live-observing | research-build | [[../plans/2026-11-05-discord-voices-lookups]] |

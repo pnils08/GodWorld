@@ -932,7 +932,13 @@ const SHEET_READ_ALLOWLIST = ['Initiative_Tracker', 'Neighborhood_Map', 'Oakland
   'Faith_Organizations', 'Faith_Ledger', 'Business_Ledger', 'Transit_Metrics', 'Neighborhood_Demographics',
   'Care_Justice_Census', 'Community_Programs', 'Crime_Metrics'].concat(TEST_SEAT ? ['Cultural_Ledger'] : [], SEAT_DOSSIER ? ['As_Player_Data'] : []);   // As_Player_Data: the team cards' tab, for a seat that holds them (pipeline.111)
 // Tabs written a row per cycle (Cycle / Timestamp in column A or B): their newest rows are the last ones.
-const SHEET_READ_NEWEST_LAST = ['Oakland_Sports_Feed', 'Transit_Metrics', 'Faith_Ledger', 'Care_Justice_Census'];   // agy diff review #1: the last two too (live: C78 / C110 at the top)
+const SHEET_READ_NEWEST_LAST = ['Oakland_Sports_Feed', 'Transit_Metrics', 'Faith_Ledger', 'Care_Justice_Census', 'City_Treasury', 'LifeHistory_Log'];   // agy diff review #1: the last two too (live: C78 / C110 at the top)
+// pipeline.121 (builder 2026-11-29: "open them"): the sheets the seat files already name — Carmen's and Luis's
+// treasury, Tamsin's and Ines's ledgers. The three people tabs run to thousands of rows, so they are read by name
+// (match) only. OriginGame is never handed over: it names where a citizen was imported from, not their life.
+const SEAT_SHEET_TABS = ['City_Treasury', 'Simulation_Ledger', 'Household_Ledger', 'LifeHistory_Log'];
+const SHEET_READ_MATCH_ONLY = ['Simulation_Ledger', 'Household_Ledger', 'LifeHistory_Log'];
+const SHEET_READ_DROP_COLS = { Simulation_Ledger: ['OriginGame'] };
 // memory tools appear in the loop only when the run knows whose page it is
 // (--byline-popid from cron-desk-run, or the persona's own POPID).
 const MEMORY_TOOLS = [
@@ -1017,13 +1023,18 @@ function newestWithin(head, lines, max) {
 async function toolSheetRead(input, opts) {
   const tab = String(input.tab || '').trim();
   // pipeline.111 (agy pass 2 #2.3): a seat reporter's morning passes { seat: true } — no process-wide env flag.
-  const allow = (opts && opts.seat ? SHEET_READ_ALLOWLIST.concat(SHEET_READ_ALLOWLIST.includes('Cultural_Ledger') ? [] : ['Cultural_Ledger']) : SHEET_READ_ALLOWLIST)
+  const allow = (opts && opts.seat || TEST_SEAT ? SHEET_READ_ALLOWLIST.concat(SHEET_READ_ALLOWLIST.includes('Cultural_Ledger') ? [] : ['Cultural_Ledger'], SEAT_SHEET_TABS) : SHEET_READ_ALLOWLIST)
     .concat(opts && opts.dossier && !SHEET_READ_ALLOWLIST.includes('As_Player_Data') ? ['As_Player_Data'] : []);
   if (!allow.includes(tab)) return 'tab not allowed. Allowed: ' + allow.join(', ');
+  if (SHEET_READ_MATCH_ONLY.includes(tab) && !String(input.match || '').trim()) return tab + ' runs to thousands of rows — pass match (a name, a POPID) to read the rows that name it';
   try {
     const sheets = require('../lib/sheets');
     // engine.338: the builder's private question rows never leave the feed (lib/feedPrivacy.js) — found open 2026-11-24
-    const data = privateRowsOff(tab, await sheets.getRawSheetData(tab));
+    let data = privateRowsOff(tab, await sheets.getRawSheetData(tab));
+    if (SHEET_READ_DROP_COLS[tab] && data.length) {
+      const drop = new Set(SHEET_READ_DROP_COLS[tab].map(c => data[0].indexOf(c)).filter(i => i >= 0));
+      if (drop.size) data = data.map(r => r.filter((_, i) => !drop.has(i)));
+    }
     // match: the header plus every row that names the term — a long tab (Initiative_Tracker runs ~13k
     // chars against the 6000 cap) otherwise hides the later rows, and a writer that "looked" and saw
     // nothing would print an absence the sheet does not hold. A miss is stated as a miss.

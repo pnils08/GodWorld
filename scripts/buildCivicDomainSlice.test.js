@@ -326,8 +326,10 @@ try {
       'changed-initiative fact present with source file');
     assert(carmen.trackerFacts.some(f => /Mayor — SYNTH Mayor Name/.test(f) && /\[Civic_Office_Ledger\]/.test(f)),
       'office-holder fact present with source file');
-    assert(carmen.trackerFacts.length >= 4 && carmen.trackerFacts.length <= 8,
-      'trackerFacts stay in the 4–8 band');
+    // pipeline.121 (builder 2026-11-29 "give her them all"): every real office rides, none lost to the initiative cap
+    assert.strictEqual(carmen.trackerFacts.filter(f => /\[Civic_Office_Ledger\]/.test(f)).length, 3,
+      'all three real offices (the blank pre-sized row stays out)');
+    assert(carmen.trackerFacts.filter(f => /\[Initiative_Tracker\]/.test(f)).length <= 8, 'moved initiatives keep their own cap of 8');
     assert(carmen.hooks.some(h => h.text === 'SYNTH civic hook for Carmen Delaine'),
       'named CIVIC hook attached');
     assert.deepStrictEqual(carmen.prewrite.anchorFacts.slice(0, 2),

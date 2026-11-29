@@ -699,6 +699,10 @@ const wx = process.env.WX || '';
 // Who is flying: the pilot of the show's latest applied night up to this page's week, read by the show's own reader
 // (scripts/undockedShowRecord.js loadNights: intake rows with Applied = yes, joined to their archive). `fact` is that
 // reader's third-person line for a reporter: the archive's facts, no captain's log. In-world time only (a weekday, a Cycle).
+// The newsroom's latest daily show, if scripts/worldViewNews.js has made its small copy (a step of its own: the build
+// never fetches). The page plays that file from beside itself; a publish sends it with the page.
+let news = null;
+try { const nw = require('../scripts/worldViewNews.js').cached(); if (nw) news = { f: nw.file, cycle: +nw.cycle, mins: Math.round(nw.secs / 60) }; } catch (e) { console.warn('world-view: news copy not read (' + e.message + '); no news choice'); }
 let undocked = null;
 try {
   const U = require('../scripts/undockedShowRecord.js');
@@ -718,6 +722,7 @@ const data = {
   offStreet,
   club,
   undocked,
+  news,
   // inside a home / a community program (2026-11-28): the Cycle's lines that name the household or the program by
   // id, kept beside the home and notice records (those are checked field for field against their own rows).
   // inHome[household id] = { inn, look: sex and age band of each member in the Members order }; inProg[hood|name] = { id, inn }.

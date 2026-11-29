@@ -1,5 +1,9 @@
-// Generated sound, off until the viewer presses Sound. SOUND = { supported, start, stop, enter(info), tick(state) }.
-// Everything is synthesized with the Web Audio API: no files, no samples, no speech, no tunes.
+// Generated sound, off until the viewer presses Sound. SOUND = { supported, start, stop, mode(m), enter(info), tick(state) }.
+// Everything here is synthesized with the Web Audio API: no files, no samples, no speech, no tunes. (The page's third
+// choice, the newsroom's show, is a file played by the template's own audio element, outside this graph.)
+// mode('full') is the place's music over its street; mode('street') is the street alone: the bed, the bells, the arpeggio
+// and the gate's swell are the music; hum, murmur, water, wind, rain, a game's crowd, a site, a train, a horn, music
+// behind a venue's walls, gulls and footsteps are the street.
 // A place's sound is read off its hoods.js entry (lit, neon, trees, fill, water, wall, fog, sky, tone) and its
 // landmark types; the name's hash only picks the key and voicing inside that character, so a place sounds the
 // same on every visit. All timing runs on the audio clock, so the graph renders the same on an OfflineAudioContext.
@@ -70,7 +74,7 @@ SOUND = (function () {
 
   // ---------- the graph: built on any BaseAudioContext ----------
   function Engine(ctx, out) {
-    var E = { ctx: ctx, live: 0, shots: 0, scenes: [], cur: null };
+    var E = { ctx: ctx, live: 0, shots: 0, scenes: [], cur: null, music: 1 };
     var SR = ctx.sampleRate;
     function N(node, list) { E.live++; if (list) list.push(node); return node; }
     function kill(list) { for (var i = 0; i < list.length; i++) { try { list[i].disconnect(); } catch (e) {} E.live--; } list.length = 0; }
@@ -142,6 +146,7 @@ SOUND = (function () {
       last.onended = function () { if (done) return; done = true; kill(list); E.shots--; };
     }
     function bell(S, f, t, a, dest) {
+      if (!E.music) return;
       shot(function (L) {
         var g = gain(0, L), o1 = osc('sine', f, L), o2 = osc('sine', f * 2.756, L), g2 = gain(0.18, L), o3 = osc('triangle', f * 2, L), g3 = gain(0.08, L), dur = 3.2 + Math.random() * 2;
         var pn = pan(rnd(-0.6, 0.6) * S.p.width * 1.4, L);
@@ -152,6 +157,7 @@ SOUND = (function () {
       });
     }
     function pluck(S, f, t, a) {
+      if (!E.music) return;
       shot(function (L) {
         var o = osc(S.p.pulse > 0.5 ? 'sawtooth' : 'triangle', f, L), lp = filt('lowpass', 2600, 2, L), g = gain(0, L), pn = pan(rnd(-0.5, 0.5), L), dur = 0.7;
         o.connect(lp); lp.connect(g); g.connect(pn); pn.connect(S.pre); pn.connect(S.send);
@@ -208,7 +214,8 @@ SOUND = (function () {
       // the bed: detuned voices -> slowly breathing lowpass -> (pulse) -> level
       S.padF = filt('lowpass', p.cutoff, 0.8, L);
       var pulseG = gain(1, L), padG = gain(1 - 0.3 * p.dark, L);
-      S.padF.connect(pulseG); pulseG.connect(padG); padG.connect(S.pre);
+      S.padF.connect(pulseG); S.mus = gain(E.music, L); S.mus.connect(S.pre); // the music's own gate: 1 with music, 0 for the street alone; moved only by setTarget
+      pulseG.connect(padG); padG.connect(S.mus);
       var lfo = src(osc('sine', p.lfoHz, L)), lfoG = gain(p.cutoff * 0.38, L); lfo.connect(lfoG); lfoG.connect(S.padF.frequency);
       if (p.pulse > 0) {
         var depth = 0.22 + 0.3 * p.pulse, pl = src(osc('sine', p.tempo / 60, L)), plG = gain(depth / 2, L);
@@ -372,7 +379,7 @@ SOUND = (function () {
       var x = 1 - clamp(g / 32, 0, 1); x = x * x * (3 - 2 * x);
       if (now - lastSwell > 0.066 && Math.abs(x - sw.lvl) > 0.004) {
         lastSwell = now; var up = x > sw.lvl; sw.lvl = x;
-        swG.gain.setTargetAtTime(x * 0.06, now, up ? 0.3 : 1.2); swT.gain.setTargetAtTime(x * x * 0.035, now, up ? 0.4 : 1.2);
+        swG.gain.setTargetAtTime(x * 0.06 * E.music, now, up ? 0.3 : 1.2); swT.gain.setTargetAtTime(x * x * 0.035 * E.music, now, up ? 0.4 : 1.2);
         swBp.frequency.setTargetAtTime(300 + 2600 * x, now, 0.3);
         S.padF.detune.setTargetAtTime(x * 900, now, 0.4);
       }
@@ -441,6 +448,13 @@ SOUND = (function () {
       }
     };
     // the master fader moves only by setTarget (continuous from wherever it is); a fade to 0 ends exactly at 0
+    E.setMusic = function (v) {
+      v = v ? 1 : 0; if (v === E.music) return; E.music = v;
+      var now = ctx.currentTime;
+      E.scenes.forEach(function (s) { if (!s.dead && s.mus) s.mus.gain.setTargetAtTime(v, now, 0.35); });
+      if (!v) { swG.gain.setTargetAtTime(0, now, 0.4); swT.gain.setTargetAtTime(0, now, 0.4); }
+      sw.lvl = -1; // the next tick sets the swell for the new mode
+    };
     E.fade = function (v, dur) {
       var now = ctx.currentTime, g = fader.gain;
       g.cancelScheduledValues(now); g.setTargetAtTime(v, now, dur / 6);
@@ -451,7 +465,8 @@ SOUND = (function () {
   }
 
   // ---------- the page-facing switch ----------
-  var ctx = null, eng = null, on = false, pending = null, dirty = false, timer = null, hidden = false;
+  var ctx = null, eng = null, on = false, pending = null, dirty = false, timer = null, hidden = false, music = true;
+  function mode(m) { music = m !== 'street'; if (eng) { try { eng.setMusic(music); } catch (e) {} } }
   function supported() { return !!AC; }
   function later(fn, ms) { if (timer) clearTimeout(timer); timer = setTimeout(function () { timer = null; fn(); }, ms); }
   function wake() {
@@ -477,7 +492,7 @@ SOUND = (function () {
     if (!AC) return;
     keepAwake(true);
     try {
-      if (!ctx) { try { ctx = new AC({ latencyHint: 'playback' }); } catch (e) { ctx = new AC(); } eng = Engine(ctx, ctx.destination); }
+      if (!ctx) { try { ctx = new AC({ latencyHint: 'playback' }); } catch (e) { ctx = new AC(); } eng = Engine(ctx, ctx.destination); eng.setMusic(music); }
     } catch (e) { ctx = null; eng = null; return; }
     on = true; hidden = typeof document !== 'undefined' && document.hidden;
     if (!eng.cur) dirty = true;
@@ -503,5 +518,5 @@ SOUND = (function () {
       if (hidden) hush(0.5, function () { return hidden || !on; }); else wake();
     });
   }
-  return { supported: supported, start: start, stop: stop, enter: enter, tick: tick, state: function () { return !ctx ? 'failed' : ctx.state; }, _Engine: Engine, _profile: profile, _stats: function () { return eng ? eng.stats() : null; }, _ctx: function () { return ctx; } };
+  return { supported: supported, start: start, stop: stop, mode: mode, enter: enter, tick: tick, state: function () { return !ctx ? 'failed' : ctx.state; }, _Engine: Engine, _profile: profile, _stats: function () { return eng ? eng.stats() : null; }, _ctx: function () { return ctx; } };
 })();

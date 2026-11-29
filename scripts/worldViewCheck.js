@@ -157,6 +157,24 @@ function checkWorldView(build, sources, engine, secondBuild, reports = []) {
     }
     if (nLock) reports.push(`CLUB ${Object.keys(club).length} clubs: ${nLock} lockers; ${nCard} cards matched to their folder's file; payroll lists matched to the ledger`);
   }
+  // The news choice: the file the page names is the small copy of a completed daily show, and the page says its week
+  // and length as that copy has them. Whether it is the newest delivered show is reported, not failed: the page is as
+  // fresh as its last publish.
+  {
+    const nw = build.data?.news;
+    if (nw) {
+      let N = null, have = null, last = null;
+      try { N = require('./worldViewNews.js'); have = N.cached(); last = N.latestShow(); } catch (e) { fail('news', nw.f, `the show's record could not be read: ${e.message}`); }
+      if (N) {
+        if (!have || have.file !== nw.f) fail('news', nw.f, 'the page names a show file the cache does not hold');
+        else {
+          if (nw.cycle !== Number(have.cycle) || nw.mins !== Math.round(have.secs / 60)) fail('news', nw.f, 'week or length does not match the copy');
+          const newest = last && N.newsName(last.manifest) === nw.f;
+          reports.push(`news: ${nw.f}, ${nw.mins} min, week ${nw.cycle}` + (newest ? ', the newest delivered show' : `, NOT the newest delivered show (${last ? N.newsName(last.manifest) : 'none on record'}): run scripts/worldViewNews.js`));
+        }
+      }
+    }
+  }
   // UNDOCKED (work list I6): the pilot shown for the ship in the sky is the pilot of the show's latest applied night up to
   // this week, by the show's own reader; named and given a role as the ledger has them; the line is that reader's own.
   {

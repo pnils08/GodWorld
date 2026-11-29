@@ -189,7 +189,7 @@ body.inside #top, body.inside #tags > :not(.itag) { display: none; }
   #top #keys #bMore[aria-expanded="true"] { background: var(--ink); color: var(--night); }
   #top #keys .x, #top #keys #bWalk, #top #keys #bHomes { display: none; grid-row: auto; grid-column: 1 / -1; text-align: left; padding: 15px 16px; font-size: 15px; border-top: 1px solid var(--edge); }
   #top #keys.open .x:not([hidden]), #top #keys.open #bWalk, #top #keys.open #bHomes:not([hidden]) { display: block; }
-  #top #keys .x[aria-pressed]::after { content: 'off'; float: right; color: var(--dim); }
+  #top #keys .x[aria-pressed]::after { content: 'off'; float: right; color: var(--dim); } #top #keys #bSound::after { content: none !important; }
   #top #keys .x[aria-pressed="true"] { color: var(--ink); } #top #keys .x[aria-pressed="true"]::after { content: 'on'; color: var(--gold); }
   /* walking: "Let it fly" takes Pause's place in the bar, so the way back is one tap */
   #keys.open { max-height: calc(100vh - 100px); overflow-y: auto; }
@@ -214,7 +214,7 @@ body.inside #top, body.inside #tags > :not(.itag) { display: none; }
     <button id="bPace" class="x" type="button">Pace: normal</button>
     <button id="bLabels" class="x" type="button">Names: on</button>
     <button id="bWords" class="x" type="button" aria-pressed="false">Their words</button>
-    <button id="bSound" class="x" type="button" aria-pressed="false" hidden>Sound</button>
+    <button id="bSound" class="x" type="button" aria-pressed="false" hidden>Sound: off</button>
   </div>
 </div>
 <div class="hud" id="bottom">
@@ -306,6 +306,7 @@ function withLine(p) {
 }
 var DBG = window.WV_DEBUG || null; // look-test hook: { cam: [x,y,z], look: [x,y,z], t0: seconds, hide: true, manual: true (the clock only moves on __wv.step(dt)), follow: { who: name or index, off: [x,y,z], aim: height } }
 if (DBG && DBG.hide) document.body.classList.add('bare');
+if (DBG) { window.__news = function () { return SND.el; }; window.__snd = function () { return SOUND; }; }
 if (DBG) window.__wv = { spotsAt: function () { var w = window.innerWidth, h = window.innerHeight; return inside.spots.map(function (sp) { IV.set(sp.x, sp.y, sp.z).project(camera); return [Math.round((IV.x * 0.5 + 0.5) * w), Math.round((-IV.y * 0.5 + 0.5) * h), +IV.z.toFixed(3)]; }); }, locker: function (i) { clubLocker(i); }, roster: function () { clubRoster(); }, goInside: function (bi, w) { goInside(bi, w); }, goHome: function (k, w) { goHome(k, w); }, goProg: function (ni, li, w) { var a = world.notes[ni]; goProg(a, a.nt.list[li], w); }, get inside() { return inside; }, get world() { return world; }, get camera() { return camera; }, get data() { return DATA; }, get state() { return { labels: labels, visiting: !!visiting, bizView: !!bizView, busy: busy, walking: walking }; }, WALK: WALK, home: function (hh) { openHome(hh); }, map: function () { $('bPlaces').click(); }, nums: function () { startNums(); }, note: function (i) { if (world && world.notes[i]) startNote(world.notes[i]); }, withLine: function (p) { return withLine(p); }, draw: function () { draw(); }, visit: function (id) { if (BYID[id]) startVisit(BYID[id].d); }, step: function (dt) { if (!world || busy) return false; step(dt); if (frame++ % 6 === 0) pickNames(); placeNames(); placeChaos(); placeNotes(); placeShip(); draw(); return true; } };
 var DEF = { wall: 'stucco', tone: [30, 0.15, 0.5], h: [4, 9], w: [6, 11], gap: [0.6, 2.1], lit: 0.45, fill: 'box', trees: 0, slope: 0, neon: 0, set: [] };
 
@@ -1604,7 +1605,33 @@ $('bWords').addEventListener('click', function () { words = !words; document.bod
 $('bPlay').addEventListener('click', function () { setPlay(!playing); });
 $('bNext').addEventListener('click', function () { go(cur + 1); });
 $('bHomes').addEventListener('click', function () { go(cur, 0, null, !blk); });
-if (SOUND && SOUND.supported && SOUND.supported()) { $('bSound').hidden = false; $('bSound').addEventListener('click', function () { var on = $('bSound').getAttribute('aria-pressed') !== 'true'; $('bSound').setAttribute('aria-pressed', on ? 'true' : 'false'); if (on) { SOUND.start(); setTimeout(function () { if ($('bSound').getAttribute('aria-pressed') === 'true' && SOUND.state && SOUND.state() !== 'running') $('hint').textContent = 'Sound is on but the browser is holding it. Check the volume and the ring/silent switch, then press Sound twice.'; }, 1800); } else { SOUND.stop(); if (!walking) $('hint').textContent = ''; } }); }
+// Sound: one button, four stops. Off; the place's music over its street; the street alone; the newsroom's latest daily
+// show (only when the build found its file: DATA.news). The show is a file beside the page, played by a plain audio
+// element started by the tap, never loaded before it; it keeps its place while another choice is on.
+var SND = { i: 0, el: null, names: ['Sound: off', 'Sound: music and street', 'Sound: street only', 'Sound: the news'] };
+function newsEl() {
+  if (SND.el) return SND.el;
+  var a = SND.el = new Audio(); a.preload = 'none'; a.src = DATA.news.f;
+  a.addEventListener('error', function () { if (SND.i === 3) { setSound(0); $('hint').textContent = 'The news show did not load here.'; } });
+  a.addEventListener('ended', function () { try { a.currentTime = 0; } catch (e) {} if (SND.i === 3) setSound(0); });
+  return a;
+}
+function setSound(i) {
+  var hasS = !!(SOUND && SOUND.supported && SOUND.supported()), n = DATA.news ? 4 : 3;
+  i = ((i % n) + n) % n; if (!hasS && (i === 1 || i === 2)) i = DATA.news ? 3 : 0;
+  var was = SND.i; SND.i = i;
+  $('bSound').textContent = SND.names[i]; $('bSound').setAttribute('aria-pressed', i ? 'true' : 'false');
+  if (SND.el && i !== 3) SND.el.pause();
+  if (i === 1 || i === 2) {
+    SOUND.mode(i === 2 ? 'street' : 'full');
+    if (was !== 1 && was !== 2) { SOUND.start(); setTimeout(function () { if ((SND.i === 1 || SND.i === 2) && SOUND.state && SOUND.state() !== 'running') $('hint').textContent = 'Sound is on but the browser is holding it. Check the volume and the ring/silent switch, then press Sound again until it comes back round.'; }, 1800); }
+  } else if (hasS && (was === 1 || was === 2)) SOUND.stop();
+  if (i === 3) {
+    var a = newsEl(), pr; $('hint').textContent = 'The newsroom’s latest show: week ' + DATA.news.cycle + ', ' + DATA.news.mins + ' minutes.';
+    try { pr = a.play(); if (pr && pr['catch']) pr['catch'](function () { if (SND.i === 3) { setSound(0); $('hint').textContent = 'The news show did not play here.'; } }); } catch (e) { setSound(0); $('hint').textContent = 'The news show did not play here.'; }
+  } else if (was === 3 || (!i && !walking)) $('hint').textContent = '';
+}
+if ((SOUND && SOUND.supported && SOUND.supported()) || DATA.news) { $('bSound').hidden = false; $('bSound').addEventListener('click', function () { setSound(SND.i + 1); }); }
 $('bPlaces').addEventListener('click', function () { closePeople(); var p = $('places'); p.hidden = !p.hidden; $('bPlaces').textContent = p.hidden ? 'Places' : 'Close'; if (!p.hidden) drawMap(); });
 // The overview map: the sim holds which neighborhoods border which (Neighborhood_Map.Adjacent), not where they
 // are, so this is a picture of that graph (DATA.map, laid out in build.js), not a street map. A circle is a

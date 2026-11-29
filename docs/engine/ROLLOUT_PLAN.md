@@ -83,6 +83,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | engine.365 | Arrests read right (builder 11-23/24): LIVE stage 78 @213, benched. Read C118 Sun 2026-11-29: incidents by residents, arrests, carry | live-observing | engine-sheet | [[../plans/2026-11-24-arrests-read-right]] |
 | engine.370 | More places, West Oakland first (builder 11-27): 8 minted, Blue Lantern moved in. Read C118 Sun 2026-11-29: Ruiz, Shaw minted as owners; Shaw paid by both | live-observing | engine-sheet | — |
 | engine.371 | Campus lines say what canon says: LIVE stage 91 @226, bench pair identical. Organic: the first of the six new lines in a fired week | live-observing | engine-sheet | [[../plans/2026-11-29-campus-lines-say-what-canon-says]] |
+| engine.372 | Sports lines say a result only when it happened; Oaks read basketball: LIVE stage 95 @230, benched. Read C118 Sun 2026-11-29: 0 A's result lines, Oaks lines | live-observing | research-build | output/production_log_run_cycle_c118_gaps.md G-EC82 |
 | infrastructure.19 | Oakland week flight: West Oakland as works, nights out built 11-29. Read C118 Sun 2026-11-29: first live First Friday on the page. Then work list I7 | live-observing | engine-sheet | [[../../world-view/README]] |
 ## 3. Now — being worked, one per terminal (in-progress)
 
@@ -95,7 +96,6 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | pipeline.110 | Role citizens wake as themselves (builder 11-10). 14 of 14 workers lean and live; next: media (reporter template); council on hold | in-progress | engine-sheet | [[../plans/2026-11-10-role-citizens-wake-as-themselves]] |
 | pipeline.113 | UNDOCKED: Nia and the pilots know the game (builder 11-21). Built, not flown; next: read the first flight after 11-21 (plan §Owed read) | in-progress | engine-sheet | [[../plans/2026-11-18-undocked-tells-its-nights-in-points]] |
 | pipeline.118 | City feed (builder 11-26): seeds lead 14 seat records (11-27). Open, his: the note a sports row carries — no engine row has one | in-progress | research-build | [[../plans/2026-11-26-city-feed]] |
-| engine.372 | Sports lines say a result only when it happened; Oaks read basketball, A's baseball (builder 11-29). Built, tests pass; agy review out; bench after engine-sheet | in-progress | research-build | output/production_log_run_cycle_c118_gaps.md G-EC82 |
 | pipeline.109 | Cron feedback reaches the builder: one list at boot + ops report and Varek journal repaired (builder 11-09/11-10). Next: read the digest at boot | in-progress | research-build | [[../plans/2026-11-10-cron-feedback-to-builder]] |
 | pipeline.108 | Daily news on the day's sources alone (builder 11-13). Fri 11-13 show read, plan Task 10. Next: his call on the read; Sat 11-14 weekly | in-progress | research-build | [[../plans/2026-11-09-daily-news-articles-as-sources]] |
 | pipeline.101 | Daily news: evening write wake date fixed (builder 11-04), NotebookLM page written. Next: confirm the 11-04 18:15 wake writes and gates | in-progress | research-build | [[../reference/NotebookLM]] §Change log |

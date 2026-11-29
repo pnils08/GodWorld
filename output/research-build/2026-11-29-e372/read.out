@@ -1,0 +1,31 @@
+◇ injected env (33) from ../.config/godworld/.env // tip: ⌘ suppress logs { quiet: true }
+bench cycleCount 118 | reading Cycle 118
+LifeHistory_Log rows this Cycle 3387 | Oaks citizens 10
+ok   P1 "third straight win" 0
+ok   P1 "around a day game" 0
+ok   P1 "ninth inning on the porch radio" 0
+ok   P1 "A’s playoff chances" 0
+ok   P1 "the A's series from the press box" 0
+ok   P1 "dugout" 0
+FAIL P2 Oaks lines 62, baseball-worded 1
+      POP-01024 Daily-Family-Up-M|source:familyLife|auth:es-1125|dial:family:up:M|act:game|at:field|at:court|shared:both|firstFriday|sportsSeason:early-season|with:friend|bond:called|place:PRG-002|when:afternoon|contactPopId:POP-00899|neighborhood:KONO :: stood at the fence with Lucinda Tanaka for a Saturday game at Vinnie Keane Firehouse 29 West Oakland Baseball Academy
+info Oaks basketball-worded lines 2
+       Sports-Played :: told the family it was fine over dinner, and everyone let the lie stand — unable to let the night go
+       Sports-Composure-Down-M :: read one headline, put the phone in a drawer, and left it there
+       Sports-Played :: sat in the driveway a while before going in — short with everyone and sorry about it by morning
+       Sports-Composure-Down-M :: let the family carry dinner and said almost nothing
+       Sports-Played :: stayed up rewatching two plays that will not matter to anyone else — short with everyone and sorry about it by
+       Sports-Composure-Down-M :: read one headline, put the phone in a drawer, and left it there
+       Sports-Played :: stayed up rewatching two plays that will not matter to anyone else — short with everyone and sorry about it by
+       Sports-Composure-Down-M :: let the family carry dinner and said almost nothing
+info "followed the Oaks from press row" 1
+info "Oaks bench during a timeout" 0
+info "Oaks pull off a last-minute play" 0
+info "riding the high from last night's win" 7
+info "game replay on the bar tv" 17
+info "recap of last night's game" 32
+info "bench depth" 12
+info "starting five for the Oaks" 10
+info "Civis Systems Field livestream" 10
+ok   P3 Engine_Errors rows naming C118: 0
+READ FAIL 1

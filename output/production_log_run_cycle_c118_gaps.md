@@ -21,3 +21,4 @@
   - F4 fixed: newsroom lines follow each club's own season (Oaks press-row lines added, "series" made neutral), and the Oaks unlock the basketball TV. The A's-universe "baseball season" lines left alone: 0 written since C110 (their admission gate drops them).
   - F5 fixed: every game-night write goes through the sport swap. F6 fixed: no sports week means the run terms are null and fail closed.
   - Sheet rows: 1160 "Oaks pull off a last-minute play" takes `oaksstreak>0`, not `oaksplayed` (the line states a win). Left as a note: a MOOD fragment can fill a team line, so "bought a new A's jersey and still riding the high from last night's win" can compose in an Oaks-win week.
+- engine.372 LIVE stage 95 @230 (builder 2026-11-29: "academy line is fine, push it now"). Bench C118 PASS; Event_Content_Ledger 13 cells on live. Read at C118: 0 A's result lines, Oaks lines in basketball.

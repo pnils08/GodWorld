@@ -1,0 +1,3 @@
+engine.372 bench read 2026-11-29: C118 fire PASS 186 s, 0 Engine_Errors rows; P1 PASS, P3 PASS.
+P2: one hit, POP-01024 (Oaks SF) at a Saturday game at Vinnie Keane Firehouse 29 West Oakland Baseball Academy (a familyLife line at PRG-002).
+Builder 2026-11-29: "academy line is fine, push it now". P2 ruled PASS by the builder.

@@ -192,6 +192,14 @@ Keep: the ten methods as his own craft (he picks), rate arithmetic, sourcing (ev
 3. **Morning model.** Today DeepSeek plans and interviews, Luna writes. Mold: Luna for W1. Call: Luna?
 - To remove when wired: the scored list, SIMON_APPROACH's add-nothing clause, the SIMON STANCE block and bag paste, the package purpose's prohibitions.
 
+
+**The molds answer the calls (builder 2026-11-29: "I think Selena is "Anthony" type and Talia was the "P Slayer" type. So if we are following the molds of what's built I'm not sure I'm following your questions on these 4 you did").** The "Call:" lines above for these four were questions the built seats already settle; they are superseded by:
+- **Selena = Anthony's mold on the Oaks.** `makeSportsRecord` with the Oaks, colleagues on, no people list (records, no interviews); Anthony's tools with the Oaks per-game sheet (Oaks_Roster) in the place As_Player_Data holds for him, Gridiron's Jade Soy, her memory; morning on her writer's model (Luna), thinking as Anthony's. Talia = P Slayer's mold on the Oaks (live).
+- **Marbury = Anthony's mold on the A's**, his data lens: the A's, colleagues on, no people list, the team cards (seatDossier), his own pick of player, Sonnet mornings. Bio by the bio rule (2026-11-25): deep history only; the row's BirthYear 1994 stands and the bio's "Born 1984" / "forty years" go.
+- **Tanya = Talia's mold on the A's** (the clubhouse is her room as the street is Talia's): the A's, colleagues on, people on, her own picks of whom to ask, writer tools, her memory; morning on her writer's model as pipeline.119 rules for the Grok seats.
+- **Simon = Hal's mold** (the long form, records, colleagues on) with interviews kept as his named sourcing has them; the A's as his voice file says, Luna mornings.
+- Bios: Tanya's and Simon's are empty; per the mold they are drafted from the voice Essence and their printed pieces, as Talia's was, and shown at wiring.
+
 ## Acceptance
 
 1. Sharon's live writer prompt holds only the five parts above — proven by the printed prompt of her first live wake after the switch.
@@ -234,6 +242,8 @@ Keep: the ten methods as his own craft (he picks), rate arithmetic, sourcing (ev
 
 
 ## Changelog
+
+- 2026-11-29 — Builder: Selena is Anthony's type, Talia P Slayer's; the overnight calls were questions the molds answer. Resolved by mold under §The molds answer the calls; Selena's draft gets Oaks_Roster on her sheet list.
 
 - 2026-11-29 (overnight ticks, morning summary for the builder) — The last four seats are read and drafted, nothing wired: `SEAT.draft.md` for Selena, Marbury, Tanya and Simon, each seat's three calls under its section above. The questions waiting on you: Selena — her colleagues' Oaks pieces in front of her, Oaks_Roster on her sheet list, Luna mornings; Marbury — his row's bio says born 1984 against BirthYear 1994, his own pick of player, Sonnet mornings; Tanya — an empty bio, A's only or the Oaks clubhouse too, writer tools, mornings wait on pipeline.119; Simon — an empty bio, the A's, the Oaks or both, writer tools, Luna mornings. On your three calls per seat the wiring follows the mold (slice, package, writer, tests, test day).
 

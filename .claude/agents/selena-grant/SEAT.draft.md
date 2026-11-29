@@ -20,5 +20,5 @@ Your tools:
 - memory_recall(query?): your own memory — the threads you are carrying, what you called and when
 - canon_recall(query): what the Tribune has already published on a person, place or topic
 - canon_search(query): the archive and prior coverage, your Chicago years among it
-- sheet_read(tab, match?): Oakland_Sports_Feed, Business_Ledger, Neighborhood_Map
+- sheet_read(tab, match?): Oakland_Sports_Feed and Oaks_Roster, the Oaks' per-game lines
 - ask_worker(office, question): GRIDIRON is Oakland's sports data house under contract to the A's and the Oaks — Jade Soy holds the Oaks, the per-game lines among it; the city's workers answer for their own records

@@ -777,7 +777,7 @@ function callOpenRouterRaw(payloadObj, opts) {
 const OPENROUTER_TOOLS = [
   { type: 'function', function: { name: 'canon_search', description: 'Ranked keyword search across the city records on disk — published editions, citizens, businesses, world summaries, staged past work. Use for canon depth and prior coverage.', parameters: { type: 'object', properties: { query: { type: 'string', description: 'keywords, e.g. "Fruitvale transit"' } }, required: ['query'] } } },
   { type: 'function', function: { name: 'citizen_lookup', description: 'Exact citizen lookup in the simulation ledger by name. Returns the canonical profile (role, neighborhood, birth year) — these facts are immutable.', parameters: { type: 'object', properties: { name: { type: 'string', description: 'full name, e.g. "Lucia Polito"' }, thread: { type: 'boolean', description: 'optional: also return the person\'s life-history entries from the ledger, oldest first' } }, required: ['name'] } } },
-  { type: 'function', function: { name: 'sheet_read', description: 'Read a bounded slice of one allowlisted live city sheet: Initiative_Tracker, Neighborhood_Map, Oakland_Sports_Feed, Civic_Office_Ledger, Faith_Organizations, Faith_Ledger, Business_Ledger, Transit_Metrics, Neighborhood_Demographics, Care_Justice_Census, Community_Programs, Crime_Metrics.', parameters: { type: 'object', properties: { tab: { type: 'string' }, match: { type: 'string', description: 'optional: return only the rows that name this term (an initiative, office or neighborhood), plus the header' } }, required: ['tab'] } } }
+  { type: 'function', function: { name: 'sheet_read', description: 'Read a bounded slice of one allowlisted live city sheet: Initiative_Tracker, Neighborhood_Map, Oakland_Sports_Feed, Civic_Office_Ledger, Faith_Organizations, Faith_Ledger, Business_Ledger, Transit_Metrics, Neighborhood_Demographics, Care_Justice_Census, Community_Programs, Crime_Metrics' + (TEST_SEAT ? ', Cultural_Ledger, City_Treasury, and by match (a name or POPID) Simulation_Ledger, Household_Ledger, LifeHistory_Log' : '') + '.', parameters: { type: 'object', properties: { tab: { type: 'string' }, match: { type: 'string', description: 'optional: return only the rows that name this term (an initiative, office or neighborhood), plus the header' } }, required: ['tab'] } } }
 ];
 // pipeline.76 — the stats surface: a dossier player's season lines and the rates worked in code,
 // the same lines and arithmetic as the data-desk slice (buildMarburySlice), so the memo still
@@ -1040,11 +1040,17 @@ async function toolSheetRead(input, opts) {
     // nothing would print an absence the sheet does not hold. A miss is stated as a miss.
     const match = String(input.match || '').trim().toLowerCase();
     if (match) {
-      const rows = data.slice(1).filter(r => r.join(' ').toLowerCase().includes(match));
+      // on the people tabs a row that IS the person (a cell equal to the name or POPID, or First+Last) comes before rows that
+      // only mention them — a ledger read for "Mark Aitken" led with another citizen whose history names him, and his own
+      // row (First "Mark", Last "Aitken" in separate cells) never matched at all
+      const own = r => SHEET_READ_MATCH_ONLY.includes(tab) && (r.some(v => String(v).trim().toLowerCase() === match) ||
+        r.slice(0, 6).map(v => String(v).trim().toLowerCase()).filter(Boolean).join(' ').includes(match.replace(/\s+/g, ' ')));
+      const rows = data.slice(1).filter(r => r.join(' ').toLowerCase().includes(match) || own(r));
       if (!rows.length) return 'no row in ' + tab + ' names "' + input.match + '" (' + Math.max(0, data.length - 1) + ' rows read)';
       // append-ordered tabs: the newest rows are the last ones. pipeline.121: taken newest-first inside the budget,
       // so the cap never drops the newest match (the feed's C117 Aitken signing was cut off the end).
-      const shownRows = newestWithin(data[0].join(' | '), rows.slice(-12).map(r => r.join(' | ')), 12);
+      const ordered = rows.filter(r => !own(r)).concat(rows.filter(own));   // own rows last, so the newest-first fill keeps them
+      const shownRows = newestWithin(data[0].join(' | '), ordered.slice(-12).map(r => r.join(' | ')), 12);
       const more = rows.length > shownRows.length ? '\n(' + shownRows.length + ' newest of ' + rows.length + ' rows naming "' + input.match + '")' : '';
       return cap([data[0].join(' | ')].concat(shownRows).join('\n'), 6000) + more;
     }

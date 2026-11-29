@@ -136,6 +136,10 @@ function stripTitle_(n) {
 
 var reporterToDomain = {};
 var unknownBeats = [];
+// A roster reporter whose beat is no Domain_Tracker column (C117: Farrah Del
+// Rio, OPINION): their pieces are left unrated and named. One such seat used
+// to stop the whole run, and the week's ratings for every other desk with it.
+var unratedReporters = {};
 Object.keys(personaMap).forEach(function (slug) {
   if (slug.charAt(0) === '_') return;
   var row = personaMap[slug] || {};
@@ -144,6 +148,8 @@ Object.keys(personaMap).forEach(function (slug) {
   var domain = BEAT_DOMAIN_ALIAS[beat] || beat;
   if (DOMAIN_TRACKER_COLUMNS.indexOf(domain) === -1) {
     unknownBeats.push(row.name + ' -> ' + beat);
+    unratedReporters[normaliseName_(row.name)] = beat;
+    unratedReporters[stripTitle_(row.name)] = beat;
     return;
   }
   reporterToDomain[normaliseName_(row.name)] = domain;
@@ -153,10 +159,23 @@ Object.keys(personaMap).forEach(function (slug) {
 // A beat that is not a Domain_Tracker column would be written to the sheet and
 // then silently take DEFAULT_RULE in the engine. Refuse rather than write it.
 if (unknownBeats.length) {
-  console.error('FAIL: persona-map.json beatDomain(s) are not Domain_Tracker columns and have no alias:');
+  console.error('UNRATED SEAT(S): persona-map.json beatDomain is not a Domain_Tracker column and has no alias:');
   unknownBeats.forEach(function (u) { console.error('  ' + u); });
-  console.error('  Add a Domain_Tracker column or a BEAT_DOMAIN_ALIAS entry in ' + __filename);
-  process.exit(2);
+  console.error('  Their pieces are not rated this run; every other desk is. To rate them, add a');
+  console.error('  Domain_Tracker column or a BEAT_DOMAIN_ALIAS entry in ' + __filename);
+}
+
+function unratedBeatFor_(reporter) {
+  var n = normaliseName_(reporter);
+  if (!n) return null;
+  if (unratedReporters[n]) return unratedReporters[n];
+  var st = stripTitle_(reporter);
+  if (unratedReporters[st]) return unratedReporters[st];
+  var hit = null;
+  Object.keys(unratedReporters).forEach(function (name) {
+    if (name && n.indexOf(name) !== -1) hit = unratedReporters[name];
+  });
+  return hit;
 }
 
 // Resolve a byline to its beat domain. Tries the full byline, then the
@@ -403,6 +422,7 @@ var domainData = {};
 // "resolved" from "everything fell to the default", and the operator can see it.
 var resolutionCounts = {};
 var unresolvedArticles = [];
+var unratedArticles = [];
 
 for (var a = 0; a < articles.length; a++) {
   var art = articles[a];
@@ -429,6 +449,15 @@ for (var a = 0; a < articles.length; a++) {
   if (!domains) {
     var beat = domainForReporter_(art.reporter);
     if (beat) { domains = [beat]; resolvedBy = 'reporter'; }
+  }
+
+  if (!domains && unratedBeatFor_(art.reporter)) {
+    // A roster reporter on a beat with no domain: named, never filed under
+    // another desk's domain.
+    resolutionCounts.unrated = (resolutionCounts.unrated || 0) + 1;
+    unratedArticles.push((art.reporter || '') + ' [' + unratedBeatFor_(art.reporter) + '] — "' + String(art.headline || '').slice(0, 40) + '"');
+    art.resolvedBy = 'unrated';
+    continue;
   }
 
   if (!domains) {
@@ -555,8 +584,10 @@ console.log('  unresolved:        ' + (resolutionCounts.default || 0));
 if (unresolvedArticles.length) {
   unresolvedArticles.forEach(function (u) { console.log('    ! ' + u); });
 }
+console.log('  unrated (beat has no domain): ' + (resolutionCounts.unrated || 0));
+unratedArticles.forEach(function (u) { console.log('    ! ' + u); });
 
-if ((resolutionCounts.default || 0) === articles.length) {
+if ((resolutionCounts.default || 0) + (resolutionCounts.unrated || 0) === articles.length) {
   console.error('\nFAIL: ' + articles.length + ' article(s) found, 0 resolved to a domain.');
   console.error('  Every article fell to the COMMUNITY default, which would write one');
   console.error('  meaningless rating and no per-domain signal at all.');

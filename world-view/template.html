@@ -1097,7 +1097,7 @@ function build(idx, onBlk) {
       var bg2 = new THREE.BufferGeometry(); bg2.setAttribute('position', new THREE.BufferAttribute(new Float32Array(bulbP), 3)); bg2.setAttribute('color', new THREE.BufferAttribute(new Float32Array(bulbC), 3));
       var bulbM = new THREE.PointsMaterial({ map: canvasTex(64, 64, function (g) { var q = g.createRadialGradient(32, 32, 0, 32, 32, 32); q.addColorStop(0, 'rgba(255,255,255,1)'); q.addColorStop(0.42, 'rgba(255,255,255,1)'); q.addColorStop(0.6, 'rgba(255,255,255,.35)'); q.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = q; g.fillRect(0, 0, 64, 64); }), vertexColors: true, size: ND.bulb, transparent: true, opacity: 1, depthWrite: false, fog: false });
       /* a bulb never draws bigger than ND.cap pixels: the flight passes within half a metre of some, and an uncapped one filled the screen as it went by */
-      bulbM.onBeforeCompile = function (sh) { sh.vertexShader = sh.vertexShader.replace('#include <logdepthbuf_vertex>', 'gl_PointSize = min(gl_PointSize, ' + (ND.cap * Math.min(2, window.devicePixelRatio || 1)).toFixed(1) + ');\n#include <logdepthbuf_vertex>'); };
+      bulbM.onBeforeCompile = function (sh) { sh.vertexShader = sh.vertexShader.replace('#include <logdepthbuf_vertex>', 'gl_PointSize = min(gl_PointSize, ' + (ND.cap * renderer.getPixelRatio()).toFixed(1) + ');\n#include <logdepthbuf_vertex>'); };
       root.add(new THREE.Points(bg2, bulbM));
     }
     if (wire.length) { var wg = new THREE.BufferGeometry(); wg.setAttribute('position', new THREE.BufferAttribute(new Float32Array(wire), 3)); root.add(new THREE.LineSegments(wg, new THREE.LineBasicMaterial({ color: 0x3a3340 }))); }

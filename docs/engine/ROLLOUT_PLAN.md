@@ -83,6 +83,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | engine.364 | Hospital record reads right (builder 11-23): LIVE stage 77 @212, benched. Read C118 Sun 2026-11-29: carry starts at rounding, stamp | live-observing | engine-sheet | [[../plans/2026-11-23-hospital-record-reads-right]] |
 | engine.365 | Arrests read right (builder 11-23/24): LIVE stage 78 @213, benched. Read C118 Sun 2026-11-29: incidents by residents, arrests, carry | live-observing | engine-sheet | [[../plans/2026-11-24-arrests-read-right]] |
 | engine.370 | More places, West Oakland first (builder 11-27): 8 minted, Blue Lantern moved in. Read C118 Sun 2026-11-29: Ruiz, Shaw minted as owners; Shaw paid by both | live-observing | engine-sheet | — |
+| infrastructure.19 | Oakland week flight: West Oakland as works, nights out built 11-29. Read C118 Sun 2026-11-29: first live First Friday on the page. Then work list I7 | live-observing | engine-sheet | [[../../world-view/README]] |
 ## 3. Now — being worked, one per terminal (in-progress)
 
 | # | Item | State | Terminal | Pointer |
@@ -98,7 +99,6 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | pipeline.108 | Daily news on the day's sources alone (builder 11-13). Fri 11-13 show read, plan Task 10. Next: his call on the read; Sat 11-14 weekly | in-progress | research-build | [[../plans/2026-11-09-daily-news-articles-as-sources]] |
 | pipeline.101 | Daily news: evening write wake date fixed (builder 11-04), NotebookLM page written. Next: confirm the 11-04 18:15 wake writes and gates | in-progress | research-build | [[../reference/NotebookLM]] §Change log |
 | pipeline.89 | Every journalist picks (builder 10-25: "All journalists should pick, they are AI"): every wake package gets the live tools the 3 tool seats have, the slice is a tip sheet not the assignment, Rhea is off every path; Ines first, same cut on all 28. First run 2026-10-28 | in-progress | research-build | [[../plans/2026-10-11-media-extension]] §pipeline.89 |
-| infrastructure.19 | Oakland week flight made lifelike. Read on the C118 page: the first live First Friday. Next: README §The work list (builder 11-27) | in-progress | engine-sheet | [[../../world-view/README]] |
 | engine.350 | Lines move a dial by what they say: Task 15 LIVE (stage 63). Task 16 re-ruled 11-21 (faith like school), unbuilt. Read C117 Sun 2026-11-22 | in-progress | research-build | [[../plans/2026-11-16-every-saved-word-reaches-the-dials]] |
 | pipeline.114 | Flagged piece back to its writer: built, reverted 11-20 before live — the gate calls a real page quote fabricated. Next: the gate reads the citizen's page | in-progress | research-build | [[../plans/2026-11-20-flagged-piece-back-to-its-writer]] |
 

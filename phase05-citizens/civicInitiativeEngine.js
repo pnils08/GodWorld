@@ -146,6 +146,7 @@ function civicTrackerUnreadable_(rows, ix) {
     var st = String(row[ix.status] == null ? '' : row[ix.status]).trim().toLowerCase();
     if (!CIVIC_TRACKER_STATUS_[st]) bad.push({ row: v, text: key + ': Status ' + show(row[ix.status]) });
     if (!civicCycleCell_(row[ix.voteCycle]).ok) bad.push({ row: v, text: key + ': VoteCycle ' + show(row[ix.voteCycle]) });
+    if (ix.renewVote >= 0 && !civicCycleCell_(row[ix.renewVote]).ok) bad.push({ row: v, text: key + ': RenewalVoteCycle ' + show(row[ix.renewVote]) });
     if (CIVIC_TRACKER_OPEN_STATUS_[st]) {
       var ty = String(row[ix.type] == null ? '' : row[ix.type]).trim().toLowerCase();
       if (ty && !CIVIC_TRACKER_TYPE_[ty]) bad.push({ row: v, text: key + ': Type ' + show(row[ix.type]) });
@@ -327,7 +328,7 @@ function runCivicInitiativeEngine_(ctx) {
   var unreadableRow = {};
   var badCells = civicTrackerUnreadable_(rows, {
     id: iID, name: iName, status: iStatus, type: iType, voteCycle: iVoteCycle, overrideVoteCycle: iOverrideVoteCycle,
-    policyDomain: iPolicyDomain
+    policyDomain: iPolicyDomain, renewVote: idx('RenewalVoteCycle')
   });
   for (var bc = 0; bc < badCells.length; bc++) {
     unreadableRow[badCells[bc].row] = true;
@@ -545,6 +546,16 @@ function runCivicInitiativeEngine_(ctx) {
         result = resolveCouncilVote_(ctx, row, header, body.state, sentiment, swingInfo, demoContext, rng, body.opts);
       }
       
+      // A council pass goes to the veto roll, which reads the margin off the counts.
+      // A pass without them is not written: the row stays as it was, says so on
+      // Engine_Errors, and the loop goes on — nothing is half-recorded, nothing stops.
+      if (result && CIVIC_TRACKER_BODY_VOTE_TYPE_[type] && result.outcome === 'PASSED' && !result.board &&
+          !(typeof result.yesVotes === 'number' && typeof result.noVotes === 'number' && isFinite(result.yesVotes) && isFinite(result.noVotes))) {
+        var countsErr = new Error('civicInitiativeEngine: ' + initId + ' passed with no yes/no counts on the vote result — not recorded this fire');
+        if (typeof logEngineError_ === 'function') logEngineError_(ctx, 'Phase5-Initiatives', countsErr); else Logger.log(countsErr.message);
+        continue;
+      }
+
       // Update row with result
       if (result) {
         row[iStatus] = result.status;
@@ -757,7 +768,7 @@ function runCivicInitiativeEngine_(ctx) {
       if (unreadableRow[rr]) continue;
       // Due or overdue: a missed fire must not strand a staged vote (the Node
       // gate refuses a non-forward stage, so a past cycle can only be a skip).
-      var rVoteCycle = Number(rRow[iRenewVote]) || 0;
+      var rVoteCycle = civicCycleCell_(rRow[iRenewVote]).n;   // an unreadable cell: the row was skipped above
       if (!rVoteCycle || rVoteCycle > cycle) continue;
       if (String(rRow[iRenewOut] == null ? '' : rRow[iRenewOut]).trim() !== '') continue;
       var rName = String(rRow[iName] || 'Unknown Initiative');
@@ -2823,11 +2834,7 @@ function checkMayoralVeto_(ctx, row, header, voteResult, rng) {
   var mayorApproval = councilState.mayor.approval || 65;  // Default if not set
   // civic.51: the margin was NaN on every council pass since the veto was written
   // (the result carried the count as a string only), so the wide-margin deterrent
-  // below never applied. A result without both counts stops the phase.
-  if (!voteResult || typeof voteResult.yesVotes !== 'number' || typeof voteResult.noVotes !== 'number' ||
-      !isFinite(voteResult.yesVotes) || !isFinite(voteResult.noVotes)) {
-    throw new Error('civicInitiativeEngine.checkMayoralVeto_: vote result carries no yes/no counts (' + name + ')');
-  }
+  // below never applied. The one caller checks both counts before it calls.
   var voteMargin = voteResult.yesVotes - voteResult.noVotes;
 
   // Extract public support if available (will be used in Week 2 town halls)

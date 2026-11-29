@@ -546,14 +546,14 @@ function applyGameNightMoments_(ctx) {
       }
       var text;
       if (route.pool) {
-        text = pick(SPORTS_NAMED_POOLS[route.pool]);
+        text = sportLineFor_(pick(SPORTS_NAMED_POOLS[route.pool]), team);
       } else {
         // engine.331 (codex diff review F1): ONE draw picks the line and, from its fractional remainder
         // (uniform, independent of the line index), the mood clause — the shared stream every later Phase 5
         // roll reads is the same whether the mood cell is blank or not, so the mood is text only.
         var nightPool = GAME_NIGHT_POOLS[gameNightBucket_(entry, weeks[team] ? weeks[team].hotCold : '')];
         var nightPos = rng() * nightPool.length;
-        text = nightPool[Math.floor(nightPos)];
+        text = sportLineFor_(nightPool[Math.floor(nightPos)], team);
         var moodPool = gameNightMoodLookup_(GAME_NIGHT_MOOD_CLAUSES_, entry.playerMood);
         if (moodPool) text += ' — ' + moodPool[Math.floor((nightPos - Math.floor(nightPos)) * moodPool.length)];
       }
@@ -577,11 +577,11 @@ function applyGameNightMoments_(ctx) {
           else if (typeof Logger !== 'undefined') Logger.log('applyGameNightMoments_: retirement row on ' + who + ' left alone (' + rt + '), cycle ' + cycle);
         } else if (word === 'injury') {
           var inj = sportsInjure_(ctx, rows[ri], cols, team, cycle, entry, String(rows[ri][iPop]), who);
-          write(ri, 'Sports-Injured', pick(SPORTS_NAMED_POOLS.injured), 'Sports-Injured' + tagTail);
+          write(ri, 'Sports-Injured', sportLineFor_(pick(SPORTS_NAMED_POOLS.injured), team), 'Sports-Injured' + tagTail);
           counts.injured++; milestoneDetail.push('injury (' + inj + '): ' + who);
         } else {
           var ret = sportsReturn_(ctx, rows[ri], cols, cycle, String(rows[ri][iPop]), who);
-          write(ri, SPORTS_TRIGGER_TAGS_.injuryReturn, pick(SPORTS_TRIGGER_POOLS_.injuryReturn), SPORTS_TRIGGER_TAGS_.injuryReturn + tagTail);
+          write(ri, SPORTS_TRIGGER_TAGS_.injuryReturn, sportLineFor_(pick(SPORTS_TRIGGER_POOLS_.injuryReturn), team), SPORTS_TRIGGER_TAGS_.injuryReturn + tagTail);
           counts.returned++; milestoneDetail.push('injury-return (' + ret + '): ' + who);
         }
       } else if (routeKey === 'hook') {

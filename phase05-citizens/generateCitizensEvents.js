@@ -472,25 +472,34 @@ function folkMemoryScopes_(memory, pop, hood, cycle, dialCell, bonds) {
 }
 
 // The content-ledger club scopes (loadEventContentLedger.js DSL asstreak / oaksstreak / clubwon / asseason /
-// asplayed / oaksplayed / clubplayed), both read in Phase 2 (applySportsSeason_): the run each club is on
-// after its last game row this Cycle (markSportsStreakHeadline_ sets streakRun) — a W run is +n, an L run
-// -n, a week with no game or no Streak typed 0, so "the A's third straight win" (asstreak=3) is offered only
-// in a week the A's are on W3; a game played this Cycle (S.sportsWeek g > 0); the A's in season
-// (S.sportsSeasonByTeam["A's"] set and not off-season — a week with no A's row is not a season week). Pure.
+// asplayed / oaksplayed / clubplayed), all read in Phase 2 (applySportsSeason_). The run: the Streak on the club's
+// last game row this Cycle (S.sportsWeek[team].lastGameRun, WeekRecord typed or not) — a W run is +n, an L run -n,
+// so "the A's third straight win" (asstreak=3) is offered only in a week the A's are on W3. A run the week's own
+// record contradicts (a W run in a week with no win, an L run with no loss — agy review F1) is no run: 0. A week with
+// no game is 0. Played: S.sportsWeek g > 0. In season: S.sportsSeasonByTeam["A's"] set and not off-season (a week
+// with no A's row is not a season week — feed law, no carry). No sports week at all (Phase 2 empty or failed): the
+// run terms are null, so every run term fails closed, and the flags are false (agy review F6). Pure.
 function clubStreakScopes_(weeks, seasonByTeam) {
   function run(wk) {
-    if (!wk || !(wk.g > 0) || !wk.streakRun || !(wk.streakRun.n > 0)) return 0;
-    return wk.streakRun.dir === 'W' ? wk.streakRun.n : (wk.streakRun.dir === 'L' ? -wk.streakRun.n : 0);
+    if (!wk || !(wk.g > 0)) return 0;
+    var r = wk.lastGameRun;
+    if (!r || !(r.n > 0)) return 0;
+    if (r.dir === 'W') return wk.w > 0 ? r.n : 0;
+    if (r.dir === 'L') return wk.l > 0 ? -r.n : 0;
+    return 0;
   }
   function played(wk) { return !!(wk && wk.g > 0); }
-  var w = weeks || {}, sb = seasonByTeam || {};
-  var as = run(w["A's"]), oaks = run(w.Oaks);
+  if (!weeks) {
+    return { asstreak: null, oaksstreak: null, clubwon: false, asseason: false, asplayed: false, oaksplayed: false, clubplayed: false };
+  }
+  var sb = seasonByTeam || {};
+  var as = run(weeks["A's"]), oaks = run(weeks.Oaks);
   var asPhase = String(sb["A's"] || '').trim().toLowerCase();
   return {
     asstreak: as, oaksstreak: oaks, clubwon: as > 0 || oaks > 0,
     asseason: !!asPhase && asPhase !== 'off-season',
-    asplayed: played(w["A's"]), oaksplayed: played(w.Oaks),
-    clubplayed: played(w["A's"]) || played(w.Oaks)
+    asplayed: played(weeks["A's"]), oaksplayed: played(weeks.Oaks),
+    clubplayed: played(weeks["A's"]) || played(weeks.Oaks)
   };
 }
 

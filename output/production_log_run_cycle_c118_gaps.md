@@ -13,3 +13,10 @@
 - F5 `checkMayoralVeto_`: `voteMargin = voteResult.yesVotes - voteResult.noVotes`, and `resolveCouncilVote_` returns `voteCount` only — the margin is NaN and the wide-margin veto deterrent never applies. Every council pass since the veto was built rolled the veto without it.
 - F4 (the bench read's weak checks: Engine_Errors printed not compared, the log line optional, the note test loose) — the four values were read from `read-full.out` by eye: errors 10 = 10, `vote held now` 1, `Votes: 1`, nine seats in the note.
 
+- engine.372 built (builder 2026-11-29: "Add the conditions, make sure oaks is a basketball team and A's and baseball team in their events, have agy adverse review it"). agy review `docs/for-claude-review/2026-11-29-agy-engine372-review.md` (SHIP-WITH-FIXES), each finding checked against the code:
+  - F1 real (live feed: C110 A's and C116 Oaks game rows with a blank WeekRecord): fixed — the run terms read the week's last game row (`lastGameRun`, Phase 2), and a run the week's own record contradicts is 0. The headline streak is unchanged.
+  - F2 is how the feed already works: no carry from earlier weeks, and the last row wins. A week with no A's row reads not-in-season, so the line stays quiet. Not changed.
+  - F3 fixed: the game-mode player pools are under test. The two-club GM is employed by the A's and keeps the A's wording.
+  - F4 fixed: newsroom lines follow each club's own season (Oaks press-row lines added, "series" made neutral), and the Oaks unlock the basketball TV. The A's-universe "baseball season" lines left alone: 0 written since C110 (their admission gate drops them).
+  - F5 fixed: every game-night write goes through the sport swap. F6 fixed: no sports week means the run terms are null and fail closed.
+  - Sheet rows: 1160 "Oaks pull off a last-minute play" takes `oaksstreak>0`, not `oaksplayed` (the line states a win). Left as a note: a MOOD fragment can fill a team line, so "bought a new A's jersey and still riding the high from last night's win" can compose in an Oaks-win week.

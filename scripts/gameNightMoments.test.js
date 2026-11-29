@@ -480,4 +480,35 @@ assert.strictEqual(rowOf(r7h, 'POP-00001')[c7('ClockMode')], 'GAME');
   });
 }
 
+// engine.372 (agy review F3): the game-mode player pools — every Oaks swap key is a pool line, and no line an
+// Oaks player can draw from the player pools carries a baseball word after the swap.
+{
+  const gsrc = fs.readFileSync(path.join(__dirname, '../phase04-events/generateGameModeMicroEvents.js'), 'utf8');
+  const micro = new Function(gsrc + '\nreturn OAKS_MICRO_LINES_;')();
+  const lit = (block) => Array.from(block.matchAll(/\[\s*"([^"]+)",/g)).map((m) => m[1]);
+  const grab = (name) => { const a = gsrc.indexOf('var ' + name + ' = '); const b = gsrc.indexOf('.map(', a); return lit(gsrc.slice(a, b)); };
+  const traitStart = gsrc.indexOf('var traitPools = '), traitEnd = gsrc.indexOf('};', traitStart);
+  const lines = [...grab('mlbPublic'), ...grab('mlbPersonal'), ...grab('mlbTeamLife'), ...lit(gsrc.slice(traitStart, traitEnd)),
+    ...grab('championshipPool'), ...grab('playoffPool'), ...grab('offseasonPool')];
+  assert.ok(lines.length > 30, 'player pools read: ' + lines.length);
+  Object.keys(micro).forEach((k) => assert.ok(lines.includes(k), 'micro swap key is a pool line: ' + k));
+  const BB = /\b(inning|bullpen|pitch(es)?|at-bat|batting|cage|glove|dugout|clubhouse|ballpark|baseball|the park|diamond|mound)\b/i;
+  lines.forEach((l) => assert.ok(!BB.test(micro[l] || l), 'Oaks player line has no baseball word: ' + (micro[l] || l)));
+  Object.values(micro).forEach((v) => assert.ok(!BB.test(v)));
+}
+
+// engine.372 (agy review F1): lastGameRun is the week's LAST game row's Streak, WeekRecord typed or not; the
+// headline's streak (weekGames rows only) is unchanged.
+{
+  const derive = (rows) => vm.runInContext('deriveSportsWeekFromFeed_', sandbox)(rows, {}, 118);
+  const g1 = { teamsUsed: 'Oaks', eventType: 'game-result', streak: 'W3', weekRecord: 'A:W', weekGames: 1, seasonType: 'early-season' };
+  const g2blank = { teamsUsed: 'Oaks', eventType: 'game-result', streak: 'L1', seasonType: 'early-season' };
+  const rumor = { teamsUsed: 'Oaks', eventType: 'rumor', streak: 'W9', seasonType: 'early-season' };
+  const wk = derive([g1, g2blank, rumor]).Oaks;
+  assert.deepStrictEqual(JSON.parse(JSON.stringify(wk.lastGameRun)), { dir: 'L', n: 1 }, 'trailing game row with blank WeekRecord is the last game');
+  assert.strictEqual(wk.streak, 'W3', 'headline streak still reads weekGames rows only');
+  const asOff = derive([{ teamsUsed: "A's", eventType: 'rumor', streak: '', seasonType: 'off-season' }])["A's"];
+  assert.strictEqual(asOff.lastGameRun, null, 'an off-season week with no game row has no run');
+}
+
 console.log('gameNightMoments.test.js: all assertions passed');

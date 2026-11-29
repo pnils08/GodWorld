@@ -336,7 +336,7 @@ function readOaklandFeedEntries_(ctx, currentCycle) {
  * weekly result is the folded WeekRecord the reader anchored on the first game row.
  */
 function deriveSportsWeekFromFeed_(entries, history, currentCycle) {
-  var out = {}, lens = {}, weekly = {}, streak = {};
+  var out = {}, lens = {}, weekly = {}, streak = {}, lastGame = {};
   for (var i = 0; i < entries.length; i++) {
     var team = normalizeOaklandFeedTeam_(entries[i].teamsUsed);
     if (team !== "A's" && team !== 'Oaks') continue;
@@ -348,11 +348,18 @@ function deriveSportsWeekFromFeed_(entries, history, currentCycle) {
       var run = parseSportsStreak_(entries[i].streak);
       streak[team] = run ? run.dir + run.n : '';
     }
+    // engine.372 (agy review F1): the event library's run terms read the week's LAST game row, WeekRecord typed or
+    // not — a trailing game row with a blank WeekRecord (live C110 A's, C116 Oaks) is still the last game played.
+    // Its own field: streak / streakRun above (the headline, hotCold, game night) are unchanged.
+    if (entries[i].weekGames > 0 || String(entries[i].eventType || '').toLowerCase().indexOf('game') >= 0) {
+      lastGame[team] = parseSportsStreak_(entries[i].streak);
+    }
   }
   for (var t in lens) {
     if (!lens.hasOwnProperty(t)) continue;
     out[t] = buildSportsWeek_(t, weekly[t] || null, lens[t], history[t] || {}, currentCycle);
     if (streak[t]) out[t].streak = streak[t];
+    out[t].lastGameRun = lastGame.hasOwnProperty(t) ? lastGame[t] : null;
   }
   return out;
 }

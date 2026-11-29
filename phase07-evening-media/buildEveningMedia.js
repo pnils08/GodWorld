@@ -316,7 +316,8 @@ function buildEveningMedia_(ctx) {
   for (var si = 0; si < feedEntries.length; si++) {
     var team = (feedEntries[si].teamsUsed || '').toLowerCase();
     if (team.indexOf("a's") !== -1 || team === "as") hasBaseball = true;
-    if (team === "nba" || team.indexOf("nba") !== -1) hasBasketball = true;
+    // engine.372 (agy review F4): the feed names the club — "Oaks" is basketball ("NBA" is a retired label)
+    if (team === "nba" || team.indexOf("nba") !== -1 || team.indexOf("oaks") !== -1) hasBasketball = true;
     if (team === "nfl" || team.indexOf("nfl") !== -1) hasFootball = true;
 
     // Collect names from feed for personalized programming

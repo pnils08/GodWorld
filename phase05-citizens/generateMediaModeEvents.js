@@ -157,7 +157,7 @@ function generateMediaModeEvents_(ctx) {
     if (sportsSeason !== "off-season") {
       pool.push(
         ev("worked on a piece connecting the team's season to something larger", ["dial:openness:up", "media:columnist", "type:sports"], "Media"),
-        ev("watched film of the last series, looking for the detail everyone missed", ["dial:drive:up", "media:columnist", "type:sports"], "Media")
+        ev("watched film of the last game, looking for the detail everyone missed", ["dial:drive:up", "media:columnist", "type:sports"], "Media")
       );
     }
 
@@ -217,7 +217,7 @@ function generateMediaModeEvents_(ctx) {
     );
 
     if (sportsSeason !== "off-season") {
-      pool.push(ev("planned an episode around the latest series", ["dial:drive:up", "media:podcast", "type:sports"], "Media"));
+      pool.push(ev("planned an episode around the latest game", ["dial:drive:up", "media:podcast", "type:sports"], "Media"));
     }
 
     return pool;
@@ -284,11 +284,24 @@ function generateMediaModeEvents_(ctx) {
     );
   }
 
+  // engine.372 (builder 2026-11-29; agy review F4): each club's beat in its own season and its own sport. The city's
+  // deepest phase (S.sportsSeason) put "the A's series" in the press box while only the Oaks were playing (C114-C118).
+  var seasonByTeam = S.sportsSeasonByTeam || {};
+  function clubInSeason_(team) {
+    var ph = String(seasonByTeam[team] || '').trim().toLowerCase();
+    return !!ph && ph !== "off-season";
+  }
   var sportsPool = [];
-  if (sportsSeason !== "off-season") {
+  if (clubInSeason_("A's")) {
     sportsPool.push(
       ev("followed the A's series from the press box", ["dial:fandom:up", "type:sports"], "Media"),
       ev("caught a detail in the dugout that nobody else saw", ["dial:drive:up", "type:sports"], "Media")
+    );
+  }
+  if (clubInSeason_("Oaks")) {
+    sportsPool.push(
+      ev("followed the Oaks from press row", ["dial:fandom:up", "type:sports"], "Media"),
+      ev("caught a detail on the Oaks bench during a timeout that nobody else saw", ["dial:drive:up", "type:sports"], "Media")
     );
   }
 

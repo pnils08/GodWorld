@@ -397,6 +397,7 @@ These files live at `/root/GodWorld/` and are catalogued here for completeness. 
 - **[[reference/overnight_autonomy_session]]** — rules for rb + es working unattended overnight: rails, who holds which guest lane, cross-clear/reboot via tmux, builder-queue vs do-it split, morning list + log. *(reference, infrastructure, active)*
 - **[[reference/DEPLOY]]** — `clasp push` to Apps Script from Cloud Shell, plus CURRENT bench/live state. Protocol + pointers only (S418) — the full per-wave proving narrative lives in [[reference/DEPLOY_HISTORY]]. *(reference, infrastructure, active)*
 - **[[reference/DEPLOY_HISTORY]]** — full sandbox + PROD deploy ledger, relocated out of DEPLOY.md 2026-09-04 (S418) so that file stays protocol + current-state only. Not read at boot or on a normal deploy — open on demand to trace how a specific version got proven and shipped. *(reference, infrastructure, active)*
+- **[[reference/GO_DARK_CHECKLIST]]** — reversible steps to pause every cron, always-on program, terminal and paid service, and to come back (2026-11-28, builder ask). Nothing deleted; the sheets and engine untouched.
 - **[[reference/DISASTER_RECOVERY]]** — rebuild procedure if the machine dies. *(reference, infrastructure, active)*
 - **[[reference/DRIVE_UPLOAD_GUIDE]]** — saving files to Google Drive. *(reference, infrastructure, active)*
 - **[[reference/GODWORLD_REFERENCE]]** — simulation reference for Mara and the Media Room. *(reference, civic, active)*

@@ -46,9 +46,36 @@ const sheets = require('/root/GodWorld/lib/sheets');
 {
   const rawRead = sheets.getRawSheetData;
   const memo = new Map();
+  // pipeline.121 task 5 (agy 2026-11-29 F8): a read the per-minute quota turns away is read again after the minute
+  // turns (25 s, then 50 s). Only the read retries: nothing has been asked or written yet, so nothing doubles.
+  const QUOTA_WAITS_MS = [25000, 50000];
+  const isQuota = (e) => /quota exceeded|rate limit|\b429\b/i.test(String(e && e.message || '')) || (e && (e.code === 429 || e.status === 429));
+  const readWithRetry = async (tab) => {
+    for (let attempt = 0; ; attempt++) {
+      try { return await rawRead.call(sheets, tab); } catch (e) {
+        if (!isQuota(e) || attempt >= QUOTA_WAITS_MS.length) throw e;
+        console.error('citizenVoice: Sheets read quota on ' + tab + ', retry in ' + QUOTA_WAITS_MS[attempt] / 1000 + ' s');
+        await new Promise((r) => setTimeout(r, QUOTA_WAITS_MS[attempt]));
+      }
+    }
+  };
   sheets.getRawSheetData = function (tab) {
-    if (!memo.has(tab)) memo.set(tab, Promise.resolve(rawRead.call(sheets, tab)).catch((e) => { memo.delete(tab); throw e; }));
+    if (!memo.has(tab)) memo.set(tab, readWithRetry(tab).catch((e) => { memo.delete(tab); throw e; }));
     return memo.get(tab);
+  };
+  // coResidents reads Simulation_Ledger as objects, once per citizen asked — the same read-once and retry.
+  const objRead = sheets.getSheetAsObjects, objMemo = new Map();
+  sheets.getSheetAsObjects = function (tab) {
+    if (!objMemo.has(tab)) objMemo.set(tab, (async () => {
+      for (let attempt = 0; ; attempt++) {
+        try { return await objRead.call(sheets, tab); } catch (e) {
+          if (!isQuota(e) || attempt >= QUOTA_WAITS_MS.length) throw e;
+          console.error('citizenVoice: Sheets read quota on ' + tab + ', retry in ' + QUOTA_WAITS_MS[attempt] / 1000 + ' s');
+          await new Promise((r) => setTimeout(r, QUOTA_WAITS_MS[attempt]));
+        }
+      }
+    })().catch((e) => { objMemo.delete(tab); throw e; }));
+    return objMemo.get(tab);
   };
 }
 const dials = require('/root/GodWorld/lib/citizenDials');

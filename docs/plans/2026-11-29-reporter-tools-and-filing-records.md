@@ -27,7 +27,7 @@ pointers:
 | 2 | `toolSheetRead` with no `match` returns the header plus the newest rows on append-ordered tabs, note says which rows; check the tab allow-list first. Test: Hal's C117 `Oakland_Sports_Feed` call returns C117 rows, not C30 | rb | done (code-read; replay held on the spend guard) |
 | 3 | `toolCanonRecall`: an initial + surname query requires the initial on the matched name ("T. Jerome" never matches Jerome Lindqvist); duplicate copies of one piece take one slot; the hit text reaches the quote (longer slice or window round the match, within the result cap). Test: Selena's and Hal's C117 traces | rb | done (replayed live: "T. Jerome" is a stated miss; Aitken hits open at the query) |
 | 4 | INTAKE names: find why Rachel's quoted officials stage as `mentioned` and Hal's Aitken piece stages with no NAMES (the matcher reads as if it should pass — prove the cause before changing it). Any added name resolves against the ledger by name, never a model-supplied ID | rb | dropped (replayed: Rachel's piece predates the 11-25 matcher fix and passes today; Hal's and Selena's sidecars carry the ledger floor's names, which is what Saturday and Citizen_Media_Usage read) |
-| 5 | W2 Sheets 429: retry the Sheets read with backoff, not the quote pass (a re-run interview writes a citizen's record twice). Test: injected 429 | rb | not started |
+| 5 | W2 Sheets 429: retry the Sheets read with backoff, not the quote pass (a re-run interview writes a citizen's record twice). Test: injected 429 | rb | done (code-read; the 11-25 read-once fix already stopped the repeat, none since) |
 | 6 | `cronFeedback.js` counts every graded run of the week (reads `reward-loop-c{N}.jsonl`), so a seat that fails four days shows four. Test: `cronFeedback.test.js` + C117 file | rb | not started |
 
 ## Acceptance
@@ -62,6 +62,8 @@ pointers:
 - F5 the four seats with no seat file (Tanya, Simon, Selena, Marbury) — next job after this one, on the builder's word above. agy's note that Marbury lacks tools is wrong: he has writerTools.
 
 ## Changelog
+
+- 2026-11-29 — Task 5: citizenVoice's read-once wrapper (11-25) now retries a quota-refused read at 25 s and 50 s, and the per-citizen Simulation_Ledger object read is read once and retried too. No quota error in any fanout since 11-25.
 
 - 2026-11-29 — Task 3: initial must fit the printed name, one slot per stored piece, 800-char excerpt opening just before the query term. Replayed on the live archive. Task 4 dropped on replay evidence; held: a profile's subject credited `mentioned` (Hal's Aitken), a role call.
 

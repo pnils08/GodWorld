@@ -1,0 +1,12 @@
+◇ injected env (33) from ../.config/godworld/.env // tip: ⌁ auth for agents [www.vestauth.com]
+{
+ "label": "base",
+ "cycle": "118",
+ "logRows": 3420,
+ "westOakland": 452,
+ "old": {},
+ "new": {},
+ "engineErrorRows": 10,
+ "problems": [],
+ "verdict": "PASS, NOT PROVEN: none of the six lines drawn this week"
+}

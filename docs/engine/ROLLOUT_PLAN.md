@@ -9,7 +9,6 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | # | Item | State | Terminal | Pointer |
 |---|------|-------|----------|---------|
 | engine.354 | 331 job tags are wrong | needs-info | engine-sheet | — |
-| engine.371 | Campus lines say what canon says (builder 11-29): six lines committed. Waits on the test-guard unlock (bench, PROD) and his read of the lines | needs-info | engine-sheet | [[../plans/2026-11-29-campus-lines-say-what-canon-says]] |
 | engine.331 | Sports triggers: C115 read, every pitch traces to a word; P3 fails, 142 signed fan lines a week vs 37–74 before — his call | needs-info | engine-sheet | [[../plans/2026-11-05-sports-feed-triggers]] |
 | engine.94 | Memory that fires: C115 B.2 re-read, every hood at 0, 14 defaulted carriers; 24 rows unapplied and the challenger call wait on him | needs-info | engine-sheet | [[../plans/2026-07-31-citizen-memory-perception]] §Status log engine.94 B.3 v3 live reads |
 | civic.47 | Civic autonomy, the one plan (builder 11-01). A1 landed; F7 transit reader live (@173); M1 Mara live 11-03; the rest of the plan is open; A2 waits on his go | needs-info | research-build | [[../plans/2026-10-31-civic-autonomy]] |
@@ -83,6 +82,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | engine.364 | Hospital record reads right (builder 11-23): LIVE stage 77 @212, benched. Read C118 Sun 2026-11-29: carry starts at rounding, stamp | live-observing | engine-sheet | [[../plans/2026-11-23-hospital-record-reads-right]] |
 | engine.365 | Arrests read right (builder 11-23/24): LIVE stage 78 @213, benched. Read C118 Sun 2026-11-29: incidents by residents, arrests, carry | live-observing | engine-sheet | [[../plans/2026-11-24-arrests-read-right]] |
 | engine.370 | More places, West Oakland first (builder 11-27): 8 minted, Blue Lantern moved in. Read C118 Sun 2026-11-29: Ruiz, Shaw minted as owners; Shaw paid by both | live-observing | engine-sheet | — |
+| engine.371 | Campus lines say what canon says: LIVE stage 91 @226, bench pair identical. Organic: the first of the six new lines in a fired week | live-observing | engine-sheet | [[../plans/2026-11-29-campus-lines-say-what-canon-says]] |
 | infrastructure.19 | Oakland week flight: West Oakland as works, nights out built 11-29. Read C118 Sun 2026-11-29: first live First Friday on the page. Then work list I7 | live-observing | engine-sheet | [[../../world-view/README]] |
 ## 3. Now — being worked, one per terminal (in-progress)
 

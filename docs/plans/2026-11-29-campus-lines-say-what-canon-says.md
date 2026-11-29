@@ -49,8 +49,8 @@ The words are canon's and the engine's own West Oakland lines; the wording is th
 | # | Task | Owner | Status |
 |---|------|-------|--------|
 | 1 | Replace the six lines (three files) | es | done `1b2a17b9d` |
-| 2 | Bench pair from one live sync: stage 90 (base) and the candidate (full); `read.js` (no old string on the fired Cycle, new strings only on a `campus` street), `compare.js` (every log row identical but for the six lines). Scripts `output/engine-sheet/2026-11-29-e371/` | es | written, not run — the test guard blocks sandbox runs until the builder unlocks |
-| 3 | PROD stage 91 push (pattern `../2026-11-26-e356v/push.sh`), DEPLOY_HISTORY, PIN | es | not started — after task 2 |
+| 2 | Bench pair from one live sync: stage 90 (base) and the candidate (full); `read.js` (no old string on the fired Cycle, new strings only on a `campus` street), `compare.js` (every log row identical but for the six lines). Scripts `output/engine-sheet/2026-11-29-e371/` | es | done 2026-11-29: base and full C118 PASS, 3,420 rows each, IDENTICAL, Engine_Errors 10 = 10; none of the six lines drawn |
+| 3 | PROD stage 91 push (pattern `../2026-11-26-e356v/push.sh`), DEPLOY_HISTORY, PIN | es | done: PROD stage 91 @226, pull-back byte-identical |
 
 ## Acceptance
 
@@ -61,3 +61,4 @@ The words are canon's and the engine's own West Oakland lines; the wording is th
 
 - 2026-11-29 (engine-sheet) — Plan written from the read; six lines replaced. The test suite is behind the test guard; proof is the read above and the bench fire.
 - 2026-11-29 (engine-sheet) — Bench scripts written; the first sandbox command was refused by the test guard (builder 2026-11-21: "in the block state the only reading code passes a fix"). Not worked around. PROD stays stage 90; C118 fires on the old lines unless unlocked first.
+- 2026-11-29 (engine-sheet) — Builder unlocked the guard. Bench pair identical; PROD stage 91 @226. Found on the bench: since engine.370's places, West Oakland venues are real spots, so quad / student cafe no longer print even on stage 90; the six lines are fallbacks. Acceptance 1 unproven until one is drawn.

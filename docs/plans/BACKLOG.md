@@ -506,6 +506,7 @@ Five research rows had no owning doc (pointer was inline text or an external wat
 - **research.7** — KAIROS background daemon monitoring (Anthropic future feature). Was `needs-info`, owner research-build. Original pointer cell: external-watch
 - **research.8** — Hermes Agent (NousResearch) reference architecture monitoring. Was `needs-info`, owner research-build. Original pointer cell: external-watch
 - **research.10** — Arc engine grafts + Patterns A/B/D in idea-park (chaos-cars sibling, deferred). Was `blocked`, owner research-build / engine-sheet. Original pointer cell: inline-park (S190 grilling artifacts)
+- **Faith houses with tradition names** (no row; builder 2026-11-29: "it's something to get around to eventually, it's not really a fun game to have all these silly modern man made churches"; same day: "faith is the same for everyone, creating man made to apply it or generating their own diety or way to apply faith is a hate mechanism"). 4 of 16 `Faith_Organizations` rows at C117 carry a masjid / church / temple / synagogue name. Trigger: his word. Names are his.
 
 
 ### Parked from ROLLOUT 2026-10-07 (engine-sheet, builder: rollout holds current work and waits only)

@@ -197,13 +197,14 @@ function hooksForBusiness(hookRows, cycle) {
     if (!MONEY_HOOK_RE.test(t)) return false;
     return (t === 'TAX_DAY' || t === 'ALLOCATION_ENDED') ? !String(r.Neighborhood || '').trim() : true;
   });
-  return own.concat(money)
-    .map(r => ({
-      text: String(r.HookText || '').trim(), angle: String(r.SuggestedAngle || '').trim() || null,
-      hood: r.Neighborhood || null
-    }))
-    .filter(h => h.text && !seen.has(h.text) && seen.add(h.text))
-    .slice(0, 6);
+  // pipeline.121 (builder 2026-11-29 "go"): one cap of 6 behind the desk's own hooks lost 1-3 money hooks a week C110-C112
+  // (and the money list never ran first). Each list keeps its share — up to 4 own and up to 2 money — and a slot one list
+  // leaves empty goes to the other.
+  const shape = r => ({ text: String(r.HookText || '').trim(), angle: String(r.SuggestedAngle || '').trim() || null, hood: r.Neighborhood || null });
+  const uniq = list => list.map(shape).filter(h => h.text && !seen.has(h.text) && seen.add(h.text));
+  const o = uniq(own), m = uniq(money);
+  const mTake = Math.min(m.length, Math.max(2, 6 - o.length)), oTake = Math.min(o.length, 6 - mTake);
+  return o.slice(0, oTake).concat(m.slice(0, mTake));
 }
 
 /** Key_Personnel can carry a "POP-xxxxx Name (role)" tag — the name is the fact, the ID never prints. */
@@ -853,6 +854,7 @@ function enrichAssignment(assign, cycle, root) {
 module.exports = {
   VERSION,
   buildEconomicSlice,
+  hooksForBusiness,   // pipeline.121: the shares are tested
   writeEconomicSlice,
   loadEconomicSlice,
   formatEconomicSliceMarkdown,

@@ -32,11 +32,19 @@ const PAGES_CAP = 20;
 function publishedThisCycle(root, cycle) {
   const dir = path.join(root, 'output', 'cron-compare', 'staged');
   let files = [];
-  try { files = fs.readdirSync(dir).filter(f => new RegExp('_c' + cycle + '_.*\\.staged\\.md$').test(f) && !/_farrah-del-rio_/.test(f)).sort(); } catch (_) { return []; }
+  try { files = fs.readdirSync(dir).filter(f => new RegExp('_c' + cycle + '_.*\\.staged\\.md$').test(f) && !/_farrah-del-rio_/.test(f) && !/^lore_/.test(f)).sort(); } catch (_) { return []; }   // pipeline.121: a staged lore deep-dive is quarantined until graded, not the week's paper
   const out = [];
-  for (const f of files.slice(0, PAGES_CAP)) {
+  // pipeline.121 (builder 2026-11-29 "go"): the cut was the alphabet — C117 kept 20 of 25 and lost every sports piece, Nia's
+  // and Celeste's (sports_, undocked_, wire_ sort last). Each desk takes a turn, round by round, to the cap.
+  const byDesk = new Map();
+  for (const f of files) { const d = f.split('_')[0]; if (!byDesk.has(d)) byDesk.set(d, []); byDesk.get(d).push(f); }
+  const picked = [];
+  for (let round = 0; picked.length < PAGES_CAP && [...byDesk.values()].some(l => l.length > round); round++) {
+    for (const l of byDesk.values()) if (l[round] && picked.length < PAGES_CAP) picked.push(l[round]);
+  }
+  for (const f of picked.sort()) {
     const lines = fs.readFileSync(path.join(dir, f), 'utf8').split(/\r?\n/).map(l => l.trim()).filter(Boolean);
-    const head = (lines.find(l => /^#\s/.test(l)) || '').replace(/^#+\s*/, '').replace(/\*\*/g, '');
+    const head = (lines.find(l => /^#\s/.test(l)) || (/^\*\*[^*]+\*\*$/.test(lines[0] || '') ? lines[0] : '') || '').replace(/^#+\s*/, '').replace(/\*\*/g, '');   // a bold first line is a headline too (Celeste C117)
     if (!head) continue;
     const by = (lines.find(l => /^\*{1,2}By\s|^\*By\s|\|\s*Bay Tribune/i.test(l)) || '').replace(/\*/g, '').trim();
     const first = lines.find(l => !/^#/.test(l) && !/^\*/.test(l) && l.length > 60) || '';

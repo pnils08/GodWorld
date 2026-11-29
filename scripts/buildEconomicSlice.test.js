@@ -320,6 +320,18 @@ console.log('fail loud:');
 
 fs.rmSync(root, { recursive: true, force: true });
 
+// pipeline.121 (builder 2026-11-29 "go"): the desk's own hooks and the money hooks keep their own shares
+{
+  const { hooksForBusiness: hk } = require('./buildEconomicSlice');
+  const row = (t, type, dom) => ({ Cycle: 111, HookText: t, HookType: type, Domain: dom || '' });
+  const mk = (o, m) => Array.from({ length: o }, (_, i) => row('TEST-ONLY own ' + i, 'X', 'BUSINESS'))
+    .concat(Array.from({ length: m }, (_, i) => row('TEST-ONLY money ' + i, 'DEBT_CRISIS')));
+  const split = (o, m) => { const r = hk(mk(o, m), 111); return [r.filter(x => /own/.test(x.text)).length, r.filter(x => /money/.test(x.text)).length].join('/'); };
+  ok('C111 shape (4 own, 5 money) keeps 2 money hooks, not 2 of 5 lost behind the own list', split(4, 5) === '4/2');
+  ok('no money hooks: the desk keeps all six', split(8, 0) === '6/0');
+  ok('one own hook: the money hooks take the empty slots', split(1, 6) === '1/5');
+}
+
 if (failures) {
   console.error('\nbuildEconomicSlice tests: ' + failures + ' FAILURE(S)');
   process.exit(1);

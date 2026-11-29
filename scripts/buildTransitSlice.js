@@ -180,7 +180,18 @@ function build(cycle, { root, beats, profiles }) {
   const tagged = life.filter(r => /(^|\|)transit:/.test(String(r.EventTag || '')));
   const transitText = /\bBART\b|\btrain\b|\bplatform\b|\bcommut|\bfare gate\b|\btransit\b|\bstation\b/i;
   const rosterCount = people.length;
-  const lived = tagged.concat(life.filter(r => tagged.indexOf(r) < 0 && transitText.test(String(r.EventText || '')))).slice(0, 8);
+  // pipeline.121 (builder 2026-11-29 "go"): the cut was the log's row order (C117: 8 of 92). The disruption's riders and the
+  // crew first, then the rest of the tagged riders and the text matches, one neighborhood at a time so one hood never fills it.
+  const kindOf = r => /(^|\|)transit:disruption\b/.test(String(r.EventTag || '')) ? 0 : /(^|\|)transit:crew\b/.test(String(r.EventTag || '')) ? 1 : tagged.indexOf(r) >= 0 ? 2 : 3;
+  const pool = tagged.concat(life.filter(r => tagged.indexOf(r) < 0 && transitText.test(String(r.EventText || ''))));
+  const lived = [];
+  for (let k = 0; k <= 3 && lived.length < 8; k++) {
+    const byHood = new Map();
+    for (const r of pool.filter(r => kindOf(r) === k)) { const h = String(r.Neighborhood || '-'); if (!byHood.has(h)) byHood.set(h, []); byHood.get(h).push(r); }
+    for (let round = 0; lived.length < 8 && [...byHood.values()].some(l => l.length > round); round++) {
+      for (const l of byHood.values()) if (l[round] && lived.length < 8) lived.push(l[round]);
+    }
+  }
   for (const r of lived) {
     if (String(r.POPID || '').toUpperCase() === SEAT.popid) continue; // the reporter is not his own source
     const tag = /(^|\|)transit:crew\b/.test(String(r.EventTag || '')) ? 'crew line' : /(^|\|)transit:disruption\b/.test(String(r.EventTag || '')) ? 'rode the disruption' : 'transit line';

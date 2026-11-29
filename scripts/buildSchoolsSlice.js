@@ -130,13 +130,31 @@ function build(cycle, { root, beats, profiles }) {
   };
   const life = (beats.LifeHistory_Log || []).filter(r => String(r.Cycle) === String(cycle) && String(r.EventText || '').trim());
   const schoolIds = new Map(schools.map(b => [b.BIZ_ID, String(b.Name).trim()]));
-  for (const w of (beats.Employment_Roster || []).filter(w => schoolIds.has(w.BIZ_ID)).slice(0, STAFF_CAP)) {   // room left for the students and families
+  // pipeline.121 (builder 2026-11-29 "go"): the roster's row order kept the first 15 of the district's 32 (C117: one school,
+  // Oakland City Schools, BIZ-00016 — the after-school, high-school and specialist staff sat past the cut). Each school and
+  // role takes a turn, staff with a line this cycle first inside it, round by round to the cap.
+  const lined = new Set(life.map(r => String(r.POPID).toUpperCase()));
+  const bySchool = new Map();
+  for (const w of (beats.Employment_Roster || []).filter(w => schoolIds.has(w.BIZ_ID))) {
+    const key = w.BIZ_ID + '|' + String(w.RoleType || '').trim().toLowerCase();
+    if (!bySchool.has(key)) bySchool.set(key, []);
+    bySchool.get(key).push(w);
+  }
+  for (const list of bySchool.values()) list.sort((a, b) => lined.has(String(b.POP_ID).toUpperCase()) - lined.has(String(a.POP_ID).toUpperCase()));
+  const staff = [];
+  for (let round = 0; staff.length < STAFF_CAP && [...bySchool.values()].some(l => l.length > round); round++) {
+    for (const list of bySchool.values()) if (list[round] && staff.length < STAFF_CAP) staff.push(list[round]);
+  }
+  for (const w of staff) {   // room left for the students and families
     const own = life.find(r => String(r.POPID).toUpperCase() === String(w.POP_ID).toUpperCase());
     add(w.POP_ID, String(w.RoleType || 'works').trim() + ' at ' + schoolIds.get(w.BIZ_ID) + (own ? '; C' + cycle + ': ' + String(own.EventText).trim() : ''));
   }
   // The ledger's students with a line this cycle, before the adults' learning lines.
   const studentIds = new Set([...profiles.values()].filter(p => /\b(student|schooler)\b/i.test(String(p.RoleType || ''))).map(p => String(p.POPID).toUpperCase()));
-  for (const r of life.filter(r => studentIds.has(String(r.POPID).toUpperCase())).slice(0, 10)) {
+  // pipeline.121: a student's school line ahead of the rest of their week (C117 kept the sheet's first 10 of 57)
+  const SCHOOLISH = /\b(school|class|classes|teacher|homework|graduat\w*|diploma|tutor\w*|recess|principal|classroom|campus|exam|enroll\w*|study|studied)\b/i;
+  const studentLines = life.filter(r => studentIds.has(String(r.POPID).toUpperCase()));
+  for (const r of studentLines.filter(r => SCHOOLISH.test(String(r.EventText))).concat(studentLines.filter(r => !SCHOOLISH.test(String(r.EventText)))).slice(0, 10)) {
     add(r.POPID, 'student, C' + cycle + (r.Neighborhood ? ' in ' + r.Neighborhood : '') + ': ' + String(r.EventText).trim());
   }
   const SCHOOL_LINE = /\b(school|class|classes|teacher|student|homework|graduat\w*|diploma|tutor\w*|recess|principal|classroom|campus|commencement|semester|exam|enroll\w*)\b/i;

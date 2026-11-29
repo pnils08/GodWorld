@@ -664,5 +664,20 @@ try {
   fs.rmSync(dr, { recursive: true, force: true });
 }
 
+// pipeline.121 (builder 2026-11-29 "go"): Farrah's week is read desk by desk, not alphabetically (C117 lost every sports piece)
+{
+  const os = require('os'), fsx = require('fs'), px = require('path');
+  const root = fsx.mkdtempSync(px.join(os.tmpdir(), 'opinion-rr-'));
+  const dir = px.join(root, 'output', 'cron-compare', 'staged'); fsx.mkdirSync(dir, { recursive: true });
+  const put = (desk, i) => fsx.writeFileSync(px.join(dir, desk + '_c999_seat-' + i + '_packet-v2_x.staged.md'), '# TEST-ONLY ' + desk + ' ' + i + '\n\n' + 'A long enough opening paragraph for the reader to take it as the piece, TEST-ONLY. '.repeat(2));
+  for (let i = 0; i < 18; i++) put('civic', i);
+  for (let i = 0; i < 3; i++) put('sports', i);
+  put('wire', 0);
+  const got = require('./buildOpinionSlice').publishedThisCycle(root, 999);
+  const desks = d => got.filter(x => x.file.startsWith(d + '_')).length;
+  ok('opinion: 20 pieces, sports and wire keep their place behind 18 civic', got.length === 20 && desks('sports') === 3 && desks('wire') === 1);
+  fsx.rmSync(root, { recursive: true, force: true });
+}
+
 if (failures) { console.error('\nbeatSlices tests: ' + failures + ' FAILURE(S)'); process.exit(1); }
 console.log('\nbeatSlices tests: PASS');

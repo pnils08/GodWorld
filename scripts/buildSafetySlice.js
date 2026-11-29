@@ -57,8 +57,14 @@ function build(cycle, { root, beats, profiles }) {
   if (rising.length || easing.length) facts.push({ text: 'Moved this cycle — rising: ' + (rising.join(', ') || 'none') + '; easing: ' + (easing.join(', ') || 'none'), src });
   // The department's leadership, not every name on its roster (pipeline.111).
   const LEAD_ROLE = /chief|deputy|captain|lieutenant|commander|internal affairs|director|program lead|\blead\b/i;
-  const people = K.rosterAtSectors(beats, /\bpublic safety\b|crisis response/i)
-    .filter(w => LEAD_ROLE.test(String(w.role || ''))).slice(0, 10)
+  // pipeline.121 (builder 2026-11-29 "go"): the cut was the roster's row order — C117 kept 10 of 16 and dropped all three
+  // OARI team leads with fire command. Her own beat's leaders (police, OARI, internal affairs) come first, then the rest;
+  // the cap is the leadership's own size (16 at C117), not ten.
+  const OWN_BEAT = /police|officer|sergeant|detective|oari|crisis|internal affairs|\bia\b/i;
+  const leads = K.rosterAtSectors(beats, /\bpublic safety\b|crisis response/i).filter(w => LEAD_ROLE.test(String(w.role || '')));
+  const people = leads.filter(w => OWN_BEAT.test(String(w.role || '') + ' ' + String(w.business || '')))
+    .concat(leads.filter(w => !OWN_BEAT.test(String(w.role || '') + ' ' + String(w.business || ''))))
+    .slice(0, 20)
     .map(w => K.person(w.popid, w.name, w.role, null, 'works at ' + w.business + ' (Employment_Roster)', w.business));
 
   // engine.254 Task 10 — the court: cases that moved this cycle or still hold

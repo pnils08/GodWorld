@@ -121,7 +121,9 @@ function build(cycle, { root, beats, profiles }) {
   return K.makeSlice(SEAT, cycle, beats, {
     ref: src, hood: null, label,
     angle: label, hookLine: '',
-    facts, people,
+    // pipeline.121 (agy tasks 7-15 #2): the W1 packet keeps peopleCap people (12 when unset) — 21-22 here at C117, so the
+    // OARI residents / the lived riders at the end of the list never reached him; the cap is the list's own size, to 30
+    facts, people, peopleCap: Math.min(30, Math.max(12, people.length)),
     deltas: { state: prev.state, vs: prev.vs },
     hooks: [],
     note: null,

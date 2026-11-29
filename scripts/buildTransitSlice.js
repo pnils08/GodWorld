@@ -207,7 +207,9 @@ function build(cycle, { root, beats, profiles }) {
     ref: src, hood: null, label,
     // pipeline.111: no code-written angle or hook — the record, and he picks.
     angle: 'the transit and infrastructure record of C' + cycle, hookLine: '',
-    facts, people,
+    // pipeline.121 (agy tasks 7-15 #2): the W1 packet keeps peopleCap people (12 when unset) — 21-22 here at C117, so the
+    // OARI residents / the lived riders at the end of the list never reached him; the cap is the list's own size, to 30
+    facts, people, peopleCap: Math.min(30, Math.max(12, people.length)),
     deltas: { state: rebased ? 'REBASED' : prev.length ? 'PRIOR_CYCLE_IN_TABLE' : 'NO_PRIOR_CYCLE', vs: prev.length ? cycle - 1 : null },
     hooks: [],
     note: people.length ? null : 'no transit workers on the roster this cycle',

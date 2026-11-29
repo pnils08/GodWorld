@@ -260,3 +260,55 @@ console.log('cron-desk-writer pipeline.89 seat-frame tests: PASS');
   }
   console.log('cron-desk-writer pipeline.89 canon_recall tests: PASS');
 })().catch(e => { console.error(e); process.exit(1); });
+
+// pipeline.121 (agy 2026-11-29 F2/F3, the C117 cases) — after the blocks above have put their stubs back
+setTimeout(() => (async () => {
+  const sheetsPath = require.resolve('../lib/sheets'), smPath = require.resolve('../lib/supermemory');
+  const realSheets = require.cache[sheetsPath], realSm = require.cache[smPath];
+  // a feed of 60 cycles, each row's notes long like a live feed row (~2,000 chars)
+  const feed = [['Cycle', 'SeasonType', 'EventTrigger', 'Players', 'Notes']];
+  for (let c = 30; c <= 89; c++) feed.push([String(c), 'off-season', 'roster-move', c % 2 ? 'TEST-ONLY Aitken (1B)' : 'TEST-ONLY Other', 'C' + c + ' note ' + 'n'.repeat(2000)]);
+  require.cache[sheetsPath] = { id: sheetsPath, filename: sheetsPath, loaded: true, exports: { getRawSheetData: async () => feed } };
+  const long = t => t + ' ' + 'filler words for the test chunk '.repeat(8);
+  const doc = (id, title, cycle, text) => ({ documentId: id, title, metadata: { title, cycle, type: 'edition' }, chunks: [{ isRelevant: true, content: text }] });
+  const docs = [
+    doc('j1', 'TEST-ONLY Edition 80', 80, long('Jerome Lindqvist and Jerome Banks met the TEST-ONLY council.')),
+    doc('j2', 'TEST-ONLY Edition 81', 81, long('Ty Jerome hit the TEST-ONLY corner three.')),
+    doc('j3', 'TEST-ONLY Supplemental 81', 81, long('Ty Jerome hit the TEST-ONLY corner three.')),   // the same piece stored twice
+    doc('a1', 'TEST-ONLY Edition 82', 82, 'Origins. ' + 'Early years and the corner. '.repeat(40) + 'Then Quillon Aitken said: "TEST-ONLY words of his own."'),
+    doc('m1', 'TEST-ONLY Edition 83', 83, long('Measure A Bond passed the TEST-ONLY vote.')),
+  ];
+  require.cache[smPath] = { id: smPath, filename: smPath, loaded: true, exports: { search: async () => docs } };
+  const prevKey = process.env.SUPERMEMORY_CC_API_KEY;
+  process.env.SUPERMEMORY_CC_API_KEY = 'TEST-ONLY-key';
+  try {
+    const { toolSheetRead, toolCanonRecall } = require('./cron-desk-writer');
+    // F3: a whole read of an append-ordered tab is its newest rows (Hal's C117 read came back with Cycle 30)
+    const whole = await toolSheetRead({ tab: 'Oakland_Sports_Feed' });
+    assert.ok(whole.includes('C89 note') && !whole.includes('C30 note'), 'newest rows, not the oldest');
+    assert.match(whole, /header and newest \d+ of 60 rows/);
+    assert.ok(!whole.includes('[truncated'), 'the budget is filled newest-first, so the cap never cuts the newest row');
+    // a match read keeps its newest matching row (the feed's C117 Aitken signing fell off the end)
+    const hit = await toolSheetRead({ tab: 'Oakland_Sports_Feed', match: 'TEST-ONLY Aitken' });
+    assert.ok(hit.includes('C89 note') && !hit.includes('[truncated'), hit.slice(-200));
+    // an entity tab still reads from the top
+    const firstRows = feed.slice(0, 45);
+    require.cache[sheetsPath].exports.getRawSheetData = async () => firstRows;
+    assert.match(await toolSheetRead({ tab: 'Crime_Metrics' }), /first 40 of 45 rows/);
+    // F2: an initial is part of the name — "T. Jerome" is Ty Jerome, never the two civic Jeromes
+    const tj = await toolCanonRecall({ query: 'T. Jerome' }, 117);
+    assert.ok(tj.includes('Ty Jerome') && !tj.includes('Lindqvist'), tj);
+    assert.strictEqual(tj.split('\n').length, 1, 'one piece stored twice takes one slot');
+    // a capital without its period is a word, not an initial
+    assert.match(await toolCanonRecall({ query: 'Measure A Bond' }, 117), /Measure A Bond passed/);
+    // the hit opens just before the query, so a quote deep in a long piece reaches the writer
+    const ait = await toolCanonRecall({ query: 'Quillon Aitken' }, 117);
+    assert.match(ait, /^\[C82 · edition\] … .*TEST-ONLY words of his own/);
+    assert.match(ait, /^\[C82 · edition\] … (Early|years|and|the|corner\.) /, 'the excerpt starts on a whole word');
+  } finally {
+    if (prevKey === undefined) delete process.env.SUPERMEMORY_CC_API_KEY; else process.env.SUPERMEMORY_CC_API_KEY = prevKey;
+    if (realSheets) require.cache[sheetsPath] = realSheets; else delete require.cache[sheetsPath];
+    if (realSm) require.cache[smPath] = realSm; else delete require.cache[smPath];
+  }
+  console.log('cron-desk-writer pipeline.121 sheet_read + canon_recall tests: PASS');
+})().catch(e => { console.error(e); process.exit(1); }), 300);

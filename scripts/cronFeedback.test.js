@@ -68,6 +68,24 @@ assert(digest.split('\n').length <= 6, 'the boot digest stays short');
 assert(digest.includes('"a synthetic lack" (2 seats)'));
 assert(digest.includes('no entry passed for C997'));
 
+// pipeline.121 task 6 (agy 2026-11-29 F7): a seat graded four days in one cycle counts four times. Its wake file holds
+// the last day only (Ines, C117: four failing runs showed as one); the reward loop's row per run is the count.
+const loop = fs.mkdtempSync(path.join(os.tmpdir(), 'cron-feedback-loop-'));
+const lw = (rel, value) => { const f = path.join(loop, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, value); };
+const today = new Date().toISOString().slice(0, 10);
+const runRow = (persona, score, short, date) => JSON.stringify({ date: date || today, persona, contractScore: { score, max: 3, opened: true, purposeMet: score === 3, inTarget: true, short } });
+lw(compare + 'culture_c999_seat-v_packet-v2_x.wake.json', JSON.stringify({ contractScore: { opened: true, purposeMet: false, inTarget: true, short: 'last day' } }));
+lw(compare + 'reward-loop-c999.jsonl', [runRow('seat-v', 2, 'day one'), runRow('seat-v', 1, 'day two'), runRow('seat-v', 2, 'day three'),
+  runRow('seat-v', 1, 'last day'), runRow('seat-w', 3, ''), runRow('seat-v', 1, 'a month ago', '2000-01-01'), 'not json'].join('\n') + '\n');
+const fromLoop = collect(loop, 7, Date.now());
+const purpose = fromLoop.parts.find((p) => p.key === 'purposeMet');
+assert.deepStrictEqual({ failed: purpose.failed, of: purpose.of, seats: purpose.seats }, { failed: 4, of: 5, seats: ['seat-v'] },
+  'every graded run in the window counts; a row outside it and an unreadable line do not');
+assert.deepStrictEqual(fromLoop.shortfalls.map((s) => s.line),
+  ['graded: 2/3 — day one', 'graded: 1/3 — day two', 'graded: 2/3 — day three', 'graded: 1/3 — last day']);
+assert(render(fromLoop).includes('(5 graded runs'));
+fs.rmSync(loop, { recursive: true, force: true });
+
 // An empty server still renders.
 const empty = fs.mkdtempSync(path.join(os.tmpdir(), 'cron-feedback-empty-'));
 assert(render(collect(empty, 7, Date.now())).includes('No entry on disk.'));

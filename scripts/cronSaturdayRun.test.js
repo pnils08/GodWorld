@@ -554,6 +554,14 @@ console.log('Test 6: mergeStorylineLedger');
   let rthrew = null;
   try { await stepRemember(C); } catch (e) { rthrew = e; }
   assert('an unpublished Cycle is not remembered', rthrew && /has not published/.test(rthrew.message), rthrew && rthrew.message);
+  // pipeline.121 task 1 (agy 2026-11-29 F8) — the compiled edition is prose only; C117's file printed every INTAKE register
+  const { editionBody } = require('./cron-saturday-run');
+  const ed = editionBody(['a', 'missing', 'b'], [
+    { stem: 'a', sidecar: { byline: 'Tanya Cruz', desk: 'sports' }, text: 'Aitken signed.\n\n## INTAKE\nNAMES: Mark Aitken | quoted-source\nCLAIM: x | citizenVoice PRESS Mark Aitken\n<!-- SELF-SCORE: a=yes -->\n' },
+    { stem: 'b', sidecar: {}, text: 'Second piece.' }]);
+  assert('edition body: no INTAKE register, no CLAIM, no self-score', !/INTAKE|CLAIM:|NAMES:|SELF-SCORE/.test(ed), ed);
+  assert('edition body: bylines, prose and separator kept, a missing stem skipped',
+    ed === 'By Tanya Cruz | Bay Tribune Sports\n\nAitken signed.\n\n============================================================\n\nBy Bay Tribune Staff\n\nSecond piece.', ed);
   console.log(`\n${passed} passed, ${failed} failed`);
   process.exit(failed ? 1 : 0);
 })();

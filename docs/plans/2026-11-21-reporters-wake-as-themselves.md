@@ -156,6 +156,12 @@ Keep: the ten methods as his own craft (he picks), rate arithmetic, sourcing (ev
 - Tools: canon_recall only (not on WRITER_TOOLS_SEATS); C116 10 calls, C117 6, all canon_recall. Oaks_Roster (live per-game lines) is not on SHEET_READ_ALLOWLIST; Gridiron's Jade Soy (GIA-OAKS) reads it. Models: Maverick plans, Luna writes.
 - Pieces: C113–C117 all staged and graded full; accurate box-score reads, hedge-heavy ("does not prove"); C114 and C116 staged with no headline; C113 "Ausin Reaves", Stanley's opening game misdated. Chicago C79, C83–C86, C90 her best work. The same Oaks story as Talia and Simon most weeks C112–C116.
 
+**Selena — the builder's three calls (overnight tick 2026-11-29, drafted, nothing wired):** draft seat file `.claude/agents/selena-grant/SEAT.draft.md`.
+1. **Bio.** The row's CitizenBio already holds her deep history (Bulls beat from the branch's first night, Paulson's run, Stanley's first tape, the fifty-four-games line, the Tuesday call to Anthony); the draft's first paragraph is drawn from it and from the archive's craft (thesis first, C82–C87; the sample, C90). Row wins over IDENTITY on the facts that disagree: West Oakland not Chinatown, born 2006 not "thirty-one". Call: keep the bio as written on the row?
+2. **Beat line + record.** "The Oaks by the numbers — the rotation, the development, the build and the front office." Record: every Oaks row on the sports feed for the cycle, unranked (C113 3, C114 6, C115 3, C116 5, C117 4: two game results, a player feature, a team update), with the name-matched Story_Hook / Story_Seed lines; Gridiron's Jade Soy for per-game lines (Oaks_Roster is not on her sheet list). No interviews (records seat, 2026-10-02). Calls: (a) the week's other Oaks pieces (Talia, Simon, Tanya) in front of her, as Anthony gets his colleagues' — yes? (b) open Oaks_Roster to her sheet_read, or keep the per-game lines behind Gridiron?
+3. **Morning model.** Today Maverick plans and interviews, Luna writes. The mold puts the morning on the writer's model: Luna for W1 (and W2 does not run for a records seat). Call: Luna?
+- To remove when wired (code-picked, the Talia list): buildOaksBeatSlice's newest-row story, code-written angle and hook, the FranchiseStability / EventTrigger facts she prints ("the franchise's stability is growing"), the approach + roomIsYours lines, the desk-approach-map "end on what the front office still owes" (five of seven Oaks pieces close on "owed"), RULES' PREWRITE / STANCE / "write by turn 6", and the Chicago ban in RULES and the package blockers.
+
 ## Acceptance
 
 1. Sharon's live writer prompt holds only the five parts above — proven by the printed prompt of her first live wake after the switch.
@@ -198,6 +204,8 @@ Keep: the ten methods as his own craft (he picks), rate arithmetic, sourcing (ev
 
 
 ## Changelog
+
+- 2026-11-29 (overnight tick) — Selena read and drafted: three calls written under her section, `SEAT.draft.md` added; nothing wired (no seatFile flag, no slice or package change).
 
 - 2026-11-26 (research-build) — Task 36 becomes the city feed: non-sports seats get sports-feed-shaped entries (event, canon history, people, open questions), written unattended. Plan [[2026-11-26-city-feed]]; builder approved the vision and a three-entry C117 test.
 - 2026-11-26 (research-build) — C117 read: the seat-file civic pieces (Angela, Lila, Trevor, Carmen, Rachel) write the tables back, worse than C116; the morning facts hold no FACT on the job line's angles; "the engine's" in 14 job lines (gap log C117 G-EC80, G-EC81). A people-first facts change was made and reverted (builder: "I don't approve"). No fix; builder's call owed.

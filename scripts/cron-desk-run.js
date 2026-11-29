@@ -3400,6 +3400,14 @@ async function runWrite(assign) {
     if (!fs.existsSync(draftPath)) throw new Error('--regate: no draft at ' + path.relative(ROOT, draftPath));
     log('REGATE — reusing the draft and W3 state on disk; writer not called');
   } else {
+    // pipeline.121 (agy 2026-11-29 #4): the draft name is the cycle's, so a seat that files on several days finds the
+    // last day's draft still there. Tamsin's empty 11-25 write re-staged 11-24's piece (same bytes), delivered and
+    // ingested it twice. The old draft is set aside first, so an empty write reads as no draft.
+    if (fs.existsSync(draftPath)) {
+      const aside = draftPath.replace(/\.md$/, '') + '.prior-' + fs.statSync(draftPath).mtimeMs.toFixed(0) + '.md';
+      fs.renameSync(draftPath, aside);
+      log('earlier draft set aside: ' + path.relative(ROOT, aside));
+    }
     execFileSync('node', writerArgs, { cwd: ROOT, stdio: 'inherit', timeout: 600000 });
   }
   if (!fs.existsSync(draftPath)) throw new Error('writer produced no draft at ' + path.relative(ROOT, draftPath));

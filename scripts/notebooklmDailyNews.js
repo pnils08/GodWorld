@@ -243,6 +243,7 @@ function latestUndeliveredRender(outputDir) {
       audioArtifactId: manifest.audioArtifactId,
       cycle: manifest.cycle,
       sources: manifest.audioSources || manifest.sources,
+      audioPresentation: manifest.audioPresentation || null,   // pipeline.121: the recovered show keeps its own format line
       manifestFile: file,
       manifestPath: path.relative(ROOT, file),
     };
@@ -276,7 +277,8 @@ function collectNewsroomArtifacts(cycle, hours, nowMs, root = ROOT, options = {}
     // report on it all — I'll never know the issues if you keep hiding
     // them"). The brief is a listening surface, never a canon write, so a
     // gated draft is safe to report on as long as it is labeled as gated.
-    { dir: path.join(compareDir, 'flagged'), re: /(?:^|\/)(?!.*\.flags\.json$).*\.md$/, classification: 'FLAGGED' },
+    // pipeline.121 (agy 2026-11-29 #5): flagged/history/ holds superseded drafts (reconcileRheaDisposition), not live ones
+    { dir: path.join(compareDir, 'flagged'), re: /(?:^|\/)(?!history\/)(?!.*\.flags\.json$)(?!.*\.superseded-)[^/]*\.md$/, classification: 'FLAGGED' },
   ];
 
   for (const spec of specs) {
@@ -471,6 +473,8 @@ function buildSourcePack(input) {
       reasonCount: r.reasonCount,
     })),
     routing: input.routing || null,
+    exchanges: input.exchanges || [],
+    worldEveryDay: input.worldEveryDay === true,
     pulse: input.pulse ? {
       fingerprint: input.pulse.fingerprint,
       counts: input.pulse.counts,
@@ -1126,7 +1130,8 @@ async function run(argv) {
 
   const dailyConfig = config.dailyNews || {};
   const hours = args.hours || dailyConfig.hours || 36;
-  const worldSummary = stripDailyNoise(fs.readFileSync(worldPath, 'utf8'));
+  const worldSummaryRaw = fs.readFileSync(worldPath, 'utf8');
+  const worldSummary = stripDailyNoise(worldSummaryRaw);
   let newsroom = args.routingShadow ? null
     : collectNewsroomArtifacts(cycle, hours, Date.now(), ROOT, {
       aired: airedReportTimes(OUTPUT_DIR, Date.now()),
@@ -1161,7 +1166,8 @@ async function run(argv) {
   let routing;
   try {
     pulse = dailyRouter.collectNewsroomPulse({ root: ROOT, cycle, hours, nowMs: Date.now() });
-    pulse.materialSignals = dailyRouter.detectMaterialSignals(worldSummary);
+    // the router's CIVIC_DECISIONS / ENGINE_HIGH_SEVERITY signals read sections the noise strip removes: detect on the whole summary
+    pulse.materialSignals = dailyRouter.detectMaterialSignals(worldSummaryRaw);
     pulse.hasCitizenDigest = Boolean(citizenDigest);
     routing = dailyRouter.routeDailyNews(pulse, {
       reportedDayThreshold: dailyConfig.reportedDayThreshold,
@@ -1194,6 +1200,9 @@ async function run(argv) {
     };
   }
 
+  // pipeline.121 (agy 2026-11-29 #5.3): the overheard exchanges and the every-day world switch shape the show, so they
+  // are part of the run's fingerprint — a day with only new exchanges was a no-op "unchanged" run
+  const exchangesToday = exchangeSources(ROOT, Date.now() - hours * 3600e3, airedReportTimes(OUTPUT_DIR, Date.now()));
   const pack = buildSourcePack({
     cycle,
     worldSummaryPath: path.relative(ROOT, worldPath),
@@ -1203,6 +1212,8 @@ async function run(argv) {
     flagged: newsroom.flagged,
     pulse: pulse,
     routing: routing,
+    exchanges: exchangesToday.map((e) => e.path),
+    worldEveryDay: dailyConfig.worldSummary === true,
   });
   const runDir = path.join(OUTPUT_DIR, 'c' + cycle, pack.hash.slice(0, 12));
   const manifestPath = path.join(runDir, 'manifest.json');
@@ -1285,7 +1296,7 @@ async function run(argv) {
   // neighborhood of reflections, and (first morning) per world-record section.
   const dailyInput = {
     cycle,
-    exchanges: exchangeSources(ROOT, Date.now() - hours * 3600e3, airedReportTimes(OUTPUT_DIR, Date.now())),
+    exchanges: exchangesToday,
     reports: newsroom.reports,
     canon: args.dryRun || dailyConfig.canonSearch === false ? [] : canonSources(newsroom.reports),
     citizenDigest,
@@ -1339,6 +1350,7 @@ async function run(argv) {
       manifest.audioSources = origin.sources || [];
       manifest.resumedFrom = origin.manifestPath;
       manifest.resumedCycle = origin.cycle;
+      if (origin.audioPresentation) manifest.audioPresentation = origin.audioPresentation;
     }
     const showCycle = (origin && origin.cycle) || cycle;
     const downloaded = nlm(['download', 'audio', config.newsroomNotebookId, '--id', manifest.audioArtifactId,
@@ -1351,7 +1363,7 @@ async function run(argv) {
     fs.writeFileSync(manifestPath, JSON.stringify(manifest, null, 2) + '\n');
     console.log('Daily audio resumed: ' + path.relative(ROOT, audioPath));
     if (args.deliver) {
-      const delivery = await deliver(audioPath, cycle, config, {
+      const delivery = await deliver(audioPath, showCycle, config, {   // the show's own Cycle (agy #5.3), as its label says
         driveDest: dailyConfig.driveDest || config.driveDest || 'edition',
         label: 'GodWorld Daily News v' + SOURCE_VERSION + ' — Cycle ' + showCycle,
         content: '🎧 **GodWorld Daily News v' + SOURCE_VERSION + ' — Cycle ' + showCycle + '**\n' +
@@ -1459,7 +1471,12 @@ async function run(argv) {
         '--length', presentation.length,
         '--source-ids', sourceIds.join(','),
       ].concat(dailyConfig.audioFocus === false ? [] : ['--focus', dailyAudioFocus()], ['--confirm']));
-      if (!create.ok) throw new Error('daily audio create failed: ' + create.out.slice(0, 400));
+      if (!create.ok) {
+        // pipeline.121 (agy 2026-11-29 #5.3): a refused create (a busy notebook, a transient error) gets the same one
+        // retry a failed render gets, after a minute, before the show is lost for the day
+        if (attempt < AUDIO_CREATE_ATTEMPTS) { console.log('daily audio create refused (try ' + attempt + '), retrying in 60 s: ' + create.out.slice(0, 200)); await new Promise((r) => setTimeout(r, 60000)); continue; }
+        throw new Error('daily audio create failed: ' + create.out.slice(0, 400));
+      }
       const artifactId = parseCreatedArtifactId(create.out);
       // The render's own receipt: what this audio was made from. A later
       // attempt in the same run dir may land a different set in `sources`;

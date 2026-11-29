@@ -57,7 +57,7 @@ async function askWorker({ officeId, question, asker, cycle, date }) {
   if (!q) return { officeId, text: 'ask a question', finish: 'no-question' };
   const askerLine = String(asker && asker.name || 'A reporter') + ', Bay Tribune' + (asker && asker.beat ? ' (' + asker.beat + ')' : '');
   const w = await W.buildWake({ officeId, cycle: Number(cycle), officeMap: require('./officeWall').loadOfficeMap(), question: q, askerLine,
-    date: date || new Date().toISOString().slice(0, 10) });
+    date: date || new Date().toLocaleDateString('en-CA', { timeZone: 'America/Chicago' }) /* Central, as the crons date (pipeline.121) */ });
   const toolset = W.toolsFor(officeId, { records: w.records }).filter((t) => !/_set$/.test(t.function.name));   // no lever on a press question
   const model = who.model || 'deepseek/deepseek-v4.1-flash-1017';
   const off = /^deepseek\/deepseek-v4/.test(model);   // cron-civic-run.js workerCallSettings

@@ -182,7 +182,7 @@ function readMoveLines(cycle) {
   catch (e) { return []; }
 }
 async function fileNextChapter(c, cycle, question, parsed, dry) {
-  const date = new Date().toISOString().slice(0, 10);
+  const date = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Chicago' }) /* Central, as the crons date (pipeline.121) */;
   const base = { cycle, date, pop: c.popId, name: c.name, question };
   const say = (s) => logLine('next-chapter: ' + s);
   const NOT_RECORDED = { status: 'held', retry: true, reason: 'ledger-write-failed' };

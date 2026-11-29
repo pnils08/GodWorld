@@ -24,7 +24,7 @@ function arg(flag, def) {
   const eq = process.argv.find(a => a.startsWith(flag + '='));
   return eq ? eq.slice(flag.length + 1) : def;
 }
-const HOURS = parseInt(arg('--hours', '36'), 10);
+const HOURS = parseInt(arg('--hours', '36'), 10) || 36;   // pipeline.121: a bad --hours is the default, not an empty digest
 const cutoff = Date.now() - HOURS * 3600e3;
 
 function recentJson(dir, suffix) {
@@ -33,6 +33,7 @@ function recentJson(dir, suffix) {
     .filter(f => f.endsWith(suffix))
     .map(f => path.join(dir, f))
     .filter(p => fs.statSync(p).mtimeMs >= cutoff)
+    .sort((a, b) => fs.statSync(a).mtimeMs - fs.statSync(b).mtimeMs)   // oldest first, so a seat's newest record is the one kept
     .map(p => { try { return { file: p, json: JSON.parse(fs.readFileSync(p, 'utf8')) }; } catch (_) { return null; } })
     .filter(Boolean);
 }
@@ -54,7 +55,7 @@ for (const { json } of angles.concat(packets, wakes)) {
 }
 
 const L = [];
-const datestamp = new Date().toISOString().slice(0, 10);
+const datestamp = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Chicago' }) /* Central, as the crons date (pipeline.121) */;
 L.push('# Newsroom digest — ' + datestamp + ' (last ' + HOURS + 'h)');
 L.push('');
 L.push('Review surface only. Samples/staged are behind the probation wall — nothing here is canon until the Saturday compile.');

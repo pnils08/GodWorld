@@ -242,7 +242,7 @@ async function buildAsk({ officeId, question, asker, cycle, date }) {
   const W = require('./workerWake');
   const officeMap = register(cards);
   const askerLine = String(asker && asker.name || 'A reporter') + (asker && asker.outlet ? ', ' + asker.outlet : ', Bay Tribune') + (asker && asker.beat ? ' (' + asker.beat + ')' : '');
-  const w = await W.buildWake({ officeId, cycle: Number(cycle), officeMap, question, askerLine, date: date || new Date().toISOString().slice(0, 10) });
+  const w = await W.buildWake({ officeId, cycle: Number(cycle), officeMap, question, askerLine, date: date || new Date().toLocaleDateString('en-CA', { timeZone: 'America/Chicago' }) /* Central, as the crons date (pipeline.121) */ });
   // the house's other records, a read away
   for (const a of ANALYSTS) if (a.officeId !== officeId) w.records[RECORD_TITLES[a.officeId]] = await recordOf(a.officeId, cards, {});
   w.records[FEED_TITLE] = await asFeedRecord();

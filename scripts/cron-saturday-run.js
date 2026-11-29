@@ -424,18 +424,33 @@ async function stepDaily(cycle) {
   const state = loadDailyState();
   const pending = dailyPending(cycle, set, state);
   console.log(set.length + ' gate-passed for c' + cycle + ', ' + pending.length + ' not yet in the store');
+  // pipeline.121 (agy 2026-11-29 #12): Ines's Sunday wakes file under the closing Cycle after its Saturday sweep, and this
+  // step reads only the new Cycle — so every Sunday piece stayed out of canon. The last Cycle's filings staged after its
+  // edition published ride with the first weekday run of the new one.
+  const late = lateFilings(Number(cycle) - 1, state);
+  if (late.length) console.log(late.length + ' late filing(s) of c' + (Number(cycle) - 1) + ' staged after its sweep, not yet in the store');
   if (pending.length && !API_KEY && APPLY) throw new Error('SUPERMEMORY_CC_API_KEY missing');
   let ingested = 0;
-  for (const entry of pending) {
-    const doc = articleDoc(cycle, entry);
+  for (const [c, entry] of pending.map(e => [cycle, e]).concat(late.map(e => [Number(cycle) - 1, e]))) {
+    const doc = articleDoc(c, entry);
     if (!APPLY) { console.log('(dry-run) would upsert ' + doc.customId); continue; }
     await postDocument(doc);
-    state.ingested[doc.customId] = { cycle: String(cycle), sha256: entry.articleSha256 };
+    state.ingested[doc.customId] = { cycle: String(c), sha256: entry.articleSha256 };
     saveDailyState(state);
     console.log('upserted ' + doc.customId);
     ingested++;
   }
   return { ingested };
+}
+
+// The closing Cycle's gate-passed filings staged after its edition published (its sweep ran then) and not yet posted.
+function lateFilings(prev, state) {
+  if (!(prev > 0)) return [];
+  const marker = path.join(ROOT, 'output', 'edition_published_c' + prev + '.json');
+  if (!fs.existsSync(marker)) return [];
+  const sweptAt = fs.statSync(marker).mtimeMs;
+  return dailyPending(prev, loadStagedSetExcludingCanonViolations(prev), state)
+    .filter(e => { try { return fs.statSync(path.join(STAGED, e.sidecarFile)).mtimeMs > sweptAt; } catch (_) { return false; } });
 }
 
 // Pure: what Saturday takes back out of the store — every canon-violation stem

@@ -112,9 +112,9 @@ function isTracked(absPath) {
   return res.status === 0;
 }
 
-function compactCycle(cycle, files) {
+function compactCycle(cycle, files, destOverride) {
   fs.mkdirSync(ARCHIVE_DIR, { recursive: true });
-  const dest = archivePath(cycle);
+  const dest = destOverride || archivePath(cycle);
   const relFiles = files.map((f) => path.relative(ROOT, f));
   const listPath = path.join(ARCHIVE_DIR, '.c' + cycle + '.filelist');
   fs.writeFileSync(listPath, relFiles.join('\n') + '\n');
@@ -169,7 +169,10 @@ function main() {
 
   const files = [];
   for (const dir of SOURCE_GLOBS) walk(dir, files);
-  const groups = groupByCycle(files);
+  // pipeline.121 (agy 2026-11-29 #2): 'cron-civic' is walked recursively and its subdirectories are listed too, so every
+  // packets/ and packs/ file came twice; the delete loop removed it on the first visit and crashed on the second
+  // (ENOENT), leaving C107-C112 half-compacted. Each file once.
+  const groups = groupByCycle([...new Set(files)]);
 
   const cycleNums = Object.keys(groups).map(Number).sort((a, b) => a - b);
   if (!cycleNums.length) {
@@ -187,10 +190,19 @@ function main() {
     const already = fs.existsSync(archivePath(n));
     console.log(n + '\t' + groups[n].length + '\t' + eligible + '\t' + already);
 
-    if (!args.apply || !eligible || already) continue;
+    if (!args.apply || !eligible) continue;
+    // a cycle whose archive exists but whose files are still on disk (a run that crashed mid-delete) is finished into a
+    // next part archive, cNNN.part2.tar.gz and on, verified the same way, never folded into or over the first
+    let dest = null;
+    if (already) {
+      let k = 2;
+      while (fs.existsSync(path.join(ARCHIVE_DIR, 'c' + n + '.part' + k + '.tar.gz'))) k++;
+      dest = path.join(ARCHIVE_DIR, 'c' + n + '.part' + k + '.tar.gz');
+      console.log('  -> c' + n + ' archived before with files left on disk: finishing into ' + path.basename(dest));
+    }
     compactedAny = true;
     try {
-      const result = compactCycle(n, groups[n]);
+      const result = compactCycle(n, groups[n], dest);
       console.log(
         '  -> compacted c' + n + ': ' + result.files + ' files, ' +
         (result.bytesReclaimed / 1024 / 1024).toFixed(1) + 'MB reclaimed, ' +

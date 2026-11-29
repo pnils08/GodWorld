@@ -795,6 +795,9 @@ async function main() {
           state.myPosts.push(p);
         }
       });
+      // pipeline.121 (agy 2026-11-29 #13): the tracked list only grew (41 posts, 1,430 comments read back, past the model's
+      // 32K context once); the newest 20 are the ones still drawing comments
+      if (state.myPosts.length > 20) state.myPosts = state.myPosts.slice(-20);
     }
 
     // Her Moltbook day reaches her memory through the reflection, which reads logs/moltbook and writes

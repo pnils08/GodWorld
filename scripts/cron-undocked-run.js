@@ -251,9 +251,12 @@ function newestEpisodeSidecar(session, sinceMs) {
 
 // research.31: one night's window, in minutes — the brief tells the pilot the
 // same number (builder approved 20, 2026-10-30). --minutes overrides.
+// pipeline.121 (agy 2026-11-29 #12): "--minutes=10" was ignored (the night ran 20) and a bare "--minutes" sent undefined
 function windowMinutes(argv) {
-  return argv.includes('--minutes') ? argv[argv.indexOf('--minutes') + 1]
-    : String(require('./undockedMissionBrief').WINDOW_MINUTES);
+  const eq = argv.find(a => /^--minutes=/.test(a));
+  const raw = eq ? eq.split('=')[1] : argv.includes('--minutes') ? argv[argv.indexOf('--minutes') + 1] : null;
+  const n = Number(raw);
+  return raw != null && Number.isFinite(n) && n > 0 ? String(n) : String(require('./undockedMissionBrief').WINDOW_MINUTES);
 }
 
 // ---- pipeline.95: the night onto the pilot's page ---------------------------

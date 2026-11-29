@@ -53,8 +53,9 @@ function listQuarantineFiles() {
       files.add(entry.name);
     } else if (entry.isDirectory()) {
       const sub = path.join(QUARANTINE_DIR, entry.name);
-      for (const f of fs.readdirSync(sub)) {
-        if (f.endsWith('.md')) files.add(path.join(entry.name, f));
+      for (const f of fs.readdirSync(sub, { withFileTypes: true })) {   // and one more level (agy #10)
+        if (f.isFile() && f.name.endsWith('.md')) files.add(path.join(entry.name, f.name));
+        else if (f.isDirectory()) for (const g of fs.readdirSync(path.join(sub, f.name))) if (g.endsWith('.md')) files.add(path.join(entry.name, f.name, g));
       }
     }
   }
@@ -123,8 +124,12 @@ function main() {
   const after = listQuarantineFiles();
   const newFiles = [...after].filter((f) => !before.has(f));
 
-  if (ok) {
+  // pipeline.121 (agy 2026-11-29 #10): a writer that exits clean without writing a piece has not covered the citizen —
+  // the cursor moves only when a new file landed, so they are tried again next run, not skipped for a whole rotation
+  if (ok && newFiles.length) {
     saveCursor({ lastPopid: target.popid, updatedAt: new Date().toISOString() });
+  } else if (ok) {
+    console.log('lore writer exited clean but wrote no piece for ' + target.popid + ' — cursor held');
   }
 
   const driveUploads = newFiles.length ? uploadNewFilesToDrive(newFiles) : [];

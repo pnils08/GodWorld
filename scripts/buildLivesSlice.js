@@ -111,6 +111,27 @@ function writeCovered(root, covered, cycle) {
   fs.mkdirSync(path.dirname(coveredPath(root)), { recursive: true });
   fs.writeFileSync(coveredPath(root), JSON.stringify(keep, null, 2));
 }
+// pipeline.121 (agy 2026-11-29 #4): W1 marks the day's batch covered before W3 writes it, so a day whose write never
+// staged (Tamsin, 11-25: an empty write) burned nine people for good. A batch from an earlier day with no Lives filing
+// staged that day goes back to the pending pool.
+function releaseUnfiled(root, covered, today) {
+  const staged = path.join(root, 'output', 'cron-compare', 'staged');
+  let filedDays = new Set();
+  try {
+    // a filing that repeats an earlier one's bytes (the 11-25 re-stage of 11-24) is not that day's filing
+    const seen = new Set();
+    const files = fs.readdirSync(staged).filter(f => /_tamsin-pruitt_.*\.staged(-\d{3,4})?\.md$/.test(f))
+      .map(f => ({ f, t: fs.statSync(path.join(staged, f)).mtimeMs })).sort((a, b) => a.t - b.t);
+    for (const { f, t } of files) {
+      const h = require('crypto').createHash('sha1').update(fs.readFileSync(path.join(staged, f))).digest('hex');
+      if (seen.has(h)) continue;
+      seen.add(h); filedDays.add(localDay(new Date(t)));
+    }
+  } catch (_) { return; }
+  for (const [id, v] of Object.entries(covered)) {
+    if (v && v.day && v.day < today && !filedDays.has(v.day)) delete covered[id];
+  }
+}
 // A per-day token for refs the writer sees: unique per day (the fanout's stale-ref check needs that),
 // never a wall-clock date (sim-facing text carries Cycles only — builder 2026-10-28).
 function dayToken(day) { return 'batch ' + require('crypto').createHash('sha1').update(String(day)).digest('hex').slice(0, 6); }
@@ -253,6 +274,7 @@ function build(cycle, { root, beats, profiles }) {
   }
   const covered = readCovered(root);
   const day = localDay();
+  releaseUnfiled(root, covered, day);
   const tribune = tribuneByPop(root);
   const nameOf = (pop, fallback) => String((profiles.get(String(pop || '').toUpperCase()) || {}).Name || fallback || '').trim();
   const hoodOf = pop => String((profiles.get(String(pop || '').toUpperCase()) || {}).Neighborhood || '').trim() || null;

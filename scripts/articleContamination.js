@@ -90,7 +90,8 @@ const BLIGHT = [
 function proseOnly(text) {
   return String(text || '')
     .split(/^##\s+INTAKE\s*$/im)[0]
-    .split(/^\*{3,}\s*$/m)[0]
+    // pipeline.121 (agy 2026-11-29 #7): a *** rule is a scene break inside the piece (the lore deep-dives use it), not its
+    // end — the scan stopped there and read nothing after it
     .split(/^#{12,}/m)[0]
     .replace(/```[\s\S]*?```/g, '')
     .trim();

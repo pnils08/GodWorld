@@ -485,7 +485,7 @@ function enrichBeatSeats(assignments, cycle, filedBeats, loadBuilder = slug => r
       if (next && next.beatSlice) {
         assignments[i] = next;
         beatEnrich.enriched = true;
-        beatEnrich.seats.push(slug + '/' + next.pulse.className + ':' + (next.pulse.hood || '—'));
+        beatEnrich.seats.push(slug + '/' + ((next.pulse && next.pulse.className) || '—') + ':' + ((next.pulse && next.pulse.hood) || '—'));   // pipeline.121: a slice without a pulse no longer throws and drops the seat
       }
     } catch (e) {
       console.error('[fanout] SEAT DROPPED ' + slug + ' — beat slice: ' + e.message);

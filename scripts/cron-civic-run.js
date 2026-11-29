@@ -3848,7 +3848,7 @@ async function runWorkerDatawake(duty, o) {
 
 async function runDatawake() {
   const cycle = arg('--cycle', null) || detectCycle();
-  const date = arg('--date', new Date().toISOString().slice(0, 10));
+  const date = arg('--date', new Date().toLocaleDateString('en-CA', { timeZone: 'America/Chicago' }) /* Central, as the crons date (pipeline.121) */);
   const CIVIC47_PILOT = process.argv.includes('--civic47-pilot');
   const policy = pilotPolicy(CIVIC47_PILOT);
   const LIMIT = parseInt(arg('--limit', policy ? String(policy.duty.maxSeatsPerRun) : '3'), 10);

@@ -25,7 +25,9 @@ const { loadClerkKey } = require('./undockedMintAccount');
 
 const ROOT = path.resolve(__dirname, '..');
 const EP_DIR = path.join(ROOT, 'output', 'spacemolt-show', 'episodes');
-const MAX_EPISODE_AGE_MS = 28 * 60 * 60 * 1000;
+// pipeline.121 (agy 2026-11-29 #12): the flight runs 20:30 and this check 21:47, so tonight's sidecar is under two hours
+// old when the flight landed; at 28 h last night's sidecar still passed and a crashed flight read healthy for a day
+const MAX_EPISODE_AGE_MS = 6 * 60 * 60 * 1000;
 
 function classifyKeyStatus(status) {
   if (status === 200) return 'ok';
@@ -63,7 +65,7 @@ async function main() {
   } else {
     try {
       const r = await fetch('https://game.spacemolt.com/api/registration-code', {
-        headers: { authorization: 'Bearer ' + key, accept: 'application/json' },
+        headers: { authorization: 'Bearer ' + key, accept: 'application/json' }, signal: AbortSignal.timeout(30000),
       });
       const cls = classifyKeyStatus(r.status);
       if (cls === 'ok') {
@@ -84,7 +86,7 @@ async function main() {
   } else {
     log('FAIL episode-recency: ' + (newest === null
       ? 'no episode sidecars at all'
-      : 'latest sidecar ' + Math.round((Date.now() - newest) / 3600000) + 'h old (>28h) — last night\'s flight did not land'));
+      : 'latest sidecar ' + Math.round((Date.now() - newest) / 3600000) + 'h old (>6h) — tonight\'s flight did not land'));
     failures++;
   }
 

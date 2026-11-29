@@ -69,17 +69,26 @@ function arg(flag, def) {
 // this persona and had something to hand write, whatever happened after.
 function loadReportComplete(cycle) {
   if (!fs.existsSync(COMPARE)) return [];
-  const re = new RegExp('^([a-z]+)_c' + cycle + '_([a-z0-9-]+)_packet-v2_story\\.md$');
+  // pipeline.121 (agy 2026-11-29 #3): the story file is written at W1, so a seat that passed the day (Noah, C117) was
+  // retried and listed uncovered, and a seat whose W2 failed (P Slayer, the Sheets quota) was sent straight to W3 and
+  // crashed on "no packet artifact". The angle decides: a pass is no gap; no packet means W2 runs before W3. Desk keys
+  // may carry a hyphen (undocked-digest).
+  const re = new RegExp('^([a-z-]+?)_c' + cycle + '_([a-z0-9-]+)_packet-v2_story\\.md$');
   const out = [];
   for (const f of fs.readdirSync(COMPARE)) {
     const m = f.match(re);
     if (!m) continue;
     const full = path.join(COMPARE, f);
+    const stem = f.replace(/_story\.md$/, '');
+    let angle = null;
+    try { angle = JSON.parse(fs.readFileSync(path.join(COMPARE, stem + '_angle.json'), 'utf8')); } catch (_) { /* no angle: as before */ }
+    if (angle && angle.pass === true) continue;
     out.push({
-      stem: f.replace(/_story\.md$/, ''),
+      stem,
       desk: m[1],
       persona: m[2],
       reportPath: full,
+      needsReport: !fs.existsSync(path.join(COMPARE, stem + '_packet.json')),
       reportAgeHours: (Date.now() - fs.statSync(full).mtimeMs) / 3600000,
     });
   }
@@ -180,8 +189,18 @@ function main() {
   if (alreadyRetried.length) {
     console.log('Already retried this cycle, not repeating: ' + alreadyRetried.map(r => r.stem).join(', '));
   }
+  const statusPath = path.join(ROOT, 'output', 'pre-saturday-sweep-status.json');
+  const writeStatus = (results) => fs.writeFileSync(statusPath, JSON.stringify({
+    ranAt: new Date().toISOString(),
+    cycle,
+    reportComplete: reportComplete.length,
+    candidates: candidates.map(r => r.stem),
+    retried: results,
+    stillUncovered: results.filter(r => !r.staged).map(r => r.stem),
+  }, null, 2) + '\n');
   if (!dueForRetry.length) {
     console.log('Nothing due for retry.');
+    if (!dryRun) writeStatus([]);   // the status says this run, not last week's
     return;
   }
 
@@ -190,14 +209,19 @@ function main() {
     console.log('\n[retry] ' + r.stem + ' -- desk=' + r.desk + ' persona=' + r.persona +
       ' (report ' + r.reportAgeHours.toFixed(1) + 'h old)');
     if (dryRun) {
-      console.log('  [DRY] would run: node scripts/cron-desk-run.js --desk ' + r.desk +
+      console.log('  [DRY] would run: ' + (r.needsReport ? '--stage=report, then ' : '') + 'node scripts/cron-desk-run.js --desk ' + r.desk +
         ' --persona ' + r.persona + ' --stage=write --gate-backend api');
       continue;
     }
     attempted.add(r.stem);
+    saveAttempted(cycle, attempted);   // per seat, so a crash mid-loop never re-retries the ones done
     let ok = true;
     let errorMessage = null;
     try {
+      if (r.needsReport) {
+        execFileSync('node', [path.join(ROOT, 'scripts', 'cron-desk-run.js'),
+          '--desk', r.desk, '--persona', r.persona, '--stage=report'], { cwd: ROOT, encoding: 'utf8', stdio: 'inherit' });
+      }
       execFileSync('node', [
         path.join(ROOT, 'scripts', 'cron-desk-run.js'),
         '--desk', r.desk, '--persona', r.persona, '--stage=write',
@@ -213,17 +237,7 @@ function main() {
     results.push({ stem: r.stem, desk: r.desk, persona: r.persona, ok, errorMessage, staged: nowStaged });
   }
 
-  if (!dryRun) saveAttempted(cycle, attempted);
-
-  const statusPath = path.join(ROOT, 'output', 'pre-saturday-sweep-status.json');
-  fs.writeFileSync(statusPath, JSON.stringify({
-    ranAt: new Date().toISOString(),
-    cycle,
-    reportComplete: reportComplete.length,
-    candidates: candidates.map(r => r.stem),
-    retried: results,
-    stillUncovered: results.filter(r => !r.staged).map(r => r.stem),
-  }, null, 2) + '\n');
+  if (!dryRun) { saveAttempted(cycle, attempted); writeStatus(results); }
   console.log('\nStatus written to ' + path.relative(ROOT, statusPath));
 
   const stillUncovered = results.filter(r => !r.staged);

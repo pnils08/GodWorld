@@ -823,11 +823,14 @@ async function main() {
   // packet carries no matching engine-anomaly signal, so this call needs the
   // same packet the writer saw, not just the desk hint.
   let worldLeakPacket;
-  if (PACKET_FILE) {
-    try { worldLeakPacket = JSON.parse(fs.readFileSync(path.resolve(ROOT, PACKET_FILE), 'utf8')); }
+  // pipeline.121 (agy 2026-11-29 #7): the writer's scan (cron-desk-run) reads the W3 state — the facts, the worker answers
+  // and the page citations the writer was given — so this one does too; the W2 packet only when no state was passed.
+  const leakPacketFile = ARTICLE_PACKET_FILE || PACKET_FILE;
+  if (leakPacketFile) {
+    try { worldLeakPacket = JSON.parse(fs.readFileSync(path.resolve(ROOT, leakPacketFile), 'utf8')); }
     catch (e) { log.warn('contamination-gate packet load failed (grounding check skipped): ' + e.message); }
   }
-  const worldLeak = require('./articleContamination').scan(articleProseForReview(draftText), { desk: PERSONA && /civic|firebrand|delaine|navarro|reyes|torres/i.test(PERSONA) ? 'civic' : undefined, packet: worldLeakPacket });
+  const worldLeak = require('./articleContamination').scan(articleProseForReview(draftText), { desk: (DRAFT && path.basename(DRAFT).split('_')[0] === 'civic') || (PERSONA && /civic|firebrand|delaine|navarro|reyes|torres|mezran|noah-tan|shimizu|del-rio/i.test(PERSONA)) ? 'civic' : undefined, packet: worldLeakPacket });   // the draft's own desk, as the writer's scan has it
   for (const f of worldLeak.findings) {
     detBlockers.push({ severity: 'high', check: f.check, issue: f.issue });
   }

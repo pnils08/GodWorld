@@ -32,10 +32,15 @@ const STATE_PATH = path.join(ROOT, 'output', 'article-delivery-state.json');
 
 function arg(name, fallback) {
   const hit = process.argv.find(a => a.startsWith(name + '='));
-  return hit ? hit.split('=')[1] : fallback;
+  if (hit) return hit.split('=')[1];
+  const i = process.argv.indexOf(name);   // pipeline.121: "--hours 24" as well as "--hours=24"
+  return i >= 0 && process.argv[i + 1] ? process.argv[i + 1] : fallback;
 }
 const DRY = process.argv.includes('--dry-run');
-const HOURS = Number(arg('--hours', 8));
+// pipeline.121 (agy 2026-11-29 #6): the runs are Mon-Fri 18:45, Sat 16:30 and Sun 12:45 — gaps of 20 to 30 hours — and
+// an 8-hour look-back missed whatever staged in a gap (a Tamsin piece C116, two lore pieces). The delivered-state file is
+// what stops a repeat, so the look-back can cover the longest gap with room.
+const HOURS = Number(arg('--hours', 48)) || 48;
 
 function loadState() {
   try { return JSON.parse(fs.readFileSync(STATE_PATH, 'utf8')); } catch (_) { return { delivered: {} }; }
@@ -46,7 +51,7 @@ function saveState(state) {
 
 // `sports_c104_p-slayer_packet-v2_...` → { desk: 'sports', cycle: '104', persona: 'p-slayer' }
 function parseStem(base) {
-  const m = base.match(/^([a-z]+)_c(\d+)_([a-z0-9-]+)_/i);
+  const m = base.match(/^([a-z-]+?)_c(\d+)_([a-z0-9-]+)_/i);   // a desk key may carry a hyphen (undocked-digest)
   return m ? { desk: m[1], cycle: m[2], persona: m[3] } : { desk: '?', cycle: '?', persona: base };
 }
 
@@ -63,8 +68,11 @@ function bylineFor(file, fallbackPersona) {
 }
 
 function flagLines(file) {
-  const stem = path.basename(file).replace(/(?:-\d{3,4})?\.md$/, '');
-  const flagFile = path.join(path.dirname(file), stem + '.flags.json');
+  const own = path.basename(file).replace(/\.md$/, '');
+  const stem = own.replace(/-\d{3,4}$/, '');
+  // a suffixed draft's own flags first; the plain name holds the newest filing's (overwritten per filing)
+  const flagFile = [own, stem].map(s => path.join(path.dirname(file), s + '.flags.json')).find(f => fs.existsSync(f)) ||
+    path.join(path.dirname(file), stem + '.flags.json');
   try {
     const data = JSON.parse(fs.readFileSync(flagFile, 'utf8'));
     const flags = Array.isArray(data.flags) ? data.flags : [];
@@ -92,6 +100,8 @@ async function post(content, filePath, state, key) {
   if (DRY) { console.log('(dry-run) would post: ' + key); return; }
   const ok = filePath ? await sendDiscordFile(filePath, content) : await sendDiscordText(content);
   if (ok) { state.delivered[key] = new Date().toISOString(); saveState(state); }
+  else console.log('NOT delivered (Discord refused; the next run retries): ' + key);
+  return !!ok;
 }
 
 async function main() {
@@ -123,9 +133,7 @@ async function main() {
       }
       const copyPath = path.join(scratch, name.replace(/\.staged(-\d{3,4})?\.md$/, '.md'));
       fs.writeFileSync(copyPath, readerCopy(fs.readFileSync(file, 'utf8')) + '\n');
-      await post(lines.join('\n'), copyPath, state, name);
-      posted++;
-      console.log('delivered: ' + name);
+      if (await post(lines.join('\n'), copyPath, state, name) || DRY) { posted++; console.log('delivered: ' + name); }
     }
   }
 
@@ -138,9 +146,7 @@ async function main() {
       if (fs.statSync(file).mtimeMs < cutoff) continue;
       pulseCycles.push(Number(pulse[1]));
       if (state.delivered[name]) continue;
-      await post('🗞️ **THE CYCLE PULSE — the week\'s edition** (`' + name + '`)', file, state, name);
-      posted++;
-      console.log('delivered: ' + name);
+      if (await post('🗞️ **THE CYCLE PULSE — the week\'s edition** (`' + name + '`)', file, state, name) || DRY) { posted++; console.log('delivered: ' + name); }
     }
   }
 
@@ -148,14 +154,13 @@ async function main() {
     const name = journalFor(CIVIS_JOURNAL, cycle);
     if (!name) console.log('Civis Journal absent for C' + cycle + '; skipping');
     else if (!state.delivered[name]) {
-      await post('📓 **CIVIS SYSTEMS JOURNAL — Elias Varek** (`' + name + '`)',
-        path.join(CIVIS_JOURNAL, name), state, name);
-      posted++;
-      console.log('delivered: ' + name);
+      if (await post('📓 **CIVIS SYSTEMS JOURNAL — Elias Varek** (`' + name + '`)',
+        path.join(CIVIS_JOURNAL, name), state, name) || DRY) { posted++; console.log('delivered: ' + name); }
     }
   }
 
   console.log(posted ? posted + ' item(s) delivered' : 'nothing new to deliver');
+  try { fs.rmSync(scratch, { recursive: true, force: true }); } catch (_) { /* a temp dir */ }
 }
 
 if (require.main === module) {

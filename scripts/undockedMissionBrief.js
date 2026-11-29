@@ -90,7 +90,8 @@ Ship console reference — EXACT command names; guessing variants wastes the nig
 // pilot: {popid, name, birthYear?, age?, neighborhood, role, employerName?}
 // age = currentYear − BirthYear (never a stored age — the (a′) contract rule).
 function briefForPilot(pilot, opts) {
-  const year = (opts && opts.currentYear) || 2042;
+  // pipeline.121: the sim's own year (C157 turns it to 2043), never a fixed one
+  const year = (opts && opts.currentYear) || require('../lib/citizenDerivation').currentSimYear();
   const age = pilot.age != null ? Number(pilot.age)
     : (pilot.birthYear ? year - Number(pilot.birthYear) : null);
   if (!pilot.name || !pilot.role || !pilot.neighborhood) {

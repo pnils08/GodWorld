@@ -95,7 +95,22 @@ function collect(root, days, nowMs) {
     .sort((a, b) => b.seats.length - a.seats.length || a.text.localeCompare(b.text));
 
   // 2. Grades: which part of the contract fails, how often, and for whom.
-  const graded = wakes.filter((wake) => wake.record.contractScore);
+  // pipeline.121 task 6 (agy 2026-11-29 F7): a seat's wake file is overwritten each day of the cycle, so a seat
+  // that failed four days counted once. The reward loop appends one row per graded run (reward-loop-c<N>.jsonl);
+  // when that record covers the window it is the count, one entry per run. No record: the wake files, as before.
+  const cutoffDay = new Date(cutoff).toISOString().slice(0, 10);
+  const runs = [];
+  for (const entry of recent(compare, /^reward-loop-c\d+\.jsonl$/, cutoff)) {
+    let text = '';
+    try { text = fs.readFileSync(entry.file, 'utf8'); } catch (_) { continue; }
+    for (const line of text.split('\n')) {
+      let row = null;
+      try { row = line.trim() ? JSON.parse(line) : null; } catch (_) { row = null; }
+      if (!row || !row.contractScore || !row.persona || String(row.date || '') < cutoffDay) continue;
+      runs.push({ name: row.persona, record: { contractScore: row.contractScore } });
+    }
+  }
+  const graded = runs.length ? runs : wakes.filter((wake) => wake.record.contractScore);
   const parts = GRADE_PARTS.map(([key, label]) => {
     // Each part over the pieces graded on it: the close left the grade 2026-11-11, so newer scores carry no `closed`.
     const scored = graded.filter((wake) => typeof wake.record.contractScore[key] === 'boolean');

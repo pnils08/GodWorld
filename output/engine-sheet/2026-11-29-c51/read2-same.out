@@ -1,0 +1,28 @@
+◇ injected env (33) from ../.config/godworld/.env // tip: ⌘ override existing { override: true }
+{
+ "label": "same",
+ "cycle": 118,
+ "rows": {
+  "INIT-009": {
+   "Status": "failed",
+   "VoteCycle": "118",
+   "Outcome": "FAILED",
+   "MayoralAction": "none",
+   "Stage": "Proposed",
+   "notesTail": [
+    "Proposed by Leonard Tran in C109 — neighborhood math-imbalance flag on Grand Lake retail.",
+    "Cycle 118: Failed 4-5. Leonard Tran voted yes. Ramon Vega voted yes. Elliott Crane voted no. Warren Ashford voted no. Nina Chen voted no. Denise Carter voted yes. Rose Delgado voted yes. Janae Rivers voted no. Terrence Mobley voted no."
+   ]
+  }
+ },
+ "engineErrors": "10 -> 10",
+ "newErrorRows": [],
+ "civicLines": [
+  "Sun Nov 29 14:27:37 CST 2026 INFO: civicInitiativeEngine: INIT-005 Delivering observation C117 edge 0.239016 vs margin 0.1 -> up 0 down 0",
+  "Sun Nov 29 14:27:37 CST 2026 INFO: civicInitiativeEngine: INIT-007 grace exhausted (3/3) — released to silence, this one is genuinely stalled",
+  "Sun Nov 29 14:27:37 CST 2026 INFO: civicInitiativeEngine: INIT-009 proposed with VoteCycle 118 = this fire — vote held now",
+  "Sun Nov 29 14:27:37 CST 2026 INFO: civicInitiativeEngine v2.1: Examined 14 initiatives | In-scope 9 | Resolved 1 | Votes: 1 | Grants: 0 | Demographics: active"
+ ],
+ "problems": [],
+ "verdict": "PASS"
+}

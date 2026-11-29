@@ -1,0 +1,56 @@
+AIM = BENCH (script read the bench marker)
+== push code f22a449b3
+bench pull-back byte-identical to /root/GodWorld/output/engine-sheet/2026-11-29-c51/c51b.sha256
+== sync from live
+Read-back verified. PropertiesService unchanged; verify the copied carry ring and any ghost recovery on the first fire.
+{"fireGuardMinutes":"0","cycleCountFormatted":"117","cycleCountIsNumber":true}
+clearfire 118: {"ok":true,"cleared":{"cycle":118,"state":"done"}}
+clearcheckpoint: {"ok":true,"cleared":null,"triggersDeleted":0}
+appended 5 to Edition_Coverage_Ratings; marked rows on the tab now 5
+bench cycleCount 117
+seed: {"label":"overdue","benchCycle":117,"did":"INIT-012 VoteCycle <- 117","readBack":["INIT-009 proposed VoteCycle \"118\"","INIT-011 proposed VoteCycle \"\"","INIT-012 proposed VoteCycle \"117\""],"engineErrorRows":10}
+clearfire 118: {"ok":false,"error":"no readable fire record to clear"}
+fire C118 rc=0 "verdict": "PASS" "wallS": 204
+{
+ "label": "overdue",
+ "cycle": 118,
+ "rows": {
+  "INIT-012": {
+   "Status": "passed",
+   "VoteCycle": "118",
+   "Outcome": "PASSED",
+   "MayoralAction": "signed",
+   "Stage": "Funded",
+   "notesTail": [
+    "Cycle 118: vote dated C117 was not held — held now.",
+    "Cycle 118: Passed 6-3. Leonard Tran voted yes. Ramon Vega voted yes. Elliott Crane voted no. Warren Ashford voted no. Nina Chen voted no. Denise Carter voted yes. Rose Delgado voted yes. Janae Rivers voted yes. Terrence Mobley voted yes."
+   ]
+  },
+  "INIT-009": {
+   "Status": "failed",
+   "VoteCycle": "118",
+   "Outcome": "FAILED",
+   "MayoralAction": "none",
+   "Stage": "Proposed",
+   "notesTail": [
+    "Proposed by Leonard Tran in C109 — neighborhood math-imbalance flag on Grand Lake retail.",
+    "Cycle 118: Failed 4-5. Leonard Tran voted yes. Ramon Vega voted yes. Elliott Crane voted no. Warren Ashford voted no. Nina Chen voted no. Denise Carter voted yes. Rose Delgado voted yes. Janae Rivers voted no. Terrence Mobley voted no."
+   ]
+  }
+ },
+ "engineErrors": "10 -> 10",
+ "newErrorRows": [],
+ "civicLines": [
+  "Sun Nov 29 14:37:32 CST 2026 INFO: civicInitiativeEngine: INIT-009 proposed with VoteCycle 118 = this fire — vote held now",
+  "Sun Nov 29 14:37:32 CST 2026 INFO: civicInitiativeEngine: INIT-012 proposed with VoteCycle 117 behind this fire (C118) — overdue vote held now",
+  "Sun Nov 29 14:37:32 CST 2026 INFO: civicInitiativeEngine: INIT-012 proposed with VoteCycle 118 = this fire — vote held now",
+  "Sun Nov 29 14:37:33 CST 2026 INFO: civicInitiativeEngine: INIT-012 stage Proposed -> Funded at C118",
+  "Sun Nov 29 14:37:33 CST 2026 INFO: civicInitiativeEngine: Dimond Revitalization Initiative SIGNED by mayor",
+  "Sun Nov 29 14:37:33 CST 2026 INFO: civicInitiativeEngine v2.1: Examined 14 initiatives | In-scope 9 | Resolved 2 | Votes: 2 | Grants: 0 | Demographics: active"
+ ],
+ "problems": [],
+ "verdict": "PASS"
+}
+read exit 0
+== final sync from live
+Read-back verified. PropertiesService unchanged; verify the copied carry ring and any ghost recovery on the first fire.

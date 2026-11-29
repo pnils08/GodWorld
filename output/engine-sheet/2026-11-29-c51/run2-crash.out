@@ -1,0 +1,57 @@
+AIM = BENCH (script read the bench marker)
+== no push: bench code as it stands
+== sync from live
+Read-back verified. PropertiesService unchanged; verify the copied carry ring and any ghost recovery on the first fire.
+{"fireGuardMinutes":"0","cycleCountFormatted":"117","cycleCountIsNumber":true}
+clearfire 118: {"ok":true,"cleared":{"cycle":118,"state":"done"}}
+clearcheckpoint: {"ok":true,"cleared":null,"triggersDeleted":0}
+appended 5 to Edition_Coverage_Ratings; marked rows on the tab now 5
+bench cycleCount 117
+seed: {"label":"crash","benchCycle":117,"did":"INIT-011 VoteCycle <- \"C118\"","readBack":["INIT-009 proposed VoteCycle \"118\"","INIT-011 proposed VoteCycle \"C118\"","INIT-012 proposed VoteCycle \"\""],"engineErrorRows":10}
+clearfire 118: {"ok":false,"error":"no readable fire record to clear"}
+fire C118 rc=2 "verdict": "PASS-WITH-NEW-EE (read them)" "wallS": 235
+{
+ "label": "crash",
+ "cycle": 118,
+ "rows": {
+  "INIT-009": {
+   "Status": "proposed",
+   "VoteCycle": "118",
+   "Outcome": "",
+   "MayoralAction": "none",
+   "Stage": "Proposed",
+   "notesTail": [
+    "Proposed by Leonard Tran in C109 — neighborhood math-imbalance flag on Grand Lake retail."
+   ]
+  },
+  "INIT-011": {
+   "Status": "proposed",
+   "VoteCycle": "C118",
+   "Outcome": "",
+   "MayoralAction": "none",
+   "Stage": "Proposed",
+   "notesTail": [
+    "Commercial contraction and public safety concerns in Ivy Hill"
+   ]
+  }
+ },
+ "engineErrors": "10 -> 11",
+ "newErrorRows": [
+  "2026-11-29T21:06:05.138Z | 118 | Phase5-Initiatives | civicInitiativeEngine: Initiative_Tracker has 1 cell(s) the engine cannot read — no initiative processed this fire: INIT-011: VoteCycle \"C118\" | Error: civicInitiativeEngine: Initiative_Tracker has 1 cell(s) the engine cannot read — no initiative processed this fire: INIT-011: VoteCycle \"C118\"\n    at runCivicInitiativeEngine_ (phase05-citizens/civicInitiativeEngin"
+ ],
+ "civicLines": [
+  "Sun Nov 29 15:06:05 CST 2026 INFO: GodWorld Engine Error [Phase5-Initiatives]: civicInitiativeEngine: Initiative_Tracker has 1 cell(s) the engine cannot read — no initiative processed this fire: INIT-011: VoteCycle \"C118\"",
+  "Sun Nov 29 15:06:05 CST 2026 INFO: Stack: Error: civicInitiativeEngine: Initiative_Tracker has 1 cell(s) the engine cannot read — no initiative processed this fire: INIT-011: VoteCycle \"C118\"",
+  "    at runCivicInitiativeEngine_ (phase05-citizens/civicInitiativeEngine:334:11)"
+ ],
+ "problems": [
+  "tracker changed on a stopped phase: INIT-001: BudgetRemaining \"20200000\" -> \"19800000\"; LastDisburseCycle \"117\" -> \"118\"",
+  "tracker changed on a stopped phase: INIT-002: BudgetRemaining \"10576923.04\" -> \"10336538.42\"; LastDisburseCycle \"117\" -> \"118\"",
+  "tracker changed on a stopped phase: INIT-005: BudgetRemaining \"15230769.2\" -> \"14884615.35\"; LastDisburseCycle \"117\" -> \"118\"",
+  "tracker changed on a stopped phase: INIT-010: BudgetRemaining \"4119230.77\" -> \"4038461.54\"; LastDisburseCycle \"117\" -> \"118\""
+ ],
+ "verdict": "FAIL"
+}
+read exit 1
+== final sync from live
+Read-back verified. PropertiesService unchanged; verify the copied carry ring and any ghost recovery on the first fire.

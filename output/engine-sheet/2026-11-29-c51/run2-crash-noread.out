@@ -1,0 +1,46 @@
+AIM = BENCH (script read the bench marker)
+== push code 960ae4fae
+bench pull-back byte-identical to /root/GodWorld/output/engine-sheet/2026-11-29-c51/c51b.sha256
+== sync from live
+Read-back verified. PropertiesService unchanged; verify the copied carry ring and any ghost recovery on the first fire.
+{"fireGuardMinutes":"0","cycleCountFormatted":"117","cycleCountIsNumber":true}
+clearfire 118: {"ok":true,"cleared":{"cycle":118,"state":"done"}}
+clearcheckpoint: {"ok":true,"cleared":null,"triggersDeleted":0}
+appended 5 to Edition_Coverage_Ratings; marked rows on the tab now 5
+bench cycleCount 117
+seed: {"label":"crash","benchCycle":117,"did":"INIT-011 VoteCycle <- \"C118\"","readBack":["INIT-009 proposed VoteCycle \"118\"","INIT-011 proposed VoteCycle \"C118\"","INIT-012 proposed VoteCycle \"\""],"engineErrorRows":10}
+clearfire 118: {"ok":false,"error":"no readable fire record to clear"}
+fire C118 rc=2 "verdict": "PASS-WITH-NEW-EE (read them)" "wallS": 172
+HALT fire
+    "event": "recovered-from-sheet",
+    "cycle": 117,
+    "cycleId": 118
+   },
+   {
+    "key": "CHAOS_NBHD_FOLD_JSON",
+    "event": "ghost-skipped",
+    "stamped": 118,
+    "cycleId": 118
+   },
+   {
+    "key": "CHAOS_NBHD_FOLD_JSON",
+    "event": "recovered-from-sheet",
+    "cycle": 117,
+    "cycleId": 118
+   }
+  ]
+ },
+ "post": {
+  "bench": 118,
+  "live": 117,
+  "ee": 11,
+  "rileyLast": 118,
+  "checkpoint": null
+ },
+ "newEE": [
+  "[118,\"Phase5-Initiatives\",\"civicInitiativeEngine: Initiative_Tracker has 1 cell(s) the engine cannot read — no initiative processed this fire: INIT-011: VoteCycle \\\"C118\\\"\"]"
+ ],
+ "verdict": "PASS-WITH-NEW-EE (read them)"
+}
+== final sync from live
+Read-back verified. PropertiesService unchanged; verify the copied carry ring and any ghost recovery on the first fire.

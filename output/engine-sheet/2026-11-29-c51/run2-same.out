@@ -1,0 +1,43 @@
+AIM = BENCH (script read the bench marker)
+== push code f22a449b3
+bench pull-back byte-identical to /root/GodWorld/output/engine-sheet/2026-11-29-c51/c51b.sha256
+== sync from live
+Read-back verified. PropertiesService unchanged; verify the copied carry ring and any ghost recovery on the first fire.
+{"fireGuardMinutes":"0","cycleCountFormatted":"117","cycleCountIsNumber":true}
+clearfire 118: {"ok":true,"cleared":{"cycle":118,"state":"done"}}
+clearcheckpoint: {"ok":true,"cleared":null,"triggersDeleted":0}
+appended 5 to Edition_Coverage_Ratings; marked rows on the tab now 5
+bench cycleCount 117
+seed: {"label":"same","benchCycle":117,"did":"nothing seeded","readBack":["INIT-009 proposed VoteCycle \"118\"","INIT-011 proposed VoteCycle \"\"","INIT-012 proposed VoteCycle \"\""],"engineErrorRows":10}
+clearfire 118: {"ok":false,"error":"no readable fire record to clear"}
+fire C118 rc=0 "verdict": "PASS" "wallS": 227
+{
+ "label": "same",
+ "cycle": 118,
+ "rows": {
+  "INIT-009": {
+   "Status": "failed",
+   "VoteCycle": "118",
+   "Outcome": "FAILED",
+   "MayoralAction": "none",
+   "Stage": "Proposed",
+   "notesTail": [
+    "Proposed by Leonard Tran in C109 — neighborhood math-imbalance flag on Grand Lake retail.",
+    "Cycle 118: Failed 4-5. Leonard Tran voted yes. Ramon Vega voted yes. Elliott Crane voted no. Warren Ashford voted no. Nina Chen voted no. Denise Carter voted yes. Rose Delgado voted yes. Janae Rivers voted no. Terrence Mobley voted no."
+   ]
+  }
+ },
+ "engineErrors": "10 -> 10",
+ "newErrorRows": [],
+ "civicLines": [
+  "Sun Nov 29 14:27:37 CST 2026 INFO: civicInitiativeEngine: INIT-005 Delivering observation C117 edge 0.239016 vs margin 0.1 -> up 0 down 0",
+  "Sun Nov 29 14:27:37 CST 2026 INFO: civicInitiativeEngine: INIT-007 grace exhausted (3/3) — released to silence, this one is genuinely stalled",
+  "Sun Nov 29 14:27:37 CST 2026 INFO: civicInitiativeEngine: INIT-009 proposed with VoteCycle 118 = this fire — vote held now",
+  "Sun Nov 29 14:27:37 CST 2026 INFO: civicInitiativeEngine v2.1: Examined 14 initiatives | In-scope 9 | Resolved 1 | Votes: 1 | Grants: 0 | Demographics: active"
+ ],
+ "problems": [],
+ "verdict": "PASS"
+}
+read exit 0
+== final sync from live
+Read-back verified. PropertiesService unchanged; verify the copied carry ring and any ghost recovery on the first fire.

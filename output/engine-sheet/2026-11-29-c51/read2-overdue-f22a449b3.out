@@ -1,0 +1,41 @@
+◇ injected env (33) from ../.config/godworld/.env // tip: ⌁ auth for agents [www.vestauth.com]
+{
+ "label": "overdue",
+ "cycle": 118,
+ "rows": {
+  "INIT-012": {
+   "Status": "passed",
+   "VoteCycle": "118",
+   "Outcome": "PASSED",
+   "MayoralAction": "signed",
+   "Stage": "Funded",
+   "notesTail": [
+    "Cycle 118: vote dated C117 was not held — held now.",
+    "Cycle 118: Passed 6-3. Leonard Tran voted yes. Ramon Vega voted yes. Elliott Crane voted no. Warren Ashford voted no. Nina Chen voted no. Denise Carter voted yes. Rose Delgado voted yes. Janae Rivers voted yes. Terrence Mobley voted yes."
+   ]
+  },
+  "INIT-009": {
+   "Status": "failed",
+   "VoteCycle": "118",
+   "Outcome": "FAILED",
+   "MayoralAction": "none",
+   "Stage": "Proposed",
+   "notesTail": [
+    "Proposed by Leonard Tran in C109 — neighborhood math-imbalance flag on Grand Lake retail.",
+    "Cycle 118: Failed 4-5. Leonard Tran voted yes. Ramon Vega voted yes. Elliott Crane voted no. Warren Ashford voted no. Nina Chen voted no. Denise Carter voted yes. Rose Delgado voted yes. Janae Rivers voted no. Terrence Mobley voted no."
+   ]
+  }
+ },
+ "engineErrors": "10 -> 10",
+ "newErrorRows": [],
+ "civicLines": [
+  "Sun Nov 29 14:37:32 CST 2026 INFO: civicInitiativeEngine: INIT-009 proposed with VoteCycle 118 = this fire — vote held now",
+  "Sun Nov 29 14:37:32 CST 2026 INFO: civicInitiativeEngine: INIT-012 proposed with VoteCycle 117 behind this fire (C118) — overdue vote held now",
+  "Sun Nov 29 14:37:32 CST 2026 INFO: civicInitiativeEngine: INIT-012 proposed with VoteCycle 118 = this fire — vote held now",
+  "Sun Nov 29 14:37:33 CST 2026 INFO: civicInitiativeEngine: INIT-012 stage Proposed -> Funded at C118",
+  "Sun Nov 29 14:37:33 CST 2026 INFO: civicInitiativeEngine: Dimond Revitalization Initiative SIGNED by mayor",
+  "Sun Nov 29 14:37:33 CST 2026 INFO: civicInitiativeEngine v2.1: Examined 14 initiatives | In-scope 9 | Resolved 2 | Votes: 2 | Grants: 0 | Demographics: active"
+ ],
+ "problems": [],
+ "verdict": "PASS"
+}

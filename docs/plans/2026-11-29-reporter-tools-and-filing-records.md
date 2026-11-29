@@ -54,6 +54,7 @@ pointers:
 |---|---|---|
 | agy media cron review | `output/antigravity/2026-11-29-review-media-cron-journalism-canon.md` | Confirmed against code 2026-11-29; F2, F3, F4, F7, F8 taken as tasks; F1 rules block, F6, F9 and F5 held (below) |
 | agy Carmen review (HOLD) | `output/antigravity/2026-11-29-review-carmen-delaine.md` | Checked against code; F1–F5 built as tasks 7–11 on the builder's rulings; F3 found wider (Luis, Tamsin, Ines) |
+| agy tasks 7-15 diff review (HOLD, 6) | `docs/for-claude-review/2026-11-29-agy-pipeline121-tasks7-15-review.md` | All six checked against the code and fixed, one commit each (see changelog 04:3x); none wrong. No second review (house limit) |
 | agy diff review (HOLD) | `docs/for-claude-review/2026-11-29-agy-pipeline121-diff-review.md` | All six checked against code and the live sheets; #1–#5 fixed, #6 anchor fixed, #6 header-divergent dedupe held |
 
 ### Agreed
@@ -80,6 +81,8 @@ pointers:
 - F5 the four seats with no seat file (Tanya, Simon, Selena, Marbury) — next job after this one, on the builder's word above. agy's note that Marbury lacks tools is wrong: he has writerTools.
 
 ## Changelog
+
+- 2026-11-29 04:3x (overnight tick) — agy's tasks 7-15 review folded: #1 an official interviewed live kept 'mentioned' because their office statement overwrote the live quote in the INTAKE check — each name keeps all its quotes; #2 Rachel's and Trevor's W1 packets cut at 12 people (no peopleCap; OARI residents and the six lived riders lost) — cap set to the list's size, to 30; #3 own-row match read EventText/Neighborhood on LifeHistory_Log and split married names — now the person's own ID/Name/First+Last columns, Household_Ledger by POPID; #4 late-filing key preflight, kept-out record rewritten only on change; #5 Farrah's week takes suffixed filings and headline-less pieces; #6 the daily show's flagged pattern anchored on the folder. Owed for the builder: the writer, Saturday, beat-slice and daily-news suites and a replay of #1 on a live-interviewed official (first live: Carmen's next wake after the fire).
 
 - 2026-11-29 — Advisor fold before close: the sheet tool's own description now names the seat tabs (it listed only the old twelve); on the people tabs a name match finds the person's own row (First and Last sit in separate cells, so "Mark Aitken" never matched POP-00003) and keeps it ahead of rows that only mention them. Checked: W2 hands the interviews and the office statements together (3044), so a live interview does not drop the statement; the set-aside draft has no earlier reader (pipeline.114's rewrite is reverted); every file in fc50cfbb6 carries its change; C103–C112 leftovers are in their archives (crash leftovers, part archive right), C100 is a first archive. Unproven: Nia's weekly W2/W3 on her seat file (first live Sat 2026-12-05); a Drive re-ingest of an edited file replacing rather than appending (the store's upsert on a customId is the repo's standing assumption, not shown here). Known: kept-out-c116/c117 list Maria C116 and Carmen, Luis C117 under the widened packet-talk check — all three are in canon. Late filings (Ines's Sundays, the backfills) reach canon without the EIC audit or a usage credit.
 

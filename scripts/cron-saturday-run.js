@@ -263,8 +263,11 @@ function loadStagedSet(cycle) {
   }
   // the record of what this read kept out (cronFeedback reads it); a later read with none clears it
   const keptPath = path.join(ROOT, 'output', 'cron-compare', 'kept-out-c' + cycle + '.json');
+  // written only when it changed, so a daily re-read of last Cycle (lateFilings) does not keep an old record inside the
+  // feedback list's 7-day window (agy tasks 7-15 #4)
+  const keptText = JSON.stringify({ cycle: String(cycle), keptOut }, null, 2);
   if (keptOut.length || fs.existsSync(keptPath)) {
-    try { fs.writeFileSync(keptPath, JSON.stringify({ cycle: String(cycle), keptOut }, null, 2)); } catch (_) { /* a record, never a blocker */ }
+    try { if (!fs.existsSync(keptPath) || fs.readFileSync(keptPath, 'utf8') !== keptText) fs.writeFileSync(keptPath, keptText); } catch (_) { /* a record, never a blocker */ }
   }
   return out;
 }
@@ -429,6 +432,7 @@ async function stepDaily(cycle) {
   // edition published ride with the first weekday run of the new one.
   const late = lateFilings(Number(cycle) - 1, state);
   if (late.length) console.log(late.length + ' late filing(s) of c' + (Number(cycle) - 1) + ' staged after its sweep, not yet in the store');
+  if (late.length && !API_KEY && APPLY) throw new Error('SUPERMEMORY_CC_API_KEY missing');   // agy tasks 7-15 #4
   if (pending.length && !API_KEY && APPLY) throw new Error('SUPERMEMORY_CC_API_KEY missing');
   let ingested = 0;
   for (const [c, entry] of pending.map(e => [cycle, e]).concat(late.map(e => [Number(cycle) - 1, e]))) {

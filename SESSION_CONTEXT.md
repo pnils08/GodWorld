@@ -4,4 +4,4 @@
 
 **NEXT[research-build]:** pipeline.121 → fold agy's tasks 7-15 review (sent 11-29); reads owed are in the plan; then the last 4 seats (Tanya, Simon, Selena, Marbury). pipeline.118 fix 2 (Hal) → draft, not wired; no step without his word. pipeline.119 → his read of Haiku wake 1. Hold: engine.350; IA worker.
 
-**NEXT[engine-sheet]:** engine.371 → on his test unlock: bench pair, compare, PROD stage 91 (plan Tasks 2–3); his read of the six lines. engine.273 → his call: the eight dropped-holiday Scenes tags (plan changelog 11-29). infrastructure.19 → I7. engine.356, civic.51 as their rows; vote-date fix 9bdb1a971 local, unbenched. Then engine.369, .368.
+**NEXT[engine-sheet]:** engine.371 → on his test unlock: bench pair, compare, PROD stage 91 (plan Tasks 2–3); his read of the six lines. engine.273 → his call: the eight dropped-holiday Scenes tags (plan changelog 11-29). engine.356, civic.51 as their rows; vote-date fix 9bdb1a971 local, unbenched. Then engine.369, .368.

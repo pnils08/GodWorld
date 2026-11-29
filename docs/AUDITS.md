@@ -28,6 +28,7 @@ Standing maintenance jobs (`/disk-audit`, `/disk-rotate`, `/md-audit`, `/doc-aud
 
 | Date | Skill | Findings (1-line) | Action taken | Commit / artifact |
 |---|---|---|---|---|
+| 2026-11-29 | `/disk-audit` | 81,874 files / 29.56 GB → 19,946 orphans / 19.20 GB at 74% disk; headline: `backups/` 91 daily tarballs / 15 GB (backup.sh keeps all, ~220 MB/day), `claude-mem-recovered-2026-11-11/` 2.2 GB, old agy binary 268 MB. Run took >3 min, not ~15 s | report only | `output/disk_audit_2026-11-29.md` |
 | 2026-05-06 | `/disk-audit` | 7,195 files / 1.95 GB → 912 orphans / 270 MB; headline: 263 MB stale claude-mem logs | report only | `output/disk_audit_2026-05-06.md` (commit `20790e1`) |
 | 2026-05-06 | `/disk-rotate` (manual) | claude-mem logs 5/01–5/03 (247 MB), bun cache (899 MB), claude versions .126+.128 (497 MB) | deleted; uv cache (1.1 GB) deferred — locked by active MCPs | manual S203; ~1.2 GB recovered, disk 84% → 79% |
 | 2026-05-07 | `/doc-audit boot` | 14 docs audited (full v2.0 scope, closes S176 partial); 3 stale, 0 inconsistent, 0 dead refs | report only — all 3 stale findings owned by /session-end ritual (PERSISTENCE session counter, SESSION_CONTEXT 821-line bloat, CLAUDE.md population stamp) | S205 session note |

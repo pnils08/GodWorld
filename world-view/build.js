@@ -390,6 +390,30 @@ function homeRec(h) {
 }
 const r2 = x => Math.round(x * 100) / 100;
 const BLOCK_MIN = 60; // a residential block is at least this long, however few tracked households stand on it
+// ---------- a street's night out (work list I8; builder 2026-11-29: "Start with west Oakland , then holidays") ----------
+// The sheet says when: Neighborhood_Map.FirstFriday / Holiday on the street's row for the cycle (the engine's calendar,
+// phase02-world-state/getSimHoliday.js). The sheet says where and how much: the row's Scenes tags (`FirstFriday:4`,
+// `Halloween:3`; authored canon). The tiers are the engine's own (applyCityDynamics.js applyHolidayModifiers_): a First
+// Friday weight of 3 or more is the arts walk's epicentre, 1 or 2 spillover, none the citywide lift (said in the top
+// line, nothing drawn). A holiday is drawn only on a street whose Scenes carry it. The name on the banner is the
+// street's own world event when the week's ledger has one ("KONO First Friday Gallery Hop"), else the calendar's label.
+// NIGHT=<FirstFriday|Halloween|...> draws every street as if the calendar said so (a look-test; the top line says so).
+const nightTest = process.env.NIGHT || '';
+if (nightTest) console.warn('world-view: NIGHT — every street is drawn as on ' + nightTest + '. A look-test: not the week\'s own calendar.');
+{
+  let CAL = {}; try { CAL = require('../phase02-world-state/getSimHoliday.js').SIM_HOLIDAYS || {}; } catch (e) { console.warn('world-view: the calendar\'s holiday labels not read (' + e.message + ')'); }
+  const labelOf = n => { const k = Object.keys(CAL).find(c => CAL[c].name === n); return k && CAL[k].label ? String(CAL[k].label) : n.replace(/([a-z])([A-Z])/g, '$1 $2'); };
+  hoods.forEach(h => {
+    const row = nmap.find(x => x.Neighborhood === h.name); if (!row) return;
+    const scenes = {}; String(row.Scenes || '').split(',').forEach(t => { const m = t.trim().match(/^([A-Za-z]+):(\d+)$/); if (m) scenes[m[1]] = +m[2]; });
+    const rowHol = String(row.Holiday || '').trim(), ff = /^true$/i.test(String(row.FirstFriday)) || nightTest === 'FirstFriday';
+    const hol = nightTest && nightTest !== 'FirstFriday' ? nightTest : rowHol && rowHol !== 'none' ? rowHol : '';
+    let night = null;
+    if (hol && scenes[hol] > 0) night = { n: hol, label: labelOf(hol), w: scenes[hol] };
+    if (ff && (!night || (scenes.FirstFriday || 0) >= night.w)) night = { n: 'FirstFriday', label: 'First Friday', w: scenes.FirstFriday || 0 };
+    if (night) { if (nightTest) night.test = 1; h.night = night; }
+  });
+}
 // The street's own character: Neighborhood_Map.EmployerCharacter, by label and never by neighbourhood (the engine's rule
 // for the same column, applyCityDynamics.js HOOD_CHARACTER_BY_EMPLOYER). A label with no row here draws as before.
 // campus (work list I9; builder 2026-11-29, of a still of West Oakland: "West Oakland doesn't look like a tech boom",
@@ -728,6 +752,7 @@ const cap = v => { v = ws(v).toLowerCase().replace(/[_-]/g, ' '); return v.charA
 let worldRows = [], textureRows = [];
 try { worldRows = rd('WorldEvents_V3_Ledger').filter(r => String(r.Cycle) === CYCLE && ws(r.Domain).toUpperCase() !== 'FAITH' && ws(r.EventDescription)); } catch (e) { console.warn('world-view: no WorldEvents_V3_Ledger in the dump; no world events shown'); }
 try { textureRows = rd('Texture_Trigger_Log').filter(r => String(r.Cycle) === CYCLE && ws(r.Neighborhood) && ws(r.Reason)); } catch (e) { console.warn('world-view: no Texture_Trigger_Log in the dump; no street textures shown'); }
+hoods.forEach(h => { if (!h.night) return; const key = h.night.label.toLowerCase(), r = worldRows.find(x => ws(x.Neighborhood) === h.name && ws(x.EventDescription).toLowerCase().includes(key) && ws(x.EventDescription).length <= 48); if (r) h.night.ev = ws(r.EventDescription); });
 worldRows.forEach(r => { const nt = { k: 'w', n: cap(r.Domain) || 'This week', x: ws(r.EventDescription) }; if (ws(r.EventType)) nt.type = ws(r.EventType); if (ws(r.Severity)) nt.sev = ws(r.Severity); noteTo(nt, ws(r.Neighborhood)); });
 textureRows.forEach(r => { const nt = { k: 'x', n: cap(r.Domain) || 'This week', x: ws(r.Reason) }; if (ws(r.TextureKey)) nt.key = ws(r.TextureKey); if (ws(r.Intensity)) nt.sev = ws(r.Intensity); noteTo(nt, ws(r.Neighborhood)); });
 

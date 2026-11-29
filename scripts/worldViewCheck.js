@@ -157,6 +157,21 @@ function checkWorldView(build, sources, engine, secondBuild, reports = []) {
     }
     if (nLock) reports.push(`CLUB ${Object.keys(club).length} clubs: ${nLock} lockers; ${nCard} cards matched to their folder's file; payroll lists matched to the ledger`);
   }
+  // A street's night out (work list I8): shown only when the street's own sheet row says the week is one (FirstFriday
+  // TRUE, or a Holiday its Scenes carry), at the weight its Scenes give. A look-test build (NIGHT=) is reported.
+  {
+    const rows = readRows(path.join(process.env.BEATS ? path.resolve(process.env.BEATS) : path.join(__dirname, '..', 'output', 'beats'), 'Neighborhood_Map.jsonl')).filter(r => String(r.Cycle) === String(build.data.cycle)), on = [];
+    build.data.hoods.forEach(h => {
+      const n = h.night; if (!n) return;
+      if (n.test) { on.push(h.name + ' (look-test)'); return; }
+      const row = rows.find(r => r.Neighborhood === h.name), sc = {}; String((row || {}).Scenes || '').split(',').forEach(t => { const m = t.trim().match(/^([A-Za-z]+):(\d+)$/); if (m) sc[m[1]] = +m[2]; });
+      const ok = row && (n.n === 'FirstFriday' ? /^true$/i.test(String(row.FirstFriday)) : String(row.Holiday).trim() === n.n && sc[n.n] > 0);
+      if (!ok) fail('night', h.name, `drawn as on ${n.n}; the sheet row does not say so`);
+      else if (n.w !== (sc[n.n] || 0)) fail('night', h.name, `${n.n} weight ${n.w}, the sheet's Scenes give ${sc[n.n] || 0}`);
+      else on.push(`${h.name} ${n.label} ${n.w}`);
+    });
+    if (on.length) reports.push('a night out: ' + on.join(', '));
+  }
   // A street's own character (work list I9): converted works, lofts and the back row are drawn only where the sheet's
   // EmployerCharacter is campus, the back row and the untracked works to no more than its BoomIndex allows (any at all
   // needs a boom above 0), and never on a lot somebody on record lives or trades in unless it is a firm of the boom's.

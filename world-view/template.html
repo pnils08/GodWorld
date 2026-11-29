@@ -362,6 +362,7 @@ function canvasTex(w, h, draw) { var c = document.createElement('canvas'); c.wid
 // n by n windows; a building repeats it by bays and floors (walled()). The grid (n, win, tile) is also copied in
 // life-street.js, which lays its living windows over these: change one and the other must follow. What is
 // painted inside the grid (courses, frames, sills, curtains) is free.
+var NIGHT_DRESS = { near: 13, far: 30, high: 6.6, pole: 5.2, sag: 1.0, bulbs: 22, bulb: 0.55, low: 4.1, span: 5, dip: 0.35, every: 0.7, cols: [0xffd27a, 0xff9a6b, 0x9fd4ff, 0xfff1c9, 0xbdf08f] }; // a night out's strings of lights: metres between strings at the epicentre and on a spillover street, how high they hang, how far they sag; low/span/dip/every: the festoons along the fronts
 var BACK_OFF = 16; // metres from the pavement's back edge to a campus street's back row (build.js BACK.off)
 var WALLS = {
   brick: { n: 2, win: [30, 38], base: '#cbbfb4', tile: [6, 7], frame: '#4b453f', bars: 'cross' },
@@ -1046,7 +1047,7 @@ function build(idx, onBlk) {
   // row, their sash lit and their saw-tooth roof lights above the street's own roofs. Nobody's on record: no name, no
   // tap. The sheds take no draw from the street's own random, and all their roofs are two draws.
   var BACKS = LAY.back || [];
-  if (BACKS.length) {
+  if (BACKS.length) (function () {
     var bj = rng(hash(H.name + '|back-shade')), ups = [], sls = [];
     BACKS.forEach(function (q) {
       var bx = q.s * (WALK + BACK_OFF + q.d / 2), by = yAt(q.z);
@@ -1059,7 +1060,55 @@ function build(idx, onBlk) {
       pr[0].forEach(function (q, n) { M.compose(P3.set(q[0], q[1], q[2]), Q.setFromEuler(E.set(q[6], 0, 0)), S3.set(q[3], q[4], q[5])); im.setMatrixAt(n, M); });
       root.add(im);
     });
-  }
+  })();
+  // A street's night out (work list I8; build.js h.night): strings of lights zig-zag over the road from front to front
+  // and a banner at the street's head. The engine's tiers: weight 3 and up the epicentre (a string every 13 m), 1 or 2
+  // spillover (every 30 m), none nothing drawn. Where a side has no fronts to hang from (water, houses set back) the
+  // string ends on a pole at the kerb. Two draws for every wire and bulb; the numbers (NIGHT_DRESS) are the builder's.
+  var NGT = H.night && !H.isBlock && H.night.w >= 1 ? H.night : null;
+  if (NGT) (function () {
+    var ND = NIGHT_DRESS, stepN = NGT.w >= 3 ? ND.near : ND.far, wire = [], bulbP = [], bulbC = [], nb = rng(hash(H.name + '|night')), sideX = function (sd) { return (water === sd || ST.fill === 'house') ? [sd * (ROAD + 0.7), ND.pole] : [sd * (WALK - 0.2), ND.high]; };
+    var blocked = function (z) { return LAY.places.some(function (p) { return p.z != null && ((p.type === 'rail' || p.type === 'station') ? Math.abs(p.z - z) < 13 : p.half > 0 && Math.abs(p.z - z) < p.half + 3); }); };
+    var sd = -1;
+    for (var nz = -16; nz - stepN > -(L - 10); nz -= stepN, sd = -sd) {
+      if (blocked(nz) || blocked(nz - stepN) || blocked(nz - stepN / 2)) continue;
+      var A = sideX(sd), B2 = sideX(-sd), ya = A[1] + yAt(nz), yb = B2[1] + yAt(nz - stepN), px = null, nK = ND.bulbs;
+      [[A, nz], [B2, nz - stepN]].forEach(function (e) { if (e[0][1] === ND.pole) box(0.09, ND.pole, 0.09, e[0][0], yAt(e[1]) + ND.pole / 2, e[1], [230, 0.05, 0.14]); });
+      for (var nk = 0; nk <= nK; nk++) {
+        var nt = nk / nK, qx = A[0] + (B2[0] - A[0]) * nt, qz = nz - stepN * nt, qy = ya + (yb - ya) * nt - ND.sag * 4 * nt * (1 - nt);
+        if (px) wire.push(px[0], px[1], px[2], qx, qy, qz); px = [qx, qy, qz];
+        if (nk > 0 && nk < nK) { col.set(ND.cols[Math.floor(nb() * ND.cols.length)]); bulbP.push(qx, qy - 0.1, qz); bulbC.push(col.r, col.g, col.b); }
+      }
+    }
+    // festoons along the fronts, at sign height where the flight sees them: both sides at the epicentre, one on a spillover street
+    (NGT.w >= 3 ? [-1, 1] : [water ? -water : 1]).forEach(function (fs) {
+      if (water === fs || ST.fill === 'house') return; // no fronts to hang from
+      for (var fz = -6; fz - ND.span > -(L - 6); fz -= ND.span) {
+        if (blocked(fz) || blocked(fz - ND.span)) continue;
+        var fx = fs * (WALK - 0.3), fp = null, fn = Math.round(ND.span / ND.every);
+        for (var fk = 0; fk <= fn; fk++) {
+          var ft = fk / fn, gz = fz - ND.span * ft, gy = ND.low + yAt(gz) - ND.dip * 4 * ft * (1 - ft);
+          if (fp) wire.push(fp[0], fp[1], fp[2], fx, gy, gz); fp = [fx, gy, gz];
+          if (fk < fn) { col.set(ND.cols[Math.floor(nb() * ND.cols.length)]); bulbP.push(fx, gy - 0.08, gz); bulbC.push(col.r, col.g, col.b); }
+        }
+      }
+    });
+    if (bulbP.length) { // bulbs of their own, not the street's glow batch: that one adds light on light, and a street of strings seen end on went white
+      var bg2 = new THREE.BufferGeometry(); bg2.setAttribute('position', new THREE.BufferAttribute(new Float32Array(bulbP), 3)); bg2.setAttribute('color', new THREE.BufferAttribute(new Float32Array(bulbC), 3));
+      root.add(new THREE.Points(bg2, new THREE.PointsMaterial({ map: canvasTex(64, 64, function (g) { var q = g.createRadialGradient(32, 32, 0, 32, 32, 32); q.addColorStop(0, 'rgba(255,255,255,1)'); q.addColorStop(0.42, 'rgba(255,255,255,1)'); q.addColorStop(0.6, 'rgba(255,255,255,.35)'); q.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = q; g.fillRect(0, 0, 64, 64); }), vertexColors: true, size: ND.bulb, transparent: true, opacity: 1, depthWrite: false, fog: false })));
+    }
+    if (wire.length) { var wg = new THREE.BufferGeometry(); wg.setAttribute('position', new THREE.BufferAttribute(new Float32Array(wire), 3)); root.add(new THREE.LineSegments(wg, new THREE.LineBasicMaterial({ color: 0x3a3340 }))); }
+    if (!blocked(-8)) {
+      var bA = sideX(-1), bB = sideX(1), bw = bB[0] - bA[0] - 0.6, by0 = Math.min(bA[1], bB[1]) + 0.9 + yAt(-8), btxt = NGT.ev || NGT.label;
+      [bA, bB].forEach(function (e) { if (e[1] === ND.pole) box(0.09, ND.pole + 1.5, 0.09, e[0], yAt(-8) + (ND.pole + 1.5) / 2, -8, [230, 0.05, 0.14]); });
+      var bm = new THREE.MeshBasicMaterial({ side: THREE.DoubleSide, map: canvasTex(2048, 128, function (g, w, h) {
+        g.fillStyle = '#1b1430'; g.fillRect(0, 0, w, h); g.fillStyle = '#ffd27a'; g.fillRect(0, 0, w, 6); g.fillRect(0, h - 6, w, 6);
+        g.fillStyle = '#fff3d6'; g.textAlign = 'center'; g.textBaseline = 'middle'; var fs = 84; g.font = '800 ' + fs + 'px ' + FONT; var m = g.measureText(btxt).width; if (m > w - 120) { fs = Math.floor(fs * (w - 120) / m); g.font = '800 ' + fs + 'px ' + FONT; }
+        g.fillText(btxt, w / 2, h / 2 + 2);
+      }) }); bm.userData.own = true;
+      var bnr = new THREE.Mesh(new THREE.PlaneGeometry(bw, bw / 16), bm); bnr.position.set((bA[0] + bB[0]) / 2, by0, -8); root.add(bnr);
+    }
+  })();
   // scenery that is not a business
   if (has('cranes')) for (i = 0; i < 7; i++) { var cs = water ? -water : (i % 2 ? 1 : -1), cz0 = -8 - (i + r()) / 7 * (L - 10), ch = 36 + r() * 22, cx0 = cs * (WALK + 17 + r() * 16); BACKS.forEach(function (q) { if (q.s === cs && Math.abs(q.z - cz0) < q.w / 2 + 2) cx0 = cs * (WALK + BACK_OFF + q.d + 5); }); /* (a crane stands behind a works, not through it) */ if (!LAY.places.some(function (p) { return p.half >= 20 && (p.s === cs) && Math.abs(p.z - cz0) < p.half + 30; })) crane(cx0, cz0, ch); }
   if (has('pergola') && water) PLACES.pergola(kit, { s: water, z: -L * 0.5 }, { n: (DATA.landmarks || {}).pergola });
@@ -1383,6 +1432,8 @@ function facts() {
   if ((H.chaos || []).length) bits.push([H.chaos.length, H.chaos.length === 1 ? ' chaos car' : ' chaos cars']);
   // where the street stands on the direction scale, in the engine's own word (decay | steady | growth)
   if (H.state && !H.isBlock) bits.push([(H.state.scale > 0 ? '+' : H.state.scale < 0 ? '\u2212' : '') + Math.abs(H.state.scale), ' ' + H.state.dir + (H.state.since ? ' since week ' + H.state.since : '') + (H.state.test ? ' (look-test)' : '')]);
+  // a night out: the calendar's name, and the engine's own three tiers for it
+  if (H.night && !H.isBlock) bits.push(['', H.night.label + (H.night.n !== 'FirstFriday' ? ' on this street' : H.night.w >= 3 ? ', the heart of it here' : H.night.w >= 1 ? ', spilling over here' : ' in the city') + (H.night.test ? ' (look-test)' : '')]);
   $('hood').textContent = H.name;
   $('canon').textContent = H.isBlock ? 'The residential block, off the main street' : world.ST.q ? '“' + world.ST.q + '”' : '';
   var fx = $('facts'); fx.textContent = 'Week ' + DATA.cycle + '. ';

@@ -551,11 +551,17 @@ function frontMesh(b, lit) {
     : new THREE.MeshBasicMaterial({ map: F.map, vertexColors: true, alphaTest: 0.5, side: THREE.DoubleSide });
   var mesh = new THREE.Mesh(g, m); mesh.receiveShadow = lit; return mesh;
 }
-var TEX_GLOW = canvasTex(64, 64, function (g) {
-  var gr = g.createRadialGradient(32, 32, 0, 32, 32, 32);
-  gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.25, 'rgba(255,255,255,.55)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
-  g.fillStyle = gr; g.fillRect(0, 0, 64, 64);
-});
+// A soft see-through texture written byte by byte: white, with the alpha alphaAt(x, y) gives (0..1, texel centres).
+// Not painted through a canvas: on an iPhone a canvas gradient that fades to clear reaches the graphics chip with its
+// colours scrambled texel by texel (builder's phone, 2026-11-28: every lamp's glow a cloud of coloured dots).
+function softTex(w, h, alphaAt) {
+  var d = new Uint8Array(w * h * 4), x, y, o;
+  for (y = 0; y < h; y++) for (x = 0; x < w; x++) { o = (y * w + x) * 4; d[o] = d[o + 1] = d[o + 2] = 255; d[o + 3] = Math.round(255 * Math.max(0, Math.min(1, alphaAt(x + 0.5, y + 0.5)))); }
+  var t = new THREE.DataTexture(d, w, h, THREE.RGBAFormat);
+  t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; t.anisotropy = 4; t.needsUpdate = true; return t;
+}
+// the glow every small light is drawn with: full at the centre, .55 a quarter of the way out, clear at the edge
+var TEX_GLOW = softTex(64, 64, function (x, y) { var q = Math.sqrt((x - 32) * (x - 32) + (y - 32) * (y - 32)) / 32; return q < 0.25 ? 1 - q / 0.25 * 0.45 : q < 1 ? 0.55 * (1 - (q - 0.25) / 0.75) : 0; });
 var FONT = '"Bricolage Grotesque", "Trebuchet MS", sans-serif';
 function signTex(text, hue) {
   return canvasTex(512, 192, function (g, w, h) {
@@ -757,6 +763,7 @@ function build(idx, onBlk) {
 
   var carSpots = [], lampSpots = [];
   var kit = { pave: pave, THREE: THREE, root: root, ground: ground, H: H, ST: ST, LAY: LAY, L: L, gz: gz, water: water, slope: slope, WALK: WALK, ROAD: ROAD, LANE: LANE, WX: WX, temp: parseFloat(DATA.weather.temp), warm: warm, r: r, yAt: yAt, held: held, box: box, walled: walled, blade: blade, glow: glow, crane: crane, flat: flat, beacons: beacons, ticks: ticks, signs: signs, trees: trees, carSpots: carSpots, lampSpots: lampSpots, nameTex: nameTex, signTex: signTex, canvasTex: canvasTex, glowTex: TEX_GLOW, sectorHue: sectorHue, roofGeo: roofGeo, camera: camera, quality: function () { return quality; } };
+  kit.softTex = softTex;
   kit.solids = []; // what stands on the pavement where people walk: [x, z, radius, what] (life-people.js keeps them off these)
 
   // water side (the water module may draw the surface itself)

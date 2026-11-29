@@ -105,7 +105,7 @@
   function trees(k, list) {
     var T = k.THREE, W = k.WALK, r = rng(hash(k.H.name + '/trees')), G = GROW[k.H.name] || DEFGROW;
     var U = { t: { value: 0 }, a: { value: 1 } };
-    var trunk = [], lobe = [], cone = [], skirt = []; // each item: [x,y,z, sx,sy,sz, rx,ry,rz, hsl, groundY]
+    var trunk = [], lobe = [], cone = []; // each item: [x,y,z, sx,sy,sz, rx,ry,rz, hsl, groundY]
     var drawn = [];
     var signs = k.signs || [];
     function signGap(s, z) { var d = 1e9; for (var i = 0; i < signs.length; i++) if (signs[i][0] === s) d = Math.min(d, Math.abs(signs[i][1] - z)); return d; }
@@ -146,9 +146,18 @@
         var top = h + 1.8 * R, tiers = 3, hueC = 140 + r() * 25;
         for (i = 0; i < tiers; i++) { var f0 = i / tiers, y0 = 1.0 + f0 * (top - 1.0) * 0.72, rr = R * (0.95 - f0 * 0.5); cone.push([x, g + y0, z, rr, (top - y0) * (i === tiers - 1 ? 1 : 0.62), rr, 0, r() * 6.28, 0, [hueC, 0.32, 0.16 + r() * 0.06 + i * 0.02], g]); }
       } else if (sp === 'willow') {
+        // a weeping crown: a low dome, and long narrow boughs hanging from under its rim to different lengths (none
+        // lower than a tall person's head), the lower ends swung a little outward; the trunk shows between them
+        h += 0.9; // (a taller trunk than its neighbours, so the boughs have room to hang)
         Tk(0, 0, h, 1.4);
-        L(0, h + 0.35 * R, 0, 0.95 * R, 0.55 * R, 0.95 * R, 0.07);
-        skirt.push([x, g + h - 1.15 * R + 0.2, z, R * 1.08, R * 1.5, R * 1.08, 0, r() * 6.28, 0, [hue + 16, 0.45, lit + 0.1], g]);
+        L(0, h + 0.3 * R, 0, 0.98 * R, 0.5 * R, 0.98 * R, 0.07);
+        var top = h + 0.4 * R, hang = function (a, rad, wide, low, tilt) {
+          var len = Math.max(0.9, top - low), cx0 = Math.cos(a) * rad, cz0 = Math.sin(a) * rad;
+          lobe.push([x + cx0, g + top - len / 2, z + cz0, wide, len / 2, wide, -Math.sin(a) * tilt, r() * 6.28, Math.cos(a) * tilt, [hue + 12 + (r() - 0.5) * 10, 0.42, Math.max(0.08, lit + 0.06 + (r() - 0.5) * 0.06)], g]);
+        };
+        var wn = 13, w0 = r() * 6.28;
+        for (i = 0; i < wn; i++) hang(w0 + (i + (r() - 0.5) * 0.6) / wn * 6.28, (0.7 + r() * 0.16) * R, (0.16 + r() * 0.07) * R, 2.1 + r() * 1.1, 0.13);
+        for (i = 0; i < 6; i++) hang(w0 + 0.3 + i * 1.047 + (r() - 0.5) * 0.4, (0.36 + r() * 0.12) * R, (0.18 + r() * 0.05) * R, 2.5 + r() * 0.9, 0.05);
       }
       drawn.push({ x: x, z: z, y: g + h + R * 0.4, R: R, place: place });
     }
@@ -189,7 +198,6 @@
     inst(new T.CylinderGeometry(0.085, 0.16, 1, 6).translate(0, 0.5, 0), swayMat(T, U, { color: 0xffffff }, 0.0006), trunk, true);
     inst(lobeGeo(T), swayMat(T, U, { color: 0xffffff, vertexColors: true }, 0.0009), lobe, true);
     inst(coneGeo(T, 0, false), swayMat(T, U, { color: 0xffffff, vertexColors: true }, 0.0007), cone, true);
-    inst(coneGeo(T, 0.55, true), swayMat(T, U, { color: 0xffffff, vertexColors: true, side: T.DoubleSide }, 0.0016), skirt, true);
     k.ticks.push(function (t) { U.t.value = t; U.a.value = k.quality() > 0 ? (k.WX === 'rain' ? 1.6 : 1) : 0; });
     made = { root: k.root, trees: drawn };
     return true;

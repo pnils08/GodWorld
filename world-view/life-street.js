@@ -492,12 +492,11 @@
       ml.visible = false; meteor = { o: ml, next: 6 + rt() * 10, t0: -1, a: new T.Vector3(), d: new T.Vector3() };
     }
     function cloudTex() {
-      var tex = k.canvasTex(256, 128, function (g, w, h) {
-        for (var i = 0; i < 22; i++) {
-          var x = w * (0.15 + rt() * 0.7), y = h * (0.4 + (rt() - 0.5) * 0.35), r = h * (0.15 + rt() * 0.25), gr = g.createRadialGradient(x, y, 0, x, y, r);
-          gr.addColorStop(0, 'rgba(255,255,255,' + (0.12 + rt() * 0.16).toFixed(2) + ')'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h);
-        }
-      });
+      // 22 soft white puffs laid over each other, written straight into the texture (the page's softTex: no canvas
+      // gradient, which an iPhone scrambles the colours of)
+      var puffs = [], w = 256, h = 128;
+      for (var i = 0; i < 22; i++) puffs.push([w * (0.15 + rt() * 0.7), h * (0.4 + (rt() - 0.5) * 0.35), h * (0.15 + rt() * 0.25), +(0.12 + rt() * 0.16).toFixed(2)]);
+      var tex = k.softTex(w, h, function (x, y) { var clear = 1; for (var j = 0; j < puffs.length; j++) { var q = puffs[j], d = Math.sqrt((x - q[0]) * (x - q[0]) + (y - q[1]) * (y - q[1])); if (d < q[2]) clear *= 1 - q[3] * (1 - d / q[2]); } return 1 - clear; });
       return tex;
     }
     var IM = new T.Matrix4(), IQ = new T.Quaternion(), IP = new T.Vector3(), IS = new T.Vector3();

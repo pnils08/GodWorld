@@ -51,7 +51,7 @@ Nothing below is approved to build. Each task waits on his go.
 
 | # | Task | Owner | Status |
 |---|------|-------|--------|
-| 0 | A `proposed` row whose VoteCycle is the fire votes at that fire (`civicInitiativeEngine.js`) | es | **LIVE PROD stage 92 @227** (2026-11-29), benched; first live read C118: INIT-009 carries a vote |
+| 0 | A `proposed` row whose VoteCycle is the fire votes at that fire (`civicInitiativeEngine.js`) | es | **LIVE PROD stage 93 @228** (2026-11-29): the dated vote (stage 92), then the vote path's four older faults; first live read C118: INIT-009 carries a vote |
 | 1 | The take-out list: every running piece of civic machinery, one line each, in his definition or not. He marks what stays | es | not started |
 | 2 | City hall's writing loses the control cells: Status, ImplementationPhase, VoteCycle, NextActionCycle are written only by a proposal, a vote, and the engine after a pass. Notes stay open as color | es | phase half built (this commit): a Proposed row's phase moves only with a script-staged vote write; live at the next Sunday chain. Open: Status / VoteCycle / NextActionCycle, blank-Stage rows (INIT-003, 006, 007), the `stalled` already on INIT-008 and 013 |
 | 3 | Cycle 1 propose → Cycle 2 vote, with no scheduling step: a proposal filed in Cycle N is voted at fire N+1. Petition count and call-vote come out | es | not started |
@@ -76,6 +76,7 @@ Nothing below is approved to build. Each task waits on his go.
 | Review | Lane | Pointer | Result |
 |---|---|---|---|
 | Task 0 diff | agy | `output/antigravity/2026-11-29-review-civic51-vote-at-its-date.md` | SHIP-WITH-FIXES; 0 on the candidate; F1–F3, F5 older faults → gap G-EC83; F4 bench read checked by eye |
+| Vote-path cut `f22a449b3` | agy | `output/antigravity/2026-11-29-rereview-civic51-vote-path-stops.md` | SHIP-WITH-FIXES; F1–F5 folded in `960ae4fae` (5 of 5); tests for the helpers not written |
 
 ### Agreed
 
@@ -85,6 +86,7 @@ Nothing below is approved to build. Each task waits on his go.
 
 ## Changelog
 
+- 2026-11-29 (engine-sheet) — **LIVE PROD stage 93, @228.** Builder (verbatim): "If those things are broke then they get fixed, stop letting the engine run with broken logic , I' don't give a shit that the engine \"won't fail \" that means nothing , the code fails the sim and the engine should crash on shit like that"; then "Not saying it needs to crash the engine in a run but I'm sick and tired of allowing bad code to ride cause you add tricks to bypass shit". Built (`f22a449b3`, fold `960ae4fae`): an overdue vote or override is held at the first fire that sees it (date rewritten, owed date in Notes); the ladder takes dates ahead only; Status / Type trimmed everywhere the file reads them; the veto roll gets the yes/no counts (its margin was NaN on every council pass); a `program` proposal is signed / vetoed / funded like any council bill; the Sunday write refuses a vote date that is not a later whole Cycle; an unreadable Status / VoteCycle / Type stops the initiatives phase with an Engine_Errors row naming the cell, the rest of the Cycle runs. **His, open:** an overdue vote is held late (my reading of "cycle 2 they vote"), not killed.
 - 2026-11-29 (engine-sheet) — Read, a row that fails its vote (the bench shape: Status failed, Stage Proposed, phase vote-scheduled): the engine skips it at every later fire (`civicInitiativeEngine.js` status gate); hood effects read phase `vote-scheduled` at intensity 0; approval reads a staged row as `sitting`; the Sunday write filter holds a Proposed row's phase. Not read: whether a seat's work / answer / propose move still lands on a failed row at the Sunday chain — Task 6 is not built. First live failed or passed row: read its Sunday apply log.
 - 2026-11-29 (engine-sheet) — **Task 0 LIVE PROD stage 92, @227.** Bench pair on live C117 syncs, the live row as the case: on stage 91 INIT-009 went proposed -> active with no vote; on the fix it was voted at C118 (bench roll: failed 4-5, nine seats once), the other 13 rows equal. agy read folded: nothing on the candidate. Its F1 is this plan's: a proposed row dated behind the fire still turns active and never votes — Task 3 replaces that ladder; what an overdue vote does is the builder's.
 - 2026-11-27 (engine-sheet) — Task 2 phase half: `normalizeTrackerWrite` refuses a model-emitted phase on a Proposed row and stamps no vote date off a note; call-vote / petition staging still lands. Six shapes printed by hand; suites not run (test lock).

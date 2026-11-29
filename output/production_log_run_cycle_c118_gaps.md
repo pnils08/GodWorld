@@ -6,6 +6,7 @@
 - Same shape, left on: row 337, MOOD fragment "still riding the high from last night's win", unconditioned (C108–C117, 4–11 a Cycle). The Oaks are in season, so a win may exist; the line names no team.
 
 ### G-EC83 — four older faults on the vote path, found by agy's read of civic.51 Task 0, 2026-11-29 [fix] (engine-sheet)
+- **FIXED, LIVE PROD stage 93 @228 (2026-11-29, `f22a449b3` + `960ae4fae`)** — F1, F2, F3, F5 below, and the `program` Type's missing after-vote steps found in the re-read.
 - Review: `output/antigravity/2026-11-29-review-civic51-vote-at-its-date.md`. Each checked against the code; none is on the stage 92 candidate, none is reachable on today's tracker (one dated row, VoteCycle 118, Status exact, Type vote).
 - F1 `civicInitiativeEngine.js` proximity ladder (`status === 'proposed' && voteCycle > 0 && (voteCycle - cycle) <= 3`): a proposed row whose VoteCycle is already behind the fire still turns `active` and never votes. Stage 92 holds the exact date only. What an overdue vote does (held late, or dead) is the builder's call; civic.51 Task 3 replaces the ladder.
 - F2 `applyTrackerUpdates.js` G-PREP1: an emitted VoteCycle is written as given (`setField('VoteCycle', tu.VoteCycle)`), no integer check; the engine reads `Number(cell) || 0`, so `C118` reads as undated, no log line.

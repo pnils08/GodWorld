@@ -1732,6 +1732,10 @@
 
 - **initiativeVoted_(status, mayoralAction, policyDomain)**
 
+- **civicCycleCell_(cell)**
+
+- **civicTrackerUnreadable_(rows, ix)**
+
 - **runCivicInitiativeEngine_(ctx)**
   Reads: S.cityDynamics, S.cycleId, S.grantsThisCycle, S.initiativeEvents, S.storyHooks, S.votesThisCycle
   Writes: S.civicDemographicContext, S.grantsThisCycle, S.initiativeEvents, S.storyHooks, S.votesThisCycle

@@ -41,6 +41,7 @@ pointers:
 | Review | Pointer | Disposition |
 |---|---|---|
 | agy media cron review | `output/antigravity/2026-11-29-review-media-cron-journalism-canon.md` | Confirmed against code 2026-11-29; F2, F3, F4, F7, F8 taken as tasks; F1 rules block, F6, F9 and F5 held (below) |
+| agy diff review (HOLD) | `docs/for-claude-review/2026-11-29-agy-pipeline121-diff-review.md` | All six checked against code and the live sheets; #1–#5 fixed, #6 anchor fixed, #6 header-divergent dedupe held |
 
 ### Agreed
 
@@ -50,11 +51,15 @@ pointers:
 - F7 feedback undercount → task 6 (§F7.3). reward-loop file unread: true; task 6 gives it its reader.
 - F8 edition INTAKE → task 1; W2 429 → task 5 (§F8). Byte-identical Tamsin pair: Saturday already dedups; not built.
 
+- Diff review #1 Faith_Ledger and Care_Justice_Census are per-cycle (live: C78 and C110 at the top) → added to the newest-first list. #2 a failed judge's `{error}` row counted as a grade → skipped. #3 six hits plus labels ran past the 5000 cap → excerpt 760. #4 lower-case and double initials. #5 window day taken in Central time. #6 the excerpt anchors on the rarest term the piece carries.
+
 ### Needs proof
 
 - F4 cause: the six-word matcher should pass Montez's quote (shared run of 15+ words); the staged list may come from a later re-render or a packet without the quote at write time.
 
 ### New concepts
+
+- Diff review #6: two copies of one piece whose openings differ still take two slots — held; a title-level key would merge distinct pieces that share an edition title (three C100 Aitken hits).
 
 - F1 lean rules block in the seat prompt — held, rejected: the builder removed scripted rules from seats (2026-11-22 seat packet; 2026-11-28 Hal "It's a journalist not your puppet"). Leaks are the gate's to catch. Tools stay offered; zero calls is the reporter's choice.
 - F6 Ines: seat file vs grading purpose, and `gate: off` staging failed grades — held for the builder's ruling.
@@ -62,6 +67,8 @@ pointers:
 - F5 the four seats with no seat file (Tanya, Simon, Selena, Marbury) — next job after this one, on the builder's word above. agy's note that Marbury lacks tools is wrong: he has writerTools.
 
 ## Changelog
+
+- 2026-11-29 — agy diff review (HOLD, 6 findings) folded: five fixed, one part held; tests added for the failed-judge row, the lower-case initial and "A. J.". Writer and feedback suites pass. No re-review: review count is one.
 
 - 2026-11-29 — Tests added on the builder's test unlock: writer suite (newest feed rows, match keeps the newest, entity tab from the top, T. Jerome, one slot per stored piece, Measure A Bond, excerpt at the quote), Saturday suite (edition body), feedback suite (four runs count four). All three suites pass; writer and feedback blocks fail on the pre-fix code.
 

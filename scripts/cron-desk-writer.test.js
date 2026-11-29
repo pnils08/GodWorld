@@ -277,6 +277,7 @@ setTimeout(() => (async () => {
     doc('j3', 'TEST-ONLY Supplemental 81', 81, long('Ty Jerome hit the TEST-ONLY corner three.')),   // the same piece stored twice
     doc('a1', 'TEST-ONLY Edition 82', 82, 'Origins. ' + 'Early years and the corner. '.repeat(40) + 'Then Quillon Aitken said: "TEST-ONLY words of his own."'),
     doc('m1', 'TEST-ONLY Edition 83', 83, long('Measure A Bond passed the TEST-ONLY vote.')),
+    doc('aj', 'TEST-ONLY Edition 84', 84, long('AJ Dybantsa drove the TEST-ONLY lane.')),
   ];
   require.cache[smPath] = { id: smPath, filename: smPath, loaded: true, exports: { search: async () => docs } };
   const prevKey = process.env.SUPERMEMORY_CC_API_KEY;
@@ -301,6 +302,8 @@ setTimeout(() => (async () => {
     assert.strictEqual(tj.split('\n').length, 1, 'one piece stored twice takes one slot');
     // a capital without its period is a word, not an initial
     assert.match(await toolCanonRecall({ query: 'Measure A Bond' }, 117), /Measure A Bond passed/);
+    assert.ok(!(await toolCanonRecall({ query: 't. jerome' }, 117)).includes('Lindqvist'), 'a lower-case initial is still an initial');
+    assert.match(await toolCanonRecall({ query: 'A. J. Dybantsa' }, 117), /AJ Dybantsa drove/);
     // the hit opens just before the query, so a quote deep in a long piece reaches the writer
     const ait = await toolCanonRecall({ query: 'Quillon Aitken' }, 117);
     assert.match(ait, /^\[C82 · edition\] … .*TEST-ONLY words of his own/);

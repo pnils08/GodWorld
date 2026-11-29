@@ -98,7 +98,8 @@ function collect(root, days, nowMs) {
   // pipeline.121 task 6 (agy 2026-11-29 F7): a seat's wake file is overwritten each day of the cycle, so a seat
   // that failed four days counted once. The reward loop appends one row per graded run (reward-loop-c<N>.jsonl);
   // when that record covers the window it is the count, one entry per run. No record: the wake files, as before.
-  const cutoffDay = new Date(cutoff).toISOString().slice(0, 10);
+  // rows are stamped with the Central date (cron-desk-run centralDate) — agy diff review #5
+  const cutoffDay = new Date(cutoff).toLocaleDateString('en-CA', { timeZone: 'America/Chicago' });
   const runs = [];
   for (const entry of recent(compare, /^reward-loop-c\d+\.jsonl$/, cutoff)) {
     let text = '';
@@ -106,7 +107,8 @@ function collect(root, days, nowMs) {
     for (const line of text.split('\n')) {
       let row = null;
       try { row = line.trim() ? JSON.parse(line) : null; } catch (_) { row = null; }
-      if (!row || !row.contractScore || !row.persona || String(row.date || '') < cutoffDay) continue;
+      // a judge that failed writes { error } — not a grade (agy diff review #2)
+      if (!row || !row.contractScore || !Number.isInteger(row.contractScore.score) || !row.persona || String(row.date || '') < cutoffDay) continue;
       const cs = row.contractScore;
       runs.push({ name: row.persona, record: { contractScore: cs, gradeRecord: { line: 'graded: ' + cs.score + '/' + cs.max + (cs.short ? ' — ' + cs.short : '') } } });
     }

@@ -76,7 +76,8 @@ const today = new Date().toISOString().slice(0, 10);
 const runRow = (persona, score, short, date) => JSON.stringify({ date: date || today, persona, contractScore: { score, max: 3, opened: true, purposeMet: score === 3, inTarget: true, short } });
 lw(compare + 'culture_c999_seat-v_packet-v2_x.wake.json', JSON.stringify({ contractScore: { opened: true, purposeMet: false, inTarget: true, short: 'last day' } }));
 lw(compare + 'reward-loop-c999.jsonl', [runRow('seat-v', 2, 'day one'), runRow('seat-v', 1, 'day two'), runRow('seat-v', 2, 'day three'),
-  runRow('seat-v', 1, 'last day'), runRow('seat-w', 3, ''), runRow('seat-v', 1, 'a month ago', '2000-01-01'), 'not json'].join('\n') + '\n');
+  runRow('seat-v', 1, 'last day'), runRow('seat-w', 3, ''), runRow('seat-v', 1, 'a month ago', '2000-01-01'), 'not json',
+  JSON.stringify({ date: today, persona: 'seat-x', contractScore: { error: 'judge timed out' } })].join('\n') + '\n');   // a failed judge is no grade
 const fromLoop = collect(loop, 7, Date.now());
 const purpose = fromLoop.parts.find((p) => p.key === 'purposeMet');
 assert.deepStrictEqual({ failed: purpose.failed, of: purpose.of, seats: purpose.seats }, { failed: 4, of: 5, seats: ['seat-v'] },

@@ -932,7 +932,7 @@ const SHEET_READ_ALLOWLIST = ['Initiative_Tracker', 'Neighborhood_Map', 'Oakland
   'Faith_Organizations', 'Faith_Ledger', 'Business_Ledger', 'Transit_Metrics', 'Neighborhood_Demographics',
   'Care_Justice_Census', 'Community_Programs', 'Crime_Metrics'].concat(TEST_SEAT ? ['Cultural_Ledger'] : [], SEAT_DOSSIER ? ['As_Player_Data'] : []);   // As_Player_Data: the team cards' tab, for a seat that holds them (pipeline.111)
 // Tabs written a row per cycle (Cycle / Timestamp in column A or B): their newest rows are the last ones.
-const SHEET_READ_NEWEST_LAST = ['Oakland_Sports_Feed', 'Transit_Metrics'];
+const SHEET_READ_NEWEST_LAST = ['Oakland_Sports_Feed', 'Transit_Metrics', 'Faith_Ledger', 'Care_Justice_Census'];   // agy diff review #1: the last two too (live: C78 / C110 at the top)
 // memory tools appear in the loop only when the run knows whose page it is
 // (--byline-popid from cron-desk-run, or the persona's own POPID).
 const MEMORY_TOOLS = [
@@ -1114,8 +1114,9 @@ async function toolCanonRecall(input, cycleNow) {
   const need = terms.length <= 3 ? terms.length : Math.ceil(terms.length * 0.6);
   // pipeline.121 task 3 (agy 2026-11-29 F2): an initial (a capital and its period) is part of the name. "T. Jerome" is a Jerome whose first
   // name starts with T — Selena's C117 query matched Jerome Lindqvist and Jerome Banks once the T was dropped.
-  const initialed = Array.from(q.matchAll(/(?:^|[\s,(])([A-Z])\.\s*([A-Z][A-Za-z'’-]{2,})/g))
-    .map(m => new RegExp('\\b' + m[1] + '[A-Za-z\'’-]*\\.?\\s+' + m[2].replace(/[’']/g, '[’\']') + '\\b'));
+  const initialed = Array.from(q.matchAll(/(?:^|[\s,(.])([A-Za-z])\.\s*([A-Za-z][A-Za-z'’-]{2,})/g))
+    // agy diff review #4: any case, and "A. J. Dybantsa" still finds "AJ Dybantsa" (the initial may follow another capital)
+    .map(m => new RegExp('(?:\\b|(?<=[A-Z]))' + m[1] + '[A-Za-z\'’-]*\\.?\\s+' + m[2].replace(/[’']/g, '[’\']') + '\\b', 'i'));
   const seen = new Set(), seenText = new Set(), out = [];
   for (const x of raw || []) {
     const m = x.metadata || {};
@@ -1143,11 +1144,14 @@ async function toolCanonRecall(input, cycleNow) {
     if (seenText.has(sig)) continue;
     seenText.add(sig);
     // the hit reads from just before the query's first appearance, not from the chunk's opening line: Hal's C117
-    // recall of his own Aitken piece stopped at "He won the Nat" before Aitken's words. 800 x 6 sits inside the 5000 cap.
-    const anchor = terms.slice().sort((a, b) => b.length - a.length).map(t => low.indexOf(t)).find(i => i >= 0);
-    let from = text.length > 800 && anchor > 250 ? Math.min(anchor - 250, text.length - 800) : 0;
+    // recall of his own Aitken piece stopped at "He won the Nat" before Aitken's words. 760 + label (~45) + markers, x 6, sits inside the 5000 cap.
+    // the rarest term the piece carries (a surname over the team name round it — agy diff review #6), longer on a tie
+    const count = t => low.split(t).length - 1;
+    const anchorTerm = terms.filter(t => low.includes(t)).sort((a, b) => count(a) - count(b) || b.length - a.length)[0];
+    const anchor = anchorTerm ? low.indexOf(anchorTerm) : -1;
+    let from = text.length > 760 && anchor > 250 ? Math.min(anchor - 250, text.length - 760) : 0;
     if (from > 0) { const sp = text.indexOf(' ', from); if (sp > 0 && sp < from + 40) from = sp + 1; }   // start on a word
-    const excerpt = (from > 0 ? '… ' : '') + text.slice(from, from + 800) + (from + 800 < text.length ? ' …' : '');
+    const excerpt = (from > 0 ? '… ' : '') + text.slice(from, from + 760) + (from + 760 < text.length ? ' …' : '');
     const kind = m.source === 'saturday-sweep' ? 'daily' : (m.type || 'piece');
     const by = m.source === 'saturday-sweep' && m.byline ? ' · ' + m.byline : '';
     out.push('[' + (c != null ? 'C' + c : 'earlier') + ' · ' + kind + by + '] ' + excerpt);

@@ -182,6 +182,16 @@ Keep: the ten methods as his own craft (he picks), rate arithmetic, sourcing (ev
 3. **Morning model.** Today DeepSeek plans and interviews, Grok 4.3 writes. Mold: Grok for W1 — but pipeline.119 holds a ruling on Grok seats' wake 1 going to Haiku. Call: Grok, or the pipeline.119 answer?
 - To remove when wired: the scored candidate list, TANYA_APPROACH, the colour-room line, the package's "allotted hallucination" purpose, the bag paste.
 
+
+**Simon Leary's wake today (read 2026-11-29 overnight tick, C113–C117) and the builder's three calls (drafted, nothing wired):** draft seat file `.claude/agents/simon-leary/SEAT.draft.md`.
+- Who he is: row POP-00016, born 2005, Oakland, Rockridge, "Journalist, The Long View Columnist"; **CitizenBio empty**. IDENTITY: "Long View Column … sports as civic architecture … third-person essayist", bag `docs/media/SIMON_LONGVIEW_BAG.md` (ten modes). Voice Essence: "A philosophy minor who writes about sports the way city planners write about load-bearing walls … an essayist who happens to cover a baseball team". No archived profile.
+- Code-picked today: `buildSimonSlice` scores feed rows (role / rotation / transition words +28, a record +14, a win streak +12) and hands a scored list; SIMON_APPROACH forbids adding "a person, place, institution, event, season, statistic, cause, organizational intention, or citywide belief"; the writer adds a hard SIMON STANCE and the whole bag; package purpose "without turning metaphor into biography, history, collective memory, or institutional fact"; sourcing `named`. Tools: canon_recall only. Models: DeepSeek v4 flash plans and interviews, Luna writes.
+- Pieces: the voice file says a baseball team, but the score sends him to Oaks role rows — C115 Hayward, C116 Shepard, C117 Reaves, all Oaks; headlines C114–C117 "The Work That Carries the Record", "The Part That Holds", "The Wall Does Not Move", "The Shape That Holds"; C113 headline "Sports". agy's C117 read: a 442-word abstract essay, one quote, no reporting — the approach's ban on adding anything leaves the column nothing to stand on.
+1. **Bio.** The row's bio is empty. Call: give him the philosophy-minor history (voice file, never printed) as his deep history, or leave it to his columns?
+2. **Beat line + record.** "The long view — what a team's season, its roster and its rhythms say about the city that keeps it, and what holds when the names change." Record: every row on the sports feed, both teams (C113 6, C114 11, C115 7, C116 11, C117 8), the week's sports pieces, Neighborhood_Map and Community_Programs for the city side; seven bag modes as his own ways; interviews stay (named sourcing). Calls: the A's, the Oaks, or both (his voice file says a baseball team; the code has had him on the Oaks)? Writer tools on?
+3. **Morning model.** Today DeepSeek plans and interviews, Luna writes. Mold: Luna for W1. Call: Luna?
+- To remove when wired: the scored list, SIMON_APPROACH's add-nothing clause, the SIMON STANCE block and bag paste, the package purpose's prohibitions.
+
 ## Acceptance
 
 1. Sharon's live writer prompt holds only the five parts above — proven by the printed prompt of her first live wake after the switch.
@@ -224,6 +234,8 @@ Keep: the ten methods as his own craft (he picks), rate arithmetic, sourcing (ev
 
 
 ## Changelog
+
+- 2026-11-29 (overnight ticks, morning summary for the builder) — The last four seats are read and drafted, nothing wired: `SEAT.draft.md` for Selena, Marbury, Tanya and Simon, each seat's three calls under its section above. The questions waiting on you: Selena — her colleagues' Oaks pieces in front of her, Oaks_Roster on her sheet list, Luna mornings; Marbury — his row's bio says born 1984 against BirthYear 1994, his own pick of player, Sonnet mornings; Tanya — an empty bio, A's only or the Oaks clubhouse too, writer tools, mornings wait on pipeline.119; Simon — an empty bio, the A's, the Oaks or both, writer tools, Luna mornings. On your three calls per seat the wiring follows the mold (slice, package, writer, tests, test day).
 
 - 2026-11-29 (overnight tick) — Tanya read and drafted: three calls under her section (bio empty; morning model waits on pipeline.119), `SEAT.draft.md` added; nothing wired.
 

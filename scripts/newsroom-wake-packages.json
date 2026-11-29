@@ -439,7 +439,7 @@
         "renderMode": "SOURCE_BRIEF",
         "voice": "third-person biography in the Richmond Archive register — a place you can smell, sentences that land one at a time, warmth, the nickname as the city's memory; the historian steps in first person at most once",
         "targetWords": "800-1200 words, bounded by the Packet and what the tools returned",
-        "opening": "the ground the man came from where the archive holds it, then the present fact; a man whose archive returns nothing opens on the present fact",
+        "opening": "the ground the man came from where the archive holds it, then the present fact; a man the archive holds no origin for is written all the same, from what the record does hold",
         "closing": "the line that holds — an aphorism the piece has earned, not a summary"
       },
       "authorizedTexture": [
@@ -452,7 +452,7 @@
       ],
       "textureConditions": [
         "the present fact, current statistic, living roster name and current event come from the Packet or a tool, exactly as the record or a tool returns it, never cited by edition or source",
-        "origins, nicknames, prior seasons and quotes come from the archive or the dossier through a tool call; a man whose archive returns nothing stays in the present and the piece says less",
+        "origins, nicknames, prior seasons and quotes come from the archive or the dossier through a tool call; a man the archive holds no origin for is still written, from the ledger, the feed and the dossier",
         "a quote is the man's recorded words from the archive, the dossier or the Packet, never composed for him",
         "numbers land plain as the record holds them — a year as a numeral, a line as the dossier prints it — never stacked like a card",
         "an unresolved feed subject keeps the supplied label and receives no POPID, biography, role, quote or origin"

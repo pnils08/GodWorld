@@ -149,7 +149,7 @@ body.words .tag .line, body.words .tag .more { order: 5; }
 #person details p b { display: block; font: 500 11px/1.3 var(--display); font-style: normal; color: var(--dim); }
 #person blockquote { margin: 0 0 14px; font: italic 400 17px/1.4 var(--story); }
 #person blockquote footer { font: 500 11px/1.3 var(--display); color: var(--dim); margin-top: 4px; font-style: normal; }
-@media (max-width: 720px) { body.visit #canon, body.visit #facts { display: none; } #person { top: auto; left: 0; width: auto; max-height: 52%; border-left: 0; border-top: 1px solid var(--edge); border-radius: 16px 16px 0 0; padding-left: max(18px, env(safe-area-inset-left, 0px)); } }
+@media (max-width: 720px) { body.visit #canon, body.visit #facts, body.list #canon, body.list #facts { display: none; } #people, #places { padding-top: calc(132px + env(safe-area-inset-top, 0px)); } #person { top: auto; left: 0; width: auto; max-height: 52%; border-left: 0; border-top: 1px solid var(--edge); border-radius: 16px 16px 0 0; padding-left: max(18px, env(safe-area-inset-left, 0px)); } }
 body.visit #bottom, body.visit #keys { display: none; }
 body.inside #top, body.inside #tags > :not(.itag) { display: none; }
 .nar { display: none; }
@@ -582,7 +582,7 @@ function frontBatch() { return { pos: [], uv: [], col: [], nor: [], idx: [], n: 
 // is flying (DATA.undocked, the show's own record). Whether a street gets a pass, and when, is chance (Math.random: an
 // easter egg, not the week's record); the numbers are the builder's. Watched, it slows and turns back instead of leaving.
 var SHIP = { chance: 0.5, first: [12, 50], every: [80, 150], secs: 20, high: 34, rise: 8, ahead: 150, span: 190, watched: 0.35 };
-function skyShip(root, ticks) {
+function skyShip(root, ticks, yAt) {
   var g = new THREE.Group(), hullM = new THREE.MeshLambertMaterial({ color: 0xd6dbe6, emissive: 0x39414f, fog: false }), darkM = new THREE.MeshLambertMaterial({ color: 0x2c3340, emissive: 0x10141c, fog: false });
   var hg = new THREE.ConeGeometry(2.3, 16, 6); hg.rotateZ(-Math.PI / 2); var hull = new THREE.Mesh(hg, hullM); hull.scale.set(1, 0.5, 1); g.add(hull);
   var wing = new THREE.Mesh(new THREE.BoxGeometry(5.5, 0.3, 14), hullM); wing.position.set(-3.2, -0.1, 0); g.add(wing);
@@ -600,7 +600,7 @@ function skyShip(root, ticks) {
     if (t0 < 0) { if (t < next || visiting || bizView || walking) return; t0 = t; u = 0; dir = Math.random() < 0.5 ? -1 : 1; x0 = cam.x; z0 = cam.z - SHIP.ahead; }
     u += dt / SHIP.secs * (watched ? SHIP.watched : 1);
     if (u >= 1) { if (watched) { u = 0; dir = -dir; } else { g.visible = ev.on = false; t0 = -1; next = t + due(SHIP.every); return; } }
-    ev.x = x0 + dir * (u * 2 - 1) * SHIP.span; ev.y = SHIP.high + Math.sin(u * Math.PI) * SHIP.rise; ev.z = z0;
+    ev.x = x0 + dir * (u * 2 - 1) * SHIP.span; ev.y = SHIP.high + Math.sin(u * Math.PI) * SHIP.rise + Math.max(0, yAt(z0)); ev.z = z0; // (over the ground it is over: a hill street climbs ahead)
     g.position.set(ev.x, ev.y, ev.z); g.rotation.set(0, dir > 0 ? 0 : Math.PI, Math.cos(u * Math.PI) * 0.12); burn.material.opacity = 0.75 + 0.25 * Math.sin(t * 9);
     g.visible = ev.on = true;
   });
@@ -670,7 +670,7 @@ var skyMat = new THREE.ShaderMaterial({
 // the canvas later: same dome, same mapping (the far end of the street is at 3/4 across, the horizon halfway down).
 var SKIES = {};
 function paintSky(warm, cool, wx) {
-  var key = warm + '|' + wx; if (SKIES[key]) return SKIES[key];
+  var key = warm + '|' + cool + '|' + wx; if (SKIES[key]) return SKIES[key];
   var W = 1024, H = 512, r = rng(hash('sky' + key)), dull = wx === 'clear' ? 1 : 0.4, sunX = 0.75 * W, hz = H * 0.5;
   function hsl(h, s, l, a) { return 'hsla(' + h + ',' + Math.round(s * 100) + '%,' + Math.round(l * 100) + '%,' + a + ')'; }
   var coolH = cool * 360, tex = canvasTex(W, H, function (g) {
@@ -755,7 +755,7 @@ function noteBlk(hi, ni) { var nt = (DATA.hoods[hi].notes || [])[ni]; return !!(
 function dispose(obj) {
   obj.traverse(function (o) {
     if (o.geometry) o.geometry.dispose();
-    if (o.material) { var m = o.material; if (m.map && m.userData.own) m.map.dispose(); m.dispose(); }
+    if (o.material) { var m = o.material; if (m.userData.own) { if (m.map) m.map.dispose(); if (m.emissiveMap && m.emissiveMap !== m.map) m.emissiveMap.dispose(); } m.dispose(); }
   });
 }
 /*__PLACES__*/
@@ -934,7 +934,7 @@ function build(idx, onBlk) {
   var STEEL = new THREE.Color().setHSL(0.6, 0.06, 0.42);
   function campusFront(p, bh, name) {
     rf(); rf(); rf(); rf(); // (a shop front's four draws, so every front after this one falls as it did)
-    var glassW = p.wall === 'glass', y = yAt(p.z), gh = glassW ? p.h / p.F : Math.min(p.h - 0.4, Math.max(p.h / p.F, 3.2)), nB = Math.max(2, Math.round(p.w / 2.6)), cw = p.w / nB, k, X = p.s * (WALK + p.d / 2);
+    var glassW = p.wall === 'glass', y = yAt(p.z), gh = p.h / p.F, nB = Math.max(2, Math.round(p.w / 2.6)), cw = p.w / nB, k, X = p.s * (WALK + p.d / 2);
     for (k = 0; k < nB; k++) { var t0 = -p.w / 2 + k * cw; face(FA, p, 0.05, t0, t0 + cw / 2, 0, gh, 'lobby', STEEL); face(FA, p, 0.05, t0 + cw / 2, t0 + cw, 0, gh, 'lobby', STEEL, 1, 0); }
     p.doorZ = p.z;
     // the name: a band across the head of the lobby, under the floor above (whose windows, a household's among them, it must not cover); the canopy under it
@@ -966,7 +966,7 @@ function build(idx, onBlk) {
     }
     var wm = walled(p.w, p.h, p.d, s * (WALK + p.d / 2), p.z, p.wall, p.lit, p.tone, 3); p.B = wm.userData.B; p.F = wm.userData.F;
     if (p.wall !== 'glass') box(p.d + 0.5, 0.35, p.w + 0.3, s * (WALK + p.d / 2), p.h + 0.17 + yAt(p.z), p.z, [p.tone[0], p.tone[1] * 0.6, p.tone[2] * 0.5]);
-    if (p.h > 6 && r() < 0.5) { var rbx = box(1.6 + r() * 2, 1.2 + r(), 1.6 + r() * 2, s * (WALK + p.d / 2 + (r() - 0.5) * 3), p.h + 0.9 + yAt(p.z), p.z + (r() - 0.5) * p.w * 0.4, [240, 0.04, 0.2]); if (p.c && p.wall !== 'glass') root.remove(rbx); } // (the same draws; a works roof has its lights where the plant box would stand)
+    if (p.h > 6 && r() < 0.5) { var rbx = box(1.6 + r() * 2, 1.2 + r(), 1.6 + r() * 2, s * (WALK + p.d / 2 + (r() - 0.5) * 3), p.h + 0.9 + yAt(p.z), p.z + (r() - 0.5) * p.w * 0.4, [240, 0.04, 0.2]); if (p.c && p.wall !== 'glass') { root.remove(rbx); rbx.geometry.dispose(); } } // (the same draws; a works roof has its lights where the plant box would stand)
     if (b) {
       var bh = sectorHue(b.s), y0 = yAt(p.z);
       blade(b.n, bh, s, 4.5, p.z + p.w / 2 - 0.4, 3.4);
@@ -1224,7 +1224,7 @@ function build(idx, onBlk) {
   var label = new THREE.Sprite(nm); label.scale.set(12, 1.875, 1); label.position.set(0, 14.5 + gy, gz); root.add(label);
 
   scene.add(root);
-  var ship = DATA.undocked ? skyShip(root, ticks) : null;
+  var ship = DATA.undocked ? skyShip(root, ticks, yAt) : null;
   return { ship: ship, H: H, ST: ST, root: root, L: L, gz: gz, yAt: yAt, solid: kit.solids, over: kit.over || [], people: people, notes: notes, diskMat: diskMat, glints: glints, ticks: ticks, beaconPts: beaconPts, gateName: label, places: LAY.places, sights: kit.sights || [], water: water, z: 10, x: 0, t: 0 };
 }
 
@@ -1424,7 +1424,12 @@ function startNums() {
   $('person').hidden = false; $('person').scrollTop = 0;
 }
 var queued = null;
+// The People and Places lists lie over the street: body.list while either is open (a phone hides the heading's small print
+// under them), and going to another place closes both.
+function listState() { document.body.classList.toggle('list', !$('people').hidden || !$('places').hidden); }
+new MutationObserver(listState).observe($('people'), { attributes: true, attributeFilter: ['hidden'] }); new MutationObserver(listState).observe($('places'), { attributes: true, attributeFilter: ['hidden'] });
 function go(idx, startAt, who, toBlk) {
+  if (!$('people').hidden) closePeople(); if (!$('places').hidden) { $('places').hidden = true; $('bPlaces').textContent = 'Places'; }
   if (busy) { queued = [idx, startAt, who, toBlk]; return; } busy = true; endVisit(true); $('fade').classList.add('on');
   setTimeout(function () {
     if (world) { scene.remove(world.root); dispose(world.root); }
@@ -1728,7 +1733,7 @@ function pick(px, py) {
     else if (q.type === 'stadium') test(0, 22, W.gz - 105, 45, 900, 50, 1, { b: q.b });
     else if (q.type === 'market') test(WALK - 2.3, 5.6, -W.L * 0.3 + 3, 2.4, 80, 28, 1, { b: q.b });
   });
-  if (W.ship && W.ship.on) test(W.ship.x, W.ship.y, W.ship.z, 9, 2000, 44, 0.8, { ship: 1 }); // the ship itself, not only its name
+  if (W.ship && W.ship.on && !visiting && !bizView) test(W.ship.x, W.ship.y, W.ship.z, 9, 2000, 44, 0.8, { ship: 1 }); // the ship itself, not only its name
   if (!best) return;
   // cards off: a first tap on a person, a chaos car or a notice opens its card; a tap on the card (or a second tap) opens the rest
   var tg = best.c ? CTAGS.filter(function (e) { return e && e._ev === best.c && +e.style.opacity > 0.3; })[0] : best.n ? NTAGS.filter(function (e) { return e && e._a === best.n && +e.style.opacity > 0.3; })[0] : null;
@@ -1814,7 +1819,7 @@ function insidePart(b) { // the part of the day with the most people on record h
 function leaveInside() {
   if (!inside) return;
   scene.remove(inside.root); dispose(inside.root); inside.tags.forEach(function (t) { t.el.remove(); });
-  inside = null; document.body.classList.remove('inside');
+  inside = null; document.body.classList.remove('inside'); document.body.classList.remove('inlist');
   camera.clearViewOffset(); resize(); if (world) world.root.visible = true;
 }
 // A club's entry; its ground's entry points at it (build.js CLUB_GROUND) and carries whose room it is.
@@ -2502,8 +2507,8 @@ function placeShip() {
   var ev = world && world.ship, o = 0;
   if (!STAG) { if (!ev || !ev.on) return; STAG = document.createElement('div'); STAG.className = 'ctag stag'; STAG.innerHTML = '<b><i></i><em style="font-style:normal">UNDOCKED</em></b><span>Tap to see who is flying.</span>'; tagsEl.appendChild(STAG); STAG.addEventListener('click', function () { if (+STAG.style.opacity > 0.3) startShip(); }); }
   if (ev && ev.on && labels > 0 && !visiting && !bizView && !busy && !walking) {
-    var w = window.innerWidth, h = window.innerHeight, floor = $('top').getBoundingClientRect().bottom - 20, bw = STAG.offsetWidth, bh = STAG.offsetHeight;
-    STAG.classList.toggle('mini', labels < 2);
+    var w = window.innerWidth, h = window.innerHeight, floor = $('top').getBoundingClientRect().bottom - 20, bw, bh;
+    STAG.classList.toggle('mini', labels < 2); bw = STAG.offsetWidth; bh = STAG.offsetHeight;
     CV.set(ev.x, ev.y + 3, ev.z).project(camera); var x = (CV.x * 0.5 + 0.5) * w, y = (-CV.y * 0.5 + 0.5) * h;
     if (CV.z < 1 && x > -40 && x < w + 40) { o = 1; var lx = Math.max(8, Math.min(w - bw - 8, x - bw / 2)), ly = Math.max(floor, y - bh - 6);
       for (var pass = 0, hit = true; hit && pass < 4; pass++) { hit = false; TAKEN.forEach(function (q) { if (lx < q[0] + q[2] + 6 && lx + bw + 6 > q[0] && ly < q[1] + q[3] + 6 && ly + bh + 6 > q[1]) { ly = q[1] + q[3] + 8; hit = true; } }); }
@@ -2512,7 +2517,7 @@ function placeShip() {
   STAG.style.opacity = o.toFixed(2); STAG.style.pointerEvents = o > 0.3 ? 'auto' : 'none';
 }
 function startShip() {
-  var ev = world && world.ship, u = DATA.undocked; if (!ev || !u) return;
+  var ev = world && world.ship, u = DATA.undocked; if (!ev || !u || visiting || bizView) return; // (from the street only: its view stands where the flight was)
   endVisit(true); if (walking) setWalk(false);
   ev.cam = [camera.position.x, camera.position.y, camera.position.z];
   bizView = { ride: ev, z: ev.z, rx: ev.x, ry: ev.y }; document.body.classList.add('visit'); CARDS.forEach(function (s) { setCard(s, null); });

@@ -1,0 +1,7 @@
+PROD pull = stage 91 (e371-prod.sha256)
+0 file(s) changed vs stage 91
+manifest written: /root/GodWorld/output/engine-sheet/2026-11-29-c51/c51-base.sha256
+└─ utilities/writeIntents.js
+└─ utilities/writeIntents.js
+Deployed AKfycbxxCwKERRGb3Gk6SYg6T2nrGKf8NrKQ-pY-BOG5sdaKclEkf2jGqS3IBhgrs5IDdlmC @269
+bench pull-back byte-identical to /root/GodWorld/output/engine-sheet/2026-11-29-c51/c51-base.sha256

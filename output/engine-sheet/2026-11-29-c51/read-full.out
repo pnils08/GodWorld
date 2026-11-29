@@ -1,0 +1,53 @@
+◇ injected env (33) from ../.config/godworld/.env // tip: ⌘ override existing { override: true }
+{
+ "label": "full",
+ "cycle": 118,
+ "trackerRows": 14,
+ "dated": [
+  "INIT-009"
+ ],
+ "rows": {
+  "INIT-009": {
+   "before": {
+    "Status": "proposed",
+    "VoteCycle": "118",
+    "Outcome": "",
+    "MayoralAction": "none",
+    "MayoralActionCycle": "",
+    "ImplementationPhase": "vote-scheduled",
+    "Stage": "Proposed",
+    "LastStageChangeCycle": "",
+    "OverrideVoteCycle": "",
+    "BudgetRemaining": "2500000"
+   },
+   "after": {
+    "Status": "failed",
+    "VoteCycle": "118",
+    "Outcome": "FAILED",
+    "MayoralAction": "none",
+    "MayoralActionCycle": "",
+    "ImplementationPhase": "vote-scheduled",
+    "Stage": "Proposed",
+    "LastStageChangeCycle": "",
+    "OverrideVoteCycle": "",
+    "BudgetRemaining": "2500000"
+   },
+   "notesTail": [
+    "Proposed by Leonard Tran in C109 — neighborhood math-imbalance flag on Grand Lake retail.",
+    "Cycle 118: Failed 4-5. Leonard Tran voted yes. Ramon Vega voted yes. Elliott Crane voted no. Warren Ashford voted no. Nina Chen voted no. Denise Carter voted yes. Rose Delgado voted yes. Janae Rivers voted no. Terrence Mobley voted no."
+   ]
+  }
+ },
+ "otherRows": "13 other rows equal the base run",
+ "voteHeldLines": 1,
+ "engineLines": [
+  "Sun Nov 29 14:05:22 CST 2026 INFO: civicInitiativeEngine: INIT-005 Delivering observation C117 edge 0.239016 vs margin 0.1 -> up 0 down 0",
+  "Sun Nov 29 14:05:22 CST 2026 INFO: civicInitiativeEngine: INIT-007 grace exhausted (3/3) — released to silence, this one is genuinely stalled",
+  "Sun Nov 29 14:05:22 CST 2026 INFO: civicInitiativeEngine: INIT-009 proposed with VoteCycle 118 = this fire — vote held now",
+  "Sun Nov 29 14:05:22 CST 2026 INFO: civicInitiativeEngine v2.1: Examined 14 initiatives | In-scope 9 | Resolved 1 | Votes: 1 | Grants: 0 | Demographics: active"
+ ],
+ "engineErrorRows": 10,
+ "notes": [],
+ "problems": [],
+ "verdict": "PASS"
+}

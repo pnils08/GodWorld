@@ -1,0 +1,66 @@
+AIM = BENCH (script read the bench marker)
+== push code 94728b5e4
+bench pull-back byte-identical to /root/GodWorld/output/engine-sheet/2026-11-29-c51/c51-base.sha256
+== sync from live
+Read-back verified. PropertiesService unchanged; verify the copied carry ring and any ghost recovery on the first fire.
+{"fireGuardMinutes":"0","cycleCountFormatted":"117","cycleCountIsNumber":true}
+clearfire 118: {"ok":true,"cleared":{"cycle":118,"state":"done"}}
+clearcheckpoint: {"ok":true,"cleared":null,"triggersDeleted":0}
+appended 5 to Edition_Coverage_Ratings; marked rows on the tab now 5
+bench cycleCount 117
+before: {"label":"base","rows":14,"proposedWithDate":["INIT-009 VoteCycle 118"]}
+clearfire 118: {"ok":false,"error":"no readable fire record to clear"}
+fire C118 rc=0 "verdict": "PASS" "wallS": 197
+{
+ "label": "base",
+ "cycle": 118,
+ "trackerRows": 14,
+ "dated": [
+  "INIT-009"
+ ],
+ "rows": {
+  "INIT-009": {
+   "before": {
+    "Status": "proposed",
+    "VoteCycle": "118",
+    "Outcome": "",
+    "MayoralAction": "none",
+    "MayoralActionCycle": "",
+    "ImplementationPhase": "vote-scheduled",
+    "Stage": "Proposed",
+    "LastStageChangeCycle": "",
+    "OverrideVoteCycle": "",
+    "BudgetRemaining": "2500000"
+   },
+   "after": {
+    "Status": "active",
+    "VoteCycle": "118",
+    "Outcome": "",
+    "MayoralAction": "none",
+    "MayoralActionCycle": "",
+    "ImplementationPhase": "vote-scheduled",
+    "Stage": "Proposed",
+    "LastStageChangeCycle": "",
+    "OverrideVoteCycle": "",
+    "BudgetRemaining": "2500000"
+   },
+   "notesTail": [
+    "Proposed by Leonard Tran in C109 — neighborhood math-imbalance flag on Grand Lake retail."
+   ]
+  }
+ },
+ "otherRows": "no after-base.json — not compared",
+ "voteHeldLines": 0,
+ "engineLines": [
+  "Sun Nov 29 13:55:35 CST 2026 INFO: civicInitiativeEngine: INIT-005 Delivering observation C117 edge 0.239016 vs margin 0.1 -> up 0 down 0",
+  "Sun Nov 29 13:55:35 CST 2026 INFO: civicInitiativeEngine: INIT-007 grace exhausted (3/3) — released to silence, this one is genuinely stalled",
+  "Sun Nov 29 13:55:35 CST 2026 INFO: civicInitiativeEngine v2.1: Examined 14 initiatives | In-scope 9 | Resolved 0 | Votes: 0 | Grants: 0 | Demographics: active"
+ ],
+ "engineErrorRows": 10,
+ "notes": [],
+ "problems": [],
+ "verdict": "PASS"
+}
+read exit 0
+== final sync from live
+Read-back verified. PropertiesService unchanged; verify the copied carry ring and any ghost recovery on the first fire.

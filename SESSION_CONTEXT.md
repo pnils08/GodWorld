@@ -1,6 +1,6 @@
 # SESSION_CONTEXT — one PIN (world state outside the repo) + one NEXT line per Claude terminal: the job, its next step, any standing hold from Mike. Never what was done — that is git and the plan's changelog.
 
-**PIN:** S791 | Day 241 | Canon C117 | PROD @225 (stage 90; history: DEPLOY_HISTORY §PROD) | next live fire C118 Sun 2026-11-29
+**PIN:** S792 | Day 241 | Canon C117 | PROD @225 (stage 90; history: DEPLOY_HISTORY §PROD) | next live fire C118 Sun 2026-11-29
 
 **NEXT[research-build]:** pipeline.118 fix 2 (Hal) → old Hal runs live; new build is a draft (seat file, A's record builder) not wired. His test read: reads as an auditor; the writer packet is evidence-in/claims-out; no step without his word. pipeline.119 → his read of Haiku wake 1. Hold: engine.350; IA worker.
 

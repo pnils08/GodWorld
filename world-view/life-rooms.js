@@ -78,10 +78,13 @@ LIFE.rooms = function (K) {
       CS: CS,
       door: function (sx, sz) { RE = flood(G0, sx, sz); },
       // where to step into a seat from: the open square near it from which the last straight step crosses the least
-      // furniture, not counting what they sit on (anything whose outline holds the seat). Returns [x, z, pieces crossed].
+      // furniture, not counting what they sit on (anything whose outline holds the seat, and any piece centred inside
+      // one that does). Returns [x, z, pieces crossed].
       approach: function (sx, sz, ok) {
-        var by = [], i, j, f;
-        for (i = 0; i < FP.length; i++) { f = FP[i]; var fr = f.length > 3 ? Math.sqrt(f[2] * f[2] + f[3] * f[3]) : f[2], dx = f[0] - sx, dz = f[1] - sz; if (dx * dx + dz * dz <= (1.5 + fr) * (1.5 + fr) && !holds(f, sx, sz, 0.03)) by.push(f); }
+        var by = [], own = [], i, j, f;
+        for (i = 0; i < FP.length; i++) if (holds(FP[i], sx, sz, 0.03)) own.push(FP[i]); // what they sit on
+        function part(f) { for (var o = 0; o < own.length; o++) if (holds(own[o], f[0], f[1], 0)) return true; return false; } // a piece of it (legs, the board under a pew's seat)
+        for (i = 0; i < FP.length; i++) { f = FP[i]; var fr = f.length > 3 ? Math.sqrt(f[2] * f[2] + f[3] * f[3]) : f[2], dx = f[0] - sx, dz = f[1] - sz; if (dx * dx + dz * dz <= (1.5 + fr) * (1.5 + fr) && own.indexOf(f) < 0 && !part(f)) by.push(f); }
         var best = null, bc = 1e9, r = Math.ceil(1.35 / CS), ci = ix(sx), cj = iz(sz);
         for (j = Math.max(0, cj - r); j <= Math.min(nz - 1, cj + r); j++) for (i = Math.max(0, ci - r); i <= Math.min(nx - 1, ci + r); i++) {
           var q = j * nx + i; if (G0[q] || (RE && !RE[q])) continue; var px = cx(i), pz = cz(j), d = Math.sqrt((px - sx) * (px - sx) + (pz - sz) * (pz - sz));
@@ -320,7 +323,7 @@ LIFE.rooms = function (K) {
   };
 
   // ---------- a place of worship ----------
-  P.pew = function (x, z, w, c) { bx(w, 0.06, 0.46, x, 0.42, z + 0.02, c); bx(w, 0.52, 0.06, x, 0.66, z + 0.27, c); bx(w, 0.05, 0.1, x, 0.94, z + 0.27, 0x2a1f18); [-1, 1].forEach(function (s) { bx(0.07, 0.86, 0.56, x + s * w / 2, 0.43, z + 0.06, 0x3a2c22); }); bx(w - 0.2, 0.3, 0.05, x, 0.2, z + 0.1, 0x3a2c22); };
+  P.pew = function (x, z, w, c) { bx(w, 0.06, 0.46, x, 0.42, z + 0.02, c); bx(w, 0.52, 0.06, x, 0.66, z + 0.27, c); bx(w, 0.05, 0.1, x, 0.94, z + 0.27, 0x2a1f18); [-1, 1].forEach(function (s) { bx(0.07, 0.86, 0.56, x + s * w / 2, 0.43, z + 0.06, 0x3a2c22); }); bx(w - 0.2, 0.3, 0.05, x, 0.2, z - 0.1, 0x3a2c22); };
   P.lectern = function (x, z) { bx(0.5, 1.05, 0.4, x, 0.525, z, 0x4a3626); bx(0.62, 0.05, 0.5, x, 1.09, z, WOOD); bx(0.4, 0.03, 0.3, x, 1.13, z, CREAM); };
   P.candle = function (x, z) { cy(0.11, 0.03, x, 0.015, z, BRASS); cy(0.018, 1.2, x, 0.6, z, BRASS); cy(0.07, 0.02, x, 1.21, z, BRASS); cy(0.03, 0.22, x, 1.33, z, CREAM); halo(x, 1.5, z, 0.34, 0xffb060); };
 

@@ -125,6 +125,10 @@ function checkWorldView(build, sources, engine, secondBuild, reports = []) {
     const club = build.data?.club || {}; let nLock = 0, nCard = 0;
     for (const [bid, c] of Object.entries(club)) {
       const B = businesses.get(bid); if (!B) { fail('club', bid, 'not a business on the ledger'); continue; }
+      if (c.same) { // a club's ground: a pointer to the club's own entry, and the ledger's Sector must name a ground
+        const hc = club[c.same], HB = businesses.get(c.same); if (!hc || hc.same || !HB) fail('club', bid, `points at ${c.same}, which is no club`); else if (c.of !== String(HB.Name || '')) fail('club', bid, `says the room is "${c.of}", the ledger says "${HB.Name}"`);
+        if (!/stadium|ballpark|arena/i.test(String(B.Sector || ''))) fail('club', bid, `has a club's locker room and its Sector ("${B.Sector}") names no ground`); continue;
+      }
       const tk = (TEAM.find(t => t[0].test(String(B.Name || ''))) || [])[1], folders = (teams && tk && teams[tk]?.folders) || {};
       const cardsOf = re => { const k = Object.keys(folders).find(n => re.test(n)); return k ? folders[k].filter(x => x.text) : []; };
       const want = new Map(); for (const [id, L] of ledger) if (String(L.EmployerBizId || '').trim() === bid && String(L.Status || '').trim() === 'Active' && String(L.ClockMode || '').trim() === 'GAME') want.set(id, L);

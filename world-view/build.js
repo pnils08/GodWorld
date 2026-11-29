@@ -201,6 +201,16 @@ bizById.forEach((b, id) => {
   }
   club[id] = o;
 });
+// The club's own ground opens on the same locker room (builder 2026-11-29, on going into the A's stadium and finding
+// armchairs: "A's locker room looks like a lounge or something"). A ground is a business whose Sector says stadium, arena or
+// ballpark and names the club the way a role does ("As Stadium"); it carries a pointer to the club's entry, not a copy.
+const CLUB_GROUND = /stadium|ballpark|arena/i;
+bizById.forEach((b, id) => {
+  const sec = String(b.Sector || ''); if (club[id] || !CLUB_GROUND.test(sec)) return;
+  const cw = CLUB_WORDS.find(w => w[1].test(sec)); if (!cw) return;
+  const home = [...bizById.keys()].find(k => club[k] && !club[k].same && cw[0].test(String(bizById.get(k).Name || '')));
+  if (home) club[id] = { same: home, of: String(bizById.get(home).Name || '') };
+});
 function bizDetail(b) {
   const o = {}, num = v => (v === '' || v == null || isNaN(Number(v)) ? null : Number(v));
   if (num(b.Avg_Salary) != null) o.pay = num(b.Avg_Salary);

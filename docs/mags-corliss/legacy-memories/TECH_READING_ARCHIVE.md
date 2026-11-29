@@ -939,3 +939,5 @@ Builder ask: what a working sim runs on, against what GodWorld built. `github.co
 ### research.35 — Citybound, the agent-based open city sim (2026-11-21)
 
 Second read on the same builder ask. `github.com/citybound/citybound` at `817de55` (AGPL v3, unfinished since 2020) — household, market, immigration, building and lot files read, never run. File: `docs/research/2026-11-21-citybound-vs-godworld.md` (watch).
+
+- 2026-11-29 (research-build) — Together AI text-to-speech for the podcast: Kokoro (~$4/M chars, ~4¢ an episode) and Cartesia Sonic-3 (~$65/M, ~63¢), line-by-line render joined with ffmpeg; tried on the C117 Postgame. Option only, not built in. Pointer: memory reference_podcast-audio-via-together.

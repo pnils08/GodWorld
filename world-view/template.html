@@ -76,6 +76,7 @@ body.walk .tag .said, body.words .tag .said { -webkit-line-clamp: 9; }
 .ctag b { display: flex; align-items: center; gap: 6px; font-weight: 800; font-size: 13px; }
 .ctag b i { width: 8px; height: 8px; border-radius: 2px; background: #ff9a2e; transform: rotate(45deg); flex-shrink: 0; }
 .ctag span { display: block; font: italic 400 14px/1.25 var(--story); margin-top: 1px; }
+.ctag.stag { border-color: rgba(127,212,255,.6); } .ctag.stag b i { background: #7fd4ff; }
 .ctag.nf { border-color: rgba(255,210,138,.6); } .ctag.nf b i { background: #ffd28a; border-radius: 50%; transform: none; }
 .ctag.ns { border-color: rgba(123,224,138,.6); } .ctag.ns b i { background: #7be08a; border-radius: 50%; transform: none; }
 .ctag.nl { border-color: rgba(255,201,77,.6); } .ctag.nl b i { background: #ffc94d; border-radius: 50%; transform: none; }
@@ -191,7 +192,8 @@ body.inside #top, body.inside #tags > :not(.itag) { display: none; }
   #top #keys .x[aria-pressed]::after { content: 'off'; float: right; color: var(--dim); }
   #top #keys .x[aria-pressed="true"] { color: var(--ink); } #top #keys .x[aria-pressed="true"]::after { content: 'on'; color: var(--gold); }
   /* walking: "Let it fly" takes Pause's place in the bar, so the way back is one tap */
-  #top #keys #bWalk[aria-pressed="true"] { display: block; grid-row: 1; grid-column: 3; text-align: center; padding: 14px 4px; font-size: 13px; border-top: 0; border-left: 1px solid var(--edge); background: var(--ink); color: var(--night); }
+  #keys.open { max-height: calc(100vh - 100px); overflow-y: auto; }
+  #top #keys #bWalk[aria-pressed="true"] { display: block; grid-row: 1; grid-column: 3; text-align: center; padding: 14px 2px; font-size: 12px; border-top: 0; border-left: 1px solid var(--edge); background: var(--ink); color: var(--night); }
 }
 @media (hover: none) { button:hover { border-color: var(--edge); } }
 @media (prefers-reduced-motion: reduce) { #fade, .tag, .chip { transition: none; } }
@@ -304,7 +306,7 @@ function withLine(p) {
 }
 var DBG = window.WV_DEBUG || null; // look-test hook: { cam: [x,y,z], look: [x,y,z], t0: seconds, hide: true, manual: true (the clock only moves on __wv.step(dt)), follow: { who: name or index, off: [x,y,z], aim: height } }
 if (DBG && DBG.hide) document.body.classList.add('bare');
-if (DBG) window.__wv = { spotsAt: function () { var w = window.innerWidth, h = window.innerHeight; return inside.spots.map(function (sp) { IV.set(sp.x, sp.y, sp.z).project(camera); return [Math.round((IV.x * 0.5 + 0.5) * w), Math.round((-IV.y * 0.5 + 0.5) * h), +IV.z.toFixed(3)]; }); }, locker: function (i) { clubLocker(i); }, roster: function () { clubRoster(); }, goInside: function (bi, w) { goInside(bi, w); }, goHome: function (k, w) { goHome(k, w); }, goProg: function (ni, li, w) { var a = world.notes[ni]; goProg(a, a.nt.list[li], w); }, get inside() { return inside; }, get world() { return world; }, get camera() { return camera; }, get data() { return DATA; }, get state() { return { labels: labels, visiting: !!visiting, bizView: !!bizView, busy: busy, walking: walking }; }, WALK: WALK, home: function (hh) { openHome(hh); }, map: function () { $('bPlaces').click(); }, nums: function () { startNums(); }, note: function (i) { if (world && world.notes[i]) startNote(world.notes[i]); }, withLine: function (p) { return withLine(p); }, draw: function () { draw(); }, visit: function (id) { if (BYID[id]) startVisit(BYID[id].d); }, step: function (dt) { if (!world || busy) return false; step(dt); if (frame++ % 6 === 0) pickNames(); placeNames(); placeChaos(); placeNotes(); draw(); return true; } };
+if (DBG) window.__wv = { spotsAt: function () { var w = window.innerWidth, h = window.innerHeight; return inside.spots.map(function (sp) { IV.set(sp.x, sp.y, sp.z).project(camera); return [Math.round((IV.x * 0.5 + 0.5) * w), Math.round((-IV.y * 0.5 + 0.5) * h), +IV.z.toFixed(3)]; }); }, locker: function (i) { clubLocker(i); }, roster: function () { clubRoster(); }, goInside: function (bi, w) { goInside(bi, w); }, goHome: function (k, w) { goHome(k, w); }, goProg: function (ni, li, w) { var a = world.notes[ni]; goProg(a, a.nt.list[li], w); }, get inside() { return inside; }, get world() { return world; }, get camera() { return camera; }, get data() { return DATA; }, get state() { return { labels: labels, visiting: !!visiting, bizView: !!bizView, busy: busy, walking: walking }; }, WALK: WALK, home: function (hh) { openHome(hh); }, map: function () { $('bPlaces').click(); }, nums: function () { startNums(); }, note: function (i) { if (world && world.notes[i]) startNote(world.notes[i]); }, withLine: function (p) { return withLine(p); }, draw: function () { draw(); }, visit: function (id) { if (BYID[id]) startVisit(BYID[id].d); }, step: function (dt) { if (!world || busy) return false; step(dt); if (frame++ % 6 === 0) pickNames(); placeNames(); placeChaos(); placeNotes(); placeShip(); draw(); return true; } };
 var DEF = { wall: 'stucco', tone: [30, 0.15, 0.5], h: [4, 9], w: [6, 11], gap: [0.6, 2.1], lit: 0.45, fill: 'box', trees: 0, slope: 0, neon: 0, set: [] };
 
 // ---------- seeded random ----------
@@ -339,6 +341,7 @@ function resize() {
   renderer.setPixelRatio(pr); renderer.setSize(w, h, false);
   if (composer) { composer.setPixelRatio(pr); composer.setSize(w, h); }
   camera.aspect = w / h; camera.fov = w < h ? 78 : 64; camera.updateProjectionMatrix();
+  if (inside) inside.vw = 0; // (a room sets its own aspect, fov and offset: insideStep puts them back on its next frame, same size or not)
 }
 // A phone with a panel up: the middle of the picture is under the panel's top edge, so whatever the camera looked at
 // was hidden behind it (builder 2026-11-29, the Oaks from the street: "when you look street side the view is bad").
@@ -575,6 +578,34 @@ function frontSheet() {
 }
 // a batch of flat pieces cut from the sheet: each a quad with its own tint
 function frontBatch() { return { pos: [], uv: [], col: [], nor: [], idx: [], n: 0 }; }
+// The UNDOCKED ship (work list I6): now and then the show's ship crosses the sky ahead; its name can be tapped for who
+// is flying (DATA.undocked, the show's own record). Whether a street gets a pass, and when, is chance (Math.random: an
+// easter egg, not the week's record); the numbers are the builder's. Watched, it slows and turns back instead of leaving.
+var SHIP = { chance: 0.5, first: [12, 50], every: [80, 150], secs: 20, high: 34, rise: 8, ahead: 150, span: 190, watched: 0.35 };
+function skyShip(root, ticks) {
+  var g = new THREE.Group(), hullM = new THREE.MeshLambertMaterial({ color: 0xd6dbe6, emissive: 0x39414f, fog: false }), darkM = new THREE.MeshLambertMaterial({ color: 0x2c3340, emissive: 0x10141c, fog: false });
+  var hg = new THREE.ConeGeometry(2.3, 16, 6); hg.rotateZ(-Math.PI / 2); var hull = new THREE.Mesh(hg, hullM); hull.scale.set(1, 0.5, 1); g.add(hull);
+  var wing = new THREE.Mesh(new THREE.BoxGeometry(5.5, 0.3, 14), hullM); wing.position.set(-3.2, -0.1, 0); g.add(wing);
+  var fin = new THREE.Mesh(new THREE.BoxGeometry(3.4, 2.6, 0.3), darkM); fin.position.set(-5.8, 1.3, 0); g.add(fin);
+  var pod = new THREE.Mesh(new THREE.BoxGeometry(4, 1.1, 1.6), darkM); pod.position.set(-5.6, -0.3, 0); g.add(pod);
+  var cab = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.5, 1.3), new THREE.MeshBasicMaterial({ color: 0xffe2a6, fog: false })); cab.position.set(2.6, 0.55, 0); g.add(cab);
+  var lamp = function (c, sz, x, y, z) { var sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: TEX_GLOW, color: c, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, fog: false })); sp.scale.set(sz, sz, 1); sp.position.set(x, y, z); g.add(sp); return sp; };
+  var burn = lamp(0x7fd4ff, 11, -8.4, -0.2, 0); lamp(0xff5a4a, 3, -3.2, 0, 7); lamp(0x6dff9a, 3, -3.2, 0, -7);
+  g.visible = false; root.add(g);
+  var ev = { ship: true, n: 'UNDOCKED', on: false, x: 0, y: 0, z: 0, cam: null }, due = function (a) { return a[0] + Math.random() * (a[1] - a[0]); };
+  var next = Math.random() < SHIP.chance ? due(SHIP.first) : Infinity, t0 = -1, u = 0, dir = 1, x0 = 0, z0 = 0;
+  ev.now = function () { next = 0; }; // (the test hook: a pass on the next frame)
+  ticks.push(function (t, dt, cam) {
+    var watched = !!(bizView && bizView.ride === ev);
+    if (t0 < 0) { if (t < next || visiting || bizView || walking) return; t0 = t; u = 0; dir = Math.random() < 0.5 ? -1 : 1; x0 = cam.x; z0 = cam.z - SHIP.ahead; }
+    u += dt / SHIP.secs * (watched ? SHIP.watched : 1);
+    if (u >= 1) { if (watched) { u = 0; dir = -dir; } else { g.visible = ev.on = false; t0 = -1; next = t + due(SHIP.every); return; } }
+    ev.x = x0 + dir * (u * 2 - 1) * SHIP.span; ev.y = SHIP.high + Math.sin(u * Math.PI) * SHIP.rise; ev.z = z0;
+    g.position.set(ev.x, ev.y, ev.z); g.rotation.set(0, dir > 0 ? 0 : Math.PI, Math.cos(u * Math.PI) * 0.12); burn.material.opacity = 0.75 + 0.25 * Math.sin(t * 9);
+    g.visible = ev.on = true;
+  });
+  return ev;
+}
 function frontQuad(b, c, reg, tint, nx, u0, u1, v0, v1) { // c: four corners, bottom-left, bottom-right, top-right, top-left as seen
   var q = frontSheet().uv[reg], ua = q[0] + (q[2] - q[0]) * (u0 || 0), ub = q[0] + (q[2] - q[0]) * (u1 == null ? 1 : u1), va = q[1] + (q[3] - q[1]) * (v0 || 0), vb = q[1] + (q[3] - q[1]) * (v1 == null ? 1 : v1);
   for (var i = 0; i < 4; i++) { b.pos.push(c[i][0], c[i][1], c[i][2]); b.col.push(tint.r, tint.g, tint.b); b.nor.push(nx, nx ? 0 : 1, 0); }
@@ -903,17 +934,19 @@ function build(idx, onBlk) {
   var STEEL = new THREE.Color().setHSL(0.6, 0.06, 0.42);
   function campusFront(p, bh, name) {
     rf(); rf(); rf(); rf(); // (a shop front's four draws, so every front after this one falls as it did)
-    var y = yAt(p.z), gh = Math.min(p.h - 0.4, Math.max(p.h / p.F, 3.2)), nB = Math.max(2, Math.round(p.w / 2.6)), cw = p.w / nB, k, X = p.s * (WALK + p.d / 2);
+    var glassW = p.wall === 'glass', y = yAt(p.z), gh = glassW ? p.h / p.F : Math.min(p.h - 0.4, Math.max(p.h / p.F, 3.2)), nB = Math.max(2, Math.round(p.w / 2.6)), cw = p.w / nB, k, X = p.s * (WALK + p.d / 2);
     for (k = 0; k < nB; k++) { var t0 = -p.w / 2 + k * cw; face(FA, p, 0.05, t0, t0 + cw / 2, 0, gh, 'lobby', STEEL); face(FA, p, 0.05, t0 + cw / 2, t0 + cw, 0, gh, 'lobby', STEEL, 1, 0); }
     p.doorZ = p.z;
-    var cwid = Math.min(p.w - 1.5, 5.5); box(1.7, 0.12, cwid, p.s * (WALK - 0.8), y + gh - 0.12, p.z, [220, 0.06, 0.2]);
-    // the name: a band between the lobby's head and the sills of the floor above (a household's window may stand on that floor)
-    var sw = Math.min(p.w - 1.2, 9), sh = 0.7, sm = new THREE.MeshBasicMaterial({ map: canvasTex(1024, 80, function (g, w, h) {
+    // the name: a band across the head of the lobby, under the floor above (whose windows, a household's among them, it must not cover); the canopy under it
+    var sh = Math.min(0.62, gh * 0.22), sw = Math.max(1.5, Math.min(p.w - 1.2, 9)), cwid = Math.max(1.2, Math.min(p.w - 1.5, 5.5));
+    box(1.7, 0.12, cwid, p.s * (WALK - 0.8), y + gh - sh - 0.08, p.z, [220, 0.06, 0.2]);
+    var sm = new THREE.MeshBasicMaterial({ map: canvasTex(1024, 80, function (g, w, h) {
       g.fillStyle = 'hsl(' + bh + ',35%,8%)'; g.fillRect(0, 0, w, h); g.fillStyle = 'hsl(' + bh + ',90%,68%)'; g.fillRect(0, h - 5, w, 5);
       g.fillStyle = '#f4efe2'; g.textAlign = 'center'; g.textBaseline = 'middle'; var fs = 54; g.font = '800 ' + fs + 'px ' + FONT; var m = g.measureText(name).width; if (m > w - 60) { fs = Math.floor(fs * (w - 60) / m); g.font = '800 ' + fs + 'px ' + FONT; }
       g.fillText(name, w / 2, h / 2 - 2);
     }) }); sm.userData.own = true;
-    var sg = new THREE.Mesh(new THREE.PlaneGeometry(sw, sh), sm); sg.position.set(p.s * (WALK - 0.12), y + gh + 0.02 + sh / 2, p.z); sg.rotation.y = -p.s * Math.PI / 2; root.add(sg);
+    var sg = new THREE.Mesh(new THREE.PlaneGeometry(sw, sh), sm); sg.position.set(p.s * (WALK - 0.12), y + gh - sh / 2, p.z); sg.rotation.y = -p.s * Math.PI / 2; root.add(sg);
+    if (glassW) return; // (a works roof is a brick shed's; a glass block keeps its flat top)
     var nT = Math.max(2, Math.round(p.w / 4.2)), tw = p.w / nT, rise = 1.5, ry = y + p.h + 0.35;
     for (k = 0; k < nT; k++) {
       var zt = p.z + p.w / 2 - k * tw - 0.15;
@@ -933,7 +966,7 @@ function build(idx, onBlk) {
     }
     var wm = walled(p.w, p.h, p.d, s * (WALK + p.d / 2), p.z, p.wall, p.lit, p.tone, 3); p.B = wm.userData.B; p.F = wm.userData.F;
     if (p.wall !== 'glass') box(p.d + 0.5, 0.35, p.w + 0.3, s * (WALK + p.d / 2), p.h + 0.17 + yAt(p.z), p.z, [p.tone[0], p.tone[1] * 0.6, p.tone[2] * 0.5]);
-    if (p.h > 6 && r() < 0.5) box(1.6 + r() * 2, 1.2 + r(), 1.6 + r() * 2, s * (WALK + p.d / 2 + (r() - 0.5) * 3), p.h + 0.9 + yAt(p.z), p.z + (r() - 0.5) * p.w * 0.4, [240, 0.04, 0.2]);
+    if (p.h > 6 && r() < 0.5) { var rbx = box(1.6 + r() * 2, 1.2 + r(), 1.6 + r() * 2, s * (WALK + p.d / 2 + (r() - 0.5) * 3), p.h + 0.9 + yAt(p.z), p.z + (r() - 0.5) * p.w * 0.4, [240, 0.04, 0.2]); if (p.c && p.wall !== 'glass') root.remove(rbx); } // (the same draws; a works roof has its lights where the plant box would stand)
     if (b) {
       var bh = sectorHue(b.s), y0 = yAt(p.z);
       blade(b.n, bh, s, 4.5, p.z + p.w / 2 - 0.4, 3.4);
@@ -1191,7 +1224,8 @@ function build(idx, onBlk) {
   var label = new THREE.Sprite(nm); label.scale.set(12, 1.875, 1); label.position.set(0, 14.5 + gy, gz); root.add(label);
 
   scene.add(root);
-  return { H: H, ST: ST, root: root, L: L, gz: gz, yAt: yAt, solid: kit.solids, over: kit.over || [], people: people, notes: notes, diskMat: diskMat, glints: glints, ticks: ticks, beaconPts: beaconPts, gateName: label, places: LAY.places, sights: kit.sights || [], water: water, z: 10, x: 0, t: 0 };
+  var ship = DATA.undocked ? skyShip(root, ticks) : null;
+  return { ship: ship, H: H, ST: ST, root: root, L: L, gz: gz, yAt: yAt, solid: kit.solids, over: kit.over || [], people: people, notes: notes, diskMat: diskMat, glints: glints, ticks: ticks, beaconPts: beaconPts, gateName: label, places: LAY.places, sights: kit.sights || [], water: water, z: 10, x: 0, t: 0 };
 }
 
 // ---------- names and cards ----------
@@ -1272,7 +1306,7 @@ function pickNames() {
 // What is already on screen this frame: cards first, then the chaos labels, then the notices. Each keeps off the ones before it.
 var TAKEN = [];
 function placeNames() {
-  var w = window.innerWidth, h = window.innerHeight, placed = TAKEN = [], floor = $('top').getBoundingClientRect().bottom - 32, ceil = h - $('bottom').offsetHeight - 8;
+  var w = window.innerWidth, h = window.innerHeight, placed = TAKEN = [], floor = $('top').getBoundingClientRect().bottom - 32, pnl = $('person'), ceil = h - (w <= 720 && !pnl.hidden ? pnl.offsetHeight : $('bottom').offsetHeight) - 8; // (a phone's panel covers the bottom of the picture)
   CARDS.forEach(function (s) {
     if (!s.p) return;
     V.set(s.p.x, 2.05 * s.p.sc + world.yAt(s.p.z), s.p.z).project(camera);
@@ -1332,7 +1366,7 @@ function facts() {
 function startTeam(a) {
   var W = world; if (!W) return;
   endVisit(true); if (walking) setWalk(false);
-  bizView = { s: a.s, z: a.z, cx: -a.s * (ROAD + 1.4), cy: 2.4, cz: a.z + 8, lx: a.x, ly: Math.min(a.y, 5), lz: a.z };
+  bizView = { s: a.s, z: a.z, cx: -a.s * (ROAD + 1.4), cy: 2.4, cz: a.z + 8, lx: a.x, ly: Math.min(a.y - W.yAt(a.z), window.innerWidth > 720 ? 5 : 3.6), lz: a.z };
   document.body.classList.add('visit'); CARDS.forEach(function (s) { setCard(s, null); });
   var body = $('pBody'); body.textContent = ''; $('pName').textContent = a.nt.n + ' this week'; $('pBio').hidden = true;
   $('pMeta').textContent = 'Week ' + DATA.cycle + ' \u00B7 ' + W.H.name + (a.nt.b != null ? ' \u00B7 at ' + W.H.biz[a.nt.b].n : '') + '. From the sports feed, each row as written.';
@@ -1535,7 +1569,7 @@ function loop(now) {
   if (!world || busy || (DBG && DBG.manual)) return;
   step(dt);
   if (frame++ % 6 === 0) pickNames();
-  placeNames(); placeChaos(); placeNotes();
+  placeNames(); placeChaos(); placeNotes(); placeShip();
   draw();
   // step quality down after two seconds of struggling
   if (now - clock0 > 4000 && quality > 0 && !document.hidden && raw < 3) { slow = raw > 0.045 ? slow + Math.min(raw, 0.3) : Math.max(0, slow - raw); if (slow > 2) { quality--; slow = 0; sun.castShadow = quality > 1; if (!quality) resize(); } }
@@ -1707,7 +1741,7 @@ function startBiz(bi) {
   if (lot) v = { s: lot.s, z: lot.z, cx: -lot.s * (ROAD + 1.4), cy: 2.2, cz: lot.z + 7, lx: lot.s * WALK, ly: wide ? Math.min(lot.h * 0.5, 6) : Math.min(lot.h * 0.4, 4), lz: lot.z + (wide ? lot.s * 3 : 0) };
   else if (plc && plc.type === 'stadium') { var sw2 = W.water || -1; v = wide ? { s: 0, z: W.gz + 30, cx: 0, cy: 7, cz: W.gz + 34, lx: 22, ly: 18, lz: W.gz - 105 } : { s: 0, z: W.gz + 30, cx: sw2 * 9, cy: 7, cz: W.gz + 3, lx: sw2 * 26, ly: 13, lz: W.gz - 82 }; } // (a phone: from the stadium's side of the road and past the gate's disc, which filled a picture that narrow)
   else if (plc && plc.half > 0) { var ps = plc.s || 1; v = { s: ps, z: plc.z, cx: -ps * (WALK - 1.2), cy: 3, cz: plc.z + plc.half + 6, lx: ps * (WALK + (wide ? 10 : 5)), ly: wide ? 7 : 5, lz: plc.z + (wide ? ps * 6 : plc.half * 0.4) }; }
-  else v = { s: 1, z: -W.L * 0.3, cx: 0, cy: 3.2, cz: -W.L * 0.3 + 16, lx: wide ? 4 : 0, ly: wide ? 2.5 : 0.5, lz: -W.L * 0.3 - 10 };
+  else v = { s: 1, z: -W.L * 0.3, cx: 0, cy: 3.2, cz: -W.L * 0.3 + 16, lx: wide ? 4 : 0, ly: 2.5, lz: -W.L * 0.3 - 10 };
   bizView = v; document.body.classList.add('visit'); CARDS.forEach(function (s) { setCard(s, null); });
   var body = $('pBody'), lines = [b.s + ' \u00B7 ' + W.H.name];
   lines.push(b.e.toLocaleString('en-US') + (b.e === 1 ? ' person works' : ' people work') + ' here by the ledger\u2019s count.');
@@ -2219,8 +2253,8 @@ function clubCard(pl) {
 }
 function clubRoster() {
   var I = inside, b = I && I.b, c = b && b.club, body = $('pBody'); if (!c) return;
-  $('pName').textContent = b.n + ' roster'; $('pMeta').textContent = 'The roster board · ' + world.H.name; body.textContent = ''; clubBack(body);
-  clubList(body, 'Lockers (' + c.lockers.length + ')', c.lockers, true);
+  $('pName').textContent = (c.of || b.n) + ' roster'; $('pMeta').textContent = 'The roster board · ' + world.H.name; body.textContent = ''; clubBack(body);
+  clubList(body, (c.of ? c.of + ' lockers (' : 'Lockers (') + c.lockers.length + ')', c.lockers, true);
   clubList(body, 'Coaches', c.coaches, true);
   clubList(body, 'Staff on the payroll (' + c.staff.length + ')', c.staff, false);
   clubList(body, 'Not active (' + (c.inactive || []).length + ')', c.inactive, true);
@@ -2308,7 +2342,7 @@ function startNote(a, one) {
   if (a.group && !one) { startTeam(a); return; }
   endVisit(true); if (walking) setWalk(false);
   bizView = a.loose ? { s: 1, z: W.z - 5, cx: 0, cy: 3.4, cz: W.z, lx: 0, ly: 2.6, lz: W.z - 30 } // nowhere to stand: the view stays where it is
-    : { s: a.s, z: a.z, cx: -a.s * (ROAD + 1.4), cy: 2.4, cz: a.z + 8, lx: a.x, ly: Math.min(a.y, 5), lz: a.z };
+    : { s: a.s, z: a.z, cx: -a.s * (ROAD + 1.4), cy: 2.4, cz: a.z + 8, lx: a.x, ly: Math.min(a.y - W.yAt(a.z), window.innerWidth > 720 ? 5 : 3.6), lz: a.z };
   document.body.classList.add('visit'); CARDS.forEach(function (s) { setCard(s, null); });
   var body = $('pBody'), lines = [], ul, li, dot, add = function (text, colr) { li = mk('li'); dot = mk('i'); dot.style.background = colr; li.appendChild(dot); li.appendChild(mk('span', text)); ul.appendChild(li); };
   body.textContent = ''; $('pName').textContent = nt.n;
@@ -2460,6 +2494,35 @@ function placeChaos() {
     el.style.opacity = o.toFixed(2); el.style.pointerEvents = o > 0.3 ? 'auto' : 'none'; if (!o && openTag === el) openTag = null;
   }
 }
+// The ship's name, placed like a chaos car's (below the page's heading even when the ship itself is behind it, as on a
+// phone, where the sky is mostly heading). One tap opens who is flying.
+var STAG = null;
+function placeShip() {
+  var ev = world && world.ship, o = 0;
+  if (!STAG) { if (!ev || !ev.on) return; STAG = document.createElement('div'); STAG.className = 'ctag stag'; STAG.innerHTML = '<b><i></i><em style="font-style:normal">UNDOCKED</em></b><span>Tap to see who is flying.</span>'; tagsEl.appendChild(STAG); STAG.addEventListener('click', function () { if (+STAG.style.opacity > 0.3) startShip(); }); }
+  if (ev && ev.on && labels > 0 && !visiting && !bizView && !busy && !walking) {
+    var w = window.innerWidth, h = window.innerHeight, floor = $('top').getBoundingClientRect().bottom - 20, bw = STAG.offsetWidth, bh = STAG.offsetHeight;
+    STAG.classList.toggle('mini', labels < 2);
+    CV.set(ev.x, ev.y + 3, ev.z).project(camera); var x = (CV.x * 0.5 + 0.5) * w, y = (-CV.y * 0.5 + 0.5) * h;
+    if (CV.z < 1 && x > -40 && x < w + 40) { o = 1; var lx = Math.max(8, Math.min(w - bw - 8, x - bw / 2)), ly = Math.max(floor, y - bh - 6);
+      for (var pass = 0, hit = true; hit && pass < 4; pass++) { hit = false; TAKEN.forEach(function (q) { if (lx < q[0] + q[2] + 6 && lx + bw + 6 > q[0] && ly < q[1] + q[3] + 6 && ly + bh + 6 > q[1]) { ly = q[1] + q[3] + 8; hit = true; } }); }
+      if (ly + bh > h - $('bottom').offsetHeight - 8) o = 0; else { TAKEN.push([lx, ly, bw, bh]); STAG.style.transform = 'translate(' + lx.toFixed(1) + 'px,' + ly.toFixed(1) + 'px)'; } }
+  }
+  STAG.style.opacity = o.toFixed(2); STAG.style.pointerEvents = o > 0.3 ? 'auto' : 'none';
+}
+function startShip() {
+  var ev = world && world.ship, u = DATA.undocked; if (!ev || !u) return;
+  endVisit(true); if (walking) setWalk(false);
+  ev.cam = [camera.position.x, camera.position.y, camera.position.z];
+  bizView = { ride: ev, z: ev.z, rx: ev.x, ry: ev.y }; document.body.classList.add('visit'); CARDS.forEach(function (s) { setCard(s, null); });
+  var body = $('pBody'); $('pName').textContent = 'UNDOCKED'; $('pMeta').textContent = 'The show the city watches \u00B7 week ' + DATA.cycle; $('pBio').textContent = ''; $('pBio').hidden = true; body.textContent = '';
+  section(body, 'Flying now'); var ent = BYID[u.id];
+  if (ent) { var bt = mk('button', u.n, 'link'); bt.type = 'button'; bt.addEventListener('click', function () { go(ent.h, 0, ent.d); }); body.appendChild(bt); } else body.appendChild(mk('p', u.n));
+  if (u.role) body.appendChild(mk('p', u.role, 'pmeta'));
+  section(body, u.day + ' night, week ' + u.cycle); body.appendChild(mk('p', u.fact));
+  body.appendChild(mk('p', (u.nights === 1 ? 'One night' : u.nights + ' nights') + ' flown on the show so far. Who is flying is the show\u2019s own record: the pilot of its latest night. The ship in this sky is drawn, and when it passes is chance.', 'pmeta'));
+  $('bBack').textContent = 'Back to the street'; $('person').hidden = false; $('person').scrollTop = 0;
+}
 function startChaos(ev) {
   if (!world) return;
   endVisit(true); if (walking) setWalk(false);
@@ -2554,9 +2617,9 @@ function openHome(hh) {
   if (qi >= 0) { world.z = Math.min(10, world.H.lay.parcels[qi].z + 12); startHome(qi); }
 }
 function endVisit(quiet) {
-  leaveInside();
+  leaveInside(); $('keys').classList.remove('open'); $('bMore').setAttribute('aria-expanded', 'false'); // (a menu left open is not waiting on the street afterwards)
   if (!visiting && !bizView) return; var p = visiting || bizView; visiting = null; bizView = null;
-  if (world) { world.people.forEach(function (o) { o.hold = false; }); if (!quiet) { world.z = Math.min(10, p.z + 5); world.x = 0; if (world.sideT) { world.sideT = world.sd = world.sideFrom = p.x < 0 || (p.x == null && p.s < 0) ? -1 : 1; world.sideU = 1; world.x = world.sideT * SIDE.x; } } }
+  if (world) { world.people.forEach(function (o) { o.hold = false; }); if (!quiet && !(p.ride && p.ride.ship)) { world.z = Math.min(10, p.z + 5); world.x = 0; if (world.sideT) { world.sideT = world.sd = world.sideFrom = p.x < 0 || (p.x == null && p.s < 0) ? -1 : 1; world.sideU = 1; world.x = world.sideT * SIDE.x; } } }
   document.body.classList.remove('visit'); $('person').hidden = true;
   if (!quiet && world) { try { history.replaceState(null, '', '#' + slug(world.H.name) + (blk ? '-homes' : '')); } catch (e) {} }
 }

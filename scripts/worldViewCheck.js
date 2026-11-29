@@ -127,7 +127,7 @@ function checkWorldView(build, sources, engine, secondBuild, reports = []) {
       const B = businesses.get(bid); if (!B) { fail('club', bid, 'not a business on the ledger'); continue; }
       if (c.same) { // a club's ground: a pointer to the club's own entry, and the ledger's Sector must name a ground
         const hc = club[c.same], HB = businesses.get(c.same); if (!hc || hc.same || !HB) fail('club', bid, `points at ${c.same}, which is no club`); else if (c.of !== String(HB.Name || '')) fail('club', bid, `says the room is "${c.of}", the ledger says "${HB.Name}"`);
-        if (!/stadium|ballpark|arena/i.test(String(B.Sector || ''))) fail('club', bid, `has a club's locker room and its Sector ("${B.Sector}") names no ground`); continue;
+        if (!/^\s*(A['’]?s|Oaks)\s+(?:stadium|ballpark|arena)\b/i.test(String(B.Sector || ''))) fail('club', bid, `has a club's locker room and its Sector ("${B.Sector}") names no ground`); continue;
       }
       const tk = (TEAM.find(t => t[0].test(String(B.Name || ''))) || [])[1], folders = (teams && tk && teams[tk]?.folders) || {};
       const cardsOf = re => { const k = Object.keys(folders).find(n => re.test(n)); return k ? folders[k].filter(x => x.text) : []; };
@@ -156,6 +156,26 @@ function checkWorldView(build, sources, engine, secondBuild, reports = []) {
       nLock += (c.lockers || []).length;
     }
     if (nLock) reports.push(`CLUB ${Object.keys(club).length} clubs: ${nLock} lockers; ${nCard} cards matched to their folder's file; payroll lists matched to the ledger`);
+  }
+  // UNDOCKED (work list I6): the pilot shown for the ship in the sky is the pilot of the show's latest applied night up to
+  // this week, by the show's own reader; named and given a role as the ledger has them; the line is that reader's own.
+  {
+    const u = build.data?.undocked; let U = null, nights = null;
+    try { U = require('./undockedShowRecord.js'); nights = U.loadNights().filter(n => n.cycle <= Number(build.data.cycle)); } catch (e) { fail('undocked', 'show', `the show's record could not be read: ${e.message}`); }
+    if (nights) {
+      const n = nights[nights.length - 1];
+      if (!n) { if (u) fail('undocked', u.id, 'a pilot is shown and the show has no applied night'); }
+      else if (!u) fail('undocked', n.pop, 'the show has an applied night and no pilot is shown');
+      else {
+        const L = ledger.get(n.pop), nm = L ? nameOf(L) : n.holder;
+        if (u.id !== n.pop || u.cycle !== n.cycle || u.day !== U.dayName(n)) fail('undocked', u.id, `shown ${u.id} ${u.day} C${u.cycle}; the show's latest night is ${n.pop} ${U.dayName(n)} C${n.cycle}`);
+        if (u.n !== nm) fail('undocked', u.id, `named "${u.n}", the ledger has "${nm}"`);
+        if (L && u.role !== String(L.RoleType || '').trim()) fail('undocked', u.id, 'role does not match the ledger');
+        if (u.fact !== U.nightFact(n, nm)) fail('undocked', u.id, "the night's line is not the show reader's");
+        if (u.nights !== U.nightsFor(nights, n.pop).length) fail('undocked', u.id, 'nights flown does not match the show');
+        reports.push(`UNDOCKED pilot ${u.n} (${u.id}), ${u.day} night C${u.cycle}, matched to the show's record`);
+      }
+    }
   }
   const households = index(sources.households, 'HouseholdId', 'Household_Ledger');
   const life = arr(sources.life, 'LifeHistory_Log').filter(r => String(r.Cycle) === String(build.CYCLE) && r.EventText && !/^CareerState/.test(r.EventTag || ''));

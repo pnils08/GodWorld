@@ -204,10 +204,10 @@ bizById.forEach((b, id) => {
 // The club's own ground opens on the same locker room (builder 2026-11-29, on going into the A's stadium and finding
 // armchairs: "A's locker room looks like a lounge or something"). A ground is a business whose Sector says stadium, arena or
 // ballpark and names the club the way a role does ("As Stadium"); it carries a pointer to the club's entry, not a copy.
-const CLUB_GROUND = /stadium|ballpark|arena/i;
+const CLUB_GROUND = /^\s*(A['’]?s|Oaks)\s+(?:stadium|ballpark|arena)\b/i; // the club's word first, then the ground's ("As Stadium"): not any Sector with "as" in it
 bizById.forEach((b, id) => {
-  const sec = String(b.Sector || ''); if (club[id] || !CLUB_GROUND.test(sec)) return;
-  const cw = CLUB_WORDS.find(w => w[1].test(sec)); if (!cw) return;
+  const m = String(b.Sector || '').match(CLUB_GROUND); if (club[id] || !m) return;
+  const cw = CLUB_WORDS[/^a/i.test(m[1]) ? 0 : 1];
   const home = [...bizById.keys()].find(k => club[k] && !club[k].same && cw[0].test(String(bizById.get(k).Name || '')));
   if (home) club[id] = { same: home, of: String(bizById.get(home).Name || '') };
 });
@@ -346,7 +346,7 @@ const DEF = { wall: 'stucco', tone: [30, 0.15, 0.5], h: [4, 9], w: [6, 11], gap:
 // Coworking / Tech Hub, Biotech...). Its building is drawn as a workplace, not a shop (builder 2026-11-29, a still of
 // West Oakland: "West Oakland doesn't look like a tech boom" — the sheet has it EmployerCharacter "campus", income tier 5,
 // six such firms; each stood behind a striped awning). The rule is the Sector's, so it holds on any street.
-const CAMPUS = /\btech\b|biotech|software|robotic|systems intelligence/i;
+const CAMPUS = /\btech\b|biotech|software|robotic|systems intelligence|\bAI\b|cloud infrastructure|analytics|community platform/i;
 // [type, half-length of street it needs, sits at the far end instead of on a side]
 function placeType(b) {
   if (/As Stadium/i.test(b.s)) return ['stadium', 0, true];
@@ -429,7 +429,7 @@ function layout(H) {
     o.k = 'b'; o.d = r2(8 + r() * 5); o.wall = near ? 'glass' : st.wall; o.tone = near ? [200, 0.2, 0.6] : st.tone;
     o.h = r2(near ? 15 + r() * 8 : b ? (st.fill === 'house' ? 4.6 + r() * 1.4 : st.h[0] + Math.min(st.h[1] - st.h[0], Math.sqrt(b.e) * 1.3)) : rr(st.h));
     const camp = !!b && CAMPUS.test(String(b.s || ''));
-    o.lit = lit(near ? 0.45 : camp ? 0.85 : b ? Math.max(st.lit, 0.45) : st.lit); o.tr = st.trees; o.neon = st.neon;
+    o.lit = lit(camp ? 0.85 : near ? 0.45 : b ? Math.max(st.lit, 0.45) : st.lit); o.tr = st.trees; o.neon = st.neon;
     if (b) o.b = p.b;
     if (camp) o.c = 1; // (the floors lit: people at work)
     return o;
@@ -694,6 +694,17 @@ textureRows.forEach(r => { const nt = { k: 'x', n: cap(r.Domain) || 'This week',
 const onStreets = new Set(hoods.map(h => h.name));
 const unplacedBiz = biz.filter(x => !onStreets.has(x.Neighborhood)).map(x => ({ n: x.Name, hood: x.Neighborhood }));
 const wx = process.env.WX || '';
+// ---------- the UNDOCKED ship (work list I6; builder 2026-11-29: "the \"easter egg\" random \"undocked\" ship fly over a sky ,
+// where you can tap and see the current pilot") ----------
+// Who is flying: the pilot of the show's latest applied night up to this page's week, read by the show's own reader
+// (scripts/undockedShowRecord.js loadNights: intake rows with Applied = yes, joined to their archive). `fact` is that
+// reader's third-person line for a reporter: the archive's facts, no captain's log. In-world time only (a weekday, a Cycle).
+let undocked = null;
+try {
+  const U = require('../scripts/undockedShowRecord.js');
+  const nights = U.loadNights().filter(n => n.cycle <= +CYCLE), n = nights[nights.length - 1];
+  if (n) { const L = ledger.get(n.pop), nm = nameOf(n.pop) || n.holder; undocked = { id: n.pop, n: nm, role: L && L.RoleType ? String(L.RoleType).trim() : '', cycle: n.cycle, day: U.dayName(n), fact: U.nightFact(n, nm), nights: U.nightsFor(nights, n.pop).length }; }
+} catch (e) { console.warn('world-view: UNDOCKED record not read (' + e.message + '); no ship in the sky'); }
 const data = {
   cycle: +CYCLE,
   weather: { type: wx || weather.Type || '', temp: weather.Temp || '', streak: weather.Streak || '', streakType: wx || weather.StreakType || '' },
@@ -706,6 +717,7 @@ const data = {
   ties,
   offStreet,
   club,
+  undocked,
   // inside a home / a community program (2026-11-28): the Cycle's lines that name the household or the program by
   // id, kept beside the home and notice records (those are checked field for field against their own rows).
   // inHome[household id] = { inn, look: sex and age band of each member in the Members order }; inProg[hood|name] = { id, inn }.

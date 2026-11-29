@@ -522,6 +522,13 @@ const noOneAttached = runApi.collectQuoteAsks([], { name: 'Luis Navarro', popid:
     ] }, known: [], limits: {}, output: {} },
     angleRead: { plan: { focus: 'TEST-ONLY focus', targets: [], closeQuestion: 'TEST-ONLY close' } } });
 assert.deepStrictEqual(noOneAttached, [], 'a story with nobody attached asks nobody');
+// pipeline.121 (agy 2026-11-29 #1): the weekly digest's lane is its weekly slice — its record rides on .story
+{
+  const lines = runApi.undockedRecordLines([{ story: { ref: 'undocked-week:TEST-ONLY', angle: 'TEST-ONLY week angle', facts: ['TEST-ONLY fact one', 'TEST-ONLY fact two'] } }]);
+  assert.deepStrictEqual(lines.map(l => l.text), ['TEST-ONLY week angle', 'TEST-ONLY fact one', 'TEST-ONLY fact two']);
+  assert.ok(lines.every(l => l.src === 'undocked-week:TEST-ONLY'), 'each line names the week record as its source');
+  assert.deepStrictEqual(runApi.undockedRecordLines([{ ref: 'r', handle: { angle: 'a', facts: ['f'] } }]).map(l => l.text), ['a', 'f'], 'the daily lane still reads its handle');
+}
 // pipeline.121 (builder 2026-11-29 "live interview"): a seat reporter's question to an official goes to the official live;
 // an office record nobody asked stays a record (Carmen C117: three questions dropped for three statements)
 {

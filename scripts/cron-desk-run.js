@@ -1321,8 +1321,10 @@ function storylineTagFor(story, cycle) {
 function undockedRecordLines(lane) {
   const out = [];
   for (const e of lane || []) {
-    const h = (e && e.handle) || {};
-    const src = (e && e.ref) || 'undocked record';
+    // pipeline.121 (agy 2026-11-29 #1): the weekly digest's lane is its weekly slice, whose record rides on .story (angle +
+    // facts), not .handle — every Saturday since her seat file the weekly W1 crashed "nothing on the record to show the seat"
+    const h = (e && (e.handle || e.story)) || {};
+    const src = (e && (e.ref || (e.story && e.story.ref))) || 'undocked record';
     if (h.angle) out.push({ text: String(h.angle), src });
     for (const f of h.facts || []) out.push({ text: String(f), src });
   }
@@ -2300,7 +2302,7 @@ async function runAngle(assign) {
           ACTIVE_WAKE_PACKAGE && wakePackages.sourcingFor(ACTIVE_WAKE_PACKAGE) === 'records' ? { interviews: false } : {},
           // pipeline.111 (2026-11-24, Nia's first day on her seat file: "free W1 Packet has nothing on the record"): the
           // UNDOCKED record is its lane entries, not a prewrite summary — every episode and the standings are her rows
-          desk === 'undocked' ? { week: undockedRecordLines(lane) } : {},
+          (desk === 'undocked' || desk === 'undocked-digest') ? { week: undockedRecordLines(lane) } : {},
           { background: testBackground() }) } : {}),
       });
       ask = livedPacket.prompt(inputPacket);
@@ -4126,6 +4128,7 @@ if (require.main === module) {
 
 module.exports = {
   cityWeekLines, // pipeline.111 test shell
+  undockedRecordLines, // pipeline.121: the weekly digest's W1 record
   requireUnspentArtifact, // pipeline.87
   stageStem,
   nameSlug,

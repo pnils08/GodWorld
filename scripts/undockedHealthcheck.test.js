@@ -18,8 +18,10 @@ check('500 -> server-error', H.classifyKeyStatus(500) === 'server-error');
 
 const now = Date.now();
 check('fresh episode passes', H.episodeFresh(now - 3600000, now) === true);
-check('27h old passes', H.episodeFresh(now - 27 * 3600000, now) === true);
-check('29h old fails', H.episodeFresh(now - 29 * 3600000, now) === false);
+// pipeline.121: the flight lands ~20:50, the check runs 21:47 — tonight's sidecar is fresh, last night's (~25h) is not
+check('1h old passes (tonight\'s flight)', H.episodeFresh(now - 1 * 3600000, now) === true);
+check('5h old passes', H.episodeFresh(now - 5 * 3600000, now) === true);
+check('25h old fails (last night\'s flight, tonight\'s did not land)', H.episodeFresh(now - 25 * 3600000, now) === false);
 check('no episodes fails', H.episodeFresh(null, now) === false);
 
 // newestEpisodeMtime against a temp dir: newest .json wins, logs/dirs ignored.

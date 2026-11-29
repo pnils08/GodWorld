@@ -162,6 +162,16 @@ Keep: the ten methods as his own craft (he picks), rate arithmetic, sourcing (ev
 3. **Morning model.** Today Maverick plans and interviews, Luna writes. The mold puts the morning on the writer's model: Luna for W1 (and W2 does not run for a records seat). Call: Luna?
 - To remove when wired (code-picked, the Talia list): buildOaksBeatSlice's newest-row story, code-written angle and hook, the FranchiseStability / EventTrigger facts she prints ("the franchise's stability is growing"), the approach + roomIsYours lines, the desk-approach-map "end on what the front office still owes" (five of seven Oaks pieces close on "owed"), RULES' PREWRITE / STANCE / "write by turn 6", and the Chicago ban in RULES and the package blockers.
 
+
+**Elliot Marbury's wake today (read 2026-11-29 overnight tick, C114–C117) and the builder's three calls (drafted, nothing wired):** draft seat file `.claude/agents/elliot-marbury/SEAT.draft.md`.
+- Who he is: row POP-00166, born 1994, Oakland, Piedmont Ave, "Journalist, Data Desk". CitizenBio: blog → Anthony's statistical support → Data Desk (C102), "never once a byline", monotone by choice, a connector, lives alone, walks home. Archived profile: "Statistical Research Assistant for Anthony … extremely precise". Voice Essence: support that can stand alone, the load-bearing math under Anthony. He is also the newsroom's retrieval agent (`source-search`); this seat is his Wednesday byline only.
+- Code-picked today: `buildMarburySlice` picks the subject (a dossier player named on this cycle's feed, else the dossier list in rotation by cycle number), works the rates and two peers in code, and adds approach + roomIsYours lines; the writer adds a hard MARBURY STANCE and the whole ten-mode data bag every wake (`cron-desk-writer.js`); package purpose "one audit-grade claim … the memo is the proof".
+- Pieces: C114 Gonzalez (one HR every 36.1), C115 Taveras (54 HR outside seven seasons), C117 Coles (39 walks in 215 innings) — all one-player line audits, staged and graded; C115 was kept out by Saturday's list check until today's backfill.
+1. **Bio.** The row's CitizenBio repeats what the row holds (born, Oakland, Piedmont Ave, no children) and disagrees with it: "Born 1984" against BirthYear 1994, and "forty years of cleaning other people's numbers" for a man of 48. The draft keeps the deep history only. Calls: trim the row's bio to deep history (the bio rule, 2026-11-25), and which birth year is his?
+2. **Beat line + record.** "The proof in the paper — one claim about an A's player or the club that the numbers carry." Record: every A's row on the sports feed (C113 3, C114 5, C115 4, C116 6, C117 4) and all 29 player cards on file (he picks the player; dossier_read for any season), As_Player_Data on sheet_read, Gridiron's analysts. His ten modes kept as his own ways (the data bag), no longer pasted whole into every prompt. No interviews (records seat). Call: Wednesday stays his day, and he picks his own player from the whole board, not the code's rotation?
+3. **Morning model.** Today DeepSeek v4 flash plans, Sonnet 5.5 writes. Mold: Sonnet for W1. Call: Sonnet?
+- To remove when wired: the code-picked subject and peers, approach + roomIsYours, the MARBURY STANCE block and the bag paste in `cron-desk-writer.js`, the package purpose's "the memo is the proof" framing beyond his job line.
+
 ## Acceptance
 
 1. Sharon's live writer prompt holds only the five parts above — proven by the printed prompt of her first live wake after the switch.
@@ -204,6 +214,8 @@ Keep: the ten methods as his own craft (he picks), rate arithmetic, sourcing (ev
 
 
 ## Changelog
+
+- 2026-11-29 (overnight tick) — Marbury read and drafted: three calls under his section (bio conflicts with the row: born 1984 vs 1994), `SEAT.draft.md` added; nothing wired.
 
 - 2026-11-29 (overnight tick) — Selena read and drafted: three calls written under her section, `SEAT.draft.md` added; nothing wired (no seatFile flag, no slice or package change).
 

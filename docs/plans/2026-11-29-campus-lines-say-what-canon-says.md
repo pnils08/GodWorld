@@ -48,9 +48,9 @@ The words are canon's and the engine's own West Oakland lines; the wording is th
 
 | # | Task | Owner | Status |
 |---|------|-------|--------|
-| 1 | Replace the six lines (three files) | es | done (this commit) |
-| 2 | Bench: one fire of the candidate on live-synced state; the Cycle's West Oakland lines carry none of the six old strings; Engine_Errors unchanged | es | not started |
-| 3 | PROD push, DEPLOY_HISTORY, resync | es | not started |
+| 1 | Replace the six lines (three files) | es | done `1b2a17b9d` |
+| 2 | Bench pair from one live sync: stage 90 (base) and the candidate (full); `read.js` (no old string on the fired Cycle, new strings only on a `campus` street), `compare.js` (every log row identical but for the six lines). Scripts `output/engine-sheet/2026-11-29-e371/` | es | written, not run — the test guard blocks sandbox runs until the builder unlocks |
+| 3 | PROD stage 91 push (pattern `../2026-11-26-e356v/push.sh`), DEPLOY_HISTORY, PIN | es | not started — after task 2 |
 
 ## Acceptance
 
@@ -60,3 +60,4 @@ The words are canon's and the engine's own West Oakland lines; the wording is th
 ## Changelog
 
 - 2026-11-29 (engine-sheet) — Plan written from the read; six lines replaced. The test suite is behind the test guard; proof is the read above and the bench fire.
+- 2026-11-29 (engine-sheet) — Bench scripts written; the first sandbox command was refused by the test guard (builder 2026-11-21: "in the block state the only reading code passes a fix"). Not worked around. PROD stays stage 90; C118 fires on the old lines unless unlocked first.

@@ -9,6 +9,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | # | Item | State | Terminal | Pointer |
 |---|------|-------|----------|---------|
 | engine.354 | 331 job tags are wrong | needs-info | engine-sheet | — |
+| engine.371 | Campus lines say what canon says (builder 11-29): six lines committed. Waits on the test-guard unlock (bench, PROD) and his read of the lines | needs-info | engine-sheet | [[../plans/2026-11-29-campus-lines-say-what-canon-says]] |
 | engine.331 | Sports triggers: C115 read, every pitch traces to a word; P3 fails, 142 signed fan lines a week vs 37–74 before — his call | needs-info | engine-sheet | [[../plans/2026-11-05-sports-feed-triggers]] |
 | engine.94 | Memory that fires: C115 B.2 re-read, every hood at 0, 14 defaulted carriers; 24 rows unapplied and the challenger call wait on him | needs-info | engine-sheet | [[../plans/2026-07-31-citizen-memory-perception]] §Status log engine.94 B.3 v3 live reads |
 | civic.47 | Civic autonomy, the one plan (builder 11-01). A1 landed; F7 transit reader live (@173); M1 Mara live 11-03; the rest of the plan is open; A2 waits on his go | needs-info | research-build | [[../plans/2026-10-31-civic-autonomy]] |
@@ -87,7 +88,6 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | # | Item | State | Terminal | Pointer |
 |---|------|-------|----------|---------|
 | engine.356 | A moment has a place (builder 11-21): A1–A5, bonds LIVE stage 89; spot pick stage 90, ask on. Read C118 Sun 2026-11-29: stage 84–90 smoke, wake | in-progress | engine-sheet | [[../plans/2026-11-21-a-moment-has-a-place]] |
-| engine.371 | Campus lines say what canon says (builder 11-29 "finish those 2 overnight"): six college lines on the `campus` label replaced; bench, then PROD | in-progress | engine-sheet | [[../plans/2026-11-29-campus-lines-say-what-canon-says]] |
 | civic.51 | Initiatives run propose / vote / pass-fail (builder 11-27). Task 0 vote-at-its-date built, unbenched; tasks 1–7 wait on his go | in-progress | engine-sheet | [[../plans/2026-11-27-initiatives-propose-vote-pass-fail]] |
 | pipeline.100 | Mags memory one home (builder 11-03): her page, not the old `mags` store; every Mags seat loads her persona as the CLI did. Task 1 started 11-08 | in-progress | engine-sheet | [[../plans/2026-11-03-mags-memory-one-home]] |
 | engine.346 | Feed word `off-season` (builder 11-15): live @182; benched 11-16 inside stage 49 (C117/C118 PASS). Owed: the sheet dropdown (his menu run) | in-progress | research-build | [[../plans/2026-11-05-sports-feed-triggers]] §Changelog |
@@ -98,7 +98,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | pipeline.108 | Daily news on the day's sources alone (builder 11-13). Fri 11-13 show read, plan Task 10. Next: his call on the read; Sat 11-14 weekly | in-progress | research-build | [[../plans/2026-11-09-daily-news-articles-as-sources]] |
 | pipeline.101 | Daily news: evening write wake date fixed (builder 11-04), NotebookLM page written. Next: confirm the 11-04 18:15 wake writes and gates | in-progress | research-build | [[../reference/NotebookLM]] §Change log |
 | pipeline.89 | Every journalist picks (builder 10-25: "All journalists should pick, they are AI"): every wake package gets the live tools the 3 tool seats have, the slice is a tip sheet not the assignment, Rhea is off every path; Ines first, same cut on all 28. First run 2026-10-28 | in-progress | research-build | [[../plans/2026-10-11-media-extension]] §pipeline.89 |
-| infrastructure.19 | Oakland week flight made lifelike. v46: inside a business. Next: README §The work list (builder 11-27), repairs first | in-progress | engine-sheet | [[../../world-view/README]] |
+| infrastructure.19 | Oakland week flight made lifelike. Read on the C118 page: the first live First Friday. Next: README §The work list (builder 11-27) | in-progress | engine-sheet | [[../../world-view/README]] |
 | engine.350 | Lines move a dial by what they say: Task 15 LIVE (stage 63). Task 16 re-ruled 11-21 (faith like school), unbuilt. Read C117 Sun 2026-11-22 | in-progress | research-build | [[../plans/2026-11-16-every-saved-word-reaches-the-dials]] |
 | pipeline.114 | Flagged piece back to its writer: built, reverted 11-20 before live — the gate calls a real page quote fabricated. Next: the gate reads the citizen's page | in-progress | research-build | [[../plans/2026-11-20-flagged-piece-back-to-its-writer]] |
 

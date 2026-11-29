@@ -362,7 +362,7 @@ function canvasTex(w, h, draw) { var c = document.createElement('canvas'); c.wid
 // n by n windows; a building repeats it by bays and floors (walled()). The grid (n, win, tile) is also copied in
 // life-street.js, which lays its living windows over these: change one and the other must follow. What is
 // painted inside the grid (courses, frames, sills, curtains) is free.
-var NIGHT_DRESS = { near: 13, far: 30, high: 6.6, pole: 5.2, sag: 1.0, bulbs: 22, bulb: 0.55, low: 4.1, span: 5, dip: 0.35, every: 0.7, cols: [0xffd27a, 0xff9a6b, 0x9fd4ff, 0xfff1c9, 0xbdf08f] }; // a night out's strings of lights: metres between strings at the epicentre and on a spillover street, how high they hang, how far they sag; low/span/dip/every: the festoons along the fronts
+var NIGHT_DRESS = { near: 13, far: 30, high: 6.6, pole: 5.2, sag: 1.0, bulbs: 22, bulb: 0.55, cap: 16, low: 4.1, span: 5, dip: 0.35, every: 0.7, cols: [0xffd27a, 0xff9a6b, 0x9fd4ff, 0xfff1c9, 0xbdf08f] }; // a night out's strings of lights: metres between strings at the epicentre and on a spillover street, how high they hang, how far they sag; low/span/dip/every: the festoons along the fronts
 var BACK_OFF = 16; // metres from the pavement's back edge to a campus street's back row (build.js BACK.off)
 var WALLS = {
   brick: { n: 2, win: [30, 38], base: '#cbbfb4', tile: [6, 7], frame: '#4b453f', bars: 'cross' },
@@ -1095,7 +1095,10 @@ function build(idx, onBlk) {
     });
     if (bulbP.length) { // bulbs of their own, not the street's glow batch: that one adds light on light, and a street of strings seen end on went white
       var bg2 = new THREE.BufferGeometry(); bg2.setAttribute('position', new THREE.BufferAttribute(new Float32Array(bulbP), 3)); bg2.setAttribute('color', new THREE.BufferAttribute(new Float32Array(bulbC), 3));
-      root.add(new THREE.Points(bg2, new THREE.PointsMaterial({ map: canvasTex(64, 64, function (g) { var q = g.createRadialGradient(32, 32, 0, 32, 32, 32); q.addColorStop(0, 'rgba(255,255,255,1)'); q.addColorStop(0.42, 'rgba(255,255,255,1)'); q.addColorStop(0.6, 'rgba(255,255,255,.35)'); q.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = q; g.fillRect(0, 0, 64, 64); }), vertexColors: true, size: ND.bulb, transparent: true, opacity: 1, depthWrite: false, fog: false })));
+      var bulbM = new THREE.PointsMaterial({ map: canvasTex(64, 64, function (g) { var q = g.createRadialGradient(32, 32, 0, 32, 32, 32); q.addColorStop(0, 'rgba(255,255,255,1)'); q.addColorStop(0.42, 'rgba(255,255,255,1)'); q.addColorStop(0.6, 'rgba(255,255,255,.35)'); q.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = q; g.fillRect(0, 0, 64, 64); }), vertexColors: true, size: ND.bulb, transparent: true, opacity: 1, depthWrite: false, fog: false });
+      /* a bulb never draws bigger than ND.cap pixels: the flight passes within half a metre of some, and an uncapped one filled the screen as it went by */
+      bulbM.onBeforeCompile = function (sh) { sh.vertexShader = sh.vertexShader.replace('#include <logdepthbuf_vertex>', 'gl_PointSize = min(gl_PointSize, ' + (ND.cap * Math.min(2, window.devicePixelRatio || 1)).toFixed(1) + ');\n#include <logdepthbuf_vertex>'); };
+      root.add(new THREE.Points(bg2, bulbM));
     }
     if (wire.length) { var wg = new THREE.BufferGeometry(); wg.setAttribute('position', new THREE.BufferAttribute(new Float32Array(wire), 3)); root.add(new THREE.LineSegments(wg, new THREE.LineBasicMaterial({ color: 0x3a3340 }))); }
     if (!blocked(-8)) {

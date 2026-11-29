@@ -170,6 +170,7 @@ function checkWorldView(build, sources, engine, secondBuild, reports = []) {
         const L = ledger.get(n.pop), nm = L ? nameOf(L) : n.holder;
         if (u.id !== n.pop || u.cycle !== n.cycle || u.day !== U.dayName(n)) fail('undocked', u.id, `shown ${u.id} ${u.day} C${u.cycle}; the show's latest night is ${n.pop} ${U.dayName(n)} C${n.cycle}`);
         if (u.n !== nm) fail('undocked', u.id, `named "${u.n}", the ledger has "${nm}"`);
+        if (L && String(n.holder || '').trim() !== nm) fail('undocked', u.id, `the show's row names its pilot "${n.holder}", the ledger has "${nm}" for ${n.pop}`);
         if (L && u.role !== String(L.RoleType || '').trim()) fail('undocked', u.id, 'role does not match the ledger');
         if (u.fact !== U.nightFact(n, nm)) fail('undocked', u.id, "the night's line is not the show reader's");
         if (u.nights !== U.nightsFor(nights, n.pop).length) fail('undocked', u.id, 'nights flown does not match the show');

@@ -1728,10 +1728,11 @@ function pick(px, py) {
     else if (q.type === 'stadium') test(0, 22, W.gz - 105, 45, 900, 50, 1, { b: q.b });
     else if (q.type === 'market') test(WALK - 2.3, 5.6, -W.L * 0.3 + 3, 2.4, 80, 28, 1, { b: q.b });
   });
+  if (W.ship && W.ship.on) test(W.ship.x, W.ship.y, W.ship.z, 9, 2000, 44, 0.8, { ship: 1 }); // the ship itself, not only its name
   if (!best) return;
   // cards off: a first tap on a person, a chaos car or a notice opens its card; a tap on the card (or a second tap) opens the rest
   var tg = best.c ? CTAGS.filter(function (e) { return e && e._ev === best.c && +e.style.opacity > 0.3; })[0] : best.n ? NTAGS.filter(function (e) { return e && e._a === best.n && +e.style.opacity > 0.3; })[0] : null;
-  if (best.p) openCard(best.p); else if (best.c) { if (tg) openLabel(tg, function () { startChaos(best.c); }); else startChaos(best.c); } else if (best.n) { if (tg) openLabel(tg, function () { startNote(best.n); }); else startNote(best.n); } else if (best.h != null) startHome(best.h); else startBiz(best.b);
+  if (best.ship) startShip(); else if (best.p) openCard(best.p); else if (best.c) { if (tg) openLabel(tg, function () { startChaos(best.c); }); else startChaos(best.c); } else if (best.n) { if (tg) openLabel(tg, function () { startNote(best.n); }); else startNote(best.n); } else if (best.h != null) startHome(best.h); else startBiz(best.b);
 }
 function money(v) { return '$' + Math.round(v).toLocaleString('en-US'); }
 function startBiz(bi) {

@@ -32,7 +32,7 @@ const PAGES_CAP = 20;
 function publishedThisCycle(root, cycle) {
   const dir = path.join(root, 'output', 'cron-compare', 'staged');
   let files = [];
-  try { files = fs.readdirSync(dir).filter(f => new RegExp('_c' + cycle + '_.*\\.staged\\.md$').test(f) && !/_farrah-del-rio_/.test(f) && !/^lore_/.test(f)).sort(); } catch (_) { return []; }   // pipeline.121: a staged lore deep-dive is quarantined until graded, not the week's paper
+  try { files = fs.readdirSync(dir).filter(f => new RegExp('_c' + cycle + '_.*\\.staged(?:-\\d{3,4})?\\.md$').test(f) && !/_farrah-del-rio_/.test(f) && !/^lore_/.test(f)).sort(); } catch (_) { return []; }   // pipeline.121: a staged lore deep-dive is quarantined until graded, not the week's paper
   const out = [];
   // pipeline.121 (builder 2026-11-29 "go"): the cut was the alphabet — C117 kept 20 of 25 and lost every sports piece, Nia's
   // and Celeste's (sports_, undocked_, wire_ sort last). Each desk takes a turn, round by round, to the cap.
@@ -45,10 +45,13 @@ function publishedThisCycle(root, cycle) {
   for (const f of picked.sort()) {
     const lines = fs.readFileSync(path.join(dir, f), 'utf8').split(/\r?\n/).map(l => l.trim()).filter(Boolean);
     const head = (lines.find(l => /^#\s/.test(l)) || (/^\*\*[^*]+\*\*$/.test(lines[0] || '') ? lines[0] : '') || '').replace(/^#+\s*/, '').replace(/\*\*/g, '');   // a bold first line is a headline too (Celeste C117)
-    if (!head) continue;
+    // agy tasks 7-15 #5: a piece with no headline line (Tanya, C117) was dropped after taking a slot; it rides on its
+    // opening words instead
+    const headline = head || String(lines.find(l => !/^\*{1,2}By\s|\|\s*Bay Tribune/i.test(l)) || '').replace(/[*#]/g, '').trim().slice(0, 100);
+    if (!headline) continue;
     const by = (lines.find(l => /^\*{1,2}By\s|^\*By\s|\|\s*Bay Tribune/i.test(l)) || '').replace(/\*/g, '').trim();
     const first = lines.find(l => !/^#/.test(l) && !/^\*/.test(l) && l.length > 60) || '';
-    out.push({ file: f, text: '"' + head + '"' + (by ? ' — ' + by : '') + (first ? ' — opens: ' + first.slice(0, 280) : '') });
+    out.push({ file: f, text: '"' + headline + '"' + (by ? ' — ' + by : '') + (first ? ' — opens: ' + first.slice(0, 280) : '') });
   }
   return out;
 }

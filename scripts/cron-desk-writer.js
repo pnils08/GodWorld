@@ -782,7 +782,7 @@ function callOpenRouterRaw(payloadObj, opts) {
 const OPENROUTER_TOOLS = [
   { type: 'function', function: { name: 'canon_search', description: 'Ranked keyword search across the city records on disk — published editions, citizens, businesses, world summaries, staged past work. Use for canon depth and prior coverage.', parameters: { type: 'object', properties: { query: { type: 'string', description: 'keywords, e.g. "Fruitvale transit"' } }, required: ['query'] } } },
   { type: 'function', function: { name: 'citizen_lookup', description: 'Exact citizen lookup in the simulation ledger by name. Returns the canonical profile (role, neighborhood, birth year) — these facts are immutable.', parameters: { type: 'object', properties: { name: { type: 'string', description: 'full name, e.g. "Lucia Polito"' }, thread: { type: 'boolean', description: 'optional: also return the person\'s life-history entries from the ledger, oldest first' } }, required: ['name'] } } },
-  { type: 'function', function: { name: 'sheet_read', description: 'Read a bounded slice of one allowlisted live city sheet: Initiative_Tracker, Neighborhood_Map, Oakland_Sports_Feed, Civic_Office_Ledger, Faith_Organizations, Faith_Ledger, Business_Ledger, Transit_Metrics, Neighborhood_Demographics, Care_Justice_Census, Community_Programs, Crime_Metrics' + (TEST_SEAT ? ', Cultural_Ledger, City_Treasury, and by match (a name or POPID) Simulation_Ledger, Household_Ledger, LifeHistory_Log' : '') + '.', parameters: { type: 'object', properties: { tab: { type: 'string' }, match: { type: 'string', description: 'optional: return only the rows that name this term (an initiative, office or neighborhood), plus the header' } }, required: ['tab'] } } }
+  { type: 'function', function: { name: 'sheet_read', description: 'Read a bounded slice of one allowlisted live city sheet: Initiative_Tracker, Neighborhood_Map, Oakland_Sports_Feed, Civic_Office_Ledger, Faith_Organizations, Faith_Ledger, Business_Ledger, Transit_Metrics, Neighborhood_Demographics, Care_Justice_Census, Community_Programs, Crime_Metrics' + (TEST_SEAT ? ', Cultural_Ledger, City_Treasury, and by match Simulation_Ledger and LifeHistory_Log (a name or POPID) and Household_Ledger (a POPID — it holds no names)' : '') + '.', parameters: { type: 'object', properties: { tab: { type: 'string' }, match: { type: 'string', description: 'optional: return only the rows that name this term (an initiative, office or neighborhood), plus the header' } }, required: ['tab'] } } }
 ];
 // pipeline.76 — the stats surface: a dossier player's season lines and the rates worked in code,
 // the same lines and arithmetic as the data-desk slice (buildMarburySlice), so the memo still
@@ -1048,8 +1048,16 @@ async function toolSheetRead(input, opts) {
       // on the people tabs a row that IS the person (a cell equal to the name or POPID, or First+Last) comes before rows that
       // only mention them — a ledger read for "Mark Aitken" led with another citizen whose history names him, and his own
       // row (First "Mark", Last "Aitken" in separate cells) never matched at all
-      const own = r => SHEET_READ_MATCH_ONLY.includes(tab) && (r.some(v => String(v).trim().toLowerCase() === match) ||
-        r.slice(0, 6).map(v => String(v).trim().toLowerCase()).filter(Boolean).join(' ').includes(match.replace(/\s+/g, ' ')));
+      // the person's own columns only (agy tasks 7-15 #3): on LifeHistory_Log the first six held EventText and Neighborhood,
+      // so a line about him or a shared hood counted as his own row; Simulation_Ledger's MaidenName split First Last
+      const H = data[0].map(h => String(h).trim());
+      const ix = names => names.map(n => H.indexOf(n)).filter(i => i >= 0);
+      const idCols = ix(['POPID', 'HeadOfHousehold', 'Members']), nameCols = ix(['Name']), first = H.indexOf('First'), last = H.indexOf('Last');
+      const m = match.replace(/\s+/g, ' ');
+      const own = r => SHEET_READ_MATCH_ONLY.includes(tab) && (
+        idCols.some(i => String(r[i] || '').toLowerCase().includes(m) && /^pop-\d+$/.test(m)) ||
+        nameCols.some(i => String(r[i] || '').trim().toLowerCase() === m) ||
+        (first >= 0 && last >= 0 && (String(r[first] || '').trim() + ' ' + String(r[last] || '').trim()).toLowerCase() === m));
       const rows = data.slice(1).filter(r => r.join(' ').toLowerCase().includes(match) || own(r));
       if (!rows.length) return 'no row in ' + tab + ' names "' + input.match + '" (' + Math.max(0, data.length - 1) + ' rows read)';
       // append-ordered tabs: the newest rows are the last ones. pipeline.121: taken newest-first inside the budget,

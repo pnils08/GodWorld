@@ -106,12 +106,17 @@ var BOARD_OUSD_SEAT_RE_ = /^BOARD-OUSD-([1-7])$/;
 
 // civic.51 — the words and numbers this engine reads off a tracker row.
 // Status: every value this file writes or tests. Type: every value the vote
-// trigger routes (blank = vote). A Cycle cell is blank, `-` (the Sunday fold's
+// trigger routes and the mint can write (blank = vote). A Cycle cell is blank, `-` (the Sunday fold's
 // "none"), or a whole number of 0 or more.
 var CIVIC_TRACKER_STATUS_ = { 'proposed': 1, 'active': 1, 'pending-vote': 1, 'delayed': 1, 'visioning-complete': 1,
   'passed': 1, 'failed': 1, 'vetoed': 1, 'override-passed': 1, 'override-failed': 1, 'resolved': 1, 'inactive': 1 };
 var CIVIC_TRACKER_OPEN_STATUS_ = { 'proposed': 1, 'active': 1, 'pending-vote': 1, 'delayed': 1, 'visioning-complete': 1 };
-var CIVIC_TRACKER_TYPE_ = { 'vote': 1, 'council-vote': 1, 'grant': 1, 'federal-grant': 1, 'external': 1, 'visioning': 1, 'input': 1 };
+var CIVIC_TRACKER_TYPE_ = { 'vote': 1, 'council-vote': 1, 'program': 1, 'grant': 1, 'federal-grant': 1, 'external': 1, 'visioning': 1, 'input': 1 };
+// The Types the council (or the school board) votes: a `program` is a valid mint
+// (scripts/createInitiative.js TYPES) and was always routed to the council vote, but
+// the steps after the vote tested `vote` / `council-vote` only — a passed program
+// was never signed or vetoed, never funded, and its vote was off the week's record.
+var CIVIC_TRACKER_BODY_VOTE_TYPE_ = { 'vote': 1, 'council-vote': 1, 'program': 1 };
 
 /** A Cycle cell: { ok, n }. Blank and `-` are no date (n 0). Anything not a whole number >= 0 is not ok. */
 function civicCycleCell_(cell) {
@@ -145,7 +150,10 @@ function civicTrackerUnreadable_(rows, ix) {
       var ty = String(row[ix.type] == null ? '' : row[ix.type]).trim().toLowerCase();
       if (ty && !CIVIC_TRACKER_TYPE_[ty]) bad.push(key + ': Type ' + show(row[ix.type]));
     }
-    if (st === 'vetoed' && ix.overrideVoteCycle >= 0) {
+    // A vetoed row carries its override date. Not an education row: the council
+    // cannot override there and the override loop blanks its date (civic.43 Task 3).
+    if (st === 'vetoed' && !isBoardDomain_(ix.policyDomain >= 0 ? row[ix.policyDomain] : '')) {
+      if (ix.overrideVoteCycle < 0) { bad.push(key + ': vetoed and the tracker has no OverrideVoteCycle column'); continue; }
       var oc = civicCycleCell_(row[ix.overrideVoteCycle]);
       if (!oc.ok || oc.n < 1) bad.push(key + ': vetoed with OverrideVoteCycle ' + show(row[ix.overrideVoteCycle]));
     }
@@ -319,7 +327,8 @@ function runCivicInitiativeEngine_(ctx) {
   // (safePhaseCall_) naming every bad cell; no vote is held that fire until the
   // cell is right.
   var badCells = civicTrackerUnreadable_(rows, {
-    id: iID, name: iName, status: iStatus, type: iType, voteCycle: iVoteCycle, overrideVoteCycle: iOverrideVoteCycle
+    id: iID, name: iName, status: iStatus, type: iType, voteCycle: iVoteCycle, overrideVoteCycle: iOverrideVoteCycle,
+    policyDomain: iPolicyDomain
   });
   if (badCells.length) {
     throw new Error('civicInitiativeEngine: Initiative_Tracker has ' + badCells.length +
@@ -329,8 +338,8 @@ function runCivicInitiativeEngine_(ctx) {
   for (var r = 0; r < rows.length; r++) {
     var row = rows[r];
 
-    var initId = row[iID] || '';
-    var name = row[iName] || '';
+    var initId = String(row[iID] == null ? '' : row[iID]).trim();
+    var name = String(row[iName] == null ? '' : row[iName]).trim();
 
     // v2.0: getDataRange() returns the USED range, so a formatted-but-empty
     // trailing row reaches here. Counting one would inflate `Examined` and
@@ -515,7 +524,8 @@ function runCivicInitiativeEngine_(ctx) {
       } else if (type === 'visioning' || type === 'input') {
         result = resolveVisioningPhase_(ctx, row, header);
       } else {
-        // 'vote' / 'council-vote', and the default for any other type.
+        // 'vote' / 'council-vote' / 'program' (CIVIC_TRACKER_BODY_VOTE_TYPE_) — no
+        // other Type reaches here: civicTrackerUnreadable_ stopped the phase on one.
         // civic.43 Task 3: an education initiative is the school board's vote — the
         // row's named swing voters are council members and do not apply.
         var body = voteBodyFor_(policyDomain);
@@ -532,6 +542,13 @@ function runCivicInitiativeEngine_(ctx) {
         result = resolveCouncilVote_(ctx, row, header, body.state, sentiment, swingInfo, demoContext, rng, body.opts);
       }
       
+      // A council pass goes to the veto roll, which reads the margin: check the
+      // counts are there before the row or the week's record is touched.
+      if (result && CIVIC_TRACKER_BODY_VOTE_TYPE_[type] && result.outcome === 'PASSED' && !result.board &&
+          !(typeof result.yesVotes === 'number' && typeof result.noVotes === 'number' && isFinite(result.yesVotes) && isFinite(result.noVotes))) {
+        throw new Error('civicInitiativeEngine: ' + initId + ' passed with no yes/no counts on the result — the veto roll cannot read its margin');
+      }
+
       // Update row with result
       if (result) {
         row[iStatus] = result.status;
@@ -558,7 +575,7 @@ function runCivicInitiativeEngine_(ctx) {
           cycle: cycle
         });
 
-        if (type === 'vote' || type === 'council-vote') {
+        if (CIVIC_TRACKER_BODY_VOTE_TYPE_[type]) {
           var voteEvent = {
             name: name,
             outcome: result.outcome,
@@ -577,7 +594,7 @@ function runCivicInitiativeEngine_(ctx) {
 
         // v1.7: Check for mayoral veto if vote passed. civic.43 Task 3: a school
         // board vote is not the mayor's to veto (and the council cannot override it).
-        if ((type === 'vote' || type === 'council-vote') && result.outcome === 'PASSED' && !result.board) {
+        if (CIVIC_TRACKER_BODY_VOTE_TYPE_[type] && result.outcome === 'PASSED' && !result.board) {
           var vetoData = checkMayoralVeto_(ctx, row, header, result, rng);
 
           if (vetoData && vetoData.vetoed) {
@@ -651,8 +668,9 @@ function runCivicInitiativeEngine_(ctx) {
     // A vetoed row always carries its override date (civicTrackerUnreadable_ stops
     // the phase otherwise); a date already behind the fire is held now, not skipped
     // for good.
-    var overrideVoteCycle = civicCycleCell_(row[iOverrideVoteCycle]).n;
-    if (overrideVoteCycle > cycle) continue;
+    // No date = an education row the loop below already answered (date blanked).
+    var overrideVoteCycle = iOverrideVoteCycle >= 0 ? civicCycleCell_(row[iOverrideVoteCycle]).n : 0;
+    if (overrideVoteCycle < 1 || overrideVoteCycle > cycle) continue;
     if (overrideVoteCycle < cycle) {
       Logger.log('civicInitiativeEngine: override dated C' + overrideVoteCycle + ' behind this fire (C' + cycle + ') — held now: ' + (row[iName] || ''));
     }
@@ -773,7 +791,7 @@ function runCivicInitiativeEngine_(ctx) {
                 secondaryLean: iSwingVoter2Lean >= 0 ? (rRow[iSwingVoter2Lean] || '') : '' }
             : { primary: '', secondary: '', secondaryLean: '' },
           { demographics: neighborhoodDemographics, affectedNeighborhoods: rHoods,
-            initiativeType: String(rRow[iType] || 'vote').toLowerCase(), initiativeName: rName,
+            initiativeType: (String(rRow[iType] || 'vote').trim().toLowerCase() || 'vote'), initiativeName: rName,
             policyDomain: rDomain },
           rng, rBody.opts);
         var rPassed = rResult.status === 'passed';
@@ -2476,8 +2494,8 @@ function manualRunVote(initiativeId) {
 
   var row = rows[targetRow];
   var name = row[iName] || 'Unknown';
-  var status = (row[iStatus] || '').toString().toLowerCase();
-  var type = (row[iType] || 'vote').toString().toLowerCase();
+  var status = (row[iStatus] || '').toString().trim().toLowerCase();
+  var type = (row[iType] || 'vote').toString().trim().toLowerCase() || 'vote';
 
   // Check if already resolved
   if (status === 'resolved' || status === 'passed' || status === 'failed' || status === 'inactive') {
@@ -2713,8 +2731,8 @@ function getInitiativeSummaryForMedia_(ctx) {
     var row = rows[r];
     
     var name = row[idx('Name')] || '';
-    var status = (row[idx('Status')] || '').toString().toLowerCase();
-    var voteCycle = Number(row[idx('VoteCycle')]) || 0;
+    var status = (row[idx('Status')] || '').toString().trim().toLowerCase();
+    var voteCycle = civicCycleCell_(row[idx('VoteCycle')]).n;
     var outcome = row[idx('Outcome')] || '';
     var type = row[idx('Type')] || '';
     var swingVoter = row[idx('SwingVoter')] || '';

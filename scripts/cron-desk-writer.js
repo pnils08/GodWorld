@@ -490,8 +490,13 @@ function renderPacketIntake(draftText, packet, opts) {
   for (const s of (packet && packet.exposure && packet.exposure.subjects) || []) {
     if (s && s.name) people.set(s.name, { role: 'subject', quote: null });
   }
+  // pipeline.121 (agy tasks 7-15 #1): an official interviewed live is also in the sources as their office statement, so
+  // one name can carry two quotes — the second overwrote the first and the live answer the piece printed read "mentioned"
   for (const s of (packet && packet.exposure && packet.exposure.sources) || []) {
-    if (s && s.name) people.set(s.name, { role: 'quoted-source', quote: s.quote || null });
+    if (!s || !s.name) continue;
+    const had = people.get(s.name);
+    const quotes = (had && had.quotes || []).concat(s.quote ? [s.quote] : []);
+    people.set(s.name, { role: 'quoted-source', quote: quotes[0] || null, quotes });
   }
   for (const e of (packet && packet.signal && packet.signal.nearby) || []) {
     const m = String(e && e.text || '').match(/^([A-Z][A-Za-z'’-]+(?:\s+[A-Z][A-Za-z'’-]+){1,3})\s*(?:\(|:)/);
@@ -515,7 +520,7 @@ function renderPacketIntake(draftText, packet, opts) {
       if (words.length < 6) return hay.includes(' ' + words.join(' ') + ' ');
       for (let i = 0; i + 6 <= words.length; i++) if (hay.includes(' ' + words.slice(i, i + 6).join(' ') + ' ')) return true;
       return false; };
-    const role = meta.quote && quotedIn(meta.quote)
+    const role = (meta.quotes && meta.quotes.length ? meta.quotes : [meta.quote]).some(q => q && quotedIn(q))
       ? 'quoted-source' : meta.role === 'quoted-source' ? 'mentioned' : meta.role;
     lines.push('NAMES: ' + name + ' | ' + role);
   }

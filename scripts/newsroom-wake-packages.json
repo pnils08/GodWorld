@@ -120,7 +120,7 @@
     "writerTools": {
       "maxToolCalls": 6
     },
-    "seatFile": ".claude/agents/carmen-delaine/SEAT.md",
+    "seatFile": ".claude/agents/carmen-delaine/SEAT.md", "seatMemory": true,
     "seatReasoning": "medium"
   },
   "luis-navarro": {
@@ -172,7 +172,7 @@
     "writerTools": {
       "maxToolCalls": 6
     },
-    "seatFile": ".claude/agents/luis-navarro/SEAT.md",
+    "seatFile": ".claude/agents/luis-navarro/SEAT.md", "seatMemory": true,
     "seatReasoning": "medium"
   },
   "trevor-shimizu": {
@@ -224,7 +224,7 @@
     "writerTools": {
       "maxToolCalls": 6
     },
-    "seatFile": ".claude/agents/trevor-shimizu/SEAT.md"
+    "seatFile": ".claude/agents/trevor-shimizu/SEAT.md", "seatMemory": true
   },
   "p-slayer": {
     "version": "PSLAYER-LEP2-2",
@@ -629,7 +629,7 @@
         "an invented or altered data point: a number, date or engine record"
       ]
     },
-    "seatFile": ".claude/agents/maria-keen/SEAT.md",
+    "seatFile": ".claude/agents/maria-keen/SEAT.md", "seatMemory": true,
     "writerTools": {
       "maxToolCalls": 6
     }
@@ -683,7 +683,7 @@
     "writerTools": {
       "maxToolCalls": 6
     },
-    "seatFile": ".claude/agents/elliot-graye/SEAT.md"
+    "seatFile": ".claude/agents/elliot-graye/SEAT.md", "seatMemory": true
   },
   "mason-ortega": {
     "version": "MASON-LEP2-2",
@@ -731,7 +731,7 @@
         "an invented or altered data point: a number, date or engine record"
       ]
     },
-    "seatFile": ".claude/agents/mason-ortega/SEAT.md",
+    "seatFile": ".claude/agents/mason-ortega/SEAT.md", "seatMemory": true,
     "writerTools": {
       "maxToolCalls": 6
     }
@@ -782,7 +782,7 @@
         "an invented or altered data point: a number, date or engine record"
       ]
     },
-    "seatFile": ".claude/agents/sharon-okafor/SEAT.md",
+    "seatFile": ".claude/agents/sharon-okafor/SEAT.md", "seatMemory": true,
     "writerTools": {
       "maxToolCalls": 6
     }
@@ -836,7 +836,7 @@
     "writerTools": {
       "maxToolCalls": 6
     },
-    "seatFile": ".claude/agents/business-desk/SEAT.md"
+    "seatFile": ".claude/agents/business-desk/SEAT.md", "seatMemory": true
   },
   "kai-marston": {
     "version": "KAI-LEP2-2",
@@ -884,7 +884,7 @@
         "an invented or altered data point: a number, date or engine record"
       ]
     },
-    "seatFile": ".claude/agents/kai-marston/SEAT.md",
+    "seatFile": ".claude/agents/kai-marston/SEAT.md", "seatMemory": true,
     "writerTools": {
       "maxToolCalls": 6
     }
@@ -938,7 +938,7 @@
     "writerTools": {
       "maxToolCalls": 6
     },
-    "seatFile": ".claude/agents/rachel-torres/SEAT.md"
+    "seatFile": ".claude/agents/rachel-torres/SEAT.md", "seatMemory": true
   },
   "lila-mezran": {
     "version": "LILA-LEP2-3",
@@ -989,7 +989,7 @@
     "writerTools": {
       "maxToolCalls": 6
     },
-    "seatFile": ".claude/agents/lila-mezran/SEAT.md"
+    "seatFile": ".claude/agents/lila-mezran/SEAT.md", "seatMemory": true
   },
   "angela-reyes": {
     "version": "ANGELA-LEP2-3",
@@ -1040,7 +1040,7 @@
     "writerTools": {
       "maxToolCalls": 6
     },
-    "seatFile": ".claude/agents/angela-reyes/SEAT.md"
+    "seatFile": ".claude/agents/angela-reyes/SEAT.md", "seatMemory": true
   },
   "noah-tan": {
     "version": "NOAH-LEP2-2",
@@ -1088,7 +1088,7 @@
         "an invented or altered data point: a temperature, reading, number, date or engine record"
       ]
     },
-    "seatFile": ".claude/agents/noah-tan/SEAT.md",
+    "seatFile": ".claude/agents/noah-tan/SEAT.md", "seatMemory": true,
     "writerTools": {
       "maxToolCalls": 6
     }
@@ -1403,7 +1403,7 @@
         "an invented or altered data point: a number, date, count, title or engine record"
       ]
     },
-    "seatFile": ".claude/agents/celeste-tran/SEAT.md",
+    "seatFile": ".claude/agents/celeste-tran/SEAT.md", "seatMemory": true,
     "writerTools": {
       "maxToolCalls": 6
     }
@@ -1469,7 +1469,7 @@
     "writerTools": {
       "maxToolCalls": 6
     },
-    "seatFile": ".claude/agents/tamsin-pruitt/SEAT.md"
+    "seatFile": ".claude/agents/tamsin-pruitt/SEAT.md", "seatMemory": true
   },
   "ines-sorensen": {
     "version": "INES-VOICES-2",
@@ -1529,7 +1529,7 @@
         "raw engine labels or decimals printed as public-facing evidence"
       ]
     },
-    "seatFile": ".claude/agents/ines-sorensen/SEAT.md",
+    "seatFile": ".claude/agents/ines-sorensen/SEAT.md", "seatMemory": true,
     "writerTools": {
       "maxToolCalls": 6
     }
@@ -1583,7 +1583,7 @@
     "writerTools": {
       "maxToolCalls": 6
     },
-    "seatFile": ".claude/agents/farrah-del-rio/SEAT.md",
+    "seatFile": ".claude/agents/farrah-del-rio/SEAT.md", "seatMemory": true,
     "seatReasoning": "medium"
   }
 }

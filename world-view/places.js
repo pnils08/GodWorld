@@ -548,7 +548,9 @@ var PLACES = {};
     boxes(k, lam(k, [220, 0.05, 0.3]), cols);
     k.box(40, 0.08, 0.5, px0, dy + 5.4, z + 3.4, [195, 0.4, 0.92], true); k.box(40, 0.08, 0.5, px0, dy + 5.4, z - 3.4, [195, 0.4, 0.92], true);
     for (i = 0; i < 8; i++) { k.glow(px0 - 18 + i * 5.2, dy + 2, z + 4.1, 0xdff1ff, 2.6); k.glow(px0 - 18 + i * 5.2, dy + 2, z - 4.1, 0xdff1ff, 2.6); }
-    k.glow(px0, dy + 4, z, 0xdff1ff, 12);
+    // the hall's light, either side of the street and not over its middle: the flight rises through the hall there, and a
+    // glow this size met head-on is the whole picture (a phone's, 430 px wide, went white for the seconds it took to pass)
+    k.glow(px0 - 13, dy + 4, z, 0xdff1ff, 10); k.glow(px0 + 13, dy + 4, z, 0xdff1ff, 10);
     // stair and lift towers down to each pavement, inside the ground the hub holds
     [-1, 1].forEach(function (s) { k.walled(3.4, dy + 2, 3.4, s * (W + 2), z + 4.4, 'glass', 0.9, [200, 0.2, 0.6], 0); k.glow(s * (W + 0.2), 2.2, z + 4.4, 0xdff1ff, 2.4); });
     // the name on the deck's face, seen as you come up the street

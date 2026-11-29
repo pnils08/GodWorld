@@ -342,6 +342,11 @@ function hash(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^=
 function rng(seed) { let a = seed >>> 0; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const DEF = { wall: 'stucco', tone: [30, 0.15, 0.5], h: [4, 9], w: [6, 11], gap: [0.6, 2.1], lit: 0.45, fill: 'box', trees: 0, slope: 0, neon: 0, set: [] };
+// A firm of the boom, by the ledger's own Sector (Tech, Tech / Software, Civic Tech, Urban Systems Intelligence Firm,
+// Coworking / Tech Hub, Biotech...). Its building is drawn as a workplace, not a shop (builder 2026-11-29, a still of
+// West Oakland: "West Oakland doesn't look like a tech boom" — the sheet has it EmployerCharacter "campus", income tier 5,
+// six such firms; each stood behind a striped awning). The rule is the Sector's, so it holds on any street.
+const CAMPUS = /\btech\b|biotech|software|robotic|systems intelligence/i;
 // [type, half-length of street it needs, sits at the far end instead of on a side]
 function placeType(b) {
   if (/As Stadium/i.test(b.s)) return ['stadium', 0, true];
@@ -423,8 +428,10 @@ function layout(H) {
     if (st.fill === 'house' && !b) { o.k = 'h'; o.h = r2(rr(st.h)); o.d = r2(7 + r() * 2); o.tone = st.tone; o.lit = lit(st.lit); o.tr = st.trees; return o; }
     o.k = 'b'; o.d = r2(8 + r() * 5); o.wall = near ? 'glass' : st.wall; o.tone = near ? [200, 0.2, 0.6] : st.tone;
     o.h = r2(near ? 15 + r() * 8 : b ? (st.fill === 'house' ? 4.6 + r() * 1.4 : st.h[0] + Math.min(st.h[1] - st.h[0], Math.sqrt(b.e) * 1.3)) : rr(st.h));
-    o.lit = lit(near ? 0.45 : b ? Math.max(st.lit, 0.45) : st.lit); o.tr = st.trees; o.neon = st.neon;
+    const camp = !!b && CAMPUS.test(String(b.s || ''));
+    o.lit = lit(near ? 0.45 : camp ? 0.85 : b ? Math.max(st.lit, 0.45) : st.lit); o.tr = st.trees; o.neon = st.neon;
     if (b) o.b = p.b;
+    if (camp) o.c = 1; // (the floors lit: people at work)
     return o;
   });
   // ---------- homes ----------

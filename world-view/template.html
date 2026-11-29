@@ -148,7 +148,7 @@ body.words .tag .line, body.words .tag .more { order: 5; }
 #person details p b { display: block; font: 500 11px/1.3 var(--display); font-style: normal; color: var(--dim); }
 #person blockquote { margin: 0 0 14px; font: italic 400 17px/1.4 var(--story); }
 #person blockquote footer { font: 500 11px/1.3 var(--display); color: var(--dim); margin-top: 4px; font-style: normal; }
-@media (max-width: 720px) { #person { top: auto; left: 0; width: auto; max-height: 56%; border-left: 0; border-top: 1px solid var(--edge); border-radius: 16px 16px 0 0; padding-left: max(18px, env(safe-area-inset-left, 0px)); } }
+@media (max-width: 720px) { body.visit #canon, body.visit #facts { display: none; } #person { top: auto; left: 0; width: auto; max-height: 52%; border-left: 0; border-top: 1px solid var(--edge); border-radius: 16px 16px 0 0; padding-left: max(18px, env(safe-area-inset-left, 0px)); } }
 body.visit #bottom, body.visit #keys { display: none; }
 body.inside #top, body.inside #tags > :not(.itag) { display: none; }
 .nar { display: none; }
@@ -171,9 +171,28 @@ body.inside #top, body.inside #tags > :not(.itag) { display: none; }
 #person pre.page { font: 11px/1.35 ui-monospace, Menlo, monospace; white-space: pre; overflow-x: auto; margin: 6px 0; }
 #person .said { font: italic 400 15px/1.3 var(--story); margin: 2px 0 4px; }
 #note { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); max-width: 34ch; text-align: center; font: italic 400 18px/1.4 var(--story); }
-@media (max-width: 720px) { #top { flex-wrap: nowrap; flex-direction: column; } #keys { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; max-width: 100%; padding-bottom: 6px; padding-right: 36px; box-sizing: border-box; scrollbar-width: none; pointer-events: auto; -webkit-overflow-scrolling: touch; -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 44px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 44px), transparent); } #keys::-webkit-scrollbar { display: none; } #keys button { flex-shrink: 0; } #bMore { order: -1; } #keys.open { flex-wrap: wrap; overflow: visible; -webkit-mask-image: none; mask-image: none; padding-right: 0; } }
+@media (max-width: 720px) { #top { flex-wrap: nowrap; flex-direction: column; } }
 @media (max-width: 560px) { #keys button { padding: 8px 11px; font-size: 12px; } .tag .line { font-size: 14px; } #facts { font-size: 12px; } #legend { display: none; } }
 @media (max-height: 480px) { #hood { font-size: 26px; } #canon { font-size: 14px; margin-top: 4px; } #facts { display: none; } #top { padding-bottom: 10px; } }
+/* A phone's buttons (builder 2026-11-29, a still of the row opened into three rows of pills: "the Menus are a bit gawdy and
+   not very user friendly"). One bar the width of the screen: People, Places, Pause, Next place, and a menu button; nothing
+   scrolls off the edge. The menu drops from the bar as a list, a line each, with a switch's state at the right. Same
+   buttons, same handlers; a wide screen keeps its row. */
+@media (max-width: 720px) {
+  #keys { display: grid; grid-template-columns: 1fr 1fr 1fr 1.35fr 46px; gap: 0; width: 100%; box-sizing: border-box; pointer-events: auto; overflow: hidden;
+    background: rgba(11,13,26,.8); border: 1px solid var(--edge); border-radius: 14px; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+  #top #keys button { grid-row: 1; min-width: 0; padding: 14px 4px; font-size: 13px; border: 0; border-radius: 0; background: none; backdrop-filter: none; -webkit-backdrop-filter: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #top #keys button[hidden] { display: none; }
+  #top #keys #bPeople { grid-column: 1; } #top #keys #bPlaces { grid-column: 2; } #top #keys #bPlay { grid-column: 3; } #top #keys #bNext { grid-column: 4; } #top #keys #bMore { grid-column: 5; font-size: 17px; padding-top: 11px; padding-bottom: 11px; }
+  #top #keys #bPlaces, #top #keys #bPlay, #top #keys #bNext, #top #keys #bMore { border-left: 1px solid var(--edge); }
+  #top #keys #bMore[aria-expanded="true"] { background: var(--ink); color: var(--night); }
+  #top #keys .x, #top #keys #bWalk, #top #keys #bHomes { display: none; grid-row: auto; grid-column: 1 / -1; text-align: left; padding: 15px 16px; font-size: 15px; border-top: 1px solid var(--edge); }
+  #top #keys.open .x:not([hidden]), #top #keys.open #bWalk, #top #keys.open #bHomes:not([hidden]) { display: block; }
+  #top #keys .x[aria-pressed]::after { content: 'off'; float: right; color: var(--dim); }
+  #top #keys .x[aria-pressed="true"] { color: var(--ink); } #top #keys .x[aria-pressed="true"]::after { content: 'on'; color: var(--gold); }
+  /* walking: "Let it fly" takes Pause's place in the bar, so the way back is one tap */
+  #top #keys #bWalk[aria-pressed="true"] { display: block; grid-row: 1; grid-column: 3; text-align: center; padding: 14px 4px; font-size: 13px; border-top: 0; border-left: 1px solid var(--edge); background: var(--ink); color: var(--night); }
+}
 @media (hover: none) { button:hover { border-color: var(--edge); } }
 @media (prefers-reduced-motion: reduce) { #fade, .tag, .chip { transition: none; } }
 </style>
@@ -191,7 +210,7 @@ body.inside #top, body.inside #tags > :not(.itag) { display: none; }
     <button id="bNext" type="button">Next place</button>
     <button id="bMore" type="button" aria-expanded="false" aria-label="Settings">&#8943;</button>
     <button id="bPace" class="x" type="button">Pace: normal</button>
-    <button id="bLabels" class="x" type="button">Cards: off</button>
+    <button id="bLabels" class="x" type="button">Names: on</button>
     <button id="bWords" class="x" type="button" aria-pressed="false">Their words</button>
     <button id="bSound" class="x" type="button" aria-pressed="false" hidden>Sound</button>
   </div>
@@ -320,6 +339,16 @@ function resize() {
   renderer.setPixelRatio(pr); renderer.setSize(w, h, false);
   if (composer) { composer.setPixelRatio(pr); composer.setSize(w, h); }
   camera.aspect = w / h; camera.fov = w < h ? 78 : 64; camera.updateProjectionMatrix();
+}
+// A phone with a panel up: the middle of the picture is under the panel's top edge, so whatever the camera looked at
+// was hidden behind it (builder 2026-11-29, the Oaks from the street: "when you look street side the view is bad").
+// The picture is shifted so the thing looked at sits in the middle of what is left between the place's name and the
+// panel, both measured, and read back off the camera itself each frame (a room sets its own in insideStep and clears
+// it on the way out; step() does not run in a room).
+function liftView() {
+  var w = window.innerWidth, h = window.innerHeight, want = 0, v = camera.view, on = !!(v && v.enabled);
+  if ((visiting || bizView) && w <= 720) { var pe = $('person'), top = $('hood').getBoundingClientRect().bottom + 6, bot = pe.hidden ? h : h - pe.offsetHeight; want = Math.round(Math.max(0, h / 2 - (top + bot) / 2)); }
+  if (want ? !(on && v.offsetY === want && v.fullWidth === w && v.fullHeight === h) : on) { if (want) camera.setViewOffset(w, h, 0, want, w, h); else camera.clearViewOffset(); }
 }
 window.addEventListener('resize', resize); resize();
 
@@ -867,6 +896,31 @@ function build(idx, onBlk) {
       c.multiplyScalar(0.8); frontQuad(FB, [[xb, yb - 0.2, z0], [xb, yb - 0.2, z1], [xb, yb, z1], [xb, yb, z0]], 'white', c, 0);
     }
   }
+  // A firm of the boom (build.js CAMPUS marks the lot `c`): no awning, no shop window. A lit lobby the width of the
+  // building, glazed from the pavement to the first floor; a flat canopy over the doors; the firm's name (the ledger
+  // row's) in lights on the wall above; and on the roof the saw-tooth lights of a works, lit from inside. The walls
+  // stay the street's own (brick in West Oakland: canon has it "brick and crane, not glass").
+  var STEEL = new THREE.Color().setHSL(0.6, 0.06, 0.42);
+  function campusFront(p, bh, name) {
+    rf(); rf(); rf(); rf(); // (a shop front's four draws, so every front after this one falls as it did)
+    var y = yAt(p.z), gh = Math.min(p.h - 0.4, Math.max(p.h / p.F, 3.2)), nB = Math.max(2, Math.round(p.w / 2.6)), cw = p.w / nB, k, X = p.s * (WALK + p.d / 2);
+    for (k = 0; k < nB; k++) { var t0 = -p.w / 2 + k * cw; face(FA, p, 0.05, t0, t0 + cw / 2, 0, gh, 'lobby', STEEL); face(FA, p, 0.05, t0 + cw / 2, t0 + cw, 0, gh, 'lobby', STEEL, 1, 0); }
+    p.doorZ = p.z;
+    var cwid = Math.min(p.w - 1.5, 5.5); box(1.7, 0.12, cwid, p.s * (WALK - 0.8), y + gh - 0.12, p.z, [220, 0.06, 0.2]);
+    // the name: a band between the lobby's head and the sills of the floor above (a household's window may stand on that floor)
+    var sw = Math.min(p.w - 1.2, 9), sh = 0.7, sm = new THREE.MeshBasicMaterial({ map: canvasTex(1024, 80, function (g, w, h) {
+      g.fillStyle = 'hsl(' + bh + ',35%,8%)'; g.fillRect(0, 0, w, h); g.fillStyle = 'hsl(' + bh + ',90%,68%)'; g.fillRect(0, h - 5, w, 5);
+      g.fillStyle = '#f4efe2'; g.textAlign = 'center'; g.textBaseline = 'middle'; var fs = 54; g.font = '800 ' + fs + 'px ' + FONT; var m = g.measureText(name).width; if (m > w - 60) { fs = Math.floor(fs * (w - 60) / m); g.font = '800 ' + fs + 'px ' + FONT; }
+      g.fillText(name, w / 2, h / 2 - 2);
+    }) }); sm.userData.own = true;
+    var sg = new THREE.Mesh(new THREE.PlaneGeometry(sw, sh), sm); sg.position.set(p.s * (WALK - 0.12), y + gh + 0.02 + sh / 2, p.z); sg.rotation.y = -p.s * Math.PI / 2; root.add(sg);
+    var nT = Math.max(2, Math.round(p.w / 4.2)), tw = p.w / nT, rise = 1.5, ry = y + p.h + 0.35;
+    for (k = 0; k < nT; k++) {
+      var zt = p.z + p.w / 2 - k * tw - 0.15;
+      box(p.d - 0.8, rise, 0.1, X, ry + rise / 2, zt, [46, 0.6, 0.76], true);
+      var sl = box(p.d - 0.8, 0.1, Math.sqrt(tw * tw + rise * rise) - 0.1, X, ry + rise / 2, zt - tw / 2, [220, 0.05, 0.16]); sl.rotation.x = -Math.atan2(rise, tw - 0.1);
+    }
+  }
   LAY.parcels.forEach(function (p) {
     var s = p.s, b = p.b != null ? H.biz[p.b] : null;
     if (p.k === 'h') {
@@ -883,7 +937,7 @@ function build(idx, onBlk) {
     if (b) {
       var bh = sectorHue(b.s), y0 = yAt(p.z);
       blade(b.n, bh, s, 4.5, p.z + p.w / 2 - 0.4, 3.4);
-      shopFront(p, bh, wm.material.color, b.s || '');
+      if (p.c) campusFront(p, bh, b.n); else shopFront(p, bh, wm.material.color, b.s || '');
       glow(s * (WALK - 0.6), 1.7 + y0, p.z, 0xffd9a0, b.gr == null ? 2.4 : Math.round((1.7 + Math.max(0, Math.min(1.9, b.gr / 12))) * 5) / 5); // more light at the door of a business that is growing (the ledger's Growth_Rate)
     } else {
       plainFront(p, wm.material.color);
@@ -1361,7 +1415,7 @@ function go(idx, startAt, who, toBlk) {
 }
 function step(dt) {
   var W = world; W.t += dt;
-  var t = W.t, i;
+  var t = W.t, i; liftView();
   W.diskMat.uniforms.t.value = t;
   W.gateName.material.opacity = Math.max(0, Math.min(1, (W.z - W.gz - 16) / 14));
   if (W.glints) W.glints.material.opacity = 0.45 + Math.sin(t * 1.7) * 0.15;
@@ -1374,7 +1428,7 @@ function step(dt) {
     var vx = Math.max(ROAD + 0.9, Math.min(WALK - 0.9, Math.abs(vp.x) - 0.9)) * (vp.x < 0 ? -1 : 1);
     W.x = vx + Math.sin(t * 0.22) * 0.35; W.z = vp.z + 3.3 + Math.cos(t * 0.17) * 0.4;
     camera.position.set(W.x, 1.6 + vy + Math.sin(t * 0.3) * 0.04, W.z);
-    camera.lookAt(vp.x + (wide ? 1.15 : 0), (wide ? 1.3 : 0.5) * vp.sc + vy, vp.z);
+    camera.lookAt(vp.x + (wide ? 1.15 : 0), (wide ? 1.3 : 1.05) * vp.sc + vy, vp.z);
   } else if (bizView) {
     var bv = bizView, by = W.yAt(bv.z);
     if (bv.ride) {
@@ -1382,7 +1436,7 @@ function step(dt) {
       var rc = bv.ride, rs = rc.side || 1, rwide = window.innerWidth > 720;
       if (rc.on) { bv.z = rc.z; bv.rx = rc.x; bv.ry = rc.y; }
       if (rc.cam) { // a train overhead or a ship out on the water: stand where the one drawing it says, and look at it
-        W.x = rc.cam[0]; W.z = rc.cam[2]; camera.position.set(W.x + Math.sin(t * 0.3) * 0.15, rc.cam[1], W.z); camera.lookAt(bv.rx != null ? bv.rx : 0, (rc.cy != null ? rc.cy : bv.ry) + (rwide ? 0 : -2), bv.z);
+        W.x = rc.cam[0]; W.z = rc.cam[2]; camera.position.set(W.x + Math.sin(t * 0.3) * 0.15, rc.cam[1], W.z); camera.lookAt(bv.rx != null ? bv.rx : 0, (rc.cy != null ? rc.cy : bv.ry), bv.z);
       } else if (bv.rx != null) { W.x = bv.rx - rs * 3.6; W.z = bv.z - rs * (5.5 + bv.ry * 1.3); camera.position.set(W.x + Math.sin(t * 0.3) * 0.15, 1.9 + bv.ry * 0.25, W.z); camera.lookAt(bv.rx - (rwide ? rs * 2.2 : 0), bv.ry * 0.45, bv.z); }
     } else {
     W.x = bv.cx + Math.sin(t * 0.2) * 0.4; W.z = bv.cz + Math.cos(t * 0.17) * 0.5;
@@ -1501,9 +1555,10 @@ $('bWalk').addEventListener('click', function () { setWalk(!walking); });
 function store(k, v) { try { localStorage.setItem('wv-' + k, String(v)); } catch (e) {} }
 function recall(k) { try { return localStorage.getItem('wv-' + k); } catch (e) { return null; } }
 function setPace(i) { paceI = (i + PACES.length) % PACES.length; pace = PACES[paceI][1]; $('bPace').textContent = 'Pace: ' + PACES[paceI][0]; store('pace', paceI); }
-function setLabels(v) { labels = v; pinned = null; openTag = null; $('bLabels').textContent = ['Names: off', 'Cards: off', 'Cards: on'][v]; store('show', v); if (v < 2) CARDS.forEach(function (s) { setCard(s, null); }); if (v < 1) CHIPS.forEach(function (s) { setChip(s, null); }); if (world) world.people.forEach(function (p) { p.seen = false; }); }
+function setLabels(v) { labels = v; pinned = null; openTag = null; $('bLabels').textContent = ['Names: off', 'Names: on', 'Names and cards'][v]; store('show', v); if (v < 2) CARDS.forEach(function (s) { setCard(s, null); }); if (v < 1) CHIPS.forEach(function (s) { setChip(s, null); }); if (world) world.people.forEach(function (p) { p.seen = false; }); }
 $('bPace').addEventListener('click', function () { setPace(paceI + 1); });
 $('bMore').addEventListener('click', function () { var on = !$('keys').classList.contains('open'); $('keys').classList.toggle('open', on); $('bMore').setAttribute('aria-expanded', on ? 'true' : 'false'); });
+['bWalk', 'bHomes', 'bNext', 'bPeople', 'bPlaces'].forEach(function (id) { $(id).addEventListener('click', function () { if (window.innerWidth <= 720) { $('keys').classList.remove('open'); $('bMore').setAttribute('aria-expanded', 'false'); } }); });
 $('bLabels').addEventListener('click', function () { setLabels(labels === 1 ? 2 : labels === 2 ? 0 : 1); });
 (function () { var a = recall('pace'), b = recall('show'); if (a != null && PACES[+a]) setPace(+a); if (b != null && +b >= 0 && +b <= 2) setLabels(+b); })();
 $('bWords').addEventListener('click', function () { words = !words; document.body.classList.toggle('words', words); $('bWords').setAttribute('aria-pressed', words ? 'true' : 'false'); CARDS.forEach(function (s) { setCard(s, null); }); if (world) world.people.forEach(function (p) { p.seen = false; }); });
@@ -1649,9 +1704,9 @@ function startBiz(bi) {
   var W = world, b = W.H.biz[bi]; if (!b) return;
   endVisit(true); if (walking) setWalk(false);
   var lot = W.H.lay.parcels.filter(function (q) { return q.b === bi; })[0], plc = W.H.lay.places.filter(function (q) { return q.b === bi; })[0], wide = window.innerWidth > 720, v;
-  if (lot) v = { s: lot.s, z: lot.z, cx: -lot.s * (ROAD + 1.4), cy: 2.2, cz: lot.z + 7, lx: lot.s * WALK, ly: Math.min(lot.h * 0.5, 6) - (wide ? 0 : 2.5), lz: lot.z + (wide ? lot.s * 3 : 0) };
-  else if (plc && plc.type === 'stadium') v = { s: 0, z: W.gz + 30, cx: 0, cy: 7, cz: W.gz + 34, lx: wide ? 22 : 0, ly: wide ? 18 : 8, lz: W.gz - 105 };
-  else if (plc && plc.half > 0) { var ps = plc.s || 1; v = { s: ps, z: plc.z, cx: -ps * (WALK - 1.2), cy: 3, cz: plc.z + plc.half + 6, lx: ps * (WALK + 10), ly: wide ? 7 : 3, lz: plc.z + (wide ? ps * 6 : 0) }; }
+  if (lot) v = { s: lot.s, z: lot.z, cx: -lot.s * (ROAD + 1.4), cy: 2.2, cz: lot.z + 7, lx: lot.s * WALK, ly: wide ? Math.min(lot.h * 0.5, 6) : Math.min(lot.h * 0.4, 4), lz: lot.z + (wide ? lot.s * 3 : 0) };
+  else if (plc && plc.type === 'stadium') { var sw2 = W.water || -1; v = wide ? { s: 0, z: W.gz + 30, cx: 0, cy: 7, cz: W.gz + 34, lx: 22, ly: 18, lz: W.gz - 105 } : { s: 0, z: W.gz + 30, cx: sw2 * 9, cy: 7, cz: W.gz + 3, lx: sw2 * 26, ly: 13, lz: W.gz - 82 }; } // (a phone: from the stadium's side of the road and past the gate's disc, which filled a picture that narrow)
+  else if (plc && plc.half > 0) { var ps = plc.s || 1; v = { s: ps, z: plc.z, cx: -ps * (WALK - 1.2), cy: 3, cz: plc.z + plc.half + 6, lx: ps * (WALK + (wide ? 10 : 5)), ly: wide ? 7 : 5, lz: plc.z + (wide ? ps * 6 : plc.half * 0.4) }; }
   else v = { s: 1, z: -W.L * 0.3, cx: 0, cy: 3.2, cz: -W.L * 0.3 + 16, lx: wide ? 4 : 0, ly: wide ? 2.5 : 0.5, lz: -W.L * 0.3 - 10 };
   bizView = v; document.body.classList.add('visit'); CARDS.forEach(function (s) { setCard(s, null); });
   var body = $('pBody'), lines = [b.s + ' \u00B7 ' + W.H.name];
@@ -2135,8 +2190,8 @@ function insidePanel(who, behind) {
   }
   if (b.club) {
     var rb = mk('button', 'Roster board'); rb.type = 'button'; rb.addEventListener('click', clubRoster); out.parentNode.appendChild(document.createTextNode(' ')); out.parentNode.appendChild(rb);
-    clubList(body, 'Lockers (' + b.club.lockers.length + ')', b.club.lockers, true);
-    body.appendChild(mk('p', (b.club.cards ? 'A locker is there for each card on the club\u2019s active roster.' : 'A locker is there for each player whose role names the club.') + ' A player is in the room only when a line of theirs names the building.' + (b.club.of ? ' The lockers are ' + b.club.of + '\u2019s: the ledger lists this place as \u201c' + b.s + '\u201d.' : ''), 'pmeta'));
+    clubList(body, (b.club.of ? b.club.of + ' lockers (' : 'Lockers (') + b.club.lockers.length + ')', b.club.lockers, true);
+    body.appendChild(mk('p', (b.club.cards ? 'A locker is there for each card on the club\u2019s active roster.' : 'A locker is there for each player whose role names the club.') + ' A player is in the room only when a line of theirs names the building.' + (b.club.of ? ' This is the ' + b.club.of + ' room: the ledger lists the place as \u201c' + b.s + '\u201d.' : ''), 'pmeta'));
   }
   body.appendChild(mk('p', 'Who is in the room, when, and with whom is the week’s own record. The room, where anyone stands, sits, runs or rakes, and any dancing are drawn; who dances is read off their own dials.', 'pmeta'));
   $('person').hidden = false; $('person').scrollTop = 0;
@@ -2366,7 +2421,7 @@ function startHome(qi) {
   if (lot.b != null) { startBiz(lot.b); return; }
   endVisit(true); if (walking) setWalk(false);
   var wide = window.innerWidth > 720, house = lot.k === 'h', one = lot.hm.length === 1 ? W.H.homes[lot.hm[0]] : null;
-  bizView = { s: lot.s, z: lot.z, cx: -lot.s * (ROAD + 1.4), cy: 2.2, cz: lot.z + 7, lx: lot.s * (WALK + (house ? 2.5 : 0)), ly: Math.min(lot.h * 0.5, 6) - (wide ? 0 : 2.5), lz: lot.z + (wide ? lot.s * 3 : 0) };
+  bizView = { s: lot.s, z: lot.z, cx: -lot.s * (ROAD + 1.4), cy: 2.2, cz: lot.z + 7, lx: lot.s * (WALK + (house ? 2.5 : 0)), ly: wide ? Math.min(lot.h * 0.5, 6) : Math.min(lot.h * 0.4, 4), lz: lot.z + (wide ? lot.s * 3 : 0) };
   document.body.classList.add('visit'); CARDS.forEach(function (s) { setCard(s, null); });
   var body = $('pBody'), lines = [(house ? (one && one.own ? 'A house, owned' : one ? 'A house, rented' : 'A house') : 'Homes over the street') + ' \u00B7 ' + W.H.name];
   lines.push('Which lot a household is on is laid out by this page. The sim holds the household, its neighborhood and whether it rents or owns; it holds no address yet.');

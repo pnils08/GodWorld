@@ -1,0 +1,44 @@
+AIM = BENCH (script read the bench marker)
+== push code ea0ab4d14
+bench pull-back byte-identical to /root/GodWorld/output/engine-sheet/2026-11-29-c51/c51d.sha256
+== sync from live
+Read-back verified. PropertiesService unchanged; verify the copied carry ring and any ghost recovery on the first fire.
+{"fireGuardMinutes":"0","cycleCountFormatted":"117","cycleCountIsNumber":true}
+clearfire 118: {"ok":true,"cleared":{"cycle":118,"state":"done"}}
+clearcheckpoint: {"ok":true,"cleared":null,"triggersDeleted":0}
+appended 5 to Edition_Coverage_Ratings; marked rows on the tab now 5
+bench cycleCount 117
+seed: {"label":"three","benchCycle":117,"did":"INIT-012 VoteCycle <- 117; INIT-011 VoteCycle <- \"C118\"; INIT-001 RenewalVoteCycle <- \"C118\"","readBack":["INIT-009 proposed VoteCycle \"118\"","INIT-011 proposed VoteCycle \"C118\"","INIT-012 proposed VoteCycle \"117\""],"engineErrorRows":10}
+clearfire 118: {"ok":false,"error":"no readable fire record to clear"}
+fire C118 rc=2 "verdict": "HALT" "wallS": 362
+HALT fire
+{
+ "label": "c51d-three",
+ "expect": 117,
+ "at": "2026-11-29T21:49:04.493Z",
+ "pre": {
+  "bench": 117,
+  "live": 117,
+  "ee": 10,
+  "rileyLast": 117,
+  "checkpoint": null
+ },
+ "wallS": 362,
+ "http": 200,
+ "nonJson": "<!DOCTYPE html><html><head><script nonce=\"hcB8lvdk-ymjeH2dsNaZyw\">window['ppConfig'] = {productName: '26981ed0d57bbad37e",
+ "post": {
+  "bench": 117,
+  "live": 117,
+  "ee": 12,
+  "rileyLast": 118,
+  "checkpoint": null
+ },
+ "newEE": [
+  "[118,\"Phase5-Initiatives\",\"civicInitiativeEngine: INIT-001: RenewalVoteCycle \\\"C118\\\" — the engine cannot read this cell; this initiative is not processed this fire, every other one is\"]",
+  "[118,\"Phase5-Initiatives\",\"civicInitiativeEngine: INIT-011: VoteCycle \\\"C118\\\" — the engine cannot read this cell; this initiative is not processed this fire, every other one is\"]"
+ ],
+ "verdict": "HALT",
+ "why": "quota text in response"
+}
+== final sync from live
+Read-back verified. PropertiesService unchanged; verify the copied carry ring and any ghost recovery on the first fire.

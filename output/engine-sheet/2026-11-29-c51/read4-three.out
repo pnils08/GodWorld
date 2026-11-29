@@ -1,0 +1,82 @@
+◇ injected env (33) from ../.config/godworld/.env // tip: ◈ encrypted .env [www.dotenvx.com]
+{
+ "label": "three",
+ "cycle": 118,
+ "timing": {
+  "totalS": 301,
+  "slowest": [
+   "Phase11-MaintainLifeHistoryLog 83.4s",
+   "Phase10-ExecuteIntents 37.7s",
+   "Phase5-CitizenEvents 28.8s",
+   "Phase5-Advancement 21.6s",
+   "Phase5-HouseholdFormation 13.8s",
+   "Phase5-Education 8.8s",
+   "Phase7-ContractSeeds 8.0s",
+   "Phase10-CycleState 7.1s"
+  ],
+  "initiatives": [
+   "Phase2-InitiativeEffects 0.6s",
+   "Phase5-Initiatives 3.5s",
+   "Phase6-InitiativeRipple 0.0s"
+  ]
+ },
+ "rows": {
+  "INIT-012": {
+   "Status": "passed",
+   "VoteCycle": "118",
+   "Outcome": "PASSED",
+   "MayoralAction": "signed",
+   "Stage": "Funded",
+   "notesTail": [
+    "Cycle 118: vote dated C117 was not held — held now.",
+    "Cycle 118: Passed 6-3. Leonard Tran voted yes. Ramon Vega voted yes. Elliott Crane voted no. Warren Ashford voted no. Nina Chen voted no. Denise Carter voted yes. Rose Delgado voted yes. Janae Rivers voted yes. Terrence Mobley voted yes."
+   ]
+  },
+  "INIT-009": {
+   "Status": "failed",
+   "VoteCycle": "118",
+   "Outcome": "FAILED",
+   "MayoralAction": "none",
+   "Stage": "Proposed",
+   "notesTail": [
+    "Proposed by Leonard Tran in C109 — neighborhood math-imbalance flag on Grand Lake retail.",
+    "Cycle 118: Failed 4-5. Leonard Tran voted yes. Ramon Vega voted yes. Elliott Crane voted no. Warren Ashford voted no. Nina Chen voted no. Denise Carter voted yes. Rose Delgado voted yes. Janae Rivers voted no. Terrence Mobley voted no."
+   ]
+  },
+  "INIT-011": {
+   "Status": "proposed",
+   "VoteCycle": "C118",
+   "Outcome": "",
+   "MayoralAction": "none",
+   "Stage": "Proposed",
+   "notesTail": [
+    "Commercial contraction and public safety concerns in Ivy Hill"
+   ]
+  },
+  "INIT-001": {
+   "Status": "passed",
+   "VoteCycle": "78",
+   "Outcome": "PASSED",
+   "MayoralAction": "signed",
+   "Stage": "Standing",
+   "notesTail": [
+    "Cycle 78: Passed 6-3. Ramon Vega voted yes. Leonard Tran voted no. (Elliott Crane voted yes remotely)"
+   ]
+  }
+ },
+ "engineErrors": "10 -> 12",
+ "newErrorRows": [
+  "2026-11-29T22:19:15.926Z | 118 | Phase5-Initiatives | civicInitiativeEngine: INIT-001: RenewalVoteCycle \"C118\" — the engine cannot read this cell; this initiative is not processed this fire, every other one is | Error: civicInitiativeEngine: INIT-001: RenewalVoteCycle \"C118\" — the engine cannot read this cell; this initiative is not processed this fire, every other one is\n    at runCivicInitiativeEngine_ (phase05-cit",
+  "2026-11-29T22:19:16.134Z | 118 | Phase5-Initiatives | civicInitiativeEngine: INIT-011: VoteCycle \"C118\" — the engine cannot read this cell; this initiative is not processed this fire, every other one is | Error: civicInitiativeEngine: INIT-011: VoteCycle \"C118\" — the engine cannot read this cell; this initiative is not processed this fire, every other one is\n    at runCivicInitiativeEngine_ (phase05-citizens/civicIni"
+ ],
+ "civicLines": [
+  "Sun Nov 29 16:19:16 CST 2026 INFO: civicInitiativeEngine: INIT-009 proposed with VoteCycle 118 = this fire — vote held now",
+  "Sun Nov 29 16:19:16 CST 2026 INFO: civicInitiativeEngine: INIT-012 proposed with VoteCycle 117 behind this fire (C118) — overdue vote held now",
+  "Sun Nov 29 16:19:16 CST 2026 INFO: civicInitiativeEngine: INIT-012 proposed with VoteCycle 118 = this fire — vote held now",
+  "Sun Nov 29 16:19:16 CST 2026 INFO: civicInitiativeEngine: INIT-012 stage Proposed -> Funded at C118",
+  "Sun Nov 29 16:19:16 CST 2026 INFO: civicInitiativeEngine: Dimond Revitalization Initiative SIGNED by mayor",
+  "Sun Nov 29 16:19:17 CST 2026 INFO: civicInitiativeEngine v2.1: Examined 12 initiatives | In-scope 8 | Resolved 2 | Votes: 2 | Grants: 0 | Demographics: active"
+ ],
+ "problems": [],
+ "verdict": "PASS"
+}

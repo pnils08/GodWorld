@@ -1,0 +1,29 @@
+◇ injected env (33) from ../.config/godworld/.env // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+{
+ "label": "c51d-three",
+ "expect": 117,
+ "at": "2026-11-29T21:49:04.493Z",
+ "pre": {
+  "bench": 117,
+  "live": 117,
+  "ee": 10,
+  "rileyLast": 117,
+  "checkpoint": null
+ },
+ "wallS": 362,
+ "http": 200,
+ "nonJson": "<!DOCTYPE html><html><head><script nonce=\"hcB8lvdk-ymjeH2dsNaZyw\">window['ppConfig'] = {productName: '26981ed0d57bbad37e",
+ "post": {
+  "bench": 117,
+  "live": 117,
+  "ee": 12,
+  "rileyLast": 118,
+  "checkpoint": null
+ },
+ "newEE": [
+  "[118,\"Phase5-Initiatives\",\"civicInitiativeEngine: INIT-001: RenewalVoteCycle \\\"C118\\\" — the engine cannot read this cell; this initiative is not processed this fire, every other one is\"]",
+  "[118,\"Phase5-Initiatives\",\"civicInitiativeEngine: INIT-011: VoteCycle \\\"C118\\\" — the engine cannot read this cell; this initiative is not processed this fire, every other one is\"]"
+ ],
+ "verdict": "HALT",
+ "why": "quota text in response"
+}

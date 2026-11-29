@@ -802,8 +802,14 @@ console.log('═══ club run scopes: a line that states a result waits for a 
   assert('both on L runs: negative, no clubwon', l2.asstreak === -2 && l2.oaksstreak === -1 && l2.clubwon === false);
   const stale = scopes({ "A's": { g: 0, streakRun: { dir: 'W', n: 3 } } });
   assert('a run with no game this week is 0 (no game, no streak line)', stale.asstreak === 0 && stale.clubwon === false);
+  const season = scopes({ "A's": { g: 0 }, Oaks: { g: 2, streakRun: { dir: 'L', n: 1 } } }, { "A's": 'off-season', Oaks: 'early-season' });
+  assert('A\'s off-season, Oaks played: asseason no, asplayed no, oaksplayed, clubplayed', !season.asseason && !season.asplayed && season.oaksplayed && season.clubplayed && !season.clubwon);
+  const spring = scopes({ "A's": { g: 1, streakRun: null } }, { "A's": 'spring-training' });
+  assert('A\'s spring training with a game: asseason, asplayed, no run typed = 0', spring.asseason && spring.asplayed && spring.asstreak === 0);
+  assert('no A\'s row this Cycle: not a season week', scopes({}, {}).asseason === false);
+  ['asseason', 'asplayed', 'oaksplayed', 'clubplayed'].forEach((f) => assert('loader accepts the ' + f + ' flag', Array.isArray(parse(f)) && parse(f)[0].op === 'flag'));
   const none = scopes(undefined);
-  assert('no sports week at all: 0, 0, no clubwon', none.asstreak === 0 && none.oaksstreak === 0 && none.clubwon === false);
+  assert('no sports week at all: 0, 0, nothing played, no season', none.asstreak === 0 && none.oaksstreak === 0 && !none.clubwon && !none.clubplayed && !none.asseason);
 }
 
 console.log(`\n${passed} passed, ${failed} failed`);

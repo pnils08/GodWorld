@@ -143,9 +143,16 @@ var CONTENT_LEDGER_DSL_FIELDS = {
   // a library line that states a result is offered only in a week that has it. asstreak / oaksstreak = the
   // run after the club's last game row this Cycle (S.sportsWeek[team].streakRun): W3 -> 3, L2 -> -2, no game
   // or no Streak typed -> 0. clubwon = an Oakland club's last game this Cycle was a win.
+  // asseason = the A's feed rows this Cycle carry a SeasonType other than off-season (S.sportsSeasonByTeam;
+  // no A's row = not in season). asplayed / oaksplayed = that club played a game this Cycle (S.sportsWeek g > 0);
+  // clubplayed = either did.
   asstreak:     { kind: 'num' },
   oaksstreak:   { kind: 'num' },
-  clubwon:      { kind: 'flag' }
+  clubwon:      { kind: 'flag' },
+  asseason:     { kind: 'flag' },
+  asplayed:     { kind: 'flag' },
+  oaksplayed:   { kind: 'flag' },
+  clubplayed:   { kind: 'flag' }
 };
 
 /**

@@ -461,4 +461,23 @@ const r7h = run7([{ eventType: 'game-result', teamsUsed: "A's", namesUsed: 'Vinn
 assert.deepStrictEqual(r7h.tags['POP-00001'], ['Sports-Played']);
 assert.strictEqual(rowOf(r7h, 'POP-00001')[c7('ClockMode')], 'GAME');
 
+
+// engine.372 (builder 2026-11-29): each club's lines read in its own sport. Every swap key is a live pool line
+// (a key that matches nothing would swap nothing), no Oaks line carries a baseball word, the A's keep theirs.
+{
+  const swaps = vm.runInContext('OAKS_SPORT_LINES_', sandbox);
+  const pools = vm.runInContext('[GAME_NIGHT_POOLS, SPORTS_NAMED_POOLS, SPORTS_WEEK_POOLS.staff, SPORTS_WEEK_POOLS.fan, SPORTS_TRIGGER_POOLS_]', sandbox);
+  const all = [];
+  pools.forEach((p) => Object.keys(p).forEach((k) => all.push(...p[k])));
+  Object.keys(swaps).forEach((k) => assert.ok(all.includes(k), 'swap key is a pool line: ' + k));
+  const BASEBALL = /\b(inning|bullpen|pitch(es)?|at-bat|batting|cage|glove|leather|tee|dugout|clubhouse|ballpark|the park|diamond|mound)\b/i;
+  const BASKETBALL = /\b(hoop|court|possession|dunk|three-pointer|free throw|buzzer|handles|shoot)\b/i;
+  all.forEach((line) => {
+    const oaks = sandbox.sportLineFor_(line, 'Oaks');
+    assert.ok(!BASEBALL.test(oaks), 'Oaks line has no baseball word: ' + oaks);
+    assert.ok(!BASKETBALL.test(sandbox.sportLineFor_(line, "A's")), 'A\'s line has no basketball word: ' + line);
+    assert.strictEqual(sandbox.sportLineFor_(line, "A's"), line);
+  });
+}
+
 console.log('gameNightMoments.test.js: all assertions passed');

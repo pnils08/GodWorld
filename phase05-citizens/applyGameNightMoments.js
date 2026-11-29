@@ -171,6 +171,23 @@ var SPORTS_WEEK_POOLS = {
     LOSING_WEEK: ["shrugged off another losing week and kept the cap on", "watched a loss with the patience of a real fan", "said next week would be different"]
   }
 };
+// engine.372 (builder 2026-11-29: "make sure oaks is a basketball team and A's and baseball team in their events"):
+// the pools above are written in the A's game; a line drawn for an Oaks citizen is read in basketball's. Same index,
+// same rng draw — the swap is text only, so the shared stream every later Phase 5 roll reads is unchanged. A line
+// with no entry here is sport-neutral and reads the same for both clubs.
+var OAKS_SPORT_LINES_ = {
+  "held the trophy for a photo with the clubhouse staff": "held the trophy for a photo with the locker-room staff",
+  "came home late from the park and couldn't wind down": "came home late from the arena and couldn't wind down",
+  "stayed late in the clubhouse while the music was still on": "stayed late in the locker room while the music was still on",
+  "worked through the week's losses in the cage": "worked through the week's losses in the gym, shooting until the lights went off",
+  "watched every pitch of the series from the same seat": "watched every possession of the series from the same seat",
+  "came home and went straight to the garage to hit off the tee in the dark": "came home and went straight to the driveway hoop to shoot in the dark",
+  "pulled out the old glove and worked the leather for an hour": "pulled out the old ball and worked handles in the driveway for an hour"
+};
+function sportLineFor_(text, team) {
+  return (team === 'Oaks' && Object.prototype.hasOwnProperty.call(OAKS_SPORT_LINES_, text)) ? OAKS_SPORT_LINES_[text] : text;
+}
+
 // engine.333 (builder 2026-11-05/07): the row's EventTrigger — the canonical word engine.331 leaves on the cell
 // (utilities/setupSportsFeedValidation.js EVENT_TRIGGER_VALUES; hot-streak / cold-streak never reach it) — is the
 // named player's second received line beside the EventType line. Every ruled word has a route (builder, 331 Q3:
@@ -570,7 +587,7 @@ function applyGameNightMoments_(ctx) {
       } else if (routeKey === 'hook') {
         // a story-seeding word with no second citizen line (off-season): the row's EventType line is already written above
       } else {
-        write(ri, SPORTS_TRIGGER_TAGS_[routeKey], pick(SPORTS_TRIGGER_POOLS_[routeKey]), SPORTS_TRIGGER_TAGS_[routeKey] + tagTail);
+        write(ri, SPORTS_TRIGGER_TAGS_[routeKey], sportLineFor_(pick(SPORTS_TRIGGER_POOLS_[routeKey]), team), SPORTS_TRIGGER_TAGS_[routeKey] + tagTail);
         counts.trigger++;
       }
     }
@@ -606,7 +623,7 @@ function applyGameNightMoments_(ctx) {
         if (!teams.hasOwnProperty(tm) || !signed[tm]) continue;
         var cls = signed[tm];
         var who = isStaff ? 'staff' : 'fan';
-        write(rr, SPORTS_WEEK_TAG_[cls], pick(SPORTS_WEEK_POOLS[who][cls]),
+        write(rr, SPORTS_WEEK_TAG_[cls], sportLineFor_(pick(SPORTS_WEEK_POOLS[who][cls]), tm),
           SPORTS_WEEK_TAG_[cls] + '|source:sports|' + who + 'Week|team:' + tm + '|week:' + cls);
         counts[who]++;
         if (!reach[tm]) reach[tm] = { staff: 0, fan: 0 };

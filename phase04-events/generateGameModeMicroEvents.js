@@ -31,6 +31,16 @@ function mulberry32GameMode_(seed) {
   };
 }
 
+// engine.372: the baseball words in the player pools below, as an Oaks (basketball) player lives them
+var OAKS_MICRO_LINES_ = {
+  "spent downtime away from the ballpark": "spent downtime away from the arena",
+  "stepped away from baseball briefly": "stepped away from basketball briefly",
+  "participated in clubhouse conversations": "participated in locker-room conversations",
+  "brought infectious energy to the clubhouse": "brought infectious energy to the locker room",
+  "provided steady presence in the clubhouse": "provided steady presence in the locker room",
+  "worked on something beyond the baseball field": "worked on something beyond the basketball court"
+};
+
 function generateGameModeMicroEvents_(ctx) {
   // Phase 42 §5.6: SL read/mutate via shared ctx.ledger; commit at Phase 10.
   // Was: queueRangeIntent_ on full SL range (cohort B). Now: collapsed into
@@ -54,6 +64,7 @@ function generateGameModeMicroEvents_(ctx) {
   var iMED = idx("MED (y/n)");
   var iCIV = idx("CIV (y/n)");
   var iRole = idx("RoleType");
+  var iEmployerMicro = idx("EmployerBizId"); // engine.372: an Oaks player reads the pools in basketball
   var iStatus = idx("Status");
   var iLife = idx("LifeHistory");
   var iLastUpd = (idx("LastUpdated") >= 0) ? idx("LastUpdated") : idx("Last Updated");
@@ -544,8 +555,13 @@ function generateGameModeMicroEvents_(ctx) {
       continue;
     }
     primaryTag = writtenTag;
+    // engine.372 (builder 2026-11-29: "make sure oaks is a basketball team and A's and baseball team in their
+    // events"): the player pools are written in the A's game; an Oaks player (employer of record BIZ-00074, the pair
+    // applyGameNightMoments reads) reads them in basketball's. Text only, after the pick and the dial read.
+    var lineText = (iEmployerMicro >= 0 && String(row[iEmployerMicro] || "").trim() === "BIZ-00074" &&
+      Object.prototype.hasOwnProperty.call(OAKS_MICRO_LINES_, picked.text)) ? OAKS_MICRO_LINES_[picked.text] : picked.text;
     var stamp = inWorldStamp_(ctx);
-    var line = stamp + " — [" + primaryTag + "] " + picked.text;
+    var line = stamp + " — [" + primaryTag + "] " + lineText;
 
     var existing = row[iLife] ? row[iLife].toString() : "";
     row[iLife] = existing ? existing + "\n" + line : line;
@@ -560,7 +576,7 @@ function generateGameModeMicroEvents_(ctx) {
         popId,
         '',
         primaryTag,
-        picked.text,
+        lineText,
         '',
         cycle
       ]);
@@ -572,7 +588,7 @@ function generateGameModeMicroEvents_(ctx) {
       name: (first + " " + last).trim(),
       citizenType: citizenType,
       primaryTag: primaryTag,
-      text: picked.text,
+      text: lineText,
       tags: mergeTags(picked.tags || [], ["citizenType:" + citizenType]),
       cycle: cycle
     });

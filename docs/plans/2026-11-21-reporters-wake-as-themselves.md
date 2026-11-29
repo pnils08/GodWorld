@@ -172,6 +172,16 @@ Keep: the ten methods as his own craft (he picks), rate arithmetic, sourcing (ev
 3. **Morning model.** Today DeepSeek v4 flash plans, Sonnet 5.5 writes. Mold: Sonnet for W1. Call: Sonnet?
 - To remove when wired: the code-picked subject and peers, approach + roomIsYours, the MARBURY STANCE block and the bag paste in `cron-desk-writer.js`, the package purpose's "the memo is the proof" framing beyond his job line.
 
+
+**Tanya Cruz's wake today (read 2026-11-29 overnight tick, C115–C117) and the builder's three calls (drafted, nothing wired):** draft seat file `.claude/agents/tanya-cruz/SEAT.draft.md`.
+- Who she is: row POP-00014, born 2003, Oakland, Laurel, "Sideline Reporter"; **CitizenBio empty**. IDENTITY: "Sideline / Clubhouse … first-person dispatch", bag `docs/media/TANYA_SIDELINE_BAG.md` (ten modes). Voice Essence: "Started as a team social media intern … files dispatches … her copy reads like a very smart text message" — the intern line is in no published piece found. No archived profile. Canon: Tribune pieces under her byline from about C92 (canon search: C107, C110 and later).
+- Code-picked today: `buildTanyaSlice` scores feed rows (clubhouse words +20, stats +12, names +8) and hands the top 8 as candidates, a TANYA_APPROACH paragraph and "Clubhouse SET is authorized" colour room; package purpose "the room itself is allotted hallucination"; sourcing `named` (she interviews the feed's people). Tools: canon_recall only (not a writer-tools seat). Models: DeepSeek v4 flash plans and interviews, Grok 4.3 writes.
+- Pieces: C115 Keane's retirement (Keane, Dillon quoted), C116 Dillon's undecided future outside Seymour's office (Paulson, Seymour quoted), C117 Aitken to Colorado through Quintero at his locker (Quintero quoted; "the hometown kid" — the wrong Aitken origin the builder named 2026-11-29). Same Aitken PRESS quote as Ines and the Pulse.
+1. **Bio.** The row's bio is empty. Call: write her deep history — the social-media-intern start (voice file, never printed) — or leave it to what her pieces have built?
+2. **Beat line + record.** "The A's from the clubhouse — the room after the game, the manager's door, who stayed and who left first, and what the players say when you ask." Record: every A's row on the feed (C113 3, C114 5, C115 4, C116 6, C117 4), unranked; she picks whom to ask (named sourcing stays: she interviews). Seven of her bag's ten modes kept as her own ways. Calls: A's only, or the Oaks clubhouse too? Writer tools on (she has canon_recall only today)?
+3. **Morning model.** Today DeepSeek plans and interviews, Grok 4.3 writes. Mold: Grok for W1 — but pipeline.119 holds a ruling on Grok seats' wake 1 going to Haiku. Call: Grok, or the pipeline.119 answer?
+- To remove when wired: the scored candidate list, TANYA_APPROACH, the colour-room line, the package's "allotted hallucination" purpose, the bag paste.
+
 ## Acceptance
 
 1. Sharon's live writer prompt holds only the five parts above — proven by the printed prompt of her first live wake after the switch.
@@ -214,6 +224,8 @@ Keep: the ten methods as his own craft (he picks), rate arithmetic, sourcing (ev
 
 
 ## Changelog
+
+- 2026-11-29 (overnight tick) — Tanya read and drafted: three calls under her section (bio empty; morning model waits on pipeline.119), `SEAT.draft.md` added; nothing wired.
 
 - 2026-11-29 (overnight tick) — Marbury read and drafted: three calls under his section (bio conflicts with the row: born 1984 vs 1994), `SEAT.draft.md` added; nothing wired.
 

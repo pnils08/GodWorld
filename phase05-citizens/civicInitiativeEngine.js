@@ -104,6 +104,55 @@ function initiativeVoted_(status, mayoralAction, policyDomain) {
 }
 var BOARD_OUSD_SEAT_RE_ = /^BOARD-OUSD-([1-7])$/;
 
+// civic.51 — the words and numbers this engine reads off a tracker row.
+// Status: every value this file writes or tests. Type: every value the vote
+// trigger routes (blank = vote). A Cycle cell is blank, `-` (the Sunday fold's
+// "none"), or a whole number of 0 or more.
+var CIVIC_TRACKER_STATUS_ = { 'proposed': 1, 'active': 1, 'pending-vote': 1, 'delayed': 1, 'visioning-complete': 1,
+  'passed': 1, 'failed': 1, 'vetoed': 1, 'override-passed': 1, 'override-failed': 1, 'resolved': 1, 'inactive': 1 };
+var CIVIC_TRACKER_OPEN_STATUS_ = { 'proposed': 1, 'active': 1, 'pending-vote': 1, 'delayed': 1, 'visioning-complete': 1 };
+var CIVIC_TRACKER_TYPE_ = { 'vote': 1, 'council-vote': 1, 'grant': 1, 'federal-grant': 1, 'external': 1, 'visioning': 1, 'input': 1 };
+
+/** A Cycle cell: { ok, n }. Blank and `-` are no date (n 0). Anything not a whole number >= 0 is not ok. */
+function civicCycleCell_(cell) {
+  if (cell === null || cell === undefined) return { ok: true, n: 0 };
+  if (typeof cell === 'number') return (isFinite(cell) && cell >= 0 && Math.floor(cell) === cell) ? { ok: true, n: cell } : { ok: false, n: 0 };
+  if (typeof cell !== 'string') return { ok: false, n: 0 };   // a Date (a sheet that auto-formatted the cell), a boolean
+  var t = cell.trim();
+  if (t === '' || t === '-') return { ok: true, n: 0 };
+  if (!/^[0-9]+$/.test(t)) return { ok: false, n: 0 };
+  return { ok: true, n: Number(t) };
+}
+
+/**
+ * Every tracker cell the main loop cannot read, as `INIT-0xx: Column "value"` strings.
+ * A row with no id and no name is the used range's blank tail and is skipped, as in
+ * the loop. Type is checked only on a row still ahead of its vote — a voted row's
+ * Type is never routed again (INIT-007 reads `program`, passed).
+ */
+function civicTrackerUnreadable_(rows, ix) {
+  var bad = [];
+  var show = function (v) { return '"' + String(v === null || v === undefined ? '' : v) + '"'; };
+  for (var v = 0; v < rows.length; v++) {
+    var row = rows[v];
+    var id = String(row[ix.id] == null ? '' : row[ix.id]).trim(), nm = String(row[ix.name] == null ? '' : row[ix.name]).trim();
+    if (!id && !nm) continue;
+    var key = id || nm;
+    var st = String(row[ix.status] == null ? '' : row[ix.status]).trim().toLowerCase();
+    if (!CIVIC_TRACKER_STATUS_[st]) bad.push(key + ': Status ' + show(row[ix.status]));
+    if (!civicCycleCell_(row[ix.voteCycle]).ok) bad.push(key + ': VoteCycle ' + show(row[ix.voteCycle]));
+    if (CIVIC_TRACKER_OPEN_STATUS_[st]) {
+      var ty = String(row[ix.type] == null ? '' : row[ix.type]).trim().toLowerCase();
+      if (ty && !CIVIC_TRACKER_TYPE_[ty]) bad.push(key + ': Type ' + show(row[ix.type]));
+    }
+    if (st === 'vetoed' && ix.overrideVoteCycle >= 0) {
+      var oc = civicCycleCell_(row[ix.overrideVoteCycle]);
+      if (!oc.ok || oc.n < 1) bad.push(key + ': vetoed with OverrideVoteCycle ' + show(row[ix.overrideVoteCycle]));
+    }
+  }
+  return bad;
+}
+
 /**
  * Main entry point - process initiatives for current cycle
  */
@@ -260,6 +309,23 @@ function runCivicInitiativeEngine_(ctx) {
   var examined = 0;   // rows entering the loop
   var inScope = 0;    // rows still in an open lifecycle (past the skip gates)
 
+  // civic.51 (builder 2026-11-29: "stop letting the engine run with broken logic ...
+  // the code fails the sim and the engine should crash on shit like that"): a
+  // tracker cell this engine cannot read stops the phase, before any row is touched.
+  // Each of these used to fall through every test below with no line written — a
+  // Status with a stray space or an unknown word matched nothing, a VoteCycle typed
+  // as `C118` read as undated, a Type outside the list was voted as a council bill
+  // and then skipped the veto and the stage step. The throw lands on Engine_Errors
+  // (safePhaseCall_) naming every bad cell; no vote is held that fire until the
+  // cell is right.
+  var badCells = civicTrackerUnreadable_(rows, {
+    id: iID, name: iName, status: iStatus, type: iType, voteCycle: iVoteCycle, overrideVoteCycle: iOverrideVoteCycle
+  });
+  if (badCells.length) {
+    throw new Error('civicInitiativeEngine: Initiative_Tracker has ' + badCells.length +
+                    ' cell(s) the engine cannot read — no initiative processed this fire: ' + badCells.join(' | '));
+  }
+
   for (var r = 0; r < rows.length; r++) {
     var row = rows[r];
 
@@ -275,9 +341,9 @@ function runCivicInitiativeEngine_(ctx) {
     if (!initId && !name) continue;
 
     examined++;
-    var type = (row[iType] || 'vote').toString().toLowerCase();
-    var status = (row[iStatus] || '').toString().toLowerCase();
-    var voteCycle = Number(row[iVoteCycle]) || 0;
+    var type = (row[iType] || 'vote').toString().trim().toLowerCase() || 'vote';
+    var status = (row[iStatus] || '').toString().trim().toLowerCase();
+    var voteCycle = civicCycleCell_(row[iVoteCycle]).n;
     var voteReq = row[iVoteReq] || '5-4';
     var projection = row[iProjection] || '';
     var leadFaction = row[iFaction] || '';
@@ -399,6 +465,22 @@ function runCivicInitiativeEngine_(ctx) {
     // the row turned `active` on its vote date and the date was behind it for
     // good (INIT-009, VoteCycle 118). Exact date only: an undated proposal
     // (voteCycle 0) and a future date are untouched.
+    // An overdue date is held at the first fire that sees it: the proximity ladder
+    // took any date within three Cycles, behind as well as ahead, so a row dated
+    // C117 met at C118 turned `active` and never voted; an `active` / `pending-vote`
+    // row whose date had passed sat the same way. The date is rewritten to the fire
+    // that holds the vote and the note keeps the date it was owed.
+    if ((status === 'proposed' || status === 'active' || status === 'pending-vote') && voteCycle > 0 && voteCycle < cycle) {
+      if (iNotes >= 0) {
+        var owedNotes = row[iNotes] || '';
+        row[iNotes] = owedNotes + (owedNotes ? '\n' : '') + 'Cycle ' + cycle + ': vote dated C' + voteCycle + ' was not held — held now.';
+      }
+      Logger.log('civicInitiativeEngine: ' + initId + ' ' + status + ' with VoteCycle ' + voteCycle + ' behind this fire (C' + cycle + ') — overdue vote held now');
+      row[iVoteCycle] = cycle;
+      voteCycle = cycle;
+      rows[r] = row;
+      updated = true;
+    }
     if (status === 'proposed' && voteCycle > 0 && voteCycle === cycle) {
       row[iStatus] = 'pending-vote';
       status = 'pending-vote';
@@ -540,7 +622,7 @@ function runCivicInitiativeEngine_(ctx) {
     }
     
     // Auto-advance status based on cycle proximity
-    if (status === 'proposed' && voteCycle > 0 && (voteCycle - cycle) <= 3) {
+    if (status === 'proposed' && voteCycle > cycle && (voteCycle - cycle) <= 3) {
       row[iStatus] = 'active';
       row[iLastUpdated] = ctx.now;
       rows[r] = row;
@@ -561,13 +643,19 @@ function runCivicInitiativeEngine_(ctx) {
   // Separate loop for override votes (vetoed initiatives scheduled this cycle)
   for (var r = 0; r < rows.length; r++) {
     var row = rows[r];
-    var status = (row[iStatus] || '').toString().toLowerCase();
+    var status = (row[iStatus] || '').toString().trim().toLowerCase();
 
     // Only process vetoed initiatives with override scheduled this cycle
     if (status !== 'vetoed') continue;
 
-    var overrideVoteCycle = Number(row[iOverrideVoteCycle]) || 0;
-    if (overrideVoteCycle !== cycle) continue;
+    // A vetoed row always carries its override date (civicTrackerUnreadable_ stops
+    // the phase otherwise); a date already behind the fire is held now, not skipped
+    // for good.
+    var overrideVoteCycle = civicCycleCell_(row[iOverrideVoteCycle]).n;
+    if (overrideVoteCycle > cycle) continue;
+    if (overrideVoteCycle < cycle) {
+      Logger.log('civicInitiativeEngine: override dated C' + overrideVoteCycle + ' behind this fire (C' + cycle + ') — held now: ' + (row[iName] || ''));
+    }
 
     var name = row[iName] || 'Unknown Initiative';
     // civic.43 Task 3: the council cannot override on an education row — the board
@@ -1407,6 +1495,8 @@ function resolveCouncilVote_(ctx, row, header, councilState, sentiment, swingInf
     status: passed ? 'passed' : 'failed',
     outcome: passed ? 'PASSED' : 'FAILED',
     voteCount: voteCount,
+    yesVotes: yesVotes,   // civic.51: the veto roll reads the margin from these two;
+    noVotes: noVotes,     // only the `6-3` string was returned, so the margin was NaN
     swingVoters: allVoteResults,
     swingVoted: (swingVoterResults.length > 0 && swingVoterResults[0]) ? swingVoterResults[0].vote : null,  // Legacy field
     consequences: '',
@@ -2715,6 +2805,13 @@ function checkMayoralVeto_(ctx, row, header, voteResult, rng) {
 
   var mayorFaction = (councilState.mayor.faction || '').trim().toUpperCase();
   var mayorApproval = councilState.mayor.approval || 65;  // Default if not set
+  // civic.51: the margin was NaN on every council pass since the veto was written
+  // (the result carried the count as a string only), so the wide-margin deterrent
+  // below never applied. A result without both counts stops the phase.
+  if (!voteResult || typeof voteResult.yesVotes !== 'number' || typeof voteResult.noVotes !== 'number' ||
+      !isFinite(voteResult.yesVotes) || !isFinite(voteResult.noVotes)) {
+    throw new Error('civicInitiativeEngine.checkMayoralVeto_: vote result carries no yes/no counts (' + name + ')');
+  }
   var voteMargin = voteResult.yesVotes - voteResult.noVotes;
 
   // Extract public support if available (will be used in Week 2 town halls)

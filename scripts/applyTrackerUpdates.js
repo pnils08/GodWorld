@@ -279,7 +279,12 @@ function normalizeTrackerWrite(trackerUpdates, currentRow, cycle, opts) {
   if (finalPhase === 'vote-scheduled' && (!unvoted || voteStaging)) {
     const emittedVote = tu.VoteCycle != null ? String(tu.VoteCycle).trim() : '';
     const curVote = cur.VoteCycle != null ? String(cur.VoteCycle).trim() : '';
-    if (emittedVote) setField('VoteCycle', tu.VoteCycle);
+    // civic.51: an emitted date is a whole Cycle after this one or it is not written —
+    // `C118` landed verbatim and the engine read it as undated. A refused date falls
+    // to the stamp below, as if none was emitted.
+    const voteN = /^[0-9]+$/.test(emittedVote) ? Number(emittedVote) : NaN;
+    if (emittedVote && !(voteN > cycle)) warnings.push(`VoteCycle "${tu.VoteCycle}" is not a Cycle after ${cycle} — NOT written.`);
+    if (voteN > cycle) setField('VoteCycle', voteN);
     else if (!curVote || curVote === '-') setField('VoteCycle', cycle + 1);
     if (updates.NextActionCycle === undefined && tu.NextActionCycle === undefined) setField('NextActionCycle', cycle + 1);
   }

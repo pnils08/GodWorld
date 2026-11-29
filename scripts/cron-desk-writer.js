@@ -1104,7 +1104,11 @@ async function toolCanonRecall(input, cycleNow) {
   const STOP = new Set(['the', 'and', 'for', 'with', 'from', 'that', 'this', 'about', 'what', 'where', 'into', 'over']);
   const terms = Array.from(new Set(q.toLowerCase().split(/[^a-z0-9']+/).filter(t => t.length >= 3 && !STOP.has(t))));
   const need = terms.length <= 3 ? terms.length : Math.ceil(terms.length * 0.6);
-  const seen = new Set(), out = [];
+  // pipeline.121 task 3 (agy 2026-11-29 F2): an initial is part of the name. "T. Jerome" is a Jerome whose first
+  // name starts with T — Selena's C117 query matched Jerome Lindqvist and Jerome Banks once the T was dropped.
+  const initialed = Array.from(q.matchAll(/(?:^|[\s,(])([A-Z])\.?\s+([A-Z][A-Za-z'’-]{2,})/g))
+    .map(m => new RegExp('\\b' + m[1] + '[A-Za-z\'’-]*\\.?\\s+' + m[2].replace(/[’']/g, '[’\']') + '\\b'));
+  const seen = new Set(), seenText = new Set(), out = [];
   for (const x of raw || []) {
     const m = x.metadata || {};
     const title = String(m.title || x.title || '');
@@ -1124,10 +1128,20 @@ async function toolCanonRecall(input, cycleNow) {
     if ((text.match(/[A-Za-z]/g) || []).length < 80) continue;                 // skip rule-line and header-only chunks
     const low = text.toLowerCase();
     if (terms.length && terms.filter(t => low.includes(t)).length < need) continue;   // nearest-neighbour noise, not coverage
+    if (initialed.some(re => !re.test(text))) continue;                       // the initial does not fit the name printed
     seen.add(x.documentId);
+    // one piece stored twice (the archive copy and the supplemental) takes one slot
+    const sig = low.replace(/[^a-z0-9]+/g, ' ').trim().slice(0, 200);
+    if (seenText.has(sig)) continue;
+    seenText.add(sig);
+    // the hit reads from just before the query's first appearance, not from the chunk's opening line: Hal's C117
+    // recall of his own Aitken piece stopped at "He won the Nat" before Aitken's words. 800 x 6 sits inside the 5000 cap.
+    const anchor = terms.slice().sort((a, b) => b.length - a.length).map(t => low.indexOf(t)).find(i => i >= 0);
+    const from = text.length > 800 && anchor > 250 ? Math.min(anchor - 250, text.length - 800) : 0;
+    const excerpt = (from > 0 ? '… ' : '') + text.slice(from, from + 800) + (from + 800 < text.length ? ' …' : '');
     const kind = m.source === 'saturday-sweep' ? 'daily' : (m.type || 'piece');
     const by = m.source === 'saturday-sweep' && m.byline ? ' · ' + m.byline : '';
-    out.push('[' + (c != null ? 'C' + c : 'earlier') + ' · ' + kind + by + '] ' + text.slice(0, 520));
+    out.push('[' + (c != null ? 'C' + c : 'earlier') + ' · ' + kind + by + '] ' + excerpt);
     if (out.length >= 6) break;
   }
   if (!out.length) return 'No published piece from before C' + now + ' came back for "' + q + '". That is not proof the paper never covered it (an empty answer can also be a failed lookup) — do not write that it did not.';

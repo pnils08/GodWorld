@@ -25,8 +25,8 @@ pointers:
 |---|------|-------|--------|
 | 1 | Compiled edition carries prose only: `cron-saturday-run.js` edition body joins `readerCopy(e.text)`; per-article metadata still built from the whole text. Verified by assembling C117's body to the scratchpad (no publish replay) and by `cronSaturdayRun.test.js`. Forward-only: C117's published copies stay | rb | done (code-read; test held on the test guard) |
 | 2 | `toolSheetRead` with no `match` returns the header plus the newest rows on append-ordered tabs, note says which rows; check the tab allow-list first. Test: Hal's C117 `Oakland_Sports_Feed` call returns C117 rows, not C30 | rb | done (code-read; replay held on the spend guard) |
-| 3 | `toolCanonRecall`: an initial + surname query requires the initial on the matched name ("T. Jerome" never matches Jerome Lindqvist); duplicate copies of one piece take one slot; the hit text reaches the quote (longer slice or window round the match, within the result cap). Test: Selena's and Hal's C117 traces | rb | not started |
-| 4 | INTAKE names: find why Rachel's quoted officials stage as `mentioned` and Hal's Aitken piece stages with no NAMES (the matcher reads as if it should pass — prove the cause before changing it). Any added name resolves against the ledger by name, never a model-supplied ID | rb | not started |
+| 3 | `toolCanonRecall`: an initial + surname query requires the initial on the matched name ("T. Jerome" never matches Jerome Lindqvist); duplicate copies of one piece take one slot; the hit text reaches the quote (longer slice or window round the match, within the result cap). Test: Selena's and Hal's C117 traces | rb | done (replayed live: "T. Jerome" is a stated miss; Aitken hits open at the query) |
+| 4 | INTAKE names: find why Rachel's quoted officials stage as `mentioned` and Hal's Aitken piece stages with no NAMES (the matcher reads as if it should pass — prove the cause before changing it). Any added name resolves against the ledger by name, never a model-supplied ID | rb | dropped (replayed: Rachel's piece predates the 11-25 matcher fix and passes today; Hal's and Selena's sidecars carry the ledger floor's names, which is what Saturday and Citizen_Media_Usage read) |
 | 5 | W2 Sheets 429: retry the Sheets read with backoff, not the quote pass (a re-run interview writes a citizen's record twice). Test: injected 429 | rb | not started |
 | 6 | `cronFeedback.js` counts every graded run of the week (reads `reward-loop-c{N}.jsonl`), so a seat that fails four days shows four. Test: `cronFeedback.test.js` + C117 file | rb | not started |
 
@@ -62,6 +62,8 @@ pointers:
 - F5 the four seats with no seat file (Tanya, Simon, Selena, Marbury) — next job after this one, on the builder's word above. agy's note that Marbury lacks tools is wrong: he has writerTools.
 
 ## Changelog
+
+- 2026-11-29 — Task 3: initial must fit the printed name, one slot per stored piece, 800-char excerpt opening just before the query term. Replayed on the live archive. Task 4 dropped on replay evidence; held: a profile's subject credited `mentioned` (Hal's Aitken), a role call.
 
 - 2026-11-29 — Task 1: edition body built by `editionBody()` through `readerCopy`. Task 2: `Oakland_Sports_Feed` and `Transit_Metrics` read newest rows first within the 6000-char budget. Both code-read; tests and replays wait on the guards.
 

@@ -43,7 +43,9 @@ const REPAIR_CHROME = [
   { id: 'approved-quote-narration', re: /\b(?:using|sticking to|adhering to|keeping to|repeating|quoting) (?:the )?(?:exact (?:words|wording) (?:from|of) )?(?:his|her|their|its|the) (?:approved|authorized) (?:statement|quote|wording)\b/i },
   { id: 'unapproved-quotes-removed', re: /unapproved quotes removed/i },
   { id: 'no-fabricated-speech', re: /no fabricated speech/i },
-  { id: 'packet-narration', re: /\bthe Packet does not\b/i },
+  { id: 'packet-narration', re: /\bthe Packet (?:does not|doesn['’]t|did not|didn['’]t)\b/i },   // Maria C116: "the Packet doesn't tell me"
+  // Luis C117: "... are not evidenced in the packet" — the brief, lower-case, after a record verb
+  { id: 'packet-narration', re: /\b(?:evidenced|established|supplied|given|named|listed|stated|included|shown|carried) (?:in|by) the packet\b/i },
   // pipeline.121 (agy Carmen review #5, builder-approved 2026-11-29): "The positions of the other six seats are not in the
   // Packet" (Carmen C117) passed. The capital P is the reporters' word for their brief; a packet of seeds stays legal.
   { id: 'packet-narration', re: /\b(?:in|from|on|per|by) the Packet\b(?![ \t]+[A-Z])/ },   // "the Packet Store" is a name

@@ -36,6 +36,8 @@ pointers:
 | 9 | Carmen's packet carries every office (the shared 8-fact cap left 5 of 12); her seat file names all 16 askable workers and memory_recall | rb | built; civic slice test |
 | 10 | Packet talk "in/from/on/per/by the Packet" caught (capital P, a following name excluded) | rb | built; contamination test; only Carmen C117 among staged C117/C118 pieces matches |
 | 11 | A seat reporter's question to an official in her pool is a live interview (the office statement still rides as the record) | rb | built; replayed on Carmen's C117 angle: Webb, Okoro, Carter asked with her three questions; wake-package test |
+| 12 | The pieces kept out reach canon: Marbury C115, Luis C116, Jordan C117, Carmen C117 posted once to bay-tribune with the sweep's own doc (articleDoc; one-off script in the session scratchpad). Their reporters' pages already held the filing and the grade (W3) | rb | done 2026-11-29: four 200s, Carmen's piece read back first on its query; no other piece kept out C113–C117 |
+| 13 | Carmen's bug types across the media and worker crons: kept-out (none left C113–C117); tabs promised but refused (Carmen, Luis, Tamsin, Ines — task 8; workers: none, 17 jobs checked); office questions dropped (Luis, Rachel — task 11 covers them); packet talk in print (Luis C117 "evidenced in the packet", Maria C116 "the Packet doesn't" — check widened); shared caps (economic hooks: own then money, 6 — held, see changelog) | rb | built; contamination test |
 
 ## Acceptance
 
@@ -75,6 +77,8 @@ pointers:
 - F5 the four seats with no seat file (Tanya, Simon, Selena, Marbury) — next job after this one, on the builder's word above. agy's note that Marbury lacks tools is wrong: he has writerTools.
 
 ## Changelog
+
+- 2026-11-29 — Builder: "yes add them to canon ... check these bug types carmen had on the rest of the media and worker crons". Four kept-out pieces posted; the sweep check found none other. Packet-talk check widened for two more staged leaks. Held: business-desk's hooks list (seat hooks first, money hooks after, one cap of 6) can starve the money hooks — not seen starving at C117; Citizen_Media_Usage credit for the four backfilled pieces was not written (a past cycle's sheet step re-runs the whole cycle).
 
 - 2026-11-29 — Tasks 7–11 built on the builder's rulings (Carmen review). The four pieces dropped C115–C117 stay out of canon unless the builder asks for a backfill; the daily ingest covers the current cycle only.
 

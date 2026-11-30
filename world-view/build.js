@@ -578,7 +578,17 @@ function chaosRows(cycle) {
   rows.forEach(r => { const tm = /^(\w+)\s+(.+?)(?:\s+\(T(\d)\))?$/.exec(r.target) || []; r.scope = tm[1] || ''; r.id = tm[2] || ''; r.seed = seeds[r.v + '|' + r.id] || ''; });
   return rows;
 }
-const chaosRead = chaosRows(CYCLE), chaosElsewhere = [];
+// governance.63 Task 7: the tab itself, from the beat dump, when the dump carries it and is at this cycle. The summary
+// scrape above stays as the fallback for a dump made before the tab was added.
+function chaosRowsFromDump(cycle) {
+  const f = BEATS + 'Chaos_Cars.jsonl';
+  let meta = null; try { meta = JSON.parse(fs.readFileSync(BEATS + 'meta.json', 'utf8')); } catch (e) { return null; }
+  if (!meta || Number(meta.cycle) !== Number(cycle) || !meta.rows || !('Chaos_Cars' in meta.rows) || !fs.existsSync(f)) return null;
+  return fs.readFileSync(f, 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l)).filter(r => String(r.CycleId) === String(cycle))
+    .map(r => ({ v: String(r.VehicleType || ''), o: String(r.DiceOutcome || ''), scope: String(r.TargetScope || ''), id: String(r.TargetId || ''),
+      metric: String(r.PrimaryMetric || ''), mag: String(r.MetricMagnitude == null ? '' : r.MetricMagnitude), seed: String(r.ChaosNarrativeSeed || '').trim() }));
+}
+const chaosRead = chaosRowsFromDump(CYCLE) || chaosRows(CYCLE), chaosElsewhere = [];
 hoods.forEach(h => { h.chaos = []; });
 (chaosRead || []).forEach(r => {
   const ev = { v: r.v, n: CHAOS_NAMES[r.v] || r.v.replace(/_/g, ' '), o: r.o, scope: r.scope, id: r.id };

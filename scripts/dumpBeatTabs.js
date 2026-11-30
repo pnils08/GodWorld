@@ -89,6 +89,9 @@ const OPTIONAL_TABS = [
   // engine.349 — the dials' own record, for managing their speed (not a desk's beat)
   'Dial_Moves',               // this Cycle's movers: POPID · Dial · From · To · Change · bands · Felt · Why (the tab is replaced each Cycle; the dump keeps each week)
   'Dial_Pulse',               // one row a Cycle: citizens moved, bands crossed, all-middle, up / down per dial
+  // governance.63 Task 7 — the chaos cars' own record. Until this its readers (the Oakland week page, the transit
+  // slice) parsed the world summary's markdown table for it: a reworded heading or column there emptied them.
+  'Chaos_Cars',               // CycleId · VehicleType · TargetScope · TargetId · TargetTier · DiceOutcome · PrimaryMetric · MetricMagnitude · ChaosNarrativeSeed (cumulative; readers filter CycleId)
 ];
 // civic.47 pilot: the applied-action journal is a proposed new tab. Do not
 // query it on ordinary dumps until Claude has installed the exact schema.

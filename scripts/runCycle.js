@@ -68,6 +68,10 @@ function postFireGate(d, cycle, buildWords) {
     && /^vote-(scheduled|ready)$/i.test(String(r.ImplementationPhase || '').trim()));
   const allStale = stale.concat(staleOv);
   if (allStale.length) notes.push(`voted at C${cycle} with the phase still ahead of the vote: ${allStale.map(r => `${r.InitiativeID} ${r.Status}/${r.ImplementationPhase}`).join(', ')} — city hall reads the phase`);
+  // a renewal vote dated this Cycle or earlier with no outcome written: city hall keeps printing 'renewal vote C<N>' (buildCivicOfficeSlice.js renewalStampText)
+  const renew = d.initiatives.filter(r => /^\d+$/.test(String(r.RenewalVoteCycle == null ? '' : r.RenewalVoteCycle).trim()) && Number(r.RenewalVoteCycle) >= 1
+    && Number(r.RenewalVoteCycle) <= cycle && !String(r.RenewalOutcome == null ? '' : r.RenewalOutcome).trim());
+  if (renew.length) notes.push(`renewal vote dated C${cycle} or earlier with no outcome: ${renew.map(r => `${r.InitiativeID} C${r.RenewalVoteCycle}`).join(', ')}`);
   // A row whose next action is dated before this Cycle: city hall did not act on it at its last run. Dated this Cycle is the
   // normal state on a fire Sunday (C118: all eight passed rows read 118, the work this Sunday's chain is about to do), though
   // city hall's clock (buildCivicOfficeSlice.js trackerClock) words both as past-due.

@@ -46,6 +46,8 @@ Gridiron Analytics' Sunday pull (pipeline.111, builder 2026-11-24: "every Sunday
 - **Build words in Notes** (the queue and pending `Intake` rows): NOT READY — the door writes Notes into the citizen's log line and LifeHistory cell. "builder" as a trade passes; "the builder", "(builder …", a terminal or helper name, a row id, a session id do not.
 - **Time budget:** NOT READY when the checkpoint gate is not armed (`wallBudgetMs`, `tailReserveMs`, `checkpointSaveMs` all above 0), a bench key is set (`checkpointForce`, `checkpointFaultAt`), or a log trim is due with the reserve under 150000.
 - **Initiative_Tracker:** the vote engine's own cell check is loaded and run; a row it cannot read sits out the fire (warning, named).
+- **Settings a fire throws on:** `cycleCount` must be C{XX−1}; the approval dials are read through the engine's own loader. Either wrong is NOT READY.
+- **Sports weeks, folded:** the engine's own weekly fold is run per franchise — two weekly rows where either is a no-games week is NOT READY (the C109 case).
 - **Coverage rows:** a Domain the engine has no rule for, a Rating that is not a number or is outside -5..5 (warning, named).
 
 **Gate:** READY → proceed. NOT READY → stop and fix. An input tab that could not be read is NOT READY (governance.63), not a warning — re-run. The step's detail carries every team's card line (`Oaks: no players in the folder, tab not written` included) and the count of cards the reader skipped.

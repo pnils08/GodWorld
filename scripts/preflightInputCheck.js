@@ -238,6 +238,16 @@ async function main() {
         notReady = true;
       } else {
         lines.push('[x] Sports Feed weeks: every WeekRecord cell passes the engine validator');
+        // Row by row is not the whole test: the casino folds a franchise's weekly rows together (sportsWeeklyResult_), and
+        // two reports for one franchise where either is a no-games week throw 'duplicate WeekRecord' at the fire (C109,
+        // three of them). The engine's own fold is run here; the franchise match is casinoTeamsMatch_ (casinoLedgerEngine.js:131).
+        const { sportsWeeklyResult_ } = require('../utilities/sportsWeekRecord.js');
+        const teamIs = { as: (t) => { const x = String(t || '').toLowerCase(); return !!x && (x.indexOf("a's") >= 0 || x.indexOf('athletics') >= 0 || x.indexOf(' as') >= 0 || x === 'as' || x.indexOf("a'") >= 0); },
+          oaks: (t) => String(t || '').toLowerCase().indexOf('oaks') >= 0 };
+        const entries = rows.map(r => ({ teamsUsed: r.TeamsUsed, weekRecord: r.WeekRecord, eventType: r.EventType, cycle: target }));
+        const foldRejects = [];
+        for (const f of Object.keys(teamIs)) { try { sportsWeeklyResult_(entries, teamIs[f]); } catch (e) { foldRejects.push(`${f}: ${e.message}`); } }
+        if (foldRejects.length) { lines.push(`[ ] Sports Feed weeks: the engine will refuse the week when it folds a franchise's rows — ${foldRejects.join('; ')}`); notReady = true; }
       }
       // ── G-PF26 (S407): NamesUsed resolution at pre-flight ──
       // C105 `Oakland_Sports_Feed!E212` carried two stacked defects in one cell:
@@ -442,6 +452,18 @@ async function main() {
     if (trimDue && !(reserve >= TRIM_RESERVE_MS)) bad.push(`the log trim is due and tailReserveMs is ${Number.isFinite(reserve) ? reserve : 'not set'} — under ${TRIM_RESERVE_MS} the trim can run past the wall`);
     for (const b of bad) lines.push(`[ ] Time budget: ${b} (NOT READY; these are the builder's dials)`);
     if (bad.length) notReady = true;
+    // Two more settings a fire throws on. The clock: Phase 1 stops the fire unless cycleCount is the Cycle before the one
+    // admitted (godWorldEngine2.js assertFireConfigLoaded_). The approval dials: getApprovalStateConfig_
+    // (updateCivicApprovalRatings.js:118) throws on a missing or out-of-range key — the engine's own function is loaded and run.
+    const cc = cfg('cycleCount');
+    if (cc !== target - 1) { lines.push(`[ ] World_Config: cycleCount reads ${cc} — a fire now would be C${cc + 1}, not C${target} (NOT READY)`); notReady = true; }
+    try {
+      const vmCtx = {}; require('vm').createContext(vmCtx);
+      require('vm').runInContext(fs.readFileSync(path.join(__dirname, '..', 'phase05-citizens', 'updateCivicApprovalRatings.js'), 'utf8'), vmCtx);
+      const conf = {}; for (const r of cfgRows.slice(1)) if (String(r[0] || '').trim()) conf[String(r[0]).trim()] = r[1];
+      vmCtx.getApprovalStateConfig_({ config: conf });
+      lines.push(`[x] World_Config: cycleCount ${cc}; the approval dials read whole`);
+    } catch (e) { lines.push(`[ ] World_Config: ${e.message} — the approval pass throws on it at the fire (NOT READY)`); notReady = true; }
   }
 
   // ── Step 5: Initiative Tracker ──

@@ -1,0 +1,113 @@
+{
+  "cycle": 118,
+  "steps": {
+    "1": {
+      "ok": true,
+      "outcome": "pass",
+      "detail": "READY · As_Player_Data: 52 players written and read back",
+      "at": "2026-11-29T23:55:36.852Z"
+    },
+    "2": {
+      "ok": true,
+      "outcome": "pass",
+      "detail": "no CRITICAL",
+      "at": "2026-11-29T23:55:47.841Z"
+    },
+    "3": {
+      "ok": true,
+      "outcome": "pass",
+      "detail": "Neighborhood_Map max Cycle 118; Engine_Errors 10 rows",
+      "at": "2026-11-30T00:28:47.923Z"
+    },
+    "4": {
+      "ok": true,
+      "outcome": "pass",
+      "detail": "9 patterns; review drafted",
+      "at": "2026-11-30T00:28:59.680Z"
+    },
+    "5": {
+      "ok": true,
+      "outcome": "pass",
+      "detail": "ingested wd-summary cWQ9F54WWWVDRGZn36xeap, wd-snapshot 1M5L1Qx1r4JtF6Rv549Y18",
+      "at": "2026-11-30T00:35:53.397Z"
+    },
+    "6": {
+      "ok": true,
+      "outcome": "pass",
+      "detail": "30 mechanical entries (1 HIGH / 18 MED / 10 LOW)",
+      "at": "2026-11-30T00:32:52.563Z"
+    },
+    "2.5": {
+      "ok": true,
+      "outcome": "pass",
+      "detail": "C117 close CLEAN",
+      "at": "2026-11-29T23:56:00.586Z"
+    },
+    "3.5": {
+      "ok": true,
+      "outcome": "pass",
+      "detail": "Cycle completed, 0 failed phases",
+      "at": "2026-11-30T00:28:50.196Z"
+    },
+    "4.1": {
+      "ok": true,
+      "outcome": "pass",
+      "detail": "engine_review_c118.md",
+      "at": "2026-11-30T00:30:06.174Z"
+    },
+    "5.56": {
+      "ok": true,
+      "outcome": "pass",
+      "detail": "snapshot C118; beats C118, prev C117; roster 633 workers at 84 businesses; world-view NOT ready (check failed) — not gating",
+      "at": "2026-11-30T00:30:34.566Z"
+    },
+    "5.5": {
+      "ok": true,
+      "outcome": "pass",
+      "detail": "neighborhood_texture_c118.md",
+      "at": "2026-11-30T00:31:01.780Z"
+    },
+    "5.55": {
+      "ok": true,
+      "outcome": "pass",
+      "detail": "4 files at c118",
+      "at": "2026-11-30T00:31:05.050Z"
+    },
+    "5.58": {
+      "ok": true,
+      "outcome": "journal",
+      "detail": "journal written, keys match",
+      "at": "2026-11-30T00:31:35.705Z"
+    },
+    "5.6": {
+      "ok": true,
+      "outcome": "pass",
+      "detail": "10 rows written + verified",
+      "at": "2026-11-30T00:31:55.647Z"
+    },
+    "5.7": {
+      "ok": true,
+      "outcome": "pass",
+      "detail": "initiative_tracker.json regenerated",
+      "at": "2026-11-30T00:31:58.439Z"
+    },
+    "5.8": {
+      "ok": true,
+      "outcome": "pass",
+      "detail": "baseContext.cycle 118",
+      "at": "2026-11-30T00:32:01.324Z"
+    },
+    "5.85": {
+      "ok": true,
+      "outcome": "pass",
+      "detail": "canon current",
+      "at": "2026-11-30T00:32:03.640Z"
+    },
+    "6.1": {
+      "ok": true,
+      "outcome": "pass",
+      "detail": "judgment entries in; 1 HIGH; 0 reads owed at C118",
+      "at": "2026-11-30T00:37:11.737Z"
+    }
+  }
+}

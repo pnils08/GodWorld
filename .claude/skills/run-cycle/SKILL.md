@@ -41,7 +41,12 @@ Runner: `node scripts/runCycle.js step 1 {XX}` (runs `gridironCards.js --write-t
 
 Gridiron Analytics' Sunday pull (pipeline.111, builder 2026-11-24: "every Sunday before the cycle"): every team card in the sports folder → `output/gridiron/cards.json` and the `<Team>_Player_Data` tab, written whole and read back. A failed pull does not hold the fire; the step detail names it and last week's record stands.
 
-**The mint queue, its notes, the time budget (governance.63 Task 3):** pre-flight reads `Advancement_Intake1` against the ledger by the door's own rules and says what the fire will do with each row — mint, update, hold (a new citizen missing BirthYear, Neighborhood or RoleType; a warning, the hold is the door's design, named so it is seen before the fire), ambiguous. A Notes cell carrying the build's own words (builder, a terminal's name, a row id) is NOT READY: the door writes Notes into the citizen's life line. It also reads the life log's size and `tailReserveMs`: a trim due with the reserve under 150000 is NOT READY.
+**What pre-flight reads of the fire's inputs (governance.63 Task 3)** — each by the engine's own rule, cited in the script:
+- **Mint queue** (`Advancement_Intake1` against the ledger, the map and Business_Ledger): what the fire will do with each row — mint, update, hold (a new citizen missing BirthYear, Neighborhood or RoleType: a warning, the hold is the door's design), ambiguous, or a family / owner row colliding with a citizen (skipped, cleared). **NOT READY:** a cell the door refuses the whole queue for (a ClockMode outside the four, an off-map Neighborhood, an EmployerBizId not on Business_Ledger).
+- **Build words in Notes** (the queue and pending `Intake` rows): NOT READY — the door writes Notes into the citizen's log line and LifeHistory cell. "builder" as a trade passes; "the builder", "(builder …", a terminal or helper name, a row id, a session id do not.
+- **Time budget:** NOT READY when the checkpoint gate is not armed (`wallBudgetMs`, `tailReserveMs`, `checkpointSaveMs` all above 0), a bench key is set (`checkpointForce`, `checkpointFaultAt`), or a log trim is due with the reserve under 150000.
+- **Initiative_Tracker:** the vote engine's own cell check is loaded and run; a row it cannot read sits out the fire (warning, named).
+- **Coverage rows:** a Domain the engine has no rule for, a Rating that is not a number or is outside -5..5 (warning, named).
 
 **Gate:** READY → proceed. NOT READY → stop and fix. An input tab that could not be read is NOT READY (governance.63), not a warning — re-run. The step's detail carries every team's card line (`Oaks: no players in the folder, tab not written` included) and the count of cards the reader skipped.
 

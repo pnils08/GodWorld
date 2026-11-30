@@ -44,6 +44,11 @@ const sheets = require('../lib/sheets');
 const { resolveFeedNames } = require('./buildWorldSummary');
 
 const SPORTS_SHEET = 'Oakland_Sports_Feed';
+// The build's own words in a cell the engine writes into a citizen's line. Narrow on purpose: "builder" alone is a
+// trade (a home builder, a community builder — agy 2026-11-29, review-g63-task3 #4), so it counts only as the build
+// wrote it at C118: "the builder", "builder 2026-…", "(builder …". Not here: Mike, Claude (names the world has),
+// bench, sandbox (words the world uses).
+const BUILD_WORDS = /\bthe builder\b|\bbuilder\s+20\d\d-|\(builder\b|\bAuthored by\b|\bper user\b|\b(?:research-build|engine-sheet|codex|agy|kimi)\b|\b(?:pipeline|engine|civic|governance|research|infrastructure)\.\d+\b|\bS\d{3}\b/i;
 const INITIATIVE_SHEET = 'Initiative_Tracker';
 const COVERAGE_SHEET = 'Edition_Coverage_Ratings';
 
@@ -304,6 +309,14 @@ async function main() {
     const headless = hhKeys.filter(k => households[k].filter(x => x === 'head').length !== 1);
     lines.push(`[${dead.length || headless.length ? '!' : 'x'}] Citizen Intake: ${pending.length} pending — ${hhKeys.length} household(s) (${hhKeys.reduce((n, k) => n + households[k].length, 0)} members), ${singles} single row(s), ${dead.length} the engine will send to review; ${stuck} already in review`);
     for (const d of dead) lines.push(`      - ${d}`);
+    // The household door copies an Intake row's Notes into the mint queue mid-fire ('Household intake C<N> — "<label>": ' + notes,
+    // processAdvancementIntake.js:3023) and the mint writes them on — the queue check below never sees them.
+    const intakeBuild = pending.filter(r => BUILD_WORDS.test(String(r.Notes || '')));
+    if (intakeBuild.length) {
+      lines.push(`[ ] Citizen Intake: ${intakeBuild.length} pending row(s) carry the build's own words in Notes (NOT READY; reword the cell as the world would say it):`);
+      for (const r of intakeBuild) lines.push(`      - ${String(r.First || '').trim()} ${String(r.Last || '').trim()}: "${String(r.Notes).slice(0, 90)}"`);
+      notReady = true;
+    }
     for (const k of headless) lines.push(`      - household "${k}" needs exactly one head`);
     if (dead.length) warnings.push(`intake rows headed for review (${dead.length})`);
     if (headless.length) warnings.push(`intake household without one head (${headless.length})`);
@@ -320,17 +333,26 @@ async function main() {
   // inside a 60 s reserve. Each rule below is the engine's own, cited; a changed rule there must change here.
   const advQ = await loadSheet('Advancement_Intake1');
   const ledgerQ = advQ.__error ? null : await loadSheet('Simulation_Ledger');
-  if (advQ.__error || ledgerQ.__error) {
-    lines.push(`[!] Mint queue: READ FAILED — ${advQ.__error || ledgerQ.__error}`);
-    readFailed.push(advQ.__error ? 'Advancement_Intake1' : 'Simulation_Ledger');
+  const mapQ = advQ.__error ? null : await loadSheet('Neighborhood_Map');
+  const bizQ = advQ.__error ? null : await loadSheet('Business_Ledger');
+  const qErr = [['Advancement_Intake1', advQ], ['Simulation_Ledger', ledgerQ], ['Neighborhood_Map', mapQ], ['Business_Ledger', bizQ]].find(x => x[1] && x[1].__error);
+  if (qErr) {
+    lines.push(`[!] Mint queue: READ FAILED — ${qErr[0]}: ${qErr[1].__error}`);
+    readFailed.push(qErr[0]);
   } else {
+    // the map's names and child areas, as loadCanonNeighborhoods_ reads them (canonNeighborhoodLoader.js:82, 126: ChildAreas split on ',')
+    const hoodSet = new Set();
+    for (const r of mapQ) { const n = String(r.Neighborhood || '').trim().toLowerCase(); if (n) hoodSet.add(n);
+      for (const c of String(r.ChildAreas || '').split(',')) if (c.trim()) hoodSet.add(c.trim().toLowerCase()); }
+    const bizIds = new Set(bizQ.map(r => String(r.BIZ_ID || '').trim()).filter(Boolean));
+    const CLOCKS = { ENGINE: 1, GAME: 1, CIVIC: 1, MEDIA: 1 };          // MINT_CLOCK_MODES_ (:1947)
+    const EMP_WORDS = { SELF_EMPLOYED: 1, UNTRACKED: 1 };                // ADV_EMPLOYER_SENTINELS_ (:1949)
+    const refusals = []; let collided = 0;
     // normalizeCitizenName_ (phase05-citizens/processAdvancementIntake.js:300)
     const norm = (x) => String(x || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9\s]/g, '').replace(/\s+/g, ' ').trim();
     const nameCount = new Map();
     for (const r of ledgerQ) { const k = norm(r.First) + ' ' + norm(r.Last); nameCount.set(k, (nameCount.get(k) || 0) + 1); }
     const simYear = 2040 + (Math.ceil(target / 52) - 1); // simYearFromCycle_ (phase01-config/advanceSimulationCalendar.js:331)
-    // the build's own words — the same pattern buildWorldSummary.js worldLine_ strips after the fact
-    const BUILD_WORDS = /\b(?:builder|research-build|engine-sheet|(?:pipeline|engine|civic|governance|research|infrastructure)\.\d+)\b/i;
     const queued = advQ.filter(r => String(r.First || '').trim() || String(r.Last || '').trim());
     const held = [], ambiguous = [], buildNotes = []; let mints = 0, updates = 0;
     const seenNew = new Set();
@@ -338,9 +360,27 @@ async function main() {
       const name = `${String(r.First || '').trim()} ${String(r.Last || '').trim()}`.trim();
       const k = norm(r.First) + ' ' + norm(r.Last);
       const hits = nameCount.get(k) || 0;
-      // Notes go into the life line on both arms: 'Added to Simulation_Ledger as Tier N. ' + notes (:1340), 'Intake at Tier N. ' + notes (:1058)
-      if (BUILD_WORDS.test(String(r.Notes || ''))) buildNotes.push(`${name}: "${String(r.Notes).slice(0, 90)}"`);
+      const carried = ['MatchPopId', 'MatchName', 'HouseholdKey', 'OwnerOfBizId'].some(c => String(r[c] || '').trim());
+      // The door's first pass (:851-874) refuses the WHOLE queue — nothing minted, updated or cleared — on any one of
+      // three cells, before a row is touched. A family / household / owner row whose name is already on the ledger is
+      // exempt (the body skips it). "Existing" there is any ledger hit, an ambiguous name included.
+      if (!(hits > 0 && carried)) {
+        const clock = String(r.ClockMode || '').trim();
+        if (clock && !CLOCKS[clock.toUpperCase()]) refusals.push(`${name}: ClockMode "${clock}" is not ENGINE, GAME, CIVIC or MEDIA`);
+        if (hits > 0) {
+          const emp = String(r.EmployerBizId || '').trim();
+          if (emp && !EMP_WORDS[emp.toUpperCase()] && !bizIds.has(emp)) refusals.push(`${name}: EmployerBizId "${emp}" is not on Business_Ledger`);
+        } else {
+          const hd = String(r.Neighborhood || '').trim();
+          if (hd && !hoodSet.has(hd.toLowerCase())) refusals.push(`${name}: neighborhood "${hd}" is not on Neighborhood_Map`);
+        }
+      }
+      // a carried row whose name is already a citizen (or a mint earlier in this queue) is skipped and cleared, nothing written (:930-935)
+      if (carried && (hits === 1 || seenNew.has(k))) { collided++; continue; }
       if (hits > 1) { ambiguous.push(`${name} (${hits} ledger citizens share the name — the row is skipped and cleared, :920)`); continue; }
+      // Notes are written on both arms that remain: an existing citizen's log line ('Intake at Tier N. ' + notes, :1058); a mint's
+      // log line (:1340) and its LifeHistory cell on the ledger ('Promoted to Tier N in Cycle C. ' + notes, :1176)
+      if (BUILD_WORDS.test(String(r.Notes || ''))) buildNotes.push(`${name}: "${String(r.Notes).slice(0, 90)}"`);
       if (hits === 1 || seenNew.has(k)) { updates++; continue; }
       // the hold rule (:1068-1071): BirthYear > 1900, a Neighborhood, and a RoleType unless a minor
       const by = Number(r.BirthYear); const needs = [];
@@ -349,7 +389,12 @@ async function main() {
       if (!String(r.RoleType || '').trim() && !(by > 1900 && simYear - by < 18)) needs.push('RoleType');
       if (needs.length) held.push(`${name} — needs ${needs.join(', ')}`); else { mints++; seenNew.add(k); }
     }
-    lines.push(`[x] Mint queue: ${queued.length} row(s) — ${mints} new citizen(s) complete, ${updates} for a citizen already on the ledger, ${held.length} the door will hold, ${ambiguous.length} ambiguous`);
+    lines.push(`[x] Mint queue: ${queued.length} row(s) — ${mints} new citizen(s) complete, ${updates} for a citizen already on the ledger, ${held.length} the door will hold, ${ambiguous.length} ambiguous, ${collided} family/owner row(s) colliding with a citizen (skipped, cleared)`);
+    if (refusals.length) {
+      lines.push(`[ ] Mint queue: ${refusals.length} cell(s) the door refuses the WHOLE queue for — no row minted, updated or cleared (NOT READY; fix the cell):`);
+      for (const x of refusals) lines.push(`      - ${x}`);
+      notReady = true;
+    }
     if (held.length) {
       lines.push(`[!] Mint queue: ${held.length} new-citizen row(s) will NOT mint at this fire — the door holds an incomplete row (engine.351):`);
       for (const h of [...new Set(held)]) lines.push(`      - ${h}`);
@@ -371,21 +416,32 @@ async function main() {
   // = 12000 rows at the end of the fire) against the reserve the engine keeps for its tail (World_Config tailReserveMs).
   // C118: first trim, 44 s live (83 s on the bench).
   const TRIM_TRIGGER_ROWS = 12000, TRIM_RESERVE_MS = 150000;
-  let logRows = null, cfgRows = null;
-  try { logRows = await sheets.getSheetData('LifeHistory_Log'); cfgRows = await sheets.getSheetData('World_Config'); }
-  catch (e) { lines.push(`[!] Time budget: READ FAILED — ${e.message}`); readFailed.push('LifeHistory_Log / World_Config'); }
-  if (logRows && cfgRows) {
-    const cIdx = logRows[0].indexOf('Cycle');
-    const lastFire = cIdx >= 0 ? logRows.filter(r => Number(r[cIdx]) === prevCycle).length : 0;
-    const now = logRows.length - 1;
-    const reserveRow = cfgRows.find(r => String(r[0]).trim() === 'tailReserveMs');
-    const reserve = reserveRow ? Number(reserveRow[1]) : NaN;
+  let cycCol = null, cfgRows = null;
+  try {
+    // header row, then the one Cycle column — not the whole ~30k-row tab
+    const head = ((await sheets.getSheetData('LifeHistory_Log!1:1'))[0]) || [];
+    let ci = head.indexOf('Cycle'); if (ci < 0) ci = 6;                     // archiveLifeHistory.js falls back to column 7 the same way
+    const letter = String.fromCharCode(65 + ci);
+    cycCol = await sheets.getSheetData(`LifeHistory_Log!${letter}2:${letter}`);
+    cfgRows = await sheets.getSheetData('World_Config');
+  } catch (e) { lines.push(`[!] Time budget: READ FAILED — ${e.message}`); readFailed.push('LifeHistory_Log / World_Config'); }
+  if (cycCol && cfgRows) {
+    const lastFire = cycCol.filter(r => Number(r[0]) === prevCycle).length;
+    const now = cycCol.length;
+    const cfg = (k) => { const row = cfgRows.find(r => String(r[0]).trim() === k); return row ? Number(row[1]) : NaN; };
+    const reserve = cfg('tailReserveMs'), wall = cfg('wallBudgetMs'), save = cfg('checkpointSaveMs'), force = cfg('checkpointForce'), fault = cfg('checkpointFaultAt');
     const trimDue = now + lastFire > TRIM_TRIGGER_ROWS;
-    lines.push(`[x] Time budget: LifeHistory_Log ${now} rows (+${lastFire} at C${prevCycle}) — trim ${trimDue ? 'WILL run' : 'not due'} at this fire (over ${TRIM_TRIGGER_ROWS}); tailReserveMs ${Number.isFinite(reserve) ? reserve : 'NOT SET'}`);
-    if (trimDue && !(reserve >= TRIM_RESERVE_MS)) {
-      lines.push(`[ ] Time budget: the log trim is due and tailReserveMs is ${Number.isFinite(reserve) ? reserve : 'not set'} — under ${TRIM_RESERVE_MS} the trim can run past the wall (NOT READY; the reserve is the builder's dial)`);
-      notReady = true;
-    }
+    lines.push(`[x] Time budget: LifeHistory_Log ${now} rows (+${lastFire} at C${prevCycle}) — trim ${trimDue ? 'WILL run' : 'not due'} at this fire (over ${TRIM_TRIGGER_ROWS}); wallBudgetMs ${wall}, tailReserveMs ${reserve}, checkpointSaveMs ${save}`);
+    // checkpointGateDecision_ (phase10-persistence/cycleCheckpoint.js:288-297): the gate is armed only when all three are > 0;
+    // unarmed, the tail runs whatever the clock says. checkpointForce / checkpointFaultAt are bench keys, 0 on live.
+    const bad = [];
+    if (!(wall > 0 && reserve > 0 && save > 0)) bad.push(`the checkpoint gate is NOT armed (wallBudgetMs ${wall}, tailReserveMs ${reserve}, checkpointSaveMs ${save} — all three must be above 0)`);
+    else if (!(reserve < wall)) bad.push(`tailReserveMs ${reserve} is not under wallBudgetMs ${wall} — every fire would checkpoint`);
+    if (force > 0) bad.push(`checkpointForce is ${force} — a bench key, 0 on live`);
+    if (fault > 0) bad.push(`checkpointFaultAt is ${fault} — a bench key, 0 on live`);
+    if (trimDue && !(reserve >= TRIM_RESERVE_MS)) bad.push(`the log trim is due and tailReserveMs is ${Number.isFinite(reserve) ? reserve : 'not set'} — under ${TRIM_RESERVE_MS} the trim can run past the wall`);
+    for (const b of bad) lines.push(`[ ] Time budget: ${b} (NOT READY; these are the builder's dials)`);
+    if (bad.length) notReady = true;
   }
 
   // ── Step 5: Initiative Tracker ──
@@ -403,6 +459,21 @@ async function main() {
       if (c.cls === 'placeholder') placeholders.push(c.id);
       if (c.cls === 'partial-real') partials.push(c);
     }
+    // The vote reader's own test (civicInitiativeEngine.js civicTrackerUnreadable_, loaded and run, not copied): a row with a
+    // cell it cannot read is not processed at the fire — no vote, no stage move — and only says so on Engine_Errors.
+    try {
+      const vmCtx = {}; require('vm').createContext(vmCtx);
+      require('vm').runInContext(fs.readFileSync(path.join(__dirname, '..', 'phase05-citizens', 'civicInitiativeEngine.js'), 'utf8'), vmCtx);
+      const raw = await sheets.getSheetData(INITIATIVE_SHEET);
+      const ix = (h) => raw[0].indexOf(h);
+      const badCells = vmCtx.civicTrackerUnreadable_(raw.slice(1), { id: ix('InitiativeID'), name: ix('Name'), status: ix('Status'), type: ix('Type'),
+        voteCycle: ix('VoteCycle'), overrideVoteCycle: ix('OverrideVoteCycle'), policyDomain: ix('PolicyDomain'), renewVote: ix('RenewalVoteCycle') });
+      if (badCells.length) {
+        lines.push(`[!] Initiative Tracker: ${badCells.length} cell(s) the vote engine cannot read — each row sits out this fire:`);
+        for (const b of badCells) lines.push(`      - ${b.text}`);
+        warnings.push(`initiative tracker: ${badCells.length} unreadable cell(s)`);
+      } else lines.push('[x] Initiative Tracker: every row readable by the vote engine');
+    } catch (e) { lines.push(`[!] Initiative Tracker: READ FAILED — the vote engine's cell check — ${e.message}`); readFailed.push(INITIATIVE_SHEET + ' (vote reader)'); }
     if (partials.length > 0) {
       lines.push(`[ ] Initiative Tracker: ${counts.real} real / ${counts.placeholder} placeholder / ${counts.bloat} bloat — ${partials.length} PARTIAL-REAL (NOT READY)`);
       for (const p of partials) lines.push(`      ${p.id}: missing ${p.missing.join(', ')}`);
@@ -447,6 +518,20 @@ async function main() {
       } else {
         lines.push(`[x] Coverage Ratings: C${prevCycle} — ${prevRows.length} rows (${unprocessed.length} unprocessed, ready for engine intake)`);
       }
+      // applyEditionCoverageEffects.js: a Domain outside DOMAIN_RULES takes the default rule (:220), a Rating that is not a
+      // number becomes 0 and one outside -5..5 is clamped (:95, 102-103) — all three silently. The domain list is read off the engine file.
+      const covSrc = fs.readFileSync(path.join(__dirname, '..', 'phase02-world-state', 'applyEditionCoverageEffects.js'), 'utf8');
+      const rulesBlock = covSrc.slice(covSrc.indexOf('var DOMAIN_RULES = {'), covSrc.indexOf('var DEFAULT_RULE'));
+      const domains = new Set((rulesBlock.match(/^\s{4}'([A-Z_]+)':\s*\{/gm) || []).map(m => m.match(/'([A-Z_]+)'/)[1]));
+      const odd = [];
+      for (const r of prevRows) {
+        const dom = String(r.Domain || '').trim().toUpperCase(), rt = parseInt(r.Rating, 10);
+        if (domains.size && dom && !domains.has(dom)) odd.push(`Domain "${r.Domain}" is not one the engine has a rule for — it takes the default weight`);
+        if (!blank(r.Rating) && isNaN(rt)) odd.push(`${r.Domain}: Rating "${r.Rating}" is not a number — read as 0`);
+        else if (rt < -5 || rt > 5) odd.push(`${r.Domain}: Rating ${r.Rating} is outside -5..5 — clamped`);
+      }
+      if (!domains.size) { lines.push('[!] Coverage Ratings: the engine\'s domain list could not be read off its file — domains not checked'); warnings.push('coverage domains not checked'); }
+      if (odd.length) { lines.push(`[!] Coverage Ratings: ${odd.length} cell(s) the engine reads differently than written:`); for (const o of odd) lines.push(`      - ${o}`); warnings.push(`coverage: ${odd.length} odd cell(s)`); }
     }
   }
 

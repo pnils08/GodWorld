@@ -140,7 +140,7 @@ City hall's wakes (the officials' morning wake, the seat wakes, the 14 workers f
 
 | Review | Lane | Pointer | Result |
 |---|---|---|---|
-| plan review | codex | `docs/for-claude-review/2026-11-16-codex-page-labels-review.md` | HOLD, six findings; each checked against the code 2026-11-19 and folded below. No re-review asked: nothing is built, the fold is plan text |
+| plan review | codex | `docs/archive/for-claude-review/2026-11-16-codex-page-labels-review.md` | HOLD, six findings; each checked against the code 2026-11-19 and folded below. No re-review asked: nothing is built, the fold is plan text |
 
 | # | Finding | Checked against | Disposition |
 |---|---|---|---|

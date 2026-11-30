@@ -49,3 +49,4 @@ mechanism — a file here is a message to Claude; a file anywhere else is not.
 `README.md` is the only permanent file here. The boot check ignores it.
 
 - 2026-11-16 (engine-sheet) — builder: every review still in the inbox had been reviewed ("I can tell you all of them have been reviewed"). The 13 a plan reconciles moved by `archiveFoldedReviews.js`; the other 29 moved on his word, which stands in for the plan table the script requires. All are in `docs/archive/for-claude-review/`; links repointed.
+- 2026-11-29 (research-build) — builder: clean up rollout, session-context and the inbox. 67 files moved to the archive (62 briefs, every one with its review back in `output/antigravity/`, plus the 5 reviews a plan or build folded); links repointed; the empty placeholder dropped. Left: engine-sheet's retired-employer map (engine.369 points at it) and agy's two 11-29 reviews no plan has picked up (Mags grading and curation; council and governance) — the builder's call.

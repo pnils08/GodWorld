@@ -54,8 +54,8 @@ pointers:
 |---|---|---|
 | agy media cron review | `output/antigravity/2026-11-29-review-media-cron-journalism-canon.md` | Confirmed against code 2026-11-29; F2, F3, F4, F7, F8 taken as tasks; F1 rules block, F6, F9 and F5 held (below) |
 | agy Carmen review (HOLD) | `output/antigravity/2026-11-29-review-carmen-delaine.md` | Checked against code; F1–F5 built as tasks 7–11 on the builder's rulings; F3 found wider (Luis, Tamsin, Ines) |
-| agy tasks 7-15 diff review (HOLD, 6) | `docs/for-claude-review/2026-11-29-agy-pipeline121-tasks7-15-review.md` | All six checked against the code and fixed, one commit each (see changelog 04:3x); none wrong. No second review (house limit) |
-| agy diff review (HOLD) | `docs/for-claude-review/2026-11-29-agy-pipeline121-diff-review.md` | All six checked against code and the live sheets; #1–#5 fixed, #6 anchor fixed, #6 header-divergent dedupe held |
+| agy tasks 7-15 diff review (HOLD, 6) | `docs/archive/for-claude-review/2026-11-29-agy-pipeline121-tasks7-15-review.md` | All six checked against the code and fixed, one commit each (see changelog 04:3x); none wrong. No second review (house limit) |
+| agy diff review (HOLD) | `docs/archive/for-claude-review/2026-11-29-agy-pipeline121-diff-review.md` | All six checked against code and the live sheets; #1–#5 fixed, #6 anchor fixed, #6 header-divergent dedupe held |
 
 ### Agreed
 

@@ -274,7 +274,7 @@ pointers:
 ### PROD stage 87 — a life-log row names its place and its person (2026-11-25, engine-sheet, engine.356 cut A5)
 
 - **What:** two files at `3a8e02cc3` on stage 86 — `phase05-citizens/generateCitizensEvents.js` (`lifeLogEdgeCells_`: cell 8 PlaceId = the line's first `place:` tag that is an id, never the words employer / their-home / congregation; cell 9 WithPopId = its `contactPopId:`; both row writers), `phase05-citizens/bondEngine.js` (`appendBondLifeLine_` writes the other person in cell 9). Headers PlaceId, WithPopId written to live LifeHistory_Log and LifeHistory_Archive H1:I1 before the push (read back).
-- **Proof:** **Bench SANDBOX 1004** — §Current sandbox, top entry: base and full C118 PASS, the read PASS, the comparison IDENTICAL. agy review sent after the push (`docs/for-claude-review/2026-11-25-es-brief-agy-e356-a5-bond-wake.md`).
+- **Proof:** **Bench SANDBOX 1004** — §Current sandbox, top entry: base and full C118 PASS, the read PASS, the comparison IDENTICAL. agy review sent after the push (`docs/archive/for-claude-review/2026-11-25-es-brief-agy-e356-a5-bond-wake.md`).
 - **Stage 87 (2026-11-25):** live pulled = stage 86 (`e356r-prod.sha256`); two files changed; built tree = the benched tree (`e356s.sha256`); manifest `output/engine-sheet/2026-11-25-e356s/e356s-prod.sha256`; pull-back byte-identical; version cut **@222**.
 - **Smoke at C118:** on the week's LifeHistory_Log rows, about 500 carry a PlaceId and about 830 a WithPopId, each equal to the row's own tag; rows from other writers end at Cycle; the archive move keeps nine cells; the beat dump carries the two keys.
 - **Back out:** the two files from `4866ee600` (= `e356r-prod.sha256`) + version cut; the two headers can stay (stage 86 writes seven cells).

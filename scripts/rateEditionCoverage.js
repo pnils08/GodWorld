@@ -379,18 +379,29 @@ if (articles.length === 0) {
 // RATE EACH ARTICLE — tone analysis → -5 to +5
 // ═══════════════════════════════════════════════════════════════════════════
 
+// A tone word counts at the start of a word, as a stem ('frustrat' -> frustrated).
+// It was counted anywhere in the text: C117's piece on a player leaving rated +5
+// on 'swings' and 'winter' (agy 2026-11-29, finding 4.1). 'win' is too short to
+// be a stem — its own forms only.
+var TONE_WORD_FORMS = { win: 'win|wins|winning|winner|winners|won' };
+function countToneWord_(lower, word) {
+  var re = TONE_WORD_FORMS[word]
+    ? new RegExp('\\b(?:' + TONE_WORD_FORMS[word] + ')\\b', 'g')
+    : new RegExp('\\b' + word + '[a-z]*', 'g');
+  var m = lower.match(re);
+  return m ? m.length : 0;
+}
+
 function rateArticleTone(articleText) {
   var lower = articleText.toLowerCase();
   var posCount = 0;
   var negCount = 0;
 
   for (var p = 0; p < POSITIVE_WORDS.length; p++) {
-    var pMatches = lower.split(POSITIVE_WORDS[p]).length - 1;
-    posCount += pMatches;
+    posCount += countToneWord_(lower, POSITIVE_WORDS[p]);
   }
   for (var n = 0; n < NEGATIVE_WORDS.length; n++) {
-    var nMatches = lower.split(NEGATIVE_WORDS[n]).length - 1;
-    negCount += nMatches;
+    negCount += countToneWord_(lower, NEGATIVE_WORDS[n]);
   }
 
   var total = posCount + negCount;
@@ -436,7 +447,8 @@ for (var a = 0; a < articles.length; a++) {
 
   // An empty sectionKey would match the first entry via key.includes('') and
   // silently file the article as CIVIC, so only consult the map for a real one.
-  if (sectionKey && sectionKey !== '(unknown)') {
+  var unratedBeat = unratedBeatFor_(art.reporter);
+  if (!unratedBeat && sectionKey && sectionKey !== '(unknown)') {
     for (var key in sectionToDomains) {
       if (sectionKey.includes(key) || key.includes(sectionKey)) {
         domains = sectionToDomains[key];
@@ -446,16 +458,16 @@ for (var a = 0; a < articles.length; a++) {
     }
   }
 
-  if (!domains) {
+  if (!domains && !unratedBeat) {
     var beat = domainForReporter_(art.reporter);
     if (beat) { domains = [beat]; resolvedBy = 'reporter'; }
   }
 
-  if (!domains && unratedBeatFor_(art.reporter)) {
+  if (unratedBeat) {
     // A roster reporter on a beat with no domain: named, never filed under
     // another desk's domain.
     resolutionCounts.unrated = (resolutionCounts.unrated || 0) + 1;
-    unratedArticles.push((art.reporter || '') + ' [' + unratedBeatFor_(art.reporter) + '] — "' + String(art.headline || '').slice(0, 40) + '"');
+    unratedArticles.push((art.reporter || '') + ' [' + unratedBeat + '] — "' + String(art.headline || '').slice(0, 40) + '"');
     art.resolvedBy = 'unrated';
     continue;
   }
@@ -589,8 +601,8 @@ unratedArticles.forEach(function (u) { console.log('    ! ' + u); });
 
 if ((resolutionCounts.default || 0) + (resolutionCounts.unrated || 0) === articles.length) {
   console.error('\nFAIL: ' + articles.length + ' article(s) found, 0 resolved to a domain.');
-  console.error('  Every article fell to the COMMUNITY default, which would write one');
-  console.error('  meaningless rating and no per-domain signal at all.');
+  console.error('  ' + (resolutionCounts.default || 0) + ' fell to the COMMUNITY default and ' + (resolutionCounts.unrated || 0) + ' are on a beat with no');
+  console.error('  domain; writing would give one meaningless rating or none.');
   console.error('  Either the edition lost its section headers AND no byline matches');
   console.error('  scripts/persona-map.json, or the byline format changed.');
   console.error('  Bylines seen: ' + articles.map(function (x) { return x.reporter || '(none)'; }).join(', '));
@@ -619,12 +631,19 @@ for (var dk = 0; dk < domainKeys.length; dk++) {
   }
   var dominantTone = 'neutral';
   var maxToneCount = 0;
+  var toneTied = false;
   for (var tk in toneCounts) {
     if (toneCounts[tk] > maxToneCount) {
       maxToneCount = toneCounts[tk];
       dominantTone = tk;
+      toneTied = false;
+    } else if (toneCounts[tk] === maxToneCount && maxToneCount > 0) {
+      toneTied = true;
     }
   }
+  // A tie used to read 'positive' (first key): C117 COMMUNITY -1 'positive'.
+  // The rating the row carries breaks it.
+  if (toneTied) dominantTone = avgRating > 0 ? 'positive' : avgRating < 0 ? 'negative' : 'mixed';
 
   // Primary reporter (most articles in this domain, excluding letters)
   var reporterCounts = {};

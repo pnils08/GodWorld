@@ -301,18 +301,15 @@ function detect(ctx) {
   }
   const coveredDomains = new Set(lastCycleCoverage.map(c => (c.Domain || '').toLowerCase()));
 
-  // governance.63 Task 5 (builder 2026-11-29: "fix the detectors"). The two sides of this check speak different
-  // vocabularies. Events carry the engine's domains (faith, traffic, celebrity, general …); a coverage row carries a
-  // Domain_Tracker column, the only words the rater can write (rateEditionCoverage.js DOMAIN_TRACKER_COLUMNS). "faith"
-  // is not one of them, so no row could ever read faith — and the faith engine writes 5 events every Cycle, so this
-  // fired "zero Tribune coverage" every week from C94 on (C112, C114, C116, C117, C118 on file), the week the paper
-  // ran a faith piece included. An event domain is now asked for under the word the coverage ledger files it by:
-  // itself when the ledger has that column, else the engine's own filing for it (buildContractSeeds.js
-  // CONTRACT_SEED_DOMAIN: 'faith-event' → COMMUNITY). A domain the ledger has no word for cannot be measured here
-  // and raises nothing.
+  // governance.63 Task 5 (builder 2026-11-29: "fix the detectors", then "Faith now"). The two sides of this check
+  // speak different vocabularies. Events carry the engine's domains (faith, traffic, celebrity, general …); a coverage
+  // row carries one of the rater's legal domains (rateEditionCoverage.js DOMAIN_TRACKER_COLUMNS), the only words it can
+  // write. "faith" was not one — the faith seat was rated COMMUNITY — so no row could read faith, the faith engine
+  // writes 5 events every Cycle, and this fired "zero Tribune coverage" every week from C94 on, the week the paper ran
+  // a faith piece included. Faith is now a legal coverage domain with its own row, so the question is a true one. An
+  // event domain the rater has no word for cannot be measured here and raises nothing.
   const COVERAGE_WORDS = coverageWords_();
-  const FILED_UNDER = { faith: 'community' };
-  const coverageWordFor = (d) => COVERAGE_WORDS.has(d) ? d : (FILED_UNDER[d] || null);
+  const coverageWordFor = (d) => COVERAGE_WORDS.has(d) ? d : null;
 
   // G-EC1 (engine.19, S226): routingHint differentiates domains by editorial
   // weight class. High-weight domains (civic, health, sports) warrant a

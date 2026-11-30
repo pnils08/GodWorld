@@ -115,7 +115,12 @@ var DOMAIN_TRACKER_COLUMNS = [
   'CIVIC', 'CRIME', 'TRANSIT', 'ECONOMIC', 'EDUCATION', 'HEALTH', 'WEATHER',
   'COMMUNITY', 'NIGHTLIFE', 'HOUSING', 'CULTURE', 'SPORTS', 'BUSINESS',
   'SAFETY', 'INFRASTRUCTURE', 'GENERAL', 'FESTIVAL', 'HOLIDAY', 'ARTS',
-  'ENVIRONMENT', 'TECHNOLOGY'
+  'ENVIRONMENT', 'TECHNOLOGY',
+  // builder 2026-11-29 ("Faith now"): faith is its own coverage row. It is not a Domain_Tracker column and the engine
+  // has no rule for it, so a FAITH row takes DEFAULT_RULE like ENVIRONMENT and GENERAL do. Until this, the faith seat's
+  // pieces were filed COMMUNITY beside the lives and voices seats and the letters, and the sheet could not say whether
+  // the paper covered faith in a week (the audit's faith gap fired every Cycle from C94 on).
+  'FAITH'
 ];
 
 // One beatDomain in persona-map is not a Domain_Tracker column: Jax Caldera's
@@ -144,7 +149,9 @@ Object.keys(personaMap).forEach(function (slug) {
   if (slug.charAt(0) === '_') return;
   var row = personaMap[slug] || {};
   if (!row.name || !row.beatDomain) return;
-  var beat = String(row.beatDomain).toUpperCase();
+  // coverageDomain, when a seat carries one, is the row its pieces are rated under; beatDomain stays what every other
+  // reader of persona-map routes the seat by (the faith seat: beatDomain COMMUNITY, coverageDomain FAITH).
+  var beat = String(row.coverageDomain || row.beatDomain).toUpperCase();
   var domain = BEAT_DOMAIN_ALIAS[beat] || beat;
   if (DOMAIN_TRACKER_COLUMNS.indexOf(domain) === -1) {
     unknownBeats.push(row.name + ' -> ' + beat);

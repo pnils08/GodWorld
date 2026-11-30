@@ -568,12 +568,15 @@ async function main() {
       const covSrc = fs.readFileSync(path.join(__dirname, '..', 'phase02-world-state', 'applyEditionCoverageEffects.js'), 'utf8');
       const rulesBlock = covSrc.slice(covSrc.indexOf('var DOMAIN_RULES = {'), covSrc.indexOf('var DEFAULT_RULE'));
       const domains = new Set((rulesBlock.match(/^\s{4}'([A-Z_]+)':\s*\{/gm) || []).map(m => m.match(/'([A-Z_]+)'/)[1]));
+      // plus the domains the rater may write that take the engine's default rule by design (ENVIRONMENT, GENERAL, FAITH …)
+      const raterList = (fs.readFileSync(path.join(__dirname, 'rateEditionCoverage.js'), 'utf8').match(/var DOMAIN_TRACKER_COLUMNS = \[([\s\S]*?)\];/) || [])[1] || '';
+      for (const w of raterList.match(/'([A-Z_]+)'/g) || []) domains.add(w.replace(/'/g, ''));
       const odd = [];
       // the engine takes in unprocessed rows stamped this Cycle as well as the last (:90)
       const cycOf = (r) => { const m = String(r.Cycle).match(/\d+/); return m ? parseInt(m[0], 10) : NaN; };
       for (const r of coverage.filter(x => cycOf(x) === prevCycle || cycOf(x) === target)) {
         const dom = String(r.Domain || '').trim().toUpperCase(), rt = parseInt(r.Rating, 10);
-        if (domains.size && dom && !domains.has(dom)) odd.push(`Domain "${r.Domain}" is not one the engine has a rule for — it takes the default weight`);
+        if (domains.size && dom && !domains.has(dom)) odd.push(`Domain "${r.Domain}" is not a domain the rater may write — the engine gives it the default weight`);
         if (!blank(r.Rating) && isNaN(rt)) odd.push(`${r.Domain}: Rating "${r.Rating}" is not a number — read as 0`);
         else if (rt < -5 || rt > 5) odd.push(`${r.Domain}: Rating ${r.Rating} is outside -5..5 — clamped`);
       }

@@ -327,7 +327,10 @@ function printStatus(cycle) {
     console.log(`  ${s.id.padEnd(5)} ${mark.padEnd(7)} ${s.title}${rec ? ` · ${rec.outcome || ''} ${rec.detail || ''}`.replace(/\s+/g, ' ') : ''}${rec ? ` · ${rec.at}` : ''}`);
   }
   const n = nextStep(st);
-  console.log(n ? `next: node scripts/runCycle.js step ${n} ${cycle}` : `C${cycle} chain closed.`);
+  // A chain closed before a step existed (C116–C118 carry no 5.57) is closed: the close is Step 6.1, and the
+  // absent step is named, never offered as "next" — running it now would rebuild this week's page under an old Cycle.
+  console.log(isClosed(st) ? `C${cycle} chain closed.${n ? ` (no record for Step ${n} — the step did not exist then)` : ''}`
+    : `next: node scripts/runCycle.js step ${n} ${cycle}`);
 }
 
 async function runStep(id, cycle, args) {

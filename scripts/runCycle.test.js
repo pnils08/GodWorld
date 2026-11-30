@@ -21,8 +21,8 @@ const C = 990;
 const write = (cycle, ids) => fs.writeFileSync(path.join(TMP, `c${cycle}.json`), JSON.stringify({ cycle, steps: Object.fromEntries(ids.map(id => [id, { ok: true, outcome: 'pass', at: 'x' }])) }));
 const hook = (payload) => spawnSync('node', [path.join(__dirname, 'runCycleGuard.js')], { input: JSON.stringify(payload), encoding: 'utf8', env: { ...process.env, RUN_CYCLE_STATE_DIR: TMP } });
 
-// 1. chain order matches the skill: 5.56 right behind 5, close last
-t('order', rc.ORDER.join(' ') === '1 2 2.5 3 3.5 4 4.1 5 5.56 5.5 5.55 5.58 5.6 5.7 5.8 5.85 6 6.1');
+// 1. chain order matches the skill: the dumps (5.56) before the summary (5), the week page (5.57) after it, close last
+t('order', rc.ORDER.join(' ') === '1 2 2.5 3 3.5 4 4.1 5.56 5 5.57 5.5 5.55 5.58 5.6 5.7 5.8 5.85 6 6.1');
 
 // 1b. step 5.56 gate: the roster is built off the ledger — empty or dangling is a failed step, not a pass
 const bizRows = [{ BIZ_ID: 'BIZ-00001' }, { BIZ_ID: 'BIZ-00002' }];

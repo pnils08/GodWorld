@@ -156,12 +156,14 @@ console.log('\nTest 5b: governance.63 — an event domain is asked for under the
   assert('faith with a FAITH row last cycle → no gap', gaps(base(n('faith', 5), [{ Cycle: '117', Domain: 'FAITH' }])).length === 0);
   const g = gaps(base(n('faith', 5), [{ Cycle: '117', Domain: 'COMMUNITY' }]));
   assert('faith with only a COMMUNITY row → gap, asked as faith', g.length === 1 && g[0].evidence.fields.domain === 'faith' && g[0].evidence.fields.coverageDomain === 'faith');
-  assert('a domain the ledger has no word for (celebrity) → nothing', gaps(base(n('celebrity', 8), [])).length === 0);
+  assert('celebrity events answered by a CULTURE row', gaps(base(n('celebrity', 8), [{ Cycle: '117', Domain: 'CULTURE' }])).length === 0);
+  assert('celebrity with no CULTURE row → gap as culture', gaps(base(n('celebrity', 8), [])).some(p => p.evidence.fields.coverageDomain === 'culture'));
+  assert('a domain the ledger has no word for (traffic) → nothing', gaps(base(n('traffic', 8), [])).length === 0);
   assert('a domain the ledger has a column for (health) → gap under its own word', gaps(base(n('health', 6), [])).some(p => p.evidence.fields.coverageDomain === 'health'));
   assert('business events answered by an ECONOMIC row', gaps(base(n('business', 6), [{ Cycle: '117', Domain: 'ECONOMIC' }])).length === 0);
   assert('business with no ECONOMIC row → gap as economic', gaps(base(n('business', 6), [])).some(p => p.evidence.fields.coverageDomain === 'economic'));
-  { const ctx = base(n('celebrity', 8), []); detector.detect(ctx);
-    assert('an unmeasured domain is said in detectorNotes', (ctx.detectorNotes || []).some(x => /celebrity/.test(x.note))); }
+  { const ctx = base(n('traffic', 8), []); detector.detect(ctx);
+    assert('an unmeasured domain is said in detectorNotes', (ctx.detectorNotes || []).some(x => /traffic/.test(x.note))); }
   assert('health covered → no gap', gaps(base(n('health', 6), [{ Cycle: '117', Domain: 'HEALTH' }])).length === 0);
 }
 

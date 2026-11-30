@@ -85,7 +85,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 
 | # | Item | State | Terminal | Pointer |
 |---|------|-------|----------|---------|
-| governance.63 | Run-cycle serves the crons (builder 11-29): Tasks 1–5 done. Next: Task 6 runner cuts, then 7 beat dump, 8 agy read + SKILL | in-progress | engine-sheet | [[../plans/2026-11-29-run-cycle-serves-the-crons]] |
+| governance.63 | Run-cycle serves the crons (builder 11-29): Tasks 1–8 built, agy reads folded. Read C119 Sun 2026-12-06: new order, FAITH row, Chaos_Cars | in-progress | engine-sheet | [[../plans/2026-11-29-run-cycle-serves-the-crons]] |
 | engine.356 | A moment has a place (builder 11-21): A1–A5, bonds LIVE stage 89; spot pick stage 90, ask on. Read C118 Sun 2026-11-29: stage 84–90 smoke, wake | in-progress | engine-sheet | [[../plans/2026-11-21-a-moment-has-a-place]] |
 | civic.51 | Propose / vote / pass-fail (builder 11-27): Task 0 + vote-path faults LIVE stage 96. Read C118 Sun 2026-11-29: INIT-009 voted. Tasks 1–7 wait on his go | in-progress | engine-sheet | [[../plans/2026-11-27-initiatives-propose-vote-pass-fail]] |
 | pipeline.100 | Mags memory one home (builder 11-03): her page, not the old `mags` store; every Mags seat loads her persona as the CLI did. Task 1 started 11-08 | in-progress | engine-sheet | [[../plans/2026-11-03-mags-memory-one-home]] |
@@ -104,6 +104,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | pipeline.119 | Wake 1 on Haiku for Mason, Celeste, Noah (11-28, his word). Waits on his read of the Mason and Celeste test pieces; Jax and Noah's scratch day open | ready | research-build | [[../plans/2026-11-28-wake-1-model-test]] |
 | engine.367 | Who joins a congregation (builder 11-24): joining is a flat 8% on a drawn faith line; no dial says who has faith. Design the dial first | ready | engine-sheet | `docs/plans/2026-11-21-a-moment-has-a-place.md` changelog 11-24 |
 | infrastructure.20 | Shared sheet append starts at column A (builder 11-24): rows land shifted on sparse tabs, twice on the intake tab. Read the ~45 callers first | ready | engine-sheet | `output/production_log_run_cycle_c116_gaps.md` G-EC70 |
+| governance.64 | Two audit detectors that fire by definition (builder 11-30): citywide initiative read 'silent'; any recurring digest word read as a crisis | ready | engine-sheet | `output/antigravity/2026-11-29-review-g63-task5-detectors.md` §Attack 6 |
 | engine.369 | Retirement path (builder 11-25: "complete or recode the retirement path"): read every path first; 22 Retired rows keep an employer | ready | engine-sheet | `docs/for-claude-review/2026-11-25-es-map-retired-employer-key.md` + gap log G-EC75 |
 | engine.368 | World_Config centralization (builder 11-25): tuning numbers out of code onto the sheet, cut by cut. Inventory drafted; no cut approved | ready | engine-sheet | [[../plans/2026-11-24-world-config-centralization]] |
 | engine.362 | Header-drift backlog: 24 standing field-name flags in the run-cycle gap log (since ≤C110, none new) — triage real misses vs detector noise | ready | engine-sheet | `output/production_log_run_cycle_c117_gaps.md` G-EC3–16, G-EC22–31 |

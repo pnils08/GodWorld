@@ -312,7 +312,9 @@ function detect(ctx) {
   // BUSINESS is on the rater's list but no path writes it: the business section, the business seat and a letter about
   // a shop are all rated ECONOMIC (rateEditionCoverage.js sectionToDomains, persona-map, the letters test). A business
   // event week is answered by an ECONOMIC row (agy 2026-11-29, Task 5 #1).
-  const FILED_UNDER = { business: 'economic' };
+  // Celebrity events go to the culture desk by the engine's own routing (storyHook.js: 'CELEBRITY': DESK_CULTURE) and
+  // that desk's seats are rated CULTURE (builder 2026-11-30: "likely culture … check what beat covers it in the media").
+  const FILED_UNDER = { business: 'economic', celebrity: 'culture' };
   const coverageWordFor = (d) => FILED_UNDER[d] || (COVERAGE_WORDS.has(d) ? d : null);
   // blind is said, not passed quietly (ctx.detectorNotes → the audit's detectorNotes, as detectIncoherence does)
   const note = (text) => (ctx.detectorNotes = ctx.detectorNotes || []).push({ detector: 'detectMathImbalances', note: text });

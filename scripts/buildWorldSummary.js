@@ -306,6 +306,18 @@ const WHO_LIVED_IT_CAP = 15; // per tag class — "+N more" past this
 // keyed by the kind, so the graded form counts as its kind (an exact match on the bare tag dropped every one).
 const whoLivedKind_ = (tag) => { const g = require('../utilities/citizenDialMap.js').gradedParts_(tag); return g ? g.kind : tag; };
 
+// A mint's log line carries the intake row's Notes, and a seat's Notes have carried the build's own
+// provenance (C118: four arrivals read '(pipeline.111, builder 2026-11-24)', 'Authored by the builder …
+// (engine.370):', '(builder 2026-11-27: "mint ruiz")'). Every desk reads this section; none of that is the
+// world's. Dropped here: a parenthesis naming the builder or a build row, and the 'Authored by' lead.
+const BUILD_ROW_RE = '(?:builder|research-build|engine-sheet|(?:pipeline|engine|civic|governance|research|infrastructure)\\.\\d+)';
+function worldLine_(text) {
+  return String(text || '')
+    .replace(new RegExp('\\s*\\([^()]*\\b' + BUILD_ROW_RE + '\\b[^()]*\\)', 'gi'), '')
+    .replace(/Authored by the builder[^:]*:\s*/gi, '')
+    .replace(/\s{2,}/g, ' ').trim();
+}
+
 function emitWhoLivedIt(lhlRows, householdRows, cycle) {
   const lines = [`## Who Lived It (cycle ${cycle})`, ''];
   const byTag = {};
@@ -323,7 +335,7 @@ function emitWhoLivedIt(lhlRows, householdRows, cycle) {
     lines.push(`### ${tag} (${group.length})`);
     for (const r of group.slice(0, WHO_LIVED_IT_CAP)) {
       const hood = r.Neighborhood ? ` (${r.Neighborhood})` : '';
-      lines.push(`- ${r.POPID} ${r.Name} — ${String(r.EventText || '').trim()}${hood}`);
+      lines.push(`- ${r.POPID} ${r.Name} — ${worldLine_(r.EventText)}${hood}`);
     }
     if (group.length > WHO_LIVED_IT_CAP) lines.push(`- _+${group.length - WHO_LIVED_IT_CAP} more — LifeHistory_Log cycle ${cycle}, tag ${tag}_`);
     lines.push('');

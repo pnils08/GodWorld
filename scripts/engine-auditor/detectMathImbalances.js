@@ -110,6 +110,16 @@ function buildStandings(nbhd) {
   return standings;
 }
 
+// The words a coverage row can carry, read off the rater so the two cannot drift. Unreadable → an empty set, and the
+// check raises nothing rather than something false.
+function coverageWords_() {
+  try {
+    const src = require('fs').readFileSync(require('path').join(__dirname, '..', 'rateEditionCoverage.js'), 'utf8');
+    const m = src.match(/var DOMAIN_TRACKER_COLUMNS = \[([\s\S]*?)\];/);
+    return new Set(m ? (m[1].match(/'([A-Z_]+)'/g) || []).map(x => x.replace(/'/g, '').toLowerCase()) : []);
+  } catch (e) { return new Set(); }
+}
+
 function detect(ctx) {
   const { cycle, snapshot, prior } = ctx;
   const out = [];
@@ -291,6 +301,19 @@ function detect(ctx) {
   }
   const coveredDomains = new Set(lastCycleCoverage.map(c => (c.Domain || '').toLowerCase()));
 
+  // governance.63 Task 5 (builder 2026-11-29: "fix the detectors"). The two sides of this check speak different
+  // vocabularies. Events carry the engine's domains (faith, traffic, celebrity, general …); a coverage row carries a
+  // Domain_Tracker column, the only words the rater can write (rateEditionCoverage.js DOMAIN_TRACKER_COLUMNS). "faith"
+  // is not one of them, so no row could ever read faith — and the faith engine writes 5 events every Cycle, so this
+  // fired "zero Tribune coverage" every week from C94 on (C112, C114, C116, C117, C118 on file), the week the paper
+  // ran a faith piece included. An event domain is now asked for under the word the coverage ledger files it by:
+  // itself when the ledger has that column, else the engine's own filing for it (buildContractSeeds.js
+  // CONTRACT_SEED_DOMAIN: 'faith-event' → COMMUNITY). A domain the ledger has no word for cannot be measured here
+  // and raises nothing.
+  const COVERAGE_WORDS = coverageWords_();
+  const FILED_UNDER = { faith: 'community' };
+  const coverageWordFor = (d) => COVERAGE_WORDS.has(d) ? d : (FILED_UNDER[d] || null);
+
   // G-EC1 (engine.19, S226): routingHint differentiates domains by editorial
   // weight class. High-weight domains (civic, health, sports) warrant a
   // dedicated piece when production-without-consumption fires; low-weight
@@ -302,7 +325,9 @@ function detect(ctx) {
   // unchanged.
   const HIGH_WEIGHT_DOMAINS = new Set(['civic', 'health', 'sports', 'safety', 'infrastructure']);
   for (const [domain, count] of Object.entries(eventsByDomain)) {
-    if (count >= 5 && !coveredDomains.has(domain)) {
+    const filedAs = coverageWordFor(domain);
+    if (!filedAs) continue;
+    if (count >= 5 && !coveredDomains.has(filedAs)) {
       const routingHint = HIGH_WEIGHT_DOMAINS.has(domain)
         ? 'dedicated-piece-warranted'
         : 'roundup-thread-acceptable';
@@ -316,6 +341,7 @@ function detect(ctx) {
           rows: [],
           fields: {
             domain,
+            coverageDomain: filedAs,
             eventCount: count,
             priorCycleCoverage: 0,
             subCheck: 'production-without-consumption',

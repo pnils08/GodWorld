@@ -1,16 +1,9 @@
 /**
  * detectProductionImbalance — domain-level event generation skew. One domain
- * at many events while another is at zero. Crime/metric moves without a
- * driving event. Migration without economic cause.
+ * at many events while another is at zero.
  */
 
 const VERSION = '1.0.0';
-
-function num(v) {
-  if (v == null || v === '') return null;
-  const n = parseFloat(v);
-  return Number.isNaN(n) ? null : n;
-}
 
 function detect(ctx) {
   const { cycle, snapshot } = ctx;
@@ -54,35 +47,13 @@ function detect(ctx) {
     }
   }
 
-  // Migration without economic driver: Neighborhood_Map.MigrationFlow significant but
-  // no events in economic domain this cycle
-  const nbhd = snapshot.Neighborhood_Map || [];
-  const economicEvents = thisCycle.filter(e => /econom/i.test(e.Domain || '') || String(e.EconomicFlag).toLowerCase() === 'true');
-  if (economicEvents.length === 0) {
-    const migrating = nbhd.filter(n => {
-      const v = num(n.MigrationFlow);
-      return v != null && Math.abs(v) >= 0.3;
-    });
-    if (migrating.length >= 3) {
-      out.push({
-        type: 'production-imbalance',
-        severity: 'medium',
-        cyclesInState: 0,
-        affectedEntities: { citizens: [], neighborhoods: migrating.map(n => n.Neighborhood), initiatives: [], councilSeats: [] },
-        evidence: {
-          sheet: 'Neighborhood_Map',
-          rows: [],
-          fields: {
-            migratingCount: migrating.length,
-            economicEventsThisCycle: 0,
-            subCheck: 'migration-without-economic-cause',
-          },
-        },
-        description: `${migrating.length} neighborhoods report migration flow with zero economic events this cycle`,
-        detectorVersion: VERSION,
-      });
-    }
-  }
+  // governance.63 Task 5 (builder 2026-11-29: "fix the detectors"): the "migration without economic cause" sub-check
+  // is gone. It asked for an event in an economic domain (or an EconomicFlag) beside any hood whose MigrationFlow was
+  // 0.3 or more. No event carries either: WorldEvents_V3_Ledger has no EconomicFlag column and its domains are faith,
+  // civic, health, business, culture, traffic … And the flow needs no event: applyMigrationDrift computes it every
+  // Cycle from the hood's own crime, sentiment, retail and event pull against the city median, on a −5..+5 scale
+  // where 0.3 means "not zero". So it read "N neighborhoods, zero economic events" at every fire (19, 18, 19, 20 hoods
+  // at C112, C116, C117, C118) and went to city hall, Jax and the Civis journal as a finding about the city.
 
   return out;
 }

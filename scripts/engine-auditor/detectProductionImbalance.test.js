@@ -1,6 +1,6 @@
 /**
  * detectProductionImbalance.test.js — domain skew (one domain at many events
- * while others at zero) + migration without economic driver.
+ * while others at zero) (the migration-without-economic-driver sub-check was removed, governance.63 Task 5).
  *
  * Run: node scripts/engine-auditor/detectProductionImbalance.test.js
  * Exits 0 on pass, 1 on failure.
@@ -78,7 +78,7 @@ console.log('\nTest 4: only 1 domain present → no skew check (entries < 2)');
   assert('single-domain events → no skew check fires', !skew);
 }
 
-console.log('\nTest 5: migration in ≥3 neighborhoods with zero economic events');
+console.log('\nTest 5: migration in ≥3 neighborhoods with zero economic events → nothing (sub-check removed, governance.63)');
 {
   const ctx = {
     cycle: 93,
@@ -96,8 +96,8 @@ console.log('\nTest 5: migration in ≥3 neighborhoods with zero economic events
   };
   const found = detector.detect(ctx);
   const mig = found.find(f => f.evidence.fields.subCheck === 'migration-without-economic-cause');
-  assert('migration-without-economic emitted', !!mig);
-  assert('migratingCount = 3', mig && mig.evidence.fields.migratingCount === 3);
+  // governance.63 Task 5: the sub-check is gone — no event carries an economic domain or flag, and the flow needs no event
+  assert('migration-without-economic no longer emitted', !mig);
 }
 
 console.log('\nTest 6: migration but economic event present → no migration anomaly');

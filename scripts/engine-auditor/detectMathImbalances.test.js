@@ -146,6 +146,21 @@ console.log('\nTest 5: no prior audit → decay subcheck skipped');
   assert('no prior = no decay subcheck (1.0.0 absolute-threshold path retired)', decayPatterns.length === 0);
 }
 
+console.log('\nTest 5b: governance.63 — an event domain is asked for under the word the coverage ledger files it by');
+{
+  const base = (events, cov) => ({ cycle: 118, prior: [], snapshot: { Neighborhood_Map: [], Initiative_Tracker: [],
+    WorldEvents_V3_Ledger: events, Edition_Coverage_Ratings: cov } });
+  const n = (domain, k) => Array.from({ length: k }, () => ({ Cycle: '118', Domain: domain }));
+  const gaps = (ctx) => detector.detect(ctx).filter(p => p.type === 'coverage-gap');
+  // C118 as it was: 5 faith events, the paper's faith piece filed COMMUNITY the week before
+  assert('faith with a COMMUNITY row last cycle → no gap', gaps(base(n('faith', 5), [{ Cycle: '117', Domain: 'COMMUNITY' }])).length === 0);
+  const g = gaps(base(n('faith', 5), [{ Cycle: '117', Domain: 'SPORTS' }]));
+  assert('faith with no COMMUNITY row → gap, filed as community', g.length === 1 && g[0].evidence.fields.domain === 'faith' && g[0].evidence.fields.coverageDomain === 'community');
+  assert('a domain the ledger has no word for (celebrity) → nothing', gaps(base(n('celebrity', 8), [])).length === 0);
+  assert('a domain the ledger has a column for (health) → gap under its own word', gaps(base(n('health', 6), [])).some(p => p.evidence.fields.coverageDomain === 'health'));
+  assert('health covered → no gap', gaps(base(n('health', 6), [{ Cycle: '117', Domain: 'HEALTH' }])).length === 0);
+}
+
 console.log('\nTest 6: production-without-consumption → type=coverage-gap (NOT math-imbalance)');
 {
   const ctx = {

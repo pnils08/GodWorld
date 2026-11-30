@@ -47,6 +47,56 @@ Read with the 2026-09-23 direction (`docs/plans/2026-09-19-civic-wake-game-loop.
 
 Inputs gathered for this job, none yet reconciled: agy's council review (`docs/for-claude-review/2026-11-29-agy-council-governance-review.md`, read, not vetted — its gap-board / required-evidence / repair-lever design leans on the real-world frame this direction removes); the C118 gap log's council entries (G-EC88, the one-desk approval weight); rows civic.47, civic.49, civic.50, civic.24 and pipeline.110's council half.
 
+## The dig, 2026-11-30 (builder: "Connecting is the answer and embedding them in godworld is goal , let's keep digging … and solve this puzzle once and for all")
+
+Read by es at the line or in the C118 record. The mapper's wider list: `output/cityhall_takeout_map_c118.md`.
+
+**The vote**
+- `resolveCouncilVote_` (`civicInitiativeEngine.js:1251`): lead-faction seats all YES, opposition seats all NO (`:1322-1330`), every other seat a dice roll (`rng()` at `:1396, 1429, 1466, 1501`) tilted by city mood and hood demographics. It takes no statement. The veto is a dice roll too (`:2893`; C118 log: `prob=0.50 | roll=0.77 | veto=false`).
+- C118, INIT-009: the fire voted at 00:35Z — 5-4, Crane, Ashford, Chen NO (row Notes). The Sunday hearing was written 03:01Z; those three seats' lines read "Vote YES on roll call…" (`hearing_c118.json`). The row's own first note: "neighborhood math-imbalance flag on Grand Lake retail".
+- `scripts/civic47Ballots.js` (90 lines): typed YES / NO / ABSTAIN ballots per seat, a tally preview, the mayor's sign / veto. Required only by its test.
+
+**When a seat acts**
+- Fires: C116 Sun 11-15 18:57 CT, C117 Sun 11-22 17:52, C118 Sun 11-29 18:35. The Sunday chain runs only after the fire (C118: first pass 01:25Z, applied 03:00Z).
+- Weekday wakes (Mon–Thu) do not reach all nine seats: the week after C116 missed D2, the week after C117 missed D6 (`moves_c116/117.jsonl`). The Sunday hearing seats all nine.
+- A weekday move is folded at the close after the NEXT fire (`fold_c118.json` moveCycle 117), by the one write that exists; no write lands between a Thursday and the fire.
+- So a proposal's own dates today: filed in the week after fire N → becomes a row at the close after fire N+1 → no vote date until a seat spends its weekly move on `call-vote` (the count gate, `PETITION_SUPPORT_BANDS`, is empty) → voted at a later fire by blocks and dice.
+
+**What a row does to a district (C118 execution log, the engine's own lines)**
+- West Oakland Stabilization Fund 1.00 → West Oakland · OARI 1.00 → West Oakland, Fruitvale, East Oakland · Temescal Health Center 0.90 → Temescal · Tenant Defense Fund 0.90 → West Oakland · Baylight 0.80 → **Jack London, Downtown** · Fruitvale Transit Hub 0.20 → Fruitvale · Ivy Hill Revitalization 0.05 → Ivy Hill.
+- Minus: Youth Apprenticeship `stalled` −0.50 → West Oakland, East Oakland, Fruitvale · Downtown Economic Revitalization `stalled` −0.50 → Downtown (never voted) · Ivy Hill Community Revitalization `stalled` −0.50 → Ivy Hill (never voted).
+- The size is the phase label's (`lib/initiativePhaseContract.js:17-38`), times a fixed per-category set of numbers (`applyInitiativeImplementationEffects.js:372-401`). What the thing is, its budget and its vote do not enter.
+- INIT-009 passed and signed at C118: Stage Funded, phase `vote-scheduled`, intensity 0 — Grand Lake receives nothing until a seat spends a `work` move (`:3864-3877`, "Funded — one work move stands it up").
+- Baylight lands on Jack London and Downtown until a franchise's home is Baylight in the feed (`:104-125`, `:543-561`), then on Baylight.
+
+**What a seat may propose and what picks its subject**
+- Eight categories, each a real-city program with a budget band (health "clinics, care $5M–$100M" … environment "parks, air, water $1M–$30M"); five of the eight are flagged as unable to deliver (`COUNCIL-D2_c118.json` game.categories; `civicInterventionValidation.js:11-35`).
+- The week's subject is the hood in the seat's district furthest under the city on sentiment / crime ("what is happening in Chinatown", pulse `district-heat`); the seat is shown four ledger residents of that hood, and the complaint pool — empty for D2 at C118.
+
+## The connected flow — proposed, nothing approved
+
+One timeline, on the wakes and the one write that already exist:
+
+| When | Who | What | Where it lands |
+|---|---|---|---|
+| Week after fire N (Mon–Thu) | a seat, in its weekday wake | proposes one thing for its district | the move ledger (as today) |
+| Sunday, after fire N+1 | the chain | the proposal is on the floor with what the proposer cited; each of the nine seats casts YES / NO / ABSTAIN on it at the hearing (`civic47Ballots.js`) | the close writes the row and its nine ballots, dated for fire N+2 |
+| Fire N+2 | the engine | counts the recorded ballots; a seat with no ballot is absent, not rolled | passed or failed on the row; the roll call is the seats' own |
+| From fire N+2 | the engine | a passed row acts on its district at once, for a set run of Cycles, then ends; a failed row is closed | the district's numbers |
+
+That is his three steps as he gave them: Cycle 1 propose, Cycle 2 vote, Cycle 3 what was decided.
+
+**His to rule — the recommendation is first**
+1. A seat with no ballot: absent (recommended — the vote is the seats' or it is nothing) / rolled by the old dice.
+2. The mayor: no veto, the vote is the vote (recommended — the veto is a second dice roll and a two-Cycle override loop) / the mayor signs or vetoes by his own recorded choice.
+3. A pass acts at once (recommended) / waits for a seat's `work` move as now.
+4. What sizes the effect: one size for every pass, its run in Cycles on World_Config (recommended to start — readable) / sized by budget / by the proposer's choice.
+5. What a seat may propose: anything, in its own words, with the district number it expects to move named from a list of the numbers a hood has (recommended) / the eight program categories.
+6. The 14 rows: the passed ones keep running to their end under the old rules, the seven never-voted ones go to a vote under the new one (recommended, and already in §Open) / closed out.
+7. Lead / opposition factions, swing voters, projection words, vote requirement: unused once ballots count (recommended: left on the sheet, read by nothing) / removed.
+
+Not in this flow, to rule after it runs: what leaves a place behind (a concert hall as a business on the ledger); what the weekday wake is for besides proposing; the note-writing layer and its four checks (Tasks 2 and 7).
+
 ## What runs today (read 2026-11-27)
 
 | Fact | Source |
@@ -111,3 +161,4 @@ Inputs gathered for this job, none yet reconciled: agy's council review (`docs/f
 - 2026-11-27 (engine-sheet) — Plan opened as a record of the builder's three-stage definition; his 2026-11-27 words found no earlier record. The 2026-09-19 "3 stage gate" was built as post-vote stages on top of the 20-label admin layer, which stayed. Task 0 built, unbenched.
 - 2026-11-30 (engine-sheet) — builder direction recorded verbatim; this plan is the one council job on one terminal. Inputs listed, not reconciled.
 - 2026-11-30 (engine-sheet) — Task 1 map drafted to `output/cityhall_takeout_map_c118.md`; three of its claims checked at the line, the rest unchecked.
+- 2026-11-30 (engine-sheet) — the dig written in (vote, timing, effects, proposals — each read at the line or in the C118 record) and the connected flow proposed with seven rulings for the builder. Nothing built.

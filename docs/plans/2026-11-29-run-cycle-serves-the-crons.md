@@ -67,6 +67,13 @@ Scripts, runner and skill only. Engine substrate is routed (§Routed), not built
 | `output/antigravity/2026-11-29-review-g63-task2-gates.md` | HOLD → fixed | briefs shape (blocking: Step 4 would have stopped every fire); sports record-cell read failure is NOT READY; a `retry` older than an hour does not count; team line takes any name; SKILL Step 4 gate | pre-mortem's other soft paths (git error, since-date, bench list: none hides a CRITICAL); tabs pre-flight does not read → Task 3 |
 | `output/antigravity/2026-11-29-review-coverage-rater-unrated-seat.md` | SHIP-WITH-FIXES | `935adfe97` | shared bylines, tests |
 
+**Vetting (builder 2026-11-29: "all of agys claims need to be vetted"):** every claim in the Task 1 and Task 2 reviews opened at its file:line.
+- Task 1, confirmed: neither dump reads the summary, signal, texture, world_state or base_context, nor calls getCurrentCycle (`dumpLedger.js`, `dumpBeatTabs.js` requires read); the check loads the build as a module and never opens the page (`worldViewCheck.js:716-721`); `/api/hooks` keys on `beats/meta.json` (`dashboard/server.js:2272`); the spot pick reads the dump with no stamp check (`lib/spotPick.js:125-136`).
+- Task 1, partly: "slices fail closed" holds for `buildEconomicSlice.js:112-120` (throws) and `buildCivicOfficeSlice.js:761-768`; `buildCivicDomainSlice.js:264-268` and `buildJaxSlice.js:55-59` return an empty dump on a stamp mismatch — no refusal. Exposure on a fire Sunday: the desk crons run Mon–Fri; the three citizen wakes (07:30, 12:30, 21:30) are the only readers that could land in the minute.
+- Task 2, confirmed: an unreadable known_gaps.json makes more CRITICALs, never fewer (`preMortemScan.js:130-132`); a git error or unresolved since-date prints and does not touch the other scans (`:115-123`); a bench tab list failure is a warning with live still gating (`:292-304`); a Math.random line with `throw` anywhere on it — a trailing comment included — is marked clean (`:143`); an unreadable carve-out file flags everything (`:162-166`); the summary writer exits non-zero only on a thrown error, both files written together (`buildWorldSummary.js:1698-1705, 1763-1766`); the snapshot line is the Riley_Digest row's own Cycle (`:391`); base_context is rewritten every run (`buildDeskPackets.js:52-53, 594`); the auditor writes the briefs every run (`engineAuditor.js:521-522`).
+- Found while vetting, not in the review: Scan 1 skips a file it cannot read (`preMortemScan.js:137`).
+- Open from this: the `throw`-on-the-line rule and the unreadable-file skip in Scan 1 — pre-mortem can call a Math.random site clean on a comment.
+
 ## Changelog
 
 - 2026-11-29: Task 1 done and agy's read folded. Builder's calls answered: fix the detectors, opinion unrated.

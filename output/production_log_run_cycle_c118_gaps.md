@@ -273,3 +273,10 @@ INIT-008, INIT-013: Status proposed, ImplementationPhase `stalled` (C117 Sunday 
 - world-view: the check counted a person's timed rows citywide; the page files a line under the row's own hood. 8 movers. Check trued (`scripts/worldViewCheck.js`), PASS C118, published.
 - Spot_Picks re-read bare: 0 rows, header only — a real zero.
 - The gaps are governance.63 (`docs/plans/2026-11-29-run-cycle-serves-the-crons.md`).
+
+## LEG: /city-hall (G-R)
+
+- G-R (AUTO): sanity-read FAIL-SCOPED — INIT-006, INIT-009, INIT-012, INIT-014, INIT-015 excluded from the write, rest applied — see output/cron-civic/gate_c118.json
+- G-R (AUTO): clerk verdict fail — see clerk_audit_c118.json
+- G-R (AUTO): 2 voice(s) pending this window: council_d3, council_d5
+- C118 live (builder 2026-11-29: "as always fake works"): "bought a new A's jersey and still riding the high from last night's win" (POP-00040) — the shared MOOD fragment, true for the Oaks' W1, slotted into an A's line (agy had flagged it; left as a note). Fixed on live, builder's go: row 7 now $ASMOOD; ASMOOD fragments rows 1229–1232 (three neutral copies, the win line under asstreak>0). Read back. The C118 line stands (engine output).

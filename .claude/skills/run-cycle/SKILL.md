@@ -48,7 +48,7 @@ Gridiron Analytics' Sunday pull (pipeline.111, builder 2026-11-24: "every Sunday
 - **Initiative_Tracker:** the vote engine's own cell check is loaded and run; a row it cannot read sits out the fire (warning, named).
 - **Settings a fire throws on:** `cycleCount` must be C{XX−1}; the approval dials are read through the engine's own loader. Either wrong is NOT READY.
 - **Sports weeks, folded:** the engine's own weekly fold is run per franchise — two weekly rows where either is a no-games week is NOT READY (the C109 case).
-- **Coverage rows:** a Domain the engine has no rule for, a Rating that is not a number or is outside -5..5 (warning, named).
+- **Coverage rows** (last Cycle's and this one's): a Domain the rater may not write (its list, `FAITH` included, plus the engine's ruled domains), a Rating that is not a number or is outside -5..5 (warning, named).
 
 **Gate:** READY → proceed. NOT READY → stop and fix. An input tab that could not be read is NOT READY (governance.63), not a warning — re-run. The step's detail carries every team's card line (`Oaks: no players in the folder, tab not written` included) and the count of cards the reader skipped.
 
@@ -106,7 +106,7 @@ Read world state from sheets. Identify ailments, improvements, incoherence. Prod
 
 Runner: `node scripts/runCycle.js step 4 {XX}` runs `engineAuditor.js` (audit + briefs for C{XX}), then `scripts/draftEngineReview.js` (governance.62, builder 2026-11-23): `output/engine_review_c{XX}.md` drafted from the audit, anomalies, briefs, the execution log, Engine_Errors and the Step 2.5 record — every finding in the record's own words with its `finding C{XX}-<i>` id. The session writes only §Calls (per finding: world event, the engine's own fault, or route to engine-debug / a row) in place of the `CALLS-PENDING` line. `node scripts/runCycle.js step 4.1 {XX}` checks the review is newer than the audit and no longer carries that line. A re-draft never overwrites written calls (it goes to `engine_review_c{XX}.draft.md`).
 
-**Gate:** audit stamps C{XX} and is written this run; `baseline_briefs_c{XX}.json` written this run with its `briefs` list at C{XX}; briefs and anomalies carry no hand-write artifacts.
+**Gate:** audit stamps C{XX} and is written this run; `baseline_briefs_c{XX}.json` written this run with its `briefs` list at C{XX}; the runner does not read the briefs or anomalies for hand-write artifacts — that is Step 2.5's work, before the fire.
 
 ### Step 5.56: Ledger snapshot refresh (S329) — runs BEFORE Step 5
 
@@ -126,7 +126,7 @@ node scripts/runCycle.js step 5.56 {XX}    # dumpLedger.js {XX} --quiet, then du
 
 **Employment_Roster is not a tab read (builder 2026-11-18).** The `Employment_Roster` sheet tab is a frozen March copy; nothing reads or writes it. The dump builds `output/beats/Employment_Roster.jsonl` from the Simulation_Ledger read it already makes (`lib/employmentRoster.js`: an Active citizen whose `EmployerBizId` is a `BIZ-` id — no row for blank, SELF_EMPLOYED, UNTRACKED or Retired), so a hire or layoff the career engine made this Cycle is on the roster the same Sunday. A citizen's employer changes only by the career engine, the mint, or the Advancement_Intake door; `scripts/linkCitizensToEmployers.js` is read-only (preview) and never part of a cycle. Nothing to run or hand-feed for the roster.
 
-**Gate:** `output/beats/meta.json` shows `"cycle": {XX}` (prev C{XX−1}) and one entry under `rows` per tab in `dumpBeatTabs.js` (25 from C110: `City_Treasury`, `Judicial_Ledger`, `Care_Justice_Census` joined the optional list 2026-10-02); a missing tab aborts the script (schema event, not a soft skip). `Employment_Roster` counts in `rows` as a derived file (with `LifeHistory_Log`, `Lived_Events`), not a tab. The runner also fails the step on a roster of zero workers, or a roster worker at a `BIZ_ID` the dumped `Business_Ledger` does not hold (`rosterGate` in `scripts/runCycle.js`) — the dump read the ledger wrong; fix before going on.
+**Gate:** `output/beats/meta.json` shows `"cycle": {XX}` (prev C{XX−1}) and one entry under `rows` per tab in `dumpBeatTabs.js` (the list is `BEAT_TABS` + `OPTIONAL_TABS` in the script — 34 entries with `Chaos_Cars` and the three derived files; the runner does not count them, the script aborts on a missing required tab). The runner asks both dumps' exit and that each meta was written by this run — an aborted re-run no longer passes on the earlier copy; a missing tab aborts the script (schema event, not a soft skip). `Employment_Roster` counts in `rows` as a derived file (with `LifeHistory_Log`, `Lived_Events`), not a tab. The runner also fails the step on a roster of zero workers, or a roster worker at a `BIZ_ID` the dumped `Business_Ledger` does not hold (`rosterGate` in `scripts/runCycle.js`) — the dump read the ledger wrong; fix before going on.
 
 ### Step 5: /build-world-summary
 Read Riley_Digest (3 cycles), Sports Feed (3 cycles), civic production log (if exists), and engine review output. Produce factual world summary. Output: `output/world_summary_c{XX}.md`. Ingest to world-data Supermemory. The writer also emits `output/desk_signal_c{XX}.json` (engine.76 W5 half 1) — per-desk signal partition, pointers only, consumed by `/desk-slice` and the headless writer-wakes.
@@ -141,10 +141,10 @@ node scripts/runCycle.js step 5 {XX}    # buildWorldSummary.js {XX}, then the tw
 
 ### Step 5.57: The Oakland week page (builder 2026-11-14; its own step since governance.63, C118)
 
-`node scripts/runCycle.js step 5.57 {XX}` — runs right behind Step 5, once its inputs are on disk (beats + ledger snapshot from 5.56, the summary's chaos events from 5). Nothing here can hold the chain: the step passes either way and its line reads `built + PASS C{XX} — publish it` or `NOT ready (…) — last week's page stays up`, naming the first check failures. The step also looks at the page file itself (written this run, whole); the build writes it beside the old page and renames it over. A chain that closed before this step existed (C116–C118) is refused it. A by-hand rebuild is the same two commands:
+`node scripts/runCycle.js step 5.57 {XX}` — runs right behind Step 5, once its inputs are on disk (beats + ledger snapshot from 5.56; chaos cars from the dump's `Chaos_Cars` rows, or the summary's table when the dump has none). Nothing here can hold the chain: the step passes either way and its line reads `built + PASS C{XX} — publish it` or `NOT ready (…) — last week's page stays up`, naming the first check failures. The step also looks at the page file itself (written this run, whole); the build writes it beside the old page and renames it over. A chain that closed before this step existed (C116–C118) is refused it. A by-hand rebuild is the same two commands:
 
 ```bash
-node world-view/build.js          # rebuilds world-view/oakland-week.html from output/beats and world_summary_c{XX}.md (Steps 5, 5.56)
+node world-view/build.js          # rebuilds world-view/oakland-week.html from output/beats (Step 5.56); world_summary_c{XX}.md only as the chaos fallback
 node scripts/worldViewCheck.js    # must end: PASS world-view C{XX}
 ```
 

@@ -140,6 +140,7 @@ function stripTitle_(n) {
 }
 
 var reporterToDomain = {};
+var ownCoverage = {};
 var unknownBeats = [];
 // A roster reporter whose beat is no Domain_Tracker column (C117: Farrah Del
 // Rio, OPINION): their pieces are left unrated and named. One such seat used
@@ -161,6 +162,10 @@ Object.keys(personaMap).forEach(function (slug) {
   }
   reporterToDomain[normaliseName_(row.name)] = domain;
   reporterToDomain[stripTitle_(row.name)] = domain;
+  // A seat with its own coverageDomain is rated under it wherever the edition prints the piece: a section header
+  // (CULTURE & COMMUNITY above the faith seat) would otherwise file it under the section and the row would never
+  // be written (agy 2026-11-29, whole-diff #3).
+  if (row.coverageDomain) { ownCoverage[normaliseName_(row.name)] = domain; ownCoverage[stripTitle_(row.name)] = domain; }
 });
 
 // A beat that is not a Domain_Tracker column would be written to the sheet and
@@ -455,7 +460,9 @@ for (var a = 0; a < articles.length; a++) {
   // An empty sectionKey would match the first entry via key.includes('') and
   // silently file the article as CIVIC, so only consult the map for a real one.
   var unratedBeat = unratedBeatFor_(art.reporter);
-  if (!unratedBeat && sectionKey && sectionKey !== '(unknown)') {
+  var own = ownCoverage[normaliseName_(art.reporter)] || ownCoverage[stripTitle_(art.reporter)];
+  if (own && !unratedBeat) { domains = [own]; resolvedBy = 'reporter'; }
+  if (!domains && !unratedBeat && sectionKey && sectionKey !== '(unknown)') {
     for (var key in sectionToDomains) {
       if (sectionKey.includes(key) || key.includes(sectionKey)) {
         domains = sectionToDomains[key];

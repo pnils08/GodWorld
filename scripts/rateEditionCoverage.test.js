@@ -101,6 +101,15 @@ r = run(sectioned);
 check('section header beats the reporter beat', r.code === 0 && /CIVIC:/.test(r.out) && !/SPORTS:/.test(r.out), r.out.slice(-300));
 check('counted as section-resolved', /by section header:\s+1/.test(r.out));
 
+// A seat with its own coverageDomain (the faith seat) is rated under it even beneath a section header.
+const faithSectioned = fixture('faith-sectioned.txt', [
+  'THE CYCLE PULSE — EDITION 901', '',
+  'CULTURE', '',
+  'Three Rooms', 'By Elliot Graye', body('The congregation opened its hall after the storm and the room filled.'), '',
+].join('\n'));
+r = run(faithSectioned);
+check('faith seat under a CULTURE header -> FAITH, not CULTURE', r.code === 0 && /FAITH:/.test(r.out) && !/CULTURE:/.test(r.out), r.out.slice(-300));
+
 console.log('\ndomain-resolution gate:');
 
 // 4. Articles found but nothing resolvable — the failure the old gate missed.

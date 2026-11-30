@@ -66,6 +66,10 @@ function readSources(root) {
     // who works where (absent from an older dump)
     roster: (() => { try { return readRows(path.join(beats, 'Employment_Roster.jsonl')); } catch (e) { return null; } })(),
     // the cycle's world summary, where the Chaos_Cars rows are printed (absent before the summary is built)
+    // the chaos cars' own tab, when the dump carries it (governance.63 Task 7) — then build.js draws from it, and the
+    // check asks it, not the summary's table
+    chaosCars: (() => { try { const m = readJson(path.join(beats, 'meta.json')); if (!m.rows || !('Chaos_Cars' in m.rows)) return undefined;
+      return readRows(path.join(beats, 'Chaos_Cars.jsonl')).filter(r => String(r.CycleId) === String(m.cycle)); } catch (e) { return null; } })(),
     worldSummary: (() => { try { return fs.readFileSync(path.join(root, 'output', `world_summary_c${readJson(path.join(beats, 'meta.json')).cycle}.md`), 'utf8'); } catch (e) { return null; } })(),
   };
 }
@@ -403,17 +407,22 @@ function checkWorldView(build, sources, engine, secondBuild, reports = []) {
   if (sources.stations) for (const h of hoods) if (!equal(h.rail || [], sources.stations[h.name] || [])) fail('rail', h.name, 'stations differ from the engine list (OAKLAND_BART_STATIONS)');
   // chaos cars: every one on a street is a row of the world summary's Chaos Events table, on the street that row
   // points to, with the summary's own seed line; every row of the table is on a street or listed as elsewhere
-  if (sources.worldSummary !== undefined) {
-    const section = /^## Chaos Events[^\n]*\n([\s\S]*?)(?=^## |(?![\s\S]))/m.exec(sources.worldSummary || '');
+  if (sources.chaosCars !== undefined || sources.worldSummary !== undefined) {
+    const fromTab = sources.chaosCars !== undefined;
+    if (fromTab && !Array.isArray(sources.chaosCars)) fail('chaos', 'source', 'the Chaos_Cars copy could not be read');
+    const tab = fromTab && Array.isArray(sources.chaosCars) ? sources.chaosCars : [];
+    const section = fromTab ? null : /^## Chaos Events[^\n]*\n([\s\S]*?)(?=^## |(?![\s\S]))/m.exec(sources.worldSummary || '');
     const tableRows = section ? section[1].split('\n').filter(l => /^\| [a-z_]+ \|/.test(l)).map(l => l.split('|').map(x => x.trim())) : [];
-    const pool = tableRows.map(c => `${c[1]}|${c[2]}|${c[3].replace(/\s+\(T\d\)$/, '')}`);
+    const pool = fromTab ? tab.map(r => `${r.VehicleType || ''}|${r.DiceOutcome || ''}|${r.TargetScope || ''} ${r.TargetId || ''}`)
+      : tableRows.map(c => `${c[1]}|${c[2]}|${c[3].replace(/\s+\(T\d\)$/, '')}`);
+    const seedKnown = (seed) => fromTab ? tab.some(r => String(r.ChaosNarrativeSeed || '').trim() === seed) : (sources.worldSummary || '').includes(seed);
     const drawn = [];
     for (const h of hoods) for (const ev of arr(h.chaos || [], `${h.name}.chaos`)) {
       const key = `${ev?.v}|${ev?.o}|${ev?.scope} ${ev?.id}`, at = pool.indexOf(key);
       if (ev?.test) { fail('chaos', h.name, 'look-test chaos car in a build'); continue; }
       if (at < 0) { fail('chaos', h.name, `no Chaos Events row for ${key}`); continue; }
       pool.splice(at, 1); drawn.push(key);
-      if (ev.seed && !sources.worldSummary.includes(ev.seed)) fail('chaos', h.name, `seed line is not the summary's: ${JSON.stringify(ev.seed)}`);
+      if (ev.seed && !seedKnown(ev.seed)) fail('chaos', h.name, `seed line is not the ${fromTab ? "tab's" : "summary's"}: ${JSON.stringify(ev.seed)}`);
       if (ev.scope === 'neighborhood' && ev.id !== h.name) fail('chaos', h.name, `neighborhood row for ${ev.id} drawn here`);
       if (ev.scope === 'business' && businesses.get(ev.id)?.Neighborhood !== h.name) fail('chaos', h.name, `business ${ev.id} is not on this street`);
       if (ev.scope === 'port' && !arr(h.biz, `${h.name}.biz`).some(b => b.n === ev.id)) fail('chaos', h.name, `${ev.id} is not on this street`);
@@ -726,7 +735,7 @@ function run(root = path.resolve(__dirname, '..'), io = console) {
     for (const report of reports) io.log(report);
     for (const failure of failures) io.error(`FAIL ${failure}`);
     if (failures.length) return 1;
-    io.log(`PASS world-view C${first.CYCLE}: ${first.hoods.length} neighborhoods; ${reports.filter(r => r.startsWith('KNOWN-UNPLACED')).length} known-unplaced businesses; ${reports.filter(r => r.startsWith('CHAOS')).length ? 'chaos cars matched to the world summary; ' : ''}provenance and repeated layouts checked`);
+    io.log(`PASS world-view C${first.CYCLE}: ${first.hoods.length} neighborhoods; ${reports.filter(r => r.startsWith('KNOWN-UNPLACED')).length} known-unplaced businesses; ${reports.filter(r => r.startsWith('CHAOS')).length ? 'chaos cars matched to their record (the Chaos_Cars tab, or the world summary for a dump without it); ' : ''}provenance and repeated layouts checked`);
     return 0;
   } catch (e) {
     io.error(`FAIL input: ${String(e.message).replace(/[\r\n]+/g, ' ')}`);

@@ -45,9 +45,10 @@ function postFireGate(d, cycle, buildWords) {
   const fail = [], notes = [];
   // a copy that could not be read is not an empty one
   for (const k of ['snapshot', 'log', 'initiatives']) if (!Array.isArray(d[k]) || !d[k].length) fail.push(`the ${k} copy is missing or empty`);
+  if (!Array.isArray(d.archive)) fail.push('the archive copy could not be read');   // empty is a legal archive
   if (fail.length) return { fail, notes };
   // the archive holds a citizen who died or left at this same fire (archiveCitizenExits_ moves the row before the dump)
-  const onLedger = new Set(d.snapshot.concat(d.archive || []).map(r => String(r.POPID || '').trim()));
+  const onLedger = new Set(d.snapshot.concat(d.archive).map(r => String(r.POPID || '').trim()));
   const log = d.log.filter(r => Number(r.Cycle) === cycle);
   // Everyone the fire wrote a life line for is on one of the two copies — this covers the mints with no intake line
   // (a birth, an emergence, a wedding's new spouse). A civic challenger is minted with no log row and is not seen here.
@@ -217,10 +218,14 @@ const STEPS = [
   // all three (summary, audit, beats at C<N> — cron-civic-run.js engineInputsMissing); the summary is now the last
   // to land, so the chain starts on a complete set. Neither dump reads the summary or the desk signal.
   { id: '5.56', title: 'Ledger snapshot + beat dump', scripts: ['dumpLedger', 'dumpBeatTabs'],
-    run: async (c) => { const t0 = Date.now(); run(['scripts/dumpLedger.js', String(c.cycle), '--quiet']); run(['scripts/dumpBeatTabs.js', String(c.cycle), '--quiet']);
+    run: async (c) => { const t0 = Date.now(); const dl = run(['scripts/dumpLedger.js', String(c.cycle), '--quiet']); const db = run(['scripts/dumpBeatTabs.js', String(c.cycle), '--quiet']);
+      // A dump that aborts leaves the last good copy in place; on a re-run that copy already stamps this Cycle, so the
+      // stamp alone passed an aborted dump (agy 2026-11-29, whole-diff #1). The exit and this run's own write are asked.
+      if (dl.status !== 0) return { ok: false, detail: `dumpLedger exit ${dl.status}` };
+      if (db.status !== 0) return { ok: false, detail: `dumpBeatTabs exit ${db.status} — the beat dump on disk is the earlier one` };
       const s = readJson(out('simulation_ledger_snapshot.meta.json')) || {}; const b = readJson(out('beats', 'meta.json')) || {};
       if (Number(s.cycle) !== c.cycle || Date.parse(s.generatedAt) < t0) return { ok: false, detail: `ledger snapshot meta reads C${s.cycle} @ ${s.generatedAt}` };
-      if (Number(b.cycle) !== c.cycle || Number(b.prevCycle) !== c.cycle - 1) return { ok: false, detail: `beat dump meta reads C${b.cycle} (prev C${b.prevCycle})` };
+      if (Number(b.cycle) !== c.cycle || Number(b.prevCycle) !== c.cycle - 1 || !(Date.parse(b.generatedAt) >= t0)) return { ok: false, detail: `beat dump meta reads C${b.cycle} (prev C${b.prevCycle}) @ ${b.generatedAt}` };
       const ro = rosterGate(readJsonl(out('beats', 'Employment_Roster.jsonl')), readJsonl(out('beats', 'Business_Ledger.jsonl')));
       if (!ro.ok) return { ok: false, detail: ro.detail };
       require('../lib/env'); const sheets = require('../lib/sheets');
@@ -229,7 +234,7 @@ const STEPS = [
       const live = async (tab) => { for (let n = 0; ; n++) { try { return await sheets.getSheetAsObjects(tab); }
         catch (e) { if (n >= 2 || !QUOTA_RE.test(String(e.message))) throw e; console.error(`[runCycle] Sheets read quota hit reading ${tab} — waiting ${QUOTA_WAIT_SEC} s, retry ${n + 1} of 2`); spawnSync('sleep', [String(QUOTA_WAIT_SEC)]); } } };
       const coverage = await live('Edition_Coverage_Ratings'), queue = await live('Advancement_Intake1'), errors = await live('Engine_Errors');
-      const pf = postFireGate({ snapshot: readJsonl(out('simulation_ledger_snapshot.jsonl')), archive: readJsonl(out('citizen_archive_snapshot.jsonl')) || [], log: readJsonl(out('beats', 'LifeHistory_Log.jsonl')),
+      const pf = postFireGate({ snapshot: readJsonl(out('simulation_ledger_snapshot.jsonl')), archive: readJsonl(out('citizen_archive_snapshot.jsonl')), log: readJsonl(out('beats', 'LifeHistory_Log.jsonl')),
         initiatives: readJsonl(out('beats', 'Initiative_Tracker.jsonl')), coverage, queue, errors }, c.cycle, require('./preflightInputCheck').BUILD_WORDS);
       if (pf.fail.length) return { ok: false, detail: pf.fail.join('; ') };
       return { ok: true, outcome: 'pass', detail: `snapshot C${c.cycle}; beats C${c.cycle}, prev C${c.cycle - 1}; ${ro.detail}; after the fire: ${pf.notes.join(' · ')}` }; } },
@@ -272,7 +277,8 @@ const STEPS = [
       return { ok: false, outcome: 'retry', detail: `system wording in ${leaks.join(', ')} — re-run this step once` }; } },
 
   { id: '5.55', title: 'Voice disposition cache', scripts: ['refreshVoiceDispositionCache'],
-    run: (c) => { run(['scripts/refreshVoiceDispositionCache.js', '--live', String(c.cycle)]);
+    run: (c) => { const rv = run(['scripts/refreshVoiceDispositionCache.js', '--live', String(c.cycle)]);
+      if (rv.status !== 0) return { ok: false, detail: `refreshVoiceDispositionCache exit ${rv.status}` };
       const dir = out('voice-disposition-cache');
       const files = fs.existsSync(dir) ? fs.readdirSync(dir).filter(f => f.endsWith('.md')) : [];
       const stale = files.filter(f => !fs.readFileSync(path.join(dir, f), 'utf8').includes(`Refreshed: c${c.cycle}`));

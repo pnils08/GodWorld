@@ -33,6 +33,20 @@ pointers:
 
 Nothing below is approved to build. Each task waits on his go.
 
+## Builder direction 2026-11-30 (verbatim) — the council job is this plan, one terminal
+
+- "It likely needs one terminal to get this setup and later jobs can be broken out , but coding a working council system is the goal"
+- "this isn't a real world simulation so their roles don't have to be strict to what a real world Council does , these is a group that weighs what the city needs and uses a vote system to deploy things , so the iniative tracker is what houses these"
+- "this issue currently is it's trying to mimic real world operations, documents and appprovals , etc etc . There is no active mechanism to track \"filed\" paperwork, that's the old code in speaking of"
+- "this also doesn't just need be real world Oakland solutions at all , what's mostly on here is exactly that and is wrong"
+- "the districts have people living there with feedback on their life , cities have variation of data to suggest it's place , if it's a booming economy maybe they want a concert hall , maybe a mostly residential area wants an art fair"
+- "I'm trying to figure out how the \"council crons\" serve as the \"agents\" that build and mold the city from within , the issue is the old system and the attachment to real world approaches"
+- Earlier the same night: "Right now the council isn't producing output the city can use."
+
+Read with the 2026-09-23 direction (`docs/plans/2026-09-19-civic-wake-game-loop.md` §Builder direction): the seat chooses from the data on its slice; the engine does not tell the crons what to do.
+
+Inputs gathered for this job, none yet reconciled: agy's council review (`docs/for-claude-review/2026-11-29-agy-council-governance-review.md`, read, not vetted — its gap-board / required-evidence / repair-lever design leans on the real-world frame this direction removes); the C118 gap log's council entries (G-EC88, the one-desk approval weight); rows civic.47, civic.49, civic.50, civic.24 and pipeline.110's council half.
+
 ## What runs today (read 2026-11-27)
 
 | Fact | Source |
@@ -95,3 +109,4 @@ Nothing below is approved to build. Each task waits on his go.
 - 2026-11-27 (engine-sheet) — Task 2 phase half: `normalizeTrackerWrite` refuses a model-emitted phase on a Proposed row and stamps no vote date off a note; call-vote / petition staging still lands. Six shapes printed by hand; suites not run (test lock).
 - 2026-11-27 (engine-sheet) — Corrected the live count to 7 passed / 7 proposed (the first write said 6 / 8). Read added: a `stalled` label on an unvoted row reaches hood effects and approval.
 - 2026-11-27 (engine-sheet) — Plan opened as a record of the builder's three-stage definition; his 2026-11-27 words found no earlier record. The 2026-09-19 "3 stage gate" was built as post-vote stages on top of the 20-label admin layer, which stayed. Task 0 built, unbenched.
+- 2026-11-30 (engine-sheet) — builder direction recorded verbatim; this plan is the one council job on one terminal. Inputs listed, not reconciled.

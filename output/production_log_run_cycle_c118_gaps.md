@@ -267,3 +267,9 @@ INIT-008, INIT-013: Status proposed, ImplementationPhase `stalled` (C117 Sunday 
 - Gridiron card pull: 9 Oaks cards skipped, `parseCard` reads baseball cards only; the step detail showed only the A's line.
 - world-view: check FAIL, 8 people who moved this fire (ledger hood ≠ the hood on their rows) have timed rows and no day. Page not published; last week's stays up.
 - Step 3.5: the Drive export of the log is no longer read; the engine's own record is.
+
+### G-EC90 — after the close, 2026-11-29 [judgment]
+- G-EC86 closed on live (builder: "we need to clean up those life lines"): the build notes off 8 cells — LifeHistory on Simulation_Ledger rows 1079, 1080, 1084, 1085 and EventText on LifeHistory_Log rows 29402, 29403, 29407, 29408 (POP-01253, -01254, -01258, -01259); read back, 0 left on either tab. Ledger snapshot and beat dump re-made 18:50; wd-summary doc Zi9oc9R4CpD4AY9e4fhN2r deleted (404 after). The civic chain had not launched for C118. Rows queued by both terminals: Ruiz, Shaw engine-sheet (`b3b78793c`, `91e18f9a1`); Clerk, Culture research-build (pipeline.111).
+- world-view: the check counted a person's timed rows citywide; the page files a line under the row's own hood. 8 movers. Check trued (`scripts/worldViewCheck.js`), PASS C118, published.
+- Spot_Picks re-read bare: 0 rows, header only — a real zero.
+- The gaps are governance.63 (`docs/plans/2026-11-29-run-cycle-serves-the-crons.md`).

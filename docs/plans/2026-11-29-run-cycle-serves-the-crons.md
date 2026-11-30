@@ -1,0 +1,70 @@
+---
+title: Run-Cycle Serves the Crons Plan
+created: 2026-11-29
+updated: 2026-11-29
+type: plan
+tags: [governance, active]
+sources:
+  - output/antigravity/2026-11-29-review-c118-ready-to-fire.md
+  - output/antigravity/2026-11-29-review-c118-post-fire-chain.md
+  - output/antigravity/2026-11-29-review-coverage-rater-unrated-seat.md
+  - output/production_log_run_cycle_c118_gaps.md G-EC84..89
+pointers:
+  - "[[../engine/ROLLOUT_PLAN]] — governance.63"
+---
+
+# Run-Cycle Serves the Crons Plan
+
+**Builder's words (2026-11-29):** "this was built for the original CLI ran media skills and now some of this hands to the world facing crons ... we need to start to align this with the cycles needs and what all needs to be verified and what needs to be created. so knowing who reads what and what is being missed needs to be considered" · "treat all the remaining steps on the same premise of making this skill effective for the world, keeping in mind who reads what you create, what data we hand, what we are missing, agy is the adverse review" · "we will get agys review and fix all these gaps" · "lets gather these items and address them".
+
+**Goal:** every run-cycle step checks something the fire or a scheduled reader needs, makes only what something reads, and stops on what it now waves through.
+
+**Rows:** governance.63 · **Owner:** engine-sheet
+
+## Tasks
+
+Scripts, runner and skill only. Engine substrate is routed (§Routed), not built here.
+
+| # | Task | Owner | Status |
+|---|------|-------|--------|
+| 1 | Order: ledger + beat dumps before the world summary; the week page (build + check) its own step after it. `scripts/runCycle.js`, `scripts/runCycleGuard.js`, SKILL. Verify the civic tick's three-file gate (`cron-civic-run.js` engineInputsMissing) by reading it. | es | not started |
+| 2 | Gates that pass on nothing: a sheet READ FAILED at Step 1 is NOT READY; pre-mortem tab list unavailable is not SAFE; Steps 4, 5, 5.7, 5.8 check Cycle stamp + exit code, not file-exists; texture metric-word warning stops Step 5.5; Step 1 detail shows every team's card line (Oaks). | es | not started |
+| 3 | Pre-flight reads the fire's inputs: Advancement_Intake1 by the engine's own completeness rule; build words in intake Notes (builder, row ids); LifeHistory_Log trim due vs tailReserveMs; Initiative_Tracker by the vote stops' rule; coverage Domain / range. Proof on live: Carmen Mesa's held row trips it. | es | not started |
+| 4 | Post-fire check step: this fire's mints on the snapshot and roster; coverage rows Processed; Status / Stage vs ImplementationPhase (INIT-009); hold lines named. | es | not started |
+| 5 | False findings: faith "zero coverage" (rater domain vs the auditor's event domain); "20 hoods, zero economic events" (detector definition). `scripts/engine-auditor/`. | es | not started |
+| 6 | Cuts, runner only, each after a reader search of `.claude/agents`, skills, dashboard, pm2: voice-disposition-cache (5.55), initiative-packets, carry_forward, engine_anomalies, truesource_reference, the Drive-export wording at 3.5. | es | not started |
+| 7 | Beat dump carries what stage 75–96 writes: Spot_Picks, Relationship_Bond_Ledger every Cycle, Chaos_Cars (the page scrapes the summary for it). | es | not started |
+| 8 | One agy read of the whole diff; fold; SKILL trued in the same commit. | es / agy | not started |
+
+## Routed
+
+- civic.51: unvoted proposals docked as stalled (INIT-008, INIT-013); INIT-009 passed with phase `vote-scheduled`.
+- engine.356: 50 `Bond` rows name no person or place; Spot_Picks 0 rows on live.
+- engine.372 (research-build): one A's "last night's win" fan line in the off-season.
+- New row owed, engine: the mint writes intake Notes into the citizen's line and logs it as `Promotion` (`processAdvancementIntake.js:1340`).
+- New row owed, engine: a one-desk week moves every seat's approval at full weight (`updateCivicApprovalRatings.js` mediaScore_).
+- New row owed, lib: `loadLifeArc` and `queryLedger` read LifeHistory_Log only; C106 left it at this fire.
+- Gridiron card reader reads baseball cards only (pipeline.111, research-build).
+
+## Builder's calls
+
+1. Findings the session calls mechanism (C118-4, C118-5): keep them from the desks, Jax and Varek's journal, or let them through as the world's own instrument being wrong.
+2. Opinion pieces: rate a domain (which), or stay unrated.
+
+## Acceptance
+
+1. C119, Sun 2026-12-06: the chain runs in the new order; the summary resolves that fire's mints — read on the desk signal's notes.
+2. A planted bad input per new check (bench copy or dry read) stops its step by name.
+3. No step writes a file nothing scheduled or running reads — the reader table in agy's post-fire review, re-run.
+
+## Reviews reconciled
+
+| Review | Verdict | Folded | Not folded |
+|---|---|---|---|
+| `output/antigravity/2026-11-29-review-c118-ready-to-fire.md` | FIRE-WITH-FIXES | reserve 150 s, three hoods (live, before the fire) | Tasks 2, 3 |
+| `output/antigravity/2026-11-29-review-c118-post-fire-chain.md` | KEEP / CUT / ADD | summary scrub, page check for movers | Tasks 1, 2, 4–7; §Routed |
+| `output/antigravity/2026-11-29-review-coverage-rater-unrated-seat.md` | SHIP-WITH-FIXES | `935adfe97` | shared bylines, tests |
+
+## Changelog
+
+- 2026-11-29: opened from the C118 run and agy's three reads. Done before the plan: coverage rater (`16d94e18e`, `935adfe97`), summary scrub (`77d63d48a`), four citizens' lines cleaned on live, page check for movers, C118 page published.

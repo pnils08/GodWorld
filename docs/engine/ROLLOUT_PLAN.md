@@ -8,7 +8,6 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 
 | # | Item | State | Terminal | Pointer |
 |---|------|-------|----------|---------|
-| run-cycle.c118 | RUN-CYCLE C118 GAP LOG — S798 (engine-sheet), 36 entries, 2 HIGH. His call: clean the build notes off four new citizens' arrival lines (G-EC86) | needs-info | engine-sheet | `output/production_log_run_cycle_c118_gaps.md` |
 | engine.354 | 331 job tags are wrong | needs-info | engine-sheet | — |
 | engine.331 | Sports triggers: C115 read, every pitch traces to a word; P3 fails, 142 signed fan lines a week vs 37–74 before — his call | needs-info | engine-sheet | [[../plans/2026-11-05-sports-feed-triggers]] |
 | engine.94 | Memory that fires: C115 B.2 re-read, every hood at 0, 14 defaulted carriers; 24 rows unapplied and the challenger call wait on him | needs-info | engine-sheet | [[../plans/2026-07-31-citizen-memory-perception]] §Status log engine.94 B.3 v3 live reads |
@@ -81,11 +80,12 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | engine.370 | More places, West Oakland first: C118 Ruiz, Shaw minted as owners. Read C119 Sun 2026-12-06 or the next owner pay: Shaw paid by both | live-observing | engine-sheet | — |
 | engine.371 | Campus lines say what canon says: LIVE stage 91 @226, bench pair identical. Organic: the first of the six new lines in a fired week | live-observing | engine-sheet | [[../plans/2026-11-29-campus-lines-say-what-canon-says]] |
 | engine.372 | Sports lines say a result only when it happened: LIVE stage 95. C118: 1 A's "win" fan line off-season (G-EC89). Read C119 Sun 2026-12-06 | live-observing | research-build | output/production_log_run_cycle_c118_gaps.md G-EC82 |
-| infrastructure.19 | Oakland week flight: C118 check FAIL, 8 movers have no day (G-EC89), not published. Read C119 Sun 2026-12-06. Then work list I7 | live-observing | engine-sheet | [[../../world-view/README]] |
+| infrastructure.19 | Oakland week flight: C118 page published (check trued for movers, PASS). Read C119 Sun 2026-12-06: First Friday on the page. Then work list I7 | live-observing | engine-sheet | [[../../world-view/README]] |
 ## 3. Now — being worked, one per terminal (in-progress)
 
 | # | Item | State | Terminal | Pointer |
 |---|------|-------|----------|---------|
+| governance.63 | Run-cycle serves the crons (builder 11-29): order, gates, pre-flight reads the fire's inputs, cuts. Next: Task 1 | in-progress | engine-sheet | [[../plans/2026-11-29-run-cycle-serves-the-crons]] |
 | engine.356 | A moment has a place (builder 11-21): A1–A5, bonds LIVE stage 89; spot pick stage 90, ask on. Read C118 Sun 2026-11-29: stage 84–90 smoke, wake | in-progress | engine-sheet | [[../plans/2026-11-21-a-moment-has-a-place]] |
 | civic.51 | Propose / vote / pass-fail (builder 11-27): Task 0 + vote-path faults LIVE stage 96. Read C118 Sun 2026-11-29: INIT-009 voted. Tasks 1–7 wait on his go | in-progress | engine-sheet | [[../plans/2026-11-27-initiatives-propose-vote-pass-fail]] |
 | pipeline.100 | Mags memory one home (builder 11-03): her page, not the old `mags` store; every Mags seat loads her persona as the CLI did. Task 1 started 11-08 | in-progress | engine-sheet | [[../plans/2026-11-03-mags-memory-one-home]] |
@@ -154,3 +154,4 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | engine.358 | Engine writes its run record: LIVE stage 74 @209. C118: Step 3.5 passed from the record, no export read. Read closed | done-pending-archive | engine-sheet | [[../plans/2026-11-23-engine-writes-its-run-record]] |
 | governance.62 | Engine review drafted by Step 4 (builder 11-23); C118: draft written, 4.1 passed only after the calls. Read closed | done-pending-archive | engine-sheet | [[../plans/2026-11-09-run-cycle-step-gate]] §Changelog 2026-11-23 |
 | engine.361 | Life-log rows complete: LIVE stage 76 @211. C118: 3,490 rows, 0 bare stamp, 0 blank Name / hood / tag / text. Read closed | done-pending-archive | engine-sheet | `output/production_log_run_cycle_c117_gaps.md` G-EC52 |
+| run-cycle.c118 | RUN-CYCLE C118 GAP LOG — S798 (engine-sheet), 36 entries, 2 HIGH. G-EC86 cleaned on live 11-29; the gaps are governance.63 | done-pending-archive | engine-sheet | `output/production_log_run_cycle_c118_gaps.md` |

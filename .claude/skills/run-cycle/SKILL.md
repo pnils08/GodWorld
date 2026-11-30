@@ -84,7 +84,7 @@ Runner: `node scripts/runCycle.js step 3 {XX}` — reads `Neighborhood_Map` max 
 The engine writes its own run record to the `Engine_Run_Log` tab at the end of every fire (engine.358, builder 2026-11-23): the run's numbers, its phase timings and every Logger line, as JSON. The step reads the latest `done` record for C{XX} with real timings (a resumed fire's log joined after its checkpointed part) and writes `output/execution_log_c{XX}.txt` — the shape the gate, the review and the reads already parse — plus the record as `output/execution_log_c{XX}.json`. No such record (the fire died before writing, or a PROD older than engine.358) → the old way: the builder exports the log to Drive as `Execution log LIVE {XX}.txt` (or shares a link) and the step fetches it. The rendered log carries no `console.warn` lines (they never reach Logger), so it reports `warnings: 0`.
 
 ```bash
-node scripts/runCycle.js step 3.5 {XX}                           # fetchExecutionLog --summary: Drive search by name (service account reads anything shared with it)
+node scripts/runCycle.js step 3.5 {XX}                           # fetchExecutionLog --summary: the Engine_Run_Log record; a Drive search by name only when there is none
 node scripts/runCycle.js step 3.5 {XX} --file <drive id or url>  # explicit file
 ```
 
@@ -98,7 +98,8 @@ Read world state from sheets. Identify ailments, improvements, incoherence. Prod
 **Who reads what (S456 — the chain ships to crons, there is no sift / edition step downstream):**
 - `output/engine_audit_c{XX}.json` — `buildWorldSummary` (desk_signal civic lane = every pattern), `cron-civic-run`, `buildCivicOfficeSlice`, `buildJaxSlice`, `tierClassifier`.
 - `output/baseline_briefs_c{XX}.json` — **required input** of `cron-civic-run.js` (`mustJson`). A brief that is not a world event reaches the Sunday chain.
-- `output/engine_anomalies_c{XX}.json` — `tierClassifier` (optional).
+- `output/engine_anomalies_c{XX}.json` — `draftEngineReview` (this step's §Anomalies). No cron reads it; `tierClassifier` does only in the legacy edition run.
+- `output/carry_forward_c{XX}.json` — no reader by design: the disk copy of the engine's cross-cycle memory (engine.122, third layer), kept for a restore.
 - `output/engine_review_c{XX}.md` — pointer only (`buildWorldState` links it; `rheaTwoPass` / `lintCivicPackets` read it). Write it for the next engine session and the civic chain's reader, not for a front page: what is real, what is mechanism, what is routed to engine-debug.
 
 **Hand writes between fires (G-EC86):** done at Step 2.5, before the fire — if it was skipped, the values are gone and the affected briefs/anomalies have to be struck by hand. The rule: any sheet cell the builder or this seat set by hand after C{XX−1} fired is part of C{XX−1}'s closing state. Correct the prior audit snapshot (`engine_audit_c{XX-1}.json` `snapshots.*`, add a `snapshotNotes` entry) **before** running the auditor, or the diff files the write as a world event (C107: nine approval-shift briefs and an "Ashford 45→67" anomaly that were the approval rebase). Re-run the auditor after the correction; the run is idempotent.
@@ -304,13 +305,14 @@ Nothing downstream is hand-run. The artifacts this chain leaves on disk are read
 |---|---|
 | `output/world_summary_c{XX}.md` | `cron-desk-run` (06:15 angle / 13:15 report / 18:15 write, Mon–Fri), `cron-desk-writer`, `cron-civic-run` (Mon–Thu datawake, Sunday chain), `cron-saturday-run`, `notebooklmDailyNews` (08:00), `newsroom-digest` (06:00), every `scripts/build*Slice.js`, `lib/mags.js` (Discord), `lib/getCurrentCycle.js` |
 | `output/desk_signal_c{XX}.json` | `cron-desk-run`, `newsroom-fanout`, `cron-civic-run`, the desk slices (economic / safety / civic-domain / evening / Hal / Anthony / P Slayer / Jax), `stink-scanner` |
-| `output/engine_audit_c{XX}.json`, `output/baseline_briefs_c{XX}.json` | `cron-civic-run` (briefs are a **required** input), `buildCivicOfficeSlice`, `buildJaxSlice`, `tierClassifier` |
+| `output/engine_audit_c{XX}.json`, `output/baseline_briefs_c{XX}.json` | `cron-civic-run` (briefs are a **required** input), `buildCivicOfficeSlice`, `buildJaxSlice`, `civisJournal` (Step 5.58) |
 | `output/beats/*.jsonl` (+ `prev/`) | economic / faith / health / safety / schools / transit / environment slices |
 | `output/civis-journal/civis_journal_c{XX}.md` + `.json` | `deliver-articles` — rides the Pulse of the same Cycle (Saturday 16:30; the weekday 18:45 run catches it if the Pulse is still inside its window) |
 | `output/neighborhood_texture_c{XX}.md`, `output/world_state.json` | `citizen-wake` (07:30 / 12:30 / 21:30), `citizen-exchange` (17:00), `discord-reflection`, `lib/wakePerception`, `lib/mags` |
 | `output/simulation_ledger_snapshot.jsonl` | `lib/mags.searchDisk`, MCP `search_everything`, `canon-name-check` |
 | `output/initiative_tracker.json`, `output/desk-packets/*` | civic office datawakes, desk agents |
-| `output/voice-disposition-cache/*.md` | citizen-voice agents, `citizen-wake` |
+| `output/voice-disposition-cache/*.md` | no cron. The four citizen-voice agents read their file at boot when one is called for an interview; the wakes compute disposition live from the dials |
+| `output/initiative-packets/*`, `output/desk-packets/truesource_reference.json` | no cron. The legacy city-hall and edition runs only (workspace builders, Rhea's two-pass) |
 
 **The civic chain keys off the fire (civic.42).** Besides the Sunday slots (14:30, retry 21:00), the hourly tick starts the chain the first hour `world_summary_c{XX}.md` + `engine_audit_c{XX}.json` are both on disk **and `output/beats/meta.json` stamps C{XX}** (G-EC44, C113: the pair landed at 23:10, the beat dump at 00:30, and the 23:17 tick ran the hearing on the C112 dump and killed the directive — same shape as C110) and no prep record exists, so a fire at any hour gets its hearing before the 6h cutoff apply. **Run Step 5 in the same minute as Step 5.56** (5.56 first), before anything slow. A chain holds `output/cron-civic/chain_c{XX}.lock`; the tick yields and a second chain exits clean while it lives. Do not hand-run the chain after writing those two files — the tick will; check `logs/civic-cron.log` for `launched the chain`.
 

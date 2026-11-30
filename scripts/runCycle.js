@@ -43,23 +43,46 @@ const mtime = (p) => { try { return fs.statSync(p).mtimeMs; } catch (_) { return
 // they are the world's state, not the dump's fault, and nothing here edits them.
 function postFireGate(d, cycle, buildWords) {
   const fail = [], notes = [];
-  const onLedger = new Set((d.snapshot || []).map(r => String(r.POPID || '').trim()));
-  const log = (d.log || []).filter(r => Number(r.Cycle) === cycle);
+  // a copy that could not be read is not an empty one
+  for (const k of ['snapshot', 'log', 'initiatives']) if (!Array.isArray(d[k]) || !d[k].length) fail.push(`the ${k} copy is missing or empty`);
+  if (fail.length) return { fail, notes };
+  // the archive holds a citizen who died or left at this same fire (archiveCitizenExits_ moves the row before the dump)
+  const onLedger = new Set(d.snapshot.concat(d.archive || []).map(r => String(r.POPID || '').trim()));
+  const log = d.log.filter(r => Number(r.Cycle) === cycle);
+  // Everyone the fire wrote a life line for is on one of the two copies — this covers the mints with no intake line
+  // (a birth, an emergence, a wedding's new spouse). A civic challenger is minted with no log row and is not seen here.
+  const unknown = [...new Set(log.map(r => String(r.POPID || '').trim()).filter(id => /^POP-\d+$/.test(id) && !onLedger.has(id)))];
+  if (unknown.length) fail.push(`${unknown.length} citizen(s) with a life line at C${cycle} are on neither the ledger snapshot nor the archive: ${unknown.slice(0, 8).join(', ')}`);
   // a mint's log line: 'Added to Simulation_Ledger as Tier N. ' + notes (processAdvancementIntake.js:1340)
   const mints = log.filter(r => /^Added to Simulation_Ledger\b/.test(String(r.EventText || '')));
-  const lost = mints.filter(r => !onLedger.has(String(r.POPID || '').trim()));
-  if (lost.length) fail.push(`${lost.length} citizen(s) minted at C${cycle} are not on the ledger snapshot: ${lost.map(r => r.POPID + ' ' + r.Name).join(', ')}`);
-  notes.push(`${mints.length} mint(s)`);
+  const born = log.filter(r => String(r.EventTag || '') === 'Birth' && /^born to\b/i.test(String(r.EventText || ''))).length;
+  const emerged = log.filter(r => /^Emerged into Tier-/.test(String(r.EventText || ''))).length;
+  notes.push(`${mints.length} arrival(s) through intake, ${born} birth(s), ${emerged} emerged`);
   const leaked = log.filter(r => buildWords && buildWords.test(String(r.EventText || '')));
   if (leaked.length) notes.push(`BUILD WORDS in ${leaked.length} life line(s) written at this fire (${[...new Set(leaked.map(r => r.POPID))].join(', ')}) — the builder's call; the summary strips them, the log and the citizen's page do not`);
   // a row voted at this fire whose phase still says the vote is ahead (C118: INIT-009 passed, Funded, 'vote-scheduled')
-  const stale = (d.initiatives || []).filter(r => Number(r.VoteCycle) === cycle && /^(passed|failed)$/i.test(String(r.Status || '').trim())
+  const stale = d.initiatives.filter(r => Number(r.VoteCycle) === cycle && /^(passed|failed)$/i.test(String(r.Status || '').trim())
     && /^vote-(scheduled|ready)$/i.test(String(r.ImplementationPhase || '').trim()));
-  if (stale.length) notes.push(`voted at C${cycle} with the phase still ahead of the vote: ${stale.map(r => `${r.InitiativeID} ${r.Status}/${r.ImplementationPhase}`).join(', ')} — city hall reads the phase`);
+  // an override settled at this fire, the same way
+  const staleOv = d.initiatives.filter(r => Number(r.OverrideVoteCycle) === cycle && /^override-(passed|failed)$/i.test(String(r.Status || '').trim())
+    && /^vote-(scheduled|ready)$/i.test(String(r.ImplementationPhase || '').trim()));
+  const allStale = stale.concat(staleOv);
+  if (allStale.length) notes.push(`voted at C${cycle} with the phase still ahead of the vote: ${allStale.map(r => `${r.InitiativeID} ${r.Status}/${r.ImplementationPhase}`).join(', ')} — city hall reads the phase`);
+  // A row whose next action is dated before this Cycle: city hall did not act on it at its last run. Dated this Cycle is the
+  // normal state on a fire Sunday (C118: all eight passed rows read 118, the work this Sunday's chain is about to do), though
+  // city hall's clock (buildCivicOfficeSlice.js trackerClock) words both as past-due.
+  const behind = d.initiatives.filter(r => !/^(failed|withdrawn|rejected|expired|cancell?ed|closed|completed)$/i.test(String(r.Status || '').trim())
+    && /^\d+$/.test(String(r.NextActionCycle == null ? '' : r.NextActionCycle).trim()) && Number(r.NextActionCycle) < cycle);
+  if (behind.length) notes.push(`next action dated before C${cycle} (city hall behind): ${behind.map(r => `${r.InitiativeID} C${r.NextActionCycle}`).join(', ')}`);
   // coverage the fire should have taken in (applyEditionCoverageEffects marks Processed)
-  const cov = (d.coverage || []).filter(r => Number(String(r.Cycle).replace(/\D/g, '')) === cycle - 1);
+  // the fire reads rows stamped the last Cycle or this one (:90) and skips a row with no Domain before marking it (:105)
+  const cycOf = (r) => { const m = String(r.Cycle).match(/\d+/); return m ? Number(m[0]) : NaN; };
+  const cov = (d.coverage || []).filter(r => (cycOf(r) === cycle - 1 || cycOf(r) === cycle) && String(r.Domain || '').trim());
   const unread = cov.filter(r => String(r.Processed || '').trim().toLowerCase() !== 'true');
-  if (unread.length) notes.push(`${unread.length} of ${cov.length} coverage row(s) for C${cycle - 1} NOT taken in by the fire`);
+  if (unread.length) notes.push(`${unread.length} of ${cov.length} coverage row(s) for C${cycle - 1} / C${cycle} NOT taken in by the fire`);
+  // what the fire itself logged as an error at this Cycle (Step 3 reads only the tab's row count)
+  const errs = (d.errors || []).filter(r => Number(r.Cycle) === cycle);
+  if (errs.length) notes.push(`${errs.length} Engine_Errors row(s) for C${cycle}: ${errs.slice(0, 3).map(r => `${r.Phase}: ${String(r.Error || '').slice(0, 90)}`).join(' | ')}`);
   // rows the mint door left waiting (engine.351 writes 'waiting — needs …' on IntakeStatus)
   const held = (d.queue || []).filter(r => /^waiting\b/i.test(String(r.IntakeStatus || '').trim()));
   if (held.length) notes.push(`held at the mint door: ${[...new Set(held.map(r => `${String(r.First || '').trim()} ${String(r.Last || '').trim()} (${String(r.IntakeStatus).trim()})`))].join('; ')}`);
@@ -197,9 +220,13 @@ const STEPS = [
       const ro = rosterGate(readJsonl(out('beats', 'Employment_Roster.jsonl')), readJsonl(out('beats', 'Business_Ledger.jsonl')));
       if (!ro.ok) return { ok: false, detail: ro.detail };
       require('../lib/env'); const sheets = require('../lib/sheets');
-      const [coverage, queue] = await Promise.all([sheets.getSheetAsObjects('Edition_Coverage_Ratings'), sheets.getSheetAsObjects('Advancement_Intake1')]);
-      const pf = postFireGate({ snapshot: readJsonl(out('simulation_ledger_snapshot.jsonl')), log: readJsonl(out('beats', 'LifeHistory_Log.jsonl')),
-        initiatives: readJsonl(out('beats', 'Initiative_Tracker.jsonl')), coverage, queue }, c.cycle, require('./preflightInputCheck').BUILD_WORDS);
+      // Three live reads straight after ~40 by the dumps: a quota refusal waits and retries here, in place — failing
+      // the step would re-run both dumps (agy 2026-11-29, Task 4 #1). The spawned scripts' retry does not reach this.
+      const live = async (tab) => { for (let n = 0; ; n++) { try { return await sheets.getSheetAsObjects(tab); }
+        catch (e) { if (n >= 2 || !QUOTA_RE.test(String(e.message))) throw e; console.error(`[runCycle] Sheets read quota hit reading ${tab} — waiting ${QUOTA_WAIT_SEC} s, retry ${n + 1} of 2`); spawnSync('sleep', [String(QUOTA_WAIT_SEC)]); } } };
+      const coverage = await live('Edition_Coverage_Ratings'), queue = await live('Advancement_Intake1'), errors = await live('Engine_Errors');
+      const pf = postFireGate({ snapshot: readJsonl(out('simulation_ledger_snapshot.jsonl')), archive: readJsonl(out('citizen_archive_snapshot.jsonl')) || [], log: readJsonl(out('beats', 'LifeHistory_Log.jsonl')),
+        initiatives: readJsonl(out('beats', 'Initiative_Tracker.jsonl')), coverage, queue, errors }, c.cycle, require('./preflightInputCheck').BUILD_WORDS);
       if (pf.fail.length) return { ok: false, detail: pf.fail.join('; ') };
       return { ok: true, outcome: 'pass', detail: `snapshot C${c.cycle}; beats C${c.cycle}, prev C${c.cycle - 1}; ${ro.detail}; after the fire: ${pf.notes.join(' · ')}` }; } },
 

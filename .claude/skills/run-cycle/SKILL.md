@@ -117,7 +117,7 @@ Refresh the disk snapshot that backs every search channel's "most authoritative"
 node scripts/runCycle.js step 5.56 {XX}    # dumpLedger.js {XX} --quiet, then dumpBeatTabs.js {XX} --quiet
 ```
 
-**After the fire (governance.63 Task 4):** with the copies fresh, the step reads what the fire did with its inputs and puts it on its own line — the mints (each must be on the snapshot, or the step fails: the dump read the ledger wrong), build words in a life line written at this fire (the builder's call — nothing here edits a life), an initiative voted at C{XX} whose phase still says the vote is ahead, C{XX−1} coverage rows the fire did not take in, rows the mint door left waiting. Each named item goes to the gap log.
+**After the fire (governance.63 Task 4):** with the copies fresh, the step reads what the fire did with its inputs and puts it on its own line. **Fails the step:** a copy missing or empty; anyone with a life line at C{XX} who is on neither the ledger snapshot nor the archive (the dump read the ledger wrong). **Named, for the gap log:** arrivals, births, emergences counted; build words in a life line written at this fire (the builder's call — nothing here edits a life); an initiative or override voted at C{XX} whose phase still says the vote is ahead; a next action dated before C{XX}; coverage rows for C{XX−1} / C{XX} the fire did not take in; Engine_Errors rows for C{XX}; rows the mint door left waiting. Its three live reads wait out a quota refusal in place.
 
 **Gate:** `output/simulation_ledger_snapshot.meta.json` read back shows `"cycle": {XX}` and current `generatedAt`. Never report this step done from the command exit alone.
 

@@ -48,7 +48,7 @@ const SPORTS_SHEET = 'Oakland_Sports_Feed';
 // trade (a home builder, a community builder — agy 2026-11-29, review-g63-task3 #4), so it counts only as the build
 // wrote it at C118: "the builder", "builder 2026-…", "(builder …". Not here: Mike, Claude (names the world has),
 // bench, sandbox (words the world uses).
-const BUILD_WORDS = /\bthe builder\b|\bbuilder\s+20\d\d-|\(builder\b|\bAuthored by\b|\bper user\b|\b(?:research-build|engine-sheet|codex|agy|kimi)\b|\b(?:pipeline|engine|civic|governance|research|infrastructure)\.\d+\b|\bS\d{3}\b/i;
+const BUILD_WORDS = /\bthe builder\b|\bbuilder\s+20\d\d-|\(builder\b|\bAuthored by\b|\bper user\b|\b(?:research-build|engine-sheet|codex|agy|kimi|grok)\b|\b(?:pipeline|engine|civic|governance|research|infrastructure)\.\d+\b|\bS\d{3}\b/i;
 const INITIATIVE_SHEET = 'Initiative_Tracker';
 const COVERAGE_SHEET = 'Edition_Coverage_Ratings';
 
@@ -246,6 +246,15 @@ async function main() {
           oaks: (t) => String(t || '').toLowerCase().indexOf('oaks') >= 0 };
         const entries = rows.map(r => ({ teamsUsed: r.TeamsUsed, weekRecord: r.WeekRecord, eventType: r.EventType, cycle: target }));
         const foldRejects = [];
+        // The season pass refuses a weekly row whose team is not an Oakland franchise (applySportsSeason.js:296-299) — the
+        // casino fold skips such a row, so it is asked the season's own question with the season's own team reader.
+        try {
+          const sv = { Logger: { log() {} } }; require('vm').createContext(sv);
+          require('vm').runInContext(fs.readFileSync(path.join(__dirname, '..', 'phase02-world-state', 'applySportsSeason.js'), 'utf8'), sv);
+          for (const r of rows) { if (!String(r.WeekRecord || '').trim()) continue;
+            const tm = sv.normalizeOaklandFeedTeam_(r.TeamsUsed);
+            if (tm !== "A's" && tm !== 'Oaks') foldRejects.push(`row ${sheetRowOf.get(r)}: a WeekRecord on a row whose team ("${r.TeamsUsed || ''}") is not the A's or the Oaks`); }
+        } catch (e) { lines.push(`[!] Sports Feed weeks: the season's team reader could not be run — ${e.message}`); warnings.push('sports weekly team check not run'); }
         for (const f of Object.keys(teamIs)) { try { sportsWeeklyResult_(entries, teamIs[f]); } catch (e) { foldRejects.push(`${f}: ${e.message}`); } }
         if (foldRejects.length) { lines.push(`[ ] Sports Feed weeks: the engine will refuse the week when it folds a franchise's rows — ${foldRejects.join('; ')}`); notReady = true; }
       }
@@ -321,7 +330,9 @@ async function main() {
     for (const d of dead) lines.push(`      - ${d}`);
     // The household door copies an Intake row's Notes into the mint queue mid-fire ('Household intake C<N> — "<label>": ' + notes,
     // processAdvancementIntake.js:3023) and the mint writes them on — the queue check below never sees them.
-    const intakeBuild = pending.filter(r => BUILD_WORDS.test(String(r.Notes || '')));
+    // a waiting row is read again every fire (queueHouseholdIntake_ :2929), so it is checked with the pending ones
+    const intakeBuild = intake.filter(r => (!blank(r.First) || !blank(r.Last)) && (blank(r.IntakeStatus) || /^waiting/i.test(String(r.IntakeStatus).trim())))
+      .filter(r => BUILD_WORDS.test(String(r.Notes || '')));
     if (intakeBuild.length) {
       lines.push(`[ ] Citizen Intake: ${intakeBuild.length} pending row(s) carry the build's own words in Notes (NOT READY; reword the cell as the world would say it):`);
       for (const r of intakeBuild) lines.push(`      - ${String(r.First || '').trim()} ${String(r.Last || '').trim()}: "${String(r.Notes).slice(0, 90)}"`);
@@ -342,9 +353,10 @@ async function main() {
   // holding, four arrivals whose Notes named the build and were written into their life lines, and the first log trim
   // inside a 60 s reserve. Each rule below is the engine's own, cited; a changed rule there must change here.
   const advQ = await loadSheet('Advancement_Intake1');
-  const ledgerQ = advQ.__error ? null : await loadSheet('Simulation_Ledger');
-  const mapQ = advQ.__error ? null : await loadSheet('Neighborhood_Map');
-  const bizQ = advQ.__error ? null : await loadSheet('Business_Ledger');
+  const queueEmpty = !advQ.__error && !advQ.some(r => String(r.First || '').trim() || String(r.Last || '').trim());
+  const ledgerQ = advQ.__error ? null : queueEmpty ? [] : await loadSheet('Simulation_Ledger');
+  const mapQ = advQ.__error ? null : queueEmpty ? [] : await loadSheet('Neighborhood_Map');
+  const bizQ = advQ.__error ? null : queueEmpty ? [] : await loadSheet('Business_Ledger');
   const qErr = [['Advancement_Intake1', advQ], ['Simulation_Ledger', ledgerQ], ['Neighborhood_Map', mapQ], ['Business_Ledger', bizQ]].find(x => x[1] && x[1].__error);
   if (qErr) {
     lines.push(`[!] Mint queue: READ FAILED — ${qErr[0]}: ${qErr[1].__error}`);
@@ -431,7 +443,7 @@ async function main() {
     // header row, then the one Cycle column — not the whole ~30k-row tab
     const head = ((await sheets.getSheetData('LifeHistory_Log!1:1'))[0]) || [];
     let ci = head.indexOf('Cycle'); if (ci < 0) ci = 6;                     // archiveLifeHistory.js falls back to column 7 the same way
-    const letter = String.fromCharCode(65 + ci);
+    const letter = sheets.columnIndexToLetter(ci);
     cycCol = await sheets.getSheetData(`LifeHistory_Log!${letter}2:${letter}`);
     cfgRows = await sheets.getSheetData('World_Config');
   } catch (e) { lines.push(`[!] Time budget: READ FAILED — ${e.message}`); readFailed.push('LifeHistory_Log / World_Config'); }
@@ -439,7 +451,7 @@ async function main() {
     const lastFire = cycCol.filter(r => Number(r[0]) === prevCycle).length;
     const now = cycCol.length;
     const cfg = (k) => { const row = cfgRows.find(r => String(r[0]).trim() === k); return row ? Number(row[1]) : NaN; };
-    const reserve = cfg('tailReserveMs'), wall = cfg('wallBudgetMs'), save = cfg('checkpointSaveMs'), force = cfg('checkpointForce'), fault = cfg('checkpointFaultAt');
+    const reserve = cfg('tailReserveMs'), wall = cfg('wallBudgetMs'), save = cfg('checkpointSaveMs'), force = cfg('checkpointForce'), fault = cfg('checkpointFaultAt'), rfault = cfg('checkpointResumeFaultAt');
     const trimDue = now + lastFire > TRIM_TRIGGER_ROWS;
     lines.push(`[x] Time budget: LifeHistory_Log ${now} rows (+${lastFire} at C${prevCycle}) — trim ${trimDue ? 'WILL run' : 'not due'} at this fire (over ${TRIM_TRIGGER_ROWS}); wallBudgetMs ${wall}, tailReserveMs ${reserve}, checkpointSaveMs ${save}`);
     // checkpointGateDecision_ (phase10-persistence/cycleCheckpoint.js:288-297): the gate is armed only when all three are > 0;
@@ -449,6 +461,7 @@ async function main() {
     else if (!(reserve < wall)) bad.push(`tailReserveMs ${reserve} is not under wallBudgetMs ${wall} — every fire would checkpoint`);
     if (force > 0) bad.push(`checkpointForce is ${force} — a bench key, 0 on live`);
     if (fault > 0) bad.push(`checkpointFaultAt is ${fault} — a bench key, 0 on live`);
+    if (rfault > 0) bad.push(`checkpointResumeFaultAt is ${rfault} — a bench key, 0 on live`);
     if (trimDue && !(reserve >= TRIM_RESERVE_MS)) bad.push(`the log trim is due and tailReserveMs is ${Number.isFinite(reserve) ? reserve : 'not set'} — under ${TRIM_RESERVE_MS} the trim can run past the wall`);
     for (const b of bad) lines.push(`[ ] Time budget: ${b} (NOT READY; these are the builder's dials)`);
     if (bad.length) notReady = true;
@@ -457,13 +470,18 @@ async function main() {
     // (updateCivicApprovalRatings.js:118) throws on a missing or out-of-range key — the engine's own function is loaded and run.
     const cc = cfg('cycleCount');
     if (cc !== target - 1) { lines.push(`[ ] World_Config: cycleCount reads ${cc} — a fire now would be C${cc + 1}, not C${target} (NOT READY)`); notReady = true; }
-    try {
-      const vmCtx = {}; require('vm').createContext(vmCtx);
-      require('vm').runInContext(fs.readFileSync(path.join(__dirname, '..', 'phase05-citizens', 'updateCivicApprovalRatings.js'), 'utf8'), vmCtx);
-      const conf = {}; for (const r of cfgRows.slice(1)) if (String(r[0] || '').trim()) conf[String(r[0]).trim()] = r[1];
-      vmCtx.getApprovalStateConfig_({ config: conf });
-      lines.push(`[x] World_Config: cycleCount ${cc}; the approval dials read whole`);
-    } catch (e) { lines.push(`[ ] World_Config: ${e.message} — the approval pass throws on it at the fire (NOT READY)`); notReady = true; }
+    // the config as loadConfig_ builds it (godWorldEngine2.js:1024-1034): key trimmed, a string that parses as a number becomes one
+    const conf = {};
+    for (const r of cfgRows.slice(1)) { const k = String(r[0] || '').trim(); if (!k) continue; let v = r[1]; if (typeof v === 'string') { const n = parseFloat(v); if (!isNaN(n)) v = n; } conf[k] = v; }
+    const dialErrs = [];
+    for (const [file, fn] of [['updateCivicApprovalRatings.js', 'getApprovalStateConfig_'], ['updateCivicApprovalRatings.js', 'getApprovalCeilingConfig_'], ['civicInitiativeEngine.js', 'getCivicStallDials_']]) {
+      try { const vmCtx = {}; require('vm').createContext(vmCtx);
+        require('vm').runInContext(fs.readFileSync(path.join(__dirname, '..', 'phase05-citizens', file), 'utf8'), vmCtx);
+        vmCtx[fn]({ config: conf });
+      } catch (e) { dialErrs.push(e.message); }
+    }
+    if (dialErrs.length) { for (const m of dialErrs) lines.push(`[ ] World_Config: ${m} — the phase throws on it at the fire (NOT READY)`); notReady = true; }
+    else lines.push(`[x] World_Config: cycleCount ${cc}; the approval, ceiling and stall dials read whole`);
   }
 
   // ── Step 5: Initiative Tracker ──
@@ -488,7 +506,12 @@ async function main() {
       require('vm').runInContext(fs.readFileSync(path.join(__dirname, '..', 'phase05-citizens', 'civicInitiativeEngine.js'), 'utf8'), vmCtx);
       const raw = await sheets.getSheetData(INITIATIVE_SHEET);
       const ix = (h) => raw[0].indexOf(h);
-      const badCells = vmCtx.civicTrackerUnreadable_(raw.slice(1), { id: ix('InitiativeID'), name: ix('Name'), status: ix('Status'), type: ix('Type'),
+      const gone = ['InitiativeID', 'Name', 'Status', 'Type', 'VoteCycle'].filter(h => ix(h) < 0);
+      if (gone.length) throw new Error('column(s) missing: ' + gone.join(', '));
+      // The API hands back the cell as displayed; the engine reads the value. A whole number shown as 118.0 or 1,118 is 118 to
+      // the engine, so it is turned back into a number before the engine's test sees it (agy 2026-11-29, fold review #3).
+      const asValue = (c) => (typeof c === 'string' && /^\d{1,3}(,\d{3})*(\.0+)?$|^\d+\.0+$/.test(c.trim())) ? Number(c.replace(/,/g, '')) : c;
+      const badCells = vmCtx.civicTrackerUnreadable_(raw.slice(1).map(r => r.map(asValue)), { id: ix('InitiativeID'), name: ix('Name'), status: ix('Status'), type: ix('Type'),
         voteCycle: ix('VoteCycle'), overrideVoteCycle: ix('OverrideVoteCycle'), policyDomain: ix('PolicyDomain'), renewVote: ix('RenewalVoteCycle') });
       if (badCells.length) {
         lines.push(`[!] Initiative Tracker: ${badCells.length} cell(s) the vote engine cannot read — each row sits out this fire:`);
@@ -546,7 +569,9 @@ async function main() {
       const rulesBlock = covSrc.slice(covSrc.indexOf('var DOMAIN_RULES = {'), covSrc.indexOf('var DEFAULT_RULE'));
       const domains = new Set((rulesBlock.match(/^\s{4}'([A-Z_]+)':\s*\{/gm) || []).map(m => m.match(/'([A-Z_]+)'/)[1]));
       const odd = [];
-      for (const r of prevRows) {
+      // the engine takes in unprocessed rows stamped this Cycle as well as the last (:90)
+      const cycOf = (r) => { const m = String(r.Cycle).match(/\d+/); return m ? parseInt(m[0], 10) : NaN; };
+      for (const r of coverage.filter(x => cycOf(x) === prevCycle || cycOf(x) === target)) {
         const dom = String(r.Domain || '').trim().toUpperCase(), rt = parseInt(r.Rating, 10);
         if (domains.size && dom && !domains.has(dom)) odd.push(`Domain "${r.Domain}" is not one the engine has a rule for — it takes the default weight`);
         if (!blank(r.Rating) && isNaN(rt)) odd.push(`${r.Domain}: Rating "${r.Rating}" is not a number — read as 0`);

@@ -138,12 +138,13 @@ function scanMathRandom(gaps) {
     try { lines = fs.readFileSync(path.join(ROOT, rel), 'utf8').split('\n'); } catch (e) { findings.critical.push(`${rel} — could not be read (${e.code || e.message}); NOT scanned for Math.random`); continue; }
     for (let i = 0; i < lines.length; i++) {
       const line = lines[i];
+      if (!/Math\.random/.test(line)) continue;
       if (isCommentLine(line)) continue;
-      // the code on the line, a trailing // comment dropped: "x = Math.random(); // never throw" was marked a defensive throw
-      const code = line.replace(/\/\/.*$/, '');
-      if (!/Math\.random/.test(code)) continue;
       const lineNo = i + 1;
-      if (/\bthrow\b/.test(code) || throwFiles.has(rel)) {
+      // A defensive throw names Math.random after the word throw ("throw new Error('Math.random …')"). A throw that only
+      // follows it — "x = Math.random(); // never throw" — is not one. Nothing is stripped from the line: cutting at the
+      // first // hid a call behind a URL or a regex (agy 2026-11-29, fold review #1).
+      if (/\bthrow\b/.test(line.slice(0, line.indexOf('Math.random'))) || throwFiles.has(rel)) {
         findings.clean.push(`${rel}:${lineNo} — defensive throw / guard`);
         continue;
       }

@@ -350,6 +350,8 @@ async function main() {
   const tp = await scanTabParity(benchId);
 
   const critical = [...mr.critical, ...tp.critical];
+  // governance.63 Task 2: an unread tab list is not SAFE — a missing tab throws its phase at the fire.
+  if (tp.error) critical.push('required tabs NOT checked against live — ' + tp.error + ' — re-run');
 
   out.push('CRITICAL (will cause silent failures in the cycle):');
   if (critical.length === 0) out.push('  none');
@@ -363,7 +365,6 @@ async function main() {
   nh.acknowledged.forEach(w => warnings.push(w + ' (acknowledged)'));
   nh.newStray.forEach(w => warnings.push(w + ' (NEW stray — not in known_gaps.json; investigate)'));
   tp.warning.forEach(w => warnings.push(w));
-  if (tp.error) warnings.push('tab parity NOT checked — ' + tp.error);
   if (warnings.length === 0) out.push('  none');
   else warnings.forEach((w, i) => out.push(`  ${i + 1}. ${w}`));
   out.push('');

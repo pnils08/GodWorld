@@ -31,7 +31,7 @@
  *
  * Exit codes:
  *   0  READY (or warnings only)
- *   1  NOT READY (missing required sports cols OR partial-real initiative rows)
+ *   1  NOT READY (missing required sports cols, partial-real initiative rows, or an input tab that could not be read)
  *   2  argument / data error
  */
 
@@ -153,6 +153,8 @@ async function main() {
   const lines = [];
   const warnings = [];
   let notReady = false;
+  // governance.63 Task 2: a tab that could not be read is not a warning. The fire reads it; an unread input is NOT READY.
+  const readFailed = [];
 
   lines.push(`PRE-FLIGHT: Cycle ${target}`);
   lines.push('='.repeat(40));
@@ -163,7 +165,7 @@ async function main() {
   const sports = await loadSheet(SPORTS_SHEET);
   if (sports.__error) {
     lines.push(`[!] Sports Feed: READ FAILED — ${sports.__error}`);
-    warnings.push(`${SPORTS_SHEET} read failed`);
+    readFailed.push(SPORTS_SHEET);
   } else {
     const rows = sports.filter(r => String(r.Cycle).match(/\d+/) && parseInt(String(r.Cycle).match(/\d+/)[0], 10) === target);
     // Sheet row for every kept row — a name defect is only fixable at its cell,
@@ -282,7 +284,7 @@ async function main() {
   const intake = await loadSheet('Intake');
   if (intake.__error) {
     lines.push(`[!] Citizen Intake: READ FAILED — ${intake.__error}`);
-    warnings.push('Intake read failed');
+    readFailed.push('Intake');
   } else {
     // Same pattern as USAGE_HONORIFIC_RE (phase05-citizens/processAdvancementIntake.js) — an Apps Script global, not requirable.
     const HONORIFIC = /^(?:dr|rev|revd|fr|prof|professor|mr|mrs|ms|mx|bishop|rabbi|imam|pastor|deacon|sister|father|mother|elder|hon|sen|rep|gov|mayor|councilmember|councilman|councilwoman|capt|lt|sgt|ofc|det|chief)\.?$/i;
@@ -316,7 +318,7 @@ async function main() {
   const inits = await loadSheet(INITIATIVE_SHEET);
   if (inits.__error) {
     lines.push(`[!] Initiative Tracker: READ FAILED — ${inits.__error}`);
-    warnings.push(`${INITIATIVE_SHEET} read failed`);
+    readFailed.push(INITIATIVE_SHEET);
   } else {
     const counts = { real: 0, placeholder: 0, 'partial-real': 0, bloat: 0 };
     const placeholders = [];
@@ -355,7 +357,7 @@ async function main() {
   const coverage = await loadSheet(COVERAGE_SHEET);
   if (coverage.__error) {
     lines.push(`[!] Coverage Ratings: READ FAILED — ${coverage.__error}`);
-    warnings.push(`${COVERAGE_SHEET} read failed`);
+    readFailed.push(COVERAGE_SHEET);
   } else {
     const prevRows = coverage.filter(r => String(r.Cycle).match(/\d+/) && parseInt(String(r.Cycle).match(/\d+/)[0], 10) === prevCycle);
     if (prevRows.length === 0) {
@@ -375,6 +377,7 @@ async function main() {
   }
 
   lines.push('='.repeat(40));
+  if (readFailed.length) { notReady = true; lines.push(`[ ] ${readFailed.length} input tab(s) not read: ${readFailed.join(', ')} — NOT READY (re-run; a quota error clears in a minute)`); }
   const verdict = notReady ? 'NOT READY' : (warnings.length > 0 ? 'READY (with warnings)' : 'READY');
   lines.push(verdict);
   if (warnings.length > 0) {

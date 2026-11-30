@@ -41,14 +41,14 @@ Runner: `node scripts/runCycle.js step 1 {XX}` (runs `gridironCards.js --write-t
 
 Gridiron Analytics' Sunday pull (pipeline.111, builder 2026-11-24: "every Sunday before the cycle"): every team card in the sports folder → `output/gridiron/cards.json` and the `<Team>_Player_Data` tab, written whole and read back. A failed pull does not hold the fire; the step detail names it and last week's record stands.
 
-**Gate:** READY → proceed. NOT READY → stop and fix.
+**Gate:** READY → proceed. NOT READY → stop and fix. An input tab that could not be read is NOT READY (governance.63), not a warning — re-run. The step's detail carries every team's card line (`Oaks: no players in the folder, tab not written` included) and the count of cards the reader skipped.
 
 ### Step 2: /pre-mortem
 Scan engine code for determinism violations, dependency chain breaks, sheet header misalignment, cascade risks.
 
 Runner: `node scripts/runCycle.js step 2 {XX} [--since=<date>]` (runs `preMortemScan.js`, output to `output/pre_mortem_scan.txt`).
 
-**Gate:** CLEAN → proceed. CRITICAL → stop and fix.
+**Gate:** CLEAN → proceed. CRITICAL → stop and fix. A live tab list that could not be read is CRITICAL (governance.63): the required-tabs check did not run.
 
 ### Step 2.5: Hand writes since the last fire — capture BEFORE the fire (G-EC86)
 
@@ -125,7 +125,7 @@ Read Riley_Digest (3 cycles), Sports Feed (3 cycles), civic production log (if e
 node scripts/runCycle.js step 5 {XX}    # buildWorldSummary.js {XX}, then the two world-data POSTs (wd-summary, wd-snapshot)
 ```
 
-**Gate:** File exists on disk + both POSTs return a doc id (recorded in the chain record). The 60-second timeout per POST is load-bearing: C110 (2026-10-04) the two POSTs hung 17:12→22:07 with no timeout, and every step behind them (5.55, 5.56) sat for five hours while the 17:17 tick launched the civic chain on a c109 beats dump.
+**Gate:** the writer exits 0, summary and desk signal are both written this run, the signal stamps C{XX}, the summary carries the C{XX} neighborhood snapshot + both POSTs return a doc id (recorded in the chain record). The 60-second timeout per POST is load-bearing: C110 (2026-10-04) the two POSTs hung 17:12→22:07 with no timeout, and every step behind them (5.55, 5.56) sat for five hours while the 17:17 tick launched the civic chain on a c109 beats dump.
 
 ### Step 5.57: The Oakland week page (builder 2026-11-14; its own step since governance.63, C118)
 
@@ -152,7 +152,7 @@ node scripts/runCycle.js step 5.5 {XX}    # buildNeighborhoodTexture.js {XX}
 
 Reads the same Riley_Digest + Neighborhood_Map sources as Step 5 (structured, not the world_summary markdown) **plus the engine's own `Story_Seed_Deck` for the cycle (v1.1.0, S456, Mike-direct)** — each seed's human clause per hood, names scrubbed, phase words and scores translated, hooks deliberately excluded (desk guidance, not what a resident sees). Runs ONE batched DeepSeek generation (~21 short blocks), deterministic real-name blocklist sweep (fail-loud). Output: `output/neighborhood_texture_c{XX}.md`, frozen for the cycle. Hoods with no engine signal get a quiet-week line (no invented drama). `TEXTURE_DEBUG=1` prints every hood's source bundle to stderr. C107 before/after: 8 → 15 of 22 hoods with signal; citizens waking into the quiet line 360 → ~80. The cron `citizen-wake.js` reads each citizen's hood block via `loadNeighborhoodTexture` and injects it as `Around your neighborhood:`. Adds one cheap LLM gen/cycle; degrades gracefully (wake omits the line) if absent.
 
-**Gate:** File exists on disk.
+**Gate:** file written this run, exit 0, and the script's wording check clean. A system word or bare decimal in a hood's text (`possible metric/system-word leak`) stops the step once — re-run it, the text is regenerated whole. A second warned run passes as `warned` with the hoods named; put one line in the gap log.
 
 ### Step 5.55: Voice disposition cache refresh (engine.43 T2)
 

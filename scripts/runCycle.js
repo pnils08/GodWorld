@@ -80,7 +80,9 @@ const STEPS = [
   { id: '1', title: 'Pre-flight', scripts: ['gridironCards', 'preflightInputCheck'],
     run: (c) => {
       const g = run(['scripts/gridironCards.js', '--write-tabs'], { timeoutSec: 300 });
-      const pulled = g.status === 0 ? ((g.stdout || '').match(/^\w+_Player_Data: .*$/gm) || []).join('; ') : `card pull exit ${g.status} — Gridiron keeps last week's record`;
+      // every team's line, the one that wrote nothing included (C118: "Oaks: no players in the folder" never showed), and the count of cards the reader skipped
+      const skippedCards = ((g.stdout || '').split(/^skipped:\n/m)[1] || '').split('\n').filter(l => /^\s{2}\S/.test(l)).length;
+      const pulled = g.status === 0 ? ((g.stdout || '').match(/^\w+: (?:\d+ players written|no players).*$/gm) || []).join('; ') + (skippedCards ? `; ${skippedCards} card(s) skipped by the reader` : '') : `card pull exit ${g.status} — Gridiron keeps last week's record`;
       const r = run(['scripts/preflightInputCheck.js', `--cycle=${c.cycle}`]);
       return r.status === 0 ? { ok: true, outcome: 'pass', detail: 'READY · ' + pulled } : { ok: false, detail: `pre-flight exit ${r.status} (NOT READY) · ` + pulled }; } },
 
@@ -135,7 +137,7 @@ const STEPS = [
     run: (c) => { const t0 = Date.now(); run(['scripts/engineAuditor.js']);
       const a = readJson(out(`engine_audit_c${c.cycle}.json`));
       if (!a || Number(a.cycle) !== c.cycle || mtime(out(`engine_audit_c${c.cycle}.json`)) < t0) return { ok: false, detail: `engine_audit_c${c.cycle}.json not written for C${c.cycle} this run` };
-      if (!fs.existsSync(out(`baseline_briefs_c${c.cycle}.json`))) return { ok: false, detail: `baseline_briefs_c${c.cycle}.json missing (required by the civic chain)` };
+      if (mtime(out(`baseline_briefs_c${c.cycle}.json`)) < t0 || !Array.isArray(readJson(out(`baseline_briefs_c${c.cycle}.json`)))) return { ok: false, detail: `baseline_briefs_c${c.cycle}.json not written this run as a list (required by the civic chain)` };
       // governance.62 (builder 2026-11-23 "Go on 11"): the review is drafted from the audit, the
       // execution log and this record; the session writes only §Calls. Never overwrites written calls.
       const dr = run(['scripts/draftEngineReview.js', String(c.cycle)]);
@@ -166,9 +168,12 @@ const STEPS = [
       return { ok: true, outcome: 'pass', detail: `snapshot C${c.cycle}; beats C${c.cycle}, prev C${c.cycle - 1}; ${ro.detail}` }; } },
 
   { id: '5', title: 'World summary + world-data ingest', scripts: ['buildWorldSummary'],
-    run: async (c) => { const t0 = Date.now(); run(['scripts/buildWorldSummary.js', String(c.cycle)]);
-      const p = out(`world_summary_c${c.cycle}.md`);
-      if (mtime(p) < t0 || !fs.existsSync(out(`desk_signal_c${c.cycle}.json`))) return { ok: false, detail: `world_summary_c${c.cycle}.md / desk_signal_c${c.cycle}.json not written this run` };
+    run: async (c) => { const t0 = Date.now(); const r = run(['scripts/buildWorldSummary.js', String(c.cycle)]);
+      const p = out(`world_summary_c${c.cycle}.md`); const sigP = out(`desk_signal_c${c.cycle}.json`); const sig = readJson(sigP);
+      if (r.status !== 0) return { ok: false, detail: `buildWorldSummary exit ${r.status}` };
+      if (mtime(p) < t0 || mtime(sigP) < t0) return { ok: false, detail: `world_summary_c${c.cycle}.md / desk_signal_c${c.cycle}.json not written this run` };
+      if (!sig || !sig.meta || Number(sig.meta.cycle) !== c.cycle) return { ok: false, detail: `desk_signal_c${c.cycle}.json stamps C${sig && sig.meta && sig.meta.cycle}` };
+      if (!new RegExp(`Neighborhood_Map cycle ${c.cycle}\\b`).test(fs.readFileSync(p, 'utf8'))) return { ok: false, detail: `world_summary_c${c.cycle}.md does not carry the C${c.cycle} neighborhood snapshot` };
       const ids = await ingestSummary(c.cycle, fs.readFileSync(p, 'utf8'));
       return ids.every(Boolean) ? { ok: true, outcome: 'pass', detail: `ingested wd-summary ${ids[0]}, wd-snapshot ${ids[1]}` }
         : { ok: false, detail: `world-data ingest returned no id (${ids.map(String).join(', ')}) — re-run this step` }; } },
@@ -188,9 +193,16 @@ const STEPS = [
       return { ok: true, outcome: 'page-not-ready', detail: `NOT ready (${wv.status !== 0 ? 'build exit ' + wv.status : !written ? 'page file not written whole this run' : fails.length + ' check failure(s): ' + fails.slice(0, 2).join(' | ')}) — last week's page stays up; one line in the gap log` }; } },
 
   { id: '5.5', title: 'Neighborhood texture', scripts: ['buildNeighborhoodTexture'],
-    run: (c) => { const t0 = Date.now(); const r = run(['scripts/buildNeighborhoodTexture.js', String(c.cycle)]);
-      return r.status === 0 && mtime(out(`neighborhood_texture_c${c.cycle}.md`)) >= t0 ? { ok: true, outcome: 'pass', detail: `neighborhood_texture_c${c.cycle}.md` }
-        : { ok: false, detail: `texture exit ${r.status}; file not written this run` }; } },
+    // The script's own wording check (a system word or a bare decimal in what a resident "notices") only warned, and the
+    // text went on to every wake and into world_state (C118: Rockridge, KONO "Retail activity is picking up"). One
+    // re-run is asked for — the text is regenerated whole; a second warned run passes as 'warned' with the hoods named,
+    // for the gap log. Never loops: the check also fires on plain uses of a word.
+    run: (c, prior) => { const t0 = Date.now(); const r = run(['scripts/buildNeighborhoodTexture.js', String(c.cycle)]);
+      if (r.status !== 0 || mtime(out(`neighborhood_texture_c${c.cycle}.md`)) < t0) return { ok: false, detail: `texture exit ${r.status}; file not written this run` };
+      const leaks = (r.stderr.match(/^\s+(.+): possible metric\/system-word leak$/gm) || []).map(l => l.trim().replace(/: possible.*/, ''));
+      if (!leaks.length) return { ok: true, outcome: 'pass', detail: `neighborhood_texture_c${c.cycle}.md` };
+      if (prior && prior.outcome === 'retry') return { ok: true, outcome: 'warned', detail: `system wording still in ${leaks.join(', ')} after a re-run — one line in the gap log` };
+      return { ok: false, outcome: 'retry', detail: `system wording in ${leaks.join(', ')} — re-run this step once` }; } },
 
   { id: '5.55', title: 'Voice disposition cache', scripts: ['refreshVoiceDispositionCache'],
     run: (c) => { run(['scripts/refreshVoiceDispositionCache.js', '--live', String(c.cycle)]);
@@ -215,9 +227,10 @@ const STEPS = [
         : { ok: false, detail: `exit ${r.status}; initiative_tracker.json not regenerated` }; } },
 
   { id: '5.8', title: 'Desk packets + base_context', scripts: ['buildDeskPackets'],
-    run: (c) => { run(['scripts/buildDeskPackets.js', String(c.cycle)]);
+    run: (c) => { const t0 = Date.now(); const r = run(['scripts/buildDeskPackets.js', String(c.cycle)]);
       const b = readJson(out('desk-packets', 'base_context.json'));
       const cyc = b && b.baseContext && Number(b.baseContext.cycle);
+      if (r.status !== 0 || mtime(out('desk-packets', 'base_context.json')) < t0) return { ok: false, detail: `buildDeskPackets exit ${r.status}; base_context.json not written this run` };
       return cyc === c.cycle ? { ok: true, outcome: 'pass', detail: `baseContext.cycle ${cyc}` } : { ok: false, detail: `baseContext.cycle reads ${cyc}` }; } },
 
   { id: '5.85', title: 'World-state fold', scripts: ['buildWorldState'],

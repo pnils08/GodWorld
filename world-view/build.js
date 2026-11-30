@@ -814,7 +814,8 @@ const lifeSrc = process.env.NOLIFE ? '' : LIFE_FILES.filter(f => !process.env.LI
 if (!tpl.includes('/*__LIFE__*/')) { console.error('template has no life marker'); process.exit(1); }
 const out = tpl.replace('/*__LIFE__*/', () => lifeSrc).replace('/*__PLACES__*/', () => places).replace('/*__DATA__*/null', () => JSON.stringify(data).replace(/</g, '\\u003c'));
 const dest = process.argv[2] || path.join(__dirname, 'oakland-week.html');
-fs.writeFileSync(dest, out);
+// written beside the page and renamed over it: a write cut off part-way leaves last week's page whole
+fs.writeFileSync(dest + '.tmp', out); fs.renameSync(dest + '.tmp', dest);
 console.log('hoods', hoods.length, 'people shown', hoods.reduce((s, h) => s + h.people.length, 0), 'of', hoods.reduce((s, h) => s + h.total, 0),
   'lines', hoods.reduce((s, h) => s + h.lines, 0), 'parcels', hoods.reduce((s, h) => s + h.lay.parcels.length, 0), 'bytes', out.length);
 const everyone = hoods.reduce((a, h) => a.concat(h.people), []);

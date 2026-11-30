@@ -178,11 +178,14 @@ const STEPS = [
   // the chain (the skill's §The Oakland week page): a failed build or check passes as 'page-not-ready' and the
   // close message says last week's page stays up. Publishing is a session action (the Artifact tool).
   { id: '5.57', title: 'Oakland week page', scripts: [],
-    run: (c) => { const wv = run(['world-view/build.js']);
-      const ck = wv.status === 0 ? run(['scripts/worldViewCheck.js']) : null;
+    run: (c) => { const t0 = Date.now(); const wv = run(['world-view/build.js']);
+      const page = path.join(ROOT, 'world-view', 'oakland-week.html');
+      // the check reads the build as a module and never opens the page: the file itself is looked at here
+      const written = wv.status === 0 && mtime(page) >= t0 && fs.statSync(page).size > 500000;
+      const ck = written ? run(['scripts/worldViewCheck.js']) : null;
       if (ck && ck.status === 0 && new RegExp('PASS world-view C' + c.cycle + '\\b').test(ck.stdout)) return { ok: true, outcome: 'pass', detail: `built + PASS C${c.cycle} — publish it` };
       const fails = ck ? ((ck.stdout + ck.stderr).match(/^FAIL .*$/gm) || []) : [];
-      return { ok: true, outcome: 'page-not-ready', detail: `NOT ready (${wv.status !== 0 ? 'build exit ' + wv.status : fails.length + ' check failure(s): ' + fails.slice(0, 2).join(' | ')}) — last week's page stays up; one line in the gap log` }; } },
+      return { ok: true, outcome: 'page-not-ready', detail: `NOT ready (${wv.status !== 0 ? 'build exit ' + wv.status : !written ? 'page file not written whole this run' : fails.length + ' check failure(s): ' + fails.slice(0, 2).join(' | ')}) — last week's page stays up; one line in the gap log` }; } },
 
   { id: '5.5', title: 'Neighborhood texture', scripts: ['buildNeighborhoodTexture'],
     run: (c) => { const t0 = Date.now(); const r = run(['scripts/buildNeighborhoodTexture.js', String(c.cycle)]);
@@ -316,7 +319,9 @@ function blocker(st, id) {
   for (const prev of ORDER.slice(0, ORDER.indexOf(id))) if (!passed(st.steps[prev])) return prev;
   return null;
 }
-function nextStep(st) { return ORDER.find(id => !passed(st.steps[id])) || null; }
+// A closed chain has no next step, whatever steps were added to the order after it closed.
+function nextStep(st) { return isClosed(st) ? null : (ORDER.find(id => !passed(st.steps[id])) || null); }
+const firstAbsent = (st) => ORDER.find(id => !st.steps[id]) || null;
 
 function printStatus(cycle) {
   const st = loadState(cycle);
@@ -329,7 +334,8 @@ function printStatus(cycle) {
   const n = nextStep(st);
   // A chain closed before a step existed (C116–C118 carry no 5.57) is closed: the close is Step 6.1, and the
   // absent step is named, never offered as "next" — running it now would rebuild this week's page under an old Cycle.
-  console.log(isClosed(st) ? `C${cycle} chain closed.${n ? ` (no record for Step ${n} — the step did not exist then)` : ''}`
+  const gone = isClosed(st) ? firstAbsent(st) : null;
+  console.log(isClosed(st) ? `C${cycle} chain closed.${gone ? ` (no record for Step ${gone} — the step did not exist then)` : ''}`
     : `next: node scripts/runCycle.js step ${n} ${cycle}`);
 }
 
@@ -337,6 +343,12 @@ async function runStep(id, cycle, args) {
   const step = STEPS.find(s => s.id === id);
   if (!step) { console.error(`unknown step "${id}". Order: ${ORDER.join(' → ')}`); return 2; }
   const st = loadState(cycle);
+  // agy 2026-11-29 (review-g63-task1-order #2): a chain that closed before this step existed is not given it now —
+  // `step 5.57 117` would rebuild the page from this week's dumps and write the result into C117's record.
+  if (isClosed(st) && !st.steps[id]) {
+    console.error(`REFUSED: C${cycle} chain closed without Step ${id} (${step.title}) — the step did not exist then. A closed record takes no new steps.`);
+    return 2;
+  }
   const b = blocker(st, id);
   if (b) {
     console.error(`REFUSED: Step ${id} (${step.title}) cannot start — Step ${b} (${STEPS.find(s => s.id === b).title}) has not passed for C${cycle}.`);

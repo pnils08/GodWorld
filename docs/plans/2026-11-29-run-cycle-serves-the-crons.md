@@ -27,7 +27,7 @@ Scripts, runner and skill only. Engine substrate is routed (§Routed), not built
 
 | # | Task | Owner | Status |
 |---|------|-------|--------|
-| 1 | Order: ledger + beat dumps before the world summary; the week page (build + check) its own step after it. `scripts/runCycle.js`, `scripts/runCycleGuard.js`, SKILL. Verify the civic tick's three-file gate (`cron-civic-run.js` engineInputsMissing) by reading it. | es | built, at agy — order 5.56 → 5 → 5.57; tick gate read (`cron-civic-run.js:4375`): all three or no launch; 5.57 run on C118 PASS; test's order line trued, suite not run (test guard) |
+| 1 | Order: ledger + beat dumps before the world summary; the week page (build + check) its own step after it. `scripts/runCycle.js`, `scripts/runCycleGuard.js`, SKILL. Verify the civic tick's three-file gate (`cron-civic-run.js` engineInputsMissing) by reading it. | es | done `7382af691`, fold `HEAD` — agy SHIP-WITH-FIXES folded; suite 40/40 |
 | 2 | Gates that pass on nothing: a sheet READ FAILED at Step 1 is NOT READY; pre-mortem tab list unavailable is not SAFE; Steps 4, 5, 5.7, 5.8 check Cycle stamp + exit code, not file-exists; texture metric-word warning stops Step 5.5; Step 1 detail shows every team's card line (Oaks). | es | not started |
 | 3 | Pre-flight reads the fire's inputs: Advancement_Intake1 by the engine's own completeness rule; build words in intake Notes (builder, row ids); LifeHistory_Log trim due vs tailReserveMs; Initiative_Tracker by the vote stops' rule; coverage Domain / range. Proof on live: Carmen Mesa's held row trips it. | es | not started |
 | 4 | Post-fire check step: this fire's mints on the snapshot and roster; coverage rows Processed; Status / Stage vs ImplementationPhase (INIT-009); hold lines named. | es | not started |
@@ -63,8 +63,10 @@ Scripts, runner and skill only. Engine substrate is routed (§Routed), not built
 |---|---|---|---|
 | `output/antigravity/2026-11-29-review-c118-ready-to-fire.md` | FIRE-WITH-FIXES | reserve 150 s, three hoods (live, before the fire) | Tasks 2, 3 |
 | `output/antigravity/2026-11-29-review-c118-post-fire-chain.md` | KEEP / CUT / ADD | summary scrub, page check for movers | Tasks 1, 2, 4–7; §Routed |
+| `output/antigravity/2026-11-29-review-g63-task1-order.md` | SHIP-WITH-FIXES | suite line (`9125ca648`); a closed chain takes no new step, `nextStep` null when closed; page written by rename, file looked at; SKILL sections in run order | the minute between 5.56 and 5 (slices fail closed, spot pick reads the new dump — the old order's mirror); id 5.57 kept (no record carries the old meaning); stale reader table → Task 6 |
 | `output/antigravity/2026-11-29-review-coverage-rater-unrated-seat.md` | SHIP-WITH-FIXES | `935adfe97` | shared bylines, tests |
 
 ## Changelog
 
+- 2026-11-29: Task 1 done and agy's read folded. Builder's calls answered: fix the detectors, opinion unrated.
 - 2026-11-29: opened from the C118 run and agy's three reads. Done before the plan: coverage rater (`16d94e18e`, `935adfe97`), summary scrub (`77d63d48a`), four citizens' lines cleaned on live, page check for movers, C118 page published.

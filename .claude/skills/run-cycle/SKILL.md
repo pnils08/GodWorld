@@ -98,17 +98,6 @@ Runner: `node scripts/runCycle.js step 4 {XX}` runs `engineAuditor.js` (audit + 
 
 **Gate:** File exists on disk; briefs and anomalies carry no hand-write artifacts.
 
-### Step 5: /build-world-summary
-Read Riley_Digest (3 cycles), Sports Feed (3 cycles), civic production log (if exists), and engine review output. Produce factual world summary. Output: `output/world_summary_c{XX}.md`. Ingest to world-data Supermemory. The writer also emits `output/desk_signal_c{XX}.json` (engine.76 W5 half 1) — per-desk signal partition, pointers only, consumed by `/desk-slice` and the headless writer-wakes.
-
-**Ingest (S432 — this is the cycle-time write, not post-publish's):** the summary and its `Snapshot:` line go into the `world-data` container here, tagged `wd-summary` / `wd-snapshot`. Before S432 the only ingest lived in `/post-publish` Step 2c (`--type edition` only), so cycles without an edition (C103–C106) never reached world-data and `search_world` answered from C102. Post-publish 2c stays as the re-ingest on publish; run both.
-
-```bash
-node scripts/runCycle.js step 5 {XX}    # buildWorldSummary.js {XX}, then the two world-data POSTs (wd-summary, wd-snapshot)
-```
-
-**Gate:** File exists on disk + both POSTs return a doc id (recorded in the chain record). The 60-second timeout per POST is load-bearing: C110 (2026-10-04) the two POSTs hung 17:12→22:07 with no timeout, and every step behind them (5.55, 5.56) sat for five hours while the 17:17 tick launched the civic chain on a c109 beats dump.
-
 ### Step 5.56: Ledger snapshot refresh (S329) — runs BEFORE Step 5
 
 Runs right after Step 4.1 and before Step 5 (governance.63, C118): Step 5's name resolution reads this snapshot. The civic chain's hourly tick waits for the beat dump to stamp C{XX} and for Step 5's summary.
@@ -126,6 +115,32 @@ node scripts/runCycle.js step 5.56 {XX}    # dumpLedger.js {XX} --quiet, then du
 **Employment_Roster is not a tab read (builder 2026-11-18).** The `Employment_Roster` sheet tab is a frozen March copy; nothing reads or writes it. The dump builds `output/beats/Employment_Roster.jsonl` from the Simulation_Ledger read it already makes (`lib/employmentRoster.js`: an Active citizen whose `EmployerBizId` is a `BIZ-` id — no row for blank, SELF_EMPLOYED, UNTRACKED or Retired), so a hire or layoff the career engine made this Cycle is on the roster the same Sunday. A citizen's employer changes only by the career engine, the mint, or the Advancement_Intake door; `scripts/linkCitizensToEmployers.js` is read-only (preview) and never part of a cycle. Nothing to run or hand-feed for the roster.
 
 **Gate:** `output/beats/meta.json` shows `"cycle": {XX}` (prev C{XX−1}) and one entry under `rows` per tab in `dumpBeatTabs.js` (25 from C110: `City_Treasury`, `Judicial_Ledger`, `Care_Justice_Census` joined the optional list 2026-10-02); a missing tab aborts the script (schema event, not a soft skip). `Employment_Roster` counts in `rows` as a derived file (with `LifeHistory_Log`, `Lived_Events`), not a tab. The runner also fails the step on a roster of zero workers, or a roster worker at a `BIZ_ID` the dumped `Business_Ledger` does not hold (`rosterGate` in `scripts/runCycle.js`) — the dump read the ledger wrong; fix before going on.
+
+### Step 5: /build-world-summary
+Read Riley_Digest (3 cycles), Sports Feed (3 cycles), civic production log (if exists), and engine review output. Produce factual world summary. Output: `output/world_summary_c{XX}.md`. Ingest to world-data Supermemory. The writer also emits `output/desk_signal_c{XX}.json` (engine.76 W5 half 1) — per-desk signal partition, pointers only, consumed by `/desk-slice` and the headless writer-wakes.
+
+**Ingest (S432 — this is the cycle-time write, not post-publish's):** the summary and its `Snapshot:` line go into the `world-data` container here, tagged `wd-summary` / `wd-snapshot`. Before S432 the only ingest lived in `/post-publish` Step 2c (`--type edition` only), so cycles without an edition (C103–C106) never reached world-data and `search_world` answered from C102. Post-publish 2c stays as the re-ingest on publish; run both.
+
+```bash
+node scripts/runCycle.js step 5 {XX}    # buildWorldSummary.js {XX}, then the two world-data POSTs (wd-summary, wd-snapshot)
+```
+
+**Gate:** File exists on disk + both POSTs return a doc id (recorded in the chain record). The 60-second timeout per POST is load-bearing: C110 (2026-10-04) the two POSTs hung 17:12→22:07 with no timeout, and every step behind them (5.55, 5.56) sat for five hours while the 17:17 tick launched the civic chain on a c109 beats dump.
+
+### Step 5.57: The Oakland week page (builder 2026-11-14; its own step since governance.63, C118)
+
+`node scripts/runCycle.js step 5.57 {XX}` — runs right behind Step 5, once its inputs are on disk (beats + ledger snapshot from 5.56, the summary's chaos events from 5). Nothing here can hold the chain: the step passes either way and its line reads `built + PASS C{XX} — publish it` or `NOT ready (…) — last week's page stays up`, naming the first check failures. The step also looks at the page file itself (written this run, whole); the build writes it beside the old page and renames it over. A chain that closed before this step existed (C116–C118) is refused it. A by-hand rebuild is the same two commands:
+
+```bash
+node world-view/build.js          # rebuilds world-view/oakland-week.html from output/beats and world_summary_c{XX}.md (Steps 5, 5.56)
+node scripts/worldViewCheck.js    # must end: PASS world-view C{XX}
+```
+
+Then publish `world-view/oakland-week.html` to the link in `world-view/README.md` (Artifact tool, `url` = that link; the tool wants the artifact read once in the session before it will publish to it). Publish any time after Step 5.57 reads PASS — the close need not have passed.
+
+- The build log's `chaos cars:` line names the week's chaos vehicles and their streets. `no world summary for C{XX}` on that line means Step 5 did not land.
+- Check fails or publish refused: leave last week's page up, say so in the close message, one line in the gap log. No retry loop.
+- The page only reads. It shows the week as the engine left it; what citizens say on the days after is not on it until the next fire.
 
 ### Step 5.5: Neighborhood texture (citizen perception — research.19 T2)
 
@@ -267,21 +282,6 @@ node scripts/runCycle.js step 6.1 {XX}
 **Gate:** `[judgment]` entries below the end-of-mechanical-pass marker (or the file states "0 mechanical gaps observed"); the ROLLOUT `RUN-CYCLE C{XX} GAP LOG` pointer when HIGH > 0; `docLoopStatus.js --due` prints `DUE AT C{XX}: 0 read(s)`. Passing it closes the chain, and the hook lets step scripts run by hand again.
 
 Plan: `docs/archive/plans/2026-05-03-run-cycle-gap-log-surface.md` (Phase 2 done S199; Phase 3 validation runs at next /run-cycle invocation).
-
-### Step 5.57: The Oakland week page (builder 2026-11-14; its own step since governance.63, C118)
-
-`node scripts/runCycle.js step 5.57 {XX}` — runs right behind Step 5, once its inputs are on disk (beats + ledger snapshot from 5.56, the summary's chaos events from 5). Nothing here can hold the chain: the step passes either way and its line reads `built + PASS C{XX} — publish it` or `NOT ready (…) — last week's page stays up`, naming the first check failures. A by-hand rebuild is the same two commands:
-
-```bash
-node world-view/build.js          # rebuilds world-view/oakland-week.html from output/beats and world_summary_c{XX}.md (Steps 5, 5.56)
-node scripts/worldViewCheck.js    # must end: PASS world-view C{XX}
-```
-
-Then publish `world-view/oakland-week.html` to the link in `world-view/README.md` (Artifact tool, `url` = that link; the tool wants the artifact read once in the session before it will publish to it). Publish any time after Step 5.57 reads PASS — the close need not have passed.
-
-- The build log's `chaos cars:` line names the week's chaos vehicles and their streets. `no world summary for C{XX}` on that line means Step 5 did not land.
-- Check fails or publish refused: leave last week's page up, say so in the close message, one line in the gap log. No retry loop.
-- The page only reads. It shows the week as the engine left it; what citizens say on the days after is not on it until the next fire.
 
 ## What Happens After — the crons (S456; no sift, no manual edition chain)
 

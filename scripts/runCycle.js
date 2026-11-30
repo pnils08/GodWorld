@@ -82,7 +82,7 @@ const STEPS = [
       const g = run(['scripts/gridironCards.js', '--write-tabs'], { timeoutSec: 300 });
       // every team's line, the one that wrote nothing included (C118: "Oaks: no players in the folder" never showed), and the count of cards the reader skipped
       const skippedCards = ((g.stdout || '').split(/^skipped:\n/m)[1] || '').split('\n').filter(l => /^\s{2}\S/.test(l)).length;
-      const pulled = g.status === 0 ? ((g.stdout || '').match(/^\w+: (?:\d+ players written|no players).*$/gm) || []).join('; ') + (skippedCards ? `; ${skippedCards} card(s) skipped by the reader` : '') : `card pull exit ${g.status} — Gridiron keeps last week's record`;
+      const pulled = g.status === 0 ? ((g.stdout || '').match(/^[^\s:][^:\n]*: (?:\d+ players written|no players).*$/gm) || []).join('; ') + (skippedCards ? `; ${skippedCards} card(s) skipped by the reader` : '') : `card pull exit ${g.status} — Gridiron keeps last week's record`;
       const r = run(['scripts/preflightInputCheck.js', `--cycle=${c.cycle}`]);
       return r.status === 0 ? { ok: true, outcome: 'pass', detail: 'READY · ' + pulled } : { ok: false, detail: `pre-flight exit ${r.status} (NOT READY) · ` + pulled }; } },
 
@@ -137,7 +137,9 @@ const STEPS = [
     run: (c) => { const t0 = Date.now(); run(['scripts/engineAuditor.js']);
       const a = readJson(out(`engine_audit_c${c.cycle}.json`));
       if (!a || Number(a.cycle) !== c.cycle || mtime(out(`engine_audit_c${c.cycle}.json`)) < t0) return { ok: false, detail: `engine_audit_c${c.cycle}.json not written for C${c.cycle} this run` };
-      if (mtime(out(`baseline_briefs_c${c.cycle}.json`)) < t0 || !Array.isArray(readJson(out(`baseline_briefs_c${c.cycle}.json`)))) return { ok: false, detail: `baseline_briefs_c${c.cycle}.json not written this run as a list (required by the civic chain)` };
+      // the file is { cycle, briefs: [...] } (engineAuditor.js writer; cron-civic-run.js reads .briefs)
+      const bf = readJson(out(`baseline_briefs_c${c.cycle}.json`));
+      if (mtime(out(`baseline_briefs_c${c.cycle}.json`)) < t0 || !bf || !Array.isArray(bf.briefs) || Number(bf.cycle) !== c.cycle) return { ok: false, detail: `baseline_briefs_c${c.cycle}.json not written this run with a briefs list at C${c.cycle} (required by the civic chain)` };
       // governance.62 (builder 2026-11-23 "Go on 11"): the review is drafted from the audit, the
       // execution log and this record; the session writes only §Calls. Never overwrites written calls.
       const dr = run(['scripts/draftEngineReview.js', String(c.cycle)]);
@@ -201,7 +203,7 @@ const STEPS = [
       if (r.status !== 0 || mtime(out(`neighborhood_texture_c${c.cycle}.md`)) < t0) return { ok: false, detail: `texture exit ${r.status}; file not written this run` };
       const leaks = (r.stderr.match(/^\s+(.+): possible metric\/system-word leak$/gm) || []).map(l => l.trim().replace(/: possible.*/, ''));
       if (!leaks.length) return { ok: true, outcome: 'pass', detail: `neighborhood_texture_c${c.cycle}.md` };
-      if (prior && prior.outcome === 'retry') return { ok: true, outcome: 'warned', detail: `system wording still in ${leaks.join(', ')} after a re-run — one line in the gap log` };
+      if (prior && prior.outcome === 'retry' && Date.now() - Date.parse(prior.at) < 3600000) return { ok: true, outcome: 'warned', detail: `system wording still in ${leaks.join(', ')} after a re-run — one line in the gap log` };
       return { ok: false, outcome: 'retry', detail: `system wording in ${leaks.join(', ')} — re-run this step once` }; } },
 
   { id: '5.55', title: 'Voice disposition cache', scripts: ['refreshVoiceDispositionCache'],

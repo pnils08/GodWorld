@@ -96,7 +96,7 @@ Read world state from sheets. Identify ailments, improvements, incoherence. Prod
 
 Runner: `node scripts/runCycle.js step 4 {XX}` runs `engineAuditor.js` (audit + briefs for C{XX}), then `scripts/draftEngineReview.js` (governance.62, builder 2026-11-23): `output/engine_review_c{XX}.md` drafted from the audit, anomalies, briefs, the execution log, Engine_Errors and the Step 2.5 record — every finding in the record's own words with its `finding C{XX}-<i>` id. The session writes only §Calls (per finding: world event, the engine's own fault, or route to engine-debug / a row) in place of the `CALLS-PENDING` line. `node scripts/runCycle.js step 4.1 {XX}` checks the review is newer than the audit and no longer carries that line. A re-draft never overwrites written calls (it goes to `engine_review_c{XX}.draft.md`).
 
-**Gate:** File exists on disk; briefs and anomalies carry no hand-write artifacts.
+**Gate:** audit stamps C{XX} and is written this run; `baseline_briefs_c{XX}.json` written this run with its `briefs` list at C{XX}; briefs and anomalies carry no hand-write artifacts.
 
 ### Step 5.56: Ledger snapshot refresh (S329) — runs BEFORE Step 5
 

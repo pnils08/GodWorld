@@ -217,7 +217,7 @@ async function main() {
         }
       } catch (e) {
         lines.push(`[!] Sports Feed records: storage-type check failed — ${e.message}`);
-        warnings.push('sports record storage check failed');
+        readFailed.push(SPORTS_SHEET + ' (record cells)');
       }
       // ── G-EC57: a WeekRecord on a non game-result row is refused by the engine and logged to
       // Engine_Errors (live C108 row 226). Knowable here.

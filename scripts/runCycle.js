@@ -151,6 +151,20 @@ const STEPS = [
         return { ok: false, detail: `engine_review_c${c.cycle}.md is the draft — write §Calls (real / mechanism / routed per finding), then re-run this step` };
       return { ok: true, outcome: 'pass', detail: path.basename(p) }; } },
 
+  // governance.63 Task 1 (C118): the dumps run BEFORE the world summary. The summary resolves the sports feed's
+  // names against the ledger snapshot (resolveFeedNames_ -> canon-name-check), and built first it read last week's:
+  // C118's desk signal said Tommy Fry "does NOT resolve" at the fire that minted him. The civic tick still waits for
+  // all three (summary, audit, beats at C<N> — cron-civic-run.js engineInputsMissing); the summary is now the last
+  // to land, so the chain starts on a complete set. Neither dump reads the summary or the desk signal.
+  { id: '5.56', title: 'Ledger snapshot + beat dump', scripts: ['dumpLedger', 'dumpBeatTabs'],
+    run: (c) => { const t0 = Date.now(); run(['scripts/dumpLedger.js', String(c.cycle), '--quiet']); run(['scripts/dumpBeatTabs.js', String(c.cycle), '--quiet']);
+      const s = readJson(out('simulation_ledger_snapshot.meta.json')) || {}; const b = readJson(out('beats', 'meta.json')) || {};
+      if (Number(s.cycle) !== c.cycle || Date.parse(s.generatedAt) < t0) return { ok: false, detail: `ledger snapshot meta reads C${s.cycle} @ ${s.generatedAt}` };
+      if (Number(b.cycle) !== c.cycle || Number(b.prevCycle) !== c.cycle - 1) return { ok: false, detail: `beat dump meta reads C${b.cycle} (prev C${b.prevCycle})` };
+      const ro = rosterGate(readJsonl(out('beats', 'Employment_Roster.jsonl')), readJsonl(out('beats', 'Business_Ledger.jsonl')));
+      if (!ro.ok) return { ok: false, detail: ro.detail };
+      return { ok: true, outcome: 'pass', detail: `snapshot C${c.cycle}; beats C${c.cycle}, prev C${c.cycle - 1}; ${ro.detail}` }; } },
+
   { id: '5', title: 'World summary + world-data ingest', scripts: ['buildWorldSummary'],
     run: async (c) => { const t0 = Date.now(); run(['scripts/buildWorldSummary.js', String(c.cycle)]);
       const p = out(`world_summary_c${c.cycle}.md`);
@@ -159,22 +173,16 @@ const STEPS = [
       return ids.every(Boolean) ? { ok: true, outcome: 'pass', detail: `ingested wd-summary ${ids[0]}, wd-snapshot ${ids[1]}` }
         : { ok: false, detail: `world-data ingest returned no id (${ids.map(String).join(', ')}) — re-run this step` }; } },
 
-  { id: '5.56', title: 'Ledger snapshot + beat dump', scripts: ['dumpLedger', 'dumpBeatTabs'],
-    run: (c) => { const t0 = Date.now(); run(['scripts/dumpLedger.js', String(c.cycle), '--quiet']); run(['scripts/dumpBeatTabs.js', String(c.cycle), '--quiet']);
-      const s = readJson(out('simulation_ledger_snapshot.meta.json')) || {}; const b = readJson(out('beats', 'meta.json')) || {};
-      if (Number(s.cycle) !== c.cycle || Date.parse(s.generatedAt) < t0) return { ok: false, detail: `ledger snapshot meta reads C${s.cycle} @ ${s.generatedAt}` };
-      if (Number(b.cycle) !== c.cycle || Number(b.prevCycle) !== c.cycle - 1) return { ok: false, detail: `beat dump meta reads C${b.cycle} (prev C${b.prevCycle})` };
-      const ro = rosterGate(readJsonl(out('beats', 'Employment_Roster.jsonl')), readJsonl(out('beats', 'Business_Ledger.jsonl')));
-      if (!ro.ok) return { ok: false, detail: ro.detail };
-      // builder 2026-11-23 "go on 9": the Oakland week page builds the moment its inputs land
-      // (beats + ledger snapshot here, world summary at Step 5) instead of after the close.
-      // Never holds the chain: a failed build or check is noted and the step still passes.
-      // Publishing stays a session action (the Artifact tool), per the skill's §The Oakland week page.
-      const wv = run(['world-view/build.js']);
+  // The Oakland week page (builder 2026-11-23 "go on 9"): built as soon as its inputs are on disk — the dumps
+  // (5.56) and the world summary's chaos events (5). Its own step so the result has its own line. It never holds
+  // the chain (the skill's §The Oakland week page): a failed build or check passes as 'page-not-ready' and the
+  // close message says last week's page stays up. Publishing is a session action (the Artifact tool).
+  { id: '5.57', title: 'Oakland week page', scripts: [],
+    run: (c) => { const wv = run(['world-view/build.js']);
       const ck = wv.status === 0 ? run(['scripts/worldViewCheck.js']) : null;
-      const wvNote = ck && ck.status === 0 && new RegExp('PASS world-view C' + c.cycle + '\\b').test(ck.stdout)
-        ? `world-view built + PASS C${c.cycle}` : `world-view NOT ready (${wv.status !== 0 ? 'build exit ' + wv.status : 'check failed'}) — not gating`;
-      return { ok: true, outcome: 'pass', detail: `snapshot C${c.cycle}; beats C${c.cycle}, prev C${c.cycle - 1}; ${ro.detail}; ${wvNote}` }; } },
+      if (ck && ck.status === 0 && new RegExp('PASS world-view C' + c.cycle + '\\b').test(ck.stdout)) return { ok: true, outcome: 'pass', detail: `built + PASS C${c.cycle} — publish it` };
+      const fails = ck ? ((ck.stdout + ck.stderr).match(/^FAIL .*$/gm) || []) : [];
+      return { ok: true, outcome: 'page-not-ready', detail: `NOT ready (${wv.status !== 0 ? 'build exit ' + wv.status : fails.length + ' check failure(s): ' + fails.slice(0, 2).join(' | ')}) — last week's page stays up; one line in the gap log` }; } },
 
   { id: '5.5', title: 'Neighborhood texture', scripts: ['buildNeighborhoodTexture'],
     run: (c) => { const t0 = Date.now(); const r = run(['scripts/buildNeighborhoodTexture.js', String(c.cycle)]);

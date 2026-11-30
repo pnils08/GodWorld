@@ -27,7 +27,7 @@ Scripts, runner and skill only. Engine substrate is routed (§Routed), not built
 
 | # | Task | Owner | Status |
 |---|------|-------|--------|
-| 1 | Order: ledger + beat dumps before the world summary; the week page (build + check) its own step after it. `scripts/runCycle.js`, `scripts/runCycleGuard.js`, SKILL. Verify the civic tick's three-file gate (`cron-civic-run.js` engineInputsMissing) by reading it. | es | not started |
+| 1 | Order: ledger + beat dumps before the world summary; the week page (build + check) its own step after it. `scripts/runCycle.js`, `scripts/runCycleGuard.js`, SKILL. Verify the civic tick's three-file gate (`cron-civic-run.js` engineInputsMissing) by reading it. | es | built, at agy — order 5.56 → 5 → 5.57; tick gate read (`cron-civic-run.js:4375`): all three or no launch; 5.57 run on C118 PASS; test's order line trued, suite not run (test guard) |
 | 2 | Gates that pass on nothing: a sheet READ FAILED at Step 1 is NOT READY; pre-mortem tab list unavailable is not SAFE; Steps 4, 5, 5.7, 5.8 check Cycle stamp + exit code, not file-exists; texture metric-word warning stops Step 5.5; Step 1 detail shows every team's card line (Oaks). | es | not started |
 | 3 | Pre-flight reads the fire's inputs: Advancement_Intake1 by the engine's own completeness rule; build words in intake Notes (builder, row ids); LifeHistory_Log trim due vs tailReserveMs; Initiative_Tracker by the vote stops' rule; coverage Domain / range. Proof on live: Carmen Mesa's held row trips it. | es | not started |
 | 4 | Post-fire check step: this fire's mints on the snapshot and roster; coverage rows Processed; Status / Stage vs ImplementationPhase (INIT-009); hold lines named. | es | not started |
@@ -48,8 +48,8 @@ Scripts, runner and skill only. Engine substrate is routed (§Routed), not built
 
 ## Builder's calls
 
-1. Findings the session calls mechanism (C118-4, C118-5): keep them from the desks, Jax and Varek's journal, or let them through as the world's own instrument being wrong.
-2. Opinion pieces: rate a domain (which), or stay unrated.
+1. Findings the session calls mechanism (C118-4, C118-5) — builder 2026-11-29: "1 - fix the detectors". No filter; Task 5.
+2. Opinion pieces — builder 2026-11-29: "2 - unrated". The rater leaves the seat unrated (`16d94e18e`); closed.
 
 ## Acceptance
 

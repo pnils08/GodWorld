@@ -26,7 +26,7 @@ node scripts/runCycle.js status {XX}          # where the chain stands + the nex
 node scripts/runCycle.js step <id> {XX}       # run one step (extra args pass to its script)
 ```
 
-Order: `1 → 2 → 2.5 → 3 → 3.5 → 4 → 4.1 → 5 → 5.56 → 5.5 → 5.55 → 5.58 → 5.6 → 5.7 → 5.8 → 5.85 → 6 → 6.1`. Step 5.56 runs right behind Step 5 (the civic chain keys off the beat dump — §What Happens After). Record: `output/run-cycle/c{XX}.json`.
+Order: `1 → 2 → 2.5 → 3 → 3.5 → 4 → 4.1 → 5.56 → 5 → 5.57 → 5.5 → 5.55 → 5.58 → 5.6 → 5.7 → 5.8 → 5.85 → 6 → 6.1`. Step 5.56 (the dumps) runs before Step 5: the world summary resolves names against the ledger snapshot, and built first it read last week's (C118: a player minted at the fire "does NOT resolve" on the desk signal). Step 5 runs right behind it — the civic chain starts when summary, audit and beat dump all carry C{XX} (§What Happens After). Step 5.57 is the Oakland week page. Record: `output/run-cycle/c{XX}.json`.
 
 - Running a step's script by hand (`node scripts/buildWorldSummary.js {XX}`, …) is blocked by the PreToolUse hook `scripts/runCycleGuard.js` — Claude Code (`.claude/settings.json`) and codex (`~/.codex/hooks.json`) — while the C{XX} chain is not closed. A closed chain, and a cycle before C116, run anything.
 - Steps 3.5 (execution log) and 5.6 (drafter) used to be non-blocking. They now stop the chain until they pass. Step 5.58 still has its two arms: "journal written" and "no journal this week" both pass.
@@ -109,9 +109,9 @@ node scripts/runCycle.js step 5 {XX}    # buildWorldSummary.js {XX}, then the tw
 
 **Gate:** File exists on disk + both POSTs return a doc id (recorded in the chain record). The 60-second timeout per POST is load-bearing: C110 (2026-10-04) the two POSTs hung 17:12→22:07 with no timeout, and every step behind them (5.55, 5.56) sat for five hours while the 17:17 tick launched the civic chain on a c109 beats dump.
 
-### Step 5.56: Ledger snapshot refresh (S329)
+### Step 5.56: Ledger snapshot refresh (S329) — runs BEFORE Step 5
 
-Runs right behind Step 5 (governance.59 order) — the civic chain's hourly tick waits for the beat dump to stamp C{XX}.
+Runs right after Step 4.1 and before Step 5 (governance.63, C118): Step 5's name resolution reads this snapshot. The civic chain's hourly tick waits for the beat dump to stamp C{XX} and for Step 5's summary.
 
 Refresh the disk snapshot that backs every search channel's "most authoritative" shelf (`lib/mags.searchDisk` rank-0 + MCP `search_everything`). Moved here from city-hall-prep Step 1.5 (S329): the refresh must ride the cycle path, not a downstream pipeline — the C101 run logged "refreshed" while the file sat 10 days stale, which is how Discord personas stopped seeing the Richards trade.
 
@@ -268,16 +268,16 @@ node scripts/runCycle.js step 6.1 {XX}
 
 Plan: `docs/archive/plans/2026-05-03-run-cycle-gap-log-surface.md` (Phase 2 done S199; Phase 3 validation runs at next /run-cycle invocation).
 
-### The Oakland week page (builder 2026-11-14; built at Step 5.56 since 2026-11-23)
+### Step 5.57: The Oakland week page (builder 2026-11-14; its own step since governance.63, C118)
 
-Not a gated step: nothing here can hold the chain. Step 5.56 builds the page as soon as its inputs land (beats + ledger snapshot there, world summary at Step 5) and records the result on its own line — `world-view built + PASS C{XX}` or `world-view NOT ready (…) — not gating`. A by-hand rebuild is the same two commands:
+`node scripts/runCycle.js step 5.57 {XX}` — runs right behind Step 5, once its inputs are on disk (beats + ledger snapshot from 5.56, the summary's chaos events from 5). Nothing here can hold the chain: the step passes either way and its line reads `built + PASS C{XX} — publish it` or `NOT ready (…) — last week's page stays up`, naming the first check failures. A by-hand rebuild is the same two commands:
 
 ```bash
 node world-view/build.js          # rebuilds world-view/oakland-week.html from output/beats and world_summary_c{XX}.md (Steps 5, 5.56)
 node scripts/worldViewCheck.js    # must end: PASS world-view C{XX}
 ```
 
-Then publish `world-view/oakland-week.html` to the link in `world-view/README.md` (Artifact tool, `url` = that link; the tool wants the artifact read once in the session before it will publish to it). Publish any time after Step 5.56 reads PASS — the close need not have passed.
+Then publish `world-view/oakland-week.html` to the link in `world-view/README.md` (Artifact tool, `url` = that link; the tool wants the artifact read once in the session before it will publish to it). Publish any time after Step 5.57 reads PASS — the close need not have passed.
 
 - The build log's `chaos cars:` line names the week's chaos vehicles and their streets. `no world summary for C{XX}` on that line means Step 5 did not land.
 - Check fails or publish refused: leave last week's page up, say so in the close message, one line in the gap log. No retry loop.
@@ -301,7 +301,7 @@ Nothing downstream is hand-run. The artifacts this chain leaves on disk are read
 | `output/initiative_tracker.json`, `output/desk-packets/*` | civic office datawakes, desk agents |
 | `output/voice-disposition-cache/*.md` | citizen-voice agents, `citizen-wake` |
 
-**The civic chain keys off the fire (civic.42).** Besides the Sunday slots (14:30, retry 21:00), the hourly tick starts the chain the first hour `world_summary_c{XX}.md` + `engine_audit_c{XX}.json` are both on disk **and `output/beats/meta.json` stamps C{XX}** (G-EC44, C113: the pair landed at 23:10, the beat dump at 00:30, and the 23:17 tick ran the hearing on the C112 dump and killed the directive — same shape as C110) and no prep record exists, so a fire at any hour gets its hearing before the 6h cutoff apply. **Run Step 5.56 in the same minute as Step 5**, before anything slow. A chain holds `output/cron-civic/chain_c{XX}.lock`; the tick yields and a second chain exits clean while it lives. Do not hand-run the chain after writing those two files — the tick will; check `logs/civic-cron.log` for `launched the chain`.
+**The civic chain keys off the fire (civic.42).** Besides the Sunday slots (14:30, retry 21:00), the hourly tick starts the chain the first hour `world_summary_c{XX}.md` + `engine_audit_c{XX}.json` are both on disk **and `output/beats/meta.json` stamps C{XX}** (G-EC44, C113: the pair landed at 23:10, the beat dump at 00:30, and the 23:17 tick ran the hearing on the C112 dump and killed the directive — same shape as C110) and no prep record exists, so a fire at any hour gets its hearing before the 6h cutoff apply. **Run Step 5 in the same minute as Step 5.56** (5.56 first), before anything slow. A chain holds `output/cron-civic/chain_c{XX}.lock`; the tick yields and a second chain exits clean while it lives. Do not hand-run the chain after writing those two files — the tick will; check `logs/civic-cron.log` for `launched the chain`.
 
 **The acceptance test is the next unattended cron run, not a hand-driven demo.** If a step above fails, the cron that reads its artifact runs on the prior cycle — say which one in SESSION_CONTEXT.
 

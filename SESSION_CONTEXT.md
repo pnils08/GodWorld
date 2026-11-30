@@ -4,4 +4,4 @@
 
 **NEXT[research-build]:** the builder's answers on the rollout cleanup (needs-info rows, one in-progress per terminal, agy's Mags-grading and council reviews), then apply. His calls: Hal fix 2 (.118), Haiku wake 1 read (.119), last 4 seats (.111). Hold: engine.350; IA worker.
 
-**NEXT[engine-sheet]:** infrastructure.19 — fix the week-page check's own test file (23 of 33 fail; fixtures predate its live reads; builder 11-30). Then governance.64 (two always-on detectors), civic.51, engine.356 as their rows (civic.51 tasks 1–7 wait on his go). Then engine.369, .368. governance.63: read at C119.
+**NEXT[engine-sheet]:** civic.51 — the council dig and the connected flow are in the plan; seven rulings are his, then one review and the sandbox. Then infrastructure.19 week-page test file (23 of 33 fail; builder 11-30), governance.64, engine.356, engine.369, .368.

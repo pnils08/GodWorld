@@ -81,13 +81,13 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | engine.371 | Campus lines say what canon says: LIVE stage 91 @226, bench pair identical. Organic: the first of the six new lines in a fired week | live-observing | engine-sheet | [[../plans/2026-11-29-campus-lines-say-what-canon-says]] |
 | engine.372 | Sports lines say a result only when it happened: LIVE stage 95. C118: 1 A's "win" fan line off-season (G-EC89). Read C119 Sun 2026-12-06 | live-observing | research-build | output/production_log_run_cycle_c118_gaps.md G-EC82 |
 | infrastructure.19 | Oakland week flight: C118 page published (check trued for movers, PASS). Read C119 Sun 2026-12-06: First Friday on the page. Then work list I7 | live-observing | engine-sheet | [[../../world-view/README]] |
+| governance.63 | Run-cycle serves the crons (builder 11-29): Tasks 1–8 built, agy reads folded. Read C119 Sun 2026-12-06: new order, FAITH row, Chaos_Cars | live-observing | engine-sheet | [[../plans/2026-11-29-run-cycle-serves-the-crons]] |
 ## 3. Now — being worked, one per terminal (in-progress)
 
 | # | Item | State | Terminal | Pointer |
 |---|------|-------|----------|---------|
-| governance.63 | Run-cycle serves the crons (builder 11-29): Tasks 1–8 built, agy reads folded. Read C119 Sun 2026-12-06: new order, FAITH row, Chaos_Cars | in-progress | engine-sheet | [[../plans/2026-11-29-run-cycle-serves-the-crons]] |
 | engine.356 | A moment has a place (builder 11-21): A1–A5, bonds LIVE stage 89; spot pick stage 90, ask on. Read C118 Sun 2026-11-29: stage 84–90 smoke, wake | in-progress | engine-sheet | [[../plans/2026-11-21-a-moment-has-a-place]] |
-| civic.51 | Propose / vote / pass-fail (builder 11-27): Task 0 + vote-path faults LIVE stage 96. Read C118 Sun 2026-11-29: INIT-009 voted. Tasks 1–7 wait on his go | in-progress | engine-sheet | [[../plans/2026-11-27-initiatives-propose-vote-pass-fail]] |
+| civic.51 | Council connected to the sim (builder 11-30): map + dig in plan; seats' ballots replace the dice, proposed. Seven rulings his, then review + sandbox | in-progress | engine-sheet | [[../plans/2026-11-27-initiatives-propose-vote-pass-fail]] |
 | pipeline.100 | Mags memory one home (builder 11-03): her page, not the old `mags` store; every Mags seat loads her persona as the CLI did. Task 1 started 11-08 | in-progress | engine-sheet | [[../plans/2026-11-03-mags-memory-one-home]] |
 | engine.346 | Feed word `off-season` (builder 11-15): live @182; benched 11-16 inside stage 49 (C117/C118 PASS). Owed: the sheet dropdown (his menu run) | in-progress | research-build | [[../plans/2026-11-05-sports-feed-triggers]] §Changelog |
 | pipeline.110 | Role citizens wake as themselves (builder 11-10). 14 of 14 workers lean and live; next: media (reporter template); council on hold | in-progress | engine-sheet | [[../plans/2026-11-10-role-citizens-wake-as-themselves]] |

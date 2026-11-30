@@ -86,6 +86,8 @@ One timeline, on the wakes and the one write that already exist:
 
 That is his three steps as he gave them: Cycle 1 propose, Cycle 2 vote, Cycle 3 what was decided.
 
+**Every place the vote counter runs** (`civicInitiativeEngine.js`): the weekly vote `:546` (council, or the school board for education rows), the renewal vote `:796`, the override `:704` (its own counter, `:2959`), the veto roll `:605`, and the hand-run menu vote `manualRunVote` `:2450` (`:2591, 2597`). Ballots have to be read at each, or the path removed.
+
 **His to rule — the recommendation is first**
 1. A seat with no ballot: absent (recommended — the vote is the seats' or it is nothing) / rolled by the old dice.
 2. The mayor: no veto, the vote is the vote (recommended — the veto is a second dice roll and a two-Cycle override loop) / the mayor signs or vetoes by his own recorded choice.

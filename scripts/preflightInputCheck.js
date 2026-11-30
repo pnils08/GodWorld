@@ -314,6 +314,80 @@ async function main() {
   lines.push('[ ] Business Intake: NOT WIRED');
   lines.push('[ ] Storyline Intake: NOT WIRED');
 
+  // ── The mint queue, its notes, the time budget (governance.63 Task 3, C118) ──
+  // What C118 found only after its fire: Carmen Mesa held at the door, three more rows a blank Neighborhood from
+  // holding, four arrivals whose Notes named the build and were written into their life lines, and the first log trim
+  // inside a 60 s reserve. Each rule below is the engine's own, cited; a changed rule there must change here.
+  const advQ = await loadSheet('Advancement_Intake1');
+  const ledgerQ = advQ.__error ? null : await loadSheet('Simulation_Ledger');
+  if (advQ.__error || ledgerQ.__error) {
+    lines.push(`[!] Mint queue: READ FAILED — ${advQ.__error || ledgerQ.__error}`);
+    readFailed.push(advQ.__error ? 'Advancement_Intake1' : 'Simulation_Ledger');
+  } else {
+    // normalizeCitizenName_ (phase05-citizens/processAdvancementIntake.js:300)
+    const norm = (x) => String(x || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9\s]/g, '').replace(/\s+/g, ' ').trim();
+    const nameCount = new Map();
+    for (const r of ledgerQ) { const k = norm(r.First) + ' ' + norm(r.Last); nameCount.set(k, (nameCount.get(k) || 0) + 1); }
+    const simYear = 2040 + (Math.ceil(target / 52) - 1); // simYearFromCycle_ (phase01-config/advanceSimulationCalendar.js:331)
+    // the build's own words — the same pattern buildWorldSummary.js worldLine_ strips after the fact
+    const BUILD_WORDS = /\b(?:builder|research-build|engine-sheet|(?:pipeline|engine|civic|governance|research|infrastructure)\.\d+)\b/i;
+    const queued = advQ.filter(r => String(r.First || '').trim() || String(r.Last || '').trim());
+    const held = [], ambiguous = [], buildNotes = []; let mints = 0, updates = 0;
+    const seenNew = new Set();
+    for (const r of queued) {
+      const name = `${String(r.First || '').trim()} ${String(r.Last || '').trim()}`.trim();
+      const k = norm(r.First) + ' ' + norm(r.Last);
+      const hits = nameCount.get(k) || 0;
+      // Notes go into the life line on both arms: 'Added to Simulation_Ledger as Tier N. ' + notes (:1340), 'Intake at Tier N. ' + notes (:1058)
+      if (BUILD_WORDS.test(String(r.Notes || ''))) buildNotes.push(`${name}: "${String(r.Notes).slice(0, 90)}"`);
+      if (hits > 1) { ambiguous.push(`${name} (${hits} ledger citizens share the name — the row is skipped and cleared, :920)`); continue; }
+      if (hits === 1 || seenNew.has(k)) { updates++; continue; }
+      // the hold rule (:1068-1071): BirthYear > 1900, a Neighborhood, and a RoleType unless a minor
+      const by = Number(r.BirthYear); const needs = [];
+      if (!(by > 1900)) needs.push('BirthYear');
+      if (!String(r.Neighborhood || '').trim()) needs.push('Neighborhood');
+      if (!String(r.RoleType || '').trim() && !(by > 1900 && simYear - by < 18)) needs.push('RoleType');
+      if (needs.length) held.push(`${name} — needs ${needs.join(', ')}`); else { mints++; seenNew.add(k); }
+    }
+    lines.push(`[x] Mint queue: ${queued.length} row(s) — ${mints} new citizen(s) complete, ${updates} for a citizen already on the ledger, ${held.length} the door will hold, ${ambiguous.length} ambiguous`);
+    if (held.length) {
+      lines.push(`[!] Mint queue: ${held.length} new-citizen row(s) will NOT mint at this fire — the door holds an incomplete row (engine.351):`);
+      for (const h of [...new Set(held)]) lines.push(`      - ${h}`);
+      warnings.push(`mint queue: ${held.length} row(s) will be held`);
+    }
+    if (ambiguous.length) {
+      lines.push(`[!] Mint queue: ${ambiguous.length} row(s) match more than one citizen:`);
+      for (const a of ambiguous) lines.push(`      - ${a}`);
+      warnings.push(`mint queue: ${ambiguous.length} ambiguous name(s)`);
+    }
+    if (buildNotes.length) {
+      lines.push(`[ ] Mint queue: ${buildNotes.length} row(s) carry the build's own words in Notes — the door writes Notes into the citizen's life line (NOT READY; reword the Notes cell as the world would say it):`);
+      for (const b of buildNotes) lines.push(`      - ${b}`);
+      notReady = true;
+    }
+  }
+
+  // The life-log trim (utilities/archiveLifeHistory.js: runs last, when LifeHistory_Log holds more than CYCLE_TRIGGER_ROWS
+  // = 12000 rows at the end of the fire) against the reserve the engine keeps for its tail (World_Config tailReserveMs).
+  // C118: first trim, 44 s live (83 s on the bench).
+  const TRIM_TRIGGER_ROWS = 12000, TRIM_RESERVE_MS = 150000;
+  let logRows = null, cfgRows = null;
+  try { logRows = await sheets.getSheetData('LifeHistory_Log'); cfgRows = await sheets.getSheetData('World_Config'); }
+  catch (e) { lines.push(`[!] Time budget: READ FAILED — ${e.message}`); readFailed.push('LifeHistory_Log / World_Config'); }
+  if (logRows && cfgRows) {
+    const cIdx = logRows[0].indexOf('Cycle');
+    const lastFire = cIdx >= 0 ? logRows.filter(r => Number(r[cIdx]) === prevCycle).length : 0;
+    const now = logRows.length - 1;
+    const reserveRow = cfgRows.find(r => String(r[0]).trim() === 'tailReserveMs');
+    const reserve = reserveRow ? Number(reserveRow[1]) : NaN;
+    const trimDue = now + lastFire > TRIM_TRIGGER_ROWS;
+    lines.push(`[x] Time budget: LifeHistory_Log ${now} rows (+${lastFire} at C${prevCycle}) — trim ${trimDue ? 'WILL run' : 'not due'} at this fire (over ${TRIM_TRIGGER_ROWS}); tailReserveMs ${Number.isFinite(reserve) ? reserve : 'NOT SET'}`);
+    if (trimDue && !(reserve >= TRIM_RESERVE_MS)) {
+      lines.push(`[ ] Time budget: the log trim is due and tailReserveMs is ${Number.isFinite(reserve) ? reserve : 'not set'} — under ${TRIM_RESERVE_MS} the trim can run past the wall (NOT READY; the reserve is the builder's dial)`);
+      notReady = true;
+    }
+  }
+
   // ── Step 5: Initiative Tracker ──
   const inits = await loadSheet(INITIATIVE_SHEET);
   if (inits.__error) {

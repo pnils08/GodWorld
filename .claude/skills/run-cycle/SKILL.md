@@ -41,6 +41,8 @@ Runner: `node scripts/runCycle.js step 1 {XX}` (runs `gridironCards.js --write-t
 
 Gridiron Analytics' Sunday pull (pipeline.111, builder 2026-11-24: "every Sunday before the cycle"): every team card in the sports folder → `output/gridiron/cards.json` and the `<Team>_Player_Data` tab, written whole and read back. A failed pull does not hold the fire; the step detail names it and last week's record stands.
 
+**The mint queue, its notes, the time budget (governance.63 Task 3):** pre-flight reads `Advancement_Intake1` against the ledger by the door's own rules and says what the fire will do with each row — mint, update, hold (a new citizen missing BirthYear, Neighborhood or RoleType; a warning, the hold is the door's design, named so it is seen before the fire), ambiguous. A Notes cell carrying the build's own words (builder, a terminal's name, a row id) is NOT READY: the door writes Notes into the citizen's life line. It also reads the life log's size and `tailReserveMs`: a trim due with the reserve under 150000 is NOT READY.
+
 **Gate:** READY → proceed. NOT READY → stop and fix. An input tab that could not be read is NOT READY (governance.63), not a warning — re-run. The step's detail carries every team's card line (`Oaks: no players in the folder, tab not written` included) and the count of cards the reader skipped.
 
 ### Step 2: /pre-mortem

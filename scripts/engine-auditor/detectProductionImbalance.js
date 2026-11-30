@@ -49,11 +49,11 @@ function detect(ctx) {
 
   // governance.63 Task 5 (builder 2026-11-29: "fix the detectors"): the "migration without economic cause" sub-check
   // is gone. It asked for an event in an economic domain (or an EconomicFlag) beside any hood whose MigrationFlow was
-  // 0.3 or more. No event carries either: WorldEvents_V3_Ledger has no EconomicFlag column and its domains are faith,
-  // civic, health, business, culture, traffic … And the flow needs no event: applyMigrationDrift computes it every
-  // Cycle from the hood's own crime, sentiment, retail and event pull against the city median, on a −5..+5 scale
-  // where 0.3 means "not zero". So it read "N neighborhoods, zero economic events" at every fire (19, 18, 19, 20 hoods
-  // at C112, C116, C117, C118) and went to city hall, Jax and the Civis journal as a finding about the city.
+  // 0.3 or more. The flag is never written (recordWorldEventsv3.js, deprecated v3.5) and the only ECONOMIC-domain event
+  // is a crisis spike (generateCrisisSpikes.js) — 5 rows in 505, at C92, C101, C102, C109, C114, the only fires on
+  // file where this stayed quiet. And the flow needs no event: applyMigrationDrift computes it every Cycle from the
+  // hood's own crime, sentiment, retail and event pull against the city median, on a −5..+5 scale
+  // where 0.3 means "not zero". So it read "N neighborhoods, zero economic events" at 14 of the 16 fires on file (18 to 22 hoods) and went to city hall, Jax and the Civis journal as a finding about the city.
 
   return out;
 }

@@ -309,7 +309,14 @@ function detect(ctx) {
   // a faith piece included. Faith is now a legal coverage domain with its own row, so the question is a true one. An
   // event domain the rater has no word for cannot be measured here and raises nothing.
   const COVERAGE_WORDS = coverageWords_();
-  const coverageWordFor = (d) => COVERAGE_WORDS.has(d) ? d : null;
+  // BUSINESS is on the rater's list but no path writes it: the business section, the business seat and a letter about
+  // a shop are all rated ECONOMIC (rateEditionCoverage.js sectionToDomains, persona-map, the letters test). A business
+  // event week is answered by an ECONOMIC row (agy 2026-11-29, Task 5 #1).
+  const FILED_UNDER = { business: 'economic' };
+  const coverageWordFor = (d) => FILED_UNDER[d] || (COVERAGE_WORDS.has(d) ? d : null);
+  // blind is said, not passed quietly (ctx.detectorNotes → the audit's detectorNotes, as detectIncoherence does)
+  const note = (text) => (ctx.detectorNotes = ctx.detectorNotes || []).push({ detector: 'detectMathImbalances', note: text });
+  if (!COVERAGE_WORDS.size) note('the rater\'s domain list could not be read — the coverage-gap check did not run (blind, not clean)');
 
   // G-EC1 (engine.19, S226): routingHint differentiates domains by editorial
   // weight class. High-weight domains (civic, health, sports) warrant a
@@ -323,7 +330,10 @@ function detect(ctx) {
   const HIGH_WEIGHT_DOMAINS = new Set(['civic', 'health', 'sports', 'safety', 'infrastructure']);
   for (const [domain, count] of Object.entries(eventsByDomain)) {
     const filedAs = coverageWordFor(domain);
-    if (!filedAs) continue;
+    if (!filedAs) {
+      if (count >= 5 && COVERAGE_WORDS.size) note(`${count} "${domain}" events this cycle — the coverage ledger has no domain for it, so its coverage is not measured`);
+      continue;
+    }
     if (count >= 5 && !coveredDomains.has(filedAs)) {
       const routingHint = HIGH_WEIGHT_DOMAINS.has(domain)
         ? 'dedicated-piece-warranted'

@@ -37,6 +37,35 @@ const mtime = (p) => { try { return fs.statSync(p).mtimeMs; } catch (_) { return
 // Step 5.56 gate (builder 2026-11-18): the roster the reporters and the world-view read is built off the
 // Simulation_Ledger by the beat dump. A roster of zero people, or a worker at a business the Business_Ledger
 // does not hold, is the dump reading the ledger wrong — the step fails rather than hand it on.
+// governance.63 Task 4: what the fire did with its inputs, read off the copies the crons are about to read (and two
+// live tabs). Pure: rows in, { fail, notes } out. `fail` stops Step 5.56 — a citizen the fire minted who is not on the
+// snapshot means the dump read the ledger wrong. `notes` are named on the step's line for the gap log and the builder;
+// they are the world's state, not the dump's fault, and nothing here edits them.
+function postFireGate(d, cycle, buildWords) {
+  const fail = [], notes = [];
+  const onLedger = new Set((d.snapshot || []).map(r => String(r.POPID || '').trim()));
+  const log = (d.log || []).filter(r => Number(r.Cycle) === cycle);
+  // a mint's log line: 'Added to Simulation_Ledger as Tier N. ' + notes (processAdvancementIntake.js:1340)
+  const mints = log.filter(r => /^Added to Simulation_Ledger\b/.test(String(r.EventText || '')));
+  const lost = mints.filter(r => !onLedger.has(String(r.POPID || '').trim()));
+  if (lost.length) fail.push(`${lost.length} citizen(s) minted at C${cycle} are not on the ledger snapshot: ${lost.map(r => r.POPID + ' ' + r.Name).join(', ')}`);
+  notes.push(`${mints.length} mint(s)`);
+  const leaked = log.filter(r => buildWords && buildWords.test(String(r.EventText || '')));
+  if (leaked.length) notes.push(`BUILD WORDS in ${leaked.length} life line(s) written at this fire (${[...new Set(leaked.map(r => r.POPID))].join(', ')}) — the builder's call; the summary strips them, the log and the citizen's page do not`);
+  // a row voted at this fire whose phase still says the vote is ahead (C118: INIT-009 passed, Funded, 'vote-scheduled')
+  const stale = (d.initiatives || []).filter(r => Number(r.VoteCycle) === cycle && /^(passed|failed)$/i.test(String(r.Status || '').trim())
+    && /^vote-(scheduled|ready)$/i.test(String(r.ImplementationPhase || '').trim()));
+  if (stale.length) notes.push(`voted at C${cycle} with the phase still ahead of the vote: ${stale.map(r => `${r.InitiativeID} ${r.Status}/${r.ImplementationPhase}`).join(', ')} — city hall reads the phase`);
+  // coverage the fire should have taken in (applyEditionCoverageEffects marks Processed)
+  const cov = (d.coverage || []).filter(r => Number(String(r.Cycle).replace(/\D/g, '')) === cycle - 1);
+  const unread = cov.filter(r => String(r.Processed || '').trim().toLowerCase() !== 'true');
+  if (unread.length) notes.push(`${unread.length} of ${cov.length} coverage row(s) for C${cycle - 1} NOT taken in by the fire`);
+  // rows the mint door left waiting (engine.351 writes 'waiting — needs …' on IntakeStatus)
+  const held = (d.queue || []).filter(r => /^waiting\b/i.test(String(r.IntakeStatus || '').trim()));
+  if (held.length) notes.push(`held at the mint door: ${[...new Set(held.map(r => `${String(r.First || '').trim()} ${String(r.Last || '').trim()} (${String(r.IntakeStatus).trim()})`))].join('; ')}`);
+  return { fail, notes };
+}
+
 function rosterGate(roster, biz) {
   if (!Array.isArray(roster) || !Array.isArray(biz)) return { ok: false, detail: 'beat dump has no readable Employment_Roster.jsonl / Business_Ledger.jsonl' };
   if (!roster.length) return { ok: false, detail: 'Employment_Roster.jsonl is empty — no citizen has a tracked employer on the ledger read' };
@@ -161,13 +190,18 @@ const STEPS = [
   // all three (summary, audit, beats at C<N> — cron-civic-run.js engineInputsMissing); the summary is now the last
   // to land, so the chain starts on a complete set. Neither dump reads the summary or the desk signal.
   { id: '5.56', title: 'Ledger snapshot + beat dump', scripts: ['dumpLedger', 'dumpBeatTabs'],
-    run: (c) => { const t0 = Date.now(); run(['scripts/dumpLedger.js', String(c.cycle), '--quiet']); run(['scripts/dumpBeatTabs.js', String(c.cycle), '--quiet']);
+    run: async (c) => { const t0 = Date.now(); run(['scripts/dumpLedger.js', String(c.cycle), '--quiet']); run(['scripts/dumpBeatTabs.js', String(c.cycle), '--quiet']);
       const s = readJson(out('simulation_ledger_snapshot.meta.json')) || {}; const b = readJson(out('beats', 'meta.json')) || {};
       if (Number(s.cycle) !== c.cycle || Date.parse(s.generatedAt) < t0) return { ok: false, detail: `ledger snapshot meta reads C${s.cycle} @ ${s.generatedAt}` };
       if (Number(b.cycle) !== c.cycle || Number(b.prevCycle) !== c.cycle - 1) return { ok: false, detail: `beat dump meta reads C${b.cycle} (prev C${b.prevCycle})` };
       const ro = rosterGate(readJsonl(out('beats', 'Employment_Roster.jsonl')), readJsonl(out('beats', 'Business_Ledger.jsonl')));
       if (!ro.ok) return { ok: false, detail: ro.detail };
-      return { ok: true, outcome: 'pass', detail: `snapshot C${c.cycle}; beats C${c.cycle}, prev C${c.cycle - 1}; ${ro.detail}` }; } },
+      require('../lib/env'); const sheets = require('../lib/sheets');
+      const [coverage, queue] = await Promise.all([sheets.getSheetAsObjects('Edition_Coverage_Ratings'), sheets.getSheetAsObjects('Advancement_Intake1')]);
+      const pf = postFireGate({ snapshot: readJsonl(out('simulation_ledger_snapshot.jsonl')), log: readJsonl(out('beats', 'LifeHistory_Log.jsonl')),
+        initiatives: readJsonl(out('beats', 'Initiative_Tracker.jsonl')), coverage, queue }, c.cycle, require('./preflightInputCheck').BUILD_WORDS);
+      if (pf.fail.length) return { ok: false, detail: pf.fail.join('; ') };
+      return { ok: true, outcome: 'pass', detail: `snapshot C${c.cycle}; beats C${c.cycle}, prev C${c.cycle - 1}; ${ro.detail}; after the fire: ${pf.notes.join(' · ')}` }; } },
 
   { id: '5', title: 'World summary + world-data ingest', scripts: ['buildWorldSummary'],
     run: async (c) => { const t0 = Date.now(); const r = run(['scripts/buildWorldSummary.js', String(c.cycle)]);
@@ -391,6 +425,6 @@ async function main(argv) {
   return 2;
 }
 
-module.exports = { rosterGate, STEPS, ORDER, FIRST_ENFORCED, STATE_DIR, loadState, isClosed, blocker, nextStep, civisOutcome };
+module.exports = { rosterGate, postFireGate, STEPS, ORDER, FIRST_ENFORCED, STATE_DIR, loadState, isClosed, blocker, nextStep, civisOutcome };
 
 if (require.main === module) main(process.argv.slice(2)).then(code => process.exit(code));

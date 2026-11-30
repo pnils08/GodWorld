@@ -117,6 +117,8 @@ Refresh the disk snapshot that backs every search channel's "most authoritative"
 node scripts/runCycle.js step 5.56 {XX}    # dumpLedger.js {XX} --quiet, then dumpBeatTabs.js {XX} --quiet
 ```
 
+**After the fire (governance.63 Task 4):** with the copies fresh, the step reads what the fire did with its inputs and puts it on its own line — the mints (each must be on the snapshot, or the step fails: the dump read the ledger wrong), build words in a life line written at this fire (the builder's call — nothing here edits a life), an initiative voted at C{XX} whose phase still says the vote is ahead, C{XX−1} coverage rows the fire did not take in, rows the mint door left waiting. Each named item goes to the gap log.
+
 **Gate:** `output/simulation_ledger_snapshot.meta.json` read back shows `"cycle": {XX}` and current `generatedAt`. Never report this step done from the command exit alone.
 
 **Beat-tab dump (pipeline.68 Task 1, S433):** the same seam carries the reporters' world. One free read of the beat tabs (Business_Ledger, Casino_Ledger, Transit_Metrics, Crime_Metrics, Neighborhood_Demographics, Hospital_Ledger, Health_Cause_Queue, Community_Programs, Faith_Organizations, Faith_Ledger, Cycle_Weather, Household_Ledger, Story_Seed_Deck, Story_Hook_Deck, Business_Archive — the list lives in `dumpBeatTabs.js`; count what `meta.json` reports, not this sentence) to `output/beats/*.jsonl`; the prior cycle rotates to `output/beats/prev/` so builders can compute what moved. Every `scripts/build*Slice.js` reads this instead of the crisis lane (Tasks 2–4 of the plan). Same monotonic-stamp rule as dumpLedger.

@@ -575,4 +575,4 @@ if (require.main === module) {
   main().catch(err => { console.error('[FATAL]', err.message); process.exit(2); });
 }
 
-module.exports = { classifyInitiativeRow, deriveTargetCycle, blank };
+module.exports = { classifyInitiativeRow, deriveTargetCycle, blank, BUILD_WORDS };

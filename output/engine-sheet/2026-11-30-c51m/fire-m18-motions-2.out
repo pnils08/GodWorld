@@ -1,0 +1,32 @@
+◇ injected env (33) from ../.config/godworld/.env // tip: ◈ encrypted .env [www.dotenvx.com]
+{
+ "label": "c51m-m18-motions-2",
+ "expect": 119,
+ "at": "2026-12-01T16:34:58.961Z",
+ "pre": {
+  "bench": 119,
+  "live": 118,
+  "ee": 10,
+  "rileyLast": 119,
+  "checkpoint": null
+ },
+ "wallS": 261,
+ "http": 200,
+ "resp": {
+  "ok": true,
+  "state": "done",
+  "ranMs": 255590,
+  "persistErrors": []
+ },
+ "post": {
+  "bench": 120,
+  "live": 118,
+  "ee": 11,
+  "rileyLast": 120,
+  "checkpoint": null
+ },
+ "newEE": [
+  "[120,\"Phase7-SeedClass\",\"engine.340: ripple kind housing-motion|housing-pressure/motion has no class rule in CONTRACT_SEED_CLASS — its seed written as texture\"]"
+ ],
+ "verdict": "PASS-WITH-NEW-EE (read them)"
+}

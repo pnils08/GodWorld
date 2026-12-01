@@ -1,0 +1,137 @@
+#1 the new code with nothing set (no motions, every new size 0, no housing / business in any mold) against the third round's M11-off run — must be the same world
+  fire 1 C119: hood cells differing 0 | demographics rows differing 0 | approvals same | treasury same | Engine_Errors 10 / 12
+  fire 2 C120: hood cells differing 0 | demographics rows differing 0 | approvals same | treasury same | Engine_Errors 12 / 12
+  fire 3 C121: hood cells differing 0 | demographics rows differing 0 | approvals same | treasury same | Engine_Errors 12 / 12
+  fire 4 C122: hood cells differing 0 | demographics rows differing 0 | approvals same | treasury same | Engine_Errors 12 / 12
+
+#2 M18 — ten motions (housing passes on West Oakland and Downtown, fails on Grand Lake; building passes on Temescal, fails on KONO) against the control
+  == fire 1 C119 | treasury motions − control 0 | Engine_Errors 10 / 10
+     HousingPressure, control → motions: equal in every hood | Grand Lake 6.5 → 6.5
+     growth Temescal (building passed)        0 of 13 businesses differ
+     growth West Oakland (housing passed)     0 of 28 businesses differ
+     growth Downtown (housing passed)         0 of 23 businesses differ
+     growth Fruitvale (clinic passed)         0 of 16 businesses differ
+     growth Rockridge (event passed)          0 of 12 businesses differ
+     growth KONO (building failed)            0 of 11 businesses differ
+     growth Dimond (shopping not held)        0 of 11 businesses differ
+     growth Grand Lake (housing failed)       0 of 13 businesses differ
+     growth Laurel (school passed)            0 of 12 businesses differ
+     growth Glenview (park failed)            0 of 5 businesses differ
+     log: initiative lift 0 / drag 5
+     civicInitiativeEngine: INIT-903 motion not held: 4 ballot(s), 5 needed
+     rows: 901 passed/PASSED, 902 failed/FAILED, 903 pending-vote, 904 passed/PASSED, 905 passed/PASSED, 906 passed/PASSED, 907 passed/PASSED, 908 passed/PASSED, 909 failed/FAILED, 910 failed/FAILED
+  == fire 2 C120 | treasury motions − control -149652626 | Engine_Errors 11 / 12
+     HousingPressure, control → motions: Downtown 10 → 9.5 (housing passed) [growth, momentum 10]; West Oakland 9.5 → 8 (housing passed) [growth, momentum 10] | Grand Lake 6 → 6
+     growth Temescal (building passed)        13 of 13 businesses differ: +0.31 +0.33 +0.35 +0.56 +0.94 +0.78 +0.64 +0.62 +0.78 +0.32 +0.78 +0.63 +0.46
+     growth West Oakland (housing passed)     21 of 28 businesses differ: +0.00 +1.00 +1.30 +1.30 +0.00 +0.99 +0.99 +0.95 +1.03 +0.78 +1.30 +0.50 +0.95 +0.77 +0.98 +0.79 +0.29 +0.04 +0.52 +0.76 +0.00 +0.11 +0.32 +0.03 +0.00 +0.00 +0.00 +0.00
+     growth Downtown (housing passed)         22 of 23 businesses differ: +0.39 +0.06 +0.27 +0.26 +0.32 +0.27 +0.21 +0.40 +0.40 +0.40 +0.40 +0.21 +0.13 +0.00 +0.13 +0.26 +0.26 +0.27 +0.27 +0.21 +0.04 +0.09 +0.21
+     growth Fruitvale (clinic passed)         16 of 16 businesses differ: +0.70 +1.30 +1.10 +1.30 +0.50 +0.76 +1.02 +0.72 +1.19 +0.95 +1.15 +1.10 +1.23 +1.11 +0.72 +0.50
+     growth Rockridge (event passed)          12 of 12 businesses differ: +1.30 +0.50 +1.20 +1.08 +0.70 +1.20 +1.15 +0.81 +0.70 +0.72 +0.56 +0.60
+     growth KONO (building failed)            6 of 11 businesses differ: +0.00 +0.00 -0.49 -0.50 -0.59 -0.40 -0.12 -0.02 +0.00 +0.00 +0.00
+     growth Dimond (shopping not held)        0 of 11 businesses differ
+     growth Grand Lake (housing failed)       12 of 13 businesses differ: +0.00 -0.44 -0.65 -0.33 -0.39 -0.52 -0.60 -0.60 -0.65 -0.60 -0.65 -0.65 -0.25
+     growth Laurel (school passed)            10 of 12 businesses differ: +0.00 +1.16 +1.12 +1.19 +1.28 +0.98 +0.59 +0.00 +1.19 +1.18 +0.98 +0.59
+     growth Glenview (park failed)            5 of 5 businesses differ: -0.60 -0.65 -0.50 -0.60 -0.65
+     log: initiative lift 104 / drag 34
+     log: housing motion eased pressure — Downtown -0.5, West Oakland -1.5
+     motion INIT-906 "West Oakland Homes": housing passed, fire 1 of 16, strength 1 → West Oakland
+     motion INIT-907 "Downtown Homes": housing passed, fire 1 of 16, strength 1 → Downtown
+     motion INIT-908 "Temescal Works": building passed, fire 1 of 20, strength 0.296 → Temescal
+     motion INIT-909 "Grand Lake Homes": housing failed, fire 1 of 16, strength -0.6 → Grand Lake
+     motion INIT-910 "KONO Works": building failed, fire 1 of 20, strength -0.6 → KONO
+     civicInitiativeEngine: INIT-903 motion not held: 4 ballot(s), 5 needed
+     rows: 901 passed/PASSED, 902 failed/FAILED, 903 pending-vote, 904 passed/PASSED, 905 passed/PASSED, 906 passed/PASSED, 907 passed/PASSED, 908 passed/PASSED, 909 failed/FAILED, 910 failed/FAILED
+  == fire 3 C121 | treasury motions − control -149652626 | Engine_Errors 12 / 12
+     HousingPressure, control → motions: Downtown 10 → 9.07 (housing passed) [growth, momentum 10]; West Oakland 10 → 7.58 (housing passed) [growth, momentum 10]; Rockridge 2.5 → 3.5 (event passed) [steady, momentum 5]; Lake Merritt 0.5 → 0 (no motion) [growth, momentum 6] | Grand Lake 5.5 → 5.5
+     growth Baylight District                 7 of 12 businesses differ: +0.00 -0.05 -0.06 -0.05 +0.00 -0.06 -0.06 +0.00 +0.00 +0.00 -0.08 -0.05
+     growth Lake Merritt                      2 of 12 businesses differ: +0.00 +0.00 +0.00 +0.00 +0.00 +0.00 +0.00 +0.00 +0.00 +0.00 +0.01 +0.01
+     growth Temescal (building passed)        13 of 13 businesses differ: +0.31 +0.36 +0.38 +0.55 +0.84 +0.74 +0.60 +0.58 +0.74 +0.35 +0.78 +0.59 +0.46
+     growth West Oakland (housing passed)     25 of 28 businesses differ: +0.00 +0.89 +1.30 +1.09 +0.00 +0.87 +0.88 +0.85 +0.89 +0.72 +1.08 +0.49 +0.85 +0.70 +0.85 +0.70 +0.35 +0.17 +0.51 +0.70 +0.00 +0.20 +0.36 +0.15 +0.11 +0.12 +0.11 +0.12
+     growth Jack London                       4 of 16 businesses differ: +0.00 +0.00 -0.01 -0.02 -0.01 +0.00 +0.00 -0.02 +0.00 +0.00 +0.00 +0.00 +0.00 +0.00 +0.00 +0.00
+     growth Downtown (housing passed)         23 of 23 businesses differ: +0.39 +0.06 +0.27 +0.25 +0.22 +0.26 +0.16 +0.27 +0.27 +0.27 +0.40 +0.16 +0.11 -0.02 +0.10 +0.19 +0.19 +0.19 +0.20 +0.16 +0.01 +0.06 +0.16
+     growth Piedmont Ave                      14 of 16 businesses differ: +0.00 -0.04 -0.05 -0.09 -0.09 -0.07 -0.10 -0.10 -0.09 +0.00 -0.08 -0.09 -0.09 -0.09 -0.09 -0.04
+     growth Fruitvale (clinic passed)         16 of 16 businesses differ: +0.70 +0.95 +0.85 +0.95 +0.44 +0.60 +0.77 +0.53 +0.87 +0.71 +0.84 +0.82 +0.90 +0.81 +0.52 +0.44
+     growth East Oakland                      10 of 14 businesses differ: -0.03 -0.02 -0.02 -0.03 -0.04 -0.03 -0.05 +0.00 -0.03 +0.00 +0.00 -0.02 -0.03 +0.00
+     growth Uptown                            12 of 12 businesses differ: -0.08 -0.07 -0.05 -0.07 -0.07 -0.07 -0.06 -0.06 -0.06 -0.06 -0.07 -0.07
+     growth Chinatown                         12 of 12 businesses differ: +0.02 +0.03 +0.01 +0.02 +0.02 +0.02 +0.01 +0.02 +0.02 +0.02 +0.01 +0.01
+     growth Rockridge (event passed)          12 of 12 businesses differ: +1.30 +0.45 +1.20 +1.08 +0.61 +1.10 +1.15 +0.70 +0.62 +0.62 +0.56 +0.54
+     growth KONO (building failed)            11 of 11 businesses differ: -0.64 -0.58 -1.00 -0.89 -1.07 -0.89 -0.67 -0.65 -0.58 -0.58 -0.63
+     growth Adams Point                       3 of 9 businesses differ: +0.00 +0.00 -0.01 -0.01 +0.00 +0.00 -0.01 +0.00 +0.00
+     growth Dimond (shopping not held)        11 of 11 businesses differ: +0.01 +0.01 +0.01 +0.01 +0.01 +0.01 +0.01 +0.01 +0.01 +0.01 +0.01
+     growth Grand Lake (housing failed)       13 of 13 businesses differ: -0.08 -0.93 -1.13 -0.85 -0.56 -0.52 -1.06 -1.05 -1.13 -1.05 -1.13 -1.13 -0.47
+     growth Laurel (school passed)            12 of 12 businesses differ: -0.01 +0.87 +0.82 +0.89 +0.93 +0.77 +0.51 -0.01 +0.89 +0.88 +0.77 +0.51
+     growth Brooklyn                          10 of 10 businesses differ: -0.05 -0.04 -0.03 -0.04 -0.04 -0.04 -0.03 -0.02 -0.03 -0.04
+     growth Eastlake                          10 of 10 businesses differ: +0.02 +0.03 +0.01 +0.03 +0.02 +0.01 +0.03 +0.03 +0.02 +0.02
+     growth Glenview (park failed)            5 of 5 businesses differ: -1.08 -1.15 -0.92 -1.09 -1.10
+     growth Ivy Hill                          3 of 5 businesses differ: +0.00 +0.00 -0.01 -0.01 -0.01
+     growth San Antonio                       9 of 10 businesses differ: +0.00 -0.03 -0.02 -0.03 -0.04 -0.03 -0.02 -0.01 -0.03 -0.03
+     log: initiative lift 0 / drag 34
+     log: housing motion eased pressure — Downtown -0.93, West Oakland -1.42
+     motion INIT-906 "West Oakland Homes": housing passed, fire 2 of 16, strength 0.95 → West Oakland
+     motion INIT-907 "Downtown Homes": housing passed, fire 2 of 16, strength 0.95 → Downtown
+     motion INIT-908 "Temescal Works": building passed, fire 2 of 20, strength 0.284 → Temescal
+     motion INIT-909 "Grand Lake Homes": housing failed, fire 2 of 16, strength -0.57 → Grand Lake
+     motion INIT-910 "KONO Works": building failed, fire 2 of 20, strength -0.576 → KONO
+     civicInitiativeEngine: INIT-903 motion lapsed: 4 ballot(s) in 7 Cycles (limit 6) -> resolved
+     rows: 901 passed/PASSED, 902 failed/FAILED, 903 resolved/LAPSED, 904 passed/PASSED, 905 passed/PASSED, 906 passed/PASSED, 907 passed/PASSED, 908 passed/PASSED, 909 failed/FAILED, 910 failed/FAILED
+  == fire 4 C122 | treasury motions − control -149652624 | Engine_Errors 15 / 12
+     HousingPressure, control → motions: Downtown 10 → 8.72 (housing passed) [growth, momentum 10]; West Oakland 10 → 7.23 (housing passed) [growth, momentum 10]; Rockridge 2 → 4.5 (event passed) [steady, momentum 5]; Piedmont Ave 1.5 → 0.5 (no motion) [growth, momentum 6] | Grand Lake 5 → 5
+     growth Baylight District                 8 of 12 businesses differ: +0.00 -0.05 -0.08 -0.06 +0.00 -0.07 -0.07 +0.00 +0.00 -0.03 -0.09 -0.06
+     growth Lake Merritt                      11 of 12 businesses differ: +0.00 -0.13 -0.08 -0.05 -0.04 -0.12 -0.08 -0.12 -0.11 -0.11 -0.12 -0.12
+     growth Temescal (building passed)        13 of 13 businesses differ: +0.31 +0.40 +0.41 +0.55 +0.76 +0.71 +0.58 +0.56 +0.71 +0.38 +0.74 +0.56 +0.47
+     growth West Oakland (housing passed)     25 of 28 businesses differ: +0.00 +0.78 +1.05 +0.90 +0.00 +0.87 +0.88 +0.85 +0.77 +0.65 +1.08 +0.48 +0.85 +0.70 +0.85 +0.70 +0.35 +0.17 +0.51 +0.70 +0.00 +0.20 +0.36 +0.15 +0.11 +0.12 +0.11 +0.12
+     growth Jack London                       11 of 16 businesses differ: +0.00 +0.00 -0.01 -0.02 -0.01 +0.00 +0.00 -0.02 -0.08 -0.07 -0.04 -0.08 +0.00 -0.08 -0.04 -0.08
+     growth Downtown (housing passed)         23 of 23 businesses differ: +0.39 +0.06 +0.27 +0.24 +0.22 +0.25 +0.19 +0.28 +0.28 +0.29 +0.37 +0.19 +0.13 +0.04 +0.12 +0.22 +0.22 +0.21 +0.22 +0.18 +0.05 +0.10 +0.19
+     growth Piedmont Ave                      15 of 16 businesses differ: +0.00 -0.09 -0.11 -0.19 -0.18 -0.07 -0.10 -0.10 -0.09 -0.07 -0.08 -0.16 -0.09 -0.09 -0.09 -0.08
+     growth Fruitvale (clinic passed)         16 of 16 businesses differ: +0.68 +0.85 +0.78 +0.85 +0.45 +0.59 +0.72 +0.53 +0.79 +0.67 +0.77 +0.75 +0.81 +0.74 +0.53 +0.45
+     growth East Oakland                      13 of 14 businesses differ: -0.05 -0.02 -0.03 -0.05 -0.07 -0.04 -0.05 -0.02 -0.05 -0.03 -0.04 -0.02 -0.05 +0.00
+     growth Uptown                            12 of 12 businesses differ: +0.04 +0.04 +0.01 +0.04 +0.04 +0.04 +0.04 +0.03 -0.06 +0.03 +0.04 +0.03
+     growth Chinatown                         12 of 12 businesses differ: +0.05 +0.05 +0.03 +0.03 +0.04 +0.04 +0.03 +0.04 +0.04 +0.04 +0.03 +0.02
+     growth Rockridge (event passed)          12 of 12 businesses differ: +1.17 +0.48 +1.10 +1.00 +0.63 +1.03 +1.07 +0.71 +0.64 +0.64 +0.61 +0.57
+     growth KONO (building failed)            11 of 11 businesses differ: -1.10 -1.02 -1.36 -1.19 -1.42 -1.25 -1.08 -1.10 -1.01 -1.02 -1.08
+     growth Adams Point                       5 of 9 businesses differ: +0.00 -0.01 -0.01 -0.01 -0.01 +0.00 -0.01 +0.00 +0.00
+     growth Dimond (shopping not held)        11 of 11 businesses differ: +0.14 +0.14 +0.13 +0.13 +0.13 +0.11 +0.13 +0.01 +0.12 +0.13 +0.14
+     growth Grand Lake (housing failed)       13 of 13 businesses differ: -0.74 -1.20 -1.51 -1.27 -0.85 -1.02 -1.42 -1.41 -1.51 -1.42 -1.51 -1.51 -0.68
+     growth Laurel (school passed)            12 of 12 businesses differ: +0.06 +0.73 +0.68 +0.74 +0.76 +0.67 +0.48 +0.05 +0.74 +0.74 +0.68 +0.48
+     growth Brooklyn                          10 of 10 businesses differ: -0.12 -0.11 -0.10 -0.12 -0.12 -0.10 -0.09 -0.06 -0.09 -0.11
+     growth Eastlake                          10 of 10 businesses differ: +0.08 +0.09 +0.06 +0.09 +0.08 +0.06 +0.03 +0.09 +0.06 +0.07
+     growth Glenview (park failed)            5 of 5 businesses differ: -1.46 -1.55 -1.27 -1.47 -1.51
+     growth Ivy Hill                          5 of 5 businesses differ: +0.08 +0.08 +0.06 +0.08 +0.06
+     growth San Antonio                       10 of 10 businesses differ: -0.05 -0.07 -0.05 -0.07 -0.08 -0.06 -0.04 -0.03 -0.07 -0.06
+     log: initiative lift 0 / drag 34
+     log: housing motion eased pressure — Downtown -1.28, West Oakland -1.35
+     motion INIT-906 "West Oakland Homes": housing passed, fire 3 of 16, strength 0.9 → West Oakland
+     motion INIT-907 "Downtown Homes": housing passed, fire 3 of 16, strength 0.9 → Downtown
+     motion INIT-908 "Temescal Works": building passed, fire 3 of 20, strength 0.272 → Temescal
+     motion INIT-909 "Grand Lake Homes": housing failed, fire 3 of 16, strength -0.54 → Grand Lake
+     motion INIT-910 "KONO Works": building failed, fire 3 of 20, strength -0.552 → KONO
+     rows: 901 resolved/PASSED, 902 failed/FAILED, 903 resolved/LAPSED, 904 passed/PASSED, 905 passed/PASSED, 906 passed/PASSED, 907 passed/PASSED, 908 passed/PASSED, 909 failed/FAILED, 910 failed/FAILED
+
+#3 M16 — the same ten motions with the ten approval sizes on, against them at 0
+  == fire 1 C119 | approval, sizes 0 → sizes on: MAYOR-01 56→56 (+0), D1 57→57 (+0), D2 61→63 (+2), D3 53→57 (+4), D4 50→51 (+1), D5 52→50 (-2), D6 58→55 (-3), D7 57→54 (-3), D8 58→54 (-4), D9 58→54 (-4)
+     working days on record for C118: POP-00034 Mon, POP-00502 Mon, POP-00044 Mon, POP-00141 Mon, POP-00142 Mon, POP-00041 Mon, POP-00143 Mon, POP-00504 Tue, POP-00503 Tue, POP-00042 Tue, POP-00036 Tue, POP-00040 Tue, POP-00037 Tue, POP-00136 Tue | holders {"MAYOR-01":"POP-00034","COUNCIL-D1":"POP-00501","COUNCIL-D2":"POP-00502","COUNCIL-D3":"POP-00503","COUNCIL-D4":"POP-00042","COUNCIL-D5":"POP-00043","COUNCIL-D6":"POP-00044","COUNCIL-D7":"POP-00504","COUNCIL-D8":"POP-00505","COUNCIL-D9":"POP-00506"}
+     MAYOR-01   expected  +0  got  +0   
+     COUNCIL-D1 expected  +0  got  +0   901 passed +2, no working day -2
+     COUNCIL-D2 expected  +2  got  +2   908 passed +2
+     COUNCIL-D3 expected  +4  got  +4   906 passed +2, 907 passed +2
+     COUNCIL-D4 expected  +1  got  +1   902 failed -1, 904 passed +2
+     COUNCIL-D5 expected  -2  got  -2   no ballot 903 -2, 905 passed +2, no working day -2
+     COUNCIL-D6 expected  -3  got  -3   no ballot 903 -2, 909 failed -1
+     COUNCIL-D7 expected  -3  got  -3   no ballot 903 -2, 910 failed -1
+     COUNCIL-D8 expected  -4  got  -4   no ballot 903 -2, no ballot 907 -2, idle -1, no working day -2, capped at -4
+     COUNCIL-D9 expected  -4  got  -4   no ballot 903 -2, no ballot 906 -2, no ballot 907 -2, idle -1, no working day -2, capped at -4
+     every seat moved by exactly what its record says
+     everything else at the vote fire: hood cells differing 0 | demographics same | treasury same | businesses same | motion rows same
+     Avery Santana (CITYWIDE): 66 → 56 (Δ-10) — level target 54 (mood +0.50 city) → -2
+     Denise Carter (D1): 59 → 57 (Δ-2) — Rockridge Night Market passed (+2) | no working day on record in Cycle 118 (-2) | level target 57 (mood +0.66 (district 0.81
+     Leonard Tran (D2): 64 → 63 (Δ-1) — Temescal Works passed (+2) | level target 58 (mood +0.59 (district 0.67
+     Ramon Vega (D4): 53 → 51 (Δ-2) — Glenview Pocket Park failed (-1) | Laurel School Wing passed (+2) | level target 47 (mood +0.31 (district 0.13
+     Janae Rivers (D5): 54 → 50 (Δ-4) — Fruitvale Clinic passed (+2) | no ballot on Dimond Shopping Arcade (-2) | no working day on record in Cycle 118 (-2) | level target 53 (mood +0.60 (district 0.70
+     Elliott Crane (D6): 59 → 55 (Δ-4) — Grand Lake Homes failed (-1) | no ballot on Dimond Shopping Arcade (-2) | level target 56 (mood +0.52 (district 0.54
+     Warren Ashford (D7): 58 → 54 (Δ-4) — KONO Works failed (-1) | no ballot on Dimond Shopping Arcade (-2) | level target 54 (mood +0.53 (district 0.55
+     Nina Chen (D8): 59 → 54 (Δ-5) — no ballot on Dimond Shopping Arcade (-2) | no ballot on Downtown Homes (-2) | nothing brought to the floor in 4 Cycles (-1) | no working day on record in Cycle 118 (-2) | not showing capped at -4 | level target 52 (mood +0.41 (district 0.31
+     Terrence Mobley (D9): 59 → 54 (Δ-5) — no ballot on Dimond Shopping Arcade (-2) | no ballot on West Oakland Homes (-2) | no ballot on Downtown Homes (-2) | nothing brought to the floor in 4 Cycles (-1) | no working day on record in Cycle 118 (-2) | not showing capped at -4 | level target 55 (mood +0.51 (district 0.52
+     the same lines in the sizes-0 run: 0
+  fire 2: snapshot missing
+  fire 3: snapshot missing
+  fire 4: snapshot missing

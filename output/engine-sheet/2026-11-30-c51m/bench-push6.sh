@@ -30,7 +30,7 @@ else grep -q "$MARK" "$W/stage/$MARKF" || { echo "the civic.51 block is not in t
 [ "$(tree "$W/stage" | wc -l)" = "$(wc -l < "$BASEMAN")" ] || { echo "file count differs from base — stop"; exit 1; }
 CHG=$(join -j 2 <(tree "$W/stage" | sort -k2) <(sort -k2 "$BASEMAN") | awk '$2 != $3' | wc -l)
 if [ "$SRC" = "$BASEC" ]; then [ "$CHG" = "0" ] || { echo "$CHG files changed on the base run — stop"; exit 1; }
-else [ "$CHG" = "9" ] || { echo "$CHG files changed vs base, expected nine — stop"; exit 1; }; fi
+else [ "$CHG" = "10" ] || { echo "$CHG files changed vs base, expected ten — stop"; exit 1; }; fi
 echo "$CHG file(s) changed vs stage 96"
 [ "$SRC" = "$BASEC" ] && MAN=$OUT/c51m-base.sha256; tree "$W/stage" > "$MAN"; echo "manifest written: $MAN"
 if [ "$DRY" = "--dry-run" ]; then echo "dry run: stopping before the push"; exit 0; fi

@@ -1,0 +1,32 @@
+◇ injected env (33) from ../.config/godworld/.env // tip: ⌘ enable debugging { debug: true }
+{
+ "label": "c51m-m18-motions-3",
+ "expect": 120,
+ "at": "2026-12-01T16:40:15.940Z",
+ "pre": {
+  "bench": 120,
+  "live": 118,
+  "ee": 11,
+  "rileyLast": 120,
+  "checkpoint": null
+ },
+ "wallS": 251,
+ "http": 200,
+ "resp": {
+  "ok": true,
+  "state": "done",
+  "ranMs": 243028,
+  "persistErrors": []
+ },
+ "post": {
+  "bench": 121,
+  "live": 118,
+  "ee": 12,
+  "rileyLast": 121,
+  "checkpoint": null
+ },
+ "newEE": [
+  "[121,\"Phase7-SeedClass\",\"engine.340: ripple kind housing-motion|housing-pressure/motion has no class rule in CONTRACT_SEED_CLASS — its seed written as texture\"]"
+ ],
+ "verdict": "PASS-WITH-NEW-EE (read them)"
+}

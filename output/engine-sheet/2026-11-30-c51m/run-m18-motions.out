@@ -1,0 +1,159 @@
+AIM = BENCH (script read the bench marker)
+== no push: bench code as it stands
+== sync from live
+Read-back verified. PropertiesService unchanged; verify the copied carry ring and any ghost recovery on the first fire.
+{"fireGuardMinutes":"0","cycleCountFormatted":"118","cycleCountIsNumber":true}
+clearfire 122: {"ok":true,"cleared":{"cycle":122,"state":"done"}}
+clearcheckpoint: {"ok":true,"cleared":null,"triggersDeleted":0}
+C118 map C118 | Engine_Errors 10 | treasury rows this cycle 4, balance 142011281
+  Rockridge {"Sentiment":0.05,"RetailVitality":13.9,"NightlifeProfile":1.18,"EventAttractiveness":20.97,"HousingPressure":4,"Trajectory":"growth","Momentum":6} school {"SchoolQualityIndex":8.33,"TeacherQuality":9.14,"Funding":15000,"Sick":97}
+  Glenview {"Sentiment":0.09,"RetailVitality":5.2,"NightlifeProfile":0.72,"EventAttractiveness":13.5,"HousingPressure":0,"Trajectory":"decay","Momentum":0} school {"SchoolQualityIndex":6.79,"TeacherQuality":6.89,"Funding":12000,"Sick":84}
+molds18: civicMold_housing=cost=40000000;run=16;sentiment=0.1;communityEngagement=0.06;housing=1.5 | civicMold_building=cost=80000000;run=20;retail=0.08;traffic=0.06;nightlife=0.04;sentiment=0.06;business=2
+seed: seeded 10 motion rows dated C119: INIT-901 event Rockridge VoteCycle 119; INIT-902 park Glenview VoteCycle 119; INIT-903 shopping Dimond VoteCycle 119; INIT-904 school Laurel VoteCycle 119; INIT-905 clinic Fruitvale VoteCycle 119; INIT-906 housing West Oakland VoteCycle 119; INIT-907 housing Downtown VoteCycle 119; INIT-908 building Temescal VoteCycle 119; INIT-909 housing Grand Lake VoteCycle 119; INIT-910 building KONO VoteCycle 119
+appended 5 to Edition_Coverage_Ratings; marked rows on the tab now 5
+appended 28 to Citizen_Media_Usage; marked rows on the tab now 28
+appended 2 to Oakland_Sports_Feed; marked rows on the tab now 2
+== fire 1 of 4: bench cycleCount 118
+fire C119 rc=0 "verdict": "PASS" "wallS": 267
+C119 map C119 | Engine_Errors 10 | treasury rows this cycle 3, balance 144652626
+  INIT-901 passed VoteCycle 119 Outcome PASSED paid -/- | Cycle 119: Passed 5-4. D1 yes, D2 yes, D3 yes, D4 yes, D5 yes, D6 no, D7 no, D8 no, D9 no.
+  INIT-902 failed VoteCycle 119 Outcome FAILED paid -/- | Cycle 119: Failed 4-5. D1 yes, D2 yes, D3 yes, D4 yes, D5 no, D6 no, D7 no, D8 no, D9 no.
+  INIT-903 pending-vote VoteCycle 119 Outcome - paid -/- | Cycle 119: vote not held — 4 ballot(s) cast, 5 needed. D1 yes, D2 yes, D3 yes, D4 no, D5 no-call, D6 no-call, 
+  INIT-904 passed VoteCycle 119 Outcome PASSED paid -/- | Cycle 119: Passed 9-0. D1 yes, D2 yes, D3 yes, D4 yes, D5 yes, D6 yes, D7 yes, D8 yes, D9 yes.
+  INIT-905 passed VoteCycle 119 Outcome PASSED paid -/- | Cycle 119: Passed 7-2. D1 yes, D2 yes, D3 yes, D4 yes, D5 yes, D6 yes, D7 yes, D8 no, D9 no.
+  INIT-906 passed VoteCycle 119 Outcome PASSED paid -/- | Cycle 119: Passed 6-2. D1 yes, D2 yes, D3 yes, D4 yes, D5 yes, D6 yes, D7 no, D8 no, D9 no-call.
+  INIT-907 passed VoteCycle 119 Outcome PASSED paid -/- | Cycle 119: Passed 5-2. D1 yes, D2 yes, D3 yes, D4 yes, D5 yes, D6 no, D7 no, D8 no-call, D9 no-call.
+  INIT-908 passed VoteCycle 119 Outcome PASSED paid -/- | Cycle 119: Passed 8-1. D1 yes, D2 yes, D3 yes, D4 yes, D5 yes, D6 yes, D7 yes, D8 yes, D9 no.
+  INIT-909 failed VoteCycle 119 Outcome FAILED paid -/- | Cycle 119: Failed 3-6. D1 yes, D2 yes, D3 yes, D4 no, D5 no, D6 no, D7 no, D8 no, D9 no.
+  INIT-910 failed VoteCycle 119 Outcome FAILED paid -/- | Cycle 119: Failed 2-7. D1 yes, D2 yes, D3 no, D4 no, D5 no, D6 no, D7 no, D8 no, D9 no.
+  Rockridge {"Sentiment":0.14,"RetailVitality":14.14,"NightlifeProfile":1.1,"EventAttractiveness":9.58,"HousingPressure":3.5,"Trajectory":"steady","Momentum":5} school {"SchoolQualityIndex":8.29,"TeacherQuality":9.15,"Funding":15000,"Sick":94}
+  Glenview {"Sentiment":-0.05,"RetailVitality":5.02,"NightlifeProfile":0.76,"EventAttractiveness":6.5,"HousingPressure":0,"Trajectory":"decay","Momentum":0} school {"SchoolQualityIndex":6.77,"TeacherQuality":6.88,"Funding":12000,"Sick":82}
+  Dimond {"Sentiment":-0.06,"RetailVitality":6.51,"NightlifeProfile":0.84,"EventAttractiveness":7.25,"HousingPressure":0,"Trajectory":"decay","Momentum":0} school {"SchoolQualityIndex":6.81,"TeacherQuality":6.88,"Funding":12000,"Sick":86}
+  Laurel {"Sentiment":0,"RetailVitality":8.42,"NightlifeProfile":0.85,"EventAttractiveness":9.25,"HousingPressure":0,"Trajectory":"decay","Momentum":0} school {"SchoolQualityIndex":7.89,"TeacherQuality":7.88,"Funding":13000,"Sick":101}
+  Fruitvale {"Sentiment":0.14,"RetailVitality":16.71,"NightlifeProfile":1.27,"EventAttractiveness":10.54,"HousingPressure":10,"Trajectory":"growth","Momentum":10} school {"SchoolQualityIndex":7.02,"TeacherQuality":7.88,"Funding":13000,"Sick":105}
+  log: civic.51 config ready: seeded 23 row(s)
+  log: applyInitiativeImplementationEffects_: engine.132 health relief from "Temescal Community Health Center" intensity 0.9 -> Temescal
+  log: applyNeighborhoodEffectsFold_: initiative → 7 hood(s), approval (cycle 118 carry) → 22 hood(s)
+  log: civicInitiativeEngine: INIT-901 motion PASSED 5-4 by recorded ballots
+  log: civicInitiativeEngine: INIT-902 motion FAILED 4-5 by recorded ballots
+  log: civicInitiativeEngine: INIT-903 motion not held: 4 ballot(s), 5 needed
+  log: civicInitiativeEngine: INIT-904 motion PASSED 9-0 by recorded ballots
+  log: civicInitiativeEngine: INIT-905 motion PASSED 7-2 by recorded ballots
+  log: civicInitiativeEngine: INIT-906 motion PASSED 6-2 by recorded ballots
+  log: civicInitiativeEngine: INIT-907 motion PASSED 5-2 by recorded ballots
+  log: civicInitiativeEngine: INIT-908 motion PASSED 8-1 by recorded ballots
+  log: civicInitiativeEngine: INIT-909 motion FAILED 3-6 by recorded ballots
+  log: civicInitiativeEngine: INIT-910 motion FAILED 2-7 by recorded ballots
+  log: applyBusinessDynamics_ engine.96:292 businesses, 292 drifted, 71 in distress, 3 disrupted, 0 under success pressure, 16 shed, 0 closing now, 0 winding down, mayor 66, initiative lift 0 / drag 5, ship shipping_slowdown peak on 292, game-week bars 63 at -0.01pp
+  silence lines: 1 (naming INIT-90x / a bench motion: 0)
+appended 5 to Edition_Coverage_Ratings; marked rows on the tab now 10
+appended 34 to Citizen_Media_Usage; marked rows on the tab now 62
+appended 2 to Oakland_Sports_Feed; marked rows on the tab now 4
+== fire 2 of 4: bench cycleCount 119
+fire C120 rc=2 "verdict": "PASS-WITH-NEW-EE (read them)" "wallS": 261
+C120 map C120 | Engine_Errors 11 | treasury rows this cycle 13, balance 354684620
+  INIT-901 passed VoteCycle 119 Outcome PASSED paid 1000000/1000000 | Cycle 119: Passed 5-4. D1 yes, D2 yes, D3 yes, D4 yes, D5 yes, D6 no, D7 no, D8 no, D9 no.
+  INIT-902 failed VoteCycle 119 Outcome FAILED paid -/- | Cycle 119: Failed 4-5. D1 yes, D2 yes, D3 yes, D4 yes, D5 no, D6 no, D7 no, D8 no, D9 no.
+  INIT-903 pending-vote VoteCycle 119 Outcome - paid -/- | Cycle 119: vote not held — 4 ballot(s) cast, 5 needed. D1 yes, D2 yes, D3 yes, D4 no, D5 no-call, D6 no-call, 
+  INIT-904 passed VoteCycle 119 Outcome PASSED paid 20000000/20000000 | Cycle 119: Passed 9-0. D1 yes, D2 yes, D3 yes, D4 yes, D5 yes, D6 yes, D7 yes, D8 yes, D9 yes.
+  INIT-905 passed VoteCycle 119 Outcome PASSED paid 25000000/25000000 | Cycle 119: Passed 7-2. D1 yes, D2 yes, D3 yes, D4 yes, D5 yes, D6 yes, D7 yes, D8 no, D9 no.
+  INIT-906 passed VoteCycle 119 Outcome PASSED paid 40000000/40000000 | Cycle 119: Passed 6-2. D1 yes, D2 yes, D3 yes, D4 yes, D5 yes, D6 yes, D7 no, D8 no, D9 no-call.
+  INIT-907 passed VoteCycle 119 Outcome PASSED paid 40000000/40000000 | Cycle 119: Passed 5-2. D1 yes, D2 yes, D3 yes, D4 yes, D5 yes, D6 no, D7 no, D8 no-call, D9 no-call.
+  INIT-908 passed VoteCycle 119 Outcome PASSED paid 23652626/80000000 | Cycle 119: Passed 8-1. D1 yes, D2 yes, D3 yes, D4 yes, D5 yes, D6 yes, D7 yes, D8 yes, D9 no.
+  INIT-909 failed VoteCycle 119 Outcome FAILED paid -/- | Cycle 119: Failed 3-6. D1 yes, D2 yes, D3 yes, D4 no, D5 no, D6 no, D7 no, D8 no, D9 no.
+  INIT-910 failed VoteCycle 119 Outcome FAILED paid -/- | Cycle 119: Failed 2-7. D1 yes, D2 yes, D3 no, D4 no, D5 no, D6 no, D7 no, D8 no, D9 no.
+  Rockridge {"Sentiment":0.14,"RetailVitality":13.41,"NightlifeProfile":1.01,"EventAttractiveness":9.83,"HousingPressure":3,"Trajectory":"steady","Momentum":5} school {"SchoolQualityIndex":8.26,"TeacherQuality":9.16,"Funding":15000,"Sick":95}
+  Glenview {"Sentiment":-0.23,"RetailVitality":6.6,"NightlifeProfile":0.67,"EventAttractiveness":6.25,"HousingPressure":0,"Trajectory":"decay","Momentum":0} school {"SchoolQualityIndex":6.75,"TeacherQuality":6.87,"Funding":12000,"Sick":82}
+  Dimond {"Sentiment":-0.03,"RetailVitality":6.61,"NightlifeProfile":0.83,"EventAttractiveness":8.75,"HousingPressure":0,"Trajectory":"decay","Momentum":0} school {"SchoolQualityIndex":6.8,"TeacherQuality":6.87,"Funding":12000,"Sick":85}
+  Laurel {"Sentiment":-0.14,"RetailVitality":5.98,"NightlifeProfile":0.88,"EventAttractiveness":9.63,"HousingPressure":0,"Trajectory":"decay","Momentum":0} school {"SchoolQualityIndex":7.93,"TeacherQuality":7.9,"Funding":13260,"Sick":101}
+  Fruitvale {"Sentiment":0.15,"RetailVitality":17.06,"NightlifeProfile":1.18,"EventAttractiveness":11.45,"HousingPressure":10,"Trajectory":"growth","Momentum":10} school {"SchoolQualityIndex":6.93,"TeacherQuality":7.87,"Funding":13000,"Sick":100}
+  log: civic.51 config ready: seeded 0 row(s)
+  log: motion INIT-901 "Rockridge Night Market": event passed, fire 1 of 3, strength 1 → Rockridge
+  log: motion INIT-902 "Glenview Pocket Park": park failed, fire 1 of 12, strength -0.6 → Glenview
+  log: motion INIT-904 "Laurel School Wing": school passed, fire 1 of 16, strength 1 → Laurel
+  log: motion INIT-905 "Fruitvale Clinic": clinic passed, fire 1 of 16, strength 1 → Fruitvale
+  log: motion INIT-906 "West Oakland Homes": housing passed, fire 1 of 16, strength 1 → West Oakland
+  log: motion INIT-907 "Downtown Homes": housing passed, fire 1 of 16, strength 1 → Downtown
+  log: motion INIT-908 "Temescal Works": building passed, fire 1 of 20, strength 0.296 → Temescal
+  log: motion INIT-909 "Grand Lake Homes": housing failed, fire 1 of 16, strength -0.6 → Grand Lake
+  log: motion INIT-910 "KONO Works": building failed, fire 1 of 20, strength -0.6 → KONO
+  log: applyInitiativeImplementationEffects_: engine.132 health relief from "Temescal Community Health Center" intensity 0.9 -> Temescal
+  log: applyInitiativeImplementationEffects_: engine.132 health relief from "Fruitvale Clinic" intensity 0.6 -> Fruitvale
+  log: applyNeighborhoodEffectsFold_: initiative → 12 hood(s), approval (cycle 119 carry) → 22 hood(s)
+  log: civicInitiativeEngine: INIT-903 motion not held: 4 ballot(s), 5 needed
+  silence lines: 1 (naming INIT-90x / a bench motion: 0)
+appended 5 to Edition_Coverage_Ratings; marked rows on the tab now 15
+appended 34 to Citizen_Media_Usage; marked rows on the tab now 96
+appended 2 to Oakland_Sports_Feed; marked rows on the tab now 6
+== fire 3 of 4: bench cycleCount 120
+fire C121 rc=2 "verdict": "PASS-WITH-NEW-EE (read them)" "wallS": 251
+C121 map C121 | Engine_Errors 12 | treasury rows this cycle 1, balance 354827038
+  INIT-901 passed VoteCycle 119 Outcome PASSED paid 1000000/1000000 | Cycle 119: Passed 5-4. D1 yes, D2 yes, D3 yes, D4 yes, D5 yes, D6 no, D7 no, D8 no, D9 no.
+  INIT-902 failed VoteCycle 119 Outcome FAILED paid -/- | Cycle 119: Failed 4-5. D1 yes, D2 yes, D3 yes, D4 yes, D5 no, D6 no, D7 no, D8 no, D9 no.
+  INIT-903 resolved VoteCycle 119 Outcome LAPSED paid -/- | Cycle 121: off the floor without a vote — 4 ballot(s) cast in 7 Cycles, 5 needed. D1 yes, D2 yes, D3 yes, D4 n
+  INIT-904 passed VoteCycle 119 Outcome PASSED paid 20000000/20000000 | Cycle 119: Passed 9-0. D1 yes, D2 yes, D3 yes, D4 yes, D5 yes, D6 yes, D7 yes, D8 yes, D9 yes.
+  INIT-905 passed VoteCycle 119 Outcome PASSED paid 25000000/25000000 | Cycle 119: Passed 7-2. D1 yes, D2 yes, D3 yes, D4 yes, D5 yes, D6 yes, D7 yes, D8 no, D9 no.
+  INIT-906 passed VoteCycle 119 Outcome PASSED paid 40000000/40000000 | Cycle 119: Passed 6-2. D1 yes, D2 yes, D3 yes, D4 yes, D5 yes, D6 yes, D7 no, D8 no, D9 no-call.
+  INIT-907 passed VoteCycle 119 Outcome PASSED paid 40000000/40000000 | Cycle 119: Passed 5-2. D1 yes, D2 yes, D3 yes, D4 yes, D5 yes, D6 no, D7 no, D8 no-call, D9 no-call.
+  INIT-908 passed VoteCycle 119 Outcome PASSED paid 23652626/80000000 | Cycle 119: Passed 8-1. D1 yes, D2 yes, D3 yes, D4 yes, D5 yes, D6 yes, D7 yes, D8 yes, D9 no.
+  INIT-909 failed VoteCycle 119 Outcome FAILED paid -/- | Cycle 119: Failed 3-6. D1 yes, D2 yes, D3 yes, D4 no, D5 no, D6 no, D7 no, D8 no, D9 no.
+  INIT-910 failed VoteCycle 119 Outcome FAILED paid -/- | Cycle 119: Failed 2-7. D1 yes, D2 yes, D3 no, D4 no, D5 no, D6 no, D7 no, D8 no, D9 no.
+  Rockridge {"Sentiment":0.05,"RetailVitality":13.81,"NightlifeProfile":0.99,"EventAttractiveness":11.7,"HousingPressure":3.5,"Trajectory":"growth","Momentum":6} school {"SchoolQualityIndex":8.24,"TeacherQuality":9.17,"Funding":15000,"Sick":92}
+  Glenview {"Sentiment":-0.22,"RetailVitality":5.86,"NightlifeProfile":0.67,"EventAttractiveness":7.5,"HousingPressure":0,"Trajectory":"decay","Momentum":0} school {"SchoolQualityIndex":6.73,"TeacherQuality":6.86,"Funding":12000,"Sick":81}
+  Dimond {"Sentiment":-0.01,"RetailVitality":7.69,"NightlifeProfile":0.87,"EventAttractiveness":9.5,"HousingPressure":0,"Trajectory":"decay","Momentum":0} school {"SchoolQualityIndex":6.79,"TeacherQuality":6.86,"Funding":12000,"Sick":85}
+  Laurel {"Sentiment":-0.06,"RetailVitality":6.32,"NightlifeProfile":0.98,"EventAttractiveness":10.77,"HousingPressure":0,"Trajectory":"decay","Momentum":0} school {"SchoolQualityIndex":7.97,"TeacherQuality":7.92,"Funding":13525,"Sick":100}
+  Fruitvale {"Sentiment":0.22,"RetailVitality":16.01,"NightlifeProfile":1.07,"EventAttractiveness":13.62,"HousingPressure":10,"Trajectory":"growth","Momentum":10} school {"SchoolQualityIndex":6.84,"TeacherQuality":7.86,"Funding":13000,"Sick":97}
+  log: civic.51 config ready: seeded 0 row(s)
+  log: motion INIT-901 "Rockridge Night Market": event passed, fire 2 of 3, strength 0.733 → Rockridge
+  log: motion INIT-902 "Glenview Pocket Park": park failed, fire 2 of 12, strength -0.56 → Glenview
+  log: motion INIT-904 "Laurel School Wing": school passed, fire 2 of 16, strength 0.95 → Laurel
+  log: motion INIT-905 "Fruitvale Clinic": clinic passed, fire 2 of 16, strength 0.95 → Fruitvale
+  log: motion INIT-906 "West Oakland Homes": housing passed, fire 2 of 16, strength 0.95 → West Oakland
+  log: motion INIT-907 "Downtown Homes": housing passed, fire 2 of 16, strength 0.95 → Downtown
+  log: motion INIT-908 "Temescal Works": building passed, fire 2 of 20, strength 0.284 → Temescal
+  log: motion INIT-909 "Grand Lake Homes": housing failed, fire 2 of 16, strength -0.57 → Grand Lake
+  log: motion INIT-910 "KONO Works": building failed, fire 2 of 20, strength -0.576 → KONO
+  log: applyInitiativeImplementationEffects_: engine.132 health relief from "Temescal Community Health Center" intensity 0.9 -> Temescal
+  log: applyInitiativeImplementationEffects_: engine.132 health relief from "Fruitvale Clinic" intensity 0.57 -> Fruitvale
+  log: applyNeighborhoodEffectsFold_: initiative → 12 hood(s), approval (cycle 120 carry) → 22 hood(s)
+  log: civicInitiativeEngine: INIT-903 motion lapsed: 4 ballot(s) in 7 Cycles (limit 6) -> resolved
+  silence lines: 1 (naming INIT-90x / a bench motion: 0)
+appended 5 to Edition_Coverage_Ratings; marked rows on the tab now 20
+appended 34 to Citizen_Media_Usage; marked rows on the tab now 130
+appended 2 to Oakland_Sports_Feed; marked rows on the tab now 8
+== fire 4 of 4: bench cycleCount 121
+fire C122 rc=2 "verdict": "HALT" "wallS": 206
+fire C122 checkpointed and resumed: the sheet reads C122
+C122 map C122 | Engine_Errors 15 | treasury rows this cycle 2, balance 354961371
+  INIT-901 resolved VoteCycle 119 Outcome PASSED paid 1000000/1000000 | Cycle 122: its 3-Cycle run is over.
+  INIT-902 failed VoteCycle 119 Outcome FAILED paid -/- | Cycle 119: Failed 4-5. D1 yes, D2 yes, D3 yes, D4 yes, D5 no, D6 no, D7 no, D8 no, D9 no.
+  INIT-903 resolved VoteCycle 119 Outcome LAPSED paid -/- | Cycle 121: off the floor without a vote — 4 ballot(s) cast in 7 Cycles, 5 needed. D1 yes, D2 yes, D3 yes, D4 n
+  INIT-904 passed VoteCycle 119 Outcome PASSED paid 20000000/20000000 | Cycle 119: Passed 9-0. D1 yes, D2 yes, D3 yes, D4 yes, D5 yes, D6 yes, D7 yes, D8 yes, D9 yes.
+  INIT-905 passed VoteCycle 119 Outcome PASSED paid 25000000/25000000 | Cycle 119: Passed 7-2. D1 yes, D2 yes, D3 yes, D4 yes, D5 yes, D6 yes, D7 yes, D8 no, D9 no.
+  INIT-906 passed VoteCycle 119 Outcome PASSED paid 40000000/40000000 | Cycle 119: Passed 6-2. D1 yes, D2 yes, D3 yes, D4 yes, D5 yes, D6 yes, D7 no, D8 no, D9 no-call.
+  INIT-907 passed VoteCycle 119 Outcome PASSED paid 40000000/40000000 | Cycle 119: Passed 5-2. D1 yes, D2 yes, D3 yes, D4 yes, D5 yes, D6 no, D7 no, D8 no-call, D9 no-call.
+  INIT-908 passed VoteCycle 119 Outcome PASSED paid 23652626/80000000 | Cycle 119: Passed 8-1. D1 yes, D2 yes, D3 yes, D4 yes, D5 yes, D6 yes, D7 yes, D8 yes, D9 no.
+  INIT-909 failed VoteCycle 119 Outcome FAILED paid -/- | Cycle 119: Failed 3-6. D1 yes, D2 yes, D3 yes, D4 no, D5 no, D6 no, D7 no, D8 no, D9 no.
+  INIT-910 failed VoteCycle 119 Outcome FAILED paid -/- | Cycle 119: Failed 2-7. D1 yes, D2 yes, D3 no, D4 no, D5 no, D6 no, D7 no, D8 no, D9 no.
+  Rockridge {"Sentiment":0.13,"RetailVitality":15.36,"NightlifeProfile":1.01,"EventAttractiveness":20.26,"HousingPressure":4.5,"Trajectory":"growth","Momentum":7} school {"SchoolQualityIndex":8.21,"TeacherQuality":9.18,"Funding":15000,"Sick":93}
+  Glenview {"Sentiment":-0.08,"RetailVitality":6.29,"NightlifeProfile":0.7,"EventAttractiveness":13,"HousingPressure":0,"Trajectory":"decay","Momentum":0} school {"SchoolQualityIndex":6.71,"TeacherQuality":6.85,"Funding":12000,"Sick":82}
+  Dimond {"Sentiment":0.02,"RetailVitality":8.16,"NightlifeProfile":0.94,"EventAttractiveness":15,"HousingPressure":0,"Trajectory":"decay","Momentum":0} school {"SchoolQualityIndex":6.78,"TeacherQuality":6.85,"Funding":12000,"Sick":87}
+  Laurel {"Sentiment":0.02,"RetailVitality":6.66,"NightlifeProfile":0.86,"EventAttractiveness":18.92,"HousingPressure":0,"Trajectory":"decay","Momentum":0} school {"SchoolQualityIndex":8.02,"TeacherQuality":7.95,"Funding":13796,"Sick":99}
+  Fruitvale {"Sentiment":0.32,"RetailVitality":17.02,"NightlifeProfile":1.07,"EventAttractiveness":22.52,"HousingPressure":10,"Trajectory":"growth","Momentum":10} school {"SchoolQualityIndex":6.75,"TeacherQuality":7.85,"Funding":13000,"Sick":94}
+  log: civic.51 config ready: seeded 0 row(s)
+  log: motion INIT-901 "Rockridge Night Market": event passed, fire 3 of 3, strength 0.467 → Rockridge
+  log: motion INIT-902 "Glenview Pocket Park": park failed, fire 3 of 12, strength -0.52 → Glenview
+  log: motion INIT-904 "Laurel School Wing": school passed, fire 3 of 16, strength 0.9 → Laurel
+  log: motion INIT-905 "Fruitvale Clinic": clinic passed, fire 3 of 16, strength 0.9 → Fruitvale
+  log: motion INIT-906 "West Oakland Homes": housing passed, fire 3 of 16, strength 0.9 → West Oakland
+  log: motion INIT-907 "Downtown Homes": housing passed, fire 3 of 16, strength 0.9 → Downtown
+  log: motion INIT-908 "Temescal Works": building passed, fire 3 of 20, strength 0.272 → Temescal
+  log: motion INIT-909 "Grand Lake Homes": housing failed, fire 3 of 16, strength -0.54 → Grand Lake
+  log: motion INIT-910 "KONO Works": building failed, fire 3 of 20, strength -0.552 → KONO
+  log: applyInitiativeImplementationEffects_: engine.132 health relief from "Temescal Community Health Center" intensity 0.9 -> Temescal
+  log: applyInitiativeImplementationEffects_: engine.132 health relief from "Fruitvale Clinic" intensity 0.54 -> Fruitvale
+  log: applyNeighborhoodEffectsFold_: initiative → 12 hood(s), approval (cycle 121 carry) → 22 hood(s)
+  log: civicInitiativeEngine: INIT-901 motion run over (passed at C119, run 3) -> resolved
+  silence lines: 1 (naming INIT-90x / a bench motion: 0)
+== final sync from live
+Read-back verified. PropertiesService unchanged; verify the copied carry ring and any ghost recovery on the first fire.

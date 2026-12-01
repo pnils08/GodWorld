@@ -129,6 +129,11 @@ t('the pack menu: molds for a district seat when the floor is open, the old cate
   const officeMap = { offices: seats };
   const quiet = () => {};
 
+  await tA('a sheet with no civic.51 rows yet is a closed floor, not a fault', async () => {
+    const bare = Object.assign({}, sheets, { async getSheetData(tab) { return tab === 'World_Config' ? [['Key', 'Value'], ['cycleCount', 119]] : tracker; } });
+    const r = await floor.run({ cycle: 119, apply: true, sheets: bare, civic, callModel, officeMap, root, log: quiet });
+    assert.strictEqual(r.on, false); assert.strictEqual(calls, 0);
+  });
   await tA('closed when civicMotionsOn is 0', async () => {
     const r = await floor.run({ cycle: 119, apply: true, sheets, civic, callModel, officeMap, root, log: quiet });
     assert.strictEqual(r.on, false); assert.strictEqual(calls, 0); assert.strictEqual(tracker.length, 2);

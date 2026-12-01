@@ -11,13 +11,14 @@ const s = v => String(v == null ? '' : v).trim();
 const MODE = process.argv[2];
 const B = (y, n, x) => { const o = {}; let k = 1; for (let i = 0; i < y; i++) o['COUNCIL-D' + k++] = 'YES'; for (let i = 0; i < n; i++) o['COUNCIL-D' + k++] = 'NO'; for (let i = 0; i < (x || 0); i++) o['COUNCIL-D' + k++] = 'NO-CALL'; return JSON.stringify(o); };
 (async () => {
-  if (sheets.getSpreadsheetId() !== BENCH) throw new Error('aim is not the bench');
+  if (process.env.GODWORLD_SHEET_ID !== BENCH) throw new Error('aim is not the bench');
+  const title = (await sheets.getSheetData('World_Config')).find(r => r[0] === 'cycleCount'); if (!title) throw new Error('no cycleCount on the target');
   const cyc = Number(((await sheets.getSheetData('World_Config')).find(r => r[0] === 'cycleCount') || [])[1]);
   if (MODE === 'seed') {
     let raw = await sheets.getRawSheetData('Initiative_Tracker'); let head = raw[0].map(s);
     if (head.indexOf('InitiativeID') !== 0) throw new Error('tracker header not as expected');
     const need = ['Ballots', 'Mold'].filter(h => head.indexOf(h) < 0);
-    if (need.length) { await sheets.appendColumns('Initiative_Tracker', 1, head.length + 1, need); raw = await sheets.getRawSheetData('Initiative_Tracker'); head = raw[0].map(s); }
+    if (need.length) { await sheets.resizeSheet('Initiative_Tracker', head.length + need.length, null); await sheets.appendColumns('Initiative_Tracker', 1, head.length + 1, need); raw = await sheets.getRawSheetData('Initiative_Tracker'); head = raw[0].map(s); }
     if (raw.some(r => /^INIT-90[1-4]$/.test(s(r[0])))) throw new Error('bench motion rows already there — sync first');
     const F = cyc + 1;
     const mk = (id, name, mold, hood, office, ballots) => { const o = {}; head.forEach(h => { o[h] = ''; });

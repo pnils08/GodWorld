@@ -10,7 +10,7 @@
 // Typed checks only — a mold that exists, hoods inside the proposer's district, one row per office + Cycle +
 // name. No clerk, no sanity read, no note text: nothing here rides the Sunday close (plan §agy's read folded).
 // A week with nothing on the floor makes no model call and no write.
-//   node scripts/civicFloor.js --cycle N [--apply] [--no-calls] [--sheet-id <id>]
+//   node scripts/civicFloor.js --cycle N [--apply] [--no-calls] [--sheet-id <id>] [--root <dir holding output/cron-civic>]
 const fs = require('fs');
 const path = require('path');
 const ROOT = path.join(__dirname, '..');
@@ -132,6 +132,9 @@ async function run(opts) {
   const seats = councilSeats(officeMap);
 
   const cfgRows = await sheets.getSheetData('World_Config');
+  // the switch is read before the molds: a sheet the engine has not seeded yet (no civic.51 rows) is a closed floor, not a fault
+  const switchRow = cfgRows.find(r => r[0] === 'civicMotionsOn');
+  if (!opts.force && !(switchRow && Number(switchRow[1]) === 1)) { log('civicMotionsOn is not 1 on World_Config — the floor is closed. Nothing done.'); return { on: false }; }
   const moldCfg = moldsFromConfigRows(cfgRows);
   if (!moldCfg.on && !opts.force) { log('civicMotionsOn is not 1 on World_Config — the floor is closed. Nothing done.'); return { on: false }; }
   const liveCycle = Number((cfgRows.find(r => r[0] === 'cycleCount') || [])[1]);
@@ -246,7 +249,7 @@ if (require.main === module) {
   const arg = (k, d) => { const i = argv.indexOf(k); return i >= 0 ? argv[i + 1] : d; };
   const sid = arg('--sheet-id', null);
   if (sid) process.env.GODWORLD_SHEET_ID = sid;   // after lib/env (DEPLOY.md trap 2b)
-  run({ cycle: arg('--cycle', null), apply: argv.includes('--apply'), noCalls: argv.includes('--no-calls'), force: argv.includes('--force'), sheets: require('../lib/sheets') })
+  run({ root: arg('--root', undefined), cycle: arg('--cycle', null), apply: argv.includes('--apply'), noCalls: argv.includes('--no-calls'), force: argv.includes('--force'), sheets: require('../lib/sheets') })
     .then(r => { console.log(JSON.stringify({ on: r.on, items: r.items || 0, asked: r.asked || 0, written: r.written || 0, dry: !!r.dry })); })
     .catch(e => { console.error('civicFloor failed: ' + e.message); process.exit(1); });
 }

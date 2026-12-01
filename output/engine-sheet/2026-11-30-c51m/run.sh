@@ -16,8 +16,8 @@ DOOR=$(node $O/2026-10-30-e317-door.js bench 2>&1 | q | tail -1)
 RC=$(echo "$DOOR" | grep -o '"record":{"cycle":[0-9]*' | grep -o '[0-9]*$'); [ -n "$RC" ] && echo "clearfire $RC: $(node $O/2026-10-19-benchclear.js $RC 2>&1 | q | tail -1)"
 echo "clearcheckpoint: $(node $O/2026-11-05-e330-bench.js clearcp 2>&1 | q | tail -1)"
 sleep 75
-node $D/read.js snap "$LABEL-before" 2>&1 | q | head -3
-[ "$LABEL" = motions ] && { echo "seed: $(node $D/read.js seed 2>&1 | q | tail -1)"; sleep 20; }
+node $D/read.js snap "$LABEL-before" 2>&1 | q | head -3; [ ${PIPESTATUS[0]} -eq 0 ] || { echo "HALT snapshot script"; exit 6; }
+if [ "$LABEL" = motions ]; then SEED=$(node $D/read.js seed 2>&1 | q | tail -1); echo "seed: $SEED"; echo "$SEED" | grep -q "^seeded 4 motion rows" || { echo "HALT seed"; exit 6; }; sleep 20; fi
 CHK=0
 for i in $(seq 1 "$N"); do
   node scripts/seedSandboxFeeds.js --sheet-id $B --apply 2>&1 | q | grep -E "^(appended|CHECK)"

@@ -1,0 +1,43 @@
+{
+ "benchCycle": 121,
+ "cycles": [
+  {
+   "cycle": 116,
+   "allRows": 13,
+   "oariVan": {}
+  },
+  {
+   "cycle": 117,
+   "allRows": 15,
+   "oariVan": {
+    "West Oakland / deescalated": 1
+   }
+  },
+  {
+   "cycle": 118,
+   "allRows": 7,
+   "oariVan": {
+    "Fruitvale / welfare_check": 1
+   }
+  },
+  {
+   "cycle": 119,
+   "allRows": 7,
+   "oariVan": {}
+  },
+  {
+   "cycle": 120,
+   "allRows": 15,
+   "oariVan": {
+    "East Oakland / welfare_check": 1
+   }
+  },
+  {
+   "cycle": 121,
+   "allRows": 3,
+   "oariVan": {
+    "East Oakland / welfare_check": 1
+   }
+  }
+ ]
+}

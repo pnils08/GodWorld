@@ -583,17 +583,19 @@ console.log('Test 6: mergeStorylineLedger');
       r('dg', 'Nia', 'undocked-digest'), r('bz', 'Jordan', 'business'), r('ci2', 'Lila', 'civic')];
     const f = S.fillFormat(week, 9);
     const slot = n => (f.slots.find(x => x.slot === n) || {}).stem;
-    assert('format: the five named slots take the best of their own kind', slot('civic') === 'ci1' && slot('sports') === 'sp1' && slot('lives') === 'lv1' && slot('culture') === 'cu1');
+    assert('format: the named slots take the best of their own kind, sports twice', slot('civic') === 'ci1' && slot('lives') === 'lv1' && slot('culture') === 'cu1' &&
+      f.slots.filter(x => x.slot === 'sports').map(x => x.stem).join() === 'sp1,sp2');
+    assert('format: the paper prints in his order — civic, culture, sports, sports, undocked, lives, then open', f.slots.map(x => x.slot).join() === 'civic,culture,sports,sports,undocked,lives,open,open,open');
     assert('format: the weekly digest holds the UNDOCKED slot over a better-placed daily', slot('undocked') === 'dg');
-    assert('format: four open slots in ranked order, one slot per reporter',
-      f.slots.filter(x => x.slot === 'open').map(x => x.stem).join() === 'sp2,cu2,sp3,bz' && !f.selected.includes('lv2') && !f.selected.includes('ud1'));
+    assert('format: three open slots in ranked order, one slot per reporter',
+      f.slots.filter(x => x.slot === 'open').map(x => x.stem).join() === 'cu2,sp3,bz' && !f.selected.includes('lv2') && !f.selected.includes('ud1'));
     assert('format: nine, no stem twice', f.selected.length === 9 && new Set(f.selected).size === 9);
     assert('format: no digest → the best daily', S.fillFormat(week.filter(x => x.stem !== 'dg'), 9).slots.find(x => x.slot === 'undocked').stem === 'ud1');
     assert('format: a named slot with nothing eligible becomes an open one',
-      S.fillFormat([r('a', 'A', 'civic'), r('t', 'T', 'culture', 'tamsin-pruitt'), r('c', 'C', 'culture'), r('d', 'D', 'business')], 4).slots.map(x => x.slot).join() === 'civic,lives,culture,open');
+      S.fillFormat([r('a', 'A', 'civic'), r('t', 'T', 'culture', 'tamsin-pruitt'), r('c', 'C', 'culture'), r('d', 'D', 'business')], 4).slots.map(x => x.slot).join() === 'civic,culture,lives,open');
     assert('format: a short week prints what it has, a second piece from one reporter last',
       JSON.stringify(S.fillFormat([r('a', 'A', 'civic'), r('b', 'A', 'civic')], 9).slots) === JSON.stringify([{ slot: 'civic', stem: 'a' }, { slot: 'open', stem: 'b' }]));
-    assert('format: the paper stops at top', S.fillFormat(week, 2).selected.join() === 'ci1,sp1');
+    assert('format: the paper stops at top', S.fillFormat(week, 2).selected.join() === 'ci1,cu1');
     const long = 'x'.repeat(5000) + '\n## INTAKE\nNAMES: none';
     const m = S.narrationMaterial(['a', 'zz'], { a: { sidecar: { byline: 'Hal Richmond', desk: 'sports' }, text: long } });
     assert('narration: the whole piece, no INTAKE, a missing stem skipped', m.includes('x'.repeat(5000)) && !/INTAKE/.test(m) && /^--- Hal Richmond \(sports\) — a ---/.test(m));

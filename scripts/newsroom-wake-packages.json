@@ -1504,7 +1504,7 @@
     "reviewProfile": {
       "id": "ines-voices-v1",
       "canonPolicy": "load-bearing",
-      "purpose": "Carry what citizens wrote on their own pages into the paper, verbatim and attributed, the day it happened — the line first, then the name, the city only as the frame. Up to four people and one conversation; nothing paraphrased, nothing added.",
+      "purpose": "The Tribune's Voices page: what citizens said in their own words (builder 2026-11-24). Whose words she carries, and how, is hers; the check is facts: people and the words they gave.",
       "articleContract": {
         "renderMode": "SOURCE_BRIEF",
         "targetWords": "evidence-bounded"

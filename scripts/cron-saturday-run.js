@@ -1546,17 +1546,22 @@ async function worldReads(cycle, entries) {
   try { fs.writeFileSync(p, JSON.stringify(cache, null, 2)); } catch (x) { console.log('  [warn] world reads not saved: ' + x.message); }
   return { reads: out, failed };
 }
-// The Pulse format (builder 2026-11-30: "9 slots get filed , like best civic , best sports , undocked , life journal ,
-// best culture , and the last 4 are best scores remaining"). "life journal" is read as the Lives page until he says
-// otherwise. UNDOCKED's slot is the weekly digest whenever it is eligible (builder 2026-10-18: the digest is where
-// every pilot is a subject, and print is their only door to usage), else the best daily.
+// The Pulse format. Builder 2026-11-30: "The Cycle Pulse is essesntially the cycles news paper … Mags writes her piece
+// which is essentially the \"front page\", then a civic piece that scores highest quality/relevance, culture, sports(2),
+// Undocked, Life Journal … that leaves 2-3 to make when the others are filled as highest scoring". Her column is the
+// front page and is not one of the nine; six named slots in his order, three open. The paper prints in this order.
+// The Life Journal is the Lives page (his word, same night: "if the journal is Tasmin than thats correct"). Business
+// and wire have no slot of their own and stand for the open three. UNDOCKED's slot is the weekly digest whenever it is
+// eligible (builder 2026-10-18: the digest is where every pilot is a subject, and print is their only door to usage),
+// else the best daily.
 const LIVES_PERSONA = 'tamsin-pruitt';
 const PULSE_FORMAT = [
   { slot: 'civic', match: r => r.desk === 'civic' },
+  { slot: 'culture', match: r => r.desk === 'culture' && r.persona !== LIVES_PERSONA },
+  { slot: 'sports', match: r => r.desk === 'sports' },
   { slot: 'sports', match: r => r.desk === 'sports' },
   { slot: 'undocked', match: r => r.desk === 'undocked-digest', orElse: r => r.desk === 'undocked' },
-  { slot: 'lives', match: r => r.persona === LIVES_PERSONA },
-  { slot: 'culture', match: r => r.desk === 'culture' && r.persona !== LIVES_PERSONA }
+  { slot: 'lives', match: r => r.persona === LIVES_PERSONA }
 ];
 // Pure. `ranked` is already in order (best first). One slot per reporter while anyone unseated is left; a named slot
 // with no eligible piece becomes an open one; a short week prints what it has.

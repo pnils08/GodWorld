@@ -78,6 +78,36 @@ Builder, on the one-seat draft put to him in civic.51 (plan `2026-11-27-initiati
 - **Before any build:** read why the first council template was removed 2026-11-16 (§Reviews reconciled, the codex seat-template review) — a rejected approach is not rebuilt; read the civic cron for what the Sunday hearing and weekday datawake do today and what reads their outputs; the floor step (civic.51) is where a seat's vote already lands.
 - **Carried by** a fresh engine-sheet session, not the civic.51 build session (that context was past one compaction). Nothing live without his word; one seat on the sandbox first; the spend unlock is his.
 
+**Reads done 2026-12-01 (engine-sheet), before any build. Nothing built, no model run.**
+
+*Why the first council builds were removed.* Two rejections, both on Mobley (D9):
+- 11-15 (S653), on design: the builder ruled it "still puppets — data is old pack selection, build-written lines interpret" (brainSearch, sl-godworld). S659: "a NEW BLANK template (who he is, his job, his tools) built like the police chief; nothing existing running applies" — no old pack, no persona file. The cut (`463e3d009`, reverted) built `scripts/seatWake.js` on `buildCivicOfficeSlice.buildPack` with parts taken out — the rejected shape.
+- 11-16 (S664), on process: it was run on a model before he had seen a word of it ("Why would you run ? I haven't approved a template , I haven't even seen a word of one ?"); deleted, `2b73ce3c2`.
+- So: not built from `buildPack`, no persona file, his read of the fill in words before code, no run without his word.
+
+*Codex's three findings on that cut apply to any rebuild* ([[../archive/for-claude-review/2026-11-15-codex-seat-template-review]]): (1) an event with no human field was handed over as raw JSON, build fields (`sourceRef`, `retrievalKey`) included; (2) an unreadable ledger snapshot was told to the seat as "no one by that name is on the ledger"; (3) two identical `propose` calls in one wake both returned `filed`.
+
+*Where a seat is woken today — four entry points, all on the old persona files:*
+
+| Wake | When | What it opens with | Writes |
+|---|---|---|---|
+| Weekday datawake (`cron-civic-run.js` `runDatawake`) | Mon–Thu 05:45, three seats a day | `readPersonaDir`: shared seat LENS + RULES + the seat's IDENTITY as system; `buildPack` JSON + the six-move contract + a code-picked "pulse" as user | `output/cron-civic/datawake/<dir>_<date>.json`, the move ledger, page, Reflection_Intake |
+| Thursday work wake (`cron-work-wake.js` `autoPackages`) | Tue/Thu 20:18, `dutyDays: ['thu']` | role line + a 700-char cut of IDENTITY incl. "How you decide" | a `work` doc on their page |
+| Sunday hearing (`runHearing`, after `runMayorOpen`) | after the fire | `callVoice` → `voiceIdentity` → persona files; the prep packet | `output/civic-voice/<slug>_c<N>.json` (statements[] with disposition), city-hall ledger, page |
+| The floor ballot (`civicFloor.js`) | hourly tick after a fire, when `civicMotionsOn` = 1 | `readPersonaDir` + `ballotPrompt` | `floor_c<N>.json`, the tracker's Ballots cell |
+
+The shared RULES file is the old system whole: an output JSON form, "Vote math", faction tone lines, the Mayor's gavel. A worker leaves every one of these: `voiceIdentity` already opens a worker on Sunday as on a weekday (sheet line + memory, `workerWake.identity`), and `autoPackages` skips an office with a worker fill.
+
+*The mold, as it runs for the 15 workers (`workerWake.buildWake`, `runWorkerDatawake`):* system = the sheet line + a job sentence + RECORD_DUTY + memory gathered from their page; user = this Cycle of each record, their decisions on the record, last report, the task last. Tools: sheet / citizen / canon / memory reads, `record_read` and `neighborhood_read` on their records, a lever tool where one is theirs (the chief's `patrol_set`). A tool loop, six calls; a reply ending mid-lookup is not saved. Speech not gated; figures not handed are logged. The record shape is the seats' datawake record (`datawakeRecord`) plus `template`, `toolTrace`, `memory`.
+
+*What reads a seat's weekday record:* `officeWall` (page), `maraPromises`, `buildCivicDomainSlice` and `cron-desk-run` (statement, holder, title, popid, numberMoved), `civicSpendRead`. All take the fields the worker path already writes — a seat on the worker runner keeps them fed. The Sunday `civic-voice` file has some twenty readers (the close, the gate, Carmen's and Luis's records among them); the hearing is the larger change and comes after the weekday wake.
+
+*The floor on live:* World_Config read 2026-12-01, 321 rows, 0 civic.51 keys — stage 98 has not fired live; C119 seeds them with `civicMotionsOn` off. Until it is on, a seat's pack shows the old eight categories and the floor asks no one.
+
+*Rows:* civic.51 ("Next: one seat's wake") and civic.50 (council moves beyond initiatives, "design is the builder's") name this build; it is carried here, Task 11. The Mayor: his 11-15 word is "her own template"; "the Mayor's with them" above is this plan's reading, not his — she follows the seats, on his word.
+
+*Next:* the District 5 fill in words, from code, for his read — then one agy review of it — then a build. No seat file and no model run before his word.
+
 ## Acceptance
 
 1. After Tue 2026-11-10 20:18, every club citizen the C115 feed names has a `work` doc for C115 on their page — proven by page read. **Met.**

@@ -607,7 +607,7 @@ console.log('Test 6: mergeStorylineLedger');
       S.usableSavedRead({ model: 'm', strength: 3, reach: 2 }, 'm') === false && S.usableSavedRead({ v: 1, model: 'm', strength: 9, reach: 2 }, 'm') === false && S.usableSavedRead(null, 'm') === false);
     assert('world read: an out-of-range reach reads 0, an unknown tells reads world', S.parseWorldRead('{"strength":1,"reach":5,"tells":"x"}').reach === 0 && S.parseWorldRead('{"strength":1,"tells":"x"}').tells === 'world');
     assert('narration: a self-score comment never reaches the narrator (agy F5)', !/SELF-SCORE/.test(S.narrationMaterial(['a'], { a: { sidecar: {}, text: 'Body.\n<!-- SELF-SCORE 4/4 -->' } })));
-    assert('format: the paper stops at top', S.fillFormat(week, 2).selected.join() === 'ci1,cu1');
+    assert('format: the paper stops at top, the digest still aboard', S.fillFormat(week, 2).selected.join() === 'ci1,dg');
     const long = 'x'.repeat(5000) + '\n## INTAKE\nNAMES: none';
     const m = S.narrationMaterial(['a', 'zz'], { a: { sidecar: { byline: 'Hal Richmond', desk: 'sports' }, text: long } });
     assert('narration: the whole piece, no INTAKE, a missing stem skipped', m.includes('x'.repeat(5000)) && !/INTAKE/.test(m) && /^--- Hal Richmond \(sports\) — a ---/.test(m));

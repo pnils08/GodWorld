@@ -43,7 +43,7 @@ pointers:
 | 8 | A position written as an outcome (D8, D5, Okoro); a closed project woken as open (INIT-003, INIT-006) | es | reverted 11-13 — waits on the tracker repair |
 | 9 | Boot review: what each wake loads, then the template for each type. No model run without the builder's word | es | templates marked garbage 2026-11-18; kept: the data search ([[../research/2026-11-13-boot-templates-test-runs]] §Worker data map, [[../reference/AGENT_BOOT_TEMPLATES]] §3.1–3.2, [[../research/2026-11-15-worker-records-all-tabs]], [[../research/2026-11-17-reporter-records-roster]]) |
 | 10 | The police chief's weekday wake onto the worker template | es | done — worker model 2026-11-14, lean 2026-11-17, approved; owed: read his first live lean record (Thu 11-19 05:45) |
-| 11 | A council seat's weekday wake onto the council template | es | on hold |
+| 11 | A council seat's wake onto the worker / reporter mold | es | **hold lifted by the builder 2026-12-01** — not started; changelog 2026-12-01 |
 
 ### Task 9 by wake type
 

@@ -4,4 +4,4 @@
 
 **NEXT[research-build]:** the builder's answers on the rollout cleanup (needs-info rows, one in-progress per terminal, agy's Mags-grading and council reviews), then apply. His calls: Hal fix 2 (.118), Haiku wake 1 read (.119), last 4 seats (.111). Hold: engine.350; IA worker.
 
-**NEXT[engine-sheet]:** civic.51: stage 98 live (a pass leaves a place), all off; C119 seeds 32 config rows, else stage 96's world. With him: the picture, one seat's wake (plan M17). Before the stand switch: orphan guard, tracker readers on motion rows, mold line. Left: program kind, Baylight close, nine old rows, park on the map.
+**NEXT[engine-sheet]:** pipeline.110 Task 11 — council seats onto the worker mold (builder 12-01, plan changelog): read why the 11-16 seat build was removed, then one seat on the sandbox for him. civic.51 stage 98 live, all off (C119: 32 config rows); its open list is in its plan (before the stand switch; program kind, Baylight, nine rows).

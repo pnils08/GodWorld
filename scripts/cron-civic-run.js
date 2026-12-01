@@ -3270,7 +3270,7 @@ function moveWeekForClose(closingCycle) {
 // the fold, the clerk's candidate list and the directive's pending list each leave them out.
 function motionProposalTest(root) {
   const cfg = require('../lib/civicMolds').loadMoldsFromBeats(root);
-  return m => !!(cfg && cfg.on && m && m.payload && cfg.molds[String(m.payload.category == null ? '' : m.payload.category).trim().toLowerCase()]);
+  return m => !!(cfg && cfg.on && m && /^civic-office-council-d[1-9]$/.test(String(m.agentDir || '')) && m.payload && cfg.molds[String(m.payload.category == null ? '' : m.payload.category).trim().toLowerCase()]);
 }
 
 function loadMoveLedgerFolded(root, cycle) {
@@ -4665,10 +4665,14 @@ async function runTick() {
   // Sunday chain, the clerk or the sanity read did. Closed (one config read, no
   // model call) unless World_Config civicMotionsOn is 1. Never fatal to the tick.
   try {
-    require('../lib/env');
-    const floorResult = await require('./civicFloor').run({ cycle: Number(cycle), apply: APPLY, sheets: require('../lib/sheets'),
-      civic: module.exports, noCalls: !APPLY, log: m => console.log('[tick][floor] ' + m) });
-    if (floorResult && floorResult.on && floorResult.items) state.floor = { at: new Date().toISOString(), items: floorResult.items, asked: floorResult.asked || 0, written: floorResult.written || 0 };
+    // both the floor and the Sunday chain append tracker rows: while the chain holds its lock the floor runs next hour
+    if (chainLockHeld(cycle)) console.log('[tick][floor] the Sunday chain is running — the floor runs next hour.');
+    else {
+      require('../lib/env');
+      const floorResult = await require('./civicFloor').run({ cycle: Number(cycle), apply: APPLY, sheets: require('../lib/sheets'),
+        civic: module.exports, noCalls: !APPLY, log: m => console.log('[tick][floor] ' + m) });
+      if (floorResult && floorResult.on && floorResult.items) state.floor = { at: new Date().toISOString(), items: floorResult.items, asked: floorResult.asked || 0, written: floorResult.written || 0 };
+    }
   } catch (e) { console.log('[tick][floor] failed (non-fatal): ' + (e && e.message)); }
   // civic.47 M1: finish a partial directive commit (no model call) — the
   // directive runs after the apply, so this comes before the week-closed exit.

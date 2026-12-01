@@ -174,6 +174,7 @@ async function run(opts) {
     try {
       const system = civic.readPersonaDir ? civic.readPersonaDir(seat.agentDir) : '';
       const user = ballotPrompt(seat, need, moldCfg, districtNumberLines(civicSeat.districtHoods(seat.district), curMap));
+      if (opts.promptDump && !fs.existsSync(opts.promptDump)) fs.writeFileSync(opts.promptDump, '=== to ' + seat.officeId + ' (' + seat.model + ') — after the seat\'s own persona files ===\n\n' + user + '\n');
       const res = await (opts.callModel || civic.callOpenRouter)(seat.model, system, user);
       const parsed = parseBallots(res.text, need.map(it => it.key));
       parsed.problems.forEach(p => log(seat.officeId + ': ' + p));
@@ -204,7 +205,16 @@ async function run(opts) {
     head = head.concat(needCols);
     log('tracker gained column(s): ' + needCols.join(', '));
   }
-  // read again right before writing: a row the fire has already decided is never rewritten
+  // read again right before writing: the seats' calls take minutes. A fire that started meanwhile closes this floor;
+  // a row the fire has already decided is never rewritten.
+  const nowCycle = Number(((await sheets.getSheetData('World_Config')).find(r => r[0] === 'cycleCount') || [])[1]);
+  if (nowCycle !== cycle) { fs.writeFileSync(file, JSON.stringify(state, null, 1) + '\n'); log('the sheet moved to C' + nowCycle + ' while the seats were asked — nothing written.'); return { on: true, closed: true }; }
+  const moveWeek = civic.moveWeekForClose(cycle);
+  if (civic.appendMoveLedger) {
+    state.refused = state.refused || {};
+    const lines = plan.rejected.filter(r => r.moveId && !state.refused[r.moveId]).map(r => { state.refused[r.moveId] = r.reason; return { moveId: r.moveId, status: 'rejected', detail: 'not put to the council floor — ' + r.reason, at: new Date().toISOString() }; });
+    if (lines.length) civic.appendMoveLedger(root, moveWeek, lines);
+  }
   const fresh = await sheets.getSheetAsObjects('Initiative_Tracker');
   const freshById = {}; fresh.forEach((r, i) => { if (s(r.InitiativeID)) freshById[s(r.InitiativeID)] = { r, sheetRow: i + 2 }; });
   const { nextInitiativeId } = require('./createInitiative');
@@ -218,6 +228,7 @@ async function run(opts) {
       if (!cur) { log(id + ': not on the tracker now — not written'); continue; }
       const st = s(cur.r.Status).toLowerCase();
       if (!isMotion(cur.r) || (st !== 'proposed' && st !== 'pending-vote')) { log(id + ': Status ' + st + ' — already decided, ballots not rewritten'); continue; }
+      if (s(cur.r.Ballots) === w.cell && Number(cur.r.VoteCycle) === voteCycle && st === 'pending-vote') continue;   // nothing new — no hourly rewrite
       await sheets.updateRowFields('Initiative_Tracker', cur.sheetRow, { Ballots: w.cell, VoteCycle: voteCycle, Status: 'pending-vote', LastUpdated: new Date().toISOString() });
       written++;
     } else {
@@ -231,7 +242,7 @@ async function run(opts) {
       state.minted[it.key] = id;
       fs.writeFileSync(file, JSON.stringify(state, null, 1) + '\n');   // the mint is on file before anything else can fail
       // the week's record says where the proposal went, so the Sunday close (fold, clerk, directive) leaves it alone
-      if (civic.appendMoveLedger) civic.appendMoveLedger(root, civic.moveWeekForClose(cycle), [{ moveId: it.moveId, status: 'floor', detail: 'on the council floor as ' + id + ', vote at C' + voteCycle, at: new Date().toISOString() }]);
+      if (civic.appendMoveLedger) civic.appendMoveLedger(root, moveWeek, [{ moveId: it.moveId, status: 'floor', detail: 'on the council floor as ' + id + ', vote at C' + voteCycle, at: new Date().toISOString() }]);
       log(it.moveId + ' → ' + id + ' minted');
       written++;
     }
@@ -249,7 +260,7 @@ if (require.main === module) {
   const arg = (k, d) => { const i = argv.indexOf(k); return i >= 0 ? argv[i + 1] : d; };
   const sid = arg('--sheet-id', null);
   if (sid) process.env.GODWORLD_SHEET_ID = sid;   // after lib/env (DEPLOY.md trap 2b)
-  run({ root: arg('--root', undefined), cycle: arg('--cycle', null), apply: argv.includes('--apply'), noCalls: argv.includes('--no-calls'), force: argv.includes('--force'), sheets: require('../lib/sheets') })
+  run({ root: arg('--root', undefined), promptDump: arg('--prompt-dump', undefined), cycle: arg('--cycle', null), apply: argv.includes('--apply'), noCalls: argv.includes('--no-calls'), force: argv.includes('--force'), sheets: require('../lib/sheets') })
     .then(r => { console.log(JSON.stringify({ on: r.on, items: r.items || 0, asked: r.asked || 0, written: r.written || 0, dry: !!r.dry })); })
     .catch(e => { console.error('civicFloor failed: ' + e.message); process.exit(1); });
 }

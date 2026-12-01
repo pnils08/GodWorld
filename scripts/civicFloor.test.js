@@ -159,9 +159,9 @@ t('the pack menu: molds for a district seat when the floor is open, the old cate
     const b = JSON.parse(tracker[2][tracker[0].indexOf('Ballots')]); assert.strictEqual(b['COUNCIL-D3'], 'YES');
     assert.strictEqual(r.written, 1);
   });
-  await tA('all nine in: no call, the row still stands', async () => {
-    await floor.run({ cycle: 119, apply: true, sheets, civic, callModel, officeMap, root, log: quiet });
-    assert.strictEqual(calls, 11); assert.strictEqual(tracker.length, 3);
+  await tA('all nine in: no call, no rewrite, the row still stands', async () => {
+    const r = await floor.run({ cycle: 119, apply: true, sheets, civic, callModel, officeMap, root, log: quiet });
+    assert.strictEqual(calls, 11); assert.strictEqual(tracker.length, 3); assert.strictEqual(r.written, 0);
   });
   await tA('a row the fire already decided is never rewritten', async () => {
     tracker[2][tracker[0].indexOf('Status')] = 'passed';
@@ -169,6 +169,20 @@ t('the pack menu: molds for a district seat when the floor is open, the old cate
     const r = await floor.run({ cycle: 119, apply: true, sheets, civic, callModel, officeMap, root, log: quiet });
     assert.strictEqual(tracker[2][tracker[0].indexOf('Ballots')], before); assert.strictEqual(tracker.length, 3);
     assert.ok(!r.written);
+  });
+  await tA('a fire that starts while the seats are asked: nothing is written', async () => {
+    tracker[2][tracker[0].indexOf('Status')] = 'pending-vote'; tracker[2][tracker[0].indexOf('Ballots')] = '';
+    let reads = 0; const moving = Object.assign({}, sheets, { async getSheetData(tab) { if (tab !== 'World_Config') return tracker; reads++; return reads >= 2 ? cfg.map(r => r[0] === 'cycleCount' ? ['cycleCount', 120, ''] : r) : cfg; } });
+    const r = await floor.run({ cycle: 119, apply: true, sheets: moving, civic, callModel, officeMap, root, log: quiet });
+    assert.strictEqual(r.closed, true); assert.strictEqual(tracker[2][tracker[0].indexOf('Ballots')], '');
+  });
+  await tA('a refused proposal is told once on the week\'s record', async () => {
+    const before = statusLines.length;
+    const civic2 = Object.assign({}, civic, { loadMoveLedgerFolded: () => new Map([['MV-9', mv('MV-9', 'civic-office-council-d2', { title: 'Wrong turf', category: 'park', reach: 'hood', hoods: ['Glenview'] })], ['MV-1', mv('MV-1', 'civic-office-council-d2', { title: 'Chinatown Night Market', category: 'event', reach: 'hood', hoods: ['Chinatown'] })]]) });
+    await floor.run({ cycle: 119, apply: true, sheets, civic: civic2, callModel, officeMap, root, log: quiet });
+    await floor.run({ cycle: 119, apply: true, sheets, civic: civic2, callModel, officeMap, root, log: quiet });
+    const mine = statusLines.slice(before).filter(l => l.moveId === 'MV-9');
+    assert.strictEqual(mine.length, 1); assert.strictEqual(mine[0].status, 'rejected'); assert.ok(/outside D2/.test(mine[0].detail));
   });
   await tA('a floor for a Cycle the sheet has left is closed', async () => {
     const r = await floor.run({ cycle: 118, apply: true, sheets, civic, callModel, officeMap, root, log: quiet });

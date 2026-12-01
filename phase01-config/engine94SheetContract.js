@@ -525,6 +525,81 @@ function ensureEngine338Config_(ss) {
   return { configSeeded: plan.additions.length };
 }
 
+// civic.51 motions (builder 2026-11-30: "how things affect their district once passed likely needs molds
+// that represents the categories … so the ripple effect is known , if this passes expect this , if this
+// fails expect this"). One row per mold, text so the whole mold reads on one line of the sheet:
+// cost=<dollars>;run=<Cycles>;<channel>=<per-Cycle delta at full strength>[;…]. Channels are the ones a
+// row can reach on a hood (applyCityDynamics fold + the education drift): sentiment, retail, nightlife,
+// traffic, publicSpaces, communityEngagement, schoolQuality. A failed motion lands the same set times
+// civicMoldFailFactor. The numbers are the builder's to turn; the opening ones repeat DOMAIN_EFFECTS.
+var CIVIC51_MOLD_SHAPE = /^cost=\d+;run=\d+(;(sentiment|retail|nightlife|traffic|publicSpaces|communityEngagement|schoolQuality)=-?\d*\.?\d+)+$/;
+var CIVIC51_CONFIG_SEEDS = [
+  ['civicMold_school', 'cost=20000000;run=12;sentiment=0.04;communityEngagement=0.05;schoolQuality=0.05', 'civic.51 mold — school. A passed motion lands these on its hoods each Cycle for run Cycles, fading; cost leaves the treasury once', 'string', CIVIC51_MOLD_SHAPE],
+  ['civicMold_housing', 'cost=40000000;run=12;sentiment=0.08;communityEngagement=0.06', 'civic.51 mold — housing', 'string', CIVIC51_MOLD_SHAPE],
+  ['civicMold_shopping', 'cost=15000000;run=10;retail=0.1;traffic=0.04;sentiment=0.04', 'civic.51 mold — shopping', 'string', CIVIC51_MOLD_SHAPE],
+  ['civicMold_building', 'cost=80000000;run=15;retail=0.06;traffic=0.06;nightlife=0.03;sentiment=0.03', 'civic.51 mold — new buildings', 'string', CIVIC51_MOLD_SHAPE],
+  ['civicMold_park', 'cost=10000000;run=12;publicSpaces=0.08;sentiment=0.05;communityEngagement=0.03', 'civic.51 mold — new parks', 'string', CIVIC51_MOLD_SHAPE],
+  ['civicMold_event', 'cost=1000000;run=3;nightlife=0.08;retail=0.05;sentiment=0.06;traffic=0.05', 'civic.51 mold — city events', 'string', CIVIC51_MOLD_SHAPE]
+];
+var CIVIC51_NUMBER_SEEDS = [
+  ['civicMoldFailFactor', -0.6, 'civic.51: a failed motion lands its mold times this on its hoods (the old vote ripple used -0.6)', -1, 0, false],
+  ['civicMotionVotesNeeded', 5, 'civic.51: YES ballots a motion needs to pass; also the fewest YES+NO ballots for the vote to be held at all', 1, 9, true]
+];
+
+function ensureCivic51Config_(ss) {
+  if (!ss) throw new Error('civic.51 config: spreadsheet required');
+  var configSheet = ss.getSheetByName('World_Config');
+  if (!configSheet) throw new Error('civic.51 config: World_Config not found');
+  var seeds = CIVIC51_CONFIG_SEEDS.concat(CIVIC51_NUMBER_SEEDS);
+  var plan = inspectEngine94Config_(configSheet.getDataRange().getValues(), seeds);
+  if (plan.additions.length > 0) {
+    configSheet.getRange(configSheet.getLastRow() + 1, 1, plan.additions.length, 3).setValues(plan.additions);
+    var verified = inspectEngine94Config_(configSheet.getDataRange().getValues(), seeds);
+    if (verified.additions.length > 0) throw new Error('civic.51 config: post-write verification failed');
+  }
+  Logger.log('civic.51 config ready: seeded ' + plan.additions.length + ' row(s)');
+  return { configSeeded: plan.additions.length };
+}
+
+// civic.51 — one mold's text → { cost, run, effects:{channel:delta} }. Throws on a cell that is not the
+// shape (the ensure step already stopped the fire on one; this is the reader's own guard).
+function parseCivicMold_(text) {
+  var raw = String(text == null ? '' : text).trim();
+  if (!CIVIC51_MOLD_SHAPE.test(raw)) throw new Error('civic.51: mold text is not cost=;run=;channel=… — "' + raw.slice(0, 60) + '"');
+  var out = { cost: 0, run: 0, effects: {} };
+  var parts = raw.split(';');
+  for (var i = 0; i < parts.length; i++) {
+    var kv = parts[i].split('=');
+    var n = Number(kv[1]);
+    if (kv[0] === 'cost') out.cost = n;
+    else if (kv[0] === 'run') out.run = n;
+    else out.effects[kv[0]] = n;
+  }
+  if (!(out.run >= 1)) throw new Error('civic.51: mold run must be at least 1 Cycle');
+  return out;
+}
+
+// civic.51 — every mold on World_Config, keyed by its short name (school, housing, …). Any
+// civicMold_<name> row counts, so the builder adds a mold by adding a row.
+function civicMolds_(ctx) {
+  if (ctx && ctx._civicMolds) return ctx._civicMolds;
+  var source = ctx && ctx.config;
+  if (!source) throw new Error('civic.51: ctx.config required');
+  var molds = {};
+  for (var key in source) {
+    if (!Object.prototype.hasOwnProperty.call(source, key)) continue;
+    var m = /^civicMold_([a-z][a-z0-9-]*)$/.exec(key);
+    if (m) molds[m[1]] = parseCivicMold_(source[key]);
+  }
+  var fail = Number(source.civicMoldFailFactor);
+  var need = Number(source.civicMotionVotesNeeded);
+  if (!(fail >= -1 && fail <= 0)) throw new Error('civic.51: World_Config civicMoldFailFactor missing or outside -1..0');
+  if (!(need >= 1 && need <= 9 && Math.floor(need) === need)) throw new Error('civic.51: World_Config civicMotionVotesNeeded missing or not 1..9');
+  var out = { molds: molds, failFactor: fail, votesNeeded: need };
+  if (ctx) ctx._civicMolds = out;
+  return out;
+}
+
 // engine.356 gaps (builder 2026-11-21 "Go on these"): crime reads against the city's middle in the hood
 // trajectory and in migration, on bands the builder can turn (both were dead: written for an older CrimeIndex
 // scale / a ratio band wider than the city's whole crime spread).

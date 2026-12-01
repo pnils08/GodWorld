@@ -125,6 +125,48 @@ Correction to *The mold* above: 17 worker fills, 14 on the weekday rota. *What r
 
 *Next:* the District 5 fill in words, from code, for his read — with the build rules from rows 1.2, 2.2, 3.1, 3.2 and 5.1 stated in it — then one agy review of it — then a build. No seat file and no model run before his word.
 
+### Task 11 — the District 5 fill, draft (2026-12-01, engine-sheet; for agy, then his read; nothing built)
+
+**Builder 2026-12-01 (verbatim):** "take them one by one and make sure they are able to handle the job asked , they are able to wake as their citizen on non "work days" so the council wake is specific for their jobs, use agy along the way to give the adverse reviews to get the best final products , don't settle for misaligned logic and code and send opus agents out when extending code logic needs a fix"
+
+**Seat:** COUNCIL-D5, Janae Rivers (POP-00043), District 5 = East Oakland alone (`lib/districtMap.js` D5). One seat at a time; the next seat only after this one's live record is read.
+
+**Her days.** Work: the weekday job wake (Mon–Thu rota, three elected seats a day across ten → about one a week each) and, when the floor is open, the ballot after a fire. Life: the daily citizen wake (`citizen-wake.js`, three draws a day from the ~1,059 pool, office title on the line) — by chance, any day; in the kept logs the Mayor was drawn twice and Delgado four times, Rivers none. The Thursday evening office wake (`autoPackages`, a 700-char persona cut) retires for her when she switches — it is a work wake on the old files. The Sunday hearing stays on its current path (stage 2, after the weekday wake is read live).
+
+**1 · Who she is (system turn)** — `whoTheyAre`: the ledger + office sheet line and her dials' temperament; then the job sentence + `RECORD_DUTY`; then memory gathered from her page on what is in front of her. No persona file, no faction tone lines, no "how you decide" (ruled out 11-15).
+Job sentence (draft): *"You hold District 5 on the city council — East Oakland. Your job is your district: what its people need, how it is doing, and what the city builds and runs there. You bring motions for your district to the council floor and you cast a ballot on every motion put to it; you answer for your district and your record when the Mayor, the council or the press ask. Your approval is your district's judgment of you."*
+
+**2 · Handed short (user turn, this Cycle; each block the tab's own rows, titled by what they are, nothing picked or worded)**
+| Block | Source | Cut |
+|---|---|---|
+| Your approval | Civic_Office_Ledger row (Approval) + last Cycle's (beats/prev) + the engine's own line for what moved it (Ripple_Ledger `approval-shift`, CauseId COUNCIL-D5, this Cycle — e.g. C118: "…Youth Apprenticeship Pipeline chose fail (−2); level target 49 … → −2") + the two lines the engine holds: challenger named below 40, seat lost below 30 (`updateCivicApprovalRatings.js:1462-1463`) | this Cycle |
+| East Oakland | Neighborhood_Map row, every column, last Cycle beside each (beats/prev) | her hood |
+| Its people | Neighborhood_Demographics row | her hood |
+| What East Oakland's residents said | Reflection_Intake rows tagged Civic, residents located in her hood off the ledger snapshot, office holders and job rows out (`loadPetitionPool`'s filter, every affect — not only the negative) | last 3 Cycles |
+| What stands in her district | Initiative_Tracker rows whose AffectedNeighborhoods name East Oakland (today INIT-002 OARI standing, INIT-007 Youth Apprenticeship stalled) and motion rows on it; City_Treasury EXPENSE lines for D5 (M20 (2), none yet on live) | live rows |
+| The floor (only when `civicMotionsOn` = 1) | motion rows waiting a vote; the kinds with what each does if it passes / fails and its cost (`lib/civicMolds.js` `moldLine`); the city's balance (`treasuryLine`) | live |
+| The menu when the floor is closed | the eight categories with their bands, as the move gate takes them today (`lib/initiativePhaseContract.js`) | — |
+| Mara's question, if one is open to her | the confrontation in her words | open only |
+| What you have done and said on the record | her moves by POPID with what came of each (`pastDecisions`), her ballots and each motion's outcome, her last statement (`lastReport`, accepting her template tag) | all |
+
+**3 · Behind tools (the full record; nothing says when to use one)** — `record_read` on each block in full, every Cycle; `neighborhood_read` (any hood: map row, people, businesses, residents); `sheet_read` (the worker's 24 tabs); `citizen_lookup`; `canon_recall`; `memory_recall`; `ask_worker` (the 14 workers + Gridiron; asker line "Councilmember Janae Rivers, District 5", not "Bay Tribune" — `workerAsk.js` takes it from the caller).
+
+**4 · Her moves (tools; staged, validated by the gate with the seat's own context, filed as today)** — `propose` (a motion of a kind when the floor is open, else a category and budget — whatever the gate takes that week); `answer` (only with Mara's question open); `work`, `renew`, `call-vote` (only on old rows on her board, until M19 rides them out). Dropped: `canvass` (civic.50: sets nothing in the world). None of them is required; a wake that files nothing is a wake.
+
+**5 · The task, last** — *"Cycle N, a working day in your seat. Your reply goes on the record as your statement, exactly as you give it."* No pulse, no lever, no subject picked for her (the old pack's "district-heat" pulse is gone).
+
+**6 · The ballot wake** — `civicFloor.js` keeps its question and JSON ballot; only its system turn changes to section 1 (today `readPersonaDir`, `:214`).
+
+**Build rules (from agy's read, above):**
+1. Her own switch — a seat list in the seat module, his word per seat; `FILLS` / `hasFill` untouched for seats. Each of the four readers changed on purpose: `runDatawake` sends a switched seat to the seat runner and keeps her off `workerRota`; `autoPackages` skips her; `civicFloor` opens her with section 1; `voiceIdentity` (Sunday) unchanged.
+2. The seat runner = the worker runner (tool loop, six calls, finish check, no-write mode) + the seat's move context exactly as `runDatawake:4088-4105` builds it (board, child map, molds off the dump, confrontations, tracker rows, the week's ledger).
+3. One id per move in a wake (`moveLedgerLines`); a propose with a title she already filed this week is refused at the gate.
+4. Her record: the datawake record + `template: 'seat/1'`, accepted `moves` (Mara's directive reads them), the whole statement to her page, the CIVIC job row to Reflection_Intake (M16's working-day term reads it), `lastReport` accepts `seat/1`.
+5. An unreadable record is said as unreadable (workers and seats; Opus agent on `workerWake.js`, in flight).
+6. Proof before live: tests through the real entry point with injected reads; one `--no-write` wake on her with his spend unlock, printed for him beside her last old-path wake; live on his word.
+
+**His to rule:** the job sentence's words; whether a seat gets a guaranteed citizen wake on its non-work days (today chance only); canvass dropped.
+
 ## Acceptance
 
 1. After Tue 2026-11-10 20:18, every club citizen the C115 feed names has a `work` doc for C115 on their page — proven by page read. **Met.**

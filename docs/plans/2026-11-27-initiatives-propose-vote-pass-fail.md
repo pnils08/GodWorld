@@ -160,6 +160,27 @@ A **motion** is the new kind of tracker row: a seat proposes it, nine seats ball
 - **Read in the seats' answers (his to weigh):** the three NO votes are the reform bloc's, and each asks for paperwork the sim does not have — "cost-recovery plan", "audit controls", "operational documentation, traffic impact assessments". That is in their persona files, not the floor's question.
 - **Not on the bench:** `d3343fd4c` (a motion unpaid on a later fire is charged then) — no assertion, no run. The abstain rule and the part-funded re-fire are on the bench code (`a44ad3a77`) and under the motion suite, but no bench case exercised them. Not run: injected clerk FAIL, low treasury, pre-flight with a motion in each Status.
 
+**Builder rulings on the bench read, 2026-12-01 (verbatim).** On the seven calls put to him:
+1. Mold sizes: "I think the Iniative should matter , and night event is likely easy to pass but a new school, doctors office, etc would have a longer lasting mood ."
+2. The hood retail / nightlife fix (M11): "Build it ,"
+3. Money (M12): "I'm not sure the answer here , rn I don't think the treasury is deducting city services , and we likely don't have each districts broken out on expenses vs budget , so not sure if we need that or something easier exists"
+4. The floor switched on (a new question to the nine seats, a new menu in their packs): "ok"
+5. A failed motion's mood drag reaching the hood's businesses: "keep"
+6. The mayor cannot propose a motion: "If that's by your design , I'll allow your vision on it and the mayors role."
+7. A motion short of ballots waiting forever: "set an number of weeks before it dies"
+
+The aim, verbatim: "Ultimately we are looking to find a happy medium of how the council crons will try to "grow" the districts, meet their constituents needs and be held accountable, so the bump , the drag and trying to improve their approval rating to keep their seat . So to put it on the builder 4th wall side , I pay for 9 districts, a mayor , and x amount of workers to wake up and run my world , if they don't their approval rating should fall , part of this is their crons haven't been rewritten yet as well ,"
+
+Also 2026-12-01: "Let's move the test guard to the pause folder for now so you can work on this over night" — `.claude/hooks/test-guard.sh` moved to `.claude/hooks/guards-off-2026-12-01/`; it goes back on his word.
+
+What follows from them (engine-sheet's build list, M13–M17):
+- **M13 — molds that matter.** Bigger and longer for the things a district keeps (school, a clinic, housing, a building); the night event stays small, short and cheap. A `clinic` mold joins the six. Numbers on World_Config, shown to him as a table before live.
+- **M14 — a motion short of ballots dies** after a set number of Cycles on the floor (`civicMotionFloorCycles` on World_Config).
+- **M15 — money, the easy version.** One city treasury, no district books. A seat is shown the balance when it proposes and when it votes; a motion that wins the count and the city cannot pay for fails as unfunded. Nothing recurring is added (a city-services draw is his to ask for).
+- **M11 — built** (ruling 2).
+- **M16 — accountability.** A seat's approval moves with what it did: the bump and the drag its motions put on its own district, and a fall when it does not show — no ballot cast, nothing proposed. Plan by an Opus agent first (the approval engine and the seat crons, read end to end).
+- **M17 — the seat crons rewritten** for this council (weekday wake, the hearing, the persona files that ask for filings and audits). Drafted and proven off live; live on his word.
+
 **M12 — money and the council (builder 2026-11-30: "send an opus agent out to get you the economy budget and how the city will be able to approve things with money involved").** Report: `output/engine-sheet/2026-11-30-c51m/opus-plan-city-money.md` (Opus, read-only; its lines are claims until checked at the build). Checked here: the $5M weekly allocation ends for good once the first property-tax row lands (`applyInitiativeImplementationEffects.js:325-333, 1119`); the tax posts are `generationalWealthEngine.js:1950, 1962`. Its books: live C110–C118 balance $100M → $142.0M, about +$5.13M a Cycle; the bench's C120 was tax day — property tax $258.5M, business tax $96.0M — and after it the weekly allocation is gone, income about $0.13M a week plus the yearly lump (about $361M a year). No seat and not the mayor sees the treasury; no vote checks money. Folded (code only — no assertion added and nothing run, the test lock had closed): a passed motion unpaid on any fire of its run is charged then, and a fire with no readable treasury lands nothing for it and says so (it landed free). Owed with the unlock: the assertion in the motion suite (age 2, no money cells → charge) and the suite run. Not built, his calls first: the seats shown the money; what a winning motion the city cannot pay for does (its recommendation: fails as unfunded at the vote, lands nothing); a weekly business-tax cadence; the city taxing its own agencies; district shares. Status: plan filed.
 
 **Not in this cut:** the 14 existing rows stay on the old path, the seven never-voted ones included (re-filing them as motions is his call, after M9); renewals; the weekday subject picker (still the seat's lowest hood); the note-writing layer and its checks; approval points for a pass or a fail; a pass leaving a place on the ledger.
@@ -240,3 +261,5 @@ Tasks 2–7 below are superseded by M1–M10 where they overlap (3, 5, 6 wholly;
 - 2026-11-30 (engine-sheet) — the floor (M2 + M7 + M8), the propose side (M6), the pack's motion list, the Node mold reader built; advisor's read folded into the floor; first seeded bench run counted the four test ballots as cast.
 - 2026-11-30 (engine-sheet) — agy's read of the built diff: HOLD, 7 findings, 6 folded (two engine lines, four in the floor), 1 recorded.
 - 2026-12-01 (engine-sheet) — M9 bench read written in: count exact, first landing exact against the control, floor end to end with the nine real seats (6-3). M12 filed.
+- 2026-12-01 (engine-sheet) — builder rulings on the bench read recorded verbatim; M13–M17 listed.
+- 2026-12-01 (engine-sheet) — changelog line owed from the M12 edit: M12 added (Opus report on the city's money; one engine line folded).

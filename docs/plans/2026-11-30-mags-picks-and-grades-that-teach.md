@@ -63,6 +63,10 @@ Every measure in the old table and in the replay is a citizen-interview measure.
 
 Anthony Raines's 823-word piece names seven players and carries 80 numbers; all seven names are floor mentions (`floor:true`, role `mentioned`), which `curationScore` drops, so it counts 0 people. Marbury 0, Selena Grant 0, Hal 0. A sports piece is made of players and the record; the table counts neither. One yardstick across desks is the defect, in the shipped table and in the replay alike. The replay table is not built as written (Task 1 redesign).
 
+### Ines is graded against a job she no longer has (builder 2026-11-30: "saying Ines articles fail also makes no sense")
+
+Her seat file since 2026-11-24 (pipeline.111, `4c9e486e4`): "you write the Tribune's Voices page — what citizens said in their own words … Whose words you carry, and how, is yours." The grader's purpose for her (`newsroom-wake-packages.json` `reviewProfile.purpose`) is the earlier seat: "verbatim and attributed … the line first, then the name … Up to four people and one conversation; nothing paraphrased, nothing added." Every C117 filing (1/3, 1/3, 1/3, 2/3, 2/3) failed `purposeMet` on that text — the Aitken piece (he, Celo Patel, Jasmine Torres in their own words) among them. The grade is false, not the pieces. The grader's purpose and the seat's job are two texts with no link; each of the 23 seat-file seats needs the same check (Task 0). Simon Leary's grader text is likewise the old harness wording.
+
 ## Design
 
 1. **Mags picks.** Saturday: she reads every eligible piece in full (audited, not a canon violation) beside its points and her own week of notes, and returns nine with one line each on why. Code holds only the hard lines: a pick must be an eligible filing, Nia's weekly digest keeps its seat, nine total. A failed or malformed pick falls back to the point order, loud (log + Discord line), never silent. Her column is then written from the full text of her nine.
@@ -75,6 +79,7 @@ Anthony Raines's 823-word piece names seven players and carries 80 numbers; all 
 
 | # | Task | Owner | Status |
 |---|------|-------|--------|
+| 0 | Grader purpose trued to each seat file: one source for the job a seat has and the job it is graded on; all 28 compared, Ines first | rb | not started — waits on the builder's go |
 | 1 | Point table: storyline, accurate and crossover points out; unique-citizen points and short penalty in, dials in config; explicit tie-break. `cron-saturday-run.js` `curationScore` / `stepCurate`; replay C115–C117 from a scratch script (never `--step curate` on a published week: it rewrites the record) | rb | not started — waits on Q1, Q2 |
 | 2 | Mags picks: full-text read of the eligible set, nine + reasons, validated, loud fallback to points; `edition_curation` records pick, reasons and whether the fallback ran | rb | not started — waits on Q4, Q5 |
 | 3 | Narrator reads the full text of the nine (the 2,400-char cut out) | rb | not started |
@@ -136,5 +141,6 @@ Build note: the crons run from the working tree (weekday 18:15 write + gate, 18:
 
 ## Changelog
 
+- 2026-11-30 (research-build) — Builder: Ines failing makes no sense. Read: her grader purpose predates her 11-24 seat file; all five C117 grades are false. Task 0 added.
 - 2026-11-30 (research-build) — Builder: sports scoring 0 means the table fails. Read: every measure counts interviewed citizens; sports players are dropped as floor mentions and the record is uncounted. Task 1's table is not built as replayed.
 - 2026-11-30 (research-build) — Created from the builder's direction on agy's review; mechanism read, three-week replay, six questions. Nothing built.

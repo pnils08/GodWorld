@@ -449,6 +449,12 @@ function applyInitiativeImplementationEffects_(ctx) {
       if (!mPlan.active) continue;
       var mId = iInitId !== -1 ? String(row[iInitId] || '').trim() : name;
       var mFunded = mPlan.funded;
+      if (mPlan.charge && !treasury) {
+        // a passed motion is never landed free: no treasury to read this fire, nothing lands, the next fire tries again
+        var mNoTr = new Error('applyInitiativeImplementationEffects_: motion "' + name + '" is unpaid and the City_Treasury is unavailable this fire — nothing lands');
+        if (typeof logEngineError_ === 'function') logEngineError_(ctx, 'Phase2-InitiativeEffects', mNoTr); else Logger.log(mNoTr.message);
+        continue;
+      }
       if (mPlan.charge && treasury && mId && !treasury.appropriated[mId]) {
         var mDraw = treasuryDraw_(treasury.balance, mPlan.cost);
         treasury.balance = mDraw.balance;
@@ -1267,7 +1273,8 @@ function planMotionEffect_(cfg, r) {
   return {
     active: true, moldKey: key, run: mold.run, age: age, cost: mold.cost, effects: mold.effects,
     strength: (passed ? 1 : cfg.failFactor) * fade,
-    charge: passed && age === 1 && !paidOnRow, funded: funded
+    // unpaid on any fire of its run, not only the first: a fire whose charge did not happen leaves the debt standing
+    charge: passed && !paidOnRow, funded: funded
   };
 }
 

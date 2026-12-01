@@ -129,12 +129,12 @@ Rewritten 2026-11-30 for the format; the first table (point table, Mags's pick) 
 | # | Task | Owner | Status |
 |---|------|-------|--------|
 | 1 | The world read: one judge call per eligible piece (the charge read over C116–C117), cached by article hash in `output/world_reads_c<N>.json`; a failed read ranks last, no read at all falls back to grade then length with a log and a Discord line. `cron-saturday-run.js` `worldReads` / `parseWorldRead` | rb | built 2026-11-30 `f1ea3747f` — first live Sat 2026-12-05 |
-| 2 | The format: civic, sports, undocked (the weekly digest when eligible, builder 10-18), lives, culture, four open; one slot per reporter; explicit tie-break (length, then stem). `fillFormat`, `PULSE_FORMAT`, `stepCurate` | rb | built 2026-11-30 `f1ea3747f` |
+| 2 | The format, his order 11-30 ("Mags writes her piece which is essentially the 'front page', then a civic piece … culture, sports(2), Undocked, Life Journal … that leaves 2-3"): civic, culture, sports ×2, undocked (the weekly digest when eligible, builder 10-18), lives, three open; her column is the front page, not one of the nine; the edition prints in this order; one slot per reporter; explicit tie-break (length, then stem). `fillFormat`, `PULSE_FORMAT`, `stepCurate` | rb | built 2026-11-30 `f1ea3747f`, reordered `7e50252bb` |
 | 3 | The narrator reads the nine in full; `freezeModelFitInputs.js` reads the same function | rb | built 2026-11-30 `f1ea3747f` |
-| 4 | Assertions for 1–3 in the Saturday run's suite | rb | done 2026-11-30 — 13 assertions, suite 183 passed, 0 failed |
+| 4 | Assertions for 1–3 in the Saturday run's suite | rb | 13 assertions, suite 183 passed 0 failed at `0704d555e`; the reorder's edits (`7e50252bb`) are not run — the spend guard holds any run that loads the Saturday script |
 | 5 | The reporter reads their world read at the morning wake (all 28 seats); exact words to the builder first | rb | not started — his word on the line |
-| 6 | Grader purpose trued to each seat file (Ines's 11-24 seat is graded on the seat before it); all 28 compared | rb | not started — his go |
-| 7 | One codex diff review of Tasks 1–3 | rb | not started |
+| 6 | Grader purpose trued to each seat file (Ines's 11-24 seat is graded on the seat before it); all 28 compared | rb | done 2026-11-30 `7e50252bb` — 23 seat-file purposes read against their seat files: 21 trued 11-21..11-25, Hal's his own 11-28 build, Ines's rewritten. Left as found: Nia's two (older wording, same job) and the five seats not yet on seat files |
+| 7 | One adversarial diff review of Tasks 1–3 and 6 — agy (no codex window up 11-30), brief `docs/for-claude-review/2026-11-30-rb-brief-agy-p122-pulse-format.md` | rb | sent 2026-11-30; findings to be vetted at the line and folded |
 | — | Mags picks the nine herself | — | parked by the builder's format words 11-30 ("maybe its about running a format"); the format fills on the read |
 | — | Daily read | — | parked with it |
 
@@ -183,14 +183,15 @@ Proven 2026-11-30 without a live run: `stepCurate` walked end to end over C117's
 
 ## Open questions
 
-- "life journal" is built as the Lives page (Tamsin Pruitt, `LIVES_PERSONA`); if he meant Ines's Voices page it is a one-line change.
-- The reporter's line (Task 5) and the grader purposes (Task 6) wait on him; until Task 6 Ines's page still receives 1/3 and 2/3 grades against her old seat.
+- Business (Jordan Velez) and wire (Celeste Tran) are the two desks with no slot; they stand for the open three. His call whether either gets one.
+- The reporter's line (Task 5) waits on his word. Draft: "Saturday's desk read of your last piece: <the read's one sentence>. Read as a life, <n> of 3; reach into the city's past, <n> of 3. It ran in the Pulse, <slot> / It did not run." No instruction on the next piece.
 - The charge shipped is the one that filled the tables he saw. A version that shows the judge sports pieces as the reference was proposed and not run.
 - Why the city seats live in the Cycle (their sources stop at it) is a separate job; no row opened.
 - research.29: the Move 5 curation bonus (builder 2026-10-16) no longer orders anything; the narrator's crossing block stays. Row text trued at the session close.
 
 ## Changelog
 
+- 2026-11-30 (research-build) — Builder's newspaper order built (civic, culture, sports ×2, undocked, lives, 3 open); Ines's grader purpose trued to her seat; 23 seat purposes compared; agy briefed. Reorder's suite edits unrun (spend guard).
 - 2026-11-30 (research-build) — Builder: "Ok anything is better than what we have now". Built Tasks 1–3: world read (cached, fail-soft), the nine-slot format, full-text narration. Dry walk of the real step over C117 in four modes; suite assertions held by the guard. First live Sat 2026-12-05.
 - 2026-11-30 (research-build) — Builder's format: civic, sports, undocked, life journal, culture, then four open on score. Filled for C116 and C117 from the second read; C117 seats Hal, Ines and Raines, all unprinted that week.
 - 2026-11-30 (research-build) — Builder: sports is submerged in the world, the others in the Cycle. Read: a sports seat opens a career dossier; city seats get this Cycle's interviews and sheets. The grade's question becomes world-or-Cycle; the sources are a separate job.

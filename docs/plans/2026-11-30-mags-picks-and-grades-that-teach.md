@@ -51,6 +51,18 @@ Points = grade + 1 per citizen no other piece carried that week (+1 more if the 
 
 Read: the table breaks the ties, lifts Lila (C117 first, six citizens nobody else carried), Elliot Graye and Rachel Torres, and drops the 283-word piece that ranked first. Left alone it hands the paper to the Lives page (built from one-off citizens, up to five filings a week) and removes sports (every sports piece names the same players). The table can advise; it cannot be the pick. C117: 67 counted names, 39 carried by one piece only, 14 new to the paper.
 
+### Why sports scores nothing (builder 2026-11-30: "sports are hands down the best articles by far every cycle , so the fact they score 0 tells me this isn't working as is")
+
+Every measure in the old table and in the replay is a citizen-interview measure. C117 per-desk averages, eligible pieces, body text against INTAKE:
+
+| Desk | Pieces | Words | Numbers in the piece | Quotes | Names INTAKE counts |
+|---|---|---|---|---|---|
+| sports | 8 | 656 | 48 | 1.5 | 1.0 |
+| civic | 7 | 843 | 35 | 10.1 | 3.1 |
+| culture | 12 | 873 | 5 | 10.3 | 2.8 |
+
+Anthony Raines's 823-word piece names seven players and carries 80 numbers; all seven names are floor mentions (`floor:true`, role `mentioned`), which `curationScore` drops, so it counts 0 people. Marbury 0, Selena Grant 0, Hal 0. A sports piece is made of players and the record; the table counts neither. One yardstick across desks is the defect, in the shipped table and in the replay alike. The replay table is not built as written (Task 1 redesign).
+
 ## Design
 
 1. **Mags picks.** Saturday: she reads every eligible piece in full (audited, not a canon violation) beside its points and her own week of notes, and returns nine with one line each on why. Code holds only the hard lines: a pick must be an eligible filing, Nia's weekly digest keeps its seat, nine total. A failed or malformed pick falls back to the point order, loud (log + Discord line), never silent. Her column is then written from the full text of her nine.
@@ -124,4 +136,5 @@ Build note: the crons run from the working tree (weekday 18:15 write + gate, 18:
 
 ## Changelog
 
+- 2026-11-30 (research-build) — Builder: sports scoring 0 means the table fails. Read: every measure counts interviewed citizens; sports players are dropped as floor mentions and the record is uncounted. Task 1's table is not built as replayed.
 - 2026-11-30 (research-build) — Created from the builder's direction on agy's review; mechanism read, three-week replay, six questions. Nothing built.

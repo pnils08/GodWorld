@@ -5,6 +5,9 @@
 #
 # Takes a monthly snapshot of the GodWorld droplet and rotates old ones.
 # Keeps the 1 most recent snapshot (a single rolling restore point).
+# Builder 2026-12-01: monthly, keep 1. History lives in the nightly Drive
+# archives (scripts/backup.sh); each snapshot costs $0.06/GB-month (~$7 at
+# 120 GB), so extra copies were most of the bill above the droplet.
 #
 # Usage:
 #   ./scripts/snapshot-droplet.sh          # run manually
@@ -34,7 +37,7 @@ fi
 
 DROPLET_ID="549312661"
 SNAPSHOT_PREFIX="godworld-auto"
-KEEP_COUNT=2
+KEEP_COUNT=1
 DATE_TAG=$(date +%Y-%m-%d)
 SNAPSHOT_NAME="${SNAPSHOT_PREFIX}-${DATE_TAG}"
 API="https://api.digitalocean.com/v2"
@@ -81,7 +84,8 @@ for i in $(seq 1 60); do
 done
 
 if [ "$STATUS" != "completed" ]; then
-  echo "WARNING: Snapshot still in progress after 5 minutes. It may complete in the background."
+  echo "WARNING: Snapshot not completed after 15 minutes. Skipping rotation so the last good snapshot is kept."
+  exit 1
 fi
 
 # Rotate old snapshots — keep only the most recent $KEEP_COUNT

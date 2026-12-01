@@ -89,6 +89,12 @@ The three questions asked of 59 eligible C116–C117 pieces, one call each, gemi
 
 Reads as his: Ines top on every filing, the Aitken pieces (Ines, Hal, Tanya) top, the ledger-audit civic pieces bottom. Open against his read: the judge puts the stat-analysis sports pieces (Raines, Grant, Marbury) at the bottom as "the record handed back"; whether those are among his best is his call (calibration question). Not yet a grader: one model, one pass, 12 cut off.
 
+### Sports is the bar (builder 2026-11-30: "You will not find any articles that connect canon like sports , I'll say I don't read them all but I curate sports by hand , the pieces you say are \"box scores \" are deep analysis of players , I'd argue sports is the bar , nothing comes remotely close , you can read them yourself")
+
+Read 2026-11-30, the three C117 pieces the first judge scored 0–1: Raines on Mariano Rosales (five years, $88M read against six seasons on his card, Baltimore 2040 to Oakland 2041, the paper's own C83 / C106 / C114 coverage, World Series game 2, what the club gave up by paying for the peak); Marbury on Travis Coles (three seasons, Washington to a 22-4 year, Rivas's C98 shoulder, one claim and the result that would kill it); Grant on the Oaks' comebacks (13 games, Reaves as the $30M investment, foundation or dependency). Each is one man's or one club's course read across time, tied to earlier coverage, with a claim and what the record cannot say. "Box scores" was the judge's word repeated without reading the pieces. The first judge's definition of a life (an event or a decision) was wrong: a career read across seasons is the life.
+
+Second read (`onequestion-result-v2.json`, life = a person's whole course, reach into the past added, $0.16, all 59 scored): Raines/Rosales 3, Marbury 2, Raines/Valdez 2, Grant 1 and 0; C117 desk averages culture 2.2, sports 2.1, undocked 2.0, civic 0.9. Better, not his read: it sets sports level with culture, not above it, and the world/data answer no longer separates anything (59 of 59 "world" bar one). A crude count of earlier cycles and seasons cited puts Hal, Raines and Marbury first in C117 but culture first in C115–C116 (the Lives page cites cycles). No measure yet shows sports as the bar. Next: the judge is shown sports pieces as what the top looks like, rather than handed a definition written here.
+
 ## Design
 
 1. **Mags picks.** Saturday: she reads every eligible piece in full (audited, not a canon violation) beside its points and her own week of notes, and returns nine with one line each on why. Code holds only the hard lines: a pick must be an eligible filing, Nia's weekly digest keeps its seat, nine total. A failed or malformed pick falls back to the point order, loud (log + Discord line), never silent. Her column is then written from the full text of her nine.
@@ -163,6 +169,7 @@ Build note: the crons run from the working tree (weekday 18:15 write + gate, 18:
 
 ## Changelog
 
+- 2026-11-30 (research-build) — Builder: sports is the bar. Read the three stat pieces: careers read across seasons and earlier coverage; the judge's "box scores" was wrong. Second read lifts Raines to 3 but only levels sports with culture. Next: sports pieces as the judge's reference.
 - 2026-11-30 (research-build) — First scratch read of the standard on 59 C116–C117 pieces ($0.14): Ines 3 on all eight, Aitken pieces top, civic ledger audits bottom, sports splits (life pieces top, stat analysis bottom); 12 answers cut off. Builder: "now I know why I keep hearing about the same citizens".
 - 2026-11-30 (research-build) — Builder's standard in full: a citizen moved, the data that moved them, what it means to the world (not the data back). Calibration: Ines and sports on top. Scratch test of the question on C116–C117 written, held by the spend guard for his unlock.
 - 2026-11-30 (research-build) — Builder gave the standard: one question, did this move a citizen's life. No grader or picker asks it today. Design to be redrawn from it; open: which reading (a life moves in the piece / the piece moves the life).

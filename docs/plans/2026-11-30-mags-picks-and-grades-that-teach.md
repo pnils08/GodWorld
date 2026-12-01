@@ -131,7 +131,7 @@ Rewritten 2026-11-30 for the format; the first table (point table, Mags's pick) 
 | 1 | The world read: one judge call per eligible piece (the charge read over C116–C117), cached by article hash in `output/world_reads_c<N>.json`; a failed read ranks last, no read at all falls back to grade then length with a log and a Discord line. `cron-saturday-run.js` `worldReads` / `parseWorldRead` | rb | built 2026-11-30 `f1ea3747f` — first live Sat 2026-12-05 |
 | 2 | The format: civic, sports, undocked (the weekly digest when eligible, builder 10-18), lives, culture, four open; one slot per reporter; explicit tie-break (length, then stem). `fillFormat`, `PULSE_FORMAT`, `stepCurate` | rb | built 2026-11-30 `f1ea3747f` |
 | 3 | The narrator reads the nine in full; `freezeModelFitInputs.js` reads the same function | rb | built 2026-11-30 `f1ea3747f` |
-| 4 | Assertions for 1–3 in the Saturday run's suite | rb | drafted in session, not in the file: the guard holds suite writes and runs for the builder's unlock |
+| 4 | Assertions for 1–3 in the Saturday run's suite | rb | done 2026-11-30 — 13 assertions, suite 183 passed, 0 failed |
 | 5 | The reporter reads their world read at the morning wake (all 28 seats); exact words to the builder first | rb | not started — his word on the line |
 | 6 | Grader purpose trued to each seat file (Ines's 11-24 seat is graded on the seat before it); all 28 compared | rb | not started — his go |
 | 7 | One codex diff review of Tasks 1–3 | rb | not started |

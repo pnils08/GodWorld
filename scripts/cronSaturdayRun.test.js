@@ -567,6 +567,37 @@ console.log('Test 6: mergeStorylineLedger');
   const rollCall = 'Carmen opened on the money.\n\nThe council stands:\n- D1 yes\n- D2 no\n- D3 yes\n- D4 absent\n\nThe fund paid out anyway.';
   assert('a roll call inside a reported piece reaches canon', isCodeRenderedBrief(rollCall) === false);
   assert('an auditor-voice brief is still kept out', isCodeRenderedBrief('The supplied record establishes the fund.\n- a\n- b\n- c') === true);
+  // pipeline.122 (builder 2026-11-30): the world read and the Pulse format
+  (function () {
+    const S = require('./cron-saturday-run');
+    const rd = S.parseWorldRead('{"who":["A B","C D","E","F","G","H"],"record":"a trade","reach":2,"tells":"world","how":"x","strength":3}');
+    assert('world read: parsed, names capped at five', rd && rd.strength === 3 && rd.reach === 2 && rd.who.length === 5);
+    assert('world read: strength leads, reach breaks it', S.worldReadScore(rd) === 32 && S.worldReadScore({ strength: 2, reach: 3 }) < S.worldReadScore({ strength: 3, reach: 0 }));
+    assert('world read: no whole strength 0-3 is no read, never a guessed score',
+      S.parseWorldRead('{"strength":"3"}') === null && S.parseWorldRead('{"strength":4}') === null && S.parseWorldRead('prose') === null && S.worldReadScore(null) === null);
+    assert('world read: a missing reach reads 0', S.parseWorldRead('{"strength":2}').reach === 0);
+    const r = (stem, byline, desk, persona) => ({ stem, byline, desk, persona: persona || '' });
+    // ranked order = best first
+    const week = [r('cu1', 'Ines', 'culture'), r('sp1', 'Hal', 'sports'), r('lv1', 'Tamsin', 'culture', 'tamsin-pruitt'), r('sp2', 'Anthony', 'sports'),
+      r('lv2', 'Tamsin', 'culture', 'tamsin-pruitt'), r('ci1', 'Jax', 'civic'), r('ud1', 'Nia', 'undocked'), r('cu2', 'Maria', 'culture'), r('sp3', 'Talia', 'sports'),
+      r('dg', 'Nia', 'undocked-digest'), r('bz', 'Jordan', 'business'), r('ci2', 'Lila', 'civic')];
+    const f = S.fillFormat(week, 9);
+    const slot = n => (f.slots.find(x => x.slot === n) || {}).stem;
+    assert('format: the five named slots take the best of their own kind', slot('civic') === 'ci1' && slot('sports') === 'sp1' && slot('lives') === 'lv1' && slot('culture') === 'cu1');
+    assert('format: the weekly digest holds the UNDOCKED slot over a better-placed daily', slot('undocked') === 'dg');
+    assert('format: four open slots in ranked order, one slot per reporter',
+      f.slots.filter(x => x.slot === 'open').map(x => x.stem).join() === 'sp2,cu2,sp3,bz' && !f.selected.includes('lv2') && !f.selected.includes('ud1'));
+    assert('format: nine, no stem twice', f.selected.length === 9 && new Set(f.selected).size === 9);
+    assert('format: no digest → the best daily', S.fillFormat(week.filter(x => x.stem !== 'dg'), 9).slots.find(x => x.slot === 'undocked').stem === 'ud1');
+    assert('format: a named slot with nothing eligible becomes an open one',
+      S.fillFormat([r('a', 'A', 'civic'), r('t', 'T', 'culture', 'tamsin-pruitt'), r('c', 'C', 'culture'), r('d', 'D', 'business')], 4).slots.map(x => x.slot).join() === 'civic,lives,culture,open');
+    assert('format: a short week prints what it has, a second piece from one reporter last',
+      JSON.stringify(S.fillFormat([r('a', 'A', 'civic'), r('b', 'A', 'civic')], 9).slots) === JSON.stringify([{ slot: 'civic', stem: 'a' }, { slot: 'open', stem: 'b' }]));
+    assert('format: the paper stops at top', S.fillFormat(week, 2).selected.join() === 'ci1,sp1');
+    const long = 'x'.repeat(5000) + '\n## INTAKE\nNAMES: none';
+    const m = S.narrationMaterial(['a', 'zz'], { a: { sidecar: { byline: 'Hal Richmond', desk: 'sports' }, text: long } });
+    assert('narration: the whole piece, no INTAKE, a missing stem skipped', m.includes('x'.repeat(5000)) && !/INTAKE/.test(m) && /^--- Hal Richmond \(sports\) — a ---/.test(m));
+  })();
   console.log(`\n${passed} passed, ${failed} failed`);
   process.exit(failed ? 1 : 0);
 })();

@@ -8,9 +8,10 @@
  *   1 audit    — EIC accuracy audit → eic_scorecard_c{N}.{json,md} (the %-to-90
  *                answer; graduation window per plan §Phase 4). LLM: gemini-flash
  *                + deterministic INTAKE-name ledger re-check (hard fail class).
- *   2 curate   — grade first (pipeline.79), then storyline moves + audit verdict; storyline
- *                dedup, top ~9 → edition_curation_c{N}.json. Canon-violations
- *                never publish.
+ *   2 curate   — pipeline.122: one world read per eligible piece (LLM: gemini-flash, cached by
+ *                article hash → world_reads_c{N}.json), then the format: civic, sports, undocked,
+ *                lives, culture + four open, one slot per reporter → edition_curation_c{N}.json.
+ *                Canon-violations never publish.
  *   3 narrate  — Mags narrates the Pulse from the curated set (Sonnet, the one
  *                voice-critical call) → cycle_pulse_c{N}.md
  *   3b attach  — engine.270: an untagged staged article that prints a registry
@@ -1382,8 +1383,9 @@ async function stepAudit(cycle) {
 }
 
 // ---------------------------------------------------------------------------
-// Step 2 — curation. Mechanical rank over the audited set; canon-violations
-// never publish; storyline dedup keeps one article per thread in the top set.
+// Step 2 — curation. Canon-violations never publish. Since pipeline.122 the order is the world read and the
+// pick is the format (below, above stepCurate); curationScore, crossoverBonus and reserveDigestSeat are kept
+// for the record of how C102–C117 were picked and order nothing.
 // ---------------------------------------------------------------------------
 // A storyline the attach pass added (engine.270 Task 7) counts coverage on the
 // ledger and never moves the print pick: curation reads assigned storylines only.
@@ -1489,6 +1491,91 @@ function crossoverBlock(crossovers) {
     ).join('; ')).join('\n') + '\n\n';
 }
 
+// ---------------------------------------------------------------------------
+// pipeline.122 (builder 2026-11-30) — the world read and the Pulse format.
+// "Sports is submerged in the godworld, the others submerge in the cycle" · "did this move a citizen and can you
+// point the data that did … The point is to tell me about the world not that data." One read of every eligible
+// piece, the same question for every desk; the score orders pieces inside a slot and fills the open four.
+// The seat-contract grade, the name count and the crossover bonus no longer order anything.
+// The charge is the one read over C116–C117 on 2026-11-30 (output/research-build/2026-11-30-p122): two passes
+// agreed on 52 of 59 scores and on 17 of 18 printed slots.
+// ---------------------------------------------------------------------------
+const WORLD_READ_MODEL = arg('--read-model', AUDIT_MODEL);
+const WORLD_READ_CHARGE = 'You read one piece from a city newspaper. The city keeps a record (stats, ledgers, events, the paper\'s own earlier coverage); the record is always true and is not the story. ' +
+  'The story is what the record means to a person and to the city. A life is a person\'s whole course: a career, a season, a contract, a trade, a marriage, a job, a decision, a loss. ' +
+  'A piece that reads one named person\'s record across time and says what it means for them is that person\'s life, whether or not they are quoted. Answer four things: ' +
+  '(1) whose life is this piece about — at most five names; (2) what on the record the piece points at; ' +
+  '(3) how far it reaches into the city\'s past — earlier seasons, earlier cycles, earlier coverage it connects to this moment; ' +
+  '(4) does it say what the record means (a claim, a stake, a consequence for the person or the city), or does it only list the record. ' +
+  'Return ONLY JSON, short strings: {"who": ["<name>"], "record": "<what it points at>", "reach": 0|1|2|3, "tells": "world"|"data", "how": "<one sentence>", "strength": 0|1|2|3} ' +
+  '— reach: 0 this moment only, 1 one earlier point, 2 several, 3 a long arc tied to now. ' +
+  'strength: 0 no person at the centre, the record listed; 1 a person touched in passing; 2 a person\'s course clearly read or moved; 3 the piece is that life and what it means.';
+// A read is usable only with a whole strength 0-3; anything else is no read (never a guessed score).
+function parseWorldRead(text) {
+  let j;
+  try { j = extractJson(text); } catch (_) { return null; }
+  if (!j || !Number.isInteger(j.strength) || j.strength < 0 || j.strength > 3) return null;
+  const reach = Number.isInteger(j.reach) && j.reach >= 0 && j.reach <= 3 ? j.reach : 0;
+  return { strength: j.strength, reach,
+    who: (Array.isArray(j.who) ? j.who : []).map(n => String(n).trim()).filter(Boolean).slice(0, 5),
+    record: String(j.record || '').replace(/\s+/g, ' ').trim().slice(0, 240),
+    tells: j.tells === 'data' ? 'data' : 'world',
+    how: String(j.how || '').replace(/\s+/g, ' ').trim().slice(0, 300) };
+}
+// Strength leads; reach breaks it. null = the piece was not read.
+function worldReadScore(read) { return read ? read.strength * 10 + read.reach : null; }
+const proseOf = text => String(text || '').replace(/## INTAKE[\s\S]*$/, '').trim();
+// One read per Article's bytes, kept on disk: a recovery re-run of this step reads the same answers back, so the
+// nine cannot change under a column already written from them, and nothing is paid for twice.
+async function worldReads(cycle, entries) {
+  const p = path.join(ROOT, 'output', 'world_reads_c' + cycle + '.json');
+  const cache = readJsonSafe(p) || {};
+  const out = {}; const failed = [];
+  for (const e of entries) {
+    const hit = cache[e.articleSha256];
+    if (hit && Number.isInteger(hit.strength)) { out[e.stem] = hit; continue; }
+    let read = null, err = '';
+    for (let attempt = 1; attempt <= 2 && !read; attempt++) {
+      try { read = parseWorldRead(await orChat(WORLD_READ_MODEL, WORLD_READ_CHARGE, proseOf(e.text), 1200)); if (!read) err = 'unreadable answer'; }
+      catch (x) { err = String(x.message).slice(0, 160); }
+    }
+    if (!read) { failed.push(e.stem); console.log('  [read failed] ' + e.stem + ' — ' + err); continue; }
+    cache[e.articleSha256] = Object.assign({ stem: e.stem, model: WORLD_READ_MODEL }, read);
+    out[e.stem] = cache[e.articleSha256];
+  }
+  try { fs.writeFileSync(p, JSON.stringify(cache, null, 2)); } catch (x) { console.log('  [warn] world reads not saved: ' + x.message); }
+  return { reads: out, failed };
+}
+// The Pulse format (builder 2026-11-30: "9 slots get filed , like best civic , best sports , undocked , life journal ,
+// best culture , and the last 4 are best scores remaining"). "life journal" is read as the Lives page until he says
+// otherwise. UNDOCKED's slot is the weekly digest whenever it is eligible (builder 2026-10-18: the digest is where
+// every pilot is a subject, and print is their only door to usage), else the best daily.
+const LIVES_PERSONA = 'tamsin-pruitt';
+const PULSE_FORMAT = [
+  { slot: 'civic', match: r => r.desk === 'civic' },
+  { slot: 'sports', match: r => r.desk === 'sports' },
+  { slot: 'undocked', match: r => r.desk === 'undocked-digest', orElse: r => r.desk === 'undocked' },
+  { slot: 'lives', match: r => r.persona === LIVES_PERSONA },
+  { slot: 'culture', match: r => r.desk === 'culture' && r.persona !== LIVES_PERSONA }
+];
+// Pure. `ranked` is already in order (best first). One slot per reporter while anyone unseated is left; a named slot
+// with no eligible piece becomes an open one; a short week prints what it has.
+function fillFormat(ranked, top) {
+  const slots = []; const taken = new Set(); const reporters = new Set();
+  const who = r => r.byline || r.stem;
+  const seat = (slot, r) => { slots.push({ slot, stem: r.stem }); taken.add(r.stem); reporters.add(who(r)); };
+  const free = f => (ranked || []).find(r => !taken.has(r.stem) && !reporters.has(who(r)) && f(r));
+  for (const f of PULSE_FORMAT) {
+    if (slots.length >= top) break;
+    const r = free(f.match) || (f.orElse ? free(f.orElse) : null);
+    if (r) seat(f.slot, r);
+  }
+  while (slots.length < top) { const r = free(() => true); if (!r) break; seat('open', r); }
+  // every reporter seated and room left: a second piece from one of them fills the page
+  for (const r of (ranked || [])) { if (slots.length >= top) break; if (!taken.has(r.stem)) { slots.push({ slot: 'open', stem: r.stem }); taken.add(r.stem); } }
+  return { selected: slots.map(x => x.stem), slots };
+}
+
 async function stepCurate(cycle) {
   console.log('--- step 2: curation ---');
   const scorecard = readJsonSafe(path.join(ROOT, 'output', 'eic_scorecard_c' + cycle + '.json'));
@@ -1503,39 +1590,42 @@ async function stepCurate(cycle) {
   // research.29 Move 5: citizens crossing systems this week, from the whole staged set
   const crossovers = crossoverCitizens(set, undockedBoardCandidates());
   for (const x of crossovers) console.log('  [crossover] ' + x.name + ' — ' + x.systems.join(' + ') + ' (' + x.pieces.length + ' piece(s))');
-  const ranked = set
-    .filter(e => byStem[e.stem] && byStem[e.stem].verdict !== 'canon-violation')
-    .map(e => ({ stem: e.stem, byline: e.sidecar.byline || '', desk: e.sidecar.desk || '',
-      grade: e.grade == null ? null : e.grade,
-      score: curationScore(e, byStem[e.stem]) + crossoverBonus(e, crossovers), slug: primarySlug(e), verdict: byStem[e.stem].verdict }))
-    // pipeline.79: the week's best-graded work leads; the storyline/names/audit count breaks
-    // ties; an ungraded filing ranks below every graded one.
-    .sort((a, b) => ((b.grade == null ? -1 : b.grade) - (a.grade == null ? -1 : a.grade)) || (b.score - a.score));
-  // Storyline variety works INSIDE a grade (codex .79 #2): a lower grade never takes a slot from a
-  // higher one for being on a fresh thread. Per grade: unique threads first, then that grade's rest.
-  const seen = new Set(); let selected = [];
-  const tiers = [...new Set(ranked.map(r => r.grade))];
-  for (const g of tiers) {
-    const tier = ranked.filter(r => r.grade === g);
-    for (const r of tier) {
-      if (selected.length >= top) break;
-      if (r.slug && seen.has(r.slug)) continue;
-      if (r.slug) seen.add(r.slug);
-      selected.push(r.stem);
-    }
-    for (const r of tier) {
-      if (selected.length >= top) break;
-      if (!selected.includes(r.stem)) selected.push(r.stem);
-    }
+  const eligible = set.filter(e => byStem[e.stem] && byStem[e.stem].verdict !== 'canon-violation');
+  // pipeline.122: the world read orders the paper. A failed read never stops the run: that piece ranks last; with no
+  // read at all the order falls back to grade then length, said out loud here and on Discord.
+  let reads = {}, readFailed = eligible.map(e => e.stem), readError = null;
+  try { const w = await worldReads(cycle, eligible); reads = w.reads; readFailed = w.failed; }
+  catch (e) { readError = e.message; console.error('[WORLD READ FAILED] ' + e.message); }
+  const noReads = eligible.length > 0 && !Object.keys(reads).length;
+  if (noReads || readFailed.length) {
+    const msg = noReads ? 'no piece was read — the nine are ordered by grade then length' : readFailed.length + ' of ' + eligible.length + ' pieces were not read and rank last';
+    console.error('[WORLD READ] c' + cycle + ': ' + msg + (readError ? ' (' + readError + ')' : ''));
+    try {
+      const { sendDiscordText } = require(path.join(ROOT, 'scripts', 'notebooklmPush'));
+      await sendDiscordText('⚠️ **Saturday world read (c' + cycle + ')**: ' + msg + '. Re-run: `node scripts/cron-saturday-run.js --cycle ' + cycle + ' --step curate`');
+    } catch (e2) { console.error('[DISCORD PING FAILED] (non-blocking): ' + e2.message); }
   }
-  const seat = reserveDigestSeat(selected, ranked, top);
-  selected = seat.selected;
-  if (seat.stem) console.log('  [seat] UNDOCKED weekly digest seated: ' + seat.stem);
+  const wordsOf = e => (proseOf(e.text).match(/\S+/g) || []).length;
+  const ranked = eligible
+    .map(e => { const read = reads[e.stem] || null; return { stem: e.stem, byline: e.sidecar.byline || '', desk: e.sidecar.desk || '', persona: e.sidecar.persona || '',
+      grade: e.grade == null ? null : e.grade, score: worldReadScore(read), words: wordsOf(e),
+      read: read ? { strength: read.strength, reach: read.reach, tells: read.tells, who: read.who, record: read.record, how: read.how } : null,
+      slug: primarySlug(e), verdict: byStem[e.stem].verdict }; })
+    // an unread piece ranks below every read one; with no reads the grade leads; length, then the stem, settle the rest —
+    // nothing is left to the order the files were listed in
+    .sort((a, b) => ((b.score == null ? -1 : b.score) - (a.score == null ? -1 : a.score)) ||
+      (noReads ? ((b.grade == null ? -1 : b.grade) - (a.grade == null ? -1 : a.grade)) : 0) ||
+      (b.words - a.words) || a.stem.localeCompare(b.stem));
+  const filled = fillFormat(ranked, top);
+  const selected = filled.selected;
+  const slotOf = {}; for (const x of filled.slots) slotOf[x.stem] = x.slot;
   const excluded = set.length - ranked.length - unaudited.length;
-  const out = { cycle: String(cycle), top, selected, ranked, excludedCanonViolations: excluded, unaudited, crossovers, digestSeat: seat.stem };
+  const digest = filled.slots.find(x => x.slot === 'undocked' && (ranked.find(r => r.stem === x.stem) || {}).desk === 'undocked-digest');
+  const out = { cycle: String(cycle), top, selected, slots: filled.slots, ranked, excludedCanonViolations: excluded, unaudited, crossovers,
+    digestSeat: digest ? digest.stem : null, worldRead: { model: WORLD_READ_MODEL, read: Object.keys(reads).length, failed: readFailed, fallback: noReads } };
   const p = path.join(ROOT, 'output', 'edition_curation_c' + cycle + '.json');
   fs.writeFileSync(p, JSON.stringify(out, null, 2));
-  for (const r of ranked) console.log((selected.includes(r.stem) ? '  PRINT ' : '        ') + (r.grade == null ? '-  ' : r.grade + '/4') + ' ' + String(r.score).padStart(5) + '  ' + r.stem);
+  for (const r of ranked) console.log((slotOf[r.stem] ? '  PRINT ' + slotOf[r.stem].padEnd(9) : '        ' + ' '.repeat(9)) + (r.read ? r.read.strength + '/3 reach ' + r.read.reach : 'unread     ') + '  ' + r.stem);
   console.log(selected.length + ' selected of ' + set.length + ' staged (' + excluded + ' canon-violation excluded) → ' + path.relative(ROOT, p));
   return out;
 }
@@ -1565,18 +1655,26 @@ const NARRATOR_CHARGE = (cycle, crossoverCount) => [
   'still the DA. Name what the crossing means for them and for the city. The crossing is yours to name.'
 ] : []).join('\n');
 
+// What the narrator reads: each of the nine in full (pipeline.122 — the 2,400-character cut showed her the first third
+// of a piece and none of where its reporting landed). 20,000 characters is a guard against a runaway file, far above
+// any filing so far. freezeModelFitInputs reads this same function, so its record is what she saw.
+const NARRATION_PIECE_CAP = 20000;
+function narrationMaterial(selected, byStem) {
+  return (selected || []).map(stem => {
+    const e = byStem[stem];
+    if (!e) return null;
+    return '--- ' + (e.sidecar.byline || 'staff') + ' (' + (e.sidecar.desk || '') + ') — ' + stem + ' ---\n' +
+      proseOf(e.text).slice(0, NARRATION_PIECE_CAP);
+  }).filter(Boolean).join('\n\n');
+}
+
 async function stepNarrate(cycle) {
   console.log('--- step 3: narration (Mags) ---');
   const curation = readJsonSafe(path.join(ROOT, 'output', 'edition_curation_c' + cycle + '.json'));
   if (!curation) throw new Error('no edition_curation_c' + cycle + '.json — run --step curate first');
   const set = loadStagedSet(cycle);
   const byStem = {}; for (const e of set) byStem[e.stem] = e;
-  const material = curation.selected.map(stem => {
-    const e = byStem[stem];
-    if (!e) return null;
-    return '--- ' + (e.sidecar.byline || 'staff') + ' (' + (e.sidecar.desk || '') + ') — ' + stem + ' ---\n' +
-      e.text.replace(/## INTAKE[\s\S]*$/, '').trim().slice(0, 2400);
-  }).filter(Boolean).join('\n\n');
+  const material = narrationMaterial(curation.selected, byStem);
   if (!material) throw new Error('curated set resolved to zero articles');
   // research.29 Move 5: the crossing citizens the curation step found, ahead of the reporting
   const crossovers = printedCrossovers(curation.crossovers, curation.selected);
@@ -1918,4 +2016,5 @@ module.exports = { editionBody, writePrintedReporterRows, bylinePublishedRows, b
   aggregateStorylineSignals, mergeStorylineLedger, STORYLINE_LEDGER_HEADERS, verifyStagedProof,
   attachStorylines, storylineAttachNames, stepAttach, commitAttaches, loadStorylineRegistryStrict, checkStorylineRegistry, primarySlug,
   isCodeRenderedBrief, stagedGrade, bylinePublishedRows, bylineResolves,
-  auditOne, auditPrompt, loadLedgerProfiles, worldSummaryText, livedEventsGroundTruth, livedDumpDir, deskSystem, crossoverCitizens, printedCrossovers, reserveDigestSeat, undockedGroundTruth, crossoverBonus, crossoverBlock, undockedBoardCandidates, NARRATOR_CHARGE, curationScore };
+  auditOne, auditPrompt, loadLedgerProfiles, worldSummaryText, livedEventsGroundTruth, livedDumpDir, deskSystem, crossoverCitizens, printedCrossovers, reserveDigestSeat, undockedGroundTruth, crossoverBonus, crossoverBlock, undockedBoardCandidates, NARRATOR_CHARGE, curationScore,
+  parseWorldRead, worldReadScore, fillFormat, narrationMaterial, PULSE_FORMAT, WORLD_READ_CHARGE, stepCurate };

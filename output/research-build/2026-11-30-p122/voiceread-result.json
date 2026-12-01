@@ -1,0 +1,59 @@
+{
+  "cost": 0.019017749999999996,
+  "out": [
+    {
+      "by": "Sgt. Rachel Torres",
+      "idChars": 697,
+      "voice": 3,
+      "why": "The piece thoroughly embodies Rachel's background as a former police PIO, featuring her trademark measured, non-dramatic analysis that deconstructs incident classifications and exposes the procedural gap between raw data and actual clearance."
+    },
+    {
+      "by": "Trevor Shimizu",
+      "idChars": 562,
+      "voice": 3,
+      "why": "The piece impeccably reflects Shimizu's log-obsessed, early-warning transit analysis, translating engineering mechanics like compounding dwell time while hunting down systemic discrepancies in the data."
+    },
+    {
+      "by": "Sharon Okafor",
+      "idChars": 678,
+      "voice": 3,
+      "why": "The piece perfectly embodies Sharon's psychological lens on nightlife data, translating crowd behavior and venue records into an analytical yet deeply human study of collective emotional processing."
+    },
+    {
+      "by": "Farrah Del Rio",
+      "idChars": 799,
+      "voice": 3,
+      "why": "The piece perfectly embodies Del Rio's sharp, first-person investigative opinion style, systematically laying conflicting official statements side by side and ending with a direct dare to the city to prove her wrong."
+    },
+    {
+      "by": "Dr. Lila Mezran",
+      "idChars": 605,
+      "voice": 3,
+      "why": "The piece reads unmistakably like a clinical log audit, methodically dissecting chart discrepancies and data gaps with exact, calm detachment."
+    },
+    {
+      "by": "Elliot Graye",
+      "idChars": 602,
+      "voice": 3,
+      "why": "The piece perfectly captures Elliot's focus on quiet communal work over spectacle, his deep respect for people's dignity, and his scrupulous, straight-playing journalistic ethics."
+    },
+    {
+      "by": "Nia Rook",
+      "idChars": 247,
+      "voice": 2,
+      "why": "The focus on Kapoor's internal curiosity and personal motives over raw standings reflects Nia's deep engagement with people, though the recap maintains standard journalistic restraint."
+    },
+    {
+      "by": "Simon Leary",
+      "idChars": 761,
+      "voice": 3,
+      "why": "The piece captures Leary's distinct architectural lens on sports, using load-bearing structural metaphors, measured long-then-short cadences, and weighted em-dash asides throughout."
+    },
+    {
+      "by": "Kai Marston",
+      "idChars": 635,
+      "voice": 2,
+      "why": "The focus on crowd energy, Oakland scenes, and sensory details strongly reflects Kai's style, though the clunky data-ledger score callouts occasionally disrupt his natural immersive cadence."
+    }
+  ]
+}

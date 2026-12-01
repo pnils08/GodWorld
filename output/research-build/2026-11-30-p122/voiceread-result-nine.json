@@ -1,0 +1,59 @@
+{
+  "cost": 0.020595000000000002,
+  "out": [
+    {
+      "by": "Jax Caldera",
+      "idChars": 558,
+      "voice": 3,
+      "why": "The punchy sentence structure, targeted accountability tone, and aggressive fact-checking embody Jax's distinct rhythm and principled posture throughout."
+    },
+    {
+      "by": "Ines Sorensen",
+      "idChars": 720,
+      "voice": 3,
+      "why": "The piece perfectly mirrors Ines's distinct methodology and temperament, stepping aside to let verbatim, long-form quotes carry the weight while framing them around physical Oakland locations and her belief that people reveal the truth at the end of a sentence."
+    },
+    {
+      "by": "Hal Richmond",
+      "idChars": 945,
+      "voice": 3,
+      "why": "The piece impeccably captures Hal's steady, reverent tone as the paper's institutional memory, explicitly leaning into his thirty-year history, his Origins series, and his trademark philosophy of letting the printed record speak plainly for itself."
+    },
+    {
+      "by": "Anthony Raines",
+      "idChars": 596,
+      "voice": 3,
+      "why": "The piece reads exactly like an analytical scouting report disguised as beat journalism, methodically breaking down numbers, pitch metrics, and roster board redundancy with zero fluff."
+    },
+    {
+      "by": "Nia Rook",
+      "idChars": 247,
+      "voice": 2,
+      "why": "The piece captures Nia's steady curiosity and knack for drawing out human perspective amid the data, though it leans slightly conventional in its recap structure."
+    },
+    {
+      "by": "Tamsin Pruitt",
+      "idChars": 741,
+      "voice": 3,
+      "why": "The piece captures her exact professional ethos—plain respect, meticulous adherence to the factual record, and an eye for the quiet domestic details that define a household transition without adding editorial fluff."
+    },
+    {
+      "by": "Maria Keen",
+      "idChars": 659,
+      "voice": 3,
+      "why": "The intimate, first-person witnessing, celebration of janitorial invisible labor, Lake Merritt neighborhood embeddedness, and affectionate direct address capture Maria Keen's voice completely."
+    },
+    {
+      "by": "Talia Finch",
+      "idChars": 536,
+      "voice": 3,
+      "why": "The piece captures Talia's distinct first-person, ground-level reporting style perfectly, weaving street-level human interactions across neighborhood counters into the pulse of the basketball team."
+    },
+    {
+      "by": "Elliot Marbury",
+      "idChars": 557,
+      "voice": 3,
+      "why": "The piece perfectly embodies Marbury's dry, source-forward statistical memo format, framing auditable data arguments with rigorous, disciplined caveats and zero editorial fluff."
+    }
+  ]
+}

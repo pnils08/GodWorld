@@ -2,7 +2,7 @@
   "generated": "2026-12-01",
   "generator": "scripts/stubEngine.js",
   "filesScanned": 179,
-  "functionsMapped": 1822,
+  "functionsMapped": 1824,
   "sFields": {
     "absoluteCycle": {
       "writers": [
@@ -830,6 +830,7 @@
         "phase01-config/canonNeighborhoodLoader.js::isCanonNeighborhood_",
         "phase01-config/canonNeighborhoodLoader.js::resolveHoodOrChild_",
         "phase02-world-state/applyInitiativeImplementationEffects.js::buildDisbursementSlice_",
+        "phase02-world-state/applyInitiativeImplementationEffects.js::civicUpkeepDraw_",
         "phase02-world-state/updateTransitMetrics.js::transitCorridorBase_",
         "phase02-world-state/updateTransitMetrics.js::transitStationShares_",
         "phase05-citizens/applyBusinessDynamics.js::applyBusinessDynamics_",
@@ -2371,6 +2372,15 @@
       ],
       "readers": [
         "phase02-world-state/applyInitiativeImplementationEffects.js::applyInitiativeImplementationEffects_"
+      ]
+    },
+    "civicUpkeep": {
+      "writers": [
+        "phase02-world-state/applyInitiativeImplementationEffects.js::applyInitiativeImplementationEffects_"
+      ],
+      "readers": [
+        "phase02-world-state/applyInitiativeImplementationEffects.js::applyInitiativeImplementationEffects_",
+        "phase04-events/careJusticeService.js::careJusticeOariHoods_"
       ]
     },
     "initiativeDisbursement": {

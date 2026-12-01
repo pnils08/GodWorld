@@ -130,6 +130,11 @@ function careJusticeOariHoods_(ctx, initiativeId) {
     }
     var intensity = initiativePhaseIntensity_(phase);
     if (intensity <= 0) continue;
+    // civic.51 M20 (2): a Cycle the city could pay nothing toward it (Phase 2, S.civicUpkeep), the vans do not go out.
+    var upRows = ctx && ctx.summary && ctx.summary.civicUpkeep && ctx.summary.civicUpkeep.rows ? ctx.summary.civicUpkeep.rows : [];
+    var unpaid = false;
+    for (var ur = 0; ur < upRows.length; ur++) { if (upRows[ur].initiativeId === initiativeId && upRows[ur].share === 0) unpaid = true; }
+    if (unpaid) continue;
     var parts = String(row[cols.AffectedNeighborhoods] || '').split(/[,;]+/);
     for (var h = 0; h < parts.length; h++) {
       var hood = parts[h].replace(/^\s+|\s+$/g, '');

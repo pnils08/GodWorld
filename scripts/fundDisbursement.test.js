@@ -260,6 +260,20 @@ function pool() {
   ok(cells.some(c => c.col === phaseCol && c.value === 'complete') && cells.some(c => c.col === notesCol && /budget exhausted/.test(c.value) && /^notes\n/.test(c.value)), 'budget at zero → phase complete + MilestoneNotes appended (prior notes kept)');
   ok(out.paid === 30000 && out.grants === 2, 'the final 30,000 still pays what it can (13000 + 17000 partial)');
 }
+{ // civic.51 M20 (2): the same last tranche on a standing fund under the switch — the fund is not closed
+  appends.length = 0; cells.length = 0;
+  const ctx = ctxWith([TR('INIT-001', 'passed', 'disbursement-active', 'Standing', 'West Oakland', 'signed', 108, 30000)], pool(), { civicStandStartCycle: 110 }, 110, []);
+  E.applyInitiativeImplementationEffects_(ctx);
+  const out = E.applyFundDisbursement_(ctx, 110);
+  const p = ctx.summary.initiativeDisbursement.programs[0];
+  const phaseCol = TR_HEAD.indexOf('ImplementationPhase') + 1, notesCol = TR_HEAD.indexOf('MilestoneNotes') + 1;
+  ok(p.standing === true && p.newRemaining === 0 && out.paid === 30000, 'M20: a standing fund under the switch still pays its last own tranche');
+  ok(!cells.some(c => c.col === phaseCol) && !cells.some(c => c.col === notesCol && /budget exhausted/.test(c.value)), 'M20: … and is not stamped complete (the city carries it from the next Cycle)');
+  ok(cells.some(c => c.col === notesCol && /the city carries it from here/.test(c.value)), 'M20: … the row says once that the city carries it from here');
+  const off = ctxWith([TR('INIT-001', 'passed', 'disbursement-active', 'Standing', 'West Oakland', 'signed', 108, 30000)], pool(), {}, 110, []);
+  E.applyInitiativeImplementationEffects_(off);
+  ok(off.summary.initiativeDisbursement.programs[0].standing === false, 'M20: switch off → the flag is never set');
+}
 { // empty pool still drains the fund (off-camera disbursement is the fact)
   appends.length = 0; cells.length = 0;
   const ctx = ctxWith([TR('INIT-001', 'passed', 'disbursement-active', 'Standing', 'Dimond', 'signed')], pool(), {}, 110, []);

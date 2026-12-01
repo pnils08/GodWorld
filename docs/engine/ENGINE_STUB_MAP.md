@@ -428,14 +428,19 @@
 - **getCivicTendDials_(ctx)**
 
 - **applyInitiativeImplementationEffects_(ctx)**
-  Reads: S.absoluteCycle, S.civicMotionLanded, S.civicStandRead, S.cycleId, S.initiativeDisbursement, S.initiativeImplementationEffects, S.initiativeImplementationTriggers, S.initiativeNeighborhoodEffects, S.previousCycleState, S.sentiment, S.sportsZones
-  Writes: S.civicMotionLanded, S.civicStandRead, S.initiativeDisbursement, S.initiativeHealthRelief, S.initiativeImplementationEffects, S.initiativeNeighborhoodEffects, S.initiativeRenewalCredits, S.initiativeSpend, S.sentiment, S.treasury
+  Reads: S.absoluteCycle, S.civicMotionLanded, S.civicStandRead, S.civicUpkeep, S.cycleId, S.initiativeDisbursement, S.initiativeImplementationEffects, S.initiativeImplementationTriggers, S.initiativeNeighborhoodEffects, S.previousCycleState, S.sentiment, S.sportsZones
+  Writes: S.civicMotionLanded, S.civicStandRead, S.civicUpkeep, S.initiativeDisbursement, S.initiativeHealthRelief, S.initiativeImplementationEffects, S.initiativeNeighborhoodEffects, S.initiativeRenewalCredits, S.initiativeSpend, S.sentiment, S.treasury
   Config: ctx.config.cycleCount, ctx.config.treasuryOpeningBalance, ctx.config.treasuryWeeklyAllocation
   Sheets: City_Treasury, Initiative_Tracker
 
 - **getCivicSpendDials_(ctx)**
 
 - **planRenewalCredit_(input)**
+
+- **civicUpkeepNeed_(input)**
+
+- **civicUpkeepDraw_(ctx, treasury, input)**
+  Reads: S.canonHoods
 
 - **planInitiativeSpend_(input)**
 
@@ -938,7 +943,7 @@
 - **careJusticeOariConfig_()**
 
 - **careJusticeOariHoods_(ctx, initiativeId)**
-  Reads: S.absoluteCycle, S.cycleId
+  Reads: S.absoluteCycle, S.civicUpkeep, S.cycleId
   Config: ctx.config.cycleCount
   Sheets: Initiative_Tracker
 
@@ -5004,4 +5009,4 @@ _No top-level function declarations found (helper/constants file)._
 ---
 
 **Files scanned:** 179
-**Functions mapped:** 1822
+**Functions mapped:** 1824

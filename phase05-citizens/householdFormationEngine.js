@@ -1579,7 +1579,9 @@ function applyFundDisbursementBody_(ctx, cycle, out) {
     if (tracker && typeof queueCellIntent_ === 'function' && program.sheetRow > 1) {
       if (tRemain >= 0) queueCellIntent_(ctx, 'Initiative_Tracker', program.sheetRow, tRemain + 1, newRemaining, 'engine.259 tranche C' + cycle + ' ' + program.initiativeId, 'civic', 5);
       if (tLast >= 0) queueCellIntent_(ctx, 'Initiative_Tracker', program.sheetRow, tLast + 1, Number(cycle), 'engine.259 disburse receipt C' + cycle + ' ' + program.initiativeId, 'civic', 5);
-      if (newRemaining <= 0 && tPhase >= 0) {
+      // civic.51 M20 (2): a standing fund the city now carries is not closed when its own money ends (the flag is set
+      // in Phase 2, only under World_Config civicStandStartCycle).
+      if (newRemaining <= 0 && tPhase >= 0 && program.standing !== true) {
         queueCellIntent_(ctx, 'Initiative_Tracker', program.sheetRow, tPhase + 1, 'complete', 'engine.259 budget exhausted C' + cycle + ' ' + program.initiativeId, 'civic', 5);
         if (tNotes >= 0) {
           var prior = String(tracker.getRange(program.sheetRow, tNotes + 1).getValue() || '');

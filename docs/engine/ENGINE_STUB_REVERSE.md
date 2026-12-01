@@ -14,7 +14,7 @@
 
 ---
 
-**Files scanned:** 179 · **Functions mapped:** 1822 · **S.* fields:** 392 · **Sheets:** 65
+**Files scanned:** 179 · **Functions mapped:** 1824 · **S.* fields:** 393 · **Sheets:** 65
 
 ## S.* / ctx.summary reverse index
 
@@ -53,7 +53,7 @@
 | `S.businessDeclines` | `phase05-citizens/applyBusinessDynamics.js::applyBusinessDynamics_` | `phase05-citizens/applyBusinessDynamics.test.js::ctxWith`, `phase05-citizens/runCareerEngine.js::runCareerEngine_` | 1 | 2 |
 | `S.businessDynamicsState` | `phase05-citizens/applyBusinessDynamics.js::applyBusinessDynamics_` | `phase05-citizens/applyBusinessDynamics.test.js::ctxWith`, `phase09-digest/finalizeCycleState.js::finalizeCycleState_` | 1 | 2 |
 | `S.canonHoodCount` | `phase01-config/canonNeighborhoodLoader.js::loadCanonNeighborhoods_` | _(none)_ | 1 | 0 |
-| `S.canonHoods` | `phase01-config/canonNeighborhoodLoader.js::loadCanonNeighborhoods_` | `phase01-config/canonNeighborhoodLoader.js::buildAdjacencyFromSheet_`, `phase01-config/canonNeighborhoodLoader.js::countTrackedByHood_`, `phase01-config/canonNeighborhoodLoader.js::getCanonNeighborhoods_`, `phase01-config/canonNeighborhoodLoader.js::getCoreSimNeighborhoods_`, `phase01-config/canonNeighborhoodLoader.js::getDistrictHoods_`, `phase01-config/canonNeighborhoodLoader.js::getHoodAttention_`, …(+22 more) | 1 | 28 |
+| `S.canonHoods` | `phase01-config/canonNeighborhoodLoader.js::loadCanonNeighborhoods_` | `phase01-config/canonNeighborhoodLoader.js::buildAdjacencyFromSheet_`, `phase01-config/canonNeighborhoodLoader.js::countTrackedByHood_`, `phase01-config/canonNeighborhoodLoader.js::getCanonNeighborhoods_`, `phase01-config/canonNeighborhoodLoader.js::getCoreSimNeighborhoods_`, `phase01-config/canonNeighborhoodLoader.js::getDistrictHoods_`, `phase01-config/canonNeighborhoodLoader.js::getHoodAttention_`, …(+23 more) | 1 | 29 |
 | `S.canonSportsPhase` | `phase05-citizens/runAsUniversePipeline.js::runAsUniversePipeline_` | _(none)_ | 1 | 0 |
 | `S.careerChurn` | `phase06-analysis/economicRippleEngine.js::detectCareerRipples_` | _(none)_ | 1 | 0 |
 | `S.careerEvents` | `phase05-citizens/runCareerEngine.js::runCareerEngine_` | _(none)_ | 1 | 0 |
@@ -96,6 +96,7 @@
 | `S.civicRoleDraws` | `phase05-citizens/runCivicRoleEngine.js::runCivicRoleEngine_` | _(none)_ | 1 | 0 |
 | `S.civicStageCohort` | `phase05-citizens/civicInitiativeEngine.js::freezeCivicStageCohort_` | `phase05-citizens/civicInitiativeEngine.js::civicStageCohortFor_` | 1 | 1 |
 | `S.civicStandRead` | `phase02-world-state/applyInitiativeImplementationEffects.js::applyInitiativeImplementationEffects_` | `phase02-world-state/applyInitiativeImplementationEffects.js::applyInitiativeImplementationEffects_` | 1 | 1 |
+| `S.civicUpkeep` | `phase02-world-state/applyInitiativeImplementationEffects.js::applyInitiativeImplementationEffects_` | `phase02-world-state/applyInitiativeImplementationEffects.js::applyInitiativeImplementationEffects_`, `phase04-events/careJusticeService.js::careJusticeOariHoods_` | 1 | 2 |
 | `S.civicVoiceSentiment` | `phase02-world-state/applyInitiativeImplementationEffects.js::loadCivicVoiceSentiment_` | `phase02-world-state/applyEditionCoverageEffects.js::applyEditionCoverageEffects_` | 1 | 1 |
 | `S.commuteFlows` | `phase02-world-state/commuteFlowEngine.js::buildCommuteFlows_` | `phase02-world-state/commuteFlowEngine.js::buildCommuteFlows_`, `phase02-world-state/commuteFlowEngine.js::commuteInboundExternal_`, `phase02-world-state/commuteFlowEngine.js::commuteOriginsFor_`, `phase02-world-state/updateTransitMetrics.js::updateTransitMetrics_Phase2_` | 1 | 4 |
 | `S.commuteFlowStats` | `phase02-world-state/commuteFlowEngine.js::buildCommuteFlows_` | _(none)_ | 1 | 0 |

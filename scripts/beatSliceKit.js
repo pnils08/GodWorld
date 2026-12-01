@@ -461,7 +461,7 @@ function treasuryWeek(rows, cycle, src, nameOf) {
   });
   if (parts.length) out.facts.push({ text: 'City treasury this cycle took in ' + money(totalIn) + ': ' + parts.join(', '), src });
   if (out.outflows.length) {
-    out.facts.push({ text: 'City treasury paid out ' + money(totalOut) + ': ' + out.outflows.map(o => money(o.amount) + ' to ' + o.name + (o.entry === 'RENEWAL' ? ' (renewal)' : '') + (/underfunded/i.test(o.note) ? ' — opened underfunded' : '')).join('; '), src });
+    out.facts.push({ text: 'City treasury paid out ' + money(totalOut) + ': ' + out.outflows.map(o => money(o.amount) + ' to ' + o.name + (o.entry === 'RENEWAL' ? ' (renewal)' : '') + (o.entry === 'EXPENSE' ? ' (upkeep' + ((/^(D\d+|CITY)\b/.exec(o.note) || [])[1] ? ', ' + /^(D\d+|CITY)\b/.exec(o.note)[1] : '') + ')' : '') + (/underfunded/i.test(o.note) ? ' — opened underfunded' : '')).join('; '), src });
   }
   if (out.closing != null) {
     out.facts.push({ text: 'City treasury balance at the close: ' + money(out.closing) + (out.opening != null && out.opening !== out.closing ? ' (from ' + money(out.opening) + ')' : ''), src });

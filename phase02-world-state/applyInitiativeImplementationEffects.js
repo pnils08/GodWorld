@@ -345,6 +345,9 @@ function applyInitiativeImplementationEffects_(ctx) {
   var implCycle = Number(S.absoluteCycle || S.cycleId || (ctx.config && ctx.config.cycleCount) || 0);
   var standStart = civicStandStart_(ctx);   // civic.51 M20 (1): 0 = off
   S.civicStandRead = [];
+  // civic.51 M20 (2): the city carries a standing thing whose own money runs short — off with the same switch.
+  var standOn = standStart > 0 && implCycle >= standStart;
+  var upkeepSlice = [];
   var implPrev = S.previousCycleState || {};
   var prevPhases = (Number(implPrev.cycle) === implCycle - 1 && implPrev.initiativePhases)
     ? implPrev.initiativePhases : null;
@@ -708,6 +711,45 @@ function applyInitiativeImplementationEffects_(ctx) {
     // Skip zero-intensity phases
     if (intensity === 0) continue;
 
+    // civic.51 M20 (2) (builder 2026-12-01: "as its currently live it becomes added to a city expense , district
+    // expense"): a standing program spends its own money first; the Cycle that money cannot cover what it runs on,
+    // the city pays the difference — one EXPENSE line a district — and the program runs on. A city that cannot pay
+    // it all pays what it holds, and the program gives that share this Cycle. Rows are read in tracker order, so
+    // older standing things are paid before newer ones and before a newer motion's build. Same LastDisburseCycle
+    // receipt as the spend below: a re-fire draws nothing twice.
+    var upPaid = 0, upStanding = false;
+    if (standOn && iStage !== -1 && iInitId !== -1 && iBudgetRemaining !== -1 && iBudgetTotal !== -1 &&
+        civicStandingRow_(row[iStage], status, implCycle, standStart) &&
+        (status === 'override-passed' || (iMayoral !== -1 && String(row[iMayoral] == null ? '' : row[iMayoral]).trim().toLowerCase() === 'signed')) &&
+        (iLastDisburse === -1 || (Number(row[iLastDisburse]) || 0) !== implCycle)) {
+      upStanding = true;
+      var upNeed = civicUpkeepNeed_({
+        run: RUN_SPEND_PHASES[phase] === true, fund: FUND_DISBURSE_PHASES[phase] === true,
+        total: row[iBudgetTotal], remaining: row[iBudgetRemaining], tend: tend,
+        renewed: iRenewCredit !== -1 && String(row[iRenewCredit] == null ? '' : row[iRenewCredit]).trim() !== '',
+        buildCycles: getCivicBuildCycles_(ctx, domain), spendDials: getCivicSpendDials_(ctx),
+        tranche: FUND_DISBURSE_PHASES[phase] === true ? getCivicDisburseDials_(ctx).tranche : 0
+      });
+      // the last Cycle its own money covers anything: said once, on the row
+      if (upNeed && upNeed.lastOwn && iNotesImpl !== -1) {
+        var upPrior = String(row[iNotesImpl] == null ? '' : row[iNotesImpl]);
+        queueCellIntent_(ctx, 'Initiative_Tracker', i + 1, iNotesImpl + 1,
+          (upPrior ? upPrior + '\n' : '') + 'C' + implCycle + ': its own budget is spent — the city carries it from here, about $' + Math.round(upNeed.need) + ' a Cycle',
+          'civic.51 M20 the city carries ' + initKey, 'civic', 5);
+      }
+      if (upNeed && upNeed.short > 0) {
+        var upDraw = civicUpkeepDraw_(ctx, treasury, { id: initKey, name: name, hoodsStr: hoodsStr, want: upNeed.short });
+        upPaid = upDraw.paid;
+        var upShare = upNeed.need > 0 ? Math.min(1, Math.round((upNeed.own + upPaid) / upNeed.need * 1000) / 1000) : 1;
+        upkeepSlice.push({ initiativeId: initKey, name: name, need: upNeed.need, own: upNeed.own, cityPaid: upPaid, share: upShare, districts: upDraw.districts });
+        if (upShare < 1) {
+          Logger.log('applyInitiativeImplementationEffects_ civic.51 M20: "' + name + '" — the city could pay $' + Math.round(upPaid) + ' of $' + Math.round(upNeed.short) +
+            '; it gives ' + upShare + ' of itself this Cycle');
+          intensity = intensity * upShare;
+        }
+      }
+    }
+
     // engine.132 — remember which hoods have care actually being DELIVERED this
     // cycle, and how strongly. Collected after the T7 phase correction above so a
     // reconciled phase counts, and before the domain-effect fan-out so it is not
@@ -722,9 +764,10 @@ function applyInitiativeImplementationEffects_(ctx) {
       var dVoted = status === 'override-passed' ||
         (status === 'passed' && iMayoral !== -1 && String(row[iMayoral] == null ? '' : row[iMayoral]).trim().toLowerCase() === 'signed');
       var dRemaining = Number(row[iBudgetRemaining]);
+      if (upPaid > 0) dRemaining = Math.round(((isFinite(dRemaining) && dRemaining > 0 ? dRemaining : 0) + upPaid) * 100) / 100;
       if ((dStage === 'Standing' || dStage === 'Delivering') && dVoted && isFinite(dRemaining) && dRemaining > 0) {
         pendingDisbursement.push({ initiativeId: String(row[iInitId] || '').trim(), name: name, domain: domain, hoodsStr: hoodsStr, phase: phase, stage: dStage, tend: tend,
-          remaining: dRemaining, lastDisburseCycle: iLastDisburse !== -1 ? Number(row[iLastDisburse]) || 0 : 0, sheetRow: i + 1 });
+          remaining: dRemaining, lastDisburseCycle: iLastDisburse !== -1 ? Number(row[iLastDisburse]) || 0 : 0, sheetRow: i + 1, standing: upStanding });
       }
     }
     // Job 5: builds and running programs spend. Same voted + Standing/Delivering
@@ -738,8 +781,10 @@ function applyInitiativeImplementationEffects_(ctx) {
       var sLast = iLastDisburse !== -1 ? Number(row[iLastDisburse]) || 0 : 0;
       if ((sStage === 'Standing' || sStage === 'Delivering') && sVoted && sLast !== implCycle &&
           sRemRaw !== '' && sRemRaw !== null && sTotRaw !== '' && sTotRaw !== null) {
+        var sRemNum = Number(sRemRaw);
+        if (upPaid > 0 && RUN_SPEND_PHASES[phase] === true) sRemNum = Math.round(((isFinite(sRemNum) && sRemNum > 0 ? sRemNum : 0) + upPaid) * 100) / 100;
         var sPlan = planInitiativeSpend_({
-          phase: phase, build: BUILD_SPEND_PHASES[phase] === true, total: Number(sTotRaw), remaining: Number(sRemRaw), tend: tend,
+          phase: phase, build: BUILD_SPEND_PHASES[phase] === true, total: Number(sTotRaw), remaining: sRemNum, tend: tend,
           renewed: iRenewCredit !== -1 && String(row[iRenewCredit] == null ? '' : row[iRenewCredit]).trim() !== '',
           buildCycles: getCivicBuildCycles_(ctx, domain), dials: getCivicSpendDials_(ctx)
         });
@@ -749,7 +794,7 @@ function applyInitiativeImplementationEffects_(ctx) {
             'Job 5 ' + (sPlan.build ? 'build' : 'operating') + ' spend C' + implCycle + ' ' + sId, 'civic', 5);
           if (iLastDisburse !== -1) queueCellIntent_(ctx, 'Initiative_Tracker', i + 1, iLastDisburse + 1, implCycle,
             'Job 5 spend receipt C' + implCycle + ' ' + sId, 'civic', 5);
-          if (sPlan.exhausted && iPhase !== -1) {
+          if (sPlan.exhausted && iPhase !== -1 && !upStanding) {
             queueCellIntent_(ctx, 'Initiative_Tracker', i + 1, iPhase + 1, 'complete',
               'Job 5 operating budget exhausted C' + implCycle + ' ' + sId, 'civic', 5);
             if (iNotesImpl !== -1) {
@@ -760,7 +805,7 @@ function applyInitiativeImplementationEffects_(ctx) {
             }
           }
           spendSlice.push({ initiativeId: sId, name: name, phase: phase, build: sPlan.build, debit: sPlan.debit,
-            newRemaining: sPlan.newRemaining, weeksLeft: sPlan.weeksLeft, exhausted: sPlan.exhausted });
+            newRemaining: sPlan.newRemaining, weeksLeft: sPlan.weeksLeft, exhausted: sPlan.exhausted && !upStanding });
         }
       }
     }
@@ -924,6 +969,13 @@ function applyInitiativeImplementationEffects_(ctx) {
       entries: treasury.entries.length, underfunded: treasury.underfunded,
       lastTaxCycle: treasury.lastTaxCycle || 0 }; // engine.271: later phases post revenue against this balance
   }
+  S.civicUpkeep = { cycle: implCycle, rows: upkeepSlice,
+    cityPaid: Math.round(upkeepSlice.reduce(function (t, u) { return t + u.cityPaid; }, 0) * 100) / 100 };
+  if (upkeepSlice.length) {
+    Logger.log('applyInitiativeImplementationEffects_ civic.51 M20: the city carried ' + upkeepSlice.length + ' standing thing(s), $' + Math.round(S.civicUpkeep.cityPaid) + ' — ' +
+      upkeepSlice.map(function (u) { return u.initiativeId + ' $' + Math.round(u.cityPaid) + ' of $' + Math.round(u.need - u.own) + ' (' +
+        Object.keys(u.districts).map(function (d) { return d + ' $' + Math.round(u.districts[d]); }).join(', ') + ')' + (u.share < 1 ? ' share ' + u.share : ''); }).join('; '));
+  }
   S.initiativeSpend = spendSlice;
   S.initiativeRenewalCredits = renewalSlice;
   if (spendSlice.length) {
@@ -1032,6 +1084,74 @@ function planRenewalCredit_(input) {
  * the floor first — except a renewed row (input.renewed, Job 6), whose renewal
  * money sits above the floor by design. Returns null when nothing moves.
  */
+/**
+ * civic.51 M20 (2): what a standing program runs on this Cycle, what it holds toward that, and the gap.
+ * A running program: the weekly operating spend planInitiativeSpend_ takes (total x operating share / operating weeks).
+ * A fund: its tranche. Anything else: nothing. Pure.
+ */
+function civicUpkeepNeed_(input) {
+  var total = Number(input.total), remaining = Number(input.remaining);
+  if (!isFinite(remaining) || remaining < 0) remaining = 0;
+  var need = 0, own = 0;
+  if (input.run) {
+    if (!isFinite(total) || total <= 0) return null;
+    var d = input.spendDials || {};
+    var buildCycles = Math.max(0, Math.floor(Number(input.buildCycles) || 0));
+    var floor = Math.round(total * (buildCycles > 0 ? (1 - Number(d.capitalShare)) : 1) * 100) / 100;
+    need = floor / Number(d.operatingWeeks);
+    own = input.renewed ? remaining : Math.min(remaining, floor);
+  } else if (input.fund) {
+    var tend = Number(input.tend); if (!isFinite(tend) || tend < 0) tend = 1; if (tend > 1) tend = 1;
+    need = Number(input.tranche) * tend;
+    own = remaining;
+  } else return null;
+  if (!isFinite(need) || need <= 0) return null;
+  need = Math.round(need * 100) / 100;
+  var lastOwn = own > 0 && Math.round(own * 100) / 100 <= need;   // this Cycle takes the last of its own money
+  own = Math.min(Math.round(own * 100) / 100, need);
+  return { need: need, own: own, short: Math.round((need - own) * 100) / 100, lastOwn: lastOwn };
+}
+
+/**
+ * civic.51 M20 (2): draw `want` from the city balance for one standing thing, split evenly over its hoods and
+ * posted one EXPENSE line a district ("district expense"). The city pays what it holds; the balance never goes
+ * under 0. A hood with no district on the canon map is posted as CITY. Returns { paid, districts: { D<n>: paid } }.
+ */
+function civicUpkeepDraw_(ctx, treasury, input) {
+  var out = { paid: 0, districts: {} };
+  var want = Math.round((Number(input.want) || 0) * 100) / 100;
+  if (!treasury || !(want > 0)) return out;
+  var S = ctx && ctx.summary ? ctx.summary : {};
+  var canFold = typeof resolveHoodOrChild_ === 'function' && S.canonHoods && S.canonHoods.set;
+  var distOf = S.canonHoods && S.canonHoods.district ? S.canonHoods.district : {};
+  var groups = {}, order = [], count = 0;
+  var parts = String(input.hoodsStr || '').split(/[,;]+/);
+  for (var p = 0; p < parts.length; p++) {
+    var raw = parts[p].replace(/^\s+|\s+$/g, '');
+    if (!raw) continue;
+    var hood = canFold ? (resolveHoodOrChild_(ctx, raw) || raw) : raw;
+    var dist = Object.prototype.hasOwnProperty.call(distOf, hood) && String(distOf[hood] || '').replace(/^\s+|\s+$/g, '') ? String(distOf[hood]).replace(/^\s+|\s+$/g, '') : 'CITY';
+    if (!groups[dist]) { groups[dist] = []; order.push(dist); }
+    if (groups[dist].indexOf(hood) < 0) { groups[dist].push(hood); count++; }
+  }
+  if (!count) { groups.CITY = ['citywide']; order = ['CITY']; count = 1; }
+  var left = want;
+  for (var o = 0; o < order.length; o++) {
+    var key = order[o];
+    var part = o === order.length - 1 ? left : Math.round(want * groups[key].length / count * 100) / 100;
+    if (part > left) part = left;
+    left = Math.round((left - part) * 100) / 100;
+    var draw = treasuryDraw_(treasury.balance, part);
+    treasury.balance = draw.balance;
+    if (draw.paid > 0) {
+      treasury.post('EXPENSE', -draw.paid, input.id, key + ' ' + groups[key].join(', ') + ': the city carries ' + input.name + ' this Cycle');
+      out.districts[key] = Math.round(((out.districts[key] || 0) + draw.paid) * 100) / 100;
+      out.paid = Math.round((out.paid + draw.paid) * 100) / 100;
+    }
+  }
+  return out;
+}
+
 function planInitiativeSpend_(input) {
   var total = Number(input.total), remaining = Number(input.remaining);
   if (!isFinite(total) || total <= 0 || !isFinite(remaining) || remaining <= 0) return null;
@@ -1109,7 +1229,7 @@ function buildDisbursementSlice_(ctx, pending) {
     out.programs.push({ initiativeId: item.initiativeId, name: item.name, domain: item.domain, phase: item.phase, stage: item.stage, tend: tend,
       remaining: item.remaining, tranche: tranche, hoods: folded, unknownHoods: unknown, lastDisburseCycle: item.lastDisburseCycle, sheetRow: item.sheetRow,
       grantCapMonths: dials.grantCapMonths, grantHeadroomMonths: dials.grantHeadroomMonths, cooldownCycles: dials.cooldownCycles,
-      paid: 0, grants: 0, debited: 0, newRemaining: item.remaining, status: 'pending' });
+      paid: 0, grants: 0, debited: 0, newRemaining: item.remaining, status: 'pending', standing: item.standing === true });
   }
   Logger.log('applyInitiativeImplementationEffects_: engine.259 fund disbursement — ' + out.programs.length + ' program(s): ' +
     out.programs.map(function (pr) { return pr.initiativeId + ' ' + pr.domain + ' tranche ' + pr.tranche + ' of ' + pr.remaining; }).join('; '));

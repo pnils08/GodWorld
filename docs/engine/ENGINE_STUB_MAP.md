@@ -1,6 +1,6 @@
 # Engine Stub Map
 
-**Generated:** 2026-11-26 by `scripts/stubEngine.js` (mechanical scan — no LLM, no memory).
+**Generated:** 2026-11-30 by `scripts/stubEngine.js` (mechanical scan — no LLM, no memory).
 
 **Purpose:** Per-function ctx footprint + sheet targets + RNG usage across every engine JS file. Regenerate with `node scripts/stubEngine.js` after any engine change.
 
@@ -133,6 +133,13 @@
 
 - **ensureEngine338Config_(ss)**
   Sheets: World_Config
+
+- **ensureCivic51Config_(ss)**
+  Sheets: World_Config
+
+- **parseCivicMold_(text)**
+
+- **civicMolds_(ctx)**
 
 - **ensureEngine356Config_(ss)**
   Sheets: World_Config
@@ -441,6 +448,8 @@
   Sheets: City_Treasury
 
 - **cityHoodMultipliers_(demand, floor)**
+
+- **planMotionEffect_(cfg, r)**
 
 - **treasuryDraw_(balance, amount)**
 
@@ -1266,6 +1275,8 @@
 
 - **gameNightNameKey_(s)**
 
+- **sportLineFor_(text, team)**
+
 - **sportsQuestionText_(entry)**
 
 - **sportsTriggerWord_(entry)**
@@ -1734,6 +1745,14 @@
 
 - **civicCycleCell_(cell)**
 
+- **civicIsMotionType_(cell)**
+
+- **civicMotionStep_(ctx, row, ix, cycle)**
+
+- **civicAppendLine_(cell, line)**
+
+- **civicCountBallots_(cell)**
+
 - **civicTrackerUnreadable_(rows, ix)**
 
 - **runCivicInitiativeEngine_(ctx)**
@@ -2026,8 +2045,10 @@
 
 - **folkMemoryScopes_(memory, pop, hood, cycle, dialCell, bonds)**
 
+- **clubStreakScopes_(weeks, seasonByTeam)**
+
 - **generateCitizensEvents_(ctx)**
-  Reads: S.biasIntents, S.bizIdByName, S.bizOpenIds, S.canonHoods, S.chaosTransit, S.citizenEventMemory, S.citizenEvents, S.cityDynamics, S.contentLedger, S.crimeByNeighborhood, S.crimeMetrics, S.cycle, S.cycleActiveCitizens, S.cycleId, S.economicMood, S.engine299, S.eventsGenerated, S.faithEvents, S.faithExposures, S.holiday, S.holidayPriority, S.hoodSpots, S.initiativeEvents, S.isCreationDay, S.isFirstFriday, S.localEntities, S.neighborhoodDynamics, S.neighborhoodState, S.neighborhoodWeather, S.previousEvening, S.season, S.sharedMoments, S.sportsAftermath, S.sportsCity, S.sportsFeedEntries, S.sportsSeason, S.sportsSentimentBoost, S.sportsWeek, S.storyHooks, S.templateCooldowns, S.transitState, S.undockedBoard, S.undockedFeedEntries, S.undockedPilots, S.weather, S.worldEvents
+  Reads: S.biasIntents, S.bizIdByName, S.bizOpenIds, S.canonHoods, S.chaosTransit, S.citizenEventMemory, S.citizenEvents, S.cityDynamics, S.contentLedger, S.crimeByNeighborhood, S.crimeMetrics, S.cycle, S.cycleActiveCitizens, S.cycleId, S.economicMood, S.engine299, S.eventsGenerated, S.faithEvents, S.faithExposures, S.holiday, S.holidayPriority, S.hoodSpots, S.initiativeEvents, S.isCreationDay, S.isFirstFriday, S.localEntities, S.neighborhoodDynamics, S.neighborhoodState, S.neighborhoodWeather, S.previousEvening, S.season, S.sharedMoments, S.sportsAftermath, S.sportsCity, S.sportsFeedEntries, S.sportsSeason, S.sportsSeasonByTeam, S.sportsSentimentBoost, S.sportsWeek, S.storyHooks, S.templateCooldowns, S.transitState, S.undockedBoard, S.undockedFeedEntries, S.undockedPilots, S.weather, S.worldEvents
   Writes: S.biasIntents, S.citizenEventMemory, S.citizenEvents, S.cycleActiveCitizens, S.engine299, S.eventsGenerated, S.faithExposures, S.folkMemory, S.householdMoments, S.minorsSkippedTexture, S.sharedMoments, S.spotPicks, S.storyHooks, S.templateCooldowns
   Config: ctx.config.cycleCount, ctx.config.eclExclusiveMinLines, ctx.config.eclExclusivePools, ctx.config.folkMemoryWindow, ctx.config.gcSurfaceChance, ctx.config.hoodFloorSurfaceQuota, ctx.config.momentWhenByKind, ctx.config.rngSeed
   Sheets: Community_Programs, Content_Telemetry, Faith_Organizations, Generic_Citizens, LifeHistory_Log, Spot_Picks
@@ -2071,7 +2092,7 @@
 - **mulberry32MediaMode_(seed)**
 
 - **generateMediaModeEvents_(ctx)**
-  Reads: S.cityDynamics, S.civicLoad, S.crimeMetrics, S.cycleId, S.engine299, S.eventArcs, S.eventsGenerated, S.grantsThisCycle, S.holiday, S.holidayLabel, S.holidayPriority, S.sportsSeason, S.votesThisCycle, S.weather
+  Reads: S.cityDynamics, S.civicLoad, S.crimeMetrics, S.cycleId, S.engine299, S.eventArcs, S.eventsGenerated, S.grantsThisCycle, S.holiday, S.holidayLabel, S.holidayPriority, S.sportsSeason, S.sportsSeasonByTeam, S.votesThisCycle, S.weather
   Writes: S.engine299, S.eventsGenerated, S.mediaModeEventDetails, S.mediaModeEvents
   Config: ctx.config.cycleCount, ctx.config.rngSeed
   Sheets: LifeHistory_Log
@@ -4955,4 +4976,4 @@ _No top-level function declarations found (helper/constants file)._
 ---
 
 **Files scanned:** 179
-**Functions mapped:** 1798
+**Functions mapped:** 1810

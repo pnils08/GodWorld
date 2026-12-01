@@ -1,6 +1,6 @@
 # Engine Stub Reverse Index
 
-**Generated:** 2026-11-26 by `scripts/stubEngine.js` (mechanical — no LLM).
+**Generated:** 2026-11-30 by `scripts/stubEngine.js` (mechanical — no LLM).
 
 **Purpose:** Cheap lookup — given an `S.*` field or sheet name, find every function that reads or writes it. Companion to `ENGINE_STUB_MAP.md` (forward: function → fields).
 
@@ -14,7 +14,7 @@
 
 ---
 
-**Files scanned:** 179 · **Functions mapped:** 1798 · **S.* fields:** 389 · **Sheets:** 65
+**Files scanned:** 179 · **Functions mapped:** 1810 · **S.* fields:** 389 · **Sheets:** 65
 
 ## S.* / ctx.summary reverse index
 
@@ -351,7 +351,7 @@
 | `S.sportsFeedSeasonType` | `phase02-world-state/applySportsSeason.js::applySportsSeason_` | _(none)_ | 1 | 0 |
 | `S.sportsNeighborhoodEffects` | _(none)_ | `phase07-evening-media/cityEveningSystems.js::buildCityEveningSystems_` | 0 | 1 |
 | `S.sportsSeason` | `phase02-world-state/applySportsSeason.js::applySportsSeason_`, `phase08-v3-chicago/v3preLoader.js::v3PreloadContext_` | `phase01-config/godWorldEngine2.js::updateWorldPopulation_`, `phase02-world-state/applyCityDynamics.js::applyCityDynamics_`, `phase02-world-state/applySeasonWeights.js::applySeasonalWeights_`, `phase02-world-state/applySportsSeason.js::applySportsSeason_`, `phase02-world-state/applySportsSeason.js::normalizeOaklandFeedTeam_`, `phase02-world-state/calendarChaosWeights.js::applyChaosCategoryWeights_`, …(+53 more) | 2 | 59 |
-| `S.sportsSeasonByTeam` | `phase02-world-state/applySportsSeason.js::applySportsSeason_` | `phase02-world-state/applySportsSeason.js::applySportsSeason_` | 1 | 1 |
+| `S.sportsSeasonByTeam` | `phase02-world-state/applySportsSeason.js::applySportsSeason_` | `phase02-world-state/applySportsSeason.js::applySportsSeason_`, `phase05-citizens/generateCitizensEvents.js::generateCitizensEvents_`, `phase05-citizens/generateMediaModeEvents.js::generateMediaModeEvents_` | 1 | 3 |
 | `S.sportsSeasonOakland` | `phase02-world-state/applySportsSeason.js::applySportsSeason_` | _(none)_ | 1 | 0 |
 | `S.sportsSentimentBoost` | `phase02-world-state/applySportsSeason.js::applySportsFeedTriggers_` | `phase02-world-state/applyCityDynamics.js::applyCityDynamics_`, `phase02-world-state/applySportsSeason.js::applySportsFeedTriggers_`, `phase05-citizens/generateCitizensEvents.js::generateCitizensEvents_` | 1 | 3 |
 | `S.sportsSource` | `phase02-world-state/applySportsSeason.js::applySportsSeason_` | `phase02-world-state/applySeasonWeights.js::applySeasonalWeights_`, `phase04-events/worldEventsEngine.js::worldEventsEngine_`, `phase06-analysis/applyShockMonitor.js::applyShockMonitor_` | 1 | 3 |
@@ -484,7 +484,7 @@ Sheet detection: `getSheetByName`, `queue*Intent_`, known sheet-name string + wr
 | `Transit_Metrics` | `utilities/ensureTransitMetrics.js::batchRecordTransitMetrics_`, `utilities/ensureTransitMetrics.js::recordTransitMetrics_` | `utilities/ensureTransitMetrics.js::batchRecordTransitMetrics_`, `utilities/ensureTransitMetrics.js::getTransitMetrics_`, `utilities/ensureTransitMetrics.js::recordTransitMetrics_` | 2 | 3 |
 | `Undocked_Draw` | `phase05-citizens/casinoLedgerEngine.js::undockedDrawCast_` | `phase05-citizens/casinoLedgerEngine.js::undockedDrawCast_` | 1 | 1 |
 | `Undocked_Feed` | _(none)_ | `phase02-world-state/loadEventContentLedger.js::loadUndockedFeed_` | 0 | 1 |
-| `World_Config` | _(none)_ | `phase01-config/engine94SheetContract.js::ensureEngine133Config_`, `phase01-config/engine94SheetContract.js::ensureEngine135Config_`, `phase01-config/engine94SheetContract.js::ensureEngine148Config_`, `phase01-config/engine94SheetContract.js::ensureEngine157Config_`, `phase01-config/engine94SheetContract.js::ensureEngine160Config_`, …(+26 more) | 0 | 31 |
+| `World_Config` | _(none)_ | `phase01-config/engine94SheetContract.js::ensureCivic51Config_`, `phase01-config/engine94SheetContract.js::ensureEngine133Config_`, `phase01-config/engine94SheetContract.js::ensureEngine135Config_`, `phase01-config/engine94SheetContract.js::ensureEngine148Config_`, `phase01-config/engine94SheetContract.js::ensureEngine157Config_`, …(+27 more) | 0 | 32 |
 | `World_Drift_Report` | _(none)_ | `phase03-population/generateMonthlyDriftReport.js::generateMonthlyDriftReport` | 0 | 1 |
 | `World_Population` | `phase03-population/finalizeWorldPopulation.js::finalizeWorldPopulation_` | `phase01-config/godWorldEngine2.js::updateWorldPopulation_`, `phase03-population/applyDemographicDrift.js::applyDemographicDrift_`, `phase03-population/finalizeWorldPopulation.js::finalizeWorldPopulation_`, `phase03-population/generateMonthlyDriftReport.js::generateMonthlyDriftReport`, `phase05-citizens/citizenContextBuilder.js::diagnoseLedgerStructure`, …(+7 more) | 1 | 12 |
 | `WorldEvents_Ledger` | `phase10-persistence/recordWorldEventsv25.js::recordWorldEvents25_` | `phase04-events/worldEventsEngine.js::worldEventsEngine_`, `phase10-persistence/recordWorldEventsv25.js::ensureWorldEventsLedger_`, `phase10-persistence/recordWorldEventsv25.js::recordWorldEvents25_`, `phase10-persistence/recordWorldEventsv25.js::upgradeWorldEventsLedger_` | 1 | 4 |

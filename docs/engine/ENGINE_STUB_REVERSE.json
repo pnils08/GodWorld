@@ -1,8 +1,8 @@
 {
-  "generated": "2026-11-26",
+  "generated": "2026-11-30",
   "generator": "scripts/stubEngine.js",
   "filesScanned": 179,
-  "functionsMapped": 1798,
+  "functionsMapped": 1810,
   "sFields": {
     "absoluteCycle": {
       "writers": [
@@ -2469,7 +2469,9 @@
         "phase02-world-state/applySportsSeason.js::applySportsSeason_"
       ],
       "readers": [
-        "phase02-world-state/applySportsSeason.js::applySportsSeason_"
+        "phase02-world-state/applySportsSeason.js::applySportsSeason_",
+        "phase05-citizens/generateCitizensEvents.js::generateCitizensEvents_",
+        "phase05-citizens/generateMediaModeEvents.js::generateMediaModeEvents_"
       ]
     },
     "sportsSeasonOakland": {
@@ -4751,6 +4753,7 @@
     "World_Config": {
       "writers": [],
       "readers": [
+        "phase01-config/engine94SheetContract.js::ensureCivic51Config_",
         "phase01-config/engine94SheetContract.js::ensureEngine133Config_",
         "phase01-config/engine94SheetContract.js::ensureEngine135Config_",
         "phase01-config/engine94SheetContract.js::ensureEngine148Config_",

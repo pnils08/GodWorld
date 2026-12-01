@@ -960,7 +960,7 @@ pointers:
 ## Initiative_Tracker
 
 - **Rows:** 8
-- **Columns:** 48
+- **Columns:** 50 once the floor first writes (civic.51: `Ballots`, `Mold` — added by `scripts/civicFloor.js` on its first apply; the tab is widened first, the live grid is exactly 48). A `Type = motion` row leaves Stage / ImplementationPhase / PolicyDomain / LeadFaction blank; `Ballots` is JSON `{"COUNCIL-D1":"YES",…}` with values YES / NO / ABSTAIN / NO-CALL; `Mold` is a `civicMold_<name>` key on World_Config.
 
 | Col | Header |
 |-----|--------|
@@ -1012,6 +1012,8 @@ pointers:
 | AT | RenewalAmount |
 | AU | RenewalOutcome |
 | AV | RenewalCreditCycle |
+| AW | Ballots |
+| AX | Mold |
 
 ---
 

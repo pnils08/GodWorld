@@ -1538,6 +1538,41 @@ const proseOf = text => readerCopy(text);
 // One read per Article's bytes, kept on disk: a re-run reads the same answers back and pays for nothing twice. A piece
 // whose read FAILED is not saved, so a later re-run can read it and move the nine — after the column is written the
 // step is re-run only together with narrate (agy p122 F2).
+// The voice read (builder 2026-11-30: "Yes add if it sounds like them since it an element of their build"). A second,
+// separate question to the same judge: handed who the reporter is — the sheet line, the dials' temperament, the
+// Essence of their voice file, the same block their own wake opens with — does the piece sound like that person.
+// It is its own call so the life and reach read never sees the reporter's character. It orders nothing: it is told
+// to the reporter and kept on the seat board. No identity on file, or a failed call: no voice score, never a guess.
+const VOICE_READ_CHARGE = 'You are given who a newspaper reporter is — their temperament and how they talk — and then one piece they wrote. ' +
+  'Judge one thing only: does the writing sound like that person — their temperament in the cadence, the word choice, what they notice and how they put it. ' +
+  'Do not judge whether the piece is good, accurate, deep or well sourced. ' +
+  'Return ONLY JSON, short strings: {"voice": 0|1|2|3, "why": "<one sentence>"} ' +
+  '— voice: 0 it could be anyone\'s; 1 faintly theirs; 2 clearly theirs in places; 3 unmistakably theirs throughout.';
+function parseVoiceRead(text) {
+  let j; try { j = JSON.parse(String(text || '').replace(/^```(?:json)?\s*|\s*```$/g, '').trim()); } catch (_) { return null; }
+  if (!j || !Number.isInteger(j.voice) || j.voice < 0 || j.voice > 3) return null;
+  return { voice: j.voice, voiceWhy: String(j.why || '').trim().slice(0, 300) };
+}
+async function voiceReads(entries, reads) {
+  const identity = {};
+  for (const e of entries) {
+    const read = reads[e.stem];
+    if (!read || Number.isInteger(read.voice)) continue;
+    const persona = String(e.sidecar.persona || ''); const popid = e.sidecar.bylinePopid;
+    if (!persona || !popid) continue;
+    try {
+      if (!(persona in identity)) {
+        const who = await require('./reporterIdentity').reporterIdentity({ popid, agentDir: path.join(ROOT, '.claude', 'agents', persona.replace(/-weekly$/, '')) });
+        identity[persona] = String(who && who.block || '').trim();
+      }
+      if (!identity[persona]) continue;
+      const v = parseVoiceRead(await orChat(WORLD_READ_MODEL, VOICE_READ_CHARGE, 'WHO THE REPORTER IS:\n' + identity[persona] + '\n\nTHE PIECE:\n' + proseOf(e.text), 600));
+      if (v) Object.assign(read, v);
+      else console.log('  [voice unread] ' + e.stem);
+    } catch (x) { console.log('  [voice read failed] ' + e.stem + ' — ' + String(x.message).slice(0, 160)); }
+  }
+}
+
 async function worldReads(cycle, entries) {
   const p = path.join(ROOT, 'output', 'world_reads_c' + cycle + '.json');
   const cache = readJsonSafe(p) || {};
@@ -1556,6 +1591,8 @@ async function worldReads(cycle, entries) {
     cache[e.articleSha256] = Object.assign({ stem: e.stem, model: WORLD_READ_MODEL, v: WORLD_READ_VERSION }, read);
     out[e.stem] = cache[e.articleSha256];
   }
+  // out's rows are the cache's rows: a voice score is saved with its read. Never allowed to stop the step.
+  try { if (process.env.OPENROUTER_API_KEY) await voiceReads(entries, out); } catch (x) { console.log('  [warn] voice reads skipped: ' + x.message); }
   try { fs.writeFileSync(p, JSON.stringify(cache, null, 2)); } catch (x) { console.log('  [warn] world reads not saved: ' + x.message); }
   return { reads: out, failed };
 }
@@ -1581,17 +1618,18 @@ function seatBoard(weeks) {
     const printed = new Set(w.selected || []);
     for (const r of rows) {
       const key = r.persona || r.byline || r.stem;
-      const c = (seats[key] || (seats[key] = { name: r.byline || key, by: {} })).by[w.cycle] || (seats[key].by[w.cycle] = { n: 0, life: 0, reach: 0, calls: 0, callsN: 0, printed: 0 });
+      const c = (seats[key] || (seats[key] = { name: r.byline || key, by: {} })).by[w.cycle] || (seats[key].by[w.cycle] = { n: 0, life: 0, reach: 0, calls: 0, callsN: 0, printed: 0, voice: 0, voiceN: 0 });
       c.n++; c.life += r.read.strength; c.reach += r.read.reach || 0; if (printed.has(r.stem)) c.printed++;
+      if (Number.isInteger(r.read.voice)) { c.voice += r.read.voice; c.voiceN++; }
       const t = (w.tools || {})[r.stem]; if (Number.isInteger(t)) { c.calls += t; c.callsN++; }
     }
   }
   const one = x => (Math.round(x * 10) / 10).toFixed(1);
-  const cell = c => !c ? '—' : 'reach ' + one(c.reach / c.n) + ' · life ' + one(c.life / c.n) + ' · calls ' + (c.callsN ? one(c.calls / c.callsN) : '?') + ' · ' + c.printed + '/' + c.n + ' ran';
+  const cell = c => !c ? '—' : 'reach ' + one(c.reach / c.n) + ' · life ' + one(c.life / c.n) + ' · voice ' + (c.voiceN ? one(c.voice / c.voiceN) : '?') + ' · calls ' + (c.callsN ? one(c.calls / c.callsN) : '?') + ' · ' + c.printed + '/' + c.n + ' ran';
   const last = cycles[cycles.length - 1];
   const reachOf = s => { const c = s.by[last]; return c ? c.reach / c.n : -1; };
   const names = Object.keys(seats).sort((x, y) => reachOf(seats[y]) - reachOf(seats[x]) || seats[x].name.localeCompare(seats[y].name));
-  const lines = ['# Seat board', '', 'Each cell: average reach into the city\'s past (0 this moment only, 3 a long arc tied to now), average read as a life (0-3), average tool calls while writing, pieces that ran in the Pulse. Sorted by the newest Cycle\'s reach.', '',
+  const lines = ['# Seat board', '', 'Each cell: average reach into the city\'s past (0 this moment only, 3 a long arc tied to now), average read as a life (0-3), average sounds-like-them (0-3), average tool calls while writing, pieces that ran in the Pulse. Sorted by the newest Cycle\'s reach.', '',
     '| Seat | ' + cycles.map(c => 'C' + c).join(' | ') + ' |', '|---|' + cycles.map(() => '---|').join('')];
   for (const k of names) lines.push('| ' + seats[k].name + ' | ' + cycles.map(c => cell(seats[k].by[c])).join(' | ') + ' |');
   return { cycles, seats: names.length, text: lines.join('\n') + '\n' };
@@ -1681,7 +1719,8 @@ async function stepCurate(cycle) {
   const ranked = eligible
     .map(e => { const read = reads[e.stem] || null; return { stem: e.stem, byline: e.sidecar.byline || '', desk: e.sidecar.desk || '', persona: e.sidecar.persona || '',
       grade: e.grade == null ? null : e.grade, score: worldReadScore(read), words: wordsOf(e),
-      read: read ? { strength: read.strength, reach: read.reach, tells: read.tells, who: read.who, record: read.record, how: read.how } : null,
+      read: read ? { strength: read.strength, reach: read.reach, tells: read.tells, who: read.who, record: read.record, how: read.how,
+        voice: Number.isInteger(read.voice) ? read.voice : null, voiceWhy: read.voiceWhy || '' } : null,
       slug: primarySlug(e), verdict: byStem[e.stem].verdict }; })
     // an unread piece ranks below every read one; with no reads the grade leads; length, then the stem, settle the rest —
     // nothing is left to the order the files were listed in
@@ -2091,4 +2130,4 @@ module.exports = { editionBody, writePrintedReporterRows, bylinePublishedRows, b
   attachStorylines, storylineAttachNames, stepAttach, commitAttaches, loadStorylineRegistryStrict, checkStorylineRegistry, primarySlug,
   isCodeRenderedBrief, stagedGrade, bylinePublishedRows, bylineResolves,
   auditOne, auditPrompt, loadLedgerProfiles, worldSummaryText, livedEventsGroundTruth, livedDumpDir, deskSystem, crossoverCitizens, printedCrossovers, reserveDigestSeat, undockedGroundTruth, crossoverBonus, crossoverBlock, undockedBoardCandidates, NARRATOR_CHARGE, curationScore,
-  parseWorldRead, worldReadScore, usableSavedRead, fillFormat, seatBoard, narrationMaterial, PULSE_FORMAT, WORLD_READ_CHARGE, stepCurate };
+  parseWorldRead, parseVoiceRead, VOICE_READ_CHARGE, worldReadScore, usableSavedRead, fillFormat, seatBoard, narrationMaterial, PULSE_FORMAT, WORLD_READ_CHARGE, stepCurate };

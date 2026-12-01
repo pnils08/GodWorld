@@ -613,12 +613,18 @@ console.log('Test 6: mergeStorylineLedger');
       const b = S.seatBoard([{ cycle: 117, ranked: [{ stem: 'old', persona: 'x', byline: 'X' }], selected: [] },
         { cycle: 118, ranked: [{ stem: 'h1', persona: 'hal', byline: 'Hal', read: rd(3, 3) }, { stem: 'h2', persona: 'hal', byline: 'Hal', read: rd(1, 1) }, { stem: 'k1', persona: 'kai', byline: 'Kai', read: rd(2, 0) }], selected: ['h1'], tools: { h1: 8, h2: 2 } }]);
       assert('board: a Cycle with no world read is left off; seats sort by the newest reach', b.cycles.join() === '118' && b.seats === 2 && b.text.indexOf('| Hal |') < b.text.indexOf('| Kai |'));
-      assert('board: a seat line carries reach, life, tool calls and what ran', /\| Hal \| reach 2\.0 · life 2\.0 · calls 5\.0 · 1\/2 ran \|/.test(b.text) && /\| Kai \| reach 0\.0 · life 2\.0 · calls \? · 0\/1 ran \|/.test(b.text));
+      assert('board: a seat line carries reach, life, tool calls and what ran', /\| Hal \| reach 2\.0 · life 2\.0 · voice \? · calls 5\.0 · 1\/2 ran \|/.test(b.text) && /\| Kai \| reach 0\.0 · life 2\.0 · voice \? · calls \? · 0\/1 ran \|/.test(b.text));
       const D = require('./cron-desk-run');
       const cur = { selected: ['h1'], slots: [{ slot: 'sports', stem: 'h1' }], ranked: [{ stem: 'h1', persona: 'hal', read: rd(3, 3) }, { stem: 'h2', persona: 'hal', read: rd(1, 1) }, { stem: 'k1', persona: 'kai', read: rd(2, 0) }] };
       assert('reporter line: the strongest piece, its reason, both scores, and that it ran', /2 pieces/.test(D.saturdayReadLine(cur, 'hal')) && /"Says so\."/.test(D.saturdayReadLine(cur, 'hal')) && /life, 3 of 3/.test(D.saturdayReadLine(cur, 'hal')) && /It ran in the Pulse, the sports slot\./.test(D.saturdayReadLine(cur, 'hal')));
       assert('reporter line: a seat that did not run is told so; a seat with no read, or a record from before the read, is told nothing',
         /None of yours ran/.test(D.saturdayReadLine(cur, 'kai')) && D.saturdayReadLine(cur, 'nobody') === '' && D.saturdayReadLine({ ranked: [{ stem: 'o', persona: 'hal' }] }, 'hal') === '');
+      assert('voice read: a whole 0-3 or nothing', S.parseVoiceRead('{"voice":2,"why":"Dry and exact."}').voice === 2 && S.parseVoiceRead('{"voice":5}') === null && S.parseVoiceRead('nope') === null);
+      const vb = S.seatBoard([{ cycle: 118, ranked: [{ stem: 'v1', persona: 'hal', byline: 'Hal', read: Object.assign(rd(3, 3), { voice: 3 }) }, { stem: 'v2', persona: 'hal', byline: 'Hal', read: Object.assign(rd(3, 3), { voice: 2 }) }], selected: [] }]);
+      assert('board: the voice score is averaged over the pieces that have one', / voice 2\.5 /.test(vb.text));
+      const curV = { selected: [], ranked: [{ stem: 'h1', persona: 'hal', read: Object.assign(rd(3, 3), { voice: 2, voiceWhy: 'Dry and exact.' }) }] };
+      assert('reporter line: the voice score and its reason when the piece has one, silent when it has none',
+        /Sounds like you, 2 of 3: "Dry and exact\."/.test(D.saturdayReadLine(curV, 'hal')) && !/Sounds like you/.test(D.saturdayReadLine(cur, 'hal')));
       assert('reporter line: it gives no instruction', !/should|must|next time|plan this/i.test(D.saturdayReadLine(cur, 'hal')));
     }
     assert('format: the paper stops at top, the digest still aboard', S.fillFormat(week, 2).selected.join() === 'ci1,dg');

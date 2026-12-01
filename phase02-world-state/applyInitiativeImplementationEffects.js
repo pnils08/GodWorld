@@ -1260,11 +1260,14 @@ function planMotionEffect_(cfg, r) {
   var passed = st === 'passed';
   var funded = 1;
   var total = Number(r.budgetTotal), remaining = Number(r.budgetRemaining);
-  if (passed && age > 1 && total > 0 && isFinite(remaining) && String(r.budgetRemaining).trim() !== '') funded = Math.max(0, Math.min(1, remaining / total));
+  // the row's two money cells are what it was paid — read on every fire that finds them, the first included
+  // (a Cycle fired again after its Phase 10 committed must not land a part-funded motion at full strength)
+  var paidOnRow = total > 0 && isFinite(remaining) && String(r.budgetRemaining).trim() !== '';
+  if (passed && paidOnRow) funded = Math.max(0, Math.min(1, remaining / total));
   return {
     active: true, moldKey: key, run: mold.run, age: age, cost: mold.cost, effects: mold.effects,
     strength: (passed ? 1 : cfg.failFactor) * fade,
-    charge: passed && age === 1, funded: funded
+    charge: passed && age === 1 && !paidOnRow, funded: funded
   };
 }
 

@@ -16,7 +16,7 @@ const path = require('path');
 const ROOT = path.join(__dirname, '..');
 const { moldsFromConfigRows, moldLine } = require('../lib/civicMolds');
 const VOTES = ['YES', 'NO', 'ABSTAIN'];
-const MAX_TRIES = 6;
+const MAX_TRIES = 24;   // per seat per Cycle: a day of hourly failures, then quiet until the next fire's floor
 const s = v => String(v == null ? '' : v).trim();
 const normName = v => s(v).toLowerCase().replace(/\s+/g, ' ');
 const isMotion = r => s(r.Type).toLowerCase() === 'motion';
@@ -30,6 +30,7 @@ function councilSeats(officeMap) {
 // item: { key, source: 'move'|'row', id?, moveId?, title, mold, hoods[], office, proposer, why, rowIndex? }
 function planFloor(o) {
   const { cycle, moves, trackerRows, molds, seats, districtHoods } = o;
+  const fold = o.foldHood || (h => h);   // a child area ("Old Oakland") is its parent hood ("Downtown") — the mold lands on the parent
   const items = [], rejected = [];
   const seatBy = {}; seats.forEach(x => { seatBy[x.agentDir] = x; seatBy[x.officeId] = x; });
   const rowKey = r => [s(r.ProposingOffice), s(r.ProposedCycle), normName(r.Name)].join('|');
@@ -57,7 +58,7 @@ function planFloor(o) {
     const turf = districtHoods(seat.district);
     const reach = s(m.payload.reach).toLowerCase();
     const named = Array.isArray(m.payload.hoods) ? m.payload.hoods.map(s).filter(Boolean) : [];
-    const hoods = reach === 'district' ? turf.slice() : named;
+    const hoods = reach === 'district' ? turf.slice() : [...new Set(named.map(fold))];
     if (!hoods.length) { fail('no neighborhoods'); continue; }
     const off = hoods.filter(h => turf.indexOf(h) < 0);
     if (off.length) { fail('outside ' + seat.district + ': ' + off.join(', ')); continue; }
@@ -118,6 +119,21 @@ function districtNumberLines(hoods, mapRows) {
   return hoods.filter(h => by[h]).map(h => '- ' + h + ': mood ' + s(by[h].Sentiment) + ', retail ' + s(by[h].RetailVitality) + ', nightlife ' + s(by[h].NightlifeProfile) + ', crime ' + s(by[h].CrimeIndex) + ', trend ' + (s(by[h].NeighborhoodTrajectory) || '—'));
 }
 
+// The floor is closed and the week's record holds pending mold proposals from district seats: each is told once.
+function tellClosedFloor(root, cycle, civic, seats) {
+  if (!civic.appendMoveLedger || !civic.loadMoveLedgerFolded) return 0;
+  const cfg = require('../lib/civicMolds').loadMoldsFromBeats(root);
+  if (!cfg) return 0;
+  const week = civic.moveWeekForClose(cycle);
+  const ledger = civic.loadMoveLedgerFolded(root, week);
+  if (!ledger) return 0;
+  const dirs = new Set(seats.map(x => x.agentDir));
+  const lines = [...ledger.values()].filter(m => m && m.type === 'propose' && m.status === 'pending' && dirs.has(m.agentDir) && m.payload && cfg.molds[s(m.payload.category).toLowerCase()])
+    .map(m => ({ moveId: m.moveId, status: 'rejected', detail: 'the council floor is unavailable this week — not put to a vote; file it again', at: new Date().toISOString() }));
+  if (lines.length) civic.appendMoveLedger(root, week, lines);
+  return lines.length;
+}
+
 function statePath(root, cycle) { return path.join(root, 'output', 'cron-civic', 'floor_c' + cycle + '.json'); }
 
 async function run(opts) {
@@ -134,7 +150,13 @@ async function run(opts) {
   const cfgRows = await sheets.getSheetData('World_Config');
   // the switch is read before the molds: a sheet the engine has not seeded yet (no civic.51 rows) is a closed floor, not a fault
   const switchRow = cfgRows.find(r => r[0] === 'civicMotionsOn');
-  if (!opts.force && !(switchRow && Number(switchRow[1]) === 1)) { log('civicMotionsOn is not 1 on World_Config — the floor is closed. Nothing done.'); return { on: false }; }
+  if (!opts.force && !(switchRow && Number(switchRow[1]) === 1)) {
+    // the seats' menu is cut at the fire (the weekly dump); a switch turned off after it can leave mold proposals
+    // on the week's record that neither the floor nor the Sunday fold will take. Each is told once.
+    const told = opts.apply ? tellClosedFloor(root, cycle, civic, seats) : 0;
+    log('civicMotionsOn is not 1 on World_Config — the floor is closed.' + (told ? ' ' + told + ' mold proposal(s) on the week\'s record told so.' : ' Nothing done.'));
+    return { on: false, told };
+  }
   const moldCfg = moldsFromConfigRows(cfgRows);
   if (!moldCfg.on && !opts.force) { log('civicMotionsOn is not 1 on World_Config — the floor is closed. Nothing done.'); return { on: false }; }
   const liveCycle = Number((cfgRows.find(r => r[0] === 'cycleCount') || [])[1]);
@@ -146,12 +168,24 @@ async function run(opts) {
   const trackerRows = asObjs().map((o, i) => Object.assign(o, { _sheetRow: i + 2 })).filter(r => s(r.InitiativeID) || s(r.Name));
   const ledger = civic.loadMoveLedgerFolded(root, civic.moveWeekForClose(cycle));
   const moves = ledger ? [...ledger.values()].map(m => Object.assign({ cycle: civic.moveWeekForClose(cycle) }, m)) : [];
-  const plan = planFloor({ cycle, moves, trackerRows, molds: moldCfg.molds, seats, districtHoods: civicSeat.districtHoods });
+  const mapRows = await sheets.getSheetAsObjects('Neighborhood_Map');
+  const maxC = Math.max(0, ...mapRows.map(r => Number(r.Cycle) || 0));
+  const curMap = mapRows.filter(r => Number(r.Cycle) === maxC);
+  const slice = require('./buildCivicOfficeSlice');
+  // child areas fold to their parent hood off the map's own ChildAreas column; a map that cannot be read that way
+  // leaves names as written (a child name then fails the district check and its seat is told)
+  let c2p = {};
+  try { if (curMap.length) c2p = slice.childToParentFromAudit({ snapshots: { Neighborhood_Map: curMap } }); }
+  catch (e) { log('child areas unreadable (' + String(e.message).slice(0, 80) + ') — hood names are taken as written'); }
+  const plan = planFloor({ cycle, moves, trackerRows, molds: moldCfg.molds, seats, districtHoods: civicSeat.districtHoods, foldHood: h => slice.foldHood(h, c2p) });
   plan.rejected.forEach(r => log('not on the floor: ' + (r.moveId || r.id) + ' — ' + r.reason));
   if (!plan.items.length) { log('nothing on the floor for C' + cycle + ' — no call, no write.'); return { on: true, items: 0 }; }
 
   const file = statePath(root, cycle);
-  const state = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : { cycle, ballots: {}, calls: {}, minted: {} };
+  // a state file that will not parse is started again: the tracker's own rows carry the ballots cast and the mints made
+  let state = null;
+  if (fs.existsSync(file)) { try { state = JSON.parse(fs.readFileSync(file, 'utf8')); } catch (e) { log('floor_c' + cycle + '.json unreadable (' + e.message.slice(0, 60) + ') — started again from the tracker'); } }
+  if (!state || typeof state !== 'object' || !state.ballots || !state.calls || !state.minted) state = { cycle, ballots: {}, calls: {}, minted: {} };
   // a vote already on the row stands (a re-floored motion keeps the ballots it has)
   for (const it of plan.items) {
     state.ballots[it.key] = state.ballots[it.key] || {};
@@ -160,16 +194,14 @@ async function run(opts) {
       if (VOTES.indexOf(prior) >= 0 && !state.ballots[it.key][seat.officeId]) state.ballots[it.key][seat.officeId] = { vote: prior, why: '', at: 'row' };
     }
   }
-  const mapRows = opts.noCalls ? [] : await sheets.getSheetAsObjects('Neighborhood_Map');
-  const maxC = Math.max(0, ...mapRows.map(r => Number(r.Cycle) || 0));
-  const curMap = mapRows.filter(r => Number(r.Cycle) === maxC);
   let asked = 0, answered = 0;
-  for (const seat of seats) {
+  // the nine are asked at once: one slow provider holds the tick for one call's timeout, not nine
+  await Promise.all(seats.map(async seat => {
     const need = plan.items.filter(it => !state.ballots[it.key][seat.officeId]);
-    if (!need.length) continue;
+    if (!need.length) return;
     const call = state.calls[seat.officeId] = state.calls[seat.officeId] || { tries: 0 };
-    if (opts.noCalls) continue;
-    if (call.tries >= MAX_TRIES) { log(seat.officeId + ': ' + MAX_TRIES + ' calls failed — not asked again this Cycle'); continue; }
+    if (opts.noCalls) return;
+    if (call.tries >= MAX_TRIES) { log(seat.officeId + ': ' + MAX_TRIES + ' calls failed — not asked again this Cycle'); return; }
     call.tries++; asked++;
     try {
       const system = civic.readPersonaDir ? civic.readPersonaDir(seat.agentDir) : '';
@@ -184,7 +216,7 @@ async function run(opts) {
       call.lastError = got.length === need.length ? null : 'answered ' + got.length + ' of ' + need.length;
       log(seat.officeId + ' ' + seat.holder + ': ' + (got.map(k => k + ' ' + parsed.byKey[k].vote).join(', ') || 'no usable ballot'));
     } catch (e) { call.lastError = String(e.message || e).slice(0, 200); log(seat.officeId + ': call failed — ' + call.lastError); }
-  }
+  }));
   fs.mkdirSync(path.dirname(file), { recursive: true });
 
   // the writes
@@ -196,13 +228,15 @@ async function run(opts) {
     writes.push({ it, cell, cast: Object.keys(recorded).length });
     log((it.id || it.moveId) + ' "' + it.title + '" [' + it.mold + ' → ' + it.hoods.join(', ') + ']: ' + cell);
   }
-  if (!opts.apply) { fs.writeFileSync(file, JSON.stringify(state, null, 1) + '\n'); log('dry — ' + writes.length + ' item(s) would be written, dated C' + voteCycle + '.'); return { on: true, items: plan.items.length, asked, answered, writes, dry: true }; }
+  if (!opts.apply) { if (!opts.noCalls) fs.writeFileSync(file, JSON.stringify(state, null, 1) + '\n'); log('dry — ' + writes.length + ' item(s) would be written, dated C' + voteCycle + '.'); return { on: true, items: plan.items.length, asked, answered, writes, dry: true }; }
 
   const needCols = ['Ballots', 'Mold'].filter(h => head.indexOf(h) < 0);
   if (needCols.length) {
     await sheets.resizeSheet('Initiative_Tracker', head.length + needCols.length, null);
-    await sheets.appendColumns('Initiative_Tracker', 1, head.length + 1, needCols);
-    head = head.concat(needCols);
+    await sheets.appendColumns('Initiative_Tracker', 1, head.length, needCols);   // startCol is 0-indexed: the first free column
+    head = (await sheets.getRawSheetData('Initiative_Tracker'))[0].map(s);        // the header as the sheet now holds it, never as assumed
+    const missing = needCols.filter(h => head.indexOf(h) < 0);
+    if (missing.length || head.some((h, i) => !h && head.slice(i + 1).some(Boolean))) throw new Error('civicFloor: tracker header malformed after the column add (missing ' + (missing.join(', ') || 'none') + ', or a blank header before a named one)');
     log('tracker gained column(s): ' + needCols.join(', '));
   }
   // read again right before writing: the seats' calls take minutes. A fire that started meanwhile closes this floor;

@@ -18,7 +18,7 @@ const B = (y, n, x) => { const o = {}; let k = 1; for (let i = 0; i < y; i++) o[
     let raw = await sheets.getRawSheetData('Initiative_Tracker'); let head = raw[0].map(s);
     if (head.indexOf('InitiativeID') !== 0) throw new Error('tracker header not as expected');
     const need = ['Ballots', 'Mold'].filter(h => head.indexOf(h) < 0);
-    if (need.length) { await sheets.resizeSheet('Initiative_Tracker', head.length + need.length, null); await sheets.appendColumns('Initiative_Tracker', 1, head.length + 1, need); raw = await sheets.getRawSheetData('Initiative_Tracker'); head = raw[0].map(s); }
+    if (need.length) { await sheets.resizeSheet('Initiative_Tracker', head.length + need.length, null); await sheets.appendColumns('Initiative_Tracker', 1, head.length, need); raw = await sheets.getRawSheetData('Initiative_Tracker'); head = raw[0].map(s); }
     if (raw.some(r => /^INIT-90[1-4]$/.test(s(r[0])))) throw new Error('bench motion rows already there — sync first');
     const F = cyc + 1;
     const mk = (id, name, mold, hood, office, ballots) => { const o = {}; head.forEach(h => { o[h] = ''; });

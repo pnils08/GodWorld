@@ -944,7 +944,7 @@ function motionsBlock(rows) {
       tally = v.filter(x => x === 'YES').length + ' yes, ' + v.filter(x => x === 'NO').length + ' no'; } catch (_) { tally = 'ballots unreadable'; }
     const state = st === 'passed' ? 'PASSED at C' + row.VoteCycle + ' (' + tally + ') — landing on its neighborhoods'
       : st === 'failed' ? 'FAILED at C' + row.VoteCycle + ' (' + tally + ')'
-      : 'on the floor, vote at C' + row.VoteCycle + ' (' + tally + ' so far)';
+      : 'on the floor' + (row.VoteCycle ? ', vote at C' + row.VoteCycle : '') + ' (' + tally + ' so far)';
     lines.push('- ' + row.InitiativeID + ' "' + row.Name + '" [' + (row.Mold || '—') + ' → ' + String(row.AffectedNeighborhoods || '') + '], proposed by ' + (row.Proposer || row.ProposingOffice || '—') + ': ' + state);
   }
   return lines.length ? 'Council motions:\n' + lines.join('\n') : '';

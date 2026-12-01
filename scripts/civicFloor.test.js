@@ -120,13 +120,16 @@ t('the pack: a motion is never a board row; it is listed under the board with it
   // one run: fake sheet, fake model; D3's call fails the first time and is asked again on the second run
   const head = ['InitiativeID', 'Name', 'Type', 'Status', 'VoteCycle', 'Notes', 'LastUpdated', 'AffectedNeighborhoods', 'Proposer', 'ProposingOffice', 'ProposedCycle'];
   const tracker = [head.slice(), ['INIT-015', 'Old row', 'vote', 'proposed', '', '', '', 'Ivy Hill', '', '', '']];
+  const grid = { cols: head.length };
   const cfg = cfgRows.map(r => r.slice()).concat([['cycleCount', 119, '']]);
   const sheets = {
     async getSheetData(tab) { return tab === 'World_Config' ? cfg : tracker; },
     async getRawSheetData() { return tracker.map(r => r.slice()); },
     async getSheetAsObjects(tab) { if (tab !== 'Initiative_Tracker') return [{ Cycle: 119, Neighborhood: 'Chinatown', Sentiment: 0.06, RetailVitality: 9, NightlifeProfile: 1, CrimeIndex: 1 }];
       return tracker.slice(1).map(r => { const o = {}; tracker[0].forEach((h, i) => { o[h] = r[i] == null ? '' : r[i]; }); return o; }); },
-    async resizeSheet() {}, async appendColumns(tab, row, col, hs) { hs.forEach(h => tracker[0].push(h)); },
+    // the grid is honest: 11 columns wide until resized; a header lands at the 0-indexed column it is sent to
+    async resizeSheet(tab, cols) { grid.cols = Math.max(grid.cols, cols); },
+    async appendColumns(tab, row, col, hs) { if (col >= grid.cols) throw new Error('exceeds grid limits'); hs.forEach((h, i) => { tracker[0][col + i] = h; }); for (let i = 0; i < tracker[0].length; i++) if (tracker[0][i] === undefined) tracker[0][i] = ''; },
     async appendRows(tab, rows) { rows.forEach(r => tracker.push(r)); },
     async updateRowFields(tab, row, fields) { Object.keys(fields).forEach(k => { tracker[row - 1][tracker[0].indexOf(k)] = fields[k]; }); },
   };
@@ -160,6 +163,7 @@ t('the pack: a motion is never a board row; it is listed under the board with it
     const r = await floor.run({ cycle: 119, apply: true, sheets, civic, callModel, officeMap, root, log: quiet });
     assert.strictEqual(calls, 10); assert.strictEqual(r.written, 1); assert.strictEqual(tracker.length, 3);
     const row = {}; tracker[0].forEach((h, i) => { row[h] = tracker[2][i]; });
+    assert.deepStrictEqual(tracker[0].slice(head.length), ['Ballots', 'Mold']);   // the two headers sit in the first two free columns, no blank between
     assert.strictEqual(row.InitiativeID, 'INIT-016'); assert.strictEqual(row.Type, 'motion'); assert.strictEqual(row.Status, 'pending-vote');
     assert.strictEqual(row.VoteCycle, 120); assert.strictEqual(row.Mold, 'event'); assert.strictEqual(row.AffectedNeighborhoods, 'Chinatown');
     assert.strictEqual(statusLines.length, 1); assert.strictEqual(statusLines[0].moveId, 'MV-1'); assert.strictEqual(statusLines[0].status, 'floor'); assert.strictEqual(statusLines[0].week, 118); assert.ok(/INIT-016/.test(statusLines[0].detail));
@@ -196,6 +200,34 @@ t('the pack: a motion is never a board row; it is listed under the board with it
     await floor.run({ cycle: 119, apply: true, sheets, civic: civic2, callModel, officeMap, root, log: quiet });
     const mine = statusLines.slice(before).filter(l => l.moveId === 'MV-9');
     assert.strictEqual(mine.length, 1); assert.strictEqual(mine[0].status, 'rejected'); assert.ok(/outside D2/.test(mine[0].detail));
+  });
+  await tA('a child area is its parent hood: accepted by the move gate, on the floor under the parent', async () => {
+    const mapSheet = Object.assign({}, sheets, { async getSheetAsObjects(tab) { if (tab === 'Initiative_Tracker') return sheets.getSheetAsObjects(tab);
+      return [{ Cycle: 119, Neighborhood: 'Downtown', ChildAreas: 'Old Oakland, City Center', Sentiment: 0.2, RetailVitality: 16, NightlifeProfile: 1.1, CrimeIndex: 1 }, { Cycle: 119, Neighborhood: 'Chinatown', ChildAreas: '', Sentiment: 0.06 }]; } });
+    const seen = [];
+    const civic3 = Object.assign({}, civic, { loadMoveLedgerFolded: () => new Map([['MV-7', mv('MV-7', 'civic-office-council-d2', { title: 'Old Oakland Arcade', category: 'shopping', reach: 'hood', hoods: ['Old Oakland', 'Downtown'] })]]) });
+    await floor.run({ cycle: 119, sheets: mapSheet, civic: civic3, callModel, officeMap, root: fs.mkdtempSync(path.join(os.tmpdir(), 'floor-child-')), log: m => seen.push(m) });
+    assert.ok(seen.some(m => /Old Oakland Arcade.*shopping → Downtown\]/.test(m)), seen.join(' | '));
+    assert.ok(!seen.some(m => /not on the floor/.test(m)));
+  });
+  await tA('a closed floor tells a pending mold proposal once; a dry run tells nothing', async () => {
+    cfg.find(r => r[0] === 'civicMotionsOn')[1] = 0;
+    const r2 = beatsRoot(1); const lines = [];
+    const civic4 = { moveWeekForClose: cy => cy - 1, appendMoveLedger: (r, c, ls) => { ls.forEach(l => lines.push(l)); },
+      loadMoveLedgerFolded: () => new Map([['MV-8', Object.assign(mv('MV-8', 'civic-office-council-d2', { title: 'A park', category: 'park', reach: 'district' }), lines.find(l => l.moveId === 'MV-8') || {})], ['MV-OLD', mv('MV-OLD', 'civic-office-council-d2', { title: 'Old', category: 'economic', budget: '$5M', reach: 'district' })]]) };
+    const dry = await floor.run({ cycle: 119, sheets, civic: civic4, callModel, officeMap, root: r2, log: quiet });
+    assert.strictEqual(dry.on, false); assert.strictEqual(lines.length, 0);
+    const a = await floor.run({ cycle: 119, apply: true, sheets, civic: civic4, callModel, officeMap, root: r2, log: quiet });
+    assert.strictEqual(a.told, 1); assert.strictEqual(lines[0].moveId, 'MV-8'); assert.strictEqual(lines[0].status, 'rejected'); assert.ok(/unavailable/.test(lines[0].detail));
+    const b = await floor.run({ cycle: 119, apply: true, sheets, civic: civic4, callModel, officeMap, root: r2, log: quiet });
+    assert.strictEqual(b.told, 0); assert.strictEqual(lines.length, 1);
+    cfg.find(r => r[0] === 'civicMotionsOn')[1] = 1;
+  });
+  await tA('a state file that will not parse is started again and nothing is minted twice', async () => {
+    fs.writeFileSync(path.join(root, 'output', 'cron-civic', 'floor_c119.json'), '{"cycle":119,"ballo');
+    const rowsBefore = tracker.length;
+    const r = await floor.run({ cycle: 119, apply: true, sheets, civic, callModel, officeMap, root, log: quiet });
+    assert.strictEqual(r.on, true); assert.strictEqual(tracker.length, rowsBefore);
   });
   await tA('a floor for a Cycle the sheet has left is closed', async () => {
     const r = await floor.run({ cycle: 118, apply: true, sheets, civic, callModel, officeMap, root, log: quiet });

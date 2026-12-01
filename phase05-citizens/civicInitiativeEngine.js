@@ -177,7 +177,9 @@ function civicMotionStep_(ctx, row, ix, cycle) {
   if (voteCycle < 1 || voteCycle > cycle) return out;   // undated, or dated for a later fire
   var tally = civicCountBallots_(row[ix.ballots]);
   if (tally.error) { out.error = tally.error; return out; }
-  if (tally.yes + tally.no < cfg.votesNeeded) {
+  // too few YES + NO and a seat still to hear from: the vote waits. All nine cast (abstentions count as cast) and
+  // the vote is held on what was cast — a motion can never wait on a seat that has already answered.
+  if (tally.yes + tally.no < cfg.votesNeeded && tally.yes + tally.no + tally.abstain < 9) {
     // said once, at the fire it was dated for; the floor re-dates it when it asks again
     if (voteCycle === cycle && ix.notes >= 0) {
       row[ix.notes] = civicAppendLine_(row[ix.notes], 'Cycle ' + cycle + ': vote not held — ' + (tally.yes + tally.no) +

@@ -106,6 +106,35 @@ That is his three steps as he gave them: Cycle 1 propose, Cycle 2 vote, Cycle 3 
 
 Not in this flow, to rule after it runs: what leaves a place behind (a concert hall as a business on the ledger); what the weekday wake is for besides proposing; the note-writing layer and its four checks (Tasks 2 and 7).
 
+## The build — motions (builder 2026-11-30: "Sure we can try that", then "Ok" to the mold table on the sandbox)
+
+A **motion** is the new kind of tracker row: a seat proposes it, nine seats ballot it, the engine counts the ballots, its mold lands on its hoods for a set run, and it closes. It is marked `Type = motion` and carries nothing the old machinery reads: Stage blank, ImplementationPhase blank, PolicyDomain blank, LeadFaction blank.
+
+**Why a marker and a separate path.** 70 code files read the tracker. A passed row on the old path becomes Stage Funded, stalls untended (−0.5 on the district), and is charged silence by the approval pass (`updateCivicApprovalRatings.js:1228-1231`: a row with no NextActionCycle is `silence`). A motion row takes one branch at the top of the engine's row loop and `continue`s; every other acting reader skips `Type = motion` by name.
+
+**What a mold can move (read at the fold, `applyCityDynamics.js:1499-1500`):** traffic, retail, nightlife, publicSpaces, communityEngagement, sentiment — six — plus schoolQuality through the education drift. Crime, noise, event draw and housing pressure have no channel from a row; the eleven said to the builder on 11-30 was wrong and is corrected to him.
+
+**Categories.** His list today: school, housing, shopping, new buildings, new parks, city events. The contract file's "Housing is not a category" (`lib/initiativePhaseContract.js:171-173`) was the session's reading of his 09-23 words, which name housing as his own example of a category ("home renovation or something so that's a housing iniative … housing affects would be the result") — no conflict; housing is a mold.
+
+**civic.47 B3** (research-build, needs-info) proposed binding ballots and stopped on "the Sunday hearing follows the fire, so binding ballots need a pre-fire opportunity" (its changelog 2026-11-01). Here the hearing after fire N+1 ballots the vote held at fire N+2 — the hearing IS the pre-fire opportunity. The builder put the council job on one terminal (11-30); B3 is carried here and civic.47's row is to be trued by its owner.
+
+| # | Task | Status |
+|---|------|--------|
+| M1 | **Mold table on World_Config**, one key per mold (`civicMold_school`, `_housing`, `_shopping`, `_building`, `_park`, `_event`), value JSON `{cost, run, pass:{…}, fail:{…}}` over the seven channels; the engine seeds missing keys (as engine.356 seeded its own) and throws on a malformed one. `lib/` mirror for the Node side, parity-tested | not started |
+| M2 | **Tracker columns** `Ballots` (JSON, office → YES / NO / ABSTAIN / NO-CALL) and `Mold` (the key). Appended by the mint by header; added to `createInitiative` headers | not started |
+| M3 | **Engine count** — `civicInitiativeEngine.js`: a `Type = motion` branch above the stage step. On its VoteCycle (or a date behind the fire): YES ≥ 5 → `passed`; fewer than 5 YES+NO recorded → not held, the row waits for the next hearing; else `failed`. Roll call to Notes from the ballots. No dice, no veto, no override, no stage. At `cycle − VoteCycle ≥ run` → `resolved`. `manualRunVote` refuses a motion row | not started |
+| M4 | **Engine effect** — `applyInitiativeImplementationEffects.js`: a passed or failed motion adds its mold's pass / fail set × a fade to each named hood on the existing per-hood bus, for fires 1..run after the vote (Phase 2 runs before the vote, so the first fire it lands is the one after). Cost charged to the treasury once, at the first fire after a pass | not started |
+| M5 | **Old readers skip a motion row**: approval pass, phase effects, stage machine / clock hold (by the M3 `continue`), call-vote and petition sweeps, the gavel's stamps and note writes (`applyTrackerUpdates`), the stuck / setback detectors. Each one opened and listed here with its line before the cut | not started |
+| M6 | **Propose** — the weekday `propose` move takes a mold key in place of category + budget; the pack shows the six molds with their pass / fail lines and cost | not started |
+| M7 | **Ballot** — Sunday prep puts on every district packet: the week's proposals (from the move ledger, not yet rows) and any motion row not yet held, each with its mold line. The hearing answer gains `ballots: [{id, vote}]` (`civic47Ballots.js` shapes reused). A seat whose call failed is recorded NO-CALL, not ABSTAIN | not started |
+| M8 | **Close** — a proposal mints as a motion row with its nine ballots, Status `pending-vote`, VoteCycle = next fire; a waiting motion row gets its Ballots rewritten and VoteCycle moved. Ballot writes are typed and do not ride the note-text checks: a clerk fail or a sanity-read exclusion cannot drop them | not started |
+| M9 | **Sandbox proof on the real entry points**: live-synced sandbox; one proposal through the fold, the hearing, the close, two fires. Read: the roll call equals the nine ballots; the named hoods' own sheet numbers against the same fire without the row; the treasury line; a failed motion; a motion with four ballots; the 14 old rows unchanged | not started |
+| M10 | One codex review of this section before M3; folded. The mold table shown to the builder with the M9 numbers before PROD | not started |
+
+**Not in this cut:** the 14 existing rows stay on the old path, the seven never-voted ones included (re-filing them as motions is his call, after M9); renewals; the weekday subject picker (still the seat's lowest hood); the note-writing layer and its checks; approval points for a pass or a fail; a pass leaving a place on the ledger.
+
+Tasks 2–7 below are superseded by M1–M10 where they overlap (3, 5, 6 wholly; 2, 4, 7 in part) and stay listed until the builder strikes them.
+
 ## What runs today (read 2026-11-27)
 
 | Fact | Source |
@@ -172,3 +201,4 @@ Not in this flow, to rule after it runs: what leaves a place behind (a concert h
 - 2026-11-30 (engine-sheet) — Task 1 map drafted to `output/cityhall_takeout_map_c118.md`; three of its claims checked at the line, the rest unchecked.
 - 2026-11-30 (engine-sheet) — the dig written in (vote, timing, effects, proposals — each read at the line or in the C118 record) and the connected flow proposed with seven rulings for the builder. Nothing built.
 - 2026-11-30 (engine-sheet) — builder's go to try the connected flow and his mold idea recorded verbatim; the two existing mold sets read (the vote-time one lands on the city, not the hood).
+- 2026-11-30 (engine-sheet) — the motion build written as M1–M10 after reading every reader a new row would meet; mold channels corrected to seven.

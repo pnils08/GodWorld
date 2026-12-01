@@ -348,6 +348,7 @@ function applyInitiativeImplementationEffects_(ctx) {
   // civic.51 M20 (2): the city carries a standing thing whose own money runs short — off with the same switch.
   var standOn = standStart > 0 && implCycle >= standStart;
   var upkeepSlice = [];
+  var standingSlice = [];   // M20 (3): passed motions standing as places this fire
   var implPrev = S.previousCycleState || {};
   var prevPhases = (Number(implPrev.cycle) === implCycle - 1 && implPrev.initiativePhases)
     ? implPrev.initiativePhases : null;
@@ -455,7 +456,52 @@ function applyInitiativeImplementationEffects_(ctx) {
         if (typeof logEngineError_ === 'function') logEngineError_(ctx, 'Phase2-InitiativeEffects', mErr); else Logger.log(mErr.message);
         continue;
       }
-      if (!mPlan.active) continue;
+      if (!mPlan.active) {
+        // civic.51 M20 (3): past its run and stood up (Phase 5, civicStandUp_), a passed motion is a place. Every
+        // Cycle it gives its hood exactly what its stand row states, at the share it was built at, and the city
+        // pays its upkeep — one EXPENSE line a district; a Cycle the city pays part, it gives that part. It is
+        // not written to S.civicMotionLanded: its proposer was paid for the build, not for every Cycle after.
+        if (standOn && status === 'passed' && iStage !== -1 && String(row[iStage] == null ? '' : row[iStage]).trim() === 'Standing') {
+          var stMold = iMoldImpl !== -1 ? String(row[iMoldImpl] == null ? '' : row[iMoldImpl]).trim().toLowerCase() : '';
+          var stAll = civicMoldStands_(ctx);
+          var stRow = Object.prototype.hasOwnProperty.call(stAll, stMold) ? stAll[stMold] : null;
+          if (stRow) {
+            var stId = iInitId !== -1 ? String(row[iInitId] || '').trim() : name;
+            var stTot = iBudgetTotal !== -1 ? Number(row[iBudgetTotal]) : NaN, stRem = iBudgetRemaining !== -1 ? Number(row[iBudgetRemaining]) : NaN;
+            var stBuilt = stTot > 0 && isFinite(stRem) ? Math.max(0, Math.min(1, stRem / stTot)) : 1;
+            var stShare = 1, stPaid = 0;
+            var stDone = iLastDisburse !== -1 && (Number(row[iLastDisburse]) || 0) === implCycle;   // a re-fire draws nothing twice
+            if (stRow.upkeep > 0 && !stDone) {
+              var stDraw = civicUpkeepDraw_(ctx, treasury, { id: stId, name: name, hoodsStr: hoodsStr, want: stRow.upkeep });
+              stPaid = stDraw.paid;
+              stShare = Math.min(1, Math.round(stPaid / stRow.upkeep * 1000) / 1000);
+              upkeepSlice.push({ initiativeId: stId, name: name, need: stRow.upkeep, own: 0, cityPaid: stPaid, share: stShare, districts: stDraw.districts });
+              if (iLastDisburse !== -1 && stPaid > 0) queueCellIntent_(ctx, 'Initiative_Tracker', i + 1, iLastDisburse + 1, implCycle, 'civic.51 M20 upkeep receipt C' + implCycle + ' ' + stId, 'civic', 5);
+            }
+            var stStrength = Math.round(stBuilt * stShare * 1000) / 1000;
+            var stHoods = String(hoodsStr || '').split(/[,;]+/), stOn = [];
+            for (var sh = 0; sh < stHoods.length; sh++) {
+              var stHood = stHoods[sh].replace(/^\s+|\s+$/g, '');
+              if (!stHood) continue;
+              if (!neighborhoodEffects[stHood]) {
+                neighborhoodEffects[stHood] = { traffic: 0, retail: 0, nightlife: 0, publicSpaces: 0,
+                  communityEngagement: 0, sentiment: 0, schoolQuality: 0, advanced: 0 };
+              }
+              for (var sk in stRow.effects) {
+                if (!stRow.effects.hasOwnProperty(sk) || sk === 'health' || !neighborhoodEffects[stHood].hasOwnProperty(sk)) continue;
+                neighborhoodEffects[stHood][sk] += stRow.effects[sk] * stStrength;
+              }
+              stOn.push(stHood);
+            }
+            var stHealth = Math.round(Number(stRow.effects.health || 0) * stStrength * 1000) / 1000;
+            if (stHealth > 0 && stOn.length) pendingHealthRelief.push({ hoodsStr: stOn.join(', '), intensity: stHealth, name: name });
+            standingSlice.push({ initiativeId: stId, name: name, mold: stMold, hoods: stOn, strength: stStrength, cityPaid: stPaid });
+            Logger.log('  standing ' + stId + ' "' + name + '": ' + stMold + ' stands in ' + stOn.join(', ') + ', strength ' + stStrength +
+              (stRow.upkeep > 0 ? ', upkeep $' + Math.round(stPaid) + ' of $' + Math.round(stRow.upkeep) : ', no upkeep'));
+          }
+        }
+        continue;
+      }
       var mId = iInitId !== -1 ? String(row[iInitId] || '').trim() : name;
       var mFunded = mPlan.funded;
       if (mPlan.charge && !treasury) {
@@ -969,6 +1015,7 @@ function applyInitiativeImplementationEffects_(ctx) {
       entries: treasury.entries.length, underfunded: treasury.underfunded,
       lastTaxCycle: treasury.lastTaxCycle || 0 }; // engine.271: later phases post revenue against this balance
   }
+  S.civicStanding = standingSlice;
   S.civicUpkeep = { cycle: implCycle, rows: upkeepSlice,
     cityPaid: Math.round(upkeepSlice.reduce(function (t, u) { return t + u.cityPaid; }, 0) * 100) / 100 };
   if (upkeepSlice.length) {

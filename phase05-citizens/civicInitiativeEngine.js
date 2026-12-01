@@ -152,6 +152,100 @@ function civicIsMotionType_(cell) {
  *
  * No dice, no faction, no veto. Returns { changed, log?, error? }.
  */
+/**
+ * civic.51 M20 (3): the next free BIZ number this fire — the engine.96 allocator rule (generationalWealthEngine
+ * updateHeritage_): max(active scan, World_Config bizIdHighWater) + 1. The civic step runs before the heritage
+ * roll, so each number handed out here raises the mark in ctx.config (the roll starts above it) and is queued to
+ * World_Config. null when the ledger cannot be read — nothing is minted on a guess.
+ */
+function civicNextBizNum_(ctx) {
+  if (ctx._civicNextBiz === undefined) {
+    ctx._civicNextBiz = null;
+    var sheet = ctx.ss ? ctx.ss.getSheetByName('Business_Ledger') : null;
+    if (sheet && sheet.getLastRow() >= 1) {
+      var ids = sheet.getRange(1, 1, sheet.getLastRow(), 1).getValues();
+      var next = 1;
+      for (var b = 1; b < ids.length; b++) {
+        var bm = /^BIZ-(\d+)$/.exec(String(ids[b][0] || '').trim());
+        if (bm && +bm[1] >= next) next = +bm[1] + 1;
+      }
+      var hw = Number(ctx.config && ctx.config.bizIdHighWater);
+      if (!isNaN(hw) && hw + 1 > next) next = hw + 1;
+      ctx._civicNextBiz = next;
+    }
+  }
+  if (ctx._civicNextBiz === null) return null;
+  var used = ctx._civicNextBiz++;
+  if (ctx.config) ctx.config.bizIdHighWater = used;
+  if (ctx.cache && typeof ctx.cache.getData === 'function' && typeof ctx.cache.queueWrite === 'function') {
+    var cfg = ctx.cache.getData('World_Config');
+    if (cfg && cfg.exists) {
+      for (var r = 1; r < cfg.values.length; r++) {
+        if ((cfg.values[r][0] || '').toString().trim() === 'bizIdHighWater') { ctx.cache.queueWrite('World_Config', r + 1, 2, used); break; }
+      }
+    }
+  }
+  return used;
+}
+
+/**
+ * civic.51 M20 (3): the run of a passed motion is over and its kind leaves a place. The row's Stage becomes
+ * Standing (Status stays passed), the place is appended to its ledger by intent, and the row says what stands,
+ * where, and what the city pays for it. Business_Ledger rows open at the class size every new business opens at
+ * (BIZ_CLASS_MINT by the stand row's sector) under the seat's own name for the motion. Returns { log } or { error }.
+ */
+function civicStandUp_(ctx, row, ix, cycle, moldKey, mold, stand) {
+  var out = {};
+  var id = String(row[ix.id] == null ? '' : row[ix.id]).trim();
+  var name = String(row[ix.name] == null ? '' : row[ix.name]).trim();
+  var hood = '';
+  var parts = String(ix.hoods >= 0 && row[ix.hoods] != null ? row[ix.hoods] : '').split(/[,;]+/);
+  for (var p = 0; p < parts.length && !hood; p++) hood = parts[p].replace(/^\s+|\s+$/g, '');
+  if (!name || !hood) { out.error = 'its run is over but it cannot stand up: no Name or no AffectedNeighborhoods'; return out; }
+  var what = '', placeId = '';
+  if (stand.ledger === 'business') {
+    if (ix.bizId < 0) { out.error = 'its run is over but the tracker has no BizID column — not stood up'; return out; }
+    var num = civicNextBizNum_(ctx);
+    if (num === null) { out.error = 'its run is over but the Business_Ledger could not be read — not stood up this fire'; return out; }
+    placeId = 'BIZ-' + ('00000' + num).slice(-5);
+    var mint = BIZ_CLASS_MINT[bizSectorClass_(stand.sector)] || BIZ_CLASS_MINT['default'];
+    queueAppendIntent_(ctx, 'Business_Ledger', [placeId, name, stand.sector, hood, mint.emp, mint.sal, mint.rev, mint.growth, ''],
+      'civic.51 M20 ' + id + ' stands in ' + hood, 'civic', 70);
+    row[ix.bizId] = placeId;
+    what = 'on the Business_Ledger as ' + placeId + ' (' + stand.sector + ', ' + mint.emp + ' jobs)';
+  } else if (stand.ledger === 'program') {
+    var prog = ctx.ss ? ctx.ss.getSheetByName('Community_Programs') : null;
+    if (!prog || prog.getLastRow() < 1) { out.error = 'its run is over but Community_Programs could not be read — not stood up this fire'; return out; }
+    var pv = prog.getDataRange().getValues(), ph = pv[0];
+    var need = ['Program_ID', 'Name', 'Neighborhood', 'Type', 'Founded_Cycle', 'Status', 'Place_Kind'];
+    for (var n = 0; n < need.length; n++) if (ph.indexOf(need[n]) < 0) { out.error = 'its run is over but Community_Programs has no ' + need[n] + ' column — not stood up'; return out; }
+    if (ctx._civicNextPrg === undefined) {
+      ctx._civicNextPrg = 1;
+      for (var q = 1; q < pv.length; q++) { var pm = /^PRG-(\d+)$/.exec(String(pv[q][ph.indexOf('Program_ID')] || '').trim()); if (pm && +pm[1] >= ctx._civicNextPrg) ctx._civicNextPrg = +pm[1] + 1; }
+    }
+    placeId = 'PRG-' + ('000' + (ctx._civicNextPrg++)).slice(-3);
+    var prow = []; for (var c = 0; c < ph.length; c++) prow.push('');
+    prow[ph.indexOf('Program_ID')] = placeId; prow[ph.indexOf('Name')] = name; prow[ph.indexOf('Neighborhood')] = hood;
+    prow[ph.indexOf('Type')] = stand.placeKind; prow[ph.indexOf('Founded_Cycle')] = cycle; prow[ph.indexOf('Status')] = 'active'; prow[ph.indexOf('Place_Kind')] = stand.placeKind;
+    queueAppendIntent_(ctx, 'Community_Programs', prow, 'civic.51 M20 ' + id + ' stands in ' + hood, 'civic', 70);
+    if (ix.bizId >= 0) row[ix.bizId] = placeId;
+    if (ix.openSlots >= 0) row[ix.openSlots] = 0;   // a PRG id is not an employer: no tracked hire slots
+    what = 'on Community_Programs as ' + placeId + ' (a ' + stand.placeKind + ')';
+  } else {
+    what = 'with no row of its own';
+  }
+  row[ix.stage] = 'Standing';
+  if (ix.lastStageChange >= 0) row[ix.lastStageChange] = cycle;
+  if (ix.lastUpdated >= 0) row[ix.lastUpdated] = ctx.now;
+  var gives = [];
+  for (var k in stand.effects) if (Object.prototype.hasOwnProperty.call(stand.effects, k)) gives.push(k + ' ' + stand.effects[k]);
+  if (ix.notes >= 0) row[ix.notes] = civicAppendLine_(row[ix.notes], 'Cycle ' + cycle + ': its ' + mold.run + '-Cycle build is over — ' + name + ' stands in ' + hood + ' ' + what +
+    (gives.length ? '; gives ' + gives.join(', ') + ' each Cycle' : '') + (stand.upkeep > 0 ? '; the city pays about $' + Math.round(stand.upkeep) + ' a Cycle for it' : '; no city upkeep') + '.');
+  out.placeId = placeId;
+  out.log = 'motion run over (passed at C' + civicCycleCell_(row[ix.voteCycle]).n + ', run ' + mold.run + ') -> stands in ' + hood + ' ' + what;
+  return out;
+}
+
 function civicMotionStep_(ctx, row, ix, cycle) {
   var out = { changed: false };
   var st = String(row[ix.status] == null ? '' : row[ix.status]).trim().toLowerCase();
@@ -164,7 +258,26 @@ function civicMotionStep_(ctx, row, ix, cycle) {
   var voteCycle = civicCycleCell_(row[ix.voteCycle]).n;
 
   if (st === 'passed' || st === 'failed') {
+    // civic.51 M20 (3): a motion that has stood up is a place now — it is never closed here, switch on or off.
+    if (st === 'passed' && ix.stage >= 0 && String(row[ix.stage] == null ? '' : row[ix.stage]).trim() === 'Standing') return out;
     if (voteCycle > 0 && cycle - voteCycle >= mold.run) {
+      // civic.51 M20 (3) (builder 2026-12-01: "some initiatives will be short lived , some will become ever present"):
+      // a passed motion whose kind leaves a place stands up when its run is over, instead of closing. Off (World_Config
+      // civicStandStartCycle 0), a kind with no stand row (an event), a fail, or a pass the city paid nothing toward:
+      // it closes as before.
+      var standStart = civicStandStart_(ctx);
+      if (st === 'passed' && standStart > 0 && cycle >= standStart && ix.stage >= 0) {
+        var stands = civicMoldStands_(ctx);
+        var stand = Object.prototype.hasOwnProperty.call(stands, moldKey) ? stands[moldKey] : null;
+        var paidTotal = ix.budgetTotal >= 0 ? Number(row[ix.budgetTotal]) : NaN, paidRem = ix.budgetRemaining >= 0 ? Number(row[ix.budgetRemaining]) : NaN;
+        if (stand && paidTotal > 0 && paidRem > 0) {
+          var su = civicStandUp_(ctx, row, ix, cycle, moldKey, mold, stand);
+          if (su.error) { out.error = su.error; return out; }
+          out.changed = true;
+          out.log = su.log;
+          return out;
+        }
+      }
       row[ix.status] = 'resolved';
       if (ix.lastUpdated >= 0) row[ix.lastUpdated] = ctx.now;
       if (ix.notes >= 0) row[ix.notes] = civicAppendLine_(row[ix.notes], 'Cycle ' + cycle + ': its ' + mold.run + '-Cycle run is over.');
@@ -479,7 +592,10 @@ function runCivicInitiativeEngine_(ctx) {
     if (type === 'motion') {
       var motionStep = civicMotionStep_(ctx, row, {
         id: iID, name: iName, status: iStatus, voteCycle: iVoteCycle, outcome: iOutcome,
-        notes: iNotes, lastUpdated: iLastUpdated, ballots: idx('Ballots'), mold: idx('Mold'), proposedCycle: idx('ProposedCycle')
+        notes: iNotes, lastUpdated: iLastUpdated, ballots: idx('Ballots'), mold: idx('Mold'), proposedCycle: idx('ProposedCycle'),
+        // M20 (3): what the stand-up reads and writes
+        stage: idx('Stage'), lastStageChange: idx('LastStageChangeCycle'), bizId: idx('BizID'), openSlots: idx('OpenTrackedSlots'),
+        hoods: iAffectedNeighborhoods, budgetTotal: idx('BudgetTotal'), budgetRemaining: idx('BudgetRemaining')
       }, cycle);
       if (motionStep.error) {
         var motionErr = new Error('civicInitiativeEngine: ' + (initId || name) + ' — ' + motionStep.error + '; this motion is not processed this fire');

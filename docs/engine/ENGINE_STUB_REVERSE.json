@@ -2,7 +2,7 @@
   "generated": "2026-12-01",
   "generator": "scripts/stubEngine.js",
   "filesScanned": 179,
-  "functionsMapped": 1824,
+  "functionsMapped": 1828,
   "sFields": {
     "absoluteCycle": {
       "writers": [
@@ -2373,6 +2373,12 @@
       "readers": [
         "phase02-world-state/applyInitiativeImplementationEffects.js::applyInitiativeImplementationEffects_"
       ]
+    },
+    "civicStanding": {
+      "writers": [
+        "phase02-world-state/applyInitiativeImplementationEffects.js::applyInitiativeImplementationEffects_"
+      ],
+      "readers": []
     },
     "civicUpkeep": {
       "writers": [
@@ -5101,6 +5107,7 @@
     "Business_Ledger": {
       "writers": [
         "phase05-citizens/applyBusinessDynamics.js::applyBusinessDynamics_",
+        "phase05-citizens/civicInitiativeEngine.js::civicStandUp_",
         "phase05-citizens/generationalWealthEngine.js::applyOwnerDraw_",
         "phase05-citizens/generationalWealthEngine.js::updateHeritage_",
         "phase05-citizens/processAdvancementIntake.js::wireBusinessOwners_",
@@ -5116,6 +5123,8 @@
         "phase05-citizens/applyBusinessDynamics.js::archiveClosedBusinesses_",
         "phase05-citizens/applyBusinessDynamics.js::bizHoodMix_",
         "phase05-citizens/applyBusinessDynamics.test.js::ctxWith",
+        "phase05-citizens/civicInitiativeEngine.js::civicNextBizNum_",
+        "phase05-citizens/civicInitiativeEngine.js::civicStandUp_",
         "phase05-citizens/educationCareerEngine.js::buildSettleBizPool_",
         "phase05-citizens/generationalWealthEngine.js::applyOwnerDraw_",
         "phase05-citizens/generationalWealthEngine.js::applyTrackedEmployerFloor_",
@@ -5365,6 +5374,17 @@
         "utilities/ensureCultureLedger.js::ensureCulturalLedger_"
       ]
     },
+    "Community_Programs": {
+      "writers": [
+        "phase05-citizens/civicInitiativeEngine.js::civicStandUp_"
+      ],
+      "readers": [
+        "phase05-citizens/civicInitiativeEngine.js::civicStandUp_",
+        "phase05-citizens/generateCitizensEvents.js::generateCitizensEvents_",
+        "phase05-citizens/runYouthEngine.js::runYouthEngine_",
+        "phase07-evening-media/buildContractSeeds.js::contractSeedBackdropIndex_"
+      ]
+    },
     "Neighborhood_Demographics": {
       "writers": [],
       "readers": [
@@ -5381,14 +5401,6 @@
       ],
       "readers": [
         "phase05-citizens/generateCitizensEvents.js::generateCitizensEvents_"
-      ]
-    },
-    "Community_Programs": {
-      "writers": [],
-      "readers": [
-        "phase05-citizens/generateCitizensEvents.js::generateCitizensEvents_",
-        "phase05-citizens/runYouthEngine.js::runYouthEngine_",
-        "phase07-evening-media/buildContractSeeds.js::contractSeedBackdropIndex_"
       ]
     },
     "Spot_Picks": {

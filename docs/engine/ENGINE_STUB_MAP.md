@@ -148,6 +148,10 @@
 
 - **parseCivicMold_(text)**
 
+- **parseCivicMoldStand_(text)**
+
+- **civicMoldStands_(ctx)**
+
 - **civicMolds_(ctx)**
 
 - **ensureEngine356Config_(ss)**
@@ -429,7 +433,7 @@
 
 - **applyInitiativeImplementationEffects_(ctx)**
   Reads: S.absoluteCycle, S.civicMotionLanded, S.civicStandRead, S.civicUpkeep, S.cycleId, S.initiativeDisbursement, S.initiativeImplementationEffects, S.initiativeImplementationTriggers, S.initiativeNeighborhoodEffects, S.previousCycleState, S.sentiment, S.sportsZones
-  Writes: S.civicMotionLanded, S.civicStandRead, S.civicUpkeep, S.initiativeDisbursement, S.initiativeHealthRelief, S.initiativeImplementationEffects, S.initiativeNeighborhoodEffects, S.initiativeRenewalCredits, S.initiativeSpend, S.sentiment, S.treasury
+  Writes: S.civicMotionLanded, S.civicStandRead, S.civicStanding, S.civicUpkeep, S.initiativeDisbursement, S.initiativeHealthRelief, S.initiativeImplementationEffects, S.initiativeNeighborhoodEffects, S.initiativeRenewalCredits, S.initiativeSpend, S.sentiment, S.treasury
   Config: ctx.config.cycleCount, ctx.config.treasuryOpeningBalance, ctx.config.treasuryWeeklyAllocation
   Sheets: City_Treasury, Initiative_Tracker
 
@@ -1766,6 +1770,13 @@
 - **civicCycleCell_(cell)**
 
 - **civicIsMotionType_(cell)**
+
+- **civicNextBizNum_(ctx)**
+  Config: ctx.config.bizIdHighWater
+  Sheets: Business_Ledger
+
+- **civicStandUp_(ctx, row, ix, cycle, moldKey, mold, stand)**
+  Sheets: Business_Ledger, Community_Programs
 
 - **civicMotionStep_(ctx, row, ix, cycle)**
 
@@ -5009,4 +5020,4 @@ _No top-level function declarations found (helper/constants file)._
 ---
 
 **Files scanned:** 179
-**Functions mapped:** 1824
+**Functions mapped:** 1828

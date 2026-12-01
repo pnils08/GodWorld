@@ -942,7 +942,8 @@ function motionsBlock(rows) {
     let tally = '';
     try { const b = JSON.parse(String(row.Ballots || '{}')); const v = Object.keys(b).map(k => String(b[k]).toUpperCase());
       tally = v.filter(x => x === 'YES').length + ' yes, ' + v.filter(x => x === 'NO').length + ' no'; } catch (_) { tally = 'ballots unreadable'; }
-    const state = st === 'passed' ? 'PASSED at C' + row.VoteCycle + ' (' + tally + ') — landing on its neighborhoods'
+    const state = st === 'passed' && String(row.Stage || '').trim() === 'Standing' ? 'PASSED at C' + row.VoteCycle + ' (' + tally + ') — built; it stands' + (String(row.BizID || '').trim() ? ' as ' + String(row.BizID).trim() : '')
+      : st === 'passed' ? 'PASSED at C' + row.VoteCycle + ' (' + tally + ') — landing on its neighborhoods'
       : st === 'failed' ? 'FAILED at C' + row.VoteCycle + ' (' + tally + ')'
       : 'on the floor' + (row.VoteCycle ? ', vote at C' + row.VoteCycle : '') + ' (' + tally + ' so far)';
     lines.push('- ' + row.InitiativeID + ' "' + row.Name + '" [' + (row.Mold || '—') + ' → ' + String(row.AffectedNeighborhoods || '') + '], proposed by ' + (row.Proposer || row.ProposingOffice || '—') + ': ' + state);

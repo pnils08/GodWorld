@@ -583,6 +583,14 @@ function civicStandPhase_(phase, priorPhase) {
   return 'operational';
 }
 
+// civic.51 M20 (3) (builder 2026-12-01: "some initiatives will be short lived , some will become ever present";
+// "the ledger will need to know what it's providing the sim , for how long"; "if they are trying to add a park
+// it's not just a line of code , it's going into the hood"): what a passed motion of a kind LEAVES when its run
+// is over. ledger = where the place goes (business → a Business_Ledger row of `sector`, sized by the class table
+// BIZ_CLASS_MINT; program → a Community_Programs row of `placeKind`; none → no row). upkeep = what the city pays
+// for it each Cycle. Any channel after that is what it gives its hood every Cycle it stands (no channel = its
+// ledger row is what it gives). A kind with no stand row — an event — is short-lived and closes as before.
+var CIVIC51_STAND_SHAPE = /^ledger=(business;sector=[A-Za-z][A-Za-z &\/-]*|program;placeKind=[a-z][a-z-]*|none);upkeep=\d+(;(sentiment|retail|nightlife|traffic|publicSpaces|communityEngagement|health)=\d*\.?\d+)*$/;
 var CIVIC51_CONFIG_SEEDS = [
   ['civicMold_school', 'cost=20000000;run=16;sentiment=0.1;communityEngagement=0.06;schoolQuality=0.05', 'civic.51 mold — school. A passed motion lands these on its hoods each Cycle for run Cycles, fading; cost leaves the treasury once', 'string', CIVIC51_MOLD_SHAPE],
   ['civicMold_clinic', 'cost=25000000;run=16;health=0.6;sentiment=0.1;communityEngagement=0.04', 'civic.51 mold — clinic / doctors office (health = share of a health program\'s illness relief)', 'string', CIVIC51_MOLD_SHAPE],
@@ -590,7 +598,16 @@ var CIVIC51_CONFIG_SEEDS = [
   ['civicMold_shopping', 'cost=15000000;run=12;retail=0.12;traffic=0.05;sentiment=0.05', 'civic.51 mold — shopping', 'string', CIVIC51_MOLD_SHAPE],
   ['civicMold_building', 'cost=80000000;run=20;retail=0.08;traffic=0.06;nightlife=0.04;sentiment=0.06', 'civic.51 mold — new buildings', 'string', CIVIC51_MOLD_SHAPE],
   ['civicMold_park', 'cost=10000000;run=12;publicSpaces=0.1;sentiment=0.08;communityEngagement=0.05', 'civic.51 mold — new parks', 'string', CIVIC51_MOLD_SHAPE],
-  ['civicMold_event', 'cost=1000000;run=3;nightlife=0.08;retail=0.05;sentiment=0.06;traffic=0.05', 'civic.51 mold — city events', 'string', CIVIC51_MOLD_SHAPE]
+  ['civicMold_event', 'cost=1000000;run=3;nightlife=0.08;retail=0.05;sentiment=0.06;traffic=0.05', 'civic.51 mold — city events', 'string', CIVIC51_MOLD_SHAPE],
+  // M20 (3): read only from World_Config civicStandStartCycle on. The steady channels are the mold's pass set at
+  // 0.2 (the strength its fade ends at — nothing steps when the run is over), school quality left out (its reader
+  // compounds). Shops, a building and homes state none: the place itself is what they give.
+  ['civicMoldStand_school', 'ledger=business;sector=Education;upkeep=153846;sentiment=0.02;communityEngagement=0.012', 'civic.51 M20 — what a passed school leaves: a school on the Business_Ledger, the city pays upkeep each Cycle, these each Cycle on its hood', 'string', CIVIC51_STAND_SHAPE],
+  ['civicMoldStand_clinic', 'ledger=business;sector=Healthcare;upkeep=192308;health=0.12;sentiment=0.02;communityEngagement=0.008', 'civic.51 M20 — what a passed clinic leaves: a clinic on the Business_Ledger (health = share of a health program\'s illness relief)', 'string', CIVIC51_STAND_SHAPE],
+  ['civicMoldStand_shopping', 'ledger=business;sector=Retail;upkeep=0', 'civic.51 M20 — what passed shopping leaves: a shop on the Business_Ledger; a business, not a city cost', 'string', CIVIC51_STAND_SHAPE],
+  ['civicMoldStand_building', 'ledger=business;sector=Professional Services;upkeep=0', 'civic.51 M20 — what a passed building leaves: an employer on the Business_Ledger; not a city cost', 'string', CIVIC51_STAND_SHAPE],
+  ['civicMoldStand_park', 'ledger=program;placeKind=park;upkeep=76923;publicSpaces=0.02;sentiment=0.016;communityEngagement=0.01', 'civic.51 M20 — what a passed park leaves: a park on Community_Programs, the city pays upkeep each Cycle', 'string', CIVIC51_STAND_SHAPE],
+  ['civicMoldStand_housing', 'ledger=none;upkeep=0', 'civic.51 M20 — what passed housing leaves: the homes are the households that fill them (Household_Ledger); no row of its own until parcels exist', 'string', CIVIC51_STAND_SHAPE]
 ];
 var CIVIC51_NUMBER_SEEDS = [
   ['civicMoldFailFactor', -0.6, 'civic.51: a failed motion lands its mold times this on its hoods (the old vote ripple used -0.6)', -1, 0, false],
@@ -598,7 +615,7 @@ var CIVIC51_NUMBER_SEEDS = [
   ['civicMotionsOn', 0, 'civic.51: 1 = the council floor is open — seats propose motions by mold and the hourly tick collects their ballots; 0 = closed (the engine still counts any motion row already on the tracker)', 0, 1, true],
   ['civicMotionVotesNeeded', 5, 'civic.51: YES ballots a motion needs to pass; also the fewest YES+NO ballots for the vote to be held at all', 1, 9, true],
   // civic.51 M20 (builder 2026-12-01: "some will become ever present … not just a cute vote game with bumps and drags")
-  ['civicStandStartCycle', 0, 'civic.51 M20: the first Cycle a standing thing (passed, Stage Standing / Delivering) is read at its last working phase, never a failing word; 0 = off', 0, 100000, true],
+  ['civicStandStartCycle', 0, 'civic.51 M20: the first Cycle standing things are in force — a standing program is read at its last working phase (never a failing word) and carried by the city once its own money is short; a passed motion stands up as a place when its run is over; 0 = off', 0, 100000, true],
   // civic.51 M11 (builder 2026-11-30 "make shopping touch retail, dont settle for misalignment"; 2026-12-01 "Build it"):
   // a hood's RetailVitality / NightlifeProfile follow the hood's own dynamics, not only the city's number × a label.
   ['hoodOwnNightlifeWeight', 1, 'civic.51 M11: how far a hood\'s NightlifeProfile follows its own nightlife against the hood mean, once the ramp is done (0 = the city number only, as before)', 0, 1, false],
@@ -651,6 +668,40 @@ function parseCivicMold_(text) {
   }
   if (!(out.run >= 1)) throw new Error('civic.51: mold run must be at least 1 Cycle');
   return out;
+}
+
+// civic.51 M20 (3) — one stand row's text → { ledger, sector, placeKind, upkeep, effects:{channel:value} }.
+function parseCivicMoldStand_(text) {
+  var raw = String(text == null ? '' : text).trim();
+  if (!CIVIC51_STAND_SHAPE.test(raw)) throw new Error('civic.51: stand text is not ledger=…;upkeep=…[;channel=…] — "' + raw.slice(0, 60) + '"');
+  var out = { ledger: '', sector: '', placeKind: '', upkeep: 0, effects: {} };
+  var parts = raw.split(';');
+  for (var i = 0; i < parts.length; i++) {
+    var at = parts[i].indexOf('=');
+    var k = parts[i].slice(0, at), v = parts[i].slice(at + 1);
+    if (k === 'ledger') out.ledger = v;
+    else if (k === 'sector') out.sector = v.replace(/^\s+|\s+$/g, '');
+    else if (k === 'placeKind') out.placeKind = v;
+    else if (k === 'upkeep') out.upkeep = Number(v);
+    else out.effects[k] = Number(v);
+  }
+  return out;
+}
+
+// civic.51 M20 (3) — every stand row on World_Config, keyed by its mold's short name. A mold with no stand row
+// leaves nothing. Read only where the switch is on.
+function civicMoldStands_(ctx) {
+  if (ctx && ctx._civicMoldStands) return ctx._civicMoldStands;
+  var source = ctx && ctx.config;
+  if (!source) throw new Error('civic.51: ctx.config required');
+  var stands = {};
+  for (var key in source) {
+    if (!Object.prototype.hasOwnProperty.call(source, key)) continue;
+    var m = /^civicMoldStand_([a-z][a-z0-9-]*)$/.exec(key);
+    if (m) stands[m[1]] = parseCivicMoldStand_(source[key]);
+  }
+  if (ctx) ctx._civicMoldStands = stands;
+  return stands;
 }
 
 // civic.51 — every mold on World_Config, keyed by its short name (school, housing, …). Any

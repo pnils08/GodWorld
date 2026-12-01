@@ -287,6 +287,11 @@ function applyInitiativeImplementationEffects_(ctx) {
   var iRenewOut = findImplCol_(headers, ['RenewalOutcome']);
   var iRenewCredit = findImplCol_(headers, ['RenewalCreditCycle']);
   var renewalSlice = [];
+  // civic.51 motions — Type marks the row, Mold names its effect, VoteCycle is the fire that voted it.
+  var iTypeImpl = findImplCol_(headers, ['Type']);
+  var iMoldImpl = findImplCol_(headers, ['Mold']);
+  var iVoteCycleImpl = findImplCol_(headers, ['VoteCycle']);
+  var motionsLanded = 0;
 
   // engine.262 — the treasury opens before any money moves this fire.
   var treasury = null;
@@ -425,6 +430,60 @@ function applyInitiativeImplementationEffects_(ctx) {
     var phase = iPhase !== -1 ? (row[iPhase] || '').toString().trim().toLowerCase() : '';
     var domain = iDomain !== -1 ? (row[iDomain] || '').toString().trim().toLowerCase() : '';
     var hoodsStr = iHoods !== -1 ? (row[iHoods] || '').toString().trim() : '';
+
+    // civic.51: a motion is carried by its mold alone — no phase, no stage, no
+    // domain table. Passed or failed, its set lands on its own hoods for `run`
+    // fires after the vote, fading; a pass is charged to the treasury once.
+    if (iTypeImpl !== -1 && String(row[iTypeImpl] == null ? '' : row[iTypeImpl]).trim().toLowerCase() === 'motion') {
+      var mPlan = planMotionEffect_(civicMolds_(ctx), {
+        status: status, mold: iMoldImpl !== -1 ? row[iMoldImpl] : '',
+        voteCycle: iVoteCycleImpl !== -1 ? row[iVoteCycleImpl] : '', cycle: implCycle,
+        budgetTotal: iBudgetTotal !== -1 ? row[iBudgetTotal] : '',
+        budgetRemaining: iBudgetRemaining !== -1 ? row[iBudgetRemaining] : ''
+      });
+      if (mPlan.error) {
+        var mErr = new Error('applyInitiativeImplementationEffects_: motion "' + name + '" — ' + mPlan.error);
+        if (typeof logEngineError_ === 'function') logEngineError_(ctx, 'Phase2-InitiativeEffects', mErr); else Logger.log(mErr.message);
+        continue;
+      }
+      if (!mPlan.active) continue;
+      var mId = iInitId !== -1 ? String(row[iInitId] || '').trim() : name;
+      var mFunded = mPlan.funded;
+      if (mPlan.charge && treasury && mId && !treasury.appropriated[mId]) {
+        var mDraw = treasuryDraw_(treasury.balance, mPlan.cost);
+        treasury.balance = mDraw.balance;
+        treasury.appropriated[mId] = true;
+        treasury.post('APPROPRIATION', -mDraw.paid, mId, mDraw.short > 0
+          ? 'motion opens underfunded: ' + treasuryMoney_(mDraw.paid) + ' of ' + treasuryMoney_(mPlan.cost)
+          : 'motion funded in full');
+        mFunded = mPlan.cost > 0 ? mDraw.paid / mPlan.cost : 1;
+        // the two money cells are the row's own record of what it was paid; later fires read them
+        if (iBudgetTotal !== -1) queueCellIntent_(ctx, 'Initiative_Tracker', i + 1, iBudgetTotal + 1, mPlan.cost, 'civic.51 motion cost C' + implCycle + ' ' + mId, 'civic', 4);
+        if (iBudgetRemaining !== -1) queueCellIntent_(ctx, 'Initiative_Tracker', i + 1, iBudgetRemaining + 1, mDraw.paid, 'civic.51 motion paid C' + implCycle + ' ' + mId, 'civic', 4);
+      }
+      var mHoods = String(hoodsStr || '').split(/[,;]+/);
+      var mLandedOn = [];
+      for (var mh = 0; mh < mHoods.length; mh++) {
+        var mHood = mHoods[mh].replace(/^\s+|\s+$/g, '');
+        if (!mHood) continue;
+        if (!neighborhoodEffects[mHood]) {
+          neighborhoodEffects[mHood] = { traffic: 0, retail: 0, nightlife: 0, publicSpaces: 0,
+            communityEngagement: 0, sentiment: 0, schoolQuality: 0, advanced: 0 };
+        }
+        for (var mek in mPlan.effects) {
+          if (mPlan.effects.hasOwnProperty(mek) && neighborhoodEffects[mHood].hasOwnProperty(mek)) {
+            neighborhoodEffects[mHood][mek] += mPlan.effects[mek] * mPlan.strength * mFunded;
+          }
+        }
+        mLandedOn.push(mHood);
+      }
+      if (mLandedOn.length) {
+        motionsLanded++;
+        Logger.log('  motion ' + mId + ' "' + name + '": ' + mPlan.moldKey + ' ' + status + ', fire ' + mPlan.age + ' of ' + mPlan.run +
+          ', strength ' + (Math.round(mPlan.strength * mFunded * 1000) / 1000) + ' → ' + mLandedOn.join(', '));
+      }
+      continue;
+    }
 
     // engine.262 — a newly voted program is charged once; one the treasury can't
     // cover opens underfunded (BudgetRemaining capped at what was paid).
@@ -1177,6 +1236,38 @@ function cityHoodMultipliers_(demand, floor) {
 }
 
 /** Draw up to `amount` from `balance`. Pure. */
+/**
+ * civic.51 — what one motion row does at this fire. Pure.
+ *   Active only when Status is passed / failed and this fire is 1..run fires after the vote
+ *   (Phase 2 runs before the vote, so the first fire a mold lands is the one after it).
+ *   strength = sign × fade: a pass is +1, a fail is failFactor; the fade runs 1.0 → 0.2
+ *   across the run (the old vote ripple's own curve).
+ *   charge: a PASS, at its first fire. funded: paid / cost off the row's two money
+ *   cells on later fires (1 when the row carries none — a fail is never charged).
+ */
+function planMotionEffect_(cfg, r) {
+  var out = { active: false };
+  var st = String(r.status || '').trim().toLowerCase();
+  if (st !== 'passed' && st !== 'failed') return out;
+  var key = String(r.mold == null ? '' : r.mold).trim().toLowerCase();
+  var mold = Object.prototype.hasOwnProperty.call(cfg.molds, key) ? cfg.molds[key] : null;
+  if (!mold) return { active: false, error: 'Mold "' + key + '" is not on World_Config' };
+  var vc = Number(String(r.voteCycle == null ? '' : r.voteCycle).trim());
+  if (!(vc >= 1) || Math.floor(vc) !== vc) return { active: false, error: 'voted with no VoteCycle' };
+  var age = Number(r.cycle) - vc;
+  if (!(age >= 1 && age <= mold.run)) return out;
+  var fade = 1 - ((age - 1) / mold.run) * 0.8;
+  var passed = st === 'passed';
+  var funded = 1;
+  var total = Number(r.budgetTotal), remaining = Number(r.budgetRemaining);
+  if (passed && age > 1 && total > 0 && isFinite(remaining) && String(r.budgetRemaining).trim() !== '') funded = Math.max(0, Math.min(1, remaining / total));
+  return {
+    active: true, moldKey: key, run: mold.run, age: age, cost: mold.cost, effects: mold.effects,
+    strength: (passed ? 1 : cfg.failFactor) * fade,
+    charge: passed && age === 1, funded: funded
+  };
+}
+
 function treasuryDraw_(balance, amount) {
   var want = Math.max(0, Number(amount) || 0);
   var have = Math.max(0, Number(balance) || 0);

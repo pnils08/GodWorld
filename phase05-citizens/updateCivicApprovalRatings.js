@@ -465,6 +465,7 @@ function updateCivicApprovalRatings_(ctx) {
       // civic.38 ruling 2: a staged row never reads `silence` off NextActionCycle —
       // its only drain is the losing clock's `stalled` -> `failed`.
       var tStage = findApprCol_(tHeaders, ['Stage']);
+      var tType = findApprCol_(tHeaders, ['Type']);
 
       // engine.139 (G-PF34): last cycle's phase per initiative, for transition
       // detection. Gated on the carry-forward being EXACTLY one cycle old — a
@@ -479,6 +480,10 @@ function updateCivicApprovalRatings_(ctx) {
         var tr = tData[ti];
         var initName = tName !== -1 ? (tr[tName] || '').toString().trim() : '';
         if (!initName) continue;
+        // civic.51: a motion has no phase and no next-action clock — read here it
+        // would score `silence` on its seat every Cycle. It moves a district through
+        // its mold, not an office's approval.
+        if (tType !== -1 && String(tr[tType] == null ? '' : tr[tType]).trim().toLowerCase() === 'motion') continue;
 
         var phase = tPhase !== -1 ? (tr[tPhase] || '').toString().trim().toLowerCase() : '';
         var nextRaw = tNext !== -1 ? tr[tNext] : '';

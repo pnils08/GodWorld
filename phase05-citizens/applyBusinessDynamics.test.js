@@ -252,6 +252,7 @@ console.log('engine.250 — the initiative bus chain: real writer → real reade
   const vm = require('vm');
   const sb = { Logger: { log: () => {} } };
   vm.createContext(sb);
+  vm.runInContext(fs.readFileSync(path.join(__dirname, '..', 'phase01-config', 'engine94SheetContract.js'), 'utf8'), sb);   // civic.51 M20: the standing-row helpers
   vm.runInContext(fs.readFileSync(path.join(__dirname, '..', 'phase02-world-state', 'applyInitiativeImplementationEffects.js'), 'utf8'), sb);
   const T_H = ['InitiativeID', 'Name', 'Status', 'PolicyDomain', 'AffectedNeighborhoods', 'ImplementationPhase', 'Budget'];
   // the writer fills the bus on a summary; the SAME summary then goes to the business pass

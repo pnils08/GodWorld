@@ -4806,6 +4806,9 @@ function applyCivicStallEntry_(ctx, row, ix, cycle) {
   var status = String(cell(ix.status) == null ? '' : cell(ix.status)).trim().toLowerCase();
   var voted = initiativeVoted_(status, cell(ix.mayoralAction), ix.policyDomain >= 0 ? cell(ix.policyDomain) : '');
   if (!voted) return false;
+  // civic.51 M20 (1): a standing thing is not stamped `stalled`. Neglect still weakens it (the upkeep
+  // factor in Phase 2, builder rulings 2026-09-21 (c) (d)); it does not take it out of the city.
+  if (civicStandingRow_(stage, status, cycle, civicStandStart_(ctx))) return false;
   var dials = getCivicStallDials_(ctx);
   var clock = civicStallClock_({
     stage: stage, phase: cell(ix.phase), cycle: cycle,

@@ -28,6 +28,7 @@ global.logEngineError_ = (ctx, phase, e) => errors.push(phase + ': ' + (e && e.m
 const read = (rel) => fs.readFileSync(path.resolve(__dirname, rel), 'utf8');
 const SRC = [
   '../phase01-config/advanceSimulationCalendar.js',
+  '../phase01-config/engine94SheetContract.js',   // civic.51 M20: the standing-row helpers
   '../phase02-world-state/applyInitiativeImplementationEffects.js',
   '../phase05-citizens/householdFormationEngine.js',
   '../phase05-citizens/civicInitiativeEngine.js',

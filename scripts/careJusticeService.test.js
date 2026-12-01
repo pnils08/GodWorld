@@ -48,6 +48,11 @@ if (require.main === module) {
     '../phase02-world-state/applyInitiativeImplementationEffects.js'), 'utf8'), phaseBox);
   global.INITIATIVE_PHASE_INTENSITY_ = phaseBox.INITIATIVE_PHASE_INTENSITY_;
   global.initiativePhaseIntensity_ = phaseBox.initiativePhaseIntensity_;
+  const contractBox = {};   // civic.51 M20: the standing-row helpers
+  vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../phase01-config/engine94SheetContract.js'), 'utf8'), contractBox);
+  global.civicStandStart_ = contractBox.civicStandStart_;
+  global.civicStandingRow_ = contractBox.civicStandingRow_;
+  global.civicStandPhase_ = contractBox.civicStandPhase_;
   global.loadChaosCarsConfig_ = config.loadChaosCarsConfig_;
   global.validateAllChaosConfigs_ = config.validateAllChaosConfigs_;
   const logs = [];

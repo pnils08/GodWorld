@@ -101,6 +101,22 @@ function careJusticeOariHoods_(ctx, initiativeId) {
   if (typeof initiativePhaseIntensity_ !== 'function') {
     throw new Error('careJusticeDemand: initiativePhaseIntensity_ missing');
   }
+  // civic.51 M20 (1): World_Config civicStandStartCycle, 0 / absent = off (the phase word alone, as before).
+  if (typeof civicStandStart_ !== 'function' || typeof civicStandingRow_ !== 'function' || typeof civicStandPhase_ !== 'function') {
+    throw new Error('careJusticeDemand: civic standing helpers missing (engine94SheetContract.js)');
+  }
+  var standStart = civicStandStart_(ctx);
+  var standCycle = Number((ctx.summary && (ctx.summary.absoluteCycle || ctx.summary.cycleId)) || (ctx.config && ctx.config.cycleCount) || 0);
+  var optColCache = {};
+  var optCol = function (name) {
+    if (optColCache.hasOwnProperty(name)) return optColCache[name];
+    var at = -1;
+    for (var oc = 0; oc < headers.length; oc++) {
+      if (String(headers[oc] || '').trim().toLowerCase() === name.toLowerCase()) { at = oc; break; }
+    }
+    optColCache[name] = at;
+    return at;
+  };
   var matches = 0;
   var deployed = {};
   for (var r = 1; r < values.length; r++) {
@@ -108,6 +124,10 @@ function careJusticeOariHoods_(ctx, initiativeId) {
     if (String(row[cols.InitiativeID] || '').trim() !== initiativeId) continue;
     matches++;
     var phase = String(row[cols.ImplementationPhase] || '').trim().toLowerCase();
+    // civic.51 M20 (1): a standing program's vans do not leave on a failing phase word.
+    if (standStart > 0 && civicStandingRow_(optCol('Stage') >= 0 ? row[optCol('Stage')] : '', optCol('Status') >= 0 ? row[optCol('Status')] : '', standCycle, standStart)) {
+      phase = civicStandPhase_(phase, optCol('PriorPhase') >= 0 ? row[optCol('PriorPhase')] : '');
+    }
     var intensity = initiativePhaseIntensity_(phase);
     if (intensity <= 0) continue;
     var parts = String(row[cols.AffectedNeighborhoods] || '').split(/[,;]+/);

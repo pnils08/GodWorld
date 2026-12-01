@@ -261,6 +261,7 @@ function applyInitiativeImplementationEffects_(ctx) {
   // columns (-1) or a blank Stage leave every row at full strength.
   var iStage = findImplCol_(headers, ['Stage']);
   var iLastWork = findImplCol_(headers, ['LastWorkCycle']);
+  var iPriorPhase = findImplCol_(headers, ['PriorPhase']);   // civic.51 M20 (1)
   var iLastStageChange = findImplCol_(headers, ['LastStageChangeCycle']);
   var iMayoral = findImplCol_(headers, ['MayoralAction', 'mayoralaction']);
   // engine.259 (builder 2026-09-24: "the fund should move"): the phase says the
@@ -342,6 +343,8 @@ function applyInitiativeImplementationEffects_(ctx) {
   // TRANSITION (an event) from a standing phase (a state). No prior data => nothing
   // reads as a transition, the conservative direction.
   var implCycle = Number(S.absoluteCycle || S.cycleId || (ctx.config && ctx.config.cycleCount) || 0);
+  var standStart = civicStandStart_(ctx);   // civic.51 M20 (1): 0 = off
+  S.civicStandRead = [];
   var implPrev = S.previousCycleState || {};
   var prevPhases = (Number(implPrev.cycle) === implCycle - 1 && implPrev.initiativePhases)
     ? implPrev.initiativePhases : null;
@@ -638,6 +641,19 @@ function applyInitiativeImplementationEffects_(ctx) {
       // ...and its effects land where the sport actually is, not where the
       // tracker's stale AffectedNeighborhoods still point.
       if (S.sportsZones && S.sportsZones.length) hoodsStr = S.sportsZones.join(', ');
+    }
+
+    // civic.51 M20 (1): a standing thing is read at its last working phase, never at a failing word.
+    // After the raw-phase transition test above: a failing word read past is not an advance.
+    if (civicStandingRow_(iStage !== -1 ? row[iStage] : '', status, implCycle, standStart)) {
+      var standPhase = civicStandPhase_(phase, iPriorPhase !== -1 ? row[iPriorPhase] : '');
+      if (standPhase !== phase) {
+        Logger.log('applyInitiativeImplementationEffects_ civic.51 M20: "' + name + '" stands — its phase reads ' + phase +
+          ', read as ' + standPhase + ' (Stage ' + String(row[iStage]).replace(/^\s+|\s+$/g, '') + ')');
+        S.civicStandRead.push({ initiativeId: initKey, name: name, wrote: phase, readAs: standPhase });
+        phase = standPhase;
+        phaseMoved = false;
+      }
     }
 
     // Get intensity from phase

@@ -591,6 +591,9 @@ function updateCivicApprovalRatings_(ctx) {
       // civic.38 ruling 2: a staged row never reads `silence` off NextActionCycle —
       // its only drain is the losing clock's `stalled` -> `failed`.
       var tStage = findApprCol_(tHeaders, ['Stage']);
+      // civic.51 M20 (1): a standing thing is classed at its last working phase (0 = off, as before).
+      var tPriorPhase = findApprCol_(tHeaders, ['PriorPhase']);
+      var apprStandStart = civicStandStart_(ctx);
       var tType = findApprCol_(tHeaders, ['Type']);
       var tVoteCycle = findApprCol_(tHeaders, ['VoteCycle']);         // civic.51 M16
       var tProposedCycle = findApprCol_(tHeaders, ['ProposedCycle']);
@@ -646,7 +649,10 @@ function updateCivicApprovalRatings_(ctx) {
           proposingOffice: tPropOffice !== -1 ? (tr[tPropOffice] || '').toString().trim().toUpperCase() : '',
           motion: (Number(cycle) > 0 && civicFirstDeliveredCycle_(tStageHold !== -1 ? tr[tStageHold] : '') === Number(cycle))
             ? 'completed'
-            : classifyInitiativeMotion_(phase, nextActionCycle, cycle, prevPhase,
+            : classifyInitiativeMotion_(
+                civicStandingRow_(tStage !== -1 ? tr[tStage] : '', tStatus !== -1 ? tr[tStatus] : '', cycle, apprStandStart)
+                  ? civicStandPhase_(phase, tPriorPhase !== -1 ? tr[tPriorPhase] : '') : phase,
+                nextActionCycle, cycle, prevPhase,
                 tStage !== -1 && !!(tr[tStage] || '').toString().trim())
         });
       }

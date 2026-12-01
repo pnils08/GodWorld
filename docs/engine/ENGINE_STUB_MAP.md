@@ -134,6 +134,15 @@
 - **ensureEngine338Config_(ss)**
   Sheets: World_Config
 
+- **civicStandStart_(ctx)**
+  Config: ctx.config.civicStandStartCycle
+
+- **civicFailingPhaseWord_(phase)**
+
+- **civicStandingRow_(stage, status, cycle, standStart)**
+
+- **civicStandPhase_(phase, priorPhase)**
+
 - **ensureCivic51Config_(ss)**
   Sheets: World_Config
 
@@ -419,8 +428,8 @@
 - **getCivicTendDials_(ctx)**
 
 - **applyInitiativeImplementationEffects_(ctx)**
-  Reads: S.absoluteCycle, S.civicMotionLanded, S.cycleId, S.initiativeDisbursement, S.initiativeImplementationEffects, S.initiativeImplementationTriggers, S.initiativeNeighborhoodEffects, S.previousCycleState, S.sentiment, S.sportsZones
-  Writes: S.civicMotionLanded, S.initiativeDisbursement, S.initiativeHealthRelief, S.initiativeImplementationEffects, S.initiativeNeighborhoodEffects, S.initiativeRenewalCredits, S.initiativeSpend, S.sentiment, S.treasury
+  Reads: S.absoluteCycle, S.civicMotionLanded, S.civicStandRead, S.cycleId, S.initiativeDisbursement, S.initiativeImplementationEffects, S.initiativeImplementationTriggers, S.initiativeNeighborhoodEffects, S.previousCycleState, S.sentiment, S.sportsZones
+  Writes: S.civicMotionLanded, S.civicStandRead, S.initiativeDisbursement, S.initiativeHealthRelief, S.initiativeImplementationEffects, S.initiativeNeighborhoodEffects, S.initiativeRenewalCredits, S.initiativeSpend, S.sentiment, S.treasury
   Config: ctx.config.cycleCount, ctx.config.treasuryOpeningBalance, ctx.config.treasuryWeeklyAllocation
   Sheets: City_Treasury, Initiative_Tracker
 
@@ -929,6 +938,8 @@
 - **careJusticeOariConfig_()**
 
 - **careJusticeOariHoods_(ctx, initiativeId)**
+  Reads: S.absoluteCycle, S.cycleId
+  Config: ctx.config.cycleCount
   Sheets: Initiative_Tracker
 
 - **careJusticeLogUnknownHoods_(deployed, hoodSet, cycle)**
@@ -4993,4 +5004,4 @@ _No top-level function declarations found (helper/constants file)._
 ---
 
 **Files scanned:** 179
-**Functions mapped:** 1818
+**Functions mapped:** 1822

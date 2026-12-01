@@ -2,7 +2,7 @@
   "generated": "2026-12-01",
   "generator": "scripts/stubEngine.js",
   "filesScanned": 179,
-  "functionsMapped": 1818,
+  "functionsMapped": 1822,
   "sFields": {
     "absoluteCycle": {
       "writers": [
@@ -18,6 +18,7 @@
         "phase03-population/applyDemographicDrift.js::readHospitalCensusTail_",
         "phase03-population/generateCrisisBuckets.js::generateCrisisBuckets_",
         "phase03-population/updateCrimeMetrics.js::updateCrimeMetrics_Phase3_",
+        "phase04-events/careJusticeService.js::careJusticeOariHoods_",
         "phase04-events/careJusticeService.js::runCareJusticeDemand_",
         "phase04-events/chaosCarsEngine.js::runChaosCarsEngine_",
         "phase04-events/faithEventsEngine.js::runFaithEventsEngine_",
@@ -676,6 +677,7 @@
         "phase03-population/generateCrisisSpikes.js::generateCrisisSpikes_",
         "phase03-population/updateNeighborhoodDemographics.js::updateNeighborhoodDemographics_",
         "phase04-events/buildCityEvents.js::buildCityEvents_",
+        "phase04-events/careJusticeService.js::careJusticeOariHoods_",
         "phase04-events/careJusticeService.js::runCareJusticeDemand_",
         "phase04-events/chaosCarsEngine.js::runChaosCarsEngine_",
         "phase04-events/chaosCarsEngine.js::writeChaosNeighborhoodStore_",
@@ -2361,6 +2363,14 @@
       "readers": [
         "phase02-world-state/applyInitiativeImplementationEffects.js::applyInitiativeImplementationEffects_",
         "phase05-citizens/updateCivicApprovalRatings.js::updateCivicApprovalRatings_"
+      ]
+    },
+    "civicStandRead": {
+      "writers": [
+        "phase02-world-state/applyInitiativeImplementationEffects.js::applyInitiativeImplementationEffects_"
+      ],
+      "readers": [
+        "phase02-world-state/applyInitiativeImplementationEffects.js::applyInitiativeImplementationEffects_"
       ]
     },
     "initiativeDisbursement": {

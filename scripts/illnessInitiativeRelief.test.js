@@ -19,6 +19,7 @@ const vm = require('vm');
 const logs = [];
 const sandbox = { Logger: { log: (m) => logs.push(String(m)) } };
 vm.createContext(sandbox);
+vm.runInContext(fs.readFileSync(path.join(__dirname, '..', 'phase01-config', 'engine94SheetContract.js'), 'utf8'), sandbox);   // civic.51 M20: the standing-row helpers
 vm.runInContext(
   fs.readFileSync(path.join(__dirname, '..', 'phase02-world-state', 'applyInitiativeImplementationEffects.js'), 'utf8'),
   sandbox,

@@ -14,7 +14,7 @@
 
 ---
 
-**Files scanned:** 179 · **Functions mapped:** 1818 · **S.* fields:** 391 · **Sheets:** 65
+**Files scanned:** 179 · **Functions mapped:** 1822 · **S.* fields:** 392 · **Sheets:** 65
 
 ## S.* / ctx.summary reverse index
 
@@ -24,7 +24,7 @@
 | `S._configMissingWarnings` | `phase03-population/applyDemographicDrift.js::pushMissingConfigWarning_` | `phase03-population/applyDemographicDrift.js::pushMissingConfigWarning_` | 1 | 1 |
 | `S._faithJoinRipple` | `phase05-citizens/bondEngine.js::processFaithJoins_` | `phase05-citizens/bondEngine.js::processFaithJoins_` | 1 | 1 |
 | `S._rng` | `phase06-analysis/economicRippleEngine.js::runEconomicRippleEngine_` | _(none)_ | 1 | 0 |
-| `S.absoluteCycle` | `phase01-config/advanceSimulationCalendar.js::advanceSimulationCalendar_` | `phase01-config/advanceSimulationCalendar.js::inWorldStamp_`, `phase01-config/advanceSimulationCalendar.js::simYearOf_`, `phase02-world-state/applyCityDynamics.js::applyCityDynamics_`, `phase02-world-state/applyInitiativeImplementationEffects.js::applyInitiativeImplementationEffects_`, `phase02-world-state/applyWeatherModel.js::applyWeatherModel_`, `phase02-world-state/updateTransitMetrics.js::updateTransitMetrics_Phase2_`, …(+41 more) | 1 | 47 |
+| `S.absoluteCycle` | `phase01-config/advanceSimulationCalendar.js::advanceSimulationCalendar_` | `phase01-config/advanceSimulationCalendar.js::inWorldStamp_`, `phase01-config/advanceSimulationCalendar.js::simYearOf_`, `phase02-world-state/applyCityDynamics.js::applyCityDynamics_`, `phase02-world-state/applyInitiativeImplementationEffects.js::applyInitiativeImplementationEffects_`, `phase02-world-state/applyWeatherModel.js::applyWeatherModel_`, `phase02-world-state/updateTransitMetrics.js::updateTransitMetrics_Phase2_`, …(+42 more) | 1 | 48 |
 | `S.activeBonds` | `phase08-v3-chicago/v3preLoader.js::v3PreloadContext_` | `phase08-v3-chicago/v3preLoader.js::v3PreloadContext_` | 1 | 1 |
 | `S.activeCooldowns` | `phase08-v3-chicago/applyDomainCooldowns.js::applyDomainCooldowns_` | `phase09-digest/finalizeCycleState.js::finalizeCycleState_` | 1 | 1 |
 | `S.activeRippleCount` | `phase05-citizens/civicInitiativeEngine.js::applyActiveInitiativeRipples_` | _(none)_ | 1 | 0 |
@@ -95,6 +95,7 @@
 | `S.civicOpenSlots` | `phase05-citizens/civicInitiativeEngine.js::publishCivicOpenSlots_` | `phase05-citizens/civicInitiativeEngine.js::publishCivicOpenSlots_`, `phase05-citizens/runCareerEngine.js::runCareerEngine_` | 1 | 2 |
 | `S.civicRoleDraws` | `phase05-citizens/runCivicRoleEngine.js::runCivicRoleEngine_` | _(none)_ | 1 | 0 |
 | `S.civicStageCohort` | `phase05-citizens/civicInitiativeEngine.js::freezeCivicStageCohort_` | `phase05-citizens/civicInitiativeEngine.js::civicStageCohortFor_` | 1 | 1 |
+| `S.civicStandRead` | `phase02-world-state/applyInitiativeImplementationEffects.js::applyInitiativeImplementationEffects_` | `phase02-world-state/applyInitiativeImplementationEffects.js::applyInitiativeImplementationEffects_` | 1 | 1 |
 | `S.civicVoiceSentiment` | `phase02-world-state/applyInitiativeImplementationEffects.js::loadCivicVoiceSentiment_` | `phase02-world-state/applyEditionCoverageEffects.js::applyEditionCoverageEffects_` | 1 | 1 |
 | `S.commuteFlows` | `phase02-world-state/commuteFlowEngine.js::buildCommuteFlows_` | `phase02-world-state/commuteFlowEngine.js::buildCommuteFlows_`, `phase02-world-state/commuteFlowEngine.js::commuteInboundExternal_`, `phase02-world-state/commuteFlowEngine.js::commuteOriginsFor_`, `phase02-world-state/updateTransitMetrics.js::updateTransitMetrics_Phase2_` | 1 | 4 |
 | `S.commuteFlowStats` | `phase02-world-state/commuteFlowEngine.js::buildCommuteFlows_` | _(none)_ | 1 | 0 |
@@ -129,7 +130,7 @@
 | `S.cycleAuditIssues` | `phase06-analysis/applyCivicLoadIndicator.js::resetCycleAuditIssues_` | `phase06-analysis/applyCivicLoadIndicator.js::applyCivicLoadIndicator_` | 1 | 1 |
 | `S.cycleFinalizedAt` | `phase09-digest/finalizeCycleState.js::finalizeCycleState_` | _(none)_ | 1 | 0 |
 | `S.cycleFinalState` | `phase09-digest/finalizeCycleState.js::finalizeCycleState_` | _(none)_ | 1 | 0 |
-| `S.cycleId` | `phase01-config/godWorldEngine2.js::advanceWorldTime_`, `phase08-v3-chicago/v3Integration.js::v3Integration_` | `phase01-config/advanceSimulationCalendar.js::advanceSimulationCalendar_`, `phase01-config/advanceSimulationCalendar.js::simYearOf_`, `phase01-config/godWorldEngine2.js::assertFireAdvanced_`, `phase01-config/godWorldEngine2.js::emitPhaseTimings_`, `phase01-config/godWorldEngine2.js::logEngineError_`, `phase01-config/godWorldEngine2.js::processIntake_`, …(+117 more) | 2 | 123 |
+| `S.cycleId` | `phase01-config/godWorldEngine2.js::advanceWorldTime_`, `phase08-v3-chicago/v3Integration.js::v3Integration_` | `phase01-config/advanceSimulationCalendar.js::advanceSimulationCalendar_`, `phase01-config/advanceSimulationCalendar.js::simYearOf_`, `phase01-config/godWorldEngine2.js::assertFireAdvanced_`, `phase01-config/godWorldEngine2.js::emitPhaseTimings_`, `phase01-config/godWorldEngine2.js::logEngineError_`, `phase01-config/godWorldEngine2.js::processIntake_`, …(+118 more) | 2 | 124 |
 | `S.cycleInMonth` | `phase01-config/advanceSimulationCalendar.js::advanceSimulationCalendar_` | `phase10-persistence/buildCyclePacket.js::buildCyclePacket_` | 1 | 1 |
 | `S.cycleOfYear` | `phase01-config/advanceSimulationCalendar.js::advanceSimulationCalendar_` | `phase02-world-state/applySeasonWeights.js::applySeasonalWeights_`, `phase02-world-state/applyWeatherModel.js::applyWeatherModel_`, `phase02-world-state/calendarStorySeeds.js::applySeasonalStorySeeds_`, `phase05-citizens/generationalWealthEngine.js::collectPropertyTax_`, `phase07-evening-media/storyHook.js::storyHookEngine_`, `phase10-persistence/buildCyclePacket.js::buildCyclePacket_` | 1 | 6 |
 | `S.cyclePacket` | `phase10-persistence/buildCyclePacket.js::buildCyclePacket_` | _(none)_ | 1 | 0 |

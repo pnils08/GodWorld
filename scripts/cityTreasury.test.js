@@ -21,7 +21,7 @@ global.recordHookRipple_ = () => {};
 global.requireTab_ = (ss, n) => ss.getSheetByName(n);
 
 const read = (rel) => fs.readFileSync(path.resolve(__dirname, rel), 'utf8');
-const SRC = ['../phase01-config/advanceSimulationCalendar.js', '../phase02-world-state/applyInitiativeImplementationEffects.js',
+const SRC = ['../phase01-config/advanceSimulationCalendar.js', '../phase01-config/engine94SheetContract.js', '../phase02-world-state/applyInitiativeImplementationEffects.js',
   '../phase05-citizens/civicInitiativeEngine.js'].map(read).join('\n');
 const E = new Function(SRC + '\nreturn { applyInitiativeImplementationEffects_, readTreasuryLedger_, treasuryDraw_, treasuryIsVotedProgram_ };')();
 

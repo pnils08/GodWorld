@@ -264,7 +264,7 @@ function run(S, opts) {
     recordRipple_: () => {},
     queueCellIntent_: (ctx, tab, row, col, value) => cells.push({ tab, row, col, value })
   };
-  const I = new Function(...Object.keys(sb2), R('phase02-world-state/applyInitiativeImplementationEffects.js') + '\nreturn { applyInitiativeImplementationEffects_ };')(...Object.values(sb2));
+  const I = new Function(...Object.keys(sb2), R('phase01-config/engine94SheetContract.js') + '\n' + R('phase02-world-state/applyInitiativeImplementationEffects.js') + '\nreturn { applyInitiativeImplementationEffects_ };')(...Object.values(sb2));
   const tracker = [
     ['InitiativeID', 'Name', 'Status', 'ImplementationPhase', 'PolicyDomain', 'AffectedNeighborhoods', 'Budget'],
     ['INIT-001', 'Temescal Community Health Center', 'passed', 'dispatch-live', 'health', 'Temescal', 45000000],

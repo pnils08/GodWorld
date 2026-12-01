@@ -538,6 +538,51 @@ var CIVIC51_MOLD_SHAPE = /^cost=\d+;run=\d+(;(sentiment|retail|nightlife|traffic
 // (C108-C118, 220 hood-weeks), so the lasting molds carry mood +0.10 for 16-20 Cycles; the event stays small and short.
 // health (clinic only): a PASS eases illness in its hoods through S.initiativeHealthRelief (1 = a delivering health
 // program's full relief); a failed clinic lands no illness.
+/**
+ * civic.51 M20 (1) — a standing thing reads its Stage, not a failing phase word.
+ * Builder 2026-12-01: "some initiatives will be short lived , some will become ever present … The Oari vans
+ * are in chaos cars , appear on world-view , it's an active element of how the sim operates".
+ * Before: one `stalled` on a Standing / Delivering row — from the stall clock or the Sunday gavel — turned
+ * its hood effect to a drag and took its vans, relief, grants and spend out of the city.
+ * World_Config civicStandStartCycle: the first Cycle this holds; 0 / absent = off, every reader as before.
+ */
+function civicStandStart_(ctx) {
+  var raw = ctx && ctx.config ? ctx.config.civicStandStartCycle : undefined;
+  if (raw === undefined || raw === null || String(raw).trim() === '') return 0;
+  var n = Number(raw);
+  if (!isFinite(n) || n < 0 || Math.floor(n) !== n) {
+    throw new Error('civic standing: invalid World_Config.civicStandStartCycle "' + raw + '"');
+  }
+  return n;
+}
+
+/** The four failing phase words (the same four the approval step and the phase contract hold). */
+function civicFailingPhaseWord_(phase) {
+  var p = String(phase === undefined || phase === null ? '' : phase).toLowerCase();
+  return p.indexOf('stalled') >= 0 || p.indexOf('blocked') >= 0 || p.indexOf('suspended') >= 0 || p.indexOf('defunded') >= 0;
+}
+
+/** Is this tracker row a standing thing this Cycle? Passed (or override-passed), Stage Standing / Delivering, switch on. */
+function civicStandingRow_(stage, status, cycle, standStart) {
+  if (!(Number(standStart) > 0) || !(Number(cycle) >= Number(standStart))) return false;
+  var st = String(stage === undefined || stage === null ? '' : stage).replace(/^\s+|\s+$/g, '');
+  if (st !== 'Standing' && st !== 'Delivering') return false;
+  var s = String(status === undefined || status === null ? '' : status).replace(/^\s+|\s+$/g, '').toLowerCase();
+  return s === 'passed' || s === 'override-passed';
+}
+
+/**
+ * The phase a standing row is read at: its own word unless that word is a failing one (stalled / blocked /
+ * suspended / defunded), then the phase it left (PriorPhase) when that is a working one, else `operational`.
+ */
+function civicStandPhase_(phase, priorPhase) {
+  var p = String(phase === undefined || phase === null ? '' : phase).replace(/^\s+|\s+$/g, '').toLowerCase();
+  if (!civicFailingPhaseWord_(p)) return p;
+  var prior = String(priorPhase === undefined || priorPhase === null ? '' : priorPhase).replace(/^\s+|\s+$/g, '').toLowerCase();
+  if (prior && !civicFailingPhaseWord_(prior)) return prior;
+  return 'operational';
+}
+
 var CIVIC51_CONFIG_SEEDS = [
   ['civicMold_school', 'cost=20000000;run=16;sentiment=0.1;communityEngagement=0.06;schoolQuality=0.05', 'civic.51 mold — school. A passed motion lands these on its hoods each Cycle for run Cycles, fading; cost leaves the treasury once', 'string', CIVIC51_MOLD_SHAPE],
   ['civicMold_clinic', 'cost=25000000;run=16;health=0.6;sentiment=0.1;communityEngagement=0.04', 'civic.51 mold — clinic / doctors office (health = share of a health program\'s illness relief)', 'string', CIVIC51_MOLD_SHAPE],
@@ -552,6 +597,8 @@ var CIVIC51_NUMBER_SEEDS = [
   ['civicMotionFloorCycles', 6, 'civic.51: a motion not voted within this many Cycles of its proposal leaves the floor (closed, nothing lands); 0 = it waits without end', 0, 52, true],
   ['civicMotionsOn', 0, 'civic.51: 1 = the council floor is open — seats propose motions by mold and the hourly tick collects their ballots; 0 = closed (the engine still counts any motion row already on the tracker)', 0, 1, true],
   ['civicMotionVotesNeeded', 5, 'civic.51: YES ballots a motion needs to pass; also the fewest YES+NO ballots for the vote to be held at all', 1, 9, true],
+  // civic.51 M20 (builder 2026-12-01: "some will become ever present … not just a cute vote game with bumps and drags")
+  ['civicStandStartCycle', 0, 'civic.51 M20: the first Cycle a standing thing (passed, Stage Standing / Delivering) is read at its last working phase, never a failing word; 0 = off', 0, 100000, true],
   // civic.51 M11 (builder 2026-11-30 "make shopping touch retail, dont settle for misalignment"; 2026-12-01 "Build it"):
   // a hood's RetailVitality / NightlifeProfile follow the hood's own dynamics, not only the city's number × a label.
   ['hoodOwnNightlifeWeight', 1, 'civic.51 M11: how far a hood\'s NightlifeProfile follows its own nightlife against the hood mean, once the ramp is done (0 = the city number only, as before)', 0, 1, false],

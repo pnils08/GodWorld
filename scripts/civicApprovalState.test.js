@@ -17,6 +17,7 @@ const src = function (p) { return fs.readFileSync(path.resolve(__dirname, p), 'u
 const A = new Function(
   src('../phase01-config/advanceSimulationCalendar.js') +
   src('../phase01-config/canonNeighborhoodLoader.js') +
+  src('../phase01-config/engine94SheetContract.js') + '\n' +   // civic.51 M20: the standing-row helpers
   src('../phase05-citizens/updateCivicApprovalRatings.js') +
   '\nreturn { getApprovalStateConfig_, cityStateMiddle_, hoodStateComposite_, districtStateScore_, cityStateScore_, districtMoodLevel_,' +
   ' mediaScore_, mediaDelta_, updateCivicApprovalRatings_, MOTION_LADDERS_, approvalDeltaForInitiative_, hoodMoodEma_ };'
@@ -281,7 +282,7 @@ console.log('═══ G. civic.38 Task 5 — the sponsor owns its bill; a reviv
   G.resolveHoodOrChild_ = (ctx, h) => h;
   let rngQueue = [];
   G.safeRand_ = () => () => (rngQueue.length ? rngQueue.shift() : 0.5);   // past the queue: 0.5 → an unnamed IND votes no
-  const E = new Function(src('../phase01-config/advanceSimulationCalendar.js') + '\n' + src('../phase05-citizens/civicInitiativeEngine.js') +
+  const E = new Function(src('../phase01-config/advanceSimulationCalendar.js') + '\n' + src('../phase01-config/engine94SheetContract.js') + '\n' + src('../phase05-citizens/civicInitiativeEngine.js') +
     '\nreturn { runCivicInitiativeEngine_, resolveCouncilVote_, civicStageStep_, renewalEligibility_,' +
     ' getBoardState_: typeof getBoardState_ === "function" ? getBoardState_ : () => { throw new Error("getBoardState_ absent"); },' +
     ' initiativeVoted_: typeof initiativeVoted_ === "function" ? initiativeVoted_ : () => { throw new Error("initiativeVoted_ absent"); } };')();

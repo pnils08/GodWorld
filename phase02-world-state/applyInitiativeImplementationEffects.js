@@ -481,6 +481,7 @@ function applyInitiativeImplementationEffects_(ctx) {
             neighborhoodEffects[mHood][mek] += mPlan.effects[mek] * mPlan.strength * mFunded;
           }
         }
+        if (mPlan.news && mFunded > 0) neighborhoodEffects[mHood].advanced += 1;
         mLandedOn.push(mHood);
       }
       // the clinic channel: a PASS eases illness in its hoods through the same relief map a delivering health
@@ -1252,6 +1253,7 @@ function cityHoodMultipliers_(demand, floor) {
  *   (Phase 2 runs before the vote, so the first fire a mold lands is the one after it).
  *   strength = sign × fade: a pass is +1, a fail is failFactor; the fade runs 1.0 → 0.2
  *   across the run (the old vote ripple's own curve).
+ *   news: a PASS, at its first landing fire only (the hood's one-time `advanced` event).
  *   charge: a PASS, at its first fire. funded: paid / cost off the row's two money
  *   cells on later fires (1 when the row carries none — a fail is never charged).
  */
@@ -1277,6 +1279,10 @@ function planMotionEffect_(cfg, r) {
   return {
     active: true, moldKey: key, run: mold.run, age: age, cost: mold.cost, effects: mold.effects,
     strength: (passed ? 1 : cfg.failFactor) * fade,
+    // engine.250's rule, kept for motions: a positive is an EVENT and pays once, a negative is a condition.
+    // The fire a passed motion first lands is that event (the hood's `advanced` count: its businesses' one-time
+    // lift, the civic-role lean); a failed motion's negative mood is already the standing drag, every fire of its run.
+    news: passed && age === 1,
     // unpaid on any fire of its run, not only the first: a fire whose charge did not happen leaves the debt standing
     charge: passed && !paidOnRow, funded: funded
   };

@@ -80,6 +80,11 @@ t('a passed motion still unpaid on a later fire of its run is charged then', () 
   const p = plan({ status: 'passed', mold: 'school', voteCycle: 119, cycle: 121 }); assert.ok(p.active && p.charge);
   assert.ok(!plan({ status: 'passed', mold: 'school', voteCycle: 119, cycle: 121, budgetTotal: 20000000, budgetRemaining: 20000000 }).charge);
 });
+t('a pass is news once, at its first landing fire; a fail never is', () => {
+  assert.strictEqual(plan({ status: 'passed', mold: 'school', voteCycle: 119, cycle: 120 }).news, true);
+  assert.strictEqual(plan({ status: 'passed', mold: 'school', voteCycle: 119, cycle: 121 }).news, false);
+  assert.strictEqual(plan({ status: 'failed', mold: 'school', voteCycle: 119, cycle: 120 }).news, false);
+});
 t('a failed motion lands its fail line and is never charged', () => {
   const p = plan({ status: 'failed', mold: 'park', voteCycle: 119, cycle: 120 }); assert.ok(p.active && !p.charge); assert.strictEqual(p.strength, cfg.failFactor);
 });

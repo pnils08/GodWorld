@@ -1,0 +1,103 @@
+AIM = BENCH (script read the bench marker)
+== no push: bench code as it stands
+== sync from live
+Read-back verified. PropertiesService unchanged; verify the copied carry ring and any ghost recovery on the first fire.
+{"fireGuardMinutes":"0","cycleCountFormatted":"118","cycleCountIsNumber":true}
+clearfire 122: {"ok":true,"cleared":{"cycle":122,"state":"done"}}
+clearcheckpoint: {"ok":true,"cleared":null,"triggersDeleted":0}
+C118 map C118 | Engine_Errors 10 | treasury rows this cycle 4, balance 142011281
+  Rockridge {"Sentiment":0.05,"RetailVitality":13.9,"NightlifeProfile":1.18,"EventAttractiveness":20.97} school {"SchoolQualityIndex":8.33,"TeacherQuality":9.14,"Funding":15000,"Sick":97}
+  Glenview {"Sentiment":0.09,"RetailVitality":5.2,"NightlifeProfile":0.72,"EventAttractiveness":13.5} school {"SchoolQualityIndex":6.79,"TeacherQuality":6.89,"Funding":12000,"Sick":84}
+armed: hoodOwnRampStartCycle=119, hoodOwnRampCycles=1
+appended 5 to Edition_Coverage_Ratings; marked rows on the tab now 5
+appended 28 to Citizen_Media_Usage; marked rows on the tab now 28
+appended 2 to Oakland_Sports_Feed; marked rows on the tab now 2
+== fire 1 of 4: bench cycleCount 118
+fire C119 rc=0 "verdict": "PASS" "wallS": 257
+C119 map C119 | Engine_Errors 10 | treasury rows this cycle 3, balance 144652626
+  Rockridge {"Sentiment":0.14,"RetailVitality":14.1,"NightlifeProfile":1.09,"EventAttractiveness":9.58} school {"SchoolQualityIndex":8.29,"TeacherQuality":9.15,"Funding":15000,"Sick":94}
+  Glenview {"Sentiment":-0.05,"RetailVitality":4.59,"NightlifeProfile":0.75,"EventAttractiveness":6.5} school {"SchoolQualityIndex":6.77,"TeacherQuality":6.88,"Funding":12000,"Sick":82}
+  Dimond {"Sentiment":-0.06,"RetailVitality":5.7,"NightlifeProfile":0.84,"EventAttractiveness":7.25} school {"SchoolQualityIndex":6.81,"TeacherQuality":6.88,"Funding":12000,"Sick":86}
+  Laurel {"Sentiment":0,"RetailVitality":7.94,"NightlifeProfile":0.84,"EventAttractiveness":9.25} school {"SchoolQualityIndex":7.89,"TeacherQuality":7.88,"Funding":13000,"Sick":101}
+  Fruitvale {"Sentiment":0.14,"RetailVitality":16.88,"NightlifeProfile":1.34,"EventAttractiveness":10.54} school {"SchoolQualityIndex":7.02,"TeacherQuality":7.88,"Funding":13000,"Sick":105}
+  log: civic.51 config ready: seeded 13 row(s)
+  log: applyInitiativeImplementationEffects_: engine.132 health relief from "Temescal Community Health Center" intensity 0.9 -> Temescal
+  log: applyNeighborhoodEffectsFold_: initiative → 7 hood(s), approval (cycle 118 carry) → 22 hood(s)
+  log: applyBusinessDynamics_ engine.96:292 businesses, 292 drifted, 71 in distress, 3 disrupted, 0 under success pressure, 16 shed, 0 closing now, 0 winding down, mayor 66, initiative lift 0 / drag 5, ship shipping_slowdown peak on 292, game-week bars 63 at -0.01pp
+  log: decayMediaAttention_: 26 attention decays, 1 tier demotions
+  log: checkFamilyMatchPromotions_: POP-00688 Jumper grabbed for a spouse — Isaac Clark is not a female spouse; nothing lands (C119)
+  log: processAdvancementIntake_ v1.4 complete: {"usageProcessed":35,"usageSkipped":0,"advancementsProcessed":71,"promotionsTriggered":3,"errors":[],"paperFame":0,"paperFameNoRow":0,"paperFameUnresolved":0,"ladderSeededHeld":75,"emergencePromotionsQueued":0,"familyEm
+  log: saveV3NeighborhoodMap_ civic.51 M11: a hood reads its own state — Cycle 119, ramp share 1; retail w 1 over 22 hood(s): Downtown 1.187, Temescal 1.074, Laurel 0.95, West Oakland 1.226, Fruitvale 1.01, Jack London 1.224, Rockridge 0.997, Adams Point 0.922, Grand
+  log: {"cycle":119,"totalMs":237074,"phaseCount":132,"slowest":[{"phase":"Phase11-MaintainLifeHistoryLog","ms":52328,"ok":true},{"phase":"Phase5-CitizenEvents","ms":24149,"ok":true},{"phase":"Phase10-ExecuteIntents","ms":23639,"ok":true},{"phase":"Phase5-Advancement
+  log: Cycle completed. Engine errors logged: 0; audit issues tracked: 0; rng draws: 36926
+  silence lines: 1 (naming INIT-90x / a bench motion: 0)
+appended 5 to Edition_Coverage_Ratings; marked rows on the tab now 10
+appended 34 to Citizen_Media_Usage; marked rows on the tab now 62
+appended 2 to Oakland_Sports_Feed; marked rows on the tab now 4
+== fire 2 of 4: bench cycleCount 119
+fire C120 rc=2 "verdict": "HALT" "wallS": 205
+fire C120 checkpointed and resumed: the sheet reads C120
+C120 map C120 | Engine_Errors 12 | treasury rows this cycle 7, balance 507599035
+  Rockridge {"Sentiment":0,"RetailVitality":13.4,"NightlifeProfile":1.06,"EventAttractiveness":9.82} school {"SchoolQualityIndex":8.26,"TeacherQuality":9.16,"Funding":15000,"Sick":95}
+  Glenview {"Sentiment":-0.18,"RetailVitality":5.49,"NightlifeProfile":0.72,"EventAttractiveness":6.25} school {"SchoolQualityIndex":6.75,"TeacherQuality":6.87,"Funding":12000,"Sick":82}
+  Dimond {"Sentiment":-0.06,"RetailVitality":5.89,"NightlifeProfile":0.77,"EventAttractiveness":8.75} school {"SchoolQualityIndex":6.8,"TeacherQuality":6.87,"Funding":12000,"Sick":85}
+  Laurel {"Sentiment":-0.16,"RetailVitality":5.12,"NightlifeProfile":0.99,"EventAttractiveness":9.89} school {"SchoolQualityIndex":7.88,"TeacherQuality":7.87,"Funding":13000,"Sick":101}
+  Fruitvale {"Sentiment":0.08,"RetailVitality":16.21,"NightlifeProfile":1.1,"EventAttractiveness":11.37} school {"SchoolQualityIndex":6.93,"TeacherQuality":7.87,"Funding":13000,"Sick":102}
+  log: civic.51 config ready: seeded 0 row(s)
+  log: applyInitiativeImplementationEffects_: engine.132 health relief from "Temescal Community Health Center" intensity 0.9 -> Temescal
+  log: applyNeighborhoodEffectsFold_: initiative → 7 hood(s), approval (cycle 119 carry) → 22 hood(s)
+  log: applyBusinessDynamics_ engine.96:292 businesses, 292 drifted, 71 in distress, 5 disrupted, 0 under success pressure, 10 shed, 0 closing now, 0 winding down, mayor 56, initiative lift 0 / drag 5, ship shipping_slowdown peak on 1, game-week bars 57 at -0.02pp
+  log: checkForPromotions_ v2.3: 1 citizens promoted (1 by migration wave)
+  log: decayMediaAttention_: 29 attention decays, 2 tier demotions
+  log: checkFamilyMatchPromotions_: Irina Gonzalez (age 3) joins the background as the child of POP-00598 — the grab met Anh Reed (C120)
+  log: processAdvancementIntake_ v1.4 complete: {"usageProcessed":34,"usageSkipped":0,"advancementsProcessed":35,"promotionsTriggered":3,"errors":[],"paperFame":0,"paperFameNoRow":0,"paperFameUnresolved":0,"ladderSeededHeld":74,"emergencePromotionsQueued":0,"familyEm
+  log: saveV3NeighborhoodMap_ civic.51 M11: a hood reads its own state — Cycle 120, ramp share 1; retail w 1 over 22 hood(s): Downtown 1.197, Temescal 1.063, Laurel 0.96, West Oakland 1.252, Fruitvale 1.017, Jack London 1.198, Rockridge 1.008, Adams Point 0.913, Gran
+  log: {"cycle":120,"totalMs":299595,"phaseCount":132,"slowest":[{"phase":"Phase11-MaintainLifeHistoryLog","ms":59620,"ok":true},{"phase":"Phase10-ExecuteIntents","ms":50038,"ok":true},{"phase":"Phase5-CitizenEvents","ms":21645,"ok":true},{"phase":"Phase5-Advancement
+  log: Cycle completed. Engine errors logged: 1; audit issues tracked: 2; rng draws: 37333
+  silence lines: 1 (naming INIT-90x / a bench motion: 0)
+appended 5 to Edition_Coverage_Ratings; marked rows on the tab now 15
+appended 34 to Citizen_Media_Usage; marked rows on the tab now 96
+appended 2 to Oakland_Sports_Feed; marked rows on the tab now 6
+== fire 3 of 4: bench cycleCount 120
+fire C121 rc=0 "verdict": "PASS" "wallS": 214
+C121 map C121 | Engine_Errors 12 | treasury rows this cycle 1, balance 507741453
+  Rockridge {"Sentiment":-0.05,"RetailVitality":14.76,"NightlifeProfile":1.05,"EventAttractiveness":13.14} school {"SchoolQualityIndex":8.24,"TeacherQuality":9.17,"Funding":15000,"Sick":93}
+  Glenview {"Sentiment":-0.19,"RetailVitality":5,"NightlifeProfile":0.61,"EventAttractiveness":8} school {"SchoolQualityIndex":6.73,"TeacherQuality":6.86,"Funding":12000,"Sick":82}
+  Dimond {"Sentiment":-0.12,"RetailVitality":6.11,"NightlifeProfile":0.89,"EventAttractiveness":10} school {"SchoolQualityIndex":6.79,"TeacherQuality":6.86,"Funding":12000,"Sick":85}
+  Laurel {"Sentiment":-0.17,"RetailVitality":5.7,"NightlifeProfile":0.86,"EventAttractiveness":11.55} school {"SchoolQualityIndex":7.87,"TeacherQuality":7.86,"Funding":13000,"Sick":99}
+  Fruitvale {"Sentiment":0.09,"RetailVitality":16.49,"NightlifeProfile":1.22,"EventAttractiveness":14.45} school {"SchoolQualityIndex":6.84,"TeacherQuality":7.86,"Funding":13000,"Sick":102}
+  log: civic.51 config ready: seeded 0 row(s)
+  log: applyInitiativeImplementationEffects_: engine.132 health relief from "Temescal Community Health Center" intensity 0.9 -> Temescal
+  log: applyNeighborhoodEffectsFold_: initiative → 7 hood(s), approval (cycle 120 carry) → 22 hood(s)
+  log: applyBusinessDynamics_ engine.96:292 businesses, 292 drifted, 37 in distress, 4 disrupted, 0 under success pressure, 1 shed, 0 closing now, 0 winding down, mayor 48, initiative lift 0 / drag 5, ship shipping_slowdown end on 292, game-week bars 59 at -0.01pp
+  log: decayMediaAttention_: 20 attention decays, 1 tier demotions
+  log: checkFamilyMatchPromotions_: POP-00329 Jackson grabbed for a spouse — Mateo Walker is not a female spouse; nothing lands (C121)
+  log: processAdvancementIntake_ v1.4 complete: {"usageProcessed":34,"usageSkipped":0,"advancementsProcessed":34,"promotionsTriggered":1,"errors":[],"paperFame":0,"paperFameNoRow":0,"paperFameUnresolved":0,"ladderSeededHeld":73,"emergencePromotionsQueued":0,"familyEm
+  log: saveV3NeighborhoodMap_ civic.51 M11: a hood reads its own state — Cycle 121, ramp share 1; retail w 1 over 22 hood(s): Downtown 1.174, Temescal 1.058, Laurel 0.965, West Oakland 1.266, Fruitvale 1.016, Jack London 1.199, Rockridge 1.021, Adams Point 0.922, Gra
+  log: {"cycle":121,"totalMs":201316,"phaseCount":132,"slowest":[{"phase":"Phase11-MaintainLifeHistoryLog","ms":53064,"ok":true},{"phase":"Phase5-CitizenEvents","ms":24770,"ok":true},{"phase":"Phase10-ExecuteIntents","ms":22880,"ok":true},{"phase":"Phase5-Advancement
+  log: Cycle completed. Engine errors logged: 0; audit issues tracked: 0; rng draws: 37789
+  silence lines: 1 (naming INIT-90x / a bench motion: 0)
+appended 5 to Edition_Coverage_Ratings; marked rows on the tab now 20
+appended 34 to Citizen_Media_Usage; marked rows on the tab now 130
+appended 2 to Oakland_Sports_Feed; marked rows on the tab now 8
+== fire 4 of 4: bench cycleCount 121
+fire C122 rc=0 "verdict": "PASS" "wallS": 256
+C122 map C122 | Engine_Errors 12 | treasury rows this cycle 2, balance 507875792
+  Rockridge {"Sentiment":0.01,"RetailVitality":13.79,"NightlifeProfile":1.01,"EventAttractiveness":20.38} school {"SchoolQualityIndex":8.23,"TeacherQuality":9.18,"Funding":15000,"Sick":95}
+  Glenview {"Sentiment":-0.04,"RetailVitality":5.41,"NightlifeProfile":0.69,"EventAttractiveness":12.5} school {"SchoolQualityIndex":6.71,"TeacherQuality":6.85,"Funding":12000,"Sick":81}
+  Dimond {"Sentiment":-0.01,"RetailVitality":6.52,"NightlifeProfile":0.84,"EventAttractiveness":15.75} school {"SchoolQualityIndex":6.78,"TeacherQuality":6.85,"Funding":12000,"Sick":86}
+  Laurel {"Sentiment":-0.06,"RetailVitality":5.84,"NightlifeProfile":0.86,"EventAttractiveness":18.58} school {"SchoolQualityIndex":7.86,"TeacherQuality":7.85,"Funding":13000,"Sick":99}
+  Fruitvale {"Sentiment":0.13,"RetailVitality":14.72,"NightlifeProfile":1.28,"EventAttractiveness":23.21} school {"SchoolQualityIndex":6.75,"TeacherQuality":7.85,"Funding":13000,"Sick":102}
+  log: civic.51 config ready: seeded 0 row(s)
+  log: applyInitiativeImplementationEffects_: engine.132 health relief from "Temescal Community Health Center" intensity 0.9 -> Temescal
+  log: applyNeighborhoodEffectsFold_: initiative → 7 hood(s), approval (cycle 121 carry) → 22 hood(s)
+  log: applyBusinessDynamics_ engine.96:293 businesses, 293 drifted, 10 in distress, 7 disrupted, 0 under success pressure, 2 shed, 0 closing now, 0 winding down, mayor 41, initiative lift 0 / drag 5, ship shipping_slowdown aftermath on 292, game-week bars 63 at -0.0
+  log: decayMediaAttention_: 20 attention decays, 0 tier demotions
+  log: checkFamilyMatchPromotions_: POP-00891 Cabrera grabbed for a spouse — Guadalupe Fetu (KONO) is not in or beside East Oakland; nothing lands (C122)
+  log: processAdvancementIntake_ v1.4 complete: {"usageProcessed":34,"usageSkipped":0,"advancementsProcessed":34,"promotionsTriggered":2,"errors":[],"paperFame":0,"paperFameNoRow":0,"paperFameUnresolved":0,"ladderSeededHeld":69,"emergencePromotionsQueued":0,"familyEm
+  log: saveV3NeighborhoodMap_ civic.51 M11: a hood reads its own state — Cycle 122, ramp share 1; retail w 1 over 22 hood(s): Downtown 1.265, Temescal 1.151, Laurel 0.928, West Oakland 1.216, Fruitvale 0.983, Jack London 1.299, Rockridge 0.958, Adams Point 0.894, Gra
+  log: {"cycle":122,"totalMs":237329,"phaseCount":132,"slowest":[{"phase":"Phase11-MaintainLifeHistoryLog","ms":62018,"ok":true},{"phase":"Phase10-ExecuteIntents","ms":28188,"ok":true},{"phase":"Phase5-CitizenEvents","ms":24753,"ok":true},{"phase":"Phase5-Advancement
+  log: Cycle completed. Engine errors logged: 0; audit issues tracked: 0; rng draws: 38171
+  silence lines: 1 (naming INIT-90x / a bench motion: 0)
+== final sync from live
+Read-back verified. PropertiesService unchanged; verify the copied carry ring and any ghost recovery on the first fire.

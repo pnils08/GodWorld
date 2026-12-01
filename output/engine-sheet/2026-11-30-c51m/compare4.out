@@ -1,0 +1,97 @@
+#1 M11 off (no hoodOwn start Cycle, no motions) against the second round's control — must be the same world
+  fire 1 C119: hood cells differing 0 | demographics rows differing 0 | approvals same | treasury same | Engine_Errors 12 / 10
+  fire 2 C120: hood cells differing 0 | demographics rows differing 0 | approvals same | treasury same | Engine_Errors 12 / 12
+  fire 3 C121: hood cells differing 0 | demographics rows differing 0 | approvals same | treasury same | Engine_Errors 12 / 12
+  fire 4 C122: hood cells differing 0 | demographics rows differing 0 | approvals same | treasury same | Engine_Errors 12 / 12
+
+#2 M11 on (full weight from fire 1) against off — RetailVitality and NightlifeProfile, every hood, fire 1
+  West Oakland      retail  14.13 →  17.35 (×1.228) | nightlife   1.03 →   1.10 (×1.068) | mood +0.000 event +0.000
+  Jack London       retail  16.38 →  20.03 (×1.223) | nightlife   1.70 →   1.70 (×1.000) | mood +0.000 event +0.000
+  Downtown          retail  16.55 →  19.61 (×1.185) | nightlife   1.14 →   1.16 (×1.018) | mood +0.000 event +0.000
+  Uptown            retail  18.36 →  20.89 (×1.138) | nightlife   1.44 →   1.46 (×1.014) | mood +0.000 event +0.000
+  Temescal          retail   7.50 →   8.05 (×1.073) | nightlife   1.05 →   1.05 (×1.000) | mood +0.000 event +0.000
+  Baylight District retail   6.96 →   7.29 (×1.047) | nightlife   0.53 →   0.51 (×0.962) | mood +0.000 event +0.000
+  Fruitvale         retail  16.71 →  16.88 (×1.010) | nightlife   1.27 →   1.34 (×1.055) | mood +0.000 event +0.000
+  Piedmont Ave      retail  15.69 →  15.73 (×1.003) | nightlife   0.80 →   0.79 (×0.988) | mood +0.000 event +0.000
+  Lake Merritt      retail  11.20 →  11.21 (×1.001) | nightlife   0.71 →   0.70 (×0.986) | mood +0.000 event +0.000
+  Rockridge         retail  14.14 →  14.10 (×0.997) | nightlife   1.10 →   1.09 (×0.991) | mood +0.000 event +0.000
+  KONO              retail  10.39 →  10.22 (×0.984) | nightlife   1.38 →   1.37 (×0.993) | mood +0.000 event +0.000
+  Chinatown         retail  10.33 →  10.05 (×0.973) | nightlife   1.22 →   1.18 (×0.967) | mood +0.000 event +0.000
+  Laurel            retail   8.42 →   7.94 (×0.943) | nightlife   0.85 →   0.84 (×0.988) | mood +0.000 event +0.000
+  Eastlake          retail   8.29 →   7.67 (×0.925) | nightlife   1.07 →   1.06 (×0.991) | mood +0.000 event +0.000
+  Adams Point       retail   8.43 →   7.78 (×0.923) | nightlife   0.75 →   0.74 (×0.987) | mood +0.000 event +0.000
+  Grand Lake        retail  13.76 →  12.61 (×0.916) | nightlife   1.07 →   1.04 (×0.972) | mood +0.000 event +0.000
+  Glenview          retail   5.02 →   4.59 (×0.914) | nightlife   0.76 →   0.75 (×0.987) | mood +0.000 event +0.000
+  Ivy Hill          retail   7.35 →   6.69 (×0.910) | nightlife   0.68 →   0.67 (×0.985) | mood +0.000 event +0.000
+  Brooklyn          retail   9.01 →   8.00 (×0.888) | nightlife   0.67 →   0.67 (×1.000) | mood +0.000 event +0.000
+  East Oakland      retail   8.15 →   7.20 (×0.883) | nightlife   0.86 →   0.93 (×1.081) | mood +0.000 event +0.000
+  Dimond            retail   6.51 →   5.70 (×0.876) | nightlife   0.84 →   0.84 (×1.000) | mood +0.000 event +0.000
+  San Antonio       retail   6.01 →   5.24 (×0.872) | nightlife   1.19 →   1.17 (×0.983) | mood +0.000 event +0.000
+  city sum retail off / on: 239.29 / 244.83 | nightlife: 22.11 / 22.16
+  approvals same | treasury same
+  on log: saveV3NeighborhoodMap_ civic.51 M11: a hood reads its own state — Cycle 119, ramp share 1; retail w 1 over 22 hood(s): Downtown 1.187, Temescal 1.074, Laurel 0.95, West Oakland 1.226, Fruitvale 1.01, Jack London 1.224, Rockridge 0.997, Adams Point 0.922, Grand Lake 0.916, Piedmont Ave 1.002, Chinatown 0.976, Brooklyn 0.898, Eastlake 0.923, Glenview 0.93, Dimond 0.917, Ivy Hill 0.909, San Antonio 0.889, KONO 0.984, Lake Merritt 1.001, Uptown 1.138, Baylight District 1.048, East Oakland 0.88; nightlife w 1 over 22 hood(s): Downtown 1.016, Temescal 1.005, Laurel 0.989, West Oakland 1.066, Fruitvale 1.053, Jack London 1.002, Rockridge 0.985, Adams Point 0.989, Grand Lake 0.978, Piedmont Ave 0.985, Chinatown 0.972, Brooklyn 0.989, Eastlake 0.988, Glenview 0.989, Dimond 0.996, Ivy Hill 0.978, San Antonio 0.985, KONO 0.996, Lake Merritt 0.989, Uptown 1.011, Baylight District 0.964, East Oakland
+  off log M11 lines: 0
+  fire-1 run log on vs off: same for 296 of 319/325 lines, then
+     on : executeEnsureIntent_: Ripple_Ledger already exists — no-op
+     off:     at runWorldCycleLocked_ (phase01-config/godWorldEngine2:964:19)
+  fire 2 retail on ÷ off: Downtown 1.236, Temescal 1.029, Laurel 0.988, West Oakl 1.362, Fruitvale 0.998, Jack Lond 1.229, Rockridge 0.983, Adams Poi 0.971, Grand Lak 0.851, Piedmont  0.997, Chinatown 0.981, Brooklyn 1.006, Eastlake 0.938, Glenview 0.958, Dimond 0.890, Ivy Hill 0.788, San Anton 0.763, KONO 0.940, Lake Merr 1.002, Uptown 0.999, Baylight  0.976, East Oakl 0.972 | Engine_Errors 12 / 12
+  fire 3 retail on ÷ off: Downtown 1.152, Temescal 1.021, Laurel 0.856, West Oakl 1.344, Fruitvale 0.992, Jack Lond 1.079, Rockridge 1.015, Adams Poi 0.847, Grand Lak 0.973, Piedmont  0.979, Chinatown 0.944, Brooklyn 0.909, Eastlake 0.837, Glenview 0.803, Dimond 0.884, Ivy Hill 0.949, San Anton 0.910, KONO 0.980, Lake Merr 1.021, Uptown 1.071, Baylight  1.015, East Oakl 0.861 | Engine_Errors 12 / 12
+  fire 4 retail on ÷ off: Downtown 1.451, Temescal 1.336, Laurel 0.889, West Oakl 1.198, Fruitvale 0.950, Jack Lond 1.382, Rockridge 1.031, Adams Poi 0.999, Grand Lak 0.812, Piedmont  0.981, Chinatown 1.152, Brooklyn 0.749, Eastlake 0.993, Glenview 0.982, Dimond 0.899, Ivy Hill 0.880, San Anton 0.997, KONO 1.132, Lake Merr 1.044, Uptown 1.313, Baylight  1.045, East Oakl 0.866 | Engine_Errors 12 / 12
+
+#3 M11 on with motions (shopping passes on Dimond) against M11 on, no motions
+  == fire 1 C119 | treasury motions − none 0 | Engine_Errors 10 / 10 | approvals same
+     Laurel (school passed)      Sentiment +0.000 | RetailVit +0.000 | Nightlife +0.000 | EventAttr +0.000 | retail ×1.0000
+     Fruitvale (clinic passed)   Sentiment +0.000 | RetailVit +0.000 | Nightlife +0.000 | EventAttr +0.000 | retail ×1.0000
+     Rockridge (event passed)    Sentiment +0.000 | RetailVit +0.000 | Nightlife +0.000 | EventAttr +0.000 | retail ×1.0000
+     Glenview (park failed)      Sentiment +0.000 | RetailVit +0.000 | Nightlife +0.000 | EventAttr +0.000 | retail ×1.0000
+     Dimond (shopping passed)    Sentiment +0.000 | RetailVit +0.000 | Nightlife +0.000 | EventAttr +0.000 | retail ×1.0000
+     other hoods differing: 0
+     motions: initiative lift 0 / drag 5
+     none   : initiative lift 0 / drag 5
+     motions M11: saveV3NeighborhoodMap_ civic.51 M11: a hood reads its own state — Cycle 119, ramp share 1; retail w 1 over 22 hood(s): Downtown 1.187, Temescal 1.074, Laurel 0.95, West Oakland 1.226, Fruitvale 1.01, Jack London 1.224, Rockridge 0.997, Adams Point 0.922, Grand Lake 0.916, Piedmont Ave 1.002, Chinatown 0.976, Brooklyn 0.898, Eastlake 0.923, Glenview 0.93, Dimond 0.917, Ivy Hill 0.909, San Antonio 0.889, KONO 0.984, Lake Merritt 1.001, Uptown 1.138, Baylight District 1.048, East Oakland 0.88; nigh
+  == fire 2 C120 | treasury motions − none -64261789 | Engine_Errors 12 / 12 | approvals same
+     Laurel (school passed)      Sentiment +0.080 | RetailVit -0.140 | Nightlife -0.060 | EventAttr -0.660 | retail ×0.9727
+     Fruitvale (clinic passed)   Sentiment +0.110 | RetailVit +1.080 | Nightlife +0.110 | EventAttr -0.940 | retail ×1.0666
+     Rockridge (event passed)    Sentiment +0.130 | RetailVit +1.250 | Nightlife +0.130 | EventAttr -0.090 | retail ×1.0933
+     Glenview (park failed)      Sentiment +0.000 | RetailVit -0.170 | Nightlife -0.120 | EventAttr -0.250 | retail ×0.9690
+     Dimond (shopping passed)    Sentiment +0.000 | RetailVit +0.490 | Nightlife +0.100 | EventAttr -1.250 | retail ×1.0832
+     other hoods differing: 17
+     motions: initiative lift 51 / drag 10
+     none   : initiative lift 0 / drag 5
+     motions M11: saveV3NeighborhoodMap_ civic.51 M11: a hood reads its own state — Cycle 120, ramp share 1; retail w 1 over 22 hood(s): Downtown 1.191, Temescal 1.058, Laurel 0.955, West Oakland 1.246, Fruitvale 1.012, Jack London 1.191, Rockridge 1.033, Adams Point 0.909, Grand Lake 0.918, Piedmont Ave 0.993, Chinatown 0.985, Brooklyn 0.898, Eastlake 0.924, Glenview 0.912, Dimond 1.007, Ivy Hill 0.903, San Antonio 0.895, KONO 0.934, Lake Merritt 1.016, Uptown 1.082, Baylight District 1.054, East Oakland 0.885; 
+     motion INIT-901 "Rockridge Night Market": event passed, fire 1 of 3, strength 1 → Rockridge
+     motion INIT-902 "Glenview Pocket Park": park failed, fire 1 of 12, strength -0.6 → Glenview
+     motion INIT-903 "Dimond Shopping Arcade": shopping passed, fire 1 of 12, strength 1 → Dimond
+     motion INIT-904 "Laurel School Wing": school passed, fire 1 of 16, strength 1 → Laurel
+     motion INIT-905 "Fruitvale Clinic": clinic passed, fire 1 of 16, strength 1 → Fruitvale
+  == fire 3 C121 | treasury motions − none -64261789 | Engine_Errors 12 / 12 | approvals same
+     Laurel (school passed)      Sentiment +0.160 | RetailVit +0.440 | Nightlife +0.100 | EventAttr -0.020 | retail ×1.0772
+     Fruitvale (clinic passed)   Sentiment +0.140 | RetailVit -1.020 | Nightlife -0.120 | EventAttr +0.080 | retail ×0.9381
+     Rockridge (event passed)    Sentiment +0.050 | RetailVit -0.550 | Nightlife +0.000 | EventAttr -0.810 | retail ×0.9627
+     Glenview (park failed)      Sentiment -0.020 | RetailVit +0.610 | Nightlife +0.100 | EventAttr +0.500 | retail ×1.1220
+     Dimond (shopping passed)    Sentiment +0.110 | RetailVit +0.940 | Nightlife +0.000 | EventAttr +0.250 | retail ×1.1538
+     other hoods differing: 17
+     motions: initiative lift 0 / drag 10
+     none   : initiative lift 0 / drag 5
+     motions M11: saveV3NeighborhoodMap_ civic.51 M11: a hood reads its own state — Cycle 121, ramp share 1; retail w 1 over 22 hood(s): Downtown 1.163, Temescal 1.051, Laurel 0.958, West Oakland 1.257, Fruitvale 1.012, Jack London 1.188, Rockridge 1.044, Adams Point 0.913, Grand Lake 0.918, Piedmont Ave 0.993, Chinatown 0.994, Brooklyn 0.907, Eastlake 0.931, Glenview 0.896, Dimond 1.028, Ivy Hill 0.901, San Antonio 0.899, KONO 0.921, Lake Merritt 1.006, Uptown 1.077, Baylight District 1.064, East Oakland 0.878; 
+     motion INIT-901 "Rockridge Night Market": event passed, fire 2 of 3, strength 0.733 → Rockridge
+     motion INIT-902 "Glenview Pocket Park": park failed, fire 2 of 12, strength -0.56 → Glenview
+     motion INIT-903 "Dimond Shopping Arcade": shopping passed, fire 2 of 12, strength 0.933 → Dimond
+     motion INIT-904 "Laurel School Wing": school passed, fire 2 of 16, strength 0.95 → Laurel
+     motion INIT-905 "Fruitvale Clinic": clinic passed, fire 2 of 16, strength 0.95 → Fruitvale
+  == fire 4 C122 | treasury motions − none -64261797 | Engine_Errors 14 / 12 | approvals same
+     Laurel (school passed)      Sentiment +0.090 | RetailVit +0.500 | Nightlife +0.030 | EventAttr +0.070 | retail ×1.0856
+     Fruitvale (clinic passed)   Sentiment +0.130 | RetailVit +0.950 | Nightlife +0.060 | EventAttr +0.420 | retail ×1.0645
+     Rockridge (event passed)    Sentiment +0.060 | RetailVit -1.370 | Nightlife +0.050 | EventAttr +0.670 | retail ×0.9007
+     Glenview (park failed)      Sentiment -0.030 | RetailVit +0.100 | Nightlife +0.070 | EventAttr +1.250 | retail ×1.0185
+     Dimond (shopping passed)    Sentiment +0.020 | RetailVit +1.870 | Nightlife -0.020 | EventAttr +0.750 | retail ×1.2868
+     other hoods differing: 17
+     motions: initiative lift 0 / drag 10
+     none   : initiative lift 0 / drag 5
+     motions M11: saveV3NeighborhoodMap_ civic.51 M11: a hood reads its own state — Cycle 122, ramp share 1; retail w 1 over 22 hood(s): Downtown 1.258, Temescal 1.148, Laurel 0.924, West Oakland 1.21, Fruitvale 0.979, Jack London 1.292, Rockridge 0.98, Adams Point 0.884, Grand Lake 0.883, Piedmont Ave 0.963, Chinatown 0.958, Brooklyn 0.88, Eastlake 0.89, Glenview 0.863, Dimond 0.992, Ivy Hill 0.87, San Antonio 0.862, KONO 1.075, Lake Merritt 0.957, Uptown 1.231, Baylight District 1.039, East Oakland 0.861; night
+     motion INIT-901 "Rockridge Night Market": event passed, fire 3 of 3, strength 0.467 → Rockridge
+     motion INIT-902 "Glenview Pocket Park": park failed, fire 3 of 12, strength -0.52 → Glenview
+     motion INIT-903 "Dimond Shopping Arcade": shopping passed, fire 3 of 12, strength 0.867 → Dimond
+     motion INIT-904 "Laurel School Wing": school passed, fire 3 of 16, strength 0.9 → Laurel
+     motion INIT-905 "Fruitvale Clinic": clinic passed, fire 3 of 16, strength 0.9 → Fruitvale
+     civicInitiativeEngine: INIT-901 motion run over (passed at C119, run 3) -> resolved

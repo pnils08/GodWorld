@@ -1,0 +1,30 @@
+◇ injected env (33) from ../.config/godworld/.env // tip: ⌘ override existing { override: true }
+{
+ "label": "c51m-m11-off-4",
+ "expect": 121,
+ "at": "2026-12-01T14:58:48.965Z",
+ "pre": {
+  "bench": 121,
+  "live": 118,
+  "ee": 12,
+  "rileyLast": 121,
+  "checkpoint": null
+ },
+ "wallS": 256,
+ "http": 200,
+ "resp": {
+  "ok": true,
+  "state": "done",
+  "ranMs": 250954,
+  "persistErrors": []
+ },
+ "post": {
+  "bench": 122,
+  "live": 118,
+  "ee": 12,
+  "rileyLast": 122,
+  "checkpoint": null
+ },
+ "newEE": [],
+ "verdict": "PASS"
+}

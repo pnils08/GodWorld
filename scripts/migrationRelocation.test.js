@@ -589,5 +589,29 @@ console.log('═══ engine.299 — graded move → branch memory and wake sum
   const words = CD.thrown ? CD.thrown('C112 — [Relocation-Drive-Up-M] moved from A to B') : null;
   assert('wake summary names a graded move "a move"', words === null || /a move/.test(words), String(words));
 }
+// ═══ civic.51 M18: a passed housing motion eases HousingPressure in its hoods ══
+console.log('M18 a housing motion on the bus eases pressure');
+{
+  const press = (bus) => {
+    rippleCalls = []; cellIntents = [];
+    const motionRipples = []; const had = global.recordRipple_;
+    global.recordRipple_ = (c2, r) => { motionRipples.push(r); };
+    const ctx = buildCtx([], [], mulberry32(1));
+    if (bus) ctx.summary.initiativeNeighborhoodEffects = bus;
+    try { processNeighborhoodTrajectory_(ctx); } finally { if (had === undefined) delete global.recordRipple_; else global.recordRipple_ = had; }
+    const byHood = {};
+    cellIntents.filter(i => i.why === 'housing pressure').forEach(i => { byHood[['Highgate', 'Lowmarket', 'Middleton', 'Fadeside'][i.row - 2]] = i.value; });
+    return { pressure: byHood, ripples: motionRipples.filter(r => r.causeType === 'housing-motion') };
+  };
+  const base = press(null), eased = press({ Highgate: { housing: 1.5, sentiment: 0.1 }, Lowmarket: { housing: 1.5 } });
+  assert('a booming hood at 6 (+1 a Cycle) reads 7 without the motion and 5.5 with it', base.pressure.Highgate === 7 && eased.pressure.Highgate === 5.5, JSON.stringify([base.pressure, eased.pressure]));
+  assert('a hood already at 0 stays at 0 — nothing to ease, no write', !('Lowmarket' in eased.pressure) && !('Lowmarket' in base.pressure), JSON.stringify(eased.pressure));
+  assert('every hood the motion does not reach is written as before', JSON.stringify(Object.assign({}, eased.pressure, { Highgate: 0 })) === JSON.stringify(Object.assign({}, base.pressure, { Highgate: 0 })));
+  assert('one housing-motion ripple row names the eased hoods; none without the bus', eased.ripples.length === 1 && base.ripples.length === 0 && /Highgate/.test(eased.ripples[0].causeDetail) && !/Lowmarket/.test(eased.ripples[0].causeDetail) && eased.ripples[0].magnitude === -1.5, JSON.stringify(eased.ripples));
+  const fail = press({ Highgate: { sentiment: -0.06 } });   // a failed housing motion carries no housing key
+  assert('a failed housing motion (mood only on the bus) leaves pressure as it was', JSON.stringify(fail.pressure) === JSON.stringify(base.pressure) && fail.ripples.length === 0);
+  const TR = new Function(fs.readFileSync(path.resolve(__dirname, '../phase05-citizens/neighborhoodTrajectoryEngine.js'), 'utf8') + '\nreturn { motionHousingEase_ };')();
+  assert('the read: positive number only', TR.motionHousingEase_({ A: { housing: 1.2345 } }, 'A') === 1.235 && TR.motionHousingEase_({ A: { housing: -1 } }, 'A') === 0 && TR.motionHousingEase_({ A: {} }, 'A') === 0 && TR.motionHousingEase_(null, 'A') === 0 && TR.motionHousingEase_({ A: { housing: 'x' } }, 'A') === 0);
+}
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

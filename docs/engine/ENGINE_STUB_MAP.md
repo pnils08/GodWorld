@@ -451,6 +451,8 @@
 
 - **planMotionEffect_(cfg, r)**
 
+- **motionChannelLanding_(key, plan, funded)**
+
 - **motionHealthIntensity_(plan, funded)**
 
 - **treasuryDraw_(balance, amount)**
@@ -2492,12 +2494,14 @@
 ### neighborhoodTrajectoryEngine.js
 - **trajectoryCellNum_(v)**
 
+- **motionHousingEase_(bus, hood)**
+
 - **processNeighborhoodTrajectory_(ctx)**
   Reads: S.cycleId
   Config: ctx.config.cycleCount
 
 - **updateNeighborhoodTrajectories_(ctx, cycle)**
-  Reads: S.neighborhoodTrajectory, S.relocationPressureDeltas
+  Reads: S.initiativeNeighborhoodEffects, S.neighborhoodTrajectory, S.relocationPressureDeltas
   Writes: S.neighborhoodTrajectory, S.relocationPressureDeltas
   Config: ctx.config.trajectoryCrimeBand
   Sheets: Neighborhood_Map
@@ -4989,4 +4993,4 @@ _No top-level function declarations found (helper/constants file)._
 ---
 
 **Files scanned:** 179
-**Functions mapped:** 1816
+**Functions mapped:** 1818

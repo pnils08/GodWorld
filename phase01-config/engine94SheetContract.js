@@ -532,7 +532,7 @@ function ensureEngine338Config_(ss) {
 // row can reach on a hood (applyCityDynamics fold + the education drift): sentiment, retail, nightlife,
 // traffic, publicSpaces, communityEngagement, schoolQuality; health goes to the illness relief instead. A failed
 // motion lands the same set times civicMoldFailFactor (health never). The numbers are the builder's to turn.
-var CIVIC51_MOLD_SHAPE = /^cost=\d+;run=\d+(;(sentiment|retail|nightlife|traffic|publicSpaces|communityEngagement|schoolQuality|health)=-?\d*\.?\d+)+$/;
+var CIVIC51_MOLD_SHAPE = /^cost=\d+;run=\d+(;(sentiment|retail|nightlife|traffic|publicSpaces|communityEngagement|schoolQuality|health|housing|business)=-?\d*\.?\d+)+$/;
 // Sizes (builder 2026-12-01: "the Iniative should matter , and night event is likely easy to pass but a new school,
 // doctors office, etc would have a longer lasting mood"): a hood's Sentiment moves a median 0.09 a Cycle on its own
 // (C108-C118, 220 hood-weeks), so the lasting molds carry mood +0.10 for 16-20 Cycles; the event stays small and short.

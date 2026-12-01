@@ -2,7 +2,7 @@
   "generated": "2026-12-01",
   "generator": "scripts/stubEngine.js",
   "filesScanned": 179,
-  "functionsMapped": 1816,
+  "functionsMapped": 1818,
   "sFields": {
     "absoluteCycle": {
       "writers": [
@@ -2188,6 +2188,7 @@
         "phase03-population/updateNeighborhoodDemographics.js::driftNeighborhoodEducation_",
         "phase05-citizens/applyBusinessDynamics.js::applyBusinessDynamics_",
         "phase05-citizens/applyBusinessDynamics.test.js::ctxWith",
+        "phase05-citizens/neighborhoodTrajectoryEngine.js::updateNeighborhoodTrajectories_",
         "phase05-citizens/runCivicRoleEngine.js::civicRolePremises_"
       ]
     },

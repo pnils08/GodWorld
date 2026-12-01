@@ -14,7 +14,7 @@
 
 ---
 
-**Files scanned:** 179 · **Functions mapped:** 1816 · **S.* fields:** 391 · **Sheets:** 65
+**Files scanned:** 179 · **Functions mapped:** 1818 · **S.* fields:** 391 · **Sheets:** 65
 
 ## S.* / ctx.summary reverse index
 
@@ -228,7 +228,7 @@
 | `S.initiativeHealthRelief` | `phase02-world-state/applyInitiativeImplementationEffects.js::applyInitiativeImplementationEffects_` | `phase03-population/updateNeighborhoodDemographics.js::updateNeighborhoodDemographics_` | 1 | 1 |
 | `S.initiativeImplementationEffects` | `phase02-world-state/applyInitiativeImplementationEffects.js::applyInitiativeImplementationEffects_` | `phase02-world-state/applyCityDynamics.js::applyCityDynamics_`, `phase02-world-state/applyInitiativeImplementationEffects.js::applyInitiativeImplementationEffects_`, `phase02-world-state/updateTransitMetrics.js::initiativeTransitEffects_` | 1 | 3 |
 | `S.initiativeImplementationTriggers` | _(none)_ | `phase02-world-state/applyInitiativeImplementationEffects.js::applyInitiativeImplementationEffects_` | 0 | 1 |
-| `S.initiativeNeighborhoodEffects` | `phase02-world-state/applyInitiativeImplementationEffects.js::applyInitiativeImplementationEffects_` | `phase02-world-state/applyCityDynamics.js::applyCityDynamics_`, `phase02-world-state/applyInitiativeImplementationEffects.js::applyInitiativeImplementationEffects_`, `phase03-population/updateNeighborhoodDemographics.js::driftNeighborhoodEducation_`, `phase05-citizens/applyBusinessDynamics.js::applyBusinessDynamics_`, `phase05-citizens/applyBusinessDynamics.test.js::ctxWith`, `phase05-citizens/runCivicRoleEngine.js::civicRolePremises_` | 1 | 6 |
+| `S.initiativeNeighborhoodEffects` | `phase02-world-state/applyInitiativeImplementationEffects.js::applyInitiativeImplementationEffects_` | `phase02-world-state/applyCityDynamics.js::applyCityDynamics_`, `phase02-world-state/applyInitiativeImplementationEffects.js::applyInitiativeImplementationEffects_`, `phase03-population/updateNeighborhoodDemographics.js::driftNeighborhoodEducation_`, `phase05-citizens/applyBusinessDynamics.js::applyBusinessDynamics_`, `phase05-citizens/applyBusinessDynamics.test.js::ctxWith`, `phase05-citizens/neighborhoodTrajectoryEngine.js::updateNeighborhoodTrajectories_`, …(+1 more) | 1 | 7 |
 | `S.initiativePhases` | `phase05-citizens/updateCivicApprovalRatings.js::updateCivicApprovalRatings_` | `phase09-digest/finalizeCycleState.js::finalizeCycleState_` | 1 | 1 |
 | `S.initiativeRenewalCredits` | `phase02-world-state/applyInitiativeImplementationEffects.js::applyInitiativeImplementationEffects_` | _(none)_ | 1 | 0 |
 | `S.initiativeRipples` | `phase01-config/loadPreviousEvening.js::restoreCarriedRipples_`, `phase05-citizens/civicInitiativeEngine.js::applyActiveInitiativeRipples_`, `phase05-citizens/civicInitiativeEngine.js::applyInitiativeConsequences_`, `phase05-citizens/civicInitiativeEngine.js::applyNeighborhoodRipple_` | `phase01-config/loadPreviousEvening.js::restoreCarriedRipples_`, `phase05-citizens/civicInitiativeEngine.js::applyActiveInitiativeRipples_`, `phase05-citizens/civicInitiativeEngine.js::applyInitiativeConsequences_`, `phase05-citizens/civicInitiativeEngine.js::applyNeighborhoodRipple_`, `phase07-evening-media/storyHook.js::storyHookEngine_`, `phase09-digest/finalizeCycleState.js::finalizeCycleState_` | 4 | 6 |

@@ -474,7 +474,9 @@ function bizDriftOne_(cfg, biz, prevState, inputs, cycle) {
   var track = biz.growth - shipPrev;
   var hs = inputs.hoodScore, mid = inputs.classMiddle;
   var vitMod = (hs === null || hs === undefined || !isFinite(hs) || mid === null || mid === undefined || !isFinite(mid)) ? 0 :
-    bizClamp_(cfg.bizHoodPull * ((mid + hs * cfg.bizHoodSpan) - track), -cfg.bizHoodMaxPp, cfg.bizHoodMaxPp);
+    // civic.51 M18: a passed building motion raises where the hood's businesses rest (inputs.businessPp), for
+    // its run, fading — a level the pull gives and takes back, never a push; no hood pull, no term.
+    bizClamp_(cfg.bizHoodPull * ((mid + hs * cfg.bizHoodSpan + (Number(inputs.businessPp) || 0)) - track), -cfg.bizHoodMaxPp, cfg.bizHoodMaxPp);
   var vit = inputs.vitality;
 
   // 3. success pressure — sustained prosperity + golden-era approval (27.10)
@@ -740,6 +742,7 @@ function applyBusinessDynamics_(ctx) {
       vitality: hs && hs.retailVitality !== undefined ? hs.retailVitality : null,
       vitalityMedian: vitalityMedian,
       hoodScore: followsHood(row, id) ? hoodScores[hood] : null,                       // engine.356
+      businessPp: hood && initHood[hood] && Number(initHood[hood].business) > 0 ? Number(initHood[hood].business) : 0,   // civic.51 M18
       weatherImpact: followsHood(row, id) && S.weather ? S.weather.impact : null,     // engine.356
       classMiddle: classMiddle.hasOwnProperty(bizSectorClass_(row[iSec])) ? classMiddle[bizSectorClass_(row[iSec])] : null,
       mayorApproval: mayorApproval,

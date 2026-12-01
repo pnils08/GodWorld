@@ -67,6 +67,12 @@ console.log('the drift, one business');
   assert('hood term: at its resting level the hood adds nothing (no ratchet)', Math.abs(hv(6.61, 0.5, 4.11)) < 1e-9, hv(6.61, 0.5, 4.11));
   assert('hood term: a weak hood pulls a high business down; capped at -1.5', Math.abs(hv(20, -0.4, 4.11) - -1.5) < 1e-9 && Math.abs(hv(4, -0.4, 4.11) - 0.2 * (4.11 - 2 - 4)) < 1e-9, hv(20, -0.4, 4.11) + ' / ' + hv(4, -0.4, 4.11));
   assert('hood term: no score or no class middle (City-wide, institution, franchise) contributes 0', hv(2, null, 4.11) === 0 && hv(2, 0.5, null) === 0);
+  // civic.51 M18: a passed building motion raises the resting level by businessPp — the pull takes a fifth of it a Cycle
+  const hb = (g, score, mid, pp) => mod.bizDriftOne_(CFG, Object.assign({}, biz, { growth: g }), { streak: 0, win: 0 }, Object.assign({}, quiet, { hoodScore: score, classMiddle: mid, businessPp: pp }), 110).parts.vit;
+  assert('building motion: +2pp on the resting level adds exactly 0.2 × 2 to the hood term', Math.abs(hb(2, 0.5, 4.11, 2) - hv(2, 0.5, 4.11) - 0.4) < 1e-9, hb(2, 0.5, 4.11, 2));
+  assert('building motion: a business with no hood pull (City-wide, institution, franchise) gets nothing', hb(2, null, 4.11, 2) === 0 && hb(2, 0.5, null, 2) === 0);
+  assert('building motion: the hood term cap still holds', Math.abs(hb(0, 0.5, 4.11, 50) - 1.5) < 1e-9, hb(0, 0.5, 4.11, 50));
+  assert('building motion: no businessPp is the old number exactly', hb(2, 0.5, 4.11, 0) === hv(2, 0.5, 4.11) && hb(2, 0.5, 4.11, undefined) === hv(2, 0.5, 4.11));
   { let g = 20; for (let c = 0; c < 200; c++) g = mod.bizDriftOne_(Object.assign({}, CFG, { bizNoiseBound: 0, bizDisruptBaseChance: 0 }), Object.assign({}, biz, { growth: g }), { streak: 0, win: 0 }, Object.assign({}, quiet, { hoodScore: 0.5, classMiddle: 4.11, vitality: 6.0 }), c + 1).growth;
     assert('200 quiet Cycles from 20: settles at the hood resting level 6.61 and holds (no walk)', Math.abs(g - 6.61) < 0.02, g); }
   const wx = (imp) => mod.bizDriftOne_(CFG, biz, { streak: 0, win: 0 }, Object.assign({}, quiet, { weatherImpact: imp }), 110).parts.ev;

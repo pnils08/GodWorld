@@ -85,6 +85,19 @@ t('a pass is news once, at its first landing fire; a fail never is', () => {
   assert.strictEqual(plan({ status: 'passed', mold: 'school', voteCycle: 119, cycle: 121 }).news, false);
   assert.strictEqual(plan({ status: 'failed', mold: 'school', voteCycle: 119, cycle: 120 }).news, false);
 });
+t('M18: housing and business land on a pass only, at value x strength x the share paid; the mood line still lands on a fail', () => {
+  const shape = vm.runInContext('CIVIC51_MOLD_SHAPE', c);
+  assert.ok(shape.test('cost=40000000;run=16;sentiment=0.1;housing=1.5') && shape.test('cost=80000000;run=20;retail=0.08;business=2'));
+  const m = (strength) => ({ effects: { housing: 1.5, business: 2, sentiment: 0.1 }, strength });
+  assert.strictEqual(c.motionChannelLanding_('housing', m(1), 1), 1.5);
+  assert.strictEqual(c.motionChannelLanding_('business', m(0.5), 0.5), 0.5);
+  assert.strictEqual(c.motionChannelLanding_('housing', m(-0.6), 1), 0);
+  assert.strictEqual(c.motionChannelLanding_('business', m(-0.6), 1), 0);
+  assert.ok(Math.abs(c.motionChannelLanding_('sentiment', m(-0.6), 1) + 0.06) < 1e-12);
+  assert.strictEqual(c.motionChannelLanding_('housing', m(1), 0), 0);                       // nothing paid, nothing built
+  assert.strictEqual(c.motionChannelLanding_('housing', { effects: { housing: -1 }, strength: 1 }, 1), 0);   // a mold cannot tighten through this channel
+  assert.strictEqual(c.motionChannelLanding_('nightlife', m(1), 1), 0);                    // a channel the mold does not carry
+});
 t('a failed motion lands its fail line and is never charged', () => {
   const p = plan({ status: 'failed', mold: 'park', voteCycle: 119, cycle: 120 }); assert.ok(p.active && !p.charge); assert.strictEqual(p.strength, cfg.failFactor);
 });

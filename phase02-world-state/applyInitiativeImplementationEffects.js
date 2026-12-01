@@ -480,8 +480,13 @@ function applyInitiativeImplementationEffects_(ctx) {
             communityEngagement: 0, sentiment: 0, schoolQuality: 0, advanced: 0 };
         }
         for (var mek in mPlan.effects) {
-          if (mPlan.effects.hasOwnProperty(mek) && neighborhoodEffects[mHood].hasOwnProperty(mek)) {
-            neighborhoodEffects[mHood][mek] += mPlan.effects[mek] * mPlan.strength * mFunded;
+          if (!mPlan.effects.hasOwnProperty(mek)) continue;
+          var mLand = motionChannelLanding_(mek, mPlan, mFunded);
+          if (mLand === 0) continue;
+          // housing / business are made here, not in the initialiser: an old row that made this hood's object
+          // first must not drop them, and a hood no motion reaches carries neither key
+          if (neighborhoodEffects[mHood].hasOwnProperty(mek) || MOTION_PASS_ONLY_BUS_[mek]) {
+            neighborhoodEffects[mHood][mek] = (neighborhoodEffects[mHood][mek] || 0) + mLand;
           }
         }
         if (mPlan.news && mFunded > 0) neighborhoodEffects[mHood].advanced += 1;
@@ -1290,6 +1295,18 @@ function planMotionEffect_(cfg, r) {
     // unpaid on any fire of its run, not only the first: a fire whose charge did not happen leaves the debt standing
     charge: passed && !paidOnRow, funded: funded
   };
+}
+
+// civic.51 M18 — the two bus channels a motion lands on a PASS only: `housing` (points off the hood's
+// HousingPressure, read by Phase5-Trajectory) and `business` (pp on the resting growth of the hood's
+// businesses, read by Phase5-BusinessDynamics). A "no" builds nothing, so nothing tightens — the clinic's rule.
+var MOTION_PASS_ONLY_BUS_ = { housing: 1, business: 1 };
+/** civic.51 — what one channel of a landing motion adds to its hood this fire: value × strength × the share paid; 0 for a pass-only channel on a fail. Pure. */
+function motionChannelLanding_(key, plan, funded) {
+  var v = Number(plan && plan.effects && plan.effects[key]) * Number(plan.strength) * Number(funded);
+  if (!isFinite(v)) return 0;
+  if (MOTION_PASS_ONLY_BUS_[key] && !(Number(plan.strength) > 0 && v > 0)) return 0;
+  return v;
 }
 
 /** civic.51 — the illness relief one landing motion gives its hoods this fire: its mold's health × strength × the share paid; 0 for a fail or a mold without it. Pure. */

@@ -82,6 +82,12 @@ function trajectoryCellNum_(v) {
   return isNaN(n) ? null : n;
 }
 
+/** civic.51 M18 — points a passed housing motion takes off this hood's HousingPressure this fire; 0 with no bus, no entry, or anything not a positive number. Pure. */
+function motionHousingEase_(bus, hood) {
+  var e = bus && Object.prototype.hasOwnProperty.call(bus, hood) && bus[hood] ? Number(bus[hood].housing) : 0;
+  return isFinite(e) && e > 0 ? Math.round(e * 1000) / 1000 : 0;
+}
+
 function processNeighborhoodTrajectory_(ctx) {
   var cycle = (ctx.summary && ctx.summary.cycleId) || (ctx.config && ctx.config.cycleCount) || 0;
 
@@ -167,6 +173,7 @@ function updateNeighborhoodTrajectories_(ctx, cycle) {
   var relocationDeltas = (S.relocationPressureDeltas &&
     typeof S.relocationPressureDeltas === 'object') ? S.relocationPressureDeltas : null;
   var relocationApplied = {};
+  var motionEased = {};          // civic.51 M18: hood → points a passed housing motion took off this fire
 
   var analyzed = 0, growthN = 0, decayN = 0, hooks = 0;
 
@@ -245,6 +252,17 @@ function updateNeighborhoodTrajectories_(ctx, cycle) {
         pressure += relDelta;
         relocationApplied[neighborhood] = relDelta;
       }
+    }
+
+    // civic.51 M18: a passed housing motion eases the pressure in its hoods, each fire of its run, fading
+    // (S.initiativeNeighborhoodEffects[hood].housing, Phase 2 this fire). Still the column's one writer.
+    var housingEase = motionHousingEase_(S.initiativeNeighborhoodEffects, neighborhood);
+    if (housingEase > 0) {
+      // what the hood felt, inside the 0–10 scale: a hood pinned at 10 feels less than the mold's number, one at 0 nothing
+      var unEased = Math.max(0, Math.min(10, pressure));
+      pressure -= housingEase;
+      var feltEase = Math.round((unEased - Math.max(0, Math.min(10, pressure))) * 100) / 100;
+      if (feltEase > 0) motionEased[neighborhood] = feltEase;
     }
 
     // Rounded to 2dp, not 1dp (engine.93 Task 10). At 1dp the −0.05 departure
@@ -351,6 +369,26 @@ function updateNeighborhoodTrajectories_(ctx, cycle) {
       duration: 1,
       sourceEngine: 'neighborhoodTrajectoryEngine'
     });
+  }
+  var easedHoods = Object.keys(motionEased).sort();
+  if (easedHoods.length) {
+    Logger.log('neighborhoodTrajectory civic.51: housing motion eased pressure — ' +
+      easedHoods.map(function(h) { return h + ' -' + motionEased[h]; }).join(', '));
+    if (typeof recordRipple_ === 'function') {
+      var mostEased = 0;
+      for (var eh = 0; eh < easedHoods.length; eh++) if (motionEased[easedHoods[eh]] > mostEased) mostEased = motionEased[easedHoods[eh]];
+      recordRipple_(ctx, {
+        causeType: 'housing-motion',
+        causeId: 'initiativeNeighborhoodEffects.housing',
+        causeDetail: 'Housing the council passed eased the pressure in ' + easedHoods.join(', '),
+        effectType: 'housing-pressure/motion',
+        targetScope: 'neighborhood',
+        targetIds: easedHoods,
+        magnitude: -mostEased,
+        duration: 1,
+        sourceEngine: 'neighborhoodTrajectoryEngine'
+      });
+    }
   }
   // Consume-and-clear: these are per-cycle deltas. Without the clear they would
   // re-apply every cycle and ratchet a hood to the 10 ceiling off one move.

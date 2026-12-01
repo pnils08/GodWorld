@@ -1,0 +1,171 @@
+{
+ "benchCycle": 121,
+ "bizRows": 295,
+ "bizTail": [
+  [
+   "BIZ-00301",
+   "Yard Shift Noodles",
+   "Late-Night Restaurant & Dining",
+   "West Oakland",
+   "11",
+   "48000",
+   "722288",
+   "5.69"
+  ],
+  [
+   "BIZ-00302",
+   "Dimond Shopping Arcade",
+   "Retail",
+   "Dimond",
+   "4",
+   "42000",
+   "380000",
+   "2"
+  ],
+  [
+   "BIZ-00303",
+   "Laurel School Wing",
+   "Education",
+   "Laurel",
+   "15",
+   "62000",
+   "1200000",
+   "2"
+  ],
+  [
+   "BIZ-00304",
+   "Fruitvale Clinic",
+   "Healthcare",
+   "Fruitvale",
+   "38",
+   "85000",
+   "4000000",
+   "3"
+  ]
+ ],
+ "prgRows": 35,
+ "prgTail": [
+  [
+   "PRG-034",
+   "Darrin Davis Youth Community Events — Fruitvale",
+   "POP-00021",
+   "Fruitvale",
+   "youth",
+   "",
+   "active",
+   "youth program"
+  ],
+  [
+   "PRG-035",
+   "Glenview Pocket Park",
+   "",
+   "Glenview",
+   "park",
+   "121",
+   "active",
+   "park"
+  ]
+ ],
+ "bizIdHighWater": "304",
+ "civicStandStartCycle": "119",
+ "motions": [
+  {
+   "id": "INIT-921",
+   "name": "Rockridge Night Market",
+   "mold": "event",
+   "status": "resolved",
+   "stage": "",
+   "bizId": "",
+   "slots": "",
+   "total": "1000000",
+   "remaining": "1000000",
+   "lastDisburse": "",
+   "notes": "Cycle 121: its 2-Cycle run is over."
+  },
+  {
+   "id": "INIT-922",
+   "name": "Glenview Pocket Park",
+   "mold": "park",
+   "status": "passed",
+   "stage": "Standing",
+   "bizId": "PRG-035",
+   "slots": "0",
+   "total": "10000000",
+   "remaining": "10000000",
+   "lastDisburse": "",
+   "notes": "Cycle 121: its 2-Cycle build is over — Glenview Pocket Park stands in Glenview on Community_Programs as PRG-035 (a park); gives publicSpaces 0.02, sentiment 0.016, communityEngagement 0.01 each Cycle; the city pays about $76923 a Cycle for it."
+  },
+  {
+   "id": "INIT-923",
+   "name": "Dimond Shopping Arcade",
+   "mold": "shopping",
+   "status": "passed",
+   "stage": "Standing",
+   "bizId": "BIZ-00302",
+   "slots": "",
+   "total": "15000000",
+   "remaining": "15000000",
+   "lastDisburse": "",
+   "notes": "Cycle 121: its 2-Cycle build is over — Dimond Shopping Arcade stands in Dimond on the Business_Ledger as BIZ-00302 (Retail, 4 jobs); no city upkeep."
+  },
+  {
+   "id": "INIT-924",
+   "name": "Laurel School Wing",
+   "mold": "school",
+   "status": "passed",
+   "stage": "Standing",
+   "bizId": "BIZ-00303",
+   "slots": "",
+   "total": "20000000",
+   "remaining": "20000000",
+   "lastDisburse": "",
+   "notes": "Cycle 121: its 2-Cycle build is over — Laurel School Wing stands in Laurel on the Business_Ledger as BIZ-00303 (Education, 15 jobs); gives sentiment 0.02, communityEngagement 0.012 each Cycle; the city pays about $153846 a Cycle for it."
+  },
+  {
+   "id": "INIT-925",
+   "name": "Fruitvale Clinic",
+   "mold": "clinic",
+   "status": "passed",
+   "stage": "Standing",
+   "bizId": "BIZ-00304",
+   "slots": "",
+   "total": "25000000",
+   "remaining": "25000000",
+   "lastDisburse": "",
+   "notes": "Cycle 121: its 2-Cycle build is over — Fruitvale Clinic stands in Fruitvale on the Business_Ledger as BIZ-00304 (Healthcare, 38 jobs); gives health 0.12, sentiment 0.02, communityEngagement 0.008 each Cycle; the city pays about $192308 a Cycle for it."
+  },
+  {
+   "id": "INIT-926",
+   "name": "West Oakland Homes",
+   "mold": "housing",
+   "status": "passed",
+   "stage": "Standing",
+   "bizId": "",
+   "slots": "",
+   "total": "40000000",
+   "remaining": "40000000",
+   "lastDisburse": "",
+   "notes": "Cycle 121: its 2-Cycle build is over — West Oakland Homes stands in West Oakland with no row of its own; no city upkeep."
+  },
+  {
+   "id": "INIT-927",
+   "name": "Temescal Walk-In Clinic",
+   "mold": "clinic",
+   "status": "resolved",
+   "stage": "",
+   "bizId": "",
+   "slots": "",
+   "total": "",
+   "remaining": "",
+   "lastDisburse": "",
+   "notes": "Cycle 121: its 2-Cycle run is over."
+  }
+ ],
+ "oari": {
+  "phase": "dispatch-live",
+  "stage": "Standing",
+  "remaining": "0",
+  "lastDisburse": "121",
+  "notes": "C119: its own budget is spent — the city carries it from here, about $240385 a Cycle"
+ }
+}

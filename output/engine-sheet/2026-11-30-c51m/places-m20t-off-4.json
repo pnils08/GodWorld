@@ -1,0 +1,171 @@
+{
+ "benchCycle": 122,
+ "bizRows": 292,
+ "bizTail": [
+  [
+   "BIZ-00298",
+   "Prescott Natural Foods",
+   "Natural Foods Grocery",
+   "West Oakland",
+   "4",
+   "42000",
+   "380160",
+   "6.52"
+  ],
+  [
+   "BIZ-00299",
+   "Crane & Brick Taproom",
+   "Taproom / Brewery",
+   "West Oakland",
+   "11",
+   "48000",
+   "723362",
+   "7.35"
+  ],
+  [
+   "BIZ-00300",
+   "Flatland Cycles",
+   "Bike Shop",
+   "West Oakland",
+   "4",
+   "42000",
+   "381417",
+   "6.33"
+  ],
+  [
+   "BIZ-00301",
+   "Yard Shift Noodles",
+   "Late-Night Restaurant & Dining",
+   "West Oakland",
+   "11",
+   "48000",
+   "723287",
+   "7.2"
+  ]
+ ],
+ "prgRows": 34,
+ "prgTail": [
+  [
+   "PRG-033",
+   "Darrin Davis Youth Community Events",
+   "POP-00021",
+   "West Oakland",
+   "youth",
+   "",
+   "active",
+   "youth program"
+  ],
+  [
+   "PRG-034",
+   "Darrin Davis Youth Community Events — Fruitvale",
+   "POP-00021",
+   "Fruitvale",
+   "youth",
+   "",
+   "active",
+   "youth program"
+  ]
+ ],
+ "bizIdHighWater": "301",
+ "civicStandStartCycle": "0",
+ "motions": [
+  {
+   "id": "INIT-921",
+   "name": "Rockridge Night Market",
+   "mold": "event",
+   "status": "resolved",
+   "stage": "",
+   "bizId": "",
+   "slots": "",
+   "total": "1000000",
+   "remaining": "1000000",
+   "lastDisburse": "",
+   "notes": "Cycle 121: its 2-Cycle run is over."
+  },
+  {
+   "id": "INIT-922",
+   "name": "Glenview Pocket Park",
+   "mold": "park",
+   "status": "resolved",
+   "stage": "",
+   "bizId": "",
+   "slots": "",
+   "total": "10000000",
+   "remaining": "10000000",
+   "lastDisburse": "",
+   "notes": "Cycle 121: its 2-Cycle run is over."
+  },
+  {
+   "id": "INIT-923",
+   "name": "Dimond Shopping Arcade",
+   "mold": "shopping",
+   "status": "resolved",
+   "stage": "",
+   "bizId": "",
+   "slots": "",
+   "total": "15000000",
+   "remaining": "15000000",
+   "lastDisburse": "",
+   "notes": "Cycle 121: its 2-Cycle run is over."
+  },
+  {
+   "id": "INIT-924",
+   "name": "Laurel School Wing",
+   "mold": "school",
+   "status": "resolved",
+   "stage": "",
+   "bizId": "",
+   "slots": "",
+   "total": "20000000",
+   "remaining": "20000000",
+   "lastDisburse": "",
+   "notes": "Cycle 121: its 2-Cycle run is over."
+  },
+  {
+   "id": "INIT-925",
+   "name": "Fruitvale Clinic",
+   "mold": "clinic",
+   "status": "resolved",
+   "stage": "",
+   "bizId": "",
+   "slots": "",
+   "total": "25000000",
+   "remaining": "25000000",
+   "lastDisburse": "",
+   "notes": "Cycle 121: its 2-Cycle run is over."
+  },
+  {
+   "id": "INIT-926",
+   "name": "West Oakland Homes",
+   "mold": "housing",
+   "status": "resolved",
+   "stage": "",
+   "bizId": "",
+   "slots": "",
+   "total": "40000000",
+   "remaining": "40000000",
+   "lastDisburse": "",
+   "notes": "Cycle 121: its 2-Cycle run is over."
+  },
+  {
+   "id": "INIT-927",
+   "name": "Temescal Walk-In Clinic",
+   "mold": "clinic",
+   "status": "resolved",
+   "stage": "",
+   "bizId": "",
+   "slots": "",
+   "total": "",
+   "remaining": "",
+   "lastDisburse": "",
+   "notes": "Cycle 121: its 2-Cycle run is over."
+  }
+ ],
+ "oari": {
+  "phase": "complete",
+  "stage": "Standing",
+  "remaining": "0",
+  "lastDisburse": "119",
+  "notes": "C119: operating budget exhausted — service ends unless the council renews it (was dispatch-live)"
+ }
+}

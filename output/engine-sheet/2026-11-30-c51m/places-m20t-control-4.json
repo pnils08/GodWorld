@@ -1,0 +1,79 @@
+{
+ "benchCycle": 122,
+ "bizRows": 292,
+ "bizTail": [
+  [
+   "BIZ-00298",
+   "Prescott Natural Foods",
+   "Natural Foods Grocery",
+   "West Oakland",
+   "4",
+   "42000",
+   "380143",
+   "6.4"
+  ],
+  [
+   "BIZ-00299",
+   "Crane & Brick Taproom",
+   "Taproom / Brewery",
+   "West Oakland",
+   "11",
+   "48000",
+   "723326",
+   "7.22"
+  ],
+  [
+   "BIZ-00300",
+   "Flatland Cycles",
+   "Bike Shop",
+   "West Oakland",
+   "4",
+   "42000",
+   "381399",
+   "6.21"
+  ],
+  [
+   "BIZ-00301",
+   "Yard Shift Noodles",
+   "Late-Night Restaurant & Dining",
+   "West Oakland",
+   "11",
+   "48000",
+   "723251",
+   "7.07"
+  ]
+ ],
+ "prgRows": 34,
+ "prgTail": [
+  [
+   "PRG-033",
+   "Darrin Davis Youth Community Events",
+   "POP-00021",
+   "West Oakland",
+   "youth",
+   "",
+   "active",
+   "youth program"
+  ],
+  [
+   "PRG-034",
+   "Darrin Davis Youth Community Events — Fruitvale",
+   "POP-00021",
+   "Fruitvale",
+   "youth",
+   "",
+   "active",
+   "youth program"
+  ]
+ ],
+ "bizIdHighWater": "301",
+ "civicStandStartCycle": "0",
+ "motions": [],
+ "oari": {
+  "phase": "dispatch-live",
+  "stage": "Standing",
+  "remaining": "9374999.94",
+  "lastDisburse": "122",
+  "notes": "C118: Expansion remains held; the published D3 Fruitvale briefing record and written next dates for the D5 audit and Baylight feasibility review remain unverified."
+ }
+}

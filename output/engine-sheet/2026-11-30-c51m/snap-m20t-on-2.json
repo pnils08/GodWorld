@@ -1,0 +1,3399 @@
+{
+ "label": "m20t-on-2",
+ "cycle": 120,
+ "mapCycle": 120,
+ "tracker": [
+  {
+   "InitiativeID": "INIT-001",
+   "Name": "West Oakland Stabilization Fund",
+   "Type": "vote",
+   "Status": "passed",
+   "Budget": "$28M",
+   "VoteRequirement": "6-3",
+   "VoteCycle": "78",
+   "Projection": "lean pass",
+   "LeadFaction": "OPP",
+   "OppositionFaction": "CRC",
+   "SwingVoter": "Ramon Vega",
+   "Outcome": "PASSED",
+   "SwingVoter2": "Leonard Tran",
+   "SwingVoter2Lean": "toss-up",
+   "Consequences": "Initiative approved. Implementation begins.",
+   "Notes": "Cycle 78: Passed 6-3. Ramon Vega voted yes. Leonard Tran voted no. (Elliott Crane voted yes remotely)",
+   "LastUpdated": "11/29/2026",
+   "AffectedNeighborhoods": "West Oakland",
+   "PolicyDomain": "economic",
+   "MayoralAction": "signed",
+   "MayoralActionCycle": "78",
+   "VetoReason": "",
+   "OverrideVoteCycle": "",
+   "OverrideOutcome": "",
+   "ImplementationPhase": "disbursement-active",
+   "MilestoneNotes": "C107: Downtown canvass deployment authorized alongside a disbursement review.\nC108: scope recorded as chartered — stabilization grants for long-tenure West Oakland residents priced out as the flats built out (the remnant the charter named), not hood-wide relief; 47 checks (~$4.2M) disbursed under Deputy Mayor Okoro’s authority C84–C90; authorization $28M, ~$23.8M remaining.\nC108: retag reversed — housing→economic (the C108 retag was engine-sheet error; the Fund is not a housing fund).\nC109 scope correction: the Fund serves West Oakland businesses and residents. The C107 'Downtown canvass' line and the C108 'residents only' reading are superseded.\nC109: tranche $400,000 released in West Oakland (2 household grants, $81,188). Downtown is outside the Fund's area — that is INIT-008, proposed, not voted.\nC110: Disbursement $400K approved; 23-day avg processing time achieved\nC111: Disbursement $400K approved; 23-day processing standard maintained.\nC112: Disbursement $400K approved; 23-day processing standard maintained; cumulative $5M+ disbursed\nC113: C112 audit published; $400K approved with charter scope preservation directive\nC114: $400K executed under the 23-day standard; closeout publication and charter renewal drafting directed with West Oakland business-and-resident scope intact.\nC115: C114 closeout publication ordered and charter renewal ordinance transmitted; business-and-resident scope and 23-day standard preserved pending council action.\nC116: Charter renewal kept on Council calendar; final action requires verified C114 closeout, business-and-resident scope and the 23-day standard.\nC117: Renewal support is contingent on verified C114 closeout and Council action; business-and-resident scope and the 23-day standard remain intact.\nC118: Charter-renewal consideration is held pending verified C114 closeout; business-and-resident scope and the 23-day standard remain intact; no new disbursement claimed.",
+   "NextScheduledAction": "Verify C114 closeout, then conduct Council charter-renewal consideration with scope and 23-day standard intact",
+   "NextActionCycle": "119",
+   "Proposer": "Avery Santana",
+   "ProposingOffice": "MAYOR-01",
+   "ProposedCycle": "",
+   "Stage": "Standing",
+   "StageBaseline": "",
+   "LastStageChangeCycle": "108",
+   "LastWorkCycle": "116",
+   "LastWorkSeat": "proj-stabilization-fund",
+   "PriorPhase": "",
+   "StageHold": "",
+   "BudgetTotal": "28000000",
+   "BudgetRemaining": "19000000",
+   "LastDisburseCycle": "120",
+   "OpensCycle": "",
+   "BizID": "BIZ-00094",
+   "OpenTrackedSlots": "0",
+   "RenewalVoteCycle": "",
+   "RenewalAmount": "",
+   "RenewalOutcome": "",
+   "RenewalCreditCycle": "",
+   "Ballots": "",
+   "Mold": ""
+  },
+  {
+   "InitiativeID": "INIT-002",
+   "Name": "Oakland Alternative Response Initiative",
+   "Type": "vote",
+   "Status": "passed",
+   "Budget": "$12.5M",
+   "VoteRequirement": "5-4",
+   "VoteCycle": "82",
+   "Projection": "toss-up",
+   "LeadFaction": "OPP",
+   "OppositionFaction": "CRC",
+   "SwingVoter": "Ramon Vega",
+   "Outcome": "PASSED",
+   "SwingVoter2": "Leonard Tran",
+   "SwingVoter2Lean": "toss-up",
+   "Consequences": "Initiative approved. Implementation begins.",
+   "Notes": "Cycle 82: Passed 5-4. Ramon Vega voted no. Leonard Tran voted yes.",
+   "LastUpdated": "11/29/2026",
+   "AffectedNeighborhoods": "West Oakland, Fruitvale, East Oakland",
+   "PolicyDomain": "safety",
+   "MayoralAction": "signed",
+   "MayoralActionCycle": "82",
+   "VetoReason": "",
+   "OverrideVoteCycle": "",
+   "OverrideOutcome": "",
+   "ImplementationPhase": "dispatch-live",
+   "MilestoneNotes": "C107: East Oakland dispatch protocol deployment authorized; District 1 evaluation continues.\nC109: Expanded to District 1 with evaluation metrics\nC112: Progress report accepted; D3 condition added for district-level data breakdown and community briefing before expansion\nC113: Progress report published; D3 Fruitvale briefing directed with Fruitvale data and Baylight feasibility review\nC114: D3 Fruitvale briefing and D5 audit directed; Fruitvale data and Baylight feasibility review docketed, with expansion held until after briefing.\nC115: D3 Fruitvale briefing execution and documentation required; expansion held, with D5 audit and Baylight feasibility review still incomplete.\nC116: D3 Fruitvale briefing execution and publication directed; expansion held pending community documentation, D5 audit and Baylight feasibility review.\nC117: Expansion remains held pending a published D3 Fruitvale briefing record and written next dates for the D5 audit and Baylight feasibility review.\nC118: Expansion remains held; the published D3 Fruitvale briefing record and written next dates for the D5 audit and Baylight feasibility review remain unverified.\nC119: its own budget is spent — the city carries it from here, about $240385 a Cycle",
+   "NextScheduledAction": "Publish the D3 Fruitvale briefing record and file written dates for the D5 audit and Baylight feasibility review",
+   "NextActionCycle": "119",
+   "Proposer": "Avery Santana",
+   "ProposingOffice": "MAYOR-01",
+   "ProposedCycle": "",
+   "Stage": "Standing",
+   "StageBaseline": "",
+   "LastStageChangeCycle": "108",
+   "LastWorkCycle": "118",
+   "LastWorkSeat": "civic-office-council-d5",
+   "PriorPhase": "",
+   "StageHold": "",
+   "BudgetTotal": "12500000",
+   "BudgetRemaining": "0",
+   "LastDisburseCycle": "120",
+   "OpensCycle": "",
+   "BizID": "BIZ-00095",
+   "OpenTrackedSlots": "0",
+   "RenewalVoteCycle": "",
+   "RenewalAmount": "",
+   "RenewalOutcome": "",
+   "RenewalCreditCycle": "",
+   "Ballots": "",
+   "Mold": ""
+  },
+  {
+   "InitiativeID": "INIT-003",
+   "Name": "Fruitvale Transit Hub Phase II — Visioning",
+   "Type": "visioning",
+   "Status": "passed",
+   "Budget": "$230M",
+   "VoteRequirement": "",
+   "VoteCycle": "86",
+   "Projection": "uncertain",
+   "LeadFaction": "OPP",
+   "OppositionFaction": "",
+   "SwingVoter": "",
+   "Outcome": "COMPLETED",
+   "SwingVoter2": "",
+   "SwingVoter2Lean": "",
+   "Consequences": "Community input gathered. Next phase: formal proposal.",
+   "Notes": "[ENGINE-CLOCK n=1 from=C120] Cycle 86: Visioning phase concluded. Input documented.\nCycle 94: Vote scheduled C94 (visioning-complete + vote-ready phase transition; was VoteCycle=86).\nCycle 94: Visioning phase concluded. Input documented.",
+   "LastUpdated": "12/1/2026",
+   "AffectedNeighborhoods": "Fruitvale",
+   "PolicyDomain": "transit",
+   "MayoralAction": "none",
+   "MayoralActionCycle": "",
+   "VetoReason": "",
+   "OverrideVoteCycle": "",
+   "OverrideOutcome": "",
+   "ImplementationPhase": "stalled",
+   "MilestoneNotes": "C107: Merchant covenants executed, design RFP published with community-informed requirements\nC109: Mayer & Associates contracted with community oversight provisions\nC110: Preliminary schematics review authorized; Mayer & Associates contracted with community oversight\nC111: Advanced from visioning to design-phase; schematics delivery mandated Cycle 114.\nC111 correction: the council authorized Phase II at C86 ($230M budget, visioning framework binding, design consultant RFP to follow; projected 6-3). The C108 \"no council passage on record\" line was wrong. Vote restored at C86; no stage.\nC114: Preliminary schematics delivery and documented Fruitvale community review directed; further design advancement awaits a public comment-and-response record.\nC115: Schematics delivery and documented Fruitvale review required; further design advancement awaits a public comment-and-response record.\nC117: Further design advancement is held; preliminary schematics and a documented Fruitvale public comment-and-response record are not evidenced in the packet.\nC118: Further design advancement is held and the project is recorded stalled; preliminary schematics and the Fruitvale comment-and-response record remain unevidenced.",
+   "NextScheduledAction": "Deliver preliminary schematics and publish the documented Fruitvale public comment-and-response record",
+   "NextActionCycle": "121",
+   "Proposer": "Avery Santana",
+   "ProposingOffice": "MAYOR-01",
+   "ProposedCycle": "",
+   "Stage": "",
+   "StageBaseline": "",
+   "LastStageChangeCycle": "108",
+   "LastWorkCycle": "115",
+   "LastWorkSeat": "proj-transit-hub",
+   "PriorPhase": "",
+   "StageHold": "",
+   "BudgetTotal": "230000000",
+   "BudgetRemaining": "230000000",
+   "LastDisburseCycle": "",
+   "OpensCycle": "",
+   "BizID": "BIZ-00096",
+   "OpenTrackedSlots": "",
+   "RenewalVoteCycle": "",
+   "RenewalAmount": "",
+   "RenewalOutcome": "",
+   "RenewalCreditCycle": "",
+   "Ballots": "",
+   "Mold": ""
+  },
+  {
+   "InitiativeID": "INIT-005",
+   "Name": "Temescal Community Health Center",
+   "Type": "vote",
+   "Status": "passed",
+   "Budget": "$45M",
+   "VoteRequirement": "5-4",
+   "VoteCycle": "80",
+   "Projection": "likely pass",
+   "LeadFaction": "OPP",
+   "OppositionFaction": "CRC",
+   "SwingVoter": "Ramon Vega",
+   "Outcome": "PASSED",
+   "SwingVoter2": "Leonard Tran",
+   "SwingVoter2Lean": "toss-up",
+   "Consequences": "Initiative approved. Implementation begins.",
+   "Notes": "Cycle 80: Passed 6-2. Ramon Vega voted yes. Leonard Tran voted yes. (Elliott Crane absent)",
+   "LastUpdated": "11/29/2026",
+   "AffectedNeighborhoods": "Temescal",
+   "PolicyDomain": "health",
+   "MayoralAction": "signed",
+   "MayoralActionCycle": "80",
+   "VetoReason": "",
+   "OverrideVoteCycle": "",
+   "OverrideOutcome": "",
+   "ImplementationPhase": "operational",
+   "MilestoneNotes": "C107: MEP rough-ins completed, utility inspections certified ahead of schedule\nC109: opened — construction complete, open to the public.\nC109: Opened ahead of schedule, $1.2M under budget\nC111: Implemented pre-opening clinical intake workflow audits and expenditure reconciliations per D7 directive\nC112: Adopted D7 utilization audit benchmarks as standing procedure; first reporting cycle scheduled with public-data commitment.\nC113: First utilization audit filed to D7 and public portal\nC115: Q2 intake audit filed as standing schedule to HCAI + Council Clerk; merchant-clinic verification walkthrough at Telegraph & 47th institutionalized.\nC116: Q3 intake audit filing and Telegraph & 47th merchant walkthrough required before operational oversight is certified.\nC117: Oversight certification is withheld pending verified Q3 HCAI/Clerk filing and a documented Telegraph & 47th merchant walkthrough; operations continue.\nC118: Operations continue; oversight certification remains withheld pending verified Q3 HCAI/Clerk filings and a documented Telegraph & 47th merchant walkthrough.",
+   "NextScheduledAction": "Verify Q3 intake-audit filings with HCAI and the Council Clerk and document the Telegraph & 47th merchant walkthrough",
+   "NextActionCycle": "119",
+   "Proposer": "Avery Santana",
+   "ProposingOffice": "MAYOR-01",
+   "ProposedCycle": "",
+   "Stage": "Delivering",
+   "StageBaseline": "{\"v\":1,\"origin\":\"conversion\",\"cycle\":108,\"captureCycle\":109,\"tab\":\"Neighborhood_Demographics\",\"columns\":[\"Sick\"],\"scope\":\"hood\",\"direction\":\"down\",\"cityN\":22,\"city\":[\"Adams Point\",\"Baylight District\",\"Brooklyn\",\"Chinatown\",\"Dimond\",\"Downtown\",\"East Oakland\",\"Eastlake\",\"Fruitvale\",\"Glenview\",\"Grand Lake\",\"Ivy Hill\",\"Jack London\",\"KONO\",\"Lake Merritt\",\"Laurel\",\"Piedmont Ave\",\"Rockridge\",\"San Antonio\",\"Temescal\",\"Uptown\",\"West Oakland\"],\"keys\":{\"Temescal\":{\"Sick\":111}},\"cityMiddle\":{\"Sick\":96.5}}",
+   "LastStageChangeCycle": "114",
+   "LastWorkCycle": "118",
+   "LastWorkSeat": "civic-office-council-d7",
+   "PriorPhase": "",
+   "StageHold": "{\"v\":1,\"obs\":119,\"up\":0,\"down\":0,\"first\":114,\"regressed\":0,\"m\":0.1,\"r\":0.5,\"st\":0}",
+   "BudgetTotal": "45000000",
+   "BudgetRemaining": "14192307.65",
+   "LastDisburseCycle": "120",
+   "OpensCycle": "88",
+   "BizID": "BIZ-00097",
+   "OpenTrackedSlots": "0",
+   "RenewalVoteCycle": "",
+   "RenewalAmount": "",
+   "RenewalOutcome": "",
+   "RenewalCreditCycle": "",
+   "Ballots": "",
+   "Mold": ""
+  },
+  {
+   "InitiativeID": "INIT-006",
+   "Name": "Baylight District — Final Council Vote",
+   "Type": "vote",
+   "Status": "passed",
+   "Budget": "$2.1B",
+   "VoteRequirement": "5-4",
+   "VoteCycle": "83",
+   "Projection": "likely pass",
+   "LeadFaction": "OPP",
+   "OppositionFaction": "CRC",
+   "SwingVoter": "Ramon Vega",
+   "Outcome": "PASSED",
+   "SwingVoter2": "Leonard Tran",
+   "SwingVoter2Lean": "lean-yes",
+   "Consequences": "Initiative approved. Implementation begins.",
+   "Notes": "[ENGINE-CLOCK n=1 from=C120] Cycle 83: Passed 6-3. Denise Carter voted yes. Rose Delgado voted yes. Janae Rivers voted yes. Terrence Mobley voted yes. Elliott Crane voted no. Warren Ashford voted no. Nina Chen voted no. Ramon Vega voted yes. Leonard Tran voted yes.",
+   "LastUpdated": "12/1/2026",
+   "AffectedNeighborhoods": "Jack London, Downtown",
+   "PolicyDomain": "sports",
+   "MayoralAction": "signed",
+   "MayoralActionCycle": "83",
+   "VetoReason": "",
+   "OverrideVoteCycle": "",
+   "OverrideOutcome": "",
+   "ImplementationPhase": "construction-active",
+   "MilestoneNotes": "C107: Construction contracts executed; site preparation mobilization begins\nC109: Phase II remediation commenced with independent oversight\nC110: Soil test verification complete; Phase II remediation proceeds with independent oversight\nC111: Construction milestone review scheduled for Cycle 115; remediation proceeds with oversight.\nC112: Independent oversight verified; remediation continues; construction milestone review held for C115\nC113: Phase II remediation on schedule with independent oversight; 48hr construction hotline live; dust control active on haul routes; Jack London workforce coordination meeting set pre-C115 review.\nC114: C115 evidence file assembled — independent remediation verification, hotline/dust records, Jack London workforce results; no milestone declared passed\nC115: Evidence-file milestone review ordered; no construction milestone pass declared, and remediation, hotline, dust-control, and workforce oversight continue.\nC117: No construction milestone pass is declared; the evidence-file review must be published while remediation, hotline, dust and workforce oversight continue.\nC118: No construction milestone pass is declared; the evidence-file review must be published while remediation, hotline, dust-control and workforce oversight continue.",
+   "NextScheduledAction": "Conduct and publish the construction milestone review against the assembled evidence file without presuming a pass",
+   "NextActionCycle": "121",
+   "Proposer": "Avery Santana",
+   "ProposingOffice": "MAYOR-01",
+   "ProposedCycle": "",
+   "Stage": "",
+   "StageBaseline": "",
+   "LastStageChangeCycle": "",
+   "LastWorkCycle": "115",
+   "LastWorkSeat": "civic-office-council-d2, proj-baylight",
+   "PriorPhase": "",
+   "StageHold": "",
+   "BudgetTotal": "2100000000",
+   "BudgetRemaining": "2100000000",
+   "LastDisburseCycle": "",
+   "OpensCycle": "",
+   "BizID": "",
+   "OpenTrackedSlots": "",
+   "RenewalVoteCycle": "",
+   "RenewalAmount": "",
+   "RenewalOutcome": "",
+   "RenewalCreditCycle": "",
+   "Ballots": "",
+   "Mold": ""
+  },
+  {
+   "InitiativeID": "INIT-007",
+   "Name": "Oakland Youth Apprenticeship Pipeline",
+   "Type": "program",
+   "Status": "passed",
+   "Budget": "$12.5M",
+   "VoteRequirement": "",
+   "VoteCycle": "",
+   "Projection": "",
+   "LeadFaction": "OPP",
+   "OppositionFaction": "",
+   "SwingVoter": "",
+   "Outcome": "",
+   "SwingVoter2": "",
+   "SwingVoter2Lean": "",
+   "Consequences": "Workforce program announced C73 as part of Baylight CBA package. Not a standalone council vote.",
+   "Notes": "[ENGINE-CLOCK n=3 from=C109] Announced C73 Baylight supplemental. Luis Navarro feature. 3 tracks, 8 trades, 400+ Baylight placements by Year 3. No coverage since C73 — 12-cycle gap. Multiple milestones (Oakland City Schools MOU C76, Oakland Community College District MOU C78, budget allocation C80, A's commitment C83) unverified.",
+   "LastUpdated": "11/29/2026",
+   "AffectedNeighborhoods": "West Oakland, East Oakland, Fruitvale",
+   "PolicyDomain": "workforce",
+   "MayoralAction": "none",
+   "MayoralActionCycle": "",
+   "VetoReason": "",
+   "OverrideVoteCycle": "",
+   "OverrideOutcome": "",
+   "ImplementationPhase": "stalled",
+   "MilestoneNotes": "C107: Public town hall enrollment event convened; applicant intake operational with cohort placement targets established.\nC111: First cohort placement report mandated for Cycle 112; implementation accountability enforced.\nC113: First cohort placement report published; accountability review directed\nC114: Placement-gap analysis and adjustment plan directed for publication, with explicit West Oakland and Fruitvale review.\nC115: Placement-gap analysis and adjustment plan required for publication with explicit West Oakland and Fruitvale review; implementation continues.\nC116: Recorded stalled pending publication of the placement-gap analysis and adjustment plan, including West Oakland and Fruitvale review.\nC117: Stalled pending publication of the placement-gap analysis and adjustment plan, with explicit West Oakland and Fruitvale review and a next reporting checkpoint.\nC118: INIT-007 remains stalled; the publishing office is unresolved in the supplied record, and separate West Oakland and Fruitvale gap-analysis submissions are still required.",
+   "NextScheduledAction": "Confirm the publishing office; publish the gap analysis and adjustment plan with district reviews, owners, dates and next checkpoint",
+   "NextActionCycle": "119",
+   "Proposer": "Avery Santana",
+   "ProposingOffice": "MAYOR-01",
+   "ProposedCycle": "",
+   "Stage": "",
+   "StageBaseline": "",
+   "LastStageChangeCycle": "",
+   "LastWorkCycle": "118",
+   "LastWorkSeat": "civic-office-council-d1, civic-office-council-d5",
+   "PriorPhase": "",
+   "StageHold": "",
+   "BudgetTotal": "12500000",
+   "BudgetRemaining": "12500000",
+   "LastDisburseCycle": "",
+   "OpensCycle": "",
+   "BizID": "BIZ-00098",
+   "OpenTrackedSlots": "",
+   "RenewalVoteCycle": "",
+   "RenewalAmount": "",
+   "RenewalOutcome": "",
+   "RenewalCreditCycle": "",
+   "Ballots": "",
+   "Mold": ""
+  },
+  {
+   "InitiativeID": "INIT-008",
+   "Name": "Downtown Economic Revitalization",
+   "Type": "vote",
+   "Status": "proposed",
+   "Budget": "$15M",
+   "VoteRequirement": "",
+   "VoteCycle": "",
+   "Projection": "",
+   "LeadFaction": "IND",
+   "OppositionFaction": "",
+   "SwingVoter": "",
+   "Outcome": "",
+   "SwingVoter2": "",
+   "SwingVoter2Lean": "",
+   "Consequences": "",
+   "Notes": "economic imbalance",
+   "LastUpdated": "11/29/2026",
+   "AffectedNeighborhoods": "Downtown",
+   "PolicyDomain": "economic",
+   "MayoralAction": "none",
+   "MayoralActionCycle": "",
+   "VetoReason": "",
+   "OverrideVoteCycle": "",
+   "OverrideOutcome": "",
+   "ImplementationPhase": "stalled",
+   "MilestoneNotes": "C110: Ordinance filed with City Clerk; $15M authorization pending council\nC111: Emergency Economic Development Committee hearing called for Cycle 112.\nC112: Emergency Economic Development Committee hearing convened; Ashford benchmarks attached; Uptown track committed for C114\nC113: Emergency committee convened; Uptown track committed for C114 with concrete timeline\nC117: Uptown planning execution is not evidenced; INIT-008 is stalled, with the $15M authorization still pending Council and no implementation claimed.\nC118: INIT-008 is stalled; Uptown planning is unevidenced, the $15M authorization remains pending, and no implementation is claimed.",
+   "NextScheduledAction": "Publish Uptown stabilization planning with timeline, benchmarks and Economic Development Committee record",
+   "NextActionCycle": "119",
+   "Proposer": "Leonard Tran",
+   "ProposingOffice": "COUNCIL-D2",
+   "ProposedCycle": "108",
+   "Stage": "Proposed",
+   "StageBaseline": "",
+   "LastStageChangeCycle": "",
+   "LastWorkCycle": "",
+   "LastWorkSeat": "",
+   "PriorPhase": "",
+   "StageHold": "",
+   "BudgetTotal": "15000000",
+   "BudgetRemaining": "15000000",
+   "LastDisburseCycle": "",
+   "OpensCycle": "",
+   "BizID": "",
+   "OpenTrackedSlots": "",
+   "RenewalVoteCycle": "",
+   "RenewalAmount": "",
+   "RenewalOutcome": "",
+   "RenewalCreditCycle": "",
+   "Ballots": "",
+   "Mold": ""
+  },
+  {
+   "InitiativeID": "INIT-009",
+   "Name": "Commercial Stabilization for Grand Lake",
+   "Type": "vote",
+   "Status": "passed",
+   "Budget": "$2.5M",
+   "VoteRequirement": "",
+   "VoteCycle": "118",
+   "Projection": "",
+   "LeadFaction": "IND",
+   "OppositionFaction": "",
+   "SwingVoter": "",
+   "Outcome": "PASSED",
+   "SwingVoter2": "",
+   "SwingVoter2Lean": "",
+   "Consequences": "Initiative approved. Implementation begins.",
+   "Notes": "Proposed by Leonard Tran in C109 — neighborhood math-imbalance flag on Grand Lake retail.\nCycle 118: Passed 5-4. Leonard Tran voted yes. Ramon Vega voted yes. Elliott Crane voted no. Warren Ashford voted no. Nina Chen voted no. Denise Carter voted yes. Rose Delgado voted no. Janae Rivers voted yes. Terrence Mobley voted yes.",
+   "LastUpdated": "11/29/2026",
+   "AffectedNeighborhoods": "Grand Lake",
+   "PolicyDomain": "economic",
+   "MayoralAction": "signed",
+   "MayoralActionCycle": "118",
+   "VetoReason": "",
+   "OverrideVoteCycle": "",
+   "OverrideOutcome": "",
+   "ImplementationPhase": "vote-scheduled",
+   "MilestoneNotes": "C111: Referred to Economic Development Committee with mandatory milestone reporting and audit criteria.\nC112: Advanced to Economic Development Committee with mandatory milestones and audit protocols per Chen/Vega conditions\nC113: Advanced to full council with Chen/Vega milestone and audit conditions\nC114: Mayor backed YES and requested a recorded full-council decision with all Chen-Vega milestone and audit conditions intact.\nC115: Recorded full-council decision scheduled with Chen-Vega milestone and audit conditions intact; no vote outcome claimed.\nC116: Full-council decision remains vote-scheduled; certified Clerk roll call required with all Chen-Vega conditions and no outcome claimed.\nC117: Mayor backs YES with all Chen-Vega conditions; no Clerk-certified roll call or outcome is in the packet, and no enactment is claimed.\nC118: Mayor backs YES with all Chen–Vega conditions; no roll-call outcome or enactment is claimed pending a Clerk-certified full-council result.",
+   "NextScheduledAction": "Hold and Clerk-certify the full-council roll call with all Chen–Vega conditions",
+   "NextActionCycle": "119",
+   "Proposer": "Leonard Tran",
+   "ProposingOffice": "COUNCIL-D2",
+   "ProposedCycle": "110",
+   "Stage": "Funded",
+   "StageBaseline": "",
+   "LastStageChangeCycle": "118",
+   "LastWorkCycle": "",
+   "LastWorkSeat": "",
+   "PriorPhase": "",
+   "StageHold": "",
+   "BudgetTotal": "2500000",
+   "BudgetRemaining": "2500000",
+   "LastDisburseCycle": "",
+   "OpensCycle": "",
+   "BizID": "",
+   "OpenTrackedSlots": "",
+   "RenewalVoteCycle": "",
+   "RenewalAmount": "",
+   "RenewalOutcome": "",
+   "RenewalCreditCycle": "",
+   "Ballots": "",
+   "Mold": ""
+  },
+  {
+   "InitiativeID": "INIT-010",
+   "Name": "West Oakland Tenant Defense Fund",
+   "Type": "vote",
+   "Status": "passed",
+   "Budget": "$4.2M",
+   "VoteRequirement": "",
+   "VoteCycle": "112",
+   "Projection": "",
+   "LeadFaction": "OPP",
+   "OppositionFaction": "",
+   "SwingVoter": "",
+   "Outcome": "PASSED",
+   "SwingVoter2": "",
+   "SwingVoter2Lean": "",
+   "Consequences": "Initiative approved. Implementation begins.",
+   "Notes": "Proposed by Denise Carter in C109 — eviction filings outpacing Stabilization Fund relief.\nCycle 112: Passed 6-3. Denise Carter voted yes. Rose Delgado voted yes. Janae Rivers voted yes. Terrence Mobley voted yes. Elliott Crane voted no. Warren Ashford voted no. Nina Chen voted no. Leonard Tran voted yes. Ramon Vega voted yes.",
+   "LastUpdated": "11/29/2026",
+   "AffectedNeighborhoods": "West Oakland",
+   "PolicyDomain": "economic",
+   "MayoralAction": "signed",
+   "MayoralActionCycle": "112",
+   "VetoReason": "",
+   "OverrideVoteCycle": "",
+   "OverrideOutcome": "",
+   "ImplementationPhase": "operational",
+   "MilestoneNotes": "C111: Referred to Housing and Community Development Committee with legal support analysis.\nC114: Committee directed to publish its legal-support analysis and record a decision on the $4.2M tenant-defense proposal.\nC115: Recorded committee decision scheduled; legal-support analysis must be published before the vote, with no outcome claimed in advance.\nC116: Legal-support analysis must precede the committee vote; no decision or funding outcome claimed pending a Clerk-recorded result.\nC116 correction: the fund passed 6-3 at C112 and was signed; the legal-support analysis publishes as implementation work, and no committee decision is pending.\nC117: C112 6-3 passage and signing control; no committee revote is pending, and legal-analysis publication and intake opening remain unverified.\nC118: C112 6–3 passage and signing control; no revote is pending, and legal-analysis publication plus documented tenant-defense intake opening remain unverified.",
+   "NextScheduledAction": "Publish the legal-support analysis and document tenant-defense intake opening, date and public access information",
+   "NextActionCycle": "119",
+   "Proposer": "Denise Carter",
+   "ProposingOffice": "COUNCIL-D1",
+   "ProposedCycle": "110",
+   "Stage": "Standing",
+   "StageBaseline": "",
+   "LastStageChangeCycle": "113",
+   "LastWorkCycle": "115",
+   "LastWorkSeat": "civic-office-council-d1",
+   "PriorPhase": "",
+   "StageHold": "",
+   "BudgetTotal": "4200000",
+   "BudgetRemaining": "3876923.08",
+   "LastDisburseCycle": "120",
+   "OpensCycle": "",
+   "BizID": "",
+   "OpenTrackedSlots": "",
+   "RenewalVoteCycle": "",
+   "RenewalAmount": "",
+   "RenewalOutcome": "",
+   "RenewalCreditCycle": "",
+   "Ballots": "",
+   "Mold": ""
+  },
+  {
+   "InitiativeID": "INIT-011",
+   "Name": "Ivy Hill Revitalization Initiative",
+   "Type": "vote",
+   "Status": "proposed",
+   "Budget": "$2.5M",
+   "VoteRequirement": "",
+   "VoteCycle": "",
+   "Projection": "",
+   "LeadFaction": "IND",
+   "OppositionFaction": "",
+   "SwingVoter": "",
+   "Outcome": "",
+   "SwingVoter2": "",
+   "SwingVoter2Lean": "",
+   "Consequences": "",
+   "Notes": "Commercial contraction and public safety concerns in Ivy Hill",
+   "LastUpdated": "11/29/2026",
+   "AffectedNeighborhoods": "Ivy Hill",
+   "PolicyDomain": "economic",
+   "MayoralAction": "none",
+   "MayoralActionCycle": "",
+   "VetoReason": "",
+   "OverrideVoteCycle": "",
+   "OverrideOutcome": "",
+   "ImplementationPhase": "legislation-filed",
+   "MilestoneNotes": "C113: Legislative ordinance filed; INIT-012 paired filing\nC117: Mayor backs committee referral and hearing on the C113-filed ordinance; no completed referral or hearing is evidenced, and records stay separate.\nC118: Committee referral and hearing on the C113 INIT-011 ordinance remain unevidenced; separate records are required for INIT-013 and INIT-014.",
+   "NextScheduledAction": "Complete the committee referral and hearing on INIT-011 while preserving separate INIT-013 and INIT-014 records",
+   "NextActionCycle": "119",
+   "Proposer": "Ramon Vega",
+   "ProposingOffice": "COUNCIL-D4",
+   "ProposedCycle": "111",
+   "Stage": "Proposed",
+   "StageBaseline": "",
+   "LastStageChangeCycle": "",
+   "LastWorkCycle": "",
+   "LastWorkSeat": "",
+   "PriorPhase": "",
+   "StageHold": "",
+   "BudgetTotal": "2500000",
+   "BudgetRemaining": "2500000",
+   "LastDisburseCycle": "",
+   "OpensCycle": "",
+   "BizID": "",
+   "OpenTrackedSlots": "",
+   "RenewalVoteCycle": "",
+   "RenewalAmount": "",
+   "RenewalOutcome": "",
+   "RenewalCreditCycle": "",
+   "Ballots": "",
+   "Mold": ""
+  },
+  {
+   "InitiativeID": "INIT-012",
+   "Name": "Dimond Revitalization Initiative",
+   "Type": "vote",
+   "Status": "proposed",
+   "Budget": "$2.5M",
+   "VoteRequirement": "",
+   "VoteCycle": "",
+   "Projection": "",
+   "LeadFaction": "IND",
+   "OppositionFaction": "",
+   "SwingVoter": "",
+   "Outcome": "",
+   "SwingVoter2": "",
+   "SwingVoter2Lean": "",
+   "Consequences": "",
+   "Notes": "Commercial contraction and public safety concerns in Dimond",
+   "LastUpdated": "11/19/2026",
+   "AffectedNeighborhoods": "Dimond",
+   "PolicyDomain": "economic",
+   "MayoralAction": "none",
+   "MayoralActionCycle": "",
+   "VetoReason": "",
+   "OverrideVoteCycle": "",
+   "OverrideOutcome": "",
+   "ImplementationPhase": "announced",
+   "MilestoneNotes": "",
+   "NextScheduledAction": "File legislation",
+   "NextActionCycle": "117",
+   "Proposer": "Ramon Vega",
+   "ProposingOffice": "COUNCIL-D4",
+   "ProposedCycle": "112",
+   "Stage": "Proposed",
+   "StageBaseline": "",
+   "LastStageChangeCycle": "",
+   "LastWorkCycle": "",
+   "LastWorkSeat": "",
+   "PriorPhase": "",
+   "StageHold": "",
+   "BudgetTotal": "2500000",
+   "BudgetRemaining": "2500000",
+   "LastDisburseCycle": "",
+   "OpensCycle": "",
+   "BizID": "",
+   "OpenTrackedSlots": "",
+   "RenewalVoteCycle": "",
+   "RenewalAmount": "",
+   "RenewalOutcome": "",
+   "RenewalCreditCycle": "",
+   "Ballots": "",
+   "Mold": ""
+  },
+  {
+   "InitiativeID": "INIT-013",
+   "Name": "Ivy Hill Community Revitalization",
+   "Type": "vote",
+   "Status": "proposed",
+   "Budget": "$2M",
+   "VoteRequirement": "",
+   "VoteCycle": "",
+   "Projection": "",
+   "LeadFaction": "IND",
+   "OppositionFaction": "",
+   "SwingVoter": "",
+   "Outcome": "",
+   "SwingVoter2": "",
+   "SwingVoter2Lean": "",
+   "Consequences": "",
+   "Notes": "addressing decay momentum and crime index",
+   "LastUpdated": "11/29/2026",
+   "AffectedNeighborhoods": "Ivy Hill",
+   "PolicyDomain": "safety",
+   "MayoralAction": "none",
+   "MayoralActionCycle": "",
+   "VetoReason": "",
+   "OverrideVoteCycle": "",
+   "OverrideOutcome": "",
+   "ImplementationPhase": "stalled",
+   "MilestoneNotes": "C117: No verified filing or nonduplication record is supplied; INIT-013 is stalled pending a distinct scope and separation from INIT-011 and INIT-014.\nC118: INIT-013 remains stalled and filing is held pending a distinct scope and nonduplication record separating it from INIT-011 and INIT-014.",
+   "NextScheduledAction": "Publish a distinct scope and nonduplication record before seeking any Clerk-verified filing",
+   "NextActionCycle": "119",
+   "Proposer": "Ramon Vega",
+   "ProposingOffice": "COUNCIL-D4",
+   "ProposedCycle": "113",
+   "Stage": "Proposed",
+   "StageBaseline": "",
+   "LastStageChangeCycle": "",
+   "LastWorkCycle": "",
+   "LastWorkSeat": "",
+   "PriorPhase": "",
+   "StageHold": "",
+   "BudgetTotal": "2000000",
+   "BudgetRemaining": "2000000",
+   "LastDisburseCycle": "",
+   "OpensCycle": "",
+   "BizID": "",
+   "OpenTrackedSlots": "",
+   "RenewalVoteCycle": "",
+   "RenewalAmount": "",
+   "RenewalOutcome": "",
+   "RenewalCreditCycle": "",
+   "Ballots": "",
+   "Mold": ""
+  },
+  {
+   "InitiativeID": "INIT-014",
+   "Name": "Ivy Hill Community Support Initiative",
+   "Type": "vote",
+   "Status": "proposed",
+   "Budget": "$2.5M",
+   "VoteRequirement": "",
+   "VoteCycle": "",
+   "Projection": "",
+   "LeadFaction": "IND",
+   "OppositionFaction": "",
+   "SwingVoter": "",
+   "Outcome": "",
+   "SwingVoter2": "",
+   "SwingVoter2Lean": "",
+   "Consequences": "",
+   "Notes": "Ivy Hill is showing signs of decay momentum and increased crime index, requiring immediate community support and targeted investment.",
+   "LastUpdated": "46345",
+   "AffectedNeighborhoods": "Ivy Hill",
+   "PolicyDomain": "safety",
+   "MayoralAction": "none",
+   "MayoralActionCycle": "",
+   "VetoReason": "",
+   "OverrideVoteCycle": "",
+   "OverrideOutcome": "",
+   "ImplementationPhase": "vote-scheduled",
+   "MilestoneNotes": "C115: Legislation filed on current Ivy Hill evidence—low crime, slow trade, and soured mood—with no manufactured emergency premise.",
+   "NextScheduledAction": "Council review of the filed INIT-014 legislation",
+   "NextActionCycle": "117",
+   "Proposer": "Ramon Vega",
+   "ProposingOffice": "COUNCIL-D4",
+   "ProposedCycle": "114",
+   "Stage": "Proposed",
+   "StageBaseline": "",
+   "LastStageChangeCycle": "",
+   "LastWorkCycle": "",
+   "LastWorkSeat": "",
+   "PriorPhase": "",
+   "StageHold": "",
+   "BudgetTotal": "2500000",
+   "BudgetRemaining": "2500000",
+   "LastDisburseCycle": "",
+   "OpensCycle": "",
+   "BizID": "",
+   "OpenTrackedSlots": "",
+   "RenewalVoteCycle": "",
+   "RenewalAmount": "",
+   "RenewalOutcome": "",
+   "RenewalCreditCycle": "",
+   "Ballots": "",
+   "Mold": ""
+  },
+  {
+   "InitiativeID": "INIT-015",
+   "Name": "Laurel Neighborhood Patch and Clean-Up",
+   "Type": "vote",
+   "Status": "proposed",
+   "Budget": "$6M",
+   "VoteRequirement": "",
+   "VoteCycle": "",
+   "Projection": "",
+   "LeadFaction": "OPP",
+   "OppositionFaction": "",
+   "SwingVoter": "",
+   "Outcome": "",
+   "SwingVoter2": "",
+   "SwingVoter2Lean": "",
+   "Consequences": "",
+   "Notes": "Targeted street-level repair and cleanup work in Laurel — fixing the visible conditions that erode confidence and sending the message that this district is not being left behind. Covers patching, miss",
+   "LastUpdated": "46348",
+   "AffectedNeighborhoods": "Laurel",
+   "PolicyDomain": "environment",
+   "MayoralAction": "none",
+   "MayoralActionCycle": "",
+   "VetoReason": "",
+   "OverrideVoteCycle": "",
+   "OverrideOutcome": "",
+   "ImplementationPhase": "announced",
+   "MilestoneNotes": "C116: Legislation-filing deadline missed; INIT-015 remains announced pending scope, outreach and Clerk-verified filing.\nC117: Scope, outreach and Clerk-verified filing are not evidenced; INIT-015 stays announced, with no authorization or implementation claimed.",
+   "NextScheduledAction": "Complete scope and outreach, then obtain a Clerk-verified filing reference",
+   "NextActionCycle": "118",
+   "Proposer": "Terrence Mobley",
+   "ProposingOffice": "COUNCIL-D9",
+   "ProposedCycle": "115",
+   "Stage": "Proposed",
+   "StageBaseline": "",
+   "LastStageChangeCycle": "",
+   "LastWorkCycle": "117",
+   "LastWorkSeat": "civic-office-council-d9",
+   "PriorPhase": "",
+   "StageHold": "",
+   "BudgetTotal": "6000000",
+   "BudgetRemaining": "6000000",
+   "LastDisburseCycle": "",
+   "OpensCycle": "",
+   "BizID": "",
+   "OpenTrackedSlots": "",
+   "RenewalVoteCycle": "",
+   "RenewalAmount": "",
+   "RenewalOutcome": "",
+   "RenewalCreditCycle": "",
+   "Ballots": "",
+   "Mold": ""
+  },
+  {
+   "InitiativeID": "INIT-921",
+   "Name": "Rockridge Night Market",
+   "Type": "motion",
+   "Status": "passed",
+   "Budget": "",
+   "VoteRequirement": "",
+   "VoteCycle": "119",
+   "Projection": "",
+   "LeadFaction": "",
+   "OppositionFaction": "",
+   "SwingVoter": "",
+   "Outcome": "PASSED",
+   "SwingVoter2": "",
+   "SwingVoter2Lean": "",
+   "Consequences": "",
+   "Notes": "BENCH motion (civic.51 M20).\nCycle 119: Passed 5-4. D1 yes, D2 yes, D3 yes, D4 yes, D5 yes, D6 no, D7 no, D8 no, D9 no.",
+   "LastUpdated": "12/1/2026",
+   "AffectedNeighborhoods": "Rockridge",
+   "PolicyDomain": "",
+   "MayoralAction": "",
+   "MayoralActionCycle": "",
+   "VetoReason": "",
+   "OverrideVoteCycle": "",
+   "OverrideOutcome": "",
+   "ImplementationPhase": "",
+   "MilestoneNotes": "",
+   "NextScheduledAction": "",
+   "NextActionCycle": "",
+   "Proposer": "",
+   "ProposingOffice": "COUNCIL-D1",
+   "ProposedCycle": "118",
+   "Stage": "",
+   "StageBaseline": "",
+   "LastStageChangeCycle": "",
+   "LastWorkCycle": "",
+   "LastWorkSeat": "",
+   "PriorPhase": "",
+   "StageHold": "",
+   "BudgetTotal": "1000000",
+   "BudgetRemaining": "1000000",
+   "LastDisburseCycle": "",
+   "OpensCycle": "",
+   "BizID": "",
+   "OpenTrackedSlots": "",
+   "RenewalVoteCycle": "",
+   "RenewalAmount": "",
+   "RenewalOutcome": "",
+   "RenewalCreditCycle": "",
+   "Ballots": "{\"COUNCIL-D1\":\"YES\",\"COUNCIL-D2\":\"YES\",\"COUNCIL-D3\":\"YES\",\"COUNCIL-D4\":\"YES\",\"COUNCIL-D5\":\"YES\",\"COUNCIL-D6\":\"NO\",\"COUNCIL-D7\":\"NO\",\"COUNCIL-D8\":\"NO\",\"COUNCIL-D9\":\"NO\"}",
+   "Mold": "event"
+  },
+  {
+   "InitiativeID": "INIT-922",
+   "Name": "Glenview Pocket Park",
+   "Type": "motion",
+   "Status": "passed",
+   "Budget": "",
+   "VoteRequirement": "",
+   "VoteCycle": "119",
+   "Projection": "",
+   "LeadFaction": "",
+   "OppositionFaction": "",
+   "SwingVoter": "",
+   "Outcome": "PASSED",
+   "SwingVoter2": "",
+   "SwingVoter2Lean": "",
+   "Consequences": "",
+   "Notes": "BENCH motion (civic.51 M20).\nCycle 119: Passed 6-3. D1 yes, D2 yes, D3 yes, D4 yes, D5 yes, D6 yes, D7 no, D8 no, D9 no.",
+   "LastUpdated": "12/1/2026",
+   "AffectedNeighborhoods": "Glenview",
+   "PolicyDomain": "",
+   "MayoralAction": "",
+   "MayoralActionCycle": "",
+   "VetoReason": "",
+   "OverrideVoteCycle": "",
+   "OverrideOutcome": "",
+   "ImplementationPhase": "",
+   "MilestoneNotes": "",
+   "NextScheduledAction": "",
+   "NextActionCycle": "",
+   "Proposer": "",
+   "ProposingOffice": "COUNCIL-D4",
+   "ProposedCycle": "118",
+   "Stage": "",
+   "StageBaseline": "",
+   "LastStageChangeCycle": "",
+   "LastWorkCycle": "",
+   "LastWorkSeat": "",
+   "PriorPhase": "",
+   "StageHold": "",
+   "BudgetTotal": "10000000",
+   "BudgetRemaining": "10000000",
+   "LastDisburseCycle": "",
+   "OpensCycle": "",
+   "BizID": "",
+   "OpenTrackedSlots": "",
+   "RenewalVoteCycle": "",
+   "RenewalAmount": "",
+   "RenewalOutcome": "",
+   "RenewalCreditCycle": "",
+   "Ballots": "{\"COUNCIL-D1\":\"YES\",\"COUNCIL-D2\":\"YES\",\"COUNCIL-D3\":\"YES\",\"COUNCIL-D4\":\"YES\",\"COUNCIL-D5\":\"YES\",\"COUNCIL-D6\":\"YES\",\"COUNCIL-D7\":\"NO\",\"COUNCIL-D8\":\"NO\",\"COUNCIL-D9\":\"NO\"}",
+   "Mold": "park"
+  },
+  {
+   "InitiativeID": "INIT-923",
+   "Name": "Dimond Shopping Arcade",
+   "Type": "motion",
+   "Status": "passed",
+   "Budget": "",
+   "VoteRequirement": "",
+   "VoteCycle": "119",
+   "Projection": "",
+   "LeadFaction": "",
+   "OppositionFaction": "",
+   "SwingVoter": "",
+   "Outcome": "PASSED",
+   "SwingVoter2": "",
+   "SwingVoter2Lean": "",
+   "Consequences": "",
+   "Notes": "BENCH motion (civic.51 M20).\nCycle 119: Passed 6-3. D1 yes, D2 yes, D3 yes, D4 yes, D5 yes, D6 yes, D7 no, D8 no, D9 no.",
+   "LastUpdated": "12/1/2026",
+   "AffectedNeighborhoods": "Dimond",
+   "PolicyDomain": "",
+   "MayoralAction": "",
+   "MayoralActionCycle": "",
+   "VetoReason": "",
+   "OverrideVoteCycle": "",
+   "OverrideOutcome": "",
+   "ImplementationPhase": "",
+   "MilestoneNotes": "",
+   "NextScheduledAction": "",
+   "NextActionCycle": "",
+   "Proposer": "",
+   "ProposingOffice": "COUNCIL-D4",
+   "ProposedCycle": "118",
+   "Stage": "",
+   "StageBaseline": "",
+   "LastStageChangeCycle": "",
+   "LastWorkCycle": "",
+   "LastWorkSeat": "",
+   "PriorPhase": "",
+   "StageHold": "",
+   "BudgetTotal": "15000000",
+   "BudgetRemaining": "15000000",
+   "LastDisburseCycle": "",
+   "OpensCycle": "",
+   "BizID": "",
+   "OpenTrackedSlots": "",
+   "RenewalVoteCycle": "",
+   "RenewalAmount": "",
+   "RenewalOutcome": "",
+   "RenewalCreditCycle": "",
+   "Ballots": "{\"COUNCIL-D1\":\"YES\",\"COUNCIL-D2\":\"YES\",\"COUNCIL-D3\":\"YES\",\"COUNCIL-D4\":\"YES\",\"COUNCIL-D5\":\"YES\",\"COUNCIL-D6\":\"YES\",\"COUNCIL-D7\":\"NO\",\"COUNCIL-D8\":\"NO\",\"COUNCIL-D9\":\"NO\"}",
+   "Mold": "shopping"
+  },
+  {
+   "InitiativeID": "INIT-924",
+   "Name": "Laurel School Wing",
+   "Type": "motion",
+   "Status": "passed",
+   "Budget": "",
+   "VoteRequirement": "",
+   "VoteCycle": "119",
+   "Projection": "",
+   "LeadFaction": "",
+   "OppositionFaction": "",
+   "SwingVoter": "",
+   "Outcome": "PASSED",
+   "SwingVoter2": "",
+   "SwingVoter2Lean": "",
+   "Consequences": "",
+   "Notes": "BENCH motion (civic.51 M20).\nCycle 119: Passed 9-0. D1 yes, D2 yes, D3 yes, D4 yes, D5 yes, D6 yes, D7 yes, D8 yes, D9 yes.",
+   "LastUpdated": "12/1/2026",
+   "AffectedNeighborhoods": "Laurel",
+   "PolicyDomain": "",
+   "MayoralAction": "",
+   "MayoralActionCycle": "",
+   "VetoReason": "",
+   "OverrideVoteCycle": "",
+   "OverrideOutcome": "",
+   "ImplementationPhase": "",
+   "MilestoneNotes": "",
+   "NextScheduledAction": "",
+   "NextActionCycle": "",
+   "Proposer": "",
+   "ProposingOffice": "COUNCIL-D4",
+   "ProposedCycle": "118",
+   "Stage": "",
+   "StageBaseline": "",
+   "LastStageChangeCycle": "",
+   "LastWorkCycle": "",
+   "LastWorkSeat": "",
+   "PriorPhase": "",
+   "StageHold": "",
+   "BudgetTotal": "20000000",
+   "BudgetRemaining": "20000000",
+   "LastDisburseCycle": "",
+   "OpensCycle": "",
+   "BizID": "",
+   "OpenTrackedSlots": "",
+   "RenewalVoteCycle": "",
+   "RenewalAmount": "",
+   "RenewalOutcome": "",
+   "RenewalCreditCycle": "",
+   "Ballots": "{\"COUNCIL-D1\":\"YES\",\"COUNCIL-D2\":\"YES\",\"COUNCIL-D3\":\"YES\",\"COUNCIL-D4\":\"YES\",\"COUNCIL-D5\":\"YES\",\"COUNCIL-D6\":\"YES\",\"COUNCIL-D7\":\"YES\",\"COUNCIL-D8\":\"YES\",\"COUNCIL-D9\":\"YES\"}",
+   "Mold": "school"
+  },
+  {
+   "InitiativeID": "INIT-925",
+   "Name": "Fruitvale Clinic",
+   "Type": "motion",
+   "Status": "passed",
+   "Budget": "",
+   "VoteRequirement": "",
+   "VoteCycle": "119",
+   "Projection": "",
+   "LeadFaction": "",
+   "OppositionFaction": "",
+   "SwingVoter": "",
+   "Outcome": "PASSED",
+   "SwingVoter2": "",
+   "SwingVoter2Lean": "",
+   "Consequences": "",
+   "Notes": "BENCH motion (civic.51 M20).\nCycle 119: Passed 7-2. D1 yes, D2 yes, D3 yes, D4 yes, D5 yes, D6 yes, D7 yes, D8 no, D9 no.",
+   "LastUpdated": "12/1/2026",
+   "AffectedNeighborhoods": "Fruitvale",
+   "PolicyDomain": "",
+   "MayoralAction": "",
+   "MayoralActionCycle": "",
+   "VetoReason": "",
+   "OverrideVoteCycle": "",
+   "OverrideOutcome": "",
+   "ImplementationPhase": "",
+   "MilestoneNotes": "",
+   "NextScheduledAction": "",
+   "NextActionCycle": "",
+   "Proposer": "",
+   "ProposingOffice": "COUNCIL-D5",
+   "ProposedCycle": "118",
+   "Stage": "",
+   "StageBaseline": "",
+   "LastStageChangeCycle": "",
+   "LastWorkCycle": "",
+   "LastWorkSeat": "",
+   "PriorPhase": "",
+   "StageHold": "",
+   "BudgetTotal": "25000000",
+   "BudgetRemaining": "25000000",
+   "LastDisburseCycle": "",
+   "OpensCycle": "",
+   "BizID": "",
+   "OpenTrackedSlots": "",
+   "RenewalVoteCycle": "",
+   "RenewalAmount": "",
+   "RenewalOutcome": "",
+   "RenewalCreditCycle": "",
+   "Ballots": "{\"COUNCIL-D1\":\"YES\",\"COUNCIL-D2\":\"YES\",\"COUNCIL-D3\":\"YES\",\"COUNCIL-D4\":\"YES\",\"COUNCIL-D5\":\"YES\",\"COUNCIL-D6\":\"YES\",\"COUNCIL-D7\":\"YES\",\"COUNCIL-D8\":\"NO\",\"COUNCIL-D9\":\"NO\"}",
+   "Mold": "clinic"
+  },
+  {
+   "InitiativeID": "INIT-926",
+   "Name": "West Oakland Homes",
+   "Type": "motion",
+   "Status": "passed",
+   "Budget": "",
+   "VoteRequirement": "",
+   "VoteCycle": "119",
+   "Projection": "",
+   "LeadFaction": "",
+   "OppositionFaction": "",
+   "SwingVoter": "",
+   "Outcome": "PASSED",
+   "SwingVoter2": "",
+   "SwingVoter2Lean": "",
+   "Consequences": "",
+   "Notes": "BENCH motion (civic.51 M20).\nCycle 119: Passed 6-3. D1 yes, D2 yes, D3 yes, D4 yes, D5 yes, D6 yes, D7 no, D8 no, D9 no.",
+   "LastUpdated": "12/1/2026",
+   "AffectedNeighborhoods": "West Oakland",
+   "PolicyDomain": "",
+   "MayoralAction": "",
+   "MayoralActionCycle": "",
+   "VetoReason": "",
+   "OverrideVoteCycle": "",
+   "OverrideOutcome": "",
+   "ImplementationPhase": "",
+   "MilestoneNotes": "",
+   "NextScheduledAction": "",
+   "NextActionCycle": "",
+   "Proposer": "",
+   "ProposingOffice": "COUNCIL-D3",
+   "ProposedCycle": "118",
+   "Stage": "",
+   "StageBaseline": "",
+   "LastStageChangeCycle": "",
+   "LastWorkCycle": "",
+   "LastWorkSeat": "",
+   "PriorPhase": "",
+   "StageHold": "",
+   "BudgetTotal": "40000000",
+   "BudgetRemaining": "40000000",
+   "LastDisburseCycle": "",
+   "OpensCycle": "",
+   "BizID": "",
+   "OpenTrackedSlots": "",
+   "RenewalVoteCycle": "",
+   "RenewalAmount": "",
+   "RenewalOutcome": "",
+   "RenewalCreditCycle": "",
+   "Ballots": "{\"COUNCIL-D1\":\"YES\",\"COUNCIL-D2\":\"YES\",\"COUNCIL-D3\":\"YES\",\"COUNCIL-D4\":\"YES\",\"COUNCIL-D5\":\"YES\",\"COUNCIL-D6\":\"YES\",\"COUNCIL-D7\":\"NO\",\"COUNCIL-D8\":\"NO\",\"COUNCIL-D9\":\"NO\"}",
+   "Mold": "housing"
+  },
+  {
+   "InitiativeID": "INIT-927",
+   "Name": "Temescal Walk-In Clinic",
+   "Type": "motion",
+   "Status": "failed",
+   "Budget": "",
+   "VoteRequirement": "",
+   "VoteCycle": "119",
+   "Projection": "",
+   "LeadFaction": "",
+   "OppositionFaction": "",
+   "SwingVoter": "",
+   "Outcome": "FAILED",
+   "SwingVoter2": "",
+   "SwingVoter2Lean": "",
+   "Consequences": "",
+   "Notes": "BENCH motion (civic.51 M20).\nCycle 119: Failed 4-5. D1 yes, D2 yes, D3 yes, D4 yes, D5 no, D6 no, D7 no, D8 no, D9 no.",
+   "LastUpdated": "12/1/2026",
+   "AffectedNeighborhoods": "Temescal",
+   "PolicyDomain": "",
+   "MayoralAction": "",
+   "MayoralActionCycle": "",
+   "VetoReason": "",
+   "OverrideVoteCycle": "",
+   "OverrideOutcome": "",
+   "ImplementationPhase": "",
+   "MilestoneNotes": "",
+   "NextScheduledAction": "",
+   "NextActionCycle": "",
+   "Proposer": "",
+   "ProposingOffice": "COUNCIL-D2",
+   "ProposedCycle": "118",
+   "Stage": "",
+   "StageBaseline": "",
+   "LastStageChangeCycle": "",
+   "LastWorkCycle": "",
+   "LastWorkSeat": "",
+   "PriorPhase": "",
+   "StageHold": "",
+   "BudgetTotal": "",
+   "BudgetRemaining": "",
+   "LastDisburseCycle": "",
+   "OpensCycle": "",
+   "BizID": "",
+   "OpenTrackedSlots": "",
+   "RenewalVoteCycle": "",
+   "RenewalAmount": "",
+   "RenewalOutcome": "",
+   "RenewalCreditCycle": "",
+   "Ballots": "{\"COUNCIL-D1\":\"YES\",\"COUNCIL-D2\":\"YES\",\"COUNCIL-D3\":\"YES\",\"COUNCIL-D4\":\"YES\",\"COUNCIL-D5\":\"NO\",\"COUNCIL-D6\":\"NO\",\"COUNCIL-D7\":\"NO\",\"COUNCIL-D8\":\"NO\",\"COUNCIL-D9\":\"NO\"}",
+   "Mold": "clinic"
+  }
+ ],
+ "hoods": {
+  "Downtown": {
+   "Sentiment": 0.19,
+   "RetailVitality": 15.8,
+   "NightlifeProfile": 0.96,
+   "EventAttractiveness": 11.18,
+   "HousingPressure": 10,
+   "Trajectory": "growth",
+   "Momentum": 10
+  },
+  "Temescal": {
+   "Sentiment": 0.08,
+   "RetailVitality": 7.54,
+   "NightlifeProfile": 1.09,
+   "EventAttractiveness": 10.73,
+   "HousingPressure": 0,
+   "Trajectory": "decay",
+   "Momentum": 4
+  },
+  "Laurel": {
+   "Sentiment": -0.13,
+   "RetailVitality": 4.44,
+   "NightlifeProfile": 0.93,
+   "EventAttractiveness": 9.63,
+   "HousingPressure": 0,
+   "Trajectory": "decay",
+   "Momentum": 0
+  },
+  "West Oakland": {
+   "Sentiment": 0.4,
+   "RetailVitality": 14.29,
+   "NightlifeProfile": 1.03,
+   "EventAttractiveness": 9.42,
+   "HousingPressure": 9.5,
+   "Trajectory": "growth",
+   "Momentum": 10
+  },
+  "Fruitvale": {
+   "Sentiment": 0.15,
+   "RetailVitality": 15.63,
+   "NightlifeProfile": 1.23,
+   "EventAttractiveness": 11.45,
+   "HousingPressure": 10,
+   "Trajectory": "growth",
+   "Momentum": 10
+  },
+  "Jack London": {
+   "Sentiment": 0.21,
+   "RetailVitality": 18.06,
+   "NightlifeProfile": 1.39,
+   "EventAttractiveness": 15.17,
+   "HousingPressure": 10,
+   "Trajectory": "growth",
+   "Momentum": 10
+  },
+  "Rockridge": {
+   "Sentiment": 0.14,
+   "RetailVitality": 15.71,
+   "NightlifeProfile": 1.12,
+   "EventAttractiveness": 9.83,
+   "HousingPressure": 3,
+   "Trajectory": "steady",
+   "Momentum": 5
+  },
+  "Adams Point": {
+   "Sentiment": 0.03,
+   "RetailVitality": 8.06,
+   "NightlifeProfile": 0.67,
+   "EventAttractiveness": 7.25,
+   "HousingPressure": 0,
+   "Trajectory": "steady",
+   "Momentum": 1
+  },
+  "Grand Lake": {
+   "Sentiment": 0.05,
+   "RetailVitality": 15.36,
+   "NightlifeProfile": 1.06,
+   "EventAttractiveness": 12.62,
+   "HousingPressure": 6,
+   "Trajectory": "steady",
+   "Momentum": 7
+  },
+  "Piedmont Ave": {
+   "Sentiment": -0.03,
+   "RetailVitality": 16.08,
+   "NightlifeProfile": 0.82,
+   "EventAttractiveness": 7.59,
+   "HousingPressure": 1.5,
+   "Trajectory": "steady",
+   "Momentum": 6
+  },
+  "Chinatown": {
+   "Sentiment": -0.03,
+   "RetailVitality": 9.79,
+   "NightlifeProfile": 1.22,
+   "EventAttractiveness": 12.29,
+   "HousingPressure": 0,
+   "Trajectory": "steady",
+   "Momentum": 5
+  },
+  "Brooklyn": {
+   "Sentiment": -0.03,
+   "RetailVitality": 9.35,
+   "NightlifeProfile": 0.65,
+   "EventAttractiveness": 6.5,
+   "HousingPressure": 0,
+   "Trajectory": "decay",
+   "Momentum": 0
+  },
+  "Eastlake": {
+   "Sentiment": 0.06,
+   "RetailVitality": 8.66,
+   "NightlifeProfile": 0.91,
+   "EventAttractiveness": 8.5,
+   "HousingPressure": 0,
+   "Trajectory": "steady",
+   "Momentum": 1
+  },
+  "Glenview": {
+   "Sentiment": -0.09,
+   "RetailVitality": 5.57,
+   "NightlifeProfile": 0.75,
+   "EventAttractiveness": 6.25,
+   "HousingPressure": 0,
+   "Trajectory": "decay",
+   "Momentum": 0
+  },
+  "Dimond": {
+   "Sentiment": 0.02,
+   "RetailVitality": 6.29,
+   "NightlifeProfile": 0.91,
+   "EventAttractiveness": 8.75,
+   "HousingPressure": 0,
+   "Trajectory": "decay",
+   "Momentum": 0
+  },
+  "Ivy Hill": {
+   "Sentiment": -0.04,
+   "RetailVitality": 6.67,
+   "NightlifeProfile": 0.75,
+   "EventAttractiveness": 6,
+   "HousingPressure": 0,
+   "Trajectory": "decay",
+   "Momentum": 0
+  },
+  "San Antonio": {
+   "Sentiment": -0.03,
+   "RetailVitality": 6.89,
+   "NightlifeProfile": 1.11,
+   "EventAttractiveness": 9.25,
+   "HousingPressure": 0,
+   "Trajectory": "decay",
+   "Momentum": 0
+  },
+  "KONO": {
+   "Sentiment": 0.29,
+   "RetailVitality": 10.8,
+   "NightlifeProfile": 1.38,
+   "EventAttractiveness": 19.15,
+   "HousingPressure": 4,
+   "Trajectory": "growth",
+   "Momentum": 9
+  },
+  "Lake Merritt": {
+   "Sentiment": 0.14,
+   "RetailVitality": 9.81,
+   "NightlifeProfile": 0.74,
+   "EventAttractiveness": 6.74,
+   "HousingPressure": 0,
+   "Trajectory": "steady",
+   "Momentum": 5
+  },
+  "Uptown": {
+   "Sentiment": 0.18,
+   "RetailVitality": 16.65,
+   "NightlifeProfile": 1.51,
+   "EventAttractiveness": 14.86,
+   "HousingPressure": 10,
+   "Trajectory": "growth",
+   "Momentum": 10
+  },
+  "Baylight District": {
+   "Sentiment": 0.02,
+   "RetailVitality": 7.83,
+   "NightlifeProfile": 0.52,
+   "EventAttractiveness": 7,
+   "HousingPressure": 0,
+   "Trajectory": "steady",
+   "Momentum": 2
+  },
+  "East Oakland": {
+   "Sentiment": 0.18,
+   "RetailVitality": 9.38,
+   "NightlifeProfile": 0.84,
+   "EventAttractiveness": 8.67,
+   "HousingPressure": 0,
+   "Trajectory": "decay",
+   "Momentum": 2
+  }
+ },
+ "demo": {
+  "Downtown": {
+   "SchoolQualityIndex": 6.96,
+   "TeacherQuality": 8.26,
+   "Funding": 14500,
+   "Sick": 68
+  },
+  "Temescal": {
+   "SchoolQualityIndex": 6.14,
+   "TeacherQuality": 6.74,
+   "Funding": 11500,
+   "Sick": 73
+  },
+  "Laurel": {
+   "SchoolQualityIndex": 7.93,
+   "TeacherQuality": 7.9,
+   "Funding": 13260,
+   "Sick": 101
+  },
+  "West Oakland": {
+   "SchoolQualityIndex": 7.64,
+   "TeacherQuality": 8.26,
+   "Funding": 14500,
+   "Sick": 80
+  },
+  "Fruitvale": {
+   "SchoolQualityIndex": 6.93,
+   "TeacherQuality": 7.87,
+   "Funding": 13000,
+   "Sick": 100
+  },
+  "Jack London": {
+   "SchoolQualityIndex": 7.06,
+   "TeacherQuality": 8.26,
+   "Funding": 14500,
+   "Sick": 63
+  },
+  "Rockridge": {
+   "SchoolQualityIndex": 8.26,
+   "TeacherQuality": 9.16,
+   "Funding": 15000,
+   "Sick": 95
+  },
+  "Adams Point": {
+   "SchoolQualityIndex": 7.88,
+   "TeacherQuality": 7.87,
+   "Funding": 13000,
+   "Sick": 79
+  },
+  "Grand Lake": {
+   "SchoolQualityIndex": 6.82,
+   "TeacherQuality": 7.87,
+   "Funding": 13000,
+   "Sick": 95
+  },
+  "Piedmont Ave": {
+   "SchoolQualityIndex": 8.27,
+   "TeacherQuality": 8.26,
+   "Funding": 14500,
+   "Sick": 90
+  },
+  "Chinatown": {
+   "SchoolQualityIndex": 6.78,
+   "TeacherQuality": 6.87,
+   "Funding": 12000,
+   "Sick": 127
+  },
+  "Brooklyn": {
+   "SchoolQualityIndex": 8.28,
+   "TeacherQuality": 8.26,
+   "Funding": 14500,
+   "Sick": 63
+  },
+  "Eastlake": {
+   "SchoolQualityIndex": 6.87,
+   "TeacherQuality": 6.87,
+   "Funding": 12000,
+   "Sick": 81
+  },
+  "Glenview": {
+   "SchoolQualityIndex": 6.75,
+   "TeacherQuality": 6.87,
+   "Funding": 12000,
+   "Sick": 82
+  },
+  "Dimond": {
+   "SchoolQualityIndex": 6.8,
+   "TeacherQuality": 6.87,
+   "Funding": 12000,
+   "Sick": 85
+  },
+  "Ivy Hill": {
+   "SchoolQualityIndex": 6.57,
+   "TeacherQuality": 6.59,
+   "Funding": 11000,
+   "Sick": 107
+  },
+  "San Antonio": {
+   "SchoolQualityIndex": 6.48,
+   "TeacherQuality": 6.59,
+   "Funding": 11000,
+   "Sick": 102
+  },
+  "Lake Merritt": {
+   "SchoolQualityIndex": 8.14,
+   "TeacherQuality": 8.26,
+   "Funding": 14500,
+   "Sick": 16
+  },
+  "Uptown": {
+   "SchoolQualityIndex": 6.76,
+   "TeacherQuality": 7.87,
+   "Funding": 13000,
+   "Sick": 20
+  },
+  "KONO": {
+   "SchoolQualityIndex": 6.7,
+   "TeacherQuality": 6.87,
+   "Funding": 12000,
+   "Sick": 15
+  },
+  "Baylight District": {
+   "SchoolQualityIndex": 8.42,
+   "TeacherQuality": 8.26,
+   "Funding": 14500,
+   "Sick": 12
+  },
+  "East Oakland": {
+   "SchoolQualityIndex": 6.45,
+   "TeacherQuality": 6.59,
+   "Funding": 11000,
+   "Sick": 110
+  }
+ },
+ "treasury": [
+  {
+   "Cycle": "120",
+   "Entry": "REVENUE",
+   "Amount": "5000000",
+   "Counterparty": "WEEKLY-ALLOCATION",
+   "BalanceAfter": "149512241",
+   "Note": "weekly budget allocation"
+  },
+  {
+   "Cycle": "120",
+   "Entry": "EXPENSE",
+   "Amount": "-80128",
+   "Counterparty": "INIT-002",
+   "BalanceAfter": "149432113",
+   "Note": "D1 West Oakland: the city carries Oakland Alternative Response Initiative this Cycle"
+  },
+  {
+   "Cycle": "120",
+   "Entry": "EXPENSE",
+   "Amount": "-80128",
+   "Counterparty": "INIT-002",
+   "BalanceAfter": "149351985",
+   "Note": "D3 Fruitvale: the city carries Oakland Alternative Response Initiative this Cycle"
+  },
+  {
+   "Cycle": "120",
+   "Entry": "EXPENSE",
+   "Amount": "-80128",
+   "Counterparty": "INIT-002",
+   "BalanceAfter": "149271856",
+   "Note": "D5 East Oakland: the city carries Oakland Alternative Response Initiative this Cycle"
+  },
+  {
+   "Cycle": "120",
+   "Entry": "APPROPRIATION",
+   "Amount": "-1000000",
+   "Counterparty": "INIT-921",
+   "BalanceAfter": "148271856",
+   "Note": "motion funded in full"
+  },
+  {
+   "Cycle": "120",
+   "Entry": "APPROPRIATION",
+   "Amount": "-10000000",
+   "Counterparty": "INIT-922",
+   "BalanceAfter": "138271856",
+   "Note": "motion funded in full"
+  },
+  {
+   "Cycle": "120",
+   "Entry": "APPROPRIATION",
+   "Amount": "-15000000",
+   "Counterparty": "INIT-923",
+   "BalanceAfter": "123271856",
+   "Note": "motion funded in full"
+  },
+  {
+   "Cycle": "120",
+   "Entry": "APPROPRIATION",
+   "Amount": "-20000000",
+   "Counterparty": "INIT-924",
+   "BalanceAfter": "103271856",
+   "Note": "motion funded in full"
+  },
+  {
+   "Cycle": "120",
+   "Entry": "APPROPRIATION",
+   "Amount": "-25000000",
+   "Counterparty": "INIT-925",
+   "BalanceAfter": "78271856",
+   "Note": "motion funded in full"
+  },
+  {
+   "Cycle": "120",
+   "Entry": "APPROPRIATION",
+   "Amount": "-40000000",
+   "Counterparty": "INIT-926",
+   "BalanceAfter": "38271856",
+   "Note": "motion funded in full"
+  },
+  {
+   "Cycle": "120",
+   "Entry": "REVENUE",
+   "Amount": "500",
+   "Counterparty": "TICKETS",
+   "BalanceAfter": "38272356",
+   "Note": "ticket, cop car, POP-00460"
+  },
+  {
+   "Cycle": "120",
+   "Entry": "REVENUE",
+   "Amount": "500",
+   "Counterparty": "TICKETS",
+   "BalanceAfter": "38272856",
+   "Note": "ticket, cop car, POP-00434"
+  },
+  {
+   "Cycle": "120",
+   "Entry": "REVENUE",
+   "Amount": "419",
+   "Counterparty": "TICKETS",
+   "BalanceAfter": "38273275",
+   "Note": "ticket, cop car, POP-00245"
+  },
+  {
+   "Cycle": "120",
+   "Entry": "REVENUE",
+   "Amount": "150941",
+   "Counterparty": "COURT",
+   "BalanceAfter": "38424216",
+   "Note": "34 cleared charges, fined at the hood rate"
+  },
+  {
+   "Cycle": "120",
+   "Entry": "REVENUE",
+   "Amount": "258540366",
+   "Counterparty": "PROPERTY-TAX",
+   "BalanceAfter": "296964582",
+   "Note": "131 tracked owner households paid 1135879; scaled to the city hood by hood"
+  },
+  {
+   "Cycle": "120",
+   "Entry": "REVENUE",
+   "Amount": "95991894",
+   "Counterparty": "BUSINESS-TAX",
+   "BalanceAfter": "392956476",
+   "Note": "business tax on ledger revenue"
+  }
+ ],
+ "engineErrors": 10,
+ "offices": [
+  "MAYOR-01 48",
+  "COUNCIL-D1 55",
+  "COUNCIL-D2 58",
+  "COUNCIL-D3 49",
+  "COUNCIL-D4 47",
+  "COUNCIL-D5 50",
+  "COUNCIL-D6 58",
+  "COUNCIL-D7 57",
+  "COUNCIL-D8 57",
+  "COUNCIL-D9 57"
+ ],
+ "holders": {
+  "MAYOR-01": "POP-00034",
+  "COUNCIL-D1": "POP-00501",
+  "COUNCIL-D2": "POP-00502",
+  "COUNCIL-D3": "POP-00503",
+  "COUNCIL-D4": "POP-00042",
+  "COUNCIL-D5": "POP-00043",
+  "COUNCIL-D6": "POP-00044",
+  "COUNCIL-D7": "POP-00504",
+  "COUNCIL-D8": "POP-00505",
+  "COUNCIL-D9": "POP-00506"
+ },
+ "wakes": [],
+ "biz": {
+  "BIZ-00001": {
+   "hood": "Baylight District",
+   "growth": "5.13",
+   "revenue": "652068447",
+   "staff": "86"
+  },
+  "BIZ-00002": {
+   "hood": "Baylight District",
+   "growth": "3.09",
+   "revenue": "523424447",
+   "staff": "801"
+  },
+  "BIZ-00003": {
+   "hood": "Baylight District",
+   "growth": "8.01",
+   "revenue": "229887117",
+   "staff": "350"
+  },
+  "BIZ-00004": {
+   "hood": "Baylight District",
+   "growth": "3.58",
+   "revenue": "65482506",
+   "staff": "100"
+  },
+  "BIZ-00005": {
+   "hood": "Baylight District",
+   "growth": "4.4",
+   "revenue": "54412108",
+   "staff": "520"
+  },
+  "BIZ-00006": {
+   "hood": "Baylight District",
+   "growth": "2.83",
+   "revenue": "16319103",
+   "staff": "25"
+  },
+  "BIZ-00007": {
+   "hood": "Lake Merritt",
+   "growth": "12.77",
+   "revenue": "4613828",
+   "staff": "12"
+  },
+  "BIZ-00008": {
+   "hood": "Temescal",
+   "growth": "21.7",
+   "revenue": "3021703",
+   "staff": "20"
+  },
+  "BIZ-00009": {
+   "hood": "West Oakland",
+   "growth": "31.36",
+   "revenue": "9883240",
+   "staff": "46"
+  },
+  "BIZ-00010": {
+   "hood": "Jack London",
+   "growth": "13.39",
+   "revenue": "7790093",
+   "staff": "25"
+  },
+  "BIZ-00011": {
+   "hood": "Downtown",
+   "growth": "33.91",
+   "revenue": "1115456",
+   "staff": "5"
+  },
+  "BIZ-00012": {
+   "hood": "Jack London",
+   "growth": "4.08",
+   "revenue": "432811065",
+   "staff": "1501"
+  },
+  "BIZ-00013": {
+   "hood": "Downtown",
+   "growth": "10.63",
+   "revenue": "516834697",
+   "staff": "2101"
+  },
+  "BIZ-00014": {
+   "hood": "Downtown",
+   "growth": "12.68",
+   "revenue": "228606905",
+   "staff": "900"
+  },
+  "BIZ-00015": {
+   "hood": "City-wide",
+   "growth": "5.52",
+   "revenue": "1124784423",
+   "staff": "2399"
+  },
+  "BIZ-00016": {
+   "hood": "City-wide",
+   "growth": "5.16",
+   "revenue": "",
+   "staff": "5201"
+  },
+  "BIZ-00017": {
+   "hood": "Downtown",
+   "growth": "10.08",
+   "revenue": "464374473",
+   "staff": "1201"
+  },
+  "BIZ-00018": {
+   "hood": "Downtown",
+   "growth": "11.33",
+   "revenue": "19989466",
+   "staff": "63"
+  },
+  "BIZ-00019": {
+   "hood": "Downtown",
+   "growth": "10.88",
+   "revenue": "671757522",
+   "staff": "1900"
+  },
+  "BIZ-00020": {
+   "hood": "Baylight District",
+   "growth": "-1.31",
+   "revenue": "31343717",
+   "staff": "451"
+  },
+  "BIZ-00021": {
+   "hood": "City-wide",
+   "growth": "8.62",
+   "revenue": "56543238",
+   "staff": "301"
+  },
+  "BIZ-00022": {
+   "hood": "Downtown",
+   "growth": "11.91",
+   "revenue": "56952888",
+   "staff": "222"
+  },
+  "BIZ-00023": {
+   "hood": "City-wide",
+   "growth": "8.36",
+   "revenue": "113029398",
+   "staff": "452"
+  },
+  "BIZ-00024": {
+   "hood": "City-wide",
+   "growth": "9.37",
+   "revenue": "185490108",
+   "staff": "701"
+  },
+  "BIZ-00025": {
+   "hood": "Piedmont Ave",
+   "growth": "7.42",
+   "revenue": "1334763662",
+   "staff": "2601"
+  },
+  "BIZ-00026": {
+   "hood": "Fruitvale",
+   "growth": "10.43",
+   "revenue": "8265305",
+   "staff": "38"
+  },
+  "BIZ-00027": {
+   "hood": "City-wide",
+   "growth": "8.47",
+   "revenue": "77116405",
+   "staff": "350"
+  },
+  "BIZ-00028": {
+   "hood": "West Oakland",
+   "growth": "9.11",
+   "revenue": "25766680",
+   "staff": "94"
+  },
+  "BIZ-00029": {
+   "hood": "East Oakland",
+   "growth": "6.41",
+   "revenue": "19784983",
+   "staff": "31"
+  },
+  "BIZ-00030": {
+   "hood": "Uptown",
+   "growth": "13.92",
+   "revenue": "62107255",
+   "staff": "62"
+  },
+  "BIZ-00031": {
+   "hood": "City-wide",
+   "growth": "10.8",
+   "revenue": "165223447",
+   "staff": "750"
+  },
+  "BIZ-00032": {
+   "hood": "City-wide",
+   "growth": "5.72",
+   "revenue": "563361574",
+   "staff": "1401"
+  },
+  "BIZ-00033": {
+   "hood": "Jack London",
+   "growth": "2.03",
+   "revenue": "3983128",
+   "staff": "30"
+  },
+  "BIZ-00034": {
+   "hood": "City-wide",
+   "growth": "6",
+   "revenue": "86866118",
+   "staff": "320"
+  },
+  "BIZ-00035": {
+   "hood": "City-wide",
+   "growth": "5.16",
+   "revenue": "286113086",
+   "staff": "1800"
+  },
+  "BIZ-00036": {
+   "hood": "West Oakland",
+   "growth": "11.45",
+   "revenue": "4015504",
+   "staff": "31"
+  },
+  "BIZ-00037": {
+   "hood": "Downtown",
+   "growth": "10.37",
+   "revenue": "4072154",
+   "staff": "30"
+  },
+  "BIZ-00038": {
+   "hood": "Temescal",
+   "growth": "0.69",
+   "revenue": "521897",
+   "staff": "7"
+  },
+  "BIZ-00039": {
+   "hood": "Uptown",
+   "growth": "7.52",
+   "revenue": "4053391",
+   "staff": "30"
+  },
+  "BIZ-00040": {
+   "hood": "Lake Merritt",
+   "growth": "4.99",
+   "revenue": "6219778",
+   "staff": "30"
+  },
+  "BIZ-00041": {
+   "hood": "Jack London",
+   "growth": "9.54",
+   "revenue": "3759224",
+   "staff": "30"
+  },
+  "BIZ-00042": {
+   "hood": "Chinatown",
+   "growth": "3.3",
+   "revenue": "2794751",
+   "staff": "30"
+  },
+  "BIZ-00043": {
+   "hood": "Rockridge",
+   "growth": "8.06",
+   "revenue": "3735353",
+   "staff": "22"
+  },
+  "BIZ-00044": {
+   "hood": "Jack London",
+   "growth": "9.17",
+   "revenue": "876028",
+   "staff": "7"
+  },
+  "BIZ-00045": {
+   "hood": "Fruitvale",
+   "growth": "9.37",
+   "revenue": "209545",
+   "staff": "2"
+  },
+  "BIZ-00046": {
+   "hood": "KONO",
+   "growth": "4.24",
+   "revenue": "173814",
+   "staff": "2"
+  },
+  "BIZ-00047": {
+   "hood": "Downtown",
+   "growth": "10.71",
+   "revenue": "254899",
+   "staff": "2"
+  },
+  "BIZ-00048": {
+   "hood": "West Oakland",
+   "growth": "9.8",
+   "revenue": "1688593",
+   "staff": "11"
+  },
+  "BIZ-00049": {
+   "hood": "Downtown",
+   "growth": "9.9",
+   "revenue": "254917",
+   "staff": "2"
+  },
+  "BIZ-00050": {
+   "hood": "Jack London",
+   "growth": "9.22",
+   "revenue": "250676",
+   "staff": "2"
+  },
+  "BIZ-00051": {
+   "hood": "Downtown",
+   "growth": "4.6",
+   "revenue": "3684060",
+   "staff": "31"
+  },
+  "BIZ-00052": {
+   "hood": "West Oakland",
+   "growth": "911%",
+   "revenue": "60731735",
+   "staff": "41"
+  },
+  "BIZ-00053": {
+   "hood": "Uptown",
+   "growth": "12.03",
+   "revenue": "33352162",
+   "staff": "62"
+  },
+  "BIZ-00054": {
+   "hood": "Downtown",
+   "growth": "10.11",
+   "revenue": "49210082",
+   "staff": "98"
+  },
+  "BIZ-00055": {
+   "hood": "Lake Merritt",
+   "growth": "7.22",
+   "revenue": "",
+   "staff": "45"
+  },
+  "BIZ-00056": {
+   "hood": "West Oakland",
+   "growth": "5.53",
+   "revenue": "188963670",
+   "staff": "221"
+  },
+  "BIZ-00057": {
+   "hood": "Jack London",
+   "growth": "5.83",
+   "revenue": "149467665",
+   "staff": "181"
+  },
+  "BIZ-00058": {
+   "hood": "West Oakland",
+   "growth": "4.62",
+   "revenue": "",
+   "staff": "165"
+  },
+  "BIZ-00059": {
+   "hood": "Fruitvale",
+   "growth": "6.47",
+   "revenue": "97546629",
+   "staff": "110"
+  },
+  "BIZ-00060": {
+   "hood": "West Oakland",
+   "growth": "5.39",
+   "revenue": "79574837",
+   "staff": "95"
+  },
+  "BIZ-00061": {
+   "hood": "Adams Point",
+   "growth": "-0.32",
+   "revenue": "350213",
+   "staff": "1"
+  },
+  "BIZ-00062": {
+   "hood": "Temescal",
+   "growth": "1.28",
+   "revenue": "957173",
+   "staff": "10"
+  },
+  "BIZ-00063": {
+   "hood": "Baylight District",
+   "growth": "4.89",
+   "revenue": "19664274",
+   "staff": "110"
+  },
+  "BIZ-00064": {
+   "hood": "Uptown",
+   "growth": "8.35",
+   "revenue": "2948477",
+   "staff": "30"
+  },
+  "BIZ-00066": {
+   "hood": "Uptown",
+   "growth": "8.36",
+   "revenue": "3254928",
+   "staff": "30"
+  },
+  "BIZ-00068": {
+   "hood": "Fruitvale",
+   "growth": "10.2",
+   "revenue": "3142464",
+   "staff": "30"
+  },
+  "BIZ-00070": {
+   "hood": "West Oakland",
+   "growth": "2.05",
+   "revenue": "648978",
+   "staff": "4"
+  },
+  "BIZ-00072": {
+   "hood": "West Oakland",
+   "growth": "6.55",
+   "revenue": "1134354",
+   "staff": "7"
+  },
+  "BIZ-00073": {
+   "hood": "West Oakland",
+   "growth": "8.52",
+   "revenue": "2286670",
+   "staff": "14"
+  },
+  "BIZ-00074": {
+   "hood": "Baylight District",
+   "growth": "10.28",
+   "revenue": "63199282",
+   "staff": "250"
+  },
+  "BIZ-00075": {
+   "hood": "Dimond",
+   "growth": "-2.67",
+   "revenue": "1357168",
+   "staff": "16"
+  },
+  "BIZ-00076": {
+   "hood": "Grand Lake",
+   "growth": "2.23",
+   "revenue": "1014631",
+   "staff": "9"
+  },
+  "BIZ-00077": {
+   "hood": "Laurel",
+   "growth": "-7.24",
+   "revenue": "1172187",
+   "staff": "13"
+  },
+  "BIZ-00078": {
+   "hood": "East Oakland",
+   "growth": "3.15",
+   "revenue": "2422779",
+   "staff": "26"
+  },
+  "BIZ-00079": {
+   "hood": "East Oakland",
+   "growth": "3.13",
+   "revenue": "262372",
+   "staff": "5"
+  },
+  "BIZ-00080": {
+   "hood": "Temescal",
+   "growth": "1.68",
+   "revenue": "343687",
+   "staff": "6"
+  },
+  "BIZ-00081": {
+   "hood": "Fruitvale",
+   "growth": "5.58",
+   "revenue": "788929",
+   "staff": "11"
+  },
+  "BIZ-00082": {
+   "hood": "West Oakland",
+   "growth": "4.85",
+   "revenue": "1917609",
+   "staff": "22"
+  },
+  "BIZ-00084": {
+   "hood": "Lake Merritt",
+   "growth": "2.25",
+   "revenue": "624825",
+   "staff": "9"
+  },
+  "BIZ-00085": {
+   "hood": "Rockridge",
+   "growth": "3.66",
+   "revenue": "960788",
+   "staff": "12"
+  },
+  "BIZ-00087": {
+   "hood": "Downtown",
+   "growth": "7.48",
+   "revenue": "214224",
+   "staff": "4"
+  },
+  "BIZ-00088": {
+   "hood": "Lake Merritt",
+   "growth": "2.93",
+   "revenue": "504621",
+   "staff": "8"
+  },
+  "BIZ-00089": {
+   "hood": "Downtown",
+   "growth": "9.69",
+   "revenue": "43274437",
+   "staff": "87"
+  },
+  "BIZ-00090": {
+   "hood": "Temescal",
+   "growth": "-1",
+   "revenue": "9066925",
+   "staff": "34"
+  },
+  "BIZ-00091": {
+   "hood": "KONO",
+   "growth": "-2.05",
+   "revenue": "725767",
+   "staff": "8"
+  },
+  "BIZ-00092": {
+   "hood": "Piedmont Ave",
+   "growth": "2.5",
+   "revenue": "382859",
+   "staff": "6"
+  },
+  "BIZ-00093": {
+   "hood": "Downtown",
+   "growth": "5.76",
+   "revenue": "293566",
+   "staff": "5"
+  },
+  "BIZ-00094": {
+   "hood": "West Oakland",
+   "growth": "5.76",
+   "revenue": "28220518",
+   "staff": "19"
+  },
+  "BIZ-00095": {
+   "hood": "Downtown",
+   "growth": "7.08",
+   "revenue": "12688867",
+   "staff": "47"
+  },
+  "BIZ-00096": {
+   "hood": "Fruitvale",
+   "growth": "7.35",
+   "revenue": "233303979",
+   "staff": "18"
+  },
+  "BIZ-00097": {
+   "hood": "Temescal",
+   "growth": "-1.26",
+   "revenue": "45115735",
+   "staff": "14"
+  },
+  "BIZ-00098": {
+   "hood": "Downtown",
+   "growth": "7.12",
+   "revenue": "12691017",
+   "staff": "11"
+  },
+  "BIZ-00099": {
+   "hood": "West Oakland",
+   "growth": "5.77",
+   "revenue": "",
+   "staff": "21"
+  },
+  "BIZ-00100": {
+   "hood": "Baylight District",
+   "growth": "0.44",
+   "revenue": "",
+   "staff": "85"
+  },
+  "BIZ-00101": {
+   "hood": "Downtown",
+   "growth": "7.15",
+   "revenue": "1341606",
+   "staff": "10"
+  },
+  "BIZ-00102": {
+   "hood": "Downtown",
+   "growth": "7.93",
+   "revenue": "732396",
+   "staff": "3"
+  },
+  "BIZ-00103": {
+   "hood": "West Oakland",
+   "growth": "5.38",
+   "revenue": "",
+   "staff": "20"
+  },
+  "BIZ-00104": {
+   "hood": "Baylight District",
+   "growth": "-4.09",
+   "revenue": "2192459",
+   "staff": "15"
+  },
+  "BIZ-00105": {
+   "hood": "Baylight District",
+   "growth": "-1.84",
+   "revenue": "",
+   "staff": "0"
+  },
+  "BIZ-00106": {
+   "hood": "Temescal",
+   "growth": "0.62",
+   "revenue": "373203",
+   "staff": "5"
+  },
+  "BIZ-00107": {
+   "hood": "Temescal",
+   "growth": "-0.68",
+   "revenue": "371790",
+   "staff": "5"
+  },
+  "BIZ-00108": {
+   "hood": "Adams Point",
+   "growth": "2.37",
+   "revenue": "776216",
+   "staff": "8"
+  },
+  "BIZ-00109": {
+   "hood": "Adams Point",
+   "growth": "-4.29",
+   "revenue": "1149566",
+   "staff": "11"
+  },
+  "BIZ-00111": {
+   "hood": "Adams Point",
+   "growth": "-5.59",
+   "revenue": "522022",
+   "staff": "5"
+  },
+  "BIZ-00112": {
+   "hood": "Adams Point",
+   "growth": "0.55",
+   "revenue": "626376",
+   "staff": "6"
+  },
+  "BIZ-00113": {
+   "hood": "Brooklyn",
+   "growth": "3.5",
+   "revenue": "1191003",
+   "staff": "9"
+  },
+  "BIZ-00114": {
+   "hood": "Brooklyn",
+   "growth": "-3.95",
+   "revenue": "2038780",
+   "staff": "14"
+  },
+  "BIZ-00115": {
+   "hood": "Brooklyn",
+   "growth": "2.72",
+   "revenue": "1757287",
+   "staff": "12"
+  },
+  "BIZ-00116": {
+   "hood": "Brooklyn",
+   "growth": "3.2",
+   "revenue": "2209579",
+   "staff": "16"
+  },
+  "BIZ-00117": {
+   "hood": "Brooklyn",
+   "growth": "-3.74",
+   "revenue": "1163313",
+   "staff": "8"
+  },
+  "BIZ-00118": {
+   "hood": "Brooklyn",
+   "growth": "1.26",
+   "revenue": "726255",
+   "staff": "5"
+  },
+  "BIZ-00119": {
+   "hood": "Chinatown",
+   "growth": "2.95",
+   "revenue": "1247985",
+   "staff": "14"
+  },
+  "BIZ-00120": {
+   "hood": "Chinatown",
+   "growth": "-3.9",
+   "revenue": "1112341",
+   "staff": "12"
+  },
+  "BIZ-00121": {
+   "hood": "Chinatown",
+   "growth": "2.35",
+   "revenue": "559017",
+   "staff": "6"
+  },
+  "BIZ-00122": {
+   "hood": "Chinatown",
+   "growth": "-3.74",
+   "revenue": "649282",
+   "staff": "7"
+  },
+  "BIZ-00123": {
+   "hood": "Chinatown",
+   "growth": "-2.52",
+   "revenue": "801075",
+   "staff": "9"
+  },
+  "BIZ-00124": {
+   "hood": "Dimond",
+   "growth": "2.94",
+   "revenue": "566380",
+   "staff": "7"
+  },
+  "BIZ-00125": {
+   "hood": "Dimond",
+   "growth": "-3.78",
+   "revenue": "708684",
+   "staff": "8"
+  },
+  "BIZ-00126": {
+   "hood": "Dimond",
+   "growth": "-3.4",
+   "revenue": "531775",
+   "staff": "6"
+  },
+  "BIZ-00127": {
+   "hood": "Dimond",
+   "growth": "3.83",
+   "revenue": "936645",
+   "staff": "11"
+  },
+  "BIZ-00128": {
+   "hood": "Dimond",
+   "growth": "1.05",
+   "revenue": "354119",
+   "staff": "4"
+  },
+  "BIZ-00129": {
+   "hood": "East Oakland",
+   "growth": "0.52",
+   "revenue": "1061987",
+   "staff": "13"
+  },
+  "BIZ-00130": {
+   "hood": "East Oakland",
+   "growth": "4.51",
+   "revenue": "585551",
+   "staff": "8"
+  },
+  "BIZ-00131": {
+   "hood": "East Oakland",
+   "growth": "4.06",
+   "revenue": "730693",
+   "staff": "9"
+  },
+  "BIZ-00132": {
+   "hood": "East Oakland",
+   "growth": "6.56",
+   "revenue": "906738",
+   "staff": "12"
+  },
+  "BIZ-00133": {
+   "hood": "Eastlake",
+   "growth": "-5.22",
+   "revenue": "922314",
+   "staff": "10"
+  },
+  "BIZ-00134": {
+   "hood": "Eastlake",
+   "growth": "2.5",
+   "revenue": "1064820",
+   "staff": "12"
+  },
+  "BIZ-00135": {
+   "hood": "Eastlake",
+   "growth": "1.4",
+   "revenue": "463156",
+   "staff": "5"
+  },
+  "BIZ-00136": {
+   "hood": "Eastlake",
+   "growth": "2.37",
+   "revenue": "799924",
+   "staff": "9"
+  },
+  "BIZ-00137": {
+   "hood": "Eastlake",
+   "growth": "-4.31",
+   "revenue": "553538",
+   "staff": "6"
+  },
+  "BIZ-00138": {
+   "hood": "Eastlake",
+   "growth": "0.69",
+   "revenue": "462065",
+   "staff": "5"
+  },
+  "BIZ-00139": {
+   "hood": "Glenview",
+   "growth": "-6.62",
+   "revenue": "809148",
+   "staff": "9"
+  },
+  "BIZ-00140": {
+   "hood": "Glenview",
+   "growth": "-1.02",
+   "revenue": "492558",
+   "staff": "0"
+  },
+  "BIZ-00142": {
+   "hood": "Glenview",
+   "growth": "-1.45",
+   "revenue": "359938",
+   "staff": "0"
+  },
+  "BIZ-00143": {
+   "hood": "Glenview",
+   "growth": "-7.4",
+   "revenue": "627969",
+   "staff": "1"
+  },
+  "BIZ-00144": {
+   "hood": "Glenview",
+   "growth": "-1.3",
+   "revenue": "860600",
+   "staff": "0"
+  },
+  "BIZ-00145": {
+   "hood": "Grand Lake",
+   "growth": "0.81",
+   "revenue": "1418449",
+   "staff": "12"
+  },
+  "BIZ-00146": {
+   "hood": "Grand Lake",
+   "growth": "5.66",
+   "revenue": "860216",
+   "staff": "8"
+  },
+  "BIZ-00147": {
+   "hood": "Grand Lake",
+   "growth": "-0.68",
+   "revenue": "706506",
+   "staff": "6"
+  },
+  "BIZ-00148": {
+   "hood": "Grand Lake",
+   "growth": "7.84",
+   "revenue": "1579042",
+   "staff": "14"
+  },
+  "BIZ-00149": {
+   "hood": "Grand Lake",
+   "growth": "-0.01",
+   "revenue": "824531",
+   "staff": "7"
+  },
+  "BIZ-00150": {
+   "hood": "Ivy Hill",
+   "growth": "-9.77",
+   "revenue": "509829",
+   "staff": "0"
+  },
+  "BIZ-00151": {
+   "hood": "Ivy Hill",
+   "growth": "-2.6",
+   "revenue": "310543",
+   "staff": "0"
+  },
+  "BIZ-00152": {
+   "hood": "Ivy Hill",
+   "growth": "-3.25",
+   "revenue": "257024",
+   "staff": "0"
+  },
+  "BIZ-00154": {
+   "hood": "Ivy Hill",
+   "growth": "-2.52",
+   "revenue": "570878",
+   "staff": "0"
+  },
+  "BIZ-00155": {
+   "hood": "Ivy Hill",
+   "growth": "-2.85",
+   "revenue": "257154",
+   "staff": "0"
+  },
+  "BIZ-00156": {
+   "hood": "KONO",
+   "growth": "6.49",
+   "revenue": "1140577",
+   "staff": "13"
+  },
+  "BIZ-00157": {
+   "hood": "KONO",
+   "growth": "4.91",
+   "revenue": "548321",
+   "staff": "6"
+  },
+  "BIZ-00158": {
+   "hood": "KONO",
+   "growth": "6.6",
+   "revenue": "1010016",
+   "staff": "12"
+  },
+  "BIZ-00159": {
+   "hood": "KONO",
+   "growth": "-1.07",
+   "revenue": "455861",
+   "staff": "5"
+  },
+  "BIZ-00160": {
+   "hood": "Laurel",
+   "growth": "-4.97",
+   "revenue": "1133702",
+   "staff": "12"
+  },
+  "BIZ-00161": {
+   "hood": "Laurel",
+   "growth": "0.77",
+   "revenue": "693123",
+   "staff": "8"
+  },
+  "BIZ-00162": {
+   "hood": "Laurel",
+   "growth": "-6.4",
+   "revenue": "657158",
+   "staff": "7"
+  },
+  "BIZ-00163": {
+   "hood": "Laurel",
+   "growth": "0.5",
+   "revenue": "995847",
+   "staff": "11"
+  },
+  "BIZ-00164": {
+   "hood": "Laurel",
+   "growth": "-0.14",
+   "revenue": "471596",
+   "staff": "5"
+  },
+  "BIZ-00165": {
+   "hood": "Piedmont Ave",
+   "growth": "3.36",
+   "revenue": "4049506",
+   "staff": "14"
+  },
+  "BIZ-00166": {
+   "hood": "Piedmont Ave",
+   "growth": "-0.15",
+   "revenue": "1009184",
+   "staff": "6"
+  },
+  "BIZ-00167": {
+   "hood": "Piedmont Ave",
+   "growth": "-0.03",
+   "revenue": "1345078",
+   "staff": "8"
+  },
+  "BIZ-00168": {
+   "hood": "Rockridge",
+   "growth": "1.15",
+   "revenue": "1967411",
+   "staff": "11"
+  },
+  "BIZ-00169": {
+   "hood": "Rockridge",
+   "growth": "7.05",
+   "revenue": "2536762",
+   "staff": "15"
+  },
+  "BIZ-00170": {
+   "hood": "Rockridge",
+   "growth": "3.84",
+   "revenue": "2460081",
+   "staff": "8"
+  },
+  "BIZ-00171": {
+   "hood": "Rockridge",
+   "growth": "-0.28",
+   "revenue": "1246966",
+   "staff": "7"
+  },
+  "BIZ-00172": {
+   "hood": "San Antonio",
+   "growth": "-1.36",
+   "revenue": "865327",
+   "staff": "6"
+  },
+  "BIZ-00173": {
+   "hood": "San Antonio",
+   "growth": "-5.69",
+   "revenue": "860491",
+   "staff": "11"
+  },
+  "BIZ-00174": {
+   "hood": "San Antonio",
+   "growth": "-0.26",
+   "revenue": "469376",
+   "staff": "5"
+  },
+  "BIZ-00175": {
+   "hood": "San Antonio",
+   "growth": "-5.49",
+   "revenue": "547244",
+   "staff": "7"
+  },
+  "BIZ-00176": {
+   "hood": "San Antonio",
+   "growth": "1.92",
+   "revenue": "565711",
+   "staff": "8"
+  },
+  "BIZ-00177": {
+   "hood": "San Antonio",
+   "growth": "0.38",
+   "revenue": "392342",
+   "staff": "5"
+  },
+  "BIZ-00178": {
+   "hood": "Uptown",
+   "growth": "8.55",
+   "revenue": "1741550",
+   "staff": "16"
+  },
+  "BIZ-00179": {
+   "hood": "Uptown",
+   "growth": "1.24",
+   "revenue": "648363",
+   "staff": "6"
+  },
+  "BIZ-00180": {
+   "hood": "Rockridge",
+   "growth": "0.75",
+   "revenue": "384465",
+   "staff": "4"
+  },
+  "BIZ-00181": {
+   "hood": "Piedmont Ave",
+   "growth": "4",
+   "revenue": "291553",
+   "staff": "8"
+  },
+  "BIZ-00182": {
+   "hood": "Rockridge",
+   "growth": "4.58",
+   "revenue": "4038421",
+   "staff": "38"
+  },
+  "BIZ-00183": {
+   "hood": "Jack London",
+   "growth": "9.55",
+   "revenue": "46970025",
+   "staff": "143"
+  },
+  "BIZ-00184": {
+   "hood": "Fruitvale",
+   "growth": "8.48",
+   "revenue": "7498692",
+   "staff": "42"
+  },
+  "BIZ-00185": {
+   "hood": "Grand Lake",
+   "growth": "-1.61",
+   "revenue": "382079",
+   "staff": "4"
+  },
+  "BIZ-00186": {
+   "hood": "West Oakland",
+   "growth": "13.72",
+   "revenue": "9162435",
+   "staff": "45"
+  },
+  "BIZ-00187": {
+   "hood": "West Oakland",
+   "growth": "12.9",
+   "revenue": "9155723",
+   "staff": "45"
+  },
+  "BIZ-00188": {
+   "hood": "West Oakland",
+   "growth": "11.68",
+   "revenue": "9136536",
+   "staff": "45"
+  },
+  "BIZ-00189": {
+   "hood": "West Oakland",
+   "growth": "12.86",
+   "revenue": "9155616",
+   "staff": "45"
+  },
+  "BIZ-00190": {
+   "hood": "West Oakland",
+   "growth": "5.45",
+   "revenue": "503362",
+   "staff": "6"
+  },
+  "BIZ-00191": {
+   "hood": "Jack London",
+   "growth": "6.75",
+   "revenue": "726804",
+   "staff": "11"
+  },
+  "BIZ-00192": {
+   "hood": "Jack London",
+   "growth": "6.43",
+   "revenue": "806943",
+   "staff": "9"
+  },
+  "BIZ-00193": {
+   "hood": "Jack London",
+   "growth": "6.15",
+   "revenue": "806124",
+   "staff": "9"
+  },
+  "BIZ-00194": {
+   "hood": "Jack London",
+   "growth": "6.14",
+   "revenue": "726289",
+   "staff": "11"
+  },
+  "BIZ-00195": {
+   "hood": "Jack London",
+   "growth": "7.09",
+   "revenue": "727034",
+   "staff": "11"
+  },
+  "BIZ-00196": {
+   "hood": "Jack London",
+   "growth": "6.61",
+   "revenue": "726414",
+   "staff": "11"
+  },
+  "BIZ-00197": {
+   "hood": "Jack London",
+   "growth": "6.7",
+   "revenue": "726275",
+   "staff": "11"
+  },
+  "BIZ-00198": {
+   "hood": "Jack London",
+   "growth": "5.98",
+   "revenue": "725961",
+   "staff": "11"
+  },
+  "BIZ-00199": {
+   "hood": "Downtown",
+   "growth": "7.54",
+   "revenue": "6260876",
+   "staff": "26"
+  },
+  "BIZ-00200": {
+   "hood": "Downtown",
+   "growth": "7.72",
+   "revenue": "6260251",
+   "staff": "26"
+  },
+  "BIZ-00201": {
+   "hood": "Downtown",
+   "growth": "6.4",
+   "revenue": "6252273",
+   "staff": "26"
+  },
+  "BIZ-00202": {
+   "hood": "Downtown",
+   "growth": "7.05",
+   "revenue": "6257546",
+   "staff": "26"
+  },
+  "BIZ-00203": {
+   "hood": "Chinatown",
+   "growth": "0.45",
+   "revenue": "500837",
+   "staff": "6"
+  },
+  "BIZ-00204": {
+   "hood": "Chinatown",
+   "growth": "1.64",
+   "revenue": "722396",
+   "staff": "11"
+  },
+  "BIZ-00205": {
+   "hood": "Chinatown",
+   "growth": "-5.19",
+   "revenue": "379799",
+   "staff": "4"
+  },
+  "BIZ-00206": {
+   "hood": "Chinatown",
+   "growth": "1",
+   "revenue": "380736",
+   "staff": "4"
+  },
+  "BIZ-00207": {
+   "hood": "Chinatown",
+   "growth": "-0.83",
+   "revenue": "1201963",
+   "staff": "15"
+  },
+  "BIZ-00208": {
+   "hood": "Uptown",
+   "growth": "6.15",
+   "revenue": "806457",
+   "staff": "9"
+  },
+  "BIZ-00209": {
+   "hood": "Uptown",
+   "growth": "5.45",
+   "revenue": "805811",
+   "staff": "9"
+  },
+  "BIZ-00210": {
+   "hood": "Uptown",
+   "growth": "5.98",
+   "revenue": "806101",
+   "staff": "9"
+  },
+  "BIZ-00211": {
+   "hood": "Uptown",
+   "growth": "6.12",
+   "revenue": "725746",
+   "staff": "11"
+  },
+  "BIZ-00212": {
+   "hood": "Uptown",
+   "growth": "6.19",
+   "revenue": "725706",
+   "staff": "11"
+  },
+  "BIZ-00213": {
+   "hood": "KONO",
+   "growth": "2.44",
+   "revenue": "803759",
+   "staff": "9"
+  },
+  "BIZ-00214": {
+   "hood": "KONO",
+   "growth": "4.15",
+   "revenue": "723369",
+   "staff": "11"
+  },
+  "BIZ-00215": {
+   "hood": "KONO",
+   "growth": "-2.95",
+   "revenue": "380100",
+   "staff": "4"
+  },
+  "BIZ-00216": {
+   "hood": "KONO",
+   "growth": "4.08",
+   "revenue": "804035",
+   "staff": "9"
+  },
+  "BIZ-00217": {
+   "hood": "KONO",
+   "growth": "4.73",
+   "revenue": "724035",
+   "staff": "11"
+  },
+  "BIZ-00218": {
+   "hood": "Temescal",
+   "growth": "0.03",
+   "revenue": "4011714",
+   "staff": "38"
+  },
+  "BIZ-00219": {
+   "hood": "Temescal",
+   "growth": "-6.47",
+   "revenue": "379273",
+   "staff": "4"
+  },
+  "BIZ-00220": {
+   "hood": "Temescal",
+   "growth": "-0.5",
+   "revenue": "4008908",
+   "staff": "38"
+  },
+  "BIZ-00221": {
+   "hood": "Temescal",
+   "growth": "0.96",
+   "revenue": "722266",
+   "staff": "11"
+  },
+  "BIZ-00222": {
+   "hood": "Temescal",
+   "growth": "-0.73",
+   "revenue": "500272",
+   "staff": "6"
+  },
+  "BIZ-00223": {
+   "hood": "Rockridge",
+   "growth": "3.87",
+   "revenue": "4023769",
+   "staff": "38"
+  },
+  "BIZ-00224": {
+   "hood": "Rockridge",
+   "growth": "6.53",
+   "revenue": "6253942",
+   "staff": "26"
+  },
+  "BIZ-00225": {
+   "hood": "Rockridge",
+   "growth": "4.04",
+   "revenue": "381863",
+   "staff": "4"
+  },
+  "BIZ-00226": {
+   "hood": "Rockridge",
+   "growth": "2.29",
+   "revenue": "1204900",
+   "staff": "15"
+  },
+  "BIZ-00227": {
+   "hood": "Piedmont Ave",
+   "growth": "5.29",
+   "revenue": "725138",
+   "staff": "11"
+  },
+  "BIZ-00228": {
+   "hood": "Piedmont Ave",
+   "growth": "5.5",
+   "revenue": "725551",
+   "staff": "11"
+  },
+  "BIZ-00229": {
+   "hood": "Piedmont Ave",
+   "growth": "3.81",
+   "revenue": "382125",
+   "staff": "4"
+  },
+  "BIZ-00230": {
+   "hood": "Piedmont Ave",
+   "growth": "2.96",
+   "revenue": "4021999",
+   "staff": "38"
+  },
+  "BIZ-00231": {
+   "hood": "Piedmont Ave",
+   "growth": "3.5",
+   "revenue": "502421",
+   "staff": "6"
+  },
+  "BIZ-00232": {
+   "hood": "Piedmont Ave",
+   "growth": "3.85",
+   "revenue": "382036",
+   "staff": "4"
+  },
+  "BIZ-00233": {
+   "hood": "Piedmont Ave",
+   "growth": "3.53",
+   "revenue": "381889",
+   "staff": "4"
+  },
+  "BIZ-00234": {
+   "hood": "Piedmont Ave",
+   "growth": "3.16",
+   "revenue": "381761",
+   "staff": "4"
+  },
+  "BIZ-00235": {
+   "hood": "Piedmont Ave",
+   "growth": "3.43",
+   "revenue": "381967",
+   "staff": "4"
+  },
+  "BIZ-00236": {
+   "hood": "Lake Merritt",
+   "growth": "3.83",
+   "revenue": "724139",
+   "staff": "11"
+  },
+  "BIZ-00237": {
+   "hood": "Lake Merritt",
+   "growth": "4.35",
+   "revenue": "6241842",
+   "staff": "26"
+  },
+  "BIZ-00238": {
+   "hood": "Lake Merritt",
+   "growth": "3.84",
+   "revenue": "723879",
+   "staff": "11"
+  },
+  "BIZ-00239": {
+   "hood": "Lake Merritt",
+   "growth": "-2.76",
+   "revenue": "380554",
+   "staff": "4"
+  },
+  "BIZ-00240": {
+   "hood": "Lake Merritt",
+   "growth": "2.64",
+   "revenue": "381577",
+   "staff": "4"
+  },
+  "BIZ-00241": {
+   "hood": "Lake Merritt",
+   "growth": "4.03",
+   "revenue": "723858",
+   "staff": "11"
+  },
+  "BIZ-00242": {
+   "hood": "Lake Merritt",
+   "growth": "3.9",
+   "revenue": "724053",
+   "staff": "11"
+  },
+  "BIZ-00243": {
+   "hood": "Adams Point",
+   "growth": "1.63",
+   "revenue": "722180",
+   "staff": "11"
+  },
+  "BIZ-00244": {
+   "hood": "Adams Point",
+   "growth": "0.95",
+   "revenue": "500556",
+   "staff": "6"
+  },
+  "BIZ-00245": {
+   "hood": "Adams Point",
+   "growth": "2.43",
+   "revenue": "722833",
+   "staff": "11"
+  },
+  "BIZ-00246": {
+   "hood": "Adams Point",
+   "growth": "1",
+   "revenue": "4012740",
+   "staff": "38"
+  },
+  "BIZ-00247": {
+   "hood": "Grand Lake",
+   "growth": "4.97",
+   "revenue": "806296",
+   "staff": "9"
+  },
+  "BIZ-00248": {
+   "hood": "Grand Lake",
+   "growth": "4.35",
+   "revenue": "725264",
+   "staff": "11"
+  },
+  "BIZ-00249": {
+   "hood": "Grand Lake",
+   "growth": "3.48",
+   "revenue": "381905",
+   "staff": "4"
+  },
+  "BIZ-00250": {
+   "hood": "Grand Lake",
+   "growth": "4.77",
+   "revenue": "725521",
+   "staff": "11"
+  },
+  "BIZ-00251": {
+   "hood": "Grand Lake",
+   "growth": "4.16",
+   "revenue": "724062",
+   "staff": "11"
+  },
+  "BIZ-00252": {
+   "hood": "Eastlake",
+   "growth": "2.38",
+   "revenue": "722769",
+   "staff": "11"
+  },
+  "BIZ-00253": {
+   "hood": "Eastlake",
+   "growth": "2.04",
+   "revenue": "722318",
+   "staff": "11"
+  },
+  "BIZ-00254": {
+   "hood": "Eastlake",
+   "growth": "3.2",
+   "revenue": "6235967",
+   "staff": "26"
+  },
+  "BIZ-00255": {
+   "hood": "Eastlake",
+   "growth": "-5.64",
+   "revenue": "379369",
+   "staff": "4"
+  },
+  "BIZ-00256": {
+   "hood": "Brooklyn",
+   "growth": "0.13",
+   "revenue": "500141",
+   "staff": "6"
+  },
+  "BIZ-00257": {
+   "hood": "Brooklyn",
+   "growth": "-0.18",
+   "revenue": "4004847",
+   "staff": "38"
+  },
+  "BIZ-00258": {
+   "hood": "Brooklyn",
+   "growth": "-0.33",
+   "revenue": "499844",
+   "staff": "6"
+  },
+  "BIZ-00259": {
+   "hood": "Brooklyn",
+   "growth": "0.93",
+   "revenue": "380120",
+   "staff": "4"
+  },
+  "BIZ-00260": {
+   "hood": "San Antonio",
+   "growth": "2.35",
+   "revenue": "6226615",
+   "staff": "26"
+  },
+  "BIZ-00261": {
+   "hood": "San Antonio",
+   "growth": "-1.39",
+   "revenue": "1200475",
+   "staff": "15"
+  },
+  "BIZ-00262": {
+   "hood": "San Antonio",
+   "growth": "1.52",
+   "revenue": "721676",
+   "staff": "11"
+  },
+  "BIZ-00263": {
+   "hood": "San Antonio",
+   "growth": "-0.07",
+   "revenue": "500431",
+   "staff": "6"
+  },
+  "BIZ-00264": {
+   "hood": "Fruitvale",
+   "growth": "0.19",
+   "revenue": "381743",
+   "staff": "4"
+  },
+  "BIZ-00265": {
+   "hood": "Fruitvale",
+   "growth": "7.72",
+   "revenue": "726661",
+   "staff": "11"
+  },
+  "BIZ-00266": {
+   "hood": "Fruitvale",
+   "growth": "6.81",
+   "revenue": "382972",
+   "staff": "4"
+  },
+  "BIZ-00267": {
+   "hood": "Fruitvale",
+   "growth": "7.43",
+   "revenue": "726680",
+   "staff": "11"
+  },
+  "BIZ-00268": {
+   "hood": "Fruitvale",
+   "growth": "5.95",
+   "revenue": "382667",
+   "staff": "4"
+  },
+  "BIZ-00269": {
+   "hood": "Fruitvale",
+   "growth": "7.66",
+   "revenue": "726566",
+   "staff": "11"
+  },
+  "BIZ-00270": {
+   "hood": "Fruitvale",
+   "growth": "7.48",
+   "revenue": "726565",
+   "staff": "11"
+  },
+  "BIZ-00271": {
+   "hood": "Fruitvale",
+   "growth": "7.65",
+   "revenue": "726685",
+   "staff": "11"
+  },
+  "BIZ-00272": {
+   "hood": "East Oakland",
+   "growth": "-0.12",
+   "revenue": "8048224",
+   "staff": "30"
+  },
+  "BIZ-00273": {
+   "hood": "East Oakland",
+   "growth": "1.25",
+   "revenue": "8060111",
+   "staff": "30"
+  },
+  "BIZ-00274": {
+   "hood": "East Oakland",
+   "growth": "4.88",
+   "revenue": "725403",
+   "staff": "11"
+  },
+  "BIZ-00275": {
+   "hood": "East Oakland",
+   "growth": "3.51",
+   "revenue": "724288",
+   "staff": "11"
+  },
+  "BIZ-00276": {
+   "hood": "East Oakland",
+   "growth": "3.27",
+   "revenue": "502568",
+   "staff": "6"
+  },
+  "BIZ-00277": {
+   "hood": "East Oakland",
+   "growth": "3.28",
+   "revenue": "502696",
+   "staff": "6"
+  },
+  "BIZ-00278": {
+   "hood": "East Oakland",
+   "growth": "3.32",
+   "revenue": "502521",
+   "staff": "6"
+  },
+  "BIZ-00279": {
+   "hood": "Laurel",
+   "growth": "-0.98",
+   "revenue": "1200853",
+   "staff": "15"
+  },
+  "BIZ-00280": {
+   "hood": "Laurel",
+   "growth": "-1.05",
+   "revenue": "500414",
+   "staff": "6"
+  },
+  "BIZ-00281": {
+   "hood": "Laurel",
+   "growth": "1.37",
+   "revenue": "802101",
+   "staff": "9"
+  },
+  "BIZ-00282": {
+   "hood": "Laurel",
+   "growth": "0.59",
+   "revenue": "380507",
+   "staff": "4"
+  },
+  "BIZ-00283": {
+   "hood": "Laurel",
+   "growth": "0.23",
+   "revenue": "500399",
+   "staff": "6"
+  },
+  "BIZ-00284": {
+   "hood": "Laurel",
+   "growth": "-1.13",
+   "revenue": "1200689",
+   "staff": "15"
+  },
+  "BIZ-00285": {
+   "hood": "Dimond",
+   "growth": "1.49",
+   "revenue": "722441",
+   "staff": "11"
+  },
+  "BIZ-00286": {
+   "hood": "Dimond",
+   "growth": "1.87",
+   "revenue": "722729",
+   "staff": "11"
+  },
+  "BIZ-00287": {
+   "hood": "Dimond",
+   "growth": "0.77",
+   "revenue": "380687",
+   "staff": "4"
+  },
+  "BIZ-00288": {
+   "hood": "Dimond",
+   "growth": "0.66",
+   "revenue": "380713",
+   "staff": "4"
+  },
+  "BIZ-00289": {
+   "hood": "Dimond",
+   "growth": "2.23",
+   "revenue": "722690",
+   "staff": "11"
+  },
+  "BIZ-00290": {
+   "hood": "Chinatown",
+   "growth": "0.75",
+   "revenue": "600306",
+   "staff": "8"
+  },
+  "BIZ-00291": {
+   "hood": "Piedmont Ave",
+   "growth": "1.84",
+   "revenue": "600484",
+   "staff": "8"
+  },
+  "BIZ-00292": {
+   "hood": "Fruitvale",
+   "growth": "2.93",
+   "revenue": "600831",
+   "staff": "8"
+  },
+  "BIZ-00293": {
+   "hood": "Grand Lake",
+   "growth": "1.68",
+   "revenue": "600544",
+   "staff": "8"
+  },
+  "BIZ-00294": {
+   "hood": "West Oakland",
+   "growth": "-3",
+   "revenue": "718823",
+   "staff": "11"
+  },
+  "BIZ-00295": {
+   "hood": "West Oakland",
+   "growth": "4.59",
+   "revenue": "721565",
+   "staff": "11"
+  },
+  "BIZ-00296": {
+   "hood": "West Oakland",
+   "growth": "4.49",
+   "revenue": "721524",
+   "staff": "11"
+  },
+  "BIZ-00297": {
+   "hood": "West Oakland",
+   "growth": "4.57",
+   "revenue": "721558",
+   "staff": "11"
+  },
+  "BIZ-00298": {
+   "hood": "West Oakland",
+   "growth": "-2.35",
+   "revenue": "379537",
+   "staff": "4"
+  },
+  "BIZ-00299": {
+   "hood": "West Oakland",
+   "growth": "4.51",
+   "revenue": "721532",
+   "staff": "11"
+  },
+  "BIZ-00300": {
+   "hood": "West Oakland",
+   "growth": "3.5",
+   "revenue": "380601",
+   "staff": "4"
+  },
+  "BIZ-00301": {
+   "hood": "West Oakland",
+   "growth": "4.43",
+   "revenue": "721499",
+   "staff": "11"
+  }
+ },
+ "config": [
+  "civicMold_school = cost=20000000;run=2;sentiment=0.1;communityEngagement=0.06;schoolQuality=0.05",
+  "civicMold_clinic = cost=25000000;run=2;health=0.6;sentiment=0.1;communityEngagement=0.04",
+  "civicMold_housing = cost=40000000;run=2;sentiment=0.1;communityEngagement=0.06",
+  "civicMold_shopping = cost=15000000;run=2;retail=0.12;traffic=0.05;sentiment=0.05",
+  "civicMold_building = cost=80000000;run=2;retail=0.08;traffic=0.06;nightlife=0.04;sentiment=0.06",
+  "civicMold_park = cost=10000000;run=2;publicSpaces=0.1;sentiment=0.08;communityEngagement=0.05",
+  "civicMold_event = cost=1000000;run=2;nightlife=0.08;retail=0.05;sentiment=0.06;traffic=0.05",
+  "civicMoldStand_school = ledger=business;sector=Education;upkeep=153846;sentiment=0.02;communityEngagement=0.012",
+  "civicMoldStand_clinic = ledger=business;sector=Healthcare;upkeep=192308;health=0.12;sentiment=0.02;communityEngagement=0.008",
+  "civicMoldStand_shopping = ledger=business;sector=Retail;upkeep=0",
+  "civicMoldStand_building = ledger=business;sector=Professional Services;upkeep=0",
+  "civicMoldStand_park = ledger=program;placeKind=park;upkeep=76923;publicSpaces=0.02;sentiment=0.016;communityEngagement=0.01",
+  "civicMoldStand_housing = ledger=none;upkeep=0",
+  "civicMoldFailFactor = -0.6",
+  "civicMotionFloorCycles = 6",
+  "civicMotionsOn = 0",
+  "civicMotionVotesNeeded = 5",
+  "hoodOwnNightlifeWeight = 1",
+  "hoodOwnRampCycles = 4",
+  "hoodOwnRampStartCycle = 0",
+  "hoodOwnRetailWeight = 1",
+  "approvalAbsenceCap = 0",
+  "approvalIdle = 0",
+  "approvalIdleCycles = 0",
+  "approvalIdleFromCycle = 0",
+  "approvalMotionFailed = 0",
+  "approvalMotionLanding = 0",
+  "approvalMotionLandingFloor = 0",
+  "approvalMotionPassed = 0",
+  "approvalNoBallot = 0",
+  "approvalNoShow = 0"
+ ],
+ "log": [
+  "civic.51 config ready: seeded 0 row(s)",
+  "motion INIT-921 \"Rockridge Night Market\": event passed, fire 1 of 2, strength 1 → Rockridge",
+  "motion INIT-922 \"Glenview Pocket Park\": park passed, fire 1 of 2, strength 1 → Glenview",
+  "motion INIT-923 \"Dimond Shopping Arcade\": shopping passed, fire 1 of 2, strength 1 → Dimond",
+  "motion INIT-924 \"Laurel School Wing\": school passed, fire 1 of 2, strength 1 → Laurel",
+  "motion INIT-925 \"Fruitvale Clinic\": clinic passed, fire 1 of 2, strength 1 → Fruitvale",
+  "motion INIT-926 \"West Oakland Homes\": housing passed, fire 1 of 2, strength 1 → West Oakland",
+  "motion INIT-927 \"Temescal Walk-In Clinic\": clinic failed, fire 1 of 2, strength -0.6 → Temescal",
+  "applyInitiativeImplementationEffects_: engine.132 health relief from \"Temescal Community Health Center\" intensity 0.9 -> Temescal",
+  "applyInitiativeImplementationEffects_: engine.132 health relief from \"Fruitvale Clinic\" intensity 0.6 -> Fruitvale",
+  "applyInitiativeImplementationEffects_ civic.51 M20: the city carried 1 standing thing(s), $240385 — INIT-002 $240385 of $240385 (D1 $80128, D3 $80128, D5 $80128)",
+  "applyNeighborhoodEffectsFold_: initiative → 11 hood(s), approval (cycle 119 carry) → 22 hood(s)",
+  "civicInitiativeEngine: INIT-007 grace exhausted (3/3) — released to silence, this one is genuinely stalled",
+  "applyBusinessDynamics_ engine.96:292 businesses, 292 drifted, 63 in distress, 5 disrupted, 0 under success pressure, 10 shed, 0 closing now, 0 winding down, mayor 56, initiative lift 84 / drag 18, ship shipping_slowdown peak on 1, game-week bars 54 at -0.02pp",
+  "checkForPromotions_ v2.3: 1 citizens promoted (1 by migration wave)",
+  "decayMediaAttention_: 29 attention decays, 2 tier demotions",
+  "checkFamilyMatchPromotions_: POP-00017 Raines grabbed for a spouse — Sora Laurent (Chinatown) is not in or beside Rockridge; nothing lands (C120)",
+  "checkBusinessOwnerPromotions_: Rashid Nair takes over Fourteenth Street Capital in Downtown (C120, profit $3774587)",
+  "processAdvancementIntake_ v1.4 complete: {\"usageProcessed\":34,\"usageSkipped\":0,\"advancementsProcessed\":36,\"promotionsTriggered\":3,\"errors\":[],\"paperFame\":0,\"paperFameNoRow\":0,\"paperFameUnresolved\":0,\"ladderSeededHeld\":74,\"emergencePromotionsQueued\":0,\"familyEm",
+  "{\"cycle\":120,\"totalMs\":189816,\"phaseCount\":132,\"slowest\":[{\"phase\":\"Phase11-MaintainLifeHistoryLog\",\"ms\":50881,\"ok\":true},{\"phase\":\"Phase10-ExecuteIntents\",\"ms\":22102,\"ok\":true},{\"phase\":\"Phase5-CitizenEvents\",\"ms\":19508,\"ok\":true},{\"phase\":\"Phase5-Advancement",
+  "Cycle completed. Engine errors logged: 0; audit issues tracked: 1; rng draws: 38052"
+ ]
+}

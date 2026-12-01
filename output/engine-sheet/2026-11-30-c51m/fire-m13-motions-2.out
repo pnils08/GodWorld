@@ -1,0 +1,30 @@
+◇ injected env (33) from ../.config/godworld/.env // tip: ◈ secrets for agents [www.dotenvx.com]
+{
+ "label": "c51m-m13-motions-2",
+ "expect": 119,
+ "at": "2026-12-01T08:13:31.558Z",
+ "pre": {
+  "bench": 119,
+  "live": 118,
+  "ee": 10,
+  "rileyLast": 119,
+  "checkpoint": null
+ },
+ "wallS": 266,
+ "http": 200,
+ "resp": {
+  "ok": true,
+  "state": "done",
+  "ranMs": 261910,
+  "persistErrors": []
+ },
+ "post": {
+  "bench": 120,
+  "live": 118,
+  "ee": 10,
+  "rileyLast": 120,
+  "checkpoint": null
+ },
+ "newEE": [],
+ "verdict": "PASS"
+}

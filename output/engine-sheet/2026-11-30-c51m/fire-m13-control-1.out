@@ -1,0 +1,176 @@
+◇ injected env (33) from ../.config/godworld/.env // tip: ⌁ auth for agents [www.vestauth.com]
+{
+ "label": "c51m-m13-control-1",
+ "expect": 118,
+ "at": "2026-12-01T07:40:47.051Z",
+ "pre": {
+  "bench": 118,
+  "live": 118,
+  "ee": 10,
+  "rileyLast": 118,
+  "checkpoint": null
+ },
+ "wallS": 236,
+ "http": 200,
+ "resp": {
+  "ok": true,
+  "state": "done",
+  "ranMs": 232683,
+  "persistErrors": [],
+  "carryForward": [
+   {
+    "key": "PREV_EVENING_JSON",
+    "event": "ghost-skipped",
+    "stamped": 122,
+    "cycleId": 119
+   },
+   {
+    "key": "PREV_EVENING_JSON",
+    "event": "recovered-from-sheet",
+    "cycle": 118,
+    "cycleId": 119
+   },
+   {
+    "key": "PREV_CYCLE_STATE_JSON",
+    "event": "ghost-skipped",
+    "stamped": 122,
+    "cycleId": 119
+   },
+   {
+    "key": "PREV_CYCLE_STATE_JSON",
+    "event": "recovered-from-sheet",
+    "cycle": 118,
+    "cycleId": 119
+   },
+   {
+    "key": "PREV_HOOD_ECON_JSON",
+    "event": "ghost-skipped",
+    "stamped": 122,
+    "cycleId": 119
+   },
+   {
+    "key": "PREV_HOOD_ECON_JSON",
+    "event": "recovered-from-sheet",
+    "cycle": 118,
+    "cycleId": 119
+   },
+   {
+    "key": "PREV_ACTIVITY_OBS_JSON",
+    "event": "ghost-skipped",
+    "stamped": 122,
+    "cycleId": 119
+   },
+   {
+    "key": "PREV_ACTIVITY_OBS_JSON",
+    "event": "recovered-from-sheet",
+    "cycle": 118,
+    "cycleId": 119
+   },
+   {
+    "key": "PREV_STORY_SEEDS_JSON",
+    "event": "ghost-skipped",
+    "stamped": 122,
+    "cycleId": 119
+   },
+   {
+    "key": "PREV_STORY_SEEDS_JSON",
+    "event": "recovered-from-sheet",
+    "cycle": 118,
+    "cycleId": 119
+   },
+   {
+    "key": "PREV_CONTRACT_SEEDS_JSON",
+    "event": "ghost-skipped",
+    "stamped": 122,
+    "cycleId": 119
+   },
+   {
+    "key": "PREV_CONTRACT_SEEDS_JSON",
+    "event": "recovered-from-sheet",
+    "cycle": 118,
+    "cycleId": 119
+   },
+   {
+    "key": "PREV_CITY_DYN_JSON",
+    "event": "ghost-skipped",
+    "stamped": 122,
+    "cycleId": 119
+   },
+   {
+    "key": "PREV_CITY_DYN_JSON",
+    "event": "recovered-from-sheet",
+    "cycle": 118,
+    "cycleId": 119
+   },
+   {
+    "key": "PREV_RELOC_FLOW_JSON",
+    "event": "ghost-skipped",
+    "stamped": 122,
+    "cycleId": 119
+   },
+   {
+    "key": "PREV_RELOC_FLOW_JSON",
+    "event": "recovered-from-sheet",
+    "cycle": 118,
+    "cycleId": 119
+   },
+   {
+    "key": "PREV_HOSP_ADMIT_CARRY_JSON",
+    "event": "ghost-skipped",
+    "stamped": 122,
+    "cycleId": 119
+   },
+   {
+    "key": "PREV_HOSP_ADMIT_CARRY_JSON",
+    "event": "recovered-from-sheet",
+    "cycle": 118,
+    "cycleId": 119
+   },
+   {
+    "key": "PREV_ARREST_CARRY_JSON",
+    "event": "ghost-skipped",
+    "stamped": 122,
+    "cycleId": 119
+   },
+   {
+    "key": "PREV_ARREST_CARRY_JSON",
+    "event": "recovered-from-sheet",
+    "cycle": 118,
+    "cycleId": 119
+   },
+   {
+    "key": "PREV_FRANCHISE_WEIGHT_JSON",
+    "event": "ghost-skipped",
+    "stamped": 122,
+    "cycleId": 119
+   },
+   {
+    "key": "PREV_FRANCHISE_WEIGHT_JSON",
+    "event": "recovered-from-sheet",
+    "cycle": 118,
+    "cycleId": 119
+   },
+   {
+    "key": "CHAOS_NBHD_FOLD_JSON",
+    "event": "ghost-skipped",
+    "stamped": 122,
+    "cycleId": 119
+   },
+   {
+    "key": "CHAOS_NBHD_FOLD_JSON",
+    "event": "recovered-from-sheet",
+    "cycle": 118,
+    "cycleId": 119
+   }
+  ]
+ },
+ "post": {
+  "bench": 119,
+  "live": 118,
+  "ee": 10,
+  "rileyLast": 119,
+  "checkpoint": null
+ },
+ "newEE": [],
+ "verdict": "PASS"
+}

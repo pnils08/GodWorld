@@ -1,0 +1,329 @@
+source: Engine_Run_Log | startedAt: 2026-12-01T08:08:41.075Z | state: done | lifecycle: run
+Execution started
+engine.94 Sheet contract ready: seeded 0 config row(s), added 0 civic header(s)
+engine.133 config ready: seeded 0 row(s)
+engine.135 config ready: seeded 0 row(s)
+engine.96 config ready: seeded 0 row(s)
+engine.160 config ready: seeded 0 row(s)
+engine.213 config ready: seeded 0 row(s)
+engine.157 config ready: seeded 0 row(s)
+engine.161 config ready: seeded 0 row(s)
+engine.148 config ready: seeded 0 row(s)
+engine.176 config ready: seeded 0 row(s)
+engine.178 config ready: seeded 0 row(s)
+engine.192 config ready: seeded 0 row(s)
+engine.221 config ready: seeded 0 row(s)
+engine.272 config ready: seeded 0 row(s)
+engine.275 config ready: seeded 0 row(s)
+engine.286 config ready: seeded 0 row(s)
+engine.276 config ready: seeded 0 row(s)
+engine.338 config ready: seeded 0 row(s)
+engine.356 config ready: seeded 0 row(s)
+civic.51 config ready: seeded 11 row(s)
+engine.349 config ready: seeded 0 row(s)
+engine.271 config ready: seeded 0 row(s)
+engine.254 config ready: seeded 0 row(s)
+engine.95 config ready: seeded 0 row(s)
+loadCarryForwardBlob_: PREV_EVENING_JSON prop is a SELF-GHOST (stamped cycle 122 >= cycle 119 about to run — a crashed run wrote it); ignoring, stepping back to the sheet ring
+loadCarryForwardBlob_: PREV_EVENING_JSON RECOVERED cycle 118 from Carry_Forward_Store (re-seeded the prop)
+loadCarryForwardBlob_: PREV_CYCLE_STATE_JSON prop is a SELF-GHOST (stamped cycle 122 >= cycle 119 about to run — a crashed run wrote it); ignoring, stepping back to the sheet ring
+loadCarryForwardBlob_: PREV_CYCLE_STATE_JSON RECOVERED cycle 118 from Carry_Forward_Store (re-seeded the prop)
+initializeSeededRng_: Initialized RNG with seed 119
+resetCycleAuditIssues_: Cleared audit issues for new cycle
+loadPreviousEvening_: Loaded evening data from cycle 118
+loadPreviousCycleState_: Restored state from cycle 118
+restoreCarriedRipples_: carried 6 economic + 3 initiative ripple(s) from cycle 118
+loadCarryForwardBlob_: PREV_HOOD_ECON_JSON prop is a SELF-GHOST (stamped cycle 122 >= cycle 119 about to run — a crashed run wrote it); ignoring, stepping back to the sheet ring
+loadCarryForwardBlob_: PREV_HOOD_ECON_JSON RECOVERED cycle 118 from Carry_Forward_Store (re-seeded the prop)
+seedCarriedNeighborhoodEconomies_: 22 hood(s) opened on last Cycle's economic mood
+loadCarryForwardBlob_: PREV_ACTIVITY_OBS_JSON prop is a SELF-GHOST (stamped cycle 122 >= cycle 119 about to run — a crashed run wrote it); ignoring, stepping back to the sheet ring
+loadCarryForwardBlob_: PREV_ACTIVITY_OBS_JSON RECOVERED cycle 118 from Carry_Forward_Store (re-seeded the prop)
+seedCarriedActivityObservations_: 11 Cycle(s) of activity history opened (baseline for the relative gates)
+loadCarryForwardBlob_: PREV_STORY_SEEDS_JSON prop is a SELF-GHOST (stamped cycle 122 >= cycle 119 about to run — a crashed run wrote it); ignoring, stepping back to the sheet ring
+loadCarryForwardBlob_: PREV_STORY_SEEDS_JSON RECOVERED cycle 118 from Carry_Forward_Store (re-seeded the prop)
+seedCarriedSeedList_: 51 story seed(s) from cycle 118 opened as S.storySeedsCarried for Phase 2 (the seed gates' input)
+loadCarryForwardBlob_: PREV_CONTRACT_SEEDS_JSON prop is a SELF-GHOST (stamped cycle 122 >= cycle 119 about to run — a crashed run wrote it); ignoring, stepping back to the sheet ring
+loadCarryForwardBlob_: PREV_CONTRACT_SEEDS_JSON RECOVERED cycle 118 from Carry_Forward_Store (re-seeded the prop)
+seedCarriedSeedList_: 58 contract seed(s) from cycle 118 opened as S.contractSeedsCarried for Phase 2 (the seed gates' input)
+loadCarryForwardBlob_: PREV_CITY_DYN_JSON prop is a SELF-GHOST (stamped cycle 122 >= cycle 119 about to run — a crashed run wrote it); ignoring, stepping back to the sheet ring
+loadCarryForwardBlob_: PREV_CITY_DYN_JSON RECOVERED cycle 118 from Carry_Forward_Store (re-seeded the prop)
+seedCarriedCityDynamics_: city mood carrier opened (8 metrics, sentiment 0.11)
+loadCarryForwardBlob_: PREV_RELOC_FLOW_JSON prop is a SELF-GHOST (stamped cycle 122 >= cycle 119 about to run — a crashed run wrote it); ignoring, stepping back to the sheet ring
+loadCarryForwardBlob_: PREV_RELOC_FLOW_JSON RECOVERED cycle 118 from Carry_Forward_Store (re-seeded the prop)
+loadCarryForwardBlob_: PREV_HOSP_ADMIT_CARRY_JSON prop is a SELF-GHOST (stamped cycle 122 >= cycle 119 about to run — a crashed run wrote it); ignoring, stepping back to the sheet ring
+loadCarryForwardBlob_: PREV_HOSP_ADMIT_CARRY_JSON RECOVERED cycle 118 from Carry_Forward_Store (re-seeded the prop)
+seedCarried admission carry: 22 hood fraction(s) from C118
+loadCarryForwardBlob_: PREV_ARREST_CARRY_JSON prop is a SELF-GHOST (stamped cycle 122 >= cycle 119 about to run — a crashed run wrote it); ignoring, stepping back to the sheet ring
+loadCarryForwardBlob_: PREV_ARREST_CARRY_JSON RECOVERED cycle 118 from Carry_Forward_Store (re-seeded the prop)
+seedCarried arrest carry: 22 hood fraction(s) from C118
+loadCarryForwardBlob_: PREV_FRANCHISE_WEIGHT_JSON prop is a SELF-GHOST (stamped cycle 122 >= cycle 119 about to run — a crashed run wrote it); ignoring, stepping back to the sheet ring
+loadCarryForwardBlob_: PREV_FRANCHISE_WEIGHT_JSON RECOVERED cycle 118 from Carry_Forward_Store (re-seeded the prop)
+seedCarriedFranchiseWeight_: 2 franchise weight(s) carried: {"A's":1,"Oaks":0.4512}
+sportsWeek A's: g 0 h 0 w 0 l 0 lens off-season vol 0 stakes 0 reach 0.15 exp 0.75 n 3 surprise 0 unsigned 0 signed 0 venueShare 0 venue Jack London/Downtown median null streak -
+sportsWeek Oaks: g 2 h 1 w 1 l 1 lens early-season vol 0.49 stakes 0.33 reach 0.25 exp 0.69 n 8 surprise -0.37 unsigned 0.07 signed -0.03 venueShare 0.5 venue Jack London/Downtown median 0.07 streak L1
+sportsCity: intensity 0.07 signed -0.03 reach 0.25 games 2 median 0.08 band quiet
+sportsStreak Oaks: L1 bar 5 → no headline
+applySportsSeason_ v3.1: 2 feed entries for cycle 119
+Season: early-season (deepest of A's off-season, Oaks early-season), Active: baseball, basketball
+Sports aftermath: A's title quiet 9 since C110 (2-0, share 0.100) = 0.023
+Sports sentiment: Oaks = -0.003 (record: 13-5, season: early-season, streak: L1, fan: excited, media: local)
+applySportsFeedTriggers_ v3.0: Total sentiment adjustment: 0.020 (games -0.003, aftermath 0.023)
+loadCivicVoiceSentiment_ v2.0: Loaded sentiment 0.162 from World_Config (stamped cycle 118, engine cycle 119)
+applyEditionCoverageEffects_ v2.1: Processing 5 domain ratings
+CIVIC: r1 positive → sentiment 0.0150, cooldown +0.80 (1 articles)
+COMMUNITY: r1 positive → sentiment 0.0075, cooldown +0.50 (1 articles)
+CULTURE: r0 neutral → sentiment 0.0000, cooldown +0.00 (1 articles)
+INFRASTRUCTURE: r-2 negative → sentiment -0.0150, cooldown +1.20 (1 articles)
+SPORTS: r2 positive → sentiment 0.0180, cooldown +2.00 (1 articles)
+COMPOUND: civic voice + civic media aligned (positive) → +0.0037
+applyEditionCoverageEffects_ v2.1: Sentiment adjustment: 0.0292
+applyEditionCoverageEffects_ v2.1: Complete. 5 domains → sentiment 0.0292, 0 triggers, 5 domain balance entries
+applyEditionCoverageEffects_ v2.1: Queued 5 mark-processed cell intents
+freezeCivicStageCohort_: Neighborhood_Demographics C118 frozen
+West Oakland Stabilization Fund: disbursement-active (economic) → intensity 1.00 → West Oakland
+Oakland Alternative Response Initiative: dispatch-live (safety) → intensity 1.00 → West Oakland, Fruitvale, East Oakland
+Fruitvale Transit Hub Phase II — Visioning: stalled (transit) → intensity -0.50 → Fruitvale
+Temescal Community Health Center: operational (health) → intensity 0.90 → Temescal
+Baylight District — Final Council Vote: construction-active (sports) → intensity 0.80 → Jack London, Downtown
+Oakland Youth Apprenticeship Pipeline: stalled (workforce) → intensity -0.50 → West Oakland, East Oakland, Fruitvale
+Downtown Economic Revitalization: stalled (economic) → intensity -0.50 → Downtown
+West Oakland Tenant Defense Fund: operational (economic) → intensity 0.90 → West Oakland
+Ivy Hill Revitalization Initiative: legislation-filed (economic) → intensity 0.05 → Ivy Hill
+Ivy Hill Community Revitalization: stalled (safety) → intensity -0.50 → Ivy Hill
+applyInitiativeImplementationEffects_: engine.132 health relief from "Temescal Community Health Center" intensity 0.9 -> Temescal
+applyInitiativeImplementationEffects_: engine.259 fund disbursement — 1 program(s): INIT-001 economic tranche 400000 of 19800000
+applyInitiativeImplementationEffects_: Job 5 spend — INIT-002 operating -240384.62 -> 10096153.8 (42 wk left); INIT-005 operating -346153.85 -> 14538461.5 (42 wk left); INIT-010 operating -80769.23 -> 3957692.31 (50 wk left)
+applyInitiativeImplementationEffects_ v1.0: 10 initiatives → sentiment 0.0718, 7 neighborhoods, 9 triggers
+buildCommuteFlows_ v1.1: 829/1084 commuters resolved (389 cross-hood, 440 local), 111 origin-destination pairs, 255 unresolved (181 city-wide/non-hood, 74 off-ledger, 0 dangling biz-id, 0 biz without hood)
+applyCityDynamics_ engine.289: evening bars (3 / 6) reached — Rockridge CULTURE 4.80, KONO CULTURE 3.22, Uptown CULTURE 12.46, Uptown NIGHTLIFE 5.60
+applyNeighborhoodEffectsFold_: initiative → 7 hood(s), approval (cycle 118 carry) → 22 hood(s)
+applyCityDynamics_ v3.0: Media feedback applied (sentiment 0.010, crisisSat 0.00, celebBuzz 0.36)
+applyCityDynamics_ v3.1: Edition coverage neighborhood effects applied — traffic 0.000, retail 0.032, nightlife 0.040, publicSpaces 0.000, engagement 0.040, cultural 0.006
+applyCityDynamics_ engine.45 T3a: Sports sentiment boost applied — 0.0197
+applyCityDynamics_ v3.2: Edition coverage sentiment boost applied — 0.0292
+[ContentLedger] 1 row(s) skipped fail-closed; 1117 lines / 36 fragments loaded.
+loadUndockedFeed_: 2 episode(s) airing c119 — pilots POP-01224, POP-00127
+hospitalTalkback: ok | C118 beds 68 middle 71.25 ratio 0.954 applied 0
+generateCrisisBuckets_ v3.0: 0 active crisis arc(s) | cycle 119
+crimeMetrics incidents by residents (mean 2028): Downtown x1.385 lvl=7.25 ev=2 n=1.38 =11; Temescal x1.368 lvl=9.02 ev=0 n=1.37 =10; Laurel x1.102 lvl=6.75 ev=0 n=0 =7; West Oakland x1.176 lvl=6.8 ev=0 n=1.18 =8; Fruitvale x1.165 lvl=7.29 ev=0 n=0 =7; Jack London x1.287 lvl=6.74 ev=1 n=0 =8; Rockridge x1.095 lvl=6.09 ev=0 n=0 =6; Adams Point x1.199 lvl=7.06 ev=0 n=1.2 =8; Grand Lake x1.163 lvl=7.09 ev=0 n=0 =7; Piedmont Ave x1.103 lvl=6.05 ev=0 n=-2.21 =4; Chinatown x1.097 lvl=6.72 ev=0 n=-1.1 =6; Brooklyn x1.069 lvl=6.42 ev=0 n=1.07 =7; Eastlake x1.128 lvl=6.91 ev=0 n=2.26 =9; Glenview x1.1 lvl=7.07 ev=0 n=1.1 =8; Dimond x1.082 lvl=6.86 ev=0 n=-2.16 =5; Ivy Hill x1.046 lvl=6.47 ev=0 n=0 =6; San Antonio x1.109 lvl=7.28 ev=0 n=0 =7; KONO x0.27 lvl=1.6 ev=0 n=0 =2; Lake Merritt x0.303 lvl=1.61 ev=0 n=0 =2; Uptown x0.315 lvl=1.72 ev=1 n=0.31 =3; Baylight District x0.258 lvl=1.39 ev=0 n=-0.26 =1; East Oakland x1.18 lvl=7.94 ev=0 n=-2.36 =6
+updateNeighborhoodDemographics_: city migration 1431 → table 155 (table 44626 / city 412689)
+updateNeighborhoodDemographics_: liveHoodCount=22 inflowModSum=22 | Cycle 119
+driftNeighborhoodEducation_ engine.192: 22/22 hoods moved (medians pressure 0 crime 33.28 funding 13000)
+batchUpdateNeighborhoodDemographics_: Updated 22 rows, added 0 new rows
+updateNeighborhoodDemographics_: 2 significant shifts detected
+- Baylight District unemployment down 11%
+- Baylight District illness rate down 8%
+updateNeighborhoodDemographics_ v1.4-e135: Updated 22 neighborhoods | Cycle 119
+careJusticeDemand C119 Downtown charges=11 clr=0.21 jud=2 jcarry=0.18->0.49 sick=68 hosp=2 carry=0.9->0.26 oari=-/0/0 tracked=87 table=2817 rate=25960.673343605547 share=0.0033512227841127717
+careJusticeDemand C119 Temescal charges=10 clr=0.25 jud=2 jcarry=0.48->0.98 sick=73 hosp=1 carry=0->0.46 oari=-/0/0 tracked=59 table=2784 rate=25656.554699537748 share=0.002299607281294982
+careJusticeDemand C119 Laurel charges=7 clr=0.2 jud=1 jcarry=0.55->0.95 sick=101 hosp=2 carry=0.54->0.56 oari=-/0/0 tracked=56 table=2237 rate=20615.55778120185 share=0.0027163950931787645
+careJusticeDemand C119 West Oakland charges=8 clr=0.26 jud=2 jcarry=0.5->0.32 sick=82 hosp=1 carry=0.16->0.8 oari=deployed/2/1 tracked=138 table=2396 rate=22080.856702619414 share=0.006249757509799395
+careJusticeDemand C119 Fruitvale charges=7 clr=0.2 jud=1 jcarry=0.58->0.78 sick=105 hosp=2 carry=0.62->0.72 oari=deployed/2/1 tracked=107 table=2368 rate=21822.816640986133 share=0.004903125098849058
+careJusticeDemand C119 Jack London charges=8 clr=0.23 jud=1 jcarry=0.02->0.86 sick=63 hosp=2 carry=0.78->0.04 oari=-/0/0 tracked=69 table=2616 rate=24108.31432973806 share=0.0028620831409555333
+careJusticeDemand C119 Rockridge charges=6 clr=0.23 jud=1 jcarry=0.32->0.7 sick=94 hosp=2 carry=0.44->0.32 oari=-/0/0 tracked=85 table=2229 rate=20541.832049306624 share=0.004137897719929471
+careJusticeDemand C119 Adams Point charges=8 clr=0.21 jud=2 jcarry=0.94->0.62 sick=79 hosp=1 carry=0.1->0.68 oari=-/0/0 tracked=13 table=2441 rate=22495.563944530048 share=0.0005778917137643504
+careJusticeDemand C119 Grand Lake charges=7 clr=0.25 jud=1 jcarry=0->0.75 sick=96 hosp=2 carry=0.44->0.36 oari=-/0/0 tracked=13 table=2369 rate=21832.032357473036 share=0.0005954553285347317
+careJusticeDemand C119 Piedmont Ave charges=4 clr=0.24 jud=1 jcarry=0.06->0.02 sick=89 hosp=2 carry=0.3->0.08 oari=-/0/0 tracked=76 table=2262 rate=20845.950693374423 share=0.0036457919870335046
+careJusticeDemand C119 Chinatown charges=6 clr=0.23 jud=2 jcarry=0.97->0.35 sick=127 hosp=2 carry=0.1->0.64 oari=-/0/0 tracked=67 table=2231 rate=20560.263482280432 share=0.0032587131024727862
+careJusticeDemand C119 Brooklyn charges=7 clr=0.23 jud=2 jcarry=0.39->0 sick=62 hosp=2 carry=0.78->0.02 oari=-/0/0 tracked=12 table=2176 rate=20053.39907550077 share=0.0005984022935373783
+careJusticeDemand C119 Eastlake charges=9 clr=0.21 jud=2 jcarry=0.7->0.59 sick=83 hosp=1 carry=0.16->0.82 oari=-/0/0 tracked=12 table=2295 rate=21150.06933744222 share=0.0005673740264650697
+careJusticeDemand C119 Glenview charges=8 clr=0.2 jud=2 jcarry=0.5->0.1 sick=82 hosp=1 carry=0.18->0.82 oari=-/0/0 tracked=12 table=2238 rate=20624.77349768875 share=0.000581824571375038
+careJusticeDemand C119 Dimond charges=5 clr=0.22 jud=2 jcarry=0.97->0.07 sick=86 hosp=1 carry=0.26->0.98 oari=-/0/0 tracked=13 table=2203 rate=20302.22342064715 share=0.0006403239551969039
+careJusticeDemand C119 Ivy Hill charges=6 clr=0.24 jud=1 jcarry=0.55->0.99 sick=108 hosp=2 carry=0.68->0.84 oari=-/0/0 tracked=12 table=2129 rate=19620.260400616335 share=0.0006116126776596218
+careJusticeDemand C119 San Antonio charges=7 clr=0.26 jud=2 jcarry=0.32->0.14 sick=101 hosp=2 carry=0.56->0.58 oari=-/0/0 tracked=12 table=2258 rate=20809.08782742681 share=0.000576671120787128
+careJusticeDemand C119 KONO charges=2 clr=0.22 jud=0 jcarry=0.54->0.98 sick=16 hosp=1 carry=0.82->0.14 oari=-/0/0 tracked=25 table=552 rate=5087.0755007704165 share=0.004914414971079917
+careJusticeDemand C119 Lake Merritt charges=2 clr=0.25 jud=1 jcarry=0.98->0.48 sick=17 hosp=1 carry=0.82->0.16 oari=-/0/0 tracked=103 table=616 rate=5676.881355932203 share=0.018143764778942844
+careJusticeDemand C119 Uptown charges=3 clr=0.24 jud=1 jcarry=0.38->0.1 sick=20 hosp=1 carry=0.9->0.3 oari=-/0/0 tracked=84 table=639 rate=5888.842835130971 share=0.01426426249634013
+careJusticeDemand C119 Baylight District charges=1 clr=0.25 jud=1 jcarry=0.96->0.21 sick=12 hosp=1 carry=0.76->0 oari=-/0/0 tracked=12 table=526 rate=4847.46687211094 share=0.0024755197542534885
+careJusticeDemand C119 East Oakland charges=6 clr=0.25 jud=2 jcarry=0.88->0.13 sick=112 hosp=2 carry=0.74->0.98 oari=deployed/2/1 tracked=17 table=2399 rate=22108.503852080124 share=0.0007689348910148219
+careJusticeDemand C119 city charges=138 jud=32 sick=1676 hosp=34 oari=West Oakland,Fruitvale,East Oakland/6/3 admission carry: from C118; arrest carry: from C118
+careJusticeNamed C119 cop_car dial=1 calls=138 expected=0.3747010925216381 named=0 []
+careJusticeNamed C119 ambulance dial=1 calls=34 expected=0.10676735153464327 named=0 []
+careJusticeNamed C119 oari_van dial=1 calls=6 expected=0.023843634999326548 named=0 []
+runChaosCarsEngine_: 7 events | 0 tier-1 | 2 businesses hit | ship shipping_slowdown peak x1 | 0 friction
+generateGenericCitizens_ v2.6: Generated 12 (baseCount=12, rng=seeded) | neighborhoods: Uptown=1, Dimond=1, East Oakland=1, Jack London=2, Chinatown=1, Eastlake=1, Fruitvale=1, Rockridge=1, Temescal=1, Brooklyn=1, Grand Lake=1 | types: adult=6, senior=1, student=4, young_professional=1
+applyGameNightMoments_: cycle 119 — 5 named, 0 staff, 0 fan line(s), 0 trigger line(s), 0 retired, 0 injured, 0 returned, 0 asked; weeks {}
+loadRelationshipBonds_ v2.2: Loaded 785 active bonds
+seedRelationshipBonds_: Already have 785 bonds, skipping seed
+civicInitiativeEngine: INIT-005 Delivering observation C118 edge 0.252055 vs margin 0.1 -> up 0 down 0
+civicInitiativeEngine: INIT-007 grace exhausted (3/3) — released to silence, this one is genuinely stalled
+civicInitiativeEngine: INIT-901 motion PASSED 5-4 by recorded ballots
+civicInitiativeEngine: INIT-902 motion FAILED 4-5 by recorded ballots
+civicInitiativeEngine: INIT-903 motion not held: 4 ballot(s), 5 needed
+civicInitiativeEngine: INIT-904 motion PASSED 9-0 by recorded ballots
+civicInitiativeEngine: INIT-905 motion PASSED 7-2 by recorded ballots
+civicInitiativeEngine v2.1: Examined 19 initiatives | In-scope 8 | Resolved 0 | Votes: 0 | Grants: 0 | Demographics: active
+updateCivicApprovalRatings_ engine.213: hoods scored 22, city level 0.50, press score 0.70 → 0
+Avery Santana (CITYWIDE): 66 → 56 (Δ-10) West Oakland Stabilization Fund sitting (0, capped), Oakland Alternative Response Initiative sitting (0, capped), Fruitvale Transit Hub Phase II — Visioning chose fail (-2), Temescal Community Health Center sitting (0, capped), Baylight District — Final Council Vote sitting (0, capped), Oakland Youth Apprenticeship Pipeline chose fail (-2), Downtown Economic Revitalization chose fail (-2), Commercial Stabilization for Grand Lake sitting (0, capped), West Oakland Tenant Defense Fund sitting (0, capped), Ivy Hill Revitalization Initiative sitting (0, capped), Dimond Revitalization Initiative sitting (0, capped), Ivy Hill Community Revitalization chose fail (-2), Ivy Hill Community Support Initiative sitting (0, capped), Laurel Neighborhood Patch and Clean-Up sitting (0, capped), level target 54 (mood +0.50 city) → -2, integrity band 0.49343830056225996 scales scandal chance x0.88
+Denise Carter (D1): 59 → 57 (Δ-2) West Oakland Stabilization Fund sitting (0, capped), Oakland Alternative Response Initiative sitting (0, capped), Oakland Youth Apprenticeship Pipeline chose fail (-2), West Oakland Tenant Defense Fund sitting (0, capped), level target 57 (mood +0.66 (district 0.81, city 0.50), district +0.31 vs middle) → +0
+Leonard Tran (D2): 64 → 61 (Δ-3) Baylight District — Final Council Vote sitting (0, capped), Downtown Economic Revitalization chose fail (-2), Commercial Stabilization for Grand Lake sitting (0, capped), level target 58 (mood +0.59 (district 0.67, city 0.50), district +0.58 vs middle) → -1, integrity band 0.24916998656238967 scales scandal chance x0.94
+Rose Delgado (D3): 57 → 53 (Δ-4) Oakland Alternative Response Initiative sitting (0, capped), Fruitvale Transit Hub Phase II — Visioning chose fail (-2), Oakland Youth Apprenticeship Pipeline chose fail (-2), level target 55 (mood +0.56 (district 0.61, city 0.50), district +0.08 vs middle) → +0
+Ramon Vega (D4): 53 → 50 (Δ-3) Ivy Hill Revitalization Initiative sitting (0, capped), Dimond Revitalization Initiative sitting (0, capped), Ivy Hill Community Revitalization chose fail (-2), Ivy Hill Community Support Initiative sitting (0, capped), level target 47 (mood +0.31 (district 0.13, city 0.50), district -1.03 vs middle) → -1, integrity band 0.5645444285365595 scales scandal chance x0.86
+Janae Rivers (D5): 54 → 52 (Δ-2) Oakland Alternative Response Initiative sitting (0, capped), Oakland Youth Apprenticeship Pipeline chose fail (-2), level target 53 (mood +0.60 (district 0.70, city 0.50), district -0.42 vs middle) → +0, integrity band 0.1641699865623895 scales scandal chance x0.96
+Elliott Crane (D6): 59 → 58 (Δ-1) level target 56 (mood +0.52 (district 0.54, city 0.50), district +0.37 vs middle) → -1, integrity band 0.10278430046719969 scales scandal chance x0.97
+Warren Ashford (D7): 58 → 57 (Δ-1) Temescal Community Health Center sitting (0, capped), level target 54 (mood +0.53 (district 0.55, city 0.50), district +0.03 vs middle) → -1, integrity band 0.7282815311289774 scales scandal chance x0.82
+Nina Chen (D8): 59 → 58 (Δ-1) Commercial Stabilization for Grand Lake sitting (0, capped), level target 52 (mood +0.41 (district 0.31, city 0.50), district -0.16 vs middle) → -1
+Terrence Mobley (D9): 59 → 58 (Δ-1) Laurel Neighborhood Patch and Clean-Up sitting (0, capped), level target 55 (mood +0.51 (district 0.52, city 0.50), district +0.22 vs middle) → -1
+updateCivicApprovalRatings_ v1.1: Queued 10 approval rating updates
+updateCivicApprovalRatings_ v1.0: 10 officials updated, 0 threshold triggers
+generateCivicModeEvents v1.0: 7 events for CIVIC citizens
+generateMediaModeEvents v1.0: 10 events for MEDIA citizens
+applyBusinessDynamics_ engine.193b settle: Port of Oakland (Jack London, default) 8.68 → 4.82 = settle -0.51 + drift 0.15 [ev -0.01, vit 0, pressure 0, shock 0, noise 0.16] + ship -3.5
+applyBusinessDynamics_ engine.193b settle: AC Transit (Downtown, default) 11.42 → 10.15 = settle -0.5 + drift -0.24 [ev -0.01, vit 0, pressure 0, shock 0, noise -0.23] + ship -0.53
+applyBusinessDynamics_ engine.193b settle: Oakland Hospital (City-wide, health) 6.44 → 5.86 = settle -0.2 + drift 0.15 [ev -0.01, vit 0, pressure 0, shock 0, noise 0.22] + ship -0.53
+applyBusinessDynamics_ engine.193b settle: Oakland City Schools (City-wide, education) 6.21 → 5.36 = settle -0.24 + drift -0.08 [ev -0.01, vit 0, pressure 0, shock 0, noise -0.13] + ship -0.53
+applyBusinessDynamics_ engine.193b settle: City of Oakland (Downtown, default) 10.83 → 10 = settle -0.47 + drift 0.17 [ev -0.01, vit 0, pressure 0, shock 0, noise 0.18] + ship -0.53
+applyBusinessDynamics_ engine.193b settle: EBMUD (Downtown, default) 11.66 → 10.76 = settle -0.51 + drift 0.14 [ev -0.01, vit 0, pressure 0, shock 0, noise 0.15] + ship -0.53
+applyBusinessDynamics_ engine.193b settle: Piedmont Avenue Medical Center (Piedmont Ave, health) 7.89 → 6.98 = settle -0.27 + drift -0.11 [ev -0.01, vit 0, pressure 0, shock 0, noise -0.15] + ship -0.53
+applyBusinessDynamics_ engine.193b settle: Estuary Power & Gas (City-wide, default) 6.68 → 5.72 = settle -0.26 + drift -0.17 [ev -0.01, vit 0, pressure 0, shock 0, noise -0.15] + ship -0.53
+applyBusinessDynamics_ engine.193b settle: Oakland Community College District (City-wide, education) 5.98 → 5.33 = settle -0.22 + drift 0.1 [ev -0.01, vit 0, pressure 0, shock 0, noise 0.18] + ship -0.53
+applyBusinessDynamics_ engine.96:292 businesses, 292 drifted, 71 in distress, 3 disrupted, 0 under success pressure, 16 shed, 0 closing now, 0 winding down, mayor 66, initiative lift 0 / drag 5, ship shipping_slowdown peak on 292, game-week bars 63 at -0.01pp
+engine.157 maneuver: climb 214 / hold 733 / retreat 24 — 9 line(s) written; bar 60, debt 6, margin 5
+runCareerEngine v2.7 rehire matcher: 0 hired (0 career changes) from unemployed pool of 1
+runCareerEngine v2.6 headcount: 6 businesses moved, 0 skipped (blank Employee_Count), 0 reconciliation firings across 0 businesses
+P6 BIRTH: POP-01260 Felix Orion -> HH-0107-F017
+runGenerationalEngine_ v2.4: 3 events | Recoveries: 0 | Deaths: 1
+judicialLifecycle C119: lost-pay settlements 0
+judicialLifecycle C119: court revenue 141345 from 32 cleared charges; named fines 0 / 0
+runYouthEngine_ loop 4 texture: 29 line(s) on 38 minor(s) 5–17
+Economic_Parameters: loaded 315 roles
+generateCitizensEvents_: youth-mode gate stepped aside for 53 minor(s)
+runBondEngine_ v2.4: Loaded 23 neighborhoods from Neighborhood_Map
+ensureBondEngineData_ v2.6: activeCitizens=995, bondPool=957, citizenLookup=1044, sources=[Simulation_Ledger]
+engine.59 diag: trait map built, 2140 keys
+bondsFromSharedMoments_: 11 professional (coworkers), 0 friendship (housemates)
+detectNewBonds_ v2.4: Found 26 potential bonds from 203 meetings among 957 active citizens (calendar: Easter, factor 2)
+runBondEngine_ v2.4: Created bond POP-00451 <-> POP-00746 (neighbor)
+runBondEngine_ v2.4: Created bond POP-01235 <-> POP-00354 (neighbor)
+runBondEngine_ v2.4: Created bond POP-00259 <-> POP-00808 (tension)
+runBondEngine_ v2.4: Created bond Elijah Campbell <-> POP-00490 (neighbor)
+runBondEngine_ v2.4: Created bond POP-00367 <-> POP-00018 (neighbor)
+runBondEngine_ v2.4: Created bond POP-00758 <-> POP-00311 (neighbor)
+runBondEngine_ v2.4: Created bond POP-00225 <-> POP-00722 (friendship)
+runBondEngine_ v2.4: Created bond POP-00295 <-> POP-00485 (neighbor)
+runBondEngine_ v2.4: Created bond POP-00135 <-> POP-00038 (neighbor)
+runBondEngine_ v2.4: Created bond POP-00161 <-> POP-00466 (neighbor)
+runBondEngine_ v2.4: Created bond POP-00241 <-> POP-00701 (neighbor)
+runBondEngine_ v2.4: Created bond POP-01098 <-> POP-00927 (tension)
+runBondEngine_ v2.4: Created bond POP-00047 <-> POP-00051 (tension)
+runBondEngine_ v2.4: Created bond POP-01186 <-> POP-00719 (neighbor)
+runBondEngine_ v2.4: Created bond POP-00222 <-> POP-01192 (tension)
+runBondEngine_ v2.4: Created bond POP-00209 <-> POP-01254 (neighbor)
+runBondEngine_ v2.4: Created bond POP-01199 <-> POP-00462 (neighbor)
+runBondEngine_ v2.4: Created bond POP-00471 <-> POP-00732 (neighbor)
+runBondEngine_ v2.4: Created bond POP-00469 <-> POP-01125 (neighbor)
+runBondEngine_ v2.4: Created bond POP-00627 <-> POP-00192 (neighbor)
+runBondEngine_ v2.4: Created bond POP-00292 <-> POP-01251 (neighbor)
+runBondEngine_ v2.4: Created bond POP-00218 <-> POP-00179 (neighbor)
+runBondEngine_ v2.4: Created bond POP-01196 <-> POP-01099 (neighbor)
+runBondEngine_ v2.4: Created bond POP-00664 <-> POP-00147 (neighbor)
+runBondEngine_ v2.4: Created bond POP-00158 <-> POP-00870 (neighbor)
+runBondEngine_ v2.4: Created bond POP-00043 <-> POP-01082 (neighbor)
+P5 romance: POP-00264 <-> POP-00317 (tier 4x4 factor 1.00, fitness 1.14)
+P5 romance: POP-00182 <-> POP-00449 (tier 4x3 factor 0.88, fitness 1.09)
+P5 MARRIAGE: POP-00645 + POP-00798 -> HH-0119-M532
+processFaithJoins_: 1 joined, 0 drifted
+runBondEngine_ v2.4: Complete. Total bonds: 822 | Calendar: Easter
+processAdvancementIntake_ v1.4 starting - Cycle 119
+applyTierLadderState_: 3 promoted, 75 seeded cell(s) held, 0 ambiguous name(s) skipped
+applyTierLadderState_: 1 assumed fame, 1 fame-floored to Tier 1, 1 cultural row(s) registered/brightened
+decayMediaAttention_: 26 attention decays, 1 tier demotions
+checkFamilyMatchPromotions_: POP-00688 Jumper grabbed for a spouse — Isaac Clark is not a female spouse; nothing lands (C119)
+processAdvancementRows_: Carmen Mesa waiting — needs BirthYear, Neighborhood, RoleType (C119) — not minted, left on the tab
+processAdvancementRows_: Carmen Mesa waiting — needs BirthYear, Neighborhood, RoleType (C119) — not minted, left on the tab
+processAdvancementIntake_ v1.4 complete: {"usageProcessed":35,"usageSkipped":0,"advancementsProcessed":71,"promotionsTriggered":3,"errors":[],"paperFame":0,"paperFameNoRow":0,"paperFameUnresolved":0,"ladderSeededHeld":75,"emergencePromotionsQueued":0,"familyEmergencesQueued":0,"familyLinks":0,"familyBornToPool":0,"familyLinksReleased":0,"ownerMintsQueued":0,"ownersWired":0,"emergenceBondsSeeded":0}
+formCriteriaHouseholds_ engine.64: formed 0, adopted 0, solo 3
+householdFormationEngine: engine.259 fund disbursement — 1 program(s), 0 grant(s) $0, debited $400000 | INIT-001: 0 grant(s) $0 of tranche $400000, remaining 19400000 (eligible 0; skipped unflagged 96, cooldown 0, off-hood 611)
+processHouseholdFormation_ v1.0: Complete.
+Processed: 1050, Formed: 0, Dissolved: 0, Births: 0
+processGenerationalWealth_ v2.1: Starting...
+applyOwnerDraw_ engine.96 T10: 29 businesses, 30 owners, 21 paid, 7 gains, 0 unresolved
+ENGINE61_RATE: 4.96 (steady) prev=5.34 mood=50 nudge=0 jitter=-0.35
+undockedDrawCast_: c120 cast POP-00207, POP-00721, POP-00878 (pool 997)
+processCasinoLedger_: settled 5 placed 20 carried 32 voided 27 float 245752
+processMoneyLoop_ engine.276: rate 4.96, accrued 996, debt +4/-29 (lean +4/-28, events +0/-0), defaults 1, shocks 3x/1w, lines 17
+trackWealthMobility_ engine.61 T5: 0 moves (0 up / 0 down)
+trackHomeOwnership_ engine.65 T2: 3 purchases
+updateHeritage_ engine.65: lines 13, joined 0, founded 0 (), promoted 0, demoted 0, dormant 0, revived 0, biz 0
+processGenerationalWealth_ v2.1: Complete. Income: 0, Wealth: 1084, Inheritance: 0, Mobility: 0, Homes: 3
+processEducationCareer_ v2.2: Starting...
+settleAdulthood_ engine.60 T4: settled 0 (rich 0 / solid 0 / rough 0)
+processEducationCareer_ v2.2: Complete. Education: 0, MinorStages: 0/52, Career: 0, Stagnant: 362, Income: 0
+processNeighborhoodTrajectory_ v1.0: Starting...
+processNeighborhoodTrajectory_ v1.0: Complete. Analyzed: 22, Growth: 6, Decay: 10, Hooks: 13
+processMigrationTracking_ v1.1: Starting...
+processRelocations_: 5 unit(s) relocated; 3 owned/unknown household unit(s) anchored (G-EC70); 16 canon faith-leader unit(s) anchored
+processSettledInCheck_ engine.61: 8 verdict(s)
+processMigrationTracking_ v1.1: Complete.
+Assessed: 1084, High risk: 203, Events: 5
+applyCivicLoadIndicator_ v2.3: Cycle 119 | Events (this cycle): 6 | Active arcs: 1 | Score: 7 | Load: minor-variance
+runEconomicRippleEngine_ v2.5: mood=49.78 | ripples=5 | prevMigration=8 | layoffs=0
+applyActiveInitiativeRipples_: 3 active, 0 expired this cycle
+applyMigrationDrift_: totalPopulation=410451 worldMig=1431 (source: World_Population)
+Phase 6.5: Validation complete - PASS
+decayCulturalFame_: 12 entities fading
+flushCulturalFame_: {"touched":17,"written":11,"pending":1,"paperCredited":0,"paperNoRow":0,"failed":[]}
+populateMediaIntake_ v2.3: Populated 3 media mentions
+buildContractSeeds_: 54 seeds (27 major / 27 texture) from 80 ripples + 3011 citizen events, cycle 119 | container=1tByPpT8QIgJppabjpEdAqPlTjcq2RBSkL_QDrGk8YcA
+v3Integration v3.4: Cycle 119 | Calendar: Easter (major) | FirstFriday: false | CreationDay: false | Sports: early-season
+domainTracker_ v3.4: Cooldown on FAITH (-1)
+runMediaFeedbackEngine_ v2.3: holiday_warmth | Holiday: Easter | Sports: early-season
+v3Integration v3.4: Complete | Modules: 4/4 | Arcs: 1 | Textures: 17 | Domains: 12 | Ripples: 5 | Bonds: 822
+compressLifeHistory_ v3.0: Updated 1083, skipped 2, reflections 35/40 citizens, biases 0/0 citizens, folded 3404 entries, settled 1083, fandom seeded 1 (0 as household fans), arrivals started 0, pressure {"hood:Friction":33,"hood:Strain":1,"overwork:Strain":24,"debt:adapted":25,"debt:Friction":1}, contests none, pushes 0, integrity wear 49/26 at rate 1, unlived 8, dial moves 1048 citizens / 2834 rows, 33 crossed a band, 677 all-middle, speed x2 direct 0.25, bonds nudged 4
+finalizeWorldPopulation_ v1.3: Queued intents for Cycle 119 | Holiday: Easter | Sports: early-season
+snapshotEveningForCarryForward_: Built snapshot for cycle 119 (3 hotspots, vol=10, safety=tense)
+compactCrimeSpikes_: carrying 2 crime spike(s) to next cycle
+recordCycleWeather_ v1.2: Queued weather for cycle 119 - clear 63°F
+recordWorldEvents25_ v2.2: Queued 11 events | Holiday: Easter | Sports: early-season
+recordWorldEventsv3_ v3.7: Queued 11 events for cycle 119
+loadCarryForwardBlob_: CHAOS_NBHD_FOLD_JSON prop is a SELF-GHOST (stamped cycle 122 >= cycle 119 about to run — a crashed run wrote it); ignoring, stepping back to the sheet ring
+loadCarryForwardBlob_: CHAOS_NBHD_FOLD_JSON RECOVERED cycle 118 from Carry_Forward_Store (re-seeded the prop)
+saveV3NeighborhoodMap_ v3.6: Updated 22 neighborhoods | Cycle 119 | Holiday: Easter
+saveRelationshipBonds_ v2.3: Queued 822 bonds for save
+saveV3BondsToLedger_ v2.4: Wrote 99 bond(s) for Cycle 119
+saveV3Domains_ v3.4: Queued row for Cycle 119 | Dominant: FAITH | Total: 12 | Holiday: Easter
+saveV3Seeds_ v4.0: Queued 54 contract seeds for cycle 119
+saveV3Hooks_ v3.5: Queued 41 hooks for cycle 119
+saveV3Textures_ v3.5: Queued 17 textures for cycle 119
+persistHospitalLedger_ (engine.52): cycle 119 | open 0 | admits 0 | discharges 0 | deaths 0 | ghost beds released 0 | missed admits reconciled 0
+buildCyclePacket_ v3.8: Cycle 119
+persistCareJusticeCensus_ C119: write 216 rows at 1946 | hospital complete | judicial complete | outside-table tracked 0
+recordMediaLedger_ v3.2: Queued 3 media entries
+saveCycleSeed_: Queued seed 119 for cycle 119
+saveEveningSnapshot_: Saved 1895 bytes for cycle 119
+savePreviousCycleState_: Saved 21607 bytes for cycle 119
+savePreviousCycleState_: Saved 372 bytes of hood economies for cycle 119
+compactCrimeSpikes_: carrying 2 crime spike(s) to next cycle
+savePreviousCycleState_: Saved 1798 bytes of activity history for cycle 119
+savePreviousCycleState_: Saved 2324 bytes of story seeds (44 of 44) for cycle 119
+savePreviousCycleState_: Saved 3888 bytes of contract seeds (54 of 54) for cycle 119
+savePreviousCycleState_: Saved 399 bytes of admission carry (22 hoods) for cycle 119
+savePreviousCycleState_: Saved arrest carry (22 hoods) for cycle 119
+savePreviousCycleState_: Saved franchise weights {"A's":{"w":1,"weeks":0,"fans":0},"Oaks":{"w":0.4365,"weeks":8,"fans":2.79}} for cycle 119
+savePreviousCycleState_: Saved 147 bytes of city dynamics carrier for cycle 119
+popIdAllocator engine.90: popIdHighWater → 1260
+executeEnsureIntent_: Ripple_Ledger already exists — no-op
+executeEnsureIntent_: Chaos_Cars already exists — no-op
+executeEnsureIntent_: Content_Telemetry already exists — no-op
+executeEnsureIntent_: Dial_Moves already exists — no-op
+executeEnsureIntent_: Dial_Pulse already exists — no-op
+executeReplaceIntent_: Replaced Dial_Moves with 2835 rows
+executeReplaceIntent_: Replaced Relationship_Bonds with 823 rows
+executePersistIntents_: Executed 795 intents in 22475ms
+processMediaIntake_ v2.6: Starting intake processing for cycle 119
+routeCitizenUsageToIntake_: Routed 35 citizens (new: 0, existing: 35)
+processMediaIntake_ v2.6: Complete. Articles: 0, Citizens: 0, Routed: 35 (new: 0, existing: 35), Fame: 0 mentions → 0 updates
+archiveCitizenExits_ engine.90: POP-00831 archived (deceased, C119)
+archiveCitizenExits_ engine.90 C119: 1 archived, 0 skipped, 1084 remain on Simulation_Ledger
+archiveLifeHistory: maxCycle=119, retainCycles=12, cutoff=107, totalRows=33269
+archiveLifeHistory: 2014 rows to archive, 31255 rows to keep
+archiveLifeHistory: Appended 2014 rows to LifeHistory_Archive (now 25682 rows)
+archiveLifeHistory: LifeHistory_Log now has 31255 data rows
+Archived: 2014 rows across 1 cycles (C107-C107)
+archiveLifeHistory v1.0: COMPLETE — 2014 archived, 31255 retained
+Cache flush: 5 writes, 0 appends
+PHASE_TIMING_BEGIN
+{"cycle":119,"totalMs":221248,"phaseCount":132,"slowest":[{"phase":"Phase11-MaintainLifeHistoryLog","ms":56392,"ok":true},{"phase":"Phase10-ExecuteIntents","ms":22476,"ok":true},{"phase":"Phase5-CitizenEvents","ms":20601,"ok":true},{"phase":"Phase5-Advancement","ms":11559,"ok":true},{"phase":"Phase7-ContractSeeds","ms":9695,"ok":true}],"timings":[{"phase":"Phase1-LoadConfig","ms":150,"ok":true},{"phase":"Phase1-CanonHoods","ms":226,"ok":true},{"phase":"Phase1-AdvanceTime","ms":0,"ok":true},{"phase":"Phase1-SeedRng","ms":1,"ok":true},{"phase":"Phase1-Calendar","ms":2,"ok":true},{"phase":"Phase1-ResetAudit","ms":0,"ok":true},{"phase":"Phase1-PrevEvening","ms":76,"ok":true},{"phase":"Phase1-PrevCycleState","ms":3750,"ok":true},{"phase":"Phase2-SportsSeason","ms":750,"ok":true},{"phase":"Phase2-SeasonalWeights","ms":1,"ok":true},{"phase":"Phase2-SportsFeed","ms":569,"ok":true},{"phase":"Phase2-CivicSentiment","ms":1,"ok":true},{"phase":"Phase2-EditionCoverage","ms":866,"ok":true},{"phase":"Phase2-CivicStageCohort","ms":791,"ok":true},{"phase":"Phase2-InitiativeEffects","ms":529,"ok":true},{"phase":"Phase2-Weather","ms":3,"ok":true},{"phase":"Phase2-CommuteFlows","ms":270,"ok":true},{"phase":"Phase2-NeighborhoodState","ms":505,"ok":true},{"phase":"Phase2-CityDynamics","ms":347,"ok":true},{"phase":"Phase2-ContentLedger","ms":390,"ok":true},{"phase":"Phase2-UndockedFeed","ms":247,"ok":true},{"phase":"Phase2-Transit","ms":1642,"ok":true},{"phase":"Phase3-Population","ms":230,"ok":true},{"phase":"Phase3-Demographics","ms":1417,"ok":true},{"phase":"Phase3-CrisisSpikes","ms":2,"ok":true},{"phase":"Phase3-CrisisBuckets","ms":2,"ok":true},{"phase":"Phase3-Crime","ms":1019,"ok":true},{"phase":"Phase3-NeighborhoodDemo","ms":679,"ok":true},{"phase":"Phase4-CycleRecovery","ms":1,"ok":true},{"phase":"Phase4-DomainCooldowns","ms":0,"ok":true},{"phase":"Phase4-WorldEvents","ms":478,"ok":true},{"phase":"Phase4-FaithEvents","ms":607,"ok":true},{"phase":"Phase4-CareJusticeDemand","ms":439,"ok":true},{"phase":"Phase4-ChaosCars","ms":790,"ok":true},{"phase":"Phase5-GenericCitizens","ms":6088,"ok":true},{"phase":"Phase5-GenericMicroEvents","ms":104,"ok":true},{"phase":"Phase5-GameModeMicroEvents","ms":16,"ok":true},{"phase":"Phase5-GameNightMoments","ms":590,"ok":true},{"phase":"Phase5-EnsureEventsLedger","ms":1,"ok":true},{"phase":"Phase5-EnsureMediaLedger","ms":3,"ok":true},{"phase":"Phase5-EnsureEventsV3","ms":8,"ok":true},{"phase":"Phase5-EnsureBonds","ms":1328,"ok":true},{"phase":"Phase5-LoadBonds","ms":824,"ok":true},{"phase":"Phase5-SeedBonds","ms":343,"ok":true},{"phase":"Phase5-Relationships","ms":10,"ok":true},{"phase":"Phase5-Neighborhoods","ms":7,"ok":true},{"phase":"Phase5-Universe","ms":3,"ok":true},{"phase":"Phase5-Initiatives","ms":1136,"ok":true},{"phase":"Phase5-ApprovalRatings","ms":1351,"ok":true},{"phase":"Phase5-CivicModeEvents","ms":885,"ok":true},{"phase":"Phase5-MediaModeEvents","ms":5,"ok":true},{"phase":"Phase5-BusinessDynamics","ms":1604,"ok":true},{"phase":"Phase5-CivicRoles","ms":441,"ok":true},{"phase":"Phase5-Maneuver","ms":895,"ok":true},{"phase":"Phase5-Career","ms":1680,"ok":true},{"phase":"Phase5-Education","ms":7926,"ok":true},{"phase":"Phase5-Household","ms":2,"ok":true},{"phase":"Phase5-Conduct","ms":2,"ok":true},{"phase":"Phase5-Generational","ms":2440,"ok":true},{"phase":"Phase5-Judicial","ms":5,"ok":true},{"phase":"Phase5-Youth","ms":748,"ok":true},{"phase":"Phase5-Intake","ms":927,"ok":true},{"phase":"Phase5-NamedCitizens","ms":0,"ok":true},{"phase":"Phase5-CitizenEvents","ms":20601,"ok":true},{"phase":"Phase5-Promotions","ms":2414,"ok":true},{"phase":"Phase5-Bonds","ms":1846,"ok":true},{"phase":"Phase5-Advancement","ms":11559,"ok":true},{"phase":"Phase5-HouseholdFormation","ms":8123,"ok":true},{"phase":"Phase5-GenerationalWealth","ms":5428,"ok":true},{"phase":"Phase5-EducationCareer","ms":954,"ok":true},{"phase":"Phase5-Trajectory","ms":240,"ok":true},{"phase":"Phase5-MigrationTracking","ms":3825,"ok":true},{"phase":"Phase6-FilterNoise","ms":1,"ok":true},{"phase":"Phase6-Prioritize","ms":0,"ok":true},{"phase":"Phase6-Spotlights","ms":0,"ok":true},{"phase":"Phase6-RecurringCitizens","ms":3,"ok":true},{"phase":"Phase6-CivicLoad","ms":1,"ok":true},{"phase":"Phase6-EconomicRipple","ms":372,"ok":true},{"phase":"Phase6-InitiativeRipple","ms":2,"ok":true},{"phase":"Phase6-Migration","ms":582,"ok":true},{"phase":"Phase6-PatternDetect","ms":2547,"ok":true},{"phase":"Phase6-ShockMonitor","ms":1,"ok":true},{"phase":"Phase6-Textures","ms":1,"ok":true},{"phase":"Phase6-TransitSignals","ms":4,"ok":true},{"phase":"Phase6.5-Validation","ms":2,"ok":true},{"phase":"Phase7-CityEvents","ms":348,"ok":true},{"phase":"Phase7-Nightlife","ms":335,"ok":true},{"phase":"Phase7-Sports","ms":0,"ok":true},{"phase":"Phase7-Food","ms":312,"ok":true},{"phase":"Phase7-Famous","ms":6588,"ok":true},{"phase":"Phase7-FameFlush","ms":2,"ok":true},{"phase":"Phase7-EveningMedia","ms":0,"ok":true},{"phase":"Phase7-CitySystems","ms":272,"ok":true},{"phase":"Phase7-MediaPacket","ms":2,"ok":true},{"phase":"Phase7-SeasonalSeeds","ms":1,"ok":true},{"phase":"Phase7-ChaosWeights","ms":0,"ok":true},{"phase":"Phase7-StorySeeds","ms":384,"ok":true},{"phase":"Phase7-ContractSeeds","ms":9695,"ok":true},{"phase":"Phase8-V3Preload","ms":0,"ok":true},{"phase":"Phase8-V3Integration","ms":40,"ok":true},{"phase":"Phase8-CycleWeightSignal","ms":0,"ok":true},{"phase":"Phase8-DemographicDrift","ms":1,"ok":true},{"phase":"Phase9-DigestSummary","ms":1,"ok":true},{"phase":"Phase9-CompressLifeHistory","ms":1714,"ok":true},{"phase":"Phase9-FinalizePopulation","ms":72,"ok":true},{"phase":"Phase9-EveningSnapshot","ms":2,"ok":true},{"phase":"Phase9-FinalizeCycleState","ms":3,"ok":true},{"phase":"Phase10-WriteDigest","ms":0,"ok":true},{"phase":"Phase10-CycleWeather","ms":123,"ok":true},{"phase":"Phase10-RecordEvents25","ms":2,"ok":true},{"phase":"Phase10-RecordEventsV3","ms":2,"ok":true},{"phase":"Phase10-ChaosNbhdResolve","ms":672,"ok":true},{"phase":"Phase10-NeighborhoodMap","ms":509,"ok":true},{"phase":"Phase10-Bonds","ms":306,"ok":true},{"phase":"Phase10-BondLedger","ms":70,"ok":true},{"phase":"Phase10-Domains","ms":3,"ok":true},{"phase":"Phase10-Seeds","ms":610,"ok":true},{"phase":"Phase10-Hooks","ms":5,"ok":true},{"phase":"Phase10-Textures","ms":2,"ok":true},{"phase":"Phase10-CyclePacket","ms":1043,"ok":true},{"phase":"Phase10-CareJusticeCensus","ms":4121,"ok":true},{"phase":"Phase10-MediaLedger","ms":310,"ok":true},{"phase":"Phase10-CycleSeed","ms":9,"ok":true},{"phase":"Phase10-EveningSnapshot","ms":320,"ok":true},{"phase":"Phase10-CycleState","ms":6236,"ok":true},{"phase":"Phase10-PopIdHighWater","ms":1,"ok":true},{"phase":"Phase10-CommitLedger","ms":0,"ok":true},{"phase":"Phase10-ExecuteIntents","ms":22476,"ok":true},{"phase":"Phase11-MediaIntake","ms":1725,"ok":true},{"phase":"Phase11-BusinessArchive","ms":0,"ok":true},{"phase":"Phase11-CitizenArchive","ms":1881,"ok":true},{"phase":"Phase11-MaintainLifeHistoryLog","ms":56392,"ok":true}]}
+PHASE_TIMING_END
+Cycle completed. Engine errors logged: 0; audit issues tracked: 0; rng draws: 36926
+

@@ -15,7 +15,16 @@ const B = (y, n, x) => { const o = {}; let k = 1; for (let i = 0; i < y; i++) o[
   if (process.env.GODWORLD_SHEET_ID !== BENCH) throw new Error('aim is not the bench');
   const title = (await sheets.getSheetData('World_Config')).find(r => r[0] === 'cycleCount'); if (!title) throw new Error('no cycleCount on the target');
   const cyc = Number(((await sheets.getSheetData('World_Config')).find(r => r[0] === 'cycleCount') || [])[1]);
-  if (MODE === 'seed') {
+  if (MODE === 'arm') {
+    // M11 on the bench at full weight from the next fire: the two rows are written before the fire, so the self-arm leaves them
+    const cfg = await sheets.getSheetData('World_Config');
+    if (cfg.some(r => /^hoodOwnRamp/.test(s(r[0])))) throw new Error('hoodOwn rows already on the bench World_Config — sync first');
+    await sheets.appendRows('World_Config', [['hoodOwnRampStartCycle', cyc + 1, 'BENCH: M11 on from the next fire'], ['hoodOwnRampCycles', 1, 'BENCH: at once']]);
+    const back = (await sheets.getSheetData('World_Config')).filter(r => /^hoodOwnRamp/.test(s(r[0]))).map(r => s(r[0]) + '=' + s(r[1]));
+    console.log('armed: ' + back.join(', ')); if (back.length !== 2) process.exit(2);
+    return;
+  }
+  if (MODE === 'seed' || MODE === 'seed11') {
     let raw = await sheets.getRawSheetData('Initiative_Tracker'); let head = raw[0].map(s);
     if (head.indexOf('InitiativeID') !== 0) throw new Error('tracker header not as expected');
     const need = ['Ballots', 'Mold'].filter(h => head.indexOf(h) < 0);
@@ -29,7 +38,8 @@ const B = (y, n, x) => { const o = {}; let k = 1; for (let i = 0; i < y; i++) o[
     const rows = [
       mk('INIT-901', 'Rockridge Night Market', 'event', 'Rockridge', 'COUNCIL-D1', B(5, 4)),
       mk('INIT-902', 'Glenview Pocket Park', 'park', 'Glenview', 'COUNCIL-D4', B(4, 5)),
-      mk('INIT-903', 'Dimond Shopping Arcade', 'shopping', 'Dimond', 'COUNCIL-D4', B(3, 1, 5), cyc - 4),   // short of ballots, proposed four Cycles back: off the floor at the third fire (limit 6)
+      MODE === 'seed11' ? mk('INIT-903', 'Dimond Shopping Arcade', 'shopping', 'Dimond', 'COUNCIL-D4', B(6, 3))   // M11 run: the shopping motion passes, so its retail has a row to reach
+        : mk('INIT-903', 'Dimond Shopping Arcade', 'shopping', 'Dimond', 'COUNCIL-D4', B(3, 1, 5), cyc - 4),   // short of ballots, proposed four Cycles back: off the floor at the third fire (limit 6)
       mk('INIT-904', 'Laurel School Wing', 'school', 'Laurel', 'COUNCIL-D4', B(9, 0)),
       mk('INIT-905', 'Fruitvale Clinic', 'clinic', 'Fruitvale', 'COUNCIL-D5', B(7, 2)),
     ];
@@ -51,7 +61,7 @@ const B = (y, n, x) => { const o = {}; let k = 1; for (let i = 0; i < y; i++) o[
     const offices = (await sheets.getSheetAsObjects('Civic_Office_Ledger')).filter(r => /^COUNCIL-D|^MAYOR/.test(s(r.OfficeId))).map(r => s(r.OfficeId) + ' ' + s(r.Approval));
     let lines = [];
     try { const rec = pickRecord(recordsFromRows(((await sheets.getSheetData('Engine_Run_Log')) || []).slice(1)), cyc); if (rec) lines = renderRecord(rec).split('\n'); } catch (x) { console.log('run record unread: ' + x.message); }
-    const pick = lines.filter(l => /motion|civic\.51|INIT-90|applyNeighborhoodEffectsFold|Cycle completed|APPROPRIATION|silence|health relief/i.test(l)).map(l => l.replace(/^.*?INFO:\s*/, '').slice(0, 260));
+    const pick = lines.filter(l => /motion|civic\.51|INIT-90|applyNeighborhoodEffectsFold|Cycle completed|APPROPRIATION|silence|health relief|initiative lift/i.test(l)).map(l => l.replace(/^.*?INFO:\s*/, '').slice(0, 260));
     const config = (await sheets.getSheetData('World_Config')).filter(r => /^civicMo(ld|tion)/.test(s(r[0]))).map(r => s(r[0]) + ' = ' + s(r[1]));
     // the whole run log, timestamps off, so two runs can be laid side by side to the first line that differs
     if (lines.length) fs.writeFileSync(path.join(__dirname, 'log-' + label + '.txt'), lines.map(l => l.replace(/^.*?INFO:\s*/, '')).join('\n') + '\n');

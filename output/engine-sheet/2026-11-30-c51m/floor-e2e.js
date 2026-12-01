@@ -30,6 +30,12 @@ const [mode, scr, cyc] = process.argv.slice(2);
   const rows = (await sheets.getSheetAsObjects('Initiative_Tracker')).filter(r => String(r.Type).toLowerCase() === 'motion');
   for (const r of rows) console.log('  ' + r.InitiativeID + ' "' + r.Name + '" ' + r.Status + ' VoteCycle ' + r.VoteCycle + ' mold ' + r.Mold + ' → ' + r.AffectedNeighborhoods + ' | Outcome ' + (r.Outcome || '-') + '\n    ballots ' + r.Ballots + '\n    notes ' + String(r.Notes || '').replace(/\n/g, ' / ').slice(0, 500));
   if (!rows.length) console.log('  no motion row on the bench tracker');
+  const map = await sheets.getSheetAsObjects('Neighborhood_Map');
+  const maxC = Math.max(0, ...map.map(r => Number(r.Cycle) || 0));
+  const hoods = new Set(); rows.forEach(r => String(r.AffectedNeighborhoods).split(/[,;]+/).map(x => x.trim()).filter(Boolean).forEach(h => hoods.add(h)));
+  map.filter(r => Number(r.Cycle) === maxC && hoods.has(String(r.Neighborhood))).forEach(r => console.log('  C' + maxC + ' ' + r.Neighborhood + ': mood ' + r.Sentiment + ', retail ' + r.RetailVitality + ', nightlife ' + r.NightlifeProfile));
+  const tr = await sheets.getSheetAsObjects('City_Treasury').catch(() => []);
+  tr.filter(r => /INIT-\d+/.test(JSON.stringify(r)) && rows.some(m => JSON.stringify(r).indexOf(m.InitiativeID) >= 0)).forEach(r => console.log('  treasury: ' + JSON.stringify(r).slice(0, 260)));
   const cdir = path.join(scr, 'output', 'cron-civic');
   for (const f of fs.existsSync(cdir) ? fs.readdirSync(cdir).filter(x => /^floor_c\d+\.json$/.test(x)) : []) {
     const st = JSON.parse(fs.readFileSync(path.join(cdir, f), 'utf8'));

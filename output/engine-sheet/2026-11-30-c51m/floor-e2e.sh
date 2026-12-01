@@ -21,10 +21,9 @@ fire 1
 C=$(cc)
 node $D/floor-e2e.js open "$SCR" "$C" 2>&1 | q; [ ${PIPESTATUS[0]} -eq 0 ] || { echo "HALT open"; exit 6; }
 echo "== floor, closed-door check (dry, no calls)"; node scripts/civicFloor.js --cycle "$C" --no-calls --sheet-id $B --root "$SCR" 2>&1 | q | cut -c1-400
-echo "== floor, apply, the nine seats asked"; node scripts/civicFloor.js --cycle "$C" --apply --sheet-id $B --root "$SCR" 2>&1 | q | cut -c1-600
+echo "== floor, apply, the nine seats asked"; node scripts/civicFloor.js --cycle "$C" --apply --sheet-id $B --root "$SCR" --prompt-dump "$SCR/ballot-prompt.txt" 2>&1 | q | cut -c1-600
 echo "== floor again (a seat that failed is asked again; nothing minted twice)"; node scripts/civicFloor.js --cycle "$C" --apply --sheet-id $B --root "$SCR" 2>&1 | q | cut -c1-600
 node $D/floor-e2e.js read "$SCR" 2>&1 | q
 sleep 20
-fire 2
-node $D/floor-e2e.js read "$SCR" 2>&1 | q
+for i in 2 3 4; do fire $i; node $D/floor-e2e.js read "$SCR" 2>&1 | q; sleep 20; done   # 2 = the count; 3, 4 = the mold landing
 echo "== final sync from live"; sleep 40; node scripts/syncSandboxFromLive.js $B --apply > $D/final-floor.sync.out 2>&1 || echo "HOLD final sync failed"; tail -1 $D/final-floor.sync.out | q

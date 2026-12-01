@@ -70,7 +70,9 @@ var CONTRACT_SEED_CLASS = {
   'neighborhood-fold': { rule: 'at', bar: 0.05 },
   'sports': { rule: 'at', bar: 0.05 },
   // HousingPressure (0–10) change from moves
-  'relocation-pressure': { rule: 'at', bar: 0.5 }
+  'relocation-pressure': { rule: 'at', bar: 0.5 },
+  // civic.51 M18 — the same scale: HousingPressure a passed housing motion took off its hood this Cycle
+  'housing-motion': { rule: 'at', bar: 0.5 }
 };
 // effectType overrides where one cause carries two scales.
 var CONTRACT_SEED_CLASS_EFFECT = {
@@ -104,7 +106,8 @@ var CONTRACT_SEED_DOMAIN = {
   'weather-event': 'SAFETY',         // storm/flood/heat-wave + coupled citizen/business hits
   'transit-event': 'CIVIC',          // service-disruption / gridlock-day
   // engine.71 (S327) — detected neighborhood crises (onset/peak/resolved):
-  'crisis-event': 'SAFETY'
+  'crisis-event': 'SAFETY',
+  'housing-motion': 'CIVIC'          // civic.51 M18 — housing the council passed eased a hood's pressure
 };
 
 // Desk routing (T4 purpose, in-sheet): which desk's packet this row belongs to.

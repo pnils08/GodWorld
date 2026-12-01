@@ -493,6 +493,15 @@ var LH_HEADER = ['Timestamp', 'POPID', 'Name', 'EventTag', 'EventText', 'Neighbo
     b.contractSeedUnit_({ causeType: 'sports', effectType: 'game-night' }).key === 'effect:game-night' &&
     b.contractSeedUnit_({ causeType: 'economic-event', effectType: 'carryover' }).key === 'cause' &&
     b.contractSeedUnit_({ causeType: 'economic-event', effectType: 'business-closure' }).kind === 'level');
+
+  // civic.51 M18: the housing ripple a passed motion writes is a known kind (bench 2026-12-01: it was not, and
+  // every landing fire filed "no class rule in CONTRACT_SEED_CLASS" and wrote its seed as texture)
+  var hm = { causeType: 'housing-motion', effectType: 'housing-pressure/motion' };
+  assert('13k the housing-motion ripple has a class rule on the HousingPressure scale and goes to the civic desk',
+    !!b.contractSeedClassRule_(hm.causeType, hm.effectType) && b.CONTRACT_SEED_CLASS['housing-motion'].bar === b.CONTRACT_SEED_CLASS['relocation-pressure'].bar &&
+    b.contractSeedIsMajor_({ causeType: hm.causeType, effectType: hm.effectType, classFigure: -1.5, classN: 1 }) === true &&
+    b.contractSeedIsMajor_({ causeType: hm.causeType, effectType: hm.effectType, classFigure: -0.3, classN: 1 }) === false &&
+    b.CONTRACT_SEED_DOMAIN['housing-motion'] === 'CIVIC');
 })();
 
 console.log(failures === 0 ? 'ALL PASS' : failures + ' FAILURES');

@@ -1064,6 +1064,7 @@ async function orChat(model, system, user, maxTokens) {
   if (!process.env.OPENROUTER_API_KEY) throw new Error('OPENROUTER_API_KEY missing');
   const r = await fetch('https://openrouter.ai/api/v1/chat/completions', {
     method: 'POST',
+    signal: AbortSignal.timeout(180000),   // a stalled socket fails the call; it never hangs the Saturday run (agy p122 F5)
     headers: { Authorization: 'Bearer ' + process.env.OPENROUTER_API_KEY, 'Content-Type': 'application/json', 'HTTP-Referer': 'https://godworld.local' },
     body: JSON.stringify({ model, max_tokens: maxTokens, temperature: 0.2,
       response_format: { type: 'json_object' },   // flash drifts into prose without this (c102 seat proof)
@@ -1524,23 +1525,35 @@ function parseWorldRead(text) {
 }
 // Strength leads; reach breaks it. null = the piece was not read.
 function worldReadScore(read) { return read ? read.strength * 10 + read.reach : null; }
-const proseOf = text => String(text || '').replace(/## INTAKE[\s\S]*$/, '').trim();
-// One read per Article's bytes, kept on disk: a recovery re-run of this step reads the same answers back, so the
-// nine cannot change under a column already written from them, and nothing is paid for twice.
+// A saved read is reused only for the same charge and the same model, and only when it is a whole read (agy p122 F1):
+// a second model's run never wears the first model's answers, and a hand-edited entry never scores.
+const WORLD_READ_VERSION = 1;   // bump when WORLD_READ_CHARGE changes
+function usableSavedRead(hit, model) {
+  return !!hit && hit.v === WORLD_READ_VERSION && hit.model === model &&
+    Number.isInteger(hit.strength) && hit.strength >= 0 && hit.strength <= 3 &&
+    Number.isInteger(hit.reach) && hit.reach >= 0 && hit.reach <= 3;
+}
+// the reader's copy: INTAKE and the self-score comment off, one definition with the edition body (agy p122 F5)
+const proseOf = text => readerCopy(text);
+// One read per Article's bytes, kept on disk: a re-run reads the same answers back and pays for nothing twice. A piece
+// whose read FAILED is not saved, so a later re-run can read it and move the nine — after the column is written the
+// step is re-run only together with narrate (agy p122 F2).
 async function worldReads(cycle, entries) {
   const p = path.join(ROOT, 'output', 'world_reads_c' + cycle + '.json');
   const cache = readJsonSafe(p) || {};
   const out = {}; const failed = [];
+  // no key: one loud failure, not two refused calls per piece (agy p122 F5)
+  if (!process.env.OPENROUTER_API_KEY && entries.some(e => !usableSavedRead(cache[e.articleSha256], WORLD_READ_MODEL))) throw new Error('OPENROUTER_API_KEY missing');
   for (const e of entries) {
     const hit = cache[e.articleSha256];
-    if (hit && Number.isInteger(hit.strength)) { out[e.stem] = hit; continue; }
+    if (usableSavedRead(hit, WORLD_READ_MODEL)) { out[e.stem] = hit; continue; }
     let read = null, err = '';
     for (let attempt = 1; attempt <= 2 && !read; attempt++) {
       try { read = parseWorldRead(await orChat(WORLD_READ_MODEL, WORLD_READ_CHARGE, proseOf(e.text), 1200)); if (!read) err = 'unreadable answer'; }
       catch (x) { err = String(x.message).slice(0, 160); }
     }
     if (!read) { failed.push(e.stem); console.log('  [read failed] ' + e.stem + ' — ' + err); continue; }
-    cache[e.articleSha256] = Object.assign({ stem: e.stem, model: WORLD_READ_MODEL }, read);
+    cache[e.articleSha256] = Object.assign({ stem: e.stem, model: WORLD_READ_MODEL, v: WORLD_READ_VERSION }, read);
     out[e.stem] = cache[e.articleSha256];
   }
   try { fs.writeFileSync(p, JSON.stringify(cache, null, 2)); } catch (x) { console.log('  [warn] world reads not saved: ' + x.message); }
@@ -1567,18 +1580,30 @@ const PULSE_FORMAT = [
 // Pure. `ranked` is already in order (best first). One slot per reporter while anyone unseated is left; a named slot
 // with no eligible piece becomes an open one; a short week prints what it has.
 function fillFormat(ranked, top) {
-  const slots = []; const taken = new Set(); const reporters = new Set();
-  const who = r => r.byline || r.stem;
-  const seat = (slot, r) => { slots.push({ slot, stem: r.stem }); taken.add(r.stem); reporters.add(who(r)); };
+  const picks = []; const taken = new Set(); const reporters = new Set();
+  // a filing with no byline is still one reporter: the seat's persona stands in before the stem does (agy p122 F3)
+  const who = r => r.byline || r.persona || r.stem;
+  const seat = (slot, order, r) => { picks.push({ slot, order, stem: r.stem }); taken.add(r.stem); reporters.add(who(r)); };
   const free = f => (ranked || []).find(r => !taken.has(r.stem) && !reporters.has(who(r)) && f(r));
-  for (const f of PULSE_FORMAT) {
-    if (slots.length >= top) break;
-    const r = free(f.match) || (f.orElse ? free(f.orElse) : null);
-    if (r) seat(f.slot, r);
+  const named = PULSE_FORMAT.map((f, i) => ({ f, i }));
+  // The digest's seat is standing (builder 2026-10-18): it is seated first, so a paper cut below the six named slots
+  // (--top by hand) still carries it. It prints in its own place all the same.
+  for (const { f, i } of named.filter(x => x.f.orElse)) {
+    if (picks.length >= top) break;
+    const r = free(f.match);
+    if (r) seat(f.slot, i, r);
   }
-  while (slots.length < top) { const r = free(() => true); if (!r) break; seat('open', r); }
+  for (const { f, i } of named) {
+    if (picks.length >= top) break;
+    if (picks.some(p => p.order === i)) continue;
+    const r = f.orElse ? free(f.orElse) : free(f.match);   // no digest this week: the best daily, in its turn
+    if (r) seat(f.slot, i, r);
+  }
+  let n = PULSE_FORMAT.length;
+  while (picks.length < top) { const r = free(() => true); if (!r) break; seat('open', n++, r); }
   // every reporter seated and room left: a second piece from one of them fills the page
-  for (const r of (ranked || [])) { if (slots.length >= top) break; if (!taken.has(r.stem)) { slots.push({ slot: 'open', stem: r.stem }); taken.add(r.stem); } }
+  for (const r of (ranked || [])) { if (picks.length >= top) break; if (!taken.has(r.stem)) { picks.push({ slot: 'open', order: n++, stem: r.stem }); taken.add(r.stem); } }
+  const slots = picks.sort((a, b) => a.order - b.order).map(p => ({ slot: p.slot, stem: p.stem }));
   return { selected: slots.map(x => x.stem), slots };
 }
 
@@ -1586,9 +1611,10 @@ async function stepCurate(cycle) {
   console.log('--- step 2: curation ---');
   const scorecard = readJsonSafe(path.join(ROOT, 'output', 'eic_scorecard_c' + cycle + '.json'));
   if (!scorecard) throw new Error('no eic_scorecard_c' + cycle + '.json — run --step audit first');
-  const byStem = {}; for (const a of scorecard.articles) byStem[a.stem] = a;
+  const byStem = {}; for (const a of (Array.isArray(scorecard.articles) ? scorecard.articles : [])) byStem[a.stem] = a;
   const set = loadStagedSet(cycle);
-  const top = Number(arg('--top', 9));
+  let top = Number(arg('--top', 9));
+  if (!Number.isInteger(top) || top < 1) { console.log('  [warn] --top is not a whole number of pieces; the paper prints 9'); top = 9; }
   // codex .79 #2: only filings the EIC audit actually read are eligible — a stem staged or renamed
   // after the audit has no verdict and waits for next week's.
   const unaudited = set.filter(e => !byStem[e.stem]).map(e => e.stem);
@@ -1608,7 +1634,7 @@ async function stepCurate(cycle) {
     console.error('[WORLD READ] c' + cycle + ': ' + msg + (readError ? ' (' + readError + ')' : ''));
     try {
       const { sendDiscordText } = require(path.join(ROOT, 'scripts', 'notebooklmPush'));
-      await sendDiscordText('⚠️ **Saturday world read (c' + cycle + ')**: ' + msg + '. Re-run: `node scripts/cron-saturday-run.js --cycle ' + cycle + ' --step curate`');
+      await sendDiscordText('⚠️ **Saturday world read (c' + cycle + ')**: ' + msg + '. The paper prints from this order.');
     } catch (e2) { console.error('[DISCORD PING FAILED] (non-blocking): ' + e2.message); }
   }
   const wordsOf = e => (proseOf(e.text).match(/\S+/g) || []).length;
@@ -2023,4 +2049,4 @@ module.exports = { editionBody, writePrintedReporterRows, bylinePublishedRows, b
   attachStorylines, storylineAttachNames, stepAttach, commitAttaches, loadStorylineRegistryStrict, checkStorylineRegistry, primarySlug,
   isCodeRenderedBrief, stagedGrade, bylinePublishedRows, bylineResolves,
   auditOne, auditPrompt, loadLedgerProfiles, worldSummaryText, livedEventsGroundTruth, livedDumpDir, deskSystem, crossoverCitizens, printedCrossovers, reserveDigestSeat, undockedGroundTruth, crossoverBonus, crossoverBlock, undockedBoardCandidates, NARRATOR_CHARGE, curationScore,
-  parseWorldRead, worldReadScore, fillFormat, narrationMaterial, PULSE_FORMAT, WORLD_READ_CHARGE, stepCurate };
+  parseWorldRead, worldReadScore, usableSavedRead, fillFormat, narrationMaterial, PULSE_FORMAT, WORLD_READ_CHARGE, stepCurate };

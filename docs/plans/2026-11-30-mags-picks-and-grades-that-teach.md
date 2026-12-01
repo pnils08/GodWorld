@@ -130,11 +130,11 @@ Rewritten 2026-11-30 for the format; the first table (point table, Mags's pick) 
 |---|------|-------|--------|
 | 1 | The world read: one judge call per eligible piece (the charge read over C116–C117), cached by article hash in `output/world_reads_c<N>.json`; a failed read ranks last, no read at all falls back to grade then length with a log and a Discord line. `cron-saturday-run.js` `worldReads` / `parseWorldRead` | rb | built 2026-11-30 `f1ea3747f` — first live Sat 2026-12-05 |
 | 2 | The format, his order 11-30 ("Mags writes her piece which is essentially the 'front page', then a civic piece … culture, sports(2), Undocked, Life Journal … that leaves 2-3"): civic, culture, sports ×2, undocked (the weekly digest when eligible, builder 10-18), lives, three open; her column is the front page, not one of the nine; the edition prints in this order; one slot per reporter; explicit tie-break (length, then stem). `fillFormat`, `PULSE_FORMAT`, `stepCurate` | rb | built 2026-11-30 `f1ea3747f`, reordered `7e50252bb` |
-| 3 | The narrator reads the nine in full; `freezeModelFitInputs.js` reads the same function | rb | built 2026-11-30 `f1ea3747f` |
+| 3 | The narrator reads the nine in full (`narrationMaterial`); the model-fit freezer keeps the old cut for its frozen C105/C108 packs | rb | built 2026-11-30 `f1ea3747f` |
 | 4 | Assertions for 1–3 in the Saturday run's suite | rb | 13 assertions, suite 183 passed 0 failed at `0704d555e`; the reorder's edits (`7e50252bb`) are not run — the spend guard holds any run that loads the Saturday script |
 | 5 | The reporter reads their world read at the morning wake (all 28 seats); exact words to the builder first | rb | not started — his word on the line |
 | 6 | Grader purpose trued to each seat file (Ines's 11-24 seat is graded on the seat before it); all 28 compared | rb | done 2026-11-30 `7e50252bb` — 23 seat-file purposes read against their seat files: 21 trued 11-21..11-25, Hal's his own 11-28 build, Ines's rewritten. Left as found: Nia's two (older wording, same job) and the five seats not yet on seat files |
-| 7 | One adversarial diff review of Tasks 1–3 and 6 — agy (no codex window up 11-30), brief `docs/for-claude-review/2026-11-30-rb-brief-agy-p122-pulse-format.md` | rb | sent 2026-11-30; findings to be vetted at the line and folded |
+| 7 | One adversarial diff review of Tasks 1–3 and 6 — agy (no codex window up 11-30) | rb | done 2026-11-30 — SHIP-WITH-FIXES, folded (§Reviews reconciled) |
 | — | Mags picks the nine herself | — | parked by the builder's format words 11-30 ("maybe its about running a format"); the format fills on the read |
 | — | Daily read | — | parked with it |
 
@@ -153,6 +153,7 @@ Proven 2026-11-30 without a live run: `stepCurate` walked end to end over C117's
 
 | Review | Lane | Pointer | Result |
 |---|---|---|---|
+| The Pulse format and world read, diff `f1ea3747f`..`fe03e4f24` | agy | [[../../output/antigravity/2026-11-30-review-p122-pulse-format]] | SHIP-WITH-FIXES — five findings, each read at the line; folded below |
 | Mags's grading and curation, C115–C117 | agy | [[../for-claude-review/2026-11-29-agy-mags-curation-grading-review]] | HOLD — five findings, each checked at the line and against the three curation files |
 
 ### Agreed
@@ -164,6 +165,12 @@ Proven 2026-11-30 without a live run: `stepCurate` walked end to end over C117's
 | A3 | Crossover bonus counts drafts that never print | agy · rb | review F3 · `cron-saturday-run.js:1504` |
 | A4 | Ties fall to filename order | agy · rb | review F4 · `cron-saturday-run.js:220, 1513` |
 | A5 | The narrator reads the first 2,400 characters of each piece | agy · rb | review F5 · `cron-saturday-run.js:1578` |
+| A7 | agy F1: a saved read was reused across models and unchecked for range → reused only for the same model and charge version, whole reads only (`usableSavedRead`) | agy · rb | review F1 |
+| A8 | agy F2.1: the Discord line told the operator to re-run curate after the column was written, which can move the nine under it → the line no longer says so; the comment says a re-run goes with narrate | agy · rb | review F2 |
+| A9 | agy F3: `--top` below six dropped the digest; a blank byline seated one reporter twice; a non-number `--top` emptied the paper → digest seated first and printed in place; persona stands in for a blank byline; a bad `--top` prints nine | agy · rb | review F3 |
+| A10 | agy F4: the frozen C105/C108 narrator packs were cut at 2,400 characters; pointing the freezer at the new full-text function made them unreproducible → freezer restored to its own cut, with the reason | agy · rb | review F4 |
+| A11 | agy F5: a scorecard with no article list threw; a missing key was retried twice per piece; the judge call had no timeout; the prose strip differed from the edition's → guarded, one loud failure, 180 s timeout, one `readerCopy` | agy · rb | review F5 |
+| A12 | agy clean-checks read and held: a seat-file writer never sees the grader purpose (`cron-desk-run.js:3305, 3333, 4094-4097`); the purpose text is in no manifest hash; every other reader of the curation record uses `selected` and counts only | agy · rb | review §Verified Clean |
 | A6 | Mags picks; crossover is no multiplier; a unique citizen is; storyline never disqualifies; short loses points | builder 2026-11-30 | this plan, Builder's words |
 
 ### Needs proof
@@ -171,6 +178,7 @@ Proven 2026-11-30 without a live run: `stepCurate` walked end to end over C117's
 | # | Claim | Held by | Proof that settles it | Sources |
 |---|---|---|---|---|
 | P1 | A seat-file reporter never meets its grade | rb | whether any C117 seat-file wake called `memory_recall` and got a grade doc back — read the wake traces | `cron-desk-run.js:1736, 2311` |
+| P3 | The Saturday suite passes with the reorder and the folds | agy (184 passed at `fe03e4f24`, its run) | rb's own run of the suite — held by the spend guard since the reorder; the fold's five assertions have never run | review §Verified Clean 5 |
 | P2 | A grade that reaches the reporter changes the next piece | rb | Ines's purpose check over the three weeks after Task 5 (failed on all five C117 filings) | reward-loop-c117.jsonl |
 
 ### New concepts
@@ -179,6 +187,8 @@ Proven 2026-11-30 without a live run: `stepCurate` walked end to end over C117's
 |---|---|---|---|---|
 | N1 | Run the storyline attach before curation so storyline points work | agy · review rec 2 | revives the dead points | dropped — builder 11-30: storyline does not decide |
 | N2 | One slot per reporter; a seat per desk | agy · review rec 2 | stops the Lives page taking three or four slots | held for builder (Q4) |
+| N4 | A dry-run of the curate step still writes the curation record and the read cache (review F2.2) | agy | the step has always written without `--apply`; the cache is meant to be written | not built — as before this job; a published week is never re-curated by hand |
+| N5 | Unit tests for `stepCurate`, the cache hit/miss path and the no-reads order (review F5.4) | agy | the dry walk covered them once, outside the suite | parked — needs a fixture staged set |
 | N3 | An editorial-depth rubric inside the contract score | agy · review rec 1 | separates the 4/4 pool by code | replaced by Mags's read (Design 1, 5) |
 
 ## Open questions
@@ -191,6 +201,7 @@ Proven 2026-11-30 without a live run: `stepCurate` walked end to end over C117's
 
 ## Changelog
 
+- 2026-11-30 (research-build) — Business folded into the civic slot, wire into culture (builder: "yes fold them in"). agy's diff review (SHIP-WITH-FIXES, five findings) read at the line and folded; the freezer keeps its 2,400 cut. Suite not re-run by rb (spend guard).
 - 2026-11-30 (research-build) — Builder's newspaper order built (civic, culture, sports ×2, undocked, lives, 3 open); Ines's grader purpose trued to her seat; 23 seat purposes compared; agy briefed. Reorder's suite edits unrun (spend guard).
 - 2026-11-30 (research-build) — Builder: "Ok anything is better than what we have now". Built Tasks 1–3: world read (cached, fail-soft), the nine-slot format, full-text narration. Dry walk of the real step over C117 in four modes; suite assertions held by the guard. First live Sat 2026-12-05.
 - 2026-11-30 (research-build) — Builder's format: civic, sports, undocked, life journal, culture, then four open on score. Filled for C116 and C117 from the second read; C117 seats Hal, Ines and Raines, all unprinted that week.

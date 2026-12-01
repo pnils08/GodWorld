@@ -53,11 +53,18 @@ const NARRATOR_CHARGE = (cycle) => [
 function buildMagsPack(cycle) {
   // loadStagedSet applies the production proof gates (Rhea hash, contamination,
   // style) — the same skip set stepNarrate saw. It logs skips; that's fine.
-  const { loadStagedSet, narrationMaterial } = require('./cron-saturday-run.js');
+  const { loadStagedSet } = require('./cron-saturday-run.js');
   const curation = JSON.parse(read(path.join(ROOT, 'output', 'edition_curation_c' + cycle + '.json')));
   const set = loadStagedSet(cycle);
   const byStem = {}; for (const e of set) byStem[e.stem] = e;
-  const material = narrationMaterial(curation.selected, byStem);   // the narrator's own function: the record is what she saw
+  // The frozen packs (C105, C108) record what the narrator read then: the first 2,400 characters of each piece.
+  // Since pipeline.122 she reads the nine in full (the Saturday script's narrationMaterial); these packs keep their cut.
+  const material = curation.selected.map(stem => {
+    const e = byStem[stem];
+    if (!e) return null;
+    return '--- ' + (e.sidecar.byline || 'staff') + ' (' + (e.sidecar.desk || '') + ') — ' + stem + ' ---\n' +
+      e.text.replace(/## INTAKE[\s\S]*$/, '').trim().slice(0, 2400);
+  }).filter(Boolean).join('\n\n');
   if (!material) throw new Error('curated set resolved to zero articles for c' + cycle);
   const missing = curation.selected.filter(s => !byStem[s]);
   return {

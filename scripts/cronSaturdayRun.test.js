@@ -597,6 +597,16 @@ console.log('Test 6: mergeStorylineLedger');
       JSON.stringify(S.fillFormat([r('a', 'A', 'civic'), r('b', 'A', 'civic')], 9).slots) === JSON.stringify([{ slot: 'civic', stem: 'a' }, { slot: 'open', stem: 'b' }]));
     assert('format: business stands for the civic slot and the wire desk for the culture slot (builder 2026-11-30: fold them in)',
       S.fillFormat([r('bz', 'Jordan', 'business'), r('wr', 'Celeste', 'wire'), r('ci', 'Jax', 'civic'), r('cu', 'Kai', 'culture')], 9).slots.map(x => x.slot + ':' + x.stem).join() === 'civic:bz,culture:wr,open:ci,open:cu');
+    // agy p122 review folds
+    assert('format: a paper cut below the named slots still carries the digest, in its own place (agy F3)',
+      S.fillFormat(week, 4).slots.map(x => x.slot + ':' + x.stem).join() === 'civic:ci1,culture:cu1,sports:sp1,undocked:dg');
+    assert('format: a filing with no byline is one reporter by its persona (agy F3)',
+      S.fillFormat([{ stem: 'a', byline: '', desk: 'civic', persona: 'p1' }, { stem: 'b', byline: '', desk: 'civic', persona: 'p1' }, r('c', 'C', 'civic')], 2).selected.join() === 'a,c');
+    assert('saved read: reused only for the same model and charge, and only whole (agy F1)',
+      S.usableSavedRead({ v: 1, model: 'm', strength: 3, reach: 2 }, 'm') === true && S.usableSavedRead({ v: 1, model: 'other', strength: 3, reach: 2 }, 'm') === false &&
+      S.usableSavedRead({ model: 'm', strength: 3, reach: 2 }, 'm') === false && S.usableSavedRead({ v: 1, model: 'm', strength: 9, reach: 2 }, 'm') === false && S.usableSavedRead(null, 'm') === false);
+    assert('world read: an out-of-range reach reads 0, an unknown tells reads world', S.parseWorldRead('{"strength":1,"reach":5,"tells":"x"}').reach === 0 && S.parseWorldRead('{"strength":1,"tells":"x"}').tells === 'world');
+    assert('narration: a self-score comment never reaches the narrator (agy F5)', !/SELF-SCORE/.test(S.narrationMaterial(['a'], { a: { sidecar: {}, text: 'Body.\n<!-- SELF-SCORE 4/4 -->' } })));
     assert('format: the paper stops at top', S.fillFormat(week, 2).selected.join() === 'ci1,cu1');
     const long = 'x'.repeat(5000) + '\n## INTAKE\nNAMES: none';
     const m = S.narrationMaterial(['a', 'zz'], { a: { sidecar: { byline: 'Hal Richmond', desk: 'sports' }, text: long } });

@@ -8,6 +8,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 
 | # | Item | State | Terminal | Pointer |
 |---|------|-------|----------|---------|
+| pipeline.123 | A printed piece credits its subject (builder 12-01): INTAKE never marks one; all usage rows weigh alike. His calls: who is a subject, does it weigh more | needs-info | research-build | [[../../output/production_log_run_cycle_c118_gaps]] §G-EC93 |
 | engine.354 | 331 job tags are wrong | needs-info | engine-sheet | — |
 | engine.331 | Sports triggers: C115 read, every pitch traces to a word; P3 fails, 142 signed fan lines a week vs 37–74 before — his call | needs-info | engine-sheet | [[../plans/2026-11-05-sports-feed-triggers]] |
 | engine.94 | Memory that fires: C115 B.2 re-read, every hood at 0, 14 defaulted carriers; 24 rows unapplied and the challenger call wait on him | needs-info | engine-sheet | [[../plans/2026-07-31-citizen-memory-perception]] §Status log engine.94 B.3 v3 live reads |

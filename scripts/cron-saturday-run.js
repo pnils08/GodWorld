@@ -1568,21 +1568,44 @@ function voiceLineup(stem, persona, cast) {
   return [persona].concat(others).sort((x, y) => voiceHash(stem + x) - voiceHash(stem + y) || x.localeCompare(y));
 }
 const namesOf = byline => { const b = String(byline || '').trim(); return b ? [b].concat(b.replace(/^(Dr\.|Sgt\.)\s+/, '').split(/\s+/).filter(x => x.length > 2)) : []; };
-const scrubNames = (text, names) => names.reduce((x, n) => x.split(n).join('the reporter'), String(text || ''));
+// whole words only (agy second read F2: 'Del' off Farrah Del Rio's byline turned "Delaine" into "the reporteraine")
+const scrubNames = (text, names, word) => (names || []).reduce((x, n) => x.replace(new RegExp('(^|[^A-Za-z0-9])' + String(n).replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?![A-Za-z0-9])', 'g'), '$1' + (word || 'the reporter')), String(text || ''));
+// one person, one place in the cast: Nia's daily and weekly seats are the same writer (agy second read F1.3, F4.2)
+const seatKey = persona => String(persona || '').replace(/-weekly$/, '');
+const VOICE_BUDGET_MS = 10 * 60 * 1000;   // the voice pass orders nothing; it never holds the paper longer than this (agy F3.2)
 async function voiceReads(entries, reads) {
+  const started = Date.now();
   const cast = {};
-  for (const e of entries) {
-    const persona = String(e.sidecar.persona || ''); const popid = e.sidecar.bylinePopid;
-    if (!persona || !popid || persona in cast) continue;
-    let block = '';
-    try {
-      const who = await require('./reporterIdentity').reporterIdentity({ popid, agentDir: path.join(ROOT, '.claude', 'agents', persona.replace(/-weekly$/, '')) });
-      block = String(who && who.block || ''); const i = block.indexOf('Your temperament:'); if (i >= 0) block = block.slice(i);   // the name, age and job title come off
-    } catch (_) { block = ''; }
-    cast[persona] = { desk: e.sidecar.desk || '', byline: e.sidecar.byline || '', block: scrubNames(block.trim(), namesOf(e.sidecar.byline)) };
+  // one read of a tab for the whole pass (agy second read F3.1: each reporter's sheet line read the ledger tabs again,
+  // 80-odd reads in a row against the per-minute quota). Restored when the pass ends.
+  const sheets = require(path.join(ROOT, 'lib', 'sheets')); const rawRead = sheets.getRawSheetData; const memo = new Map();
+  sheets.getRawSheetData = function (tab) { if (!memo.has(tab)) { const pr = rawRead.apply(sheets, arguments); pr.catch(() => memo.delete(tab)); memo.set(tab, pr); } return memo.get(tab); };
+  try {
+    for (const e of entries) {
+      const persona = seatKey(e.sidecar.persona); const popid = e.sidecar.bylinePopid;
+      if (!persona || !popid || persona in cast) continue;
+      let block = '';
+      try {
+        const who = await require('./reporterIdentity').reporterIdentity({ popid, agentDir: path.join(ROOT, '.claude', 'agents', persona) });
+        // the name, age, job title and neighbourhood come off: the sheet line is kept from the temperament on, and
+        // dropped whole when it has no temperament (agy F1.1); the written background follows either way
+        const sheet = String(who && who.sheet || ''); const i = sheet.indexOf('Your temperament:');
+        block = [i >= 0 ? sheet.slice(i) : '', String(who && who.essence || '')].filter(Boolean).join('\n\n');
+      } catch (_) { block = ''; }
+      cast[persona] = { desk: e.sidecar.desk || '', byline: e.sidecar.byline || '', block: block.trim() };
+    }
+  } finally { sheets.getRawSheetData = rawRead; }
+  // a block names its own reporter as "the reporter" and any other reporter in the cast as "a colleague" (agy F1.2:
+  // Talia's background names Maria Keen, Marbury's and Selena's name Anthony). A background still says what a
+  // reporter covers; the judge is told the subject is not evidence, and that limit stands.
+  const bylines = Object.keys(cast).map(q => cast[q].byline).filter(Boolean);
+  for (const q of Object.keys(cast)) {
+    const own = namesOf(cast[q].byline);
+    cast[q].block = scrubNames(scrubNames(cast[q].block, own), bylines.filter(b => b !== cast[q].byline), 'a colleague');
   }
   for (const e of entries) {
-    const read = reads[e.stem]; const persona = String(e.sidecar.persona || '');
+    if (Date.now() - started > VOICE_BUDGET_MS) { console.log('  [voice] time budget spent; the rest are left untested'); break; }
+    const read = reads[e.stem]; const persona = seatKey(e.sidecar.persona);
     if (!read || typeof read.voiceRight === 'boolean') continue;
     const lineup = voiceLineup(e.stem, persona, cast);
     if (!lineup) continue;
@@ -1603,15 +1626,20 @@ async function worldReads(cycle, entries) {
   const out = {}; const failed = [];
   // no key: one loud failure, not two refused calls per piece (agy p122 F5)
   if (!process.env.OPENROUTER_API_KEY && entries.some(e => !usableSavedRead(cache[e.articleSha256], WORLD_READ_MODEL))) throw new Error('OPENROUTER_API_KEY missing');
+  let deadRun = 0;   // pieces in a row the judge could not be reached for
   for (const e of entries) {
     const hit = cache[e.articleSha256];
     if (usableSavedRead(hit, WORLD_READ_MODEL)) { out[e.stem] = hit; continue; }
+    // three pieces in a row unreachable: the judge is down. The rest are not waited on (agy second read F3.2: 58
+    // calls at 180 s each is four hours inside the curate step); they are marked unread and the paper prints.
+    if (deadRun >= 3) { failed.push(e.stem); continue; }
     let read = null, err = '';
     for (let attempt = 1; attempt <= 2 && !read; attempt++) {
       try { read = parseWorldRead(await orChat(WORLD_READ_MODEL, WORLD_READ_CHARGE, proseOf(e.text), 1200)); if (!read) err = 'unreadable answer'; }
       catch (x) { err = String(x.message).slice(0, 160); }
     }
-    if (!read) { failed.push(e.stem); console.log('  [read failed] ' + e.stem + ' — ' + err); continue; }
+    if (!read) { failed.push(e.stem); if (err !== 'unreadable answer') deadRun++; console.log('  [read failed] ' + e.stem + ' — ' + err); continue; }
+    deadRun = 0;
     cache[e.articleSha256] = Object.assign({ stem: e.stem, model: WORLD_READ_MODEL, v: WORLD_READ_VERSION }, read);
     out[e.stem] = cache[e.articleSha256];
   }
@@ -1641,7 +1669,7 @@ function seatBoard(weeks) {
     cycles.push(w.cycle);
     const printed = new Set(w.selected || []);
     for (const r of rows) {
-      const key = r.persona || r.byline || r.stem;
+      const key = seatKey(r.persona) || r.byline || r.stem;   // Nia's daily and weekly are one row (agy second read F4.2)
       const c = (seats[key] || (seats[key] = { name: r.byline || key, by: {} })).by[w.cycle] || (seats[key].by[w.cycle] = { n: 0, life: 0, reach: 0, calls: 0, callsN: 0, printed: 0, voice: 0, voiceN: 0 });
       c.n++; c.life += r.read.strength; c.reach += r.read.reach || 0; if (printed.has(r.stem)) c.printed++;
       if (typeof r.read.voiceRight === 'boolean') { c.voiceN++; if (r.read.voiceRight) c.voice++; }
@@ -2196,4 +2224,4 @@ module.exports = { editionBody, writePrintedReporterRows, bylinePublishedRows, b
   attachStorylines, storylineAttachNames, stepAttach, commitAttaches, loadStorylineRegistryStrict, checkStorylineRegistry, primarySlug,
   isCodeRenderedBrief, stagedGrade, bylinePublishedRows, bylineResolves,
   auditOne, auditPrompt, loadLedgerProfiles, worldSummaryText, livedEventsGroundTruth, livedDumpDir, deskSystem, crossoverCitizens, printedCrossovers, reserveDigestSeat, undockedGroundTruth, crossoverBonus, crossoverBlock, undockedBoardCandidates, NARRATOR_CHARGE, curationScore,
-  parseWorldRead, parseVoiceRead, voiceLineup, VOICE_READ_CHARGE, worldReadScore, usableSavedRead, fillFormat, seatBoard, printedCitizensOf, coverageWatch, narrationMaterial, PULSE_FORMAT, WORLD_READ_CHARGE, stepCurate };
+  parseWorldRead, parseVoiceRead, voiceLineup, scrubNames, namesOf, VOICE_READ_CHARGE, worldReadScore, usableSavedRead, fillFormat, seatBoard, printedCitizensOf, coverageWatch, narrationMaterial, PULSE_FORMAT, WORLD_READ_CHARGE, stepCurate };

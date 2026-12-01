@@ -638,6 +638,12 @@ console.log('Test 6: mergeStorylineLedger');
       const cw = S.coverageWatch([{ cycle: 117 }, { cycle: 118, printedCitizens: pc, firstPrints: ['Bo Lee'] }, { cycle: 119, printedCitizens: [pc[0]], firstPrints: [] }]);
       assert('watch: a first week has nothing to compare; the next names who came back and who is new',
         /C118: 2 people in the nine \(1 as the subject\)\. No record of the Cycle before to compare\. 1 never printed before \(Bo Lee\)\./.test(cw) && /C119: 1 people in the nine \(1 as the subject\)\. 1 also printed the Cycle before \(Ana Ruiz\)\. 0 never printed before\./.test(cw) && S.coverageWatch([{ cycle: 117 }]) === '');
+      // agy second read folds
+      assert('scrub: a name comes off as a whole word only (agy F2)', S.scrubNames('Del Rio asked Delaine. Hal sat in the Hall; Rio.', S.namesOf('Farrah Del Rio').concat(['Hal'])) === 'the reporter the reporter asked Delaine. the reporter sat in the Hall; the reporter.');
+      const nb = S.seatBoard([{ cycle: 118, ranked: [{ stem: 'n1', persona: 'nia-rook', byline: 'Nia Rook', read: rd(2, 1) }, { stem: 'n2', persona: 'nia-rook-weekly', byline: 'Nia Rook', read: rd(2, 1) }], selected: [] }]);
+      assert('board: a writer with a daily and a weekly seat is one row (agy F4.2)', nb.seats === 1 && /0\/2 ran/.test(nb.text));
+      assert('reporter line: the weekly seat hears of the daily piece and the daily of the weekly (agy F4.2)',
+        /2 pieces/.test(D.saturdayReadLine({ selected: [], ranked: [{ stem: 'n1', persona: 'nia-rook', read: rd(2, 1) }, { stem: 'n2', persona: 'nia-rook-weekly', read: rd(3, 1) }] }, 'nia-rook')));
       assert('reporter line: it gives no instruction', !/should|must|next time|plan this/i.test(D.saturdayReadLine(cur, 'hal')));
     }
     assert('format: the paper stops at top, the digest still aboard', S.fillFormat(week, 2).selected.join() === 'ci1,dg');

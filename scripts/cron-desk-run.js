@@ -1602,7 +1602,9 @@ function gradeText(cs) {
 // world read (no `read` on its rows) says nothing.
 function saturdayReadLine(curation, persona) {
   if (!curation || !persona || !Array.isArray(curation.ranked)) return '';
-  const mine = curation.ranked.filter(r => r && r.persona === persona && r.read && Number.isInteger(r.read.strength));
+  // one writer, one read: Nia's daily and weekly seats each hear of both (agy second read F4.2)
+  const seat = p => String(p || '').replace(/-weekly$/, '');
+  const mine = curation.ranked.filter(r => r && seat(r.persona) === seat(persona) && r.read && Number.isInteger(r.read.strength));
   if (!mine.length) return '';
   const best = mine.slice().sort((x, y) => (y.read.strength * 10 + (y.read.reach || 0)) - (x.read.strength * 10 + (x.read.reach || 0)))[0];
   const printed = new Set(curation.selected || []);

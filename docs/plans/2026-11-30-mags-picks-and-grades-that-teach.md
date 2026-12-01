@@ -75,6 +75,20 @@ Anthony Raines's 823-word piece names seven players and carries 80 numbers; all 
 
 Her seat file since 2026-11-24 (pipeline.111, `4c9e486e4`): "you write the Tribune's Voices page — what citizens said in their own words … Whose words you carry, and how, is yours." The grader's purpose for her (`newsroom-wake-packages.json` `reviewProfile.purpose`) is the earlier seat: "verbatim and attributed … the line first, then the name … Up to four people and one conversation; nothing paraphrased, nothing added." Every C117 filing (1/3, 1/3, 1/3, 2/3, 2/3) failed `purposeMet` on that text — the Aitken piece (he, Celo Patel, Jasmine Torres in their own words) among them. The grade is false, not the pieces. The grader's purpose and the seat's job are two texts with no link; each of the 23 seat-file seats needs the same check (Task 0). Simon Leary's grader text is likewise the old harness wording.
 
+### First read of the standard (2026-11-30, scratch, `output/research-build/2026-11-30-p122/onequestion.js` + `onequestion-result.json`)
+
+The three questions asked of 59 eligible C116–C117 pieces, one call each, gemini-3.7-flash, $0.14, nothing written to the newsroom's records. 47 answered in full; 12 came back cut off (500-token cap, long name lists) and carry no score.
+
+| Read | C116 | C117 |
+|---|---|---|
+| Spread of scores 0 / 1 / 2 / 3 | 6 / 3 / 6 / 6 | 5 / 5 / 7 / 9 |
+| Ines Sorensen | 3, 3, 3, 3 (old ranks 8, 23, 24, 26) | 3, 3, 3, 3 (old ranks 25, 26, 28, 29) |
+| Sports, a life in it | P Slayer 3, Tanya Cruz 2 | Tanya Cruz 3, Hal Richmond 3 (old rank 30 of 30), Simon Leary 2 |
+| Sports, stat analysis | Anthony Raines 1, Selena Grant 0, Simon Leary 0 | Anthony Raines 1 and 0, Selena Grant 0, Elliot Marbury 0 |
+| Civic | Carmen Delaine 0, Rachel Torres 0 | Rachel Torres 0, Trevor Shimizu 0, Lila Mezran 1, Luis Navarro 1 |
+
+Reads as his: Ines top on every filing, the Aitken pieces (Ines, Hal, Tanya) top, the ledger-audit civic pieces bottom. Open against his read: the judge puts the stat-analysis sports pieces (Raines, Grant, Marbury) at the bottom as "the record handed back"; whether those are among his best is his call (calibration question). Not yet a grader: one model, one pass, 12 cut off.
+
 ## Design
 
 1. **Mags picks.** Saturday: she reads every eligible piece in full (audited, not a canon violation) beside its points and her own week of notes, and returns nine with one line each on why. Code holds only the hard lines: a pick must be an eligible filing, Nia's weekly digest keeps its seat, nine total. A failed or malformed pick falls back to the point order, loud (log + Discord line), never silent. Her column is then written from the full text of her nine.
@@ -149,6 +163,7 @@ Build note: the crons run from the working tree (weekday 18:15 write + gate, 18:
 
 ## Changelog
 
+- 2026-11-30 (research-build) — First scratch read of the standard on 59 C116–C117 pieces ($0.14): Ines 3 on all eight, Aitken pieces top, civic ledger audits bottom, sports splits (life pieces top, stat analysis bottom); 12 answers cut off. Builder: "now I know why I keep hearing about the same citizens".
 - 2026-11-30 (research-build) — Builder's standard in full: a citizen moved, the data that moved them, what it means to the world (not the data back). Calibration: Ines and sports on top. Scratch test of the question on C116–C117 written, held by the spend guard for his unlock.
 - 2026-11-30 (research-build) — Builder gave the standard: one question, did this move a citizen's life. No grader or picker asks it today. Design to be redrawn from it; open: which reading (a life moves in the piece / the piece moves the life).
 - 2026-11-30 (research-build) — Builder: Ines failing makes no sense. Read: her grader purpose predates her 11-24 seat file; all five C117 grades are false. Task 0 added.

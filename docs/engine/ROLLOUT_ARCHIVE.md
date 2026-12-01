@@ -981,6 +981,23 @@ This pass: 4 closed (pipeline.3, engine.3, infrastructure.1, infrastructure.2) �
 
 This pass: 1 rows — engine.353. (Prior passes are the dated `## S<N> Archive Pass` headers above — no hand-maintained recap.)
 
+## S798 Archive Pass (2026-12-01, research-build) — post-S797 closures sweep
+
+10 `done-pending-archive` rows swept at session-end per the archive-sweep cadence ([[rollout-rules]] §6) (move the closed bulk off Open Work; verbose detail is correct here). Each entry preserves the original ROLLOUT description + close-note verbatim. Cluster: 4 pipeline.* + 5 engine.* + 1 governance.*.
+
+- **pipeline.123** [research-build] — Subject credit: ruled no (builder 12-01). A headline subject is already covered a lot; one citation per piece stays. Nothing built **State at archive:** done-pending-archive. Pointer: [[../../output/production_log_run_cycle_c118_gaps]] §G-EC93
+- **engine.340** [engine-sheet] — Seed class per kind (builder 11-08): LIVE stage 63. C118 read: initiative seeds split major / texture, SeedID text (59 seeds). Read closed **State at archive:** done-pending-archive. Pointer: [[../plans/2026-11-08-seed-builder-class-per-kind]] · `output/production_log_run_cycle_c117_gaps.md` G-EC45
+- **engine.358** [engine-sheet] — Engine writes its run record: LIVE stage 74 @209. C118: Step 3.5 passed from the record, no export read. Read closed **State at archive:** done-pending-archive. Pointer: [[../plans/2026-11-23-engine-writes-its-run-record]]
+- **governance.62** [engine-sheet] — Engine review drafted by Step 4 (builder 11-23); C118: draft written, 4.1 passed only after the calls. Read closed **State at archive:** done-pending-archive. Pointer: [[../plans/2026-11-09-run-cycle-step-gate]] §Changelog 2026-11-23
+- **engine.361** [engine-sheet] — Life-log rows complete: LIVE stage 76 @211. C118: 3,490 rows, 0 bare stamp, 0 blank Name / hood / tag / text. Read closed **State at archive:** done-pending-archive. Pointer: `output/production_log_run_cycle_c117_gaps.md` G-EC52
+- **pipeline.109** [research-build] — Cron feedback reaches the builder: digest at boot (read 11-29), ops report and Varek journal live (newest entry C118). Closed **State at archive:** done-pending-archive. Pointer: [[../plans/2026-11-10-cron-feedback-to-builder]]
+- **pipeline.108** [research-build] — Daily news on the day's sources alone: Tasks 1–10 done, 8 rejected by the builder 11-12; the 11-13 and 11-14 reads done. Closed **State at archive:** done-pending-archive. Pointer: [[../plans/2026-11-09-daily-news-articles-as-sources]]
+- **pipeline.101** [research-build] — Daily news evening write wake fixed 11-04, NotebookLM page written; the write wakes have run every week since (11-29 digest: 25). Closed **State at archive:** done-pending-archive. Pointer: [[../reference/NotebookLM]] §Change log
+- **engine.205** [engine-sheet] — Weekly game economy LIVE since 2026-10-06; its column surface folded into engine.204 (11-29). Closed **State at archive:** done-pending-archive. Pointer: [[../plans/2026-09-11-sports-as-a-lived-system]] Tasks 4, 10
+- **engine.281** [engine-sheet] — Sports-week ladder + venue LIVE since 2026-10-06; (e) the column surface folded into engine.204 (11-29). Closed **State at archive:** done-pending-archive. Pointer: [[../research/2026-10-03-engine-204-205-game-day-economy-read-before]] §5
+
+This pass: 10 rows — pipeline.123 + engine.340 + engine.358 + governance.62 + engine.361 + pipeline.109 + pipeline.108 + pipeline.101 + engine.205 + engine.281. (Prior passes are the dated `## S<N> Archive Pass` headers above — no hand-maintained recap.)
+
 ## S777 Archive Pass (2026-11-24, engine-sheet) — post-S776 closures sweep
 
 1 `done-pending-archive` rows swept at session-end per the archive-sweep cadence ([[rollout-rules]] §6) (move the closed bulk off Open Work; verbose detail is correct here). Each entry preserves the original ROLLOUT description + close-note verbatim. Cluster: 1 engine.*.

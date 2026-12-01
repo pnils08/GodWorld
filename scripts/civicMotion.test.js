@@ -53,6 +53,10 @@ t('landing: nothing before the vote or on the vote fire; fires 1..run after it; 
   const p3 = plan({ status: 'passed', mold: 'event', voteCycle: 119, cycle: 122, budgetTotal: 1000000, budgetRemaining: 1000000 }); assert.ok(p3.active && !p3.charge); assert.ok(p3.strength < 1 && p3.strength > 0.4);
   assert.ok(!plan({ status: 'passed', mold: 'event', voteCycle: 119, cycle: 123 }).active);
 });
+t('a passed motion still unpaid on a later fire of its run is charged then', () => {
+  const p = plan({ status: 'passed', mold: 'school', voteCycle: 119, cycle: 121 }); assert.ok(p.active && p.charge);
+  assert.ok(!plan({ status: 'passed', mold: 'school', voteCycle: 119, cycle: 121, budgetTotal: 20000000, budgetRemaining: 20000000 }).charge);
+});
 t('a failed motion lands its fail line and is never charged', () => {
   const p = plan({ status: 'failed', mold: 'park', voteCycle: 119, cycle: 120 }); assert.ok(p.active && !p.charge); assert.strictEqual(p.strength, cfg.failFactor);
 });

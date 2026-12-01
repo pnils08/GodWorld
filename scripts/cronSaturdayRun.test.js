@@ -644,6 +644,11 @@ console.log('Test 6: mergeStorylineLedger');
       assert('board: a writer with a daily and a weekly seat is one row (agy F4.2)', nb.seats === 1 && /0\/2 ran/.test(nb.text));
       assert('reporter line: the weekly seat hears of the daily piece and the daily of the weekly (agy F4.2)',
         /2 pieces/.test(D.saturdayReadLine({ selected: [], ranked: [{ stem: 'n1', persona: 'nia-rook', read: rd(2, 1) }, { stem: 'n2', persona: 'nia-rook-weekly', read: rd(3, 1) }] }, 'nia-rook')));
+      const many = []; for (let i = 0; i < 40; i++) many.push({ stem: 's' + i, persona: 'p' + i, byline: 'Reporter Number ' + i, read: rd(i % 4, i % 3) });
+      const bp = S.boardPosts([{ cycle: 117, ranked: [] }, { cycle: 118, ranked: many, selected: ['s1'], printedCitizens: pc, firstPrints: [] }]);
+      assert('discord board: every seat once, each post under the limit, the watch line last; nothing when no Cycle was read',
+        bp.length >= 2 && bp.every(x => x.length < 2000) && /Seat board, C118/.test(bp[0]) && /depth 0\.0  person/.test(bp.join('')) && /Who the nine covered/.test(bp[bp.length - 1]) &&
+        many.every(m => bp.join('').includes(m.byline.slice(0, 19))) && S.boardPosts([{ cycle: 117, ranked: [] }]).length === 0);
       assert('reporter line: it gives no instruction', !/should|must|next time|plan this/i.test(D.saturdayReadLine(cur, 'hal')));
     }
     assert('format: the paper stops at top, the digest still aboard', S.fillFormat(week, 2).selected.join() === 'ci1,dg');

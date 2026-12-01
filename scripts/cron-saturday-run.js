@@ -1722,6 +1722,22 @@ function coverageWatch(weeks) {
   }
   return lines.length ? '\n## Who the nine covered\n\nNothing here scores or picks. It is watched for the same few people coming back.\n\n' + lines.join('\n') + '\n' : '';
 }
+// The newest Cycle's board as Discord posts (builder 2026-12-01: "Discord"). Pure. One line per seat in a code block,
+// then who the nine covered; cut into posts under the webhook's 2,000-character limit. [] when no Cycle was read.
+function boardPosts(weeks) {
+  const read = (weeks || []).filter(w => (w.ranked || []).some(r => r && r.read && Number.isInteger(r.read.strength)));
+  if (!read.length) return [];
+  const w = read[read.length - 1];
+  const rows = seatBoard([w]).text.split('\n').filter(l => /^\| /.test(l) && !/^\| Seat /.test(l))
+    .map(l => { const c = l.split('|').map(x => x.trim()); return c[1].padEnd(19).slice(0, 19) + ' ' + c[2].replace(/reach/, 'depth').replace(/life/, 'person').replace(/ · /g, '  '); });
+  const watch = coverageWatch(weeks).split('\n').filter(l => l.startsWith('- C' + w.cycle + ':')).map(l => l.slice(2));
+  const posts = []; let cur = [];
+  const flush = () => { if (cur.length) posts.push((posts.length ? '' : '**Seat board, C' + w.cycle + '** — depth and person are 0-3; voice is pieces given back to their writer with the byline off; calls are tool calls while writing.\n') + '```\n' + cur.join('\n') + '\n```'); cur = []; };
+  for (const line of rows) { if (cur.join('\n').length + line.length > 1500) flush(); cur.push(line); }
+  flush();
+  if (watch.length) posts.push(('**Who the nine covered** — ' + watch[0]).slice(0, 1900));
+  return posts;
+}
 // Every Cycle whose curation record carries the world read, oldest first, with each piece's tool-call count.
 function writeSeatBoard() {
   const out = path.join(ROOT, 'output');
@@ -1731,6 +1747,7 @@ function writeSeatBoard() {
       return { cycle: c, ranked: j.ranked, selected: j.selected, tools, printedCitizens: j.printedCitizens, firstPrints: j.firstPrints }; });
   const b = seatBoard(weeks);
   if (b.cycles.length) fs.writeFileSync(path.join(out, 'seat_board.md'), b.text + coverageWatch(weeks));
+  b.posts = boardPosts(weeks);
   return b;
 }
 
@@ -1832,7 +1849,11 @@ async function stepCurate(cycle) {
   fs.writeFileSync(p, JSON.stringify(out, null, 2));
   for (const r of ranked) console.log((slotOf[r.stem] ? '  PRINT ' + slotOf[r.stem].padEnd(9) : '        ' + ' '.repeat(9)) + (r.read ? r.read.strength + '/3 reach ' + r.read.reach : 'unread     ') + '  ' + r.stem);
   console.log(selected.length + ' selected of ' + set.length + ' staged (' + excluded + ' canon-violation excluded) → ' + path.relative(ROOT, p));
-  try { const b = writeSeatBoard(); console.log('seat board: ' + b.seats + ' seats over ' + b.cycles.length + ' Cycle(s) → output/seat_board.md'); }
+  try {
+    const b = writeSeatBoard(); console.log('seat board: ' + b.seats + ' seats over ' + b.cycles.length + ' Cycle(s) → output/seat_board.md');
+    // the builder reads it on Discord; only the real Saturday run posts (--apply), never a hand or practice run
+    if (APPLY) { const { sendDiscordText } = require('./notebooklmPush'); for (const post of b.posts) await sendDiscordText(post); }
+  }
   catch (e) { console.log('  [warn] seat board not written (non-fatal): ' + e.message); }
   return out;
 }
@@ -2224,4 +2245,4 @@ module.exports = { editionBody, writePrintedReporterRows, bylinePublishedRows, b
   attachStorylines, storylineAttachNames, stepAttach, commitAttaches, loadStorylineRegistryStrict, checkStorylineRegistry, primarySlug,
   isCodeRenderedBrief, stagedGrade, bylinePublishedRows, bylineResolves,
   auditOne, auditPrompt, loadLedgerProfiles, worldSummaryText, livedEventsGroundTruth, livedDumpDir, deskSystem, crossoverCitizens, printedCrossovers, reserveDigestSeat, undockedGroundTruth, crossoverBonus, crossoverBlock, undockedBoardCandidates, NARRATOR_CHARGE, curationScore,
-  parseWorldRead, parseVoiceRead, voiceLineup, scrubNames, namesOf, VOICE_READ_CHARGE, worldReadScore, usableSavedRead, fillFormat, seatBoard, printedCitizensOf, coverageWatch, narrationMaterial, PULSE_FORMAT, WORLD_READ_CHARGE, stepCurate };
+  parseWorldRead, parseVoiceRead, voiceLineup, scrubNames, namesOf, VOICE_READ_CHARGE, worldReadScore, usableSavedRead, fillFormat, seatBoard, boardPosts, printedCitizensOf, coverageWatch, narrationMaterial, PULSE_FORMAT, WORLD_READ_CHARGE, stepCurate };

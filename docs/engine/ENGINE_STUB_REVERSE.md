@@ -1,6 +1,6 @@
 # Engine Stub Reverse Index
 
-**Generated:** 2026-11-30 by `scripts/stubEngine.js` (mechanical — no LLM).
+**Generated:** 2026-12-01 by `scripts/stubEngine.js` (mechanical — no LLM).
 
 **Purpose:** Cheap lookup — given an `S.*` field or sheet name, find every function that reads or writes it. Companion to `ENGINE_STUB_MAP.md` (forward: function → fields).
 
@@ -14,7 +14,7 @@
 
 ---
 
-**Files scanned:** 179 · **Functions mapped:** 1810 · **S.* fields:** 389 · **Sheets:** 65
+**Files scanned:** 179 · **Functions mapped:** 1811 · **S.* fields:** 389 · **Sheets:** 65
 
 ## S.* / ctx.summary reverse index
 

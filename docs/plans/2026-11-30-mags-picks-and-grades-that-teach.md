@@ -95,6 +95,10 @@ Read 2026-11-30, the three C117 pieces the first judge scored 0–1: Raines on M
 
 Second read (`onequestion-result-v2.json`, life = a person's whole course, reach into the past added, $0.16, all 59 scored): Raines/Rosales 3, Marbury 2, Raines/Valdez 2, Grant 1 and 0; C117 desk averages culture 2.2, sports 2.1, undocked 2.0, civic 0.9. Better, not his read: it sets sports level with culture, not above it, and the world/data answer no longer separates anything (59 of 59 "world" bar one). A crude count of earlier cycles and seasons cited puts Hal, Raines and Marbury first in C117 but culture first in C115–C116 (the Lives page cites cycles). No measure yet shows sports as the bar. Next: the judge is shown sports pieces as what the top looks like, rather than handed a definition written here.
 
+### Submerged in the world, or in the Cycle (builder 2026-11-30: "Sports is submerged in the godworld, the others submerge in the cycle")
+
+The standard in one line: a piece lives in the world (a person's whole course, the city's past, what the paper already said) or it lives in this Cycle's rows. Read of what each seat wrote from at C117 (`output/cron-compare/*_packet.json`, `*.wake.json`): Raines's packet is 851 characters with no interviews; his three tool calls were `dossier_read` (the player's card, a whole career), `ask_worker`, `canon_recall`. Lila Mezran's packet is 75k characters, 29k of it this Cycle's interviews; her calls were `canon_recall`, `sheet_read`, `ask_worker` ×2. Maria Keen: 66k, 28k interviews; `citizen_lookup` ×3, `canon_recall`, `sheet_read`. A sports seat opens a source that holds a life across time; a city seat is handed this Cycle's interviews and reads this Cycle's sheets. Three seats, one week: a lead on why, not a proof. The dossier tool is switched per seat (`seatDossier`, `cron-desk-run.js:1746`). A grade cannot lift a seat out of the Cycle when its sources stop at the Cycle; that is a separate job and needs his word to open.
+
 ## Design
 
 1. **Mags picks.** Saturday: she reads every eligible piece in full (audited, not a canon violation) beside its points and her own week of notes, and returns nine with one line each on why. Code holds only the hard lines: a pick must be an eligible filing, Nia's weekly digest keeps its seat, nine total. A failed or malformed pick falls back to the point order, loud (log + Discord line), never silent. Her column is then written from the full text of her nine.
@@ -169,6 +173,7 @@ Build note: the crons run from the working tree (weekday 18:15 write + gate, 18:
 
 ## Changelog
 
+- 2026-11-30 (research-build) — Builder: sports is submerged in the world, the others in the Cycle. Read: a sports seat opens a career dossier; city seats get this Cycle's interviews and sheets. The grade's question becomes world-or-Cycle; the sources are a separate job.
 - 2026-11-30 (research-build) — Builder: sports is the bar. Read the three stat pieces: careers read across seasons and earlier coverage; the judge's "box scores" was wrong. Second read lifts Raines to 3 but only levels sports with culture. Next: sports pieces as the judge's reference.
 - 2026-11-30 (research-build) — First scratch read of the standard on 59 C116–C117 pieces ($0.14): Ines 3 on all eight, Aitken pieces top, civic ledger audits bottom, sports splits (life pieces top, stat analysis bottom); 12 answers cut off. Builder: "now I know why I keep hearing about the same citizens".
 - 2026-11-30 (research-build) — Builder's standard in full: a citizen moved, the data that moved them, what it means to the world (not the data back). Calibration: Ines and sports on top. Scratch test of the question on C116–C117 written, held by the spend guard for his unlock.

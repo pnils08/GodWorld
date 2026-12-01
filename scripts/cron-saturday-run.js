@@ -1538,37 +1538,61 @@ const proseOf = text => readerCopy(text);
 // One read per Article's bytes, kept on disk: a re-run reads the same answers back and pays for nothing twice. A piece
 // whose read FAILED is not saved, so a later re-run can read it and move the nine — after the column is written the
 // step is re-run only together with narrate (agy p122 F2).
-// The voice read (builder 2026-11-30: "Yes add if it sounds like them since it an element of their build"). A second,
-// separate question to the same judge: handed who the reporter is — the sheet line, the dials' temperament, the
-// Essence of their voice file, the same block their own wake opens with — does the piece sound like that person.
-// It is its own call so the life and reach read never sees the reporter's character. It orders nothing: it is told
-// to the reporter and kept on the seat board. No identity on file, or a failed call: no voice score, never a guess.
-const VOICE_READ_CHARGE = 'You are given who a newspaper reporter is — their temperament and how they talk — and then one piece they wrote. ' +
-  'Judge one thing only: does the writing sound like that person — their temperament in the cadence, the word choice, what they notice and how they put it. ' +
-  'Do not judge whether the piece is good, accurate, deep or well sourced. ' +
-  'Return ONLY JSON, short strings: {"voice": 0|1|2|3, "why": "<one sentence>"} ' +
-  '— voice: 0 it could be anyone\'s; 1 faintly theirs; 2 clearly theirs in places; 3 unmistakably theirs throughout.';
+// The voice read (builder 2026-11-30: "Yes add if it sounds like them since it an element of their build"; 12-01:
+// "Let's give the other voice test a run"). Blind: the byline and the reporter's name come off the piece, four
+// reporters' characters are laid beside it with names and job titles off — the writer and three others, same desk
+// first — and the judge says which one wrote it, by manner and not by subject. Recognised or taken for someone else.
+// The first form (the judge shown the writer and asked 0-3) gave 15 of 18 a 3; this one named the writer on 24 of 29
+// C117 pieces and missed where the eye would (output/research-build/2026-11-30-p122/voiceblind-result.json).
+// It is its own call, so the life and reach read never sees a reporter's character. It orders nothing: it is told to
+// the reporter and kept on the seat board. Fewer than four characters on file, or a failed call: no result, no guess.
+const VOICE_READ_CHARGE = 'You are given one newspaper piece with its byline removed, and four reporters described by temperament and background, labelled A to D. ' +
+  'Exactly one of them wrote the piece. Decide by HOW it is written: cadence, sentence shape, word choice, what the writer notices, how close they stand to people. ' +
+  'The subject of the piece is not evidence: several of these reporters cover the same ground. ' +
+  'Return ONLY JSON: {"pick": "A"|"B"|"C"|"D", "why": "<one sentence on the manner of writing>"}.';
 function parseVoiceRead(text) {
   let j; try { j = JSON.parse(String(text || '').replace(/^```(?:json)?\s*|\s*```$/g, '').trim()); } catch (_) { return null; }
-  if (!j || !Number.isInteger(j.voice) || j.voice < 0 || j.voice > 3) return null;
-  return { voice: j.voice, voiceWhy: String(j.why || '').trim().slice(0, 300) };
+  const k = j ? 'ABCD'.indexOf(String(j.pick || '').trim().toUpperCase()) : -1;
+  if (k < 0 || String(j.pick).trim().length !== 1) return null;
+  return { pick: k, why: String(j.why || '').trim().slice(0, 300) };
 }
+function voiceHash(text) { let h = 2166136261; for (const c of String(text)) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }
+// Pure: the four characters for one piece, in a fixed order for that piece. cast = { persona: { desk, byline, block } }.
+// The writer plus three others, same-desk reporters first. null when the cast cannot seat four.
+function voiceLineup(stem, persona, cast) {
+  const have = Object.keys(cast || {}).filter(q => cast[q] && cast[q].block);
+  if (!have.includes(persona)) return null;
+  const by = (list) => list.slice().sort((x, y) => voiceHash(x + stem) - voiceHash(y + stem) || x.localeCompare(y));
+  const others = by(have.filter(q => q !== persona && cast[q].desk === cast[persona].desk)).concat(by(have.filter(q => q !== persona && cast[q].desk !== cast[persona].desk))).slice(0, 3);
+  if (others.length < 3) return null;
+  return [persona].concat(others).sort((x, y) => voiceHash(stem + x) - voiceHash(stem + y) || x.localeCompare(y));
+}
+const namesOf = byline => { const b = String(byline || '').trim(); return b ? [b].concat(b.replace(/^(Dr\.|Sgt\.)\s+/, '').split(/\s+/).filter(x => x.length > 2)) : []; };
+const scrubNames = (text, names) => names.reduce((x, n) => x.split(n).join('the reporter'), String(text || ''));
 async function voiceReads(entries, reads) {
-  const identity = {};
+  const cast = {};
   for (const e of entries) {
-    const read = reads[e.stem];
-    if (!read || Number.isInteger(read.voice)) continue;
     const persona = String(e.sidecar.persona || ''); const popid = e.sidecar.bylinePopid;
-    if (!persona || !popid) continue;
+    if (!persona || !popid || persona in cast) continue;
+    let block = '';
     try {
-      if (!(persona in identity)) {
-        const who = await require('./reporterIdentity').reporterIdentity({ popid, agentDir: path.join(ROOT, '.claude', 'agents', persona.replace(/-weekly$/, '')) });
-        identity[persona] = String(who && who.block || '').trim();
-      }
-      if (!identity[persona]) continue;
-      const v = parseVoiceRead(await orChat(WORLD_READ_MODEL, VOICE_READ_CHARGE, 'WHO THE REPORTER IS:\n' + identity[persona] + '\n\nTHE PIECE:\n' + proseOf(e.text), 600));
-      if (v) Object.assign(read, v);
-      else console.log('  [voice unread] ' + e.stem);
+      const who = await require('./reporterIdentity').reporterIdentity({ popid, agentDir: path.join(ROOT, '.claude', 'agents', persona.replace(/-weekly$/, '')) });
+      block = String(who && who.block || ''); const i = block.indexOf('Your temperament:'); if (i >= 0) block = block.slice(i);   // the name, age and job title come off
+    } catch (_) { block = ''; }
+    cast[persona] = { desk: e.sidecar.desk || '', byline: e.sidecar.byline || '', block: scrubNames(block.trim(), namesOf(e.sidecar.byline)) };
+  }
+  for (const e of entries) {
+    const read = reads[e.stem]; const persona = String(e.sidecar.persona || '');
+    if (!read || typeof read.voiceRight === 'boolean') continue;
+    const lineup = voiceLineup(e.stem, persona, cast);
+    if (!lineup) continue;
+    try {
+      const user = lineup.map((q, k) => 'REPORTER ' + 'ABCD'[k] + ':\n' + cast[q].block).join('\n\n') +
+        '\n\nTHE PIECE:\n' + scrubNames(proseOf(e.text).replace(/^\s*By .*$/im, ''), namesOf(e.sidecar.byline));
+      const v = parseVoiceRead(await orChat(WORLD_READ_MODEL, VOICE_READ_CHARGE, user, 600));
+      if (!v) { console.log('  [voice unread] ' + e.stem); continue; }
+      const picked = lineup[v.pick];
+      Object.assign(read, { voiceRight: picked === persona, voiceAs: picked === persona ? '' : (cast[picked].byline || picked), voiceWhy: v.why });
     } catch (x) { console.log('  [voice read failed] ' + e.stem + ' — ' + String(x.message).slice(0, 160)); }
   }
 }
@@ -1620,19 +1644,55 @@ function seatBoard(weeks) {
       const key = r.persona || r.byline || r.stem;
       const c = (seats[key] || (seats[key] = { name: r.byline || key, by: {} })).by[w.cycle] || (seats[key].by[w.cycle] = { n: 0, life: 0, reach: 0, calls: 0, callsN: 0, printed: 0, voice: 0, voiceN: 0 });
       c.n++; c.life += r.read.strength; c.reach += r.read.reach || 0; if (printed.has(r.stem)) c.printed++;
-      if (Number.isInteger(r.read.voice)) { c.voice += r.read.voice; c.voiceN++; }
+      if (typeof r.read.voiceRight === 'boolean') { c.voiceN++; if (r.read.voiceRight) c.voice++; }
       const t = (w.tools || {})[r.stem]; if (Number.isInteger(t)) { c.calls += t; c.callsN++; }
     }
   }
   const one = x => (Math.round(x * 10) / 10).toFixed(1);
-  const cell = c => !c ? '—' : 'reach ' + one(c.reach / c.n) + ' · life ' + one(c.life / c.n) + ' · voice ' + (c.voiceN ? one(c.voice / c.voiceN) : '?') + ' · calls ' + (c.callsN ? one(c.calls / c.callsN) : '?') + ' · ' + c.printed + '/' + c.n + ' ran';
+  const cell = c => !c ? '—' : 'reach ' + one(c.reach / c.n) + ' · life ' + one(c.life / c.n) + ' · voice ' + (c.voiceN ? c.voice + '/' + c.voiceN : '?') + ' · calls ' + (c.callsN ? one(c.calls / c.callsN) : '?') + ' · ' + c.printed + '/' + c.n + ' ran';
   const last = cycles[cycles.length - 1];
   const reachOf = s => { const c = s.by[last]; return c ? c.reach / c.n : -1; };
   const names = Object.keys(seats).sort((x, y) => reachOf(seats[y]) - reachOf(seats[x]) || seats[x].name.localeCompare(seats[y].name));
-  const lines = ['# Seat board', '', 'Each cell: average reach into the city\'s past (0 this moment only, 3 a long arc tied to now), average read as a life (0-3), average sounds-like-them (0-3), average tool calls while writing, pieces that ran in the Pulse. Sorted by the newest Cycle\'s reach.', '',
+  const lines = ['# Seat board', '', 'Each cell: average reach into the city\'s past (0 this moment only, 3 a long arc tied to now), average read as a life (0-3), voice (pieces the judge gave back to their writer with the byline off, among four reporters), average tool calls while writing, pieces that ran in the Pulse. Sorted by the newest Cycle\'s reach.', '',
     '| Seat | ' + cycles.map(c => 'C' + c).join(' | ') + ' |', '|---|' + cycles.map(() => '---|').join('')];
   for (const k of names) lines.push('| ' + seats[k].name + ' | ' + cycles.map(c => cell(seats[k].by[c])).join(' | ') + ' |');
   return { cycles, seats: names.length, text: lines.join('\n') + '\n' };
+}
+// Who the nine covered (builder 2026-12-01: no bonus for a repeat or a fresh name — "watching the behavior Would
+// suggest the need"). Pure: each person once, by POPID, at the strongest way the nine used them.
+const USAGE_RANK = { featured: 3, quoted: 2, mentioned: 1 };
+function printedCitizensOf(selected, byStemEntry) {
+  const best = {};
+  for (const stem of (selected || [])) {
+    const e = (byStemEntry || {})[stem]; if (!e) continue;
+    for (const u of usageRowsFor(e)) {
+      const had = best[u.popid];
+      if (!had || (USAGE_RANK[u.usageType] || 0) > (USAGE_RANK[had.usageType] || 0)) best[u.popid] = { popid: u.popid, name: u.name, usageType: u.usageType, stem, pieces: (had ? had.pieces : 0) + 1 };
+      else had.pieces++;
+    }
+  }
+  return Object.values(best).sort((x, y) => x.name.localeCompare(y.name));
+}
+// The names the usage sheet has never carried as featured, quoted or mentioned. Read before this Cycle's rows land.
+async function firstPrintNames(people) {
+  const data = await require(path.join(ROOT, 'lib', 'sheets')).getRawSheetData('Citizen_Media_Usage');
+  const h = data[0] || []; const iN = h.indexOf('CitizenName'), iT = h.indexOf('UsageType');
+  if (iN < 0 || iT < 0) throw new Error('Citizen_Media_Usage headers missing CitizenName/UsageType');
+  const seen = new Set(data.slice(1).filter(r => USAGE_RANK[String(r[iT] || '').trim()]).map(r => String(r[iN] || '').trim()));
+  return (people || []).filter(c => !seen.has(String(c.name).trim())).map(c => c.name);
+}
+// Pure: one line per Cycle under the seat table. A repeat is a person the Cycle before also printed.
+function coverageWatch(weeks) {
+  const lines = []; let prev = null;
+  for (const w of (weeks || [])) {
+    if (!Array.isArray(w.printedCitizens)) { prev = null; continue; }
+    const repeats = prev ? w.printedCitizens.filter(c => prev.has(c.popid)).map(c => c.name) : null;
+    lines.push('- C' + w.cycle + ': ' + w.printedCitizens.length + ' people in the nine (' + w.printedCitizens.filter(c => c.usageType === 'featured').length + ' as the subject). ' +
+      (repeats ? repeats.length + ' also printed the Cycle before' + (repeats.length ? ' (' + repeats.join(', ') + ')' : '') : 'No record of the Cycle before to compare') + '. ' +
+      (Array.isArray(w.firstPrints) ? w.firstPrints.length + ' never printed before' + (w.firstPrints.length ? ' (' + w.firstPrints.join(', ') + ')' : '') : 'First prints not read') + '.');
+    prev = new Set(w.printedCitizens.map(c => c.popid));
+  }
+  return lines.length ? '\n## Who the nine covered\n\nNothing here scores or picks. It is watched for the same few people coming back.\n\n' + lines.join('\n') + '\n' : '';
 }
 // Every Cycle whose curation record carries the world read, oldest first, with each piece's tool-call count.
 function writeSeatBoard() {
@@ -1640,9 +1700,9 @@ function writeSeatBoard() {
   const weeks = fs.readdirSync(out).map(f => (f.match(/^edition_curation_c(\d+)\.json$/) || [])[1]).filter(Boolean).map(Number).sort((x, y) => x - y)
     .map(c => { const j = readJsonSafe(path.join(out, 'edition_curation_c' + c + '.json')) || {}; const tools = {};
       for (const r of (j.ranked || [])) { const w = readJsonSafe(path.join(out, 'cron-compare', r.stem + '.wake.json')); if (w && Number.isInteger(w.toolCalls)) tools[r.stem] = w.toolCalls; }
-      return { cycle: c, ranked: j.ranked, selected: j.selected, tools }; });
+      return { cycle: c, ranked: j.ranked, selected: j.selected, tools, printedCitizens: j.printedCitizens, firstPrints: j.firstPrints }; });
   const b = seatBoard(weeks);
-  if (b.cycles.length) fs.writeFileSync(path.join(out, 'seat_board.md'), b.text);
+  if (b.cycles.length) fs.writeFileSync(path.join(out, 'seat_board.md'), b.text + coverageWatch(weeks));
   return b;
 }
 
@@ -1720,7 +1780,7 @@ async function stepCurate(cycle) {
     .map(e => { const read = reads[e.stem] || null; return { stem: e.stem, byline: e.sidecar.byline || '', desk: e.sidecar.desk || '', persona: e.sidecar.persona || '',
       grade: e.grade == null ? null : e.grade, score: worldReadScore(read), words: wordsOf(e),
       read: read ? { strength: read.strength, reach: read.reach, tells: read.tells, who: read.who, record: read.record, how: read.how,
-        voice: Number.isInteger(read.voice) ? read.voice : null, voiceWhy: read.voiceWhy || '' } : null,
+        voiceRight: typeof read.voiceRight === 'boolean' ? read.voiceRight : null, voiceAs: read.voiceAs || '', voiceWhy: read.voiceWhy || '' } : null,
       slug: primarySlug(e), verdict: byStem[e.stem].verdict }; })
     // an unread piece ranks below every read one; with no reads the grade leads; length, then the stem, settle the rest —
     // nothing is left to the order the files were listed in
@@ -1734,6 +1794,12 @@ async function stepCurate(cycle) {
   const digest = filled.slots.find(x => x.slot === 'undocked' && (ranked.find(r => r.stem === x.stem) || {}).desk === 'undocked-digest');
   const out = { cycle: String(cycle), top, selected, slots: filled.slots, ranked, excludedCanonViolations: excluded, unaudited, crossovers,
     digestSeat: digest ? digest.stem : null, worldRead: { model: WORLD_READ_MODEL, read: Object.keys(reads).length, failed: readFailed, fallback: noReads } };
+  // who the nine cover, and which of them the paper has never printed — watched on the seat board, never scored
+  try {
+    const entryOf = {}; for (const e of set) entryOf[e.stem] = e;
+    out.printedCitizens = printedCitizensOf(selected, entryOf);
+    out.firstPrints = await firstPrintNames(out.printedCitizens);
+  } catch (e) { console.log('  [warn] coverage watch incomplete (non-fatal): ' + e.message); }
   const p = path.join(ROOT, 'output', 'edition_curation_c' + cycle + '.json');
   fs.writeFileSync(p, JSON.stringify(out, null, 2));
   for (const r of ranked) console.log((slotOf[r.stem] ? '  PRINT ' + slotOf[r.stem].padEnd(9) : '        ' + ' '.repeat(9)) + (r.read ? r.read.strength + '/3 reach ' + r.read.reach : 'unread     ') + '  ' + r.stem);
@@ -2130,4 +2196,4 @@ module.exports = { editionBody, writePrintedReporterRows, bylinePublishedRows, b
   attachStorylines, storylineAttachNames, stepAttach, commitAttaches, loadStorylineRegistryStrict, checkStorylineRegistry, primarySlug,
   isCodeRenderedBrief, stagedGrade, bylinePublishedRows, bylineResolves,
   auditOne, auditPrompt, loadLedgerProfiles, worldSummaryText, livedEventsGroundTruth, livedDumpDir, deskSystem, crossoverCitizens, printedCrossovers, reserveDigestSeat, undockedGroundTruth, crossoverBonus, crossoverBlock, undockedBoardCandidates, NARRATOR_CHARGE, curationScore,
-  parseWorldRead, parseVoiceRead, VOICE_READ_CHARGE, worldReadScore, usableSavedRead, fillFormat, seatBoard, narrationMaterial, PULSE_FORMAT, WORLD_READ_CHARGE, stepCurate };
+  parseWorldRead, parseVoiceRead, voiceLineup, VOICE_READ_CHARGE, worldReadScore, usableSavedRead, fillFormat, seatBoard, printedCitizensOf, coverageWatch, narrationMaterial, PULSE_FORMAT, WORLD_READ_CHARGE, stepCurate };

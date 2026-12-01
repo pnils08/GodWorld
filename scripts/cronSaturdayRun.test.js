@@ -619,12 +619,25 @@ console.log('Test 6: mergeStorylineLedger');
       assert('reporter line: the strongest piece, its reason, both scores, and that it ran', /2 pieces/.test(D.saturdayReadLine(cur, 'hal')) && /"Says so\."/.test(D.saturdayReadLine(cur, 'hal')) && /life, 3 of 3/.test(D.saturdayReadLine(cur, 'hal')) && /It ran in the Pulse, the sports slot\./.test(D.saturdayReadLine(cur, 'hal')));
       assert('reporter line: a seat that did not run is told so; a seat with no read, or a record from before the read, is told nothing',
         /None of yours ran/.test(D.saturdayReadLine(cur, 'kai')) && D.saturdayReadLine(cur, 'nobody') === '' && D.saturdayReadLine({ ranked: [{ stem: 'o', persona: 'hal' }] }, 'hal') === '');
-      assert('voice read: a whole 0-3 or nothing', S.parseVoiceRead('{"voice":2,"why":"Dry and exact."}').voice === 2 && S.parseVoiceRead('{"voice":5}') === null && S.parseVoiceRead('nope') === null);
-      const vb = S.seatBoard([{ cycle: 118, ranked: [{ stem: 'v1', persona: 'hal', byline: 'Hal', read: Object.assign(rd(3, 3), { voice: 3 }) }, { stem: 'v2', persona: 'hal', byline: 'Hal', read: Object.assign(rd(3, 3), { voice: 2 }) }], selected: [] }]);
-      assert('board: the voice score is averaged over the pieces that have one', / voice 2\.5 /.test(vb.text));
-      const curV = { selected: [], ranked: [{ stem: 'h1', persona: 'hal', read: Object.assign(rd(3, 3), { voice: 2, voiceWhy: 'Dry and exact.' }) }] };
-      assert('reporter line: the voice score and its reason when the piece has one, silent when it has none',
-        /Sounds like you, 2 of 3: "Dry and exact\."/.test(D.saturdayReadLine(curV, 'hal')) && !/Sounds like you/.test(D.saturdayReadLine(cur, 'hal')));
+      assert('voice read: one letter A-D or nothing', S.parseVoiceRead('{"pick":"c","why":"Dry and exact."}').pick === 2 && S.parseVoiceRead('{"pick":"E"}') === null && S.parseVoiceRead('{"pick":"AB"}') === null && S.parseVoiceRead('nope') === null);
+      const cast = { hal: { desk: 'sports', block: 'x' }, ant: { desk: 'sports', block: 'x' }, sel: { desk: 'sports', block: 'x' }, tal: { desk: 'sports', block: 'x' }, kai: { desk: 'culture', block: 'x' }, nob: { desk: 'sports', block: '' } };
+      const lu = S.voiceLineup('s1', 'hal', cast);
+      assert('voice lineup: the writer and three from the same desk, the same order every time, nobody without a character',
+        lu.length === 4 && lu.includes('hal') && !lu.includes('kai') && !lu.includes('nob') && lu.join() === S.voiceLineup('s1', 'hal', cast).join());
+      assert('voice lineup: another desk fills a short desk; fewer than four characters is no lineup',
+        S.voiceLineup('s1', 'kai', cast).includes('kai') && S.voiceLineup('s1', 'kai', { kai: cast.kai, hal: cast.hal }) === null && S.voiceLineup('s1', 'nob', cast) === null);
+      const vb = S.seatBoard([{ cycle: 118, ranked: [{ stem: 'v1', persona: 'hal', byline: 'Hal', read: Object.assign(rd(3, 3), { voiceRight: true }) }, { stem: 'v2', persona: 'hal', byline: 'Hal', read: Object.assign(rd(3, 3), { voiceRight: false }) }, { stem: 'v3', persona: 'hal', byline: 'Hal', read: rd(3, 3) }], selected: [] }]);
+      assert('board: voice counts the pieces given back to their writer, of those tested', / voice 1\/2 /.test(vb.text));
+      const curV = { selected: [], ranked: [{ stem: 'h1', persona: 'hal', read: Object.assign(rd(3, 3), { voiceRight: false, voiceAs: 'Elliot Marbury', voiceWhy: 'Dry and exact.' }) }] };
+      const curR = { selected: [], ranked: [{ stem: 'h1', persona: 'hal', read: Object.assign(rd(3, 3), { voiceRight: true, voiceWhy: 'His cadence.' }) }] };
+      assert('reporter line: told whose the piece was taken for, with the reason; silent when the piece was not tested',
+        /it was taken for Elliot Marbury's: "Dry and exact\."/.test(D.saturdayReadLine(curV, 'hal')) && /it was taken for yours: "His cadence\."/.test(D.saturdayReadLine(curR, 'hal')) && !/byline off/.test(D.saturdayReadLine(cur, 'hal')));
+      const ent = (stem, names) => ({ stem, text: '', sidecar: { intake: { names } } });
+      const pc = S.printedCitizensOf(['p1', 'p2', 'gone'], { p1: ent('p1', [{ name: 'Ana Ruiz', popid: 'POP-1', role: 'mentioned' }, { name: 'No Id', role: 'subject' }]), p2: ent('p2', [{ name: 'Ana Ruiz', popid: 'POP-1', role: 'subject' }, { name: 'Bo Lee', popid: 'POP-2', role: 'quoted-source' }]) });
+      assert('watch: each person once, at the strongest use, never a name with no POPID', pc.length === 2 && pc[0].name === 'Ana Ruiz' && pc[0].usageType === 'featured' && pc[0].pieces === 2 && pc[1].usageType === 'quoted');
+      const cw = S.coverageWatch([{ cycle: 117 }, { cycle: 118, printedCitizens: pc, firstPrints: ['Bo Lee'] }, { cycle: 119, printedCitizens: [pc[0]], firstPrints: [] }]);
+      assert('watch: a first week has nothing to compare; the next names who came back and who is new',
+        /C118: 2 people in the nine \(1 as the subject\)\. No record of the Cycle before to compare\. 1 never printed before \(Bo Lee\)\./.test(cw) && /C119: 1 people in the nine \(1 as the subject\)\. 1 also printed the Cycle before \(Ana Ruiz\)\. 0 never printed before\./.test(cw) && S.coverageWatch([{ cycle: 117 }]) === '');
       assert('reporter line: it gives no instruction', !/should|must|next time|plan this/i.test(D.saturdayReadLine(cur, 'hal')));
     }
     assert('format: the paper stops at top, the digest still aboard', S.fillFormat(week, 2).selected.join() === 'ci1,dg');

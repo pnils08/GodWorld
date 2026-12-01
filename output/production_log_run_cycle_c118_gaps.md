@@ -281,6 +281,11 @@ INIT-008, INIT-013: Status proposed, ImplementationPhase `stalled` (C117 Sunday 
 ### G-EC92 — three old failures in the seed builder's test, 2026-12-01 [mechanical] [note]
 - `node phase07-evening-media/buildContractSeeds.test.js`: 2c (texture below thresholds), 3b (cluster promoted major), 13c (a level seen 15 times is a count) fail on the tree as it stood before today's change to that file. Not read further; whoever opens the seed builder next owns them.
 
+### G-EC93 — no printed piece marks anyone its subject; malformed usage rows, 2026-12-01 [mechanical] [note]
+- Found building the pipeline.122 coverage watch. C117's staged filings name 117 people in their INTAKE: 59 `quoted-source`, 58 `mentioned`, 0 `subject`. `ROLE_TO_USAGE` (`scripts/cron-saturday-run.js`) turns `subject` into `featured`, so the person a piece is about earns `mentioned` or `quoted`, never `featured`. Live `Citizen_Media_Usage`: 20 `featured` rows of 1,512.
+- Same sheet: about 35 rows carry a POPID in the UsageType column (POP-00576, POP-00034, POP-00790..00798 and others) — rows written with their columns shifted. Not touched.
+- Neither is read further here. Whoever opens the INTAKE roles or the usage sheet next owns them.
+
 ## LEG: /city-hall (G-R)
 
 - G-R (AUTO): sanity-read FAIL-SCOPED — INIT-006, INIT-009, INIT-012, INIT-014, INIT-015 excluded from the write, rest applied — see output/cron-civic/gate_c118.json

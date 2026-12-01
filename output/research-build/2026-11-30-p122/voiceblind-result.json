@@ -1,0 +1,265 @@
+{
+  "cost": 0.06670124999999999,
+  "out": [
+    {
+      "by": "Tamsin Pruitt",
+      "desk": "culture",
+      "sameDesk": 3,
+      "right": true,
+      "picked": "Tamsin Pruitt",
+      "sure": 3,
+      "why": "The piece adopts the restrained, factual cadence of a veteran births, weddings, and announcements desk, scrupulously sticking to the record without editorializing."
+    },
+    {
+      "by": "Ines Sorensen",
+      "desk": "culture",
+      "sameDesk": 3,
+      "right": true,
+      "picked": "Ines Sorensen",
+      "sure": 3,
+      "why": "The piece uses extensive block quotes with minimal reporter framing, directly referencing her signature insight that people say the true thing at the end of the sentence."
+    },
+    {
+      "by": "Hal Richmond",
+      "desk": "sports",
+      "sameDesk": 3,
+      "right": true,
+      "picked": "Hal Richmond",
+      "sure": 3,
+      "why": "The text explicitly references covering the franchise for thirty-one years, the Origins series, and exhibits his signature reverent historical perspective that presents the record plain without grading."
+    },
+    {
+      "by": "Anthony Raines",
+      "desk": "sports",
+      "sameDesk": 3,
+      "right": false,
+      "picked": "Elliot Marbury",
+      "sure": 3,
+      "why": "The piece reads like a dry, rigorous audit of TrueSource cards, feed notes, and rate stats, constructing a precise, source-forward data memo rather than a scouting report or clubhouse dispatch."
+    },
+    {
+      "by": "Maria Keen",
+      "desk": "culture",
+      "sameDesk": 3,
+      "right": true,
+      "picked": "Maria Keen",
+      "sure": 3,
+      "why": "The piece reflects Reporter B's conversational, first-person witness style, intimate community focus, and explicit celebration of invisible work like that of Shane the janitor."
+    },
+    {
+      "by": "Ines Sorensen",
+      "desk": "culture",
+      "sameDesk": 3,
+      "right": true,
+      "picked": "Ines Sorensen",
+      "sure": 3,
+      "why": "The text directly mirrors Reporter D's signature observation that 'people tend to say the true thing at the end of the sentence, after the part they planned,' framed around extended verbatim testimony."
+    },
+    {
+      "by": "Ines Sorensen",
+      "desk": "culture",
+      "sameDesk": 3,
+      "right": true,
+      "picked": "Ines Sorensen",
+      "sure": 3,
+      "why": "The piece explicitly mirrors Reporter A's background with overnight call-in lines and uses long verbatim citizen quotes structured around finding the true thought at the end of a sentence."
+    },
+    {
+      "by": "Ines Sorensen",
+      "desk": "culture",
+      "sameDesk": 3,
+      "right": true,
+      "picked": "Ines Sorensen",
+      "sure": 3,
+      "why": "The structure relies entirely on long verbatim citizen monologues framed by minimal reporter setup, explicitly noting that the true thing emerges at the end of what people say."
+    },
+    {
+      "by": "Talia Finch",
+      "desk": "sports",
+      "sameDesk": 3,
+      "right": true,
+      "picked": "Talia Finch",
+      "sure": 3,
+      "why": "The piece is driven by first-person, on-the-ground reporting across neighborhood counters and coffee shops, focusing on face-to-face resident interviews about local belonging rather than raw analytics or formal essays."
+    },
+    {
+      "by": "Jax Caldera",
+      "desk": "civic",
+      "sameDesk": 3,
+      "right": true,
+      "picked": "Jax Caldera",
+      "sure": 3,
+      "why": "The prose is defined by clipped, punchy sentences ('Credit that.', 'Fine.', 'Good.'), relentless targeted pacing, and an urban planning fluency grounded in direct neighborhood accountability."
+    },
+    {
+      "by": "Elliot Marbury",
+      "desk": "sports",
+      "sameDesk": 3,
+      "right": true,
+      "picked": "Elliot Marbury",
+      "sure": 3,
+      "why": "The piece is written as a dry, precise statistical memo that audits tabular season data and explicitly identifies itself as Data Desk work."
+    },
+    {
+      "by": "Anthony Raines",
+      "desk": "sports",
+      "sameDesk": 3,
+      "right": true,
+      "picked": "Anthony Raines",
+      "sure": 3,
+      "why": "The piece reads explicitly like a structured scouting report and film study, broken into analytical subheadings and evaluating player ratings, slash lines, and roster efficiency with cold, data-driven precision."
+    },
+    {
+      "by": "Angela Reyes",
+      "desk": "civic",
+      "sameDesk": 3,
+      "right": true,
+      "picked": "Angela Reyes",
+      "sure": 3,
+      "why": "The writer explicitly references keeping her gradebook from her classroom days and highlights 'regular' as her favorite word and framing concept, matching Reporter C's background and empathetic, teacher-centric perspective."
+    },
+    {
+      "by": "Tamsin Pruitt",
+      "desk": "culture",
+      "sameDesk": 3,
+      "right": true,
+      "picked": "Tamsin Pruitt",
+      "sure": 3,
+      "why": "The piece reads like a community ledger of milestones and household moves, reporting domestic details with plain respect and focus on factual records."
+    },
+    {
+      "by": "Selena Grant",
+      "desk": "sports",
+      "sameDesk": 3,
+      "right": true,
+      "picked": "Selena Grant",
+      "sure": 3,
+      "why": "The piece exhibits sharp, data-driven basketball beat analysis tracking an expansion franchise's early record and game splits with rigorous point-guard-minded tactical evaluation."
+    },
+    {
+      "by": "Tanya Cruz",
+      "desk": "sports",
+      "sameDesk": 3,
+      "right": false,
+      "picked": "Simon Leary",
+      "sure": 2
+    },
+    {
+      "by": "Tamsin Pruitt",
+      "desk": "culture",
+      "sameDesk": 3,
+      "right": true,
+      "picked": "Tamsin Pruitt",
+      "sure": 3,
+      "why": "The piece adheres strictly to checking facts against official records, reporting life milestones and promotions with plain respect, avoiding editorializing, and noting what each person did next."
+    },
+    {
+      "by": "Nia Rook",
+      "desk": "undocked",
+      "sameDesk": 0,
+      "right": true,
+      "picked": "Nia Rook",
+      "sure": 2,
+      "why": "The writing has a steady, measured, analytical cadence that weighs competing angles without the heat of A, the sensory crowd immersion of B, or the neighborhood-level sports fandom of D."
+    },
+    {
+      "by": "Mason Ortega",
+      "desk": "culture",
+      "sameDesk": 3,
+      "right": true,
+      "picked": "Mason Ortega",
+      "sure": 3,
+      "why": "The writer uses first-person embedded observation on the kitchen line, quotes workers with their age and years of experience, and naturally employs professional kitchen terminology like 'flat-top,' 'ticket count,' 'mise resets,' and 'muscle memory.'"
+    },
+    {
+      "by": "Nia Rook",
+      "desk": "undocked",
+      "sameDesk": 0,
+      "right": false,
+      "picked": "Tamsin Pruitt",
+      "sure": 3,
+      "why": "The report is written with plain, unadorned precision, meticulously chronicling the exact facts, route, numbers, and personal quote without editorializing."
+    },
+    {
+      "by": "Kai Marston",
+      "desk": "culture",
+      "sameDesk": 3,
+      "right": false,
+      "picked": "Ines Sorensen",
+      "sure": 3,
+      "why": "The piece steps out of the way to let subjects speak in long, uninterrupted verbatim blocks, framing them simply by who they are and where they stand."
+    },
+    {
+      "by": "Simon Leary",
+      "desk": "sports",
+      "sameDesk": 3,
+      "right": true,
+      "picked": "Simon Leary",
+      "sure": 3,
+      "why": "The piece uses the exact architectural metaphors of load-bearing walls, weight, and structure described in D's profile, accompanied by D's signature long-short rhythmic cadence and heavy em-dash asides."
+    },
+    {
+      "by": "Nia Rook",
+      "desk": "undocked",
+      "sameDesk": 0,
+      "right": false,
+      "picked": "Tamsin Pruitt",
+      "sure": 3,
+      "why": "The prose displays the restrained, respectful chronicling of small milestones and exact details characteristic of a seasoned community-page reporter."
+    },
+    {
+      "by": "Elliot Graye",
+      "desk": "culture",
+      "sameDesk": 3,
+      "right": true,
+      "picked": "Elliot Graye",
+      "sure": 3,
+      "why": "The piece explicitly focuses on the faith beat, highlighting mutual aid, food pantries, and grief gatherings with a distinct ethos of dignity without pity and quiet work over spectacle."
+    },
+    {
+      "by": "Dr. Lila Mezran",
+      "desk": "civic",
+      "sameDesk": 3,
+      "right": true,
+      "picked": "Dr. Lila Mezran",
+      "sure": 3,
+      "why": "The piece reads with calm, clinical precision, treating the census data and hospital ledgers strictly like medical charts without speculation or dramatics."
+    },
+    {
+      "by": "Farrah Del Rio",
+      "desk": "civic",
+      "sameDesk": 3,
+      "right": true,
+      "picked": "Farrah Del Rio",
+      "sure": 3,
+      "why": "The piece is a sharp, first-person opinion column that lays bureaucratic statements side by side, explicitly challenges city officials, and concludes with a direct list of demands daring the city to prove her wrong."
+    },
+    {
+      "by": "Sharon Okafor",
+      "desk": "culture",
+      "sameDesk": 3,
+      "right": true,
+      "picked": "Sharon Okafor",
+      "sure": 3,
+      "why": "The writer blends civic/evening data logs with psychological analysis of public emotional processing, viewing nightlife behavior as collective therapy and communal release."
+    },
+    {
+      "by": "Trevor Shimizu",
+      "desk": "civic",
+      "sameDesk": 3,
+      "right": true,
+      "picked": "Trevor Shimizu",
+      "sure": 3,
+      "why": "The piece views transit as an interconnected mechanical system, meticulously breaks down transit and highway logs, and clearly translates engineering concepts like compounding dwell time."
+    },
+    {
+      "by": "Sgt. Rachel Torres",
+      "desk": "civic",
+      "sameDesk": 3,
+      "right": true,
+      "picked": "Sgt. Rachel Torres",
+      "sure": 3,
+      "why": "The measured, procedural dissection of crime statistics focuses specifically on the mechanics of dispatch categories, intake vs. clearance, and what 'no report filed' or reclassification actually means."
+    }
+  ]
+}

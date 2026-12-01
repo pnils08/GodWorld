@@ -1617,7 +1617,8 @@ function saturdayReadLine(curation, persona) {
     (how ? '"' + how.replace(/"/g, "'") + '" ' : '') +
     'Read as a life, ' + best.read.strength + ' of 3. Reach into the city\'s past, ' + (best.read.reach || 0) +
     ' of 3 (0 is this moment only, 3 is a long arc tied to now). ' +
-    (Number.isInteger(best.read.voice) ? 'Sounds like you, ' + best.read.voice + ' of 3' + (best.read.voiceWhy ? ': "' + String(best.read.voiceWhy).replace(/"/g, "'") + '"' : '.') + ' ' : '') + ran;
+    (typeof best.read.voiceRight === 'boolean' ? 'Read with the byline off beside three other reporters, it was ' + (best.read.voiceRight ? 'taken for yours' : 'taken for ' + (best.read.voiceAs || 'someone else') + '\'s') +
+      (best.read.voiceWhy ? ': "' + String(best.read.voiceWhy).replace(/"/g, "'") + '"' : '.') + ' ' : '') + ran;
 }
 
 function lastGradedLine(posts, persona) {

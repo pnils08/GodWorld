@@ -27,6 +27,10 @@ Standing: builder 2026-10-15 "the idea is to highlight the best articles of the 
 
 The grader's purpose texts and the three checks were written in builder sessions, never ruled by him. The one question is his. Read 2026-11-30: the phrase is not in the grader prompt (`cron-rhea-gate.js:318-340`), the narrator charge (`cron-saturday-run.js:1552-1566`), `docs/SIM_DOCTRINE.md` or `docs/mags-corliss/`; the nearest written form is CLAUDE.md "does it give the citizens a life". Nothing that grades or picks asks it today. Design below predates this and is redrawn from it.
 
+**Builder's words (2026-11-30, the standard in full):** "It's mags approach so idk where it's written , did this move a citizen and can you point the data that did , something like that . The point is to tell me about the world not that data . The data is always a canon , what is means to the world is the story" · "Ines and sports are rn 100x better than anything else , so yeah I'd say you have it backwards"
+
+**The grade, from those words:** (1) whose life moved in this piece; (2) what on the record moved it — the piece can point at the data; (3) the piece tells what that means to the world, it does not hand the data back. A piece that restates the record with no life in it is the fail. Calibration: a grader that does not put Ines and sports at the top is wrong. Supersedes Design 2–3 and Tasks 1, 4 as written (the contract checks, word floors and name counts decide nothing).
+
 **Goal:** Mags reads the filings and picks the nine; the grade a reporter gets says something they can act on and reaches every reporter; the point table rewards a citizen nobody else carried and takes points off a short piece.
 
 **Rows:** pipeline.122 · **Owner:** research-build
@@ -145,6 +149,7 @@ Build note: the crons run from the working tree (weekday 18:15 write + gate, 18:
 
 ## Changelog
 
+- 2026-11-30 (research-build) — Builder's standard in full: a citizen moved, the data that moved them, what it means to the world (not the data back). Calibration: Ines and sports on top. Scratch test of the question on C116–C117 written, held by the spend guard for his unlock.
 - 2026-11-30 (research-build) — Builder gave the standard: one question, did this move a citizen's life. No grader or picker asks it today. Design to be redrawn from it; open: which reading (a life moves in the piece / the piece moves the life).
 - 2026-11-30 (research-build) — Builder: Ines failing makes no sense. Read: her grader purpose predates her 11-24 seat file; all five C117 grades are false. Task 0 added.
 - 2026-11-30 (research-build) — Builder: sports scoring 0 means the table fails. Read: every measure counts interviewed citizens; sports players are dropped as floor mentions and the record is uncounted. Task 1's table is not built as replayed.

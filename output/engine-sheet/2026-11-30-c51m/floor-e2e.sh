@@ -18,7 +18,7 @@ fire() { node scripts/seedSandboxFeeds.js --sheet-id $B --apply 2>&1 | q | grep 
     else echo "HALT fire"; q < $D/fire-floor-$1.out | tail -30; exit 2; fi
   fi; sleep 60; }
 AIM=$(node $O/2026-10-19-aimcheck.js 2>&1 | q); echo "$AIM" | tail -1; echo "$AIM" | grep -q "^AIM = BENCH" || { echo "HALT aim not proven"; exit 5; }
-PUSH=${2:-}; if [ -n "$PUSH" ]; then echo "== push code $PUSH"; bash $D/bench-push.sh "$PUSH" > $D/bench-push-floor.log 2>&1 || { echo "HALT push"; tail -5 $D/bench-push-floor.log; exit 4; }; tail -1 $D/bench-push-floor.log; fi
+PUSH=${2:-}; [ -z "$PUSH" ] && [ -s $D/PUSH_COMMIT ] && PUSH=$(head -1 $D/PUSH_COMMIT); if [ -n "$PUSH" ]; then echo "== push code $PUSH"; bash $D/bench-push.sh "$PUSH" > $D/bench-push-floor.log 2>&1 || { echo "HALT push"; tail -5 $D/bench-push-floor.log; exit 4; }; tail -1 $D/bench-push-floor.log; fi
 echo "== sync from live"; node scripts/syncSandboxFromLive.js $B --apply > $D/sync-floor.out 2>&1 || { echo "HALT sync"; tail -20 $D/sync-floor.out; exit 3; }; tail -1 $D/sync-floor.out | q
 node $O/2026-11-05-e330-bench.js guard0 2>&1 | q; [ ${PIPESTATUS[0]} -eq 0 ] || { echo "HALT guard"; exit 3; }
 DOOR=$(node $O/2026-10-30-e317-door.js bench 2>&1 | q | tail -1)

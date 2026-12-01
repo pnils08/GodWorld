@@ -595,6 +595,8 @@ console.log('Test 6: mergeStorylineLedger');
       S.fillFormat([r('a', 'A', 'civic'), r('t', 'T', 'culture', 'tamsin-pruitt'), r('c', 'C', 'culture'), r('d', 'D', 'business')], 4).slots.map(x => x.slot).join() === 'civic,culture,lives,open');
     assert('format: a short week prints what it has, a second piece from one reporter last',
       JSON.stringify(S.fillFormat([r('a', 'A', 'civic'), r('b', 'A', 'civic')], 9).slots) === JSON.stringify([{ slot: 'civic', stem: 'a' }, { slot: 'open', stem: 'b' }]));
+    assert('format: business stands for the civic slot and the wire desk for the culture slot (builder 2026-11-30: fold them in)',
+      S.fillFormat([r('bz', 'Jordan', 'business'), r('wr', 'Celeste', 'wire'), r('ci', 'Jax', 'civic'), r('cu', 'Kai', 'culture')], 9).slots.map(x => x.slot + ':' + x.stem).join() === 'civic:bz,culture:wr,open:ci,open:cu');
     assert('format: the paper stops at top', S.fillFormat(week, 2).selected.join() === 'ci1,cu1');
     const long = 'x'.repeat(5000) + '\n## INTAKE\nNAMES: none';
     const m = S.narrationMaterial(['a', 'zz'], { a: { sidecar: { byline: 'Hal Richmond', desk: 'sports' }, text: long } });

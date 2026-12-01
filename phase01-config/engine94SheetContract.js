@@ -551,7 +551,13 @@ var CIVIC51_NUMBER_SEEDS = [
   ['civicMoldFailFactor', -0.6, 'civic.51: a failed motion lands its mold times this on its hoods (the old vote ripple used -0.6)', -1, 0, false],
   ['civicMotionFloorCycles', 6, 'civic.51: a motion not voted within this many Cycles of its proposal leaves the floor (closed, nothing lands); 0 = it waits without end', 0, 52, true],
   ['civicMotionsOn', 0, 'civic.51: 1 = the council floor is open — seats propose motions by mold and the hourly tick collects their ballots; 0 = closed (the engine still counts any motion row already on the tracker)', 0, 1, true],
-  ['civicMotionVotesNeeded', 5, 'civic.51: YES ballots a motion needs to pass; also the fewest YES+NO ballots for the vote to be held at all', 1, 9, true]
+  ['civicMotionVotesNeeded', 5, 'civic.51: YES ballots a motion needs to pass; also the fewest YES+NO ballots for the vote to be held at all', 1, 9, true],
+  // civic.51 M11 (builder 2026-11-30 "make shopping touch retail, dont settle for misalignment"; 2026-12-01 "Build it"):
+  // a hood's RetailVitality / NightlifeProfile follow the hood's own dynamics, not only the city's number × a label.
+  ['hoodOwnNightlifeWeight', 1, 'civic.51 M11: how far a hood\'s NightlifeProfile follows its own nightlife against the hood mean, once the ramp is done (0 = the city number only, as before)', 0, 1, false],
+  ['hoodOwnRampCycles', 4, 'civic.51 M11: Cycles the two weights take to come on from hoodOwnRampStartCycle (1 = at once)', 1, 52, true],
+  ['hoodOwnRampStartCycle', 0, 'civic.51 M11: the first Cycle a hood\'s retail / nightlife read its own state; 0 = off, the row is written as before', 0, 100000, true],
+  ['hoodOwnRetailWeight', 1, 'civic.51 M11: how far a hood\'s RetailVitality follows its own retail against the hood mean, once the ramp is done (0 = the city number only, as before)', 0, 1, false]
 ];
 
 function ensureCivic51Config_(ss) {

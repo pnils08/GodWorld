@@ -2,7 +2,7 @@
   "generated": "2026-12-01",
   "generator": "scripts/stubEngine.js",
   "filesScanned": 179,
-  "functionsMapped": 1811,
+  "functionsMapped": 1812,
   "sFields": {
     "absoluteCycle": {
       "writers": [
@@ -2044,6 +2044,14 @@
         "phase09-digest/finalizeCycleState.js::finalizeCycleState_"
       ]
     },
+    "neighborhoodCharacterBase": {
+      "writers": [
+        "phase02-world-state/applyCityDynamics.js::applyCityDynamics_"
+      ],
+      "readers": [
+        "phase08-v3-chicago/v3NeighborhoodWriter.js::hoodOwnFactors_"
+      ]
+    },
     "neighborhoodDemographics": {
       "writers": [
         "phase02-world-state/applyCityDynamics.js::applyCityDynamics_",
@@ -2073,6 +2081,7 @@
         "phase07-evening-media/applyStorySeeds.js::applyStorySeeds_",
         "phase07-evening-media/buildNightLife.js::buildNightlife_",
         "phase07-evening-media/cityEveningSystems.js::buildCityEveningSystems_",
+        "phase08-v3-chicago/v3NeighborhoodWriter.js::hoodOwnFactors_",
         "phase08-v3-chicago/v3NeighborhoodWriter.js::saveV3NeighborhoodMap_",
         "phase09-digest/finalizeCycleState.js::finalizeCycleState_",
         "phase10-persistence/buildCyclePacket.js::buildCyclePacket_"

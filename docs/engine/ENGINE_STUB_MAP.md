@@ -380,7 +380,7 @@
 
 - **applyCityDynamics_(ctx)**
   Reads: S.absoluteCycle, S.activityObservations, S.approvalNeighborhoodEffects, S.cityCapacity, S.cityDynamics, S.cityDynamicsLag, S.commuteInbound, S.contractSeedsCarried, S.crimeByNeighborhood, S.crimeEvents, S.crimeSpikes, S.cycleId, S.editionNeighborhoodEffects, S.editionSentimentBoost, S.eventsGenerated, S.holiday, S.holidayPriority, S.initiativeImplementationEffects, S.initiativeNeighborhoodEffects, S.isCreationDay, S.isFirstFriday, S.manualDynamicsInputs, S.mediaCount, S.mediaCoverage, S.neighborhoodDemographics, S.neighborhoodDynamics, S.neighborhoodEconomies, S.neighborhoodState, S.neighborhoodWeather, S.previousCityDynamics, S.previousCycleState, S.resetDynamicsMomentum, S.season, S.shockFlag, S.sportsCity, S.sportsSeason, S.sportsSentimentBoost, S.sportsWeek, S.storySeeds, S.storySeedsCarried, S.weather, S.weatherEvents, S.worldEvents
-  Writes: S.activityObservations, S.cityDynamics, S.cityDynamicsCapacity, S.cityDynamicsLag, S.crimeByNeighborhood, S.neighborhoodDemographics, S.neighborhoodDynamics, S.previousCityDynamics, S.previousNeighborhoodDynamics, S.resetDynamicsMomentum, S.storySeedSignals
+  Writes: S.activityObservations, S.cityDynamics, S.cityDynamicsCapacity, S.cityDynamicsLag, S.crimeByNeighborhood, S.neighborhoodCharacterBase, S.neighborhoodDemographics, S.neighborhoodDynamics, S.previousCityDynamics, S.previousNeighborhoodDynamics, S.resetDynamicsMomentum, S.storySeedSignals
   Config: ctx.config.cityCapacity, ctx.config.cycleCount, ctx.config.manualDynamicsInputs
 
 - **getNeighborhoodDynamics_(ctx, neighborhood)**
@@ -3619,6 +3619,9 @@
 
 - **ensureNeighborhoodMapSchemaAppendOnly_(ss, sheetName, headers)**
 
+- **hoodOwnFactors_(config, S, hoods, cycle)**
+  Reads: S.neighborhoodCharacterBase, S.neighborhoodDynamics
+
 - **buildHolidayNeighborhoodMods_(ctx, holiday, isFirstFriday, isCreationDay, sportsSeason, sportsWeek)**
 
 - **topSceneHood_(summary, tag)**
@@ -4978,4 +4981,4 @@ _No top-level function declarations found (helper/constants file)._
 ---
 
 **Files scanned:** 179
-**Functions mapped:** 1811
+**Functions mapped:** 1812

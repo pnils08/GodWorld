@@ -906,5 +906,62 @@ console.log('═══ C9 — engine.214 8a Cut C: the citizen\'s spot');
   }
 }
 
+// ═══════════════════════════════════════════════════════════════════════════
+console.log('═══ C10 — civic.51 M11: a hood\'s retail / nightlife row reads the hood\'s own state');
+{
+  const hoodOwnFactors_ = loadEngine('../phase08-v3-chicago/v3NeighborhoodWriter.js', 'hoodOwnFactors_');
+  const HOODS10 = ['Fruitvale', 'Rockridge', 'West Oakland', 'Temescal'];
+  const on = extra => Object.assign({ hoodOwnRampStartCycle: 95, hoodOwnRampCycles: 1, hoodOwnRetailWeight: 1, hoodOwnNightlifeWeight: 1 }, extra || {});
+  const base = () => ({ Fruitvale: { retail: 1.0, nightlife: 1.0, nightlifeCalendar: 1 }, Rockridge: { retail: 1.2, nightlife: 0.9, nightlifeCalendar: 1 },
+    'West Oakland': { retail: 1.0, nightlife: 1.1, nightlifeCalendar: 1 } });
+  const dyn = over => Object.assign({ Fruitvale: { retail: 1.0, nightlife: 1.0, sentiment: 0.3 }, Rockridge: { retail: 1.2, nightlife: 0.9, sentiment: 0.3 },
+    'West Oakland': { retail: 1.0, nightlife: 1.1, sentiment: 0.3 } }, over || {});
+  const off = hoodOwnFactors_({ hoodOwnRampStartCycle: 0 }, { neighborhoodDynamics: dyn(), neighborhoodCharacterBase: base() }, HOODS10, 95);
+  assert('C10a off (start 0, absent, or still ahead): no factor for any hood, no log line',
+    Object.keys(off.retail).length === 0 && off.note === '' && Object.keys(hoodOwnFactors_({}, {}, HOODS10, 95).retail).length === 0 &&
+    Object.keys(hoodOwnFactors_(on({ hoodOwnRampStartCycle: 96 }), { neighborhoodDynamics: dyn(), neighborhoodCharacterBase: base() }, HOODS10, 95).retail).length === 0);
+  const flat = hoodOwnFactors_(on(), { neighborhoodDynamics: dyn(), neighborhoodCharacterBase: base() }, HOODS10, 95);
+  assert('C10b every hood at exactly its own base: every factor 1 (the label is not counted twice); a hood with no entry has none',
+    ['Fruitvale', 'Rockridge', 'West Oakland'].every(h => Math.abs(flat.retail[h] - 1) < 1e-12 && Math.abs(flat.nightlife[h] - 1) < 1e-12) && flat.retail.Temescal === undefined);
+  const up = hoodOwnFactors_(on(), { neighborhoodDynamics: dyn({ Fruitvale: { retail: 1.1, nightlife: 1.0 } }), neighborhoodCharacterBase: base() }, HOODS10, 95);
+  const mean = (1.1 + 1 + 1) / 3;
+  assert('C10c +0.10 retail on one hood: that hood 1.1 / mean, the others 1 / mean, nightlife unmoved',
+    Math.abs(up.retail.Fruitvale - 1.1 / mean) < 1e-12 && Math.abs(up.retail.Rockridge - 1 / mean) < 1e-12 && Math.abs(up.nightlife.Fruitvale - 1) < 1e-12, JSON.stringify(up.retail));
+  const ramp = hoodOwnFactors_(on({ hoodOwnRampCycles: 4, hoodOwnRetailWeight: 0.8 }), { neighborhoodDynamics: dyn({ Fruitvale: { retail: 1.1, nightlife: 1.0 } }), neighborhoodCharacterBase: base() }, HOODS10, 96);
+  assert('C10d the ramp: second Cycle of four at weight 0.8 = w 0.4', Math.abs(ramp.w.retail - 0.4) < 1e-12 && Math.abs(ramp.retail.Fruitvale - (1 + 0.4 * (1.1 / mean - 1))) < 1e-12);
+  const cal = base(); cal.Rockridge.nightlifeCalendar = 1.5;
+  const ffOwn = hoodOwnFactors_(on(), { neighborhoodDynamics: dyn({ Rockridge: { retail: 1.2, nightlife: 0.9 * 1.5 } }), neighborhoodCharacterBase: cal }, HOODS10, 95);
+  assert('C10e a calendar lift on the hood\'s nightlife is divided out — the row\'s own holiday mod carries it, once', Math.abs(ffOwn.nightlife.Rockridge - 1) < 1e-12, String(ffOwn.nightlife.Rockridge));
+  let threw = false; try { hoodOwnFactors_(on({ hoodOwnRetailWeight: 'x' }), {}, HOODS10, 95); } catch (e) { threw = /hoodOwnRetailWeight/.test(e.message); }
+  assert('C10f armed with a weight the engine cannot read: throws by name', threw);
+
+  // the writer itself, same seed: the draws are identical, so a ratio between two runs is the factor alone
+  function mapRun(seed, cfg, nhoodDyn, charBase) {
+    rngImpl = mulberry32(seed);
+    const sheets = { 'Neighborhood_Map': memSheet('Neighborhood_Map', writerMapData()) };
+    const ctx = { now: new Date(0), config: Object.assign({}, CONTRACT_DEFAULTS, { cycleCount: 95 }, cfg), mode: {}, ss: memSS(sheets),
+      summary: { cityDynamics: { sentiment: 0.4, traffic: 1, retail: 1.5, publicSpaces: 1, nightlife: 0.9 },
+        weather: Object.assign({}, CITY_WEATHER), worldEvents: [], storySeeds: [], storyHooks: [], neighborhoodDynamics: nhoodDyn, neighborhoodCharacterBase: charBase } };
+    loadCanonNeighborhoods_(ctx); loadNeighborhoodState_(ctx);
+    saveV3NeighborhoodMap_(ctx);
+    const data = sheets['Neighborhood_Map']._data, h = data[0], by = {};
+    for (let r = 1; r < data.length; r++) if (data[r][h.indexOf('Neighborhood')]) by[data[r][h.indexOf('Neighborhood')]] = data[r];
+    return { by, col: n => h.indexOf(n), rows: JSON.stringify(data.slice(1).map(r => r.slice(1))) };
+  }
+  const seeded = mapRun(777, {}, dyn(), base());
+  assert('C10g the contract seeds leave it off: the map is byte-identical with the published base there or not',
+    CONTRACT_DEFAULTS.hoodOwnRampStartCycle === 0 && seeded.rows === mapRun(777, {}, dyn(), undefined).rows);
+  const A = mapRun(777, on(), dyn(), base());
+  assert('C10h armed, every hood at its own base: the map is byte-identical to the dial off (same draw order, factors of 1)', A.rows === seeded.rows);
+  const B = mapRun(777, on(), dyn({ Fruitvale: { retail: 1.1, nightlife: 1.0, sentiment: 0.3 } }), base());
+  const rv = A.col('RetailVitality'), nl = A.col('NightlifeProfile');
+  const ratio = (h, c) => Number(B.by[h][c]) / Number(A.by[h][c]);
+  assert('C10i +0.10 retail on Fruitvale: its RetailVitality × 1.1/mean (' + (1.1 / mean).toFixed(4) + '), Rockridge × 1/mean, within the row\'s rounding',
+    Math.abs(ratio('Fruitvale', rv) - 1.1 / mean) < 0.004 && Math.abs(ratio('Rockridge', rv) - 1 / mean) < 0.004, ratio('Fruitvale', rv) + ' / ' + ratio('Rockridge', rv));
+  const other = ['Sentiment', 'CrimeIndex', 'EventAttractiveness', 'NoiseIndex'].every(c => Object.keys(A.by).every(h => A.by[h][A.col(c)] === B.by[h][A.col(c)]));
+  assert('C10j nothing else on the row moves (Sentiment, CrimeIndex, EventAttractiveness, NoiseIndex), nor NightlifeProfile, nor a hood with no entry',
+    other && Object.keys(A.by).every(h => A.by[h][nl] === B.by[h][nl]) && A.by.Temescal[rv] === B.by.Temescal[rv]);
+}
+
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

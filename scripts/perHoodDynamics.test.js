@@ -82,6 +82,21 @@ console.log('engine.214 — mood per hood');
   check('seed signals are keyed by hood', r.S.storySeedSignals && Object.keys(r.S.storySeedSignals.byHood).length === 22 && r.S.storySeedSignals.byCluster === undefined);
 }
 
+// ── 1b. civic.51 M11: what each hood started from, for the map writer ────────────
+{
+  const r = run(), cb = r.S.neighborhoodCharacterBase;
+  check('the character base is published for all 22 hoods: retail, nightlife, the calendar lift (1 on a plain week)',
+    cb && Object.keys(cb).length === 22 && HOODS.every(h => cb[h].retail > 0 && cb[h].nightlife > 0 && cb[h].nightlifeCalendar === 1));
+  const b = run({ boom: { Dimond: 1.0 } });
+  check('its retail is the label row × Boom (Dimond +1.0 vs −0.4 = ×1.10/0.96), nightlife the row alone',
+    near(b.S.neighborhoodCharacterBase.Dimond.retail / cb.Dimond.retail, 1.10 / 0.96, 1e-9) && b.S.neighborhoodCharacterBase.Dimond.nightlife === cb.Dimond.nightlife);
+  const ff = run({ summary: { isFirstFriday: true }, sc: { KONO: 'FirstFriday:3', Laurel: '' } });
+  const lifts = HOODS.map(h => ff.S.neighborhoodCharacterBase[h].nightlifeCalendar);
+  check('First Friday: every hood carries its measured nightlife lift (1.2 to 1.5), and it is out of nothing else',
+    lifts.every(x => x >= 1.2 - 1e-9 && x <= 1.5 + 1e-9) && near(ff.S.neighborhoodCharacterBase.Laurel.nightlifeCalendar, 1.2, 1e-9), JSON.stringify(lifts.slice(0, 6)));
+  check('the hood dynamics themselves are untouched by publishing it', Object.keys(r.nd.Dimond).length === 8);
+}
+
 // ── 2. the base is the sheet row ─────────────────────────────────────────────
 {
   // Uptown (nightlife) vs Adams Point (residential): same zone (urban-corridor), same boom, no scenes in play off-holiday

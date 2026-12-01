@@ -452,6 +452,7 @@ GenericMicroEvents → GameModeMicroEvents → (ensure ledgers/bonds) → LoadBo
 - **Cross-sheet:**
   - **Reads:** `Neighborhood_Map` (headers for validation). 
   - **Writes:** `Neighborhood_Map` (texture block 15 cols, plus dynamic District column).
+- **civic.51 M11 (2026-12-01):** `hoodOwnFactors_` — RetailVitality and NightlifeProfile each take a factor `1 + w × (q ÷ mean q − 1)`, `q` = the hood's `S.neighborhoodDynamics` retail / nightlife ÷ `S.neighborhoodCharacterBase[hood]` (published by `applyCityDynamics_`, Phase 2: label row × Boom, and for nightlife the measured calendar / stadium lift). Edge: initiative / motion fold → hood dynamics → the hood's own row (it reached the row only through the city mean before). Dials on World_Config: `hoodOwnRampStartCycle` (0 = off, row as before), `hoodOwnRampCycles`, `hoodOwnRetailWeight`, `hoodOwnNightlifeWeight`. No new draw.
 - **Full-read catches:** Fully ES5 compatible (no arrow functions or array methods). Implements `CITY_SENTIMENT_NUDGE` fix to stop lockstep citywide sentiment swings. Caps pulse folding using `PULSE_REF_EVENTS` normalization to handle high-volume event regimes. Relies completely on deterministic `ctx.rng`.
 
 ## Phase 1 & 2: Configuration & World State

@@ -1274,6 +1274,7 @@ function applyCityDynamics_(ctx) {
   // ladder → seeds → lag drags → microclimate)
   // ─────────────────────────────────────────────────────────────────────────
   var rawHood = {};
+  var calendarNightlife = {};
   var crimeHoodsAtTwo = [];
   var crimeMaxSpikes = 0;
   var hasDemographics = Object.keys(neighborhoodDemographics).length > 0;
@@ -1286,8 +1287,10 @@ function applyCityDynamics_(ctx) {
     applyHoodCharacterBase_(m, bases[hood]);
     applySeasonModifiers_(m, season);
     applyWeatherModifiers_(m, weather, weatherExtra, profile.zone);
+    var nlPreCalendar = m.nightlife;   // civic.51 M11: what the calendar and the stadium put on this hood's nightlife, measured (no draw)
     applyHolidayModifiers_(m, holiday, holidayPriority, { isFirstFriday: isFirstFriday, isCreationDay: isCreationDay }, season, profile.scenes);
     applySportsModifiers_(m, ss, hood);
+    calendarNightlife[hood] = nlPreCalendar > 0 ? m.nightlife / nlPreCalendar : 1;
 
     // Observed feedback (citywide counts, identical for every hood)
     applyObservedFeedback_(m, observedInputs);
@@ -1875,6 +1878,15 @@ function applyCityDynamics_(ctx) {
 
   // Additive outputs
   S.neighborhoodDynamics = neighborhoodDynamics;
+  // civic.51 M11: what each hood's retail / nightlife STARTED from (its label row × Boom) and the calendar /
+  // stadium lift on its nightlife this Cycle. The map writer (Phase 10, same fire) divides them out of the
+  // hood's final value: its own label and holiday lifts already carry those, and counting them twice is the trap.
+  var characterBase = {};
+  for (var cbi = 0; cbi < hoods.length; cbi++) {
+    characterBase[hoods[cbi]] = { retail: bases[hoods[cbi]].retail, nightlife: bases[hoods[cbi]].nightlife,
+      nightlifeCalendar: calendarNightlife[hoods[cbi]] };
+  }
+  S.neighborhoodCharacterBase = characterBase;
   // engine.301 F1: the ladder level, canon hoods only, published only on success.
   var crimePublished = {};
   for (var cpi = 0; cpi < hoods.length; cpi++) {

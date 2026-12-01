@@ -3,6 +3,10 @@
  * saveV3NeighborhoodMap_ v3.6 - ES5 Compatible
  * ============================================================================
  *
+ * civic.51 M11 (2026-12-01):
+ * - RetailVitality and NightlifeProfile follow the hood's own dynamics (hoodOwnFactors_), behind
+ *   World_Config hoodOwnRampStartCycle (0 = off: the row is written exactly as before)
+ *
  * v3.6 Changes:
  * - Deterministic RNG: all randomness uses ctx.rng (no Math.random)
  *
@@ -477,6 +481,10 @@ function saveV3NeighborhoodMap_(ctx) {
   // Holiday / calendar neighborhood boosts
   var holidayMods = buildHolidayNeighborhoodMods_(ctx, holiday, isFirstFriday, isCreationDay, sportsSeason, S.sportsWeek || {});
 
+  // civic.51 M11: each hood's standing on its own retail / nightlife (1 for every hood while the dial is off)
+  var hoodOwn = hoodOwnFactors_(ctx.config, S, NMAP_NEIGHBORHOODS, cycle);
+  if (hoodOwn.note) Logger.log('saveV3NeighborhoodMap_ civic.51 M11: ' + hoodOwn.note);
+
   // Helpers
   function round2(n) { return Math.round(n * 100) / 100; }
   function variance() { return (rng() - 0.5) * 0.2; }
@@ -503,7 +511,9 @@ function saveV3NeighborhoodMap_(ctx) {
     var effectiveNoiseMod = profile.noiseMod * (hMod.noiseMod || 1);
     var effectiveSentimentMod = hMod.sentimentMod || 0;
 
-    var nightlife = round2(baseNightlife * effectiveNightlifeMod * (1 + variance()));
+    var ownNightlife = hoodOwn.nightlife.hasOwnProperty(name) ? hoodOwn.nightlife[name] : 1;
+    var ownRetail = hoodOwn.retail.hasOwnProperty(name) ? hoodOwn.retail[name] : 1;
+    var nightlife = round2(baseNightlife * effectiveNightlifeMod * ownNightlife * (1 + variance()));
     var noise = round2(Math.max(0, baseNoise * effectiveNoiseMod + (variance() * 2)));
     // engine.72 G-EC56: CrimeIndex derives from Crime_Metrics per-hood physics
     // (city-average ≈ 1.0; consumer thresholds preserved — migration ≥1.5
@@ -522,7 +532,7 @@ function saveV3NeighborhoodMap_(ctx) {
     var crime = hoodCm
       ? round2(Math.max(0, ((Number(hoodCm.propertyCrimeIndex) || 50) + (Number(hoodCm.violentCrimeIndex) || 50)) / 2 / 50))
       : round2(Math.max(0, cityCrimeAvg / 50));
-    var retail = round2(Math.max(0, baseRetail * profile.retailMod * hoodBusinessFactor_(name, S, hoodBizGrowthMedian) * (1 + variance())));
+    var retail = round2(Math.max(0, baseRetail * profile.retailMod * hoodBusinessFactor_(name, S, hoodBizGrowthMedian) * ownRetail * (1 + variance())));
     var eventAttract = Math.max(0, Math.round(baseEventAttract * effectiveEventMod));
     // G-EC33 fix: per-hood base from the per-hood dynamics track (input-driven,
     // persists 30%/cycle) breaks the citywide-scalar lockstep. Frozen profile
@@ -676,6 +686,50 @@ function ensureNeighborhoodMapSchemaAppendOnly_(ss, sheetName, headers) {
 // (the former Temescal line), 1–2 → event ×1.4; CreationDay ≥ 3 → event ×1.5,
 // sentiment +0.1 (the former Downtown line), 1–2 → event ×1.3. The NewYearsEve
 // and Halloween hood literals (first in the function) are outside Task 14's scope and stay.
+/**
+ * civic.51 M11 — each hood's standing on its own retail / nightlife, as a factor on its row. Pure, no draw.
+ *   q = the hood's final dynamics value ÷ what it started from (its label row × Boom; for nightlife also the
+ *   calendar / stadium lift) — the row's own label and holiday mods already carry those.
+ *   factor = 1 + w × (q ÷ mean q − 1): the city number still sets the level, the hood's own state its standing,
+ *   so a citywide rise moves no hood. A hood with no dynamics entry or no base keeps 1 and is left out of the mean.
+ *   w = weight × ramp share. Off (every factor 1, nothing in the maps) when hoodOwnRampStartCycle is 0 / absent
+ *   or still ahead. Armed with a dial the engine cannot read: throws, never a silent default.
+ * @return {{retail:Object, nightlife:Object, w:{retail:number, nightlife:number}, note:string}}
+ */
+function hoodOwnFactors_(config, S, hoods, cycle) {
+  var out = { retail: {}, nightlife: {}, w: { retail: 0, nightlife: 0 }, note: '' };
+  var start = Number(config && config.hoodOwnRampStartCycle);
+  var cyc = Number(cycle);
+  if (!(start > 0) || !(cyc >= start)) return out;
+  var ramp = Number(config.hoodOwnRampCycles), wr = Number(config.hoodOwnRetailWeight), wn = Number(config.hoodOwnNightlifeWeight);
+  if (!(ramp >= 1) || !(wr >= 0 && wr <= 1) || !(wn >= 0 && wn <= 1)) {
+    throw new Error('civic.51 M11: World_Config hoodOwnRampCycles / hoodOwnRetailWeight / hoodOwnNightlifeWeight missing or out of range');
+  }
+  var share = Math.min(1, (cyc - start + 1) / ramp);
+  out.w.retail = wr * share; out.w.nightlife = wn * share;
+  var nd = (S && S.neighborhoodDynamics) || {}, cb = (S && S.neighborhoodCharacterBase) || {};
+  function factors(key, w, denomOf) {
+    var q = {}, sum = 0, n = 0, f = {};
+    for (var i = 0; i < hoods.length; i++) {
+      var h = hoods[i];
+      var v = nd[h] ? Number(nd[h][key]) : NaN, den = cb[h] ? Number(denomOf(cb[h])) : NaN;
+      if (isFinite(v) && v > 0 && isFinite(den) && den > 0) { q[h] = v / den; sum += q[h]; n++; }
+    }
+    if (!n || !(w > 0)) return { f: f, n: n };
+    var mean = sum / n;
+    for (var k in q) if (q.hasOwnProperty(k)) f[k] = 1 + w * (q[k] / mean - 1);
+    return { f: f, n: n };
+  }
+  var r = factors('retail', out.w.retail, function (b) { return b.retail; });
+  var nl = factors('nightlife', out.w.nightlife, function (b) { return b.nightlife * (isFinite(Number(b.nightlifeCalendar)) && Number(b.nightlifeCalendar) > 0 ? Number(b.nightlifeCalendar) : 1); });
+  out.retail = r.f; out.nightlife = nl.f;
+  function line(f) { var parts = []; for (var i = 0; i < hoods.length; i++) if (f.hasOwnProperty(hoods[i])) parts.push(hoods[i] + ' ' + (Math.round(f[hoods[i]] * 1000) / 1000)); return parts.join(', '); }
+  out.note = 'a hood reads its own state — Cycle ' + cyc + ', ramp share ' + (Math.round(share * 100) / 100) +
+    '; retail w ' + (Math.round(out.w.retail * 100) / 100) + ' over ' + r.n + ' hood(s): ' + (line(r.f) || 'none') +
+    '; nightlife w ' + (Math.round(out.w.nightlife * 100) / 100) + ' over ' + nl.n + ' hood(s): ' + (line(nl.f) || 'none');
+  return out;
+}
+
 function buildHolidayNeighborhoodMods_(ctx, holiday, isFirstFriday, isCreationDay, sportsSeason, sportsWeek) {
   var mods = {};
 

@@ -103,6 +103,19 @@ t('the pack menu: molds for a district seat when the floor is open, the old cate
   assert.ok(!slice.loadCategoryMenu(beatsRoot(1), { officeId: 'MAYOR-01' }).motions);
 });
 
+t('the pack: a motion is never a board row; it is listed under the board with its count', () => {
+  const slice = require('./buildCivicOfficeSlice');
+  const rows = [
+    { InitiativeID: 'INIT-020', Name: 'Chinatown Night Market', Type: 'motion', Status: 'passed', VoteCycle: 120, Mold: 'event', AffectedNeighborhoods: 'Chinatown', Proposer: 'Holder 2', ProposingOffice: 'COUNCIL-D2', Ballots: '{"COUNCIL-D1":"YES","COUNCIL-D2":"YES","COUNCIL-D3":"NO","COUNCIL-D4":"NO-CALL"}' },
+    { InitiativeID: 'INIT-021', Name: 'Old one', Type: 'motion', Status: 'resolved', VoteCycle: 110, Mold: 'park', AffectedNeighborhoods: 'Dimond', Ballots: '{}' },
+    { InitiativeID: 'INIT-022', Name: 'Waiting', Type: 'motion', Status: 'pending-vote', VoteCycle: 121, Mold: 'park', AffectedNeighborhoods: 'Dimond', Ballots: '' },
+  ];
+  const text = slice.motionsBlock(rows);
+  assert.ok(/INIT-020 .*PASSED at C120 \(2 yes, 1 no\)/.test(text), text); assert.ok(/INIT-022 .*on the floor, vote at C121/.test(text)); assert.ok(!/INIT-021/.test(text));
+  assert.strictEqual(slice.motionsBlock([{ InitiativeID: 'INIT-001', Type: 'vote', Status: 'passed' }]), '');
+  assert.strictEqual(slice.boardRowsFor({ officeId: 'MAYOR-01', district: 'citywide' }, rows, {}, { cycle: 120, config: null }).length, 0);
+});
+
 (async () => {
   // one run: fake sheet, fake model; D3's call fails the first time and is asked again on the second run
   const head = ['InitiativeID', 'Name', 'Type', 'Status', 'VoteCycle', 'Notes', 'LastUpdated', 'AffectedNeighborhoods', 'Proposer', 'ProposingOffice', 'ProposedCycle'];

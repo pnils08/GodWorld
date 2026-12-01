@@ -897,6 +897,7 @@ function boardRowsFor(office, rows, childToParent, context) {
   const turf = new Set(turfHoods(office).map(h => foldHood(h, childToParent).toLowerCase()));
   const out = [];
   for (const row of rows || []) {
+    if (isMotionRow(row)) continue;   // civic.51: a motion has no stage and takes no work move — it is listed under the board (motionsBlock)
     const sponsored = String(row.ProposingOffice || '') !== '' &&
       String(row.ProposingOffice) === String(office.officeId || '');
     const hoods = String(row.AffectedNeighborhoods || '').split(',').map(s => s.trim()).filter(Boolean);
@@ -927,6 +928,26 @@ function boardRowsFor(office, rows, childToParent, context) {
   }
   out.sort((a, b) => String(a.id).localeCompare(String(b.id)));
   return out;
+}
+
+// civic.51 — motions are the council's own: every office sees the ones waiting on a vote and the ones a vote
+// decided that have not run out. Read off the row: Status, the Ballots count, the vote's Cycle.
+function isMotionRow(row) { return String((row && row.Type) || '').trim().toLowerCase() === 'motion'; }
+function motionsBlock(rows) {
+  const lines = [];
+  for (const row of rows || []) {
+    if (!isMotionRow(row)) continue;
+    const st = String(row.Status || '').trim().toLowerCase();
+    if (st === 'resolved') continue;
+    let tally = '';
+    try { const b = JSON.parse(String(row.Ballots || '{}')); const v = Object.keys(b).map(k => String(b[k]).toUpperCase());
+      tally = v.filter(x => x === 'YES').length + ' yes, ' + v.filter(x => x === 'NO').length + ' no'; } catch (_) { tally = 'ballots unreadable'; }
+    const state = st === 'passed' ? 'PASSED at C' + row.VoteCycle + ' (' + tally + ') — landing on its neighborhoods'
+      : st === 'failed' ? 'FAILED at C' + row.VoteCycle + ' (' + tally + ')'
+      : 'on the floor, vote at C' + row.VoteCycle + ' (' + tally + ' so far)';
+    lines.push('- ' + row.InitiativeID + ' "' + row.Name + '" [' + (row.Mold || '—') + ' → ' + String(row.AffectedNeighborhoods || '') + '], proposed by ' + (row.Proposer || row.ProposingOffice || '—') + ': ' + state);
+  }
+  return lines.length ? 'Council motions:\n' + lines.join('\n') : '';
 }
 
 function boardBlock(board) {
@@ -1379,7 +1400,7 @@ function buildGameBlocks(opts) {
     board: board || [],
     boardAvailable: board !== null,
     boardIds: (board || []).map(b => b.id),
-    boardText: boardIssue ? clip('Board unavailable — ' + boardIssue, BLOCK_CAP) : boardBlock(board),
+    boardText: boardIssue ? clip('Board unavailable — ' + boardIssue, BLOCK_CAP) : clip([boardBlock(board), motionsBlock(rows)].filter(Boolean).join('\n'), BLOCK_CAP),
     categories: loadCategoryMenu(root, office),
     petitionPool: safely(() => {
       if (geographyIssue) throw new Error(geographyIssue);
@@ -1553,7 +1574,7 @@ module.exports = {
   // civic.38 Task 3 game blocks
   buildGameBlocks, boardRowsFor, boardNeedText, boardBlock, budgetStampText, budgetBandText, childToParentFromAudit, foldHood, requireCycle, loadAudit, gamePromptView,
   nextActionCycleOf, trackerClock, TERMINAL_STATUS_RE, loadMovesFolded, loadPatrolState, loadPetitionPool, loadWorkingCity, loadConfrontation, loadConfrontations, loadSeatMoves,
-  loadCategoryMenu, loadTrackerRows, readJsonl, NEGATIVE_AFFECTS, BLOCK_CAP,
+  loadCategoryMenu, motionsBlock, loadTrackerRows, readJsonl, NEGATIVE_AFFECTS, BLOCK_CAP,
 };
 
 if (require.main === module) {

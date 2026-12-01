@@ -543,6 +543,7 @@ var CIVIC51_CONFIG_SEEDS = [
 ];
 var CIVIC51_NUMBER_SEEDS = [
   ['civicMoldFailFactor', -0.6, 'civic.51: a failed motion lands its mold times this on its hoods (the old vote ripple used -0.6)', -1, 0, false],
+  ['civicMotionsOn', 0, 'civic.51: 1 = the council floor is open — seats propose motions by mold and the hourly tick collects their ballots; 0 = closed (the engine still counts any motion row already on the tracker)', 0, 1, true],
   ['civicMotionVotesNeeded', 5, 'civic.51: YES ballots a motion needs to pass; also the fewest YES+NO ballots for the vote to be held at all', 1, 9, true]
 ];
 

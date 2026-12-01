@@ -1,0 +1,141 @@
+'use strict';
+// civic.51 — the floor: pure pieces + one run against a fake sheet and a fake model.
+const assert = require('assert');
+const fs = require('fs'), os = require('os'), path = require('path'), vm = require('vm');
+const floor = require('./civicFloor');
+const lib = require('../lib/civicMolds');
+let n = 0; const t = (name, fn) => { fn(); n++; };
+const tA = async (name, fn) => { await fn(); n++; };
+
+// the engine's seeds are the fixture, so the two readers are checked on the same text
+const c = { Logger: { log() {} } }; vm.createContext(c);
+vm.runInContext(fs.readFileSync(path.join(__dirname, '..', 'phase01-config', 'engine94SheetContract.js'), 'utf8'), c);
+const seeds = vm.runInContext('CIVIC51_CONFIG_SEEDS.concat(CIVIC51_NUMBER_SEEDS)', c);
+const cfgRows = [['Key', 'Value', 'Description']].concat(seeds.map(x => [x[0], x[1], x[2]]));
+const engineCfg = {}; seeds.forEach(x => { engineCfg[x[0]] = x[1]; });
+c.engineCfg = engineCfg;
+
+t('parity: the Node reader and the engine reader give the same molds', () => {
+  const a = lib.moldsFromConfigRows(cfgRows), b = JSON.parse(JSON.stringify(vm.runInContext('civicMolds_({config: engineCfg})', c)));
+  assert.deepStrictEqual(a.molds, b.molds); assert.strictEqual(a.failFactor, b.failFactor); assert.strictEqual(a.votesNeeded, b.votesNeeded);
+  assert.strictEqual(a.on, false);
+  assert.strictEqual(String(lib.MOLD_SHAPE), String(vm.runInContext('CIVIC51_MOLD_SHAPE', c)));
+});
+t('moldLine says the pass and the fail', () => {
+  const m = lib.moldsFromConfigRows(cfgRows);
+  const line = lib.moldLine('shopping', m.molds.shopping, m.failFactor);
+  assert.ok(/\$15M/.test(line) && /runs 10 Cycles/.test(line) && /retail \+0\.1/.test(line) && /retail -0\.06/.test(line), line);
+});
+
+const seats = []; for (let i = 1; i <= 9; i++) seats.push({ officeId: 'COUNCIL-D' + i, holder: 'Holder ' + i, district: 'D' + i, agentDir: 'civic-office-council-d' + i, model: 'm' + i });
+const districtHoods = d => ({ D1: ['West Oakland', 'Brooklyn'], D2: ['Chinatown', 'Downtown'], D4: ['Dimond', 'Glenview', 'Laurel'] }[d] || []);
+const molds = lib.moldsFromConfigRows(cfgRows).molds;
+const mv = (id, dir, payload, extra) => Object.assign({ moveId: id, type: 'propose', agentDir: dir, status: 'pending', cycle: 118, payload }, extra || {});
+
+t('planFloor: a mold proposal is on the floor; an old-category one is not; outside the district is refused', () => {
+  const p = floor.planFloor({ cycle: 119, molds, seats, districtHoods, trackerRows: [], moves: [
+    mv('MV-1', 'civic-office-council-d2', { title: 'Chinatown Night Market', category: 'event', reach: 'hood', hoods: ['Chinatown'], problem: 'people want it' }),
+    mv('MV-2', 'civic-office-council-d2', { title: 'Old style', category: 'economic', reach: 'hood', hoods: ['Chinatown'], budget: '$5M' }),
+    mv('MV-3', 'civic-office-council-d2', { title: 'Wrong turf', category: 'park', reach: 'hood', hoods: ['Glenview'] }),
+    mv('MV-4', 'civic-office-council-d4', { title: 'Whole district park', category: 'park', reach: 'district' }),
+    mv('MV-5', 'civic-office-mayor', { title: 'Mayor idea', category: 'park', reach: 'hood', hoods: ['Dimond'] }),
+    mv('MV-6', 'civic-office-council-d1', { title: 'Done already', category: 'park', reach: 'hood', hoods: ['Brooklyn'] }, { status: 'applied' }),
+  ] });
+  assert.deepStrictEqual(p.items.map(i => i.key), ['MV-1', 'MV-4']);
+  assert.deepStrictEqual(p.items[1].hoods, ['Dimond', 'Glenview', 'Laurel']);
+  assert.deepStrictEqual(p.rejected.map(r => r.moveId), ['MV-3', 'MV-5']);
+});
+t('planFloor: a waiting motion row is on the floor with its ballots; a decided one is not; a minted proposal is not asked twice', () => {
+  const rows = [
+    { InitiativeID: 'INIT-020', Name: 'Chinatown Night Market', Type: 'motion', Status: 'pending-vote', Mold: 'event', AffectedNeighborhoods: 'Chinatown', ProposingOffice: 'COUNCIL-D2', ProposedCycle: 118, Ballots: '{"COUNCIL-D1":"YES","COUNCIL-D2":"NO-CALL"}' },
+    { InitiativeID: 'INIT-021', Name: 'Decided', Type: 'motion', Status: 'passed', Mold: 'park', AffectedNeighborhoods: 'Dimond', ProposingOffice: 'COUNCIL-D4', ProposedCycle: 117 },
+    { InitiativeID: 'INIT-009', Name: 'Old row', Type: 'vote', Status: 'proposed' },
+  ];
+  const p = floor.planFloor({ cycle: 119, molds, seats, districtHoods, trackerRows: rows, moves: [
+    mv('MV-1', 'civic-office-council-d2', { title: 'chinatown  night market', category: 'event', reach: 'hood', hoods: ['Chinatown'] }) ] });
+  assert.deepStrictEqual(p.items.map(i => i.key), ['INIT-020']);
+  assert.strictEqual(p.items[0].priorBallots['COUNCIL-D1'], 'YES');
+});
+t('parseBallots: fenced JSON, unknown id, bad vote, double vote', () => {
+  const r = floor.parseBallots('```json\n{"ballots":[{"id":"A","vote":"yes","why":"good"},{"id":"B","vote":"MAYBE"},{"id":"Z","vote":"NO"},{"id":"A","vote":"NO"}]}\n```', ['A', 'B']);
+  assert.deepStrictEqual(r.byKey, { A: { vote: 'YES', why: 'good' } }); assert.strictEqual(r.problems.length, 3);
+  assert.strictEqual(floor.parseBallots('I vote yes', ['A']).problems[0], 'no JSON object');
+});
+t('ballotCell: every seat named, a missing seat is NO-CALL, and the engine counts it', () => {
+  const cell = floor.ballotCell(seats, { 'COUNCIL-D1': 'YES', 'COUNCIL-D2': 'NO', 'COUNCIL-D3': 'ABSTAIN' });
+  vm.runInContext(fs.readFileSync(path.join(__dirname, '..', 'phase05-citizens', 'civicInitiativeEngine.js'), 'utf8'), c);
+  const tally = JSON.parse(JSON.stringify(c.civicCountBallots_(cell)));
+  assert.deepStrictEqual([tally.yes, tally.no, tally.abstain, tally.noCall], [1, 1, 1, 6]);
+});
+t('ballotPrompt carries the mold line, the district numbers and the ids', () => {
+  const m = lib.moldsFromConfigRows(cfgRows);
+  const text = floor.ballotPrompt(seats[1], [{ key: 'MV-1', title: 'Night Market', mold: 'event', hoods: ['Chinatown'], office: 'COUNCIL-D2', proposer: 'Holder 2', why: 'people want it' }], m, ['- Chinatown: mood 0.06']);
+  assert.ok(/id "MV-1"/.test(text) && /nightlife \+0\.08/.test(text) && /Chinatown: mood 0\.06/.test(text) && /5 YES votes of nine/.test(text));
+});
+
+(async () => {
+  // one run: fake sheet, fake model; D3's call fails the first time and is asked again on the second run
+  const head = ['InitiativeID', 'Name', 'Type', 'Status', 'VoteCycle', 'Notes', 'LastUpdated', 'AffectedNeighborhoods', 'Proposer', 'ProposingOffice', 'ProposedCycle'];
+  const tracker = [head.slice(), ['INIT-015', 'Old row', 'vote', 'proposed', '', '', '', 'Ivy Hill', '', '', '']];
+  const cfg = cfgRows.map(r => r.slice()).concat([['cycleCount', 119, '']]);
+  const sheets = {
+    async getSheetData(tab) { return tab === 'World_Config' ? cfg : tracker; },
+    async getRawSheetData() { return tracker.map(r => r.slice()); },
+    async getSheetAsObjects(tab) { if (tab !== 'Initiative_Tracker') return [{ Cycle: 119, Neighborhood: 'Chinatown', Sentiment: 0.06, RetailVitality: 9, NightlifeProfile: 1, CrimeIndex: 1 }];
+      return tracker.slice(1).map(r => { const o = {}; tracker[0].forEach((h, i) => { o[h] = r[i] == null ? '' : r[i]; }); return o; }); },
+    async resizeSheet() {}, async appendColumns(tab, row, col, hs) { hs.forEach(h => tracker[0].push(h)); },
+    async appendRows(tab, rows) { rows.forEach(r => tracker.push(r)); },
+    async updateRowFields(tab, row, fields) { Object.keys(fields).forEach(k => { tracker[row - 1][tracker[0].indexOf(k)] = fields[k]; }); },
+  };
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'floor-'));
+  const civic = { moveWeekForClose: cy => cy - 1, readPersonaDir: () => 'persona',
+    loadMoveLedgerFolded: () => new Map([['MV-1', mv('MV-1', 'civic-office-council-d2', { title: 'Chinatown Night Market', category: 'event', reach: 'hood', hoods: ['Chinatown'], problem: 'people want it' })]]) };
+  let calls = 0, failD3 = true;
+  const callModel = async (model, system, user) => { calls++;
+    if (model === 'm3' && failD3) throw new Error('rate limited');
+    const id = (user.match(/id "([^"]+)"/) || [])[1];
+    return { text: JSON.stringify({ ballots: [{ id, vote: Number(model.slice(1)) <= 5 ? 'YES' : 'NO', why: 'because' }] }) }; };
+  const officeMap = { offices: seats };
+  const quiet = () => {};
+
+  await tA('closed when civicMotionsOn is 0', async () => {
+    const r = await floor.run({ cycle: 119, apply: true, sheets, civic, callModel, officeMap, root, log: quiet });
+    assert.strictEqual(r.on, false); assert.strictEqual(calls, 0); assert.strictEqual(tracker.length, 2);
+  });
+  cfg.find(r => r[0] === 'civicMotionsOn')[1] = 1;
+  await tA('dry: asks the seats, writes nothing', async () => {
+    const r = await floor.run({ cycle: 119, sheets, civic, callModel, officeMap, root, log: quiet });
+    assert.strictEqual(r.dry, true); assert.strictEqual(tracker.length, 2); assert.strictEqual(calls, 9);
+  });
+  await tA('apply: only the seat with no ballot is asked again; the proposal is minted once with its ballots', async () => {
+    const r = await floor.run({ cycle: 119, apply: true, sheets, civic, callModel, officeMap, root, log: quiet });
+    assert.strictEqual(calls, 10); assert.strictEqual(r.written, 1); assert.strictEqual(tracker.length, 3);
+    const row = {}; tracker[0].forEach((h, i) => { row[h] = tracker[2][i]; });
+    assert.strictEqual(row.InitiativeID, 'INIT-016'); assert.strictEqual(row.Type, 'motion'); assert.strictEqual(row.Status, 'pending-vote');
+    assert.strictEqual(row.VoteCycle, 120); assert.strictEqual(row.Mold, 'event'); assert.strictEqual(row.AffectedNeighborhoods, 'Chinatown');
+    const b = JSON.parse(row.Ballots); assert.strictEqual(b['COUNCIL-D3'], 'NO-CALL'); assert.strictEqual(b['COUNCIL-D1'], 'YES'); assert.strictEqual(b['COUNCIL-D9'], 'NO');
+  });
+  failD3 = false;
+  await tA('next tick: D3 answers, the same row is rewritten, nothing is minted twice', async () => {
+    const r = await floor.run({ cycle: 119, apply: true, sheets, civic, callModel, officeMap, root, log: quiet });
+    assert.strictEqual(calls, 11); assert.strictEqual(tracker.length, 3);
+    const b = JSON.parse(tracker[2][tracker[0].indexOf('Ballots')]); assert.strictEqual(b['COUNCIL-D3'], 'YES');
+    assert.strictEqual(r.written, 1);
+  });
+  await tA('all nine in: no call, the row still stands', async () => {
+    await floor.run({ cycle: 119, apply: true, sheets, civic, callModel, officeMap, root, log: quiet });
+    assert.strictEqual(calls, 11); assert.strictEqual(tracker.length, 3);
+  });
+  await tA('a row the fire already decided is never rewritten', async () => {
+    tracker[2][tracker[0].indexOf('Status')] = 'passed';
+    const before = tracker[2][tracker[0].indexOf('Ballots')];
+    const r = await floor.run({ cycle: 119, apply: true, sheets, civic, callModel, officeMap, root, log: quiet });
+    assert.strictEqual(tracker[2][tracker[0].indexOf('Ballots')], before); assert.strictEqual(tracker.length, 3);
+    assert.ok(!r.written);
+  });
+  await tA('a floor for a Cycle the sheet has left is closed', async () => {
+    const r = await floor.run({ cycle: 118, apply: true, sheets, civic, callModel, officeMap, root, log: quiet });
+    assert.strictEqual(r.closed, true);
+  });
+  console.log('civicFloor: ' + n + ' passed, 0 failed');
+})().catch(e => { console.error('civicFloor FAILED: ' + (e.stack || e.message)); process.exit(1); });

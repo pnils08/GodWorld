@@ -1,0 +1,249 @@
+#!/usr/bin/env node
+'use strict';
+// civic.51 M7 + M8 — the floor (builder 2026-11-30: "a group that weighs what the city needs and
+// uses a vote system to deploy things"). One step, run by the hourly civic tick after a fire:
+//   1. the week's propose moves that name a mold, and the motion rows still waiting on a vote, are the floor;
+//   2. each council seat without a ballot is asked once: YES / NO / ABSTAIN on each item, in its own persona,
+//      shown the mold's known effect and its own district's numbers. A failed call is retried next tick;
+//   3. a proposal is written to the tracker as a motion row with its ballots; a waiting row's ballots are
+//      rewritten; both are dated for the next fire, where the engine counts them (civicMotionStep_).
+// Typed checks only — a mold that exists, hoods inside the proposer's district, one row per office + Cycle +
+// name. No clerk, no sanity read, no note text: nothing here rides the Sunday close (plan §agy's read folded).
+// A week with nothing on the floor makes no model call and no write.
+//   node scripts/civicFloor.js --cycle N [--apply] [--no-calls] [--sheet-id <id>]
+const fs = require('fs');
+const path = require('path');
+const ROOT = path.join(__dirname, '..');
+const { moldsFromConfigRows, moldLine } = require('../lib/civicMolds');
+const VOTES = ['YES', 'NO', 'ABSTAIN'];
+const MAX_TRIES = 6;
+const s = v => String(v == null ? '' : v).trim();
+const normName = v => s(v).toLowerCase().replace(/\s+/g, ' ');
+const isMotion = r => s(r.Type).toLowerCase() === 'motion';
+
+function councilSeats(officeMap) {
+  return (officeMap.offices || []).filter(o => /^COUNCIL-D[1-9]$/.test(s(o.officeId)))
+    .sort((a, b) => s(a.officeId).localeCompare(s(b.officeId)));
+}
+
+// PURE. What is on the floor after fire `cycle`: { items, rejected }.
+// item: { key, source: 'move'|'row', id?, moveId?, title, mold, hoods[], office, proposer, why, rowIndex? }
+function planFloor(o) {
+  const { cycle, moves, trackerRows, molds, seats, districtHoods } = o;
+  const items = [], rejected = [];
+  const seatBy = {}; seats.forEach(x => { seatBy[x.agentDir] = x; seatBy[x.officeId] = x; });
+  const rowKey = r => [s(r.ProposingOffice), s(r.ProposedCycle), normName(r.Name)].join('|');
+  const minted = new Set(trackerRows.filter(isMotion).map(rowKey));
+  trackerRows.forEach((r, i) => {
+    if (!isMotion(r)) return;
+    const st = s(r.Status).toLowerCase();
+    if (st !== 'proposed' && st !== 'pending-vote') return;
+    const mold = s(r.Mold).toLowerCase();
+    if (!molds[mold]) { rejected.push({ id: s(r.InitiativeID), reason: 'row names mold "' + mold + '", not on World_Config' }); return; }
+    items.push({ key: s(r.InitiativeID), source: 'row', id: s(r.InitiativeID), title: s(r.Name), mold,
+      hoods: s(r.AffectedNeighborhoods).split(/[,;]+/).map(s).filter(Boolean), office: s(r.ProposingOffice),
+      proposer: s(r.Proposer), why: s(r.Notes).split('\n')[0], rowIndex: i, priorBallots: parseBallotCell(r.Ballots) });
+  });
+  for (const m of moves || []) {
+    if (!m || m.type !== 'propose' || !m.payload) continue;
+    const mold = s(m.payload.category).toLowerCase();
+    if (!molds[mold]) continue;                        // an old-category proposal is the Sunday close's, not the floor's
+    if (m.status && m.status !== 'pending') continue;
+    const seat = seatBy[m.agentDir];
+    const fail = why => rejected.push({ moveId: m.moveId, reason: why });
+    if (!seat) { fail('proposer is not a council seat (' + m.agentDir + ')'); continue; }
+    const title = s(m.payload.title);
+    if (!title) { fail('no title'); continue; }
+    const turf = districtHoods(seat.district);
+    const reach = s(m.payload.reach).toLowerCase();
+    const named = Array.isArray(m.payload.hoods) ? m.payload.hoods.map(s).filter(Boolean) : [];
+    const hoods = reach === 'district' ? turf.slice() : named;
+    if (!hoods.length) { fail('no neighborhoods'); continue; }
+    const off = hoods.filter(h => turf.indexOf(h) < 0);
+    if (off.length) { fail('outside ' + seat.district + ': ' + off.join(', ')); continue; }
+    const proposedCycle = Number(m.cycle) || (Number(cycle) - 1);
+    if (minted.has([seat.officeId, String(proposedCycle), normName(title)].join('|'))) continue;   // already a row — it is on the floor as one
+    items.push({ key: s(m.moveId), source: 'move', moveId: s(m.moveId), title, mold, hoods, office: seat.officeId,
+      proposer: s(seat.holder), why: s(m.payload.problem), proposedCycle, priorBallots: {} });
+  }
+  return { items, rejected };
+}
+
+function parseBallotCell(cell) {
+  const raw = s(cell); if (!raw) return {};
+  try { const o = JSON.parse(raw); return o && typeof o === 'object' && !Array.isArray(o) ? o : {}; } catch (_) { return {}; }
+}
+
+// PURE. The one question a seat is asked. districtLines: this seat's own hoods' current numbers, as lines.
+function ballotPrompt(seat, items, moldCfg, districtLines) {
+  const lines = items.map((it, i) =>
+    (i + 1) + '. id "' + it.key + '" — "' + it.title + '", proposed by ' + (it.proposer || it.office) + ' (' + it.office.replace('COUNCIL-', '') + ') for ' + it.hoods.join(', ') + '.' +
+    (it.why ? ' In their words: ' + it.why.slice(0, 400) : '') + '\n   What it does: ' + moldLine(it.mold, moldCfg.molds[it.mold], moldCfg.failFactor));
+  return [
+    'The council floor. ' + items.length + ' motion' + (items.length === 1 ? ' is' : 's are') + ' up for a vote at the next Cycle. ' + moldCfg.votesNeeded + ' YES votes of nine pass a motion; a passed motion is paid from the city treasury and lands on its neighborhoods as written; a failed one lands its failed line.',
+    'You are ' + seat.holder + ', ' + seat.officeId.replace('COUNCIL-', 'District ') + '. Vote as yourself.',
+    districtLines && districtLines.length ? 'Your district this Cycle:\n' + districtLines.join('\n') : '',
+    'On the floor:\n' + lines.join('\n'),
+    'Answer with JSON only: {"ballots":[{"id":"<id as given>","vote":"YES|NO|ABSTAIN","why":"<one sentence, yours>"}]} — one entry per motion.',
+  ].filter(Boolean).join('\n\n');
+}
+
+// PURE. Model text → { byKey: {key: {vote, why}}, problems: [] }. Unknown ids and bad votes are dropped and named.
+function parseBallots(text, keys) {
+  const out = { byKey: {}, problems: [] };
+  let raw = String(text == null ? '' : text).replace(/^\s*```(?:json)?\s*/i, '').replace(/\s*```\s*$/, '').trim();
+  const a = raw.indexOf('{'), b = raw.lastIndexOf('}');
+  if (a === -1 || b <= a) { out.problems.push('no JSON object'); return out; }
+  let j; try { j = JSON.parse(raw.slice(a, b + 1)); } catch (e) { out.problems.push('bad JSON'); return out; }
+  if (!j || !Array.isArray(j.ballots)) { out.problems.push('no ballots array'); return out; }
+  for (const x of j.ballots) {
+    const id = s(x && x.id), vote = s(x && x.vote).toUpperCase();
+    if (keys.indexOf(id) < 0) { out.problems.push('unknown id "' + id + '"'); continue; }
+    if (VOTES.indexOf(vote) < 0) { out.problems.push(id + ': vote "' + vote + '"'); continue; }
+    if (out.byKey[id]) { out.problems.push(id + ': voted twice — first stands'); continue; }
+    out.byKey[id] = { vote, why: s(x.why).slice(0, 300) };
+  }
+  return out;
+}
+
+// PURE. The Ballots cell for one item: every seat named; a seat with no recorded vote is NO-CALL.
+function ballotCell(seats, recorded) {
+  const o = {};
+  seats.forEach(seat => { const v = recorded[seat.officeId]; o[seat.officeId] = VOTES.indexOf(v) >= 0 ? v : 'NO-CALL'; });
+  return JSON.stringify(o);
+}
+
+function districtNumberLines(hoods, mapRows) {
+  const by = {}; (mapRows || []).forEach(r => { by[s(r.Neighborhood)] = r; });
+  return hoods.filter(h => by[h]).map(h => '- ' + h + ': mood ' + s(by[h].Sentiment) + ', retail ' + s(by[h].RetailVitality) + ', nightlife ' + s(by[h].NightlifeProfile) + ', crime ' + s(by[h].CrimeIndex) + ', trend ' + (s(by[h].NeighborhoodTrajectory) || '—'));
+}
+
+function statePath(root, cycle) { return path.join(root, 'output', 'cron-civic', 'floor_c' + cycle + '.json'); }
+
+async function run(opts) {
+  const cycle = Number(opts.cycle);
+  if (!(cycle >= 1)) throw new Error('civicFloor: --cycle required');
+  const root = opts.root || ROOT;
+  const log = opts.log || (m => console.log('[floor] ' + m));
+  const sheets = opts.sheets;
+  const civic = opts.civic || require('./cron-civic-run');
+  const civicSeat = require('./civicSeat');
+  const officeMap = opts.officeMap || JSON.parse(fs.readFileSync(path.join(__dirname, 'civic-office-map.json'), 'utf8'));
+  const seats = councilSeats(officeMap);
+
+  const moldCfg = moldsFromConfigRows(await sheets.getSheetData('World_Config'));
+  if (!moldCfg.on && !opts.force) { log('civicMotionsOn is not 1 on World_Config — the floor is closed. Nothing done.'); return { on: false }; }
+  const liveCycle = Number(((await sheets.getSheetData('World_Config')).find(r => r[0] === 'cycleCount') || [])[1]);
+  if (liveCycle !== cycle) { log('the sheet is at C' + liveCycle + ', the floor asked for is C' + cycle + ' — that floor is closed. Nothing done.'); return { on: true, closed: true }; }
+
+  const raw = await sheets.getRawSheetData('Initiative_Tracker');
+  let head = raw[0].map(s);
+  const asObjs = () => raw.slice(1).map(r => { const o = {}; head.forEach((h, i) => { o[h] = r[i] == null ? '' : r[i]; }); return o; });
+  const trackerRows = asObjs().map((o, i) => Object.assign(o, { _sheetRow: i + 2 })).filter(r => s(r.InitiativeID) || s(r.Name));
+  const ledger = civic.loadMoveLedgerFolded(root, civic.moveWeekForClose(cycle));
+  const moves = ledger ? [...ledger.values()].map(m => Object.assign({ cycle: civic.moveWeekForClose(cycle) }, m)) : [];
+  const plan = planFloor({ cycle, moves, trackerRows, molds: moldCfg.molds, seats, districtHoods: civicSeat.districtHoods });
+  plan.rejected.forEach(r => log('not on the floor: ' + (r.moveId || r.id) + ' — ' + r.reason));
+  if (!plan.items.length) { log('nothing on the floor for C' + cycle + ' — no call, no write.'); return { on: true, items: 0 }; }
+
+  const file = statePath(root, cycle);
+  const state = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : { cycle, ballots: {}, calls: {}, minted: {} };
+  // a vote already on the row stands (a re-floored motion keeps the ballots it has)
+  for (const it of plan.items) {
+    state.ballots[it.key] = state.ballots[it.key] || {};
+    for (const seat of seats) {
+      const prior = s(it.priorBallots[seat.officeId]).toUpperCase();
+      if (VOTES.indexOf(prior) >= 0 && !state.ballots[it.key][seat.officeId]) state.ballots[it.key][seat.officeId] = { vote: prior, why: '', at: 'row' };
+    }
+  }
+  const mapRows = opts.noCalls ? [] : await sheets.getSheetAsObjects('Neighborhood_Map');
+  const maxC = Math.max(0, ...mapRows.map(r => Number(r.Cycle) || 0));
+  const curMap = mapRows.filter(r => Number(r.Cycle) === maxC);
+  let asked = 0, answered = 0;
+  for (const seat of seats) {
+    const need = plan.items.filter(it => !state.ballots[it.key][seat.officeId]);
+    if (!need.length) continue;
+    const call = state.calls[seat.officeId] = state.calls[seat.officeId] || { tries: 0 };
+    if (opts.noCalls) continue;
+    if (call.tries >= MAX_TRIES) { log(seat.officeId + ': ' + MAX_TRIES + ' calls failed — not asked again this Cycle'); continue; }
+    call.tries++; asked++;
+    try {
+      const system = civic.readPersonaDir ? civic.readPersonaDir(seat.agentDir) : '';
+      const user = ballotPrompt(seat, need, moldCfg, districtNumberLines(civicSeat.districtHoods(seat.district), curMap));
+      const res = await (opts.callModel || civic.callOpenRouter)(seat.model, system, user);
+      const parsed = parseBallots(res.text, need.map(it => it.key));
+      parsed.problems.forEach(p => log(seat.officeId + ': ' + p));
+      const got = Object.keys(parsed.byKey);
+      got.forEach(k => { state.ballots[k][seat.officeId] = Object.assign({ at: new Date().toISOString() }, parsed.byKey[k]); });
+      if (got.length) answered++;
+      call.lastError = got.length === need.length ? null : 'answered ' + got.length + ' of ' + need.length;
+      log(seat.officeId + ' ' + seat.holder + ': ' + (got.map(k => k + ' ' + parsed.byKey[k].vote).join(', ') || 'no usable ballot'));
+    } catch (e) { call.lastError = String(e.message || e).slice(0, 200); log(seat.officeId + ': call failed — ' + call.lastError); }
+  }
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+
+  // the writes
+  const voteCycle = cycle + 1;
+  const writes = [];
+  for (const it of plan.items) {
+    const recorded = {}; seats.forEach(seat => { const b = state.ballots[it.key][seat.officeId]; if (b) recorded[seat.officeId] = b.vote; });
+    const cell = ballotCell(seats, recorded);
+    writes.push({ it, cell, cast: Object.keys(recorded).length });
+    log((it.id || it.moveId) + ' "' + it.title + '" [' + it.mold + ' → ' + it.hoods.join(', ') + ']: ' + cell);
+  }
+  if (!opts.apply) { fs.writeFileSync(file, JSON.stringify(state, null, 1) + '\n'); log('dry — ' + writes.length + ' item(s) would be written, dated C' + voteCycle + '.'); return { on: true, items: plan.items.length, asked, answered, writes, dry: true }; }
+
+  const needCols = ['Ballots', 'Mold'].filter(h => head.indexOf(h) < 0);
+  if (needCols.length) {
+    await sheets.resizeSheet('Initiative_Tracker', head.length + needCols.length, null);
+    await sheets.appendColumns('Initiative_Tracker', 1, head.length + 1, needCols);
+    head = head.concat(needCols);
+    log('tracker gained column(s): ' + needCols.join(', '));
+  }
+  // read again right before writing: a row the fire has already decided is never rewritten
+  const fresh = await sheets.getSheetAsObjects('Initiative_Tracker');
+  const freshById = {}; fresh.forEach((r, i) => { if (s(r.InitiativeID)) freshById[s(r.InitiativeID)] = { r, sheetRow: i + 2 }; });
+  const { nextInitiativeId } = require('./createInitiative');
+  const all = fresh.slice();
+  let written = 0;
+  for (const w of writes) {
+    const it = w.it;
+    if (it.source === 'row' || state.minted[it.key]) {
+      const id = it.id || state.minted[it.key];
+      const cur = freshById[id];
+      if (!cur) { log(id + ': not on the tracker now — not written'); continue; }
+      const st = s(cur.r.Status).toLowerCase();
+      if (!isMotion(cur.r) || (st !== 'proposed' && st !== 'pending-vote')) { log(id + ': Status ' + st + ' — already decided, ballots not rewritten'); continue; }
+      await sheets.updateRowFields('Initiative_Tracker', cur.sheetRow, { Ballots: w.cell, VoteCycle: voteCycle, Status: 'pending-vote', LastUpdated: new Date().toISOString() });
+      written++;
+    } else {
+      const id = nextInitiativeId(all);
+      const o = {}; head.forEach(h => { o[h] = ''; });
+      Object.assign(o, { InitiativeID: id, Name: it.title, Type: 'motion', Status: 'pending-vote', VoteCycle: voteCycle,
+        AffectedNeighborhoods: it.hoods.join(', '), Notes: 'Proposed by ' + it.proposer + ' in C' + it.proposedCycle + (it.why ? ': ' + it.why.slice(0, 400) : '.'),
+        Proposer: it.proposer, ProposingOffice: it.office, ProposedCycle: it.proposedCycle, Mold: it.mold, Ballots: w.cell, LastUpdated: new Date().toISOString() });
+      await sheets.appendRows('Initiative_Tracker', [head.map(h => o[h])]);
+      all.push({ InitiativeID: id });
+      state.minted[it.key] = id;
+      fs.writeFileSync(file, JSON.stringify(state, null, 1) + '\n');   // the mint is on file before anything else can fail
+      log(it.moveId + ' → ' + id + ' minted');
+      written++;
+    }
+  }
+  fs.writeFileSync(file, JSON.stringify(state, null, 1) + '\n');
+  log(written + ' row(s) written, dated C' + voteCycle + '.');
+  return { on: true, items: plan.items.length, asked, answered, written, writes };
+}
+
+module.exports = { planFloor, ballotPrompt, parseBallots, ballotCell, parseBallotCell, districtNumberLines, councilSeats, run, MAX_TRIES };
+
+if (require.main === module) {
+  require('../lib/env');
+  const argv = process.argv.slice(2);
+  const arg = (k, d) => { const i = argv.indexOf(k); return i >= 0 ? argv[i + 1] : d; };
+  const sid = arg('--sheet-id', null);
+  if (sid) process.env.GODWORLD_SHEET_ID = sid;   // after lib/env (DEPLOY.md trap 2b)
+  run({ cycle: arg('--cycle', null), apply: argv.includes('--apply'), noCalls: argv.includes('--no-calls'), force: argv.includes('--force'), sheets: require('../lib/sheets') })
+    .then(r => { console.log(JSON.stringify({ on: r.on, items: r.items || 0, asked: r.asked || 0, written: r.written || 0, dry: !!r.dry })); })
+    .catch(e => { console.error('civicFloor failed: ' + e.message); process.exit(1); });
+}

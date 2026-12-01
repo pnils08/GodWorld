@@ -4644,6 +4644,16 @@ async function runTick() {
     if (fs.existsSync(weekStatePath(cycle))) saveWeekState(state);
     return;
   }
+  // civic.51 — the floor. Its own step: the week's motion proposals and the nine
+  // ballots go to the tracker here, every hour until the next fire, whatever the
+  // Sunday chain, the clerk or the sanity read did. Closed (one config read, no
+  // model call) unless World_Config civicMotionsOn is 1. Never fatal to the tick.
+  try {
+    require('../lib/env');
+    const floorResult = await require('./civicFloor').run({ cycle: Number(cycle), apply: APPLY, sheets: require('../lib/sheets'),
+      civic: module.exports, log: m => console.log('[tick][floor] ' + m) });
+    if (floorResult && floorResult.on && floorResult.items) state.floor = { at: new Date().toISOString(), items: floorResult.items, asked: floorResult.asked || 0, written: floorResult.written || 0 };
+  } catch (e) { console.log('[tick][floor] failed (non-fatal): ' + (e && e.message)); }
   // civic.47 M1: finish a partial directive commit (no model call) — the
   // directive runs after the apply, so this comes before the week-closed exit.
   if (state.stages.directive.status === 'partial') {
@@ -4797,7 +4807,8 @@ if (require.main === module) {
     .catch(err => { console.error('[civic] Fatal:', err.message); process.exit(1); });
 }
 
-module.exports = { workerReplyVerdict, workerCallSettings, modelChainFor, FALLBACK_MODELS, sentimentWord, crimeWord, retailWord, ailmentPerception, isOneWeekDecay, constituentTopic, cleanLines, parseApprovalTable, parseHoodTable, outputContract, datawakeUserPrompt, datawakeStatementText, districtPackRef, weekCarryBlock, spliceWeekCarry, loadWeekCarry, hearingHasPhase, noPhaseCheck, prepTargetDirForHood, validateVoiceJson, ungroundedNumbers, statementNumberCheck, composeChecks,
+module.exports = { callOpenRouter, readPersonaDir,   // civic.51 — the floor asks a seat in its own persona
+  workerReplyVerdict, workerCallSettings, modelChainFor, FALLBACK_MODELS, sentimentWord, crimeWord, retailWord, ailmentPerception, isOneWeekDecay, constituentTopic, cleanLines, parseApprovalTable, parseHoodTable, outputContract, datawakeUserPrompt, datawakeStatementText, districtPackRef, weekCarryBlock, spliceWeekCarry, loadWeekCarry, hearingHasPhase, noPhaseCheck, prepTargetDirForHood, validateVoiceJson, ungroundedNumbers, statementNumberCheck, composeChecks,
   civicDutyDay,
   // civic.38 Task 1 — closed move set (exported for scripts/cron-civic-game.test.js)
   MOVE_TYPES, validateDatawakeMoves, runWorkerDatawake, runTickAndRefresh, hoodAuthorityReason, appendMoveLedger, moveLedgerLines, datawakeRecord,

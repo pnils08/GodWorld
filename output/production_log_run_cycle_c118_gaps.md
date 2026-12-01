@@ -274,6 +274,10 @@ INIT-008, INIT-013: Status proposed, ImplementationPhase `stalled` (C117 Sunday 
 - Spot_Picks re-read bare: 0 rows, header only — a real zero.
 - The gaps are governance.63 (`docs/plans/2026-11-29-run-cycle-serves-the-crons.md`).
 
+### G-EC91 — a hood's retail carries a chaos residual on top of its own read, 2026-12-01 [judgment] [note, civic.51 bench]
+- Found reading the civic.51 M11 bench: the hood writer adds the carried chaos fold to RetailVitality after every factor (`v3NeighborhoodWriter.js:550, 562`). Live `Carry_Forward_Store` at C118: Dimond −3.94, Laurel −1.52, Brooklyn −1.23, San Antonio −1.01, fading ×0.85 a Cycle. Dimond's retail of 6.5 is about 9.8 less that residual.
+- Designed carry, not a fault. Recorded because a hood reading low on retail may be reading an old chaos event, not its shops — whoever reads a low hood next should look at the carry first.
+
 ## LEG: /city-hall (G-R)
 
 - G-R (AUTO): sanity-read FAIL-SCOPED — INIT-006, INIT-009, INIT-012, INIT-014, INIT-015 excluded from the write, rest applied — see output/cron-civic/gate_c118.json

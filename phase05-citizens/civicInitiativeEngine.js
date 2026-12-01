@@ -111,7 +111,7 @@ var BOARD_OUSD_SEAT_RE_ = /^BOARD-OUSD-([1-7])$/;
 var CIVIC_TRACKER_STATUS_ = { 'proposed': 1, 'active': 1, 'pending-vote': 1, 'delayed': 1, 'visioning-complete': 1,
   'passed': 1, 'failed': 1, 'vetoed': 1, 'override-passed': 1, 'override-failed': 1, 'resolved': 1, 'inactive': 1 };
 var CIVIC_TRACKER_OPEN_STATUS_ = { 'proposed': 1, 'active': 1, 'pending-vote': 1, 'delayed': 1, 'visioning-complete': 1 };
-var CIVIC_TRACKER_TYPE_ = { 'vote': 1, 'council-vote': 1, 'program': 1, 'grant': 1, 'federal-grant': 1, 'external': 1, 'visioning': 1, 'input': 1 };
+var CIVIC_TRACKER_TYPE_ = { 'motion': 1, 'vote': 1, 'council-vote': 1, 'program': 1, 'grant': 1, 'federal-grant': 1, 'external': 1, 'visioning': 1, 'input': 1 };
 // The Types the council (or the school board) votes: a `program` is a valid mint
 // (scripts/createInitiative.js TYPES) and was always routed to the council vote, but
 // the steps after the vote tested `vote` / `council-vote` only — a passed program
@@ -135,6 +135,106 @@ function civicCycleCell_(cell) {
  * the loop. Type is checked only on a row still ahead of its vote — a voted row's
  * Type is never routed again (INIT-007 reads `program`, passed).
  */
+function civicIsMotionType_(cell) {
+  return String(cell == null ? '' : cell).trim().toLowerCase() === 'motion';
+}
+
+/**
+ * civic.51 — one fire of a motion row (builder 2026-11-30). Mutates `row` in place.
+ *
+ *   proposed / pending-vote, VoteCycle on or behind this fire:
+ *     the Ballots cell ({"COUNCIL-D1":"YES", …}; YES / NO / ABSTAIN / NO-CALL) is counted.
+ *     Fewer than votesNeeded YES+NO ballots → the vote is not held; the row waits for the
+ *     floor to ask again. Otherwise YES >= votesNeeded → passed, else failed. VoteCycle is
+ *     set to the fire that held it, so the mold's run counts from the real vote.
+ *   passed / failed: at `run` fires after the vote the row is `resolved`
+ *     (Phase 2 has landed the last fire of the mold before this runs).
+ *
+ * No dice, no faction, no veto. Returns { changed, log?, error? }.
+ */
+function civicMotionStep_(ctx, row, ix, cycle) {
+  var out = { changed: false };
+  var st = String(row[ix.status] == null ? '' : row[ix.status]).trim().toLowerCase();
+  if (st !== 'proposed' && st !== 'pending-vote' && st !== 'passed' && st !== 'failed') return out;
+  if (ix.ballots < 0 || ix.mold < 0) { out.error = 'the tracker has no Ballots / Mold column'; return out; }
+  var cfg = civicMolds_(ctx);
+  var moldKey = String(row[ix.mold] == null ? '' : row[ix.mold]).trim().toLowerCase();
+  var mold = Object.prototype.hasOwnProperty.call(cfg.molds, moldKey) ? cfg.molds[moldKey] : null;
+  if (!mold) { out.error = 'Mold "' + moldKey + '" is not on World_Config'; return out; }
+  var voteCycle = civicCycleCell_(row[ix.voteCycle]).n;
+
+  if (st === 'passed' || st === 'failed') {
+    if (voteCycle > 0 && cycle - voteCycle >= mold.run) {
+      row[ix.status] = 'resolved';
+      if (ix.lastUpdated >= 0) row[ix.lastUpdated] = ctx.now;
+      if (ix.notes >= 0) row[ix.notes] = civicAppendLine_(row[ix.notes], 'Cycle ' + cycle + ': its ' + mold.run + '-Cycle run is over.');
+      out.changed = true;
+      out.log = 'motion run over (' + st + ' at C' + voteCycle + ', run ' + mold.run + ') -> resolved';
+    }
+    return out;
+  }
+
+  if (voteCycle < 1 || voteCycle > cycle) return out;   // undated, or dated for a later fire
+  var tally = civicCountBallots_(row[ix.ballots]);
+  if (tally.error) { out.error = tally.error; return out; }
+  if (tally.yes + tally.no < cfg.votesNeeded) {
+    // said once, at the fire it was dated for; the floor re-dates it when it asks again
+    if (voteCycle === cycle && ix.notes >= 0) {
+      row[ix.notes] = civicAppendLine_(row[ix.notes], 'Cycle ' + cycle + ': vote not held — ' + (tally.yes + tally.no) +
+        ' ballot(s) cast, ' + cfg.votesNeeded + ' needed. ' + tally.rollCall);
+      out.changed = true;
+    }
+    out.log = 'motion not held: ' + (tally.yes + tally.no) + ' ballot(s), ' + cfg.votesNeeded + ' needed';
+    return out;
+  }
+  var passed = tally.yes >= cfg.votesNeeded;
+  row[ix.status] = passed ? 'passed' : 'failed';
+  if (ix.outcome >= 0) row[ix.outcome] = passed ? 'PASSED' : 'FAILED';
+  row[ix.voteCycle] = cycle;
+  if (ix.lastUpdated >= 0) row[ix.lastUpdated] = ctx.now;
+  if (ix.notes >= 0) {
+    row[ix.notes] = civicAppendLine_(row[ix.notes], 'Cycle ' + cycle + ': ' + (passed ? 'Passed ' : 'Failed ') +
+      tally.yes + '-' + tally.no + (voteCycle < cycle ? ' (dated C' + voteCycle + ', held now)' : '') + '. ' + tally.rollCall);
+  }
+  out.changed = true;
+  out.log = 'motion ' + (passed ? 'PASSED ' : 'FAILED ') + tally.yes + '-' + tally.no + ' by recorded ballots';
+  return out;
+}
+
+function civicAppendLine_(cell, line) {
+  var prior = String(cell == null ? '' : cell);
+  return prior + (prior ? '\n' : '') + line;
+}
+
+/**
+ * civic.51 — the Ballots cell → { yes, no, abstain, noCall, rollCall } or { error }.
+ * A blank cell is zero ballots. Each office counts once (object keys); an office id that is
+ * not a council seat, or a vote outside the four words, is an error — never a silent zero.
+ */
+function civicCountBallots_(cell) {
+  var raw = String(cell == null ? '' : cell).trim();
+  var out = { yes: 0, no: 0, abstain: 0, noCall: 0, rollCall: 'No ballots recorded.' };
+  if (!raw) return out;
+  var obj;
+  try { obj = JSON.parse(raw); } catch (e) { return { error: 'Ballots cell is not JSON' }; }
+  if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return { error: 'Ballots cell is not an office → vote object' };
+  var offices = Object.keys(obj).sort();
+  var parts = [];
+  for (var i = 0; i < offices.length; i++) {
+    var office = offices[i];
+    if (!/^COUNCIL-D[1-9]$/.test(office)) return { error: 'Ballots names "' + office + '", not a council seat' };
+    var v = String(obj[office] == null ? '' : obj[office]).trim().toUpperCase();
+    if (v === 'YES') out.yes++;
+    else if (v === 'NO') out.no++;
+    else if (v === 'ABSTAIN') out.abstain++;
+    else if (v === 'NO-CALL') out.noCall++;
+    else return { error: 'Ballots carries "' + v + '" for ' + office };
+    parts.push(office.replace('COUNCIL-', '') + ' ' + v.toLowerCase());
+  }
+  if (parts.length) out.rollCall = parts.join(', ') + '.';
+  return out;
+}
+
 function civicTrackerUnreadable_(rows, ix) {
   var bad = [];
   var show = function (v) { return '"' + String(v === null || v === undefined ? '' : v) + '"'; };
@@ -355,6 +455,22 @@ function runCivicInitiativeEngine_(ctx) {
 
     examined++;
     var type = (row[iType] || 'vote').toString().trim().toLowerCase() || 'vote';
+    // civic.51 motions: a motion row has ONE path — its nine recorded ballots are
+    // counted on its date, its mold runs, it closes. It never reaches the stage
+    // step, the clock hold, the dice, the veto or the ripple below, in any Status.
+    if (type === 'motion') {
+      var motionStep = civicMotionStep_(ctx, row, {
+        id: iID, name: iName, status: iStatus, voteCycle: iVoteCycle, outcome: iOutcome,
+        notes: iNotes, lastUpdated: iLastUpdated, ballots: idx('Ballots'), mold: idx('Mold')
+      }, cycle);
+      if (motionStep.error) {
+        var motionErr = new Error('civicInitiativeEngine: ' + (initId || name) + ' — ' + motionStep.error + '; this motion is not processed this fire');
+        if (typeof logEngineError_ === 'function') logEngineError_(ctx, 'Phase5-Initiatives', motionErr); else Logger.log(motionErr.message);
+      }
+      if (motionStep.changed) { rows[r] = row; updated = true; }
+      if (motionStep.log) Logger.log('civicInitiativeEngine: ' + (initId || name) + ' ' + motionStep.log);
+      continue;
+    }
     var status = (row[iStatus] || '').toString().trim().toLowerCase();
     var voteCycle = civicCycleCell_(row[iVoteCycle]).n;
     var voteReq = row[iVoteReq] || '5-4';
@@ -668,6 +784,7 @@ function runCivicInitiativeEngine_(ctx) {
   for (var r = 0; r < rows.length; r++) {
     var row = rows[r];
     if (unreadableRow[r]) continue;
+    if (civicIsMotionType_(row[iType])) continue;   // civic.51: a motion has no veto and no override
     var status = (row[iStatus] || '').toString().trim().toLowerCase();
 
     // Only process vetoed initiatives with override scheduled this cycle
@@ -766,6 +883,7 @@ function runCivicInitiativeEngine_(ctx) {
     for (var rr = 0; rr < rows.length; rr++) {
       var rRow = rows[rr];
       if (unreadableRow[rr]) continue;
+      if (civicIsMotionType_(rRow[iType])) continue;   // civic.51: a motion runs once and closes; nothing to renew
       // Due or overdue: a missed fire must not strand a staged vote (the Node
       // gate refuses a non-forward stage, so a past cycle can only be a skip).
       var rVoteCycle = civicCycleCell_(rRow[iRenewVote]).n;   // an unreadable cell: the row was skipped above
@@ -2505,6 +2623,10 @@ function manualRunVote(initiativeId) {
   var name = row[iName] || 'Unknown';
   var status = (row[iStatus] || '').toString().trim().toLowerCase();
   var type = (row[iType] || 'vote').toString().trim().toLowerCase() || 'vote';
+  if (type === 'motion') {
+    Logger.log('manualRunVote: "' + initiativeId + '" is a motion — its vote is the seats\' recorded ballots, counted at its fire');
+    return { error: 'A motion is decided by its recorded ballots, never by this menu', status: status };
+  }
 
   // Check if already resolved
   if (status === 'resolved' || status === 'passed' || status === 'failed' || status === 'inactive') {

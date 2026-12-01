@@ -23,6 +23,10 @@ pointers:
 
 Standing: builder 2026-10-15 "the idea is to highlight the best articles of the week on Saturday so Mags run covers high quality work, but ultimately to get usage … So all Journalists should be graded."
 
+**Builder's words (2026-11-30, the standard):** on the grader's purpose lines and pass/fail checks: "But you are the one who invited what the article is main goal is and what determines if it's a pass or fail" · "It's one thing" · "Did this move a citizens life , you have it as your mags doctrine,"
+
+The grader's purpose texts and the three checks were written in builder sessions, never ruled by him. The one question is his. Read 2026-11-30: the phrase is not in the grader prompt (`cron-rhea-gate.js:318-340`), the narrator charge (`cron-saturday-run.js:1552-1566`), `docs/SIM_DOCTRINE.md` or `docs/mags-corliss/`; the nearest written form is CLAUDE.md "does it give the citizens a life". Nothing that grades or picks asks it today. Design below predates this and is redrawn from it.
+
 **Goal:** Mags reads the filings and picks the nine; the grade a reporter gets says something they can act on and reaches every reporter; the point table rewards a citizen nobody else carried and takes points off a short piece.
 
 **Rows:** pipeline.122 · **Owner:** research-build
@@ -141,6 +145,7 @@ Build note: the crons run from the working tree (weekday 18:15 write + gate, 18:
 
 ## Changelog
 
+- 2026-11-30 (research-build) — Builder gave the standard: one question, did this move a citizen's life. No grader or picker asks it today. Design to be redrawn from it; open: which reading (a life moves in the piece / the piece moves the life).
 - 2026-11-30 (research-build) — Builder: Ines failing makes no sense. Read: her grader purpose predates her 11-24 seat file; all five C117 grades are false. Task 0 added.
 - 2026-11-30 (research-build) — Builder: sports scoring 0 means the table fails. Read: every measure counts interviewed citizens; sports players are dropped as floor mentions and the record is uncounted. Task 1's table is not built as replayed.
 - 2026-11-30 (research-build) — Created from the builder's direction on agy's review; mechanism read, three-week replay, six questions. Nothing built.

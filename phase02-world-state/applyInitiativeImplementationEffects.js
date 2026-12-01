@@ -292,6 +292,9 @@ function applyInitiativeImplementationEffects_(ctx) {
   var iMoldImpl = findImplCol_(headers, ['Mold']);
   var iVoteCycleImpl = findImplCol_(headers, ['VoteCycle']);
   var motionsLanded = 0;
+  // civic.51 M16: what each motion landed this fire, for the approval step (Phase 5, the same fire) — the
+  // strength Phase 2 really applied, the share paid included. Rebuilt every fire; never carried.
+  S.civicMotionLanded = {};
 
   // engine.262 — the treasury opens before any money moves this fire.
   var treasury = null;
@@ -490,6 +493,7 @@ function applyInitiativeImplementationEffects_(ctx) {
       if (mHealth > 0 && mLandedOn.length) pendingHealthRelief.push({ hoodsStr: mLandedOn.join(', '), intensity: mHealth, name: name });
       if (mLandedOn.length) {
         motionsLanded++;
+        if (mId) S.civicMotionLanded[mId] = { passed: status === 'passed', strength: Math.round(mPlan.strength * mFunded * 1000) / 1000, age: mPlan.age, run: mPlan.run };
         Logger.log('  motion ' + mId + ' "' + name + '": ' + mPlan.moldKey + ' ' + status + ', fire ' + mPlan.age + ' of ' + mPlan.run +
           ', strength ' + (Math.round(mPlan.strength * mFunded * 1000) / 1000) + ' → ' + mLandedOn.join(', '));
       }

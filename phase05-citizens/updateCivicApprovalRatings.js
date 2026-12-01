@@ -115,6 +115,130 @@ function getApprovalCeilingConfig_(ctx) {
  * official fell. Bands are relative to the city middle (§15): they cannot rot
  * into a one-way gate when the scale moves.
  */
+/**
+ * civic.51 M16 — the ten sizes for "approval follows what the seat did". All ten absent from World_Config
+ * (a sheet the motion seeds have never reached) reads as off; a sheet that carries any of them must carry
+ * all ten, each a number in its range.
+ */
+var APPROVAL_MOTION_KEYS_ = [
+  ['passed', 'approvalMotionPassed', 0, 10], ['failed', 'approvalMotionFailed', 0, 10],
+  ['landing', 'approvalMotionLanding', 0, 10], ['landingFloor', 'approvalMotionLandingFloor', 0, 1],
+  ['noBallot', 'approvalNoBallot', 0, 10], ['idle', 'approvalIdle', 0, 10],
+  ['idleCycles', 'approvalIdleCycles', 0, 52], ['idleFrom', 'approvalIdleFromCycle', 0, 100000],
+  ['noShow', 'approvalNoShow', 0, 10], ['cap', 'approvalAbsenceCap', 0, 20]
+];
+function getApprovalMotionConfig_(ctx) {
+  if (ctx && ctx._approvalMotionConfig) return ctx._approvalMotionConfig;
+  var source = ctx && ctx.config;
+  if (!source) throw new Error('approval motion: ctx.config required');
+  var out = { on: false }, present = 0, bad = [];
+  for (var i = 0; i < APPROVAL_MOTION_KEYS_.length; i++) {
+    var k = APPROVAL_MOTION_KEYS_[i], raw = source[k[1]], value = Number(raw);
+    if (raw === '' || raw === null || raw === undefined) { out[k[0]] = 0; bad.push(k[1]); continue; }
+    present++;
+    if (!isFinite(value) || value < k[2] || value > k[3]) throw new Error('approval motion: invalid World_Config.' + k[1]);
+    out[k[0]] = value;
+  }
+  if (present > 0 && bad.length > 0) throw new Error('approval motion: missing World_Config.' + bad.join(', '));
+  out.on = out.passed > 0 || out.failed > 0 || out.landing > 0 || out.noBallot > 0 || out.noShow > 0 ||
+    (out.idle > 0 && out.idleCycles > 0 && out.idleFrom > 0);
+  if (ctx) ctx._approvalMotionConfig = out;
+  return out;
+}
+
+/** US Central weekday (0 Sunday … 6 Saturday) of an instant; null when it is not a time. Pure — no Utilities, no Intl. */
+function centralWeekday_(instant) {
+  var ms = new Date(instant).getTime();
+  if (isNaN(ms)) return null;
+  var y = new Date(ms).getUTCFullYear();
+  var sunday = function(month, nth) { return 1 + ((7 - new Date(Date.UTC(y, month, 1)).getUTCDay()) % 7) + 7 * (nth - 1); };
+  var daylight = ms >= Date.UTC(y, 2, sunday(2, 2), 8) && ms < Date.UTC(y, 10, sunday(10, 1), 7);
+  return new Date(ms - (daylight ? 5 : 6) * 3600000).getUTCDay();
+}
+
+/**
+ * civic.51 M16 — who spoke in the job on a working day of `week` (the Cycle the rows carry): Reflection_Intake
+ * rows with Daypart CIVIC, by POPID, on any Central day but Sunday (the Sunday sitting seats everyone, so it
+ * cannot tell who worked the week). values = the tab, header first. Pure. null = the tab cannot be read that way.
+ */
+function civicWorkdayWakes_(values, week) {
+  if (!values || values.length < 1) return null;
+  var h = values[0], col = function(name) { for (var c = 0; c < h.length; c++) if (String(h[c]).trim() === name) return c; return -1; };
+  var iTs = col('Timestamp'), iPop = col('POPID'), iCyc = col('Cycle'), iDay = col('Daypart');
+  if (iTs < 0 || iPop < 0 || iCyc < 0 || iDay < 0) return null;
+  var out = {};
+  for (var r = 1; r < values.length; r++) {
+    var row = values[r];
+    if (String(row[iDay] == null ? '' : row[iDay]).trim().toUpperCase() !== 'CIVIC') continue;
+    if (Number(row[iCyc]) !== Number(week)) continue;
+    var day = centralWeekday_(row[iTs]);
+    if (day === null || day === 0) continue;
+    var pop = String(row[iPop] == null ? '' : row[iPop]).trim();
+    if (pop) out[pop] = true;
+  }
+  return out;
+}
+
+/**
+ * civic.51 M16 — what one seat's own record on the floor moves its approval by, this fire. Pure.
+ *   motions: the tracker's motion rows AFTER this fire's count (Phase5-Initiatives runs first and writes the tab):
+ *     { id, name, status, voteCycle, proposedCycle, proposingOffice, ballots }
+ *   seat: { officeId, isMayor, popId }.  landed: S.civicMotionLanded (what Phase 2 landed this fire).
+ *   wakes: civicWorkdayWakes_ for Cycle - 1, or null when the record cannot be read (no term then).
+ * The proposer's bump and drag: the fire its motion is voted, and each fire it lands at the floor strength or
+ * more. Not showing: no ballot on a motion dated for this fire (council), nothing brought in idleCycles
+ * (council), no working day on record last Cycle (council and the Mayor) — summed and capped.
+ */
+function motionApprovalTerms_(motions, seat, cycle, cfg, landed, wakes) {
+  var out = { delta: 0, reasons: [] };
+  if (!cfg || !cfg.on || !seat || !seat.officeId) return out;
+  var office = String(seat.officeId).trim().toUpperCase();
+  var council = /^COUNCIL-D[1-9]$/.test(office);
+  var signed = function(n) { return (n > 0 ? '+' : '') + n; };
+  var absent = 0, absentWhy = [];
+  var ownRecent = false, ownLive = false;
+  for (var i = 0; i < (motions || []).length; i++) {
+    var m = motions[i];
+    var st = String(m.status || '').trim().toLowerCase();
+    var vc = Number(m.voteCycle), pc = Number(m.proposedCycle);
+    var own = String(m.proposingOffice || '').trim().toUpperCase() === office;
+    var decidedNow = (st === 'passed' || st === 'failed') && vc === cycle;
+    var land = landed && m.id && Object.prototype.hasOwnProperty.call(landed, m.id) ? landed[m.id] : null;
+    if (own) {
+      if (pc >= 1 && pc >= cycle - cfg.idleCycles) ownRecent = true;
+      if (st === 'proposed' || st === 'pending-vote' || st === 'passed' || st === 'failed' || land) ownLive = true;
+      if (decidedNow && st === 'passed' && cfg.passed > 0) { out.delta += cfg.passed; out.reasons.push(m.name + ' passed (' + signed(cfg.passed) + ')'); }
+      if (decidedNow && st === 'failed' && cfg.failed > 0) { out.delta -= cfg.failed; out.reasons.push(m.name + ' failed (' + signed(-cfg.failed) + ')'); }
+      if (land && cfg.landing > 0 && Math.abs(Number(land.strength)) >= cfg.landingFloor && Number(land.strength) !== 0) {
+        var pay = Number(land.strength) > 0 ? cfg.landing : -cfg.landing;
+        out.delta += pay;
+        out.reasons.push(m.name + (pay > 0 ? ' at work in the district (' : ' missed in the district (') + signed(pay) + ')');
+      }
+    }
+    if (council && cfg.noBallot > 0 && vc === cycle && (decidedNow || st === 'pending-vote' || st === 'proposed')) {
+      var cast = null;
+      try { cast = JSON.parse(String(m.ballots == null ? '' : m.ballots)); } catch (e) { cast = null; }   // an unreadable cell is the count step's error, said there
+      if (cast && typeof cast === 'object' && !Array.isArray(cast)) {
+        var v = String(cast[office] == null ? '' : cast[office]).trim().toUpperCase();
+        if (v === '' || v === 'NO-CALL') { absent += cfg.noBallot; absentWhy.push('no ballot on ' + m.name + ' (' + signed(-cfg.noBallot) + ')'); }
+      }
+    }
+  }
+  if (council && cfg.idle > 0 && cfg.idleCycles > 0 && cfg.idleFrom > 0 && cycle - cfg.idleFrom >= cfg.idleCycles && !ownRecent && !ownLive) {
+    absent += cfg.idle; absentWhy.push('nothing brought to the floor in ' + cfg.idleCycles + ' Cycles (' + signed(-cfg.idle) + ')');
+  }
+  if ((council || seat.isMayor) && cfg.noShow > 0 && wakes && seat.popId && !wakes[seat.popId]) {
+    absent += cfg.noShow; absentWhy.push('no working day on record in Cycle ' + (cycle - 1) + ' (' + signed(-cfg.noShow) + ')');
+  }
+  if (absent > 0) {
+    var charged = cfg.cap > 0 ? Math.min(absent, cfg.cap) : absent;
+    out.delta -= charged;
+    out.reasons = out.reasons.concat(absentWhy);
+    if (charged < absent) out.reasons.push('not showing capped at ' + signed(-charged));
+  }
+  return out;
+}
+
 function getApprovalStateConfig_(ctx) {
   if (ctx && ctx._approvalStateConfig) return ctx._approvalStateConfig;
   var source = ctx && ctx.config;
@@ -435,6 +559,8 @@ function updateCivicApprovalRatings_(ctx) {
 
   var trackerSheet = ss.getSheetByName('Initiative_Tracker');
   var initiatives = [];
+  var motionRows = [];                                  // civic.51 M16
+  var motionConfig = getApprovalMotionConfig_(ctx);
 
   // engine.139 (G-PF34): this cycle's phase per initiative, handed to Phase 9
   // for the carry-forward so NEXT cycle can see what moved.
@@ -466,6 +592,9 @@ function updateCivicApprovalRatings_(ctx) {
       // its only drain is the losing clock's `stalled` -> `failed`.
       var tStage = findApprCol_(tHeaders, ['Stage']);
       var tType = findApprCol_(tHeaders, ['Type']);
+      var tVoteCycle = findApprCol_(tHeaders, ['VoteCycle']);         // civic.51 M16
+      var tProposedCycle = findApprCol_(tHeaders, ['ProposedCycle']);
+      var tBallots = findApprCol_(tHeaders, ['Ballots']);
 
       // engine.139 (G-PF34): last cycle's phase per initiative, for transition
       // detection. Gated on the carry-forward being EXACTLY one cycle old — a
@@ -483,7 +612,16 @@ function updateCivicApprovalRatings_(ctx) {
         // civic.51: a motion has no phase and no next-action clock — read here it
         // would score `silence` on its seat every Cycle. It moves a district through
         // its mold, not an office's approval.
-        if (tType !== -1 && String(tr[tType] == null ? '' : tr[tType]).trim().toLowerCase() === 'motion') continue;
+        // M16: what the seat did with it is read on its own (motionApprovalTerms_), after the count this fire.
+        if (tType !== -1 && String(tr[tType] == null ? '' : tr[tType]).trim().toLowerCase() === 'motion') {
+          if (motionConfig.on) motionRows.push({
+            id: tId !== -1 ? (tr[tId] || '').toString().trim() : '', name: initName,
+            status: tStatus !== -1 ? tr[tStatus] : '', voteCycle: tVoteCycle !== -1 ? tr[tVoteCycle] : '',
+            proposedCycle: tProposedCycle !== -1 ? tr[tProposedCycle] : '',
+            proposingOffice: tPropOffice !== -1 ? tr[tPropOffice] : '', ballots: tBallots !== -1 ? tr[tBallots] : ''
+          });
+          continue;
+        }
 
         var phase = tPhase !== -1 ? (tr[tPhase] || '').toString().trim().toLowerCase() : '';
         var nextRaw = tNext !== -1 ? tr[tNext] : '';
@@ -537,6 +675,14 @@ function updateCivicApprovalRatings_(ctx) {
   // ═══════════════════════════════════════════════════════════════════════════
 
   var occupiedPopIds = seedOccupiedPopIds_(ledgerData, iPopId, iStatus, iNotes);
+
+  // civic.51 M16: last Cycle's working days, read once and only when the size is set.
+  var workdayWakes = null;
+  if (motionConfig.on && motionConfig.noShow > 0) {
+    var intakeSheet = ss.getSheetByName('Reflection_Intake');
+    workdayWakes = intakeSheet ? civicWorkdayWakes_(intakeSheet.getDataRange().getValues(), cycle - 1) : null;
+    if (workdayWakes === null) Logger.log('updateCivicApprovalRatings_ civic.51: Reflection_Intake unavailable — no working-day term this Cycle');
+  }
 
   var changes = [];
   var approvalTriggers = [];
@@ -779,6 +925,15 @@ function updateCivicApprovalRatings_(ctx) {
         delta += scored.delta;
         reasons.push(init.name + ' ' + scored.reason);
       }
+    }
+
+    // civic.51 M16 — the seat's own record on the floor: an EVENT on top, like the old rows' motion.
+    if (motionConfig.on) {
+      var floorTerms = motionApprovalTerms_(motionRows, {
+        officeId: officeId, isMayor: isMayor, popId: iPopId !== -1 ? (row[iPopId] || '').toString().trim() : ''
+      }, cycle, motionConfig, S.civicMotionLanded || {}, workdayWakes);
+      delta += floorTerms.delta;
+      for (var ft = 0; ft < floorTerms.reasons.length; ft++) reasons.push(floorTerms.reasons[ft]);
     }
 
     // ─────────────────────────────────────────────────────────────────────

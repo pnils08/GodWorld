@@ -2,7 +2,7 @@
   "generated": "2026-12-01",
   "generator": "scripts/stubEngine.js",
   "filesScanned": 179,
-  "functionsMapped": 1812,
+  "functionsMapped": 1816,
   "sFields": {
     "absoluteCycle": {
       "writers": [
@@ -2351,6 +2351,15 @@
         "phase07-evening-media/mediaFeedbackEngine.js::applyNeighborhoodMediaEffects_",
         "phase08-v3-chicago/v3NeighborhoodWriter.js::hoodLabelMods_",
         "phase08-v3-chicago/v3NeighborhoodWriter.js::saveV3NeighborhoodMap_"
+      ]
+    },
+    "civicMotionLanded": {
+      "writers": [
+        "phase02-world-state/applyInitiativeImplementationEffects.js::applyInitiativeImplementationEffects_"
+      ],
+      "readers": [
+        "phase02-world-state/applyInitiativeImplementationEffects.js::applyInitiativeImplementationEffects_",
+        "phase05-citizens/updateCivicApprovalRatings.js::updateCivicApprovalRatings_"
       ]
     },
     "initiativeDisbursement": {
@@ -5383,6 +5392,18 @@
         "phase07-evening-media/mediaRoomIntake.js::processQuotedCitizens_"
       ]
     },
+    "Reflection_Intake": {
+      "writers": [
+        "phase05-citizens/updateCivicApprovalRatings.js::updateCivicApprovalRatings_",
+        "utilities/compressLifeHistory.js::compressLifeHistory_"
+      ],
+      "readers": [
+        "phase05-citizens/updateCivicApprovalRatings.js::updateCivicApprovalRatings_",
+        "utilities/compressLifeHistory.js::compressLifeHistory_",
+        "utilities/compressLifeHistory.js::getGriefConfig_",
+        "utilities/compressLifeHistory.js::readPendingReflections_"
+      ]
+    },
     "Story_Seed_Deck": {
       "writers": [
         "phase10-persistence/saveV3Seeds.js::saveV3Seeds_"
@@ -5489,16 +5510,6 @@
       "writers": [],
       "readers": [
         "utilities/citizenDerivation.js::economicParameters_"
-      ]
-    },
-    "Reflection_Intake": {
-      "writers": [
-        "utilities/compressLifeHistory.js::compressLifeHistory_"
-      ],
-      "readers": [
-        "utilities/compressLifeHistory.js::compressLifeHistory_",
-        "utilities/compressLifeHistory.js::getGriefConfig_",
-        "utilities/compressLifeHistory.js::readPendingReflections_"
       ]
     },
     "Dial_Pulse": {

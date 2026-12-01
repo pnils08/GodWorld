@@ -419,8 +419,8 @@
 - **getCivicTendDials_(ctx)**
 
 - **applyInitiativeImplementationEffects_(ctx)**
-  Reads: S.absoluteCycle, S.cycleId, S.initiativeDisbursement, S.initiativeImplementationEffects, S.initiativeImplementationTriggers, S.initiativeNeighborhoodEffects, S.previousCycleState, S.sentiment, S.sportsZones
-  Writes: S.initiativeDisbursement, S.initiativeHealthRelief, S.initiativeImplementationEffects, S.initiativeNeighborhoodEffects, S.initiativeRenewalCredits, S.initiativeSpend, S.sentiment, S.treasury
+  Reads: S.absoluteCycle, S.civicMotionLanded, S.cycleId, S.initiativeDisbursement, S.initiativeImplementationEffects, S.initiativeImplementationTriggers, S.initiativeNeighborhoodEffects, S.previousCycleState, S.sentiment, S.sportsZones
+  Writes: S.civicMotionLanded, S.initiativeDisbursement, S.initiativeHealthRelief, S.initiativeImplementationEffects, S.initiativeNeighborhoodEffects, S.initiativeRenewalCredits, S.initiativeSpend, S.sentiment, S.treasury
   Config: ctx.config.cycleCount, ctx.config.treasuryOpeningBalance, ctx.config.treasuryWeeklyAllocation
   Sheets: City_Treasury, Initiative_Tracker
 
@@ -2920,6 +2920,14 @@
 ### updateCivicApprovalRatings.js
 - **getApprovalCeilingConfig_(ctx)**
 
+- **getApprovalMotionConfig_(ctx)**
+
+- **centralWeekday_(instant)**
+
+- **civicWorkdayWakes_(values, week)**
+
+- **motionApprovalTerms_(motions, seat, cycle, cfg, landed, wakes)**
+
 - **getApprovalStateConfig_(ctx)**
 
 - **districtMoodLevel_(S, hoods, cfg)**
@@ -2950,10 +2958,10 @@
 - **applyApprovalCeilingRisk_(state, config, rng)**
 
 - **updateCivicApprovalRatings_(ctx)**
-  Reads: S.absoluteCycle, S.approvalCeilingEvents, S.approvalNeighborhoodEffects, S.civicCampaigns, S.cycleId, S.editionDomainBalance, S.neighborhoodState, S.officeDepartures, S.previousCycleState, S.storyHooks
+  Reads: S.absoluteCycle, S.approvalCeilingEvents, S.approvalNeighborhoodEffects, S.civicCampaigns, S.civicMotionLanded, S.cycleId, S.editionDomainBalance, S.neighborhoodState, S.officeDepartures, S.previousCycleState, S.storyHooks
   Writes: S.approvalCeilingEvents, S.approvalChanges, S.approvalHoodMoodEma, S.approvalNeighborhoodEffects, S.approvalTriggers, S.civicCampaigns, S.initiativePhases, S.officeDepartures, S.storyHooks
   Config: ctx.config.cycleCount
-  Sheets: Civic_Office_Ledger, Initiative_Tracker
+  Sheets: Civic_Office_Ledger, Initiative_Tracker, Reflection_Intake
   RNG: ctx.rng / safeRand_(ctx)
 
 - **isPerforming_(phase)**
@@ -4981,4 +4989,4 @@ _No top-level function declarations found (helper/constants file)._
 ---
 
 **Files scanned:** 179
-**Functions mapped:** 1812
+**Functions mapped:** 1816

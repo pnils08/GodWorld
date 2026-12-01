@@ -14,7 +14,7 @@
 
 ---
 
-**Files scanned:** 179 · **Functions mapped:** 1812 · **S.* fields:** 390 · **Sheets:** 65
+**Files scanned:** 179 · **Functions mapped:** 1816 · **S.* fields:** 391 · **Sheets:** 65
 
 ## S.* / ctx.summary reverse index
 
@@ -91,6 +91,7 @@
 | `S.civicLoadScore` | `phase06-analysis/applyCivicLoadIndicator.js::applyCivicLoadIndicator_` | `phase03-population/deriveDemographicDrift.js::deriveDemographicDrift_`, `phase06-analysis/applyShockMonitor.js::applyShockMonitor_`, `phase09-digest/applyCompressionDigestSummary.js::applyCompressedDigestSummary_`, `phase09-digest/finalizeCycleState.js::finalizeCycleState_`, `phase10-persistence/buildCyclePacket.js::buildCyclePacket_` | 1 | 5 |
 | `S.civicModeEventDetails` | `phase05-citizens/generateCivicModeEvents.js::generateCivicModeEvents_` | _(none)_ | 1 | 0 |
 | `S.civicModeEvents` | `phase05-citizens/generateCivicModeEvents.js::generateCivicModeEvents_` | _(none)_ | 1 | 0 |
+| `S.civicMotionLanded` | `phase02-world-state/applyInitiativeImplementationEffects.js::applyInitiativeImplementationEffects_` | `phase02-world-state/applyInitiativeImplementationEffects.js::applyInitiativeImplementationEffects_`, `phase05-citizens/updateCivicApprovalRatings.js::updateCivicApprovalRatings_` | 1 | 2 |
 | `S.civicOpenSlots` | `phase05-citizens/civicInitiativeEngine.js::publishCivicOpenSlots_` | `phase05-citizens/civicInitiativeEngine.js::publishCivicOpenSlots_`, `phase05-citizens/runCareerEngine.js::runCareerEngine_` | 1 | 2 |
 | `S.civicRoleDraws` | `phase05-citizens/runCivicRoleEngine.js::runCivicRoleEngine_` | _(none)_ | 1 | 0 |
 | `S.civicStageCohort` | `phase05-citizens/civicInitiativeEngine.js::freezeCivicStageCohort_` | `phase05-citizens/civicInitiativeEngine.js::civicStageCohortFor_` | 1 | 1 |
@@ -471,7 +472,7 @@ Sheet detection: `getSheetByName`, `queue*Intent_`, known sheet-name string + wr
 | `Neighborhood_Demographics` | _(none)_ | `phase05-citizens/civicInitiativeEngine.js::engineClockHold_`, `phase05-citizens/educationCareerEngine.js::checkSchoolQuality_`, `phase05-citizens/educationCareerEngine.js::updateMinorSchoolQuality_`, `utilities/ensureNeighborhoodDemographics.js::ensureNeighborhoodDemographicsSchema_`, `utilities/ensureNeighborhoodDemographics.js::getNeighborhoodDemographics_` | 0 | 5 |
 | `Neighborhood_Map` | `phase05-citizens/neighborhoodTrajectoryEngine.js::updateNeighborhoodTrajectories_` | `phase01-config/canonNeighborhoodLoader.js::loadCanonNeighborhoods_`, `phase02-world-state/loadNeighborhoodState.js::loadNeighborhoodState_`, `phase04-events/chaosCarsEngine.js::loadNeighborhoodNames_`, `phase04-events/chaosCarsEngine.test.js::reset`, `phase05-citizens/bondEngine.js::loadNeighborhoodsFromSheet_`, …(+8 more) | 1 | 13 |
 | `Oakland_Sports_Feed` | _(none)_ | `phase02-world-state/applySportsSeason.js::applySportsFeedTriggers_`, `phase02-world-state/applySportsSeason.js::deriveBaylightOpenings_`, `phase02-world-state/applySportsSeason.js::readOaklandFeedEntries_`, `utilities/diagnoseDashboardData.js::diagnoseDashboardData`, `utilities/setupSportsFeedValidation.js::setupOaklandFeedOnly`, …(+1 more) | 0 | 6 |
-| `Reflection_Intake` | `utilities/compressLifeHistory.js::compressLifeHistory_` | `utilities/compressLifeHistory.js::compressLifeHistory_`, `utilities/compressLifeHistory.js::getGriefConfig_`, `utilities/compressLifeHistory.js::readPendingReflections_` | 1 | 3 |
+| `Reflection_Intake` | `phase05-citizens/updateCivicApprovalRatings.js::updateCivicApprovalRatings_`, `utilities/compressLifeHistory.js::compressLifeHistory_` | `phase05-citizens/updateCivicApprovalRatings.js::updateCivicApprovalRatings_`, `utilities/compressLifeHistory.js::compressLifeHistory_`, `utilities/compressLifeHistory.js::getGriefConfig_`, `utilities/compressLifeHistory.js::readPendingReflections_` | 2 | 4 |
 | `Relationship_Bond_Ledger` | `utilities/ensureRelationshipBonds.js::ensureRelationshipBondLedgerSchema_` | `phase05-citizens/bondEngine.js::saveV3BondsToLedger_`, `utilities/ensureRelationshipBonds.js::ensureRelationshipBondLedgerSchema_` | 1 | 2 |
 | `Relationship_Bonds` | `utilities/ensureRelationshipBonds.js::ensureRelationshipBondsSchema_` | `phase05-citizens/bondEngine.js::diagnoseBondEngine`, `phase05-citizens/bondPersistence.js::loadRelationshipBonds_`, `phase05-citizens/bondPersistence.js::saveRelationshipBonds_`, `phase05-citizens/bondPersistence.js::upgradeBondSheetSchema_`, `phase05-citizens/citizenContextBuilder.js::diagnoseLedgerStructure`, …(+5 more) | 1 | 10 |
 | `Riley_Digest` | `phase01-config/godWorldEngine2.js::writeDigest_` | `phase01-config/godWorldEngine2.js::writeDigest_`, `phase06-analysis/applyPatternDetection.js::applyPatternDetection_`, `phase10-persistence/cycleExportAutomation.js::exportRileyDigest`, `phase10-persistence/cycleExportAutomation.js::formatMirrorEntry_` | 1 | 4 |

@@ -557,7 +557,20 @@ var CIVIC51_NUMBER_SEEDS = [
   ['hoodOwnNightlifeWeight', 1, 'civic.51 M11: how far a hood\'s NightlifeProfile follows its own nightlife against the hood mean, once the ramp is done (0 = the city number only, as before)', 0, 1, false],
   ['hoodOwnRampCycles', 4, 'civic.51 M11: Cycles the two weights take to come on from hoodOwnRampStartCycle (1 = at once)', 1, 52, true],
   ['hoodOwnRampStartCycle', 0, 'civic.51 M11: the first Cycle a hood\'s retail / nightlife read its own state; 0 = off, the row is written as before', 0, 100000, true],
-  ['hoodOwnRetailWeight', 1, 'civic.51 M11: how far a hood\'s RetailVitality follows its own retail against the hood mean, once the ramp is done (0 = the city number only, as before)', 0, 1, false]
+  ['hoodOwnRetailWeight', 1, 'civic.51 M11: how far a hood\'s RetailVitality follows its own retail against the hood mean, once the ramp is done (0 = the city number only, as before)', 0, 1, false],
+  // civic.51 M16 (builder 2026-12-01: "the bump , the drag and trying to improve their approval rating to keep their seat";
+  // "I pay for 9 districts, a mayor … to wake up and run my world , if they don't their approval rating should fall").
+  // Every size is seeded 0 = off: the approval step adds nothing until a row is set.
+  ['approvalAbsenceCap', 0, 'civic.51 M16: the most approval a seat can lose in one Cycle to not showing (no ballot + nothing brought + no working day, summed); 0 = no cap', 0, 20, true],
+  ['approvalIdle', 0, 'civic.51 M16: approval a council seat loses each Cycle it has brought no motion in approvalIdleCycles Cycles and has none on the floor or landing; 0 = off', 0, 10, true],
+  ['approvalIdleCycles', 0, 'civic.51 M16: Cycles without a motion of its own before a council seat reads as bringing nothing; 0 = off', 0, 52, true],
+  ['approvalIdleFromCycle', 0, 'civic.51 M16: the Cycle the floor opened — no seat is read as bringing nothing for weeks before it; 0 = never read', 0, 100000, true],
+  ['approvalMotionFailed', 0, 'civic.51 M16: approval the proposing seat loses the Cycle its motion fails the vote; 0 = off', 0, 10, true],
+  ['approvalMotionLanding', 0, 'civic.51 M16: approval the proposing seat gains (a pass) or loses (a fail) each Cycle its motion lands on its district at approvalMotionLandingFloor strength or more; 0 = off', 0, 10, true],
+  ['approvalMotionLandingFloor', 0, 'civic.51 M16: the landing strength (0-1, faded, the share paid included) under which a motion no longer moves its proposer\'s approval', 0, 1, false],
+  ['approvalMotionPassed', 0, 'civic.51 M16: approval the proposing seat gains the Cycle its motion passes the vote; 0 = off', 0, 10, true],
+  ['approvalNoBallot', 0, 'civic.51 M16: approval a council seat loses for each motion dated for this Cycle\'s vote that it cast no ballot on (an abstention is a ballot); 0 = off', 0, 10, true],
+  ['approvalNoShow', 0, 'civic.51 M16: approval the Mayor or a council seat loses for a Cycle with none of their words in the job on record on any day but the Sunday sitting; 0 = off', 0, 10, true]
 ];
 
 function ensureCivic51Config_(ss) {

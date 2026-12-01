@@ -3420,8 +3420,10 @@ function petitionGateSweep(root, cycle) {
       .map(l => { try { return JSON.parse(l); } catch (_) { return null; } }).filter(Boolean);
   })();
   if (!rows) { log('petition sweep: no beats Initiative_Tracker dump — skipped'); return { pending: 0, gated: 0 }; }
+  // civic.51: a motion is dated by the floor, never by a petition count
   const pending = rows.filter(r =>
-    String(r.Status || '').trim() === 'proposed' && !String(r.VoteCycle || '').trim());
+    String(r.Status || '').trim() === 'proposed' && !String(r.VoteCycle || '').trim() &&
+    String(r.Type || '').trim().toLowerCase() !== 'motion');
   if (!pending.length) { log('petition sweep: no petition-pending rows on the tracker'); return { pending: 0, gated: 0 }; }
 
   const petitions = require('./civicPetitions');
@@ -3507,6 +3509,7 @@ function callVoteSweep(root, cycle) {
   for (const [initId, m] of byInit) {
     const row = rows.find(r => String(r.InitiativeID || '') === initId);
     if (!row) { log('call-vote: ' + initId + ' not on the tracker dump — skipped (' + m.moveId + ')'); continue; }
+    if (String(row.Type || '').trim().toLowerCase() === 'motion') { log('call-vote: ' + initId + ' is a motion — the floor dates its vote; skipped (' + m.moveId + ')'); continue; }
     if (String(row.Status || '').trim() !== 'proposed' || String(row.VoteCycle || '').trim()) {
       log('call-vote: ' + initId + ' no longer petition-pending (Status=' + row.Status + ', VoteCycle=' + (row.VoteCycle || 'blank') + ') — skipped');
       continue;

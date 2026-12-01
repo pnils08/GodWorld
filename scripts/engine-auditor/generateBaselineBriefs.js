@@ -187,6 +187,8 @@ function generate(ctx, ailmentPatterns) {
   const inits = snapshot.Initiative_Tracker || [];
   inits.forEach((init, i) => {
     if (parseInt(init.VoteCycle, 10) !== cycle && parseInt(init.OverrideVoteCycle, 10) !== cycle) return;
+    // civic.51: a motion dated this fire whose vote was not held (too few ballots) is not a vote
+    if (String(init.Type == null ? '' : init.Type).trim().toLowerCase() === 'motion' && !/^(passed|failed)$/i.test(String(init.Status || '').trim())) return;
     const id = init.InitiativeID || init.Name;
     const hints = [];
     if (activeAilmentInitiatives.has(id)) hints.push('Initiative has an active ailment — vote reads as response');

@@ -117,7 +117,10 @@ function deriveTargetCycle() {
 function classifyInitiativeRow(row) {
   const id = row[INITIATIVE_ID_COL];
   const name = row.Name;
-  const critical = INITIATIVE_ENGINE_CRITICAL;
+  // civic.51: a motion carries no phase and no domain by design — its engine-critical
+  // cells are its Status, its hoods and its Mold.
+  const critical = String(row.Type == null ? '' : row.Type).trim().toLowerCase() === 'motion'
+    ? ['Status', 'AffectedNeighborhoods', 'Mold'] : INITIATIVE_ENGINE_CRITICAL;
   const missing = critical.filter(f => blank(row[f]));
 
   // Decision tree (first match wins) — §Placeholder Convention.

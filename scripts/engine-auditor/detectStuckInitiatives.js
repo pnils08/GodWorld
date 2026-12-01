@@ -194,6 +194,8 @@ function detect(ctx) {
     const row = rows[i];
     const id = row.InitiativeID || row.Name;
     if (!id) continue;
+    // civic.51: a motion waiting on its ballots is not a stuck phase (it has none)
+    if (String(row.Type == null ? '' : row.Type).trim().toLowerCase() === 'motion') continue;
     const phase = row.ImplementationPhase || '';
     const status = row.Status || '';
 

@@ -1,0 +1,34 @@
+fire 2 C120: 9 motion(s) landed
+  MAYOR-01 56→46 Δ-10 = terms -10 + level 0 ✓ | landing none ✓ | other M16 no working day -2 | old terms same ✓
+  D1 57→54 Δ-3 = terms -3 + level 0 ✓ | landing Rockridge Night Market at work in the district 1 ✓ | other M16 no working day -2 | old terms same ✓
+  D2 63→58 Δ-5 = terms -4 + level -1 ✓ | landing none ✓ | other M16 no working day -2 | old terms same ✓
+  D3 57→52 Δ-5 = terms -4 + level -1 ✓ | landing Downtown Homes at work in the district 1; West Oakland Homes at work in the district 1 ✓ | other M16 no working day -2 | old terms same ✓
+  D4 51→46 Δ-5 = terms -4 + level -1 ✓ | landing Glenview Pocket Park missed in the district -1; Laurel School Wing at work in the district 1 ✓ | other M16 no working day -2 | old terms same ✓
+  D5 50→47 Δ-3 = terms -3 + level 0 ✓ | landing Fruitvale Clinic at work in the district 1 ✓ | other M16 no working day -2 | old terms same ✓
+  D6 55→52 Δ-3 = terms -3 + level 0 ✓ | landing Grand Lake Homes missed in the district -1 ✓ | other M16 no working day -2 | old terms same ✓
+  D7 54→51 Δ-3 = terms -3 + level 0 ✓ | landing KONO Works missed in the district -1 ✓ | other M16 no working day -2 | old terms same ✓
+  D8 54→51 Δ-3 = terms -3 + level 0 ✓ | landing none ✓ | other M16 nothing brought -1; no working day -2 | old terms same ✓
+  D9 54→51 Δ-3 = terms -3 + level 0 ✓ | landing none ✓ | other M16 nothing brought -1; no working day -2 | old terms same ✓
+fire 3 C121: 9 motion(s) landed
+  MAYOR-01 46→37 Δ-9 = terms -10 + level 1 ✓ | landing none ✓ | other M16 no working day -2 | old terms same ✓
+  D1 54→51 Δ-3 = terms -3 + level 0 ✓ | landing Rockridge Night Market at work in the district 1 ✓ | other M16 no working day -2 | old terms same ✓
+  D2 58→54 Δ-4 = terms -4 + level 0 ✓ | landing none ✓ | other M16 no working day -2 | old terms same ✓
+  D3 52→48 Δ-4 = terms -4 + level 0 ✓ | landing Downtown Homes at work in the district 1; West Oakland Homes at work in the district 1 ✓ | other M16 no working day -2 | old terms same ✓
+  D4 46→42 Δ-4 = terms -4 + level 0 ✓ | landing Glenview Pocket Park missed in the district -1; Laurel School Wing at work in the district 1 ✓ | other M16 no working day -2 | old terms same ✓
+  D5 47→45 Δ-2 = terms -3 + level 1 ✓ | landing Fruitvale Clinic at work in the district 1 ✓ | other M16 no working day -2 | old terms same ✓
+  D6 52→50 Δ-2 = terms -3 + level 1 ✓ | landing Grand Lake Homes missed in the district -1 ✓ | other M16 no working day -2 | old terms same ✓
+  D7 51→49 Δ-2 = terms -3 + level 1 ✓ | landing KONO Works missed in the district -1 ✓ | other M16 no working day -2 | old terms same ✓
+  D8 51→48 Δ-3 = terms -3 + level 0 ✓ | landing none ✓ | other M16 nothing brought -1; no working day -2 | old terms same ✓
+  D9 51→48 Δ-3 = terms -3 + level 0 ✓ | landing none ✓ | other M16 nothing brought -1; no working day -2 | old terms same ✓
+fire 4 C122: 9 motion(s) landed
+  MAYOR-01 37→30 Δ-7 = terms -10 + level 3 ✓ | landing none ✓ | other M16 no working day -2 | old terms same ✓
+  D1 51→48 Δ-3 = terms -4 + level 1 ✓ | landing none ✓ | other M16 no working day -2 | old terms same ✓
+  D2 54→51 Δ-3 = terms -4 + level 1 ✓ | landing none ✓ | other M16 no working day -2 | old terms same ✓
+  D3 48→45 Δ-3 = terms -4 + level 1 ✓ | landing Downtown Homes at work in the district 1; West Oakland Homes at work in the district 1 ✓ | other M16 no working day -2 | old terms same ✓
+  D4 42→39 Δ-3 = terms -4 + level 1 ✓ | landing Glenview Pocket Park missed in the district -1; Laurel School Wing at work in the district 1 ✓ | other M16 no working day -2 | old terms same ✓
+  D5 45→44 Δ-1 = terms -3 + level 2 ✓ | landing Fruitvale Clinic at work in the district 1 ✓ | other M16 no working day -2 | old terms same ✓
+  D6 50→48 Δ-2 = terms -3 + level 1 ✓ | landing Grand Lake Homes missed in the district -1 ✓ | other M16 no working day -2 | old terms same ✓
+  D7 49→47 Δ-2 = terms -3 + level 1 ✓ | landing KONO Works missed in the district -1 ✓ | other M16 no working day -2 | old terms same ✓
+  D8 48→46 Δ-2 = terms -3 + level 1 ✓ | landing none ✓ | other M16 nothing brought -1; no working day -2 | old terms same ✓
+  D9 48→46 Δ-2 = terms -3 + level 1 ✓ | landing none ✓ | other M16 nothing brought -1; no working day -2 | old terms same ✓
+PASS: every seat, fires 2-4

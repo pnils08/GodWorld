@@ -261,6 +261,16 @@ Holes closed:
 
 His two calls left: what a housing pass leaves (no ledger holds homes); whether a seat may start a program like OARI (an eighth kind that stands at once).
 
+**M20 (1) built — `e1fa73d81`, five engine files on stage 97 (2026-12-01).** `civicStandStart_` / `civicStandingRow_` / `civicStandPhase_` in `engine94SheetContract.js`; callers in Phase 2 effects, Phase 4 `careJusticeOariHoods_`, Phase 5 `applyCivicStallEntry_` and approval. `scripts/civicStanding.test.js` 30 pass.
+- **Every engine reader and writer of a phase word, classed** (grep of `ImplementationPhase`, the four failing words and `initiativePhaseIntensity_(` over `phase*` and `utilities`, 2026-12-01):
+  - Covered (read the stand phase): `applyInitiativeImplementationEffects.js:660` (the one intensity read; health relief, the fund's grant slice, the spend and the transit slice all read the same variable), `careJusticeService.js:131`, the approval classing (`updateCivicApprovalRatings.js`).
+  - The one engine writer of a failing word: `civicInitiativeEngine.js:4821` (`applyCivicStallEntry_`) — skips a standing row under the switch.
+  - Left raw on purpose: the stage step (`civicStageRequirementWith_` — "nothing advances while the row is down") and revival (`civicReviveDecision_` — work on a stalled row gives it its phase back): that is how a row stalled before the switch gets its word back. Renewal eligibility reads the raw phase. The legacy reschedule (`:573`) is unstaged rows only. `householdFormationEngine.js:1583` writes `complete` when a fund's own money runs out — candidate (2)'s matter.
+- **The Node half in the spec is not needed.** The Sunday gate already refuses any phase write to a Funded / Standing / Delivering row (`applyTrackerUpdates.js:205-216`, civic.38 ruling 6), so the Mayor's gavel cannot stall a standing row; the gavel stalls in M19 were on unstaged rows (INIT-003, -007). With the stall clock skipped, no writer can put a failing word on a standing row once the switch is on. The dump filter is left as it is; packs are untouched.
+- **Rows it applies to on live today** (weekly dump, C118): INIT-001 (Standing, disbursement-active), -002 (Standing, dispatch-live), -005 (Delivering, operational), -010 (Standing, operational). None reads a failing word, and none carries a `PriorPhase`. Baylight (-006) has no Stage — it is not a standing row and is read as before.
+- **M16 landing fires checked from the record** (`compare6.js` / `compare6.out`, advisor 2026-12-01): at fires 2–4 every seat's change equals the sum of its own terms plus the level pull; each landing term equals proposer × logged strength (0.5 or more: +1 a pass, −1 a fail; the building at 0.296 gives none; the event's third fire at 0.467 gives none); every old term equals the sizes-0 run. The on-minus-off gap is not additive across fires because the existing level pull reads the seat's own level.
+
+
 Order: **(1)** a standing row reads its Stage, not a failing phase word — the vans, relief, grants, spend, hood effects, the stall clock, approval, and the Sunday gate's phase write (Node, gated on the same dial); **(2)** the weekly charge; **(3)** the stand-up and the ledger row. Bench proof of (1): INIT-002 with a planted `stalled` still deploys vans; off = today's world.
 
 **Builder rulings on M20's two calls, 2026-12-01 (verbatim):**
@@ -427,3 +437,4 @@ Tasks 2–7 below are superseded by M1–M10 where they overlap (3, 5, 6 wholly;
 - 2026-12-01 (engine-sheet) — fourth candidate's bench written in (M18 housing and building land; M16 exact at the vote fire; the seed-class fault found).
 - 2026-12-01 (engine-sheet) — his rulings on housing and programs, verbatim; the 'no ledger carries housing' claim corrected against Household_Ledger and the parcels plan.
 - 2026-12-01 (engine-sheet) — LIVE: PROD stage 97 @232, ten files at `d8be1e419`, every switch off. Fifth candidate's bench and the whole-run sizes written in.
+- 2026-12-01 (engine-sheet) — M20 (1) built (`e1fa73d81`); readers classed; the Node half found unnecessary (the Sunday gate already refuses a phase write to a staged row); M16 landing fires checked independently.

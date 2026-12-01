@@ -1,0 +1,30 @@
+◇ injected env (33) from ../.config/godworld/.env // tip: ⌘ suppress logs { quiet: true }
+{
+ "label": "c51m-m20-ten16-3",
+ "expect": 120,
+ "at": "2026-12-01T17:39:09.325Z",
+ "pre": {
+  "bench": 120,
+  "live": 118,
+  "ee": 10,
+  "rileyLast": 120,
+  "checkpoint": null
+ },
+ "wallS": 217,
+ "http": 200,
+ "resp": {
+  "ok": true,
+  "state": "done",
+  "ranMs": 212467,
+  "persistErrors": []
+ },
+ "post": {
+  "bench": 121,
+  "live": 118,
+  "ee": 10,
+  "rileyLast": 121,
+  "checkpoint": null
+ },
+ "newEE": [],
+ "verdict": "PASS"
+}

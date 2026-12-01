@@ -29,7 +29,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 
 | # | Item | State | Terminal | Pointer |
 |---|------|-------|----------|---------|
-| pipeline.122 | Pulse format + world read (builder 11-30): civic, sports, undocked, lives, culture, 4 open. Built, dry-walked. Read Sat 2026-12-05: the C118 nine | live-observing | research-build | [[../plans/2026-11-30-mags-picks-and-grades-that-teach]] |
+| pipeline.122 | Pulse paper order, world read, reporter line, seat board (builder 11-30): built. Read Sat 2026-12-05: the C118 nine, seat board; Mon 12-07: the line told | live-observing | research-build | [[../plans/2026-11-30-mags-picks-and-grades-that-teach]] |
 | pipeline.121 | Reporter tools + filing records (builder 11-29): 11 fixes live. Read Sun 2026-11-29 Ines logs; Sat 2026-12-05 C118 edition, no INTAKE | live-observing | research-build | [[../plans/2026-11-29-reporter-tools-and-filing-records]] |
 | engine.338 | A former player's next chapter: question wake is words-only (11-21). C118: not read by engine-sheet. Read C119 Sun 2026-12-06: Varek, Ramos wakes (C117 rows) | live-observing | research-build | [[../plans/2026-11-07-former-player-next-chapter]] |
 | research.32 | Organic: the builder's next talk with Mags and Vinnie reads the log. Four record lookups, Sonnet 5.5 on the direct key (builder 11-05); restarted 11-05 01:33 | live-observing | research-build | [[../plans/2026-11-05-discord-voices-lookups]] |

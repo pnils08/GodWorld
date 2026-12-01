@@ -607,6 +607,20 @@ console.log('Test 6: mergeStorylineLedger');
       S.usableSavedRead({ model: 'm', strength: 3, reach: 2 }, 'm') === false && S.usableSavedRead({ v: 1, model: 'm', strength: 9, reach: 2 }, 'm') === false && S.usableSavedRead(null, 'm') === false);
     assert('world read: an out-of-range reach reads 0, an unknown tells reads world', S.parseWorldRead('{"strength":1,"reach":5,"tells":"x"}').reach === 0 && S.parseWorldRead('{"strength":1,"tells":"x"}').tells === 'world');
     assert('narration: a self-score comment never reaches the narrator (agy F5)', !/SELF-SCORE/.test(S.narrationMaterial(['a'], { a: { sidecar: {}, text: 'Body.\n<!-- SELF-SCORE 4/4 -->' } })));
+    // the seat board and the reporter's line (builder 2026-11-30: both)
+    {
+      const rd = (strength, reach) => ({ strength, reach, who: ['A B'], how: 'Says so.' });
+      const b = S.seatBoard([{ cycle: 117, ranked: [{ stem: 'old', persona: 'x', byline: 'X' }], selected: [] },
+        { cycle: 118, ranked: [{ stem: 'h1', persona: 'hal', byline: 'Hal', read: rd(3, 3) }, { stem: 'h2', persona: 'hal', byline: 'Hal', read: rd(1, 1) }, { stem: 'k1', persona: 'kai', byline: 'Kai', read: rd(2, 0) }], selected: ['h1'], tools: { h1: 8, h2: 2 } }]);
+      assert('board: a Cycle with no world read is left off; seats sort by the newest reach', b.cycles.join() === '118' && b.seats === 2 && b.text.indexOf('| Hal |') < b.text.indexOf('| Kai |'));
+      assert('board: a seat line carries reach, life, tool calls and what ran', /\| Hal \| reach 2\.0 · life 2\.0 · calls 5\.0 · 1\/2 ran \|/.test(b.text) && /\| Kai \| reach 0\.0 · life 2\.0 · calls \? · 0\/1 ran \|/.test(b.text));
+      const D = require('./cron-desk-run');
+      const cur = { selected: ['h1'], slots: [{ slot: 'sports', stem: 'h1' }], ranked: [{ stem: 'h1', persona: 'hal', read: rd(3, 3) }, { stem: 'h2', persona: 'hal', read: rd(1, 1) }, { stem: 'k1', persona: 'kai', read: rd(2, 0) }] };
+      assert('reporter line: the strongest piece, its reason, both scores, and that it ran', /2 pieces/.test(D.saturdayReadLine(cur, 'hal')) && /"Says so\."/.test(D.saturdayReadLine(cur, 'hal')) && /life, 3 of 3/.test(D.saturdayReadLine(cur, 'hal')) && /It ran in the Pulse, the sports slot\./.test(D.saturdayReadLine(cur, 'hal')));
+      assert('reporter line: a seat that did not run is told so; a seat with no read, or a record from before the read, is told nothing',
+        /None of yours ran/.test(D.saturdayReadLine(cur, 'kai')) && D.saturdayReadLine(cur, 'nobody') === '' && D.saturdayReadLine({ ranked: [{ stem: 'o', persona: 'hal' }] }, 'hal') === '');
+      assert('reporter line: it gives no instruction', !/should|must|next time|plan this/i.test(D.saturdayReadLine(cur, 'hal')));
+    }
     assert('format: the paper stops at top, the digest still aboard', S.fillFormat(week, 2).selected.join() === 'ci1,dg');
     const long = 'x'.repeat(5000) + '\n## INTAKE\nNAMES: none';
     const m = S.narrationMaterial(['a', 'zz'], { a: { sidecar: { byline: 'Hal Richmond', desk: 'sports' }, text: long } });

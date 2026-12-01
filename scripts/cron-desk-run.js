@@ -1596,6 +1596,29 @@ function gradedLine(cs) {
 function gradeText(cs) {
   return cs.score + '/' + (cs.max || 4) + ' — ' + (cs.short || 'nothing fell short');
 }
+// pipeline.122 Task 5 (builder 2026-11-30: "I think it's both right , the reporter line and the board"): what
+// Saturday's desk read made of this seat's filings last Cycle, said once at the planning wake. It reports a result
+// and gives no instruction. Pure: the curation record in, one paragraph or '' out. A record written before the
+// world read (no `read` on its rows) says nothing.
+function saturdayReadLine(curation, persona) {
+  if (!curation || !persona || !Array.isArray(curation.ranked)) return '';
+  const mine = curation.ranked.filter(r => r && r.persona === persona && r.read && Number.isInteger(r.read.strength));
+  if (!mine.length) return '';
+  const best = mine.slice().sort((x, y) => (y.read.strength * 10 + (y.read.reach || 0)) - (x.read.strength * 10 + (x.read.reach || 0)))[0];
+  const printed = new Set(curation.selected || []);
+  const slot = ((curation.slots || []).find(x => x.stem === best.stem) || {}).slot;
+  const ran = printed.has(best.stem) ? 'It ran in the Pulse' + (slot && slot !== 'open' ? ', the ' + slot + ' slot' : '') + '.'
+    : mine.some(r => printed.has(r.stem)) ? 'It did not run in the Pulse; another of yours did.'
+    : 'None of yours ran in the Pulse.';
+  const who = (best.read.who || []).filter(Boolean).slice(0, 3).join(', ');
+  const how = String(best.read.how || '').trim();
+  return 'Saturday\'s desk read of what you filed last Cycle (' + mine.length + (mine.length === 1 ? ' piece' : ' pieces') + '). ' +
+    (mine.length === 1 ? 'Your piece' : 'The one that read strongest') + (who ? ', on ' + who : '') + ': ' +
+    (how ? '"' + how.replace(/"/g, "'") + '" ' : '') +
+    'Read as a life, ' + best.read.strength + ' of 3. Reach into the city\'s past, ' + (best.read.reach || 0) +
+    ' of 3 (0 is this moment only, 3 is a long arc tied to now). ' + ran;
+}
+
 function lastGradedLine(posts, persona) {
   // pipeline.80: a rerun in the same Cycle upserts the same page key and Supermemory appends
   // ("old\n\n---\n\nnew") — the newest grade is the LAST graded line in the newest doc.
@@ -2321,6 +2344,14 @@ async function runAngle(assign) {
           } else log('reward loop: no graded line on the page yet');
         } catch (e) { log('reward loop grade read failed (non-fatal): ' + e.message); }
       }
+    }
+    // pipeline.122 Task 5: every seat with a persona hears Saturday's read of its last Cycle. Not in a test shell.
+    if (PACKET_ACTIVE && !TEST_SHELL && ACTIVE_WAKE_PACKAGE && ACTIVE_WAKE_PACKAGE.persona) {
+      try {
+        const line = saturdayReadLine(readJson(path.join(ROOT, 'output', 'edition_curation_c' + (Number(cycle) - 1) + '.json')), ACTIVE_WAKE_PACKAGE.persona);
+        if (line) { ask += '\n\n' + line; log('saturday read told: ' + line); }
+        else log('saturday read: nothing for this seat from c' + (Number(cycle) - 1));
+      } catch (e) { log('saturday read line failed (non-fatal): ' + e.message); }
     }
     log('asking ' + asker.name + ' (' + asker.popid + ') ' +
       (PACKET_ACTIVE ? 'for a typed reporter plan...' : 'what smells off...'));
@@ -4127,6 +4158,7 @@ if (require.main === module) {
 }
 
 module.exports = {
+  saturdayReadLine, // pipeline.122 Task 5
   cityWeekLines, // pipeline.111 test shell
   undockedRecordLines, // pipeline.121: the weekly digest's W1 record
   requireUnspentArtifact, // pipeline.87

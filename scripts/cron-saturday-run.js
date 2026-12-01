@@ -1568,6 +1568,46 @@ async function worldReads(cycle, entries) {
 // both can also take an open one. UNDOCKED's slot is the weekly digest whenever it is
 // eligible (builder 2026-10-18: the digest is where every pilot is a subject, and print is their only door to usage),
 // else the best daily.
+// The seat board (builder 2026-11-30: "the reporter line and the board , that way both sides bare fruits"). One line
+// per seat per Cycle from records that already exist: how its pieces read as lives, how far they reach into the
+// city's past, how many tool calls went into writing them, how many printed. A seat built right reads steady; a seat
+// flat at "this moment only" or swinging week to week is a seat whose wake instructions get looked at. Pure.
+function seatBoard(weeks) {
+  const seats = {}; const cycles = [];
+  for (const w of (weeks || [])) {
+    const rows = (w.ranked || []).filter(r => r && r.read && Number.isInteger(r.read.strength));
+    if (!rows.length) continue;
+    cycles.push(w.cycle);
+    const printed = new Set(w.selected || []);
+    for (const r of rows) {
+      const key = r.persona || r.byline || r.stem;
+      const c = (seats[key] || (seats[key] = { name: r.byline || key, by: {} })).by[w.cycle] || (seats[key].by[w.cycle] = { n: 0, life: 0, reach: 0, calls: 0, callsN: 0, printed: 0 });
+      c.n++; c.life += r.read.strength; c.reach += r.read.reach || 0; if (printed.has(r.stem)) c.printed++;
+      const t = (w.tools || {})[r.stem]; if (Number.isInteger(t)) { c.calls += t; c.callsN++; }
+    }
+  }
+  const one = x => (Math.round(x * 10) / 10).toFixed(1);
+  const cell = c => !c ? '—' : 'reach ' + one(c.reach / c.n) + ' · life ' + one(c.life / c.n) + ' · calls ' + (c.callsN ? one(c.calls / c.callsN) : '?') + ' · ' + c.printed + '/' + c.n + ' ran';
+  const last = cycles[cycles.length - 1];
+  const reachOf = s => { const c = s.by[last]; return c ? c.reach / c.n : -1; };
+  const names = Object.keys(seats).sort((x, y) => reachOf(seats[y]) - reachOf(seats[x]) || seats[x].name.localeCompare(seats[y].name));
+  const lines = ['# Seat board', '', 'Each cell: average reach into the city\'s past (0 this moment only, 3 a long arc tied to now), average read as a life (0-3), average tool calls while writing, pieces that ran in the Pulse. Sorted by the newest Cycle\'s reach.', '',
+    '| Seat | ' + cycles.map(c => 'C' + c).join(' | ') + ' |', '|---|' + cycles.map(() => '---|').join('')];
+  for (const k of names) lines.push('| ' + seats[k].name + ' | ' + cycles.map(c => cell(seats[k].by[c])).join(' | ') + ' |');
+  return { cycles, seats: names.length, text: lines.join('\n') + '\n' };
+}
+// Every Cycle whose curation record carries the world read, oldest first, with each piece's tool-call count.
+function writeSeatBoard() {
+  const out = path.join(ROOT, 'output');
+  const weeks = fs.readdirSync(out).map(f => (f.match(/^edition_curation_c(\d+)\.json$/) || [])[1]).filter(Boolean).map(Number).sort((x, y) => x - y)
+    .map(c => { const j = readJsonSafe(path.join(out, 'edition_curation_c' + c + '.json')) || {}; const tools = {};
+      for (const r of (j.ranked || [])) { const w = readJsonSafe(path.join(out, 'cron-compare', r.stem + '.wake.json')); if (w && Number.isInteger(w.toolCalls)) tools[r.stem] = w.toolCalls; }
+      return { cycle: c, ranked: j.ranked, selected: j.selected, tools }; });
+  const b = seatBoard(weeks);
+  if (b.cycles.length) fs.writeFileSync(path.join(out, 'seat_board.md'), b.text);
+  return b;
+}
+
 const LIVES_PERSONA = 'tamsin-pruitt';
 const PULSE_FORMAT = [
   { slot: 'civic', match: r => r.desk === 'civic' || r.desk === 'business' },
@@ -1659,6 +1699,8 @@ async function stepCurate(cycle) {
   fs.writeFileSync(p, JSON.stringify(out, null, 2));
   for (const r of ranked) console.log((slotOf[r.stem] ? '  PRINT ' + slotOf[r.stem].padEnd(9) : '        ' + ' '.repeat(9)) + (r.read ? r.read.strength + '/3 reach ' + r.read.reach : 'unread     ') + '  ' + r.stem);
   console.log(selected.length + ' selected of ' + set.length + ' staged (' + excluded + ' canon-violation excluded) → ' + path.relative(ROOT, p));
+  try { const b = writeSeatBoard(); console.log('seat board: ' + b.seats + ' seats over ' + b.cycles.length + ' Cycle(s) → output/seat_board.md'); }
+  catch (e) { console.log('  [warn] seat board not written (non-fatal): ' + e.message); }
   return out;
 }
 
@@ -2049,4 +2091,4 @@ module.exports = { editionBody, writePrintedReporterRows, bylinePublishedRows, b
   attachStorylines, storylineAttachNames, stepAttach, commitAttaches, loadStorylineRegistryStrict, checkStorylineRegistry, primarySlug,
   isCodeRenderedBrief, stagedGrade, bylinePublishedRows, bylineResolves,
   auditOne, auditPrompt, loadLedgerProfiles, worldSummaryText, livedEventsGroundTruth, livedDumpDir, deskSystem, crossoverCitizens, printedCrossovers, reserveDigestSeat, undockedGroundTruth, crossoverBonus, crossoverBlock, undockedBoardCandidates, NARRATOR_CHARGE, curationScore,
-  parseWorldRead, worldReadScore, usableSavedRead, fillFormat, narrationMaterial, PULSE_FORMAT, WORLD_READ_CHARGE, stepCurate };
+  parseWorldRead, worldReadScore, usableSavedRead, fillFormat, seatBoard, narrationMaterial, PULSE_FORMAT, WORLD_READ_CHARGE, stepCurate };

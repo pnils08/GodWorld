@@ -263,6 +263,15 @@ His two calls left: what a housing pass leaves (no ledger holds homes); whether 
 
 Order: **(1)** a standing row reads its Stage, not a failing phase word — the vans, relief, grants, spend, hood effects, the stall clock, approval, and the Sunday gate's phase write (Node, gated on the same dial); **(2)** the weekly charge; **(3)** the stand-up and the ledger row. Bench proof of (1): INIT-002 with a planted `stalled` still deploys vans; off = today's world.
 
+**Builder rulings on M20's two calls, 2026-12-01 (verbatim):**
+
+> "1. I'm not sure this is true and we literally have a household ledger , but the plan is to make houses and apartments have addresses attached to plot parcels on world -view
+> 2. Yes it can but would be more complicated then a evening event ,"
+
+- **1 — he is right and the claim I passed on was wrong as stated.** The planner's "no ledger carries housing" was not checked before it reached him. Household_Ledger (960 rows, 704 active) holds every tracked household's home: its `Neighborhood`, `HousingType` (761 rented, 199 owned), `MonthlyRent`, `HousingCost`. What does not exist is an empty home: a home is on the ledger once a household lives in it. The plan he names is `docs/plans/2026-11-15-parcels-on-the-ledger.md` (ROLLOUT `engine.345`, research-build, waiting on his address example and go): a `Parcels` tab, one row a lot, with `Kind` (house, plain building …), `Units` and `Address`, and `ParcelID` on both ledgers; "the engine hands out and frees parcels when a household forms, moves, buys or dissolves".
+  - So a housing pass leaves homes in two steps. **Now:** it eases its hood's HousingPressure while it is built (M18, benched) — a stock, so the ease stays after the build — and the households that form in or move to that hood afterwards are the homes filled, each on the Household_Ledger. Its tracker row stands and states its homes; no weekly charge (homes pay rent and property tax). **When the Parcels tab exists:** the pass adds that many units of parcel to its hood, and the engine's hand-out fills them. That second step is written here as owed to `engine.345`'s build, not built in this job.
+- **2 — an eighth kind, `program`.** It stands at once (nothing to build), costs the city every Cycle, and gives what its stand row states. My reading of "more complicated then a evening event": it is the heavier ask — a price at the vote and a weekly charge for good — not a different vote rule; and a program whose service is its own machinery (OARI's vans are a chaos-car vehicle wired to one row) needs that wiring built per program. Neither a second vote rule nor a new vehicle is built without his word.
+
 What it changes: a passed motion as built is a fading bump that ends in `resolved`. He rules that a pass leaves a thing in the world — a program that stays and is paid for every Cycle, or a place that is built, goes on the ledger, stands in its hood and is drawn on the map — and that the record says what it gives the sim and for how long. M19 (the old rows) is the same question from the other end: OARI, the health center and Baylight are the first three such things.
 
 **Before a PROD push of the fourth candidate, checked 2026-12-01 (advisor):**
@@ -411,3 +420,4 @@ Tasks 2–7 below are superseded by M1–M10 where they overlap (3, 5, 6 wholly;
 - 2026-12-01 (engine-sheet) — M20 planner report filed and pointed; three claims checked at the line.
 - 2026-12-01 (engine-sheet) — M20 build spec: his words mapped to four of six calls; three holes closed (short money, the 09-21 upkeep rulings kept, stated channels per kind); order of three candidates.
 - 2026-12-01 (engine-sheet) — fourth candidate's bench written in (M18 housing and building land; M16 exact at the vote fire; the seed-class fault found).
+- 2026-12-01 (engine-sheet) — his rulings on housing and programs, verbatim; the 'no ledger carries housing' claim corrected against Household_Ledger and the parcels plan.

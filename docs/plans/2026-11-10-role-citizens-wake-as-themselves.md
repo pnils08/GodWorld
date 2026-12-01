@@ -43,7 +43,7 @@ pointers:
 | 8 | A position written as an outcome (D8, D5, Okoro); a closed project woken as open (INIT-003, INIT-006) | es | reverted 11-13 — waits on the tracker repair |
 | 9 | Boot review: what each wake loads, then the template for each type. No model run without the builder's word | es | templates marked garbage 2026-11-18; kept: the data search ([[../research/2026-11-13-boot-templates-test-runs]] §Worker data map, [[../reference/AGENT_BOOT_TEMPLATES]] §3.1–3.2, [[../research/2026-11-15-worker-records-all-tabs]], [[../research/2026-11-17-reporter-records-roster]]) |
 | 10 | The police chief's weekday wake onto the worker template | es | done — worker model 2026-11-14, lean 2026-11-17, approved; owed: read his first live lean record (Thu 11-19 05:45) |
-| 11 | A council seat's wake onto the worker / reporter mold | es | **hold lifted by the builder 2026-12-01** — not started; changelog 2026-12-01 |
+| 11 | A council seat's wake onto the worker / reporter mold | es | **hold lifted by the builder 2026-12-01** — not started; §Task 11 — the council |
 
 ### Task 9 by wake type
 
@@ -69,6 +69,15 @@ pointers:
 - Every reporter can call any of the 14 workers (no caller exists yet) and gets the lookup tool.
 - Each reporter writes on their beat's days.
 
+### Task 11 — the council, hold lifted 2026-12-01
+
+Builder, on the one-seat draft put to him in civic.51 (plan `2026-11-27-initiatives-propose-vote-pass-fail` §M17): "Correct the council crons will all need a rewrite and to follow the molds of recently completed media and worker crons, however what they need in the "work" wakes as council I'm not sure, we want them to know Their seat , the job , their tools , we want to instruct not puppet , whether this context should take that work I'll leave up to you".
+
+- **Read:** the nine seats (the Mayor's with them) are rewritten on the mold the workers and reporters now wake on — who they are off the sheet, one job sentence, a lean pack of this Cycle, the full record behind tools, the task last, a pass allowed (the worker wake's `buildWake`; the reporter seat files of pipeline.111). Never their words, vote or proposal. What a council *work* wake holds is the build's to work out from code and show him as a result.
+- **The draft he answered "Correct" to (District 5, Janae Rivers):** purpose — hold the district, grow it, meet what its people need, answer for it; approval is the judgment. Handed short — the district's hood lines, the seat's approval and what moved it, the city balance, the floor, what stands in the district and its weekly cost. Behind tools — district people / businesses / streets, a worker's numbers, the kinds with price and effect. Moves — propose, vote, pass.
+- **Before any build:** read why the first council template was removed 2026-11-16 (§Reviews reconciled, the codex seat-template review) — a rejected approach is not rebuilt; read the civic cron for what the Sunday hearing and weekday datawake do today and what reads their outputs; the floor step (civic.51) is where a seat's vote already lands.
+- **Carried by** a fresh engine-sheet session, not the civic.51 build session (that context was past one compaction). Nothing live without his word; one seat on the sandbox first; the spend unlock is his.
+
 ## Acceptance
 
 1. After Tue 2026-11-10 20:18, every club citizen the C115 feed names has a `work` doc for C115 on their page — proven by page read. **Met.**
@@ -86,6 +95,8 @@ pointers:
 | Council seat template | codex | [[../for-claude-review/2026-11-15-codex-seat-template-review]] | HOLD — findings folded; the build was removed |
 
 ## Changelog
+
+- 2026-12-01 (engine-sheet) — Council hold lifted by the builder: nine seats onto the worker / reporter mold (§Task 11 — the council). Not started.
 
 - 2026-11-25 (research-build) — The media half moved to [[2026-11-21-reporters-wake-as-themselves]] (22 of 28 reporter seats on seat files, §State of the work there); council (Task 11) comes after media.
 

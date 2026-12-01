@@ -86,6 +86,13 @@ One timeline, on the wakes and the one write that already exist:
 
 That is his three steps as he gave them: Cycle 1 propose, Cycle 2 vote, Cycle 3 what was decided.
 
+**Builder 2026-11-30, on the flow and the seven:** "Sure we can try that as what we have I'm not sure it doing much , how things affect their district once passed likely needs molds that represents the  categories perhaps , School, Housing , Shopping, New buildings, New parks  City events  Etc , just an idea so the ripple effect is known , if this passes expect this , if this fails expect this?"
+
+**Molds as they exist today (read 2026-11-30)** — two sets, both keyed to the old program categories:
+- At the vote: `applyNeighborhoodRipple_` (`civicInitiativeEngine.js:1974-2100`) — nine molds (health, transit, economic, housing, safety, environment, sports, education, general), each with a pass set, a fail set at −0.6, and a run of 8–15 Cycles that fades. C118 log: "Commercial Stabilization for Grand Lake → economic ripple (positive) affecting 1 neighborhoods for 15 cycles". Its weekly application (`applyActiveInitiativeRipples_`) adds to the CITY's sentiment / retail / nightlife, not the named hood; the per-hood reader was deleted unwired (engine.93 Task 7 note in the file). Correction to the dig above: a pass does give something at once — to the city, not the district.
+- By phase: `DOMAIN_EFFECTS` (`applyInitiativeImplementationEffects.js:372-401`) — nine sets, these do land on the hood, sized by the phase label.
+- Numbers a hood carries that a mold can name: Sentiment, RetailVitality, CrimeIndex, NoiseIndex, EventAttractiveness, HousingPressure, nightlife; on the effects bus also traffic, publicSpaces, communityEngagement, schoolQuality.
+
 **Every place the vote counter runs** (`civicInitiativeEngine.js`): the weekly vote `:546` (council, or the school board for education rows), the renewal vote `:796`, the override `:704` (its own counter, `:2959`), the veto roll `:605`, and the hand-run menu vote `manualRunVote` `:2450` (`:2591, 2597`). Ballots have to be read at each, or the path removed.
 
 **His to rule — the recommendation is first**
@@ -164,3 +171,4 @@ Not in this flow, to rule after it runs: what leaves a place behind (a concert h
 - 2026-11-30 (engine-sheet) — builder direction recorded verbatim; this plan is the one council job on one terminal. Inputs listed, not reconciled.
 - 2026-11-30 (engine-sheet) — Task 1 map drafted to `output/cityhall_takeout_map_c118.md`; three of its claims checked at the line, the rest unchecked.
 - 2026-11-30 (engine-sheet) — the dig written in (vote, timing, effects, proposals — each read at the line or in the C118 record) and the connected flow proposed with seven rulings for the builder. Nothing built.
+- 2026-11-30 (engine-sheet) — builder's go to try the connected flow and his mold idea recorded verbatim; the two existing mold sets read (the vote-time one lands on the city, not the hood).

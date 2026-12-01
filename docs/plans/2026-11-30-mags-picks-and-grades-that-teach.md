@@ -3,7 +3,7 @@ title: Mags Picks, Grades That Teach Plan
 created: 2026-11-30
 updated: 2026-11-30
 type: plan
-tags: [pipeline, media, mags, draft]
+tags: [pipeline, media, mags, active]
 sources:
   - scripts/cron-saturday-run.js:143-155 (stagedGrade), :1391-1409 (curationScore, primarySlug), :1433-1482 (crossovers), :1492-1541 (stepCurate), :1568-1591 (stepNarrate)
   - scripts/cron-rhea-gate.js:309-358 (contract score — three yes/no)
@@ -124,25 +124,30 @@ C116 by the same fill: Angela Reyes, Tanya Cruz, Nia Rook, Tamsin Pruitt, Kai Ma
 
 ## Tasks
 
+Rewritten 2026-11-30 for the format; the first table (point table, Mags's pick) is superseded by the builder's words above and kept in git.
+
 | # | Task | Owner | Status |
 |---|------|-------|--------|
-| 0 | Grader purpose trued to each seat file: one source for the job a seat has and the job it is graded on; all 28 compared, Ines first | rb | not started — waits on the builder's go |
-| 1 | Point table: storyline, accurate and crossover points out; unique-citizen points and short penalty in, dials in config; explicit tie-break. `cron-saturday-run.js` `curationScore` / `stepCurate`; replay C115–C117 from a scratch script (never `--step curate` on a published week: it rewrites the record) | rb | not started — waits on Q1, Q2 |
-| 2 | Mags picks: full-text read of the eligible set, nine + reasons, validated, loud fallback to points; `edition_curation` records pick, reasons and whether the fallback ran | rb | not started — waits on Q4, Q5 |
-| 3 | Narrator reads the full text of the nine (the 2,400-char cut out) | rb | not started |
-| 4 | Grade record carries words / citizens / unique / new / quotes beside the 0–3 score; grade line on the page says them | rb | not started — waits on Q3 |
-| 5 | Seat-file seats read their last grade at the morning wake | rb | not started — waits on Q3 |
-| 6 | Daily read: Mags reads the day's filings after the 18:15 write wake; her line per piece to the reporter's page; Saturday pick reads her week | rb | not started — waits on Q6 |
-| 7 | Tests for each; advisor, then one codex diff review; first live read Sat 2026-12-05 (C118 edition) | rb | not started |
+| 1 | The world read: one judge call per eligible piece (the charge read over C116–C117), cached by article hash in `output/world_reads_c<N>.json`; a failed read ranks last, no read at all falls back to grade then length with a log and a Discord line. `cron-saturday-run.js` `worldReads` / `parseWorldRead` | rb | built 2026-11-30 `f1ea3747f` — first live Sat 2026-12-05 |
+| 2 | The format: civic, sports, undocked (the weekly digest when eligible, builder 10-18), lives, culture, four open; one slot per reporter; explicit tie-break (length, then stem). `fillFormat`, `PULSE_FORMAT`, `stepCurate` | rb | built 2026-11-30 `f1ea3747f` |
+| 3 | The narrator reads the nine in full; `freezeModelFitInputs.js` reads the same function | rb | built 2026-11-30 `f1ea3747f` |
+| 4 | Assertions for 1–3 in the Saturday run's suite | rb | drafted in session, not in the file: the guard holds suite writes and runs for the builder's unlock |
+| 5 | The reporter reads their world read at the morning wake (all 28 seats); exact words to the builder first | rb | not started — his word on the line |
+| 6 | Grader purpose trued to each seat file (Ines's 11-24 seat is graded on the seat before it); all 28 compared | rb | not started — his go |
+| 7 | One codex diff review of Tasks 1–3 | rb | not started |
+| — | Mags picks the nine herself | — | parked by the builder's format words 11-30 ("maybe its about running a format"); the format fills on the read |
+| — | Daily read | — | parked with it |
 
-Build note: the crons run from the working tree (weekday 18:15 write + gate, 18:50 daily ingest, Sat 16:00). An edit to `cron-desk-run.js`, `cron-rhea-gate.js`, `cron-desk-writer.js` or `cron-saturday-run.js` is live at the next fire whether or not it is committed.
+Build note: the crons run from the working tree; `cron-saturday-run.js` also runs `--step daily` weekdays 18:50. The file was load-checked after each edit.
 
 ## Acceptance
 
-1. The Saturday record names nine picks with Mags's reason for each, and the fallback flag is false — proven by the C118 edition, Sat 2026-12-05.
-2. No two eligible pieces are separated by filename order — proven by the replay and the test.
-3. A seat-file reporter's morning wake log shows its last grade read — proven by the first weekday wake after Task 5.
-4. A piece under the floor carries fewer points than the same piece over it; a citizen carried by two pieces earns neither piece a point — proven by tests.
+1. The C118 edition's record names nine slots (five named, four open), no reporter twice while another was unseated, `worldRead.fallback` false — proven by `output/edition_curation_c118.json`, Sat 2026-12-05.
+2. A sports piece and an Ines piece hold slots when they are eligible — proven by the same record, read against his calibration.
+3. The Pulse column draws on the back half of a piece — proven by reading `output/cycle_pulse_c118.md` against the nine.
+4. A re-run of the step spends nothing and returns the same nine — proven 2026-11-30 by the dry walk (second pass 0 model calls).
+
+Proven 2026-11-30 without a live run: `stepCurate` walked end to end over C117's staged set with every write redirected to the scratchpad and the model and Discord stubbed — reads returned (29 pieces, the nine as tabled), every fifth answer unreadable (retry recovers, same nine), network down (fallback order, one Discord line), second pass (0 calls, cache). Judge stability: two paid passes of the same charge agreed on 52 of 59 scores and on 17 of 18 slots.
 
 ## Reviews reconciled
 
@@ -178,16 +183,15 @@ Build note: the crons run from the working tree (weekday 18:15 write + gate, 18:
 
 ## Open questions
 
-- Q1 — "unique citizen": a citizen no other piece carried this week, or one the paper has never covered, or both (the replay's variant B)? Blocks Task 1.
-- Q2 — the short-piece floor: 23 seats are "evidence-bounded" with no number, and a cron may pass rather than pad (builder 2026-11-10). One newsroom floor, or the seat's own? Sports names the same players every week and earns no unique points: is that the intent? Blocks Task 1.
-- Q3 — the words a reporter reads. Today (5 seats): "Your last piece came back from the desk graded 3/3 — nothing fell short. Plan this one so it does what the contract asks." Proposed (all seats): "Your last piece came back from the desk graded 3/3 — <what fell short or carried>. 905 words. Six citizens in it; nobody else in the paper carried them this week." No planning sentence. Blocks Tasks 4, 5.
-- Q4 — one slot per reporter and a seat per desk: Mags's call inside her pick, or hard lines in code? Blocks Task 2.
-- Q5 — Mags's persona on the pick and the column is pipeline.100 Task 3 (engine-sheet, not started). This job takes that task, or waits on it. Blocks Task 2.
-- Q6 — daily read: build now with Tasks 1–5, or after the first Saturday of Mags picking? Estimated under a dollar a week on Sonnet. Blocks Task 6.
-- research.29: the Move 5 curation bonus (builder 2026-10-16) is superseded by 11-30; the row's text is trued when Task 1 lands.
+- "life journal" is built as the Lives page (Tamsin Pruitt, `LIVES_PERSONA`); if he meant Ines's Voices page it is a one-line change.
+- The reporter's line (Task 5) and the grader purposes (Task 6) wait on him; until Task 6 Ines's page still receives 1/3 and 2/3 grades against her old seat.
+- The charge shipped is the one that filled the tables he saw. A version that shows the judge sports pieces as the reference was proposed and not run.
+- Why the city seats live in the Cycle (their sources stop at it) is a separate job; no row opened.
+- research.29: the Move 5 curation bonus (builder 2026-10-16) no longer orders anything; the narrator's crossing block stays. Row text trued at the session close.
 
 ## Changelog
 
+- 2026-11-30 (research-build) — Builder: "Ok anything is better than what we have now". Built Tasks 1–3: world read (cached, fail-soft), the nine-slot format, full-text narration. Dry walk of the real step over C117 in four modes; suite assertions held by the guard. First live Sat 2026-12-05.
 - 2026-11-30 (research-build) — Builder's format: civic, sports, undocked, life journal, culture, then four open on score. Filled for C116 and C117 from the second read; C117 seats Hal, Ines and Raines, all unprinted that week.
 - 2026-11-30 (research-build) — Builder: sports is submerged in the world, the others in the Cycle. Read: a sports seat opens a career dossier; city seats get this Cycle's interviews and sheets. The grade's question becomes world-or-Cycle; the sources are a separate job.
 - 2026-11-30 (research-build) — Builder: sports is the bar. Read the three stat pieces: careers read across seasons and earlier coverage; the judge's "box scores" was wrong. Second read lifts Raines to 3 but only levels sports with culture. Next: sports pieces as the judge's reference.

@@ -44,5 +44,27 @@ assertEq('null blank', blank(null), true);
 assertEq('value not blank', blank('x'), false);
 assertEq('zero not blank', blank(0), false);
 
+// civic.51 — a tracker that holds motion rows, one in every state the engine leaves a motion in (the lapse included)
+console.log('Test 2: motion rows, every state');
+{
+  const motion = (status, over) => Object.assign({ InitiativeID: 'INIT-901', Name: 'Night Market', Type: 'motion', Status: status, VoteCycle: 119,
+    ImplementationPhase: '', PolicyDomain: '', AffectedNeighborhoods: 'Rockridge', Mold: 'event', Outcome: '' }, over || {});
+  for (const st of ['proposed', 'pending-vote', 'passed', 'failed', 'resolved'])
+    assertEq('a ' + st + ' motion with no phase and no domain → real', classifyInitiativeRow(motion(st)).cls, 'real');
+  assertEq('a motion off the floor without a vote (resolved / LAPSED) → real', classifyInitiativeRow(motion('resolved', { Outcome: 'LAPSED' })).cls, 'real');
+  assertEq('a motion with no Mold → partial-real, naming Mold', classifyInitiativeRow(motion('pending-vote', { Mold: '' })).missing, ['Mold']);
+  assertEq('a motion with no hoods → partial-real, naming them', classifyInitiativeRow(motion('pending-vote', { AffectedNeighborhoods: '' })).missing, ['AffectedNeighborhoods']);
+  // the vote reader's own cell check, loaded from the engine file as the pre-flight step loads it
+  const fs = require('fs'), path = require('path'), vm = require('vm');
+  const c = {}; vm.createContext(c);
+  vm.runInContext(fs.readFileSync(path.join(__dirname, '..', 'phase05-citizens', 'civicInitiativeEngine.js'), 'utf8'), c);
+  const H = ['InitiativeID', 'Name', 'Status', 'Type', 'VoteCycle', 'OverrideVoteCycle', 'PolicyDomain', 'RenewalVoteCycle'];
+  const ix = { id: 0, name: 1, status: 2, type: 3, voteCycle: 4, overrideVoteCycle: 5, policyDomain: 6, renewVote: 7 };
+  const rows = ['proposed', 'pending-vote', 'passed', 'failed', 'resolved'].map((st, i) => ['INIT-90' + (i + 1), 'Motion ' + st, st, 'motion', st === 'proposed' ? '' : 119, '', '', '']);
+  assertEq('the vote reader reads a motion row in every state', JSON.parse(JSON.stringify(c.civicTrackerUnreadable_(rows, ix))), []);
+  assertEq('and still names a cell it cannot read on a motion row', JSON.parse(JSON.stringify(c.civicTrackerUnreadable_([['INIT-909', 'Bad', 'pending-vote', 'motion', 'next week', '', '', '']], ix))).length, 1);
+  void H;
+}
+
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed > 0 ? 1 : 0);

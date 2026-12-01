@@ -1,0 +1,127 @@
+---
+title: Mags Picks, Grades That Teach Plan
+created: 2026-11-30
+updated: 2026-11-30
+type: plan
+tags: [pipeline, media, mags, draft]
+sources:
+  - scripts/cron-saturday-run.js:143-155 (stagedGrade), :1391-1409 (curationScore, primarySlug), :1433-1482 (crossovers), :1492-1541 (stepCurate), :1568-1591 (stepNarrate)
+  - scripts/cron-rhea-gate.js:309-358 (contract score — three yes/no)
+  - scripts/cron-desk-run.js:223 (SEAT_FILE sets FREE_ANGLE), :2311 (grade read skipped when FREE_ANGLE), :3656-3670 (grade carried to the page)
+  - scripts/cron-desk-writer.js:470-484 (rubric block shown at the write wake)
+  - output/edition_curation_c115.json … c117.json, output/eic_scorecard_c115.json … c117.json, output/cron-compare/reward-loop-c117.jsonl
+  - docs/for-claude-review/2026-11-29-agy-mags-curation-grading-review.md
+pointers:
+  - "[[../engine/ROLLOUT_PLAN]] — pipeline.122"
+  - "[[2026-11-03-mags-memory-one-home]] — pipeline.100 Task 3 (the narrator under her persona; engine-sheet, not started)"
+  - "[[2026-10-16-undocked-crossover-the-city-knows-its-pilots]] — research.29 Move 5, whose curation bonus this plan removes"
+---
+
+# Mags Picks, Grades That Teach Plan
+
+**Builder's words (2026-11-30):** "Maga should pick and the grades need to be fine tuned , the idea is the grading would help make all journalists better , whether the stick to a storyline shouldn't disqualify , and using the same citizens over multiple pieces shouldn't be a multiplier , using a unique citizen should , a low word count should remove points , but them being read should maybe happen everyday along with the grading as opposed to Saturday, open to new ideas and stronger coding on this"
+
+Standing: builder 2026-10-15 "the idea is to highlight the best articles of the week on Saturday so Mags run covers high quality work, but ultimately to get usage … So all Journalists should be graded."
+
+**Goal:** Mags reads the filings and picks the nine; the grade a reporter gets says something they can act on and reaches every reporter; the point table rewards a citizen nobody else carried and takes points off a short piece.
+
+**Rows:** pipeline.122 · **Owner:** research-build
+
+## What runs today (read 2026-11-30)
+
+| Step | What it does | Finding |
+|---|---|---|
+| Grade at filing (daily, at the gate) | three yes/no: opened as contracted, purpose met, long enough; scaled 0–4 | 23 of 28 seats set no opening (auto yes) and 23 set no word floor. 22–24 of ~30 eligible pieces tie at 4/4 each week (C115–C117) |
+| Grade back to the reporter | written to their page; read back into the next morning wake | the read is skipped for every seat that picks its own story (`cron-desk-run.js:2311`, `FREE_ANGLE`; seat-file seats always set it, `:223`). 23 of 28 seats are never handed their grade. A perfect grade reads "3/3 — nothing fell short" |
+| Saturday accuracy audit | accurate / corrections-needed / canon-violation | 0 corrections-needed in three weeks: pass or out |
+| Rank | grade, then 3/storyline moved + 1/referenced + 0.5/name + 2 accurate + 2/crossover citizen | storyline points 0 for 88 of 91 pieces; +2 accurate goes to all; crossover bonus counts drafts that never print; ties fall to filename order |
+| Pick | top 9 by rank, Nia's weekly digest seated | no model reads a piece. Mags picks nothing |
+| Mags's column | written from the first 2,400 characters of each of the nine, under a 9-line charge | she never sees the other ~21, or the back half of the nine |
+| Credit | reporter `byline-published` and citizen coverage rows come only from the nine | the name count decides who climbs |
+
+## Replay of a point table (C115–C117, read-only, nothing written)
+
+Points = grade + 1 per citizen no other piece carried that week (+1 more if the paper has never covered them, variant B) − 1 under 400 words, − 2 under 300. No storyline, accuracy or crossover points.
+
+| Week | Ties at the top | Of the printed nine, kept | Top nine by desk | One reporter repeated |
+|---|---|---|---|---|
+| C115 | 2 | 5 | culture 5, civic 4, sports 0 | Tamsin Pruitt 3 |
+| C116 | 1 | 2 | culture 6, civic 3, sports 0 | Tamsin Pruitt 4 |
+| C117 | 1 | 6 | civic 4, culture 4, sports 1 | Tamsin Pruitt 2 |
+
+Read: the table breaks the ties, lifts Lila (C117 first, six citizens nobody else carried), Elliot Graye and Rachel Torres, and drops the 283-word piece that ranked first. Left alone it hands the paper to the Lives page (built from one-off citizens, up to five filings a week) and removes sports (every sports piece names the same players). The table can advise; it cannot be the pick. C117: 67 counted names, 39 carried by one piece only, 14 new to the paper.
+
+## Design
+
+1. **Mags picks.** Saturday: she reads every eligible piece in full (audited, not a canon violation) beside its points and her own week of notes, and returns nine with one line each on why. Code holds only the hard lines: a pick must be an eligible filing, Nia's weekly digest keeps its seat, nine total. A failed or malformed pick falls back to the point order, loud (log + Discord line), never silent. Her column is then written from the full text of her nine.
+2. **Points advise, they do not pick.** Storyline points, the +2 accurate and the crossover bonus come out. In: unique-citizen points and the short-piece penalty (dials in a newsroom config file, not in code). The narrator's crossing block (which citizens cross desks in the printed nine) is narration and stays.
+3. **The grade says something.** The three contract checks stay as the 0–3 score every reader of the grade already parses (`stagedGrade`, the `\d/[34]` page regexes, `--record-max`, cronFeedback, the reward-loop file). Beside it, on the same record: words against the floor, citizens carried / unique / new to the paper, quotes landed. Dimensions are added, the scale is not changed.
+4. **Every reporter gets it.** The morning-wake read of the last grade runs for seat-file seats too. They are handed the result, not a planning instruction.
+5. **Daily read (second stage).** After the weekday write wake and gate, Mags reads the day's gate-passed filings in full and leaves each reporter one line of her own. That line is the grade's "what fell short / what carried" text on the reporter's page, and her week of lines is what she picks from on Saturday.
+
+## Tasks
+
+| # | Task | Owner | Status |
+|---|------|-------|--------|
+| 1 | Point table: storyline, accurate and crossover points out; unique-citizen points and short penalty in, dials in config; explicit tie-break. `cron-saturday-run.js` `curationScore` / `stepCurate`; replay C115–C117 from a scratch script (never `--step curate` on a published week: it rewrites the record) | rb | not started — waits on Q1, Q2 |
+| 2 | Mags picks: full-text read of the eligible set, nine + reasons, validated, loud fallback to points; `edition_curation` records pick, reasons and whether the fallback ran | rb | not started — waits on Q4, Q5 |
+| 3 | Narrator reads the full text of the nine (the 2,400-char cut out) | rb | not started |
+| 4 | Grade record carries words / citizens / unique / new / quotes beside the 0–3 score; grade line on the page says them | rb | not started — waits on Q3 |
+| 5 | Seat-file seats read their last grade at the morning wake | rb | not started — waits on Q3 |
+| 6 | Daily read: Mags reads the day's filings after the 18:15 write wake; her line per piece to the reporter's page; Saturday pick reads her week | rb | not started — waits on Q6 |
+| 7 | Tests for each; advisor, then one codex diff review; first live read Sat 2026-12-05 (C118 edition) | rb | not started |
+
+Build note: the crons run from the working tree (weekday 18:15 write + gate, 18:50 daily ingest, Sat 16:00). An edit to `cron-desk-run.js`, `cron-rhea-gate.js`, `cron-desk-writer.js` or `cron-saturday-run.js` is live at the next fire whether or not it is committed.
+
+## Acceptance
+
+1. The Saturday record names nine picks with Mags's reason for each, and the fallback flag is false — proven by the C118 edition, Sat 2026-12-05.
+2. No two eligible pieces are separated by filename order — proven by the replay and the test.
+3. A seat-file reporter's morning wake log shows its last grade read — proven by the first weekday wake after Task 5.
+4. A piece under the floor carries fewer points than the same piece over it; a citizen carried by two pieces earns neither piece a point — proven by tests.
+
+## Reviews reconciled
+
+| Review | Lane | Pointer | Result |
+|---|---|---|---|
+| Mags's grading and curation, C115–C117 | agy | [[../for-claude-review/2026-11-29-agy-mags-curation-grading-review]] | HOLD — five findings, each checked at the line and against the three curation files |
+
+### Agreed
+
+| # | Item | Held by | Sources |
+|---|---|---|---|
+| A1 | ~80% of eligible pieces tie at 4/4; the contract score has no measure of the reporting | agy · rb | review F1 · `cron-rhea-gate.js:342-358`; curation files C115–C117 |
+| A2 | Storyline points and storyline dedup are dead for seat-file seats; one reporter takes two slots | agy · rb | review F2 · `cron-saturday-run.js:1390-1409, 1516-1530` |
+| A3 | Crossover bonus counts drafts that never print | agy · rb | review F3 · `cron-saturday-run.js:1504` |
+| A4 | Ties fall to filename order | agy · rb | review F4 · `cron-saturday-run.js:220, 1513` |
+| A5 | The narrator reads the first 2,400 characters of each piece | agy · rb | review F5 · `cron-saturday-run.js:1578` |
+| A6 | Mags picks; crossover is no multiplier; a unique citizen is; storyline never disqualifies; short loses points | builder 2026-11-30 | this plan, Builder's words |
+
+### Needs proof
+
+| # | Claim | Held by | Proof that settles it | Sources |
+|---|---|---|---|---|
+| P1 | A seat-file reporter never meets its grade | rb | whether any C117 seat-file wake called `memory_recall` and got a grade doc back — read the wake traces | `cron-desk-run.js:1736, 2311` |
+| P2 | A grade that reaches the reporter changes the next piece | rb | Ines's purpose check over the three weeks after Task 5 (failed on all five C117 filings) | reward-loop-c117.jsonl |
+
+### New concepts
+
+| # | Concept | Origin | What it adds | Status |
+|---|---|---|---|---|
+| N1 | Run the storyline attach before curation so storyline points work | agy · review rec 2 | revives the dead points | dropped — builder 11-30: storyline does not decide |
+| N2 | One slot per reporter; a seat per desk | agy · review rec 2 | stops the Lives page taking three or four slots | held for builder (Q4) |
+| N3 | An editorial-depth rubric inside the contract score | agy · review rec 1 | separates the 4/4 pool by code | replaced by Mags's read (Design 1, 5) |
+
+## Open questions
+
+- Q1 — "unique citizen": a citizen no other piece carried this week, or one the paper has never covered, or both (the replay's variant B)? Blocks Task 1.
+- Q2 — the short-piece floor: 23 seats are "evidence-bounded" with no number, and a cron may pass rather than pad (builder 2026-11-10). One newsroom floor, or the seat's own? Sports names the same players every week and earns no unique points: is that the intent? Blocks Task 1.
+- Q3 — the words a reporter reads. Today (5 seats): "Your last piece came back from the desk graded 3/3 — nothing fell short. Plan this one so it does what the contract asks." Proposed (all seats): "Your last piece came back from the desk graded 3/3 — <what fell short or carried>. 905 words. Six citizens in it; nobody else in the paper carried them this week." No planning sentence. Blocks Tasks 4, 5.
+- Q4 — one slot per reporter and a seat per desk: Mags's call inside her pick, or hard lines in code? Blocks Task 2.
+- Q5 — Mags's persona on the pick and the column is pipeline.100 Task 3 (engine-sheet, not started). This job takes that task, or waits on it. Blocks Task 2.
+- Q6 — daily read: build now with Tasks 1–5, or after the first Saturday of Mags picking? Estimated under a dollar a week on Sonnet. Blocks Task 6.
+- research.29: the Move 5 curation bonus (builder 2026-10-16) is superseded by 11-30; the row's text is trued when Task 1 lands.
+
+## Changelog
+
+- 2026-11-30 (research-build) — Created from the builder's direction on agy's review; mechanism read, three-week replay, six questions. Nothing built.

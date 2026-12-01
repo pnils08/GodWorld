@@ -99,6 +99,21 @@ Second read (`onequestion-result-v2.json`, life = a person's whole course, reach
 
 The standard in one line: a piece lives in the world (a person's whole course, the city's past, what the paper already said) or it lives in this Cycle's rows. Read of what each seat wrote from at C117 (`output/cron-compare/*_packet.json`, `*.wake.json`): Raines's packet is 851 characters with no interviews; his three tool calls were `dossier_read` (the player's card, a whole career), `ask_worker`, `canon_recall`. Lila Mezran's packet is 75k characters, 29k of it this Cycle's interviews; her calls were `canon_recall`, `sheet_read`, `ask_worker` ×2. Maria Keen: 66k, 28k interviews; `citizen_lookup` ×3, `canon_recall`, `sheet_read`. A sports seat opens a source that holds a life across time; a city seat is handed this Cycle's interviews and reads this Cycle's sheets. Three seats, one week: a lead on why, not a proof. The dossier tool is switched per seat (`seatDossier`, `cron-desk-run.js:1746`). A grade cannot lift a seat out of the Cycle when its sources stop at the Cycle; that is a separate job and needs his word to open.
 
+### The format (builder 2026-11-30: "maybe its about running a format , 9 slots get filed , like best civic , best sports , undocked , life journal , best culture , and the last 4 are best scores remaining?" · "its been really good lately … im hearing none of it , gladly it all goes to canon")
+
+Five named slots, four open. Filled from the second scratch read (score, then reach; one slot per reporter; "life journal" read here as the Lives page, to confirm):
+
+| Slot | C117 | Printed that week? |
+|---|---|---|
+| civic | Jax Caldera | yes |
+| sports | Hal Richmond on Mark Aitken | no (old rank 30 of 30) |
+| undocked | Nia Rook | no |
+| lives | Tamsin Pruitt | yes |
+| culture | Ines Sorensen on Aitken | no (old rank 28) |
+| open | Anthony Raines on Rosales · Maria Keen · Talia Finch · Elliot Marbury on Coles | Finch only |
+
+C116 by the same fill: Angela Reyes, Tanya Cruz, Nia Rook, Tamsin Pruitt, Kai Marston; open Sharon Okafor, Ines Sorensen, Maria Keen, Anthony Raines. This is the design to build; it replaces Design 1–2 (the ranked nine) and needs no cross-desk yardstick for the five named slots.
+
 ## Design
 
 1. **Mags picks.** Saturday: she reads every eligible piece in full (audited, not a canon violation) beside its points and her own week of notes, and returns nine with one line each on why. Code holds only the hard lines: a pick must be an eligible filing, Nia's weekly digest keeps its seat, nine total. A failed or malformed pick falls back to the point order, loud (log + Discord line), never silent. Her column is then written from the full text of her nine.
@@ -173,6 +188,7 @@ Build note: the crons run from the working tree (weekday 18:15 write + gate, 18:
 
 ## Changelog
 
+- 2026-11-30 (research-build) — Builder's format: civic, sports, undocked, life journal, culture, then four open on score. Filled for C116 and C117 from the second read; C117 seats Hal, Ines and Raines, all unprinted that week.
 - 2026-11-30 (research-build) — Builder: sports is submerged in the world, the others in the Cycle. Read: a sports seat opens a career dossier; city seats get this Cycle's interviews and sheets. The grade's question becomes world-or-Cycle; the sources are a separate job.
 - 2026-11-30 (research-build) — Builder: sports is the bar. Read the three stat pieces: careers read across seasons and earlier coverage; the judge's "box scores" was wrong. Second read lifts Raines to 3 but only levels sports with culture. Next: sports pieces as the judge's reference.
 - 2026-11-30 (research-build) — First scratch read of the standard on 59 C116–C117 pieces ($0.14): Ines 3 on all eight, Aitken pieces top, civic ledger audits bottom, sports splits (life pieces top, stat analysis bottom); 12 answers cut off. Builder: "now I know why I keep hearing about the same citizens".

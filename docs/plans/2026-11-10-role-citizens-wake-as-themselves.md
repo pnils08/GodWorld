@@ -106,7 +106,24 @@ The shared RULES file is the old system whole: an output JSON form, "Vote math",
 
 *Rows:* civic.51 ("Next: one seat's wake") and civic.50 (council moves beyond initiatives, "design is the builder's") name this build; it is carried here, Task 11. The Mayor: his 11-15 word is "her own template"; "the Mayor's with them" above is this plan's reading, not his — she follows the seats, on his word.
 
-*Next:* the District 5 fill in words, from code, for his read — then one agy review of it — then a build. No seat file and no model run before his word.
+*agy's read of these reads folded (2026-12-01, `output/antigravity/2026-12-01-review-council-seat-reads.md`, SOUND-WITH-CORRECTIONS). Every claim checked at the line by es:*
+
+| # | Claim | Checked | What changes |
+|---|---|---|---|
+| 1.1 | Two more places a council member meets a model: the daily citizen wake (`citizen-wake.js:322-326`, office title off the office sheet) and a reporter's interview (`citizenVoice.js:200-206`, `:283-292`, the office's last six page positions); plus the batch hearing caller (`cron-civic-run.js:2174`, `voiceIdentity`) | **confirmed.** Both citizen wakes open off the sheet and page, no persona file — the person, not the seat's job wake. The batch caller is the hearing's other transport; no seat model is on `BATCH_PROFILES` today | The table above is the four *job* wakes on persona files. The two citizen wakes stay as they are; the batch caller moves with the hearing |
+| 1.2 | Putting COUNCIL-D5 in `FILLS` flips four things at once | **confirmed**, each at the line: `datawakeRota` (`DATAWAKE_SEAT`, `:2794/:2821`) and `workerRota` (`:2802`) both take it and `runDatawake:3911` concatenates them — two wakes a day; `voiceIdentity:1801-1802` turns the Sunday hearing over at once; `autoPackages:318` drops the Thursday wake; `civicFloor.js:214` calls `readPersonaDir` itself and stays on the old files. Side note (`:318` reads `officeId` only, so projects pass it): true in code, no live effect — the four project directors were not in the 11-26 Thursday run | **Build rule:** a seat moves by its own switch, not by `FILLS` / `hasFill`; each of the four readers is changed on purpose, the weekday wake first |
+| 2.1 | `civicSpendRead.js:18` reads `output/cron-civic/datawakes` (plural); only `datawake` exists | **confirmed** — its weekday half prints "no weekday records" for every date. No cron runs it | Struck from the readers list. Gap log G-EC95 |
+| 2.2 | Three readers left out: Mara's directive (`directiveMaterial:1213-1222`, `renderWeekday:1266-1269` renders **moves**), the 06:00 morning digest (`newsroom-digest.js:114-116`), `workerWake.lastReport` (`:586`, keeps only `template === 'worker/2'`) | **confirmed** | A seat on the worker runner must write its accepted moves (or Mara loses them) and a template tag `lastReport` accepts for seats |
+| 2.3 | The worker record differs: `numberMoved: null`; no evidence / provider / elapsed fields; extra `figuresNotHanded`, `finishReason`, `dutyKind`, `eventKeys`, `decisionSchema`, `positionWall`; the page takes the whole statement (12,000) under `worker <dir>`, a seat's takes 600 under `datawake <dir>` | **confirmed** (`:3827-3862` vs `:4113-4132`); no reader breaks on `numberMoved: null` — each falls back to the statement | Recorded; the seat's page length and Reflection_Intake tag are a build choice, said in the fill |
+| 3.1 | The worker runner stages only `patrol` and hands `validateDatawakeMoves` empty board / map / molds / confrontations / tracker / ledger — every seat move would be refused | **confirmed** (`:3788-3824` vs `:4088-4105`) | **Build:** a seat's moves are tools staged as `patrol` is, validated with the seat context `runDatawake` builds today |
+| 3.2 | A duplicate `propose`: in one wake caught today only by the one-move cap (`:3185`, off under the civic.47 pilot); every non-answer move of a wake shares one `moveId` (`moveLedgerLines:3232`, last line wins at fold); the old close marks a skipped duplicate as succeeded (`applyTrackerUpdates.js:782-785`); **the floor** (`civicFloor.js:66`) checks only rows already minted — two same-title mold proposals from one seat in one week (Mon + Thu) both go on the floor | **confirmed**, each line | **Build:** one id per move; a same-title propose in the same week refused at the gate. The floor fault is civic.51's, pre-existing — gap log G-EC94 |
+| 4.1 | The floor is closed until `civicMotionsOn` = 1; C119 seeds 32 rows, the switch 0. Caveat: the floor reads the live sheet, the pack, the move gate and the fold read the weekly dump — a switch turned on mid-week opens the floor before a seat's menu shows the kinds | **confirmed** (`engine94SheetContract.js:615`; `civicFloor.js:151-162`; `civicMolds.js:86-94`) | Recorded for his switch: turn it on at a fire, not mid-week. A seat off `buildPack` reads the molds and the treasury itself |
+| 5.1 | Codex finding 2 is live in `workerWake.js`: `readJsonl:44` turns an unreadable ledger snapshot into `[]`; `neighborhood_read` then tells the worker "Residents … (0): none" (`:713-715`); same shape in `loadMoves:68` ("nothing on record"), `readPrev:40`. Codex 1 (raw JSON) not present. Codex 3 = 3.2 | **confirmed**; live for the 14 workers today | **Build, inside this job:** an unreadable record is said as unreadable, for workers and seats both — the seats cannot go onto the mold clean without it |
+| 6.1 | "15 workers" is wrong: 17 fills; 15 in the office map (CULTURE-DIR and CLERK-01 have none yet); 14 on the rota (SUPT-SCHOOLS answers only) | **confirmed** by grep | Corrected below |
+
+Correction to *The mold* above: 17 worker fills, 14 on the weekday rota. *What reads a seat's weekday record* above: add Mara's directive (reads moves), the morning digest, `lastReport`; strike `civicSpendRead`.
+
+*Next:* the District 5 fill in words, from code, for his read — with the build rules from rows 1.2, 2.2, 3.1, 3.2 and 5.1 stated in it — then one agy review of it — then a build. No seat file and no model run before his word.
 
 ## Acceptance
 
@@ -123,9 +140,11 @@ The shared RULES file is the old system whole: an output JSON form, "Vote math",
 | Lean workers | agy | `output/antigravity/2026-11-17-review-lean-workers.md` | HOLD — verified and folded |
 | Lean workers, re-review | agy | `output/antigravity/2026-11-17-rereview-lean-workers.md` | SHIP-WITH-FIXES — fixes taken; closed |
 | Council seat template | codex | [[../for-claude-review/2026-11-15-codex-seat-template-review]] | HOLD — findings folded; the build was removed |
+| Task 11 reads | agy | `output/antigravity/2026-12-01-review-council-seat-reads.md` | SOUND-WITH-CORRECTIONS — 10 rows, every claim checked at the line, all confirmed (one side note true in code, no live effect); folded into §Task 11 |
 
 ## Changelog
 
+- 2026-12-01 (engine-sheet) — agy's read of the Task 11 reads folded, 10 rows all confirmed; five build rules set (§Task 11); two faults outside this job to the C118 gap log (G-EC94, G-EC95).
 - 2026-12-01 (engine-sheet) — Task 11 reads done (§Task 11 — Reads done): both Mobley builds' reasons, codex's three findings, four wake points on old persona files, the worker mold, the readers, the floor off on live. Next: the D5 fill in words for the builder. Nothing built.
 - 2026-12-01 (engine-sheet) — Council hold lifted by the builder: nine seats onto the worker / reporter mold (§Task 11 — the council). Not started.
 

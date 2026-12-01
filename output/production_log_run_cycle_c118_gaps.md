@@ -286,6 +286,12 @@ INIT-008, INIT-013: Status proposed, ImplementationPhase `stalled` (C117 Sunday 
 - Same sheet: about 35 rows carry a POPID in the UsageType column (POP-00576, POP-00034, POP-00790..00798 and others) — rows written with their columns shifted. Not touched.
 - Builder 2026-12-01 on the subject credit (pipeline.123): "the simple answer is no . Someone being covered as a headline is already being covered a lot they don't need escalators". One citation per printed piece stays, whoever the piece is about; no subject weight, no judge-named subject. Not to be raised again. The shifted usage rows are still unread.
 
+### G-EC94 — the floor puts one seat's same-title motion on twice in a week, 2026-12-01 [mechanical] [open → civic.51]
+- `scripts/civicFloor.js:37, 66` (`planFloor`): `minted` is built from tracker rows only and never grows inside the moves loop. A seat that files the same mold proposal on Monday and on Thursday (two wakes, two `moveId`s) puts two items on the floor, each balloted and each minted. Off on live until `civicMotionsOn` = 1. Found by agy (pipeline.110 Task 11 reads review, finding 3.2), checked at the line.
+
+### G-EC95 — the spend read looks in a folder that does not exist, 2026-12-01 [mechanical] [note]
+- `scripts/civicSpendRead.js:18` reads `output/cron-civic/datawakes`; the weekday records are in `output/cron-civic/datawake`. `--date` prints "no weekday records" for every date. No cron runs it. Found by agy (same review, finding 2.1), checked.
+
 ## LEG: /city-hall (G-R)
 
 - G-R (AUTO): sanity-read FAIL-SCOPED — INIT-006, INIT-009, INIT-012, INIT-014, INIT-015 excluded from the write, rest applied — see output/cron-civic/gate_c118.json

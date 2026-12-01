@@ -1,0 +1,121 @@
+AIM = BENCH (script read the bench marker)
+== no push: bench code as it stands
+== sync from live
+Read-back verified. PropertiesService unchanged; verify the copied carry ring and any ghost recovery on the first fire.
+{"fireGuardMinutes":"0","cycleCountFormatted":"118","cycleCountIsNumber":true}
+clearfire 122: {"ok":true,"cleared":{"cycle":122,"state":"done"}}
+clearcheckpoint: {"ok":true,"cleared":null,"triggersDeleted":0}
+C118 map C118 | Engine_Errors 10 | treasury rows this cycle 4, balance 142011281
+  Rockridge {"Sentiment":0.05,"RetailVitality":13.9,"NightlifeProfile":1.18,"EventAttractiveness":20.97} school {"SchoolQualityIndex":8.33,"TeacherQuality":9.14,"Funding":15000}
+  Glenview {"Sentiment":0.09,"RetailVitality":5.2,"NightlifeProfile":0.72,"EventAttractiveness":13.5} school {"SchoolQualityIndex":6.79,"TeacherQuality":6.89,"Funding":12000}
+seed: seeded 4 motion rows dated C119: INIT-901 event Rockridge VoteCycle 119; INIT-902 park Glenview VoteCycle 119; INIT-903 shopping Dimond VoteCycle 119; INIT-904 school Laurel VoteCycle 119
+appended 5 to Edition_Coverage_Ratings; marked rows on the tab now 5
+appended 28 to Citizen_Media_Usage; marked rows on the tab now 28
+appended 2 to Oakland_Sports_Feed; marked rows on the tab now 2
+== fire 1 of 4: bench cycleCount 118
+fire C119 rc=0 "verdict": "PASS" "wallS": 179
+C119 map C119 | Engine_Errors 10 | treasury rows this cycle 3, balance 144652626
+  INIT-901 passed VoteCycle 119 Outcome PASSED paid -/- | Cycle 119: Passed 5-4. D1 yes, D2 yes, D3 yes, D4 yes, D5 yes, D6 no, D7 no, D8 no, D9 no.
+  INIT-902 failed VoteCycle 119 Outcome FAILED paid -/- | Cycle 119: Failed 4-5. D1 yes, D2 yes, D3 yes, D4 yes, D5 no, D6 no, D7 no, D8 no, D9 no.
+  INIT-903 pending-vote VoteCycle 119 Outcome - paid -/- | Cycle 119: vote not held — 4 ballot(s) cast, 5 needed. D1 yes, D2 yes, D3 yes, D4 no, D5 no-call, D6 no-call, 
+  INIT-904 passed VoteCycle 119 Outcome PASSED paid -/- | Cycle 119: Passed 9-0. D1 yes, D2 yes, D3 yes, D4 yes, D5 yes, D6 yes, D7 yes, D8 yes, D9 yes.
+  Rockridge {"Sentiment":0.14,"RetailVitality":14.14,"NightlifeProfile":1.1,"EventAttractiveness":9.58} school {"SchoolQualityIndex":8.29,"TeacherQuality":9.15,"Funding":15000}
+  Glenview {"Sentiment":-0.05,"RetailVitality":5.02,"NightlifeProfile":0.76,"EventAttractiveness":6.5} school {"SchoolQualityIndex":6.77,"TeacherQuality":6.88,"Funding":12000}
+  Dimond {"Sentiment":-0.06,"RetailVitality":6.51,"NightlifeProfile":0.84,"EventAttractiveness":7.25} school {"SchoolQualityIndex":6.81,"TeacherQuality":6.88,"Funding":12000}
+  Laurel {"Sentiment":0,"RetailVitality":8.42,"NightlifeProfile":0.85,"EventAttractiveness":9.25} school {"SchoolQualityIndex":7.89,"TeacherQuality":7.88,"Funding":13000}
+  log: civic.51 config ready: seeded 9 row(s)
+  log: applyNeighborhoodEffectsFold_: initiative → 7 hood(s), approval (cycle 118 carry) → 22 hood(s)
+  log: civicInitiativeEngine: INIT-901 motion PASSED 5-4 by recorded ballots
+  log: civicInitiativeEngine: INIT-902 motion FAILED 4-5 by recorded ballots
+  log: civicInitiativeEngine: INIT-903 motion not held: 4 ballot(s), 5 needed
+  log: civicInitiativeEngine: INIT-904 motion PASSED 9-0 by recorded ballots
+  log: decayMediaAttention_: 26 attention decays, 1 tier demotions
+  log: checkFamilyMatchPromotions_: POP-00688 Jumper grabbed for a spouse — Isaac Clark is not a female spouse; nothing lands (C119)
+  log: processAdvancementIntake_ v1.4 complete: {"usageProcessed":35,"usageSkipped":0,"advancementsProcessed":71,"promotionsTriggered":3,"errors":[],"paperFame":0,"paperFameNoRow":0,"paperFameUnresolved":0,"ladderSeededHeld":75,"emergencePromotionsQueued":0,"familyEm
+  log: {"cycle":119,"totalMs":163927,"phaseCount":132,"slowest":[{"phase":"Phase11-MaintainLifeHistoryLog","ms":35736,"ok":true},{"phase":"Phase5-CitizenEvents","ms":24093,"ok":true},{"phase":"Phase10-ExecuteIntents","ms":16912,"ok":true},{"phase":"Phase5-Advancement
+  log: Cycle completed. Engine errors logged: 0; audit issues tracked: 0; rng draws: 36926
+  silence lines: 1 (naming INIT-90x / a bench motion: 0)
+appended 5 to Edition_Coverage_Ratings; marked rows on the tab now 10
+appended 34 to Citizen_Media_Usage; marked rows on the tab now 62
+appended 2 to Oakland_Sports_Feed; marked rows on the tab now 4
+== fire 2 of 4: bench cycleCount 119
+fire C120 rc=0 "verdict": "PASS" "wallS": 184
+C120 map C120 | Engine_Errors 10 | treasury rows this cycle 9, balance 483337246
+  INIT-901 passed VoteCycle 119 Outcome PASSED paid 1000000/1000000 | Cycle 119: Passed 5-4. D1 yes, D2 yes, D3 yes, D4 yes, D5 yes, D6 no, D7 no, D8 no, D9 no.
+  INIT-902 failed VoteCycle 119 Outcome FAILED paid -/- | Cycle 119: Failed 4-5. D1 yes, D2 yes, D3 yes, D4 yes, D5 no, D6 no, D7 no, D8 no, D9 no.
+  INIT-903 pending-vote VoteCycle 119 Outcome - paid -/- | Cycle 119: vote not held — 4 ballot(s) cast, 5 needed. D1 yes, D2 yes, D3 yes, D4 no, D5 no-call, D6 no-call, 
+  INIT-904 passed VoteCycle 119 Outcome PASSED paid 20000000/20000000 | Cycle 119: Passed 9-0. D1 yes, D2 yes, D3 yes, D4 yes, D5 yes, D6 yes, D7 yes, D8 yes, D9 yes.
+  Rockridge {"Sentiment":0.09,"RetailVitality":13.63,"NightlifeProfile":0.92,"EventAttractiveness":9.9} school {"SchoolQualityIndex":8.26,"TeacherQuality":9.16,"Funding":15000}
+  Glenview {"Sentiment":-0.19,"RetailVitality":5.69,"NightlifeProfile":0.65,"EventAttractiveness":6} school {"SchoolQualityIndex":6.75,"TeacherQuality":6.87,"Funding":12000}
+  Dimond {"Sentiment":-0.05,"RetailVitality":6.62,"NightlifeProfile":0.94,"EventAttractiveness":9} school {"SchoolQualityIndex":6.8,"TeacherQuality":6.87,"Funding":12000}
+  Laurel {"Sentiment":-0.16,"RetailVitality":5.18,"NightlifeProfile":0.82,"EventAttractiveness":9.68} school {"SchoolQualityIndex":7.93,"TeacherQuality":7.9,"Funding":13260}
+  log: civic.51 config ready: seeded 0 row(s)
+  log: motion INIT-901 "Rockridge Night Market": event passed, fire 1 of 3, strength 1 → Rockridge
+  log: motion INIT-902 "Glenview Pocket Park": park failed, fire 1 of 12, strength -0.6 → Glenview
+  log: motion INIT-904 "Laurel School Wing": school passed, fire 1 of 12, strength 1 → Laurel
+  log: applyNeighborhoodEffectsFold_: initiative → 10 hood(s), approval (cycle 119 carry) → 22 hood(s)
+  log: civicInitiativeEngine: INIT-903 motion not held: 4 ballot(s), 5 needed
+  log: checkForPromotions_ v2.3: 1 citizens promoted (1 by migration wave)
+  log: decayMediaAttention_: 29 attention decays, 2 tier demotions
+  log: checkFamilyMatchPromotions_: POP-01012 Wally grabbed for a parent — Vanessa Carter (Lake Merritt) is not in or beside Rockridge; nothing lands (C120)
+  log: processAdvancementIntake_ v1.4 complete: {"usageProcessed":34,"usageSkipped":0,"advancementsProcessed":35,"promotionsTriggered":3,"errors":[],"paperFame":0,"paperFameNoRow":0,"paperFameUnresolved":0,"ladderSeededHeld":74,"emergencePromotionsQueued":0,"familyEm
+  log: {"cycle":120,"totalMs":167025,"phaseCount":132,"slowest":[{"phase":"Phase11-MaintainLifeHistoryLog","ms":33965,"ok":true},{"phase":"Phase10-ExecuteIntents","ms":17194,"ok":true},{"phase":"Phase5-CitizenEvents","ms":16090,"ok":true},{"phase":"Phase7-ContractSee
+  log: Cycle completed. Engine errors logged: 0; audit issues tracked: 1; rng draws: 37169
+  silence lines: 1 (naming INIT-90x / a bench motion: 0)
+appended 5 to Edition_Coverage_Ratings; marked rows on the tab now 15
+appended 34 to Citizen_Media_Usage; marked rows on the tab now 96
+appended 2 to Oakland_Sports_Feed; marked rows on the tab now 6
+== fire 3 of 4: bench cycleCount 120
+fire C121 rc=0 "verdict": "PASS" "wallS": 186
+C121 map C121 | Engine_Errors 10 | treasury rows this cycle 1, balance 483479664
+  INIT-901 passed VoteCycle 119 Outcome PASSED paid 1000000/1000000 | Cycle 119: Passed 5-4. D1 yes, D2 yes, D3 yes, D4 yes, D5 yes, D6 no, D7 no, D8 no, D9 no.
+  INIT-902 failed VoteCycle 119 Outcome FAILED paid -/- | Cycle 119: Failed 4-5. D1 yes, D2 yes, D3 yes, D4 yes, D5 no, D6 no, D7 no, D8 no, D9 no.
+  INIT-903 pending-vote VoteCycle 119 Outcome - paid -/- | Cycle 119: vote not held — 4 ballot(s) cast, 5 needed. D1 yes, D2 yes, D3 yes, D4 no, D5 no-call, D6 no-call, 
+  INIT-904 passed VoteCycle 119 Outcome PASSED paid 20000000/20000000 | Cycle 119: Passed 9-0. D1 yes, D2 yes, D3 yes, D4 yes, D5 yes, D6 yes, D7 yes, D8 yes, D9 yes.
+  Rockridge {"Sentiment":-0.01,"RetailVitality":14.29,"NightlifeProfile":1.08,"EventAttractiveness":11.57} school {"SchoolQualityIndex":8.24,"TeacherQuality":9.17,"Funding":15000}
+  Glenview {"Sentiment":-0.2,"RetailVitality":5.24,"NightlifeProfile":0.67,"EventAttractiveness":7.75} school {"SchoolQualityIndex":6.73,"TeacherQuality":6.86,"Funding":12000}
+  Dimond {"Sentiment":-0.04,"RetailVitality":6.8,"NightlifeProfile":0.81,"EventAttractiveness":10} school {"SchoolQualityIndex":6.79,"TeacherQuality":6.86,"Funding":12000}
+  Laurel {"Sentiment":-0.11,"RetailVitality":6.23,"NightlifeProfile":0.84,"EventAttractiveness":10.44} school {"SchoolQualityIndex":7.97,"TeacherQuality":7.92,"Funding":13525}
+  log: civic.51 config ready: seeded 0 row(s)
+  log: motion INIT-901 "Rockridge Night Market": event passed, fire 2 of 3, strength 0.733 → Rockridge
+  log: motion INIT-902 "Glenview Pocket Park": park failed, fire 2 of 12, strength -0.56 → Glenview
+  log: motion INIT-904 "Laurel School Wing": school passed, fire 2 of 12, strength 0.933 → Laurel
+  log: applyNeighborhoodEffectsFold_: initiative → 10 hood(s), approval (cycle 120 carry) → 22 hood(s)
+  log: civicInitiativeEngine: INIT-903 motion not held: 4 ballot(s), 5 needed
+  log: applyPromotionDie_: pool exhausted — 4 forced repeat(s): lifeEvent.promotion.up 4 (24 draws / 20 lines)
+  log: checkForPromotions_ v2.3: 4 citizens promoted (4 by migration wave)
+  log: decayMediaAttention_: 20 attention decays, 1 tier demotions
+  log: checkFamilyMatchPromotions_: Esperanza Chung (age 29) joins the background as the child of POP-00839 — the grab met Audrey Kapoor (C121)
+  log: processAdvancementIntake_ v1.4 complete: {"usageProcessed":34,"usageSkipped":0,"advancementsProcessed":34,"promotionsTriggered":1,"errors":[],"paperFame":0,"paperFameNoRow":0,"paperFameUnresolved":0,"ladderSeededHeld":73,"emergencePromotionsQueued":0,"familyEm
+  log: {"cycle":121,"totalMs":173849,"phaseCount":132,"slowest":[{"phase":"Phase11-MaintainLifeHistoryLog","ms":35622,"ok":true},{"phase":"Phase10-ExecuteIntents","ms":17254,"ok":true},{"phase":"Phase5-CitizenEvents","ms":16566,"ok":true},{"phase":"Phase5-Advancement
+  log: Cycle completed. Engine errors logged: 0; audit issues tracked: 0; rng draws: 39075
+  silence lines: 1 (naming INIT-90x / a bench motion: 0)
+appended 5 to Edition_Coverage_Ratings; marked rows on the tab now 20
+appended 34 to Citizen_Media_Usage; marked rows on the tab now 130
+appended 2 to Oakland_Sports_Feed; marked rows on the tab now 8
+== fire 4 of 4: bench cycleCount 121
+fire C122 rc=0 "verdict": "PASS" "wallS": 210
+C122 map C122 | Engine_Errors 10 | treasury rows this cycle 2, balance 483613995
+  INIT-901 resolved VoteCycle 119 Outcome PASSED paid 1000000/1000000 | Cycle 122: its 3-Cycle run is over.
+  INIT-902 failed VoteCycle 119 Outcome FAILED paid -/- | Cycle 119: Failed 4-5. D1 yes, D2 yes, D3 yes, D4 yes, D5 no, D6 no, D7 no, D8 no, D9 no.
+  INIT-903 pending-vote VoteCycle 119 Outcome - paid -/- | Cycle 119: vote not held — 4 ballot(s) cast, 5 needed. D1 yes, D2 yes, D3 yes, D4 no, D5 no-call, D6 no-call, 
+  INIT-904 passed VoteCycle 119 Outcome PASSED paid 20000000/20000000 | Cycle 119: Passed 9-0. D1 yes, D2 yes, D3 yes, D4 yes, D5 yes, D6 yes, D7 yes, D8 yes, D9 yes.
+  Rockridge {"Sentiment":0.07,"RetailVitality":12.99,"NightlifeProfile":1.18,"EventAttractiveness":19.97} school {"SchoolQualityIndex":8.23,"TeacherQuality":9.18,"Funding":15000}
+  Glenview {"Sentiment":-0.15,"RetailVitality":6.15,"NightlifeProfile":0.72,"EventAttractiveness":13.5} school {"SchoolQualityIndex":6.71,"TeacherQuality":6.85,"Funding":12000}
+  Dimond {"Sentiment":-0.08,"RetailVitality":7.76,"NightlifeProfile":0.8,"EventAttractiveness":15.5} school {"SchoolQualityIndex":6.78,"TeacherQuality":6.85,"Funding":12000}
+  Laurel {"Sentiment":-0.07,"RetailVitality":7.12,"NightlifeProfile":0.88,"EventAttractiveness":18.18} school {"SchoolQualityIndex":8.01,"TeacherQuality":7.95,"Funding":13796}
+  log: civic.51 config ready: seeded 0 row(s)
+  log: motion INIT-901 "Rockridge Night Market": event passed, fire 3 of 3, strength 0.467 → Rockridge
+  log: motion INIT-902 "Glenview Pocket Park": park failed, fire 3 of 12, strength -0.52 → Glenview
+  log: motion INIT-904 "Laurel School Wing": school passed, fire 3 of 12, strength 0.867 → Laurel
+  log: applyNeighborhoodEffectsFold_: initiative → 10 hood(s), approval (cycle 121 carry) → 22 hood(s)
+  log: civicInitiativeEngine: INIT-901 motion run over (passed at C119, run 3) -> resolved
+  log: civicInitiativeEngine: INIT-903 motion not held: 4 ballot(s), 5 needed
+  log: decayMediaAttention_: 20 attention decays, 0 tier demotions
+  log: checkFamilyMatchPromotions_: Hiroshi Neilon (age 10) joins the background as the child of POP-00170 — the grab met Hector Campbell (C122)
+  log: processAdvancementIntake_ v1.4 complete: {"usageProcessed":34,"usageSkipped":0,"advancementsProcessed":34,"promotionsTriggered":2,"errors":[],"paperFame":0,"paperFameNoRow":0,"paperFameUnresolved":0,"ladderSeededHeld":69,"emergencePromotionsQueued":0,"familyEm
+  log: {"cycle":122,"totalMs":192123,"phaseCount":132,"slowest":[{"phase":"Phase11-MaintainLifeHistoryLog","ms":34094,"ok":true},{"phase":"Phase5-CitizenEvents","ms":20777,"ok":true},{"phase":"Phase10-ExecuteIntents","ms":18731,"ok":true},{"phase":"Phase5-Advancement
+  log: Cycle completed. Engine errors logged: 0; audit issues tracked: 0; rng draws: 38639
+  silence lines: 1 (naming INIT-90x / a bench motion: 0)
+== final sync from live
+Read-back verified. PropertiesService unchanged; verify the copied carry ring and any ghost recovery on the first fire.

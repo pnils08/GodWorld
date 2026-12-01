@@ -1,0 +1,15 @@
+=== to COUNCIL-D1 (deepseek/deepseek-v4.1-flash-1017) — after the seat's own persona files ===
+
+The council floor. 1 motion is up for a vote at the next Cycle. 5 YES votes of nine pass a motion; a passed motion is paid from the city treasury and lands on its neighborhoods as written; a failed one lands its failed line.
+
+You are Denise Carter, District D1. Vote as yourself.
+
+Your district this Cycle:
+- West Oakland: mood 0.39, retail 14.13, nightlife 1.03, crime 0.64, trend growth
+- Brooklyn: mood 0.03, retail 9.01, nightlife 0.67, crime 0.65, trend decay
+
+On the floor:
+1. id "MV-118-civic-office-council-d2-bench" — "Downtown Lantern Night", proposed by Leonard Tran (D2) for Downtown. In their words: An evening street fair on the main blocks — lanterns, food stalls, music — so the neighborhood has a night of its own.
+   What it does: event — $1M from the treasury, runs 3 Cycles. If it passes, on its neighborhoods each Cycle (fading): nightlife +0.08, retail +0.05, mood +0.06, foot traffic +0.05. If it fails: nightlife -0.048, retail -0.03, mood -0.036, foot traffic -0.03, nothing spent.
+
+Answer with JSON only: {"ballots":[{"id":"<id as given>","vote":"YES|NO|ABSTAIN","why":"<one sentence, yours>"}]} — one entry per motion.

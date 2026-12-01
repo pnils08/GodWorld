@@ -22,7 +22,8 @@ for (let i = 0; i <= 4; i++) {
   console.log('  other hoods that differ at all: ' + (moved.length ? moved.join(', ') : 'none'));
   const mt = m.tracker.filter(r => /^INIT-90\d$/.test(r.InitiativeID));
   mt.forEach(r => console.log('  ' + r.InitiativeID + ' ' + r.Status + ' VoteCycle ' + r.VoteCycle + ' paid ' + (r.BudgetRemaining || '-') + '/' + (r.BudgetTotal || '-')));
-  const old = id => JSON.stringify((m.tracker.find(r => r.InitiativeID === id) || {})) === JSON.stringify((c.tracker.find(r => r.InitiativeID === id) || {}));
+  // field by field over the control row's own columns (the motions tab has two more); LastUpdated is wall-clock
+  const old = id => { const a = m.tracker.find(r => r.InitiativeID === id) || {}, b = c.tracker.find(r => r.InitiativeID === id) || {}; return Object.keys(b).every(k => k === 'LastUpdated' || String(a[k]) === String(b[k])); };
   const oldIds = c.tracker.map(r => r.InitiativeID);
   const changedOld = oldIds.filter(id => !old(id));
   console.log('  the ' + oldIds.length + ' old rows, motions vs control: ' + (changedOld.length ? 'DIFFER ' + changedOld.join(', ') : 'identical'));

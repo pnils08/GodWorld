@@ -1,0 +1,53 @@
+AIM = BENCH (script read the bench marker)
+== push code HEAD
+bench pull-back byte-identical to /root/GodWorld/output/engine-sheet/2026-11-30-c51m/c51m.sha256
+== sync from live
+Read-back verified. PropertiesService unchanged; verify the copied carry ring and any ghost recovery on the first fire.
+{"fireGuardMinutes":"0","cycleCountFormatted":"118","cycleCountIsNumber":true}
+clearfire 118: {"ok":false,"error":"cycleCount 118 is not behind the record (Cycle 118) — nothing to reconcile"}
+clearcheckpoint: {"ok":true,"cleared":null,"triggersDeleted":0}
+FAIL sheets.getSpreadsheetId is not a function
+seed: FAIL sheets.getSpreadsheetId is not a function
+appended 5 to Edition_Coverage_Ratings; marked rows on the tab now 5
+appended 28 to Citizen_Media_Usage; marked rows on the tab now 28
+appended 2 to Oakland_Sports_Feed; marked rows on the tab now 2
+== fire 1 of 4: bench cycleCount 118
+clearfire 119: {"ok":false,"error":"the record is for Cycle 118; send cycle=118 to clear it"}
+fire C119 rc=0 "verdict": "PASS" "wallS": 174
+FAIL sheets.getSpreadsheetId is not a function
+appended 5 to Edition_Coverage_Ratings; marked rows on the tab now 10
+appended 34 to Citizen_Media_Usage; marked rows on the tab now 62
+appended 2 to Oakland_Sports_Feed; marked rows on the tab now 4
+== fire 2 of 4: bench cycleCount 119
+clearfire 120: {"ok":false,"error":"the record is for Cycle 119; send cycle=119 to clear it"}
+fire C120 rc=0 "verdict": "PASS" "wallS": 148
+FAIL sheets.getSpreadsheetId is not a function
+appended 5 to Edition_Coverage_Ratings; marked rows on the tab now 15
+appended 34 to Citizen_Media_Usage; marked rows on the tab now 96
+appended 2 to Oakland_Sports_Feed; marked rows on the tab now 6
+== fire 3 of 4: bench cycleCount 120
+clearfire 121: {"ok":false,"error":"the record is for Cycle 120; send cycle=120 to clear it"}
+fire C121 rc=0 "verdict": "PASS" "wallS": 155
+FAIL sheets.getSpreadsheetId is not a function
+appended 5 to Edition_Coverage_Ratings; marked rows on the tab now 20
+appended 34 to Citizen_Media_Usage; marked rows on the tab now 130
+appended 2 to Oakland_Sports_Feed; marked rows on the tab now 8
+== fire 4 of 4: bench cycleCount 121
+clearfire 122: {"ok":false,"error":"the record is for Cycle 121; send cycle=121 to clear it"}
+fire C122 rc=0 "verdict": "PASS" "wallS": 206
+C122 map C122 | Engine_Errors 10 | treasury rows this cycle 2, balance 512235827
+  Rockridge {"Sentiment":0.07,"RetailVitality":12.84,"NightlifeProfile":1.11,"EventAttractiveness":19.6} school {"SchoolQualityIndex":8.21,"TeacherQuality":9.18,"Funding":15000}
+  Glenview {"Sentiment":-0.03,"RetailVitality":5.38,"NightlifeProfile":0.66,"EventAttractiveness":12.25} school {"SchoolQualityIndex":6.71,"TeacherQuality":6.85,"Funding":12000}
+  Dimond {"Sentiment":-0.01,"RetailVitality":7.01,"NightlifeProfile":0.91,"EventAttractiveness":15} school {"SchoolQualityIndex":6.78,"TeacherQuality":6.85,"Funding":12000}
+  Laurel {"Sentiment":-0.06,"RetailVitality":6.01,"NightlifeProfile":0.89,"EventAttractiveness":18.82} school {"SchoolQualityIndex":7.86,"TeacherQuality":7.85,"Funding":13000}
+  log: civic.51 config ready: seeded 0 row(s)
+  log: applyNeighborhoodEffectsFold_: initiative → 7 hood(s), approval (cycle 121 carry) → 22 hood(s)
+  log: checkForPromotions_ v2.3: 1 citizens promoted (1 by migration wave)
+  log: decayMediaAttention_: 20 attention decays, 0 tier demotions
+  log: checkFamilyMatchPromotions_: POP-00708 Mitchell grabbed for a spouse — Kevin Thompson (Laurel) is not in or beside Uptown; nothing lands (C122)
+  log: processAdvancementIntake_ v1.4 complete: {"usageProcessed":34,"usageSkipped":0,"advancementsProcessed":34,"promotionsTriggered":2,"errors":[],"paperFame":0,"paperFameNoRow":0,"paperFameUnresolved":0,"ladderSeededHeld":69,"emergencePromotionsQueued":0,"familyEm
+  log: {"cycle":122,"totalMs":190122,"phaseCount":132,"slowest":[{"phase":"Phase11-MaintainLifeHistoryLog","ms":35254,"ok":true},{"phase":"Phase10-ExecuteIntents","ms":19500,"ok":true},{"phase":"Phase5-CitizenEvents","ms":17805,"ok":true},{"phase":"Phase5-Advancement
+  log: Cycle completed. Engine errors logged: 0; audit issues tracked: 0; rng draws: 36648
+  silence lines: 1 (naming INIT-90x / a bench motion: 0)
+output/engine-sheet/2026-11-30-c51m/run.sh: line 32: syntax error near unexpected token `then'
+output/engine-sheet/2026-11-30-c51m/run.sh: line 32: `D/fire-$LABEL-$i.out; then echo "HALT fire"; q < $D/fire-$LABEL-$i.out | tail -30; CHK=2; break; fi'

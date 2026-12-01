@@ -1,0 +1,140 @@
+AIM = BENCH (script read the bench marker)
+== push code a44ad3a77
+bench pull-back byte-identical to /root/GodWorld/output/engine-sheet/2026-11-30-c51m/c51m.sha256
+== sync from live
+Read-back verified. PropertiesService unchanged; verify the copied carry ring and any ghost recovery on the first fire.
+{"fireGuardMinutes":"0","cycleCountFormatted":"118","cycleCountIsNumber":true}
+clearfire 122: {"ok":true,"cleared":{"cycle":122,"state":"done"}}
+clearcheckpoint: {"ok":true,"cleared":null,"triggersDeleted":0}
+== fire 1: bench cycleCount 118
+fire C119 rc=0 "verdict": "PASS" "wallS": 230
+bench floor open (civicMotionsOn read back 1); planted MV-118-civic-office-council-d2-bench: "Downtown Lantern Night" [event → Downtown]
+== floor, closed-door check (dry, no calls)
+[floor] MV-118-civic-office-council-d2-bench "Downtown Lantern Night" [event → Downtown]: {"COUNCIL-D1":"NO-CALL","COUNCIL-D2":"NO-CALL","COUNCIL-D3":"NO-CALL","COUNCIL-D4":"NO-CALL","COUNCIL-D5":"NO-CALL","COUNCIL-D6":"NO-CALL","COUNCIL-D7":"NO-CALL","COUNCIL-D8":"NO-CALL","COUNCIL-D9":"NO-CALL"}
+[floor] dry — 1 item(s) would be written, dated C120.
+{"on":true,"items":1,"asked":0,"written":0,"dry":true}
+== floor, apply, the nine seats asked
+[floor] COUNCIL-D9 Terrence Mobley: MV-118-civic-office-council-d2-bench YES
+[floor] COUNCIL-D3 Rose Delgado: MV-118-civic-office-council-d2-bench YES
+[floor] COUNCIL-D1 Denise Carter: MV-118-civic-office-council-d2-bench YES
+[floor] COUNCIL-D5 Janae Rivers: MV-118-civic-office-council-d2-bench YES
+[floor] COUNCIL-D2 Leonard Tran: MV-118-civic-office-council-d2-bench YES
+[floor] COUNCIL-D4 Ramon Vega: MV-118-civic-office-council-d2-bench YES
+[floor] COUNCIL-D6 Elliott Crane: MV-118-civic-office-council-d2-bench NO
+[floor] COUNCIL-D7 Warren Ashford: MV-118-civic-office-council-d2-bench NO
+[floor] COUNCIL-D8 Nina Chen: MV-118-civic-office-council-d2-bench NO
+[floor] MV-118-civic-office-council-d2-bench "Downtown Lantern Night" [event → Downtown]: {"COUNCIL-D1":"YES","COUNCIL-D2":"YES","COUNCIL-D3":"YES","COUNCIL-D4":"YES","COUNCIL-D5":"YES","COUNCIL-D6":"NO","COUNCIL-D7":"NO","COUNCIL-D8":"NO","COUNCIL-D9":"YES"}
+[floor] tracker gained column(s): Ballots, Mold
+[floor] MV-118-civic-office-council-d2-bench → INIT-016 minted
+[floor] 1 row(s) written, dated C120.
+{"on":true,"items":1,"asked":9,"written":1,"dry":false}
+== floor again (a seat that failed is asked again; nothing minted twice)
+[floor] INIT-016 "Downtown Lantern Night" [event → Downtown]: {"COUNCIL-D1":"YES","COUNCIL-D2":"YES","COUNCIL-D3":"YES","COUNCIL-D4":"YES","COUNCIL-D5":"YES","COUNCIL-D6":"NO","COUNCIL-D7":"NO","COUNCIL-D8":"NO","COUNCIL-D9":"YES"}
+[floor] 0 row(s) written, dated C120.
+{"on":true,"items":1,"asked":0,"written":0,"dry":false}
+  INIT-016 "Downtown Lantern Night" pending-vote VoteCycle 120 mold event → Downtown | Outcome -
+    ballots {"COUNCIL-D1":"YES","COUNCIL-D2":"YES","COUNCIL-D3":"YES","COUNCIL-D4":"YES","COUNCIL-D5":"YES","COUNCIL-D6":"NO","COUNCIL-D7":"NO","COUNCIL-D8":"NO","COUNCIL-D9":"YES"}
+    notes Proposed by Leonard Tran in C118: An evening street fair on the main blocks — lanterns, food stalls, music — so the neighborhood has a night of its own.
+  C119 Downtown: mood 0.23, retail 16.55, nightlife 1.14
+  COUNCIL-D9 YES — A modest, bounded street fair that gives Downtown a night of its own is a reasonable spend, and D9's own Uptown nightlife corridor stands to gain from foot traffic that crosses over rather than drains away.
+  COUNCIL-D3 YES — A modest treasury cost for a night that lifts Downtown's mood and foot traffic, and I'll back a colleague's district event the way I'd want D3's Fruitvale and San Antonio nights backed.
+  COUNCIL-D1 YES — A lantern night gives Downtown a night of its own and puts foot traffic past the storefronts my West Oakland and Brooklyn people travel to, and at a million over three cycles it is a modest ask rather than a drain.
+  COUNCIL-D5 YES — A $1M evening street fair downtown draws foot traffic and nightlife across the city, and D5 families deserve a shared night out — East Oakland's mood sits at 0.1, so I'll take a lift that doesn't cost our blocks a dime.
+  COUNCIL-D2 YES — Downtown is growing but has low mood, and a three-Cycle street fair is a practical way to support local retail and nighttime activity.
+  COUNCIL-D4 YES — A three-Cycle street fair offers a concrete boost to Downtown’s nightlife, retail, and foot traffic, and I support the investment despite the limited fiscal detail provided.
+  COUNCIL-D6 NO — One million dollars from the treasury is an excessive outlay for a street fair without a clear cost-recovery plan or lasting fiscal return.
+  COUNCIL-D7 NO — A one-million-dollar draw from the general treasury for a three-cycle evening street fair lacks any cost-recovery framework or audit controls to justify the expense.
+  COUNCIL-D8 NO — A one-million-dollar draw on the treasury requires complete operational documentation, traffic impact assessments, and clear accounting schedules before I can vote to authorize it.
+  COUNCIL-D1 YES — 
+  COUNCIL-D2 YES — 
+  COUNCIL-D3 YES — 
+  COUNCIL-D4 YES — 
+  COUNCIL-D5 YES — 
+  COUNCIL-D6 NO — 
+  COUNCIL-D7 NO — 
+  COUNCIL-D8 NO — 
+  COUNCIL-D9 YES — 
+  calls: D1 1, D2 1, D3 1, D4 1, D5 1, D6 1, D7 1, D8 1, D9 1
+  week record: MV-118-civic-office-council-d2-bench → on the council floor as INIT-016, vote at C120
+== fire 2: bench cycleCount 119
+fire C120 rc=0 "verdict": "PASS" "wallS": 163
+  INIT-016 "Downtown Lantern Night" passed VoteCycle 120 mold event → Downtown | Outcome PASSED
+    ballots {"COUNCIL-D1":"YES","COUNCIL-D2":"YES","COUNCIL-D3":"YES","COUNCIL-D4":"YES","COUNCIL-D5":"YES","COUNCIL-D6":"NO","COUNCIL-D7":"NO","COUNCIL-D8":"NO","COUNCIL-D9":"YES"}
+    notes Proposed by Leonard Tran in C118: An evening street fair on the main blocks — lanterns, food stalls, music — so the neighborhood has a night of its own. / Cycle 120: Passed 6-3. D1 yes, D2 yes, D3 yes, D4 yes, D5 yes, D6 no, D7 no, D8 no, D9 yes.
+  C120 Downtown: mood 0.18, retail 16.9, nightlife 1.1
+  COUNCIL-D9 YES — A modest, bounded street fair that gives Downtown a night of its own is a reasonable spend, and D9's own Uptown nightlife corridor stands to gain from foot traffic that crosses over rather than drains away.
+  COUNCIL-D3 YES — A modest treasury cost for a night that lifts Downtown's mood and foot traffic, and I'll back a colleague's district event the way I'd want D3's Fruitvale and San Antonio nights backed.
+  COUNCIL-D1 YES — A lantern night gives Downtown a night of its own and puts foot traffic past the storefronts my West Oakland and Brooklyn people travel to, and at a million over three cycles it is a modest ask rather than a drain.
+  COUNCIL-D5 YES — A $1M evening street fair downtown draws foot traffic and nightlife across the city, and D5 families deserve a shared night out — East Oakland's mood sits at 0.1, so I'll take a lift that doesn't cost our blocks a dime.
+  COUNCIL-D2 YES — Downtown is growing but has low mood, and a three-Cycle street fair is a practical way to support local retail and nighttime activity.
+  COUNCIL-D4 YES — A three-Cycle street fair offers a concrete boost to Downtown’s nightlife, retail, and foot traffic, and I support the investment despite the limited fiscal detail provided.
+  COUNCIL-D6 NO — One million dollars from the treasury is an excessive outlay for a street fair without a clear cost-recovery plan or lasting fiscal return.
+  COUNCIL-D7 NO — A one-million-dollar draw from the general treasury for a three-cycle evening street fair lacks any cost-recovery framework or audit controls to justify the expense.
+  COUNCIL-D8 NO — A one-million-dollar draw on the treasury requires complete operational documentation, traffic impact assessments, and clear accounting schedules before I can vote to authorize it.
+  COUNCIL-D1 YES — 
+  COUNCIL-D2 YES — 
+  COUNCIL-D3 YES — 
+  COUNCIL-D4 YES — 
+  COUNCIL-D5 YES — 
+  COUNCIL-D6 NO — 
+  COUNCIL-D7 NO — 
+  COUNCIL-D8 NO — 
+  COUNCIL-D9 YES — 
+  calls: D1 1, D2 1, D3 1, D4 1, D5 1, D6 1, D7 1, D8 1, D9 1
+  week record: MV-118-civic-office-council-d2-bench → on the council floor as INIT-016, vote at C120
+== fire 3: bench cycleCount 120
+fire C121 rc=0 "verdict": "PASS" "wallS": 188
+  INIT-016 "Downtown Lantern Night" passed VoteCycle 120 mold event → Downtown | Outcome PASSED
+    ballots {"COUNCIL-D1":"YES","COUNCIL-D2":"YES","COUNCIL-D3":"YES","COUNCIL-D4":"YES","COUNCIL-D5":"YES","COUNCIL-D6":"NO","COUNCIL-D7":"NO","COUNCIL-D8":"NO","COUNCIL-D9":"YES"}
+    notes Proposed by Leonard Tran in C118: An evening street fair on the main blocks — lanterns, food stalls, music — so the neighborhood has a night of its own. / Cycle 120: Passed 6-3. D1 yes, D2 yes, D3 yes, D4 yes, D5 yes, D6 no, D7 no, D8 no, D9 yes.
+  C121 Downtown: mood 0.18, retail 16.32, nightlife 1.13
+  treasury: {"Cycle":"121","Entry":"APPROPRIATION","Amount":"-1000000","Counterparty":"INIT-016","BalanceAfter":"503337246","Note":"motion funded in full"}
+  COUNCIL-D9 YES — A modest, bounded street fair that gives Downtown a night of its own is a reasonable spend, and D9's own Uptown nightlife corridor stands to gain from foot traffic that crosses over rather than drains away.
+  COUNCIL-D3 YES — A modest treasury cost for a night that lifts Downtown's mood and foot traffic, and I'll back a colleague's district event the way I'd want D3's Fruitvale and San Antonio nights backed.
+  COUNCIL-D1 YES — A lantern night gives Downtown a night of its own and puts foot traffic past the storefronts my West Oakland and Brooklyn people travel to, and at a million over three cycles it is a modest ask rather than a drain.
+  COUNCIL-D5 YES — A $1M evening street fair downtown draws foot traffic and nightlife across the city, and D5 families deserve a shared night out — East Oakland's mood sits at 0.1, so I'll take a lift that doesn't cost our blocks a dime.
+  COUNCIL-D2 YES — Downtown is growing but has low mood, and a three-Cycle street fair is a practical way to support local retail and nighttime activity.
+  COUNCIL-D4 YES — A three-Cycle street fair offers a concrete boost to Downtown’s nightlife, retail, and foot traffic, and I support the investment despite the limited fiscal detail provided.
+  COUNCIL-D6 NO — One million dollars from the treasury is an excessive outlay for a street fair without a clear cost-recovery plan or lasting fiscal return.
+  COUNCIL-D7 NO — A one-million-dollar draw from the general treasury for a three-cycle evening street fair lacks any cost-recovery framework or audit controls to justify the expense.
+  COUNCIL-D8 NO — A one-million-dollar draw on the treasury requires complete operational documentation, traffic impact assessments, and clear accounting schedules before I can vote to authorize it.
+  COUNCIL-D1 YES — 
+  COUNCIL-D2 YES — 
+  COUNCIL-D3 YES — 
+  COUNCIL-D4 YES — 
+  COUNCIL-D5 YES — 
+  COUNCIL-D6 NO — 
+  COUNCIL-D7 NO — 
+  COUNCIL-D8 NO — 
+  COUNCIL-D9 YES — 
+  calls: D1 1, D2 1, D3 1, D4 1, D5 1, D6 1, D7 1, D8 1, D9 1
+  week record: MV-118-civic-office-council-d2-bench → on the council floor as INIT-016, vote at C120
+== fire 4: bench cycleCount 121
+fire C122 rc=0 "verdict": "PASS" "wallS": 124
+  INIT-016 "Downtown Lantern Night" passed VoteCycle 120 mold event → Downtown | Outcome PASSED
+    ballots {"COUNCIL-D1":"YES","COUNCIL-D2":"YES","COUNCIL-D3":"YES","COUNCIL-D4":"YES","COUNCIL-D5":"YES","COUNCIL-D6":"NO","COUNCIL-D7":"NO","COUNCIL-D8":"NO","COUNCIL-D9":"YES"}
+    notes Proposed by Leonard Tran in C118: An evening street fair on the main blocks — lanterns, food stalls, music — so the neighborhood has a night of its own. / Cycle 120: Passed 6-3. D1 yes, D2 yes, D3 yes, D4 yes, D5 yes, D6 no, D7 no, D8 no, D9 yes.
+  C122 Downtown: mood 0.31, retail 16.28, nightlife 1.06
+  treasury: {"Cycle":"121","Entry":"APPROPRIATION","Amount":"-1000000","Counterparty":"INIT-016","BalanceAfter":"503337246","Note":"motion funded in full"}
+  COUNCIL-D9 YES — A modest, bounded street fair that gives Downtown a night of its own is a reasonable spend, and D9's own Uptown nightlife corridor stands to gain from foot traffic that crosses over rather than drains away.
+  COUNCIL-D3 YES — A modest treasury cost for a night that lifts Downtown's mood and foot traffic, and I'll back a colleague's district event the way I'd want D3's Fruitvale and San Antonio nights backed.
+  COUNCIL-D1 YES — A lantern night gives Downtown a night of its own and puts foot traffic past the storefronts my West Oakland and Brooklyn people travel to, and at a million over three cycles it is a modest ask rather than a drain.
+  COUNCIL-D5 YES — A $1M evening street fair downtown draws foot traffic and nightlife across the city, and D5 families deserve a shared night out — East Oakland's mood sits at 0.1, so I'll take a lift that doesn't cost our blocks a dime.
+  COUNCIL-D2 YES — Downtown is growing but has low mood, and a three-Cycle street fair is a practical way to support local retail and nighttime activity.
+  COUNCIL-D4 YES — A three-Cycle street fair offers a concrete boost to Downtown’s nightlife, retail, and foot traffic, and I support the investment despite the limited fiscal detail provided.
+  COUNCIL-D6 NO — One million dollars from the treasury is an excessive outlay for a street fair without a clear cost-recovery plan or lasting fiscal return.
+  COUNCIL-D7 NO — A one-million-dollar draw from the general treasury for a three-cycle evening street fair lacks any cost-recovery framework or audit controls to justify the expense.
+  COUNCIL-D8 NO — A one-million-dollar draw on the treasury requires complete operational documentation, traffic impact assessments, and clear accounting schedules before I can vote to authorize it.
+  COUNCIL-D1 YES — 
+  COUNCIL-D2 YES — 
+  COUNCIL-D3 YES — 
+  COUNCIL-D4 YES — 
+  COUNCIL-D5 YES — 
+  COUNCIL-D6 NO — 
+  COUNCIL-D7 NO — 
+  COUNCIL-D8 NO — 
+  COUNCIL-D9 YES — 
+  calls: D1 1, D2 1, D3 1, D4 1, D5 1, D6 1, D7 1, D8 1, D9 1
+  week record: MV-118-civic-office-council-d2-bench → on the council floor as INIT-016, vote at C120
+== final sync from live
+Read-back verified. PropertiesService unchanged; verify the copied carry ring and any ghost recovery on the first fire.

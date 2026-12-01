@@ -1,0 +1,105 @@
+
+== start — motions C118, control C118 | Engine_Errors 10 / 10
+  Rockridge (INIT-901 event, passed 5-4): Sentiment 0.05 vs 0.05 (0) | RetailVitality 13.9 vs 13.9 (0) | NightlifeProfile 1.18 vs 1.18 (0) | EventAttractiveness 20.97 vs 20.97 (0) | SchoolQualityIndex 8.33 vs 8.33 (0)
+  Glenview (INIT-902 park, failed 4-5): Sentiment 0.09 vs 0.09 (0) | RetailVitality 5.2 vs 5.2 (0) | NightlifeProfile 0.72 vs 0.72 (0) | EventAttractiveness 13.5 vs 13.5 (0) | SchoolQualityIndex 6.79 vs 6.79 (0)
+  Dimond (INIT-903 shopping, not held (4 ballots)): Sentiment -0.02 vs -0.02 (0) | RetailVitality 6.39 vs 6.39 (0) | NightlifeProfile 0.82 vs 0.82 (0) | EventAttractiveness 17.25 vs 17.25 (0) | SchoolQualityIndex 6.82 vs 6.82 (0)
+  Laurel (INIT-904 school, passed 9-0): Sentiment 0.08 vs 0.08 (0) | RetailVitality 8.02 vs 8.02 (0) | NightlifeProfile 1.04 vs 1.04 (0) | EventAttractiveness 20.31 vs 20.31 (0) | SchoolQualityIndex 7.9 vs 7.9 (0)
+  the other 18 hoods, largest |motions − control|: Sentiment 0.000 | RetailVitality 0.000 | NightlifeProfile 0.000 | EventAttractiveness 0.000 | SchoolQualityIndex 0.000
+  other hoods that differ at all: none
+  the 14 old rows, motions vs control: identical
+  treasury balance 142011281 vs 142011281 (0) | approvals differ: no
+  log: decayMediaAttention_: 16 attention decays, 1 tier demotions
+  log: checkFamilyMatchPromotions_: Etienne Polito (age 25) joins the background as the child of POP-00004 — the grab met Devon Johnson (C118)
+  log: processAdvancementIntake_ v1.4 complete: {"usageProcessed":71,"usageSkipped":0,"advancementsProcessed":98,"promotionsTriggered":4,"errors":[],"paperFame":3,"paperFameNoRow":34,"paperFameUnresolved":0,
+
+== after fire 1 — motions C119, control C119 | Engine_Errors 10 / 10
+  Rockridge (INIT-901 event, passed 5-4): Sentiment 0.14 vs 0.14 (0) | RetailVitality 14.14 vs 14.14 (0) | NightlifeProfile 1.1 vs 1.1 (0) | EventAttractiveness 9.58 vs 9.58 (0) | SchoolQualityIndex 8.29 vs 8.29 (0)
+  Glenview (INIT-902 park, failed 4-5): Sentiment -0.05 vs -0.05 (0) | RetailVitality 5.02 vs 5.02 (0) | NightlifeProfile 0.76 vs 0.76 (0) | EventAttractiveness 6.5 vs 6.5 (0) | SchoolQualityIndex 6.77 vs 6.77 (0)
+  Dimond (INIT-903 shopping, not held (4 ballots)): Sentiment -0.06 vs -0.06 (0) | RetailVitality 6.51 vs 6.51 (0) | NightlifeProfile 0.84 vs 0.84 (0) | EventAttractiveness 7.25 vs 7.25 (0) | SchoolQualityIndex 6.81 vs 6.81 (0)
+  Laurel (INIT-904 school, passed 9-0): Sentiment 0 vs 0 (0) | RetailVitality 8.42 vs 8.42 (0) | NightlifeProfile 0.85 vs 0.85 (0) | EventAttractiveness 9.25 vs 9.25 (0) | SchoolQualityIndex 7.89 vs 7.89 (0)
+  the other 18 hoods, largest |motions − control|: Sentiment 0.000 | RetailVitality 0.000 | NightlifeProfile 0.000 | EventAttractiveness 0.000 | SchoolQualityIndex 0.000
+  other hoods that differ at all: none
+  INIT-901 passed VoteCycle 119 paid -/-
+  INIT-902 failed VoteCycle 119 paid -/-
+  INIT-903 pending-vote VoteCycle 119 paid -/-
+  INIT-904 passed VoteCycle 119 paid -/-
+  the 14 old rows, motions vs control: identical
+  treasury balance 144652626 vs 144652626 (0) | approvals differ: no
+  log: civic.51 config ready: seeded 9 row(s)
+  log: civicInitiativeEngine: INIT-901 motion PASSED 5-4 by recorded ballots
+  log: civicInitiativeEngine: INIT-902 motion FAILED 4-5 by recorded ballots
+  log: civicInitiativeEngine: INIT-903 motion not held: 4 ballot(s), 5 needed
+  log: civicInitiativeEngine: INIT-904 motion PASSED 9-0 by recorded ballots
+  log: decayMediaAttention_: 26 attention decays, 1 tier demotions
+  log: checkFamilyMatchPromotions_: POP-00688 Jumper grabbed for a spouse — Isaac Clark is not a female spouse; nothing lands (C119)
+  log: processAdvancementIntake_ v1.4 complete: {"usageProcessed":35,"usageSkipped":0,"advancementsProcessed":71,"promotionsTriggered":3,"errors":[],"paperFame":0,"paperFameNoRow":0,"paperFameUnresolved":0,"
+
+== after fire 2 — motions C120, control C120 | Engine_Errors 10 / 10
+  Rockridge (INIT-901 event, passed 5-4): Sentiment 0.09 vs 0.03 (+0.06) | RetailVitality 13.63 vs 13.63 (0) | NightlifeProfile 0.92 vs 0.92 (0) | EventAttractiveness 9.9 vs 9.9 (0) | SchoolQualityIndex 8.26 vs 8.26 (0)
+  Glenview (INIT-902 park, failed 4-5): Sentiment -0.19 vs -0.16 (-0.03) | RetailVitality 5.69 vs 5.73 (-0.04) | NightlifeProfile 0.65 vs 0.65 (0) | EventAttractiveness 6 vs 6 (0) | SchoolQualityIndex 6.75 vs 6.75 (0)
+  Dimond (INIT-903 shopping, not held (4 ballots)): Sentiment -0.05 vs -0.05 (0) | RetailVitality 6.62 vs 6.62 (0) | NightlifeProfile 0.94 vs 0.94 (0) | EventAttractiveness 9 vs 9 (0) | SchoolQualityIndex 6.8 vs 6.8 (0)
+  Laurel (INIT-904 school, passed 9-0): Sentiment -0.16 vs -0.2 (+0.04) | RetailVitality 5.18 vs 5.18 (0) | NightlifeProfile 0.82 vs 0.82 (0) | EventAttractiveness 9.68 vs 9.68 (0) | SchoolQualityIndex 7.93 vs 7.88 (+0.05)
+  the other 18 hoods, largest |motions − control|: Sentiment 0.000 | RetailVitality 0.000 | NightlifeProfile 0.000 | EventAttractiveness 0.000 | SchoolQualityIndex 0.000
+  other hoods that differ at all: none
+  INIT-901 passed VoteCycle 119 paid 1000000/1000000
+  INIT-902 failed VoteCycle 119 paid -/-
+  INIT-903 pending-vote VoteCycle 119 paid -/-
+  INIT-904 passed VoteCycle 119 paid 20000000/20000000
+  the 14 old rows, motions vs control: identical
+  treasury balance 483337246 vs 504337246 (-21000000) | approvals differ: no
+  log: civic.51 config ready: seeded 0 row(s)
+  log: motion INIT-901 "Rockridge Night Market": event passed, fire 1 of 3, strength 1 → Rockridge
+  log: motion INIT-902 "Glenview Pocket Park": park failed, fire 1 of 12, strength -0.6 → Glenview
+  log: motion INIT-904 "Laurel School Wing": school passed, fire 1 of 12, strength 1 → Laurel
+  log: civicInitiativeEngine: INIT-903 motion not held: 4 ballot(s), 5 needed
+  log: checkForPromotions_ v2.3: 1 citizens promoted (1 by migration wave)
+  log: decayMediaAttention_: 29 attention decays, 2 tier demotions
+  log: checkFamilyMatchPromotions_: POP-01012 Wally grabbed for a parent — Vanessa Carter (Lake Merritt) is not in or beside Rockridge; nothing lands (C120)
+  log: processAdvancementIntake_ v1.4 complete: {"usageProcessed":34,"usageSkipped":0,"advancementsProcessed":35,"promotionsTriggered":3,"errors":[],"paperFame":0,"paperFameNoRow":0,"paperFameUnresolved":0,"
+
+== after fire 3 — motions C121, control C121 | Engine_Errors 10 / 10
+  Rockridge (INIT-901 event, passed 5-4): Sentiment -0.01 vs -0.04 (+0.03) | RetailVitality 14.29 vs 14.54 (-0.25) | NightlifeProfile 1.08 vs 1.07 (+0.01) | EventAttractiveness 11.57 vs 11.78 (-0.21) | SchoolQualityIndex 8.24 vs 8.24 (0)
+  Glenview (INIT-902 park, failed 4-5): Sentiment -0.2 vs -0.17 (-0.03) | RetailVitality 5.24 vs 6.23 (-0.99) | NightlifeProfile 0.67 vs 0.66 (+0.01) | EventAttractiveness 7.75 vs 7.25 (+0.5) | SchoolQualityIndex 6.73 vs 6.73 (0)
+  Dimond (INIT-903 shopping, not held (4 ballots)): Sentiment -0.04 vs -0.05 (+0.01) | RetailVitality 6.8 vs 6.91 (-0.11) | NightlifeProfile 0.81 vs 0.76 (+0.05) | EventAttractiveness 10 vs 9.5 (+0.5) | SchoolQualityIndex 6.79 vs 6.79 (0)
+  Laurel (INIT-904 school, passed 9-0): Sentiment -0.11 vs -0.18 (+0.07) | RetailVitality 6.23 vs 6.66 (-0.43) | NightlifeProfile 0.84 vs 0.95 (-0.11) | EventAttractiveness 10.44 vs 10.41 (+0.03) | SchoolQualityIndex 7.97 vs 7.87 (+0.1)
+  the other 18 hoods, largest |motions − control|: Sentiment 0.080 | RetailVitality 2.970 | NightlifeProfile 0.190 | EventAttractiveness 0.500 | SchoolQualityIndex 0.000
+  other hoods that differ at all: Downtown, Temescal, West Oakland, Fruitvale, Jack London, Adams Point, Grand Lake, Piedmont Ave, Chinatown, Brooklyn, Eastlake, Ivy Hill, San Antonio, KONO, Lake Merritt, Uptown, Baylight District, East Oakland
+  INIT-901 passed VoteCycle 119 paid 1000000/1000000
+  INIT-902 failed VoteCycle 119 paid -/-
+  INIT-903 pending-vote VoteCycle 119 paid -/-
+  INIT-904 passed VoteCycle 119 paid 20000000/20000000
+  the 14 old rows, motions vs control: identical
+  treasury balance 483479664 vs 504479664 (-21000000) | approvals differ: no
+  log: civic.51 config ready: seeded 0 row(s)
+  log: motion INIT-901 "Rockridge Night Market": event passed, fire 2 of 3, strength 0.733 → Rockridge
+  log: motion INIT-902 "Glenview Pocket Park": park failed, fire 2 of 12, strength -0.56 → Glenview
+  log: motion INIT-904 "Laurel School Wing": school passed, fire 2 of 12, strength 0.933 → Laurel
+  log: civicInitiativeEngine: INIT-903 motion not held: 4 ballot(s), 5 needed
+  log: applyPromotionDie_: pool exhausted — 4 forced repeat(s): lifeEvent.promotion.up 4 (24 draws / 20 lines)
+  log: checkForPromotions_ v2.3: 4 citizens promoted (4 by migration wave)
+  log: decayMediaAttention_: 20 attention decays, 1 tier demotions
+  log: checkFamilyMatchPromotions_: Esperanza Chung (age 29) joins the background as the child of POP-00839 — the grab met Audrey Kapoor (C121)
+  log: processAdvancementIntake_ v1.4 complete: {"usageProcessed":34,"usageSkipped":0,"advancementsProcessed":34,"promotionsTriggered":1,"errors":[],"paperFame":0,"paperFameNoRow":0,"paperFameUnresolved":0,"
+
+== after fire 4 — motions C122, control C122 | Engine_Errors 10 / 10
+  Rockridge (INIT-901 event, passed 5-4): Sentiment 0.07 vs -0.01 (+0.08) | RetailVitality 12.99 vs 13.38 (-0.39) | NightlifeProfile 1.18 vs 1.08 (+0.1) | EventAttractiveness 19.97 vs 20.18 (-0.21) | SchoolQualityIndex 8.23 vs 8.23 (0)
+  Glenview (INIT-902 park, failed 4-5): Sentiment -0.15 vs -0.04 (-0.11) | RetailVitality 6.15 vs 5.51 (+0.64) | NightlifeProfile 0.72 vs 0.76 (-0.04) | EventAttractiveness 13.5 vs 12.25 (+1.25) | SchoolQualityIndex 6.71 vs 6.71 (0)
+  Dimond (INIT-903 shopping, not held (4 ballots)): Sentiment -0.08 vs -0.01 (-0.07) | RetailVitality 7.76 vs 7.25 (+0.51) | NightlifeProfile 0.8 vs 0.9 (-0.1) | EventAttractiveness 15.5 vs 15.25 (+0.25) | SchoolQualityIndex 6.78 vs 6.78 (0)
+  Laurel (INIT-904 school, passed 9-0): Sentiment -0.07 vs -0.08 (+0.01) | RetailVitality 7.12 vs 6.57 (+0.55) | NightlifeProfile 0.88 vs 0.96 (-0.08) | EventAttractiveness 18.18 vs 19.13 (-0.95) | SchoolQualityIndex 8.01 vs 7.86 (+0.15)
+  the other 18 hoods, largest |motions − control|: Sentiment 0.050 | RetailVitality 2.960 | NightlifeProfile 0.290 | EventAttractiveness 1.250 | SchoolQualityIndex 0.000
+  other hoods that differ at all: Downtown, Temescal, West Oakland, Fruitvale, Jack London, Adams Point, Grand Lake, Piedmont Ave, Chinatown, Brooklyn, Eastlake, Ivy Hill, San Antonio, KONO, Lake Merritt, Uptown, Baylight District, East Oakland
+  INIT-901 resolved VoteCycle 119 paid 1000000/1000000
+  INIT-902 failed VoteCycle 119 paid -/-
+  INIT-903 pending-vote VoteCycle 119 paid -/-
+  INIT-904 passed VoteCycle 119 paid 20000000/20000000
+  the 14 old rows, motions vs control: identical
+  treasury balance 483613995 vs 504613995 (-21000000) | approvals differ: yes
+  log: civic.51 config ready: seeded 0 row(s)
+  log: motion INIT-901 "Rockridge Night Market": event passed, fire 3 of 3, strength 0.467 → Rockridge
+  log: motion INIT-902 "Glenview Pocket Park": park failed, fire 3 of 12, strength -0.52 → Glenview
+  log: motion INIT-904 "Laurel School Wing": school passed, fire 3 of 12, strength 0.867 → Laurel
+  log: civicInitiativeEngine: INIT-901 motion run over (passed at C119, run 3) -> resolved
+  log: civicInitiativeEngine: INIT-903 motion not held: 4 ballot(s), 5 needed
+  log: decayMediaAttention_: 20 attention decays, 0 tier demotions
+  log: checkFamilyMatchPromotions_: Hiroshi Neilon (age 10) joins the background as the child of POP-00170 — the grab met Hector Campbell (C122)
+  log: processAdvancementIntake_ v1.4 complete: {"usageProcessed":34,"usageSkipped":0,"advancementsProcessed":34,"promotionsTriggered":2,"errors":[],"paperFame":0,"paperFameNoRow":0,"paperFameUnresolved":0,"

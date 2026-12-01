@@ -174,12 +174,28 @@ function civicMotionStep_(ctx, row, ix, cycle) {
     return out;
   }
 
-  if (voteCycle < 1 || voteCycle > cycle) return out;   // undated, or dated for a later fire
   var tally = civicCountBallots_(row[ix.ballots]);
   if (tally.error) { out.error = tally.error; return out; }
+  var dated = voteCycle >= 1 && voteCycle <= cycle;     // false: undated, or dated for a later fire
   // too few YES + NO and a seat still to hear from: the vote waits. All nine cast (abstentions count as cast) and
   // the vote is held on what was cast — a motion can never wait on a seat that has already answered.
-  if (tally.yes + tally.no < cfg.votesNeeded && tally.yes + tally.no + tally.abstain < 9) {
+  var short = tally.yes + tally.no < cfg.votesNeeded && tally.yes + tally.no + tally.abstain < 9;
+  // builder 2026-12-01 ("set an number of weeks before it dies"): a motion still not voted civicMotionFloorCycles
+  // Cycles after its proposal leaves the floor. It was never rejected, so it closes 'resolved' with Outcome
+  // LAPSED — not 'failed', which would land the fail line. The Ballots cell stays: who did not answer is the record.
+  var proposed = ix.proposedCycle >= 0 ? civicCycleCell_(row[ix.proposedCycle]).n : 0;
+  if (cfg.floorCycles > 0 && proposed >= 1 && cycle - proposed > cfg.floorCycles && (!dated || short)) {
+    row[ix.status] = 'resolved';
+    if (ix.outcome >= 0) row[ix.outcome] = 'LAPSED';
+    if (ix.lastUpdated >= 0) row[ix.lastUpdated] = ctx.now;
+    if (ix.notes >= 0) row[ix.notes] = civicAppendLine_(row[ix.notes], 'Cycle ' + cycle + ': off the floor without a vote — ' +
+      (tally.yes + tally.no) + ' ballot(s) cast in ' + (cycle - proposed) + ' Cycles, ' + cfg.votesNeeded + ' needed. ' + tally.rollCall);
+    out.changed = true;
+    out.log = 'motion lapsed: ' + (tally.yes + tally.no) + ' ballot(s) in ' + (cycle - proposed) + ' Cycles (limit ' + cfg.floorCycles + ') -> resolved';
+    return out;
+  }
+  if (!dated) return out;
+  if (short) {
     // said once, at the fire it was dated for; the floor re-dates it when it asks again
     if (voteCycle === cycle && ix.notes >= 0) {
       row[ix.notes] = civicAppendLine_(row[ix.notes], 'Cycle ' + cycle + ': vote not held — ' + (tally.yes + tally.no) +
@@ -463,7 +479,7 @@ function runCivicInitiativeEngine_(ctx) {
     if (type === 'motion') {
       var motionStep = civicMotionStep_(ctx, row, {
         id: iID, name: iName, status: iStatus, voteCycle: iVoteCycle, outcome: iOutcome,
-        notes: iNotes, lastUpdated: iLastUpdated, ballots: idx('Ballots'), mold: idx('Mold')
+        notes: iNotes, lastUpdated: iLastUpdated, ballots: idx('Ballots'), mold: idx('Mold'), proposedCycle: idx('ProposedCycle')
       }, cycle);
       if (motionStep.error) {
         var motionErr = new Error('civicInitiativeEngine: ' + (initId || name) + ' — ' + motionStep.error + '; this motion is not processed this fire');

@@ -9,7 +9,7 @@ for (const f of ['phase01-config/engine94SheetContract.js', 'phase05-citizens/ci
 const seeds = vm.runInContext('CIVIC51_CONFIG_SEEDS.concat(CIVIC51_NUMBER_SEEDS)', c);
 const config = {}; seeds.forEach(x => { config[x[0]] = x[1]; });
 let n = 0; const t = (name, fn) => { try { fn(); n++; } catch (e) { console.error('FAILED: ' + name + '\n' + (e.stack || e.message)); process.exit(1); } };
-const ix = { status: 0, voteCycle: 1, ballots: 2, mold: 3, notes: 4, outcome: 5, lastUpdated: 6 };
+const ix = { status: 0, voteCycle: 1, ballots: 2, mold: 3, notes: 4, outcome: 5, lastUpdated: 6, proposedCycle: 7 };
 const ballots = votes => { const o = {}; votes.forEach((v, i) => { o['COUNCIL-D' + (i + 1)] = v; }); return JSON.stringify(o); };
 const step = (row, cycle) => { const ctx = { config, now: 'NOW' }; const out = JSON.parse(JSON.stringify(c.civicMotionStep_(ctx, row, ix, cycle))); return out; };
 const Y = 'YES', N = 'NO', A = 'ABSTAIN', X = 'NO-CALL';
@@ -46,6 +46,29 @@ t('unreadable input is an error, never a decision: bad JSON, a non-council name,
 
 const cfg = JSON.parse(JSON.stringify(vm.runInContext('civicMolds_({config: __cfg})', Object.assign(c, { __cfg: config }))));
 const plan = r => JSON.parse(JSON.stringify(c.planMotionEffect_(cfg, r)));
+t('a motion short of ballots leaves the floor after the set Cycles: resolved, LAPSED, the ballots kept, nothing lands', () => {
+  const cell = ballots([Y, Y, Y, N, X, X, X, X, X]);
+  const row = ['pending-vote', 124, cell, 'shopping', '', '', '', 118];
+  step(row, 124); assert.strictEqual(row[0], 'pending-vote');                      // 6 Cycles after its proposal: the limit itself is still on the floor
+  row[1] = 126; const o = step(row, 125);                                           // 7 Cycles, and the floor has re-dated it ahead
+  assert.ok(o.changed && /lapsed/.test(o.log)); assert.strictEqual(row[0], 'resolved'); assert.strictEqual(row[5], 'LAPSED'); assert.strictEqual(row[2], cell);
+  assert.ok(/off the floor without a vote — 4 ballot\(s\) cast in 7 Cycles/.test(row[4]) && /D5 no-call/.test(row[4]));
+  assert.ok(!plan({ status: row[0], mold: 'shopping', voteCycle: 126, cycle: 127 }).active);
+  const before = JSON.stringify(row); assert.ok(!step(row, 126).changed); assert.strictEqual(JSON.stringify(row), before);
+});
+t('past the limit with the ballots in: the vote is held, not lapsed; no proposal week or a limit of 0: it waits', () => {
+  const held = ['pending-vote', 130, ballots([Y, Y, Y, Y, Y, N, X, X, X]), 'park', '', '', '', 110]; step(held, 130); assert.strictEqual(held[0], 'passed');
+  const undatedOrigin = ['pending-vote', 130, ballots([Y, X, X, X, X, X, X, X, X]), 'park', '', '', '', '']; step(undatedOrigin, 130); assert.strictEqual(undatedOrigin[0], 'pending-vote');
+  const off = ['pending-vote', 130, ballots([Y, X, X, X, X, X, X, X, X]), 'park', '', '', '', 110];
+  c.civicMotionStep_({ config: Object.assign({}, config, { civicMotionFloorCycles: 0 }), now: 'NOW' }, off, ix, 130); assert.strictEqual(off[0], 'pending-vote');
+});
+t('the clinic eases illness on a pass only: full at the first fire, by the share paid, never on a fail', () => {
+  const health = (r, funded) => c.motionHealthIntensity_(plan(r), funded);
+  assert.strictEqual(health({ status: 'passed', mold: 'clinic', voteCycle: 119, cycle: 120 }, 1), cfg.molds.clinic.effects.health);
+  assert.strictEqual(health({ status: 'passed', mold: 'clinic', voteCycle: 119, cycle: 120 }, 0.5), cfg.molds.clinic.effects.health / 2);
+  assert.strictEqual(health({ status: 'failed', mold: 'clinic', voteCycle: 119, cycle: 120 }, 1), 0);
+  assert.strictEqual(health({ status: 'passed', mold: 'school', voteCycle: 119, cycle: 120 }, 1), 0);
+});
 t('landing: nothing before the vote or on the vote fire; fires 1..run after it; nothing after', () => {
   assert.ok(!plan({ status: 'pending-vote', mold: 'event', voteCycle: 119, cycle: 120 }).active);
   assert.ok(!plan({ status: 'passed', mold: 'event', voteCycle: 119, cycle: 119 }).active);

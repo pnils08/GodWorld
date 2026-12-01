@@ -24,7 +24,9 @@ t('parity: the Node reader and the engine reader give the same molds', () => {
 t('moldLine says the pass and the fail', () => {
   const m = lib.moldsFromConfigRows(cfgRows);
   const line = lib.moldLine('shopping', m.molds.shopping, m.failFactor);
-  assert.ok(/\$15M/.test(line) && /runs 10 Cycles/.test(line) && /retail \+0\.1/.test(line) && /retail -0\.06/.test(line), line);
+  const sh = m.molds.shopping;   // the numbers are the sheet's to turn: the line is checked against the mold it was given
+  assert.ok(line.includes(lib.money(sh.cost)) && line.includes('runs ' + sh.run + ' Cycles') && line.includes('retail +' + sh.effects.retail) &&
+    line.includes('retail ' + +(sh.effects.retail * m.failFactor).toFixed(3)), line);
 });
 
 const seats = []; for (let i = 1; i <= 9; i++) seats.push({ officeId: 'COUNCIL-D' + i, holder: 'Holder ' + i, district: 'D' + i, agentDir: 'civic-office-council-d' + i, model: 'm' + i });
@@ -71,6 +73,20 @@ t('ballotPrompt carries the mold line, the district numbers and the ids', () => 
   const m = lib.moldsFromConfigRows(cfgRows);
   const text = floor.ballotPrompt(seats[1], [{ key: 'MV-1', title: 'Night Market', mold: 'event', hoods: ['Chinatown'], office: 'COUNCIL-D2', proposer: 'Holder 2', why: 'people want it' }], m, ['- Chinatown: mood 0.06']);
   assert.ok(/id "MV-1"/.test(text) && /nightlife \+0\.08/.test(text) && /Chinatown: mood 0\.06/.test(text) && /5 YES votes of nine/.test(text));
+});
+
+t('the clinic line says illness on the pass side only; the treasury line carries the balance and the floor cost', () => {
+  const m = lib.moldsFromConfigRows(cfgRows);
+  const line = lib.moldLine('clinic', m.molds.clinic, m.failFactor);
+  const [passSide, failSide] = line.split('If it fails:');
+  assert.ok(/fewer people fall sick there/.test(passSide) && !/sick/.test(failSide) && !/health/.test(line), line);
+  const rows = [{ Cycle: '118', BalanceAfter: '141880526' }, { Cycle: '118', BalanceAfter: '142011281' }];
+  assert.strictEqual(lib.treasuryBalance(rows), 142011281); assert.strictEqual(lib.treasuryBalance([{ BalanceAfter: '' }]), null); assert.strictEqual(lib.treasuryLine([], 5), '');
+  const money = lib.treasuryLine(rows, 21000000);
+  assert.ok(/City treasury: \$142\.01M on hand\./.test(money) && /would cost \$21M if all pass/.test(money) && /lands weaker by the share unpaid/.test(money), money);
+  assert.ok(!/would cost/.test(lib.treasuryLine(rows)));
+  const text = floor.ballotPrompt(seats[1], [{ key: 'MV-1', title: 'Night Market', mold: 'event', hoods: ['Chinatown'], office: 'COUNCIL-D2', proposer: 'Holder 2', why: '' }], m, [], money);
+  assert.ok(text.indexOf(money) > 0 && text.indexOf(money) < text.indexOf('On the floor:'));
 });
 
 // M6 — the propose side

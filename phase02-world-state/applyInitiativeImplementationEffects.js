@@ -483,6 +483,10 @@ function applyInitiativeImplementationEffects_(ctx) {
         }
         mLandedOn.push(mHood);
       }
+      // the clinic channel: a PASS eases illness in its hoods through the same relief map a delivering health
+      // program uses (strongest per hood wins, below). Never negative — a clinic not built makes nobody sick.
+      var mHealth = motionHealthIntensity_(mPlan, mFunded);
+      if (mHealth > 0 && mLandedOn.length) pendingHealthRelief.push({ hoodsStr: mLandedOn.join(', '), intensity: mHealth, name: name });
       if (mLandedOn.length) {
         motionsLanded++;
         Logger.log('  motion ' + mId + ' "' + name + '": ' + mPlan.moldKey + ' ' + status + ', fire ' + mPlan.age + ' of ' + mPlan.run +
@@ -1276,6 +1280,12 @@ function planMotionEffect_(cfg, r) {
     // unpaid on any fire of its run, not only the first: a fire whose charge did not happen leaves the debt standing
     charge: passed && !paidOnRow, funded: funded
   };
+}
+
+/** civic.51 — the illness relief one landing motion gives its hoods this fire: its mold's health × strength × the share paid; 0 for a fail or a mold without it. Pure. */
+function motionHealthIntensity_(plan, funded) {
+  var h = Number(plan && plan.effects && plan.effects.health) * Number(plan.strength) * Number(funded);
+  return h > 0 ? Math.round(h * 1000) / 1000 : 0;
 }
 
 function treasuryDraw_(balance, amount) {

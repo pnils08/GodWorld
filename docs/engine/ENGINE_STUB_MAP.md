@@ -1,6 +1,6 @@
 # Engine Stub Map
 
-**Generated:** 2026-11-30 by `scripts/stubEngine.js` (mechanical scan — no LLM, no memory).
+**Generated:** 2026-12-01 by `scripts/stubEngine.js` (mechanical scan — no LLM, no memory).
 
 **Purpose:** Per-function ctx footprint + sheet targets + RNG usage across every engine JS file. Regenerate with `node scripts/stubEngine.js` after any engine change.
 
@@ -450,6 +450,8 @@
 - **cityHoodMultipliers_(demand, floor)**
 
 - **planMotionEffect_(cfg, r)**
+
+- **motionHealthIntensity_(plan, funded)**
 
 - **treasuryDraw_(balance, amount)**
 
@@ -4976,4 +4978,4 @@ _No top-level function declarations found (helper/constants file)._
 ---
 
 **Files scanned:** 179
-**Functions mapped:** 1810
+**Functions mapped:** 1811

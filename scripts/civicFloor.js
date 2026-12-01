@@ -14,7 +14,7 @@
 const fs = require('fs');
 const path = require('path');
 const ROOT = path.join(__dirname, '..');
-const { moldsFromConfigRows, moldLine } = require('../lib/civicMolds');
+const { moldsFromConfigRows, moldLine, treasuryLine } = require('../lib/civicMolds');
 const VOTES = ['YES', 'NO', 'ABSTAIN'];
 const MAX_TRIES = 24;   // per seat per Cycle: a day of hourly failures, then quiet until the next fire's floor
 const s = v => String(v == null ? '' : v).trim();
@@ -76,7 +76,7 @@ function parseBallotCell(cell) {
 }
 
 // PURE. The one question a seat is asked. districtLines: this seat's own hoods' current numbers, as lines.
-function ballotPrompt(seat, items, moldCfg, districtLines) {
+function ballotPrompt(seat, items, moldCfg, districtLines, moneyLine) {
   const lines = items.map((it, i) =>
     (i + 1) + '. id "' + it.key + '" — "' + it.title + '", proposed by ' + (it.proposer || it.office) + ' (' + it.office.replace('COUNCIL-', '') + ') for ' + it.hoods.join(', ') + '.' +
     (it.why ? ' In their words: ' + it.why.slice(0, 400) : '') + '\n   What it does: ' + moldLine(it.mold, moldCfg.molds[it.mold], moldCfg.failFactor));
@@ -84,6 +84,7 @@ function ballotPrompt(seat, items, moldCfg, districtLines) {
     'The council floor. ' + items.length + ' motion' + (items.length === 1 ? ' is' : 's are') + ' up for a vote at the next Cycle. ' + moldCfg.votesNeeded + ' YES votes of nine pass a motion; a passed motion is paid from the city treasury and lands on its neighborhoods as written; a failed one lands its failed line.',
     'You are ' + seat.holder + ', ' + seat.officeId.replace('COUNCIL-', 'District ') + '. Vote as yourself.',
     districtLines && districtLines.length ? 'Your district this Cycle:\n' + districtLines.join('\n') : '',
+    moneyLine || '',
     'On the floor:\n' + lines.join('\n'),
     'Answer with JSON only: {"ballots":[{"id":"<id as given>","vote":"YES|NO|ABSTAIN","why":"<one sentence, yours>"}]} — one entry per motion.',
   ].filter(Boolean).join('\n\n');
@@ -194,6 +195,12 @@ async function run(opts) {
       if (VOTES.indexOf(prior) >= 0 && !state.ballots[it.key][seat.officeId]) state.ballots[it.key][seat.officeId] = { vote: prior, why: '', at: 'row' };
     }
   }
+  // the city's money, one line: the balance and what this floor would cost (no line when the tab cannot be read)
+  let moneyLine = '';
+  try {
+    moneyLine = treasuryLine(await sheets.getSheetAsObjects('City_Treasury'),
+      plan.items.reduce((a, it) => a + (moldCfg.molds[it.mold] ? moldCfg.molds[it.mold].cost : 0), 0));
+  } catch (e) { log('City_Treasury unavailable — the seats are asked without the money line (' + (e && e.message) + ')'); }
   let asked = 0, answered = 0;
   // the nine are asked at once: one slow provider holds the tick for one call's timeout, not nine
   await Promise.all(seats.map(async seat => {
@@ -205,7 +212,7 @@ async function run(opts) {
     call.tries++; asked++;
     try {
       const system = civic.readPersonaDir ? civic.readPersonaDir(seat.agentDir) : '';
-      const user = ballotPrompt(seat, need, moldCfg, districtNumberLines(civicSeat.districtHoods(seat.district), curMap));
+      const user = ballotPrompt(seat, need, moldCfg, districtNumberLines(civicSeat.districtHoods(seat.district), curMap), moneyLine);
       if (opts.promptDump && !fs.existsSync(opts.promptDump)) fs.writeFileSync(opts.promptDump, '=== to ' + seat.officeId + ' (' + seat.model + ') — after the seat\'s own persona files ===\n\n' + user + '\n');
       const res = await (opts.callModel || civic.callOpenRouter)(seat.model, system, user);
       const parsed = parseBallots(res.text, need.map(it => it.key));

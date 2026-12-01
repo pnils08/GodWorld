@@ -530,19 +530,26 @@ function ensureEngine338Config_(ss) {
 // fails expect this"). One row per mold, text so the whole mold reads on one line of the sheet:
 // cost=<dollars>;run=<Cycles>;<channel>=<per-Cycle delta at full strength>[;…]. Channels are the ones a
 // row can reach on a hood (applyCityDynamics fold + the education drift): sentiment, retail, nightlife,
-// traffic, publicSpaces, communityEngagement, schoolQuality. A failed motion lands the same set times
-// civicMoldFailFactor. The numbers are the builder's to turn; the opening ones repeat DOMAIN_EFFECTS.
-var CIVIC51_MOLD_SHAPE = /^cost=\d+;run=\d+(;(sentiment|retail|nightlife|traffic|publicSpaces|communityEngagement|schoolQuality)=-?\d*\.?\d+)+$/;
+// traffic, publicSpaces, communityEngagement, schoolQuality; health goes to the illness relief instead. A failed
+// motion lands the same set times civicMoldFailFactor (health never). The numbers are the builder's to turn.
+var CIVIC51_MOLD_SHAPE = /^cost=\d+;run=\d+(;(sentiment|retail|nightlife|traffic|publicSpaces|communityEngagement|schoolQuality|health)=-?\d*\.?\d+)+$/;
+// Sizes (builder 2026-12-01: "the Iniative should matter , and night event is likely easy to pass but a new school,
+// doctors office, etc would have a longer lasting mood"): a hood's Sentiment moves a median 0.09 a Cycle on its own
+// (C108-C118, 220 hood-weeks), so the lasting molds carry mood +0.10 for 16-20 Cycles; the event stays small and short.
+// health (clinic only): a PASS eases illness in its hoods through S.initiativeHealthRelief (1 = a delivering health
+// program's full relief); a failed clinic lands no illness.
 var CIVIC51_CONFIG_SEEDS = [
-  ['civicMold_school', 'cost=20000000;run=12;sentiment=0.04;communityEngagement=0.05;schoolQuality=0.05', 'civic.51 mold — school. A passed motion lands these on its hoods each Cycle for run Cycles, fading; cost leaves the treasury once', 'string', CIVIC51_MOLD_SHAPE],
-  ['civicMold_housing', 'cost=40000000;run=12;sentiment=0.08;communityEngagement=0.06', 'civic.51 mold — housing', 'string', CIVIC51_MOLD_SHAPE],
-  ['civicMold_shopping', 'cost=15000000;run=10;retail=0.1;traffic=0.04;sentiment=0.04', 'civic.51 mold — shopping', 'string', CIVIC51_MOLD_SHAPE],
-  ['civicMold_building', 'cost=80000000;run=15;retail=0.06;traffic=0.06;nightlife=0.03;sentiment=0.03', 'civic.51 mold — new buildings', 'string', CIVIC51_MOLD_SHAPE],
-  ['civicMold_park', 'cost=10000000;run=12;publicSpaces=0.08;sentiment=0.05;communityEngagement=0.03', 'civic.51 mold — new parks', 'string', CIVIC51_MOLD_SHAPE],
+  ['civicMold_school', 'cost=20000000;run=16;sentiment=0.1;communityEngagement=0.06;schoolQuality=0.05', 'civic.51 mold — school. A passed motion lands these on its hoods each Cycle for run Cycles, fading; cost leaves the treasury once', 'string', CIVIC51_MOLD_SHAPE],
+  ['civicMold_clinic', 'cost=25000000;run=16;health=0.6;sentiment=0.1;communityEngagement=0.04', 'civic.51 mold — clinic / doctors office (health = share of a health program\'s illness relief)', 'string', CIVIC51_MOLD_SHAPE],
+  ['civicMold_housing', 'cost=40000000;run=16;sentiment=0.1;communityEngagement=0.06', 'civic.51 mold — housing', 'string', CIVIC51_MOLD_SHAPE],
+  ['civicMold_shopping', 'cost=15000000;run=12;retail=0.12;traffic=0.05;sentiment=0.05', 'civic.51 mold — shopping', 'string', CIVIC51_MOLD_SHAPE],
+  ['civicMold_building', 'cost=80000000;run=20;retail=0.08;traffic=0.06;nightlife=0.04;sentiment=0.06', 'civic.51 mold — new buildings', 'string', CIVIC51_MOLD_SHAPE],
+  ['civicMold_park', 'cost=10000000;run=12;publicSpaces=0.1;sentiment=0.08;communityEngagement=0.05', 'civic.51 mold — new parks', 'string', CIVIC51_MOLD_SHAPE],
   ['civicMold_event', 'cost=1000000;run=3;nightlife=0.08;retail=0.05;sentiment=0.06;traffic=0.05', 'civic.51 mold — city events', 'string', CIVIC51_MOLD_SHAPE]
 ];
 var CIVIC51_NUMBER_SEEDS = [
   ['civicMoldFailFactor', -0.6, 'civic.51: a failed motion lands its mold times this on its hoods (the old vote ripple used -0.6)', -1, 0, false],
+  ['civicMotionFloorCycles', 6, 'civic.51: a motion not voted within this many Cycles of its proposal leaves the floor (closed, nothing lands); 0 = it waits without end', 0, 52, true],
   ['civicMotionsOn', 0, 'civic.51: 1 = the council floor is open — seats propose motions by mold and the hourly tick collects their ballots; 0 = closed (the engine still counts any motion row already on the tracker)', 0, 1, true],
   ['civicMotionVotesNeeded', 5, 'civic.51: YES ballots a motion needs to pass; also the fewest YES+NO ballots for the vote to be held at all', 1, 9, true]
 ];
@@ -594,9 +601,11 @@ function civicMolds_(ctx) {
   }
   var fail = Number(source.civicMoldFailFactor);
   var need = Number(source.civicMotionVotesNeeded);
+  var floorCycles = Number(source.civicMotionFloorCycles);
   if (!(fail >= -1 && fail <= 0)) throw new Error('civic.51: World_Config civicMoldFailFactor missing or outside -1..0');
   if (!(need >= 1 && need <= 9 && Math.floor(need) === need)) throw new Error('civic.51: World_Config civicMotionVotesNeeded missing or not 1..9');
-  var out = { molds: molds, failFactor: fail, votesNeeded: need };
+  if (!(floorCycles >= 0 && floorCycles <= 52 && Math.floor(floorCycles) === floorCycles)) throw new Error('civic.51: World_Config civicMotionFloorCycles missing or not 0..52');
+  var out = { molds: molds, failFactor: fail, votesNeeded: need, floorCycles: floorCycles };
   if (ctx) ctx._civicMolds = out;
   return out;
 }

@@ -233,6 +233,9 @@ Read before the planner's second pass (2026-12-01):
 - The treasury holds no recurring expense entry of any kind — OPENING, PREFUNDED, APPROPRIATION, REVENUE only. His line of 2026-12-01 ("I don't think the treasury is deducting city services") holds.
 - Planner resumed on four gaps (a pass ends as a standing thing; a place gets a ledger row in its hood; a standing thing is charged every Cycle, tagged by district; the record says what it gives and for how long), fenced to the existing `Stage` and ledgers, no paperwork phases, no district budgets, new facts in new World_Config keys. Report: `output/engine-sheet/2026-11-30-c51m/opus-plan-a-pass-leaves-a-thing.md`.
 
+Builder, 2026-12-01, a second line (verbatim): "The Oari vans are in chaos cars , appear on world-view , it's an active element of how the sim operates"
+- Checked: `oari_van` is a chaos-car vehicle tied to `INIT-002` (`utilities/chaosCarsConfig.js:218`); it runs only in the hoods that row names and only while the row's phase word has intensity above 0 (`careJusticeService.js:78-128`, `chaosCarsEngine.js:418`); the map draws the week's chaos rows (`world-view/build.js:559`). The vans hang on one phase word: `stalled` on INIT-002 — from the stall clock or the Mayor's gavel — takes them out of the city. A standing thing must not read a word that can stall. Sent to the planner.
+
 What it changes: a passed motion as built is a fading bump that ends in `resolved`. He rules that a pass leaves a thing in the world — a program that stays and is paid for every Cycle, or a place that is built, goes on the ledger, stands in its hood and is drawn on the map — and that the record says what it gives the sim and for how long. M19 (the old rows) is the same question from the other end: OARI, the health center and Baylight are the first three such things.
 
 **Before a PROD push of the fourth candidate, checked 2026-12-01 (advisor):**

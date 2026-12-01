@@ -959,7 +959,8 @@ function moveSummaryLine(mv) {
     : mv.type === 'answer' ? 'answer ' + (p.confrontationId || '')
     : mv.type === 'canvass' ? 'canvass ' + p.hood
     : String(mv.type || '?');
-  const state = mv.status === 'pending' ? 'awaiting the Sunday fold'
+  const state = mv.status === 'floor' ? (mv.detail || 'on the council floor')
+    : mv.status === 'pending' ? 'awaiting the Sunday fold'
     : mv.status === 'rejected' ? 'REJECTED — ' + (mv.detail || 'no reason recorded')
     : mv.status === 'applied' ? 'applied to the tracker'
     : mv.status === 'failed' ? 'FAILED at the gate — ' + (mv.detail || '')
@@ -1206,7 +1207,17 @@ function budgetBandText(domain) {
   } catch (_) { return null; }
 }
 
-function loadCategoryMenu() {
+function loadCategoryMenu(root, office) {
+  // civic.51: with the floor open (World_Config civicMotionsOn = 1) a seat proposes a motion —
+  // one of the molds, each saying what it does if it passes, if it fails, and what it costs.
+  const moldCfg = root && office && /^COUNCIL-D[1-9]$/.test(String(office.officeId || '')) ? require('../lib/civicMolds').loadMoldsFromBeats(root) : null;
+  if (moldCfg && moldCfg.on && Object.keys(moldCfg.molds).length) {
+    const { moldLine } = require('../lib/civicMolds');
+    const mList = Object.keys(moldCfg.molds).map(key => ({ key, label: moldLine(key, moldCfg.molds[key], moldCfg.failFactor), band: null, canDeliver: true }));
+    return { available: true, motions: true, list: mList,
+      text: clip('Propose in your own words as one of these kinds; reach is hood (name them) or district. No budget — the cost is the kind\'s. ' +
+        'The nine seats vote on it; ' + moldCfg.votesNeeded + ' YES pass it.\n' + mList.map(p => '- ' + p.label).join('\n'), BLOCK_CAP) };
+  }
   let c = null;
   try { c = require('../lib/initiativePhaseContract'); } catch (_) { /* not landed */ }
   if (!c || !c.PROPOSAL_CATEGORIES || !Object.keys(c.PROPOSAL_CATEGORIES).length) {
@@ -1274,7 +1285,7 @@ function gamePromptView(game) {
     problemContinuity: block(game.problemContinuity),
     workingCity: block(game.workingCity),
     patrol: block(game.patrol),
-    categories: { ...block(game.categories), keys: ((game.categories || {}).list || []).map(p => p.key) },
+    categories: { ...block(game.categories), motions: !!(game.categories || {}).motions, keys: ((game.categories || {}).list || []).map(p => p.key) },
     confrontation: game.confrontation ? { id: game.confrontation.id, demand: clip(game.confrontation.demand, BLOCK_CAP), expectsMove: 'answer' } : null,
     confrontationIds: ((game.confrontations || {}).open || []).map(c => c.id),
     confrontationEvidence: game.confrontations && game.confrontations.available === false ? game.confrontations.text : undefined,
@@ -1369,7 +1380,7 @@ function buildGameBlocks(opts) {
     boardAvailable: board !== null,
     boardIds: (board || []).map(b => b.id),
     boardText: boardIssue ? clip('Board unavailable — ' + boardIssue, BLOCK_CAP) : boardBlock(board),
-    categories: loadCategoryMenu(),
+    categories: loadCategoryMenu(root, office),
     petitionPool: safely(() => {
       if (geographyIssue) throw new Error(geographyIssue);
       return loadPetitionPool(root, office, hoods, officeMap, c2p, cycle);

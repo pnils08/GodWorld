@@ -1402,7 +1402,8 @@ async function runDirective() {
   const pendingProposals = (function () {
     const folded = loadMoveLedgerFolded(ROOT, moveWeekForClose(cycle));
     if (!folded) return [];
-    return [...folded.values()].filter(m => m.status === 'pending' && m.type === 'propose');
+    const isMotion = motionProposalTest(ROOT);
+    return [...folded.values()].filter(m => m.status === 'pending' && m.type === 'propose' && !isMotion(m));
   })();
   const dirForSlug = slug => String(slug).indexOf('mayor') === 0 ? 'civic-office-mayor'
     : LAYER3_DIRS.has('civic-project-' + String(slug).replace(/_/g, '-')) ? 'civic-project-' + String(slug).replace(/_/g, '-')
@@ -2600,7 +2601,7 @@ async function runClose() {
   // (pending `propose` moves off the move ledger) alongside the voice outputs.
   const foldedMoves = loadMoveLedgerFolded(ROOT, moveWeekForClose(cycle));
   const clerkCandidates = foldedMoves
-    ? [...foldedMoves.values()].filter(m => m.status === 'pending' && m.type === 'propose')
+    ? [...foldedMoves.values()].filter(m => m.status === 'pending' && m.type === 'propose' && !motionProposalTest(ROOT)(m))
     : [];
   let clerk;
   if (!arrived.length) {
@@ -2899,7 +2900,10 @@ function datawakeUserPrompt(pack, wallInj, office, options = {}) {
       (/^D\d$/.test(String(office.district || '')) ? '' : ' (your seat is citywide — any real neighborhood)') +
       '. call-vote names a petition-pending row (proposed, no vote scheduled) whose domain has no petition rule — the mayor may call any such row, a district seat only one whose hoods sit in their district, once per row per week' +
       '. renew asks the council to re-fund a running program on your board that is running low (or one that ran dry) — same seat rule as call-vote, one pending renewal per row, the amount a money string inside the category\'s band; the council votes next week and the money lands the week after' +
-      '. propose is yours to write: name it, say in your own words what it is for (a need, an idea, or something the city would enjoy), file it under the category of life it touches (the categories in your pack), and pick its reach — hood (list the hoods), district (your whole district) or all (citywide seats only). propose.budget is a money string the engine can parse ($12.5M style) inside the category\'s band — your pack lists the band next to each category' +
+      '. propose is yours to write: name it, say in your own words what it is for (a need, an idea, or something the city would enjoy), file it under the category of life it touches (the categories in your pack), and pick its reach — hood (list the hoods), district (your whole district) or all (citywide seats only). ' +
+      (game.categories && game.categories.motions
+        ? 'With the council floor open your pack lists KINDS in place of categories, each saying what it does to its neighborhoods if it passes, if it fails, and what it costs: put the kind\'s name in propose.category, reach hood or district, no budget. The nine seats vote on it and the city acts on the count'
+        : 'propose.budget is a money string the engine can parse ($12.5M style) inside the category\'s band — your pack lists the band next to each category') +
       (String(office.officeId || '') === 'CHIEF-POLICE'
         ? '. You also hold the patrol move, yours alone: {"type":"patrol","strategy":"balanced|suppress_hotspots|community_presence","note":""} — the city\'s patrol posture from next week on. suppress_hotspots clears more cases but pushes activity into the next neighborhood over; community_presence displaces far less and lifts quality of life, clearing fewer cases; balanced sits between. Your latest patrol move of the week is the one that stands; the district seats work with it'
         : '') +
@@ -3115,6 +3119,8 @@ function validateDatawakeMoves(rawMoves, ctx) {
     if (type === 'propose') {
       if (isChief) reason = 'seat-cannot-propose(CHIEF-POLICE is not an elected seat)';
       else if (!String(m.title || '').trim()) reason = 'propose-missing-title';
+      // civic.51: a proposal filed as a mold is a motion — the mold carries its cost, so there is no band to read
+      else if (ctx.moldCfg && ctx.moldCfg.on && /^COUNCIL-D[1-9]$/.test(String(office.officeId || '')) && ctx.moldCfg.molds[String(m.category == null ? '' : m.category).trim().toLowerCase()]) reason = null;
       else if (categoryIssue(m.category)) reason = categoryIssue(m.category) + '(' + String(m.category == null ? '' : m.category) + ')';
       else reason = budgetIssue(m.category, m.budget);
       if (!reason) {
@@ -3260,6 +3266,13 @@ function moveWeekForClose(closingCycle) {
   return Number(closingCycle) - 1;
 }
 
+// civic.51: is this propose move a motion (filed as a mold, floor open)? The floor owns those;
+// the fold, the clerk's candidate list and the directive's pending list each leave them out.
+function motionProposalTest(root) {
+  const cfg = require('../lib/civicMolds').loadMoldsFromBeats(root);
+  return m => !!(cfg && cfg.on && m && m.payload && cfg.molds[String(m.payload.category == null ? '' : m.payload.category).trim().toLowerCase()]);
+}
+
 function loadMoveLedgerFolded(root, cycle) {
   const file = path.join(root, 'output', 'cron-civic', 'moves', 'moves_c' + cycle + '.jsonl');
   if (!fs.existsSync(file)) return null;
@@ -3312,7 +3325,9 @@ function foldMovesIntoDecisions(root, cycle, officeMap) {
   }
   const pending = [...folded.values()].filter(m => m.status === 'pending');
   const works = pending.filter(m => m.type === 'work' && m.payload && m.payload.initiativeId);
-  const proposes = pending.filter(m => m.type === 'propose');
+  // civic.51: a proposal filed as a mold belongs to the floor (scripts/civicFloor.js), never to this fold
+  const isMotionProposal = motionProposalTest(root);
+  const proposes = pending.filter(m => m.type === 'propose' && !isMotionProposal(m));
   const out = { workMoves: works.length, workInitiatives: 0, candidates: proposes.length, files: [] };
 
   const decisionsDir = path.join(root, 'output', 'city-civic-database', 'initiatives');
@@ -4072,6 +4087,7 @@ async function runDatawake() {
       const eligibleMoves = evidenceGate.eligible;
       const mv = validateDatawakeMoves(eligibleMoves, {
         office,
+        moldCfg: require('../lib/civicMolds').loadMoldsFromBeats(ROOT),   // civic.51 — a mold proposal is a motion
         boardIds: new Set((pack.game && pack.game.boardIds) || []),
         childToParent: pack.game && pack.game.geographyIssue ? {} : childToParentFromAudit(audit),
         geographyIssue: pack.game && pack.game.geographyIssue,
@@ -4651,7 +4667,7 @@ async function runTick() {
   try {
     require('../lib/env');
     const floorResult = await require('./civicFloor').run({ cycle: Number(cycle), apply: APPLY, sheets: require('../lib/sheets'),
-      civic: module.exports, log: m => console.log('[tick][floor] ' + m) });
+      civic: module.exports, noCalls: !APPLY, log: m => console.log('[tick][floor] ' + m) });
     if (floorResult && floorResult.on && floorResult.items) state.floor = { at: new Date().toISOString(), items: floorResult.items, asked: floorResult.asked || 0, written: floorResult.written || 0 };
   } catch (e) { console.log('[tick][floor] failed (non-fatal): ' + (e && e.message)); }
   // civic.47 M1: finish a partial directive commit (no model call) — the

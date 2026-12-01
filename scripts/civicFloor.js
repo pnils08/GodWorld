@@ -51,7 +51,7 @@ function planFloor(o) {
     if (m.status && m.status !== 'pending') continue;
     const seat = seatBy[m.agentDir];
     const fail = why => rejected.push({ moveId: m.moveId, reason: why });
-    if (!seat) { fail('proposer is not a council seat (' + m.agentDir + ')'); continue; }
+    if (!seat) { fail('unknown proposer — motions are the nine district seats\' (' + m.agentDir + ')'); continue; }
     const title = s(m.payload.title);
     if (!title) { fail('no title'); continue; }
     const turf = districtHoods(seat.district);
@@ -131,9 +131,10 @@ async function run(opts) {
   const officeMap = opts.officeMap || JSON.parse(fs.readFileSync(path.join(__dirname, 'civic-office-map.json'), 'utf8'));
   const seats = councilSeats(officeMap);
 
-  const moldCfg = moldsFromConfigRows(await sheets.getSheetData('World_Config'));
+  const cfgRows = await sheets.getSheetData('World_Config');
+  const moldCfg = moldsFromConfigRows(cfgRows);
   if (!moldCfg.on && !opts.force) { log('civicMotionsOn is not 1 on World_Config — the floor is closed. Nothing done.'); return { on: false }; }
-  const liveCycle = Number(((await sheets.getSheetData('World_Config')).find(r => r[0] === 'cycleCount') || [])[1]);
+  const liveCycle = Number((cfgRows.find(r => r[0] === 'cycleCount') || [])[1]);
   if (liveCycle !== cycle) { log('the sheet is at C' + liveCycle + ', the floor asked for is C' + cycle + ' — that floor is closed. Nothing done.'); return { on: true, closed: true }; }
 
   const raw = await sheets.getRawSheetData('Initiative_Tracker');
@@ -226,6 +227,8 @@ async function run(opts) {
       all.push({ InitiativeID: id });
       state.minted[it.key] = id;
       fs.writeFileSync(file, JSON.stringify(state, null, 1) + '\n');   // the mint is on file before anything else can fail
+      // the week's record says where the proposal went, so the Sunday close (fold, clerk, directive) leaves it alone
+      if (civic.appendMoveLedger) civic.appendMoveLedger(root, civic.moveWeekForClose(cycle), [{ moveId: it.moveId, status: 'floor', detail: 'on the council floor as ' + id + ', vote at C' + voteCycle, at: new Date().toISOString() }]);
       log(it.moveId + ' → ' + id + ' minted');
       written++;
     }

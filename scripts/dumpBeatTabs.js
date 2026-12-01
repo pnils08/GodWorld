@@ -228,6 +228,7 @@ async function main() {
   const logRaw = requireCols('LifeHistory_Log', await sheets.getRawSheetData('LifeHistory_Log'), ['POPID', 'EventTag', 'EventText', 'Cycle'], true);
   const hospRaw = requireCols('Hospital_Ledger', await sheets.getRawSheetData('Hospital_Ledger'), ['AdmissionId', 'POPID', 'AdmitCycle', 'DischargeCycle', 'Cause'], false);
   const ledgerRaw = requireCols('Simulation_Ledger', await sheets.getRawSheetData('Simulation_Ledger'), ['POPID', 'First', 'Last', 'Neighborhood', 'RoleType', 'HouseholdId', 'Status', 'BirthYear', 'EmployerBizId'], true);
+  const motionConfigRows = (await sheets.getSheetAsObjects('World_Config')).filter(r => /^civicMo(ld|tion)/.test(String(r.Key || '')));
   const lifeRows = lifeWindowRows(logRaw, stamp);
   const anyDeath = lifeRows.some(r => /^Death$/i.test(String(r.EventTag || '').trim()));
   const archiveRaw = anyDeath ? requireCols('Citizen_Archive', await sheets.getRawSheetData('Citizen_Archive'), ['POPID', 'First', 'Last', 'HouseholdId', 'SpouseId'], true) : [];
@@ -237,6 +238,10 @@ async function main() {
   const files = {};
   for (const tab of ALL_TABS) files[tab] = data[tab].map(r => JSON.stringify(r));
   files.LifeHistory_Log = lifeRows.map(r => JSON.stringify(r));
+  // civic.51 — the motion molds and the floor switch, for the weekday pack and the Sunday close. Only those keys:
+  // World_Config also holds Drive / sheet ids, and an existing reader (buildCivicOfficeSlice board config) treats a
+  // World_Config.jsonl as the whole tab — so this is its own file, never that name.
+  files.Civic_Motion_Config = motionConfigRows.map(r => JSON.stringify(r));
   files.Lived_Events = livedRows.map(r => JSON.stringify(r));
   files.Employment_Roster = rosterFromLedger(ledgerRaw).map(r => JSON.stringify(r));
   const counts = Object.fromEntries(Object.keys(files).map(k => [k, files[k].length])); // LifeHistory_Log = the window rows written

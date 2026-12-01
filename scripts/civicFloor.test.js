@@ -73,6 +73,36 @@ t('ballotPrompt carries the mold line, the district numbers and the ids', () => 
   assert.ok(/id "MV-1"/.test(text) && /nightlife \+0\.08/.test(text) && /Chinatown: mood 0\.06/.test(text) && /5 YES votes of nine/.test(text));
 });
 
+// M6 — the propose side
+const os2 = require('os');
+const beatsRoot = on => { const r = fs.mkdtempSync(path.join(os2.tmpdir(), 'floorbeats-')); fs.mkdirSync(path.join(r, 'output', 'beats'), { recursive: true });
+  fs.writeFileSync(path.join(r, 'output', 'beats', 'Civic_Motion_Config.jsonl'), seeds.map(x => JSON.stringify({ Key: x[0], Value: x[0] === 'civicMotionsOn' ? on : x[1] })).join('\n') + '\n'); return r; };
+t('the weekly dump reader: on, off, absent', () => {
+  assert.strictEqual(lib.loadMoldsFromBeats(beatsRoot(1)).on, true);
+  assert.strictEqual(lib.loadMoldsFromBeats(beatsRoot(0)).on, false);
+  assert.strictEqual(lib.loadMoldsFromBeats(fs.mkdtempSync(path.join(os2.tmpdir(), 'nobeats-'))), null);
+});
+t('the move gate: a district seat\'s mold proposal needs no budget when the floor is open; closed, or the mayor, it is the old rule', () => {
+  const civicRun = require('./cron-civic-run');
+  const d2 = { officeId: 'COUNCIL-D2', district: 'D2', agentDir: 'civic-office-council-d2' };
+  const move = [{ type: 'propose', title: 'Chinatown Night Market', category: 'event', reach: 'district', purpose: 'people want it' }];
+  const base = { boardIds: new Set(), childToParent: {}, cycle: 118, confrontations: [], answeredConfrontationIds: new Set() };
+  const open = civicRun.validateDatawakeMoves(move, Object.assign({ office: d2, moldCfg: lib.loadMoldsFromBeats(beatsRoot(1)) }, base));
+  assert.strictEqual(open.accepted.length, 1, JSON.stringify(open.rejected));
+  assert.strictEqual(open.accepted[0].payload.category, 'event'); assert.ok(open.accepted[0].payload.hoods.length > 0);
+  const closed = civicRun.validateDatawakeMoves(move, Object.assign({ office: d2, moldCfg: lib.loadMoldsFromBeats(beatsRoot(0)) }, base));
+  assert.strictEqual(closed.accepted.length, 0);
+  const mayor = civicRun.validateDatawakeMoves([Object.assign({}, move[0], { reach: 'all' })], Object.assign({ office: { officeId: 'MAYOR-01', district: 'citywide', agentDir: 'civic-office-mayor' }, moldCfg: lib.loadMoldsFromBeats(beatsRoot(1)) }, base));
+  assert.strictEqual(mayor.accepted.length, 0);
+});
+t('the pack menu: molds for a district seat when the floor is open, the old categories otherwise', () => {
+  const slice = require('./buildCivicOfficeSlice');
+  const m = slice.loadCategoryMenu(beatsRoot(1), { officeId: 'COUNCIL-D2' });
+  assert.strictEqual(m.motions, true); assert.deepStrictEqual(m.list.map(x => x.key).sort(), Object.keys(molds).sort()); assert.ok(/If it passes/.test(m.text) && /5 YES/.test(m.text));
+  assert.ok(!slice.loadCategoryMenu(beatsRoot(0), { officeId: 'COUNCIL-D2' }).motions);
+  assert.ok(!slice.loadCategoryMenu(beatsRoot(1), { officeId: 'MAYOR-01' }).motions);
+});
+
 (async () => {
   // one run: fake sheet, fake model; D3's call fails the first time and is asked again on the second run
   const head = ['InitiativeID', 'Name', 'Type', 'Status', 'VoteCycle', 'Notes', 'LastUpdated', 'AffectedNeighborhoods', 'Proposer', 'ProposingOffice', 'ProposedCycle'];
@@ -88,7 +118,8 @@ t('ballotPrompt carries the mold line, the district numbers and the ids', () => 
     async updateRowFields(tab, row, fields) { Object.keys(fields).forEach(k => { tracker[row - 1][tracker[0].indexOf(k)] = fields[k]; }); },
   };
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'floor-'));
-  const civic = { moveWeekForClose: cy => cy - 1, readPersonaDir: () => 'persona',
+  const statusLines = [];
+  const civic = { moveWeekForClose: cy => cy - 1, readPersonaDir: () => 'persona', appendMoveLedger: (r, c, lines) => { lines.forEach(l => statusLines.push(Object.assign({ week: c }, l))); },
     loadMoveLedgerFolded: () => new Map([['MV-1', mv('MV-1', 'civic-office-council-d2', { title: 'Chinatown Night Market', category: 'event', reach: 'hood', hoods: ['Chinatown'], problem: 'people want it' })]]) };
   let calls = 0, failD3 = true;
   const callModel = async (model, system, user) => { calls++;
@@ -113,6 +144,7 @@ t('ballotPrompt carries the mold line, the district numbers and the ids', () => 
     const row = {}; tracker[0].forEach((h, i) => { row[h] = tracker[2][i]; });
     assert.strictEqual(row.InitiativeID, 'INIT-016'); assert.strictEqual(row.Type, 'motion'); assert.strictEqual(row.Status, 'pending-vote');
     assert.strictEqual(row.VoteCycle, 120); assert.strictEqual(row.Mold, 'event'); assert.strictEqual(row.AffectedNeighborhoods, 'Chinatown');
+    assert.strictEqual(statusLines.length, 1); assert.strictEqual(statusLines[0].moveId, 'MV-1'); assert.strictEqual(statusLines[0].status, 'floor'); assert.strictEqual(statusLines[0].week, 118); assert.ok(/INIT-016/.test(statusLines[0].detail));
     const b = JSON.parse(row.Ballots); assert.strictEqual(b['COUNCIL-D3'], 'NO-CALL'); assert.strictEqual(b['COUNCIL-D1'], 'YES'); assert.strictEqual(b['COUNCIL-D9'], 'NO');
   });
   failD3 = false;

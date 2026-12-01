@@ -126,6 +126,7 @@ The shared RULES file is the old system whole: an output JSON form, "Vote math",
 
 ## Changelog
 
+- 2026-12-01 (engine-sheet) — Task 11 reads done (§Task 11 — Reads done): both Mobley builds' reasons, codex's three findings, four wake points on old persona files, the worker mold, the readers, the floor off on live. Next: the D5 fill in words for the builder. Nothing built.
 - 2026-12-01 (engine-sheet) — Council hold lifted by the builder: nine seats onto the worker / reporter mold (§Task 11 — the council). Not started.
 
 - 2026-11-25 (research-build) — The media half moved to [[2026-11-21-reporters-wake-as-themselves]] (22 of 28 reporter seats on seat files, §State of the work there); council (Task 11) comes after media.

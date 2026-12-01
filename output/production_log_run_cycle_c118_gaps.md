@@ -284,7 +284,7 @@ INIT-008, INIT-013: Status proposed, ImplementationPhase `stalled` (C117 Sunday 
 ### G-EC93 — no printed piece marks anyone its subject; malformed usage rows, 2026-12-01 [mechanical] [note]
 - Found building the pipeline.122 coverage watch. C117's staged filings name 117 people in their INTAKE: 59 `quoted-source`, 58 `mentioned`, 0 `subject`. `ROLE_TO_USAGE` (`scripts/cron-saturday-run.js`) turns `subject` into `featured`, so the person a piece is about earns `mentioned` or `quoted`, never `featured`. Live `Citizen_Media_Usage`: 20 `featured` rows of 1,512.
 - Same sheet: about 35 rows carry a POPID in the UsageType column (POP-00576, POP-00034, POP-00790..00798 and others) — rows written with their columns shifted. Not touched.
-- Neither is read further here. Whoever opens the INTAKE roles or the usage sheet next owns them.
+- Builder 2026-12-01 on the subject credit (pipeline.123): "the simple answer is no . Someone being covered as a headline is already being covered a lot they don't need escalators". One citation per printed piece stays, whoever the piece is about; no subject weight, no judge-named subject. Not to be raised again. The shifted usage rows are still unread.
 
 ## LEG: /city-hall (G-R)
 

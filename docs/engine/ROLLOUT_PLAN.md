@@ -8,7 +8,6 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 
 | # | Item | State | Terminal | Pointer |
 |---|------|-------|----------|---------|
-| pipeline.123 | A printed piece credits its subject (builder 12-01): INTAKE never marks one; all usage rows weigh alike. His calls: who is a subject, does it weigh more | needs-info | research-build | [[../../output/production_log_run_cycle_c118_gaps]] §G-EC93 |
 | engine.354 | 331 job tags are wrong | needs-info | engine-sheet | — |
 | engine.331 | Sports triggers: C115 read, every pitch traces to a word; P3 fails, 142 signed fan lines a week vs 37–74 before — his call | needs-info | engine-sheet | [[../plans/2026-11-05-sports-feed-triggers]] |
 | engine.94 | Memory that fires: C115 B.2 re-read, every hood at 0, 14 defaulted carriers; 24 rows unapplied and the challenger call wait on him | needs-info | engine-sheet | [[../plans/2026-07-31-citizen-memory-perception]] §Status log engine.94 B.3 v3 live reads |
@@ -148,6 +147,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | pipeline.105 | Lore gate runs on its own (builder 11-08: "no world exists where a gate runs by hand"); gate rule = G-ES12 (only the fourth wall blocks). Plan at pickup | ready | engine-sheet | [[../../.claude/skills/lore-ingest/SKILL]] |
 | pipeline.120 | Reporters need to see the new cards (builder 11-28): stat readers read the one-file TrueSource card, then --team-folders --apply. Plan at pickup | ready | engine-sheet | [[../../world-view/README]] §The locker room |
 | research.29 | UNDOCKED crossover: 4 Saturdays read, digest prints; 2 crossings staged, 0 printed on a 2nd desk. Move 5's desk board line (ruled 10-16) was never built | ready | research-build | [[../plans/2026-10-16-undocked-crossover-the-city-knows-its-pilots]]  |
+| pipeline.123 | Subject credit: ruled no (builder 12-01). A headline subject is already covered a lot; one citation per piece stays. Nothing built | done-pending-archive | research-build | [[../../output/production_log_run_cycle_c118_gaps]] §G-EC93 |
 | engine.340 | Seed class per kind (builder 11-08): LIVE stage 63. C118 read: initiative seeds split major / texture, SeedID text (59 seeds). Read closed | done-pending-archive | engine-sheet | [[../plans/2026-11-08-seed-builder-class-per-kind]] · `output/production_log_run_cycle_c117_gaps.md` G-EC45 |
 | engine.358 | Engine writes its run record: LIVE stage 74 @209. C118: Step 3.5 passed from the record, no export read. Read closed | done-pending-archive | engine-sheet | [[../plans/2026-11-23-engine-writes-its-run-record]] |
 | governance.62 | Engine review drafted by Step 4 (builder 11-23); C118: draft written, 4.1 passed only after the calls. Read closed | done-pending-archive | engine-sheet | [[../plans/2026-11-09-run-cycle-step-gate]] §Changelog 2026-11-23 |

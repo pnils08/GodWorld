@@ -22,7 +22,7 @@ test('the switch ships empty', () => {
 });
 
 // ---- the move gate: a seat's legacy moves get the verdicts they got before (no seat-template flag) ----
-test('inert: validateDatawakeMoves on a seat\'s legacy moves — same verdicts, and a propose whose title is already filed this week still passes', () => {
+test('inert: validateDatawakeMoves on a seat\'s legacy moves — same verdicts; the one deliberate change: a program already filed this week is refused (builder 2026-12-01)', () => {
   const ledger = new Map([['MV-117-civic-office-council-d5-2026-11-30', { moveId: 'MV-117-civic-office-council-d5-2026-11-30', type: 'propose', agentDir: D5.agentDir, status: 'pending', payload: { title: 'Fix the lights' } }]]);
   const moldCfg = { on: true, molds: { park: { cost: 1, run: 2, effects: {} } }, failFactor: -0.5, votesNeeded: 5 };
   const ctx = (over) => Object.assign({ office: D5, boardIds: new Set(['INIT-001']), childToParent: {}, cycle: 117,
@@ -38,13 +38,20 @@ test('inert: validateDatawakeMoves on a seat\'s legacy moves — same verdicts, 
     { type: 'propose', title: 'Park day', purpose: 'p', category: 'park', reach: 'district' },
     { type: 'patrol', strategy: 'balanced' },
   ];
+  // the snapshot below was taken before the builder's 2026-12-01 ruling, with this week's ledger holding 'Fix the lights';
+  // that one verdict changes on purpose, so the snapshot runs on a ledger whose filed program is another one
+  const other = new Map([['MV-117-civic-office-council-d5-2026-11-30', Object.assign({}, ledger.get('MV-117-civic-office-council-d5-2026-11-30'), { payload: { title: 'Another program' } })]]);
   const got = {
-    single: moves.map((m) => civ.validateDatawakeMoves([m], ctx())),
-    together: civ.validateDatawakeMoves(moves, ctx()),
-    molds: civ.validateDatawakeMoves([moves[6]], ctx({ moldCfg })),
+    single: moves.map((m) => civ.validateDatawakeMoves([m], ctx({ moveLedger: other }))),
+    together: civ.validateDatawakeMoves(moves, ctx({ moveLedger: other })),
+    molds: civ.validateDatawakeMoves([moves[6]], ctx({ moldCfg, moveLedger: other })),
   };
   const BEFORE = {"single":[{"accepted":[{"type":"propose","payload":{"title":"Fix the lights","category":"health","reach":"district","budget":"$10M","hoods":["East Oakland"],"problem":"dark streets"}}],"rejected":[]},{"accepted":[{"type":"work","payload":{"initiativeId":"INIT-001"}}],"rejected":[]},{"accepted":[],"rejected":[{"move":{"type":"work","initiativeId":"INIT-999"},"reason":"initiative-not-on-board(INIT-999)"}]},{"accepted":[],"rejected":[{"move":{"type":"propose","title":"X","purpose":"y","category":"health","reach":"hood","hoods":["Downtown"],"budget":"$10M"},"reason":"hood-out-of-district(\"Downtown\" folds to Downtown, not in D5)"}]},{"accepted":[{"type":"answer","payload":{"confrontationId":"CONF-116-civic-office-council-d5","text":"We are on it.","directiveCycle":116,"confrontationSeat":"civic-office-council-d5"}}],"rejected":[]},{"accepted":[{"type":"canvass","payload":{"hood":"East Oakland"}}],"rejected":[]},{"accepted":[],"rejected":[{"move":{"type":"propose","title":"Park day","purpose":"p","category":"park","reach":"district"},"reason":"unknown-category(park)"}]},{"accepted":[],"rejected":[{"move":{"type":"patrol","strategy":"balanced"},"reason":"seat-cannot-set-patrol(only CHIEF-POLICE sets patrol strategy)"}]}],"together":{"accepted":[{"type":"propose","payload":{"title":"Fix the lights","category":"health","reach":"district","budget":"$10M","hoods":["East Oakland"],"problem":"dark streets"}},{"type":"answer","payload":{"confrontationId":"CONF-116-civic-office-council-d5","text":"We are on it.","directiveCycle":116,"confrontationSeat":"civic-office-council-d5"}}],"rejected":[{"move":{"type":"work","initiativeId":"INIT-001"},"reason":"second-consequential-move(one per wake — the first valid one stands)"},{"move":{"type":"work","initiativeId":"INIT-999"},"reason":"initiative-not-on-board(INIT-999)"},{"move":{"type":"propose","title":"X","purpose":"y","category":"health","reach":"hood","hoods":["Downtown"],"budget":"$10M"},"reason":"hood-out-of-district(\"Downtown\" folds to Downtown, not in D5)"},{"move":{"type":"canvass","hood":"East Oakland"},"reason":"second-consequential-move(one per wake — the first valid one stands)"},{"move":{"type":"propose","title":"Park day","purpose":"p","category":"park","reach":"district"},"reason":"unknown-category(park)"},{"move":{"type":"patrol","strategy":"balanced"},"reason":"seat-cannot-set-patrol(only CHIEF-POLICE sets patrol strategy)"}]},"molds":{"accepted":[{"type":"propose","payload":{"title":"Park day","category":"park","reach":"district","hoods":["East Oakland"],"problem":"p"}}],"rejected":[]}};
   assert.deepEqual(JSON.parse(JSON.stringify(got)), BEFORE);
+  // builder 2026-12-01: "The same program shouldn't be filed twice and the cron should be able to see it filed it anyway"
+  const dup = civ.validateDatawakeMoves([moves[0]], ctx());
+  assert.equal(dup.accepted.length, 0);
+  assert.match(dup.rejected[0].reason, /^already-filed\(filed this week by civic-office-council-d5 \(pending\)\)$/);
 });
 
 // ---- the move ledger: one id for a wake's moves unless the seat template asks otherwise ----

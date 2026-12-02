@@ -197,6 +197,15 @@ Corrections to the fill above: `ask_worker` = 15 workers + Gridiron. Her days ad
 
 **Builder 2026-12-01 (verbatim):** "I'd leave as is for now , they can be a random draw any day they aren't already working , and yes you can build the canvass as a door knock". The citizen draw stays as it is (no guaranteed life wake for a seat; today the draw does not check her work days — left as is). Canvass: approved as the door-knock above; its design goes to agy before the build, and it lands as cut 2 after cut 1.
 
+**agy's read of the canvass design folded (2026-12-01, `output/antigravity/2026-12-01-review-canvass-door-knock.md`, BUILD-WITH-CHANGES; every claim checked at the line by es, all confirmed). Cut 2 is built to these:**
+1. **Its own label, `CANVASS`** — not `PRESS` (`citizenVoice.js:365, 386, 396, 412` hard-code it). `lib/citizenPage.js:104` `OWN_WORDS_SLOT_RE` learns `CANVASS` (else engine.304's family-own-words skips door answers). Kept out of `JOB_DAYPARTS` (a resident's voice, not a job statement); M16's working-day term reads only `CIVIC` (safe); the petition counter reads no Reflection_Intake for support (safe).
+2. **One row per door per Cycle.** `citizenVoice.js:411` appends Reflection_Intake with no duplicate check; the drain (`compressLifeHistory.js` `readPendingReflections_`) takes every unapplied row. Before a write: skip when that resident already has a `CANVASS` row this Cycle; a resident knocked this Cycle (the week's `canvass` moves) is not drawn again.
+3. **Who is drawn:** age from `BirthYear` (`citizenDerivation.currentSimYear()`; no Age column), 18+, finite; status not deceased / archived / moved / traded; DialState, Name and Neighborhood present (else `citizenVoice` refuses, exit 2); child areas folded, fail closed without the map; never the seat herself; a hood short of three adults knocks what it has; a named resident who cannot be reached comes back as "<name>: could not be reached", the other doors go on. Hospitalized residents are not at home: out of the draw (`Hospital_Ledger` active).
+4. **No resident write until her wake lands.** The doors are voiced with `record: false` during the tool loop (her answers are real at once); the transcripts are staged; the page doc, tension and Reflection_Intake writes run only after the seat's wake succeeds, and never under `--no-write` (`dry: true` would skip the model call — not used).
+5. **The door, not the paper.** `citizenVoice.js:230` hard-codes "from the Bay Tribune"; the asker line becomes the caller's ("Councilmember Janae Rivers, District 5, is at your door and asks you: …"). The press path keeps its line.
+6. **Time.** `citizenVoice.js:150` `fetch` gets a timeout; the three doors run in one process in parallel, sharing one pool and `RUN_CACHE` (the cache exists for the Sheets read quota, `:195-199`).
+7. **Importable.** `citizenVoice.js` gets a `require.main === module` guard and exports `voiceOne` / `wakeForInterview` (+ a cache clear for tests); the CLI unchanged. The tool maps `neighborhood` → `hood` (folded) so `validateDatawakeMoves:3153`, `civicProblemContinuity.js:19` and `buildCivicOfficeSlice.js:982` keep reading `payload.hood`.
+
 **Cut 1 spec, one file (2026-12-01):** `output/engine-sheet/2026-12-01-t11/d5-seat-build-spec.md` — the fill as it stands after both reads and his calls; where this section's earlier text disagrees, the spec holds. Canvass is not in cut 1: it writes to residents' pages and moves their dials at the drain, so it goes to him in words with its price and to agy first.
 
 ## Acceptance
@@ -219,6 +228,7 @@ Corrections to the fill above: `ask_worker` = 15 workers + Gridiron. Her days ad
 
 ## Changelog
 
+- 2026-12-01 (engine-sheet) — agy's read of the canvass door-knock folded (7 of 7 confirmed): its own CANVASS label, one row per door per Cycle, the draw's rules, resident writes only after her wake lands, the door not the paper, timeouts and one process, citizenVoice importable.
 - 2026-12-01 (engine-sheet) — Builder: the citizen draw left as is; canvass approved as a door-knock (cut 2, after agy's read).
 - 2026-12-01 (engine-sheet) — Builder's three calls recorded: fill as built, one weekday turn + Sunday, canvass kept and rebuilt as a real door-knock (residents answer through the citizen-voice interview, recorded on their pages). Build next.
 - 2026-12-01 (engine-sheet) — Build rule 5 committed: an unreadable worker record is said as unreadable (Opus agent's cut, agy SHIP-WITH-FIXES folded, 37/37 + 17 files pass).

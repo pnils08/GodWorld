@@ -1,0 +1,16 @@
+# agy brief — the council seat wake, cut 1, the built diff (pipeline.110 Task 11; engine-sheet, 2026-12-01)
+
+**Read-only. Write only `output/antigravity/2026-12-01-review-seat-cut1-diff.md`.** No scripts that write, no model calls, no test runs (the spend guard holds them for the builder's unlock).
+
+Diff: `output/engine-sheet/2026-12-01-t11/cut1.diff` (branch `worktree-agent-a928e0eedefe31790`, worktree `/root/GodWorld/.claude/worktrees/agent-a928e0eedefe31790`, three commits on main). Spec it must meet: `output/engine-sheet/2026-12-01-t11/d5-seat-build-spec.md`. Your three earlier reads it folds: `output/antigravity/2026-12-01-review-council-seat-reads.md`, `…-review-d5-fill.md`, `…-review-workerwake-unreadable.md`. Canvass is not in this cut. The same-title propose refusal is NOT built on purpose (a new refusal on a proposal is the builder's call — `.claude/hooks/civic-gate-guard.sh`); do not count its absence as a finding, but do say what two same-title proposes in one wake do downstream.
+
+Attack:
+1. **Inert until switched.** With `SEAT_LIVE` empty: does anything change for the 14 workers, the nine seats and the Mayor on the old path, the reporters (`workerAsk.js`, `cron-desk-writer.js`), the Thursday pack, the floor, the Sunday hearing? Read `datawakeRoute`, the three `runDatawake` branches, `moveLedgerLines(opts)`, `askWorkerTool()` / `askerLineFor` with no options, `autoPackages`, `civicFloor`. **Load safety:** `cron-civic-run.js` now requires `seatWake.js` at module load — trace `seatWake.js`'s requires for a cycle or a top-level throw that would stop every civic stage (the hourly tick, the Sunday chain).
+2. **Does she get the job asked** (spec §The wake, §Tools): each block against its source; each move tool's enum against the gate; the at-call verdict (`seatExecutor`) — the accepted moves overlaid on the week's record; reads 6 / moves 3 / loop 15 and what a late call gets; `answer` binding; `call_vote` / `renew` eligibility. Any move she would file blind, or any gate verdict at call that differs from what the legacy path would give the same move.
+3. **The gate context** (`seatGateContext`): built from `buildCivicOfficeSlice.buildGameBlocks` — is it the same context `runDatawake:4085-4105` builds, field by field? Does any of buildGameBlocks's text reach her prompt?
+4. **The record** (`runSeatDatawake`): one id per move and every `moveId` reader; `seat/1` and `lastReport`; the page write and `queueJobStatement('CIVIC', … 'seat <dir>')` (M16's working-day term, `updateCivicApprovalRatings.js` `civicWorkdayWakes_`); `rec.toolTrace` keeping `ask_worker` answers; `--no-write` saving nothing (page, ledger, Reflection_Intake, results file).
+5. **Unreadable said as unreadable** in `seatWake.js` (round-1 fixes, commit `8c2863f31`): any `catch` left that turns a failed read into an empty block.
+6. **Puppet check** on every string she is handed (job sentence, block titles, tool descriptions, the `ask_worker` description for a seat, `READS_SPENT` / `MOVES_SPENT` / `LATE_CALL`).
+7. **The tests** (`seatWake.inert.test.js`, `seatWake.test.js`): do they test what they claim; would they pass against this code; do the inert tests pin enough to catch a leak.
+
+Each finding: file:line, the input, what breaks. Verdict: SHIP / SHIP-WITH-FIXES / HOLD.

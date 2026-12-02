@@ -651,7 +651,7 @@ async function runPrep() {
     // handed to the seat, so mayor_open_c104 invented "$412,000" and "$1.2
     // million" instead of citing the real $28M/$12.5M figures that exist.
     const body = [
-      cleanInline(impl.summary) ? 'Where it stands: ' + cleanInline(impl.summary) : 'Where it stands: in ' + phaseProse(impl.phase) + '.',
+      prepStands(init, impl),
       init.budget ? 'Budget: ' + init.budget + '.' : null,
       prepCalendar(impl, due).line,
       ...flagNotes,
@@ -833,7 +833,7 @@ async function runPrep() {
       // never a Not directing line or another seat's block that mentions it.
       const sect = maraDirective.blocksFor(directive, dir).join('\n');
       if (sect) {
-        const clean = cleanLines(sect).trim();
+        const clean = cleanLines(maraAskOnly(sect)).trim();   // builder 2026-12-02: her question and her reason only
         if (clean) L.push('', '## Directive from Mara Vance, City Planning Director', clean);
       }
     }
@@ -1045,6 +1045,22 @@ function seatEvidence(s, deps) {
 // own switch): the old filing loop's next step and its due stamp are not handed to a Sunday seat. Which rows come to
 // the hearing is unchanged (a row whose clock is due is still on the agenda). true restores both strings as they were.
 const PREP_CALENDAR_ON = false;
+// Builder 2026-12-02: the Sunday packet shows a program's current stage, not its whole running-notes history
+// (MilestoneNotes — every row's filing prose, handed to the Mayor and its district seats each Sunday). The stage line
+// is the one the seat board and the project directors' work wake already show (initiativeTrackerSnapshot.stageState);
+// a row with none is said by its phase, as before. true restores the notes.
+const PREP_NOTES_ON = false;
+function prepStands(init, impl, on) {
+  const notes = (on === undefined ? PREP_NOTES_ON : on) && impl && cleanInline(impl.summary);
+  if (notes) return 'Where it stands: ' + notes;
+  const state = init && init.state && cleanInline(init.state);
+  return state ? 'Where it stands: ' + state + '.' : 'Where it stands: in ' + phaseProse(impl && impl.phase) + '.';
+}
+// Builder 2026-12-02: a seat or a project director is handed Mara's question and her reason — a block's heading and
+// its Address and Why lines, as she wrote them. Acceptance, Promise and Silence consequence stay on her record.
+function maraAskOnly(blockText) {
+  return String(blockText || '').split('\n').filter(l => /^## /.test(l) || /^- \*\*(Address|Why):\*\*/.test(l)).join('\n');
+}
 function prepCalendar(impl, due, on) {
   if (!(on === undefined ? PREP_CALENDAR_ON : on)) return { line: null, suffix: '' };
   const next = impl && impl.nextScheduledAction && cleanInline(impl.nextScheduledAction);
@@ -2633,7 +2649,7 @@ function maraProjectAsk(directiveText, directiveCycle, agentDir) {
   if (!directiveText || !directiveCycle) return null;
   const blocks = maraDirective.blocksFor(directiveText, agentDir);
   if (!blocks.length) return null;
-  return { confrontationId: maraDirective.confrontationId(directiveCycle, agentDir), text: blocks.join('\n').trim() };
+  return { confrontationId: maraDirective.confrontationId(directiveCycle, agentDir), text: maraAskOnly(blocks.join('\n')).trim() };   // builder 2026-12-02: her question and her reason only
 }
 function maraAnswerContract(ask) {
   return 'Add a top-level "maraAnswer" to your JSON: {"confrontationId":"' + ask.confrontationId +
@@ -5258,6 +5274,6 @@ module.exports = { callOpenRouter, readPersonaDir,   // civic.51 — the floor a
   BATCH_PROFILES, batchEligible, batchManifestPath, loadBatchManifest, batchInFlightSlugs,
   hearingSeatPrompt, batchSubmitHearing, batchCollectHearing,
   // civic.39 Task 4 — directive from close output
-  prepCalendar, PREP_CALENDAR_ON, directiveRoster, seatEvidence, filterDirectiveBlocks, directiveMaterial,
+  prepCalendar, PREP_CALENDAR_ON, prepStands, PREP_NOTES_ON, maraAskOnly, directiveRoster, seatEvidence, filterDirectiveBlocks, directiveMaterial,
   // pipeline.110 Task 11 — her tracker lines, the council floor she is handed, and the trial path
   directiveTrackerLines, councilFloorLines, readFloorConfig, weekProposalsRead, directivePaths, directiveRunFlags, writeDirectiveOutputs, MARA_TRIAL_DIR, commitDirectiveWrites, maraToolExecutor, maraProjectAsk, maraAnswerCheck, maraOnlyCheck, maraOnlyContract, noTrackerChangeCheck, resumeDirectiveCommit, renderSunday, renderWeekday, runEntryText, DIRECTIVE_MODEL, DIRECTIVE_BRIEF };

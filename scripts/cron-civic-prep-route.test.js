@@ -51,5 +51,17 @@ check('restored: both strings as they were', prepCalendar(implDue, true, true).l
 check('restored, not due: the line without the stamp', prepCalendar(implDue, false, true).line === 'On the calendar: Confirm the publishing office.' && prepCalendar(implDue, false, true).suffix === '');
 check('the packet source holds the strings only inside the switch', (require('fs').readFileSync(require('path').join(__dirname, 'cron-civic-run.js'), 'utf8').match(/On the calendar: /g) || []).length === 1);
 
+// Builder 2026-12-02: the Sunday packet shows the stage line, not the running notes; a seat gets Mara's question and reason only.
+const { prepStands, PREP_NOTES_ON, maraAskOnly } = require('./cron-civic-run');
+const implNotes = { summary: 'C117: filing drafted\nC118: Clerk-verified reference pending', phase: 'pilot' };
+check('the notes switch ships cut', PREP_NOTES_ON === false);
+check('cut: the stage line stands in for the notes', prepStands({ state: 'opens in Cycle 121' }, implNotes) === 'Where it stands: opens in Cycle 121.');
+check('cut, no stage line: the phase, as before', prepStands({ state: null }, implNotes) === 'Where it stands: in pilot.');
+check('cut: no notes text reaches the packet', !/filing|Clerk/.test(prepStands({ state: 'opens in Cycle 121' }, implNotes) + prepStands({}, implNotes)));
+check('restored: the notes as they were', /^Where it stands: C117: filing drafted/.test(prepStands({ state: 'x' }, implNotes, true)));
+const block = '## Janae Rivers — City Council District 5\n\n- **Agent:** `.claude/agents/civic-office-council-d5/`\n- **Address:** Where does the placement work stand?\n- **Why:** Your Cycle 118 statement says 31 placed.\n- **Acceptance:** A dated submission reference.\n- **Promise:** P-36f7939757489205\n- **Silence consequence:** the briefing slips';
+check('her question and her reason only', maraAskOnly(block) === '## Janae Rivers — City Council District 5\n- **Address:** Where does the placement work stand?\n- **Why:** Your Cycle 118 statement says 31 placed.');
+check('no Acceptance, Promise, Silence or Agent line', !/Acceptance|submission|Promise|Silence|Agent/.test(maraAskOnly(block)));
+
 if (failed) { console.error(failed + ' failed'); process.exit(1); }
 console.log('cron-civic-prep-route: ok');

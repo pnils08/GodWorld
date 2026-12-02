@@ -186,6 +186,9 @@ test('a director Mara addressed gets her question and must answer in maraAnswer'
   const ask = run.maraProjectAsk(NEW, 999, 'civic-project-oari');
   assert.equal(ask.confrontationId, 'CONF-999-civic-project-oari');
   assert.equal(run.maraProjectAsk(NEW, 999, 'civic-project-health-center'), null);
+  // builder 2026-12-02: the director is handed her question and her reason only
+  assert.match(ask.text, /\*\*Address:\*\*/); assert.match(ask.text, /\*\*Why:\*\*/);
+  assert.doesNotMatch(ask.text, /\*\*(Acceptance|Promise|Silence consequence|Agent):\*\*/);
   const check = run.maraAnswerCheck(ask);
   assert.match(check({}), /maraAnswer missing/);
   assert.match(check({ maraAnswer: { confrontationId: 'CONF-1-x', kind: 'answer', text: 'y' } }), /must be exactly/);

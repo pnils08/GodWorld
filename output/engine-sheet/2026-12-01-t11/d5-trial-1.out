@@ -1,0 +1,37 @@
+◇ injected env (33) from ../.config/godworld/.env // tip: ◈ secrets for agents [www.dotenvx.com]
+Civic DATAWAKE — 2026-12-01 (c118)
+===================================
+[civic] 2026-12-02T04:36:23.517Z rota: civic-office-council-d5
+[civic] 2026-12-02T04:36:36.806Z seat wake civic-office-council-d5: system 6794 / user 12381 chars; memory 8; records 8; tools 11
+[civic] 2026-12-02T04:36:54.305Z ask_worker STAFF-MANAGER (Aaron Whitfield): stop, 2754 chars
+[civic] 2026-12-02T04:37:11.845Z ask_worker STAFF-DM-ECON (Marcus Osei): stop, 3825 chars
+
+--- Janae Rivers, City Council District 5 (deepseek/deepseek-v4.1-flash-1017) — NO-WRITE: nothing saved ---
+tools: memory_recall({"query":"D5 intake and placement contribution handoff"}); record_read({"record":"Mara's question to you"}); ask_worker({"office":"STAFF-MANAGER","question":"On INIT-007 (Oakland Youth Apprenticeship Pipeline): which office is the publishing office of record for the placement-gap analysis and adjustment plan, in what format must a district submit its intake-and-placement figures, and is there any record of a D5 submission or attempted handoff filed against it?"}); ask_worker({"office":"STAFF-DM-ECON","question":"INIT-007's placement-gap analysis: does your office hold East Oakland (D5) intake and placement figures — organization names, source periods, numbers — that a district office could hand off, and where do D5 applicants' placements actually get recorded?"})
+moves: none
+figures not handed or read: none
+
+Mara — I'm going to answer you the way the record reads, not the way I wish it read, because that's the only kind of answer worth putting my name to.
+
+**Where the contribution stands: it was never filed, and there is no receipt, because there was never a door to file it through.**
+
+I checked with the City Manager and with the Deputy Mayor for Economic Development this week. Here is what they told me, on their own records:
+
+- **No publishing office exists.** The INIT-007 tracker row's own Cycle 118 note says "the publishing office is unresolved in the supplied record." The Cycle 119 next action is literally to *confirm* one. The City Manager told me plainly he will not dress that up as an assignment that exists.
+- **No format exists.** There is no template, no field list, no intake-and-placement schema, no deadline structure. He said he would not invent one on the record for me.
+- **No D5 submission or attempted handoff exists in the city's files.** Not misfiled — absent. And he has asked the City Clerk to confirm that in writing.
+- **Worse than that:** the Deputy Mayor for Econ Dev told me East Oakland is listed as an affected neighborhood on INIT-007 and appears *nowhere* in its accountability trail. West Oakland and Fruitvale were given explicit district reviews by directive. East Oakland was not. In his words, D5 is "in the affected-neighborhoods column and nowhere else."
+
+So I'll correct my own Sunday statement: I said the contribution was being filed with organization names, source periods and figures. What I can put on the record today is the only inspection-grade set of numbers that exists — my office's own Cycle 101 first-cohort fill report: **86 applied, 31 placed, 40 in intake, 15 screened out.** That is D5's side, and it is in the record. A faster, cleaner set of organization-level figures does not exist for me to hand anyone, because no system of record has been named for where D5 placements land — not by the Mayor's office, not by econ dev, not by the schools.
+
+I'm not going to manufacture a receipt for a handoff that never happened. That is exactly the kind of paper-over that has kept this pipeline stalled for twelve cycles with $12.5M unspent.
+
+**What I am doing about it, this cycle, in writing:**
+
+1. I've got the City Manager taking the publishing-office question to the Mayor's office and the City Clerk so a designated office and a written format exist before the Cycle 119 checkpoint — and I'm holding my office to sending him whatever D5 material we hold, so it gets entered against the initiative instead of sitting in a drawer.
+2. I'm insisting East Oakland gets the same explicit district review West Oakland and Fruitvale were directed to get — organization names, source periods, dates — not a folded-in citywide average.
+3. And I'll say the thing the analysis should have to explain: Coliseum Way Builders and Hegenberger Concrete & Steel are sitting in my district hiring at $80,000 a head. If the pipeline isn't putting D5 applicants into those firms, that's not a formatting problem. That's the finding.
+
+You asked for a narrower answer than my Cycle 115 pledge, and I'll give you one: the citywide publishing assignment belongs to the Mayor's office and I'll keep pressing it from the council floor — but I will not sign my name to a document that says East Oakland's contribution was measured when the city cannot even tell me where the measurements go. Name the office, write the format, and D5's line is in it inside the cycle.
+
+=== datawake no-write: 1 worker wake(s), nothing saved ===

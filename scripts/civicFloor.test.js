@@ -47,6 +47,14 @@ t('planFloor: a mold proposal is on the floor; an old-category one is not; outsi
   assert.deepStrictEqual(p.items[1].hoods, ['Dimond', 'Glenview', 'Laurel']);
   assert.deepStrictEqual(p.rejected.map(r => r.moveId), ['MV-3', 'MV-5']);
 });
+t('planFloor: one seat files the same program twice in a week — it is on the floor once (G-EC94)', () => {
+  const p = floor.planFloor({ cycle: 119, molds, seats, districtHoods, trackerRows: [], moves: [
+    mv('MV-1', 'civic-office-council-d2', { title: 'Chinatown Night Market', category: 'event', reach: 'hood', hoods: ['Chinatown'] }),
+    mv('MV-2', 'civic-office-council-d2', { title: 'chinatown  night market', category: 'event', reach: 'hood', hoods: ['Chinatown'] }),
+  ] });
+  assert.deepStrictEqual(p.items.map(i => i.key), ['MV-1']);
+});
+
 t('planFloor: a waiting motion row is on the floor with its ballots; a decided one is not; a minted proposal is not asked twice', () => {
   const rows = [
     { InitiativeID: 'INIT-020', Name: 'Chinatown Night Market', Type: 'motion', Status: 'pending-vote', Mold: 'event', AffectedNeighborhoods: 'Chinatown', ProposingOffice: 'COUNCIL-D2', ProposedCycle: 118, Ballots: '{"COUNCIL-D1":"YES","COUNCIL-D2":"NO-CALL"}' },

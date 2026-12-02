@@ -507,3 +507,19 @@ test('two open questions: both shown, the answer names which', () => {
   const ans = tools.find((t) => t.function.name === 'answer');
   assert.deepEqual(ans.function.parameters.properties.question.enum, ['CONF-116-civic-office-council-d5', 'CONF-117-civic-office-council-d5']);
 });
+
+// Builder 2026-12-01: "The same program shouldn't be filed twice and the cron should be able to see it filed it anyway".
+test('a program already on the tracker or filed this week is refused, saying where it stands', () => {
+  const civ = require('./cron-civic-run');
+  const office = { officeId: 'COUNCIL-D5', agentDir: 'civic-office-council-d5', district: 'D5' };
+  const base = { office, boardIds: new Set(), childToParent: {}, cycle: 118, confrontations: [], answeredConfrontationIds: new Set(),
+    answerEvidenceAvailable: false, trackerRows: [{ InitiativeID: 'INIT-007', Name: 'Oakland Youth Apprenticeship Pipeline', Status: 'passed' }],
+    moveLedger: new Map([['MV-118-civic-office-council-d1-2026-12-01', { type: 'propose', agentDir: 'civic-office-council-d1', status: 'pending', payload: { title: 'East Side Night Market' } }]]),
+    loadPetitionData: () => ({}) };
+  const p = (title) => ({ type: 'propose', title, purpose: 'x', category: 'economic', reach: 'district', budget: '$5M' });
+  const onTracker = civ.validateDatawakeMoves([p('oakland  youth apprenticeship pipeline')], base);
+  assert.match(onTracker.rejected[0].reason, /^already-filed\(on the tracker as INIT-007, Status passed\)$/);
+  const thisWeek = civ.validateDatawakeMoves([p('East Side Night Market')], base);
+  assert.match(thisWeek.rejected[0].reason, /^already-filed\(filed this week by civic-office-council-d1 \(pending\)\)$/);
+  assert.equal(civ.alreadyFiledWhere('A New Program', base, []), null);
+});

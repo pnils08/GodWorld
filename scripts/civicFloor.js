@@ -66,6 +66,7 @@ function planFloor(o) {
     if (minted.has([seat.officeId, String(proposedCycle), normName(title)].join('|'))) continue;   // already a row — it is on the floor as one
     items.push({ key: s(m.moveId), source: 'move', moveId: s(m.moveId), title, mold, hoods, office: seat.officeId,
       proposer: s(seat.holder), why: s(m.payload.problem), proposedCycle, priorBallots: {} });
+    minted.add([seat.officeId, String(proposedCycle), normName(title)].join('|'));   // G-EC94: the same seat's same program twice in a week is on the floor once
   }
   return { items, rejected };
 }

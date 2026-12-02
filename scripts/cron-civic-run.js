@@ -3080,6 +3080,23 @@ function hoodAuthorityReason(office, hoodRaw, childToParent) {
 
 // Validate one wake's moves. A directive answer is recorded independently of
 // one work/decision move. Each open directive can receive one answer.
+// Builder 2026-12-01 (pipeline.110 Task 11): "The same program shouldn't be filed twice and the cron should be able to see
+// it filed it anyway". A propose whose program is already on the tracker (any status: a failed one is dead) or already
+// filed this week (any seat; this wake's accepted moves included) is refused, the reason saying where it stands.
+const programKey = (t) => String(t == null ? '' : t).toLowerCase().replace(/\s+/g, ' ').trim();
+function alreadyFiledWhere(title, ctx, acceptedThisWake) {
+  const k = programKey(title);
+  if (!k) return null;
+  const row = (ctx.trackerRows || []).find((r) => programKey(r.Name) === k);
+  if (row) return 'on the tracker as ' + (String(row.InitiativeID || '').trim() || 'a row') + ', Status ' + (String(row.Status || '').trim() || 'blank');
+  for (const m of (ctx.moveLedger instanceof Map ? ctx.moveLedger.values() : [])) {
+    if (!m || m.type !== 'propose' || m.status === 'rejected') continue;
+    if (programKey((m.payload || {}).title) === k) return 'filed this week by ' + (m.agentDir || 'a seat') + ' (' + (m.status || 'pending') + ')';
+  }
+  if ((acceptedThisWake || []).some((a) => a.type === 'propose' && programKey((a.payload || {}).title) === k)) return 'filed earlier in this wake';
+  return null;
+}
+
 function validateDatawakeMoves(rawMoves, ctx) {
   const accepted = [];
   const rejected = [];
@@ -3120,6 +3137,7 @@ function validateDatawakeMoves(rawMoves, ctx) {
     if (type === 'propose') {
       if (isChief) reason = 'seat-cannot-propose(CHIEF-POLICE is not an elected seat)';
       else if (!String(m.title || '').trim()) reason = 'propose-missing-title';
+      else if (alreadyFiledWhere(m.title, ctx, accepted)) reason = 'already-filed(' + alreadyFiledWhere(m.title, ctx, accepted) + ')';
       // civic.51: a proposal filed as a mold is a motion — the mold carries its cost, so there is no band to read
       else if (ctx.moldCfg && ctx.moldCfg.on && /^COUNCIL-D[1-9]$/.test(String(office.officeId || '')) && ctx.moldCfg.molds[String(m.category == null ? '' : m.category).trim().toLowerCase()]) reason = null;
       else if (categoryIssue(m.category)) reason = categoryIssue(m.category) + '(' + String(m.category == null ? '' : m.category) + ')';
@@ -4990,7 +5008,7 @@ module.exports = { callOpenRouter, readPersonaDir,   // civic.51 — the floor a
   // pipeline.110 Task 11 — the rotas, exported for scripts/seatWake.inert.test.js
   datawakeRota, workerRota, datawakeRoute, seatGateContext, runSeatDatawake,
   // civic.38 Task 1 — closed move set (exported for scripts/cron-civic-game.test.js)
-  MOVE_TYPES, validateDatawakeMoves, runWorkerDatawake, runTickAndRefresh, hoodAuthorityReason, appendMoveLedger, moveLedgerLines, datawakeRecord,
+  MOVE_TYPES, validateDatawakeMoves, alreadyFiledWhere, runWorkerDatawake, runTickAndRefresh, hoodAuthorityReason, appendMoveLedger, moveLedgerLines, datawakeRecord,
   // civic.38 Task 2 — move ledger fold (Sunday close)
   loadMoveLedgerFolded, moveWeekForClose, foldMovesIntoDecisions, patrolSweep, normalizePatrolStrategy, PATROL_STRATEGIES, slugForInitiative,
   // civic.38 Task 6.3 — petition sweep

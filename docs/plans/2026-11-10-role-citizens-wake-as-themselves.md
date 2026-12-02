@@ -231,6 +231,8 @@ Corrections to the fill above: `ask_worker` = 15 workers + Gridiron. Her days ad
 - **`--directive --dry-commit` is not a safe proof:** it skips memory and promise writes only; it overwrites `mara_directive_c<N>_AUTO.txt`, `staged_c<N>.json` and the manifest (`:1480-1505`) — the questions the seats are reading this week. The proof needs a trial path that writes outside `output/mara-directives/`. A seat wake reads only the committed file, so D5 trial 2 means something only after the first directive written the new way (C119).
 - **Seat block 5 short version built** (`seatWake.js` `CHAIN_PROSE_COLS`): the wake's rows drop NextScheduledAction and MilestoneNotes, `record_read` keeps every column. Inert (SEAT_LIVE empty). seatWake 30/30, inert 8/8.
 
+**Builder 2026-12-01 (verbatim), on the six calls put to him with es's recommendation on each:** "I take your recommendations". As put to him: (1) F8 — the Sunday packet's "On the calendar / due THIS cycle" is cut now, on its own switch, not waiting on M19; (2) row 10 — the city workers' wakes get the same trim as the seat's district block (no NextScheduledAction / MilestoneNotes in what they are handed, the full record on request), a live change; (3) F5 — the Sunday session stops writing new NextScheduledAction prose, with the old-rows work (M19); (4) F9 — Mara closes her open filing promises herself, told the row closed; (5) F4 — her character file left as is; (6) F10 — project directors' "Next on the books" waits for their own rebuild (M17). And D5 is switched on after the C119 directive (Sun 12-06), not before; her "agree" reading (past-due kind, the two deadline lines, Acceptance optional) was said back to him in the same message and stands.
+
 **Cut 1 spec, one file (2026-12-01):** `output/engine-sheet/2026-12-01-t11/d5-seat-build-spec.md` — the fill as it stands after both reads and his calls; where this section's earlier text disagrees, the spec holds. Canvass is not in cut 1: it writes to residents' pages and moves their dials at the drain, so it goes to him in words with its price and to agy first.
 
 ## Acceptance
@@ -254,6 +256,7 @@ Corrections to the fill above: `ask_worker` = 15 workers + Gridiron. Her days ad
 
 ## Changelog
 
+- 2026-12-01 (engine-sheet) — Builder: "I take your recommendations" — Sunday packet cut now on its own switch; workers trimmed like the seat; chain prose stops with M19; Mara closes filing promises; her file stays; directors wait. D5 on after C119.
 - 2026-12-01 (engine-sheet) — Seat block 5 short version built, inert (30/30, 8/8). Checks after the fold: agy's clean claims hold; dry-commit overwrites the live directive (unsafe proof); floor off on live; no trackerRowClosed yet.
 - 2026-12-01 (engine-sheet) — Paperwork-feed plan: agy 5 of 5 confirmed and folded. Builder: "Agree on Mara" — she is handed the floor (option A). Next: seat block 5 short version, then Mara's build and its paid dry run.
 - 2026-12-01 (engine-sheet) — Cut 1 on main, inert (SEAT_LIVE empty); one program filed once live; trial flag for a no-write seat wake. Next: the D5 trial on his word.

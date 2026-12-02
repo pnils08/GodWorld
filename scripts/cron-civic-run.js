@@ -4125,7 +4125,10 @@ async function runDatawake() {
   // file. Built for the worker template; a seat's wake has no such mode yet (civic.49 Task 9).
   if (process.argv.includes('--no-write')) {
     for (const duty of rotaEntries) {
-      if (datawakeRoute(duty.office.officeId) === 'seat') { await runSeatDatawake(duty, { cycle, date, officeMap, audit, noWrite: true }); continue; }
+      // --seat-template (with --no-write and one --office only): a seat not yet on the live list is woken on the seat template
+      // for its trial read, nothing saved — the switch itself (seatWake.SEAT_LIVE) is the builder's word, untouched by this
+      const trialSeat = process.argv.includes('--seat-template') && ONLY && DATAWAKE_SEAT.test(String(duty.office.officeId || ''));
+      if (datawakeRoute(duty.office.officeId) === 'seat' || trialSeat) { await runSeatDatawake(duty, { cycle, date, officeMap, audit, noWrite: true }); continue; }
       if (!workerTemplateOn(duty.office.officeId)) throw new Error('--no-write is unavailable for an office with no worker fill (' + duty.office.agentDir + ')');
       await runWorkerDatawake(duty, { cycle, date, officeMap, noWrite: true });
     }

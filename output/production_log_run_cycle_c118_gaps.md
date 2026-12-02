@@ -292,6 +292,9 @@ INIT-008, INIT-013: Status proposed, ImplementationPhase `stalled` (C117 Sunday 
 ### G-EC95 — the spend read looks in a folder that does not exist, 2026-12-01 [mechanical] [note]
 - `scripts/civicSpendRead.js:18` reads `output/cron-civic/datawakes`; the weekday records are in `output/cron-civic/datawake`. `--date` prints "no weekday records" for every date. No cron runs it. Found by agy (same review, finding 2.1), checked.
 
+### G-EC96 — the civic gate guard does not see a worktree, 2026-12-01 [mechanical] [open]
+- `.claude/hooks/civic-gate-guard.sh` takes a file's path relative to /root/GodWorld and matches `^scripts/…`; a file edited in `.claude/worktrees/<name>/scripts/…` is `.claude/worktrees/…` relative, so the PreToolUse check never runs on it, and `--staged` reads main's index, not a worktree's. pipeline.110 Task 11 cut 1 was built in a worktree; its added lines were checked by hand against the guard's patterns (clean). Fix belongs to the guard's owner; not touched here.
+
 ## LEG: /city-hall (G-R)
 
 - G-R (AUTO): sanity-read FAIL-SCOPED — INIT-006, INIT-009, INIT-012, INIT-014, INIT-015 excluded from the write, rest applied — see output/cron-civic/gate_c118.json

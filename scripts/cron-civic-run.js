@@ -4833,6 +4833,8 @@ if (require.main === module) {
 module.exports = { callOpenRouter, readPersonaDir,   // civic.51 — the floor asks a seat in its own persona
   workerReplyVerdict, workerCallSettings, modelChainFor, FALLBACK_MODELS, sentimentWord, crimeWord, retailWord, ailmentPerception, isOneWeekDecay, constituentTopic, cleanLines, parseApprovalTable, parseHoodTable, outputContract, datawakeUserPrompt, datawakeStatementText, districtPackRef, weekCarryBlock, spliceWeekCarry, loadWeekCarry, hearingHasPhase, noPhaseCheck, prepTargetDirForHood, validateVoiceJson, ungroundedNumbers, statementNumberCheck, composeChecks,
   civicDutyDay,
+  // pipeline.110 Task 11 — the rotas, exported for scripts/seatWake.inert.test.js
+  datawakeRota, workerRota,
   // civic.38 Task 1 — closed move set (exported for scripts/cron-civic-game.test.js)
   MOVE_TYPES, validateDatawakeMoves, runWorkerDatawake, runTickAndRefresh, hoodAuthorityReason, appendMoveLedger, moveLedgerLines, datawakeRecord,
   // civic.38 Task 2 — move ledger fold (Sunday close)

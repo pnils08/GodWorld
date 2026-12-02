@@ -271,6 +271,7 @@ Corrections to the fill above: `ask_worker` = 15 workers + Gridiron. Her days ad
 
 ## Changelog
 
+- 2026-12-02 (engine-sheet) — No calendar date handed to Mara or asked of her: on main (Opus agent's cut a30575cfa + 265695d26; stored keys byte-identical). maraM1 35/35, all civic suites pass; real C118 material: 19 weekday headings, 0 dated. Sunday packet stage line + Address/Why only on main (c5fb6b085). agy review owed on both.
 - 2026-12-02 (engine-sheet) — Builder: "Recommendations look good" — eight calls recorded (Sunday packet: stage line and Address/Why only, now; tracker-read note; vote facts shown; promise closes on office word; changed-by-date dropped; notes stop with M19; no second C118 trial).
 - 2026-12-02 (engine-sheet) — Two Opus plans saved after Mara trial 1: no calendar dates (being built), and the source trace (her promise writes cut silently by the tool budget; Sunday packet still hands the old question and milestone notes; C119 will read the same). Eight questions to him.
 - 2026-12-01 (engine-sheet) — Mara trial 1: safe, and she still chases filings (10 of 12 blocks) — fed by the world's own record and her sheet reads. Floor-off wording and renderSunday prose fixed (maraM1 28/28). Two Opus planners out.

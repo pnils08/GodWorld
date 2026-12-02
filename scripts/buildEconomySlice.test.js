@@ -33,9 +33,9 @@ jsonl(path.join(beats, 'Employment_Roster.jsonl'), [
 ]);
 jsonl(path.join(beats, 'Casino_Ledger.jsonl'), [
   { WagerId: 'HOUSE', HouseFloatAfter: '246000' },
-  { WagerId: 'W1', CyclePlaced: '116', CycleSettled: String(CYCLE), POPID: 'POP-90003', MarketFamily: 'undocked', Side: 'no', Stake: '385', Payout: '705', Status: 'settled-win' },
+  { WagerId: 'W1', CyclePlaced: '116', CycleSettled: String(CYCLE), POPID: 'POP-90003', MarketFamily: 'undocked', MarketId: 'mishap', EventId: 'c117:POP-90003', Side: 'no', Stake: '385', Payout: '705', Status: 'settled-win' },
   { WagerId: 'W2', CyclePlaced: '116', CycleSettled: String(CYCLE), POPID: 'POP-00005', MarketFamily: 'undocked', Side: 'neg', Stake: '428', Payout: '0', Status: 'settled-loss' },
-  { WagerId: 'W3', CyclePlaced: String(CYCLE), CycleSettled: '', POPID: 'POP-90004', MarketFamily: 'sports', Side: 'win', Stake: '200', Payout: '0', Status: 'open' }
+  { WagerId: 'W3', CyclePlaced: String(CYCLE), CycleSettled: '', POPID: 'POP-90004', MarketFamily: 'sports', MarketId: 'sports:oaks', EventId: 'next-oaks', Side: 'win', Stake: '200', Payout: '0', Status: 'open' }
 ]);
 jsonl(path.join(beats, 'Neighborhood_Map.jsonl'), [{ Neighborhood: 'Downtown', MedianIncome: '123000', MedianRent: '3100', HousingPressure: '10', Trajectory: 'growth' }]);
 jsonl(path.join(beats, 'City_Treasury.jsonl'), [
@@ -61,8 +61,8 @@ const s = econ.buildEconomySlice(CYCLE, { root, profiles });
 ok('the morning carries the movement: one line per sector, then headcount changes, then negative growth; a business that held is left to his sheet tool', /^All 3 businesses by sector, C117: /.test(s.facts[0].text) && /^Shedding Co/.test(s.facts[1].text) && /^Sinking Co/.test(s.facts[2].text) && !s.facts.some(f => /^Steady Co/.test(f.text)));
 ok('a business carries its move since last cycle', s.facts[1].text === 'Shedding Co (Healthcare), Glenview — 7 employees, revenue $500k, growing 2.0% a year — since C116: yearly growth rate -0.5 pts, -3 employees');
 ok('the engine\'s business event rides', s.facts.some(f => /^business-closure \| closure: Test Dental/.test(f.text)));
-ok('the casino: a winner and a loser by name, the house float, the count', s.facts.some(f => f.text === 'Test Winner won on undocked (no) — staked $385, paid $705') &&
-  s.facts.some(f => /^Test Editor lost on undocked/.test(f.text)) && s.facts.some(f => f.text === 'Casino house float: $246k') && s.facts.some(f => /^Casino C117: 1 sports wagers placed; 2 settled, 0 voided/.test(f.text)));
+ok('the casino: a winner and a loser by name, the house float, the count', s.facts.some(f => f.text === 'Test Winner won a bet on Test Winner to get through UNDOCKED without a mishap — staked $385, paid $705') &&
+  s.facts.some(f => /^Test Editor lost a bet — staked \$428, the house kept it$/.test(f.text)) && s.facts.some(f => f.text === 'Casino house float: $246k') && s.facts.some(f => /^Casino C117: 1 sports wagers placed; 2 settled, 0 voided/.test(f.text)));
 ok('each hood\'s income, rent and pressure', s.facts.some(f => f.text === 'Downtown: median income $123k, median rent $3k, housing pressure 10, trajectory growth'));
 ok('this cycle\'s treasury only', s.facts.some(f => /^City treasury C117: revenue \$5\.0M \(weekly budget allocation\)/.test(f.text)) && !s.facts.some(f => /last week/.test(f.text)));
 const pops = s.citizens.map(c => c.popid);

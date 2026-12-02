@@ -456,6 +456,9 @@ function buildEconomicSlice(cycle, opts) {
       if (!prof || !prof.Name) continue;
       casino.wagers.push({
         popid, name: String(prof.Name).trim(), market: w.MarketFamily || null,
+        // engine.373: the bet in the words the bettor's own record carries
+        on: require('../phase05-citizens/casinoLedgerEngine.js').casinoBetWords_({ marketFamily: w.MarketFamily, marketId: w.MarketId, eventId: w.EventId, side: w.Side },
+          p => { const pr = profiles.get(String(p).toUpperCase()); return pr && pr.Name ? String(pr.Name).trim() : ''; }),
         stake: num(w.Stake), payout: num(w.Payout), settled: Number(w.CycleSettled) === cyc,
         status: String(w.Status || '').trim() || null
       });
@@ -567,7 +570,7 @@ function buildEconomicSlice(cycle, opts) {
       role: prof ? String(prof.RoleType || '').trim() || null : null,
       neighborhood: (prof && String(prof.Neighborhood || '').trim()) || null, business: null,
       profile: [g.name, prof && String(prof.RoleType || '').trim(), prof && String(prof.Neighborhood || '').trim()].filter(Boolean).join(' — '),
-      why: 'on the Casino_Ledger this cycle — ' + (g.settled ? 'settled' : 'placed') + ' a ' + (g.market || 'casino') + ' wager'
+      why: 'on the Casino_Ledger this cycle — ' + (g.settled ? 'settled' : 'placed') + (g.on && g.on !== 'a bet' ? ' a bet on ' + g.on : ' a ' + (g.market || 'casino') + ' wager')
     });
   }
 

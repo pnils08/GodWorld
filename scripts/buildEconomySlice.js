@@ -20,6 +20,8 @@
 const fs = require('fs');
 const path = require('path');
 const K = require('./beatSliceKit');
+// engine.373: a slip in the same words the bettor's own record carries (the Oaks, the pilot by name, the points line)
+const CASINO = require('../phase05-citizens/casinoLedgerEngine.js');
 
 const SEAT = {
   slug: 'business-desk', name: 'Jordan Velez', popid: 'POP-00153', desk: 'business',
@@ -123,17 +125,20 @@ function build(cycle, { root, beats, profiles }) {
       '; ' + settled.length + ' settled, ' + voids + ' voided', src: 'output/beats/Casino_Ledger.jsonl @C' + cycle });
     const houseRow = (beats.Casino_Ledger || []).find(r => String(r.WagerId || '').toUpperCase() === 'HOUSE');
     if (houseRow && K.num(houseRow.HouseFloatAfter) != null) facts.push({ text: 'Casino house float: ' + money(K.num(houseRow.HouseFloatAfter)), src: 'output/beats/Casino_Ledger.jsonl HOUSE' });
+    const betOn = w => CASINO.casinoBetWords_({ marketFamily: w.MarketFamily, marketId: w.MarketId, eventId: w.EventId, side: w.Side },
+      p => { const pr = profiles.get(String(p).toUpperCase()); return pr && pr.Name ? String(pr.Name).trim() : ''; });
     for (const w of settled) {
       const prof = profiles.get(String(w.POPID || '').toUpperCase());
       if (!prof || !prof.Name) continue;
       const won = /win/.test(w.Status);
-      const line = String(prof.Name).trim() + ' ' + (won ? 'won' : 'lost') + ' on ' + (w.MarketFamily || 'a market') + ' (' + (w.Side || '') + ')' +
+      const on = betOn(w);
+      const line = String(prof.Name).trim() + ' ' + (won ? 'won' : 'lost') + (on === 'a bet' ? ' a bet' : ' a bet on ' + on) +
         ' — staked ' + money(K.num(w.Stake)) + (won ? ', paid ' + money(K.num(w.Payout)) : ', the house kept it');
       facts.push({ text: line, src: 'output/beats/Casino_Ledger.jsonl ' + w.WagerId });
       add(w.POPID, 'C' + cycle + ': ' + line.replace(String(prof.Name).trim() + ' ', ''));
     }
     for (const w of wagers.filter(w => Number(w.CyclePlaced) === cyc).slice(0, 6)) {
-      add(w.POPID, 'C' + cycle + ': staked ' + money(K.num(w.Stake)) + ' on ' + (w.MarketFamily || 'a market') + ' (' + (w.Side || '') + '), ' + String(w.Status || 'open'));
+      add(w.POPID, 'C' + cycle + ': staked ' + money(K.num(w.Stake)) + ' on ' + betOn(w) + ', ' + String(w.Status || 'open'));
     }
   }
 

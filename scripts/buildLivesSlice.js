@@ -324,7 +324,10 @@ function build(cycle, { root, beats, profiles }) {
     const pop = String(w.POPID || '').toUpperCase();
     const id = 'casino:' + String(w.WagerId || pop) + ':' + cycle;
     if (!nameOf(pop) || !take(pop, id)) continue;
-    casino.push({ id, pop, won, stake, payout, book: /^undocked$/i.test(String(w.MarketFamily || '')) ? 'the UNDOCKED book' : 'the ' + (String(w.MarketFamily || '').trim() || 'casino') + ' book' });
+    // engine.373: the bet in the words the bettor's own record carries (the team, the pilot, the points line)
+    const on = require('../phase05-citizens/casinoLedgerEngine.js').casinoBetWords_(
+      { marketFamily: w.MarketFamily, marketId: w.MarketId, eventId: w.EventId, side: w.Side }, nameOf);
+    casino.push({ id, pop, won, stake, payout, book: on === 'a bet' ? 'a bet' : 'a bet on ' + on });
     if (casino.length >= PER_DAY.casino) break;
   }
 
@@ -446,8 +449,8 @@ function build(cycle, { root, beats, profiles }) {
     }
   }
   for (const c of casino) {
-    addPerson(c.pop, (c.won ? 'won' : 'lost') + ' on ' + c.book + ' this Cycle', hoodOf(c.pop));
-    passage({ text: nameOf(c.pop) + (c.won ? ' won on ' + c.book + ' — staked ' + c.stake + ', paid ' + c.payout : ' lost on ' + c.book + ' — staked ' + c.stake + ', the book kept it') + (hoodOf(c.pop) ? ', ' + hoodOf(c.pop) : '') + ' (C' + cycle + ')',
+    addPerson(c.pop, (c.won ? 'won ' : 'lost ') + c.book + ' this Cycle', hoodOf(c.pop));
+    passage({ text: nameOf(c.pop) + (c.won ? ' won ' + c.book + ' — staked ' + c.stake + ', paid ' + c.payout : ' lost ' + c.book + ' — staked ' + c.stake + ', the book kept it') + (hoodOf(c.pop) ? ', ' + hoodOf(c.pop) : '') + ' (C' + cycle + ')',
       src: 'output/beats/Casino_Ledger.jsonl @C' + cycle, id: c.id, kind: 'casino', popid: c.pop }, { name: nameOf(c.pop), skipTexts: [], includeStay: false, dropOwn: false });
   }
   for (const r of reached) {

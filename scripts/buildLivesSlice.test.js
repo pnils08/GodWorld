@@ -79,10 +79,10 @@ const beats = {
     { HouseholdId: 'HH-0110-F001', HeadOfHousehold: 'POP-90006', HouseholdType: 'solo', Members: '["POP-90006"]', Neighborhood: 'Fruitvale', HousingType: 'rented', FormedCycle: String(cycle - 1) }
   ],
   Casino_Ledger: [
-    { WagerId: 'w-loss', POPID: 'POP-90014', MarketFamily: 'undocked', Stake: '500', Payout: '0', Status: 'settled-loss', CyclePlaced: String(cycle), CycleSettled: String(cycle) },
+    { WagerId: 'w-loss', POPID: 'POP-90014', MarketFamily: 'sports', MarketId: 'sports:oaks', Side: 'loss', Stake: '500', Payout: '0', Status: 'settled-loss', CyclePlaced: String(cycle), CycleSettled: String(cycle) },
     { WagerId: 'w-media', POPID: 'POP-90021', MarketFamily: 'undocked', Stake: '900', Payout: '3000', Status: 'settled-win', CyclePlaced: String(cycle), CycleSettled: String(cycle) },
     { WagerId: 'w-push', POPID: 'POP-90016', MarketFamily: 'undocked', Stake: '200', Payout: '150', Status: 'settled-win', CyclePlaced: String(cycle), CycleSettled: String(cycle) },
-    { WagerId: 'w-win', POPID: 'POP-90013', MarketFamily: 'undocked', Stake: '400', Payout: '1100', Status: 'settled-win', CyclePlaced: String(cycle - 1), CycleSettled: String(cycle) },
+    { WagerId: 'w-win', POPID: 'POP-90013', MarketFamily: 'undocked', MarketId: 'points_ou', EventId: 'c111:POP-90013', Side: 'over:40.5', Stake: '400', Payout: '1100', Status: 'settled-win', CyclePlaced: String(cycle - 1), CycleSettled: String(cycle) },
     { WagerId: 'w-open', POPID: 'POP-90013', MarketFamily: 'undocked', Stake: '50', Payout: '0', Status: 'open', CyclePlaced: String(cycle), CycleSettled: '' }
   ],
   Story_Seed_Deck: [
@@ -162,8 +162,8 @@ try {
   assert.ok(day1.citizens.some(c => c.popid === 'POP-90010' && /set up a household together/.test(c.why)), 'both members of a couple are people on the record');
   assert.ok(!day1.facts.some(f => /Test Reporter/.test(f.text)), 'a MEDIA-clock citizen (the Tribune\'s own) is never a subject');
   const cs = day1.facts.filter(f => f.kind === 'casino');
-  assert.ok(/^Test Winner won on the UNDOCKED book — staked 400, paid 1100, Uptown \(C111\)$/.test(cs[0].text), 'the bigger swing first, whatever the file order: ' + cs[0].text);
-  assert.ok(/^Test Loser lost on the UNDOCKED book — staked 500, the book kept it, Dimond \(C111\)$/.test(cs[1].text));
+  assert.ok(/^Test Winner won a bet on Test Winner to score over 40\.5 points on UNDOCKED — staked 400, paid 1100, Uptown \(C111\)$/.test(cs[0].text), 'the bigger swing first, whatever the file order: ' + cs[0].text);
+  assert.ok(/^Test Loser lost a bet on the Oaks to lose their next game — staked 500, the book kept it, Dimond \(C111\)$/.test(cs[1].text));
   assert.ok(!day1.facts.some(f => /Test Texture won/.test(f.text)), 'a push (paid less than staked) is not a win');
   const seeds = day1.facts.filter(f => f.kind === 'seed');
   assert.ok(/^Test Reached — got asked about the club, Laurel — one of 2 people the Cycle's sports turn reached \(A's W3 \[hot-streak\]\) \(C111\)$/.test(seeds[0].text), 'major seed first; the carryover counter is not the why: ' + seeds[0].text);

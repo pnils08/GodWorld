@@ -1,0 +1,18 @@
+# agy brief — the council seat's canvass as a door-knock, design before build (pipeline.110 Task 11 cut 2; engine-sheet, 2026-12-01)
+
+**Read-only. Write only `output/antigravity/2026-12-01-review-canvass-door-knock.md`.** No scripts that write, no model calls, no test runs.
+
+Design: `docs/plans/2026-11-10-role-citizens-wake-as-themselves.md` §Task 11, the bullet list under "(3) Canvass is kept and made real", and the builder's approval just below it. Context: cut 1 (the seat wake, canvass excluded) is `output/engine-sheet/2026-12-01-t11/d5-seat-build-spec.md` — canvass will be one more move tool on that wake, validated at call, with its own allowance (one canvass, three doors).
+
+The design: `canvass({ neighborhood, ask, people? })` — a hood of her district; she names residents or up to three adult residents of that hood are drawn off `output/simulation_ledger_snapshot.jsonl` by a seed of the wake; each answers as themselves through `scripts/citizenVoice.js` (`voiceOne` / `wakeForInterview`), told who is at the door and her question; answers return to her word for word; each conversation is recorded on the resident's page and as one Reflection_Intake row through the `--record` path; filed as the `canvass` move (hood, her question, who answered).
+
+Attack:
+1. **The label.** The `--record` path stamps `daypart: 'PRESS'` (`citizenVoice.js:343-412`). A door-knock is not a press interview. Every reader of that daypart and of those rows: `buildCitizenWeekDigest.js:28`, `buildCivicOfficeSlice.js` `loadPetitionPool` (~:1036-1100 — a resident's Civic row is "complaints"), `scripts/civicPetitions.js` (the petition counter: does a canvass row count as support / hardship?), `lib/jobStatementRows.js` `isJobDaypart`, the reporters' interview / quote readers, Mags's / the desk's citizen-voice readers, `updateCivicApprovalRatings.js` (M16 working-day term reads CIVIC rows — could a resident's row be mistaken for a seat's?), the drain that moves dials (`applied='no'` rows), engine.347 job-statement rows, the tension register. What label should it carry, and which readers must learn it?
+2. **The engine side.** What a Reflection_Intake row does at the drain (which phase reads it, what it moves), and whether a canvass row from a seat's wake on a Mon–Thu can double-count with anything (a press interview of the same resident that week, the citizen wake's own row).
+3. **Who is drawn.** Adults only: what field holds age; the snapshot's status filter (deceased, archived, moved, institutionalized, hospitalized — `Care_Justice_Census`?); child areas folded to her hood; a resident who is an office holder or a reporter; the same resident knocked twice in a Cycle by two seats or two wakes; a hood with fewer than three adults. What `citizenVoice` refuses (exit 2: no dials / not in ledger) and how a refusal should come back to her.
+4. **Writes inside a seat's wake.** `citizenVoice` `--record` writes a page doc, a tension, a Reflection_Intake row. Under the seat runner's `--no-write` mode, every one of those must be held. Failure halfway (one door recorded, the next fails, the seat's wake then fails) — what is left on residents' pages and the ledger, and is it safe to re-run the wake the same day (`pageKey`, idempotence)?
+5. **Puppet check** — the framing a resident is handed ("who is at the door and her question"): any line that tells the resident what to feel or say.
+6. **Cost and time.** Each door is a model call inside the seat's tool loop (a 180-second timeout per call today): three doors in sequence vs the wake's own timeout and the 05:45 rota of three seats.
+7. Anything in the design the code cannot do as stated.
+
+Each finding: file:line, the input, what breaks. Verdict: BUILD / BUILD-WITH-CHANGES / HOLD.

@@ -4,4 +4,4 @@
 
 **NEXT[research-build]:** citizen wakes (builder 12-01: next) → claim the row on his word: a wake loads the citizen's whole week, not a five-line tail, plus a tool for their own memory; then plan. After: pipeline.122 Saturday suite (his spend unlock); his calls on .118/.119/.111. Hold: engine.350; IA worker.
 
-**NEXT[engine-sheet]:** pipeline.110 Task 11 — council seats onto the worker mold (builder 12-01, plan §Task 11): read why the 11-16 seat build was removed, then one seat on the sandbox for him. civic.51 stage 98 live, all off (C119: 32 config rows); its open list is in its plan (before the stand switch; program kind, Baylight, nine rows).
+**NEXT[engine-sheet]:** pipeline.110 Task 11 (plan §Task 11) — Sun 12-06: read the live C119 directive against C118, then D5 no-write trial 2; COUNCIL-D5 on only on his word. After: canvass door-knock, Sunday hearing onto the seat template, eight more seats one at a time. Hold: civic.51 stage 98 live, all off; open list in its plan.

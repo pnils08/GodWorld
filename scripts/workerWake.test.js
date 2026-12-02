@@ -649,3 +649,17 @@ test('neighborhood_read: a snapshot with every line torn is damaged, never no re
   assert.match(said, /live there: unavailable \(the ledger snapshot could not be read: the file is damaged\)/);
   assert.ok(!/position \d|SyntaxError|EISDIR/.test(said), 'no parser text or errno name');
 }));
+
+test('a tracker row in the lean pack holds no chain prose (NextScheduledAction, MilestoneNotes); the whole record keeps every column', async () => {
+  const row = { InitiativeID: 'INIT-001', Name: 'Stabilization Fund', Status: 'passed', Stage: 'Standing', NextScheduledAction: 'Confirm the publishing office', NextActionCycle: '118', MilestoneNotes: 'C117: filing drafted' };
+  const d = { root: '/nowhere', sheets: { getSheetAsObjects: async (tab) => (tab === 'Initiative_Tracker' ? [row] : []), getRawSheetData: async () => [[]] } };
+  const text = (blocks, re) => blocks.find((b) => re.test(b.title)).text;
+  for (const [id, re] of [['STAFF-DM-COMM', /^Your initiative/], ['STAFF-MANAGER', /^Every initiative/]]) {
+    const lean = text((await ww.FILLS[id].build(118, { deps: d, window: 1 })).blocks, re);
+    const whole = text((await ww.FILLS[id].build(118, { deps: d })).blocks, re);
+    assert.ok(!/NextScheduledAction|publishing office|MilestoneNotes|filing drafted/.test(lean), id + ' lean');
+    assert.match(lean, /INIT-001/); assert.match(lean, /118/);
+    assert.match(whole, /Confirm the publishing office/, id + ' whole');
+  }
+  assert.match(text((await ww.FILLS['STAFF-DM-COMM'].build(118, { deps: d })).blocks, /^Your initiative/), /MilestoneNotes: C117: filing drafted/);
+});

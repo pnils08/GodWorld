@@ -77,7 +77,7 @@ function defaults(deps) {
 const s = (v) => String(v == null ? '' : v).trim();
 const low = (v) => s(v).toLowerCase();
 const cell = (v) => String(v == null ? '' : v).replace(/\s*\n\s*/g, ' / ');
-const CHAIN_PROSE_COLS = ['NextScheduledAction', 'MilestoneNotes'];
+const CHAIN_PROSE_COLS = W.CHAIN_PROSE_COLS;
 const fields = (row, skip) => Object.keys(row).filter((k) => k && !(skip || []).includes(k) && s(row[k]) !== '').map((k) => k + ': ' + cell(row[k])).join('\n');
 const andList = (xs) => (xs.length <= 1 ? xs.join('') : xs.slice(0, -1).join(', ') + ' and ' + xs[xs.length - 1]);
 

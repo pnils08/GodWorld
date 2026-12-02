@@ -256,6 +256,7 @@ Corrections to the fill above: `ask_worker` = 15 workers + Gridiron. Her days ad
 
 ## Changelog
 
+- 2026-12-01 (engine-sheet) — Workers trimmed like the seat (his word): a lean pack's tracker row drops NextScheduledAction and MilestoneNotes, record_read keeps all. Live from the next worker wake. worker 38/38, seat 30/30, inert 8/8.
 - 2026-12-01 (engine-sheet) — Builder: "I take your recommendations" — Sunday packet cut now on its own switch; workers trimmed like the seat; chain prose stops with M19; Mara closes filing promises; her file stays; directors wait. D5 on after C119.
 - 2026-12-01 (engine-sheet) — Seat block 5 short version built, inert (30/30, 8/8). Checks after the fold: agy's clean claims hold; dry-commit overwrites the live directive (unsafe proof); floor off on live; no trackerRowClosed yet.
 - 2026-12-01 (engine-sheet) — Paperwork-feed plan: agy 5 of 5 confirmed and folded. Builder: "Agree on Mara" — she is handed the floor (option A). Next: seat block 5 short version, then Mara's build and its paid dry run.

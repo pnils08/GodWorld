@@ -222,17 +222,21 @@ function recordKit(cycle, ctx) {
     try { const t = await read(); if (t) out.push({ title: cutHere ? retitle(title) : title, text: t }); }
     catch (e) { out.push({ title, text: 'unavailable (' + ((e && e.message) || e) + ')' }); }
   };
+  // The lean pack (a window is set) holds a tracker row without the Sunday chain's two prose columns — the old filing loop's
+  // next step and its running notes (builder 2026-11-30: filed paperwork is old code; 2026-12-01: workers trimmed like the
+  // seat). The whole record (no window — what record_read hands back) keeps every column as the sheet holds it.
+  const chainProse = (col) => !!ctx.window && CHAIN_PROSE_COLS.includes(col);
   const kit = {
     blocks: out,
     // one initiative's row on the tracker, every column as the sheet holds it
     initiative: (id) => add('Your initiative on the city\'s tracker (' + id + ')', async () => {
       const r = (await rows('Initiative_Tracker')).find((x) => x.InitiativeID === id);
-      return r ? Object.keys(r).filter((k) => k).map((k) => k + ': ' + r[k]).join('\n') : 'no row for ' + id;
+      return r ? Object.keys(r).filter((k) => k && !chainProse(k)).map((k) => k + ': ' + r[k]).join('\n') : 'no row for ' + id;
     }),
     tracker: () => add('Every initiative on the city\'s tracker', async () => {
       const t = await rows('Initiative_Tracker');
       const cols = ['InitiativeID', 'Name', 'Status', 'Stage', 'ImplementationPhase', 'Budget', 'BudgetRemaining', 'AffectedNeighborhoods', 'PolicyDomain', 'VoteCycle', 'NextScheduledAction', 'NextActionCycle', 'LastWorkCycle'];
-      return t.length ? table(t, cols.filter((c) => c in t[0])) : 'none';
+      return t.length ? table(t, cols.filter((c) => c in t[0] && !chainProse(c))) : 'none';
     }),
     treasury: (title, pick) => add(title, async () => {
       const t = (await rows('City_Treasury')).filter((r) => !pick || pick(r));
@@ -590,6 +594,7 @@ const JOBS = {
 // to be that … there was never a ruling I made that allowed the to make up data"). Found: the superintendent's first ask
 // named a neighborhood the city does not have and a figure no record holds. A job line, said the same for all of them.
 const RECORD_DUTY = 'You answer from your records and from what you read with your tools; what they do not hold, you say they do not hold.';
+const CHAIN_PROSE_COLS = ['NextScheduledAction', 'MilestoneNotes'];
 const isLean = (officeId) => Object.prototype.hasOwnProperty.call(JOBS, String(officeId || ''));
 // The weekly report is made against the last one (builder 2026-11-16, on a quiet week: "2" — report against the last
 // report). With no last report on file, it is made on this Cycle alone.
@@ -880,6 +885,6 @@ function toolExecutor(ctx) {
   };
 }
 
-module.exports = { JOBS, isLean, readRecord, capLines, reportTask, lastReport, neighborhoodRead, FILLS, hasFill, isBuilt, LIVE, slugFor, identity, buildWake, toolsFor, toolExecutor, TOOLS, SHEETS,
+module.exports = { JOBS, isLean, CHAIN_PROSE_COLS, readRecord, capLines, reportTask, lastReport, neighborhoodRead, FILLS, hasFill, isBuilt, LIVE, slugFor, identity, buildWake, toolsFor, toolExecutor, TOOLS, SHEETS,
   LEAN_TOOLS, ON_RECORD, RECORD_DUTY, readFault,   // pipeline.110 Task 11 — the seat template (scripts/seatWake.js) is built on these
   highLow, patrolInForce, askAndWhy, loadMoves, pastDecisions, gatherMemory, whoTheyAre, sheetRead, memoryRecall, table };

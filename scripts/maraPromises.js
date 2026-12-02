@@ -54,6 +54,70 @@ function cycleCell(v) {
   const n = Number(t);
   return t !== '' && Number.isInteger(n) ? n : null;
 }
+// A JSON file read with what failed, in the worker wake's plain words (pipeline.110 Task 11: a record that cannot be
+// read is said as unreadable with its cause, never dropped).
+function readJsonWhy(file) {
+  try { return { j: JSON.parse(fs.readFileSync(file, 'utf8')) }; } catch (e) { return { why: require('./workerWake').readFault(e) }; }
+}
+
+// pipeline.110 Task 11 — no calendar date is handed to her or asked of her. A weekday statement is named by its week
+// (the record's own Cycle) and its number among that office's records of that week, in file-date order; the dated
+// file name stays internal, so every stored key and label keeps its bytes.
+const WEEKDAY_FILE_RE = /^(civic-[a-z0-9-]+)_(\d{4}-\d{2}-\d{2})\.json$/;
+const WEEKDAY_LABEL_RE = /^(civic-[a-z0-9-]+)_(\d{4}-\d{2}-\d{2}) statement$/;
+const weekdayDir = root => path.join(root, 'output', 'cron-civic', 'datawake');
+// Returns { week, byOffice: Map<agentDir, [{agentDir, date, file, j|null, why|null, n, of, week}]>, fault|null }.
+// A record goes to the week its own cycle says. A record that cannot be read (or carries no whole-number Cycle) is
+// placed in the week when its date falls after the newest readable record of an earlier week and before the oldest
+// readable record of a later week (a side with no such record is open), and is shown unreadable with its cause.
+function weekdayIndex(root, week) {
+  week = Number(week);
+  const byOffice = new Map();
+  let listed;
+  try { listed = fs.readdirSync(weekdayDir(root)); } catch (e) {
+    if (e.code === 'ENOENT') return { week, byOffice, fault: null };   // no weekday record yet is none on file
+    return { week, byOffice, fault: require('./workerWake').readFault(e).replace(/^the file\b/, 'the folder') };
+  }
+  const recs = listed.map(f => { const m = f.match(WEEKDAY_FILE_RE); return m ? { agentDir: m[1], date: m[2], file: f } : null; })
+    .filter(Boolean).sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : a.file < b.file ? -1 : a.file > b.file ? 1 : 0));
+  for (const r of recs) {
+    const got = readJsonWhy(path.join(weekdayDir(root), r.file));
+    r.j = got.why ? null : got.j;
+    r.cycle = r.j && typeof r.j === 'object' ? cycleCell(r.j.cycle) : null;
+    r.why = got.why || (r.cycle === null ? 'the record carries no Cycle' : null);
+    if (r.why) r.j = null;
+  }
+  const readable = recs.filter(r => !r.why);
+  const before = readable.filter(r => r.cycle < week).map(r => r.date).sort().pop() || null;
+  const after = readable.filter(r => r.cycle > week).map(r => r.date).sort()[0] || null;
+  const inWeek = recs.filter(r => (r.why ? (before === null || r.date > before) && (after === null || r.date < after) : r.cycle === week));
+  for (const r of inWeek) {
+    if (!byOffice.has(r.agentDir)) byOffice.set(r.agentDir, []);
+    byOffice.get(r.agentDir).push({ agentDir: r.agentDir, date: r.date, file: r.file, j: r.j, why: r.why, week });
+  }
+  for (const list of byOffice.values()) list.forEach((e, i) => { e.n = i + 1; e.of = list.length; });
+  return { week, byOffice, fault: null };
+}
+
+// How a stored promise source is shown to her: a weekday label as its week and number, any other label as written
+// (a Sunday label holds no date). The stored label itself is never changed.
+function shownSource(p, root, cache) {
+  const label = String((p && p.source) || '');
+  const m = label.match(WEEKDAY_LABEL_RE);
+  if (!m) return label;
+  const agentDir = m[1], date = m[2];
+  const got = readJsonWhy(path.join(weekdayDir(root), agentDir + '_' + date + '.json'));
+  if (got.why) return agentDir + ' weekday statement (its record is unreadable: ' + got.why + ')';
+  const week = got.j && typeof got.j === 'object' ? cycleCell(got.j.cycle) : null;
+  if (week === null) return agentDir + ' weekday statement (its record carries no Cycle)';
+  let idx = cache && cache.get(week);
+  if (!idx) { idx = weekdayIndex(root, week); if (cache) cache.set(week, idx); }
+  if (idx.fault) return agentDir + ' weekday statement, C' + week + ' week (the weekday records could not be read: ' + idx.fault + ')';
+  const e = (idx.byOffice.get(agentDir) || []).find(x => x.date === date);
+  if (!e) return agentDir + ' weekday statement, C' + week + ' week (its place in that week could not be read)';
+  return agentDir + ' weekday statement ' + e.n + ' of ' + e.of + ', C' + week + ' week';
+}
+
 function readJsonl(file) {
   let text;
   try { text = fs.readFileSync(file, 'utf8'); } catch (e) { if (e.code === 'ENOENT') return []; throw e; }
@@ -87,14 +151,22 @@ function resolveSource(src, ctx) {
       key: ['sunday', ctx.cycle, file, i, src.field].join('|'), label: file + '_c' + ctx.cycle + ' statements[' + i + '].' + src.field };
   }
   if (src.kind === 'weekday') {
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(String(src.date || ''))) return { error: 'weekday source needs a date YYYY-MM-DD' };
-    const j = readJson(path.join(ctx.root, 'output', 'cron-civic', 'datawake', agentDir + '_' + src.date + '.json'));
-    if (!j) return { error: 'no weekday statement on file for ' + agentDir + ' ' + src.date };
+    // pipeline.110 Task 11: cited by week and number, as each weekday statement is headed; a date input lands here and is not repeated back
+    const week = cycleCell(src.week), n = cycleCell(src.n);
+    if (week === null || n === null || n < 1) return { error: 'weekday source needs week (the Cycle number of the week) and n (its statement number in that week)' };
+    if (week !== Number(ctx.cycle) - 1) return { error: 'weekday source must be from the week before C' + ctx.cycle };
+    const idx = ctx.weekdayIndex && ctx.weekdayIndex.week === week ? ctx.weekdayIndex : weekdayIndex(ctx.root, week);
+    if (idx.fault) return { error: 'the weekday records could not be read: ' + idx.fault };
+    const list = idx.byOffice.get(agentDir) || [];
+    const e = list[n - 1];
+    if (!e) return { error: 'no weekday statement ' + n + ' of the C' + week + ' week on file for ' + agentDir + ' (' + list.length + ' on file)' };
+    if (e.why) return { error: 'weekday statement ' + n + ' of the C' + week + ' week for ' + agentDir + ' is unreadable: ' + e.why };
+    const j = e.j;
     if (j.agentDir !== agentDir) return { error: 'weekday file agentDir does not match' };
-    if (Number(j.cycle) !== Number(ctx.cycle) - 1) return { error: 'weekday source must be from the week before C' + ctx.cycle };
     if (src.field && src.field !== 'statement') return { error: 'weekday field must be statement' };
+    // the stored key and label keep the file's date, byte for byte (promiseId and every recorded row stay matched)
     return { agentDir, text: j.statement, initiative: null,
-      key: ['weekday', src.date, agentDir, 'statement'].join('|'), label: agentDir + '_' + src.date + ' statement' };
+      key: ['weekday', e.date, agentDir, 'statement'].join('|'), label: agentDir + '_' + e.date + ' statement' };
   }
   return { error: 'source kind must be sunday or weekday' };
 }
@@ -242,4 +314,4 @@ function appendRows(root, rows) {
   return { written: fresh.map(r => r.eventId), skipped: rows.filter(r => !fresh.includes(r)).map(r => r && r.eventId) };
 }
 
-module.exports = { REL, norm, resolveSource, resolveInitiative, validatePromise, validateStatus, loadRecord, appendRows, slugOf, readBallotCell, cycleCell, TERMINAL_STATUS_RE };
+module.exports = { REL, norm, resolveSource, weekdayIndex, shownSource, resolveInitiative, validatePromise, validateStatus, loadRecord, appendRows, slugOf, readBallotCell, cycleCell, TERMINAL_STATUS_RE };

@@ -1036,8 +1036,10 @@ async function toolSheetRead(input, opts) {
     const sheets = require('../lib/sheets');
     // engine.338: the builder's private question rows never leave the feed (lib/feedPrivacy.js) — found open 2026-11-24
     let data = privateRowsOff(tab, await sheets.getRawSheetData(tab));
-    if (SHEET_READ_DROP_COLS[tab] && data.length) {
-      const drop = new Set(SHEET_READ_DROP_COLS[tab].map(c => data[0].indexOf(c)).filter(i => i >= 0));
+    // pipeline.110 Task 11: a caller may drop more columns for its own reader (opts.dropCols { tab: [cols] }); with none, as before
+    const dropCols = (SHEET_READ_DROP_COLS[tab] || []).concat((opts && opts.dropCols && opts.dropCols[tab]) || []);
+    if (dropCols.length && data.length) {
+      const drop = new Set(dropCols.map(c => data[0].indexOf(c)).filter(i => i >= 0));
       if (drop.size) data = data.map(r => r.filter((_, i) => !drop.has(i)));
     }
     // match: the header plus every row that names the term — a long tab (Initiative_Tracker runs ~13k

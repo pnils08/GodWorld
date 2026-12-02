@@ -1316,7 +1316,7 @@ const DIRECTIVE_BRIEF = [
 
 const PROMISE_TOOL = { type: 'function', function: { name: 'promise_record', description: 'Record a promise an office made in its own public statement this week, or close an open promise with evidence tied to it. Every call is checked against the record; a rejected call says why.', parameters: { type: 'object', properties: {
   action: { type: 'string', enum: ['promise', 'status'] },
-  source: { type: 'object', description: 'for action=promise: {kind:"sunday"|"weekday", office:"<seat id>", statement:"open"|"gavel" (mayor only), cycle:<number>, index:<statement index, Sunday>, field:"quote"|"fullStatement"|"decision" (Sunday) or "statement" (weekday), date:"YYYY-MM-DD" (weekday)}' },
+  source: { type: 'object', description: 'for action=promise: {kind:"sunday"|"weekday", office:"<seat id>", statement:"open"|"gavel" (mayor only), cycle:<number>, index:<statement index, Sunday>, field:"quote"|"fullStatement"|"decision" (Sunday) or "statement" (weekday), week:<the week\'s Cycle> and n:<its number> (weekday — as each weekday statement is headed)}' },
   said: { type: 'string', description: 'for action=promise: the exact words of the promise, copied from that field' },
   promiseId: { type: 'string', description: 'for action=status' },
   status: { type: 'string', enum: ['kept', 'dropped', 'changed'] },
@@ -1374,7 +1374,8 @@ function maraToolExecutor(ctx, stage) {
     }
     if (name === 'canon_recall') return dw.toolCanonRecall(input, Number(ctx.cycle) + 1);
     if (name === 'citizen_lookup') return dw.toolCitizenLookup(input);
-    if (name === 'sheet_read') return dw.toolSheetRead(input);
+    // pipeline.110 Task 11: the tracker's LastUpdated stamp is a calendar date; it is not handed to her
+    if (name === 'sheet_read') return dw.toolSheetRead(input, { dropCols: { Initiative_Tracker: ['LastUpdated'] } });
     return 'unknown tool ' + name;
   };
 }
@@ -1401,16 +1402,13 @@ function directiveMaterial(cycle, opts) {
       if (j) out.sunday.push({ file: m[1], j });
     }
   }
-  const dwDir = path.join(root, 'output', 'cron-civic', 'datawake');
-  out.weekday = [];
-  if (fs.existsSync(dwDir)) {
-    for (const f of fs.readdirSync(dwDir).sort()) {
-      const m = f.match(/^(civic-[a-z0-9-]+)_(\d{4}-\d{2}-\d{2})\.json$/);
-      if (!m) continue;
-      const j = readJson(path.join(dwDir, f));
-      if (j && Number(j.cycle) === prevN && opts.roster.has(j.agentDir)) out.weekday.push({ agentDir: m[1], date: m[2], j });
-    }
-  }
+  // pipeline.110 Task 11: the week's weekday statements, each named by its week and number (no calendar date reaches
+  // her); an unreadable record keeps its slot and is shown unreadable; the same snapshot resolves what she cites
+  const promises = require('./maraPromises');
+  out.weekdayIndex = promises.weekdayIndex(root, prevN);
+  out.weekdayFault = out.weekdayIndex.fault;
+  out.weekday = [...out.weekdayIndex.byOffice.keys()].filter(d => opts.roster.has(d)).sort()
+    .reduce((list, d) => list.concat(out.weekdayIndex.byOffice.get(d)), []);
   const dirDir = path.join(root, 'output', 'mara-directives');
   out.priorDirectives = [];
   for (let c = Number(cycle) - 1; c >= Number(cycle) - 3 && c > 0; c--) {
@@ -1458,9 +1456,70 @@ function renderSunday(s) {
   if (j.maraAnswer) lines.push('Reply to you (' + j.maraAnswer.confrontationId + ', ' + j.maraAnswer.kind + '): ' + j.maraAnswer.text);
   return lines.join('\n');
 }
-function renderWeekday(w) {
-  const moves = (w.j.moves || []).map(m => '- ' + m.type + ' ' + JSON.stringify(m.payload || {}));
-  return '### ' + w.agentDir + ' — ' + w.date + ' (' + (w.j.holder || '?') + ')\nstatement: ' + (w.j.statement || '') + (moves.length ? '\nmoves:\n' + moves.join('\n') : '');
+// pipeline.110 Task 11: headed by its week and number, never its calendar date; a move's requiresEvidence (the read
+// pointers the code issues, dated move ids) is left off, every other payload field shown whole
+function renderWeekday(w, holder) {
+  const head = '### ' + w.agentDir + ' — weekday statement ' + w.n + ' of ' + w.of + ', C' + w.week + ' week';
+  if (!w.j) return head + ' (' + (typeof holder === 'string' && holder ? holder : '?') + ')\nunreadable (' + w.why + ')';
+  const moves = (w.j.moves || []).map(m => {
+    const shown = Object.assign({}, m.payload || {});
+    delete shown.requiresEvidence;
+    return '- ' + m.type + ' ' + JSON.stringify(shown);
+  });
+  return head + ' (' + (w.j.holder || '?') + ')\nstatement: ' + (w.j.statement || '') + (moves.length ? '\nmoves:\n' + moves.join('\n') : '');
+}
+
+// The user text of her directive run (pipeline.110 Task 11: pure, so what she is handed is testable). evidenceFor(seat)
+// gives an office's evidence lines; every other input is read by runDirective.
+function directiveUserText({ cycle, roster, openPromises, root, material, evidenceFor, trackerLines, floorView, highs, summaryMd }) {
+  const promises = require('./maraPromises');
+  const holderOf = dir => { const s = roster.find(x => x.agentDir === dir); return s ? s.holder : ''; };
+  const cache = new Map(material.weekdayIndex ? [[material.weekdayIndex.week, material.weekdayIndex]] : []);
+  const promiseLines = openPromises.map(p => '- ' + p.promiseId + ' — ' + p.office + ' (C' + p.cycle + ', ' + promises.shownSource(p, root, cache) + (p.initiativeId ? ', ' + p.initiativeId : '') + '): "' + p.said + '"');
+  const answerLines = material.answers.map(a => '- ' + a.confrontationId + ' (' + a.via + '): ' + a.text);
+
+  return [
+    'Write your directive for Cycle ' + cycle + ' — the blocks, then the Not directing section. Output the directive text only.',
+    '',
+    'ROSTER (use the seat id in the Agent line, formatted `.claude/agents/<seat>/`):',
+    ...roster.map(s => '- ' + s.agentDir + ' — ' + s.holder + ' (' + s.title + ')'),
+    '',
+    'Cite Cycles by number. Never invent citizens, numbers, events or promises that are not below or in what your tools return.',
+    'To record a promise, quote the office\'s own words with promise_record; to put a recorded promise in front of an office, add its **Promise:** line to the block.',
+    '',
+    '=== YOUR OPEN PROMISE RECORD (' + promiseLines.length + ') ===',
+    ...(promiseLines.length ? promiseLines : ['(none yet)']),
+    '',
+    '=== REPLIES TO YOUR QUESTIONS THIS WEEK ===',
+    ...(answerLines.length ? answerLines : ['(none)']),
+    '',
+    '=== YOUR LAST DIRECTIVES ===',
+    ...(material.priorDirectives.length ? material.priorDirectives.map(d => '--- C' + d.cycle + ' (' + d.file + ') ---\n' + d.text) : ['(none on file)']),
+    '',
+    '=== SUNDAY C' + cycle + ' — WHAT THE OFFICES SAID ===',
+    ...(material.sunday.length ? material.sunday.map(renderSunday) : ['(no Sunday statements on file)']),
+    '',
+    '=== THE WEEK BEFORE — WEEKDAY STATEMENTS (C' + (Number(cycle) - 1) + ' week) ===',
+    ...(material.weekdayFault ? ['(the weekday records could not be read: ' + material.weekdayFault + ')']
+      : material.weekday.length ? material.weekday.map(w => renderWeekday(w, holderOf(w.agentDir))) : ['(none on file)']),
+    '',
+    '=== EACH OFFICE\'S OWN EVIDENCE ===',
+    ...roster.map(s => '### ' + s.holder + ' (' + s.title + ') — ' + s.agentDir + '\n' + (evidenceFor(s).join('\n') || '- nothing on file')),
+    '',
+    '=== INITIATIVE TRACKER (live) ===',
+    ...trackerLines,
+    '',
+    '=== ' + floorView.heading + ' ===',
+    ...floorView.lines,
+    '',
+    '=== CIVIS SYSTEMS HIGH READINGS (' + highs.length + ') — a reading, not a demand ===',   // pipeline.115
+    ...highs,
+    '',
+    '=== CITY SUMMARY C' + cycle + ' ===',
+    summaryMd,
+    '',
+    material.edition ? '=== THE PAPER — EDITION C' + cycle + ' ===\n' + material.edition : '(No edition on file for C' + cycle + ' — canon_recall reaches what the paper has published.)',
+  ].join('\n');
 }
 
 // Her weekly run entry, on her page: what she directed, what closed, what she is watching.
@@ -1659,7 +1718,8 @@ async function runDirective() {
   const material = directiveMaterial(cycle, { root: ROOT, roster: rosterDirs });
   // officeIds: a motion's Ballots and ProposingOffice name the office id, a promise its seat dir
   const officeIds = new Map(roster.filter(s => s.office && s.office.officeId).map(s => [s.agentDir, String(s.office.officeId)]));
-  const promiseCtx = { root: ROOT, cycle: Number(cycle), roster: rosterDirs, trackerRows, answers: material.answers, officeIds };
+  // weekdayIndex: what she is shown and what her weekday citation resolves against come from one read (pipeline.110 Task 11)
+  const promiseCtx = { root: ROOT, cycle: Number(cycle), roster: rosterDirs, trackerRows, answers: material.answers, officeIds, weekdayIndex: material.weekdayIndex };
 
   // the council floor: settings off the weekly dump, the treasury off the dump, the nine seats off the office map
   let treasury;
@@ -1676,50 +1736,7 @@ async function runDirective() {
       ((p.affectedEntities || {}).initiatives || []).map(i => ' ' + i).join('') +
       ' — evidence: ' + JSON.stringify((p.evidence || {}).fields || {}));
   const trackerLines = directiveTrackerLines(trackerRows);
-  const promiseLines = record.open.map(p => '- ' + p.promiseId + ' — ' + p.office + ' (C' + p.cycle + ', ' + p.source + (p.initiativeId ? ', ' + p.initiativeId : '') + '): "' + p.said + '"');
-  const answerLines = material.answers.map(a => '- ' + a.confrontationId + ' (' + a.via + '): ' + a.text);
-
-  const user = [
-    'Write your directive for Cycle ' + cycle + ' — the blocks, then the Not directing section. Output the directive text only.',
-    '',
-    'ROSTER (use the seat id in the Agent line, formatted `.claude/agents/<seat>/`):',
-    ...roster.map(s => '- ' + s.agentDir + ' — ' + s.holder + ' (' + s.title + ')'),
-    '',
-    'Cite Cycles by number. Never invent citizens, numbers, events or promises that are not below or in what your tools return.',
-    'To record a promise, quote the office\'s own words with promise_record; to put a recorded promise in front of an office, add its **Promise:** line to the block.',
-    '',
-    '=== YOUR OPEN PROMISE RECORD (' + promiseLines.length + ') ===',
-    ...(promiseLines.length ? promiseLines : ['(none yet)']),
-    '',
-    '=== REPLIES TO YOUR QUESTIONS THIS WEEK ===',
-    ...(answerLines.length ? answerLines : ['(none)']),
-    '',
-    '=== YOUR LAST DIRECTIVES ===',
-    ...(material.priorDirectives.length ? material.priorDirectives.map(d => '--- C' + d.cycle + ' (' + d.file + ') ---\n' + d.text) : ['(none on file)']),
-    '',
-    '=== SUNDAY C' + cycle + ' — WHAT THE OFFICES SAID ===',
-    ...(material.sunday.length ? material.sunday.map(renderSunday) : ['(no Sunday statements on file)']),
-    '',
-    '=== THE WEEK BEFORE — WEEKDAY STATEMENTS (C' + (Number(cycle) - 1) + ' week) ===',
-    ...(material.weekday.length ? material.weekday.map(renderWeekday) : ['(none on file)']),
-    '',
-    '=== EACH OFFICE\'S OWN EVIDENCE ===',
-    ...roster.map(s => '### ' + s.holder + ' (' + s.title + ') — ' + s.agentDir + '\n' + (seatEvidence(s, deps).join('\n') || '- nothing on file')),
-    '',
-    '=== INITIATIVE TRACKER (live) ===',
-    ...trackerLines,
-    '',
-    '=== ' + floorView.heading + ' ===',
-    ...floorView.lines,
-    '',
-    '=== CIVIS SYSTEMS HIGH READINGS (' + highs.length + ') — a reading, not a demand ===',   // pipeline.115
-    ...highs,
-    '',
-    '=== CITY SUMMARY C' + cycle + ' ===',
-    summaryMd,
-    '',
-    material.edition ? '=== THE PAPER — EDITION C' + cycle + ' ===\n' + material.edition : '(No edition on file for C' + cycle + ' — canon_recall reaches what the paper has published.)',
-  ].join('\n');
+  const user = directiveUserText({ cycle, roster, openPromises: record.open, root: ROOT, material, evidenceFor: s => seatEvidence(s, deps), trackerLines, floorView, highs, summaryMd });
 
   const dw = require('./cron-desk-writer');
   const writeOutputs = (result, model, usage, attempts, staged, note) => {
@@ -5276,4 +5293,5 @@ module.exports = { callOpenRouter, readPersonaDir,   // civic.51 — the floor a
   // civic.39 Task 4 — directive from close output
   prepCalendar, PREP_CALENDAR_ON, prepStands, PREP_NOTES_ON, maraAskOnly, directiveRoster, seatEvidence, filterDirectiveBlocks, directiveMaterial,
   // pipeline.110 Task 11 — her tracker lines, the council floor she is handed, and the trial path
-  directiveTrackerLines, councilFloorLines, readFloorConfig, weekProposalsRead, directivePaths, directiveRunFlags, writeDirectiveOutputs, MARA_TRIAL_DIR, commitDirectiveWrites, maraToolExecutor, maraProjectAsk, maraAnswerCheck, maraOnlyCheck, maraOnlyContract, noTrackerChangeCheck, resumeDirectiveCommit, renderSunday, renderWeekday, runEntryText, DIRECTIVE_MODEL, DIRECTIVE_BRIEF };
+  directiveTrackerLines, councilFloorLines, readFloorConfig, weekProposalsRead, directivePaths, directiveRunFlags, writeDirectiveOutputs, MARA_TRIAL_DIR, commitDirectiveWrites, maraToolExecutor, maraProjectAsk, maraAnswerCheck, maraOnlyCheck, maraOnlyContract, noTrackerChangeCheck, resumeDirectiveCommit, renderSunday, renderWeekday, runEntryText, DIRECTIVE_MODEL, DIRECTIVE_BRIEF,
+  directiveUserText, maraToolset };

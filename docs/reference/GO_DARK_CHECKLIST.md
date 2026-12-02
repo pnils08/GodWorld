@@ -34,7 +34,7 @@ Builder 2026-11-28: "Write up the checklist and save it." Every step is reversib
 
 - [ ] Sheets: `node scripts/backupSpreadsheet.js` (Drive duplicate + local CSVs). Not on any cron today; run by hand.
 - [ ] Server files: `bash scripts/backup.sh` (also on the 05:00 cron).
-- [ ] Server image: `./scripts/snapshot-droplet.sh` (also Mondays 03:00; keeps one rolling snapshot).
+- [ ] Server image: `./scripts/snapshot-droplet.sh` (also 1st of the month 03:00 UTC; keeps one; builder 2026-12-01).
 - [ ] Repo: commit what is loose, then push. Local commits from both terminals sit in the stack; push once, from one terminal.
 
 ### 2. Pause the scheduled jobs

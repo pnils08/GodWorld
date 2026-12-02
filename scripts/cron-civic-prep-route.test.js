@@ -42,5 +42,14 @@ check('decay reading makes no demand', !/declining|no city program/i.test(ailmen
 const moodHeld = { type: 'math-imbalance', affectedEntities: { neighborhoods: ['Rockridge'] }, evidence: { fields: { priorCycle: 113, decaySignals: ['RetailVitality -0.60', 'CrimeIndex +2', 'HousingPressure +0.100'], standing: { Sentiment: { current: 0.4 } } } } };
 check('a standing entry alone does not read as a mood fall', !/mood/.test(ailmentPerception(moodHeld)));
 
+// pipeline.110 Task 11 (builder 2026-12-01): the Sunday packet holds no next-step line and no due stamp.
+const { prepCalendar, PREP_CALENDAR_ON } = require('./cron-civic-run');
+const implDue = { nextScheduledAction: 'Confirm the publishing office', nextActionCycle: 118 };
+check('the switch ships cut', PREP_CALENDAR_ON === false);
+check('cut: no calendar line, no due suffix', prepCalendar(implDue, true).line === null && prepCalendar(implDue, true).suffix === '');
+check('restored: both strings as they were', prepCalendar(implDue, true, true).line === 'On the calendar: Confirm the publishing office — due THIS cycle.' && prepCalendar(implDue, true, true).suffix === ' — action due this cycle');
+check('restored, not due: the line without the stamp', prepCalendar(implDue, false, true).line === 'On the calendar: Confirm the publishing office.' && prepCalendar(implDue, false, true).suffix === '');
+check('the packet source holds the strings only inside the switch', (require('fs').readFileSync(require('path').join(__dirname, 'cron-civic-run.js'), 'utf8').match(/On the calendar: /g) || []).length === 1);
+
 if (failed) { console.error(failed + ' failed'); process.exit(1); }
 console.log('cron-civic-prep-route: ok');

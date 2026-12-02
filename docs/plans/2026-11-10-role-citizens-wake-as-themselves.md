@@ -256,6 +256,7 @@ Corrections to the fill above: `ask_worker` = 15 workers + Gridiron. Her days ad
 
 ## Changelog
 
+- 2026-12-01 (engine-sheet) — Sunday packet cut (his word): no "On the calendar" line, no "action due this cycle" title stamp; code switch PREP_CALENDAR_ON=false; which rows reach the hearing unchanged. Live from the C119 prep. Mara-floor diff at agy.
 - 2026-12-01 (engine-sheet) — Workers trimmed like the seat (his word): a lean pack's tracker row drops NextScheduledAction and MilestoneNotes, record_read keeps all. Live from the next worker wake. worker 38/38, seat 30/30, inert 8/8.
 - 2026-12-01 (engine-sheet) — Builder: "I take your recommendations" — Sunday packet cut now on its own switch; workers trimmed like the seat; chain prose stops with M19; Mara closes filing promises; her file stays; directors wait. D5 on after C119.
 - 2026-12-01 (engine-sheet) — Seat block 5 short version built, inert (30/30, 8/8). Checks after the fold: agy's clean claims hold; dry-commit overwrites the live directive (unsafe proof); floor off on live; no trackerRowClosed yet.

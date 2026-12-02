@@ -653,10 +653,10 @@ async function runPrep() {
     const body = [
       cleanInline(impl.summary) ? 'Where it stands: ' + cleanInline(impl.summary) : 'Where it stands: in ' + phaseProse(impl.phase) + '.',
       init.budget ? 'Budget: ' + init.budget + '.' : null,
-      impl.nextScheduledAction && cleanInline(impl.nextScheduledAction) ? 'On the calendar: ' + cleanInline(impl.nextScheduledAction) + (due ? ' — due THIS cycle.' : '.') : null,
+      prepCalendar(impl, due).line,
       ...flagNotes,
     ].filter(Boolean).join('\n');
-    const topic = { kind: 'initiative', id: init.id, title: init.name + (voteReady ? ' — VOTE PENDING' : due ? ' — action due this cycle' : ''), body };
+    const topic = { kind: 'initiative', id: init.id, title: init.name + (voteReady ? ' — VOTE PENDING' : prepCalendar(impl, due).suffix), body };
     assign('civic-office-mayor', topic);
     assign(owner, topic);
     if (/stabilization/i.test(init.name)) assign('civic-office-okoro', topic);
@@ -1041,6 +1041,16 @@ function seatEvidence(s, deps) {
       (clock ? ' next step ' + (clock.state === 'past-due' ? 'PAST DUE (C' + clock.nac + ')' : clock.state === 'due-next' ? 'due C' + clock.nac : 'scheduled C' + clock.nac) : ' — no dated next step'));
   }
   return lines;
+}
+
+// pipeline.110 Task 11 (builder 2026-12-01: the Sunday packet's "On the calendar / due THIS cycle" is cut now, on its
+// own switch): the old filing loop's next step and its due stamp are not handed to a Sunday seat. Which rows come to
+// the hearing is unchanged (a row whose clock is due is still on the agenda). true restores both strings as they were.
+const PREP_CALENDAR_ON = false;
+function prepCalendar(impl, due, on) {
+  if (!(on === undefined ? PREP_CALENDAR_ON : on)) return { line: null, suffix: '' };
+  const next = impl && impl.nextScheduledAction && cleanInline(impl.nextScheduledAction);
+  return { line: next ? 'On the calendar: ' + next + (due ? ' — due THIS cycle.' : '.') : null, suffix: due ? ' — action due this cycle' : '' };
 }
 
 // Block validation: Agent on the roster; Agent, Address, Why, Acceptance
@@ -5028,4 +5038,4 @@ module.exports = { callOpenRouter, readPersonaDir,   // civic.51 — the floor a
   BATCH_PROFILES, batchEligible, batchManifestPath, loadBatchManifest, batchInFlightSlugs,
   hearingSeatPrompt, batchSubmitHearing, batchCollectHearing,
   // civic.39 Task 4 — directive from close output
-  directiveRoster, seatEvidence, filterDirectiveBlocks, directiveMaterial, commitDirectiveWrites, maraToolExecutor, maraProjectAsk, maraAnswerCheck, maraOnlyCheck, maraOnlyContract, noTrackerChangeCheck, resumeDirectiveCommit, renderSunday, renderWeekday, runEntryText, DIRECTIVE_MODEL, DIRECTIVE_BRIEF };
+  prepCalendar, PREP_CALENDAR_ON, directiveRoster, seatEvidence, filterDirectiveBlocks, directiveMaterial, commitDirectiveWrites, maraToolExecutor, maraProjectAsk, maraAnswerCheck, maraOnlyCheck, maraOnlyContract, noTrackerChangeCheck, resumeDirectiveCommit, renderSunday, renderWeekday, runEntryText, DIRECTIVE_MODEL, DIRECTIVE_BRIEF };

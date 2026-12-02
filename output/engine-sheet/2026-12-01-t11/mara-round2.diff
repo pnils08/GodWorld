@@ -1,0 +1,721 @@
+diff --git a/scripts/cron-civic-prep-route.test.js b/scripts/cron-civic-prep-route.test.js
+index e6b616819..67691329d 100644
+--- a/scripts/cron-civic-prep-route.test.js
++++ b/scripts/cron-civic-prep-route.test.js
+@@ -51,5 +51,17 @@ check('restored: both strings as they were', prepCalendar(implDue, true, true).l
+ check('restored, not due: the line without the stamp', prepCalendar(implDue, false, true).line === 'On the calendar: Confirm the publishing office.' && prepCalendar(implDue, false, true).suffix === '');
+ check('the packet source holds the strings only inside the switch', (require('fs').readFileSync(require('path').join(__dirname, 'cron-civic-run.js'), 'utf8').match(/On the calendar: /g) || []).length === 1);
+ 
++// Builder 2026-12-02: the Sunday packet shows the stage line, not the running notes; a seat gets Mara's question and reason only.
++const { prepStands, PREP_NOTES_ON, maraAskOnly } = require('./cron-civic-run');
++const implNotes = { summary: 'C117: filing drafted\nC118: Clerk-verified reference pending', phase: 'pilot' };
++check('the notes switch ships cut', PREP_NOTES_ON === false);
++check('cut: the stage line stands in for the notes', prepStands({ state: 'opens in Cycle 121' }, implNotes) === 'Where it stands: opens in Cycle 121.');
++check('cut, no stage line: the phase, as before', prepStands({ state: null }, implNotes) === 'Where it stands: in pilot.');
++check('cut: no notes text reaches the packet', !/filing|Clerk/.test(prepStands({ state: 'opens in Cycle 121' }, implNotes) + prepStands({}, implNotes)));
++check('restored: the notes as they were', /^Where it stands: C117: filing drafted/.test(prepStands({ state: 'x' }, implNotes, true)));
++const block = '## Janae Rivers — City Council District 5\n\n- **Agent:** `.claude/agents/civic-office-council-d5/`\n- **Address:** Where does the placement work stand?\n- **Why:** Your Cycle 118 statement says 31 placed.\n- **Acceptance:** A dated submission reference.\n- **Promise:** P-36f7939757489205\n- **Silence consequence:** the briefing slips';
++check('her question and her reason only', maraAskOnly(block) === '## Janae Rivers — City Council District 5\n- **Address:** Where does the placement work stand?\n- **Why:** Your Cycle 118 statement says 31 placed.');
++check('no Acceptance, Promise, Silence or Agent line', !/Acceptance|submission|Promise|Silence|Agent/.test(maraAskOnly(block)));
++
+ if (failed) { console.error(failed + ' failed'); process.exit(1); }
+ console.log('cron-civic-prep-route: ok');
+diff --git a/scripts/cron-civic-run.js b/scripts/cron-civic-run.js
+index 8efba1ce4..8e8e5fcc1 100644
+--- a/scripts/cron-civic-run.js
++++ b/scripts/cron-civic-run.js
+@@ -651,7 +651,7 @@ async function runPrep() {
+     // handed to the seat, so mayor_open_c104 invented "$412,000" and "$1.2
+     // million" instead of citing the real $28M/$12.5M figures that exist.
+     const body = [
+-      cleanInline(impl.summary) ? 'Where it stands: ' + cleanInline(impl.summary) : 'Where it stands: in ' + phaseProse(impl.phase) + '.',
++      prepStands(init, impl),
+       init.budget ? 'Budget: ' + init.budget + '.' : null,
+       prepCalendar(impl, due).line,
+       ...flagNotes,
+@@ -833,7 +833,7 @@ async function runPrep() {
+       // never a Not directing line or another seat's block that mentions it.
+       const sect = maraDirective.blocksFor(directive, dir).join('\n');
+       if (sect) {
+-        const clean = cleanLines(sect).trim();
++        const clean = cleanLines(maraAskOnly(sect)).trim();   // builder 2026-12-02: her question and her reason only
+         if (clean) L.push('', '## Directive from Mara Vance, City Planning Director', clean);
+       }
+     }
+@@ -1045,6 +1045,22 @@ function seatEvidence(s, deps) {
+ // own switch): the old filing loop's next step and its due stamp are not handed to a Sunday seat. Which rows come to
+ // the hearing is unchanged (a row whose clock is due is still on the agenda). true restores both strings as they were.
+ const PREP_CALENDAR_ON = false;
++// Builder 2026-12-02: the Sunday packet shows a program's current stage, not its whole running-notes history
++// (MilestoneNotes — every row's filing prose, handed to the Mayor and its district seats each Sunday). The stage line
++// is the one the seat board and the project directors' work wake already show (initiativeTrackerSnapshot.stageState);
++// a row with none is said by its phase, as before. true restores the notes.
++const PREP_NOTES_ON = false;
++function prepStands(init, impl, on) {
++  const notes = (on === undefined ? PREP_NOTES_ON : on) && impl && cleanInline(impl.summary);
++  if (notes) return 'Where it stands: ' + notes;
++  const state = init && init.state && cleanInline(init.state);
++  return state ? 'Where it stands: ' + state + '.' : 'Where it stands: in ' + phaseProse(impl && impl.phase) + '.';
++}
++// Builder 2026-12-02: a seat or a project director is handed Mara's question and her reason — a block's heading and
++// its Address and Why lines, as she wrote them. Acceptance, Promise and Silence consequence stay on her record.
++function maraAskOnly(blockText) {
++  return String(blockText || '').split('\n').filter(l => /^## /.test(l) || /^- \*\*(Address|Why):\*\*/.test(l)).join('\n');
++}
+ function prepCalendar(impl, due, on) {
+   if (!(on === undefined ? PREP_CALENDAR_ON : on)) return { line: null, suffix: '' };
+   const next = impl && impl.nextScheduledAction && cleanInline(impl.nextScheduledAction);
+@@ -1117,7 +1133,11 @@ function councilFloorLines(o) {
+   if (!motions.length) {
+     // with the settings unreadable, whether the floor is open is not known: only the tracker's own fact is said
+     if (floor.fault) lines.push('No motion row is on the tracker.');
+-    else if (!floor.on) lines.push('The council floor is not open: no motion has been brought or voted.');   // agy 2026-12-01 mara-floor #2: the Ballots / Mold columns arrive with the first motion — their absence is not a closed floor
++    // Mara trial 1 (2026-12-01): "The council floor is not open: no motion has been brought or voted" read to her as
++    // "the council voted nothing" and was used against an old-path vote that happened. With the motion floor off and
++    // no motion row, nothing about motions is on the record to hand her: the section holds the standing things, the
++    // treasury and the week's proposals, under a heading that names them.
++    else if (!floor.on) { /* nothing said about motions */ }
+     else lines.push('The council floor is open; no motion has been brought yet. ' + cfg.votesNeeded + ' YES votes of nine pass a motion.');
+   } else {
+     if (!floor.fault) lines.push(floor.on ? 'The council floor is open. ' + cfg.votesNeeded + ' YES votes of nine pass a motion.' : 'The council floor is not open this week.');
+@@ -1171,7 +1191,10 @@ function councilFloorLines(o) {
+   else {
+     const waiting = motions.filter(r => ['proposed', 'pending-vote'].includes(low(r.Status)));
+     const floorCost = cfg ? waiting.reduce((a, r) => a + (cfg.molds[low(r.Mold)] ? cfg.molds[low(r.Mold)].cost : 0), 0) : 0;
+-    lines.push(cm.treasuryLine(tr.rows, floorCost) || 'City treasury: no balance on the treasury.');
++    // with no motion floor the balance alone is said: the motion-payment rule belongs to the floor
++    const bal = cm.treasuryBalance(tr.rows);
++    lines.push(floor.on || motions.length ? (cm.treasuryLine(tr.rows, floorCost) || 'City treasury: no balance on the treasury.')
++      : (bal === null ? 'City treasury: no balance on the treasury.' : 'City treasury: ' + cm.money(bal) + ' on hand.'));
+   }
+ 
+   // each seat's floor record, counts with the ids
+@@ -1206,7 +1229,9 @@ function councilFloorLines(o) {
+       (str(pl.category) || '—') + (hoods ? ', ' + hoods : '') + (str(pl.budget) ? ', ' + str(pl.budget) : '') + '; ' + (str(m.status) || 'pending') +
+       (str(m.detail) ? ' (' + str(m.detail) + ')' : ''));
+   }
+-  return { lines, unreadable };
++  while (lines.length && lines[0] === '') lines.shift();
++  const floorSaid = !!floor.fault || motions.length > 0 || !!floor.on;
++  return { lines, unreadable, heading: floorSaid ? 'THE COUNCIL FLOOR' : 'STANDING IN THE CITY, THE TREASURY, THE WEEK\'S PROPOSALS' };
+ }
+ 
+ // Block validation: Agent on the roster; Agent, Address, Why required;
+@@ -1291,7 +1316,7 @@ const DIRECTIVE_BRIEF = [
+ 
+ const PROMISE_TOOL = { type: 'function', function: { name: 'promise_record', description: 'Record a promise an office made in its own public statement this week, or close an open promise with evidence tied to it. Every call is checked against the record; a rejected call says why.', parameters: { type: 'object', properties: {
+   action: { type: 'string', enum: ['promise', 'status'] },
+-  source: { type: 'object', description: 'for action=promise: {kind:"sunday"|"weekday", office:"<seat id>", statement:"open"|"gavel" (mayor only), cycle:<number>, index:<statement index, Sunday>, field:"quote"|"fullStatement"|"decision" (Sunday) or "statement" (weekday), date:"YYYY-MM-DD" (weekday)}' },
++  source: { type: 'object', description: 'for action=promise: {kind:"sunday"|"weekday", office:"<seat id>", statement:"open"|"gavel" (mayor only), cycle:<number>, index:<statement index, Sunday>, field:"quote"|"fullStatement"|"decision" (Sunday) or "statement" (weekday), week:<the week\'s Cycle> and n:<its number> (weekday — as each weekday statement is headed)}' },
+   said: { type: 'string', description: 'for action=promise: the exact words of the promise, copied from that field' },
+   promiseId: { type: 'string', description: 'for action=status' },
+   status: { type: 'string', enum: ['kept', 'dropped', 'changed'] },
+@@ -1349,7 +1374,8 @@ function maraToolExecutor(ctx, stage) {
+     }
+     if (name === 'canon_recall') return dw.toolCanonRecall(input, Number(ctx.cycle) + 1);
+     if (name === 'citizen_lookup') return dw.toolCitizenLookup(input);
+-    if (name === 'sheet_read') return dw.toolSheetRead(input);
++    // pipeline.110 Task 11: the tracker's LastUpdated stamp is a calendar date; it is not handed to her
++    if (name === 'sheet_read') return dw.toolSheetRead(input, { dropCols: { Initiative_Tracker: ['LastUpdated'] } });
+     return 'unknown tool ' + name;
+   };
+ }
+@@ -1376,16 +1402,13 @@ function directiveMaterial(cycle, opts) {
+       if (j) out.sunday.push({ file: m[1], j });
+     }
+   }
+-  const dwDir = path.join(root, 'output', 'cron-civic', 'datawake');
+-  out.weekday = [];
+-  if (fs.existsSync(dwDir)) {
+-    for (const f of fs.readdirSync(dwDir).sort()) {
+-      const m = f.match(/^(civic-[a-z0-9-]+)_(\d{4}-\d{2}-\d{2})\.json$/);
+-      if (!m) continue;
+-      const j = readJson(path.join(dwDir, f));
+-      if (j && Number(j.cycle) === prevN && opts.roster.has(j.agentDir)) out.weekday.push({ agentDir: m[1], date: m[2], j });
+-    }
+-  }
++  // pipeline.110 Task 11: the week's weekday statements, each named by its week and number (no calendar date reaches
++  // her); an unreadable record keeps its slot and is shown unreadable; the same snapshot resolves what she cites
++  const promises = require('./maraPromises');
++  out.weekdayIndex = promises.weekdayIndex(root, prevN);
++  out.weekdayFault = out.weekdayIndex.fault;
++  out.weekday = [...out.weekdayIndex.byOffice.keys()].filter(d => opts.roster.has(d)).sort()
++    .reduce((list, d) => list.concat(out.weekdayIndex.byOffice.get(d)), []);
+   const dirDir = path.join(root, 'output', 'mara-directives');
+   out.priorDirectives = [];
+   for (let c = Number(cycle) - 1; c >= Number(cycle) - 3 && c > 0; c--) {
+@@ -1416,6 +1439,7 @@ function directiveMaterial(cycle, opts) {
+   return out;
+ }
+ 
++const { CHAIN_PROSE_COLS } = require('./workerWake');
+ function renderSunday(s) {
+   const j = s.j;
+   const lines = ['### ' + s.file + ' — ' + (j.speaker || '?')];
+@@ -1424,14 +1448,78 @@ function renderSunday(s) {
+     lines.push('[' + i + '] ' + (st.initiative ? '(' + st.initiative + ') ' : '') + 'decision: ' + (st.decision || ''));
+     if (st.quote) lines.push('    quote: ' + st.quote);
+     if (st.fullStatement) lines.push('    fullStatement: ' + st.fullStatement);
+-    if (st.trackerUpdates && Object.keys(st.trackerUpdates).length) lines.push('    trackerUpdates: ' + JSON.stringify(st.trackerUpdates));
++    // pipeline.110 Task 11: the Sunday chain's next-step prose and running notes are not handed to her (the same two
++    // columns the seat and worker wakes leave out); every other field of the update is shown as written
++    const tu = Object.keys(st.trackerUpdates || {}).filter(k => !CHAIN_PROSE_COLS.includes(k)).reduce((o, k) => { o[k] = st.trackerUpdates[k]; return o; }, {});
++    if (Object.keys(tu).length) lines.push('    trackerUpdates: ' + JSON.stringify(tu));
+   });
+   if (j.maraAnswer) lines.push('Reply to you (' + j.maraAnswer.confrontationId + ', ' + j.maraAnswer.kind + '): ' + j.maraAnswer.text);
+   return lines.join('\n');
+ }
+-function renderWeekday(w) {
+-  const moves = (w.j.moves || []).map(m => '- ' + m.type + ' ' + JSON.stringify(m.payload || {}));
+-  return '### ' + w.agentDir + ' — ' + w.date + ' (' + (w.j.holder || '?') + ')\nstatement: ' + (w.j.statement || '') + (moves.length ? '\nmoves:\n' + moves.join('\n') : '');
++// pipeline.110 Task 11: headed by its week and number, never its calendar date; a move's requiresEvidence (the read
++// pointers the code issues, dated move ids) is left off, every other payload field shown whole
++function renderWeekday(w, holder) {
++  const head = '### ' + w.agentDir + ' — weekday statement ' + w.n + ' of ' + w.of + ', C' + w.week + ' week';
++  if (!w.j) return head + ' (' + (typeof holder === 'string' && holder ? holder : '?') + ')\nunreadable (' + w.why + ')';
++  const moves = (w.j.moves || []).map(m => {
++    const shown = Object.assign({}, m.payload || {});
++    delete shown.requiresEvidence;
++    return '- ' + m.type + ' ' + JSON.stringify(shown);
++  });
++  return head + ' (' + (w.j.holder || '?') + ')\nstatement: ' + (w.j.statement || '') + (moves.length ? '\nmoves:\n' + moves.join('\n') : '');
++}
++
++// The user text of her directive run (pipeline.110 Task 11: pure, so what she is handed is testable). evidenceFor(seat)
++// gives an office's evidence lines; every other input is read by runDirective.
++function directiveUserText({ cycle, roster, openPromises, root, material, evidenceFor, trackerLines, floorView, highs, summaryMd }) {
++  const promises = require('./maraPromises');
++  const holderOf = dir => { const s = roster.find(x => x.agentDir === dir); return s ? s.holder : ''; };
++  const cache = new Map(material.weekdayIndex ? [[material.weekdayIndex.week, material.weekdayIndex]] : []);
++  const promiseLines = openPromises.map(p => '- ' + p.promiseId + ' — ' + p.office + ' (C' + p.cycle + ', ' + promises.shownSource(p, root, cache) + (p.initiativeId ? ', ' + p.initiativeId : '') + '): "' + p.said + '"');
++  const answerLines = material.answers.map(a => '- ' + a.confrontationId + ' (' + a.via + '): ' + a.text);
++
++  return [
++    'Write your directive for Cycle ' + cycle + ' — the blocks, then the Not directing section. Output the directive text only.',
++    '',
++    'ROSTER (use the seat id in the Agent line, formatted `.claude/agents/<seat>/`):',
++    ...roster.map(s => '- ' + s.agentDir + ' — ' + s.holder + ' (' + s.title + ')'),
++    '',
++    'Cite Cycles by number. Never invent citizens, numbers, events or promises that are not below or in what your tools return.',
++    'To record a promise, quote the office\'s own words with promise_record; to put a recorded promise in front of an office, add its **Promise:** line to the block.',
++    '',
++    '=== YOUR OPEN PROMISE RECORD (' + promiseLines.length + ') ===',
++    ...(promiseLines.length ? promiseLines : ['(none yet)']),
++    '',
++    '=== REPLIES TO YOUR QUESTIONS THIS WEEK ===',
++    ...(answerLines.length ? answerLines : ['(none)']),
++    '',
++    '=== YOUR LAST DIRECTIVES ===',
++    ...(material.priorDirectives.length ? material.priorDirectives.map(d => '--- C' + d.cycle + ' (' + d.file + ') ---\n' + d.text) : ['(none on file)']),
++    '',
++    '=== SUNDAY C' + cycle + ' — WHAT THE OFFICES SAID ===',
++    ...(material.sunday.length ? material.sunday.map(renderSunday) : ['(no Sunday statements on file)']),
++    '',
++    '=== THE WEEK BEFORE — WEEKDAY STATEMENTS (C' + (Number(cycle) - 1) + ' week) ===',
++    ...(material.weekdayFault ? ['(the weekday records could not be read: ' + material.weekdayFault + ')']
++      : material.weekday.length ? material.weekday.map(w => renderWeekday(w, holderOf(w.agentDir))) : ['(none on file)']),
++    '',
++    '=== EACH OFFICE\'S OWN EVIDENCE ===',
++    ...roster.map(s => '### ' + s.holder + ' (' + s.title + ') — ' + s.agentDir + '\n' + (evidenceFor(s).join('\n') || '- nothing on file')),
++    '',
++    '=== INITIATIVE TRACKER (live) ===',
++    ...trackerLines,
++    '',
++    '=== ' + floorView.heading + ' ===',
++    ...floorView.lines,
++    '',
++    '=== CIVIS SYSTEMS HIGH READINGS (' + highs.length + ') — a reading, not a demand ===',   // pipeline.115
++    ...highs,
++    '',
++    '=== CITY SUMMARY C' + cycle + ' ===',
++    summaryMd,
++    '',
++    material.edition ? '=== THE PAPER — EDITION C' + cycle + ' ===\n' + material.edition : '(No edition on file for C' + cycle + ' — canon_recall reaches what the paper has published.)',
++  ].join('\n');
+ }
+ 
+ // Her weekly run entry, on her page: what she directed, what closed, what she is watching.
+@@ -1630,7 +1718,8 @@ async function runDirective() {
+   const material = directiveMaterial(cycle, { root: ROOT, roster: rosterDirs });
+   // officeIds: a motion's Ballots and ProposingOffice name the office id, a promise its seat dir
+   const officeIds = new Map(roster.filter(s => s.office && s.office.officeId).map(s => [s.agentDir, String(s.office.officeId)]));
+-  const promiseCtx = { root: ROOT, cycle: Number(cycle), roster: rosterDirs, trackerRows, answers: material.answers, officeIds };
++  // weekdayIndex: what she is shown and what her weekday citation resolves against come from one read (pipeline.110 Task 11)
++  const promiseCtx = { root: ROOT, cycle: Number(cycle), roster: rosterDirs, trackerRows, answers: material.answers, officeIds, weekdayIndex: material.weekdayIndex };
+ 
+   // the council floor: settings off the weekly dump, the treasury off the dump, the nine seats off the office map
+   let treasury;
+@@ -1647,50 +1736,7 @@ async function runDirective() {
+       ((p.affectedEntities || {}).initiatives || []).map(i => ' ' + i).join('') +
+       ' — evidence: ' + JSON.stringify((p.evidence || {}).fields || {}));
+   const trackerLines = directiveTrackerLines(trackerRows);
+-  const promiseLines = record.open.map(p => '- ' + p.promiseId + ' — ' + p.office + ' (C' + p.cycle + ', ' + p.source + (p.initiativeId ? ', ' + p.initiativeId : '') + '): "' + p.said + '"');
+-  const answerLines = material.answers.map(a => '- ' + a.confrontationId + ' (' + a.via + '): ' + a.text);
+-
+-  const user = [
+-    'Write your directive for Cycle ' + cycle + ' — the blocks, then the Not directing section. Output the directive text only.',
+-    '',
+-    'ROSTER (use the seat id in the Agent line, formatted `.claude/agents/<seat>/`):',
+-    ...roster.map(s => '- ' + s.agentDir + ' — ' + s.holder + ' (' + s.title + ')'),
+-    '',
+-    'Cite Cycles by number. Never invent citizens, numbers, events or promises that are not below or in what your tools return.',
+-    'To record a promise, quote the office\'s own words with promise_record; to put a recorded promise in front of an office, add its **Promise:** line to the block.',
+-    '',
+-    '=== YOUR OPEN PROMISE RECORD (' + promiseLines.length + ') ===',
+-    ...(promiseLines.length ? promiseLines : ['(none yet)']),
+-    '',
+-    '=== REPLIES TO YOUR QUESTIONS THIS WEEK ===',
+-    ...(answerLines.length ? answerLines : ['(none)']),
+-    '',
+-    '=== YOUR LAST DIRECTIVES ===',
+-    ...(material.priorDirectives.length ? material.priorDirectives.map(d => '--- C' + d.cycle + ' (' + d.file + ') ---\n' + d.text) : ['(none on file)']),
+-    '',
+-    '=== SUNDAY C' + cycle + ' — WHAT THE OFFICES SAID ===',
+-    ...(material.sunday.length ? material.sunday.map(renderSunday) : ['(no Sunday statements on file)']),
+-    '',
+-    '=== THE WEEK BEFORE — WEEKDAY STATEMENTS (C' + (Number(cycle) - 1) + ' week) ===',
+-    ...(material.weekday.length ? material.weekday.map(renderWeekday) : ['(none on file)']),
+-    '',
+-    '=== EACH OFFICE\'S OWN EVIDENCE ===',
+-    ...roster.map(s => '### ' + s.holder + ' (' + s.title + ') — ' + s.agentDir + '\n' + (seatEvidence(s, deps).join('\n') || '- nothing on file')),
+-    '',
+-    '=== INITIATIVE TRACKER (live) ===',
+-    ...trackerLines,
+-    '',
+-    '=== THE COUNCIL FLOOR ===',
+-    ...floorView.lines,
+-    '',
+-    '=== CIVIS SYSTEMS HIGH READINGS (' + highs.length + ') — a reading, not a demand ===',   // pipeline.115
+-    ...highs,
+-    '',
+-    '=== CITY SUMMARY C' + cycle + ' ===',
+-    summaryMd,
+-    '',
+-    material.edition ? '=== THE PAPER — EDITION C' + cycle + ' ===\n' + material.edition : '(No edition on file for C' + cycle + ' — canon_recall reaches what the paper has published.)',
+-  ].join('\n');
++  const user = directiveUserText({ cycle, roster, openPromises: record.open, root: ROOT, material, evidenceFor: s => seatEvidence(s, deps), trackerLines, floorView, highs, summaryMd });
+ 
+   const dw = require('./cron-desk-writer');
+   const writeOutputs = (result, model, usage, attempts, staged, note) => {
+@@ -2620,7 +2666,7 @@ function maraProjectAsk(directiveText, directiveCycle, agentDir) {
+   if (!directiveText || !directiveCycle) return null;
+   const blocks = maraDirective.blocksFor(directiveText, agentDir);
+   if (!blocks.length) return null;
+-  return { confrontationId: maraDirective.confrontationId(directiveCycle, agentDir), text: blocks.join('\n').trim() };
++  return { confrontationId: maraDirective.confrontationId(directiveCycle, agentDir), text: maraAskOnly(blocks.join('\n')).trim() };   // builder 2026-12-02: her question and her reason only
+ }
+ function maraAnswerContract(ask) {
+   return 'Add a top-level "maraAnswer" to your JSON: {"confrontationId":"' + ask.confrontationId +
+@@ -5245,6 +5291,7 @@ module.exports = { callOpenRouter, readPersonaDir,   // civic.51 — the floor a
+   BATCH_PROFILES, batchEligible, batchManifestPath, loadBatchManifest, batchInFlightSlugs,
+   hearingSeatPrompt, batchSubmitHearing, batchCollectHearing,
+   // civic.39 Task 4 — directive from close output
+-  prepCalendar, PREP_CALENDAR_ON, directiveRoster, seatEvidence, filterDirectiveBlocks, directiveMaterial,
++  prepCalendar, PREP_CALENDAR_ON, prepStands, PREP_NOTES_ON, maraAskOnly, directiveRoster, seatEvidence, filterDirectiveBlocks, directiveMaterial,
+   // pipeline.110 Task 11 — her tracker lines, the council floor she is handed, and the trial path
+-  directiveTrackerLines, councilFloorLines, readFloorConfig, weekProposalsRead, directivePaths, directiveRunFlags, writeDirectiveOutputs, MARA_TRIAL_DIR, commitDirectiveWrites, maraToolExecutor, maraProjectAsk, maraAnswerCheck, maraOnlyCheck, maraOnlyContract, noTrackerChangeCheck, resumeDirectiveCommit, renderSunday, renderWeekday, runEntryText, DIRECTIVE_MODEL, DIRECTIVE_BRIEF };
++  directiveTrackerLines, councilFloorLines, readFloorConfig, weekProposalsRead, directivePaths, directiveRunFlags, writeDirectiveOutputs, MARA_TRIAL_DIR, commitDirectiveWrites, maraToolExecutor, maraProjectAsk, maraAnswerCheck, maraOnlyCheck, maraOnlyContract, noTrackerChangeCheck, resumeDirectiveCommit, renderSunday, renderWeekday, runEntryText, DIRECTIVE_MODEL, DIRECTIVE_BRIEF,
++  directiveUserText, maraToolset };
+diff --git a/scripts/cron-desk-writer.js b/scripts/cron-desk-writer.js
+index eb01c0db2..5916d695c 100644
+--- a/scripts/cron-desk-writer.js
++++ b/scripts/cron-desk-writer.js
+@@ -1036,8 +1036,10 @@ async function toolSheetRead(input, opts) {
+     const sheets = require('../lib/sheets');
+     // engine.338: the builder's private question rows never leave the feed (lib/feedPrivacy.js) — found open 2026-11-24
+     let data = privateRowsOff(tab, await sheets.getRawSheetData(tab));
+-    if (SHEET_READ_DROP_COLS[tab] && data.length) {
+-      const drop = new Set(SHEET_READ_DROP_COLS[tab].map(c => data[0].indexOf(c)).filter(i => i >= 0));
++    // pipeline.110 Task 11: a caller may drop more columns for its own reader (opts.dropCols { tab: [cols] }); with none, as before
++    const dropCols = (SHEET_READ_DROP_COLS[tab] || []).concat((opts && opts.dropCols && opts.dropCols[tab]) || []);
++    if (dropCols.length && data.length) {
++      const drop = new Set(dropCols.map(c => data[0].indexOf(c)).filter(i => i >= 0));
+       if (drop.size) data = data.map(r => r.filter((_, i) => !drop.has(i)));
+     }
+     // match: the header plus every row that names the term — a long tab (Initiative_Tracker runs ~13k
+diff --git a/scripts/maraM1.test.js b/scripts/maraM1.test.js
+index 42aee2538..8becf55e7 100644
+--- a/scripts/maraM1.test.js
++++ b/scripts/maraM1.test.js
+@@ -6,6 +6,7 @@ const assert = require('node:assert/strict');
+ const fs = require('node:fs');
+ const os = require('node:os');
+ const path = require('node:path');
++const crypto = require('node:crypto');
+ const md = require('./maraDirective');
+ const promises = require('./maraPromises');
+ const run = require('./cron-civic-run');
+@@ -101,16 +102,19 @@ test('promise sources: allowlisted, public fields only, the mayor names open or
+   assert.equal(gavel.ok, true);
+   assert.match(gavel.row.source, /^mayor_gavel_c999/);
+   assert.match(promises.validatePromise({ source: { kind: 'sunday', office: 'civic-office-mayor', statement: 'open', cycle: 999, index: 0, field: 'quote' }, said: 'sign the parade permit tonight' }, c).why, /not in that statement/);
+-  const wk = promises.validatePromise({ source: { kind: 'weekday', office: 'civic-office-council-d4', date: '2026-01-05' }, said: 'hold a "listening session" in Dimond' }, c);
++  const wk = promises.validatePromise({ source: { kind: 'weekday', office: 'civic-office-council-d4', week: 998, n: 1 }, said: 'hold a "listening session" in Dimond' }, c);
+   assert.equal(wk.ok, true, 'curly quotes and runs of spaces normalize');
+-  assert.match(promises.validatePromise({ source: { kind: 'weekday', office: 'civic-office-council-d4', date: '../../etc/passwd' }, said: 'a b c d' }, c).why, /date/);
++  // a date input is refused and not repeated back (pipeline.110 Task 11: she cites week and number)
++  const legacy = promises.validatePromise({ source: { kind: 'weekday', office: 'civic-office-council-d4', date: '../../etc/passwd' }, said: 'a b c d' }, c).why;
++  assert.match(legacy, /needs week \(the Cycle number of the week\) and n/);
++  assert.doesNotMatch(legacy, /passwd|date/);
+ }));
+ 
+ test('a status closes a promise only on evidence tied to it', () => workspace((root, write) => {
+   promiseWorld(write);
+   const c = pctx(root);
+   const p = promises.validatePromise({ source: { kind: 'sunday', office: 'civic-office-council-d4', cycle: 999, index: 0, field: 'quote' }, said: 'send the referral to committee by next week' }, c).row;
+-  const w = promises.validatePromise({ source: { kind: 'weekday', office: 'civic-office-council-d4', date: '2026-01-05' }, said: 'hold a "listening session" in Dimond' }, c).row;
++  const w = promises.validatePromise({ source: { kind: 'weekday', office: 'civic-office-council-d4', week: 998, n: 1 }, said: 'hold a "listening session" in Dimond' }, c).row;
+   promises.appendRows(root, [p, w]);
+   const rec = promises.loadRecord(root);
+   // tracker evidence: the promise's own initiative only
+@@ -186,6 +190,9 @@ test('a director Mara addressed gets her question and must answer in maraAnswer'
+   const ask = run.maraProjectAsk(NEW, 999, 'civic-project-oari');
+   assert.equal(ask.confrontationId, 'CONF-999-civic-project-oari');
+   assert.equal(run.maraProjectAsk(NEW, 999, 'civic-project-health-center'), null);
++  // builder 2026-12-02: the director is handed her question and her reason only
++  assert.match(ask.text, /\*\*Address:\*\*/); assert.match(ask.text, /\*\*Why:\*\*/);
++  assert.doesNotMatch(ask.text, /\*\*(Acceptance|Promise|Silence consequence|Agent):\*\*/);
+   const check = run.maraAnswerCheck(ask);
+   assert.match(check({}), /maraAnswer missing/);
+   assert.match(check({ maraAnswer: { confrontationId: 'CONF-1-x', kind: 'answer', text: 'y' } }), /must be exactly/);
+@@ -269,7 +276,7 @@ test('her run entry says how a promise closed', () => {
+ });
+ 
+ test('Mara reads whole move payloads and tracker updates', () => {
+-  const wk = run.renderWeekday({ agentDir: 'civic-office-council-d4', date: '2026-01-05', j: { holder: 'S', statement: 'x', moves: [{ type: 'propose', payload: { title: 'Fair', purpose: 'a street fair for the hood', budget: '$1M' } }] } });
++  const wk = run.renderWeekday({ agentDir: 'civic-office-council-d4', date: '2026-01-05', n: 1, of: 1, week: 998, j: { holder: 'S', statement: 'x', moves: [{ type: 'propose', payload: { title: 'Fair', purpose: 'a street fair for the hood', budget: '$1M' } }] } });
+   assert.match(wk, /a street fair for the hood/);
+   assert.match(wk, /\$1M/);
+   const sun = run.renderSunday({ file: 'oari', j: { speaker: 'S', statements: [{ decision: 'd', quote: 'q', fullStatement: 'f', trackerUpdates: { initiative: 'INIT-002', NextActionCycle: 1001 } }] } });
+@@ -387,7 +394,10 @@ test('the floor off, as live today, is said as the plain fact — never as unrea
+     assert.equal(floor.fault, undefined);
+     assert.equal(floor.on, false);
+     const v = run.councilFloorLines(floorIn({ trackerRows: liveRows, floor, proposals: { week: 999, list: [], none: true } }));
+-    assert.equal(v.lines[0], 'The council floor is not open: no motion has been brought or voted.');
++    // Mara trial 1: the closed-floor line read as "the council voted nothing" — with the floor off, nothing about motions is said
++    assert.equal(v.lines[0], 'Standing in the city:');
++    assert.equal(v.heading, 'STANDING IN THE CITY, THE TREASURY, THE WEEK\'S PROPOSALS');
++    assert.doesNotMatch(v.lines.join('\n'), /floor|motion|voted/i);
+     assert.deepEqual(v.unreadable, []);
+     assert.doesNotMatch(v.lines.join('\n'), /unreadable|Each seat/);
+   }
+@@ -438,7 +448,7 @@ test('promises: resolved is terminal; ballot and motion evidence check only the
+   const c = pctx(root, { officeIds });
+   // a Sunday promise on INIT-SYN, and a weekday promise with no initiative (both at C999)
+   const p = promises.validatePromise({ source: { kind: 'sunday', office: 'civic-office-council-d4', cycle: 999, index: 0, field: 'quote' }, said: 'send the referral to committee by next week' }, c).row;
+-  const w = promises.validatePromise({ source: { kind: 'weekday', office: 'civic-office-council-d4', date: '2026-01-05' }, said: 'hold a "listening session" in Dimond' }, c).row;
++  const w = promises.validatePromise({ source: { kind: 'weekday', office: 'civic-office-council-d4', week: 998, n: 1 }, said: 'hold a "listening session" in Dimond' }, c).row;
+   assert.equal(p.trackerAtPromise.NextScheduledAction, undefined, 'the next-step prose is not read into a new promise');
+   promises.appendRows(root, [p, w]);
+   const rec = promises.loadRecord(root);
+@@ -542,3 +552,201 @@ test('a trial writes under output/engine-sheet/mara-trial and touches nothing li
+   assert.ok(writes.length >= 3);
+   for (const l of writes) assert.match(l, /paths\.|manifestPath/, 'a write goes through the run\'s paths: ' + l.trim());
+ }));
++
++test('renderSunday: a statement\'s tracker update reaches her without the chain\'s next-step prose and running notes', () => {
++  const out = run.renderSunday({ file: 'council_d5_c999.json', j: { speaker: 'Seat 5', statements: [
++    { initiative: 'INIT-SYN', decision: 'advance', trackerUpdates: { ImplementationPhase: 'pilot', NextScheduledAction: 'Confirm the publishing office', MilestoneNotes: 'C999: filing drafted', NextActionCycle: 1000 } },
++    { decision: 'hold', trackerUpdates: { NextScheduledAction: 'obtain a Clerk-verified filing reference' } }] } });
++  assert.match(out, /trackerUpdates: \{"ImplementationPhase":"pilot","NextActionCycle":1000\}/);
++  assert.doesNotMatch(out, /NextScheduledAction|publishing office|MilestoneNotes|filing/);
++  assert.equal((out.match(/trackerUpdates:/g) || []).length, 1);
++});
++
++// ── pipeline.110 Task 11 — no calendar date is handed to her or asked of her ──────────────────────────────────────
++const DATE_RE = /\d{4}-\d{2}-\d{2}/;
++const SLASH_DATE_RE = /\d{1,2}\/\d{1,2}\/\d{4}/;
++const MOVE_PTR = 'prior/MV-998-civic-office-council-d4-2025-12-29';
++function weekWorld(write) {
++  write('output/cron-civic/datawake/civic-office-council-d4_2025-12-29.json', JSON.stringify({ agentDir: 'civic-office-council-d4', cycle: 998, holder: 'Synthetic Four', statement: 'I will walk the Dimond corridor with the merchants before the week is out.', moves: [] }));
++  write('output/cron-civic/datawake/civic-office-council-d4_2026-01-08.json', JSON.stringify({ agentDir: 'civic-office-council-d4', cycle: 999, holder: 'Synthetic Four', statement: 'The second word of the week from District 4.', moves: [] }));
++  write('output/cron-civic/datawake/civic-office-council-d4_2026-01-05.json', JSON.stringify({ agentDir: 'civic-office-council-d4', cycle: 999, holder: 'Synthetic Four', statement: 'I will hold office hours in Dimond on the first day.', moves: [
++    { type: 'work', payload: { task: 'canvass the Dimond blocks', requiresEvidence: [MOVE_PTR] } },
++    { type: 'propose', payload: { title: 'Fair', purpose: 'a street fair for the hood', budget: '$1M' } }] }));
++  write('output/cron-civic/datawake/civic-office-mayor_2026-01-06.json', '{"agentDir":"civic-office-mayor","cycle":');
++  write('output/civic-voice/council_d4_c1000.json', JSON.stringify({ office: 'council_d4', speaker: 'Synthetic Four', statements: [{ initiative: null, decision: 'hold', quote: 'We hold the line this week.', fullStatement: 'f', trackerUpdates: {} }] }));
++}
++const ROSTER2 = [{ agentDir: 'civic-office-council-d4', holder: 'Synthetic Four', title: 'Council D4' }, { agentDir: 'civic-office-mayor', holder: 'Synthetic Mayor', title: 'Mayor' }];
++const rosterSet = () => new Set(ROSTER2.map(s => s.agentDir));
++const userTextFor = (root, openPromises, extraAnswers) => {
++  const material = run.directiveMaterial(1000, { root, roster: rosterSet() });
++  if (extraAnswers) material.answers.push(...extraAnswers);
++  return { material, text: run.directiveUserText({ cycle: 1000, roster: ROSTER2, openPromises, root, material, evidenceFor: () => [],
++    trackerLines: ['- INIT-SYN Synthetic Referral Program [announced, proposed]'], floorView: { heading: 'THE COUNCIL FLOOR', lines: [] }, highs: [], summaryMd: 'summary' }) };
++};
++
++test('no calendar date reaches her: weekday headings by week and number, an unreadable slot kept, the schema asks no date', () => workspace((root, write) => {
++  weekWorld(write);
++  const dated = { kind: 'promise', eventId: 'P-aaaaaaaaaaaaaaaa', promiseId: 'P-aaaaaaaaaaaaaaaa', office: 'civic-office-council-d4', cycle: 999,
++    said: 'walk the Dimond corridor with the merchants', source: 'civic-office-council-d4_2025-12-29 statement', initiativeId: null, trackerAtPromise: null, note: null };
++  write('output/mara-directives/promises.jsonl', JSON.stringify(dated) + '\n');
++  const { text } = userTextFor(root, promises.loadRecord(root).open);
++  assert.doesNotMatch(text, DATE_RE);
++  assert.doesNotMatch(text, SLASH_DATE_RE);
++  assert.match(text, /### civic-office-council-d4 — weekday statement 1 of 2, C999 week \(Synthetic Four\)\nstatement: I will hold office hours/);
++  assert.match(text, /### civic-office-council-d4 — weekday statement 2 of 2, C999 week \(Synthetic Four\)\nstatement: The second word/);
++  assert.match(text, /### civic-office-mayor — weekday statement 1 of 1, C999 week \(Synthetic Mayor\)\nunreadable \(the file is damaged\)/);
++  assert.match(text, /- work \{"task":"canvass the Dimond blocks"\}/, 'a payload is shown whole except requiresEvidence');
++  assert.match(text, /- propose \{"title":"Fair","purpose":"a street fair for the hood","budget":"\$1M"\}/);
++  assert.doesNotMatch(text, /requiresEvidence|MV-998/);
++  assert.match(text, /P-aaaaaaaaaaaaaaaa — civic-office-council-d4 \(C999, civic-office-council-d4 weekday statement 1 of 1, C998 week\): "walk the Dimond corridor/);
++  assert.doesNotMatch(text, /walk the Dimond corridor with the merchants before/, 'the C998 record is not in the C999 week');
++  const schema = JSON.stringify(run.maraToolset());
++  assert.doesNotMatch(schema, /YYYY|"date"/);
++  assert.doesNotMatch(schema, DATE_RE);
++  assert.match(schema, /week:<the week's Cycle> and n:<its number>/);
++  // the office's own words are shown as written, a date in them included
++  const said = 'As set out in MV-114-civic-office-mayor-2026-11-02, the hearing stands.';
++  assert.match(run.renderWeekday({ agentDir: 'civic-office-mayor', n: 1, of: 1, week: 999, j: { holder: 'M', statement: 's', moves: [{ type: 'answer', payload: { confrontationId: 'CONF-999-civic-office-mayor', text: said } }] } }), /MV-114-civic-office-mayor-2026-11-02, the hearing stands/);
++  assert.ok(userTextFor(root, [], [{ confrontationId: 'CONF-999-civic-office-mayor', via: 'weekday', text: said }]).text.includes(said));
++}));
++
++test('an unreadable weekday folder is said with its cause, never as none on file; no folder is none on file', () => workspace((root, write) => {
++  assert.match(userTextFor(root, []).text, /WEEKDAY STATEMENTS \(C999 week\) ===\n\(none on file\)/);
++  write('output/cron-civic/datawake', 'not a folder');
++  const { text, material } = userTextFor(root, []);
++  assert.equal(material.weekdayFault, 'the folder could not be opened');
++  assert.match(text, /WEEKDAY STATEMENTS \(C999 week\) ===\n\(the weekday records could not be read: the folder could not be opened\)/);
++  assert.doesNotMatch(text, /WEEKDAY STATEMENTS \(C999 week\) ===\n\(none on file\)/);
++}));
++
++test('an existing dated promise row still loads, re-resolves to the same id and label, closes, and shows by week', () => aworkspace(async (root, write) => {
++  promiseWorld(write);
++  const sha = s => crypto.createHash('sha256').update(s).digest('hex').slice(0, 16);
++  const said = 'hold a "listening session" in Dimond';
++  const label = 'civic-office-council-d4_2026-01-05 statement';
++  const pid = 'P-' + sha('civic-office-council-d4|weekday|2026-01-05|civic-office-council-d4|statement|' + said);
++  const live = { kind: 'promise', eventId: pid, promiseId: pid, office: 'civic-office-council-d4', cycle: 999, said, source: label, initiativeId: null, trackerAtPromise: null, note: null };
++  const before = JSON.stringify(live) + '\n';
++  write('output/mara-directives/promises.jsonl', before);
++  const rec = promises.loadRecord(root);
++  assert.deepEqual(rec.open.map(p => p.promiseId), [pid]);
++  const c = pctx(root);
++  const again = promises.validatePromise({ source: { kind: 'weekday', office: 'civic-office-council-d4', week: 998, n: 1 }, said }, c);
++  assert.equal(again.ok, true);
++  assert.equal(again.row.promiseId, pid);
++  assert.equal(again.row.source, label);
++  const staged = { promises: [], statuses: [], rejectedPromises: [], memoryReads: [], notes: [], trace: [] };
++  const out = await run.maraToolExecutor({ cycle: 999, record: rec, promiseCtx: c }, staged)('promise_record', { action: 'promise', source: { kind: 'weekday', office: 'civic-office-council-d4', week: 998, n: 1 }, said });
++  assert.equal(out, 'recorded ' + pid);
++  assert.deepEqual(staged.promises, [], 'a promise already on the record is not staged again');
++  write('output/mara-directives/mara_directive_c999_AUTO.txt', '# h\n---\n## Synthetic Four — Council D4\n\n- **Agent:** `.claude/agents/civic-office-council-d4/`\n- **Address:** Did it happen?\n- **Why:** C998\n- **Acceptance:** yes or no\n- **Promise:** ' + pid + '\n');
++  const reply = 'We held the listening session in Dimond with forty neighbors.';
++  const cl = pctx(root, { cycle: 1000, answers: [{ agentDir: 'civic-office-council-d4', confrontationId: 'CONF-999-civic-office-council-d4', text: reply }] });
++  const st = promises.validateStatus({ promiseId: pid, status: 'kept', evidence: { type: 'answer', confrontationId: 'CONF-999-civic-office-council-d4', quote: 'held the listening session in Dimond' } }, cl, rec);
++  assert.equal(st.ok, true);
++  assert.equal(st.row.eventId, 'S-' + sha([pid, 1000, 'kept', JSON.stringify(st.row.evidence)].join('|')));
++  assert.deepEqual(promises.appendRows(root, [st.row]).written, [st.row.eventId]);
++  const after = fs.readFileSync(path.join(root, 'output/mara-directives/promises.jsonl'), 'utf8');
++  assert.ok(after.startsWith(before), 'the earlier bytes are unchanged');
++  assert.equal(after.split('\n').filter(Boolean).length, 2);
++  assert.equal(promises.shownSource(live, root, new Map()), 'civic-office-council-d4 weekday statement 1 of 1, C998 week');
++}));
++
++test('weekdayIndex: date order, a record goes to its own Cycle, unreadable records placed by date, a folder fault said', () => workspace((root, write) => {
++  const rec = (dir, cycle, st) => JSON.stringify({ agentDir: dir, cycle, statement: st });
++  const d = 'output/cron-civic/datawake/';
++  write(d + 'civic-office-mayor_2026-01-07.json', rec('civic-office-mayor', 999, 'm2'));
++  write(d + 'civic-office-council-d4_2026-01-07.json', rec('civic-office-council-d4', 999, 'd4-b'));
++  write(d + 'civic-office-council-d4_2026-01-05.json', rec('civic-office-council-d4', 999, 'd4-a'));
++  write(d + 'civic-office-mayor_2026-01-05.json', rec('civic-office-mayor', 999, 'm1'));
++  write(d + 'civic-office-council-d4_2026-01-06.json', rec('civic-office-council-d4', 1001, 'stray'));   // disagrees with its neighbours
++  write(d + 'civic-office-council-d4_2025-12-29.json', rec('civic-office-council-d4', 998, 'old'));
++  write(d + 'civic-office-council-d4_2025-12-28.json', '{torn');                                          // before the C998 record
++  write(d + 'civic-office-council-d6_2026-01-05.json', '{torn');                                           // inside the C999 span
++  write(d + 'civic-office-mayor_2026-01-08.json', '{torn');                                                // after the C1001 record: not C999
++  write(d + 'civic-office-council-d2_2026-01-05.json', JSON.stringify({ agentDir: 'civic-office-council-d2', statement: 'no cycle' }));
++  write(d + 'notes.txt', 'ignored');
++  const idx = promises.weekdayIndex(root, 999);
++  assert.equal(idx.fault, null);
++  const shape = dir => (idx.byOffice.get(dir) || []).map(e => [e.date, e.n, e.of, e.j ? e.j.statement : 'unreadable: ' + e.why]);
++  assert.deepEqual(shape('civic-office-council-d4'), [['2026-01-05', 1, 2, 'd4-a'], ['2026-01-07', 2, 2, 'd4-b']]);
++  assert.deepEqual(shape('civic-office-mayor'), [['2026-01-05', 1, 2, 'm1'], ['2026-01-07', 2, 2, 'm2']]);
++  assert.deepEqual(shape('civic-office-council-d6'), [['2026-01-05', 1, 1, 'unreadable: the file is damaged']]);
++  // the listing order does not matter: reversed and shuffled listings give the same index
++  const realReaddir = fs.readdirSync;
++  for (const order of [l => l.slice().reverse(), l => l.slice(3).concat(l.slice(0, 3)).reverse()]) {
++    fs.readdirSync = function (...a) { const l = realReaddir.apply(fs, a); return Array.isArray(l) ? order(l) : l; };
++    try { assert.deepEqual(promises.weekdayIndex(root, 999), idx); } finally { fs.readdirSync = realReaddir; }
++  }
++  assert.deepEqual((promises.weekdayIndex(root, 1001).byOffice.get('civic-office-mayor') || []).map(e => [e.date, e.why]), [['2026-01-08', 'the file is damaged']], 'placed in the week whose span holds its date');
++  assert.deepEqual(shape('civic-office-council-d2'), [['2026-01-05', 1, 1, 'unreadable: the record carries no Cycle']]);
++  assert.deepEqual(promises.weekdayIndex(root, 1001).byOffice.get('civic-office-council-d4').map(e => e.j.statement), ['stray']);
++  const w998 = promises.weekdayIndex(root, 998).byOffice.get('civic-office-council-d4');
++  assert.deepEqual(w998.map(e => [e.date, e.j ? e.j.statement : e.why]), [['2025-12-28', 'the file is damaged'], ['2025-12-29', 'old']]);
++  assert.deepEqual(promises.weekdayIndex(path.join(root, 'nowhere'), 999), { week: 999, byOffice: new Map(), fault: null });
++  write('elsewhere/output/cron-civic/datawake', 'a file where the folder should be');
++  assert.equal(promises.weekdayIndex(path.join(root, 'elsewhere'), 999).fault, 'the folder could not be opened');
++}));
++
++test('resolveSource weekday: week and number find the file; key and label keep their bytes; every refusal is free of dates', () => workspace((root, write) => {
++  weekWorld(write);
++  const c = pctx(root, { cycle: 1000 });
++  const src = (o) => promises.resolveSource(Object.assign({ kind: 'weekday', office: 'civic-office-council-d4' }, o), c);
++  const two = src({ week: 999, n: 2 });
++  assert.equal(two.text, 'The second word of the week from District 4.');
++  assert.equal(two.key, 'weekday|2026-01-08|civic-office-council-d4|statement');
++  assert.equal(two.label, 'civic-office-council-d4_2026-01-08 statement');
++  assert.equal(src({ week: '999', n: '1', field: 'statement' }).key, 'weekday|2026-01-05|civic-office-council-d4|statement');
++  const withIdx = promises.resolveSource({ kind: 'weekday', office: 'civic-office-council-d4', week: 999, n: 1 }, Object.assign({}, c, { weekdayIndex: promises.weekdayIndex(root, 999) }));
++  assert.equal(withIdx.label, 'civic-office-council-d4_2026-01-05 statement');
++  const whys = [
++    [src({ date: '2026-01-05' }).error, /needs week \(the Cycle number of the week\) and n/],
++    [src({ week: 999 }).error, /needs week/],
++    [src({ week: 999, n: 0 }).error, /needs week/],
++    [src({ week: 999, n: 3 }).error, /^no weekday statement 3 of the C999 week on file for civic-office-council-d4 \(2 on file\)$/],
++    [promises.resolveSource({ kind: 'weekday', office: 'civic-office-mayor', week: 999, n: 1 }, c).error, /^weekday statement 1 of the C999 week for civic-office-mayor is unreadable: the file is damaged$/],
++    [src({ week: 998, n: 1 }).error, /week before C1000/],
++    [src({ week: 999, n: 1, field: 'quote' }).error, /weekday field must be statement/],
++  ];
++  for (const [why, re] of whys) { assert.match(why, re); assert.doesNotMatch(why, DATE_RE); }
++  write('elsewhere/output/cron-civic/datawake', 'x');
++  const e = promises.resolveSource({ kind: 'weekday', office: 'civic-office-council-d4', week: 999, n: 1 }, Object.assign({}, c, { root: path.join(root, 'elsewhere') })).error;
++  assert.equal(e, 'the weekday records could not be read: the folder could not be opened');
++}));
++
++test('shownSource: a Sunday label as written; a weekday label by week and number, or unreadable with its cause', () => workspace((root, write) => {
++  weekWorld(write);
++  const show = source => promises.shownSource({ source }, root, new Map());
++  assert.equal(show('council_d4_c999 statements[0].quote'), 'council_d4_c999 statements[0].quote');
++  assert.equal(show('civic-office-council-d4_2026-01-08 statement'), 'civic-office-council-d4 weekday statement 2 of 2, C999 week');
++  assert.equal(show('civic-office-council-d4_2026-02-02 statement'), 'civic-office-council-d4 weekday statement (its record is unreadable: the file is missing)');
++  assert.equal(show('civic-office-mayor_2026-01-06 statement'), 'civic-office-mayor weekday statement (its record is unreadable: the file is damaged)');
++  write('output/cron-civic/datawake/civic-office-council-d4_2026-01-09.json', JSON.stringify({ agentDir: 'civic-office-council-d4', statement: 's' }));
++  assert.equal(show('civic-office-council-d4_2026-01-09 statement'), 'civic-office-council-d4 weekday statement (its record carries no Cycle)');
++}));
++
++test('sheet_read through her executor leaves the tracker\'s LastUpdated off; every other reader still gets it', async () => {
++  const sheetsPath = require.resolve('../lib/sheets');
++  const real = require.cache[sheetsPath];
++  const rows = [['InitiativeID', 'Name', 'Status', 'LastUpdated', 'ImplementationPhase'],
++    ['INIT-SYN', 'Synthetic Referral Program', 'proposed', '11/29/2026', 'announced'],
++    ['INIT-OTH', 'Other Program', 'active', '2026-11-29T10:00:00.000Z', 'pilot']];
++  require.cache[sheetsPath] = { id: sheetsPath, filename: sheetsPath, loaded: true, exports: { getRawSheetData: async (tab) => {
++    if (tab !== 'Initiative_Tracker') throw new Error('unexpected tab ' + tab);
++    return rows.map(r => r.slice());
++  } } };
++  try {
++    const staged = { promises: [], statuses: [], rejectedPromises: [], memoryReads: [], notes: [], trace: [] };
++    const out = await run.maraToolExecutor({ cycle: 999, record: { promises: new Map(), openIds: new Set() }, promiseCtx: {} }, staged)('sheet_read', { tab: 'Initiative_Tracker' });
++    assert.doesNotMatch(out, /LastUpdated/);
++    assert.doesNotMatch(out, SLASH_DATE_RE);
++    assert.doesNotMatch(out, DATE_RE);
++    assert.match(out, /InitiativeID \| Name \| Status \| ImplementationPhase/);
++    assert.match(out, /INIT-SYN \| Synthetic Referral Program \| proposed \| announced/);
++    assert.match(out, /INIT-OTH \| Other Program \| active \| pilot/);
++    const plain = await require('./cron-desk-writer').toolSheetRead({ tab: 'Initiative_Tracker' });
++    assert.match(plain, /InitiativeID \| Name \| Status \| LastUpdated \| ImplementationPhase/);
++    assert.match(plain, /11\/29\/2026/);
++    assert.match(plain, /2026-11-29T10:00:00\.000Z/);
++  } finally { if (real) require.cache[sheetsPath] = real; else delete require.cache[sheetsPath]; }
++});
+diff --git a/scripts/maraPromises.js b/scripts/maraPromises.js
+index 43c6959e5..46959063e 100644
+--- a/scripts/maraPromises.js
++++ b/scripts/maraPromises.js
+@@ -54,6 +54,70 @@ function cycleCell(v) {
+   const n = Number(t);
+   return t !== '' && Number.isInteger(n) ? n : null;
+ }
++// A JSON file read with what failed, in the worker wake's plain words (pipeline.110 Task 11: a record that cannot be
++// read is said as unreadable with its cause, never dropped).
++function readJsonWhy(file) {
++  try { return { j: JSON.parse(fs.readFileSync(file, 'utf8')) }; } catch (e) { return { why: require('./workerWake').readFault(e) }; }
++}
++
++// pipeline.110 Task 11 — no calendar date is handed to her or asked of her. A weekday statement is named by its week
++// (the record's own Cycle) and its number among that office's records of that week, in file-date order; the dated
++// file name stays internal, so every stored key and label keeps its bytes.
++const WEEKDAY_FILE_RE = /^(civic-[a-z0-9-]+)_(\d{4}-\d{2}-\d{2})\.json$/;
++const WEEKDAY_LABEL_RE = /^(civic-[a-z0-9-]+)_(\d{4}-\d{2}-\d{2}) statement$/;
++const weekdayDir = root => path.join(root, 'output', 'cron-civic', 'datawake');
++// Returns { week, byOffice: Map<agentDir, [{agentDir, date, file, j|null, why|null, n, of, week}]>, fault|null }.
++// A record goes to the week its own cycle says. A record that cannot be read (or carries no whole-number Cycle) is
++// placed in the week when its date falls after the newest readable record of an earlier week and before the oldest
++// readable record of a later week (a side with no such record is open), and is shown unreadable with its cause.
++function weekdayIndex(root, week) {
++  week = Number(week);
++  const byOffice = new Map();
++  let listed;
++  try { listed = fs.readdirSync(weekdayDir(root)); } catch (e) {
++    if (e.code === 'ENOENT') return { week, byOffice, fault: null };   // no weekday record yet is none on file
++    return { week, byOffice, fault: require('./workerWake').readFault(e).replace(/^the file\b/, 'the folder') };
++  }
++  const recs = listed.map(f => { const m = f.match(WEEKDAY_FILE_RE); return m ? { agentDir: m[1], date: m[2], file: f } : null; })
++    .filter(Boolean).sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : a.file < b.file ? -1 : a.file > b.file ? 1 : 0));
++  for (const r of recs) {
++    const got = readJsonWhy(path.join(weekdayDir(root), r.file));
++    r.j = got.why ? null : got.j;
++    r.cycle = r.j && typeof r.j === 'object' ? cycleCell(r.j.cycle) : null;
++    r.why = got.why || (r.cycle === null ? 'the record carries no Cycle' : null);
++    if (r.why) r.j = null;
++  }
++  const readable = recs.filter(r => !r.why);
++  const before = readable.filter(r => r.cycle < week).map(r => r.date).sort().pop() || null;
++  const after = readable.filter(r => r.cycle > week).map(r => r.date).sort()[0] || null;
++  const inWeek = recs.filter(r => (r.why ? (before === null || r.date > before) && (after === null || r.date < after) : r.cycle === week));
++  for (const r of inWeek) {
++    if (!byOffice.has(r.agentDir)) byOffice.set(r.agentDir, []);
++    byOffice.get(r.agentDir).push({ agentDir: r.agentDir, date: r.date, file: r.file, j: r.j, why: r.why, week });
++  }
++  for (const list of byOffice.values()) list.forEach((e, i) => { e.n = i + 1; e.of = list.length; });
++  return { week, byOffice, fault: null };
++}
++
++// How a stored promise source is shown to her: a weekday label as its week and number, any other label as written
++// (a Sunday label holds no date). The stored label itself is never changed.
++function shownSource(p, root, cache) {
++  const label = String((p && p.source) || '');
++  const m = label.match(WEEKDAY_LABEL_RE);
++  if (!m) return label;
++  const agentDir = m[1], date = m[2];
++  const got = readJsonWhy(path.join(weekdayDir(root), agentDir + '_' + date + '.json'));
++  if (got.why) return agentDir + ' weekday statement (its record is unreadable: ' + got.why + ')';
++  const week = got.j && typeof got.j === 'object' ? cycleCell(got.j.cycle) : null;
++  if (week === null) return agentDir + ' weekday statement (its record carries no Cycle)';
++  let idx = cache && cache.get(week);
++  if (!idx) { idx = weekdayIndex(root, week); if (cache) cache.set(week, idx); }
++  if (idx.fault) return agentDir + ' weekday statement, C' + week + ' week (the weekday records could not be read: ' + idx.fault + ')';
++  const e = (idx.byOffice.get(agentDir) || []).find(x => x.date === date);
++  if (!e) return agentDir + ' weekday statement, C' + week + ' week (its place in that week could not be read)';
++  return agentDir + ' weekday statement ' + e.n + ' of ' + e.of + ', C' + week + ' week';
++}
++
+ function readJsonl(file) {
+   let text;
+   try { text = fs.readFileSync(file, 'utf8'); } catch (e) { if (e.code === 'ENOENT') return []; throw e; }
+@@ -87,14 +151,22 @@ function resolveSource(src, ctx) {
+       key: ['sunday', ctx.cycle, file, i, src.field].join('|'), label: file + '_c' + ctx.cycle + ' statements[' + i + '].' + src.field };
+   }
+   if (src.kind === 'weekday') {
+-    if (!/^\d{4}-\d{2}-\d{2}$/.test(String(src.date || ''))) return { error: 'weekday source needs a date YYYY-MM-DD' };
+-    const j = readJson(path.join(ctx.root, 'output', 'cron-civic', 'datawake', agentDir + '_' + src.date + '.json'));
+-    if (!j) return { error: 'no weekday statement on file for ' + agentDir + ' ' + src.date };
++    // pipeline.110 Task 11: cited by week and number, as each weekday statement is headed; a date input lands here and is not repeated back
++    const week = cycleCell(src.week), n = cycleCell(src.n);
++    if (week === null || n === null || n < 1) return { error: 'weekday source needs week (the Cycle number of the week) and n (its statement number in that week)' };
++    if (week !== Number(ctx.cycle) - 1) return { error: 'weekday source must be from the week before C' + ctx.cycle };
++    const idx = ctx.weekdayIndex && ctx.weekdayIndex.week === week ? ctx.weekdayIndex : weekdayIndex(ctx.root, week);
++    if (idx.fault) return { error: 'the weekday records could not be read: ' + idx.fault };
++    const list = idx.byOffice.get(agentDir) || [];
++    const e = list[n - 1];
++    if (!e) return { error: 'no weekday statement ' + n + ' of the C' + week + ' week on file for ' + agentDir + ' (' + list.length + ' on file)' };
++    if (e.why) return { error: 'weekday statement ' + n + ' of the C' + week + ' week for ' + agentDir + ' is unreadable: ' + e.why };
++    const j = e.j;
+     if (j.agentDir !== agentDir) return { error: 'weekday file agentDir does not match' };
+-    if (Number(j.cycle) !== Number(ctx.cycle) - 1) return { error: 'weekday source must be from the week before C' + ctx.cycle };
+     if (src.field && src.field !== 'statement') return { error: 'weekday field must be statement' };
++    // the stored key and label keep the file's date, byte for byte (promiseId and every recorded row stay matched)
+     return { agentDir, text: j.statement, initiative: null,
+-      key: ['weekday', src.date, agentDir, 'statement'].join('|'), label: agentDir + '_' + src.date + ' statement' };
++      key: ['weekday', e.date, agentDir, 'statement'].join('|'), label: agentDir + '_' + e.date + ' statement' };
+   }
+   return { error: 'source kind must be sunday or weekday' };
+ }
+@@ -242,4 +314,4 @@ function appendRows(root, rows) {
+   return { written: fresh.map(r => r.eventId), skipped: rows.filter(r => !fresh.includes(r)).map(r => r && r.eventId) };
+ }
+ 
+-module.exports = { REL, norm, resolveSource, resolveInitiative, validatePromise, validateStatus, loadRecord, appendRows, slugOf, readBallotCell, cycleCell, TERMINAL_STATUS_RE };
++module.exports = { REL, norm, resolveSource, weekdayIndex, shownSource, resolveInitiative, validatePromise, validateStatus, loadRecord, appendRows, slugOf, readBallotCell, cycleCell, TERMINAL_STATUS_RE };

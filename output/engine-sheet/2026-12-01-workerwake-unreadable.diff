@@ -1,8 +1,22 @@
+diff --git a/scripts/cron-civic-run.js b/scripts/cron-civic-run.js
+index c4f9495d4..2a4f42e46 100644
+--- a/scripts/cron-civic-run.js
++++ b/scripts/cron-civic-run.js
+@@ -3832,6 +3832,9 @@ async function runWorkerDatawake(duty, o) {
+   rec.toolTrace = r.trace.map(t => ({ tool: t.tool, input: t.input, resultChars: t.resultChars }));
+   rec.memory = { searchedOn: w.memory.key, entries: w.memory.entries.length, fromSearch: w.memory.fromSearch, newest: w.memory.newest, failed: w.memory.failed || [] };
+   if ((w.memory.failed || []).length) log(office.agentDir + ' memory not read this wake: ' + w.memory.failed.join('; '));
++  // agy 2026-12-01 #3: what of the worker's own record could not be read is kept on the record beside the memory's
++  const unreadNotes = [].concat(((w.unreadable || {}).decisions || []).map((x) => 'decisions: ' + x), ((w.unreadable || {}).lastReport || []).map((x) => 'last report: ' + x));
++  if (unreadNotes.length) { rec.unreadable = unreadNotes; log(office.agentDir + ' own record not read in full this wake: ' + unreadNotes.join('; ')); }
+   rec.figuresNotHanded = loose;
+   rec.finishReason = r.finishReason || null;
+   rec.dutyKind = duty.dutyKind;
 diff --git a/scripts/workerWake.js b/scripts/workerWake.js
-index 7af202b09..5b64cb317 100644
+index 7af202b09..1f70dd1c5 100644
 --- a/scripts/workerWake.js
 +++ b/scripts/workerWake.js
-@@ -37,11 +37,19 @@ function defaults(deps) {
+@@ -37,13 +37,25 @@ function defaults(deps) {
      wp: d.wp || require('../lib/wakePerception'),
      dials: d.dials || require('../lib/citizenDials'),
      maraDirective: d.maraDirective || require('./maraDirective'),
@@ -15,7 +29,8 @@ index 7af202b09..5b64cb317 100644
 -function readJsonl(file) {
 -  let text; try { text = fs.readFileSync(file, 'utf8'); } catch (e) { return []; }
 +// What failed on a read, in plain words and without the server's paths: what the worker is handed is saved word for word.
-+const readFault = (e) => (e && e.code === 'ENOENT' ? 'the file is missing' : e && e.code === 'EACCES' ? 'the file is not readable' : e && e.code ? 'read error ' + e.code : String((e && e.message) || e));
++// A parse failure and an errno are said in words: a parser's position text or an errno name is not handed to a worker (agy 2026-12-01 #2).
++const readFault = (e) => (e && e.code === 'ENOENT' ? 'the file is missing' : e && e.code === 'EACCES' ? 'the file is not readable' : e instanceof SyntaxError ? 'the file is damaged' : e && e.code ? 'the file could not be opened' : String((e && e.message) || e));
 +// A file that cannot be read throws: an unreadable record is said as unreadable, never as empty (builder 2026-11-24, RECORD_DUTY).
 +// opts.missingIsNone: the file not existing is a true "none yet" (its writer makes it on the first write); each caller says why.
 +function readJsonl(file, opts) {
@@ -23,9 +38,15 @@ index 7af202b09..5b64cb317 100644
 +  try { text = fs.readFileSync(file, 'utf8'); }
 +  catch (e) { if (e.code === 'ENOENT' && opts && opts.missingIsNone) return []; throw new Error(readFault(e)); }
    const out = [];
-   for (const l of text.split('\n')) { if (!l.trim()) continue; try { out.push(JSON.parse(l)); } catch (e) { /* a torn line is skipped */ } }
+-  for (const l of text.split('\n')) { if (!l.trim()) continue; try { out.push(JSON.parse(l)); } catch (e) { /* a torn line is skipped */ } }
++  let torn = 0;
++  for (const l of text.split('\n')) { if (!l.trim()) continue; try { out.push(JSON.parse(l)); } catch (e) { torn++; /* a torn line is skipped */ } }
++  // every line torn is a damaged file, not an empty record (agy 2026-12-01 #1); one torn line beside good rows stays skipped
++  if (torn && !out.length) throw new Error('the file is damaged');
    return out;
-@@ -63,12 +71,20 @@ function highLow(rows, cols, nameCol) {
+ }
+ // a cell's own line breaks are folded, so one row is one line (agy 2026-11-17 re-review 2.1: a break split a row in record_read)
+@@ -63,12 +75,20 @@ function highLow(rows, cols, nameCol) {
  }
  
  // ---- part 5: every move one person filed, whichever key the wake filed it under ----
@@ -49,7 +70,7 @@ index 7af202b09..5b64cb317 100644
    // status changes are new lines for the same moveId: the first line is the move as filed
    const seen = new Set();
    return rows.filter((m) => m && m.moveId && m.status !== 'rejected' && !seen.has(m.moveId) && seen.add(m.moveId));   // a rejected move is not a decision
-@@ -77,10 +93,11 @@ function loadMoves(root) {
+@@ -77,10 +97,11 @@ function loadMoves(root) {
  function askAndWhy(blockText) {
    return String(blockText || '').split('\n').map((x) => (x.match(/^- \*\*(Address|Why):\*\*\s*(.+)$/) || [])[2]).filter(Boolean).join(' ');
  }
@@ -63,7 +84,7 @@ index 7af202b09..5b64cb317 100644
      if (String(m.popid || '').toUpperCase() !== String(popid).toUpperCase()) continue;
      const p = m.payload || {};
      const d = { cycle: Number(m.cycle), type: m.type };
-@@ -348,23 +365,27 @@ Object.assign(FILLS, {
+@@ -348,23 +369,27 @@ Object.assign(FILLS, {
      k.blocks.push({ title: 'Crime by neighborhood, Cycle ' + cycle, text: table(crime, cols) });
      k.blocks.push({ title: 'The high and low of each column, Cycle ' + cycle, text: table(highLow(crime, cols.filter((c) => c !== 'LastUpdated' && c !== 'Neighborhood'), 'Neighborhood'), ['Column', 'Highest', 'Lowest']) });
  
@@ -95,7 +116,7 @@ index 7af202b09..5b64cb317 100644
  
      await k.census('Arrests and custody', 'judicial', ['arrest'], { care: true });
      await k.chaos('Patrol car events, every Cycle on the sheet', ['cop_car']);
-@@ -507,25 +528,30 @@ Object.assign(FILLS, {
+@@ -507,25 +532,30 @@ Object.assign(FILLS, {
    // can call on it"; "this worker will only respond to the questions, no summary"): the record the city keeps — every
    // initiative whole (its vote record and milestones in its own columns), every office and who holds it, and what the
    // city's offices put on the record, Cycle by Cycle. Canon is her canon_recall tool.
@@ -134,7 +155,7 @@ index 7af202b09..5b64cb317 100644
      }
    }),
  });
-@@ -573,15 +599,21 @@ const reportTask = (cycle, last) => (last
+@@ -573,15 +603,21 @@ const reportTask = (cycle, last) => (last
  // that finished (cron-civic-run.js runWorkerDatawake writes output/cron-civic/datawake/<agentDir>_<date>.json). A record
  // that ended mid-lookup is not a report (2026-11-16: the emergency director's "Let me check transit metrics…"); nor is one
  // made before the lean shape (template worker/1 — builder 2026-11-17: "broken entries from a bad agent build").
@@ -159,7 +180,7 @@ index 7af202b09..5b64cb317 100644
      // the finished endings are cron-civic-run.js workerReplyVerdict's own: what it saves as a statement is a report here
      if (rec && rec.template === 'worker/2' && ['stop', 'end_turn'].includes(rec.finishReason) && String(rec.statement || '').trim())
        return { date: d, cycle: Number(rec.cycle), statement: String(rec.statement).trim() };
-@@ -625,18 +657,22 @@ async function buildWake(opts) {
+@@ -625,18 +661,22 @@ async function buildWake(opts) {
      whole.blocks.forEach((b) => { records[b.title] = b.text; });
    }
    const memory = await gatherMemory(office.popid, question || fill.key, o.deps);
@@ -178,7 +199,7 @@ index 7af202b09..5b64cb317 100644
 -      : '- nothing on record'),
 +      : decisionsFault ? '' : '- nothing on record') + (decisionsFault ? (decisions.length ? '\n' : '') + decisionsFault : ''),
      ...(last ? ['Your last report on the record (Cycle ' + last.cycle + '):\n' + last.statement] : []),
-+    ...(unreadable.lastReport.length ? ['(' + (last ? 'a later weekly record of yours' : 'your last report on the record') + ' could not be read: ' + unreadable.lastReport.join('; ') + ')'] : []),
++    ...(unreadable.lastReport.length ? ['(' + (last ? (unreadable.lastReport.length > 1 ? 'later weekly records of yours' : 'a later weekly record of yours') : 'your last report on the record') + ' could not be read: ' + unreadable.lastReport.join('; ') + ')'] : []),
      ...(question ? [askerLine + ' asks you:\n\n' + question].concat(lean ? [ON_RECORD('answer')] : []) : lean ? [reportTask(o.cycle, last)] : []),
    ].join('\n\n');
 -  return { office, system, user, memory, decisions, records, lean, last };
@@ -186,7 +207,7 @@ index 7af202b09..5b64cb317 100644
  }
  
  // Who a worker is, alone: the sheet line and their gathered memory — the same system turn buildWake gives them, with
-@@ -687,6 +723,8 @@ function toolsFor(officeId, opts) {
+@@ -687,6 +727,8 @@ function toolsFor(officeId, opts) {
      levers.map((l) => LEVER_TOOLS[l]((opts && opts.patrolStrategies) || ['balanced', 'suppress_hotspots', 'community_presence'])));
  }
  // The ledger snapshot the engine's dump writes each Cycle (output/simulation_ledger_snapshot.jsonl): who lives where.
@@ -195,7 +216,7 @@ index 7af202b09..5b64cb317 100644
  function ledgerSnapshot(deps) {
    const d = deps || {};
    if (d.ledgerRows) return d.ledgerRows;
-@@ -710,9 +748,13 @@ async function neighborhoodRead(input, deps) {
+@@ -710,9 +752,13 @@ async function neighborhoodRead(input, deps) {
      const biz = (await sheets.getSheetAsObjects('Business_Ledger')).filter((r) => same(r.Neighborhood));
      parts.push('Businesses in it (' + biz.length + '):\n' + (biz.length ? table(biz, ['BIZ_ID', 'Name', 'Sector', 'Employee_Count'].filter((c) => c in biz[0])) : 'none'));
    } catch (e) { parts.push('Businesses in it: unavailable (' + e.message + ')'); }
@@ -213,10 +234,10 @@ index 7af202b09..5b64cb317 100644
  }
  const capTo = (s, n) => (s.length > n ? s.slice(0, n) + '\n(cut at ' + n + ' characters)' : s);
 diff --git a/scripts/workerWake.test.js b/scripts/workerWake.test.js
-index c7130b426..4860ebf97 100644
+index c7130b426..65215436e 100644
 --- a/scripts/workerWake.test.js
 +++ b/scripts/workerWake.test.js
-@@ -539,3 +539,102 @@ test('record_read edge cases (agy re-review): a break inside a cell stays in its
+@@ -539,3 +539,113 @@ test('record_read edge cases (agy re-review): a break inside a cell stays in its
    assert.match(ww.readRecord('Your initiative', plain, { match: 'nothing' }), /^Your initiative:\nno line naming "nothing" \(3 lines on the record\)$/);
    assert.equal(ww.readRecord('Odd', 'cycle: 116 | a note\nmore text\nand more', {}), 'Odd:\ncycle: 116 | a note\nmore text\nand more');
  });
@@ -232,7 +253,7 @@ index c7130b426..4860ebf97 100644
 +  assert.match(missing, /Residents on the city's ledger who live there: unavailable \(the ledger snapshot could not be read: the file is missing\)/);
 +  assert.ok(!/live there \(0\)|\nnone$/.test(missing) && !missing.includes(root), 'no false zero and no server path');
 +  unreadableAt(path.join(root, 'output', 'simulation_ledger_snapshot.jsonl'));
-+  assert.match(await ww.neighborhoodRead({ neighborhood: 'KONO' }, d), /live there: unavailable \(the ledger snapshot could not be read: read error EISDIR\)/);
++  assert.match(await ww.neighborhoodRead({ neighborhood: 'KONO' }, d), /live there: unavailable \(the ledger snapshot could not be read: the file could not be opened\)/);
 +  // a readable snapshot with nobody there is a true none
 +  fs.rmdirSync(path.join(root, 'output', 'simulation_ledger_snapshot.jsonl'));
 +  fs.writeFileSync(path.join(root, 'output', 'simulation_ledger_snapshot.jsonl'), JSON.stringify({ POPID: 'POP-1', Neighborhood: 'Uptown' }) + '\n{torn\n');
@@ -246,23 +267,23 @@ index c7130b426..4860ebf97 100644
 +  assert.match(w0.user, /What you have decided and said on the record:\n- nothing on record/);
 +  assert.match(w0.user, /\n115 \| suppress_hotspots|\n115 \| balanced \(default\)/);
 +  unreadableAt(path.join(root, 'output', 'cron-civic', 'moves', 'moves_c115.jsonl'));
-+  assert.throws(() => ww.loadMoves(root), /the move record could not be read: Cycle 115 \(read error EISDIR\)/);
++  assert.throws(() => ww.loadMoves(root), /the move record could not be read: Cycle 115 \(the file could not be opened\)/);
 +  const unread = [];
 +  assert.deepEqual(ww.pastDecisions('POP-00136', 'civic-office-police-chief', { root }, unread), []);
-+  assert.deepEqual(unread, ['Cycle 115 (read error EISDIR)']);
++  assert.deepEqual(unread, ['Cycle 115 (the file could not be opened)']);
 +  const w = await ww.buildWake({ officeId: 'CHIEF-POLICE', cycle: 115, officeMap: OFFICE_MAP, deps: deps(root) });
-+  assert.match(w.user, /What you have decided and said on the record:\n\(your record of what you decided could not be read: Cycle 115 \(read error EISDIR\)\)/);
++  assert.match(w.user, /What you have decided and said on the record:\n\(your record of what you decided could not be read: Cycle 115 \(the file could not be opened\)\)/);
 +  assert.ok(!w.user.includes('nothing on record'));
-+  assert.deepEqual(w.unreadable.decisions, ['Cycle 115 (read error EISDIR)']);
++  assert.deepEqual(w.unreadable.decisions, ['Cycle 115 (the file could not be opened)']);
 +  assert.equal(w.decisions.length, 0);
 +  // the police chief's setting in force is unknown, never the default
 +  assert.match(w.user, /\n114 \| could not be read \| 43 /);
 +  assert.ok(!/balanced \(default\)/.test(w.user));
-+  assert.match(w.user, /\(the patrol strategy in force could not be read: the move record, Cycle 115 \(read error EISDIR\)\)/);
++  assert.match(w.user, /\(the patrol strategy in force could not be read: the move record, Cycle 115 \(the file could not be opened\)\)/);
 +  // a readable Cycle beside it still stands, and the record says it is not whole
 +  writeMoves(root, 114, [{ moveId: 'MV-114-a', cycle: 114, popid: 'POP-00136', type: 'patrol', status: 'pending', payload: { strategy: 'suppress_hotspots', note: 'x' } }]);
 +  const part = await ww.buildWake({ officeId: 'CHIEF-POLICE', cycle: 115, officeMap: OFFICE_MAP, deps: deps(root) });
-+  assert.match(part.user, /- Cycle 114, patrol: strategy: suppress_hotspots; note: x\n\(your record of what you decided could not be read in full: Cycle 115 \(read error EISDIR\)\)/);
++  assert.match(part.user, /- Cycle 114, patrol: strategy: suppress_hotspots; note: x\n\(your record of what you decided could not be read in full: Cycle 115 \(the file could not be opened\)\)/);
 +}));
 +
 +test('the police chief\'s previous Cycle: no dump yet is none; an unreadable dump is said under the table', async () => workspace(async (root) => {
@@ -271,7 +292,7 @@ index c7130b426..4860ebf97 100644
 +  assert.ok(!none.user.includes('could not be read'), 'prev/ empty after the first publish: no previous dump, not a fault');
 +  unreadableAt(path.join(root, 'output', 'beats', 'prev', 'Crime_Metrics.jsonl'));
 +  const bad = await ww.buildWake({ officeId: 'CHIEF-POLICE', cycle: 115, officeMap: OFFICE_MAP, deps: deps(root, { readPrev: undefined }) });
-+  assert.match(bad.user, /\n\(the previous Cycle's crime figures could not be read: read error EISDIR\)/);
++  assert.match(bad.user, /\n\(the previous Cycle's crime figures could not be read: the file could not be opened\)/);
 +  assert.equal(bad.records['Citywide by Cycle'], bad.user.split('Citywide by Cycle:\n')[1].split('\n\n')[0], 'the note rides with the record');
 +  const thrown = await ww.buildWake({ officeId: 'CHIEF-POLICE', cycle: 115, officeMap: OFFICE_MAP, deps: deps(root, { readPrev: () => { throw new Error('dump unreadable'); } }) });
 +  assert.match(thrown.user, /\(the previous Cycle's crime figures could not be read: dump unreadable\)/);
@@ -318,4 +339,15 @@ index c7130b426..4860ebf97 100644
 +  assert.match(at(116), /^Avery Santana — open statement\n  said: "We open\."\n\(could not be read: council d4 \(.+\)\)$/);
 +  assert.match(at(115), /^\(could not be read: council d4 \(.+\)\)$/);
 +  assert.equal(at(114), 'nothing on the record this Cycle');
++}));
++
++// agy 2026-12-01 #1, #2: a file whose every line is torn is damaged, not an empty record; the fault is said in words.
++test('neighborhood_read: a snapshot with every line torn is damaged, never no residents', async () => workspace(async (root) => {
++  const tabs = { Neighborhood_Map: [{ Neighborhood: 'KONO', Cycle: '116' }] };
++  const d = deps(root); d.sheets = { getSheetAsObjects: async (tab) => tabs[tab] || [] };
++  fs.mkdirSync(path.join(root, 'output'), { recursive: true });
++  fs.writeFileSync(path.join(root, 'output', 'simulation_ledger_snapshot.jsonl'), '<html>bad gateway\n{torn\n');
++  const said = await ww.neighborhoodRead({ neighborhood: 'KONO' }, d);
++  assert.match(said, /live there: unavailable \(the ledger snapshot could not be read: the file is damaged\)/);
++  assert.ok(!/position \d|SyntaxError|EISDIR/.test(said), 'no parser text or errno name');
 +}));

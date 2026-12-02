@@ -258,15 +258,15 @@ async function buildWake(opts) {
   const mineHood = (v) => s(v).split(/[,;]+/).map(s).filter(Boolean).some((h) => office.hoods.map(low).includes(low(fold(h))));
   await add('What the city runs in your district', async () => {
     const t = (await tab('Initiative_Tracker')).filter((r) => mineHood(r.AffectedNeighborhoods));
-    let spend;
+    let spend, treasuryIssue = null;   // agy 2026-12-01 cut-1 #2: a treasury read fault is on w.unreadable too
     try {
       const x = (await tab('City_Treasury')).filter((r) => s(r.Entry).toUpperCase() === 'EXPENSE' && String(r.Note == null ? '' : r.Note).startsWith('D' + office.n + ' '));
       spend = x.length ? W.table(x, ['Cycle', 'Entry', 'Amount', 'Counterparty', 'BalanceAfter', 'Note']) : 'none';
-    } catch (e) { spend = 'unavailable (' + e.message + ')'; }
+    } catch (e) { spend = 'unavailable (' + e.message + ')'; treasuryIssue = 'City_Treasury could not be read: ' + e.message; }
     const text = (c2pIssue ? '(' + c2pIssue + ': a row naming only a child area of yours is not placed here)\n' : '') +
       (t.length ? t.map((r) => fields(r)).join('\n\n') : 'no initiative on the city\'s tracker names ' + andList(office.hoods)) +
       '\n\nThe city treasury\'s expenses filed to District ' + office.n + ':\n' + spend;
-    return { pack: text, whole: text, unread: c2pIssue ? [c2pIssue] : [] };
+    return { pack: text, whole: text, unread: [c2pIssue, treasuryIssue].filter(Boolean) };
   });
 
   // 6 the council floor: with the molds on, the motions waiting a vote, each kind and the city's money; off, the eight
@@ -277,11 +277,12 @@ async function buildWake(opts) {
     const cm = require('../lib/civicMolds');
     if (floorOn) {
       const waiting = (await tab('Initiative_Tracker')).filter((r) => low(r.Type) === 'motion' && ['proposed', 'pending-vote'].includes(low(r.Status)));
-      let money = '';
-      try { money = cm.treasuryLine(await tab('City_Treasury'), waiting.reduce((a, r) => a + (molds.molds[low(r.Mold)] ? molds.molds[low(r.Mold)].cost : 0), 0)); } catch (e) { money = 'City treasury: unavailable (' + e.message + ')'; }
-      return ['Motions waiting on a vote:\n' + (waiting.length ? waiting.map((r) => fields(r)).join('\n\n') : 'none'),
+      let money = '', moneyIssue = null;
+      try { money = cm.treasuryLine(await tab('City_Treasury'), waiting.reduce((a, r) => a + (molds.molds[low(r.Mold)] ? molds.molds[low(r.Mold)].cost : 0), 0)); } catch (e) { money = 'City treasury: unavailable (' + e.message + ')'; moneyIssue = 'City_Treasury could not be read: ' + e.message; }
+      const floorText = ['Motions waiting on a vote:\n' + (waiting.length ? waiting.map((r) => fields(r)).join('\n\n') : 'none'),
         'The kinds a motion is brought as (' + molds.votesNeeded + ' YES votes of nine pass a motion):\n' + Object.keys(molds.molds).map((k) => '- ' + cm.moldLine(k, molds.molds[k], molds.failFactor)).join('\n'),
         money || 'City treasury: no balance on the treasury'].join('\n\n');
+      return { pack: floorText, whole: floorText, unread: moneyIssue ? [moneyIssue] : [] };   // agy 2026-12-01 cut-1 #2
     }
     const { PROPOSAL_CATEGORIES, BUDGET_BANDS } = require('../lib/initiativePhaseContract');
     return 'The categories a proposal is filed under, each with its budget band:\n' + Object.keys(PROPOSAL_CATEGORIES).map((k) =>
@@ -289,8 +290,11 @@ async function buildWake(opts) {
   });
 
   // 7 Mara's question, only while one is open to her
-  const conf = (gate.confrontations || [])[0];
-  if (conf) await add('Mara\'s question to you', async () => W.askAndWhy(conf.sourceText) || s(conf.demand) || 'unreadable (the question\'s text is not on file)');
+  // every question open to her, each under its own id when more than one is open (agy 2026-12-01 cut-1 #3: only the first was shown)
+  const confs = gate.confrontations || [];
+  const qText = (c) => W.askAndWhy(c.sourceText) || s(c.demand) || 'unreadable (the question\'s text is not on file)';
+  if (confs.length === 1) await add('Mara\'s question to you', async () => qText(confs[0]));
+  else if (confs.length > 1) await add('Mara\'s questions to you', async () => confs.map((c) => '- ' + s(c.id) + ': ' + qText(c)).join('\n'));
 
   // 8 what she has done and said: her moves by POPID with each one's status, her ballots, her last statement
   const lastUnread = [];
@@ -300,7 +304,7 @@ async function buildWake(opts) {
     const mv = foldedMoves(d.root, movesUnread).filter((m) => s(m.popid).toUpperCase() === s(office.popid).toUpperCase())
       .sort((a, b) => Number(a.cycle) - Number(b.cycle) || s(a.at).localeCompare(s(b.at)));
     const said = (p) => Object.entries(p || {}).filter(([k, v]) => k !== 'source' && v != null && s(v) !== '').map(([k, v]) => k + ': ' + cell(Array.isArray(v) ? v.join(', ') : v)).join('; ');
-    const moves = mv.map((m) => '- Cycle ' + s(m.cycle) + (m.date ? ' (' + m.date + ')' : '') + ', ' + s(m.type) + ': ' + said(m.payload) + ' — ' + (s(m.status) || 'pending') + (m.detail ? ' (' + cell(m.detail) + ')' : ''));
+    const moves = mv.map((m) => '- Cycle ' + s(m.cycle) + ', ' + s(m.type) + ': ' + said(m.payload) + ' — ' + (s(m.status) || 'pending') + (m.detail ? ' (' + cell(m.detail) + ')' : ''));
     let ballots;
     try {
       ballots = [];
@@ -370,7 +374,10 @@ function moveTools(wake, gate, validate) {
     ? 'Bring a motion for your district to the council floor as one of the kinds (each kind\'s cost and effect is under The council floor), named and said in your own words; it reaches named neighborhoods of your district or the whole district. The nine seats vote on it.'
     : 'File a proposal for your district under one category with a budget inside the category\'s band (the bands are under The council floor), named and said in your own words; it reaches named neighborhoods of your district or the whole district.') + CHECKED,
   props, ['title', 'purpose', 'category', 'reach'].concat(floorOn ? [] : ['budget'])));
-  if ((gate.confrontations || []).length) out.push(fn('answer', 'Answer Mara Vance\'s question to you, on the record, in your own words.' + CHECKED, { text: { type: 'string' } }, ['text']));
+  const open = gate.confrontations || [];
+  if (open.length === 1) out.push(fn('answer', 'Answer Mara Vance\'s question to you, on the record, in your own words.' + CHECKED, { text: { type: 'string' } }, ['text']));
+  else if (open.length > 1) out.push(fn('answer', 'Answer one of Mara Vance\'s questions to you, on the record, in your own words.' + CHECKED,
+    { question: { type: 'string', enum: open.map((c) => s(c.id)) }, text: { type: 'string' } }, ['question', 'text']));
   const board = [...(gate.boardIds || [])].sort();
   const work = board.filter((id) => takes({ type: 'work', initiativeId: id }));
   if (work.length) out.push(fn('work', 'Put your office\'s work this week on one initiative on your board.' + CHECKED, { initiativeId: { type: 'string', enum: work } }, ['initiativeId']));
@@ -399,7 +406,7 @@ function moveFrom(name, input, gate) {
     if (i.budget != null) m.budget = i.budget;
     return m;
   }
-  if (name === 'answer') return { type: 'answer', confrontationId: ((gate.confrontations || [])[0] || {}).id, text: i.text };
+  if (name === 'answer') { const open = gate.confrontations || []; return { type: 'answer', confrontationId: open.length > 1 ? i.question : (open[0] || {}).id, text: i.text }; }
   if (name === 'call_vote') return { type: 'call-vote', initiativeId: i.initiativeId };
   if (name === 'renew') return { type: 'renew', initiativeId: i.initiativeId, amount: i.amount };
   return { type: 'work', initiativeId: i.initiativeId };

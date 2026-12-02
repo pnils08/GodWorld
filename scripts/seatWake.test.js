@@ -197,7 +197,8 @@ test('block 8, her record: her moves by POPID folded last-line-wins with each st
     JSON.stringify({ template: 'seat/1', finishReason: 'stop', cycle: 116, statement: 'The loop comes first.' }));
   const w = await sw.buildWake({ officeId: 'COUNCIL-D5', cycle: 117, officeMap: OFFICE_MAP, date: '2026-12-01', gate: gate(), deps: deps(root) });
   const t = w.blocks[6].text;
-  assert.match(t, /^Your moves:\n- Cycle 116 \(2026-11-24\), work: initiativeId: INIT-003 — applied \(LastWorkCycle 117\)\n\nYour ballots:\n/);
+  assert.ok(!/2026-/.test(t), 'Cycles only, never a calendar date');
+  assert.match(t, /^Your moves:\n- Cycle 116, work: initiativeId: INIT-003 — applied \(LastWorkCycle 117\)\n\nYour ballots:\n/);
   assert.ok(!/INIT-9/.test(t));
   assert.match(t, /- INIT-020 "Coliseum Night Market": YES \(Status: pending-vote\)\n- INIT-021 "Old Park": NO \(Status: passed\)/);
   assert.match(t, /Your last statement on the record \(Cycle 116\):\nThe loop comes first\.$/);
@@ -497,3 +498,12 @@ test('a Ballots cell that will not parse is named in her ballots, not passed ove
   assert.match(w.blocks[6].text, /\n- INIT-022: ballots could not be read\n/);
   assert.ok(w.unreadable.includes('What you have done and said on the record: INIT-022: ballots could not be read'));
 }));
+
+// agy 2026-12-01 cut-1 #3: two questions open — both shown under their ids, the answer tool takes which one
+test('two open questions: both shown, the answer names which', () => {
+  const gate = { confrontations: [{ id: 'CONF-116-civic-office-council-d5', demand: 'first' }, { id: 'CONF-117-civic-office-council-d5', demand: 'second' }], boardIds: new Set(), moveLedger: new Map() };
+  const sw = require('./seatWake');
+  const tools = sw.toolsFor({ office: { officeId: 'COUNCIL-D5', agentDir: 'civic-office-council-d5', hoods: ['East Oakland'] }, records: {}, floorOn: false }, gate, { validate: () => ({ accepted: [{}], rejected: [] }), askTool: null });
+  const ans = tools.find((t) => t.function.name === 'answer');
+  assert.deepEqual(ans.function.parameters.properties.question.enum, ['CONF-116-civic-office-council-d5', 'CONF-117-civic-office-council-d5']);
+});

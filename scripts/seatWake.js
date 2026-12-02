@@ -77,6 +77,7 @@ function defaults(deps) {
 const s = (v) => String(v == null ? '' : v).trim();
 const low = (v) => s(v).toLowerCase();
 const cell = (v) => String(v == null ? '' : v).replace(/\s*\n\s*/g, ' / ');
+const CHAIN_PROSE_COLS = ['NextScheduledAction', 'MilestoneNotes'];
 const fields = (row, skip) => Object.keys(row).filter((k) => k && !(skip || []).includes(k) && s(row[k]) !== '').map((k) => k + ': ' + cell(row[k])).join('\n');
 const andList = (xs) => (xs.length <= 1 ? xs.join('') : xs.slice(0, -1).join(', ') + ' and ' + xs[xs.length - 1]);
 
@@ -263,10 +264,12 @@ async function buildWake(opts) {
       const x = (await tab('City_Treasury')).filter((r) => s(r.Entry).toUpperCase() === 'EXPENSE' && String(r.Note == null ? '' : r.Note).startsWith('D' + office.n + ' '));
       spend = x.length ? W.table(x, ['Cycle', 'Entry', 'Amount', 'Counterparty', 'BalanceAfter', 'Note']) : 'none';
     } catch (e) { spend = 'unavailable (' + e.message + ')'; treasuryIssue = 'City_Treasury could not be read: ' + e.message; }
-    const text = (c2pIssue ? '(' + c2pIssue + ': a row naming only a child area of yours is not placed here)\n' : '') +
-      (t.length ? t.map((r) => fields(r)).join('\n\n') : 'no initiative on the city\'s tracker names ' + andList(office.hoods)) +
+    // The wake holds each row without the Sunday chain's two prose columns (the old filing loop's next step and its
+    // running notes — builder 2026-11-30: filed paperwork is old code); record_read holds every column as the sheet does.
+    const text = (skip) => (c2pIssue ? '(' + c2pIssue + ': a row naming only a child area of yours is not placed here)\n' : '') +
+      (t.length ? t.map((r) => fields(r, skip)).join('\n\n') : 'no initiative on the city\'s tracker names ' + andList(office.hoods)) +
       '\n\nThe city treasury\'s expenses filed to District ' + office.n + ':\n' + spend;
-    return { pack: text, whole: text, unread: [c2pIssue, treasuryIssue].filter(Boolean) };
+    return { pack: text(CHAIN_PROSE_COLS), whole: text(), unread: [c2pIssue, treasuryIssue].filter(Boolean) };
   });
 
   // 6 the council floor: with the molds on, the motions waiting a vote, each kind and the city's money; off, the eight

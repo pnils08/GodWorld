@@ -523,3 +523,18 @@ test('a program already on the tracker or filed this week is refused, saying whe
   assert.match(thisWeek.rejected[0].reason, /^already-filed\(filed this week by civic-office-council-d1 \(pending\)\)$/);
   assert.equal(civ.alreadyFiledWhere('A New Program', base, []), null);
 });
+
+test('block 5: the wake holds a district row without the Sunday chain\'s two prose columns; record_read holds every column', async () => workspace(async (root) => {
+  const rows = TABS.Initiative_Tracker.map((r) => (r.InitiativeID === 'INIT-003'
+    ? Object.assign({}, r, { NextScheduledAction: 'Confirm the publishing office', MilestoneNotes: 'C117: gap analysis drafted', NextActionCycle: '118' }) : r));
+  const sheets = { getSheetAsObjects: async (tab) => (tab === 'Initiative_Tracker' ? rows : TABS[tab] || []) };
+  const w = await sw.buildWake({ officeId: 'COUNCIL-D5', cycle: 117, officeMap: OFFICE_MAP, gate: gate(), deps: deps(root, { sheets }) });
+  const title = 'What the city runs in your district';
+  const pack = w.blocks.find((b) => b.title === title).text;
+  assert.ok(!/NextScheduledAction|publishing office|MilestoneNotes|gap analysis/.test(pack));
+  assert.match(pack, /InitiativeID: INIT-003/);
+  assert.match(pack, /NextActionCycle: 118/);
+  assert.match(w.records[title], /NextScheduledAction: Confirm the publishing office/);
+  assert.match(w.records[title], /MilestoneNotes: C117: gap analysis drafted/);
+  assert.ok(!/publishing office|gap analysis/.test(w.user));
+}));

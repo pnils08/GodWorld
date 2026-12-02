@@ -1,0 +1,832 @@
+diff --git a/scripts/cron-civic-run.js b/scripts/cron-civic-run.js
+index 58c53767d..f285bcecf 100644
+--- a/scripts/cron-civic-run.js
++++ b/scripts/cron-civic-run.js
+@@ -1033,25 +1033,183 @@ function seatEvidence(s, deps) {
+       lines.push('- citizen complaints on the record: ' + pool.complaints.length + (pending ? '; ' + pending + ' proposal(s) pending from this office' : ''));
+     }
+   }
++  // pipeline.110 Task 11: the board line is the row's phase and status; the next-step clock left her material
+   const board = deps.boardFor ? deps.boardFor(s) : [];
+   for (const b of board) {
+-    const row = (deps.trackerRows || []).find(r => r.InitiativeID === b.id);
+-    const clock = slice.trackerClock(row, deps.cycle);
+-    lines.push('- board ' + b.id + ' ' + (b.name || '') + ' [' + (b.phase || '—') + ', ' + (b.status || '—') + ']' +
+-      (clock ? ' next step ' + (clock.state === 'past-due' ? 'PAST DUE (C' + clock.nac + ')' : clock.state === 'due-next' ? 'due C' + clock.nac : 'scheduled C' + clock.nac) : ' — no dated next step'));
++    lines.push('- board ' + b.id + ' ' + (b.name || '') + ' [' + (b.phase || '—') + ', ' + (b.status || '—') + ']');
+   }
+   return lines;
+ }
+ 
+-// Block validation: Agent on the roster; Agent, Address, Why, Acceptance
+-// required; Silence consequence and Promise optional. The Not directing
+-// section is parsed out first and checked on its own.
++// The tracker as she reads it: id, name, phase, status, and Stage where the row has one. No next step, no clock.
++function directiveTrackerLines(rows) {
++  return (rows || []).map(r => '- ' + r.InitiativeID + ' ' + (r.Name || '') + ' [' + (r.ImplementationPhase || '—') + ', ' + (r.Status || '—') +
++    (String(r.Stage == null ? '' : r.Stage).trim() ? ', Stage ' + String(r.Stage).trim() : '') + ']');
++}
++
++// ---- the council floor, as Mara is handed it (pipeline.110 Task 11; builder 2026-12-01 "Agree on Mara", option A) ----
++// Records and plain facts only: each motion's kind and hoods, the nine ballots, VoteCycle, Outcome, the week of its run;
++// the standing things with what the treasury shows they cost; the treasury line; each seat's floor record; the week's
++// proposals. Nothing here says what to ask. A read fault is said as unreadable with its cause, never shown as empty.
++
++// The weekly dump of World_Config's motion keys (dumpBeatTabs.js -> output/beats/Civic_Motion_Config.jsonl). No file or
++// no rows is the plain fact that the floor has no settings (live today); a torn line, or a mold that will not parse
++// while the switch is on, is a fault. lib/civicMolds.loadMoldsFromBeats folds both into null, so it is not used here.
++function readFloorConfig(root) {
++  const file = path.join(root, 'output', 'beats', 'Civic_Motion_Config.jsonl');
++  let text;
++  try { text = fs.readFileSync(file, 'utf8'); }
++  catch (e) { if (e.code === 'ENOENT') return { on: false, cfg: null, rows: 0 }; return { on: false, cfg: null, fault: 'the motion settings file could not be read (' + (e.code || e.message) + ')' }; }
++  const rows = [];
++  let torn = 0;
++  for (const l of text.split('\n')) { if (!l.trim()) continue; try { rows.push(JSON.parse(l)); } catch (_) { torn++; } }
++  if (torn) return { on: false, cfg: null, fault: torn + ' line(s) of the motion settings file could not be parsed' };
++  if (!rows.length) return { on: false, cfg: null, rows: 0 };
++  const sw = rows.find(r => r && String(r.Key == null ? '' : r.Key).trim() === 'civicMotionsOn');
++  const switchOn = !!sw && Number(sw.Value) === 1;
++  let cfg = null, moldFault = null;
++  try { cfg = require('../lib/civicMolds').moldsFromConfigRows(rows); } catch (e) { moldFault = e.message; }
++  if (switchOn && moldFault) return { on: false, cfg: null, fault: 'the motion settings are unparseable: ' + moldFault };
++  return { on: switchOn && !!cfg && Object.keys(cfg.molds).length > 0, cfg, rows: rows.length, moldFault };
++}
++
++// The week's propose moves, every status, off the move record. loadMoveLedgerFolded skips a torn line; the torn count
++// is read here so a damaged record is said, not passed over.
++function weekProposalsRead(root, week) {
++  const file = path.join(root, 'output', 'cron-civic', 'moves', 'moves_c' + week + '.jsonl');
++  let text;
++  try { text = fs.readFileSync(file, 'utf8'); }
++  catch (e) { if (e.code === 'ENOENT') return { week, list: [], none: true }; return { week, list: [], fault: 'the week\'s move record could not be read (' + (e.code || e.message) + ')' }; }
++  let torn = 0;
++  for (const l of text.split('\n')) { if (!l.trim()) continue; try { JSON.parse(l); } catch (_) { torn++; } }
++  const folded = loadMoveLedgerFolded(root, week);
++  const list = folded ? [...folded.values()].filter(m => m && m.type === 'propose') : [];
++  return { week, list, fault: torn ? torn + ' line(s) of the week\'s move record could not be parsed' : null };
++}
++
++// PURE. o: { cycle, trackerRows, floor: readFloorConfig(), treasury: { rows|null, fault }, seats: [{ officeId, holder }]
++// (the nine, D1..D9), proposals: weekProposalsRead(), holderOf: agentDir -> holder }. -> { lines, unreadable }
++function councilFloorLines(o) {
++  const cm = require('../lib/civicMolds');
++  const mp = require('./maraPromises');
++  const str = v => String(v == null ? '' : v).trim();
++  const low = v => str(v).toLowerCase();
++  const cycle = Number(o.cycle);
++  const rows = o.trackerRows || [];
++  const floor = o.floor || {};
++  const cfg = floor.cfg || null;
++  const seats = o.seats || [];
++  const lines = [], unreadable = [];
++  const motions = rows.filter(r => low(r.Type) === 'motion');
++  const motionCols = rows.some(r => 'Ballots' in r && 'Mold' in r);
++  const parsed = new Map(motions.map(r => [r, mp.readBallotCell(r.Ballots)]));
++
++  if (floor.fault) { lines.push('The council floor\'s settings are unreadable: ' + floor.fault + '.'); unreadable.push('council floor settings: ' + floor.fault); }
++  if (!motions.length) {
++    // with the settings unreadable, whether the floor is open is not known: only the tracker's own fact is said
++    if (floor.fault) lines.push('No motion row is on the tracker.');
++    else if (!floor.on || !motionCols) lines.push('The council floor is not open: no motion has been brought or voted.');
++    else lines.push('The council floor is open; no motion has been brought yet. ' + cfg.votesNeeded + ' YES votes of nine pass a motion.');
++  } else {
++    if (!floor.fault) lines.push(floor.on ? 'The council floor is open. ' + cfg.votesNeeded + ' YES votes of nine pass a motion.' : 'The council floor is not open this week.');
++    lines.push('', 'Motions:');
++    for (const r of motions) {
++      const kind = low(r.Mold);
++      const mold = cfg && cfg.molds[kind] ? cfg.molds[kind] : null;
++      const vc = mp.cycleCell(r.VoteCycle);
++      const st = low(r.Status);
++      let run = '';
++      // the engine's arithmetic (planMotionEffect_): its run lands on the fires VoteCycle+1 .. VoteCycle+run
++      if (mold && vc !== null && (st === 'passed' || st === 'failed') && str(r.Stage) !== 'Standing') {
++        const age = cycle - vc;
++        if (age >= 1 && age <= mold.run) run = '; Cycle ' + age + ' of its ' + mold.run + '-Cycle run';
++      }
++      lines.push('- ' + str(r.InitiativeID) + ' "' + str(r.Name) + '": kind ' + (kind || '—') +
++        (mold ? ' (' + cm.money(mold.cost) + ' from the treasury, runs ' + mold.run + ' Cycle' + (mold.run === 1 ? '' : 's') + ')' : '') +
++        ', for ' + (str(r.AffectedNeighborhoods) || '—') + '; brought by ' + (str(r.Proposer) || '—') + ' (' + (str(r.ProposingOffice) || '—') + ')' +
++        (str(r.ProposedCycle) ? ' in C' + str(r.ProposedCycle) : '') + '; Status ' + (str(r.Status) || '—') +
++        (str(r.Stage) ? ', Stage ' + str(r.Stage) : '') + '; VoteCycle ' + (vc !== null ? 'C' + vc : 'not dated') +
++        '; Outcome ' + (str(r.Outcome) || '—') + run);
++      const b = parsed.get(r);
++      if (!b.ok) { lines.push('  Ballots: unreadable (' + b.fault + ')'); unreadable.push(str(r.InitiativeID) + ' ballots: ' + b.fault); }
++      else lines.push('  Ballots: ' + seats.map(seat => seat.officeId.replace('COUNCIL-', '') + ' ' + (str(b.ballots[seat.officeId]).toUpperCase() || 'none recorded')).join(', '));
++    }
++  }
++
++  // the standing things: a row the engine stood up (Stage Standing); what it costs is what the treasury shows paid for it
++  const standing = rows.filter(r => str(r.Stage) === 'Standing');
++  const tr = o.treasury || {};
++  lines.push('', 'Standing in the city:');
++  if (!standing.length) lines.push('none');
++  for (const r of standing) {
++    const id = str(r.InitiativeID);
++    let cost;
++    if (tr.fault) cost = 'unreadable (' + tr.fault + ')';
++    else if (!tr.rows) cost = 'the treasury is not on file';
++    else {
++      const exp = tr.rows.filter(t => str(t.Entry).toUpperCase() === 'EXPENSE' && str(t.Counterparty) === id);
++      const last = exp.reduce((m, t) => Math.max(m, Number(t.Cycle) || 0), 0);
++      const paid = exp.filter(t => (Number(t.Cycle) || 0) === last).reduce((a, t) => a + Math.abs(Number(String(t.Amount).replace(/[$,\s]/g, '')) || 0), 0);
++      cost = exp.length ? 'the city paid ' + cm.money(paid) + ' toward it in Cycle ' + last + ' (City_Treasury)' : 'no upkeep line on the treasury for it';
++    }
++    lines.push('- ' + id + ' "' + str(r.Name) + '" in ' + (str(r.AffectedNeighborhoods) || '—') + (str(r.BizID) ? ', stands as ' + str(r.BizID) : '') + '; running cost: ' + cost);
++  }
++
++  // the treasury line: the balance and what the motions waiting on a vote would cost
++  lines.push('');
++  if (tr.fault) { lines.push('City treasury: unreadable (' + tr.fault + ').'); unreadable.push('City_Treasury: ' + tr.fault); }
++  else if (!tr.rows) lines.push('City treasury: not on file.');
++  else {
++    const waiting = motions.filter(r => ['proposed', 'pending-vote'].includes(low(r.Status)));
++    const floorCost = cfg ? waiting.reduce((a, r) => a + (cfg.molds[low(r.Mold)] ? cfg.molds[low(r.Mold)].cost : 0), 0) : 0;
++    lines.push(cm.treasuryLine(tr.rows, floorCost) || 'City treasury: no balance on the treasury.');
++  }
++
++  // each seat's floor record, counts with the ids
++  if (motions.length) {
++    lines.push('', 'Each seat\'s floor record:');
++    for (const seat of seats) {
++      const brought = motions.filter(r => str(r.ProposingOffice) === seat.officeId).map(r => str(r.InitiativeID));
++      const cast = [], noCall = [], torn = [];
++      for (const r of motions) {
++        const b = parsed.get(r);
++        if (!b.ok) { torn.push(str(r.InitiativeID)); continue; }
++        const v = str(b.ballots[seat.officeId]).toUpperCase();
++        if (v === 'NO-CALL') noCall.push(str(r.InitiativeID));
++        else if (v) cast.push(str(r.InitiativeID) + ' ' + v);
++      }
++      const n = xs => xs.length + (xs.length ? ' (' + xs.join(', ') + ')' : '');
++      lines.push('- ' + seat.officeId + (seat.holder ? ' ' + seat.holder : '') + ': motions brought ' + n(brought) + '; ballots cast ' + n(cast) + '; no-calls ' + n(noCall) +
++        (torn.length ? '; ballots unreadable on ' + torn.join(', ') : ''));
++    }
++  }
++
++  // this week's proposals, motion proposals among them, each with where it stands on the move record
++  const pr = o.proposals || { list: [] };
++  lines.push('', 'Proposals filed in the C' + pr.week + ' week:');
++  if (pr.fault) { lines.push('(' + pr.fault + ')'); unreadable.push('move record: ' + pr.fault); }
++  if (pr.none) lines.push('no move record on file for that week');
++  else if (!pr.list.length && !pr.fault) lines.push('none');
++  for (const m of pr.list) {
++    const pl = m.payload || {};
++    const hoods = Array.isArray(pl.hoods) && pl.hoods.length ? pl.hoods.join(', ') : str(pl.reach);
++    lines.push('- ' + str(m.agentDir) + (o.holderOf && o.holderOf(m.agentDir) ? ' (' + o.holderOf(m.agentDir) + ')' : '') + ': "' + str(pl.title) + '" — ' +
++      (str(pl.category) || '—') + (hoods ? ', ' + hoods : '') + (str(pl.budget) ? ', ' + str(pl.budget) : '') + '; ' + (str(m.status) || 'pending') +
++      (str(m.detail) ? ' (' + str(m.detail) + ')' : ''));
++  }
++  return { lines, unreadable };
++}
++
++// Block validation: Agent on the roster; Agent, Address, Why required;
++// Acceptance, Silence consequence and Promise optional (pipeline.110 Task 11,
++// builder 2026-12-01 "Agree on Mara"). The Not directing section is parsed
++// out first and checked on its own.
+ function filterDirectiveBlocks(text, rosterDirs, opts) {
+   const known = rosterDirs instanceof Set ? rosterDirs : new Set(rosterDirs);
+   // At most one block per roster office (a second is rejected below).
+   const max = (opts && opts.max) || known.size;
+   const split = maraDirective.splitDirective(text);
+-  const FIELDS = ['Address', 'Why', 'Acceptance'];
++  const FIELDS = ['Address', 'Why'];
+   const fieldValue = (b, f) => ((b.match(new RegExp('\\*\\*' + f + ':\\*\\*[ \\t]*([^\\n]*)')) || [])[1] || '').trim();
+   const knownPromises = opts && opts.knownPromiseIds;
+   const rejected = [];
+@@ -1093,12 +1251,10 @@ const DIRECTIVE_BRIEF = [
+   '  an opening, a change); what is the office doing about it, if anything?',
+   '- a record question: a reading in its district keeps repeating or looks off; what does the',
+   '  office see?',
+-  '- a past-due step: an initiative\'s dated next step on the tracker has passed.',
+   '',
+   'Most of this city is doing well. A quiet week with nothing to ask is a real result, and so is',
+   'an office you leave alone. A program that sits in one phase for a while has not missed',
+-  'anything — its deadline is the date of its next step on the tracker. Do not invent urgency,',
+-  'defaults or legal consequences; say only what the record shows.',
++  'anything. Do not invent urgency, defaults or legal consequences; say only what the record shows.',
+   '',
+   'One block per office you address, exactly this shape:',
+   '',
+@@ -1107,7 +1263,7 @@ const DIRECTIVE_BRIEF = [
+   '- **Agent:** `.claude/agents/<seat>/`  (routing line — copy the seat id exactly as listed for that person)',
+   '- **Address:** one sentence — your question or request, plainly',
+   '- **Why:** what you saw, with the Cycle and where it came from',
+-  '- **Acceptance:** what a full answer would show',
++  '- **Acceptance:** (optional — what a full answer would show)',
+   '- **Promise:** P-…  (only when the block puts a recorded promise in front of the office)',
+   '- **Silence consequence:** (optional — only when something real depends on the answer)',
+   '',
+@@ -1130,7 +1286,7 @@ const PROMISE_TOOL = { type: 'function', function: { name: 'promise_record', des
+   said: { type: 'string', description: 'for action=promise: the exact words of the promise, copied from that field' },
+   promiseId: { type: 'string', description: 'for action=status' },
+   status: { type: 'string', enum: ['kept', 'dropped', 'changed'] },
+-  evidence: { type: 'object', description: 'for action=status: {type:"tracker", initiativeId, field, value} (kept: ImplementationPhase moved; dropped: a final Status; changed: NextActionCycle or NextScheduledAction) | {type:"statement", source:{…as above}, quote} | {type:"answer", confrontationId, quote}. A statement or answer close is your reading of the office\'s own words: quote the words you rely on; the record shows it was closed on the office\'s word.' },
++  evidence: { type: 'object', description: 'for action=status: {type:"tracker", initiativeId, field, value} (kept: ImplementationPhase moved; dropped: a final Status; changed: NextActionCycle) | {type:"statement", source:{…as above}, quote} | {type:"answer", confrontationId, quote} | {type:"ballot", initiativeId, value} (the office\'s own entry in that motion row\'s Ballots) | {type:"motion", initiativeId} (a motion row this office brought at or after the promise\'s Cycle). A ballot or motion close checks only the fact on the row; kept, dropped or changed is yours. A statement or answer close is your reading of the office\'s own words: quote the words you rely on; the record shows it was closed on the office\'s word.' },
+   note: { type: 'string' },
+ }, required: ['action'] } } };
+ 
+@@ -1279,7 +1435,10 @@ function runEntryText(cycle, blocks, notDirecting, openPromises, closed) {
+   if (notDirecting) lines.push(notDirecting.replace(/^## Not directing\s*/i, 'Not directing:\n'));
+   for (const c of closed || []) {
+     const e = c.status.evidence || {};
+-    const how = e.basis === 'office-word' ? 'on the office\'s word: "' + e.quote + '"' : e.field + ' moved from ' + (e.before || 'blank') + ' to ' + e.value;
++    const how = e.basis === 'office-word' ? 'on the office\'s word: "' + e.quote + '"'
++      : e.type === 'ballot' ? 'its ballot on ' + e.initiativeId + ' is ' + e.value
++      : e.type === 'motion' ? 'it brought ' + e.initiativeId + ' in C' + e.proposedCycle
++      : e.field + ' moved from ' + (e.before || 'blank') + ' to ' + e.value;
+     lines.push('Closed ' + c.promise.office.replace(/^civic-(office|project)-/, '') + ' "' + c.promise.said + '" as ' + c.status.status + ', ' + how + '.');
+   }
+   if (openPromises.length) lines.push('Open promises she is watching: ' + openPromises.map(p => p.office.replace(/^civic-(office|project)-/, '') + ' "' + p.said + '"').join('; '));
+@@ -1346,22 +1505,63 @@ async function resumeDirectiveCommit(cycle, opts) {
+   return manifest;
+ }
+ 
++// pipeline.110 Task 11 — where a directive run writes. Live: the AUTO file and staged writes under
++// output/mara-directives/, the manifest (and a failed run's raw text and attempts) under output/cron-civic/ — what the
++// seats, the prep and the tick read this week. A trial (--dry-commit --trial) writes every one of them under
++// output/engine-sheet/mara-trial/ and nothing under either live directory.
++const MARA_TRIAL_DIR = path.join('output', 'engine-sheet', 'mara-trial');
++function directivePaths(root, cycle, trial) {
++  const outDir = trial ? path.join(root, MARA_TRIAL_DIR) : path.join(root, 'output', 'mara-directives');
++  const civicDir = trial ? outDir : path.join(root, 'output', 'cron-civic');
++  return {
++    trial: !!trial, outDir, civicDir,
++    outPath: path.join(outDir, 'mara_directive_c' + cycle + '_AUTO.txt'),
++    stagedPath: path.join(outDir, 'staged_c' + cycle + '.json'),
++    manifestPath: path.join(civicDir, 'directive_c' + cycle + '.json'),
++    rawPath: path.join(civicDir, 'directive_c' + cycle + '.raw.txt'),
++    attemptsPath: path.join(civicDir, 'directive_attempts_c' + cycle + '.json'),
++  };
++}
++// The run's flags. --trial is valid only on the directive stage together with --dry-commit (a trial commits nothing
++// and writes nothing live); any other use is an input error and the run does not start.
++function directiveRunFlags(argv, stage) {
++  const dryCommit = argv.includes('--dry-commit');
++  const trial = argv.includes('--trial');
++  let problem = null;
++  if (trial && stage !== 'directive') problem = 'input error: --trial runs only with --stage=directive (another stage would write live before the directive)';
++  else if (trial && !dryCommit) problem = 'input error: --trial runs only together with --dry-commit';
++  return { dryCommit, trial, problem };
++}
++// The three writes of a directive run, to the paths given (directivePaths).
++function writeDirectiveOutputs(paths, text, staged, manifest) {
++  fs.mkdirSync(paths.outDir, { recursive: true });
++  fs.writeFileSync(paths.outPath, text);
++  fs.writeFileSync(paths.stagedPath, JSON.stringify(staged, null, 2));
++  fs.mkdirSync(paths.civicDir, { recursive: true });
++  fs.writeFileSync(paths.manifestPath, JSON.stringify(manifest, null, 2));
++}
++
+ async function runDirective() {
+   const cycle = arg('--cycle', null) || detectCycle();
+-  const DRY_COMMIT = process.argv.includes('--dry-commit');
+-  console.log('Civic DIRECTIVE — c' + cycle + (DRY_COMMIT ? ' (dry commit — no memory or promise writes)' : ''));
++  const flags = directiveRunFlags(process.argv, 'directive');
++  if (flags.problem) { console.error(flags.problem); process.exit(2); }
++  const DRY_COMMIT = flags.dryCommit;
++  const TRIAL = flags.trial;
++  console.log('Civic DIRECTIVE — c' + cycle + (DRY_COMMIT ? ' (dry commit — no memory or promise writes)' : '') +
++    (TRIAL ? ' (trial — written under ' + MARA_TRIAL_DIR + ', nothing live)' : ''));
+   console.log('===================================');
+ 
+   const officeMap = mustJson(path.join(ROOT, 'scripts', 'civic-office-map.json'), 'office map');
+   const summaryMd = mustRead(path.join(ROOT, 'output', 'world_summary_c' + cycle + '.md'), 'run /build-world-summary first');
+   const audit = mustJson(path.join(ROOT, 'output', 'engine_audit_c' + cycle + '.json'), 'run /engine-review first');
+   const tracker = trackerSnapshot.loadOrRebuild(cycle);
+-  const outDir = path.join(ROOT, 'output', 'mara-directives');
+-  const stagedPath = path.join(outDir, 'staged_c' + cycle + '.json');
++  const paths = directivePaths(ROOT, cycle, TRIAL);
++  const outDir = paths.outDir;
++  const stagedPath = paths.stagedPath;
+ 
+   // Resume a partial commit (re-review finding 4): the directive is written;
+   // only the missing writes are redone, from what was staged.
+-  const manifestPath = path.join(CIVIC, 'directive_c' + cycle + '.json');
++  const manifestPath = paths.manifestPath;
+   const priorManifest = readJson(manifestPath);
+   if (!DRY_COMMIT && priorManifest && priorManifest.commit === 'partial') {
+     const r = await resumeDirectiveCommit(cycle);
+@@ -1400,12 +1600,10 @@ async function runDirective() {
+   if (trackerRows === null) throw new Error('Directive board unavailable: Initiative_Tracker dump absent');
+   const roster = directiveRoster(officeMap);
+   const rosterDirs = new Set(roster.map(s => s.agentDir));
+-  const pendingProposals = (function () {
+-    const folded = loadMoveLedgerFolded(ROOT, moveWeekForClose(cycle));
+-    if (!folded) return [];
+-    const isMotion = motionProposalTest(ROOT);
+-    return [...folded.values()].filter(m => m.status === 'pending' && m.type === 'propose' && !isMotion(m));
+-  })();
++  // pipeline.110 Task 11: motion proposals are in her view, counted as proposals (a minted one is 'floor' on the
++  // record, not pending — it is listed with its status under the council floor)
++  const weekProposals = weekProposalsRead(ROOT, moveWeekForClose(cycle));
++  const pendingProposals = weekProposals.list.filter(m => m.status === 'pending');
+   const dirForSlug = slug => String(slug).indexOf('mayor') === 0 ? 'civic-office-mayor'
+     : LAYER3_DIRS.has('civic-project-' + String(slug).replace(/_/g, '-')) ? 'civic-project-' + String(slug).replace(/_/g, '-')
+     : 'civic-office-' + String(slug).replace(/_/g, '-');
+@@ -1421,17 +1619,25 @@ async function runDirective() {
+   const promises = require('./maraPromises');
+   const record = promises.loadRecord(ROOT);
+   const material = directiveMaterial(cycle, { root: ROOT, roster: rosterDirs });
+-  const promiseCtx = { root: ROOT, cycle: Number(cycle), roster: rosterDirs, trackerRows, answers: material.answers };
++  // officeIds: a motion's Ballots and ProposingOffice name the office id, a promise its seat dir
++  const officeIds = new Map(roster.filter(s => s.office && s.office.officeId).map(s => [s.agentDir, String(s.office.officeId)]));
++  const promiseCtx = { root: ROOT, cycle: Number(cycle), roster: rosterDirs, trackerRows, answers: material.answers, officeIds };
++
++  // the council floor: settings off the weekly dump, the treasury off the dump, the nine seats off the office map
++  let treasury;
++  try { treasury = { rows: slice.readJsonl(path.join(ROOT, 'output', 'beats', 'City_Treasury.jsonl')), fault: null }; }
++  catch (e) { treasury = { rows: null, fault: 'City_Treasury.jsonl could not be read (' + e.message + ')' }; }
++  const floorSeats = (officeMap.offices || []).filter(o => /^COUNCIL-D[1-9]$/.test(String(o.officeId || '')))
++    .sort((a, b) => String(a.officeId).localeCompare(String(b.officeId))).map(o => ({ officeId: String(o.officeId), holder: o.holder || '' }));
++  const holderOf = dir => { const s = roster.find(x => x.agentDir === dir); return s ? s.holder : ''; };
++  const floorView = councilFloorLines({ cycle, trackerRows, floor: readFloorConfig(ROOT), treasury, seats: floorSeats, proposals: weekProposals, holderOf });
++  if (floorView.unreadable.length) log('directive: the council floor holds unreadable parts — ' + floorView.unreadable.join('; '));
+ 
+   const highs = audit.patterns.filter(p => p.severity === 'high' && !isOneWeekDecay(p, cycle))
+     .map(p => '- [' + p.type + '] ' + ((p.affectedEntities || {}).neighborhoods || []).join(', ') +
+       ((p.affectedEntities || {}).initiatives || []).map(i => ' ' + i).join('') +
+       ' — evidence: ' + JSON.stringify((p.evidence || {}).fields || {}));
+-  const trackerLines = trackerRows.map(r => {
+-    const clock = slice.trackerClock(r, cycle);
+-    return '- ' + r.InitiativeID + ' ' + (r.Name || '') + ' [' + (r.ImplementationPhase || '—') + ', ' + (r.Status || '—') + '] next: ' +
+-      (r.NextScheduledAction || '—') + ' (' + (clock ? (clock.state === 'past-due' ? 'PAST DUE, C' : clock.state === 'due-next' ? 'due C' : 'scheduled C') + clock.nac : 'no dated step') + ')';
+-  });
++  const trackerLines = directiveTrackerLines(trackerRows);
+   const promiseLines = record.open.map(p => '- ' + p.promiseId + ' — ' + p.office + ' (C' + p.cycle + ', ' + p.source + (p.initiativeId ? ', ' + p.initiativeId : '') + '): "' + p.said + '"');
+   const answerLines = material.answers.map(a => '- ' + a.confrontationId + ' (' + a.via + '): ' + a.text);
+ 
+@@ -1465,6 +1671,9 @@ async function runDirective() {
+     '=== INITIATIVE TRACKER (live) ===',
+     ...trackerLines,
+     '',
++    '=== THE COUNCIL FLOOR ===',
++    ...floorView.lines,
++    '',
+     '=== CIVIS SYSTEMS HIGH READINGS (' + highs.length + ') — a reading, not a demand ===',   // pipeline.115
+     ...highs,
+     '',
+@@ -1476,8 +1685,7 @@ async function runDirective() {
+ 
+   const dw = require('./cron-desk-writer');
+   const writeOutputs = (result, model, usage, attempts, staged, note) => {
+-    fs.mkdirSync(outDir, { recursive: true });
+-    const outPath = path.join(outDir, 'mara_directive_c' + cycle + '_AUTO.txt');
++    const outPath = paths.outPath;
+     const canonHeader = [
+       '# C' + cycle + ' Voice Directives — Mara Vance (AUTO)', '',
+       '**Cycle:** ' + cycle,
+@@ -1489,9 +1697,6 @@ async function runDirective() {
+     // an attempt with no block and no valid section never reaches here.
+     const body = (result.blocks.length ? result.blocks.map(b => b.replace(/\s*$/, '')).join('\n') + '\n' : '') +
+       (result.notDirecting ? (result.blocks.length ? '\n' : '') + result.notDirecting.replace(/\s*$/, '') + '\n' : '');
+-    fs.writeFileSync(outPath, canonHeader + body);
+-    fs.writeFileSync(stagedPath, JSON.stringify(staged, null, 2));
+-    fs.mkdirSync(CIVIC, { recursive: true });
+     const manifest = {
+       stage: 'directive', cycle: Number(cycle), model, mayorModel, roster: [...rosterDirs],
+       blocks: result.blocks.map(b => ({ head: (b.split('\n')[0] || '').replace(/^## /, '').slice(0, 100), agentDir: maraDirective.agentDirOf(b), promises: maraDirective.promiseIdsIn(b) })),
+@@ -1500,10 +1705,10 @@ async function runDirective() {
+       promises: { staged: staged.promises.length, statuses: staged.statuses.length, rejected: staged.rejectedPromises },
+       memoryReads: staged.memoryReads, notes: staged.notes.length,
+       toolCalls: staged.trace, usage, attempts, note: note || null,
+-      commit: DRY_COMMIT ? 'dry' : 'pending',
++      commit: DRY_COMMIT ? 'dry' : 'pending', trial: TRIAL,
+       directive: path.relative(ROOT, outPath), staged: path.relative(ROOT, stagedPath), ranAt: new Date().toISOString(),
+     };
+-    fs.writeFileSync(manifestPath, JSON.stringify(manifest, null, 2));
++    writeDirectiveOutputs(paths, canonHeader + body, staged, manifest);
+     return { manifest, outPath };
+   };
+ 
+@@ -1538,8 +1743,8 @@ async function runDirective() {
+         winner = { result, staged, model: step.model, usage, text };
+         break;
+       }
+-      fs.mkdirSync(CIVIC, { recursive: true });
+-      fs.writeFileSync(path.join(CIVIC, 'directive_c' + cycle + '.raw.txt'), text || '');
++      fs.mkdirSync(paths.civicDir, { recursive: true });
++      fs.writeFileSync(paths.rawPath, text || '');
+       log('attempt with ' + step.model + ' gave no valid block and no Not directing section (' + result.rejected.length + ' rejected' + (result.notDirectingProblem ? '; ' + result.notDirectingProblem : '') + ')');
+     } catch (e) {
+       attempts.push({ model: step.model, tools: step.tools, error: e.message });
+@@ -1547,9 +1752,9 @@ async function runDirective() {
+     }
+   }
+   if (!winner) {
+-    console.error('HALT: no directive attempt produced a valid block or a Not directing section. Raw output kept at output/cron-civic/directive_c' + cycle + '.raw.txt');
+-    fs.mkdirSync(CIVIC, { recursive: true });
+-    fs.writeFileSync(path.join(CIVIC, 'directive_attempts_c' + cycle + '.json'), JSON.stringify(attempts, null, 2));
++    console.error('HALT: no directive attempt produced a valid block or a Not directing section. Raw output kept at ' + path.relative(ROOT, paths.rawPath));
++    fs.mkdirSync(paths.civicDir, { recursive: true });
++    fs.writeFileSync(paths.attemptsPath, JSON.stringify(attempts, null, 2));
+     process.exit(1);
+   }
+ 
+@@ -4997,6 +5202,9 @@ if (require.main === module) {
+     console.error('[civic] unknown or missing --stage (built so far: ' + Object.keys(STAGES).join(', ') + ')');
+     process.exit(1);
+   }
++  // pipeline.110 Task 11: a trial is the directive stage alone, dry-committed — refused before any stage starts
++  const startFlags = directiveRunFlags(process.argv, STAGE);
++  if (startFlags.problem) { console.error('[civic] ' + startFlags.problem); process.exit(2); }
+   // engine.347 Task 5: any stage that ends normally lands what is queued — its own words and anything a stage
+   // that does not flush left behind. The tick makes no model call and status writes nothing, so neither flushes;
+   // the weekday stage has flushed already (a second pass would spend a retry on the same failure).
+@@ -5028,4 +5236,6 @@ module.exports = { callOpenRouter, readPersonaDir,   // civic.51 — the floor a
+   BATCH_PROFILES, batchEligible, batchManifestPath, loadBatchManifest, batchInFlightSlugs,
+   hearingSeatPrompt, batchSubmitHearing, batchCollectHearing,
+   // civic.39 Task 4 — directive from close output
+-  directiveRoster, seatEvidence, filterDirectiveBlocks, directiveMaterial, commitDirectiveWrites, maraToolExecutor, maraProjectAsk, maraAnswerCheck, maraOnlyCheck, maraOnlyContract, noTrackerChangeCheck, resumeDirectiveCommit, renderSunday, renderWeekday, runEntryText, DIRECTIVE_MODEL, DIRECTIVE_BRIEF };
++  directiveRoster, seatEvidence, filterDirectiveBlocks, directiveMaterial,
++  // pipeline.110 Task 11 — her tracker lines, the council floor she is handed, and the trial path
++  directiveTrackerLines, councilFloorLines, readFloorConfig, weekProposalsRead, directivePaths, directiveRunFlags, writeDirectiveOutputs, MARA_TRIAL_DIR, commitDirectiveWrites, maraToolExecutor, maraProjectAsk, maraAnswerCheck, maraOnlyCheck, maraOnlyContract, noTrackerChangeCheck, resumeDirectiveCommit, renderSunday, renderWeekday, runEntryText, DIRECTIVE_MODEL, DIRECTIVE_BRIEF };
+diff --git a/scripts/cron-civic-tick.test.js b/scripts/cron-civic-tick.test.js
+index aaa18091d..d6d2480eb 100644
+--- a/scripts/cron-civic-tick.test.js
++++ b/scripts/cron-civic-tick.test.js
+@@ -934,7 +934,7 @@ test('the roster is the mayor, council and program directors — never staff or
+   assert.deepStrictEqual(dirs, ['civic-office-mayor', 'civic-office-council-d2', 'civic-office-council-d6', 'civic-project-oari', 'civic-office-baylight-authority']);
+ });
+ 
+-test('blank and failed tracker rows carry no clock; a dated step is past due, due next or scheduled', () => {
++test('blank and failed tracker rows carry no clock; a dated step is past due, due next or scheduled — and Mara\'s board line carries none of it', () => {
+   const rows = [
+     { InitiativeID: 'INIT-008', Status: 'failed', NextActionCycle: '' },
+     { InitiativeID: 'INIT-009', Status: 'failed', NextActionCycle: String(CYCLE + 1) },
+@@ -948,9 +948,10 @@ test('blank and failed tracker rows carry no clock; a dated step is past due, du
+   const seat = directiveRoster(T4_OFFICEMAP).find(s => s.agentDir === 'civic-office-council-d2');
+   const lines = seatEvidence(seat, { slice: slice4, cycle: CYCLE, trackerRows: rows, hoodScores: [],
+     boardFor: () => rows.map(r => ({ id: r.InitiativeID, status: r.Status })) });
+-  assert.match(lines.find(l => l.includes('INIT-008')), /no dated next step/);
+-  assert.match(lines.find(l => l.includes('INIT-014')), /PAST DUE/);
+-  assert.match(lines.find(l => l.includes('INIT-001')), /due C/);
++  // pipeline.110 Task 11 (builder 2026-12-01 "Agree on Mara"): the next-step clock left her board line
++  assert.strictEqual(lines.length, rows.length);
++  assert.strictEqual(lines.find(l => l.includes('INIT-014')), '- board INIT-014  [—, proposed]');
++  for (const l of lines) assert.doesNotMatch(l, /PAST DUE|due C|scheduled C|next step/);
+ });
+ 
+ test('complaint counts are evidence lines, not a rule', () => {
+@@ -964,11 +965,12 @@ const BLOCK = (dir, name, extra) => '## ' + name + ' — Role\n\n- **Agent:** `.
+ const ND = '## Not directing\n- Synthetic Mayor (Mayor): a quiet week.\n';
+ const ROSTER4 = new Set(directiveRoster(T4_OFFICEMAP).map(s => s.agentDir));
+ 
+-test('Silence consequence is optional; Agent, Address, Why, Acceptance are required', () => {
+-  const out = filterDirectiveBlocks(BLOCK('civic-office-council-d6', 'D6') + BLOCK('civic-project-oari', 'OARI', '- **Silence consequence:** the briefing slips\n') + BLOCK('civic-office-council-d2', 'D2').replace('- **Acceptance:** an answer\n', '') + ND, ROSTER4);
+-  assert.deepStrictEqual(out.blocks.map(b => b.split('\n')[0]), ['## D6 — Role', '## OARI — Role']);
++test('Silence consequence and Acceptance are optional; Agent, Address, Why are required', () => {
++  // pipeline.110 Task 11 (builder 2026-12-01: Acceptance optional)
++  const out = filterDirectiveBlocks(BLOCK('civic-office-council-d6', 'D6') + BLOCK('civic-project-oari', 'OARI', '- **Silence consequence:** the briefing slips\n') + BLOCK('civic-office-council-d2', 'D2').replace('- **Acceptance:** an answer\n', '') + BLOCK('civic-office-mayor', 'Mayor').replace('- **Address:** ask\n', '') + ND, ROSTER4);
++  assert.deepStrictEqual(out.blocks.map(b => b.split('\n')[0]), ['## D6 — Role', '## OARI — Role', '## D2 — Role']);
+   assert.strictEqual(out.rejected.length, 1);
+-  assert.match(out.rejected[0].why, /missing fields: \*\*Acceptance:\*\*/);
++  assert.match(out.rejected[0].why, /missing fields: \*\*Address:\*\*/);
+   assert.ok(out.notDirecting.startsWith('## Not directing'));
+ });
+ 
+diff --git a/scripts/maraM1.test.js b/scripts/maraM1.test.js
+index 075cc3f8d..9cec57db1 100644
+--- a/scripts/maraM1.test.js
++++ b/scripts/maraM1.test.js
+@@ -296,3 +296,238 @@ test('her memory is her own page, and a desk record never poses as her own words
+     assert.match((await memory.upsert('cp-POP-00507-x', 'text', {})).why, /its own type/);
+   } finally { if (was === undefined) delete process.env.SUPERMEMORY_CC_API_KEY; else process.env.SUPERMEMORY_CC_API_KEY = was; }
+ });
++
++// ── pipeline.110 Task 11 — Mara is handed the council floor; the filing-deadline frame leaves her ────────────────
++// (builder 2026-12-01: "Agree on Mara". Synthetic fixtures only.)
++const SEATS9 = [1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => ({ officeId: 'COUNCIL-D' + n, holder: 'Seat ' + n }));
++const MOLD_ROWS = [
++  { Key: 'civicMotionsOn', Value: '1' }, { Key: 'civicMoldFailFactor', Value: '-0.5' }, { Key: 'civicMotionVotesNeeded', Value: '5' },
++  { Key: 'civicMotionFloorCycles', Value: '3' }, { Key: 'civicMold_clinic', Value: 'cost=15000000;run=10;sentiment=0.1;health=0.2' },
++];
++const ballotCell = o => JSON.stringify(Object.fromEntries(SEATS9.map(s => [s.officeId, o[s.officeId] || 'NO-CALL'])));
++const MOTION = { InitiativeID: 'INIT-920', Name: 'Synthetic Clinic', Type: 'motion', Status: 'failed', Mold: 'clinic', AffectedNeighborhoods: 'Synthwood, Testvale',
++  Proposer: 'Seat 5', ProposingOffice: 'COUNCIL-D5', ProposedCycle: '998', VoteCycle: '999', Outcome: 'FAILED', Stage: '',
++  Ballots: ballotCell({ 'COUNCIL-D1': 'YES', 'COUNCIL-D2': 'NO', 'COUNCIL-D3': 'NO', 'COUNCIL-D4': 'ABSTAIN', 'COUNCIL-D5': 'YES', 'COUNCIL-D6': 'NO', 'COUNCIL-D7': 'NO', 'COUNCIL-D8': 'YES' }),
++  NextScheduledAction: 'file the paperwork with the clerk', NextActionCycle: '1000' };
++const OLDROW = { InitiativeID: 'INIT-901', Name: 'Synthetic Program', Type: 'vote', Status: 'passed', Stage: 'Standing', ImplementationPhase: 'operational',
++  AffectedNeighborhoods: 'Synthwood', NextScheduledAction: 'publish the gap analysis', NextActionCycle: '990', Ballots: '', Mold: '' };
++const floorIn = (extra) => Object.assign({ cycle: 1000, trackerRows: [MOTION, OLDROW], floor: { on: true, cfg: require('../lib/civicMolds').moldsFromConfigRows(MOLD_ROWS) },
++  treasury: { rows: [{ Cycle: '999', Entry: 'REVENUE', Amount: '1000', Counterparty: 'x', BalanceAfter: '50000000' }] }, seats: SEATS9,
++  proposals: { week: 999, list: [
++    { moveId: 'm1', type: 'propose', agentDir: 'civic-office-council-d5', status: 'floor', detail: 'on the council floor as INIT-921, vote at C1001', payload: { title: 'A park', category: 'park', hoods: ['Synthwood'] } },
++    { moveId: 'm2', type: 'propose', agentDir: 'civic-office-council-d2', status: 'pending', payload: { title: 'A fair', category: 'events', reach: 'district', budget: '$1M' } }] } }, extra || {});
++
++test('her brief holds no past-due question and no tracker deadline; Acceptance is optional in the block shape', () => {
++  assert.doesNotMatch(run.DIRECTIVE_BRIEF, /past-due/i);
++  assert.doesNotMatch(run.DIRECTIVE_BRIEF, /next step on the tracker/i);
++  assert.match(run.DIRECTIVE_BRIEF, /A program that sits in one phase for a while has not missed\s+anything\./);
++  assert.match(run.DIRECTIVE_BRIEF, /\*\*Acceptance:\*\* \(optional/);
++  assert.match(run.DIRECTIVE_BRIEF, /\*\*Silence consequence:\*\* \(optional/);
++  for (const w of ['motion', 'ballot', 'vote']) assert.doesNotMatch(run.DIRECTIVE_BRIEF, new RegExp('\\b' + w, 'i'), 'no guidance about motions or votes in her brief');
++});
++
++test('a block with no Acceptance passes; the Why-Cycle check still refuses', () => {
++  const roster = new Set(['civic-office-mayor']);
++  const B = (why) => '## A — Mayor\n\n- **Agent:** `.claude/agents/civic-office-mayor/`\n- **Address:** ask\n- **Why:** ' + why + '\n';
++  assert.equal(run.filterDirectiveBlocks(B('C999 gavel'), roster, {}).blocks.length, 1);
++  assert.match(run.filterDirectiveBlocks(B('the gavel'), roster, {}).rejected[0].why, /cites no Cycle/);
++  // the older five-field fixtures still parse
++  assert.equal(md.splitDirective(OLD).blocks.length, 2);
++});
++
++test('her tracker lines hold id, name, phase, status and Stage — no next step, no clock', () => {
++  const lines = run.directiveTrackerLines([OLDROW, { InitiativeID: 'INIT-902', Name: 'Plain', ImplementationPhase: 'announced', Status: 'proposed', NextActionCycle: '980' }]);
++  assert.deepEqual(lines, ['- INIT-901 Synthetic Program [operational, passed, Stage Standing]', '- INIT-902 Plain [announced, proposed]']);
++  for (const l of lines) assert.doesNotMatch(l, /NextScheduledAction|PAST DUE|due C|scheduled C|gap analysis|next/);
++  const src = fs.readFileSync(path.join(__dirname, 'cron-civic-run.js'), 'utf8');
++  const runDir = src.slice(src.indexOf('async function runDirective'), src.indexOf('// Task 2.3 — cascade stages'));
++  assert.doesNotMatch(runDir, /NextScheduledAction|PAST DUE/, 'nothing in her run reads the next-step prose or prints the clock');
++  assert.doesNotMatch(run.seatEvidence.toString(), /trackerClock|PAST DUE/);
++});
++
++test('the council floor: each motion prints its kind, hoods, nine ballots, VoteCycle, Outcome and the week of its run', () => {
++  const v = run.councilFloorLines(floorIn());
++  const t = v.lines.join('\n');
++  assert.deepEqual(v.unreadable, []);
++  assert.match(t, /The council floor is open\. 5 YES votes of nine pass a motion\./);
++  assert.match(t, /INIT-920 "Synthetic Clinic": kind clinic \(\$15M from the treasury, runs 10 Cycles\), for Synthwood, Testvale; brought by Seat 5 \(COUNCIL-D5\) in C998; Status failed; VoteCycle C999; Outcome FAILED; Cycle 1 of its 10-Cycle run/);
++  assert.match(t, /Ballots: D1 YES, D2 NO, D3 NO, D4 ABSTAIN, D5 YES, D6 NO, D7 NO, D8 YES, D9 NO-CALL/);
++  assert.match(t, /INIT-901 "Synthetic Program" in Synthwood; running cost: no upkeep line on the treasury for it/);
++  assert.match(t, /City treasury: \$50M on hand\./);
++  // the week's proposals, the motion proposal among them, as proposals with their status
++  assert.match(t, /Proposals filed in the C999 week:/);
++  assert.match(t, /- civic-office-council-d5: "A park" — park, Synthwood; floor \(on the council floor as INIT-921, vote at C1001\)/);
++  assert.match(t, /- civic-office-council-d2: "A fair" — events, district, \$1M; pending/);
++  assert.doesNotMatch(t, /paperwork|gap analysis|clerk|2026-/, 'no next-step prose and no calendar date');
++  // a standing thing's running cost is what the treasury shows paid for it
++  const paid = run.councilFloorLines(floorIn({ treasury: { rows: [
++    { Cycle: '998', Entry: 'EXPENSE', Amount: '-50000', Counterparty: 'INIT-901', BalanceAfter: '50100000' },
++    { Cycle: '999', Entry: 'EXPENSE', Amount: '-40000', Counterparty: 'INIT-901', BalanceAfter: '50060000' },
++    { Cycle: '999', Entry: 'EXPENSE', Amount: '-36923', Counterparty: 'INIT-901', BalanceAfter: '50023077' }] } })).lines.join('\n');
++  assert.match(paid, /INIT-901 "Synthetic Program" in Synthwood; running cost: the city paid \$76\.9K toward it in Cycle 999 \(City_Treasury\)/);
++});
++
++test('the seat floor record: motions brought, ballots cast, no-calls, with the ids', () => {
++  const second = Object.assign({}, MOTION, { InitiativeID: 'INIT-921', Name: 'Synthetic Park', Status: 'pending-vote', Outcome: '', VoteCycle: '1001', ProposingOffice: 'COUNCIL-D2',
++    Ballots: JSON.stringify({ 'COUNCIL-D5': 'NO' }) });
++  const t = run.councilFloorLines(floorIn({ trackerRows: [MOTION, second] })).lines.join('\n');
++  assert.match(t, /- COUNCIL-D5 Seat 5: motions brought 1 \(INIT-920\); ballots cast 2 \(INIT-920 YES, INIT-921 NO\); no-calls 0/);
++  assert.match(t, /- COUNCIL-D9 Seat 9: motions brought 0; ballots cast 0; no-calls 1 \(INIT-920\)/);
++  assert.match(t, /- COUNCIL-D2 Seat 2: motions brought 1 \(INIT-921\); ballots cast 1 \(INIT-920 NO\); no-calls 0/);
++  assert.match(t, /D9 none recorded/, 'a seat with no entry on the cell is said as none recorded, never a vote');
++  assert.match(t, /The motions on the floor would cost \$15M if all pass\./);
++});
++
++test('the floor off, as live today, is said as the plain fact — never as unreadable', () => workspace((root, write) => {
++  // live 2026-12-01: no motion config dump, no Ballots / Mold column, no motion row
++  const liveRows = [{ InitiativeID: 'INIT-001', Name: 'Old', Type: 'vote', Status: 'passed', Stage: 'Standing' }];
++  for (const cfgText of [null, '', '\n']) {
++    if (cfgText !== null) write('output/beats/Civic_Motion_Config.jsonl', cfgText);
++    const floor = run.readFloorConfig(root);
++    assert.equal(floor.fault, undefined);
++    assert.equal(floor.on, false);
++    const v = run.councilFloorLines(floorIn({ trackerRows: liveRows, floor, proposals: { week: 999, list: [], none: true } }));
++    assert.equal(v.lines[0], 'The council floor is not open: no motion has been brought or voted.');
++    assert.deepEqual(v.unreadable, []);
++    assert.doesNotMatch(v.lines.join('\n'), /unreadable|Each seat/);
++  }
++  // the switch off with settings on file is still the plain fact
++  write('output/beats/Civic_Motion_Config.jsonl', MOLD_ROWS.map(r => JSON.stringify(r.Key === 'civicMotionsOn' ? { Key: r.Key, Value: '0' } : r)).join('\n') + '\n');
++  assert.equal(run.readFloorConfig(root).on, false);
++  assert.equal(run.readFloorConfig(root).fault, undefined);
++  write('output/beats/Civic_Motion_Config.jsonl', MOLD_ROWS.map(r => JSON.stringify(r)).join('\n') + '\n');
++  assert.equal(run.readFloorConfig(root).on, true);
++}));
++
++test('a real read fault is said as unreadable with its cause, never shown as empty', () => workspace((root, write) => {
++  // a torn Ballots cell
++  const torn = Object.assign({}, MOTION, { Ballots: '{"COUNCIL-D1":"YES"' });
++  const v = run.councilFloorLines(floorIn({ trackerRows: [torn] }));
++  const t = v.lines.join('\n');
++  assert.match(t, /Ballots: unreadable \(the Ballots cell is not JSON\)/);
++  assert.match(t, /- COUNCIL-D1 Seat 1: motions brought 0; ballots cast 0; no-calls 0; ballots unreadable on INIT-920/);
++  assert.ok(v.unreadable.some(u => /INIT-920 ballots/.test(u)));
++  assert.match(run.councilFloorLines(floorIn({ trackerRows: [Object.assign({}, MOTION, { Ballots: '["YES"]' })] })).lines.join('\n'), /not an office -> vote object/);
++  // a torn settings line, a mold that will not parse with the switch on, a torn treasury: each said with its cause
++  write('output/beats/Civic_Motion_Config.jsonl', JSON.stringify(MOLD_ROWS[0]) + '\n{"Key":"civicMold_\n');
++  const f1 = run.readFloorConfig(root);
++  assert.match(f1.fault, /could not be parsed/);
++  const f1v = run.councilFloorLines(floorIn({ trackerRows: [OLDROW], floor: f1 }));
++  assert.match(f1v.lines[0], /^The council floor's settings are unreadable: 1 line\(s\)/);
++  assert.doesNotMatch(f1v.lines.join('\n'), /is not open/, 'an unreadable setting is never said as a closed floor');
++  write('output/beats/Civic_Motion_Config.jsonl', MOLD_ROWS.map(r => JSON.stringify(r.Key === 'civicMold_clinic' ? { Key: r.Key, Value: 'cost=abc' } : r)).join('\n') + '\n');
++  assert.match(run.readFloorConfig(root).fault, /unparseable/);
++  const tv = run.councilFloorLines(floorIn({ treasury: { rows: null, fault: 'City_Treasury.jsonl could not be read (line 3)' } }));
++  assert.match(tv.lines.join('\n'), /City treasury: unreadable \(City_Treasury\.jsonl could not be read \(line 3\)\)\./);
++  assert.match(tv.lines.join('\n'), /running cost: unreadable/);
++  // a torn line on the week's move record is said, the good lines still listed
++  write('output/cron-civic/moves/moves_c999.jsonl', JSON.stringify({ moveId: 'm1', type: 'propose', agentDir: 'civic-office-council-d5', status: 'pending', payload: { title: 'Kept', category: 'park' } }) + '\n{"moveId":"m2",\n');
++  const wp = run.weekProposalsRead(root, 999);
++  assert.equal(wp.list.length, 1);
++  assert.match(wp.fault, /1 line\(s\) of the week's move record could not be parsed/);
++  assert.equal(run.weekProposalsRead(root, 998).none, true, 'no record for a week is none on file, not a fault');
++}));
++
++test('promises: resolved is terminal; ballot and motion evidence check only the fact', () => workspace((root, write) => {
++  promiseWorld(write);
++  assert.ok(promises.TERMINAL_STATUS_RE.test('resolved'));
++  const officeIds = new Map([['civic-office-council-d4', 'COUNCIL-D4'], ['civic-office-mayor', 'MAYOR-01']]);
++  const c = pctx(root, { officeIds });
++  // a Sunday promise on INIT-SYN, and a weekday promise with no initiative (both at C999)
++  const p = promises.validatePromise({ source: { kind: 'sunday', office: 'civic-office-council-d4', cycle: 999, index: 0, field: 'quote' }, said: 'send the referral to committee by next week' }, c).row;
++  const w = promises.validatePromise({ source: { kind: 'weekday', office: 'civic-office-council-d4', date: '2026-01-05' }, said: 'hold a "listening session" in Dimond' }, c).row;
++  assert.equal(p.trackerAtPromise.NextScheduledAction, undefined, 'the next-step prose is not read into a new promise');
++  promises.appendRows(root, [p, w]);
++  const rec = promises.loadRecord(root);
++  // resolved is a final Status: dropped closes on it
++  const resolvedRows = pctx(root, { officeIds, trackerRows: [Object.assign({}, ROWS[0], { Status: 'resolved' }), ROWS[1]] });
++  assert.equal(promises.validateStatus({ promiseId: p.promiseId, status: 'dropped', evidence: { type: 'tracker', initiativeId: 'INIT-SYN', field: 'Status', value: 'resolved' } }, resolvedRows, rec).ok, true);
++  // changed no longer reads the next-step prose
++  assert.match(promises.validateStatus({ promiseId: p.promiseId, status: 'changed', evidence: { type: 'tracker', initiativeId: 'INIT-SYN', field: 'NextScheduledAction', value: 'x' } }, c, rec).why, /changed needs NextActionCycle evidence/);
++  // a ballot on a motion that failed: the ballot cast is the fact, valid on a terminal Status, the status hers
++  const failedMotion = { InitiativeID: 'INIT-930', Name: 'M', Type: 'motion', Status: 'failed', ProposingOffice: 'COUNCIL-D2', ProposedCycle: '999', Ballots: JSON.stringify({ 'COUNCIL-D4': 'YES', 'COUNCIL-D2': 'NO' }) };
++  const withMotion = pctx(root, { officeIds, trackerRows: ROWS.concat([failedMotion]) });
++  for (const status of ['kept', 'dropped', 'changed']) {
++    const v = promises.validateStatus({ promiseId: w.promiseId, status, evidence: { type: 'ballot', initiativeId: 'INIT-930', value: 'yes' } }, withMotion, rec);
++    assert.equal(v.ok, true, status);
++    assert.deepEqual(v.row.evidence, { type: 'ballot', initiativeId: 'INIT-930', office: 'COUNCIL-D4', value: 'YES', basis: 'tracker' });
++  }
++  assert.match(promises.validateStatus({ promiseId: w.promiseId, status: 'kept', evidence: { type: 'ballot', initiativeId: 'INIT-930', value: 'NO' } }, withMotion, rec).why, /ballot on INIT-930 is YES, not NO/);
++  // a promise with no initiative: the motion must be proposed at or after the promise's Cycle
++  const early = pctx(root, { officeIds, trackerRows: [Object.assign({}, failedMotion, { ProposedCycle: '998' })] });
++  assert.match(promises.validateStatus({ promiseId: w.promiseId, status: 'kept', evidence: { type: 'ballot', initiativeId: 'INIT-930', value: 'YES' } }, early, rec).why, /proposed in C998, before the promise \(C999\)/);
++  // a promise tied to an initiative: the ballot is on that initiative's row only
++  assert.match(promises.validateStatus({ promiseId: p.promiseId, status: 'kept', evidence: { type: 'ballot', initiativeId: 'INIT-930', value: 'YES' } }, withMotion, rec).why, /another initiative/);
++  // unparseable ballots are said as unreadable
++  const tornB = pctx(root, { officeIds, trackerRows: [Object.assign({}, failedMotion, { Ballots: '{"COUNCIL-D4":' })] });
++  assert.match(promises.validateStatus({ promiseId: w.promiseId, status: 'kept', evidence: { type: 'ballot', initiativeId: 'INIT-930', value: 'YES' } }, tornB, rec).why, /Ballots are unreadable: the Ballots cell is not JSON/);
++  // a motion brought: ProposingOffice is the promising office, ProposedCycle at or after the promise — no initiativeId needed
++  const brought = Object.assign({}, failedMotion, { InitiativeID: 'INIT-931', ProposingOffice: 'COUNCIL-D4', ProposedCycle: '999' });
++  const ctxB = pctx(root, { officeIds, trackerRows: [failedMotion, brought] });
++  const mv = promises.validateStatus({ promiseId: w.promiseId, status: 'kept', evidence: { type: 'motion', initiativeId: 'INIT-931' } }, ctxB, rec);
++  assert.equal(mv.ok, true);
++  assert.deepEqual(mv.row.evidence, { type: 'motion', initiativeId: 'INIT-931', proposingOffice: 'COUNCIL-D4', proposedCycle: 999, basis: 'tracker' });
++  // the wrong office is refused
++  assert.match(promises.validateStatus({ promiseId: w.promiseId, status: 'kept', evidence: { type: 'motion', initiativeId: 'INIT-930' } }, ctxB, rec).why, /brought by another office/);
++  assert.match(promises.validateStatus({ promiseId: w.promiseId, status: 'kept', evidence: { type: 'motion', initiativeId: 'INIT-931' } }, pctx(root, { trackerRows: [brought] }), rec).why, /no office id on the map/);
++  // the Cycle boundary, pinned: a weekday promise is recorded at the directive Cycle (C999); a motion filed in that
++  // same weekday week carries the week's number (C998) and is not admitted as brought after it
++  const sameWeek = pctx(root, { officeIds, trackerRows: [Object.assign({}, brought, { ProposedCycle: '998' })] });
++  assert.match(promises.validateStatus({ promiseId: w.promiseId, status: 'kept', evidence: { type: 'motion', initiativeId: 'INIT-931' } }, sameWeek, rec).why, /brought in C998, before the promise \(C999\)/);
++  // nothing closes on its own: validation writes nothing
++  assert.equal(promises.loadRecord(root).rows.length, 2);
++}));
++
++test('her run entry says how a motion promise closed', () => {
++  const text = run.runEntryText(999, [], null, [], [
++    { status: { status: 'kept', evidence: { type: 'ballot', initiativeId: 'INIT-930', office: 'COUNCIL-D4', value: 'YES', basis: 'tracker' } }, promise: { office: 'civic-office-council-d4', said: 'vote yes on the clinic' } },
++    { status: { status: 'kept', evidence: { type: 'motion', initiativeId: 'INIT-931', proposingOffice: 'COUNCIL-D4', proposedCycle: 999, basis: 'tracker' } }, promise: { office: 'civic-office-council-d4', said: 'bring a park motion' } },
++  ]);
++  assert.match(text, /"vote yes on the clinic" as kept, its ballot on INIT-930 is YES\./);
++  assert.match(text, /"bring a park motion" as kept, it brought INIT-931 in C999\./);
++  assert.doesNotMatch(text, /undefined/);
++});
++
++test('a trial writes under output/engine-sheet/mara-trial and touches nothing live', () => workspace((root, write) => {
++  // flags: a trial is the directive stage, dry-committed, or it does not start
++  assert.equal(run.directiveRunFlags(['--stage=directive', '--dry-commit', '--trial'], 'directive').problem, null);
++  assert.match(run.directiveRunFlags(['--stage=directive', '--trial'], 'directive').problem, /^input error: --trial runs only together with --dry-commit/);
++  assert.match(run.directiveRunFlags(['--stage=chain', '--dry-commit', '--trial'], 'chain').problem, /^input error: --trial runs only with --stage=directive/);
++  assert.equal(run.directiveRunFlags(['--stage=directive', '--dry-commit'], 'directive').trial, false);
++  // the live files the seats and the tick read this week, seeded
++  const live = {
++    'output/mara-directives/mara_directive_c999_AUTO.txt': 'LIVE DIRECTIVE',
++    'output/mara-directives/staged_c999.json': '{"live":true}',
++    'output/mara-directives/promises.jsonl': '{"kind":"promise"}\n',
++    'output/cron-civic/directive_c999.json': '{"live":true}',
++  };
++  for (const [rel, text] of Object.entries(live)) write(rel, text);
++  const listing = dir => {
++    const out = [];
++    const walk = d => { if (!fs.existsSync(d)) return; for (const f of fs.readdirSync(d)) { const p = path.join(d, f); const st = fs.statSync(p); if (st.isDirectory()) walk(p); else out.push(path.relative(root, p) + '|' + st.size + '|' + st.mtimeMs); } };
++    walk(path.join(root, dir));
++    return out.sort();
++  };
++  const before = { md: listing('output/mara-directives'), civic: listing('output/cron-civic') };
++  const paths = run.directivePaths(root, 999, true);
++  for (const k of ['outPath', 'stagedPath', 'manifestPath', 'rawPath', 'attemptsPath']) {
++    assert.ok(paths[k].startsWith(path.join(root, 'output', 'engine-sheet', 'mara-trial') + path.sep), k + ' is under the trial directory');
++  }
++  run.writeDirectiveOutputs(paths, 'TRIAL DIRECTIVE', { promises: [] }, { stage: 'directive', trial: true });
++  assert.deepEqual(listing('output/mara-directives'), before.md, 'nothing under output/mara-directives/ written or changed');
++  assert.deepEqual(listing('output/cron-civic'), before.civic, 'nothing under output/cron-civic/ written or changed');
++  for (const [rel, text] of Object.entries(live)) assert.equal(fs.readFileSync(path.join(root, rel), 'utf8'), text);
++  assert.equal(fs.readFileSync(path.join(root, 'output/engine-sheet/mara-trial/mara_directive_c999_AUTO.txt'), 'utf8'), 'TRIAL DIRECTIVE');
++  assert.ok(fs.existsSync(path.join(root, 'output/engine-sheet/mara-trial/staged_c999.json')));
++  assert.ok(fs.existsSync(path.join(root, 'output/engine-sheet/mara-trial/directive_c999.json')));
++  // a live run's paths are where they were
++  const lp = run.directivePaths(root, 999, false);
++  assert.equal(lp.outPath, path.join(root, 'output/mara-directives/mara_directive_c999_AUTO.txt'));
++  assert.equal(lp.manifestPath, path.join(root, 'output/cron-civic/directive_c999.json'));
++  // every write left in runDirective goes through the run's paths (no direct CIVIC / mara-directives write)
++  const src = fs.readFileSync(path.join(__dirname, 'cron-civic-run.js'), 'utf8');
++  const runDir = src.slice(src.indexOf('async function runDirective'), src.indexOf('// Task 2.3 — cascade stages'));
++  const writes = runDir.split('\n').filter(l => /writeFileSync|appendFileSync|mkdirSync/.test(l));
++  assert.ok(writes.length >= 3);
++  for (const l of writes) assert.match(l, /paths\.|manifestPath/, 'a write goes through the run\'s paths: ' + l.trim());
++}));
+diff --git a/scripts/maraPromises.js b/scripts/maraPromises.js
+index 39ca16180..9b945aa60 100644
+--- a/scripts/maraPromises.js
++++ b/scripts/maraPromises.js
+@@ -12,16 +12,19 @@ const maraDirective = require('./maraDirective');
+ 
+ const REL = path.join('output', 'mara-directives', 'promises.jsonl');
+ const SUNDAY_FIELDS = new Set(['quote', 'fullStatement', 'decision']);
+-const TRACKER_FIELDS = ['ImplementationPhase', 'Status', 'NextScheduledAction', 'NextActionCycle'];
+-const TERMINAL_STATUS_RE = /^(failed|withdrawn|rejected|expired|cancell?ed|closed|completed)$/i;
++// pipeline.110 Task 11 (builder 2026-12-01, "Agree on Mara"): the next-step prose leaves her evidence; a promise
++// recorded before keeps its NextScheduledAction reading on file, and nothing reads it now.
++const TRACKER_FIELDS = ['ImplementationPhase', 'Status', 'NextActionCycle'];
++// resolved: a motion whose run is over, or one that lapsed off the floor (civicMotionStep_).
++const TERMINAL_STATUS_RE = /^(failed|withdrawn|rejected|expired|cancell?ed|closed|completed|resolved)$/i;
+ // Which tracker change supports which status (code M1 review finding 2): the
+ // row must have moved since the promise, in the way the status claims.
+ //   kept    — ImplementationPhase or Status moved (Status not terminal)
+ //   dropped — Status became terminal
+-//   changed — the next step was rescheduled (NextActionCycle / NextScheduledAction moved)
++//   changed — the next step was rescheduled (NextActionCycle moved)
+ // kept: the work stage moved. Status is the legislative arc and advances on
+ // its own from the vote (code re-review finding 1), so it never shows a kept promise.
+-const STATUS_FIELDS = { kept: ['ImplementationPhase'], dropped: ['Status'], changed: ['NextActionCycle', 'NextScheduledAction'] };
++const STATUS_FIELDS = { kept: ['ImplementationPhase'], dropped: ['Status'], changed: ['NextActionCycle'] };
+ const STATUSES = new Set(['kept', 'dropped', 'changed']);
+ const MIN_WORDS = 4;
+ 
+@@ -35,13 +38,29 @@ const slugOf = agentDir => String(agentDir).replace(/^civic-(office|project)-/,
+ function readJson(file) {
+   try { return JSON.parse(fs.readFileSync(file, 'utf8')); } catch (e) { return null; }
+ }
++// A motion row's Ballots cell, read strictly: blank is no ballots yet; a cell that is not an office -> vote object
++// is unreadable, never an empty roll (agy 2026-12-01 paperwork-feed #4).
++function readBallotCell(cell) {
++  const raw = String(cell == null ? '' : cell).trim();
++  if (!raw) return { ok: true, ballots: {} };
++  let o;
++  try { o = JSON.parse(raw); } catch (e) { return { ok: false, fault: 'the Ballots cell is not JSON' }; }
++  if (!o || typeof o !== 'object' || Array.isArray(o)) return { ok: false, fault: 'the Ballots cell is not an office -> vote object' };
++  return { ok: true, ballots: o };
++}
++// A whole Cycle number off a cell, or null when the cell holds none.
++function cycleCell(v) {
++  const t = norm(v);
++  const n = Number(t);
++  return t !== '' && Number.isInteger(n) ? n : null;
++}
+ function readJsonl(file) {
+   let text;
+   try { text = fs.readFileSync(file, 'utf8'); } catch (e) { if (e.code === 'ENOENT') return []; throw e; }
+   return text.split('\n').filter(l => l.trim()).map(l => JSON.parse(l));
+ }
+ 
+-// ctx: { root, cycle (the directive Cycle), roster: Set<agentDir>, trackerRows }
++// ctx: { root, cycle (the directive Cycle), roster: Set<agentDir>, trackerRows, officeIds: Map<agentDir, officeId> (motion evidence) }
+ // Sources Mara may cite this run: the Cycle's Sunday statements, and the
+ // weekday statements of the week before it (datawake records carry the
+ // previous Cycle number).
+@@ -161,7 +180,35 @@ function validateStatus(input, ctx, record) {
+     const badQuote = quoteIn(ev.quote, reply.text);
+     if (badQuote) return { ok: false, why: 'quote the words of the reply you rely on — ' + badQuote };
+     evidence = { type: 'answer', confrontationId: ev.confrontationId, quote: norm(ev.quote), text: norm(reply.text), basis: 'office-word' };
+-  } else return { ok: false, why: 'evidence type must be tracker, statement or answer' };
++  } else if (ev.type === 'ballot' || ev.type === 'motion') {
++    // A motion's own record (agy 2026-12-01 paperwork-feed #4): the fact is checked, the status is hers. Valid on a
++    // row whose Status is terminal — a ballot cast as said on a motion that failed is still the ballot cast.
++    const officeId = ctx.officeIds && ctx.officeIds.get(p.office);
++    if (!officeId) return { ok: false, why: 'the promising office has no office id on the map — motion evidence cannot speak to it' };
++    const id = norm(ev.initiativeId);
++    const row = id ? (ctx.trackerRows || []).find(r => norm(r.InitiativeID) === id) : null;
++    if (!row) return { ok: false, why: 'no tracker row ' + (id || '(none named)') };
++    const proposed = cycleCell(row.ProposedCycle);
++    if (ev.type === 'ballot') {
++      if (p.initiativeId) {
++        if (row.InitiativeID !== p.initiativeId) return { ok: false, why: 'ballot evidence is for another initiative' };
++      } else {
++        if (proposed === null) return { ok: false, why: 'the row\'s ProposedCycle is unreadable — it cannot show the motion came after the promise' };
++        if (proposed < p.cycle) return { ok: false, why: 'that motion was proposed in C' + proposed + ', before the promise (C' + p.cycle + ')' };
++      }
++      const b = readBallotCell(row.Ballots);
++      if (!b.ok) return { ok: false, why: 'the row\'s Ballots are unreadable: ' + b.fault };
++      const cast = norm(b.ballots[officeId]).toUpperCase();
++      if (!cast) return { ok: false, why: 'the office has no ballot on ' + row.InitiativeID };
++      if (cast !== norm(ev.value).toUpperCase()) return { ok: false, why: 'the office\'s ballot on ' + row.InitiativeID + ' is ' + cast + ', not ' + (norm(ev.value) || 'blank') };
++      evidence = { type: 'ballot', initiativeId: row.InitiativeID, office: officeId, value: cast, basis: 'tracker' };
++    } else {
++      if (norm(row.ProposingOffice) !== officeId) return { ok: false, why: 'that motion was brought by another office' };
++      if (proposed === null) return { ok: false, why: 'the row\'s ProposedCycle is unreadable — it cannot show the motion came after the promise' };
++      if (proposed < p.cycle) return { ok: false, why: 'that motion was brought in C' + proposed + ', before the promise (C' + p.cycle + ')' };
++      evidence = { type: 'motion', initiativeId: row.InitiativeID, proposingOffice: officeId, proposedCycle: proposed, basis: 'tracker' };
++    }
++  } else return { ok: false, why: 'evidence type must be tracker, statement, answer, ballot or motion' };
+   const eventId = 'S-' + hash([p.promiseId, ctx.cycle, input.status, JSON.stringify(evidence)].join('|'));
+   return { ok: true, row: { kind: 'status', eventId, promiseId: p.promiseId, cycle: Number(ctx.cycle), status: input.status, evidence, note: norm(input.note) || null } };
+ }
+@@ -190,4 +237,4 @@ function appendRows(root, rows) {
+   return { written: fresh.map(r => r.eventId), skipped: rows.filter(r => !fresh.includes(r)).map(r => r && r.eventId) };
+ }
+ 
+-module.exports = { REL, norm, resolveSource, resolveInitiative, validatePromise, validateStatus, loadRecord, appendRows, slugOf };
++module.exports = { REL, norm, resolveSource, resolveInitiative, validatePromise, validateStatus, loadRecord, appendRows, slugOf, readBallotCell, cycleCell, TERMINAL_STATUS_RE };

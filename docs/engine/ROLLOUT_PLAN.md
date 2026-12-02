@@ -81,7 +81,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | engine.370 | More places, West Oakland first: C118 Ruiz, Shaw minted as owners. Read C119 Sun 2026-12-06 or the next owner pay: Shaw paid by both | live-observing | engine-sheet | — |
 | engine.371 | Campus lines say what canon says: LIVE stage 91 @226, bench pair identical. Organic: the first of the six new lines in a fired week | live-observing | engine-sheet | [[../plans/2026-11-29-campus-lines-say-what-canon-says]] |
 | engine.372 | Sports lines say a result only when it happened: LIVE stage 95. C118: 1 A's "win" fan line off-season (G-EC89). Read C119 Sun 2026-12-06 | live-observing | research-build | output/production_log_run_cycle_c118_gaps.md G-EC82 |
-| engine.373 | A bet is a life event: LIVE stage 99. Read C119 Sun 2026-12-06: bet, refund, settle lines on bettors; Oaks and points slips; no denial | live-observing | research-build | [[../plans/2026-12-01-a-bet-is-a-life-event]] |
+| engine.373 | A bet is a life event: LIVE stage 99. Read C119 Sun 2026-12-06: bet, refund lines, no denial; C120: first Oaks and points settles | live-observing | research-build | [[../plans/2026-12-01-a-bet-is-a-life-event]] |
 | infrastructure.19 | Oakland week flight: C118 page published (check trued for movers, PASS). Read C119 Sun 2026-12-06: First Friday on the page. Then work list I7 | live-observing | engine-sheet | [[../../world-view/README]] |
 | governance.63 | Run-cycle serves the crons (builder 11-29): Tasks 1–8 built, agy reads folded. Read C119 Sun 2026-12-06: new order, FAITH row, Chaos_Cars | live-observing | engine-sheet | [[../plans/2026-11-29-run-cycle-serves-the-crons]] |
 ## 3. Now — being worked, one per terminal (in-progress)

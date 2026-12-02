@@ -934,7 +934,7 @@ test('the roster is the mayor, council and program directors — never staff or 
   assert.deepStrictEqual(dirs, ['civic-office-mayor', 'civic-office-council-d2', 'civic-office-council-d6', 'civic-project-oari', 'civic-office-baylight-authority']);
 });
 
-test('blank and failed tracker rows carry no clock; a dated step is past due, due next or scheduled', () => {
+test('blank and failed tracker rows carry no clock; a dated step is past due, due next or scheduled — and Mara\'s board line carries none of it', () => {
   const rows = [
     { InitiativeID: 'INIT-008', Status: 'failed', NextActionCycle: '' },
     { InitiativeID: 'INIT-009', Status: 'failed', NextActionCycle: String(CYCLE + 1) },
@@ -948,9 +948,10 @@ test('blank and failed tracker rows carry no clock; a dated step is past due, du
   const seat = directiveRoster(T4_OFFICEMAP).find(s => s.agentDir === 'civic-office-council-d2');
   const lines = seatEvidence(seat, { slice: slice4, cycle: CYCLE, trackerRows: rows, hoodScores: [],
     boardFor: () => rows.map(r => ({ id: r.InitiativeID, status: r.Status })) });
-  assert.match(lines.find(l => l.includes('INIT-008')), /no dated next step/);
-  assert.match(lines.find(l => l.includes('INIT-014')), /PAST DUE/);
-  assert.match(lines.find(l => l.includes('INIT-001')), /due C/);
+  // pipeline.110 Task 11 (builder 2026-12-01 "Agree on Mara"): the next-step clock left her board line
+  assert.strictEqual(lines.length, rows.length);
+  assert.strictEqual(lines.find(l => l.includes('INIT-014')), '- board INIT-014  [—, proposed]');
+  for (const l of lines) assert.doesNotMatch(l, /PAST DUE|due C|scheduled C|next step/);
 });
 
 test('complaint counts are evidence lines, not a rule', () => {
@@ -964,11 +965,12 @@ const BLOCK = (dir, name, extra) => '## ' + name + ' — Role\n\n- **Agent:** `.
 const ND = '## Not directing\n- Synthetic Mayor (Mayor): a quiet week.\n';
 const ROSTER4 = new Set(directiveRoster(T4_OFFICEMAP).map(s => s.agentDir));
 
-test('Silence consequence is optional; Agent, Address, Why, Acceptance are required', () => {
-  const out = filterDirectiveBlocks(BLOCK('civic-office-council-d6', 'D6') + BLOCK('civic-project-oari', 'OARI', '- **Silence consequence:** the briefing slips\n') + BLOCK('civic-office-council-d2', 'D2').replace('- **Acceptance:** an answer\n', '') + ND, ROSTER4);
-  assert.deepStrictEqual(out.blocks.map(b => b.split('\n')[0]), ['## D6 — Role', '## OARI — Role']);
+test('Silence consequence and Acceptance are optional; Agent, Address, Why are required', () => {
+  // pipeline.110 Task 11 (builder 2026-12-01: Acceptance optional)
+  const out = filterDirectiveBlocks(BLOCK('civic-office-council-d6', 'D6') + BLOCK('civic-project-oari', 'OARI', '- **Silence consequence:** the briefing slips\n') + BLOCK('civic-office-council-d2', 'D2').replace('- **Acceptance:** an answer\n', '') + BLOCK('civic-office-mayor', 'Mayor').replace('- **Address:** ask\n', '') + ND, ROSTER4);
+  assert.deepStrictEqual(out.blocks.map(b => b.split('\n')[0]), ['## D6 — Role', '## OARI — Role', '## D2 — Role']);
   assert.strictEqual(out.rejected.length, 1);
-  assert.match(out.rejected[0].why, /missing fields: \*\*Acceptance:\*\*/);
+  assert.match(out.rejected[0].why, /missing fields: \*\*Address:\*\*/);
   assert.ok(out.notDirecting.startsWith('## Not directing'));
 });
 

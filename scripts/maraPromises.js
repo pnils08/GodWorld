@@ -12,16 +12,19 @@ const maraDirective = require('./maraDirective');
 
 const REL = path.join('output', 'mara-directives', 'promises.jsonl');
 const SUNDAY_FIELDS = new Set(['quote', 'fullStatement', 'decision']);
-const TRACKER_FIELDS = ['ImplementationPhase', 'Status', 'NextScheduledAction', 'NextActionCycle'];
-const TERMINAL_STATUS_RE = /^(failed|withdrawn|rejected|expired|cancell?ed|closed|completed)$/i;
+// pipeline.110 Task 11 (builder 2026-12-01, "Agree on Mara"): the next-step prose leaves her evidence; a promise
+// recorded before keeps its NextScheduledAction reading on file, and nothing reads it now.
+const TRACKER_FIELDS = ['ImplementationPhase', 'Status', 'NextActionCycle'];
+// resolved: a motion whose run is over, or one that lapsed off the floor (civicMotionStep_).
+const TERMINAL_STATUS_RE = /^(failed|withdrawn|rejected|expired|cancell?ed|closed|completed|resolved)$/i;
 // Which tracker change supports which status (code M1 review finding 2): the
 // row must have moved since the promise, in the way the status claims.
 //   kept    — ImplementationPhase or Status moved (Status not terminal)
 //   dropped — Status became terminal
-//   changed — the next step was rescheduled (NextActionCycle / NextScheduledAction moved)
+//   changed — the next step was rescheduled (NextActionCycle moved)
 // kept: the work stage moved. Status is the legislative arc and advances on
 // its own from the vote (code re-review finding 1), so it never shows a kept promise.
-const STATUS_FIELDS = { kept: ['ImplementationPhase'], dropped: ['Status'], changed: ['NextActionCycle', 'NextScheduledAction'] };
+const STATUS_FIELDS = { kept: ['ImplementationPhase'], dropped: ['Status'], changed: ['NextActionCycle'] };
 const STATUSES = new Set(['kept', 'dropped', 'changed']);
 const MIN_WORDS = 4;
 
@@ -35,13 +38,29 @@ const slugOf = agentDir => String(agentDir).replace(/^civic-(office|project)-/, 
 function readJson(file) {
   try { return JSON.parse(fs.readFileSync(file, 'utf8')); } catch (e) { return null; }
 }
+// A motion row's Ballots cell, read strictly: blank is no ballots yet; a cell that is not an office -> vote object
+// is unreadable, never an empty roll (agy 2026-12-01 paperwork-feed #4).
+function readBallotCell(cell) {
+  const raw = String(cell == null ? '' : cell).trim();
+  if (!raw) return { ok: true, ballots: {} };
+  let o;
+  try { o = JSON.parse(raw); } catch (e) { return { ok: false, fault: 'the Ballots cell is not JSON' }; }
+  if (!o || typeof o !== 'object' || Array.isArray(o)) return { ok: false, fault: 'the Ballots cell is not an office -> vote object' };
+  return { ok: true, ballots: o };
+}
+// A whole Cycle number off a cell, or null when the cell holds none.
+function cycleCell(v) {
+  const t = norm(v);
+  const n = Number(t);
+  return t !== '' && Number.isInteger(n) ? n : null;
+}
 function readJsonl(file) {
   let text;
   try { text = fs.readFileSync(file, 'utf8'); } catch (e) { if (e.code === 'ENOENT') return []; throw e; }
   return text.split('\n').filter(l => l.trim()).map(l => JSON.parse(l));
 }
 
-// ctx: { root, cycle (the directive Cycle), roster: Set<agentDir>, trackerRows }
+// ctx: { root, cycle (the directive Cycle), roster: Set<agentDir>, trackerRows, officeIds: Map<agentDir, officeId> (motion evidence) }
 // Sources Mara may cite this run: the Cycle's Sunday statements, and the
 // weekday statements of the week before it (datawake records carry the
 // previous Cycle number).
@@ -161,7 +180,35 @@ function validateStatus(input, ctx, record) {
     const badQuote = quoteIn(ev.quote, reply.text);
     if (badQuote) return { ok: false, why: 'quote the words of the reply you rely on — ' + badQuote };
     evidence = { type: 'answer', confrontationId: ev.confrontationId, quote: norm(ev.quote), text: norm(reply.text), basis: 'office-word' };
-  } else return { ok: false, why: 'evidence type must be tracker, statement or answer' };
+  } else if (ev.type === 'ballot' || ev.type === 'motion') {
+    // A motion's own record (agy 2026-12-01 paperwork-feed #4): the fact is checked, the status is hers. Valid on a
+    // row whose Status is terminal — a ballot cast as said on a motion that failed is still the ballot cast.
+    const officeId = ctx.officeIds && ctx.officeIds.get(p.office);
+    if (!officeId) return { ok: false, why: 'the promising office has no office id on the map — motion evidence cannot speak to it' };
+    const id = norm(ev.initiativeId);
+    const row = id ? (ctx.trackerRows || []).find(r => norm(r.InitiativeID) === id) : null;
+    if (!row) return { ok: false, why: 'no tracker row ' + (id || '(none named)') };
+    const proposed = cycleCell(row.ProposedCycle);
+    if (ev.type === 'ballot') {
+      if (p.initiativeId) {
+        if (row.InitiativeID !== p.initiativeId) return { ok: false, why: 'ballot evidence is for another initiative' };
+      } else {
+        if (proposed === null) return { ok: false, why: 'the row\'s ProposedCycle is unreadable — it cannot show the motion came after the promise' };
+        if (proposed < p.cycle) return { ok: false, why: 'that motion was proposed in C' + proposed + ', before the promise (C' + p.cycle + ')' };
+      }
+      const b = readBallotCell(row.Ballots);
+      if (!b.ok) return { ok: false, why: 'the row\'s Ballots are unreadable: ' + b.fault };
+      const cast = norm(b.ballots[officeId]).toUpperCase();
+      if (!cast) return { ok: false, why: 'the office has no ballot on ' + row.InitiativeID };
+      if (cast !== norm(ev.value).toUpperCase()) return { ok: false, why: 'the office\'s ballot on ' + row.InitiativeID + ' is ' + cast + ', not ' + (norm(ev.value) || 'blank') };
+      evidence = { type: 'ballot', initiativeId: row.InitiativeID, office: officeId, value: cast, basis: 'tracker' };
+    } else {
+      if (norm(row.ProposingOffice) !== officeId) return { ok: false, why: 'that motion was brought by another office' };
+      if (proposed === null) return { ok: false, why: 'the row\'s ProposedCycle is unreadable — it cannot show the motion came after the promise' };
+      if (proposed < p.cycle) return { ok: false, why: 'that motion was brought in C' + proposed + ', before the promise (C' + p.cycle + ')' };
+      evidence = { type: 'motion', initiativeId: row.InitiativeID, proposingOffice: officeId, proposedCycle: proposed, basis: 'tracker' };
+    }
+  } else return { ok: false, why: 'evidence type must be tracker, statement, answer, ballot or motion' };
   const eventId = 'S-' + hash([p.promiseId, ctx.cycle, input.status, JSON.stringify(evidence)].join('|'));
   return { ok: true, row: { kind: 'status', eventId, promiseId: p.promiseId, cycle: Number(ctx.cycle), status: input.status, evidence, note: norm(input.note) || null } };
 }
@@ -190,4 +237,4 @@ function appendRows(root, rows) {
   return { written: fresh.map(r => r.eventId), skipped: rows.filter(r => !fresh.includes(r)).map(r => r && r.eventId) };
 }
 
-module.exports = { REL, norm, resolveSource, resolveInitiative, validatePromise, validateStatus, loadRecord, appendRows, slugOf };
+module.exports = { REL, norm, resolveSource, resolveInitiative, validatePromise, validateStatus, loadRecord, appendRows, slugOf, readBallotCell, cycleCell, TERMINAL_STATUS_RE };

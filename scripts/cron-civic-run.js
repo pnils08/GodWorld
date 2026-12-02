@@ -1033,12 +1033,10 @@ function seatEvidence(s, deps) {
       lines.push('- citizen complaints on the record: ' + pool.complaints.length + (pending ? '; ' + pending + ' proposal(s) pending from this office' : ''));
     }
   }
+  // pipeline.110 Task 11: the board line is the row's phase and status; the next-step clock left her material
   const board = deps.boardFor ? deps.boardFor(s) : [];
   for (const b of board) {
-    const row = (deps.trackerRows || []).find(r => r.InitiativeID === b.id);
-    const clock = slice.trackerClock(row, deps.cycle);
-    lines.push('- board ' + b.id + ' ' + (b.name || '') + ' [' + (b.phase || '—') + ', ' + (b.status || '—') + ']' +
-      (clock ? ' next step ' + (clock.state === 'past-due' ? 'PAST DUE (C' + clock.nac + ')' : clock.state === 'due-next' ? 'due C' + clock.nac : 'scheduled C' + clock.nac) : ' — no dated next step'));
+    lines.push('- board ' + b.id + ' ' + (b.name || '') + ' [' + (b.phase || '—') + ', ' + (b.status || '—') + ']');
   }
   return lines;
 }
@@ -1053,15 +1051,175 @@ function prepCalendar(impl, due, on) {
   return { line: next ? 'On the calendar: ' + next + (due ? ' — due THIS cycle.' : '.') : null, suffix: due ? ' — action due this cycle' : '' };
 }
 
-// Block validation: Agent on the roster; Agent, Address, Why, Acceptance
-// required; Silence consequence and Promise optional. The Not directing
-// section is parsed out first and checked on its own.
+// The tracker as she reads it: id, name, phase, status, and Stage where the row has one. No next step, no clock.
+function directiveTrackerLines(rows) {
+  return (rows || []).map(r => '- ' + r.InitiativeID + ' ' + (r.Name || '') + ' [' + (r.ImplementationPhase || '—') + ', ' + (r.Status || '—') +
+    (String(r.Stage == null ? '' : r.Stage).trim() ? ', Stage ' + String(r.Stage).trim() : '') + ']');
+}
+
+// ---- the council floor, as Mara is handed it (pipeline.110 Task 11; builder 2026-12-01 "Agree on Mara", option A) ----
+// Records and plain facts only: each motion's kind and hoods, the nine ballots, VoteCycle, Outcome, the week of its run;
+// the standing things with what the treasury shows they cost; the treasury line; each seat's floor record; the week's
+// proposals. Nothing here says what to ask. A read fault is said as unreadable with its cause, never shown as empty.
+
+// The weekly dump of World_Config's motion keys (dumpBeatTabs.js -> output/beats/Civic_Motion_Config.jsonl). No file or
+// no rows is the plain fact that the floor has no settings (live today); a torn line, or a mold that will not parse
+// while the switch is on, is a fault. lib/civicMolds.loadMoldsFromBeats folds both into null, so it is not used here.
+function readFloorConfig(root) {
+  const file = path.join(root, 'output', 'beats', 'Civic_Motion_Config.jsonl');
+  let text;
+  try { text = fs.readFileSync(file, 'utf8'); }
+  catch (e) { if (e.code === 'ENOENT') return { on: false, cfg: null, rows: 0 }; return { on: false, cfg: null, fault: 'the motion settings file could not be read (' + (e.code || e.message) + ')' }; }
+  const rows = [];
+  let torn = 0;
+  for (const l of text.split('\n')) { if (!l.trim()) continue; try { rows.push(JSON.parse(l)); } catch (_) { torn++; } }
+  if (torn) return { on: false, cfg: null, fault: torn + ' line(s) of the motion settings file could not be parsed' };
+  if (!rows.length) return { on: false, cfg: null, rows: 0 };
+  const sw = rows.find(r => r && String(r.Key == null ? '' : r.Key).trim() === 'civicMotionsOn');
+  const switchOn = !!sw && Number(sw.Value) === 1;
+  let cfg = null, moldFault = null;
+  try { cfg = require('../lib/civicMolds').moldsFromConfigRows(rows); } catch (e) { moldFault = e.message; }
+  if (switchOn && moldFault) return { on: false, cfg: null, fault: 'the motion settings are unparseable: ' + moldFault };
+  return { on: switchOn && !!cfg && Object.keys(cfg.molds).length > 0, cfg, rows: rows.length, moldFault };
+}
+
+// The week's propose moves, every status, off the move record. loadMoveLedgerFolded skips a torn line; the torn count
+// is read here so a damaged record is said, not passed over.
+function weekProposalsRead(root, week) {
+  const file = path.join(root, 'output', 'cron-civic', 'moves', 'moves_c' + week + '.jsonl');
+  let text;
+  try { text = fs.readFileSync(file, 'utf8'); }
+  catch (e) { if (e.code === 'ENOENT') return { week, list: [], none: true }; return { week, list: [], fault: 'the week\'s move record could not be read (' + (e.code || e.message) + ')' }; }
+  let torn = 0;
+  for (const l of text.split('\n')) { if (!l.trim()) continue; try { JSON.parse(l); } catch (_) { torn++; } }
+  const folded = loadMoveLedgerFolded(root, week);
+  const list = folded ? [...folded.values()].filter(m => m && m.type === 'propose') : [];
+  return { week, list, fault: torn ? torn + ' line(s) of the week\'s move record could not be parsed' : null };
+}
+
+// PURE. o: { cycle, trackerRows, floor: readFloorConfig(), treasury: { rows|null, fault }, seats: [{ officeId, holder }]
+// (the nine, D1..D9), proposals: weekProposalsRead(), holderOf: agentDir -> holder }. -> { lines, unreadable }
+function councilFloorLines(o) {
+  const cm = require('../lib/civicMolds');
+  const mp = require('./maraPromises');
+  const str = v => String(v == null ? '' : v).trim();
+  const low = v => str(v).toLowerCase();
+  const cycle = Number(o.cycle);
+  const rows = o.trackerRows || [];
+  const floor = o.floor || {};
+  const cfg = floor.cfg || null;
+  const seats = o.seats || [];
+  const lines = [], unreadable = [];
+  const motions = rows.filter(r => low(r.Type) === 'motion');
+  const motionCols = rows.some(r => 'Ballots' in r && 'Mold' in r);
+  const parsed = new Map(motions.map(r => [r, mp.readBallotCell(r.Ballots)]));
+
+  if (floor.fault) { lines.push('The council floor\'s settings are unreadable: ' + floor.fault + '.'); unreadable.push('council floor settings: ' + floor.fault); }
+  if (!motions.length) {
+    // with the settings unreadable, whether the floor is open is not known: only the tracker's own fact is said
+    if (floor.fault) lines.push('No motion row is on the tracker.');
+    else if (!floor.on || !motionCols) lines.push('The council floor is not open: no motion has been brought or voted.');
+    else lines.push('The council floor is open; no motion has been brought yet. ' + cfg.votesNeeded + ' YES votes of nine pass a motion.');
+  } else {
+    if (!floor.fault) lines.push(floor.on ? 'The council floor is open. ' + cfg.votesNeeded + ' YES votes of nine pass a motion.' : 'The council floor is not open this week.');
+    lines.push('', 'Motions:');
+    for (const r of motions) {
+      const kind = low(r.Mold);
+      const mold = cfg && cfg.molds[kind] ? cfg.molds[kind] : null;
+      const vc = mp.cycleCell(r.VoteCycle);
+      const st = low(r.Status);
+      let run = '';
+      // the engine's arithmetic (planMotionEffect_): its run lands on the fires VoteCycle+1 .. VoteCycle+run
+      if (mold && vc !== null && (st === 'passed' || st === 'failed') && str(r.Stage) !== 'Standing') {
+        const age = cycle - vc;
+        if (age >= 1 && age <= mold.run) run = '; Cycle ' + age + ' of its ' + mold.run + '-Cycle run';
+      }
+      lines.push('- ' + str(r.InitiativeID) + ' "' + str(r.Name) + '": kind ' + (kind || '—') +
+        (mold ? ' (' + cm.money(mold.cost) + ' from the treasury, runs ' + mold.run + ' Cycle' + (mold.run === 1 ? '' : 's') + ')' : '') +
+        ', for ' + (str(r.AffectedNeighborhoods) || '—') + '; brought by ' + (str(r.Proposer) || '—') + ' (' + (str(r.ProposingOffice) || '—') + ')' +
+        (str(r.ProposedCycle) ? ' in C' + str(r.ProposedCycle) : '') + '; Status ' + (str(r.Status) || '—') +
+        (str(r.Stage) ? ', Stage ' + str(r.Stage) : '') + '; VoteCycle ' + (vc !== null ? 'C' + vc : 'not dated') +
+        '; Outcome ' + (str(r.Outcome) || '—') + run);
+      const b = parsed.get(r);
+      if (!b.ok) { lines.push('  Ballots: unreadable (' + b.fault + ')'); unreadable.push(str(r.InitiativeID) + ' ballots: ' + b.fault); }
+      else lines.push('  Ballots: ' + seats.map(seat => seat.officeId.replace('COUNCIL-', '') + ' ' + (str(b.ballots[seat.officeId]).toUpperCase() || 'none recorded')).join(', '));
+    }
+  }
+
+  // the standing things: a row the engine stood up (Stage Standing); what it costs is what the treasury shows paid for it
+  const standing = rows.filter(r => str(r.Stage) === 'Standing');
+  const tr = o.treasury || {};
+  lines.push('', 'Standing in the city:');
+  if (!standing.length) lines.push('none');
+  for (const r of standing) {
+    const id = str(r.InitiativeID);
+    let cost;
+    if (tr.fault) cost = 'unreadable (' + tr.fault + ')';
+    else if (!tr.rows) cost = 'the treasury is not on file';
+    else {
+      const exp = tr.rows.filter(t => str(t.Entry).toUpperCase() === 'EXPENSE' && str(t.Counterparty) === id);
+      const last = exp.reduce((m, t) => Math.max(m, Number(t.Cycle) || 0), 0);
+      const paid = exp.filter(t => (Number(t.Cycle) || 0) === last).reduce((a, t) => a + Math.abs(Number(String(t.Amount).replace(/[$,\s]/g, '')) || 0), 0);
+      cost = exp.length ? 'the city paid ' + cm.money(paid) + ' toward it in Cycle ' + last + ' (City_Treasury)' : 'no upkeep line on the treasury for it';
+    }
+    lines.push('- ' + id + ' "' + str(r.Name) + '" in ' + (str(r.AffectedNeighborhoods) || '—') + (str(r.BizID) ? ', stands as ' + str(r.BizID) : '') + '; running cost: ' + cost);
+  }
+
+  // the treasury line: the balance and what the motions waiting on a vote would cost
+  lines.push('');
+  if (tr.fault) { lines.push('City treasury: unreadable (' + tr.fault + ').'); unreadable.push('City_Treasury: ' + tr.fault); }
+  else if (!tr.rows) lines.push('City treasury: not on file.');
+  else {
+    const waiting = motions.filter(r => ['proposed', 'pending-vote'].includes(low(r.Status)));
+    const floorCost = cfg ? waiting.reduce((a, r) => a + (cfg.molds[low(r.Mold)] ? cfg.molds[low(r.Mold)].cost : 0), 0) : 0;
+    lines.push(cm.treasuryLine(tr.rows, floorCost) || 'City treasury: no balance on the treasury.');
+  }
+
+  // each seat's floor record, counts with the ids
+  if (motions.length) {
+    lines.push('', 'Each seat\'s floor record:');
+    for (const seat of seats) {
+      const brought = motions.filter(r => str(r.ProposingOffice) === seat.officeId).map(r => str(r.InitiativeID));
+      const cast = [], noCall = [], torn = [];
+      for (const r of motions) {
+        const b = parsed.get(r);
+        if (!b.ok) { torn.push(str(r.InitiativeID)); continue; }
+        const v = str(b.ballots[seat.officeId]).toUpperCase();
+        if (v === 'NO-CALL') noCall.push(str(r.InitiativeID));
+        else if (v) cast.push(str(r.InitiativeID) + ' ' + v);
+      }
+      const n = xs => xs.length + (xs.length ? ' (' + xs.join(', ') + ')' : '');
+      lines.push('- ' + seat.officeId + (seat.holder ? ' ' + seat.holder : '') + ': motions brought ' + n(brought) + '; ballots cast ' + n(cast) + '; no-calls ' + n(noCall) +
+        (torn.length ? '; ballots unreadable on ' + torn.join(', ') : ''));
+    }
+  }
+
+  // this week's proposals, motion proposals among them, each with where it stands on the move record
+  const pr = o.proposals || { list: [] };
+  lines.push('', 'Proposals filed in the C' + pr.week + ' week:');
+  if (pr.fault) { lines.push('(' + pr.fault + ')'); unreadable.push('move record: ' + pr.fault); }
+  if (pr.none) lines.push('no move record on file for that week');
+  else if (!pr.list.length && !pr.fault) lines.push('none');
+  for (const m of pr.list) {
+    const pl = m.payload || {};
+    const hoods = Array.isArray(pl.hoods) && pl.hoods.length ? pl.hoods.join(', ') : str(pl.reach);
+    lines.push('- ' + str(m.agentDir) + (o.holderOf && o.holderOf(m.agentDir) ? ' (' + o.holderOf(m.agentDir) + ')' : '') + ': "' + str(pl.title) + '" — ' +
+      (str(pl.category) || '—') + (hoods ? ', ' + hoods : '') + (str(pl.budget) ? ', ' + str(pl.budget) : '') + '; ' + (str(m.status) || 'pending') +
+      (str(m.detail) ? ' (' + str(m.detail) + ')' : ''));
+  }
+  return { lines, unreadable };
+}
+
+// Block validation: Agent on the roster; Agent, Address, Why required;
+// Acceptance, Silence consequence and Promise optional (pipeline.110 Task 11,
+// builder 2026-12-01 "Agree on Mara"). The Not directing section is parsed
+// out first and checked on its own.
 function filterDirectiveBlocks(text, rosterDirs, opts) {
   const known = rosterDirs instanceof Set ? rosterDirs : new Set(rosterDirs);
   // At most one block per roster office (a second is rejected below).
   const max = (opts && opts.max) || known.size;
   const split = maraDirective.splitDirective(text);
-  const FIELDS = ['Address', 'Why', 'Acceptance'];
+  const FIELDS = ['Address', 'Why'];
   const fieldValue = (b, f) => ((b.match(new RegExp('\\*\\*' + f + ':\\*\\*[ \\t]*([^\\n]*)')) || [])[1] || '').trim();
   const knownPromises = opts && opts.knownPromiseIds;
   const rejected = [];
@@ -1103,12 +1261,10 @@ const DIRECTIVE_BRIEF = [
   '  an opening, a change); what is the office doing about it, if anything?',
   '- a record question: a reading in its district keeps repeating or looks off; what does the',
   '  office see?',
-  '- a past-due step: an initiative\'s dated next step on the tracker has passed.',
   '',
   'Most of this city is doing well. A quiet week with nothing to ask is a real result, and so is',
   'an office you leave alone. A program that sits in one phase for a while has not missed',
-  'anything — its deadline is the date of its next step on the tracker. Do not invent urgency,',
-  'defaults or legal consequences; say only what the record shows.',
+  'anything. Do not invent urgency, defaults or legal consequences; say only what the record shows.',
   '',
   'One block per office you address, exactly this shape:',
   '',
@@ -1117,7 +1273,7 @@ const DIRECTIVE_BRIEF = [
   '- **Agent:** `.claude/agents/<seat>/`  (routing line — copy the seat id exactly as listed for that person)',
   '- **Address:** one sentence — your question or request, plainly',
   '- **Why:** what you saw, with the Cycle and where it came from',
-  '- **Acceptance:** what a full answer would show',
+  '- **Acceptance:** (optional — what a full answer would show)',
   '- **Promise:** P-…  (only when the block puts a recorded promise in front of the office)',
   '- **Silence consequence:** (optional — only when something real depends on the answer)',
   '',
@@ -1140,7 +1296,7 @@ const PROMISE_TOOL = { type: 'function', function: { name: 'promise_record', des
   said: { type: 'string', description: 'for action=promise: the exact words of the promise, copied from that field' },
   promiseId: { type: 'string', description: 'for action=status' },
   status: { type: 'string', enum: ['kept', 'dropped', 'changed'] },
-  evidence: { type: 'object', description: 'for action=status: {type:"tracker", initiativeId, field, value} (kept: ImplementationPhase moved; dropped: a final Status; changed: NextActionCycle or NextScheduledAction) | {type:"statement", source:{…as above}, quote} | {type:"answer", confrontationId, quote}. A statement or answer close is your reading of the office\'s own words: quote the words you rely on; the record shows it was closed on the office\'s word.' },
+  evidence: { type: 'object', description: 'for action=status: {type:"tracker", initiativeId, field, value} (kept: ImplementationPhase moved; dropped: a final Status; changed: NextActionCycle) | {type:"statement", source:{…as above}, quote} | {type:"answer", confrontationId, quote} | {type:"ballot", initiativeId, value} (the office\'s own entry in that motion row\'s Ballots) | {type:"motion", initiativeId} (a motion row this office brought at or after the promise\'s Cycle). A ballot or motion close checks only the fact on the row; kept, dropped or changed is yours. A statement or answer close is your reading of the office\'s own words: quote the words you rely on; the record shows it was closed on the office\'s word.' },
   note: { type: 'string' },
 }, required: ['action'] } } };
 
@@ -1289,7 +1445,10 @@ function runEntryText(cycle, blocks, notDirecting, openPromises, closed) {
   if (notDirecting) lines.push(notDirecting.replace(/^## Not directing\s*/i, 'Not directing:\n'));
   for (const c of closed || []) {
     const e = c.status.evidence || {};
-    const how = e.basis === 'office-word' ? 'on the office\'s word: "' + e.quote + '"' : e.field + ' moved from ' + (e.before || 'blank') + ' to ' + e.value;
+    const how = e.basis === 'office-word' ? 'on the office\'s word: "' + e.quote + '"'
+      : e.type === 'ballot' ? 'its ballot on ' + e.initiativeId + ' is ' + e.value
+      : e.type === 'motion' ? 'it brought ' + e.initiativeId + ' in C' + e.proposedCycle
+      : e.field + ' moved from ' + (e.before || 'blank') + ' to ' + e.value;
     lines.push('Closed ' + c.promise.office.replace(/^civic-(office|project)-/, '') + ' "' + c.promise.said + '" as ' + c.status.status + ', ' + how + '.');
   }
   if (openPromises.length) lines.push('Open promises she is watching: ' + openPromises.map(p => p.office.replace(/^civic-(office|project)-/, '') + ' "' + p.said + '"').join('; '));
@@ -1356,22 +1515,63 @@ async function resumeDirectiveCommit(cycle, opts) {
   return manifest;
 }
 
+// pipeline.110 Task 11 — where a directive run writes. Live: the AUTO file and staged writes under
+// output/mara-directives/, the manifest (and a failed run's raw text and attempts) under output/cron-civic/ — what the
+// seats, the prep and the tick read this week. A trial (--dry-commit --trial) writes every one of them under
+// output/engine-sheet/mara-trial/ and nothing under either live directory.
+const MARA_TRIAL_DIR = path.join('output', 'engine-sheet', 'mara-trial');
+function directivePaths(root, cycle, trial) {
+  const outDir = trial ? path.join(root, MARA_TRIAL_DIR) : path.join(root, 'output', 'mara-directives');
+  const civicDir = trial ? outDir : path.join(root, 'output', 'cron-civic');
+  return {
+    trial: !!trial, outDir, civicDir,
+    outPath: path.join(outDir, 'mara_directive_c' + cycle + '_AUTO.txt'),
+    stagedPath: path.join(outDir, 'staged_c' + cycle + '.json'),
+    manifestPath: path.join(civicDir, 'directive_c' + cycle + '.json'),
+    rawPath: path.join(civicDir, 'directive_c' + cycle + '.raw.txt'),
+    attemptsPath: path.join(civicDir, 'directive_attempts_c' + cycle + '.json'),
+  };
+}
+// The run's flags. --trial is valid only on the directive stage together with --dry-commit (a trial commits nothing
+// and writes nothing live); any other use is an input error and the run does not start.
+function directiveRunFlags(argv, stage) {
+  const dryCommit = argv.includes('--dry-commit');
+  const trial = argv.includes('--trial');
+  let problem = null;
+  if (trial && stage !== 'directive') problem = 'input error: --trial runs only with --stage=directive (another stage would write live before the directive)';
+  else if (trial && !dryCommit) problem = 'input error: --trial runs only together with --dry-commit';
+  return { dryCommit, trial, problem };
+}
+// The three writes of a directive run, to the paths given (directivePaths).
+function writeDirectiveOutputs(paths, text, staged, manifest) {
+  fs.mkdirSync(paths.outDir, { recursive: true });
+  fs.writeFileSync(paths.outPath, text);
+  fs.writeFileSync(paths.stagedPath, JSON.stringify(staged, null, 2));
+  fs.mkdirSync(paths.civicDir, { recursive: true });
+  fs.writeFileSync(paths.manifestPath, JSON.stringify(manifest, null, 2));
+}
+
 async function runDirective() {
   const cycle = arg('--cycle', null) || detectCycle();
-  const DRY_COMMIT = process.argv.includes('--dry-commit');
-  console.log('Civic DIRECTIVE — c' + cycle + (DRY_COMMIT ? ' (dry commit — no memory or promise writes)' : ''));
+  const flags = directiveRunFlags(process.argv, 'directive');
+  if (flags.problem) { console.error(flags.problem); process.exit(2); }
+  const DRY_COMMIT = flags.dryCommit;
+  const TRIAL = flags.trial;
+  console.log('Civic DIRECTIVE — c' + cycle + (DRY_COMMIT ? ' (dry commit — no memory or promise writes)' : '') +
+    (TRIAL ? ' (trial — written under ' + MARA_TRIAL_DIR + ', nothing live)' : ''));
   console.log('===================================');
 
   const officeMap = mustJson(path.join(ROOT, 'scripts', 'civic-office-map.json'), 'office map');
   const summaryMd = mustRead(path.join(ROOT, 'output', 'world_summary_c' + cycle + '.md'), 'run /build-world-summary first');
   const audit = mustJson(path.join(ROOT, 'output', 'engine_audit_c' + cycle + '.json'), 'run /engine-review first');
   const tracker = trackerSnapshot.loadOrRebuild(cycle);
-  const outDir = path.join(ROOT, 'output', 'mara-directives');
-  const stagedPath = path.join(outDir, 'staged_c' + cycle + '.json');
+  const paths = directivePaths(ROOT, cycle, TRIAL);
+  const outDir = paths.outDir;
+  const stagedPath = paths.stagedPath;
 
   // Resume a partial commit (re-review finding 4): the directive is written;
   // only the missing writes are redone, from what was staged.
-  const manifestPath = path.join(CIVIC, 'directive_c' + cycle + '.json');
+  const manifestPath = paths.manifestPath;
   const priorManifest = readJson(manifestPath);
   if (!DRY_COMMIT && priorManifest && priorManifest.commit === 'partial') {
     const r = await resumeDirectiveCommit(cycle);
@@ -1410,12 +1610,10 @@ async function runDirective() {
   if (trackerRows === null) throw new Error('Directive board unavailable: Initiative_Tracker dump absent');
   const roster = directiveRoster(officeMap);
   const rosterDirs = new Set(roster.map(s => s.agentDir));
-  const pendingProposals = (function () {
-    const folded = loadMoveLedgerFolded(ROOT, moveWeekForClose(cycle));
-    if (!folded) return [];
-    const isMotion = motionProposalTest(ROOT);
-    return [...folded.values()].filter(m => m.status === 'pending' && m.type === 'propose' && !isMotion(m));
-  })();
+  // pipeline.110 Task 11: motion proposals are in her view, counted as proposals (a minted one is 'floor' on the
+  // record, not pending — it is listed with its status under the council floor)
+  const weekProposals = weekProposalsRead(ROOT, moveWeekForClose(cycle));
+  const pendingProposals = weekProposals.list.filter(m => m.status === 'pending');
   const dirForSlug = slug => String(slug).indexOf('mayor') === 0 ? 'civic-office-mayor'
     : LAYER3_DIRS.has('civic-project-' + String(slug).replace(/_/g, '-')) ? 'civic-project-' + String(slug).replace(/_/g, '-')
     : 'civic-office-' + String(slug).replace(/_/g, '-');
@@ -1431,17 +1629,25 @@ async function runDirective() {
   const promises = require('./maraPromises');
   const record = promises.loadRecord(ROOT);
   const material = directiveMaterial(cycle, { root: ROOT, roster: rosterDirs });
-  const promiseCtx = { root: ROOT, cycle: Number(cycle), roster: rosterDirs, trackerRows, answers: material.answers };
+  // officeIds: a motion's Ballots and ProposingOffice name the office id, a promise its seat dir
+  const officeIds = new Map(roster.filter(s => s.office && s.office.officeId).map(s => [s.agentDir, String(s.office.officeId)]));
+  const promiseCtx = { root: ROOT, cycle: Number(cycle), roster: rosterDirs, trackerRows, answers: material.answers, officeIds };
+
+  // the council floor: settings off the weekly dump, the treasury off the dump, the nine seats off the office map
+  let treasury;
+  try { treasury = { rows: slice.readJsonl(path.join(ROOT, 'output', 'beats', 'City_Treasury.jsonl')), fault: null }; }
+  catch (e) { treasury = { rows: null, fault: 'City_Treasury.jsonl could not be read (' + e.message + ')' }; }
+  const floorSeats = (officeMap.offices || []).filter(o => /^COUNCIL-D[1-9]$/.test(String(o.officeId || '')))
+    .sort((a, b) => String(a.officeId).localeCompare(String(b.officeId))).map(o => ({ officeId: String(o.officeId), holder: o.holder || '' }));
+  const holderOf = dir => { const s = roster.find(x => x.agentDir === dir); return s ? s.holder : ''; };
+  const floorView = councilFloorLines({ cycle, trackerRows, floor: readFloorConfig(ROOT), treasury, seats: floorSeats, proposals: weekProposals, holderOf });
+  if (floorView.unreadable.length) log('directive: the council floor holds unreadable parts — ' + floorView.unreadable.join('; '));
 
   const highs = audit.patterns.filter(p => p.severity === 'high' && !isOneWeekDecay(p, cycle))
     .map(p => '- [' + p.type + '] ' + ((p.affectedEntities || {}).neighborhoods || []).join(', ') +
       ((p.affectedEntities || {}).initiatives || []).map(i => ' ' + i).join('') +
       ' — evidence: ' + JSON.stringify((p.evidence || {}).fields || {}));
-  const trackerLines = trackerRows.map(r => {
-    const clock = slice.trackerClock(r, cycle);
-    return '- ' + r.InitiativeID + ' ' + (r.Name || '') + ' [' + (r.ImplementationPhase || '—') + ', ' + (r.Status || '—') + '] next: ' +
-      (r.NextScheduledAction || '—') + ' (' + (clock ? (clock.state === 'past-due' ? 'PAST DUE, C' : clock.state === 'due-next' ? 'due C' : 'scheduled C') + clock.nac : 'no dated step') + ')';
-  });
+  const trackerLines = directiveTrackerLines(trackerRows);
   const promiseLines = record.open.map(p => '- ' + p.promiseId + ' — ' + p.office + ' (C' + p.cycle + ', ' + p.source + (p.initiativeId ? ', ' + p.initiativeId : '') + '): "' + p.said + '"');
   const answerLines = material.answers.map(a => '- ' + a.confrontationId + ' (' + a.via + '): ' + a.text);
 
@@ -1475,6 +1681,9 @@ async function runDirective() {
     '=== INITIATIVE TRACKER (live) ===',
     ...trackerLines,
     '',
+    '=== THE COUNCIL FLOOR ===',
+    ...floorView.lines,
+    '',
     '=== CIVIS SYSTEMS HIGH READINGS (' + highs.length + ') — a reading, not a demand ===',   // pipeline.115
     ...highs,
     '',
@@ -1486,8 +1695,7 @@ async function runDirective() {
 
   const dw = require('./cron-desk-writer');
   const writeOutputs = (result, model, usage, attempts, staged, note) => {
-    fs.mkdirSync(outDir, { recursive: true });
-    const outPath = path.join(outDir, 'mara_directive_c' + cycle + '_AUTO.txt');
+    const outPath = paths.outPath;
     const canonHeader = [
       '# C' + cycle + ' Voice Directives — Mara Vance (AUTO)', '',
       '**Cycle:** ' + cycle,
@@ -1499,9 +1707,6 @@ async function runDirective() {
     // an attempt with no block and no valid section never reaches here.
     const body = (result.blocks.length ? result.blocks.map(b => b.replace(/\s*$/, '')).join('\n') + '\n' : '') +
       (result.notDirecting ? (result.blocks.length ? '\n' : '') + result.notDirecting.replace(/\s*$/, '') + '\n' : '');
-    fs.writeFileSync(outPath, canonHeader + body);
-    fs.writeFileSync(stagedPath, JSON.stringify(staged, null, 2));
-    fs.mkdirSync(CIVIC, { recursive: true });
     const manifest = {
       stage: 'directive', cycle: Number(cycle), model, mayorModel, roster: [...rosterDirs],
       blocks: result.blocks.map(b => ({ head: (b.split('\n')[0] || '').replace(/^## /, '').slice(0, 100), agentDir: maraDirective.agentDirOf(b), promises: maraDirective.promiseIdsIn(b) })),
@@ -1510,10 +1715,10 @@ async function runDirective() {
       promises: { staged: staged.promises.length, statuses: staged.statuses.length, rejected: staged.rejectedPromises },
       memoryReads: staged.memoryReads, notes: staged.notes.length,
       toolCalls: staged.trace, usage, attempts, note: note || null,
-      commit: DRY_COMMIT ? 'dry' : 'pending',
+      commit: DRY_COMMIT ? 'dry' : 'pending', trial: TRIAL,
       directive: path.relative(ROOT, outPath), staged: path.relative(ROOT, stagedPath), ranAt: new Date().toISOString(),
     };
-    fs.writeFileSync(manifestPath, JSON.stringify(manifest, null, 2));
+    writeDirectiveOutputs(paths, canonHeader + body, staged, manifest);
     return { manifest, outPath };
   };
 
@@ -1548,8 +1753,8 @@ async function runDirective() {
         winner = { result, staged, model: step.model, usage, text };
         break;
       }
-      fs.mkdirSync(CIVIC, { recursive: true });
-      fs.writeFileSync(path.join(CIVIC, 'directive_c' + cycle + '.raw.txt'), text || '');
+      fs.mkdirSync(paths.civicDir, { recursive: true });
+      fs.writeFileSync(paths.rawPath, text || '');
       log('attempt with ' + step.model + ' gave no valid block and no Not directing section (' + result.rejected.length + ' rejected' + (result.notDirectingProblem ? '; ' + result.notDirectingProblem : '') + ')');
     } catch (e) {
       attempts.push({ model: step.model, tools: step.tools, error: e.message });
@@ -1557,9 +1762,9 @@ async function runDirective() {
     }
   }
   if (!winner) {
-    console.error('HALT: no directive attempt produced a valid block or a Not directing section. Raw output kept at output/cron-civic/directive_c' + cycle + '.raw.txt');
-    fs.mkdirSync(CIVIC, { recursive: true });
-    fs.writeFileSync(path.join(CIVIC, 'directive_attempts_c' + cycle + '.json'), JSON.stringify(attempts, null, 2));
+    console.error('HALT: no directive attempt produced a valid block or a Not directing section. Raw output kept at ' + path.relative(ROOT, paths.rawPath));
+    fs.mkdirSync(paths.civicDir, { recursive: true });
+    fs.writeFileSync(paths.attemptsPath, JSON.stringify(attempts, null, 2));
     process.exit(1);
   }
 
@@ -5007,6 +5212,9 @@ if (require.main === module) {
     console.error('[civic] unknown or missing --stage (built so far: ' + Object.keys(STAGES).join(', ') + ')');
     process.exit(1);
   }
+  // pipeline.110 Task 11: a trial is the directive stage alone, dry-committed — refused before any stage starts
+  const startFlags = directiveRunFlags(process.argv, STAGE);
+  if (startFlags.problem) { console.error('[civic] ' + startFlags.problem); process.exit(2); }
   // engine.347 Task 5: any stage that ends normally lands what is queued — its own words and anything a stage
   // that does not flush left behind. The tick makes no model call and status writes nothing, so neither flushes;
   // the weekday stage has flushed already (a second pass would spend a retry on the same failure).
@@ -5038,4 +5246,6 @@ module.exports = { callOpenRouter, readPersonaDir,   // civic.51 — the floor a
   BATCH_PROFILES, batchEligible, batchManifestPath, loadBatchManifest, batchInFlightSlugs,
   hearingSeatPrompt, batchSubmitHearing, batchCollectHearing,
   // civic.39 Task 4 — directive from close output
-  prepCalendar, PREP_CALENDAR_ON, directiveRoster, seatEvidence, filterDirectiveBlocks, directiveMaterial, commitDirectiveWrites, maraToolExecutor, maraProjectAsk, maraAnswerCheck, maraOnlyCheck, maraOnlyContract, noTrackerChangeCheck, resumeDirectiveCommit, renderSunday, renderWeekday, runEntryText, DIRECTIVE_MODEL, DIRECTIVE_BRIEF };
+  prepCalendar, PREP_CALENDAR_ON, directiveRoster, seatEvidence, filterDirectiveBlocks, directiveMaterial,
+  // pipeline.110 Task 11 — her tracker lines, the council floor she is handed, and the trial path
+  directiveTrackerLines, councilFloorLines, readFloorConfig, weekProposalsRead, directivePaths, directiveRunFlags, writeDirectiveOutputs, MARA_TRIAL_DIR, commitDirectiveWrites, maraToolExecutor, maraProjectAsk, maraAnswerCheck, maraOnlyCheck, maraOnlyContract, noTrackerChangeCheck, resumeDirectiveCommit, renderSunday, renderWeekday, runEntryText, DIRECTIVE_MODEL, DIRECTIVE_BRIEF };

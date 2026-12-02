@@ -296,3 +296,238 @@ test('her memory is her own page, and a desk record never poses as her own words
     assert.match((await memory.upsert('cp-POP-00507-x', 'text', {})).why, /its own type/);
   } finally { if (was === undefined) delete process.env.SUPERMEMORY_CC_API_KEY; else process.env.SUPERMEMORY_CC_API_KEY = was; }
 });
+
+// ── pipeline.110 Task 11 — Mara is handed the council floor; the filing-deadline frame leaves her ────────────────
+// (builder 2026-12-01: "Agree on Mara". Synthetic fixtures only.)
+const SEATS9 = [1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => ({ officeId: 'COUNCIL-D' + n, holder: 'Seat ' + n }));
+const MOLD_ROWS = [
+  { Key: 'civicMotionsOn', Value: '1' }, { Key: 'civicMoldFailFactor', Value: '-0.5' }, { Key: 'civicMotionVotesNeeded', Value: '5' },
+  { Key: 'civicMotionFloorCycles', Value: '3' }, { Key: 'civicMold_clinic', Value: 'cost=15000000;run=10;sentiment=0.1;health=0.2' },
+];
+const ballotCell = o => JSON.stringify(Object.fromEntries(SEATS9.map(s => [s.officeId, o[s.officeId] || 'NO-CALL'])));
+const MOTION = { InitiativeID: 'INIT-920', Name: 'Synthetic Clinic', Type: 'motion', Status: 'failed', Mold: 'clinic', AffectedNeighborhoods: 'Synthwood, Testvale',
+  Proposer: 'Seat 5', ProposingOffice: 'COUNCIL-D5', ProposedCycle: '998', VoteCycle: '999', Outcome: 'FAILED', Stage: '',
+  Ballots: ballotCell({ 'COUNCIL-D1': 'YES', 'COUNCIL-D2': 'NO', 'COUNCIL-D3': 'NO', 'COUNCIL-D4': 'ABSTAIN', 'COUNCIL-D5': 'YES', 'COUNCIL-D6': 'NO', 'COUNCIL-D7': 'NO', 'COUNCIL-D8': 'YES' }),
+  NextScheduledAction: 'file the paperwork with the clerk', NextActionCycle: '1000' };
+const OLDROW = { InitiativeID: 'INIT-901', Name: 'Synthetic Program', Type: 'vote', Status: 'passed', Stage: 'Standing', ImplementationPhase: 'operational',
+  AffectedNeighborhoods: 'Synthwood', NextScheduledAction: 'publish the gap analysis', NextActionCycle: '990', Ballots: '', Mold: '' };
+const floorIn = (extra) => Object.assign({ cycle: 1000, trackerRows: [MOTION, OLDROW], floor: { on: true, cfg: require('../lib/civicMolds').moldsFromConfigRows(MOLD_ROWS) },
+  treasury: { rows: [{ Cycle: '999', Entry: 'REVENUE', Amount: '1000', Counterparty: 'x', BalanceAfter: '50000000' }] }, seats: SEATS9,
+  proposals: { week: 999, list: [
+    { moveId: 'm1', type: 'propose', agentDir: 'civic-office-council-d5', status: 'floor', detail: 'on the council floor as INIT-921, vote at C1001', payload: { title: 'A park', category: 'park', hoods: ['Synthwood'] } },
+    { moveId: 'm2', type: 'propose', agentDir: 'civic-office-council-d2', status: 'pending', payload: { title: 'A fair', category: 'events', reach: 'district', budget: '$1M' } }] } }, extra || {});
+
+test('her brief holds no past-due question and no tracker deadline; Acceptance is optional in the block shape', () => {
+  assert.doesNotMatch(run.DIRECTIVE_BRIEF, /past-due/i);
+  assert.doesNotMatch(run.DIRECTIVE_BRIEF, /next step on the tracker/i);
+  assert.match(run.DIRECTIVE_BRIEF, /A program that sits in one phase for a while has not missed\s+anything\./);
+  assert.match(run.DIRECTIVE_BRIEF, /\*\*Acceptance:\*\* \(optional/);
+  assert.match(run.DIRECTIVE_BRIEF, /\*\*Silence consequence:\*\* \(optional/);
+  for (const w of ['motion', 'ballot', 'vote']) assert.doesNotMatch(run.DIRECTIVE_BRIEF, new RegExp('\\b' + w, 'i'), 'no guidance about motions or votes in her brief');
+});
+
+test('a block with no Acceptance passes; the Why-Cycle check still refuses', () => {
+  const roster = new Set(['civic-office-mayor']);
+  const B = (why) => '## A — Mayor\n\n- **Agent:** `.claude/agents/civic-office-mayor/`\n- **Address:** ask\n- **Why:** ' + why + '\n';
+  assert.equal(run.filterDirectiveBlocks(B('C999 gavel'), roster, {}).blocks.length, 1);
+  assert.match(run.filterDirectiveBlocks(B('the gavel'), roster, {}).rejected[0].why, /cites no Cycle/);
+  // the older five-field fixtures still parse
+  assert.equal(md.splitDirective(OLD).blocks.length, 2);
+});
+
+test('her tracker lines hold id, name, phase, status and Stage — no next step, no clock', () => {
+  const lines = run.directiveTrackerLines([OLDROW, { InitiativeID: 'INIT-902', Name: 'Plain', ImplementationPhase: 'announced', Status: 'proposed', NextActionCycle: '980' }]);
+  assert.deepEqual(lines, ['- INIT-901 Synthetic Program [operational, passed, Stage Standing]', '- INIT-902 Plain [announced, proposed]']);
+  for (const l of lines) assert.doesNotMatch(l, /NextScheduledAction|PAST DUE|due C|scheduled C|gap analysis|next/);
+  const src = fs.readFileSync(path.join(__dirname, 'cron-civic-run.js'), 'utf8');
+  const runDir = src.slice(src.indexOf('async function runDirective'), src.indexOf('// Task 2.3 — cascade stages'));
+  assert.doesNotMatch(runDir, /NextScheduledAction|PAST DUE/, 'nothing in her run reads the next-step prose or prints the clock');
+  assert.doesNotMatch(run.seatEvidence.toString(), /trackerClock|PAST DUE/);
+});
+
+test('the council floor: each motion prints its kind, hoods, nine ballots, VoteCycle, Outcome and the week of its run', () => {
+  const v = run.councilFloorLines(floorIn());
+  const t = v.lines.join('\n');
+  assert.deepEqual(v.unreadable, []);
+  assert.match(t, /The council floor is open\. 5 YES votes of nine pass a motion\./);
+  assert.match(t, /INIT-920 "Synthetic Clinic": kind clinic \(\$15M from the treasury, runs 10 Cycles\), for Synthwood, Testvale; brought by Seat 5 \(COUNCIL-D5\) in C998; Status failed; VoteCycle C999; Outcome FAILED; Cycle 1 of its 10-Cycle run/);
+  assert.match(t, /Ballots: D1 YES, D2 NO, D3 NO, D4 ABSTAIN, D5 YES, D6 NO, D7 NO, D8 YES, D9 NO-CALL/);
+  assert.match(t, /INIT-901 "Synthetic Program" in Synthwood; running cost: no upkeep line on the treasury for it/);
+  assert.match(t, /City treasury: \$50M on hand\./);
+  // the week's proposals, the motion proposal among them, as proposals with their status
+  assert.match(t, /Proposals filed in the C999 week:/);
+  assert.match(t, /- civic-office-council-d5: "A park" — park, Synthwood; floor \(on the council floor as INIT-921, vote at C1001\)/);
+  assert.match(t, /- civic-office-council-d2: "A fair" — events, district, \$1M; pending/);
+  assert.doesNotMatch(t, /paperwork|gap analysis|clerk|2026-/, 'no next-step prose and no calendar date');
+  // a standing thing's running cost is what the treasury shows paid for it
+  const paid = run.councilFloorLines(floorIn({ treasury: { rows: [
+    { Cycle: '998', Entry: 'EXPENSE', Amount: '-50000', Counterparty: 'INIT-901', BalanceAfter: '50100000' },
+    { Cycle: '999', Entry: 'EXPENSE', Amount: '-40000', Counterparty: 'INIT-901', BalanceAfter: '50060000' },
+    { Cycle: '999', Entry: 'EXPENSE', Amount: '-36923', Counterparty: 'INIT-901', BalanceAfter: '50023077' }] } })).lines.join('\n');
+  assert.match(paid, /INIT-901 "Synthetic Program" in Synthwood; running cost: the city paid \$76\.9K toward it in Cycle 999 \(City_Treasury\)/);
+});
+
+test('the seat floor record: motions brought, ballots cast, no-calls, with the ids', () => {
+  const second = Object.assign({}, MOTION, { InitiativeID: 'INIT-921', Name: 'Synthetic Park', Status: 'pending-vote', Outcome: '', VoteCycle: '1001', ProposingOffice: 'COUNCIL-D2',
+    Ballots: JSON.stringify({ 'COUNCIL-D5': 'NO' }) });
+  const t = run.councilFloorLines(floorIn({ trackerRows: [MOTION, second] })).lines.join('\n');
+  assert.match(t, /- COUNCIL-D5 Seat 5: motions brought 1 \(INIT-920\); ballots cast 2 \(INIT-920 YES, INIT-921 NO\); no-calls 0/);
+  assert.match(t, /- COUNCIL-D9 Seat 9: motions brought 0; ballots cast 0; no-calls 1 \(INIT-920\)/);
+  assert.match(t, /- COUNCIL-D2 Seat 2: motions brought 1 \(INIT-921\); ballots cast 1 \(INIT-920 NO\); no-calls 0/);
+  assert.match(t, /D9 none recorded/, 'a seat with no entry on the cell is said as none recorded, never a vote');
+  assert.match(t, /The motions on the floor would cost \$15M if all pass\./);
+});
+
+test('the floor off, as live today, is said as the plain fact — never as unreadable', () => workspace((root, write) => {
+  // live 2026-12-01: no motion config dump, no Ballots / Mold column, no motion row
+  const liveRows = [{ InitiativeID: 'INIT-001', Name: 'Old', Type: 'vote', Status: 'passed', Stage: 'Standing' }];
+  for (const cfgText of [null, '', '\n']) {
+    if (cfgText !== null) write('output/beats/Civic_Motion_Config.jsonl', cfgText);
+    const floor = run.readFloorConfig(root);
+    assert.equal(floor.fault, undefined);
+    assert.equal(floor.on, false);
+    const v = run.councilFloorLines(floorIn({ trackerRows: liveRows, floor, proposals: { week: 999, list: [], none: true } }));
+    assert.equal(v.lines[0], 'The council floor is not open: no motion has been brought or voted.');
+    assert.deepEqual(v.unreadable, []);
+    assert.doesNotMatch(v.lines.join('\n'), /unreadable|Each seat/);
+  }
+  // the switch off with settings on file is still the plain fact
+  write('output/beats/Civic_Motion_Config.jsonl', MOLD_ROWS.map(r => JSON.stringify(r.Key === 'civicMotionsOn' ? { Key: r.Key, Value: '0' } : r)).join('\n') + '\n');
+  assert.equal(run.readFloorConfig(root).on, false);
+  assert.equal(run.readFloorConfig(root).fault, undefined);
+  write('output/beats/Civic_Motion_Config.jsonl', MOLD_ROWS.map(r => JSON.stringify(r)).join('\n') + '\n');
+  assert.equal(run.readFloorConfig(root).on, true);
+}));
+
+test('a real read fault is said as unreadable with its cause, never shown as empty', () => workspace((root, write) => {
+  // a torn Ballots cell
+  const torn = Object.assign({}, MOTION, { Ballots: '{"COUNCIL-D1":"YES"' });
+  const v = run.councilFloorLines(floorIn({ trackerRows: [torn] }));
+  const t = v.lines.join('\n');
+  assert.match(t, /Ballots: unreadable \(the Ballots cell is not JSON\)/);
+  assert.match(t, /- COUNCIL-D1 Seat 1: motions brought 0; ballots cast 0; no-calls 0; ballots unreadable on INIT-920/);
+  assert.ok(v.unreadable.some(u => /INIT-920 ballots/.test(u)));
+  assert.match(run.councilFloorLines(floorIn({ trackerRows: [Object.assign({}, MOTION, { Ballots: '["YES"]' })] })).lines.join('\n'), /not an office -> vote object/);
+  // a torn settings line, a mold that will not parse with the switch on, a torn treasury: each said with its cause
+  write('output/beats/Civic_Motion_Config.jsonl', JSON.stringify(MOLD_ROWS[0]) + '\n{"Key":"civicMold_\n');
+  const f1 = run.readFloorConfig(root);
+  assert.match(f1.fault, /could not be parsed/);
+  const f1v = run.councilFloorLines(floorIn({ trackerRows: [OLDROW], floor: f1 }));
+  assert.match(f1v.lines[0], /^The council floor's settings are unreadable: 1 line\(s\)/);
+  assert.doesNotMatch(f1v.lines.join('\n'), /is not open/, 'an unreadable setting is never said as a closed floor');
+  write('output/beats/Civic_Motion_Config.jsonl', MOLD_ROWS.map(r => JSON.stringify(r.Key === 'civicMold_clinic' ? { Key: r.Key, Value: 'cost=abc' } : r)).join('\n') + '\n');
+  assert.match(run.readFloorConfig(root).fault, /unparseable/);
+  const tv = run.councilFloorLines(floorIn({ treasury: { rows: null, fault: 'City_Treasury.jsonl could not be read (line 3)' } }));
+  assert.match(tv.lines.join('\n'), /City treasury: unreadable \(City_Treasury\.jsonl could not be read \(line 3\)\)\./);
+  assert.match(tv.lines.join('\n'), /running cost: unreadable/);
+  // a torn line on the week's move record is said, the good lines still listed
+  write('output/cron-civic/moves/moves_c999.jsonl', JSON.stringify({ moveId: 'm1', type: 'propose', agentDir: 'civic-office-council-d5', status: 'pending', payload: { title: 'Kept', category: 'park' } }) + '\n{"moveId":"m2",\n');
+  const wp = run.weekProposalsRead(root, 999);
+  assert.equal(wp.list.length, 1);
+  assert.match(wp.fault, /1 line\(s\) of the week's move record could not be parsed/);
+  assert.equal(run.weekProposalsRead(root, 998).none, true, 'no record for a week is none on file, not a fault');
+}));
+
+test('promises: resolved is terminal; ballot and motion evidence check only the fact', () => workspace((root, write) => {
+  promiseWorld(write);
+  assert.ok(promises.TERMINAL_STATUS_RE.test('resolved'));
+  const officeIds = new Map([['civic-office-council-d4', 'COUNCIL-D4'], ['civic-office-mayor', 'MAYOR-01']]);
+  const c = pctx(root, { officeIds });
+  // a Sunday promise on INIT-SYN, and a weekday promise with no initiative (both at C999)
+  const p = promises.validatePromise({ source: { kind: 'sunday', office: 'civic-office-council-d4', cycle: 999, index: 0, field: 'quote' }, said: 'send the referral to committee by next week' }, c).row;
+  const w = promises.validatePromise({ source: { kind: 'weekday', office: 'civic-office-council-d4', date: '2026-01-05' }, said: 'hold a "listening session" in Dimond' }, c).row;
+  assert.equal(p.trackerAtPromise.NextScheduledAction, undefined, 'the next-step prose is not read into a new promise');
+  promises.appendRows(root, [p, w]);
+  const rec = promises.loadRecord(root);
+  // resolved is a final Status: dropped closes on it
+  const resolvedRows = pctx(root, { officeIds, trackerRows: [Object.assign({}, ROWS[0], { Status: 'resolved' }), ROWS[1]] });
+  assert.equal(promises.validateStatus({ promiseId: p.promiseId, status: 'dropped', evidence: { type: 'tracker', initiativeId: 'INIT-SYN', field: 'Status', value: 'resolved' } }, resolvedRows, rec).ok, true);
+  // changed no longer reads the next-step prose
+  assert.match(promises.validateStatus({ promiseId: p.promiseId, status: 'changed', evidence: { type: 'tracker', initiativeId: 'INIT-SYN', field: 'NextScheduledAction', value: 'x' } }, c, rec).why, /changed needs NextActionCycle evidence/);
+  // a ballot on a motion that failed: the ballot cast is the fact, valid on a terminal Status, the status hers
+  const failedMotion = { InitiativeID: 'INIT-930', Name: 'M', Type: 'motion', Status: 'failed', ProposingOffice: 'COUNCIL-D2', ProposedCycle: '999', Ballots: JSON.stringify({ 'COUNCIL-D4': 'YES', 'COUNCIL-D2': 'NO' }) };
+  const withMotion = pctx(root, { officeIds, trackerRows: ROWS.concat([failedMotion]) });
+  for (const status of ['kept', 'dropped', 'changed']) {
+    const v = promises.validateStatus({ promiseId: w.promiseId, status, evidence: { type: 'ballot', initiativeId: 'INIT-930', value: 'yes' } }, withMotion, rec);
+    assert.equal(v.ok, true, status);
+    assert.deepEqual(v.row.evidence, { type: 'ballot', initiativeId: 'INIT-930', office: 'COUNCIL-D4', value: 'YES', basis: 'tracker' });
+  }
+  assert.match(promises.validateStatus({ promiseId: w.promiseId, status: 'kept', evidence: { type: 'ballot', initiativeId: 'INIT-930', value: 'NO' } }, withMotion, rec).why, /ballot on INIT-930 is YES, not NO/);
+  // a promise with no initiative: the motion must be proposed at or after the promise's Cycle
+  const early = pctx(root, { officeIds, trackerRows: [Object.assign({}, failedMotion, { ProposedCycle: '998' })] });
+  assert.match(promises.validateStatus({ promiseId: w.promiseId, status: 'kept', evidence: { type: 'ballot', initiativeId: 'INIT-930', value: 'YES' } }, early, rec).why, /proposed in C998, before the promise \(C999\)/);
+  // a promise tied to an initiative: the ballot is on that initiative's row only
+  assert.match(promises.validateStatus({ promiseId: p.promiseId, status: 'kept', evidence: { type: 'ballot', initiativeId: 'INIT-930', value: 'YES' } }, withMotion, rec).why, /another initiative/);
+  // unparseable ballots are said as unreadable
+  const tornB = pctx(root, { officeIds, trackerRows: [Object.assign({}, failedMotion, { Ballots: '{"COUNCIL-D4":' })] });
+  assert.match(promises.validateStatus({ promiseId: w.promiseId, status: 'kept', evidence: { type: 'ballot', initiativeId: 'INIT-930', value: 'YES' } }, tornB, rec).why, /Ballots are unreadable: the Ballots cell is not JSON/);
+  // a motion brought: ProposingOffice is the promising office, ProposedCycle at or after the promise — no initiativeId needed
+  const brought = Object.assign({}, failedMotion, { InitiativeID: 'INIT-931', ProposingOffice: 'COUNCIL-D4', ProposedCycle: '999' });
+  const ctxB = pctx(root, { officeIds, trackerRows: [failedMotion, brought] });
+  const mv = promises.validateStatus({ promiseId: w.promiseId, status: 'kept', evidence: { type: 'motion', initiativeId: 'INIT-931' } }, ctxB, rec);
+  assert.equal(mv.ok, true);
+  assert.deepEqual(mv.row.evidence, { type: 'motion', initiativeId: 'INIT-931', proposingOffice: 'COUNCIL-D4', proposedCycle: 999, basis: 'tracker' });
+  // the wrong office is refused
+  assert.match(promises.validateStatus({ promiseId: w.promiseId, status: 'kept', evidence: { type: 'motion', initiativeId: 'INIT-930' } }, ctxB, rec).why, /brought by another office/);
+  assert.match(promises.validateStatus({ promiseId: w.promiseId, status: 'kept', evidence: { type: 'motion', initiativeId: 'INIT-931' } }, pctx(root, { trackerRows: [brought] }), rec).why, /no office id on the map/);
+  // the Cycle boundary, pinned: a weekday promise is recorded at the directive Cycle (C999); a motion filed in that
+  // same weekday week carries the week's number (C998) and is not admitted as brought after it
+  const sameWeek = pctx(root, { officeIds, trackerRows: [Object.assign({}, brought, { ProposedCycle: '998' })] });
+  assert.match(promises.validateStatus({ promiseId: w.promiseId, status: 'kept', evidence: { type: 'motion', initiativeId: 'INIT-931' } }, sameWeek, rec).why, /brought in C998, before the promise \(C999\)/);
+  // nothing closes on its own: validation writes nothing
+  assert.equal(promises.loadRecord(root).rows.length, 2);
+}));
+
+test('her run entry says how a motion promise closed', () => {
+  const text = run.runEntryText(999, [], null, [], [
+    { status: { status: 'kept', evidence: { type: 'ballot', initiativeId: 'INIT-930', office: 'COUNCIL-D4', value: 'YES', basis: 'tracker' } }, promise: { office: 'civic-office-council-d4', said: 'vote yes on the clinic' } },
+    { status: { status: 'kept', evidence: { type: 'motion', initiativeId: 'INIT-931', proposingOffice: 'COUNCIL-D4', proposedCycle: 999, basis: 'tracker' } }, promise: { office: 'civic-office-council-d4', said: 'bring a park motion' } },
+  ]);
+  assert.match(text, /"vote yes on the clinic" as kept, its ballot on INIT-930 is YES\./);
+  assert.match(text, /"bring a park motion" as kept, it brought INIT-931 in C999\./);
+  assert.doesNotMatch(text, /undefined/);
+});
+
+test('a trial writes under output/engine-sheet/mara-trial and touches nothing live', () => workspace((root, write) => {
+  // flags: a trial is the directive stage, dry-committed, or it does not start
+  assert.equal(run.directiveRunFlags(['--stage=directive', '--dry-commit', '--trial'], 'directive').problem, null);
+  assert.match(run.directiveRunFlags(['--stage=directive', '--trial'], 'directive').problem, /^input error: --trial runs only together with --dry-commit/);
+  assert.match(run.directiveRunFlags(['--stage=chain', '--dry-commit', '--trial'], 'chain').problem, /^input error: --trial runs only with --stage=directive/);
+  assert.equal(run.directiveRunFlags(['--stage=directive', '--dry-commit'], 'directive').trial, false);
+  // the live files the seats and the tick read this week, seeded
+  const live = {
+    'output/mara-directives/mara_directive_c999_AUTO.txt': 'LIVE DIRECTIVE',
+    'output/mara-directives/staged_c999.json': '{"live":true}',
+    'output/mara-directives/promises.jsonl': '{"kind":"promise"}\n',
+    'output/cron-civic/directive_c999.json': '{"live":true}',
+  };
+  for (const [rel, text] of Object.entries(live)) write(rel, text);
+  const listing = dir => {
+    const out = [];
+    const walk = d => { if (!fs.existsSync(d)) return; for (const f of fs.readdirSync(d)) { const p = path.join(d, f); const st = fs.statSync(p); if (st.isDirectory()) walk(p); else out.push(path.relative(root, p) + '|' + st.size + '|' + st.mtimeMs); } };
+    walk(path.join(root, dir));
+    return out.sort();
+  };
+  const before = { md: listing('output/mara-directives'), civic: listing('output/cron-civic') };
+  const paths = run.directivePaths(root, 999, true);
+  for (const k of ['outPath', 'stagedPath', 'manifestPath', 'rawPath', 'attemptsPath']) {
+    assert.ok(paths[k].startsWith(path.join(root, 'output', 'engine-sheet', 'mara-trial') + path.sep), k + ' is under the trial directory');
+  }
+  run.writeDirectiveOutputs(paths, 'TRIAL DIRECTIVE', { promises: [] }, { stage: 'directive', trial: true });
+  assert.deepEqual(listing('output/mara-directives'), before.md, 'nothing under output/mara-directives/ written or changed');
+  assert.deepEqual(listing('output/cron-civic'), before.civic, 'nothing under output/cron-civic/ written or changed');
+  for (const [rel, text] of Object.entries(live)) assert.equal(fs.readFileSync(path.join(root, rel), 'utf8'), text);
+  assert.equal(fs.readFileSync(path.join(root, 'output/engine-sheet/mara-trial/mara_directive_c999_AUTO.txt'), 'utf8'), 'TRIAL DIRECTIVE');
+  assert.ok(fs.existsSync(path.join(root, 'output/engine-sheet/mara-trial/staged_c999.json')));
+  assert.ok(fs.existsSync(path.join(root, 'output/engine-sheet/mara-trial/directive_c999.json')));
+  // a live run's paths are where they were
+  const lp = run.directivePaths(root, 999, false);
+  assert.equal(lp.outPath, path.join(root, 'output/mara-directives/mara_directive_c999_AUTO.txt'));
+  assert.equal(lp.manifestPath, path.join(root, 'output/cron-civic/directive_c999.json'));
+  // every write left in runDirective goes through the run's paths (no direct CIVIC / mara-directives write)
+  const src = fs.readFileSync(path.join(__dirname, 'cron-civic-run.js'), 'utf8');
+  const runDir = src.slice(src.indexOf('async function runDirective'), src.indexOf('// Task 2.3 — cascade stages'));
+  const writes = runDir.split('\n').filter(l => /writeFileSync|appendFileSync|mkdirSync/.test(l));
+  assert.ok(writes.length >= 3);
+  for (const l of writes) assert.match(l, /paths\.|manifestPath/, 'a write goes through the run\'s paths: ' + l.trim());
+}));

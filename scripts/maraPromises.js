@@ -192,6 +192,10 @@ function validateStatus(input, ctx, record) {
     if (ev.type === 'ballot') {
       if (p.initiativeId) {
         if (row.InitiativeID !== p.initiativeId) return { ok: false, why: 'ballot evidence is for another initiative' };
+        // agy 2026-12-01 mara-floor #3: a ballot cast before the promise is not the promise's ballot
+        const voted = cycleCell(row.VoteCycle);
+        if (voted === null) return { ok: false, why: 'the row\'s VoteCycle is unreadable — it cannot show the ballot came after the promise' };
+        if (voted < p.cycle) return { ok: false, why: 'that vote was in C' + voted + ', before the promise (C' + p.cycle + ')' };
       } else {
         if (proposed === null) return { ok: false, why: 'the row\'s ProposedCycle is unreadable — it cannot show the motion came after the promise' };
         if (proposed < p.cycle) return { ok: false, why: 'that motion was proposed in C' + proposed + ', before the promise (C' + p.cycle + ')' };
@@ -203,6 +207,7 @@ function validateStatus(input, ctx, record) {
       if (cast !== norm(ev.value).toUpperCase()) return { ok: false, why: 'the office\'s ballot on ' + row.InitiativeID + ' is ' + cast + ', not ' + (norm(ev.value) || 'blank') };
       evidence = { type: 'ballot', initiativeId: row.InitiativeID, office: officeId, value: cast, basis: 'tracker' };
     } else {
+      if (norm(row.Type).toLowerCase() !== 'motion') return { ok: false, why: row.InitiativeID + ' is not a motion' };   // agy 2026-12-01 mara-floor #3
       if (norm(row.ProposingOffice) !== officeId) return { ok: false, why: 'that motion was brought by another office' };
       if (proposed === null) return { ok: false, why: 'the row\'s ProposedCycle is unreadable — it cannot show the motion came after the promise' };
       if (proposed < p.cycle) return { ok: false, why: 'that motion was brought in C' + proposed + ', before the promise (C' + p.cycle + ')' };

@@ -415,6 +415,9 @@ test('a real read fault is said as unreadable with its cause, never shown as emp
   const f1v = run.councilFloorLines(floorIn({ trackerRows: [OLDROW], floor: f1 }));
   assert.match(f1v.lines[0], /^The council floor's settings are unreadable: 1 line\(s\)/);
   assert.doesNotMatch(f1v.lines.join('\n'), /is not open/, 'an unreadable setting is never said as a closed floor');
+  // agy 2026-12-01 mara-floor #2: the floor on, no motion yet, the Ballots / Mold columns not yet on the sheet — open, not closed
+  const openNoCols = run.councilFloorLines(floorIn({ trackerRows: [{ InitiativeID: 'INIT-001', Name: 'Old', Type: 'vote', Status: 'passed' }] }));
+  assert.match(openNoCols.lines[0], /^The council floor is open; no motion has been brought yet\. \d+ YES votes of nine pass a motion\.$/);
   write('output/beats/Civic_Motion_Config.jsonl', MOLD_ROWS.map(r => JSON.stringify(r.Key === 'civicMold_clinic' ? { Key: r.Key, Value: 'cost=abc' } : r)).join('\n') + '\n');
   assert.match(run.readFloorConfig(root).fault, /unparseable/);
   const tv = run.councilFloorLines(floorIn({ treasury: { rows: null, fault: 'City_Treasury.jsonl could not be read (line 3)' } }));
@@ -474,6 +477,14 @@ test('promises: resolved is terminal; ballot and motion evidence check only the 
   // same weekday week carries the week's number (C998) and is not admitted as brought after it
   const sameWeek = pctx(root, { officeIds, trackerRows: [Object.assign({}, brought, { ProposedCycle: '998' })] });
   assert.match(promises.validateStatus({ promiseId: w.promiseId, status: 'kept', evidence: { type: 'motion', initiativeId: 'INIT-931' } }, sameWeek, rec).why, /brought in C998, before the promise \(C999\)/);
+  // agy 2026-12-01 mara-floor #3: an old-path row is not a motion; a ballot cast before a promise on that row is not its ballot
+  const voteRow = Object.assign({}, brought, { InitiativeID: 'INIT-932', Type: 'vote' });
+  assert.match(promises.validateStatus({ promiseId: w.promiseId, status: 'kept', evidence: { type: 'motion', initiativeId: 'INIT-932' } }, pctx(root, { officeIds, trackerRows: [voteRow] }), rec).why, /INIT-932 is not a motion/);
+  const synBallot = (vc) => pctx(root, { officeIds, trackerRows: [Object.assign({}, ROWS[0], { Type: 'motion', VoteCycle: vc, Ballots: JSON.stringify({ [officeIds.get(p.office)]: 'YES' }) }), ROWS[1]] });
+  const onOwn = (vc) => promises.validateStatus({ promiseId: p.promiseId, status: 'kept', evidence: { type: 'ballot', initiativeId: 'INIT-SYN', value: 'YES' } }, synBallot(vc), rec);
+  assert.match(onOwn(String(p.cycle - 1)).why, /that vote was in C\d+, before the promise/);
+  assert.match(onOwn('').why, /VoteCycle is unreadable/);
+  assert.equal(onOwn(String(p.cycle)).ok, true);
   // nothing closes on its own: validation writes nothing
   assert.equal(promises.loadRecord(root).rows.length, 2);
 }));

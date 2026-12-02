@@ -1111,14 +1111,13 @@ function councilFloorLines(o) {
   const seats = o.seats || [];
   const lines = [], unreadable = [];
   const motions = rows.filter(r => low(r.Type) === 'motion');
-  const motionCols = rows.some(r => 'Ballots' in r && 'Mold' in r);
   const parsed = new Map(motions.map(r => [r, mp.readBallotCell(r.Ballots)]));
 
   if (floor.fault) { lines.push('The council floor\'s settings are unreadable: ' + floor.fault + '.'); unreadable.push('council floor settings: ' + floor.fault); }
   if (!motions.length) {
     // with the settings unreadable, whether the floor is open is not known: only the tracker's own fact is said
     if (floor.fault) lines.push('No motion row is on the tracker.');
-    else if (!floor.on || !motionCols) lines.push('The council floor is not open: no motion has been brought or voted.');
+    else if (!floor.on) lines.push('The council floor is not open: no motion has been brought or voted.');   // agy 2026-12-01 mara-floor #2: the Ballots / Mold columns arrive with the first motion — their absence is not a closed floor
     else lines.push('The council floor is open; no motion has been brought yet. ' + cfg.votesNeeded + ' YES votes of nine pass a motion.');
   } else {
     if (!floor.fault) lines.push(floor.on ? 'The council floor is open. ' + cfg.votesNeeded + ' YES votes of nine pass a motion.' : 'The council floor is not open this week.');
@@ -1564,7 +1563,7 @@ async function runDirective() {
   const officeMap = mustJson(path.join(ROOT, 'scripts', 'civic-office-map.json'), 'office map');
   const summaryMd = mustRead(path.join(ROOT, 'output', 'world_summary_c' + cycle + '.md'), 'run /build-world-summary first');
   const audit = mustJson(path.join(ROOT, 'output', 'engine_audit_c' + cycle + '.json'), 'run /engine-review first');
-  const tracker = trackerSnapshot.loadOrRebuild(cycle);
+  if (!TRIAL) trackerSnapshot.loadOrRebuild(cycle);   // it can write output/initiative_tracker.json when that file is absent — not in a trial (agy 2026-12-01 mara-floor #1 note)
   const paths = directivePaths(ROOT, cycle, TRIAL);
   const outDir = paths.outDir;
   const stagedPath = paths.stagedPath;

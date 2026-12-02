@@ -1,6 +1,6 @@
 # SESSION_CONTEXT — one PIN (world state outside the repo) + one NEXT line per Claude terminal: the job, its next step, any standing hold from Mike. Never what was done — that is git and the plan's changelog.
 
-**PIN:** S800 | Day 243 | Canon C118 | PROD @233 (stage 98; history: DEPLOY_HISTORY §PROD) | next live fire C119 Sun 2026-12-06
+**PIN:** S800 | Day 243 | Canon C118 | PROD @234 (stage 99; history: DEPLOY_HISTORY §PROD) | next live fire C119 Sun 2026-12-06
 
 **NEXT[research-build]:** engine.373 → Task 1: read what the wake-2 interview shows a citizen of their own LifeHistory (Brim case), then the line wording to him. After: pipeline.122 Saturday suite (needs his spend unlock); his calls on .118/.119/.111. Hold: engine.350; IA worker.
 

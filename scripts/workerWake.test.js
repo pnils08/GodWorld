@@ -539,3 +539,113 @@ test('record_read edge cases (agy re-review): a break inside a cell stays in its
   assert.match(ww.readRecord('Your initiative', plain, { match: 'nothing' }), /^Your initiative:\nno line naming "nothing" \(3 lines on the record\)$/);
   assert.equal(ww.readRecord('Odd', 'cycle: 116 | a note\nmore text\nand more', {}), 'Odd:\ncycle: 116 | a note\nmore text\nand more');
 });
+
+// builder 2026-11-24, "The job is data integrity" (RECORD_DUTY): an unreadable record is said as unreadable, never as empty.
+// A path made a folder is a file that cannot be read (EISDIR): the read fails as a damaged or blocked file would.
+const unreadableAt = (file) => { fs.mkdirSync(path.dirname(file), { recursive: true }); fs.mkdirSync(file); };
+
+test('neighborhood_read: a missing or unreadable ledger snapshot is said as unavailable, never as no residents', async () => workspace(async (root) => {
+  const tabs = { Neighborhood_Map: [{ Neighborhood: 'KONO', Cycle: '116' }] };
+  const d = deps(root); d.sheets = { getSheetAsObjects: async (tab) => tabs[tab] || [] };
+  const missing = await ww.neighborhoodRead({ neighborhood: 'KONO' }, d);
+  assert.match(missing, /Residents on the city's ledger who live there: unavailable \(the ledger snapshot could not be read: the file is missing\)/);
+  assert.ok(!/live there \(0\)|\nnone$/.test(missing) && !missing.includes(root), 'no false zero and no server path');
+  unreadableAt(path.join(root, 'output', 'simulation_ledger_snapshot.jsonl'));
+  assert.match(await ww.neighborhoodRead({ neighborhood: 'KONO' }, d), /live there: unavailable \(the ledger snapshot could not be read: the file could not be opened\)/);
+  // a readable snapshot with nobody there is a true none
+  fs.rmdirSync(path.join(root, 'output', 'simulation_ledger_snapshot.jsonl'));
+  fs.writeFileSync(path.join(root, 'output', 'simulation_ledger_snapshot.jsonl'), JSON.stringify({ POPID: 'POP-1', Neighborhood: 'Uptown' }) + '\n{torn\n');
+  assert.match(await ww.neighborhoodRead({ neighborhood: 'KONO' }, d), /live there \(0\):\nnone$/);
+}));
+
+test('moves: no folder is none yet; a move file that cannot be read is said, never "nothing on record"; the readable ones still stand', async () => workspace(async (root) => {
+  fs.rmSync(path.join(root, 'output', 'cron-civic', 'moves'), { recursive: true });
+  assert.deepEqual(ww.loadMoves(root), [], 'no moves folder: nothing filed yet');
+  const w0 = await ww.buildWake({ officeId: 'CHIEF-POLICE', cycle: 115, officeMap: OFFICE_MAP, deps: deps(root) });
+  assert.match(w0.user, /What you have decided and said on the record:\n- nothing on record/);
+  assert.match(w0.user, /\n115 \| suppress_hotspots|\n115 \| balanced \(default\)/);
+  unreadableAt(path.join(root, 'output', 'cron-civic', 'moves', 'moves_c115.jsonl'));
+  assert.throws(() => ww.loadMoves(root), /the move record could not be read: Cycle 115 \(the file could not be opened\)/);
+  const unread = [];
+  assert.deepEqual(ww.pastDecisions('POP-00136', 'civic-office-police-chief', { root }, unread), []);
+  assert.deepEqual(unread, ['Cycle 115 (the file could not be opened)']);
+  const w = await ww.buildWake({ officeId: 'CHIEF-POLICE', cycle: 115, officeMap: OFFICE_MAP, deps: deps(root) });
+  assert.match(w.user, /What you have decided and said on the record:\n\(your record of what you decided could not be read: Cycle 115 \(the file could not be opened\)\)/);
+  assert.ok(!w.user.includes('nothing on record'));
+  assert.deepEqual(w.unreadable.decisions, ['Cycle 115 (the file could not be opened)']);
+  assert.equal(w.decisions.length, 0);
+  // the police chief's setting in force is unknown, never the default
+  assert.match(w.user, /\n114 \| could not be read \| 43 /);
+  assert.ok(!/balanced \(default\)/.test(w.user));
+  assert.match(w.user, /\(the patrol strategy in force could not be read: the move record, Cycle 115 \(the file could not be opened\)\)/);
+  // a readable Cycle beside it still stands, and the record says it is not whole
+  writeMoves(root, 114, [{ moveId: 'MV-114-a', cycle: 114, popid: 'POP-00136', type: 'patrol', status: 'pending', payload: { strategy: 'suppress_hotspots', note: 'x' } }]);
+  const part = await ww.buildWake({ officeId: 'CHIEF-POLICE', cycle: 115, officeMap: OFFICE_MAP, deps: deps(root) });
+  assert.match(part.user, /- Cycle 114, patrol: strategy: suppress_hotspots; note: x\n\(your record of what you decided could not be read in full: Cycle 115 \(the file could not be opened\)\)/);
+}));
+
+test('the police chief\'s previous Cycle: no dump yet is none; an unreadable dump is said under the table', async () => workspace(async (root) => {
+  const none = await ww.buildWake({ officeId: 'CHIEF-POLICE', cycle: 115, officeMap: OFFICE_MAP, deps: deps(root, { readPrev: undefined }) });
+  assert.match(none.user, /114 \| balanced \(default\) \| 43 \| 56 \| 72 \| 27 \|  \|  \| /);
+  assert.ok(!none.user.includes('could not be read'), 'prev/ empty after the first publish: no previous dump, not a fault');
+  unreadableAt(path.join(root, 'output', 'beats', 'prev', 'Crime_Metrics.jsonl'));
+  const bad = await ww.buildWake({ officeId: 'CHIEF-POLICE', cycle: 115, officeMap: OFFICE_MAP, deps: deps(root, { readPrev: undefined }) });
+  assert.match(bad.user, /\n\(the previous Cycle's crime figures could not be read: the file could not be opened\)/);
+  assert.equal(bad.records['Citywide by Cycle'], bad.user.split('Citywide by Cycle:\n')[1].split('\n\n')[0], 'the note rides with the record');
+  const thrown = await ww.buildWake({ officeId: 'CHIEF-POLICE', cycle: 115, officeMap: OFFICE_MAP, deps: deps(root, { readPrev: () => { throw new Error('dump unreadable'); } }) });
+  assert.match(thrown.user, /\(the previous Cycle's crime figures could not be read: dump unreadable\)/);
+}));
+
+test('lastReport: no folder is none yet; an unreadable newer record is said, not passed over for an older report', async () => workspace(async (root) => {
+  const unread0 = [];
+  assert.equal(ww.lastReport('worker-chief-fire', '2026-11-23', { root }, unread0), null);
+  assert.deepEqual(unread0, [], 'no datawake folder: no report yet');
+  const dir = path.join(root, 'output', 'cron-civic', 'datawake');
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(path.join(dir, 'worker-chief-fire_2026-11-02.json'), JSON.stringify({ template: 'worker/2', cycle: 114, finishReason: 'stop', statement: 'Two weeks ago.' }));
+  fs.writeFileSync(path.join(dir, 'worker-chief-fire_2026-11-09.json'), '{"template":"worker/2","cyc');
+  assert.throws(() => ww.lastReport('worker-chief-fire', '2026-11-23', { root }), /your report record could not be read/);
+  const unread = [];
+  assert.deepEqual(ww.lastReport('worker-chief-fire', '2026-11-23', { root }, unread), { date: '2026-11-02', cycle: 114, statement: 'Two weeks ago.' });
+  assert.equal(unread.length, 1);
+  const om = { offices: [{ officeId: 'CHIEF-FIRE', popid: 'POP-00140', holder: 'Marcus Hollowell', title: 'Fire Chief', agentDir: 'worker-chief-fire' }] };
+  const d = deps(root); d.sheets = { getSheetAsObjects: async () => [] };
+  d.wp = { ...d.wp, buildPool: async () => [{ popId: 'POP-00140', first: 'Marcus', last: 'Hollowell', cur: {} }], loadOfficeHolders: async () => ({ byPop: { 'POP-00140': { title: 'Fire Chief' } } }) };
+  const w = await ww.buildWake({ officeId: 'CHIEF-FIRE', cycle: 117, officeMap: om, deps: d, date: '2026-11-23' });
+  assert.match(w.user, /Your last report on the record \(Cycle 114\):\nTwo weeks ago\.\n\n\(a later weekly record of yours could not be read: .+\)\n\nCycle 117, your weekly report/);
+  assert.ok(!/2026-/.test(w.user), 'no calendar date handed');
+  // the only record unreadable: said as the last report that could not be read, never as no report
+  fs.rmSync(path.join(dir, 'worker-chief-fire_2026-11-02.json'));
+  const w2 = await ww.buildWake({ officeId: 'CHIEF-FIRE', cycle: 117, officeMap: om, deps: d, date: '2026-11-23' });
+  assert.match(w2.user, /\n\n\(your last report on the record could not be read: .+\)\n\nCycle 117, your weekly report/);
+  assert.equal(w2.last, null);
+  assert.equal(w2.unreadable.lastReport.length, 1);
+}));
+
+test('the City Clerk: an unlisted statement folder or an unreadable statement file is said, never "nothing on the record"', async () => workspace(async (root) => {
+  const d = deps(root); d.sheets = { getSheetAsObjects: async () => [] };
+  const gone = await ww.FILLS['CLERK-01'].build(116, { deps: d, nameOf: () => '' });
+  const said = gone.blocks.filter((b) => /^What the city's offices put on the record/.test(b.title));
+  assert.deepEqual(said.map((b) => b.text), Array(3).fill('unavailable (the offices\' statement files could not be read: the folder is missing)'));
+  const dir = path.join(root, 'output', 'civic-voice');
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(path.join(dir, 'mayor_open_c116.json'), JSON.stringify({ cycle: 116, speaker: 'Avery Santana', statements: [{ type: 'open_statement', quote: 'We open.' }] }));
+  fs.writeFileSync(path.join(dir, 'council_d4_c116.json'), '{"cycle":116,"spea');
+  fs.writeFileSync(path.join(dir, 'council_d4_c115.json'), '{"cycle":115,"spea');
+  const b = (await ww.FILLS['CLERK-01'].build(116, { deps: d, nameOf: () => '' })).blocks;
+  const at = (c) => b.find((x) => x.title === 'What the city\'s offices put on the record, Cycle ' + c).text;
+  assert.match(at(116), /^Avery Santana — open statement\n  said: "We open\."\n\(could not be read: council d4 \(.+\)\)$/);
+  assert.match(at(115), /^\(could not be read: council d4 \(.+\)\)$/);
+  assert.equal(at(114), 'nothing on the record this Cycle');
+}));
+
+// agy 2026-12-01 #1, #2: a file whose every line is torn is damaged, not an empty record; the fault is said in words.
+test('neighborhood_read: a snapshot with every line torn is damaged, never no residents', async () => workspace(async (root) => {
+  const tabs = { Neighborhood_Map: [{ Neighborhood: 'KONO', Cycle: '116' }] };
+  const d = deps(root); d.sheets = { getSheetAsObjects: async (tab) => tabs[tab] || [] };
+  fs.mkdirSync(path.join(root, 'output'), { recursive: true });
+  fs.writeFileSync(path.join(root, 'output', 'simulation_ledger_snapshot.jsonl'), '<html>bad gateway\n{torn\n');
+  const said = await ww.neighborhoodRead({ neighborhood: 'KONO' }, d);
+  assert.match(said, /live there: unavailable \(the ledger snapshot could not be read: the file is damaged\)/);
+  assert.ok(!/position \d|SyntaxError|EISDIR/.test(said), 'no parser text or errno name');
+}));

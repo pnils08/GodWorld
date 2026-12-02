@@ -3832,6 +3832,9 @@ async function runWorkerDatawake(duty, o) {
   rec.toolTrace = r.trace.map(t => ({ tool: t.tool, input: t.input, resultChars: t.resultChars }));
   rec.memory = { searchedOn: w.memory.key, entries: w.memory.entries.length, fromSearch: w.memory.fromSearch, newest: w.memory.newest, failed: w.memory.failed || [] };
   if ((w.memory.failed || []).length) log(office.agentDir + ' memory not read this wake: ' + w.memory.failed.join('; '));
+  // agy 2026-12-01 #3: what of the worker's own record could not be read is kept on the record beside the memory's
+  const unreadNotes = [].concat(((w.unreadable || {}).decisions || []).map((x) => 'decisions: ' + x), ((w.unreadable || {}).lastReport || []).map((x) => 'last report: ' + x));
+  if (unreadNotes.length) { rec.unreadable = unreadNotes; log(office.agentDir + ' own record not read in full this wake: ' + unreadNotes.join('; ')); }
   rec.figuresNotHanded = loose;
   rec.finishReason = r.finishReason || null;
   rec.dutyKind = duty.dutyKind;

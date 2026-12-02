@@ -37,13 +37,25 @@ function defaults(deps) {
     wp: d.wp || require('../lib/wakePerception'),
     dials: d.dials || require('../lib/citizenDials'),
     maraDirective: d.maraDirective || require('./maraDirective'),
-    readPrev: d.readPrev || ((tab) => readJsonl(path.join(d.root || ROOT, 'output', 'beats', 'prev', tab + '.jsonl'))),
+    // missing is none yet: dumpBeatTabs.js publishGeneration leaves prev/ empty on its first publish and fills it from the
+    // live generation on each advance, so no file there is no previous dump, not an unreadable one
+    readPrev: d.readPrev || ((tab) => readJsonl(path.join(d.root || ROOT, 'output', 'beats', 'prev', tab + '.jsonl'), { missingIsNone: true })),
   };
 }
-function readJsonl(file) {
-  let text; try { text = fs.readFileSync(file, 'utf8'); } catch (e) { return []; }
+// What failed on a read, in plain words and without the server's paths: what the worker is handed is saved word for word.
+// A parse failure and an errno are said in words: a parser's position text or an errno name is not handed to a worker (agy 2026-12-01 #2).
+const readFault = (e) => (e && e.code === 'ENOENT' ? 'the file is missing' : e && e.code === 'EACCES' ? 'the file is not readable' : e instanceof SyntaxError ? 'the file is damaged' : e && e.code ? 'the file could not be opened' : String((e && e.message) || e));
+// A file that cannot be read throws: an unreadable record is said as unreadable, never as empty (builder 2026-11-24, RECORD_DUTY).
+// opts.missingIsNone: the file not existing is a true "none yet" (its writer makes it on the first write); each caller says why.
+function readJsonl(file, opts) {
+  let text;
+  try { text = fs.readFileSync(file, 'utf8'); }
+  catch (e) { if (e.code === 'ENOENT' && opts && opts.missingIsNone) return []; throw new Error(readFault(e)); }
   const out = [];
-  for (const l of text.split('\n')) { if (!l.trim()) continue; try { out.push(JSON.parse(l)); } catch (e) { /* a torn line is skipped */ } }
+  let torn = 0;
+  for (const l of text.split('\n')) { if (!l.trim()) continue; try { out.push(JSON.parse(l)); } catch (e) { torn++; /* a torn line is skipped */ } }
+  // every line torn is a damaged file, not an empty record (agy 2026-12-01 #1); one torn line beside good rows stays skipped
+  if (torn && !out.length) throw new Error('the file is damaged');
   return out;
 }
 // a cell's own line breaks are folded, so one row is one line (agy 2026-11-17 re-review 2.1: a break split a row in record_read)
@@ -63,12 +75,20 @@ function highLow(rows, cols, nameCol) {
 }
 
 // ---- part 5: every move one person filed, whichever key the wake filed it under ----
-function loadMoves(root) {
+// unread: an array that collects what could not be read (the rest is still read); without one, an unreadable record throws.
+// No moves folder is none yet: every writer (cron-civic-run.js appendMoveLedger, civicActionSession.js appendSession) makes
+// it on the first move. A file the folder lists that then cannot be read is unreadable, never skipped.
+function loadMoves(root, unread) {
   const dir = path.join(root, 'output', 'cron-civic', 'moves');
-  let files = []; try { files = fs.readdirSync(dir).filter((x) => /^moves_c\d+\.jsonl$/.test(x)); } catch (e) { return []; }
+  const fail = (what) => { if (!unread) throw new Error('the move record could not be read: ' + what); unread.push(what); };
+  let files = [];
+  try { files = fs.readdirSync(dir).filter((x) => /^moves_c\d+\.jsonl$/.test(x)); }
+  catch (e) { if (e.code !== 'ENOENT') fail('the moves folder (' + readFault(e) + ')'); return []; }
   files.sort((a, b) => Number(a.match(/\d+/)[0]) - Number(b.match(/\d+/)[0]));
   const rows = [];
-  for (const f of files) rows.push(...readJsonl(path.join(dir, f)));
+  for (const f of files) {
+    try { rows.push(...readJsonl(path.join(dir, f))); } catch (e) { fail('Cycle ' + f.match(/\d+/)[0] + ' (' + e.message + ')'); }
+  }
   // status changes are new lines for the same moveId: the first line is the move as filed
   const seen = new Set();
   return rows.filter((m) => m && m.moveId && m.status !== 'rejected' && !seen.has(m.moveId) && seen.add(m.moveId));   // a rejected move is not a decision
@@ -77,10 +97,11 @@ function loadMoves(root) {
 function askAndWhy(blockText) {
   return String(blockText || '').split('\n').map((x) => (x.match(/^- \*\*(Address|Why):\*\*\s*(.+)$/) || [])[2]).filter(Boolean).join(' ');
 }
-function pastDecisions(popid, agentDir, deps) {
+// unread: as loadMoves — what of the move record could not be read is collected there; without one it throws.
+function pastDecisions(popid, agentDir, deps, unread) {
   const { root, maraDirective } = defaults(deps);
   const out = [];
-  for (const m of loadMoves(root)) {
+  for (const m of loadMoves(root, unread)) {
     if (String(m.popid || '').toUpperCase() !== String(popid).toUpperCase()) continue;
     const p = m.payload || {};
     const d = { cycle: Number(m.cycle), type: m.type };
@@ -348,23 +369,27 @@ Object.assign(FILLS, {
     k.blocks.push({ title: 'Crime by neighborhood, Cycle ' + cycle, text: table(crime, cols) });
     k.blocks.push({ title: 'The high and low of each column, Cycle ' + cycle, text: table(highLow(crime, cols.filter((c) => c !== 'LastUpdated' && c !== 'Neighborhood'), 'Neighborhood'), ['Column', 'Highest', 'Lowest']) });
 
-    const moves = loadMoves(root);
+    const movesUnread = [];   // a move record that cannot be read leaves the setting in force unknown, never the default
+    const moves = loadMoves(root, movesUnread);
     const census = (await all('Care_Justice_Census')).filter((r) => r.System === 'judicial' && r.IntakeType === 'arrest');
     const cyc = [...new Set(census.map((r) => Number(r.Cycle)))].filter(isFinite).sort((a, b) => a - b);
     // The setting in force and each Cycle's figures in one table (builder 2026-11-14: "what he sets these at effect the sim"). The table states no link between them.
     const totals = (rows) => ({ incidents: rows.reduce((a, r) => a + (num(r.IncidentCount) || 0), 0),
       response: round(rows.reduce((a, r) => a + (num(r.ResponseTimeAvg) || 0), 0) / rows.length, 2), clearance: round(rows.reduce((a, r) => a + (num(r.ClearanceRate) || 0), 0) / rows.length, 3) });
     const sheetOf = {}; sheetOf[Number(cycle)] = totals(crime);
-    const prev = readPrev('Crime_Metrics');
+    let prev = [], prevFault = '';   // an unreadable previous dump is said under the table, never read as no previous Cycle
+    try { prev = readPrev('Crime_Metrics') || []; } catch (e) { prevFault = (e && e.message) || String(e); }
     const prevCycle = prev.length ? Number(prev[0].LastUpdated) : NaN;
     if (prev.length && prevCycle === Number(cycle) - 1) sheetOf[prevCycle] = totals(prev);
     const city = cyc.map((c) => {
       const r = census.find((x) => x.GeographicScope === 'city' && Number(x.Cycle) === c) || {};
       const t = sheetOf[c] || {};
-      return { Cycle: c, 'Patrol strategy in force': patrolInForce(moves, c), Arrests: r.TotalIntakes, 'In custody, start': r.OpeningOccupancy, 'In custody, end': r.ClosingOccupancy, Released: r.Exits,
+      return { Cycle: c, 'Patrol strategy in force': movesUnread.length ? 'could not be read' : patrolInForce(moves, c), Arrests: r.TotalIntakes, 'In custody, start': r.OpeningOccupancy, 'In custody, end': r.ClosingOccupancy, Released: r.Exits,
         'Incidents, all neighborhoods': t.incidents == null ? '' : t.incidents, 'Average response time': t.response == null ? '' : t.response, 'Average clearance rate': t.clearance == null ? '' : t.clearance };
     });
-    if (city.length) k.blocks.push({ title: 'Citywide by Cycle', text: table(city, Object.keys(city[0])) });
+    const unreadNotes = [].concat(movesUnread.length ? ['(the patrol strategy in force could not be read: the move record, ' + movesUnread.join('; ') + ')'] : [],
+      prevFault ? ['(the previous Cycle\'s crime figures could not be read: ' + prevFault + ')'] : []);
+    if (city.length) k.blocks.push({ title: 'Citywide by Cycle', text: table(city, Object.keys(city[0])) + (unreadNotes.length ? '\n' + unreadNotes.join('\n') : '') });
 
     await k.census('Arrests and custody', 'judicial', ['arrest'], { care: true });
     await k.chaos('Patrol car events, every Cycle on the sheet', ['cop_car']);
@@ -507,25 +532,30 @@ Object.assign(FILLS, {
   // can call on it"; "this worker will only respond to the questions, no summary"): the record the city keeps — every
   // initiative whole (its vote record and milestones in its own columns), every office and who holds it, and what the
   // city's offices put on the record, Cycle by Cycle. Canon is her canon_recall tool.
-  'CLERK-01': made('record votes filings minutes statements', async (k, cycle) => {
+  'CLERK-01': made('record votes filings minutes statements', async (k, cycle, ctx) => {
     await k.whole('Every initiative on the city\'s tracker, every column', 'Initiative_Tracker', null, null, { allCycles: true });
     await k.whole('Every office and who holds it', 'Civic_Office_Ledger', ['OfficeId', 'Title', 'Type', 'District', 'Holder', 'Status', 'Faction', 'VotingPower', 'Approval', 'TermStart', 'TermEnd', 'NextElection', 'Notes'],
       (r) => String(r.Holder || r.OfficeId || '').trim());
-    const fs = require('fs'), path = require('path');
-    const dir = path.join(__dirname, '..', 'output', 'civic-voice');
+    // output/civic-voice is tracked in git, so it exists in every checkout: a folder that cannot be listed, or a statement file
+    // that cannot be read or parsed, is said as unreadable — never "nothing on the record"
+    const dir = path.join(defaults(ctx.deps).root, 'output', 'civic-voice');
+    let listed = null, dirFault = '';
+    try { listed = fs.readdirSync(dir); } catch (e) { dirFault = e.code === 'ENOENT' ? 'the folder is missing' : readFault(e); }
     for (const c of [Number(cycle), Number(cycle) - 1, Number(cycle) - 2]) {
-      let files = [];
-      try { files = fs.readdirSync(dir).filter((f) => f.endsWith('_c' + c + '.json')).sort(); } catch (e) { files = []; }
-      const lines = [];
+      const title = 'What the city\'s offices put on the record, Cycle ' + c;
+      if (!listed) { k.blocks.push({ title, text: 'unavailable (the offices\' statement files could not be read: ' + dirFault + ')' }); continue; }
+      const files = listed.filter((f) => f.endsWith('_c' + c + '.json')).sort();
+      const lines = [], unread = [];
       for (const f of files) {
-        let d = null; try { d = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')); } catch (e) { d = null; }
+        let d = null; try { d = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')); } catch (e) { unread.push(f.replace(/_c\d+\.json$/, '').replace(/_/g, ' ') + ' (' + readFault(e) + ')'); continue; }
         if (!d || Number(d.cycle) !== c) continue;
         for (const st of d.statements || []) {
           lines.push(String(d.speaker || '').trim() + ' — ' + String(st.type || '').replace(/_/g, ' ') + (st.initiative ? ' on ' + st.initiative : '') + (st.topic ? ' (' + String(st.topic).trim() + ')' : '') +
             (st.decision ? '\n  decided: ' + String(st.decision).trim().slice(0, 300) : '') + (st.quote ? '\n  said: "' + String(st.quote).trim().slice(0, 300) + '"' : '') + (st.statementId ? '\n  [' + st.statementId + ']' : ''));
         }
       }
-      k.blocks.push({ title: 'What the city\'s offices put on the record, Cycle ' + c, text: lines.length ? lines.join('\n') : 'nothing on the record this Cycle' });
+      const fault = unread.length ? '(could not be read: ' + unread.join('; ') + ')' : '';
+      k.blocks.push({ title, text: lines.length ? lines.join('\n') + (fault ? '\n' + fault : '') : fault || 'nothing on the record this Cycle' });
     }
   }),
 });
@@ -573,15 +603,21 @@ const reportTask = (cycle, last) => (last
 // that finished (cron-civic-run.js runWorkerDatawake writes output/cron-civic/datawake/<agentDir>_<date>.json). A record
 // that ended mid-lookup is not a report (2026-11-16: the emergency director's "Let me check transit metrics…"); nor is one
 // made before the lean shape (template worker/1 — builder 2026-11-17: "broken entries from a bad agent build").
-function lastReport(agentDir, beforeDate, deps) {
+// No datawake folder is none yet: runWorkerDatawake makes it before its first record. A record that cannot be read or
+// parsed is not passed over as if it were not there (an older report would be handed as the last): it goes into `unread`
+// (an array the caller passes), and without one it throws. The search still goes on to the newest readable report.
+function lastReport(agentDir, beforeDate, deps, unread) {
   const root = (deps && deps.root) || ROOT;
   const dir = path.join(root, 'output', 'cron-civic', 'datawake');
-  let files = []; try { files = fs.readdirSync(dir); } catch (e) { return null; }
+  const fail = (what) => { if (!unread) throw new Error('your report record could not be read: ' + what); unread.push(what); };
+  let files = [];
+  try { files = fs.readdirSync(dir); } catch (e) { if (e.code !== 'ENOENT') fail('the folder that holds them, ' + readFault(e)); return null; }
   const pre = agentDir + '_';
   const dated = files.filter((f) => f.startsWith(pre) && /^\d{4}-\d{2}-\d{2}\.json$/.test(f.slice(pre.length)))
     .map((f) => f.slice(pre.length, pre.length + 10)).filter((d) => !beforeDate || d < beforeDate).sort().reverse();
   for (const d of dated) {
-    let rec; try { rec = JSON.parse(fs.readFileSync(path.join(dir, pre + d + '.json'), 'utf8')); } catch (e) { continue; }
+    // the fault alone, not the record's date: the worker is handed Cycles, never calendar dates
+    let rec; try { rec = JSON.parse(fs.readFileSync(path.join(dir, pre + d + '.json'), 'utf8')); } catch (e) { fail(readFault(e)); continue; }
     // the finished endings are cron-civic-run.js workerReplyVerdict's own: what it saves as a statement is a report here
     if (rec && rec.template === 'worker/2' && ['stop', 'end_turn'].includes(rec.finishReason) && String(rec.statement || '').trim())
       return { date: d, cycle: Number(rec.cycle), statement: String(rec.statement).trim() };
@@ -625,18 +661,22 @@ async function buildWake(opts) {
     whole.blocks.forEach((b) => { records[b.title] = b.text; });
   }
   const memory = await gatherMemory(office.popid, question || fill.key, o.deps);
-  const decisions = pastDecisions(office.popid, office.agentDir, o.deps);
-  const last = lean && !question ? lastReport(office.agentDir, o.date || new Date().toISOString().slice(0, 10), o.deps) : null;
+  // what of a record could not be read is said where the record would stand, never as "nothing on record"
+  const unreadable = { decisions: [], lastReport: [] };
+  const decisions = pastDecisions(office.popid, office.agentDir, o.deps, unreadable.decisions);
+  const last = lean && !question ? lastReport(office.agentDir, o.date || new Date().toISOString().slice(0, 10), o.deps, unreadable.lastReport) : null;
+  const decisionsFault = unreadable.decisions.length ? '(your record of what you decided could not be read' + (decisions.length ? ' in full' : '') + ': ' + unreadable.decisions.join('; ') + ')' : '';
   const system = [who.line].concat(lean ? ['', JOBS[o.officeId] + ' ' + RECORD_DUTY] : [], memory.entries.length ? ['', 'From your own memory:', ...memory.entries.map((m) => '- (' + m.when + ') ' + m.text)] : []).join('\n');
   const user = [
     ...fill.blocks.map((b) => b.title + ':\n' + b.text),
     'What you have decided and said on the record:\n' + (decisions.length
       ? decisions.map((d) => '- Cycle ' + d.cycle + ', ' + d.type + (d.askedBy ? ' — asked by ' + d.askedBy + ': ' + d.question + '\n  You answered: ' + d.said : ': ' + d.said)).join('\n')
-      : '- nothing on record'),
+      : decisionsFault ? '' : '- nothing on record') + (decisionsFault ? (decisions.length ? '\n' : '') + decisionsFault : ''),
     ...(last ? ['Your last report on the record (Cycle ' + last.cycle + '):\n' + last.statement] : []),
+    ...(unreadable.lastReport.length ? ['(' + (last ? (unreadable.lastReport.length > 1 ? 'later weekly records of yours' : 'a later weekly record of yours') : 'your last report on the record') + ' could not be read: ' + unreadable.lastReport.join('; ') + ')'] : []),
     ...(question ? [askerLine + ' asks you:\n\n' + question].concat(lean ? [ON_RECORD('answer')] : []) : lean ? [reportTask(o.cycle, last)] : []),
   ].join('\n\n');
-  return { office, system, user, memory, decisions, records, lean, last };
+  return { office, system, user, memory, decisions, records, lean, last, unreadable };
 }
 
 // Who a worker is, alone: the sheet line and their gathered memory — the same system turn buildWake gives them, with
@@ -687,6 +727,8 @@ function toolsFor(officeId, opts) {
     levers.map((l) => LEVER_TOOLS[l]((opts && opts.patrolStrategies) || ['balanced', 'suppress_hotspots', 'community_presence'])));
 }
 // The ledger snapshot the engine's dump writes each Cycle (output/simulation_ledger_snapshot.jsonl): who lives where.
+// dumpLedger.js rewrites it whole every Cycle, so missing is not none yet: a missing or unreadable snapshot throws, never
+// "nobody lives there".
 function ledgerSnapshot(deps) {
   const d = deps || {};
   if (d.ledgerRows) return d.ledgerRows;
@@ -710,9 +752,13 @@ async function neighborhoodRead(input, deps) {
     const biz = (await sheets.getSheetAsObjects('Business_Ledger')).filter((r) => same(r.Neighborhood));
     parts.push('Businesses in it (' + biz.length + '):\n' + (biz.length ? table(biz, ['BIZ_ID', 'Name', 'Sector', 'Employee_Count'].filter((c) => c in biz[0])) : 'none'));
   } catch (e) { parts.push('Businesses in it: unavailable (' + e.message + ')'); }
-  const people = ledgerSnapshot(deps).filter((r) => same(r.Neighborhood) && !/deceased|archived/i.test(String(r.Status || '')));
-  parts.push('Residents on the city\'s ledger who live there (' + people.length + '):\n' + (people.length
-    ? table(people.map((r) => ({ Name: r.Name || [r.First, r.Last].filter(Boolean).join(' '), Role: r.RoleType, Born: r.BirthYear })), ['Name', 'Role', 'Born']) : 'none'));
+  let ledger = null;
+  try { ledger = ledgerSnapshot(deps); } catch (e) { parts.push('Residents on the city\'s ledger who live there: unavailable (the ledger snapshot could not be read: ' + e.message + ')'); }
+  if (ledger) {
+    const people = ledger.filter((r) => same(r.Neighborhood) && !/deceased|archived/i.test(String(r.Status || '')));
+    parts.push('Residents on the city\'s ledger who live there (' + people.length + '):\n' + (people.length
+      ? table(people.map((r) => ({ Name: r.Name || [r.First, r.Last].filter(Boolean).join(' '), Role: r.RoleType, Born: r.BirthYear })), ['Name', 'Role', 'Born']) : 'none'));
+  }
   return capLines(parts.join('\n\n'), RECORD_CAP);
 }
 const capTo = (s, n) => (s.length > n ? s.slice(0, n) + '\n(cut at ' + n + ' characters)' : s);

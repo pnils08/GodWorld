@@ -1,0 +1,16 @@
+# agy brief — what feeds a council seat paperwork: attack the plan before the builder rules (pipeline.110 Task 11; engine-sheet, 2026-12-01)
+
+**Read-only. Write only `output/antigravity/2026-12-01-review-paperwork-feed-plan.md`.** No scripts that write, no model calls, no test runs.
+
+Plan: `output/engine-sheet/2026-12-01-t11/opus-plan-paperwork-feed.md` (an Opus planner's, read-only, claims until checked). Why it exists: `output/engine-sheet/2026-12-01-t11/d5-trial-1-read.md` — D5's no-write trial on the new seat wake spent the whole wake on filings ("publishing office", "format", "dated submission reference"). The builder ruled that frame out (2026-11-30, `docs/plans/2026-11-27-initiatives-propose-vote-pass-fail.md` §Builder direction: "There is no active mechanism to track "filed" paperwork, that's the old code"; the council is propose / vote / pass-fail). Related plans it must fit: M19 the old rows ride out (`output/engine-sheet/2026-11-30-c51m/opus-plan-old-rows-ride-out.md`), the seat wake (`output/engine-sheet/2026-12-01-t11/d5-seat-build-spec.md`, `scripts/seatWake.js`).
+
+Attack:
+1. **Completeness.** Any source that hands a seat (old path or seat template) a filing / audit / submission / publish / clerk / receipt demand that the plan's table misses — and the plan's **unchecked** list: open each of those readers (`cityHallLedger`, `cascadeMayorDecisions`, `cron-civic-eval`, `newsroom-digest`, `modelFitScore`, `ingestCivicWiki`, `buildOpinionSlice`, `buildInvestigationsSlice`, `buildInitiativeCards`, `buildInitiativePackets`, `queryLedger`) and say whether it hands a seat or Mara anything, and whether a fix breaks it; and whether a seat/1 record's moves reach `renderWeekday` (`cron-civic-run.js:~1267`).
+2. **Each fix against its readers.** For rows 1–4, 6, 8–10: does the fix break any reader (all of phase*, utilities, lib, scripts, dashboard)? Especially: NextScheduledAction not written once M19's dial is on (who still needs that text — approval, the promise "changed" check, the gate's audit, the engine's phase machine, the reporters' slices); the G-PREP2 skip for Standing rows; Acceptance made optional (`filterDirectiveBlocks`, `maraM1`, the tick tests).
+3. **Puppet check.** Option A hands Mara the floor and each seat's floor record: does any of it tell her what to ask or conclude? Is "kept" evidence for a promise (a ballot cast) a judgment the code makes for her?
+4. **The guard.** Would any fix add a refusal in the civic move path (`.claude/hooks/civic-gate-guard.sh` scope)? The plan says the NextScheduledAction cut is a warning, not a refusal — is that true at the line it would sit on?
+5. **Sequencing.** Step 1 (block 5's short version) is called code-only, no live effect while `SEAT_LIVE` is empty — true? Step 4: a seat on the new weekday wake still speaks Sunday from the old packet and persona — what does that do to Mara's next directive, and does the plan's order prevent it?
+6. **Engine output is truth.** Any fix that rewrites, clears or back-fills a tracker row's existing text, or `promises.jsonl`, outside the sanctioned write paths.
+7. Anything in the plan the code does not hold.
+
+Each finding: file:line, the input, what breaks. Verdict: BUILD / BUILD-WITH-CHANGES / HOLD.

@@ -439,3 +439,61 @@ test('seatGateContext: board ids, geography and confrontations off buildGameBloc
   assert.equal(bad.boardIds.size, 0);
   assert.deepEqual(bad.childToParent, {});
 }));
+
+// ---- lead review round 1: an unreadable record is said as unreadable, never as empty ----
+test('readJsonlFile: missing is none yet only when the caller says so; every line torn is damaged; faults in plain words', () => workspace((root) => {
+  const f = path.join(root, 'x.jsonl');
+  assert.equal(sw.readJsonlFile(f, { missingIsNone: true }), null);
+  assert.throws(() => sw.readJsonlFile(f), /^Error: the file is missing$/);
+  fs.writeFileSync(f, '{torn\n{also torn\n');
+  assert.throws(() => sw.readJsonlFile(f, { missingIsNone: true }), /^Error: the file is damaged$/);
+  fs.writeFileSync(f, '{torn\n{"a":1}\n');
+  assert.deepEqual(sw.readJsonlFile(f), [{ a: 1 }]);
+  // the default prev reader: a damaged dump is said in her approval block, not taken as "not on file"
+  fs.mkdirSync(path.join(root, 'output', 'beats', 'prev'), { recursive: true });
+  fs.writeFileSync(path.join(root, 'output', 'beats', 'prev', 'Civic_Office_Ledger.jsonl'), '{torn\n');
+  const dd = deps(root); delete dd.readPrev;
+  return sw.buildWake({ officeId: 'COUNCIL-D5', cycle: 117, officeMap: OFFICE_MAP, gate: gate(), deps: dd }).then((w) => {
+    assert.match(w.blocks[0].text, /^Approval, Cycle 116: unreadable \(last Cycle's Civic_Office_Ledger \(the file is damaged\)\)$/m);
+    assert.ok(w.unreadable.some((u) => /^Your approval: last Cycle's Civic_Office_Ledger \(the file is damaged\)$/.test(u)));
+    assert.ok(!/SyntaxError|Unexpected token|ENOENT|EACCES/.test(w.user));
+  });
+}));
+
+test('her moves: no moves folder is none yet; a listed file that cannot be read, or a folder fault, is said in block 8 and in unreadable', async () => {
+  await workspace(async (root) => {
+    fs.rmSync(path.join(root, 'output', 'cron-civic', 'moves'), { recursive: true });
+    const u0 = []; assert.deepEqual(sw.foldedMoves(root, u0), []); assert.deepEqual(u0, []);
+    fs.writeFileSync(path.join(root, 'output', 'cron-civic', 'moves'), 'not a folder');
+    const u1 = []; sw.foldedMoves(root, u1);
+    assert.deepEqual(u1, ['the moves folder (the file could not be opened)']);
+  });
+  await workspace(async (root) => {
+    const dir = path.join(root, 'output', 'cron-civic', 'moves');
+    fs.writeFileSync(path.join(dir, 'moves_c115.jsonl'), '{torn\n');
+    const w = await sw.buildWake({ officeId: 'COUNCIL-D5', cycle: 117, officeMap: OFFICE_MAP, gate: gate(), deps: deps(root) });
+    assert.match(w.blocks[6].text, /^Your moves:\nunavailable \(your move record could not be read: Cycle 115 \(the file is damaged\)\)\n/);
+    assert.ok(w.unreadable.includes('What you have done and said on the record: your move record could not be read in full: Cycle 115 (the file is damaged)'));
+    fs.writeFileSync(path.join(dir, 'moves_c116.jsonl'), JSON.stringify({ moveId: 'MV-1', cycle: 116, popid: 'POP-00043', type: 'work', payload: { initiativeId: 'INIT-003' }, status: 'pending' }) + '\n');
+    const w2 = await sw.buildWake({ officeId: 'COUNCIL-D5', cycle: 117, officeMap: OFFICE_MAP, gate: gate(), deps: deps(root) });
+    assert.match(w2.blocks[6].text, /work: initiativeId: INIT-003 — pending\n\(your move record could not be read in full: Cycle 115 \(the file is damaged\)\)/);
+  });
+});
+
+test('child areas that cannot be read: the residents block is unreadable and the district blocks say so — no child-area resident dropped as none', async () => workspace(async (root) => {
+  const noChild = { getSheetAsObjects: async (tab) => (tab === 'Neighborhood_Map' ? [{ Cycle: '117', Neighborhood: 'East Oakland', Sentiment: '0.2' }] : (TABS[tab] || []).map((r) => Object.assign({}, r))) };
+  const w = await sw.buildWake({ officeId: 'COUNCIL-D5', cycle: 117, officeMap: OFFICE_MAP, gate: gate(), deps: deps(root, { sheets: noChild }) });
+  const res = w.blocks.find((b) => /residents put on the record/.test(b.title)).text;
+  assert.equal(res, 'unreadable (the neighborhood map\'s child areas could not be read, so a resident of a child area cannot be placed in a neighborhood)');
+  assert.match(w.blocks[1].text, /^\(the neighborhood map's child areas could not be read\)\n/);
+  assert.match(w.blocks[4].text, /^\(the neighborhood map's child areas could not be read: a row naming only a child area of yours is not placed here\)\n/);
+  for (const t of ['East Oakland, Cycle 117', 'What the city runs in your district']) assert.ok(w.unreadable.includes(t + ': the neighborhood map\'s child areas could not be read'), t);
+  assert.ok(w.unreadable.some((u) => /^What East Oakland's residents put on the record: unreadable/.test(u)));
+}));
+
+test('a Ballots cell that will not parse is named in her ballots, not passed over', async () => workspace(async (root) => {
+  const torn = { getSheetAsObjects: async (tab) => (tab === 'Initiative_Tracker' ? TABS.Initiative_Tracker.concat([{ InitiativeID: 'INIT-022', Name: 'Torn', Type: 'motion', Status: 'passed', AffectedNeighborhoods: 'Dimond', Ballots: '{"COUNCIL-D5":"YE' }]) : (TABS[tab] || []).map((r) => Object.assign({}, r))) };
+  const w = await sw.buildWake({ officeId: 'COUNCIL-D5', cycle: 117, officeMap: OFFICE_MAP, gate: gate(), deps: deps(root, { sheets: torn }) });
+  assert.match(w.blocks[6].text, /\n- INIT-022: ballots could not be read\n/);
+  assert.ok(w.unreadable.includes('What you have done and said on the record: INIT-022: ballots could not be read'));
+}));

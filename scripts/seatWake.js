@@ -42,10 +42,18 @@ const MOVES_SPENT = 'Your moves for this wake are spent.';
 const LATE_CALL = 'No more tool calls this wake.';
 const REFLECTION_CYCLES = 3;   // the residents' words handed in the pack: this Cycle and the two before
 
-function readJsonlOrNull(file) {   // null = no file (unreadable); [] = a file with no rows
-  let text; try { text = fs.readFileSync(file, 'utf8'); } catch (e) { return null; }
+// A file that cannot be read throws, its fault in plain words (workerWake.readFault: no parser text, no errno name): an
+// unreadable record is said as unreadable, never as empty (builder 2026-11-24, RECORD_DUTY). opts.missingIsNone: the file
+// not existing is a true none yet (null), said by the caller with why. A file whose every line is torn is damaged; one torn
+// line beside good rows is skipped (as workerWake.readJsonl).
+function readJsonlFile(file, opts) {
+  let text;
+  try { text = fs.readFileSync(file, 'utf8'); }
+  catch (e) { if (e.code === 'ENOENT' && opts && opts.missingIsNone) return null; throw new Error(W.readFault(e)); }
   const out = [];
-  for (const l of text.split('\n')) { if (!l.trim()) continue; try { out.push(JSON.parse(l)); } catch (e) { /* a torn line is skipped */ } }
+  let torn = 0;
+  for (const l of text.split('\n')) { if (!l.trim()) continue; try { out.push(JSON.parse(l)); } catch (e) { torn++; } }
+  if (torn && !out.length) throw new Error('the file is damaged');
   return out;
 }
 function defaults(deps) {
@@ -54,9 +62,15 @@ function defaults(deps) {
   return {
     root,
     sheets: d.sheets || require('../lib/sheets'),
-    readPrev: d.readPrev || ((tab) => readJsonlOrNull(path.join(root, 'output', 'beats', 'prev', tab + '.jsonl'))),
-    readPrevMeta: d.readPrevMeta || (() => { try { return JSON.parse(fs.readFileSync(path.join(root, 'output', 'beats', 'prev', 'meta.json'), 'utf8')); } catch (e) { return null; } }),
-    ledgerRows: d.ledgerRows ? () => d.ledgerRows : (() => { const r = readJsonlOrNull(path.join(root, 'output', 'simulation_ledger_snapshot.jsonl')); return r && r.filter((x) => x && x.POPID); }),
+    // no prev file is none yet: dumpBeatTabs.js publishGeneration leaves prev/ empty on its first publish (as workerWake readPrev)
+    readPrev: d.readPrev || ((tab) => readJsonlFile(path.join(root, 'output', 'beats', 'prev', tab + '.jsonl'), { missingIsNone: true })),
+    readPrevMeta: d.readPrevMeta || (() => {
+      let text; try { text = fs.readFileSync(path.join(root, 'output', 'beats', 'prev', 'meta.json'), 'utf8'); }
+      catch (e) { if (e.code === 'ENOENT') return null; throw new Error(W.readFault(e)); }
+      try { return JSON.parse(text); } catch (e) { throw new Error(W.readFault(e)); }
+    }),
+    // the snapshot is written every Cycle by the engine's dump: missing is unreadable, not none
+    ledgerRows: d.ledgerRows ? () => d.ledgerRows : (() => readJsonlFile(path.join(root, 'output', 'simulation_ledger_snapshot.jsonl')).filter((x) => x && x.POPID)),
     loadMolds: d.loadMolds || (() => require('../lib/civicMolds').loadMoldsFromBeats(root)),
   };
 }
@@ -105,19 +119,29 @@ function currentMap(rows) {
   const maxC = Math.max(...cyc);
   return rows.filter((r) => Number(r.Cycle) === maxC);
 }
-// child area -> parent hood off the map's own ChildAreas column (the slice's reader, rows only)
+// child area -> parent hood off the map's own ChildAreas column (the slice's reader, rows only). A map it cannot read
+// throws to the caller, which says so: a child-area resident is never dropped as if absent.
 function childToParent(mapRows) {
-  try { return require('./buildCivicOfficeSlice').childToParentFromAudit({ snapshots: { Neighborhood_Map: mapRows } }); } catch (e) { return {}; }
+  return require('./buildCivicOfficeSlice').childToParentFromAudit({ snapshots: { Neighborhood_Map: mapRows } });
 }
 const foldWith = (c2p) => (h) => { const k = low(h); return (c2p && Object.prototype.hasOwnProperty.call(c2p, k) && c2p[k]) || s(h); };
 // Every move the city's offices filed, folded last-line-wins per moveId across the week files (as loadMoveLedgerFolded,
 // cron-civic-run.js): a status line (moveId, status, detail) carries no popid, so the fold comes before the pick.
-function foldedMoves(root) {
+// unread: collects what could not be read (the rest is still read). No moves folder is none yet: every writer
+// (cron-civic-run.js appendMoveLedger, civicActionSession.js appendSession) makes it on the first move. Any other fault on
+// the folder, or a file it lists that cannot be read, is unreadable, never skipped.
+function foldedMoves(root, unread) {
   const dir = path.join(root, 'output', 'cron-civic', 'moves');
-  let files = []; try { files = fs.readdirSync(dir).filter((x) => /^moves_c\d+\.jsonl$/.test(x)); } catch (e) { return []; }
+  let files = [];
+  try { files = fs.readdirSync(dir).filter((x) => /^moves_c\d+\.jsonl$/.test(x)); }
+  catch (e) { if (e.code !== 'ENOENT') unread.push('the moves folder (' + W.readFault(e) + ')'); return []; }
   files.sort((a, b) => Number(a.match(/\d+/)[0]) - Number(b.match(/\d+/)[0]));
   const byId = new Map();
-  for (const f of files) for (const m of readJsonlOrNull(path.join(dir, f)) || []) if (m && m.moveId) byId.set(m.moveId, Object.assign({}, byId.get(m.moveId), m));
+  for (const f of files) {
+    let rows;
+    try { rows = readJsonlFile(path.join(dir, f)); } catch (e) { unread.push('Cycle ' + f.match(/\d+/)[0] + ' (' + e.message + ')'); continue; }
+    for (const m of rows) if (m && m.moveId) byId.set(m.moveId, Object.assign({}, byId.get(m.moveId), m));
+  }
   return [...byId.values()];
 }
 
@@ -138,47 +162,64 @@ async function buildWake(opts) {
   const blocks = [], records = {}, unreadable = [];
   const add = async (title, read) => {
     let pack, whole;
-    try { const r = await read(); if (r == null) return; pack = typeof r === 'string' ? r : r.pack; whole = typeof r === 'string' ? r : r.whole; }
+    let unread = [];
+    try { const r = await read(); if (r == null) return; pack = typeof r === 'string' ? r : r.pack; whole = typeof r === 'string' ? r : r.whole; unread = (typeof r === 'object' && r.unread) || []; }
     catch (e) { pack = whole = 'unavailable (' + ((e && e.message) || e) + ')'; }
     if (/^(unavailable|unreadable)\b/.test(pack)) unreadable.push(title + ': ' + pack);
+    unread.forEach((u) => unreadable.push(title + ': ' + u));   // a part of the block that could not be read, said in it
     blocks.push({ title, text: pack });
     records[title] = whole;
   };
-  const prevMeta = d.readPrevMeta();
+  // the dump before this one: none yet (no file) is "not on file"; a fault reading it is said as unreadable where it is used
+  let prevMeta = null, prevFault = null;
+  try { prevMeta = d.readPrevMeta(); } catch (e) { prevFault = 'the last dump\'s record (' + e.message + ')'; }
   const prevIsLast = !!(prevMeta && Number(prevMeta.cycle) === cycle - 1);
+  const readPrev = (tab) => { if (prevFault) throw new Error(prevFault); try { return d.readPrev(tab); } catch (e) { throw new Error('last Cycle\'s ' + tab + ' (' + e.message + ')'); } };
 
   // 1 her approval: the office ledger's row, last Cycle's off the dump before it, the engine's own line, the rule
   await add('Your approval', async () => {
     const row = (await tab('Civic_Office_Ledger')).find((r) => s(r.OfficeId) === office.officeId);
-    const prevRows = prevIsLast ? d.readPrev('Civic_Office_Ledger') : null;
+    let prevRows = null, prevIssue = null;
+    try { prevRows = prevFault || prevIsLast ? readPrev('Civic_Office_Ledger') : null; } catch (e) { prevIssue = e.message; }
     const prow = prevRows && prevRows.find((r) => s(r.OfficeId) === office.officeId);
     const rip = (await tab('Ripple_Ledger')).filter((r) => s(r.CauseType) === 'approval-shift' && s(r.CauseId) === office.officeId);
     const now = rip.filter((r) => Number(r.Cycle) === cycle);
     const lines = [
       'Approval, Cycle ' + cycle + ': ' + (row && s(row.Approval) !== '' ? s(row.Approval) : 'not on the office ledger'),
-      'Approval, Cycle ' + (cycle - 1) + ': ' + (prow && s(prow.Approval) !== '' ? s(prow.Approval) : 'not on file'),
+      'Approval, Cycle ' + (cycle - 1) + ': ' + (prevIssue ? 'unreadable (' + prevIssue + ')' : prow && s(prow.Approval) !== '' ? s(prow.Approval) : 'not on file'),
       'The engine\'s line for Cycle ' + cycle + ': ' + (now.length ? now.map((r) => cell(r.CauseDetail) + ' (Magnitude ' + s(r.Magnitude) + ')').join(' / ') : 'none'),
       APPROVAL_RULE,
     ];
     const hist = rip.slice().sort((a, b) => Number(b.Cycle) - Number(a.Cycle));
     return { pack: lines.join('\n'), whole: lines.join('\n') + '\nThe engine\'s line, every Cycle on the ripple ledger:\n' +
-      (hist.length ? hist.map((r) => 'Cycle ' + s(r.Cycle) + ': ' + cell(r.CauseDetail) + ' (Magnitude ' + s(r.Magnitude) + ')').join('\n') : 'none') };
+      (hist.length ? hist.map((r) => 'Cycle ' + s(r.Cycle) + ': ' + cell(r.CauseDetail) + ' (Magnitude ' + s(r.Magnitude) + ')').join('\n') : 'none'),
+      unread: prevIssue ? [prevIssue] : [] };
   });
 
   // 2 each hood of hers: its map row, every column, last Cycle's value beside each
-  let mapRows = [], c2p = {};
-  try { mapRows = currentMap(await tab('Neighborhood_Map')); c2p = childToParent(mapRows); } catch (e) { mapRows = null; }
+  // the child areas fold to their hood off the map's ChildAreas: when they cannot be read, every block that places a
+  // resident or a row by neighborhood says so (a child-area resident is never dropped as if absent)
+  let mapRows = [], c2p = {}, c2pIssue = null;
+  try { mapRows = currentMap(await tab('Neighborhood_Map')); } catch (e) { mapRows = null; }
+  if (mapRows === null) c2pIssue = 'the neighborhood map could not be read, so its child areas could not be read';
+  else { try { c2p = childToParent(mapRows); } catch (e) { c2p = {}; c2pIssue = 'the neighborhood map\'s child areas could not be read'; } }
   const fold = foldWith(c2p);
-  const prevMap = d.readPrev('Neighborhood_Map');
+  let prevMap = null, prevMapIssue = null;
+  try { prevMap = readPrev('Neighborhood_Map'); } catch (e) { prevMapIssue = e.message; }
   for (const hood of office.hoods) {
     const row = (mapRows || []).find((r) => low(r.Neighborhood) === low(hood));
     await add(hood + ', Cycle ' + (row && s(row.Cycle) ? s(row.Cycle) : cycle), async () => {
       if (mapRows === null) throw new Error('the neighborhood map could not be read');
-      if (!row) return 'no row for ' + hood + ' on the neighborhood map';
+      const notes = [], unread = [];
+      if (c2pIssue) { notes.push('(' + c2pIssue + ')'); unread.push(c2pIssue); }
+      if (!row) { const t = notes.concat(['no row for ' + hood + ' on the neighborhood map']).join('\n'); return { pack: t, whole: t, unread }; }
       const prow = (prevMap || []).find((r) => low(r.Neighborhood) === low(hood) && (s(r.Cycle) ? Number(r.Cycle) === cycle - 1 : prevIsLast));
+      if (prevMapIssue) { notes.push('(last Cycle\'s row is unreadable: ' + prevMapIssue + ')'); unread.push(prevMapIssue); }
+      else if (!prow) notes.push('(last Cycle\'s row is not on file)');
       const lines = Object.keys(row).filter((k) => k).map((k) => k + ': ' + cell(row[k]) +
         (prow && !['Neighborhood', 'Cycle', 'Timestamp'].includes(k) && k in prow ? ' (Cycle ' + (cycle - 1) + ': ' + cell(prow[k]) + ')' : ''));
-      return (prow ? '' : '(last Cycle\'s row is not on file)\n') + lines.join('\n');
+      const text = notes.concat(lines).join('\n');
+      return { pack: text, whole: text, unread };
     });
   }
 
@@ -193,8 +234,10 @@ async function buildWake(opts) {
   const officePops = new Set([...((o.officeMap || {}).offices || []), ...((o.officeMap || {}).projects || [])].map((x) => s(x.popid).toUpperCase()).filter(Boolean));
   let intake = null, intakeIssue = null, ledger = null;
   try { intake = await tab('Reflection_Intake'); } catch (e) { intakeIssue = 'Reflection_Intake could not be read: ' + e.message; }
-  try { ledger = d.ledgerRows(); } catch (e) { ledger = null; }
-  if (!intakeIssue && !ledger) intakeIssue = 'the citizen ledger snapshot could not be read, so no resident can be placed in a neighborhood';
+  let ledgerFault = '';
+  try { ledger = d.ledgerRows(); } catch (e) { ledger = null; ledgerFault = ' (' + e.message + ')'; }
+  if (!intakeIssue && !ledger) intakeIssue = 'the citizen ledger snapshot could not be read' + ledgerFault + ', so no resident can be placed in a neighborhood';
+  if (!intakeIssue && c2pIssue) intakeIssue = c2pIssue + ', so a resident of a child area cannot be placed in a neighborhood';
   const home = new Map(); (ledger || []).forEach((r) => home.set(s(r.POPID).toUpperCase(), { hood: fold(r.Neighborhood), name: s(r.Name) || [r.First, r.Last].filter(Boolean).join(' ') }));
   const lo = cycle - REFLECTION_CYCLES + 1;
   for (const hood of office.hoods) {
@@ -220,8 +263,10 @@ async function buildWake(opts) {
       const x = (await tab('City_Treasury')).filter((r) => s(r.Entry).toUpperCase() === 'EXPENSE' && String(r.Note == null ? '' : r.Note).startsWith('D' + office.n + ' '));
       spend = x.length ? W.table(x, ['Cycle', 'Entry', 'Amount', 'Counterparty', 'BalanceAfter', 'Note']) : 'none';
     } catch (e) { spend = 'unavailable (' + e.message + ')'; }
-    return (t.length ? t.map((r) => fields(r)).join('\n\n') : 'no initiative on the city\'s tracker names ' + andList(office.hoods)) +
+    const text = (c2pIssue ? '(' + c2pIssue + ': a row naming only a child area of yours is not placed here)\n' : '') +
+      (t.length ? t.map((r) => fields(r)).join('\n\n') : 'no initiative on the city\'s tracker names ' + andList(office.hoods)) +
       '\n\nThe city treasury\'s expenses filed to District ' + office.n + ':\n' + spend;
+    return { pack: text, whole: text, unread: c2pIssue ? [c2pIssue] : [] };
   });
 
   // 6 the council floor: with the molds on, the motions waiting a vote, each kind and the city's money; off, the eight
@@ -248,9 +293,11 @@ async function buildWake(opts) {
   if (conf) await add('Mara\'s question to you', async () => W.askAndWhy(conf.sourceText) || s(conf.demand) || 'unreadable (the question\'s text is not on file)');
 
   // 8 what she has done and said: her moves by POPID with each one's status, her ballots, her last statement
-  const last = W.lastReport(office.agentDir, date, { root: d.root });
+  const lastUnread = [];
+  const last = W.lastReport(office.agentDir, date, { root: d.root }, lastUnread);
   await add('What you have done and said on the record', async () => {
-    const mv = foldedMoves(d.root).filter((m) => s(m.popid).toUpperCase() === s(office.popid).toUpperCase())
+    const unread = [], movesUnread = [];
+    const mv = foldedMoves(d.root, movesUnread).filter((m) => s(m.popid).toUpperCase() === s(office.popid).toUpperCase())
       .sort((a, b) => Number(a.cycle) - Number(b.cycle) || s(a.at).localeCompare(s(b.at)));
     const said = (p) => Object.entries(p || {}).filter(([k, v]) => k !== 'source' && v != null && s(v) !== '').map(([k, v]) => k + ': ' + cell(Array.isArray(v) ? v.join(', ') : v)).join('; ');
     const moves = mv.map((m) => '- Cycle ' + s(m.cycle) + (m.date ? ' (' + m.date + ')' : '') + ', ' + s(m.type) + ': ' + said(m.payload) + ' — ' + (s(m.status) || 'pending') + (m.detail ? ' (' + cell(m.detail) + ')' : ''));
@@ -258,13 +305,25 @@ async function buildWake(opts) {
     try {
       ballots = [];
       for (const r of await tab('Initiative_Tracker')) {
-        let b = null; try { b = s(r.Ballots) ? JSON.parse(s(r.Ballots)) : null; } catch (e) { b = null; }
-        if (b && typeof b === 'object' && b[office.officeId]) ballots.push('- ' + s(r.InitiativeID) + ' "' + s(r.Name) + '": ' + b[office.officeId] + ' (Status: ' + (s(r.Status) || 'blank') + ')');
+        // a Ballots cell that will not parse is named, never passed over: it may hold her ballot
+        let b = null;
+        if (s(r.Ballots)) {
+          try { b = JSON.parse(s(r.Ballots)); } catch (e) { b = null; }
+          if (!b || typeof b !== 'object' || Array.isArray(b)) { ballots.push('- ' + s(r.InitiativeID) + ': ballots could not be read'); unread.push(s(r.InitiativeID) + ': ballots could not be read'); continue; }
+        }
+        if (b && b[office.officeId]) ballots.push('- ' + s(r.InitiativeID) + ' "' + s(r.Name) + '": ' + b[office.officeId] + ' (Status: ' + (s(r.Status) || 'blank') + ')');
       }
-    } catch (e) { ballots = null; }
-    return ['Your moves:\n' + (moves.length ? moves.join('\n') : 'none yet'),
+    } catch (e) { ballots = null; unread.push('the tracker could not be read'); }
+    if (movesUnread.length) unread.push('your move record could not be read in full: ' + movesUnread.join('; '));
+    if (lastUnread.length) unread.push('your statement record could not be read in full: ' + lastUnread.join('; '));
+    const movesText = movesUnread.length && !moves.length ? 'unavailable (your move record could not be read: ' + movesUnread.join('; ') + ')'
+      : (moves.length ? moves.join('\n') : 'none yet') + (movesUnread.length ? '\n(your move record could not be read in full: ' + movesUnread.join('; ') + ')' : '');
+    const lastText = last ? ' (Cycle ' + last.cycle + '):\n' + last.statement + (lastUnread.length ? '\n(a newer statement record could not be read: ' + lastUnread.join('; ') + ')' : '')
+      : ':\n' + (lastUnread.length ? 'unavailable (your statement record could not be read: ' + lastUnread.join('; ') + ')' : 'none yet');
+    const text = ['Your moves:\n' + movesText,
       'Your ballots:\n' + (ballots === null ? 'unavailable (the tracker could not be read)' : ballots.length ? ballots.join('\n') : 'none yet'),
-      'Your last statement on the record' + (last ? ' (Cycle ' + last.cycle + '):\n' + last.statement : ':\nnone yet')].join('\n\n');
+      'Your last statement on the record' + lastText].join('\n\n');
+    return { pack: text, whole: text, unread };
   });
 
   const task = 'Cycle ' + cycle + ', a working day in your seat. ' + W.ON_RECORD('statement');
@@ -371,4 +430,4 @@ function seatExecutor(o) {
 
 module.exports = { SEAT_LIVE, isSeatLive, SEAT_RE, CHALLENGER_NAMED_BELOW, SEAT_LOST_BELOW, APPROVAL_RULE, READS_PER_WAKE, MOVES_PER_WAKE, LOOP_CALLS,
   READS_SPENT, MOVES_SPENT, LATE_CALL, REFLECTION_CYCLES, MOVE_TOOLS, seatOffice, jobSentence, memoryKey, askerLine, identity, buildWake, foldedMoves,
-  stagedGate, moveTools, toolsFor, moveFrom, seatExecutor };
+  stagedGate, moveTools, toolsFor, moveFrom, seatExecutor, readJsonlFile };

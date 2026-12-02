@@ -881,5 +881,5 @@ function toolExecutor(ctx) {
 }
 
 module.exports = { JOBS, isLean, readRecord, capLines, reportTask, lastReport, neighborhoodRead, FILLS, hasFill, isBuilt, LIVE, slugFor, identity, buildWake, toolsFor, toolExecutor, TOOLS, SHEETS,
-  LEAN_TOOLS, ON_RECORD, RECORD_DUTY,   // pipeline.110 Task 11 — the seat template (scripts/seatWake.js) is built on these
+  LEAN_TOOLS, ON_RECORD, RECORD_DUTY, readFault,   // pipeline.110 Task 11 — the seat template (scripts/seatWake.js) is built on these
   highLow, patrolInForce, askAndWhy, loadMoves, pastDecisions, gatherMemory, whoTheyAre, sheetRead, memoryRecall, table };

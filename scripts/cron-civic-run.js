@@ -1059,7 +1059,17 @@ function prepStands(init, impl, on) {
 // Builder 2026-12-02: a seat or a project director is handed Mara's question and her reason — a block's heading and
 // its Address and Why lines, as she wrote them. Acceptance, Promise and Silence consequence stay on her record.
 function maraAskOnly(blockText) {
-  return String(blockText || '').split('\n').filter(l => /^## /.test(l) || /^- \*\*(Address|Why):\*\*/.test(l)).join('\n');
+  // a field runs to the next field line or heading: a wrapped Address or Why keeps its continuation lines
+  // (agy 2026-12-02 round 2 #2)
+  const out = [];
+  let keep = false;
+  for (const l of String(blockText || '').split('\n')) {
+    if (/^## /.test(l)) { keep = false; out.push(l); continue; }
+    const field = l.match(/^- \*\*([^*]+):\*\*/);
+    if (field) { keep = /^(Address|Why)$/.test(field[1]); if (keep) out.push(l); continue; }
+    if (keep && l.trim()) out.push(l);
+  }
+  return out.join('\n');
 }
 function prepCalendar(impl, due, on) {
   if (!(on === undefined ? PREP_CALENDAR_ON : on)) return { line: null, suffix: '' };
@@ -1450,7 +1460,14 @@ function renderSunday(s) {
     if (st.fullStatement) lines.push('    fullStatement: ' + st.fullStatement);
     // pipeline.110 Task 11: the Sunday chain's next-step prose and running notes are not handed to her (the same two
     // columns the seat and worker wakes leave out); every other field of the update is shown as written
-    const tu = Object.keys(st.trackerUpdates || {}).filter(k => !CHAIN_PROSE_COLS.includes(k)).reduce((o, k) => { o[k] = st.trackerUpdates[k]; return o; }, {});
+    // one level down too: the older nested shape ({ "INIT-007": { … } }) is still accepted from a seat (agy 2026-12-02 round 2 #2)
+    const strip = (obj, deep) => Object.keys(obj || {}).filter(k => !CHAIN_PROSE_COLS.includes(k)).reduce((o, k) => {
+      const v = obj[k];
+      if (deep && v && typeof v === 'object' && !Array.isArray(v)) { const inner = strip(v, false); if (Object.keys(inner).length) o[k] = inner; }
+      else o[k] = v;
+      return o;
+    }, {});
+    const tu = strip(st.trackerUpdates, true);
     if (Object.keys(tu).length) lines.push('    trackerUpdates: ' + JSON.stringify(tu));
   });
   if (j.maraAnswer) lines.push('Reply to you (' + j.maraAnswer.confrontationId + ', ' + j.maraAnswer.kind + '): ' + j.maraAnswer.text);
@@ -2762,8 +2779,10 @@ async function runProjects() {
         const impl = (ownInit && ownInit.implementation) || {};
         const record = ownInit ? [
           'What you run: ' + ownInit.name + (ownInit.budget ? ' — Budget: ' + ownInit.budget : '') + '.',
-          'Where it stands: ' + (cleanInline(impl.summary) || 'in ' + phaseProse(impl.phase)) + '.',
-          impl.nextScheduledAction ? 'On your calendar: ' + cleanInline(impl.nextScheduledAction) + (clock ? ' (C' + clock.nac + ')' : '') + '.' : null,
+          // agy 2026-12-02 round 2 #1: the director's Mara-only turn is the same Sunday packet — the stage line, and the
+          // next-step line only behind the calendar switch (builder 12-01 and 12-02)
+          prepStands(ownInit, impl),
+          PREP_CALENDAR_ON && impl.nextScheduledAction ? 'On your calendar: ' + cleanInline(impl.nextScheduledAction) + (clock ? ' (C' + clock.nac + ')' : '') + '.' : null,
         ].filter(Boolean).join('\n') : '';
         const wallInj = await positionWallInject(officeMap, seat.agentDir);
         const user = [

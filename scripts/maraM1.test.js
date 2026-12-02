@@ -750,3 +750,10 @@ test('sheet_read through her executor leaves the tracker\'s LastUpdated off; eve
     assert.match(plain, /2026-11-29T10:00:00\.000Z/);
   } finally { if (real) require.cache[sheetsPath] = real; else delete require.cache[sheetsPath]; }
 });
+
+test('renderSunday: the chain prose is left out of a nested tracker update too', () => {
+  const out = run.renderSunday({ file: 'mayor_gavel_c999.json', j: { speaker: 'Mayor', statements: [
+    { decision: 'advance', trackerUpdates: { 'INIT-SYN': { ImplementationPhase: 'pilot', NextScheduledAction: 'Confirm the publishing office', MilestoneNotes: 'C999: filing drafted' }, 'INIT-TWO': { NextScheduledAction: 'file it' } } }] } });
+  assert.match(out, /trackerUpdates: \{"INIT-SYN":\{"ImplementationPhase":"pilot"\}\}/);
+  assert.doesNotMatch(out, /NextScheduledAction|publishing office|MilestoneNotes|filing|INIT-TWO/);
+});

@@ -63,5 +63,11 @@ const block = '## Janae Rivers — City Council District 5\n\n- **Agent:** `.cla
 check('her question and her reason only', maraAskOnly(block) === '## Janae Rivers — City Council District 5\n- **Address:** Where does the placement work stand?\n- **Why:** Your Cycle 118 statement says 31 placed.');
 check('no Acceptance, Promise, Silence or Agent line', !/Acceptance|submission|Promise|Silence|Agent/.test(maraAskOnly(block)));
 
+// agy 2026-12-02 round 2 #2: a wrapped Address or Why keeps its continuation lines; other fields' continuations go with them
+const wrapped = '## A — Mayor\n\n- **Agent:** `x`\n- **Address:** Where does the work\n  stand this week?\n- **Why:** Cycle 118 said so,\n  twice.\n- **Acceptance:** A dated\n  submission reference.\n- **Promise:** P-1';
+check('a wrapped Address and Why are whole', maraAskOnly(wrapped) === '## A — Mayor\n- **Address:** Where does the work\n  stand this week?\n- **Why:** Cycle 118 said so,\n  twice.');
+check('a wrapped Acceptance does not leak', !/submission|dated/.test(maraAskOnly(wrapped)));
+check('the director\'s Mara-only turn holds no notes line of its own', !/'Where it stands: ' \+ \(cleanInline\(impl\.summary\)/.test(require('fs').readFileSync(require('path').join(__dirname, 'cron-civic-run.js'), 'utf8')));
+
 if (failed) { console.error(failed + ' failed'); process.exit(1); }
 console.log('cron-civic-prep-route: ok');

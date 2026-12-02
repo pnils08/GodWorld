@@ -185,6 +185,16 @@ Job sentence (draft): *"You hold District 5 on the city council — East Oakland
 
 Corrections to the fill above: `ask_worker` = 15 workers + Gridiron. Her days add: a reporter's interview wakes her as herself, with her office's last six positions.
 
+**Builder 2026-12-01, on the three calls (verbatim):** "1. I'd have to go with what you hah built the civic job to be as I'm not as knowledgeable on what you built to say what they would need 2. Same here , however you built it to work will be how it'll run 3. If they don't canvas how will they get a sense of what the hoods they look over are having issues with ? Not saying canvassing solved that but how would they know how the constituents are feeling ?"
+
+- (1) The fill stands as drafted and folded. (2) One weekday turn on the rota + Sunday + the ballot; Fri–Sat life.
+- (3) **Canvass is kept and made real.** Today it hears no one: `{hood, note}` filed to the move ledger (`validateDatawakeMoves:3152`), read back only as "canvass <hood>" in her own record (`buildCivicOfficeSlice.js:982`) and as "addressed" in problem continuity (`civicProblemContinuity.js:12, 19`); filed 7 times C114–C117. Rebuilt as a tool:
+  - `canvass({ neighborhood, ask, people? })` — a hood in her district (child areas fold to it). She names residents (off `neighborhood_read`) or knocks on doors: up to three adult residents of that hood off the ledger snapshot, drawn by a seed of the wake (not picked by code for a reason).
+  - Each resident answers as themselves through the citizen-voice interview the press uses (`citizenVoice.js` `voiceOne` / `wakeForInterview`: dials, life tail, page memory, their hood), told who is at the door and her question in her words. Their answers come back to her word for word, with who said each.
+  - Each conversation is the resident's too: recorded on their page and as one Reflection_Intake row through the `--record` path (the wall the press interview uses; dials move only at the drain). A councilmember at the door is a day in their life; their words then sit in her residents' block next time.
+  - One canvass a wake, three doors; filed as the `canvass` move with the hood, her question and who answered, so the two readers above keep working. Cost: one citizen-wake call a door (the cheap citizen model).
+  - The pulled 11-15 build had a resident call; it was removed for building on the old pack and for running unseen, not for that tool.
+
 ## Acceptance
 
 1. After Tue 2026-11-10 20:18, every club citizen the C115 feed names has a `work` doc for C115 on their page — proven by page read. **Met.**
@@ -205,6 +215,7 @@ Corrections to the fill above: `ask_worker` = 15 workers + Gridiron. Her days ad
 
 ## Changelog
 
+- 2026-12-01 (engine-sheet) — Builder's three calls recorded: fill as built, one weekday turn + Sunday, canvass kept and rebuilt as a real door-knock (residents answer through the citizen-voice interview, recorded on their pages). Build next.
 - 2026-12-01 (engine-sheet) — Build rule 5 committed: an unreadable worker record is said as unreadable (Opus agent's cut, agy SHIP-WITH-FIXES folded, 37/37 + 17 files pass).
 - 2026-12-01 (engine-sheet) — agy's read of the Task 11 reads folded, 10 rows all confirmed; five build rules set (§Task 11); two faults outside this job to the C118 gap log (G-EC94, G-EC95).
 - 2026-12-01 (engine-sheet) — Task 11 reads done (§Task 11 — Reads done): both Mobley builds' reasons, codex's three findings, four wake points on old persona files, the worker mold, the readers, the floor off on live. Next: the D5 fill in words for the builder. Nothing built.

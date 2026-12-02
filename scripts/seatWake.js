@@ -375,8 +375,8 @@ function moveTools(wake, gate, validate) {
     : 'File a proposal for your district under one category with a budget inside the category\'s band (the bands are under The council floor), named and said in your own words; it reaches named neighborhoods of your district or the whole district.') + CHECKED,
   props, ['title', 'purpose', 'category', 'reach'].concat(floorOn ? [] : ['budget'])));
   const open = gate.confrontations || [];
-  if (open.length === 1) out.push(fn('answer', 'Answer Mara Vance\'s question to you, on the record, in your own words.' + CHECKED, { text: { type: 'string' } }, ['text']));
-  else if (open.length > 1) out.push(fn('answer', 'Answer one of Mara Vance\'s questions to you, on the record, in your own words.' + CHECKED,
+  if (open.length === 1) out.push(fn('answer', 'Answer Mara Vance\'s question to you, on the record, in your own words.' + ' Her record holds your answer only when it is filed here.' + CHECKED, { text: { type: 'string' } }, ['text']));
+  else if (open.length > 1) out.push(fn('answer', 'Answer one of Mara Vance\'s questions to you, on the record, in your own words.' + ' Her record holds your answer only when it is filed here.' + CHECKED,
     { question: { type: 'string', enum: open.map((c) => s(c.id)) }, text: { type: 'string' } }, ['question', 'text']));
   const board = [...(gate.boardIds || [])].sort();
   const work = board.filter((id) => takes({ type: 'work', initiativeId: id }));

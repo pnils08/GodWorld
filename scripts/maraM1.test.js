@@ -758,3 +758,298 @@ test('renderSunday: the chain prose is left out of a nested tracker update too',
   assert.match(out, /trackerUpdates: \{"INIT-SYN":\{"ImplementationPhase":"pilot"\}\}/);
   assert.doesNotMatch(out, /NextScheduledAction|publishing office|MilestoneNotes|filing|INIT-TWO/);
 });
+// ── pipeline.110 Task 11 — Mara trial 1 trace plan (builder 2026-12-02 "Recommendations look good") ──────────────────
+// A: the trace keeps what she looked up; B: reads never starve her writes; C: a trial cannot read its own week;
+// D: an open promise's line shows where its program stands; E: her tracker read says what two columns are;
+// F: she is shown each old program's vote result; G: a promise tied to no program closes on the office's later word;
+// H: "changed" by a rescheduled date leaves her evidence. Synthetic fixtures only; no model call.
+const mockSheets = (tabs, fn) => {
+  const sheetsPath = require.resolve('../lib/sheets');
+  const real = require.cache[sheetsPath];
+  require.cache[sheetsPath] = { id: sheetsPath, filename: sheetsPath, loaded: true, exports: { getRawSheetData: async (tab) => {
+    if (tabs[tab] instanceof Error) throw tabs[tab];
+    if (!tabs[tab]) throw new Error('unexpected tab ' + tab);
+    return tabs[tab].map(r => r.slice());
+  } } };
+  return Promise.resolve().then(fn).finally(() => { if (real) require.cache[sheetsPath] = real; else delete require.cache[sheetsPath]; });
+};
+const TRACKER_TAB = [['InitiativeID', 'Name', 'Status', 'NextScheduledAction', 'MilestoneNotes', 'ImplementationPhase'],
+  ['INIT-SYN', 'Synthetic Referral Program', 'proposed', 'file it with the clerk', 'C998: drafted', 'announced']];
+const freshStage = () => ({ promises: [], statuses: [], rejectedPromises: [], memoryReads: [], notes: [], trace: [] });
+
+test('A: directiveTrace keeps each call\'s input, marks calls past the budget cut and allowance answers spent, and keeps resultHead only in a trial', () => {
+  const long = 'x'.repeat(900);
+  const trace = [
+    { tool: 'sheet_read', input: { tab: 'Initiative_Tracker', match: 'INIT-005' }, resultChars: 900, resultHead: long.slice(0, 600) },
+    { tool: 'memory_recall', input: {}, resultChars: 40, resultHead: 'the 8 reads of this directive are spent.' },
+    { tool: 'promise_record', input: { action: 'promise', said: 'file it' }, resultChars: 51, resultHead: 'tool budget exhausted — compose from what you have.' },
+    { tool: 'promise_record', input: { action: 'status', promiseId: 'P-1' }, resultChars: 51 }];
+  const live = run.directiveTrace(trace, 2, false, [1]);
+  assert.deepEqual(live, [
+    { tool: 'sheet_read', input: { tab: 'Initiative_Tracker', match: 'INIT-005' }, resultChars: 900 },
+    { tool: 'memory_recall', input: {}, resultChars: 40, spent: true },
+    { tool: 'promise_record', input: { action: 'promise', said: 'file it' }, resultChars: 51, cut: true },
+    { tool: 'promise_record', input: { action: 'status', promiseId: 'P-1' }, resultChars: 51, cut: true }]);
+  for (const t of live) assert.ok(!('resultHead' in t), 'no result text on a live trace');
+  assert.equal(live.filter(t => t.cut).length, 2, 'the manifest counts cut calls from these marks (toolCallsCut)');
+  const trial = run.directiveTrace(trace, 2, true, []);
+  assert.equal(trial[0].resultHead.length, 600);
+  assert.equal(trial[2].resultHead, 'tool budget exhausted — compose from what you have.');
+  assert.equal(trial[3].resultHead, null);
+  // runDirective maps the loop's trace through it, with the loop's own budget and the trial flag
+  const src = fs.readFileSync(path.join(__dirname, 'cron-civic-run.js'), 'utf8');
+  const runDir = src.slice(src.indexOf('async function runDirective'), src.indexOf('// Task 2.3 — cascade stages'));
+  assert.match(runDir, /staged\.trace = directiveTrace\(r\.trace, DIRECTIVE_TOOL_CALLS, TRIAL, /);
+  assert.match(runDir, /toolCalls: staged\.trace, toolCallsCut: staged\.trace\.filter\(t => t\.cut\)\.length/);
+  assert.match(runDir, /traceResults: TRIAL/);
+});
+
+test('B: nine reads then a promise call through the real loop — the ninth read is told the reads are spent, the promise validates and stages', () => aworkspace(async (root, write) => {
+  promiseWorld(write);
+  const https = require('https');
+  const realReq = https.request;
+  const { EventEmitter } = require('events');
+  const sent = [];
+  let n = 0;
+  const reply = (body) => JSON.stringify({ choices: [{ message: body.message, finish_reason: body.finish }], usage: { prompt_tokens: 1, completion_tokens: 1 } });
+  const toolTurn = (i, name, args) => ({ message: { role: 'assistant', content: null, tool_calls: [{ id: 't' + i, type: 'function', function: { name, arguments: JSON.stringify(args) } }] }, finish: 'tool_calls' });
+  const promiseArgs = { action: 'promise', source: { kind: 'sunday', office: 'civic-office-council-d4', cycle: 999, index: 0, field: 'quote' }, said: 'send the referral to committee by next week' };
+  https.request = (opts, cb) => {
+    const req = new EventEmitter();
+    req.setTimeout = () => {}; req.destroy = () => {};
+    req.write = (p) => sent.push(JSON.parse(p));
+    req.end = () => {
+      const i = n++;
+      const body = i < 9 ? toolTurn(i, 'sheet_read', { tab: 'Initiative_Tracker' }) : i === 9 ? toolTurn(i, 'promise_record', promiseArgs)
+        : { message: { role: 'assistant', content: '## Not directing\n- Synthetic Four (Council D4): quiet.' }, finish: 'stop' };
+      const res = new EventEmitter(); res.statusCode = 200; res.setEncoding = () => {};
+      cb(res); res.emit('data', reply(body)); res.emit('end');
+    };
+    return req;
+  };
+  try {
+    await mockSheets({ Initiative_Tracker: TRACKER_TAB }, async () => {
+      const dw = require('./cron-desk-writer');
+      const staged = freshStage();
+      const c = pctx(root);
+      const r = await dw.openRouterToolLoop({ model: 'm', system: 's', user: 'u', toolset: run.maraToolset(),
+        exec: run.maraToolExecutor({ cycle: 999, record: promises.loadRecord(root), promiseCtx: c }, staged), maxToolCalls: run.DIRECTIVE_TOOL_CALLS });
+      assert.equal(r.finishReason, 'stop');
+      assert.equal(r.trace.length, 10);
+      const toolMsgs = sent[sent.length - 1].messages.filter(m => m.role === 'tool').map(m => m.content);
+      for (let i = 0; i < 8; i++) assert.match(toolMsgs[i], /INIT-SYN \| Synthetic Referral Program/, 'read ' + (i + 1) + ' ran');
+      assert.equal(toolMsgs[8], 'the 8 reads of this directive are spent.');
+      assert.doesNotMatch(toolMsgs[8], /compose|budget exhausted/);
+      assert.match(toolMsgs[9], /^recorded P-[0-9a-f]{16} \(INIT-SYN\)$/);
+      assert.equal(staged.promises.length, 1, 'the promise is staged');
+      assert.equal(staged.promises[0].said, 'send the referral to committee by next week');
+      assert.deepEqual(staged.rejectedPromises, []);
+      assert.deepEqual(staged.allowance, { reads: 8, readsSpent: 1, promiseCalls: 1, promisesSpent: 0, spentAt: [8] });
+      const trace = run.directiveTrace(r.trace, run.DIRECTIVE_TOOL_CALLS, false, staged.allowance.spentAt);
+      assert.equal(trace.filter(t => t.cut).length, 0);
+      assert.deepEqual(trace.map((t, i) => t.spent ? i : null).filter(i => i !== null), [8]);
+      assert.deepEqual(trace[9].input, promiseArgs);
+    });
+  } finally { https.request = realReq; }
+  // the numbers: 8 reads, 8 promise records, 3 notes; the loop's budget covers all three
+  assert.equal(run.DIRECTIVE_READ_CALLS, 8);
+  assert.equal(run.DIRECTIVE_PROMISE_CALLS, 8);
+  assert.equal(run.DIRECTIVE_NOTE_CALLS, 3);
+  assert.equal(run.DIRECTIVE_TOOL_CALLS, 19);
+}));
+
+test('B: promise_record has its own allowance of 8; memory_note keeps its three', () => aworkspace(async (root, write) => {
+  promiseWorld(write);
+  const staged = freshStage();
+  const exec = run.maraToolExecutor({ cycle: 999, record: promises.loadRecord(root), promiseCtx: pctx(root) }, staged);
+  for (let i = 0; i < 8; i++) assert.match(await exec('promise_record', { action: 'status', promiseId: 'P-none' }), /^rejected: unknown promiseId$/);
+  assert.equal(await exec('promise_record', { action: 'promise' }), 'the 8 promise records of this directive are spent.');
+  assert.equal(staged.allowance.promisesSpent, 1);
+  for (let i = 0; i < 3; i++) assert.equal(await exec('memory_note', { note: 'n' + i }), 'noted');
+  assert.equal(await exec('memory_note', { note: 'n4' }), 'notebook full for this week — three notes');
+  assert.equal(staged.notes.length, 3);
+}));
+
+test('C: a trial at Cycle N leaves out page documents of Cycle N or later and counts them; the live path keeps them', async () => {
+  const docs = () => ({ status: 'ok', results: [{ text: 'C999 run entry: Directed D5', cycle: 999 }, { text: 'C998 run entry', cycle: 998 }, { text: 'seed desk record', cycle: null }, { text: 'later note', cycle: '1000' }] });
+  const memory = { recent: async () => docs(), search: async () => ({ status: 'ok', results: [{ text: 'C999 search hit', cycle: '999' }, { text: 'C997 search hit', cycle: 997 }] }) };
+  const st = freshStage();
+  const trial = await run.maraToolExecutor({ cycle: 999, trial: true, memory, record: { promises: new Map(), openIds: new Set() }, promiseCtx: {} }, st)('memory_recall', { query: 'D5' });
+  assert.doesNotMatch(trial, /C999 run entry|C999 search hit|later note/);
+  assert.match(trial, /\[C998\] C998 run entry/);
+  assert.match(trial, /- seed desk record/);
+  assert.match(trial, /\[C997\] C997 search hit/);
+  assert.deepEqual(st.memoryReads, [{ query: 'D5', status: 'ok', hits: 3, why: null, trialCycle: 999, leftOut: 3, keptNoCycle: 1 }]);
+  const lt = freshStage();
+  const live = await run.maraToolExecutor({ cycle: 999, memory, record: { promises: new Map(), openIds: new Set() }, promiseCtx: {} }, lt)('memory_recall', { query: 'D5' });
+  assert.match(live, /\[C999\] C999 run entry: Directed D5/);
+  assert.match(live, /\[C999\] C999 search hit/);
+  assert.match(live, /\[C1000\] later note/);
+  assert.deepEqual(lt.memoryReads, [{ query: 'D5', status: 'ok', hits: 6, why: null }], 'the live record has its old shape');
+});
+
+test('C: a trial works from the promise record before its own week; the live load keeps every row', () => workspace((root, write) => {
+  const p998 = { kind: 'promise', eventId: 'P-aaaaaaaaaaaaaaa1', promiseId: 'P-aaaaaaaaaaaaaaa1', office: 'civic-office-council-d4', cycle: 998, said: 'an older promise of the office', source: 'council_d4_c998 statements[0].quote', initiativeId: null, trackerAtPromise: null, note: null };
+  const p999 = Object.assign({}, p998, { eventId: 'P-aaaaaaaaaaaaaaa2', promiseId: 'P-aaaaaaaaaaaaaaa2', cycle: 999, said: 'a promise of the trial week' });
+  const s999 = { kind: 'status', eventId: 'S-aaaaaaaaaaaaaaa3', promiseId: 'P-aaaaaaaaaaaaaaa1', cycle: 999, status: 'kept', evidence: { type: 'answer', quote: 'q', basis: 'office-word' }, note: null };
+  const text = [p998, p999, s999].map(r => JSON.stringify(r)).join('\n') + '\n';
+  write('output/mara-directives/promises.jsonl', text);
+  const t = promises.loadRecord(root, { beforeCycle: 999 });
+  assert.deepEqual(t.open.map(p => p.promiseId), ['P-aaaaaaaaaaaaaaa1'], 'the C999 close is not read, so the older promise is open again in the trial');
+  assert.equal(t.promises.has('P-aaaaaaaaaaaaaaa2'), false);
+  assert.equal(t.leftOut, 2);
+  const l = promises.loadRecord(root);
+  assert.deepEqual(l.open.map(p => p.promiseId), ['P-aaaaaaaaaaaaaaa2']);
+  assert.equal(l.rows.length, 3);
+  assert.ok(!('leftOut' in l));
+  assert.equal(fs.readFileSync(path.join(root, 'output/mara-directives/promises.jsonl'), 'utf8'), text, 'the record is read, never rewritten');
+  const src = fs.readFileSync(path.join(__dirname, 'cron-civic-run.js'), 'utf8');
+  const runDir = src.slice(src.indexOf('async function runDirective'), src.indexOf('// Task 2.3 — cascade stages'));
+  assert.match(runDir, /const record = TRIAL \? promises\.loadRecord\(ROOT, \{ beforeCycle: Number\(cycle\) \}\) : promises\.loadRecord\(ROOT\);/);
+  assert.match(runDir, /maraToolExecutor\(\{ cycle, record, promiseCtx, trial: TRIAL \}, staged\)/);
+}));
+
+test('D: an open promise tied to a program says where that row stands now; a row not on the tracker is said so', () => workspace((root, write) => {
+  const p = { promiseId: 'P-bbbbbbbbbbbbbbbb', office: 'civic-project-oari', cycle: 117, said: 'publish the dispatch numbers', initiativeId: 'INIT-002' };
+  const rows = [{ InitiativeID: 'INIT-002', Name: 'OARI', Status: 'passed', ImplementationPhase: 'dispatch-live', Stage: 'Standing', NextScheduledAction: 'file the report', NextActionCycle: '118' }];
+  assert.equal(run.promiseLine(p, 'oari_c117 statements[0].quote', rows),
+    '- P-bbbbbbbbbbbbbbbb — civic-project-oari (C117, oari_c117 statements[0].quote, INIT-002): "publish the dispatch numbers" — INIT-002 now: Status passed, phase dispatch-live, Stage Standing');
+  assert.equal(run.promiseLine(p, 's', [{ InitiativeID: 'INIT-002', Status: 'proposed', ImplementationPhase: 'announced' }]).split(' — ').pop(), 'INIT-002 now: Status proposed, phase announced');
+  assert.match(run.promiseLine(p, 's', []), / — INIT-002 is not on the tracker$/);
+  assert.equal(run.promiseLine(Object.assign({}, p, { initiativeId: null }), 's', rows), '- P-bbbbbbbbbbbbbbbb — civic-project-oari (C117, s): "publish the dispatch numbers"');
+  assert.doesNotMatch(run.promiseLine(p, 's', undefined), /now:|not on the tracker/, 'no rows passed: nothing said about the row');
+  assert.doesNotMatch(run.promiseLine(p, 's', rows), /file the report|118|NextActionCycle/);
+  // directiveUserText uses it
+  const material = run.directiveMaterial(1000, { root, roster: rosterSet() });
+  const text = run.directiveUserText({ cycle: 1000, roster: ROSTER2, openPromises: [p], root, material, evidenceFor: () => [], trackerLines: [], trackerRows: rows,
+    floorView: { heading: 'THE COUNCIL FLOOR', lines: [] }, highs: [], summaryMd: 'summary' });
+  assert.match(text, /=== YOUR OPEN PROMISE RECORD \(1\) ===\n- P-bbbbbbbbbbbbbbbb .* — INIT-002 now: Status passed, phase dispatch-live, Stage Standing\n/);
+}));
+
+test('E: her own read of the tracker opens with what two columns are; the columns stay; nobody else gets the note', async () => {
+  await mockSheets({ Initiative_Tracker: TRACKER_TAB, Neighborhood_Map: [['Neighborhood', 'Sentiment'], ['Synthwood', '0.5']] }, async () => {
+    const exec = run.maraToolExecutor({ cycle: 999, record: { promises: new Map(), openIds: new Set() }, promiseCtx: {} }, freshStage());
+    const out = await exec('sheet_read', { tab: 'Initiative_Tracker' });
+    assert.ok(out.startsWith(run.MARA_TRACKER_COLUMNS_NOTE + '\n'));
+    assert.match(out, /InitiativeID \| Name \| Status \| NextScheduledAction \| MilestoneNotes \| ImplementationPhase/, 'the columns themselves stay in the result');
+    assert.match(out, /file it with the clerk \| C998: drafted/);
+    const matched = await exec('sheet_read', { tab: 'Initiative_Tracker', match: 'INIT-SYN' });
+    assert.ok(matched.startsWith(run.MARA_TRACKER_COLUMNS_NOTE + '\n'));
+    assert.doesNotMatch(await exec('sheet_read', { tab: 'Neighborhood_Map' }), /About two columns/);
+    const plain = await require('./cron-desk-writer').toolSheetRead({ tab: 'Initiative_Tracker' });
+    assert.doesNotMatch(plain, /About two columns/, 'the shared reader is unchanged');
+  });
+  await mockSheets({ Initiative_Tracker: new Error('quota') }, async () => {
+    const out = await run.maraToolExecutor({ cycle: 999, record: { promises: new Map(), openIds: new Set() }, promiseCtx: {} }, freshStage())('sheet_read', { tab: 'Initiative_Tracker' });
+    assert.equal(out, '(sheet read failed: quota)', 'a failed read is said as failed, with no note');
+  });
+  const note = run.MARA_TRACKER_COLUMNS_NOTE;
+  assert.equal(note, 'About two columns of this tab: NextScheduledAction is the next step as the Sunday session\'s statements wrote it (a row made from a proposal starts with a set default); no engine step reads its words. MilestoneNotes is a running record: the Sunday session\'s statements and the engine add lines to it.');
+  assert.doesNotMatch(note, /\byou\b|\bshould\b|\bmust\b|\bask\b|\bignore\b/i, 'a fact, no instruction');
+  assert.doesNotMatch(note, DATE_RE);
+});
+
+test('F: the tracker line shows an old program\'s vote result as the cells hold it — and no next step, notes or clock', () => {
+  const voted = { InitiativeID: 'INIT-901', Name: 'Synthetic Fund', ImplementationPhase: 'disbursement-active', Status: 'passed', Stage: 'Standing', VoteCycle: '78', Outcome: 'PASSED',
+    MayoralAction: 'signed', MayoralActionCycle: '78', Notes: 'Cycle 78: Passed 6-3. Seat One voted yes.', NextScheduledAction: 'verify the closeout', MilestoneNotes: 'C117: renewal pending', NextActionCycle: '118', VoteRequirement: '6-3' };
+  const visioning = { InitiativeID: 'INIT-903', Name: 'Synthetic Vision', ImplementationPhase: 'complete', Status: 'passed', VoteCycle: '86', Outcome: 'COMPLETED', MayoralAction: 'none', MayoralActionCycle: '' };
+  const scheduled = { InitiativeID: 'INIT-909', Name: 'Synthetic Pending', ImplementationPhase: 'vote-scheduled', Status: 'proposed', VoteCycle: '118', Outcome: '', MayoralAction: 'none', NextActionCycle: '118' };
+  const lines = run.directiveTrackerLines([voted, visioning, scheduled]);
+  assert.deepEqual(lines, [
+    '- INIT-901 Synthetic Fund [disbursement-active, passed, Stage Standing]; VoteCycle C78, Outcome PASSED, MayoralAction signed, MayoralActionCycle C78',
+    '- INIT-903 Synthetic Vision [complete, passed]; VoteCycle C86, Outcome COMPLETED, MayoralAction none',
+    '- INIT-909 Synthetic Pending [vote-scheduled, proposed]']);
+  for (const l of lines) assert.doesNotMatch(l, /NextScheduledAction|MilestoneNotes|NextActionCycle|verify the closeout|renewal pending|Seat One|C118|6-3/);
+  // a voted row re-stamped with a future VoteCycle (applyTrackerUpdates on vote-scheduled): the date after the directive's Cycle is left out
+  const restamped = Object.assign({}, voted, { VoteCycle: '120' });
+  assert.equal(run.directiveTrackerLines([restamped], 118)[0], '- INIT-901 Synthetic Fund [disbursement-active, passed, Stage Standing]; Outcome PASSED, MayoralAction signed, MayoralActionCycle C78');
+  assert.equal(run.directiveTrackerLines([voted], 118)[0], lines[0], 'a past VoteCycle stays');
+  const src = fs.readFileSync(path.join(__dirname, 'cron-civic-run.js'), 'utf8');
+  assert.match(src.slice(src.indexOf('async function runDirective')), /const trackerLines = directiveTrackerLines\(trackerRows, cycle\);/);
+});
+
+test('G: a promise tied to no program closes on a later statement of the same office, quoted; another office, an earlier statement or an unquoted close is refused', () => workspace((root, write) => {
+  promiseWorld(write);
+  const c = pctx(root);
+  const w = promises.validatePromise({ source: { kind: 'weekday', office: 'civic-office-council-d4', week: 998, n: 1 }, said: 'hold a "listening session" in Dimond' }, c).row;
+  const p = promises.validatePromise({ source: { kind: 'sunday', office: 'civic-office-council-d4', cycle: 999, index: 0, field: 'quote' }, said: 'send the referral to committee by next week' }, c).row;
+  assert.equal(w.initiativeId, null);
+  promises.appendRows(root, [w, p]);
+  const rec = promises.loadRecord(root);
+  write('output/civic-voice/council_d4_c1000.json', JSON.stringify({ office: 'council_d4', speaker: 'Synthetic Four', statements: [{ initiative: null, decision: 'report', quote: 'We held the listening session in Dimond on Tuesday night.', fullStatement: 'f', trackerUpdates: {} }] }));
+  write('output/civic-voice/mayor_open_c1000.json', JSON.stringify({ office: 'mayor_open', speaker: 'Synthetic Mayor', statements: [{ initiative: null, decision: 'open', quote: 'District 4 held the listening session in Dimond this week.', fullStatement: 'f', trackerUpdates: {} }] }));
+  write('output/cron-civic/datawake/civic-office-council-d4_2026-01-12.json', JSON.stringify({ agentDir: 'civic-office-council-d4', cycle: 999, holder: 'Synthetic Four', statement: 'The listening session in Dimond drew forty neighbors.', moves: [] }));
+  const c1000 = pctx(root, { cycle: 1000 });
+  const sun = { kind: 'sunday', office: 'civic-office-council-d4', cycle: 1000, index: 0, field: 'quote' };
+  const ok = promises.validateStatus({ promiseId: w.promiseId, status: 'kept', evidence: { type: 'statement', source: sun, quote: 'held the listening session in Dimond' } }, c1000, rec);
+  assert.equal(ok.ok, true);
+  assert.deepEqual(ok.row.evidence, { type: 'statement', source: 'council_d4_c1000 statements[0].quote', quote: 'held the listening session in Dimond', basis: 'office-word' });
+  // a later weekday statement of the same office closes it too (the C999 week comes after the C999 directive that recorded it)
+  const wk = promises.validateStatus({ promiseId: w.promiseId, status: 'kept', evidence: { type: 'statement', source: { kind: 'weekday', office: 'civic-office-council-d4', week: 999, n: 1 }, quote: 'listening session in Dimond drew forty' } }, c1000, rec);
+  assert.equal(wk.ok, true);
+  assert.equal(wk.row.evidence.source, 'civic-office-council-d4_2026-01-12 statement', 'the stored label keeps its bytes');
+  // another office's statement
+  assert.match(promises.validateStatus({ promiseId: w.promiseId, status: 'kept', evidence: { type: 'statement', source: { kind: 'sunday', office: 'civic-office-mayor', statement: 'open', cycle: 1000, index: 0, field: 'quote' }, quote: 'held the listening session in Dimond' } }, c1000, rec).why, /^evidence statement is from another office$/);
+  // an earlier statement: the run at the promise's own Cycle cites nothing later than it (its Sunday, the week before it)
+  assert.match(promises.validateStatus({ promiseId: w.promiseId, status: 'kept', evidence: { type: 'statement', source: { kind: 'sunday', office: 'civic-office-council-d4', cycle: 999, index: 0, field: 'quote' }, quote: 'send the referral to committee' } }, c, rec).why, /^evidence must be later than the promise$/);
+  assert.match(promises.validateStatus({ promiseId: w.promiseId, status: 'kept', evidence: { type: 'statement', source: { kind: 'weekday', office: 'civic-office-council-d4', week: 998, n: 1 }, quote: 'hold a "listening session" in Dimond' } }, c, rec).why, /^evidence must be later than the promise$/);
+  // a quote not in the statement, and none at all
+  assert.match(promises.validateStatus({ promiseId: w.promiseId, status: 'kept', evidence: { type: 'statement', source: sun, quote: 'we cancelled the listening session' } }, c1000, rec).why, /quote is not in that statement/);
+  assert.match(promises.validateStatus({ promiseId: w.promiseId, status: 'kept', evidence: { type: 'statement', source: sun } }, c1000, rec).why, /quote must be at least 4 words/);
+  // a promise WITH an initiative keeps today's rule: a Sunday statement on that initiative; a weekday statement never speaks to it
+  assert.match(promises.validateStatus({ promiseId: p.promiseId, status: 'kept', evidence: { type: 'statement', source: sun, quote: 'held the listening session in Dimond' } }, c1000, rec).why, /another initiative/);
+  assert.match(promises.validateStatus({ promiseId: p.promiseId, status: 'kept', evidence: { type: 'statement', source: { kind: 'weekday', office: 'civic-office-council-d4', week: 999, n: 1 }, quote: 'listening session in Dimond drew forty' } }, c1000, rec).why, /another initiative/);
+  assert.equal(promises.laterThanPromise({ cycle: 999 }, { cycle: 1000 }), true);
+  assert.equal(promises.laterThanPromise({ cycle: 999 }, { cycle: 999 }), false);
+  // the tool description says what the code accepts
+  const desc = run.PROMISE_TOOL.function.parameters.properties.evidence.description;
+  assert.match(desc, /for a promise tied to none, a Sunday or weekday statement/);
+  assert.match(desc, /for a promise tied to an initiative, a Sunday statement on that initiative/);
+}));
+
+test('H: changed no longer accepts a rescheduled date; it closes on the office\'s word; a recorded changed row still loads', () => workspace((root, write) => {
+  promiseWorld(write);
+  const c = pctx(root);
+  const p = promises.validatePromise({ source: { kind: 'sunday', office: 'civic-office-council-d4', cycle: 999, index: 0, field: 'quote' }, said: 'send the referral to committee by next week' }, c).row;
+  const old = { kind: 'status', eventId: 'S-cccccccccccccccc', promiseId: p.promiseId, cycle: 1000, status: 'changed', evidence: { type: 'tracker', initiativeId: 'INIT-SYN', field: 'NextActionCycle', before: '1000', value: '1002', basis: 'tracker' }, note: null };
+  const text = JSON.stringify(p) + '\n' + JSON.stringify(old) + '\n';
+  write('output/mara-directives/promises.jsonl', text);
+  const rec = promises.loadRecord(root);
+  assert.equal(rec.rows.length, 2, 'a changed row recorded on NextActionCycle evidence still loads');
+  assert.equal(rec.openIds.has(p.promiseId), false, 'and still closes its promise');
+  assert.match(run.runEntryText(1000, [], null, [], [{ status: old, promise: p }]), /as changed, NextActionCycle moved from 1000 to 1002\./);
+  // a fresh changed close on the rescheduled date is refused
+  const fresh = promises.loadRecord(root, { beforeCycle: 1000 });
+  const moved = pctx(root, { cycle: 1001, trackerRows: [Object.assign({}, ROWS[0], { NextActionCycle: '1003' }), ROWS[1]] });
+  const why = promises.validateStatus({ promiseId: p.promiseId, status: 'changed', evidence: { type: 'tracker', initiativeId: 'INIT-SYN', field: 'NextActionCycle', value: '1003' } }, moved, fresh).why;
+  assert.equal(why, 'changed is recorded on the office\'s own word (a statement or its answer) — no tracker field shows it');
+  assert.deepEqual(promises.STATUS_FIELDS, { kept: ['ImplementationPhase'], dropped: ['Status'], changed: [] });
+  // on the office's own word it closes
+  write('output/civic-voice/council_d4_c1001.json', JSON.stringify({ office: 'council_d4', speaker: 'Synthetic Four', statements: [{ initiative: 'Synthetic Referral Program', decision: 'move', quote: 'The referral moves to the full council instead of committee.', fullStatement: 'f', trackerUpdates: {} }] }));
+  const ch = promises.validateStatus({ promiseId: p.promiseId, status: 'changed', evidence: { type: 'statement', source: { kind: 'sunday', office: 'civic-office-council-d4', cycle: 1001, index: 0, field: 'quote' }, quote: 'referral moves to the full council' } }, moved, fresh);
+  assert.equal(ch.ok, true);
+  assert.equal(ch.row.evidence.basis, 'office-word');
+  assert.equal(fs.readFileSync(path.join(root, 'output/mara-directives/promises.jsonl'), 'utf8'), text);
+  // no description advertises the refused evidence
+  const desc = run.PROMISE_TOOL.function.parameters.properties.evidence.description;
+  assert.doesNotMatch(desc, /NextActionCycle/);
+  assert.match(desc, /changed is closed on the office's own word \(a statement or an answer\) or on a ballot or motion fact, never on a tracker field/);
+}));
+
+test('no calendar date in the full user text she is handed or in her toolset, with the new lines in place', () => workspace((root, write) => {
+  weekWorld(write);
+  const dated = { kind: 'promise', eventId: 'P-dddddddddddddddd', promiseId: 'P-dddddddddddddddd', office: 'civic-office-council-d4', cycle: 999,
+    said: 'walk the Dimond corridor with the merchants', source: 'civic-office-council-d4_2025-12-29 statement', initiativeId: 'INIT-SYN', trackerAtPromise: null, note: null };
+  write('output/mara-directives/promises.jsonl', JSON.stringify(dated) + '\n');
+  const rows = [{ InitiativeID: 'INIT-SYN', Name: 'Synthetic Referral Program', ImplementationPhase: 'announced', Status: 'passed', VoteCycle: '990', Outcome: 'PASSED', MayoralAction: 'signed', MayoralActionCycle: '990', LastUpdated: '11/29/2026' }];
+  const material = run.directiveMaterial(1000, { root, roster: rosterSet() });
+  const text = run.directiveUserText({ cycle: 1000, roster: ROSTER2, openPromises: promises.loadRecord(root).open, root, material, evidenceFor: () => [],
+    trackerLines: run.directiveTrackerLines(rows), trackerRows: rows, floorView: { heading: 'THE COUNCIL FLOOR', lines: [] }, highs: [], summaryMd: 'summary' });
+  assert.match(text, /INIT-SYN now: Status passed, phase announced/);
+  assert.match(text, /VoteCycle C990, Outcome PASSED, MayoralAction signed, MayoralActionCycle C990/);
+  assert.doesNotMatch(text, DATE_RE);
+  assert.doesNotMatch(text, SLASH_DATE_RE);
+  const schema = JSON.stringify(run.maraToolset());
+  assert.doesNotMatch(schema, DATE_RE);
+  assert.doesNotMatch(run.MARA_TRACKER_COLUMNS_NOTE, DATE_RE);
+}));

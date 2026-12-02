@@ -36,7 +36,7 @@ pointers:
 
 | # | Task | Owner | Status |
 |---|------|-------|--------|
-| 1 | Read: what the wake-2 interview packet shows the citizen of their own LifeHistory (does Brim's bet line reach him at all?). Name the read in a changelog line before any build | rb | not started |
+| 1 | Read: what the wake-2 interview packet shows the citizen of their own LifeHistory (does Brim's bet line reach him at all?). Name the read in a changelog line before any build | rb | done 2026-12-01 |
 | 2 | Placement line `[Casino-Bet] …` naming the market, side and stake in plain words. No dial: no DIAL_MAP entry, and confirm no CONTENT_RULES word-match fires on it | rb | not started |
 | 3 | Settled lines name what it was on and the money (stake lost / payout); size tags `Casino-Win|Loss-S|M|L` and their dial moves unchanged; `[Setback]` variants likewise | rb | not started |
 | 4 | Void line: the slip came back, stake returned, naming what never happened. No dial | rb | not started |
@@ -54,3 +54,4 @@ pointers:
 ## Changelog
 
 - 2026-12-01 — Row claimed on the builder's word; read of current code and the Brim case recorded above. [research/build]
+- 2026-12-01 — Task 1 read: the line reached him and said nothing. Jordan Velez's interview of Brim ran as an own-life wake (scripts/cron-desk-run.js :559 → scripts/citizenVoice.js wakeForInterview :200). His "Real things from your life recently" block is the ledger LifeHistory tail (lib/wakePerception.js lifeTailOf :616, no pins on an interview wake); recomputed from the C118 snapshot it is five Y3C14 lines, the last `[Casino-Loss-L] the slip came back empty`. Nothing in it says he bet, on what, or $253 — and C117 holds only `[Undocked-Audience] made a night of it for UNDOCKED` (placement writes no line). The question ("You staked $253 on an undocked wager…") ends "If the question assumes something that has not happened to you, say so plainly", so with no bet on his own record he denied it. The reporter's facts (Casino_Ledger row) never reach the citizen (own-life packet). Fix = Tasks 2–4: the line itself carries the bet. Also found: engine.299 (builder 2026-10-18) — every logged line moves a dial or is not written (utilities/citizenDialMap.js header); Task 2's "no dial" placement line and Task 4's void line conflict with it → builder's call with the wording (Task 6). Content-rule words to avoid on new lines: "the window paid", "slip came back empty", "window closed before", "lost money", "invest", "windfall", "reward". [research/build]

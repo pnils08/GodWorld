@@ -140,7 +140,7 @@ const ran = runCasino_(ctxLive, 105);
 check('armed tab settled', ran.settled === 1);
 check('NetWorth moved by the net win — payout less stake (engine.262)', ctxLive.ledger.rows[0][4] === 1000 + Math.round(40 * 1.83) - 40);
 check('LifeHistory got the settled line, sized against a week of pay (a $33 net win on $1,000 a week is small)',
-  / — \[Casino-Win-S\] the window paid — the week changed color$/.test(String(ctxLive.ledger.rows[0][6])), String(ctxLive.ledger.rows[0][6]));
+  / — \[Casino-Win-S\] the window paid \$73 on a pilot to come out ahead on credits on UNDOCKED — the week changed color$/.test(String(ctxLive.ledger.rows[0][6])), String(ctxLive.ledger.rows[0][6]));
 check('the settle reports its sizes', ran.bySize && ran.bySize.win.S === 1 && ran.bySize.loss.S === 0);
 
 // engine.350 Task 8: a bet by its size against one week of the bettor's pay
@@ -389,7 +389,7 @@ function sportsPricingContext(entries, openSlip, side) {
     ss: { getSheetByName: function (name) { return name === 'Casino_Ledger' ? sheet(values) : null; } },
     // No show cast: placement, stake, seed, then side.
     rng: seq([0, 0.5, 0.5, side === 'loss' ? 0.9 : 0.1]),
-    summary: { sportsFeedEntries: entries, undockedFeedEntries: [], undockedPilots: {} }
+    summary: { sportsFeedEntries: entries, undockedFeedEntries: [], undockedPilots: {}, sportsSeasonByTeam: { "A's": 'regular-season' } }
   };
 }
 const asPricingRow = { cycle: 105, teamsUsed: "A's", teamRecord: '100-40' };
@@ -462,7 +462,7 @@ check('issued slip settles at posted odds, not new market odds', settledPricing.
     const ctx = { ledger: { headers: slHeaders, rows: [row], dirty: false },
       ss: { getSheetByName: function (name) { return name === 'Casino_Ledger' ? sheet([headers, rowFrom({ WagerId: 'HOUSE', Status: 'house', HouseFloatAfter: 250000 })]) : null; } },
       rng: function () { const v = rolls[Math.min(draws, rolls.length - 1)]; draws++; return v; },
-      summary: { undockedFeedEntries: [], undockedPilots: {}, sportsFeedEntries: [],
+      summary: { undockedFeedEntries: [], undockedPilots: {}, sportsFeedEntries: [], sportsSeasonByTeam: { "A's": 'regular-season' },
         undockedNextCast: [{ popId: 'POP-00099', name: 'Ex One', slot: 'cast-1', targetCycle: 106 }] } };
     const out = runCasino_(ctx, 105);
     const slipRow = (ctx._appends || []).filter(function (x) { return x.tab === 'Casino_Ledger'; }).map(function (x) { return x.row; }).filter(function (r) { return r[0] !== 'HOUSE'; })[0];
@@ -501,6 +501,117 @@ check('issued slip settles at posted odds, not new market odds', settledPricing.
   check('T14 casino: a row that cannot bet spends no draw and is never counted on tilt', cannot.placed === 0 && cannot.draws === 0 && cannot.gates.tilt === 0, JSON.stringify(cannot));
   global.getCitizenDialBands_ = prevGate; need.forEach(function (k, i) { global[k] = prevNeed[i]; });
 }
+
+// ---------------------------------------------------------------------------
+// engine.373 — a bet is a life event (builder 2026-12-01)
+// ---------------------------------------------------------------------------
+(function () {
+  const names = { 'POP-00099': 'Dana Ruiz' };
+  const nameOf = function (p) { return names[p] || ''; };
+  // the bet in words
+  check('373 words: points', E.casinoBetWords_({ marketFamily: 'undocked', marketId: 'points_ou', eventId: 'c106:POP-00099', side: 'over:38.5' }, nameOf) === 'Dana Ruiz to score over 38.5 points on UNDOCKED');
+  check('373 words: mishap yes / no', E.casinoBetWords_({ marketFamily: 'undocked', marketId: 'mishap', eventId: 'c106:POP-00099', side: 'yes' }, nameOf) === 'Dana Ruiz to have a mishap on UNDOCKED' &&
+    E.casinoBetWords_({ marketFamily: 'undocked', marketId: 'mishap', eventId: 'c106:POP-00099', side: 'no' }, nameOf) === 'Dana Ruiz to get through UNDOCKED without a mishap');
+  check('373 words: night bet names the pilot on the side', E.casinoBetWords_({ marketFamily: 'undocked', marketId: 'night_winner', eventId: 'night-106', side: 'POP-00099' }, nameOf) === "Dana Ruiz to win UNDOCKED's night");
+  check('373 words: Oaks and A\'s', E.casinoBetWords_({ marketFamily: 'sports', marketId: 'sports:oaks', side: 'win' }, nameOf) === 'the Oaks to win their next game' &&
+    E.casinoBetWords_({ marketFamily: 'sports', marketId: 'sports:as', side: 'loss' }, nameOf) === "the A's to lose their next game");
+  check('373 words: unknown pilot reads "a pilot"', /^a pilot to /.test(E.casinoBetWords_({ marketFamily: 'undocked', marketId: 'mishap', eventId: 'c106:POP-01234', side: 'yes' }, nameOf)));
+
+  // the approved fallback sentences
+  const bet = { S: {}, wagerId: 'abc', stake: 253, payout: 463, on: 'Dana Ruiz to have a mishap on UNDOCKED', why: 'Dana Ruiz never flew' };
+  check('373 line: placed', E.casinoBetLine_(bet) === '[Casino-Bet] put $253 at the window on Dana Ruiz to have a mishap on UNDOCKED');
+  check('373 line: won', E.casinoLine_('settled-win', 'M', bet) === '[Casino-Win-M] the window paid $463 on Dana Ruiz to have a mishap on UNDOCKED — the week changed color');
+  check('373 line: lost', E.casinoLine_('settled-loss', 'L', bet) === '[Casino-Loss-L] the slip came back empty — $253 on Dana Ruiz to have a mishap on UNDOCKED, gone');
+  check('373 line: refund', E.casinoVoidLine_(bet) === '[Casino-Void] the slip came back: Dana Ruiz never flew; the $253 on Dana Ruiz to have a mishap on UNDOCKED was never spent');
+  check('373 line: money over a thousand reads with a comma', /\$1,250 at the window/.test(E.casinoBetLine_(Object.assign({}, bet, { stake: 1250 }))));
+  check('373 dial: placed and refund move nothing, whatever the words', JSON.stringify(DM.nudgesForEvent_('Casino-Bet', 1, 'the window paid lost money')) === '{}' &&
+    JSON.stringify(DM.nudgesForEvent_('Casino-Void', 1, 'the slip came back empty')) === '{}');
+
+  // ECL: a line missing a required token never draws; weights are tickets; no rng
+  const eclS = { contentLedger: { lines: {
+    'casino.bet': [{ text: 'slid {stake} across for {on}', weight: 1 }, { text: 'bet on {on}', weight: 9 }, { text: 'bet $STAKE on {on}', weight: 9 }],
+    'casino.loss': [{ text: 'lost {stake} on {on}', weight: 1 }] } } };
+  const eb = E.casinoBetLine_(Object.assign({}, bet, { S: eclS }));
+  check('373 ECL: only a line naming the stake and the bet draws (no $ slots)', eb === '[Casino-Bet] slid $253 across for Dana Ruiz to have a mishap on UNDOCKED', eb);
+  check('373 ECL: the banded pool falls to the bare pool', E.casinoLine_('settled-loss', 'L', Object.assign({}, bet, { S: eclS })) === '[Casino-Loss-L] lost $253 on Dana Ruiz to have a mishap on UNDOCKED');
+  check('373 ECL: the same wager picks the same line', E.casinoBetLine_(Object.assign({}, bet, { S: eclS })) === eb);
+
+  // the points over/under settles on the Cycle total
+  const feed = [{ popId: 'POP-00099', pointsDelta: 21.82 }, { popId: 'POP-00099', pointsDelta: 13.33 }];
+  const ouW = function (side, f) { return E.casinoResolveUndocked_({ marketId: 'points_ou', eventId: 'c106:POP-00099', side: side }, f || feed, 106); };
+  check('373 points: over wins on a Cycle total above the line', ouW('over:34.5').status === 'settled-win' && ouW('under:34.5').status === 'settled-loss');
+  check('373 points: under wins below the line', ouW('under:35.5').status === 'settled-win' && ouW('over:35.5').status === 'settled-loss');
+  check('373 points: a total exactly on the line pushes', ouW('over:35.15').status === 'void-gate' && ouW('over:35.15').reason === 'even');
+  check('373 points: a night not read voids, never settles early', ouW('over:10.5', [{ popId: 'POP-00099', pointsDelta: 21 }, { popId: 'POP-00099', pointsDelta: null }]).reason === 'points-unread');
+  check('373 points: no flight voids no-flight', ouW('over:10.5', []).reason === 'no-flight');
+  check('373 points: a side the house never wrote voids unknown', ouW('over:abc').reason === 'unknown');
+
+  // the house line
+  const board = { cycleTotals: { 'POP-A': { 113: 5, 115: 40.1, 116: 36, 117: 30 }, 'POP-B': { 118: 44 }, 'POP-C': { 118: 30 }, 'POP-D': { 118: 39 } },
+    cycleUnread: { 'POP-B': {} } };
+  check('373 house: the pilot\'s own last three read Cycles from C114, floor + 0.5', E.casinoHouseLine_(board, 'POP-A', 118) === 35.5);
+  check('373 house: a new pilot gets the median of the last read Cycle', E.casinoHouseLine_(board, 'POP-NEW', 118) === 39.5);
+  check('373 house: unread Cycles are not a baseline', E.casinoHouseLine_({ cycleTotals: { 'POP-B': { 118: 44 } }, cycleUnread: { 'POP-B': { 118: true } } }, 'POP-X', 118) === null);
+  check('373 house: nothing aired, no line', E.casinoHouseLine_({ cycleTotals: {} }, 'POP-X', 118) === null && E.casinoHouseLine_(undefined, 'POP-X', 118) === null);
+
+  // the season
+  check('373 season: Oaks playing, A\'s absent → A\'s off, Oaks in', E.casinoSeasonOf_({ Oaks: 'early-season' }, 'as') === 'off' && E.casinoSeasonOf_({ Oaks: 'early-season' }, 'oaks') === 'in');
+  check('373 season: named off-season is off; nothing known is unknown', E.casinoSeasonOf_({ "A's": 'off-season' }, 'as') === 'off' && E.casinoSeasonOf_({}, 'as') === 'unknown' && E.casinoSeasonOf_(undefined, 'oaks') === 'unknown');
+
+  // whole path: an A's slip refunds when the A's are off and the Oaks play; the line lands; the ledger is marked
+  const lhRow = slRow.slice();
+  const seasonCtx = {
+    ledger: { headers: slHeaders, rows: [lhRow], dirty: false },
+    ss: { getSheetByName: function (name) {
+      if (name === 'Casino_Ledger') return sheet([headers,
+        rowFrom({ WagerId: 'w-as', CyclePlaced: 104, POPID: 'POP-TEST-1', MarketFamily: 'sports', MarketId: 'sports:as', EventId: 'next-as', Side: 'win', Stake: 252, Odds: 1.83, Payout: 0, Status: 'open' }),
+        rowFrom({ WagerId: 'HOUSE', Status: 'house', HouseFloatAfter: 250000 })]);
+      return null;
+    } },
+    rng: function () { return 0.99; },
+    summary: { undockedFeedEntries: [], undockedPilots: {}, sportsFeedEntries: [], sportsSeasonByTeam: { Oaks: 'early-season' } }
+  };
+  const sr = runCasino_(seasonCtx, 105);
+  check('373 season: the open A\'s slip comes back this Cycle with its reason', sr.voided === 1 && sr.voidReasons && sr.voidReasons['season-over'] === 1 &&
+    (seasonCtx._cells || []).some(function (c) { return c.v === 'void-gate'; }), JSON.stringify(sr));
+  check('373 season: the refund is on the bettor\'s record and the ledger is marked', seasonCtx.ledger.dirty === true &&
+    / — \[Casino-Void\] the slip came back: the A's season ended before the game; the \$252 on the A's to win their next game was never spent$/.test(String(lhRow[6])), String(lhRow[6]));
+  check('373 season: money untouched by a refund', lhRow[4] === 1000);
+
+  // whole path: a sports slip goes on the Oaks while they play; the placement is on the record
+  const oaksRow = slRow.slice();
+  const oaksCtx = {
+    ledger: { headers: slHeaders, rows: [oaksRow], dirty: false },
+    ss: { getSheetByName: function (name) { return name === 'Casino_Ledger' ? sheet([headers, rowFrom({ WagerId: 'HOUSE', Status: 'house', HouseFloatAfter: 250000 })]) : null; } },
+    rng: seq([0, 0.5, 0.5, 0.1]),
+    summary: { sportsFeedEntries: [], undockedFeedEntries: [], undockedPilots: {}, sportsSeasonByTeam: { Oaks: 'early-season', "A's": 'off-season' } }
+  };
+  runCasino_(oaksCtx, 105);
+  const oaksSlip = (oaksCtx._appends || []).filter(function (a) { return a.tab === 'Casino_Ledger' && a.row[0] !== 'HOUSE'; }).map(function (a) { return a.row; })[0] || [];
+  check('373 Oaks: the slip is on the Oaks', oaksSlip[headers.indexOf('MarketId')] === 'sports:oaks' && oaksSlip[headers.indexOf('EventId')] === 'next-oaks', JSON.stringify(oaksSlip));
+  check('373 placed: the bet is on the bettor\'s record the week it is placed', oaksCtx.ledger.dirty === true &&
+    new RegExp(' — \\[Casino-Bet\\] put \\$' + oaksSlip[headers.indexOf('Stake')] + ' at the window on the Oaks to win their next game$').test(String(oaksRow[6])), String(oaksRow[6]));
+  const noneCtx = Object.assign({}, oaksCtx, { ledger: { headers: slHeaders, rows: [slRow.slice()], dirty: false }, _appends: [], rng: seq([0, 0.5, 0.5, 0.1]),
+    summary: { sportsFeedEntries: [], undockedFeedEntries: [], undockedPilots: {}, sportsSeasonByTeam: {} } });
+  const nr = runCasino_(noneCtx, 105);
+  check('373 season: no team known in season, no sports slip', nr.placed === 0);
+
+  // whole path: a points slip placed at the house line when the board has one
+  const ptRow = slRow.slice();
+  const ptCtx = {
+    ledger: { headers: slHeaders, rows: [ptRow, ['POP-00099', 'Active', 2000, 0, 0, 0, '', 5, '', '', '', '', 'Dana', 'Ruiz', 'Jack London', '4', '', '']], dirty: false },
+    ss: { getSheetByName: function (name) { return name === 'Casino_Ledger' ? sheet([headers, rowFrom({ WagerId: 'HOUSE', Status: 'house', HouseFloatAfter: 250000 })]) : null; } },
+    // the placing sequence the show-slip test above uses (kindRoll < 0.55, side < 0.5)
+    rng: seq([0.0, 0.1, 0.5, 0.5, 0.5, 0.0, 0.1, 0.1, 0.1, 0.1]),
+    summary: { undockedFeedEntries: [], undockedPilots: {}, sportsFeedEntries: [], sportsSeasonByTeam: { Oaks: 'early-season' },
+      undockedBoard: { cycleTotals: { 'POP-00777': { 119: 38.2 } }, cycleUnread: {} },
+      undockedNextCast: [{ popId: 'POP-00099', name: 'Dana Ruiz', slot: 'cast-1', targetCycle: 121 }] }
+  };
+  runCasino_(ptCtx, 120);
+  const ptSlip = (ptCtx._appends || []).filter(function (a) { return a.tab === 'Casino_Ledger' && a.row[0] !== 'HOUSE'; }).map(function (a) { return a.row; })[0] || [];
+  check('373 points: placed at the house line', ptSlip[headers.indexOf('MarketId')] === 'points_ou' && ptSlip[headers.indexOf('Side')] === 'over:38.5' && ptSlip[headers.indexOf('Odds')] === 1.83, JSON.stringify(ptSlip));
+  check('373 points: the bettor\'s line names the pilot and the line', /\[Casino-Bet\] put \$\d+ at the window on Dana Ruiz to score over 38\.5 points on UNDOCKED$/.test(String(ptRow[6])), String(ptRow[6]));
+})();
 
 if (failed) { console.error(failed + ' failed'); process.exit(1); }
 console.log('casinoLedgerEngine: ok');

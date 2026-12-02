@@ -8,6 +8,9 @@
  *   node scripts/casinoLedger.test.js
  *
  * In-world money only. Tests use POP-TEST-* fixtures. Never invent bettors.
+ *
+ * engine.373 (2026-12-01): the points over/under, the season refund, the void reasons and the
+ * bettor's life lines are engine-only (casinoLedgerEngine.js); this mirror does not carry them.
  */
 
 const crypto = require('crypto');

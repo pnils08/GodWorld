@@ -4,7 +4,9 @@
  * ============================================================================
  *
  * Port of scripts/casinoLedger.js into the wealth pass. KEEP IN SYNC with
- * that file (pure helpers + tests). Spec:
+ * that file (pure helpers + tests) — except engine.373's line, season, points
+ * and void-reason helpers, which live here only (the Node mirror settles the
+ * pre-373 markets and is not the engine's source of record). Spec:
  *   docs/for-claude-review/2026-08-31-grok-casino-ledger.md
  *
  * Fail-closed: missing Casino_Ledger tab is a no-op. This function does not
@@ -237,8 +239,18 @@ function casinoPilotRows_(feed, popId) {
 function casinoCycleGate_(target, cycle) {
   if (!(cycle > 0)) return null;
   if (cycle < target) return { status: 'carry' };
-  if (cycle > target) return { status: CASINO_ST.VOID_GATE };
+  if (cycle > target) return { status: CASINO_ST.VOID_GATE, reason: 'stale' };
   return null;
+}
+
+// engine.373 D3: why the night crowned nobody (casinoNightWinner_ returns null for three causes).
+function casinoNightNoneReason_(feed) {
+  var rows = feed || [];
+  if (!rows.length) return 'no-flight';
+  for (var i = 0; i < rows.length; i++) {
+    if (rows[i] && (rows[i].pointsDelta === null || rows[i].pointsDelta === '')) return 'points-unread';
+  }
+  return 'no-winner';
 }
 
 function casinoResolveUndocked_(wager, feed, cycle) {
@@ -252,7 +264,7 @@ function casinoResolveUndocked_(wager, feed, cycle) {
       if (gate) return gate;
     }
     var winner = casinoNightWinner_(feed);
-    if (!winner) return { status: CASINO_ST.VOID_GATE };
+    if (!winner) return { status: CASINO_ST.VOID_GATE, reason: casinoNightNoneReason_(feed) };
     return {
       status: String(wager.side || '').trim().toUpperCase() === winner.popId ? CASINO_ST.WIN : CASINO_ST.LOSS,
       eventId: winner.episodeId
@@ -265,8 +277,23 @@ function casinoResolveUndocked_(wager, feed, cycle) {
     if (gate) return gate;
     var pop = String(m[2]).toUpperCase();
     var rows = casinoPilotRows_(feed, pop);
-    if (!rows.length) return { status: CASINO_ST.VOID_GATE };
+    if (!rows.length) return { status: CASINO_ST.VOID_GATE, reason: 'no-flight' };
     var i, n, seen = 0, sum = 0;
+    if (market === 'points_ou') {
+      // engine.373 D1 (builder 2026-12-01: "an over / under on points"): the pilot's Cycle total against the
+      // house line on the slip. Any night not read yet voids (never settled early); exactly on the line pushes.
+      var ou = casinoParseOverUnder_(wager.side);
+      if (!ou) return { status: CASINO_ST.VOID_GATE, reason: 'unknown' };
+      for (i = 0; i < rows.length; i++) {
+        if (rows[i].pointsDelta == null || rows[i].pointsDelta === '') return { status: CASINO_ST.VOID_GATE, reason: 'points-unread', eventId: ev };
+        n = Number(rows[i].pointsDelta);
+        if (isNaN(n)) return { status: CASINO_ST.VOID_GATE, reason: 'points-unread', eventId: ev };
+        sum += n;
+      }
+      sum = Math.round(sum * 100) / 100;
+      if (sum === ou.line) return { status: CASINO_ST.VOID_GATE, reason: 'even', eventId: ev };
+      return { status: (ou.dir === 'over') === (sum > ou.line) ? CASINO_ST.WIN : CASINO_ST.LOSS, eventId: ev };
+    }
     if (market === 'credits_sign') {
       for (i = 0; i < rows.length; i++) {
         if (rows[i].creditsDelta == null || rows[i].creditsDelta === '') continue;
@@ -274,10 +301,10 @@ function casinoResolveUndocked_(wager, feed, cycle) {
         if (isNaN(n)) continue;
         seen++; sum += n;
       }
-      if (!seen) return { status: CASINO_ST.VOID_GATE };
+      if (!seen) return { status: CASINO_ST.VOID_GATE, reason: 'no-reading' };
       // engine.292: a net 0 is neither sign — the slip pushes (void, stake back). Before
       // this `wantPos === (sum > 0)` paid 'neg' 1.83x on a nothing night and lost 'pos'.
-      if (sum === 0) return { status: CASINO_ST.VOID_GATE, eventId: ev };
+      if (sum === 0) return { status: CASINO_ST.VOID_GATE, reason: 'even', eventId: ev };
       var wantPos = String(wager.side || '') === 'pos';
       return { status: wantPos === (sum > 0) ? CASINO_ST.WIN : CASINO_ST.LOSS, eventId: ev };
     }
@@ -288,31 +315,31 @@ function casinoResolveUndocked_(wager, feed, cycle) {
         if (isNaN(n)) continue;
         seen++; sum += n;
       }
-      if (!seen) return { status: CASINO_ST.VOID_GATE };
+      if (!seen) return { status: CASINO_ST.VOID_GATE, reason: 'no-reading' };
       var wantYes = String(wager.side || '') === 'yes';
       return { status: wantYes === (sum > 0) ? CASINO_ST.WIN : CASINO_ST.LOSS, eventId: ev };
     }
-    return { status: CASINO_ST.VOID_GATE };
+    return { status: CASINO_ST.VOID_GATE, reason: 'unknown' };
   }
   // Legacy episode-keyed slip (pre-engine.175 shape): exact EpisodeId match.
   var ep = casinoFindEpisode_(feed, wager.eventId);
   if (!ep) return { status: 'carry' };
   if (market === 'credits_sign') {
-    if (ep.creditsDelta == null || ep.creditsDelta === '') return { status: CASINO_ST.VOID_GATE };
+    if (ep.creditsDelta == null || ep.creditsDelta === '') return { status: CASINO_ST.VOID_GATE, reason: 'no-reading' };
     var d = Number(ep.creditsDelta);
-    if (isNaN(d)) return { status: CASINO_ST.VOID_GATE };
-    if (d === 0) return { status: CASINO_ST.VOID_GATE, eventId: ep.episodeId }; // engine.292: a zero night pushes
+    if (isNaN(d)) return { status: CASINO_ST.VOID_GATE, reason: 'no-reading' };
+    if (d === 0) return { status: CASINO_ST.VOID_GATE, reason: 'even', eventId: ep.episodeId }; // engine.292: a zero night pushes
     var wantPosE = String(wager.side || '') === 'pos';
     return { status: wantPosE === (d > 0) ? CASINO_ST.WIN : CASINO_ST.LOSS, eventId: ep.episodeId };
   }
   if (market === 'mishap') {
-    if (ep.mishapCount == null || ep.mishapCount === '') return { status: CASINO_ST.VOID_GATE };
+    if (ep.mishapCount == null || ep.mishapCount === '') return { status: CASINO_ST.VOID_GATE, reason: 'no-reading' };
     var mc = Number(ep.mishapCount);
-    if (isNaN(mc)) return { status: CASINO_ST.VOID_GATE };
+    if (isNaN(mc)) return { status: CASINO_ST.VOID_GATE, reason: 'no-reading' };
     var wantYesE = String(wager.side || '') === 'yes';
     return { status: wantYesE === (mc > 0) ? CASINO_ST.WIN : CASINO_ST.LOSS, eventId: ep.episodeId };
   }
-  return { status: CASINO_ST.VOID_GATE };
+  return { status: CASINO_ST.VOID_GATE, reason: 'unknown' };
 }
 
 function casinoResolveSports_(wager, feed) {
@@ -333,7 +360,7 @@ function casinoResolve_(wager, feeds, cycle) {
   }
   if (wager.marketFamily === 'undocked') return casinoResolveUndocked_(wager, feeds.undocked || [], cycle);
   if (wager.marketFamily === 'sports') return casinoResolveSports_(wager, feeds.sports || []);
-  return { status: CASINO_ST.VOID_GATE };
+  return { status: CASINO_ST.VOID_GATE, reason: 'unknown' };
 }
 
 // engine.262 (S499): odds are decimal prices — `payout = stake × odds` INCLUDES the
@@ -366,10 +393,6 @@ function casinoHouseholdDelta_(weekly, stake, payout, won, savings) {
   if (won) return { householdSavings: savings + net, applied: net };
   var cut = Math.min(savings, stake);
   return { householdSavings: savings - cut, applied: -cut };
-}
-
-function casinoOddsCredits_() {
-  return { pos: CASINO_JUICE, neg: CASINO_JUICE };
 }
 
 function casinoOddsSports_(teamRecord) {
@@ -455,12 +478,194 @@ function casinoBetSize_(amount, weekly, mediumPct, largePct) {
 // The settled line carries its size as its own tag (Casino-Win-S|M|L, Casino-Loss-S|M|L — exact keys in
 // utilities/citizenDialMap.js DIAL_MAP). Before engine.350 every win and every loss was a bare [Casino]
 // read by word-match on the sentence, the same at any size. The sentence is unchanged.
-function casinoLine_(status, size) {
+// engine.373 (builder 2026-12-01: "life history moments should land for the bets and the outcomes so the cron is
+// aware"): with `bet` the line names what it was on and the money — the citizen meets their own bet in their
+// record. The tag (and so the dial) is unchanged; the sentence comes from the ECL pool `casino.win|loss[.S|M|L]`
+// or the approved fallback. Without `bet`: the old bare sentence (lines already written read the same).
+function casinoLine_(status, size, bet) {
   var sz = (size === 'M' || size === 'L') ? size : 'S';
-  if (status === CASINO_ST.WIN) return '[Casino-Win-' + sz + '] the window paid — the week changed color';
-  if (status === CASINO_ST.LOSS) return '[Casino-Loss-' + sz + '] the slip came back empty';
-  if (status === CASINO_ST.VOID_HOUSE) return '[Casino] the window closed before the slip paid';
+  if (!bet) {
+    if (status === CASINO_ST.WIN) return '[Casino-Win-' + sz + '] the window paid — the week changed color';
+    if (status === CASINO_ST.LOSS) return '[Casino-Loss-' + sz + '] the slip came back empty';
+    if (status === CASINO_ST.VOID_HOUSE) return '[Casino] the window closed before the slip paid';
+    return null;
+  }
+  if (status === CASINO_ST.WIN) {
+    return '[Casino-Win-' + sz + '] ' + casinoEclText_(bet.S, ['casino.win.' + sz, 'casino.win'], bet.wagerId, 'win',
+      'the window paid {payout} on {on} — the week changed color', bet, ['{on}', '{payout}']);
+  }
+  if (status === CASINO_ST.LOSS) {
+    return '[Casino-Loss-' + sz + '] ' + casinoEclText_(bet.S, ['casino.loss.' + sz, 'casino.loss'], bet.wagerId, 'loss',
+      'the slip came back empty — {stake} on {on}, gone', bet, ['{on}', '{stake}']);
+  }
+  // the house could not cover the win: the sentence keeps its content-rule words (its −3 is unchanged)
+  if (status === CASINO_ST.VOID_HOUSE) return '[Casino] the window closed before the slip paid — ' + casinoFill_('{stake} on {on}, nothing paid, nothing lost', bet);
   return null;
+}
+
+// ---------------------------------------------------------------------------
+// engine.373 — the bet in the citizen's own words, and the lines that carry it.
+// ---------------------------------------------------------------------------
+var CASINO_TEAM_NAME_ = { as: "the A's", oaks: 'the Oaks' };
+var CASINO_SEASON_KEY_ = { as: "A's", oaks: 'Oaks' };   // S.sportsSeasonByTeam keys (applySportsSeason normalizeOaklandFeedTeam_)
+var CASINO_POINTS_FROM_ = 114;   // the progress-meter era: nights before it scored 0 / 5 / 10 unlocks only
+
+function casinoMoney_(n) {
+  var s = String(casinoRoundMoney_(n));
+  return '$' + s.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+}
+
+// The pilot a show slip names, by POPID: from the event key, or the side of a night bet.
+function casinoSlipPilot_(wager) {
+  var m = CASINO_PILOT_EVENT_RE.exec(String(wager.eventId || '').trim());
+  if (m) return String(m[2]).toUpperCase();
+  if (String(wager.marketId || '') === 'night_winner' && /^POP-\d+$/i.test(String(wager.side || '').trim())) {
+    return String(wager.side).trim().toUpperCase();
+  }
+  return '';
+}
+
+function casinoFranchise_(wager) {
+  return wager.franchiseId || (String(wager.marketId || '').indexOf('oaks') >= 0 ? 'oaks' : 'as');
+}
+
+// What the slip was on, as the bettor would say it. nameOf(POPID) → the pilot's name or ''.
+function casinoBetWords_(wager, nameOf) {
+  var mkt = String(wager.marketId || ''), side = String(wager.side || '').trim();
+  if (wager.marketFamily === 'sports' || mkt.indexOf('sports:') === 0) {
+    return (CASINO_TEAM_NAME_[casinoFranchise_(wager)] || "the A's") + (side === 'win' ? ' to win their next game' : ' to lose their next game');
+  }
+  var pop = casinoSlipPilot_(wager);
+  var who = (pop && typeof nameOf === 'function' && nameOf(pop)) || 'a pilot';
+  if (mkt === 'points_ou') {
+    var ou = casinoParseOverUnder_(side);
+    if (ou) return who + ' to score ' + ou.dir + ' ' + ou.line + ' points on UNDOCKED';
+  }
+  if (mkt === 'mishap') return side === 'yes' ? who + ' to have a mishap on UNDOCKED' : who + ' to get through UNDOCKED without a mishap';
+  if (mkt === 'night_winner') return who + " to win UNDOCKED's night";
+  if (mkt === 'credits_sign') return who + (side === 'pos' ? ' to come out ahead' : ' to come out behind') + ' on credits on UNDOCKED';
+  return 'a bet';
+}
+
+// Why a slip came back unsettled, in plain words (D3). The stake leaves a citizen only at a settle.
+function casinoVoidWhy_(reason, wager, nameOf) {
+  var pop = casinoSlipPilot_(wager);
+  var who = (pop && typeof nameOf === 'function' && nameOf(pop)) || 'the pilot';
+  var team = CASINO_TEAM_NAME_[casinoFranchise_(wager)] || "the A's";
+  var sports = wager.marketFamily === 'sports';
+  if (reason === 'season-over') return (casinoFranchise_(wager) === 'oaks' ? "the Oaks'" : "the A's") + ' season ended before the game';
+  if (reason === 'no-flight') return String(wager.marketId) === 'night_winner' ? 'UNDOCKED never aired that night' : who + ' never flew';
+  if (reason === 'even') return String(wager.marketId) === 'points_ou' ? who + ' landed right on the line' : who + ' came out even';
+  if (reason === 'no-winner') return 'the night ended with no winner';
+  if (reason === 'points-unread') return String(wager.marketId) === 'night_winner' ? "the night's points were never posted" : who + "'s points were never posted";
+  if (reason === 'no-reading') return 'the show never posted the result';
+  if (reason === 'stale' && sports) return team + ' never played';
+  return 'the bet never settled';
+}
+
+// Brace tokens filled after the pick ({stake} {payout} {on} {why}). The `$` slot form is the content ledger's
+// fragment syntax and never draws through a pool reader, so the casino's own variables use braces.
+function casinoFill_(text, bet) {
+  return String(text)
+    .replace(/\{stake\}/g, casinoMoney_(bet.stake))
+    .replace(/\{payout\}/g, casinoMoney_(bet.payout))
+    .replace(/\{on\}/g, bet.on || 'a bet')
+    .replace(/\{why\}/g, bet.why || 'the bet never settled');
+}
+
+// D5: a line from the ECL pool chain, picked by the wager's own hash — never ctx.rng, so an empty tab leaves
+// every draw of the world where it was. Weight = tickets (min 1). A line is usable only if it carries every
+// token the line must name (`need`) and no `$`. No usable line → the approved fallback.
+function casinoEclText_(S, keys, wagerId, kind, fallback, bet, need) {
+  var lines = S && S.contentLedger && S.contentLedger.lines;
+  var pool = [], k, i, e, t, ok, n;
+  for (k = 0; lines && k < keys.length && !pool.length; k++) {
+    var arr = lines[keys[k]] || [];
+    for (i = 0; i < arr.length; i++) {
+      e = arr[i];
+      t = e && e.text ? String(e.text) : '';
+      if (!t || t.indexOf('$') >= 0 || (e.conditions && e.conditions.length)) continue;
+      ok = true;
+      for (n = 0; n < need.length; n++) if (t.indexOf(need[n]) < 0) { ok = false; break; }
+      if (ok) pool.push({ text: t, w: Math.max(1, Math.round(Number(e.weight) || 1)) });
+    }
+  }
+  if (!pool.length) return casinoFill_(fallback, bet);
+  var total = 0;
+  for (i = 0; i < pool.length; i++) total += pool[i].w;
+  var roll = parseInt(casinoSha1Hex_(String(wagerId) + '|' + kind).slice(0, 8), 16) % total;
+  for (i = 0; i < pool.length; i++) { roll -= pool[i].w; if (roll < 0) return casinoFill_(pool[i].text, bet); }
+  return casinoFill_(pool[pool.length - 1].text, bet);
+}
+
+// Placement and refund lines (builder 2026-12-01: "Placing the bet and the refund should be the exception here" —
+// Casino-Bet and Casino-Void move no dial; citizenDialMap carries both as an explicit {}).
+function casinoBetLine_(bet) {
+  return '[Casino-Bet] ' + casinoEclText_(bet.S, ['casino.bet'], bet.wagerId, 'bet', 'put {stake} at the window on {on}', bet, ['{on}', '{stake}']);
+}
+function casinoVoidLine_(bet) {
+  return '[Casino-Void] ' + casinoEclText_(bet.S, ['casino.void'], bet.wagerId, 'void',
+    'the slip came back: {why}; the {stake} on {on} was never spent', bet, ['{on}', '{why}']);
+}
+
+// 'over:38.5' → { dir: 'over', line: 38.5 }; anything else null.
+function casinoParseOverUnder_(side) {
+  var m = /^(over|under):(\d+(?:\.\d+)?)$/.exec(String(side || '').trim());
+  return m ? { dir: m[1], line: Number(m[2]) } : null;
+}
+
+// D1 the house line on a pilot's Cycle points total (builder 2026-12-01: "you can code 'the house' to set the
+// lines"). A pilot flies two or three nights a Cycle and the slip settles on the Cycle total, so the line is a
+// Cycle total: the pilot's own mean over their last three read Cycles from C114, else the median of every
+// pilot's total in the last read Cycle; floor + 0.5. board = S.undockedBoard (cycleTotals, cycleUnread). null = no line.
+function casinoHouseLine_(board, pop, cycle) {
+  var totals = board && board.cycleTotals, unread = (board && board.cycleUnread) || {};
+  if (!totals) return null;
+  var readCycles = function (p) {
+    var out = [], c;
+    for (c in (totals[p] || {})) {
+      if (!totals[p].hasOwnProperty(c)) continue;
+      var n = Number(c);
+      if (n >= CASINO_POINTS_FROM_ && n <= cycle && !(unread[p] && unread[p][c])) out.push(n);
+    }
+    return out.sort(function (a, b) { return a - b; });
+  };
+  var own = readCycles(pop).slice(-3), base = null, i;
+  if (own.length) {
+    var sum = 0;
+    for (i = 0; i < own.length; i++) sum += totals[pop][own[i]];
+    base = sum / own.length;
+  } else {
+    var last = 0, p, cs;
+    for (p in totals) {
+      if (!totals.hasOwnProperty(p)) continue;
+      cs = readCycles(p);
+      if (cs.length && cs[cs.length - 1] > last) last = cs[cs.length - 1];
+    }
+    if (!last) return null;
+    var vals = [];
+    for (p in totals) {
+      if (totals.hasOwnProperty(p) && totals[p].hasOwnProperty(String(last)) && !(unread[p] && unread[p][last])) vals.push(totals[p][last]);
+    }
+    if (!vals.length) return null;
+    vals.sort(function (a, b) { return a - b; });
+    var mid = Math.floor(vals.length / 2);
+    base = vals.length % 2 ? vals[mid] : (vals[mid - 1] + vals[mid]) / 2;
+  }
+  if (!(base >= 0)) return null;
+  return Math.floor(base) + 0.5;
+}
+
+// D2 / D2b: a team's season this Cycle — 'in', 'off' or 'unknown'. The A's and the Oaks never run a season at
+// the same time (builder 2026-08-27, applySportsSeason), so a team missing from the map is off while the other plays.
+function casinoSeasonOf_(byTeam, fid) {
+  var map = byTeam || {};
+  var own = map[CASINO_SEASON_KEY_[fid]];
+  var otherFid = fid === 'oaks' ? 'as' : 'oaks';
+  var other = map[CASINO_SEASON_KEY_[otherFid]];
+  if (own) return own === 'off-season' ? 'off' : 'in';
+  if (other && other !== 'off-season') return 'off';
+  return 'unknown';
 }
 
 function casinoCol_(header, name) {
@@ -739,6 +944,12 @@ function processCasinoLedger_(ctx, cycle) {
     pid = String(crow[iLP] || '').trim().toUpperCase();
     if (pid) byPop[pid] = { row: crow, idx: c };
   }
+  // engine.373: a pilot's name for the bettor's line, off the ledger row
+  var nameOf = function (pop) {
+    var b = byPop[String(pop || '').toUpperCase()];
+    if (!b) return '';
+    return ((iFirst >= 0 ? b.row[iFirst] : '') + ' ' + (iLast >= 0 ? b.row[iLast] : '')).replace(/\s+/g, ' ').trim();
+  };
 
   function writeWagerCells_(sheetRow, fields) {
     var k, col, map;
@@ -765,7 +976,13 @@ function processCasinoLedger_(ctx, cycle) {
   for (i = 0; i < open.length; i++) {
     w = open[i];
     if (w.cyclePlaced > 0 && cycle - w.cyclePlaced >= CASINO_VOID_AFTER) {
-      resolved.push({ wager: w, outcome: { status: CASINO_ST.VOID_GATE } });
+      resolved.push({ wager: w, outcome: { status: CASINO_ST.VOID_GATE, reason: 'stale' } });
+      continue;
+    }
+    // engine.373 D2 (builder 2026-12-01: "when As and Oaks go into offseason any open bets settle"): a sports slip
+    // on a team in its off-season comes back this Cycle, stake never spent.
+    if (w.marketFamily === 'sports' && casinoSeasonOf_(S.sportsSeasonByTeam, casinoFranchise_(w)) === 'off') {
+      resolved.push({ wager: w, outcome: { status: CASINO_ST.VOID_GATE, reason: 'season-over' } });
       continue;
     }
     citizen = byPop[w.popId];
@@ -811,6 +1028,16 @@ function processCasinoLedger_(ctx, cycle) {
       writeWagerCells_(w.sheetRow, {
         CycleSettled: cycle, Status: st, Payout: 0, HouseFloatAfter: houseFloat
       });
+      // engine.373 D3: the refund is on the bettor's own record with its reason; a bettor who died gets no line
+      if (st === CASINO_ST.VOID_GATE && citizen && iLife >= 0) {
+        var gLine = stamp + ' — ' + casinoVoidLine_({ S: S, wagerId: w.wagerId, stake: w.stake,
+          on: casinoBetWords_(w, nameOf), why: casinoVoidWhy_(outcome.reason || 'unknown', w, nameOf) });
+        citizen.row[iLife] = citizen.row[iLife] ? citizen.row[iLife] + '\n' + gLine : gLine;
+        ctx.ledger.dirty = true;
+      }
+      results.voidReasons = results.voidReasons || {};
+      results.voidReasons[st === CASINO_ST.VOID_DEATH ? 'death' : (outcome.reason || 'unknown')] =
+        (results.voidReasons[st === CASINO_ST.VOID_DEATH ? 'death' : (outcome.reason || 'unknown')] || 0) + 1;
       results.voided++;
       continue;
     }
@@ -825,7 +1052,8 @@ function processCasinoLedger_(ctx, cycle) {
           HouseFloatAfter: houseFloat, EventId: outcome.eventId || w.eventId
         });
         if (citizen && iLife >= 0) {
-          var vLine = stamp + ' — ' + casinoLine_(CASINO_ST.VOID_HOUSE);
+          var vLine = stamp + ' — ' + casinoLine_(CASINO_ST.VOID_HOUSE, null,
+            { S: S, wagerId: w.wagerId, stake: w.stake, payout: pay, on: casinoBetWords_(w, nameOf) });
           citizen.row[iLife] = citizen.row[iLife] ? citizen.row[iLife] + '\n' + vLine : vLine;
           ctx.ledger.dirty = true;
         }
@@ -844,15 +1072,16 @@ function processCasinoLedger_(ctx, cycle) {
       if (iDebt >= 0) citizen.row[iDebt] = money.debtLevel;
       var betSize = casinoBetSize_(won ? casinoNetWin_(w.stake, pay) : w.stake, weekly,
         pressureBar_(ctx, 'dialBetMediumPct'), pressureBar_(ctx, 'dialBetLargePct'));
-      var lineTag = casinoLine_(won ? CASINO_ST.WIN : CASINO_ST.LOSS, betSize);
+      var betOf = { S: S, wagerId: w.wagerId, stake: w.stake, payout: pay, on: casinoBetWords_(w, nameOf) };
+      var lineTag = casinoLine_(won ? CASINO_ST.WIN : CASINO_ST.LOSS, betSize, betOf);
       results.bySize = results.bySize || { win: { S: 0, M: 0, L: 0 }, loss: { S: 0, M: 0, L: 0 } };
       results.bySize[won ? 'win' : 'loss'][betSize]++;
       // engine.176 (S438): a loss at/over dialSetbackLossPct of what the citizen had is a Setback, not a bad night
       if (!won && nwBefore > 0 && (Number(w.stake) || 0) >= nwBefore * pressureBar_(ctx, 'dialSetbackLossPct') / 100) {
-        lineTag = '[Setback] the slip came back empty — and it was most of what there was';
+        lineTag = '[Setback] the slip came back empty — and it was most of what there was: ' + casinoFill_('{stake} on {on}', betOf);
       }
       if (!won && money.debtLevel > (Number(w.debtLevel) || 0) && money.netWorth === 0) {
-        lineTag = '[Setback] the window took the last of it — borrowed to walk home';
+        lineTag = '[Setback] the window took the last of it — borrowed to walk home: ' + casinoFill_('{stake} on {on}', betOf);
       }
       if (lineTag && iLife >= 0) {
         var line = stamp + ' — ' + lineTag;
@@ -923,14 +1152,18 @@ function processCasinoLedger_(ctx, cycle) {
   // Placement against NEXT cycle only — this cycle's outcomes are already known.
   // engine.175: "next cycle" is the drawn cast; the show is open iff a cast exists.
   var showOn = upcoming.length > 0;
-  var sportsAs = { marketId: 'sports:as', franchiseId: 'as', eventId: 'next-as' };
+  // engine.373 D2b (builder 2026-12-01): the sports slip goes on the team that is in season — the Oaks while
+  // basketball plays, the A's when baseball returns; neither in season (or unknown) = no sports slip.
+  var sportsMkt = casinoSeasonOf_(S.sportsSeasonByTeam, 'as') === 'in' ? { marketId: 'sports:as', franchiseId: 'as', eventId: 'next-as' }
+    : casinoSeasonOf_(S.sportsSeasonByTeam, 'oaks') === 'in' ? { marketId: 'sports:oaks', franchiseId: 'oaks', eventId: 'next-oaks' }
+    : null;
   var lastSportsRecord = '';
   // engine.207a: latest usable record for this market's team and Cycle only.
   // Missing/invalid rows leave the existing juice fallback; issued odds stay on the slip.
-  for (var si = feeds.sports.length - 1; si >= 0; si--) {
+  for (var si = sportsMkt ? feeds.sports.length - 1 : -1; si >= 0; si--) {
     var sportsEntry = feeds.sports[si];
     if (!sportsEntry || Number(sportsEntry.cycle) !== Number(cycle) ||
-        !casinoTeamsMatch_(sportsEntry.teamsUsed, sportsAs.franchiseId)) continue;
+        !casinoTeamsMatch_(sportsEntry.teamsUsed, sportsMkt.franchiseId)) continue;
     var sportsRecord = String(sportsEntry.teamRecord || '').trim();
     if (!CASINO_RECORD_RE.test(sportsRecord)) continue;
     var recordParts = sportsRecord.split(/\s*[-–]\s*/);
@@ -940,7 +1173,6 @@ function processCasinoLedger_(ctx, cycle) {
     break;
   }
   var sportsOdds = casinoOddsSports_(lastSportsRecord);
-  var credOdds = casinoOddsCredits_();
 
   for (c = 0; c < lRows.length; c++) {
     crow = lRows[c];
@@ -975,7 +1207,7 @@ function processCasinoLedger_(ctx, cycle) {
     if (refuseShare >= 1) { S.casinoGates = S.casinoGates || { refused: 0, tilt: 0 }; S.casinoGates.refused++; continue; }
     var tiltShare = gateBands ? dialLow_(gateBands.current.composure, 2) : 0;
     var wantShow = showOn && casinoEligible_(status, age, income, nw, emp, 'undocked', isPilot);
-    var wantSports = casinoEligible_(status, age, income, nw, emp, 'sports', isPilot);
+    var wantSports = !!sportsMkt && casinoEligible_(status, age, income, nw, emp, 'sports', isPilot);
     if (!wantShow && !wantSports) continue;
 
     var showF = wantShow ? 1.5 : 1.0;
@@ -997,11 +1229,16 @@ function processCasinoLedger_(ctx, cycle) {
       var epPick = upcoming[Math.floor(rng() * upcoming.length)];
       var pilotEv = 'c' + (cycle + 1) + ':' + epPick.popId;   // engine.175: pilot-for-a-cycle key
       var kindRoll = rng();
-      if (kindRoll < 0.55) {
-        mkt = 'credits_sign';
+      // engine.373 D1 (builder 2026-12-01: "credits is the wrong thing to wager on as the standings are not in
+      // order of credits" → "Points, we can set an over / under on points"): the credits slip is now an over/under
+      // on the pilot's Cycle points at the house line; no line the house can set → a mishap slip. One side draw
+      // either way, as before.
+      var houseLine = kindRoll < 0.55 ? casinoHouseLine_(S.undockedBoard, epPick.popId, cycle) : null;
+      if (kindRoll < 0.55 && houseLine != null) {
+        mkt = 'points_ou';
         ev = pilotEv;
-        side = rng() < 0.5 ? 'pos' : 'neg';
-        odds = side === 'pos' ? credOdds.pos : credOdds.neg;
+        side = (rng() < 0.5 ? 'over:' : 'under:') + houseLine;
+        odds = CASINO_JUICE;
       } else if (kindRoll < 0.85) {
         mkt = 'mishap';
         ev = pilotEv;
@@ -1015,8 +1252,8 @@ function processCasinoLedger_(ctx, cycle) {
       }
     } else {
       fam = 'sports';
-      mkt = 'sports:as';
-      ev = 'next-as';
+      mkt = sportsMkt.marketId;
+      ev = sportsMkt.eventId;
       side = rng() < 0.55 ? 'win' : 'loss';
       odds = side === 'win' ? sportsOdds.win : sportsOdds.loss;
     }
@@ -1042,6 +1279,13 @@ function processCasinoLedger_(ctx, cycle) {
     setH('Status', CASINO_ST.OPEN);
     setH('HouseFloatAfter', houseFloat);
     setH('Seed', seed);
+    // engine.373: the bet lands on the bettor's own record the week they place it (no dial — builder 2026-12-01)
+    if (iLife >= 0) {
+      var bLine = stamp + ' — ' + casinoBetLine_({ S: S, wagerId: newId, stake: stake,
+        on: casinoBetWords_({ marketFamily: fam, marketId: mkt, eventId: ev, side: side }, nameOf) });
+      crow[iLife] = crow[iLife] ? crow[iLife] + '\n' + bLine : bLine;
+      ctx.ledger.dirty = true;
+    }
     if (typeof queueAppendIntent_ === 'function') {
       queueAppendIntent_(ctx, CASINO_TAB, arr, 'casino place ' + pid, 'casino', 100);
     }
@@ -1068,6 +1312,13 @@ if (typeof module !== 'undefined' && module.exports) {
     casinoLine_: casinoLine_,
     casinoWagerId_: casinoWagerId_,
     casinoResolveUndocked_: casinoResolveUndocked_,
+    casinoBetWords_: casinoBetWords_,
+    casinoVoidWhy_: casinoVoidWhy_,
+    casinoBetLine_: casinoBetLine_,
+    casinoVoidLine_: casinoVoidLine_,
+    casinoHouseLine_: casinoHouseLine_,
+    casinoSeasonOf_: casinoSeasonOf_,
+    casinoEclText_: casinoEclText_,
     undockedDrawCast_: undockedDrawCast_,
     undockedEligible_: undockedEligible_,
     UNDOCKED_DRAW_HEADERS: UNDOCKED_DRAW_HEADERS,

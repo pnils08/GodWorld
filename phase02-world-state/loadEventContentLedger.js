@@ -52,6 +52,7 @@ var CONTENT_LEDGER_SOURCE_WHITELIST = {
   'source:civicNews': 1, 'source:bias': 1, 'source:retirement': 1,
   'source:curiosity': 1, 'source:communityLife': 1,
   'source:civicRole': 1,   // engine.286 Task 6: civicRole.* pools, drawn only by runCivicRoleEngine_
+  'source:casino': 1,      // engine.373: casino.* pools, drawn only by the casino (casinoLedgerEngine casinoEclText_)
   'source:lifeEvent': 1,   // engine.286 Task 2: lifeEvent.* pools, drawn only by the promotion die (runCareerEngine) and the home die (generationalWealthEngine)
   // Live engine sources whose Daily fold is BY DESIGN (primaryFromTags
   // fall-through is the deliberate ambient route for these — see the S280
@@ -348,7 +349,9 @@ function loadUndockedFeed_(ctx) {
   // Phase-5 $LEADER entity slot; a Holder cell can be blank on the feed, so the
   // reader resolves the name from the ledger and falls back to leaderHolder.
   S.undockedBoard = { leaderPopId: '', leaderHolder: '', leaderPoints: null, leaderCredits: null,
-    points: {}, totals: {} };
+    points: {}, totals: {}, cycleTotals: {}, cycleUnread: {} };
+  // engine.373 D1: cycleTotals[pop][TargetCycle] = that aired Cycle's PointsDelta total (the casino's house line on a
+  // pilot's points); cycleUnread[pop][TargetCycle] = true when any night of it is not read yet. Order-free.
 
   var ss = ctx.ss;
   if (!ss) return;
@@ -397,6 +400,11 @@ function loadUndockedFeed_(ctx) {
       var airedPts = num(row, iPoints);
       S.undockedBoard.totals[pop] = (S.undockedBoard.totals[pop] || 0) + (aired === null ? 0 : aired);
       S.undockedBoard.points[pop] = (S.undockedBoard.points[pop] || 0) + (airedPts === null ? 0 : airedPts);
+      if (iPoints >= 0) {
+        var ct = S.undockedBoard.cycleTotals[pop] || (S.undockedBoard.cycleTotals[pop] = {});
+        ct[target] = Math.round(((ct[target] || 0) + (airedPts === null ? 0 : airedPts)) * 100) / 100;
+        if (airedPts === null) (S.undockedBoard.cycleUnread[pop] || (S.undockedBoard.cycleUnread[pop] = {}))[target] = true;
+      }
       var bh = iHolder >= 0 ? String(row[iHolder] || '').trim() : '';
       if (bh) boardHolder[pop] = bh;
     }

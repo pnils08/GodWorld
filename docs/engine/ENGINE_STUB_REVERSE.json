@@ -2,7 +2,7 @@
   "generated": "2026-12-01",
   "generator": "scripts/stubEngine.js",
   "filesScanned": 179,
-  "functionsMapped": 1828,
+  "functionsMapped": 1840,
   "sFields": {
     "absoluteCycle": {
       "writers": [
@@ -2515,6 +2515,7 @@
       ],
       "readers": [
         "phase02-world-state/applySportsSeason.js::applySportsSeason_",
+        "phase05-citizens/casinoLedgerEngine.js::processCasinoLedger_",
         "phase05-citizens/generateCitizensEvents.js::generateCitizensEvents_",
         "phase05-citizens/generateMediaModeEvents.js::generateMediaModeEvents_"
       ]
@@ -2646,6 +2647,7 @@
       ],
       "readers": [
         "phase02-world-state/loadEventContentLedger.js::loadEventContentLedger_",
+        "phase05-citizens/casinoLedgerEngine.js::casinoEclText_",
         "phase05-citizens/generateCitizensEvents.js::generateCitizensEvents_",
         "phase05-citizens/runCivicRoleEngine.js::eclPoolLines_"
       ]
@@ -2656,6 +2658,7 @@
       ],
       "readers": [
         "phase02-world-state/loadEventContentLedger.js::loadUndockedFeed_",
+        "phase05-citizens/casinoLedgerEngine.js::processCasinoLedger_",
         "phase05-citizens/generateCitizensEvents.js::generateCitizensEvents_"
       ]
     },

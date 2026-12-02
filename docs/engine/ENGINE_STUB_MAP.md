@@ -1637,6 +1637,8 @@
 
 - **casinoCycleGate_(target, cycle)**
 
+- **casinoNightNoneReason_(feed)**
+
 - **casinoResolveUndocked_(wager, feed, cycle)**
 
 - **casinoResolveSports_(wager, feed)**
@@ -1648,8 +1650,6 @@
 - **casinoApplyMoney_(nw, debt, stake, payout, won)**
 
 - **casinoHouseholdDelta_(weekly, stake, payout, won, savings)**
-
-- **casinoOddsCredits_()**
 
 - **casinoOddsSports_(teamRecord)**
 
@@ -1665,7 +1665,32 @@
 
 - **casinoBetSize_(amount, weekly, mediumPct, largePct)**
 
-- **casinoLine_(status, size)**
+- **casinoLine_(status, size, bet)**
+
+- **casinoMoney_(n)**
+
+- **casinoSlipPilot_(wager)**
+
+- **casinoFranchise_(wager)**
+
+- **casinoBetWords_(wager, nameOf)**
+
+- **casinoVoidWhy_(reason, wager, nameOf)**
+
+- **casinoFill_(text, bet)**
+
+- **casinoEclText_(S, keys, wagerId, kind, fallback, bet, need)**
+  Reads: S.contentLedger
+
+- **casinoBetLine_(bet)**
+
+- **casinoVoidLine_(bet)**
+
+- **casinoParseOverUnder_(side)**
+
+- **casinoHouseLine_(board, pop, cycle)**
+
+- **casinoSeasonOf_(byTeam, fid)**
 
 - **casinoCol_(header, name)**
 
@@ -1683,7 +1708,7 @@
 - **casinoCooldown_(history, cycle, weekly)**
 
 - **processCasinoLedger_(ctx, cycle)**
-  Reads: S.casinoGates, S.casinoSettlements, S.simYear, S.sportsFeedEntries, S.storyHooks, S.undockedFeedEntries, S.undockedPilots
+  Reads: S.casinoGates, S.casinoSettlements, S.simYear, S.sportsFeedEntries, S.sportsSeasonByTeam, S.storyHooks, S.undockedBoard, S.undockedFeedEntries, S.undockedPilots
   Writes: S.casinoGates, S.casinoSettlements, S.storyHooks
   Sheets: Casino_Ledger, Household_Ledger
   RNG: ctx.rng / safeRand_(ctx)
@@ -5020,4 +5045,4 @@ _No top-level function declarations found (helper/constants file)._
 ---
 
 **Files scanned:** 179
-**Functions mapped:** 1828
+**Functions mapped:** 1840

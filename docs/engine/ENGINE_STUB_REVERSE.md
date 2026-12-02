@@ -14,7 +14,7 @@
 
 ---
 
-**Files scanned:** 179 · **Functions mapped:** 1828 · **S.* fields:** 394 · **Sheets:** 65
+**Files scanned:** 179 · **Functions mapped:** 1840 · **S.* fields:** 394 · **Sheets:** 65
 
 ## S.* / ctx.summary reverse index
 
@@ -104,7 +104,7 @@
 | `S.commuteInbound` | `phase02-world-state/commuteFlowEngine.js::buildCommuteFlows_` | `phase02-world-state/applyCityDynamics.js::applyCityDynamics_`, `phase02-world-state/updateTransitMetrics.js::transitStationShares_` | 1 | 2 |
 | `S.compressedLine` | `phase09-digest/applyCompressionDigestSummary.js::applyCompressedDigestSummary_` | `phase01-config/godWorldEngine2.js::runCyclePhases_`, `phase10-persistence/buildCyclePacket.js::buildCyclePacket_` | 1 | 2 |
 | `S.conductEvents` | `phase05-citizens/runConductEngine.js::runConductEngine_` | `phase05-citizens/runConductEngine.js::runConductEngine_` | 1 | 1 |
-| `S.contentLedger` | `phase02-world-state/loadEventContentLedger.js::loadEventContentLedger_` | `phase02-world-state/loadEventContentLedger.js::loadEventContentLedger_`, `phase05-citizens/generateCitizensEvents.js::generateCitizensEvents_`, `phase05-citizens/runCivicRoleEngine.js::eclPoolLines_` | 1 | 3 |
+| `S.contentLedger` | `phase02-world-state/loadEventContentLedger.js::loadEventContentLedger_` | `phase02-world-state/loadEventContentLedger.js::loadEventContentLedger_`, `phase05-citizens/casinoLedgerEngine.js::casinoEclText_`, `phase05-citizens/generateCitizensEvents.js::generateCitizensEvents_`, `phase05-citizens/runCivicRoleEngine.js::eclPoolLines_` | 1 | 4 |
 | `S.contests` | `utilities/citizenMemory.js::bandClamp_`, `utilities/citizenMemory.js::contestRoll_` | `utilities/citizenMemory.js::contestRoll_`, `utilities/compressLifeHistory.js::compressLifeHistory_` | 2 | 2 |
 | `S.contractSeeds` | `phase07-evening-media/buildContractSeeds.js::buildContractSeeds_` | `phase01-config/godWorldEngine2.js::runCyclePhases_`, `phase01-config/godWorldEngine2.js::runWorldCycleLocked_`, `phase04-events/chaosCarsEngine.js::runChaosEvent_`, `phase09-digest/finalizeCycleState.js::compactContractSeeds_`, `phase10-persistence/saveV3Seeds.js::saveV3Seeds_` | 1 | 5 |
 | `S.contractSeedsCarried` | _(none)_ | `phase01-config/loadPreviousEvening.js::seedCarriedStorySeeds_`, `phase02-world-state/applyCityDynamics.js::applyCityDynamics_` | 0 | 2 |
@@ -356,7 +356,7 @@
 | `S.sportsFeedSeasonType` | `phase02-world-state/applySportsSeason.js::applySportsSeason_` | _(none)_ | 1 | 0 |
 | `S.sportsNeighborhoodEffects` | _(none)_ | `phase07-evening-media/cityEveningSystems.js::buildCityEveningSystems_` | 0 | 1 |
 | `S.sportsSeason` | `phase02-world-state/applySportsSeason.js::applySportsSeason_`, `phase08-v3-chicago/v3preLoader.js::v3PreloadContext_` | `phase01-config/godWorldEngine2.js::updateWorldPopulation_`, `phase02-world-state/applyCityDynamics.js::applyCityDynamics_`, `phase02-world-state/applySeasonWeights.js::applySeasonalWeights_`, `phase02-world-state/applySportsSeason.js::applySportsSeason_`, `phase02-world-state/applySportsSeason.js::normalizeOaklandFeedTeam_`, `phase02-world-state/calendarChaosWeights.js::applyChaosCategoryWeights_`, …(+53 more) | 2 | 59 |
-| `S.sportsSeasonByTeam` | `phase02-world-state/applySportsSeason.js::applySportsSeason_` | `phase02-world-state/applySportsSeason.js::applySportsSeason_`, `phase05-citizens/generateCitizensEvents.js::generateCitizensEvents_`, `phase05-citizens/generateMediaModeEvents.js::generateMediaModeEvents_` | 1 | 3 |
+| `S.sportsSeasonByTeam` | `phase02-world-state/applySportsSeason.js::applySportsSeason_` | `phase02-world-state/applySportsSeason.js::applySportsSeason_`, `phase05-citizens/casinoLedgerEngine.js::processCasinoLedger_`, `phase05-citizens/generateCitizensEvents.js::generateCitizensEvents_`, `phase05-citizens/generateMediaModeEvents.js::generateMediaModeEvents_` | 1 | 4 |
 | `S.sportsSeasonOakland` | `phase02-world-state/applySportsSeason.js::applySportsSeason_` | _(none)_ | 1 | 0 |
 | `S.sportsSentimentBoost` | `phase02-world-state/applySportsSeason.js::applySportsFeedTriggers_` | `phase02-world-state/applyCityDynamics.js::applyCityDynamics_`, `phase02-world-state/applySportsSeason.js::applySportsFeedTriggers_`, `phase05-citizens/generateCitizensEvents.js::generateCitizensEvents_` | 1 | 3 |
 | `S.sportsSource` | `phase02-world-state/applySportsSeason.js::applySportsSeason_` | `phase02-world-state/applySeasonWeights.js::applySeasonalWeights_`, `phase04-events/worldEventsEngine.js::worldEventsEngine_`, `phase06-analysis/applyShockMonitor.js::applyShockMonitor_` | 1 | 3 |
@@ -390,7 +390,7 @@
 | `S.transitState` | `phase02-world-state/updateTransitMetrics.js::updateTransitMetrics_Phase2_` | `phase02-world-state/updateTransitMetrics.js::updateTransitMetrics_Phase2_`, `phase03-population/generateCrisisBuckets.js::generateCrisisBuckets_`, `phase05-citizens/generateCitizensEvents.js::generateCitizensEvents_`, `phase09-digest/finalizeCycleState.js::finalizeCycleState_` | 1 | 4 |
 | `S.transitStorySignals` | `phase01-config/godWorldEngine2.js::runCyclePhases_`, `phase01-config/godWorldEngine2.js::runWorldCycleLocked_` | _(none)_ | 2 | 0 |
 | `S.treasury` | `phase02-world-state/applyInitiativeImplementationEffects.js::applyInitiativeImplementationEffects_` | `phase02-world-state/applyInitiativeImplementationEffects.js::postTreasuryRevenue_`, `phase05-citizens/generationalWealthEngine.js::collectPropertyTax_` | 1 | 2 |
-| `S.undockedBoard` | `phase02-world-state/loadEventContentLedger.js::loadUndockedFeed_` | `phase02-world-state/loadEventContentLedger.js::loadUndockedFeed_`, `phase05-citizens/generateCitizensEvents.js::generateCitizensEvents_` | 1 | 2 |
+| `S.undockedBoard` | `phase02-world-state/loadEventContentLedger.js::loadUndockedFeed_` | `phase02-world-state/loadEventContentLedger.js::loadUndockedFeed_`, `phase05-citizens/casinoLedgerEngine.js::processCasinoLedger_`, `phase05-citizens/generateCitizensEvents.js::generateCitizensEvents_` | 1 | 3 |
 | `S.undockedFeedEntries` | `phase02-world-state/loadEventContentLedger.js::loadUndockedFeed_` | `phase01-config/godWorldEngine2.js::runCyclePhases_`, `phase01-config/godWorldEngine2.js::runWorldCycleLocked_`, `phase02-world-state/loadEventContentLedger.js::loadUndockedFeed_`, `phase05-citizens/casinoLedgerEngine.js::processCasinoLedger_`, `phase05-citizens/generateCitizensEvents.js::generateCitizensEvents_` | 1 | 5 |
 | `S.undockedNextCast` | `phase05-citizens/casinoLedgerEngine.js::undockedDrawCast_` | `phase05-citizens/casinoLedgerEngine.js::casinoUpcoming_`, `phase05-citizens/casinoLedgerEngine.js::undockedDrawCast_` | 1 | 2 |
 | `S.undockedPilots` | `phase02-world-state/loadEventContentLedger.js::loadUndockedFeed_` | `phase02-world-state/loadEventContentLedger.js::loadUndockedFeed_`, `phase05-citizens/casinoLedgerEngine.js::processCasinoLedger_`, `phase05-citizens/generateCitizensEvents.js::generateCitizensEvents_` | 1 | 3 |

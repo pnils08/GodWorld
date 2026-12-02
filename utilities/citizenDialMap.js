@@ -16,6 +16,8 @@
  * they are never re-valued (ruling 2026-09-13: never retag texture to move a dial). No new line
  * may carry a bare {} kind — the offender scan (engine.299 Task 2) and the generator's own skip
  * counter hold that.
+ * Named exception (builder 2026-12-01, engine.373): Casino-Bet and Casino-Void — a bet placed and a slip
+ * refunded are written and move no dial.
  *
  * Three resolution stages (in order):
  *   1. exact/normalized TAG  -> DIAL_MAP (+ edition + calendar-suffix handling)
@@ -136,6 +138,11 @@ var DIAL_MAP = {
   'Casino-Loss-S':      { composure: -3 },
   'Casino-Loss-M':      { composure: -4 },
   'Casino-Loss-L':      { composure: -5, drive: -1 },
+  // engine.373 — the named exception to the rule above (builder 2026-12-01: "Placing the bet and the refund should be
+  // the exception here"; "doesn't need to bump a dial"). A placed bet and a slip that came back unsettled are on the
+  // bettor's record so they meet their own bet; they move nothing. Explicit {} so no content word-match reads them.
+  'Casino-Bet':         {},
+  'Casino-Void':        {},
   'Recovering':         { composure: 2 },
   'Recovery':           { composure: 6 },
   'Stabilized':         { composure: 5 },

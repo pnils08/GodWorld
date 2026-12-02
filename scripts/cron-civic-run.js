@@ -995,7 +995,14 @@ const modelFamily = slug => String(slug).split('/')[0];
 
 const DIRECTIVE_MODEL = 'openai/gpt-6.1-sol';
 const DIRECTIVE_FALLBACK = 'google/gemini-3.8-flash';
-const DIRECTIVE_TOOL_CALLS = 8;
+// pipeline.110 Task 11 (Mara trial 1, 2026-12-01): one shared budget of 8 let her reads spend the calls her promise
+// records needed — three of four were answered "tool budget exhausted" and lost, with nothing on the manifest. Reads
+// and writes now have their own allowances (maraToolExecutor counts them); the loop's budget covers all three.
+const DIRECTIVE_READ_CALLS = 8;      // memory_recall, canon_recall, citizen_lookup, sheet_read
+const DIRECTIVE_PROMISE_CALLS = 8;   // promise_record
+const DIRECTIVE_NOTE_CALLS = 3;      // memory_note — her notebook's three a week
+const DIRECTIVE_READ_TOOLS = ['memory_recall', 'canon_recall', 'citizen_lookup', 'sheet_read'];
+const DIRECTIVE_TOOL_CALLS = DIRECTIVE_READ_CALLS + DIRECTIVE_PROMISE_CALLS + DIRECTIVE_NOTE_CALLS;
 const DIRECTIVE_TIMEOUT_MS = 600000;
 const DIRECTIVE_MAX_TOKENS = 32000;
 const MARA_POP = 'POP-00507';
@@ -1078,9 +1085,21 @@ function prepCalendar(impl, due, on) {
 }
 
 // The tracker as she reads it: id, name, phase, status, and Stage where the row has one. No next step, no clock.
+// Builder 2026-12-02 (call 4): she is shown each old program's vote result — VoteCycle, Outcome, MayoralAction and
+// MayoralActionCycle, as the cells hold them — on a row that holds a vote result (its Outcome). A row with no
+// Outcome shows none of them: its VoteCycle, when set, is the Sunday chain's scheduled vote, a clock
+// (applyTrackerUpdates stamps it ahead), and its MayoralAction is the mint's 'none'. Notes (the old path's roll call)
+// is not shown: the cell also holds the proposal's own text (createInitiative writes it at the mint).
 function directiveTrackerLines(rows) {
-  return (rows || []).map(r => '- ' + r.InitiativeID + ' ' + (r.Name || '') + ' [' + (r.ImplementationPhase || '—') + ', ' + (r.Status || '—') +
-    (String(r.Stage == null ? '' : r.Stage).trim() ? ', Stage ' + String(r.Stage).trim() : '') + ']');
+  const str = v => String(v == null ? '' : v).trim();
+  const cyc = v => (/^\d+$/.test(str(v)) ? 'C' + str(v) : str(v));
+  return (rows || []).map(r => {
+    const line = '- ' + r.InitiativeID + ' ' + (r.Name || '') + ' [' + (r.ImplementationPhase || '—') + ', ' + (r.Status || '—') +
+      (str(r.Stage) ? ', Stage ' + str(r.Stage) : '') + ']';
+    if (!str(r.Outcome)) return line;
+    return line + '; ' + (str(r.VoteCycle) ? 'VoteCycle ' + cyc(r.VoteCycle) + ', ' : '') + 'Outcome ' + str(r.Outcome) +
+      (str(r.MayoralAction) ? ', MayoralAction ' + str(r.MayoralAction) + (str(r.MayoralActionCycle) ? ', MayoralActionCycle ' + cyc(r.MayoralActionCycle) : '') : '');
+  });
 }
 
 // ---- the council floor, as Mara is handed it (pipeline.110 Task 11; builder 2026-12-01 "Agree on Mara", option A) ----
@@ -1330,22 +1349,45 @@ const PROMISE_TOOL = { type: 'function', function: { name: 'promise_record', des
   said: { type: 'string', description: 'for action=promise: the exact words of the promise, copied from that field' },
   promiseId: { type: 'string', description: 'for action=status' },
   status: { type: 'string', enum: ['kept', 'dropped', 'changed'] },
-  evidence: { type: 'object', description: 'for action=status: {type:"tracker", initiativeId, field, value} (kept: ImplementationPhase moved; dropped: a final Status; changed: NextActionCycle) | {type:"statement", source:{…as above}, quote} | {type:"answer", confrontationId, quote} | {type:"ballot", initiativeId, value} (the office\'s own entry in that motion row\'s Ballots) | {type:"motion", initiativeId} (a motion row this office brought at or after the promise\'s Cycle). A ballot or motion close checks only the fact on the row; kept, dropped or changed is yours. A statement or answer close is your reading of the office\'s own words: quote the words you rely on; the record shows it was closed on the office\'s word.' },
+  evidence: { type: 'object', description: 'for action=status: {type:"tracker", initiativeId, field, value} (a promise tied to an initiative, that row — kept: ImplementationPhase moved; dropped: a final Status) | {type:"statement", source:{…as above}, quote} (a statement of the same office, later than the promise: for a promise tied to an initiative, a Sunday statement on that initiative; for a promise tied to none, a Sunday or weekday statement) | {type:"answer", confrontationId, quote} | {type:"ballot", initiativeId, value} (the office\'s own entry in that motion row\'s Ballots) | {type:"motion", initiativeId} (a motion row this office brought at or after the promise\'s Cycle). changed is closed on the office\'s own word (a statement or an answer) or on a ballot or motion fact, never on a tracker field. A ballot or motion close checks only the fact on the row; kept, dropped or changed is yours. A statement or answer close is your reading of the office\'s own words: quote the words you rely on; the record shows it was closed on the office\'s word.' },
   note: { type: 'string' },
 }, required: ['action'] } } };
 
 const MARA_RECALL_TOOL = { type: 'function', function: { name: 'memory_recall', description: 'Read your own record: past directives, what offices promised and did, what closed, your notes from earlier weeks. Optional query narrows by topic.', parameters: { type: 'object', properties: { query: { type: 'string', description: 'optional topic keywords' } }, required: [] } } };
 const MARA_NOTE_TOOL = { type: 'function', function: { name: 'memory_note', description: 'Write one short note to your own record — something to pick up next week. Not the directive. Three a week.', parameters: { type: 'object', properties: { note: { type: 'string' } }, required: ['note'] } } };
 
+// Builder 2026-12-02 (call 3): her own read of the tracker says what two of its columns are; both stay in the result.
+// From the code: NextScheduledAction is written by applyTrackerUpdates from the Sunday statements' trackerUpdates, and
+// at the mint of a proposed row by createInitiative's default (the engine's createInitiative_ writes it too and has
+// no caller); no phase*/utilities/lib step reads it. MilestoneNotes is added to by applyTrackerUpdates from the Sunday
+// statements and by the engine's own lines (applyInitiativeImplementationEffects, householdFormationEngine,
+// civicInitiativeEngine). Her executor only — toolSheetRead is shared with the seats and the reporters.
+const MARA_TRACKER_COLUMNS_NOTE = 'About two columns of this tab: NextScheduledAction is the next step as the Sunday session\'s statements wrote it ' +
+  '(a row made from a proposal starts with a set default); no engine step reads its words. MilestoneNotes holds notes written by the Sunday ' +
+  'session\'s statements and the engine\'s own lines.';
+
 // The tool executor for one attempt. Writes are staged on `stage` and
-// committed only after the final text validates.
+// committed only after the final text validates. Her reads and her promise records have their own allowances
+// (DIRECTIVE_READ_CALLS, DIRECTIVE_PROMISE_CALLS); a call past its allowance is answered with that plain fact and
+// counted on stage.allowance, with its place in the run's calls (stage.allowance.spentAt).
+// ctx.trial (a --trial run at Cycle ctx.cycle): memory_recall leaves out page documents of Cycle ctx.cycle or later.
+// ctx.memory: the memory module (tests); maraMemory when absent.
 function maraToolExecutor(ctx, stage) {
   const dw = require('./cron-desk-writer');
   const promises = require('./maraPromises');
   const record = ctx.record;
+  const used = stage.allowance = stage.allowance || { reads: 0, readsSpent: 0, promiseCalls: 0, promisesSpent: 0, spentAt: [] };
+  let callN = -1;
   return async function (name, input) {
     input = input || {};
+    callN++;
+    if (DIRECTIVE_READ_TOOLS.includes(name)) {
+      if (used.reads >= DIRECTIVE_READ_CALLS) { used.readsSpent++; used.spentAt.push(callN); return 'the ' + DIRECTIVE_READ_CALLS + ' reads of this directive are spent.'; }
+      used.reads++;
+    }
     if (name === 'promise_record') {
+      if (used.promiseCalls >= DIRECTIVE_PROMISE_CALLS) { used.promisesSpent++; used.spentAt.push(callN); return 'the ' + DIRECTIVE_PROMISE_CALLS + ' promise records of this directive are spent.'; }
+      used.promiseCalls++;
       if (input.action === 'promise') {
         const v = promises.validatePromise(input, ctx.promiseCtx);
         if (!v.ok) { stage.rejectedPromises.push({ action: 'promise', why: v.why }); return 'rejected: ' + v.why; }
@@ -1362,11 +1404,25 @@ function maraToolExecutor(ctx, stage) {
     }
     if (name === 'memory_recall') {
       // Her page: the seeded records and newest entries, plus what matches the query.
-      const memory = require('./maraMemory');
+      const memory = ctx.memory || require('./maraMemory');
       const q = String(input.query || '').trim();
       const [rec, hit] = await Promise.all([memory.recent(8), q ? memory.search(q) : Promise.resolve(null)]);
       const reads = [rec].concat(hit ? [hit] : []);
-      stage.memoryReads.push({ query: q, status: reads.every(r => r.status === 'ok') ? 'ok' : 'unavailable', hits: reads.reduce((n, r) => n + (r.results ? r.results.length : 0), 0), why: reads.map(r => r.why).filter(Boolean).join('; ') || null });
+      // pipeline.110 Task 11: a trial at Cycle N cannot read its own week — a page document whose Cycle (its metadata
+      // cycle, which maraMemory returns as `cycle` and shows as the [C<n>] label) is N or later is left out and counted;
+      // a document with no Cycle (the seeded desk records) is kept and counted. The live path filters nothing.
+      const bound = { leftOut: 0, keptNoCycle: 0 };
+      if (ctx.trial) for (const r of reads) {
+        if (!r.results) continue;
+        r.results = r.results.filter(x => {
+          const c = x.cycle == null || String(x.cycle).trim() === '' ? NaN : Number(x.cycle);
+          if (!Number.isFinite(c)) { bound.keptNoCycle++; return true; }
+          if (c >= Number(ctx.cycle)) { bound.leftOut++; return false; }
+          return true;
+        });
+      }
+      stage.memoryReads.push(Object.assign({ query: q, status: reads.every(r => r.status === 'ok') ? 'ok' : 'unavailable', hits: reads.reduce((n, r) => n + (r.results ? r.results.length : 0), 0), why: reads.map(r => r.why).filter(Boolean).join('; ') || null },
+        ctx.trial ? { trialCycle: Number(ctx.cycle), leftOut: bound.leftOut, keptNoCycle: bound.keptNoCycle } : {}));
       const bad = reads.find(r => r.status !== 'ok');
       if (bad) return 'Your memory is unavailable right now (' + bad.why + ') — this is not an empty record; say nothing about what it holds.';
       const line = x => '- ' + (x.cycle != null ? '[C' + x.cycle + '] ' : '') + x.text;
@@ -1376,7 +1432,7 @@ function maraToolExecutor(ctx, stage) {
       return parts.join('\n\n') || 'Your record is empty.';
     }
     if (name === 'memory_note') {
-      if (stage.notes.length >= 3) return 'notebook full for this week — three notes';
+      if (stage.notes.length >= DIRECTIVE_NOTE_CALLS) return 'notebook full for this week — three notes';
       const note = String(input.note || '').trim();
       if (!note) return 'empty note';
       stage.notes.push(note);
@@ -1385,7 +1441,11 @@ function maraToolExecutor(ctx, stage) {
     if (name === 'canon_recall') return dw.toolCanonRecall(input, Number(ctx.cycle) + 1);
     if (name === 'citizen_lookup') return dw.toolCitizenLookup(input);
     // pipeline.110 Task 11: the tracker's LastUpdated stamp is a calendar date; it is not handed to her
-    if (name === 'sheet_read') return dw.toolSheetRead(input, { dropCols: { Initiative_Tracker: ['LastUpdated'] } });
+    if (name === 'sheet_read') {
+      const out = await dw.toolSheetRead(input, { dropCols: { Initiative_Tracker: ['LastUpdated'] } });
+      const read = String(input.tab || '').trim() === 'Initiative_Tracker' && !/^\(sheet read failed|^tab not allowed/.test(String(out));
+      return read ? MARA_TRACKER_COLUMNS_NOTE + '\n' + out : out;
+    }
     return 'unknown tool ' + name;
   };
 }
@@ -1486,13 +1546,27 @@ function renderWeekday(w, holder) {
   return head + ' (' + (w.j.holder || '?') + ')\nstatement: ' + (w.j.statement || '') + (moves.length ? '\nmoves:\n' + moves.join('\n') : '');
 }
 
+// PURE. One open promise as she reads it; shown is how its source is shown (maraPromises.shownSource). Builder
+// 2026-12-01 (call 4 of six: "Mara closes her old filing promises herself, told the row closed"): a promise tied to an
+// initiative ends with where that row stands now — its Status and phase, and Stage where the row has one — or that
+// the row is not on the tracker. With no tracker rows passed, nothing is said about the row.
+function promiseLine(p, shown, trackerRows) {
+  const str = v => String(v == null ? '' : v).trim();
+  const line = '- ' + p.promiseId + ' — ' + p.office + ' (C' + p.cycle + ', ' + shown + (p.initiativeId ? ', ' + p.initiativeId : '') + '): "' + p.said + '"';
+  if (!p.initiativeId || !Array.isArray(trackerRows)) return line;
+  const r = trackerRows.find(x => str(x && x.InitiativeID) === str(p.initiativeId));
+  if (!r) return line + ' — ' + p.initiativeId + ' is not on the tracker';
+  return line + ' — ' + p.initiativeId + ' now: Status ' + (str(r.Status) || '—') + ', phase ' + (str(r.ImplementationPhase) || '—') + (str(r.Stage) ? ', Stage ' + str(r.Stage) : '');
+}
+
 // The user text of her directive run (pipeline.110 Task 11: pure, so what she is handed is testable). evidenceFor(seat)
-// gives an office's evidence lines; every other input is read by runDirective.
-function directiveUserText({ cycle, roster, openPromises, root, material, evidenceFor, trackerLines, floorView, highs, summaryMd }) {
+// gives an office's evidence lines; trackerRows the tracker rows her open promises are read against; every other
+// input is read by runDirective.
+function directiveUserText({ cycle, roster, openPromises, root, material, evidenceFor, trackerLines, trackerRows, floorView, highs, summaryMd }) {
   const promises = require('./maraPromises');
   const holderOf = dir => { const s = roster.find(x => x.agentDir === dir); return s ? s.holder : ''; };
   const cache = new Map(material.weekdayIndex ? [[material.weekdayIndex.week, material.weekdayIndex]] : []);
-  const promiseLines = openPromises.map(p => '- ' + p.promiseId + ' — ' + p.office + ' (C' + p.cycle + ', ' + promises.shownSource(p, root, cache) + (p.initiativeId ? ', ' + p.initiativeId : '') + '): "' + p.said + '"');
+  const promiseLines = openPromises.map(p => promiseLine(p, promises.shownSource(p, root, cache), trackerRows));
   const answerLines = material.answers.map(a => '- ' + a.confrontationId + ' (' + a.via + '): ' + a.text);
 
   return [
@@ -1646,6 +1720,18 @@ function directiveRunFlags(argv, stage) {
   else if (trial && !dryCommit) problem = 'input error: --trial runs only together with --dry-commit';
   return { dryCommit, trial, problem };
 }
+// PURE (pipeline.110 Task 11, Mara trial 1: the trace kept tool and size only). Her tool calls as the manifest and the
+// staged file keep them: each call's input; a call past the loop's budget (max) is marked cut — the loop answered it
+// "tool budget exhausted" and nothing ran (a call is cut when its place in the trace is max or later: the loop counts
+// every call and stops running them at max); a call answered "spent" by her executor's allowances is marked spent
+// (spentAt: those places); under a trial only, the first 600 characters of each result (resultHead).
+function directiveTrace(trace, max, trial, spentAt) {
+  const spent = new Set(spentAt || []);
+  return (trace || []).map((t, i) => Object.assign({ tool: t.tool, input: t.input === undefined ? null : t.input, resultChars: t.resultChars },
+    i >= max ? { cut: true } : {}, spent.has(i) ? { spent: true } : {},
+    trial ? { resultHead: t.resultHead == null ? null : String(t.resultHead).slice(0, 600) } : {}));
+}
+
 // The three writes of a directive run, to the paths given (directivePaths).
 function writeDirectiveOutputs(paths, text, staged, manifest) {
   fs.mkdirSync(paths.outDir, { recursive: true });
@@ -1731,7 +1817,9 @@ async function runDirective() {
       : slice.boardRowsFor(s.office, trackerRows, c2p),
   };
   const promises = require('./maraPromises');
-  const record = promises.loadRecord(ROOT);
+  // pipeline.110 Task 11: a trial at Cycle N works from the promise record as it stood before its own week
+  const record = TRIAL ? promises.loadRecord(ROOT, { beforeCycle: Number(cycle) }) : promises.loadRecord(ROOT);
+  if (TRIAL) log('trial: ' + record.leftOut + ' promise record row(s) of C' + cycle + ' or later (or with no readable Cycle) left out');
   const material = directiveMaterial(cycle, { root: ROOT, roster: rosterDirs });
   // officeIds: a motion's Ballots and ProposingOffice name the office id, a promise its seat dir
   const officeIds = new Map(roster.filter(s => s.office && s.office.officeId).map(s => [s.agentDir, String(s.office.officeId)]));
@@ -1753,7 +1841,7 @@ async function runDirective() {
       ((p.affectedEntities || {}).initiatives || []).map(i => ' ' + i).join('') +
       ' — evidence: ' + JSON.stringify((p.evidence || {}).fields || {}));
   const trackerLines = directiveTrackerLines(trackerRows);
-  const user = directiveUserText({ cycle, roster, openPromises: record.open, root: ROOT, material, evidenceFor: s => seatEvidence(s, deps), trackerLines, floorView, highs, summaryMd });
+  const user = directiveUserText({ cycle, roster, openPromises: record.open, root: ROOT, material, evidenceFor: s => seatEvidence(s, deps), trackerLines, trackerRows, floorView, highs, summaryMd });
 
   const dw = require('./cron-desk-writer');
   const writeOutputs = (result, model, usage, attempts, staged, note) => {
@@ -1776,7 +1864,9 @@ async function runDirective() {
       rejectedBlocks: result.rejected, truncated: result.truncated || 0,
       promises: { staged: staged.promises.length, statuses: staged.statuses.length, rejected: staged.rejectedPromises },
       memoryReads: staged.memoryReads, notes: staged.notes.length,
-      toolCalls: staged.trace, usage, attempts, note: note || null,
+      toolCalls: staged.trace, toolCallsCut: staged.trace.filter(t => t.cut).length, allowance: staged.allowance || null,
+      ...(TRIAL ? { trialBound: { cycle: Number(cycle), promiseRowsLeftOut: record.leftOut } } : {}),
+      usage, attempts, note: note || null,
       commit: DRY_COMMIT ? 'dry' : 'pending', trial: TRIAL,
       directive: path.relative(ROOT, outPath), staged: path.relative(ROOT, stagedPath), ranAt: new Date().toISOString(),
     };
@@ -1796,12 +1886,12 @@ async function runDirective() {
       if (step.tools) {
         const r = await dw.openRouterToolLoop({
           model: step.model, system: persona, user, toolset: maraToolset(),
-          exec: maraToolExecutor({ cycle, record, promiseCtx }, staged),
+          exec: maraToolExecutor({ cycle, record, promiseCtx, trial: TRIAL }, staged),
           maxToolCalls: DIRECTIVE_TOOL_CALLS, maxTokens: DIRECTIVE_MAX_TOKENS, timeoutMs: DIRECTIVE_TIMEOUT_MS,
-          resultCap: Infinity, body: { reasoning: { effort: 'high' }, usage: { include: true } },
+          resultCap: Infinity, body: { reasoning: { effort: 'high' }, usage: { include: true } }, traceResults: TRIAL,
         });
         text = r.text;
-        staged.trace = r.trace.map(t => ({ tool: t.tool, resultChars: t.resultChars }));
+        staged.trace = directiveTrace(r.trace, DIRECTIVE_TOOL_CALLS, TRIAL, staged.allowance && staged.allowance.spentAt);
         usage = { in: r.usageIn, out: r.usageOut, billedUsd: r.billedUsd, rateUsd: dw.costUsd(step.model, r.usageIn, r.usageOut), finishReason: r.finishReason };
       } else {
         const r = await callOpenRouter(step.model, persona, user);
@@ -5313,4 +5403,6 @@ module.exports = { callOpenRouter, readPersonaDir,   // civic.51 — the floor a
   prepCalendar, PREP_CALENDAR_ON, prepStands, PREP_NOTES_ON, maraAskOnly, directiveRoster, seatEvidence, filterDirectiveBlocks, directiveMaterial,
   // pipeline.110 Task 11 — her tracker lines, the council floor she is handed, and the trial path
   directiveTrackerLines, councilFloorLines, readFloorConfig, weekProposalsRead, directivePaths, directiveRunFlags, writeDirectiveOutputs, MARA_TRIAL_DIR, commitDirectiveWrites, maraToolExecutor, maraProjectAsk, maraAnswerCheck, maraOnlyCheck, maraOnlyContract, noTrackerChangeCheck, resumeDirectiveCommit, renderSunday, renderWeekday, runEntryText, DIRECTIVE_MODEL, DIRECTIVE_BRIEF,
-  directiveUserText, maraToolset };
+  directiveUserText, maraToolset,
+  // pipeline.110 Task 11 — the trace, the allowances, the promise line, her tracker note
+  directiveTrace, promiseLine, DIRECTIVE_TOOL_CALLS, DIRECTIVE_READ_CALLS, DIRECTIVE_PROMISE_CALLS, DIRECTIVE_NOTE_CALLS, MARA_TRACKER_COLUMNS_NOTE, PROMISE_TOOL };

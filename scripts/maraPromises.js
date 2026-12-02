@@ -19,12 +19,15 @@ const TRACKER_FIELDS = ['ImplementationPhase', 'Status', 'NextActionCycle'];
 const TERMINAL_STATUS_RE = /^(failed|withdrawn|rejected|expired|cancell?ed|closed|completed|resolved)$/i;
 // Which tracker change supports which status (code M1 review finding 2): the
 // row must have moved since the promise, in the way the status claims.
-//   kept    — ImplementationPhase or Status moved (Status not terminal)
+//   kept    — ImplementationPhase moved (Status not terminal)
 //   dropped — Status became terminal
-//   changed — the next step was rescheduled (NextActionCycle moved)
+//   changed — no tracker field (builder 2026-12-02, call 6: "changed" by a rescheduled date leaves her evidence);
+//             she records changed on the office's own word (statement or answer), or on a ballot / motion fact.
+//             A changed row already on file with NextActionCycle evidence still loads: loadRecord reads rows, it
+//             does not re-validate them.
 // kept: the work stage moved. Status is the legislative arc and advances on
 // its own from the vote (code re-review finding 1), so it never shows a kept promise.
-const STATUS_FIELDS = { kept: ['ImplementationPhase'], dropped: ['Status'], changed: ['NextActionCycle'] };
+const STATUS_FIELDS = { kept: ['ImplementationPhase'], dropped: ['Status'], changed: [] };
 const STATUSES = new Set(['kept', 'dropped', 'changed']);
 const MIN_WORDS = 4;
 
@@ -199,9 +202,21 @@ function validatePromise(input, ctx) {
     said, source: src.label, initiativeId, trackerAtPromise, note: norm(input.note) || null } };
 }
 
+// Is a statement this run can cite later than the promise? (builder 2026-12-02, call 5 — a promise tied to no
+// initiative.) A run at Cycle N cites the Sunday C<N> statements and the weekday statements of the C<N-1> week
+// (resolveSource). A weekday record carries the Cycle current when it was written (runDatawake's detectCycle), so the
+// C<W> week is the weekdays after the C<W> Sunday close and its directive, before the C<W+1> Sunday. A promise of
+// Cycle P was recorded in the C<P> directive, from the C<P> Sunday or the C<P-1> week. So a Sunday C<N> statement is
+// later when N > P, and a weekday statement of the C<N-1> week is later when N-1 >= P: for both kinds, N > P.
+// A re-run at the promise's own Cycle cites nothing later than it.
+function laterThanPromise(p, ctx) {
+  return Number(ctx.cycle) > Number(p.cycle);
+}
+
 // Status evidence must be tied to the promise (re-review finding 3):
 //  tracker   — the promise's initiative, a tracker field quoted exactly
-//  statement — a later statement of the same office on the same initiative
+//  statement — a later statement of the same office on the same initiative; for a promise tied to no initiative
+//              (builder 2026-12-02, call 5), a later statement of the same office, quoted
 //  answer    — the office's answer to the directive block that carried it
 // Statement and answer closes are Mara's reading of the office's own words:
 // she quotes the words she relies on, and the row is marked basis
@@ -216,6 +231,7 @@ function validateStatus(input, ctx, record) {
   if (ev.type === 'tracker') {
     if (!p.initiativeId) return { ok: false, why: 'promise has no initiative — tracker evidence cannot speak to it' };
     if (ev.initiativeId !== p.initiativeId) return { ok: false, why: 'tracker evidence is for another initiative' };
+    if (!STATUS_FIELDS[input.status].length) return { ok: false, why: input.status + ' is recorded on the office\'s own word (a statement or its answer) — no tracker field shows it' };
     if (!STATUS_FIELDS[input.status].includes(ev.field)) return { ok: false, why: input.status + ' needs ' + STATUS_FIELDS[input.status].join(' or ') + ' evidence' };
     const row = (ctx.trackerRows || []).find(r => r.InitiativeID === ev.initiativeId);
     if (!row || norm(row[ev.field]) !== norm(ev.value) || !norm(ev.value)) return { ok: false, why: 'tracker value does not match the live row' };
@@ -227,12 +243,13 @@ function validateStatus(input, ctx, record) {
     if (input.status === 'kept' && terminal) return { ok: false, why: 'a terminal Status is not a kept promise' };
     evidence = { type: 'tracker', initiativeId: ev.initiativeId, field: ev.field, before, value: norm(ev.value), basis: 'tracker' };
   } else if (ev.type === 'statement') {
-    if (!p.initiativeId) return { ok: false, why: 'promise has no initiative — close it through her question to the office' };
     const src = resolveSource(ev.source, ctx);
     if (src.error) return { ok: false, why: src.error };
     if (src.agentDir !== p.office) return { ok: false, why: 'evidence statement is from another office' };
-    if (src.key.startsWith('sunday') && Number(ctx.cycle) <= p.cycle) return { ok: false, why: 'evidence must be later than the promise' };
-    if (resolveInitiative(src.initiative, ctx.trackerRows) !== p.initiativeId) return { ok: false, why: 'evidence statement is about another initiative' };
+    if (p.initiativeId) {
+      if (src.key.startsWith('sunday') && Number(ctx.cycle) <= p.cycle) return { ok: false, why: 'evidence must be later than the promise' };
+      if (resolveInitiative(src.initiative, ctx.trackerRows) !== p.initiativeId) return { ok: false, why: 'evidence statement is about another initiative' };
+    } else if (!laterThanPromise(p, ctx)) return { ok: false, why: 'evidence must be later than the promise' };
     const bad = quoteIn(ev.quote, src.text);
     if (bad) return { ok: false, why: bad };
     evidence = { type: 'statement', source: src.label, quote: norm(ev.quote), basis: 'office-word' };
@@ -290,8 +307,18 @@ function validateStatus(input, ctx, record) {
   return { ok: true, row: { kind: 'status', eventId, promiseId: p.promiseId, cycle: Number(ctx.cycle), status: input.status, evidence, note: norm(input.note) || null } };
 }
 
-function loadRecord(root) {
-  const rows = readJsonl(path.join(root, REL));
+// opts.beforeCycle (a trial at Cycle N — pipeline.110 Task 11): only rows of an earlier Cycle are read, so a trial
+// works from the record as it stood before its own week; a row whose Cycle cannot be read is left out too. leftOut
+// counts what was left out. Without opts the whole file is read, as always.
+function loadRecord(root, opts) {
+  let rows = readJsonl(path.join(root, REL));
+  let leftOut = null;
+  if (opts && opts.beforeCycle != null) {
+    const before = Number(opts.beforeCycle);
+    const kept = rows.filter(r => { const c = r ? cycleCell(r.cycle) : null; return c !== null && c < before; });
+    leftOut = rows.length - kept.length;
+    rows = kept;
+  }
   const promises = new Map(), closed = new Set(), eventIds = new Set();
   for (const r of rows) {
     eventIds.add(r.eventId);
@@ -299,7 +326,9 @@ function loadRecord(root) {
     if (r.kind === 'status') closed.add(r.promiseId);
   }
   const openIds = new Set([...promises.keys()].filter(id => !closed.has(id)));
-  return { rows, promises, openIds, eventIds, open: [...openIds].map(id => promises.get(id)) };
+  const out = { rows, promises, openIds, eventIds, open: [...openIds].map(id => promises.get(id)) };
+  if (leftOut !== null) out.leftOut = leftOut;
+  return out;
 }
 
 // Append rows whose eventId is not already in the file. Returns what landed.
@@ -314,4 +343,4 @@ function appendRows(root, rows) {
   return { written: fresh.map(r => r.eventId), skipped: rows.filter(r => !fresh.includes(r)).map(r => r && r.eventId) };
 }
 
-module.exports = { REL, norm, resolveSource, weekdayIndex, shownSource, resolveInitiative, validatePromise, validateStatus, loadRecord, appendRows, slugOf, readBallotCell, cycleCell, TERMINAL_STATUS_RE };
+module.exports = { REL, norm, resolveSource, laterThanPromise, STATUS_FIELDS, weekdayIndex, shownSource, resolveInitiative, validatePromise, validateStatus, loadRecord, appendRows, slugOf, readBallotCell, cycleCell, TERMINAL_STATUS_RE };

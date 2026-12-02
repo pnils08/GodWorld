@@ -124,10 +124,11 @@ test('a status closes a promise only on evidence tied to it', () => workspace((r
   // Status is the legislative arc — it advances from the vote alone and never shows a kept promise (code re-review finding 1)
   const voted = pctx(root, { trackerRows: [Object.assign({}, ROWS[0], { Status: 'active' }), ROWS[1]] });
   assert.match(promises.validateStatus({ promiseId: p.promiseId, status: 'kept', evidence: { type: 'tracker', initiativeId: 'INIT-SYN', field: 'Status', value: 'active' } }, voted, rec).why, /kept needs ImplementationPhase evidence/);
-  assert.match(promises.validateStatus({ promiseId: p.promiseId, status: 'changed', evidence: { type: 'tracker', initiativeId: 'INIT-SYN', field: 'NextActionCycle', value: '1000' } }, c, rec).why, /has not moved/);
+  // builder 2026-12-02 (call 6): "changed" by a rescheduled date left her evidence — NextActionCycle never closes it
+  assert.match(promises.validateStatus({ promiseId: p.promiseId, status: 'changed', evidence: { type: 'tracker', initiativeId: 'INIT-SYN', field: 'NextActionCycle', value: '1000' } }, c, rec).why, /changed is recorded on the office's own word/);
   const moved = pctx(root, { trackerRows: [Object.assign({}, ROWS[0], { ImplementationPhase: 'legislation-filed', NextActionCycle: '1002' }), ROWS[1]] });
   assert.equal(promises.validateStatus({ promiseId: p.promiseId, status: 'kept', evidence: { type: 'tracker', initiativeId: 'INIT-SYN', field: 'ImplementationPhase', value: 'legislation-filed' } }, moved, rec).ok, true);
-  assert.equal(promises.validateStatus({ promiseId: p.promiseId, status: 'changed', evidence: { type: 'tracker', initiativeId: 'INIT-SYN', field: 'NextActionCycle', value: '1002' } }, moved, rec).ok, true);
+  assert.match(promises.validateStatus({ promiseId: p.promiseId, status: 'changed', evidence: { type: 'tracker', initiativeId: 'INIT-SYN', field: 'NextActionCycle', value: '1002' } }, moved, rec).why, /changed is recorded on the office's own word \(a statement or its answer\) — no tracker field shows it/);
   assert.match(promises.validateStatus({ promiseId: p.promiseId, status: 'dropped', evidence: { type: 'tracker', initiativeId: 'INIT-SYN', field: 'Status', value: 'proposed' } }, moved, rec).why, /has not moved|terminal/);
   const failedRow = pctx(root, { trackerRows: [Object.assign({}, ROWS[0], { Status: 'failed' }), ROWS[1]] });
   assert.equal(promises.validateStatus({ promiseId: p.promiseId, status: 'dropped', evidence: { type: 'tracker', initiativeId: 'INIT-SYN', field: 'Status', value: 'failed' } }, failedRow, rec).ok, true);
@@ -456,7 +457,7 @@ test('promises: resolved is terminal; ballot and motion evidence check only the 
   const resolvedRows = pctx(root, { officeIds, trackerRows: [Object.assign({}, ROWS[0], { Status: 'resolved' }), ROWS[1]] });
   assert.equal(promises.validateStatus({ promiseId: p.promiseId, status: 'dropped', evidence: { type: 'tracker', initiativeId: 'INIT-SYN', field: 'Status', value: 'resolved' } }, resolvedRows, rec).ok, true);
   // changed no longer reads the next-step prose
-  assert.match(promises.validateStatus({ promiseId: p.promiseId, status: 'changed', evidence: { type: 'tracker', initiativeId: 'INIT-SYN', field: 'NextScheduledAction', value: 'x' } }, c, rec).why, /changed needs NextActionCycle evidence/);
+  assert.match(promises.validateStatus({ promiseId: p.promiseId, status: 'changed', evidence: { type: 'tracker', initiativeId: 'INIT-SYN', field: 'NextScheduledAction', value: 'x' } }, c, rec).why, /changed is recorded on the office's own word/);
   // a ballot on a motion that failed: the ballot cast is the fact, valid on a terminal Status, the status hers
   const failedMotion = { InitiativeID: 'INIT-930', Name: 'M', Type: 'motion', Status: 'failed', ProposingOffice: 'COUNCIL-D2', ProposedCycle: '999', Ballots: JSON.stringify({ 'COUNCIL-D4': 'YES', 'COUNCIL-D2': 'NO' }) };
   const withMotion = pctx(root, { officeIds, trackerRows: ROWS.concat([failedMotion]) });

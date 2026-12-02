@@ -195,6 +195,8 @@ Corrections to the fill above: `ask_worker` = 15 workers + Gridiron. Her days ad
   - One canvass a wake, three doors; filed as the `canvass` move with the hood, her question and who answered, so the two readers above keep working. Cost: one citizen-wake call a door (the cheap citizen model).
   - The pulled 11-15 build had a resident call; it was removed for building on the old pack and for running unseen, not for that tool.
 
+**Cut 1 spec, one file (2026-12-01):** `output/engine-sheet/2026-12-01-t11/d5-seat-build-spec.md` — the fill as it stands after both reads and his calls; where this section's earlier text disagrees, the spec holds. Canvass is not in cut 1: it writes to residents' pages and moves their dials at the drain, so it goes to him in words with its price and to agy first.
+
 ## Acceptance
 
 1. After Tue 2026-11-10 20:18, every club citizen the C115 feed names has a `work` doc for C115 on their page — proven by page read. **Met.**

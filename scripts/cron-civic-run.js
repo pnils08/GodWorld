@@ -1416,6 +1416,7 @@ function directiveMaterial(cycle, opts) {
   return out;
 }
 
+const { CHAIN_PROSE_COLS } = require('./workerWake');
 function renderSunday(s) {
   const j = s.j;
   const lines = ['### ' + s.file + ' — ' + (j.speaker || '?')];
@@ -1424,7 +1425,10 @@ function renderSunday(s) {
     lines.push('[' + i + '] ' + (st.initiative ? '(' + st.initiative + ') ' : '') + 'decision: ' + (st.decision || ''));
     if (st.quote) lines.push('    quote: ' + st.quote);
     if (st.fullStatement) lines.push('    fullStatement: ' + st.fullStatement);
-    if (st.trackerUpdates && Object.keys(st.trackerUpdates).length) lines.push('    trackerUpdates: ' + JSON.stringify(st.trackerUpdates));
+    // pipeline.110 Task 11: the Sunday chain's next-step prose and running notes are not handed to her (the same two
+    // columns the seat and worker wakes leave out); every other field of the update is shown as written
+    const tu = Object.keys(st.trackerUpdates || {}).filter(k => !CHAIN_PROSE_COLS.includes(k)).reduce((o, k) => { o[k] = st.trackerUpdates[k]; return o; }, {});
+    if (Object.keys(tu).length) lines.push('    trackerUpdates: ' + JSON.stringify(tu));
   });
   if (j.maraAnswer) lines.push('Reply to you (' + j.maraAnswer.confrontationId + ', ' + j.maraAnswer.kind + '): ' + j.maraAnswer.text);
   return lines.join('\n');

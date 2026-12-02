@@ -1117,7 +1117,11 @@ function councilFloorLines(o) {
   if (!motions.length) {
     // with the settings unreadable, whether the floor is open is not known: only the tracker's own fact is said
     if (floor.fault) lines.push('No motion row is on the tracker.');
-    else if (!floor.on) lines.push('The council floor is not open: no motion has been brought or voted.');   // agy 2026-12-01 mara-floor #2: the Ballots / Mold columns arrive with the first motion — their absence is not a closed floor
+    // Mara trial 1 (2026-12-01): "The council floor is not open: no motion has been brought or voted" read to her as
+    // "the council voted nothing" and was used against an old-path vote that happened. With the motion floor off and
+    // no motion row, nothing about motions is on the record to hand her: the section holds the standing things, the
+    // treasury and the week's proposals, under a heading that names them.
+    else if (!floor.on) { /* nothing said about motions */ }
     else lines.push('The council floor is open; no motion has been brought yet. ' + cfg.votesNeeded + ' YES votes of nine pass a motion.');
   } else {
     if (!floor.fault) lines.push(floor.on ? 'The council floor is open. ' + cfg.votesNeeded + ' YES votes of nine pass a motion.' : 'The council floor is not open this week.');
@@ -1171,7 +1175,10 @@ function councilFloorLines(o) {
   else {
     const waiting = motions.filter(r => ['proposed', 'pending-vote'].includes(low(r.Status)));
     const floorCost = cfg ? waiting.reduce((a, r) => a + (cfg.molds[low(r.Mold)] ? cfg.molds[low(r.Mold)].cost : 0), 0) : 0;
-    lines.push(cm.treasuryLine(tr.rows, floorCost) || 'City treasury: no balance on the treasury.');
+    // with no motion floor the balance alone is said: the motion-payment rule belongs to the floor
+    const bal = cm.treasuryBalance(tr.rows);
+    lines.push(floor.on || motions.length ? (cm.treasuryLine(tr.rows, floorCost) || 'City treasury: no balance on the treasury.')
+      : (bal === null ? 'City treasury: no balance on the treasury.' : 'City treasury: ' + cm.money(bal) + ' on hand.'));
   }
 
   // each seat's floor record, counts with the ids
@@ -1206,7 +1213,9 @@ function councilFloorLines(o) {
       (str(pl.category) || '—') + (hoods ? ', ' + hoods : '') + (str(pl.budget) ? ', ' + str(pl.budget) : '') + '; ' + (str(m.status) || 'pending') +
       (str(m.detail) ? ' (' + str(m.detail) + ')' : ''));
   }
-  return { lines, unreadable };
+  while (lines.length && lines[0] === '') lines.shift();
+  const floorSaid = !!floor.fault || motions.length > 0 || !!floor.on;
+  return { lines, unreadable, heading: floorSaid ? 'THE COUNCIL FLOOR' : 'STANDING IN THE CITY, THE TREASURY, THE WEEK\'S PROPOSALS' };
 }
 
 // Block validation: Agent on the roster; Agent, Address, Why required;
@@ -1684,7 +1693,7 @@ async function runDirective() {
     '=== INITIATIVE TRACKER (live) ===',
     ...trackerLines,
     '',
-    '=== THE COUNCIL FLOOR ===',
+    '=== ' + floorView.heading + ' ===',
     ...floorView.lines,
     '',
     '=== CIVIS SYSTEMS HIGH READINGS (' + highs.length + ') — a reading, not a demand ===',   // pipeline.115

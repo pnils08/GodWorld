@@ -241,6 +241,8 @@ Corrections to the fill above: `ask_worker` = 15 workers + Gridiron. Her days ad
 - Left, named: `renderSunday` still hands her each Sunday statement's `trackerUpdates` (NextScheduledAction prose until the chain stops writing it — M19, his ruling 3); `renderWeekday` prints a calendar date; a weekday promise cannot close on a motion filed that same week (agy: the right conservative line; she can close on the office's word).
 - Not proven: one paid `--stage=directive --dry-commit --trial` on C118 (his spend unlock). Live from the C119 directive (Sun 12-06).
 
+**Mara trial directive 1 (2026-12-01, his spend unlock) — read: `output/engine-sheet/2026-12-01-t11/mara-trial-1-read.md`.** Safe (the live folders listed and hashed before and after, unchanged; $0.48). **The change did not move her:** ten of twelve blocks still ask for a filing, a reference, a publication or a Clerk record; D5's question is the same. The feed is the world's own record — the offices' Sunday statements, the Mayor's close, her open filing promises, her last three directives, 29k of her memory — and her own `sheet_read` (×6; the trace keeps no arguments, so which tab is not proven). Fixed after it (`renderSunday` no longer shows the two chain-prose keys of a tracker update; with the motion floor off and no motion row the floor section says nothing about motions — "not open: no motion has been brought or voted" read to her as "the council voted nothing" and was used against INIT-009's vote — and the treasury line is the balance alone). Two Opus planners out: the calendar date she cites a weekday statement by, and a block-by-block trace of what still feeds her.
+
 **Cut 1 spec, one file (2026-12-01):** `output/engine-sheet/2026-12-01-t11/d5-seat-build-spec.md` — the fill as it stands after both reads and his calls; where this section's earlier text disagrees, the spec holds. Canvass is not in cut 1: it writes to residents' pages and moves their dials at the drain, so it goes to him in words with its price and to agy first.
 
 ## Acceptance
@@ -265,6 +267,7 @@ Corrections to the fill above: `ask_worker` = 15 workers + Gridiron. Her days ad
 
 ## Changelog
 
+- 2026-12-01 (engine-sheet) — Mara trial 1: safe, and she still chases filings (10 of 12 blocks) — fed by the world's own record and her sheet reads. Floor-off wording and renderSunday prose fixed (maraM1 28/28). Two Opus planners out.
 - 2026-12-01 (engine-sheet) — Mara handed the floor: on main after agy (2 of 3 real, fixed; 1 not real). All civic suites pass. Live from the C119 directive. Not proven: the paid trial directive (his unlock).
 - 2026-12-01 (engine-sheet) — Sunday packet cut (his word): no "On the calendar" line, no "action due this cycle" title stamp; code switch PREP_CALENDAR_ON=false; which rows reach the hearing unchanged. Live from the C119 prep. Mara-floor diff at agy.
 - 2026-12-01 (engine-sheet) — Workers trimmed like the seat (his word): a lean pack's tracker row drops NextScheduledAction and MilestoneNotes, record_read keeps all. Live from the next worker wake. worker 38/38, seat 30/30, inert 8/8.

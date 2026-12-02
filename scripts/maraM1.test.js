@@ -387,7 +387,10 @@ test('the floor off, as live today, is said as the plain fact — never as unrea
     assert.equal(floor.fault, undefined);
     assert.equal(floor.on, false);
     const v = run.councilFloorLines(floorIn({ trackerRows: liveRows, floor, proposals: { week: 999, list: [], none: true } }));
-    assert.equal(v.lines[0], 'The council floor is not open: no motion has been brought or voted.');
+    // Mara trial 1: the closed-floor line read as "the council voted nothing" — with the floor off, nothing about motions is said
+    assert.equal(v.lines[0], 'Standing in the city:');
+    assert.equal(v.heading, 'STANDING IN THE CITY, THE TREASURY, THE WEEK\'S PROPOSALS');
+    assert.doesNotMatch(v.lines.join('\n'), /floor|motion|voted/i);
     assert.deepEqual(v.unreadable, []);
     assert.doesNotMatch(v.lines.join('\n'), /unreadable|Each seat/);
   }
@@ -542,3 +545,12 @@ test('a trial writes under output/engine-sheet/mara-trial and touches nothing li
   assert.ok(writes.length >= 3);
   for (const l of writes) assert.match(l, /paths\.|manifestPath/, 'a write goes through the run\'s paths: ' + l.trim());
 }));
+
+test('renderSunday: a statement\'s tracker update reaches her without the chain\'s next-step prose and running notes', () => {
+  const out = run.renderSunday({ file: 'council_d5_c999.json', j: { speaker: 'Seat 5', statements: [
+    { initiative: 'INIT-SYN', decision: 'advance', trackerUpdates: { ImplementationPhase: 'pilot', NextScheduledAction: 'Confirm the publishing office', MilestoneNotes: 'C999: filing drafted', NextActionCycle: 1000 } },
+    { decision: 'hold', trackerUpdates: { NextScheduledAction: 'obtain a Clerk-verified filing reference' } }] } });
+  assert.match(out, /trackerUpdates: \{"ImplementationPhase":"pilot","NextActionCycle":1000\}/);
+  assert.doesNotMatch(out, /NextScheduledAction|publishing office|MilestoneNotes|filing/);
+  assert.equal((out.match(/trackerUpdates:/g) || []).length, 1);
+});

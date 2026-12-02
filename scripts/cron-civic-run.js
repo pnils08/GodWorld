@@ -1002,7 +1002,10 @@ const DIRECTIVE_READ_CALLS = 8;      // memory_recall, canon_recall, citizen_loo
 const DIRECTIVE_PROMISE_CALLS = 8;   // promise_record
 const DIRECTIVE_NOTE_CALLS = 3;      // memory_note — her notebook's three a week
 const DIRECTIVE_READ_TOOLS = ['memory_recall', 'canon_recall', 'citizen_lookup', 'sheet_read'];
-const DIRECTIVE_TOOL_CALLS = DIRECTIVE_READ_CALLS + DIRECTIVE_PROMISE_CALLS + DIRECTIVE_NOTE_CALLS;
+// The loop counts every call, a refused one too (cron-desk-writer openRouterToolLoop), so the exact sum let refused
+// reads spend the calls her promise records needed (agy 2026-12-02 round 3 #1). The budget holds a refused call for
+// every read and every note beside the allowances themselves — the seat wake's sizing (seatWake LOOP_CALLS).
+const DIRECTIVE_TOOL_CALLS = DIRECTIVE_READ_CALLS * 2 + DIRECTIVE_PROMISE_CALLS + DIRECTIVE_NOTE_CALLS * 2;
 const DIRECTIVE_TIMEOUT_MS = 600000;
 const DIRECTIVE_MAX_TOKENS = 32000;
 const MARA_POP = 'POP-00507';
@@ -1438,7 +1441,7 @@ function maraToolExecutor(ctx, stage) {
       return parts.join('\n\n') || 'Your record is empty.';
     }
     if (name === 'memory_note') {
-      if (stage.notes.length >= DIRECTIVE_NOTE_CALLS) return 'notebook full for this week — three notes';
+      if (stage.notes.length >= DIRECTIVE_NOTE_CALLS) { used.spentAt.push(callN); return 'notebook full for this week — three notes'; }   // marked spent on the trace like a refused read
       const note = String(input.note || '').trim();
       if (!note) return 'empty note';
       stage.notes.push(note);

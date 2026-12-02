@@ -128,7 +128,7 @@ test('a status closes a promise only on evidence tied to it', () => workspace((r
   assert.match(promises.validateStatus({ promiseId: p.promiseId, status: 'changed', evidence: { type: 'tracker', initiativeId: 'INIT-SYN', field: 'NextActionCycle', value: '1000' } }, c, rec).why, /changed is recorded on the office's own word/);
   const moved = pctx(root, { trackerRows: [Object.assign({}, ROWS[0], { ImplementationPhase: 'legislation-filed', NextActionCycle: '1002' }), ROWS[1]] });
   assert.equal(promises.validateStatus({ promiseId: p.promiseId, status: 'kept', evidence: { type: 'tracker', initiativeId: 'INIT-SYN', field: 'ImplementationPhase', value: 'legislation-filed' } }, moved, rec).ok, true);
-  assert.match(promises.validateStatus({ promiseId: p.promiseId, status: 'changed', evidence: { type: 'tracker', initiativeId: 'INIT-SYN', field: 'NextActionCycle', value: '1002' } }, moved, rec).why, /changed is recorded on the office's own word \(a statement or its answer\) — no tracker field shows it/);
+  assert.match(promises.validateStatus({ promiseId: p.promiseId, status: 'changed', evidence: { type: 'tracker', initiativeId: 'INIT-SYN', field: 'NextActionCycle', value: '1002' } }, moved, rec).why, /changed is recorded on the office's own word \(a statement or its answer\) or on a ballot or motion fact — no tracker field shows it/);
   assert.match(promises.validateStatus({ promiseId: p.promiseId, status: 'dropped', evidence: { type: 'tracker', initiativeId: 'INIT-SYN', field: 'Status', value: 'proposed' } }, moved, rec).why, /has not moved|terminal/);
   const failedRow = pctx(root, { trackerRows: [Object.assign({}, ROWS[0], { Status: 'failed' }), ROWS[1]] });
   assert.equal(promises.validateStatus({ promiseId: p.promiseId, status: 'dropped', evidence: { type: 'tracker', initiativeId: 'INIT-SYN', field: 'Status', value: 'failed' } }, failedRow, rec).ok, true);
@@ -855,7 +855,55 @@ test('B: nine reads then a promise call through the real loop — the ninth read
   assert.equal(run.DIRECTIVE_READ_CALLS, 8);
   assert.equal(run.DIRECTIVE_PROMISE_CALLS, 8);
   assert.equal(run.DIRECTIVE_NOTE_CALLS, 3);
-  assert.equal(run.DIRECTIVE_TOOL_CALLS, 19);
+  assert.equal(run.DIRECTIVE_TOOL_CALLS, 30);
+}));
+
+
+test('B2: sixteen reads (eight refused) do not spend her promise record\'s call — agy round 3 #1', () => aworkspace(async (root, write) => {
+  promiseWorld(write);
+  const https = require('https');
+  const realReq = https.request;
+  const { EventEmitter } = require('events');
+  const sent = [];
+  let n = 0;
+  const reply = (body) => JSON.stringify({ choices: [{ message: body.message, finish_reason: body.finish }], usage: { prompt_tokens: 1, completion_tokens: 1 } });
+  const toolTurn = (i, name, args) => ({ message: { role: 'assistant', content: null, tool_calls: [{ id: 't' + i, type: 'function', function: { name, arguments: JSON.stringify(args) } }] }, finish: 'tool_calls' });
+  const promiseArgs = { action: 'promise', source: { kind: 'sunday', office: 'civic-office-council-d4', cycle: 999, index: 0, field: 'quote' }, said: 'send the referral to committee by next week' };
+  https.request = (opts, cb) => {
+    const req = new EventEmitter();
+    req.setTimeout = () => {}; req.destroy = () => {};
+    req.write = (p) => sent.push(JSON.parse(p));
+    req.end = () => {
+      const i = n++;
+      const body = i < 16 ? toolTurn(i, 'sheet_read', { tab: 'Initiative_Tracker' }) : i === 16 ? toolTurn(i, 'promise_record', promiseArgs)
+        : { message: { role: 'assistant', content: '## Not directing\n- Synthetic Four (Council D4): quiet.' }, finish: 'stop' };
+      const res = new EventEmitter(); res.statusCode = 200; res.setEncoding = () => {};
+      cb(res); res.emit('data', reply(body)); res.emit('end');
+    };
+    return req;
+  };
+  try {
+    await mockSheets({ Initiative_Tracker: TRACKER_TAB }, async () => {
+      const dw = require('./cron-desk-writer');
+      const staged = freshStage();
+      const c = pctx(root);
+      const r = await dw.openRouterToolLoop({ model: 'm', system: 's', user: 'u', toolset: run.maraToolset(),
+        exec: run.maraToolExecutor({ cycle: 999, record: promises.loadRecord(root), promiseCtx: c }, staged), maxToolCalls: run.DIRECTIVE_TOOL_CALLS });
+      assert.equal(r.finishReason, 'stop');
+      assert.equal(r.trace.length, 17);
+      const toolMsgs = sent[sent.length - 1].messages.filter(m => m.role === 'tool').map(m => m.content);
+      for (let i = 8; i < 16; i++) assert.equal(toolMsgs[i], 'the 8 reads of this directive are spent.');
+      assert.match(toolMsgs[16], /^recorded P-[0-9a-f]{16} \(INIT-SYN\)$/);
+      assert.equal(staged.promises.length, 1, 'the promise is staged');
+      assert.ok(run.DIRECTIVE_TOOL_CALLS >= run.DIRECTIVE_READ_CALLS * 2 + run.DIRECTIVE_PROMISE_CALLS + run.DIRECTIVE_NOTE_CALLS * 2);
+      assert.equal(run.directiveTrace(r.trace, run.DIRECTIVE_TOOL_CALLS, false, staged.allowance.spentAt).filter(t => t.cut).length, 0);
+    });
+  } finally { https.request = realReq; }
+  // the numbers: 8 reads, 8 promise records, 3 notes; the loop's budget covers all three
+  assert.equal(run.DIRECTIVE_READ_CALLS, 8);
+  assert.equal(run.DIRECTIVE_PROMISE_CALLS, 8);
+  assert.equal(run.DIRECTIVE_NOTE_CALLS, 3);
+  assert.equal(run.DIRECTIVE_TOOL_CALLS, 30);
 }));
 
 test('B: promise_record has its own allowance of 8; memory_note keeps its three', () => aworkspace(async (root, write) => {
@@ -1022,7 +1070,7 @@ test('H: changed no longer accepts a rescheduled date; it closes on the office\'
   const fresh = promises.loadRecord(root, { beforeCycle: 1000 });
   const moved = pctx(root, { cycle: 1001, trackerRows: [Object.assign({}, ROWS[0], { NextActionCycle: '1003' }), ROWS[1]] });
   const why = promises.validateStatus({ promiseId: p.promiseId, status: 'changed', evidence: { type: 'tracker', initiativeId: 'INIT-SYN', field: 'NextActionCycle', value: '1003' } }, moved, fresh).why;
-  assert.equal(why, 'changed is recorded on the office\'s own word (a statement or its answer) — no tracker field shows it');
+  assert.equal(why, 'changed is recorded on the office\'s own word (a statement or its answer) or on a ballot or motion fact — no tracker field shows it');
   assert.deepEqual(promises.STATUS_FIELDS, { kept: ['ImplementationPhase'], dropped: ['Status'], changed: [] });
   // on the office's own word it closes
   write('output/civic-voice/council_d4_c1001.json', JSON.stringify({ office: 'council_d4', speaker: 'Synthetic Four', statements: [{ initiative: 'Synthetic Referral Program', decision: 'move', quote: 'The referral moves to the full council instead of committee.', fullStatement: 'f', trackerUpdates: {} }] }));

@@ -231,7 +231,7 @@ function validateStatus(input, ctx, record) {
   if (ev.type === 'tracker') {
     if (!p.initiativeId) return { ok: false, why: 'promise has no initiative — tracker evidence cannot speak to it' };
     if (ev.initiativeId !== p.initiativeId) return { ok: false, why: 'tracker evidence is for another initiative' };
-    if (!STATUS_FIELDS[input.status].length) return { ok: false, why: input.status + ' is recorded on the office\'s own word (a statement or its answer) — no tracker field shows it' };
+    if (!STATUS_FIELDS[input.status].length) return { ok: false, why: input.status + ' is recorded on the office\'s own word (a statement or its answer) or on a ballot or motion fact — no tracker field shows it' };
     if (!STATUS_FIELDS[input.status].includes(ev.field)) return { ok: false, why: input.status + ' needs ' + STATUS_FIELDS[input.status].join(' or ') + ' evidence' };
     const row = (ctx.trackerRows || []).find(r => r.InitiativeID === ev.initiativeId);
     if (!row || norm(row[ev.field]) !== norm(ev.value) || !norm(ev.value)) return { ok: false, why: 'tracker value does not match the live row' };

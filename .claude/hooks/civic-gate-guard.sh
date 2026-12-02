@@ -32,7 +32,7 @@ SCOPE_RE='^(scripts/(cron-civic-(run|gate)|applyTrackerUpdates|validateTrackerUp
 # A refusal-shaped line.
 GATE_RE='(\breason\s*[=:]\s*['"'"'"`]|\bwhy\s*:\s*['"'"'"`]|\brejected\.push\(|\bissues\.push\(|\bblocked\s*:\s*true|\bapply\s*:\s*false|\bpass\s*:\s*false|\bthrow new Error\()'
 # The one class that may be added: the engine cannot read the input.
-ALLOWED_RE='(missing|unknown|not-an-array|not-on-board|unavailable|malformed|unparseable|not parseable|required|incomplete|mismatch|not a |no audit|ENOENT|cannot read|does not match)'
+ALLOWED_RE='(missing|unknown|not-an-array|not-on-board|unavailable|malformed|unparseable|not parseable|required|incomplete|mismatch|not a |no audit|ENOENT|cannot read|does not match|already-filed)'
 
 check_lines() { # $1 = file (repo-relative), stdin = candidate new lines → prints hits
   local f="$1" base

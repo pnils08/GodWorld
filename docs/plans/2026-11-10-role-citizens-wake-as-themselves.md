@@ -195,6 +195,8 @@ Corrections to the fill above: `ask_worker` = 15 workers + Gridiron. Her days ad
   - One canvass a wake, three doors; filed as the `canvass` move with the hood, her question and who answered, so the two readers above keep working. Cost: one citizen-wake call a door (the cheap citizen model).
   - The pulled 11-15 build had a resident call; it was removed for building on the old pack and for running unseen, not for that tool.
 
+**Builder 2026-12-01 (verbatim):** "I'd leave as is for now , they can be a random draw any day they aren't already working , and yes you can build the canvass as a door knock". The citizen draw stays as it is (no guaranteed life wake for a seat; today the draw does not check her work days — left as is). Canvass: approved as the door-knock above; its design goes to agy before the build, and it lands as cut 2 after cut 1.
+
 **Cut 1 spec, one file (2026-12-01):** `output/engine-sheet/2026-12-01-t11/d5-seat-build-spec.md` — the fill as it stands after both reads and his calls; where this section's earlier text disagrees, the spec holds. Canvass is not in cut 1: it writes to residents' pages and moves their dials at the drain, so it goes to him in words with its price and to agy first.
 
 ## Acceptance
@@ -217,6 +219,7 @@ Corrections to the fill above: `ask_worker` = 15 workers + Gridiron. Her days ad
 
 ## Changelog
 
+- 2026-12-01 (engine-sheet) — Builder: the citizen draw left as is; canvass approved as a door-knock (cut 2, after agy's read).
 - 2026-12-01 (engine-sheet) — Builder's three calls recorded: fill as built, one weekday turn + Sunday, canvass kept and rebuilt as a real door-knock (residents answer through the citizen-voice interview, recorded on their pages). Build next.
 - 2026-12-01 (engine-sheet) — Build rule 5 committed: an unreadable worker record is said as unreadable (Opus agent's cut, agy SHIP-WITH-FIXES folded, 37/37 + 17 files pass).
 - 2026-12-01 (engine-sheet) — agy's read of the Task 11 reads folded, 10 rows all confirmed; five build rules set (§Task 11); two faults outside this job to the C118 gap log (G-EC94, G-EC95).

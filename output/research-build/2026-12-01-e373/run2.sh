@@ -9,7 +9,7 @@ O=output/engine-sheet; D=output/research-build/2026-12-01-e373; B=1tByPpT8QIgJpp
 q() { grep -v "injected env"; }
 cc() { node -e "require('/root/GodWorld/lib/env'); process.env.GODWORLD_SHEET_ID='$B'; require('/root/GodWorld/lib/sheets').getSheetData('World_Config').then(d=>console.log((d.find(r=>r[0]==='cycleCount')||[])[1]))" 2>&1 | q | tail -1; }
 AIM=$(node $O/2026-10-19-aimcheck.js 2>&1 | q); echo "$AIM" | tail -1; echo "$AIM" | grep -q "^AIM = BENCH" || { echo "HALT aim not proven"; exit 5; }
-echo "== push code $SRC"; bash $D/bench-push.sh "$SRC" > $D/bench-push-$LABEL.log 2>&1 || { echo "HALT push"; tail -5 $D/bench-push-$LABEL.log; exit 4; }; tail -1 $D/bench-push-$LABEL.log
+echo "== push code $SRC"; bash $D/bench-push99.sh "$SRC" > $D/bench-push-$LABEL.log 2>&1 || { echo "HALT push"; tail -5 $D/bench-push-$LABEL.log; exit 4; }; tail -1 $D/bench-push-$LABEL.log
 echo "== sync from live"; node scripts/syncSandboxFromLive.js $B --apply > $D/sync-$LABEL.out 2>&1 || { echo "HALT sync"; tail -20 $D/sync-$LABEL.out; exit 3; }; tail -1 $D/sync-$LABEL.out | q
 node $O/2026-11-05-e330-bench.js guard0 2>&1 | q; [ ${PIPESTATUS[0]} -eq 0 ] || { echo "HALT guard"; exit 3; }
 DOOR=$(node $O/2026-10-30-e317-door.js bench 2>&1 | q | tail -1)

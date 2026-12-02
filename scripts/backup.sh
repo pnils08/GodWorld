@@ -15,6 +15,7 @@
 #   3-claude-chats          ~/.claude transcripts, memory, settings
 #   4-helper-lanes          codex, kimi, grok, gemini, aider, worktrees
 #   5-system-state          crontab, pm2 process names, pm2 service unit, versions, packages
+# After a clean upload, scripts/pruneDriveBackups.js trashes Drive archives older than 30 days.
 # Archives over 1.9 GB are split into numbered parts (join: cat X.part* > X).
 #
 # Left out: logins/keys (see above); node_modules and .venv (rebuilt by
@@ -126,6 +127,14 @@ if [ "$LOCAL_ONLY" = false ]; then
       UPLOAD_FAILED=$((UPLOAD_FAILED + 1)); echo "  WARNING: upload failed: $(basename "$f")"
     fi
   done
+fi
+
+# Keep 30 days on Drive (builder 2026-12-01). Only after every archive went up;
+# the prune script also refuses unless a fresh full set is on Drive, and it
+# trashes (recoverable 30 days) rather than deletes.
+if [ "$LOCAL_ONLY" = false ] && [ "$UPLOAD_FAILED" -eq 0 ] && [ "$UPLOADED" -gt 0 ]; then
+  echo ""
+  node "$GODWORLD/scripts/pruneDriveBackups.js" --apply --days 30 2>&1 | grep -v 'injected env'
 fi
 
 echo ""

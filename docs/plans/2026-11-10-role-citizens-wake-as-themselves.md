@@ -278,6 +278,7 @@ Corrections to the fill above: `ask_worker` = 15 workers + Gridiron. Her days ad
 
 ## Changelog
 
+- 2026-12-02 (engine-sheet) — Mara round 3 on main (Opus agent's cut + its tests run under his unlocks): reads 8 / promise records 8 / notes 3; trace keeps inputs and cut calls; a trial cannot read its own week; promise lines show the row now; tracker-read note; vote facts; no-initiative close on the office's later word; changed-by-date gone. maraM1 47/47, civic suites pass; real tracker and promise lines read. At agy.
 - 2026-12-02 (engine-sheet) — agy round 2 folded: directors' Mara-only turn on the stage line, wrapped Address/Why kept whole, nested tracker-update prose stripped; torn-file placement edge recorded. maraM1 36/36, civic suites pass.
 - 2026-12-02 (engine-sheet) — No calendar date handed to Mara or asked of her: on main (Opus agent's cut a30575cfa + 265695d26; stored keys byte-identical). maraM1 35/35, all civic suites pass; real C118 material: 19 weekday headings, 0 dated. Sunday packet stage line + Address/Why only on main (c5fb6b085). agy review owed on both.
 - 2026-12-02 (engine-sheet) — Builder: "Recommendations look good" — eight calls recorded (Sunday packet: stage line and Address/Why only, now; tracker-read note; vote facts shown; promise closes on office word; changed-by-date dropped; notes stop with M19; no second C118 trial).

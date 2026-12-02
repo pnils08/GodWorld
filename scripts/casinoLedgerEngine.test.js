@@ -549,9 +549,10 @@ check('issued slip settles at posted odds, not new market odds', settledPricing.
   // the house line
   const board = { cycleTotals: { 'POP-A': { 113: 5, 115: 40.1, 116: 36, 117: 30 }, 'POP-B': { 118: 44 }, 'POP-C': { 118: 30 }, 'POP-D': { 118: 39 } },
     cycleUnread: { 'POP-B': {} } };
-  check('373 house: the pilot\'s own last three read Cycles from C114, floor + 0.5', E.casinoHouseLine_(board, 'POP-A', 118) === 35.5);
-  check('373 house: a new pilot gets the median of the last read Cycle', E.casinoHouseLine_(board, 'POP-NEW', 118) === 39.5);
-  check('373 house: unread Cycles are not a baseline', E.casinoHouseLine_({ cycleTotals: { 'POP-B': { 118: 44 } }, cycleUnread: { 'POP-B': { 118: true } } }, 'POP-X', 118) === null);
+  check('373 house: the pilot\'s own last three read Cycles from C114, floor + 0.5', E.casinoHouseLine_(board, 'POP-A', 119) === 35.5);
+  check('373 house: a new pilot gets the median of the last read Cycle', E.casinoHouseLine_(board, 'POP-NEW', 119) === 39.5);
+  check('373 house: unread Cycles are not a baseline', E.casinoHouseLine_({ cycleTotals: { 'POP-B': { 118: 44 } }, cycleUnread: { 'POP-B': { 118: true } } }, 'POP-X', 119) === null);
+  check('373 house: this fire\'s own Cycle is never a baseline (its nights may still be airing)', E.casinoHouseLine_({ cycleTotals: { 'POP-B': { 118: 44 } }, cycleUnread: {} }, 'POP-X', 118) === null);
   check('373 house: nothing aired, no line', E.casinoHouseLine_({ cycleTotals: {} }, 'POP-X', 118) === null && E.casinoHouseLine_(undefined, 'POP-X', 118) === null);
 
   // the season
@@ -604,7 +605,7 @@ check('issued slip settles at posted odds, not new market odds', settledPricing.
     // the placing sequence the show-slip test above uses (kindRoll < 0.55, side < 0.5)
     rng: seq([0.0, 0.1, 0.5, 0.5, 0.5, 0.0, 0.1, 0.1, 0.1, 0.1]),
     summary: { undockedFeedEntries: [], undockedPilots: {}, sportsFeedEntries: [], sportsSeasonByTeam: { Oaks: 'early-season' },
-      undockedBoard: { cycleTotals: { 'POP-00777': { 119: 38.2 } }, cycleUnread: {} },
+      undockedBoard: { cycleTotals: { 'POP-00777': { 119: 38.2 }, 'POP-00778': { 120: 3 } }, cycleUnread: {} },
       undockedNextCast: [{ popId: 'POP-00099', name: 'Dana Ruiz', slot: 'cast-1', targetCycle: 121 }] }
   };
   runCasino_(ptCtx, 120);

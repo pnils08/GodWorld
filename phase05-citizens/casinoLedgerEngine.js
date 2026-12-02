@@ -616,8 +616,8 @@ function casinoParseOverUnder_(side) {
 
 // D1 the house line on a pilot's Cycle points total (builder 2026-12-01: "you can code 'the house' to set the
 // lines"). A pilot flies two or three nights a Cycle and the slip settles on the Cycle total, so the line is a
-// Cycle total: the pilot's own mean over their last three read Cycles from C114, else the median of every
-// pilot's total in the last read Cycle; floor + 0.5. board = S.undockedBoard (cycleTotals, cycleUnread). null = no line.
+// Cycle total: the pilot's own mean over their last three read Cycles from C114 before this fire's Cycle, else the
+// median of every pilot's total in the last such Cycle; floor + 0.5. board = S.undockedBoard (cycleTotals, cycleUnread). null = no line.
 function casinoHouseLine_(board, pop, cycle) {
   var totals = board && board.cycleTotals, unread = (board && board.cycleUnread) || {};
   if (!totals) return null;
@@ -626,7 +626,7 @@ function casinoHouseLine_(board, pop, cycle) {
     for (c in (totals[p] || {})) {
       if (!totals[p].hasOwnProperty(c)) continue;
       var n = Number(c);
-      if (n >= CASINO_POINTS_FROM_ && n <= cycle && !(unread[p] && unread[p][c])) out.push(n);
+      if (n >= CASINO_POINTS_FROM_ && n < cycle && !(unread[p] && unread[p][c])) out.push(n);   // a Cycle before this fire's: this week's nights may still be airing (bench C119 fired mid-week read one night a pilot, line 22.5)
     }
     return out.sort(function (a, b) { return a - b; });
   };

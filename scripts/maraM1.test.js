@@ -672,6 +672,12 @@ test('weekdayIndex: date order, a record goes to its own Cycle, unreadable recor
   assert.deepEqual(shape('civic-office-council-d4'), [['2026-01-05', 1, 2, 'd4-a'], ['2026-01-07', 2, 2, 'd4-b']]);
   assert.deepEqual(shape('civic-office-mayor'), [['2026-01-05', 1, 2, 'm1'], ['2026-01-07', 2, 2, 'm2']]);
   assert.deepEqual(shape('civic-office-council-d6'), [['2026-01-05', 1, 1, 'unreadable: the file is damaged']]);
+  // the listing order does not matter: reversed and shuffled listings give the same index
+  const realReaddir = fs.readdirSync;
+  for (const order of [l => l.slice().reverse(), l => l.slice(3).concat(l.slice(0, 3)).reverse()]) {
+    fs.readdirSync = function (...a) { const l = realReaddir.apply(fs, a); return Array.isArray(l) ? order(l) : l; };
+    try { assert.deepEqual(promises.weekdayIndex(root, 999), idx); } finally { fs.readdirSync = realReaddir; }
+  }
   assert.deepEqual((promises.weekdayIndex(root, 1001).byOffice.get('civic-office-mayor') || []).map(e => [e.date, e.why]), [['2026-01-08', 'the file is damaged']], 'placed in the week whose span holds its date');
   assert.deepEqual(shape('civic-office-council-d2'), [['2026-01-05', 1, 1, 'unreadable: the record carries no Cycle']]);
   assert.deepEqual(promises.weekdayIndex(root, 1001).byOffice.get('civic-office-council-d4').map(e => e.j.statement), ['stray']);

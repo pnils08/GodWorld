@@ -1090,14 +1090,18 @@ function prepCalendar(impl, due, on) {
 // Outcome shows none of them: its VoteCycle, when set, is the Sunday chain's scheduled vote, a clock
 // (applyTrackerUpdates stamps it ahead), and its MayoralAction is the mint's 'none'. Notes (the old path's roll call)
 // is not shown: the cell also holds the proposal's own text (createInitiative writes it at the mint).
-function directiveTrackerLines(rows) {
+// cycle (the directive's Cycle): a VoteCycle after it is a scheduled date, not the vote that made the Outcome —
+// applyTrackerUpdates writes an emitted future VoteCycle onto a voted row whose phase is set to vote-scheduled — so
+// it is left out of the line; the Outcome and the Mayor's action stay.
+function directiveTrackerLines(rows, cycle) {
   const str = v => String(v == null ? '' : v).trim();
   const cyc = v => (/^\d+$/.test(str(v)) ? 'C' + str(v) : str(v));
+  const ahead = v => cycle != null && /^\d+$/.test(str(v)) && Number(str(v)) > Number(cycle);
   return (rows || []).map(r => {
     const line = '- ' + r.InitiativeID + ' ' + (r.Name || '') + ' [' + (r.ImplementationPhase || '—') + ', ' + (r.Status || '—') +
       (str(r.Stage) ? ', Stage ' + str(r.Stage) : '') + ']';
     if (!str(r.Outcome)) return line;
-    return line + '; ' + (str(r.VoteCycle) ? 'VoteCycle ' + cyc(r.VoteCycle) + ', ' : '') + 'Outcome ' + str(r.Outcome) +
+    return line + '; ' + (str(r.VoteCycle) && !ahead(r.VoteCycle) ? 'VoteCycle ' + cyc(r.VoteCycle) + ', ' : '') + 'Outcome ' + str(r.Outcome) +
       (str(r.MayoralAction) ? ', MayoralAction ' + str(r.MayoralAction) + (str(r.MayoralActionCycle) ? ', MayoralActionCycle ' + cyc(r.MayoralActionCycle) : '') : '');
   });
 }
@@ -1361,10 +1365,12 @@ const MARA_NOTE_TOOL = { type: 'function', function: { name: 'memory_note', desc
 // at the mint of a proposed row by createInitiative's default (the engine's createInitiative_ writes it too and has
 // no caller); no phase*/utilities/lib step reads it. MilestoneNotes is added to by applyTrackerUpdates from the Sunday
 // statements and by the engine's own lines (applyInitiativeImplementationEffects, householdFormationEngine,
-// civicInitiativeEngine). Her executor only — toolSheetRead is shared with the seats and the reporters.
+// civicInitiativeEngine). Older lines on file can come from writers no longer called (lib/initiativePhaseContract
+// legacyStageConversion has no caller), so the note says who adds lines, not who wrote every line there.
+// Her executor only — toolSheetRead is shared with the seats and the reporters.
 const MARA_TRACKER_COLUMNS_NOTE = 'About two columns of this tab: NextScheduledAction is the next step as the Sunday session\'s statements wrote it ' +
-  '(a row made from a proposal starts with a set default); no engine step reads its words. MilestoneNotes holds notes written by the Sunday ' +
-  'session\'s statements and the engine\'s own lines.';
+  '(a row made from a proposal starts with a set default); no engine step reads its words. MilestoneNotes is a running record: the Sunday ' +
+  'session\'s statements and the engine add lines to it.';
 
 // The tool executor for one attempt. Writes are staged on `stage` and
 // committed only after the final text validates. Her reads and her promise records have their own allowances
@@ -1840,7 +1846,7 @@ async function runDirective() {
     .map(p => '- [' + p.type + '] ' + ((p.affectedEntities || {}).neighborhoods || []).join(', ') +
       ((p.affectedEntities || {}).initiatives || []).map(i => ' ' + i).join('') +
       ' — evidence: ' + JSON.stringify((p.evidence || {}).fields || {}));
-  const trackerLines = directiveTrackerLines(trackerRows);
+  const trackerLines = directiveTrackerLines(trackerRows, cycle);
   const user = directiveUserText({ cycle, roster, openPromises: record.open, root: ROOT, material, evidenceFor: s => seatEvidence(s, deps), trackerLines, trackerRows, floorView, highs, summaryMd });
 
   const dw = require('./cron-desk-writer');

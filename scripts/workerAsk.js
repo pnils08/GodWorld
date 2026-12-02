@@ -33,18 +33,32 @@ function workers() {
   return roster;
 }
 
-function askWorkerTool() {
-  const ws = workers();
+// opts.seat (pipeline.110 Task 11 — a council seat asks): the description follows the asker — a seat is not told it may
+// quote them — and the sports data house (Gridiron, which words its own asker line as the press) is not offered.
+// No opts: the reporter's tool, as before.
+function askWorkerTool(opts) {
+  const seat = !!(opts && opts.seat);
+  const ws = workers().filter((w) => !seat || w.officeId !== 'GRIDIRON');
   return { type: 'function', function: { name: 'ask_worker',
     description: 'Ask one of the city\'s workers a question about the record they answer for. They answer from their own records, ' +
-      'in their own words, and you may quote them. Up to ' + ASKS_PER_WAKE + ' asks. The workers: ' +
+      (seat ? 'in their own words.' : 'in their own words, and you may quote them.') + ' Up to ' + ASKS_PER_WAKE + ' asks. The workers: ' +
       ws.map((w) => w.officeId + ' — ' + w.title + (w.name ? ' (' + w.name + ')' : '') + ': ' + w.job.replace(/^You (are|run|lead) /, '').replace(/\. Your job is to answer for /, ', answers for ').split(' — when the Mayor')[0]).join(' | '),
     parameters: { type: 'object', properties: {
       office: { type: 'string', enum: ws.map((w) => w.officeId) },
       question: { type: 'string', description: 'your question, as you would put it to them' } }, required: ['office', 'question'] } } };
 }
 
+// Who asks, as the worker is told it. asker.line (a council seat: "Councilmember Janae Rivers, District 5") is the whole
+// line, passed by the caller; with none, a reporter's line as before: "<name>, Bay Tribune (<beat>)".
+function askerLineFor(asker) {
+  const whole = String((asker && asker.line) || '').trim();
+  if (whole) return whole;
+  return String(asker && asker.name || 'A reporter') + ', Bay Tribune' + (asker && asker.beat ? ' (' + asker.beat + ')' : '');
+}
+
 async function askWorker({ officeId, question, asker, cycle, date }) {
+  // the sports data house answers the press; a caller with its own asker line (a council seat) is not offered it
+  if (officeId === 'GRIDIRON' && asker && asker.line) return { officeId, text: 'no worker answers for "' + officeId + '"', finish: 'unknown-office' };
   if (officeId === 'GRIDIRON') {   // the house routes the question to the analyst who answers for its record
     const g = await require('./gridiron').ask({ question, asker, cycle, date });
     return { officeId, popid: g.popid || null, name: g.name || 'Gridiron Analytics', title: g.title || 'Gridiron Analytics', text: g.text, finish: g.finish };
@@ -55,7 +69,7 @@ async function askWorker({ officeId, question, asker, cycle, date }) {
   if (!who) return { officeId, text: 'no worker answers for "' + officeId + '"', finish: 'unknown-office' };
   const q = String(question || '').trim();
   if (!q) return { officeId, text: 'ask a question', finish: 'no-question' };
-  const askerLine = String(asker && asker.name || 'A reporter') + ', Bay Tribune' + (asker && asker.beat ? ' (' + asker.beat + ')' : '');
+  const askerLine = askerLineFor(asker);
   const w = await W.buildWake({ officeId, cycle: Number(cycle), officeMap: require('./officeWall').loadOfficeMap(), question: q, askerLine,
     date: date || new Date().toLocaleDateString('en-CA', { timeZone: 'America/Chicago' }) /* Central, as the crons date (pipeline.121) */ });
   const toolset = W.toolsFor(officeId, { records: w.records }).filter((t) => !/_set$/.test(t.function.name));   // no lever on a press question
@@ -94,4 +108,4 @@ function askExecutor(asker, cycle, log, alreadyUsed) {
   return { run, answers, used: () => used };
 }
 
-module.exports = { askWorker, askWorkerTool, askExecutor, workers, ASKS_PER_WAKE, isAnswer, TOOL_MARKUP };
+module.exports = { askWorker, askWorkerTool, askExecutor, askerLineFor, workers, ASKS_PER_WAKE, isAnswer, TOOL_MARKUP };

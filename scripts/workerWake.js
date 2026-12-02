@@ -619,7 +619,8 @@ function lastReport(agentDir, beforeDate, deps, unread) {
     // the fault alone, not the record's date: the worker is handed Cycles, never calendar dates
     let rec; try { rec = JSON.parse(fs.readFileSync(path.join(dir, pre + d + '.json'), 'utf8')); } catch (e) { fail(readFault(e)); continue; }
     // the finished endings are cron-civic-run.js workerReplyVerdict's own: what it saves as a statement is a report here
-    if (rec && rec.template === 'worker/2' && ['stop', 'end_turn'].includes(rec.finishReason) && String(rec.statement || '').trim())
+    // seat/1: a council seat's statement on the seat template (scripts/seatWake.js, pipeline.110 Task 11) is her last one
+    if (rec && (rec.template === 'worker/2' || rec.template === 'seat/1') && ['stop', 'end_turn'].includes(rec.finishReason) && String(rec.statement || '').trim())
       return { date: d, cycle: Number(rec.cycle), statement: String(rec.statement).trim() };
   }
   return null;
@@ -880,4 +881,5 @@ function toolExecutor(ctx) {
 }
 
 module.exports = { JOBS, isLean, readRecord, capLines, reportTask, lastReport, neighborhoodRead, FILLS, hasFill, isBuilt, LIVE, slugFor, identity, buildWake, toolsFor, toolExecutor, TOOLS, SHEETS,
+  LEAN_TOOLS, ON_RECORD, RECORD_DUTY,   // pipeline.110 Task 11 — the seat template (scripts/seatWake.js) is built on these
   highLow, patrolInForce, askAndWhy, loadMoves, pastDecisions, gatherMemory, whoTheyAre, sheetRead, memoryRecall, table };

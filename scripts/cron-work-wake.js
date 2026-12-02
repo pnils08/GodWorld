@@ -316,6 +316,9 @@ function autoPackages(cycle, packages, opts) {
     // builder 2026-11-14: "Thursday wakes won't be a thing anymore , 1 worker model" — an office on the worker model
     // (scripts/workerWake.js FILLS) wakes on its weekday schedule only; its old Thursday pack is retired.
     if (require('./workerWake').hasFill(of.officeId)) return;
+    // pipeline.110 Task 11: a council seat on the seat template (scripts/seatWake.js SEAT_LIVE) wakes on its weekday
+    // turn only; no Thursday pack. SEAT_LIVE empty: every seat keeps its pack as before.
+    if (require('./seatWake').isSeatLive(of.officeId)) return;
     const row = byPop[popid] || null;
     // civic.48 — the seat's neighborhoods with its district, not "D5" alone
     const hoods = (DISTRICT_NEIGHBORHOODS[String(of.district || '').toUpperCase()] || []).join(', ');

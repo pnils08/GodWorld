@@ -1,15 +1,374 @@
 'use strict';
 /**
  * scripts/seatWake.js — a council seat's work wake (pipeline.110 Task 11, cut 1).
- * Spec: output/engine-sheet/2026-12-01-t11/d5-seat-build-spec.md.
+ * Spec: output/engine-sheet/2026-12-01-t11/d5-seat-build-spec.md (it holds over the plan's earlier text).
  *
- * SEAT_LIVE is the switch. It ships EMPTY: no seat wakes on this template until the builder names one, and every
- * shared path (the move gate, the tool loop, workerAsk, the Thursday pack, the floor, runDatawake) behaves as before
- * for every caller while it is empty.
+ * The seat wakes on the mold the workers wake on (scripts/workerWake.js): who she is off the sheet, one job sentence, a
+ * lean pack of this Cycle, the full record behind tools, the task last. Nothing tells her what to say, what to vote or
+ * what to propose: no persona file, no faction or tone line, nothing from buildCivicOfficeSlice's pack (that shape was
+ * rejected 2026-11-15). Each block is the tab's own rows, titled by what they are — nothing picked, ranked or worded.
+ *
+ * SEAT_LIVE is the switch. It ships EMPTY: no seat wakes on this template until the builder names one, and every shared
+ * path (the move gate, the tool loop, workerAsk, the Thursday pack, the floor, runDatawake) behaves as before while it is.
+ *
+ * Callers: cron-civic-run.js runSeatDatawake / runDatawake (a live seat), civicFloor.js (identity, a live seat's system
+ * turn). Every read goes through `deps` for tests.
  */
+const fs = require('fs');
+const path = require('path');
+const ROOT = path.resolve(__dirname, '..');
+const W = require('./workerWake');
+const { getNeighborhoodsForDistricts } = require('../lib/districtMap');
+const { isJobDaypart } = require('../lib/jobStatementRows');
 
 // The seats that wake on this template. Empty in cut 1 — COUNCIL-D5 goes in only on the builder's word.
 const SEAT_LIVE = new Set();
 const isSeatLive = (officeId) => SEAT_LIVE.has(String(officeId || ''));
+const SEAT_RE = /^COUNCIL-D([1-9])$/;
 
-module.exports = { SEAT_LIVE, isSeatLive };
+// MIRROR of phase05-citizens/updateCivicApprovalRatings.js CHALLENGER_NAMED_BELOW_ / SEAT_LOST_BELOW_ (engine.94 B.3 v3,
+// builder 2026-10-08: "a civic office loses its seat at 30, at 40 the challenger is named"). Pinned by seatWake.test.js.
+const CHALLENGER_NAMED_BELOW = 40;
+const SEAT_LOST_BELOW = 30;
+const APPROVAL_RULE = 'A challenger is named below ' + CHALLENGER_NAMED_BELOW + '; below ' + SEAT_LOST_BELOW + ' the challenger takes the seat.';
+
+// The wake's allowance, counted by the executor: reads (and asks) and moves apart, so reads never spend a move. The loop's
+// own cap is set past both (reads twice over: a read refused as spent is still a loop call), for the seat call only.
+const READS_PER_WAKE = 6;
+const MOVES_PER_WAKE = 3;
+const LOOP_CALLS = READS_PER_WAKE * 2 + MOVES_PER_WAKE;
+const READS_SPENT = 'Your reads for this wake are spent.';
+const MOVES_SPENT = 'Your moves for this wake are spent.';
+const LATE_CALL = 'No more tool calls this wake.';
+const REFLECTION_CYCLES = 3;   // the residents' words handed in the pack: this Cycle and the two before
+
+function readJsonlOrNull(file) {   // null = no file (unreadable); [] = a file with no rows
+  let text; try { text = fs.readFileSync(file, 'utf8'); } catch (e) { return null; }
+  const out = [];
+  for (const l of text.split('\n')) { if (!l.trim()) continue; try { out.push(JSON.parse(l)); } catch (e) { /* a torn line is skipped */ } }
+  return out;
+}
+function defaults(deps) {
+  const d = deps || {};
+  const root = d.root || ROOT;
+  return {
+    root,
+    sheets: d.sheets || require('../lib/sheets'),
+    readPrev: d.readPrev || ((tab) => readJsonlOrNull(path.join(root, 'output', 'beats', 'prev', tab + '.jsonl'))),
+    readPrevMeta: d.readPrevMeta || (() => { try { return JSON.parse(fs.readFileSync(path.join(root, 'output', 'beats', 'prev', 'meta.json'), 'utf8')); } catch (e) { return null; } }),
+    ledgerRows: d.ledgerRows ? () => d.ledgerRows : (() => { const r = readJsonlOrNull(path.join(root, 'output', 'simulation_ledger_snapshot.jsonl')); return r && r.filter((x) => x && x.POPID); }),
+    loadMolds: d.loadMolds || (() => require('../lib/civicMolds').loadMoldsFromBeats(root)),
+  };
+}
+const s = (v) => String(v == null ? '' : v).trim();
+const low = (v) => s(v).toLowerCase();
+const cell = (v) => String(v == null ? '' : v).replace(/\s*\n\s*/g, ' / ');
+const fields = (row, skip) => Object.keys(row).filter((k) => k && !(skip || []).includes(k) && s(row[k]) !== '').map((k) => k + ': ' + cell(row[k])).join('\n');
+const andList = (xs) => (xs.length <= 1 ? xs.join('') : xs.slice(0, -1).join(', ') + ' and ' + xs[xs.length - 1]);
+
+// ---- the seat off the office map ----
+function seatOffice(officeId, officeMap) {
+  const m = SEAT_RE.exec(String(officeId || ''));
+  if (!m) throw new Error('no seat template for ' + officeId + ' (cut 1: the district council seats)');
+  const found = ((officeMap || {}).offices || []).find((o) => o.officeId === officeId);
+  if (!found) throw new Error('no office row for ' + officeId);
+  const district = 'D' + m[1];
+  return Object.assign({}, found, { agentDir: found.agentDir || 'civic-office-council-d' + m[1], district: found.district || district, n: m[1], hoods: getNeighborhoodsForDistricts(district) });
+}
+// The job sentence (the spec's, for D5; the district and its neighborhoods off lib/districtMap.js for any seat).
+function jobSentence(office) {
+  return 'You hold District ' + office.n + ' on the city council — ' + andList(office.hoods) + '. Your job is your district: what its people need, how it is ' +
+    'doing, and what the city builds and runs there. You bring motions for your district to the council floor and you cast a ballot on every motion ' +
+    'put to it; you answer for your district and your record when the Mayor, the council or the press ask. Your approval is your district\'s judgment of you.';
+}
+// The words her memory is searched on when nobody has asked her anything: her seat's own nouns, nothing picked out of the data.
+const memoryKey = (office) => 'District ' + office.n + ', ' + office.hoods.join(', ') + ', the city council';
+// How she is named to a worker she asks (workerAsk.askerLineFor takes the whole line from the caller).
+const askerLine = (office) => 'Councilmember ' + s(office.holder) + ', District ' + office.n;
+function systemTurn(who, office, memory) {
+  return [who.line, '', jobSentence(office) + ' ' + W.RECORD_DUTY]
+    .concat(memory.entries.length ? ['', 'From your own memory:', ...memory.entries.map((m) => '- (' + m.when + ') ' + m.text)] : []).join('\n');
+}
+// Who she is, alone: the system turn her weekday wake opens with (the floor opens a live seat with it).
+async function identity(officeId, officeMap, deps) {
+  const office = seatOffice(officeId, officeMap);
+  const who = await W.whoTheyAre(office.popid, deps);
+  const memory = await W.gatherMemory(office.popid, memoryKey(office), deps);
+  return systemTurn(who, office, memory);
+}
+
+// ---- the reads behind the blocks ----
+// The neighborhood map as it stands: the newest Cycle's rows (all of them when the tab carries no Cycle).
+function currentMap(rows) {
+  const cyc = rows.map((r) => Number(r.Cycle)).filter((x) => isFinite(x) && x > 0);
+  if (!cyc.length) return rows;
+  const maxC = Math.max(...cyc);
+  return rows.filter((r) => Number(r.Cycle) === maxC);
+}
+// child area -> parent hood off the map's own ChildAreas column (the slice's reader, rows only)
+function childToParent(mapRows) {
+  try { return require('./buildCivicOfficeSlice').childToParentFromAudit({ snapshots: { Neighborhood_Map: mapRows } }); } catch (e) { return {}; }
+}
+const foldWith = (c2p) => (h) => { const k = low(h); return (c2p && Object.prototype.hasOwnProperty.call(c2p, k) && c2p[k]) || s(h); };
+// Every move the city's offices filed, folded last-line-wins per moveId across the week files (as loadMoveLedgerFolded,
+// cron-civic-run.js): a status line (moveId, status, detail) carries no popid, so the fold comes before the pick.
+function foldedMoves(root) {
+  const dir = path.join(root, 'output', 'cron-civic', 'moves');
+  let files = []; try { files = fs.readdirSync(dir).filter((x) => /^moves_c\d+\.jsonl$/.test(x)); } catch (e) { return []; }
+  files.sort((a, b) => Number(a.match(/\d+/)[0]) - Number(b.match(/\d+/)[0]));
+  const byId = new Map();
+  for (const f of files) for (const m of readJsonlOrNull(path.join(dir, f)) || []) if (m && m.moveId) byId.set(m.moveId, Object.assign({}, byId.get(m.moveId), m));
+  return [...byId.values()];
+}
+
+// The harness for one seat's wake. opts: { officeId, cycle, officeMap, date?, gate?, deps? }
+//   gate: the seat's move-gate context (cron-civic-run.js seatGateContext): her open question and the floor's molds.
+// -> { office, system, user, memory, records, blocks, last, unreadable, floorOn }
+async function buildWake(opts) {
+  const o = opts || {};
+  const d = defaults(o.deps);
+  const office = seatOffice(o.officeId, o.officeMap);
+  const cycle = Number(o.cycle);
+  const date = o.date || new Date().toLocaleDateString('en-CA', { timeZone: 'America/Chicago' });
+  const gate = o.gate || {};
+  const who = await W.whoTheyAre(office.popid, o.deps);
+  const memory = await W.gatherMemory(office.popid, memoryKey(office), o.deps);
+  const cache = {};
+  const tab = (name) => (cache[name] = cache[name] || d.sheets.getSheetAsObjects(name));
+  const blocks = [], records = {}, unreadable = [];
+  const add = async (title, read) => {
+    let pack, whole;
+    try { const r = await read(); if (r == null) return; pack = typeof r === 'string' ? r : r.pack; whole = typeof r === 'string' ? r : r.whole; }
+    catch (e) { pack = whole = 'unavailable (' + ((e && e.message) || e) + ')'; }
+    if (/^(unavailable|unreadable)\b/.test(pack)) unreadable.push(title + ': ' + pack);
+    blocks.push({ title, text: pack });
+    records[title] = whole;
+  };
+  const prevMeta = d.readPrevMeta();
+  const prevIsLast = !!(prevMeta && Number(prevMeta.cycle) === cycle - 1);
+
+  // 1 her approval: the office ledger's row, last Cycle's off the dump before it, the engine's own line, the rule
+  await add('Your approval', async () => {
+    const row = (await tab('Civic_Office_Ledger')).find((r) => s(r.OfficeId) === office.officeId);
+    const prevRows = prevIsLast ? d.readPrev('Civic_Office_Ledger') : null;
+    const prow = prevRows && prevRows.find((r) => s(r.OfficeId) === office.officeId);
+    const rip = (await tab('Ripple_Ledger')).filter((r) => s(r.CauseType) === 'approval-shift' && s(r.CauseId) === office.officeId);
+    const now = rip.filter((r) => Number(r.Cycle) === cycle);
+    const lines = [
+      'Approval, Cycle ' + cycle + ': ' + (row && s(row.Approval) !== '' ? s(row.Approval) : 'not on the office ledger'),
+      'Approval, Cycle ' + (cycle - 1) + ': ' + (prow && s(prow.Approval) !== '' ? s(prow.Approval) : 'not on file'),
+      'The engine\'s line for Cycle ' + cycle + ': ' + (now.length ? now.map((r) => cell(r.CauseDetail) + ' (Magnitude ' + s(r.Magnitude) + ')').join(' / ') : 'none'),
+      APPROVAL_RULE,
+    ];
+    const hist = rip.slice().sort((a, b) => Number(b.Cycle) - Number(a.Cycle));
+    return { pack: lines.join('\n'), whole: lines.join('\n') + '\nThe engine\'s line, every Cycle on the ripple ledger:\n' +
+      (hist.length ? hist.map((r) => 'Cycle ' + s(r.Cycle) + ': ' + cell(r.CauseDetail) + ' (Magnitude ' + s(r.Magnitude) + ')').join('\n') : 'none') };
+  });
+
+  // 2 each hood of hers: its map row, every column, last Cycle's value beside each
+  let mapRows = [], c2p = {};
+  try { mapRows = currentMap(await tab('Neighborhood_Map')); c2p = childToParent(mapRows); } catch (e) { mapRows = null; }
+  const fold = foldWith(c2p);
+  const prevMap = d.readPrev('Neighborhood_Map');
+  for (const hood of office.hoods) {
+    const row = (mapRows || []).find((r) => low(r.Neighborhood) === low(hood));
+    await add(hood + ', Cycle ' + (row && s(row.Cycle) ? s(row.Cycle) : cycle), async () => {
+      if (mapRows === null) throw new Error('the neighborhood map could not be read');
+      if (!row) return 'no row for ' + hood + ' on the neighborhood map';
+      const prow = (prevMap || []).find((r) => low(r.Neighborhood) === low(hood) && (s(r.Cycle) ? Number(r.Cycle) === cycle - 1 : prevIsLast));
+      const lines = Object.keys(row).filter((k) => k).map((k) => k + ': ' + cell(row[k]) +
+        (prow && !['Neighborhood', 'Cycle', 'Timestamp'].includes(k) && k in prow ? ' (Cycle ' + (cycle - 1) + ': ' + cell(prow[k]) + ')' : ''));
+      return (prow ? '' : '(last Cycle\'s row is not on file)\n') + lines.join('\n');
+    });
+  }
+
+  // 3 its people: the demographics row per hood
+  await add('Its people', async () => {
+    const demo = await tab('Neighborhood_Demographics');
+    return office.hoods.map((h) => { const r = demo.find((x) => low(x.Neighborhood) === low(h)); return r ? fields(r) : 'Neighborhood: ' + h + '\nno row'; }).join('\n\n');
+  });
+
+  // 4 what her hoods' residents put on the record: every Reflection_Intake row by a resident who lives there (office
+  // holders and job dayparts out), this Cycle and the two before in the pack, every Cycle in the record, newest first
+  const officePops = new Set([...((o.officeMap || {}).offices || []), ...((o.officeMap || {}).projects || [])].map((x) => s(x.popid).toUpperCase()).filter(Boolean));
+  let intake = null, intakeIssue = null, ledger = null;
+  try { intake = await tab('Reflection_Intake'); } catch (e) { intakeIssue = 'Reflection_Intake could not be read: ' + e.message; }
+  try { ledger = d.ledgerRows(); } catch (e) { ledger = null; }
+  if (!intakeIssue && !ledger) intakeIssue = 'the citizen ledger snapshot could not be read, so no resident can be placed in a neighborhood';
+  const home = new Map(); (ledger || []).forEach((r) => home.set(s(r.POPID).toUpperCase(), { hood: fold(r.Neighborhood), name: s(r.Name) || [r.First, r.Last].filter(Boolean).join(' ') }));
+  const lo = cycle - REFLECTION_CYCLES + 1;
+  for (const hood of office.hoods) {
+    await add('What ' + hood + '\'s residents put on the record', async () => {
+      if (intakeIssue) return 'unreadable (' + intakeIssue + ')';
+      const mine = intake.map((r, i) => [r, i]).filter(([r]) => {
+        const pop = s(r.POPID).toUpperCase(), h = home.get(pop);
+        return pop && !officePops.has(pop) && !isJobDaypart(r.Daypart) && h && low(h.hood) === low(hood) && Number.isInteger(Number(r.Cycle)) && Number(r.Cycle) >= 1 && Number(r.Cycle) <= cycle;
+      }).sort((a, b) => Number(b[0].Cycle) - Number(a[0].Cycle) || a[1] - b[1]).map(([r]) => r);
+      const cols = (rs) => ['Cycle', 'Name', 'POPID'].concat(Object.keys(rs[0]).filter((k) => k && !['Cycle', 'POPID', 'Timestamp'].includes(k)));
+      const view = (rs) => W.table(rs.map((r) => Object.assign({}, r, { Name: home.get(s(r.POPID).toUpperCase()).name })), cols(rs));
+      const recent = mine.filter((r) => Number(r.Cycle) >= lo);
+      return { pack: recent.length ? view(recent) : 'none in Cycles ' + Math.max(1, lo) + '–' + cycle, whole: mine.length ? view(mine) : 'none' };
+    });
+  }
+
+  // 5 what the city runs in her district: the tracker's rows naming a hood of hers; the treasury's expenses filed to her district
+  const mineHood = (v) => s(v).split(/[,;]+/).map(s).filter(Boolean).some((h) => office.hoods.map(low).includes(low(fold(h))));
+  await add('What the city runs in your district', async () => {
+    const t = (await tab('Initiative_Tracker')).filter((r) => mineHood(r.AffectedNeighborhoods));
+    let spend;
+    try {
+      const x = (await tab('City_Treasury')).filter((r) => s(r.Entry).toUpperCase() === 'EXPENSE' && String(r.Note == null ? '' : r.Note).startsWith('D' + office.n + ' '));
+      spend = x.length ? W.table(x, ['Cycle', 'Entry', 'Amount', 'Counterparty', 'BalanceAfter', 'Note']) : 'none';
+    } catch (e) { spend = 'unavailable (' + e.message + ')'; }
+    return (t.length ? t.map((r) => fields(r)).join('\n\n') : 'no initiative on the city\'s tracker names ' + andList(office.hoods)) +
+      '\n\nThe city treasury\'s expenses filed to District ' + office.n + ':\n' + spend;
+  });
+
+  // 6 the council floor: with the molds on, the motions waiting a vote, each kind and the city's money; off, the eight
+  // categories and their bands
+  const molds = Object.prototype.hasOwnProperty.call(gate, 'moldCfg') ? gate.moldCfg : d.loadMolds();
+  const floorOn = !!(molds && molds.on && Object.keys(molds.molds || {}).length);
+  await add('The council floor', async () => {
+    const cm = require('../lib/civicMolds');
+    if (floorOn) {
+      const waiting = (await tab('Initiative_Tracker')).filter((r) => low(r.Type) === 'motion' && ['proposed', 'pending-vote'].includes(low(r.Status)));
+      let money = '';
+      try { money = cm.treasuryLine(await tab('City_Treasury'), waiting.reduce((a, r) => a + (molds.molds[low(r.Mold)] ? molds.molds[low(r.Mold)].cost : 0), 0)); } catch (e) { money = 'City treasury: unavailable (' + e.message + ')'; }
+      return ['Motions waiting on a vote:\n' + (waiting.length ? waiting.map((r) => fields(r)).join('\n\n') : 'none'),
+        'The kinds a motion is brought as (' + molds.votesNeeded + ' YES votes of nine pass a motion):\n' + Object.keys(molds.molds).map((k) => '- ' + cm.moldLine(k, molds.molds[k], molds.failFactor)).join('\n'),
+        money || 'City treasury: no balance on the treasury'].join('\n\n');
+    }
+    const { PROPOSAL_CATEGORIES, BUDGET_BANDS } = require('../lib/initiativePhaseContract');
+    return 'The categories a proposal is filed under, each with its budget band:\n' + Object.keys(PROPOSAL_CATEGORIES).map((k) =>
+      '- ' + k + ' — ' + PROPOSAL_CATEGORIES[k] + ': ' + (BUDGET_BANDS[k] ? cm.money(BUDGET_BANDS[k].min) + '–' + cm.money(BUDGET_BANDS[k].max) : 'no band')).join('\n');
+  });
+
+  // 7 Mara's question, only while one is open to her
+  const conf = (gate.confrontations || [])[0];
+  if (conf) await add('Mara\'s question to you', async () => W.askAndWhy(conf.sourceText) || s(conf.demand) || 'unreadable (the question\'s text is not on file)');
+
+  // 8 what she has done and said: her moves by POPID with each one's status, her ballots, her last statement
+  const last = W.lastReport(office.agentDir, date, { root: d.root });
+  await add('What you have done and said on the record', async () => {
+    const mv = foldedMoves(d.root).filter((m) => s(m.popid).toUpperCase() === s(office.popid).toUpperCase())
+      .sort((a, b) => Number(a.cycle) - Number(b.cycle) || s(a.at).localeCompare(s(b.at)));
+    const said = (p) => Object.entries(p || {}).filter(([k, v]) => k !== 'source' && v != null && s(v) !== '').map(([k, v]) => k + ': ' + cell(Array.isArray(v) ? v.join(', ') : v)).join('; ');
+    const moves = mv.map((m) => '- Cycle ' + s(m.cycle) + (m.date ? ' (' + m.date + ')' : '') + ', ' + s(m.type) + ': ' + said(m.payload) + ' — ' + (s(m.status) || 'pending') + (m.detail ? ' (' + cell(m.detail) + ')' : ''));
+    let ballots;
+    try {
+      ballots = [];
+      for (const r of await tab('Initiative_Tracker')) {
+        let b = null; try { b = s(r.Ballots) ? JSON.parse(s(r.Ballots)) : null; } catch (e) { b = null; }
+        if (b && typeof b === 'object' && b[office.officeId]) ballots.push('- ' + s(r.InitiativeID) + ' "' + s(r.Name) + '": ' + b[office.officeId] + ' (Status: ' + (s(r.Status) || 'blank') + ')');
+      }
+    } catch (e) { ballots = null; }
+    return ['Your moves:\n' + (moves.length ? moves.join('\n') : 'none yet'),
+      'Your ballots:\n' + (ballots === null ? 'unavailable (the tracker could not be read)' : ballots.length ? ballots.join('\n') : 'none yet'),
+      'Your last statement on the record' + (last ? ' (Cycle ' + last.cycle + '):\n' + last.statement : ':\nnone yet')].join('\n\n');
+  });
+
+  const task = 'Cycle ' + cycle + ', a working day in your seat. ' + W.ON_RECORD('statement');
+  const user = blocks.map((b) => b.title + ':\n' + b.text).concat([task]).join('\n\n');
+  return { office, system: systemTurn(who, office, memory), user, memory, records, blocks, last, unreadable: unreadable.concat((memory.failed || []).map((f) => 'memory: ' + f)), floorOn, task };
+}
+
+// ---- the tools: described; nothing says when to use one ----
+const fn = (name, description, properties, required) => ({ type: 'function', function: { name, description, parameters: { type: 'object', properties, required } } });
+const CHECKED = ' Checked when you file it: the reply is "filed", or why it was not.';
+const MOVE_TOOLS = new Set(['propose', 'answer', 'work', 'call_vote', 'renew']);
+// The gate context with this wake's accepted moves laid over the week's record (status pending): a second call-vote or
+// renewal on one row, or a second answer, is refused in one wake as the gate refuses it across wakes.
+function stagedGate(gate, office, accepted) {
+  const ledger = new Map(gate.moveLedger || []);
+  const answered = new Set(gate.answeredConfrontationIds || []);
+  (accepted || []).forEach((a, i) => {
+    ledger.set('staged:' + i, { moveId: 'filed this wake', type: a.type, agentDir: office.agentDir, status: 'pending', payload: a.payload });
+    if (a.type === 'answer') answered.add(a.payload.confrontationId);
+  });
+  return Object.assign({}, gate, { office, moveLedger: ledger, answeredConfrontationIds: answered });
+}
+// A probe amount inside a row's band, to ask the gate whether the row could be renewed at all.
+function renewBand(row) {
+  const { BUDGET_BANDS } = require('../lib/initiativePhaseContract');
+  return BUDGET_BANDS[low(row && row.PolicyDomain)] || null;
+}
+// validate: cron-civic-run.js validateDatawakeMoves (passed in: this file never loads the cron script).
+function moveTools(wake, gate, validate) {
+  const office = wake.office;
+  const base = stagedGate(gate, office, []);
+  const takes = (m) => validate([m], base).accepted.length > 0;
+  const molds = gate.moldCfg;
+  const floorOn = !!(molds && molds.on && Object.keys(molds.molds || {}).length);
+  const { PROPOSAL_CATEGORIES } = require('../lib/initiativePhaseContract');
+  const money = require('../lib/civicMolds').money;
+  const out = [];
+  const props = { title: { type: 'string' }, purpose: { type: 'string', description: 'what it is for, in your own words' },
+    category: { type: 'string', enum: floorOn ? Object.keys(molds.molds) : Object.keys(PROPOSAL_CATEGORIES) },
+    reach: { type: 'string', enum: ['hood', 'district'] },
+    hoods: { type: 'array', items: { type: 'string', enum: office.hoods }, description: 'with reach hood: the neighborhoods of yours it reaches' } };
+  if (!floorOn) props.budget = { type: 'string', description: 'a money string inside the category\'s band, as $12.5M' };
+  out.push(fn('propose', (floorOn
+    ? 'Bring a motion for your district to the council floor as one of the kinds (each kind\'s cost and effect is under The council floor), named and said in your own words; it reaches named neighborhoods of your district or the whole district. The nine seats vote on it.'
+    : 'File a proposal for your district under one category with a budget inside the category\'s band (the bands are under The council floor), named and said in your own words; it reaches named neighborhoods of your district or the whole district.') + CHECKED,
+  props, ['title', 'purpose', 'category', 'reach'].concat(floorOn ? [] : ['budget'])));
+  if ((gate.confrontations || []).length) out.push(fn('answer', 'Answer Mara Vance\'s question to you, on the record, in your own words.' + CHECKED, { text: { type: 'string' } }, ['text']));
+  const board = [...(gate.boardIds || [])].sort();
+  const work = board.filter((id) => takes({ type: 'work', initiativeId: id }));
+  if (work.length) out.push(fn('work', 'Put your office\'s work this week on one initiative on your board.' + CHECKED, { initiativeId: { type: 'string', enum: work } }, ['initiativeId']));
+  const call = board.filter((id) => takes({ type: 'call-vote', initiativeId: id }));
+  if (call.length) out.push(fn('call_vote', 'Send a proposed initiative with no vote scheduled, whose kind carries no petition rule, to the council\'s vote next Cycle. Once per initiative a week.' + CHECKED,
+    { initiativeId: { type: 'string', enum: call } }, ['initiativeId']));
+  const rows = gate.trackerRows || [];
+  const renew = board.map((id) => ({ id, band: renewBand(rows.find((r) => s(r.InitiativeID) === id)) }))
+    .filter((x) => x.band && takes({ type: 'renew', initiativeId: x.id, amount: '$' + x.band.min }));
+  if (renew.length) out.push(fn('renew', 'Ask the council to re-fund a running program on your board that is running low or ran dry; the council votes next week and the money lands the week after. ' +
+    'The amount is inside the row\'s band: ' + renew.map((x) => x.id + ' ' + money(x.band.min) + '–' + money(x.band.max)).join('; ') + '.' + CHECKED,
+  { initiativeId: { type: 'string', enum: renew.map((x) => x.id) }, amount: { type: 'string', description: 'a money string, as $4M' } }, ['initiativeId', 'amount']));
+  return out;
+}
+// opts: { validate, askTool } — askTool: workerAsk.askWorkerTool({ seat: true }) (passed in: it reads the office map and profiles)
+function toolsFor(wake, gate, opts) {
+  const o = opts || {};
+  return W.TOOLS.concat(W.LEAN_TOOLS(Object.keys(wake.records || {})), o.askTool ? [o.askTool] : [], moveTools(wake, gate || {}, o.validate));
+}
+// A move tool's call as the gate's move.
+function moveFrom(name, input, gate) {
+  const i = input || {};
+  if (name === 'propose') {
+    const m = { type: 'propose', title: i.title, purpose: i.purpose, category: i.category, reach: i.reach };
+    if (i.hoods != null) m.hoods = i.hoods;
+    if (i.budget != null) m.budget = i.budget;
+    return m;
+  }
+  if (name === 'answer') return { type: 'answer', confrontationId: ((gate.confrontations || [])[0] || {}).id, text: i.text };
+  if (name === 'call_vote') return { type: 'call-vote', initiativeId: i.initiativeId };
+  if (name === 'renew') return { type: 'renew', initiativeId: i.initiativeId, amount: i.amount };
+  return { type: 'work', initiativeId: i.initiativeId };
+}
+// The seat's executor. o: { office, gate, validate, readExec(name, input), ask: { run(input) } }. A move is checked against
+// the gate when called and its verdict returned at once; an accepted one is STAGED (state.accepted) and written by the
+// caller after the loop. One executor per attempt: a retry starts with nothing staged.
+function seatExecutor(o) {
+  const state = { reads: 0, moves: 0, accepted: [], rejected: [] };
+  const exec = async (name, input) => {
+    if (MOVE_TOOLS.has(name)) {
+      if (state.moves >= MOVES_PER_WAKE) return MOVES_SPENT;
+      state.moves++;
+      const move = moveFrom(name, input, o.gate);
+      const v = o.validate([move], stagedGate(o.gate, o.office, state.accepted));
+      if (v.accepted.length) { state.accepted.push(v.accepted[0]); return 'filed'; }
+      const r = v.rejected[0] || { move, reason: 'not filed' };
+      state.rejected.push(r);
+      return 'not filed: ' + r.reason;
+    }
+    if (state.reads >= READS_PER_WAKE) return READS_SPENT;
+    state.reads++;
+    if (name === 'ask_worker') return o.ask ? o.ask.run(input || {}) : 'unknown tool ' + name;
+    return o.readExec(name, input || {});
+  };
+  return { exec, state };
+}
+
+module.exports = { SEAT_LIVE, isSeatLive, SEAT_RE, CHALLENGER_NAMED_BELOW, SEAT_LOST_BELOW, APPROVAL_RULE, READS_PER_WAKE, MOVES_PER_WAKE, LOOP_CALLS,
+  READS_SPENT, MOVES_SPENT, LATE_CALL, REFLECTION_CYCLES, MOVE_TOOLS, seatOffice, jobSentence, memoryKey, askerLine, identity, buildWake, foldedMoves,
+  stagedGate, moveTools, toolsFor, moveFrom, seatExecutor };

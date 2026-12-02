@@ -211,7 +211,11 @@ async function run(opts) {
     if (call.tries >= MAX_TRIES) { log(seat.officeId + ': ' + MAX_TRIES + ' calls failed — not asked again this Cycle'); return; }
     call.tries++; asked++;
     try {
-      const system = civic.readPersonaDir ? civic.readPersonaDir(seat.agentDir) : '';
+      // pipeline.110 Task 11: a seat on the seat template opens as itself off the sheet (its weekday system turn);
+      // every other seat, with SEAT_LIVE empty all nine, opens on its persona files as before
+      const sw = opts.seatWake || require('./seatWake');
+      const system = sw.isSeatLive(seat.officeId) ? await sw.identity(seat.officeId, officeMap, opts.seatDeps)
+        : civic.readPersonaDir ? civic.readPersonaDir(seat.agentDir) : '';
       const user = ballotPrompt(seat, need, moldCfg, districtNumberLines(civicSeat.districtHoods(seat.district), curMap), moneyLine);
       if (opts.promptDump && !fs.existsSync(opts.promptDump)) fs.writeFileSync(opts.promptDump, '=== to ' + seat.officeId + ' (' + seat.model + ') — after the seat\'s own persona files ===\n\n' + user + '\n');
       const res = await (opts.callModel || civic.callOpenRouter)(seat.model, system, user);

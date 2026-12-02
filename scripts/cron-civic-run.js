@@ -62,6 +62,7 @@ const { getDistrictForNeighborhood } = require('../lib/districtMap');
 const getCurrentCycle = require('../lib/getCurrentCycle');
 const officeWall = require('./officeWall');
 const workerWake = require('./workerWake');   // pipeline.110 Task 10 — the worker template
+const seatWake = require('./seatWake');   // pipeline.110 Task 11 — the seat template (SEAT_LIVE empty: inert)
 const trackerSnapshot = require('./initiativeTrackerSnapshot');
 const { buildPack, writePack, childToParentFromAudit, foldHood, gamePromptView } = require('./buildCivicOfficeSlice');
 const { readBriefEvidence, promptBrief, filterEvidenceDependentMoves } = require('./civicBrief');
@@ -3228,11 +3229,20 @@ function appendMoveLedger(root, cycle, lines) {
   return file;
 }
 
-function moveLedgerLines(office, cycle, date, mv) {
+// opts.perMoveIds (the seat template, pipeline.110 Task 11 — a seat may file up to three moves a wake): each accepted
+// non-answer move its own id, the first the base id and the 2nd+ base:<n>. Unset: one base id, as before.
+function moveLedgerLines(office, cycle, date, mv, opts) {
   const moveId = 'MV-' + cycle + '-' + office.agentDir + '-' + date;
   const at = new Date().toISOString();
+  let nth = 0;
+  const idFor = (m) => {
+    if (m.type === 'answer') return moveId + ':answer:' + m.payload.confrontationId;
+    if (!(opts && opts.perMoveIds)) return moveId;
+    nth++;
+    return nth === 1 ? moveId : moveId + ':' + nth;
+  };
   const lines = mv.accepted.map(m => ({
-    moveId: m.type === 'answer' ? moveId + ':answer:' + m.payload.confrontationId : moveId,
+    moveId: idFor(m),
     cycle: Number(cycle), date, agentDir: office.agentDir, popid: office.popid || null,
     type: m.type, payload: m.payload, status: 'pending', at,
   }));
@@ -3867,6 +3877,135 @@ async function runWorkerDatawake(duty, o) {
   return { office: office.agentDir, ok: true, dutyKind: duty.dutyKind, eventKeys: duty.eventKeys, out: path.relative(ROOT, outPath) };
 }
 
+// ---------------------------------------------------------------------------
+// pipeline.110 Task 11, cut 1 — a council seat's work wake on the seat template (scripts/seatWake.js; spec
+// output/engine-sheet/2026-12-01-t11/d5-seat-build-spec.md). Only a seat in seatWake.SEAT_LIVE takes this path; the
+// list ships empty, so every office routes as before.
+// ---------------------------------------------------------------------------
+// Which wake an office gets on a weekday: 'seat' (a live elected seat on the seat template), 'worker' (an office with a
+// worker fill), or 'legacy' (the seat pack and persona files). All three runDatawake branches route through this.
+function datawakeRoute(officeId) {
+  if (DATAWAKE_SEAT.test(String(officeId || '')) && seatWake.isSeatLive(officeId)) return 'seat';
+  if (workerTemplateOn(officeId)) return 'worker';
+  return 'legacy';
+}
+
+// The seat's move-gate context: exactly what runDatawake builds for a seat (board ids, child map, molds off the dump,
+// geography issue, confrontations + answered ids + evidence flag, tracker beat rows, the week's folded ledger, petition
+// loader). The board, the geography issue and the confrontations come from buildGameBlocks — the reader pack.game is
+// made of — so the seat's gate verdicts are the legacy path's by construction. None of its text reaches her prompt.
+function seatGateContext({ office, cycle, root, audit, officeMap }) {
+  const slice = require('./buildCivicOfficeSlice');
+  const r = root || ROOT;
+  const game = slice.buildGameBlocks({ root: r, cycle, office, officeMap, hoods: slice.turfHoods(office), audit });
+  const conf = game.confrontations || {};
+  return {
+    office,
+    moldCfg: require('../lib/civicMolds').loadMoldsFromBeats(r),
+    boardIds: new Set(game.boardIds || []),
+    childToParent: game.geographyIssue ? {} : childToParentFromAudit(audit),
+    geographyIssue: game.geographyIssue,
+    cycle: Number(cycle),
+    confrontations: conf.open || [],
+    answeredConfrontationIds: new Set(conf.answeredIds || []),
+    answerEvidenceAvailable: conf.available === true,
+    civic47Pilot: false,
+    trackerRows: trackerBeatRows(r) || [],
+    moveLedger: loadMoveLedgerFolded(r, cycle),
+    loadPetitionData: () => require('./civicPetitions').loadLocalData({ root: r, cycle: Number(cycle) }),
+  };
+}
+
+// As runWorkerDatawake (model chain, finish verdict, figures-not-handed logged, --no-write prints and saves nothing),
+// plus: moves are tools checked when called and written after the loop, one id per move; the record is template seat/1.
+// o: { cycle, date, officeMap, audit, noWrite, deps? } — deps (tests): root, dw, gate, wakeDeps, askTool, ask,
+//    readExec, recordPosition, queueJobStatement, log.
+async function runSeatDatawake(duty, o) {
+  const d = o.deps || {};
+  const root = d.root || ROOT;
+  const say = d.log || log;
+  const office = duty.office;
+  const cycle = Number(o.cycle);
+  const dw = d.dw || require('./cron-desk-writer');
+  const gate = d.gate || seatGateContext({ office, cycle, root, audit: o.audit, officeMap: o.officeMap });
+  const w = await seatWake.buildWake({ officeId: office.officeId, cycle, officeMap: o.officeMap, date: o.date, gate, deps: d.wakeDeps });
+  const askTool = d.askTool || require('./workerAsk').askWorkerTool({ seat: true });
+  const toolset = seatWake.toolsFor(w, gate, { validate: validateDatawakeMoves, askTool });
+  say('seat wake ' + office.agentDir + ': system ' + w.system.length + ' / user ' + w.user.length + ' chars; memory ' + w.memory.entries.length +
+    '; records ' + Object.keys(w.records).length + '; tools ' + toolset.length + (w.unreadable.length ? '; unreadable: ' + w.unreadable.join(' | ') : ''));
+  const chain = modelChainFor(office.model || 'deepseek/deepseek-v4.1-flash-1017');
+  let r = null, answeredModel = null, ex = null;
+  chainLoop:
+  for (let mi = 0; mi < chain.length; mi++) {
+    const active = chain[mi];
+    if (mi > 0) say(office.agentDir + ' falling back to ' + active + ' (after ' + chain[mi - 1] + ')');
+    for (let attempt = 1; attempt <= 2; attempt++) {
+      // a fresh executor each attempt: a move staged by a failed attempt never carries over
+      ex = seatWake.seatExecutor({ office: w.office, gate, validate: validateDatawakeMoves,
+        readExec: d.readExec || workerWake.toolExecutor({ popid: office.popid, cycle, stage: { patrol: [] }, records: w.records, deps: d.wakeDeps, dw }),
+        ask: d.ask || require('./workerAsk').askExecutor({ line: seatWake.askerLine(w.office) }, cycle, say) });
+      let got;
+      try {
+        got = await dw.openRouterToolLoop({ model: active, system: w.system, user: w.user, toolset, exec: ex.exec,
+          maxToolCalls: seatWake.LOOP_CALLS, timeoutMs: 180000, keepResults: true, answerLateToolCalls: seatWake.LATE_CALL, ...workerCallSettings(active) });
+      } catch (e) {
+        say(office.agentDir + ' ' + active + ' attempt ' + attempt + ' call failed: ' + e.message);
+        if (attempt < 2) { await sleep(2000 * attempt); continue; }
+        break;
+      }
+      const verdict = workerReplyVerdict(got);
+      if (verdict === 'statement') { r = got; answeredModel = active; break chainLoop; }
+      say(office.agentDir + ' ' + active + ' attempt ' + attempt + ': ' + verdict);
+      if (attempt === 2) throw new Error('model reply unavailable after retry (' + (got.finishReason || 'empty') + ')');
+    }
+  }
+  if (!r) throw new Error('model reply unavailable after trying ' + chain.length + ' model(s): ' + chain.join(', '));
+  const statement = String(r.text).trim();
+  let loose = [];
+  try { loose = [...ungroundedNumbers(w.system + '\n' + w.user + '\n' + r.trace.map(t => t.result || '').join('\n'), [statement], { cycle })]; } catch (_) { loose = []; }
+  if (loose.length) say(office.agentDir + ' figures not in what was handed or read (logged, not gated): ' + loose.join(', '));
+  const mv = { accepted: ex.state.accepted, rejected: ex.state.rejected };
+  for (const rj of mv.rejected) say('[datawake] MOVE REJECTED ' + office.agentDir + ' — ' + rj.reason + ' :: ' + JSON.stringify(rj.move).slice(0, 160));
+  for (const accepted of mv.accepted) say('[datawake] MOVE ' + office.agentDir + ' — ' + accepted.type + ' ' + JSON.stringify(accepted.payload).slice(0, 120));
+  const rec = datawakeRecord({ office, cycle, date: o.date, answeredModel, j: { statement, numberMoved: null }, mv,
+    usage: { prompt_tokens: r.usageIn, completion_tokens: r.usageOut, cost: r.billedUsd } });
+  rec.template = 'seat/1';
+  // a worker's answer is kept whole on her record; every other read by its size
+  rec.toolTrace = r.trace.map(t => Object.assign({ tool: t.tool, input: t.input, resultChars: t.resultChars }, t.tool === 'ask_worker' ? { result: t.result } : {}));
+  rec.memory = { searchedOn: w.memory.key, entries: w.memory.entries.length, fromSearch: w.memory.fromSearch, newest: w.memory.newest, failed: w.memory.failed || [] };
+  rec.unreadable = w.unreadable;
+  rec.figuresNotHanded = loose;
+  rec.finishReason = r.finishReason || null;
+  rec.dutyKind = duty.dutyKind;
+  rec.eventKeys = duty.eventKeys;
+  rec.decisionSchema = 'legacy';
+  if (o.noWrite) {
+    console.log('\n--- ' + office.holder + ', ' + office.title + ' (' + answeredModel + ') — NO-WRITE: nothing saved ---');
+    console.log('tools: ' + (rec.toolTrace.length ? rec.toolTrace.map(t => t.tool + '(' + JSON.stringify(t.input) + ')').join('; ') : 'none'));
+    console.log('moves: ' + (mv.accepted.length ? JSON.stringify(mv.accepted) : 'none') + (mv.rejected.length ? ' / rejected ' + JSON.stringify(mv.rejected) : ''));
+    console.log('figures not handed or read: ' + (loose.length ? loose.join(', ') : 'none'));
+    console.log('\n' + statement + '\n');
+    return { office: office.agentDir, ok: true, noWrite: true, record: rec, wake: w };
+  }
+  const dir = path.join(root, 'output', 'cron-civic', 'datawake');
+  fs.mkdirSync(dir, { recursive: true });
+  const outPath = path.join(dir, office.agentDir + '_' + o.date + '.json');
+  const ledgerFile = appendMoveLedger(root, cycle, moveLedgerLines(office, cycle, o.date, mv, { perMoveIds: true }));
+  fs.writeFileSync(outPath, JSON.stringify(rec, null, 2));
+  if (ledgerFile && (mv.accepted.length || mv.rejected.length)) say('move ledger ← ' + mv.accepted.length + ' accepted / ' + mv.rejected.length + ' rejected (' + path.relative(root, ledgerFile) + ')');
+  // her statement to her page whole, as the worker's; then the working-day term reads her (M16)
+  try {
+    rec.positionWall = await (d.recordPosition || officeWall.recordPosition)(rec.popid, statement, {
+      cycle: rec.cycle, key: 'datawake-' + o.date, kind: 'datawake', office: rec.agentDir, holder: rec.holder, maxChars: 12000 });
+    if (rec.positionWall.recorded) say('position-wall datawake ' + rec.holder + ' → ' + rec.popid);
+    else if (rec.positionWall.error) say('position-wall datawake skip: ' + rec.positionWall.error);
+    if (rec.positionWall.recorded === true) (d.queueJobStatement || queueJobStatement)(rec.popid, rec.cycle, 'CIVIC', statement, 'seat ' + rec.agentDir);
+  } catch (e) { rec.positionWall = { recorded: false, error: e.message }; say('position-wall datawake failed: ' + e.message); }
+  fs.writeFileSync(outPath, JSON.stringify(rec, null, 2));
+  console.log('  [✓] ' + office.agentDir + ' — "' + statement.replace(/\s+/g, ' ').slice(0, 80) + '"');
+  return { office: office.agentDir, ok: true, dutyKind: duty.dutyKind, eventKeys: duty.eventKeys, out: path.relative(root, outPath) };
+}
+
 async function runDatawake() {
   const cycle = arg('--cycle', null) || detectCycle();
   const date = arg('--date', new Date().toLocaleDateString('en-CA', { timeZone: 'America/Chicago' }) /* Central, as the crons date (pipeline.121) */);
@@ -3929,6 +4068,16 @@ async function runDatawake() {
 
   if (process.argv.includes('--dry-run')) {
     for (const { office } of rotaEntries) {
+      if (datawakeRoute(office.officeId) === 'seat') {
+        const gate = seatGateContext({ office, cycle: Number(cycle), root: ROOT, audit, officeMap });
+        const w = await seatWake.buildWake({ officeId: office.officeId, cycle: Number(cycle), officeMap, date, gate });
+        log('DRY ' + office.agentDir + ' holder=' + office.holder + ' template=seat/1 systemChars=' + w.system.length + ' userChars=' + w.user.length +
+          ' memory=' + w.memory.entries.length + ' records=' + Object.keys(w.records).length + ' tools=' +
+          seatWake.toolsFor(w, gate, { validate: validateDatawakeMoves, askTool: require('./workerAsk').askWorkerTool({ seat: true }) }).length +
+          ' board=' + gate.boardIds.size + (gate.confrontations.length ? ' confrontation=' + gate.confrontations[0].id : '') + ' last=' + (w.last ? w.last.date : 'none') +
+          (w.unreadable.length ? ' unreadable=' + w.unreadable.length : ''));
+        continue;
+      }
       if (workerTemplateOn(office.officeId)) {
         const w = await workerWake.buildWake({ officeId: office.officeId, cycle: Number(cycle), officeMap, date });
         log('DRY ' + office.agentDir + ' holder=' + office.holder + ' template=' + (w.lean ? 'worker/2' : 'worker/1') + ' systemChars=' + w.system.length + ' userChars=' + w.user.length +
@@ -3958,6 +4107,7 @@ async function runDatawake() {
   // file. Built for the worker template; a seat's wake has no such mode yet (civic.49 Task 9).
   if (process.argv.includes('--no-write')) {
     for (const duty of rotaEntries) {
+      if (datawakeRoute(duty.office.officeId) === 'seat') { await runSeatDatawake(duty, { cycle, date, officeMap, audit, noWrite: true }); continue; }
       if (!workerTemplateOn(duty.office.officeId)) throw new Error('--no-write is unavailable for an office with no worker fill (' + duty.office.agentDir + ')');
       await runWorkerDatawake(duty, { cycle, date, officeMap, noWrite: true });
     }
@@ -3970,6 +4120,10 @@ async function runDatawake() {
   for (const duty of rotaEntries) {
     const office = duty.office;
     try {
+      if (datawakeRoute(office.officeId) === 'seat') {
+        results.push(await runSeatDatawake(duty, { cycle, date, officeMap, audit, noWrite: false }));
+        continue;
+      }
       if (workerTemplateOn(office.officeId)) {
         results.push(await runWorkerDatawake(duty, { cycle, date, officeMap, noWrite: false }));
         continue;
@@ -4834,7 +4988,7 @@ module.exports = { callOpenRouter, readPersonaDir,   // civic.51 — the floor a
   workerReplyVerdict, workerCallSettings, modelChainFor, FALLBACK_MODELS, sentimentWord, crimeWord, retailWord, ailmentPerception, isOneWeekDecay, constituentTopic, cleanLines, parseApprovalTable, parseHoodTable, outputContract, datawakeUserPrompt, datawakeStatementText, districtPackRef, weekCarryBlock, spliceWeekCarry, loadWeekCarry, hearingHasPhase, noPhaseCheck, prepTargetDirForHood, validateVoiceJson, ungroundedNumbers, statementNumberCheck, composeChecks,
   civicDutyDay,
   // pipeline.110 Task 11 — the rotas, exported for scripts/seatWake.inert.test.js
-  datawakeRota, workerRota,
+  datawakeRota, workerRota, datawakeRoute, seatGateContext, runSeatDatawake,
   // civic.38 Task 1 — closed move set (exported for scripts/cron-civic-game.test.js)
   MOVE_TYPES, validateDatawakeMoves, runWorkerDatawake, runTickAndRefresh, hoodAuthorityReason, appendMoveLedger, moveLedgerLines, datawakeRecord,
   // civic.38 Task 2 — move ledger fold (Sunday close)

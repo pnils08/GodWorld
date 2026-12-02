@@ -1,0 +1,441 @@
+'use strict';
+// pipeline.110 Task 11, cut 1 — the seat template (scripts/seatWake.js) and its runner (cron-civic-run.js runSeatDatawake).
+// Spec: output/engine-sheet/2026-12-01-t11/d5-seat-build-spec.md. Synthetic fixtures only: no sheet, page or model is called.
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const os = require('node:os');
+const path = require('node:path');
+const sw = require('./seatWake');
+const civ = require('./cron-civic-run');
+const ww = require('./workerWake');
+
+const D5 = { officeId: 'COUNCIL-D5', title: 'City Council District 5', holder: 'Janae Rivers', popid: 'POP-00043', district: 'D5', faction: 'OPP', agentDir: 'civic-office-council-d5', model: 'm' };
+const OFFICE_MAP = { offices: [D5, { officeId: 'CHIEF-POLICE', popid: 'POP-00136', holder: 'Rafael Montez', title: 'Police Chief', agentDir: 'civic-office-police-chief' }], projects: [] };
+const JOB_D5 = 'You hold District 5 on the city council — East Oakland. Your job is your district: what its people need, how it is doing, and what the city builds and runs there. You bring motions for your district to the council floor and you cast a ballot on every motion put to it; you answer for your district and your record when the Mayor, the council or the press ask. Your approval is your district\'s judgment of you.';
+
+const TABS = {
+  Civic_Office_Ledger: [{ OfficeId: 'COUNCIL-D5', Holder: 'Janae Rivers', Faction: 'OPP', Approval: '58' }, { OfficeId: 'COUNCIL-D1', Approval: '95' }],
+  Ripple_Ledger: [
+    { Cycle: '117', CauseType: 'approval-shift', CauseId: 'COUNCIL-D5', CauseDetail: 'INIT-003 stalled in East Oakland; sentiment down', Magnitude: '-2' },
+    { Cycle: '116', CauseType: 'approval-shift', CauseId: 'COUNCIL-D5', CauseDetail: 'an older line', Magnitude: '1' },
+    { Cycle: '117', CauseType: 'approval-shift', CauseId: 'COUNCIL-D1', CauseDetail: 'not hers', Magnitude: '3' },
+    { Cycle: '117', CauseType: 'initiative', CauseId: 'COUNCIL-D5', CauseDetail: 'not an approval line', Magnitude: '0' }],
+  Neighborhood_Map: [
+    { Cycle: '117', Neighborhood: 'East Oakland', Sentiment: '0.2', RetailVitality: '5.1', ChildAreas: 'Elmhurst, Coliseum', District: 'D5' },
+    { Cycle: '117', Neighborhood: 'Fruitvale', Sentiment: '0.4', RetailVitality: '6', ChildAreas: '', District: 'D3' }],
+  Neighborhood_Demographics: [{ Neighborhood: 'East Oakland', Students: '486', Adults: '1563', Seniors: '333' }, { Neighborhood: 'Fruitvale', Adults: '9' }],
+  Reflection_Intake: [
+    { Timestamp: 't', POPID: 'POP-00900', Cycle: '117', Daypart: 'evening', Tag: 'Civic', ReflectionExcerpt: 'The bus never comes.', Affect: 'Frustrated' },
+    { Timestamp: 't', POPID: 'POP-00901', Cycle: '116', Daypart: 'midday', Tag: 'Neighborhood', ReflectionExcerpt: 'Elmhurst block party was good.', Affect: 'Warm' },
+    { Timestamp: 't', POPID: 'POP-00900', Cycle: '112', Daypart: 'evening', Tag: 'Civic', ReflectionExcerpt: 'an old one', Affect: 'Flat' },
+    { Timestamp: 't', POPID: 'POP-00902', Cycle: '117', Daypart: 'evening', Tag: 'Civic', ReflectionExcerpt: 'Fruitvale words', Affect: 'Flat' },
+    { Timestamp: 't', POPID: 'POP-00043', Cycle: '117', Daypart: 'evening', Tag: 'Civic', ReflectionExcerpt: 'her own words', Affect: 'Flat' },
+    { Timestamp: 't', POPID: 'POP-00903', Cycle: '117', Daypart: 'CIVIC', Tag: 'Civic', ReflectionExcerpt: 'a job statement', Affect: 'Flat' }],
+  Initiative_Tracker: [
+    { InitiativeID: 'INIT-003', Name: 'East Oakland Transit Loop', Type: 'vote', Status: 'passed', AffectedNeighborhoods: 'East Oakland, Fruitvale', PolicyDomain: 'transit', Notes: '' },
+    { InitiativeID: 'INIT-004', Name: 'Elsewhere', Status: 'passed', AffectedNeighborhoods: 'Temescal' },
+    { InitiativeID: 'INIT-020', Name: 'Coliseum Night Market', Type: 'motion', Status: 'pending-vote', Mold: 'event', AffectedNeighborhoods: 'Coliseum', Ballots: '{"COUNCIL-D5":"YES","COUNCIL-D1":"NO"}' },
+    { InitiativeID: 'INIT-021', Name: 'Old Park', Type: 'motion', Status: 'passed', Mold: 'park', AffectedNeighborhoods: 'Dimond', Ballots: '{"COUNCIL-D5":"NO"}' }],
+  City_Treasury: [
+    { Cycle: '117', Entry: 'REVENUE', Amount: '5000000', Counterparty: 'WEEKLY-ALLOCATION', BalanceAfter: '136753831', Note: 'weekly budget allocation' },
+    { Cycle: '117', Entry: 'EXPENSE', Amount: '250000', Counterparty: 'INIT-003', BalanceAfter: '136503831', Note: 'D5 transit loop disbursement' },
+    { Cycle: '117', Entry: 'EXPENSE', Amount: '1', Counterparty: 'x', BalanceAfter: '136503830', Note: 'D50 not hers' }],
+};
+const LEDGER = [
+  { POPID: 'POP-00900', Name: 'Ada Reyes', Neighborhood: 'East Oakland' },
+  { POPID: 'POP-00901', Name: 'Ben Ortiz', Neighborhood: 'Elmhurst' },
+  { POPID: 'POP-00902', Name: 'Cy Lam', Neighborhood: 'Fruitvale' },
+  { POPID: 'POP-00043', Name: 'Janae Rivers', Neighborhood: 'East Oakland' },
+  { POPID: 'POP-00903', Name: 'Dee Job', Neighborhood: 'East Oakland' }];
+const doc = (cycle, type, content) => ({ content, metadata: { cycle, type } });
+
+function workspace(fn) {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'seat-wake-'));
+  const clean = () => fs.rmSync(root, { recursive: true, force: true });
+  fs.mkdirSync(path.join(root, 'output', 'cron-civic', 'moves'), { recursive: true });
+  fs.mkdirSync(path.join(root, 'output', 'cron-civic', 'datawake'), { recursive: true });
+  let out;
+  try { out = fn(root); } catch (e) { clean(); throw e; }
+  if (out && typeof out.then === 'function') return out.finally(clean);
+  clean();
+  return out;
+}
+function deps(root, over) {
+  return Object.assign({
+    root,
+    sheets: { getSheetAsObjects: async (tab) => (TABS[tab] || []).map((r) => Object.assign({}, r)) },
+    page: { searchPage_: async () => ({ results: [doc(116, 'reflection', 'The loop matters to East Oakland.')] }), recentPage_: async () => ({ results: [] }) },
+    wp: { buildPool: async () => [{ popId: 'POP-00043', first: 'Janae', last: 'Rivers', cur: {} }],
+      loadOfficeHolders: async () => ({ byPop: { 'POP-00043': { title: 'City Council District 5' } } }),
+      identityLine: (c) => 'You are ' + c.first + ' ' + c.last + '. You hold the office of ' + c.office.title + '.' },
+    dials: { disposition: () => 'steady' },
+    readPrev: (tab) => (tab === 'Civic_Office_Ledger' ? [{ OfficeId: 'COUNCIL-D5', Approval: '60' }]
+      : tab === 'Neighborhood_Map' ? [{ Cycle: '116', Neighborhood: 'East Oakland', Sentiment: '0.3', RetailVitality: '5.0', ChildAreas: 'Elmhurst, Coliseum', District: 'D5' }] : null),
+    readPrevMeta: () => ({ cycle: 116 }),
+    ledgerRows: LEDGER,
+    loadMolds: () => null,
+  }, over || {});
+}
+const MOLDS = { on: true, failFactor: -0.5, votesNeeded: 5, floorCycles: 2, molds: { event: { cost: 2000000, run: 2, effects: { sentiment: 0.02 } }, park: { cost: 5000000, run: 6, effects: { publicSpaces: 0.05 } } } };
+const CONF = { id: 'CONF-116-civic-office-council-d5', cycle: 116, agentDir: 'civic-office-council-d5', demand: 'x — fallback',
+  sourceText: '## Janae Rivers — District 5\n**Agent:** .claude/agents/civic-office-council-d5/\n- **Address:** What is the plan for the loop?\n- **Why:** It stalled.' };
+function gate(over) {
+  return Object.assign({ office: D5, moldCfg: null, boardIds: new Set(['INIT-003']), childToParent: {}, geographyIssue: null, cycle: 117, confrontations: [],
+    answeredConfrontationIds: new Set(), answerEvidenceAvailable: true, civic47Pilot: false, trackerRows: [], moveLedger: null, loadPetitionData: () => ({}) }, over || {});
+}
+
+test('the approval lines mirror the engine\'s (updateCivicApprovalRatings.js): the test fails when they part', () => {
+  const src = fs.readFileSync(path.join(__dirname, '..', 'phase05-citizens', 'updateCivicApprovalRatings.js'), 'utf8');
+  assert.equal(Number((src.match(/var CHALLENGER_NAMED_BELOW_\s*=\s*(\d+)/) || [])[1]), sw.CHALLENGER_NAMED_BELOW);
+  assert.equal(Number((src.match(/var SEAT_LOST_BELOW_\s*=\s*(\d+)/) || [])[1]), sw.SEAT_LOST_BELOW);
+  assert.equal(sw.APPROVAL_RULE, 'A challenger is named below 40; below 30 the challenger takes the seat.');
+});
+
+test('the job sentence for District 5, word for word; the hoods come off lib/districtMap.js', () => {
+  assert.equal(sw.jobSentence(sw.seatOffice('COUNCIL-D5', OFFICE_MAP)), JOB_D5);
+  const d2 = sw.seatOffice('COUNCIL-D2', { offices: [{ officeId: 'COUNCIL-D2', holder: 'Leonard Tran', district: 'D2', agentDir: 'civic-office-council-d2' }] });
+  assert.match(sw.jobSentence(d2), /^You hold District 2 on the city council — Downtown, Chinatown, Jack London and Baylight District\. /);
+  assert.equal(sw.askerLine(sw.seatOffice('COUNCIL-D5', OFFICE_MAP)), 'Councilmember Janae Rivers, District 5');
+  assert.throws(() => sw.seatOffice('MAYOR-01', OFFICE_MAP), /no seat template/);
+  assert.throws(() => sw.seatOffice('CHIEF-POLICE', OFFICE_MAP), /no seat template/);
+});
+
+test('the wake: sheet line, blank, job + record duty, memory — no persona, faction or tone; the blocks in the spec\'s order; the task last', async () => workspace(async (root) => {
+  const w = await sw.buildWake({ officeId: 'COUNCIL-D5', cycle: 117, officeMap: OFFICE_MAP, date: '2026-12-01', gate: gate(), deps: deps(root) });
+  const sys = w.system.split('\n');
+  assert.equal(sys[0], 'You are Janae Rivers. You hold the office of City Council District 5. Your temperament: steady.');
+  assert.equal(sys[1], '');
+  assert.equal(sys[2], JOB_D5 + ' ' + ww.RECORD_DUTY);
+  assert.equal(sys[4], 'From your own memory:');
+  assert.ok(!/OPP|Progressive|faction|persona|IDENTITY/i.test(w.system));
+  assert.deepEqual(w.blocks.map((b) => b.title), ['Your approval', 'East Oakland, Cycle 117', 'Its people', 'What East Oakland\'s residents put on the record',
+    'What the city runs in your district', 'The council floor', 'What you have done and said on the record']);
+  assert.ok(w.user.endsWith('\n\nCycle 117, a working day in your seat. Your reply goes on the record as your statement, exactly as you give it.'));
+  // every block is a record she can open whole
+  assert.deepEqual(Object.keys(w.records), w.blocks.map((b) => b.title));
+  assert.ok(!/OPP|vote YES|you should|consider/i.test(w.user));
+}));
+
+test('block 1, your approval: the ledger row, last Cycle off the dump before it, the engine\'s own line, the rule; the record every Cycle', async () => workspace(async (root) => {
+  const w = await sw.buildWake({ officeId: 'COUNCIL-D5', cycle: 117, officeMap: OFFICE_MAP, date: '2026-12-01', gate: gate(), deps: deps(root) });
+  const t = w.blocks[0].text;
+  assert.equal(t, 'Approval, Cycle 117: 58\nApproval, Cycle 116: 60\nThe engine\'s line for Cycle 117: INIT-003 stalled in East Oakland; sentiment down (Magnitude -2)\n' + sw.APPROVAL_RULE);
+  assert.match(w.records['Your approval'], /Cycle 116: an older line \(Magnitude 1\)/);
+  assert.ok(!/not hers|not an approval line/.test(w.records['Your approval']));
+  // a dump that is not last Cycle's is not last Cycle
+  const w2 = await sw.buildWake({ officeId: 'COUNCIL-D5', cycle: 117, officeMap: OFFICE_MAP, gate: gate(), deps: deps(root, { readPrevMeta: () => ({ cycle: 115 }) }) });
+  assert.match(w2.blocks[0].text, /Approval, Cycle 116: not on file/);
+}));
+
+test('blocks 2 and 3: the hood\'s map row, every column with last Cycle\'s beside it; its people', async () => workspace(async (root) => {
+  const w = await sw.buildWake({ officeId: 'COUNCIL-D5', cycle: 117, officeMap: OFFICE_MAP, gate: gate(), deps: deps(root) });
+  const t = w.blocks[1].text;
+  assert.match(t, /^Cycle: 117\nNeighborhood: East Oakland\nSentiment: 0\.2 \(Cycle 116: 0\.3\)\nRetailVitality: 5\.1 \(Cycle 116: 5\.0\)/);
+  assert.equal(w.blocks[2].text, 'Neighborhood: East Oakland\nStudents: 486\nAdults: 1563\nSeniors: 333');
+  const w2 = await sw.buildWake({ officeId: 'COUNCIL-D5', cycle: 117, officeMap: OFFICE_MAP, gate: gate(), deps: deps(root, { readPrev: () => null }) });
+  assert.match(w2.blocks[1].text, /^\(last Cycle's row is not on file\)\n/);
+}));
+
+test('block 4, the residents\' words: her hood\'s residents (child areas folded), not office holders, not job dayparts, three Cycles, newest first; the record every Cycle', async () => workspace(async (root) => {
+  const w = await sw.buildWake({ officeId: 'COUNCIL-D5', cycle: 117, officeMap: OFFICE_MAP, gate: gate(), deps: deps(root) });
+  const t = w.blocks[3].text.split('\n');
+  assert.equal(t[0], 'Cycle | Name | POPID | Daypart | Tag | ReflectionExcerpt | Affect');
+  assert.equal(t.length, 3);
+  assert.match(t[1], /^117 \| Ada Reyes \| POP-00900 \| evening \| Civic \| The bus never comes\./);
+  assert.match(t[2], /^116 \| Ben Ortiz \| POP-00901 /);   // Elmhurst folds to East Oakland
+  assert.ok(!/Fruitvale words|her own words|a job statement|an old one/.test(w.blocks[3].text));
+  assert.match(w.records['What East Oakland\'s residents put on the record'], /112 \| Ada Reyes \| POP-00900 .*an old one/);
+  // none in the window, said with the window; no snapshot, said as unreadable
+  const quiet = deps(root, { sheets: { getSheetAsObjects: async (tab) => (tab === 'Reflection_Intake' ? [] : TABS[tab] || []) } });
+  assert.equal((await sw.buildWake({ officeId: 'COUNCIL-D5', cycle: 117, officeMap: OFFICE_MAP, gate: gate(), deps: quiet })).blocks[3].text, 'none in Cycles 115–117');
+  const blind = await sw.buildWake({ officeId: 'COUNCIL-D5', cycle: 117, officeMap: OFFICE_MAP, gate: gate(), deps: deps(root, { ledgerRows: undefined, root }) });
+  assert.match(blind.blocks[3].text, /^unreadable \(the citizen ledger snapshot could not be read/);
+  assert.ok(blind.unreadable.some((x) => /residents put on the record: unreadable/.test(x)));
+}));
+
+test('block 5, what the city runs there: tracker rows naming her hoods (child areas folded), every column; the treasury\'s D5 expenses', async () => workspace(async (root) => {
+  const w = await sw.buildWake({ officeId: 'COUNCIL-D5', cycle: 117, officeMap: OFFICE_MAP, gate: gate(), deps: deps(root) });
+  const t = w.blocks[4].text;
+  assert.match(t, /InitiativeID: INIT-003\nName: East Oakland Transit Loop/);
+  assert.match(t, /InitiativeID: INIT-020/);   // Coliseum folds to East Oakland
+  assert.ok(!/INIT-004|INIT-021/.test(t));
+  assert.match(t, /The city treasury's expenses filed to District 5:\nCycle \| Entry \| Amount \| Counterparty \| BalanceAfter \| Note\n117 \| EXPENSE \| 250000 \| INIT-003 \| 136503831 \| D5 transit loop disbursement$/);
+}));
+
+test('block 6, the floor: closed — the eight categories and their bands; open — the motions waiting, each kind\'s line, the city\'s money', async () => workspace(async (root) => {
+  const closed = await sw.buildWake({ officeId: 'COUNCIL-D5', cycle: 117, officeMap: OFFICE_MAP, gate: gate(), deps: deps(root) });
+  const c = closed.blocks[5].text.split('\n');
+  assert.equal(c.length, 9);
+  assert.equal(c[1], '- health — clinics, care: $5M–$100M');
+  const open = await sw.buildWake({ officeId: 'COUNCIL-D5', cycle: 117, officeMap: OFFICE_MAP, gate: gate({ moldCfg: MOLDS }), deps: deps(root) });
+  const t = open.blocks[5].text;
+  assert.match(t, /^Motions waiting on a vote:\nInitiativeID: INIT-020/);
+  assert.ok(!/INIT-021/.test(t));
+  assert.match(t, /The kinds a motion is brought as \(5 YES votes of nine pass a motion\):\n- event — \$2M from the treasury, runs 2 Cycles\./);
+  assert.match(t, /City treasury: \$136\.5M on hand\. The motions on the floor would cost \$2M if all pass\./);
+  assert.ok(open.floorOn && !closed.floorOn);
+}));
+
+test('block 7, Mara\'s question: only while one is open to her — her ask and her reason', async () => workspace(async (root) => {
+  const none = await sw.buildWake({ officeId: 'COUNCIL-D5', cycle: 117, officeMap: OFFICE_MAP, gate: gate(), deps: deps(root) });
+  assert.ok(!none.blocks.some((b) => /Mara/.test(b.title)));
+  const w = await sw.buildWake({ officeId: 'COUNCIL-D5', cycle: 117, officeMap: OFFICE_MAP, gate: gate({ confrontations: [CONF] }), deps: deps(root) });
+  const b = w.blocks.find((x) => x.title === 'Mara\'s question to you');
+  assert.equal(b.text, 'What is the plan for the loop? It stalled.');
+  assert.equal(w.blocks.indexOf(b), 6);
+}));
+
+test('block 8, her record: her moves by POPID folded last-line-wins with each status, her ballots with each motion\'s Status, her last statement', async () => workspace(async (root) => {
+  const dir = path.join(root, 'output', 'cron-civic', 'moves');
+  fs.writeFileSync(path.join(dir, 'moves_c116.jsonl'), [
+    { moveId: 'MV-116-civic-office-council-d5-2026-11-24', cycle: 116, date: '2026-11-24', agentDir: 'civic-office-council-d5', popid: 'POP-00043', type: 'work', payload: { initiativeId: 'INIT-003' }, status: 'pending' },
+    { moveId: 'MV-116-civic-office-council-d5-2026-11-24', status: 'applied', detail: 'LastWorkCycle 117' },
+    { moveId: 'MV-116-x', cycle: 116, agentDir: 'civic-office-council-d1', popid: 'POP-00501', type: 'work', payload: { initiativeId: 'INIT-9' }, status: 'pending' },
+  ].map((x) => JSON.stringify(x)).join('\n') + '\n');
+  fs.writeFileSync(path.join(root, 'output', 'cron-civic', 'datawake', 'civic-office-council-d5_2026-11-25.json'),
+    JSON.stringify({ template: 'seat/1', finishReason: 'stop', cycle: 116, statement: 'The loop comes first.' }));
+  const w = await sw.buildWake({ officeId: 'COUNCIL-D5', cycle: 117, officeMap: OFFICE_MAP, date: '2026-12-01', gate: gate(), deps: deps(root) });
+  const t = w.blocks[6].text;
+  assert.match(t, /^Your moves:\n- Cycle 116 \(2026-11-24\), work: initiativeId: INIT-003 — applied \(LastWorkCycle 117\)\n\nYour ballots:\n/);
+  assert.ok(!/INIT-9/.test(t));
+  assert.match(t, /- INIT-020 "Coliseum Night Market": YES \(Status: pending-vote\)\n- INIT-021 "Old Park": NO \(Status: passed\)/);
+  assert.match(t, /Your last statement on the record \(Cycle 116\):\nThe loop comes first\.$/);
+  const fresh = await workspace(async (r2) => (await sw.buildWake({ officeId: 'COUNCIL-D5', cycle: 117, officeMap: OFFICE_MAP, gate: gate(), deps: deps(r2, { sheets: { getSheetAsObjects: async (tab) => (tab === 'Initiative_Tracker' ? [] : TABS[tab] || []) } }) })).blocks[6].text);
+  assert.equal(fresh, 'Your moves:\nnone yet\n\nYour ballots:\nnone yet\n\nYour last statement on the record:\nnone yet');
+}));
+
+test('workerWake.lastReport hands back a seat/1 statement as her last one (and still a worker/2 report)', () => workspace((root) => {
+  const dir = path.join(root, 'output', 'cron-civic', 'datawake');
+  fs.writeFileSync(path.join(dir, 'civic-office-council-d5_2026-11-25.json'), JSON.stringify({ template: 'seat/1', finishReason: 'stop', cycle: 116, statement: 'Mine.' }));
+  fs.writeFileSync(path.join(dir, 'civic-office-council-d5_2026-11-26.json'), JSON.stringify({ template: 'seat/1', finishReason: 'tool_calls', cycle: 116, statement: 'cut' }));
+  fs.writeFileSync(path.join(dir, 'worker-x_2026-11-25.json'), JSON.stringify({ template: 'worker/2', finishReason: 'stop', cycle: 116, statement: 'W.' }));
+  fs.writeFileSync(path.join(dir, 'civic-office-council-d1_2026-11-25.json'), JSON.stringify({ office: 'council_d1', cycle: 116, statement: 'legacy', finishReason: 'stop' }));
+  assert.deepEqual(ww.lastReport('civic-office-council-d5', '2026-12-01', { root }), { date: '2026-11-25', cycle: 116, statement: 'Mine.' });
+  assert.equal(ww.lastReport('worker-x', '2026-12-01', { root }).statement, 'W.');
+  assert.equal(ww.lastReport('civic-office-council-d1', '2026-12-01', { root }), null);
+}));
+
+// ---- the tools ----
+test('the tools: the worker\'s reads, ask_worker for a seat, the moves with enums off her own turf; no canvass, no patrol', async () => workspace(async (root) => {
+  const w = await sw.buildWake({ officeId: 'COUNCIL-D5', cycle: 117, officeMap: OFFICE_MAP, gate: gate(), deps: deps(root) });
+  const askTool = { type: 'function', function: { name: 'ask_worker', description: 'seat ask', parameters: { type: 'object', properties: {} } } };
+  const names = (ts) => ts.map((t) => t.function.name);
+  const closed = sw.toolsFor(w, gate(), { validate: civ.validateDatawakeMoves, askTool });
+  assert.deepEqual(names(closed), ['sheet_read', 'citizen_lookup', 'canon_recall', 'memory_recall', 'record_read', 'neighborhood_read', 'ask_worker', 'propose', 'work']);
+  const p = closed.find((t) => t.function.name === 'propose').function.parameters;
+  assert.deepEqual(p.properties.category.enum, ['health', 'transit', 'education', 'economic', 'workforce', 'safety', 'sports', 'environment']);
+  assert.deepEqual(p.properties.reach.enum, ['hood', 'district']);
+  assert.deepEqual(p.properties.hoods.items.enum, ['East Oakland']);
+  assert.ok(p.properties.budget && p.required.includes('budget'));
+  assert.deepEqual(closed.find((t) => t.function.name === 'record_read').function.parameters.properties.record.enum, Object.keys(w.records));
+  assert.deepEqual(closed.find((t) => t.function.name === 'work').function.parameters.properties.initiativeId.enum, ['INIT-003']);
+  // the floor open: the kinds, no budget
+  const open = sw.toolsFor(w, gate({ moldCfg: MOLDS }), { validate: civ.validateDatawakeMoves, askTool });
+  const po = open.find((t) => t.function.name === 'propose').function.parameters;
+  assert.deepEqual(po.properties.category.enum, ['event', 'park']);
+  assert.ok(!po.properties.budget && !po.required.includes('budget'));
+  // a question open: answer offered; nothing on her board the gate takes: no work
+  const withQ = sw.toolsFor(w, gate({ confrontations: [CONF], boardIds: new Set() }), { validate: civ.validateDatawakeMoves, askTool });
+  assert.deepEqual(names(withQ).slice(7), ['propose', 'answer']);
+  assert.deepEqual(withQ.find((t) => t.function.name === 'answer').function.parameters.properties, { text: { type: 'string' } });
+  for (const t of closed.concat(open, withQ)) assert.ok(!/canvass|patrol/.test(t.function.name));
+  // no tool says when to use it
+  for (const t of closed.concat(open, withQ)) assert.ok(!/\b(should|must|consider|try to)\b/i.test(t.function.description), t.function.name);
+}));
+
+test('call_vote and renew: offered only when the gate would take a row; the enum lists only those rows; renew shows each row\'s band', async () => workspace(async (root) => {
+  const w = await sw.buildWake({ officeId: 'COUNCIL-D5', cycle: 117, officeMap: OFFICE_MAP, gate: gate(), deps: deps(root) });
+  const rows = [
+    { InitiativeID: 'INIT-003', Status: 'override-passed', Stage: 'Delivering', ImplementationPhase: 'implementation-active', PolicyDomain: 'transit', AffectedNeighborhoods: 'East Oakland' },
+    { InitiativeID: 'INIT-030', Status: 'proposed', VoteCycle: '', PolicyDomain: 'economic', AffectedNeighborhoods: 'East Oakland' },
+    { InitiativeID: 'INIT-031', Status: 'passed', PolicyDomain: 'transit', AffectedNeighborhoods: 'East Oakland' }];
+  const g = gate({ boardIds: new Set(['INIT-003', 'INIT-030', 'INIT-031']), trackerRows: rows, loadPetitionData: () => ({ stub: true }) });
+  const realCount = require('./civicPetitions').countPetition;
+  require('./civicPetitions').countPetition = () => ({ support: { reason: 'domain-rules-deferred' } });
+  try {
+    const ts = sw.toolsFor(w, g, { validate: civ.validateDatawakeMoves });
+    const cv = ts.find((t) => t.function.name === 'call_vote');
+    assert.deepEqual(cv.function.parameters.properties.initiativeId.enum, ['INIT-030']);
+    const rn = ts.find((t) => t.function.name === 'renew');
+    assert.deepEqual(rn.function.parameters.properties.initiativeId.enum, ['INIT-003']);
+    assert.match(rn.function.description, /INIT-003 \$20M–\$500M/);
+  } finally { require('./civicPetitions').countPetition = realCount; }
+}));
+
+// ---- the executor: moves checked when called, verdict at once; reads and moves on their own allowances ----
+test('the executor: a move is checked when called and its verdict returned at once; accepted moves are staged, not written', async () => {
+  const reads = [];
+  const ex = sw.seatExecutor({ office: D5, gate: gate({ confrontations: [CONF] }), validate: civ.validateDatawakeMoves, readExec: async (n, i) => { reads.push(n); return 'rows'; }, ask: { run: async () => 'Chief answered:\nwhole answer' } });
+  assert.equal(await ex.exec('propose', { title: 'Loop lights', purpose: 'dark stops', category: 'transit', reach: 'district', budget: '$25M' }), 'filed');
+  assert.equal(await ex.exec('propose', { title: 'Downtown lights', purpose: 'p', category: 'transit', reach: 'hood', hoods: ['Downtown'], budget: '$25M' }),
+    'not filed: hood-out-of-district("Downtown" folds to Downtown, not in D5)');
+  assert.equal(await ex.exec('answer', { text: 'The loop reopens next Cycle.' }), 'filed');
+  assert.equal(await ex.exec('work', { initiativeId: 'INIT-003' }), 'Your moves for this wake are spent.');
+  assert.deepEqual(ex.state.accepted.map((a) => a.type), ['propose', 'answer']);
+  assert.equal(ex.state.accepted[1].payload.confrontationId, CONF.id);   // the answer binds itself
+  assert.equal(ex.state.rejected.length, 1);
+  for (let i = 0; i < 5; i++) assert.equal(await ex.exec('sheet_read', { tab: 'Crime_Metrics' }), 'rows');
+  assert.equal(await ex.exec('ask_worker', { office: 'CHIEF-POLICE', question: 'q' }), 'Chief answered:\nwhole answer');
+  assert.equal(await ex.exec('record_read', { record: 'x' }), 'Your reads for this wake are spent.');
+  assert.equal(reads.length, 5);
+});
+
+test('the executor: a second call-vote on one row in one wake is refused, as the gate refuses it across wakes', async () => {
+  const rows = [{ InitiativeID: 'INIT-030', Status: 'proposed', VoteCycle: '', PolicyDomain: 'economic', AffectedNeighborhoods: 'East Oakland' }];
+  const realCount = require('./civicPetitions').countPetition;
+  require('./civicPetitions').countPetition = () => ({ support: { reason: 'domain-rules-deferred' } });
+  try {
+    const ex3 = sw.seatExecutor({ office: D5, gate: gate({ boardIds: new Set(['INIT-030']), trackerRows: rows, loadPetitionData: () => ({}) }), validate: civ.validateDatawakeMoves, readExec: async () => '' });
+    assert.equal(await ex3.exec('call_vote', { initiativeId: 'INIT-030' }), 'filed');
+    assert.match(await ex3.exec('call_vote', { initiativeId: 'INIT-030' }), /^not filed: call-vote-already-filed-this-week\(INIT-030/);
+  } finally { require('./civicPetitions').countPetition = realCount; }
+});
+
+test('the move ledger: one id per move on the seat template (base, then :2, :3); answers and rejections as today', () => {
+  const mv = { accepted: [{ type: 'propose', payload: { title: 'a' } }, { type: 'answer', payload: { confrontationId: 'CONF-116-x' } }, { type: 'work', payload: { initiativeId: 'INIT-1' } }, { type: 'renew', payload: { initiativeId: 'INIT-2' } }],
+    rejected: [{ move: { type: 'work' }, reason: 'r' }] };
+  const ids = civ.moveLedgerLines(D5, 117, '2026-12-01', mv, { perMoveIds: true }).map((l) => l.moveId);
+  const b = 'MV-117-civic-office-council-d5-2026-12-01';
+  assert.deepEqual(ids, [b, b + ':answer:CONF-116-x', b + ':2', b + ':3', b + ':rej0']);
+  assert.equal(new Set(ids).size, ids.length);
+});
+
+// ---- the switch, on: D5 in the list ----
+function withD5Live(fn) {
+  sw.SEAT_LIVE.add('COUNCIL-D5');
+  const done = () => sw.SEAT_LIVE.delete('COUNCIL-D5');
+  let out;
+  try { out = fn(); } catch (e) { done(); throw e; }
+  if (out && typeof out.then === 'function') return out.finally(done);
+  done();
+  return out;
+}
+test('D5 live: she routes to the seat template; every other office routes as before; never on the workers\' rota', () => withD5Live(() => {
+  const map = JSON.parse(fs.readFileSync(path.join(__dirname, 'civic-office-map.json'), 'utf8'));
+  assert.equal(civ.datawakeRoute('COUNCIL-D5'), 'seat');
+  for (const o of civ.datawakeRota(map, 999)) if (o.officeId !== 'COUNCIL-D5') assert.equal(civ.datawakeRoute(o.officeId), 'legacy');
+  assert.ok(civ.datawakeRota(map, 999).some((o) => o.officeId === 'COUNCIL-D5'), 'she keeps her turn on the elected rota');
+  assert.ok(!civ.workerRota(map, 999).some((o) => o.officeId === 'COUNCIL-D5'));
+}));
+
+test('D5 live: no Thursday pack for her; the other seats keep theirs', () => withD5Live(() => {
+  const agents = fs.mkdtempSync(path.join(os.tmpdir(), 'seat-agents-'));
+  try {
+    const d1 = { officeId: 'COUNCIL-D1', title: 'City Council District 1', holder: 'Denise Carter', popid: 'POP-00501', district: 'D1', agentDir: 'civic-office-council-d1' };
+    const auto = require('./cron-work-wake').autoPackages(117, {}, { ledger: [], officeMap: { offices: [D5, d1], projects: [] }, named: new Set(), agentsDir: agents });
+    assert.deepEqual(Object.keys(auto), ['auto-office-civic-office-council-d1']);
+  } finally { fs.rmSync(agents, { recursive: true, force: true }); }
+}));
+
+test('D5 live: the floor opens her with the seat system turn; the other eight with their persona files', async () => {
+  const floor = require('./civicFloor');
+  const seats = []; for (let i = 1; i <= 9; i++) seats.push({ officeId: 'COUNCIL-D' + i, holder: 'Holder ' + i, district: 'D' + i, agentDir: 'civic-office-council-d' + i, model: 'm' + i });
+  const cfg = [['Key', 'Value'], ['civicMotionsOn', 1], ['civicMold_park', 'cost=1000000;run=4;sentiment=0.02'], ['civicMoldFailFactor', -0.5], ['civicMotionVotesNeeded', 5], ['civicMotionFloorCycles', 2], ['cycleCount', 119]];
+  const tracker = [['InitiativeID', 'Name', 'Type', 'Status', 'VoteCycle', 'Notes', 'LastUpdated', 'AffectedNeighborhoods', 'Proposer', 'ProposingOffice', 'ProposedCycle', 'Ballots', 'Mold']];
+  const sheets = { async getSheetData(tab) { return tab === 'World_Config' ? cfg : tracker; }, async getRawSheetData() { return tracker.map((r) => r.slice()); },
+    async getSheetAsObjects(tab) { return tab === 'Initiative_Tracker' ? [] : [{ Cycle: 119, Neighborhood: 'East Oakland', Sentiment: 0.1 }]; } };
+  const civic = { moveWeekForClose: (c) => c - 1, readPersonaDir: (dir) => 'persona:' + dir,
+    loadMoveLedgerFolded: () => new Map([['MV-1', { moveId: 'MV-1', type: 'propose', agentDir: 'civic-office-council-d5', status: 'pending', cycle: 118, payload: { title: 'Park day', category: 'park', reach: 'district', hoods: ['East Oakland'], problem: 'a park' } }]]) };
+  const systems = {}, asked = [];
+  const callModel = async (model, system, user) => { systems[model] = system; const id = (user.match(/id "([^"]+)"/) || [])[1]; return { text: JSON.stringify({ ballots: [{ id, vote: 'YES', why: 'w' }] }) }; };
+  const seatWake = { isSeatLive: (id) => id === 'COUNCIL-D5', identity: async (id, om, d) => { asked.push([id, om.offices.length, d]); return 'SEAT TURN ' + id; } };
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'seat-floor-'));
+  try {
+    await floor.run({ cycle: 119, sheets, civic, callModel, officeMap: { offices: seats }, root, log: () => {}, seatWake, seatDeps: 'deps' });
+    assert.equal(systems.m5, 'SEAT TURN COUNCIL-D5');
+    assert.deepEqual(asked, [['COUNCIL-D5', 9, 'deps']]);
+    for (const i of [1, 2, 3, 4, 6, 7, 8, 9]) assert.equal(systems['m' + i], 'persona:civic-office-council-d' + i);
+  } finally { fs.rmSync(root, { recursive: true, force: true }); }
+});
+
+test('identity: the same system turn her weekday wake opens with', async () => workspace(async (root) => {
+  const w = await sw.buildWake({ officeId: 'COUNCIL-D5', cycle: 117, officeMap: OFFICE_MAP, gate: gate(), deps: deps(root) });
+  assert.equal(await sw.identity('COUNCIL-D5', OFFICE_MAP, deps(root)), w.system);
+}));
+
+// ---- the record ----
+function loopStub(script) {
+  // plays the model: calls the executor for each scripted tool call, keeps results as the loop does, then replies
+  return { openRouterToolLoop: async (o) => {
+    const trace = [];
+    for (const [tool, input] of script) { const result = String(await o.exec(tool, input)); trace.push({ tool, input, resultChars: result.length, result }); }
+    assert.equal(o.maxToolCalls, sw.LOOP_CALLS);
+    assert.equal(o.answerLateToolCalls, 'No more tool calls this wake.');
+    assert.equal(o.keepResults, true);
+    return { text: 'East Oakland first. The loop is my work this week.', finishReason: 'stop', trace, usageIn: 10, usageOut: 5, billedUsd: 0.001 };
+  } };
+}
+const runDeps = (root, over) => Object.assign({ root, log: () => {}, gate: gate({ confrontations: [CONF] }), wakeDeps: deps(root),
+  askTool: { type: 'function', function: { name: 'ask_worker', description: 'd', parameters: { type: 'object', properties: {} } } },
+  ask: { run: async () => 'Rafael Montez, Police Chief, answered:\n' + 'a whole answer. '.repeat(40) },
+  readExec: async () => 'rows',
+  recordPosition: async () => { throw new Error('no page write in a no-write wake'); },
+  queueJobStatement: () => { throw new Error('no queue in a no-write wake'); } }, over || {});
+
+test('runSeatDatawake --no-write: the record shape (seat/1, accepted and rejected moves, asks kept whole, unreadable), nothing saved', async () => workspace(async (root) => {
+  const dw = loopStub([['sheet_read', { tab: 'Crime_Metrics' }], ['ask_worker', { office: 'CHIEF-POLICE', question: 'How safe is the loop?' }],
+    ['propose', { title: 'Loop lights', purpose: 'dark stops', category: 'transit', reach: 'district', budget: '$25M' }], ['work', { initiativeId: 'INIT-999' }]]);
+  const res = await civ.runSeatDatawake({ office: D5, dutyKind: 'regular', eventKeys: [] }, { cycle: 117, date: '2026-12-01', officeMap: OFFICE_MAP, noWrite: true, deps: runDeps(root, { dw }) });
+  const rec = res.record;
+  assert.equal(rec.template, 'seat/1');
+  assert.equal(rec.statement, 'East Oakland first. The loop is my work this week.');
+  assert.deepEqual(rec.moves.map((m) => m.type), ['propose']);
+  assert.deepEqual(rec.movesRejected, [{ type: 'work', reason: 'initiative-not-on-board(INIT-999)' }]);
+  const ask = rec.toolTrace.find((t) => t.tool === 'ask_worker');
+  assert.ok(ask.result.endsWith('a whole answer. ') && ask.result.length > 600, 'the worker\'s answer is kept whole');
+  assert.ok(!('result' in rec.toolTrace.find((t) => t.tool === 'sheet_read')));
+  assert.deepEqual(rec.unreadable, []);
+  assert.equal(rec.finishReason, 'stop');
+  assert.deepEqual(rec.figuresNotHanded, []);
+  assert.equal(fs.readdirSync(path.join(root, 'output', 'cron-civic', 'datawake')).length, 0);
+  assert.equal(fs.readdirSync(path.join(root, 'output', 'cron-civic', 'moves')).length, 0);
+}));
+
+test('runSeatDatawake: the record, the ledger (one id per move), her page whole and the job-statement queue', async () => workspace(async (root) => {
+  const dw = loopStub([['propose', { title: 'Loop lights', purpose: 'dark stops', category: 'transit', reach: 'district', budget: '$25M' }],
+    ['answer', { text: 'The loop reopens.' }], ['work', { initiativeId: 'INIT-003' }]]);
+  const pages = [], queued = [];
+  const res = await civ.runSeatDatawake({ office: D5, dutyKind: 'regular', eventKeys: [] }, { cycle: 117, date: '2026-12-01', officeMap: OFFICE_MAP, noWrite: false,
+    deps: runDeps(root, { dw, recordPosition: async (pop, text, o) => { pages.push([pop, text, o.maxChars, o.kind]); return { recorded: true }; }, queueJobStatement: (...a) => queued.push(a) }) });
+  assert.equal(res.ok, true);
+  const rec = JSON.parse(fs.readFileSync(path.join(root, 'output', 'cron-civic', 'datawake', 'civic-office-council-d5_2026-12-01.json'), 'utf8'));
+  assert.equal(rec.template, 'seat/1');
+  assert.deepEqual(rec.positionWall, { recorded: true });
+  const lines = fs.readFileSync(path.join(root, 'output', 'cron-civic', 'moves', 'moves_c117.jsonl'), 'utf8').trim().split('\n').map((l) => JSON.parse(l));
+  const b = 'MV-117-civic-office-council-d5-2026-12-01';
+  assert.deepEqual(lines.map((l) => l.moveId), [b, b + ':answer:' + CONF.id, b + ':2']);
+  assert.deepEqual(pages, [['POP-00043', 'East Oakland first. The loop is my work this week.', 12000, 'datawake']]);
+  assert.deepEqual(queued, [['POP-00043', 117, 'CIVIC', 'East Oakland first. The loop is my work this week.', 'seat civic-office-council-d5']]);
+  // her next wake reads it back as her last statement
+  assert.equal(ww.lastReport('civic-office-council-d5', '2026-12-02', { root }).statement, 'East Oakland first. The loop is my work this week.');
+}));
+
+// ---- the gate context: the same ids buildGameBlocks reads, from the same rows ----
+test('seatGateContext: board ids, geography and confrontations off buildGameBlocks (what pack.game is), child areas folded', () => workspace((root) => {
+  const slice = require('./buildCivicOfficeSlice');
+  const beats = path.join(root, 'output', 'beats');
+  fs.mkdirSync(beats, { recursive: true });
+  fs.writeFileSync(path.join(beats, 'meta.json'), JSON.stringify({ cycle: 117 }));
+  fs.writeFileSync(path.join(beats, 'Initiative_Tracker.jsonl'), [
+    { InitiativeID: 'INIT-003', Name: 'Loop', Status: 'passed', AffectedNeighborhoods: 'East Oakland', PolicyDomain: 'transit', Stage: '' },
+    { InitiativeID: 'INIT-004', Name: 'Elsewhere', Status: 'passed', AffectedNeighborhoods: 'Temescal' },
+    { InitiativeID: 'INIT-005', Name: 'Child area', Status: 'proposed', AffectedNeighborhoods: 'Elmhurst' }].map((x) => JSON.stringify(x)).join('\n') + '\n');
+  fs.mkdirSync(path.join(root, 'output', 'mara-directives'), { recursive: true });
+  fs.writeFileSync(path.join(root, 'output', 'mara-directives', 'mara_directive_c116_AUTO.txt'), '# Directive\n\n' + CONF.sourceText + '\n');
+  const audit = { cycle: 117, snapshots: { Neighborhood_Map: TABS.Neighborhood_Map.concat([{ Neighborhood: 'Temescal', ChildAreas: '' }]) } };
+  const g = civ.seatGateContext({ office: D5, cycle: 117, root, audit, officeMap: OFFICE_MAP });
+  const game = slice.buildGameBlocks({ root, cycle: 117, office: D5, officeMap: OFFICE_MAP, hoods: slice.turfHoods(D5), audit });
+  assert.deepEqual([...g.boardIds].sort(), game.boardIds.slice().sort());
+  assert.deepEqual([...g.boardIds].sort(), ['INIT-003', 'INIT-005']);
+  assert.equal(g.geographyIssue, game.geographyIssue);
+  assert.deepEqual(g.confrontations.map((c) => c.id), game.confrontations.open.map((c) => c.id));
+  assert.deepEqual(g.confrontations.map((c) => c.id), [CONF.id]);
+  assert.equal(g.answerEvidenceAvailable, game.confrontations.available === true);
+  assert.equal(g.childToParent.elmhurst, 'East Oakland');
+  // an audit for another Cycle: the geography issue, an empty board and child map, as runDatawake gives a seat
+  const bad = civ.seatGateContext({ office: D5, cycle: 117, root, audit: { cycle: 116, snapshots: audit.snapshots }, officeMap: OFFICE_MAP });
+  assert.match(bad.geographyIssue, /cycle mismatch/);
+  assert.equal(bad.boardIds.size, 0);
+  assert.deepEqual(bad.childToParent, {});
+}));

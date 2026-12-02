@@ -167,6 +167,24 @@ Job sentence (draft): *"You hold District 5 on the city council — East Oakland
 
 **His to rule:** the job sentence's words; whether a seat gets a guaranteed citizen wake on its non-work days (today chance only); canvass dropped.
 
+**agy's read of the fill folded (2026-12-01, `output/antigravity/2026-12-01-review-d5-fill.md`, BUILD-WITH-CHANGES). Every claim checked at the line by es; all confirmed.**
+
+| # | Finding | Checked | The fill now |
+|---|---|---|---|
+| 1.1 | `answer` needs the exact `CONF-<cycle>-<agentDir>` id (`cron-civic-run.js:3147-3150`); the fill hands it nowhere | confirmed | the `answer` tool exists only while a question is open to her and binds its id itself; she gives the text |
+| 1.2 | `propose` reach / hood spelling not shown (`reachHoods`, `:3127-3135`); `renew` checks the row's band (`civicInterventionValidation.js:92-93`), hidden once the floor opens; `call-vote` takes only a deferred-domain row (`:3022-3023`), invisible to her | confirmed | each move tool carries its own choices: `reach` hood / district and `hoods` from her turf as enums; `work` / `renew` / `call-vote` list only the row ids the gate would take, each with its band; a tool with no eligible row is not offered |
+| 2.1 | `loadMoves` keeps the first line per move and drops rejected ones (`workerWake.js` loadMoves) — no outcome; nothing reads ballots | confirmed | her record is folded last-line-wins (as `loadMoveLedgerFolded`), each move with its status; her ballots from the tracker's Ballots cell; with none yet, the block says none yet |
+| 2.2 | City_Treasury has no district column; M20 (2) writes `D5 …` at the head of Note (`applyInitiativeImplementationEffects.js:1194`) | confirmed | EXPENSE rows whose Note begins `D5 ` |
+| 2.3 | Ripple_Ledger is live-sheet only; at C118 her residents said nothing Civic in C116–118 | confirmed, and wider: East Oakland has 17 ledger residents, 10 Reflection_Intake rows ever (C104–C115, 8 of them press interviews), 0 in the window | Ripple_Ledger read off the sheet. The residents block takes every row her residents put on the record (any tag), newest first, and says so when there are none. A thin block is the ledger's size (~0.25% of the city), not a fault; her numbers carry the district |
+| 3 | `ask_worker`'s description says "you may quote them" — press framing | confirmed (`workerAsk.js:39-40`) | the description follows the asker; a seat is told who answers and for what |
+| 4.1 | `runDatawake` branches on the worker switch in three places (dry run, no-write, live) | confirmed (`:3929`, `:3958`, `:3970`) | rule 1 covers all three |
+| 4.2 | One shared budget of six: a move after five reads is cut (`cron-desk-writer.js:1235, 1254-1256`); validated after the loop, a refused move is announced on the record | confirmed | rule 2: each move validated when called, the refusal or `filed` returned to her at once; reads capped at six by the executor, moves on their own allowance, so a move is never cut by reads (an extension of the loop: Opus agent at the build) |
+| 4.3 | Rule 3 (`moveId` suffix) and rule 4 (`template`) clean; `lastReport` the only `template` reader | confirmed | — |
+| 5.1 | `workerAsk.js:58` hard-codes ", Bay Tribune" — the plan's claim that it takes the caller's line was wrong; roster is 15 workers + Gridiron; a worker's answer is kept nowhere | confirmed | `askWorker` takes the asker's whole line from the caller; her record keeps each answer whole |
+| 6.1 | Her days omit press interviews (`citizenVoice.js:200-233`, `:285-291`) | confirmed (already in the reads table, row 1.1) | added below |
+
+Corrections to the fill above: `ask_worker` = 15 workers + Gridiron. Her days add: a reporter's interview wakes her as herself, with her office's last six positions.
+
 ## Acceptance
 
 1. After Tue 2026-11-10 20:18, every club citizen the C115 feed names has a `work` doc for C115 on their page — proven by page read. **Met.**

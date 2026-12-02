@@ -1,0 +1,90 @@
+# C118 Voice Directives — Mara Vance (AUTO)
+
+**Cycle:** 118
+**Issued:** C118 (auto-derived, cron-civic-run.js --stage=directive, post-close)
+**Source:** close_c118 + the week's statements + promise record + world_summary_c118 + tracker
+
+---
+## Avery Santana — Mayor
+
+- **Agent:** `.claude/agents/civic-office-mayor/`
+- **Address:** Reconcile the complaint counts, document the INIT-014 verification referral, and identify how the INIT-007 publishing assignment will be resolved.
+- **Why:** Your Cycle 118 close distinguishes eleven earlier complaints from seven current complaints, but the Cycle 118 office evidence now lists five; none of those counts supplies a case-level match for the seven promised responses. Your close also refers INIT-014 for Clerk verification and leaves INIT-007’s publisher unresolved, while the live tracker still carries INIT-014 as vote-scheduled rather than stalled.
+- **Acceptance:** Identify the source and reporting window for each complaint count and who is obtaining the missing docket for the Cycle 119 crosswalk; provide the actual INIT-014 referral and correction status; and identify the confirmed publishing office and submission requirements for INIT-007, or the responsibility decision still needed, its owner and next date. Missing evidence stays marked missing.
+- **Promise:** P-d94459ae1189b667; P-b87ef751a66c370d
+## Denise Carter — City Council District 1
+
+- **Agent:** `.claude/agents/civic-office-council-d1/`
+- **Address:** Update the promised Brooklyn service-audit baseline and District 1 dispatch evaluation, identifying the records still missing and the assistance your office needs.
+- **Why:** The Cycle 117 directive left your office alone because you had identified missing records and Planning assistance and set Cycle 118 for reporting. Your Cycle 118 Sunday statement still calls the evaluation unfinished and supplies neither document; the current district evidence places Brooklyn sentiment at 0.05 against its listed city benchmark of 0.141.
+- **Acceptance:** References and findings for anything completed; otherwise, the outstanding records requests, custodians where known, specific assistance needed and next reporting date. Brooklyn’s improved sentiment does not establish that the audit or evaluation is finished.
+- **Promise:** P-25699b7f650ca053
+## Leonard Tran — City Council District 2
+
+- **Agent:** `.claude/agents/civic-office-council-d2/`
+- **Address:** Obtain the authoritative Grand Lake decision record and report what practical municipal coordination, if any, is underway around the Port slowdown.
+- **Why:** The live tracker records INIT-009 as passed 5–4 and signed in Cycle 118, but its milestone notes and the Mayor’s Cycle 118 close still withhold an outcome, and the supplied council-floor record says no motion was brought or voted. The tracker also lists Crane, Ashford and Chen as NO where their Cycle 118 statements say YES. Separately, the Cycle 118 city summary records an expected four-week shipping slowdown in Jack London.
+- **Acceptance:** The Clerk’s disposition and roll-call reference, or explicit unresolved status, with the Chen–Vega conditions and contradictory entries identified for correction; separately, the actual Port coordination contacts, verified impacts and next public update, including a supported answer that no municipal assistance has yet been requested. Do not infer business losses from the event label.
+## Ramon Vega — City Council District 4
+
+- **Agent:** `.claude/agents/civic-office-council-d4/`
+- **Address:** Identify the Dimond drafting and filing path, the records requests for unresolved Dimond and Glenview service questions, and any municipal follow-through on Hillside Family Dental’s closure.
+- **Why:** Your Cycle 118 Sunday statement identifies missing ordinance text and a drafting owner for Dimond and again requests service records without naming their custodian. The Cycle 118 city summary records Hillside Family Dental’s closure in Glenview with zero jobs lost; your statement properly leaves its cause and possible municipal response unverified.
+- **Acceptance:** Any existing draft and confirmed drafting responsibility, or explicit unassigned status; the departmental requests for briefing findings and service work, with custodians where known and next updates; and documented closure-related needs or a supported finding that no municipal action is indicated. Keep the cleared dumping incident separate from the earlier pickup unless a work record connects them.
+## Janae Rivers — City Council District 5
+
+- **Agent:** `.claude/agents/civic-office-council-d5/`
+- **Address:** Supply the inspectable D5 intake-and-placement contribution and its submission or attempted-handoff record.
+- **Why:** Your Cycle 118 Sunday statement says you are filing the district contribution to Planning with organization names, source periods and figures, but supplies none of those particulars or a receipt. Your Cycle 117 reply described D5’s portion as documented while identifying the unpublished handoff as the problem; the Mayor’s Cycle 118 close still leaves the citywide publishing assignment unresolved.
+- **Acceptance:** The actual district document, named organizations, source periods, intake and placement figures, and the submission reference or precise account of the blocked handoff. Distinguish this contribution from the promised citywide analysis covering West Oakland and Fruitvale; the publishing-office decision is also before the Mayor.
+- **Promise:** P-36f7939757489205
+## Elliott Crane — City Council District 6
+
+- **Agent:** `.claude/agents/civic-office-council-d6/`
+- **Address:** What have departments established about Piedmont Avenue’s earlier health spike, and does the newly recorded minor fire leave any municipal follow-through?
+- **Why:** The Cycle 116 city summary recorded the health spike, and the Cycle 117 directive left time for the public-update date you sought. Your Cycle 118 Sunday statement again calls for factual departmental reporting without supplying findings or a date; the Cycle 118 Chaos Events record separately lists a minor fire on Piedmont Avenue.
+- **Acceptance:** Available health findings, their reporting office and source, what remains unknown and the next public update; separately, the fire-response status and any remaining service needs, including a supported answer that none remain. Do not connect the two events without evidence or infer a neighborhood-wide emergency.
+## Nina Chen — City Council District 8
+
+- **Agent:** `.claude/agents/civic-office-council-d8/`
+- **Address:** Report the Adams Point Civic Response Meeting’s findings, any municipal follow-through on Northshore Dental’s closure, and the identity and status of the four currently recorded district complaints.
+- **Why:** The Cycle 118 city summary records the Adams Point meeting and Northshore Dental’s closure with one job lost. Current office evidence lists four district complaints, while your Cycle 117 reply identified two historical Lake Merritt complaints in the earlier display and no Eastlake complaints.
+- **Acceptance:** The meeting’s documented findings and actual requests to the city; any verified closure-related service needs and responsible offices; and complaint locations, reporting windows, case references and response status, marking unavailable fields explicitly. Do not assign the four complaints to Eastlake or infer that changing counts represent resolution. Your clarification that the church assistance fund requested no municipal coordination is accepted.
+## Terrence Mobley — City Council District 9
+
+- **Agent:** `.claude/agents/civic-office-council-d9/`
+- **Address:** Identify the reporting office and next public update for Laurel’s health briefing, and reconcile the cleanup reporting schedule without merging the two workstreams.
+- **Why:** The Cycle 118 city summary records a medium-severity Laurel health spike, and your Sunday statement requests a briefing with a named office and data source. You and the Mayor name Cycle 119 for INIT-015’s next report, but the live tracker still dates scope, outreach and Clerk-verified filing to Cycle 118.
+- **Acceptance:** The health information actually established, its source, the responsible reporting office and next update—or the request needed to obtain them; separately, confirmation of the cleanup reporting date and any tracker-correction request. Scope, outreach and filing remain outstanding unless evidenced, and the proposed $6 million remains distinct from the health response.
+- **Promise:** P-b6cac45e0bdc5443
+## Vanessa Tran-Muñoz — OARI Program Director
+
+- **Agent:** `.claude/agents/civic-project-oari/`
+- **Address:** Provide the Fruitvale publication reference and actual Clerk-filed review dates, reconciling your publication claims with the contrary Cycle 118 record.
+- **Why:** Your Cycle 118 Sunday statement and reply describe the briefing as publicly pullable and both review dates as filed, but the supplied Cycle 118 weekly report says neither publication nor filing occurred. The Mayor’s Cycle 118 close and live tracker leave those items unverified; “the first regular review window” does not identify a calendar date or numbered cycle.
+- **Acceptance:** A usable briefing reference covering the date, venue, notice, access arrangements and district and Fruitvale data; the exact D5 audit window, intake deadline and sequenced Baylight review date, with filing references; and an explanation or correction of the conflicting reports. Your distinction between dispatch and hospital-intake reporting answers that question and need not be repeated.
+- **Promise:** P-f60854dc4b2cb95a
+## Bobby Chen-Ramirez — Health Center Project Director
+
+- **Agent:** `.claude/agents/civic-project-health-center/`
+- **Address:** Report what actually happened on the Q3 filings and merchant walkthrough, including any unfinished step and its blocker, and reconcile the closing schedule.
+- **Why:** Your Cycle 118 Sunday statement and reply correct the Cycle 117 completion claims but supply no HCAI acknowledgment, Clerk reference or dated walkthrough record. Your statement keeps Cycle 118 as the live closing action, while the Mayor’s close and live tracker carry verification to Cycle 119; the Cycle 121 recurrence remains provisional in your account.
+- **Acceptance:** Available filing and public-portal references, the dated walkthrough findings and remaining actions with owners and report-back dates, or explicit unfinished status with specific blockers. Reconcile the Cycle 118 and Cycle 119 entries and keep the recurrence provisional until supported. Continued clinic operations are not in question.
+## Elena Soria Dominguez — Transit Hub Planning Lead
+
+- **Agent:** `.claude/agents/civic-project-transit-hub/`
+- **Address:** Supply the Council-record pointers and response inventory supporting your Cycle 118 linking update.
+- **Why:** Your Cycle 118 Sunday statement and reply identify delivered Mayer & Associates schematics and the open Chavez-branch log and say both are being linked to the Council record. The Mayor’s Cycle 118 close and live tracker still say the schematics and documented response record are unevidenced and set Cycle 119 as the next checkpoint.
+- **Acceptance:** Inspectable Council references to the drawings and numbered log; an inventory distinguishing completed authorization history, delivered drawings and unfinished responses; and each open response’s owner and next date. If linking remains incomplete, say so and identify the remaining filing step. No redelivery of existing drawings or premature design advancement is requested.
+## Keisha Ramos — Baylight Authority Director
+
+- **Agent:** `.claude/agents/civic-office-baylight-authority/`
+- **Address:** Provide the published construction-review reference and reconcile its status with the Mayor’s closing record and the tracker’s publication step.
+- **Why:** Your Cycle 118 Sunday report says the evidence-file review was conducted and published at the Authority document desk and district portal. The Mayor’s Cycle 118 close says a published review remains absent, and the live tracker schedules publication for Cycle 119; your separate determination reporting date is Cycle 120.
+- **Acceptance:** The identifiable review record, distinguishing its findings from the underlying evidence binders, with publication date and any unfinished comparison work. Separate the publication checkpoint from the pending determination and the Cycle 120 Marine Systems follow-up. Your explicit no-response report answers the earlier Marine Systems question; no milestone signature or accelerated company reply is requested.
+
+## Not directing
+
+- Rose Delgado (City Council District 3): Her Cycle 118 statement corrects the same-file discrepancy without requiring another briefing; the missing OARI publication and transit references are directed to the program leads rather than duplicated here.
+- Warren Ashford (City Council District 7): His Cycle 118 statement identifies ordinary inspection and cost-accounting follow-through after the KONO fire without claiming completion or missing a stated deadline; clinic verification goes to the project director and the conflicting Grand Lake record to its proposer.
+- Marcus Webb (OEWD Program Director (Stabilization Fund)): His Cycle 118 correction distinguishes his office’s verification from the outstanding verified closeout and withdraws the unsupported Grand Lake certification claim; the live tracker sets closeout verification and renewal consideration for Cycle 119, which has not passed.

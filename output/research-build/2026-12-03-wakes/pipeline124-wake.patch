@@ -184,10 +184,10 @@ index 5d87ed7c8..963b58f19 100644
    // engine.338 — builder 2026-11-21: a question is not a job pick; the answer is read as his words only, nothing filed
    const parsedMove = null;
 diff --git a/scripts/citizenVoice.js b/scripts/citizenVoice.js
-index 48edf3434..5eee90e9f 100644
+index 85c401625..fc8fcac82 100644
 --- a/scripts/citizenVoice.js
 +++ b/scripts/citizenVoice.js
-@@ -211,6 +211,8 @@ async function wakeForInterview(c, ownWake, cycle) {
+@@ -231,6 +231,8 @@ async function wakeForInterview(c, ownWake, cycle) {
    const [neighbors, sportsLine, lifeArc, bondsRes, familyLine, healthLine, cardRaw] = await Promise.all([
      W.coResidents(c.nh, c.popId), once('sports', () => W.loadSportsSlice()), W.loadLifeArc(c.popId), W.loadBonds(c.popId, { pairs: true }),
      W.loadFamily(c.popId), W.loadHealthState(c.popId), W.loadCardAnchor(c.popId)]);

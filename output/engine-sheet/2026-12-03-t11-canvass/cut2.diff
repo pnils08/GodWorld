@@ -1,0 +1,738 @@
+diff --git a/lib/citizenPage.js b/lib/citizenPage.js
+index 5badafc6a..ebe033864 100644
+--- a/lib/citizenPage.js
++++ b/lib/citizenPage.js
+@@ -101,7 +101,8 @@ function pageRefOf(text) {
+ // processMediaUsage_ ticks that background citizen's EmergenceCount and nothing else (no ledger UsageCount, no
+ // citation, no media appearance). Own words only — the scanCitizenPages.js admission rule, reflections only:
+ // never tension lines, office walls, desk notes, NIGHTLY or keyed docs; never the operator's page (Mags).
+-const OWN_WORDS_SLOT_RE = /^(?:morning|midday|afternoon|evening|night|work|PRESS|CONVO|INTERVIEW|DISCORD)$/;
++// CANVASS (pipeline.110 Task 11 cut 2, agy 2026-12-01 canvass #1): a resident's own answer to a councilmember at the door.
++const OWN_WORDS_SLOT_RE = /^(?:morning|midday|afternoon|evening|night|work|PRESS|CONVO|INTERVIEW|DISCORD|CANVASS)$/;
+ const OPERATOR_POPIDS = new Set(['POP-00005']);
+ const FAMILY_USAGE_TYPE = 'family-own-words';
+ function isOwnWords_(popId, meta, slot) {
+diff --git a/scripts/buildLivesSlice.js b/scripts/buildLivesSlice.js
+index 4e388cb08..8abb319b3 100644
+--- a/scripts/buildLivesSlice.js
++++ b/scripts/buildLivesSlice.js
+@@ -94,7 +94,8 @@ function pageText(content, every = EVERY_PAGE) { return (every ? scan().citizenT
+ // 194 docs, none on a citizen's page), never their words — and the newsroom does not cover itself (codex pipeline.97 F1/F2).
+ const readsEvery = (every, profile) => !!every && !isMedia(profile);
+ // Where the words were said, as the roster and the passage name it — never the slot key.
+-const SLOT_WORD = { CONVO: 'in conversation', work: 'after work', PRESS: 'to a reporter', INTERVIEW: 'in an interview', DISCORD: 'in a talk', DEBATE: 'in a debate' };
++// CANVASS: builder 2026-12-03 "Yes, quotable, credited to the door" (pipeline.110 Task 11 cut 2).
++const SLOT_WORD = { CONVO: 'in conversation', work: 'after work', PRESS: 'to a reporter', INTERVIEW: 'in an interview', DISCORD: 'in a talk', DEBATE: 'in a debate', CANVASS: 'to their councilmember at the door' };
+ function slotWord(slot) {
+   const m = /^([A-Za-z]+)((?:-tension(?:-resolved)?)?)$/.exec(String(slot || ''));
+   const base = m ? m[1] : String(slot || '');
+diff --git a/scripts/canvassDoors.js b/scripts/canvassDoors.js
+new file mode 100644
+index 000000000..efbaa6ea9
+--- /dev/null
++++ b/scripts/canvassDoors.js
+@@ -0,0 +1,181 @@
++'use strict';
++/**
++ * scripts/canvassDoors.js — a council seat's door-knock (pipeline.110 Task 11, cut 2).
++ * Plan: docs/plans/2026-11-10-role-citizens-wake-as-themselves.md §Task 11 — canvass kept and made real (builder
++ * 2026-12-01: "yes you can build the canvass as a door knock"), built to agy's seven (output/antigravity/
++ * 2026-12-01-review-canvass-door-knock.md).
++ *
++ * The councilmember names residents of one neighborhood of her district, or knocks on doors: up to three adults who
++ * live there answer, each as themselves, through the citizen-voice interview the press uses (scripts/citizenVoice.js
++ * voiceOne → wakeForInterview: their dials, their life, their page memory, their hood), told who is at the door and her
++ * question in her words. Their words come back to her as they said them.
++ *
++ * Nothing is written while she is awake: the doors are voiced with record off and their answers staged. Each answer
++ * becomes the resident's own — a page doc and one Reflection_Intake row under CANVASS — only after her wake lands
++ * (commitDoors), never under --no-write. One CANVASS row per resident per Cycle.
++ *
++ * Who answers (agy canvass #3): an adult (18+ by BirthYear, the sim's year for the Cycle), not deceased / archived /
++ * moved / traded, with dials, a name and a neighborhood, living in that hood (child areas folded to it), not the seat
++ * herself, not in hospital care, not held in custody, not already knocked this Cycle. The draw is a seed of the wake
++ * (Cycle, office, date, hood), never a pick by code for a reason. A hood short of three knocks what it has.
++ *
++ * Every read goes through `deps` for tests.
++ */
++const fs = require('fs');
++const path = require('path');
++const crypto = require('crypto');
++const ROOT = path.resolve(__dirname, '..');
++
++const DOORS = 3;
++const DOOR_TIMEOUT_MS = 90000;    // one door's model call; a hung door cannot hold the civic run (agy canvass #6)
++const LABEL = 'CANVASS';
++const GONE_RE = /deceased|archived|moved|traded/i;
++const CUSTODY_RE = /^(pending|held)$/i;   // beatSliceKit.js CUSTODY_STATES — a case that still holds someone
++
++const s = (v) => String(v == null ? '' : v).trim();
++const low = (v) => s(v).toLowerCase();
++const blank = (v) => s(v) === '';
++const simYear = (cycle) => require('../lib/citizenDerivation').simYearFromCycle(cycle);   // the engine's calendar (2042 = C105–C156)
++
++function readJsonl(file) {
++  let text;
++  try { text = fs.readFileSync(file, 'utf8'); }
++  catch (e) { throw new Error(e && e.code === 'ENOENT' ? 'the file is missing' : 'the file could not be opened'); }
++  const out = [];
++  let torn = 0;
++  for (const l of text.split('\n')) { if (!l.trim()) continue; try { out.push(JSON.parse(l)); } catch (e) { torn++; } }
++  if (torn && !out.length) throw new Error('the file is damaged');
++  return out;
++}
++function defaults(deps) {
++  const d = deps || {};
++  const root = d.root || ROOT;
++  const beat = (tab) => () => readJsonl(path.join(root, 'output', 'beats', tab + '.jsonl'));
++  return {
++    root,
++    ledgerRows: d.ledgerRows ? () => d.ledgerRows : () => readJsonl(path.join(root, 'output', 'simulation_ledger_snapshot.jsonl')).filter((r) => r && r.POPID),
++    hospitalRows: d.hospitalRows ? () => d.hospitalRows : beat('Hospital_Ledger'),
++    judicialRows: d.judicialRows ? () => d.judicialRows : beat('Judicial_Ledger'),
++    voice: d.voice || null,           // { buildPool, voiceOne, withReadMemo, clearRunCache, recordSaid } — citizenVoice + wakePerception
++    intakeRows: d.intakeRows || null, // async () => Reflection_Intake as objects, read fresh at commit
++  };
++}
++function voiceKit(d) {
++  if (d.voice) return d.voice;
++  const cv = require('./citizenVoice');
++  return { buildPool: require('../lib/wakePerception').buildPool, voiceOne: cv.voiceOne, withReadMemo: cv.withReadMemo, clearRunCache: cv.clearRunCache, recordSaid: cv.recordSaid };
++}
++
++// Who is out: in hospital care (not discharged, no outcome) or held in custody. A record that cannot be read throws —
++// a resident is never knocked on as if at home when the record that says where they are is unreadable.
++function awayFromHome(d) {
++  const away = new Set();
++  let hosp, jud;
++  try { hosp = d.hospitalRows(); } catch (e) { throw new Error('the hospital record could not be read (' + e.message + ')'); }
++  try { jud = d.judicialRows(); } catch (e) { throw new Error('the court record could not be read (' + e.message + ')'); }
++  for (const r of hosp) if (blank(r.DischargeCycle) && blank(r.Outcome) && s(r.POPID)) away.add(s(r.POPID).toUpperCase());
++  for (const r of jud) if (CUSTODY_RE.test(s(r.StatusNow)) && s(r.POPID)) away.add(s(r.POPID).toUpperCase());
++  return away;
++}
++
++// Every resident the councilmember could find at home in `hood` this Cycle, by POPID order. c2p: child area -> hood
++// (lowercased keys, as buildCivicOfficeSlice.childToParentFromAudit); null = the map could not be read -> throws.
++function residentsAtHome({ hood, cycle, ledger, c2p, away, seatPop, knocked }) {
++  if (!c2p) throw new Error('the neighborhood map could not be read, so a resident of a child area cannot be placed');
++  const fold = (h) => { const k = low(h); return (Object.prototype.hasOwnProperty.call(c2p, k) && c2p[k]) || s(h); };
++  const year = simYear(cycle);
++  return ledger.filter((r) => {
++    const pop = s(r.POPID).toUpperCase(), born = Number(r.BirthYear);
++    return pop && pop !== s(seatPop).toUpperCase() && !GONE_RE.test(s(r.Status)) && !blank(r.DialState) && !blank(r.Name) &&
++      !blank(r.Neighborhood) && low(fold(r.Neighborhood)) === low(hood) && !blank(r.BirthYear) && isFinite(born) && year - born >= 18 &&
++      !away.has(pop) && !knocked.has(pop);
++  }).sort((a, b) => s(a.POPID).localeCompare(s(b.POPID)));
++}
++// The draw: each resident's place is a hash of the wake's seed and their POPID. The same wake draws the same doors.
++function drawDoors(residents, seed, n) {
++  const key = (r) => crypto.createHash('sha1').update(seed + '|' + s(r.POPID).toUpperCase()).digest('hex');
++  return residents.map((r) => [key(r), r]).sort((a, b) => a[0].localeCompare(b[0])).slice(0, n == null ? DOORS : n).map((x) => x[1]);
++}
++// The doors she named: by POPID or by name (case and spacing aside). A name that matches no resident at home is
++// "could not be reached" — never why (a draw rule is not hers to see) — and the other doors go on.
++function namedDoors(people, residents) {
++  const want = (people || []).map(s).filter(Boolean).slice(0, DOORS);
++  const norm = (v) => low(v).replace(/\s+/g, ' ');
++  return want.map((w) => {
++    const hit = residents.find((r) => s(r.POPID).toUpperCase() === w.toUpperCase() || norm(r.Name) === norm(w));
++    return hit ? { resident: hit } : { asked: w };
++  });
++}
++
++// Knock. o: { office, cycle, date, hood, ask, people?, c2p, knocked (Set of POPIDs), line (who is at the door), deps? }
++// -> { doors: [{ popid, name, answer } | { name, reached: false }], none?: string }. Writes nothing.
++async function knockDoors(o) {
++  const d = defaults(o.deps);
++  const v = voiceKit(d);
++  let ledger;
++  try { ledger = d.ledgerRows(); } catch (e) { throw new Error('the citizen ledger could not be read (' + e.message + ')'); }
++  const away = awayFromHome(d);
++  const residents = residentsAtHome({ hood: o.hood, cycle: o.cycle, ledger, c2p: o.c2p, away, seatPop: o.office.popid, knocked: o.knocked || new Set() });
++  const plan = (o.people && o.people.length) ? namedDoors(o.people, residents)
++    : drawDoors(residents, [o.cycle, o.office.officeId, o.date, low(o.hood)].join('|')).map((r) => ({ resident: r }));
++  if (!plan.length) return { doors: [], none: 'No adult resident of ' + o.hood + ' could be reached at home this week.' };
++  return v.withReadMemo(async () => {
++    v.clearRunCache();
++    const pool = await v.buildPool({ shapedMin: 0, lifeMinChars: 0 });
++    const doors = await Promise.all(plan.map(async (p) => {
++      if (!p.resident) return { name: p.asked, reached: false };
++      const popid = s(p.resident.POPID).toUpperCase(), name = s(p.resident.Name);
++      try {
++        const r = await v.voiceOne(pool, popid, o.ask, { cycle: o.cycle, record: false, dry: false, interviewMode: true,
++          ownWake: { question: o.ask, door: o.line }, daypart: LABEL, timeoutMs: DOOR_TIMEOUT_MS });
++        const answer = s(r.spoken != null ? r.spoken : r.text);
++        if (!answer || r.abstain) return { popid, name, reached: false };
++        return { popid, name, answer, entry: pool.find((c) => c.popId === popid), bondPairs: r.bondPairs || [] };
++      } catch (e) {
++        return { popid, name, reached: false, fault: e.message };
++      }
++    }));
++    return { doors };
++  });
++}
++// What she hears: each answer word for word with who said it; a door nobody answered said as that.
++function doorsText(hood, k) {
++  if (k.none) return k.none;
++  return 'At the doors in ' + hood + ':\n' + k.doors.map((x) => x.answer ? x.name + ' (' + x.popid + '): ' + x.answer : x.name + ': could not be reached').join('\n\n');
++}
++
++// After her wake lands: each answer becomes the resident's own, under CANVASS. One row per resident per Cycle: a
++// resident who already has a CANVASS row this Cycle is skipped (a rerun of the wake, agy canvass #2). The Reflection_Intake
++// read is fresh (no memo). o: { cycle, ask, deps?, log? } -> [{ popid, recorded, skipped?, error? }]
++async function commitDoors(knocks, o) {
++  const d = defaults(o.deps);
++  const v = voiceKit(d);
++  const say = o.log || (() => {});
++  const heard = [];
++  for (const k of knocks || []) for (const x of k.doors || []) if (x.answer && x.entry) heard.push({ x, ask: k.ask });
++  if (!heard.length) return [];
++  let rows;
++  try { rows = await (d.intakeRows || (() => require('../lib/sheets').getSheetAsObjects('Reflection_Intake')))(); }
++  catch (e) { say('canvass: Reflection_Intake could not be read, no door answer recorded (' + e.message + ')'); return heard.map(({ x }) => ({ popid: x.popid, recorded: false, error: 'Reflection_Intake unreadable' })); }
++  const already = new Set(rows.filter((r) => s(r.Daypart).toUpperCase() === LABEL && Number(r.Cycle) === Number(o.cycle)).map((r) => s(r.POPID).toUpperCase()));
++  const out = [];
++  for (const { x, ask } of heard) {
++    if (already.has(x.popid)) { out.push({ popid: x.popid, recorded: false, skipped: 'already has a CANVASS row this Cycle' }); continue; }
++    try {
++      await v.recordSaid(x.entry, { spoken: x.answer }, { ask, cycle: o.cycle, daypart: LABEL, bondPairs: x.bondPairs });
++      already.add(x.popid);
++      out.push({ popid: x.popid, recorded: true });
++    } catch (e) { out.push({ popid: x.popid, recorded: false, error: e.message }); say('canvass: ' + x.popid + ' not recorded: ' + e.message); }
++  }
++  return out;
++}
++// Residents already knocked this Cycle, off the week's move ledger (each canvass move's answered POPIDs).
++function knockedThisCycle(moveLedger, cycle) {
++  const k = new Set();
++  for (const m of (moveLedger && moveLedger.values ? moveLedger.values() : [])) {
++    if (m && m.type === 'canvass' && Number(m.cycle) === Number(cycle) && m.status !== 'rejected') ((m.payload && m.payload.answered) || []).forEach((p) => k.add(s(p).toUpperCase()));
++  }
++  return k;
++}
++
++module.exports = { DOORS, DOOR_TIMEOUT_MS, LABEL, simYear, awayFromHome, residentsAtHome, drawDoors, namedDoors, knockDoors, doorsText, commitDoors, knockedThisCycle };
+diff --git a/scripts/citizenVoice.js b/scripts/citizenVoice.js
+index 48edf3434..d85ce1903 100644
+--- a/scripts/citizenVoice.js
++++ b/scripts/citizenVoice.js
+@@ -43,7 +43,14 @@ const sheets = require('/root/GodWorld/lib/sheets');
+ // Relationship_Bonds once per loader per citizen and hit the Sheets per-minute read quota at 13:16). A run's only sheet
+ // write is the Reflection_Intake append, which reads nothing back, so a tab read once holds for the whole run. A failed
+ // read is not kept: the next call reads again.
+-{
++// pipeline.110 Task 11 cut 2 (2026-12-03): the memo patches the shared lib/sheets module, so it is installed by the CLI
++// and, for a caller that imports this file (a council seat's door-knock inside the civic run), only around the doors
++// (withReadMemo) — never for the importing process's whole run, whose own reads must see its own writes.
++let memoOn = false;
++function installReadMemo() {
++  if (memoOn) return () => {};
++  memoOn = true;
++  const keepRaw = sheets.getRawSheetData, keepObj = sheets.getSheetAsObjects;
+   const rawRead = sheets.getRawSheetData;
+   const memo = new Map();
+   // pipeline.121 task 5 (agy 2026-11-29 F8): a read the per-minute quota turns away is read again after the minute
+@@ -77,6 +84,11 @@ const sheets = require('/root/GodWorld/lib/sheets');
+     })().catch((e) => { objMemo.delete(tab); throw e; }));
+     return objMemo.get(tab);
+   };
++  return () => { sheets.getRawSheetData = keepRaw; sheets.getSheetAsObjects = keepObj; memoOn = false; };
++}
++async function withReadMemo(fn) {
++  const restore = installReadMemo();
++  try { return await fn(); } finally { restore(); }
+ }
+ const dials = require('/root/GodWorld/lib/citizenDials');
+ const page = require('/root/GodWorld/lib/citizenPage');
+@@ -140,7 +152,9 @@ async function readStdin() {
+   return buf.trim();
+ }
+ 
+-async function generate(system, user, maxTokens, temperature, model) {
++// timeoutMs: the caller's limit on one call (a council door-knock passes one, so a hung door cannot hold the civic run);
++// none given = no limit, as every caller before had.
++async function generate(system, user, maxTokens, temperature, model, timeoutMs) {
+   const selectedModel = model || DEFAULT_MODEL;
+   // A provider that is busy (429) or down (5xx) refuses before anything is generated, so a retry can double nothing.
+   // 2026-11-22: llama-4-maverick flapped 503/429 upstream and four of four interviews were lost in one wake.
+@@ -149,6 +163,7 @@ async function generate(system, user, maxTokens, temperature, model) {
+   for (let attempt = 0; ; attempt++) {
+     const r = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+       method: 'POST',
++      ...(timeoutMs ? { signal: AbortSignal.timeout(timeoutMs) } : {}),
+       headers: { Authorization: 'Bearer ' + process.env.OPENROUTER_API_KEY, 'Content-Type': 'application/json', 'HTTP-Referer': 'https://godworld.local' },
+       body: JSON.stringify({ model: selectedModel, max_tokens: maxTokens,
+         ...(/^deepseek\/deepseek-v4/.test(selectedModel) ? { reasoning: { enabled: false } } : {}), // builder 2026-10-12
+@@ -227,14 +242,20 @@ async function wakeForInterview(c, ownWake, cycle) {
+     contextText: [question, textureLine, sportsLine, bondsRes.line, familyLine, healthLine, c.nh, c.occ, P.WAKE_FRAME[wake] || ''].filter(Boolean).join(' '),
+     extraCandidates: resonance.tensionCandidates(tensionState[c.popId]).concat(resonance.unlivedCandidates(c.memReg)),
+   });
+-  const asked = reporter + ' from the Bay Tribune asks you: "' + memoryFence.sanitize(question).replace(/"/g, "'") + '" Answer in your own words; if it has not happened to you, say so.';
++  // pipeline.110 Task 11 cut 2 (agy 2026-12-01 canvass #5): a councilmember at the door is named as who she is, never as
++  // the paper; ownWake.door is the caller's whole line ("Councilmember Janae Rivers, District 5"). The press keeps its line.
++  const door = String(ownWake.door || '').trim();
++  const asked = (door ? door + ' is at your door and asks you: "' : reporter + ' from the Bay Tribune asks you: "') +
++    memoryFence.sanitize(question).replace(/"/g, "'") + '" Answer in your own words; if it has not happened to you, say so.';
+   const p = P.buildVoicePrompts(c, neighbors, sportsLine, lifeArc, textureLine, bondsRes.line, familyLine, healthLine, pageRead.block,
+     cycle, tensionBlock, editionLine, '', cardBlock, voiceLine, livedLine, showFenced, asked, wake);
+   return { system: p.system, user: p.user, bondPairs: bondsRes.pairs || [] };
+ }
+ 
+ async function voiceOne(pool, popId, ask, { cycle, maxTokens, record, dry, preText, preKind, preScore, preMax, pageKey, evidenceBound,
+-  interviewMode, livedContextAllowed, ownLife, ownWake, model }) {
++  interviewMode, livedContextAllowed, ownLife, ownWake, model, daypart, timeoutMs }) {
++  // daypart: the label the answer is recorded under (default PRESS; a council door-knock records CANVASS — agy canvass #1)
++  const label = daypart || 'PRESS';
+   const c = pool.find((p) => p.popId === popId);
+   if (!c) { const e = new Error(`${popId} not voiceable (no DialState / not in ledger / no name+hood)`); e.code = 2; throw e; }
+   // Recording an evidence-bound interview is the citizen cron hearing them.
+@@ -318,7 +339,7 @@ async function voiceOne(pool, popId, ask, { cycle, maxTokens, record, dry, preTe
+ 
+   if (dry) {
+     console.log('--- system ---\n' + system + '\n--- user ---\n' + user);
+-    if (record) console.log(`--- [dry-run --record] would write: page doc (daypart=PRESS) + tension open/resolve + 1 Reflection_Intake row (applied=no) for ${c.popId} ---`);
++    if (record) console.log(`--- [dry-run --record] would write: page doc (daypart=${label}) + tension open/resolve + 1 Reflection_Intake row (applied=no) for ${c.popId} ---`);
+     console.log('--- (dry-run: no API call, no writes) ---');
+     return { popId: c.popId, name: c.name, nh: c.nh, occ: c.occ, disposition: disp, text: null, recorded: false };
+   }
+@@ -327,8 +348,8 @@ async function voiceOne(pool, popId, ask, { cycle, maxTokens, record, dry, preTe
+   // (e.g. "filed: <headline>") through the exact page+intake write-block, with
+   // NO DeepSeek generation — the author-side mirror of the quote pre-pass.
+   const text = preText != null ? String(preText) :
+-    woke ? await generate(system, user, WAKE_QUESTION_TOKENS, 0.85, DEFAULT_MODEL)   // the citizen's own wake model and temperature
+-      : await generate(system, user, maxTokens, evidenceBound ? 0.25 : 0.85, model);
++    woke ? await generate(system, user, WAKE_QUESTION_TOKENS, 0.85, DEFAULT_MODEL, timeoutMs)   // the citizen's own wake model and temperature
++      : await generate(system, user, maxTokens, evidenceBound ? 0.25 : 0.85, model, timeoutMs);
+   if (!text) { const e = new Error('empty generation'); e.code = 3; throw e; }
+ 
+   // S389 — unwrap the evidence-mode envelope BEFORE anything records it. `text` stays
+@@ -340,86 +361,94 @@ async function voiceOne(pool, popId, ask, { cycle, maxTokens, record, dry, preTe
+   if (record && said.abstain) {
+     console.error(`[record] abstain (${said.reason}) — no page doc, no classify, no intake row`);
+   } else if (record) {
+-    // Wake write block (citizen-wake.js steps 1–4 pattern), daypart='PRESS'. Page + gated
+-    // intake ONLY — no dials, no LifeHistory, no markRecalled, no rotation state.
+-    const tensionState = loadTensionState();
+-    const openTensions = openTensionsFor(tensionState, c.popId, cycle);
++    recorded = await recordSaid(c, said, { ask, cycle, daypart: label, bondPairs, preText, preKind, preScore, preMax, pageKey });
++  }
+ 
+-    // 1) classify first so affect rides the page doc metadata (guarded — a classifier
+-    //    failure must never block the page append).
+-    //    engine.347 Task 3 (builder 2026-11-17: "keep it on drive small"): a reporter's "filed: <headline>"
+-    //    line is work done, landed by its fixed tag — the classifier does not guess from a headline.
+-    //    pipeline.112: the caller names the kind (--record-kind); the line itself carries no label.
+-    const selfKind = reporterDial.recordKind(preText, preKind);   // 'filed' | 'graded' | null
+-    let cls = {};
+-    if (selfKind === 'filed') cls = { event: reporterDial.FILED_TAG, affect: reporterDial.NO_MOOD, raw: 'filed (fixed tag)' };
+-    else try { cls = await classifier.classifyTripleReflection_(said.spoken, openTensions.map((t) => t.q)); } catch (e) { cls = { raw: 'classify threw: ' + e.message }; }
++  return { popId: c.popId, name: c.name, nh: c.nh, occ: c.occ, disposition: disp, text, recorded, spoken: said.spoken, abstain: !!said.abstain, bondPairs };
++}
+ 
+-    // 2) narrative store: page pointer + reflection doc.
+-    const ptr = await page.ensurePagePointer_(c.popId);
+-    if (ptr.error) throw new Error('ensurePagePointer_: ' + ptr.error);
+-    const graded = selfKind === 'graded';
+-    // pipeline.96: the same ask rerun the same day is that interview again (one doc); a grade keeps its own key below.
+-    const slot = PAGE_EVENT_KEY && !graded ? { day: page.pageDayOf(new Date()), ref: page.pageRefOf(ask) } : {};
+-    const appended = await page.appendReflection_(c.popId, said.spoken, {
+-      cycle, daypart: 'PRESS', ...slot,
+-      // pipeline.77: a reporter's "graded:" line keeps its own doc — one PRESS id per Cycle let it
+-      // overwrite the same Cycle's "filed:" line (C111 reruns, 2026-10-15).
+-      // pipeline.79 (codex #4): keyed per package (graded-<persona>) so two seats on one POPID
+-      // (Nia daily + weekly) never share a grade doc.
+-      ...(graded ? { key: pageKey || 'graded' } : {}),
+-      // plan Task 2: a grade carries its score and its max in metadata
+-      extra: { affect: cls.affect || null, event: cls.event || null, ask: String(ask).slice(0, 120), kind: selfKind || null,
+-        score: graded && Number.isInteger(Number(preScore)) && preScore != null ? Number(preScore) : null,
+-        scoreMax: graded && Number.isInteger(Number(preMax)) && preMax != null ? Number(preMax) : null },
+-    });
+-    if (appended.error) throw new Error('appendReflection_: ' + appended.error);
+-    console.error(`[record] page ${ptr.tag} <- PRESS doc ${appended.id || '?'}`);
++// The wake write block (citizen-wake.js steps 1–4 pattern), under the caller's label (PRESS unless named). Page + gated
++// intake ONLY — no dials, no LifeHistory, no markRecalled, no rotation state. Split out of voiceOne (pipeline.110 Task 11
++// cut 2) so a council door-knock can record an answer it already heard, after the councilmember's wake lands
++// (agy canvass #4); voiceOne's own record path runs exactly these lines. -> true
++async function recordSaid(c, said, o) {
++  const { ask, cycle, bondPairs, preText, preKind, preScore, preMax, pageKey } = o || {};
++  const label = (o && o.daypart) || 'PRESS';
++  const tensionState = loadTensionState();
++  const openTensions = openTensionsFor(tensionState, c.popId, cycle);
+ 
+-    // 3) tension register — resolution first, then new capture (wake semantics, shared file).
+-    const tlist = tensionState[c.popId] = tensionState[c.popId] || [];
+-    let resolvedText = ''; // engine.101 — rides intake col K when a resolution fired
+-    if (cls.resolves != null && openTensions[cls.resolves]) {
+-      const t = openTensions[cls.resolves];
+-      t.status = 'resolved'; t.resolvedCy = cycle;
+-      resolvedText = t.q;
+-      await page.appendReflection_(c.popId, t.q, { cycle, daypart: 'PRESS', ...slot, key: 'tension-resolved', extra: { type: 'tension', kind: 'resolved' } });
+-      console.error(`[record] tension RESOLVED <- "${t.q.slice(0, 80)}"`);
+-    }
+-    if (cls.tension && !tlist.some((t) => t.status === 'open' && t.q.toLowerCase() === cls.tension.toLowerCase())) {
+-      const openNow = tlist.filter((t) => t.status === 'open');
+-      if (openNow.length >= TENSION_CAP) {
+-        const oldest = openNow.reduce((a, b) => ((Number(a.cy) || 0) <= (Number(b.cy) || 0) ? a : b));
+-        tlist.splice(tlist.indexOf(oldest), 1);
+-      }
+-      tlist.push({ q: cls.tension, cy: cycle, status: 'open' });
+-      await page.appendReflection_(c.popId, cls.tension, { cycle, daypart: 'PRESS', ...slot, key: 'tension', extra: { type: 'tension', kind: 'open' } });
+-      console.error(`[record] tension OPENED <- "${cls.tension.slice(0, 80)}"`);
+-    }
+-    saveTensionState(tensionState);
++  // 1) classify first so affect rides the page doc metadata (guarded — a classifier
++  //    failure must never block the page append).
++  //    engine.347 Task 3 (builder 2026-11-17: "keep it on drive small"): a reporter's "filed: <headline>"
++  //    line is work done, landed by its fixed tag — the classifier does not guess from a headline.
++  //    pipeline.112: the caller names the kind (--record-kind); the line itself carries no label.
++  const selfKind = reporterDial.recordKind(preText, preKind);   // 'filed' | 'graded' | null
++  let cls = {};
++  if (selfKind === 'filed') cls = { event: reporterDial.FILED_TAG, affect: reporterDial.NO_MOOD, raw: 'filed (fixed tag)' };
++  else try { cls = await classifier.classifyTripleReflection_(said.spoken, openTensions.map((t) => t.q)); } catch (e) { cls = { raw: 'classify threw: ' + e.message }; }
++
++  // 2) narrative store: page pointer + reflection doc.
++  const ptr = await page.ensurePagePointer_(c.popId);
++  if (ptr.error) throw new Error('ensurePagePointer_: ' + ptr.error);
++  const graded = selfKind === 'graded';
++  // pipeline.96: the same ask rerun the same day is that interview again (one doc); a grade keeps its own key below.
++  const slot = PAGE_EVENT_KEY && !graded ? { day: page.pageDayOf(new Date()), ref: page.pageRefOf(ask) } : {};
++  const appended = await page.appendReflection_(c.popId, said.spoken, {
++    cycle, daypart: label, ...slot,
++    // pipeline.77: a reporter's "graded:" line keeps its own doc — one PRESS id per Cycle let it
++    // overwrite the same Cycle's "filed:" line (C111 reruns, 2026-10-15).
++    // pipeline.79 (codex #4): keyed per package (graded-<persona>) so two seats on one POPID
++    // (Nia daily + weekly) never share a grade doc.
++    ...(graded ? { key: pageKey || 'graded' } : {}),
++    // plan Task 2: a grade carries its score and its max in metadata
++    extra: { affect: cls.affect || null, event: cls.event || null, ask: String(ask).slice(0, 120), kind: selfKind || null,
++      score: graded && Number.isInteger(Number(preScore)) && preScore != null ? Number(preScore) : null,
++      scoreMax: graded && Number.isInteger(Number(preMax)) && preMax != null ? Number(preMax) : null },
++  });
++  if (appended.error) throw new Error('appendReflection_: ' + appended.error);
++  console.error(`[record] page ${ptr.tag} <- ${label} doc ${appended.id || '?'}`);
+ 
+-    // 4) gated intake row — the cycle drain reads this; dials move there, not here.
+-    //    engine.130: A-K shape (was A-H — PRESS rows dropped BondTarget/Tension/Resolves,
+-    //    so the drain's bond-intensity nudge never saw a PRESS mention of a bonded citizen).
+-    const bondHits = matchBondTargets_(said.spoken, bondPairs);
+-    const bondTarget = bondHits.length ? bondHits[0].pop : '';
+-    if (selfKind === 'graded') {
+-      // engine.347 Task 3 (builder 2026-11-16: "all media is 3/3 so its not the best method to grade them on"):
+-      // the desk grade moves no dial. The page line above stays — the next wake reads it back.
+-      console.error('[record] grade line: page only, no Reflection_Intake row');
+-    } else if (cls.event || cls.affect) {
+-      await sheets.appendRows('Reflection_Intake', [[
+-        new Date().toISOString(), c.popId, cycle, 'PRESS', cls.event || '', said.spoken.replace(/\n/g, ' '), 'no', cls.affect || '',
+-        bondTarget, cls.tension || '', resolvedText,
+-      ]]);
+-      console.error(`[record] Reflection_Intake <- event=[${cls.event || '-'}] affect=[${cls.affect || '-'}]${bondTarget ? ' bondTarget=' + bondTarget : ''} (applied=no, gated)`);
+-    } else {
+-      console.error(`[record] classifier off-vocab/err, intake skipped: ${cls.raw}`);
++  // 3) tension register — resolution first, then new capture (wake semantics, shared file).
++  const tlist = tensionState[c.popId] = tensionState[c.popId] || [];
++  let resolvedText = ''; // engine.101 — rides intake col K when a resolution fired
++  if (cls.resolves != null && openTensions[cls.resolves]) {
++    const t = openTensions[cls.resolves];
++    t.status = 'resolved'; t.resolvedCy = cycle;
++    resolvedText = t.q;
++    await page.appendReflection_(c.popId, t.q, { cycle, daypart: label, ...slot, key: 'tension-resolved', extra: { type: 'tension', kind: 'resolved' } });
++    console.error(`[record] tension RESOLVED <- "${t.q.slice(0, 80)}"`);
++  }
++  if (cls.tension && !tlist.some((t) => t.status === 'open' && t.q.toLowerCase() === cls.tension.toLowerCase())) {
++    const openNow = tlist.filter((t) => t.status === 'open');
++    if (openNow.length >= TENSION_CAP) {
++      const oldest = openNow.reduce((a, b) => ((Number(a.cy) || 0) <= (Number(b.cy) || 0) ? a : b));
++      tlist.splice(tlist.indexOf(oldest), 1);
+     }
+-    recorded = true;
++    tlist.push({ q: cls.tension, cy: cycle, status: 'open' });
++    await page.appendReflection_(c.popId, cls.tension, { cycle, daypart: label, ...slot, key: 'tension', extra: { type: 'tension', kind: 'open' } });
++    console.error(`[record] tension OPENED <- "${cls.tension.slice(0, 80)}"`);
+   }
++  saveTensionState(tensionState);
+ 
+-  return { popId: c.popId, name: c.name, nh: c.nh, occ: c.occ, disposition: disp, text, recorded };
++  // 4) gated intake row — the cycle drain reads this; dials move there, not here.
++  //    engine.130: A-K shape (was A-H — PRESS rows dropped BondTarget/Tension/Resolves,
++  //    so the drain's bond-intensity nudge never saw a PRESS mention of a bonded citizen).
++  const bondHits = matchBondTargets_(said.spoken, bondPairs);
++  const bondTarget = bondHits.length ? bondHits[0].pop : '';
++  if (selfKind === 'graded') {
++    // engine.347 Task 3 (builder 2026-11-16: "all media is 3/3 so its not the best method to grade them on"):
++    // the desk grade moves no dial. The page line above stays — the next wake reads it back.
++    console.error('[record] grade line: page only, no Reflection_Intake row');
++  } else if (cls.event || cls.affect) {
++    await sheets.appendRows('Reflection_Intake', [[
++      new Date().toISOString(), c.popId, cycle, label, cls.event || '', said.spoken.replace(/\n/g, ' '), 'no', cls.affect || '',
++      bondTarget, cls.tension || '', resolvedText,
++    ]]);
++    console.error(`[record] Reflection_Intake <- event=[${cls.event || '-'}] affect=[${cls.affect || '-'}]${bondTarget ? ' bondTarget=' + bondTarget : ''} (applied=no, gated)`);
++  } else {
++    console.error(`[record] classifier off-vocab/err, intake skipped: ${cls.raw}`);
++  }
++  return true;
+ }
+ 
+ async function runBatch(batchPath, cycle) {
+@@ -458,7 +487,7 @@ async function runBatch(batchPath, cycle) {
+   console.log(JSON.stringify(out, null, 2));
+ }
+ 
+-(async () => {
++if (require.main === module) { installReadMemo(); (async () => {
+   const cycle = Number(arg('cycle', null)) || (() => { try { return getCurrentCycle(); } catch (e) { return null; } })();
+ 
+   const batchPath = arg('batch', null);
+@@ -507,4 +536,8 @@ async function runBatch(batchPath, cycle) {
+   if (DRY) process.exit(0);
+   if (JSON_OUT) console.log(JSON.stringify({ popId: r.popId, name: r.name, nh: r.nh, occ: r.occ, disposition: r.disposition, text: r.text, usage: lastCall }, null, 2));
+   else console.log(r.text);
+-})().catch((e) => { console.error('citizenVoice ERR: ' + e.message); process.exit(1); });
++})().catch((e) => { console.error('citizenVoice ERR: ' + e.message); process.exit(1); }); }
++
++// pipeline.110 Task 11 cut 2: importable (agy canvass #7) — the CLI above runs only as the entry point.
++function clearRunCache() { RUN_CACHE.clear(); showNights = null; }
++module.exports = { voiceOne, wakeForInterview, recordSaid, withReadMemo, clearRunCache, DEFAULT_MODEL, WAKE_QUESTION_TOKENS };
+diff --git a/scripts/cron-civic-run.js b/scripts/cron-civic-run.js
+index 65f03233c..b9f615efa 100644
+--- a/scripts/cron-civic-run.js
++++ b/scripts/cron-civic-run.js
+@@ -4314,8 +4314,11 @@ function seatGateContext({ office, cycle, root, audit, officeMap }) {
+ 
+ // As runWorkerDatawake (model chain, finish verdict, figures-not-handed logged, --no-write prints and saves nothing),
+ // plus: moves are tools checked when called and written after the loop, one id per move; the record is template seat/1.
+-// o: { cycle, date, officeMap, audit, noWrite, deps? } — deps (tests): root, dw, gate, wakeDeps, askTool, ask,
+-//    readExec, recordPosition, queueJobStatement, log.
++// o: { cycle, date, officeMap, audit, noWrite, canvassTrial?, deps? } — deps (tests): root, dw, gate, wakeDeps, askTool, ask,
++//    readExec, recordPosition, queueJobStatement, log, doors, doorDeps, commitDoors.
++// cut 2: with the door-knock on (seatWake.isCanvassOn, or a --no-write trial) she is offered canvass; the doors she knocks
++// are voiced during her wake with nothing written, and become the residents' own (scripts/canvassDoors.js commitDoors) only
++// after her wake is saved — never under --no-write.
+ async function runSeatDatawake(duty, o) {
+   const d = o.deps || {};
+   const root = d.root || ROOT;
+@@ -4326,7 +4329,12 @@ async function runSeatDatawake(duty, o) {
+   const gate = d.gate || seatGateContext({ office, cycle, root, audit: o.audit, officeMap: o.officeMap });
+   const w = await seatWake.buildWake({ officeId: office.officeId, cycle, officeMap: o.officeMap, date: o.date, gate, deps: d.wakeDeps });
+   const askTool = d.askTool || require('./workerAsk').askWorkerTool({ seat: true });
+-  const toolset = seatWake.toolsFor(w, gate, { validate: validateDatawakeMoves, askTool });
++  const canvassOn = seatWake.isCanvassOn(office.officeId) || !!o.canvassTrial;
++  const canvassDoors = require('./canvassDoors');
++  const doors = !canvassOn ? null : (d.doors || { knock: (i) => canvassDoors.knockDoors({ office: w.office, cycle, date: o.date, hood: i.hood, ask: i.ask,
++    people: i.people, c2p: gate.geographyIssue ? null : gate.childToParent, knocked: canvassDoors.knockedThisCycle(gate.moveLedger, cycle),
++    line: seatWake.askerLine(w.office), deps: d.doorDeps }) });
++  const toolset = seatWake.toolsFor(w, gate, { validate: validateDatawakeMoves, askTool, canvass: canvassOn });
+   say('seat wake ' + office.agentDir + ': system ' + w.system.length + ' / user ' + w.user.length + ' chars; memory ' + w.memory.entries.length +
+     '; records ' + Object.keys(w.records).length + '; tools ' + toolset.length + (w.unreadable.length ? '; unreadable: ' + w.unreadable.join(' | ') : ''));
+   const chain = modelChainFor(office.model || 'deepseek/deepseek-v4.1-flash-1017');
+@@ -4339,7 +4347,7 @@ async function runSeatDatawake(duty, o) {
+       // a fresh executor each attempt: a move staged by a failed attempt never carries over
+       ex = seatWake.seatExecutor({ office: w.office, gate, validate: validateDatawakeMoves,
+         readExec: d.readExec || workerWake.toolExecutor({ popid: office.popid, cycle, stage: { patrol: [] }, records: w.records, deps: d.wakeDeps, dw }),
+-        ask: d.ask || require('./workerAsk').askExecutor({ line: seatWake.askerLine(w.office) }, cycle, say) });
++        ask: d.ask || require('./workerAsk').askExecutor({ line: seatWake.askerLine(w.office) }, cycle, say), doors });
+       let got;
+       try {
+         got = await dw.openRouterToolLoop({ model: active, system: w.system, user: w.user, toolset, exec: ex.exec,
+@@ -4371,6 +4379,9 @@ async function runSeatDatawake(duty, o) {
+   rec.memory = { searchedOn: w.memory.key, entries: w.memory.entries.length, fromSearch: w.memory.fromSearch, newest: w.memory.newest, failed: w.memory.failed || [] };
+   rec.unreadable = w.unreadable;
+   rec.figuresNotHanded = loose;
++  // her doors, each answer whole with who said it (the residents' own records are written below, after her wake is saved)
++  if (ex.state.canvass.length) rec.canvass = ex.state.canvass.map((k) => ({ hood: k.hood, ask: k.ask, people: k.people, none: k.none,
++    doors: k.doors.map((x) => x.answer ? { popid: x.popid, name: x.name, answer: x.answer } : Object.assign({ name: x.name, reached: false }, x.popid ? { popid: x.popid } : {}, x.fault ? { fault: x.fault } : {})) }));
+   rec.finishReason = r.finishReason || null;
+   rec.dutyKind = duty.dutyKind;
+   rec.eventKeys = duty.eventKeys;
+@@ -4380,6 +4391,7 @@ async function runSeatDatawake(duty, o) {
+     console.log('tools: ' + (rec.toolTrace.length ? rec.toolTrace.map(t => t.tool + '(' + JSON.stringify(t.input) + ')').join('; ') : 'none'));
+     console.log('moves: ' + (mv.accepted.length ? JSON.stringify(mv.accepted) : 'none') + (mv.rejected.length ? ' / rejected ' + JSON.stringify(mv.rejected) : ''));
+     console.log('figures not handed or read: ' + (loose.length ? loose.join(', ') : 'none'));
++    for (const k of rec.canvass || []) console.log('doors (' + k.hood + ', nothing written): ' + JSON.stringify(k));
+     console.log('\n' + statement + '\n');
+     return { office: office.agentDir, ok: true, noWrite: true, record: rec, wake: w };
+   }
+@@ -4397,6 +4409,13 @@ async function runSeatDatawake(duty, o) {
+     else if (rec.positionWall.error) say('position-wall datawake skip: ' + rec.positionWall.error);
+     if (rec.positionWall.recorded === true) (d.queueJobStatement || queueJobStatement)(rec.popid, rec.cycle, 'CIVIC', statement, 'seat ' + rec.agentDir);
+   } catch (e) { rec.positionWall = { recorded: false, error: e.message }; say('position-wall datawake failed: ' + e.message); }
++  // her wake is saved: each door's answer becomes that resident's own (page + one Reflection_Intake row, CANVASS)
++  if (ex.state.canvass.length) {
++    try {
++      rec.canvassRecorded = await (d.commitDoors || canvassDoors.commitDoors)(ex.state.canvass, { cycle, deps: d.doorDeps, log: say });
++      say('canvass ' + office.agentDir + ': ' + rec.canvassRecorded.filter((x) => x.recorded).length + ' of ' + rec.canvassRecorded.length + ' answer(s) recorded on the residents\' pages');
++    } catch (e) { rec.canvassRecorded = { error: e.message }; say('canvass record failed: ' + e.message); }
++  }
+   fs.writeFileSync(outPath, JSON.stringify(rec, null, 2));
+   console.log('  [✓] ' + office.agentDir + ' — "' + statement.replace(/\s+/g, ' ').slice(0, 80) + '"');
+   return { office: office.agentDir, ok: true, dutyKind: duty.dutyKind, eventKeys: duty.eventKeys, out: path.relative(root, outPath) };
+@@ -4469,7 +4488,7 @@ async function runDatawake() {
+         const w = await seatWake.buildWake({ officeId: office.officeId, cycle: Number(cycle), officeMap, date, gate });
+         log('DRY ' + office.agentDir + ' holder=' + office.holder + ' template=seat/1 systemChars=' + w.system.length + ' userChars=' + w.user.length +
+           ' memory=' + w.memory.entries.length + ' records=' + Object.keys(w.records).length + ' tools=' +
+-          seatWake.toolsFor(w, gate, { validate: validateDatawakeMoves, askTool: require('./workerAsk').askWorkerTool({ seat: true }) }).length +
++          seatWake.toolsFor(w, gate, { validate: validateDatawakeMoves, askTool: require('./workerAsk').askWorkerTool({ seat: true }), canvass: seatWake.isCanvassOn(office.officeId) }).length +
+           ' board=' + gate.boardIds.size + (gate.confrontations.length ? ' confrontation=' + gate.confrontations[0].id : '') + ' last=' + (w.last ? w.last.date : 'none') +
+           (w.unreadable.length ? ' unreadable=' + w.unreadable.length : ''));
+         continue;
+@@ -4506,7 +4525,10 @@ async function runDatawake() {
+       // --seat-template (with --no-write and one --office only): a seat not yet on the live list is woken on the seat template
+       // for its trial read, nothing saved — the switch itself (seatWake.SEAT_LIVE) is the builder's word, untouched by this
+       const trialSeat = process.argv.includes('--seat-template') && ONLY && DATAWAKE_SEAT.test(String(duty.office.officeId || ''));
+-      if (datawakeRoute(duty.office.officeId) === 'seat' || trialSeat) { await runSeatDatawake(duty, { cycle, date, officeMap, audit, noWrite: true }); continue; }
++      // --canvass (with --seat-template): that trial is also offered the door-knock (seatWake.CANVASS_LIVE untouched); the
++      // doors are voiced, nothing is written to any resident
++      const canvassTrial = trialSeat && process.argv.includes('--canvass');
++      if (datawakeRoute(duty.office.officeId) === 'seat' || trialSeat) { await runSeatDatawake(duty, { cycle, date, officeMap, audit, noWrite: true, canvassTrial }); continue; }
+       if (!workerTemplateOn(duty.office.officeId)) throw new Error('--no-write is unavailable for an office with no worker fill (' + duty.office.agentDir + ')');
+       await runWorkerDatawake(duty, { cycle, date, officeMap, noWrite: true });
+     }
+diff --git a/scripts/scanCitizenPages.js b/scripts/scanCitizenPages.js
+index 829360378..b7c2e8014 100755
+--- a/scripts/scanCitizenPages.js
++++ b/scripts/scanCitizenPages.js
+@@ -21,7 +21,7 @@
+  *     after it (`PRESS-thu-kfbmdp` — pipeline.96) into `ref`; slot keeps the daypart
+  *   - metadata.type `reflection` or `tension` — never `office-position` (civic office statements,
+  *     CIVIC-cascade-STMT-* / CIVIC-datawake-*, ~425 docs; they have their own record)
+- *   - slot in the wake allowlist: morning|midday|afternoon|evening|night|work|PRESS|CONVO|INTERVIEW|
++ *   - slot in the wake allowlist: morning|midday|afternoon|evening|night|work|PRESS|CONVO|INTERVIEW|CANVASS|
+  *     DISCORD|DEBATE, each with an optional -tension / -tension-resolved tail (DEBATE: pipeline.97, builder
+  *     2026-10-30 "everything should be available to the media" — a citizen's words in a debate were the one
+  *     citizen page the collector turned away). Rejected by default: NIGHTLY-* (the editor's desk journal,
+@@ -54,12 +54,13 @@ const INDEX_PATH = path.join(INDEX_DIR, 'index.jsonl');
+ const META_PATH = path.join(INDEX_DIR, 'meta.json');
+ 
+ const ID_RE = /^cp-(POP-\d{5})-c(\d+)-(.+)$/;
+-const SLOT_RE = /^(?:morning|midday|afternoon|evening|night|work|PRESS|CONVO|INTERVIEW|DISCORD|DEBATE)(?:-tension(?:-resolved)?)?$/;
++// CANVASS (pipeline.110 Task 11 cut 2, builder 2026-12-03): a resident's answer to a councilmember at the door is their own words.
++const SLOT_RE = /^(?:morning|midday|afternoon|evening|night|work|PRESS|CONVO|INTERVIEW|DISCORD|DEBATE|CANVASS)(?:-tension(?:-resolved)?)?$/;
+ // pipeline.94: a page written with a weekday (citizenPage `day`) carries it after the daypart — `morning-thu`,
+ // `morning-thu-tension`. The weekday is split off here, so `slot` stays the daypart grammar every reader matches.
+ // pipeline.96: an interview page carries six letters a–p after the weekday (citizenPage `ref`) — `PRESS-thu-kfbmdp`,
+ // `PRESS-thu-kfbmdp-tension` — split off as `ref` the same way.
+-const DAY_SPLIT_RE = /^(morning|midday|afternoon|evening|night|work|PRESS|CONVO|INTERVIEW|DISCORD|DEBATE)-(sun|mon|tue|wed|thu|fri|sat)(?:-([a-p]{6}))?((?:-tension(?:-resolved)?)?)$/;
++const DAY_SPLIT_RE = /^(morning|midday|afternoon|evening|night|work|PRESS|CONVO|INTERVIEW|DISCORD|DEBATE|CANVASS)-(sun|mon|tue|wed|thu|fri|sat)(?:-([a-p]{6}))?((?:-tension(?:-resolved)?)?)$/;
+ const TYPES = new Set(['reflection', 'tension']);
+ const RULE = 'customId cp-POP-xxxxx-c<N>-<slot>, an optional -<weekday>[-<ref a-p x6>] after the daypart split off as day/ref; metadata.type in {reflection,tension}; slot matches ' +
+   SLOT_RE.source + '; cycle <= live cycle; non-empty content';
+diff --git a/scripts/seatWake.js b/scripts/seatWake.js
+index f2b8c20f9..4c78fecce 100644
+--- a/scripts/seatWake.js
++++ b/scripts/seatWake.js
+@@ -25,6 +25,11 @@ const { isJobDaypart } = require('../lib/jobStatementRows');
+ const SEAT_LIVE = new Set();
+ const isSeatLive = (officeId) => SEAT_LIVE.has(String(officeId || ''));
+ const SEAT_RE = /^COUNCIL-D([1-9])$/;
++// cut 2 — the door-knock's own switch (builder 2026-12-01: "yes you can build the canvass as a door knock"). Empty: no seat
++// is offered the canvass tool until the builder names one, so D5's trial 2 can run with it off. A --no-write trial turns it
++// on for its one wake (cron-civic-run.js --canvass).
++const CANVASS_LIVE = new Set();
++const isCanvassOn = (officeId) => CANVASS_LIVE.has(String(officeId || ''));
+ 
+ // MIRROR of phase05-citizens/updateCivicApprovalRatings.js CHALLENGER_NAMED_BELOW_ / SEAT_LOST_BELOW_ (engine.94 B.3 v3,
+ // builder 2026-10-08: "a civic office loses its seat at 30, at 40 the challenger is named"). Pinned by seatWake.test.js.
+@@ -40,6 +45,7 @@ const LOOP_CALLS = READS_PER_WAKE * 2 + MOVES_PER_WAKE;
+ const READS_SPENT = 'Your reads for this wake are spent.';
+ const MOVES_SPENT = 'Your moves for this wake are spent.';
+ const LATE_CALL = 'No more tool calls this wake.';
++const CANVASSED = 'You have knocked on doors this wake already.';
+ const REFLECTION_CYCLES = 3;   // the residents' words handed in the pack: this Cycle and the two before
+ 
+ // A file that cannot be read throws, its fault in plain words (workerWake.readFault: no parser text, no errno name): an
+@@ -341,7 +347,7 @@ async function buildWake(opts) {
+ // ---- the tools: described; nothing says when to use one ----
+ const fn = (name, description, properties, required) => ({ type: 'function', function: { name, description, parameters: { type: 'object', properties, required } } });
+ const CHECKED = ' Checked when you file it: the reply is "filed", or why it was not.';
+-const MOVE_TOOLS = new Set(['propose', 'answer', 'work', 'call_vote', 'renew']);
++const MOVE_TOOLS = new Set(['propose', 'answer', 'work', 'call_vote', 'renew', 'canvass']);
+ // The gate context with this wake's accepted moves laid over the week's record (status pending): a second call-vote or
+ // renewal on one row, or a second answer, is refused in one wake as the gate refuses it across wakes.
+ function stagedGate(gate, office, accepted) {
+@@ -359,7 +365,8 @@ function renewBand(row) {
+   return BUDGET_BANDS[low(row && row.PolicyDomain)] || null;
+ }
+ // validate: cron-civic-run.js validateDatawakeMoves (passed in: this file never loads the cron script).
+-function moveTools(wake, gate, validate) {
++// canvass: offer the door-knock (the seat is on CANVASS_LIVE, or a trial turned it on).
++function moveTools(wake, gate, validate, canvass) {
+   const office = wake.office;
+   const base = stagedGate(gate, office, []);
+   const takes = (m) => validate([m], base).accepted.length > 0;
+@@ -393,12 +400,18 @@ function moveTools(wake, gate, validate) {
+   if (renew.length) out.push(fn('renew', 'Ask the council to re-fund a running program on your board that is running low or ran dry; the council votes next week and the money lands the week after. ' +
+     'The amount is inside the row\'s band: ' + renew.map((x) => x.id + ' ' + money(x.band.min) + '–' + money(x.band.max)).join('; ') + '.' + CHECKED,
+   { initiativeId: { type: 'string', enum: renew.map((x) => x.id) }, amount: { type: 'string', description: 'a money string, as $4M' } }, ['initiativeId', 'amount']));
++  if (canvass) out.push(fn('canvass', 'Knock on doors in a neighborhood of your district and ask the residents who answer, in your own words. ' +
++    'Name the residents you want to see (people), or knock on whoever is home: up to three adults who live there answer, each as themselves, ' +
++    'and you hear what each one says, word for word. What they tell you is theirs too: it goes on their own record. Once a wake.' + CHECKED,
++  { neighborhood: { type: 'string', enum: office.hoods }, ask: { type: 'string', description: 'what you ask at the door' },
++    people: { type: 'array', items: { type: 'string' }, description: 'residents of that neighborhood, by name or POPID (up to three)' } }, ['neighborhood', 'ask']));
+   return out;
+ }
+-// opts: { validate, askTool } — askTool: workerAsk.askWorkerTool({ seat: true }) (passed in: it reads the office map and profiles)
++// opts: { validate, askTool, canvass } — askTool: workerAsk.askWorkerTool({ seat: true }) (passed in: it reads the office map and
++// profiles); canvass: the door-knock is offered (isCanvassOn or a trial)
+ function toolsFor(wake, gate, opts) {
+   const o = opts || {};
+-  return W.TOOLS.concat(W.LEAN_TOOLS(Object.keys(wake.records || {})), o.askTool ? [o.askTool] : [], moveTools(wake, gate || {}, o.validate));
++  return W.TOOLS.concat(W.LEAN_TOOLS(Object.keys(wake.records || {})), o.askTool ? [o.askTool] : [], moveTools(wake, gate || {}, o.validate, !!o.canvass));
+ }
+ // A move tool's call as the gate's move.
+ function moveFrom(name, input, gate) {
+@@ -412,18 +425,25 @@ function moveFrom(name, input, gate) {
+   if (name === 'answer') { const open = gate.confrontations || []; return { type: 'answer', confrontationId: open.length > 1 ? i.question : (open[0] || {}).id, text: i.text }; }
+   if (name === 'call_vote') return { type: 'call-vote', initiativeId: i.initiativeId };
+   if (name === 'renew') return { type: 'renew', initiativeId: i.initiativeId, amount: i.amount };
++  // the gate and its readers (civicProblemContinuity, buildCivicOfficeSlice) read payload.hood; the note is her question
++  if (name === 'canvass') return { type: 'canvass', hood: i.neighborhood, note: i.ask };
+   return { type: 'work', initiativeId: i.initiativeId };
+ }
+-// The seat's executor. o: { office, gate, validate, readExec(name, input), ask: { run(input) } }. A move is checked against
+-// the gate when called and its verdict returned at once; an accepted one is STAGED (state.accepted) and written by the
+-// caller after the loop. One executor per attempt: a retry starts with nothing staged.
++// The seat's executor. o: { office, gate, validate, readExec(name, input), ask: { run(input) }, doors? }. A move is checked
++// against the gate when called and its verdict returned at once; an accepted one is STAGED (state.accepted) and written by
++// the caller after the loop. One executor per attempt: a retry starts with nothing staged.
++// doors (cut 2): { knock({ hood, ask, people }) -> { doors, none? } } — canvassDoors.knockDoors bound to the wake; the doors
++// are voiced at once (nothing written) and staged on state.canvass for the caller to record after her wake lands.
+ function seatExecutor(o) {
+-  const state = { reads: 0, moves: 0, accepted: [], rejected: [] };
++  const state = { reads: 0, moves: 0, accepted: [], rejected: [], canvass: [] };
+   const exec = async (name, input) => {
+     if (MOVE_TOOLS.has(name)) {
++      if (name === 'canvass' && !o.doors) return 'unknown tool ' + name;
++      if (name === 'canvass' && state.canvass.length) return CANVASSED;
+       if (state.moves >= MOVES_PER_WAKE) return MOVES_SPENT;
+       state.moves++;
+       const move = moveFrom(name, input, o.gate);
++      if (name === 'canvass') return canvassMove(o, state, move, input || {});
+       const v = o.validate([move], stagedGate(o.gate, o.office, state.accepted));
+       if (v.accepted.length) { state.accepted.push(v.accepted[0]); return 'filed'; }
+       const r = v.rejected[0] || { move, reason: 'not filed' };
+@@ -437,7 +457,23 @@ function seatExecutor(o) {
+   };
+   return { exec, state };
+ }
++// The door-knock as a move: the gate checks the hood first (her district), then the doors are knocked and she hears them.
++// Filed with the residents who answered; no door reached at home = nothing filed. A record the draw needs that cannot be
++// read is said as that, and nothing is knocked.
++async function canvassMove(o, state, move, input) {
++  const v = o.validate([move], stagedGate(o.gate, o.office, state.accepted));
++  if (!v.accepted.length) { const r = v.rejected[0] || { move, reason: 'not filed' }; state.rejected.push(r); return 'not filed: ' + r.reason; }
++  if (!s(move.note)) { const r = { move, reason: 'canvass-missing-ask' }; state.rejected.push(r); return 'not filed: ' + r.reason; }
++  const people = Array.isArray(input.people) ? input.people : [];
++  let k;
++  try { k = await o.doors.knock({ hood: v.accepted[0].payload.hood, ask: move.note, people }); }
++  catch (e) { const r = { move, reason: 'canvass-unavailable(' + ((e && e.message) || e) + ')' }; state.rejected.push(r); return 'not filed: ' + r.reason; }
++  state.canvass.push({ hood: v.accepted[0].payload.hood, ask: move.note, people, doors: k.doors || [], none: k.none || null });
++  const answered = (k.doors || []).filter((x) => x.answer).map((x) => x.popid);
++  if (answered.length) state.accepted.push({ type: 'canvass', payload: Object.assign({}, v.accepted[0].payload, { answered }) });
++  return require('./canvassDoors').doorsText(v.accepted[0].payload.hood, k);
++}
+ 
+-module.exports = { SEAT_LIVE, isSeatLive, SEAT_RE, CHALLENGER_NAMED_BELOW, SEAT_LOST_BELOW, APPROVAL_RULE, READS_PER_WAKE, MOVES_PER_WAKE, LOOP_CALLS,
++module.exports = { CANVASS_LIVE, isCanvassOn, CANVASSED, canvassMove, SEAT_LIVE, isSeatLive, SEAT_RE, CHALLENGER_NAMED_BELOW, SEAT_LOST_BELOW, APPROVAL_RULE, READS_PER_WAKE, MOVES_PER_WAKE, LOOP_CALLS,
+   READS_SPENT, MOVES_SPENT, LATE_CALL, REFLECTION_CYCLES, MOVE_TOOLS, seatOffice, jobSentence, memoryKey, askerLine, identity, buildWake, foldedMoves,
+   stagedGate, moveTools, toolsFor, moveFrom, seatExecutor, readJsonlFile };

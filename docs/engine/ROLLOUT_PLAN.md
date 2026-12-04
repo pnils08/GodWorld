@@ -88,12 +88,12 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 
 | # | Item | State | Terminal | Pointer |
 |---|------|-------|----------|---------|
-| engine.356 | A moment has a place (builder 11-21): A1–A5, bonds LIVE stage 89; spot pick stage 90, ask on. Read C118 Sun 2026-11-29: stage 84–90 smoke, wake | in-progress | engine-sheet | [[../plans/2026-11-21-a-moment-has-a-place]] |
+| engine.356 | A moment has a place: live through stage 90. Spot ask never fired (no next wake comes). Open: that fix, spot-in-dump; his calls | in-progress | engine-sheet | [[../plans/2026-11-21-a-moment-has-a-place]] |
 | civic.51 | Council connected to the sim: LIVE stage 98, all off. Floor on after the C119 fire (builder 12-04); first floor week read, then close | in-progress | engine-sheet | [[../plans/2026-11-27-initiatives-propose-vote-pass-fail]] |
-| pipeline.100 | Mags memory one home (builder 11-03): her page, not the old `mags` store; every Mags seat loads her persona as the CLI did. Task 1 started 11-08 | in-progress | engine-sheet | [[../plans/2026-11-03-mags-memory-one-home]] |
+| pipeline.100 | Mags memory: talk and reflections done; store is her brain (11-09). Left: Pulse narrator as herself (Task 3), Rule 3 read first | in-progress | engine-sheet | [[../plans/2026-11-03-mags-memory-one-home]] |
 | engine.346 | Feed word `off-season` (builder 11-15): live @182; benched 11-16 inside stage 49 (C117/C118 PASS). Owed: the sheet dropdown (his menu run) | in-progress | research-build | [[../plans/2026-11-05-sports-feed-triggers]] §Changelog |
 | pipeline.110 | Role citizens wake as themselves. T11: D5 seat, Mara, door-knock on main, off. Next: canvass tests (his unlock), agy; Sun 12-06 C119 directive, D5 trial 2 | in-progress | engine-sheet | [[../plans/2026-11-10-role-citizens-wake-as-themselves]] |
-| pipeline.113 | UNDOCKED: Nia and the pilots know the game (builder 11-21). Built, not flown; next: read the first flight after 11-21 (plan §Owed read) | in-progress | engine-sheet | [[../plans/2026-11-18-undocked-tells-its-nights-in-points]] |
+| pipeline.113 | UNDOCKED: Nia and the pilots know the game. 13 flights read 12-04: pass, but 1.5–6¢ a night vs 8–10¢. His cost call, then close | in-progress | engine-sheet | [[../plans/2026-11-18-undocked-tells-its-nights-in-points]] |
 | pipeline.118 | City feed (builder 11-26): seeds lead 14 seat records (11-27). Open, his: the note a sports row carries — no engine row has one | in-progress | research-build | [[../plans/2026-11-26-city-feed]] |
 | pipeline.89 | Every journalist picks (builder 10-25: "All journalists should pick, they are AI"): every wake package gets the live tools the 3 tool seats have, the slice is a tip sheet not the assignment, Rhea is off every path; Ines first, same cut on all 28. First run 2026-10-28 | in-progress | research-build | [[../plans/2026-10-11-media-extension]] §pipeline.89 |
 | engine.350 | Lines move a dial by what they say: Task 15 LIVE (stage 63). Task 16 (faith like school) unbuilt, held by the builder | in-progress | research-build | [[../plans/2026-11-16-every-saved-word-reaches-the-dials]] |

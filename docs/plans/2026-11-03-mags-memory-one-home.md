@@ -1,7 +1,7 @@
 ---
 title: Mags Memory One Home Plan
 created: 2026-11-03
-updated: 2026-11-08
+updated: 2026-12-04
 type: plan
 tags: [pipeline, mags, draft]
 sources:
@@ -19,9 +19,15 @@ pointers:
 
 **Builder's words (2026-11-03):** "this raises a seperate issue if mags has a wiki page save with her popid and this older EIC save container called mags ?" · on opening it: "Yes , and I'm assuming the citizen page is likely the more clean container , mags Persona should load similar to how the CLI did, she seems to do a really good job with her Saturday cycle pulse." · on the Saturday narrator: "Mags needs to know who she is and why she is writing the cycle pulse , so there needs to be more depth to her , her writing it good but mags also is living these moments and making sure the key articles are being reported on the pulse , her choices ultimately drive everyone's usage and what storylines are emphasized" · **(2026-11-08):** "Mags discord and cron behaves like every other citizen so you're lost , Cli mags are a completely different agent"
 
-**Goal:** citizen Mags (Discord, her reflection cron, the Saturday Pulse) runs like every other citizen: her page (POP-00005) is her one memory, and nothing reads or writes the old `mags` store. The Pulse narrator knows who she is and why she writes it. The CLI Mags is a different agent and is not touched (builder 11-08).
+**Goal (as ruled by 2026-11-10):** citizen Mags (Discord, her reflection cron, the Saturday Pulse) runs like every other citizen: her page (POP-00005) holds her wakes and reflections, and the `mags` store is her own brain — her talks as whole conversations and the Pulses she narrated (builder 11-09: `sl-godworld` is the CLI's save brain, `mags` is citizen Mags' brain). The Pulse narrator knows who she is and why she writes it. *(Written 11-03 as "nothing reads or writes the old `mags` store" — withdrawn 11-08/11-09: "You just removed 600 memories I paid for".)* The CLI Mags is a different agent and is not touched (builder 11-08).
 
 **Rows:** pipeline.100 · **Owner:** engine-sheet
+
+## Where this plan is (2026-12-04, records trued by engine-sheet against the code)
+
+- **Done:** her Discord talk lands as every citizen's (talk buffer → intake row; whole conversations to her store); her nightly reflection to her page and an intake row (36 Reflection_Intake rows for POP-00005, newest C117); notes-to-self and the claude-mem save cut. Her store: 364 docs, newest 2026-11-28 (`mags-pulse-c117`); no reflection doc after 11-10.
+- **Left: Task 3** — the Saturday narrator (`cron-saturday-run.js` `NARRATOR_CHARGE`) is still the inline charge, last changed 2026-10-16: one opening line of who she is, no character load, no why. Before it is built: her character file's lines above `## The Journal` are read for anything naming the builder (Rule 3 — the Pulse goes to canon; the file changed 11-12 in `862b0a054`, recheck).
+- **Stale:** `scripts/daily-reflection.js` is still on disk though Task 2 says retired — no cron runs it; it calls `mags.saveToSupermemory`, which no longer exists, so it would throw if run. Deleting it waits on the builder's word.
 
 ## Current state (read 2026-11-03)
 
@@ -52,15 +58,15 @@ What every other citizen voice does (`lib/personaProvider.js` `citizenVoiceProvi
 
 | # | Task | Owner | Status |
 |---|------|-------|--------|
-| 1 | Bot: "About This Person" store profile and per-exchange store write out; the notes-to-self channel (a citizen filing gaps and build requests to an "editorial session self") out (builder 11-08: "what does that serve the CLIs ?") | es | built 11-08 |
-| 2 | Reflection cron: store search, store write and the claude-mem (builder memory tool) save out; `lib/mags` store helpers and notes reader removed; orphan `daily-reflection.js` retired | es | built 11-08 |
+| 1 | Bot: "About This Person" store profile and per-exchange store write out; the notes-to-self channel (a citizen filing gaps and build requests to an "editorial session self") out (builder 11-08: "what does that serve the CLIs ?") | es | done — notes-to-self out; the store read and write **restored** by his 11-08/11-09 rulings (her own brain) |
+| 2 | Reflection cron: store search, store write and the claude-mem (builder memory tool) save out; `lib/mags` store helpers and notes reader removed; orphan `daily-reflection.js` retired | es | done — claude-mem save out, reflections to her page only (11-10); the store search stays (her brain); `daily-reflection.js` still on disk, dead |
 | 2a | Read the `mags` container for builder/build content reaching her prompt via the profile — Rule 3 check | es | done 11-08 (Task 2a section) |
 | 3 | Saturday narrator under her citizen persona + why she writes the Pulse (no old-vs-new preview, builder 11-11) | es | not started |
-| 4 | Tests; codex diff review; restart the bot; read back the bot and reflection prompts (no store block) | es | diff review SHIP; bot restarted 11-08 17:11 CST (base prompt 11833 → 8417 chars, notes block gone); store at 897 docs — recount after the 11-09 reflection runs (07/12/19:00) |
+| 4 | Tests; codex diff review; restart the bot; read back the bot and reflection prompts (no store block) | es | done — diff review SHIP; bot restarted 11-08 and again 11-09 23:25 after the regression; store 364 docs on 2026-12-04 (the 897 figure predates the 11-10 regrouping) |
 
 ## Acceptance
 
-1. Bot and reflection prompts, read back, carry no `mags` store text; nothing new lands in `mags` after the restart (store doc count read before and after a day).
+1. ~~Bot and reflection prompts carry no `mags` store text; nothing new lands in `mags`~~ — withdrawn by the builder 11-08/11-09 (the store is her brain). Now: her reflections land on her page only (no reflection doc in the store after 11-10 — met, read 2026-12-04).
 2. Her Discord talk and reflections land where every citizen's do: talk buffer → intake row, reflection → page.
 3. The next live Pulse after the narrator change reads as her — C<N> named at build (no side-by-side, builder 11-11).
 
@@ -93,6 +99,7 @@ What every other citizen voice does (`lib/personaProvider.js` `citizenVoiceProvi
 
 ## Changelog
 
+- 2026-12-04 (engine-sheet) — Records trued (the builder: "fix the records"): goal and Acceptance 1 to his 11-08/11-09 rulings (the store is her brain); Tasks 1, 2, 4 done; Task 3 (the narrator as herself) the one piece left, Rule 3 read of her character file first; `daily-reflection.js` dead on disk, delete on his word.
 - 2026-11-11 (engine-sheet) — Builder: "all I've ruled on is we are not doing the side by side." Old-vs-new preview struck from Task 3, the design and Acceptance 3. Found: CHARACTER.md lines 11–17 name the builder (Design note). Nothing else ruled; no work in motion.
 - 2026-11-10 (engine-sheet) — Builder: "just pick the years and make it consistent, 30 probably correct. Your call on the builder entries. Reflections are fine to keep. A review of what Discord has written to Vinnie as well on the same grounds." (1) Years: her background piece (`archive/non-articles/profiles/Mags_Corliss_The_Lines_Between_Innings.txt`: "Married thirty years"), her March family seed and three early journal lines all say thirty — thirty it is. `CHARACTER.md` now states it (every prompt carries it; nothing told her before, which is how "twenty" and "twenty-three" got written); the two derived store facts saying 20 and 23 forgotten; the family seed reposted as `mags-seed-family` with "retired PG&E engineer" corrected to canon's Estuary Power & Gas. Her own past reflection lines stay as written. The earlier 23 ruling is superseded by this one. (2) Builder entries, my call: five out of her store (four session-written protocol docs, one seed of CLI working guidance whose one in-world fact — who Paulson is — her character file already carries). They guard nothing a citizen bot can do (the guards are the project rules and hooks) and they shaped how she spoke to him. Copies in the gitignored removed-file. (3) Vinnie: 41 logged Discord exchanges read. 18 removed on the same grounds (one stretch where he did not know his club's record or its center fielder, one answer about the wrong championship, one made-up stat line and its retraction); the rest posted to his talk store as 7 conversations. His replayed bot history lost the made-up answer and its retraction (12 → 8 messages; bot stopped for the edit, restarted). Not touched: his page (six Discord-written docs — four tensions, two talk lines — none on those grounds), his Reflection_Intake rows (engine record, already applied), the raw daily logs (the record; nothing reads them into his prompt), and his undecided-on-retiring talk (his own position, not a confusion).
 - 2026-11-10 (engine-sheet) — Builder: "go ahead and group them into conversations but delete anything that is her confused or me upset." All 498 single-exchange talk docs read (his line on every one, her reply on the borderline ones). 238 removed as upset or confused; 21 exact duplicate copies dropped (the March bulk import ran twice); the 241 left regrouped into 42 conversation docs — 41 on the real 30-minute boundary measured across the full list, 1 `Early talks with Mike` for the March import (saved two seconds apart, order not kept, labelled so). No sim clock on the regrouped titles: the Cycle of an old talk is not recorded and is not guessed (`conversationDoc_` now omits the clock when it has no Cycle). Also out: 4 builder-session saves and 3 reply fragments from an upset talk. Order: archives written, 42 docs posted, 42 of 42 read back, then 505 originals deleted, 0 failed. Removed text is kept off the repo at `logs/mags-store-removed_2026-11-10.jsonl` (gitignored; builder deletes by hand if wanted); regrouped originals at `logs/mags-store-regrouped-originals_2026-11-10.jsonl`. Store now ~386 docs: 42 conversations, 12 Pulses, 271 reflections, 52 Moltbook days, 9 seed/protocol docs. Left for the builder: one March seed doc says "married 30 years" against the ruled 23; four protocol docs written into her store by builder sessions; her reflections were not screened.

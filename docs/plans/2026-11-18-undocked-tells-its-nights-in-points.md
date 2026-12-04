@@ -1,7 +1,7 @@
 ---
 title: UNDOCKED — Nia and the pilots know the game
 created: 2026-11-18
-updated: 2026-11-21
+updated: 2026-12-04
 type: plan
 tags: [pipeline, active]
 sources:
@@ -73,6 +73,20 @@ The first flight after 2026-11-21 04:10 CST (nightly 20:30). Read its episode lo
 5. Tokens in and out from the last `turn_end` line, against 8–10 cents.
 6. Nia's next piece: the night's points named, the board read right.
 
+## The owed read, done (2026-12-04, engine-sheet, off the logs)
+
+First flight after the change: `undocked-pop01188-2026-11-22T02-30-29` (Marguerite Kimball-Ostrow, 11-21 20:30 CST); most recent: `undocked-pop00127-2026-12-04T02-30-33` (Mason Miller); 13 flights in all (`output/spacemolt-show/episodes/`, `logs/undocked-run.log*`).
+1. Model — **pass**: `Using openrouter/anthropic/claude-haiku-5.5` on every flight; no Jamba.
+2. Brief and guide — **pass**: `Instruction: UNDOCKED-BRIEF/6`; `game guide: 129241 chars` (11-22), `132795` (12-04); the 11-22 log shows BRIEF/5 regenerated as /6.
+3. Client and thinking — **partly**: the client launched every flight; no "thinking off for the rest of the run" line anywhere; but no line proves thinking ran either (the sidecar keeps no reasoning tokens).
+4. What the pilot did — **pass**: 11-22, 34 jumps and nothing earned (the old pattern); 12-04, 47 mines, 15 sells, 3 missions completed, +1,016 credits, the guide read 4 times.
+5. Cost — **missed**: 1.5–5.9 cents a night (12-04: 111,674 in / 7,499 out, est. $0.0149) against the 8–10 cents asked; about 0.1–0.5M tokens in, not the ~1.5M expected — the guide does not ride every call. The figure is the sidecar's own estimate, not a bill.
+6. Nia — **pass**: the C118 piece names the race in achievement points ("leads at 49.08 achievement points"; "partial progress counts"); one thin line on credits remains.
+
+Since the plan: Nia's boot moved to seat files (`4c9e486e4`, 11-24, pipeline.111) — items 1 and 4's boot description is history; the show's rules ride her seat file word for word.
+
+**Left for him:** the cost (raise the model or the thinking toward 8–10 cents, or accept it); and the calls below. Then the row closes.
+
 ## His calls, not taken
 
 - Which number the board ranks by: the game's unlocks, or the progress rule's shares.
@@ -83,3 +97,4 @@ The first flight after 2026-11-21 04:10 CST (nightly 20:30). Read its episode lo
 
 - 2026-11-18 — plan written as "UNDOCKED tells its nights in points": five wording tasks. It did not carry the ask.
 - 2026-11-21 — rewritten from the builder's words and the read above; Task 1 of the old plan rejected; items 1–7 built.
+- 2026-12-04 — Owed read done off the logs (13 flights): model, brief, guide, pilot behaviour and Nia's points pass; thinking unproven; cost 1.5–5.9 cents against 8–10 — his call, then close.

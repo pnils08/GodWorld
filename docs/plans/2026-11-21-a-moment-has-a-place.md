@@ -1,7 +1,7 @@
 ---
 title: A Moment Has a Place Plan
 created: 2026-11-21
-updated: 2026-11-21
+updated: 2026-12-04
 type: plan
 tags: [engine, world-view, active, draft]
 sources:
@@ -29,7 +29,15 @@ pointers:
 
 **Rows:** engine.356 · **Owner:** engine-sheet (engine side). The page's side is research-build's infrastructure.19 and is not built from this row.
 
-## Where it stands (read 2026-11-21)
+## Where this plan is (2026-12-04, records trued by engine-sheet against live C118 and the commits)
+
+- **Live:** A1–A5 and the bond moments (stages 80–89) and the spot pick's engine half (stage 90); the spot ask on since 2026-11-26 (`8cd4000bd`); the city view's day route built (`01b07a367`, research-build's page).
+- **C118, read 2026-12-04 off the beat dump:** 3,490 LifeHistory_Log rows; 490 carry PlaceId (323 BIZ, 73 HH, 94 PRG — every one resolves on its ledger); 800 carry WithPopId (all live rows, none self). Holes: 50 `Bond` lines ("became a real friend") with no WithPopId, 6 evening dinner lines with a `biz:` tag and no PlaceId (G-EC89).
+- **Acceptance 1, 2, 4: met** on the wired paths (holes above). **Acceptance 3 (every citizen's spot in the dump): not built** — Task 5 never cut; the pick lives on `Spot_Picks` instead. His call: build the dump, or amend Acceptance 3 to the `Spot_Picks` design.
+- **The spot ask has never fired (found 2026-12-04).** Three citizens owe it (POP-00859 named Northgate Kitchen C117; POP-01020 Telegraph Supper Club and POP-00266 OakTown Social, C118). `lib/spotPick.js` asks only at the citizen's *next* wake, and nothing brings that wake: the citizen wake draws from 1,066 people four times a day with no reserve for an owed ask (unlike the owed-event reserve, 6 a Cycle, and the show's, 3) — each of the three was woken once, on the naming day, and not since (`logs/citizen-wake.log`). A citizen comes round about once in 260 days. `Spot_Picks` has 0 rows. Fix is his call (below, §Spot ask).
+- **Not read:** the stage 84–90 C118 smoke lists in DEPLOY_HISTORY beyond these counts; the wake's day block on live.
+
+## Where it stood (read 2026-11-21)
 
 1. **The citizen's spot exists and is live** (engine.214 Cut C, PROD stage 17). `citizenSpotFor_` (`generateCitizensEvents.js:255`) picks one food / retail / arts business in the citizen's hood by a fixed hash of POPID + BIZ_ID over `S.hoodSpots` (written by Phase5-BusinessDynamics): the same spot every week, moving only when it closes or a better-ranked one opens. It is engine-held, by the builder's 2026-10-19 ruling.
 2. **The spot never leaves the cycle.** `S.hoodSpots` and the pick live in memory for one fire. No tab, no beat dump, no page and no wake reads it (grep `hoodSpots|citizenSpot`: `applyBusinessDynamics.js`, `generateCitizensEvents.js`, two test scripts). It reaches a citizen's record only as a line on a week something happened there (`citizenSpotLines_` :270).
@@ -61,14 +69,14 @@ pointers:
 
 | # | Task | Owner | Status |
 |---|------|-------|--------|
-| 0 | **The page step** (world-view; infrastructure.19 stays research-build's row — this is one slice of it carried here on the builder's word). A person's moves come from their own week: a work line → their workplace; a sports line → their team's place or the street's game night; a saved conversation → that person; a home line → their own door. The card says which line it was. Someone whose week holds none of these stays as drawn today. Nothing new is invented: no dinner spot until the engine hands one over. Waits on Open question 1 | es | not started |
+| 0 | **The page step** (world-view; infrastructure.19 stays research-build's row — this is one slice of it carried here on the builder's word). A person's moves come from their own week: a work line → their workplace; a sports line → their team's place or the street's game night; a saved conversation → that person; a home line → their own door. The card says which line it was. Someone whose week holds none of these stays as drawn today. Nothing new is invented: no dinner spot until the engine hands one over. Waits on Open question 1 | es | a person's timed day on the page built 2026-11-25 (`01b07a367`); not checked item by item against this cell — read with infrastructure.19 |
 | 1 | Read-before. (a) `S.hoodSpots` and `citizenSpotFor_` end to end; what it would take to write the pick out. (b) Every fill site of `$VENUE`, `$CONTACT`, `$INSTITUTION`; a count of C116's lines that name a venue, a contact, a workplace, a home, a game. (c) Wiring card for `LifeHistory_Log`: every writer, every reader by column position — whether two right-edge columns are safe; the same for `LifeHistory_Archive`, where the rows move; and the cost of two more cells on every line against the end-of-run tail (74 s at C116 against the 60 s reserve, ROLLOUT engine.95). (d) What a wake is handed about the citizen's places (`lib/wakePerception`, the wake script) and what the question door (engine.338) does with an answer. (e) `Lived_Events`, `output/exchanges/`, game-night lines: the place each already implies. (f) `world-view/build.js`: how a person's street and spots are chosen | es | done 2026-11-24 — §Task 1 count |
-| 2 | The builder's calls (§Open questions), put to him with the Task 1 numbers | builder | waits on 1 |
-| 3 | Cut 1 = engine.214 8b, on its own row | es | waits on 1 |
-| 4 | Cut 2: place id and met-person id on the line | es | waits on 1, 2 |
-| 5 | Cut 3: the spot readable outside the fire, in the beat dump | es | waits on 1, 2 |
-| 6 | Advisor, one external review of this plan after Task 1 folds in; diff review per cut; sandbox proof (rows read off the bench: lines with a place, each id resolving to a live row); PROD | es | not started |
-| 7 | The page reads the places | rb (infrastructure.19) | its own row; needs 4 and 5 |
+| 2 | The builder's calls (§Open questions), put to him with the Task 1 numbers | builder | done — his calls 11-24–11-26 (changelog) |
+| 3 | Cut 1 = engine.214 8b, on its own row | es | folded into A1/A2 — LIVE stage 80 |
+| 4 | Cut 2: place id and met-person id on the line | es | done as A5 — LIVE stage 87 |
+| 5 | Cut 3: the spot readable outside the fire, in the beat dump | es | **not built** — the pick went to `Spot_Picks` (cut C); Acceptance 3 open, his call |
+| 6 | Advisor, one external review of this plan after Task 1 folds in; diff review per cut; sandbox proof (rows read off the bench: lines with a place, each id resolving to a live row); PROD | es | done per cut (agy reads, benches, PROD stages 80–90) |
+| 7 | The page reads the places | rb (infrastructure.19) | the day route built 2026-11-25 (`01b07a367`); research-build's row |
 
 ## Acceptance
 
@@ -167,7 +175,7 @@ Repair, not replace (builder 2026-11-24): each cut repairs the code it touches; 
 | A3 | With: the second person from bonds, coworkers (same employer on Employment_Roster) and neighbors (same household or block); the line carries `contactPopId:` as today | **LIVE PROD stage 84 @219 (`82da34162`)** with bond-called moments and the wedding gate; bench SANDBOX 1004 run 5 read PASS (DEPLOY_HISTORY §PROD stage 84). The 16 `$CONTACT` lines are on live Event_Content_Ledger (builder: "Drafts approved"). **Stage 85 @220 (`71fc2eb9d`)** on top: bond numbers on World_Config, child lines only (ten `with.child` lines on live, builder: "10 child lines are approved"), rival step 0.1 and no hold on the fade, retirees out of the coworker index. Read at C118: the smoke lists of stages 84–85. **Closed** |
 | A4 | When: the daypart on the line | **LIVE PROD stage 86 @221 (`4866ee600`)** — bench SANDBOX 1004 base and full C118 PASS, the read PASS, the stage-85 week IDENTICAL but for `when:` (DEPLOY_HISTORY §PROD stage 86); agy folded; 83 line rows carry their own time on live Event_Content_Ledger (read back 83 of 83). Read at C118: the stage 86 smoke list. **Closed** |
 | A5 | The two LifeHistory_Log columns (PlaceId, WithPopId) filled from the tags; LifeHistory_Archive H/I named; beat dump keys | **LIVE PROD stage 87 @222** (`3a8e02cc3`); bench base vs full IDENTICAL, read PASS. The dump keys come from the header at the next dump. Closed |
-| A6 | Bench, review, PROD | not started |
+| A6 | Bench, review, PROD | done per stage (80–90; reviews in §Reviews) |
 
 Vague lines stay where they fit (builder: "some vague event are ok"); a line gets a place when the moment happens somewhere.
 
@@ -276,6 +284,7 @@ Builder (verbatim, 2026-11-26): "Let's build it and see how it looks" · "We are
 
 ## Changelog
 
+- 2026-12-04 (engine-sheet) — Records trued (the builder: "fix the records"): task table to what is live; Acceptance 1/2/4 met on C118 with named holes, 3 not built; the spot ask has never fired — the next wake it waits for does not come (no reserve, ~1 in 260 days). Fix to him.
 - 2026-11-23 (engine-sheet) — `scripts/dialGates.test.js` trued: stage 72 moved `bizEventCap` (2.0 in code), `bizInitiativeStallDrag`, `bizWeatherPp`, `bizSportsWeekPp` onto World_Config; the test's config lacked them, so every drift read NaN (3 fails). Live C117 Business_Ledger: 0 NaN growth. Neutral values added; 34/34.
 - 2026-11-22 (engine-sheet) — **C117 read done** (first live fire of stages 69–73): 210 s, 0 failed, 0 new Engine_Errors. Night spot from the ledger: 1 of 1 — OakTown Social @ Temescal = BIZ-00038 (Cycle_Packet `--- EVENING CITY ---`; vibe quiet, movement restricted). Weddings tagged `Wedding` with no `|source:bond`: Travis Paiz POP-00222 + Jocelyn Santo POP-00547, Lake Merritt. Row → in-progress; next Task 1's count. Detail: `output/production_log_run_cycle_c117_gaps.md` G-EC45.
 - 2026-11-21 (engine-sheet) — Created on the builder's word, from research.34 / research.35 and the same-day read of the spot, the line and the page.

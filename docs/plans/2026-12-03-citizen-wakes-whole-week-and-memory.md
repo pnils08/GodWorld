@@ -48,7 +48,7 @@ pointers:
 | 5 | Tool `search_my_memory(query)` (lib/citizenMemoryTool.js): POPID bound in code, the model passes only words; `searchPage_` on `cp-<POPID>` + `recentPage_` newest, as workerWake `memoryRecall`. Skips tension/show/office-position; fenced; failure said as unavailable, never as empty; ≤3 calls | rb | built (file on main, not called until the patch lands) |
 | 6 | Tool loop in `voiceOnce` through the shared `openRouterToolLoop` (cron-desk-writer), temperature 0.85 kept, reasoning off, the voice cap kept for every family; searches on the wake's log line and printed on a dry run | rb | built, held as patch |
 | 7 | Tests: the wakePerception suite + a new suite for the memory tool (week from cell and log, data strings out, cap, shown block idempotent, tool bound to its POPID, unavailable vs empty). Run 12-03 with the patch applied: new suite 27/27; wakePerception 239/240 — the one failure is pre-existing (it looks for the prompt line in citizen-wake.js, moved to lib/citizenWakePrompt.js by pipeline.111 `c4260bb48`) | rb | done 12-03 |
-| 8 | Proof (waits on spend unlock): dry wakes (`--dry-run --pop=`) on 4 citizens — a busy week (13 lines), a quiet one, zero lines this Cycle, a question wake — on the current model, then on 3 candidate families from [[2026-12-03-model-map]]. Paid calls: one spend unlock from the builder. Outputs to `output/research-build/2026-12-03-wakes/` for his read | rb | not started |
+| 8 | Proof (spend unlock 12-03, done — see changelog): dry wakes (`--dry-run --pop=`) on 4 citizens — a busy week (13 lines), a quiet one, zero lines this Cycle, a question wake — on the current model, then on 3 candidate families from [[2026-12-03-model-map]]. Paid calls: one spend unlock from the builder. Outputs to `output/research-build/2026-12-03-wakes/` for his read | rb | not started |
 | 9 | Live: next scheduled wakes run it; read the first day's wake records (tool use count, empty replies, page writes) | rb | not started |
 | 10 | Review: codex (several files) on the diff before live | codex | not started |
 
@@ -56,7 +56,7 @@ pointers:
 
 1. A dry wake of the 13-line citizen shows all 13 latest-Cycle lines — proven by the printed prompt.
 2. The tool returns only `cp-<that POPID>` documents — proven by test and one dry wake that asks about another citizen.
-3. Classifier, MOVE parse and page write unchanged on the 4 dry wakes — proven by the dry-run output.
+3. Classifier and page path unchanged on the 4 dry wakes — proven by the dry-run output (the MOVE parse is off in code, `parsedMove = null`, engine.338 11-21; not a check here).
 4. First live day: no empty replies, tool calls recorded — proven by the wake records.
 
 ## Reviews reconciled
@@ -95,3 +95,6 @@ pointers:
 - 2026-12-03 (research-build) — Task 1 read, live C118: cell = log for 958 of 1,084; 126 differ both ways — log-only: Advancement media-usage 91, Media 9, Promotion 7, Business-Gain 6, CareerState data 3, Business-Owner 2; cell-only: dial-tagged money/home/casino. Week = both, deduped; data strings out.
 - 2026-12-03 (research-build) — Tasks 2–6 built. Crons run this tree (next wake 07:30 12-04): held as `output/research-build/2026-12-03-wakes/pipeline124-wake.patch`, live files restored, until tests and dry wakes pass.
 - 2026-12-03 (research-build) — Test unlock: suites run on the patch (27/27 new; 239/240 old, the miss pre-dates this job). Patch reverted again until the dry wakes (spend unlock).
+- 2026-12-03 (research-build) — Task 8, 16 dry wakes (Carter 13 lines, Hartley 1, Clark 0, Ramos) × 4 models: week reached each (13/1/0); 15/16 replied. Faults: Ramos on 0731 replied "…Let me search more specifically." after exactly 3 searches (the loop withholds the tool unannounced); MiMo empty twice on Ramos.
+- 2026-12-03 (research-build) — Fold: the last allowed search says so, a search past it is not run, an empty result carries no fence note, the search count skips refusals, the newest entries come once. 31/31. Ramos re-run 4× on 0731: 4 whole replies, no search narration.
+- 2026-12-03 (research-build) — Not proven: a question wake (Ramos had 0 owed waiting). Open read: replies ending mid-sentence at the 260-token cap — live log before this job 17/96, trial 8/15. Codex review (Task 10) before live.

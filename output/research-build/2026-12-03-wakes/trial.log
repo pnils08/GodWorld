@@ -1,0 +1,33 @@
+== deepseek/deepseek-v4-flash-0731 POP-01028
+exit 0 78 lines
+== deepseek/deepseek-v4-flash-0731 POP-00015
+exit 0 67 lines
+== deepseek/deepseek-v4-flash-0731 POP-00285
+exit 0 63 lines
+== deepseek/deepseek-v4-flash-0731 POP-00041
+exit 0 77 lines
+== deepseek/deepseek-v4.1-flash-1017 POP-01028
+exit 0 85 lines
+== deepseek/deepseek-v4.1-flash-1017 POP-00015
+exit 0 57 lines
+== deepseek/deepseek-v4.1-flash-1017 POP-00285
+exit 0 63 lines
+== deepseek/deepseek-v4.1-flash-1017 POP-00041
+exit 0 86 lines
+== openai/gpt-6-luna POP-01028
+exit 0 62 lines
+== openai/gpt-6-luna POP-00015
+exit 0 41 lines
+== openai/gpt-6-luna POP-00285
+exit 0 46 lines
+== openai/gpt-6-luna POP-00041
+exit 0 57 lines
+== xiaomi/mimo-v2.6-flash POP-01028
+exit 0 78 lines
+== xiaomi/mimo-v2.6-flash POP-00015
+exit 0 51 lines
+== xiaomi/mimo-v2.6-flash POP-00285
+exit 0 56 lines
+== xiaomi/mimo-v2.6-flash POP-00041
+exit 1 54 lines
+DONE

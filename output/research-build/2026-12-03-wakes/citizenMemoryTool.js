@@ -1,0 +1,75 @@
+'use strict';
+/**
+ * lib/citizenMemoryTool.js — a woken citizen's search of their own memory (pipeline.124; builder 2026-12-03: "create
+ * the tool that searches only their memory container").
+ *
+ * The container is the citizen's page, `cp-<POPID>` (lib/citizenPage pageTagFor). The POPID is bound here, by the
+ * caller, never by the model: the tool takes words only, so no query can reach another citizen's page. Search is the
+ * page's relevance search (searchPage_, /v3 — readPage_'s /v4 misses docs, S272) beside the newest entries
+ * (recentPage_ — search lags fresh docs), as the worker wake's memory_recall does (scripts/workerWake.js). Open-question
+ * lines, show records and office statements are not recollections and are left out, as the wake's own readback does.
+ * A read that fails is said as unavailable, never as an empty memory. What comes back is fenced (lib/memoryFence).
+ */
+const page = require('./citizenPage');
+const pageLabels = require('./pageLabels');
+const memoryFence = require('./memoryFence');
+
+const TOOL_NAME = 'search_my_memory';
+const MAX_CALLS = 3;
+const SKIP_TYPES = ['tension', 'show', 'office-position'];
+const LINE_CAP = 400;
+const NEWEST_N = 3;
+const SEARCH_N = 5;
+
+const TOOL = { type: 'function', function: {
+  name: TOOL_NAME,
+  description: 'Search your own memory: what you have thought, said and written down before. Only your own memory.',
+  parameters: { type: 'object', properties: { query: { type: 'string', description: 'what you are trying to remember, in your own words' } }, required: ['query'] },
+} };
+
+const typeOf = (r) => String(((r && r.metadata) || {}).type || '');
+const lineOf = (r) => {
+  const md = (r && r.metadata) || {};
+  const when = md.cycle != null ? 'Cycle ' + md.cycle : 'earlier';
+  const text = String(pageLabels.shownLine((r && r.content) || '', md)).replace(/\s+/g, ' ').trim().slice(0, LINE_CAP);
+  return text ? '- (' + when + ') ' + text : '';
+};
+
+// searchMyMemory(popId, input, deps?) -> text. deps.page replaces lib/citizenPage (tests).
+async function searchMyMemory(popId, input, deps) {
+  const pg = (deps && deps.page) || page;
+  const q = String((input && input.query) || '').trim();
+  let hit, rec;
+  try { [hit, rec] = await Promise.all([q ? pg.searchPage_(popId, q, SEARCH_N) : Promise.resolve({ results: [] }), pg.recentPage_(popId, NEWEST_N + 3)]); }
+  catch (e) { return 'Your memory is unavailable right now.'; }
+  const failed = (r) => !r || r.error;
+  if (failed(hit) && failed(rec)) return 'Your memory is unavailable right now.';
+  const keep = (r) => !SKIP_TYPES.includes(typeOf(r));
+  const parts = [], seen = new Set();
+  const add = (head, list) => {
+    const lines = [];
+    for (const r of list) { const l = lineOf(r); const k = l.slice(0, 120); if (l && !seen.has(k)) { seen.add(k); lines.push(l); } }
+    if (lines.length) parts.push(head + '\n' + lines.join('\n'));
+    return lines.length;
+  };
+  if (q) {
+    if (failed(hit)) parts.push('The search of your memory is unavailable right now.');
+    else if (!add('On "' + q.slice(0, 80) + '":', (hit.results || []).filter(keep))) parts.push('Nothing in your memory on "' + q.slice(0, 80) + '".');
+  }
+  if (!failed(rec)) add('Your newest entries:', (rec.results || []).filter(keep).slice(0, NEWEST_N));
+  if (!parts.length) return 'Your memory holds nothing yet.';
+  return memoryFence.wrap(parts.join('\n\n'), 'citizen-page:' + String(popId).toUpperCase());
+}
+
+// The executor the tool loop calls: one name, the POPID closed over. Any other name is refused.
+function executor(popId, deps) {
+  return async (name, input) => (name === TOOL_NAME ? searchMyMemory(popId, input, deps) : 'unknown tool ' + name);
+}
+
+// Per-model request settings: reasoning off (DeepSeek V4: builder 2026-10-12). The voice's short cap stays the length
+// rule for every family; a family that returns empty under it is found by the dry wakes (model map), not padded here.
+function modelSettings(model, maxTokens) {
+  return { maxTokens, body: { reasoning: { enabled: false } } };
+}
+
+module.exports = { TOOL, TOOL_NAME, MAX_CALLS, SKIP_TYPES, searchMyMemory, executor, modelSettings };

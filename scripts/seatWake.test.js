@@ -538,3 +538,93 @@ test('block 5: the wake holds a district row without the Sunday chain\'s two pro
   assert.match(w.records[title], /MilestoneNotes: C117: gap analysis drafted/);
   assert.ok(!/publishing office|gap analysis/.test(w.user));
 }));
+
+// ---- cut 2: the door-knock (scripts/canvassDoors.js), off on its own switch ----
+test('canvass: not offered with the switch off; offered with it — her hoods, her question, people; no tool says when', async () => workspace(async (root) => {
+  assert.equal(sw.CANVASS_LIVE.size, 0, 'ships empty');
+  assert.equal(sw.isCanvassOn('COUNCIL-D5'), false);
+  const w = await sw.buildWake({ officeId: 'COUNCIL-D5', cycle: 117, officeMap: OFFICE_MAP, gate: gate(), deps: deps(root) });
+  const off = sw.toolsFor(w, gate(), { validate: civ.validateDatawakeMoves });
+  assert.ok(!off.some((t) => t.function.name === 'canvass'));
+  const on = sw.toolsFor(w, gate(), { validate: civ.validateDatawakeMoves, canvass: true });
+  assert.deepEqual(on.map((t) => t.function.name).slice(0, -1), off.map((t) => t.function.name), 'the rest of the toolset is unchanged');
+  const cv = on[on.length - 1].function;
+  assert.equal(cv.name, 'canvass');
+  assert.deepEqual(cv.parameters.properties.neighborhood.enum, ['East Oakland']);
+  assert.deepEqual(cv.parameters.required, ['neighborhood', 'ask']);
+  assert.ok(!/\b(should|must|consider|try to)\b/i.test(cv.description));
+}));
+
+function doorsStub(calls, result) {
+  return { knock: async (i) => { calls.push(i); if (result instanceof Error) throw result; return typeof result === 'function' ? result(i) : result; } };
+}
+const ANSWERED = { doors: [{ popid: 'POP-00900', name: 'Ada Reyes', answer: 'The bus never comes.' }, { name: 'Nobody Here', reached: false }] };
+
+test('canvass executor: the gate checks the hood first, then the doors; filed with who answered; once a wake; she hears each answer', async () => {
+  const calls = [];
+  const ex = sw.seatExecutor({ office: D5, gate: gate(), validate: civ.validateDatawakeMoves, readExec: async () => '', doors: doorsStub(calls, ANSWERED) });
+  const heard = await ex.exec('canvass', { neighborhood: 'East Oakland', ask: 'What does your block need?' });
+  assert.equal(heard, 'At the doors in East Oakland:\nAda Reyes (POP-00900): The bus never comes.\n\nNobody Here: could not be reached');
+  assert.deepEqual(calls, [{ hood: 'East Oakland', ask: 'What does your block need?', people: [] }]);
+  assert.deepEqual(ex.state.accepted, [{ type: 'canvass', payload: { hood: 'East Oakland', note: 'What does your block need?', answered: ['POP-00900'] } }]);
+  assert.equal(ex.state.canvass.length, 1);
+  assert.equal(await ex.exec('canvass', { neighborhood: 'East Oakland', ask: 'again?' }), sw.CANVASSED);
+  assert.equal(calls.length, 1);
+  assert.equal(ex.state.moves, 1, 'the second knock spends no move');
+});
+
+test('canvass executor: a hood outside her district is refused before any door; a missing question; a record that cannot be read; no doors offered', async () => {
+  const calls = [];
+  const ex = sw.seatExecutor({ office: D5, gate: gate(), validate: civ.validateDatawakeMoves, readExec: async () => '', doors: doorsStub(calls, ANSWERED) });
+  assert.match(await ex.exec('canvass', { neighborhood: 'Downtown', ask: 'q' }), /^not filed: hood-out-of-district/);
+  assert.equal(await ex.exec('canvass', { neighborhood: 'East Oakland', ask: '  ' }), 'not filed: canvass-missing-ask');
+  assert.equal(calls.length, 0);
+  const ex2 = sw.seatExecutor({ office: D5, gate: gate(), validate: civ.validateDatawakeMoves, readExec: async () => '', doors: doorsStub([], new Error('the hospital record could not be read (the file is missing)')) });
+  assert.equal(await ex2.exec('canvass', { neighborhood: 'East Oakland', ask: 'q' }), 'not filed: canvass-unavailable(the hospital record could not be read (the file is missing))');
+  assert.equal(ex2.state.canvass.length, 0);
+  const ex3 = sw.seatExecutor({ office: D5, gate: gate(), validate: civ.validateDatawakeMoves, readExec: async () => '' });
+  assert.equal(await ex3.exec('canvass', { neighborhood: 'East Oakland', ask: 'q' }), 'unknown tool canvass');
+  assert.equal(ex3.state.moves, 0);
+});
+
+test('canvass executor: every door failing on the voice\'s side files nothing and leaves her knock; nobody at home is a knock', async () => {
+  const faulted = { doors: [{ popid: 'POP-00900', name: 'Ada Reyes', reached: false, fault: 'voice: provider down' }] };
+  const ex = sw.seatExecutor({ office: D5, gate: gate(), validate: civ.validateDatawakeMoves, readExec: async () => '', doors: doorsStub([], faulted) });
+  assert.equal(await ex.exec('canvass', { neighborhood: 'East Oakland', ask: 'q' }), 'not filed: canvass-unavailable(no door could be reached: voice: provider down)');
+  assert.equal(ex.state.canvass.length, 0);
+  assert.equal(ex.state.accepted.length, 0);
+  const empty = { doors: [], none: 'No adult resident of East Oakland could be reached at home this week.' };
+  const ex2 = sw.seatExecutor({ office: D5, gate: gate(), validate: civ.validateDatawakeMoves, readExec: async () => '', doors: doorsStub([], empty) });
+  assert.equal(await ex2.exec('canvass', { neighborhood: 'East Oakland', ask: 'q' }), empty.none);
+  assert.equal(ex2.state.accepted.length, 0, 'nobody answered: nothing filed');
+  assert.equal(await ex2.exec('canvass', { neighborhood: 'East Oakland', ask: 'q' }), sw.CANVASSED);
+});
+
+test('runSeatDatawake with the knock on: --no-write hears the doors and records no resident; a saved wake records them after it lands', async () => workspace(async (root) => {
+  const script = [['canvass', { neighborhood: 'East Oakland', ask: 'What does your block need?' }]];
+  const committed = [];
+  const commitDoors = async (k, o) => { committed.push([k, o.cycle]); return [{ popid: 'POP-00900', recorded: true }]; };
+  const trial = await civ.runSeatDatawake({ office: D5, dutyKind: 'regular', eventKeys: [] }, { cycle: 117, date: '2026-12-01', officeMap: OFFICE_MAP, noWrite: true, canvassTrial: true,
+    deps: runDeps(root, { dw: loopStub(script), doors: doorsStub([], ANSWERED), commitDoors }) });
+  assert.deepEqual(trial.record.canvass, [{ hood: 'East Oakland', ask: 'What does your block need?', people: [], none: null,
+    doors: [{ popid: 'POP-00900', name: 'Ada Reyes', answer: 'The bus never comes.' }, { name: 'Nobody Here', reached: false }] }]);
+  assert.deepEqual(trial.record.moves.map((m) => m.type), ['canvass']);
+  assert.equal(committed.length, 0, 'no resident write under --no-write');
+  // off and not a trial: no canvass tool reaches the loop
+  let offered = null;
+  const dwOff = { openRouterToolLoop: async (o) => { offered = o.toolset.map((t) => t.function.name); return { text: 'x', finishReason: 'stop', trace: [], usageIn: 1, usageOut: 1, billedUsd: 0 }; } };
+  await civ.runSeatDatawake({ office: D5, dutyKind: 'regular', eventKeys: [] }, { cycle: 117, date: '2026-12-01', officeMap: OFFICE_MAP, noWrite: true, deps: runDeps(root, { dw: dwOff }) });
+  assert.ok(!offered.includes('canvass'));
+  // saved: the residents are recorded after her record and page
+  const order = [];
+  const res = await civ.runSeatDatawake({ office: D5, dutyKind: 'regular', eventKeys: [] }, { cycle: 117, date: '2026-12-01', officeMap: OFFICE_MAP, noWrite: false, canvassTrial: true,
+    deps: runDeps(root, { dw: loopStub(script), doors: doorsStub([], ANSWERED), recordPosition: async () => { order.push('page'); return { recorded: true }; }, queueJobStatement: () => order.push('queue'),
+      commitDoors: async (k, o) => { order.push('residents'); return commitDoors(k, o); } }) });
+  assert.equal(res.ok, true);
+  assert.deepEqual(order, ['page', 'queue', 'residents']);
+  assert.equal(committed.length, 1);
+  const rec = JSON.parse(fs.readFileSync(path.join(root, 'output', 'cron-civic', 'datawake', 'civic-office-council-d5_2026-12-01.json'), 'utf8'));
+  assert.deepEqual(rec.canvassRecorded, [{ popid: 'POP-00900', recorded: true }]);
+  const line = fs.readFileSync(path.join(root, 'output', 'cron-civic', 'moves', 'moves_c117.jsonl'), 'utf8').trim().split('\n').map((l) => JSON.parse(l)).find((l) => l.type === 'canvass');
+  assert.deepEqual(line.payload, { hood: 'East Oakland', note: 'What does your block need?', answered: ['POP-00900'] });
+}));

@@ -94,7 +94,8 @@ function pageText(content, every = EVERY_PAGE) { return (every ? scan().citizenT
 // 194 docs, none on a citizen's page), never their words — and the newsroom does not cover itself (codex pipeline.97 F1/F2).
 const readsEvery = (every, profile) => !!every && !isMedia(profile);
 // Where the words were said, as the roster and the passage name it — never the slot key.
-const SLOT_WORD = { CONVO: 'in conversation', work: 'after work', PRESS: 'to a reporter', INTERVIEW: 'in an interview', DISCORD: 'in a talk', DEBATE: 'in a debate' };
+// CANVASS: builder 2026-12-03 "Yes, quotable, credited to the door" (pipeline.110 Task 11 cut 2).
+const SLOT_WORD = { CONVO: 'in conversation', work: 'after work', PRESS: 'to a reporter', INTERVIEW: 'in an interview', DISCORD: 'in a talk', DEBATE: 'in a debate', CANVASS: 'to their councilmember at the door' };
 function slotWord(slot) {
   const m = /^([A-Za-z]+)((?:-tension(?:-resolved)?)?)$/.exec(String(slot || ''));
   const base = m ? m[1] : String(slot || '');

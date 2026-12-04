@@ -25,6 +25,11 @@ const { isJobDaypart } = require('../lib/jobStatementRows');
 const SEAT_LIVE = new Set();
 const isSeatLive = (officeId) => SEAT_LIVE.has(String(officeId || ''));
 const SEAT_RE = /^COUNCIL-D([1-9])$/;
+// cut 2 — the door-knock's own switch (builder 2026-12-01: "yes you can build the canvass as a door knock"). Empty: no seat
+// is offered the canvass tool until the builder names one, so D5's trial 2 can run with it off. A --no-write trial turns it
+// on for its one wake (cron-civic-run.js --canvass).
+const CANVASS_LIVE = new Set();
+const isCanvassOn = (officeId) => CANVASS_LIVE.has(String(officeId || ''));
 
 // MIRROR of phase05-citizens/updateCivicApprovalRatings.js CHALLENGER_NAMED_BELOW_ / SEAT_LOST_BELOW_ (engine.94 B.3 v3,
 // builder 2026-10-08: "a civic office loses its seat at 30, at 40 the challenger is named"). Pinned by seatWake.test.js.
@@ -40,6 +45,7 @@ const LOOP_CALLS = READS_PER_WAKE * 2 + MOVES_PER_WAKE;
 const READS_SPENT = 'Your reads for this wake are spent.';
 const MOVES_SPENT = 'Your moves for this wake are spent.';
 const LATE_CALL = 'No more tool calls this wake.';
+const CANVASSED = 'You have knocked on doors this wake already.';
 const REFLECTION_CYCLES = 3;   // the residents' words handed in the pack: this Cycle and the two before
 
 // A file that cannot be read throws, its fault in plain words (workerWake.readFault: no parser text, no errno name): an
@@ -341,7 +347,7 @@ async function buildWake(opts) {
 // ---- the tools: described; nothing says when to use one ----
 const fn = (name, description, properties, required) => ({ type: 'function', function: { name, description, parameters: { type: 'object', properties, required } } });
 const CHECKED = ' Checked when you file it: the reply is "filed", or why it was not.';
-const MOVE_TOOLS = new Set(['propose', 'answer', 'work', 'call_vote', 'renew']);
+const MOVE_TOOLS = new Set(['propose', 'answer', 'work', 'call_vote', 'renew', 'canvass']);
 // The gate context with this wake's accepted moves laid over the week's record (status pending): a second call-vote or
 // renewal on one row, or a second answer, is refused in one wake as the gate refuses it across wakes.
 function stagedGate(gate, office, accepted) {
@@ -359,7 +365,8 @@ function renewBand(row) {
   return BUDGET_BANDS[low(row && row.PolicyDomain)] || null;
 }
 // validate: cron-civic-run.js validateDatawakeMoves (passed in: this file never loads the cron script).
-function moveTools(wake, gate, validate) {
+// canvass: offer the door-knock (the seat is on CANVASS_LIVE, or a trial turned it on).
+function moveTools(wake, gate, validate, canvass) {
   const office = wake.office;
   const base = stagedGate(gate, office, []);
   const takes = (m) => validate([m], base).accepted.length > 0;
@@ -393,12 +400,18 @@ function moveTools(wake, gate, validate) {
   if (renew.length) out.push(fn('renew', 'Ask the council to re-fund a running program on your board that is running low or ran dry; the council votes next week and the money lands the week after. ' +
     'The amount is inside the row\'s band: ' + renew.map((x) => x.id + ' ' + money(x.band.min) + '–' + money(x.band.max)).join('; ') + '.' + CHECKED,
   { initiativeId: { type: 'string', enum: renew.map((x) => x.id) }, amount: { type: 'string', description: 'a money string, as $4M' } }, ['initiativeId', 'amount']));
+  if (canvass) out.push(fn('canvass', 'Knock on doors in a neighborhood of your district and ask the residents who answer, in your own words. ' +
+    'Name the residents you want to see (people), or knock on whoever is home: up to three adults who live there answer, each as themselves, ' +
+    'and you hear what each one says, word for word. What they tell you is theirs too: it goes on their own record. Once a wake.' + CHECKED,
+  { neighborhood: { type: 'string', enum: office.hoods }, ask: { type: 'string', description: 'what you ask at the door' },
+    people: { type: 'array', items: { type: 'string' }, description: 'residents of that neighborhood, by name or POPID (up to three)' } }, ['neighborhood', 'ask']));
   return out;
 }
-// opts: { validate, askTool } — askTool: workerAsk.askWorkerTool({ seat: true }) (passed in: it reads the office map and profiles)
+// opts: { validate, askTool, canvass } — askTool: workerAsk.askWorkerTool({ seat: true }) (passed in: it reads the office map and
+// profiles); canvass: the door-knock is offered (isCanvassOn or a trial)
 function toolsFor(wake, gate, opts) {
   const o = opts || {};
-  return W.TOOLS.concat(W.LEAN_TOOLS(Object.keys(wake.records || {})), o.askTool ? [o.askTool] : [], moveTools(wake, gate || {}, o.validate));
+  return W.TOOLS.concat(W.LEAN_TOOLS(Object.keys(wake.records || {})), o.askTool ? [o.askTool] : [], moveTools(wake, gate || {}, o.validate, !!o.canvass));
 }
 // A move tool's call as the gate's move.
 function moveFrom(name, input, gate) {
@@ -412,18 +425,25 @@ function moveFrom(name, input, gate) {
   if (name === 'answer') { const open = gate.confrontations || []; return { type: 'answer', confrontationId: open.length > 1 ? i.question : (open[0] || {}).id, text: i.text }; }
   if (name === 'call_vote') return { type: 'call-vote', initiativeId: i.initiativeId };
   if (name === 'renew') return { type: 'renew', initiativeId: i.initiativeId, amount: i.amount };
+  // the gate and its readers (civicProblemContinuity, buildCivicOfficeSlice) read payload.hood; the note is her question
+  if (name === 'canvass') return { type: 'canvass', hood: i.neighborhood, note: i.ask };
   return { type: 'work', initiativeId: i.initiativeId };
 }
-// The seat's executor. o: { office, gate, validate, readExec(name, input), ask: { run(input) } }. A move is checked against
-// the gate when called and its verdict returned at once; an accepted one is STAGED (state.accepted) and written by the
-// caller after the loop. One executor per attempt: a retry starts with nothing staged.
+// The seat's executor. o: { office, gate, validate, readExec(name, input), ask: { run(input) }, doors? }. A move is checked
+// against the gate when called and its verdict returned at once; an accepted one is STAGED (state.accepted) and written by
+// the caller after the loop. One executor per attempt: a retry starts with nothing staged.
+// doors (cut 2): { knock({ hood, ask, people }) -> { doors, none? } } — canvassDoors.knockDoors bound to the wake; the doors
+// are voiced at once (nothing written) and staged on state.canvass for the caller to record after her wake lands.
 function seatExecutor(o) {
-  const state = { reads: 0, moves: 0, accepted: [], rejected: [] };
+  const state = { reads: 0, moves: 0, accepted: [], rejected: [], canvass: [] };
   const exec = async (name, input) => {
     if (MOVE_TOOLS.has(name)) {
+      if (name === 'canvass' && !o.doors) return 'unknown tool ' + name;
+      if (name === 'canvass' && state.canvass.length) return CANVASSED;
       if (state.moves >= MOVES_PER_WAKE) return MOVES_SPENT;
       state.moves++;
       const move = moveFrom(name, input, o.gate);
+      if (name === 'canvass') return canvassMove(o, state, move, input || {});
       const v = o.validate([move], stagedGate(o.gate, o.office, state.accepted));
       if (v.accepted.length) { state.accepted.push(v.accepted[0]); return 'filed'; }
       const r = v.rejected[0] || { move, reason: 'not filed' };
@@ -437,7 +457,23 @@ function seatExecutor(o) {
   };
   return { exec, state };
 }
+// The door-knock as a move: the gate checks the hood first (her district), then the doors are knocked and she hears them.
+// Filed with the residents who answered; no door reached at home = nothing filed. A record the draw needs that cannot be
+// read is said as that, and nothing is knocked.
+async function canvassMove(o, state, move, input) {
+  const v = o.validate([move], stagedGate(o.gate, o.office, state.accepted));
+  if (!v.accepted.length) { const r = v.rejected[0] || { move, reason: 'not filed' }; state.rejected.push(r); return 'not filed: ' + r.reason; }
+  if (!s(move.note)) { const r = { move, reason: 'canvass-missing-ask' }; state.rejected.push(r); return 'not filed: ' + r.reason; }
+  const people = Array.isArray(input.people) ? input.people : [];
+  let k;
+  try { k = await o.doors.knock({ hood: v.accepted[0].payload.hood, ask: move.note, people }); }
+  catch (e) { const r = { move, reason: 'canvass-unavailable(' + ((e && e.message) || e) + ')' }; state.rejected.push(r); return 'not filed: ' + r.reason; }
+  state.canvass.push({ hood: v.accepted[0].payload.hood, ask: move.note, people, doors: k.doors || [], none: k.none || null });
+  const answered = (k.doors || []).filter((x) => x.answer).map((x) => x.popid);
+  if (answered.length) state.accepted.push({ type: 'canvass', payload: Object.assign({}, v.accepted[0].payload, { answered }) });
+  return require('./canvassDoors').doorsText(v.accepted[0].payload.hood, k);
+}
 
-module.exports = { SEAT_LIVE, isSeatLive, SEAT_RE, CHALLENGER_NAMED_BELOW, SEAT_LOST_BELOW, APPROVAL_RULE, READS_PER_WAKE, MOVES_PER_WAKE, LOOP_CALLS,
+module.exports = { CANVASS_LIVE, isCanvassOn, CANVASSED, canvassMove, SEAT_LIVE, isSeatLive, SEAT_RE, CHALLENGER_NAMED_BELOW, SEAT_LOST_BELOW, APPROVAL_RULE, READS_PER_WAKE, MOVES_PER_WAKE, LOOP_CALLS,
   READS_SPENT, MOVES_SPENT, LATE_CALL, REFLECTION_CYCLES, MOVE_TOOLS, seatOffice, jobSentence, memoryKey, askerLine, identity, buildWake, foldedMoves,
   stagedGate, moveTools, toolsFor, moveFrom, seatExecutor, readJsonlFile };

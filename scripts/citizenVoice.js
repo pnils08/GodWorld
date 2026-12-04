@@ -43,7 +43,14 @@ const sheets = require('/root/GodWorld/lib/sheets');
 // Relationship_Bonds once per loader per citizen and hit the Sheets per-minute read quota at 13:16). A run's only sheet
 // write is the Reflection_Intake append, which reads nothing back, so a tab read once holds for the whole run. A failed
 // read is not kept: the next call reads again.
-{
+// pipeline.110 Task 11 cut 2 (2026-12-03): the memo patches the shared lib/sheets module, so it is installed by the CLI
+// and, for a caller that imports this file (a council seat's door-knock inside the civic run), only around the doors
+// (withReadMemo) — never for the importing process's whole run, whose own reads must see its own writes.
+let memoOn = false;
+function installReadMemo() {
+  if (memoOn) return () => {};
+  memoOn = true;
+  const keepRaw = sheets.getRawSheetData, keepObj = sheets.getSheetAsObjects;
   const rawRead = sheets.getRawSheetData;
   const memo = new Map();
   // pipeline.121 task 5 (agy 2026-11-29 F8): a read the per-minute quota turns away is read again after the minute
@@ -77,6 +84,11 @@ const sheets = require('/root/GodWorld/lib/sheets');
     })().catch((e) => { objMemo.delete(tab); throw e; }));
     return objMemo.get(tab);
   };
+  return () => { sheets.getRawSheetData = keepRaw; sheets.getSheetAsObjects = keepObj; memoOn = false; };
+}
+async function withReadMemo(fn) {
+  const restore = installReadMemo();
+  try { return await fn(); } finally { restore(); }
 }
 const dials = require('/root/GodWorld/lib/citizenDials');
 const page = require('/root/GodWorld/lib/citizenPage');
@@ -140,7 +152,9 @@ async function readStdin() {
   return buf.trim();
 }
 
-async function generate(system, user, maxTokens, temperature, model) {
+// timeoutMs: the caller's limit on one call (a council door-knock passes one, so a hung door cannot hold the civic run);
+// none given = no limit, as every caller before had.
+async function generate(system, user, maxTokens, temperature, model, timeoutMs) {
   const selectedModel = model || DEFAULT_MODEL;
   // A provider that is busy (429) or down (5xx) refuses before anything is generated, so a retry can double nothing.
   // 2026-11-22: llama-4-maverick flapped 503/429 upstream and four of four interviews were lost in one wake.
@@ -149,6 +163,7 @@ async function generate(system, user, maxTokens, temperature, model) {
   for (let attempt = 0; ; attempt++) {
     const r = await fetch('https://openrouter.ai/api/v1/chat/completions', {
       method: 'POST',
+      ...(timeoutMs ? { signal: AbortSignal.timeout(timeoutMs) } : {}),
       headers: { Authorization: 'Bearer ' + process.env.OPENROUTER_API_KEY, 'Content-Type': 'application/json', 'HTTP-Referer': 'https://godworld.local' },
       body: JSON.stringify({ model: selectedModel, max_tokens: maxTokens,
         ...(/^deepseek\/deepseek-v4/.test(selectedModel) ? { reasoning: { enabled: false } } : {}), // builder 2026-10-12
@@ -227,14 +242,20 @@ async function wakeForInterview(c, ownWake, cycle) {
     contextText: [question, textureLine, sportsLine, bondsRes.line, familyLine, healthLine, c.nh, c.occ, P.WAKE_FRAME[wake] || ''].filter(Boolean).join(' '),
     extraCandidates: resonance.tensionCandidates(tensionState[c.popId]).concat(resonance.unlivedCandidates(c.memReg)),
   });
-  const asked = reporter + ' from the Bay Tribune asks you: "' + memoryFence.sanitize(question).replace(/"/g, "'") + '" Answer in your own words; if it has not happened to you, say so.';
+  // pipeline.110 Task 11 cut 2 (agy 2026-12-01 canvass #5): a councilmember at the door is named as who she is, never as
+  // the paper; ownWake.door is the caller's whole line ("Councilmember Janae Rivers, District 5"). The press keeps its line.
+  const door = String(ownWake.door || '').trim();
+  const asked = (door ? door + ' is at your door and asks you: "' : reporter + ' from the Bay Tribune asks you: "') +
+    memoryFence.sanitize(question).replace(/"/g, "'") + '" Answer in your own words; if it has not happened to you, say so.';
   const p = P.buildVoicePrompts(c, neighbors, sportsLine, lifeArc, textureLine, bondsRes.line, familyLine, healthLine, pageRead.block,
     cycle, tensionBlock, editionLine, '', cardBlock, voiceLine, livedLine, showFenced, asked, wake);
   return { system: p.system, user: p.user, bondPairs: bondsRes.pairs || [] };
 }
 
 async function voiceOne(pool, popId, ask, { cycle, maxTokens, record, dry, preText, preKind, preScore, preMax, pageKey, evidenceBound,
-  interviewMode, livedContextAllowed, ownLife, ownWake, model }) {
+  interviewMode, livedContextAllowed, ownLife, ownWake, model, daypart, timeoutMs }) {
+  // daypart: the label the answer is recorded under (default PRESS; a council door-knock records CANVASS — agy canvass #1)
+  const label = daypart || 'PRESS';
   const c = pool.find((p) => p.popId === popId);
   if (!c) { const e = new Error(`${popId} not voiceable (no DialState / not in ledger / no name+hood)`); e.code = 2; throw e; }
   // Recording an evidence-bound interview is the citizen cron hearing them.
@@ -318,7 +339,7 @@ async function voiceOne(pool, popId, ask, { cycle, maxTokens, record, dry, preTe
 
   if (dry) {
     console.log('--- system ---\n' + system + '\n--- user ---\n' + user);
-    if (record) console.log(`--- [dry-run --record] would write: page doc (daypart=PRESS) + tension open/resolve + 1 Reflection_Intake row (applied=no) for ${c.popId} ---`);
+    if (record) console.log(`--- [dry-run --record] would write: page doc (daypart=${label}) + tension open/resolve + 1 Reflection_Intake row (applied=no) for ${c.popId} ---`);
     console.log('--- (dry-run: no API call, no writes) ---');
     return { popId: c.popId, name: c.name, nh: c.nh, occ: c.occ, disposition: disp, text: null, recorded: false };
   }
@@ -327,8 +348,8 @@ async function voiceOne(pool, popId, ask, { cycle, maxTokens, record, dry, preTe
   // (e.g. "filed: <headline>") through the exact page+intake write-block, with
   // NO DeepSeek generation — the author-side mirror of the quote pre-pass.
   const text = preText != null ? String(preText) :
-    woke ? await generate(system, user, WAKE_QUESTION_TOKENS, 0.85, DEFAULT_MODEL)   // the citizen's own wake model and temperature
-      : await generate(system, user, maxTokens, evidenceBound ? 0.25 : 0.85, model);
+    woke ? await generate(system, user, WAKE_QUESTION_TOKENS, 0.85, DEFAULT_MODEL, timeoutMs)   // the citizen's own wake model and temperature
+      : await generate(system, user, maxTokens, evidenceBound ? 0.25 : 0.85, model, timeoutMs);
   if (!text) { const e = new Error('empty generation'); e.code = 3; throw e; }
 
   // S389 — unwrap the evidence-mode envelope BEFORE anything records it. `text` stays
@@ -340,86 +361,94 @@ async function voiceOne(pool, popId, ask, { cycle, maxTokens, record, dry, preTe
   if (record && said.abstain) {
     console.error(`[record] abstain (${said.reason}) — no page doc, no classify, no intake row`);
   } else if (record) {
-    // Wake write block (citizen-wake.js steps 1–4 pattern), daypart='PRESS'. Page + gated
-    // intake ONLY — no dials, no LifeHistory, no markRecalled, no rotation state.
-    const tensionState = loadTensionState();
-    const openTensions = openTensionsFor(tensionState, c.popId, cycle);
-
-    // 1) classify first so affect rides the page doc metadata (guarded — a classifier
-    //    failure must never block the page append).
-    //    engine.347 Task 3 (builder 2026-11-17: "keep it on drive small"): a reporter's "filed: <headline>"
-    //    line is work done, landed by its fixed tag — the classifier does not guess from a headline.
-    //    pipeline.112: the caller names the kind (--record-kind); the line itself carries no label.
-    const selfKind = reporterDial.recordKind(preText, preKind);   // 'filed' | 'graded' | null
-    let cls = {};
-    if (selfKind === 'filed') cls = { event: reporterDial.FILED_TAG, affect: reporterDial.NO_MOOD, raw: 'filed (fixed tag)' };
-    else try { cls = await classifier.classifyTripleReflection_(said.spoken, openTensions.map((t) => t.q)); } catch (e) { cls = { raw: 'classify threw: ' + e.message }; }
-
-    // 2) narrative store: page pointer + reflection doc.
-    const ptr = await page.ensurePagePointer_(c.popId);
-    if (ptr.error) throw new Error('ensurePagePointer_: ' + ptr.error);
-    const graded = selfKind === 'graded';
-    // pipeline.96: the same ask rerun the same day is that interview again (one doc); a grade keeps its own key below.
-    const slot = PAGE_EVENT_KEY && !graded ? { day: page.pageDayOf(new Date()), ref: page.pageRefOf(ask) } : {};
-    const appended = await page.appendReflection_(c.popId, said.spoken, {
-      cycle, daypart: 'PRESS', ...slot,
-      // pipeline.77: a reporter's "graded:" line keeps its own doc — one PRESS id per Cycle let it
-      // overwrite the same Cycle's "filed:" line (C111 reruns, 2026-10-15).
-      // pipeline.79 (codex #4): keyed per package (graded-<persona>) so two seats on one POPID
-      // (Nia daily + weekly) never share a grade doc.
-      ...(graded ? { key: pageKey || 'graded' } : {}),
-      // plan Task 2: a grade carries its score and its max in metadata
-      extra: { affect: cls.affect || null, event: cls.event || null, ask: String(ask).slice(0, 120), kind: selfKind || null,
-        score: graded && Number.isInteger(Number(preScore)) && preScore != null ? Number(preScore) : null,
-        scoreMax: graded && Number.isInteger(Number(preMax)) && preMax != null ? Number(preMax) : null },
-    });
-    if (appended.error) throw new Error('appendReflection_: ' + appended.error);
-    console.error(`[record] page ${ptr.tag} <- PRESS doc ${appended.id || '?'}`);
-
-    // 3) tension register — resolution first, then new capture (wake semantics, shared file).
-    const tlist = tensionState[c.popId] = tensionState[c.popId] || [];
-    let resolvedText = ''; // engine.101 — rides intake col K when a resolution fired
-    if (cls.resolves != null && openTensions[cls.resolves]) {
-      const t = openTensions[cls.resolves];
-      t.status = 'resolved'; t.resolvedCy = cycle;
-      resolvedText = t.q;
-      await page.appendReflection_(c.popId, t.q, { cycle, daypart: 'PRESS', ...slot, key: 'tension-resolved', extra: { type: 'tension', kind: 'resolved' } });
-      console.error(`[record] tension RESOLVED <- "${t.q.slice(0, 80)}"`);
-    }
-    if (cls.tension && !tlist.some((t) => t.status === 'open' && t.q.toLowerCase() === cls.tension.toLowerCase())) {
-      const openNow = tlist.filter((t) => t.status === 'open');
-      if (openNow.length >= TENSION_CAP) {
-        const oldest = openNow.reduce((a, b) => ((Number(a.cy) || 0) <= (Number(b.cy) || 0) ? a : b));
-        tlist.splice(tlist.indexOf(oldest), 1);
-      }
-      tlist.push({ q: cls.tension, cy: cycle, status: 'open' });
-      await page.appendReflection_(c.popId, cls.tension, { cycle, daypart: 'PRESS', ...slot, key: 'tension', extra: { type: 'tension', kind: 'open' } });
-      console.error(`[record] tension OPENED <- "${cls.tension.slice(0, 80)}"`);
-    }
-    saveTensionState(tensionState);
-
-    // 4) gated intake row — the cycle drain reads this; dials move there, not here.
-    //    engine.130: A-K shape (was A-H — PRESS rows dropped BondTarget/Tension/Resolves,
-    //    so the drain's bond-intensity nudge never saw a PRESS mention of a bonded citizen).
-    const bondHits = matchBondTargets_(said.spoken, bondPairs);
-    const bondTarget = bondHits.length ? bondHits[0].pop : '';
-    if (selfKind === 'graded') {
-      // engine.347 Task 3 (builder 2026-11-16: "all media is 3/3 so its not the best method to grade them on"):
-      // the desk grade moves no dial. The page line above stays — the next wake reads it back.
-      console.error('[record] grade line: page only, no Reflection_Intake row');
-    } else if (cls.event || cls.affect) {
-      await sheets.appendRows('Reflection_Intake', [[
-        new Date().toISOString(), c.popId, cycle, 'PRESS', cls.event || '', said.spoken.replace(/\n/g, ' '), 'no', cls.affect || '',
-        bondTarget, cls.tension || '', resolvedText,
-      ]]);
-      console.error(`[record] Reflection_Intake <- event=[${cls.event || '-'}] affect=[${cls.affect || '-'}]${bondTarget ? ' bondTarget=' + bondTarget : ''} (applied=no, gated)`);
-    } else {
-      console.error(`[record] classifier off-vocab/err, intake skipped: ${cls.raw}`);
-    }
-    recorded = true;
+    recorded = await recordSaid(c, said, { ask, cycle, daypart: label, bondPairs, preText, preKind, preScore, preMax, pageKey });
   }
 
-  return { popId: c.popId, name: c.name, nh: c.nh, occ: c.occ, disposition: disp, text, recorded };
+  return { popId: c.popId, name: c.name, nh: c.nh, occ: c.occ, disposition: disp, text, recorded, spoken: said.spoken, abstain: !!said.abstain, bondPairs };
+}
+
+// The wake write block (citizen-wake.js steps 1–4 pattern), under the caller's label (PRESS unless named). Page + gated
+// intake ONLY — no dials, no LifeHistory, no markRecalled, no rotation state. Split out of voiceOne (pipeline.110 Task 11
+// cut 2) so a council door-knock can record an answer it already heard, after the councilmember's wake lands
+// (agy canvass #4); voiceOne's own record path runs exactly these lines. -> true
+async function recordSaid(c, said, o) {
+  const { ask, cycle, bondPairs, preText, preKind, preScore, preMax, pageKey } = o || {};
+  const label = (o && o.daypart) || 'PRESS';
+  const tensionState = loadTensionState();
+  const openTensions = openTensionsFor(tensionState, c.popId, cycle);
+
+  // 1) classify first so affect rides the page doc metadata (guarded — a classifier
+  //    failure must never block the page append).
+  //    engine.347 Task 3 (builder 2026-11-17: "keep it on drive small"): a reporter's "filed: <headline>"
+  //    line is work done, landed by its fixed tag — the classifier does not guess from a headline.
+  //    pipeline.112: the caller names the kind (--record-kind); the line itself carries no label.
+  const selfKind = reporterDial.recordKind(preText, preKind);   // 'filed' | 'graded' | null
+  let cls = {};
+  if (selfKind === 'filed') cls = { event: reporterDial.FILED_TAG, affect: reporterDial.NO_MOOD, raw: 'filed (fixed tag)' };
+  else try { cls = await classifier.classifyTripleReflection_(said.spoken, openTensions.map((t) => t.q)); } catch (e) { cls = { raw: 'classify threw: ' + e.message }; }
+
+  // 2) narrative store: page pointer + reflection doc.
+  const ptr = await page.ensurePagePointer_(c.popId);
+  if (ptr.error) throw new Error('ensurePagePointer_: ' + ptr.error);
+  const graded = selfKind === 'graded';
+  // pipeline.96: the same ask rerun the same day is that interview again (one doc); a grade keeps its own key below.
+  const slot = PAGE_EVENT_KEY && !graded ? { day: page.pageDayOf(new Date()), ref: page.pageRefOf(ask) } : {};
+  const appended = await page.appendReflection_(c.popId, said.spoken, {
+    cycle, daypart: label, ...slot,
+    // pipeline.77: a reporter's "graded:" line keeps its own doc — one PRESS id per Cycle let it
+    // overwrite the same Cycle's "filed:" line (C111 reruns, 2026-10-15).
+    // pipeline.79 (codex #4): keyed per package (graded-<persona>) so two seats on one POPID
+    // (Nia daily + weekly) never share a grade doc.
+    ...(graded ? { key: pageKey || 'graded' } : {}),
+    // plan Task 2: a grade carries its score and its max in metadata
+    extra: { affect: cls.affect || null, event: cls.event || null, ask: String(ask).slice(0, 120), kind: selfKind || null,
+      score: graded && Number.isInteger(Number(preScore)) && preScore != null ? Number(preScore) : null,
+      scoreMax: graded && Number.isInteger(Number(preMax)) && preMax != null ? Number(preMax) : null },
+  });
+  if (appended.error) throw new Error('appendReflection_: ' + appended.error);
+  console.error(`[record] page ${ptr.tag} <- ${label} doc ${appended.id || '?'}`);
+
+  // 3) tension register — resolution first, then new capture (wake semantics, shared file).
+  const tlist = tensionState[c.popId] = tensionState[c.popId] || [];
+  let resolvedText = ''; // engine.101 — rides intake col K when a resolution fired
+  if (cls.resolves != null && openTensions[cls.resolves]) {
+    const t = openTensions[cls.resolves];
+    t.status = 'resolved'; t.resolvedCy = cycle;
+    resolvedText = t.q;
+    await page.appendReflection_(c.popId, t.q, { cycle, daypart: label, ...slot, key: 'tension-resolved', extra: { type: 'tension', kind: 'resolved' } });
+    console.error(`[record] tension RESOLVED <- "${t.q.slice(0, 80)}"`);
+  }
+  if (cls.tension && !tlist.some((t) => t.status === 'open' && t.q.toLowerCase() === cls.tension.toLowerCase())) {
+    const openNow = tlist.filter((t) => t.status === 'open');
+    if (openNow.length >= TENSION_CAP) {
+      const oldest = openNow.reduce((a, b) => ((Number(a.cy) || 0) <= (Number(b.cy) || 0) ? a : b));
+      tlist.splice(tlist.indexOf(oldest), 1);
+    }
+    tlist.push({ q: cls.tension, cy: cycle, status: 'open' });
+    await page.appendReflection_(c.popId, cls.tension, { cycle, daypart: label, ...slot, key: 'tension', extra: { type: 'tension', kind: 'open' } });
+    console.error(`[record] tension OPENED <- "${cls.tension.slice(0, 80)}"`);
+  }
+  saveTensionState(tensionState);
+
+  // 4) gated intake row — the cycle drain reads this; dials move there, not here.
+  //    engine.130: A-K shape (was A-H — PRESS rows dropped BondTarget/Tension/Resolves,
+  //    so the drain's bond-intensity nudge never saw a PRESS mention of a bonded citizen).
+  const bondHits = matchBondTargets_(said.spoken, bondPairs);
+  const bondTarget = bondHits.length ? bondHits[0].pop : '';
+  if (selfKind === 'graded') {
+    // engine.347 Task 3 (builder 2026-11-16: "all media is 3/3 so its not the best method to grade them on"):
+    // the desk grade moves no dial. The page line above stays — the next wake reads it back.
+    console.error('[record] grade line: page only, no Reflection_Intake row');
+  } else if (cls.event || cls.affect) {
+    await sheets.appendRows('Reflection_Intake', [[
+      new Date().toISOString(), c.popId, cycle, label, cls.event || '', said.spoken.replace(/\n/g, ' '), 'no', cls.affect || '',
+      bondTarget, cls.tension || '', resolvedText,
+    ]]);
+    console.error(`[record] Reflection_Intake <- event=[${cls.event || '-'}] affect=[${cls.affect || '-'}]${bondTarget ? ' bondTarget=' + bondTarget : ''} (applied=no, gated)`);
+  } else {
+    console.error(`[record] classifier off-vocab/err, intake skipped: ${cls.raw}`);
+  }
+  return true;
 }
 
 async function runBatch(batchPath, cycle) {
@@ -458,7 +487,7 @@ async function runBatch(batchPath, cycle) {
   console.log(JSON.stringify(out, null, 2));
 }
 
-(async () => {
+if (require.main === module) { installReadMemo(); (async () => {
   const cycle = Number(arg('cycle', null)) || (() => { try { return getCurrentCycle(); } catch (e) { return null; } })();
 
   const batchPath = arg('batch', null);
@@ -507,4 +536,8 @@ async function runBatch(batchPath, cycle) {
   if (DRY) process.exit(0);
   if (JSON_OUT) console.log(JSON.stringify({ popId: r.popId, name: r.name, nh: r.nh, occ: r.occ, disposition: r.disposition, text: r.text, usage: lastCall }, null, 2));
   else console.log(r.text);
-})().catch((e) => { console.error('citizenVoice ERR: ' + e.message); process.exit(1); });
+})().catch((e) => { console.error('citizenVoice ERR: ' + e.message); process.exit(1); }); }
+
+// pipeline.110 Task 11 cut 2: importable (agy canvass #7) — the CLI above runs only as the entry point.
+function clearRunCache() { RUN_CACHE.clear(); showNights = null; }
+module.exports = { voiceOne, wakeForInterview, recordSaid, withReadMemo, clearRunCache, DEFAULT_MODEL, WAKE_QUESTION_TOKENS };

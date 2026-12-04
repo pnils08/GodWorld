@@ -4314,8 +4314,11 @@ function seatGateContext({ office, cycle, root, audit, officeMap }) {
 
 // As runWorkerDatawake (model chain, finish verdict, figures-not-handed logged, --no-write prints and saves nothing),
 // plus: moves are tools checked when called and written after the loop, one id per move; the record is template seat/1.
-// o: { cycle, date, officeMap, audit, noWrite, deps? } — deps (tests): root, dw, gate, wakeDeps, askTool, ask,
-//    readExec, recordPosition, queueJobStatement, log.
+// o: { cycle, date, officeMap, audit, noWrite, canvassTrial?, deps? } — deps (tests): root, dw, gate, wakeDeps, askTool, ask,
+//    readExec, recordPosition, queueJobStatement, log, doors, doorDeps, commitDoors.
+// cut 2: with the door-knock on (seatWake.isCanvassOn, or a --no-write trial) she is offered canvass; the doors she knocks
+// are voiced during her wake with nothing written, and become the residents' own (scripts/canvassDoors.js commitDoors) only
+// after her wake is saved — never under --no-write.
 async function runSeatDatawake(duty, o) {
   const d = o.deps || {};
   const root = d.root || ROOT;
@@ -4326,7 +4329,12 @@ async function runSeatDatawake(duty, o) {
   const gate = d.gate || seatGateContext({ office, cycle, root, audit: o.audit, officeMap: o.officeMap });
   const w = await seatWake.buildWake({ officeId: office.officeId, cycle, officeMap: o.officeMap, date: o.date, gate, deps: d.wakeDeps });
   const askTool = d.askTool || require('./workerAsk').askWorkerTool({ seat: true });
-  const toolset = seatWake.toolsFor(w, gate, { validate: validateDatawakeMoves, askTool });
+  const canvassOn = seatWake.isCanvassOn(office.officeId) || !!o.canvassTrial;
+  const canvassDoors = require('./canvassDoors');
+  const doors = !canvassOn ? null : (d.doors || { knock: (i) => canvassDoors.knockDoors({ office: w.office, cycle, date: o.date, hood: i.hood, ask: i.ask,
+    people: i.people, c2p: gate.geographyIssue ? null : gate.childToParent, knocked: canvassDoors.knockedThisCycle(gate.moveLedger, cycle),
+    line: seatWake.askerLine(w.office), deps: d.doorDeps }) });
+  const toolset = seatWake.toolsFor(w, gate, { validate: validateDatawakeMoves, askTool, canvass: canvassOn });
   say('seat wake ' + office.agentDir + ': system ' + w.system.length + ' / user ' + w.user.length + ' chars; memory ' + w.memory.entries.length +
     '; records ' + Object.keys(w.records).length + '; tools ' + toolset.length + (w.unreadable.length ? '; unreadable: ' + w.unreadable.join(' | ') : ''));
   const chain = modelChainFor(office.model || 'deepseek/deepseek-v4.1-flash-1017');
@@ -4339,7 +4347,7 @@ async function runSeatDatawake(duty, o) {
       // a fresh executor each attempt: a move staged by a failed attempt never carries over
       ex = seatWake.seatExecutor({ office: w.office, gate, validate: validateDatawakeMoves,
         readExec: d.readExec || workerWake.toolExecutor({ popid: office.popid, cycle, stage: { patrol: [] }, records: w.records, deps: d.wakeDeps, dw }),
-        ask: d.ask || require('./workerAsk').askExecutor({ line: seatWake.askerLine(w.office) }, cycle, say) });
+        ask: d.ask || require('./workerAsk').askExecutor({ line: seatWake.askerLine(w.office) }, cycle, say), doors });
       let got;
       try {
         got = await dw.openRouterToolLoop({ model: active, system: w.system, user: w.user, toolset, exec: ex.exec,
@@ -4371,6 +4379,9 @@ async function runSeatDatawake(duty, o) {
   rec.memory = { searchedOn: w.memory.key, entries: w.memory.entries.length, fromSearch: w.memory.fromSearch, newest: w.memory.newest, failed: w.memory.failed || [] };
   rec.unreadable = w.unreadable;
   rec.figuresNotHanded = loose;
+  // her doors, each answer whole with who said it (the residents' own records are written below, after her wake is saved)
+  if (ex.state.canvass.length) rec.canvass = ex.state.canvass.map((k) => ({ hood: k.hood, ask: k.ask, people: k.people, none: k.none,
+    doors: k.doors.map((x) => x.answer ? { popid: x.popid, name: x.name, answer: x.answer } : Object.assign({ name: x.name, reached: false }, x.popid ? { popid: x.popid } : {}, x.fault ? { fault: x.fault } : {})) }));
   rec.finishReason = r.finishReason || null;
   rec.dutyKind = duty.dutyKind;
   rec.eventKeys = duty.eventKeys;
@@ -4380,6 +4391,7 @@ async function runSeatDatawake(duty, o) {
     console.log('tools: ' + (rec.toolTrace.length ? rec.toolTrace.map(t => t.tool + '(' + JSON.stringify(t.input) + ')').join('; ') : 'none'));
     console.log('moves: ' + (mv.accepted.length ? JSON.stringify(mv.accepted) : 'none') + (mv.rejected.length ? ' / rejected ' + JSON.stringify(mv.rejected) : ''));
     console.log('figures not handed or read: ' + (loose.length ? loose.join(', ') : 'none'));
+    for (const k of rec.canvass || []) console.log('doors (' + k.hood + ', nothing written): ' + JSON.stringify(k));
     console.log('\n' + statement + '\n');
     return { office: office.agentDir, ok: true, noWrite: true, record: rec, wake: w };
   }
@@ -4397,6 +4409,13 @@ async function runSeatDatawake(duty, o) {
     else if (rec.positionWall.error) say('position-wall datawake skip: ' + rec.positionWall.error);
     if (rec.positionWall.recorded === true) (d.queueJobStatement || queueJobStatement)(rec.popid, rec.cycle, 'CIVIC', statement, 'seat ' + rec.agentDir);
   } catch (e) { rec.positionWall = { recorded: false, error: e.message }; say('position-wall datawake failed: ' + e.message); }
+  // her wake is saved: each door's answer becomes that resident's own (page + one Reflection_Intake row, CANVASS)
+  if (ex.state.canvass.length) {
+    try {
+      rec.canvassRecorded = await (d.commitDoors || canvassDoors.commitDoors)(ex.state.canvass, { cycle, deps: d.doorDeps, log: say });
+      say('canvass ' + office.agentDir + ': ' + rec.canvassRecorded.filter((x) => x.recorded).length + ' of ' + rec.canvassRecorded.length + ' answer(s) recorded on the residents\' pages');
+    } catch (e) { rec.canvassRecorded = { error: e.message }; say('canvass record failed: ' + e.message); }
+  }
   fs.writeFileSync(outPath, JSON.stringify(rec, null, 2));
   console.log('  [✓] ' + office.agentDir + ' — "' + statement.replace(/\s+/g, ' ').slice(0, 80) + '"');
   return { office: office.agentDir, ok: true, dutyKind: duty.dutyKind, eventKeys: duty.eventKeys, out: path.relative(root, outPath) };
@@ -4469,7 +4488,7 @@ async function runDatawake() {
         const w = await seatWake.buildWake({ officeId: office.officeId, cycle: Number(cycle), officeMap, date, gate });
         log('DRY ' + office.agentDir + ' holder=' + office.holder + ' template=seat/1 systemChars=' + w.system.length + ' userChars=' + w.user.length +
           ' memory=' + w.memory.entries.length + ' records=' + Object.keys(w.records).length + ' tools=' +
-          seatWake.toolsFor(w, gate, { validate: validateDatawakeMoves, askTool: require('./workerAsk').askWorkerTool({ seat: true }) }).length +
+          seatWake.toolsFor(w, gate, { validate: validateDatawakeMoves, askTool: require('./workerAsk').askWorkerTool({ seat: true }), canvass: seatWake.isCanvassOn(office.officeId) }).length +
           ' board=' + gate.boardIds.size + (gate.confrontations.length ? ' confrontation=' + gate.confrontations[0].id : '') + ' last=' + (w.last ? w.last.date : 'none') +
           (w.unreadable.length ? ' unreadable=' + w.unreadable.length : ''));
         continue;
@@ -4506,7 +4525,10 @@ async function runDatawake() {
       // --seat-template (with --no-write and one --office only): a seat not yet on the live list is woken on the seat template
       // for its trial read, nothing saved — the switch itself (seatWake.SEAT_LIVE) is the builder's word, untouched by this
       const trialSeat = process.argv.includes('--seat-template') && ONLY && DATAWAKE_SEAT.test(String(duty.office.officeId || ''));
-      if (datawakeRoute(duty.office.officeId) === 'seat' || trialSeat) { await runSeatDatawake(duty, { cycle, date, officeMap, audit, noWrite: true }); continue; }
+      // --canvass (with --seat-template): that trial is also offered the door-knock (seatWake.CANVASS_LIVE untouched); the
+      // doors are voiced, nothing is written to any resident
+      const canvassTrial = trialSeat && process.argv.includes('--canvass');
+      if (datawakeRoute(duty.office.officeId) === 'seat' || trialSeat) { await runSeatDatawake(duty, { cycle, date, officeMap, audit, noWrite: true, canvassTrial }); continue; }
       if (!workerTemplateOn(duty.office.officeId)) throw new Error('--no-write is unavailable for an office with no worker fill (' + duty.office.agentDir + ')');
       await runWorkerDatawake(duty, { cycle, date, officeMap, noWrite: true });
     }

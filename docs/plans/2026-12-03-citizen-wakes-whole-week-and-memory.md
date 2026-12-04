@@ -64,6 +64,7 @@ pointers:
 | Review | Lane | Pointer | Result |
 |---|---|---|---|
 | Advisor read of the approach | advisor | in-session 2026-12-03 | folded: `c.week` beside `c.life`, searchPage_ not readPage_, POPID bound in code, per-model token room |
+| agy diff review | agy | [[../../output/antigravity/2026-12-03-review-pipeline124-diff]] | SHIP-WITH-FIXES — F1.3, F2, F3, F4.2, F5.1 folded; F1.1–1.2 rejected (no engine-words gate, builder 2026-10-18; the data-string filter removed too); F4.1, F4.4, F5.2 notes held |
 
 ### Agreed
 
@@ -85,6 +86,22 @@ pointers:
 |---|---|---|---|---|
 | N1 | Brim's C118 slip met through a tool that reads his Casino_Ledger slips | rb · engine.373 changelog 12-02 | a follow-up wake meets the slip | held for builder — the 12-03 ruling bounds the tool to his memory container; the bet's life line (engine.373) reaches him through the week block instead |
 
+### Disposition — agy 2026-12-03
+
+| Finding | Disposition |
+|---|---|
+| F1.1–1.2 bookkeeping / data lines in the week | rejected: a filter on the record's own words is an engine-words gate (builder 2026-10-18, memory no-engine-words-gate). My DATA_STRING filter removed for the same reason |
+| F1.3 cap evicts cell lines first | folded: cell lines kept first, log fills the rest |
+| F2 memo never cleared; loadLifeArc reads the tab again | folded: clearLifeLogMemo from citizenVoice.clearRunCache; loadLifeArc reads the shared memo |
+| F3 recentPage_ without skipTypes | folded: both reads pass SKIP_TYPES |
+| F4.1 turn ceiling maxCalls+2 | note held: the last-search line ends searching before turn 3; an empty reply retries once |
+| F4.2 made-up tool name desyncs counts | folded: every call spends the allowance |
+| F4.3 mixed refusal wording | note: trace filter excludes both |
+| F4.4 desk-writer CLI parse on require | note held: wake flags carry no --seat-file / --artifact-tag |
+| F5.1 untagged line repeated by day moments | folded: day moments dedup also on " — text" |
+| F5.2 readback skipTypes ['show'] | note held: pre-dates this job |
+| F5.3 cap truncation | folded on the builder's word 12-04: 400 / 480, a cap hit is logged |
+
 ## Open questions
 
 (none)
@@ -98,3 +115,4 @@ pointers:
 - 2026-12-03 (research-build) — Task 8, 16 dry wakes (Carter 13 lines, Hartley 1, Clark 0, Ramos) × 4 models: week reached each (13/1/0); 15/16 replied. Faults: Ramos on 0731 replied "…Let me search more specifically." after exactly 3 searches (the loop withholds the tool unannounced); MiMo empty twice on Ramos.
 - 2026-12-03 (research-build) — Fold: the last allowed search says so, a search past it is not run, an empty result carries no fence note, the search count skips refusals, the newest entries come once. 31/31. Ramos re-run 4× on 0731: 4 whole replies, no search narration.
 - 2026-12-03 (research-build) — Not proven: a question wake (Ramos had 0 owed waiting). Open read: replies ending mid-sentence at the 260-token cap — live log before this job 17/96, trial 8/15. Codex review (Task 10) before live.
+- 2026-12-04 (research-build) — Builder: "allow them more room to land their sentences" → 400 / 480 tokens; "the new deep seek, the luna, and the xiaomi cant handle this task type" → citizens stay on DeepSeek 0731. agy review folded (table above). Patch refreshed; the memory-tool suite needs one assertion moved (a made-up tool name now spends a search) — waits on test unlock.

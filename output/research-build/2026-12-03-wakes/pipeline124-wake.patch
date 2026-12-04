@@ -1,8 +1,24 @@
 diff --git a/lib/wakePerception.js b/lib/wakePerception.js
-index 9663aec37..760776876 100644
+index 9663aec37..76beb9326 100644
 --- a/lib/wakePerception.js
 +++ b/lib/wakePerception.js
-@@ -108,8 +108,60 @@ function dayMomentsFrom(rows, popId, cycle, wake, lifeBlock) {
+@@ -57,7 +57,7 @@ const MILESTONE_TAGS = /^(Wedding|Birth|Retirement|Graduation|Stabilized|Health)
+ const BOOKKEEPING_PREFIX = /^(Updated to Tier|Added to Simulation_Ledger|Emerged into Tier|Neighborhood council|Local civic|Development civic)/i;
+ async function loadLifeArc(popId) {
+   try {
+-    const rows = await sheets.getRawSheetData('LifeHistory_Log');
++    const rows = await lifeLogRows();   // pipeline.124: one LifeHistory_Log read a wake (agy 12-03 F2)
+     if (!rows || rows.length < 2) return '';
+     const h = rows[0];
+     const iPop = h.findIndex((x) => String(x).toLowerCase() === 'popid');
+@@ -102,14 +102,68 @@ function dayMomentsFrom(rows, popId, cycle, wake, lifeBlock) {
+     // the engine's trailing marks (" [rivalry active]", " [<type> arc]") are its own bookkeeping, not the line
+     const text = String(r[iText] || '').replace(/(\s*\[[^\]]*\])+\s*$/, '').trim();
+     // already in the life block: that block's lines are "<stamp> — [Tag] <text>", so the text ends a line there
+-    if (!text || out.lines.indexOf(text) >= 0 || shownLines.some((l) => l === text || l.endsWith('] ' + text) || l.indexOf('] ' + text + ' [') >= 0)) continue;
++    if (!text || out.lines.indexOf(text) >= 0 || shownLines.some((l) => l === text || l.endsWith('] ' + text) || l.endsWith(' — ' + text) || l.indexOf('] ' + text + ' [') >= 0)) continue;
+     out.lines.push(text);
+   }
    if (out.lines.length) out.block = DAY_PART_HEAD[part] + ':\n' + out.lines.map((l) => '- ' + l).join('\n');
    return out;
  }
@@ -12,19 +28,20 @@ index 9663aec37..760776876 100644
 +  if (!lifeLogMemo) lifeLogMemo = sheets.getRawSheetData('LifeHistory_Log').catch((e) => { lifeLogMemo = null; throw e; });
 +  return lifeLogMemo;
 +}
++function clearLifeLogMemo() { lifeLogMemo = null; }   // a long-lived caller's run boundary (citizenVoice.clearRunCache; agy 12-03 F2)
 +// pipeline.124 (builder 2026-12-03: "lets give them their entire week/cycle") — every line of the citizen's own Cycle.
 +// The ledger cell carries the dial-tagged lines (money, home, casino); the log carries what the cell does not (a
 +// business that paid the line, becoming an owner, being named in the paper) — read 2026-12-03, C118: 126 of 1,084
 +// citizens differ between the two. Ledger lines first in their own order, then log lines the cell lacks, each stamped
-+// as the cell stamps. A log row that is a data string (`industry=…|employer=…`) is not a line of a life. Pure.
++// as the cell stamps. Every line rides as the record wrote it: there is no engine-words filter (builder 2026-10-18). Over
++// the cap, the cell's lines are kept first, newest, and the log's fill what is left. Pure.
 +const WEEK_CAP = 30;
-+const DATA_STRING = /^[a-z_]+=[^\s|]*(\|[a-z_]+=[^\s|]*)+$/i;
 +function weekLinesFrom(rows, popId, cycle, lifeLines) {
 +  const cyc = Number(cycle);
 +  if (!cyc) return [];
 +  const stamps = [simTag(cyc), 'C' + cyc];
 +  const own = (lifeLines || []).filter((l) => stamps.some((s) => l.startsWith(s + ' — ')));
-+  const out = own.slice();
++  const out = own.slice(-WEEK_CAP);
 +  if (rows && rows.length > 1) {
 +    const h = rows[0], col = (n) => h.findIndex((x) => String(x).toLowerCase() === n);
 +    const iPop = col('popid'), iTag = col('eventtag'), iText = col('eventtext'), iCyc = col('cycle');
@@ -34,14 +51,15 @@ index 9663aec37..760776876 100644
 +        const r = rows[i];
 +        if (Number(r[iCyc]) !== cyc || String(r[iPop] || '').trim().toUpperCase() !== pop) continue;
 +        const text = String(r[iText] || '').replace(/(\s*\[[^\]]*\])+\s*$/, '').trim();
-+        if (!text || DATA_STRING.test(text)) continue;
++        if (!text) continue;
 +        if (out.some((l) => l.endsWith('] ' + text) || l.indexOf('] ' + text + ' [') >= 0 || l.endsWith(' — ' + text))) continue;
 +        const tag = String(r[iTag] || '').split('|')[0].trim();
++        if (out.length >= WEEK_CAP) break;
 +        out.push(stamps[0] + ' — ' + (tag ? '[' + tag + '] ' : '') + text);
 +      }
 +    }
 +  }
-+  return out.slice(-WEEK_CAP);
++  return out;
 +}
 +async function loadWeek(popId, cycle, lifeLines) {
 +  try { return { lines: weekLinesFrom(await lifeLogRows(), popId, cycle, lifeLines) }; }
@@ -64,7 +82,7 @@ index 9663aec37..760776876 100644
    catch (e) { return { part: WAKE_DAY_PART[String(wake || '').toLowerCase()] || '', lines: [], block: '', error: e.message }; }
  }
  
-@@ -481,6 +533,7 @@ async function loadFamily(popId) {
+@@ -481,6 +535,7 @@ async function loadFamily(popId) {
  // T1c (research.19) — bounded own-page prose READ-BACK, resonance-scored. MANDATORY fence
  // (lib/memoryFence). Fails open (no page / API down -> { block: '', keys: [] }).
  const PAGE_READBACK_N = 3;        // memories fed to the prompt (cap unchanged from blind-recency era)
@@ -72,7 +90,7 @@ index 9663aec37..760776876 100644
  const PAGE_CANDIDATE_N = 15;      // reflections pulled as recall CANDIDATES (B4 v1 — scored, not blind)
  const PAGE_REFLECTION_CAP = 320;  // per-reflection char cap (token bound)
  async function loadOwnPageReadback(popId, recall) {
-@@ -501,11 +554,17 @@ async function loadOwnPageReadback(popId, recall) {
+@@ -501,11 +556,17 @@ async function loadOwnPageReadback(popId, recall) {
      if (recall && recall.extraCandidates) candidates.push(...recall.extraCandidates);
      if (!candidates.length) return { block: '', keys: [] };
      // B4 v1 (seams Task 2): score context-match + staleness + affect, seeded tiebreak — not blind most-recent-3.
@@ -92,16 +110,16 @@ index 9663aec37..760776876 100644
      if (!prose.trim()) return { block: '', keys: [] };
      return { block: memoryFence.wrap(prose, 'citizen-page:' + popId), keys: pick.keys }; // fenced — recalled prose never enters raw
    } catch (e) { return { block: '', keys: [] }; }
-@@ -1536,6 +1595,7 @@ module.exports = {
+@@ -1536,6 +1597,7 @@ module.exports = {
    livedEventsFrom, renderLivedLine, loadLivedEvents, LIVED_WINDOW, // pipeline.73 step 1
    centralClock, planNightlyIntake, nightlyIntakeRow, validNightlyRow, spoolNightlyRow, withFileLock, flushNightlySpool, NIGHTLY_INTAKE_HOUR, // engine.197 M2
    livedFor, livedSpentKey, recordLivedSpend, selectWakeCitizen, wakeSeedKey, // engine.197 — one lottery, lived as perception
-+  weekLinesFrom, loadWeek, shownLifeOf, WEEK_CAP, // pipeline.124 — the whole week
++  weekLinesFrom, loadWeek, shownLifeOf, clearLifeLogMemo, WEEK_CAP, // pipeline.124 — the whole week
    lifeTailOf, OWED_RESERVE, OWED_WINDOW, OWED_STAKE_BAR, OWED_WIN_BAR, chaosOutcomeIndex, owedFrom, owedCandidates, owedFor,
    owedLivedPrefer, owedShown, owedShownSet, owedWakesUsed, owedStateFrom, owedJournalLine, owedPageKey, wakeAdmission, owedPageStep,
    loadOwedRecords, acquireFileLock, // pipeline.93 — owed responses
 diff --git a/scripts/citizen-wake.js b/scripts/citizen-wake.js
-index 5d87ed7c8..7a243db10 100644
+index 5d87ed7c8..9edd1d261 100644
 --- a/scripts/citizen-wake.js
 +++ b/scripts/citizen-wake.js
 @@ -37,7 +37,7 @@ const { buildPool, coResidents, loadLifeArc, loadDayMoments, loadSportsSlice, lo
@@ -113,10 +131,11 @@ index 5d87ed7c8..7a243db10 100644
    SHOW_RESERVE, owedFromShow, showCandidates, showWakesUsed, showMarkSpent } = require('/root/GodWorld/lib/wakePerception');
  const spotPick = require('/root/GodWorld/lib/spotPick'); // engine.356 cut C: the citizen's own pick of a spot
  const nextChapter = require('/root/GodWorld/lib/nextChapter'); // engine.338: the builder's question → the citizen's MOVE → an Advancement_Intake1 row // engine.48 T10 + T11; loadFamily loop-doctrine 2026-08-04; loadHealthState engine.101 health slice; pipeline.93 owed; pipeline.95 show
-@@ -135,27 +135,33 @@ function expireRipples(st, cycle) {
+@@ -134,28 +134,35 @@ function expireRipples(st, cycle) {
+ // same omit-rule as loadNeighborhoodTexture).
  function buildVoicePrompts(...args) { return buildVoicePromptsFor(...args, WAKE); }   // the wake's part of day, as before
  
- const VOICE_TOKENS = 260, VOICE_TOKENS_QUESTION = 340; // engine.338: the MOVE line rides after the reflection
+-const VOICE_TOKENS = 260, VOICE_TOKENS_QUESTION = 340; // engine.338: the MOVE line rides after the reflection
 -async function voiceOnce(system, user, maxTokens) {
 -  const r = await fetch('https://openrouter.ai/api/v1/chat/completions', {
 -    method: 'POST',
@@ -127,6 +146,7 @@ index 5d87ed7c8..7a243db10 100644
 -  if (j.error) throw new Error('voice: ' + (j.error.message || JSON.stringify(j.error)));
 -  const text = String(j.choices?.[0]?.message?.content || '').trim();
 -  if (!text) throw new Error('voice: empty reply');
++const VOICE_TOKENS = 400, VOICE_TOKENS_QUESTION = 480; // pipeline.124 (builder 2026-12-04: "allow them more room to land their sentences"): was 260 / 340, 17 of 96 live wakes ended mid-sentence; // engine.338: the MOVE line rides after the reflection
 +// pipeline.124 — the voice may search the citizen's own memory (search_my_memory, bound to the woken POPID in code)
 +// before it answers. The shared OpenRouter tool loop (cron-desk-writer), ≤3 reads; a read asked for after that is told
 +// no and the voice asked again. The reads ride on the wake's log line and its record.
@@ -142,6 +162,7 @@ index 5d87ed7c8..7a243db10 100644
 +  // a search past the allowance is answered, never run — the trace keeps only the searches that ran
 +  lastVoiceTrace = (r.trace || []).filter((t) => String(t.result || '') !== memTool.LAST_LINE && !/^tool budget exhausted/.test(String(t.result || '')));
 +  const text = String(r.text || '').trim();
++  if (r.finishReason === 'length') logLine('voice: the reply reached the token cap (' + (maxTokens || VOICE_TOKENS) + ')');
 +  if (!text) throw new Error('voice: empty reply' + (r.finishReason ? ' (' + r.finishReason + ')' : '') + ' after ' + lastVoiceTrace.length + ' search(es)');
    return text;
  }
@@ -160,7 +181,7 @@ index 5d87ed7c8..7a243db10 100644
    }
  }
  
-@@ -328,6 +334,12 @@ async function fileNextChapter(c, cycle, question, parsed, dry) {
+@@ -328,6 +335,12 @@ async function fileNextChapter(c, cycle, question, parsed, dry) {
    const mineOwed = owedFor(c.popId, owed, owedView);
    const pins = mineOwed.map((e) => e.pin).filter(Boolean);
    if (pins.length) c.life = lifeTailOf(c.lifeLines || [], pins);
@@ -173,7 +194,7 @@ index 5d87ed7c8..7a243db10 100644
    const owedAdmit = mineOwed.find((e) => e.kind === 'hospital');
    const lived = cycle ? livedFor(c.popId, livedList, state, owedAdmit ? owedLivedPrefer(owedAdmit) : undefined) : null;
    const shownOwed = owedShownSet(mineOwed, c.life, lived);
-@@ -438,7 +450,9 @@ async function fileNextChapter(c, cycle, question, parsed, dry) {
+@@ -438,7 +451,9 @@ async function fileNextChapter(c, cycle, question, parsed, dry) {
    logLine(`woke ${c.popId} ${c.name} — ${c.occ || 'resident'}, ${c.nh}${c.age ? ', ' + c.age : ''} | eventMag=${c.eventMag} | ${disp} | provocation=${prov.id} route=${prov.route} wake=${WAKE} slot=${picked.slot} seed=${seedKey}${lived ? ' event=' + lived.event.id : ''}${shownOwed.length ? ' owed=' + shownOwed.map((e) => e.id).join(',') : ''}${shownShow.length ? ' show=' + shownShow.map((e) => e.id).join(',') : ''}${showText ? ' show-block=' + myNights.length + ' night(s)' : ''}`);
    if (DRY) console.log('\n--- perception (system prompt) ---\n' + system + '\n----------------------------------');
    if (DRY) console.log('\n--- provocation (user prompt, T5) ---\n' + user + '\n----------------------------------');
@@ -185,7 +206,7 @@ index 5d87ed7c8..7a243db10 100644
    // engine.338 — builder 2026-11-21: a question is not a job pick; the answer is read as his words only, nothing filed
    const parsedMove = null;
 diff --git a/scripts/citizenVoice.js b/scripts/citizenVoice.js
-index a1526cff8..28ccfc418 100644
+index a1526cff8..e4e7e5c4f 100644
 --- a/scripts/citizenVoice.js
 +++ b/scripts/citizenVoice.js
 @@ -231,6 +231,8 @@ async function wakeForInterview(c, ownWake, cycle) {
@@ -197,3 +218,10 @@ index a1526cff8..28ccfc418 100644
    const dayMoments = cycle ? await W.loadDayMoments(c.popId, cycle, wake, c.life) : { block: '' };
    c.dayMoments = (dayMoments && dayMoments.block) || '';
    const textureLine = W.loadNeighborhoodTexture(c.nh, cycle);
+@@ -544,5 +546,5 @@ if (require.main === module) { installReadMemo(); (async () => {
+ })().catch((e) => { console.error('citizenVoice ERR: ' + e.message); process.exit(1); }); }
+ 
+ // pipeline.110 Task 11 cut 2: importable (agy canvass #7) — the CLI above runs only as the entry point.
+-function clearRunCache() { RUN_CACHE.clear(); showNights = null; }
++function clearRunCache() { RUN_CACHE.clear(); showNights = null; require('/root/GodWorld/lib/wakePerception').clearLifeLogMemo(); }
+ module.exports = { voiceOne, wakeForInterview, recordSaid, withReadMemo, clearRunCache, generate, DEFAULT_MODEL, WAKE_QUESTION_TOKENS };

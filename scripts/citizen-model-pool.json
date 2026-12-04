@@ -1,0 +1,11 @@
+{
+  "_note": "pipeline.124 / infrastructure.21 — the citizen wake's model pool (builder 2026-12-04, from the writing trial: 'Citizen models: DeepSeek V4.1 Flash, Tencent HY4 Flash, Qwen 3.8 Flash, GLM 5.3 Flash, Inkling 2 Small, MiniMax M3.1 Flash'). Each citizen keeps one model, picked from their POPID (lib/citizenModel.js); removing a model moves only its own citizens. Trial page: output/research-build/2026-12-03-wakes/citizen-voice-trial.html",
+  "pool": [
+    "deepseek/deepseek-v4.1-flash-1017",
+    "tencent/hy4-flash",
+    "qwen/qwen3.8-flash",
+    "z-ai/glm-5.3-flash",
+    "thinkingmachines/inkling-2-small",
+    "minimax/minimax-m3.1-flash"
+  ]
+}

@@ -26,6 +26,7 @@ pointers:
 ## Where this plan is (2026-12-04, records trued by engine-sheet against the code)
 
 - **Done:** her Discord talk lands as every citizen's (talk buffer → intake row; whole conversations to her store); her nightly reflection to her page and an intake row (36 Reflection_Intake rows for POP-00005, newest C117); notes-to-self and the claude-mem save cut. Her store: 364 docs, newest 2026-11-28 (`mags-pulse-c117`); no reflection doc after 11-10.
+- **Builder 2026-12-04 (verbatim), on the narrator plan's Q1 (her choices drive usage — the code picks the nine before she writes):** "I know we did a lot of grader work and there is a read agent I believe so that can be mags , not sure if that's the same as you're saying". The read agent = pipeline.122's world read (research-build; `cron-saturday-run.js` `worldReads`, one judge call per eligible piece on his 11-30 standard, filling his format's open slots). His direction, as es reads it and put back to him: that judge reads as Mags — her identity loaded as this Task 3 plan loads it — so her reads order the paper and fill the open slots, and his 11-03 words ("her choices ultimately drive everyone's usage") hold. Sequenced after pipeline.122's C118 read (Sat 12-05); shared with research-build (their judge, this row's identity load); first Pulse read and written as her: C119 (Sat 12-12).
 - **Left: Task 3** — the Saturday narrator (`cron-saturday-run.js` `NARRATOR_CHARGE`) is still the inline charge, last changed 2026-10-16: one opening line of who she is, no character load, no why. Before it is built: her character file's lines above `## The Journal` are read for anything naming the builder (Rule 3 — the Pulse goes to canon; the file changed 11-12 in `862b0a054`, recheck).
 - **Stale:** `scripts/daily-reflection.js` is still on disk though Task 2 says retired — no cron runs it; it calls `mags.saveToSupermemory`, which no longer exists, so it would throw if run. Deleting it waits on the builder's word.
 
@@ -99,6 +100,7 @@ What every other citizen voice does (`lib/personaProvider.js` `citizenVoiceProvi
 
 ## Changelog
 
+- 2026-12-04 (engine-sheet) — Builder: the read agent (pipeline.122's world read) can be Mags. Recorded with the sequencing; research-build to be told.
 - 2026-12-04 (engine-sheet) — Builder: "Yes" — her character file trued to the ledger: 56 (BirthYear 1986, sim year 2042), Sarah (POP-00595) in Jack London. Task 3 plan saved (`output/engine-sheet/2026-12-04-p100-task3/opus-plan-mags-narrator.md`).
 - 2026-12-04 (engine-sheet) — Records trued (the builder: "fix the records"): goal and Acceptance 1 to his 11-08/11-09 rulings (the store is her brain); Tasks 1, 2, 4 done; Task 3 (the narrator as herself) the one piece left, Rule 3 read of her character file first; `daily-reflection.js` dead on disk, delete on his word.
 - 2026-11-11 (engine-sheet) — Builder: "all I've ruled on is we are not doing the side by side." Old-vs-new preview struck from Task 3, the design and Acceptance 3. Found: CHARACTER.md lines 11–17 name the builder (Design note). Nothing else ruled; no work in motion.

@@ -49,8 +49,8 @@ pointers:
 | 6 | Tool loop in `voiceOnce` through the shared `openRouterToolLoop` (cron-desk-writer), temperature 0.85 kept, reasoning off, the voice cap kept for every family; searches on the wake's log line and printed on a dry run | rb | built, held as patch |
 | 7 | Tests: the wakePerception suite + a new suite for the memory tool (week from cell and log, data strings out, cap, shown block idempotent, tool bound to its POPID, unavailable vs empty). Run 12-03 with the patch applied: new suite 27/27; wakePerception 239/240 — the one failure is pre-existing (it looks for the prompt line in citizen-wake.js, moved to lib/citizenWakePrompt.js by pipeline.111 `c4260bb48`) | rb | done 12-03 |
 | 8 | Proof (spend unlock 12-03, done — see changelog): dry wakes (`--dry-run --pop=`) on 4 citizens — a busy week (13 lines), a quiet one, zero lines this Cycle, a question wake — on the current model, then on 3 candidate families from [[2026-12-03-model-map]]. Paid calls: one spend unlock from the builder. Outputs to `output/research-build/2026-12-03-wakes/` for his read | rb | not started |
-| 9 | Live: next scheduled wakes run it; read the first day's wake records (tool use count, empty replies, page writes) | rb | not started |
-| 10 | Review: codex (several files) on the diff before live | codex | not started |
+| 9 | Live: next scheduled wakes run it; read the first day's wake records (tool use count, empty replies, page writes) | rb | live 12-04; read Sat 2026-12-05 |
+| 10 | Review: codex (several files) on the diff before live | agy | done 12-03 (codex not running; agy SHIP-WITH-FIXES, folded) |
 
 ## Acceptance
 
@@ -120,3 +120,4 @@ pointers:
 - 2026-12-04 (research-build) — Suite trued to the agy fold: 34/34 on the patch in a scratch worktree (commit `2a54cdbfa` says 35/35 — a slip; 34 is the count). Trial: four families refuse reasoning off ("Reasoning is mandatory") — the voice retries those with an 800-token reasoning room, excluded from the reply.
 - 2026-12-04 (research-build) — Builder's six citizen models from the writing trial: DeepSeek V4.1 Flash, Tencent HY4 Flash, Qwen 3.8 Flash, GLM 5.3 Flash, Inkling 2 Small, MiniMax M3.1 Flash. Each citizen keeps one (lib/citizenModel.js, rendezvous hash on POPID; pool scripts/citizen-model-pool.json); the retry goes to their second; the model rides on the page doc and the log. Suites: 34/34, 13/13, 266/267, canvass 9/9, voice 3/3, seat 35/35. Patch held.
 - 2026-12-04 (research-build) — Builder asked of the trial: Carter's dishwasher is not in his record (color on true facts: married, 3 children); Blaire Jackson is his close friend (bonds line).
+- 2026-12-04 (research-build) — Landing check: 6 dry wakes, one per pool model on ordinary residents (POP-00300/301/303/304/306/335) — each voiced by its picked model, all whole, no retry, 4 of 6 searched. LIVE on main 12-04 (engine-sheet told, no edits of its own in the three files). Suites at landing: 34/34, 13/13, 266/267, canvass 9/9, voice 3/3, seat 35/35.

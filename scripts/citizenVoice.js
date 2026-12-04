@@ -231,6 +231,8 @@ async function wakeForInterview(c, ownWake, cycle) {
   const [neighbors, sportsLine, lifeArc, bondsRes, familyLine, healthLine, cardRaw] = await Promise.all([
     W.coResidents(c.nh, c.popId), once('sports', () => W.loadSportsSlice()), W.loadLifeArc(c.popId), W.loadBonds(c.popId, { pairs: true }),
     W.loadFamily(c.popId), W.loadHealthState(c.popId), W.loadCardAnchor(c.popId)]);
+  // pipeline.124 — the interview wakes the same person the cron wakes: the whole week in the life block
+  if (cycle) { const week = await W.loadWeek(c.popId, cycle, c.lifeLines || []); c.life = W.shownLifeOf(c.life, c.lifeLines || [], week.lines); }
   const dayMoments = cycle ? await W.loadDayMoments(c.popId, cycle, wake, c.life) : { block: '' };
   c.dayMoments = (dayMoments && dayMoments.block) || '';
   const textureLine = W.loadNeighborhoodTexture(c.nh, cycle);
@@ -544,5 +546,5 @@ if (require.main === module) { installReadMemo(); (async () => {
 })().catch((e) => { console.error('citizenVoice ERR: ' + e.message); process.exit(1); }); }
 
 // pipeline.110 Task 11 cut 2: importable (agy canvass #7) — the CLI above runs only as the entry point.
-function clearRunCache() { RUN_CACHE.clear(); showNights = null; }
+function clearRunCache() { RUN_CACHE.clear(); showNights = null; require('/root/GodWorld/lib/wakePerception').clearLifeLogMemo(); }
 module.exports = { voiceOne, wakeForInterview, recordSaid, withReadMemo, clearRunCache, generate, DEFAULT_MODEL, WAKE_QUESTION_TOKENS };

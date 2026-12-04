@@ -37,7 +37,7 @@ const { buildPool, coResidents, loadLifeArc, loadDayMoments, loadSportsSlice, lo
   loadBonds, loadFamily, loadHealthState, loadOwnPageReadback, dialTrajectory,
   loadCardAnchor, loadVoiceTexture, renderStanding, renderOwnRecord, loadOwnFeedLines, stationLine, loadOfficeHolders, identityLine,
   loadLivedEvents, renderLivedLine, livedFor, recordLivedSpend, selectWakeCitizen, wakeSeedKey,
-  lifeTailOf, OWED_RESERVE, chaosOutcomeIndex, owedFrom, owedCandidates, owedFor, owedLivedPrefer, owedShownSet, owedWakesUsed, owedStateFrom, owedJournalLine, owedPageKey, wakeAdmission, owedPageStep, loadOwedRecords, acquireFileLock,
+  lifeTailOf, loadWeek, shownLifeOf, OWED_RESERVE, chaosOutcomeIndex, owedFrom, owedCandidates, owedFor, owedLivedPrefer, owedShownSet, owedWakesUsed, owedStateFrom, owedJournalLine, owedPageKey, wakeAdmission, owedPageStep, loadOwedRecords, acquireFileLock,
   SHOW_RESERVE, owedFromShow, showCandidates, showWakesUsed, showMarkSpent,
   SPOT_RESERVE, spotCandidates, spotWakesUsed } = require('/root/GodWorld/lib/wakePerception');
 const spotPick = require('/root/GodWorld/lib/spotPick'); // engine.356 cut C: the citizen's own pick of a spot
@@ -138,28 +138,48 @@ function expireRipples(st, cycle) {
 // same omit-rule as loadNeighborhoodTexture).
 function buildVoicePrompts(...args) { return buildVoicePromptsFor(...args, WAKE); }   // the wake's part of day, as before
 
-const VOICE_TOKENS = 260, VOICE_TOKENS_QUESTION = 340; // engine.338: the MOVE line rides after the reflection
-async function voiceOnce(system, user, maxTokens) {
-  const r = await fetch('https://openrouter.ai/api/v1/chat/completions', {
-    method: 'POST',
-    headers: { Authorization: 'Bearer ' + process.env.OPENROUTER_API_KEY, 'Content-Type': 'application/json', 'HTTP-Referer': 'https://godworld.local' },
-    body: JSON.stringify({ model: 'deepseek/deepseek-v4-flash-0731', reasoning: { enabled: false }, max_tokens: maxTokens || VOICE_TOKENS, temperature: 0.85, messages: [{ role: 'system', content: system }, { role: 'user', content: user }] }),
-  });
-  const j = await r.json();
-  if (j.error) throw new Error('voice: ' + (j.error.message || JSON.stringify(j.error)));
-  const text = String(j.choices?.[0]?.message?.content || '').trim();
-  if (!text) throw new Error('voice: empty reply');
+const VOICE_TOKENS = 400, VOICE_TOKENS_QUESTION = 480; // pipeline.124 (builder 2026-12-04: "allow them more room to land their sentences"): was 260 / 340, 17 of 96 live wakes ended mid-sentence; // engine.338: the MOVE line rides after the reflection
+// pipeline.124 — the voice may search the citizen's own memory (search_my_memory, bound to the woken POPID in code)
+// before it answers. The shared OpenRouter tool loop (cron-desk-writer), ≤3 reads; a read asked for after that is told
+// no and the voice asked again. The reads ride on the wake's log line and its record.
+// Which model voices the citizen (builder 2026-12-04, six picked from the writing trial): each citizen keeps one, from
+// their POPID (lib/citizenModel.js, pool in scripts/citizen-model-pool.json); their second is the fallback. The env names
+// one model for a dry run only (infrastructure.21 trials).
+const citizenModel = require('/root/GodWorld/lib/citizenModel');
+const voiceModelsFor = (popId) => (DRY && process.env.CITIZEN_VOICE_MODEL) ? [process.env.CITIZEN_VOICE_MODEL, process.env.CITIZEN_VOICE_MODEL] : citizenModel.modelsFor(popId);
+let lastVoiceTrace = [], lastVoiceModel = '';
+async function voiceOnce(system, user, maxTokens, popId, VOICE_MODEL) {
+  const memTool = require('/root/GodWorld/lib/citizenMemoryTool');
+  const dw = require('./cron-desk-writer');
+  lastVoiceModel = VOICE_MODEL;
+  const loop = (settings) => dw.openRouterToolLoop({ model: VOICE_MODEL, system, user, toolset: [memTool.TOOL],
+    exec: memTool.executor(popId), maxToolCalls: memTool.MAX_CALLS, keepResults: true, resultCap: 4000, timeoutMs: 120000,
+    answerLateToolCalls: 'No more searching this time.', ...settings, body: Object.assign({ temperature: 0.85 }, settings.body) });
+  let r;
+  try { r = await loop(memTool.modelSettings(VOICE_MODEL, maxTokens || VOICE_TOKENS)); }
+  catch (e) {
+    // a family that will not answer with reasoning off answers with a bounded reasoning room instead (trial 2026-12-04)
+    if (!memTool.MANDATORY_REASONING.test(e.message)) throw e;
+    r = await loop(memTool.modelSettings(VOICE_MODEL, maxTokens || VOICE_TOKENS, { reasoning: true }));
+  }
+  // a search past the allowance is answered, never run — the trace keeps only the searches that ran
+  lastVoiceTrace = (r.trace || []).filter((t) => String(t.result || '') !== memTool.LAST_LINE && !/^tool budget exhausted/.test(String(t.result || '')));
+  const text = String(r.text || '').trim();
+  if (r.finishReason === 'length') logLine('voice: the reply reached the token cap (' + (maxTokens || VOICE_TOKENS) + ')');
+  if (!text) throw new Error('voice: empty reply' + (r.finishReason ? ' (' + r.finishReason + ')' : '') + ' after ' + lastVoiceTrace.length + ' search(es)');
   return text;
 }
 
 // One retry after a short wait: a provider error, timeout or empty reply is usually
 // transient (the 2026-10-12 midday wake lost its citizen to one). A key limit is not.
-async function generateVoice(system, user, maxTokens) {
-  try { return await voiceOnce(system, user, maxTokens); } catch (e) {
+// pipeline.124: the retry goes to the citizen's second model, so one family's outage does not cost the wake.
+async function generateVoice(system, user, maxTokens, popId) {
+  const [first, second] = voiceModelsFor(popId);
+  try { return await voiceOnce(system, user, maxTokens, popId, first); } catch (e) {
     if (/key limit/i.test(e.message)) throw e;
-    logLine('voice retry after: ' + e.message);
+    logLine('voice retry on ' + second + ' after: ' + e.message);
     await new Promise((res) => setTimeout(res, 5000));
-    return voiceOnce(system, user, maxTokens);
+    return voiceOnce(system, user, maxTokens, popId, second);
   }
 }
 
@@ -348,6 +368,12 @@ async function fileNextChapter(c, cycle, question, parsed, dry) {
   const mineOwed = owedFor(c.popId, owed, owedView);
   const pins = mineOwed.map((e) => e.pin).filter(Boolean);
   if (pins.length) c.life = lifeTailOf(c.lifeLines || [], pins);
+  // pipeline.124 — the whole week joins the life block (the tail's older salient lines and pins stay); unreadable log =
+  // the cell's week, said once
+  const week = cycle ? await loadWeek(c.popId, cycle, c.lifeLines || []) : { lines: [] };
+  if (week.error) logLine('life log read failed (non-fatal, the week is the ledger cell\'s lines only): ' + week.error);
+  c.life = shownLifeOf(c.life, c.lifeLines || [], week.lines);
+  logLine(`week: ${week.lines.length} line(s) of C${cycle} for ${c.popId}`);
   const owedAdmit = mineOwed.find((e) => e.kind === 'hospital');
   const lived = cycle ? livedFor(c.popId, livedList, state, owedAdmit ? owedLivedPrefer(owedAdmit) : undefined) : null;
   const shownOwed = owedShownSet(mineOwed, c.life, lived);
@@ -464,7 +490,9 @@ async function fileNextChapter(c, cycle, question, parsed, dry) {
   logLine(`woke ${c.popId} ${c.name} — ${c.occ || 'resident'}, ${c.nh}${c.age ? ', ' + c.age : ''} | eventMag=${c.eventMag} | ${disp} | provocation=${prov.id} route=${prov.route} wake=${WAKE} slot=${picked.slot} seed=${seedKey}${lived ? ' event=' + lived.event.id : ''}${shownOwed.length ? ' owed=' + shownOwed.map((e) => e.id).join(',') : ''}${shownShow.length ? ' show=' + shownShow.map((e) => e.id).join(',') : ''}${showText ? ' show-block=' + myNights.length + ' night(s)' : ''}${shownSpot.length ? ' spot-ask=' + shownSpot.map((e) => e.id).join(',') : ''}`);
   if (DRY) console.log('\n--- perception (system prompt) ---\n' + system + '\n----------------------------------');
   if (DRY) console.log('\n--- provocation (user prompt, T5) ---\n' + user + '\n----------------------------------');
-  const reply = await generateVoice(system, user, question ? VOICE_TOKENS_QUESTION : VOICE_TOKENS);
+  const reply = await generateVoice(system, user, question ? VOICE_TOKENS_QUESTION : VOICE_TOKENS, c.popId);
+  logLine(`voiced by ${lastVoiceModel}; memory searches: ${lastVoiceTrace.length}${lastVoiceTrace.length ? ' — ' + lastVoiceTrace.map((t) => JSON.stringify(String((t.input || {}).query || '')) + ' ' + t.resultChars + 'ch').join('; ') : ''}`);
+  if (DRY) for (const t of lastVoiceTrace) console.log('\n--- memory search ' + JSON.stringify((t.input || {}).query || '') + ' ---\n' + String(t.result || '').slice(0, 1500));
   console.log('\n--- reflection ---\n' + reply + '\n------------------');
   // engine.338 — builder 2026-11-21: a question is not a job pick; the answer is read as his words only, nothing filed
   const parsedMove = null;
@@ -515,7 +543,7 @@ async function fileNextChapter(c, cycle, question, parsed, dry) {
   const step = await owedPageStep({ on: owedOn, journal: appendOwedJournal, line: owedLine,
     page: () => page.appendReflection_(c.popId, reflection, {
       cycle, daypart: WAKE, day: pageDay,
-      extra: { affect: cls.affect || null, event: cls.event || null }, // recall affectWeight input (B4)
+      extra: { affect: cls.affect || null, event: cls.event || null, model: lastVoiceModel || null }, // recall affectWeight input (B4); pipeline.124: the model that voiced it
     }) });
   if (step.outcome === 'pending-not-saved') {
     logLine('OWED RECEIPT NOT SAVED — the pending line failed, so the page is not written and this wake cannot double an owed one');

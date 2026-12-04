@@ -119,7 +119,7 @@ index 9663aec37..76beb9326 100644
    owedLivedPrefer, owedShown, owedShownSet, owedWakesUsed, owedStateFrom, owedJournalLine, owedPageKey, wakeAdmission, owedPageStep,
    loadOwedRecords, acquireFileLock, // pipeline.93 — owed responses
 diff --git a/scripts/citizen-wake.js b/scripts/citizen-wake.js
-index 5d87ed7c8..9edd1d261 100644
+index 5d87ed7c8..e4bcdfd3a 100644
 --- a/scripts/citizen-wake.js
 +++ b/scripts/citizen-wake.js
 @@ -37,7 +37,7 @@ const { buildPool, coResidents, loadLifeArc, loadDayMoments, loadSportsSlice, lo
@@ -131,7 +131,7 @@ index 5d87ed7c8..9edd1d261 100644
    SHOW_RESERVE, owedFromShow, showCandidates, showWakesUsed, showMarkSpent } = require('/root/GodWorld/lib/wakePerception');
  const spotPick = require('/root/GodWorld/lib/spotPick'); // engine.356 cut C: the citizen's own pick of a spot
  const nextChapter = require('/root/GodWorld/lib/nextChapter'); // engine.338: the builder's question → the citizen's MOVE → an Advancement_Intake1 row // engine.48 T10 + T11; loadFamily loop-doctrine 2026-08-04; loadHealthState engine.101 health slice; pipeline.93 owed; pipeline.95 show
-@@ -134,28 +134,35 @@ function expireRipples(st, cycle) {
+@@ -134,28 +134,37 @@ function expireRipples(st, cycle) {
  // same omit-rule as loadNeighborhoodTexture).
  function buildVoicePrompts(...args) { return buildVoicePromptsFor(...args, WAKE); }   // the wake's part of day, as before
  
@@ -150,7 +150,9 @@ index 5d87ed7c8..9edd1d261 100644
 +// pipeline.124 — the voice may search the citizen's own memory (search_my_memory, bound to the woken POPID in code)
 +// before it answers. The shared OpenRouter tool loop (cron-desk-writer), ≤3 reads; a read asked for after that is told
 +// no and the voice asked again. The reads ride on the wake's log line and its record.
-+const VOICE_MODEL = (DRY && process.env.CITIZEN_VOICE_MODEL) || 'deepseek/deepseek-v4-flash-0731';   // the env names a model for a dry run only (infrastructure.21 trials)
++// builder 2026-12-04: "if the newer deep seek is cheaper than the old they will all move to that" — V4.1 Flash 1017
++// ($0.02/$0.20) replaces V4 Flash 0731 ($0.046/$0.27); trial 12-03: 4/4 whole replies, 2–4 searches each
++const VOICE_MODEL = (DRY && process.env.CITIZEN_VOICE_MODEL) || 'deepseek/deepseek-v4.1-flash-1017';   // the env names a model for a dry run only (infrastructure.21 trials)
 +let lastVoiceTrace = [];
 +async function voiceOnce(system, user, maxTokens, popId) {
 +  const memTool = require('/root/GodWorld/lib/citizenMemoryTool');
@@ -181,7 +183,7 @@ index 5d87ed7c8..9edd1d261 100644
    }
  }
  
-@@ -328,6 +335,12 @@ async function fileNextChapter(c, cycle, question, parsed, dry) {
+@@ -328,6 +337,12 @@ async function fileNextChapter(c, cycle, question, parsed, dry) {
    const mineOwed = owedFor(c.popId, owed, owedView);
    const pins = mineOwed.map((e) => e.pin).filter(Boolean);
    if (pins.length) c.life = lifeTailOf(c.lifeLines || [], pins);
@@ -194,7 +196,7 @@ index 5d87ed7c8..9edd1d261 100644
    const owedAdmit = mineOwed.find((e) => e.kind === 'hospital');
    const lived = cycle ? livedFor(c.popId, livedList, state, owedAdmit ? owedLivedPrefer(owedAdmit) : undefined) : null;
    const shownOwed = owedShownSet(mineOwed, c.life, lived);
-@@ -438,7 +451,9 @@ async function fileNextChapter(c, cycle, question, parsed, dry) {
+@@ -438,7 +453,9 @@ async function fileNextChapter(c, cycle, question, parsed, dry) {
    logLine(`woke ${c.popId} ${c.name} — ${c.occ || 'resident'}, ${c.nh}${c.age ? ', ' + c.age : ''} | eventMag=${c.eventMag} | ${disp} | provocation=${prov.id} route=${prov.route} wake=${WAKE} slot=${picked.slot} seed=${seedKey}${lived ? ' event=' + lived.event.id : ''}${shownOwed.length ? ' owed=' + shownOwed.map((e) => e.id).join(',') : ''}${shownShow.length ? ' show=' + shownShow.map((e) => e.id).join(',') : ''}${showText ? ' show-block=' + myNights.length + ' night(s)' : ''}`);
    if (DRY) console.log('\n--- perception (system prompt) ---\n' + system + '\n----------------------------------');
    if (DRY) console.log('\n--- provocation (user prompt, T5) ---\n' + user + '\n----------------------------------');

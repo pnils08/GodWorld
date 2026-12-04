@@ -295,6 +295,9 @@ INIT-008, INIT-013: Status proposed, ImplementationPhase `stalled` (C117 Sunday 
 ### G-EC96 — the civic gate guard does not see a worktree, 2026-12-01 [mechanical] [open]
 - `.claude/hooks/civic-gate-guard.sh` takes a file's path relative to /root/GodWorld and matches `^scripts/…`; a file edited in `.claude/worktrees/<name>/scripts/…` is `.claude/worktrees/…` relative, so the PreToolUse check never runs on it, and `--staged` reads main's index, not a worktree's. pipeline.110 Task 11 cut 1 was built in a worktree; its added lines were checked by hand against the guard's patterns (clean). Fix belongs to the guard's owner; not touched here.
 
+### G-EC97 — the civic batch profile names only Gemini 3.7; CRC runs 3.8, 2026-12-04 [mechanical] [note]
+- `scripts/cron-civic-run.js:2462` `BATCH_PROFILES` holds `google/gemini-3.7-flash` only; D6–D8 run `google/gemini-3.8-flash` (`scripts/civic-office-map.json`), so the batch hearing path takes no seat. Found by agy's infrastructure.21 read (`output/antigravity/2026-12-04-review-model-map-plan.md` F5). research-build.
+
 ## LEG: /city-hall (G-R)
 
 - G-R (AUTO): sanity-read FAIL-SCOPED — INIT-006, INIT-009, INIT-012, INIT-014, INIT-015 excluded from the write, rest applied — see output/cron-civic/gate_c118.json

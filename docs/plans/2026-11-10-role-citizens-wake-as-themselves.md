@@ -306,6 +306,7 @@ Corrections to the fill above: `ask_worker` = 15 workers + Gridiron. Her days ad
 
 ## Changelog
 
+- 2026-12-04 (engine-sheet) — Builder, on what runs Sun 12-06 after the C119 directive read: "Trial 2 + door-knock" — D5 trial 2 (no-write), then one no-write door-knock trial; both paid calls, nothing saved. The spend for these two is his word.
 - 2026-12-04 (engine-sheet) — Builder: a refused knock uses a turn for now; the new vote (civic.51's floor) goes on after the C119 fire.
 - 2026-12-03 (engine-sheet) — agy re-review folded: mixed fault + unknown name not her knock; the voice call's time limit tested (3/3). canvassDoors 9/9, seatWake 35/35, inert 8/8. Cut 2 review closed.
 - 2026-12-03 (engine-sheet) — Builder: "everyone is fair game" — no one held out of the door-knock draw for who they are. agy re-review of the fold and the tests sent.

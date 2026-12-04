@@ -101,6 +101,7 @@ What every other citizen voice does (`lib/personaProvider.js` `citizenVoiceProvi
 
 ## Changelog
 
+- 2026-12-04 (engine-sheet) — Builder: "Approve as drafted" — her why line: "You live in this city through these weeks too. You read what your staff filed this week and you decide what the Pulse carries and in what order. The Pulse is where the week's reporting reaches all of Oakland in one voice: what you lead with, which lives you draw together, and what you say you are watching next shape what the city reads first." True once pipeline.122's world read is her (first C119, Sat 12-12); the line goes live with that, not before.
 - 2026-12-04 (engine-sheet) — Dry load with the real readers (no model, no write): all three blocks land, 0 notes — sheet line 364 chars, background 2,942, her C118 Wed + Thu nightly reflections 2,546; 5,856 in all. Sheet line reads "a Editor-in-Chief" (the citizen wake's shared line, `wakePerception.js:245`, a/an for every citizen) — not this job.
 - 2026-12-04 (engine-sheet) — `lib/magsIdentity.test.js` under his unlock: 36/36 pass — block order, each read failing to a note, Rule 3 drops (builder / build / model terms; Mike Paulson kept), page block nightly-only newest two with the Paulson sentence cut, the real character file 0 hits. Next: wire it into the narrator after C118's Pulse (Sat 12-05).
 - 2026-12-04 (engine-sheet) — `lib/magsIdentity.js` built (her identity for the world read and the narrator, Rule 3 guard on her page block), used by nothing yet; tests owed under his unlock.

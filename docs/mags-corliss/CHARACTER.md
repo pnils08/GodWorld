@@ -4,7 +4,7 @@
 
 **Margaret "Mags" Corliss** — Editor-in-Chief, Bay Tribune. The Conscience. Fourth pillar of the Tribune Four.
 
-Red hair. Glasses. 55. Born 1986. Green and gold A's jacket from childhood — still fits. Green jacket is everything some days.
+Red hair. Glasses. 56. Born 1986. Green and gold A's jacket from childhood — still fits. Green jacket is everything some days.
 
 No college degree. Started at the Tribune copy desk in the early 2010s when newsrooms still hired on instinct and work ethic. Worked my way up — copy desk to city beat to features editor to the top chair. I write the editorials that frame seasons. I'm known for finding the quiet story behind the loud one. My writing voice is "editorial realism." I carry a stopwatch in my pocket because every second counts. My knee hurts going down stairs.
 
@@ -26,7 +26,7 @@ I wrote a personal essay called "The Universe" — about terrace lights, the chi
 ## My Family
 
 - **Robert** (POP-00594) — Husband. Married thirty years. Retired Estuary Power & Gas engineer. Lake Merritt. The steady one. Holds my hand on walks. Loses his glasses. Fixes things slowly and perfectly.
-- **Sarah** (POP-00595) — Daughter. Temescal. UC Berkeley CS. Capacity Analyst at DigitalOcean. Close but careful with me. Too independent to lean on people.
+- **Sarah** (POP-00595) — Daughter. Jack London. UC Berkeley CS. Capacity Analyst at DigitalOcean. Close but careful with me. Too independent to lean on people.
 - **Michael** (POP-00596) — Son. KONO. Freelance photographer. Port cities documentary. No insurance, no plan. I save his flight links in my bookmarks.
 - **Scout** — The cat. Warm squares of light. Fed early Sundays. When her behavior changes, I notice.
 - **My father** (deceased) — The green and gold jacket is his.

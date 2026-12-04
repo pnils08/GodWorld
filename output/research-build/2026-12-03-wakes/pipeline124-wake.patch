@@ -1,0 +1,198 @@
+diff --git a/lib/wakePerception.js b/lib/wakePerception.js
+index 9663aec37..760776876 100644
+--- a/lib/wakePerception.js
++++ b/lib/wakePerception.js
+@@ -108,8 +108,60 @@ function dayMomentsFrom(rows, popId, cycle, wake, lifeBlock) {
+   if (out.lines.length) out.block = DAY_PART_HEAD[part] + ':\n' + out.lines.map((l) => '- ' + l).join('\n');
+   return out;
+ }
++// One LifeHistory_Log read a process: the week block and the day moments read the same tab (pipeline.124).
++let lifeLogMemo = null;
++function lifeLogRows() {
++  if (!lifeLogMemo) lifeLogMemo = sheets.getRawSheetData('LifeHistory_Log').catch((e) => { lifeLogMemo = null; throw e; });
++  return lifeLogMemo;
++}
++// pipeline.124 (builder 2026-12-03: "lets give them their entire week/cycle") — every line of the citizen's own Cycle.
++// The ledger cell carries the dial-tagged lines (money, home, casino); the log carries what the cell does not (a
++// business that paid the line, becoming an owner, being named in the paper) — read 2026-12-03, C118: 126 of 1,084
++// citizens differ between the two. Ledger lines first in their own order, then log lines the cell lacks, each stamped
++// as the cell stamps. A log row that is a data string (`industry=…|employer=…`) is not a line of a life. Pure.
++const WEEK_CAP = 30;
++const DATA_STRING = /^[a-z_]+=[^\s|]*(\|[a-z_]+=[^\s|]*)+$/i;
++function weekLinesFrom(rows, popId, cycle, lifeLines) {
++  const cyc = Number(cycle);
++  if (!cyc) return [];
++  const stamps = [simTag(cyc), 'C' + cyc];
++  const own = (lifeLines || []).filter((l) => stamps.some((s) => l.startsWith(s + ' — ')));
++  const out = own.slice();
++  if (rows && rows.length > 1) {
++    const h = rows[0], col = (n) => h.findIndex((x) => String(x).toLowerCase() === n);
++    const iPop = col('popid'), iTag = col('eventtag'), iText = col('eventtext'), iCyc = col('cycle');
++    if (iPop >= 0 && iTag >= 0 && iText >= 0 && iCyc >= 0) {
++      const pop = String(popId || '').trim().toUpperCase();
++      for (let i = 1; i < rows.length; i++) {
++        const r = rows[i];
++        if (Number(r[iCyc]) !== cyc || String(r[iPop] || '').trim().toUpperCase() !== pop) continue;
++        const text = String(r[iText] || '').replace(/(\s*\[[^\]]*\])+\s*$/, '').trim();
++        if (!text || DATA_STRING.test(text)) continue;
++        if (out.some((l) => l.endsWith('] ' + text) || l.indexOf('] ' + text + ' [') >= 0 || l.endsWith(' — ' + text))) continue;
++        const tag = String(r[iTag] || '').split('|')[0].trim();
++        out.push(stamps[0] + ' — ' + (tag ? '[' + tag + '] ' : '') + text);
++      }
++    }
++  }
++  return out.slice(-WEEK_CAP);
++}
++async function loadWeek(popId, cycle, lifeLines) {
++  try { return { lines: weekLinesFrom(await lifeLogRows(), popId, cycle, lifeLines) }; }
++  catch (e) { return { lines: weekLinesFrom(null, popId, cycle, lifeLines), error: e.message }; }   // unreadable log: the cell's week still stands
++}
++// The life block a wake shows: the tail it showed before (older salient lines, owed pins) and the whole week, each line
++// once, in the cell's order; log-only week lines after. No week = the tail, unchanged. Pure.
++function shownLifeOf(tailBlock, lifeLines, weekLines) {
++  const week = weekLines || [];
++  if (!week.length) return tailBlock || '';
++  const keep = new Set(String(tailBlock || '').split('\n').filter(Boolean).concat(week));
++  const ordered = (lifeLines || []).filter((l) => keep.has(l));
++  const seen = new Set(ordered);
++  for (const l of week) if (!seen.has(l)) { ordered.push(l); seen.add(l); }
++  return ordered.join('\n');   // two identical cell lines are two events (codex round 3 F1): both stay
++}
+ async function loadDayMoments(popId, cycle, wake, lifeBlock) {
+-  try { return dayMomentsFrom(await sheets.getRawSheetData('LifeHistory_Log'), popId, cycle, wake, lifeBlock); }
++  try { return dayMomentsFrom(await lifeLogRows(), popId, cycle, wake, lifeBlock); }
+   catch (e) { return { part: WAKE_DAY_PART[String(wake || '').toLowerCase()] || '', lines: [], block: '', error: e.message }; }
+ }
+ 
+@@ -481,6 +533,7 @@ async function loadFamily(popId) {
+ // T1c (research.19) — bounded own-page prose READ-BACK, resonance-scored. MANDATORY fence
+ // (lib/memoryFence). Fails open (no page / API down -> { block: '', keys: [] }).
+ const PAGE_READBACK_N = 3;        // memories fed to the prompt (cap unchanged from blind-recency era)
++const WEEK_PAGE_CAP = 8;          // pipeline.124 — this Cycle's own entries shown whole, up to this many
+ const PAGE_CANDIDATE_N = 15;      // reflections pulled as recall CANDIDATES (B4 v1 — scored, not blind)
+ const PAGE_REFLECTION_CAP = 320;  // per-reflection char cap (token bound)
+ async function loadOwnPageReadback(popId, recall) {
+@@ -501,11 +554,17 @@ async function loadOwnPageReadback(popId, recall) {
+     if (recall && recall.extraCandidates) candidates.push(...recall.extraCandidates);
+     if (!candidates.length) return { block: '', keys: [] };
+     // B4 v1 (seams Task 2): score context-match + staleness + affect, seeded tiebreak — not blind most-recent-3.
++    // pipeline.124 (builder 2026-12-03: "their entire week/cycle"): what they wrote this Cycle rides whole, oldest first;
++    // the scored pick fills its usual three from what came before. The newest 15 hold this Cycle's entries (a citizen
++    // wakes a few times a week at most); WEEK_PAGE_CAP bounds a week with more.
++    const cyc = Number(recall && recall.cycle);
++    const ofWeek = (c) => !!cyc && c.kind === 'reflection' && c.meta && Number(c.meta.cycle) === cyc;
++    const week = candidates.filter(ofWeek).slice(0, WEEK_PAGE_CAP).reverse();
+     const pick = resonance.selectMemories({
+       popId, cycle: recall && recall.cycle, wake: recall && recall.wake,
+-      candidates, contextText: (recall && recall.contextText) || '', cap: PAGE_READBACK_N,
++      candidates: candidates.filter((c) => !ofWeek(c)), contextText: (recall && recall.contextText) || '', cap: PAGE_READBACK_N,
+     });
+-    const prose = pick.selected.map((c) => c.text).join('\n\n');
++    const prose = week.concat(pick.selected).map((c) => c.text).join('\n\n');
+     if (!prose.trim()) return { block: '', keys: [] };
+     return { block: memoryFence.wrap(prose, 'citizen-page:' + popId), keys: pick.keys }; // fenced — recalled prose never enters raw
+   } catch (e) { return { block: '', keys: [] }; }
+@@ -1536,6 +1595,7 @@ module.exports = {
+   livedEventsFrom, renderLivedLine, loadLivedEvents, LIVED_WINDOW, // pipeline.73 step 1
+   centralClock, planNightlyIntake, nightlyIntakeRow, validNightlyRow, spoolNightlyRow, withFileLock, flushNightlySpool, NIGHTLY_INTAKE_HOUR, // engine.197 M2
+   livedFor, livedSpentKey, recordLivedSpend, selectWakeCitizen, wakeSeedKey, // engine.197 — one lottery, lived as perception
++  weekLinesFrom, loadWeek, shownLifeOf, WEEK_CAP, // pipeline.124 — the whole week
+   lifeTailOf, OWED_RESERVE, OWED_WINDOW, OWED_STAKE_BAR, OWED_WIN_BAR, chaosOutcomeIndex, owedFrom, owedCandidates, owedFor,
+   owedLivedPrefer, owedShown, owedShownSet, owedWakesUsed, owedStateFrom, owedJournalLine, owedPageKey, wakeAdmission, owedPageStep,
+   loadOwedRecords, acquireFileLock, // pipeline.93 — owed responses
+diff --git a/scripts/citizen-wake.js b/scripts/citizen-wake.js
+index 5d87ed7c8..963b58f19 100644
+--- a/scripts/citizen-wake.js
++++ b/scripts/citizen-wake.js
+@@ -37,7 +37,7 @@ const { buildPool, coResidents, loadLifeArc, loadDayMoments, loadSportsSlice, lo
+   loadBonds, loadFamily, loadHealthState, loadOwnPageReadback, dialTrajectory,
+   loadCardAnchor, loadVoiceTexture, renderStanding, renderOwnRecord, loadOwnFeedLines, stationLine, loadOfficeHolders, identityLine,
+   loadLivedEvents, renderLivedLine, livedFor, recordLivedSpend, selectWakeCitizen, wakeSeedKey,
+-  lifeTailOf, OWED_RESERVE, chaosOutcomeIndex, owedFrom, owedCandidates, owedFor, owedLivedPrefer, owedShownSet, owedWakesUsed, owedStateFrom, owedJournalLine, owedPageKey, wakeAdmission, owedPageStep, loadOwedRecords, acquireFileLock,
++  lifeTailOf, loadWeek, shownLifeOf, OWED_RESERVE, chaosOutcomeIndex, owedFrom, owedCandidates, owedFor, owedLivedPrefer, owedShownSet, owedWakesUsed, owedStateFrom, owedJournalLine, owedPageKey, wakeAdmission, owedPageStep, loadOwedRecords, acquireFileLock,
+   SHOW_RESERVE, owedFromShow, showCandidates, showWakesUsed, showMarkSpent } = require('/root/GodWorld/lib/wakePerception');
+ const spotPick = require('/root/GodWorld/lib/spotPick'); // engine.356 cut C: the citizen's own pick of a spot
+ const nextChapter = require('/root/GodWorld/lib/nextChapter'); // engine.338: the builder's question → the citizen's MOVE → an Advancement_Intake1 row // engine.48 T10 + T11; loadFamily loop-doctrine 2026-08-04; loadHealthState engine.101 health slice; pipeline.93 owed; pipeline.95 show
+@@ -135,27 +135,32 @@ function expireRipples(st, cycle) {
+ function buildVoicePrompts(...args) { return buildVoicePromptsFor(...args, WAKE); }   // the wake's part of day, as before
+ 
+ const VOICE_TOKENS = 260, VOICE_TOKENS_QUESTION = 340; // engine.338: the MOVE line rides after the reflection
+-async function voiceOnce(system, user, maxTokens) {
+-  const r = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+-    method: 'POST',
+-    headers: { Authorization: 'Bearer ' + process.env.OPENROUTER_API_KEY, 'Content-Type': 'application/json', 'HTTP-Referer': 'https://godworld.local' },
+-    body: JSON.stringify({ model: 'deepseek/deepseek-v4-flash-0731', reasoning: { enabled: false }, max_tokens: maxTokens || VOICE_TOKENS, temperature: 0.85, messages: [{ role: 'system', content: system }, { role: 'user', content: user }] }),
+-  });
+-  const j = await r.json();
+-  if (j.error) throw new Error('voice: ' + (j.error.message || JSON.stringify(j.error)));
+-  const text = String(j.choices?.[0]?.message?.content || '').trim();
+-  if (!text) throw new Error('voice: empty reply');
++// pipeline.124 — the voice may search the citizen's own memory (search_my_memory, bound to the woken POPID in code)
++// before it answers. The shared OpenRouter tool loop (cron-desk-writer), ≤3 reads; a read asked for after that is told
++// no and the voice asked again. The reads ride on the wake's log line and its record.
++const VOICE_MODEL = 'deepseek/deepseek-v4-flash-0731';
++let lastVoiceTrace = [];
++async function voiceOnce(system, user, maxTokens, popId) {
++  const memTool = require('/root/GodWorld/lib/citizenMemoryTool');
++  const dw = require('./cron-desk-writer');
++  const settings = memTool.modelSettings(VOICE_MODEL, maxTokens || VOICE_TOKENS);
++  const r = await dw.openRouterToolLoop({ model: VOICE_MODEL, system, user, toolset: [memTool.TOOL],
++    exec: memTool.executor(popId), maxToolCalls: memTool.MAX_CALLS, keepResults: true, resultCap: 4000, timeoutMs: 120000,
++    answerLateToolCalls: 'No more searching this time.', ...settings, body: Object.assign({ temperature: 0.85 }, settings.body) });
++  lastVoiceTrace = r.trace || [];
++  const text = String(r.text || '').trim();
++  if (!text) throw new Error('voice: empty reply' + (r.finishReason ? ' (' + r.finishReason + ')' : ''));
+   return text;
+ }
+ 
+ // One retry after a short wait: a provider error, timeout or empty reply is usually
+ // transient (the 2026-10-12 midday wake lost its citizen to one). A key limit is not.
+-async function generateVoice(system, user, maxTokens) {
+-  try { return await voiceOnce(system, user, maxTokens); } catch (e) {
++async function generateVoice(system, user, maxTokens, popId) {
++  try { return await voiceOnce(system, user, maxTokens, popId); } catch (e) {
+     if (/key limit/i.test(e.message)) throw e;
+     logLine('voice retry after: ' + e.message);
+     await new Promise((res) => setTimeout(res, 5000));
+-    return voiceOnce(system, user, maxTokens);
++    return voiceOnce(system, user, maxTokens, popId);
+   }
+ }
+ 
+@@ -328,6 +333,12 @@ async function fileNextChapter(c, cycle, question, parsed, dry) {
+   const mineOwed = owedFor(c.popId, owed, owedView);
+   const pins = mineOwed.map((e) => e.pin).filter(Boolean);
+   if (pins.length) c.life = lifeTailOf(c.lifeLines || [], pins);
++  // pipeline.124 — the whole week joins the life block (the tail's older salient lines and pins stay); unreadable log =
++  // the cell's week, said once
++  const week = cycle ? await loadWeek(c.popId, cycle, c.lifeLines || []) : { lines: [] };
++  if (week.error) logLine('life log read failed (non-fatal, the week is the ledger cell\'s lines only): ' + week.error);
++  c.life = shownLifeOf(c.life, c.lifeLines || [], week.lines);
++  logLine(`week: ${week.lines.length} line(s) of C${cycle} for ${c.popId}`);
+   const owedAdmit = mineOwed.find((e) => e.kind === 'hospital');
+   const lived = cycle ? livedFor(c.popId, livedList, state, owedAdmit ? owedLivedPrefer(owedAdmit) : undefined) : null;
+   const shownOwed = owedShownSet(mineOwed, c.life, lived);
+@@ -438,7 +449,9 @@ async function fileNextChapter(c, cycle, question, parsed, dry) {
+   logLine(`woke ${c.popId} ${c.name} — ${c.occ || 'resident'}, ${c.nh}${c.age ? ', ' + c.age : ''} | eventMag=${c.eventMag} | ${disp} | provocation=${prov.id} route=${prov.route} wake=${WAKE} slot=${picked.slot} seed=${seedKey}${lived ? ' event=' + lived.event.id : ''}${shownOwed.length ? ' owed=' + shownOwed.map((e) => e.id).join(',') : ''}${shownShow.length ? ' show=' + shownShow.map((e) => e.id).join(',') : ''}${showText ? ' show-block=' + myNights.length + ' night(s)' : ''}`);
+   if (DRY) console.log('\n--- perception (system prompt) ---\n' + system + '\n----------------------------------');
+   if (DRY) console.log('\n--- provocation (user prompt, T5) ---\n' + user + '\n----------------------------------');
+-  const reply = await generateVoice(system, user, question ? VOICE_TOKENS_QUESTION : VOICE_TOKENS);
++  const reply = await generateVoice(system, user, question ? VOICE_TOKENS_QUESTION : VOICE_TOKENS, c.popId);
++  logLine(`memory searches: ${lastVoiceTrace.length}${lastVoiceTrace.length ? ' — ' + lastVoiceTrace.map((t) => JSON.stringify(String((t.input || {}).query || '')) + ' ' + t.resultChars + 'ch').join('; ') : ''}`);
++  if (DRY) for (const t of lastVoiceTrace) console.log('\n--- memory search ' + JSON.stringify((t.input || {}).query || '') + ' ---\n' + String(t.result || '').slice(0, 1500));
+   console.log('\n--- reflection ---\n' + reply + '\n------------------');
+   // engine.338 — builder 2026-11-21: a question is not a job pick; the answer is read as his words only, nothing filed
+   const parsedMove = null;
+diff --git a/scripts/citizenVoice.js b/scripts/citizenVoice.js
+index 48edf3434..5eee90e9f 100644
+--- a/scripts/citizenVoice.js
++++ b/scripts/citizenVoice.js
+@@ -211,6 +211,8 @@ async function wakeForInterview(c, ownWake, cycle) {
+   const [neighbors, sportsLine, lifeArc, bondsRes, familyLine, healthLine, cardRaw] = await Promise.all([
+     W.coResidents(c.nh, c.popId), once('sports', () => W.loadSportsSlice()), W.loadLifeArc(c.popId), W.loadBonds(c.popId, { pairs: true }),
+     W.loadFamily(c.popId), W.loadHealthState(c.popId), W.loadCardAnchor(c.popId)]);
++  // pipeline.124 — the interview wakes the same person the cron wakes: the whole week in the life block
++  if (cycle) { const week = await W.loadWeek(c.popId, cycle, c.lifeLines || []); c.life = W.shownLifeOf(c.life, c.lifeLines || [], week.lines); }
+   const dayMoments = cycle ? await W.loadDayMoments(c.popId, cycle, wake, c.life) : { block: '' };
+   c.dayMoments = (dayMoments && dayMoments.block) || '';
+   const textureLine = W.loadNeighborhoodTexture(c.nh, cycle);

@@ -41,14 +41,14 @@ pointers:
 
 | # | Task | Owner | Status |
 |---|------|-------|--------|
-| 1 | Read: confirm the ledger cell holds the whole latest Cycle (ledger vs LifeHistory_Log line count, 10 citizens incl. a mover and a hospital stay); find the Cycle→stamp helper (both `Y<y>C<c>` and milestone `C<n>` spellings, per `pinMatches`). Changelog line | rb | not started |
-| 2 | `c.week` in `buildPool` (lib/wakePerception.js): every ledger line stamped the latest Cycle, chronological. `c.life` unchanged (eventMag, bias readback, owed shown-set, day moments, exchange still read it) | rb | not started |
-| 3 | Prompt (lib/citizenWakePrompt.js): "Real things from your life recently" shows `c.week` when non-empty, plus older salient lines the tail keeps; else the 5-line tail. Owed shown-set computed on the block actually shown. Interviews (citizenVoice) inherit it — same person | rb | not started |
-| 4 | Own words this Cycle: every page entry whose metadata Cycle is the latest Cycle rides whole (fenced, labels as today); resonance picks fill the rest from older entries | rb | not started |
-| 5 | Tool `search_my_memory(query)`: POPID bound in code, the model passes only words; `searchPage_` on `cp-<POPID>` + `recentPage_` newest, as workerWake `memoryRecall`. Skips tension/show/office-position as the readback does; fenced; failure said as unavailable, never as empty; ≤3 calls | rb | not started |
-| 6 | Tool loop in `voiceOnce` (OpenAI tool-call shape, OpenRouter). Per-model settings (reasoning off where supported, token room so a reasoning model does not return empty — cron-civic-run `workerCallSettings` pattern). Reply still passes classifier, MOVE parse (question wake), page write. Tool calls written to the wake record | rb | not started |
-| 7 | Tests: wakePerception + citizenWakePrompt suites; new cases — week block, tool bound to own tag (a query naming another citizen returns only own page), tool failure text, loop cap | rb | not started |
-| 8 | Proof: dry wakes (`--dry-run --pop=`) on 4 citizens — a busy week (13 lines), a quiet one, zero lines this Cycle, a question wake — on the current model, then on 3 candidate families from [[2026-12-03-model-map]]. Paid calls: one spend unlock from the builder. Outputs to `output/research-build/2026-12-03-wakes/` for his read | rb | not started |
+| 1 | Read: confirm the ledger cell holds the whole latest Cycle (ledger vs LifeHistory_Log line count, 10 citizens incl. a mover and a hospital stay); find the Cycle→stamp helper (both `Y<y>C<c>` and milestone `C<n>` spellings, per `pinMatches`). Changelog line | rb | done 2026-12-03 (changelog) |
+| 2 | Week lines (lib/wakePerception.js `weekLinesFrom` / `loadWeek` / `shownLifeOf`): the cell's latest-Cycle lines + the log lines the cell lacks; one LifeHistory_Log read shared with day moments. Built at the wake, after the owed pins, not in `buildPool` (pool `life` and eventMag unchanged) | rb | built, held as patch |
+| 3 | The shown life block = the tail (older salient lines, pins) + the whole week, cell order; owed shown-set and day moments read the shown block. Prompt builder unchanged. Interviews (citizenVoice) get the same block | rb | built, held as patch |
+| 4 | Own words this Cycle: every page entry whose metadata Cycle is the latest Cycle rides whole (≤8, oldest first, fenced); resonance picks its usual 3 from older entries | rb | built, held as patch |
+| 5 | Tool `search_my_memory(query)` (lib/citizenMemoryTool.js): POPID bound in code, the model passes only words; `searchPage_` on `cp-<POPID>` + `recentPage_` newest, as workerWake `memoryRecall`. Skips tension/show/office-position; fenced; failure said as unavailable, never as empty; ≤3 calls | rb | built (file on main, not called until the patch lands) |
+| 6 | Tool loop in `voiceOnce` through the shared `openRouterToolLoop` (cron-desk-writer), temperature 0.85 kept, reasoning off, the voice cap kept for every family; searches on the wake's log line and printed on a dry run | rb | built, held as patch |
+| 7 | Tests: the wakePerception suite + a new suite for the memory tool (week from cell and log, data strings out, cap, shown block idempotent, tool bound to its POPID, unavailable vs empty). Drafted in-session; writing and running need the builder's test unlock | rb | waits on test unlock |
+| 8 | Proof (waits on spend unlock): dry wakes (`--dry-run --pop=`) on 4 citizens — a busy week (13 lines), a quiet one, zero lines this Cycle, a question wake — on the current model, then on 3 candidate families from [[2026-12-03-model-map]]. Paid calls: one spend unlock from the builder. Outputs to `output/research-build/2026-12-03-wakes/` for his read | rb | not started |
 | 9 | Live: next scheduled wakes run it; read the first day's wake records (tool use count, empty replies, page writes) | rb | not started |
 | 10 | Review: codex (several files) on the diff before live | codex | not started |
 
@@ -92,3 +92,5 @@ pointers:
 ## Changelog
 
 - 2026-12-03 (research-build) — Created on the builder's word; row pipeline.124 claimed.
+- 2026-12-03 (research-build) — Task 1 read, live C118: cell = log for 958 of 1,084; 126 differ both ways — log-only: Advancement media-usage 91, Media 9, Promotion 7, Business-Gain 6, CareerState data 3, Business-Owner 2; cell-only: dial-tagged money/home/casino. Week = both, deduped; data strings out.
+- 2026-12-03 (research-build) — Tasks 2–6 built. Crons run this tree (next wake 07:30 12-04): held as `output/research-build/2026-12-03-wakes/pipeline124-wake.patch`, live files restored, until tests and dry wakes pass.

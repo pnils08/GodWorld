@@ -97,12 +97,14 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | pipeline.118 | City feed (builder 11-26): seeds lead 14 seat records (11-27). Open, his: the note a sports row carries — no engine row has one | in-progress | research-build | [[../plans/2026-11-26-city-feed]] |
 | pipeline.89 | Every journalist picks (builder 10-25: "All journalists should pick, they are AI"): every wake package gets the live tools the 3 tool seats have, the slice is a tip sheet not the assignment, Rhea is off every path; Ines first, same cut on all 28. First run 2026-10-28 | in-progress | research-build | [[../plans/2026-10-11-media-extension]] §pipeline.89 |
 | engine.350 | Lines move a dial by what they say: Task 15 LIVE (stage 63). Task 16 (faith like school) unbuilt, held by the builder | in-progress | research-build | [[../plans/2026-11-16-every-saved-word-reaches-the-dials]] |
+| pipeline.124 | Citizen wakes see their whole week + search their own memory (builder 12-03). Plan written; build next | in-progress | research-build | [[../plans/2026-12-03-citizen-wakes-whole-week-and-memory]] |
 | pipeline.114 | Flagged piece back to its writer: built, reverted 11-20 before live — the gate calls a real page quote fabricated. Next: the gate reads the citizen's page | in-progress | research-build | [[../plans/2026-11-20-flagged-piece-back-to-its-writer]] |
 
 ## 4. Queue — ruled, not started (ready)
 
 | # | Item | State | Terminal | Pointer |
 |---|------|-------|----------|---------|
+| infrastructure.21 | Model map (builder 12-03): every seat's model and cost by group; stale swaps; varied citizen pool. Next after pipeline.124 | ready | research-build | [[../plans/2026-12-03-model-map]] |
 | pipeline.119 | Wake 1 on Haiku for Mason, Celeste, Noah (11-28, his word). Waits on his read of the Mason and Celeste test pieces; Jax and Noah's scratch day open | ready | research-build | [[../plans/2026-11-28-wake-1-model-test]] |
 | engine.367 | Who joins a congregation (builder 11-24): joining is a flat 8% on a drawn faith line; no dial says who has faith. Design the dial first | ready | engine-sheet | `docs/plans/2026-11-21-a-moment-has-a-place.md` changelog 11-24 |
 | infrastructure.20 | Shared sheet append starts at column A (builder 11-24): rows land shifted on sparse tabs, twice on the intake tab. Read the ~45 callers first | ready | engine-sheet | `output/production_log_run_cycle_c116_gaps.md` G-EC70 |

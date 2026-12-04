@@ -89,7 +89,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | # | Item | State | Terminal | Pointer |
 |---|------|-------|----------|---------|
 | engine.356 | A moment has a place (builder 11-21): A1–A5, bonds LIVE stage 89; spot pick stage 90, ask on. Read C118 Sun 2026-11-29: stage 84–90 smoke, wake | in-progress | engine-sheet | [[../plans/2026-11-21-a-moment-has-a-place]] |
-| civic.51 | Council connected to the sim: LIVE stage 98, all off (C119 first fire: 32 config rows). A pass leaves a place: live, off. Next: one seat's wake to the builder | in-progress | engine-sheet | [[../plans/2026-11-27-initiatives-propose-vote-pass-fail]] |
+| civic.51 | Council connected to the sim: LIVE stage 98, all off. Floor on after the C119 fire (builder 12-04); first floor week read, then close | in-progress | engine-sheet | [[../plans/2026-11-27-initiatives-propose-vote-pass-fail]] |
 | pipeline.100 | Mags memory one home (builder 11-03): her page, not the old `mags` store; every Mags seat loads her persona as the CLI did. Task 1 started 11-08 | in-progress | engine-sheet | [[../plans/2026-11-03-mags-memory-one-home]] |
 | engine.346 | Feed word `off-season` (builder 11-15): live @182; benched 11-16 inside stage 49 (C117/C118 PASS). Owed: the sheet dropdown (his menu run) | in-progress | research-build | [[../plans/2026-11-05-sports-feed-triggers]] §Changelog |
 | pipeline.110 | Role citizens wake as themselves. T11: D5 seat, Mara, door-knock on main, off. Next: canvass tests (his unlock), agy; Sun 12-06 C119 directive, D5 trial 2 | in-progress | engine-sheet | [[../plans/2026-11-10-role-citizens-wake-as-themselves]] |

@@ -99,3 +99,4 @@ Since the plan: Nia's boot moved to seat files (`4c9e486e4`, 11-24, pipeline.111
 - 2026-11-21 — rewritten from the builder's words and the read above; Task 1 of the old plan rejected; items 1–7 built.
 - 2026-12-04 — Owed read done off the logs (13 flights): model, brief, guide, pilot behaviour and Nia's points pass; thinking unproven; cost 1.5–5.9 cents against 8–10 — his call, then close.
 - 2026-12-04 — Builder: the show's budget is $7–8 a month (~25¢ a night) — "its purpose is become the sims most revered reality show". The spend plan goes on its own row.
+- 2026-12-04 — Closed (builder: "close current job"). The spend and the open calls carry to pipeline.125 ([[2026-12-04-undocked-spends-its-budget]]).

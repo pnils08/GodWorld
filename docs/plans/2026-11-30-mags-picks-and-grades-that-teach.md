@@ -201,6 +201,8 @@ Proven 2026-11-30 without a live run: `stepCurate` walked end to end over C117's
 
 ## Changelog
 
+- 2026-12-04 (research-build) — engine-sheet's identity load on main: `lib/magsIdentity.js` (4a46807a6) → `{ text, blocks, notes, pageIds }`; `text` heads the judge's system turn, `notes`/`pageIds` logged. Judge build after the C118 Sat 12-05 read; its tests owed at the next test unlock (either terminal).
+
 - 2026-12-04 (research-build) — Builder via engine-sheet (pipeline.100 Task 3, 12-04): "there is a read agent I believe so that can be mags". The world read (cron-saturday-run.js worldReads) reads as Mags after the C118 Sat 12-05 read; identity load = engine-sheet's (`output/engine-sheet/2026-12-04-p100-task3/opus-plan-mags-narrator.md`), judge side = research-build; first Pulse read as her C119, Sat 12-12. Recorded in [[2026-11-03-mags-memory-one-home]] (3b0c38cab).
 
 - 2026-12-01 (research-build) — The board goes to Discord (builder: "1. Discord"): `boardPosts` cuts the newest Cycle's seat lines and the who-the-nine-covered line into posts under 2,000 characters; the curate step sends them on the real Saturday run only (`--apply`), inside the board's own try. One assertion added. Syntax checked; SUITE NOT RUN with this edit (spend guard lapsed again). Read from the engine for pipeline.123: every printed usage row of any kind (`mentioned`, `quoted`, `featured`) is one citation toward a citizen's tier, a hard-light citation counts against, 25 on record is fame (`processAdvancementIntake.js` `applyTierLadderState_`, `EMERGENCE_USAGE_TYPES`).

@@ -195,12 +195,13 @@ Proven 2026-11-30 without a live run: `stepCurate` walked end to end over C117's
 
 - Business (Jordan Velez) and wire (Celeste Tran) are the two desks with no slot; they stand for the open three. His call whether either gets one.
 - The reporter's line (Task 5) waits on his word. Draft: "Saturday's desk read of your last piece: <the read's one sentence>. Read as a life, <n> of 3; reach into the city's past, <n> of 3. It ran in the Pulse, <slot> / It did not run." No instruction on the next piece.
-- The charge shipped is the one that filled the tables he saw. A version that shows the judge sports pieces as the reference was proposed and not run.
+- The charge shipped is the one that filled the tables he saw. A version that shows the judge sports pieces as the reference was proposed and not run. Settled 2026-12-04: "Show her sports as the bar" (changelog).
 - Why the city seats live in the Cycle (their sources stop at it) is a separate job; no row opened.
 - research.29: the Move 5 curation bonus (builder 2026-10-16) no longer orders anything; the narrator's crossing block stays. Row text trued at the session close.
 
 ## Changelog
 
+- 2026-12-04 (research-build, S806) — Builder on the world read as Mags: "Show her sports as the bar" (asked: when Mags takes the read, does she get the sports pieces as what the top looks like — his 11-30 "sports is the bar"). Build after the C118 Sat 12-05 read: her judge call is shown the three C117 pieces he read on 11-30 (Raines on Rosales, Marbury on Coles, Grant on the comebacks) as the top; those three are held out of any C117 check of the new read; a read cached under the old charge is not reused (the cache key carries the charge). First live as her: C119, Sat 12-12.
 - 2026-12-04 (research-build) — engine-sheet's identity load on main: `lib/magsIdentity.js` (4a46807a6) → `{ text, blocks, notes, pageIds }`; `text` heads the judge's system turn, `notes`/`pageIds` logged. Judge build after the C118 Sat 12-05 read; its tests owed at the next test unlock (either terminal).
 
 - 2026-12-04 (research-build) — Builder via engine-sheet (pipeline.100 Task 3, 12-04): "there is a read agent I believe so that can be mags". The world read (cron-saturday-run.js worldReads) reads as Mags after the C118 Sat 12-05 read; identity load = engine-sheet's (`output/engine-sheet/2026-12-04-p100-task3/opus-plan-mags-narrator.md`), judge side = research-build; first Pulse read as her C119, Sat 12-12. Recorded in [[2026-11-03-mags-memory-one-home]] (3b0c38cab).

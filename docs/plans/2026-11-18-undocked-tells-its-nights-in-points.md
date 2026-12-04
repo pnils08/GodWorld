@@ -85,7 +85,7 @@ First flight after the change: `undocked-pop01188-2026-11-22T02-30-29` (Margueri
 
 Since the plan: Nia's boot moved to seat files (`4c9e486e4`, 11-24, pipeline.111) — items 1 and 4's boot description is history; the show's rules ride her seat file word for word.
 
-**Left for him:** the cost (raise the model or the thinking toward 8–10 cents, or accept it); and the calls below. Then the row closes.
+**Builder 2026-12-04 (verbatim), on the cost:** "I think the show can run 7-8!dollars as its purpose is become the sims most revered reality show". The show's budget is $7–8 a month — about 25 cents a night, ten times today's ~$0.70 (13 flights since 11-22 at 2.3 cents average, the sidecars' own estimate; Nia's writing a few cents). How to spend it (pilot model, thinking, night length, pilots a night, Nia's model) is a plan for his read; this row's owed read is done, so the spend goes on its own row.
 
 ## His calls, not taken
 
@@ -98,3 +98,4 @@ Since the plan: Nia's boot moved to seat files (`4c9e486e4`, 11-24, pipeline.111
 - 2026-11-18 — plan written as "UNDOCKED tells its nights in points": five wording tasks. It did not carry the ask.
 - 2026-11-21 — rewritten from the builder's words and the read above; Task 1 of the old plan rejected; items 1–7 built.
 - 2026-12-04 — Owed read done off the logs (13 flights): model, brief, guide, pilot behaviour and Nia's points pass; thinking unproven; cost 1.5–5.9 cents against 8–10 — his call, then close.
+- 2026-12-04 — Builder: the show's budget is $7–8 a month (~25¢ a night) — "its purpose is become the sims most revered reality show". The spend plan goes on its own row.

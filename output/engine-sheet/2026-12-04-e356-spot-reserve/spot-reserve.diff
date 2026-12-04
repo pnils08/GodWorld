@@ -1,0 +1,386 @@
+diff --git a/lib/spotPick.js b/lib/spotPick.js
+index 973dd6b90..d59abb7d0 100644
+--- a/lib/spotPick.js
++++ b/lib/spotPick.js
+@@ -105,6 +105,27 @@ function noteNamed(st, popId, cycle, named, currentPick) {
+ }
+ const askOwed = (st, popId) => { const e = st[popId]; return !!(e && !e.asked); };
+ 
++// engine.356 cut C (builder 2026-12-04: "A. A reserved turn") — the asks owed as the wake's reserve reads them.
++// Pure. asks = the ask file's object -> [{ id: 'spot:<POP>:c<namingCycle>', pop, cycle }], one per entry prepare would ask
++// (askOwed). Not an object of asks -> throws (the wake holds the spot slot, loudly; the file is never written over).
++function owedAsks(asks) {
++  if (!asks || typeof asks !== 'object' || Array.isArray(asks)) throw new Error('spotPick: the ask file does not hold an object of asks');
++  const out = [];
++  for (const k of Object.keys(asks)) {
++    const pop = String(k).trim().toUpperCase();
++    if (!pop || !askOwed(asks, k)) continue;
++    const cyc = Number(asks[k].cycle) || 0;
++    out.push({ id: 'spot:' + pop + ':c' + cyc, pop, cycle: cyc });
++  }
++  return out;
++}
++// The wake's read. No ask file = off, as prepare treats it -> null. A file that will not read or parse throws.
++function loadOwedAsks(file) {
++  const f = file || ASK_FILE;
++  if (!fs.existsSync(f)) return null;
++  return owedAsks(loadAsks(f));
++}
++
+ // The pick onto the citizen's own record: one appended row on Spot_Picks (the engine reads a citizen's last row),
+ // read back. No tab → { error } and nothing written. Append-only: a fire never rewrites this tab.
+ async function writePick(sheets, popId, pick, cycle) {
+@@ -127,6 +148,14 @@ function dumpRows(name) {
+ }
+ function gridOf(objs) { const h = Object.keys(objs[0] || {}); return [h].concat(objs.map((o) => h.map((k) => o[k]))); }
+ 
++// One build of the engine's hood list for many citizens: -> (neighborhood) => whether prepare would offer them a spot.
++// The same dumps and rules prepare reads; a failed read throws.
++function hoodHasSpots() {
++  const rules = engineRules(gridOf(dumpRows('Neighborhood_Map')));
++  const byHood = hoodSpots(dumpRows('Business_Ledger'), rules);
++  return (nh) => spotsFor(byHood, rules, nh).length > 0;
++}
++
+ // Before the voice call. c = { popId, nh }. Off until the ask file exists (created when the Spot_Picks tab is).
+ // -> null (off / no spots) | { spots, hood, ask, block, asks, current }
+ function prepare(c, opts) {
+@@ -166,4 +195,5 @@ async function settle(sp, c, cycle, parsed, text, opts) {
+   return out;
+ }
+ 
+-module.exports = { prepare, settle, PICK_TAB, PICK_HEADERS, ASK_FILE, engineRules, hoodSpots, spotsFor, namedIn, askBlock, parsePick, loadAsks, saveAsks, noteNamed, askOwed, writePick };
++module.exports = { prepare, settle, PICK_TAB, PICK_HEADERS, ASK_FILE, engineRules, hoodSpots, spotsFor, namedIn, askBlock, parsePick, loadAsks, saveAsks, noteNamed, askOwed, writePick,
++  owedAsks, loadOwedAsks, hoodHasSpots }; // engine.356 cut C — the reserved turn's reads
+diff --git a/lib/spotPick.test.js b/lib/spotPick.test.js
+new file mode 100644
+index 000000000..b42cf1d33
+--- /dev/null
++++ b/lib/spotPick.test.js
+@@ -0,0 +1,82 @@
++/**
++ * spotPick.test.js — engine.356 cut C, the reserved turn (builder 2026-12-04: "A. A reserved turn").
++ * The asks owed as the wake's reserve reads them, the hood-has-spots check, and the spend: settle marks the ask,
++ * a page that never lands leaves it owed. Temp ask files only; the live logs/ file is never read.
++ *
++ * Run: node lib/spotPick.test.js
++ */
++const fs = require('fs');
++const os = require('os');
++const path = require('path');
++const sp = require('./spotPick');
++const { spotCandidates, owedStateFrom, owedJournalLine, owedPageStep, owedFor } = require('./wakePerception');
++
++let passed = 0, failed = 0;
++function assert(label, cond, detail) {
++  if (cond) { console.log(`  ok   ${label}`); passed++; }
++  else { console.error(`  FAIL ${label}${detail ? ': ' + detail : ''}`); failed++; }
++}
++const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'spot-ask-'));
++const file = (name, text) => { const f = path.join(dir, name); if (text != null) fs.writeFileSync(f, text); return f; };
++
++console.log('the asks owed (owedAsks / loadOwedAsks)');
++const asks = {
++  'POP-00859': { cycle: 115, named: ['BIZ-00101'], asked: 0, picked: '' },
++  'POP-01020': { cycle: 114, named: ['BIZ-00102'], asked: 0, picked: '' },
++  'POP-00266': { cycle: 116, named: ['BIZ-00103'], asked: 0, picked: '' },
++  'POP-00500': { cycle: 110, named: ['BIZ-00104'], asked: 112, picked: 'BIZ-00104' }, // asked: not owed
++};
++const owed = sp.owedAsks(asks);
++assert('one candidate per owed ask, the asked one left out', owed.map((e) => e.pop).sort().join(',') === 'POP-00266,POP-00859,POP-01020', JSON.stringify(owed));
++assert('id = spot:<POP>:c<naming Cycle>, carrying the naming Cycle', owed.find((e) => e.pop === 'POP-01020').id === 'spot:POP-01020:c114' && owed.find((e) => e.pop === 'POP-01020').cycle === 114);
++assert('the same entries prepare would ask (askOwed)', owed.every((e) => sp.askOwed(asks, e.pop)) && !sp.askOwed(asks, 'POP-00500'));
++assert('an empty file ({}, as written when the tab was made) owes nothing', sp.owedAsks({}).length === 0);
++assert('no ask file = off (null), as prepare treats it', sp.loadOwedAsks(file('absent.json')) === null);
++const good = file('good.json', JSON.stringify(asks));
++assert('the file read = the pure read', JSON.stringify(sp.loadOwedAsks(good)) === JSON.stringify(owed));
++const badText = '{"POP-00859": {"cycle": 115, "named": [';
++const bad = file('bad.json', badText);
++assert('an unreadable ask file throws (the wake says it and holds the spot slot)', (() => { try { sp.loadOwedAsks(bad); return false; } catch (e) { return true; } })());
++assert('... and is never written over', fs.readFileSync(bad, 'utf8') === badText);
++const arr = file('array.json', '[]');
++assert('a file that is not an object of asks throws', (() => { try { sp.loadOwedAsks(arr); return false; } catch (e) { return /object of asks/.test(e.message); } })());
++assert('null in the file throws, not an empty list', (() => { try { sp.owedAsks(null); return false; } catch (e) { return true; } })());
++
++console.log('the hood has spots (hoodHasSpots, the local beat dump)');
++const has = sp.hoodHasSpots();
++assert('a hood on the engine\'s list has spots', has('KONO') === true && has('Fruitvale') === true);
++assert('a hood not on the list has none → not ready', has('Nowhere Flats') === false && has('') === false);
++const pool = [{ popId: 'POP-00859', nh: 'KONO' }, { popId: 'POP-01020', nh: 'Nowhere Flats' }, { popId: 'POP-00266', nh: 'Fruitvale' }];
++const spc = spotCandidates(pool, owed, {}, has);
++assert('a citizen whose hood has no spots holds no reserved slot (noSpots, logged "not reserved")', spc.noSpots.map((e) => e.pop).join() === 'POP-01020' && !spc.ready.some((e) => e.pop === 'POP-01020'));
++assert('the rest wait, oldest naming first', spc.ready.map((e) => e.pop).join(',') === 'POP-00859,POP-00266', spc.ready.map((e) => e.pop).join(','));
++
++console.log('the spend: a landed asked wake marks the ask; a page that never lands leaves it owed');
++(async () => {
++  // a reserved spot wake whose page errors: pending stands (slot spot, the id receipted), settle never runs
++  const f = file('flow.json', JSON.stringify(asks));
++  const st0 = sp.loadAsks(f);
++  const pick = owedFor('POP-00859', sp.owedAsks(st0), {});
++  let journal = '';
++  const line = (status) => owedJournalLine({ key: 'k1', page: 'POP-00859|c116|morning|thu', cycle: 116, pop: 'POP-00859', slot: 'spot', ids: pick, status });
++  const step = await owedPageStep({ on: true, journal: (l) => { journal += l; return true; }, line, page: async () => ({ error: 'store down' }) });
++  assert('page error: the pending receipt stands', step.outcome === 'page-error-pending-stands' && /"status":"pending"/.test(journal) && !/"status":"shown"/.test(journal));
++  const js = owedStateFrom(journal, 116);
++  assert('... the reserved wake is counted once, against the spot reserve only', js.spotWakes[116] === 1 && !js.owedWakes[116] && !js.showWakes[116]);
++  assert('... the mark is held out of the reserve for the window (no second reserved wake on it)', spotCandidates(pool, sp.loadOwedAsks(f), js, has).ready.every((e) => e.pop !== 'POP-00859'));
++  assert('... and the ask itself stays owed in the file (settle never ran)', sp.askOwed(sp.loadAsks(f), 'POP-00859'));
++  assert('... once the journal window has passed, the ask is reservable again', spotCandidates(pool, sp.loadOwedAsks(f), owedStateFrom(journal, 118), has).ready.some((e) => e.pop === 'POP-00859'));
++  // an asked wake that landed: settle spends the ask in the file, so it is no candidate at all
++  const sp1 = { ask: true, asks: sp.loadAsks(f), spots: [{ id: 'BIZ-00101', name: 'Corner Cafe', sector: 'Cafe' }], current: '' };
++  const outNone = await sp.settle(sp1, { popId: 'POP-00859' }, 116, { pick: null, raw: '' }, 'no regular place', { askFile: f });
++  assert('a landed asked wake that picks none spends the ask', /was asked and picked none/.test(outNone.join()) && !sp.askOwed(sp.loadAsks(f), 'POP-00859'));
++  assert('... and leaves the reserve', !sp.loadOwedAsks(f).some((e) => e.pop === 'POP-00859') && sp.loadOwedAsks(f).length === 2);
++  const dry = file('dry.json', JSON.stringify(asks));
++  const sp2 = { ask: true, asks: sp.loadAsks(dry), spots: sp1.spots, current: '' };
++  await sp.settle(sp2, { popId: 'POP-00266' }, 116, { pick: null, raw: '' }, '', { askFile: dry, dry: true });
++  assert('a dry run spends nothing', sp.askOwed(sp.loadAsks(dry), 'POP-00266'));
++})().catch((e) => { assert('async cases ran', false, e.stack); }).then(() => {
++  fs.rmSync(dir, { recursive: true, force: true });
++  console.log(`\n${passed} passed, ${failed} failed`);
++  process.exit(failed ? 1 : 0);
++});
+diff --git a/lib/wakePerception.js b/lib/wakePerception.js
+index 9663aec37..88c83bdb4 100644
+--- a/lib/wakePerception.js
++++ b/lib/wakePerception.js
+@@ -1066,6 +1066,12 @@ function selectWakeCitizen(pool, opts) {
+     const top = pool.find((p) => p.popId === o.owedReady[0].pop);
+     if (top) return { c: top, slot: 'owed' };
+   }
++  // engine.356 cut C (builder 2026-12-04: "A. A reserved turn") — an owed spot ask: its own reserve, after show and owed.
++  const spotRes = Number(o.spotReserve) || 0;
++  if (spotRes > 0 && (Number(o.spotUsed) || 0) < spotRes && o.spotReady && o.spotReady.length) {
++    const top = pool.find((p) => p.popId === o.spotReady[0].pop);
++    if (top) return { c: top, slot: 'spot' };
++  }
+   const weights = pool.map((p) => 1 + (Number(p.eventMag) || 0) * 2);
+   const total = weights.reduce((sum, w) => sum + w, 0);
+   let x = (_hash53(String(o.seedKey), 0x5eed) % Math.max(1, Math.floor(total * 1000))) / 1000;
+@@ -1314,6 +1320,31 @@ function showMarkSpent(popId, owed, state) {
+   return owedFor(popId, owed, state).sort((a, b) => (b.cycle - a.cycle) || (a.id < b.id ? -1 : 1)).slice(0, 1);
+ }
+ 
++// engine.356 cut C (builder 2026-12-04: "A. A reserved turn") — a citizen whose own words named a spot of their hood is
++// owed the ask at their next wake (lib/spotPick.js); drawn at ~1 in 1,000 four times a day, that wake came round about
++// once in 260 days. An owed ask now holds one of R reserved wakes a Cycle. Marks come from spotPick.loadOwedAsks
++// ({ id: 'spot:<POP>:c<namingCycle>', pop, cycle }); the ask file's `asked` is the lasting spend (spotPick.settle), the
++// journal's receipt holds the citizen out of the reserve for the window after a wake that showed the ask (a page that
++// did not confirm included: pending stands, as for owed and show). No window on the ask itself: it is owed until asked.
++const SPOT_RESERVE = 3; // ruled 3 a Cycle
++// Pure. Which asks can take a spot wake: unspent, in the pool, and their hood has spots on the engine's list
++// (hasSpots(nh) — spotPick.hoodHasSpots; no predicate = the list is unknown = nobody is ready). Oldest naming Cycle
++// first, then id: an ask has no window, so the longest-waiting is served first. One entry per citizen.
++function spotCandidates(pool, owed, state, hasSpots) {
++  const byPop = new Map((pool || []).map((p) => [p.popId, p]));
++  const open = (owed || []).filter((e) => !isOwedSpent(state, e.id));
++  const notInPool = open.filter((e) => !byPop.has(e.pop));
++  const inPool = open.filter((e) => byPop.has(e.pop));
++  const known = typeof hasSpots === 'function';
++  const noSpots = known ? inPool.filter((e) => !hasSpots(byPop.get(e.pop).nh)) : [];
++  const seen = new Set();
++  const ready = !known ? [] : inPool.filter((e) => noSpots.indexOf(e) < 0)
++    .sort((a, b) => (a.cycle - b.cycle) || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0))
++    .filter((e) => (seen.has(e.pop) ? false : seen.add(e.pop)));
++  return { ready, notInPool, noSpots };
++}
++function spotWakesUsed(state, cycle) { return Number(((state && state.spotWakes) || {})[cycle]) || 0; }
++
+ // Owed receipts live in their own append-only journal, never the shared wake state (codex re-review F4). Two phases
+ // per wake: `pending` before the page append (a failed pending write stops the wake: no page), then `shown` once it
+ // lands. A page error writes nothing more — the error may hide a page that landed, so pending stands and the event
+@@ -1331,13 +1362,14 @@ function owedStateFrom(text, cycle) {
+     k.status.add(j.status);
+     byKey.set(j.key, k);
+   }
+-  const st = { owedSpent: {}, owedWakes: {}, showWakes: {}, unconfirmed: [], pageKeys: new Set() };
++  const st = { owedSpent: {}, owedWakes: {}, showWakes: {}, spotWakes: {}, unconfirmed: [], pageKeys: new Set() };
+   for (const [key, k] of byKey) {
+     if (k.page) st.pageKeys.add(k.page);
+     if (!k.status.has('shown')) st.unconfirmed.push(key);
+     for (const id of k.ids) st.owedSpent[id] = k.cycle;
+     if (k.slot === 'owed') st.owedWakes[k.cycle] = (st.owedWakes[k.cycle] || 0) + 1;
+     if (k.slot === 'show') st.showWakes[k.cycle] = (st.showWakes[k.cycle] || 0) + 1; // pipeline.95 — its own reserve
++    if (k.slot === 'spot') st.spotWakes[k.cycle] = (st.spotWakes[k.cycle] || 0) + 1; // engine.356 cut C — its own reserve
+   }
+   return st;
+ }
+@@ -1540,4 +1572,5 @@ module.exports = {
+   owedLivedPrefer, owedShown, owedShownSet, owedWakesUsed, owedStateFrom, owedJournalLine, owedPageKey, wakeAdmission, owedPageStep,
+   loadOwedRecords, acquireFileLock, // pipeline.93 — owed responses
+   SHOW_RESERVE, owedFromShow, showCandidates, showWakesUsed, showMarkSpent, // pipeline.95 — UNDOCKED pilots' sure wake
++  SPOT_RESERVE, spotCandidates, spotWakesUsed, // engine.356 cut C — an owed spot ask's reserved turn
+ };
+diff --git a/lib/wakePerception.test.js b/lib/wakePerception.test.js
+index b1940883e..5f35305ae 100644
+--- a/lib/wakePerception.test.js
++++ b/lib/wakePerception.test.js
+@@ -711,6 +711,78 @@ console.log('pipeline.95: an UNDOCKED pilot\'s sure wake (own reserve, on top of
+   assert('no journal -> nothing used', showWakesUsed(owedStateFrom('', 113), 113) === 0);
+ }
+ 
++console.log('engine.356 cut C: an owed spot ask\'s reserved turn (builder 2026-12-04: "A. A reserved turn")');
++{
++  const { SPOT_RESERVE, spotCandidates, spotWakesUsed, owedStateFrom, owedJournalLine, SHOW_RESERVE, OWED_RESERVE } = require('./wakePerception');
++  assert('ruled: 3 a Cycle, beside the 6 and the 3', SPOT_RESERVE === 3 && SHOW_RESERVE === 3 && OWED_RESERVE === 6);
++  const has = (nh) => nh !== 'Nowhere';
++  const asks = [
++    { id: 'spot:POP-80003:c116', pop: 'POP-80003', cycle: 116 },
++    { id: 'spot:POP-80001:c114', pop: 'POP-80001', cycle: 114 },
++    { id: 'spot:POP-80002:c114', pop: 'POP-80002', cycle: 114 },
++    { id: 'spot:POP-80004:c112', pop: 'POP-80004', cycle: 112 }, // no spots in the hood
++    { id: 'spot:POP-80009:c113', pop: 'POP-80009', cycle: 113 }, // not in the pool
++  ];
++  const pool = [{ popId: 'POP-80001', nh: 'KONO' }, { popId: 'POP-80002', nh: 'KONO' }, { popId: 'POP-80003', nh: 'Dimond' }, { popId: 'POP-80004', nh: 'Nowhere' }, { popId: 'POP-00005', nh: 'KONO' }];
++  const spc = spotCandidates(pool, asks, {}, has);
++  assert('oldest naming Cycle first, then id; no window (an old ask still waits)', spc.ready.map((e) => e.pop).join(',') === 'POP-80001,POP-80002,POP-80003', spc.ready.map((e) => e.pop).join(','));
++  assert('hood without spots: reported, not reserved', spc.noSpots.map((e) => e.pop).join() === 'POP-80004');
++  assert('outside the pool: reported, not reached', spc.notInPool.map((e) => e.pop).join() === 'POP-80009');
++  assert('the hood list unknown (no predicate) -> nobody holds a slot', spotCandidates(pool, asks, {}, null).ready.length === 0);
++  assert('a spent mark waits no more', spotCandidates(pool, asks, { owedSpent: { 'spot:POP-80001:c114': 116 } }, has).ready[0].pop === 'POP-80002');
++  assert('one entry per citizen', spotCandidates(pool, asks.concat([{ id: 'spot:POP-80001:c115', pop: 'POP-80001', cycle: 115 }]), {}, has).ready.filter((e) => e.pop === 'POP-80001').length === 1);
++
++  // selection: forced, show, owed, spot, then the draw
++  const p = pool.concat([{ popId: 'POP-90001' }, { popId: 'POP-00003' }]);
++  const base = { seedKey: 'k', showReady: [{ pop: 'POP-90001' }], showReserve: 3, showUsed: 0, owedReady: [{ pop: 'POP-00003' }], owedReserve: 6, owedUsed: 0, spotReady: spc.ready, spotReserve: 3, spotUsed: 0 };
++  const pick = (o) => selectWakeCitizen(p, Object.assign({}, base, o));
++  assert('show first', pick({}).slot === 'show');
++  assert('owed next (show used up)', pick({ showUsed: 3 }).slot === 'owed');
++  assert('spot after both (owed used up too)', pick({ showUsed: 3, owedUsed: 6 }).slot === 'spot' && pick({ showUsed: 3, owedUsed: 6 }).c.popId === 'POP-80001');
++  assert('spot reserve used up this Cycle -> the draw', pick({ showUsed: 3, owedUsed: 6, spotUsed: 3 }).slot === 'rotation');
++  assert('nothing owed or shown waiting -> spot takes it', pick({ showReady: [], owedReady: [] }).slot === 'spot');
++  assert('a forced POPID still wins', pick({ forcePop: 'POP-00005' }).slot === 'forced');
++  // off: reserve 0, or no asks, or no spot options at all -> byte-identical to the selection before
++  let same = true;
++  for (let k = 0; k < 300; k++) {
++    for (const o of [{ showUsed: 3, owedUsed: 6 }, { showUsed: 3 }, {}, { owedReady: [], showReady: [] }]) {
++      const before = Object.assign({}, base, o, { seedKey: 's' + k });
++      delete before.spotReady; delete before.spotReserve; delete before.spotUsed;
++      const was = JSON.stringify(selectWakeCitizen(p, before));
++      for (const off of [{ spotReserve: 0 }, { spotReady: [] }, { spotReady: undefined, spotReserve: 3 }]) {
++        if (JSON.stringify(selectWakeCitizen(p, Object.assign({}, before, { spotReady: spc.ready, spotReserve: 3, spotUsed: 0 }, off))) !== was) same = false;
++      }
++    }
++  }
++  assert('spot off (reserve 0, or no asks waiting) selects exactly as before over 300 seeds x 4 states', same);
++  assert('a waiting ask whose citizen left the pool falls to the draw', selectWakeCitizen(p, Object.assign({}, base, { showReady: [], owedReady: [], spotReady: [{ pop: 'POP-77777' }] })).slot === 'rotation');
++
++  // the journal: slot spot counts against the spot reserve only; an ask shown on a rotation wake spends, uses none
++  const j = [
++    owedJournalLine({ key: 'k1', page: 'p1', cycle: 116, pop: 'POP-80001', slot: 'spot', ids: ['spot:POP-80001:c114'], status: 'pending' }),
++    owedJournalLine({ key: 'k1', page: 'p1', cycle: 116, pop: 'POP-80001', slot: 'spot', ids: ['spot:POP-80001:c114'], status: 'shown' }),
++    owedJournalLine({ key: 'k2', page: 'p2', cycle: 116, pop: 'POP-80002', slot: 'spot', ids: ['spot:POP-80002:c114'], status: 'pending' }), // page error
++    owedJournalLine({ key: 'k3', page: 'p3', cycle: 116, pop: 'POP-80003', slot: 'rotation', ids: ['spot:POP-80003:c116'], status: 'shown' }),
++    owedJournalLine({ key: 'k4', page: 'p4', cycle: 116, pop: 'POP-90001', slot: 'show', ids: [], status: 'shown' }),
++    owedJournalLine({ key: 'k5', page: 'p5', cycle: 115, pop: 'POP-80004', slot: 'spot', ids: [], status: 'shown' }),
++  ].join('');
++  const st = owedStateFrom(j, 116);
++  assert('two spot wakes this Cycle counted (a pending-only one included), one last Cycle', spotWakesUsed(st, 116) === 2 && spotWakesUsed(st, 115) === 1, JSON.stringify(st.spotWakes));
++  assert('spot wakes count apart from owed and show', st.showWakes[116] === 1 && !st.owedWakes[116]);
++  assert('the asks shown are spent for the window, the rotation one using no reserve', ['spot:POP-80001:c114', 'spot:POP-80002:c114', 'spot:POP-80003:c116'].every((id) => !!st.owedSpent[id]));
++  assert('with all three used the reserve is full', selectWakeCitizen(p, Object.assign({}, base, { showUsed: 3, owedUsed: 6, spotUsed: spotWakesUsed(owedStateFrom(j + owedJournalLine({ key: 'k6', page: 'p6', cycle: 116, pop: 'POP-80004', slot: 'spot', ids: [], status: 'shown' }), 116), 116) })).slot === 'rotation');
++  assert('no journal -> nothing used; the state carries spotWakes', spotWakesUsed(owedStateFrom('', 116), 116) === 0 && JSON.stringify(owedStateFrom('', 116).spotWakes) === '{}');
++
++  // wiring in the daily wake (source read; the script runs a wake when required)
++  const w = fs.readFileSync(require('path').join(__dirname, '..', 'scripts', 'citizen-wake.js'), 'utf8');
++  assert('citizen-wake.js: the reserve is off without the ask file, --spot-reserve overrides', /const SPOT_RES = !fs\.existsSync\(spotPick\.ASK_FILE\) \? 0 : arg\('spot-reserve', null\)/.test(w));
++  assert('citizen-wake.js: the spot reserve turns the journal on and joins the admission sum', w.includes('const journalOn = owedRes > 0 || showRes > 0 || spotRes > 0;') && w.includes('owedRes: owedRes + showRes + spotRes'));
++  assert('citizen-wake.js: an unreadable journal holds the spot slot', w.includes('const spotOpen = held ? [] : spotOwed;'));
++  assert('citizen-wake.js: selection gets the spot candidates', w.includes('spotReady: spc.ready, spotReserve: spotRes, spotUsed'));
++  assert('citizen-wake.js: an ask in front of the citizen is receipted with the owed and show marks', w.includes('const shownSpot = spot && spot.ask ? owedFor(c.popId, spotOwed, owedView) : [];') && w.includes('shownOwed.concat(shownShow, shownSpot)'));
++  assert('citizen-wake.js: the counts line', w.includes('spot: ${spotOwed.length} owed, ${spc.ready.length} waiting, ${spotUsed}/${spotRes} reserved wakes used this cycle'));
++}
++
+ const owedLoadCases = (async () => {
+   const { loadOwedRecords } = require('./wakePerception');
+   const tabs = { Chaos_Cars: [['CycleId']], Casino_Ledger: [['WagerId']], Hospital_Ledger: [['POPID']], LifeHistory_Log: [['POPID']] }; // engine.333: fifth tab
+diff --git a/scripts/citizen-wake.js b/scripts/citizen-wake.js
+index 5d87ed7c8..a718f0d37 100644
+--- a/scripts/citizen-wake.js
++++ b/scripts/citizen-wake.js
+@@ -38,7 +38,8 @@ const { buildPool, coResidents, loadLifeArc, loadDayMoments, loadSportsSlice, lo
+   loadCardAnchor, loadVoiceTexture, renderStanding, renderOwnRecord, loadOwnFeedLines, stationLine, loadOfficeHolders, identityLine,
+   loadLivedEvents, renderLivedLine, livedFor, recordLivedSpend, selectWakeCitizen, wakeSeedKey,
+   lifeTailOf, OWED_RESERVE, chaosOutcomeIndex, owedFrom, owedCandidates, owedFor, owedLivedPrefer, owedShownSet, owedWakesUsed, owedStateFrom, owedJournalLine, owedPageKey, wakeAdmission, owedPageStep, loadOwedRecords, acquireFileLock,
+-  SHOW_RESERVE, owedFromShow, showCandidates, showWakesUsed, showMarkSpent } = require('/root/GodWorld/lib/wakePerception');
++  SHOW_RESERVE, owedFromShow, showCandidates, showWakesUsed, showMarkSpent,
++  SPOT_RESERVE, spotCandidates, spotWakesUsed } = require('/root/GodWorld/lib/wakePerception');
+ const spotPick = require('/root/GodWorld/lib/spotPick'); // engine.356 cut C: the citizen's own pick of a spot
+ const nextChapter = require('/root/GodWorld/lib/nextChapter'); // engine.338: the builder's question → the citizen's MOVE → an Advancement_Intake1 row // engine.48 T10 + T11; loadFamily loop-doctrine 2026-08-04; loadHealthState engine.101 health slice; pipeline.93 owed; pipeline.95 show
+ const showRecord = require('./undockedShowRecord'); // pipeline.95 — a pilot's UNDOCKED nights, read from the show's files
+@@ -57,6 +58,9 @@ const OWED_JOURNAL = path.join(__dirname, '..', 'logs', 'citizen-wake-owed.jsonl
+ // own reserve (builder 2026-10-30). One switch for both; --show-reserve=N overrides the reserve (the dry replay).
+ const SHOW_WAKE = showRecord.ON;
+ const SHOW_RES = !SHOW_WAKE ? 0 : arg('show-reserve', null) != null ? Math.max(0, Number(arg('show-reserve')) || 0) : SHOW_RESERVE;
++// engine.356 cut C (builder 2026-12-04: "A. A reserved turn") — a citizen owed the spot ask holds one of its own reserved
++// wakes a Cycle. Off with the ask, as spotPick.prepare is: no ask file = no reserve. --spot-reserve=N overrides it.
++const SPOT_RES = !fs.existsSync(spotPick.ASK_FILE) ? 0 : arg('spot-reserve', null) != null ? Math.max(0, Number(arg('spot-reserve')) || 0) : SPOT_RESERVE;
+ // pipeline.94 — the page doc is keyed by the wake's weekday too: the store appends a second write under a taken key into
+ // the first doc, so two same-daypart wakes in one Cycle merged into one. On 2026-10-30 after codex review + re-review.
+ const PAGE_DAY_KEY = true;
+@@ -265,10 +269,11 @@ async function fileNextChapter(c, cycle, question, parsed, dry) {
+   // wake does not run (it could take the owed citizen's page key first — codex round 4).
+   const owedRes = OWED_RES;
+   const showRes = SHOW_RES; // pipeline.95 — the pilots' reserve shares the journal and the lock
+-  const journalOn = owedRes > 0 || showRes > 0;
++  const spotRes = SPOT_RES; // engine.356 cut C — so does the spot ask's
++  const journalOn = owedRes > 0 || showRes > 0 || spotRes > 0;
+   let release = null;
+   if (journalOn && !DRY) release = acquireFileLock(OWED_JOURNAL + '.lock', logLine);
+-  const admit = wakeAdmission({ owedRes: owedRes + showRes, dry: DRY, lockTaken: !!release });
++  const admit = wakeAdmission({ owedRes: owedRes + showRes + spotRes, dry: DRY, lockTaken: !!release });
+   if (admit === 'skip') { logLine('owed lock held by another live wake — this wake does not run (owed on: one live wake at a time)'); process.exit(0); }
+   if (release) process.on('exit', release);
+   const seedKey = wakeSeedKey(cycle, WAKE, new Date().toLocaleDateString('en-CA', { timeZone: 'America/Chicago' }));
+@@ -315,8 +320,23 @@ async function fileNextChapter(c, cycle, question, parsed, dry) {
+     logLine(`show: ${showOwed.length} pilot-Cycle(s) in window, ${sc.ready.length} waiting, ${showUsed}/${showRes} reserved wakes used this cycle`);
+     if (DRY) for (const e of sc.ready) logLine(`  [dry-run] show ${e.pop} c${e.cycle} ${e.id}`);
+   }
++  // engine.356 cut C — the asks owed (logs/citizen-spot-ask-state.json). An unreadable ask file or hood list = no spot
++  // slot this wake, said loudly; the file is never written over. An unreadable journal holds the slot, not the spend.
++  let spotOwed = [];
++  if (spotRes > 0 && cycle) { try { spotOwed = spotPick.loadOwedAsks() || []; } catch (e) { logLine('SPOT ASKS UNREADABLE — no spot slot this wake: ' + e.message); } }
++  const spotOpen = held ? [] : spotOwed;
++  let hasSpots = null;
++  if (spotOpen.length) { try { hasSpots = spotPick.hoodHasSpots(); } catch (e) { logLine('SPOT LIST UNREADABLE — the hood\'s places could not be read, no spot slot this wake: ' + e.message); } }
++  const spotUsed = spotWakesUsed(owedView, cycle);
++  const spc = spotCandidates(pool, spotOpen, owedView, hasSpots);
++  for (const e of spc.notInPool) logLine(`spot ${e.id}: not in the wake pool (no dials, no name/hood, or under ${MIN_WAKE_AGE}) — not reached`);
++  for (const e of spc.noSpots) logLine(`spot ${e.id}: their hood has no spots on the engine's list — not reserved`);
++  if (spotRes > 0) {
++    logLine(`spot: ${spotOwed.length} owed, ${spc.ready.length} waiting, ${spotUsed}/${spotRes} reserved wakes used this cycle`);
++    if (DRY) for (const e of spc.ready) logLine(`  [dry-run] spot ${e.pop} named c${e.cycle} ${e.id}`);
++  }
+   const picked = selectWakeCitizen(pool, { forcePop: FORCE_POP, seedKey, owedReady: oc.ready, owedReserve: owedRes, owedUsed,
+-    showReady: sc.ready, showReserve: showRes, showUsed });
++    showReady: sc.ready, showReserve: showRes, showUsed, spotReady: spc.ready, spotReserve: spotRes, spotUsed });
+   if (FORCE_POP && picked.slot !== 'forced') logLine(`--pop ${FORCE_POP} not in the pool; falling back to the draw`);
+   const c = picked.c;
+   // pipeline.110 (builder 2026-11-14: "Yes this approved"): an office holder's title comes from the office sheet, not
+@@ -406,6 +426,8 @@ async function fileNextChapter(c, cycle, question, parsed, dry) {
+   let spot = null;
+   try { spot = spotPick.prepare(c, { force: DRY && ARGV.includes('--spot-ask') }); } catch (e) { logLine('spot: the hood\'s places could not be read (non-fatal, no ask this wake): ' + e.message); }
+   const user = spot && spot.ask ? userBase + '\n\n' + spot.block : userBase;
++  // engine.356 cut C — an ask in front of the citizen receipts their spot mark (any slot); settle spends the ask itself.
++  const shownSpot = spot && spot.ask ? owedFor(c.popId, spotOwed, owedView) : [];
+ 
+   // Record what this wake put in front of the citizen, BEFORE they answer. Names come
+   // from two shapes: POPIDs we know structurally (neighbours, bonds), and names that
+@@ -435,7 +457,7 @@ async function fileNextChapter(c, cycle, question, parsed, dry) {
+     }) + '\n');
+   } catch (e) { logLine('offered-names log failed (non-fatal): ' + e.message); }
+ 
+-  logLine(`woke ${c.popId} ${c.name} — ${c.occ || 'resident'}, ${c.nh}${c.age ? ', ' + c.age : ''} | eventMag=${c.eventMag} | ${disp} | provocation=${prov.id} route=${prov.route} wake=${WAKE} slot=${picked.slot} seed=${seedKey}${lived ? ' event=' + lived.event.id : ''}${shownOwed.length ? ' owed=' + shownOwed.map((e) => e.id).join(',') : ''}${shownShow.length ? ' show=' + shownShow.map((e) => e.id).join(',') : ''}${showText ? ' show-block=' + myNights.length + ' night(s)' : ''}`);
++  logLine(`woke ${c.popId} ${c.name} — ${c.occ || 'resident'}, ${c.nh}${c.age ? ', ' + c.age : ''} | eventMag=${c.eventMag} | ${disp} | provocation=${prov.id} route=${prov.route} wake=${WAKE} slot=${picked.slot} seed=${seedKey}${lived ? ' event=' + lived.event.id : ''}${shownOwed.length ? ' owed=' + shownOwed.map((e) => e.id).join(',') : ''}${shownShow.length ? ' show=' + shownShow.map((e) => e.id).join(',') : ''}${showText ? ' show-block=' + myNights.length + ' night(s)' : ''}${shownSpot.length ? ' spot-ask=' + shownSpot.map((e) => e.id).join(',') : ''}`);
+   if (DRY) console.log('\n--- perception (system prompt) ---\n' + system + '\n----------------------------------');
+   if (DRY) console.log('\n--- provocation (user prompt, T5) ---\n' + user + '\n----------------------------------');
+   const reply = await generateVoice(system, user, question ? VOICE_TOKENS_QUESTION : VOICE_TOKENS);
+@@ -482,7 +504,7 @@ async function fileNextChapter(c, cycle, question, parsed, dry) {
+   const owedKey = seedKey + '|' + c.popId + '|' + new Date().toISOString();
+   const owedPage = owedPageKey(c.popId, cycle, WAKE, pageDay);
+   const pageTaken = owedPageKeys.has(owedPage);
+-  const shownMarks = shownOwed.concat(shownShow); // pipeline.95 — owed and show marks share the receipt
++  const shownMarks = shownOwed.concat(shownShow, shownSpot); // pipeline.95 + engine.356 cut C — owed, show and spot marks share the receipt
+   if (owedOn && pageTaken && shownMarks.length) logLine(`owed: ${c.popId} already has a ${WAKE} page this cycle — ${shownMarks.map((e) => e.id).join(',')} not receipted, still owed`);
+   const receipted = pageTaken ? [] : shownMarks;
+   const owedLine = (status) => owedJournalLine({ key: owedKey, page: owedPage, cycle, pop: c.popId, slot: pageTaken ? 'repeat' : picked.slot, ids: receipted, status });

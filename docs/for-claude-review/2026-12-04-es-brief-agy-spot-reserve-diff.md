@@ -1,0 +1,16 @@
+# agy brief — the owed spot ask gets a reserved wake: attack the diff (engine.356 cut C; engine-sheet, 2026-12-04)
+
+**Read-only. Write only `output/antigravity/2026-12-04-review-spot-reserve-diff.md`.** No scripts that write, no wake or cron runs (not even --dry-run), no model calls, no test runs.
+
+Diff: `output/engine-sheet/2026-12-04-e356-spot-reserve/spot-reserve.diff` (an Opus agent's cut, commit `d2470c434` on branch `worktree-agent-a311077a0481a09ee`; not on main — the citizen wake crons run from main, so it is live the moment it lands). Why: `docs/plans/2026-11-21-a-moment-has-a-place.md` §Where this plan is (2026-12-04) — the spot ask waits for the citizen's next wake, which comes ~once in 260 days; builder 2026-12-04: "A. A reserved turn", 3 a Cycle, as the life-event reserve (6) and the show's (3) work. The patterns it copies: `lib/wakePerception.js` `owedCandidates`, `showCandidates`, `showWakesUsed`, `showMarkSpent`, `owedStateFrom`, `selectWakeCitizen`, `owedPageStep`; `scripts/citizen-wake.js` ~260–530; `lib/spotPick.js` `prepare` / `settle` / `askOwed`.
+
+Attack:
+1. **Off is off.** With no ask file, or `--spot-reserve=0`, or no ask owed: prove `selectWakeCitizen` picks exactly as before for every input, the journal lines are byte-identical, the admission/lock is unchanged. Live today the ask file exists (`logs/citizen-spot-ask-state.json`, 3 entries, all `asked: 0`) — say exactly what changes on the next live wake.
+2. **Selection order and counting.** Forced, show, owed, spot, then the draw (the agent kept the code's existing show-before-owed). A Cycle with owed and show reserves full; a Cycle with more owed asks than 3; the count by `slot: 'spot'` in `owedStateFrom`; a `repeat` slot when the page key is taken.
+3. **Spending.** The ask is spent by `spotPick.settle` (writes `asked`), the mark by the journal receipt for the window. Trace: a spot-slot wake whose page fails (pending stands); a spot-slot wake where `prepare` throws or returns no ask (the agent says the slot counts and the mark is not receipted — is the citizen then reserved again every wake until the window passes, eating the reserve?); a citizen drawn by rotation who has an ask owed (receipted? reserve unchanged?); the same citizen named again in the Cycle they were asked (same id).
+4. **Candidates.** `owedAsks` (keys, case, `cycle` 0), `loadOwedAsks` (missing / unreadable), `hoodHasSpots` (built once; the same dumps and rules `prepare` uses — prove a candidate marked ready gets an ask from `prepare`, else the reserve is spent on a wake that asks nothing); `spotCandidates` order and one per citizen; not-in-pool and no-spots logged, never silent.
+5. **Load and cost.** `hoodHasSpots` runs the engine's class and hood code in a vm each wake — time; reads only local dumps (no sheet read in a wake).
+6. **Tests.** `lib/spotPick.test.js` (22) and the new `lib/wakePerception.test.js` block: does each prove its name? The agent says off-equals-before was checked once over 24,000 calls but the suite only compares the new code with itself — is an in-suite pin owed? The `citizen-wake.js` wiring is checked only by source-text asserts.
+7. **Puppet check.** Anything new handed to the citizen beyond the ask block `prepare` already builds.
+
+Each finding: file:line, the input, what breaks. Verdict: SHIP / SHIP-WITH-FIXES / HOLD.

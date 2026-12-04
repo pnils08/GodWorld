@@ -88,7 +88,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 
 | # | Item | State | Terminal | Pointer |
 |---|------|-------|----------|---------|
-| engine.356 | A moment has a place: live through stage 90. Spot ask gets a reserved wake (builder 12-04, 3 a Cycle): building. Open: spot-in-dump | in-progress | engine-sheet | [[../plans/2026-11-21-a-moment-has-a-place]] |
+| engine.356 | A moment has a place: live. Spot ask reserved wake LIVE 12-04; read the 3 owed asked in C119 (Sun 2026-12-06). Open: spot-in-dump, his call | in-progress | engine-sheet | [[../plans/2026-11-21-a-moment-has-a-place]] |
 | civic.51 | Council connected to the sim: LIVE stage 98, all off. Floor on after the C119 fire (builder 12-04); first floor week read, then close | in-progress | engine-sheet | [[../plans/2026-11-27-initiatives-propose-vote-pass-fail]] |
 | pipeline.100 | Mags memory: talk and reflections done; store is her brain (11-09). Left: Pulse narrator as herself (Task 3), Rule 3 read first | in-progress | engine-sheet | [[../plans/2026-11-03-mags-memory-one-home]] |
 | engine.346 | Feed word `off-season` (builder 11-15): live @182; benched 11-16 inside stage 49 (C117/C118 PASS). Owed: the sheet dropdown (his menu run) | in-progress | research-build | [[../plans/2026-11-05-sports-feed-triggers]] §Changelog |

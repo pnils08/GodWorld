@@ -38,7 +38,8 @@ const { buildPool, coResidents, loadLifeArc, loadDayMoments, loadSportsSlice, lo
   loadCardAnchor, loadVoiceTexture, renderStanding, renderOwnRecord, loadOwnFeedLines, stationLine, loadOfficeHolders, identityLine,
   loadLivedEvents, renderLivedLine, livedFor, recordLivedSpend, selectWakeCitizen, wakeSeedKey,
   lifeTailOf, OWED_RESERVE, chaosOutcomeIndex, owedFrom, owedCandidates, owedFor, owedLivedPrefer, owedShownSet, owedWakesUsed, owedStateFrom, owedJournalLine, owedPageKey, wakeAdmission, owedPageStep, loadOwedRecords, acquireFileLock,
-  SHOW_RESERVE, owedFromShow, showCandidates, showWakesUsed, showMarkSpent } = require('/root/GodWorld/lib/wakePerception');
+  SHOW_RESERVE, owedFromShow, showCandidates, showWakesUsed, showMarkSpent,
+  SPOT_RESERVE, spotCandidates, spotWakesUsed } = require('/root/GodWorld/lib/wakePerception');
 const spotPick = require('/root/GodWorld/lib/spotPick'); // engine.356 cut C: the citizen's own pick of a spot
 const nextChapter = require('/root/GodWorld/lib/nextChapter'); // engine.338: the builder's question → the citizen's MOVE → an Advancement_Intake1 row // engine.48 T10 + T11; loadFamily loop-doctrine 2026-08-04; loadHealthState engine.101 health slice; pipeline.93 owed; pipeline.95 show
 const showRecord = require('./undockedShowRecord'); // pipeline.95 — a pilot's UNDOCKED nights, read from the show's files
@@ -57,6 +58,9 @@ const OWED_JOURNAL = path.join(__dirname, '..', 'logs', 'citizen-wake-owed.jsonl
 // own reserve (builder 2026-10-30). One switch for both; --show-reserve=N overrides the reserve (the dry replay).
 const SHOW_WAKE = showRecord.ON;
 const SHOW_RES = !SHOW_WAKE ? 0 : arg('show-reserve', null) != null ? Math.max(0, Number(arg('show-reserve')) || 0) : SHOW_RESERVE;
+// engine.356 cut C (builder 2026-12-04: "A. A reserved turn") — a citizen owed the spot ask holds one of its own reserved
+// wakes a Cycle. Off with the ask, as spotPick.prepare is: no ask file = no reserve. --spot-reserve=N overrides it.
+const SPOT_RES = !fs.existsSync(spotPick.ASK_FILE) ? 0 : arg('spot-reserve', null) != null ? Math.max(0, Number(arg('spot-reserve')) || 0) : SPOT_RESERVE;
 // pipeline.94 — the page doc is keyed by the wake's weekday too: the store appends a second write under a taken key into
 // the first doc, so two same-daypart wakes in one Cycle merged into one. On 2026-10-30 after codex review + re-review.
 const PAGE_DAY_KEY = true;
@@ -265,10 +269,11 @@ async function fileNextChapter(c, cycle, question, parsed, dry) {
   // wake does not run (it could take the owed citizen's page key first — codex round 4).
   const owedRes = OWED_RES;
   const showRes = SHOW_RES; // pipeline.95 — the pilots' reserve shares the journal and the lock
-  const journalOn = owedRes > 0 || showRes > 0;
+  const spotRes = SPOT_RES; // engine.356 cut C — so does the spot ask's
+  const journalOn = owedRes > 0 || showRes > 0 || spotRes > 0;
   let release = null;
   if (journalOn && !DRY) release = acquireFileLock(OWED_JOURNAL + '.lock', logLine);
-  const admit = wakeAdmission({ owedRes: owedRes + showRes, dry: DRY, lockTaken: !!release });
+  const admit = wakeAdmission({ owedRes: owedRes + showRes + spotRes, dry: DRY, lockTaken: !!release });
   if (admit === 'skip') { logLine('owed lock held by another live wake — this wake does not run (owed on: one live wake at a time)'); process.exit(0); }
   if (release) process.on('exit', release);
   const seedKey = wakeSeedKey(cycle, WAKE, new Date().toLocaleDateString('en-CA', { timeZone: 'America/Chicago' }));
@@ -315,8 +320,23 @@ async function fileNextChapter(c, cycle, question, parsed, dry) {
     logLine(`show: ${showOwed.length} pilot-Cycle(s) in window, ${sc.ready.length} waiting, ${showUsed}/${showRes} reserved wakes used this cycle`);
     if (DRY) for (const e of sc.ready) logLine(`  [dry-run] show ${e.pop} c${e.cycle} ${e.id}`);
   }
+  // engine.356 cut C — the asks owed (logs/citizen-spot-ask-state.json). An unreadable ask file or hood list = no spot
+  // slot this wake, said loudly; the file is never written over. An unreadable journal holds the slot, not the spend.
+  let spotOwed = [];
+  if (spotRes > 0 && cycle) { try { spotOwed = spotPick.loadOwedAsks() || []; } catch (e) { logLine('SPOT ASKS UNREADABLE — no spot slot this wake: ' + e.message); } }
+  const spotOpen = held ? [] : spotOwed;
+  let hasSpots = null;
+  if (spotOpen.length) { try { hasSpots = spotPick.hoodHasSpots(); } catch (e) { logLine('SPOT LIST UNREADABLE — the hood\'s places could not be read, no spot slot this wake: ' + e.message); } }
+  const spotUsed = spotWakesUsed(owedView, cycle);
+  const spc = spotCandidates(pool, spotOpen, owedView, hasSpots);
+  for (const e of spc.notInPool) logLine(`spot ${e.id}: not in the wake pool (no dials, no name/hood, or under ${MIN_WAKE_AGE}) — not reached`);
+  for (const e of spc.noSpots) logLine(`spot ${e.id}: their hood has no spots on the engine's list — not reserved`);
+  if (spotRes > 0) {
+    logLine(`spot: ${spotOwed.length} owed, ${spc.ready.length} waiting, ${spotUsed}/${spotRes} reserved wakes used this cycle`);
+    if (DRY) for (const e of spc.ready) logLine(`  [dry-run] spot ${e.pop} named c${e.cycle} ${e.id}`);
+  }
   const picked = selectWakeCitizen(pool, { forcePop: FORCE_POP, seedKey, owedReady: oc.ready, owedReserve: owedRes, owedUsed,
-    showReady: sc.ready, showReserve: showRes, showUsed });
+    showReady: sc.ready, showReserve: showRes, showUsed, spotReady: spc.ready, spotReserve: spotRes, spotUsed });
   if (FORCE_POP && picked.slot !== 'forced') logLine(`--pop ${FORCE_POP} not in the pool; falling back to the draw`);
   const c = picked.c;
   // pipeline.110 (builder 2026-11-14: "Yes this approved"): an office holder's title comes from the office sheet, not
@@ -406,6 +426,12 @@ async function fileNextChapter(c, cycle, question, parsed, dry) {
   let spot = null;
   try { spot = spotPick.prepare(c, { force: DRY && ARGV.includes('--spot-ask') }); } catch (e) { logLine('spot: the hood\'s places could not be read (non-fatal, no ask this wake): ' + e.message); }
   const user = spot && spot.ask ? userBase + '\n\n' + spot.block : userBase;
+  // engine.356 cut C — an ask in front of the citizen receipts their spot mark (any slot); settle spends the ask itself.
+  // agy 2026-12-04 #2: a reserved spot wake that could not put the ask in front of them (prepare failed or found no ask)
+  // still receipts their mark, so the reserve does not draw them again and again in one Cycle; the ask stays owed in the
+  // ask file and is asked at a later wake (any slot), or by the reserve once the journal window passes
+  const shownSpot = (spot && spot.ask) || picked.slot === 'spot' ? owedFor(c.popId, spotOwed, owedView) : [];
+  if (picked.slot === 'spot' && !(spot && spot.ask)) logLine(`spot: ${c.popId} took a reserved spot wake but no ask could be put to them — mark receipted, the ask stays owed`);
 
   // Record what this wake put in front of the citizen, BEFORE they answer. Names come
   // from two shapes: POPIDs we know structurally (neighbours, bonds), and names that
@@ -435,7 +461,7 @@ async function fileNextChapter(c, cycle, question, parsed, dry) {
     }) + '\n');
   } catch (e) { logLine('offered-names log failed (non-fatal): ' + e.message); }
 
-  logLine(`woke ${c.popId} ${c.name} — ${c.occ || 'resident'}, ${c.nh}${c.age ? ', ' + c.age : ''} | eventMag=${c.eventMag} | ${disp} | provocation=${prov.id} route=${prov.route} wake=${WAKE} slot=${picked.slot} seed=${seedKey}${lived ? ' event=' + lived.event.id : ''}${shownOwed.length ? ' owed=' + shownOwed.map((e) => e.id).join(',') : ''}${shownShow.length ? ' show=' + shownShow.map((e) => e.id).join(',') : ''}${showText ? ' show-block=' + myNights.length + ' night(s)' : ''}`);
+  logLine(`woke ${c.popId} ${c.name} — ${c.occ || 'resident'}, ${c.nh}${c.age ? ', ' + c.age : ''} | eventMag=${c.eventMag} | ${disp} | provocation=${prov.id} route=${prov.route} wake=${WAKE} slot=${picked.slot} seed=${seedKey}${lived ? ' event=' + lived.event.id : ''}${shownOwed.length ? ' owed=' + shownOwed.map((e) => e.id).join(',') : ''}${shownShow.length ? ' show=' + shownShow.map((e) => e.id).join(',') : ''}${showText ? ' show-block=' + myNights.length + ' night(s)' : ''}${shownSpot.length ? ' spot-ask=' + shownSpot.map((e) => e.id).join(',') : ''}`);
   if (DRY) console.log('\n--- perception (system prompt) ---\n' + system + '\n----------------------------------');
   if (DRY) console.log('\n--- provocation (user prompt, T5) ---\n' + user + '\n----------------------------------');
   const reply = await generateVoice(system, user, question ? VOICE_TOKENS_QUESTION : VOICE_TOKENS);
@@ -482,7 +508,7 @@ async function fileNextChapter(c, cycle, question, parsed, dry) {
   const owedKey = seedKey + '|' + c.popId + '|' + new Date().toISOString();
   const owedPage = owedPageKey(c.popId, cycle, WAKE, pageDay);
   const pageTaken = owedPageKeys.has(owedPage);
-  const shownMarks = shownOwed.concat(shownShow); // pipeline.95 — owed and show marks share the receipt
+  const shownMarks = shownOwed.concat(shownShow, shownSpot); // pipeline.95 + engine.356 cut C — owed, show and spot marks share the receipt
   if (owedOn && pageTaken && shownMarks.length) logLine(`owed: ${c.popId} already has a ${WAKE} page this cycle — ${shownMarks.map((e) => e.id).join(',')} not receipted, still owed`);
   const receipted = pageTaken ? [] : shownMarks;
   const owedLine = (status) => owedJournalLine({ key: owedKey, page: owedPage, cycle, pop: c.popId, slot: pageTaken ? 'repeat' : picked.slot, ids: receipted, status });

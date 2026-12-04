@@ -101,6 +101,7 @@ What every other citizen voice does (`lib/personaProvider.js` `citizenVoiceProvi
 
 ## Changelog
 
+- 2026-12-04 (engine-sheet) — `lib/magsIdentity.test.js` under his unlock: 36/36 pass — block order, each read failing to a note, Rule 3 drops (builder / build / model terms; Mike Paulson kept), page block nightly-only newest two with the Paulson sentence cut, the real character file 0 hits. Next: wire it into the narrator after C118's Pulse (Sat 12-05).
 - 2026-12-04 (engine-sheet) — `lib/magsIdentity.js` built (her identity for the world read and the narrator, Rule 3 guard on her page block), used by nothing yet; tests owed under his unlock.
 - 2026-12-04 (engine-sheet) — Builder: the read agent (pipeline.122's world read) can be Mags. Recorded with the sequencing; research-build to be told.
 - 2026-12-04 (engine-sheet) — Builder: "Yes" — her character file trued to the ledger: 56 (BirthYear 1986, sim year 2042), Sarah (POP-00595) in Jack London. Task 3 plan saved (`output/engine-sheet/2026-12-04-p100-task3/opus-plan-mags-narrator.md`).

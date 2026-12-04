@@ -981,6 +981,14 @@ This pass: 4 closed (pipeline.3, engine.3, infrastructure.1, infrastructure.2) �
 
 This pass: 1 rows — engine.353. (Prior passes are the dated `## S<N> Archive Pass` headers above — no hand-maintained recap.)
 
+## S803 Archive Pass (2026-12-04, engine-sheet) — post-S802 closures sweep
+
+1 `done-pending-archive` rows swept at session-end per the archive-sweep cadence ([[rollout-rules]] §6) (move the closed bulk off Open Work; verbose detail is correct here). Each entry preserves the original ROLLOUT description + close-note verbatim. Cluster: 1 pipeline.*.
+
+- **pipeline.113** [engine-sheet] — UNDOCKED: Nia and the pilots know the game. Closed 12-04: 13 flights read, all pass; spend carried to pipeline.125 **State at archive:** done-pending-archive. Pointer: [[../plans/2026-11-18-undocked-tells-its-nights-in-points]]
+
+This pass: 1 rows — pipeline.113. (Prior passes are the dated `## S<N> Archive Pass` headers above — no hand-maintained recap.)
+
 ## S798 Archive Pass (2026-12-01, research-build) — post-S797 closures sweep
 
 10 `done-pending-archive` rows swept at session-end per the archive-sweep cadence ([[rollout-rules]] §6) (move the closed bulk off Open Work; verbose detail is correct here). Each entry preserves the original ROLLOUT description + close-note verbatim. Cluster: 4 pipeline.* + 5 engine.* + 1 governance.*.

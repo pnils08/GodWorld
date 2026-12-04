@@ -33,7 +33,7 @@ pointers:
 
 - **Live:** A1–A5 and the bond moments (stages 80–89) and the spot pick's engine half (stage 90); the spot ask on since 2026-11-26 (`8cd4000bd`); the city view's day route built (`01b07a367`, research-build's page).
 - **C118, read 2026-12-04 off the beat dump:** 3,490 LifeHistory_Log rows; 490 carry PlaceId (323 BIZ, 73 HH, 94 PRG — every one resolves on its ledger); 800 carry WithPopId (all live rows, none self). Holes: 50 `Bond` lines ("became a real friend") with no WithPopId, 6 evening dinner lines with a `biz:` tag and no PlaceId (G-EC89).
-- **Acceptance 1, 2, 4: met** on the wired paths (holes above). **Acceptance 3 (every citizen's spot in the dump): not built** — Task 5 never cut; the pick lives on `Spot_Picks` instead. His call: build the dump, or amend Acceptance 3 to the `Spot_Picks` design.
+- **Acceptance 1, 2, 4: met** on the wired paths (holes above). **Acceptance 3: amended to the `Spot_Picks` design** (builder 2026-12-04); Task 5 dropped, not built.
 - **The spot ask has never fired (found 2026-12-04).** Three citizens owe it (POP-00859 named Northgate Kitchen C117; POP-01020 Telegraph Supper Club and POP-00266 OakTown Social, C118). `lib/spotPick.js` asks only at the citizen's *next* wake, and nothing brings that wake: the citizen wake draws from 1,066 people four times a day with no reserve for an owed ask (unlike the owed-event reserve, 6 a Cycle, and the show's, 3) — each of the three was woken once, on the naming day, and not since (`logs/citizen-wake.log`). A citizen comes round about once in 260 days. `Spot_Picks` has 0 rows. **Builder 2026-12-04 (verbatim): "A. A reserved turn"** — a citizen with an ask owed gets a reserved wake, as life events (6 a Cycle) and show pilots (3) do; 3 a Cycle, the figure put to him. **Live 2026-12-04** (the citizen wake runs from main): an Opus agent's cut (`d2470c434`, a worktree) + agy's read (`output/antigravity/2026-12-04-review-spot-reserve-diff.md`, SHIP-WITH-FIXES; each claim checked at the line by es): #1 a key not written as the POPID can never be asked — left out of the reserve; #2 a reserved spot wake that could not ask still receipts the mark (no re-draw loop in one Cycle; the ask stays owed); #3 the id carries the count of places named (a new place named the same Cycle is a new mark); #4 the doubled engine-rules run per wake and #5 the off-path pin by golden vector — recorded. Order: forced, show, owed, spot, draw. spotPick 24/0, wakePerception 266/1 (the 1 red before), 9 more suites that load the files pass, wakeHealthPerception's 3 red before. Read owed: the next wakes — the three owed (POP-00859, POP-00266, POP-01020) asked within C119's reserve; Spot_Picks rows.
 - **Not read:** the stage 84–90 C118 smoke lists in DEPLOY_HISTORY beyond these counts; the wake's day block on live.
 
@@ -74,7 +74,7 @@ pointers:
 | 2 | The builder's calls (§Open questions), put to him with the Task 1 numbers | builder | done — his calls 11-24–11-26 (changelog) |
 | 3 | Cut 1 = engine.214 8b, on its own row | es | folded into A1/A2 — LIVE stage 80 |
 | 4 | Cut 2: place id and met-person id on the line | es | done as A5 — LIVE stage 87 |
-| 5 | Cut 3: the spot readable outside the fire, in the beat dump | es | **not built** — the pick went to `Spot_Picks` (cut C); Acceptance 3 open, his call |
+| 5 | Cut 3: the spot readable outside the fire, in the beat dump | es | **dropped** (builder 2026-12-04: Acceptance 3 amended to `Spot_Picks`) |
 | 6 | Advisor, one external review of this plan after Task 1 folds in; diff review per cut; sandbox proof (rows read off the bench: lines with a place, each id resolving to a live row); PROD | es | done per cut (agy reads, benches, PROD stages 80–90) |
 | 7 | The page reads the places | rb (infrastructure.19) | the day route built 2026-11-25 (`01b07a367`); research-build's row |
 
@@ -82,7 +82,7 @@ pointers:
 
 1. A C-next line that names a venue names a business on `Business_Ledger`, and its row carries that `BIZ_ID`.
 2. A line with a contact carries the contact's POPID, and that POPID is a live row.
-3. Every citizen with a spot has it in the dump for the Cycle; the engine's pick and the dump agree for every POPID.
+3. ~~Every citizen with a spot has it in the dump for the Cycle; the engine's pick and the dump agree for every POPID.~~ Amended (builder 2026-12-04, "Amend to Spot_Picks"): a citizen's spot is the one they pick, appended to `Spot_Picks` and read back; no dump field is built.
 4. No line, column or dump field written here says what a citizen wants or feels.
 
 ## Reviews reconciled
@@ -284,6 +284,7 @@ Builder (verbatim, 2026-11-26): "Let's build it and see how it looks" · "We are
 
 ## Changelog
 
+- 2026-12-04 (engine-sheet) — Builder: "Amend to Spot_Picks" — Acceptance 3 is the citizen's own pick on `Spot_Picks`; the dump cut (Task 5) dropped. Left on the row: read the 3 owed asks at C119.
 - 2026-12-04 (engine-sheet) — The spot ask's reserved wake LIVE (3 a Cycle; agy SHIP-WITH-FIXES folded: key case, no re-draw loop, id per places named). Read: the three owed asked within C119.
 - 2026-12-04 (engine-sheet) — Builder: "A. A reserved turn" for the owed spot ask, 3 a Cycle. Build out to an Opus agent (worktree).
 - 2026-12-04 (engine-sheet) — Records trued (the builder: "fix the records"): task table to what is live; Acceptance 1/2/4 met on C118 with named holes, 3 not built; the spot ask has never fired — the next wake it waits for does not come (no reserve, ~1 in 260 days). Fix to him.

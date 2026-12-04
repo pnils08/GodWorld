@@ -27,7 +27,8 @@ const crypto = require('crypto');
 const ROOT = path.resolve(__dirname, '..');
 
 const DOORS = 3;
-const DOOR_TIMEOUT_MS = 90000;    // one door's model call; a hung door cannot hold the civic run (agy canvass #6)
+const DOOR_TIMEOUT_MS = 90000;    // one door's model call, retries included; a hung door cannot hold the civic run (agy canvass #6)
+const DOOR_DEADLINE_MS = 150000;  // one door whole — its reads, its page memory and its call: past it the door is not reached
 const LABEL = 'CANVASS';
 const GONE_RE = /deceased|archived|moved|traded/i;
 const CUSTODY_RE = /^(pending|held)$/i;   // beatSliceKit.js CUSTODY_STATES — a case that still holds someone
@@ -98,13 +99,22 @@ function drawDoors(residents, seed, n) {
 }
 // The doors she named: by POPID or by name (case and spacing aside). A name that matches no resident at home is
 // "could not be reached" — never why (a draw rule is not hers to see) — and the other doors go on.
+// One door per resident: a second name for someone already on the list is dropped (agy 2026-12-03 cut-2 #1 — the same
+// resident twice was voiced twice in parallel). Two residents of one name: the first by POPID; she can name the POPID.
 function namedDoors(people, residents) {
-  const want = (people || []).map(s).filter(Boolean).slice(0, DOORS);
+  const want = (people || []).map(s).filter(Boolean);
   const norm = (v) => low(v).replace(/\s+/g, ' ');
-  return want.map((w) => {
+  const plan = [], seen = new Set();
+  for (const w of want) {
+    if (plan.length >= DOORS) break;
     const hit = residents.find((r) => s(r.POPID).toUpperCase() === w.toUpperCase() || norm(r.Name) === norm(w));
-    return hit ? { resident: hit } : { asked: w };
-  });
+    if (hit && seen.has(s(hit.POPID).toUpperCase())) continue;
+    if (hit) seen.add(s(hit.POPID).toUpperCase());
+    else if (seen.has('?' + norm(w))) continue;
+    else seen.add('?' + norm(w));
+    plan.push(hit ? { resident: hit } : { asked: w });
+  }
+  return plan;
 }
 
 // Knock. o: { office, cycle, date, hood, ask, people?, c2p, knocked (Set of POPIDs), line (who is at the door), deps? }
@@ -125,15 +135,17 @@ async function knockDoors(o) {
     const doors = await Promise.all(plan.map(async (p) => {
       if (!p.resident) return { name: p.asked, reached: false };
       const popid = s(p.resident.POPID).toUpperCase(), name = s(p.resident.Name);
+      let timer;
       try {
-        const r = await v.voiceOne(pool, popid, o.ask, { cycle: o.cycle, record: false, dry: false, interviewMode: true,
-          ownWake: { question: o.ask, door: o.line }, daypart: LABEL, timeoutMs: DOOR_TIMEOUT_MS });
+        const late = new Promise((_, no) => { timer = setTimeout(() => no(new Error('no answer within ' + (o.deadlineMs || DOOR_DEADLINE_MS) / 1000 + ' s')), o.deadlineMs || DOOR_DEADLINE_MS); });
+        const r = await Promise.race([late, v.voiceOne(pool, popid, o.ask, { cycle: o.cycle, record: false, dry: false, interviewMode: true,
+          ownWake: { question: o.ask, door: o.line }, daypart: LABEL, timeoutMs: DOOR_TIMEOUT_MS })]);
         const answer = s(r.spoken != null ? r.spoken : r.text);
         if (!answer || r.abstain) return { popid, name, reached: false };
         return { popid, name, answer, entry: pool.find((c) => c.popId === popid), bondPairs: r.bondPairs || [] };
       } catch (e) {
         return { popid, name, reached: false, fault: e.message };
-      }
+      } finally { clearTimeout(timer); }
     }));
     return { doors };
   });
@@ -178,4 +190,4 @@ function knockedThisCycle(moveLedger, cycle) {
   return k;
 }
 
-module.exports = { DOORS, DOOR_TIMEOUT_MS, LABEL, simYear, awayFromHome, residentsAtHome, drawDoors, namedDoors, knockDoors, doorsText, commitDoors, knockedThisCycle };
+module.exports = { DOORS, DOOR_TIMEOUT_MS, DOOR_DEADLINE_MS, LABEL, simYear, awayFromHome, residentsAtHome, drawDoors, namedDoors, knockDoors, doorsText, commitDoors, knockedThisCycle };

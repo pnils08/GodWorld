@@ -152,25 +152,30 @@ async function readStdin() {
   return buf.trim();
 }
 
-// timeoutMs: the caller's limit on one call (a council door-knock passes one, so a hung door cannot hold the civic run);
-// none given = no limit, as every caller before had.
+// timeoutMs: the caller's limit on the whole call, its busy retries and their waits included (a council door-knock
+// passes one, so a hung door cannot hold the civic run); none given = no limit, as every caller before had.
 async function generate(system, user, maxTokens, temperature, model, timeoutMs) {
   const selectedModel = model || DEFAULT_MODEL;
   // A provider that is busy (429) or down (5xx) refuses before anything is generated, so a retry can double nothing.
   // 2026-11-22: llama-4-maverick flapped 503/429 upstream and four of four interviews were lost in one wake.
   const BUSY_WAITS_MS = [5000, 15000];
+  // one signal for every attempt (agy 2026-12-03 cut-2 #2: a fresh one per attempt let a door run three limits long)
+  const signal = timeoutMs ? AbortSignal.timeout(timeoutMs) : null;
+  const outOfTime = () => { const e = new Error('voice: no answer within ' + timeoutMs / 1000 + ' s'); e.name = 'TimeoutError'; return e; };
   let j;
   for (let attempt = 0; ; attempt++) {
+    if (signal && signal.aborted) throw outOfTime();
     const r = await fetch('https://openrouter.ai/api/v1/chat/completions', {
       method: 'POST',
-      ...(timeoutMs ? { signal: AbortSignal.timeout(timeoutMs) } : {}),
+      ...(signal ? { signal } : {}),
       headers: { Authorization: 'Bearer ' + process.env.OPENROUTER_API_KEY, 'Content-Type': 'application/json', 'HTTP-Referer': 'https://godworld.local' },
       body: JSON.stringify({ model: selectedModel, max_tokens: maxTokens,
         ...(/^deepseek\/deepseek-v4/.test(selectedModel) ? { reasoning: { enabled: false } } : {}), // builder 2026-10-12
         temperature: temperature == null ? 0.85 : temperature,
         messages: [{ role: 'system', content: system }, { role: 'user', content: user }] }),
     });
-    j = await r.json().catch(() => ({ error: { code: r.status, message: 'unreadable reply (HTTP ' + r.status + ')' } }));
+    // a body cut off by the caller's limit is the limit, never a busy provider to retry (agy 2026-12-03 cut-2 #2)
+    j = await r.json().catch((e) => { if (signal && signal.aborted) throw outOfTime(); return { error: { code: r.status, message: 'unreadable reply (HTTP ' + r.status + ')' } }; });
     const code = Number(j && j.error && j.error.code);
     if (!(code === 429 || code >= 500) || attempt >= BUSY_WAITS_MS.length) break;
     console.error('[voice] provider busy (' + code + ') — retry ' + (attempt + 1) + ' in ' + BUSY_WAITS_MS[attempt] / 1000 + 's');

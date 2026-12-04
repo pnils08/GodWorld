@@ -468,6 +468,10 @@ async function canvassMove(o, state, move, input) {
   let k;
   try { k = await o.doors.knock({ hood: v.accepted[0].payload.hood, ask: move.note, people }); }
   catch (e) { const r = { move, reason: 'canvass-unavailable(' + ((e && e.message) || e) + ')' }; state.rejected.push(r); return 'not filed: ' + r.reason; }
+  // every door failed on the voice's side (no resident chose anything): not a knock she made — nothing filed, and the
+  // once-a-wake mark is not spent (agy 2026-12-03 cut-2 #3). Nobody at home (k.none) is a knock, and is kept.
+  const doorsOf = k.doors || [];
+  if (doorsOf.length && doorsOf.every((x) => x.fault)) { const r = { move, reason: 'canvass-unavailable(no door could be reached: ' + doorsOf[0].fault + ')' }; state.rejected.push(r); return 'not filed: ' + r.reason; }
   state.canvass.push({ hood: v.accepted[0].payload.hood, ask: move.note, people, doors: k.doors || [], none: k.none || null });
   const answered = (k.doors || []).filter((x) => x.answer).map((x) => x.popid);
   if (answered.length) state.accepted.push({ type: 'canvass', payload: Object.assign({}, v.accepted[0].payload, { answered }) });

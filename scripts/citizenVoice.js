@@ -545,4 +545,4 @@ if (require.main === module) { installReadMemo(); (async () => {
 
 // pipeline.110 Task 11 cut 2: importable (agy canvass #7) — the CLI above runs only as the entry point.
 function clearRunCache() { RUN_CACHE.clear(); showNights = null; }
-module.exports = { voiceOne, wakeForInterview, recordSaid, withReadMemo, clearRunCache, DEFAULT_MODEL, WAKE_QUESTION_TOKENS };
+module.exports = { voiceOne, wakeForInterview, recordSaid, withReadMemo, clearRunCache, generate, DEFAULT_MODEL, WAKE_QUESTION_TOKENS };

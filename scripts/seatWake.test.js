@@ -598,6 +598,16 @@ test('canvass executor: every door failing on the voice\'s side files nothing an
   assert.equal(await ex2.exec('canvass', { neighborhood: 'East Oakland', ask: 'q' }), empty.none);
   assert.equal(ex2.state.accepted.length, 0, 'nobody answered: nothing filed');
   assert.equal(await ex2.exec('canvass', { neighborhood: 'East Oakland', ask: 'q' }), sw.CANVASSED);
+  // agy 2026-12-03 re-review #1: a voiced resident who faulted beside a name nobody answers to is still not her knock
+  const mixed = { doors: [{ popid: 'POP-00900', name: 'Ada Reyes', reached: false, fault: 'voice: provider down' }, { name: 'Nobody Here', reached: false }] };
+  const ex3 = sw.seatExecutor({ office: D5, gate: gate(), validate: civ.validateDatawakeMoves, readExec: async () => '', doors: doorsStub([], mixed) });
+  assert.match(await ex3.exec('canvass', { neighborhood: 'East Oakland', ask: 'q' }), /^not filed: canvass-unavailable/);
+  assert.equal(ex3.state.canvass.length, 0);
+  // every name unknown: she knocked and nobody she named answered — a knock
+  const unknown = { doors: [{ name: 'Nobody One', reached: false }, { name: 'Nobody Two', reached: false }] };
+  const ex4 = sw.seatExecutor({ office: D5, gate: gate(), validate: civ.validateDatawakeMoves, readExec: async () => '', doors: doorsStub([], unknown) });
+  assert.match(await ex4.exec('canvass', { neighborhood: 'East Oakland', ask: 'q' }), /Nobody One: could not be reached/);
+  assert.equal(ex4.state.canvass.length, 1);
 });
 
 test('runSeatDatawake with the knock on: --no-write hears the doors and records no resident; a saved wake records them after it lands', async () => workspace(async (root) => {

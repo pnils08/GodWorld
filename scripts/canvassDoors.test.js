@@ -58,6 +58,8 @@ test('the doors she names: by POPID or name; one door per resident; a name nobod
   // agy 2026-12-03 cut-2 #1: the same resident twice, by POPID and by name, is one door; the free slot goes to the next name
   const twice = cd.namedDoors(['POP-00100', 'Ada Reyes', 'Kit Retired'], at);
   assert.deepEqual(twice.map((p) => p.resident.POPID), ['POP-00100', 'POP-00110']);
+  // a repeated unknown name is one unreached door, not two
+  assert.deepEqual(cd.namedDoors(['Nobody Here', 'nobody  here', 'Ada Reyes'], at).map((p) => p.asked || p.resident.POPID), ['Nobody Here', 'POP-00100']);
 });
 
 function voiceKit(log, answers) {

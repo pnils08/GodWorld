@@ -29,7 +29,7 @@ pointers:
 | 2 | Options put to the builder, each with its price a night and what a night would look like | builder | done 2026-12-04 (§Builder rulings on the deep review) |
 | 3 | Carried from pipeline.113's open calls: which number the board ranks by; a longer night or more nights in the chair; points in a pilot's life lines and the bets | builder | board and night shape ruled 2026-12-04 (below); life lines and bets wait on the deep review |
 | 1a | Deep review (builder 2026-12-04) — done: `output/engine-sheet/2026-12-04-p125-review/review.md`, agy folded.: the show end to end — draw, flight, board, sidecars, Nia, and where a night lands in the sim (life lines, bets, dials, usage) — so the sim knows how to absorb it. Opus agent's read, then one agy review | es | done |
-| 4 | Build his pick; one agy review; read the first nights against the budget | es | build plan written (`output/engine-sheet/2026-12-04-p125-review/build-plan.md`: C1–C5, E1, S1–S3); agy review out |
+| 4 | Build his pick; one agy review; read the first nights against the budget | es | build plan (`output/engine-sheet/2026-12-04-p125-review/build-plan.md`: C1–C5, E1, S1–S3); agy folded; building |
 
 ## Builder rulings (2026-12-04, verbatim)
 
@@ -63,6 +63,7 @@ pointers:
 
 ## Changelog
 
+- 2026-12-04 (engine-sheet) — agy's build-plan read: 7 of 7 real, folded (build plan §agy review folded). Builder: "Approve the fix" — sold-the-haul on trading credits only, belt line reworded to "the night paid", held-when-selling retired. Next: build C1 (dials), then C2, C3, C4, C5; E1 to the sandbox when it is free.
 - 2026-12-04 (engine-sheet) — Builder: "Approve the set" — the pilot life lines (four new, three kept on conditions, four neutral, one retired; texts in the build plan §Switches). Board preview on game points shown; the back-score go waits on C5's dry diff.
 - 2026-12-04 (engine-sheet) — Build plan (Opus Plan agent, advisor points folded): 5 node cuts, 1 engine cut, 3 switches; F-scope 14 IN / 12 OUT; no builder question, two touchpoints (pilot-line texts + ECL write; back-score dry diff). agy review out.
 - 2026-12-04 (engine-sheet) — Correction put to the builder: no slip-free week exists at the switch; builder: settle the straddling slips on the old scale. Two a night waits for cast 6.

@@ -194,6 +194,11 @@ Pilot rows proposed for the S1 read (source rows `undockedEclPool.js:44-53`):
 - Kept as listed above; "did not take the cheap shot…" retired (Active no).
 The ECL write itself runs at S1, after E1 is on PROD (approved set, dry run, read back).
 
+**Builder 2026-12-04, after agy B4: "Approve the fix"** — supersedes the kept credit rows above:
+- "sold the haul and then watched the tank price sit down on them" → `pilotcredits>0;pilotcontracts=0` (credits with no contract come from trading fills).
+- "the belt paid and the chair still felt like a job" → reworded "the night paid and the chair still felt like a job", `pilotcredits>0`.
+- "held when selling would have been easier and did not explain it to anyone" → retired (Active no).
+
 ## agy review folded (2026-12-04, es)
 
 `output/antigravity/2026-12-04-review-p125-build-plan.md` — BUILD-WITH-CHANGES, 7 findings; each checked by es, all real. These override the cut text above where they differ.

@@ -21,6 +21,8 @@ q() { grep -v "injected env"; }
 say() { echo "[$(date +%H:%M:%S) +$(( ($(date +%s) - T0) / 60 ))m] $*" | tee -a "$LOG"; }
 forcenote() { [ $FORCE_SET -eq 1 ] && say "NOTE: checkpointForce may still be 1 on the shared bench — a sync from live resets it (if a resume may be pending, clear the checkpoint first: node $O/2026-11-05-e330-bench.js clearcp)"; return 0; }
 halt() { say "HALT: $1"; forcenote; say "bench left as is for diagnosis; restore with: node scripts/syncSandboxFromLive.js $B --apply"; exit "${2:-2}"; }
+# a halt with a resume possibly pending: no sync advice (a sync under a pending resume lands the payload on a fresh sheet)
+halt_pending() { say "HALT: $1"; say "bench left as is; checkpointForce may still be 1 — after the checkpoint is cleared, a sync from live resets both"; exit 2; }
 cc() { node $D/read.js cycle 2>&1 | q | tail -1; }
 # a failure whose evidence is already in snaps/ and logs/ and with no resume pending: put the shared bench back to live, then stop
 halt_sync() { say "FAIL: $1 — evidence kept in snaps/ and logs/; syncing the bench back to live before stopping"
@@ -81,7 +83,7 @@ waitresume() {  # <label> — cycleCount = N+1 AND the Phase11-CheckpointResumed
   say "  fire $1 checkpointed (gen $GEN); waiting for the resume trigger (up to 8 min)"
   o=$(node $D/read.js resumed $(( FIRED_FROM + 1 )) "$GEN" 480 2>&1); rc=$?; echo "$o" > "$L/resume-$1.out"
   say "  $(echo "$o" | q | tail -1)"
-  [ $rc -eq 0 ] || halt "fire $1: checkpointed, not resumed (rc=$rc, logs/resume-$1.out). A resume may still be pending: do NOT sync yet — clear the checkpoint first (node $O/2026-11-05-e330-bench.js clearcp), then sync from live"
+  [ $rc -eq 0 ] || halt_pending "fire $1: checkpointed, not resumed (rc=$rc, logs/resume-$1.out). A resume may still be pending: do NOT sync yet — clear the checkpoint first (node $O/2026-11-05-e330-bench.js clearcp), then sync from live"
   sleep 10
 }
 
@@ -144,7 +146,8 @@ node $D/read.js compare forced-0 forced-1 $CL-0 $CL-1 > "$L/compare.out" 2>&1; r
 q < "$L/compare.out" | head -80 | sed 's/^/  /' | tee -a "$LOG"
 VERDICT=$(grep '^GEC101:' "$L/compare.out")
 SAVE=$(grep -o '"saveMs": [0-9]*' "$L/fire-forced.out" | head -1 | grep -o '[0-9]*$')
-[ $rc -eq 0 ] || halt_sync "compare rc=$rc (1 = FAIL, 3 = outputs differ and live's Simulation_Ledger drifted between the two syncs) — logs/compare.out"
+say "  verdict line: ${VERDICT:-none}"
+[ $rc -eq 0 ] || halt_sync "compare rc=$rc (1 = FAIL, 3 = outputs differ and live's Simulation_Ledger drifted between the two syncs) — logs/compare.out; saveMs ${SAVE:-unread}; ${VERDICT:-no GEC101 line (compare crashed? logs/compare.out)}"
 
 say "== CLOSE: sync the bench back from live"
 sync_ final

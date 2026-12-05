@@ -127,17 +127,22 @@ function compare(load, labels, fireOuts) {
     ' of ' + K1.lhNew.length + ', ' + bK.offLedgerRows + ' off-ledger)');
   bF.examples.forEach(x => say('    BLANK forced ' + JSON.stringify(x)));
   const rF = relocations(F1), rK = relocations(K1);
-  const rBad = rF.filter(x => !x.dest || x.hood !== x.dest);
   const rKbyK = {}; rK.forEach(x => { rKbyK[x.k] = x; });
   const rMismatchClean = rF.filter(x => !rKbyK[x.k] || rKbyK[x.k].pop !== x.pop || rKbyK[x.k].hood !== x.hood);
+  // FAIL only on what the fix owns: a blank hood, or a hood that differs from the unbroken fire's same row.
+  // An unparsed text, or a hood that differs from the text in BOTH arms, is the writer's, not the resume's — a note.
+  const rBad = rF.filter(x => !x.hood || rMismatchClean.indexOf(x) >= 0);
+  const rUnparsed = rF.filter(x => !x.dest), rTextBoth = rF.filter(x => x.dest && x.hood && x.hood !== x.dest && rMismatchClean.indexOf(x) < 0);
+  if (rUnparsed.length) notes.push(rUnparsed.length + ' Relocation row(s) whose text is not "moved from X to Y" — destination not read');
+  if (rTextBoth.length) notes.push(rTextBoth.length + ' Relocation row(s) whose hood differs from the text\'s destination in BOTH arms (writer, not resume): ' + rTextBoth.slice(0, 3).map(x => x.pop + ' to ' + x.dest + ' got ' + x.hood).join(', '));
   let relocVerdict;
   if (!rF.length) { relocVerdict = 'UNOBSERVED (no Relocation rows this fire)'; notes.push('no Relocation life line drew in the forced arm — the destination-hood check is unobserved'); }
-  else if (rBad.length) { relocVerdict = 'FAIL'; forcedFails.push(rBad.length + ' of ' + rF.length + ' Relocation rows do not carry the destination hood'); }
+  else if (rBad.length) { relocVerdict = 'FAIL'; forcedFails.push(rBad.length + ' of ' + rF.length + ' Relocation rows blank or unlike the unbroken fire\'s hood'); }
   else relocVerdict = 'PASS';
-  say('  Relocation rows: ' + relocVerdict + ' — forced ' + rF.length + ' (' + (rF.length - rBad.length) + ' carry the destination hood), clean ' + rK.length +
+  say('  Relocation rows: ' + relocVerdict + ' — forced ' + rF.length + ' (' + rF.filter(x => x.dest && x.hood === x.dest).length + ' carry the destination hood), clean ' + rK.length +
     ' (' + rK.filter(x => x.dest && x.hood === x.dest).length + ' carry it); forced vs clean same POPID+hood ' + (rF.length - rMismatchClean.length) + '/' + rF.length);
   rF.slice(0, 4).forEach(x => say('    #' + x.k + ' ' + x.pop + ' to ' + x.dest + ' → forced "' + x.hood + '" / clean "' + (rKbyK[x.k] ? rKbyK[x.k].hood : '-') + '"'));
-  rBad.slice(0, 6).forEach(x => say('    RELOC-BAD #' + x.k + ' ' + x.pop + ' to ' + x.dest + ' got "' + x.hood + '"'));
+  rBad.slice(0, 6).forEach(x => say('    RELOC-BAD #' + x.k + ' ' + x.pop + ' to ' + x.dest + ' got "' + x.hood + '" (clean "' + (rKbyK[x.k] ? rKbyK[x.k].hood : '-') + '")'));
   say('  FORCED: ' + (forcedFails.length ? 'FAIL — ' + forcedFails.join('; ') : 'PASS'));
 
   // ---- 2. ARM VS ARM

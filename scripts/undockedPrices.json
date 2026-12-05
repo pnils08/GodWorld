@@ -1,8 +1,8 @@
 {
   "unit": "USD per 1M tokens",
-  "asOf": "2026-10-30",
-  "source": "OpenRouter list price for claude-haiku-5.5 as recorded 2026-10-30 in scripts/undockedEpisode.js (research.31, the old fixed formula). Carried from that runner constant, NOT re-read from the live list: the live read (GET https://openrouter.ai/api/v1/models) was refused by the spend-guard hook on 2026-12-04. Refresh in/out/cacheRead from the live list at the next spend unlock. A model absent here prices to costUsd null; a model with no cacheRead prices from in/out with cacheUnpriced true.",
+  "asOf": "2026-12-05",
+  "source": "OpenRouter live price list (GET https://openrouter.ai/api/v1/models), read 2026-12-05 01:10 CST: claude-haiku-5.5 prompt 0.10, completion 0.50, input_cache_read 0.01 per M. Not modelled: cache writes (0.125 per M; pi-ai counts them inside input at 0.10, so a night's first cached prefix reads a little low) and the over-100k-prompt-tokens tier (5x; a pilot call's prompt runs ~16k-30k). A model absent here prices to costUsd null; a model with no cacheRead prices from in/out with cacheUnpriced true.",
   "models": {
-    "anthropic/claude-haiku-5.5": { "in": 0.100, "out": 0.500 }
+    "anthropic/claude-haiku-5.5": { "in": 0.100, "out": 0.500, "cacheRead": 0.010 }
   }
 }

@@ -1,0 +1,29 @@
+pipeline.129 Task 4 — smoke of the real runner main() against the fake client.
+Not run: the spend guard blocks any run (or load) of the runner, because it
+reads the OpenRouter key and passes it into the child's env. The fake never
+reads the key and makes no network call. It needs the spend unlock. Run it
+outside 20:15-21:45, because the runner lock is the live
+output/spacemolt-show/episodes/.runner.lock. From the repo root:
+
+  T=output/engine-sheet/2026-12-05-p129/task4
+  # The runner's preflight only checks that this file exists (a permission rule
+  # stopped the build agent writing credentials files):
+  mkdir -p $T/fake-commander/sessions/p129-smoke && echo '{}' > $T/fake-commander/sessions/p129-smoke/credentials.json
+  # A: a jump still in flight 58 s after SIGINT -> handoff saved ~61 s after the window
+  INFLIGHT_MS=58000 HANDOFF_FILE=/tmp/p129-a.txt node scripts/undockedEpisode.js \
+    --session p129-smoke --mission-file $T/smoke-mission.txt --minutes 0.05 \
+    --commander $T/fake-commander --out-dir /tmp/p129-smoke-out
+  # B: idle stop, then the window fires mid-shutdown -> one SIGINT, stopReason pilot-stopped, saved
+  IDLE_TURNS_N=15 INFLIGHT_MS=5000 HANDOFF_FILE=/tmp/p129-b.txt node scripts/undockedEpisode.js \
+    --session p129-smoke --mission-file $T/smoke-mission.txt --minutes 0.05 \
+    --commander $T/fake-commander --out-dir /tmp/p129-smoke-out
+
+Pass:
+- The "[episode] done" line shows exit 0.
+- In the sidecar (/tmp/p129-smoke-out/*.json): handoffSaved true and killedAfterGrace false.
+- shutdownMs is about 61000 (A) and about 8000 (B).
+- stopReason is window (A) and pilot-stopped (B).
+- /tmp/p129-a.txt and /tmp/p129-b.txt exist.
+
+Under HEAD (15 s grace), A ends with exit null (SIGKILL), and B ends with
+exit 1 (the second SIGINT is the client's force quit). Both lose the handoff.

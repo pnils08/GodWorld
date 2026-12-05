@@ -149,4 +149,32 @@ ok('p129: no cycle given = no cut (the board as before)', () => {
   assert.deepStrictEqual(rows.week, {});
 });
 
+// pipeline.130: --if-behind recounts only when the sidecar's cut is not the world's cycle.
+const { boardBehind, runHolding } = require('./undockedStandings');
+
+ok('p130: behind = no sidecar, no cut on file, or a cut that is not the world cycle', () => {
+  assert.strictEqual(boardBehind(null, 119), true);
+  assert.strictEqual(boardBehind({ v: 'UNDOCKED-STANDINGS/2' }, 119), true);
+  assert.strictEqual(boardBehind({ airedThrough: 118 }, 119), true);
+  assert.strictEqual(boardBehind({ airedThrough: 120 }, 119), true);
+  assert.strictEqual(boardBehind({ airedThrough: 119 }, 119), false);
+  assert.strictEqual(boardBehind({ airedThrough: '119' }, 119), false);
+});
+
+ok('p130: the nightly run holds only with a live pid in its lock', () => {
+  const fs = require('fs'), os = require('os'), path = require('path');
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'p130-'));
+  const lock = path.join(dir, '.orchestrator.lock');
+  try {
+    assert.strictEqual(runHolding(lock), false);
+    fs.writeFileSync(lock, String(process.pid));
+    assert.strictEqual(runHolding(lock), true);
+    fs.writeFileSync(lock, '2147483646');
+    assert.strictEqual(runHolding(lock), false);
+    fs.writeFileSync(lock, 'not a pid');
+    assert.strictEqual(runHolding(lock), false);
+    assert.ok(fs.existsSync(lock), 'the watcher never clears the run\'s lock');
+  } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+});
+
 console.log('undockedStandings: ok (' + n + ')');

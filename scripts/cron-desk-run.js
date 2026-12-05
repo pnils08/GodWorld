@@ -572,7 +572,7 @@ function collectQuoteAsks(lane, persona, story, angleArt) {
         ownLife: interviewContract.isOwnLifePacket(inputPacket),
         ...(ownWake ? { ownWake } : {}) } : {}),
       ...(ACTIVE_WAKE_PACKAGE ? { model: wakePackages.routeFor(ACTIVE_WAKE_PACKAGE, 'report').model } : {}),
-      record: !NO_GATE, maxTokens: PACKET_ACTIVE ? 420 : 200 });
+      record: !NO_GATE, maxTokens: PACKET_ACTIVE ? 800 : 200 });
   };
   if (story) {
     const targetPops = PACKET_ACTIVE && angleArt && angleArt.angleRead &&

@@ -301,7 +301,7 @@ INIT-008, INIT-013: Status proposed, ImplementationPhase `stalled` (C117 Sunday 
 ### G-EC98 — the work reflection's 340-token cap cuts replies mid-sentence, 2026-12-04 [mechanical] [fixed 12-04, infrastructure.21]
 - `scripts/cron-work-wake.js:446` `max_tokens: 340`, no finish-reason check. Live reflections on DeepSeek 0731 end mid-sentence ("And on San Antonio—it's climbing, not collapsing. The"); the V4.1 dry run of Varek did the same ("You can't"). The citizen wake fixed the same cap in pipeline.124 (260 → 400). research-build, infrastructure.21 dry run. Fixed 12-04 on the builder's word ("widen the cap on the reflections, allow them to get their message out"): 800, a log line on a length stop, and one naming the provider when a reply ends unfinished under the cap (two dry runs did, 16 later calls across 12 providers did not).
 
-### G-EC99 — interview answers fail the format check on the field name, 2026-12-04 [mechanical] [note]
+### G-EC99 — interview answers fail the format check on the field name, 2026-12-04 [mechanical] [fixed 12-04, infrastructure.21]
 - 24 of 104 C115–C118 interview packets carry `contract-invalid: … answer must be quote|abstain` (23) or the 80-word cap: the model writes its words into `answer` instead of setting `answer` to "quote" and the words beside it. Tanya Cruz live C118: 4 of 4 lost. Same slip on V4.1 (dry run 12-04: 1 of 4, Paulson). Validator `newsroomInterviewContract.js`; prompt `citizenVoice.js` non-woke branch. research-build, infrastructure.21 dry run.
 
 ## LEG: /city-hall (G-R)

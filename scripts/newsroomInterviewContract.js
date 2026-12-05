@@ -80,7 +80,7 @@ function parseJsonObject(value) {
 function extractSpoken(value) {
   const raw = String(value == null ? '' : value);
   let obj = null;
-  try { obj = parseJsonObject(raw); } catch (e) { obj = null; }
+  try { obj = normalizeEnvelope(parseJsonObject(raw)); } catch (e) { obj = null; }
   // 2026-11-16: an envelope can arrive without its `answer` key — C116, cp-POP-00643-c116-PRESS-mon stored the whole
   // object (quote, fact_ids, basis, unverifiedLead, abstain_reason) as the citizen's words. The envelope's own keys
   // mark it: a `quote` is the answer; an envelope with no quote is an abstention. Plain JSON-free prose still passes.
@@ -109,12 +109,12 @@ function prepareInterviewPacket(packet) {
     ? 'Return abstain. This citizen is not eligible for this interview path.'
     : livedEvidence
       ? 'Speak as yourself — your job, your block, the named people you actually know. The Packet fact is this cycle\'s city news, not a report to grade. Do not invent a named person, place, number, or official act. If you have nothing true, abstain.'
-      : 'Speak as yourself from your job and your block. One to three first-person sentences. The Packet fact is city news you heard about, not a spreadsheet. Name only people and places already in your life or the Packet. No invented bakery, bar, or official. Use basis direct-reaction.';
+      : 'Speak as yourself from your job and your block. One to four first-person sentences, 80 words at most. The Packet fact is city news you heard about, not a spreadsheet. Name only people and places already in your life or the Packet. No invented bakery, bar, or official. Use basis direct-reaction.';
   out.output = {
     contract: CONTRACT,
     format: 'json-only',
     schema: {
-      answer: 'quote|abstain',
+      answer: 'the word quote or the word abstain, nothing else — what you say goes in quote',   // infrastructure.21 Fix C
       quote: 'your exact first-person response; null on abstain',
       fact_ids: ['one or more supplied fact ids that prompted the response'],
       basis: livedEvidence ? 'lived-context|direct-reaction|null' : 'direct-reaction|null',
@@ -210,9 +210,32 @@ function directReactionIssues(quote) {
   return issues;
 }
 
+// infrastructure.21 (builder 2026-12-04: "the option that saves the most"; diagnosis
+// output/research-build/2026-12-04-interview-contract-diagnosis.md, agy B1 folded): the envelope's shape is repaired
+// before it is read, never its words. 23 of 41 C115–C118 rejections were the citizen's words in `answer`; 5 were a
+// lead as one string. Words in `answer` move to `quote` only when there is no quote and no abstain reason, and not
+// when they read as a refusal or as JSON — a refusal is an abstention.
+const REFUSAL = /^(?:no comment|i['’]?d rather not|i (?:cannot|can['’]?t|won['’]?t|will not|decline to|refuse to) (?:comment|answer|speak|say)|abstain\b)/i;
+function normalizeEnvelope(obj) {
+  if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return obj;
+  const o = Object.assign({}, obj);
+  if (typeof o.answer === 'string' && /^\s*(quote|abstain)\s*$/i.test(o.answer)) o.answer = o.answer.trim().toLowerCase();
+  const hasQuote = typeof o.quote === 'string' && o.quote.trim().length > 0;
+  const words = typeof o.answer === 'string' ? o.answer.trim() : '';
+  if (words && o.answer !== 'quote' && o.answer !== 'abstain' && !hasQuote && o.abstain_reason == null && !/^[[{]/.test(words)) {
+    if (REFUSAL.test(words)) { o.answer = 'abstain'; o.quote = null; o.abstain_reason = 'other'; }
+    else { o.quote = words; o.answer = 'quote'; }
+  } else if (typeof o.answer === 'undefined' && hasQuote) o.answer = 'quote';
+  if (typeof o.unverifiedLead === 'string') {
+    const lead = o.unverifiedLead.trim();
+    o.unverifiedLead = lead && !/^(?:none|null|n\/a|na)$/i.test(lead) ? [lead] : null;
+  }
+  return o;
+}
+
 function validateInterviewOutput(value, input) {
   if (!isInterviewPacket(input)) throw new Error('missing ' + CONTRACT + ' Packet');
-  const out = parseJsonObject(value);
+  const out = normalizeEnvelope(parseJsonObject(value));
   const errors = [];
   if (!['quote', 'abstain'].includes(out.answer)) errors.push('answer must be quote|abstain');
   if (!Array.isArray(out.fact_ids)) errors.push('fact_ids must be an array');
@@ -225,7 +248,7 @@ function validateInterviewOutput(value, input) {
     if (!knownIds.has(id)) errors.push('fact_ids contains an unknown id');
     else if (!factIds.includes(id)) factIds.push(id);
   }
-  const quote = clean(out.quote, 1400);
+  const quote = clean(out.quote, 4000);   // infrastructure.21 (agy F5): room for the 800-token answer whole — 1400 clipped mid-word, silently
   if (out.answer === 'quote') {
     if (input.limits && input.limits.quoteEligible === false) errors.push('citizen is not quote eligible');
     if (!quote || quote.split(/\s+/).length < 4) errors.push('quote must contain an authored response');
@@ -234,7 +257,10 @@ function validateInterviewOutput(value, input) {
     if (out.basis === 'lived-context' && !hasLivedEvidence(input)) {
       errors.push('lived-context basis requires addressable story-linked evidence');
     }
-    if (out.basis === 'direct-reaction') errors.push(...directReactionIssues(quote));
+    // infrastructure.21 Fix B (builder 2026-12-04): the short-reaction bound is the no-evidence mode (ADR-0017:88-93),
+    // not the label — a citizen with story-linked evidence answers under lived-context's boundary whichever label the
+    // model picks (C118 Tanya Cruz lost 4 of 4 correct envelopes to the 80-word rule).
+    if (out.basis === 'direct-reaction' && !hasLivedEvidence(input)) errors.push(...directReactionIssues(quote));
     const lower = quote.toLowerCase();
     if (LEGACY_LATTICE.some(line => lower.includes(line.toLowerCase()))) {
       errors.push('legacy backend lattice text is not citizen speech');
@@ -270,7 +296,7 @@ function citizenEvidenceGuard(livedContextAllowed, ownLife) {
     ? 'The question is the reporter\'s own; your life is above. Answer as yourself from it, one to three first-person sentences. If the question assumes something that has not happened to you, say so plainly. Do not invent a named person, place, number, or official act. Set basis to direct-reaction.'
     : livedContextAllowed
     ? 'The Packet supplies addressable story-linked lived evidence, so you may use the matching simulated-life context above.'
-    : 'The Packet does not supply story-linked lived evidence. Speak as yourself anyway — your job, your block, the named people already in your life. One to three first-person sentences. The Packet fact is city news, not a spreadsheet. Do not invent a person, bakery, bar, or official act. Set basis to direct-reaction.';
+    : 'The Packet does not supply story-linked lived evidence. Speak as yourself anyway — your job, your block, the named people already in your life. One to four first-person sentences, 80 words at most. The Packet fact is city news, not a spreadsheet. Do not invent a person, bakery, bar, or official act. Set basis to direct-reaction.';
   return '\n\nINTERVIEW MODE: Return ONLY the JSON. This is a conversation on the street, not an analysis. ' + grounding + ' The quote field is what you actually say and will be preserved exactly. Never mention packets, data, records, prompts, or systems.';
 }
 

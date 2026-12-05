@@ -84,7 +84,32 @@ function installReadMemo() {
     })().catch((e) => { objMemo.delete(tab); throw e; }));
     return objMemo.get(tab);
   };
-  return () => { sheets.getRawSheetData = keepRaw; sheets.getSheetAsObjects = keepObj; memoOn = false; };
+  // infrastructure.21 (agy 2026-12-04 B2): a run does write a tab it reads — ensurePagePointer_ (lib/citizenPage.js)
+  // writes a citizen's page pointer to Simulation_Ledger and reads it back to verify. The memo answered that read with
+  // the copy from before the write, so every citizen without a pointer failed "write verify" and the answer already
+  // spoken was thrown away (29 in C117–C118). A write drops that tab from both memos; the next read is fresh.
+  const tabOf = (range) => String(range || '').split('!')[0].replace(/^'|'$/g, '');
+  const forget = (tab) => { if (tab) { memo.delete(tab); objMemo.delete(tab); } };
+  const keepW = {};
+  const wrap = (name, tabFrom) => {
+    if (typeof sheets[name] !== 'function') return;
+    keepW[name] = sheets[name];
+    sheets[name] = async function (...a) {
+      try { return await keepW[name].apply(sheets, a); } finally { for (const t of tabFrom(a)) forget(t); }
+    };
+  };
+  wrap('updateRange', (a) => [tabOf(a[0])]);
+  wrap('appendRows', (a) => [a[0]]);
+  wrap('appendRowsDetailed', (a) => [a[0]]);
+  wrap('updateRangeByPosition', (a) => [a[0]]);
+  wrap('updateCell', (a) => [a[0]]);
+  wrap('updateRowFields', (a) => [a[0]]);
+  wrap('batchUpdate', (a) => (Array.isArray(a[0]) ? a[0] : []).map((u) => tabOf(u && u.range)));
+  return () => {
+    sheets.getRawSheetData = keepRaw; sheets.getSheetAsObjects = keepObj;
+    for (const name of Object.keys(keepW)) sheets[name] = keepW[name];
+    memoOn = false;
+  };
 }
 async function withReadMemo(fn) {
   const restore = installReadMemo();

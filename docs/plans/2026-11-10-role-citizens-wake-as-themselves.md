@@ -306,6 +306,7 @@ Corrections to the fill above: `ask_worker` = 15 workers + Gridiron. Her days ad
 
 ## Changelog
 
+- 2026-12-04 (engine-sheet) — research-build: the interview-contract and citizen-voice suites, and any door-knock suite that loads them, may be red against `a2ee22607` + `61fe46d1e` (480, answer wording, 80-word rule, 1400 clip) — expected, theirs to fix at the next unlock; not a door-knock defect. A red door-knock suite before then is read against this line first.
 - 2026-12-04 (engine-sheet) — research-build raised the interview answer room the door-knock uses (`WAKE_QUESTION_TOKENS` 340 → 480, `61fe46d1e`; read-memo, envelope and bound fixes `a2ee22607`) before Sunday's trial, on es's word, so the no-write door-knock trial proves the live setting. Door limits unchanged (90 s a call, 150 s a door).
 - 2026-12-04 (engine-sheet) — Builder, on what runs Sun 12-06 after the C119 directive read: "Trial 2 + door-knock" — D5 trial 2 (no-write), then one no-write door-knock trial; both paid calls, nothing saved. The spend for these two is his word.
 - 2026-12-04 (engine-sheet) — Builder: a refused knock uses a turn for now; the new vote (civic.51's floor) goes on after the C119 fire.

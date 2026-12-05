@@ -56,8 +56,22 @@ const OWED_RES = arg('owed-reserve', null) != null ? Math.max(0, Number(arg('owe
 const OWED_JOURNAL = path.join(__dirname, '..', 'logs', 'citizen-wake-owed.jsonl'); // owed receipts, append-only, two-phase
 // pipeline.95 — an UNDOCKED pilot's wake carries their show record, and a pilot who flew is owed one wake a Cycle from its
 // own reserve (builder 2026-10-30). One switch for both; --show-reserve=N overrides the reserve (the dry replay).
+// pipeline.125 C4: with no override the reserve follows the show's dials — undockedShowReserve, or the cast
+// (undockedCastN) when that is 0 — read in the wake itself (showReserve below); SHOW_RESERVE is the fallback.
 const SHOW_WAKE = showRecord.ON;
-const SHOW_RES = !SHOW_WAKE ? 0 : arg('show-reserve', null) != null ? Math.max(0, Number(arg('show-reserve')) || 0) : SHOW_RESERVE;
+const SHOW_RES_ARG = !SHOW_WAKE ? 0 : arg('show-reserve', null) != null ? Math.max(0, Number(arg('show-reserve')) || 0) : null;
+// The show's reserve this wake: the override, else the dials, else the library constant. Any dial read failure
+// (sheet unreadable or a malformed cell) falls back with a loud line — a bad show dial never stops a citizen wake.
+async function showReserve() {
+  if (SHOW_RES_ARG != null) return SHOW_RES_ARG;
+  try {
+    const d = await require('./undockedDials').read({ log: (m) => logLine('show dials: ' + m) });
+    return require('./undockedDials').showReserveFrom(d);
+  } catch (e) {
+    logLine('SHOW DIALS UNREADABLE — show reserve falls back to ' + SHOW_RESERVE + ': ' + (e && e.message || e));
+    return SHOW_RESERVE;
+  }
+}
 // engine.356 cut C (builder 2026-12-04: "A. A reserved turn") — a citizen owed the spot ask holds one of its own reserved
 // wakes a Cycle. Off with the ask, as spotPick.prepare is: no ask file = no reserve. --spot-reserve=N overrides it.
 const SPOT_RES = !fs.existsSync(spotPick.ASK_FILE) ? 0 : arg('spot-reserve', null) != null ? Math.max(0, Number(arg('spot-reserve')) || 0) : SPOT_RESERVE;
@@ -288,7 +302,7 @@ async function fileNextChapter(c, cycle, question, parsed, dry) {
   // pipeline.93 — with owed on, one live wake runs at a time: the lock is held to exit, and an overlapping live
   // wake does not run (it could take the owed citizen's page key first — codex round 4).
   const owedRes = OWED_RES;
-  const showRes = SHOW_RES; // pipeline.95 — the pilots' reserve shares the journal and the lock
+  const showRes = await showReserve(); // pipeline.95 — the pilots' reserve shares the journal and the lock (pipeline.125: from the dials)
   const spotRes = SPOT_RES; // engine.356 cut C — so does the spot ask's
   const journalOn = owedRes > 0 || showRes > 0 || spotRes > 0;
   let release = null;

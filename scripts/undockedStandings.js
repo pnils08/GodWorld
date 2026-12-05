@@ -199,8 +199,11 @@ async function main() {
   console.log('[standings] ' + TAB + ' updated + verified (' + rows.length + ' rows)');
 
   // Sidecar for the slice builders (same data, local file, no sheet read).
+  // Written whole (temp + rename, pipeline.125 C4): a two-pilot night ends near
+  // the 21:30 wake, which reads this file (undockedShowRecord) — never a torn one.
   fs.mkdirSync(path.dirname(SIDECAR), { recursive: true });
-  fs.writeFileSync(SIDECAR, JSON.stringify({
+  const tmp = SIDECAR + '.tmp';
+  fs.writeFileSync(tmp, JSON.stringify({
     v: 'UNDOCKED-STANDINGS/2',
     computedAt: new Date().toISOString(),
     rows: rows.map(r => ({
@@ -210,6 +213,7 @@ async function main() {
       CyclesLed: r[10], CurrentStreak: r[11], PointsPending: rows.pending[r[1]] || 0,
     })),
   }, null, 2) + '\n');
+  fs.renameSync(tmp, SIDECAR);
   console.log('[standings] sidecar written: ' + path.relative(path.join(__dirname, '..'), SIDECAR));
 }
 

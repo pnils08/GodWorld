@@ -383,6 +383,12 @@ function assemble(episode, byCategory, captains, account, before, opts) {
   const captainsOut = (captains || []).filter(function (e) {
     return !inWindow(entryTime(e), episode.startedAt, episode.endedAt);
   });
+  // pipeline.129 Task 4 (builder 2026-12-05: "No, leave it out"): the client files its end-of-night plan note in the
+  // captain's log as "[Session Handoff] …" (commander.ts). It is the runner's working note, not the pilot's words, so
+  // it does not count as a captain's-log entry for the night's magnitude (undockedShowContract.js reads `windowed`);
+  // the pages already leave it out (undockedShowRecord.js HANDOFF_RE). The entry itself stays listed.
+  const isHandoff = function (e) { return /^\s*\[Session Handoff\]/.test(String(e.entry || e.text || e.content || '')); };
+  const handoffsInWindow = captainsInWindow.filter(isHandoff).length;
 
   return {
     v: V,
@@ -433,7 +439,8 @@ function assemble(episode, byCategory, captains, account, before, opts) {
       kind: 'QUOTED_SUBJECTIVE_COLOR',
       type: 'INTERPRETATION',
       provenance: 'captains_log_list',
-      windowed: captainsInWindow.length,
+      windowed: captainsInWindow.length - handoffsInWindow,
+      handoffs: handoffsInWindow,
       listed: (captains || []).length,
       note: captainsInWindow.length === 0 && (captains || []).length
         ? 'entries exist but created_at is outside startedAt/endedAt (often written at handoff)'

@@ -333,6 +333,9 @@ pipeline.125 review F12: `ensureBrief` keeps a brief whose first-line marker mat
 ### G-EC-p125f — a fire that lands mid-flight-run misses that run's nights [mechanical] [open]
 pipeline.125 review F23: `cron-undocked-run.js` reads the cycle once at start; a fire landing mid-run pushes rows at TargetCycle = old + 1 after the engine read the tab — on the board, never in `S.undockedFeedEntries` (no lines, no settled bets). Two a night widens the run from ~25 to ~51 min (20:30 → ~21:22). Live fires run by day today.
 
+### G-EC-p125f2 — a night re-read while a fire is running still misses its airing [mechanical] [recorded, left — builder 12-05]
+pipeline.129 Task 5 (agent report, `output/engine-sheet/2026-12-05-p129/task5/`): the runner now re-reads cycleCount per pilot and airs a night whose fire landed mid-run at the next Cycle. A re-read inside a fire still returns the old Cycle: the engine reads Undocked_Feed at Phase 2 (`godWorldEngine2.js:685`) and writes cycleCount at Phase 10 — ~2–4 min in one execution; a checkpointed fire lands the counter in its resume (+60 s, no tab re-read); a failed resume holds it until reconciled. Node has no sheet signal of a fire in flight. Builder 2026-12-05: record it, leave it (fires run by day; the show runs 20:30–~21:22). The fix if it bites: an engine marker at Phase 2 (substrate, sandbox), its own row.
+
 ### G-EC-p125g — game points are front-loaded against returning guests [judgment] [ruled 12-05: leave it]
 pipeline.125 review F20: game points come from achievements a captain earns once (a first dock, a first jump, ten systems); a newcomer's first night scores 15–20 on the cheap ones, a returning guest who already holds them scores less for the same night. Collides with the builder's "repeat guests" ruling. Put to the builder 12-05. **Ruled 2026-12-05: "1" — leave it** (a returning guest plays for the harder achievements; the board rewards firsts; the account carries). Closed.
 

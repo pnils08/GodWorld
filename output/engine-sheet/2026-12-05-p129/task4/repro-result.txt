@@ -1,0 +1,16 @@
+old grace 15 s, new grace 100 s; window 1500 ms
+┌─────────┬────────────┬───────┬───────────┬─────────┬─────────────────┬───────────┬──────────────┬───────────────┬──────────────────┐
+│ (index) │ scenario   │ mode  │ exit      │ sigints │ stopReason      │ shutdownS │ handoffInLog │ handoffOnDisk │ killedAfterGrace │
+├─────────┼────────────┼───────┼───────────┼─────────┼─────────────────┼───────────┼──────────────┼───────────────┼──────────────────┤
+│ 0       │ 'idle'     │ 'old' │ 0         │ 1       │ 'window'        │ 3         │ true         │ true          │ false            │
+│ 1       │ 'idle'     │ 'new' │ 0         │ 1       │ 'window'        │ 3         │ true         │ true          │ false            │
+│ 2       │ 'jump'     │ 'old' │ 'SIGKILL' │ 1       │ 'window'        │ 15        │ false        │ false         │ true             │
+│ 3       │ 'jump'     │ 'new' │ 0         │ 1       │ 'window'        │ 61.1      │ true         │ true          │ false            │
+│ 4       │ 'mine-cut' │ 'old' │ 'SIGKILL' │ 1       │ 'window'        │ 15        │ false        │ false         │ true             │
+│ 5       │ 'mine-cut' │ 'new' │ 0         │ 1       │ 'window'        │ 17        │ true         │ true          │ false            │
+│ 6       │ 'double'   │ 'old' │ 1         │ 2       │ 'pilot-stopped' │ 1.5       │ false        │ false         │ false            │
+│ 7       │ 'double'   │ 'new' │ 0         │ 1       │ 'pilot-stopped' │ 8.1       │ true         │ true          │ false            │
+│ 8       │ 'travel'   │ 'old' │ 'SIGKILL' │ 1       │ 'window'        │ 15        │ false        │ false         │ true             │
+│ 9       │ 'travel'   │ 'new' │ 'SIGKILL' │ 1       │ 'window'        │ 100       │ false        │ false         │ true             │
+└─────────┴────────────┴───────┴───────────┴─────────┴─────────────────┴───────────┴──────────────┴───────────────┴──────────────────┘
+all as expected: old loses jump/mine-cut/double, new saves them; travel past the grace is lost under both

@@ -497,9 +497,12 @@ async function flyOne(o) {
   // wake class. An already-set value in the environment wins.
   const flightStart = Date.now();
   log('flight: launching ' + session);
+  // pipeline.129 Task 4: the runner's handoff grace (SIGINT -> SIGKILL) rides on top
+  // of the window, so a shutdown that uses all of it is never cut here (a runner
+  // killed by this timeout writes no sidecar and the pilot fails).
   execFileSync('node', [path.join(ROOT, 'scripts', 'undockedEpisode.js'),
     '--session', session, '--mission-file', missionFile, '--minutes', String(minutes)],
-    { cwd: ROOT, stdio: 'inherit', timeout: (Number(minutes) * 60 + 120) * 1000,
+    { cwd: ROOT, stdio: 'inherit', timeout: (Number(minutes) * 60 + 120) * 1000 + require('./undockedStop').GRACE_MS,
       env: { ...process.env, UNDOCKED_REQUEST_TAG: process.env.UNDOCKED_REQUEST_TAG || requestTag() } });
 
   const sidecar = newestEpisodeSidecar(session, flightStart);

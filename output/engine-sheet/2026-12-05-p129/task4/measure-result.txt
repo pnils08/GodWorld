@@ -1,0 +1,115 @@
+Haiku nights with a SIGINT in the log: 35 of 35 haiku logs
+┌─────────┬────────────────────────────────┬────────────────┬────────────────────┬────────┬──────────┬───────┬──────┬─────────┬───────┬──────┐
+│ (index) │ file                           │ inflight       │ cmd                │ cmdAge │ cmdTotal │ abort │ gen  │ genSecs │ saved │ last │
+├─────────┼────────────────────────────────┼────────────────┼────────────────────┼────────┼──────────┼───────┼──────┼─────────┼───────┼──────┤
+│ 0       │ 'pop00008-2026-11-12T02-30-29' │ 'game-command' │ 'spacemolt/jump'   │ 10     │ null     │ null  │ null │ null    │ null  │ null │
+│ 1       │ 'pop00008-2026-11-15T02-30-29' │ 'game-command' │ 'spacemolt/jump'   │ 65     │ 67       │ 2     │ 2    │ 2       │ 4     │ 4    │
+│ 2       │ 'pop00127-2026-12-01T02-30-25' │ 'game-command' │ 'spacemolt/mine'   │ 3      │ 9        │ 6     │ 6    │ 3       │ 9     │ 9    │
+│ 3       │ 'pop00127-2026-12-04T02-30-33' │ 'game-command' │ 'spacemolt/travel' │ 30     │ null     │ null  │ null │ null    │ null  │ null │
+│ 4       │ 'pop00151-2026-12-02T02-30-29' │ 'game-command' │ 'spacemolt/jump'   │ 48     │ null     │ null  │ null │ null    │ null  │ null │
+│ 5       │ 'pop00151-2026-12-05T02-30-29' │ 'game-command' │ 'spacemolt/sell'   │ 1      │ 11       │ 10    │ 10   │ 2       │ 12    │ 12   │
+│ 6       │ 'pop00184-2026-11-11T02-30-31' │ 'game-command' │ 'spacemolt/jump'   │ 49     │ null     │ null  │ null │ null    │ null  │ null │
+│ 7       │ 'pop00184-2026-11-14T02-30-38' │ 'llm-or-pause' │ null               │ null   │ null     │ 0     │ 0    │ 3       │ 3     │ 3    │
+│ 8       │ 'pop00230-2026-11-24T02-30-26' │ 'game-command' │ 'spacemolt/jump'   │ 62     │ 66       │ 4     │ 4    │ 3       │ 7     │ 7    │
+│ 9       │ 'pop00230-2026-11-27T02-30-34' │ 'game-command' │ 'spacemolt/jump'   │ 19     │ null     │ null  │ null │ null    │ null  │ null │
+│ 10      │ 'pop00298-2026-11-02T02-30-23' │ 'game-command' │ 'spacemolt/jump'   │ 10     │ null     │ null  │ null │ null    │ null  │ null │
+│ 11      │ 'pop00298-2026-11-05T02-30-31' │ 'game-command' │ 'spacemolt/jump'   │ 45     │ null     │ null  │ null │ null    │ null  │ null │
+│ 12      │ 'pop00298-2026-11-08T02-30-20' │ 'game-command' │ 'spacemolt/jump'   │ 42     │ null     │ null  │ null │ null    │ null  │ null │
+│ 13      │ 'pop00530-2026-11-03T02-30-27' │ 'game-command' │ 'spacemolt/mine'   │ 2      │ 11       │ 9     │ 9    │ 3       │ 12    │ 12   │
+│ 14      │ 'pop00530-2026-11-06T02-30-29' │ 'game-command' │ 'spacemolt/mine'   │ 0      │ 14       │ 14    │ 14   │ null    │ null  │ 14   │
+│ 15      │ 'pop00530-2026-11-09T02-30-20' │ 'game-command' │ 'spacemolt/jump'   │ 15     │ null     │ null  │ null │ null    │ null  │ null │
+│ 16      │ 'pop00647-2026-11-04T02-30-29' │ 'game-command' │ 'spacemolt/jump'   │ 63     │ 67       │ 4     │ 4    │ 3       │ 8     │ 8    │
+│ 17      │ 'pop00647-2026-11-07T02-30-24' │ 'game-command' │ 'spacemolt/jump'   │ 57     │ 67       │ 10    │ 10   │ 4       │ 14    │ 14   │
+│ 18      │ 'pop00663-2026-11-18T02-30-29' │ 'game-command' │ 'spacemolt/travel' │ 102    │ null     │ null  │ null │ null    │ null  │ null │
+│ 19      │ 'pop00663-2026-11-21T02-30-33' │ 'game-command' │ 'spacemolt/jump'   │ 55     │ 69       │ 14    │ 14   │ null    │ null  │ 14   │
+│ 20      │ 'pop00816-2026-11-01T01-30-25' │ 'game-command' │ 'spacemolt/jump'   │ 64     │ 69       │ 5     │ 5    │ 3       │ 8     │ 8    │
+│ 21      │ 'pop00918-2026-11-17T02-30-26' │ 'game-command' │ 'spacemolt/jump'   │ 56     │ 69       │ 13    │ 13   │ null    │ null  │ 13   │
+│ 22      │ 'pop00918-2026-11-20T02-30-32' │ 'game-command' │ 'spacemolt/jump'   │ 65     │ 67       │ 2     │ 2    │ 3       │ 5     │ 5    │
+│ 23      │ 'pop00957-2026-11-25T02-30-29' │ 'llm-or-pause' │ null               │ null   │ null     │ null  │ 0    │ 3       │ 3     │ 3    │
+│ 24      │ 'pop00957-2026-11-28T02-30-29' │ 'game-command' │ 'spacemolt/jump'   │ 24     │ null     │ null  │ null │ null    │ null  │ null │
+│ 25      │ 'pop01188-2026-11-16T02-30-31' │ 'game-command' │ 'spacemolt/jump'   │ 42     │ null     │ null  │ null │ null    │ null  │ null │
+│ 26      │ 'pop01188-2026-11-19T02-30-32' │ 'game-command' │ 'spacemolt/jump'   │ 0      │ null     │ null  │ null │ null    │ null  │ null │
+│ 27      │ 'pop01188-2026-11-22T02-30-29' │ 'game-command' │ 'spacemolt/jump'   │ 51     │ null     │ null  │ null │ null    │ null  │ null │
+│ 28      │ 'pop01195-2026-11-10T02-30-22' │ 'game-command' │ 'spacemolt/jump'   │ 5      │ null     │ null  │ null │ null    │ null  │ null │
+│ 29      │ 'pop01195-2026-11-13T02-30-33' │ 'game-command' │ 'spacemolt/jump'   │ 62     │ 68       │ 6     │ 6    │ 4       │ 10    │ 10   │
+│ 30      │ 'pop01209-2026-11-23T02-30-21' │ 'game-command' │ 'spacemolt/mine'   │ 2      │ 12       │ 10    │ 10   │ 3       │ 13    │ 13   │
+│ 31      │ 'pop01209-2026-11-26T02-30-34' │ 'game-command' │ 'spacemolt/jump'   │ 24     │ null     │ null  │ null │ null    │ null  │ null │
+│ 32      │ 'pop01209-2026-11-29T02-30-33' │ 'game-command' │ 'spacemolt/jump'   │ 41     │ null     │ null  │ null │ null    │ null  │ null │
+│ 33      │ 'pop01224-2026-11-30T02-30-22' │ 'game-command' │ 'spacemolt/travel' │ 70     │ null     │ null  │ null │ null    │ null  │ null │
+│ 34      │ 'pop01224-2026-12-03T02-30-32' │ 'game-command' │ 'spacemolt/jump'   │ 2      │ null     │ null  │ null │ null    │ null  │ null │
+└─────────┴────────────────────────────────┴────────────────┴────────────────────┴────────┴──────────┴───────┴──────┴─────────┴───────┴──────┘
+saved 13 / lost 22
+in flight at SIGINT — saved: { 'game-command': 11, 'llm-or-pause': 2 }  lost: { 'game-command': 22 }
+lost-night commands in flight: { 'spacemolt/jump': 18, 'spacemolt/travel': 3, 'spacemolt/mine': 1 }
+SIGINT -> Handoff saved (s), saved nights: 3,3,4,5,7,8,8,9,10,12,12,13,14
+handoff model call (Generating -> note, s): 2,2,3,3,3,3,3,3,3,3,3,4,4
+lost nights reaching "Generating session handoff": 3
+
+Game command durations, all 107 logs (console start -> event ts, s):
+┌───────────────────────────────────┬─────┬─────┬─────┬─────┐
+│ (index)                           │ n   │ p50 │ p90 │ max │
+├───────────────────────────────────┼─────┼─────┼─────┼─────┤
+│ spacemolt/get_achievements        │ 70  │ 0   │ 0   │ 1   │
+│ spacemolt/get_status              │ 225 │ 0   │ 0   │ 35  │
+│ spacemolt/undock                  │ 126 │ 7   │ 11  │ 13  │
+│ spacemolt/get_system              │ 559 │ 0   │ 0   │ 13  │
+│ spacemolt/travel                  │ 337 │ 44  │ 76  │ 167 │
+│ spacemolt/mine                    │ 580 │ 9   │ 11  │ 18  │
+│ spacemolt/find_route              │ 100 │ 0   │ 0   │ 1   │
+│ spacemolt/get_map                 │ 17  │ 0   │ 0   │ 1   │
+│ spacemolt/jump                    │ 540 │ 68  │ 69  │ 79  │
+│ spacemolt/get_poi                 │ 211 │ 0   │ 0   │ 1   │
+│ spacemolt/scan                    │ 17  │ 11  │ 13  │ 13  │
+│ spacemolt/interact_poi            │ 7   │ 10  │ 13  │ 13  │
+│ spacemolt/get_nearby              │ 55  │ 0   │ 0   │ 8   │
+│ spacemolt/get_cargo               │ 117 │ 0   │ 0   │ 1   │
+│ spacemolt/dock                    │ 91  │ 9   │ 12  │ 14  │
+│ spacemolt/sell                    │ 153 │ 10  │ 11  │ 15  │
+│ spacemolt/refuel                  │ 54  │ 9   │ 10  │ 14  │
+│ spacemolt_social/captains_log_add │ 74  │ 0   │ 0   │ 0   │
+│ spacemolt/get_ship                │ 5   │ 0   │ 0   │ 0   │
+│ spacemolt_market/view_market      │ 33  │ 0   │ 0   │ 1   │
+│ spacemolt/get_guide               │ 17  │ 0   │ 1   │ 1   │
+│ spacemolt/get_missions            │ 46  │ 0   │ 0   │ 1   │
+│ spacemolt/survey_system           │ 11  │ 9   │ 12  │ 13  │
+│ spacemolt_market/analyze_market   │ 4   │ 0   │ 0   │ 0   │
+│ spacemolt_salvage/quote           │ 3   │ 0   │ 0   │ 0   │
+│ spacemolt/accept_mission          │ 37  │ 7   │ 10  │ 11  │
+│ spacemolt_market/create_buy_order │ 2   │ 10  │ 10  │ 10  │
+│ spacemolt/get_active_missions     │ 39  │ 0   │ 0   │ 1   │
+│ spacemolt/complete_mission        │ 12  │ 8   │ 11  │ 12  │
+│ spacemolt/captains_log_add        │ 8   │ 0   │ 0   │ 0   │
+│ spacemolt/get_fuel                │ 1   │ 0   │ 0   │ 0   │
+│ spacemolt/search_systems          │ 4   │ 0   │ 0   │ 0   │
+│ spacemolt/get_version             │ 1   │ 0   │ 0   │ 0   │
+│ spacemolt/view_market             │ 8   │ 0   │ 0   │ 0   │
+│ spacemolt/view_orders             │ 1   │ 0   │ 0   │ 0   │
+│ spacemolt/catalog                 │ 1   │ 0   │ 0   │ 0   │
+│ spacemolt/buy                     │ 4   │ 6   │ 7   │ 7   │
+│ spacemolt/repair                  │ 2   │ 10  │ 10  │ 10  │
+│ spacemolt/stop                    │ 2   │ 0   │ 0   │ 0   │
+│ spacemolt/hunt                    │ 7   │ 7   │ 11  │ 11  │
+│ spacemolt_battle/status           │ 160 │ 0   │ 0   │ 1   │
+│ spacemolt_battle/advance          │ 398 │ 0   │ 0   │ 1   │
+│ spacemolt_battle/log              │ 6   │ 0   │ 1   │ 1   │
+│ spacemolt_battle/help             │ 1   │ 0   │ 0   │ 0   │
+│ spacemolt/attack                  │ 1   │ 0   │ 0   │ 0   │
+│ spacemolt_battle/stance           │ 2   │ 0   │ 0   │ 0   │
+│ spacemolt_battle/target           │ 1   │ 0   │ 0   │ 0   │
+│ spacemolt/get_wrecks              │ 1   │ 0   │ 0   │ 0   │
+│ spacemolt_salvage/wrecks          │ 2   │ 0   │ 0   │ 0   │
+│ spacemolt_salvage/loot            │ 3   │ 11  │ 11  │ 11  │
+│ spacemolt/market                  │ 4   │ 0   │ 0   │ 0   │
+│ spacemolt/jettison                │ 1   │ 9   │ 9   │ 9   │
+│ spacemolt/status_log              │ 2   │ 0   │ 0   │ 0   │
+│ spacemolt_market/buy              │ 1   │ 0   │ 0   │ 0   │
+│ spacemolt/get_location            │ 1   │ 0   │ 0   │ 0   │
+│ spacemolt/abandon_mission         │ 3   │ 6   │ 9   │ 9   │
+│ spacemolt/get_base                │ 1   │ 0   │ 0   │ 0   │
+│ spacemolt/use_item                │ 1   │ 10  │ 10  │ 10  │
+│ spacemolt/get_market              │ 1   │ 0   │ 0   │ 0   │
+│ spacemolt/help                    │ 1   │ 0   │ 0   │ 0   │
+│ spacemolt_social/chat             │ 1   │ 0   │ 0   │ 0   │
+│ spacemolt/get_notifications       │ 5   │ 0   │ 1   │ 1   │
+│ spacemolt_intel/query_trade_intel │ 1   │ 0   │ 0   │ 0   │
+└───────────────────────────────────┴─────┴─────┴─────┴─────┘

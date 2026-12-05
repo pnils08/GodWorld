@@ -1086,6 +1086,7 @@ function anthropicSlug(model) {
   if (NARRATOR_PROVIDER === 'anthropic') return String(model).replace(/^anthropic\//, '').replace(/(\d)\.(\d)/, '$1-$2');
   return String(model).includes('/') ? model : 'anthropic/' + String(model).replace(/-(\d)-(\d)$/, '-$1.$2');
 }
+const NOT_A_PULSE = new Set(['refusal', 'pause_turn', 'tool_use']);
 async function anthropicChat(model, system, user, maxTokens) {
   const Anthropic = require('@anthropic-ai/sdk');
   let client;
@@ -1104,13 +1105,14 @@ async function anthropicChat(model, system, user, maxTokens) {
     const u = msg.usage || {};
     console.log('  [narrator] ' + anthropicSlug(model) + ' via ' + NARRATOR_PROVIDER + ': stop ' + msg.stop_reason +
       ', ' + (u.input_tokens || '?') + ' in / ' + (u.output_tokens || '?') + ' out (cap ' + cap + ')');
-    // agy 12-04 F1: only a clean finish is a Pulse; a refusal or pause can carry text that is not one.
-    if (msg.stop_reason === 'end_turn') {
+    // agy 12-04 F1: a refusal, a pause or a tool call can carry text that is not a Pulse. Named stops are refused
+    // (a deny list, not end_turn only: OpenRouter's /v1/messages mapping of a clean stop is not on record here).
+    if (NOT_A_PULSE.has(msg.stop_reason)) throw new Error('narrator stopped on ' + msg.stop_reason + ' — not publishing it as a Pulse');
+    if (msg.stop_reason !== 'max_tokens') {
       const text = msg.content.filter(b => b.type === 'text').map(b => b.text).join('\n').trim();
-      if (!text) throw new Error('narrator reply has no text — not publishing an empty Pulse');
+      if (!text) throw new Error('narrator reply has no text (stop ' + msg.stop_reason + ') — not publishing an empty Pulse');
       return text;
     }
-    if (msg.stop_reason !== 'max_tokens') throw new Error('narrator stopped on ' + msg.stop_reason + ' — not publishing it as a Pulse');
     if (tries >= 1) throw new Error('narrator reply cut at max_tokens twice (cap ' + cap + ') — not publishing a clipped Pulse');
   }
 }

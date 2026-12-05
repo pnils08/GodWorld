@@ -309,7 +309,7 @@ async function callClaude(systemPrompt, userPrompt) {
   });
   var text = (fin.content || []).filter(function (b) { return b.type === 'text'; })
     .map(function (b) { return b.text; }).join('');
-  if (fin.stop_reason !== 'end_turn' || !text.trim()) {
+  if (['max_tokens', 'refusal', 'pause_turn', 'tool_use'].indexOf(fin.stop_reason) >= 0 || !text.trim()) {
     throw new Error('reflection compose stopped on ' + fin.stop_reason + ' with ' + text.length + ' chars — not written to her page');
   }
 

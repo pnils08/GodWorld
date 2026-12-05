@@ -49,7 +49,9 @@
     "972bb82e-70f8-48a2-9bf2-9a9061d11f46",
     "0f829b78-8866-4af2-9407-24568e65c5a3",
     "4a60554f-6c74-4823-820b-9f8e341d5023",
-    "afb5ffdb-5a20-4a19-9414-b1e22fba4e04"
+    "afb5ffdb-5a20-4a19-9414-b1e22fba4e04",
+    "7080a30e-41ef-42f9-a9c9-c68a3d98f092",
+    "397f3a98-f455-412b-9df5-31d1c65523b3"
   ],
   "allowedCanonReferenceSourceIds": [
     "c31ff29f-42d5-4ed3-ba71-620c463a39a6",
@@ -99,7 +101,14 @@
     "edea3f29-3234-4771-a122-fe98e7af129b",
     "10f17db1-9933-4059-94d0-7e1e6c83e277",
     "f9225116-b4d9-40c1-9d5e-e002fe7b4e0c",
-    "efc4fe31-6c6f-45a2-ae43-9dc1246c6e93"
+    "efc4fe31-6c6f-45a2-ae43-9dc1246c6e93",
+    "3b020e7b-55e3-4607-82ce-c2a56a5962d6",
+    "2f6368d5-3d82-42b1-84f9-e6efe6a0fae0",
+    "5d22edc8-c0b3-4d39-a83c-ea2a3ebee3cf",
+    "6d8ccf6b-9911-4e15-8432-918cbad5eb3b",
+    "0824ce7c-a0a6-463e-ae58-2243649d1c1a",
+    "62214063-6988-46ae-b7c7-7daad347bfb1",
+    "6369b3db-7d0f-4a14-a867-6b380ea3859c"
   ],
   "decisions": {
     "5a519026-77a2-46c6-87ea-e9dcb5c229d1": {
@@ -862,6 +871,92 @@
       "reason": "Published Cycle Pulse edition, added to the permanent notebook by the Saturday run (cron-saturday-run.js stepPublish).",
       "evidence": [
         "editions/cycle_pulse_c116.txt"
+      ]
+    },
+    "7080a30e-41ef-42f9-a9c9-c68a3d98f092": {
+      "title": "The Cycle Pulse — Y3C13",
+      "classification": "published",
+      "reason": "Published Cycle Pulse edition, added to the permanent notebook by the Saturday run (cron-saturday-run.js stepPublish).",
+      "evidence": [
+        "editions/cycle_pulse_c117.txt"
+      ]
+    },
+    "3b020e7b-55e3-4607-82ce-c2a56a5962d6": {
+      "title": "Lore: marcus_osei_deep_dive (Y3C11)",
+      "classification": "lore",
+      "reason": "Graded lore piece promoted out of quarantine by the rhea gate (pipeline.59); ledger-grounded deep background, not a published edition.",
+      "evidence": [
+        "Source file: output/lore-quarantine/marcus_osei_deep_dive/marcus_osei_deep_dive.md",
+        "Cycle placement: Y3C11",
+        "Verdict: pass (rhea)"
+      ]
+    },
+    "2f6368d5-3d82-42b1-84f9-e6efe6a0fae0": {
+      "title": "Lore: brenda-okoro-deep-dive (Y3C12)",
+      "classification": "lore",
+      "reason": "Graded lore piece promoted out of quarantine by the rhea gate (pipeline.59); ledger-grounded deep background, not a published edition.",
+      "evidence": [
+        "Source file: output/lore-quarantine/brenda-okoro-deep-dive.md",
+        "Cycle placement: Y3C12",
+        "Verdict: pass (rhea)"
+      ]
+    },
+    "5d22edc8-c0b3-4d39-a83c-ea2a3ebee3cf": {
+      "title": "Lore: keisha_ramos_deep_dive_y3c13 (Y3C13)",
+      "classification": "lore",
+      "reason": "Graded lore piece promoted out of quarantine by the rhea gate (pipeline.59); ledger-grounded deep background, not a published edition.",
+      "evidence": [
+        "Source file: output/lore-quarantine/keisha_ramos_deep_dive_y3c13.md",
+        "Cycle placement: Y3C13",
+        "Verdict: pass (rhea)"
+      ]
+    },
+    "6d8ccf6b-9911-4e15-8432-918cbad5eb3b": {
+      "title": "Lore: AUTOSAVE-1788554266831-write-a-ledger-grounded-deep-dive-on-mag (Y3C1)",
+      "classification": "lore",
+      "reason": "Graded lore piece promoted out of quarantine by the rhea gate (pipeline.59); ledger-grounded deep background, not a published edition.",
+      "evidence": [
+        "Source file: output/lore-quarantine/AUTOSAVE-1788554266831-write-a-ledger-grounded-deep-dive-on-mag.md",
+        "Cycle placement: Y3C1",
+        "Verdict: pass (rhea)"
+      ]
+    },
+    "0824ce7c-a0a6-463e-ae58-2243649d1c1a": {
+      "title": "Lore: AUTOSAVE-1789761979337-write-a-ledger-grounded-deep-dive-on-hal (Y3C1)",
+      "classification": "lore",
+      "reason": "Graded lore piece promoted out of quarantine by the rhea gate (pipeline.59); ledger-grounded deep background, not a published edition.",
+      "evidence": [
+        "Source file: output/lore-quarantine/AUTOSAVE-1789761979337-write-a-ledger-grounded-deep-dive-on-hal.md",
+        "Cycle placement: Y3C1",
+        "Verdict: pass (rhea)"
+      ]
+    },
+    "397f3a98-f455-412b-9df5-31d1c65523b3": {
+      "title": "The Cycle Pulse — Y3C14",
+      "classification": "published",
+      "reason": "Published Cycle Pulse edition, added to the permanent notebook by the Saturday run (cron-saturday-run.js stepPublish).",
+      "evidence": [
+        "editions/cycle_pulse_c118.txt"
+      ]
+    },
+    "62214063-6988-46ae-b7c7-7daad347bfb1": {
+      "title": "Lore: keisha_ramos_deep_dive_y3c13 (Y3C13)",
+      "classification": "lore",
+      "reason": "Graded lore piece promoted out of quarantine by the rhea gate (pipeline.59); ledger-grounded deep background, not a published edition.",
+      "evidence": [
+        "Source file: output/lore-quarantine/keisha_ramos_deep_dive_y3c13.md",
+        "Cycle placement: Y3C13",
+        "Verdict: pass (rhea)"
+      ]
+    },
+    "6369b3db-7d0f-4a14-a867-6b380ea3859c": {
+      "title": "Lore: brenda-okoro-deep-dive (Y3C12)",
+      "classification": "lore",
+      "reason": "Graded lore piece promoted out of quarantine by the rhea gate (pipeline.59); ledger-grounded deep background, not a published edition.",
+      "evidence": [
+        "Source file: output/lore-quarantine/brenda-okoro-deep-dive.md",
+        "Cycle placement: Y3C12",
+        "Verdict: pass (rhea)"
       ]
     }
   }

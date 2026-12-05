@@ -1,0 +1,41 @@
+{
+  "piece": "output/lore-quarantine/brenda-okoro-deep-dive.md",
+  "verdict": "pass-with-repairs",
+  "fourthWall": [],
+  "fourthWallNotes": ["Borderline, not blocking: \"Elias sees the city through dials, vectors, and board pieces\" (section IV) and the heading \"People vs. Dashboard Pieces\". Reads as in-world metaphor for Civis Systems (CitizenBio: firm 'models how the city moves'); no sim/engine/AI/real-year words found (grep clean). Optional soften: drop 'dials' and 'board pieces'."],
+  "contradictions": [
+    {
+      "line": "\"Grand Lake got its two-and-a-half million with strings visible to everyone.\" (section III, spoken in Y3C12)",
+      "claim": "Grand Lake $2.5M already granted/passed while the piece is set in Y3C12 (C116)",
+      "recordValue": "INIT-009 Commercial Stabilization for Grand Lake, $2.5M: vote passed 5-4 at C118 (Y3C14), MayoralActionCycle 118. At C116 the council has not yet voted (record shows it pending).",
+      "source": "output/beats/Initiative_Tracker.jsonl INIT-009 (VoteCycle, Notes, MayoralActionCycle)",
+      "repair": "Change to future/pending framing (e.g. 'Grand Lake's two-and-a-half million is in front of them with strings visible') or move the piece tag to Y3C14 and fix the other Y3C12/Y3C13 tense."
+    }
+  ],
+  "rowSplits": [
+    "Brenda Okoro POP-00037: piece matches RoleType 'Deputy Mayor (Community Affairs)', EmployerBizId BIZ-00017 and Civic_Office_Ledger STAFF-DM-COMM, but her LifeHistory has Y3C5 '[Career-Hired] Left City of Oakland for an opening at Oakland Alternative Response Initiative'. Row split, not a fail.",
+    "Brenda Okoro: ChildrenIds '[]' but NumChildren 4; piece says 'raised four children' (matches NumChildren). Row split.",
+    "Marcus Osei: piece says medical crisis forced him away (matches CitizenBio 'serious health condition'); LifeHistory Y3C6-Y3C14 shows ordinary daily life, MaritalStatus widowed but NumChildren 2. Not contradicted by piece.",
+    "Tobias Wing: RoleType Muralist (Retired); piece text calls him 'retired artisan and trade mentor' who could train welders/pipefitters (names index says muralist). Invented detail, no record contradicts. Howard-cousin kinship has no bond/ParentIds record either way."
+  ],
+  "notes": [
+    "Age basis: caller said 2041 - BirthYear. Piece states Brenda 55, Howard 59, Elio 51, Varek 39, Wing 76, Santana 56, Webb 42 = every age is (2042 - BirthYear), i.e. 1 over the 2041 basis (Brenda 1987->54, Howard 1983->58, Elio 1991->50, Varek 2003->38, Wing 1966->75). Y3 appears to be 2042 (edition text after C103/end of Y2 says 'goes into 2042'), so the piece is internally consistent with Y3=2042. Not listed as contradictions; flag only if the builder's base is strictly 2041.",
+    "Stabilization Fund '$20.6M remains / $7.4M disbursed' (as of Y3C12): Tracker had ~$23.8M remaining at C108 and $400K tranches C109-C116 (8 x 0.4 = 3.2M) -> $20.6M at C116. Consistent. Current ledger (C118) BudgetRemaining is 19,800,000, so these are stale-but-correct for the piece's cycle.",
+    "'Renewal before Council in Y3C13': record has charter renewal on the calendar at C116, NextActionCycle 119 (Y3C15) and still held pending verified C114 closeout at C118. A forward-looking claim at C116 is not contradicted, but it did not occur at C117."
+  ],
+  "verified": [
+    "Household HH-0084-021: Okoro head, members POP-00037/00201/01034, Piedmont Ave, rented, MonthlyRent 3758, HouseholdIncome 267389 = 106053+64700+96636 (matches Income fields)",
+    "Relocation Rockridge->Piedmont Ave in Y3C12 (MigratedCycle 116; LifeHistory 'moved from Rockridge to Piedmont Ave'); graffiti painting with five neighbors, good suit for Sunday service, 'younger people asking for advice' all Y3C12 in Okoro LifeHistory",
+    "Y3C6 Brenda 'ran the numbers on staying put'; Y3C7 Howard same near College Avenue; Y3C11 rent notes with neighbor over fence",
+    "Cycle math: C116 = Y3C12, calendar 'Spring Equinox', Oaks early-season",
+    "Okoro YearsInCareer 28, LastPromotionCycle 80 = Y2C28, CareerMobility stagnant",
+    "Elio Perez: Server, Claremont Table BIZ-00169 Rockridge, income 96636; Howard Perez: Server, income 64700",
+    "Y2C39 = C91: Caldera 'One Person, Two Portfolios, Zero Votes' in edition 91; Santana approval 73 (+8); Osei portfolio moved to Okoro; Webb lost Stab Fund disbursement authority",
+    "191-household backlog, 50/wk throughput, Ashford CRC D7, C95 audit checkpoint (= Y2C43) per edition 93",
+    "Santana (female, Mayor), Webb OEWD Program Director BIZ-00094, Osei Chinatown, Ashford Rockridge/D7/CRC, Delaine Bay Tribune civic reporter, Caldera freelance accountability writer, Varek Civis Systems founder West Oakland (BIZ-00052), Cleng Community Organizer BIZ-00028 West Oakland",
+    "Y3C9: Okoro-Cleng Bond and Okoro-Ashford 'TrustGuarded had it out, did not settle'",
+    "INIT-001 $28M, 23-day standard, C114 closeout ordered, Delaine C116 headline and Okoro's quote 'Renewal means West Oakland businesses and residents, 23 days on the clock...' match production_log_c116",
+    "Oakland Youth Apprenticeship Pipeline exists (INIT-007); Ivy Hill initiatives proposed only"
+  ],
+  "suggestedTag": "Y3C12"
+}

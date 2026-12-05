@@ -1,0 +1,33 @@
+{
+ "piece": "output/lore-quarantine/marcus_osei_deep_dive/marcus_osei_deep_dive.md",
+ "gradedOn": "2026-12-05 (current cycle 118 = Y3C14; age basis 2041 - BirthYear)",
+ "verdict": "pass-with-repairs",
+ "fourthWall": [
+  "In the engine ledger, it was marked as a bond: *Jacquez Tearn became a real friend, not just a colleague.* (engine-as-machine / quotes a ledger entry; soft block, cut 'In the engine ledger,' and keep the bond line in-world)"
+ ],
+ "contradictions": [
+  {"line": "On the municipal employment roster at BIZ-00017, his title is listed plainly as City Council Member (also: 'His title on the ledger was City Council Member'; NAMES INDEX 'City Council Member, former Deputy Mayor')", "claim": "Osei holds/ is rostered as City Council Member", "record": "Deputy Mayor (Econ Dev), Active; Civic_Office_Ledger STAFF-DM-ECON Holder Marcus Osei, status active", "source": "beats/Employment_Roster.jsonl RoleType; beats/Civic_Office_Ledger.jsonl; simulation_ledger_snapshot RoleType (repaired 2026-11-14)"},
+  {"line": "Mayor Avery Santana permanently reassigned the entire Economic Development portfolio to Okoro (Y2C39); Mayor's statement Y2C40; Okoro 'Deputy Mayor (Community Affairs & Economic Development)'", "claim": "Osei removed from Econ Dev, Okoro holds it, events at c91/c92", "record": "Civic ledger still has Osei active as Deputy Mayor (Econ Dev); Okoro = Deputy Mayor (Community) only; no archive/log record of a reassignment at c91-92; Story_Hook_Deck c101 (Y2C49) still has 'Osei hospitalized, Cortez covering'", "source": "Civic_Office_Ledger STAFF-DM-COMM, STAFF-DM-ECON; Story_Hook_Deck HookId 95577ce1"},
+  {"line": "NAMES INDEX / USAGE LOG: Brenda Okoro ... Rockridge", "claim": "Okoro lives in Rockridge", "record": "Piedmont Ave", "source": "simulation_ledger_snapshot POP-00037 Neighborhood"},
+  {"line": "The man in the mirror is fifty-nine years old / He is fifty-five in the print", "claim": "age 59 now (55 four years ago)", "record": "BirthYear 1983 -> 58 (54 four years earlier). Off by one.", "source": "simulation_ledger_snapshot POP-00036 BirthYear"},
+  {"line": "Jacquez Tearn (POP-00214) is fifty-four years old", "claim": "54", "record": "BirthYear 1988 -> 53. Off by one.", "source": "simulation_ledger_snapshot POP-00214 BirthYear"},
+  {"line": "his net worth recorded at $941,921", "claim": "941,921", "record": "NetWorth 942573 (Household HouseholdSavings 942356); figure is stale (matches the c115 staged draft)", "source": "simulation_ledger_snapshot POP-00036 NetWorth; Household_Ledger HH-0116-F001"},
+  {"line": "taken four years ago during the preliminary ground-clearing announcements in Frank H. Ogawa Plaza", "claim": "photo four years back", "record": "Record starts Y1; c118 is 2.3 years in. Baylight deal presser is c73 (Y2C21). 'Four years' has no footing.", "source": "cycle math; archive c73 Paulson presser"},
+  {"line": "Marcus Osei had spent twenty months becoming a ghost", "claim": "20 months", "record": "Y2C20 -> Y3C11 = 43 cycles; Y2C39 -> Y3C11 = 24 cycles. Soft: unit unclear, repair to cycles.", "source": "cycle math"}
+ ],
+ "rowSplits": [
+  "Marcus RoleType (Deputy Mayor Econ Dev, Employment_Roster/Civic ledger) vs earlier c107 critic note calling him 'Former Deputy Mayor' and the pre-11-14 'City Council Member' RoleType; the piece follows the stale reading.",
+  "Marcus Health_Cause_Queue Age 67 vs BirthYear 1983 (58).",
+  "Marcus NumChildren 2 vs ChildrenIds [] : piece's 'two adult children' matches NumChildren, passes.",
+  "Marcus CitizenBio says he 'has not appeared publicly in several weeks due to a serious health condition' (c73 era text) vs Health_Cause_Queue 'recovering' and c113 'recently back on his feet'."
+ ],
+ "verified": [
+  "Marcus POP-00036, Chinatown, widowed, HH-0116-F001 solo rented, Income 109000, SavingsRate 0.084, DebtLevel 0, masters, YearsInCareer 37, OrginCity Oakland, composure dial 36",
+  "Traffic collision/hospitalized since Cycle 72 (=Y2C20); Paulson c73 (=Y2C21) quote 'very close friend, traffic collision' in archive c73 presser; Cortez interim in c74-83 coverage",
+  "Jacquez POP-00214 Chinatown, widowed, Dishwasher, BIZ-00123 Heritage Bakehouse (Chinatown); Marcus/Jacquez van trip Y3C9/Y3C10 and Bond Y3C9 match both LifeHistory rows",
+  "Y3C6-Y3C11 beats (barber Y3C7, bakery line Y3C8, UNDOCKED Y3C9, streetlights Y3C10, Eight Treasures + Oakland Asian Cultural Center Y3C11) match Marcus LifeHistory; Y3C11 is Spring (world_summary_c115)",
+  "BIZ-00042 Dragon Gate Lounge, BIZ-00204 Eight Treasures Dim Sum House, BIZ-00017 City of Oakland all exist, Chinatown/Downtown as stated",
+  "Santana Mayor Rockridge; Cortez Chief of Staff West Oakland; Paulson GM A's & Oaks West Oakland (bio: ran Bulls one season); Tran COUNCIL-D2 Downtown/Chinatown; Caldera Chinatown freelance writer"
+ ],
+ "suggestedTag": "Y3C11"
+}

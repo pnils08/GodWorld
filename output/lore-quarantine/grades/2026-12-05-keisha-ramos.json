@@ -1,0 +1,61 @@
+{
+  "piece": "keisha_ramos_deep_dive_y3c13.md",
+  "graded": "2026-12-05",
+  "verdict": "fail",
+  "verdictNote": "Fails only on the fourth wall (engine vocabulary in line 8 and the appended usage log). If those are cut, the body is pass-with-repairs (one repair: ages all +1).",
+  "ageBasis": "age = 2041 - BirthYear (ledger BirthYear)",
+  "fourthWall": [
+    "In the city's civic ledger, she is categorized as a Striver—relentless, curious, outgoing. But this morning, her private dials are leaning inward.",
+    "Her ledger shows a career mobility marked flat since Cycle 80, a salary of $164,685, and a household net worth of $629,956",
+    "### CITIZEN USAGE LOG ... Dial state: drive 82, sociability 66, warmth 48.5, composure 57-60. (appended meta block, lines 76-86; also NAMES INDEX with POPIDs)"
+  ],
+  "contradictions": [
+    {
+      "line": "Ramos is forty-five years old.",
+      "claim": "age 45",
+      "recordValue": "BirthYear 1997 -> age 44",
+      "source": "simulation_ledger_snapshot.jsonl POP-00041 BirthYear"
+    },
+    {
+      "line": "Renteria, forty-one",
+      "claim": "age 41",
+      "recordValue": "BirthYear 2001 -> 40",
+      "source": "simulation_ledger_snapshot.jsonl POP-01042 BirthYear"
+    },
+    {
+      "line": "Varek, the thirty-nine-year-old tech founder",
+      "claim": "age 39",
+      "recordValue": "BirthYear 2003 -> 38 (Tribune C99 also says thirty-eight)",
+      "source": "simulation_ledger_snapshot.jsonl POP-00789 BirthYear"
+    },
+    {
+      "line": "Mike Paulson, the forty-eight-year-old General Manager",
+      "claim": "age 48",
+      "recordValue": "BirthYear 1994 -> 47",
+      "source": "simulation_ledger_snapshot.jsonl POP-00527 BirthYear"
+    },
+    {
+      "line": "usage log: Santana 56, Tran 54, Navarro 39, Delaine 43, Corliss 56",
+      "claim": "ages",
+      "recordValue": "1986/1988/2003/1999/1986 -> 55/53/38/42/55",
+      "source": "simulation_ledger_snapshot.jsonl BirthYear (usage log only, not body)"
+    }
+  ],
+  "rowSplits": [
+    "Ramos net worth $629,956 matches Household_Ledger HH-0084-025 HouseholdSavings (629956); her row NetWorth is 630371. Both ledger values; pass.",
+    "Renteria 'spouse and child': MaritalStatus married, SpouseId POP-01043 Mei Renteria, NumChildren 1, but ChildrenIds [] and household Members only the two spouses; LifeHistory Y3C11 'one of the kids asked a question at dinner' supports children.",
+    "Ramos 'spouse and child': married, SpouseId blank (unnamed spouse OK), NumChildren 1 but ChildrenIds [] and household Members only POP-00041.",
+    "Marine Systems 'five-person ... contracted to three': Business_Ledger BIZ-00105 Employee_Count now 0, but Ripple C115 'lost 2 employees' and Ramos Reflection_Intake C115 'five people to three' support the piece."
+  ],
+  "verified": [
+    "Ramos POP-00041: Director, Baylight Redevelopment Authority; Lake Merritt; HH-0084-025; married; income 164685; YearsInCareer 11.8; LastPromotionCycle 80; Striver; BIZ-00020",
+    "BIZ-00020 Baylight Construction Authority: 451 employees, revenue 31,365,549 (over $31M)",
+    "Baylight $2.1B (INIT-006, vote C83); Baylight District is D2; Tran D2 Downtown/Chinatown, Council D2",
+    "Y3C11 church applause = LifeHistory Y3C11 CivicRole-Up-L; Y3C13 skipped Saturday market, wilting plant, heavy bag, sorted old mail = LifeHistory Y3C13; Y3C13 Question = Opening Day Civis Systems Field",
+    "C94 = Y2C42 naming rights; C97 = Y2C45 Paulson foundation walk; C99 = Y2C47 recusal protocol after three cycles of silence (bay-tribune Edition 99); C112 = Y3C8 'The Fence That Answers' by Navarro (Reflection_Intake); Cycle 115 = Y3C11 Marine Systems lost 2 employees; Y3C10 = C114 Ramos-Varek friendship bond",
+    "Paulson moved Jack London -> West Oakland Y3C8; GM A's & Oaks; HH-0084-371; Varek owns Oaks (BIZ-00074), founded Civis Systems (BIZ-00052), West Oakland, single; Renteria Fruitvale, BIZ-00020; Navarro Fruitvale Managing Editor & Investigations; A's 127 wins C103",
+    "Santana Mayor (Rockridge), Corliss Editor-in-Chief (Lake Merritt, 2 children, SpouseId Robert), Delaine 3 children (index only)"
+  ],
+  "unverifiedInventedPasses": "Local 304/378, 38,000 tons, 3,200 units, 65 acres, 0.4-mile bridge, Y3C5 lab backlog, Y2C42 playbook, Santana badging in Y3C12, 'four years as Director': no record contradicts.",
+  "suggestedTag": "Y3C13"
+}

@@ -106,6 +106,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | # | Item | State | Terminal | Pointer |
 |---|------|-------|----------|---------|
 | pipeline.130 | UNDOCKED board recounts after the fire (builder 12-05), so Sunday pilot wakes read it as aired (agy F3, pipeline.129). Plan at pickup | ready | engine-sheet | [[../plans/2026-12-05-undocked-two-a-night-fixes]] |
+| engine.377 | A citizen wakes into one life (builder 12-05): measure where status, career, history, card and canon disagree, and which events split them. Before pipeline.131 | ready | research-build | `output/research-build/2026-12-05-grok-scene/fix-map.md` §8 |
 | pipeline.131 | Reporters get what the sheets hold (builder 12-05): ten slice seams, then the citizen's wake names their workplace. After the credit move | ready | research-build | `output/research-build/2026-12-05-grok-scene/fix-map.md` |
 | engine.374 | Weather by neighborhood (builder 12-05): each zone its own sky and range; the climate ranges are his numbers. Plan at pickup | ready | research-build | `docs/for-claude-review/2026-12-04-grok-weather-desk-climate.md` |
 | engine.375 | A business's week is kept (builder 12-05): why it grew or shrank and its spot card, computed in applyBusinessDynamics and dropped. Plan at pickup | ready | research-build | `output/research-build/2026-12-05-grok-scene/fix-map.md` §4 |

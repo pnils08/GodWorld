@@ -79,10 +79,16 @@ function world(opts) {
   for (const rel of ['phase01-config/engine94SheetContract.js', 'utilities/sheetCache.js', 'phase10-persistence/cycleCheckpoint.js', 'phase01-config/godWorldEngine2.js', 'utilities/webTrigger.js']) {
     vm.runInContext(fs.readFileSync(path.join(ROOT, rel), 'utf8'), box, { filename: rel });
   }
+  // engine.95 G-EC101: the checkpoint payload builds the executor's LifeHistory_Log name / hood map (one global
+  // scope in Apps Script); the executor is stubbed below, so load just that function from the real file.
+  const whoSrc = fs.readFileSync(path.join(ROOT, 'phase10-persistence/persistenceExecutor.js'), 'utf8').match(/function lifeHistoryWhoMap_\(ctx\) \{[\s\S]*?\n\}/);
+  if (!whoSrc) throw new Error('lifeHistoryWhoMap_ not found');
+  vm.runInContext(whoSrc[0], box, { filename: 'lifeHistoryWhoMap_' });
   box.openSimSpreadsheet_ = () => ss;
   // stubs for what the resume calls
   box.executePersistIntents_ = (ctx) => {
     w.calls.push('executor');
+    w.lhWhoAtExecutor = ctx._lhWho;   // engine.95 G-EC101: the name / hood map the executor fills life lines from
     if (w.executorMode === 'throw') throw new Error('executor blew up');
     ctx.persist.executionStats = { executed: ctx.persist.updates.length, errors: w.executorMode === 'errors' ? ['Sheet not found: Ghost_Tab'] : [] };
     ctx.persist.updates = []; ctx.persist.logs = []; ctx.persist.replaceOps = [];
@@ -97,6 +103,7 @@ function world(opts) {
     w.calls.push('body');
     const cache = box.createSheetCache_(ss);
     const ctx = { ss, cache, now: new D(), config: {}, summary: { cycleId: null, auditIssues: [], phaseTimings: [] }, persist: { updates: [], logs: [], replaceOps: [] }, rng: { draws: 7 }, mode: { dryRun: false, replay: false } };
+    ctx.ledger = { headers: ['POPID', 'First', 'Last', 'Neighborhood'], rows: [['POP-1', 'Ana', 'Reyes', 'Fruitvale']] };   // the post-Phase-9 in-memory ledger
     fire.ctx = ctx;
     box.loadConfig_(ctx);
     const cycle = Number(ctx.config.cycleCount) + 1;
@@ -176,6 +183,7 @@ console.log('═══ 3 — forced checkpoint, then the trigger resumes');
   assert('record done', w.record().state === 'done' && w.record().cycle === 111);
   assert('trigger deleted', w.triggers.length === 0);
   assert('resumed row in Engine_Errors', w.errors('Phase11-CheckpointResumed').length === 1);
+  assert('G-EC101: the resumed executor gets the name / hood map the checkpoint carried', !!(w.lhWhoAtExecutor && w.lhWhoAtExecutor['POP-1'] && w.lhWhoAtExecutor['POP-1'][0] === 'Ana Reyes' && w.lhWhoAtExecutor['POP-1'][1] === 'Fruitvale'), w.lhWhoAtExecutor);
   w.setCfg('checkpointForce', 0); w.calls = [];
   const r3 = w.get({ expect: '111' });
   assert('next fire: committed manifest archived, Cycle 112 runs normally', r3.ok === true && r3.state === 'done' && w.cycleCount() === 112 && w.manifest() === null, r3);

@@ -32,6 +32,11 @@ const engineSrc = fs.readFileSync(path.join(root, 'phase01-config/godWorldEngine
 const m = engineSrc.match(/function computeShortHash_\(input\) \{[\s\S]*?\n\}/);
 if (!m) throw new Error('computeShortHash_ not found');
 vm.runInContext(m[0], sandbox, { filename: 'computeShortHash_' });
+// engine.95 G-EC101: the payload builds the LifeHistory_Log name / hood map with the executor's lifeHistoryWhoMap_; load just that.
+const execSrc = fs.readFileSync(path.join(root, 'phase10-persistence/persistenceExecutor.js'), 'utf8');
+const mw = execSrc.match(/function lifeHistoryWhoMap_\(ctx\) \{[\s\S]*?\n\}/);
+if (!mw) throw new Error('lifeHistoryWhoMap_ not found');
+vm.runInContext(mw[0], sandbox, { filename: 'lifeHistoryWhoMap_' });
 vm.runInContext(fs.readFileSync(path.join(root, 'utilities/sheetCache.js'), 'utf8'), sandbox, { filename: 'sheetCache.js' });
 vm.runInContext(fs.readFileSync(path.join(root, 'phase10-persistence/cycleCheckpoint.js'), 'utf8'), sandbox, { filename: 'cycleCheckpoint.js' });
 
@@ -176,6 +181,16 @@ console.log('payload');
   throws('validate refuses a gen mismatch', () => V.validateCheckpointPayload_(rt, { gen: 'g8', cycle: 111 }), /gen\/cycle/);
   throws('payload without admission refused', () => V.buildCheckpointPayload_(ctx, {}, {}, 'g'), /no admission/);
   throws('payload with incomplete ctx refused', () => V.buildCheckpointPayload_({ summary: {} }, fire, {}, 'g'), /ctx incomplete/);
+  // engine.95 G-EC101: the payload carries the name / hood map from the in-memory ledger, so a resume fills life lines
+  check('no ledger: no name map (an older-shaped payload)', p.lhWho === null);
+  const ctxL = Object.assign({}, ctx, { ledger: { headers: ['POPID', 'First', 'Last', 'Neighborhood'],
+    rows: [['POP-00053', 'Kevin', 'Clark', 'KONO'], ['POP-00797', 'Curtis', 'Boone', 'West Oakland']] } });
+  const pL = V.buildCheckpointPayload_(ctxL, fire, {}, 'g8');
+  check('ledger present: name map carried (post-move hood, as the unbroken executor reads it)',
+    pL.lhWho['POP-00053'][0] === 'Kevin Clark' && pL.lhWho['POP-00053'][1] === 'KONO' && pL.lhWho['POP-00797'][1] === 'West Oakland');
+  const rtL = V.decodeCheckpointPayload_(V.encodeCheckpointPayload_(pL));
+  check('the name map survives the codec', rtL.lhWho['POP-00797'][0] === 'Curtis Boone');
+  check('validate accepts a payload with the map', V.validateCheckpointPayload_(rtL, { gen: 'g8', cycle: 111 }) === true);
 }
 
 console.log(`\n${pass} passed, ${fail} failed`);

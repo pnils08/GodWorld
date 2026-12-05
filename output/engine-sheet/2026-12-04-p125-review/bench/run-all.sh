@@ -19,6 +19,10 @@ q() { grep -v "injected env"; }
 say() { echo "[$(date +%H:%M:%S) +$(( ($(date +%s) - T0) / 60 ))m] $*" | tee -a "$LOG"; }
 halt() { say "HALT: $1"; say "bench left as is for diagnosis; restore with: node scripts/syncSandboxFromLive.js $B --apply"; exit "${2:-2}"; }
 cc() { node $D/read.js cycle 2>&1 | q | tail -1; }
+# a failure whose evidence is already in snaps/ and logs/: put the shared bench back to live, then stop
+halt_sync() { say "FAIL: $1 — evidence kept in snaps/ and logs/; syncing the bench back to live before stopping"
+  node scripts/syncSandboxFromLive.js $B --apply > "$L/sync-onfail.out" 2>&1 && say "  $(q < "$L/sync-onfail.out" | grep -E '^SYNCED')" || say "  the on-fail sync failed — logs/sync-onfail.out"
+  say "HALT: $1"; exit 2; }
 
 push() {   # <commit> <label>
   say "push $2 ($1)"
@@ -71,6 +75,11 @@ fire_ok() {  # a fire that must land (template's checkpoint-resume handling kept
 }
 
 say "== pipeline.125 E1 bench start: control $CTL, candidate $CAND"
+# preflight, nothing written: the bench scripts parse, and both staged trees build against PROD stage 99
+for f in read.js plant.js; do node --check $D/$f 2>"$L/check-$f.out" || halt "$f does not parse: $(head -5 "$L/check-$f.out" | tr '\n' ' ')"; done
+for f in bench-push.sh run-all.sh; do bash -n $D/$f 2>"$L/check-$f.out" || halt "$f does not parse: $(head -5 "$L/check-$f.out" | tr '\n' ' ')"; done
+for c in $CTL $CAND; do bash $D/bench-push.sh $c --dry-run > "$L/dry-$c.log" 2>&1 || halt "dry run $c: $(tail -3 "$L/dry-$c.log" | tr '\n' ' ')"; done
+say "preflight: scripts parse; dry runs: $(tail -1 "$L/dry-$CTL.log") / $(grep -E '^(staged five|[0-9]+ file)' "$L/dry-$CAND.log" | tr '\n' ' ')"
 AIM=$(node $O/2026-10-19-aimcheck.js 2>&1 | q); echo "$AIM" > "$L/aim.out"
 echo "$AIM" | grep -q "^AIM = BENCH" || halt "aim not proven: $(echo "$AIM" | tail -1)" 5
 say "aim: $(echo "$AIM" | tail -1)"
@@ -91,14 +100,14 @@ say "== LEG A compare (LifeHistory_Log new rows, Casino_Ledger, Undocked_Draw by
 node $D/read.js compareA control-0 control-1 cand-0 cand-1 > "$L/compareA.out" 2>&1; rc=$?
 q < "$L/compareA.out" | head -60 | sed 's/^/  /' | tee -a "$LOG"
 say "  $(grep '^LEG A' "$L/compareA.out")"
-[ $rc -eq 0 ] || halt "Leg A not identical (rc=$rc; 1 = output differs, 3 = live inputs drifted between the two syncs) — logs/compareA.out"
+[ $rc -eq 0 ] || halt_sync "Leg A not identical (rc=$rc; 1 = output differs, 3 = output differs and live inputs drifted between the two syncs) — logs/compareA.out"
 
 say "== LEG A bad cell: undockedCastN = x on the candidate bench"
 CB=$(cc)
 o=$(node $D/plant.js badcell 2>&1); rc=$?; say "  $(echo "$o" | q | tail -1)"; [ $rc -eq 0 ] || halt "bad cell write"
 fire bad
 o=$(node $D/read.js badcell "$L/fire-bad.out" "$CB" 2>&1); rc=$?; say "  bad cell: $(echo "$o" | q | tail -1)"
-[ $rc -eq 0 ] || halt "the bad cell did not stop the fire by name"
+[ $rc -eq 0 ] || halt_sync "the bad cell did not stop the fire by name — logs/fire-bad.out"
 
 say "== LEG B: switches on (cast 6, lines from the night, K = the fired Cycle)"
 sync_ legb; prep
@@ -111,7 +120,7 @@ snapit legb-1 legb-0
 node $D/read.js legb legb-0 legb-1 > "$L/legb.out" 2>&1; rc=$?
 q < "$L/legb.out" | sed 's/^/  /' | tee -a "$LOG"
 say "  $(grep '^LEG B' "$L/legb.out")"
-[ $rc -eq 0 ] || halt "Leg B check failed — logs/legb.out (snaps kept)"
+[ $rc -eq 0 ] || halt_sync "Leg B check failed — logs/legb.out"
 
 say "== CLOSE: sync the bench back from live"
 sync_ final

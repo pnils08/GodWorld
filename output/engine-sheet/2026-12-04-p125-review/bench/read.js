@@ -78,6 +78,9 @@ function rowDiff(x, y, max) {
   }
   return { n: out.length, first: out.slice(0, max || 15) };
 }
+// the fire's LifeHistory_Log rows: non-empty, every one stamped with the fired Cycle
+const lhNewOk = post => { const i = (post.lhHeader || []).indexOf('Cycle');
+  return post.lhNew.length > 0 && i >= 0 && post.lhNew.every(r => Number(r[i]) === post.cycle); };
 const newEE = (pre, post) => { const seen = new Set(pre.ee.map(r => JSON.stringify(r))); return post.ee.slice(1).filter(r => !seen.has(JSON.stringify(r))); };
 
 function compareA(l0, l1, k0, k1) {
@@ -86,7 +89,9 @@ function compareA(l0, l1, k0, k1) {
   for (const t of Object.keys(C0.hash)) if (C0.hash[t] !== K0.hash[t]) v.inputDrift.push(t + ' ' + C0.hash[t] + ' vs ' + K0.hash[t]);
   if (!(C1.cycle === C0.cycle + 1 && K1.cycle === K0.cycle + 1 && C0.cycle === K0.cycle)) v.verdict = 'FAIL';
   const lh = rowDiff(C1.lhNew, K1.lhNew), cs = rowDiff(C1.casino, K1.casino), dr = rowDiff(C1.draw, K1.draw);
-  v.LifeHistory_Log = { controlNew: C1.lhNew.length, candidateNew: K1.lhNew.length, differingRows: lh.n };
+  v.LifeHistory_Log = { controlNew: C1.lhNew.length, candidateNew: K1.lhNew.length, differingRows: lh.n,
+    newRowsOk: lhNewOk(C1) && lhNewOk(K1) };
+  if (!v.LifeHistory_Log.newRowsOk) v.verdict = 'FAIL';   // an empty or off-Cycle slice would pass vacuously
   v.Casino_Ledger = { controlRows: C1.casino.length - 1, candidateRows: K1.casino.length - 1, differingRows: cs.n,
     changedByFire: rowDiff(C0.casino, C1.casino).n };
   v.Undocked_Draw = { controlRows: C1.draw.length - 1, candidateRows: K1.draw.length - 1, differingRows: dr.n,
@@ -105,13 +110,14 @@ function compareA(l0, l1, k0, k1) {
   const eC = newEE(C0, C1), eK = newEE(K0, K1);
   v.Engine_Errors = { controlNew: eC.length, candidateNew: eK.length, rows: eC.concat(eK).map(r => r.slice(0, 4)) };
   if (eC.length || eK.length) v.verdict = 'FAIL';
-  if (v.inputDrift.length) v.verdict = v.verdict === 'PASS' ? 'INPUT-DRIFT (outputs equal, inputs differ)' : 'INPUT-DRIFT';
+  // live moved between the two syncs: equal outputs still pass (noted); differing outputs cannot be pinned on the code
+  if (v.inputDrift.length) v.verdict = v.verdict === 'PASS' ? 'PASS (live inputs drifted between the syncs; outputs equal anyway)' : 'INPUT-DRIFT';
   console.log(JSON.stringify(v, null, 1));
   if (lh.n) console.log('LifeHistory_Log differing rows (first 15):\n' + lh.first.map(x => '  #' + x.i + '\n   ctl  ' + JSON.stringify(x.control) + '\n   cand ' + JSON.stringify(x.candidate)).join('\n'));
   if (cs.n) console.log('Casino_Ledger differing rows (first 15):\n' + cs.first.map(x => '  #' + x.i + '\n   ctl  ' + JSON.stringify(x.control) + '\n   cand ' + JSON.stringify(x.candidate)).join('\n'));
   if (dr.n) console.log('Undocked_Draw differing rows:\n' + dr.first.map(x => '  #' + x.i + '\n   ctl  ' + JSON.stringify(x.control) + '\n   cand ' + JSON.stringify(x.candidate)).join('\n'));
   console.log('LEG A: ' + v.verdict);
-  process.exit(v.verdict === 'PASS' ? 0 : (/^INPUT-DRIFT/.test(v.verdict) ? 3 : 1));
+  process.exit(/^PASS/.test(v.verdict) ? 0 : (/^INPUT-DRIFT/.test(v.verdict) ? 3 : 1));
 }
 
 async function badcell(fireOut, before) {
@@ -176,6 +182,7 @@ function legb(preL, postL) {
   const K = pre.cycle + 1, fails = [], notes = [];
   if (post.cycle !== K) fails.push('cycle ' + post.cycle + ' != ' + K);
   if (plan.K !== K) fails.push('plan K ' + plan.K + ' != fired Cycle ' + K);
+  if (!lhNewOk(post)) fails.push('the fire\'s LifeHistory_Log slice is empty or carries rows off Cycle ' + K + ' (' + post.lhNew.length + ' rows)');
   const pc = cfgOf(pre.wc);
   if (!(Number(pc.undockedCastN) === 6 && Number(pc.undockedPilotLinesFromNight) === 1 && Number(pc.undockedGamePointsFrom) === K))
     fails.push('pre-fire dials not 6/1/K: ' + JSON.stringify([pc.undockedCastN, pc.undockedPilotLinesFromNight, pc.undockedGamePointsFrom]));

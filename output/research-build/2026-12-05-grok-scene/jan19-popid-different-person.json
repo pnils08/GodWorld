@@ -1,0 +1,1922 @@
+[
+ {
+  "popid": "POP-00020",
+  "jan": "Mark Aitken",
+  "janRole": "3B",
+  "now": "Elena Vásquez",
+  "nowRole": "Waterfront Urban Planner",
+  "janStillOnLedgerAs": "POP-00003"
+ },
+ {
+  "popid": "POP-00023",
+  "jan": "Peter Busch",
+  "janRole": "RF",
+  "now": "Gregory Mims",
+  "nowRole": "Organized Crime",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00027",
+  "jan": "Agustin ",
+  "janRole": "",
+  "now": "Philly Rodriguez",
+  "nowRole": "Casino Manager",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00030",
+  "jan": "Buford Park",
+  "janRole": "SP",
+  "now": "Derek Simmons",
+  "nowRole": "A's Marketing Director",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00045",
+  "jan": "Ethics Commission",
+  "janRole": "Ethics Commission",
+  "now": "Eric Clove",
+  "nowRole": "Ethics Commission",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00046",
+  "jan": "Municipal Elections Office",
+  "janRole": "Elections Office",
+  "now": "Manny Ellen",
+  "nowRole": "Elections Office",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00047",
+  "jan": "Baylight Redevelopment Board",
+  "janRole": "Redevelopment Board",
+  "now": "Babe Bono",
+  "nowRole": "Redevelopment Board",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00048",
+  "jan": "Civilian Police Review Board",
+  "janRole": "Police Review Board",
+  "now": "Carlos Presti",
+  "nowRole": "Corporate Accountant",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00049",
+  "jan": "Independent Audit Commission",
+  "janRole": "Audit Commission",
+  "now": "Pamela Amelia",
+  "nowRole": "Audit Commission",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00056",
+  "jan": "Cy Newell",
+  "janRole": "SP",
+  "now": "Mint Condition",
+  "nowRole": "Unknown Speculative Internet Blogger",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00057",
+  "jan": "David Sennett",
+  "janRole": "SS",
+  "now": "Rachel Torres",
+  "nowRole": "Public Safety",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00123",
+  "jan": "Tre Morgan",
+  "janRole": "1B",
+  "now": "Tre Mingo",
+  "nowRole": "Port Worker",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00132",
+  "jan": "Tobias Jordan",
+  "janRole": "Citizen",
+  "now": "Tobias Jurko",
+  "nowRole": "Landscape Architect",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00135",
+  "jan": "Mina Lewis",
+  "janRole": "Citizen",
+  "now": "Mina Linas",
+  "nowRole": "Sea Level Monitoring Technician",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00167",
+  "jan": "Carlos Jackson",
+  "janRole": "Citizen",
+  "now": "Carlo Jist",
+  "nowRole": "Medical Social Worker",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00170",
+  "jan": "Marcus Nguyen",
+  "janRole": "Citizen",
+  "now": "Melton Neilon",
+  "nowRole": "Sourdough Baker",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00172",
+  "jan": "Marcus Harris",
+  "janRole": "Citizen",
+  "now": "Marlon Hingsley",
+  "nowRole": "Housing Authority Inspector",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00173",
+  "jan": "Kaila Brown",
+  "janRole": "Citizen",
+  "now": "Kaila Braun",
+  "nowRole": "Immigrant Legal Aid Worker",
+  "janStillOnLedgerAs": "POP-01035"
+ },
+ {
+  "popid": "POP-00174",
+  "jan": "Tariq Jordan",
+  "janRole": "Citizen",
+  "now": "Tariq Jello",
+  "nowRole": "Appliance Repair Technician",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00175",
+  "jan": "Sofia Carter",
+  "janRole": "Citizen",
+  "now": "Sara Copper",
+  "nowRole": "Theater Director",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00176",
+  "jan": "Tariq Lewis",
+  "janRole": "Citizen",
+  "now": "Talmon Lint",
+  "nowRole": "Solar Panel Installation Lead",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00177",
+  "jan": "Elena Lopez",
+  "janRole": "Citizen",
+  "now": "Elle Lilo",
+  "nowRole": "Harbor Tugboat Captain",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00178",
+  "jan": "Tobias Scott",
+  "janRole": "Citizen",
+  "now": "Tobi Sobi",
+  "nowRole": "Climate Modeling Scientist",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00179",
+  "jan": "Lorenzo Lewis",
+  "janRole": "Citizen",
+  "now": "Leo Leonard",
+  "nowRole": "Juvenile Probation Officer",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00180",
+  "jan": "Carlos Ward",
+  "janRole": "Citizen",
+  "now": "Cameron Wallen",
+  "nowRole": "Corporate Accountant",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00181",
+  "jan": "Xavier Reyes",
+  "janRole": "Citizen",
+  "now": "Xavier Ramington",
+  "nowRole": "Herbalist",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00182",
+  "jan": "Jordan Cook",
+  "janRole": "Citizen",
+  "now": "Jorry Cula",
+  "nowRole": "Record Shop Owner",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00183",
+  "jan": "Tariq Lopez",
+  "janRole": "Citizen",
+  "now": "Toby Lamont",
+  "nowRole": "Mutual Aid Network Organizer",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00185",
+  "jan": "Lila Patel",
+  "janRole": "Citizen",
+  "now": "Lila Patty",
+  "nowRole": "Solar Panel Installation Lead",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00186",
+  "jan": "Ramon Thompson",
+  "janRole": "Citizen",
+  "now": "Ray Samson",
+  "nowRole": "Appliance Repair Technician",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00187",
+  "jan": "Ivy Scott",
+  "janRole": "Citizen",
+  "now": "Isla Sike",
+  "nowRole": "Domestic Violence Shelter Director",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00188",
+  "jan": "Sofia Cook",
+  "janRole": "Citizen",
+  "now": "Simone Cleng",
+  "nowRole": "Community Organizer",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00190",
+  "jan": "Jordan Scott",
+  "janRole": "Citizen",
+  "now": "Jackson Sift",
+  "nowRole": "Ex-Offender Reentry Counselor",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00191",
+  "jan": "Darius Scott",
+  "janRole": "Citizen",
+  "now": "Darius Scoot",
+  "nowRole": "Patent Attorney",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00192",
+  "jan": "Brianna Carter",
+  "janRole": "Citizen",
+  "now": "Bea Cartier",
+  "nowRole": "Roofing Contractor",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00193",
+  "jan": "Elena Lewis",
+  "janRole": "Citizen",
+  "now": "Elena Leon",
+  "nowRole": "Longshoreman (Port of Oakland)",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00194",
+  "jan": "Brianna Wong",
+  "janRole": "Citizen",
+  "now": "Yu Zen",
+  "nowRole": "Commercial Insurance Broker",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00195",
+  "jan": "Lorenzo Jackson",
+  "janRole": "Citizen",
+  "now": "Lonzo Jailon",
+  "nowRole": "Sea Level Monitoring Technician",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00196",
+  "jan": "Ivy Carter",
+  "janRole": "Citizen",
+  "now": "Inga Creator",
+  "nowRole": "Boutique Owner",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00197",
+  "jan": "Ramon Reyes",
+  "janRole": "Citizen",
+  "now": "Rigo Ryno",
+  "nowRole": "Vintage Clothing Store Owner",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00202",
+  "jan": "Marco Baker",
+  "janRole": "Retail worker",
+  "now": "Marky Beal",
+  "nowRole": "Retail worker",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00205",
+  "jan": "Travis Green",
+  "janRole": "Construction laborer",
+  "now": "Travis Golin",
+  "nowRole": "Construction laborer",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00206",
+  "jan": "Omar Lee",
+  "janRole": "Citizen",
+  "now": "Omar Lingio",
+  "nowRole": "Vintage Clothing Store Owner",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00207",
+  "jan": "Owen Turner",
+  "janRole": "Taxi driver",
+  "now": "Owen Tower",
+  "nowRole": "Taxi driver",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00208",
+  "jan": "Patrick Wright",
+  "janRole": "Janitor",
+  "now": "Patrick When",
+  "nowRole": "Janitor",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00209",
+  "jan": "Jose Phillips",
+  "janRole": "Server",
+  "now": "Tiu Xiong",
+  "nowRole": "Kombucha Brewer",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00210",
+  "jan": "Devon Young",
+  "janRole": "Server",
+  "now": "Depak Ying",
+  "nowRole": "Server",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00212",
+  "jan": "Jalen Harris",
+  "janRole": "Barista",
+  "now": "Jessie Hess",
+  "nowRole": "Barista",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00214",
+  "jan": "Jose Thompson",
+  "janRole": "Dishwasher",
+  "now": "Jacquez Tearn",
+  "nowRole": "Dishwasher",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00215",
+  "jan": "Rick Williams",
+  "janRole": "Janitor",
+  "now": "Ricky Wilton",
+  "nowRole": "Janitor",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00216",
+  "jan": "Victor Allen",
+  "janRole": "Warehouse worker",
+  "now": "Victor Alize",
+  "nowRole": "Warehouse worker",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00217",
+  "jan": "Kevin Perez",
+  "janRole": "Plumber",
+  "now": "Kenton Pearl",
+  "nowRole": "Plumber",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00218",
+  "jan": "Joel Wright",
+  "janRole": "Mechanic",
+  "now": "Joel Wren",
+  "nowRole": "Mechanic",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00219",
+  "jan": "Tyrone Baker",
+  "janRole": "Nurse aide",
+  "now": "Tyrone Bennington",
+  "nowRole": "Nurse aide",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00220",
+  "jan": "Shawn Green",
+  "janRole": "Taxi driver",
+  "now": "Shawn Gown",
+  "nowRole": "Taxi driver",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00222",
+  "jan": "Travis Perez",
+  "janRole": "Mover",
+  "now": "Travis Paiz",
+  "nowRole": "Mover",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00223",
+  "jan": "Rafael Brown",
+  "janRole": "Mover",
+  "now": "Rafael Brannie",
+  "nowRole": "Mover",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00224",
+  "jan": "Dante Turner",
+  "janRole": "Server",
+  "now": "Dillon Trevor",
+  "nowRole": "Server",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00226",
+  "jan": "Jose Brown",
+  "janRole": "Bakery worker",
+  "now": "Jemeal Brim",
+  "nowRole": "Bakery worker",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00227",
+  "jan": "Colin Scott",
+  "janRole": "Security guard",
+  "now": "Colin Soria",
+  "nowRole": "Security guard",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00228",
+  "jan": "Javier Roberts",
+  "janRole": "Delivery driver",
+  "now": "Javier Robertson",
+  "nowRole": "Delivery driver",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00232",
+  "jan": "Javier Clark",
+  "janRole": "Server",
+  "now": "Jori Clame",
+  "nowRole": "Server",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00233",
+  "jan": "Marcus Williams",
+  "janRole": "Electrician",
+  "now": "Mason Walt",
+  "nowRole": "Electrician",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00234",
+  "jan": "Marcus Allen",
+  "janRole": "Plumber",
+  "now": "Melo Arnez",
+  "nowRole": "Plumber",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00235",
+  "jan": "Patrick Wright",
+  "janRole": "Server",
+  "now": "Aaliyah Brennan",
+  "nowRole": "Mobile Clinic Nurse",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00236",
+  "jan": "Marcus Allen",
+  "janRole": "Bakery worker",
+  "now": "Ravi O'Connell",
+  "nowRole": "Independent Bookstore Owner",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00238",
+  "jan": "Colin Lee",
+  "janRole": "Citizen",
+  "now": "Clearence Leighton",
+  "nowRole": "Physical Therapist",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00239",
+  "jan": "Xavier Campbell",
+  "janRole": "Warehouse worker",
+  "now": "Xiu Cello",
+  "nowRole": "Mover",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00241",
+  "jan": "Marco Allen",
+  "janRole": "Security guard",
+  "now": "Marc Allie",
+  "nowRole": "Security guard",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00245",
+  "jan": "Jalen Lopez",
+  "janRole": "Mechanic",
+  "now": "Jaren Lanning",
+  "nowRole": "Mechanic",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00246",
+  "jan": "Damien Baker",
+  "janRole": "Security guard",
+  "now": "Dearie Beacon",
+  "nowRole": "Security guard",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00248",
+  "jan": "Jose Thompson",
+  "janRole": "Warehouse worker",
+  "now": "Joaquín Nakamura",
+  "nowRole": "Kombucha Brewer",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00249",
+  "jan": "Marco Hill",
+  "janRole": "Mechanic",
+  "now": "Marrin Benry",
+  "nowRole": "Mechanic",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00250",
+  "jan": "Tyrone Young",
+  "janRole": "Taxi driver",
+  "now": "Ty Yule",
+  "nowRole": "Taxi driver",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00251",
+  "jan": "Shawn Williams",
+  "janRole": "Janitor",
+  "now": "Shawn Weller",
+  "nowRole": "Janitor",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00252",
+  "jan": "Hector Lee",
+  "janRole": "Dishwasher",
+  "now": "Hector Leech",
+  "nowRole": "Dishwasher",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00253",
+  "jan": "Joel Lewis",
+  "janRole": "Citizen",
+  "now": "Jango Lango",
+  "nowRole": "Hardware Store Owner",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00254",
+  "jan": "Tyrone Green",
+  "janRole": "Retail worker",
+  "now": "Tyrie Groin",
+  "nowRole": "Retail worker",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00255",
+  "jan": "Howard Turner",
+  "janRole": "Construction laborer",
+  "now": "Howard Travis",
+  "nowRole": "Construction laborer",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00257",
+  "jan": "Damien Martinez",
+  "janRole": "Delivery driver",
+  "now": "Farah Lindqvist",
+  "nowRole": "City Building Inspector",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00259",
+  "jan": "Shawn Williams",
+  "janRole": "Dishwasher",
+  "now": "Kwame Fitzgerald",
+  "nowRole": "Craft Brewery Owner",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00260",
+  "jan": "Kevin Phillips",
+  "janRole": "Warehouse worker",
+  "now": "Kevel Phoul",
+  "nowRole": "Warehouse worker",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00261",
+  "jan": "Ronald Lewis",
+  "janRole": "Painter",
+  "now": "Ronnie Lar",
+  "nowRole": "Painter",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00263",
+  "jan": "Omar Allen",
+  "janRole": "Construction laborer",
+  "now": "Omar Amici",
+  "nowRole": "Construction laborer",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00265",
+  "jan": "Mateo Lopez",
+  "janRole": "Dishwasher",
+  "now": "Matty Lipo",
+  "nowRole": "Dishwasher",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00266",
+  "jan": "Evan Lewis",
+  "janRole": "Server",
+  "now": "Priya Marchetti",
+  "nowRole": "Vintage Clothing Store Owner",
+  "janStillOnLedgerAs": "POP-00200"
+ },
+ {
+  "popid": "POP-00268",
+  "jan": "Shawn Phillips",
+  "janRole": "Janitor",
+  "now": "Shane Phelps",
+  "nowRole": "Janitor",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00271",
+  "jan": "Marco Allen",
+  "janRole": "Electrician",
+  "now": "Luca Petrov",
+  "nowRole": "Dance Choreographer",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00272",
+  "jan": "Jose Campbell",
+  "janRole": "Janitor",
+  "now": "Joseph Cramp",
+  "nowRole": "Janitor",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00273",
+  "jan": "Tyrone Nguyen",
+  "janRole": "Server",
+  "now": "Trenton Nawan",
+  "nowRole": "Server",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00274",
+  "jan": "Evan Baker",
+  "janRole": "Retail worker",
+  "now": "Evan Bing",
+  "nowRole": "Retail worker",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00276",
+  "jan": "Patrick Wright",
+  "janRole": "Janitor",
+  "now": "Dmitri Soto",
+  "nowRole": "Container Yard Supervisor",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00277",
+  "jan": "Ernesto Green",
+  "janRole": "Nurse aide",
+  "now": "Emmet Gorn",
+  "nowRole": "Nurse aide",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00278",
+  "jan": "Colin Baker",
+  "janRole": "Painter",
+  "now": "Colt Biker",
+  "nowRole": "Painter",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00279",
+  "jan": "Marcus Hill",
+  "janRole": "Bakery worker",
+  "now": "Mac Hillie",
+  "nowRole": "Bakery worker",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00280",
+  "jan": "Jalen Johnson",
+  "janRole": "Janitor",
+  "now": "Jerald Jensen",
+  "nowRole": "Janitor",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00282",
+  "jan": "Ernesto Allen",
+  "janRole": "Construction laborer",
+  "now": "Edmund Alegero",
+  "nowRole": "Construction laborer",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00283",
+  "jan": "Owen Lewis",
+  "janRole": "Mechanic",
+  "now": "Owen Low",
+  "nowRole": "Mechanic",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00284",
+  "jan": "Tyrone Lopez",
+  "janRole": "Maintenance tech",
+  "now": "Tyrone Lulu",
+  "nowRole": "Maintenance tech",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00287",
+  "jan": "Bruce Green",
+  "janRole": "Maintenance tech",
+  "now": "Simone Adesanya",
+  "nowRole": "School Principal",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00290",
+  "jan": "Omar Clark",
+  "janRole": "Nurse aide",
+  "now": "Omar Cleo",
+  "nowRole": "Line Cook",
+  "janStillOnLedgerAs": "POP-01243"
+ },
+ {
+  "popid": "POP-00293",
+  "jan": "Marcus Baker",
+  "janRole": "Warehouse worker",
+  "now": "Malot Bielo",
+  "nowRole": "Warehouse worker",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00294",
+  "jan": "Miguel Johnson",
+  "janRole": "Plumber",
+  "now": "Miguel Joson",
+  "nowRole": "Plumber",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00295",
+  "jan": "Christopher Clark",
+  "janRole": "Mover",
+  "now": "Christopher Clerk",
+  "nowRole": "Mover",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00296",
+  "jan": "Devon Brown",
+  "janRole": "Electrician",
+  "now": "Den Blue",
+  "nowRole": "Nurse aide",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00297",
+  "jan": "Jose Walker",
+  "janRole": "Nurse aide",
+  "now": "Jorge Wusther",
+  "nowRole": "Nurse aide",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00298",
+  "jan": "Luis Thompson",
+  "janRole": "Janitor",
+  "now": "Luis Taz",
+  "nowRole": "Janitor",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00299",
+  "jan": "Joel Hill",
+  "janRole": "Plumber",
+  "now": "Joel Henry",
+  "nowRole": "Plumber",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00301",
+  "jan": "Lila Lee",
+  "janRole": "Citizen",
+  "now": "Lila Leap",
+  "nowRole": "Muralist",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00301",
+  "jan": "Jordan Jackson",
+  "janRole": "Citizen",
+  "now": "Lila Leap",
+  "nowRole": "Muralist",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00301",
+  "jan": "Xavier Ward",
+  "janRole": "Citizen",
+  "now": "Lila Leap",
+  "nowRole": "Muralist",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00302",
+  "jan": "Tobias Foster",
+  "janRole": "Citizen",
+  "now": "Toto Foto",
+  "nowRole": "Theater Director",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00303",
+  "jan": "Lorenzo Cook",
+  "janRole": "Citizen",
+  "now": "Lee Coo",
+  "nowRole": "School Psychologist",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00304",
+  "jan": "Andre Ward",
+  "janRole": "Citizen",
+  "now": "Alma Lewis",
+  "nowRole": "International Trade Consultant",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00305",
+  "jan": "Ramon Foster",
+  "janRole": "Citizen",
+  "now": "Rico Fister",
+  "nowRole": "High School Science Teacher",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00305",
+  "jan": "Brianna Scott",
+  "janRole": "Citizen",
+  "now": "Rico Fister",
+  "nowRole": "High School Science Teacher",
+  "janStillOnLedgerAs": "POP-00656"
+ },
+ {
+  "popid": "POP-00306",
+  "jan": "Mina Lee",
+  "janRole": "Citizen",
+  "now": "Mika Loop",
+  "nowRole": "Real Estate Developer",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00307",
+  "jan": "Mina Scott",
+  "janRole": "Citizen",
+  "now": "Minka Slayton",
+  "nowRole": "Jazz Musician",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00308",
+  "jan": "Ariana Scott",
+  "janRole": "Citizen",
+  "now": "Cathy Skeet",
+  "nowRole": "Elder Tech Liaison",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00308",
+  "jan": "Ariana Jackson",
+  "janRole": "Citizen",
+  "now": "Cathy Skeet",
+  "nowRole": "Elder Tech Liaison",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00312",
+  "jan": "Xavier Wong",
+  "janRole": "Citizen",
+  "now": "Wiu Wiu",
+  "nowRole": "High School Science Teacher",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00312",
+  "jan": "Andre Lewis",
+  "janRole": "Citizen",
+  "now": "Wiu Wiu",
+  "nowRole": "High School Science Teacher",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00313",
+  "jan": "Sofia Harris",
+  "janRole": "Citizen",
+  "now": "Soria Herrin",
+  "nowRole": "Stone Mason",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00313",
+  "jan": "Brianna Cook",
+  "janRole": "Citizen",
+  "now": "Soria Herrin",
+  "nowRole": "Stone Mason",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00314",
+  "jan": "Lorenzo Nguyen",
+  "janRole": "Citizen",
+  "now": "Lemante Naruto",
+  "nowRole": "Crane Operator (Port of Oakland)",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00314",
+  "jan": "Sofia Lee",
+  "janRole": "Citizen",
+  "now": "Lemante Naruto",
+  "nowRole": "Crane Operator (Port of Oakland)",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00315",
+  "jan": "Jordan Ward",
+  "janRole": "Citizen",
+  "now": "Jahill West",
+  "nowRole": "Hair Stylist",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00315",
+  "jan": "Sofia Lopez",
+  "janRole": "Citizen",
+  "now": "Jahill West",
+  "nowRole": "Hair Stylist",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00316",
+  "jan": "Lila Cook",
+  "janRole": "Citizen",
+  "now": "Chris Foster",
+  "nowRole": "Grade Schooler",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00317",
+  "jan": "Lila Brown",
+  "janRole": "Citizen",
+  "now": "Lila Bennington",
+  "nowRole": "Oakland City Schools Elementary Teacher",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00318",
+  "jan": "Andre Scott",
+  "janRole": "Citizen",
+  "now": "Carter Harris",
+  "nowRole": "Emergency Management Coordinator",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00319",
+  "jan": "Marcus Carter",
+  "janRole": "Citizen",
+  "now": "Marquis Cale",
+  "nowRole": "Hair Stylist",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00319",
+  "jan": "Kaila Reyes",
+  "janRole": "Citizen",
+  "now": "Marquis Cale",
+  "nowRole": "Hair Stylist",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00320",
+  "jan": "Lorenzo Thompson",
+  "janRole": "Citizen",
+  "now": "Cee Lee",
+  "nowRole": "Autonomous Systems Engineer",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00321",
+  "jan": "Jordan Lee",
+  "janRole": "Citizen",
+  "now": "Jee Lei",
+  "nowRole": "After-School Program Director",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00321",
+  "jan": "Tobias Wong",
+  "janRole": "Citizen",
+  "now": "Jee Lei",
+  "nowRole": "After-School Program Director",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00322",
+  "jan": "Lila Reyes",
+  "janRole": "Citizen",
+  "now": "Lillie Regis",
+  "nowRole": "Addiction Recovery Specialist",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00322",
+  "jan": "Tariq Foster",
+  "janRole": "Citizen",
+  "now": "Lillie Regis",
+  "nowRole": "Addiction Recovery Specialist",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00323",
+  "jan": "Carlos Thompson",
+  "janRole": "Citizen",
+  "now": "Cooper Erazmo",
+  "nowRole": "Upholstery Shop Owner",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00323",
+  "jan": "Darius Lee",
+  "janRole": "Citizen",
+  "now": "Cooper Erazmo",
+  "nowRole": "Upholstery Shop Owner",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00324",
+  "jan": "Marcus Ward",
+  "janRole": "Citizen",
+  "now": "Milan Warmon",
+  "nowRole": "Ceramicist",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00324",
+  "jan": "Sofia Nguyen",
+  "janRole": "Citizen",
+  "now": "Milan Warmon",
+  "nowRole": "Ceramicist",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00325",
+  "jan": "Ivy Lopez",
+  "janRole": "Citizen",
+  "now": "Isabel Lopes",
+  "nowRole": "ESL Teacher",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00326",
+  "jan": "Elena Lee",
+  "janRole": "Citizen",
+  "now": "Eva Langoria",
+  "nowRole": "Vertical Farm Systems Engineer",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00326",
+  "jan": "Xavier Brown",
+  "janRole": "Citizen",
+  "now": "Eva Langoria",
+  "nowRole": "Vertical Farm Systems Engineer",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00327",
+  "jan": "Brianna Ward",
+  "janRole": "Citizen",
+  "now": "Bambi Wart",
+  "nowRole": "Ex-Offender Reentry Counselor",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00328",
+  "jan": "Xavier Thompson",
+  "janRole": "Citizen",
+  "now": "Javier Trenton",
+  "nowRole": "Affordable Childcare Advocate",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00329",
+  "jan": "Lila Harris",
+  "janRole": "Citizen",
+  "now": "Aaron Jackson",
+  "nowRole": "Tai Chi Instructor",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00330",
+  "jan": "Ramon Lee",
+  "janRole": "Citizen",
+  "now": "Blaire Jackson",
+  "nowRole": "Midwife",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00332",
+  "jan": "Darius Reyes",
+  "janRole": "Citizen",
+  "now": "Diego Remo",
+  "nowRole": "Independent Bookstore Owner",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00333",
+  "jan": "Marcus Scott",
+  "janRole": "Citizen",
+  "now": "Moot Soot",
+  "nowRole": "Hair Stylist",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00334",
+  "jan": "Sofia Ward",
+  "janRole": "Citizen",
+  "now": "Solis Walmart",
+  "nowRole": "Housing Authority Inspector",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00334",
+  "jan": "Ivy Thompson",
+  "janRole": "Citizen",
+  "now": "Solis Walmart",
+  "nowRole": "Housing Authority Inspector",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00335",
+  "jan": "Ivy Cook",
+  "janRole": "Citizen",
+  "now": "Imie Calero",
+  "nowRole": "Civil Rights Attorney",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00335",
+  "jan": "Tariq Thompson",
+  "janRole": "Citizen",
+  "now": "Imie Calero",
+  "nowRole": "Civil Rights Attorney",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00336",
+  "jan": "Marcus Lopez",
+  "janRole": "Citizen",
+  "now": "Marmol Lemon",
+  "nowRole": "Graffiti Restoration Artist",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00337",
+  "jan": "Ivy Brown",
+  "janRole": "Citizen",
+  "now": "Iris Baron",
+  "nowRole": "Emergency Management Coordinator",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00337",
+  "jan": "Tariq Reyes",
+  "janRole": "Citizen",
+  "now": "Iris Baron",
+  "nowRole": "Emergency Management Coordinator",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00337",
+  "jan": "Carlos Patel",
+  "janRole": "Citizen",
+  "now": "Iris Baron",
+  "nowRole": "Emergency Management Coordinator",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00338",
+  "jan": "Carlos Carter",
+  "janRole": "Citizen",
+  "now": "Coen Cartier",
+  "nowRole": "Transit Operator (AC Transit)",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00338",
+  "jan": "Andre Thompson",
+  "janRole": "Citizen",
+  "now": "Coen Cartier",
+  "nowRole": "Transit Operator (AC Transit)",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00339",
+  "jan": "Ariana Carter",
+  "janRole": "Citizen",
+  "now": "Kaila Nguyen",
+  "nowRole": "Pupuseria Owner",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00340",
+  "jan": "Jordan Jordan",
+  "janRole": "Citizen",
+  "now": "Jimmie Joseph",
+  "nowRole": "Sustainable Materials Scientist",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00340",
+  "jan": "Marcus Thompson",
+  "janRole": "Citizen",
+  "now": "Jimmie Joseph",
+  "nowRole": "Sustainable Materials Scientist",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00340",
+  "jan": "Mina Carter",
+  "janRole": "Citizen",
+  "now": "Jimmie Joseph",
+  "nowRole": "Sustainable Materials Scientist",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00341",
+  "jan": "Elena Ward",
+  "janRole": "Citizen",
+  "now": "Emilia Wurford",
+  "nowRole": "Tea House Owner",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00341",
+  "jan": "Marcus Foster",
+  "janRole": "Citizen",
+  "now": "Emilia Wurford",
+  "nowRole": "Tea House Owner",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00342",
+  "jan": "Lorenzo Lee",
+  "janRole": "Citizen",
+  "now": "Leo Ling",
+  "nowRole": "Nonprofit Executive Director",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00343",
+  "jan": "Ivy Harris",
+  "janRole": "Citizen",
+  "now": "Iman Horton",
+  "nowRole": "Refugee Resettlement Case Worker",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00344",
+  "jan": "Jordan Foster",
+  "janRole": "Citizen",
+  "now": "Tobert Lewis",
+  "nowRole": "Civil Rights Attorney",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00344",
+  "jan": "Elena Nguyen",
+  "janRole": "Citizen",
+  "now": "Tobert Lewis",
+  "nowRole": "Civil Rights Attorney",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00345",
+  "jan": "Kaila Jackson",
+  "janRole": "Citizen",
+  "now": "Bonnie Brown",
+  "nowRole": "Venture Partner (Ridgeline Ventures)",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00346",
+  "jan": "Ariana Ward",
+  "janRole": "Citizen",
+  "now": "Ingmar Jordan",
+  "nowRole": "Spoken Word Poet",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00348",
+  "jan": "Marcus Jackson",
+  "janRole": "Citizen",
+  "now": "Melony Foster",
+  "nowRole": "Fashion Designer",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00348",
+  "jan": "Xavier Nguyen",
+  "janRole": "Citizen",
+  "now": "Melony Foster",
+  "nowRole": "Fashion Designer",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00350",
+  "jan": "Tobias Nguyen",
+  "janRole": "Citizen",
+  "now": "Tobias Nort",
+  "nowRole": "Tea House Owner",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00350",
+  "jan": "Elena Jackson",
+  "janRole": "Citizen",
+  "now": "Tobias Nort",
+  "nowRole": "Tea House Owner",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00351",
+  "jan": "Ramon Scott",
+  "janRole": "Citizen",
+  "now": "Ryan Stark",
+  "nowRole": "Housing Policy Analyst",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00351",
+  "jan": "Tariq Jackson",
+  "janRole": "Citizen",
+  "now": "Ryan Stark",
+  "nowRole": "Housing Policy Analyst",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00352",
+  "jan": "Kaila Jordan",
+  "janRole": "Citizen",
+  "now": "Kaila Jordache",
+  "nowRole": "GED Program Instructor",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00352",
+  "jan": "Xavier Carter",
+  "janRole": "Citizen",
+  "now": "Kaila Jordache",
+  "nowRole": "GED Program Instructor",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00353",
+  "jan": "Ramon Harris",
+  "janRole": "Citizen",
+  "now": "Ridley Holt",
+  "nowRole": "Nonprofit Executive Director",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00353",
+  "jan": "Mina Thompson",
+  "janRole": "Citizen",
+  "now": "Ridley Holt",
+  "nowRole": "Nonprofit Executive Director",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00353",
+  "jan": "Marcus Reyes",
+  "janRole": "Citizen",
+  "now": "Ridley Holt",
+  "nowRole": "Nonprofit Executive Director",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00354",
+  "jan": "Ivy Jordan",
+  "janRole": "Citizen",
+  "now": "Illy Jile",
+  "nowRole": "Translation Services Provider",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00354",
+  "jan": "Ivy Jordan",
+  "janRole": "Citizen",
+  "now": "Illy Jile",
+  "nowRole": "Translation Services Provider",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00354",
+  "jan": "Tariq Lee",
+  "janRole": "Citizen",
+  "now": "Illy Jile",
+  "nowRole": "Translation Services Provider",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00355",
+  "jan": "Sofia Scott",
+  "janRole": "Citizen",
+  "now": "Sammie Soft",
+  "nowRole": "Community Organizer",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00357",
+  "jan": "Darius Thompson",
+  "janRole": "Citizen",
+  "now": "Andrew Cook",
+  "nowRole": "Neighborhood Watch Captain",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00358",
+  "jan": "Ramon Lewis",
+  "janRole": "Citizen",
+  "now": "Rilen Lend",
+  "nowRole": "Laundromat Owner",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00359",
+  "jan": "Sofia Foster",
+  "janRole": "Citizen",
+  "now": "Soira Flesher",
+  "nowRole": "Emergency Management Coordinator",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00359",
+  "jan": "Marcus Cook",
+  "janRole": "Citizen",
+  "now": "Soira Flesher",
+  "nowRole": "Emergency Management Coordinator",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00360",
+  "jan": "Ivy Davis",
+  "janRole": "Citizen",
+  "now": "Lingo Kim",
+  "nowRole": "Hair Stylist",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00360",
+  "jan": "Jamal Scott",
+  "janRole": "Citizen",
+  "now": "Lingo Kim",
+  "nowRole": "Hair Stylist",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00361",
+  "jan": "Jamal Foster",
+  "janRole": "Citizen",
+  "now": "Jason Flower",
+  "nowRole": "Immigrant Legal Aid Worker",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00361",
+  "jan": "Tariq Davis",
+  "janRole": "Citizen",
+  "now": "Jason Flower",
+  "nowRole": "Immigrant Legal Aid Worker",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00362",
+  "jan": "Tariq Kim",
+  "janRole": "Citizen",
+  "now": "Xavier Davis",
+  "nowRole": "Housing Authority Inspector",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00362",
+  "jan": "Ivy Lee",
+  "janRole": "Citizen",
+  "now": "Xavier Davis",
+  "nowRole": "Housing Authority Inspector",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00363",
+  "jan": "Ramon Davis",
+  "janRole": "Citizen",
+  "now": "Rayon Dart",
+  "nowRole": "Climate Modeling Scientist",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00363",
+  "jan": "Ivy Cruz",
+  "janRole": "Citizen",
+  "now": "Rayon Dart",
+  "nowRole": "Climate Modeling Scientist",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00363",
+  "jan": "Jamal Brown",
+  "janRole": "Citizen",
+  "now": "Rayon Dart",
+  "nowRole": "Climate Modeling Scientist",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00364",
+  "jan": "Kevin Park",
+  "janRole": "Citizen",
+  "now": "Kim Peru",
+  "nowRole": "Retired",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00364",
+  "jan": "Rosa Ochoa",
+  "janRole": "Citizen",
+  "now": "Kim Peru",
+  "nowRole": "Retired",
+  "janStillOnLedgerAs": "POP-00706"
+ },
+ {
+  "popid": "POP-00364",
+  "jan": "Marcus Torres",
+  "janRole": "Citizen",
+  "now": "Kim Peru",
+  "nowRole": "Retired",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00364",
+  "jan": "DeShawn Mitchell",
+  "janRole": "Citizen",
+  "now": "Kim Peru",
+  "nowRole": "Retired",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00364",
+  "jan": "Janelle Brooks",
+  "janRole": "Citizen",
+  "now": "Kim Peru",
+  "nowRole": "Retired",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00365",
+  "jan": "Jasmine Santos",
+  "janRole": "Citizen",
+  "now": "Dexter Patel",
+  "nowRole": "Cybersecurity Analyst",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00365",
+  "jan": "Xavier Robinson",
+  "janRole": "Citizen",
+  "now": "Dexter Patel",
+  "nowRole": "Cybersecurity Analyst",
+  "janStillOnLedgerAs": "POP-00711"
+ },
+ {
+  "popid": "POP-00366",
+  "jan": "Jamal Wong",
+  "janRole": "Citizen",
+  "now": "Alicia Hernandez",
+  "nowRole": "Coffee Roaster",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00366",
+  "jan": "Lorenzo Brown",
+  "janRole": "Citizen",
+  "now": "Alicia Hernandez",
+  "nowRole": "Coffee Roaster",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00366",
+  "jan": "Diego Harris",
+  "janRole": "Citizen",
+  "now": "Alicia Hernandez",
+  "nowRole": "Coffee Roaster",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00367",
+  "jan": "Ronald Allen",
+  "janRole": "Citizen",
+  "now": "Ron Arenson",
+  "nowRole": "Maintenance Tech",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00368",
+  "jan": "Darius Williams",
+  "janRole": "Citizen",
+  "now": "Dom Will",
+  "nowRole": "Machine Learning Engineer (Oakmesh Systems)",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00430",
+  "jan": "Janelle Walker",
+  "janRole": "Citizen",
+  "now": "Juniper Walken",
+  "nowRole": "Flower Shop Owner",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00431",
+  "jan": "Darius Patel",
+  "janRole": "Citizen",
+  "now": "Hassan Montero",
+  "nowRole": "Craft Brewery Owner",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00432",
+  "jan": "DeShawn Walker",
+  "janRole": "Citizen",
+  "now": "Duarte Washerman",
+  "nowRole": "Sound Designer",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00434",
+  "jan": "Jasmine Scott",
+  "janRole": "Citizen",
+  "now": "Jade Soy",
+  "nowRole": "Data Analyst (Gridiron Analytics)",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00435",
+  "jan": "DeShawn Foster",
+  "janRole": "Citizen",
+  "now": "Driscoll Fester",
+  "nowRole": "Graphic Designer",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00445",
+  "jan": "Sofia Flores",
+  "janRole": "Citizen",
+  "now": "Sam Fazio",
+  "nowRole": "Digital Twin Architect",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00447",
+  "jan": "Tariq Flores",
+  "janRole": "Citizen",
+  "now": "Tyler Filet",
+  "nowRole": "Biotech Lab Director (Portside Bio)",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00448",
+  "jan": "Ramon Nguyen",
+  "janRole": "Citizen",
+  "now": "Ray Neal",
+  "nowRole": "AC Transit Bus Operator",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00450",
+  "jan": "Ramon Johnson",
+  "janRole": "Citizen",
+  "now": "Rivers Escodedo",
+  "nowRole": "Carpet Installer",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00451",
+  "jan": "Andre Torres",
+  "janRole": "Citizen",
+  "now": "Andie Topez",
+  "nowRole": "Upholstery Shop Owner",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00452",
+  "jan": "Janelle Foster",
+  "janRole": "Citizen",
+  "now": "Jodi Foil",
+  "nowRole": "Biotech Lab Director (Portside Bio)",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00453",
+  "jan": "Xavier Flores",
+  "janRole": "Citizen",
+  "now": "Thomas Farrot",
+  "nowRole": "Autonomous Systems Engineer",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00458",
+  "jan": "Ramon Brown",
+  "janRole": "Citizen",
+  "now": "Riley Boon",
+  "nowRole": "Food Truck Operator",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00460",
+  "jan": "Brianna Wong",
+  "janRole": "Citizen",
+  "now": "Kenji Okafor",
+  "nowRole": "Patent Attorney",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00463",
+  "jan": "Rosa Perez",
+  "janRole": "Citizen",
+  "now": "Rosie Piru",
+  "nowRole": "Homeless Outreach Worker",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00467",
+  "jan": "Brianna Foster",
+  "janRole": "Citizen",
+  "now": "Cedric Yamamoto",
+  "nowRole": "Craft Brewery Owner",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00469",
+  "jan": "Lorenzo Nguyen",
+  "janRole": "Citizen",
+  "now": "Yusuf Carmichael",
+  "nowRole": "Pediatric Nurse Practitioner",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00470",
+  "jan": "Marcus Johnson",
+  "janRole": "Citizen",
+  "now": "Maren Johns",
+  "nowRole": "Psychotherapist",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00476",
+  "jan": "Jasmine Clark",
+  "janRole": "Citizen",
+  "now": "Jenna Comer",
+  "nowRole": "Real Estate Developer",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00477",
+  "jan": "Tariq Lee",
+  "janRole": "Citizen",
+  "now": "Timothy Leal",
+  "nowRole": "Maritime Safety Inspector",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00484",
+  "jan": "Tariq Allen",
+  "janRole": "Citizen",
+  "now": "Tim Allenson",
+  "nowRole": "Yoga Studio Owner",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00485",
+  "jan": "Janelle Torres",
+  "janRole": "Citizen",
+  "now": "Jillian Tort",
+  "nowRole": "City Permit Coordinator",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00489",
+  "jan": "Ramon Lewis",
+  "janRole": "Citizen",
+  "now": "Thalia Okwu",
+  "nowRole": "Theater Director",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00493",
+  "jan": "Lorenzo Flores",
+  "janRole": "Citizen",
+  "now": "Lima Fila",
+  "nowRole": "Maritime Safety Inspector",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00494",
+  "jan": "Xavier Harris",
+  "janRole": "Citizen",
+  "now": "Weston Herrin",
+  "nowRole": "Refugee Resettlement Case Worker",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00496",
+  "jan": "Rosa Thompson",
+  "janRole": "Citizen",
+  "now": "Rosa Simon",
+  "nowRole": "Auto Body Shop Owner",
+  "janStillOnLedgerAs": null
+ },
+ {
+  "popid": "POP-00499",
+  "jan": "Jamal Scott",
+  "janRole": "Citizen",
+  "now": "Jalen Serf",
+  "nowRole": "School Psychologist",
+  "janStillOnLedgerAs": null
+ }
+]

@@ -85,3 +85,10 @@ Found on the two citizens the agents called contradictions — both answered fro
 - Card daemon (`scripts/wdCardsDaemon.js`, pm2): rebuilds a citizen's card within one 5-minute tick of a row change (318 citizens since 11-02). A stored fact's date is its first extraction, not the card's last build. Unchecked: whether an extracted fact stays `isLatest` after a rebuilt card drops it. Also seen: a Maren fact filed under POP-00795's metadata.
 
 Measurement first, no edits to any life (Rule 4: engine output is the world; a bug is an event — a fix stops new splits, it never rewrites old ones). Every tracked citizen: Status vs career field vs LifeHistory events vs card vs canon vs marital / spouse vs gender in print; counts per kind of split; the event that caused each; the stale-fact test. pipeline.131's person card reads from what this finds.
+
+**Builder's bio agent, the same pattern (relayed 2026-12-05), read against the snapshot:**
+- Employer: all 16 faith-leader rows carry `EmployerBizId` BIZ-00028 = West Oakland Community Center (Community Services) — 47 citizens on it in all; none on their own house (New Covenant is BIZ-00082).
+- Family: Eunice Marston (POP-00753), Ophelia Brenner (00754), Antoine Vermeer (00755), Ramon Solano (00756) — single, 0 children on the row. Context: 481 of 523 married rows name no spouse — a spouse off the ledger is design (the tracked ~0.25%), not a split; a split is the row vs what canon or the card says.
+- Title: canon prints Dr. / Bishop / Senior Pastor; the row's RoleType is "Senior Pastor / Faith Leader" for 15 of 16 leaders, the title lives in Faith_Organizations.Leader; one row carries the title as a first name ("Dr. Brenner", POP-01020, social worker).
+- Age: Supermemory ages vs the row's BirthYear — not yet checked here.
+The daemon's run of single rebuilds today (POP-00753 → 00760) is the bio agent's writes landing.

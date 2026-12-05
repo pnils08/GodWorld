@@ -44,6 +44,7 @@ const RECAPS = path.join(SHOW, 'recaps.json');
 const STANDINGS = path.join(SHOW, 'standings.json');
 const SNAPSHOT = path.join(ROOT, 'output', 'simulation_ledger_snapshot.jsonl');
 const V = 'NIA-SLICE/1';
+const ANGLE_CAP = 500; // the Packet's task.assignment cap (livedExperiencePacketV2.js, clean(story.angle, 500))
 const SR = require('./undockedShowRecord');
 
 // Every applied night on disk, or null when it cannot be read (the slice then carries the feed fields and says so).
@@ -296,9 +297,12 @@ function buildNiaWeeklySlice(cycle) {
   });
   // The angle stays under the Packet's 500-char assignment cap; the per-pilot
   // numbers and careers are typed facts below (agy hunt 1).
-  const angle = 'UNDOCKED week: pilots who flew this cycle (' +
-    pilots.map(p => p.name).join(', ') + ').' +
-    standingsNote(leader) + ' In the chair: ' + pilots.map(p => inChair(p.name, p)).join('; ') + '.';
+  // pipeline.125 (agy built-diff F7b): with a cast of 6 the in-chair clause can push the angle past the cap, where the
+  // Packet would cut it mid-word — then the clause goes (each pilot's role is a typed fact below).
+  const angleHead = 'UNDOCKED week: pilots who flew this cycle (' +
+    pilots.map(p => p.name).join(', ') + ').' + standingsNote(leader);
+  const angleFull = angleHead + ' In the chair: ' + pilots.map(p => inChair(p.name, p)).join('; ') + '.';
+  const angle = angleFull.length <= ANGLE_CAP ? angleFull : angleHead;
   // pipeline.95: a pilot whose every night this cycle is on disk gets those nights in plain words; otherwise the feed's
   // per-pilot totals, as before (said on the pilot: nightSource)
   const nights = loadNightsOrNull();

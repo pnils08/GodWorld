@@ -49,7 +49,15 @@
  *    daily settle fills it. The sidecar carries PointsPending (count of such
  *    nights) so a reader can say the total is not final (codex research.31 F7).
  *
- * Usage: node scripts/undockedStandings.js [--dry-run]
+ *  - pipeline.130 (builder 2026-12-05: "Recount after the fire"): --if-behind
+ *    recounts only when the world's cycleCount differs from the sidecar's
+ *    airedThrough (a fire moved it; no sidecar or an older one counts as
+ *    behind), and stands down while the nightly run holds its lock (that run
+ *    recounts at its end). Silent when the board is current. Run every 5
+ *    minutes by cron, so a Sunday fire's week is on the board before the next
+ *    wake reads it, not at 20:30.
+ *
+ * Usage: node scripts/undockedStandings.js [--dry-run] [--if-behind]
  */
 
 require('/root/GodWorld/lib/env');
@@ -224,17 +232,49 @@ async function writeGrown(tab, values) {
   }
 }
 
+// pipeline.130: the board is behind when the sidecar's cut is not the world's cycle. No sidecar, an unreadable one, or
+// one written before UNDOCKED-STANDINGS/3 (no airedThrough) is behind — a recount is always safe (full recompute).
+function boardBehind(sidecar, cycle) {
+  return !(sidecar && Number(sidecar.airedThrough) === Number(cycle));
+}
+function cutOf(side) {
+  return side && side.airedThrough != null ? 'board aired through C' + side.airedThrough : 'no board cut on file';
+}
+function readSidecar(file) {
+  try { return JSON.parse(fs.readFileSync(file, 'utf8')); } catch (e) { return null; }
+}
+// The nightly run's lock (cron-undocked-run.js LOCK) with a live pid: that run pushes rows and recounts at its end, so a
+// recount now could write a board missing its newest row. A lock whose pid is gone is not held (the runner clears it).
+const RUN_LOCK = path.join(__dirname, '..', 'output', 'spacemolt-show', '.orchestrator.lock');
+function runHolding(lockPath) {
+  let pid;
+  try { pid = Number(String(fs.readFileSync(lockPath, 'utf8')).trim()); } catch (e) { return false; }
+  if (!(Number.isInteger(pid) && pid > 0)) return false;
+  try { process.kill(pid, 0); return true; } catch (e) { return !!(e && e.code === 'EPERM'); }
+}
+
 async function main() {
   const dryRun = process.argv.includes('--dry-run');
-  const feed = await sheets.getSheetData(FEED_TAB);
-  if (!feed || !feed.length) throw new Error(FEED_TAB + ' unreadable — refusing to compute');
+  const ifBehind = process.argv.includes('--if-behind');
   // pipeline.125 C5: K and the world's cycle from World_Config (one read).
   const cfg = await sheets.getSheetAsObjects('World_Config');
-  const K = (await require('./undockedDials').read({ rows: cfg, log: m => console.log('[standings] dials: ' + m) })).undockedGamePointsFrom;
   const cc = cfg.find(r => String(r.Key) === 'cycleCount');
   const cycle = cc ? Number(cc.Value) : NaN;
   // pipeline.129 Task 3: the cycle is the board's cut (aired = TargetCycle <= cycle) whatever K is — no cycle, no board.
   if (!(Number.isFinite(cycle) && cycle >= 1)) throw new Error('World_Config.cycleCount unreadable — the board cannot tell which nights have aired');
+  if (ifBehind) {
+    const side = readSidecar(SIDECAR);
+    if (!boardBehind(side, cycle)) return; // current: no line, no write (runs every 5 minutes)
+    if (runHolding(RUN_LOCK)) {
+      console.log('[standings ' + new Date().toISOString() + '] behind (' + cutOf(side) + ', world C' + cycle +
+        ') — the nightly run holds its lock and recounts at its end; standing down');
+      return;
+    }
+    console.log('[standings ' + new Date().toISOString() + '] behind: ' + cutOf(side) + ', world C' + cycle + ' — recounting');
+  }
+  const K = (await require('./undockedDials').read({ rows: cfg, log: m => console.log('[standings] dials: ' + m) })).undockedGamePointsFrom;
+  const feed = await sheets.getSheetData(FEED_TAB);
+  if (!feed || !feed.length) throw new Error(FEED_TAB + ' unreadable — refusing to compute');
   const rows = compute(feed, { gameFrom: K, cycle });
   console.log('[standings] aired through C' + cycle + '; the week so far (not ranked): ' +
     (Object.keys(rows.week).length ? Object.entries(rows.week).map(([p, w]) => (w.holder || p) + ' ' + w.nights + ' night(s), ' +
@@ -307,7 +347,7 @@ async function main() {
   console.log('[standings] sidecar written: ' + path.relative(path.join(__dirname, '..'), SIDECAR));
 }
 
-module.exports = { compute, gameOrder, HEADERS, POINTS_FROM_CYCLE };
+module.exports = { compute, gameOrder, HEADERS, POINTS_FROM_CYCLE, boardBehind, runHolding };
 
 if (require.main === module) {
   main().catch(e => {

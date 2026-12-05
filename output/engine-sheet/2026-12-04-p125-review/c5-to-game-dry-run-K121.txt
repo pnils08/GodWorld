@@ -1,0 +1,97 @@
+# pipeline.125 C5 — --to-game back-score dry run (read-only), 2026-12-04 22:42–22:45 CST
+# command: node scripts/undockedEpisodeAdapter.js --rescore-points --to-game --game-from 121
+#   assumed K = 121; no --apply; run from a scratch copy of the live show files with the C5 code; 38 game accounts read; nothing written.
+#   K only decides which nights count as TargetCycle >= K; with --to-game every progress night converts, so the diff is the same for any K > 119.
+
+[rescore-points] scope: every archived pilot, every night
+[rescore-points] 105 archived night(s), 38 account(s) read
+  POP-00008 P Slayer | 30 pts over 2 night(s) (game total 30), 2 to write — First Contact 5, Wanderer 10, Maiden Jump 5, Voyager I 10
+  POP-00298 Luis Taz | 30 pts over 3 night(s) (game total 30), 3 to write — First Contact 5, Wanderer 10, Maiden Jump 5, Voyager I 10
+  POP-00530 Lena Okafor | 30 pts over 3 night(s) (game total 30), 3 to write — First Contact 5, Wanderer 10, Maiden Jump 5, Voyager I 10
+  POP-00957 David Okonkwo | 30 pts over 2 night(s) (game total 30), 2 to write — Wanderer 10, First Steps 5, Maiden Jump 5, Voyager I 10
+  POP-01188 Marguerite Kimball-Ostrow | 30 pts over 3 night(s) (game total 30), 3 to write — Wanderer 10, Maiden Jump 5, Voyager I 10, First Contact 5
+  POP-00184 Brooklyn Nguyen | 25 pts over 2 night(s) (game total 25), 2 to write — Wanderer 10, Maiden Jump 5, Voyager I 10
+  POP-00230 Jett Walker | 25 pts over 2 night(s) (game total 25), 2 to write — Wanderer 10, Maiden Jump 5, Voyager I 10
+  POP-00647 Ronald Silk | 25 pts over 2 night(s) (game total 25), 2 to write — Wanderer 10, Maiden Jump 5, Voyager I 10
+  POP-00918 Manju Abebe | 25 pts over 2 night(s) (game total 25), 2 to write — Wanderer 10, Maiden Jump 5, Voyager I 10
+  POP-01195 Elijah Brown | 25 pts over 2 night(s) (game total 25), 2 to write — Wanderer 10, Maiden Jump 5, Voyager I 10
+  POP-01209 Daniela Kapoor | 25 pts over 3 night(s) (game total 25), 3 to write — Maiden Jump 5, Wanderer 10, Voyager I 10
+  POP-00151 Victor Han | 20 pts over 2 night(s) (game total 20), 2 to write — Maiden Jump 5, Wanderer 10, First Steps 5
+  POP-00597 Eric Taveras | 20 pts over 3 night(s) (game total 20), 0 to write — Maiden Jump 5, First Steps 5, Wanderer 10
+  POP-00663 Soo Loo | 20 pts over 5 night(s) (game total 20), 2 to write — First Steps 5, Maiden Jump 5, Wanderer 10
+  POP-00816 Daphne Stafford | 20 pts over 2 night(s) (game total 20), 1 to write — First Steps 5, Wanderer 10, Maiden Jump 5
+  POP-01224 Trevor Henderson | 20 pts over 2 night(s) (game total 20), 2 to write — Maiden Jump 5, Wanderer 10, First Steps 5
+  POP-00127 Mason Miller | 10 pts over 2 night(s) (game total 10), 2 to write — First Steps 5, Maiden Jump 5
+  POP-00141 Priya Narang | 10 pts over 2 night(s) (game total 10), 0 to write — First Steps 5, Maiden Jump 5
+  POP-00143 Clarissa Dane | 10 pts over 9 night(s) (game total 10), 0 to write — First Steps 5, Maiden Jump 5
+  POP-00235 Aaliyah Brennan | 10 pts over 2 night(s) (game total 10), 0 to write — First Steps 5, Maiden Jump 5
+  POP-00688 Merkin Jumper | 10 pts over 7 night(s) (game total 10), 0 to write — First Steps 5, Maiden Jump 5
+  POP-00770 Kato Rivers | 10 pts over 3 night(s) (game total 10), 0 to write — First Steps 5, Maiden Jump 5
+  POP-00775 Sammie Alvarez | 10 pts over 3 night(s) (game total 10), 0 to write — First Steps 5, Maiden Jump 5
+  POP-00836 Cristina Booker | 10 pts over 2 night(s) (game total 10), 0 to write — First Steps 5, Maiden Jump 5
+  POP-00926 Briar Soto | 10 pts over 2 night(s) (game total 10), 0 to write — First Steps 5, Maiden Jump 5
+  POP-00962 Marcus Walker | 10 pts over 7 night(s) (game total 10), 0 to write — First Steps 5, Maiden Jump 5
+  POP-01053 Rosario Medina | 10 pts over 3 night(s) (game total 10), 0 to write — First Steps 5, Maiden Jump 5
+  POP-01077 Rafael Phillips | 10 pts over 2 night(s) (game total 10), 0 to write — Maiden Jump 5, First Steps 5
+  POP-01203 Iris Pham | 10 pts over 2 night(s) (game total 10), 0 to write — First Steps 5, Maiden Jump 5
+  POP-00031 Martin Richards | 5 pts over 2 night(s) (game total 5), 0 to write — First Steps 5
+  POP-00121 Otis Redd | 5 pts over 2 night(s) (game total 5), 0 to write — First Steps 5
+  POP-00190 Jackson Sift | 5 pts over 2 night(s) (game total 5), 0 to write — First Steps 5
+  POP-00287 Simone Adesanya | 5 pts over 2 night(s) (game total 5), 0 to write — First Steps 5
+  POP-00300 Belle Lopez | 5 pts over 3 night(s) (game total 5), 0 to write — First Steps 5
+  POP-00495 Rosalind Young | 5 pts over 2 night(s) (game total 5), 0 to write — First Steps 5
+  POP-00731 Leanne Wu | 5 pts over 2 night(s) (game total 5), 0 to write — First Steps 5
+  POP-00734 Father Miguel | 5 pts over 2 night(s) (game total 5), 0 to write — Maiden Jump 5
+  POP-00842 Wanjiru Liu | 5 pts over 2 night(s) (game total 5), 0 to write — First Steps 5
+[rescore-points] game points from TargetCycle 121 (--to-game: every progress night converts): 35 night(s) convert, 35 night(s) change on disk
+  EpisodeId | TargetCycle | pilot | PointsDelta old -> new | PointsShare | copies to write
+  undocked-pop00816-Y3C9-e2 | 114 | POP-00816 Daphne Stafford | 27.93 -> 15 | 27.93 | archive,archive-share,intake,pack
+  undocked-pop00298-Y3C10 | 115 | POP-00298 Luis Taz | 30.72 -> 20 | 30.72 | archive,archive-share,intake,pack
+  undocked-pop00298-Y3C10-e2 | 115 | POP-00298 Luis Taz | 7.24 -> 0 | 7.24 | archive,archive-share,intake,pack
+  undocked-pop00298-Y3C10-e3 | 115 | POP-00298 Luis Taz | 7.23 -> 10 | 7.23 | archive,archive-share,intake,pack
+  undocked-pop00530-Y3C10 | 115 | POP-00530 Lena Okafor | 26.84 -> 20 | 26.84 | archive,archive-share,intake,pack
+  undocked-pop00530-Y3C10-e2 | 115 | POP-00530 Lena Okafor | 5.99 -> 0 | 5.99 | archive,archive-share,intake,pack
+  undocked-pop00530-Y3C10-e3 | 115 | POP-00530 Lena Okafor | 7.74 -> 10 | 7.74 | archive,archive-share,intake,pack
+  undocked-pop00647-Y3C10 | 115 | POP-00647 Ronald Silk | 27.93 -> 15 | 27.93 | archive,archive-share,intake,pack
+  undocked-pop00647-Y3C10-e2 | 115 | POP-00647 Ronald Silk | 10.22 -> 10 | 10.22 | archive,archive-share,intake,pack
+  undocked-pop00008-Y3C11 | 116 | POP-00008 P Slayer | 31.63 -> 20 | 31.63 | archive,archive-share,intake,pack
+  undocked-pop00008-Y3C11-e2 | 116 | POP-00008 P Slayer | 12.23 -> 10 | 12.23 | archive,archive-share,intake,pack
+  undocked-pop00184-Y3C11 | 116 | POP-00184 Brooklyn Nguyen | 24.93 -> 15 | 24.93 | archive,archive-share,intake,pack
+  undocked-pop00184-Y3C11-e2 | 116 | POP-00184 Brooklyn Nguyen | 11.83 -> 10 | 11.83 | archive,archive-share,intake,pack
+  undocked-pop01195-Y3C11 | 116 | POP-01195 Elijah Brown | 28.13 -> 15 | 28.13 | archive,archive-share,intake,pack
+  undocked-pop01195-Y3C11-e2 | 116 | POP-01195 Elijah Brown | 10.22 -> 10 | 10.22 | archive,archive-share,intake,pack
+  undocked-pop00663-Y3C12 | 117 | POP-00663 Soo Loo | 11.13 -> 0 | 11.13 | archive,archive-share,intake,pack
+  undocked-pop00663-Y3C12-e2 | 117 | POP-00663 Soo Loo | 16.3 -> 10 | 16.3 | archive,archive-share,intake,pack
+  undocked-pop00918-Y3C12 | 117 | POP-00918 Manju Abebe | 27.42 -> 15 | 27.42 | archive,archive-share,intake,pack
+  undocked-pop00918-Y3C12-e2 | 117 | POP-00918 Manju Abebe | 11.83 -> 10 | 11.83 | archive,archive-share,intake,pack
+  undocked-pop01188-Y3C12 | 117 | POP-01188 Marguerite Kimball-Ostrow | 27.93 -> 15 | 27.93 | archive,archive-share,intake,pack
+  undocked-pop01188-Y3C12-e2 | 117 | POP-01188 Marguerite Kimball-Ostrow | 9.23 -> 10 | 9.23 | archive,archive-share,intake,pack
+  undocked-pop01188-Y3C12-e3 | 117 | POP-01188 Marguerite Kimball-Ostrow | 11.92 -> 5 | 11.92 | archive,archive-share,intake,pack
+  undocked-pop00230-Y3C13 | 118 | POP-00230 Jett Walker | 21.82 -> 15 | 21.82 | archive,archive-share,intake,pack
+  undocked-pop00230-Y3C13-e2 | 118 | POP-00230 Jett Walker | 13.33 -> 10 | 13.33 | archive,archive-share,intake,pack
+  undocked-pop00957-Y3C13 | 118 | POP-00957 David Okonkwo | 29.92 -> 20 | 29.92 | archive,archive-share,intake,pack
+  undocked-pop00957-Y3C13-e2 | 118 | POP-00957 David Okonkwo | 12.53 -> 10 | 12.53 | archive,archive-share,intake,pack
+  undocked-pop01209-Y3C13 | 118 | POP-01209 Daniela Kapoor | 23.14 -> 5 | 23.14 | archive,archive-share,intake,pack
+  undocked-pop01209-Y3C13-e2 | 118 | POP-01209 Daniela Kapoor | 10.73 -> 10 | 10.73 | archive,archive-share,intake,pack
+  undocked-pop01209-Y3C13-e3 | 118 | POP-01209 Daniela Kapoor | 9.43 -> 10 | 9.43 | archive,archive-share,intake,pack
+  undocked-pop00127-Y3C14 | 119 | POP-00127 Mason Miller | 22.14 -> 10 | 22.14 | archive,archive-share,intake,pack
+  undocked-pop00127-Y3C14-e2 | 119 | POP-00127 Mason Miller | 7.91 -> 0 | 7.91 | archive,archive-share,intake,pack
+  undocked-pop00151-Y3C14 | 119 | POP-00151 Victor Han | 23.14 -> 5 | 23.14 | archive,archive-share,intake,pack
+  undocked-pop00151-Y3C14-e2 | 119 | POP-00151 Victor Han | 16.53 -> 15 | 16.53 | archive,archive-share,intake,pack
+  undocked-pop01224-Y3C14 | 119 | POP-01224 Trevor Henderson | 18.93 -> 5 | 18.93 | archive,archive-share,intake,pack
+  undocked-pop01224-Y3C14-e2 | 119 | POP-01224 Trevor Henderson | 15.55 -> 15 | 15.55 | archive,archive-share,intake,pack
+[rescore-points] tab cells to write: 35 PointsDelta + 35 PointsShare + 1 header cell (PointsShare column)
+[rescore-points] dry-run — no write (add --apply)
+
+# Board preview: this diff applied to the live Undocked_Feed tab read at 22:38 (undockedStandings compute(), read-only)
+rows rewritten 35 of 35 (tab 105 rows)
+after back-score, cycle 120 (< K): board share; CyclesLed changed vs today for 0 pilots
+share board top 3 at cycle 120: Marguerite Kimball-Ostrow 49.08 | Luis Taz 45.19 | P Slayer 43.86
+game board at cycle 121 top 7:
+  #1 Lena Okafor (POP-00530) points 30 credits 18 led 0
+  #2 Luis Taz (POP-00298) points 30 credits 0 led 2
+  #3 P Slayer (POP-00008) points 30 credits 0 led 0
+  #4 Marguerite Kimball-Ostrow (POP-01188) points 30 credits 0 led 3
+  #5 David Okonkwo (POP-00957) points 30 credits 0 led 0
+  #6 Ronald Silk (POP-00647) points 25 credits 0 led 0
+  #7 Elijah Brown (POP-01195) points 25 credits 0 led 0

@@ -312,7 +312,10 @@ async function main() {
 
   // Verify-after-write (engine rule): read back and confirm shape.
   const back = await sheets.getSheetData(TAB);
-  const gotRows = back.filter(r => String(r[1] || '').startsWith('POP-')).length;
+  // pipeline.130 (agy F2b): count the read-back rows that carry a POPID this run wrote — the same rows compute()
+  // emits, whatever their shape — so a row the board accepts can never fail its own verify every 5 minutes.
+  const wrote = new Set(rows.map(r => String(r[1])));
+  const gotRows = back.slice(1).filter(r => wrote.has(String(r[1] || ''))).length;
   if (gotRows !== rows.length) {
     throw new Error('verify failed: wrote ' + rows.length + ' pilot rows, read back ' + gotRows);
   }
@@ -322,7 +325,7 @@ async function main() {
   // Written whole (temp + rename, pipeline.125 C4): a two-pilot night ends near
   // the 21:30 wake, which reads this file (undockedShowRecord) — never a torn one.
   fs.mkdirSync(path.dirname(SIDECAR), { recursive: true });
-  const tmp = SIDECAR + '.tmp';
+  const tmp = SIDECAR + '.tmp.' + process.pid; // pipeline.130 (agy F2a): two overlapping recounts never share a temp file
   // UNDOCKED-STANDINGS/3 (pipeline.129): rows = the aired board (TargetCycle <= airedThrough); each row carries the
   // pilot's week so far beside it (Week*: nights past the cut, their read points, unread nights, credits — never
   // ranked); `week` holds every pilot with nights past the cut, newcomers not yet on the board included.
@@ -351,7 +354,7 @@ module.exports = { compute, gameOrder, HEADERS, POINTS_FROM_CYCLE, boardBehind, 
 
 if (require.main === module) {
   main().catch(e => {
-    console.error('[standings] FATAL: ' + (e && e.message || e));
+    console.error('[standings ' + new Date().toISOString() + '] FATAL: ' + (e && e.message || e)); // agy F1: dated on a 5-min cron
     process.exit(1);
   });
 }

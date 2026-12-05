@@ -318,5 +318,23 @@ INIT-008, INIT-013: Status proposed, ImplementationPhase `stalled` (C117 Sunday 
 ### G-EC-p125a — the weekly UNDOCKED digest's usage label prints the desk key [mechanical] [open]
 `phase07-evening-media/mediaRoomIntake.js:577-584` `describeUsageContext_` labels only desk `undocked` as "an UNDOCKED show segment"; the weekly digest's `undocked-digest` prints "a Bay Tribune undocked-digest desk piece" in a pilot's life record. Found by pipeline.125's review (F25); left out of its engine cut (agy B6). One-string fix in the next engine cut that touches phase07.
 
+### G-EC-p125b — a pilot's in-game plan is lost when the runner cuts the night [mechanical] [open]
+pipeline.125 review F4 (`output/engine-sheet/2026-12-04-p125-review/review.md`): 22 of 34 nights end at "Shutting down gracefully" — the runner SIGKILLs 15 s after SIGINT (`scripts/undockedEpisode.js:42`, `:239-243`), so the pilot's handoff note never saves; the brief promises "you pick up where you left off" (`undockedMissionBrief.js:65`). The ship carries over, the plan does not. Two nights a pilot a week (S2) doubles the exposure. Left out of the build (not a ruling's need).
+
+### G-EC-p125c — standings.json counts nights that have not aired; the engine's board does not [mechanical] [open]
+pipeline.125 review F7: `undockedStandings.js` (ranked board) sums every tab row; the engine loader counts TargetCycle ≤ cycle (`loadEventContentLedger.js`). A mid-week night that tips the lead → Nia, the wakes and the Saturday audit name one leader, the `$LEADER` life lines and the house line another. The C5 leader replay counts aired rows only; the ranked board still does not.
+
+### G-EC-p125d — the nightly cast falls back to the August draw on a tab read failure [mechanical] [open]
+pipeline.125 review F11: `cron-undocked-run.js` `loadCast` falls back to `output/spacemolt-show/draws/draw-1.json` (Aug 16) on any Undocked_Draw read failure — one Sheets hiccup flies an August pilot and mints credentials on demand. More pilots a night, more reads.
+
+### G-EC-p125e — a returning pilot is briefed from their first draw [mechanical] [open]
+pipeline.125 review F12: `ensureBrief` keeps a brief whose first-line marker matches; the C4 marker carries the dials (`/7 m= n= b=`), not the pilot's facts, so a re-drawn citizen with a new job or hood keeps the old brief after tonight's one /7 regeneration. Chance a week's cast of six holds a past pilot ≈ 21%. The fix point: add the pilot's facts to the marker (build plan N4).
+
+### G-EC-p125f — a fire that lands mid-flight-run misses that run's nights [mechanical] [open]
+pipeline.125 review F23: `cron-undocked-run.js` reads the cycle once at start; a fire landing mid-run pushes rows at TargetCycle = old + 1 after the engine read the tab — on the board, never in `S.undockedFeedEntries` (no lines, no settled bets). Two a night widens the run from ~25 to ~51 min (20:30 → ~21:22). Live fires run by day today.
+
+### G-EC-p125g — game points are front-loaded against returning guests [judgment] [asked 12-05]
+pipeline.125 review F20: game points come from achievements a captain earns once (a first dock, a first jump, ten systems); a newcomer's first night scores 15–20 on the cheap ones, a returning guest who already holds them scores less for the same night. Collides with the builder's "repeat guests" ruling. Put to the builder 12-05.
+
 ### G-EC100 — the reporter-morning cap check counts reasoning as reply, 2026-12-04 [mechanical] [open]
 `scripts/cron-desk-run.js:1564-1567` `angleCapHit` flags CAP HIT when `completion >= maxTokens`; OpenRouter's `completion_tokens` include reasoning tokens, so a reasoning seat model on the 4 no-seat-file mornings (`citizenVoice --seat-file`, `REPORTER_WAKE`) whose reply stopped on its own (`finish: stop`) reads as cut. The `finish === 'length'` half is right. Found by agy's infrastructure.21 Task 2 review (F3); not in that row's scope (W3). The 4 seats move to seat files in pipeline.126.

@@ -41,7 +41,10 @@ check('brief path convention', B.briefPathFor('POP-01076').endsWith('missions/un
 
 // 2026-10-11 — the pilot knows what the show is for (builder-direct). In-world
 // register, exact command names, version marker.
-check('version marker leads the brief', brief.startsWith(B.BRIEF_VERSION + '\n') && /^UNDOCKED-BRIEF\/\d+$/.test(B.BRIEF_VERSION));
+// pipeline.125 C4: the first line is the version plus the dials the brief was written under
+check('version marker leads the brief', brief.startsWith(B.BRIEF_VERSION + ' m=') && /^UNDOCKED-BRIEF\/\d+$/.test(B.BRIEF_VERSION));
+check('default marker: 20 minutes, two nights, the share board', brief.split('\n')[0] === B.BRIEF_VERSION + ' m=20 n=2 b=share');
+check('nights round 7 x pilots / cast: 1 of 3 and 2 of 6 are two', B.nightsFor(1, 3) === 2 && B.nightsFor(2, 6) === 2);
 check('version is never the reverted /3', B.BRIEF_VERSION !== 'UNDOCKED-BRIEF/3');
 check('rules block present', brief.includes(B.SHOW_RULES.trim()));
 check('the show: lottery + the chair', /drawn by lottery/.test(brief) && /hold the chair/.test(brief));

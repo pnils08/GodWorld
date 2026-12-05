@@ -207,9 +207,10 @@ check('sequenced id passes real-world-date wall',
     const a = reqs[0].appendDimension; m.appended += a.length; m.width += a.length;
     m.dim = a.dimension; m.sheetId = a.sheetId;
   };
-  check('a 12-wide grid grows by the missing column, then writes',
-    (await G.ensureFeedHeader(m, m.tab[0])) === true && m.appended === 1 && m.dim === 'COLUMNS' &&
-    m.sheetId === 7 && m.tab[0][12] === 'PointsDelta');
+  // pipeline.125 C5: the feed now ends PointsDelta, PointsShare — a 12-wide grid grows by both
+  check('a 12-wide grid grows by the missing columns, then writes',
+    (await G.ensureFeedHeader(m, m.tab[0])) === true && m.appended === 2 && m.dim === 'COLUMNS' &&
+    m.sheetId === 7 && m.tab[0][12] === 'PointsDelta' && m.tab[0][13] === 'PointsShare');
   m = mock(twelve);
   m.updateRangeByPosition = async function () { throw new Error('quota exceeded'); };
   threw = false;

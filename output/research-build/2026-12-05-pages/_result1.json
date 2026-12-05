@@ -1,0 +1,91 @@
+{
+ "chunk": 1,
+ "citizens": 54,
+ "agreeOrAddOnly": 48,
+ "withConflict": 6,
+ "conflicts": [
+  {
+   "popid": "POP-00231",
+   "name": "Calvin Turner",
+   "tier": "2",
+   "kind": "children",
+   "page": "But hey, if it means my grandkids can catch a bus that actually shows up on time?",
+   "when": "2026-07-23",
+   "row": "NumChildren 0, no childrenNames",
+   "class": "page has children, row NumChildren 0"
+  },
+  {
+   "popid": "POP-00744",
+   "name": "Tomas Renteria",
+   "tier": "2",
+   "kind": "age",
+   "page": "My dad used to joke that they'd finish it when I was old enough to drive, and now I'm almost there and it's still just... dirt and fences. (also 'my mom drives me', 'walk with my mom to get groceries')",
+   "when": "2026-07-23",
+   "row": "ageAt2042 35; Podcast Host / Line Cook",
+   "class": "page speaks as a teen, row adult"
+  },
+  {
+   "popid": "POP-00192",
+   "name": "Bea Cartier",
+   "tier": "4",
+   "kind": "children",
+   "page": "Then my oldest daughter's neighbor works in their front office and mentioned it over the fence. (also 'The kids are grown')",
+   "when": "2026-11-26",
+   "row": "NumChildren 0, no childrenNames",
+   "class": "page has children, row NumChildren 0"
+  },
+  {
+   "popid": "POP-00440",
+   "name": "Xing Patel",
+   "tier": "3",
+   "kind": "retired",
+   "page": "I've been enjoying my retirement.",
+   "when": "2026-11-16",
+   "row": "RoleType Ship Repair Foreman, employer Port of Oakland (active job)",
+   "class": "page says retired, row active job"
+  },
+  {
+   "popid": "POP-00302",
+   "name": "Toto Foto",
+   "tier": "4",
+   "kind": "retired",
+   "page": "You know, retirement... it's a strange thing. (also 'The first free morning...', 'Some things don't retire, I guess.')",
+   "when": "2026-11-30",
+   "row": "RoleType Theater Director (active job; no employer)",
+   "class": "page says retired, row active job"
+  },
+  {
+   "popid": "POP-00802",
+   "name": "Funmi Shah",
+   "tier": "4",
+   "kind": "spouse",
+   "page": "The rent kept climbing, and after my husband passed, it just didn't make sense to stay.",
+   "when": "2026-07-23",
+   "row": "MaritalStatus married (SpouseId empty)",
+   "class": "page widowed, row married"
+  }
+ ],
+ "recordSelfConflicts": [
+  {
+   "popid": "POP-00440",
+   "name": "Xing Patel",
+   "lifeHistory": "C116 — [Retirement] transitioned into retirement",
+   "row": "RoleType Ship Repair Foreman, employer Port of Oakland",
+   "class": "lifeHistory retirement, row active job"
+  },
+  {
+   "popid": "POP-00302",
+   "name": "Toto Foto",
+   "lifeHistory": "Y3C14 — [Retirement] stepped back from professional life",
+   "row": "RoleType Theater Director",
+   "class": "lifeHistory retirement, row active job"
+  }
+ ],
+ "classCounts": {
+  "page has children, row NumChildren 0": 2,
+  "page speaks as a teen, row adult": 1,
+  "page says retired, row active job": 2,
+  "page widowed, row married": 1,
+  "lifeHistory retirement, row active job": 2
+ }
+}

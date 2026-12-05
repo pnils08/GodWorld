@@ -134,3 +134,12 @@ Reached canon (on-disk editions C78–C102 only; C40–C77 are in bay-tribune an
 - The measure is each citizen's own page (`citizen-pages`, `cp-POP-…`) against their row. Canon is not swept; a wrong printed fact is left to the lore writers; the unexplainable cases come to the builder one by one (the duet's Drive doc is where they surface).
 - Pages exist for 572 of 1,084 rows (`SMPageId` set): tier 1 29, tier 2 57, tier 3 116, tier 4 370; 344 of them married or with a child count on the row.
 - What a wake reads (checked, `lib/citizenWakePrompt.js`, `lib/wakePerception.js`): the row (identity, family, own record), the card built from the row ("Who you are": bio, marital, fame, 3 newest canon appearances by current name), the last ~5 LifeHistory lines, the page (recent reflections + this Cycle whole), and `search_my_memory` over the whole page.
+
+**Page sweep result (2026-12-05, four Sonnet agents over `2026-12-05-pages/_chunk1-4.json`, results `_result1-4.json`; sharpest quotes re-read from the dumps).** 572 pages read; 253 state who the citizen is; 233 agree or only add; **20 conflict**:
+- Retirement line, row still working — Maren Johns, Elle Lilo, Toto Foto (+ Xing Patel: Status Retired, RoleType still "Ship Repair Foreman"). Ledger-wide: 10 rows carry a [Retirement] line; 5 keep an active RoleType and Status with CareerStage "retired" (Johns, Lilo, Foto, Jessie Berry, Antoine Vermeer). The retirement event sets CareerStage only.
+- Page has a child, row has none (8): Elias Varek T1 ("my daughter", 3 reflections, 10-02 / 10-13), Dax Monroe T2, Calvin Turner T2 (grandkids), Bea Cartier, Rigo Ryno, Victor Alize, Cooper Erazmo, Luca Petrov.
+- Spouse: Funmi Shah — "after my husband passed" (eight sentences, 07-23); row married.
+- Age: Tomas Renteria (born 2007) writes as a teen ("almost old enough to drive", 07-23); Lucia Polito "sixty-four years in Fruitvale", row 55.
+- Origin: Ernesto Quintero T1 "I grew up in West Oakland" (11-25); row Pennsylvania.
+- Work: Rick Walker T1 "working doubles at the diner" (row K-8 teacher, formerly line cook); Irene Fay "I run a coffee shop" (row barista); Yuki Ji another bar; Enzo Walker "I work at Oakmesh" (row plumber).
+- By month written: June 1, July 6, Aug 1, Sept 2, Oct 4, Nov 5, Dec 1.

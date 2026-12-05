@@ -1,0 +1,63 @@
+{
+ "chunk": 2,
+ "citizens": 68,
+ "agreeOrAddOnly": 63,
+ "withConflict": 5,
+ "conflicts": [
+  {
+   "popid": "POP-00197",
+   "name": "Rigo Ryno",
+   "tier": "4",
+   "kind": "children",
+   "page": "My daughter left a sweater here last visit, still draped over the chair like she might walk in any minute.",
+   "when": "2026-07-23",
+   "row": "NumChildren 0, no childrenNames, single",
+   "class": "page has child, row NumChildren 0"
+  },
+  {
+   "popid": "POP-00216",
+   "name": "Victor Alize",
+   "tier": "4",
+   "kind": "children",
+   "page": "Maria's been talking about planning a big summer barbecue, and the kids are keeping us busy—which is exactly how I like it.",
+   "when": "2026-10-28",
+   "row": "NumChildren 0, no childrenNames (married, no SpouseId)",
+   "class": "page has child, row NumChildren 0"
+  },
+  {
+   "popid": "POP-00323",
+   "name": "Cooper Erazmo",
+   "tier": "4",
+   "kind": "children",
+   "page": "Dreading another call from my daughter about her car troubles—love her to death, but every time that phone rings lately it's another repair bill I'm helping cover.",
+   "when": "2026-07-22",
+   "row": "NumChildren 0, no childrenNames, single",
+   "class": "page has child, row NumChildren 0"
+  },
+  {
+   "popid": "POP-00794",
+   "name": "Irene Fay",
+   "tier": "2",
+   "kind": "work",
+   "page": "I run a coffee shop on my street.",
+   "when": "2026-12-03",
+   "row": "RoleType Barista, employer Sunrise Cafe (age 19; page elsewhere says \"As a barista, I mostly just focus on my job\")",
+   "class": "page work differs from row role/employer"
+  },
+  {
+   "popid": "POP-00783",
+   "name": "Yuki Ji",
+   "tier": "4",
+   "kind": "work",
+   "page": "I've worked at Lakeside Whisper Bar on quiet nights... I work as a bartender around here",
+   "when": "2026-09-11",
+   "row": "employerName Blue Lantern Bar",
+   "class": "page work differs from row role/employer"
+  }
+ ],
+ "recordSelfConflicts": [],
+ "classCounts": {
+  "page has child, row NumChildren 0": 3,
+  "page work differs from row role/employer": 2
+ }
+}

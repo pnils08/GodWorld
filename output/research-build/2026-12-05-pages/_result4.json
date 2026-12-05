@@ -1,0 +1,41 @@
+{
+ "chunk": 4,
+ "citizens": 67,
+ "agreeOrAddOnly": 65,
+ "withConflict": 2,
+ "conflicts": [
+  {
+   "popid": "POP-00050",
+   "name": "Ernesto Quintero",
+   "tier": "1",
+   "kind": "origin",
+   "page": "I grew up in West Oakland taking the bus to the Coliseum, and I've watched guys like Mark carry this city.",
+   "when": "2026-11-25",
+   "row": "OrginCity: Pennsylvania",
+   "class": "page origin differs from OrginCity"
+  },
+  {
+   "popid": "POP-00789",
+   "name": "Elias Varek",
+   "tier": "1",
+   "kind": "children",
+   "page": "My daughter drew one just like it last summer, and I think that's why I keep circling back—it's the only infrastructure out here that wasn't built by committee. (also 2026-10-02 and 2026-10-13: \"I remember doing that with my daughter last summer\", \"My daughter drew one just like it last summer\")",
+   "when": "2026-10-13",
+   "row": "single, NumChildren 0, no childrenNames",
+   "class": "page has child, row NumChildren 0"
+  }
+ ],
+ "recordSelfConflicts": [
+  {
+   "popid": "POP-00134",
+   "name": "Brianna Lee",
+   "lifeHistory": "Y3C7 — [Household] watched a movie with the kids piled on the couch",
+   "row": "single, NumChildren 0, no childrenNames",
+   "class": "lifeHistory own kids, row NumChildren 0 (weak: could be generic Household template)"
+  }
+ ],
+ "classCounts": {
+  "page origin differs from OrginCity": 1,
+  "page has child, row NumChildren 0": 1
+ }
+}

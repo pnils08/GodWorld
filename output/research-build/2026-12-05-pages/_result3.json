@@ -1,0 +1,106 @@
+{
+ "chunk": 3,
+ "citizens": 64,
+ "agreeOrAddOnly": 57,
+ "withConflict": 7,
+ "conflicts": [
+  {
+   "popid": "POP-00198",
+   "name": "Rick Walker",
+   "tier": "1",
+   "kind": "work",
+   "page": "I don't get over to Grand Lake much since I'm working doubles at the diner, but when I do pass through, it's hard not to notice more empty storefronts than there used to be.",
+   "when": "2026-08-20",
+   "row": "RoleType K-8 Teacher,Former Line cook; employer Oakland City Schools",
+   "class": "page works different job than row"
+  },
+  {
+   "popid": "POP-00291",
+   "name": "Enzo Walker",
+   "tier": "3",
+   "kind": "work",
+   "page": "I work at Oakmesh, and half the time I'm fixing pipes in buildings that didn't exist last year.",
+   "when": "2026-09-28",
+   "row": "Plumber; employerName Coastline Construction (Oakmesh Systems is a separate civic-tech business, BIZ-00009)",
+   "class": "page works different job than row"
+  },
+  {
+   "popid": "POP-00769",
+   "name": "Dax Monroe",
+   "tier": "2",
+   "kind": "children",
+   "page": "I've seen it in my own life, with my kids growing up and the community changing.",
+   "when": "2026-10-30, 2026-11-01",
+   "row": "single, NumChildren 0, no childrenNames",
+   "class": "page has kids, row has none"
+  },
+  {
+   "popid": "POP-00271",
+   "name": "Luca Petrov",
+   "tier": "4",
+   "kind": "children",
+   "page": "how my son’s voice on the phone sounds farther away every year.",
+   "when": "2026-06-29",
+   "row": "divorced, NumChildren 0, no childrenNames",
+   "class": "page has kids, row has none"
+  },
+  {
+   "popid": "POP-00004",
+   "name": "Lucia Polito",
+   "tier": "3",
+   "kind": "age",
+   "page": "you don’t live sixty-four years in Fruitvale without learning when a pause feels like waiting and when it feels like something else.",
+   "when": "2026-07-23",
+   "row": "BirthYear 1987, ageAt2042 55",
+   "class": "page age far off row age"
+  },
+  {
+   "popid": "POP-00177",
+   "name": "Elle Lilo",
+   "tier": "3",
+   "kind": "retired",
+   "page": "I retired recently too, and it’s been...interesting.",
+   "when": "2026-11-09",
+   "row": "RoleType Harbor Tugboat Captain, employer Port of Oakland (active job)",
+   "class": "page retired, row active job"
+  },
+  {
+   "popid": "POP-00470",
+   "name": "Maren Johns",
+   "tier": "3",
+   "kind": "retired",
+   "page": "I'm still getting used to not having patients to see every day. / I was promoted at Oakland Hospital after 49 years as a Psychotherapist.",
+   "when": "2026-10-26",
+   "row": "RoleType Psychotherapist, employer Oakland Hospital (active job)",
+   "class": "page retired, row active job"
+  }
+ ],
+ "recordSelfConflicts": [
+  {
+   "popid": "POP-00177",
+   "name": "Elle Lilo",
+   "lifeHistory": "C115 — [Retirement] stepped back from professional life",
+   "row": "RoleType Harbor Tugboat Captain, employer Port of Oakland",
+   "class": "lifeHistory retirement, row active job"
+  },
+  {
+   "popid": "POP-00470",
+   "name": "Maren Johns",
+   "lifeHistory": "C111 — [Retirement] transitioned into retirement",
+   "row": "RoleType Psychotherapist, employer Oakland Hospital",
+   "class": "lifeHistory retirement, row active job"
+  }
+ ],
+ "classCounts": {
+  "page works different job than row": 2,
+  "page has kids, row has none": 2,
+  "page age far off row age": 1,
+  "page retired, row active job": 2,
+  "lifeHistory retirement, row active job": 2
+ },
+ "notes": [
+  "Maren Johns (row male) page says 'My husband and I'; Wiu Wiu (row male) says 'Losing my husband'; Jasmine Torres and Estrella Mehta (row female) say 'my wife' -- same-sex spouse possible, graded adds not conflict.",
+  "Lucia Polito page also says 'My nephew Miguel' while row spouse is Miguel Allen; ambiguous, not graded.",
+  "Robert Hayes (single, 0 kids) 'Between work and the kids' ambiguous (community director), not graded."
+ ]
+}

@@ -4,4 +4,4 @@
 
 **NEXT[research-build]:** pipeline.128 → read C118 Sat 16:00 Pulse: [lookups]/[narrator] log, does her lead match the world read's top piece (if not, weight order to builder). Then infrastructure.21: Mags to the credit (own key), Task 12, Task 2 after Sun door-knock. Hold: engine.350; IA worker.
 
-**NEXT[engine-sheet]:** Sun 12-06: pipeline.110 C119 directive, then D5 trial 2 + no-write door-knock trial. Then pipeline.127 after the Sat digest; pipeline.100 narrator after Sat Pulse; civic.51 floor on.
+**NEXT[engine-sheet]:** pipeline.129 → Tasks 1–3 (August fallback, returning brief, standings leader) before Sun night's first two-a-night flight; daytime merge. Sun 12-06: pipeline.110 C119 directive, D5 trial 2, door-knock trial. Then pipeline.127, pipeline.100, civic.51 floor.

@@ -21,7 +21,9 @@
  *   4. adapter   — scripts/undockedEpisodeAdapter.js (deterministic facts)
  *   5. gate      — enqueue -> autoDecide (auto-approve on contract validation;
  *                  invalid parks Applied=no for human review, §2.5 decision 2)
- *   6. push      — approved events -> Undocked_Feed tab, TargetCycle=cycle+1
+ *   6. push      — approved events -> Undocked_Feed tab, TargetCycle = cycleCount
+ *                  re-read after the flight + 1 (pipeline.129 Task 5: a fire that
+ *                  landed mid-run moves the night to the next unread Cycle)
  *   7. standings — scripts/undockedStandings.js recompute (if present)
  *   8. pages     — pipeline.95: every applied night with no receipt goes to its
  *                  pilot's citizen page as a show record (undockedShowRecord);
@@ -513,28 +515,60 @@ async function flyOne(o) {
     '--episode', sidecar].concat(pilot.name ? ['--holder', pilot.name] : [], o.gameNight ? ['--game-points'] : []),
     { cwd: ROOT, stdio: 'inherit', timeout: 300000 });
 
+  // 5–6. gate + push, airing at the next unread Cycle (pipeline.129 Task 5).
+  await gateAndPush({ cycle, target });
+}
+
+// pipeline.129 Task 5 (G-EC-p125f, review F23): the cycle read at the run's start can go stale — a fire that lands
+// during a ~25 min flight has already read Undocked_Feed for `target`, so a night pushed there never airs (on the
+// board, never in S.undockedFeedEntries). World_Config.cycleCount is read once more per pilot, here, after the flight
+// and before the gate, and the night's TargetCycle becomes that read + 1 — the gate's own doctrine: a night that
+// missed its airing airs at the next unfired Cycle. Only the airing moves: `cycle` stays the run's flown Cycle
+// everywhere else (intake Cycle, Seq and EpisodeId, the feed pack c{cycle}, autoDecide's filter, pickPilot's rotation,
+// the page's "Cycle N"), so tonight's rotation and records stay one week's. A counter behind the run's start (a sheet
+// rolled back) keeps the start target. A failed read throws before the gate: the night stays in staged/ and the next
+// run sweeps it at its own cycle and target.
+// Residual, not closed here: the engine reads the tab in Phase 2 and writes cycleCount in Phase 10, minutes later; a
+// read inside that span still returns the old Cycle, and that night still misses its airing.
+// io (tests/repro): { readCycle, gate, root, log } — defaults are the live sheet read, the gate, the repo root.
+async function gateAndPush(o, io) {
+  const { cycle, target } = o;
+  const say = (io && io.log) || log;
+  const readCycle = (io && io.readCycle) || currentCycle;
+  const G = (io && io.gate) || require('./undockedShowGate');
+  const root = io && io.root;
+
+  const now = await readCycle();
+  const airTarget = Math.max(Number(target), Number(now) + 1);
+  if (Number(now) !== Number(cycle)) {
+    say('cycle: World_Config.cycleCount reads ' + now + ' (the run started at ' + cycle + ')' +
+      (airTarget !== Number(target) ? ' — a fire landed during the run; tonight\'s night airs at c' + airTarget +
+        ' instead of c' + target + ' (flown Cycle stays ' + cycle + ')' : ' — behind the run\'s start; the night airs at c' + target));
+  }
+
   // 5. gate — sweep staged/ into intake at the flown cycle, then auto-decide.
-  const G = require('./undockedShowGate');
-  const enq = G.enqueueStagedDir(cycle);
-  enq.forEach(r => log(r.skipped
+  const enq = G.enqueueStagedDir(cycle, root);
+  enq.forEach(r => say(r.skipped
     ? 'gate: SKIP ' + r.row.EpisodeId + ' — ' + r.reason
     : 'gate: intake ' + r.row.EpisodeId + ' seq=' + r.row.Seq + ' mag=' + r.row.Magnitude));
-  const auto = G.autoDecide(cycle);
-  auto.approved.forEach(id => log('gate: AUTO-APPROVED ' + id));
-  auto.parked.forEach(p => log('gate: PARKED ' + p.episodeId + ' — ' + p.reason + ' (needs human review)'));
+  const auto = G.autoDecide(cycle, root);
+  auto.approved.forEach(id => say('gate: AUTO-APPROVED ' + id));
+  auto.parked.forEach(p => say('gate: PARKED ' + p.episodeId + ' — ' + p.reason + ' (needs human review)'));
 
-  // 6. push — only decided-yes events leave disk; TargetCycle = next fire.
+  // 6. push — only decided-yes events leave disk; TargetCycle = the next unread fire.
+  let res = null;
   if (auto.approved.length) {
-    const res = await G.pushFeed(cycle, target);
-    log('push: ' + res.pushed + ' row(s) -> Undocked_Feed TargetCycle=' + res.targetCycle +
+    res = await G.pushFeed(cycle, airTarget, root);
+    say('push: ' + res.pushed + ' row(s) -> Undocked_Feed TargetCycle=' + res.targetCycle +
       (res.skipped ? ' (' + res.skipped + ' already present)' : ''));
   } else {
-    log('push: nothing approved this run');
+    say('push: nothing approved this run');
   }
+  return { now: Number(now), airTarget, enq, auto, res };
 }
 
 module.exports = { drawRowsToRoster, tabPilot, sessionName, employerNameFor, windowMinutes, nightsToPage, pageNights,
-  loadCast, ensureBrief, CAST_READ_TRIES };
+  loadCast, ensureBrief, CAST_READ_TRIES, gateAndPush };
 
 if (require.main === module) {
   main().catch(e => {

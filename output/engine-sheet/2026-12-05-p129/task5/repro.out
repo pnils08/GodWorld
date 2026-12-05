@@ -1,0 +1,27 @@
+◇ injected env (33) from ../../../../.config/godworld/.env // tip: ⌁ auth for agents [www.vestauth.com]
+[none / old]
+  POP-00127 undocked-pop00127-Y3C14  TargetCycle=119  intake Cycle=118  aired in fire 119
+  POP-00151 undocked-pop00151-Y3C14  TargetCycle=119  intake Cycle=118  aired in fire 119
+[none / new] (cycleCount reads by the gate: 2)
+    push: 1 row(s) -> Undocked_Feed TargetCycle=119
+    push: 1 row(s) -> Undocked_Feed TargetCycle=119 (1 already present)
+  POP-00127 undocked-pop00127-Y3C14  TargetCycle=119  intake Cycle=118  aired in fire 119
+  POP-00151 undocked-pop00151-Y3C14  TargetCycle=119  intake Cycle=118  aired in fire 119
+[between / old]
+  POP-00127 undocked-pop00127-Y3C14  TargetCycle=119  intake Cycle=118  aired in fire 119
+  POP-00151 undocked-pop00151-Y3C14  TargetCycle=119  intake Cycle=118  aired in fire NONE — ORPHANED
+[between / new] (cycleCount reads by the gate: 2)
+    push: 1 row(s) -> Undocked_Feed TargetCycle=119
+    cycle: World_Config.cycleCount reads 119 (the run started at 118) — a fire landed during the run; tonight's night airs at c120 instead of c119 (flown Cycle stays 118)
+    push: 1 row(s) -> Undocked_Feed TargetCycle=120 (1 already present)
+  POP-00127 undocked-pop00127-Y3C14  TargetCycle=119  intake Cycle=118  aired in fire 119
+  POP-00151 undocked-pop00151-Y3C14  TargetCycle=120  intake Cycle=118  aired in fire 120
+[inFire / old]
+  POP-00127 undocked-pop00127-Y3C14  TargetCycle=119  intake Cycle=118  aired in fire 119
+  POP-00151 undocked-pop00151-Y3C14  TargetCycle=119  intake Cycle=118  aired in fire NONE — ORPHANED
+[inFire / new] (cycleCount reads by the gate: 2)
+    push: 1 row(s) -> Undocked_Feed TargetCycle=119
+    push: 1 row(s) -> Undocked_Feed TargetCycle=119 (1 already present)
+  POP-00127 undocked-pop00127-Y3C14  TargetCycle=119  intake Cycle=118  aired in fire 119
+  POP-00151 undocked-pop00151-Y3C14  TargetCycle=119  intake Cycle=118  aired in fire NONE — ORPHANED
+[readFails / new] threw: World_Config.cycleCount unreadable | staged 1, intake 0, tab rows 0

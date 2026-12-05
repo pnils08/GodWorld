@@ -1925,6 +1925,10 @@ const PULSE_LOOKUP_KEY = 'pulseLookupSearches';
 const PULSE_LOOKUP_MAX = 12;
 const LOOK_BUDGET_MS = 4 * 60 * 1000;
 const LOOK_CALL_MS = 90 * 1000;
+// 4000: the C117 proof's second round spent the whole 2,000 thinking over the nine and her first three finds (12-05)
+const LOOK_ROUND_TOKENS = 4000;
+// the write's first cap: 3600 held her one-pass Pulse; with findings the C117 proof used 3,444 of it (12-05)
+const PULSE_WRITE_TOKENS = 5000;
 const LOOKUP_FINDINGS_CAP = 9000;
 const LOOKUP_ASK = '\n\nBefore you write, you may look things up: your own memory (your past Pulses and your reflections) ' +
   'and the paper\'s past coverage. Look for whatever you want to know. When you have what you need, stop; you will write next.';
@@ -2002,10 +2006,10 @@ async function pulseLookups(cycle, system, user, searches, deps) {
       const left = LOOK_BUDGET_MS - (Date.now() - started);
       if (left < 5000) { rec.note = 'time budget spent'; break; }
       rec.rounds++;
-      const resp = await client.messages.create({ model: anthropicSlug(NARRATOR_MODEL), max_tokens: 2000, system, messages, tools: PULSE_LOOKUP_TOOLS },
+      const resp = await client.messages.create({ model: anthropicSlug(NARRATOR_MODEL), max_tokens: LOOK_ROUND_TOKENS, system, messages, tools: PULSE_LOOKUP_TOOLS },
         { timeout: Math.min(LOOK_CALL_MS, left), maxRetries: 0 });
       const uses = (resp.content || []).filter(b => b.type === 'tool_use');
-      if (resp.stop_reason !== 'tool_use' || !uses.length) { rec.note = 'stopped on her own (' + resp.stop_reason + ')'; break; }
+      if (resp.stop_reason !== 'tool_use' || !uses.length) { rec.note = resp.stop_reason === 'max_tokens' ? 'round ' + rec.rounds + ' cut at ' + LOOK_ROUND_TOKENS + ' tokens' : 'stopped on her own (' + resp.stop_reason + ')'; break; }
       messages.push({ role: 'assistant', content: resp.content });   // thinking blocks ride back unchanged
       const results = [];
       for (const tu of uses) {
@@ -2057,7 +2061,7 @@ async function stepNarrate(cycle) {
   const pulse = await anthropicChat(NARRATOR_MODEL, system,
     // 3600, not 2200: Sonnet 5.5 reasons before it writes and OpenRouter cannot turn that off,
     // so ~800 thinking tokens share this cap with the ~1500-token narration (research.28 run).
-    look.findings ? user + LOOKUP_FINDINGS_HEAD + look.findings : user, 3600);
+    look.findings ? user + LOOKUP_FINDINGS_HEAD + look.findings : user, look.findings ? PULSE_WRITE_TOKENS : 3600);
   // --pulse-out writes the Pulse elsewhere (a proof run must not overwrite the published Pulse's source)
   const p = PULSE_OUT || path.join(ROOT, 'output', 'cycle_pulse_c' + cycle + '.md');
   fs.writeFileSync(p, pulse + '\n');

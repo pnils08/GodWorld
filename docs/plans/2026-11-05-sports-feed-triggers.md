@@ -274,6 +274,7 @@ All sport-neutral (the Oaks ride these pools too), they/them only.
 
 ## Changelog
 
+- 2026-12-05 (research-build, S810) — engine.346's owed dropdown read on live Oakland_Sports_Feed: EventTrigger validation carries `off-season` on 1,314 of 1,322 grid rows; rows 289–295 hold the earlier 41-word list and are already filled; the word is typed on 9 rows. The bench owed was closed inside stage 49 (`a7a25591c`). Row → done-pending-archive.
 - 2026-11-15 (research-build) — engine.346 renamed `off-season` (his word) and LIVE PROD @182; C116 read: hook raised, no citizen line, the three named rows unchanged. No sandbox fire of the rename (bench at version cap) — owed. DEPLOY_HISTORY §PROD.
 - 2026-11-15 (research-build) — engine.346 sandbox PASS 39/39 (SANDBOX 1004 @200, stage 46). Not on PROD: the builder's word is `off-season`, not `news` — rename, re-bench, then PROD. Trail: DEPLOY_HISTORY §Current sandbox.
 - 2026-11-15 (research-build) — engine.346: `news` added (builder: no word for offseason news; a C116 rumor row entered as `retirement` retired three). Hook yes, no second citizen line, changes nobody. Word table row above.

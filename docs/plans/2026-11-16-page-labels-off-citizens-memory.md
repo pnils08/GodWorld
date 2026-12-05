@@ -168,6 +168,7 @@ City hall's wakes (the officials' morning wake, the seat wakes, the 14 workers f
 
 ## Changelog
 
+- 2026-12-05 (research-build, S810) — The owed read, done from the store instead of the 11-23 logs: the rewrite tool's dry run over `citizen-pages` — 5,091 docs, 0 open with a label, 0 to rewrite. Metadata on the 840 docs written 11-20 → 12-05 (16 days of live crons): every one carries `cycle`; 83 grade docs, 83 with an integer `score`; 216 office docs (daypart `CIVIC` or `-CIVIC-` key); kinds written: filed 81, graded 83, datawake 56, talk 1, open 133, resolved 12, cascade 160. Acceptance 1 holds on the live writers. Row → done-pending-archive.
 - 2026-11-19 (research-build) — Second pass (§Close): every page reader shows office lines and filings as they read; per-write facts kept on a doc of several writes; the 15 C104 docs repaired; 2 of 1,355 shown lines differ, by a space.
 - 2026-11-19 (research-build) — Closed to §2: scan 0 labelled of 4,276; reader fallbacks out but the digest's tab test; Acceptance 1 and 2 met; 17 shown lines differ (§Close). Owed: Fri 06:15 angle, Sun chain, Mon datawake, organic exchange / talk.
 - 2026-11-16 (research-build) — Plan written from the full page scan and the reader/writer trace; sent to codex-rb for one review before any build.

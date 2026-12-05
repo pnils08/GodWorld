@@ -90,7 +90,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 
 | # | Item | State | Terminal | Pointer |
 |---|------|-------|----------|---------|
-| pipeline.128 | Mags looks things up while she writes the Pulse (builder 12-05): planned, agy next; target C119 Sat 2026-12-12 | in-progress | research-build | [[../plans/2026-12-05-mags-pulse-lookups]] |
+| pipeline.128 | Mags looks things up before she writes the Pulse: built, dial 6, live C118 Sat 16:00. Proof run at the spend unlock | in-progress | research-build | [[../plans/2026-12-05-mags-pulse-lookups]] |
 | engine.356 | A moment has a place: live; spot goal is Spot_Picks (12-04). Read the 3 owed spot asks in C119 (Sun 2026-12-06), then close | in-progress | engine-sheet | [[../plans/2026-11-21-a-moment-has-a-place]] |
 | civic.51 | Council connected to the sim: LIVE stage 98, all off. Floor on after the C119 fire (builder 12-04); first floor week read, then close | in-progress | engine-sheet | [[../plans/2026-11-27-initiatives-propose-vote-pass-fail]] |
 | pipeline.100 | Mags memory: talk and reflections done; store is her brain (11-09). Left: Pulse narrator as herself (Task 3), Rule 3 read first | in-progress | engine-sheet | [[../plans/2026-11-03-mags-memory-one-home]] |

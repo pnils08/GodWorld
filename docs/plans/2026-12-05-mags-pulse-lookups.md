@@ -51,17 +51,27 @@ pointers:
 
 | # | Task | Status |
 |---|---|---|
-| 1 | Plan; agy review; builder's open call below | in progress |
-| 2 | Build D1–D7 in `cron-saturday-run.js` + the lib function; tests (injected tools and client, no network): fail-soft paths, Rule 3 drops, Cycle filter, dial 0 = byte-identical call to today | not started |
-| 3 | Proof at the spend unlock: `--step narrate` on C118's nine with the Pulse written to a scratch path (a `--pulse-out` flag; the step overwrites the published Pulse's source otherwise), beside the live C118 Pulse; read the record | not started |
-| 4 | Live from C119 (Sat 2026-12-12); the run log names which of persona / look-ups / route were on | not started |
+| 1 | Plan; agy review (SHIP-WITH-FIXES, folded); builder's calls | done 12-05 |
+| 2 | Built 12-05 (`8a27f89a3`): look phase, the two searches, the dial (World_Config row 329 = 6, seeded in place, read back), the record, `--pulse-out`. Stubbed checks 15/15 (scratchpad `lookstub.js`); real store reads, 10 queries, 0 leak terms, coverage before C118 only (`lookreal.js`). Suite owed at the test unlock | done 12-05 |
+| 3 | Proof at the spend unlock, before 16:00: `--step narrate --cycle 117 --pulse-out <scratch>` on C117's nine beside the published C117 Pulse; read the record | waits on the spend unlock |
+| 4 | Live from **C118, Sat 2026-12-05 16:00** (builder 12-05: "I want it to change before 4pm"); the run log's `[lookups]` and `[narrator]` lines are the read | dial on |
 
 ## Acceptance
 
 1. Dial 0: the narrator's request is byte-identical to today's.
 2. Dial on: a C118 proof run records its searches, no hit with a Rule 3 term or a "Talk with Mike" title reaches the model, no past-coverage hit from C118 on.
 3. Any look failure writes the Pulse anyway, logged.
-4. The C119 Pulse read by the builder: did what she looked up reach the page.
+4. The C118 Pulse (Sat 12-05) read by the builder: did what she looked up reach the page.
+
+## Reviews reconciled
+
+agy, `output/antigravity/2026-12-05-review-pulse-lookups-plan.md` (SHIP-WITH-FIXES), every claim read at the line:
+- B1 held: `storeHits_` drops the metadata → the search reads `lib/supermemory` directly; conversations out by `metadata.type`, `source` and any "Talk with" title before counting; each chunk through `dropPaulson` then `scrubNightly` (adds AI, LLM, agent, real dates, Discord, Moltbook) before joining and clipping; `rule3Re` on the result drops a hit whole.
+- F1 held: past coverage is the reporters' `toolCanonRecall` (cycle metadata or title, lore out, footers out, query terms required); the article index is not used.
+- F2 held: searches and rounds both capped by the dial; each look call 90 s, no retries, inside the 4-minute budget; the write call 5 minutes.
+- F3 held: the dial read is fail-soft (0, logged) and the seed wrote in place, not by append (DEPLOY trap 8).
+- Corrections taken: the write is up to two calls since 12-04; `edition-ingest` docs do carry `cycle` (the pre-C87 imports do not).
+- Not taken: agy's note on recollection vs fact — ruled by the builder ("They are her reflections and who she is").
 
 ## Open questions
 
@@ -72,3 +82,4 @@ pointers:
 
 - 2026-12-05 (research-build, S809) — Plan written on the builder's "what are we waiting on": nothing blocks it; built to land with or without pipeline.100 Task 3. Four free reads (memory and Rule 3, past coverage's Cycle field, engine-sheet's seam, time). engine-sheet told through its review inbox.
 - 2026-12-05 (research-build, S809) — Builder's two calls: her reflections "are her reflections and who she is" (no use-rule); dial starts at 6.
+- 2026-12-05 (research-build, S809) — Builder: "I want it to change before 4pm". Built and live for C118 (dial 6 on World_Config). agy plan review folded.

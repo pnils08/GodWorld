@@ -1,9 +1,9 @@
 diff --git a/lib/orKey.js b/lib/orKey.js
 new file mode 100644
-index 000000000..13b47a0c0
+index 000000000..057768202
 --- /dev/null
 +++ b/lib/orKey.js
-@@ -0,0 +1,47 @@
+@@ -0,0 +1,48 @@
 +'use strict';
 +/**
 + * lib/orKey.js — which OpenRouter key a model call is sent with (infrastructure.21 Task 3; builder 2026-12-03: "it would
@@ -28,6 +28,7 @@ index 000000000..13b47a0c0
 +  W8: 'narrators and city voice',
 +  W9: 'builders and feeds',
 +  TEST: 'trials and tests',
++  BUILD: 'build tools (the guest lanes\' wiring cards, engine agents)',
 +});
 +
 +function known(cls, where) {
@@ -144,7 +145,7 @@ index 7ef228166..da2cc76ce 100644
      answerLateToolCalls: 'No more searching this time.', ...settings, body: Object.assign({ temperature: 0.85 }, settings.body) });
    let r;
 diff --git a/scripts/citizenVoice.js b/scripts/citizenVoice.js
-index 61ae02e20..c70afbceb 100644
+index 61ae02e20..6959641d7 100644
 --- a/scripts/citizenVoice.js
 +++ b/scripts/citizenVoice.js
 @@ -193,7 +193,8 @@ async function generate(system, user, maxTokens, temperature, model, timeoutMs)
@@ -152,7 +153,7 @@ index 61ae02e20..c70afbceb 100644
        method: 'POST',
        ...(signal ? { signal } : {}),
 -      headers: { Authorization: 'Bearer ' + process.env.OPENROUTER_API_KEY, 'Content-Type': 'application/json', 'HTTP-Referer': 'https://godworld.local' },
-+      headers: { Authorization: 'Bearer ' + require('../lib/orKey').keyFor(REPORTER_WAKE ? 'W3' : 'W2'),   // infrastructure.21 Task 3
++      headers: { Authorization: 'Bearer ' + require('../lib/orKey').keyFor(arg('cls', null) || 'W2'),   // infrastructure.21 Task 3: --cls from the caller (the desk's morning: W3); a citizen answering: W2
 +        'Content-Type': 'application/json', 'HTTP-Referer': 'https://godworld.local' },
        body: JSON.stringify({ model: selectedModel, max_tokens: maxTokens,
          ...(/^deepseek\/deepseek-v4/.test(selectedModel) ? { reasoning: { enabled: false } } : {}), // builder 2026-10-12
@@ -226,28 +227,47 @@ index 0cb0eb8af..5931d6fa9 100644
        }, timeout: 180000
      }, res => {
 diff --git a/scripts/cron-civic-run.js b/scripts/cron-civic-run.js
-index b9f615efa..3105fd08b 100644
+index b9f615efa..f48907a9e 100644
 --- a/scripts/cron-civic-run.js
 +++ b/scripts/cron-civic-run.js
-@@ -945,7 +945,7 @@ function callOpenRouter(model, system, user) {
+@@ -931,7 +931,8 @@ async function runPrep() {
+ 
+ // Local OpenRouter helper — same shape as cron-civic-eval.js / cron-desk-writer.js
+ // (the eval script guards argv at module top, so it can't be required).
+-function callOpenRouter(model, system, user) {
++// _maxTokens: callers pass it, the request never has (unchanged); cls: the wake class billed (lib/orKey), W5 unless named
++function callOpenRouter(model, system, user, _maxTokens, cls) {
+   const https = require('https');
+   const body = JSON.stringify({
+     model,
+@@ -945,7 +946,7 @@ function callOpenRouter(model, system, user) {
        hostname: 'openrouter.ai', path: '/api/v1/chat/completions', method: 'POST',
        headers: {
          'Content-Type': 'application/json',
 -        'Authorization': 'Bearer ' + process.env.OPENROUTER_API_KEY,
-+        'Authorization': 'Bearer ' + require('../lib/orKey').keyFor('W5'),
++        'Authorization': 'Bearer ' + require('../lib/orKey').keyFor(cls || 'W5'),
          'Content-Length': Buffer.byteLength(body)
        }, timeout: 180000
      }, res => {
-@@ -1893,7 +1893,7 @@ async function runDirective() {
+@@ -1893,7 +1894,7 @@ async function runDirective() {
      try {
        let text, usage;
        if (step.tools) {
 -        const r = await dw.openRouterToolLoop({
-+        const r = await dw.openRouterToolLoop({ cls: 'W5',
++        const r = await dw.openRouterToolLoop({ cls: 'W8',   // Mara's directive: W8, the city voice
            model: step.model, system: persona, user, toolset: maraToolset(),
            exec: maraToolExecutor({ cycle, record, promiseCtx, trial: TRIAL }, staged),
            maxToolCalls: DIRECTIVE_TOOL_CALLS, maxTokens: DIRECTIVE_MAX_TOKENS, timeoutMs: DIRECTIVE_TIMEOUT_MS,
-@@ -4200,7 +4200,7 @@ async function runWorkerDatawake(duty, o) {
+@@ -1903,7 +1904,7 @@ async function runDirective() {
+         staged.trace = directiveTrace(r.trace, DIRECTIVE_TOOL_CALLS, TRIAL, staged.allowance && staged.allowance.spentAt);
+         usage = { in: r.usageIn, out: r.usageOut, billedUsd: r.billedUsd, rateUsd: dw.costUsd(step.model, r.usageIn, r.usageOut), finishReason: r.finishReason };
+       } else {
+-        const r = await callOpenRouter(step.model, persona, user);
++        const r = await callOpenRouter(step.model, persona, user, null, 'W8');
+         text = r.text;
+         usage = { in: (r.usage || {}).prompt_tokens || 0, out: (r.usage || {}).completion_tokens || 0, rateUsd: dw.costUsd(step.model, (r.usage || {}).prompt_tokens || 0, (r.usage || {}).completion_tokens || 0), finishReason: r.finishReason };
+       }
+@@ -4200,7 +4201,7 @@ async function runWorkerDatawake(duty, o) {
        stage = { patrol: [] };   // a lever staged by a failed attempt never carries over
        let got;
        try {
@@ -256,7 +276,7 @@ index b9f615efa..3105fd08b 100644
            exec: workerWake.toolExecutor({ popid: office.popid, cycle, stage, normalizePatrol: normalizePatrolStrategy, records: w.records, dw }),
            maxToolCalls: 6, timeoutMs: 180000, keepResults: true, answerLateToolCalls: 'No more reads this wake.', ...workerCallSettings(active) });
        } catch (e) {
-@@ -4350,7 +4350,7 @@ async function runSeatDatawake(duty, o) {
+@@ -4350,7 +4351,7 @@ async function runSeatDatawake(duty, o) {
          ask: d.ask || require('./workerAsk').askExecutor({ line: seatWake.askerLine(w.office) }, cycle, say), doors });
        let got;
        try {
@@ -266,7 +286,7 @@ index b9f615efa..3105fd08b 100644
        } catch (e) {
          say(office.agentDir + ' ' + active + ' attempt ' + attempt + ' call failed: ' + e.message);
 diff --git a/scripts/cron-desk-run.js b/scripts/cron-desk-run.js
-index 52352be22..e20208954 100644
+index 52352be22..315b5c64d 100644
 --- a/scripts/cron-desk-run.js
 +++ b/scripts/cron-desk-run.js
 @@ -1768,7 +1768,7 @@ async function seatMorningPlan(asker, ask, model, maxTokens, cycle) {
@@ -278,7 +298,15 @@ index 52352be22..e20208954 100644
      maxToolCalls: SEAT_MORNING_CALLS, maxTokens, timeoutMs: 180000, ...(seatReasoning() ? { body: { reasoning: { effort: seatReasoning() } } } : {}), toolset: nia ? [W.UNDOCKED_HISTORY_TOOL, W.OPENROUTER_TOOLS.find(t => t.function.name === 'citizen_lookup'), W.CANON_RECALL_TOOL]
        : W.OPENROUTER_TOOLS.concat([W.CANON_RECALL_TOOL, require('./workerAsk').askWorkerTool()], ACTIVE_WAKE_PACKAGE && ACTIVE_WAKE_PACKAGE.seatDossier === true ? [W.DOSSIER_TOOL] : [], ACTIVE_WAKE_PACKAGE && ACTIVE_WAKE_PACKAGE.seatMemory === true ? W.MEMORY_TOOLS.filter(t => t.function.name === 'memory_recall') : []), exec: nia ? niaExec : exec, traceResults: true });
    if (seatReasoning()) log('morning thinking ' + seatReasoning() + ': ' + (r.thinkingOut || 0) + ' reasoning tokens of ' + r.usageOut + ' out');
-@@ -2823,7 +2823,7 @@ async function runCanonResearch(cycle, desk, story, reporter, stem) {
+@@ -2384,6 +2384,7 @@ async function runAngle(assign) {
+         SEAT_SLUG = personaSlug;
+         const out = SEAT_FILE ? JSON.stringify(await seatMorningPlan(asker, ask, angleModel, seatReasoning() ? 8000 : 4000, cycle)) : execFileSync('node', [path.join(ROOT, 'scripts', 'citizenVoice.js'),
+           '--pop=' + asker.popid, ...(askOnStdin ? ['--stdin'] : ['--ask=' + ask]), '--cycle=' + cycle, '--json',
++          '--cls=W3',   // infrastructure.21 Task 3: the reporter's morning is billed as W3, not as a citizen speaking
+           // pipeline.111: the reporter's morning plan on her seat file, not her citizen life (citizenVoice --seat-file).
+           ...(SEAT_FILE ? ['--seat-file=' + SEAT_FILE] : []),
+           ...(SEAT_FILE && ACTIVE_WAKE_PACKAGE && ACTIVE_WAKE_PACKAGE.seatEssence === false ? ['--no-essence'] : []),   // bio = the seat file only
+@@ -2823,7 +2824,7 @@ async function runCanonResearch(cycle, desk, story, reporter, stem) {
      'Return ONLY JSON: {"facts":[{"fact":"...","ref":"..."}]}';
    let trace = [];
    for (let attempt = 0; attempt < 2; attempt++) {
@@ -493,7 +521,7 @@ index 3b77ed4f1..cb5c8b837 100755
  
  // OpenRouter returns the real dollar cost of every call in usage.cost. Rhea had
 diff --git a/scripts/runEngineAgent.js b/scripts/runEngineAgent.js
-index 0ff1be6fc..4973b7e56 100644
+index 0ff1be6fc..308092ab0 100644
 --- a/scripts/runEngineAgent.js
 +++ b/scripts/runEngineAgent.js
 @@ -270,7 +270,7 @@ if (DRY) {
@@ -501,15 +529,15 @@ index 0ff1be6fc..4973b7e56 100644
  const client = PROVIDER === 'anthropic'
    ? new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY })
 -  : new Anthropic({ apiKey: process.env.OPENROUTER_API_KEY, baseURL: 'https://openrouter.ai/api' });
-+  : new Anthropic({ apiKey: require('../lib/orKey').keyFor('W9'), baseURL: 'https://openrouter.ai/api' });
++  : new Anthropic({ apiKey: require('../lib/orKey').keyFor('BUILD'), baseURL: 'https://openrouter.ai/api' });
  
  (async () => {
    const messages = [{ role: 'user', content: kickoff }];
 diff --git a/scripts/undockedEpisode.js b/scripts/undockedEpisode.js
-index b93c961e3..7017820ea 100644
+index b93c961e3..e00c48485 100644
 --- a/scripts/undockedEpisode.js
 +++ b/scripts/undockedEpisode.js
-@@ -67,11 +67,13 @@ function parseArgs(argv) {
+@@ -67,11 +67,14 @@ function parseArgs(argv) {
    return a;
  }
  
@@ -517,6 +545,7 @@ index b93c961e3..7017820ea 100644
 +// infrastructure.21 Task 3: name = the env line to read; the episode's own class key (W9) first, the shared key after
 +function loadKey(name) {
 +  name = name || 'OPENROUTER_API_KEY';
++  if (String(process.env[name] || '').trim()) return String(process.env[name]).trim();
    for (const envPath of ['/root/.config/godworld/.env', path.join(ROOT, '.env')]) {
      try {
        for (const line of fs.readFileSync(envPath, 'utf8').split('\n')) {
@@ -525,7 +554,7 @@ index b93c961e3..7017820ea 100644
            return line.split('=').slice(1).join('=').trim().replace(/^["']|["']$/g, '');
          }
        }
-@@ -207,7 +209,7 @@ async function main() {
+@@ -207,7 +210,7 @@ async function main() {
    const startedAt = new Date();
    const child = spawn('/root/.bun/bin/bun', ['run', 'src/commander.ts',
      '--model', a.model, '--session', a.session, '--benchmark', mission],

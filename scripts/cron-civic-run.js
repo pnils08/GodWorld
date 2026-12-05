@@ -931,7 +931,8 @@ async function runPrep() {
 
 // Local OpenRouter helper — same shape as cron-civic-eval.js / cron-desk-writer.js
 // (the eval script guards argv at module top, so it can't be required).
-function callOpenRouter(model, system, user) {
+// _maxTokens: callers pass it, the request never has (unchanged); cls: the wake class billed (lib/orKey), W5 unless named
+function callOpenRouter(model, system, user, _maxTokens, cls) {
   const https = require('https');
   const body = JSON.stringify({
     model,
@@ -945,7 +946,7 @@ function callOpenRouter(model, system, user) {
       hostname: 'openrouter.ai', path: '/api/v1/chat/completions', method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'Authorization': 'Bearer ' + process.env.OPENROUTER_API_KEY,
+        'Authorization': 'Bearer ' + require('../lib/orKey').keyFor(cls || 'W5'),
         'Content-Length': Buffer.byteLength(body)
       }, timeout: 180000
     }, res => {
@@ -1893,7 +1894,7 @@ async function runDirective() {
     try {
       let text, usage;
       if (step.tools) {
-        const r = await dw.openRouterToolLoop({
+        const r = await dw.openRouterToolLoop({ cls: 'W8',   // Mara's directive: W8, the city voice
           model: step.model, system: persona, user, toolset: maraToolset(),
           exec: maraToolExecutor({ cycle, record, promiseCtx, trial: TRIAL }, staged),
           maxToolCalls: DIRECTIVE_TOOL_CALLS, maxTokens: DIRECTIVE_MAX_TOKENS, timeoutMs: DIRECTIVE_TIMEOUT_MS,
@@ -1903,7 +1904,7 @@ async function runDirective() {
         staged.trace = directiveTrace(r.trace, DIRECTIVE_TOOL_CALLS, TRIAL, staged.allowance && staged.allowance.spentAt);
         usage = { in: r.usageIn, out: r.usageOut, billedUsd: r.billedUsd, rateUsd: dw.costUsd(step.model, r.usageIn, r.usageOut), finishReason: r.finishReason };
       } else {
-        const r = await callOpenRouter(step.model, persona, user);
+        const r = await callOpenRouter(step.model, persona, user, null, 'W8');
         text = r.text;
         usage = { in: (r.usage || {}).prompt_tokens || 0, out: (r.usage || {}).completion_tokens || 0, rateUsd: dw.costUsd(step.model, (r.usage || {}).prompt_tokens || 0, (r.usage || {}).completion_tokens || 0), finishReason: r.finishReason };
       }
@@ -4200,7 +4201,7 @@ async function runWorkerDatawake(duty, o) {
       stage = { patrol: [] };   // a lever staged by a failed attempt never carries over
       let got;
       try {
-        got = await dw.openRouterToolLoop({ model: active, system: w.system, user: w.user, toolset,
+        got = await dw.openRouterToolLoop({ cls: 'W5', model: active, system: w.system, user: w.user, toolset,
           exec: workerWake.toolExecutor({ popid: office.popid, cycle, stage, normalizePatrol: normalizePatrolStrategy, records: w.records, dw }),
           maxToolCalls: 6, timeoutMs: 180000, keepResults: true, answerLateToolCalls: 'No more reads this wake.', ...workerCallSettings(active) });
       } catch (e) {
@@ -4350,7 +4351,7 @@ async function runSeatDatawake(duty, o) {
         ask: d.ask || require('./workerAsk').askExecutor({ line: seatWake.askerLine(w.office) }, cycle, say), doors });
       let got;
       try {
-        got = await dw.openRouterToolLoop({ model: active, system: w.system, user: w.user, toolset, exec: ex.exec,
+        got = await dw.openRouterToolLoop({ cls: 'W5', model: active, system: w.system, user: w.user, toolset, exec: ex.exec,
           maxToolCalls: seatWake.LOOP_CALLS, timeoutMs: 180000, keepResults: true, answerLateToolCalls: seatWake.LATE_CALL, ...workerCallSettings(active) });
       } catch (e) {
         say(office.agentDir + ' ' + active + ' attempt ' + attempt + ' call failed: ' + e.message);

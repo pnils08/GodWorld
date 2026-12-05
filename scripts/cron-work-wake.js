@@ -442,7 +442,7 @@ const REFLECT_TOKENS = 800;
 async function generateVoice(model, system, user) {
   const r = await fetch('https://openrouter.ai/api/v1/chat/completions', {
     method: 'POST',
-    headers: { Authorization: 'Bearer ' + process.env.OPENROUTER_API_KEY, 'Content-Type': 'application/json', 'HTTP-Referer': 'https://godworld.local' },
+    headers: { Authorization: 'Bearer ' + require('../lib/orKey').keyFor('W6'), 'Content-Type': 'application/json', 'HTTP-Referer': 'https://godworld.local' },
     // builder 2026-10-12: newer DeepSeek runs with its hidden reasoning off (it ate the 260-token budget)
     // builder 2026-12-04: "widen the cap on the reflections, allow them to get their message out" — 340 cut live
     // reflections mid-sentence (gap log G-EC98); the prompt sets no length, so the cap is room, not a target.

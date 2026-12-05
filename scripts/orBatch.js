@@ -35,7 +35,7 @@ const REGISTRY = path.join(ROOT, 'output', 'or-batches.jsonl');
 // Lazy on purpose: the civic cron requires this module, and a require-time
 // process.exit on a missing key would kill the whole stage machine.
 function apiKey() {
-  const k = process.env.OPENROUTER_API_KEY;
+  const k = require('../lib/orKey').keyFor('W5');   // infrastructure.21 Task 3: the civic run is this module's one caller
   if (!k) throw new Error('OPENROUTER_API_KEY not set');
   return k;
 }

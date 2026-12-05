@@ -277,7 +277,7 @@ function callOpenRouter(model, system, user, timeoutMs) {
       headers: {
         'Content-Type': 'application/json',
         'Content-Length': Buffer.byteLength(payload),
-        'Authorization': 'Bearer ' + process.env.OPENROUTER_API_KEY,
+        'Authorization': 'Bearer ' + require('../lib/orKey').keyFor('W7'),
         'HTTP-Referer': 'https://godworld.local',
         'X-Title': 'GodWorld headless rhea gate'
       }

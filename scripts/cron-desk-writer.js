@@ -746,7 +746,7 @@ function callOpenRouterRaw(payloadObj, opts) {
       headers: {
         'Content-Type': 'application/json',
         'Content-Length': Buffer.byteLength(payload),
-        'Authorization': 'Bearer ' + process.env.OPENROUTER_API_KEY,
+        'Authorization': 'Bearer ' + require('../lib/orKey').keyFor(opts && opts.cls),   // infrastructure.21 Task 3: the class's key
         'HTTP-Referer': 'https://godworld.local',
         'X-Title': 'GodWorld headless desk-writer test'
       }
@@ -1241,7 +1241,7 @@ async function openRouterToolLoop(opts) {
       ...(opts.body || {}),
       ...(toolsOn ? { tools: toolset } : {}),
       ...(toolsOn && opts.forceFirstTool && calls === 0 ? { tool_choice: 'required' } : {})
-    }, { timeoutMs: opts.timeoutMs });
+    }, { timeoutMs: opts.timeoutMs, cls: opts.cls });   // opts.cls: the wake class billed (lib/orKey)
     const choice = (j.choices && j.choices[0]) || {};
     const msg = choice.message || {};
     const u = j.usage || {};
@@ -1284,7 +1284,7 @@ function callOpenRouter(system, userContent) {
   return callOpenRouterRaw({
     model: MODEL, max_tokens: MAX_TOKENS,
     messages: [{ role: 'system', content: system }, { role: 'user', content: userContent }]
-  }).then(j => {
+  }, { cls: 'W7' }).then(j => {   // its one caller is scoreDraft, a judge (infrastructure.21 Task 3)
     const text = (j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content) || '';
     const u = j.usage || {};
     return { text, usageIn: u.prompt_tokens || 0, usageOut: u.completion_tokens || 0 };
@@ -1795,7 +1795,7 @@ async function main() {
       (CANON_RECALL && !RECALL_ONLY ? RECALL_KICKOFF : '') +
       priorArcFinal + strictSourceFinal + ' Output ONLY the section.';
     const abPop = TOOLS_AB && packetState && packetState.actor && /^POP-\d+$/.test(packetState.actor.id) ? packetState.actor.id : null;
-    const r = await openRouterToolLoop({ model: MODEL, system, user: composeUser,
+    const r = await openRouterToolLoop({ cls: 'W4', model: MODEL, system, user: composeUser,
       ...(SEAT_REASONING ? { body: { reasoning: { effort: SEAT_REASONING } } } : {}),
       maxToolCalls: PACKET_ONLY && !TOOLS_AB ? WRITER_TOOLS : 6,
       traceResults: TOOLS_AB || WRITER_TOOLS > 0,

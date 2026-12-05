@@ -1065,7 +1065,7 @@ async function orChat(model, system, user, maxTokens) {
   const r = await fetch('https://openrouter.ai/api/v1/chat/completions', {
     method: 'POST',
     signal: AbortSignal.timeout(180000),   // a stalled socket fails the call; it never hangs the Saturday run (agy p122 F5)
-    headers: { Authorization: 'Bearer ' + process.env.OPENROUTER_API_KEY, 'Content-Type': 'application/json', 'HTTP-Referer': 'https://godworld.local' },
+    headers: { Authorization: 'Bearer ' + require('../lib/orKey').keyFor('W7'), 'Content-Type': 'application/json', 'HTTP-Referer': 'https://godworld.local' },
     body: JSON.stringify({ model, max_tokens: maxTokens, temperature: 0.2,
       response_format: { type: 'json_object' },   // flash drifts into prose without this (c102 seat proof)
       messages: [{ role: 'system', content: system }, { role: 'user', content: user }] })
@@ -1094,7 +1094,7 @@ async function anthropicChat(model, system, user, maxTokens) {
     client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
   } else {
     if (!process.env.OPENROUTER_API_KEY) throw new Error('OPENROUTER_API_KEY missing');
-    client = new Anthropic({ apiKey: process.env.OPENROUTER_API_KEY, baseURL: 'https://openrouter.ai/api' });
+    client = new Anthropic({ apiKey: require('../lib/orKey').keyFor('W8'), baseURL: 'https://openrouter.ai/api' });
   }
   const msg = await client.messages.create({ model: anthropicSlug(model), max_tokens: maxTokens, system,
     messages: [{ role: 'user', content: user }] });

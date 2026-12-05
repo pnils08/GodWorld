@@ -336,7 +336,7 @@ function callOpenRouterRaw(payloadObj) {
       headers: {
         'Content-Type': 'application/json',
         'Content-Length': Buffer.byteLength(payload),
-        'Authorization': 'Bearer ' + process.env.OPENROUTER_API_KEY,
+        'Authorization': 'Bearer ' + require('../lib/orKey').keyFor('W9'),
         'HTTP-Referer': 'https://godworld.local',
         'X-Title': 'GodWorld moltbook heartbeat'
       }

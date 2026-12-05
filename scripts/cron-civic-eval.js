@@ -121,7 +121,7 @@ function callOpenRouter(model, system, user, maxTokens) {
       hostname: 'openrouter.ai', path: '/api/v1/chat/completions', method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'Authorization': 'Bearer ' + process.env.OPENROUTER_API_KEY,
+        'Authorization': 'Bearer ' + require('../lib/orKey').keyFor('TEST'),
         'Content-Length': Buffer.byteLength(body)
       }, timeout: 180000
     }, res => {

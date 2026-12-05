@@ -152,7 +152,7 @@ async function voiceOnce(system, user, maxTokens, popId, VOICE_MODEL) {
   const memTool = require('/root/GodWorld/lib/citizenMemoryTool');
   const dw = require('./cron-desk-writer');
   lastVoiceModel = VOICE_MODEL;
-  const loop = (settings) => dw.openRouterToolLoop({ model: VOICE_MODEL, system, user, toolset: [memTool.TOOL],
+  const loop = (settings) => dw.openRouterToolLoop({ cls: 'W1', model: VOICE_MODEL, system, user, toolset: [memTool.TOOL],
     exec: memTool.executor(popId), maxToolCalls: memTool.MAX_CALLS, keepResults: true, resultCap: 4000, timeoutMs: 120000,
     answerLateToolCalls: 'No more searching this time.', ...settings, body: Object.assign({ temperature: 0.85 }, settings.body) });
   let r;

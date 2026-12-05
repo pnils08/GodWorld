@@ -452,7 +452,7 @@ async function generateVoice(model, system, user) {
   if (j.error) throw new Error('voice: ' + (j.error.message || JSON.stringify(j.error)));
   const text = String(j.choices?.[0]?.message?.content || '').trim();
   if (j.choices?.[0]?.finish_reason === 'length') logLine('voice: the reflection reached the token cap (' + REFLECT_TOKENS + ')');
-  // two dry runs 12-04 ended mid-word under the cap with no length stop: name who served it when a reply ends unfinished
+  // a reply that ends without closing punctuation under the cap is logged with who served it (a watch, not a fix)
   else if (text && !/[.!?…"'”’)\]*_]$/.test(text)) logLine('voice: the reflection ends unfinished (finish ' + (j.choices?.[0]?.finish_reason || '?') + ', provider ' + (j.provider || '?') + ', ' + (j.usage?.completion_tokens || '?') + ' tokens)');
   return text;
 }

@@ -488,7 +488,7 @@ function renderRecordsBrief(packet) {
     return [
       '**' + clean(quote.speakerName, 160) + (descriptor ? ' — ' + descriptor : '') + '**',
       '',
-      '> “' + clean(quote.text, 1400) + '”',
+      '> “' + clean(quote.text, 4000) + '”',   // infrastructure.21: the quote whole (own-wake answers run to 2400, evidence-bound to 4000)
       ''
     ];
   });
@@ -583,7 +583,7 @@ function renderSourceBrief(packet) {
     return [
       clean(quote.speakerName, 160) + (descriptor ? ' — ' + descriptor : '') + ' said:',
       '',
-      '> “' + clean(quote.text, 1400) + '”',
+      '> “' + clean(quote.text, 4000) + '”',   // infrastructure.21: the quote whole (own-wake answers run to 2400, evidence-bound to 4000)
       ''
     ];
   });

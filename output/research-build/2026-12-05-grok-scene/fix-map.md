@@ -16,6 +16,8 @@ pointers:
 
 Three Sonnet agents read every grok claim at the line (cards above). research-build re-opened the load-bearing ones: `scripts/citizenVoice.js:359` (`system = woke ? woke.system : …`), `scripts/beatSliceKit.js:172-184` (`person` / `personFromProfile`, no employer), `scripts/buildFaithSlice.js:84-86` + `7109f6cf7` (programs → sheet tool, builder 2026-11-23). All three hold.
 
+**Builder's calls (2026-12-05, picked from the options put):** the seams are a new job (pipeline.131); the citizen's own wake names their workplace — yes; new engine data — weather by neighborhood (engine.374), a business's week (engine.375), crime and hospital detail (engine.376). §2 rulings stand; §3 not taken.
+
 ## 0. Premise correction (applies to all 15)
 
 Grok reads `packet.known` as what the interviewee knows. Since `c4260bb48` (11-25) a seat-file interview wakes the citizen through `lib/citizenWakePrompt` (own record with income/rent, family, bonds, week; whole Cycle since pipeline.124 `1650b3fac`, 12-04, after the C118 runs). `known` is audit only. So the thin data hurts the **reporter** side — W1 candidate profile (300-char clip), the angle/question, the W3 writer — not the citizen's answer.

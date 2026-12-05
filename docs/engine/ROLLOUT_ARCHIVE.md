@@ -981,6 +981,15 @@ This pass: 4 closed (pipeline.3, engine.3, infrastructure.1, infrastructure.2) �
 
 This pass: 1 rows — engine.353. (Prior passes are the dated `## S<N> Archive Pass` headers above — no hand-maintained recap.)
 
+## S811 Archive Pass (2026-12-05, research-build) — post-S810 closures sweep
+
+2 `done-pending-archive` rows swept at session-end per the archive-sweep cadence ([[rollout-rules]] §6) (move the closed bulk off Open Work; verbose detail is correct here). Each entry preserves the original ROLLOUT description + close-note verbatim. Cluster: 1 pipeline.* + 1 engine.*.
+
+- **pipeline.112** [research-build] — Labels off citizens' pages: live 11-19. Read 12-05: 5,091 page docs, 0 label-led; 840 written since 11-20 all carry cycle, 83 grades all scored, 216 office **State at archive:** done-pending-archive. Pointer: [[../plans/2026-11-16-page-labels-off-citizens-memory]]
+- **engine.346** [research-build] — Feed word `off-season` (builder 11-15): live @182, benched stage 49. 12-05: on the live dropdown (1,314 of 1,322 rows), typed on 9 **State at archive:** done-pending-archive. Pointer: [[../plans/2026-11-05-sports-feed-triggers]] §Changelog
+
+This pass: 2 rows — pipeline.112 + engine.346. (Prior passes are the dated `## S<N> Archive Pass` headers above — no hand-maintained recap.)
+
 ## S803 Archive Pass (2026-12-04, engine-sheet) — post-S802 closures sweep
 
 1 `done-pending-archive` rows swept at session-end per the archive-sweep cadence ([[rollout-rules]] §6) (move the closed bulk off Open Work; verbose detail is correct here). Each entry preserves the original ROLLOUT description + close-note verbatim. Cluster: 1 pipeline.*.

@@ -8,7 +8,12 @@ const path = require('path');
 const ROOT = path.resolve(__dirname, '..');
 const FEED_VERSION = 'UNDOCKED-FEED/1';
 const MAX_EVENTS = 12;
+// pipeline.125 (agy built-diff F1): one Cycle can now hold more nights than MAX_EVENTS — two a night is 14, and the
+// undockedPilotsPerNight dial's ceiling (6) is 42. A Cycle over MAX_EVENTS is returned whole, alone, up to this.
+const MAX_CYCLE_EVENTS = 7 * 6;
 const MAX_GATE_FACTS = 72;
+// Rhea's gate takes at most MAX_GATE_FACTS history claims; one call never emits more than one whole Cycle can hold.
+if (MAX_GATE_FACTS < Math.max(MAX_EVENTS, MAX_CYCLE_EVENTS)) throw new Error('MAX_GATE_FACTS is below what one undocked_history call can emit');
 
 function unavailable(reason) { return { text: 'UNDOCKED history unavailable: ' + reason, lines: [] }; }
 function exactName(value) { return String(value || '').trim().replace(/\s+/g, ' ').toLowerCase(); }
@@ -113,7 +118,11 @@ function readHistory(input, currentCycle, root) {
     const partialCycle = selected[end].cycle;
     while (end > 0 && selected[end - 1].cycle === partialCycle) end--;
   }
-  if (!end && selected.length) return unavailable('one Cycle has more episodes than the bounded result can return');
+  // The newest Cycle alone is over MAX_EVENTS: return that whole Cycle (never a partial one), up to MAX_CYCLE_EVENTS.
+  if (!end && selected.length) {
+    while (end < selected.length && selected[end].cycle === selected[0].cycle) end++;
+    if (end > MAX_CYCLE_EVENTS) return unavailable('one Cycle has more episodes than the bounded result can return');
+  }
   const shown = selected.slice(0, end);
   const lines = shown.map(({ cycle, event, name }) => episodeLine(cycle, event, name));
   const scope = pilot ? ' for ' + pilot : '';

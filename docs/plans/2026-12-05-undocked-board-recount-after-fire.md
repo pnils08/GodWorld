@@ -31,7 +31,7 @@ pointers:
 
 | # | Task | Owner | Status |
 |---|------|-------|--------|
-| 1 | `--if-behind` in `scripts/undockedStandings.js` (`boardBehind`, `runHolding` exported) | es | built; offline: helper cases (no / old / behind / current / string / ahead sidecar; no / live / dead / junk lock) and `--dry-run --if-behind` on live (pre-/3 sidecar → recount printed, no write). Suite cases not written (test guard) |
+| 1 | `--if-behind` in `scripts/undockedStandings.js` (`boardBehind`, `runHolding` exported) | es | built; offline: helper cases (no / old / behind / current / string / ahead sidecar; no / live / dead / junk lock) and `--dry-run --if-behind` on live (pre-/3 sidecar → recount printed, no write). Suite: undockedStandings 14/14 with two recount cases (test unlock 12-05) |
 | 2 | One agy review of the diff | es | not started |
 | 3 | Install the cron after tonight's 21:30 board read (the 20:30 run writes the first /3 sidecar; installing earlier would recount ahead of that read) | es | not started |
 | 4 | Live read: the Sun 2026-12-06 C119 fire — a recount line within 5 minutes of cycleCount 119, sidecar airedThrough 119, the C119 nights on the board; silent otherwise | es | not started |

@@ -24,6 +24,11 @@
  *       --mission-file missions/pop00962.txt [--minutes 20] \
  *       [--model openrouter/anthropic/claude-haiku-5.5]
  *   node scripts/undockedEpisode.js --session X --preflight-only
+ *   [--commander <dir>]  client tree (default output/kimi/spacemolt-phase0/commander)
+ *   [--out-dir <dir>]    where the log + sidecar go (default the episodes dir;
+ *                        the runner lock stays in the episodes dir either way)
+ *
+ * Prices: scripts/undockedPrices.json (pipeline.125 C2).
  *
  * Env: OPENROUTER_API_KEY (loaded from the canonical godworld env file).
  * Writes: output/spacemolt-show/episodes/<session>-<ts>.log (+ .json sidecar)
@@ -50,7 +55,10 @@ function parseArgs(argv) {
               // OpenRouter list $0.100 / $0.500 per M in/out (~$0.015 a night at 10-30's
               // size). deepseek-chat flew all 70 nights to 10-30 (0 points that night);
               // deepseek-v4-flash-0731 scored 14.03 on the isolated 20-min test.
-              model: 'openrouter/anthropic/claude-haiku-5.5', preflightOnly: false };
+              model: 'openrouter/anthropic/claude-haiku-5.5', preflightOnly: false,
+              // pipeline.125 C2: a client tree and a sidecar dir other than the cron's,
+              // for a proof flight. Relative paths resolve against the caller's cwd.
+              commander: COMMANDER, outDir: EP_DIR };
   for (let i = 2; i < argv.length; i++) {
     const k = argv[i], v = argv[i + 1];
     if (k === '--session') { a.session = v; i++; }
@@ -58,6 +66,8 @@ function parseArgs(argv) {
     else if (k === '--mission-file') { a.missionFile = v; i++; }
     else if (k === '--minutes') { a.minutes = parseFloat(v); i++; }
     else if (k === '--model') { a.model = v; i++; }
+    else if (k === '--commander') { a.commander = path.resolve(v); i++; }
+    else if (k === '--out-dir') { a.outDir = path.resolve(v); i++; }
     else if (k === '--preflight-only') { a.preflightOnly = true; }
     else { console.error('unknown arg: ' + k); process.exit(2); }
   }
@@ -85,8 +95,9 @@ function loadKey(name) {
 
 function preflight(a) {
   const problems = [];
-  const credPath = path.join(COMMANDER, 'sessions', a.session, 'credentials.json');
-  if (!fs.existsSync(COMMANDER)) problems.push('commander clone missing at ' + COMMANDER);
+  const commander = a.commander || COMMANDER;
+  const credPath = path.join(commander, 'sessions', a.session, 'credentials.json');
+  if (!fs.existsSync(commander)) problems.push('commander clone missing at ' + commander);
   if (!fs.existsSync(credPath)) {
     problems.push('no pre-seeded credentials at ' + path.relative(ROOT, credPath) +
       ' — mint the account via the Clerk registration code first; the agent must never self-register');
@@ -104,20 +115,55 @@ function preflight(a) {
   return problems;
 }
 
+// pipeline.125 C2: the meter reads two event shapes. Old client (19182e5): the
+// cumulative counts ride only on turn_end, so calls after the last turn_end are
+// lost (review U2) and cached prompt tokens are never counted (U1). New client
+// (p125-meter): a `usage` event after every LLM call carries the same cumulative
+// fields plus totalTokensCacheRead and calls. Tokens are the max over both
+// shapes; `turns` stays the last turn_end's tick (usage events bump the client's
+// tick too, so a new-client night shows a higher count than an old one).
+// tokensCacheRead / llmCalls are null on an old-client log: unmeasured, not 0.
 function parseLog(logText) {
   let tokensIn = 0, tokensOut = 0, toolErrors = 0, turns = 0;
+  let tokensCacheRead = null, llmCalls = null, usageEvents = 0;
   for (const line of logText.split('\n')) {
     if (line.includes('"event":"tool_error"')) toolErrors++;
-    if (line.includes('"event":"turn_end"')) {
-      try {
-        const e = JSON.parse(line.slice(line.indexOf('{')));
-        turns = Math.max(turns, e.tick || 0);
-        tokensIn = Math.max(tokensIn, e.totalTokensIn || 0);
-        tokensOut = Math.max(tokensOut, e.totalTokensOut || 0);
-      } catch (_) { /* partial line */ }
-    }
+    const isTurn = line.includes('"event":"turn_end"');
+    const isUsage = line.includes('"event":"usage"');
+    if (!isTurn && !isUsage) continue;
+    let e;
+    try { e = JSON.parse(line.slice(line.indexOf('{'))); } catch (_) { continue; /* partial line */ }
+    if (isTurn) turns = Math.max(turns, e.tick || 0);
+    if (isUsage) usageEvents++;
+    tokensIn = Math.max(tokensIn, e.totalTokensIn || 0);
+    tokensOut = Math.max(tokensOut, e.totalTokensOut || 0);
+    if (typeof e.totalTokensCacheRead === 'number') tokensCacheRead = Math.max(tokensCacheRead || 0, e.totalTokensCacheRead);
+    if (typeof e.calls === 'number') llmCalls = Math.max(llmCalls || 0, e.calls);
   }
-  return { turns, tokensIn, tokensOut, toolErrors };
+  return { turns, tokensIn, tokensOut, tokensCacheRead, llmCalls, usageEvents, toolErrors };
+}
+
+// pipeline.125 C2 (review U3): price by model from scripts/undockedPrices.json,
+// not a fixed Haiku formula. agy B3: costUsd is null ONLY when the model's in/out
+// price is unknown; an unknown cache-read price prices in/out as before and sets
+// cacheUnpriced. The `openrouter/` provider prefix is dropped for the lookup.
+const PRICES_FILE = path.join(__dirname, 'undockedPrices.json');
+
+function loadPrices(file) {
+  return JSON.parse(fs.readFileSync(file || PRICES_FILE, 'utf8'));
+}
+
+function priceNight(stats, model, prices) {
+  const id = String(model || '').replace(/^openrouter\//, '').toLowerCase();
+  const p = (prices && prices.models && prices.models[id]) || null;
+  const asOf = (prices && prices.asOf) || null;
+  if (!p || !Number.isFinite(p.in) || !Number.isFinite(p.out)) {
+    return { costUsd: null, cacheUnpriced: true, priceModel: id, priceAsOf: asOf };
+  }
+  let usd = (stats.tokensIn * p.in + stats.tokensOut * p.out) / 1e6;
+  const cachePriced = Number.isFinite(p.cacheRead);
+  if (cachePriced && stats.tokensCacheRead) usd += stats.tokensCacheRead * p.cacheRead / 1e6;
+  return { costUsd: +usd.toFixed(4), cacheUnpriced: !cachePriced, priceModel: id, priceAsOf: asOf };
 }
 
 // Stop detection (research.31, builder 2026-10-30, codex agency proposal §2):
@@ -185,14 +231,16 @@ async function main() {
   const a = parseArgs(process.argv);
   if (!a.session) { console.error('--session required'); process.exit(2); }
 
-  fs.mkdirSync(EP_DIR, { recursive: true });
+  fs.mkdirSync(EP_DIR, { recursive: true });   // the lock stays here whatever --out-dir says: one flight at a time
+  fs.mkdirSync(a.outDir, { recursive: true });
   const problems = preflight(a);
   if (problems.length) {
     console.error('[episode] PREFLIGHT FAILED:');
     problems.forEach(p => console.error('  - ' + p));
     process.exit(1);
   }
-  console.log('[episode] preflight OK — session ' + a.session + ', cap ' + a.minutes + ' min, model ' + a.model);
+  console.log('[episode] preflight OK — session ' + a.session + ', cap ' + a.minutes + ' min, model ' + a.model +
+    (a.commander !== COMMANDER ? ', commander ' + a.commander : '') + (a.outDir !== EP_DIR ? ', out ' + a.outDir : ''));
   if (a.preflightOnly) return;
 
   if (lockHeld(LOCK, '[episode]')) {
@@ -203,14 +251,14 @@ async function main() {
   process.on('exit', () => { try { fs.unlinkSync(LOCK); } catch (_) {} });
 
   const ts = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19);
-  const logPath = path.join(EP_DIR, `${a.session}-${ts}.log`);
+  const logPath = path.join(a.outDir, `${a.session}-${ts}.log`);
   const sidePath = logPath.replace(/\.log$/, '.json');
   const mission = a.mission || fs.readFileSync(a.missionFile, 'utf8');
 
   const startedAt = new Date();
   const child = spawn('/root/.bun/bin/bun', ['run', 'src/commander.ts',
     '--model', a.model, '--session', a.session, '--benchmark', mission],
-    { cwd: COMMANDER, env: { ...process.env, OPENROUTER_API_KEY: loadKey('OPENROUTER_KEY_' + require('../lib/orKey').classOf('W9')) || loadKey() } });
+    { cwd: a.commander, env: { ...process.env, OPENROUTER_API_KEY: loadKey('OPENROUTER_KEY_' + require('../lib/orKey').classOf('W9')) || loadKey() } });
 
   const out = fs.createWriteStream(logPath);
   child.stdout.pipe(out);
@@ -250,6 +298,12 @@ async function main() {
   out.end();
 
   const stats = parseLog(fs.readFileSync(logPath, 'utf8'));
+  let prices = null;
+  try { prices = loadPrices(); } catch (e) {
+    console.error('[episode] price file unreadable (' + PRICES_FILE + '): ' + (e && e.message || e) + ' — costUsd null');
+  }
+  const priced = priceNight(stats, a.model, prices);
+  if (priced.costUsd === null) console.error('[episode] no in/out price for ' + priced.priceModel + ' in ' + PRICES_FILE + ' — costUsd null');
   const sidecar = {
     show: 'UNDOCKED',
     session: a.session,
@@ -264,20 +318,23 @@ async function main() {
     stopReason: completed ? 'pilot-stopped' : (timedOut ? 'window' : 'exit'),
     toolCalls: tracker.toolCalls,
     ...stats,
-    // claude-haiku-5.5 OpenRouter list prices (2026-10-30); cache reads push real cost lower
-    estCostUsd: +((stats.tokensIn * 0.100 + stats.tokensOut * 0.500) / 1e6).toFixed(4),
+    // pipeline.125 C2: priced by model from undockedPrices.json. estCostUsd keeps
+    // the old name for the adapter (undockedEpisodeAdapter.js runner.estCostUsd).
+    ...priced,
+    estCostUsd: priced.costUsd,
     log: path.relative(ROOT, logPath),
     runner: 'scripts/undockedEpisode.js',
   };
   fs.writeFileSync(sidePath, JSON.stringify(sidecar, null, 2) + '\n');
   console.log(`[episode] done — exit ${code}, ${stats.turns} turns, ` +
-    `${stats.tokensIn} in / ${stats.tokensOut} out, ~$${sidecar.estCostUsd}, ` +
+    `${stats.tokensIn} in / ${stats.tokensOut} out / ${stats.tokensCacheRead === null ? 'unmeasured' : stats.tokensCacheRead} cache read, ` +
+    `${sidecar.costUsd === null ? 'cost unpriced' : '~$' + sidecar.costUsd + (sidecar.cacheUnpriced ? ' (cache unpriced)' : '')}, ` +
     `${stats.toolErrors} tool errors`);
   console.log('[episode] log: ' + path.relative(ROOT, logPath));
   console.log('[episode] sidecar: ' + path.relative(ROOT, sidePath));
 }
 
-module.exports = { createCompletionTracker, parseLog, parseArgs, lockHeld, IDLE_TURNS };
+module.exports = { createCompletionTracker, parseLog, parseArgs, lockHeld, IDLE_TURNS, priceNight, loadPrices };
 
 if (require.main === module) {
   main().catch(e => { console.error('[episode] FATAL: ' + (e && e.message || e)); process.exit(1); });

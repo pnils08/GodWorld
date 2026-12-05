@@ -93,5 +93,31 @@ fs.writeFileSync(lk, '');                      // names no pid (a torn write)
 check('a lock naming no pid is cleared', E.lockHeld(lk, '[test]') === false && !fs.existsSync(lk));
 check('no lock is not held', E.lockHeld(lk, '[test]') === false);
 
+// pipeline.125 C2: the meter reads both event shapes and prices by model
+const oldLog = [
+  '{"event":"turn_end","tick":3,"totalTokensIn":1000,"totalTokensOut":100}',
+  '{"event":"tool_error","tick":4}',
+].join('\n');
+const o = E.parseLog(oldLog);
+check('125 old client: tokens from turn_end, cache and calls unmeasured (null)',
+  o.tokensIn === 1000 && o.tokensOut === 100 && o.tokensCacheRead === null && o.llmCalls === null && o.usageEvents === 0 && o.toolErrors === 1);
+const newLog = [
+  '{"event":"usage","tick":1,"totalTokensIn":400,"totalTokensOut":40,"totalTokensCacheRead":0,"calls":1}',
+  '{"event":"turn_end","tick":2,"totalTokensIn":400,"totalTokensOut":40,"totalTokensCacheRead":0,"calls":1}',
+  '{"event":"usage","tick":3,"totalTokensIn":700,"totalTokensOut":90,"totalTokensCacheRead":3000,"calls":2}',
+  '{"event":"usage","tick":4,"totalTokensIn":900,"totalTokensOut":120,"totalTokens',   // torn last line
+].join('\n');
+const n = E.parseLog(newLog);
+check('125 new client: a call after the last turn_end is counted', n.tokensIn === 700 && n.tokensOut === 90 && n.llmCalls === 2 && n.usageEvents === 2);
+check('125 new client: cached tokens counted', n.tokensCacheRead === 3000);
+check('125 turns stay the last turn_end tick', n.turns === 2);
+const P = { asOf: '2026-12-05', models: { 'anthropic/claude-haiku-5.5': { in: 0.1, out: 0.5 }, 'x/cached': { in: 1, out: 2, cacheRead: 0.1 } } };
+const h = E.priceNight({ tokensIn: 1e6, tokensOut: 1e6, tokensCacheRead: 5e6 }, 'openrouter/anthropic/claude-haiku-5.5', P);
+check('125 no cache price: in/out priced, cacheUnpriced (agy B3)', h.costUsd === 0.6 && h.cacheUnpriced === true);
+const c = E.priceNight({ tokensIn: 1e6, tokensOut: 1e6, tokensCacheRead: 5e6 }, 'x/cached', P);
+check('125 cache price: cached tokens added', c.costUsd === 3.5 && c.cacheUnpriced === false);
+check('125 unknown model: cost null', E.priceNight({ tokensIn: 1, tokensOut: 1 }, 'y/unknown', P).costUsd === null);
+check('125 the price file loads and prices the pilot', E.priceNight({ tokensIn: 0, tokensOut: 0 }, 'openrouter/anthropic/claude-haiku-5.5', E.loadPrices()).costUsd === 0);
+
 if (failed) { console.error('undockedEpisode: ' + failed + ' FAIL'); process.exit(1); }
 console.log('undockedEpisode: ok');

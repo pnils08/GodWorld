@@ -1260,18 +1260,28 @@ const AUDIT_CHARGE = [
 // as engine leakage. The board is the show's authoritative record, so an UNDOCKED piece is audited
 // against it. The show's words, raw identifiers and field names in prose are never a failure
 // (builder 2026-10-18: there is no engine-words gate).
-function undockedGroundTruth(rows) {
+// pipeline.129 (builder 2026-12-05: "Aired + week so far"): standings.json's board counts aired weeks only; the week's
+// nights since the last fire ride beside it (`week`). Both reach the auditor, so a digest that counts this week's nights
+// is held to the week's own numbers, not to the aired board alone. sidecar = the whole standings.json (rows + week).
+function undockedGroundTruth(rows, sidecar) {
   const board = (rows || []).filter(r => r && r.Holder);
   if (!board.length) return '';
+  const wk = (sidecar && sidecar.week) || {};
+  const weekLines = Object.keys(wk).filter(p => wk[p] && wk[p].Holder).map(p => '- ' + wk[p].Holder + ' (' + p + ') — ' +
+    wk[p].Nights + ' night(s) this week, ' + wk[p].Points + ' achievement points' +
+    (wk[p].PointsPending ? ' (' + wk[p].PointsPending + ' night(s) not yet counted)' : '') + ', ' + wk[p].Credits + ' credits');
+  const weekBlock = weekLines.length ? '\nTHIS WEEK SO FAR (flown since the last fire; not on the board until C' +
+    Math.max(...Object.values(wk).map(w => Number(w.TargetCycle) || 0)) + ' airs — a digest may state these as the week\'s nights):\n' +
+    weekLines.join('\n') : '';
   return 'UNDOCKED is a serialized in-world reality program the city watches: real citizens fly a ship each episode and are scored. ' +
     'The board ranks achievement points first (the galaxy\'s own record of what a captain has done), credits beside them and breaking ties. ' +
     'Its own scoring words (flights, episodes, standings, achievements, points, credits, combat, mishaps, magnitude, cycles led, streak) are in-world, not engine vocabulary, ' +
     'and a citizen who flies is still the citizen the ledger says — flying is not bending them. ' +
-    'The board is as of this audit and standings move every episode: a daily written earlier in the week may state an earlier standing, which is not a violation — only the weekly digest is held to these totals.\nBOARD (authoritative for who flew and their totals):\n' +
+    'The board counts aired weeks' + (sidecar && sidecar.airedThrough ? ' (through C' + sidecar.airedThrough + ')' : '') + ' and moves when a week airs; a daily written earlier may state an earlier standing, which is not a violation — only the weekly digest is held to these totals and to the week so far below.\nBOARD (authoritative for who flew and their totals):\n' +
     board.map(r => r.Rank + '. ' + r.Holder + (r.POPID ? ' (' + r.POPID + ')' : '') + ' — ' + r.Episodes + ' episodes, ' +
       (r.PointsTotal == null ? '' : r.PointsTotal + ' achievement points, ') + r.CreditsTotal +
       ' credits, combat ' + r.CombatTotal + ', mishaps ' + r.MishapTotal + ', best magnitude ' + r.BestMagnitude + ', cycles led ' + r.CyclesLed +
-      ', streak ' + r.CurrentStreak + ', last aired C' + r.LastAiredCycle).join('\n');
+      ', streak ' + r.CurrentStreak + ', last aired C' + r.LastAiredCycle).join('\n') + weekBlock;
 }
 
 // The ground truth the auditor reads for one Article, in order: ledger rows for the INTAKE names (or a text scan for a
@@ -1307,7 +1317,7 @@ function auditPrompt(entry, profiles, worldText, livedText) {
     '=== LEDGER PROFILES (authoritative for every named citizen) ===', groundProfiles || '(none supplied)',
     '', '=== WORLD SUMMARY (authoritative cycle record) ===', worldText || '(missing)',
     ...(livedText ? ['', '=== LIVED EVENTS (authoritative for person events, this Cycle and the one before) ===', livedText] : []),
-    ...(deskSystem(s.desk) === 'undocked' ? ['', '=== UNDOCKED SHOW RECORD (authoritative for the show) ===', undockedGroundTruth((readJsonSafe(path.join(ROOT, 'output', 'spacemolt-show', 'standings.json')) || {}).rows) || '(board missing)'] : []),
+    ...(deskSystem(s.desk) === 'undocked' ? ['', '=== UNDOCKED SHOW RECORD (authoritative for the show) ===', (sc => undockedGroundTruth(sc.rows, sc))(readJsonSafe(path.join(ROOT, 'output', 'spacemolt-show', 'standings.json')) || {}) || '(board missing)'] : []),
     '', '=== ARTICLE ===', entry.text.slice(0, 12000),
     '', intake ? '=== INTAKE (the article\'s own claim register) ===\n' + JSON.stringify(intake) : '=== NOTE: legacy article, no INTAKE block — judge the prose directly ===',
     '', 'Reply with the verdict JSON object ONLY. The first character of your reply must be {.'
@@ -1447,8 +1457,11 @@ function deskSystem(desk) {
 }
 function undockedBoardCandidates() {
   const s = readJsonSafe(path.join(ROOT, 'output', 'spacemolt-show', 'standings.json'));
+  // pipeline.129 (agy F1): the board counts aired weeks only; a pilot whose every night is this week's is in `week`.
+  const week = Object.entries((s && s.week) || {}).filter(([p, w]) => w && w.Holder && p)
+    .map(([p, w]) => ({ name: String(w.Holder).trim(), popid: String(p).trim() }));
   return ((s && s.rows) || []).filter(r => r.Holder && r.POPID)
-    .map(r => ({ name: String(r.Holder).trim(), popid: String(r.POPID).trim() }));
+    .map(r => ({ name: String(r.Holder).trim(), popid: String(r.POPID).trim() })).concat(week);
 }
 function crossoverCitizens(set, extraCandidates) {
   const keyOf = c => (c.popid ? String(c.popid).toUpperCase() : 'name:' + String(c.name).toLowerCase());

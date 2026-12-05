@@ -38,6 +38,11 @@
  *    game rule once the World_Config cycleCount >= K (the engine's own flip),
  *    else the share rule; PointsTotal is that board's points. Same rule as the
  *    engine loader's leader (loadEventContentLedger.js, pipeline.125 E1).
+ *  - pipeline.129 (builder 2026-12-05: "Aired + week so far"): only aired rows
+ *    count — TargetCycle <= World_Config cycleCount, the engine loader's cut —
+ *    for every column, the replay included. Rows past the cut are the week so
+ *    far: in the sidecar beside the board (Week* per row, `week` by POPID),
+ *    never ranked, never on the tab.
  *  - Blank CreditsDelta / PointsDelta is NOT zero (nullable by contract) — it
  *    just doesn't move the total. Episodes still counts the flight. A blank
  *    PointsDelta means the pilot's account was not read that night; the next
@@ -88,12 +93,30 @@ function compute(feedRows, opts) {
   }
 
   const events = [];
+  // pipeline.129 Task 3 (G-EC-p125c; builder 2026-12-05: "Aired + week so far"): the board counts only rows that
+  // have aired — TargetCycle <= the world's cycle, the engine loader's cut (loadUndockedFeed_) — so the board, its
+  // led weeks and its streak name the leader the citizens' lines name. Before, every tab row counted: a mid-week
+  // night could tip the board's leader away from the engine's, and the led-weeks replay counted the week not yet
+  // aired as led. A row past the cut goes to `week` (the week so far, beside the board, never ranked).
+  const week = {};
   for (let r = 1; r < feedRows.length; r++) {
     const row = feedRows[r];
     const pop = String(row[iPop] == null ? '' : row[iPop]).trim().toUpperCase();
     const ep = String(row[iEp] == null ? '' : row[iEp]).trim();
     const target = num(row[iTarget]);
     if (!pop || !ep || target == null) continue;
+    if (worldCycle != null && target > worldCycle) {
+      const w = week[pop] || (week[pop] = { holder: '', nights: 0, points: 0, pointsPending: 0, credits: 0, target });
+      w.nights++;
+      const h = iHolder >= 0 ? String(row[iHolder] || '').trim() : '';
+      if (h) w.holder = h;
+      const pts = iPoints >= 0 ? num(row[iPoints]) : null;
+      if (pts != null) w.points = Math.round((w.points + pts) * 100) / 100; else w.pointsPending++;
+      const cr = num(row[iCredits]);
+      if (cr != null) w.credits += cr;
+      if (target > w.target) w.target = target;
+      continue;
+    }
     events.push({
       pop, ep, target,
       holder: iHolder >= 0 ? String(row[iHolder] || '').trim() : '',
@@ -169,6 +192,8 @@ function compute(feedRows, opts) {
   // Sidecar-only (not a tab column): nights whose points are not read yet.
   rows.pending = Object.fromEntries(ranked.map(p => [p.pop, p.pointsPending]));
   rows.board = gameBoard ? 'game' : 'share';
+  // Sidecar-only: the week so far, by POPID — every pilot with a row past the cut, on the board or not yet.
+  rows.week = week;
   return rows;
 }
 
@@ -208,12 +233,17 @@ async function main() {
   const K = (await require('./undockedDials').read({ rows: cfg, log: m => console.log('[standings] dials: ' + m) })).undockedGamePointsFrom;
   const cc = cfg.find(r => String(r.Key) === 'cycleCount');
   const cycle = cc ? Number(cc.Value) : NaN;
-  if (K > 0 && !(Number.isFinite(cycle) && cycle >= 1)) throw new Error('World_Config.cycleCount unreadable — the board cannot tell which rule ranks');
-  const rows = compute(feed, { gameFrom: K, cycle: Number.isFinite(cycle) ? cycle : null });
+  // pipeline.129 Task 3: the cycle is the board's cut (aired = TargetCycle <= cycle) whatever K is — no cycle, no board.
+  if (!(Number.isFinite(cycle) && cycle >= 1)) throw new Error('World_Config.cycleCount unreadable — the board cannot tell which nights have aired');
+  const rows = compute(feed, { gameFrom: K, cycle });
+  console.log('[standings] aired through C' + cycle + '; the week so far (not ranked): ' +
+    (Object.keys(rows.week).length ? Object.entries(rows.week).map(([p, w]) => (w.holder || p) + ' ' + w.nights + ' night(s), ' +
+      w.points + ' pts' + (w.pointsPending ? ' (+' + w.pointsPending + ' unread)' : '')).join('; ') : 'none'));
   if (K > 0) console.log('[standings] game points from TargetCycle ' + K + '; cycle ' + cycle + ' — the board ranks on ' + rows.board + ' points');
   // Feed rows pushed before the holder fix carry a blank Holder; resolve by POPID
   // against the ledger (the world's record) so the board never shows a bare ID.
-  const led = rows.some(r => !r[2]) ? await sheets.getSheetData('Simulation_Ledger') : null;
+  // pipeline.129 (agy F4): the week so far is named the same way.
+  const led = (rows.some(r => !r[2]) || Object.values(rows.week).some(w => !w.holder)) ? await sheets.getSheetData('Simulation_Ledger') : null;
   if (led && led.length) {
     const h = led[0], iP = h.indexOf('POPID'), iF = h.indexOf('First'), iL = h.indexOf('Last');
     const byPop = {};
@@ -222,6 +252,7 @@ async function main() {
       if (id) byPop[id] = (String(led[i][iF] || '').trim() + ' ' + String(led[i][iL] || '').trim()).trim();
     }
     rows.forEach(r => { if (!r[2] && byPop[r[1]]) r[2] = byPop[r[1]]; });
+    Object.entries(rows.week).forEach(([p, w]) => { if (!w.holder && byPop[p]) w.holder = byPop[p]; });
   }
   console.log('[standings] ' + rows.length + ' pilot(s):');
   rows.forEach(r => console.log('  #' + r[0] + ' ' + r[2] + ' (' + r[1] + ') — ' +
@@ -252,14 +283,24 @@ async function main() {
   // the 21:30 wake, which reads this file (undockedShowRecord) — never a torn one.
   fs.mkdirSync(path.dirname(SIDECAR), { recursive: true });
   const tmp = SIDECAR + '.tmp';
+  // UNDOCKED-STANDINGS/3 (pipeline.129): rows = the aired board (TargetCycle <= airedThrough); each row carries the
+  // pilot's week so far beside it (Week*: nights past the cut, their read points, unread nights, credits — never
+  // ranked); `week` holds every pilot with nights past the cut, newcomers not yet on the board included.
+  const wk = p => rows.week[p] || null;
   fs.writeFileSync(tmp, JSON.stringify({
-    v: 'UNDOCKED-STANDINGS/2',
+    v: 'UNDOCKED-STANDINGS/3',
     computedAt: new Date().toISOString(),
+    airedThrough: cycle,
+    week: Object.fromEntries(Object.entries(rows.week).map(([p, w]) => [p, {
+      Holder: w.holder, TargetCycle: w.target, Nights: w.nights, Points: w.points, PointsPending: w.pointsPending, Credits: w.credits,
+    }])),
     rows: rows.map(r => ({
       Rank: r[0], POPID: r[1], Holder: r[2], Episodes: r[3], PointsTotal: r[4], CreditsTotal: r[5],
       CombatTotal: r[6], MishapTotal: r[7],
       BestMagnitude: r[8] === '' ? null : r[8], LastAiredCycle: r[9] === '' ? null : r[9],
       CyclesLed: r[10], CurrentStreak: r[11], PointsPending: rows.pending[r[1]] || 0,
+      WeekNights: wk(r[1]) ? wk(r[1]).nights : 0, WeekPoints: wk(r[1]) ? wk(r[1]).points : 0,
+      WeekPointsPending: wk(r[1]) ? wk(r[1]).pointsPending : 0, WeekCredits: wk(r[1]) ? wk(r[1]).credits : 0,
     })),
   }, null, 2) + '\n');
   fs.renameSync(tmp, SIDECAR);

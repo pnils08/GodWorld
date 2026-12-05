@@ -1,0 +1,422 @@
+diff --git a/scripts/buildNiaSlice.js b/scripts/buildNiaSlice.js
+index fa1fe57cb..1aa517512 100644
+--- a/scripts/buildNiaSlice.js
++++ b/scripts/buildNiaSlice.js
+@@ -72,6 +72,26 @@ function standingsLeader(standings) {
+   return standings.rows.find(r => Number(r.Rank) === 1) || null;
+ }
+ 
++// pipeline.129 (builder 2026-12-05: "Aired + week so far"): the board ranks aired weeks only; the nights flown since
++// the last fire ride beside it (standings.json `week`). One typed fact for the writer, '' when the week is empty or
++// the sidecar predates the split. A pilot with no Holder on the week is named from the ledger, never by POPID.
++function weekFact(standings) {
++  const wk = standings && standings.week;
++  const pops = wk ? Object.keys(wk) : [];
++  if (!pops.length) return '';
++  const info = citizenInfoFor(pops.filter(p => !wk[p].Holder));
++  const parts = pops
++    .map(p => ({ name: wk[p].Holder || (info[p] && info[p].name) || '', w: wk[p] }))
++    .filter(x => x.name)
++    .sort((a, b) => (b.w.Points - a.w.Points) || (a.name < b.name ? -1 : 1))
++    .map(x => x.name + ' ' + x.w.Points + ' achievement point(s) over ' + x.w.Nights + ' night(s)' +
++      (x.w.PointsPending ? ' (' + x.w.PointsPending + ' night(s) not yet counted)' : ''));
++  if (!parts.length) return '';
++  const target = Math.max(...pops.map(p => Number(wk[p].TargetCycle) || 0));
++  return 'UNDOCKED board: aired through C' + standings.airedThrough + '. This week so far, not on the board until C' +
++    target + ' airs: ' + parts.join('; ') + '.';
++}
++
+ function standingsNote(leader) {
+   if (!leader) return '';
+   // research.31: the board ranks achievement points first, credits beside;
+@@ -204,7 +224,7 @@ function creditsPhrase(delta) {
+   return 'dead even on the night';
+ }
+ 
+-function laneEntryFor(e, info, leader, cycle, night) {
++function laneEntryFor(e, info, leader, cycle, night, week) {
+   const hood = info && info.hood;
+   const name = e.Holder || (info && info.name) || e.POPID;
+   const career = careerLinesFor((info && info.name) || e.Holder, cycle);
+@@ -234,7 +254,7 @@ function laneEntryFor(e, info, leader, cycle, night) {
+     handle: {
+       angle,
+       citizens: [name + ' — ' + ((info && info.roleType) ? info.roleType + ', ' : '') + 'UNDOCKED cast pilot'],
+-      facts: (night ? [SR.nightFact(night, name)] : []).concat(whoFacts(name, info, career)),
++      facts: (night ? [SR.nightFact(night, name)] : []).concat(whoFacts(name, info, career), week ? [week] : []),
+     },
+     // research.29: the ledger record + career the writer sees (daily and weekly)
+     who: { name, roleType: (info && info.roleType) || null, employerBizId: (info && info.employerBizId) || null,
+@@ -315,7 +335,8 @@ function buildNiaWeeklySlice(cycle) {
+   const facts = [].concat(
+     ...pilots.map(p => p.nights || [p.name + ' — ' + p.episodes + ' episode(s) this cycle, ' + (p.hasWindowed ? 'partial ' : '') +
+       'credits ' + p.creditsDelta + ', combat ' + p.combatEvents + ', mishaps ' + p.mishapCount + ' (UNDOCKED feed)']),
+-    ...pilots.map(p => whoFacts(p.name, p, p.career))
++    ...pilots.map(p => whoFacts(p.name, p, p.career)),
++    weekFact(standings) ? [weekFact(standings)] : []
+   );
+   return {
+     v: V,
+@@ -364,13 +385,14 @@ function buildNiaSlice(cycle) {
+   const standings = loadStandings();
+   const leader = standingsLeader(standings);
+   const nights = loadNightsOrNull();
++  const week = weekFact(standings);
+   return {
+     v: V,
+     cycle: c,
+     empty: false,
+     events: unwritten,
+     laneEntries: unwritten.map(e => laneEntryFor(e, citizenInfo[String(e.POPID).toUpperCase()], leader, c,
+-      nights ? SR.nightForFeedEvent(nights, e.EpisodeId) : null)),
++      nights ? SR.nightForFeedEvent(nights, e.EpisodeId) : null, week)),
+     standings: leader ? { asOf: standings.computedAt, leader } : null,
+     generatedAt: new Date().toISOString(),
+   };
+@@ -407,7 +429,7 @@ function markRecapped(episodeIds, meta) {
+ }
+ 
+ module.exports = {
+-  V, buildNiaSlice, writeNiaSlice, loadNiaSlice, markRecapped, slicePath, standingsLeader, standingsNote,
++  V, buildNiaSlice, writeNiaSlice, loadNiaSlice, markRecapped, slicePath, standingsLeader, standingsNote, weekFact,
+   weeklyKey, buildNiaWeeklySlice, writeNiaWeeklySlice, loadNiaWeeklySlice, weeklySlicePath,
+   citizenInfoFor, careerLinesFor, whoLine, whoFacts, sanitizeCareerText,
+   laneEntryFor, // pipeline.95 — the night as flown on the lane entry
+diff --git a/scripts/cron-saturday-run.js b/scripts/cron-saturday-run.js
+index d6b48f9d4..56069bf66 100644
+--- a/scripts/cron-saturday-run.js
++++ b/scripts/cron-saturday-run.js
+@@ -1260,18 +1260,28 @@ const AUDIT_CHARGE = [
+ // as engine leakage. The board is the show's authoritative record, so an UNDOCKED piece is audited
+ // against it. The show's words, raw identifiers and field names in prose are never a failure
+ // (builder 2026-10-18: there is no engine-words gate).
+-function undockedGroundTruth(rows) {
++// pipeline.129 (builder 2026-12-05: "Aired + week so far"): standings.json's board counts aired weeks only; the week's
++// nights since the last fire ride beside it (`week`). Both reach the auditor, so a digest that counts this week's nights
++// is held to the week's own numbers, not to the aired board alone. sidecar = the whole standings.json (rows + week).
++function undockedGroundTruth(rows, sidecar) {
+   const board = (rows || []).filter(r => r && r.Holder);
+   if (!board.length) return '';
++  const wk = (sidecar && sidecar.week) || {};
++  const weekLines = Object.keys(wk).filter(p => wk[p] && wk[p].Holder).map(p => '- ' + wk[p].Holder + ' (' + p + ') — ' +
++    wk[p].Nights + ' night(s) this week, ' + wk[p].Points + ' achievement points' +
++    (wk[p].PointsPending ? ' (' + wk[p].PointsPending + ' night(s) not yet counted)' : '') + ', ' + wk[p].Credits + ' credits');
++  const weekBlock = weekLines.length ? '\nTHIS WEEK SO FAR (flown since the last fire; not on the board until C' +
++    Math.max(...Object.values(wk).map(w => Number(w.TargetCycle) || 0)) + ' airs — a digest may state these as the week\'s nights):\n' +
++    weekLines.join('\n') : '';
+   return 'UNDOCKED is a serialized in-world reality program the city watches: real citizens fly a ship each episode and are scored. ' +
+     'The board ranks achievement points first (the galaxy\'s own record of what a captain has done), credits beside them and breaking ties. ' +
+     'Its own scoring words (flights, episodes, standings, achievements, points, credits, combat, mishaps, magnitude, cycles led, streak) are in-world, not engine vocabulary, ' +
+     'and a citizen who flies is still the citizen the ledger says — flying is not bending them. ' +
+-    'The board is as of this audit and standings move every episode: a daily written earlier in the week may state an earlier standing, which is not a violation — only the weekly digest is held to these totals.\nBOARD (authoritative for who flew and their totals):\n' +
++    'The board counts aired weeks' + (sidecar && sidecar.airedThrough ? ' (through C' + sidecar.airedThrough + ')' : '') + ' and moves when a week airs; a daily written earlier may state an earlier standing, which is not a violation — only the weekly digest is held to these totals and to the week so far below.\nBOARD (authoritative for who flew and their totals):\n' +
+     board.map(r => r.Rank + '. ' + r.Holder + (r.POPID ? ' (' + r.POPID + ')' : '') + ' — ' + r.Episodes + ' episodes, ' +
+       (r.PointsTotal == null ? '' : r.PointsTotal + ' achievement points, ') + r.CreditsTotal +
+       ' credits, combat ' + r.CombatTotal + ', mishaps ' + r.MishapTotal + ', best magnitude ' + r.BestMagnitude + ', cycles led ' + r.CyclesLed +
+-      ', streak ' + r.CurrentStreak + ', last aired C' + r.LastAiredCycle).join('\n');
++      ', streak ' + r.CurrentStreak + ', last aired C' + r.LastAiredCycle).join('\n') + weekBlock;
+ }
+ 
+ // The ground truth the auditor reads for one Article, in order: ledger rows for the INTAKE names (or a text scan for a
+@@ -1307,7 +1317,7 @@ function auditPrompt(entry, profiles, worldText, livedText) {
+     '=== LEDGER PROFILES (authoritative for every named citizen) ===', groundProfiles || '(none supplied)',
+     '', '=== WORLD SUMMARY (authoritative cycle record) ===', worldText || '(missing)',
+     ...(livedText ? ['', '=== LIVED EVENTS (authoritative for person events, this Cycle and the one before) ===', livedText] : []),
+-    ...(deskSystem(s.desk) === 'undocked' ? ['', '=== UNDOCKED SHOW RECORD (authoritative for the show) ===', undockedGroundTruth((readJsonSafe(path.join(ROOT, 'output', 'spacemolt-show', 'standings.json')) || {}).rows) || '(board missing)'] : []),
++    ...(deskSystem(s.desk) === 'undocked' ? ['', '=== UNDOCKED SHOW RECORD (authoritative for the show) ===', (sc => undockedGroundTruth(sc.rows, sc))(readJsonSafe(path.join(ROOT, 'output', 'spacemolt-show', 'standings.json')) || {}) || '(board missing)'] : []),
+     '', '=== ARTICLE ===', entry.text.slice(0, 12000),
+     '', intake ? '=== INTAKE (the article\'s own claim register) ===\n' + JSON.stringify(intake) : '=== NOTE: legacy article, no INTAKE block — judge the prose directly ===',
+     '', 'Reply with the verdict JSON object ONLY. The first character of your reply must be {.'
+diff --git a/scripts/cron-undocked-run.js b/scripts/cron-undocked-run.js
+index 8e8f8f175..9d03e9d37 100644
+--- a/scripts/cron-undocked-run.js
++++ b/scripts/cron-undocked-run.js
+@@ -12,7 +12,7 @@
+  *   2. pilot     — Undocked_Draw tab rows at TargetCycle = cycle+1 (contract
+  *                  (a′); cast-* in Slot order, alt-* bench), rotation =
+  *                  fewest flights this cycle, Slot order breaks ties; missing
+- *                  tab/rows -> latest local draw manifest. Preflight per
++ *                  tab/rows or an unreadable tab -> no flight (pipeline.129). Preflight per
+  *                  candidate: credentials (minted on demand via
+  *                  scripts/undockedMintAccount.js — the runner never
+  *                  self-registers), mission brief (generated on demand via
+@@ -56,16 +56,6 @@ function log(msg) {
+   console.log('[undocked-run ' + new Date().toISOString() + '] ' + msg);
+ }
+ 
+-function latestDraw() {
+-  const dir = path.join(SHOW, 'draws');
+-  const files = fs.readdirSync(dir)
+-    .map(f => /^draw-(\d+)\.json$/.exec(f))
+-    .filter(Boolean)
+-    .sort((a, b) => Number(a[1]) - Number(b[1]));
+-  if (!files.length) throw new Error('no draw manifest in ' + dir);
+-  return JSON.parse(fs.readFileSync(path.join(dir, files[files.length - 1][0]), 'utf8'));
+-}
+-
+ function sessionName(popid) {
+   return 'undocked-' + String(popid).toLowerCase().replace(/-/g, '');
+ }
+@@ -73,8 +63,7 @@ function sessionName(popid) {
+ // ---- Cast loading (contract a′, S438): Undocked_Draw tab first --------------
+ // Rows where TargetCycle === cycleCount+1; cast-* slots in Slot order, alt-*
+ // as the succession bench. Missing tab / no rows for the target / unreadable
+-// => latest local draw manifest, so this is safe before the engine cut lands
+-// and before the live tab exists.
++// => no flight tonight (pipeline.129 Task 1; the August manifest fallback is gone).
+ 
+ function bySlot(a, b) {
+   const n = s => Number(String(s.Slot || s.slot || '').replace(/\D/g, '')) || 0;
+@@ -94,8 +83,7 @@ function tabPilot(r) {
+ }
+ 
+ // Pure row filter, exported for tests: Undocked_Draw rows at TargetCycle ->
+-// {cast, alternates} in Slot order. Empty cast = caller falls back to the
+-// local manifest.
++// {cast, alternates} in Slot order. Empty cast = loadCast throws (no flight).
+ function drawRowsToRoster(rows, targetCycle) {
+   const mine = (rows || []).filter(r => Number(r.TargetCycle) === Number(targetCycle));
+   return {
+@@ -104,26 +92,35 @@ function drawRowsToRoster(rows, targetCycle) {
+   };
+ }
+ 
+-async function loadCast(cycle) {
++// pipeline.129 Task 1 (G-EC-p125d; builder 2026-12-05: "No flight, flagged"): the cast comes from the tab or
++// nobody flies. The August manifest fallback is gone from both doors: a read that fails after CAST_READ_TRIES
++// attempts throws, and a read with no cast rows for the target throws by name (the fire draws every Cycle,
++// undockedDrawCast_, so an empty target is a failed draw). Either throw lands before the lock and the night
++// receipt; no sidecar is written, so the 21:47 canary reads the night as stale and says so.
++const CAST_READ_TRIES = 3;
++const CAST_READ_WAIT_S = [20, 40]; // between tries 1→2 and 2→3
++
++async function loadCast(cycle, io) {
+   const target = cycle + 1;
+-  try {
+-    const sheets = require('../lib/sheets');
+-    const rows = await sheets.getSheetAsObjects('Undocked_Draw');
+-    const { cast, alternates } = drawRowsToRoster(rows, target);
+-    if (cast.length) {
+-      return {
+-        source: 'Undocked_Draw tab (TargetCycle=' + target + ', ' + cast.length + ' cast, ' + alternates.length + ' alt)',
+-        cast, alternates,
+-      };
++  const read = (io && io.read) || (() => require('../lib/sheets').getSheetAsObjects('Undocked_Draw'));
++  const wait = (io && io.wait) || (s => execFileSync('sleep', [String(s)]));
++  let rows, lastErr;
++  for (let t = 1; t <= CAST_READ_TRIES; t++) {
++    try { rows = await read(); lastErr = null; break; } catch (e) {
++      lastErr = e;
++      log('Undocked_Draw read ' + t + '/' + CAST_READ_TRIES + ' failed (' + (e && e.message || e) + ')' +
++        (t < CAST_READ_TRIES ? ' — retrying in ' + CAST_READ_WAIT_S[t - 1] + ' s' : ''));
++      if (t < CAST_READ_TRIES) wait(CAST_READ_WAIT_S[t - 1]);
+     }
+-    log('Undocked_Draw has no rows for TargetCycle=' + target + ' — falling back to latest local draw manifest');
+-  } catch (e) {
+-    log('Undocked_Draw unreadable (' + (e && e.message || e) + ') — falling back to latest local draw manifest');
+   }
+-  const draw = latestDraw();
++  if (lastErr) throw new Error('Undocked_Draw unreadable after ' + CAST_READ_TRIES + ' tries (' +
++    (lastErr && lastErr.message || lastErr) + ') — no flight tonight');
++  const { cast, alternates } = drawRowsToRoster(rows, target);
++  if (!cast.length) throw new Error('Undocked_Draw has no cast rows for TargetCycle=' + target +
++    ' — the fire drew no cast; no flight tonight');
+   return {
+-    source: 'local manifest draw #' + draw.draw + ' (cycle ' + draw.cycle + ')',
+-    cast: draw.cast, alternates: draw.alternates || [],
++    source: 'Undocked_Draw tab (TargetCycle=' + target + ', ' + cast.length + ' cast, ' + alternates.length + ' alt)',
++    cast, alternates,
+   };
+ }
+ 
+@@ -195,25 +192,28 @@ function ensureCredentials(pilot) {
+ }
+ 
+ // briefOpts: {minutes, nights, board} — the dials the brief is written under.
+-function ensureBrief(pilot, briefOpts) {
++// briefPath: optional override of where the brief lives (tests); default the missions dir.
++function ensureBrief(pilot, briefOpts, briefPath) {
+   const B = require('./undockedMissionBrief');
+-  const p = B.briefPathFor(pilot.popid);
+-  const marker = B.briefMarker(briefOpts);
+-  // A brief on disk is kept unless its first line differs from the current
+-  // marker (template version + the dials, pipeline.125 C4) — then it is
+-  // regenerated so a rules or dial change reaches the next flight without a
+-  // hand --force per pilot.
+-  if (fs.existsSync(p)) {
+-    const firstLine = String(fs.readFileSync(p, 'utf8')).split('\n')[0].trim();
+-    if (firstLine === marker) return p;
+-    log('preflight: brief ' + path.relative(ROOT, p) + ' is ' + (firstLine || 'unversioned') + ', regenerating as ' + marker);
+-  }
++  const p = briefPath || B.briefPathFor(pilot.popid);
++  // pipeline.129 Task 2 (G-EC-p125e): the brief is built from tonight's draw row every flight and the file is
++  // rewritten only when the text differs — a template or dial change (the marker, pipeline.125 C4), and now a
++  // returning pilot's new job, hood, employer name or age, all reach the next flight. Before, a brief whose first
++  // line matched the marker was kept, so a re-drawn citizen flew under their first draw's facts. The brief's words
++  // are the generator's own; nothing here adds to them (pilot briefs are hands-off, builder 2026-10-29).
+   const brief = B.briefForPilot({
+     popid: pilot.popid, name: pilot.name,
+     birthYear: pilot.birthYear, age: pilot.age,
+     neighborhood: pilot.neighborhood, role: pilot.role,
+     employerName: employerNameFor(pilot.employerBizId),
+   }, briefOpts);
++  if (fs.existsSync(p)) {
++    const onDisk = String(fs.readFileSync(p, 'utf8'));
++    if (onDisk === brief) return p;
++    const firstLine = onDisk.split('\n')[0].trim();
++    log('preflight: brief ' + path.relative(ROOT, p) + ' (' + (firstLine || 'unversioned') + ') differs from tonight\'s ' +
++      (firstLine === B.briefMarker(briefOpts) ? 'draw (the pilot\'s facts changed)' : 'marker ' + B.briefMarker(briefOpts)) + ' — regenerating');
++  }
+   fs.mkdirSync(path.dirname(p), { recursive: true });
+   fs.writeFileSync(p, brief);
+   log('preflight: generated mission brief ' + path.relative(ROOT, p));
+@@ -533,7 +533,8 @@ async function flyOne(o) {
+   }
+ }
+ 
+-module.exports = { drawRowsToRoster, tabPilot, sessionName, employerNameFor, windowMinutes, nightsToPage, pageNights };
++module.exports = { drawRowsToRoster, tabPilot, sessionName, employerNameFor, windowMinutes, nightsToPage, pageNights,
++  loadCast, ensureBrief, CAST_READ_TRIES };
+ 
+ if (require.main === module) {
+   main().catch(e => {
+diff --git a/scripts/undockedShowRecord.js b/scripts/undockedShowRecord.js
+index 81e2a2b88..cd4e65b55 100644
+--- a/scripts/undockedShowRecord.js
++++ b/scripts/undockedShowRecord.js
+@@ -59,14 +59,19 @@ function nightsFor(nights, popId) {
+   return (nights || []).filter((n) => n.pop === p);
+ }
+ 
+-// The board row for a pilot, or null. standings.json is UNDOCKED-STANDINGS/2 (rows ranked points -> credits -> POPID).
++// The board row for a pilot, or null. standings.json is UNDOCKED-STANDINGS/3 (rows = the aired board, ranked points ->
++// credits -> first to reach -> POPID; pipeline.129). `week` = the pilot's nights since the last fire, not on the board
++// yet — carried on the row, or alone (Rank 0) for a pilot whose every night is this week's.
+ function loadStanding(popId, opts) {
+   const root = (opts && opts.root) || SHOW;
+   let s;
+   try { s = readJson(path.join(root, 'standings.json')); } catch (e) { if (e.code === 'ENOENT') return null; throw e; }
+   const rows = Array.isArray(s && s.rows) ? s.rows : [];
+-  const row = rows.find((r) => String(r.POPID || '').toUpperCase() === String(popId || '').toUpperCase());
+-  return row ? { ...row, of: rows.length } : null;
++  const pop = String(popId || '').toUpperCase();
++  const row = rows.find((r) => String(r.POPID || '').toUpperCase() === pop);
++  const week = (s && s.week && s.week[pop]) || null;
++  if (row) return { ...row, of: rows.length, week };
++  return week ? { Rank: 0, of: rows.length, week } : null;
+ }
+ 
+ // "lacaille_9352" -> "Lacaille 9352"; a name already cased stays as written.
+@@ -215,6 +220,15 @@ function showBlock(nights, standing, cycle) {
+       (Number(standing.CurrentStreak) > 1 ? `, ${num(standing.CurrentStreak)} in a row now` : '');
+     lines.push(b + '.');
+   }
++  // pipeline.129: this week's nights are not on the board until the week airs; say what they hold so the board line
++  // and the nights above do not disagree.
++  const w = standing && standing.week;
++  if (w && Number(w.Nights) > 0) {
++    lines.push(`This week's ${Number(w.Nights) === 1 ? 'night goes' : 'nights go'} on the board when the week airs` +
++      (Number(w.Points) > 0 ? `: ${num(w.Points)} more ${Number(w.Points) === 1 ? 'point' : 'points'} so far` : '') +
++      (Number(w.PointsPending) > 0 ? (Number(w.Points) > 0 ? ', ' : ': ') + 'the count is not in for ' +
++        (Number(w.PointsPending) === 1 ? 'one night' : num(w.PointsPending) + ' nights') : '') + '.');
++  }
+   return lines.join('\n');
+ }
+ 
+diff --git a/scripts/undockedStandings.js b/scripts/undockedStandings.js
+index eca04f5a8..f6d678129 100644
+--- a/scripts/undockedStandings.js
++++ b/scripts/undockedStandings.js
+@@ -38,6 +38,11 @@
+  *    game rule once the World_Config cycleCount >= K (the engine's own flip),
+  *    else the share rule; PointsTotal is that board's points. Same rule as the
+  *    engine loader's leader (loadEventContentLedger.js, pipeline.125 E1).
++ *  - pipeline.129 (builder 2026-12-05: "Aired + week so far"): only aired rows
++ *    count — TargetCycle <= World_Config cycleCount, the engine loader's cut —
++ *    for every column, the replay included. Rows past the cut are the week so
++ *    far: in the sidecar beside the board (Week* per row, `week` by POPID),
++ *    never ranked, never on the tab.
+  *  - Blank CreditsDelta / PointsDelta is NOT zero (nullable by contract) — it
+  *    just doesn't move the total. Episodes still counts the flight. A blank
+  *    PointsDelta means the pilot's account was not read that night; the next
+@@ -88,12 +93,30 @@ function compute(feedRows, opts) {
+   }
+ 
+   const events = [];
++  // pipeline.129 Task 3 (G-EC-p125c; builder 2026-12-05: "Aired + week so far"): the board counts only rows that
++  // have aired — TargetCycle <= the world's cycle, the engine loader's cut (loadUndockedFeed_) — so the board, its
++  // led weeks and its streak name the leader the citizens' lines name. Before, every tab row counted: a mid-week
++  // night could tip the board's leader away from the engine's, and the led-weeks replay counted the week not yet
++  // aired as led. A row past the cut goes to `week` (the week so far, beside the board, never ranked).
++  const week = {};
+   for (let r = 1; r < feedRows.length; r++) {
+     const row = feedRows[r];
+     const pop = String(row[iPop] == null ? '' : row[iPop]).trim().toUpperCase();
+     const ep = String(row[iEp] == null ? '' : row[iEp]).trim();
+     const target = num(row[iTarget]);
+     if (!pop || !ep || target == null) continue;
++    if (worldCycle != null && target > worldCycle) {
++      const w = week[pop] || (week[pop] = { holder: '', nights: 0, points: 0, pointsPending: 0, credits: 0, target });
++      w.nights++;
++      const h = iHolder >= 0 ? String(row[iHolder] || '').trim() : '';
++      if (h) w.holder = h;
++      const pts = iPoints >= 0 ? num(row[iPoints]) : null;
++      if (pts != null) w.points = Math.round((w.points + pts) * 100) / 100; else w.pointsPending++;
++      const cr = num(row[iCredits]);
++      if (cr != null) w.credits += cr;
++      if (target > w.target) w.target = target;
++      continue;
++    }
+     events.push({
+       pop, ep, target,
+       holder: iHolder >= 0 ? String(row[iHolder] || '').trim() : '',
+@@ -169,6 +192,8 @@ function compute(feedRows, opts) {
+   // Sidecar-only (not a tab column): nights whose points are not read yet.
+   rows.pending = Object.fromEntries(ranked.map(p => [p.pop, p.pointsPending]));
+   rows.board = gameBoard ? 'game' : 'share';
++  // Sidecar-only: the week so far, by POPID — every pilot with a row past the cut, on the board or not yet.
++  rows.week = week;
+   return rows;
+ }
+ 
+@@ -208,8 +233,12 @@ async function main() {
+   const K = (await require('./undockedDials').read({ rows: cfg, log: m => console.log('[standings] dials: ' + m) })).undockedGamePointsFrom;
+   const cc = cfg.find(r => String(r.Key) === 'cycleCount');
+   const cycle = cc ? Number(cc.Value) : NaN;
+-  if (K > 0 && !(Number.isFinite(cycle) && cycle >= 1)) throw new Error('World_Config.cycleCount unreadable — the board cannot tell which rule ranks');
+-  const rows = compute(feed, { gameFrom: K, cycle: Number.isFinite(cycle) ? cycle : null });
++  // pipeline.129 Task 3: the cycle is the board's cut (aired = TargetCycle <= cycle) whatever K is — no cycle, no board.
++  if (!(Number.isFinite(cycle) && cycle >= 1)) throw new Error('World_Config.cycleCount unreadable — the board cannot tell which nights have aired');
++  const rows = compute(feed, { gameFrom: K, cycle });
++  console.log('[standings] aired through C' + cycle + '; the week so far (not ranked): ' +
++    (Object.keys(rows.week).length ? Object.entries(rows.week).map(([p, w]) => (w.holder || p) + ' ' + w.nights + ' night(s), ' +
++      w.points + ' pts' + (w.pointsPending ? ' (+' + w.pointsPending + ' unread)' : '')).join('; ') : 'none'));
+   if (K > 0) console.log('[standings] game points from TargetCycle ' + K + '; cycle ' + cycle + ' — the board ranks on ' + rows.board + ' points');
+   // Feed rows pushed before the holder fix carry a blank Holder; resolve by POPID
+   // against the ledger (the world's record) so the board never shows a bare ID.
+@@ -252,14 +281,24 @@ async function main() {
+   // the 21:30 wake, which reads this file (undockedShowRecord) — never a torn one.
+   fs.mkdirSync(path.dirname(SIDECAR), { recursive: true });
+   const tmp = SIDECAR + '.tmp';
++  // UNDOCKED-STANDINGS/3 (pipeline.129): rows = the aired board (TargetCycle <= airedThrough); each row carries the
++  // pilot's week so far beside it (Week*: nights past the cut, their read points, unread nights, credits — never
++  // ranked); `week` holds every pilot with nights past the cut, newcomers not yet on the board included.
++  const wk = p => rows.week[p] || null;
+   fs.writeFileSync(tmp, JSON.stringify({
+-    v: 'UNDOCKED-STANDINGS/2',
++    v: 'UNDOCKED-STANDINGS/3',
+     computedAt: new Date().toISOString(),
++    airedThrough: cycle,
++    week: Object.fromEntries(Object.entries(rows.week).map(([p, w]) => [p, {
++      Holder: w.holder, TargetCycle: w.target, Nights: w.nights, Points: w.points, PointsPending: w.pointsPending, Credits: w.credits,
++    }])),
+     rows: rows.map(r => ({
+       Rank: r[0], POPID: r[1], Holder: r[2], Episodes: r[3], PointsTotal: r[4], CreditsTotal: r[5],
+       CombatTotal: r[6], MishapTotal: r[7],
+       BestMagnitude: r[8] === '' ? null : r[8], LastAiredCycle: r[9] === '' ? null : r[9],
+       CyclesLed: r[10], CurrentStreak: r[11], PointsPending: rows.pending[r[1]] || 0,
++      WeekNights: wk(r[1]) ? wk(r[1]).nights : 0, WeekPoints: wk(r[1]) ? wk(r[1]).points : 0,
++      WeekPointsPending: wk(r[1]) ? wk(r[1]).pointsPending : 0, WeekCredits: wk(r[1]) ? wk(r[1]).credits : 0,
+     })),
+   }, null, 2) + '\n');
+   fs.renameSync(tmp, SIDECAR);

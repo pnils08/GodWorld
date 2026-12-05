@@ -24,9 +24,9 @@ pointers:
 
 | # | Task | Owner | Status |
 |---|------|-------|--------|
-| 1 | G-EC-p125d — the nightly cast never falls back to the August draw on a tab read failure (`cron-undocked-run.js` `loadCast`) | es | not started |
-| 2 | G-EC-p125e — a returning pilot is briefed fresh (the brief marker carries the pilot's facts; build plan N4) | es | not started |
-| 3 | G-EC-p125c — `standings.json` ranks only aired nights, the engine's rule (`undockedStandings.js` ranked board) | es | not started |
+| 1 | G-EC-p125d — the nightly cast never falls back to the August draw (`cron-undocked-run.js` `loadCast`). Two doors, both shut: a failed tab read (bounded retry, then throw) and a read with no rows for the target (throw by name). Ruled 12-05: no flight, flagged — the 21:47 canary reads no new sidecar as unhealthy | es | in progress |
+| 2 | G-EC-p125e — a returning pilot is briefed fresh. Changed from N4 (marker carries facts): `ensureBrief` builds the brief in memory and rewrites the file only when it differs, so no brief text changes (pilot briefs are hands-off) and age / employer-name drift is caught too | es | in progress |
+| 3 | G-EC-p125c — the board counts only aired rows (TargetCycle <= World_Config cycleCount), the engine's rule (`undockedStandings.js` `compute`). The gap entry understated it: the led-weeks replay also counts unaired cycles (live 12-05: CyclesLed sums to 16 over 16 TargetCycles incl. unaired 119; Kimball-Ostrow streak 3 includes C119). Ruled 12-05: aired board + this week so far beside it (sidecar fields per pilot: unaired nights / points / credits), read by the Nia slice, the show record and the Saturday audit (`undockedGroundTruth`, `undockedBoardCandidates`) | es | built, offline-proven (repro3 all pass on the live feed at C118; parity C110/114/117/118/119); agy folded; live read after the 20:30 run |
 | 4 | G-EC-p125b — a pilot's handoff saves before the runner cuts the night (`undockedEpisode.js` SIGINT → SIGKILL window) | es | not started |
 | 5 | G-EC-p125f — a fire that lands mid-run does not orphan that run's nights (`cron-undocked-run.js` cycle read once) | es | not started |
 | 6 | One agy review of the diffs; merge outside 20:15–21:45 and outside Nia's packet → gate window | es | not started |
@@ -36,11 +36,19 @@ pointers:
 1. Each gap entry's failure is reproduced offline before its fix and gone after (named per task at build).
 2. A two-a-night week runs with no August pilot, no stale brief, and one leader named by standings and the engine on every day.
 
+## Builder rulings
+
+- 2026-12-05 — Mid-week board: "Aired + week so far" (the board ranks aired weeks only, one leader everywhere; each pilot carries the week's unaired points beside it).
+- 2026-12-05 — A night with no readable cast (tab unreadable after retries, or no cast drawn for the target): "No flight, flagged".
+
 ## Reviews reconciled
 
 | Review | Lane | Pointer | Result |
 |---|---|---|---|
+| Tasks 1–3 diff | agy | `output/antigravity/2026-12-05-review-p129-tasks1-3.md` (brief `docs/for-claude-review/2026-12-05-es-brief-agy-p129-tasks1-3-diff.md`) | SHIP-WITH-FIXES. F1 (Saturday crossover candidates miss the week) verified, folded; F2 ("more points" for a newcomer) verified, folded; F4 (week Holder not backfilled) verified, folded; F3 (board lags a Sunday fire until the 20:30 recompute; the 07:30 / 12:30 Sunday wakes read the old cut) verified — to the builder |
 
 ## Changelog
 
+- 2026-12-05 (engine-sheet, S813) — Task 3 + readers built and proven offline; agy SHIP-WITH-FIXES, F1/F2/F4 folded, F3 to the builder. Tasks 4–5 handed to two Opus agents in worktrees (builder: "Use opus agents when helpful"). Tasks 1–2 built in the runner, offline proof held on the builder's spend/test unlock.
+- 2026-12-05 (engine-sheet, S813) — Builder rulings on Tasks 1 and 3 recorded; Task 2 approach set (whole-text compare, no marker change); Tasks 1–3 in progress.
 - 2026-12-05 (engine-sheet) — Opened on the builder's word from pipeline.125's deferred faults (gap log G-EC-p125b–f); 1–3 first.

@@ -72,6 +72,26 @@ function standingsLeader(standings) {
   return standings.rows.find(r => Number(r.Rank) === 1) || null;
 }
 
+// pipeline.129 (builder 2026-12-05: "Aired + week so far"): the board ranks aired weeks only; the nights flown since
+// the last fire ride beside it (standings.json `week`). One typed fact for the writer, '' when the week is empty or
+// the sidecar predates the split. A pilot with no Holder on the week is named from the ledger, never by POPID.
+function weekFact(standings) {
+  const wk = standings && standings.week;
+  const pops = wk ? Object.keys(wk) : [];
+  if (!pops.length) return '';
+  const info = citizenInfoFor(pops.filter(p => !wk[p].Holder));
+  const parts = pops
+    .map(p => ({ name: wk[p].Holder || (info[p] && info[p].name) || '', w: wk[p] }))
+    .filter(x => x.name)
+    .sort((a, b) => (b.w.Points - a.w.Points) || (a.name < b.name ? -1 : 1))
+    .map(x => x.name + ' ' + x.w.Points + ' achievement point(s) over ' + x.w.Nights + ' night(s)' +
+      (x.w.PointsPending ? ' (' + x.w.PointsPending + ' night(s) not yet counted)' : ''));
+  if (!parts.length) return '';
+  const target = Math.max(...pops.map(p => Number(wk[p].TargetCycle) || 0));
+  return 'UNDOCKED board: aired through C' + standings.airedThrough + '. This week so far, not on the board until C' +
+    target + ' airs: ' + parts.join('; ') + '.';
+}
+
 function standingsNote(leader) {
   if (!leader) return '';
   // research.31: the board ranks achievement points first, credits beside;
@@ -204,7 +224,7 @@ function creditsPhrase(delta) {
   return 'dead even on the night';
 }
 
-function laneEntryFor(e, info, leader, cycle, night) {
+function laneEntryFor(e, info, leader, cycle, night, week) {
   const hood = info && info.hood;
   const name = e.Holder || (info && info.name) || e.POPID;
   const career = careerLinesFor((info && info.name) || e.Holder, cycle);
@@ -234,7 +254,7 @@ function laneEntryFor(e, info, leader, cycle, night) {
     handle: {
       angle,
       citizens: [name + ' — ' + ((info && info.roleType) ? info.roleType + ', ' : '') + 'UNDOCKED cast pilot'],
-      facts: (night ? [SR.nightFact(night, name)] : []).concat(whoFacts(name, info, career)),
+      facts: (night ? [SR.nightFact(night, name)] : []).concat(whoFacts(name, info, career), week ? [week] : []),
     },
     // research.29: the ledger record + career the writer sees (daily and weekly)
     who: { name, roleType: (info && info.roleType) || null, employerBizId: (info && info.employerBizId) || null,
@@ -315,7 +335,8 @@ function buildNiaWeeklySlice(cycle) {
   const facts = [].concat(
     ...pilots.map(p => p.nights || [p.name + ' — ' + p.episodes + ' episode(s) this cycle, ' + (p.hasWindowed ? 'partial ' : '') +
       'credits ' + p.creditsDelta + ', combat ' + p.combatEvents + ', mishaps ' + p.mishapCount + ' (UNDOCKED feed)']),
-    ...pilots.map(p => whoFacts(p.name, p, p.career))
+    ...pilots.map(p => whoFacts(p.name, p, p.career)),
+    weekFact(standings) ? [weekFact(standings)] : []
   );
   return {
     v: V,
@@ -364,13 +385,14 @@ function buildNiaSlice(cycle) {
   const standings = loadStandings();
   const leader = standingsLeader(standings);
   const nights = loadNightsOrNull();
+  const week = weekFact(standings);
   return {
     v: V,
     cycle: c,
     empty: false,
     events: unwritten,
     laneEntries: unwritten.map(e => laneEntryFor(e, citizenInfo[String(e.POPID).toUpperCase()], leader, c,
-      nights ? SR.nightForFeedEvent(nights, e.EpisodeId) : null)),
+      nights ? SR.nightForFeedEvent(nights, e.EpisodeId) : null, week)),
     standings: leader ? { asOf: standings.computedAt, leader } : null,
     generatedAt: new Date().toISOString(),
   };
@@ -407,7 +429,7 @@ function markRecapped(episodeIds, meta) {
 }
 
 module.exports = {
-  V, buildNiaSlice, writeNiaSlice, loadNiaSlice, markRecapped, slicePath, standingsLeader, standingsNote,
+  V, buildNiaSlice, writeNiaSlice, loadNiaSlice, markRecapped, slicePath, standingsLeader, standingsNote, weekFact,
   weeklyKey, buildNiaWeeklySlice, writeNiaWeeklySlice, loadNiaWeeklySlice, weeklySlicePath,
   citizenInfoFor, careerLinesFor, whoLine, whoFacts, sanitizeCareerText,
   laneEntryFor, // pipeline.95 — the night as flown on the lane entry

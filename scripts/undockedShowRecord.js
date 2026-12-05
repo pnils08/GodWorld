@@ -59,14 +59,19 @@ function nightsFor(nights, popId) {
   return (nights || []).filter((n) => n.pop === p);
 }
 
-// The board row for a pilot, or null. standings.json is UNDOCKED-STANDINGS/2 (rows ranked points -> credits -> POPID).
+// The board row for a pilot, or null. standings.json is UNDOCKED-STANDINGS/3 (rows = the aired board, ranked points ->
+// credits -> first to reach -> POPID; pipeline.129). `week` = the pilot's nights since the last fire, not on the board
+// yet — carried on the row, or alone (Rank 0) for a pilot whose every night is this week's.
 function loadStanding(popId, opts) {
   const root = (opts && opts.root) || SHOW;
   let s;
   try { s = readJson(path.join(root, 'standings.json')); } catch (e) { if (e.code === 'ENOENT') return null; throw e; }
   const rows = Array.isArray(s && s.rows) ? s.rows : [];
-  const row = rows.find((r) => String(r.POPID || '').toUpperCase() === String(popId || '').toUpperCase());
-  return row ? { ...row, of: rows.length } : null;
+  const pop = String(popId || '').toUpperCase();
+  const row = rows.find((r) => String(r.POPID || '').toUpperCase() === pop);
+  const week = (s && s.week && s.week[pop]) || null;
+  if (row) return { ...row, of: rows.length, week };
+  return week ? { Rank: 0, of: rows.length, week } : null;
 }
 
 // "lacaille_9352" -> "Lacaille 9352"; a name already cased stays as written.
@@ -214,6 +219,15 @@ function showBlock(nights, standing, cycle) {
     if (Number(standing.CyclesLed) > 0) b += `; you have led the board ${standing.CyclesLed === 1 ? 'one week' : num(standing.CyclesLed) + ' weeks'}` +
       (Number(standing.CurrentStreak) > 1 ? `, ${num(standing.CurrentStreak)} in a row now` : '');
     lines.push(b + '.');
+  }
+  // pipeline.129: this week's nights are not on the board until the week airs; say what they hold so the board line
+  // and the nights above do not disagree.
+  const w = standing && standing.week;
+  if (w && Number(w.Nights) > 0) {
+    lines.push(`This week's ${Number(w.Nights) === 1 ? 'night goes' : 'nights go'} on the board when the week airs` +
+      (Number(w.Points) > 0 ? `: ${num(w.Points)} ${Number(standing.Rank) > 0 ? 'more ' : ''}${Number(w.Points) === 1 ? 'point' : 'points'} so far` : '') +
+      (Number(w.PointsPending) > 0 ? (Number(w.Points) > 0 ? ', ' : ': ') + 'the count is not in for ' +
+        (Number(w.PointsPending) === 1 ? 'one night' : num(w.PointsPending) + ' nights') : '') + '.');
   }
   return lines.join('\n');
 }

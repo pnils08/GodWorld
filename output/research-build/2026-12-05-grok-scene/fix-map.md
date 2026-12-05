@@ -105,3 +105,11 @@ The daemon's run of single rebuilds today (POP-00753 → 00760) is the bio agent
 - Story state: newest dated fact wins. Lore is filed by the cycle it ran in (checked: Keisha Ramos written 11-27 → Lore 117; Brenda Okoro written 11-20 → Lore 116).
 - Who the citizen is (marriage, children, origin, employer): the first target of engine.377 — every place canon states one and the sheet holds 0, blank or a different value.
 - Osei's lore piece rejected on it (`_rejected.log`): it stood on a bug-value title and a superseded standing; redo from his current state.
+
+**Builder on the cause (2026-12-05):** step "write a canon fact to the sheet at publish" struck — "youre inviting crons to rewrite facts the engine may not support". His read: the splits are original published canon and old citizen cards holding data later redacted; "the fixes were short sided in that life history consumed alot of what we may have redacted, so citizens think they have marriages and kids their row very well may have seeded that"; the bio writer's splits were mostly households.
+
+**First count, households, inside the ledger (snapshot, 1,084 rows; no canon read yet):**
+- married 523 — 481 name no spouse (SpouseId blank); 405 of the married live in a household of one (Household_Ledger Members).
+- NumChildren > 0 on 510 — 450 of them name no child (ChildrenIds empty); 0 rows with ids and a zero count.
+- The engine is not writing new family splits: LifeHistory_Log C117–C118 (6,189 lines) — 33 own-child lines, 0 on a citizen with 0 children; 36 own-spouse lines, 0 on a citizen not married. (Older: POP-00126 Y3C10 "watched their kid strike out", NumChildren 0.)
+- So the row seeds a family as a count with nobody in it; every bio, lore piece and interview that needs the wife or the kids names its own. Owed: the canon side — per citizen, each spouse / child / origin / employer canon has named, by cycle, against the row.

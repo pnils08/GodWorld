@@ -106,7 +106,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 
 | # | Item | State | Terminal | Pointer |
 |---|------|-------|----------|---------|
-| engine.377 | A citizen wakes into one life (builder 12-05, high priority): canon can correct the sheets. Measure the splits, bring him the classes | ready | research-build | `output/research-build/2026-12-05-grok-scene/fix-map.md` §8 |
+| engine.377 | A citizen wakes into one life (builder 12-05, high priority): each of the 572 memory pages against its row on who they are. Plan next | ready | research-build | `output/research-build/2026-12-05-grok-scene/fix-map.md` §8 |
 | pipeline.131 | Reporters get what the sheets hold (builder 12-05): ten slice seams, then the citizen's wake names their workplace. After the credit move | ready | research-build | `output/research-build/2026-12-05-grok-scene/fix-map.md` |
 | engine.374 | Weather by neighborhood (builder 12-05): each zone its own sky and range; the climate ranges are his numbers. Plan at pickup | ready | research-build | `docs/for-claude-review/2026-12-04-grok-weather-desk-climate.md` |
 | engine.375 | A business's week is kept (builder 12-05): why it grew or shrank and its spot card, computed in applyBusinessDynamics and dropped. Plan at pickup | ready | research-build | `output/research-build/2026-12-05-grok-scene/fix-map.md` §4 |

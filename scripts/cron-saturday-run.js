@@ -1104,7 +1104,11 @@ async function anthropicChat(model, system, user, maxTokens) {
     const u = msg.usage || {};
     console.log('  [narrator] ' + anthropicSlug(model) + ' via ' + NARRATOR_PROVIDER + ': stop ' + msg.stop_reason +
       ', ' + (u.input_tokens || '?') + ' in / ' + (u.output_tokens || '?') + ' out (cap ' + cap + ')');
-    if (msg.stop_reason !== 'max_tokens') return msg.content.filter(b => b.type === 'text').map(b => b.text).join('\n').trim();
+    if (msg.stop_reason !== 'max_tokens') {
+      const text = msg.content.filter(b => b.type === 'text').map(b => b.text).join('\n').trim();
+      if (!text) throw new Error('narrator reply has no text (stop ' + msg.stop_reason + ') — not publishing an empty Pulse');
+      return text;
+    }
     if (tries >= 1) throw new Error('narrator reply cut at max_tokens twice (cap ' + cap + ') — not publishing a clipped Pulse');
   }
 }

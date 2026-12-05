@@ -312,10 +312,9 @@ async function main() {
 
   // Verify-after-write (engine rule): read back and confirm shape.
   const back = await sheets.getSheetData(TAB);
-  // pipeline.130 (agy F2b): count the read-back rows that carry a POPID this run wrote — the same rows compute()
-  // emits, whatever their shape — so a row the board accepts can never fail its own verify every 5 minutes.
-  const wrote = new Set(rows.map(r => String(r[1])));
-  const gotRows = back.slice(1).filter(r => wrote.has(String(r[1] || ''))).length;
+  // pipeline.130 (agy F2b): every non-empty POPID below the header counts — a stale pilot row the padding failed to
+  // blank still fails, and a POPID compute() accepts without the POP- prefix no longer fails every 5 minutes.
+  const gotRows = back.slice(1).filter(r => String(r[1] == null ? '' : r[1]).trim()).length;
   if (gotRows !== rows.length) {
     throw new Error('verify failed: wrote ' + rows.length + ' pilot rows, read back ' + gotRows);
   }

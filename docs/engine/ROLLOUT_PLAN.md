@@ -56,6 +56,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | engine.320 | An off-map intake hood refuses the whole queue up front. LIVE @166. C118: 5 mints, all hoods on the map, no refusal. Read C119 Sun 2026-12-06 | live-observing | engine-sheet | [[../plans/2026-07-27-employment-living-system]] Task 11 |
 | engine.95 | Checkpoint/resume LIVE. G-EC101 fixed, stage 101: a resumed fire names its life lines (bench forced = clean). Next read C119 Sun 2026-12-06 | live-observing | engine-sheet | [[../plans/2026-07-31-platform-ceiling-resilience]] §Changelog 2026-11-16 · `output/production_log_run_cycle_c116_gaps.md` §C114–C116 watch re-reads |
 | pipeline.125 | UNDOCKED budget LIVE stage 100, S1–S3 on. After C119 Sun 2026-12-06: back-score + F19 copy; then the two-a-night week vs $1.87, his grow call | live-observing | engine-sheet | [[../plans/2026-12-04-undocked-spends-its-budget]] |
+| pipeline.130 | UNDOCKED board recounts within 5 min of a fire: cron LIVE 12-05 17:33. Read C119 Sun 2026-12-06: one recount line, sidecar aired through 119 | live-observing | engine-sheet | [[../plans/2026-12-05-undocked-board-recount-after-fire]] |
 | engine.53 | Organic: the first exchange-line candidate in a street pool. Mon 2026-10-05 fanout read 2026-10-08: none, because no transcript sentence named that day's highlights (fog, Oaks; 0 of 66 turns) | live-observing | research-build | [[../plans/2026-07-11-agent-exchange-engine]] |
 | research.27 | Organic: a flight since the 2026-10-18 landing closes a contract and its credits reach the feed row + board (§3.2). Stations Bayline 6 / Oakland 12 minted, seats open until the pipeline.73 reporter walk (builder 2026-10-12) | live-observing | research-build | [[../plans/2026-08-07-spacemolt-game-show]] §3.2 + §Post-ship (e)  |
 | engine.48 | Organic: the first T8 tension-seed result off the cron; none recorded yet | live-observing | research-build | [[../plans/2026-07-06-citizen-loop-deepening]] |
@@ -100,7 +101,6 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | engine.350 | Lines move a dial by what they say: Task 15 LIVE (stage 63). Task 16 (faith like school) unbuilt, held by the builder | in-progress | research-build | [[../plans/2026-11-16-every-saved-word-reaches-the-dials]] |
 | pipeline.114 | Flagged piece back to its writer: built, reverted 11-20 before live — the gate calls a real page quote fabricated. Next: the gate reads the citizen's page | in-progress | research-build | [[../plans/2026-11-20-flagged-piece-back-to-its-writer]] |
 | pipeline.129 | UNDOCKED two-a-night fixes (builder 12-05): August fallback, stale returning brief, standings vs engine leader first; then handoff, mid-run fire | in-progress | engine-sheet | [[../plans/2026-12-05-undocked-two-a-night-fixes]] |
-| pipeline.130 | UNDOCKED board recounts within 5 min of a fire (builder 12-05). Cron live 12-05 17:33; live read at the C119 fire Sun 2026-12-06 | in-progress | engine-sheet | [[../plans/2026-12-05-undocked-board-recount-after-fire]] |
 
 ## 4. Queue — ruled, not started (ready)
 

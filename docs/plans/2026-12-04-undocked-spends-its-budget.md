@@ -63,6 +63,7 @@ pointers:
 
 ## Changelog
 
+- 2026-12-04 (engine-sheet) — Builder: "Approve the set" — the pilot life lines (four new, three kept on conditions, four neutral, one retired; texts in the build plan §Switches). Board preview on game points shown; the back-score go waits on C5's dry diff.
 - 2026-12-04 (engine-sheet) — Build plan (Opus Plan agent, advisor points folded): 5 node cuts, 1 engine cut, 3 switches; F-scope 14 IN / 12 OUT; no builder question, two touchpoints (pilot-line texts + ECL write; back-score dry diff). agy review out.
 - 2026-12-04 (engine-sheet) — Correction put to the builder: no slip-free week exists at the switch; builder: settle the straddling slips on the old scale. Two a night waits for cast 6.
 - 2026-12-04 (engine-sheet) — Builder ruled the four: lines follow the night; bigger cast (~6), chance repeats; 2 × 20 min then grow; keep led weeks, credits break ties. Task 2 done; build plan next.

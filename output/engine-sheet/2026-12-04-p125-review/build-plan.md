@@ -174,7 +174,7 @@ Tests owed at the builder's unlock (test-guard hook): extend `scripts/casinoLedg
 
 | # | Prerequisite | Steps | First effect |
 |---|---|---|---|
-| S1 | E1 on PROD; builder read of the pilot-line texts + go for the ECL write (≈8 Conditions cells + ≈6 rows) | New `--conditions` mode on `undockedEclPoolApply.js` (rewrites the Conditions cell in place, dry run, read back; the `--retag` pattern `:111-132`); new rows via `--match`; then `undockedPilotLinesFromNight` = 1 | next fire's LifeHistory |
+| S1 | E1 on PROD; pilot-line texts approved 2026-12-04 ("Approve the set") | New `--conditions` mode on `undockedEclPoolApply.js` (rewrites the Conditions cell in place, dry run, read back; the `--retag` pattern `:111-132`); new rows via `--match`; then `undockedPilotLinesFromNight` = 1 | next fire's LifeHistory |
 | S2 | C2–C4 live; E1 on PROD | Set `undockedPilotsPerNight` = 2 (guard holds while the cast is 3), then `undockedCastN` = 6. The next fire draws 6; the first night after it flies 2. Reserve follows (0 → 6). That week's 14 sidecars are the meter read | next fire's draw |
 | S3 | C5 + E1 live; dry diff shown, go given | Set K = the TargetCycle two fires ahead. After fire K−1 and before fire K: `--rescore-points --to-game --apply`, read the tab back, recompute standings; same day commit `SEAT.md:7` / bag `:20` (F19) | nights flown after fire K−1 |
 
@@ -185,6 +185,14 @@ Pilot rows proposed for the S1 read (source rows `undockedEclPool.js:44-53`):
 - "did not take the cheap shot…" → hold (Active no); the record cannot show it.
 - New, no numbers in the text (pool rule): points earned `pilotpoints>0`; contract closed `pilotcontracts>=1`; credits down `pilotcredits<0`; nothing `pilotpoints=0;pilotcredits<=0;pilotcontracts=0`.
 - Every outcome has a row with no dial term.
+
+**Builder 2026-12-04: "Approve the set"** — the S1 wording read is done. Approved texts:
+- `pilotpoints>0`: "came home with a new mark on the board and kept it to themselves for a day"
+- `pilotcontracts>=1`: "closed out a contract out there and felt the work land like a real shift"
+- `pilotcredits<0`: "spent more than the night paid and did the math twice on the way home"
+- `pilotpoints=0;pilotcredits<=0;pilotcontracts=0`: "flew the whole night and came back with nothing to show but the hours"
+- Kept as listed above; "did not take the cheap shot…" retired (Active no).
+The ECL write itself runs at S1, after E1 is on PROD (approved set, dry run, read back).
 
 ## Acceptance
 

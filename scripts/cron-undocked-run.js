@@ -12,7 +12,7 @@
  *   2. pilot     — Undocked_Draw tab rows at TargetCycle = cycle+1 (contract
  *                  (a′); cast-* in Slot order, alt-* bench), rotation =
  *                  fewest flights this cycle, Slot order breaks ties; missing
- *                  tab/rows -> latest local draw manifest. Preflight per
+ *                  tab/rows or an unreadable tab -> no flight (pipeline.129). Preflight per
  *                  candidate: credentials (minted on demand via
  *                  scripts/undockedMintAccount.js — the runner never
  *                  self-registers), mission brief (generated on demand via
@@ -56,16 +56,6 @@ function log(msg) {
   console.log('[undocked-run ' + new Date().toISOString() + '] ' + msg);
 }
 
-function latestDraw() {
-  const dir = path.join(SHOW, 'draws');
-  const files = fs.readdirSync(dir)
-    .map(f => /^draw-(\d+)\.json$/.exec(f))
-    .filter(Boolean)
-    .sort((a, b) => Number(a[1]) - Number(b[1]));
-  if (!files.length) throw new Error('no draw manifest in ' + dir);
-  return JSON.parse(fs.readFileSync(path.join(dir, files[files.length - 1][0]), 'utf8'));
-}
-
 function sessionName(popid) {
   return 'undocked-' + String(popid).toLowerCase().replace(/-/g, '');
 }
@@ -73,8 +63,7 @@ function sessionName(popid) {
 // ---- Cast loading (contract a′, S438): Undocked_Draw tab first --------------
 // Rows where TargetCycle === cycleCount+1; cast-* slots in Slot order, alt-*
 // as the succession bench. Missing tab / no rows for the target / unreadable
-// => latest local draw manifest, so this is safe before the engine cut lands
-// and before the live tab exists.
+// => no flight tonight (pipeline.129 Task 1; the August manifest fallback is gone).
 
 function bySlot(a, b) {
   const n = s => Number(String(s.Slot || s.slot || '').replace(/\D/g, '')) || 0;
@@ -94,8 +83,7 @@ function tabPilot(r) {
 }
 
 // Pure row filter, exported for tests: Undocked_Draw rows at TargetCycle ->
-// {cast, alternates} in Slot order. Empty cast = caller falls back to the
-// local manifest.
+// {cast, alternates} in Slot order. Empty cast = loadCast throws (no flight).
 function drawRowsToRoster(rows, targetCycle) {
   const mine = (rows || []).filter(r => Number(r.TargetCycle) === Number(targetCycle));
   return {
@@ -104,26 +92,35 @@ function drawRowsToRoster(rows, targetCycle) {
   };
 }
 
-async function loadCast(cycle) {
+// pipeline.129 Task 1 (G-EC-p125d; builder 2026-12-05: "No flight, flagged"): the cast comes from the tab or
+// nobody flies. The August manifest fallback is gone from both doors: a read that fails after CAST_READ_TRIES
+// attempts throws, and a read with no cast rows for the target throws by name (the fire draws every Cycle,
+// undockedDrawCast_, so an empty target is a failed draw). Either throw lands before the lock and the night
+// receipt; no sidecar is written, so the 21:47 canary reads the night as stale and says so.
+const CAST_READ_TRIES = 3;
+const CAST_READ_WAIT_S = [20, 40]; // between tries 1→2 and 2→3
+
+async function loadCast(cycle, io) {
   const target = cycle + 1;
-  try {
-    const sheets = require('../lib/sheets');
-    const rows = await sheets.getSheetAsObjects('Undocked_Draw');
-    const { cast, alternates } = drawRowsToRoster(rows, target);
-    if (cast.length) {
-      return {
-        source: 'Undocked_Draw tab (TargetCycle=' + target + ', ' + cast.length + ' cast, ' + alternates.length + ' alt)',
-        cast, alternates,
-      };
+  const read = (io && io.read) || (() => require('../lib/sheets').getSheetAsObjects('Undocked_Draw'));
+  const wait = (io && io.wait) || (s => execFileSync('sleep', [String(s)]));
+  let rows, lastErr;
+  for (let t = 1; t <= CAST_READ_TRIES; t++) {
+    try { rows = await read(); lastErr = null; break; } catch (e) {
+      lastErr = e;
+      log('Undocked_Draw read ' + t + '/' + CAST_READ_TRIES + ' failed (' + (e && e.message || e) + ')' +
+        (t < CAST_READ_TRIES ? ' — retrying in ' + CAST_READ_WAIT_S[t - 1] + ' s' : ''));
+      if (t < CAST_READ_TRIES) wait(CAST_READ_WAIT_S[t - 1]);
     }
-    log('Undocked_Draw has no rows for TargetCycle=' + target + ' — falling back to latest local draw manifest');
-  } catch (e) {
-    log('Undocked_Draw unreadable (' + (e && e.message || e) + ') — falling back to latest local draw manifest');
   }
-  const draw = latestDraw();
+  if (lastErr) throw new Error('Undocked_Draw unreadable after ' + CAST_READ_TRIES + ' tries (' +
+    (lastErr && lastErr.message || lastErr) + ') — no flight tonight');
+  const { cast, alternates } = drawRowsToRoster(rows, target);
+  if (!cast.length) throw new Error('Undocked_Draw has no cast rows for TargetCycle=' + target +
+    ' — the fire drew no cast; no flight tonight');
   return {
-    source: 'local manifest draw #' + draw.draw + ' (cycle ' + draw.cycle + ')',
-    cast: draw.cast, alternates: draw.alternates || [],
+    source: 'Undocked_Draw tab (TargetCycle=' + target + ', ' + cast.length + ' cast, ' + alternates.length + ' alt)',
+    cast, alternates,
   };
 }
 
@@ -195,25 +192,28 @@ function ensureCredentials(pilot) {
 }
 
 // briefOpts: {minutes, nights, board} — the dials the brief is written under.
-function ensureBrief(pilot, briefOpts) {
+// briefPath: optional override of where the brief lives (tests); default the missions dir.
+function ensureBrief(pilot, briefOpts, briefPath) {
   const B = require('./undockedMissionBrief');
-  const p = B.briefPathFor(pilot.popid);
-  const marker = B.briefMarker(briefOpts);
-  // A brief on disk is kept unless its first line differs from the current
-  // marker (template version + the dials, pipeline.125 C4) — then it is
-  // regenerated so a rules or dial change reaches the next flight without a
-  // hand --force per pilot.
-  if (fs.existsSync(p)) {
-    const firstLine = String(fs.readFileSync(p, 'utf8')).split('\n')[0].trim();
-    if (firstLine === marker) return p;
-    log('preflight: brief ' + path.relative(ROOT, p) + ' is ' + (firstLine || 'unversioned') + ', regenerating as ' + marker);
-  }
+  const p = briefPath || B.briefPathFor(pilot.popid);
+  // pipeline.129 Task 2 (G-EC-p125e): the brief is built from tonight's draw row every flight and the file is
+  // rewritten only when the text differs — a template or dial change (the marker, pipeline.125 C4), and now a
+  // returning pilot's new job, hood, employer name or age, all reach the next flight. Before, a brief whose first
+  // line matched the marker was kept, so a re-drawn citizen flew under their first draw's facts. The brief's words
+  // are the generator's own; nothing here adds to them (pilot briefs are hands-off, builder 2026-10-29).
   const brief = B.briefForPilot({
     popid: pilot.popid, name: pilot.name,
     birthYear: pilot.birthYear, age: pilot.age,
     neighborhood: pilot.neighborhood, role: pilot.role,
     employerName: employerNameFor(pilot.employerBizId),
   }, briefOpts);
+  if (fs.existsSync(p)) {
+    const onDisk = String(fs.readFileSync(p, 'utf8'));
+    if (onDisk === brief) return p;
+    const firstLine = onDisk.split('\n')[0].trim();
+    log('preflight: brief ' + path.relative(ROOT, p) + ' (' + (firstLine || 'unversioned') + ') differs from tonight\'s ' +
+      (firstLine === B.briefMarker(briefOpts) ? 'draw (the pilot\'s facts changed)' : 'marker ' + B.briefMarker(briefOpts)) + ' — regenerating');
+  }
   fs.mkdirSync(path.dirname(p), { recursive: true });
   fs.writeFileSync(p, brief);
   log('preflight: generated mission brief ' + path.relative(ROOT, p));
@@ -533,7 +533,8 @@ async function flyOne(o) {
   }
 }
 
-module.exports = { drawRowsToRoster, tabPilot, sessionName, employerNameFor, windowMinutes, nightsToPage, pageNights };
+module.exports = { drawRowsToRoster, tabPilot, sessionName, employerNameFor, windowMinutes, nightsToPage, pageNights,
+  loadCast, ensureBrief, CAST_READ_TRIES };
 
 if (require.main === module) {
   main().catch(e => {

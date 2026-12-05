@@ -96,6 +96,20 @@ for (let i = 0; i < 5; i++) many.push({ ...N[2], episodeId: 'x' + i, cycle: 105 
 const mb = R.showBlock(many, null, 113);
 check('the latest three nights told, the rest one line', (mb.match(/^- /gm) || []).length === 3 && /Before that you flew 2 more nights, the first 8 weeks ago\./.test(mb), mb);
 check('no ids or dates reach the block', !/POP-|undocked-pop|20\d\d-/.test(blk + mb));
+// pipeline.129 Task 3: the aired board plus the week so far (UNDOCKED-STANDINGS/3).
+fs.writeFileSync(path.join(root, 'standings.json'), JSON.stringify({ v: 'UNDOCKED-STANDINGS/3', airedThrough: 113,
+  week: { 'POP-90001': { Holder: 'A', TargetCycle: 114, Nights: 2, Points: 10, PointsPending: 1, Credits: 0 },
+    'POP-90002': { Holder: 'B', TargetCycle: 114, Nights: 1, Points: 1, PointsPending: 0, Credits: 0 } },
+  rows: [{ Rank: 1, POPID: 'POP-90001', PointsTotal: 5, CreditsTotal: 1170, CyclesLed: 2, CurrentStreak: 2 }] }));
+const onBoard = R.loadStanding('POP-90001', { root });
+check('p129: a board row carries its week', onBoard.Rank === 1 && onBoard.week.Points === 10, JSON.stringify(onBoard));
+check('p129: on the board -> "more" points, the unread night named',
+  /This week's nights go on the board when the week airs: 10 more points so far, the count is not in for one night\./.test(R.showBlock(mine, onBoard, 113)), R.showBlock(mine, onBoard, 113));
+const newcomer = R.loadStanding('POP-90002', { root });
+const nb = R.showBlock([N[3]], newcomer, 113);
+check('p129: a pilot only in the week -> Rank 0, no board line, the week line without "more"',
+  newcomer.Rank === 0 && !/On the show's board/.test(nb) && /This week's night goes on the board when the week airs: 1 point so far\./.test(nb), nb);
+check('p129: neither board nor week -> null', R.loadStanding('POP-90009', { root }) === null);
 fs.writeFileSync(path.join(root, 'standings.json'), '{not json');
 const logged = [];
 check('an unreadable board leaves the board line out, never the nights', /This week:/.test(R.showBlockFor(N, 'POP-90001', 113, { root, log: (m) => logged.push(m) })) && logged.length === 1);

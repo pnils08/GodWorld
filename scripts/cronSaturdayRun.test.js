@@ -418,6 +418,13 @@ console.log('Test 6: mergeStorylineLedger');
   const ug = X.undockedGroundTruth([{ Rank: 1, POPID: 'POP-00597', Holder: 'Eric Taveras', Episodes: 2, CreditsTotal: 1170, CombatTotal: 0, MishapTotal: 0, BestMagnitude: 3, CyclesLed: 1, CurrentStreak: 1, LastAiredCycle: 112 }]);
   ok('undockedGroundTruth: board row + in-world vocabulary line', /Eric Taveras \(POP-00597\) — 2 episodes, 1170 credits/.test(ug) && /in-world, not engine vocabulary/.test(ug));
   ok('undockedGroundTruth: no board → empty', X.undockedGroundTruth([]) === '' && X.undockedGroundTruth(null) === '');
+  // pipeline.129: the aired board plus the week so far reach the auditor
+  const ugw = X.undockedGroundTruth([{ Rank: 1, POPID: 'POP-00597', Holder: 'Eric Taveras', Episodes: 2, CreditsTotal: 1170, CombatTotal: 0, MishapTotal: 0, BestMagnitude: 3, CyclesLed: 1, CurrentStreak: 1, LastAiredCycle: 118 }],
+    { airedThrough: 118, week: { 'POP-00151': { Holder: 'Victor Han', TargetCycle: 119, Nights: 2, Points: 39.67, PointsPending: 1, Credits: 0 }, 'POP-00999': { Holder: '', TargetCycle: 119, Nights: 1, Points: 0, PointsPending: 0, Credits: 0 } } });
+  ok('undockedGroundTruth p129: names the cut and the week so far',
+    /counts aired weeks \(through C118\)/.test(ugw) && /THIS WEEK SO FAR .*until C119 airs/.test(ugw) &&
+    /- Victor Han \(POP-00151\) — 2 night\(s\) this week, 39\.67 achievement points \(1 night\(s\) not yet counted\), 0 credits/.test(ugw) && !/POP-00999/.test(ugw));
+  ok('undockedGroundTruth p129: no week → no week block', !/THIS WEEK SO FAR/.test(X.undockedGroundTruth([{ Rank: 1, POPID: 'POP-1', Holder: 'H' }], { week: {} })));
   // the audit judges a life event against the person-event record of this Cycle and the one before (Tamsin C112 false violation)
   {
     const fs2 = require('fs'), os2 = require('os'), p2 = require('path');

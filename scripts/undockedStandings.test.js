@@ -103,4 +103,50 @@ ok('nights with unread points are counted as pending, not hidden', () => {
   assert.strictEqual(rows.pending['POP-99992'], 0);
 });
 
+// pipeline.129 Task 3 (builder 2026-12-05: "Aired + week so far"): with a world cycle, only TargetCycle <= cycle counts.
+ok('p129: a row past the cycle is out of every board column and in the week', () => {
+  const rows = compute([HDR,
+    row(117, 'POP-99991', 'TEST-ONLY-a1', 10, 20),
+    row(118, 'POP-99992', 'TEST-ONLY-b1', 5, 10),
+    row(119, 'POP-99992', 'TEST-ONLY-b2', 7, 100),
+    row(119, 'POP-99993', 'TEST-ONLY-c1', 3, ''),
+  ], { cycle: 118 });
+  const p = byPop(rows);
+  assert.strictEqual(rows[0][col('POPID')], 'POP-99991', 'the aired leader, not the week\'s');
+  assert.strictEqual(p['POP-99992'][col('Episodes')], 1);
+  assert.strictEqual(p['POP-99992'][col('PointsTotal')], 10);
+  assert.strictEqual(p['POP-99992'][col('CreditsTotal')], 5);
+  assert.strictEqual(p['POP-99992'][col('LastAiredCycle')], 118);
+  assert.ok(!p['POP-99993'], 'a pilot with only unaired nights is not on the board');
+  assert.deepStrictEqual(rows.week['POP-99992'], { holder: 'TEST-ONLY POP-99992', nights: 1, points: 100, pointsPending: 0, credits: 7, target: 119 });
+  assert.deepStrictEqual(rows.week['POP-99993'], { holder: 'TEST-ONLY POP-99993', nights: 1, points: 0, pointsPending: 1, credits: 3, target: 119 });
+});
+
+ok('p129: led weeks count only aired cycles', () => {
+  const rows = compute([HDR,
+    row(117, 'POP-99991', 'TEST-ONLY-a1', 0, 20),
+    row(118, 'POP-99991', 'TEST-ONLY-a2', 0, 5),
+    row(119, 'POP-99991', 'TEST-ONLY-a3', 0, 5),
+  ], { cycle: 118 });
+  assert.strictEqual(byPop(rows)['POP-99991'][col('CyclesLed')], 2);
+  assert.strictEqual(byPop(rows)['POP-99991'][col('CurrentStreak')], 2);
+});
+
+ok('p129: after the fire the week joins the board', () => {
+  const feed = [HDR,
+    row(118, 'POP-99991', 'TEST-ONLY-a1', 0, 20),
+    row(119, 'POP-99992', 'TEST-ONLY-b1', 0, 100),
+  ];
+  assert.strictEqual(compute(feed, { cycle: 118 })[0][col('POPID')], 'POP-99991');
+  const after = compute(feed, { cycle: 119 });
+  assert.strictEqual(after[0][col('POPID')], 'POP-99992');
+  assert.deepStrictEqual(after.week, {});
+});
+
+ok('p129: no cycle given = no cut (the board as before)', () => {
+  const rows = compute([HDR, row(118, 'POP-99991', 'TEST-ONLY-a1', 0, 20), row(119, 'POP-99992', 'TEST-ONLY-b1', 0, 100)]);
+  assert.strictEqual(rows[0][col('POPID')], 'POP-99992');
+  assert.deepStrictEqual(rows.week, {});
+});
+
 console.log('undockedStandings: ok (' + n + ')');

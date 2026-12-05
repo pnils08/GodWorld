@@ -102,6 +102,17 @@ check('cargo sold iron 12', staged.facts.cargo.value.sold.iron_ore === 12);
 check('mishap no_fuel', staged.facts.mishaps.value.some(function (m) { return /no_fuel/.test(m.summary); }));
 check('captains windowed 1', staged.captains_log.windowed === 1);
 check('captains unwindowed 1', staged.captains_log.unwindowed.length === 1);
+// pipeline.129 Task 4 (builder 2026-12-05: "No, leave it out"): the client's plan note is listed, never counted.
+{
+  const withNote = captains.concat([{ index: 2, created_at: '2026-08-16T07:36:00Z', entry: '[Session Handoff] - **Immediate Next Step**: undock and mine.' }]);
+  const sn = A.assemble(ep962, byCat, withNote);
+  check('p129: a plan note in the window is not counted', sn.captains_log.windowed === 1 && sn.captains_log.handoffs === 1 &&
+    sn.captains_log.entries.length === 2, JSON.stringify({ w: sn.captains_log.windowed, h: sn.captains_log.handoffs }));
+  const only = A.assemble(ep962, byCat, [withNote[2]]);
+  check('p129: a night whose only entry is the plan note counts 0', only.captains_log.windowed === 0 && only.captains_log.handoffs === 1);
+  check('p129: a pilot line that mentions a handoff still counts',
+    A.assemble(ep962, byCat, [{ index: 0, created_at: '2026-08-16T07:35:00Z', entry: 'Made the handoff at the station.' }]).captains_log.windowed === 1);
+}
 check('captains not FACT', staged.captains_log.kind === 'QUOTED_SUBJECTIVE_COLOR'
   && staged.captains_log.type === 'INTERPRETATION');
 check('quote text present', staged.captains_log.entries[0].text.indexOf('belt gave up iron') >= 0);

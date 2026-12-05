@@ -26,6 +26,18 @@
  *    before POINTS_FROM_CYCLE keeps the leader it was awarded under the credits
  *    board ("Eric Taveras should not lose what he was awarded" — builder
  *    2026-10-30); from it on, the leader is the points board's.
+ *  - pipeline.125 C5 (builder 2026-12-04: "keep weeks already awarded; ties
+ *    broken by credits, then first to reach the score"). K = World_Config
+ *    undockedGamePointsFrom (0 = off). Two point accumulators, both summed from
+ *    the first row: share = Σ(PointsShare ?? PointsDelta), game = Σ PointsDelta.
+ *    Aired cycle c < 114 leads by credits; 114 <= c < K (any c >= 114 when K = 0)
+ *    by share, then credits, then POPID; c >= K by game, then credits, then
+ *    first to reach (the tab row index where the pilot's game total last rose —
+ *    the latest of their rows with PointsDelta > 0 among those counted; earlier
+ *    row wins; no game points = last), then POPID. The ranked board uses the
+ *    game rule once the World_Config cycleCount >= K (the engine's own flip),
+ *    else the share rule; PointsTotal is that board's points. Same rule as the
+ *    engine loader's leader (loadEventContentLedger.js, pipeline.125 E1).
  *  - Blank CreditsDelta / PointsDelta is NOT zero (nullable by contract) — it
  *    just doesn't move the total. Episodes still counts the flight. A blank
  *    PointsDelta means the pilot's account was not read that night; the next
@@ -59,12 +71,18 @@ function num(v) {
   return isNaN(n) ? null : n;
 }
 
-function compute(feedRows) {
+// opts: {gameFrom: K, cycle: World_Config cycleCount}. Absent = K 0: the board
+// as before pipeline.125.
+function compute(feedRows, opts) {
+  const K = Number(opts && opts.gameFrom) || 0;
+  const worldCycle = opts && opts.cycle != null ? Number(opts.cycle) : null;
+  const gameBoard = K > 0 && worldCycle != null && worldCycle >= K;
   const hdr = feedRows[0];
   const col = name => hdr.indexOf(name);
   const iTarget = col('TargetCycle'), iPop = col('POPID'), iHolder = col('Holder'),
         iEp = col('EpisodeId'), iCredits = col('CreditsDelta'), iPoints = col('PointsDelta'),
-        iCombat = col('CombatEvents'), iMishap = col('MishapCount'), iMag = col('Magnitude');
+        iCombat = col('CombatEvents'), iMishap = col('MishapCount'), iMag = col('Magnitude'),
+        iShare = col('PointsShare');
   if (iTarget < 0 || iPop < 0 || iEp < 0) {
     throw new Error(FEED_TAB + ' missing TargetCycle/POPID/EpisodeId — refusing to compute');
   }
@@ -81,6 +99,8 @@ function compute(feedRows) {
       holder: iHolder >= 0 ? String(row[iHolder] || '').trim() : '',
       credits: num(row[iCredits]),
       points: iPoints >= 0 ? num(row[iPoints]) : null,
+      share: iShare >= 0 ? num(row[iShare]) : null,
+      row: r, // the tab's physical row order (P1: flight order) — "first to reach"
       combat: num(row[iCombat]) || 0,
       mishaps: num(row[iMishap]) || 0,
       magnitude: num(row[iMag]),
@@ -91,14 +111,17 @@ function compute(feedRows) {
   const byCycle = {};
   for (const e of events) {
     const p = pilots[e.pop] || (pilots[e.pop] = {
-      pop: e.pop, holder: '', episodes: 0, points: 0, pointsPending: 0, credits: 0, combat: 0,
-      mishaps: 0, bestMag: null, lastAired: null,
+      pop: e.pop, holder: '', episodes: 0, points: 0, sharePoints: 0, pointsPending: 0, credits: 0, combat: 0,
+      mishaps: 0, bestMag: null, lastAired: null, reach: null,
     });
     p.episodes++;
     if (e.holder) p.holder = e.holder;
     if (e.credits != null) p.credits += e.credits;
     if (e.points != null) p.points += e.points;
     else p.pointsPending++;
+    const sv = e.share != null ? e.share : e.points;
+    if (sv != null) p.sharePoints += sv;
+    if (e.points > 0 && (p.reach == null || e.row > p.reach)) p.reach = e.row;
     p.combat += e.combat;
     p.mishaps += e.mishaps;
     if (e.magnitude != null && (p.bestMag == null || e.magnitude > p.bestMag)) p.bestMag = e.magnitude;
@@ -109,7 +132,9 @@ function compute(feedRows) {
   // Replay aired cycles for CyclesLed / CurrentStreak.
   const cycles = Object.keys(byCycle).map(Number).sort((a, b) => a - b);
   const running = {};
-  const runningPts = {};
+  const runningPts = {};  // share accumulator: Σ(PointsShare ?? PointsDelta)
+  const runningGame = {}; // game accumulator: Σ PointsDelta
+  const reach = {};       // latest counted row with PointsDelta > 0
   const led = {};
   let lastLeader = null;
   let streak = 0;
@@ -117,11 +142,15 @@ function compute(feedRows) {
     for (const e of byCycle[c]) {
       if (e.credits != null) running[e.pop] = (running[e.pop] || 0) + e.credits;
       else if (!(e.pop in running)) running[e.pop] = 0;
-      runningPts[e.pop] = (runningPts[e.pop] || 0) + (e.points || 0);
+      runningPts[e.pop] = (runningPts[e.pop] || 0) + ((e.share != null ? e.share : e.points) || 0);
+      runningGame[e.pop] = (runningGame[e.pop] || 0) + (e.points || 0);
+      if (e.points > 0 && (reach[e.pop] == null || e.row > reach[e.pop])) reach[e.pop] = e.row;
     }
+    const byGame = K > 0 && c >= K;
     const byPoints = c >= POINTS_FROM_CYCLE;
-    const leader = Object.keys(running).sort((a, b) =>
-      (byPoints ? (runningPts[b] - runningPts[a]) : 0) || (running[b] - running[a]) || (a < b ? -1 : 1))[0];
+    const leader = Object.keys(running).sort(byGame
+      ? (a, b) => gameOrder(runningGame[a], runningGame[b], running[a], running[b], reach[a], reach[b], a, b)
+      : (a, b) => (byPoints ? (runningPts[b] - runningPts[a]) : 0) || (running[b] - running[a]) || (a < b ? -1 : 1))[0];
     if (leader) {
       led[leader] = (led[leader] || 0) + 1;
       streak = leader === lastLeader ? streak + 1 : 1;
@@ -129,16 +158,29 @@ function compute(feedRows) {
     }
   }
 
-  const ranked = Object.values(pilots).sort((a, b) =>
-    (b.points - a.points) || (b.credits - a.credits) || (a.pop < b.pop ? -1 : 1));
+  const ranked = Object.values(pilots).sort(gameBoard
+    ? (a, b) => gameOrder(a.points, b.points, a.credits, b.credits, a.reach, b.reach, a.pop, b.pop)
+    : (a, b) => (b.sharePoints - a.sharePoints) || (b.credits - a.credits) || (a.pop < b.pop ? -1 : 1));
   const rows = ranked.map((p, i) => [
-    i + 1, p.pop, p.holder, p.episodes, p.points, p.credits, p.combat, p.mishaps,
+    i + 1, p.pop, p.holder, p.episodes, gameBoard ? p.points : p.sharePoints, p.credits, p.combat, p.mishaps,
     p.bestMag == null ? '' : p.bestMag, p.lastAired == null ? '' : p.lastAired,
     led[p.pop] || 0, p.pop === lastLeader ? streak : 0,
   ]);
   // Sidecar-only (not a tab column): nights whose points are not read yet.
   rows.pending = Object.fromEntries(ranked.map(p => [p.pop, p.pointsPending]));
+  rows.board = gameBoard ? 'game' : 'share';
   return rows;
+}
+
+// pipeline.125 C5 (build plan §agy B7) — the game board's order, the same in
+// the engine loader: game points desc, credits desc, first to reach asc (the
+// row index; a pilot with no game points has none and sorts last), POPID asc.
+function gameOrder(ptsA, ptsB, crA, crB, reachA, reachB, popA, popB) {
+  if (ptsB !== ptsA) return ptsB - ptsA;
+  if (crB !== crA) return crB - crA;
+  const ra = reachA == null ? Infinity : reachA, rb = reachB == null ? Infinity : reachB;
+  if (ra !== rb) return ra < rb ? -1 : 1;
+  return popA < popB ? -1 : popA > popB ? 1 : 0;
 }
 
 // research.31: the live grid was exactly 11 columns wide (2026-10-30) and the
@@ -161,7 +203,14 @@ async function main() {
   const dryRun = process.argv.includes('--dry-run');
   const feed = await sheets.getSheetData(FEED_TAB);
   if (!feed || !feed.length) throw new Error(FEED_TAB + ' unreadable — refusing to compute');
-  const rows = compute(feed);
+  // pipeline.125 C5: K and the world's cycle from World_Config (one read).
+  const cfg = await sheets.getSheetAsObjects('World_Config');
+  const K = (await require('./undockedDials').read({ rows: cfg, log: m => console.log('[standings] dials: ' + m) })).undockedGamePointsFrom;
+  const cc = cfg.find(r => String(r.Key) === 'cycleCount');
+  const cycle = cc ? Number(cc.Value) : NaN;
+  if (K > 0 && !(Number.isFinite(cycle) && cycle >= 1)) throw new Error('World_Config.cycleCount unreadable — the board cannot tell which rule ranks');
+  const rows = compute(feed, { gameFrom: K, cycle: Number.isFinite(cycle) ? cycle : null });
+  if (K > 0) console.log('[standings] game points from TargetCycle ' + K + '; cycle ' + cycle + ' — the board ranks on ' + rows.board + ' points');
   // Feed rows pushed before the holder fix carry a blank Holder; resolve by POPID
   // against the ledger (the world's record) so the board never shows a bare ID.
   const led = rows.some(r => !r[2]) ? await sheets.getSheetData('Simulation_Ledger') : null;
@@ -199,8 +248,11 @@ async function main() {
   console.log('[standings] ' + TAB + ' updated + verified (' + rows.length + ' rows)');
 
   // Sidecar for the slice builders (same data, local file, no sheet read).
+  // Written whole (temp + rename, pipeline.125 C4): a two-pilot night ends near
+  // the 21:30 wake, which reads this file (undockedShowRecord) — never a torn one.
   fs.mkdirSync(path.dirname(SIDECAR), { recursive: true });
-  fs.writeFileSync(SIDECAR, JSON.stringify({
+  const tmp = SIDECAR + '.tmp';
+  fs.writeFileSync(tmp, JSON.stringify({
     v: 'UNDOCKED-STANDINGS/2',
     computedAt: new Date().toISOString(),
     rows: rows.map(r => ({
@@ -210,10 +262,11 @@ async function main() {
       CyclesLed: r[10], CurrentStreak: r[11], PointsPending: rows.pending[r[1]] || 0,
     })),
   }, null, 2) + '\n');
+  fs.renameSync(tmp, SIDECAR);
   console.log('[standings] sidecar written: ' + path.relative(path.join(__dirname, '..'), SIDECAR));
 }
 
-module.exports = { compute, HEADERS, POINTS_FROM_CYCLE };
+module.exports = { compute, gameOrder, HEADERS, POINTS_FROM_CYCLE };
 
 if (require.main === module) {
   main().catch(e => {

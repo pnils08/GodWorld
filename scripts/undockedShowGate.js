@@ -239,12 +239,13 @@ const FEED_TAB = 'Undocked_Feed';
 const TAB_HEADERS = Object.freeze([
   'TargetCycle', 'Cycle', 'EventType', 'POPID', 'Holder', 'EpisodeId',
   'CreditsDelta', 'Systems', 'CombatEvents', 'MishapCount', 'Magnitude', 'Flags',
-  'PointsDelta',
+  'PointsDelta', 'PointsShare',
 ]);
 
 // research.31: appendRows is positional, so the tab's header row must equal
 // TAB_HEADERS before a row goes in. A tab still on the 12-column header (pre
 // 2026-10-30) gains the missing trailing cells — header cells only, read back.
+// pipeline.125 C5: the same path widens the 13-column tab to 14 (PointsShare).
 // Any other mismatch refuses: a value landing under the wrong column is the
 // silent failure this guard exists for. Byte-exact, no trim (codex research.31
 // F3): readers look columns up by exact name, so a padded `PointsDelta ` would

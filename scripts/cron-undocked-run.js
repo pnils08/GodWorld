@@ -31,8 +31,14 @@
  * exits 0 and says PARKED loudly. Missing creds/mission for a drawn pilot is a
  * real failure (succession wiring not done) and exits non-zero.
  *
+ * pipeline.125 C4: steps 2–6 run once per pilot tonight — min(undockedPilotsPerNight,
+ * floor(cast/3)), at least 1 (scripts/undockedDials.js). The settle and the game
+ * guide run once before the first pilot; standings and pages once after the
+ * last. A pilot whose stage fails is logged and the next one flies; the run
+ * exits 1 at the end. The window is undockedWindowMinutes unless --minutes.
+ *
  * Usage: node scripts/cron-undocked-run.js [--minutes 20] [--dry-run]
- *   --dry-run: resolve cycle + pilot, print the plan, run nothing.
+ *   --dry-run: resolve cycle + pilots, print the plan, run nothing.
  */
 
 require('/root/GodWorld/lib/env');
@@ -44,6 +50,7 @@ const ROOT = path.resolve(__dirname, '..');
 const SHOW = path.join(ROOT, 'output', 'spacemolt-show');
 const LOCK = path.join(SHOW, '.orchestrator.lock');
 const PAGED = path.join(SHOW, 'paged.json'); // pipeline.95 — episode -> page customId, one receipt per night written
+const NIGHT_RECEIPT = require('./undockedHealthcheck').NIGHT_RECEIPT; // pipeline.125 — tonight's flights, for the canary
 
 function log(msg) {
   console.log('[undocked-run ' + new Date().toISOString() + '] ' + msg);
@@ -143,7 +150,9 @@ function employerNameFor(bizId) {
 // Rotation: fewest intake rows for this flown cycle wins; cast order breaks
 // ties. Deterministic, and self-heals across missed days — whoever is behind
 // flies next.
-function pickPilot(cast, cycle) {
+// exclude: POPIDs already tried this run (pipeline.125 C4) — a pilot whose
+// flight failed leaves no intake row and would otherwise be picked again.
+function pickPilot(cast, cycle, exclude) {
   const intakeDir = path.join(SHOW, 'intake');
   const counts = {};
   if (fs.existsSync(intakeDir)) {
@@ -158,10 +167,11 @@ function pickPilot(cast, cycle) {
   }
   let best = null;
   for (const c of cast) {
+    if (exclude && exclude.has(String(c.popid).toUpperCase())) continue;
     const n = counts[String(c.popid).toUpperCase()] || 0;
     if (!best || n < best.n) best = { pilot: c, n };
   }
-  return best.pilot;
+  return best ? best.pilot : null;
 }
 
 // ---- Pilot resolution: rotation pick, then preflight with succession -------
@@ -184,43 +194,54 @@ function ensureCredentials(pilot) {
   return M.credentialsExist(pilot.popid);
 }
 
-function ensureBrief(pilot) {
+// briefOpts: {minutes, nights, board} — the dials the brief is written under.
+function ensureBrief(pilot, briefOpts) {
   const B = require('./undockedMissionBrief');
   const p = B.briefPathFor(pilot.popid);
-  // A brief on disk is kept unless it predates the current template version
-  // (no BRIEF_VERSION marker on its first line) — then it is regenerated so a
-  // rules change reaches the next flight without a hand --force per pilot.
+  const marker = B.briefMarker(briefOpts);
+  // A brief on disk is kept unless its first line differs from the current
+  // marker (template version + the dials, pipeline.125 C4) — then it is
+  // regenerated so a rules or dial change reaches the next flight without a
+  // hand --force per pilot.
   if (fs.existsSync(p)) {
     const firstLine = String(fs.readFileSync(p, 'utf8')).split('\n')[0].trim();
-    if (firstLine === B.BRIEF_VERSION) return p;
-    log('preflight: brief ' + path.relative(ROOT, p) + ' is ' + (firstLine || 'unversioned') + ', regenerating as ' + B.BRIEF_VERSION);
+    if (firstLine === marker) return p;
+    log('preflight: brief ' + path.relative(ROOT, p) + ' is ' + (firstLine || 'unversioned') + ', regenerating as ' + marker);
   }
   const brief = B.briefForPilot({
     popid: pilot.popid, name: pilot.name,
     birthYear: pilot.birthYear, age: pilot.age,
     neighborhood: pilot.neighborhood, role: pilot.role,
     employerName: employerNameFor(pilot.employerBizId),
-  });
+  }, briefOpts);
   fs.mkdirSync(path.dirname(p), { recursive: true });
   fs.writeFileSync(p, brief);
   log('preflight: generated mission brief ' + path.relative(ROOT, p));
   return p;
 }
 
+// infrastructure.21 Task 3's tag for the pilot's model requests: 'godworld-W9' (builders and feeds), from lib/orKey so a
+// test shell's GODWORLD_OR_CLASS override reaches the flight too
+const requestTag = () => require('../lib/orKey').tagFor('W9');
 const ARRIVAL_WAIT_S = 300; // latest of 39 unlocks: 176 s after landing, and a progress night's after-read is final (codex progress review F5)
 
-function resolvePilot(roster, cycle) {
-  const first = pickPilot(roster.cast, cycle);
-  const candidates = [first].concat(roster.alternates || []);
+// tried: POPIDs already taken this run (flown, failed or fallen through
+// preflight) — never offered again tonight, cast or alternate.
+function resolvePilot(roster, cycle, briefOpts, tried) {
+  const seen = tried || new Set();
+  const first = pickPilot(roster.cast, cycle, seen);
+  const candidates = (first ? [first] : []).concat(roster.alternates || [])
+    .filter(c => !seen.has(String(c.popid).toUpperCase()));
   for (const c of candidates) {
     const session = sessionName(c.popid);
+    seen.add(String(c.popid).toUpperCase());
     if (!ensureCredentials(c)) {
       log('preflight: ' + c.name + ' (' + session + ') cannot fly tonight — falling to next candidate');
       continue;
     }
     let missionFile;
     try {
-      missionFile = ensureBrief(c);
+      missionFile = ensureBrief(c, briefOpts);
     } catch (e) {
       log('preflight: brief generation failed for ' + session + ' — ' + (e && e.message || e) + ' — falling to next candidate');
       continue;
@@ -252,11 +273,14 @@ function newestEpisodeSidecar(session, sinceMs) {
 // research.31: one night's window, in minutes — the brief tells the pilot the
 // same number (builder approved 20, 2026-10-30). --minutes overrides.
 // pipeline.121 (agy 2026-11-29 #12): "--minutes=10" was ignored (the night ran 20) and a bare "--minutes" sent undefined
-function windowMinutes(argv) {
+// pipeline.125 C4: else the undockedWindowMinutes dial (dialMinutes), else the brief's constant.
+function windowMinutes(argv, dialMinutes) {
   const eq = argv.find(a => /^--minutes=/.test(a));
   const raw = eq ? eq.split('=')[1] : argv.includes('--minutes') ? argv[argv.indexOf('--minutes') + 1] : null;
   const n = Number(raw);
-  return raw != null && Number.isFinite(n) && n > 0 ? String(n) : String(require('./undockedMissionBrief').WINDOW_MINUTES);
+  if (raw != null && Number.isFinite(n) && n > 0) return String(n);
+  const d = Number(dialMinutes);
+  return dialMinutes != null && Number.isFinite(d) && d > 0 ? String(d) : String(require('./undockedMissionBrief').WINDOW_MINUTES);
 }
 
 // ---- pipeline.95: the night onto the pilot's page ---------------------------
@@ -341,23 +365,45 @@ async function refreshGameGuide() {
 
 async function main() {
   const argv = process.argv.slice(2);
-  const minutes = windowMinutes(argv);
   const dryRun = argv.includes('--dry-run');
 
   const cycle = await currentCycle();
   const target = cycle + 1;
+  // pipeline.125 C1/C4: the show's dials. Absent = today's value (logged); a
+  // malformed cell throws here, before anything flies.
+  const dials = require('./undockedDials');
+  const D = await dials.read({ log: m => log('dials: ' + m) });
+  const minutes = windowMinutes(argv, D.undockedWindowMinutes);
   const roster = await loadCast(cycle);
   log('cycle ' + cycle + ' (airs c' + target + '), cast: ' + roster.source);
 
+  // The cast guard (build plan §agy B5): at most one pilot a night per three
+  // drawn for this TargetCycle, never more than the dial, never fewer than one.
+  const pilotsN = dials.pilotsTonight(D.undockedPilotsPerNight, roster.cast.length);
+  log('pilots tonight: ' + pilotsN + ' (undockedPilotsPerNight ' + D.undockedPilotsPerNight + ', cast ' +
+    roster.cast.length + ' allows ' + Math.max(1, Math.floor(roster.cast.length / 3)) + ')');
+  // pipeline.125 C5: tonight's nights air at `target`; from K on they score in
+  // game points (the adapter's --game-points) and the brief says so (b=game).
+  const K = D.undockedGamePointsFrom;
+  const gameNight = K > 0 && target >= K;
+  const B = require('./undockedMissionBrief');
+  const briefOpts = { minutes: Number(minutes), nights: B.nightsFor(pilotsN, roster.cast.length), board: gameNight ? 'game' : 'share' };
+  log('brief: ' + B.briefMarker(briefOpts));
+
   if (dryRun) {
-    const first = pickPilot(roster.cast, cycle);
     const M = require('./undockedMintAccount');
-    const B = require('./undockedMissionBrief');
-    [first].concat(roster.alternates || []).forEach((c, i) => {
-      log('dry-run: candidate ' + i + ' — ' + c.name + ' (' + c.popid + ')' +
-        ' creds=' + (M.credentialsExist(c.popid) ? 'yes' : 'MINT') +
-        ' brief=' + (fs.existsSync(B.briefPathFor(c.popid)) ? 'yes' : 'GENERATE'));
-    });
+    const seen = new Set();
+    const say = (label, c) => log('dry-run: ' + label + ' — ' + c.name + ' (' + c.popid + ')' +
+      ' creds=' + (M.credentialsExist(c.popid) ? 'yes' : 'MINT') +
+      ' brief=' + (fs.existsSync(B.briefPathFor(c.popid)) ? 'yes' : 'GENERATE'));
+    // Each pick assumes the one before it flew (rotation skips it).
+    for (let k = 0; k < pilotsN; k++) {
+      const c = pickPilot(roster.cast, cycle, seen);
+      if (!c) break;
+      seen.add(String(c.popid).toUpperCase());
+      say('pilot ' + (k + 1) + '/' + pilotsN, c);
+    }
+    (roster.alternates || []).forEach((c, i) => say('alternate ' + (i + 1), c));
     log('dry-run — stopping before flight');
     return;
   }
@@ -368,22 +414,70 @@ async function main() {
   fs.writeFileSync(LOCK, String(process.pid));
   process.on('exit', () => { try { fs.unlinkSync(LOCK); } catch (_) {} });
 
+  // pipeline.125 (agy built-diff F3): tonight's receipt for the 21:47 canary — when this run started and how many
+  // flights it means to land, so a night that lands 1 of 2 reads unhealthy. A failed write never stops the flight;
+  // the canary then checks recency only, as before.
+  try {
+    writeReceipts(NIGHT_RECEIPT, { startedAt: new Date().toISOString(), expected: pilotsN, cycle, target });
+  } catch (e) { log('night receipt not written (the canary checks recency only): ' + (e && e.message || e)); }
+
   // 2b. points settle (research.31) — an arrival unlock lands ~2 min after the
   // jump that earned it, often after last night's adapter ran. Re-read the
   // accounts of the past week's pilots and write any changed night's
   // PointsDelta (tab + disk); step 7 recomputes the board. Never blocks tonight.
   try {
     execFileSync('node', [path.join(ROOT, 'scripts', 'undockedEpisodeAdapter.js'),
-      '--rescore-points', '--recent', '7', '--apply'], { cwd: ROOT, stdio: 'inherit', timeout: 300000 });
+      '--rescore-points', '--recent', '7', '--game-from', String(K), '--apply'], { cwd: ROOT, stdio: 'inherit', timeout: 300000 });
   } catch (e) {
     log('points settle failed (tonight flies anyway): ' + (e && e.message || e));
   }
 
   await refreshGameGuide();
 
-  const { pilot, session, missionFile } = resolvePilot(roster, cycle);
+  // Steps 2–6 once per pilot (pipeline.125 C4). A failure is logged and the
+  // next pilot flies.
+  const tried = new Set();
+  const failures = [];
+  let flown = 0;
+  for (let k = 0; k < pilotsN; k++) {
+    try {
+      await flyOne({ roster, cycle, target, minutes, briefOpts, tried, k, pilotsN, gameNight });
+      flown++;
+    } catch (e) {
+      failures.push(e);
+      if (pilotsN > 1) log('pilot ' + (k + 1) + '/' + pilotsN + ' FAILED (' + (e && e.message || e) + ')' +
+        (k + 1 < pilotsN ? ' — the next pilot flies' : ''));
+    }
+  }
+  // No pilot flew: stop as a one-pilot night always has (no standings, no pages).
+  if (!flown) throw failures[0];
+
+  // 7. standings — recompute if the standings script has landed.
+  const standings = path.join(ROOT, 'scripts', 'undockedStandings.js');
+  if (fs.existsSync(standings)) {
+    execFileSync('node', [standings], { cwd: ROOT, stdio: 'inherit', timeout: 300000 });
+  }
+
+  // 8. pages (pipeline.95) — after the show is out; a failure here never unwinds it.
+  if (require('./undockedShowRecord').ON) {
+    try { await pageNights({}); } catch (e) { log('pages: STAGE FAILED (the show is out; the next run retries): ' + (e && e.message || e)); }
+  }
+
+  if (failures.length) {
+    throw new Error(failures.length + ' of ' + pilotsN + ' pilot(s) failed tonight: ' +
+      failures.map(e => (e && e.message) || String(e)).join(' | '));
+  }
+  log('done');
+}
+
+// Steps 2–6 for one pilot: resolve (rotation + preflight), before-read, flight,
+// wait, adapter, gate, push. Throws on the first stage that fails.
+async function flyOne(o) {
+  const { roster, cycle, target, minutes, briefOpts, tried } = o;
+  const { pilot, session, missionFile } = resolvePilot(roster, cycle, briefOpts, tried);
   log('pilot ' + pilot.name + ' (' + pilot.popid + ')' +
-    (pilot.slot ? ', slot ' + pilot.slot : ''));
+    (pilot.slot ? ', slot ' + pilot.slot : '') +
+    (o.pilotsN > 1 ? ' — ' + (o.k + 1) + ' of ' + o.pilotsN + ' tonight' : ''));
 
   // 2c. the pilot's progress meters, read just before launch (builder 2026-10-30:
   // what a pilot does should score). The adapter reads them again after the
@@ -395,12 +489,16 @@ async function main() {
   } catch (e) { log('progress read before the flight failed (scores on unlocks tonight): ' + (e && e.message || e)); }
 
   // 3. flight — the runner does its own preflight (creds, mission, key) and
-  // exits non-zero on any miss; that propagates as this run's failure.
+  // exits non-zero on any miss; that propagates as this pilot's failure.
+  // UNDOCKED_REQUEST_TAG (pipeline.125 C3/C4, infrastructure.21 Task 3): the
+  // client puts it on every model request's `user` field so spend splits by
+  // wake class. An already-set value in the environment wins.
   const flightStart = Date.now();
   log('flight: launching ' + session);
   execFileSync('node', [path.join(ROOT, 'scripts', 'undockedEpisode.js'),
     '--session', session, '--mission-file', missionFile, '--minutes', String(minutes)],
-    { cwd: ROOT, stdio: 'inherit', timeout: (Number(minutes) * 60 + 120) * 1000 });
+    { cwd: ROOT, stdio: 'inherit', timeout: (Number(minutes) * 60 + 120) * 1000,
+      env: { ...process.env, UNDOCKED_REQUEST_TAG: process.env.UNDOCKED_REQUEST_TAG || requestTag() } });
 
   const sidecar = newestEpisodeSidecar(session, flightStart);
   if (!sidecar) throw new Error('flight produced no episode sidecar for ' + session);
@@ -412,7 +510,8 @@ async function main() {
   log('waiting ' + ARRIVAL_WAIT_S + ' s for arrival unlocks before reading the meters');
   execFileSync('sleep', [String(ARRIVAL_WAIT_S)]);
   execFileSync('node', [path.join(ROOT, 'scripts', 'undockedEpisodeAdapter.js'),
-    '--episode', sidecar].concat(pilot.name ? ['--holder', pilot.name] : []), { cwd: ROOT, stdio: 'inherit', timeout: 300000 });
+    '--episode', sidecar].concat(pilot.name ? ['--holder', pilot.name] : [], o.gameNight ? ['--game-points'] : []),
+    { cwd: ROOT, stdio: 'inherit', timeout: 300000 });
 
   // 5. gate — sweep staged/ into intake at the flown cycle, then auto-decide.
   const G = require('./undockedShowGate');
@@ -432,19 +531,6 @@ async function main() {
   } else {
     log('push: nothing approved this run');
   }
-
-  // 7. standings — recompute if the standings script has landed.
-  const standings = path.join(ROOT, 'scripts', 'undockedStandings.js');
-  if (fs.existsSync(standings)) {
-    execFileSync('node', [standings], { cwd: ROOT, stdio: 'inherit', timeout: 300000 });
-  }
-
-  // 8. pages (pipeline.95) — after the show is out; a failure here never unwinds it.
-  if (require('./undockedShowRecord').ON) {
-    try { await pageNights({}); } catch (e) { log('pages: STAGE FAILED (the show is out; the next run retries): ' + (e && e.message || e)); }
-  }
-
-  log('done');
 }
 
 module.exports = { drawRowsToRoster, tabPilot, sessionName, employerNameFor, windowMinutes, nightsToPage, pageNights };

@@ -8,7 +8,12 @@ const path = require('path');
 const ROOT = path.resolve(__dirname, '..');
 const FEED_VERSION = 'UNDOCKED-FEED/1';
 const MAX_EVENTS = 12;
+// pipeline.125 (agy built-diff F1): one Cycle can now hold more nights than MAX_EVENTS — two a night is 14, and the
+// undockedPilotsPerNight dial's ceiling (6) is 42. A Cycle over MAX_EVENTS is returned whole, alone, up to this.
+const MAX_CYCLE_EVENTS = 7 * 6;
 const MAX_GATE_FACTS = 72;
+// Rhea's gate takes at most MAX_GATE_FACTS history claims; one call never emits more than one whole Cycle can hold.
+if (MAX_GATE_FACTS < Math.max(MAX_EVENTS, MAX_CYCLE_EVENTS)) throw new Error('MAX_GATE_FACTS is below what one undocked_history call can emit');
 
 function unavailable(reason) { return { text: 'UNDOCKED history unavailable: ' + reason, lines: [] }; }
 function exactName(value) { return String(value || '').trim().replace(/\s+/g, ' ').toLowerCase(); }
@@ -32,13 +37,18 @@ function validEpisode(event, cycle) {
     (event.CreditsDelta == null || (typeof event.CreditsDelta === 'number' && Number.isFinite(event.CreditsDelta))) &&
     Array.isArray(event.Systems) && event.Systems.every(s => typeof s === 'string') &&
     typeof event.CombatEvents === 'number' && Number.isFinite(event.CombatEvents) &&
-    typeof event.MishapCount === 'number' && Number.isFinite(event.MishapCount);
+    typeof event.MishapCount === 'number' && Number.isFinite(event.MishapCount) &&
+    (event.PointsDelta == null || (typeof event.PointsDelta === 'number' && Number.isFinite(event.PointsDelta)));
 }
+// pipeline.125 C5 (F10): the night's points ride the line, so Nia can recall a
+// prior night's score and Rhea's gate checks it against the same approved row.
+// A pack event from before points were read (no PointsDelta) says unsettled.
 function episodeLine(cycle, event, name) {
   const credits = event.CreditsDelta == null ? 'credits unsettled' : 'credits ' + Number(event.CreditsDelta);
+  const points = event.PointsDelta == null ? 'points unsettled' : 'points ' + Number(event.PointsDelta);
   const systems = event.Systems.length ? event.Systems.join(', ') : 'systems unlisted';
   return {
-    text: 'C' + cycle + ' UNDOCKED: ' + name + ' — ' + credits +
+    text: 'C' + cycle + ' UNDOCKED: ' + name + ' — ' + credits + '; ' + points +
       '; systems ' + systems + '; combat ' + Number(event.CombatEvents) +
       '; mishaps ' + Number(event.MishapCount) + '.',
     src: 'tool:undocked_history:feed/c' + cycle + '.json#' + event.EpisodeId,
@@ -108,7 +118,11 @@ function readHistory(input, currentCycle, root) {
     const partialCycle = selected[end].cycle;
     while (end > 0 && selected[end - 1].cycle === partialCycle) end--;
   }
-  if (!end && selected.length) return unavailable('one Cycle has more episodes than the bounded result can return');
+  // The newest Cycle alone is over MAX_EVENTS: return that whole Cycle (never a partial one), up to MAX_CYCLE_EVENTS.
+  if (!end && selected.length) {
+    while (end < selected.length && selected[end].cycle === selected[0].cycle) end++;
+    if (end > MAX_CYCLE_EVENTS) return unavailable('one Cycle has more episodes than the bounded result can return');
+  }
   const shown = selected.slice(0, end);
   const lines = shown.map(({ cycle, event, name }) => episodeLine(cycle, event, name));
   const scope = pilot ? ' for ' + pilot : '';

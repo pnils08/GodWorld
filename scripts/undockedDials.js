@@ -22,7 +22,7 @@
  * Usage:
  *   node scripts/undockedDials.js                 # print the six values as read
  *   node scripts/undockedDials.js --seed          # dry run: print the rows that would be appended
- *   node scripts/undockedDials.js --seed --apply  # append the missing rows, read back
+ *   node scripts/undockedDials.js --seed --apply  # write the missing rows below the last row (never an append: DEPLOY.md trap 8), read back
  */
 
 const TAB = 'World_Config';
@@ -128,7 +128,18 @@ async function main() {
   add.forEach(r => console.log('  ' + r[0] + ' = ' + r[1] + ' — ' + r[2]));
   if (!argv.includes('--apply')) { console.log('[undocked-dials] dry run — no write (add --apply)'); return; }
   if (!add.length) { console.log('[undocked-dials] nothing to append'); return; }
-  await sheets.appendRows(TAB, add);
+  // Written in place below the last row, never values.append: an INSERT_ROWS append on World_Config shifts the cell
+  // formats one row and cycleCount once read as a date and the fire was refused (DEPLOY.md trap 8). A grid with no
+  // spare row grows at the bottom first (appendDimension only adds rows; no existing cell moves).
+  const first = (await sheets.getSheetData(TAB)).length + 1;
+  try {
+    await sheets.updateRangeByPosition(TAB, first, 0, add);
+  } catch (e) {
+    if (!/exceeds grid limits/.test(e && e.message || '')) throw e;
+    const ids = await sheets.getSheetIds([TAB]);
+    await sheets.batchUpdateSpreadsheet([{ appendDimension: { sheetId: ids[TAB], dimension: 'ROWS', length: add.length } }]);
+    await sheets.updateRangeByPosition(TAB, first, 0, add);
+  }
   const back = await sheets.getSheetAsObjects(TAB);
   const left = seedRows(back);
   if (left.length) throw new Error('read back: still missing ' + left.map(r => r[0]).join(', '));

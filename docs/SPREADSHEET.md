@@ -115,6 +115,16 @@ Seeded at open by `ensureEngine338Config_` (`engine94SheetContract.js`, same sel
 | `postCareerIncomeTier1` | 250000 | 0–10,000,000 | Income a Tier 1 player takes at the sports retirement flip — appearances, events, the name; not a job. The playing salary ends here. Builder's figure 2026-11-07 (anchor: Mason Miller 130,000 post-career). |
 | `postCareerIncomeTier2` | 120000 | 0–10,000,000 | Same for Tier 2 (anchors: the three MUBA rows authored at 70–145,000). Tier 3–4 keep their pay — the hiring pools re-price them when a job lands. |
 
+### `World_Config` UNDOCKED switches (pipeline.125)
+
+Seeded at open by `ensurePipeline125Config_` (`engine94SheetContract.js`, same self-arm contract), each at the value the code carried, so a fire with the three at their seeds runs as the fire before them. A malformed cell stops the fire at open by name; a missing key stops its reader by name (ADR-0015 §4). The node-side keys (`undockedPilotsPerNight`, `undockedWindowMinutes`, `undockedShowReserve`) are the node cuts' (build plan C1) and never stop the engine.
+
+| Key | Default | Range | Read by | Meaning |
+|---|---|---|---|---|
+| `undockedCastN` | 3 | 1–12 int | `undockedDrawCast_` | Cast drawn for the next Cycle (alternates stay 3). The draw is uniform; a past pilot returns only by it. |
+| `undockedGamePointsFrom` | 0 | 0–100000 int | `loadUndockedFeed_`, casino `points_ou` settle | K = the first TargetCycle scored in game points; 0 = off. From Cycle K the board breaks a points tie by credits, then first to reach the score, then POPID. A points over/under placed before K settles on the share scale (`PointsShare`). |
+| `undockedPilotLinesFromNight` | 0 | 0–1 int | `generateCitizensEvents_` pilot pool | 1 = a pilot airing this Cycle draws only `ecl:kind:pilot` rows (which can read `pilotpoints` / `pilotcredits` / `pilotcontracts`); 0 = any `source:undocked` row, as before. |
+
 ### Approval ceiling state and calibration (engine.94)
 
 The sustained-high-approval ceiling uses eight required `World_Config` rows. Missing, nonnumeric, or out-of-range values fail loud; code owns streak/lifecycle invariants while Sheet values own calibration.
@@ -160,7 +170,9 @@ Read/written by Node.js scripts during edition production.
 disk, so this is the transport for the show feed. Pushed post-approval by
 `undockedShowGate.js --push`, read Phase-2 by `loadUndockedFeed_`. Sits with the
 sports feeds because it is the same shape: `Oakland_Sports_Feed` is feed instance
-1, this is instance 2.
+1, this is instance 2. 14 columns from pipeline.125 (`PointsShare` trailing, the
+night's share-scale points beside game-scale `PointsDelta`; a 13-column tab reads
+as before).
 
 Game data from Mike's MLB The Show / NBA 2K sessions.
 

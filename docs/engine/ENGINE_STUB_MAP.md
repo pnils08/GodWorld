@@ -1,6 +1,6 @@
 # Engine Stub Map
 
-**Generated:** 2026-12-01 by `scripts/stubEngine.js` (mechanical scan — no LLM, no memory).
+**Generated:** 2026-12-04 by `scripts/stubEngine.js` (mechanical scan — no LLM, no memory).
 
 **Purpose:** Per-function ctx footprint + sheet targets + RNG usage across every engine JS file. Regenerate with `node scripts/stubEngine.js` after any engine change.
 
@@ -132,6 +132,9 @@
   Sheets: World_Config
 
 - **ensureEngine338Config_(ss)**
+  Sheets: World_Config
+
+- **ensurePipeline125Config_(ss)**
   Sheets: World_Config
 
 - **civicStandStart_(ctx)**
@@ -653,9 +656,9 @@
   Sheets: Event_Content_Ledger
 
 - **loadUndockedFeed_(ctx)**
-  Reads: S.cycle, S.undockedBoard, S.undockedFeedEntries, S.undockedPilots
-  Writes: S.undockedBoard, S.undockedFeedEntries, S.undockedPilots
-  Config: ctx.config.cycleCount
+  Reads: S.cycle, S.undockedBoard, S.undockedFeedEntries, S.undockedPilotNight, S.undockedPilots
+  Writes: S.undockedBoard, S.undockedFeedEntries, S.undockedPilotNight, S.undockedPilots
+  Config: ctx.config.cycleCount, ctx.config.undockedGamePointsFrom
   Sheets: Undocked_Feed
 
 ### loadNeighborhoodState.js
@@ -1639,7 +1642,7 @@
 
 - **casinoNightNoneReason_(feed)**
 
-- **casinoResolveUndocked_(wager, feed, cycle)**
+- **casinoResolveUndocked_(wager, feed, cycle, gamePointsFrom)**
 
 - **casinoResolveSports_(wager, feed)**
 
@@ -1699,6 +1702,7 @@
 - **undockedDrawCast_(ctx, cycle)**
   Reads: S.undockedNextCast
   Writes: S.undockedNextCast
+  Config: ctx.config.undockedCastN
   Sheets: Undocked_Draw
   RNG: ctx.rng / safeRand_(ctx)
 
@@ -1710,6 +1714,7 @@
 - **processCasinoLedger_(ctx, cycle)**
   Reads: S.casinoGates, S.casinoSettlements, S.simYear, S.sportsFeedEntries, S.sportsSeasonByTeam, S.storyHooks, S.undockedBoard, S.undockedFeedEntries, S.undockedPilots
   Writes: S.casinoGates, S.casinoSettlements, S.storyHooks
+  Config: ctx.config.undockedGamePointsFrom
   Sheets: Casino_Ledger, Household_Ledger
   RNG: ctx.rng / safeRand_(ctx)
 
@@ -2104,9 +2109,9 @@
 - **clubStreakScopes_(weeks, seasonByTeam)**
 
 - **generateCitizensEvents_(ctx)**
-  Reads: S.biasIntents, S.bizIdByName, S.bizOpenIds, S.canonHoods, S.chaosTransit, S.citizenEventMemory, S.citizenEvents, S.cityDynamics, S.contentLedger, S.crimeByNeighborhood, S.crimeMetrics, S.cycle, S.cycleActiveCitizens, S.cycleId, S.economicMood, S.engine299, S.eventsGenerated, S.faithEvents, S.faithExposures, S.holiday, S.holidayPriority, S.hoodSpots, S.initiativeEvents, S.isCreationDay, S.isFirstFriday, S.localEntities, S.neighborhoodDynamics, S.neighborhoodState, S.neighborhoodWeather, S.previousEvening, S.season, S.sharedMoments, S.sportsAftermath, S.sportsCity, S.sportsFeedEntries, S.sportsSeason, S.sportsSeasonByTeam, S.sportsSentimentBoost, S.sportsWeek, S.storyHooks, S.templateCooldowns, S.transitState, S.undockedBoard, S.undockedFeedEntries, S.undockedPilots, S.weather, S.worldEvents
+  Reads: S.biasIntents, S.bizIdByName, S.bizOpenIds, S.canonHoods, S.chaosTransit, S.citizenEventMemory, S.citizenEvents, S.cityDynamics, S.contentLedger, S.crimeByNeighborhood, S.crimeMetrics, S.cycle, S.cycleActiveCitizens, S.cycleId, S.economicMood, S.engine299, S.eventsGenerated, S.faithEvents, S.faithExposures, S.holiday, S.holidayPriority, S.hoodSpots, S.initiativeEvents, S.isCreationDay, S.isFirstFriday, S.localEntities, S.neighborhoodDynamics, S.neighborhoodState, S.neighborhoodWeather, S.previousEvening, S.season, S.sharedMoments, S.sportsAftermath, S.sportsCity, S.sportsFeedEntries, S.sportsSeason, S.sportsSeasonByTeam, S.sportsSentimentBoost, S.sportsWeek, S.storyHooks, S.templateCooldowns, S.transitState, S.undockedBoard, S.undockedFeedEntries, S.undockedPilotNight, S.undockedPilots, S.weather, S.worldEvents
   Writes: S.biasIntents, S.citizenEventMemory, S.citizenEvents, S.cycleActiveCitizens, S.engine299, S.eventsGenerated, S.faithExposures, S.folkMemory, S.householdMoments, S.minorsSkippedTexture, S.sharedMoments, S.spotPicks, S.storyHooks, S.templateCooldowns
-  Config: ctx.config.cycleCount, ctx.config.eclExclusiveMinLines, ctx.config.eclExclusivePools, ctx.config.folkMemoryWindow, ctx.config.gcSurfaceChance, ctx.config.hoodFloorSurfaceQuota, ctx.config.momentWhenByKind, ctx.config.rngSeed
+  Config: ctx.config.cycleCount, ctx.config.eclExclusiveMinLines, ctx.config.eclExclusivePools, ctx.config.folkMemoryWindow, ctx.config.gcSurfaceChance, ctx.config.hoodFloorSurfaceQuota, ctx.config.momentWhenByKind, ctx.config.rngSeed, ctx.config.undockedPilotLinesFromNight
   Sheets: Community_Programs, Content_Telemetry, Faith_Organizations, Generic_Citizens, LifeHistory_Log, Spot_Picks
   RNG: ctx.rng / safeRand_(ctx)
 
@@ -5045,4 +5050,4 @@ _No top-level function declarations found (helper/constants file)._
 ---
 
 **Files scanned:** 179
-**Functions mapped:** 1840
+**Functions mapped:** 1841

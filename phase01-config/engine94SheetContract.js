@@ -525,6 +525,32 @@ function ensureEngine338Config_(ss) {
   return { configSeeded: plan.additions.length };
 }
 
+// pipeline.125 — UNDOCKED spends its budget (builder 2026-12-04: "bigger cast, chance repeats"; "lines follow the
+// night"; "keep weeks already awarded; ties broken by credits, then first to reach the score"). Each seeded at the
+// value the code carried, so the first fire after the deploy runs exactly as the fire before it; the switches are
+// turned on the sheet (build plan §Switches S1–S3). Readers: undockedDrawCast_ (cast), loadUndockedFeed_ + the
+// casino's points_ou settle (K), generateCitizensEvents_'s pilot pool (lines). Each reader throws by name on a
+// missing value (ADR-0015 §4).
+var PIPELINE125_CONFIG_SEEDS = [
+  ['undockedCastN', 3, 'pipeline.125 UNDOCKED cast drawn each Cycle for the next (the alternates stay 3). The draw is uniform; a past pilot returns only by it', 1, 12, true],
+  ['undockedGamePointsFrom', 0, 'pipeline.125 K = the first TargetCycle scored in game points (0 = off). From Cycle K the board breaks a points tie by credits, then by who reached the score first; a points over/under placed before K settles on the old (share) scale', 0, 100000, true],
+  ['undockedPilotLinesFromNight', 0, 'pipeline.125 1 = a pilot airing this Cycle draws only pilot lines (ecl:kind:pilot), which read the night (pilotpoints, pilotcredits, pilotcontracts); 0 = any show line, as before', 0, 1, true]
+];
+
+function ensurePipeline125Config_(ss) {
+  if (!ss) throw new Error('pipeline.125 config: spreadsheet required');
+  var configSheet = ss.getSheetByName('World_Config');
+  if (!configSheet) throw new Error('pipeline.125 config: World_Config not found');
+  var plan = inspectEngine94Config_(configSheet.getDataRange().getValues(), PIPELINE125_CONFIG_SEEDS);
+  if (plan.additions.length > 0) {
+    configSheet.getRange(configSheet.getLastRow() + 1, 1, plan.additions.length, 3).setValues(plan.additions);
+    var verified = inspectEngine94Config_(configSheet.getDataRange().getValues(), PIPELINE125_CONFIG_SEEDS);
+    if (verified.additions.length > 0) throw new Error('pipeline.125 config: post-write verification failed');
+  }
+  Logger.log('pipeline.125 config ready: seeded ' + plan.additions.length + ' row(s)');
+  return { configSeeded: plan.additions.length };
+}
+
 // civic.51 motions (builder 2026-11-30: "how things affect their district once passed likely needs molds
 // that represents the categories … so the ripple effect is known , if this passes expect this , if this
 // fails expect this"). One row per mold, text so the whole mold reads on one line of the sheet:

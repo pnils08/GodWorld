@@ -1692,8 +1692,8 @@ H = the line's first `place:<id>` tag (a BIZ-, PRG- or household id), I = its `c
 
 ## Undocked_Feed
 
-- **Rows:** 69
-- **Columns:** 13
+- **Rows:** 105
+- **Columns:** 14 (pipeline.125: `PointsShare` trailing — the engine reads it when present; the node push widens the live tab, which reads 13 until then)
 
 | Col | Header |
 |-----|--------|
@@ -1710,6 +1710,7 @@ H = the line's first `place:<id>` tag (a BIZ-, PRG- or household id), I = its `c
 | K | Magnitude |
 | L | Flags |
 | M | PointsDelta |
+| N | PointsShare |
 
 ---
 

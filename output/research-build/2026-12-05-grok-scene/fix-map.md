@@ -92,3 +92,5 @@ Measurement first, no edits to any life (Rule 4: engine output is the world; a b
 - Title: canon prints Dr. / Bishop / Senior Pastor; the row's RoleType is "Senior Pastor / Faith Leader" for 15 of 16 leaders, the title lives in Faith_Organizations.Leader; one row carries the title as a first name ("Dr. Brenner", POP-01020, social worker).
 - Age: Supermemory ages vs the row's BirthYear — not yet checked here.
 The daemon's run of single rebuilds today (POP-00753 → 00760) is the bio agent's writes landing.
+
+**The bio agent is the builder's Claude duet (phone, Drive connector).** Its per-citizen split notes land in Drive doc "Citizen record splits — bio notes (engine.377)", id `1NLYvUXRqibm2DTj5gr4_2GugFL6ULB6_824dxUBNcmY` (created 2026-12-05, seeded with Idris Karim). engine.377 reads it first; each line is a lead, checked against the rows before use.

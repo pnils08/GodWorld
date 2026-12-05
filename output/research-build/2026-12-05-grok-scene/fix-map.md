@@ -1,0 +1,63 @@
+---
+title: Grok desk-scene reviews — verified fix map
+created: 2026-12-05
+type: working-note
+tags: [newsroom, slices, review, active]
+sources:
+  - docs/for-claude-review/2026-12-04-grok-*-desk-scene.md (14) + 2026-12-04-grok-weather-desk-climate.md
+  - output/research-build/2026-12-05-grok-scene/group-a-work.md (business, food, health, transit, public-safety)
+  - output/research-build/2026-12-05-grok-scene/group-b-community.md (faith, education, liaison, lives, opinion)
+  - output/research-build/2026-12-05-grok-scene/group-c-culture.md (arts, lifestyle, trends, undocked, weather)
+pointers:
+  - "[[../../../docs/plans/2026-11-26-city-feed]] — pipeline.118 (the seat's builder still supplies the people; the feed wraps it)"
+---
+
+# Grok desk-scene reviews — verified fix map (research-build, 2026-12-05)
+
+Three Sonnet agents read every grok claim at the line (cards above). research-build re-opened the load-bearing ones: `scripts/citizenVoice.js:359` (`system = woke ? woke.system : …`), `scripts/beatSliceKit.js:172-184` (`person` / `personFromProfile`, no employer), `scripts/buildFaithSlice.js:84-86` + `7109f6cf7` (programs → sheet tool, builder 2026-11-23). All three hold.
+
+## 0. Premise correction (applies to all 15)
+
+Grok reads `packet.known` as what the interviewee knows. Since `c4260bb48` (11-25) a seat-file interview wakes the citizen through `lib/citizenWakePrompt` (own record with income/rent, family, bonds, week; whole Cycle since pipeline.124 `1650b3fac`, 12-04, after the C118 runs). `known` is audit only. So the thin data hurts the **reporter** side — W1 candidate profile (300-char clip), the angle/question, the W3 writer — not the citizen's answer.
+
+Citizen-side gap that is real: the wake never renders the employer (`identityLine`, `lib/wakePerception.js:304-313`; `employerBizId` pooled :760-761, unused). `lib/` shared with the daily citizen wake → its own job.
+
+## 1. Script seams (bucket a/b — reporter side, scripts/ only, slices read output/ only)
+
+| # | Seam | What it carries | Desks reached | Evidence |
+|---|---|---|---|---|
+| S1 | Employer card on every slice person: post-pass in `wire().build` (beatSliceKit.js:316-322, after `leadWithSeeds`) — `EmployerBizId` → Business_Ledger (output/beats) name, stated headcount, employer-average pay (labelled: Ron Income 140,024 vs employer avg 66,868) | where a person works | ~20 builders; seed-led people, `K.person` roster people (transit :169, safety :68), health | EmployerBizId on 886/1,084 snapshot rows; SELF_EMPLOYED / UNTRACKED / blank print nothing (design). Profile clip 300 (livedExperiencePacket.js:403,:517) → card in a fact line, not `profile`. Slice VERSION bump (cache) |
+| S2 | Shared-sentence counter in the kit: per C<N> sentence, how many citizens drew it; a field sentence labelled as such | "food pantry serves neighbors" ×29, hymn ×14, catch ×80, OARI waves ×26 | arts, lifestyle, trends, faith, schools, liaison, lives, opinion, safety, food | only trends:185-196 counts (≥5, top 12) |
+| S3 | One life-line helper: a person's whole week (not `life.find` first row), PlaceId → business/program name, WithPopId, part of day, share count | the week and the room | every desk (faith :125, schools :149, opinion :94, liaison :99, lives :259, arts :43, lifestyle :51, trends :167) | PlaceId on 490 of 3,490 C118 lines, read by no slice (grep 0); WithPopId on 800 |
+| S4 | `seedRecord.js` | route false hits (`traffic` :24 hits "foot traffic down"; `market` :30 hits the art market; `nightlife` :31 hits a coverage tally); seed business card (headcount, pay) :64-66; colour glued to the employment sentence :60-66 labelled; roster join on seed `Businesses` :80-95 | 14 routed seats | seeds 633fd806, d3f37ee4, 71ad314b |
+| S5 | Business row returned, not just its name: `rosterAtSectors` (beatSliceKit.js:110-120); `Avg_Salary` printed | pay, staff, growth | transit, safety, health, economy, food, economic | none prints `Avg_Salary` today |
+| S6 | `censusTrail` / `TRAIL_WORDS` (beatSliceKit.js:525-563) | intake kind; opening occupancy; hood exits; "7 charges" is the incident count (Judicial_Ledger 0 rows) | health, safety | :526, :528-538, :551 |
+| S7 | `K.calendarContext` (beatSliceKit.js:711-717) drops "First Friday: true" | the week's city flag | faith, liaison, all packet users | world_summary_c118 line 6 |
+| S8 | Prior-night evening rows labelled "C118 evening" / "this cycle" | last night is C117's | lifestyle :88, trends :195 | carry_forward_c117 PREV_EVENING_JSON |
+| S9 | Chaos-table parser shared (transit has it inline :108-123; safety/health read `- ` bullets only) | OARI van at Fruitvale, tickets, fire engines | safety, health, business | world_summary_c118.md:399-409 |
+| S10 | Reuse `initiativeRecordFacts` (buildCivicDomainSlice.js:328) | vote 5-4, who voted no, proposer, Notes; pipeline stalled / $12.5M unspent | opinion, schools | INIT-009, INIT-007 |
+
+Single-desk fixes (a): transit prints station Notes (`causeOf = Factors || Notes`, :52); safety prints prior clearance/response/violent and pressure, drops "ticket stub" false match (:102); schools prints grad/college/teacher deltas (:71) and district pay; opinion opens the 200-char statement cut (:81, 27 of 80 longer); faith leader titles (Rabbi/Imam/Bhai read "Senior Pastor") and "no event this window" houses (15 of 35 dropped); liaison texture reader stops at next heading (:35-46, copy in buildEnvironmentSlice.js:76-84) and prints Neighborhood_Map rent/income/migration; economy "down" means growth rate (:84-88); environment keyword filter pulls "cold on the porch" (:29, :86-90); arts two-line cap (:29, :44); lifestyle ranks a named room over a mood (:32-33, :86-88). Dead code: `schoolHooks`, `faithHooks` never called.
+
+## 2. Withheld by an earlier builder ruling (grok re-proposes — not ours to reopen)
+
+- Community programs on the faith / liaison / lives morning → "his sheet tool" (builder 2026-11-23, `7109f6cf7`).
+- Nia's windowed captain's log withheld from the reporter (buildNiaSlice.js:20-23); her pack is the feed only (:6-10).
+- Pulse slice "words, never counts" (buildPulseSlice.js:23).
+- Seeds go to their own slice, not the trends audience (builder 11-27).
+
+## 3. Bucket d — what a citizen may say
+
+Every verdict ends "do not ask the interview to supply a room / wife / crowd / count". Builder 2026-12-04: a woken citizen's invented everyday detail grounded in a true record is their life, not flagged, not filtered. Not taken.
+
+## 4. Bucket c — new engine data or numbers (builder's)
+
+Weather per hood (zones exist: 22 hoods / 10 zones; `neighborhoodWeather` never reaches recordCycleWeather.js) + the 2042 climate ranges; a business week's cause and spot card stored (applyBusinessDynamics.js:416-524, computed not stored); clearance numerator (updateCrimeMetrics.js:667-695); hospital intake cause (`IntakeType` blank); service record / shifts (no column); the month on an output file; evening snapshot keeps 3 TV / 2 movies vs texture 7 / 5 (finalizeCycleState.js:452-453); a playoff sentence in a non-playoff week (pool).
+
+## 5. Grok wrong or stale (e)
+
+Packet-as-knowledge (above); bet POPID in text (fixed `f6d8e114c` 12-02); Marisol's void settled C116 not C118; "no pay" — Income on the wake; Rick Walker's flyer is on his ledger cell (Y3C11 = C115); Lives note's An Lopez packet superseded (Sabah Cruz); Manfred has a ledger row (POP-00028); fame card, both roles, one gained mention already on the arts/trends slice; Monday's mast already windowed right in the archive (conflation at the answer); pulse counts drifted; engine line cites ~17 off.
+
+## 6. Overlap
+
+UNDOCKED board line carrying the pilot's own row = engine-sheet pipeline.129 Task 3 (in flight). Not mapped here.

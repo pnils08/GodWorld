@@ -21,7 +21,7 @@ Precedence: the builder's current request → this file → nested `AGENTS.md` �
 - Verdict: SHIP / SHIP-WITH-FIXES / HOLD. A HOLD is a finding to settle, not a veto; Claude verifies each finding against the code and decides.
 - Review the code, not the sim: what citizens live, initiative design, rates and severity are the builder's calls.
 - Read the implementation behind any doc claim. Say "verified" only for what you ran or read.
-- Engine function, `S.` field or sheet tab in scope → attach its wiring card: `node scripts/runEngineAgent.js --agent engine-wiring --model anthropic/claude-haiku-4.5 --task "Target: <name>"` (pre-approved; Haiku only).
+- Engine function, `S.` field or sheet tab in scope → attach its wiring card: `node scripts/runEngineAgent.js --agent engine-wiring --model anthropic/claude-haiku-5.5 --task "Target: <name>"` (pre-approved; Haiku 5.5 only — builder 2026-12-04 moved it off Haiku 4.5, ten times the price).
 
 ## Facts
 

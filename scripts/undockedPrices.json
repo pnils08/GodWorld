@@ -1,0 +1,8 @@
+{
+  "unit": "USD per 1M tokens",
+  "asOf": "2026-10-30",
+  "source": "OpenRouter list price for claude-haiku-5.5 as recorded 2026-10-30 in scripts/undockedEpisode.js (research.31, the old fixed formula). Carried from that runner constant, NOT re-read from the live list: the live read (GET https://openrouter.ai/api/v1/models) was refused by the spend-guard hook on 2026-12-04. Refresh in/out/cacheRead from the live list at the next spend unlock. A model absent here prices to costUsd null; a model with no cacheRead prices from in/out with cacheUnpriced true.",
+  "models": {
+    "anthropic/claude-haiku-5.5": { "in": 0.100, "out": 0.500 }
+  }
+}

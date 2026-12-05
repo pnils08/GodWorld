@@ -528,8 +528,10 @@ async function flyOne(o) {
 // the page's "Cycle N"), so tonight's rotation and records stay one week's. A counter behind the run's start (a sheet
 // rolled back) keeps the start target. A failed read throws before the gate: the night stays in staged/ and the next
 // run sweeps it at its own cycle and target.
-// Residual, not closed here: the engine reads the tab in Phase 2 and writes cycleCount in Phase 10, minutes later; a
-// read inside that span still returns the old Cycle, and that night still misses its airing.
+// Residual, not closed here: the engine reads the tab in Phase 2 and writes cycleCount in Phase 10 — ~2–4 min later in
+// one execution; a checkpointed fire (engine.95) lands the counter in its resume (trigger +60 s, no re-read of the tab),
+// and a failed resume leaves it unwritten until a human reconciles. A read inside that span still returns the old
+// Cycle, and that night still misses its airing.
 // io (tests/repro): { readCycle, gate, root, log } — defaults are the live sheet read, the gate, the repo root.
 async function gateAndPush(o, io) {
   const { cycle, target } = o;

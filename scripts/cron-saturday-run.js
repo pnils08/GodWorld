@@ -1065,8 +1065,8 @@ async function orChat(model, system, user, maxTokens) {
   const r = await fetch('https://openrouter.ai/api/v1/chat/completions', {
     method: 'POST',
     signal: AbortSignal.timeout(180000),   // a stalled socket fails the call; it never hangs the Saturday run (agy p122 F5)
-    headers: { Authorization: 'Bearer ' + process.env.OPENROUTER_API_KEY, 'Content-Type': 'application/json', 'HTTP-Referer': 'https://godworld.local' },
-    body: JSON.stringify({ model, max_tokens: maxTokens, temperature: 0.2,
+    headers: { Authorization: 'Bearer ' + require('../lib/orKey').keyFor('W7'), 'Content-Type': 'application/json', 'HTTP-Referer': 'https://godworld.local' },
+    body: JSON.stringify({ user: require('../lib/orKey').tagFor('W7'), model, max_tokens: maxTokens, temperature: 0.2,
       response_format: { type: 'json_object' },   // flash drifts into prose without this (c102 seat proof)
       messages: [{ role: 'system', content: system }, { role: 'user', content: user }] })
   });
@@ -1086,6 +1086,7 @@ function anthropicSlug(model) {
   if (NARRATOR_PROVIDER === 'anthropic') return String(model).replace(/^anthropic\//, '').replace(/(\d)\.(\d)/, '$1-$2');
   return String(model).includes('/') ? model : 'anthropic/' + String(model).replace(/-(\d)-(\d)$/, '-$1.$2');
 }
+const NOT_A_PULSE = new Set(['refusal', 'pause_turn', 'tool_use']);
 async function anthropicChat(model, system, user, maxTokens) {
   const Anthropic = require('@anthropic-ai/sdk');
   let client;
@@ -1094,11 +1095,26 @@ async function anthropicChat(model, system, user, maxTokens) {
     client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
   } else {
     if (!process.env.OPENROUTER_API_KEY) throw new Error('OPENROUTER_API_KEY missing');
-    client = new Anthropic({ apiKey: process.env.OPENROUTER_API_KEY, baseURL: 'https://openrouter.ai/api' });
+    client = require('../lib/orKey').tagClient(new Anthropic({ apiKey: require('../lib/orKey').keyFor('W8'), baseURL: 'https://openrouter.ai/api' }), 'W8');
   }
-  const msg = await client.messages.create({ model: anthropicSlug(model), max_tokens: maxTokens, system,
-    messages: [{ role: 'user', content: user }] });
-  return msg.content.filter(b => b.type === 'text').map(b => b.text).join('\n').trim();
+  // infrastructure.21 (2026-12-04): a reply cut at the cap published silently (only a word count was logged).
+  // Log why it stopped and the tokens; a cut reply is asked once more with twice the room, then throws by name.
+  for (let cap = maxTokens, tries = 0; ; cap *= 2, tries++) {
+    const msg = await client.messages.create({ model: anthropicSlug(model), max_tokens: cap, system,
+      messages: [{ role: 'user', content: user }] });
+    const u = msg.usage || {};
+    console.log('  [narrator] ' + anthropicSlug(model) + ' via ' + NARRATOR_PROVIDER + ': stop ' + msg.stop_reason +
+      ', ' + (u.input_tokens || '?') + ' in / ' + (u.output_tokens || '?') + ' out (cap ' + cap + ')');
+    // agy 12-04 F1: a refusal, a pause or a tool call can carry text that is not a Pulse. Named stops are refused
+    // (a deny list, not end_turn only: OpenRouter's /v1/messages mapping of a clean stop is not on record here).
+    if (NOT_A_PULSE.has(msg.stop_reason)) throw new Error('narrator stopped on ' + msg.stop_reason + ' — not publishing it as a Pulse');
+    if (msg.stop_reason !== 'max_tokens') {
+      const text = msg.content.filter(b => b.type === 'text').map(b => b.text).join('\n').trim();
+      if (!text) throw new Error('narrator reply has no text (stop ' + msg.stop_reason + ') — not publishing an empty Pulse');
+      return text;
+    }
+    if (tries >= 1) throw new Error('narrator reply cut at max_tokens twice (cap ' + cap + ') — not publishing a clipped Pulse');
+  }
 }
 
 async function loadLedgerProfiles() {
@@ -2149,7 +2165,23 @@ async function main() {
     // publish just wrote, and it must not gate the steps behind it.
     await stepAudit(cycle);
     await stepCurate(cycle);
-    await stepNarrate(cycle);
+    // infrastructure.21 (agy 12-04 F4): a failed narration holds the canon door (no Pulse, and never a stale
+    // Pulse file left from an earlier run), loud; the steps that read the staged set still run; the run fails at the end.
+    let narrateErr = null;
+    try {
+      await stepNarrate(cycle);
+    } catch (e) {
+      narrateErr = e;
+      const recover = 'node scripts/cron-saturday-run.js --cycle ' + cycle + ' --step narrate, then --step publish --apply, then --step remember --apply';
+      console.error('[NARRATE FAILED] ' + e.message);
+      console.error('  Canon door held this run (no Pulse). Recover: ' + recover);
+      try {
+        const { sendDiscordText } = require(path.join(ROOT, 'scripts', 'notebooklmPush'));
+        await sendDiscordText('🚨 **Saturday Pulse failed (c' + cycle + ')**: ' + e.message + '\nCanon door held. Recover: `' + recover + '`');
+      } catch (e2) {
+        console.error('[DISCORD PING FAILED] (non-blocking): ' + e2.message);
+      }
+    }
     // engine.270 Task 7: the attach pass runs before the canon door so the sweep
     // metadata and the Storyline_Ledger see the same storylines. A local sidecar
     // write: a failure never blocks the door, and it HOLDS step 6b — the ledger
@@ -2182,6 +2214,7 @@ async function main() {
     // fail the run at the end so this doesn't become a new silent false-clear.
     let publishErr = null;
     try {
+      if (narrateErr) throw new Error('held: the Pulse did not narrate (' + narrateErr.message + ')');
       await stepPublish(cycle);
     } catch (e) {
       publishErr = e;
@@ -2224,6 +2257,7 @@ async function main() {
     await stepSheets(cycle);
     if (!attachErr) await stepSignals(cycle);
     else console.error('--- step 6b: storyline signals HELD (attach failed; see the recover line above) ---');
+    if (narrateErr) throw narrateErr;
     if (publishErr) throw publishErr;
     if (attachErr) throw attachErr;
     if (indexErr) throw indexErr;

@@ -75,7 +75,7 @@ async function askWorker({ officeId, question, asker, cycle, date }) {
   const toolset = W.toolsFor(officeId, { records: w.records }).filter((t) => !/_set$/.test(t.function.name));   // no lever on a press question
   const model = who.model || 'deepseek/deepseek-v4.1-flash-1017';
   const off = /^deepseek\/deepseek-v4/.test(model);   // cron-civic-run.js workerCallSettings
-  const r = await dw.openRouterToolLoop({ model, system: w.system, user: w.user, toolset,
+  const r = await dw.openRouterToolLoop({ cls: 'W6', model, system: w.system, user: w.user, toolset,
     exec: W.toolExecutor({ popid: who.popid, cycle: Number(cycle), stage: { patrol: [] }, records: w.records, dw }),
     maxToolCalls: 4, timeoutMs: 150000, answerLateToolCalls: 'No more reads for this question.',
     maxTokens: off ? 2400 : 6000, body: off ? { reasoning: { enabled: false } } : {} });

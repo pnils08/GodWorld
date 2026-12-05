@@ -67,11 +67,14 @@ function parseArgs(argv) {
   return a;
 }
 
-function loadKey() {
+// infrastructure.21 Task 3: name = the env line to read; the episode's own class key (W9) first, the shared key after
+function loadKey(name) {
+  name = name || 'OPENROUTER_API_KEY';
+  if (String(process.env[name] || '').trim()) return String(process.env[name]).trim();
   for (const envPath of ['/root/.config/godworld/.env', path.join(ROOT, '.env')]) {
     try {
       for (const line of fs.readFileSync(envPath, 'utf8').split('\n')) {
-        if (line.startsWith('OPENROUTER_API_KEY=')) {
+        if (line.startsWith(name + '=')) {
           return line.split('=').slice(1).join('=').trim().replace(/^["']|["']$/g, '');
         }
       }
@@ -207,7 +210,7 @@ async function main() {
   const startedAt = new Date();
   const child = spawn('/root/.bun/bin/bun', ['run', 'src/commander.ts',
     '--model', a.model, '--session', a.session, '--benchmark', mission],
-    { cwd: COMMANDER, env: { ...process.env, OPENROUTER_API_KEY: loadKey() } });
+    { cwd: COMMANDER, env: { ...process.env, OPENROUTER_API_KEY: loadKey('OPENROUTER_KEY_' + require('../lib/orKey').classOf('W9')) || loadKey() } });
 
   const out = fs.createWriteStream(logPath);
   child.stdout.pipe(out);

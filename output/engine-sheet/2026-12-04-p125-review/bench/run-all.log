@@ -1,0 +1,184 @@
+[23:33:33 +0m] == pipeline.125 E1 bench start: control f7f67c152, candidate c9a476ad5
+[23:33:42 +0m] preflight: scripts parse; dry runs: dry run: stopping before the push / staged five files = e1.sha256 5 file(s) changed vs stage 99 
+[23:33:58 +0m] aim: AIM = BENCH (script read the bench marker)
+[23:33:58 +0m] == LEG A control: stage 99 (f7f67c152)
+[23:33:58 +0m] push control (f7f67c152)
+[23:34:29 +0m]   PROD pull = stage 99 (e373-prod.sha256);0 file(s) changed vs stage 99;bench pull-back byte-identical to /root/GodWorld/output/engine-sheet/2026-12-04-p125-review/bench/e1-base-tree.sha256;
+[23:34:29 +0m] sync from live (control)
+[23:35:05 +1m]   SYNCED 91 tabs. Bench is live-equivalent. Read-back verified. PropertiesService unchanged; verify the copied carry ring and any ghost recovery on the first fire. 
+[23:35:07 +1m]   guard0 {"fireGuardMinutes":"0","cycleCountFormatted":"118","cycleCountIsNumber":true}
+[23:35:16 +1m]   clearfire 119: {"ok":true,"cleared":{"cycle":119,"state":"done"}}
+[23:35:24 +1m]   clearcheckpoint: {"ok":true,"cleared":null,"triggersDeleted":0}
+[23:35:24 +1m]   propagation wait 245s
+[23:39:34 +6m]   snap control-0: cycle 118, LifeHistory_Log 29832 rows, Casino_Ledger 293, Undocked_Draw 72, Undocked_Feed 105, Engine_Errors 10, p125 keys ["undockedCastN=-","undockedGamePointsFrom=-","undockedPilotLinesFromNight=-"]
+  seed: appended 5 to Edition_Coverage_Ratings; marked rows on the tab now 5
+  seed: appended 14 to Citizen_Media_Usage; marked rows on the tab now 14
+[23:39:44 +6m] fire control: bench cycleCount 118 → C119
+[23:43:34 +10m]   fire control rc=2 "verdict": "HALT" "wallS": 215 "why": "bench advanced 0 (want exactly 1)"  carryForward-diag-present
+[23:47:15 +13m]   fire control checkpointed and resumed: the sheet reads C119
+[23:47:35 +14m]   snap control-1: cycle 119, LifeHistory_Log 31316 rows (1484 new since control-0), Casino_Ledger 310, Undocked_Draw 78, Undocked_Feed 105, Engine_Errors 12, p125 keys ["undockedCastN=-","undockedGamePointsFrom=-","undockedPilotLinesFromNight=-"]
+[23:47:35 +14m] == LEG A candidate (c9a476ad5), switches at their seeds
+[23:47:35 +14m] push cand (c9a476ad5)
+[23:48:07 +14m]   PROD pull = stage 99 (e373-prod.sha256);staged five files = e1.sha256;5 file(s) changed vs stage 99;bench pull-back byte-identical to /root/GodWorld/output/engine-sheet/2026-12-04-p125-review/bench/e1-tree.sha256;
+[23:48:07 +14m] sync from live (cand)
+[23:48:46 +15m]   SYNCED 91 tabs. Bench is live-equivalent. Read-back verified. PropertiesService unchanged; verify the copied carry ring and any ghost recovery on the first fire. 
+[23:48:48 +15m]   guard0 {"fireGuardMinutes":"0","cycleCountFormatted":"118","cycleCountIsNumber":true}
+[23:49:00 +15m]   clearfire 119: {"ok":true,"cleared":{"cycle":119,"state":"done"}}
+[23:49:07 +15m]   clearcheckpoint: {"ok":true,"cleared":null,"triggersDeleted":0}
+[23:49:07 +15m]   propagation wait 240s
+[23:53:13 +19m]   snap cand-0: cycle 118, LifeHistory_Log 29832 rows, Casino_Ledger 293, Undocked_Draw 72, Undocked_Feed 105, Engine_Errors 10, p125 keys ["undockedCastN=-","undockedGamePointsFrom=-","undockedPilotLinesFromNight=-"]
+  seed: appended 5 to Edition_Coverage_Ratings; marked rows on the tab now 5
+  seed: appended 14 to Citizen_Media_Usage; marked rows on the tab now 14
+[23:53:20 +19m] fire cand: bench cycleCount 118 → C119
+[23:57:04 +23m]   fire cand rc=0 "verdict": "PASS" "wallS": 211   carryForward-diag-present
+[23:57:24 +23m]   snap cand-1: cycle 119, LifeHistory_Log 31316 rows (1484 new since cand-0), Casino_Ledger 310, Undocked_Draw 78, Undocked_Feed 105, Engine_Errors 10, p125 keys ["undockedCastN=3","undockedGamePointsFrom=0","undockedPilotLinesFromNight=0"]
+[23:57:24 +23m] == LEG A compare (LifeHistory_Log new rows, Casino_Ledger, Undocked_Draw byte-identical; World_Config +3 keys at 3/0/0; 0 new Engine_Errors)
+  {
+   "verdict": "INPUT-DRIFT",
+   "cycles": [
+    118,
+    119,
+    118,
+    119
+   ],
+   "inputDrift": [
+    "Simulation_Ledger 1395d454e6025a98 vs 63b101eccd5c256d"
+   ],
+   "ignored": [
+    "World_Config.lastRun value (wall clock of the fire)"
+   ],
+   "LifeHistory_Log": {
+    "controlNew": 1484,
+    "candidateNew": 1484,
+    "differingRows": 181,
+    "newRowsOk": true
+   },
+   "Casino_Ledger": {
+    "controlRows": 310,
+    "candidateRows": 310,
+    "differingRows": 0,
+    "changedByFire": 82
+   },
+   "Undocked_Draw": {
+    "controlRows": 78,
+    "candidateRows": 78,
+    "differingRows": 0,
+    "appendedByFire": 6
+   },
+   "World_Config": {
+    "onlyCandidate": [
+     "undockedCastN=3",
+     "undockedGamePointsFrom=0",
+     "undockedPilotLinesFromNight=0"
+    ],
+    "onlyControl": [],
+    "otherValueDiffs": [
+     "lastRun: 46360.98618972222 vs 46360.99558202546"
+    ]
+   },
+   "Engine_Errors": {
+    "controlNew": 2,
+    "candidateNew": 0,
+    "rows": [
+     [
+      "2026-12-05T05:43:24.642Z",
+      "119",
+      "Phase10-Checkpoint",
+      "engine.95: Cycle 119 checkpointed at the commit boundary — gen c119-1796449397832, 200 s elapsed, save 5 s, 140 chunk(s), 5592329 chars; resume trigger 8414853229812121600 armed"
+     ],
+     [
+      "2026-12-05T05:46:16.854Z",
+      "119",
+      "Phase11-CheckpointResumed",
+      "engine.95: Cycle 119 resumed from gen c119-1796449397832 — 132 logical phases, resume 103 s"
+     ]
+    ]
+[23:57:26 +23m]   LEG A: INPUT-DRIFT
+[23:57:26 +23m] FAIL: Leg A not identical (rc=3; 1 = output differs, 3 = output differs and live inputs drifted between the two syncs) — logs/compareA.out — evidence kept in snaps/ and logs/; syncing the bench back to live before stopping
+[23:58:02 +24m]   SYNCED 91 tabs. Bench is live-equivalent.
+[23:58:02 +24m] HALT: Leg A not identical (rc=3; 1 = output differs, 3 = output differs and live inputs drifted between the two syncs) — logs/compareA.out
+[23:59:26 +0m] == pipeline.125 E1 bench, part 2 (bad cell + Leg B): Leg A ran in run-all.sh and passed on content (logs/compareA.out: the only differences are 176 blank Name/Neighborhood cells in the control's post-resume rows — engine.95, not E1)
+[23:59:47 +0m] aim: AIM = BENCH (script read the bench marker); bench code is the candidate (pushed in run-all.sh), values = live after its halt sync
+[23:59:50 +0m]   guard0 {"fireGuardMinutes":"0","cycleCountFormatted":"118","cycleCountIsNumber":true}
+[00:00:00 +0m]   clearfire 119: {"ok":true,"cleared":{"cycle":119,"state":"done"}}
+[00:00:10 +0m]   clearcheckpoint: {"ok":true,"cleared":null,"triggersDeleted":0}
+[00:00:10 +0m] == LEG A bad cell: undockedCastN = x on the candidate bench
+[00:00:16 +0m]   ERR undockedCastN row absent — the candidate fire did not seed it
+[00:00:16 +0m] HALT: bad cell write
+[00:00:16 +0m] bench left as is for diagnosis; restore with: node scripts/syncSandboxFromLive.js 1tByPpT8QIgJppabjpEdAqPlTjcq2RBSkL_QDrGk8YcA --apply
+[00:00:39 +0m] == pipeline.125 E1 bench, part 2 (bad cell + Leg B): Leg A ran in run-all.sh and passed on content (logs/compareA.out: the only differences are 176 blank Name/Neighborhood cells in the control's post-resume rows — engine.95, not E1)
+[00:00:59 +0m] aim: AIM = BENCH (script read the bench marker); bench code is the candidate (pushed in run-all.sh), values = live after its halt sync
+[00:01:02 +0m]   guard0 {"fireGuardMinutes":"0","cycleCountFormatted":"118","cycleCountIsNumber":true}
+[00:01:07 +0m]   door: no record to clear
+[00:01:15 +0m]   clearcheckpoint: {"ok":true,"cleared":null,"triggersDeleted":0}
+[00:01:15 +0m] == LEG A bad cell: undockedCastN = x on the candidate bench
+[00:01:20 +0m]   bad cell: World_Config!B323 undockedCastN = "x" (read back); cycleCount 118
+  seed: appended 5 to Edition_Coverage_Ratings; marked rows on the tab now 5
+  seed: appended 14 to Citizen_Media_Usage; marked rows on the tab now 14
+[00:01:28 +0m] fire bad: bench cycleCount 118 → C119
+[00:01:54 +1m]   fire bad rc=2 "verdict": "HALT" "wallS": 11 "why": "bench advanced 0 (want exactly 1)" "error": "engine.94 Sheet contract: invalid World_Config.undockedCastN" 
+[00:01:56 +1m]   bad cell: {"stopText":"engine.94 Sheet contract: invalid World_Config.undockedCastN","namesUndockedCastN":true,"cycleBefore":118,"cycleAfter":118,"cellNow":"x","verdict":"PASS"}
+[00:01:56 +1m] == LEG B: switches on (cast 6, lines from the night, K = the fired Cycle)
+[00:01:56 +1m] sync from live (legb)
+[00:02:38 +1m]   SYNCED 91 tabs. Bench is live-equivalent. Read-back verified. PropertiesService unchanged; verify the copied carry ring and any ghost recovery on the first fire. 
+[00:02:40 +2m]   guard0 {"fireGuardMinutes":"0","cycleCountFormatted":"118","cycleCountIsNumber":true}
+[00:02:49 +2m]   clearfire 119: {"ok":true,"cleared":{"cycle":119,"state":"aborted"}}
+[00:02:57 +2m]   clearcheckpoint: {"ok":true,"cleared":null,"triggersDeleted":0}
+  plant: dials: World_Config rows 323-325 undockedCastN=6 undockedGamePointsFrom=119 undockedPilotLinesFromNight=1 (read back); cycleCount 118
+  plant: grid Undocked_Feed grown to 14 cols x 144 rows (bench only)
+  plant: Undocked_Feed header: TargetCycle,Cycle,EventType,POPID,Holder,EpisodeId,CreditsDelta,Systems,CombatEvents,MishapCount,Magnitude,Flags,PointsDelta,PointsShare
+  plant: draw: planted c119 cast-4 POP-01209 (Daniela Kapoor, from the c118 draw) — read back
+  plant: nights: points=POP-00776 credits=POP-01121 contract=POP-01221 nothing=POP-01209 blank=POP-00151(+2 live nights) — read back
+  plant: tie: POP-01188 Marguerite Kimball-Ostrow +20.92 pts and POP-01195 Elijah Brown +31.65 pts +500 credits at c118 → both 70 points; credits 0 vs 500 → leader Elijah Brown (read back)
+  plant: slip: p125plant0001 POP-00114 under 8.5 on c119:POP-00776 placed c118 (share 3.2, game 14.5 → expect settled-win) — read back
+  plant: ECL: 5 cell edits + 4 new rows (R1247 R1248 R1249 R1250), read back; active pilot rows 10:
+  plant:     [undockedpilot] sat the chair and felt the night get small around the instruments
+  plant:     [pilotcredits>0;pilotcontracts=0] sold the haul and then watched the tank price sit down on them
+  plant:     [pilotcredits>0] the night paid and the chair still felt like a job
+  plant:     [undockedpilot] came back down and the week was still the flight
+  plant:     [undockedpilot;warmth>=60] tried not to think about the paper while the city was already watching
+  plant:     [undockedpilot;drive>=60] was already running the next night in their head before they docked
+  plant:     [pilotpoints>0] came home with a new mark on the board and kept it to themselves for a day
+  plant:     [pilotcontracts>=1] closed out a contract out there and felt the work land like a real shift
+  plant:     [pilotcredits<0] spent more than the night paid and did the math twice on the way home
+  plant:     [pilotpoints=0;pilotcredits<=0;pilotcontracts=0] flew the whole night and came back with nothing to show but the hours
+  plant: PLANTED c119 (plan snaps/legb-plan.json)
+[00:03:04 +2m]   plant rc=0
+[00:03:08 +2m]   snap legb-0: cycle 118, LifeHistory_Log 29832 rows, Casino_Ledger 294, Undocked_Draw 73, Undocked_Feed 112, Engine_Errors 10, p125 keys ["undockedCastN=6","undockedGamePointsFrom=119","undockedPilotLinesFromNight=1"]
+  seed: appended 5 to Edition_Coverage_Ratings; marked rows on the tab now 5
+  seed: appended 14 to Citizen_Media_Usage; marked rows on the tab now 14
+[00:03:16 +2m] fire legb: bench cycleCount 118 → C119
+[00:07:05 +6m]   fire legb rc=0 "verdict": "PASS" "wallS": 217   carryForward-diag-present
+[00:07:26 +6m]   snap legb-1: cycle 119, LifeHistory_Log 31290 rows (1458 new since legb-0), Casino_Ledger 314, Undocked_Draw 82, Undocked_Feed 112, Engine_Errors 10, p125 keys ["undockedCastN=6","undockedGamePointsFrom=119","undockedPilotLinesFromNight=1"]
+  1 DRAW c120: PASS — cast-1 POP-00547, cast-2 POP-01047, cast-3 POP-00115, cast-4 POP-00604, cast-5 POP-00106, cast-6 POP-00337, alt-1 POP-00245, alt-2 POP-00254, alt-3 POP-01171
+  2 LINES FOLLOW THE NIGHT: PASS — pilots flying c119: 7; non-pilot-kind undocked lines on pilots: 0; unmatched: 0; contradicting: 0
+    points   POP-00776 fold {"points":14.5,"credits":0,"contracts":0,"nights":1,"share":3.2} — 0 pilot line(s)
+    credits  POP-01121 fold {"points":0,"credits":850,"contracts":0,"nights":1,"share":0} — 2 pilot line(s)
+        ok  [undockedpilot] sat the chair and felt the night get small around the instruments
+        ok  [pilotcredits>0] the night paid and the chair still felt like a job
+    contract POP-01221 fold {"points":0,"credits":0,"contracts":1,"nights":1,"share":0} — 3 pilot line(s)
+        ok  [undockedpilot] came back down and the week was still the flight
+        ok  [pilotcontracts>=1] closed out a contract out there and felt the work land like a real shift
+        ok  [undockedpilot] sat the chair and felt the night get small around the instruments
+    nothing  POP-01209 fold {"points":0,"credits":0,"contracts":0,"nights":1,"share":0} — 1 pilot line(s)
+        ok  [undockedpilot] came back down and the week was still the flight
+    blank    POP-00151 fold {"points":null,"credits":0,"contracts":0,"nights":3,"share":null} — 0 pilot line(s)
+    other    POP-01224 fold {"points":34.48,"credits":0,"contracts":0,"nights":2,"share":null} — 4 pilot line(s)
+        ok  [undockedpilot] sat the chair and felt the night get small around the instruments
+        ok  [undockedpilot] came back down and the week was still the flight
+        ok  [undockedpilot;drive>=60] was already running the next night in their head before they docked (not judged: drive>=60)
+        ok  [pilotpoints>0] came home with a new mark on the board and kept it to themselves for a day
+    other    POP-00127 fold {"points":30.05,"credits":1016,"contracts":0,"nights":2,"share":null} — 0 pilot line(s)
+  3 STRADDLE SLIP: PASS — under:8.5 on c119:POP-00776 placed c118; share sum 3.2, game sum 14.5; expect settled-win; got settled-win settled c119 payout 183
+    other points_ou slips placed before K, settled at K, by status: {} (live rows carry no PointsShare: B1 voids them points-unread)
+  4 LEADER (credits tiebreak): UNOBSERVED — expected Elijah Brown (POP-01195) over Marguerite Kimball-Ostrow (POP-01188) at 70 points, credits 500 vs 0; $LEADER lines name {}
+  5 ENGINE_ERRORS: PASS — new rows 0 (sheet total 10)
+  NOTE points pilot POP-00776 drew no pilot line this fire (nothing to judge)
+  NOTE blank pilot POP-00151 drew no pilot line this fire (nothing to judge)
+  NOTE no $LEADER line drew this fire — the leader is not readable off the sheet
+  LEG B: PASS
+[00:07:27 +6m]   LEG B: PASS
+[00:07:27 +6m] == CLOSE: sync the bench back from live
+[00:07:27 +6m] sync from live (final)
+[00:08:07 +7m]   SYNCED 91 tabs. Bench is live-equivalent. Read-back verified. PropertiesService unchanged; verify the copied carry ring and any ghost recovery on the first fire. 
+[00:08:10 +7m] DONE in 7 min: bench values = live at C118; bench code = candidate c9a476ad5 (e1-tree.sha256); five files e1.sha256

@@ -1,0 +1,98 @@
+[23:11:40 +0m] == pipeline.125 E1 bench start: control f7f67c152, candidate c9a476ad5
+[23:11:51 +0m] preflight: scripts parse; dry runs: dry run: stopping before the push / staged five files = e1.sha256 5 file(s) changed vs stage 99 
+[23:12:12 +0m] aim: AIM = BENCH (script read the bench marker)
+[23:12:12 +0m] == LEG A control: stage 99 (f7f67c152)
+[23:12:12 +0m] push control (f7f67c152)
+[23:12:45 +1m]   PROD pull = stage 99 (e373-prod.sha256);0 file(s) changed vs stage 99;bench pull-back byte-identical to /root/GodWorld/output/engine-sheet/2026-12-04-p125-review/bench/e1-base-tree.sha256;
+[23:12:45 +1m] sync from live (control)
+[23:13:26 +1m]   SYNCED 91 tabs. Bench is live-equivalent. Read-back verified. PropertiesService unchanged; verify the copied carry ring and any ghost recovery on the first fire. 
+[23:13:29 +1m]   guard0 {"fireGuardMinutes":"0","cycleCountFormatted":"118","cycleCountIsNumber":true}
+[23:13:38 +1m]   clearfire 119: {"ok":true,"cleared":{"cycle":119,"state":"done"}}
+[23:13:46 +2m]   clearcheckpoint: {"ok":true,"cleared":null,"triggersDeleted":0}
+[23:13:46 +2m]   propagation wait 239s
+[23:17:51 +6m]   snap control-0: cycle 118, LifeHistory_Log 29832 rows, Casino_Ledger 293, Undocked_Draw 72, Undocked_Feed 105, Engine_Errors 10, p125 keys ["undockedCastN=-","undockedGamePointsFrom=-","undockedPilotLinesFromNight=-"]
+  seed: appended 5 to Edition_Coverage_Ratings; marked rows on the tab now 5
+  seed: appended 14 to Citizen_Media_Usage; marked rows on the tab now 14
+[23:17:58 +6m] fire control: bench cycleCount 118 → C119
+[23:21:42 +10m]   fire control rc=0 "verdict": "PASS" "wallS": 210   carryForward-diag-present
+[23:22:03 +10m]   snap control-1: cycle 119, LifeHistory_Log 31309 rows (1477 new since control-0), Casino_Ledger 311, Undocked_Draw 78, Undocked_Feed 105, Engine_Errors 10, p125 keys ["undockedCastN=-","undockedGamePointsFrom=-","undockedPilotLinesFromNight=-"]
+[23:22:03 +10m] == LEG A candidate (c9a476ad5), switches at their seeds
+[23:22:03 +10m] push cand (c9a476ad5)
+[23:22:38 +10m]   PROD pull = stage 99 (e373-prod.sha256);staged five files = e1.sha256;5 file(s) changed vs stage 99;bench pull-back byte-identical to /root/GodWorld/output/engine-sheet/2026-12-04-p125-review/bench/e1-tree.sha256;
+[23:22:38 +10m] sync from live (cand)
+[23:23:17 +11m]   SYNCED 91 tabs. Bench is live-equivalent. Read-back verified. PropertiesService unchanged; verify the copied carry ring and any ghost recovery on the first fire. 
+[23:23:19 +11m]   guard0 {"fireGuardMinutes":"0","cycleCountFormatted":"118","cycleCountIsNumber":true}
+[23:23:29 +11m]   clearfire 119: {"ok":true,"cleared":{"cycle":119,"state":"done"}}
+[23:23:36 +11m]   clearcheckpoint: {"ok":true,"cleared":null,"triggersDeleted":0}
+[23:23:36 +11m]   propagation wait 242s
+[23:27:43 +16m]   snap cand-0: cycle 118, LifeHistory_Log 29832 rows, Casino_Ledger 293, Undocked_Draw 72, Undocked_Feed 105, Engine_Errors 10, p125 keys ["undockedCastN=-","undockedGamePointsFrom=-","undockedPilotLinesFromNight=-"]
+  seed: appended 5 to Edition_Coverage_Ratings; marked rows on the tab now 5
+  seed: appended 14 to Citizen_Media_Usage; marked rows on the tab now 14
+[23:27:50 +16m] fire cand: bench cycleCount 118 → C119
+[23:32:04 +20m]   fire cand rc=0 "verdict": "PASS" "wallS": 243   carryForward-diag-present
+[23:32:24 +20m]   snap cand-1: cycle 119, LifeHistory_Log 31316 rows (1484 new since cand-0), Casino_Ledger 310, Undocked_Draw 78, Undocked_Feed 105, Engine_Errors 10, p125 keys ["undockedCastN=3","undockedGamePointsFrom=0","undockedPilotLinesFromNight=0"]
+[23:32:24 +20m] == LEG A compare (LifeHistory_Log new rows, Casino_Ledger, Undocked_Draw byte-identical; World_Config +3 keys at 3/0/0; 0 new Engine_Errors)
+  {
+   "verdict": "INPUT-DRIFT",
+   "cycles": [
+    118,
+    119,
+    118,
+    119
+   ],
+   "inputDrift": [
+    "Simulation_Ledger ff8a72bb2c684e40 vs 673d46ce052fa98a"
+   ],
+   "ignored": [
+    "World_Config.lastRun value (wall clock of the fire)"
+   ],
+   "LifeHistory_Log": {
+    "controlNew": 1477,
+    "candidateNew": 1484,
+    "differingRows": 434,
+    "newRowsOk": true
+   },
+   "Casino_Ledger": {
+    "controlRows": 311,
+    "candidateRows": 310,
+    "differingRows": 18,
+    "changedByFire": 83
+   },
+   "Undocked_Draw": {
+    "controlRows": 78,
+    "candidateRows": 78,
+    "differingRows": 6,
+    "appendedByFire": 6
+   },
+   "World_Config": {
+    "onlyCandidate": [
+     "undockedCastN=3",
+     "undockedGamePointsFrom=0",
+     "undockedPilotLinesFromNight=0"
+    ],
+    "onlyControl": [],
+    "otherValueDiffs": [
+     "lastRun: 46360.970995104166 vs 46360.977888113426"
+    ]
+   },
+   "Engine_Errors": {
+    "controlNew": 0,
+    "candidateNew": 0,
+    "rows": []
+   }
+  }
+  LifeHistory_Log differing rows (first 15):
+    #1050
+     ctl  ["Y3C15","POP-00747","Gloria Meeks","Relocation-Drive-Up-M","moved from Downtown to Lake Merritt — moving up from Downtown — sold the house in Downtown to rent up","Lake Merritt","119"]
+     cand ["Y3C15","POP-00797","Curtis Boone","Relief","received a $47822 grant from West Oakland Stabilization Fund (INIT-001) — a year of breathing room in the bank","West Oakland","119"]
+    #1051
+     ctl  ["Y3C15","POP-00750","Sandra Liu","Relocation-Drive-Up-M","moved from Downtown to Lake Merritt — moving up from Downtown — sold the house in Downtown to rent up","Lake Merritt","119"]
+     cand ["Y3C15","POP-00053","Kevin Clark","Relocation-Composure-Up-M","moved from Jack London to KONO — leaving Jack London for a better fit","KONO","119"]
+    #1052
+     ctl  ["Y3C15","POP-00974","Haruto Liu","Relocation-Drive-Up-M","moved from Downtown to Lake Merritt — moving up from Downtown — sold the house in Downtown to rent up","Lake Merritt","119"]
+     cand ["Y3C15","POP-00325","Isabel Lopes","Relocation-Drive-Up-M","moved from Fruitvale to West Oakland — moving up from Fruitvale","West Oakland","119"]
+    #1053
+[23:32:25 +20m]   LEG A: INPUT-DRIFT
+[23:32:25 +20m] FAIL: Leg A not identical (rc=3; 1 = output differs, 3 = output differs and live inputs drifted between the two syncs) — logs/compareA.out — evidence kept in snaps/ and logs/; syncing the bench back to live before stopping
+[23:33:03 +21m]   SYNCED 91 tabs. Bench is live-equivalent.
+[23:33:03 +21m] HALT: Leg A not identical (rc=3; 1 = output differs, 3 = output differs and live inputs drifted between the two syncs) — logs/compareA.out

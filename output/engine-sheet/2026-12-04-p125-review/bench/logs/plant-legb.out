@@ -1,0 +1,19 @@
+dials: World_Config rows 323-325 undockedCastN=6 undockedGamePointsFrom=119 undockedPilotLinesFromNight=1 (read back); cycleCount 118
+grid Undocked_Feed grown to 14 cols x 144 rows (bench only)
+Undocked_Feed header: TargetCycle,Cycle,EventType,POPID,Holder,EpisodeId,CreditsDelta,Systems,CombatEvents,MishapCount,Magnitude,Flags,PointsDelta,PointsShare
+draw: planted c119 cast-4 POP-01209 (Daniela Kapoor, from the c118 draw) — read back
+nights: points=POP-00776 credits=POP-01121 contract=POP-01221 nothing=POP-01209 blank=POP-00151(+2 live nights) — read back
+tie: POP-01188 Marguerite Kimball-Ostrow +20.92 pts and POP-01195 Elijah Brown +31.65 pts +500 credits at c118 → both 70 points; credits 0 vs 500 → leader Elijah Brown (read back)
+slip: p125plant0001 POP-00114 under 8.5 on c119:POP-00776 placed c118 (share 3.2, game 14.5 → expect settled-win) — read back
+ECL: 5 cell edits + 4 new rows (R1247 R1248 R1249 R1250), read back; active pilot rows 10:
+    [undockedpilot] sat the chair and felt the night get small around the instruments
+    [pilotcredits>0;pilotcontracts=0] sold the haul and then watched the tank price sit down on them
+    [pilotcredits>0] the night paid and the chair still felt like a job
+    [undockedpilot] came back down and the week was still the flight
+    [undockedpilot;warmth>=60] tried not to think about the paper while the city was already watching
+    [undockedpilot;drive>=60] was already running the next night in their head before they docked
+    [pilotpoints>0] came home with a new mark on the board and kept it to themselves for a day
+    [pilotcontracts>=1] closed out a contract out there and felt the work land like a real shift
+    [pilotcredits<0] spent more than the night paid and did the math twice on the way home
+    [pilotpoints=0;pilotcredits<=0;pilotcontracts=0] flew the whole night and came back with nothing to show but the hours
+PLANTED c119 (plan snaps/legb-plan.json)

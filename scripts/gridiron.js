@@ -270,7 +270,7 @@ async function ask({ question, asker, cycle, date, officeId: forced, dryRun }) {
   const base = W.toolExecutor({ popid: who.popid, cycle: Number(cycle), stage: { patrol: [] }, records: w.records, dw });
   const toolReads = [];
   const exec = async (name, input) => { const out = await base(name, input); toolReads.push({ name, input, out: String(out || '') }); return out; };
-  const res = await dw.openRouterToolLoop({ model: MODEL, system: w.system, user: w.user, toolset, exec,
+  const res = await dw.openRouterToolLoop({ cls: 'W9', model: MODEL, system: w.system, user: w.user, toolset, exec,
     maxToolCalls: 6, timeoutMs: 150000, answerLateToolCalls: 'No more reads for this question. Answer now, in words, from what you have read.', maxTokens: REASON ? 6000 : 2400, body: REASON ? { reasoning: { effort: 'medium' } } : { reasoning: { enabled: false } } });
   const name = String((w.system.match(/^You are ([^,.]+)/) || [])[1] || '').trim();
   const text = String(res.text || '').trim();

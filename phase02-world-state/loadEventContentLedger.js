@@ -153,7 +153,14 @@ var CONTENT_LEDGER_DSL_FIELDS = {
   asseason:     { kind: 'flag' },
   asplayed:     { kind: 'flag' },
   oaksplayed:   { kind: 'flag' },
-  clubplayed:   { kind: 'flag' }
+  clubplayed:   { kind: 'flag' },
+  // pipeline.125 (builder 2026-12-04: "lines follow the night"): what this pilot's nights airing this Cycle did,
+  // folded by loadUndockedFeed_ into S.undockedPilotNight. pilotpoints = Σ PointsDelta, pilotcredits = Σ
+  // CreditsDelta, pilotcontracts = nights flagged `contract`. A blank night nulls that field, so the term fails
+  // closed; a citizen not flying this Cycle reads null on all three.
+  pilotpoints:    { kind: 'num' },
+  pilotcredits:   { kind: 'num' },
+  pilotcontracts: { kind: 'num' }
 };
 
 /**
@@ -352,6 +359,10 @@ function loadUndockedFeed_(ctx) {
     points: {}, totals: {}, cycleTotals: {}, cycleUnread: {} };
   // engine.373 D1: cycleTotals[pop][TargetCycle] = that aired Cycle's PointsDelta total (the casino's house line on a
   // pilot's points); cycleUnread[pop][TargetCycle] = true when any night of it is not read yet. Order-free.
+  // pipeline.125: S.undockedPilotNight[pop] = { points, credits, contracts, nights } over this Cycle's airing rows
+  // (TargetCycle == cycle) — the pilotpoints / pilotcredits / pilotcontracts DSL fields. A blank night makes that
+  // field null for the Cycle (it stays null: a later read night does not revive it), so a line fails closed.
+  S.undockedPilotNight = {};
 
   var ss = ctx.ss;
   if (!ss) return;
@@ -368,11 +379,20 @@ function loadUndockedFeed_(ctx) {
   var cycle = Number(S.cycle || (ctx.config && ctx.config.cycleCount) || 0);
   if (!cycle) return;                       // no cycle -> cannot match -> fail closed
 
+  // pipeline.125: K = the first TargetCycle scored in game points (0 = off). Seeded by ensurePipeline125Config_
+  // before any Cycle write; absent or not a whole number >= 0 stops here by name (ADR-0015 §4), never a default.
+  var gameFromRaw = ctx.config ? ctx.config.undockedGamePointsFrom : undefined;
+  var gameFrom = Number(gameFromRaw);
+  if (gameFromRaw === '' || gameFromRaw == null || typeof gameFromRaw === 'boolean' ||
+      !isFinite(gameFrom) || gameFrom < 0 || Math.floor(gameFrom) !== gameFrom) {
+    throw new Error('pipeline.125: World_Config undockedGamePointsFrom missing or not a whole number >= 0 — ensurePipeline125Config_ did not run (ADR-0015)');
+  }
+
   var col = function (name) { return h.indexOf(name); };
   var iCycle = col('Cycle'), iHolder = col('Holder'), iEp = col('EpisodeId'),
       iCredits = col('CreditsDelta'), iPoints = col('PointsDelta'), iSystems = col('Systems'),
       iCombat = col('CombatEvents'), iMishap = col('MishapCount'),
-      iMag = col('Magnitude'), iFlags = col('Flags');
+      iMag = col('Magnitude'), iFlags = col('Flags'), iShare = col('PointsShare');
   var num = function (row, i) {
     if (i < 0) return null;
     var raw = row[i];
@@ -390,6 +410,10 @@ function loadUndockedFeed_(ctx) {
   };
 
   var boardHolder = {};
+  // pipeline.125 (builder 2026-12-04: ties "broken by credits, then first to reach the score"): the tab row index
+  // where the pilot's running PointsDelta total last strictly rose. Rows are in flight order on the tab, so an
+  // earlier row reached the score first. Read only by the K tiebreak below; same rule as scripts/undockedStandings.js.
+  var boardRise = {};
   for (var r = 1; r < data.length; r++) {
     var row = data[r];
     var target = Number(row[iTarget]);
@@ -400,6 +424,7 @@ function loadUndockedFeed_(ctx) {
       var airedPts = num(row, iPoints);
       S.undockedBoard.totals[pop] = (S.undockedBoard.totals[pop] || 0) + (aired === null ? 0 : aired);
       S.undockedBoard.points[pop] = (S.undockedBoard.points[pop] || 0) + (airedPts === null ? 0 : airedPts);
+      if (airedPts !== null && airedPts > 0) boardRise[pop] = r;
       if (iPoints >= 0) {
         var ct = S.undockedBoard.cycleTotals[pop] || (S.undockedBoard.cycleTotals[pop] = {});
         ct[target] = Math.round(((ct[target] || 0) + (airedPts === null ? 0 : airedPts)) * 100) / 100;
@@ -409,7 +434,7 @@ function loadUndockedFeed_(ctx) {
       if (bh) boardHolder[pop] = bh;
     }
     if (target !== cycle) continue;
-    S.undockedFeedEntries.push({
+    var feedEntry = {
       popId: pop,
       holder: iHolder >= 0 ? String(row[iHolder] || '').trim() : '',
       episodeId: iEp >= 0 ? String(row[iEp] || '').trim() : '',
@@ -423,23 +448,69 @@ function loadUndockedFeed_(ctx) {
       magnitude: num(row, iMag),
       systems: list(row, iSystems),
       flags: list(row, iFlags)
-    });
+    };
+    // pipeline.125: the night's share-scale points (the old board's score), kept beside a game-scale PointsDelta
+    // so a points over/under placed before K settles on the scale it was placed on. Only set when the tab has
+    // the column (a 13-column tab leaves the entry as it was); null = blank cell.
+    if (iShare >= 0) feedEntry.pointsShare = num(row, iShare);
+    S.undockedFeedEntries.push(feedEntry);
     // POPID index so a per-citizen check is O(1) inside the Phase-5 loop
     // rather than a scan per citizen across ~960 rows.
     S.undockedPilots[pop] = true;
+
+    // pipeline.125: the pilot's night fold. Several nights in one Cycle add up (the casino's Cycle-total fold).
+    var pn = S.undockedPilotNight[pop] ||
+      (S.undockedPilotNight[pop] = { points: 0, credits: 0, contracts: 0, nights: 0 });
+    pn.nights++;
+    var nightPts = num(row, iPoints), nightCr = num(row, iCredits);
+    pn.points = (pn.points === null || nightPts === null) ? null : Math.round((pn.points + nightPts) * 100) / 100;
+    pn.credits = (pn.credits === null || nightCr === null) ? null : Math.round((pn.credits + nightCr) * 100) / 100;
+    if (pn.contracts !== null) {
+      if (iFlags < 0 || row[iFlags] === '' || row[iFlags] == null) {
+        pn.contracts = null;
+      } else {
+        var nightFlags = feedEntry.flags;
+        for (var nf = 0; nf < nightFlags.length; nf++) {
+          if (nightFlags[nf].toLowerCase() === 'contract') pn.contracts++;
+        }
+      }
+    }
   }
 
   var boardPops = Object.keys(S.undockedBoard.totals).sort();
-  for (var bp = 0; bp < boardPops.length; bp++) {
-    var bpop = boardPops[bp];
-    var bpts = S.undockedBoard.points[bpop], bt = S.undockedBoard.totals[bpop];
-    // POPIDs run ascending, so a strict "better" keeps the lower POPID on a full tie.
-    if (S.undockedBoard.leaderPoints === null || bpts > S.undockedBoard.leaderPoints ||
-        (bpts === S.undockedBoard.leaderPoints && bt > S.undockedBoard.leaderCredits)) {
-      S.undockedBoard.leaderPopId = bpop;
-      S.undockedBoard.leaderHolder = boardHolder[bpop] || '';
-      S.undockedBoard.leaderPoints = bpts;
-      S.undockedBoard.leaderCredits = bt;
+  if (!(gameFrom > 0 && cycle >= gameFrom)) {
+    for (var bp = 0; bp < boardPops.length; bp++) {
+      var bpop = boardPops[bp];
+      var bpts = S.undockedBoard.points[bpop], bt = S.undockedBoard.totals[bpop];
+      // POPIDs run ascending, so a strict "better" keeps the lower POPID on a full tie.
+      if (S.undockedBoard.leaderPoints === null || bpts > S.undockedBoard.leaderPoints ||
+          (bpts === S.undockedBoard.leaderPoints && bt > S.undockedBoard.leaderCredits)) {
+        S.undockedBoard.leaderPopId = bpop;
+        S.undockedBoard.leaderHolder = boardHolder[bpop] || '';
+        S.undockedBoard.leaderPoints = bpts;
+        S.undockedBoard.leaderCredits = bt;
+      }
+    }
+  } else {
+    // pipeline.125 (K on, this Cycle >= K): Σ PointsDelta, then Σ CreditsDelta, then first to reach the score
+    // (the earlier tab row where the running total last rose; a pilot with no game points has none and goes
+    // last), then POPID ascending. Same rule, same sums, as scripts/undockedStandings.js.
+    var riseOf = function (p) {
+      return (S.undockedBoard.points[p] > 0 && boardRise[p] != null) ? boardRise[p] : Infinity;
+    };
+    var leadRise = Infinity;
+    for (var gp = 0; gp < boardPops.length; gp++) {
+      var gpop = boardPops[gp];
+      var gpts = S.undockedBoard.points[gpop], gt = S.undockedBoard.totals[gpop], grise = riseOf(gpop);
+      var lp = S.undockedBoard.leaderPoints, lc = S.undockedBoard.leaderCredits;
+      // POPIDs run ascending, so a strict "better" keeps the lower POPID on a full tie.
+      if (lp === null || gpts > lp || (gpts === lp && (gt > lc || (gt === lc && grise < leadRise)))) {
+        S.undockedBoard.leaderPopId = gpop;
+        S.undockedBoard.leaderHolder = boardHolder[gpop] || '';
+        S.undockedBoard.leaderPoints = gpts;
+        S.undockedBoard.leaderCredits = gt;
+        leadRise = grise;
+      }
     }
   }
 

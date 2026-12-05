@@ -65,7 +65,7 @@ var UNDOCKED_DRAW_HEADERS = [
   'TargetCycle', 'DrawCycle', 'Seed', 'Slot', 'POPID', 'Name', 'BirthYear',
   'Neighborhood', 'Role', 'Employer'
 ];
-var UNDOCKED_CAST_N = 3;
+// pipeline.125: the cast size is World_Config undockedCastN (read in undockedDrawCast_); the alternates stay 3.
 var UNDOCKED_ALT_N = 3;
 var UNDOCKED_MIN_AGE = 18;
 var CASINO_PILOT_EVENT_RE = /^c(\d+):(POP-\d+)$/i;
@@ -253,7 +253,8 @@ function casinoNightNoneReason_(feed) {
   return 'no-winner';
 }
 
-function casinoResolveUndocked_(wager, feed, cycle) {
+// gamePointsFrom (pipeline.125, optional) = World_Config undockedGamePointsFrom, K; absent or 0 = off.
+function casinoResolveUndocked_(wager, feed, cycle, gamePointsFrom) {
   var market = String(wager.marketId || '');
   var ev = String(wager.eventId || '').trim();
   var m, gate;
@@ -284,11 +285,31 @@ function casinoResolveUndocked_(wager, feed, cycle) {
       // house line on the slip. Any night not read yet voids (never settled early); exactly on the line pushes.
       var ou = casinoParseOverUnder_(wager.side);
       if (!ou) return { status: CASINO_ST.VOID_GATE, reason: 'unknown' };
-      for (i = 0; i < rows.length; i++) {
-        if (rows[i].pointsDelta == null || rows[i].pointsDelta === '') return { status: CASINO_ST.VOID_GATE, reason: 'points-unread', eventId: ev };
-        n = Number(rows[i].pointsDelta);
-        if (isNaN(n)) return { status: CASINO_ST.VOID_GATE, reason: 'points-unread', eventId: ev };
-        sum += n;
+      var gameFrom = Number(gamePointsFrom) || 0;
+      var placed = Number(wager.cyclePlaced) || 0;
+      if (gameFrom > 0 && placed > 0 && placed < gameFrom) {
+        // pipeline.125 (builder 2026-12-04: settle the straddling slips "on the old scale (that week's slips decided
+        // as placed; the next week's line on the new scale)"; agy B1): a slip placed before K was lined on the share
+        // board. The slip's rows are its event Cycle's (the gate above held cycle == target). From K on PointsDelta
+        // is game points, so only PointsShare can settle it — a blank share voids, never a game-scale fallback.
+        // Before K, PointsDelta is the share score unless the back-score moved it to PointsShare.
+        var slipTarget = Number(m[1]);
+        for (i = 0; i < rows.length; i++) {
+          var shareV = rows[i].pointsShare;
+          var shareBlank = shareV == null || shareV === '';
+          var ouV = slipTarget >= gameFrom ? shareV : (shareBlank ? rows[i].pointsDelta : shareV);
+          if (ouV == null || ouV === '') return { status: CASINO_ST.VOID_GATE, reason: 'points-unread', eventId: ev };
+          n = Number(ouV);
+          if (isNaN(n)) return { status: CASINO_ST.VOID_GATE, reason: 'points-unread', eventId: ev };
+          sum += n;
+        }
+      } else {
+        for (i = 0; i < rows.length; i++) {
+          if (rows[i].pointsDelta == null || rows[i].pointsDelta === '') return { status: CASINO_ST.VOID_GATE, reason: 'points-unread', eventId: ev };
+          n = Number(rows[i].pointsDelta);
+          if (isNaN(n)) return { status: CASINO_ST.VOID_GATE, reason: 'points-unread', eventId: ev };
+          sum += n;
+        }
       }
       sum = Math.round(sum * 100) / 100;
       if (sum === ou.line) return { status: CASINO_ST.VOID_GATE, reason: 'even', eventId: ev };
@@ -358,7 +379,7 @@ function casinoResolve_(wager, feeds, cycle) {
   if (wager.status && wager.status !== CASINO_ST.OPEN) {
     return { status: wager.status, alreadySettled: true };
   }
-  if (wager.marketFamily === 'undocked') return casinoResolveUndocked_(wager, feeds.undocked || [], cycle);
+  if (wager.marketFamily === 'undocked') return casinoResolveUndocked_(wager, feeds.undocked || [], cycle, feeds.gamePointsFrom);
   if (wager.marketFamily === 'sports') return casinoResolveSports_(wager, feeds.sports || []);
   return { status: CASINO_ST.VOID_GATE, reason: 'unknown' };
 }
@@ -747,7 +768,15 @@ function undockedDrawCast_(ctx, cycle) {
   }
   var iP = li('POPID');
   pool.sort(function (a, b) { return String(a[iP]).localeCompare(String(b[iP])); });
-  var want = UNDOCKED_CAST_N + UNDOCKED_ALT_N;
+  // pipeline.125 (builder 2026-12-04: "bigger cast, chance repeats"): the cast is World_Config undockedCastN, seeded
+  // at the 3 the code carried (ensurePipeline125Config_). Absent or not a whole number 1–12 stops by name (ADR-0015 §4).
+  var castRaw = ctx.config ? ctx.config.undockedCastN : undefined;
+  var castN = Number(castRaw);
+  if (castRaw === '' || castRaw == null || typeof castRaw === 'boolean' ||
+      !isFinite(castN) || castN < 1 || castN > 12 || Math.floor(castN) !== castN) {
+    throw new Error('pipeline.125: World_Config undockedCastN missing or not a whole number 1–12 — ensurePipeline125Config_ did not run (ADR-0015)');
+  }
+  var want = castN + UNDOCKED_ALT_N;
   if (pool.length < want) {
     Logger.log('undockedDrawCast_: only ' + pool.length + ' eligible — no draw');
     results.skipped = true;
@@ -765,7 +794,7 @@ function undockedDrawCast_(ctx, cycle) {
       iRole = li('RoleType'), iEmp = li('EmployerBizId');
   for (k = 0; k < want; k++) {
     row = pool[k];
-    var slot = k < UNDOCKED_CAST_N ? 'cast-' + (k + 1) : 'alt-' + (k - UNDOCKED_CAST_N + 1);
+    var slot = k < castN ? 'cast-' + (k + 1) : 'alt-' + (k - castN + 1);
     var pid = String(row[iP] || '').trim().toUpperCase();
     var name = ((iF >= 0 ? row[iF] : '') + ' ' + (iL >= 0 ? row[iL] : '')).replace(/\s+/g, ' ').trim();
     var arr = [
@@ -776,7 +805,7 @@ function undockedDrawCast_(ctx, cycle) {
     if (typeof queueAppendIntent_ === 'function') {
       queueAppendIntent_(ctx, UNDOCKED_DRAW_TAB, arr, 'undocked draw ' + slot, 'undocked', 100);
     }
-    if (k < UNDOCKED_CAST_N) {
+    if (k < castN) {
       S.undockedNextCast.push({ popId: pid, name: name, slot: slot, targetCycle: target });
     }
     results.drawn++;
@@ -873,9 +902,18 @@ function processCasinoLedger_(ctx, cycle) {
   }
 
   var S = ctx.summary || (ctx.summary = {});
+  // pipeline.125: K (World_Config undockedGamePointsFrom; 0 = off) — a points over/under placed before K settles on
+  // the share scale. Absent or not a whole number >= 0 stops by name (ADR-0015 §4).
+  var gameFromRaw = ctx.config ? ctx.config.undockedGamePointsFrom : undefined;
+  var gameFromN = Number(gameFromRaw);
+  if (gameFromRaw === '' || gameFromRaw == null || typeof gameFromRaw === 'boolean' ||
+      !isFinite(gameFromN) || gameFromN < 0 || Math.floor(gameFromN) !== gameFromN) {
+    throw new Error('pipeline.125: World_Config undockedGamePointsFrom missing or not a whole number >= 0 — ensurePipeline125Config_ did not run (ADR-0015)');
+  }
   var feeds = {
     undocked: S.undockedFeedEntries || [],
-    sports: S.sportsFeedEntries || []
+    sports: S.sportsFeedEntries || [],
+    gamePointsFrom: gameFromN
   };
   var pilots = S.undockedPilots || {};
   var upcoming = casinoUpcoming_(S, cycle);

@@ -304,6 +304,9 @@ INIT-008, INIT-013: Status proposed, ImplementationPhase `stalled` (C117 Sunday 
 ### G-EC99 — interview answers fail the format check on the field name, 2026-12-04 [mechanical] [fixed 12-04, infrastructure.21]
 - 24 of 104 C115–C118 interview packets carry `contract-invalid: … answer must be quote|abstain` (23) or the 80-word cap: the model writes its words into `answer` instead of setting `answer` to "quote" and the words beside it. Tanya Cruz live C118: 4 of 4 lost — to the 80-word rule on correct envelopes, not the field slip (diagnosis 12-04). The field slip on V4.1 (dry run 12-04: 1 of 4, Paulson). Validator `newsroomInterviewContract.js`; prompt `citizenVoice.js` non-woke branch. research-build, infrastructure.21 dry run.
 
+### G-EC101 — a fire that checkpoints and resumes writes its later life lines with no name or neighborhood, 2026-12-04 [mechanical] [open → engine.95]
+- pipeline.125 E1 bench, Leg A (`output/engine-sheet/2026-12-04-p125-review/bench/logs/compareA.out`, snaps `control-1` vs `cand-1`): the stage-99 control fire checkpointed at the commit boundary (`Phase10-Checkpoint`, 200 s elapsed) and resumed; the candidate fire did not. Both wrote the same 1,484 LifeHistory_Log rows — same POPID, tag, text, cycle — but 176 of the control's rows (new-row index 1050 → 1483, every tag family) carry a blank `Name` and 181 a blank `Neighborhood`; the candidate has 0. So the resumed half of a checkpointed fire drops the two columns. Live C118 did not checkpoint (208 s); a live fire that does would write its later life lines unnamed. engine-sheet, found 12-04 night; not pipeline.125's cut.
+
 ## LEG: /city-hall (G-R)
 
 - G-R (AUTO): sanity-read FAIL-SCOPED — INIT-006, INIT-009, INIT-012, INIT-014, INIT-015 excluded from the write, rest applied — see output/cron-civic/gate_c118.json
@@ -313,3 +316,6 @@ INIT-008, INIT-013: Status proposed, ImplementationPhase `stalled` (C117 Sunday 
 
 ### G-EC-p125a — the weekly UNDOCKED digest's usage label prints the desk key [mechanical] [open]
 `phase07-evening-media/mediaRoomIntake.js:577-584` `describeUsageContext_` labels only desk `undocked` as "an UNDOCKED show segment"; the weekly digest's `undocked-digest` prints "a Bay Tribune undocked-digest desk piece" in a pilot's life record. Found by pipeline.125's review (F25); left out of its engine cut (agy B6). One-string fix in the next engine cut that touches phase07.
+
+### G-EC100 — the reporter-morning cap check counts reasoning as reply, 2026-12-04 [mechanical] [open]
+`scripts/cron-desk-run.js:1564-1567` `angleCapHit` flags CAP HIT when `completion >= maxTokens`; OpenRouter's `completion_tokens` include reasoning tokens, so a reasoning seat model on the 4 no-seat-file mornings (`citizenVoice --seat-file`, `REPORTER_WAKE`) whose reply stopped on its own (`finish: stop`) reads as cut. The `finish === 'length'` half is right. Found by agy's infrastructure.21 Task 2 review (F3); not in that row's scope (W3). The 4 seats move to seat files in pipeline.126.

@@ -332,8 +332,8 @@ async function draftOpenRouter(facts, ledgerProfile) {
 
   const r = await fetch('https://openrouter.ai/api/v1/chat/completions', {
     method: 'POST',
-    headers: { Authorization: 'Bearer ' + process.env.OPENROUTER_API_KEY, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ model: MODEL, messages: [{ role: 'user', content: prompt }], temperature: 0.7 })
+    headers: { Authorization: 'Bearer ' + require('../lib/orKey').keyFor('W9'), 'Content-Type': 'application/json' },
+    body: JSON.stringify({ user: require('../lib/orKey').tagFor('W9'), model: MODEL, messages: [{ role: 'user', content: prompt }], temperature: 0.7 })
   });
   if (!r.ok) throw new Error('openrouter ' + r.status + ' ' + (await r.text()).slice(0, 200));
   const body = await r.json();

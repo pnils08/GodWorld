@@ -709,6 +709,9 @@ function selectUsedToolLines(draftText, candidates, packet) {
       const name = (text.match(/UNDOCKED:\s+([A-Z][^—;]+?)\s+—/) || [])[1];
       if (!cycle || !name) continue;
       const credits = (text.match(/— credits (unsettled|[+-]?\d+(?:\.\d+)?);/) || [])[1];
+      // pipeline.125 (F10, before S3 — the board ranks game points from C120): a sentence that cites the night's
+      // points attaches the history fact the way credits does ("points unsettled" carries no number, so never matches)
+      const points = (text.match(/; points ([+-]?\d+(?:\.\d+)?);/) || [])[1];
       const combat = (text.match(/; combat ([+-]?\d+(?:\.\d+)?);/) || [])[1];
       const mishaps = (text.match(/; mishaps ([+-]?\d+(?:\.\d+)?)\./) || [])[1];
       const systems = ((text.match(/; systems ([^;]+); combat/) || [])[1] || '')
@@ -716,7 +719,7 @@ function selectUsedToolLines(draftText, candidates, packet) {
       const hit = units.some(u => {
         const low = u.toLowerCase();
         if (!low.includes(name.toLowerCase()) || !new RegExp('\\b(?:c' + cycle + '|cycle\\s+' + cycle + ')\\b', 'i').test(u)) return false;
-        return historyFieldUsed(u, 'credits?', credits) ||
+        return historyFieldUsed(u, 'credits?', credits) || historyFieldUsed(u, 'points?', points) ||
           historyFieldUsed(u, 'combat', combat) || historyFieldUsed(u, 'mishaps?', mishaps) ||
           systems.some(s => low.includes(s));
       });

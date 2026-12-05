@@ -247,6 +247,17 @@ for (const desk of ['undocked', 'undocked-digest']) {
     'zero combat or mishaps cannot validate a wrong credits claim');
   assert.deepStrictEqual(p.selectUsedToolLines('In Cycle 997, TEST-ONLY Pilot earned 42 credits.', [prior], niaW3), [],
     'a result from the wrong earlier Cycle cannot validate a claim');
+  // pipeline.125 (F10): the history line carries the night's points (undockedHistory.js), and a sentence citing them
+  // attaches the fact the way credits does
+  const priorPts = { text: 'C998 UNDOCKED: TEST-ONLY Pilot — credits 0; points 16.53; systems test_system; combat 0; mishaps 0.',
+    src: 'tool:undocked_history:feed/c998.json#TEST-ONLY-points' };
+  assert.deepStrictEqual(p.selectUsedToolLines('In Cycle 998, TEST-ONLY Pilot scored 16.53 points.', [priorPts], niaW3), [priorPts]);
+  assert.deepStrictEqual(p.selectUsedToolLines('In Cycle 998, TEST-ONLY Pilot scored 17 points.', [priorPts], niaW3), [],
+    'a wrong points figure cannot validate a claim');
+  const unsettled = { text: 'C998 UNDOCKED: TEST-ONLY Pilot — credits 0; points unsettled; systems test_system; combat 0; mishaps 0.',
+    src: 'tool:undocked_history:feed/c998.json#TEST-ONLY-unsettled' };
+  assert.deepStrictEqual(p.selectUsedToolLines('In Cycle 998, TEST-ONLY Pilot scored 0 points.', [unsettled], niaW3), [],
+    'unsettled points carry no number to match');
 }
 
 const trackerSourceBriefW3 = JSON.parse(JSON.stringify(sourceBriefW3));

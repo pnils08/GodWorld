@@ -111,7 +111,7 @@ Haiku-era means per 20-min night: 197,217 in (uncached), 8,132 out, 66.5 logged 
 | Contract score | google/gemini-3.7-flash | $0.0007 | `…_openai-gpt-6-luna.wake.json` `contractScore.costUsd` |
 | Rhea gate | google/gemini-3.7-flash | $0.0147 | `…_openai-gpt-6-luna.rhea.json` `apiCostUsd` |
 | Angle (W1) | openai/gpt-6-luna | not on disk | `…_angle.json` carries no usage |
-| Interview (W2) | meta-llama/llama-4-maverick, maxTokens 420, 1 quote | not on disk | `…_asks.json` |
+| Interview (W2) | deepseek-v4-flash (the citizen woken as themselves; `citizenVoice.js:358`), 340 tokens — agy C2, 1 quote | not on disk | `…_asks.json` |
 
 Measured: **$0.0181 per filed piece**. Five daily + one weekly a week (crontab 30-32, 62-64) = $0.109/week ≈ **1.55¢ a night**, plus the unmeasured angle and interview. One daily piece covers every un-recapped night (`cron-desk-run.js:3665`; `recaps.json` 11-27: 3 episodes in one piece), so more pilots a night do not add pieces.
 
@@ -187,9 +187,9 @@ Shape of game points (from the before-reads' `earned_at` stamps, `output/spacemo
 
 | Effect on a citizen | Code | Live evidence | State |
 |---|---|---|---|
-| Pilot's LifeHistory: show-only pool, generic `Reputation` pilot lines | `generateCitizensEvents.js:4261-4277`; rows `undockedEclPool.js:44-53` | `output/beats/LifeHistory_Log.jsonl` C118: 7 pilot lines; C117 (`prev/`): 5 | live; **disconnected from the night** (F5, F6) |
+| Pilot's LifeHistory: show-only pool, generic `Reputation` pilot lines | `generateCitizensEvents.js:4261-4277`; rows `undockedEclPool.js:44-53` | `output/beats/LifeHistory_Log.jsonl` C118: 6 pilot li (C117: 1; agy C1) — was 7 pilot lines; C117 (`prev/`): 5 | live; **disconnected from the night** (F5, F6) |
 | Pilot's dials from those lines | `citizenDialMap.js:87` | `beats/Dial_Moves.jsonl` C118: Okonkwo integrity +4.5, sociability +2.83 "(Reputation)" | live; moves on generic lines, not on the night |
-| Audience lines for everyone else (watch / argue / lottery / wager, $PILOT / $LEADER) | `generateCitizensEvents.js:4126`, `:4470-4495`; dial `citizenDialMap.js:245` | C118: 127 `Undocked-Audience` lines; fandom moves "(Undocked-Audience)" | live; wager lines are not bets (0 Casino_Ledger rows behind them) |
+| Audience lines for everyone else (watch / argue / lottery / wager, $PILOT / $LEADER) | `generateCitizensEvents.js:4126`, `:4470-4495`; dial `citizenDialMap.js:245` | C118: 62 `Undocked-Audience` (C117: 65; agy C1 — was 127, the two Cycles summed) lines; fandom moves "(Undocked-Audience)" | live; wager lines are not bets (0 Casino_Ledger rows behind them) |
 | Bets: bettors' money and life lines | `casinoLedgerEngine.js:256-343`, `:1209-1256` | `beats/Casino_Ledger.jsonl`: undocked slips C107–C118 settled win/loss/void; 9 `credits_sign` + 3 mishap + 3 night_winner open from C118; 0 `points_ou` yet | live; pilots never bet on the show (`:441`, `:1187`) |
 | Pilot's money, income, tier, fame, status | none — no ledger column reads CreditsDelta or PointsDelta | grep: only loader, casino, standings, Nia | **absent** (design question, §8) |
 | Pilot's page (Supermemory, type show) | `cron-undocked-run.js:283-317` | log 12-04 "104 on record" | live |
@@ -237,7 +237,7 @@ Tag: **[pre]** pre-existing · **[gp]** caused by moving to game points · **[sp
 | F15 | gp | Open `points_ou` slips across the switch | `:282-295`; first slips placed C119 (DEPLOY_HISTORY stage 99) | line 42.5 on share scale vs game totals 5–30 a pilot-Cycle (§4 table) → every "under" wins at C120 |
 | F16 | gp | Ties at the top; CyclesLed replayed | `undockedStandings.js:109-133` | five at 30; Okafor leads on 18 credits; Kimball-Ostrow's 3 led weeks re-computed |
 | F17 | gp | Daily settle never converts share nights | `undockedEpisodeAdapter.js:917-919` | flip the adapter only → old 34 nights stay share, new nights game: a mixed board |
-| F18 | gp | Back-score is a 34-cell tab write + 18 account reads | `:971-1041`, `:1048-1063` | needs the builder's go for the many-row write |
+| F18 | gp | Back-score is a 34-cell tab write + 38 account reads (distinct archived sessions, ~152 s; agy C5) | `:971-1041`, `:1048-1063` | needs the builder's go for the many-row write |
 | F19 | gp | Brief and Nia's copy state the share rule | `undockedMissionBrief.js:63`; `SEAT.md:7`; bag `:20` | pilots chase partial progress that no longer scores; Nia explains a rule the board no longer uses |
 | F20 | gp | Game points are front-loaded | progress before-reads (`earned_at`) | a newcomer's first night (15–20) outscores a returning guest who already holds the cheap unlocks — collides with "repeat guests" |
 | F21 | spend | More pilots a night with cast 3 = the same 3 fly every night | `pickPilot` `cron-undocked-run.js:146-165`; `UNDOCKED_CAST_N` `casinoLedgerEngine.js:68` | 3 a night × 7 = 21 flights = 7 each; no new citizens |
@@ -303,9 +303,9 @@ All three ruled elements in each mix: longer nights (window), more pilots (loop)
 4. **Should a tie at the top be broken by credits?** Under game points, ties are common (scores move in 5s and 10s); credits — often 0 — then the citizen number decide the leader and the night's winning slip.
 5. **Repeat guests: how chosen, how many?** Today any past pilot has about an 11% chance a week of landing in the cast by luck. A set repeat seat could go to the board's leader, a random past pilot, or someone else — and under game points a returning pilot scores less than a newcomer (the easy achievements are already theirs). Which?
 6. **More pilots, or more citizens?** Two or three pilots a night with a cast of three puts the same three citizens in the chair every night. Grow the weekly cast (and the guaranteed wakes, now three a week) so more citizens fly?
-7. **How long is a night?** Every night now runs the full 20 minutes; the pilot never stops early. Which length — and should the show say "about two nights" for a pilot's run if they fly more?
-8. **Should a big night look big?** The show's 1–5 size score ignores points: a 20-point night and a 0-point night score the same.
-9. **Nia's piece on the pilot's record.** The weekly digest credit reads "a Bay Tribune undocked-digest desk piece" in a pilot's life; keep the paper's wording, or call it the show?
+7. **How long is a night?** Every night now runs the full 20 minutes; the pilot never stops early. Which length? (The brief's and Nia's "about two nights" is fixed to match whatever is picked — not a question; agy C6.)
+8. ~~Should a big night look big?~~ Dropped (agy C6): the size score moves nothing in the engine or Nia's normal path; it is wired or retired with Q1.
+9. ~~Nia's piece on the pilot's record~~ Dropped (agy C6): a bug, F25 — the label code already says "an UNDOCKED show segment" for `undocked`, it misses `undocked-digest`. Fixed in the build.
 
 ---
 
@@ -429,3 +429,22 @@ Generated by `node` over `output/spacemolt-show/episodes/*.json` and their `.log
 | deepseek/deepseek-v4-flash-0731 | 1 | 50436 | 31734 | 0.0136 | 0.0136 | 64 |
 | anthropic/claude-haiku-5.5 | 34 | 6705376 | 276498 | 0.8088 | 0.0238 | 2260 |
 | **all** | 105 | 29114425 | 510470 | 4.0095 | 0.0382 | 4022 |
+
+
+---
+
+## agy review folded (2026-12-04, es)
+
+`output/antigravity/2026-12-04-review-p125-undocked.md` — SOUND-WITH-CORRECTIONS, 7 findings, each checked at the line by es; all real.
+
+| # | Finding | es check | Taken |
+|---|---|---|---|
+| C1 | C118 LifeHistory counts were C117+C118 | `LifeHistory_Log.jsonl`: aud C117 65 / C118 62; pilot C117 1 / C118 6 | §5 rows corrected |
+| C2 | W2 interview model is not Llama 4 Maverick | `cron-desk-run.js:556-560`: a seat-file reporter's W2 sets `ownWake`; `citizenVoice.js:271-272,358`: the interviewed citizen is woken and voiced on `DEFAULT_MODEL` (`:120`, deepseek v4 flash), 340 tokens (`:210`). agy's mechanism wording ("Nia's interview") loose; conclusion holds | §3 W2 row reads deepseek-v4-flash, 340 |
+| C3 | Rhea's gate also reads `undockedHistory` | `cron-rhea-gate.js:459-461`, `:135-137` | F10 widened: points missing from history blinds Rhea too |
+| C4 | Celeste's Trends slice reads audience rows; Magnitude has non-engine readers | `buildTrendsSlice.js:168-175` read | §5 adds Trends; Magnitude readers noted with Q1 |
+| C5 | Back-score reads 38 accounts, not 18 | `undockedEpisodeAdapter.js:1048-1063`; 38 distinct sessions in `staged/archive` (104 files) | F18 corrected |
+| C6 | Q7 second clause, Q8, Q9 are not builder calls | `mediaRoomIntake.js:577-584` (F25 is a string miss); copy-truth; Magnitude unread | §8 trimmed to Q1–Q7 (Q7 length only) |
+| C7 | Caching inferred, not wire-measured; denominators | read; agy's reading right | U1 reads "inferred from code + uncached token count" |
+
+Review closed (one review, no re-review needed — corrections are factual, no design change).

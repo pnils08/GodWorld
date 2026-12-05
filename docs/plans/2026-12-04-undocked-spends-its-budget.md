@@ -28,7 +28,7 @@ pointers:
 | 1 | Read: what a night spends and where (pilot model, tokens in/out, thinking, night length, pilots a night, Nia's model), real prices for each option off the live price list | es | not started — after C119 (Sun 2026-12-06) |
 | 2 | Options put to the builder, each with its price a night and what a night would look like | builder | waits on 1 |
 | 3 | Carried from pipeline.113's open calls: which number the board ranks by; a longer night or more nights in the chair; points in a pilot's life lines and the bets | builder | board and night shape ruled 2026-12-04 (below); life lines and bets wait on the deep review |
-| 1a | Deep review (builder 2026-12-04): the show end to end — draw, flight, board, sidecars, Nia, and where a night lands in the sim (life lines, bets, dials, usage) — so the sim knows how to absorb it. Opus agent's read, then one agy review | es | in progress |
+| 1a | Deep review (builder 2026-12-04) — done: `output/engine-sheet/2026-12-04-p125-review/review.md`, agy folded.: the show end to end — draw, flight, board, sidecars, Nia, and where a night lands in the sim (life lines, bets, dials, usage) — so the sim knows how to absorb it. Opus agent's read, then one agy review | es | done |
 | 4 | Build his pick; one agy review; read the first nights against the budget | es | waits on 2 |
 
 ## Builder rulings (2026-12-04, verbatim)
@@ -41,7 +41,18 @@ pointers:
 1. A week of nights runs inside $7–8 a month, read off the sidecars and the provider's bill.
 2. The change he picked is visible in the episodes (named at build).
 
+## Reviews reconciled
+
+| Review | Lane | Pointer | Result |
+|---|---|---|---|
+| Whole-show deep review | agy | `output/antigravity/2026-12-04-review-p125-undocked.md` | SOUND-WITH-CORRECTIONS — 7 findings checked at the line, all real, folded into the review (§agy review folded) |
+
+## Sequencing (es, 2026-12-04)
+
+- The board moves to game points only after the C119 points over/under slips settle at C120 (F15) — no slip crosses the switch.
+
 ## Changelog
 
+- 2026-12-04 (engine-sheet) — Deep review done (26 faults; cost 2.6–11.8¢ a pilot-night; Mix A 2 × 20 min fits even at the ceiling); agy 7 of 7 confirmed and folded; builder questions trimmed to seven.
 - 2026-12-04 (engine-sheet) — Builder ruled the board (game points, after a deep review) and the spend (longer nights, more pilots a night, the draw open to new and repeat guests). Task 1a, the deep review, out to an Opus agent; Task 1 folds into it. Started before C119 on his answers.
 - 2026-12-04 (engine-sheet) — Opened on the builder's budget ruling; pipeline.113 closed (its owed read done). Plan after C119.

@@ -21,7 +21,9 @@ const E = require('../phase05-citizens/casinoLedgerEngine.js');
 // engine.350: the settle reads the bet-size bars through the dial map's own World_Config reader
 const DM = require('../utilities/citizenDialMap.js');
 global.pressureBar_ = DM.pressureBar_;
-const BET_BARS = { dialBetMediumPct: 10, dialBetLargePct: 20, dialSetbackLossPct: 5 };
+const BET_BARS = { dialBetMediumPct: 10, dialBetLargePct: 20, dialSetbackLossPct: 5,
+  // pipeline.125: the three UNDOCKED dials ensurePipeline125Config_ seeds at today's values
+  undockedCastN: 3, undockedGamePointsFrom: 0, undockedPilotLinesFromNight: 0 };
 // every fixture ctx carries the bars the pre-Cycle contract seeds on live (a ctx without them throws, by design)
 function runCasino_(ctx, cycle) { ctx.config = Object.assign({}, BET_BARS, ctx.config || {}); return E.processCasinoLedger_(ctx, cycle); }
 
@@ -232,7 +234,8 @@ const drawCtx = {
   ledger: { headers: drawHeaders, rows: drawRows.map(function (r) { return r.slice(); }), dirty: false },
   ss: { getSheetByName: function (n) { return n === 'Undocked_Draw' ? sheet([E.UNDOCKED_DRAW_HEADERS.slice()]) : null; } },
   rng: seq([0.11, 0.5, 0.25, 0.9, 0.1, 0.3, 0.7]),
-  summary: {}
+  summary: {},
+  config: { undockedCastN: 3 }
 };
 const dr = E.undockedDrawCast_(drawCtx, 105);
 const drawAppends = (drawCtx._appends || []).filter(function (a) { return a.tab === 'Undocked_Draw'; });
@@ -252,7 +255,7 @@ check('destination elsewhere without a return still reads away',
   E.undockedEligible_(drawRow('POP-00014', { MigrationDestination: 'Reno', MigratedCycle: 100 }), drawLi, 2042) === false);
 
 const drawCtx2 = {
-  ledger: drawCtx.ledger, rng: seq([0.11, 0.5, 0.25, 0.9, 0.1, 0.3, 0.7]), summary: {},
+  ledger: drawCtx.ledger, rng: seq([0.11, 0.5, 0.25, 0.9, 0.1, 0.3, 0.7]), summary: {}, config: { undockedCastN: 3 },
   ss: { getSheetByName: function (n) { return n === 'Undocked_Draw' ? sheet([E.UNDOCKED_DRAW_HEADERS.slice()]) : null; } }
 };
 E.undockedDrawCast_(drawCtx2, 105);
@@ -612,6 +615,36 @@ check('issued slip settles at posted odds, not new market odds', settledPricing.
   const ptSlip = (ptCtx._appends || []).filter(function (a) { return a.tab === 'Casino_Ledger' && a.row[0] !== 'HOUSE'; }).map(function (a) { return a.row; })[0] || [];
   check('373 points: placed at the house line', ptSlip[headers.indexOf('MarketId')] === 'points_ou' && ptSlip[headers.indexOf('Side')] === 'over:38.5' && ptSlip[headers.indexOf('Odds')] === 1.83, JSON.stringify(ptSlip));
   check('373 points: the bettor\'s line names the pilot and the line', /\[Casino-Bet\] put \$\d+ at the window on Dana Ruiz to score over 38\.5 points on UNDOCKED$/.test(String(ptRow[6])), String(ptRow[6]));
+})();
+
+// pipeline.125 E1: the cast from World_Config, a missing dial stops by name, the straddle settles on the scale it was placed on
+(function () {
+  const c6 = {
+    ledger: { headers: drawHeaders, rows: drawRows.map(function (r) { return r.slice(); }).concat([drawRow('POP-00020')]), dirty: false },
+    ss: { getSheetByName: function (n) { return n === 'Undocked_Draw' ? sheet([E.UNDOCKED_DRAW_HEADERS.slice()]) : null; } },
+    rng: seq([0.11, 0.5, 0.25, 0.9, 0.1, 0.3, 0.7, 0.2, 0.6, 0.4, 0.8]), summary: {}, config: { undockedCastN: 6 }
+  };
+  E.undockedDrawCast_(c6, 105);
+  const slots6 = (c6._appends || []).filter(function (a) { return a.tab === 'Undocked_Draw'; }).map(function (a) { return a.row[3]; });
+  // nine eligible (the fixture's eight + POP-00020) fill six cast and three alternates; fewer than nine draws nothing (as before)
+  check('125 cast 6: cast-1..6 then alt-1..3', slots6.join() === 'cast-1,cast-2,cast-3,cast-4,cast-5,cast-6,alt-1,alt-2,alt-3', slots6.join());
+  check('125 cast 6: six on S', c6.summary.undockedNextCast.length === 6, String(c6.summary.undockedNextCast && c6.summary.undockedNextCast.length));
+  let threw = '';
+  try {
+    E.undockedDrawCast_({ ledger: c6.ledger, ss: c6.ss, rng: seq([0.1]), summary: {}, config: {} }, 105);
+  } catch (e) { threw = String(e && e.message); }
+  check('125 missing undockedCastN stops by name', /undockedCastN/.test(threw), threw);
+
+  // a points over/under on a K-1 slip: share 3.2 under 8.5 wins; the game score 14.5 would lose
+  function slipRes(placed, share, feedsK) {
+    const f = [{ popId: 'POP-00099', episodeId: 'k1', pointsDelta: 14.5, pointsShare: share }];
+    return E.casinoResolve_({ status: 'open', marketFamily: 'undocked', marketId: 'points_ou', eventId: 'c119:POP-00099',
+      side: 'under:8.5', cyclePlaced: placed }, { undocked: f, gamePointsFrom: feedsK }, 119).status;
+  }
+  check('125 straddle: placed before K settles on the share', slipRes(118, 3.2, 119) === E.CASINO_ST.WIN);
+  check('125 straddle: blank share voids, never the game score', slipRes(118, '', 119) === E.CASINO_ST.VOID_GATE);
+  check('125 placed at K settles on the game score', slipRes(119, 3.2, 119) === E.CASINO_ST.LOSS);
+  check('125 K off settles on PointsDelta as before', slipRes(118, 3.2, 0) === E.CASINO_ST.LOSS);
 })();
 
 if (failed) { console.error(failed + ' failed'); process.exit(1); }

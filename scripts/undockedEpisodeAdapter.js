@@ -1262,7 +1262,7 @@ if (require.main === module) {
       }
       if (!apply) { console.log('[rescore-points] dry-run — no write (add --apply)'); return; }
       return applyPointsRescore(plan).then(function (rep) {
-        console.log('[rescore-points] wrote ' + rep.disk + ' archive/intake/feed set(s), ' + rep.tab + ' tab row(s)'
+        console.log('[rescore-points] wrote ' + rep.disk + ' archive/intake/feed set(s), ' + rep.tab + ' tab cell(s)'
           + (rep.noFeedRow.length ? '; approved but not on the tab: ' + rep.noFeedRow.join(', ') : ''));
         if (rep.mismatched.length) {
           console.error('[rescore-points] READBACK MISMATCH (re-run --apply to finish): ' + rep.mismatched.join(', '));

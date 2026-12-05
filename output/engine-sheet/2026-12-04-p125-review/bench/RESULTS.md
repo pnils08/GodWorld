@@ -3,7 +3,7 @@
 Candidate `c9a476ad5` (five engine files, `e1.sha256`; staged tree `e1-tree.sha256`). Control `f7f67c152` = PROD stage 99 (`e373-prod.sha256`). Bench = SANDBOX 1004, synced from live C118 before each leg; synced back to live at the close (bench code left at the candidate). Run under the builder's test unlock.
 
 ## Leg A — every switch at its seed: PASS on content
-- Run 1 (`run1-drift/`): INPUT-DRIFT — live Simulation_Ledger changed between the two syncs (the hourly civic tick at 23:17 fell between them); 434 life lines differ in content. Discarded.
+- Run 1 (`run1-drift/`): INPUT-DRIFT — the Simulation_Ledger hash differed between the two syncs; 434 life lines differ in content. Discarded. Cause unidentified: a 10-minute watch of the live ledger right after (23:59–00:10) saw 0 changed cells.
 - Run 2 (`logs/compareA.out`, snaps control-1 / cand-1): live ledger drifted again between syncs (23:35 → 23:48), yet outputs match:
   - Casino_Ledger 0 differing rows; Undocked_Draw 0 differing rows (6 appended each).
   - LifeHistory_Log 1,484 = 1,484 new rows; 181 differ, every one only in Name / Neighborhood, blank on the control side: the control fire checkpointed at the commit boundary (200 s) and resumed, the candidate did not. 176 blank Names, rows 1050–1483 = the resumed half. Same POPID, tag, text and cycle on every row. That is engine.95's, filed G-EC101 — not E1.

@@ -69,7 +69,7 @@ Rule: a fault is IN only if a ruling cannot land without it. Copy the rulings ma
 | F22 show wake reserve 3 | IN — R2 | the reserve follows the cast |
 | F23 cycle read once per run | OUT → gap log | literal scope; exposure grows from ~25 to ~51 min |
 | F24 Magnitude ignores points | OUT | unwired (agy C6) |
-| F25 weekly credit label prints the desk key | IN — copy | the one **unswitched** change (a string, no state) |
+| F25 weekly credit label prints the desk key | OUT → gap log (agy B6) | not ruling-required; keeps E1 leg A byte-identical |
 | F26 Nia seat says the city bets on credits | IN — copy | false since stage 99 |
 
 ## Dials (World_Config)
@@ -193,6 +193,20 @@ Pilot rows proposed for the S1 read (source rows `undockedEclPool.js:44-53`):
 - `pilotpoints=0;pilotcredits<=0;pilotcontracts=0`: "flew the whole night and came back with nothing to show but the hours"
 - Kept as listed above; "did not take the cheap shot…" retired (Active no).
 The ECL write itself runs at S1, after E1 is on PROD (approved set, dry run, read back).
+
+## agy review folded (2026-12-04, es)
+
+`output/antigravity/2026-12-04-review-p125-build-plan.md` — BUILD-WITH-CHANGES, 7 findings; each checked by es, all real. These override the cut text above where they differ.
+
+| # | Finding | es check | Taken |
+|---|---|---|---|
+| B1 | Straddle settle falls back to game PointsDelta when PointsShare is blank | `cron-undocked-run.js:390-395`: a failed before-read is non-fatal, so a K night can carry no share | E1: a slip with CyclePlaced < K settles on `pointsShare` only for TargetCycle ≥ K rows; blank → void `points-unread`. `pointsShare ?? pointsDelta` only for TargetCycle < K |
+| B2 | One running accumulator; standings flips a week before the engine | `undockedStandings.js:110-113` one `runningPts`; no TargetCycle filter (F7) | C5: two accumulators (share for 114 ≤ c < K; game Σ PointsDelta over all c' ≤ c for c ≥ K). Ranked board flips on the same rule as the engine: the cycle read from World_Config ≥ K, not the latest TargetCycle on the tab |
+| B3 | `costUsd: null` when only the cache price is unknown nulls live Haiku cost | plan C2 text; `undockedEpisodeAdapter.js:86` reads `estCostUsd` | C2: `costUsd` null only when in/out price unknown; cache price unknown → in/out cost as today + `cacheUnpriced: true` |
+| B4 | Credit lines and "held when selling" state what the night may not have done | staged archive: 27 credit nights; credits come from `trading.exchange_fill` and `mission.completed` (pop00127 12-04: 1,000 of 1,016 from one mission); mining earns nothing until sold | Builder re-read of the set (wording changes); see §Switches |
+| B5 | Guard drops dial 3 at cast 6 to 1; `citizen-wake.js:60` is top-level sync | arithmetic; `citizen-wake.js:58-60` | C4: `n = max(1, min(dial, floor(cast/3)))`; the reserve dial read inside `main()` (async), `SHOW_RES` resolved there |
+| B6 | C4/C5 are not byte-identical at defaults; F25 not ruling-required | plan text | C4 at defaults regenerates briefs once (/7) and edits Nia copy — stated as intended additive changes. C5 at K=0 widens Undocked_Feed to 14 columns and writes PointsShare + contract flags — additive, stated. **F25 → OUT** (gap log): E1 leg A must be byte-identical with no exception |
+| B7 | C3 "exit 0" ambiguous; row index must be the same in both readers | `undockedEpisode.js:239-245`; feed/c*.json 0 out-of-order rows today | C3: pass = the runner process exits 0 (sidecar `exitCode` may be null on SIGKILL). "First to reach" = the physical tab row index where the pilot's running game total last strictly rose; 0-point pilots last; same in `undockedStandings.js` and the engine loader |
 
 ## Acceptance
 

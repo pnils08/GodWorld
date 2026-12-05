@@ -310,3 +310,6 @@ INIT-008, INIT-013: Status proposed, ImplementationPhase `stalled` (C117 Sunday 
 - G-R (AUTO): clerk verdict fail — see clerk_audit_c118.json
 - G-R (AUTO): 2 voice(s) pending this window: council_d3, council_d5
 - C118 live (builder 2026-11-29: "as always fake works"): "bought a new A's jersey and still riding the high from last night's win" (POP-00040) — the shared MOOD fragment, true for the Oaks' W1, slotted into an A's line (agy had flagged it; left as a note). Fixed on live, builder's go: row 7 now $ASMOOD; ASMOOD fragments rows 1229–1232 (three neutral copies, the win line under asstreak>0). Read back. The C118 line stands (engine output).
+
+### G-EC-p125a — the weekly UNDOCKED digest's usage label prints the desk key [mechanical] [open]
+`phase07-evening-media/mediaRoomIntake.js:577-584` `describeUsageContext_` labels only desk `undocked` as "an UNDOCKED show segment"; the weekly digest's `undocked-digest` prints "a Bay Tribune undocked-digest desk piece" in a pilot's life record. Found by pipeline.125's review (F25); left out of its engine cut (agy B6). One-string fix in the next engine cut that touches phase07.

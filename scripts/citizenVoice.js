@@ -232,7 +232,7 @@ function showFor(popId, cycle) {
 
 // pipeline.111: the citizen cron's perception for one citizen, read-only (nothing is spent: no lived-event receipt, no
 // ripple, no owed mark, no recall mark), and the reporter's question as the wake's question. → { system, user }
-const WAKE_QUESTION_TOKENS = 340;   // citizen-wake's VOICE_TOKENS_QUESTION
+const WAKE_QUESTION_TOKENS = 480;   // citizen-wake's VOICE_TOKENS_QUESTION (pipeline.124 raised it 340 → 480; infrastructure.21 12-04: an interview wakes with the cron's room)
 function partOfDay(d) {
   const h = Number(new Date(d || Date.now()).toLocaleString('en-US', { timeZone: 'America/Chicago', hour: 'numeric', hour12: false })) % 24;
   return h < 11 ? 'morning' : h < 14 ? 'midday' : h < 17 ? 'afternoon' : h < 21 ? 'evening' : 'night';

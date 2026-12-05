@@ -39,16 +39,18 @@ pointers:
 ## Builder rulings
 
 - 2026-12-05 — Mid-week board: "Aired + week so far" (the board ranks aired weeks only, one leader everywhere; each pilot carries the week's unaired points beside it).
+- 2026-12-05 — The board's Sunday lag (agy F3): "Recount after the fire" (pipeline.130).
 - 2026-12-05 — A night with no readable cast (tab unreadable after retries, or no cast drawn for the target): "No flight, flagged".
 
 ## Reviews reconciled
 
 | Review | Lane | Pointer | Result |
 |---|---|---|---|
-| Tasks 1–3 diff | agy | `output/antigravity/2026-12-05-review-p129-tasks1-3.md` (brief `docs/for-claude-review/2026-12-05-es-brief-agy-p129-tasks1-3-diff.md`) | SHIP-WITH-FIXES. F1 (Saturday crossover candidates miss the week) verified, folded; F2 ("more points" for a newcomer) verified, folded; F4 (week Holder not backfilled) verified, folded; F3 (board lags a Sunday fire until the 20:30 recompute; the 07:30 / 12:30 Sunday wakes read the old cut) verified — to the builder |
+| Tasks 1–3 diff | agy | `output/antigravity/2026-12-05-review-p129-tasks1-3.md` (brief `docs/for-claude-review/2026-12-05-es-brief-agy-p129-tasks1-3-diff.md`) | SHIP-WITH-FIXES. F1 (Saturday crossover candidates miss the week) verified, folded; F2 ("more points" for a newcomer) verified, folded; F4 (week Holder not backfilled) verified, folded; F3 (board lags a Sunday fire until the 20:30 recompute; the 07:30 / 12:30 Sunday wakes read the old cut) verified — builder 12-05: "Recount after the fire" → its own row, pipeline.130 (the run-cycle chain is not this row's file) |
 
 ## Changelog
 
 - 2026-12-05 (engine-sheet, S813) — Task 3 + readers built and proven offline; agy SHIP-WITH-FIXES, F1/F2/F4 folded, F3 to the builder. Tasks 4–5 handed to two Opus agents in worktrees (builder: "Use opus agents when helpful"). Tasks 1–2 built in the runner, offline proof held on the builder's spend/test unlock.
+- 2026-12-05 (engine-sheet, S813) — agy F3 ruled: recount after the fire, opened as pipeline.130.
 - 2026-12-05 (engine-sheet, S813) — Builder rulings on Tasks 1 and 3 recorded; Task 2 approach set (whole-text compare, no marker change); Tasks 1–3 in progress.
 - 2026-12-05 (engine-sheet) — Opened on the builder's word from pipeline.125's deferred faults (gap log G-EC-p125b–f); 1–3 first.

@@ -219,6 +219,7 @@ function ensureBrief(pilot, briefOpts) {
   return p;
 }
 
+const REQUEST_TAG = 'godworld-w9-undocked-pilot'; // the pilot's model requests, tagged for the spend split (infrastructure.21 Task 3)
 const ARRIVAL_WAIT_S = 300; // latest of 39 unlocks: 176 s after landing, and a progress night's after-read is final (codex progress review F5)
 
 // tried: POPIDs already taken this run (flown, failed or fallen through
@@ -475,11 +476,15 @@ async function flyOne(o) {
 
   // 3. flight — the runner does its own preflight (creds, mission, key) and
   // exits non-zero on any miss; that propagates as this pilot's failure.
+  // UNDOCKED_REQUEST_TAG (pipeline.125 C3/C4, infrastructure.21 Task 3): the
+  // client puts it on every model request's `user` field so spend splits by
+  // wake class. An already-set value in the environment wins.
   const flightStart = Date.now();
   log('flight: launching ' + session);
   execFileSync('node', [path.join(ROOT, 'scripts', 'undockedEpisode.js'),
     '--session', session, '--mission-file', missionFile, '--minutes', String(minutes)],
-    { cwd: ROOT, stdio: 'inherit', timeout: (Number(minutes) * 60 + 120) * 1000 });
+    { cwd: ROOT, stdio: 'inherit', timeout: (Number(minutes) * 60 + 120) * 1000,
+      env: { ...process.env, UNDOCKED_REQUEST_TAG: process.env.UNDOCKED_REQUEST_TAG || REQUEST_TAG } });
 
   const sidecar = newestEpisodeSidecar(session, flightStart);
   if (!sidecar) throw new Error('flight produced no episode sidecar for ' + session);

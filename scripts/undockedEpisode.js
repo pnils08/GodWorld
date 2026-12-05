@@ -44,7 +44,9 @@ const ROOT = path.join(__dirname, '..');
 const COMMANDER = path.join(ROOT, 'output', 'kimi', 'spacemolt-phase0', 'commander');
 const EP_DIR = path.join(ROOT, 'output', 'spacemolt-show', 'episodes');
 const LOCK = path.join(EP_DIR, '.runner.lock');
-const GRACE_MS = 15000;
+// pipeline.129 Task 4 (G-EC-p125b): one SIGINT, SIGKILL GRACE_MS (100 s, was
+// 15 s) later, so the pilot's handoff saves — why and the numbers: undockedStop.js.
+const { GRACE_MS, createStopper, HANDOFF_SAVED_LINE } = require('./undockedStop');
 
 function parseArgs(argv) {
   // codex research.31 F5: the default window is the brief's, so a direct run
@@ -123,11 +125,14 @@ function preflight(a) {
 // shapes; `turns` stays the last turn_end's tick (usage events bump the client's
 // tick too, so a new-client night shows a higher count than an old one).
 // tokensCacheRead / llmCalls are null on an old-client log: unmeasured, not 0.
+// pipeline.129 Task 4: handoffSaved = the client logged the pilot's handoff into
+// the captain's log (commander.ts:502) before it stopped.
 function parseLog(logText) {
   let tokensIn = 0, tokensOut = 0, toolErrors = 0, turns = 0;
-  let tokensCacheRead = null, llmCalls = null, usageEvents = 0;
+  let tokensCacheRead = null, llmCalls = null, usageEvents = 0, handoffSaved = false;
   for (const line of logText.split('\n')) {
     if (line.includes('"event":"tool_error"')) toolErrors++;
+    if (line.includes(HANDOFF_SAVED_LINE)) handoffSaved = true;
     const isTurn = line.includes('"event":"turn_end"');
     const isUsage = line.includes('"event":"usage"');
     if (!isTurn && !isUsage) continue;
@@ -140,7 +145,7 @@ function parseLog(logText) {
     if (typeof e.totalTokensCacheRead === 'number') tokensCacheRead = Math.max(tokensCacheRead || 0, e.totalTokensCacheRead);
     if (typeof e.calls === 'number') llmCalls = Math.max(llmCalls || 0, e.calls);
   }
-  return { turns, tokensIn, tokensOut, tokensCacheRead, llmCalls, usageEvents, toolErrors };
+  return { turns, tokensIn, tokensOut, tokensCacheRead, llmCalls, usageEvents, toolErrors, handoffSaved };
 }
 
 // pipeline.125 C2 (review U3): price by model from scripts/undockedPrices.json,
@@ -268,6 +273,7 @@ async function main() {
   // per line amid ANSI-colored chatter; buffer to line boundaries and strip
   // color codes before matching.
   const tracker = createCompletionTracker();
+  const stopper = createStopper(sig => child.kill(sig), GRACE_MS);
   let completed = false;
   let timedOut = false;
   let lineBuf = '';
@@ -278,24 +284,31 @@ async function main() {
       const line = lineBuf.slice(0, idx).trim();
       lineBuf = lineBuf.slice(idx + 1);
       if (!line.startsWith('{"event"')) continue;
-      if (!completed && tracker.push(line)) {
+      // A stop already sent (the window) keeps its reason: an idle count that
+      // trips during the shutdown sends no second SIGINT.
+      if (!completed && tracker.push(line) && !stopper.stopping) {
         completed = true;
         console.log('[episode] pilot stopped — ' + tracker.idleTurns + ' turns with no console call after ' +
-          tracker.toolCalls + ' call(s); graceful stop now');
-        try { child.kill('SIGINT'); } catch (_) {}
+          tracker.toolCalls + ' call(s); graceful stop now (handoff grace ' + GRACE_MS / 1000 + ' s)');
+        stopper.stop('pilot-stopped');
       }
     }
   });
 
   const killer = setTimeout(() => {
-    timedOut = true;
-    child.kill('SIGINT');
-    setTimeout(() => { try { child.kill('SIGKILL'); } catch (_) {} }, GRACE_MS).unref();
+    timedOut = stopper.stop('window');
+    if (timedOut) console.log('[episode] window closed — graceful stop now (handoff grace ' + GRACE_MS / 1000 + ' s)');
   }, a.minutes * 60 * 1000);
 
   const code = await new Promise(res => child.on('close', res));
+  stopper.closed();
   clearTimeout(killer);
-  out.end();
+  // pipeline.129 (agy F1): the log is read back below, and its last line is often the client's "Handoff saved" —
+  // wait for the stream to flush (the pipe may already have ended it) before reading.
+  if (!out.writableFinished) {
+    await new Promise(res => { out.once('finish', res); out.once('error', res); if (!out.writableEnded) out.end(); });
+  }
+  if (stopper.killed) console.error('[episode] client still running ' + GRACE_MS / 1000 + ' s after SIGINT — SIGKILL (the pilot\'s handoff is lost)');
 
   const stats = parseLog(fs.readFileSync(logPath, 'utf8'));
   let prices = null;
@@ -315,7 +328,12 @@ async function main() {
     capped: timedOut,              // wall-clock cap fired (was: any non-clean exit)
     // research.31: how the night ended — 'pilot-stopped' (IDLE_TURNS with no
     // console call), 'window' (the cap), or 'exit' (the client ended on its own).
-    stopReason: completed ? 'pilot-stopped' : (timedOut ? 'window' : 'exit'),
+    stopReason: stopper.reason || 'exit',
+    // pipeline.129 Task 4: SIGINT -> client exit, and whether the grace ran out
+    // (SIGKILL). handoffSaved (from the log) says whether the pilot's plan was kept.
+    shutdownMs: stopper.shutdownMs,
+    graceMs: GRACE_MS,
+    killedAfterGrace: stopper.killed,
     toolCalls: tracker.toolCalls,
     ...stats,
     // pipeline.125 C2: priced by model from undockedPrices.json. estCostUsd keeps
@@ -334,7 +352,7 @@ async function main() {
   console.log('[episode] sidecar: ' + path.relative(ROOT, sidePath));
 }
 
-module.exports = { createCompletionTracker, parseLog, parseArgs, lockHeld, IDLE_TURNS, priceNight, loadPrices };
+module.exports = { createCompletionTracker, parseLog, parseArgs, lockHeld, IDLE_TURNS, GRACE_MS, priceNight, loadPrices };
 
 if (require.main === module) {
   main().catch(e => { console.error('[episode] FATAL: ' + (e && e.message || e)); process.exit(1); });

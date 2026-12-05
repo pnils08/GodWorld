@@ -177,6 +177,76 @@ check('--minutes overrides the window', R.windowMinutes(['--minutes', '5']) === 
   check('receipts are replaced whole (no temp file left behind)', !fs.existsSync(file + '.tmp'));
   fs.rmSync(dir, { recursive: true, force: true });
 
+  // ---- pipeline.129 Task 1 (builder 12-05: "No flight, flagged"): the tab or no flight ----
+  {
+    let tries = 0; const waits = [];
+    let err = null;
+    try { await O.loadCast(120, { read: async () => { tries++; throw new Error('HTTP 503'); }, wait: s => waits.push(s) }); } catch (e) { err = e; }
+    check('p129: unreadable tab -> 3 tries (20 s, 40 s) then a named throw, no August cast',
+      err && /unreadable after 3 tries/.test(err.message) && tries === O.CAST_READ_TRIES && waits.join() === '20,40', err && err.message);
+    err = null;
+    try { await O.loadCast(118, { read: async () => rows, wait: () => {} }); } catch (e) { err = e; }
+    check('p129: no cast rows for the target -> a named throw', err && /no cast rows for TargetCycle=119/.test(err.message), err && err.message);
+    tries = 0;
+    const r = await O.loadCast(120, { read: async () => { if (++tries < 2) throw new Error('blip'); return rows; }, wait: () => {} });
+    check('p129: one blip, then the tab -> cast in slot order, alternates in slot order',
+      r.cast.map(c => c.popid).join() === 'POP-01101,POP-01102,POP-01103' && r.alternates.map(c => c.popid).join() === 'POP-01201,POP-01202' && tries === 2,
+      JSON.stringify(r));
+    check('p129: the August manifest reader is gone', typeof O.latestDraw === 'undefined' &&
+      !/draws\/|latestDraw/.test(require('fs').readFileSync(require('path').join(__dirname, 'cron-undocked-run.js'), 'utf8').replace(/\/\/.*$/gm, '')));
+  }
+
+  // ---- pipeline.129 Task 2: a returning pilot's brief is rebuilt, rewritten only on a text change ----
+  {
+    const B = require('./undockedMissionBrief');
+    const bdir = fs.mkdtempSync(path.join(os.tmpdir(), 'p129-brief-'));
+    const bp = path.join(bdir, 'brief.txt');
+    const opts = { minutes: 20, nights: 2, board: 'game' };
+    const first = { popid: 'POP-09999', name: 'Test Pilot', birthYear: '1990', neighborhood: 'Temescal', role: 'Barista', employerBizId: '' };
+    O.ensureBrief(first, opts, bp);
+    const t1 = fs.readFileSync(bp, 'utf8');
+    fs.utimesSync(bp, new Date(0), new Date(0));
+    O.ensureBrief(first, opts, bp);
+    check('p129: same facts -> the file is left as is', fs.statSync(bp).mtimeMs === 0 && fs.readFileSync(bp, 'utf8') === t1);
+    const again = Object.assign({}, first, { role: 'Electrician', neighborhood: 'Fruitvale' });
+    O.ensureBrief(again, opts, bp);
+    const t2 = fs.readFileSync(bp, 'utf8');
+    check('p129: re-drawn with a new job and hood -> rewritten, the generator\'s own text byte for byte',
+      t2 === B.briefForPilot(again, opts) && /an Electrician in Fruitvale/.test(t2) && !/Barista/.test(t2));
+    O.ensureBrief(again, { minutes: 20, nights: 1, board: 'game' }, bp);
+    check('p129: a dial change still rewrites (the marker)', fs.readFileSync(bp, 'utf8').split('\n')[0] === B.briefMarker({ minutes: 20, nights: 1, board: 'game' }));
+    fs.rmSync(bdir, { recursive: true, force: true });
+  }
+
+  // ---- pipeline.129 Task 5: a night whose fire landed mid-run airs at the next unread Cycle ----
+  {
+    const calls = [];
+    const gate = {
+      enqueueStagedDir: (c) => { calls.push(['enq', c]); return []; },
+      autoDecide: (c) => { calls.push(['auto', c]); return { approved: ['ep-1'], parked: [] }; },
+      pushFeed: async (c, t) => { calls.push(['push', c, t]); return { pushed: 1, targetCycle: t, skipped: 0 }; },
+    };
+    const said = [];
+    const run = async (now) => { calls.length = 0; said.length = 0;
+      return O.gateAndPush({ cycle: 118, target: 119 }, { readCycle: async () => now, gate, log: m => said.push(m) }); };
+    let g = await run(118);
+    check('p129: no fire -> push at the start target, nothing said', g.airTarget === 119 && JSON.stringify(calls) === '[["enq",118],["auto",118],["push",118,119]]' && !said.some(m => /fire landed/.test(m)), JSON.stringify(calls));
+    g = await run(119);
+    check('p129: a fire landed -> push at read + 1, flown Cycle kept for intake and auto-decide',
+      g.airTarget === 120 && JSON.stringify(calls) === '[["enq",118],["auto",118],["push",118,120]]' && said.some(m => /a fire landed during the run/.test(m)), JSON.stringify(calls));
+    g = await run(121);
+    check('p129: two fires -> the latest read', g.airTarget === 122);
+    g = await run(117);
+    check('p129: a counter behind the start keeps the start target', g.airTarget === 119);
+    let threw = false; calls.length = 0;
+    try { await O.gateAndPush({ cycle: 118, target: 119 }, { readCycle: async () => { throw new Error('quota'); }, gate, log: () => {} }); } catch (_) { threw = true; }
+    check('p129: a failed read throws before the gate (the night stays staged)', threw && calls.length === 0);
+    const parked = Object.assign({}, gate, { autoDecide: (c) => { calls.push(['auto', c]); return { approved: [], parked: [{ episodeId: 'e', reason: 'r' }] }; } });
+    calls.length = 0;
+    await O.gateAndPush({ cycle: 118, target: 119 }, { readCycle: async () => 118, gate: parked, log: () => {} });
+    check('p129: nothing approved -> no push', !calls.some(c => c[0] === 'push'));
+  }
+
   if (failed) { console.error('cron-undocked-run: ' + failed + ' FAIL'); process.exit(1); }
   console.log('cron-undocked-run: ok');
 })();

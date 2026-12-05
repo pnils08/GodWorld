@@ -344,7 +344,7 @@ function makeClient() {
     return new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
   }
   if (!process.env.OPENROUTER_API_KEY) throw new Error('OPENROUTER_API_KEY not set in env');
-  return new Anthropic({ apiKey: require('../lib/orKey').keyFor('W7'), baseURL: 'https://openrouter.ai/api' });
+  return require('../lib/orKey').tagClient(new Anthropic({ apiKey: require('../lib/orKey').keyFor('W7'), baseURL: 'https://openrouter.ai/api' }), 'W7');
 }
 
 // OpenRouter returns the real dollar cost of every call in usage.cost. Rhea had

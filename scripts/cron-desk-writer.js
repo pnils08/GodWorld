@@ -740,7 +740,7 @@ function callOpenRouterRaw(payloadObj, opts) {
   // builder 2026-10-12: newer DeepSeek runs with its hidden reasoning off
   if (/^deepseek\/deepseek-v4/.test(payloadObj.model) && !payloadObj.reasoning) payloadObj = Object.assign({ reasoning: { enabled: false } }, payloadObj);
   return new Promise((resolve, reject) => {
-    const payload = JSON.stringify(payloadObj);
+    const payload = JSON.stringify(Object.assign({ user: require('../lib/orKey').tagFor(opts && opts.cls) }, payloadObj));   // the class as the request's user (Task 3)
     const req = https.request({
       hostname: 'openrouter.ai', path: '/api/v1/chat/completions', method: 'POST',
       headers: {

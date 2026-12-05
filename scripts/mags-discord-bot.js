@@ -114,7 +114,7 @@ const BOT_MODEL = (process.env.MAGS_BOT_MODEL || '').trim() || (BOT_PROVIDER ===
   : 'anthropic/claude-sonnet-5.5');
 const claude = BOT_PROVIDER === 'anthropic'
   ? new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY })
-  : new Anthropic({ apiKey: require('../lib/orKey').keyFor('W8'), baseURL: 'https://openrouter.ai/api' });
+  : require('../lib/orKey').tagClient(new Anthropic({ apiKey: require('../lib/orKey').keyFor('W8'), baseURL: 'https://openrouter.ai/api' }), 'W8');
 
 // What each model accepts (read 2026-11-05 against the direct API): Sonnet 5.5 returns 400 on
 // thinking "disabled" (its no-thinking setting is "between_tools") and on a forced tool_choice; Haiku 5.5

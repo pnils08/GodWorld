@@ -281,7 +281,7 @@ async function generateTexture(system, user) {
         'Content-Type': 'application/json',
         'HTTP-Referer': 'https://godworld.local',
       },
-      body: JSON.stringify({
+      body: JSON.stringify({ user: require('../lib/orKey').tagFor('W9'),
         model,
         max_tokens: 2200,
         temperature: 0.7,

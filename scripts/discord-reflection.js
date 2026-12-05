@@ -245,7 +245,7 @@ async function callClaude(systemPrompt, userPrompt) {
     claude = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
   } else {
     if (!process.env.OPENROUTER_API_KEY) throw new Error('OPENROUTER_API_KEY not set');
-    claude = new Anthropic({ apiKey: require('../lib/orKey').keyFor('W8'), baseURL: 'https://openrouter.ai/api' });
+    claude = require('../lib/orKey').tagClient(new Anthropic({ apiKey: require('../lib/orKey').keyFor('W8'), baseURL: 'https://openrouter.ai/api' }), 'W8');
   }
 
   // Two-phase (S252 flaw fix). The single agentic loop returned EMPTY: she

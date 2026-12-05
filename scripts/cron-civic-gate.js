@@ -139,7 +139,7 @@ function loadVoiceJsons(cycle) {
 }
 
 function callOpenRouter(model, system, user, maxTokens) {
-  const body = JSON.stringify({
+  const body = JSON.stringify({ user: require('../lib/orKey').tagFor('W7'),
     model, max_tokens: maxTokens || 3000, temperature: 0,
     messages: [{ role: 'system', content: system }, { role: 'user', content: user }]
   });

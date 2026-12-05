@@ -934,7 +934,7 @@ async function runPrep() {
 // _maxTokens: callers pass it, the request never has (unchanged); cls: the wake class billed (lib/orKey), W5 unless named
 function callOpenRouter(model, system, user, _maxTokens, cls) {
   const https = require('https');
-  const body = JSON.stringify({
+  const body = JSON.stringify({ user: require('../lib/orKey').tagFor(cls || 'W5'),
     model,
     // builder 2026-10-12: newer DeepSeek runs with its hidden reasoning off
     ...(/^deepseek\/deepseek-v4/.test(model) ? { reasoning: { enabled: false } } : {}),

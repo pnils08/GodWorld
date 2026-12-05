@@ -102,7 +102,7 @@ async function complete(system, user, maxTok) {
       tokensOut: (j.usage || {}).output_tokens || 0, tokensReasoning: null };
   }
   if (!process.env.OPENROUTER_API_KEY) throw new Error('OPENROUTER_API_KEY missing');
-  const body = { model: MODEL, max_tokens: MAXT + (REASONING === 'on' ? THINK_BUDGET : 0),
+  const body = { user: require('../lib/orKey').tagFor('TEST'), model: MODEL, max_tokens: MAXT + (REASONING === 'on' ? THINK_BUDGET : 0),
     messages: [{ role: 'system', content: system }, { role: 'user', content: user }],
     // Cap the thinking budget: `enabled` alone lets the provider pick its own effort, and Sonnet 4.6
     // spent 3.8k of a 4.2k max on reasoning and truncated the narration (2026-10-01 run).

@@ -266,7 +266,7 @@ const API_RATES = { 'google/gemini-3.7-flash': [0.375, 1.875], 'google/gemini-3.
 
 function callOpenRouter(model, system, user, timeoutMs) {
   return new Promise((resolve, reject) => {
-    const payload = JSON.stringify({
+    const payload = JSON.stringify({ user: require('../lib/orKey').tagFor('W7'),
       // headroom for gemini-flash reasoning_tokens — at 2000 the model spent the
       // whole budget reasoning and the verdict JSON truncated mid-string
       model, max_tokens: 8000, temperature: 0,

@@ -195,7 +195,7 @@ async function generate(system, user, maxTokens, temperature, model, timeoutMs) 
       ...(signal ? { signal } : {}),
       headers: { Authorization: 'Bearer ' + require('../lib/orKey').keyFor(arg('cls', null) || 'W2'),   // infrastructure.21 Task 3: --cls from the caller (the desk's morning: W3); a citizen answering: W2
         'Content-Type': 'application/json', 'HTTP-Referer': 'https://godworld.local' },
-      body: JSON.stringify({ model: selectedModel, max_tokens: maxTokens,
+      body: JSON.stringify({ user: require('../lib/orKey').tagFor(arg('cls', null) || 'W2'), model: selectedModel, max_tokens: maxTokens,
         ...(/^deepseek\/deepseek-v4/.test(selectedModel) ? { reasoning: { enabled: false } } : {}), // builder 2026-10-12
         temperature: temperature == null ? 0.85 : temperature,
         messages: [{ role: 'system', content: system }, { role: 'user', content: user }] }),

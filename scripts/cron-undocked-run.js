@@ -379,8 +379,12 @@ async function main() {
   const pilotsN = dials.pilotsTonight(D.undockedPilotsPerNight, roster.cast.length);
   log('pilots tonight: ' + pilotsN + ' (undockedPilotsPerNight ' + D.undockedPilotsPerNight + ', cast ' +
     roster.cast.length + ' allows ' + Math.max(1, Math.floor(roster.cast.length / 3)) + ')');
+  // pipeline.125 C5: tonight's nights air at `target`; from K on they score in
+  // game points (the adapter's --game-points) and the brief says so (b=game).
+  const K = D.undockedGamePointsFrom;
+  const gameNight = K > 0 && target >= K;
   const B = require('./undockedMissionBrief');
-  const briefOpts = { minutes: Number(minutes), nights: B.nightsFor(pilotsN, roster.cast.length), board: 'share' };
+  const briefOpts = { minutes: Number(minutes), nights: B.nightsFor(pilotsN, roster.cast.length), board: gameNight ? 'game' : 'share' };
   log('brief: ' + B.briefMarker(briefOpts));
 
   if (dryRun) {
@@ -413,7 +417,7 @@ async function main() {
   // PointsDelta (tab + disk); step 7 recomputes the board. Never blocks tonight.
   try {
     execFileSync('node', [path.join(ROOT, 'scripts', 'undockedEpisodeAdapter.js'),
-      '--rescore-points', '--recent', '7', '--apply'], { cwd: ROOT, stdio: 'inherit', timeout: 300000 });
+      '--rescore-points', '--recent', '7', '--game-from', String(K), '--apply'], { cwd: ROOT, stdio: 'inherit', timeout: 300000 });
   } catch (e) {
     log('points settle failed (tonight flies anyway): ' + (e && e.message || e));
   }
@@ -427,7 +431,7 @@ async function main() {
   let flown = 0;
   for (let k = 0; k < pilotsN; k++) {
     try {
-      await flyOne({ roster, cycle, target, minutes, briefOpts, tried, k, pilotsN });
+      await flyOne({ roster, cycle, target, minutes, briefOpts, tried, k, pilotsN, gameNight });
       flown++;
     } catch (e) {
       failures.push(e);
@@ -496,7 +500,8 @@ async function flyOne(o) {
   log('waiting ' + ARRIVAL_WAIT_S + ' s for arrival unlocks before reading the meters');
   execFileSync('sleep', [String(ARRIVAL_WAIT_S)]);
   execFileSync('node', [path.join(ROOT, 'scripts', 'undockedEpisodeAdapter.js'),
-    '--episode', sidecar].concat(pilot.name ? ['--holder', pilot.name] : []), { cwd: ROOT, stdio: 'inherit', timeout: 300000 });
+    '--episode', sidecar].concat(pilot.name ? ['--holder', pilot.name] : [], o.gameNight ? ['--game-points'] : []),
+    { cwd: ROOT, stdio: 'inherit', timeout: 300000 });
 
   // 5. gate — sweep staged/ into intake at the flown cycle, then auto-decide.
   const G = require('./undockedShowGate');

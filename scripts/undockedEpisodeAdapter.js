@@ -356,7 +356,22 @@ function slimEntry(e) {
   };
 }
 
-function assemble(episode, byCategory, captains, account, before) {
+// opts.gamePoints (pipeline.125 C5; the cron passes --game-points when the
+// night airs at or after undockedGamePointsFrom): the night scores the game's
+// unlocks (derivePoints) and the progress measure rides as points_share.
+// Otherwise points_delta is as before and points_share carries the progress
+// measure beside it. points_share is null when there is no before-flight read.
+function assemble(episode, byCategory, captains, account, before, opts) {
+  const gamePoints = !!(opts && opts.gamePoints);
+  const pp = before ? progressPoints(before.account, account) : null;
+  const shareFact = pp
+    ? fact(pp.value, { source: 'get_achievements', basis: 'progress', items: pp.items, beforeTakenAt: before.takenAt })
+    : fact(null, { source: 'get_achievements', basis: 'progress', note: 'no before-flight read — no share score' });
+  const unlockFact = function () {
+    let until = null;
+    try { until = nightUntil(episode.endedAt, null); } catch (_) { /* unreadable end -> derivePoints says unknown */ }
+    return derivePoints(account || null, episode.startedAt, until || 'invalid');
+  };
   const all = [];
   CATEGORIES.forEach(function (c) {
     (byCategory[c] || []).forEach(function (e) { all.push(e); });
@@ -395,13 +410,12 @@ function assemble(episode, byCategory, captains, account, before) {
       })(),
       // the night being adapted is the pilot's latest, so no `until`
       points_delta: (function () {
+        if (gamePoints) return unlockFact();
         // The progress rule when tonight has a before-flight read of the meters.
-        const pp = before && progressPoints(before.account, account);
-        if (pp) return fact(pp.value, { source: 'get_achievements', basis: 'progress', items: pp.items, beforeTakenAt: before.takenAt });
-        let until = null;
-        try { until = nightUntil(episode.endedAt, null); } catch (_) { /* unreadable end -> derivePoints says unknown */ }
-        return derivePoints(account || null, episode.startedAt, until || 'invalid');
+        if (pp) return shareFact;
+        return unlockFact();
       })(),
+      points_share: shareFact,
       systems_visited: deriveSystems(all),
       combat_results: deriveCombat(all),
       cargo: deriveCargo(all),
@@ -526,7 +540,7 @@ async function fetchCaptains(sessionId) {
   return out;
 }
 
-async function adaptEpisode(jsonPath, holder) {
+async function adaptEpisode(jsonPath, holder, opts) {
   const episode = loadEpisode(jsonPath);
   if (holder) episode.holder = holder;
   const creds = loadCredentials(episode.session);
@@ -542,7 +556,7 @@ async function adaptEpisode(jsonPath, holder) {
   let account = null;
   try { account = await readAccount(sid); }
   catch (e) { console.error('[adapter] get_achievements failed — points unknown tonight, the daily settle retries: ' + (e.message || e)); }
-  const staged = assemble(episode, byCategory, captains, account, beforeSnapshot(episode));
+  const staged = assemble(episode, byCategory, captains, account, beforeSnapshot(episode), opts);
   assertSplit(staged);
   return staged;
 }
@@ -874,7 +888,21 @@ function samePoints(have, want) {
 // codex research.31 F1: `stale` names every disk copy that disagrees with the
 // derived value, so a run that died between copies is finished by the next run;
 // the tab copy is compared in applyPointsRescore, where the tab is read.
-function planPointsRescore(accounts, nightsIn) {
+//
+// pipeline.125 C5 — opts {gameFrom, toGame, targetOf}. gameFrom = K, the first
+// TargetCycle on game points (0/absent = off: the plan is exactly as before).
+// targetOf(episodeId) = the night's TargetCycle read off the Undocked_Feed tab
+// (undefined = not on the tab: the night is kept as it is). A progress-basis
+// night converts to game points (derivePoints) when K > 0 and its TargetCycle
+// >= K (the daily settle, F17) or, with toGame, at any TargetCycle (the
+// back-score, F18). A converted night keeps its progress fact as points_share —
+// set once, never overwritten — and with K > 0 every night that has a share
+// carries it on the tab, intake and pack as PointsShare (stale-checked like
+// PointsDelta, so a run that died between copies is finished by the next).
+function planPointsRescore(accounts, nightsIn, opts) {
+  const K = Number(opts && opts.gameFrom) || 0;
+  const toGame = !!(opts && opts.toGame);
+  const targetOf = (opts && opts.targetOf) || function () { return undefined; };
   const intake = intakeByStagedName();
   const all = nightsIn || archivedNights();
   const packs = {};
@@ -913,20 +941,31 @@ function planPointsRescore(accounts, nightsIn) {
       if (!inside) unplaced.push({ session: session, name: a.name, points: a.points, at: a.at });
     });
     list.forEach(function (n, i) {
-      // A night scored from its own before/after meter reads keeps that measure; the
-      // unlock rule would re-score it differently (and its window still holds its unlocks).
-      const kept = n.staged.facts && n.staged.facts.points_delta;
-      const f = (kept && kept.basis === 'progress') ? kept : derivePoints(acct, n.staged.window.startedAt, spans[i].until || 'invalid');
-      const before = n.staged.facts && n.staged.facts.points_delta ? n.staged.facts.points_delta.value : undefined;
       const ik = intake[n.file] || null;
       const cycle = ik ? ik.row.Cycle : null;
       const episodeId = ik && ik.row.FeedEvent ? ik.row.FeedEvent.EpisodeId : null;
+      const target = episodeId ? targetOf(episodeId) : undefined;
+      // A night scored from its own before/after meter reads keeps that measure; the
+      // unlock rule would re-score it differently (and its window still holds its unlocks).
+      // pipeline.125 C5: unless the board has moved to game points for it (see above).
+      const kept = n.staged.facts && n.staged.facts.points_delta;
+      const progressKept = !!(kept && kept.basis === 'progress');
+      const convert = progressKept && K > 0 && target != null && (toGame || target >= K);
+      const f = (progressKept && !convert) ? kept : derivePoints(acct, n.staged.window.startedAt, spans[i].until || 'invalid');
+      const before = n.staged.facts && n.staged.facts.points_delta ? n.staged.facts.points_delta.value : undefined;
+      const haveShare = n.staged.facts && n.staged.facts.points_share;
+      const share = haveShare || (convert ? kept : null);
+      const checkShare = K > 0 && !!share;
+      const shareValue = share ? (share.value == null ? null : share.value) : undefined;
       const stale = [];
       if (!samePoints(before, f.value)) stale.push('archive');
+      if (convert && !haveShare) stale.push('archive-share');
       if (ik && (!samePoints(ik.row.PointsDelta, f.value) ||
-          (ik.row.FeedEvent && !samePoints(ik.row.FeedEvent.PointsDelta, f.value)))) stale.push('intake');
+          (ik.row.FeedEvent && !samePoints(ik.row.FeedEvent.PointsDelta, f.value)) ||
+          (checkShare && (!samePoints(ik.row.PointsShare, shareValue) ||
+            (ik.row.FeedEvent && !samePoints(ik.row.FeedEvent.PointsShare, shareValue)))))) stale.push('intake');
       const ev = packEvent(cycle, episodeId);
-      if (ev && !samePoints(ev.PointsDelta, f.value)) stale.push('pack');
+      if (ev && (!samePoints(ev.PointsDelta, f.value) || (checkShare && !samePoints(ev.PointsShare, shareValue)))) stale.push('pack');
       nights.push({
         file: n.file, stagedPath: n.stagedPath, popid: n.staged.popid, holder: n.staged.holder || '',
         session: session, fact: f, before: before,
@@ -935,10 +974,53 @@ function planPointsRescore(accounts, nightsIn) {
         applied: ik ? ik.row.Applied : null,
         cycle: cycle,
         episodeId: episodeId,
+        target: target === undefined ? null : target,
+        converted: convert,
+        shareFact: convert && !haveShare ? kept : null,
+        checkShare: checkShare,
+        share: shareValue,
       });
     });
   });
-  return { scanned: all.length, nights: nights, unplaced: unplaced, skipped: skipped, accounts: accounts };
+  return { scanned: all.length, nights: nights, unplaced: unplaced, skipped: skipped, accounts: accounts,
+    opts: { gameFrom: K, toGame: toGame, targetOf: targetOf } };
+}
+
+// pipeline.125 C5 — the Undocked_Feed tab read once: column positions and each
+// approved night's PointsDelta / PointsShare / TargetCycle cell, by EpisodeId.
+// iSh < 0 = the tab has no PointsShare column yet (ensureFeedHeader adds it).
+function feedTabIndex(tab) {
+  if (!tab || !tab.length) throw new Error(FEED_TAB + ' unreadable — refusing to backfill');
+  const hdr = tab[0];
+  const iEp = hdr.indexOf('EpisodeId'), iPt = hdr.indexOf('PointsDelta'), iSh = hdr.indexOf('PointsShare'), iT = hdr.indexOf('TargetCycle');
+  if (iEp < 0 || iPt < 0) throw new Error(FEED_TAB + ' missing EpisodeId/PointsDelta — the header cell comes first (undockedShowGate ensureFeedHeader)');
+  const cell = {}, share = {}, rowOf = {}, target = {};
+  for (let r = 1; r < tab.length; r++) {
+    const v = String(tab[r][iEp] == null ? '' : tab[r][iEp]).trim();
+    if (!v) continue;
+    rowOf[v] = r + 1;
+    cell[v] = tab[r][iPt] === undefined ? '' : tab[r][iPt];
+    share[v] = iSh < 0 || tab[r][iSh] === undefined ? '' : tab[r][iSh];
+    const tv = iT >= 0 ? tab[r][iT] : '';
+    if (tv !== '' && tv != null && Number.isFinite(Number(tv))) target[v] = Number(tv);
+  }
+  return { hdr: hdr, iPt: iPt, iSh: iSh, rowOf: rowOf, cell: cell, share: share, target: target };
+}
+
+// Pure: the tab cells a plan would write — PointsDelta where it differs, and
+// PointsShare for nights that carry a share (K > 0). Only approved rows live on the tab.
+function tabUpdatesFor(plan, t) {
+  const out = [];
+  plan.nights.forEach(function (n) {
+    if (!(n.applied === 'yes' && n.episodeId && t.rowOf[n.episodeId])) return;
+    if (!samePoints(t.cell[n.episodeId], n.fact.value)) {
+      out.push({ episodeId: n.episodeId, col: 'PointsDelta', row: t.rowOf[n.episodeId], value: n.fact.value });
+    }
+    if (n.checkShare && !samePoints(t.share[n.episodeId], n.share)) {
+      out.push({ episodeId: n.episodeId, col: 'PointsShare', row: t.rowOf[n.episodeId], value: n.share });
+    }
+  });
+  return out;
 }
 
 function printPointsRescore(plan) {
@@ -966,73 +1048,89 @@ function printPointsRescore(plan) {
     console.log('  NOT PLACED (earned outside every archived night of the pilot, grace included):');
     plan.unplaced.forEach(function (u) { console.log('    ' + u.session + ' ' + u.name + ' ' + u.points + ' @ ' + u.at); });
   }
+  // pipeline.125 C5: with the game board on (K > 0), every night that changes,
+  // one line each — the diff the back-score go is given on.
+  const K = plan.opts && plan.opts.gameFrom;
+  if (K > 0) {
+    const rows = plan.nights.filter(function (n) { return n.changed || n.converted; })
+      .sort(function (a, b) { return (a.target || 0) - (b.target || 0) || String(a.episodeId || a.file).localeCompare(String(b.episodeId || b.file)); });
+    console.log('[rescore-points] game points from TargetCycle ' + K + (plan.opts.toGame ? ' (--to-game: every progress night converts)' : '') +
+      ': ' + plan.nights.filter(function (n) { return n.converted; }).length + ' night(s) convert, ' + rows.length + ' night(s) change on disk');
+    console.log('  EpisodeId | TargetCycle | pilot | PointsDelta old -> new | PointsShare | copies to write');
+    rows.forEach(function (n) {
+      const fmt = function (v) { return v === undefined ? '(none)' : v == null ? '(blank)' : String(v); };
+      console.log('  ' + (n.episodeId || n.file) + ' | ' + (n.target == null ? '?' : n.target) + ' | ' + n.popid + ' ' + (n.holder || '(blank)') +
+        ' | ' + fmt(n.before) + ' -> ' + fmt(n.fact.value) + ' | ' + (n.checkShare ? fmt(n.share) : '-') +
+        ' | ' + (n.stale.join(',') || 'tab only'));
+    });
+  }
 }
 
 async function applyPointsRescore(plan) {
   require('../lib/env');
   const sheets = require('../lib/sheets');
   const report = { disk: 0, tab: 0, noFeedRow: [], mismatched: [] };
-  const readTab = async function () {
-    const tab = await sheets.getSheetData(FEED_TAB);
-    if (!tab || !tab.length) throw new Error(FEED_TAB + ' unreadable — refusing to backfill');
-    const hdr = tab[0];
-    const iEp = hdr.indexOf('EpisodeId'), iPt = hdr.indexOf('PointsDelta');
-    if (iEp < 0 || iPt < 0) throw new Error(FEED_TAB + ' missing EpisodeId/PointsDelta — the header cell comes first (undockedShowGate ensureFeedHeader)');
-    const cell = {};
-    const rowOf = {};
-    for (let r = 1; r < tab.length; r++) {
-      const v = String(tab[r][iEp] == null ? '' : tab[r][iEp]).trim();
-      if (!v) continue;
-      rowOf[v] = r + 1;
-      cell[v] = tab[r][iPt] === undefined ? '' : tab[r][iPt];
-    }
-    return { iPt: iPt, rowOf: rowOf, cell: cell };
-  };
-  // Only approved rows live on the tab.
-  const tabStale = function (t, n) {
-    return n.applied === 'yes' && n.episodeId && t.rowOf[n.episodeId] && !samePoints(t.cell[n.episodeId], n.fact.value);
-  };
-  const t = await readTab();
-  const updates = [];
+  const readTab = async function () { return feedTabIndex(await sheets.getSheetData(FEED_TAB)); };
+  let t = await readTab();
+  // pipeline.125 C5: a PointsShare write needs the column; the header cell comes
+  // first (the gate's own widening path, read back), then the tab is read again.
+  if (t.iSh < 0 && plan.nights.some(function (n) { return n.checkShare; })) {
+    await require('./undockedShowGate').ensureFeedHeader(sheets, t.hdr); // lazy: the gate requires this file
+    t = await readTab();
+    if (t.iSh < 0) throw new Error(FEED_TAB + ' has no PointsShare column after the header write — refusing');
+  }
+  const ups = tabUpdatesFor(plan, t);
+  const updates = ups.map(function (u) {
+    const col = u.col === 'PointsShare' ? t.iSh : t.iPt;
+    return { range: FEED_TAB + '!' + sheets.columnIndexToLetter(col) + u.row, values: [[u.value == null ? '' : u.value]] };
+  });
+  report.tab = ups.length;
   plan.nights.forEach(function (n) {
-    if (tabStale(t, n)) {
-      updates.push({ range: FEED_TAB + '!' + sheets.columnIndexToLetter(t.iPt) + t.rowOf[n.episodeId],
-        values: [[n.fact.value == null ? '' : n.fact.value]] });
-      report.tab++;
-    } else if (n.applied === 'yes' && !(n.episodeId && t.rowOf[n.episodeId])) {
-      report.noFeedRow.push(n.episodeId || n.file);
-    }
+    if (n.applied === 'yes' && !(n.episodeId && t.rowOf[n.episodeId])) report.noFeedRow.push(n.episodeId || n.file);
   });
   if (updates.length) await sheets.batchUpdate(updates);
   plan.nights.filter(function (n) { return n.changed; }).forEach(function (n) {
-    if (n.stale.indexOf('archive') >= 0) {
+    if (n.stale.indexOf('archive') >= 0 || n.stale.indexOf('archive-share') >= 0) {
       const staged = JSON.parse(fs.readFileSync(n.stagedPath, 'utf8'));
-      staged.facts.points_delta = Object.assign({}, n.fact, { rescoredAt: new Date().toISOString() });
+      // The share is set once, from the progress fact the night was scored on —
+      // never overwritten, so a second run cannot copy game points into it.
+      if (n.shareFact && !staged.facts.points_share) staged.facts.points_share = Object.assign({}, n.shareFact);
+      if (n.stale.indexOf('archive') >= 0) staged.facts.points_delta = Object.assign({}, n.fact, { rescoredAt: new Date().toISOString() });
       fs.writeFileSync(n.stagedPath, JSON.stringify(staged, null, 2) + '\n');
     }
     if (n.stale.indexOf('intake') >= 0) {
       const row = JSON.parse(fs.readFileSync(n.intakePath, 'utf8'));
       row.PointsDelta = n.fact.value;
       if (row.FeedEvent) row.FeedEvent.PointsDelta = n.fact.value;
+      if (n.checkShare) {
+        row.PointsShare = n.share;
+        if (row.FeedEvent) row.FeedEvent.PointsShare = n.share;
+      }
       fs.writeFileSync(n.intakePath, JSON.stringify(row, null, 2) + '\n');
     }
     if (n.stale.indexOf('pack') >= 0) {
       const fp = path.join(FEED_DIR, 'c' + n.cycle + '.json');
       const pack = JSON.parse(fs.readFileSync(fp, 'utf8'));
-      (pack.events || []).forEach(function (e) { if (e.EpisodeId === n.episodeId) e.PointsDelta = n.fact.value; });
+      (pack.events || []).forEach(function (e) {
+        if (e.EpisodeId !== n.episodeId) return;
+        e.PointsDelta = n.fact.value;
+        if (n.checkShare) e.PointsShare = n.share;
+      });
       fs.writeFileSync(fp, JSON.stringify(pack, null, 2) + '\n');
     }
     report.disk++;
   });
   // Read every copy back: a fresh plan from disk must find nothing stale, and
   // the re-read tab must hold the derived value on every approved row.
-  const again = planPointsRescore(plan.accounts, archivedNights());
+  const again = planPointsRescore(plan.accounts, archivedNights(), plan.opts);
   const t2 = await readTab();
+  const tabLeft = {};
+  tabUpdatesFor(again, t2).forEach(function (u) { tabLeft[u.episodeId] = true; });
   // re-review F1: a copy that should exist and does not is a mismatch too — the
   // back-score cannot create it, so it must not report "every copy agrees".
   again.nights.forEach(function (n) {
     const where = n.stale.slice();
-    if (tabStale(t2, n)) where.push('tab');
+    if (n.episodeId && tabLeft[n.episodeId]) where.push('tab');
     if (!n.intakePath) where.push('no intake row');
     if (n.applied === 'yes' && !(n.episodeId && t2.rowOf[n.episodeId])) where.push('approved, no tab row');
     if (n.applied === 'yes' && !n.packEvent) where.push('approved, no feed-pack event');
@@ -1079,7 +1177,7 @@ module.exports = {
   V, CATEGORIES,
   loadEpisode, popidFromSession, inWindow, filterWindow,
   deriveCredits, deriveSystems, deriveCombat, deriveCargo, deriveMishaps, derivePoints,
-  accountFrom, progressPoints, planPointsRescore,
+  accountFrom, progressPoints, planPointsRescore, feedTabIndex, tabUpdatesFor,
   assemble, assertSplit, slimEntry,
   creditDeltaForEntry, entriesOf, planRescore, applyRescore,
 };
@@ -1089,6 +1187,7 @@ if (require.main === module) {
   let paths = [];
   let holder = null;
   let rescore = false, rescorePoints = false, apply = false, recentDays = null;
+  let gamePoints = false, toGame = false, gameFrom = null; // pipeline.125 C5
   for (let i = 0; i < argv.length; i++) {
     if (argv[i] === '--episode') paths.push(argv[++i]);
     else if (argv[i] === '--holder') holder = argv[++i];
@@ -1113,6 +1212,18 @@ if (require.main === module) {
       }
     }
     else if (argv[i] === '--apply') apply = true;
+    // pipeline.125 C5: --game-points (with --episode) scores the night on game
+    // points; --to-game (with --rescore-points) back-scores every progress night;
+    // --game-from N sets K for this run (else World_Config undockedGamePointsFrom).
+    else if (argv[i] === '--game-points') gamePoints = true;
+    else if (argv[i] === '--to-game') toGame = true;
+    else if (argv[i] === '--game-from') {
+      gameFrom = Number(argv[++i]);
+      if (!(Number.isInteger(gameFrom) && gameFrom >= 0)) {
+        console.error('--game-from needs a whole TargetCycle (0 = off), got ' + JSON.stringify(argv[i]));
+        process.exit(2);
+      }
+    }
     else {
       console.error('unknown arg ' + argv[i]);
       process.exit(2);
@@ -1123,9 +1234,30 @@ if (require.main === module) {
     console.log('[rescore-points] scope: ' + (recentDays
       ? 'pilots with a night in the last ' + recentDays + ' day(s), every archived night of each'
       : 'every archived pilot, every night'));
-    readAccounts(nights, recentDays).then(function (accounts) {
-      const plan = planPointsRescore(accounts, nights);
+    // pipeline.125 C5: K from --game-from, else the dial. K > 0 needs each
+    // night's TargetCycle, read off the tab here (a read; the dry run writes nothing).
+    const opts = { gameFrom: 0, toGame: toGame };
+    (async function () {
+      if (gameFrom != null) opts.gameFrom = gameFrom;
+      else opts.gameFrom = (await require('./undockedDials').read({ log: function (m) { console.log('[rescore-points] dials: ' + m); } })).undockedGamePointsFrom;
+      if (toGame && !(opts.gameFrom > 0)) throw new Error('--to-game needs K > 0 (World_Config undockedGamePointsFrom or --game-from N)');
+      let tabIdx = null;
+      if (opts.gameFrom > 0) {
+        require('../lib/env');
+        tabIdx = feedTabIndex(await require('../lib/sheets').getSheetData(FEED_TAB));
+        opts.targetOf = function (ep) { return tabIdx.target[ep]; };
+      }
+      return readAccounts(nights, recentDays).then(function (accounts) { return { accounts: accounts, tabIdx: tabIdx }; });
+    })().then(function (r) {
+      const accounts = r.accounts;
+      const plan = planPointsRescore(accounts, nights, opts);
       printPointsRescore(plan);
+      if (r.tabIdx) {
+        const ups = tabUpdatesFor(plan, r.tabIdx);
+        console.log('[rescore-points] tab cells to write: ' + ups.filter(function (u) { return u.col === 'PointsDelta'; }).length + ' PointsDelta + ' +
+          ups.filter(function (u) { return u.col === 'PointsShare'; }).length + ' PointsShare' +
+          (r.tabIdx.iSh < 0 && plan.nights.some(function (n) { return n.checkShare; }) ? ' + 1 header cell (PointsShare column)' : ''));
+      }
       if (!apply) { console.log('[rescore-points] dry-run — no write (add --apply)'); return; }
       return applyPointsRescore(plan).then(function (rep) {
         console.log('[rescore-points] wrote ' + rep.disk + ' archive/intake/feed set(s), ' + rep.tab + ' tab row(s)'
@@ -1161,7 +1293,7 @@ if (require.main === module) {
   }
   (async function () {
     for (let i = 0; i < paths.length; i++) {
-      const staged = await adaptEpisode(paths[i], holder);
+      const staged = await adaptEpisode(paths[i], holder, { gamePoints: gamePoints });
       const out = writeStaged(staged);
       console.log(summarize(staged));
       console.log('  wrote ' + path.relative(ROOT, out));

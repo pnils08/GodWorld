@@ -32,13 +32,18 @@ function validEpisode(event, cycle) {
     (event.CreditsDelta == null || (typeof event.CreditsDelta === 'number' && Number.isFinite(event.CreditsDelta))) &&
     Array.isArray(event.Systems) && event.Systems.every(s => typeof s === 'string') &&
     typeof event.CombatEvents === 'number' && Number.isFinite(event.CombatEvents) &&
-    typeof event.MishapCount === 'number' && Number.isFinite(event.MishapCount);
+    typeof event.MishapCount === 'number' && Number.isFinite(event.MishapCount) &&
+    (event.PointsDelta == null || (typeof event.PointsDelta === 'number' && Number.isFinite(event.PointsDelta)));
 }
+// pipeline.125 C5 (F10): the night's points ride the line, so Nia can recall a
+// prior night's score and Rhea's gate checks it against the same approved row.
+// A pack event from before points were read (no PointsDelta) says unsettled.
 function episodeLine(cycle, event, name) {
   const credits = event.CreditsDelta == null ? 'credits unsettled' : 'credits ' + Number(event.CreditsDelta);
+  const points = event.PointsDelta == null ? 'points unsettled' : 'points ' + Number(event.PointsDelta);
   const systems = event.Systems.length ? event.Systems.join(', ') : 'systems unlisted';
   return {
-    text: 'C' + cycle + ' UNDOCKED: ' + name + ' — ' + credits +
+    text: 'C' + cycle + ' UNDOCKED: ' + name + ' — ' + points + '; ' + credits +
       '; systems ' + systems + '; combat ' + Number(event.CombatEvents) +
       '; mishaps ' + Number(event.MishapCount) + '.',
     src: 'tool:undocked_history:feed/c' + cycle + '.json#' + event.EpisodeId,

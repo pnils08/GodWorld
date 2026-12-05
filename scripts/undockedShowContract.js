@@ -12,7 +12,7 @@ const EVENT_TYPE = 'undocked-episode';
 const FEED_HEADERS = Object.freeze([
   'Cycle', 'EventType', 'POPID', 'Holder', 'EpisodeId',
   'CreditsDelta', 'Systems', 'CombatEvents', 'MishapCount',
-  'Magnitude', 'Flags', 'StagedPath', 'PointsDelta',
+  'Magnitude', 'Flags', 'StagedPath', 'PointsDelta', 'PointsShare',
 ]);
 
 const FOURTH_WALL = /videogame|video game|commander|get_action_log|mcp__|openrouter|tool_error|spacemolt-lib/i;
@@ -75,10 +75,31 @@ function magnitude(staged) {
   return Math.min(5, m);
 }
 
+// pipeline.125 C5: a contract closed out there — the night's windowed mission
+// entries hold a completion (the game's own `mission.completed`).
+function closedContract(staged) {
+  const byCat = (staged.facts && staged.facts.entries && staged.facts.entries.value) || {};
+  return (byCat.mission || []).some(function (e) { return e && e.event_type === 'mission.completed'; });
+}
+
+// pipeline.125 C5: the night on the share board (points x share of each
+// achievement moved), kept beside PointsDelta so the share board's weeks and
+// slips placed on it settle on their own scale after the board moves to game
+// points. The adapter's points_share fact first; a night scored before that
+// fact existed carries its share in points_delta when its basis is progress.
+// null = no before-flight read, so the night has no share score.
+function shareValue(staged) {
+  const f = staged.facts || {};
+  if (f.points_share && Object.prototype.hasOwnProperty.call(f.points_share, 'value')) return f.points_share.value;
+  if (f.points_delta && f.points_delta.basis === 'progress') return factValue(f.points_delta, null);
+  return null;
+}
+
 function projectFeed(staged, cycle, stagedPath, seq) {
   const flags = [];
   if (openEscrow(staged)) flags.push('open_escrow');
   flags.push('credits_delta_windowed');
+  if (closedContract(staged)) flags.push('contract');
   const combat = factValue(staged.facts.combat_results, { events: 0 }) || { events: 0 };
   const mishaps = factValue(staged.facts.mishaps, []) || [];
   const systems = factValue(staged.facts.systems_visited, []) || [];
@@ -93,6 +114,7 @@ function projectFeed(staged, cycle, stagedPath, seq) {
     // research.31: the night's achievement points (the board's first score).
     // Nullable like CreditsDelta — a night staged before 10-30 has none.
     PointsDelta: factValue(staged.facts.points_delta, null),
+    PointsShare: shareValue(staged),
     Systems: systems.slice(),
     CombatEvents: Number(combat.events) || 0,
     MishapCount: mishaps.length,
@@ -119,5 +141,5 @@ function validateFeed(row) {
 
 module.exports = {
   V, EVENT_TYPE, FEED_HEADERS, FOURTH_WALL,
-  openEscrow, magnitude, projectFeed, validateFeed,
+  openEscrow, magnitude, projectFeed, validateFeed, closedContract, shareValue,
 };

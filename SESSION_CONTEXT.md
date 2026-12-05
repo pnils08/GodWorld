@@ -4,4 +4,4 @@
 
 **NEXT[research-build]:** pipeline.128 → read C118 Sat 16:00 Pulse: [lookups]/[narrator] log, does her lead match the world read's top piece (if not, weight order to builder). Then infrastructure.21: Mags to the credit (own key), Task 12, Task 2 after Sun door-knock. Hold: engine.350; IA worker.
 
-**NEXT[engine-sheet]:** pipeline.129 → Tasks 1–3 (August fallback, returning brief, standings leader) before Sun night's first two-a-night flight; daytime merge. Stage 100/101 bench-smoked, first live fire C119. Sun 12-06: pipeline.110 C119 directive, D5 trial 2, door-knock. Then pipeline.127, pipeline.100, civic.51.
+**NEXT[engine-sheet]:** pipeline.129 → read the board after the 20:30 run; on Mike's spend unlock (outside 20:15–21:45) smoke `p129-merge` (task4/SMOKE.txt A+B, runner --dry-run), then merge before Sun night's flight. Then pipeline.130. Sun 12-06: pipeline.110 C119 directive, D5 trial 2, door-knock.

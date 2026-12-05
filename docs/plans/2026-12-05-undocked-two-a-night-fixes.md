@@ -39,6 +39,7 @@ pointers:
 ## Builder rulings
 
 - 2026-12-05 — Mid-week board: "Aired + week so far" (the board ranks aired weeks only, one leader everywhere; each pilot carries the week's unaired points beside it).
+- 2026-12-05 — Go-live for Tasks 1/2/4/5: "Unlock, smoke, merge" — on the builder's spend unlock (outside 20:15–21:45), the Task 4 smoke kit (A: jump in flight; B: idle stop then window) and one runner --dry-run from the branch, then merge `p129-merge` to main before Sun 12-06 night's flight.
 - 2026-12-05 — The board's Sunday lag (agy F3): "Recount after the fire" (pipeline.130).
 - 2026-12-05 — Task 5, a night that airs late (fire landed mid-run): counts in the week it airs for bets ("Yes, it's that week's"); keeps the week it was flown on its record ("Week it was flown"); the rest of the night: "Which ever fits a 'reality game show' … lottery chosen citizens to compete in a space exploration reality show" → the week's cast finishes the night (the episode was cast and begun under that lineup; today's behaviour, no change); the in-fire residual: "I'll go with what you recommended" → recorded, left (fires run by day; bites only on a fire during 20:30–~21:22).
 - 2026-12-05 — A night with no readable cast (tab unreadable after retries, or no cast drawn for the target): "No flight, flagged".

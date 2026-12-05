@@ -1,8 +1,8 @@
 {
-  "generated": "2026-12-01",
+  "generated": "2026-12-04",
   "generator": "scripts/stubEngine.js",
   "filesScanned": 179,
-  "functionsMapped": 1840,
+  "functionsMapped": 1841,
   "sFields": {
     "absoluteCycle": {
       "writers": [
@@ -2662,6 +2662,15 @@
         "phase05-citizens/generateCitizensEvents.js::generateCitizensEvents_"
       ]
     },
+    "undockedPilotNight": {
+      "writers": [
+        "phase02-world-state/loadEventContentLedger.js::loadUndockedFeed_"
+      ],
+      "readers": [
+        "phase02-world-state/loadEventContentLedger.js::loadUndockedFeed_",
+        "phase05-citizens/generateCitizensEvents.js::generateCitizensEvents_"
+      ]
+    },
     "undockedPilots": {
       "writers": [
         "phase02-world-state/loadEventContentLedger.js::loadUndockedFeed_"
@@ -4827,6 +4836,7 @@
         "phase01-config/engine94SheetContract.js::ensureEngine94SheetContract_",
         "phase01-config/engine94SheetContract.js::ensureEngine95Config_",
         "phase01-config/engine94SheetContract.js::ensureEngine96Config_",
+        "phase01-config/engine94SheetContract.js::ensurePipeline125Config_",
         "phase01-config/godWorldEngine2.js::closeCycleFire_",
         "phase01-config/godWorldEngine2.js::readFireGuardConfig_",
         "phase01-config/godWorldEngine2.js::verifyCycleCountPersisted_",

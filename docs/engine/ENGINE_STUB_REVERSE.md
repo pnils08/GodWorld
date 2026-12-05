@@ -1,6 +1,6 @@
 # Engine Stub Reverse Index
 
-**Generated:** 2026-12-01 by `scripts/stubEngine.js` (mechanical — no LLM).
+**Generated:** 2026-12-04 by `scripts/stubEngine.js` (mechanical — no LLM).
 
 **Purpose:** Cheap lookup — given an `S.*` field or sheet name, find every function that reads or writes it. Companion to `ENGINE_STUB_MAP.md` (forward: function → fields).
 
@@ -14,7 +14,7 @@
 
 ---
 
-**Files scanned:** 179 · **Functions mapped:** 1840 · **S.* fields:** 394 · **Sheets:** 65
+**Files scanned:** 179 · **Functions mapped:** 1841 · **S.* fields:** 395 · **Sheets:** 65
 
 ## S.* / ctx.summary reverse index
 
@@ -393,6 +393,7 @@
 | `S.undockedBoard` | `phase02-world-state/loadEventContentLedger.js::loadUndockedFeed_` | `phase02-world-state/loadEventContentLedger.js::loadUndockedFeed_`, `phase05-citizens/casinoLedgerEngine.js::processCasinoLedger_`, `phase05-citizens/generateCitizensEvents.js::generateCitizensEvents_` | 1 | 3 |
 | `S.undockedFeedEntries` | `phase02-world-state/loadEventContentLedger.js::loadUndockedFeed_` | `phase01-config/godWorldEngine2.js::runCyclePhases_`, `phase01-config/godWorldEngine2.js::runWorldCycleLocked_`, `phase02-world-state/loadEventContentLedger.js::loadUndockedFeed_`, `phase05-citizens/casinoLedgerEngine.js::processCasinoLedger_`, `phase05-citizens/generateCitizensEvents.js::generateCitizensEvents_` | 1 | 5 |
 | `S.undockedNextCast` | `phase05-citizens/casinoLedgerEngine.js::undockedDrawCast_` | `phase05-citizens/casinoLedgerEngine.js::casinoUpcoming_`, `phase05-citizens/casinoLedgerEngine.js::undockedDrawCast_` | 1 | 2 |
+| `S.undockedPilotNight` | `phase02-world-state/loadEventContentLedger.js::loadUndockedFeed_` | `phase02-world-state/loadEventContentLedger.js::loadUndockedFeed_`, `phase05-citizens/generateCitizensEvents.js::generateCitizensEvents_` | 1 | 2 |
 | `S.undockedPilots` | `phase02-world-state/loadEventContentLedger.js::loadUndockedFeed_` | `phase02-world-state/loadEventContentLedger.js::loadUndockedFeed_`, `phase05-citizens/casinoLedgerEngine.js::processCasinoLedger_`, `phase05-citizens/generateCitizensEvents.js::generateCitizensEvents_` | 1 | 3 |
 | `S.v3Arcs` | _(none)_ | `phase08-v3-chicago/v3NeighborhoodWriter.js::saveV3NeighborhoodMap_` | 0 | 1 |
 | `S.v3CalendarContext` | `phase08-v3-chicago/v3Integration.js::v3Integration_` | _(none)_ | 1 | 0 |
@@ -489,7 +490,7 @@ Sheet detection: `getSheetByName`, `queue*Intent_`, known sheet-name string + wr
 | `Transit_Metrics` | `utilities/ensureTransitMetrics.js::batchRecordTransitMetrics_`, `utilities/ensureTransitMetrics.js::recordTransitMetrics_` | `utilities/ensureTransitMetrics.js::batchRecordTransitMetrics_`, `utilities/ensureTransitMetrics.js::getTransitMetrics_`, `utilities/ensureTransitMetrics.js::recordTransitMetrics_` | 2 | 3 |
 | `Undocked_Draw` | `phase05-citizens/casinoLedgerEngine.js::undockedDrawCast_` | `phase05-citizens/casinoLedgerEngine.js::undockedDrawCast_` | 1 | 1 |
 | `Undocked_Feed` | _(none)_ | `phase02-world-state/loadEventContentLedger.js::loadUndockedFeed_` | 0 | 1 |
-| `World_Config` | _(none)_ | `phase01-config/engine94SheetContract.js::ensureCivic51Config_`, `phase01-config/engine94SheetContract.js::ensureEngine133Config_`, `phase01-config/engine94SheetContract.js::ensureEngine135Config_`, `phase01-config/engine94SheetContract.js::ensureEngine148Config_`, `phase01-config/engine94SheetContract.js::ensureEngine157Config_`, …(+27 more) | 0 | 32 |
+| `World_Config` | _(none)_ | `phase01-config/engine94SheetContract.js::ensureCivic51Config_`, `phase01-config/engine94SheetContract.js::ensureEngine133Config_`, `phase01-config/engine94SheetContract.js::ensureEngine135Config_`, `phase01-config/engine94SheetContract.js::ensureEngine148Config_`, `phase01-config/engine94SheetContract.js::ensureEngine157Config_`, …(+28 more) | 0 | 33 |
 | `World_Drift_Report` | _(none)_ | `phase03-population/generateMonthlyDriftReport.js::generateMonthlyDriftReport` | 0 | 1 |
 | `World_Population` | `phase03-population/finalizeWorldPopulation.js::finalizeWorldPopulation_` | `phase01-config/godWorldEngine2.js::updateWorldPopulation_`, `phase03-population/applyDemographicDrift.js::applyDemographicDrift_`, `phase03-population/finalizeWorldPopulation.js::finalizeWorldPopulation_`, `phase03-population/generateMonthlyDriftReport.js::generateMonthlyDriftReport`, `phase05-citizens/citizenContextBuilder.js::diagnoseLedgerStructure`, …(+7 more) | 1 | 12 |
 | `WorldEvents_Ledger` | `phase10-persistence/recordWorldEventsv25.js::recordWorldEvents25_` | `phase04-events/worldEventsEngine.js::worldEventsEngine_`, `phase10-persistence/recordWorldEventsv25.js::ensureWorldEventsLedger_`, `phase10-persistence/recordWorldEventsv25.js::recordWorldEvents25_`, `phase10-persistence/recordWorldEventsv25.js::upgradeWorldEventsLedger_` | 1 | 4 |

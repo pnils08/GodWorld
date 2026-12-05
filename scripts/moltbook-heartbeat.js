@@ -330,13 +330,13 @@ function callOpenRouterRaw(payloadObj) {
   // builder 2026-10-12: newer DeepSeek runs with its hidden reasoning off
   if (/^deepseek\/deepseek-v4/.test(payloadObj.model) && !payloadObj.reasoning) payloadObj = Object.assign({ reasoning: { enabled: false } }, payloadObj);
   return new Promise((resolve, reject) => {
-    const payload = JSON.stringify(payloadObj);
+    const payload = JSON.stringify(Object.assign({ user: require('../lib/orKey').tagFor('W9') }, payloadObj));
     const req = https.request({
       hostname: 'openrouter.ai', path: '/api/v1/chat/completions', method: 'POST',
       headers: {
         'Content-Type': 'application/json',
         'Content-Length': Buffer.byteLength(payload),
-        'Authorization': 'Bearer ' + process.env.OPENROUTER_API_KEY,
+        'Authorization': 'Bearer ' + require('../lib/orKey').keyFor('W9'),
         'HTTP-Referer': 'https://godworld.local',
         'X-Title': 'GodWorld moltbook heartbeat'
       }

@@ -1,0 +1,29 @@
+◇ injected env (33) from ../.config/godworld/.env // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+{
+ "label": "p125-bad",
+ "expect": 118,
+ "at": "2026-12-05T06:01:36.976Z",
+ "pre": {
+  "bench": 118,
+  "live": 118,
+  "ee": 10,
+  "rileyLast": 118,
+  "checkpoint": null
+ },
+ "wallS": 11,
+ "http": 200,
+ "resp": {
+  "ok": false,
+  "error": "engine.94 Sheet contract: invalid World_Config.undockedCastN"
+ },
+ "post": {
+  "bench": 118,
+  "live": 118,
+  "ee": 10,
+  "rileyLast": 118,
+  "checkpoint": null
+ },
+ "newEE": [],
+ "verdict": "HALT",
+ "why": "bench advanced 0 (want exactly 1)"
+}

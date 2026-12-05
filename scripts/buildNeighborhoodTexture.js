@@ -277,11 +277,11 @@ async function generateTexture(system, user) {
     const r = await fetch('https://openrouter.ai/api/v1/chat/completions', {
       method: 'POST',
       headers: {
-        Authorization: 'Bearer ' + process.env.OPENROUTER_API_KEY,
+        Authorization: 'Bearer ' + require('../lib/orKey').keyFor('W9'),
         'Content-Type': 'application/json',
         'HTTP-Referer': 'https://godworld.local',
       },
-      body: JSON.stringify({
+      body: JSON.stringify({ user: require('../lib/orKey').tagFor('W9'),
         model,
         max_tokens: 2200,
         temperature: 0.7,

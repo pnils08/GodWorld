@@ -100,9 +100,20 @@ This manifest is the registry of all active Google Sheets tabs hooked into the P
   first 13-column row and refuses any other header mismatch. Transport
   window, not an archive: the git-tracked feed packs under
   `output/spacemolt-show/feed/` are the track record.
+  `PointsShare` (col N, pipeline.125, 2026-12-04; trailing, written by the node
+  push once C5 widens the tab — a 13-column tab reads as before): the night's
+  share-scale points, kept beside a game-scale PointsDelta. Read by
+  `loadUndockedFeed_` into `pointsShare` on each airing entry; the casino settles
+  a `points_ou` slip placed before World_Config `undockedGamePointsFrom` (K) on it
+  (a blank share on a TargetCycle ≥ K row voids `points-unread`). The same read
+  folds this Cycle's rows per pilot into `S.undockedPilotNight` (points, credits,
+  `contract` flags, nights; a blank nulls the field) for the `pilotpoints` /
+  `pilotcredits` / `pilotcontracts` Conditions terms, and from K breaks a board
+  points tie by credits, then the earlier tab row where the running total last
+  rose, then POPID (same rule as `undockedStandings.js`).
 - **`Undocked_Draw`**: next cycle's UNDOCKED cast (engine.175, S438). `undockedDrawCast_`
   (`phase05-citizens/casinoLedgerEngine.js`, Step 2.44 of the wealth pass) draws
-  3 + 3 alternates from the ledger with `ctx.rng` at fire N and appends them at
+  World_Config `undockedCastN` (seeded 3, pipeline.125) + 3 alternates from the ledger with `ctx.rng` at fire N and appends them at
   `TargetCycle = N+1`; the same fire's casino places show slips against that cast
   (`c<N+1>:<POPID>`). Read by `scripts/cron-undocked-run.js` (kimi's half) for the
   nightly pilot. Missing tab = no draw (bench-first switch). Append-only.
@@ -144,7 +155,7 @@ Rule (engine rules): sheet writes go through `ctx.writeIntents`; only `phase10-p
 | `phase10-persistence/buildCyclePacket.js` `persistCareJusticeCensus_` | Care_Justice_Census | phase10-loc | Task 8: own phase entry `Phase10-CareJusticeCensus`, right after `Phase10-CyclePacket` at both entry points. Reads both care ledgers fresh and the census tab's last ten blocks; every decision is pure code in `utilities/careJusticeAccounting.js` (`planCareJusticeCensus_`, `careJusticeWritePlan_`). One explicit-range `setValues` under `persistWithRetry_` (locate-compare-write is the retried unit), then a read-back of the block. Writes only this Cycle's block and `unavailable` blocks for missed Cycles; never rewrites an earlier Cycle; skips dry-run and replay. `requireTab_` throws when the pre-created tab is missing |
 | `phase01-config/initSimulationLedger.js` | Simulation_Ledger | (read) | single-cycle read into shared `ctx.ledger`; all SL touchers push to `ctx.ledger.rows`, never the sheet |
 | `phase01-config/loadPreviousEvening.js` `mirrorCarryForwardToSheet_` | Carry_Forward_Store | phase10-loc | upserts from `saveEveningSnapshot_` / `savePreviousCycleState_` / `writeChaosNeighborhoodStore_`; writes run under `persistWithRetry_` / `appendRowWithRetry_` (engine.119 T2); a missing tab skips the mirror with a log line, never creates (the prop layer still holds the blob); Phase-1 loaders read it as fallback |
-| `phase01-config/engine94SheetContract.js` `ensureEngine94SheetContract_` / `ensureEngine133Config_` / `ensureEngine135Config_` / `ensureEngine96Config_` / `ensureEngine213Config_` | World_Config, Civic_Office_Ledger (header) | schema-setup | code-carried self-arm before any Cycle write: appends missing config rows (engine.94 fourteen; engine.133 five) + missing civic header columns, ≤1× per spreadsheet lifetime, verified by re-inspect; validates when present. Row was missing here since engine.94 landed — added engine.133 (2026-08-29) |
+| `phase01-config/engine94SheetContract.js` `ensureEngine94SheetContract_` / `ensureEngine133Config_` / `ensureEngine135Config_` / `ensureEngine96Config_` / `ensureEngine213Config_` / `ensurePipeline125Config_` | World_Config, Civic_Office_Ledger (header) | schema-setup | code-carried self-arm before any Cycle write: appends missing config rows (engine.94 fourteen; engine.133 five) + missing civic header columns, ≤1× per spreadsheet lifetime, verified by re-inspect; validates when present. Row was missing here since engine.94 landed — added engine.133 (2026-08-29) |
 | `phase05-citizens/applyBusinessDynamics.js` `archiveClosedBusinesses_` | Business_Ledger (deleteRow), Business_Archive (append) | post-commit-archive | engine.96 Task 7 (S413): `Phase11-BusinessArchive`, after Phase 10 — copy the committed row + exit metadata, read back by BIZ_ID, then remove; a failed read-back keeps the source. Never creates the tab (Phase-10 ensure intent does). The citizen-archive protocol (engine.90) |
 | `utilities/archiveCitizenExits.js` `archiveCitizenExits_` | Citizen_Archive (block append), Simulation_Ledger (`deleteRows`, contiguous runs bottom-up) | post-commit-archive | engine.90 Commit 5 (S428): `Phase11-CitizenArchive`, after BusinessArchive, before MaintainLifeHistoryLog — gated on World_Config `citizenArchiveEnabled=1` (else no-op; `requireTab_` sits inside the gate). Reads the COMMITTED sheet, never `ctx.ledger.rows`. Every `deceased` / `Traded` row: snapshot A–BC verbatim + 7 metadata cells → one block append → read back by POPID+ExitCycle → only verified rows leave; (POPID, ExitCycle, ArchiveReason) unique so a same-cycle re-fire skips. Bumps `popIdHighWater` through the cache flush when an archived POPID sits above it. Counters in the fire JSON as `citizenArchive` |
 | `phase03-population/applyDemographicDrift.js` | World_Population | own-tab | |

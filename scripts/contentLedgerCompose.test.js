@@ -87,7 +87,8 @@ function makeCtx(rows, rng, ledgerRows, feedRows) {
   const ctx = {
     now: new Date(0),
     rng,
-    config: { ...GRIEF_CONFIG, gcSurfaceChance: 0.06, hoodFloorSurfaceQuota: 0 }, // engine.148 dials (self-armed on World_Config in prod)
+    config: { ...GRIEF_CONFIG, gcSurfaceChance: 0.06, hoodFloorSurfaceQuota: 0,
+      undockedCastN: 3, undockedGamePointsFrom: 0, undockedPilotLinesFromNight: 0 }, // engine.148 dials; pipeline.125's three at today's values (self-armed on World_Config in prod)
     ss: {
       getSheetByName: (name) => {
         if (name === 'Event_Content_Ledger' && ledgerRows) {

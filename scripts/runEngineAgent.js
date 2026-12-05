@@ -270,7 +270,7 @@ if (DRY) {
 const Anthropic = require('@anthropic-ai/sdk');
 const client = PROVIDER === 'anthropic'
   ? new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY })
-  : new Anthropic({ apiKey: process.env.OPENROUTER_API_KEY, baseURL: 'https://openrouter.ai/api' });
+  : require('../lib/orKey').tagClient(new Anthropic({ apiKey: require('../lib/orKey').keyFor('BUILD'), baseURL: 'https://openrouter.ai/api' }), 'BUILD');
 
 (async () => {
   const messages = [{ role: 'user', content: kickoff }];

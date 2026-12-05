@@ -1,0 +1,4 @@
+before: bench A1 "" | live A1 "" | script reads null
+marked bench: script reads {"state":"corrupt","raw":"AIMCHECK-1004"} | live A1 ""
+cleared: bench A1 "" | script reads null
+AIM = BENCH (script read the bench marker)

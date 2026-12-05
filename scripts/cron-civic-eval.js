@@ -112,7 +112,7 @@ ImplementationPhase MUST be one of: ${[...PHASES].join(', ')}.
 Never invent citizens, businesses, statistics, or votes not present in your packet.`;
 
 function callOpenRouter(model, system, user, maxTokens) {
-  const body = JSON.stringify({
+  const body = JSON.stringify({ user: require('../lib/orKey').tagFor('TEST'),
     model, max_tokens: maxTokens || 3000,
     messages: [{ role: 'system', content: system }, { role: 'user', content: user }]
   });
@@ -121,7 +121,7 @@ function callOpenRouter(model, system, user, maxTokens) {
       hostname: 'openrouter.ai', path: '/api/v1/chat/completions', method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'Authorization': 'Bearer ' + process.env.OPENROUTER_API_KEY,
+        'Authorization': 'Bearer ' + require('../lib/orKey').keyFor('TEST'),
         'Content-Length': Buffer.byteLength(body)
       }, timeout: 180000
     }, res => {

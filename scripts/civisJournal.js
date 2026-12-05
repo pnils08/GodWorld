@@ -338,9 +338,9 @@ async function callReasoner(system, user) {
   if (!process.env.OPENROUTER_API_KEY) throw new Error('OpenRouter key unavailable');
   const r = await fetch('https://openrouter.ai/api/v1/chat/completions', {
     method: 'POST',
-    headers: { Authorization: 'Bearer ' + process.env.OPENROUTER_API_KEY,
+    headers: { Authorization: 'Bearer ' + require('../lib/orKey').keyFor('W8'),
       'Content-Type': 'application/json', 'HTTP-Referer': 'https://godworld.local' },
-    body: JSON.stringify({ model: REASONER, max_tokens: ANSWER_TOKENS + THINK_BUDGET, temperature: 0.3,
+    body: JSON.stringify({ user: require('../lib/orKey').tagFor('W8'), model: REASONER, max_tokens: ANSWER_TOKENS + THINK_BUDGET, temperature: 0.3,
       reasoning: { enabled: true, max_tokens: THINK_BUDGET },
       response_format: { type: 'json_object' },
       messages: [{ role: 'system', content: system }, { role: 'user', content: user }] }),
@@ -362,8 +362,8 @@ async function callReasoner(system, user) {
 async function callSonnet(system, user) {
   if (!process.env.OPENROUTER_API_KEY) throw new Error('OpenRouter key unavailable');
   const Anthropic = require('@anthropic-ai/sdk');
-  const client = new Anthropic({ apiKey: process.env.OPENROUTER_API_KEY,
-    baseURL: 'https://openrouter.ai/api' });
+  const client = require('../lib/orKey').tagClient(new Anthropic({ apiKey: require('../lib/orKey').keyFor('W8'),
+    baseURL: 'https://openrouter.ai/api' }), 'W8');
   const result = await client.messages.create({ model: FALLBACK,
     max_tokens: ANSWER_TOKENS + THINK_BUDGET, system,
     messages: [{ role: 'user', content: user }] });

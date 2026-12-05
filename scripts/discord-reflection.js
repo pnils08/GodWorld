@@ -245,7 +245,7 @@ async function callClaude(systemPrompt, userPrompt) {
     claude = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
   } else {
     if (!process.env.OPENROUTER_API_KEY) throw new Error('OPENROUTER_API_KEY not set');
-    claude = new Anthropic({ apiKey: process.env.OPENROUTER_API_KEY, baseURL: 'https://openrouter.ai/api' });
+    claude = require('../lib/orKey').tagClient(new Anthropic({ apiKey: require('../lib/orKey').keyFor('W8'), baseURL: 'https://openrouter.ai/api' }), 'W8');
   }
 
   // Two-phase (S252 flaw fix). The single agentic loop returned EMPTY: she
@@ -258,9 +258,13 @@ async function callClaude(systemPrompt, userPrompt) {
   var MAX_ROUNDS = 6;
 
   log.info('Reflection phase 1 (explore)...');
+  // infrastructure.21 (builder 12-04 "log first, then decide"): rounds used and whether the cap ended the look.
+  var rounds = 0, capHit = false;
   for (var r = 0; r < MAX_ROUNDS; r++) {
+    rounds++;
+    // 2000, not 1000: Sonnet 5.5 thinks before it calls a tool (agy 12-04 F3); only used tokens bill.
     var resp = await claude.messages.create({
-      model: REFLECTION_MODEL, max_tokens: 1000, system: systemPrompt,
+      model: REFLECTION_MODEL, max_tokens: 2000, system: systemPrompt,
       messages: messages, tools: [SEARCH_TOOL]
     });
     var toolUses = (resp.content || []).filter(function (b) { return b.type === 'tool_use'; });
@@ -278,10 +282,13 @@ async function callClaude(systemPrompt, userPrompt) {
           return { type: 'tool_result', tool_use_id: tu.id, content: result };
         })
       });
+      if (r === MAX_ROUNDS - 1) capHit = true;
       continue;
     }
+    if (resp.stop_reason === 'max_tokens') log.warn('Reflection explore round ' + rounds + ' cut at max_tokens');
     break;  // she stopped looking on her own
   }
+  log.info('Reflection explore: ' + rounds + ' of ' + MAX_ROUNDS + ' round(s)' + (capHit ? ' — the cap ended the look' : ', stopped on her own'));
 
   log.info('Reflection phase 2 (compose) after ' + searches.length + ' search(es)...');
   var composeUser = userPrompt +
@@ -294,12 +301,17 @@ async function callClaude(systemPrompt, userPrompt) {
     'If last night you said you would do something tomorrow, this IS tomorrow — pick up that thread and ' +
     'move it forward (did you do it? what came of it?), do not restate the intention. ' +
     'Write about what is NEW or what CHANGED since last night. A life moves; so should this.';
+  // 3000, not 1000: three of six nights to 12-05 spent the whole 1,000 (thinking + text) and one came back
+  // 278 chars, cut (agy 12-04 F3). A cut or empty reflection is not written to her page.
   var fin = await claude.messages.create({
-    model: REFLECTION_MODEL, max_tokens: 1000, system: systemPrompt,
+    model: REFLECTION_MODEL, max_tokens: 3000, system: systemPrompt,
     messages: [{ role: 'user', content: composeUser }]
   });
   var text = (fin.content || []).filter(function (b) { return b.type === 'text'; })
     .map(function (b) { return b.text; }).join('');
+  if (['max_tokens', 'refusal', 'pause_turn', 'tool_use'].indexOf(fin.stop_reason) >= 0 || !text.trim()) {
+    throw new Error('reflection compose stopped on ' + fin.stop_reason + ' with ' + text.length + ' chars — not written to her page');
+  }
 
   log.info('Reflection: ' + text.length + ' chars, ' + searches.length + ' search(es)' +
     (searches.length ? ': ' + searches.join(' | ') : '') +

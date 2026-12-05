@@ -709,6 +709,23 @@ function generateCitizensEvents_(ctx) {
   // The leader is a pilot most weeks, and a pilot's pool is show-only (below), so a
   // $LEADER row would land on the leader's own LifeHistory. Per-citizen, at pool fill.
   var undockedLeaderPop = (S.undockedBoard && S.undockedBoard.leaderPopId) ? String(S.undockedBoard.leaderPopId).trim().toUpperCase() : "";
+  // pipeline.125: one field of a pilot's night fold (S.undockedPilotNight, Phase 2); null when not flying or unread.
+  function undockedNightOf_(pop, field) {
+    var night = S.undockedPilotNight && S.undockedPilotNight[String(pop).trim().toUpperCase()];
+    if (!night || night[field] === null || night[field] === undefined) return null;
+    return night[field];
+  }
+  // pipeline.125: undockedPilotLinesFromNight (0 = a pilot's pool is every show line, as before; 1 = pilot lines
+  // only). Read once, before any citizen is touched, and only in a Cycle someone is flying — the only Cycle the
+  // pilot pool cut runs. Absent or not 0/1 stops by name (ADR-0015 §4), never a default.
+  var undockedPilotLinesDial = null;
+  if (S.undockedPilots && Object.keys(S.undockedPilots).length) {
+    var uplRaw = ctx.config ? ctx.config.undockedPilotLinesFromNight : undefined;
+    if (uplRaw !== 0 && uplRaw !== 1 && uplRaw !== '0' && uplRaw !== '1') {
+      throw new Error('pipeline.125: World_Config undockedPilotLinesFromNight missing or not 0/1 — ensurePipeline125Config_ did not run (ADR-0015)');
+    }
+    undockedPilotLinesDial = Number(uplRaw);
+  }
   var eclEntityAvail_ = {
     PILOT: undockedAiringPilots.length > 0,
     PILOTROLE: undockedAiringPilotsWithRole.length > 0,
@@ -4146,7 +4163,13 @@ function generateCitizensEvents_(ctx) {
         asseason: clubScopes.asseason,
         asplayed: clubScopes.asplayed,
         oaksplayed: clubScopes.oaksplayed,
-        clubplayed: clubScopes.clubplayed
+        clubplayed: clubScopes.clubplayed,
+        // pipeline.125 (builder 2026-12-04: "lines follow the night"): this pilot's night, folded by
+        // loadUndockedFeed_. Null for a citizen not flying this Cycle and for a field a blank night nulled —
+        // either fails the term closed.
+        pilotpoints: undockedNightOf_(popId, "points"),
+        pilotcredits: undockedNightOf_(popId, "credits"),
+        pilotcontracts: undockedNightOf_(popId, "contracts")
       };
       for (var clk in contentLedger.lines) {
         if (!contentLedger.lines.hasOwnProperty(clk)) continue;
@@ -4259,18 +4282,22 @@ function generateCitizensEvents_(ctx) {
     // gates as designed. Non-pilots drawing audience lines is correct: the
     // broadcast is citywide, only the cockpit is not.
     if (S.undockedPilots && S.undockedPilots[String(popId).trim().toUpperCase()]) {
+      // pipeline.125 (builder 2026-12-04: "lines follow the night"; F6): at undockedPilotLinesFromNight = 1 a pilot
+      // keeps only the pilot rows (ecl:kind:pilot), which read their own night — never the audience's wager or
+      // watch lines. At 0 the cut is the show tag, as before. The dial is read before the citizen loop (above).
+      var showTag = undockedPilotLinesDial === 1 ? 'ecl:kind:pilot' : 'source:undocked';
       var showPool = [];
       for (var upi = 0; upi < pool.length; upi++) {
         var upTags = pool[upi].tags || [];
         for (var upt = 0; upt < upTags.length; upt++) {
-          if (upTags[upt] === 'source:undocked') { showPool.push(pool[upi]); break; }
+          if (upTags[upt] === showTag) { showPool.push(pool[upi]); break; }
         }
       }
       if (showPool.length) {
         pool = showPool;
       } else {
         Logger.log('generateCitizensEvents_: ' + popId + ' is flying c' +
-          (S.cycle || '?') + ' but no source:undocked content matched — ' +
+          (S.cycle || '?') + ' but no ' + showTag + ' content matched — ' +
           'left on the ordinary pool rather than emitting nothing.');
       }
     }

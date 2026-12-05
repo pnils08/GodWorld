@@ -1768,7 +1768,7 @@ async function seatMorningPlan(asker, ask, model, maxTokens, cycle) {
   const niaExec = (name, input) => name === 'undocked_history' ? require('./undockedHistory').readHistory(input, Number(cycle))
     : name === 'citizen_lookup' ? W.toolCitizenLookup({ name: input && input.name })
     : name === 'canon_recall' ? W.toolCanonRecall(input, Number(cycle)) : 'tool unavailable for Nia Rook';
-  const r = await W.openRouterToolLoop({ model, system, user: ask + '\n\nReturn ONLY the JSON requested by packet.output.',
+  const r = await W.openRouterToolLoop({ cls: 'W3', model, system, user: ask + '\n\nReturn ONLY the JSON requested by packet.output.',
     maxToolCalls: SEAT_MORNING_CALLS, maxTokens, timeoutMs: 180000, ...(seatReasoning() ? { body: { reasoning: { effort: seatReasoning() } } } : {}), toolset: nia ? [W.UNDOCKED_HISTORY_TOOL, W.OPENROUTER_TOOLS.find(t => t.function.name === 'citizen_lookup'), W.CANON_RECALL_TOOL]
       : W.OPENROUTER_TOOLS.concat([W.CANON_RECALL_TOOL, require('./workerAsk').askWorkerTool()], ACTIVE_WAKE_PACKAGE && ACTIVE_WAKE_PACKAGE.seatDossier === true ? [W.DOSSIER_TOOL] : [], ACTIVE_WAKE_PACKAGE && ACTIVE_WAKE_PACKAGE.seatMemory === true ? W.MEMORY_TOOLS.filter(t => t.function.name === 'memory_recall') : []), exec: nia ? niaExec : exec, traceResults: true });
   if (seatReasoning()) log('morning thinking ' + seatReasoning() + ': ' + (r.thinkingOut || 0) + ' reasoning tokens of ' + r.usageOut + ' out');
@@ -2384,6 +2384,7 @@ async function runAngle(assign) {
         SEAT_SLUG = personaSlug;
         const out = SEAT_FILE ? JSON.stringify(await seatMorningPlan(asker, ask, angleModel, seatReasoning() ? 8000 : 4000, cycle)) : execFileSync('node', [path.join(ROOT, 'scripts', 'citizenVoice.js'),
           '--pop=' + asker.popid, ...(askOnStdin ? ['--stdin'] : ['--ask=' + ask]), '--cycle=' + cycle, '--json',
+          '--cls=W3',   // infrastructure.21 Task 3: the reporter's morning is billed as W3, not as a citizen speaking
           // pipeline.111: the reporter's morning plan on her seat file, not her citizen life (citizenVoice --seat-file).
           ...(SEAT_FILE ? ['--seat-file=' + SEAT_FILE] : []),
           ...(SEAT_FILE && ACTIVE_WAKE_PACKAGE && ACTIVE_WAKE_PACKAGE.seatEssence === false ? ['--no-essence'] : []),   // bio = the seat file only
@@ -2823,7 +2824,7 @@ async function runCanonResearch(cycle, desk, story, reporter, stem) {
     'Return ONLY JSON: {"facts":[{"fact":"...","ref":"..."}]}';
   let trace = [];
   for (let attempt = 0; attempt < 2; attempt++) {
-    const r = await openRouterToolLoop({ model: 'deepseek/deepseek-v4.1-flash-1017', system, user, maxToolCalls: 3, maxTokens: 900 });
+    const r = await openRouterToolLoop({ cls: 'W9', model: 'deepseek/deepseek-v4.1-flash-1017', system, user, maxToolCalls: 3, maxTokens: 900 });
     trace = trace.concat(r.trace);
     let parsed = null;
     try {

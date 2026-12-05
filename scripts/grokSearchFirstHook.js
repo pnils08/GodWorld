@@ -25,7 +25,7 @@ const WRITE_TOOLS = new Set([
 ]);
 
 const NUDGE = [
-  'SEARCH FIRST. Order: GodWorld files (grep/read) → claude-mem MCP → Supermemory.',
+  'SEARCH FIRST. Order: GodWorld files (grep/read) → Supermemory.',
   'Do not answer how this project works from memory. Open the code.',
   'Do not restate the builder. One ask, one answer from the repo.',
   'Do not change faction routing or tracker writes unless the builder names that change.',

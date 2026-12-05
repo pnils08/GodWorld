@@ -264,13 +264,13 @@ async function writeBeat(beat, cycle, opts) {
   const toolset = [RECORD_TOOL, W.CANON_RECALL_TOOL, W.OPENROUTER_TOOLS.find((t) => t.function.name === 'citizen_lookup')];
   const user = 'Beat: ' + beat + '. Cycle C' + cycle + '.\n\nThe beat\'s rows this Cycle:\n' + facts.map((f, i) => (i + 1) + '. ' + f.text).join('\n') +
     '\n\nWrite ' + (opts.max === 1 ? 'one entry' : 'up to ' + opts.max + ' entries') + '. You have ' + (opts.calls || 12) + ' reads.';
-  const r = await W.openRouterToolLoop({ model: opts.model || MODEL, system: SYSTEM, user, maxToolCalls: opts.calls || 12, maxTokens: 3000, timeoutMs: 180000, toolset, exec, answerLateToolCalls: 'Your reads are spent. Answer now with ONLY the JSON.' });
+  const r = await W.openRouterToolLoop({ cls: 'W8', model: opts.model || MODEL, system: SYSTEM, user, maxToolCalls: opts.calls || 12, maxTokens: 3000, timeoutMs: 180000, toolset, exec, answerLateToolCalls: 'Your reads are spent. Answer now with ONLY the JSON.' });
   let parsed = parseJson(r.text);
   let usd = r.billedUsd;
   if (!parsed || !Array.isArray(parsed.entries)) {
     // the reads ran out with no answer: one more turn, no tools, on the lines already read
     const lines = Array.from(units.entries()).map(([id, x]) => '[' + id + '] ' + x.text).join('\n');
-    const r2 = await W.openRouterToolLoop({ model: opts.model || MODEL, system: SYSTEM, user: user + '\n\nYour reads are spent. The lines you read:\n' + lines.slice(0, 60000) + '\n\nAnswer now with ONLY the JSON.', maxToolCalls: 0, maxTokens: 3000, timeoutMs: 180000 });
+    const r2 = await W.openRouterToolLoop({ cls: 'W8', model: opts.model || MODEL, system: SYSTEM, user: user + '\n\nYour reads are spent. The lines you read:\n' + lines.slice(0, 60000) + '\n\nAnswer now with ONLY the JSON.', maxToolCalls: 0, maxTokens: 3000, timeoutMs: 180000 });
     parsed = parseJson(r2.text);
     if (usd != null && r2.billedUsd != null) usd = +(usd + r2.billedUsd).toFixed(4);
     if (!parsed) r.text = r2.text;

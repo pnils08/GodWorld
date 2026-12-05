@@ -43,7 +43,7 @@ function episodeLine(cycle, event, name) {
   const points = event.PointsDelta == null ? 'points unsettled' : 'points ' + Number(event.PointsDelta);
   const systems = event.Systems.length ? event.Systems.join(', ') : 'systems unlisted';
   return {
-    text: 'C' + cycle + ' UNDOCKED: ' + name + ' — ' + points + '; ' + credits +
+    text: 'C' + cycle + ' UNDOCKED: ' + name + ' — ' + credits + '; ' + points +
       '; systems ' + systems + '; combat ' + Number(event.CombatEvents) +
       '; mishaps ' + Number(event.MishapCount) + '.',
     src: 'tool:undocked_history:feed/c' + cycle + '.json#' + event.EpisodeId,

@@ -1087,21 +1087,22 @@ function anthropicSlug(model) {
   return String(model).includes('/') ? model : 'anthropic/' + String(model).replace(/-(\d)-(\d)$/, '-$1.$2');
 }
 const NOT_A_PULSE = new Set(['refusal', 'pause_turn', 'tool_use']);
-async function anthropicChat(model, system, user, maxTokens) {
+function narratorClient() {
   const Anthropic = require('@anthropic-ai/sdk');
-  let client;
   if (NARRATOR_PROVIDER === 'anthropic') {
     if (!process.env.ANTHROPIC_API_KEY) throw new Error('ANTHROPIC_API_KEY missing');
-    client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
-  } else {
-    if (!process.env.OPENROUTER_API_KEY) throw new Error('OPENROUTER_API_KEY missing');
-    client = require('../lib/orKey').tagClient(new Anthropic({ apiKey: require('../lib/orKey').keyFor('W8'), baseURL: 'https://openrouter.ai/api' }), 'W8');
+    return new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
   }
+  if (!process.env.OPENROUTER_API_KEY) throw new Error('OPENROUTER_API_KEY missing');
+  return require('../lib/orKey').tagClient(new Anthropic({ apiKey: require('../lib/orKey').keyFor('W8'), baseURL: 'https://openrouter.ai/api' }), 'W8');
+}
+async function anthropicChat(model, system, user, maxTokens, deps) {
+  const client = (deps && deps.client) || narratorClient();
   // infrastructure.21 (2026-12-04): a reply cut at the cap published silently (only a word count was logged).
   // Log why it stopped and the tokens; a cut reply is asked once more with twice the room, then throws by name.
   for (let cap = maxTokens, tries = 0; ; cap *= 2, tries++) {
     const msg = await client.messages.create({ model: anthropicSlug(model), max_tokens: cap, system,
-      messages: [{ role: 'user', content: user }] });
+      messages: [{ role: 'user', content: user }] }, { timeout: 5 * 60 * 1000 });   // agy 12-05 F2: bounded, inside the half hour before delivery
     const u = msg.usage || {};
     console.log('  [narrator] ' + anthropicSlug(model) + ' via ' + NARRATOR_PROVIDER + ': stop ' + msg.stop_reason +
       ', ' + (u.input_tokens || '?') + ' in / ' + (u.output_tokens || '?') + ' out (cap ' + cap + ')');
@@ -1912,6 +1913,128 @@ function narrationMaterial(selected, byStem) {
   }).filter(Boolean).join('\n\n');
 }
 
+// ---------------------------------------------------------------------------
+// pipeline.128 (builder 2026-12-05: "Yes, give her look-ups" · "They are her reflections and who she is" · 6): before
+// she writes, Mags may search her own memory and the paper's past coverage. Plan: docs/plans/2026-12-05-mags-pulse-lookups.md.
+// Two phases as the nightly reflection (S252): LOOK (tools on, bounded by searches, rounds and a wall clock), then the
+// guarded WRITE (anthropicChat) with what she found appended to today's user turn. The look never throws: any failure
+// leaves the write exactly as before. The Pulse is published canon, so her memory is Rule 3 fenced, fail closed.
+// ---------------------------------------------------------------------------
+const PULSE_OUT = arg('--pulse-out', null);
+const PULSE_LOOKUP_KEY = 'pulseLookupSearches';
+const PULSE_LOOKUP_MAX = 12;
+const LOOK_BUDGET_MS = 4 * 60 * 1000;
+const LOOK_CALL_MS = 90 * 1000;
+const LOOKUP_FINDINGS_CAP = 9000;
+const LOOKUP_ASK = '\n\nBefore you write, you may look things up: your own memory (your past Pulses and your reflections) ' +
+  'and the paper\'s past coverage. Look for whatever you want to know. When you have what you need, stop; you will write next.';
+const LOOKUP_FINDINGS_HEAD = '\n\nWHAT YOU LOOKED UP BEFORE WRITING (your own memory and the paper\'s past coverage):\n\n';
+const PULSE_LOOKUP_TOOLS = [
+  { name: 'search_my_memory', description: 'Search your own memory: the Pulses you wrote and your reflections. A few words on a person, a place or a thread.',
+    input_schema: { type: 'object', properties: { query: { type: 'string', description: 'a person, place or thread' } }, required: ['query'] } },
+  { name: 'search_past_coverage', description: 'What the Tribune published before this week on a person, place or topic, each piece labeled with its cycle.',
+    input_schema: { type: 'object', properties: { query: { type: 'string', description: 'a person, place or topic' } }, required: ['query'] } },
+];
+
+// The dial, World_Config pulseLookupSearches. Absent or unreadable = 0 (off), logged; never throws (agy 12-05 F3:
+// a look is never worth holding the Pulse — unlike the engine's dials, which stop the fire by name).
+async function pulseLookupDial(deps) {
+  try {
+    const rows = deps && deps.rows ? deps.rows : await require(path.join(ROOT, 'lib', 'sheets')).getSheetAsObjects('World_Config');
+    const row = (rows || []).find(r => String(r && r.Key != null ? r.Key : '').trim() === PULSE_LOOKUP_KEY);
+    if (!row) { console.log('  [lookups] World_Config ' + PULSE_LOOKUP_KEY + ' absent — look-ups off'); return 0; }
+    const s = String(row.Value == null ? '' : row.Value).trim();
+    const n = /^\d+$/.test(s) ? Number(s) : NaN;
+    if (!(n >= 0 && n <= PULSE_LOOKUP_MAX)) { console.error('[LOOKUPS] World_Config ' + PULSE_LOOKUP_KEY + ' is ' + JSON.stringify(row.Value) + ' — expected 0..' + PULSE_LOOKUP_MAX + '; look-ups off'); return 0; }
+    return n;
+  } catch (e) { console.error('[LOOKUPS] World_Config unreadable (' + e.message + ') — look-ups off'); return 0; }
+}
+
+// Her memory: the `mags` store, her Pulses and reflections only. Conversations are excluded by metadata and title
+// before anything is counted (agy 12-05 B1); each chunk loses Paulson sentences and every sentence with an
+// out-of-world marker (scrubNightly: builder name, models, real dates, Discord, Moltbook, AI, agent), then a hit that
+// still carries a Rule 3 term is dropped whole. Titles never reach her (they carry "Discord").
+function memoryHitText(r) {
+  const mi = require(path.join(ROOT, 'lib', 'magsIdentity'));
+  const mf = require(path.join(ROOT, 'lib', 'memoryFence'));
+  const chunks = (r.chunks || []).filter(c => c && c.isRelevant && typeof c.content === 'string');
+  const text = chunks.map(c => mf.scrubNightly(mi.dropPaulson(c.content))).filter(Boolean).join(' ').replace(/\s+/g, ' ').trim();
+  if (!text || mi.rule3Re().test(text)) return '';
+  return text.length > 900 ? text.slice(0, 900).replace(/\s+\S*$/, '') + ' …' : text;
+}
+function isConversationDoc(r) {
+  const m = r.metadata || {};
+  return m.type === 'conversation' || m.source === 'discord-talk' || /^\s*talk with\b/i.test(String(m.title || ''));
+}
+async function searchMyMemoryForPulse(query, deps) {
+  const search = (deps && deps.search) || ((q, o) => require(path.join(ROOT, 'lib', 'supermemory')).search(q, o));
+  const raw = await search(String(query || '').slice(0, 400), { containerTags: ['mags'], limit: 10, timeoutMs: 10000, apiVersion: 'v3' });
+  const out = []; let dropped = 0;
+  for (const r of raw || []) {
+    if (isConversationDoc(r)) { dropped++; continue; }
+    const t = memoryHitText(r);
+    if (!t) { dropped++; continue; }
+    const title = String((r.metadata && r.metadata.title) || '');
+    out.push('[' + (/pulse/i.test(title) ? 'your Pulse' : 'your reflection') + '] ' + t);
+    if (out.length >= 4) break;
+  }
+  return { text: out.length ? out.join('\n\n') : 'Nothing in your memory came back for "' + query + '".', dropped };
+}
+// Past coverage: the reporters' canon_recall (cron-desk-writer.js, live since pipeline.89): bay-tribune before the fired
+// Cycle (cycle metadata, else the title), lore and filing footers out, a hit must carry the query's own terms (agy 12-05 F1).
+async function searchPastCoverageForPulse(query, cycle, deps) {
+  const recall = (deps && deps.recall) || require(path.join(ROOT, 'scripts', 'cron-desk-writer')).toolCanonRecall;
+  const mi = require(path.join(ROOT, 'lib', 'magsIdentity'));
+  const text = String(await recall({ query }, Number(cycle)) || '');
+  const re = mi.rule3Re();
+  const kept = text.split('\n').filter(l => !re.test(l));
+  return { text: kept.join('\n') || 'No published piece came back for "' + query + '".', dropped: text.split('\n').length - kept.length };
+}
+
+async function pulseLookups(cycle, system, user, searches, deps) {
+  const started = Date.now();
+  const rec = { searches: [], rounds: 0, capHit: false, findings: '', note: '' };
+  const found = [];   // kept through a failure: what she found before a later round failed still reaches the write
+  try {
+    const client = (deps && deps.client) || narratorClient();
+    const messages = [{ role: 'user', content: user + LOOKUP_ASK }];
+    while (rec.searches.length < searches && rec.rounds < searches) {
+      const left = LOOK_BUDGET_MS - (Date.now() - started);
+      if (left < 5000) { rec.note = 'time budget spent'; break; }
+      rec.rounds++;
+      const resp = await client.messages.create({ model: anthropicSlug(NARRATOR_MODEL), max_tokens: 2000, system, messages, tools: PULSE_LOOKUP_TOOLS },
+        { timeout: Math.min(LOOK_CALL_MS, left), maxRetries: 0 });
+      const uses = (resp.content || []).filter(b => b.type === 'tool_use');
+      if (resp.stop_reason !== 'tool_use' || !uses.length) { rec.note = 'stopped on her own (' + resp.stop_reason + ')'; break; }
+      messages.push({ role: 'assistant', content: resp.content });   // thinking blocks ride back unchanged
+      const results = [];
+      for (const tu of uses) {
+        const q = String(tu.input && tu.input.query || '').trim();
+        if (rec.searches.length >= searches) { results.push({ type: 'tool_result', tool_use_id: tu.id, content: 'No more looking this time.' }); continue; }
+        let r;
+        try {
+          r = tu.name === 'search_my_memory' ? await searchMyMemoryForPulse(q, deps)
+            : tu.name === 'search_past_coverage' ? await searchPastCoverageForPulse(q, cycle, deps)
+            : { text: '(no such tool)', dropped: 0 };
+        } catch (e) { r = { text: '(' + tu.name + ' failed: ' + e.message + ')', dropped: 0 }; }
+        rec.searches.push({ tool: tu.name, query: q, chars: r.text.length, dropped: r.dropped });
+        found.push('— ' + q + ' (' + (tu.name === 'search_my_memory' ? 'your memory' : 'past coverage') + ') —\n' + r.text);
+        results.push({ type: 'tool_result', tool_use_id: tu.id, content: r.text });
+      }
+      messages.push({ role: 'user', content: results });
+    }
+    if (rec.searches.length >= searches) rec.capHit = true;
+    if (!rec.note) rec.note = rec.capHit ? 'the dial ended the look' : 'round cap';
+  } catch (e) {
+    rec.note = 'look failed: ' + e.message;
+  }
+  rec.findings = found.join('\n\n').slice(0, LOOKUP_FINDINGS_CAP);
+  console.log('  [lookups] ' + rec.searches.length + ' search(es), ' + rec.rounds + ' round(s), ' + rec.note +
+    (rec.searches.length ? ': ' + rec.searches.map(s => (s.tool === 'search_my_memory' ? 'memory' : 'coverage') + ' "' + s.query + '"').join(' | ') : '') +
+    ' (' + Math.round((Date.now() - started) / 1000) + ' s)');
+  return rec;
+}
+
 async function stepNarrate(cycle) {
   console.log('--- step 3: narration (Mags) ---');
   const curation = readJsonSafe(path.join(ROOT, 'output', 'edition_curation_c' + cycle + '.json'));
@@ -1922,11 +2045,21 @@ async function stepNarrate(cycle) {
   if (!material) throw new Error('curated set resolved to zero articles');
   // research.29 Move 5: the crossing citizens the curation step found, ahead of the reporting
   const crossovers = printedCrossovers(curation.crossovers, curation.selected);
-  const pulse = await anthropicChat(NARRATOR_MODEL, NARRATOR_CHARGE(cycle, crossovers.length),
+  const system = NARRATOR_CHARGE(cycle, crossovers.length);
+  const user = crossoverBlock(crossovers) + 'THE WEEK\'S REPORTING (your staff, already cleared and published):\n\n' + material;
+  // pipeline.128: she looks things up first (her memory, past coverage); a look that fails or finds nothing leaves
+  // the write exactly as before. The look never throws.
+  const searches = await pulseLookupDial();
+  const look = searches > 0 ? await pulseLookups(cycle, system, user, searches) : { findings: '', note: 'off (pulseLookupSearches 0)' };
+  const lookPath = path.join(ROOT, 'output', 'pulse_lookups_c' + cycle + '.json');
+  try { fs.writeFileSync(PULSE_OUT ? PULSE_OUT.replace(/\.md$/, '') + '.lookups.json' : lookPath, JSON.stringify(Object.assign({ cycle: Number(cycle), dial: searches }, look), null, 2) + '\n'); }
+  catch (e) { console.log('  [lookups] record not written: ' + e.message); }
+  const pulse = await anthropicChat(NARRATOR_MODEL, system,
     // 3600, not 2200: Sonnet 5.5 reasons before it writes and OpenRouter cannot turn that off,
     // so ~800 thinking tokens share this cap with the ~1500-token narration (research.28 run).
-    crossoverBlock(crossovers) + 'THE WEEK\'S REPORTING (your staff, already cleared and published):\n\n' + material, 3600);
-  const p = path.join(ROOT, 'output', 'cycle_pulse_c' + cycle + '.md');
+    look.findings ? user + LOOKUP_FINDINGS_HEAD + look.findings : user, 3600);
+  // --pulse-out writes the Pulse elsewhere (a proof run must not overwrite the published Pulse's source)
+  const p = PULSE_OUT || path.join(ROOT, 'output', 'cycle_pulse_c' + cycle + '.md');
   fs.writeFileSync(p, pulse + '\n');
   console.log(pulse.split(/\s+/).length + ' words → ' + path.relative(ROOT, p));
   return { words: pulse.split(/\s+/).length, path: p };
@@ -2279,4 +2412,5 @@ module.exports = { editionBody, writePrintedReporterRows, bylinePublishedRows, b
   attachStorylines, storylineAttachNames, stepAttach, commitAttaches, loadStorylineRegistryStrict, checkStorylineRegistry, primarySlug,
   isCodeRenderedBrief, stagedGrade, bylinePublishedRows, bylineResolves,
   auditOne, auditPrompt, loadLedgerProfiles, worldSummaryText, livedEventsGroundTruth, livedDumpDir, deskSystem, crossoverCitizens, printedCrossovers, reserveDigestSeat, undockedGroundTruth, crossoverBonus, crossoverBlock, undockedBoardCandidates, NARRATOR_CHARGE, curationScore,
+  pulseLookups, pulseLookupDial, searchMyMemoryForPulse, searchPastCoverageForPulse, isConversationDoc, memoryHitText, anthropicChat, PULSE_LOOKUP_TOOLS, LOOKUP_FINDINGS_HEAD,
   parseWorldRead, parseVoiceRead, voiceLineup, scrubNames, namesOf, VOICE_READ_CHARGE, worldReadScore, usableSavedRead, fillFormat, seatBoard, boardPosts, printedCitizensOf, coverageWatch, narrationMaterial, PULSE_FORMAT, WORLD_READ_CHARGE, stepCurate };

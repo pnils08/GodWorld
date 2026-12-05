@@ -438,16 +438,23 @@ function buildWorkPrompts(pkg, pack, pageMemory) {
   return { system, user };
 }
 
+const REFLECT_TOKENS = 800;
 async function generateVoice(model, system, user) {
   const r = await fetch('https://openrouter.ai/api/v1/chat/completions', {
     method: 'POST',
     headers: { Authorization: 'Bearer ' + process.env.OPENROUTER_API_KEY, 'Content-Type': 'application/json', 'HTTP-Referer': 'https://godworld.local' },
     // builder 2026-10-12: newer DeepSeek runs with its hidden reasoning off (it ate the 260-token budget)
-    body: JSON.stringify({ model, ...(/^deepseek\/deepseek-v4/.test(model) ? { reasoning: { enabled: false } } : {}), max_tokens: 340, temperature: 0.85, messages: [{ role: 'system', content: system }, { role: 'user', content: user }] }),
+    // builder 2026-12-04: "widen the cap on the reflections, allow them to get their message out" — 340 cut live
+    // reflections mid-sentence (gap log G-EC98); the prompt sets no length, so the cap is room, not a target.
+    body: JSON.stringify({ model, ...(/^deepseek\/deepseek-v4/.test(model) ? { reasoning: { enabled: false } } : {}), max_tokens: REFLECT_TOKENS, temperature: 0.85, messages: [{ role: 'system', content: system }, { role: 'user', content: user }] }),
   });
   const j = await r.json();
   if (j.error) throw new Error('voice: ' + (j.error.message || JSON.stringify(j.error)));
-  return String(j.choices?.[0]?.message?.content || '').trim();
+  const text = String(j.choices?.[0]?.message?.content || '').trim();
+  if (j.choices?.[0]?.finish_reason === 'length') logLine('voice: the reflection reached the token cap (' + REFLECT_TOKENS + ')');
+  // two dry runs 12-04 ended mid-word under the cap with no length stop: name who served it when a reply ends unfinished
+  else if (text && !/[.!?…"'”’)\]*_]$/.test(text)) logLine('voice: the reflection ends unfinished (finish ' + (j.choices?.[0]?.finish_reason || '?') + ', provider ' + (j.provider || '?') + ', ' + (j.usage?.completion_tokens || '?') + ' tokens)');
+  return text;
 }
 
 async function wakeOne(pkg, cycle, state) {

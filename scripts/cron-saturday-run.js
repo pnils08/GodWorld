@@ -1104,11 +1104,13 @@ async function anthropicChat(model, system, user, maxTokens) {
     const u = msg.usage || {};
     console.log('  [narrator] ' + anthropicSlug(model) + ' via ' + NARRATOR_PROVIDER + ': stop ' + msg.stop_reason +
       ', ' + (u.input_tokens || '?') + ' in / ' + (u.output_tokens || '?') + ' out (cap ' + cap + ')');
-    if (msg.stop_reason !== 'max_tokens') {
+    // agy 12-04 F1: only a clean finish is a Pulse; a refusal or pause can carry text that is not one.
+    if (msg.stop_reason === 'end_turn') {
       const text = msg.content.filter(b => b.type === 'text').map(b => b.text).join('\n').trim();
-      if (!text) throw new Error('narrator reply has no text (stop ' + msg.stop_reason + ') — not publishing an empty Pulse');
+      if (!text) throw new Error('narrator reply has no text — not publishing an empty Pulse');
       return text;
     }
+    if (msg.stop_reason !== 'max_tokens') throw new Error('narrator stopped on ' + msg.stop_reason + ' — not publishing it as a Pulse');
     if (tries >= 1) throw new Error('narrator reply cut at max_tokens twice (cap ' + cap + ') — not publishing a clipped Pulse');
   }
 }
@@ -2161,7 +2163,23 @@ async function main() {
     // publish just wrote, and it must not gate the steps behind it.
     await stepAudit(cycle);
     await stepCurate(cycle);
-    await stepNarrate(cycle);
+    // infrastructure.21 (agy 12-04 F4): a failed narration holds the canon door (no Pulse, and never a stale
+    // Pulse file left from an earlier run), loud; the steps that read the staged set still run; the run fails at the end.
+    let narrateErr = null;
+    try {
+      await stepNarrate(cycle);
+    } catch (e) {
+      narrateErr = e;
+      const recover = 'node scripts/cron-saturday-run.js --cycle ' + cycle + ' --step narrate, then --step publish --apply, then --step remember --apply';
+      console.error('[NARRATE FAILED] ' + e.message);
+      console.error('  Canon door held this run (no Pulse). Recover: ' + recover);
+      try {
+        const { sendDiscordText } = require(path.join(ROOT, 'scripts', 'notebooklmPush'));
+        await sendDiscordText('🚨 **Saturday Pulse failed (c' + cycle + ')**: ' + e.message + '\nCanon door held. Recover: `' + recover + '`');
+      } catch (e2) {
+        console.error('[DISCORD PING FAILED] (non-blocking): ' + e2.message);
+      }
+    }
     // engine.270 Task 7: the attach pass runs before the canon door so the sweep
     // metadata and the Storyline_Ledger see the same storylines. A local sidecar
     // write: a failure never blocks the door, and it HOLDS step 6b — the ledger
@@ -2194,6 +2212,7 @@ async function main() {
     // fail the run at the end so this doesn't become a new silent false-clear.
     let publishErr = null;
     try {
+      if (narrateErr) throw new Error('held: the Pulse did not narrate (' + narrateErr.message + ')');
       await stepPublish(cycle);
     } catch (e) {
       publishErr = e;
@@ -2236,6 +2255,7 @@ async function main() {
     await stepSheets(cycle);
     if (!attachErr) await stepSignals(cycle);
     else console.error('--- step 6b: storyline signals HELD (attach failed; see the recover line above) ---');
+    if (narrateErr) throw narrateErr;
     if (publishErr) throw publishErr;
     if (attachErr) throw attachErr;
     if (indexErr) throw indexErr;

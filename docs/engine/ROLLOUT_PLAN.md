@@ -99,12 +99,13 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | pipeline.89 | Every journalist picks (builder 10-25: "All journalists should pick, they are AI"): every wake package gets the live tools the 3 tool seats have, the slice is a tip sheet not the assignment, Rhea is off every path; Ines first, same cut on all 28. First run 2026-10-28 | in-progress | research-build | [[../plans/2026-10-11-media-extension]] §pipeline.89 |
 | engine.350 | Lines move a dial by what they say: Task 15 LIVE (stage 63). Task 16 (faith like school) unbuilt, held by the builder | in-progress | research-build | [[../plans/2026-11-16-every-saved-word-reaches-the-dials]] |
 | pipeline.114 | Flagged piece back to its writer: built, reverted 11-20 before live — the gate calls a real page quote fabricated. Next: the gate reads the citizen's page | in-progress | research-build | [[../plans/2026-11-20-flagged-piece-back-to-its-writer]] |
-| infrastructure.21 | Model map (builder 12-04): spend tagged by class, claude-mem off, Task 2 designed (agy folded). Next: Task 2 after Sun door-knock; reporter-morning trial | in-progress | research-build | [[../plans/2026-12-03-model-map]] |
+| infrastructure.21 | Model map by wake class; Mags mapped (12-05). Next: Mags to the credit after the Sat read; Task 2 after Sun door-knock; reporter trial | in-progress | research-build | [[../plans/2026-12-03-model-map]] |
 
 ## 4. Queue — ruled, not started (ready)
 
 | # | Item | State | Terminal | Pointer |
 |---|------|-------|----------|---------|
+| pipeline.128 | Mags looks things up while she writes the Pulse (builder 12-05). Plan after pipeline.100 Task 3 lands | ready | research-build | [[../plans/2026-12-03-model-map]] §Mags |
 | pipeline.127 | Nia covers UNDOCKED whole: the pilot's log as record (builder 12-04), 14 nights vs her pieces. Read the Sat 2026-12-05 digest first | ready | engine-sheet | [[../plans/2026-12-04-nia-covers-undocked-whole]] |
 | pipeline.126 | Stat seats get the morning research step: Selena, Marbury, Tanya, Simon get seat files (builder 12-04). Plan not written | ready | research-build | [[../plans/2026-12-03-model-map]] |
 | pipeline.119 | Wake 1 on Haiku for Mason, Celeste, Noah (11-28, his word). Waits on his read of the Mason and Celeste test pieces; Jax and Noah's scratch day open | ready | research-build | [[../plans/2026-11-28-wake-1-model-test]] |

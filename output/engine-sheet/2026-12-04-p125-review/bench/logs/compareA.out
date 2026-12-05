@@ -1,0 +1,110 @@
+◇ injected env (33) from ../.config/godworld/.env // tip: ◈ secrets for agents [www.dotenvx.com]
+{
+ "verdict": "INPUT-DRIFT",
+ "cycles": [
+  118,
+  119,
+  118,
+  119
+ ],
+ "inputDrift": [
+  "Simulation_Ledger 1395d454e6025a98 vs 63b101eccd5c256d"
+ ],
+ "ignored": [
+  "World_Config.lastRun value (wall clock of the fire)"
+ ],
+ "LifeHistory_Log": {
+  "controlNew": 1484,
+  "candidateNew": 1484,
+  "differingRows": 181,
+  "newRowsOk": true
+ },
+ "Casino_Ledger": {
+  "controlRows": 310,
+  "candidateRows": 310,
+  "differingRows": 0,
+  "changedByFire": 82
+ },
+ "Undocked_Draw": {
+  "controlRows": 78,
+  "candidateRows": 78,
+  "differingRows": 0,
+  "appendedByFire": 6
+ },
+ "World_Config": {
+  "onlyCandidate": [
+   "undockedCastN=3",
+   "undockedGamePointsFrom=0",
+   "undockedPilotLinesFromNight=0"
+  ],
+  "onlyControl": [],
+  "otherValueDiffs": [
+   "lastRun: 46360.98618972222 vs 46360.99558202546"
+  ]
+ },
+ "Engine_Errors": {
+  "controlNew": 2,
+  "candidateNew": 0,
+  "rows": [
+   [
+    "2026-12-05T05:43:24.642Z",
+    "119",
+    "Phase10-Checkpoint",
+    "engine.95: Cycle 119 checkpointed at the commit boundary — gen c119-1796449397832, 200 s elapsed, save 5 s, 140 chunk(s), 5592329 chars; resume trigger 8414853229812121600 armed"
+   ],
+   [
+    "2026-12-05T05:46:16.854Z",
+    "119",
+    "Phase11-CheckpointResumed",
+    "engine.95: Cycle 119 resumed from gen c119-1796449397832 — 132 logical phases, resume 103 s"
+   ]
+  ]
+ }
+}
+LifeHistory_Log differing rows (first 15):
+  #1050
+   ctl  ["Y3C15","POP-00797","","Relief","received a $47822 grant from West Oakland Stabilization Fund (INIT-001) — a year of breathing room in the bank","","119"]
+   cand ["Y3C15","POP-00797","Curtis Boone","Relief","received a $47822 grant from West Oakland Stabilization Fund (INIT-001) — a year of breathing room in the bank","West Oakland","119"]
+  #1051
+   ctl  ["Y3C15","POP-00053","","Relocation-Composure-Up-M","moved from Jack London to KONO — leaving Jack London for a better fit","","119"]
+   cand ["Y3C15","POP-00053","Kevin Clark","Relocation-Composure-Up-M","moved from Jack London to KONO — leaving Jack London for a better fit","KONO","119"]
+  #1052
+   ctl  ["Y3C15","POP-00325","","Relocation-Drive-Up-M","moved from Fruitvale to West Oakland — moving up from Fruitvale","","119"]
+   cand ["Y3C15","POP-00325","Isabel Lopes","Relocation-Drive-Up-M","moved from Fruitvale to West Oakland — moving up from Fruitvale","West Oakland","119"]
+  #1053
+   ctl  ["Y3C15","POP-00746","","Relocation-Drive-Up-M","moved from Fruitvale to West Oakland — moving up from Fruitvale","","119"]
+   cand ["Y3C15","POP-00746","Shawn Neighbor","Relocation-Drive-Up-M","moved from Fruitvale to West Oakland — moving up from Fruitvale","West Oakland","119"]
+  #1054
+   ctl  ["Y3C15","POP-00815","","Relocation-Drive-Up-M","moved from KONO to Downtown — moving up from KONO — sold the house in KONO to rent up","","119"]
+   cand ["Y3C15","POP-00815","Amal Nair","Relocation-Drive-Up-M","moved from KONO to Downtown — moving up from KONO — sold the house in KONO to rent up","Downtown","119"]
+  #1055
+   ctl  ["Y3C15","POP-01080","","Relocation-Drive-Up-M","moved from Grand Lake to Lake Merritt — moving up from Grand Lake","","119"]
+   cand ["Y3C15","POP-01080","Louis Cross","Relocation-Drive-Up-M","moved from Grand Lake to Lake Merritt — moving up from Grand Lake","Lake Merritt","119"]
+  #1056
+   ctl  ["Y3C15","POP-01130","","Relocation-Drive-Up-M","moved from San Antonio to Piedmont Ave — moving up from San Antonio","","119"]
+   cand ["Y3C15","POP-01130","Tomás Villanueva","Relocation-Drive-Up-M","moved from San Antonio to Piedmont Ave — moving up from San Antonio","Piedmont Ave","119"]
+  #1057
+   ctl  ["Y3C15","POP-01131","","Relocation-Drive-Up-M","moved from San Antonio to Piedmont Ave — moving up from San Antonio","","119"]
+   cand ["Y3C15","POP-01131","Renata Villanueva","Relocation-Drive-Up-M","moved from San Antonio to Piedmont Ave — moving up from San Antonio","Piedmont Ave","119"]
+  #1058
+   ctl  ["Y3C15","POP-01132","","Relocation-Drive-Up-M","moved from San Antonio to Piedmont Ave — moving up from San Antonio","","119"]
+   cand ["Y3C15","POP-01132","Sofía Villanueva","Relocation-Drive-Up-M","moved from San Antonio to Piedmont Ave — moving up from San Antonio","Piedmont Ave","119"]
+  #1059
+   ctl  ["Y3C15","POP-01133","","Relocation-Drive-Up-M","moved from San Antonio to Piedmont Ave — moving up from San Antonio","","119"]
+   cand ["Y3C15","POP-01133","Mateo Villanueva","Relocation-Drive-Up-M","moved from San Antonio to Piedmont Ave — moving up from San Antonio","Piedmont Ave","119"]
+  #1060
+   ctl  ["Y3C15","POP-01185","","Relocation-Drive-Up-M","moved from Fruitvale to Downtown — moving up from Fruitvale","","119"]
+   cand ["Y3C15","POP-01185","Lourdes Quiroga","Relocation-Drive-Up-M","moved from Fruitvale to Downtown — moving up from Fruitvale","Downtown","119"]
+  #1061
+   ctl  ["Y3C15","POP-00250","","Maneuver-Climb","playing to climb — the money next","","119"]
+   cand ["Y3C15","POP-00250","Ty Yule","Maneuver-Climb","playing to climb — the money next","Jack London","119"]
+  #1062
+   ctl  ["Y3C15","POP-00269","","Maneuver-Climb","playing to climb — the house first","","119"]
+   cand ["Y3C15","POP-00269","Kevin Nelson","Maneuver-Climb","playing to climb — the house first","Temescal","119"]
+  #1063
+   ctl  ["Y3C15","POP-00274","","Maneuver-Climb","playing to climb — the house first","","119"]
+   cand ["Y3C15","POP-00274","Evan Bing","Maneuver-Climb","playing to climb — the house first","Rockridge","119"]
+  #1064
+   ctl  ["Y3C15","POP-00349","","Maneuver-Hold","settling — a place of their own first","","119"]
+   cand ["Y3C15","POP-00349","Jiu Wong","Maneuver-Hold","settling — a place of their own first","Laurel","119"]
+LEG A: INPUT-DRIFT

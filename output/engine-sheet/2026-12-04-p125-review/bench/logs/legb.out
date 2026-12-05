@@ -1,0 +1,28 @@
+◇ injected env (33) from ../.config/godworld/.env // tip: ⌘ multiple files { path: ['.env.local', '.env'] }
+1 DRAW c120: PASS — cast-1 POP-00547, cast-2 POP-01047, cast-3 POP-00115, cast-4 POP-00604, cast-5 POP-00106, cast-6 POP-00337, alt-1 POP-00245, alt-2 POP-00254, alt-3 POP-01171
+2 LINES FOLLOW THE NIGHT: PASS — pilots flying c119: 7; non-pilot-kind undocked lines on pilots: 0; unmatched: 0; contradicting: 0
+  points   POP-00776 fold {"points":14.5,"credits":0,"contracts":0,"nights":1,"share":3.2} — 0 pilot line(s)
+  credits  POP-01121 fold {"points":0,"credits":850,"contracts":0,"nights":1,"share":0} — 2 pilot line(s)
+      ok  [undockedpilot] sat the chair and felt the night get small around the instruments
+      ok  [pilotcredits>0] the night paid and the chair still felt like a job
+  contract POP-01221 fold {"points":0,"credits":0,"contracts":1,"nights":1,"share":0} — 3 pilot line(s)
+      ok  [undockedpilot] came back down and the week was still the flight
+      ok  [pilotcontracts>=1] closed out a contract out there and felt the work land like a real shift
+      ok  [undockedpilot] sat the chair and felt the night get small around the instruments
+  nothing  POP-01209 fold {"points":0,"credits":0,"contracts":0,"nights":1,"share":0} — 1 pilot line(s)
+      ok  [undockedpilot] came back down and the week was still the flight
+  blank    POP-00151 fold {"points":null,"credits":0,"contracts":0,"nights":3,"share":null} — 0 pilot line(s)
+  other    POP-01224 fold {"points":34.48,"credits":0,"contracts":0,"nights":2,"share":null} — 4 pilot line(s)
+      ok  [undockedpilot] sat the chair and felt the night get small around the instruments
+      ok  [undockedpilot] came back down and the week was still the flight
+      ok  [undockedpilot;drive>=60] was already running the next night in their head before they docked (not judged: drive>=60)
+      ok  [pilotpoints>0] came home with a new mark on the board and kept it to themselves for a day
+  other    POP-00127 fold {"points":30.05,"credits":1016,"contracts":0,"nights":2,"share":null} — 0 pilot line(s)
+3 STRADDLE SLIP: PASS — under:8.5 on c119:POP-00776 placed c118; share sum 3.2, game sum 14.5; expect settled-win; got settled-win settled c119 payout 183
+  other points_ou slips placed before K, settled at K, by status: {} (live rows carry no PointsShare: B1 voids them points-unread)
+4 LEADER (credits tiebreak): UNOBSERVED — expected Elijah Brown (POP-01195) over Marguerite Kimball-Ostrow (POP-01188) at 70 points, credits 500 vs 0; $LEADER lines name {}
+5 ENGINE_ERRORS: PASS — new rows 0 (sheet total 10)
+NOTE points pilot POP-00776 drew no pilot line this fire (nothing to judge)
+NOTE blank pilot POP-00151 drew no pilot line this fire (nothing to judge)
+NOTE no $LEADER line drew this fire — the leader is not readable off the sheet
+LEG B: PASS

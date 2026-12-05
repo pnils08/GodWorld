@@ -1,0 +1,162 @@
+◇ injected env (33) from ../.config/godworld/.env // tip: ⌘ enable debugging { debug: true }
+{
+ "verdict": "INPUT-DRIFT",
+ "cycles": [
+  118,
+  119,
+  118,
+  119
+ ],
+ "inputDrift": [
+  "Simulation_Ledger ff8a72bb2c684e40 vs 673d46ce052fa98a"
+ ],
+ "ignored": [
+  "World_Config.lastRun value (wall clock of the fire)"
+ ],
+ "LifeHistory_Log": {
+  "controlNew": 1477,
+  "candidateNew": 1484,
+  "differingRows": 434,
+  "newRowsOk": true
+ },
+ "Casino_Ledger": {
+  "controlRows": 311,
+  "candidateRows": 310,
+  "differingRows": 18,
+  "changedByFire": 83
+ },
+ "Undocked_Draw": {
+  "controlRows": 78,
+  "candidateRows": 78,
+  "differingRows": 6,
+  "appendedByFire": 6
+ },
+ "World_Config": {
+  "onlyCandidate": [
+   "undockedCastN=3",
+   "undockedGamePointsFrom=0",
+   "undockedPilotLinesFromNight=0"
+  ],
+  "onlyControl": [],
+  "otherValueDiffs": [
+   "lastRun: 46360.970995104166 vs 46360.977888113426"
+  ]
+ },
+ "Engine_Errors": {
+  "controlNew": 0,
+  "candidateNew": 0,
+  "rows": []
+ }
+}
+LifeHistory_Log differing rows (first 15):
+  #1050
+   ctl  ["Y3C15","POP-00747","Gloria Meeks","Relocation-Drive-Up-M","moved from Downtown to Lake Merritt — moving up from Downtown — sold the house in Downtown to rent up","Lake Merritt","119"]
+   cand ["Y3C15","POP-00797","Curtis Boone","Relief","received a $47822 grant from West Oakland Stabilization Fund (INIT-001) — a year of breathing room in the bank","West Oakland","119"]
+  #1051
+   ctl  ["Y3C15","POP-00750","Sandra Liu","Relocation-Drive-Up-M","moved from Downtown to Lake Merritt — moving up from Downtown — sold the house in Downtown to rent up","Lake Merritt","119"]
+   cand ["Y3C15","POP-00053","Kevin Clark","Relocation-Composure-Up-M","moved from Jack London to KONO — leaving Jack London for a better fit","KONO","119"]
+  #1052
+   ctl  ["Y3C15","POP-00974","Haruto Liu","Relocation-Drive-Up-M","moved from Downtown to Lake Merritt — moving up from Downtown — sold the house in Downtown to rent up","Lake Merritt","119"]
+   cand ["Y3C15","POP-00325","Isabel Lopes","Relocation-Drive-Up-M","moved from Fruitvale to West Oakland — moving up from Fruitvale","West Oakland","119"]
+  #1053
+   ctl  ["Y3C15","POP-01109","Marcus Tan","Relocation-Composure-Up-M","moved from Fruitvale to KONO — leaving Fruitvale for a better fit","KONO","119"]
+   cand ["Y3C15","POP-00746","Shawn Neighbor","Relocation-Drive-Up-M","moved from Fruitvale to West Oakland — moving up from Fruitvale","West Oakland","119"]
+  #1054
+   ctl  ["Y3C15","POP-01249","Paloma Vasquez","Relocation-Drive-Up-M","moved from Grand Lake to Piedmont Ave — moving up from Grand Lake","Piedmont Ave","119"]
+   cand ["Y3C15","POP-00815","Amal Nair","Relocation-Drive-Up-M","moved from KONO to Downtown — moving up from KONO — sold the house in KONO to rent up","Downtown","119"]
+  #1055
+   ctl  ["Y3C15","POP-00250","Ty Yule","Maneuver-Climb","playing to climb — the money next","Jack London","119"]
+   cand ["Y3C15","POP-01080","Louis Cross","Relocation-Drive-Up-M","moved from Grand Lake to Lake Merritt — moving up from Grand Lake","Lake Merritt","119"]
+  #1056
+   ctl  ["Y3C15","POP-00269","Kevin Nelson","Maneuver-Climb","playing to climb — the house first","Temescal","119"]
+   cand ["Y3C15","POP-01130","Tomás Villanueva","Relocation-Drive-Up-M","moved from San Antonio to Piedmont Ave — moving up from San Antonio","Piedmont Ave","119"]
+  #1057
+   ctl  ["Y3C15","POP-00274","Evan Bing","Maneuver-Climb","playing to climb — the house first","Rockridge","119"]
+   cand ["Y3C15","POP-01131","Renata Villanueva","Relocation-Drive-Up-M","moved from San Antonio to Piedmont Ave — moving up from San Antonio","Piedmont Ave","119"]
+  #1058
+   ctl  ["Y3C15","POP-00349","Jiu Wong","Maneuver-Hold","settling — a place of their own first","Laurel","119"]
+   cand ["Y3C15","POP-01132","Sofía Villanueva","Relocation-Drive-Up-M","moved from San Antonio to Piedmont Ave — moving up from San Antonio","Piedmont Ave","119"]
+  #1059
+   ctl  ["Y3C15","POP-00368","Dom Will","Maneuver-Hold","settling — the money next","West Oakland","119"]
+   cand ["Y3C15","POP-01133","Mateo Villanueva","Relocation-Drive-Up-M","moved from San Antonio to Piedmont Ave — moving up from San Antonio","Piedmont Ave","119"]
+  #1060
+   ctl  ["Y3C15","POP-00447","Tyler Filet","Maneuver-Hold","settling — the house first","Lake Merritt","119"]
+   cand ["Y3C15","POP-01185","Lourdes Quiroga","Relocation-Drive-Up-M","moved from Fruitvale to Downtown — moving up from Fruitvale","Downtown","119"]
+  #1061
+   ctl  ["Y3C15","POP-00794","Irene Fay","Maneuver-Hold","settling — a place of their own first","West Oakland","119"]
+   cand ["Y3C15","POP-00250","Ty Yule","Maneuver-Climb","playing to climb — the money next","Jack London","119"]
+  #1062
+   ctl  ["Y3C15","POP-00874","Nandini Muhammad","Maneuver-Hold","settling — a place of their own first","Temescal","119"]
+   cand ["Y3C15","POP-00269","Kevin Nelson","Maneuver-Climb","playing to climb — the house first","Temescal","119"]
+  #1063
+   ctl  ["Y3C15","POP-01093","Marguerite Salcedo","Maneuver-Climb","playing to climb — the name to keep","Piedmont Ave","119"]
+   cand ["Y3C15","POP-00274","Evan Bing","Maneuver-Climb","playing to climb — the house first","Rockridge","119"]
+  #1064
+   ctl  ["Y3C15","POP-00644","Rafael Pilgrim","ConnectionWithdrawn|contactPopId:POP-01016","had not really talked to Amina Pilgrim in a while","Fruitvale","119","","POP-01016"]
+   cand ["Y3C15","POP-00349","Jiu Wong","Maneuver-Hold","settling — a place of their own first","Laurel","119"]
+Casino_Ledger differing rows (first 15):
+  #294
+   ctl  ["3bf745aff838e85d","119","","POP-00018","HH-0084-004","undocked","mishap","c120:POP-00250","no","2000","1.83","0","open","246966","0.8482195206"]
+   cand ["49fecf7a90ac4b9f","119","","POP-00019","HH-0102-F002","undocked","mishap","c120:POP-00458","no","2000","1.83","0","open","246966","0.8482195206"]
+  #295
+   ctl  ["88bc2f4d92a2469f","119","","POP-00226","HH-0084-135","undocked","points_ou","c120:POP-00250","under:42.5","164","1.83","0","open","246966","0.6439983672"]
+   cand ["c262208c447226ed","119","","POP-00236","HH-0084-145","sports","sports:oaks","next-oaks","win","390","1.3","0","open","246966","0.5848949575"]
+  #296
+   ctl  ["7a7dc021bded2fdd","119","","POP-00229","HH-0084-138","sports","sports:oaks","next-oaks","win","277","1.3","0","open","246966","0.5848949575"]
+   cand ["75730ce3690c8136","119","","POP-00274","HH-0118-F003","undocked","points_ou","c120:POP-00458","over:42.5","613","1.83","0","open","246966","0.7012399368"]
+  #297
+   ctl  ["825f2cb6545230d2","119","","POP-00265","HH-0084-174","undocked","points_ou","c120:POP-00250","over:42.5","550","1.83","0","open","246966","0.7012399368"]
+   cand ["5534776b148375c4","119","","POP-00286","HH-0084-195","undocked","night_winner","night-120","POP-00636","170","2.75","0","open","246966","0.4122292928"]
+  #298
+   ctl  ["0b0d01bb8de80589","119","","POP-00278","HH-0084-187","undocked","night_winner","night-120","POP-00354","279","2.75","0","open","246966","0.4122292928"]
+   cand ["720e76f87aacf882","119","","POP-00332","HH-0084-240","sports","sports:oaks","next-oaks","win","295","1.3","0","open","246966","0.05624381476"]
+  #299
+   ctl  ["e3dbf630e66360ed","119","","POP-00324","HH-0084-233","sports","sports:oaks","next-oaks","win","237","1.3","0","open","246966","0.05624381476"]
+   cand ["ad606aa586b5e371","119","","POP-00355","HH-0084-263","sports","sports:oaks","next-oaks","win","205","1.3","0","open","246966","0.9727815671"]
+  #300
+   ctl  ["e1c606826b37482e","119","","POP-00347","HH-0084-255","sports","sports:oaks","next-oaks","win","642","1.3","0","open","246966","0.9727815671"]
+   cand ["8954a4ea07a1e934","119","","POP-00356","HH-0084-264","sports","sports:oaks","next-oaks","win","469","1.3","0","open","246966","0.4682322214"]
+  #301
+   ctl  ["e7a7a08dae6d28c4","119","","POP-00348","HH-0084-256","sports","sports:oaks","next-oaks","win","137","1.3","0","open","246966","0.4682322214"]
+   cand ["80f3a78478c9e933","119","","POP-00449","","undocked","night_winner","night-120","POP-00636","282","2.75","0","open","246966","0.1894031446"]
+  #302
+   ctl  ["d3ae8ef33e044741","119","","POP-00438","HH-0084-285","undocked","night_winner","night-120","POP-00354","294","2.75","0","open","246966","0.1894031446"]
+   cand ["970fefa7a75b406e","119","","POP-00460","HH-0114-F006","sports","sports:oaks","next-oaks","win","514","1.3","0","open","246966","0.9599040509"]
+  #303
+   ctl  ["31b2a59d908f4743","119","","POP-00453","HH-0084-300","sports","sports:oaks","next-oaks","win","1118","1.3","0","open","246966","0.9599040509"]
+   cand ["ac3737c5b7661c5e","119","","POP-00529","HH-0113-F010","sports","sports:oaks","next-oaks","win","319","1.3","0","open","246966","0.3087941697"]
+  #304
+   ctl  ["1b4a44d80fca0f54","119","","POP-00522","HH-0106-F017","sports","sports:oaks","next-oaks","win","317","1.3","0","open","246966","0.3087941697"]
+   cand ["b65e2d1e8b548a4c","119","","POP-00665","HH-0084-448","sports","sports:oaks","next-oaks","loss","643","3.09","0","open","246966","0.7215828081"]
+  #305
+   ctl  ["46cad297c7ec1908","119","","POP-00669","HH-0084-452","sports","sports:oaks","next-oaks","loss","407","3.09","0","open","246966","0.03309536772"]
+   cand ["6de1c3072ff69cb7","119","","POP-00673","HH-0084-456","sports","sports:oaks","next-oaks","loss","179","3.09","0","open","246966","0.03309536772"]
+  #306
+   ctl  ["f761f6e9d108969b","119","","POP-00744","HH-0084-525","sports","sports:oaks","next-oaks","win","240","1.3","0","open","246966","0.2415133191"]
+   cand ["e2af0c024bb0a3bb","119","","POP-00877","HH-0102-F053","sports","sports:oaks","next-oaks","loss","147","3.09","0","open","246966","0.0455822628"]
+  #307
+   ctl  ["2f100ac6675758f4","119","","POP-00870","HH-0118-F009","sports","sports:oaks","next-oaks","loss","437","3.09","0","open","246966","0.0455822628"]
+   cand ["8efb7dfa74ed7084","119","","POP-01059","","undocked","points_ou","c120:POP-00458","under:42.5","41","1.83","0","open","246966","0.4327369779"]
+  #308
+   ctl  ["c0613dd1ee6c4576","119","","POP-01024","HH-0110-F018","sports","sports:oaks","next-oaks","win","2000","1.3","0","open","246966","0.6648326823"]
+   cand ["9f22d94cb3ba8610","119","","POP-01063","","sports","sports:oaks","next-oaks","win","47","1.3","0","open","246966","0.1562519812"]
+Undocked_Draw differing rows:
+  #73
+   ctl  ["120","119","0.4500525121","cast-1","POP-00354","Illy Jile","1990","Chinatown","Translation Services Provider","SELF_EMPLOYED"]
+   cand ["120","119","0.5320818149","cast-1","POP-00636","Luis Navarro","2003","Fruitvale","Journalist, Managing Editor & Investigations","BIZ-00018"]
+  #74
+   ctl  ["120","119","0.4500525121","cast-2","POP-00458","Riley Boon","1970","East Oakland","Food Truck Operator","SELF_EMPLOYED"]
+   cand ["120","119","0.5320818149","cast-2","POP-00354","Illy Jile","1990","Chinatown","Translation Services Provider","SELF_EMPLOYED"]
+  #75
+   ctl  ["120","119","0.4500525121","cast-3","POP-00250","Ty Yule","1987","Jack London","Taxi driver","SELF_EMPLOYED"]
+   cand ["120","119","0.5320818149","cast-3","POP-00458","Riley Boon","1970","East Oakland","Food Truck Operator","SELF_EMPLOYED"]
+  #76
+   ctl  ["120","119","0.4500525121","alt-1","POP-00191","Darius Scoot","1992","Rockridge","Patent Attorney","SELF_EMPLOYED"]
+   cand ["120","119","0.5320818149","alt-1","POP-00251","Shawn Weller","1980","Chinatown","Janitor","BIZ-00034"]
+  #77
+   ctl  ["120","119","0.4500525121","alt-2","POP-00295","Christopher Clerk","1987","Chinatown","Mover","SELF_EMPLOYED"]
+   cand ["120","119","0.5320818149","alt-2","POP-00192","Bea Cartier","1977","Laurel","Roofing Contractor","BIZ-00020"]
+  #78
+   ctl  ["120","119","0.4500525121","alt-3","POP-00853","Winifred Jordan","1982","Lake Merritt","Paramedic","BIZ-00015"]
+   cand ["120","119","0.5320818149","alt-3","POP-00295","Christopher Clerk","1987","Chinatown","Mover","SELF_EMPLOYED"]
+LEG A: INPUT-DRIFT

@@ -56,11 +56,21 @@ const cfgOf = wc => { const o = {}; wc.slice(1).forEach((r, i) => { if (r[0] !==
 
 async function badcell() {
   const wc = await get('World_Config', true), c = cfgOf(wc);
-  if (!c.undockedCastN) throw new Error('undockedCastN row absent — the candidate fire did not seed it');
-  await put('World_Config!B' + c.undockedCastN.row, [['x']]);
-  const back = cfgOf(await get('World_Config', true)).undockedCastN.v;
+  // A bench synced back from live has no p125 rows (live has never fired E1): write all three below the last row,
+  // undockedCastN malformed, the other two at their seeds — the ensure's inspect must stop on the malformed cell.
+  if (!c.undockedCastN) {
+    const first = wc.length + 1;
+    await growTo('World_Config', 3, first + 3);
+    await put('World_Config!A' + first + ':C' + (first + 2), [
+      ['undockedCastN', 'x', 'pipeline.125 bench bad cell'],
+      ['undockedGamePointsFrom', 0, 'pipeline.125 bench bad cell (seed value)'],
+      ['undockedPilotLinesFromNight', 0, 'pipeline.125 bench bad cell (seed value)']]);
+  } else {
+    await put('World_Config!B' + c.undockedCastN.row, [['x']]);
+  }
+  const c2 = cfgOf(await get('World_Config', true)), back = c2.undockedCastN && c2.undockedCastN.v;
   if (back !== 'x') throw new Error('read-back ' + JSON.stringify(back));
-  console.log('bad cell: World_Config!B' + c.undockedCastN.row + ' undockedCastN = "x" (read back); cycleCount ' + c.cycleCount.v);
+  console.log('bad cell: World_Config!B' + c2.undockedCastN.row + ' undockedCastN = "x" (read back); cycleCount ' + c2.cycleCount.v);
 }
 
 async function legb() {

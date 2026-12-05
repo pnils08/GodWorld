@@ -1,0 +1,131 @@
+{
+ "popid": "POP-00166",
+ "name": "Elliot Marbury",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Journalist, Data Desk",
+  "Neighborhood": "Piedmont Ave",
+  "OrginCity": "Oakland",
+  "BirthYear": "1994",
+  "ageAt2042": 48,
+  "Gender": "male",
+  "MaritalStatus": "single",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00018",
+  "employerName": "Bay Tribune",
+  "CitizenBio": "Born 1984, Oakland. Sabermetrics man who used to run a minor-league data blog, then spent years as Anthony Raines' statistical support — the name in the footnote of somebody else's column. Promoted C102 to the Tribune's citywide Data Desk, the paper's retrieval and verification seat across every beat: forty years of cleaning other people's numbers and, until that cycle, never once a byline of his own. Registered tone is factual and monotone, which he does not apologise for; accuracy is the contribution. Lives alone on Piedmont Ave, no children, walks home through the neighborhood instead of driving. A connector by temperament — talks with strangers long enough to learn a name. Carries more net worth than his Tribune salary explains, from the years before the paper.",
+  "LifeHistory": "[Compressed: 17 entries | ? → ? | Dominant:Neighborhood,Personal,Daily | Archetype:Connector | Mods:outgoing | AsOf:c116]\nY3C5 — [Personal] found a quiet minute at a boutique corner and felt the season starting to turn\nY3C5 — [Daily] wrote half a letter to family, then decided to call instead\nY3C6 — [Personal] caught themselves narrating the day as if telling it to someone gone\nY3C7 — [Personal] re-read an old journal page and didn't recognize the handwriting mood\nY3C8 — [Civic Perception-Sociability-Up-S] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C8 — [Daily-Warmth-Up-S] smelled something on the stove next door that belonged to childhood\nY3C8 — [Lifestyle-Openness-Up-S] learned a useless, wonderful fact and told two people\nY3C8 — [Neighborhood-Sociability-Up-S] recognized a face from years ago across the street\nY3C9 — [Sports-Win] argued with a stranger about the Oaks bullpen depth and ended up buying them a beer\nY3C9 — [PrevEvening-Sociability-Up-S] heard Jack London was packed last night\nY3C9 — [Media] Updated to Tier 3 — the work keeps making the Saturday paper (2 published)\nY3C10 — [Neighborhood-Sociability-Up-S] a flyer for a seniors lunch program flutters on a community bulletin board near a boutique corner\nY3C10 — [Civic Perception-Sociability-Up-S] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C10 — [Civic Perception-Composure-Up-S] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C11 — [Daily-Warmth-Up-S] carried three boxes of canned goods from the pantry truck and felt it in their lower back\nY3C11 — [Personal-Warmth-Up-S] saw someone running for the bus make it, and felt weirdly invested\nY3C11 — [Bond] Victor Alize became a real friend, not just a colleague\nY3C12 — [Media] covered the Spring Equinox celebrations across the city\nY3C12 — [Personal-Warmth-Up-S] saw someone running for the bus make it, and felt weirdly invested\nY3C12 — [Daily-Warmth-Up-S] carried three boxes of canned goods from the pantry truck and felt it in their lower back\nY3C13 — [Daily-Drive-Up-S] set up automatic transfers to the savings account and felt briefly like an adult\nY3C13 — [PrevEvening-Outabout-Up-S] joined the crowd at The Keane Family Block Party last night\nY3C14 — [Lifestyle-Outabout-Up-S] checked out a new shop that just opened nearby\nY3C14 — [Lifestyle-Openness-Down-S] heard how something works explained wrong and couldn't be bothered to look it up\nY3C14 — [Daily-Warmth-Down-S] read a relative's good news and felt the small mean pinch before the gladness\nY3C14 — [Neighborhood-Warmth-Up-M] split a plate with Victor Alize at Piedmont Avenue Bistro and argued over the bill"
+ },
+ "page": [
+  {
+   "createdAt": "2026-08-08T22:00:30.572Z",
+   "type": "reflection",
+   "customId": "cp-POP-00166-c102-CONVO",
+   "content": "Hey Victor, good to see you. Yeah, they shuffled crews—been a bit of an adjustment, but I’m managing. It’s quieter now on my side, which has its perks. How about you? Still running the late shifts?\nI know what you mean—miss the way we’d rib each other over coffee breaks. *glances toward the loading bay* Caught a whiff of Freddie’s cigars the other day, smelled just like the break room used to. Brought it all back for a second. You ever run into him?\nNot much these days—more a spectator now. *leans against the wall* Caught an A’s game last weekend, though. Benji Dillon’s been moved to the bullpen, which felt like a low blow. He’s had a rough season, but he’s still got something left in him, you know? *shrugs* Just hard to watch."
+  },
+  {
+   "createdAt": "2026-10-15T03:26:47.475Z",
+   "type": "reflection",
+   "customId": "cp-POP-00166-c111-PRESS",
+   "content": "Richards Struck Out Less in 2039, 2040 and 2041 Than in Any Season Before Them"
+  },
+  {
+   "createdAt": "2026-10-15T03:59:26.942Z",
+   "type": "reflection",
+   "customId": "cp-POP-00166-c111-PRESS-graded",
+   "content": "3/4 — The piece exceeds the 350–600 target word count at 793 words.\n\n---\n\n4/4 — nothing fell short."
+  },
+  {
+   "createdAt": "2026-10-21T23:18:12.404Z",
+   "type": "reflection",
+   "customId": "cp-POP-00166-c112-PRESS",
+   "content": "Keane's 2041 Strikeout Rate Is an Outlier on 127 At-Bats. Next Season Decides Whether It Is a New Ba"
+  },
+  {
+   "createdAt": "2026-10-21T23:18:21.366Z",
+   "type": "reflection",
+   "customId": "cp-POP-00166-c112-PRESS-graded-elliot-marbury",
+   "content": "4/4 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-10-28T23:17:41.947Z",
+   "type": "reflection",
+   "customId": "cp-POP-00166-c113-PRESS",
+   "content": "Gonzalez's 2039 Season: What 506 At-Bats Show About His Power and Contact"
+  },
+  {
+   "createdAt": "2026-10-28T23:17:51.075Z",
+   "type": "reflection",
+   "customId": "cp-POP-00166-c113-PRESS-graded-elliot-marbury",
+   "content": "4/4 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-11-05T00:17:49.746Z",
+   "type": "reflection",
+   "customId": "cp-POP-00166-c114-PRESS-wed-chmmim",
+   "content": "Vladimir Gonzalez, 506 At-Bats: One Home Run Every 36.1"
+  },
+  {
+   "createdAt": "2026-11-05T00:17:59.247Z",
+   "type": "reflection",
+   "customId": "cp-POP-00166-c114-PRESS-graded-elliot-marbury",
+   "content": "4/4 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-11-12T00:18:28.662Z",
+   "type": "reflection",
+   "customId": "cp-POP-00166-c115-PRESS-wed-kdgmlg",
+   "content": "Taveras's 54 Home Runs Sit Outside Seven Seasons of His Own Record"
+  },
+  {
+   "createdAt": "2026-11-12T00:18:40.120Z",
+   "type": "reflection",
+   "customId": "cp-POP-00166-c115-PRESS-graded-elliot-marbury",
+   "content": "3/3 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-11-19T00:18:19.330Z",
+   "type": "reflection",
+   "customId": "cp-POP-00166-c116-PRESS-graded-elliot-marbury",
+   "content": "3/3 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-11-21T18:01:02.712Z",
+   "type": "reflection",
+   "customId": "cp-POP-00166-c116-PRESS-graded-elliot-marbury",
+   "content": "3/3 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-11-26T00:16:54.783Z",
+   "type": "reflection",
+   "customId": "cp-POP-00166-c117-PRESS-wed-nchkjh",
+   "content": "Thirty-Nine Walks in 215 Innings: What Travis Coles's 2041 Command Line Proves"
+  },
+  {
+   "createdAt": "2026-11-26T00:17:06.591Z",
+   "type": "reflection",
+   "customId": "cp-POP-00166-c117-PRESS-graded-elliot-marbury-20261125",
+   "content": "3/3 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-12-03T00:18:31.034Z",
+   "type": "reflection",
+   "customId": "cp-POP-00166-c118-PRESS-wed-nggnae",
+   "content": "Vladimir Gonzalez, 2039: One Home Run Every 36.1 At-Bats Is the Only Rate on His Dossier With a Samp"
+  },
+  {
+   "createdAt": "2026-12-03T00:18:42.484Z",
+   "type": "reflection",
+   "customId": "cp-POP-00166-c118-PRESS-graded-elliot-marbury-20261202",
+   "content": "3/3 — nothing fell short"
+  }
+ ],
+ "readError": null
+}

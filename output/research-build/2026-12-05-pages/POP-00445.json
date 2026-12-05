@@ -1,0 +1,35 @@
+{
+ "popid": "POP-00445",
+ "name": "Sam Fazio",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Digital Twin Architect",
+  "Neighborhood": "Lake Merritt",
+  "OrginCity": "",
+  "BirthYear": "1986",
+  "ageAt2042": 56,
+  "Gender": "female",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "2",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00052",
+  "employerName": "Civis Systems",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 11 entries | ? → ? | Dominant:Neighborhood,Daily,Money | Archetype:Drifter | AsOf:c116]\nY3C4 — [PrevEvening] heard about The Varek Family Block Party over in West Oakland last night\nY3C4 — [Personal] watched a couple argue quietly over groceries and rooted for them anyway\nY3C4 — [Civic Perception] braced for the sound of pile drivers and realized they had already started tuning it out\nY3C5 — [Background] brought home a new plant and picked its spot carefully\nY3C5 — [Neighborhood] stepped over a puddle reflecting the Tribune Tower neon and thought about taking a picture\nY3C5 — [Neighborhood] dodged the running groups circling the lake and found a quiet bench near the pergola\nY3C5 — [Sports] argued with a stranger about the Oaks bullpen depth and ended up buying them a beer\nY3C7 — [Daily] texted the kid a news article as a way of saying good morning\nY3C7 — [Neighborhood] dodged the running groups circling the lake and found a quiet bench near the pergola\nY3C7 — [Neighborhood] the festival of lights at Lake Merritt draws families bundled in coats, their breath visible in the cold air\nY3C8 — [Neighborhood-Outabout-Up-S] stepped over a puddle reflecting the Tribune Tower neon and thought about taking a picture\nY3C8 — [Personal-Composure-Up-S] felt quietly proud of how they handled something small\nY3C8 — [Civic Perception-Sociability-Up-S] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C8 — [Daily-Warmth-Up-S] retold an old family story and caught a detail they'd never noticed\nY3C9 — [Micro-Event-Composure-Up-S] realized the same seven meals had rotated for a month, and shrugged\nY3C9 — [Civic Perception-Openness-Down-S] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C9 — [Civic Perception-Openness-Down-S] read the flyer about the Fruitvale Transit Hub delays and shook their head at the timeline\nY3C11 — [Personal-Composure-Down-S] caught themselves narrating the day as if telling it to someone gone\nY3C11 — [Personal-Composure-Down-S] overheard a goodbye at the corner that sounded permanent, and carried it a block\nY3C11 — [Money] the last debt cleared — the ledger finally reads clean\nY3C13 — [PrevEvening-Outabout-Up-S] heard Jack London was lively last night\nY3C13 — [Sports-Win] argued A's loyalty versus Oaks curiosity over dinner and lost to both\nY3C13 — [Neighborhood-Sociability-Up-S] talked with a stranger long enough to learn a name near a quiet side street\nY3C14 — [Daily-Drive-Up-M] stayed after school with Malot Bielo to finish the project due in the morning\nY3C14 — [FirstFriday-Sociability-Up-S] ran into half the block at the art walk and came home hoarse\nY3C14 — [Sports-Fandom-Up-S] bought a new A's jersey and the hum of a bassline from a passing car\nY3C14 — [Micro-Event-Composure-Up-S] realized the same seven meals had rotated for a month, and shrugged"
+ },
+ "page": [
+  {
+   "createdAt": "2026-09-28T18:16:31.261Z",
+   "type": "reflection",
+   "customId": "cp-POP-00445-c109-PRESS",
+   "content": "Working at Civis Systems, I’ve seen how West Oakland businesses like ours, Oakmesh Systems, and Coastline Construction are really shaping the neighborhood. It’s not just about the jobs—it’s about the community we’re building together. People here are passionate about what they do, whether it’s urban systems intelligence or construction. There’s a sense of pride in contributing to something bigger."
+  }
+ ],
+ "readError": null
+}

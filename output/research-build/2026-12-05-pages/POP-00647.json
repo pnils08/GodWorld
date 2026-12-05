@@ -1,0 +1,51 @@
+{
+ "popid": "POP-00647",
+ "name": "Ronald Silk",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Electrician",
+  "Neighborhood": "Chinatown",
+  "OrginCity": "",
+  "BirthYear": "1986",
+  "ageAt2042": 56,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "1",
+  "ChildrenIds": [
+   "POP-01015"
+  ],
+  "childrenNames": [
+   "Tunde Silk"
+  ],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00090",
+  "employerName": "Calderon-Nishi",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 10 entries | ? → ? | Dominant:Daily,Personal,Money | Archetype:Drifter | AsOf:c116]\nY3C3 — [Civic Perception] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C3 — [Neighborhood] argued about the best tamale cart on International Boulevard and refused to back down\nY3C5 — [Civic Perception] saw an Oakland Alternative Response Initiative team de-escalate a situation quietly on the corner\nY3C5 — [Sports] caught the recap at the counter this morning and stayed for the second retelling\nY3C5 — [Personal] caught their reflection in a shop window and stood a little straighter\nY3C5 — [Daily] checked the front door lock three times after everyone else was asleep\nY3C6 — [Civic Perception] attended a community feedback session for the Fruitvale Transit Hub Phase II and actually felt heard\nY3C7 — [Daily] one of the kids asked a question at dinner that stopped the room\nY3C7 — [Personal] watched an old man feed pigeons like a ritual and wondered what theirs was\nY3C7 — [Lifestyle] read about something unfamiliar and kept pulling the thread\nY3C7 — [LifeEvent-Home-Down-S] A lender in Chinatown said not yet, and the word yet did not help much.\nY3C9 — [Undocked-Audience] kept the secret that they check the UNDOCKED names every cycle the way some people check scores\nY3C10 — [Daily-Family-Up-S] caught their partner humming the song they'd had stuck all day\nY3C11 — [Undocked-Audience] spent the walk home insisting Luis Taz should have sold instead of holding\nY3C11 — [Undocked-Audience] did the math on how many nights it would take to catch Luis Taz and kept the number to themselves\nY3C11 — [Reputation] sold the haul and then watched the tank price sit down on them\nY3C11 — [Reputation] did not take the cheap shot and knew the hallway would still have an opinion\nY3C12 — [Civic Perception-Composure-Up-S] saw an Oakland Alternative Response Initiative team de-escalate a situation quietly on the corner\nY3C12 — [Undocked-Audience] said the lottery is the only honest draw in the city and then refused to explain what that meant\nY3C12 — [PrevEvening-Outabout-Up-S] overheard coworkers talking about last night's scene\nY3C13 — [Lifestyle-Openness-Down-S] ordered the usual without looking at the board and felt nothing about it\nY3C14 — [Neighborhood-Sociability-Up-M] talked with Driscoll Fester over the fence about nothing in particular\nY3C14 — [Neighborhood-Sociability-Up-M] sat on Driscoll Fester's steps until the streetlights came on\nY3C14 — [Daily-Drive-Up-S] handled responsibilities that didn't make the news\nY3C14 — [Civic Perception-Openness-Up-S] attended a community feedback session for the Fruitvale Transit Hub Phase II and actually felt heard\nY3C14 — [Lifestyle-Openness-Down-S] said \"that's not for people like us\" about the new place before anyone asked\nY3C14 — [Bond] Elena Patel became a real friend, not just a colleague"
+ },
+ "page": [
+  {
+   "createdAt": "2026-11-04T03:30:22.617Z",
+   "type": "reflection",
+   "customId": "cp-POP-00647-c114-night-tue",
+   "content": "Marcus and I go back—not far, but deep enough that we don't need to talk much to know where the other stands. He's City Council, I'm a guy who fixes wiring, but when he stops by the shop, it's not about votes. There's a quiet respect there, like we both know the neighborhood holds us in ways the papers don't. That said, I've never asked him for a favor, and he's never offered one—maybe that's the truth of it. We're friendly, not friends, and I'm fine with that line holding."
+  },
+  {
+   "createdAt": "2026-11-04T19:19:48.488Z",
+   "type": "reflection",
+   "customId": "cp-POP-00647-c114-PRESS-wed-maicpf",
+   "content": "I didn't challenge Daphne Stafford's lead on Tuesday night; I was still a few points behind her when the show ended. I came out even on credits, but my points total didn't overtake hers."
+  },
+  {
+   "createdAt": "2026-11-07T15:15:17.719Z",
+   "type": "reflection",
+   "customId": "cp-POP-00647-c114-PRESS-sat-emnhhp",
+   "content": "As an Electrician, I've developed a knack for problem-solving and staying calm under pressure. I think that's helped me on UNDOCKED, navigating through the different systems and making quick decisions. My background in electrical work hasn't directly related to flying on UNDOCKED, but the mindset and focus I use for complex wiring jobs seems to translate to navigating through the stars and managing resources during the show."
+  }
+ ],
+ "readError": null
+}

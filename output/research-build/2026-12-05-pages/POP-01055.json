@@ -1,0 +1,53 @@
+{
+ "popid": "POP-01055",
+ "name": "Jerome Pittman",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Transit Hub D5 Intake Liaison",
+  "Neighborhood": "East Oakland",
+  "OrginCity": "Oakland",
+  "BirthYear": "2006",
+  "ageAt2042": 36,
+  "Gender": "male",
+  "MaritalStatus": "single",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00096",
+  "employerName": "Fruitvale Transit Hub Authority",
+  "CitizenBio": "D5 intake liaison for the Fruitvale Transit Hub CBA, connecting east-flatlands residents to pre-apprenticeship prep.",
+  "LifeHistory": "[Compressed: 17 entries | ? → ? | Dominant:Neighborhood,Background,Daily | Archetype:Drifter | AsOf:c118]\nY3C7 — [Personal] balanced Valentine's obligations with public duties\nY3C7 — [Neighborhood] dodged the running groups circling the lake and found a quiet bench near the pergola\nY3C7 — [PrevEvening] heard Downtown was packed last night\nY3C9 — [Personal-Composure-Down-S] didn't recognize themselves in an old photograph at first glance\nY3C10 — [CivicRole-Down-S] A teenager in East Oakland asked what they actually do all day, and did not like the answer.\nY3C10 — [Neighborhood-Openness-Up-S] walked the perimeter of the Coliseum District Development and tried to picture what it would look like in five years\nY3C10 — [Daily-Warmth-Up-S] organized the clothing drive donations and recognized a coat they had donated two years ago\nY3C11 — [Civic Perception-Composure-Down-S] recognized the OARI van idling outside the corner store and knew better than to ask who they were waiting for\nY3C12 — [Neighborhood-Openness-Up-S] walked the perimeter of the Coliseum District Development and tried to picture what it would look like in five years\nY3C12 — [Daily-Integrity-Up-S] put on their good suit for the Sunday service because some traditions still matter\nY3C12 — [Civic Perception-Composure-Up-S] braced for the sound of pile drivers and realized they had already started tuning it out\nY3C12 — [Undocked-Audience] wondered what it would take to sit that chair for one episode\nY3C13 — [Personal-Composure-Down-S] reflected on the cost of public service\nY3C13 — [Sports-Fandom-Up-S] the city buzzes with energy after the A's third straight win, fans wearing green and gold everywhere.\nY3C13 — [Media-Sociability-Down-S] heard the recap of last night's game start up at the counter and took the coffee to go\nY3C13 — [Micro-Event-Composure-Up-S] realized the same seven meals had rotated for a month, and shrugged\nY3C13 — [Media-Warmth-Down-S] found their neighborhood in the Tribune again and resented, a little, who got quoted near a lunch truck by the cranes\nY3C14 — [Neighborhood-Sociability-Up-M] met Marcus Hollowell for coffee at Heritage Bakehouse and lost track of the hour\nY3C14 — [Neighborhood-Sociability-Up-M] met Belle Lopez for coffee at Dockhouse BBQ and lost track of the hour\nY3C14 — [PrevEvening-Composure-Down-S] stayed cautious after hearing last night felt tense"
+ },
+ "page": [
+  {
+   "createdAt": "2026-08-21T18:15:28.886Z",
+   "type": "reflection",
+   "customId": "cp-POP-01055-c104-PRESS",
+   "content": "I process intake forms all day at the hub, and I've noticed more apprenticeship referrals coming through from East Oakland schools lately—seems like they're trying to steer kids toward hands-on paths.\n\n---\n\nI’ve heard the civic initiative for East Oakland hasn’t moved forward in a while, and it’s frustrating because we really need stable programs here, especially for education."
+  },
+  {
+   "createdAt": "2026-09-18T18:17:08.239Z",
+   "type": "reflection",
+   "customId": "cp-POP-01055-c107-PRESS",
+   "content": "I feel like community programs and their founders in East Oakland are really making a difference, I see the impact they have on people's lives around here."
+  },
+  {
+   "createdAt": "2026-11-10T19:15:26.137Z",
+   "type": "reflection",
+   "customId": "cp-POP-01055-c115-PRESS-tue-opldfn",
+   "content": "I can tell you what I see from my side of it. At the hub, I process intake forms all day, and I've noticed more apprenticeship referrals coming through from East Oakland schools lately—seems like they're trying to steer kids toward hands-on paths. But as far as the pipeline itself stalling, I don't have any inside knowledge on why it hasn't moved. I just know the referrals are still coming in, so somebody out there is still pushing for it. If it's stuck, that's above my pay grade."
+  },
+  {
+   "createdAt": "2026-12-05T18:30:23.688Z",
+   "type": "reflection",
+   "customId": "cp-POP-01055-c118-midday-sat",
+   "content": "The Fruitvale BART platform, actually. Not to catch anything — just the upper level where you can see down over MacArthur and the whole sprawl of the flatlands out toward San Leandro.\n\nI sit on that bench near the east end for maybe twenty minutes after my shift. The intake desk gets loud by two o'clock, forms piling up, kids from McClymonds and Oakland Tech coming through with their parents hovering, all that nervous energy about whether a trade is \"real\" work or not. I smile and stamp and redirect all day. But up there on the platform I don't have to be the liaison. I'm just Jerome watching the 33 buses crawl down International Boulevard, listening to the trains breathe in and out.\n\nThere's something about the rhythm of it — arrivals, departures, people going somewhere specific — that makes my own head quiet down. A guy selling tamales comes by sometimes around four. I'll buy one even if I'm not hungry, mostly because he nods like we're old friends and keeps walking.\n\nFrom up there the cranes out near the Coliseum look small enough not to matter. And the neighborhood doesn't feel like an article someone wrote about us. It feels like a place I actually live.\n\nThen I take the stairs down, walk home past Heritage Bakehouse, and I'm ready to be myself again for the evening."
+  }
+ ],
+ "readError": null
+}

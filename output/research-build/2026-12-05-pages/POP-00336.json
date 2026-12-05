@@ -1,0 +1,35 @@
+{
+ "popid": "POP-00336",
+ "name": "Marmol Lemon",
+ "tier": "4",
+ "status": "Retired",
+ "row": {
+  "RoleType": "Graffiti Restoration Artist",
+  "Neighborhood": "Uptown",
+  "OrginCity": "",
+  "BirthYear": "1968",
+  "ageAt2042": 74,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "2",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "SELF_EMPLOYED",
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 9 entries | 2026-06-20 23:35 → 2026-06-20 23:35 | Dominant:Neighborhood,Personal,Daily | Archetype:Caretaker | Mods:family-minded | AsOf:c116]\nY3C3 — [Neighborhood] walked the perimeter of the Coliseum District Development and tried to picture what it would look like in five years\nY3C3 — [PrevEvening] heard about Playoff tension dining - sports bar surge trending at local restaurants\nY3C3 — [Daily] let the phone ring twice before answering so it wouldn't seem like they'd been waiting\nY3C3 — [Daily] washed hands a beat longer after the health talk going around\nY3C5 — [Civic Perception] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C5 — [Neighborhood] walked through the alleyways behind Telegraph to avoid the weekend crowd\nY3C5 — [Neighborhood] walked the perimeter of the Coliseum District Development and tried to picture what it would look like in five years\nY3C5 — [Neighborhood] noticed another new spot opening up in Uptown near a bar patio\nY3C6 — [Civic Perception] recognized the OARI van idling outside the corner store and knew better than to ask who they were waiting for\nY3C7 — [Background] couldn't sleep for the wind rattling the window frame\nY3C7 — [Civic Perception] counted cranes on the skyline from the bus stop and got a different number than yesterday near a late-night counter\nY3C8 — [Daily-Warmth-Up-S] smelled something on the stove next door that belonged to childhood near a gallery opening\nY3C9 — [PrevEvening-Outabout-Up-S] heard Jack London was lively last night\nY3C9 — [Undocked-Audience] someone at the bar called a napkin a ledger and nobody laughed\nY3C9 — [PostCareer] took the long morning walk that used to be a commute\nY3C10 — [Personal-Sociability-Up-S] caught a stranger humming their song and felt briefly, wrongly, known\nY3C11 — [Media] disagreed with a Tribune column out loud to an empty kitchen\nY3C11 — [Background-Openness-Up-S] rearranged the front room and kept walking in to look at it\nY3C11 — [Personal-Drive-Down-S] realized the week had passed without a single thing worth retelling\nY3C12 — [Micro-Event-Composure-Down-S] noticed the calendar squares all look alike lately, and couldn't decide if that's peace\nY3C13 — [Friction] heard the rent talk on the block turn sharp\nY3C13 — [Daily-Composure-Up-S] noticed patterns repeating—and chose not to comment\nY3C13 — [Background-Outabout-Down-S] ignored the knock and kept the lights off until the footsteps faded\nY3C14 — [Strain] heard the rent talk on the block turn sharp\nY3C14 — [Neighborhood-Composure-Down-S] ran the numbers on staying put another year\nY3C14 — [Lifestyle-Openness-Down-S] kept describing how the storefront used to look while the neighbor pointed at what it was now\nY3C14 — [Civic Perception-Sociability-Up-S] painted over graffiti on the recreation center wall alongside five neighbors they barely knew"
+ },
+ "page": [
+  {
+   "createdAt": "2026-10-24T22:00:26.240Z",
+   "type": "reflection",
+   "customId": "cp-POP-00336-c112-CONVO",
+   "content": "Omar, good to see you too. Nah, I'm still on the same crew—they let me pick the colors now, that's about as much running as they'll let me do. How's the family?\nI hear you, man. My two are grown now, but I remember those days—feeding them felt like shoveling coal into a furnace. If your wife ever needs a hand around the house, you know I'm just a couple blocks away.\nHa, you're a good man, Omar. The roof's holding for now, but I'll take you up on that before winter if it starts complaining. Speaking of which, you catch that new spot they're painting over by the bar patio? They're trying to cover up some of the old murals, and I'm not sure how I feel about it."
+  }
+ ],
+ "readError": null
+}

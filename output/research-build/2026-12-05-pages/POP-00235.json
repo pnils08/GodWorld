@@ -1,0 +1,59 @@
+{
+ "popid": "POP-00235",
+ "name": "Aaliyah Brennan",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Mobile Clinic Nurse",
+  "Neighborhood": "Lake Merritt",
+  "OrginCity": "",
+  "BirthYear": "1977",
+  "ageAt2042": 65,
+  "Gender": "female",
+  "MaritalStatus": "widowed",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "1",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00015",
+  "employerName": "Oakland Hospital",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 15 entries | ? → ? | Dominant:Daily,Neighborhood,Sports | Archetype:Connector | Mods:relentless,magnetic,warm,curious,steady,family-minded | AsOf:c115]\nY3C5 — [Personal] caught a stranger humming their song and felt briefly, wrongly, known\nY3C5 — [Civic Perception] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C6 — [Background] enjoyed a calm, uneventful day\nY3C6 — [Relationship] kept interactions brief during heavy fog\nY3C6 — [Maneuver-Climb] playing to climb — the house first\nY3C6 — [Civic Perception] recognized the OARI van idling outside the corner store and knew better than to ask who they were waiting for\nY3C7 — [Reputation] sold the haul and then watched the tank price sit down on them\nY3C7 — [Undocked-Audience] cheered the dishwasher like he had already made the paper\nY3C7 — [Undocked-Audience] made a night of it for UNDOCKED — chairs in the hallway, someone keeping score on a napkin\nY3C7 — [Undocked-Audience] the bar went silent for UNDOCKED the way it used to for a late A's lead\nY3C8 — [Household] enjoyed the lakeside neighborhood tranquility\nY3C8 — [Neighborhood-Outabout-Up-S] heard the steady thump of a bassline from three cars down at the stoplight and nodded along\nY3C8 — [Neighborhood-Composure-Up-S] watched the ferry cut across the bay at sunset and felt lucky to live this close to the water\nY3C9 — [Neighborhood-Sociability-Up-S] the lantern parade winds its way around the lake, casting a warm glow near a small park\nY3C9 — [Faith] the scent of incense drifts from the temple doors left ajar\nY3C9 — [Daily-Warmth-Up-S] shared a small piece of history with someone who needed it\nY3C10 — [Neighborhood-Sociability-Up-S] a flyer for a seniors lunch program flutters on a community bulletin board\nY3C10 — [Civic Perception-Composure-Up-S] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C10 — [Sports-Fandom-Up-S] argued the bullpen order at the barbershop like it was city policy\nY3C10 — [Personal-Warmth-Up-S] thought about an old friend on the walk home near the pergola\nY3C12 — [Personal-Warmth-Up-S] felt unexpectedly nostalgic at the smell of rain on warm pavement\nY3C12 — [Daily-Family-Up-S] texted the kid a news article as a way of saying good morning\nY3C12 — [Background-Composure-Up-S] reorganized a closet and found something thought lost\nY3C13 — [Civic Perception-Openness-Down-S] walked past the renderings for the Temescal Community Health Center and decided it would never look like that\nY3C13 — [Civic Perception-Composure-Up-S] saw an Oakland Alternative Response Initiative team de-escalate a situation quietly on the corner\nY3C14 — [Neighborhood-Openness-Up-S] noticed increased cultural activity in the area\nY3C14 — [Civic Perception-Openness-Down-S] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C14 — [Neighborhood-Sociability-Up-M] sat on Dan Perez's steps until the streetlights came on\nY3C14 — [Civic Perception-Openness-Down-S] walked past the renderings for the Temescal Community Health Center and decided it would never look like that"
+ },
+ "page": [
+  {
+   "createdAt": "2026-08-03T02:30:22.137Z",
+   "type": "reflection",
+   "customId": "cp-POP-00235-c102-night",
+   "content": "Lately I've been filling every quiet moment with movement - restocking clinic supplies at midnight, reorganizing my bookshelves for the third time this week. If I stop moving, the loneliness creeps in like that deep Oakland chill before dawn. That old photo I found yesterday...when did my hands get so lined? When did Carlos stop being here to hold them? The holidays always make it sharper - the kids busy with their own lives, the empty side of the bed. Maybe that's why I keep telling everyone that ridiculous fact about octopuses having three hearts - if I'm talking, laughing, being useful, I don't have to sit with how much space there is in this apartment."
+  },
+  {
+   "createdAt": "2026-08-28T12:30:24.961Z",
+   "type": "reflection",
+   "customId": "cp-POP-00235-c104-morning",
+   "content": "The A’s winning streak feels like a heartbeat pulsing through the neighborhood—everyone’s a little lighter, a little quicker to smile. Pablo Almanzar? He’s got that magic, the kind that makes you believe in second chances and fresh starts. But honestly, while I’m proud of him and the team, sometimes I wonder if all this excitement is just a distraction—something to keep us from noticing how much harder things are getting here. Still, I’ll take it. We need something to rally around, even if it’s just a game."
+  },
+  {
+   "createdAt": "2026-10-05T02:30:26.122Z",
+   "type": "reflection",
+   "customId": "cp-POP-00235-c110-night",
+   "content": "The hum of the city never really stops, does it? Even now, I can hear the faint pulse of car engines down by Lakeshore, the occasional clatter of a trash can in the breeze. The lake itself seems restless tonight, its water lapping against the edges like it’s trying to say something I can’t quite hear. I miss the quiet of the countryside sometimes, but this... this has its own kind of stillness, even if it’s wrapped in noise. It’s like Oakland’s holding its breath, waiting for something—or maybe just reminding me I’m not alone, even when it feels that way."
+  },
+  {
+   "createdAt": "2026-10-06T18:16:58.786Z",
+   "type": "reflection",
+   "customId": "cp-POP-00235-c110-PRESS",
+   "content": "To be honest, I'm not sure what my performance means for my standing in the city - I've just been trying to keep up with my work at the mobile clinic and enjoy the little moments, like the A's winning streak. It's been a while since I've felt like I'm really making a difference, but I'm just taking things one day at a time.\n\n---\n\nTo be honest, I'm not sure I've really changed my strategy, I've just been trying to keep up with my work at the mobile clinic and enjoy the little moments. Lately, I've been filling every quiet moment with movement, whether it's restocking clinic supplies or reorganizing my bookshelves, just to keep my mind off things."
+  },
+  {
+   "createdAt": "2026-10-22T18:17:58.233Z",
+   "type": "reflection",
+   "customId": "cp-POP-00235-c112-PRESS",
+   "content": "The tranquility around Lake Merritt really helps me unwind, especially after a long day at the mobile clinic. It's like a balm for my soul. Living here, I feel like I'm in a better headspace to help my patients and be there for my family."
+  }
+ ],
+ "readError": null
+}

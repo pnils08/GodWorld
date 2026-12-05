@@ -1,0 +1,41 @@
+{
+ "popid": "POP-00060",
+ "name": "Marco Fabregas",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Catcher, Las Vegas Aviators (AAA)",
+  "Neighborhood": "Laurel",
+  "OrginCity": "Dominican Republic",
+  "BirthYear": "2018",
+  "ageAt2042": 24,
+  "Gender": "male",
+  "MaritalStatus": "single",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00005",
+  "employerName": "Oakland Athletics",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 11 entries | ? → ? | Dominant:Sports,Daily,Compressed | Archetype:Connector | Mods:outgoing,a real fan | AsOf:c117]\nY3C3 — [Neighborhood] walked the perimeter of the Coliseum District Development and tried to picture what it would look like in five years\nY3C4 — [Daily] heard the safety talk and walked a little faster after dark\nY3C6 — [Micro-Event] drove the whole way home without remembering a single turn\nY3C6 — [Neighborhood] navigated the stroller traffic on College Avenue and silently judged the parking jobs\nY3C7 — [PrevEvening] still feeling the energy from last night's city buzz\nY3C7 — [PrevEvening] adjusted today's plans after last night's gridlock\nY3C7 — [PrevEvening] overheard coworkers talking about last night's scene\nY3C7 — [Neighborhood] noticed another renovated Victorian on the block and calculated what the property taxes must be\nY3C8 — [Community] worked the campus job and studied on the clock when it was slow\nY3C8 — [PrevEvening-Outabout-Down-S] adjusted today's plans after last night's gridlock\nY3C9 — [Public] did a radio interview\nY3C10 — [Graduation] came home for the weekend and noticed the house felt smaller\nY3C10 — [Civic Perception-Openness-Down-S] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C10 — [Personal-Composure-Up-S] found a quiet minute at a small park and felt the season starting to turn\nY3C11 — [Sports-Sociability-Up-S] got asked about the club at a family dinner\nY3C11 — [Civic Perception-Composure-Down-S] a stack of garbage bags grows at the curb, drawing complaints from passersby near a small park\nY3C12 — [Media] saved the Tribune clipping with their neighborhood in it — the good one\nY3C12 — [Daily-Integrity-Up-S] showed up to set up the chairs in the fellowship hall because if they didn't do it, no one would\nY3C13 — [Daily-Composure-Up-S] closed their eyes during the choir solo and actually felt the tension leave their shoulders\nY3C13 — [Background-Outabout-Down-S] ignored the knock and kept the lights off until the footsteps faded near the main street sidewalk\nY3C14 — [Personal-Sociability-Up-S] connected with close friends\nY3C14 — [Personal-Openness-Down-S] listened to someone explain a new way of doing a thing and decided the old way was fine before they finished\nY3C14 — [Daily-Drive-Up-M] stayed after school with Melo Arnez to finish the project due in the morning"
+ },
+ "page": [
+  {
+   "createdAt": "2026-10-24T02:30:20.583Z",
+   "type": "reflection",
+   "customId": "cp-POP-00060-c112-night",
+   "content": "Man, Arturo. I don't even know where we stand half the time. We're teammates, sure, and we've got that bond from grinding through the minors together, but lately it feels like he's got one foot in the big leagues and one foot back here in Oakland, and I'm just... here. He doesn't call as much, and when we do talk, it's all about pitch counts and bullpen sessions, not the real stuff. I still got love for him, but I've stopped expecting him to show up like he used to, you know? It's not anger — it's just this quiet acceptance that we're on different paths now, and that's okay, even if it stings a little."
+  },
+  {
+   "createdAt": "2026-11-11T02:19:18.850Z",
+   "type": "reflection",
+   "customId": "cp-POP-00060-c115-work-tue",
+   "content": "The room's been quiet about it, but I caught Paulson's eyes lingering on the catching corps more than once, and I know what that means. They're talking about Colon, about Calzado, and then there's me — \"72OVR/B POT/74CON R\" — just a line in a rumor, a name to fill out the roster math. I've been here long enough to read between those lines: nobody's asking about me, and that's its own kind of message. It stings a little, not being the worry or the hope, just the guy who catches every day in Vegas while the decisions happen somewhere else. But I've also learned that quiet can be a gift — it lets me keep my head down, keep working, and let the numbers speak when they're ready."
+  }
+ ],
+ "readError": null
+}

@@ -1,0 +1,47 @@
+{
+ "popid": "POP-00755",
+ "name": "Antoine Vermeer",
+ "tier": "2",
+ "status": "Active",
+ "row": {
+  "RoleType": "Senior Pastor / Faith Leader",
+  "Neighborhood": "Lake Merritt",
+  "OrginCity": "Oakland",
+  "BirthYear": "1971",
+  "ageAt2042": 71,
+  "Gender": "male",
+  "MaritalStatus": "single",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00028",
+  "employerName": "West Oakland Community Center",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 14 entries | ? → ? | Dominant:Civic Perception,Neighborhood,PrevEvening | Archetype:Drifter | AsOf:c116]\nY3C4 — [Media] read the Tribune's front page twice — once for the news, once to see who was in it\nY3C5 — [Civic Perception] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever. near the lakeside path\nY3C5 — [Daily] retold an old family story and caught a detail they'd never noticed\nY3C5 — [Neighborhood] took a moment by the lake\nY3C6 — [Neighborhood] compared rent notes with a neighbor over the fence in Lake Merritt\nY3C7 — [Civic Perception] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C7 — [Neighborhood] stepped over a puddle reflecting the Tribune Tower neon and thought about taking a picture\nC112 — [Retirement] announced their retirement after a long career\nY3C8 — [PrevEvening-Composure-Down-S] stayed cautious after hearing last night felt tense\nY3C8 — [Sports-Win] argued with a stranger about the Oaks bullpen depth and ended up buying them a beer\nY3C8 — [Neighborhood-Composure-Down-S] navigated around a film crew blocking the sidewalk near the waterfront and rolled their eyes\nY3C8 — [Sports-Win] memorized the starting rotation for the Oaks and tested themselves on the BART ride home\nY3C9 — [Daily-Family-Up-S] wrote half a letter to family, then decided to call instead\nY3C9 — [PrevEvening-Outabout-Down-S] adjusted today's plans after last night's gridlock\nY3C10 — [FirstFriday-Sociability-Up-S] checked out a First Friday gallery\nY3C10 — [Daily-Family-Up-S] played a relative's voicemail twice before saving it again\nY3C11 — [Civic Perception-Openness-Down-S] read the flyer about the Fruitvale Transit Hub delays and shook their head at the timeline\nY3C11 — [Undocked-Audience] went quiet with the rest of the room when a pilot fired on another ship for the first time, because everyone knew the board would count it\nY3C11 — [Civic Perception-Composure-Up-S] braced for the sound of pile drivers and realized they had already started tuning it out\nY3C11 — [Civic Perception-Outabout-Up-S] took the long way home just to check the Baylight fence line's progress\nY3C13 — [Daily-Warmth-Up-S] shared a small piece of history with someone who needed it\nY3C13 — [Daily-Sociability-Down-S] took the job at the back of the fellowship hall, the one nobody talks during\nY3C13 — [Neighborhood-Composure-Up-S] dodged the running groups circling the lake and found a quiet bench near the pergola\nY3C13 — [Civic Perception-Composure-Up-S] heard someone at the cafe complain about the Baylight District noise and bit their tongue\nY3C14 — [Daily-Fandom-Up-M] took Rayon Dart to the game and explained the infield fly rule twice\nY3C14 — [Lifestyle-Openness-Down-S] decided what they thought of the new neighbors before meeting them\nY3C14 — [Personal-Composure-Up-S] found a quiet minute at Merritt Club and the muffled thump of a car stereo playing last summer's hit"
+ },
+ "page": [
+  {
+   "createdAt": "2026-10-19T12:30:24.758Z",
+   "type": "reflection",
+   "customId": "cp-POP-00755-c112-morning",
+   "content": "The quiet is the first thing I notice. No alarm, no meetings, no calls to return. It's strange to wake up and have the whole day just be mine, and I don't quite know what to do with that yet. I keep waiting for the phone to ring, for someone to need something, and it doesn't. I guess I'm still learning that I'm allowed to just be still. It's not a bad feeling, just a heavy one, like a coat I haven't taken off yet."
+  },
+  {
+   "createdAt": "2026-10-19T18:19:01.600Z",
+   "type": "reflection",
+   "customId": "cp-POP-00755-c112-PRESS",
+   "content": "To be honest, I'm still figuring out my plans after retiring as Senior Pastor. It's been a big change for me, not having the responsibilities of the church to attend to every day. I'm enjoying the quiet, but I'm not sure what I'm going to do with all my time yet. I've got some ideas floating around, but nothing concrete."
+  },
+  {
+   "createdAt": "2026-11-05T19:15:16.312Z",
+   "type": "reflection",
+   "customId": "cp-POP-00755-c114-PRESS-thu-ofdiia",
+   "content": "I've seen the Cathedral of the Living Word's job training workshop attract attendees from around the neighborhood, which is great. It's a valuable resource for our community."
+  }
+ ],
+ "readError": null
+}

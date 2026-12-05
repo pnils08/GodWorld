@@ -1,0 +1,35 @@
+{
+ "popid": "POP-00342",
+ "name": "Leo Ling",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Nonprofit Executive Director",
+  "Neighborhood": "Lake Merritt",
+  "OrginCity": "",
+  "BirthYear": "2001",
+  "ageAt2042": 41,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "3",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00028",
+  "employerName": "West Oakland Community Center",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 15 entries | ? → ? | Dominant:Personal,Neighborhood,Civic Perception | Archetype:Caretaker | Mods:family-minded | AsOf:c116]\nY3C6 — [Neighborhood] the lantern parade winds its way around the lake, casting a warm glow\nY3C6 — [Personal] overheard a goodbye at the corner that sounded permanent, and carried it a block\nY3C7 — [Personal] overheard a goodbye at the corner that sounded permanent, and carried it a block\nY3C7 — [Personal] didn't recognize themselves in an old photograph at first glance\nY3C7 — [PrevEvening] overheard coworkers talking about last night's scene\nY3C7 — [Personal] caught a stranger humming their song and felt briefly, wrongly, known\nY3C8 — [Money] an unplanned $1500 week — savings took the hit\nY3C9 — [Background-Composure-Down-S] couldn't sleep for the wind rattling the window frame near the pergola\nY3C9 — [Civic Perception-Composure-Up-S] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C9 — [Lifestyle-Openness-Up-S] tried a new recipe that mostly worked\nY3C10 — [Daily-Family-Up-S] cooked an old family recipe from memory, mostly getting it right\nY3C10 — [Civic Perception-Openness-Up-S] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence\nY3C11 — [Daily-Warmth-Up-S] carried three boxes of canned goods from the pantry truck and felt it in their lower back\nY3C11 — [Civic Perception-Openness-Down-S] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C11 — [Sports-Win] argued with a stranger about the Oaks bullpen depth and ended up buying them a beer\nY3C11 — [Personal-Composure-Down-S] overheard a goodbye at the corner that sounded permanent, and carried it a block\nY3C11 — [Money] the last debt cleared — the ledger finally reads clean\nY3C12 — [Daily-Warmth-Up-S] organized the clothing drive donations and recognized a coat they had donated two years ago\nY3C12 — [Personal-Composure-Up-S] caught their reflection in a shop window and stood a little straighter\nY3C12 — [PrevEvening-Outabout-Up-S] still feeling the energy from last night's city buzz\nY3C13 — [Background-Composure-Up-S] spent time at a corner store; routine stop\nY3C13 — [Lifestyle-Openness-Down-S] started reading about something unfamiliar and quit at the second paragraph\nY3C13 — [Background-Composure-Up-S] reorganized a closet and found something thought lost\nY3C13 — [Undocked-Audience] folded a slip for Marguerite Kimball-Ostrow and then would not look at the table\nY3C14 — [Micro-Event-Composure-Down-S] noticed the calendar squares all look alike lately, and couldn't decide if that's peace\nY3C14 — [Media-Warmth-Up-S] saved the Tribune clipping with their neighborhood in it — the good one"
+ },
+ "page": [
+  {
+   "createdAt": "2026-09-07T18:16:58.859Z",
+   "type": "reflection",
+   "customId": "cp-POP-00342-c106-PRESS",
+   "content": "Toby's work at the community center keeps us honest about who we're really serving. When I see the mutual aid numbers come in each month, it's a gut check - are we reaching the folks who need it most? That's the accountability right there. What I want is to see those connections grow stronger, more neighbors helping neighbors without waiting for some nonprofit to step in."
+  }
+ ],
+ "readError": null
+}

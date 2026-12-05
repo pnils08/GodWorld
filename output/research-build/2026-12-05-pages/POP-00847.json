@@ -1,0 +1,41 @@
+{
+ "popid": "POP-00847",
+ "name": "Caroline Cabrera",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "After-School Program Director",
+  "Neighborhood": "Uptown",
+  "OrginCity": "Oakland",
+  "BirthYear": "1992",
+  "ageAt2042": 50,
+  "Gender": "female",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "3",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00016",
+  "employerName": "Oakland City Schools",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 11 entries | ? → ? | Dominant:Neighborhood,PrevEvening,Money | Archetype:Drifter | AsOf:c116]\nY3C2 — [Neighborhood] made a quick stop at a venue doorway\nY3C2 — [Neighborhood] noticed the new streetlights went in before anyone had to ask\nY3C3 — [Neighborhood] dodged the running groups circling the lake and found a quiet bench near the pergola\nY3C5 — [Personal] wondered if a decision from years back had been the right one\nY3C6 — [Civic Perception] took the long way home just to check the Baylight fence line's progress\nY3C6 — [Neighborhood] navigated around a film crew blocking the sidewalk near the waterfront and rolled their eyes near a venue doorway\nY3C6 — [Personal] felt unexpectedly nostalgic at the smell of rain on warm pavement\nY3C7 — [Media] disagreed with a Tribune column out loud to an empty kitchen\nY3C7 — [Daily] set up automatic transfers to the savings account and felt briefly like an adult\nY3C7 — [Neighborhood] passed by the Fox Theater\nY3C8 — [Neighborhood-Composure-Down-S] noticed a familiar face missing from the morning routine\nY3C8 — [Neighborhood-Outabout-Up-S] noticed the new streetlights went in before anyone had to ask\nY3C8 — [Neighborhood-Outabout-Up-S] navigated the stroller traffic on College Avenue and silently judged the parking jobs\nY3C9 — [Home] bought the place in Uptown — keys in hand, rent checks done\nY3C10 — [Daily-Warmth-Up-S] retold an old family story and caught a detail they'd never noticed\nY3C10 — [Neighborhood-Outabout-Up-S] overheard a stranger asking the way to a new shop on the block and pointed them right to it\nY3C10 — [Neighborhood-Outabout-Up-S] felt a lift at Gallery Night Lounge after the win\nY3C10 — [Neighborhood-Sociability-Up-S] attended a small local gathering and stayed later than planned\nY3C12 — [Neighborhood-Sociability-Up-S] attended a small local gathering and stayed later than planned near a gallery opening\nY3C12 — [Sports-Fandom-Up-S] memorized the starting rotation for the Oaks and tested themselves on the BART ride home\nY3C13 — [Neighborhood-Outabout-Up-S] felt the neighborhood's artistic energy\nY3C13 — [Daily-Drive-Up-S] set up automatic transfers to the savings account and felt briefly like an adult\nY3C13 — [Neighborhood-Outabout-Up-S] caught themselves bragging a little about the neighborhood lately near a late-night counter\nY3C13 — [Background-Openness-Up-S] rearranged the front room and kept walking in to look at it\nY3C14 — [Daily-Family-Up-M] played catch with Ily Gonzalez until it got too dark to see the ball\nY3C14 — [Neighborhood-Sociability-Up-S] attended a small local gathering and stayed later than planned\nY3C14 — [Neighborhood-Sociability-Down-S] let an old friend's message sit until answering it would have been strange\nY3C14 — [Daily-Family-Down-S] watched their teenager walk into school without looking back and remembered when they used to wave\nY3C14 — [Personal-Drive-Down-S] let the question go unasked for the third meeting in a row"
+ },
+ "page": [
+  {
+   "createdAt": "2026-09-15T22:00:15.601Z",
+   "type": "reflection",
+   "customId": "cp-POP-00847-c107-PRESS",
+   "content": "Look, I work with kids every day in Uptown, and what I see is that numbers don't always tell the whole story. Those 46 students in KONO? They're somebody's children, just like the kids in my program. When the scores stay low but nothing changes, that's not accountability - that's neglect. I want to see those teachers and principals getting the support they need, not just another report showing the same old problems."
+  },
+  {
+   "createdAt": "2026-11-13T19:17:50.458Z",
+   "type": "reflection",
+   "customId": "cp-POP-00847-c115-PRESS-fri-lmopek",
+   "content": "I still see that numbers don't tell the whole story here in Uptown. The changes we're going through - with rents going up and families having to stretch to stay - it's not just about statistics. I've seen it firsthand with the kids in my after-school program and the people I talk to around the neighborhood. It's about real lives."
+  }
+ ],
+ "readError": null
+}

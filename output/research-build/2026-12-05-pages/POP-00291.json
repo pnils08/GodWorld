@@ -1,0 +1,71 @@
+{
+ "popid": "POP-00291",
+ "name": "Enzo Walker",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Plumber",
+  "Neighborhood": "Lake Merritt",
+  "OrginCity": "",
+  "BirthYear": "1987",
+  "ageAt2042": 55,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "2",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00056",
+  "employerName": "Coastline Construction",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 15 entries | ? → ? | Dominant:Neighborhood,Career,Compressed | Archetype:Striver | Mods:driven,outgoing,curious,steady,family-minded | AsOf:c115]\nY3C5 — [Daily] played a relative's voicemail twice before saving it again near the pergola\nY3C5 — [Personal] found a quiet minute at a bench near the water and let the week's noise settle\nY3C6 — [Neighborhood] noticed three new pop-up restaurants on Telegraph and wondered how long any of them would last\nY3C6 — [Neighborhood] dodged the running groups circling the lake and found a quiet bench near the pergola near a front porch\nY3C6 — [Neighborhood] walked through the alleyways behind Telegraph to avoid the weekend crowd\nY3C6 — [PrevEvening] ran into neighbors at Lake Merritt Open-Air Book Market\nY3C7 — [Neighborhood] ran into someone familiar near a neighborhood meetup\nY3C7 — [Civic Perception] read the flyer about the Fruitvale Transit Hub delays and shook their head at the timeline\nY3C7 — [Neighborhood] waved to a neighbor on the porch\nY3C7 — [Neighborhood] waved at the regulars on the usual route, all present and accounted for\nY3C8 — [Neighborhood-Outabout-Up-S] stepped over a puddle reflecting the Tribune Tower neon and thought about taking a picture\nY3C8 — [Daily-Family-Up-S] caught their partner humming the song they'd had stuck all day\nY3C10 — [Daily-Family-Down-S] walked past the bedroom that stays clean now and closed the door without going in\nY3C10 — [Daily-Sociability-Up-S] drove the church van for the senior trip and listened to three hours of unfiltered neighborhood gossip\nY3C10 — [Personal-Composure-Down-S] didn't recognize themselves in an old photograph at first glance\nY3C10 — [Home-Composure-Up-S] ten weeks in Lake Merritt — the move worked\nY3C11 — [Household] wrangled the kids through the bedtime routine\nY3C11 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit\nY3C11 — [Background-Composure-Up-S] unpacked a box that had stayed sealed since the last move\nY3C11 — [Media] Updated to Tier 3 — the city keeps saying the name (3 citations on record)\nY3C12 — [Daily-Warmth-Up-S] smelled something on the stove next door that belonged to childhood\nY3C12 — [Daily-Sociability-Up-S] drove the church van for the senior trip and listened to three hours of unfiltered neighborhood gossip\nY3C12 — [Neighborhood-Sociability-Up-S] talked with a stranger long enough to learn a name\nY3C13 — [Background-Outabout-Down-S] told a coworker they were already asleep when the plan for the evening came through near a small park\nY3C14 — [Civic Perception-Openness-Down-S] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C14 — [Daily-Drive-Up-M] stayed after school with Lila Leap to finish the project due in the morning"
+ },
+ "page": [
+  {
+   "createdAt": "2026-06-17T00:30:13.989Z",
+   "type": "reflection",
+   "customId": "cp-POP-00291-c97-evening",
+   "content": "Just got word about the promotion—more responsibility, same pay. Typical. Still, can’t complain; at least they see the work. Brenda’s been pushing me to celebrate, but honestly? Just wanna fix that leak under the sink first. Elias keeps talking about his damn \"systems,\" like the rest of us aren’t just trying to keep the lights on. And Greg’s been quieter than usual—wonder if he’s finally getting out of that mess."
+  },
+  {
+   "createdAt": "2026-07-20T17:30:14.906Z",
+   "type": "reflection",
+   "customId": "cp-POP-00291-c101-midday",
+   "content": "The promotion’s good, yeah, but it’s just more work without more pay—same old song. Brenda says I should be proud, but pride don’t fix the damn leak in the kitchen. Elias talks big about systems, but what’s the point if the pipes still burst? Maybe I’m just tired of hustling for scraps while the city changes around me. Still, can’t stop moving—got bills to pay, kids to feed."
+  },
+  {
+   "createdAt": "2026-08-04T17:30:17.552Z",
+   "type": "reflection",
+   "customId": "cp-POP-00291-c102-midday",
+   "content": "That damn squeak in the truck’s brakes every time I roll up to a job. Sounds like a dying cat. I told Carlos at the shop last week, but he just shrugged and said \"no budget right now.\" Bullshit. Maybe it’s not the squeak that’s pissing me off, just... everything’s always \"no budget\" until the whole damn thing falls apart. Then suddenly there’s money—always too late."
+  },
+  {
+   "createdAt": "2026-09-09T18:16:41.081Z",
+   "type": "reflection",
+   "customId": "cp-POP-00291-c106-PRESS",
+   "content": "When it’s overcast like this, folks around here tend to keep to themselves more. You see fewer people out by the lake, fewer conversations on the sidewalks. It’s like everyone’s just hunkering down, waiting for the sun to break through. Personally, I feel it too—less energy, less drive to get out and connect. It’s not bad, just... quieter."
+  },
+  {
+   "createdAt": "2026-09-26T02:30:38.278Z",
+   "type": "reflection",
+   "customId": "cp-POP-00291-c108-night",
+   "content": "Paul’s got that way of making you feel like you’re still just the kid watching him work from the sidewalk, even after all these years. I respect him, sure—man taught me half what I know—but there’s always this... distance. Like he’s measuring me against some standard I never agreed to. Maybe that’s just how he is with everyone, but it sticks in my ribs more now that I’m older. Wish we could just sit on his porch with a beer without all that weight between us."
+  },
+  {
+   "createdAt": "2026-09-28T18:16:44.113Z",
+   "type": "reflection",
+   "customId": "cp-POP-00291-c109-PRESS",
+   "content": "Honestly? Those tech firms like Oakmesh and Civis—they're changing the block faster than we can keep up. I work at Oakmesh, and half the time I'm fixing pipes in buildings that didn't exist last year. The money's there, sure, but it's not sticking around here. Guys like Elias at Civis talk about 'systems' and 'efficiency,' but ask the folks at the bus stop if they feel any of that. We're all just trying to keep the water running while the city builds over us."
+  },
+  {
+   "createdAt": "2026-11-02T19:15:16.815Z",
+   "type": "reflection",
+   "customId": "cp-POP-00291-c114-PRESS-mon-eipeho",
+   "content": "Look, I see the numbers on the board in the trailer — 9.5% growth, revenue up, all that. And sure, we're busy. I'm not complaining about work. But the numbers don't tell you what it's like on the ground. The buildings going up, they're not for us. They're for the tech folks coming in, the ones from Oakmesh and Civis. I fix pipes in places that didn't exist last year, and the people who used to live on those blocks? They're gone. The work's changing, alright — but it's changing in a way where I'm not sure the folks signing the checks even notice who's not at the table anymore. The ledger says growth. The street says something else."
+  }
+ ],
+ "readError": null
+}

@@ -1,0 +1,143 @@
+{
+ "popid": "POP-00014",
+ "name": "Tanya Cruz",
+ "tier": "1",
+ "status": "Active",
+ "row": {
+  "RoleType": "Sideline Reporter",
+  "Neighborhood": "Laurel",
+  "OrginCity": "Oakland",
+  "BirthYear": "2003",
+  "ageAt2042": 39,
+  "Gender": "female",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "4",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00018",
+  "employerName": "Bay Tribune",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 19 entries | ? → ? | Dominant:Neighborhood,Sports,Civic Perception | Archetype:Connector | Mods:outgoing | AsOf:c116]\nY3C6 — [Daily] organized the clothing drive donations and recognized a coat they had donated two years ago\nY3C7 — [Daily] caught their partner humming the song they'd had stuck all day\nY3C8 — [Neighborhood-Composure-Down-S] navigated around a film crew blocking the sidewalk near the waterfront and rolled their eyes\nY3C9 — [Personal-Drive-Down-S] thought about whether the work still matters the way it used to\nY3C9 — [Civic Perception-Warmth-Up-S] helped a neighbor navigate the West Oakland Stabilization Fund portal because the interface was confusing\nY3C9 — [Civic Perception-Openness-Down-S] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C9 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit\nY3C10 — [Daily-Warmth-Up-S] retold an old family story and caught a detail they'd never noticed\nY3C10 — [Civic Perception-Openness-Down-S] read the flyer about the Fruitvale Transit Hub delays and shook their head at the timeline\nY3C10 — [Daily-Family-Up-S] caught their partner humming the song they'd had stuck all day\nY3C11 — [Media] filed a story under deadline with three minutes to spare\nY3C11 — [Lifestyle-Openness-Up-S] tried a new recipe that mostly worked\nY3C11 — [Media] saved the Tribune clipping with their neighborhood in it — the good one\nY3C11 — [Personal-Composure-Up-S] felt quietly proud of how they handled something small\nY3C11 — [Personal-Openness-Up-S] watched an old man feed pigeons like a ritual and wondered what theirs was\nY3C12 — [Sports-Fandom-Up-S] picked a favorite Oak before the team had even settled its rotation near a small park\nY3C12 — [Civic Perception-Composure-Down-S] a stack of garbage bags grows at the curb, drawing complaints from passersby\nY3C12 — [Sports-Fandom-Up-S] caught the Oaks chatter at the gym and joined in like a regular near a quiet main street\nY3C12 — [Sports-Fandom-Up-S] argued with a stranger about the Oaks bullpen depth and ended up buying them a beer\nY3C12 — [Media] Updated to Tier 2 — the work keeps making the Saturday paper (3 published)\nY3C13 — [Civic Perception-Composure-Up-S] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever. near a quiet main street\nY3C13 — [Daily-Family-Up-S] negotiated bedtime like a seasoned diplomat, and lost gracefully\nY3C13 — [Personal-Composure-Up-S] wondered when exactly they became the adult in the room\nY3C14 — [Media-Composure-Down-S] spent the afternoon at City Hall waiting for a comment\nY3C14 — [Daily-Family-Up-M] played catch with Dana Reeve until it got too dark to see the ball\nY3C14 — [Neighborhood-Openness-Up-M] asked Briar Crawford how they would handle it, and listened\nY3C14 — [Bond] Briar Crawford became a real friend, not just a colleague\nY3C14 — [Media] Updated to Tier 1 — the work keeps making the Saturday paper (5 published)"
+ },
+ "page": [
+  {
+   "createdAt": "2026-08-13T17:59:33.046Z",
+   "type": "reflection",
+   "customId": "cp-POP-00014-c103-PRESS",
+   "content": "Oaks preseason update: 0-1 — Adash Stanley recorded 23 points and 7 assists"
+  },
+  {
+   "createdAt": "2026-08-20T23:17:43.538Z",
+   "type": "reflection",
+   "customId": "cp-POP-00014-c104-PRESS",
+   "content": "Late-Season Push"
+  },
+  {
+   "createdAt": "2026-08-31T23:16:58.040Z",
+   "type": "reflection",
+   "customId": "cp-POP-00014-c105-PRESS",
+   "content": "Clubhouse Notes: Reading the Room After Another Preseason Loss"
+  },
+  {
+   "createdAt": "2026-10-07T23:20:11.172Z",
+   "type": "reflection",
+   "customId": "cp-POP-00014-c110-PRESS",
+   "content": "John Ellis sat at his stall in the clubhouse, tape still on his fingers, the 4-1 playoff mark hangin"
+  },
+  {
+   "createdAt": "2026-10-14T23:17:34.396Z",
+   "type": "reflection",
+   "customId": "cp-POP-00014-c111-PRESS",
+   "content": "The A's off-season update sits blank this cycle. In the clubhouse the lights stay low and the usual\n\n---\n\n1/4 — The piece opens with scene-setting rather than a sports fact, closes with a rhetorical question instead of needed access or observation, and lacks a first-person sideline voice.\n\n---\n\nThe A's parade rolled through Downtown, the double-decker bus carrying Mike Paulson, Vinnie Keane, a\n\n---\n\n4/4 — nothing fell short\n\n---\n\nThe A's parade rolled through Downtown, the double-decker bus carrying Mike Paulson, Vinnie Keane, a"
+  },
+  {
+   "createdAt": "2026-10-15T03:58:07.480Z",
+   "type": "reflection",
+   "customId": "cp-POP-00014-c111-PRESS-graded",
+   "content": "4/4 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-10-21T23:19:49.042Z",
+   "type": "reflection",
+   "customId": "cp-POP-00014-c112-PRESS-graded-tanya-cruz",
+   "content": "3/4 — The closing fails to specify the access or observation still needed."
+  },
+  {
+   "createdAt": "2026-10-28T23:19:20.081Z",
+   "type": "reflection",
+   "customId": "cp-POP-00014-c113-PRESS",
+   "content": "In the clubhouse the conversation circles back to the same arithmetic: five outfielders for three sp"
+  },
+  {
+   "createdAt": "2026-10-28T23:19:30.097Z",
+   "type": "reflection",
+   "customId": "cp-POP-00014-c113-PRESS-graded-tanya-cruz",
+   "content": "4/4 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-11-05T00:19:33.338Z",
+   "type": "reflection",
+   "customId": "cp-POP-00014-c114-PRESS-wed-clbean",
+   "content": "Pablo Almanzar leaned against the stall after the last round of questions faded, the weight of the f"
+  },
+  {
+   "createdAt": "2026-11-05T00:19:44.757Z",
+   "type": "reflection",
+   "customId": "cp-POP-00014-c114-PRESS-graded-tanya-cruz",
+   "content": "2/4 — The opening sets a scene rather than leading with a sports fact, and the closing ends on a rhetorical question instead of identifying the access or observation still needed."
+  },
+  {
+   "createdAt": "2026-11-12T00:21:39.228Z",
+   "type": "reflection",
+   "customId": "cp-POP-00014-c115-PRESS-wed-eimifb",
+   "content": "I stood in the clubhouse as the formal word landed: Vinnie Keane retires after the 2041 season that"
+  },
+  {
+   "createdAt": "2026-11-12T00:22:17.647Z",
+   "type": "reflection",
+   "customId": "cp-POP-00014-c115-PRESS-graded-tanya-cruz",
+   "content": "3/3 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-11-19T00:20:21.255Z",
+   "type": "reflection",
+   "customId": "cp-POP-00014-c116-PRESS-wed-onogkd",
+   "content": "I leaned against the cinder-block wall outside Deacon Seymour’s office, the one he keeps cracked ope"
+  },
+  {
+   "createdAt": "2026-11-19T00:20:34.727Z",
+   "type": "reflection",
+   "customId": "cp-POP-00014-c116-PRESS-graded-tanya-cruz",
+   "content": "3/3 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-11-26T00:18:00.258Z",
+   "type": "reflection",
+   "customId": "cp-POP-00014-c117-PRESS-wed-ekcgpe",
+   "content": "Ernesto Quintero lingered at his locker after the last round of swings, glove still on, when word of"
+  },
+  {
+   "createdAt": "2026-11-26T00:18:12.401Z",
+   "type": "reflection",
+   "customId": "cp-POP-00014-c117-PRESS-graded-tanya-cruz-20261125",
+   "content": "3/3 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-12-03T00:20:18.501Z",
+   "type": "reflection",
+   "customId": "cp-POP-00014-c118-PRESS-wed-gpolfn",
+   "content": "The Oaks walked into the night at 11-3 and walked out of Chicago with a 91-101 loss that flipped in"
+  },
+  {
+   "createdAt": "2026-12-03T00:20:37.516Z",
+   "type": "reflection",
+   "customId": "cp-POP-00014-c118-PRESS-graded-tanya-cruz-20261202",
+   "content": "1/3 — The opening contains multiple background facts rather than one supplied sports fact, and the piece lacks the required first-person sideline voice."
+  }
+ ],
+ "readError": null
+}

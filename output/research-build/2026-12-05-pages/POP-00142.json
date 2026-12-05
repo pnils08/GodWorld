@@ -1,0 +1,113 @@
+{
+ "popid": "POP-00142",
+ "name": "Jonas Patel",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "MEDICAL EXAMINER",
+  "Neighborhood": "Chinatown",
+  "OrginCity": "Oakland",
+  "BirthYear": "1993",
+  "ageAt2042": 49,
+  "Gender": "male",
+  "MaritalStatus": "divorced",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00017",
+  "employerName": "City of Oakland",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 13 entries | ? → ? | Dominant:Civic Perception,Personal,PrevEvening | Archetype:Watcher | Mods:driven,curious,anxious | AsOf:c117]\nY3C7 — [Neighborhood] noticed three new pop-up restaurants on Telegraph and wondered how long any of them would last\nY3C7 — [Personal] found a quiet minute at a family-run counter and a sense of anticipation hangs in the air\nY3C7 — [Casino] the window paid — the week changed color\nY3C8 — [Civic-Drive-Up-S] reviewed scheduling conflicts for senior leadership\nC112 — [Health] dealt with a seasonal health concern\nY3C8 — [PrevEvening-Outabout-Up-S] the bartender wipes down the counter between rounds of A's highlights\nY3C8 — [Neighborhood-Sociability-Up-S] a flyer for a seniors lunch program flutters on a community bulletin board\nY3C8 — [Personal-Warmth-Up-S] felt unexpectedly nostalgic at the smell of rain on warm pavement\nY3C9 — [CivicRole-Down-S] A neighbor in Chinatown said the block has gone quiet, and not the peaceful kind.\nY3C9 — [Neighborhood-Sociability-Up-S] a flyer for a seniors lunch program flutters on a community bulletin board\nY3C10 — [Civic-Drive-Up-S] reviewed scheduling conflicts for senior leadership\nY3C10 — [Media] saved the Tribune clipping with their neighborhood in it — the good one\nY3C11 — [Maneuver-Climb] playing to climb — the house first\nY3C11 — [Neighborhood-Outabout-Up-S] watched the morning shuttles roll along the waterfront into the Baylight District and timed their own walk to beat them\nY3C11 — [Personal-Integrity-Up-S] kept a small promise to themselves nobody else knew about\nY3C11 — [Neighborhood-Outabout-Up-S] bought a tea blend at the herbalist shop on the way home\nY3C12 — [Civic Perception-Composure-Up-S] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C12 — [PrevEvening-Outabout-Up-S] still feeling the energy from last night's city buzz\nY3C12 — [Sports-Fandom-Up-S] the city buzzes with energy after the A's third straight win, fans wearing green and gold everywhere.\nY3C13 — [Daily-Composure-Up-S] closed their eyes during the choir solo and actually felt the tension leave their shoulders\nY3C14 — [Personal-Composure-Up-S] balanced the weight of the office with personal needs\nY3C14 — [Background-Composure-Down-S] couldn't sleep for the wind rattling the window frame\nY3C14 — [Sports-Fandom-Up-S] framed an old ticket stub that had finally earned its frame\nY3C14 — [Personal-Composure-Up-S] realized they're becoming more like an older relative — and didn't mind\nY3C14 — [Lifestyle-Openness-Down-S] told an old friend the new shoes would hurt and laced up the broken-in pair"
+ },
+ "page": [
+  {
+   "createdAt": "2026-09-16T18:15:43.615Z",
+   "type": "reflection",
+   "customId": "cp-POP-00142-c107-PRESS",
+   "content": "I've noticed that Chinatown seems to be struggling, and it feels like there's not much being done to address the issues - as a medical examiner, I see the effects of this decay in my work."
+  },
+  {
+   "createdAt": "2026-09-19T05:44:25.644Z",
+   "type": "reflection",
+   "customId": "cp-POP-00142-c107-work",
+   "content": "The Yu Zen report still sits half-finished on my desk. Workplace accident, but the lacerations don’t quite match the story. I’ve seen enough to know when something’s off. Meanwhile, Ariana Lee’s file weighs heavy—Piedmont Ave, means she had money, but cancer doesn’t care. Chinatown’s quiet these days, like it’s holding its breath. I wonder if anyone else notices how the cracks are starting to show."
+  },
+  {
+   "createdAt": "2026-09-23T01:19:26.021Z",
+   "type": "reflection",
+   "customId": "cp-POP-00142-c108-work",
+   "content": "Yu Zen’s file still bothers me. The angle of those cuts doesn’t align with a fall. I’ll need to request the security footage, but I already know what I’ll find—or won’t. And Ariana Lee… stage four pancreatic, no family listed. Just another name in the ledger, another quiet exit. The city doesn’t care, but I have to. Even if it’s only on paper.\n\n---\n\nThe Yu Zen file still gnaws at me. I’ve seen enough falls to know the cuts don’t add up, but what can I do? Push harder and risk drawing attention, or let it slide and live with the doubt. Ariana Lee’s case is simpler—just another name, another quiet end. Chinatown feels heavier these days, like it’s carrying something it can’t quite let go of. I’ll finish the paperwork, but the questions linger, unanswered."
+  },
+  {
+   "createdAt": "2026-09-29T18:16:39.268Z",
+   "type": "reflection",
+   "customId": "cp-POP-00142-c109-PRESS",
+   "content": "Working in Chinatown, I've noticed the streets feel busier lately with more incidents, but it's hard to say if that's just my perception or if it's really worse than other neighborhoods. The clearance rates seem low, which makes people nervous."
+  },
+  {
+   "createdAt": "2026-09-30T01:20:28.518Z",
+   "type": "reflection",
+   "customId": "cp-POP-00142-c109-work",
+   "content": "Yu Zen's file still gnaws at me—those lacerations don’t add up, and I know I’ll hit a wall when I request the footage. Workplace accidents are supposed to be straightforward, but they rarely are. Ariana Lee’s name echoes in my head; stage four pancreatic, no family, just a quiet exit from a life that once mattered to someone. Chinatown feels heavier these days, like it’s carrying more than it can bear. I keep the ledger precise, but sometimes I wonder if anyone else sees what’s written between the lines.\n\n---\n\nYu Zen’s report lingers like an itch I can’t scratch. The lacerations—too clean, too precise for an accident. I’ll have to push for the footage, but I know how that goes. Ariana Lee’s stillness haunts me—not just the cancer, but the silence around her. Chinatown feels like it’s holding its breath, waiting for something to break. I wonder if anyone else notices."
+  },
+  {
+   "createdAt": "2026-10-07T01:21:27.861Z",
+   "type": "reflection",
+   "customId": "cp-POP-00142-c110-work",
+   "content": "Yu Zen’s cuts still nag at me—too precise, too deliberate. I’ll request the footage tomorrow, but I already know what I’ll find: nothing. The city doesn’t care about another Chinatown laborer, but I do. Ariana Lee’s file sits heavy too—money couldn’t save her, and now she’s just a name in the ledger. Sometimes I wonder if anyone notices the patterns but me."
+  },
+  {
+   "createdAt": "2026-10-14T01:18:47.488Z",
+   "type": "reflection",
+   "customId": "cp-POP-00142-c111-work",
+   "content": "The Yu Zen file is still open on my desk. I keep turning the photos over, the angles of those cuts, and they don't sit right. Lacerations from a fall don't travel that clean, that parallel—but the report's typed and the signature's dry, and the family's already been told. There's a particular weight to being the last one to look at a body and the only one who cares how it got there.\n\nAriana Lee's file is on the other side of the desk. Cancer doesn't read bank statements; it just takes. I've seen it take the rich and the poor the same way, only the rich get better rooms for it.\n\nChinatown's quiet these nights. I walk home through it and count the boarded windows like a body count. Tomorrow I'll request the factory footage. I'll get a form letter back in a week. I'll put it in the file and move on, because that's what the job is. But tonight, the ledger's closed, and I'm just sitting with the fact that nobody else is asking.\n\n---\n\nMaurice Franklin’s flu was easy—clean, straightforward, a body that wanted to live. The Yu Zen report is the opposite; I keep reading the same paragraph, hoping the cuts will rearrange themselves into a story that makes sense. Ariana Lee’s file is still on the corner of my desk, and I don’t know why I haven’t filed it away like the others. Piedmont Avenue and Chinatown might as well be different countries, but they both end up on the same steel table. I’ll request the warehouse footage tomorrow, even though I already know what I’ll find—nothing."
+  },
+  {
+   "createdAt": "2026-10-21T01:18:59.366Z",
+   "type": "reflection",
+   "customId": "cp-POP-00142-c112-work",
+   "content": "The ledger’s closed for today, and still Yu Zen’s file pulls at me like a loose thread on a coat. The lacerations were clean, almost surgical, but the official story says machinery—I’ve seen machinery do worse and messier. I’ll ask for the footage tomorrow, but I already know what I’ll find; the city has a way of losing tapes when they matter. Meanwhile, Ariana Lee’s chart sits on the corner of my desk, and I keep thinking how money buys you a good view but not a longer life. Chinatown feels heavier lately, like the buildings themselves are holding their breath, and I’m just the one who counts the ones who don’t get to exhale.\n\n---\n\nThe Yu Zen file is still open on my desk. I keep coming back to those lacerations—too clean, too evenly spaced for a fall against machinery. But the paperwork says accident, and the paperwork gets what it wants. I’ll pull the surveillance footage tomorrow, but I already know the camera will have been angled wrong or the hard drive will be corrupted. The city has a way of filing things neatly, even when the edges don't line up.\n\nAriana Lee’s name keeps surfacing in my head, too. Piedmont Avenue address, private insurance, a body that still couldn’t outrun the cancer. Money buys better waiting rooms, not better endings. I’ve got her file stacked with the rest, and I’ll sign it off in the morning like I’m supposed to.\n\nChinatown’s quiet tonight. The street below my window is emptier than it was last year. I don’t know if that’s progress or just the city holding its breath."
+  },
+  {
+   "createdAt": "2026-10-28T01:19:08.142Z",
+   "type": "reflection",
+   "customId": "cp-POP-00142-c113-work",
+   "content": "The half-finished report on Yu Zen is still there. I keep turning the photos over in my head—the angles of those cuts are too clean for a fall, too deliberate for a machine. I’ll ask for the shop’s footage tomorrow, but I already know what I’ll find: a gap where the camera should have been. Ariana Lee’s file is beside it, heavy in a different way. Cancer doesn’t care about Piedmont Avenue, and neither does the ledger. I’m just the one who writes the names down.\n\n---\n\nThe stack’s clean tonight, which should be a relief, but it just means the waiting room’s full somewhere else. Yu Zen’s file is still open on the corner of my desk, the lacerations photographed and measured, and I keep turning the angles over like a coin I can’t spend. Ariana Lee’s name is already in the ledger, but I remember her hands—thin, ringless, the kind that held on too long. Chinatown’s quiet out there, but quiet isn’t peace. I’ll walk home past the shuttered storefronts and try not to count the ones that won’t reopen."
+  },
+  {
+   "createdAt": "2026-11-02T18:30:29.104Z",
+   "type": "reflection",
+   "customId": "cp-POP-00142-c114-midday-mon",
+   "content": "The flyer. That goddamn seniors lunch program flyer, fluttering on the bulletin board outside the Asian Cultural Center. It’s laminated, so it catches the light just right, and for a second I thought it was money. Which is stupid. But it made me stop, and I stood there reading the menu — Tuesday is mapo tofu, and I thought about my dad, gone five years now, who would’ve said it’s too spicy for old folks. That’s the thing, isn’t it. The flyer’s the only thing on that board that isn’t a warning or a funeral notice. It’s just… an offer. And I stood there longer than I should have, like the mapo tofu might be the one goddamn thing in this neighborhood that isn’t falling apart. It isn’t going to fix Yu Zen, or Ariana Lee, or the quiet. But it’s something. It’s someone trying. And I don’t know if that makes me hopeful or just tired."
+  },
+  {
+   "createdAt": "2026-11-04T02:18:56.648Z",
+   "type": "reflection",
+   "customId": "cp-POP-00142-c114-work-tue",
+   "content": "The ledger’s closed for today, and still Yu Zen’s file pulls at me like a loose thread on a coat. The lacerations were clean, almost surgical, but the official story says machinery—I’ve seen machinery do worse and messier. I’ll ask for the footage tomorrow, but I already know what I’ll find; the city has a way of losing what it doesn’t want seen. Meanwhile, Ariana Lee’s name sits quiet in the log—stage four, no next of kin, just another exit with no one to ask why it happened early. Chinatown’s holding its breath tonight; I can feel it in the way the steam from my tea rises slower than it should."
+  },
+  {
+   "createdAt": "2026-11-06T02:19:10.601Z",
+   "type": "reflection",
+   "customId": "cp-POP-00142-c114-work-thu",
+   "content": "The ledger's closed. Two names on the books today, both quiet, both expected — the cardiac in the Tenderloin, the overdose in the Mission. Routine. But Yu Zen's file is still open on my desk like a wound that won't close. I keep coming back to those lacerations, the clean angle of them, and the official story that doesn't fit. I'll request the footage tomorrow, but I already know what I'll find — or won't."
+  },
+  {
+   "createdAt": "2026-11-11T02:18:56.400Z",
+   "type": "reflection",
+   "customId": "cp-POP-00142-c115-work-tue",
+   "content": "The ledger’s quiet tonight. No new names, no new questions—just the same three files waiting on my desk. Marcus is healing, Elliott will walk again, and Ariana Lee is still slipping away. Cancer doesn’t wait for anyone’s convenience. I keep coming back to Yu Zen’s photos, though; the angles won’t leave me alone. The city can call it an accident, but my gut says the record’s a lie. I’ll request the footage tomorrow, even if I already know the camera was blind."
+  },
+  {
+   "createdAt": "2026-11-13T02:19:17.583Z",
+   "type": "reflection",
+   "customId": "cp-POP-00142-c115-work-thu",
+   "content": "The ledger’s quiet tonight. No new names means no new questions, which should be a relief, but it just gives the old ones room to breathe. Yu Zen’s file is still open—those lacerations don’t match the fall, and I keep turning the photos over like they’ll confess if I look hard enough. Meanwhile, Ariana Lee’s chart sits heavy; stage four, no family listed, just a name and a disease that doesn’t care about her address. I’ll call the hospital in the morning, but tonight I’m just sitting with the fact that the city moves on either way."
+  }
+ ],
+ "readError": null
+}

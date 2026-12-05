@@ -1,0 +1,155 @@
+{
+ "popid": "POP-00591",
+ "name": "Selena Grant",
+ "tier": "2",
+ "status": "Active",
+ "row": {
+  "RoleType": "Journalist - The Oakland Oaks Beat Reporter",
+  "Neighborhood": "West Oakland",
+  "OrginCity": "Chicago",
+  "BirthYear": "2006",
+  "ageAt2042": 36,
+  "Gender": "female",
+  "MaritalStatus": "married",
+  "SpouseId": "POP-01041 Ronald Williams",
+  "spouseName": "Ronald Williams",
+  "NumChildren": "1",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00018",
+  "employerName": "Bay Tribune",
+  "CitizenBio": "Grew up watching Bulls games at her grandmother's apartment and played Division III point guard at Oberlin. Covered the Bulls for the Tribune's Chicago bureau from the branch's first night — five years on the beat through Paulson's run: the three kids he picked from the world, the deadline the front office on West Madison went all-in, the summer the city read his silence. Covered Adash Stanley from his first Bulls tape. 'I watched this team play fifty-four games before I was willing to call it real.' The Tribune relocated her to Oakland to follow Paulson from Chicago and cover the expansion Oaks. Calls Anthony Raines on Tuesdays to argue whether basketball numbers mean what baseball's do.",
+  "LifeHistory": "[Compressed: 18 entries | ? → ? | Dominant:Neighborhood,Daily,PrevEvening | Archetype:Connector | Mods:outgoing | AsOf:c115]\nY3C5 — [Lifestyle] listened to a style of music they'd always skipped, twice\nY3C5 — [Personal] wondered if a decision from years back had been the right one\nY3C6 — [Civic Perception] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence\nY3C7 — [Neighborhood] heard the steady thump of a bassline from three cars down at the stoplight and nodded along\nY3C7 — [Neighborhood] made a quick stop at a campus quad\nY3C7 — [Neighborhood] passed by historic Victorian homes\nY3C7 — [PrevEvening] heard about Downtown First Friday Live Music over in Downtown last night\nY3C8 — [Daily-Sociability-Up-S] stayed thirty minutes after the service just catching up in the parking lot\nY3C8 — [Neighborhood-Warmth-Up-S] helped someone carry groceries up the block\nY3C9 — [Neighborhood-Outabout-Up-S] heard the steady thump of a bassline from three cars down at the stoplight and nodded along\nY3C9 — [Sports-Fandom-Up-S] the city buzzes with energy after the A's third straight win, fans wearing green and gold everywhere.\nY3C10 — [Media] followed the A's series from the press box\nY3C10 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit\nY3C10 — [Background-Composure-Up-S] unpacked a box that had stayed sealed since the last move\nY3C10 — [Civic Perception-Composure-Up-S] saw an Oakland Alternative Response Initiative team de-escalate a situation quietly on the corner\nY3C10 — [Neighborhood-Sociability-Up-S] recognized a face from years ago across the street\nY3C11 — [Personal-Integrity-Up-S] said no to something and felt the shape of who they are in it\nY3C11 — [Civic Perception-Outabout-Up-S] took the long way home just to check the Baylight fence line's progress\nY3C11 — [Daily-Composure-Up-S] slipped into the back pew at Foothill Baptist Tabernacle just to sit somewhere air-conditioned and quiet\nY3C11 — [Civic Perception-Sociability-Up-S] painted over graffiti on the recreation center wall alongside five neighbors they barely knew near a student cafe\nY3C12 — [Daily-Warmth-Up-S] organized the clothing drive donations and recognized a coat they had donated two years ago\nY3C12 — [Lifestyle-Openness-Up-S] spent too long in a bookstore aisle they'd never stopped at\nY3C12 — [Civic Perception-Sociability-Up-S] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C13 — [Lifestyle-Openness-Down-S] walked past the open door of the new shop without glancing inside\nY3C14 — [Personal-Drive-Down-S] thought about whether the work still matters the way it used to\nY3C14 — [Media-Warmth-Down-S] found their neighborhood in the Tribune again and resented, a little, who got quoted\nY3C14 — [Daily-Sociability-Up-M] spent the afternoon with Ronald Williams at Darrin Davis Youth Community Events and lost at a game they had just learned"
+ },
+ "page": [
+  {
+   "createdAt": "2026-09-12T17:02:32.210Z",
+   "type": "reflection",
+   "customId": "cp-POP-00591-c106-PRESS",
+   "content": "Oaks Analysis: A First-Year Franchise's Growing Pains"
+  },
+  {
+   "createdAt": "2026-09-15T23:18:08.397Z",
+   "type": "reflection",
+   "customId": "cp-POP-00591-c107-PRESS",
+   "content": "Oakland Oaks Gear Up for Opening Night"
+  },
+  {
+   "createdAt": "2026-09-22T23:18:25.193Z",
+   "type": "reflection",
+   "customId": "cp-POP-00591-c108-PRESS",
+   "content": "Oakland Oaks Struggle in Preseason Opener"
+  },
+  {
+   "createdAt": "2026-09-29T23:18:08.879Z",
+   "type": "reflection",
+   "customId": "cp-POP-00591-c109-PRESS",
+   "content": "Oaks Struggle to Find Rhythm in Preseason"
+  },
+  {
+   "createdAt": "2026-10-06T23:19:37.856Z",
+   "type": "reflection",
+   "customId": "cp-POP-00591-c110-PRESS",
+   "content": "The Oaks’ First Board Read Is a Blank One"
+  },
+  {
+   "createdAt": "2026-10-13T23:16:13.912Z",
+   "type": "reflection",
+   "customId": "cp-POP-00591-c111-PRESS",
+   "content": "The Oaks’ Draymond Question Is Now a Test of the Build"
+  },
+  {
+   "createdAt": "2026-10-20T23:18:42.496Z",
+   "type": "reflection",
+   "customId": "cp-POP-00591-c112-PRESS",
+   "content": "Oaks' First Win Offers a Useful Opening Read"
+  },
+  {
+   "createdAt": "2026-10-20T23:18:52.985Z",
+   "type": "reflection",
+   "customId": "cp-POP-00591-c112-PRESS-graded-selena-grant",
+   "content": "4/4 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-10-27T23:18:43.059Z",
+   "type": "reflection",
+   "customId": "cp-POP-00591-c113-PRESS",
+   "content": "Oaks’ 4-0 Start Has Become a Rotation Test"
+  },
+  {
+   "createdAt": "2026-10-27T23:18:55.645Z",
+   "type": "reflection",
+   "customId": "cp-POP-00591-c113-PRESS-graded-selena-grant",
+   "content": "4/4 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-11-04T07:50:20.533Z",
+   "type": "reflection",
+   "customId": "cp-POP-00591-c114-PRESS-graded-selena-grant",
+   "content": "4/4 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-11-07T18:02:30.651Z",
+   "type": "reflection",
+   "customId": "cp-POP-00591-c114-PRESS-sat-pimoog",
+   "content": "Sports"
+  },
+  {
+   "createdAt": "2026-11-11T00:18:49.880Z",
+   "type": "reflection",
+   "customId": "cp-POP-00591-c115-PRESS-tue-eoikbe",
+   "content": "Harry Hayward’s 22 Minutes Changed the Question"
+  },
+  {
+   "createdAt": "2026-11-11T00:19:02.121Z",
+   "type": "reflection",
+   "customId": "cp-POP-00591-c115-PRESS-graded-selena-grant",
+   "content": "4/4 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-11-18T00:19:08.891Z",
+   "type": "reflection",
+   "customId": "cp-POP-00591-c116-PRESS-tue-anmckj",
+   "content": "The Oaks’ 80-percent shooting in Denver produced a franchise record and a 147-114 win. One game late"
+  },
+  {
+   "createdAt": "2026-11-18T00:19:21.274Z",
+   "type": "reflection",
+   "customId": "cp-POP-00591-c116-PRESS-graded-selena-grant",
+   "content": "3/3 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-11-19T18:30:30.968Z",
+   "type": "reflection",
+   "customId": "cp-POP-00591-c116-midday-thu",
+   "content": "The Aitken signing keeps sitting wrong with me. It's not the money — he got his money — and it's not even that he left, because guys leave. It's that I wrote that piece about the city holding on to its own, and I believe it, and then it didn't. That's a story I told myself one way and the universe told it another. Does it matter? In the grand scheme, no. But I keep circling back to Kevin Clark, how he's about to be handed the weight of third base and the legacy that comes with it, and I wonder if anyone's actually prepared him for what that means off the field. Maybe that's the real thing grating on me — not the loss, but the quiet before the next kid gets tested."
+  },
+  {
+   "createdAt": "2026-11-25T00:19:03.056Z",
+   "type": "reflection",
+   "customId": "cp-POP-00591-c117-PRESS-tue-aiidnd",
+   "content": "The Oaks Have Made the Comeback Their First Identity"
+  },
+  {
+   "createdAt": "2026-11-25T00:19:14.103Z",
+   "type": "reflection",
+   "customId": "cp-POP-00591-c117-PRESS-graded-selena-grant",
+   "content": "3/3 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-12-02T00:19:42.682Z",
+   "type": "reflection",
+   "customId": "cp-POP-00591-c118-PRESS-tue-hjdkef",
+   "content": "The Oaks’ Second Board Read Is the Response"
+  },
+  {
+   "createdAt": "2026-12-02T00:19:54.219Z",
+   "type": "reflection",
+   "customId": "cp-POP-00591-c118-PRESS-graded-selena-grant-20261201",
+   "content": "3/3 — nothing fell short"
+  }
+ ],
+ "readError": null
+}

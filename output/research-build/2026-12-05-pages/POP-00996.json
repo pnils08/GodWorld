@@ -1,0 +1,39 @@
+{
+ "popid": "POP-00996",
+ "name": "Kai Davis",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Junior Accountant",
+  "Neighborhood": "West Oakland",
+  "OrginCity": "",
+  "BirthYear": "2024",
+  "ageAt2042": 18,
+  "Gender": "male",
+  "MaritalStatus": "single",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [
+   "POP-00699"
+  ],
+  "parentNames": [
+   "Iggy Davis"
+  ],
+  "EmployerBizId": "BIZ-00075",
+  "employerName": "Romano's",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 13 entries | ? → ? | Dominant:Civic Perception,Neighborhood,Compressed | Archetype:Drifter | AsOf:c116]\nY3C5 — [Neighborhood] caught themselves bragging a little about the neighborhood lately\nY3C5 — [Reputation] made a night of it for UNDOCKED — chairs in the hallway, someone keeping score on a napkin\nY3C6 — [Neighborhood] heard the steady thump of a bassline from three cars down at the stoplight and nodded along\nY3C6 — [Neighborhood] noticed another new spot opening up in Rockridge\nY3C6 — [Sports] heard the block erupt through an open window when the final out landed\nY3C6 — [Neighborhood] saw someone familiar at College Avenue, exchanged a few words\nY3C6 — [Home] sold the place in Rockridge and bought in West Oakland — $191030 down on $955152\nY3C7 — [Civic Perception] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence\nY3C8 — [Civic Perception-Sociability-Up-S] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C8 — [Sports-Fandom-Up-S] bought a new A's jersey and counted what was going right for once\nY3C10 — [Lifestyle-Openness-Up-S] walked a different street home just to see it\nY3C10 — [Daily-Composure-Up-S] slipped into the back pew at Foothill Baptist Tabernacle just to sit somewhere air-conditioned and quiet\nY3C10 — [Media] read the Tribune's front page twice — once for the news, once to see who was in it\nY3C10 — [Sports-Win] checked the Civis Systems Field livestream just to see if the grass had been laid down yet near a campus quad\nY3C10 — [Bond] Darius Cike became a real friend, not just a colleague\nY3C11 — [Daily-Warmth-Up-S] found a forgotten photograph tucked in a book and sat with it a while\nY3C11 — [Civic Perception-Composure-Down-S] recognized the OARI van idling outside the corner store and knew better than to ask who they were waiting for\nY3C11 — [Sports-Fandom-Up-S] bought a new A's jersey and counted what was going right for once\nY3C12 — [Neighborhood-Outabout-Up-S] felt the neighborhood's evolving energy\nY3C12 — [Neighborhood-Outabout-Up-S] noticed the new streetlights went in before anyone had to ask\nY3C13 — [Friction] noticed the corner had a different crowd after dark\nY3C14 — [Cultural-Openness-Up-S] put a first show up in a campus hallway and stood near it all afternoon\nY3C14 — [Neighborhood-Warmth-Up-M] split a plate with Darius Cike at Yard Shift Noodles and argued over the bill\nY3C14 — [Neighborhood-Sociability-Up-M] ran into Saniya Williams at Kelley Mercantile and ended up staying\nY3C14 — [Sports-Fandom-Up-S] stopped to watch the game replay on the bar tv, leaning against the counter\nY3C14 — [Neighborhood-Outabout-Down-S] grumbled about the neighborhood over coffee"
+ },
+ "page": [
+  {
+   "createdAt": "2026-11-13T19:20:20.927Z",
+   "type": "reflection",
+   "customId": "cp-POP-00996-c115-PRESS-fri-idnihc",
+   "content": "I've seen Lena Marchetti's name around, but I don't know much about them personally. I did hear they moved into a place of their own in East Oakland. That's all I know."
+  }
+ ],
+ "readError": null
+}

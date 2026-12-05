@@ -1,0 +1,59 @@
+{
+ "popid": "POP-00272",
+ "name": "Joseph Cramp",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Janitor",
+  "Neighborhood": "Downtown",
+  "OrginCity": "",
+  "BirthYear": "1990",
+  "ageAt2042": 52,
+  "Gender": "male",
+  "MaritalStatus": "single",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00017",
+  "employerName": "City of Oakland",
+  "CitizenBio": null,
+  "LifeHistory": "Y3C2 — [CareerState] industry=creative|employer=large|level=1|tenure=1|income=low|careerMod=0.92|lastT=0|skill=general:0.21,craft:0.02|bizId=BIZ-00017|Updated:c106\n[Compressed: 15 entries | ? → ? | Dominant:Money,Compressed,Resisted | Archetype:Connector | Mods:driven,magnetic,warm,steady | AsOf:c115]\nY3C5 — [Daily] made a quick stop at City Hall steps\nY3C6 — [PrevEvening] heard about The Reaves Line Founding Celebration from last night\nY3C6 — [Neighborhood] noticed another new spot opening up in Downtown\nY3C6 — [Sports] caught the recap at the counter this morning and stayed for the second retelling\nY3C6 — [Civic Perception] read the flyer about the Fruitvale Transit Hub delays and shook their head at the timeline\nY3C6 — [PrevEvening] joined the crowd at The Reaves Line Founding Celebration last night\nY3C7 — [Maneuver-Climb] playing to climb — the house first\nY3C7 — [Neighborhood] navigated the stroller traffic on College Avenue and silently judged the parking jobs\nY3C7 — [Sports] the crack of a bat echoes from a nearby screen, drawing a small crowd of pedestrians to pause\nY3C7 — [Neighborhood] caught themselves bragging a little about the neighborhood lately\nY3C8 — [Relationship] felt social atmosphere shift due to today's happenings\nY3C8 — [Daily-Composure-Up-S] felt a quiet tradeoff settle into place\nY3C8 — [Micro-Event-Composure-Down-S] drove the whole way home without remembering a single turn near a civic plaza\nY3C8 — [Civic Perception-Composure-Up-S] saw an Oakland Alternative Response Initiative team de-escalate a situation quietly on the corner\nY3C9 — [Neighborhood-Outabout-Up-S] caught themselves bragging a little about the neighborhood lately\nY3C10 — [Sports-Fandom-Up-S] taped the A's season schedule inside the hall closet door\nY3C11 — [Media] disagreed with a Tribune column out loud to an empty kitchen\nY3C11 — [Daily-Sociability-Up-S] stayed thirty minutes after the service just catching up in the parking lot near a bench outside the courthouse\nY3C11 — [Neighborhood-Outabout-Up-S] felt a lift at Temple Lounge after the win\nY3C11 — [Work] pushed the wide broom down the school hallway after the bell rang and enjoyed the total silence\nY3C12 — [PrevEvening-Outabout-Up-S] a DJ spins records at a crowded bar near Broadway, the bassline thumping through the foggy night\nY3C12 — [Neighborhood-Outabout-Up-S] felt quietly lucky to call Downtown home\nY3C13 — [Promotion] Promoted at City of Oakland after 28 years as a Janitor.\nY3C13 — [Personal-Drive-Down-S] started the application and closed the tab after the first page\nY3C13 — [Neighborhood-Sociability-Up-S] held the door and got a whole conversation for it\nY3C14 — [Strain] worked through another weekend and called it fine\nY3C14 — [Civic Perception-Outabout-Up-S] took the long way home just to check the Baylight fence line's progress\nY3C14 — [Lifestyle-Openness-Down-S] started reading about something unfamiliar and quit at the second paragraph\nY3C14 — [PrevEvening-Outabout-Up-S] wandered through the late-night market stalls, clutching a paper cup of hot tea\nY3C14 — [Micro-Event-Composure-Up-S] caught the coffee order coming out of their mouth before deciding to order it\nY3C14 — [Media-Composure-Down-M] Named in a hard light — the coverage was not kind (a Bay Tribune culture desk piece, C117)"
+ },
+ "page": [
+  {
+   "createdAt": "2026-06-19T12:30:13.009Z",
+   "type": "reflection",
+   "customId": "cp-POP-00272-c97-morning",
+   "content": "(Stretching, rolling my shoulders—still stiff from yesterday’s meeting marathon.) That promotion’s supposed to feel like some big damn victory, but all it means is more fires to put out before noon. Eric’s kid’s Little League game tonight—gotta remember to swing by, show face. (Coffee’s bitter. Need to switch brands.) And Mint’s latest rant about AI taking over the internet… Christ, can’t decide if he’s paranoid or just ahead of the curve. Mason’s right, though—gotta move before the grind eats me whole. Maybe call the boat guy this week."
+  },
+  {
+   "createdAt": "2026-10-13T17:30:23.277Z",
+   "type": "reflection",
+   "customId": "cp-POP-00272-c111-midday",
+   "content": "Yeah, seven rings — you’d think the streets would be pure confetti, but honestly, it’s just another Tuesday in Downtown. I got a soft spot for the A's, always have, but the real win for me is that this town finally feels like it’s got a pulse again after all those years of near-misses. Watching Mike Paulson juggle next season’s roster? That’s just business, and I know a thing or two about grinding for a paycheck that doesn’t come with a parade. Still, I’ll take the buzz, the bar talk, the kid in an A’s cap bouncing past my mop bucket — that’s the championship that matters."
+  },
+  {
+   "createdAt": "2026-10-21T18:20:57.543Z",
+   "type": "reflection",
+   "customId": "cp-POP-00272-c112-PRESS",
+   "content": "I felt the social atmosphere shift today, it's like the whole town is buzzing now. I've been around Downtown a lot, and it's been dead for years, but now it's like people are finally coming out. I saw a choir performance at Telegraph Presbyterian Fellowship that drew a small crowd, and there were volunteers gathering near City Hall. Even the sidewalks feel busier than ever with people spilling out of Midnight Bistro and SpeedyBurger. It's a good vibe."
+  },
+  {
+   "createdAt": "2026-11-23T19:18:06.609Z",
+   "type": "reflection",
+   "customId": "cp-POP-00272-c117-PRESS-mon-iibbkj",
+   "content": "I've been a Janitor for 28 years, and I just got promoted. To be honest, it's still sinking in. It means more responsibilities, more fires to put out before noon, but it's a win for me. I'm not sure what comes next, but I'm ready to take it on."
+  },
+  {
+   "createdAt": "2026-11-25T19:17:21.778Z",
+   "type": "reflection",
+   "customId": "cp-POP-00272-c117-PRESS-wed-jhgpfk",
+   "content": "*(Joseph lets out a low, dry chuckle, rubbing the back of his neck with a calloused hand. He glances down at his work shoes, then back up at the reporter, his voice warm but steady.)*\n\n\"First fire? Honestly, it's probably not the dramatic one folks expect. It's the supply closet inventory on the third floor of the Civic Center. That's the one that's been a slow bleed for years—nobody's kept a proper log since before I got my first set of keys. Come Monday morning, I know I'm gonna open that door and it'll look like a tornado hit a Staples. Paper towels everywhere, the good floor cleaner mixed in with the cheap stuff, and a mop bucket that's got a squeaky wheel that'll wake the dead.\"\n\nHe shrugs, a hint of pride in his eyes.\n\n\"Twenty-eight years taught me that the big fires are just a bunch of little sparks that got ignored. You don't put out a fire by yelling at it. You show up early, you check the corners, you learn which door sticks in the humidity and which tenant always leaves the back exit propped open. You take care of the small stuff so the building can breathe. That's the whole job. The title changed, but the principle didn't. You keep the place solid, and the people in it can do their thing.\"\n\n*(He pauses, a small smile breaking through.)*\n\n\"So yeah, I'll be the guy with the clipboard and a fresh roll of trash bags on Monday. It ain't glamorous, but it's mine. And I'm ready for it.\""
+  }
+ ],
+ "readError": null
+}

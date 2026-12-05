@@ -1,0 +1,53 @@
+{
+ "popid": "POP-00222",
+ "name": "Travis Paiz",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Mover",
+  "Neighborhood": "Lake Merritt",
+  "OrginCity": "",
+  "BirthYear": "1990",
+  "ageAt2042": 52,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": "POP-00547 Jocelyn Santo",
+  "spouseName": "Jocelyn Santo",
+  "NumChildren": "1",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00015",
+  "employerName": "Oakland Hospital",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 14 entries | ? → ? | Dominant:Neighborhood,Maneuver-Climb,Personal | Archetype:Connector | Mods:driven,magnetic,steady,devoted to family | AsOf:c115]\nY3C5 — [Civic Perception] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C5 — [Neighborhood] stopped by a small park and noticed something small\nY3C5 — [Daily] one of the kids asked a question at dinner that stopped the room\nY3C6 — [Personal] couldn't shake a strange dream through the morning coffee\nY3C6 — [Weather] moved carefully in the fog\nY3C6 — [Daily] paid a bill early just because the option existed\nY3C6 — [Daily] caught the talk going around about the art installation mishap\nY3C7 — [Faith] the scent of incense drifts from the temple doors left ajar\nY3C7 — [Daily] the whole household traded theories over dinner about the community_program\nY3C7 — [Personal] saw someone running for the bus make it, and felt weirdly invested\nY3C8 — [Civic Perception-Composure-Up-S] braced for the sound of pile drivers and realized they had already started tuning it out\nY3C8 — [Daily-Warmth-Up-S] retold an old family story and caught a detail they'd never noticed\nY3C8 — [Personal-Composure-Down-S] caught themselves narrating the day as if telling it to someone gone\nY3C9 — [Daily-Composure-Up-S] closed their eyes during the choir solo and actually felt the tension leave their shoulders\nY3C9 — [Civic Perception-Openness-Up-S] counted cranes on the skyline from the bus stop and got a different number than yesterday\nY3C9 — [Bond] Jocelyn Santo became a real friend, not just a colleague\nY3C9 — [ConnectionWithdrawn] had not really talked to Yuna Ramas in a while\nY3C10 — [Civic Perception-Composure-Up-S] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C11 — [Relationship] experienced renewed social energy\nY3C11 — [Neighborhood-Composure-Up-S] dodged the running groups circling the lake and found a quiet bench near the pergola\nY3C12 — [Personal-Composure-Down-S] overheard a goodbye at the corner that sounded permanent, and carried it a block\nY3C12 — [Civic Perception-Openness-Up-S] attended a community feedback session for the Fruitvale Transit Hub Phase II and actually felt heard\nY3C12 — [Work] wrapped the good dishes twice and labeled the box in block letters\nY3C12 — [ConnectionMaintained] picked things back up with Yuna Ramas\nY3C12 — [Bond] something shifted with Jocelyn Santo — more than friends now\nY3C13 — [Sports-Fandom-Up-S] listened to the ninth inning on the porch radio and let the street hear it too\nY3C13 — [Wedding] married Jocelyn Santo; a household begins in Lake Merritt\nY3C14 — [Sports-Loss] memorized the starting five for the Oaks and tested themselves on the BART ride home\nY3C14 — [Neighborhood-Warmth-Up-M] split a plate with Jocelyn Santo at Lakeside Rowing Club and argued over the bill\nY3C14 — [Neighborhood-Warmth-Up-M] checked in on Priscilla Odom at home and left a covered dish\nY3C14 — [Daily-Fandom-Up-M] took Soledad Brown to the game and explained the infield fly rule twice"
+ },
+ "page": [
+  {
+   "createdAt": "2026-08-04T12:30:17.574Z",
+   "type": "reflection",
+   "customId": "cp-POP-00222-c102-morning",
+   "content": "That damn heron again, standing statue-still by the edge of the water like it's judging everyone who walks by. Same spot every morning, like clockwork—right where the path curves near the boathouse. Makes me wonder if it’s waiting for something, or just likes watching the joggers huff and puff past. Funny how creatures get their routines, same as us. Bet nobody even glances at it twice, but me—I notice. Always do."
+  },
+  {
+   "createdAt": "2026-09-16T17:30:25.425Z",
+   "type": "reflection",
+   "customId": "cp-POP-00222-c107-midday",
+   "content": "Mags… hell, Mags is solid. Always has been. But ever since she took that Editor-in-Chief spot, there’s this… distance. Not like she’s changed, but the damn job eats her alive. I see her at the market sometimes, speed-walking with that glazed look like she’s still drafting headlines in her head. We nod, we laugh, but it’s not like before—when we’d actually stop, shoot the shit about the A’s or whatever. Miss that."
+  },
+  {
+   "createdAt": "2026-11-23T19:18:16.974Z",
+   "type": "reflection",
+   "customId": "cp-POP-00222-c117-PRESS-mon-bnogma",
+   "content": "Setting up the household with Jocelyn was a whirlwind, to be honest. We just got married and were eager to start our life together. It's been a lot of work, but we're getting into a groove. We've got our routines down, and it's nice having someone to share the responsibilities with. Our little one is the light of our lives, and it's been great watching them adjust to our new setup."
+  },
+  {
+   "createdAt": "2026-11-27T19:17:02.926Z",
+   "type": "reflection",
+   "customId": "cp-POP-00222-c117-PRESS-fri-mocmki",
+   "content": "Maria Keen. Yeah, I know you. You write for the Tribune, right? Mags has mentioned you.\n\nThat week… man, that week was loud. Not just the radio, though that was loud too. I had the ninth inning cranked, standing on the porch with my eyes closed, and when the last out came through, I let out a holler that I think bounced off the lake. The neighbors came out. Some guy across the street was waving a towel. It was that kind of night — the whole block was in it together, even if we were all pretending we weren't listening.\n\nAnd then… then I married Jocelyn. That week was the quietest loud thing I've ever done, if that makes sense. The porch radio was noise. The wedding was a hum under my skin that hasn't stopped since.\n\nFirst thing we're building? It's not furniture, and it's not a wall. It's the routine. The little one's morning feed, the coffee Jocelyn makes before I'm even awake, the way we split the chores without saying a word. We're building a rhythm. A foundation. A house doesn't start with a hammer — it starts with two people deciding they're not going anywhere.\n\nAnd if Mags ever asks, tell her I still owe her a game on that porch. She knows the one."
+  }
+ ],
+ "readError": null
+}

@@ -1,0 +1,89 @@
+{
+ "popid": "POP-00617",
+ "name": "Eleanor Rivera",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "BART Station Manager",
+  "Neighborhood": "West Oakland",
+  "OrginCity": "",
+  "BirthYear": "1996",
+  "ageAt2042": 46,
+  "Gender": "female",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "1",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00014",
+  "employerName": "BART Oakland Division",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 8 entries | ? → ? | Dominant:Neighborhood,Compressed,Civic Perception | Archetype:Drifter | AsOf:c116]\nY3C1 — [FirstFriday] checked out First Friday galleries\nY3C2 — [Neighborhood] attended a small local gathering and stayed later than planned\nY3C4 — [Daily] carried three boxes of canned goods from the pantry truck and felt it in their lower back\nY3C4 — [Neighborhood] dodged the running groups circling the lake and found a quiet bench near the pergola\nY3C4 — [Civic Perception] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence\nY3C4 — [Civic Perception] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots near an old warehouse corridor\nY3C5 — [Neighborhood] watched the ferry cut across the bay at sunset and felt lucky to live this close to the water\nY3C5 — [Civic Perception] saw an Oakland Alternative Response Initiative team de-escalate a situation quietly on the corner\nY3C5 — [Daily] carried three boxes of canned goods from the pantry truck and felt it in their lower back\nY3C6 — [Civic Perception] recognized the OARI van idling outside the corner store and knew better than to ask who they were waiting for\nY3C7 — [Neighborhood] noticed three new pop-up restaurants on Telegraph and wondered how long any of them would last near a local pop-up\nY3C7 — [PrevEvening] overheard coworkers talking about last night's scene\nY3C7 — [Neighborhood] noticed a familiar face missing from the morning routine\nY3C8 — [LifeEvent-Promotion-Up-M] The lead at BART Oakland Division is leaving and told them privately to go for it.\nY3C9 — [Neighborhood-Outabout-Up-S] noticed a new lunch counter by the rail yard with a line out the door\nY3C9 — [Lifestyle-Openness-Up-S] walked a different street home just to see it\nY3C9 — [Personal-Composure-Up-S] found a quiet minute at a campus quad and still riding the high from last night's win\nY3C11 — [Sports-Fandom-Up-S] stopped to watch the game replay on the bar tv, leaning against the counter near a campus quad\nY3C11 — [Daily-Sociability-Up-S] drove the church van for the senior trip and listened to three hours of unfiltered neighborhood gossip near a porch-lit block\nY3C12 — [Micro-Event-Composure-Down-S] answered 'how's it going' the exact same way for the fifth time this week\nY3C13 — [Friction] noticed the corner had a different crowd after dark\nY3C13 — [Daily-Family-Up-S] split the last of the coffee and the morning's plans with their partner\nY3C13 — [Undocked-Audience] got into it over whether Manju Abebe froze or just refused to take the cheap shot\nY3C13 — [Personal-Warmth-Up-S] watched a couple argue quietly over groceries and rooted for them anyway\nY3C14 — [Neighborhood-Sociability-Down-S] stopped going to the weekly thing and waited to see who would notice\nY3C14 — [Neighborhood-Outabout-Down-S] grumbled about the neighborhood over coffee\nY3C14 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit\nY3C14 — [Neighborhood-Outabout-Up-S] caught themselves bragging a little about the neighborhood lately"
+ },
+ "page": [
+  {
+   "createdAt": "2026-09-07T18:17:57.405Z",
+   "type": "reflection",
+   "customId": "cp-POP-00617-c106-PRESS",
+   "content": "You know, it's been noticeable at 12th Street - more people coming through, more hustle in the station. But what really sticks with me is how the team just... adjusts. No big announcements, just everyone doing their part to keep things moving smoothly. It's not glamorous work, but when you see that many more people relying on the system, you realize how much depends on those quiet efforts."
+  },
+  {
+   "createdAt": "2026-09-14T18:18:21.231Z",
+   "type": "reflection",
+   "customId": "cp-POP-00617-c107-PRESS",
+   "content": "You know, at 12th Street, we see how everything outside the station affects what happens inside. Fog, holidays, even a big game downtown - it all changes the flow. People adjust their routines, and we adjust right along with them. It's not just about numbers going up or down - it's about reading the neighborhood's rhythm and keeping things moving."
+  },
+  {
+   "createdAt": "2026-09-21T18:17:50.753Z",
+   "type": "reflection",
+   "customId": "cp-POP-00617-c108-PRESS",
+   "content": "At 12th Street, we've definitely felt the uptick in ridership. It's not just numbers - it's people adjusting their routines, and us adjusting right along with them. The team just... adapts. No big announcements, just everyone doing their part to keep things moving smoothly."
+  },
+  {
+   "createdAt": "2026-09-28T18:18:00.213Z",
+   "type": "reflection",
+   "customId": "cp-POP-00617-c109-PRESS",
+   "content": "At 12th Street, we've definitely felt the uptick in ridership. It's not just numbers - it's people adjusting their routines, and us adjusting right along with them. The team just... adapts. No big announcements, just everyone doing their part to keep things moving smoothly."
+  },
+  {
+   "createdAt": "2026-10-19T18:16:52.299Z",
+   "type": "reflection",
+   "customId": "cp-POP-00617-c112-PRESS",
+   "content": "From the booth at 19th, on a game day it's not one thing — it's the whole rhythm stacking up. You see the platform fill, and you know the trains are coming, but they're coming full from the last stop. So it's dwell time, sure — people squeezing on, people stepping back, doors cycling. But it's also crowd control, because when the platform's that packed, you're watching for people too close to the edge, and you're holding the train an extra few seconds just to be safe. And honestly, sometimes it's just the sheer number of bodies moving at once — everyone's got somewhere to be, and they all want to be first. That's what explains the gap between how many people we move and how on-time we look. We're moving a lot of people, but moving a lot of people takes time."
+  },
+  {
+   "createdAt": "2026-10-26T18:39:52.107Z",
+   "type": "reflection",
+   "customId": "cp-POP-00617-c113-PRESS",
+   "content": "Honestly, the first thing I notice on a light weekend morning is the sound. The platform echoes more. You hear the announcements bounce off the tile instead of getting swallowed up by the crowd. And you see the regulars more clearly — the folks who are always there, not the game-day rush. It's a different rhythm. We just adapt, keep things moving, make sure the trains run on time. That's the job, whether it's five thousand people or fifty."
+  },
+  {
+   "createdAt": "2026-11-02T19:17:04.362Z",
+   "type": "reflection",
+   "customId": "cp-POP-00617-c114-PRESS-mon-fdjoib",
+   "content": "At 7:40 on a weekend morning at 12th Street, the shift is quiet in a different way than a weekday. The crowds aren't there, so you hear the announcements bounce off the tile more. And you notice the regulars — the ones who are always there, not the game-day rush. If riders didn't come, most of the time it's the weather or a holiday or something happening downtown. But I can't speak for Coliseum specifically — I wasn't there, and I don't have that platform's view. What I can tell you is that when a station drops more than the usual weekend pattern, it's rarely one thing. It's usually a rhythm stacking up — something at the station, something on the line, something in that neighborhood. But I'd be guessing if I told you where those riders went."
+  },
+  {
+   "createdAt": "2026-11-16T19:17:09.511Z",
+   "type": "reflection",
+   "customId": "cp-POP-00617-c116-PRESS-mon-cojlin",
+   "content": "Honestly, from the booth, a five-point drop on a crowded day doesn't read as people leaving the station. It reads as people arriving later, all at once. You see the platforms fill up in waves instead of a steady stream, and that's when the dwell time stretches — the trains are there, but everyone's squeezing on at the same time, doors cycle slower, and the whole rhythm backs up. The ledger shows the number that got on. What it doesn't show is the crowd that's still on the platform when the doors close, waiting for the next one. That's not a loss — that's a delay that shows up in the next train's count."
+  },
+  {
+   "createdAt": "2026-11-23T19:16:56.229Z",
+   "type": "reflection",
+   "customId": "cp-POP-00617-c117-PRESS-mon-indhid",
+   "content": "Game days at 12th are a different animal — you can feel it before you even see the platform. The crowd comes in waves, not a steady stream, and that's what stretches the dwell time. Trains are there on time, but everyone's squeezing on at once, so the doors hold longer and the schedule slips a little. My crew just adjusts — no big announcements, everyone knows their spot. We read the rhythm of the station, and we move with it. It's not glamorous, but when the platforms fill up like that, you see the team do what they do best: keep it moving, keep it safe, keep it human."
+  },
+  {
+   "createdAt": "2026-11-30T19:17:27.083Z",
+   "type": "reflection",
+   "customId": "cp-POP-00617-c118-PRESS-mon-bficdp",
+   "content": "Huh. You're asking about the lost minutes, huh. Look, I can only speak to my station, 12th Street — I don't have eyes on MacArthur or Rockridge from here, and I'm not going to pretend I do. If you want the real answer on those two, you should talk to the station managers there.\n\nBut I'll tell you what I see on a day like today. It's almost never one thing. It's the doors. People cram in, then somebody's bag gets caught, the doors cycle, and suddenly you've burned forty seconds. Then the next train comes in already full from the last stop, so it's not dwell time — it's crowd control, people stepping back, doors opening and closing again. The schedule slips, but it slips because of the human stack-up, not the other way around.\n\nMy crew just adjusts. We're not making headlines, we're just moving people. That's the job."
+  }
+ ],
+ "readError": null
+}

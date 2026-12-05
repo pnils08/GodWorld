@@ -1,0 +1,155 @@
+{
+ "popid": "POP-00057",
+ "name": "Rachel Torres",
+ "tier": "2",
+ "status": "Active",
+ "row": {
+  "RoleType": "Public Safety",
+  "Neighborhood": "Uptown",
+  "OrginCity": "Oakland",
+  "BirthYear": "1999",
+  "ageAt2042": 43,
+  "Gender": "female",
+  "MaritalStatus": "divorced",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00018",
+  "employerName": "Bay Tribune",
+  "CitizenBio": "Born 1999, Oakland. Former Oakland Police Department public information officer who crossed over to journalism; the rank rides along as an earned credential, not a current commission, and the Tribune keeps it on her byline because it is the whole reason readers trust the copy. Covers crime, safety events and the OPD interface from Uptown. Writes incident analysis rather than incident reports — pursuit protocols, dispatch categories, what \"no report filed\" actually means — and interviews officers by name, age and years of service. Finds the story in the gap between what happened and how it got categorized. Masters degree, divorced, no children. A quarter-century across the two careers; last promoted C98. Her net worth outruns her Tribune salary several times over: the police years are still on the books.",
+  "LifeHistory": "[Compressed: 14 entries | ? → ? | Dominant:Neighborhood,Civic Perception,Compressed | Archetype:Connector | Mods:outgoing | AsOf:c115]\nY3C4 — [Daily] played a relative's voicemail twice before saving it again\nY3C5 — [Media] managed the newsroom workflow between sections\nY3C5 — [Neighborhood] noticed the new streetlights went in before anyone had to ask\nY3C6 — [Media] followed the A's series from the press box\nY3C6 — [Neighborhood] walked through the alleyways behind Telegraph to avoid the weekend crowd\nY3C6 — [Daily] handled a logistics call with an ex — civil, brief, done\nY3C6 — [Neighborhood] passed the community clinic line and recognized three people they went to high school with\nY3C7 — [Civic Perception] read the flyer about the Fruitvale Transit Hub delays and shook their head at the timeline near a bar patio\nY3C7 — [Daily] moved money between two accounts to cover a bill without anyone noticing\nY3C8 — [Personal-Drive-Down-S] thought about whether the work still matters the way it used to\nY3C8 — [Daily-Warmth-Up-S] carried three boxes of canned goods from the pantry truck and felt it in their lower back\nY3C8 — [Personal-Warmth-Up-S] felt unexpectedly nostalgic at the smell of rain on warm pavement\nY3C9 — [Civic Perception-Composure-Up-S] saw an Oakland Alternative Response Initiative team de-escalate a situation quietly on the corner\nY3C9 — [Personal-Composure-Up-S] realized they're becoming more like an older relative — and didn't mind\nY3C9 — [Daily-Drive-Up-S] handled responsibilities that didn't make the news\nY3C10 — [Undocked-Audience] made a night of it for UNDOCKED — chairs in the hallway, someone keeping score on a napkin\nY3C10 — [Lifestyle-Openness-Up-S] tried a new recipe that mostly worked\nY3C11 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit\nY3C11 — [Lifestyle-Openness-Up-S] started a small project with no deadline and no reason\nY3C11 — [Lifestyle-Openness-Up-S] tried a new recipe that mostly worked\nY3C12 — [Daily-Sociability-Up-S] stayed thirty minutes after the service just catching up in the parking lot\nY3C12 — [Civic Perception-Openness-Up-S] attended a community feedback session for the Fruitvale Transit Hub Phase II and actually felt heard\nY3C13 — [Personal-Drive-Down-S] started the application and closed the tab after the first page\nY3C13 — [Undocked-Audience] Casino Town put the belt haul next to the A's and the window did not pretend they were different nights\nY3C14 — [Media-Sociability-Up-S] caught the recap of last night's game at the counter and stayed for the second retelling\nY3C14 — [Civic Perception-Composure-Up-S] braced for the sound of pile drivers and realized they had already started tuning it out\nY3C14 — [Sports-Fandom-Up-S] framed an old ticket stub that had finally earned its frame\nY3C14 — [Background-Warmth-Down-S] watered every plant in the place but the one that had been a gift\nY3C14 — [Daily-Fandom-Up-M] took Jordan Velez to the game and explained the infield fly rule twice"
+ },
+ "page": [
+  {
+   "createdAt": "2026-08-31T23:16:32.669Z",
+   "type": "reflection",
+   "customId": "cp-POP-00057-c105-PRESS",
+   "content": "Here's the public safety section for cycle 105, written in Sgt. Rachel Torres' measured voice and ad"
+  },
+  {
+   "createdAt": "2026-09-15T23:16:40.660Z",
+   "type": "reflection",
+   "customId": "cp-POP-00057-c107-PRESS",
+   "content": "Downtown's Persistent Pulse of Incidents, East Oakland's Growing Wait"
+  },
+  {
+   "createdAt": "2026-09-22T23:16:59.668Z",
+   "type": "reflection",
+   "customId": "cp-POP-00057-c108-PRESS",
+   "content": "Here's the corrected version that adheres strictly to approved quotes and facts:"
+  },
+  {
+   "createdAt": "2026-10-02T06:46:49.522Z",
+   "type": "reflection",
+   "customId": "cp-POP-00057-c109-PRESS",
+   "content": "In Chinatown, line cook Ronald Williams finished plating the last orders of the afternoon at the res"
+  },
+  {
+   "createdAt": "2026-10-06T23:17:31.289Z",
+   "type": "reflection",
+   "customId": "cp-POP-00057-c110-PRESS",
+   "content": "KONO recorded the highest number of incidents this cycle among the twenty-two neighborhoods on the t"
+  },
+  {
+   "createdAt": "2026-10-13T23:15:38.006Z",
+   "type": "reflection",
+   "customId": "cp-POP-00057-c111-PRESS",
+   "content": "San Antonio recorded nine incidents this cycle, the highest total among the twenty-two neighborhoods"
+  },
+  {
+   "createdAt": "2026-10-15T22:00:27.600Z",
+   "type": "reflection",
+   "customId": "cp-POP-00057-c111-CONVO",
+   "content": "Jordan. Yeah, I owe you more than coffee at this point. Ten minutes I can do — it's the sitting still part that gets tricky.\nThat sounds about right. You know where to find me — I'll be the one scanning the door and the exits while pretending to taste the espresso.\nAh, you know me too well. It's just... this neighborhood's changing faster than I can keep up with it. New faces every week, old ones disappearing, and I'm supposed to keep everyone safe in the middle of all that."
+  },
+  {
+   "createdAt": "2026-10-20T23:16:45.696Z",
+   "type": "reflection",
+   "customId": "cp-POP-00057-c112-PRESS",
+   "content": "Dimond recorded eight incidents this cycle, the highest total among the twenty-two neighborhoods tra"
+  },
+  {
+   "createdAt": "2026-10-20T23:16:57.024Z",
+   "type": "reflection",
+   "customId": "cp-POP-00057-c112-PRESS-graded-rachel-torres",
+   "content": "3/4 — The piece falls well short of the 500-word minimum target length."
+  },
+  {
+   "createdAt": "2026-10-27T23:16:53.953Z",
+   "type": "reflection",
+   "customId": "cp-POP-00057-c113-PRESS",
+   "content": "Eastlake Led the City in Incidents This Cycle. Its Row Still Reads \"Steady.\""
+  },
+  {
+   "createdAt": "2026-10-27T23:17:05.272Z",
+   "type": "reflection",
+   "customId": "cp-POP-00057-c113-PRESS-graded-rachel-torres",
+   "content": "4/4 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-11-04T07:47:26.674Z",
+   "type": "reflection",
+   "customId": "cp-POP-00057-c114-PRESS-wed-imjkpo",
+   "content": "Uptown Led the Table at 11 Incidents. Three Arrests Followed."
+  },
+  {
+   "createdAt": "2026-11-04T07:47:35.934Z",
+   "type": "reflection",
+   "customId": "cp-POP-00057-c114-PRESS-graded-rachel-torres",
+   "content": "4/4 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-11-11T00:16:54.334Z",
+   "type": "reflection",
+   "customId": "cp-POP-00057-c115-PRESS-tue-khgkei",
+   "content": "Grand Lake Leads the Incident Table at 21% Clearance. Who Answers for the Other Four in Five?"
+  },
+  {
+   "createdAt": "2026-11-11T00:17:08.449Z",
+   "type": "reflection",
+   "customId": "cp-POP-00057-c115-PRESS-graded-rachel-torres",
+   "content": "4/4 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-11-18T00:17:00.231Z",
+   "type": "reflection",
+   "customId": "cp-POP-00057-c116-PRESS-tue-ojodmb",
+   "content": "Downtown's Eight: Two Arrests, Three Still Held, and a Clearance Rate That Counts Something Else"
+  },
+  {
+   "createdAt": "2026-11-18T00:17:11.968Z",
+   "type": "reflection",
+   "customId": "cp-POP-00057-c116-PRESS-graded-rachel-torres",
+   "content": "3/3 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-11-25T00:16:58.532Z",
+   "type": "reflection",
+   "customId": "cp-POP-00057-c117-PRESS-tue-fbecin",
+   "content": "Temescal's Eight: Why an Arrest Is Not a Clearance"
+  },
+  {
+   "createdAt": "2026-11-25T00:17:09.943Z",
+   "type": "reflection",
+   "customId": "cp-POP-00057-c117-PRESS-graded-rachel-torres",
+   "content": "3/3 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-12-02T00:17:31.226Z",
+   "type": "reflection",
+   "customId": "cp-POP-00057-c118-PRESS-tue-fadcmn",
+   "content": "Fruitvale's 18%: The Measure Counts One Cycle, and the Chief Can Point to No Fruitvale Operation"
+  },
+  {
+   "createdAt": "2026-12-02T00:17:43.429Z",
+   "type": "reflection",
+   "customId": "cp-POP-00057-c118-PRESS-graded-rachel-torres-20261201",
+   "content": "3/3 — nothing fell short"
+  }
+ ],
+ "readError": null
+}

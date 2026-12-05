@@ -1,0 +1,39 @@
+{
+ "popid": "POP-00531",
+ "name": "Priya Nair",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Climate Adaptation Engineer",
+  "Neighborhood": "Downtown",
+  "OrginCity": "",
+  "BirthYear": "2006",
+  "ageAt2042": 36,
+  "Gender": "female",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "1",
+  "ChildrenIds": [
+   "POP-01241"
+  ],
+  "childrenNames": [
+   "Sofia Nair"
+  ],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00019",
+  "employerName": "EBMUD",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 12 entries | ? → ? | Dominant:Civic Perception,Neighborhood,PrevEvening | Archetype:Drifter | AsOf:c116]\nY3C4 — [Neighborhood] stepped over a puddle reflecting the Tribune Tower neon and thought about taking a picture\nY3C5 — [Daily] stayed thirty minutes after the service just catching up in the parking lot\nY3C5 — [Home] bought the place in Downtown — keys in hand, rent checks done\nY3C6 — [Personal] didn't recognize themselves in an old photograph at first glance\nY3C6 — [Micro-Event] realized the same seven meals had rotated for a month, and shrugged\nY3C7 — [Undocked-Audience] the block put UNDOCKED on and went quiet when the belt haul came up\nY3C7 — [Neighborhood] noticed the new streetlights went in before anyone had to ask\nY3C7 — [Neighborhood] stepped over a puddle reflecting the Tribune Tower neon and thought about taking a picture\nY3C7 — [Daily] caught a busker's tune on the corner and hummed it the rest of the walk\nY3C8 — [Neighborhood-Outabout-Up-S] noticed the new streetlights went in before anyone had to ask\nY3C8 — [Neighborhood-Outabout-Up-S] noticed another new spot opening up in Downtown\nY3C8 — [Lifestyle-Openness-Up-S] listened to a style of music they'd always skipped, twice\nY3C8 — [Neighborhood-Sociability-Up-S] a flyer for a seniors lunch program flutters on a community bulletin board\nY3C9 — [Neighborhood-Composure-Up-S] dodged the running groups circling the lake and found a quiet bench near the pergola\nY3C9 — [Civic Perception-Warmth-Up-S] helped a neighbor navigate the West Oakland Stabilization Fund portal because the interface was confusing\nY3C9 — [Micro-Event-Composure-Up-S] caught the coffee order coming out of their mouth before deciding to order it\nY3C9 — [Neighborhood-Outabout-Up-S] felt a lift at Midnight Bistro after the win\nY3C10 — [Daily-Composure-Up-S] closed their eyes during the choir solo and actually felt the tension leave their shoulders\nC116 — [Birth] welcomed a new child into their family\nY3C12 — [Sports-Fandom-Up-S] memorized the starting rotation for the Oaks and tested themselves on the BART ride home\nY3C13 — [Neighborhood-Outabout-Up-S] felt the urban rhythm of the city center\nY3C13 — [Civic Perception-Sociability-Up-S] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C14 — [Neighborhood-Sociability-Up-M] had dinner with Melony Foster at Telegraph Supper Club\nY3C14 — [Daily-Integrity-Up-S] showed up to set up the chairs in the fellowship hall because if they didn't do it, no one would"
+ },
+ "page": [
+  {
+   "createdAt": "2026-10-07T03:49:05.322Z",
+   "type": "reflection",
+   "customId": "cp-POP-00531-c110-PRESS",
+   "content": "My work at EBMUD focuses on ensuring our water systems can handle the pressures of climate change, especially as the city grows. It’s about balancing the need for reliable infrastructure with the realities of a changing environment. Downtown’s growth adds complexity, but it’s also a chance to innovate and build resilience into the system."
+  }
+ ],
+ "readError": null
+}

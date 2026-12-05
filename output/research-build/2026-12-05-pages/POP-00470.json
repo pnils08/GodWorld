@@ -1,0 +1,53 @@
+{
+ "popid": "POP-00470",
+ "name": "Maren Johns",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Psychotherapist",
+  "Neighborhood": "Rockridge",
+  "OrginCity": "",
+  "BirthYear": "1968",
+  "ageAt2042": 74,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "2",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00015",
+  "employerName": "Oakland Hospital",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 14 entries | ? → ? | Dominant:Daily,Neighborhood,Sports | Archetype:Drifter | AsOf:c116]\nY3C6 — [Daily] checked the housing market in Rockridge on their lunch break and realized they could actually afford it\nY3C6 — [Civic Perception] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C6 — [TrustGuarded] had it out with Mateo Allen, and it did not settle\nC111 — [Retirement] transitioned into retirement\nY3C7 — [Neighborhood] smelled the al pastor roasting from three blocks down International and realized they hadn't eaten all day\nY3C7 — [Personal] caught a stranger humming their song and felt briefly, wrongly, known\nY3C7 — [TrustGuarded] had it out with Latasha Rivera, and it did not settle\nY3C8 — [Civic Perception-Sociability-Up-S] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C8 — [Neighborhood-Openness-Up-S] walked the perimeter of the Coliseum District Development and tried to picture what it would look like in five years\nY3C8 — [PrevEvening-Outabout-Up-S] overheard coworkers talking about last night's scene\nY3C9 — [Promotion] Promoted at Oakland Hospital after 49 years as a Psychotherapist.\nY3C9 — [Education] browsed a bookstore along the avenue\nY3C9 — [Civic Perception-Outabout-Up-S] the Rockridge streets are bustling with shoppers and diners\nY3C9 — [Daily-Family-Up-S] learned the video-call button by heart because that's where the grandkid lives most days\nY3C10 — [Daily-Composure-Down-S] checked the front door lock three times after everyone else was asleep\nY3C11 — [Daily-Sociability-Up-S] drove the church van for the senior trip and listened to three hours of unfiltered neighborhood gossip\nY3C11 — [Media] read the Tribune's front page twice — once for the news, once to see who was in it\nY3C11 — [Neighborhood-Outabout-Up-S] caught themselves bragging a little about the neighborhood lately\nY3C12 — [Background-Composure-Up-S] had a quiet moment at home\nY3C12 — [Sports-Fandom-Up-S] the crack of a bat echoes from a nearby screen, drawing a small crowd of pedestrians to pause\nY3C13 — [Personal-Composure-Down-S] caught themselves narrating the day as if telling it to someone gone\nY3C13 — [TrustGuarded] had it out with Mateo Allen, and it did not settle\nY3C14 — [Neighborhood-Sociability-Down-S] heard the laughter next door through the wall and turned the television up\nY3C14 — [Sports-Fandom-Down-S] turned the game off before the end and told nobody\nY3C14 — [Civic Perception-Outabout-Up-S] the Rockridge streets are bustling with shoppers and diners\nY3C14 — [Neighborhood-Sociability-Down-M] crossed the street rather than pass Constanza Mensah\nY3C14 — [TrustGuarded] had it out with Latasha Rivera, and it did not settle"
+ },
+ "page": [
+  {
+   "createdAt": "2026-10-15T17:30:21.111Z",
+   "type": "reflection",
+   "customId": "cp-POP-00470-c111-midday",
+   "content": "I keep waiting for the phone to ring with some emergency, some patient who needs me, and then I remember—no one's calling anymore. It's strange, the silence. I thought I'd feel lighter, but mostly I feel unmoored, like I'm standing on a shore watching a boat I spent fifty years building drift out without me. I've got my garden, my morning coffee, and Larry asking if I'm okay every few hours, and I keep saying yes because I don't have the words yet for what this actually is. Maybe that's the honest truth: I don't know what I am when I'm not listening to other people's lives. I just know the days are longer now, and I'm not sure what to do with them."
+  },
+  {
+   "createdAt": "2026-10-19T18:18:41.310Z",
+   "type": "reflection",
+   "customId": "cp-POP-00470-c112-PRESS",
+   "content": "I've been getting used to not having patients to see. It's been a bit of an adjustment. I did help paint over some graffiti on the recreation center wall with some neighbors recently."
+  },
+  {
+   "createdAt": "2026-10-26T18:35:30.215Z",
+   "type": "reflection",
+   "customId": "cp-POP-00470-c113-PRESS",
+   "content": "I was promoted at Oakland Hospital after 49 years as a Psychotherapist. It was a surprise, but a nice one. I'm still getting used to not having patients to see every day.\n\n---\n\nI was promoted at Oakland Hospital after 49 years as a Psychotherapist. It was a surprise, but a nice one."
+  },
+  {
+   "createdAt": "2026-12-04T19:16:09.737Z",
+   "type": "reflection",
+   "customId": "cp-POP-00470-c118-PRESS-fri-emfigh",
+   "content": "Oh—well, I’m sorry, but I think you might have me mixed up with someone else. I haven’t turned off any game recently, and I certainly haven’t kept it from anyone. My husband and I watched the A’s game last weekend, actually—we stayed until the final out, even though it wasn’t pretty. I’m not much of a sports fan, but he is, and it’s our little routine.\n\nIs there something specific you’re referring to? I’d hate to think I’ve done something that made you think I was hiding something. I’m pretty much an open book these days—retirement leaves you with fewer secrets, not more."
+  }
+ ],
+ "readError": null
+}

@@ -1,0 +1,28 @@
+{
+ "popid": "POP-00152",
+ "name": "Shawna Delgado",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "DIRECTOR OF EMERGENCY MANAGEMENT",
+  "Neighborhood": "Rockridge",
+  "OrginCity": "Oakland",
+  "BirthYear": "1992",
+  "ageAt2042": 50,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "2",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00034",
+  "employerName": "Oakland Housing Authority",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 15 entries | ? → ? | Dominant:Neighborhood,Personal,Civic | Archetype:Drifter | AsOf:c116]\nY3C5 — [Micro-Event] drove the whole way home without remembering a single turn\nY3C5 — [Lifestyle] tried a new recipe that mostly worked\nY3C6 — [Sports] memorized the starting rotation for the Oaks and tested themselves on the BART ride home\nY3C6 — [Civic Perception] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C7 — [Personal] found a quiet minute at a bookstore corner and a sense of anticipation hangs in the air\nY3C7 — [Neighborhood] compared rent notes with a neighbor over the fence in Rockridge\nY3C8 — [Civic-Openness-Up-S] reviewed budget projections with the finance team\nY3C8 — [CivicRole-Up-M] A teacher in Rockridge brought her class to meet them and every kid had a question.\nY3C8 — [Civic Perception-Composure-Down-S] recognized the OARI van idling outside the corner store and knew better than to ask who they were waiting for\nY3C9 — [Civic Perception-Outabout-Up-S] the Rockridge streets are bustling with shoppers and diners\nY3C9 — [Neighborhood-Sociability-Up-S] a flyer for a seniors lunch program flutters on a community bulletin board\nY3C9 — [Sports-Fandom-Up-S] the city buzzes with energy after the A's third straight win, fans wearing green and gold everywhere.\nY3C9 — [Sports-Win] memorized the starting rotation for the Oaks and tested themselves on the BART ride home\nY3C10 — [CivicRole-Down-M] A Rockridge elder handed them a folder of letters, every one unanswered, in front of a dozen neighbors.\nY3C10 — [Daily-Family-Up-S] wrote half a letter to family, then decided to call instead\nY3C11 — [Civic Perception-Composure-Up-S] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C11 — [Personal-Composure-Up-S] found a quiet minute at a coffee line and the hum of a bassline from a passing car\nY3C12 — [Civic Perception-Sociability-Up-S] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C12 — [Micro-Event-Composure-Down-S] noticed the calendar squares all look alike lately, and couldn't decide if that's peace\nY3C12 — [Personal-Composure-Up-S] found a quiet minute at a bookstore corner and a sense of anticipation hangs in the air\nY3C13 — [CivicRole-Up-S] Someone in Rockridge left a thank-you note under their windshield wiper.\nY3C13 — [Personal-Openness-Down-S] caught themselves arguing with a new idea before they had heard the end of it\nY3C13 — [Sports-Win] picked a favorite Oak before the team had even settled its rotation\nY3C13 — [Neighborhood-Outabout-Up-S] watched the morning shuttles roll along the waterfront into the Baylight District and timed their own walk to beat them\nY3C14 — [CivicRole-Up-S] A woman in Rockridge said her mother still talks about the time they returned her call.\nY3C14 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit\nY3C14 — [Micro-Event-Composure-Down-S] answered 'how's it going' the exact same way for the fifth time this week"
+ },
+ "page": [],
+ "readError": null
+}

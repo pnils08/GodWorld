@@ -1,0 +1,59 @@
+{
+ "popid": "POP-00262",
+ "name": "Victor King",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Retail worker",
+  "Neighborhood": "Rockridge",
+  "OrginCity": "",
+  "BirthYear": "1998",
+  "ageAt2042": 44,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "3",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00015",
+  "employerName": "Oakland Hospital",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 17 entries | ? → ? | Dominant:PrevEvening,Neighborhood,Civic Perception | Archetype:Striver | Mods:relentless,outgoing,steady,family-minded | AsOf:c115]\nY3C5 — [Daily] stopped by a bookstore corner and noticed something small\nY3C5 — [Work] badged into the Baylight office early and tried not to think about the protestors from last month near a coffee line\nY3C6 — [Daily] stayed thirty minutes after the service just catching up in the parking lot\nY3C6 — [Sports] traded an extra ticket for a promise to bring the kid next time\nY3C7 — [Civic Perception] attended a community feedback session for the Fruitvale Transit Hub Phase II and actually felt heard\nY3C7 — [Micro-Event] noticed the calendar squares all look alike lately, and couldn't decide if that's peace near a tidy sidewalk stretch\nY3C7 — [Civic Perception] the Rockridge streets are bustling with shoppers and diners\nY3C7 — [Civic Perception] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence\nY3C8 — [Friction] noticed the corner had a different crowd after dark\nY3C8 — [Lifestyle-Openness-Up-S] listened to a style of music they'd always skipped, twice\nY3C8 — [Neighborhood-Outabout-Up-S] navigated the stroller traffic on College Avenue and silently judged the parking jobs\nY3C8 — [Sports-Fandom-Up-S] argued the bullpen order at the barbershop like it was city policy\nY3C9 — [Health] nursed a sore back after overdoing it around the house\nY3C9 — [Civic Perception-Openness-Up-S] counted cranes on the skyline from the bus stop and got a different number than yesterday\nY3C9 — [Lifestyle-Openness-Up-S] read about something unfamiliar and kept pulling the thread\nY3C9 — [Home-Composure-Up-S] ten weeks in Rockridge — the move worked\nY3C10 — [Personal-Warmth-Up-S] heard a kid explain something to a parent with total authority and grinned\nY3C11 — [Civic Perception-Composure-Up-S] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C11 — [Neighborhood-Openness-Up-S] walked north across the Temescal line and watched the storefronts change near a bookstore corner\nY3C11 — [Neighborhood-Family-Up-S] walked the kids home under the trees along the Rockridge blocks\nY3C12 — [Civic Perception-Composure-Up-S] braced for the sound of pile drivers and realized they had already started tuning it out\nY3C12 — [Background-Openness-Up-S] rearranged the front room and kept walking in to look at it\nY3C13 — [Neighborhood-Family-Up-S] walked the kids home under the trees along the Rockridge blocks\nY3C13 — [PrevEvening-Outabout-Down-S] adjusted today's plans after last night's gridlock\nY3C14 — [Daily-Family-Down-S] agreed their spouse was right only to end the conversation faster\nY3C14 — [Personal-Warmth-Down-S] saw a stranger drop a glove and let them get half a block before deciding it wasn't theirs to chase\nY3C14 — [Daily-Fandom-Up-M] took Jacob King to the game and explained the infield fly rule twice"
+ },
+ "page": [
+  {
+   "createdAt": "2026-08-01T17:30:14.684Z",
+   "type": "reflection",
+   "customId": "cp-POP-00262-c102-midday",
+   "content": "Honestly? I'm exhausted. The kids need so much right now—homework, rides, just *attention*—and Marta's working doubles at the clinic. I keep telling myself this is just the season we're in, but damn, it's grinding me down. And now with these extra responsibilities at the store, I feel like I'm running on fumes. But what choice is there? You show up. You keep going. That's what you do."
+  },
+  {
+   "createdAt": "2026-09-04T22:00:45.899Z",
+   "type": "reflection",
+   "customId": "cp-POP-00262-c105-CONVO",
+   "content": "*Rubbing my temples* \"Yeah, yeah, I'll be there, Jacob. Just gotta finish up the inventory at the store first. Marta's got another late shift, so I'm playing taxi for the kids too. Feels like I'm running on empty lately.\"\n*Leaning against the counter, half-smiling* \"A beer sounds like heaven right now. Just don't let me fall asleep at the bar, alright? Last time I did that, I woke up with Avery Santana lecturing me about civic responsibility.\"\n\"Six it is. And hey—you still owe me for that tamale cart argument, so first round's on you.\" *Pushing off the counter with a tired grin* \"Try not to burn down the place before I get here.\""
+  },
+  {
+   "createdAt": "2026-10-09T17:30:19.948Z",
+   "type": "reflection",
+   "customId": "cp-POP-00262-c110-midday",
+   "content": "Walking past the bookstore this morning, I noticed one of those little free libraries had a battered copy of \"Goodnight Moon\" tucked between thrillers and cookbooks. Remembered reading that to the twins when they were small enough to fit in the crook of one arm. Now they're texting me about rides and school projects before I've even had my coffee. Funny how those years slip by while you're just trying to keep all the plates spinning. Left a dog-eared copy of \"Where the Wild Things Are\" in its place—maybe some other tired parent will need it."
+  },
+  {
+   "createdAt": "2026-12-03T03:30:23.197Z",
+   "type": "reflection",
+   "customId": "cp-POP-00262-c118-night-wed",
+   "content": "*(Settling onto the worn wooden bench outside the old Rockridge Coffee Roasters, the one that’s seen better days but still holds the warmth of the afternoon sun. The street’s quiet now, just the distant hum of the BART train and a few porch lights flickering on.)*\n\nMan... right here. This bench. It's not much, but it's mine for ten minutes before I head home. I can hear the A's game drifting from Anthony's porch two doors down—he's got the radio on, always does this late. I don't even need to see the score; I just like knowing it's there. Kind of like this whole neighborhood. It hums along, steady, even when I'm running on fumes.\n\nI think about Jacob—he's probably already asleep, but I'll check on him when I get in. And Marta... she's got another double tomorrow. I should pick up those epsom salts for my back on the way home, maybe grab a cold one from the corner store. Not to drink alone—just to have it waiting for when she gets in. That's the thing about Rockridge. It's not flashy. It's just... people looking out for each other. Even when you're too tired"
+  },
+  {
+   "createdAt": "2026-12-03T23:00:21.681Z",
+   "type": "reflection",
+   "customId": "cp-POP-00262-c118-CONVO-thu",
+   "content": "Hey, Jake. Good timing—I was just thinking about this weekend. You still up for helping me tackle that attic insulation before it gets too hot? I need someone who actually knows what they're doing, not just my bad back guessing.\nHa, a beer break sounds like the only way to make attic work bearable. I'll grab a six-pack on the way home—maybe that local IPA you like. Just don't let me overdo it; Marta's already giving me the look about my back.\nYou're speaking my language. Cold beer and smart pacing—that's how we survive this. I'll grab some ice packs too, just in case. Marta'll be proud of us for being sensible for once."
+  }
+ ],
+ "readError": null
+}

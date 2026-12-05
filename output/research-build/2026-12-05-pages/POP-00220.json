@@ -1,0 +1,35 @@
+{
+ "popid": "POP-00220",
+ "name": "Shawn Gown",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Taxi driver",
+  "Neighborhood": "Uptown",
+  "OrginCity": "",
+  "BirthYear": "1998",
+  "ageAt2042": 44,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "2",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "SELF_EMPLOYED",
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 15 entries | ? → ? | Dominant:Civic Perception,Daily,Neighborhood | Archetype:Connector | Mods:driven,magnetic,warm,steady,devoted to family | AsOf:c115]\nY3C5 — [Neighborhood] dodged the running groups circling the lake and found a quiet bench near the pergola\nY3C5 — [Personal] heard a kid explain something to a parent with total authority and grinned\nY3C6 — [Household] noticed the urban arts neighborhood vibe\nY3C6 — [Background] couldn't sleep for the wind rattling the window frame\nY3C6 — [Neighborhood] watched the fog roll over the port cranes from their front window near a gallery opening\nY3C6 — [Neighborhood] walked the perimeter of the Coliseum District Development and tried to picture what it would look like in five years\nY3C7 — [Neighborhood] walked past the old Mandela Parkway encampment site and felt the quiet tension of the new development\nY3C7 — [Daily] showed up to set up the chairs in the fellowship hall because if they didn't do it, no one would\nY3C8 — [Neighborhood-Sociability-Up-S] held the door and got a whole conversation for it\nY3C8 — [Media] read the Tribune's front page twice — once for the news, once to see who was in it\nY3C8 — [Daily-Family-Up-S] caught their partner humming the song they'd had stuck all day\nY3C8 — [Personal-Warmth-Up-S] thought about an old friend on the walk home\nY3C9 — [Civic Perception-Composure-Up-S] saw an Oakland Alternative Response Initiative team de-escalate a situation quietly on the corner\nY3C9 — [Bond] Juliette Park became a real friend, not just a colleague\nY3C10 — [Civic Perception-Composure-Up-S] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C10 — [Sports-Win] checked the Civis Systems Field livestream just to see if the grass had been laid down yet\nY3C11 — [Sports-Fandom-Up-S] listened to the ninth inning on the porch radio and let the street hear it too\nY3C11 — [Neighborhood-Outabout-Up-S] watched the morning shuttles roll along the waterfront into the Baylight District and timed their own walk to beat them\nY3C11 — [Sports-Fandom-Up-S] the chatter at the corner store turns to the A's recent win and the Oaks' pre-season frustrations\nY3C11 — [Sports-Fandom-Up-S] heard the block erupt through an open window when the final play landed\nY3C12 — [Relationship] connected with new people as spring began\nY3C13 — [Friction] the for-rent signs outnumbered the welcome mats this month\nY3C14 — [Career-Drive-Up-S] experienced renewed workplace momentum\nY3C14 — [CareerState] industry=service|employer=large|level=1|tenure=1|income=low|careerMod=0.92|lastT=0|skill=general:0.21,operations:0.02|bizId=SELF_EMPLOYED|Updated:c118\nY3C14 — [Education-Outabout-Up-S] attended an artist talk at a gallery\nY3C14 — [Civic Perception-Outabout-Up-S] took the long way home just to check the Baylight fence line's progress\nY3C14 — [Neighborhood-Sociability-Up-M] had dinner with Juliette Park at Art Walk Cafe"
+ },
+ "page": [
+  {
+   "createdAt": "2026-07-16T17:30:18.136Z",
+   "type": "reflection",
+   "customId": "cp-POP-00220-c101-midday",
+   "content": "You know what's been bugging me? The damn pothole on 20th Street by the old bakery. Every time I hit it, I swear it's gotten deeper. And I keep telling myself, \"Shawn, just call it in, it takes two minutes,\" but then the next fare comes, and I forget. It's not even that big a deal, but it's like... how many little things do I let slide because I'm too busy rushing to the next thing? Maybe that's the real itch—not the pothole, but the way life keeps moving too fast to fix the small stuff."
+  }
+ ],
+ "readError": null
+}

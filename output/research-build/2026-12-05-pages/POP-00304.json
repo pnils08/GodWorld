@@ -1,0 +1,53 @@
+{
+ "popid": "POP-00304",
+ "name": "Alma Lewis",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "International Trade Consultant",
+  "Neighborhood": "Rockridge",
+  "OrginCity": "",
+  "BirthYear": "1986",
+  "ageAt2042": 56,
+  "Gender": "female",
+  "MaritalStatus": "single",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00012",
+  "employerName": "Port of Oakland",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 15 entries | ? → ? | Dominant:Neighborhood,Daily,PrevEvening | Archetype:Striver | Mods:relentless,curious,steady,devoted to family | AsOf:c116]\nY3C4 — [Civic Perception] recognized the OARI van idling outside the corner store and knew better than to ask who they were waiting for\nY3C5 — [Personal] saw someone running for the bus make it, and felt weirdly invested\nY3C5 — [PrevEvening] heard about Temescal Holiday Market over in Temescal last night\nY3C6 — [Daily] stayed thirty minutes after the service just catching up in the parking lot\nY3C6 — [Personal] re-read an old journal page and didn't recognize the handwriting mood\nY3C7 — [PrevEvening] heard about Piedmont Ave Winter Walk over in Piedmont Ave last night\nY3C8 — [Civic Perception-Composure-Up-S] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C8 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit\nY3C9 — [Civic Perception-Composure-Up-S] braced for the sound of pile drivers and realized they had already started tuning it out\nY3C9 — [Lifestyle-Openness-Up-S] read about something unfamiliar and kept pulling the thread\nY3C9 — [Neighborhood-Sociability-Up-S] recognized a face from years ago across the street\nY3C9 — [Bond] Warren Ashford became a real friend, not just a colleague\nY3C10 — [Neighborhood-Sociability-Up-S] talked with a stranger long enough to learn a name\nY3C11 — [Neighborhood-Outabout-Up-S] walked under the tree canopy\nY3C11 — [Neighborhood-Warmth-Up-S] held the door for the crowd coming out of Temple Beth Or\nY3C11 — [Daily-Warmth-Up-S] carried three boxes of canned goods from the pantry truck and felt it in their lower back\nY3C11 — [Civic Perception-Sociability-Up-S] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C11 — [PrevEvening-Composure-Down-S] stayed cautious after hearing last night felt tense\nY3C12 — [Work] the bartender wiping down counters while discussing the stalled train delays with a regular\nY3C12 — [Sports-Fandom-Up-S] argued with a stranger about the Oaks bullpen depth and ended up buying them a beer near a bookstore corner\nY3C13 — [LifeEvent-Promotion-Up-M] A manager at Port of Oakland put their name forward for the open lead role.\nY3C13 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit\nY3C13 — [Background-Warmth-Up-S] brought home a new plant and picked its spot carefully\nY3C14 — [Maneuver-Climb] playing to climb — the house first\nY3C14 — [Household-Composure-Up-S] relaxed inside the home during off-hours\nY3C14 — [Personal-Composure-Up-S] caught their reflection in a shop window and stood a little straighter\nY3C14 — [Lifestyle-Openness-Down-S] found someone in their usual seat and held it against them all evening\nY3C14 — [FirstFriday-Openness-Up-S] wandered through open studios\nY3C14 — [Personal-Composure-Up-S] wondered when exactly they became the adult in the room"
+ },
+ "page": [
+  {
+   "createdAt": "2026-06-16T19:45:03.059Z",
+   "type": "reflection",
+   "customId": "cp-POP-00304-c97-evening",
+   "content": "Just got that promotion—finally—after all these years. Should feel like a victory, but mostly I’m thinking about how Mom would’ve been proud. She always said I worked too hard, but what else was I supposed to do? Now Vinnie’s texting about some A’s game tomorrow, and I’ll go, but honestly, I’d rather be home with a book. Funny how the big moments make you miss the quiet ones."
+  },
+  {
+   "createdAt": "2026-07-02T17:30:17.386Z",
+   "type": "reflection",
+   "customId": "cp-POP-00304-c100-midday",
+   "content": "That damn humming noise from the office AC has been drilling into my skull all morning. I know it’s not a big deal, but it’s like every time I finally focus, it starts up again—low, persistent, impossible to ignore. Maybe it’s just that I’m still adjusting to this new position, but I can’t shake the feeling that everything’s louder now, sharper, harder. It shouldn’t matter, but today, it does. Maybe I’m just tired."
+  },
+  {
+   "createdAt": "2026-07-07T20:30:17.794Z",
+   "type": "reflection",
+   "customId": "cp-POP-00304-c119-afternoon",
+   "content": "The humming from the AC is back, sharper this time, like it’s mocking me. I keep trying to focus on this trade report, but it’s like trying to thread a needle with gloves on. Part of me wants to call maintenance, but I don’t want to seem petty. Still, it’s grating—like it’s not just noise but something deeper, something I’m supposed to notice but can’t quite name. Maybe it’s just the day, or maybe it’s me."
+  },
+  {
+   "createdAt": "2026-10-08T02:30:25.302Z",
+   "type": "reflection",
+   "customId": "cp-POP-00304-c110-night",
+   "content": "Honestly? I’m still processing it. The A’s winning the World Series feels like a shockwave—something so big it’s almost hard to believe it happened here, in Oakland. I’ve seen this city struggle, seen it change, seen people leave, and now... this. It’s almost poetic, like a reminder that we’re still here, still fighting. But I can’t shake the bittersweetness—what does it mean for us, really, when the wins feel so fleeting against everything else? Still, tonight, it’s something to hold onto."
+  }
+ ],
+ "readError": null
+}

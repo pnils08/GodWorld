@@ -1,0 +1,35 @@
+{
+ "popid": "POP-01202",
+ "name": "Dahlia Cruz",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "QA tester",
+  "Neighborhood": "Baylight District",
+  "OrginCity": "",
+  "BirthYear": "2023",
+  "ageAt2042": 19,
+  "Gender": "female",
+  "MaritalStatus": "single",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": null,
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "Arrived in Baylight District with the Cycle 111 migration wave — one of the households that filled the neighborhood's empty streets. Migration wave: settled Baylight District under the citizen floor. Cycle marked by heightened city movement. Positive public sentiment supported emergence. \nY3C8 — [Cultural] played an open mic to eleven people and one of them clapped early\nY3C8 — [Civic Perception-Outabout-Up-S] took the long way home just to check the Baylight fence line's progress\nY3C9 — [Sports-Win] picked a favorite Oak before the team had even settled its rotation\nY3C9 — [Personal-Composure-Up-S] felt quietly proud of how they handled something small\nY3C10 — [Personal-Composure-Down-S] overheard a goodbye at the corner that sounded permanent, and carried it a block\nY3C10 — [Lifestyle-Openness-Up-S] read about something unfamiliar and kept pulling the thread\nY3C11 — [Education] was recognized at Keane Gala Arts Fund\nY3C11 — [Background-Sociability-Up-S] lent a neighbor a tool and got a story back with it\nY3C11 — [Civic Perception-Composure-Down-S] stared at the Stabilization Fund application requirements until the numbers blurred together\nY3C12 — [Civic Perception-Composure-Up-S] saw an Oakland Alternative Response Initiative team de-escalate a situation quietly on the corner\nY3C12 — [Sports-Fandom-Up-S] bought a new A's jersey and the muffled thump of a car stereo playing last summer's hit\nY3C12 — [Media] disagreed with a Tribune column out loud to an empty kitchen\nY3C12 — [Neighborhood-Outabout-Up-S] watched the morning shuttles roll along the waterfront into the Baylight District and timed their own walk to beat them near a pregame tailgate\nY3C13 — [Daily-Family-Down-S] did not mention the good thing that happened to them that day\nY3C14 — [Daily-Warmth-Up-S] found a forgotten photograph tucked in a book and sat with it a while"
+ },
+ "page": [
+  {
+   "createdAt": "2026-10-24T17:30:19.970Z",
+   "type": "reflection",
+   "customId": "cp-POP-01202-c112-midday",
+   "content": "The vending machine at the BART station gave me an extra bag of chips—the machine hiccuped and it just dropped out, a second bag landing on top of the first. I stood there holding both for a solid minute, feeling weirdly guilty, like I'd stolen something. Then I tucked the extra one in my jacket pocket and walked home with it, not even planning to eat it. It's still sitting on my counter right now, unopened, and I keep glancing at it like it's evidence of something. Doesn't mean anything, but it's the first time today I didn't feel like I was just waiting for the other shoe to drop."
+  }
+ ],
+ "readError": null
+}

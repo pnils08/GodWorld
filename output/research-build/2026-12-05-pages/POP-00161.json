@@ -1,0 +1,47 @@
+{
+ "popid": "POP-00161",
+ "name": "Farrah Del Rio",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Journalist, Civic & Cultural Opinion",
+  "Neighborhood": "Temescal",
+  "OrginCity": "Oakland",
+  "BirthYear": "1993",
+  "ageAt2042": 49,
+  "Gender": "female",
+  "MaritalStatus": "divorced",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "2",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "SELF_EMPLOYED",
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 12 entries | 2026-06-18 16:12 → 2026-06-18 16:12 | Dominant:Neighborhood,Daily,PrevEvening | Archetype:Drifter | AsOf:c116]\nY3C4 — [Daily] had the argument about the dishes that was not actually about the dishes near a pharmacy counter\nY3C4 — [Daily] smelled something on the stove next door that belonged to childhood\nY3C5 — [Media] took notes at the game, listening to the crowd more than the commentary\nY3C6 — [Civic Perception] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C6 — [Neighborhood] dodged the running groups circling the lake and found a quiet bench near the pergola\nY3C6 — [Neighborhood] ran the numbers on staying put another year\nY3C8 — [Personal-Drive-Down-S] thought about whether the work still matters the way it used to\nY3C8 — [Background-Composure-Up-S] reorganized a closet and found something thought lost\nY3C9 — [Personal-Composure-Up-S] found a quiet minute at a small gallery and still riding the high from last night's win\nY3C9 — [Personal-Warmth-Up-S] felt unexpectedly nostalgic at the smell of rain on warm pavement\nY3C9 — [Civic Perception-Composure-Down-S] recognized the OARI van idling outside the corner store and knew better than to ask who they were waiting for near a clinic waiting room\nY3C9 — [Civic Perception-Openness-Down-S] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C10 — [Civic Perception-Openness-Up-S] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence\nY3C10 — [Neighborhood-Warmth-Up-S] helped someone carry groceries up the block\nY3C10 — [Neighborhood-Outabout-Up-S] felt a lift at Dario's Bar after the win\nY3C11 — [Daily-Composure-Up-S] slipped into the back pew at Foothill Baptist Tabernacle just to sit somewhere air-conditioned and quiet\nY3C12 — [Personal-Outabout-Down-S] stayed late at the newsroom, watching the city go dark through the window\nY3C12 — [Sports-Fandom-Up-S] checked the Civis Systems Field livestream just to see if the grass had been laid down yet near a cafe near the clinics\nY3C12 — [Daily-Composure-Up-S] felt a quiet tradeoff settle into place\nY3C12 — [Neighborhood-Outabout-Up-S] watched the morning shuttles roll along the waterfront into the Baylight District and timed their own walk to beat them\nY3C13 — [Neighborhood-Openness-Up-S] noticed three new pop-up restaurants on Telegraph and wondered how long any of them would last\nY3C13 — [Lifestyle-Openness-Down-S] read the first paragraph of something that disagreed with them and stopped\nY3C14 — [Neighborhood-Openness-Up-S] sat in the folding chairs at Postpartum Oakland Network longer than they meant to, listening\nY3C14 — [Neighborhood-Sociability-Up-M] met Juniper Walken for coffee at Shafter Street Coffee and lost track of the hour\nY3C14 — [Bond] Juniper Walken became a real friend, not just a colleague"
+ },
+ "page": [
+  {
+   "createdAt": "2026-11-27T00:19:56.936Z",
+   "type": "reflection",
+   "customId": "cp-POP-00161-c117-PRESS-graded-farrah-del-rio-20261126",
+   "content": "3/3 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-12-04T00:20:11.948Z",
+   "type": "reflection",
+   "customId": "cp-POP-00161-c118-PRESS-thu-hookhf",
+   "content": "Everything in Oakland is on hold, and no one owns the hold"
+  },
+  {
+   "createdAt": "2026-12-04T00:20:20.833Z",
+   "type": "reflection",
+   "customId": "cp-POP-00161-c118-PRESS-graded-farrah-del-rio-20261203",
+   "content": "3/3 — nothing fell short"
+  }
+ ],
+ "readError": null
+}

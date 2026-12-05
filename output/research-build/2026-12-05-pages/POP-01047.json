@@ -1,0 +1,41 @@
+{
+ "popid": "POP-01047",
+ "name": "Maria Conteras",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "High School Teacher",
+  "Neighborhood": "East Oakland",
+  "OrginCity": "Oakland",
+  "BirthYear": "2003",
+  "ageAt2042": 39,
+  "Gender": "female",
+  "MaritalStatus": "single",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00016",
+  "employerName": "Oakland City Schools",
+  "CitizenBio": "East Oakland high-school teacher. Entered canon via the C100 Cycle Pulse, quoted on what she wants her students to hold onto.",
+  "LifeHistory": "[Compressed: 11 entries | ? → ? | Dominant:Daily,PrevEvening,Sports | Archetype:Drifter | AsOf:c118]\nY3C5 — [Civic Perception] read the flyer about the Fruitvale Transit Hub delays and shook their head at the timeline\nY3C6 — [Neighborhood] watched the Anthropic shuttles roll into the Baylight District and wondered if the neighborhood was changing too fast\nY3C6 — [Personal] kept a small promise to themselves nobody else knew about\nY3C6 — [Daily] showed up to set up the chairs in the fellowship hall because if they didn't do it, no one would\nY3C8 — [Lifestyle-Openness-Up-S] listened to a style of music they'd always skipped, twice\nY3C8 — [Neighborhood-Composure-Down-S] navigated around a film crew blocking the sidewalk near the waterfront and rolled their eyes\nY3C8 — [Civic Perception-Composure-Down-S] stared at the Stabilization Fund application requirements until the numbers blurred together\nY3C9 — [Career] felt slightly more confident in their role\nY3C9 — [Background-Drive-Up-S] finally fixed the thing that had been broken for months\nY3C9 — [Daily-Family-Up-S] played a relative's voicemail twice before saving it again\nY3C10 — [Micro-Event-Composure-Down-S] drove the whole way home without remembering a single turn\nY3C10 — [Sports-Fandom-Up-S] a group of fans huddle under an awning debating last night's game, their voices rising above the sound of rain hitting the pavement\nY3C10 — [Daily-Outabout-Up-S] felt energy from seasonal change\nY3C11 — [Sports-Win] checked the Civis Systems Field livestream just to see if the grass had been laid down yet\nY3C12 — [Civic Perception-Composure-Down-S] recognized the OARI van idling outside the corner store and knew better than to ask who they were waiting for\nY3C12 — [Neighborhood-Composure-Down-S] walked past the afternoon line outside the Stabilization Fund disbursement office\nY3C13 — [Lifestyle-Openness-Down-S] took the same street home again and never once looked up\nY3C13 — [Sports-Fandom-Up-S] caught the recap at the counter this morning and stayed for the second retelling\nY3C13 — [Sports-Fandom-Up-S] stopped to watch the game replay on the bar tv, leaning against the counter\nY3C14 — [Neighborhood-Warmth-Up-S] passed the neighbors heading in to Masjid An-Nur Oakland for prayers"
+ },
+ "page": [
+  {
+   "createdAt": "2026-08-21T18:15:17.527Z",
+   "type": "reflection",
+   "customId": "cp-POP-01047-c104-PRESS",
+   "content": "I teach at the high school here, and what I've noticed is that we're doing our best with what we have, but it feels like the support systems for education in East Oakland just aren't keeping up with the needs of our students.\n\n---\n\nAs a high school teacher in East Oakland, I’ve noticed that while there’s a lot of talk about improving education stability, it feels like progress is slow and programs often get disrupted before they can really take root."
+  },
+  {
+   "createdAt": "2026-09-18T18:16:58.068Z",
+   "type": "reflection",
+   "customId": "cp-POP-01047-c107-PRESS",
+   "content": "I've seen that community programs in East Oakland are really making a difference, and it's great to see people like Marcus Whitfield founding initiatives that help our neighborhood."
+  }
+ ],
+ "readError": null
+}

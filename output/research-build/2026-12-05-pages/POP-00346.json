@@ -1,0 +1,59 @@
+{
+ "popid": "POP-00346",
+ "name": "Ingmar Jordan",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Spoken Word Poet",
+  "Neighborhood": "Uptown",
+  "OrginCity": "",
+  "BirthYear": "1995",
+  "ageAt2042": 47,
+  "Gender": "male",
+  "MaritalStatus": "divorced",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "SELF_EMPLOYED",
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 17 entries | ? → ? | Dominant:Neighborhood,Personal,Civic Perception | Archetype:Caretaker | Mods:family-minded | AsOf:c116]\nY3C5 — [Reputation] the block put UNDOCKED on and went quiet when the belt haul came up\nY3C5 — [Civic Perception] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C6 — [Neighborhood] waited thirty minutes for a table at a brunch spot because the out-of-town friends insisted on it\nY3C6 — [Daily] set up automatic transfers to the savings account and felt briefly like an adult\nY3C8 — [Friction] heard the rent talk on the block turn sharp\nY3C8 — [Daily-Family-Up-S] spent the evening sorting a box of things that used to be someone's\nY3C8 — [Neighborhood-Sociability-Up-S] waited thirty minutes for a table at a brunch spot because the out-of-town friends insisted on it\nY3C8 — [Personal-Openness-Up-S] saw a stranger laugh at their phone and invented the joke all the way home\nY3C9 — [Neighborhood-Outabout-Down-S] grumbled about the neighborhood over coffee\nY3C9 — [Neighborhood-Openness-Up-S] walked the perimeter of the Coliseum District Development and tried to picture what it would look like in five years\nY3C9 — [Personal-Warmth-Up-S] saw someone running for the bus make it, and felt weirdly invested\nY3C9 — [Neighborhood-Outabout-Up-S] caught themselves bragging a little about the neighborhood lately\nY3C9 — [Casino] the slip came back empty\nY3C10 — [Neighborhood-Outabout-Up-S] overheard a stranger asking the way to a new shop on the block and pointed them right to it\nY3C10 — [Neighborhood-Outabout-Up-S] felt quietly lucky to call Uptown home\nY3C10 — [Neighborhood-Outabout-Up-S] felt a lift at Pulse District after the win\nY3C10 — [Neighborhood-Sociability-Up-S] a flyer for a seniors lunch program flutters on a community bulletin board\nY3C11 — [Civic Perception-Openness-Up-S] attended a community feedback session for the Fruitvale Transit Hub Phase II and actually felt heard near a bar patio\nY3C12 — [Friction] noticed the corner had a different crowd after dark\nY3C12 — [Neighborhood-Outabout-Up-S] walked the gallery row, stopping at every lit window\nY3C13 — [PrevEvening-Outabout-Down-S] adjusted today's plans after last night's gridlock\nY3C13 — [Civic Perception-Openness-Down-S] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C14 — [FirstFriday-Sociability-Up-S] enjoyed the art walk atmosphere\nY3C14 — [Personal-Drive-Down-S] realized the week had passed without a single thing worth retelling\nY3C14 — [Sports-Fandom-Up-S] bought a new A's jersey and let the week's noise settle\nY3C14 — [Neighborhood-Sociability-Down-S] chose the self-checkout to skip the usual few words with the cashier\nY3C14 — [Neighborhood-Sociability-Down-M] crossed the street rather than pass Hector Navarro\nY3C14 — [Daily-Drive-Up-M] stayed after school with Nandini Rojas to finish the project due in the morning\nY3C14 — [TrustGuarded] had it out with Hector Navarro, and it did not settle"
+ },
+ "page": [
+  {
+   "createdAt": "2026-10-29T18:18:53.704Z",
+   "type": "reflection",
+   "customId": "cp-POP-00346-c113-PRESS",
+   "content": "I've lost on the UNDOCKED book, yeah, but to be honest, it's not really on my mind when I'm thinking about the neighborhood changes. I've been noticing the rent signs popping up and then disappearing just as fast, and the bars and galleries staying packed. It's like the neighborhood is always in flux. I don't know if my losses on the book have affected my views on the changes, I just feel like it's all part of the bigger picture of Uptown evolving."
+  },
+  {
+   "createdAt": "2026-11-04T19:19:23.204Z",
+   "type": "reflection",
+   "customId": "cp-POP-00346-c114-PRESS-wed-alegpf",
+   "content": "I don't know if my losses on the book have affected my views on the neighborhood changes."
+  },
+  {
+   "createdAt": "2026-11-05T19:18:29.533Z",
+   "type": "reflection",
+   "customId": "cp-POP-00346-c114-PRESS-thu-lhfhbd",
+   "content": "To be honest, I've lost on the UNDOCKED book, but it's not really on my mind when I'm thinking about the neighborhood changes. I've been noticing the rent signs popping up and then disappearing just as fast, and the bars and galleries staying packed."
+  },
+  {
+   "createdAt": "2026-11-06T19:21:22.187Z",
+   "type": "reflection",
+   "customId": "cp-POP-00346-c114-PRESS-fri-bafnjd",
+   "content": "To be honest, I've lost on the UNDOCKED book, but it's not really on my mind when I'm thinking about the neighborhood changes."
+  },
+  {
+   "createdAt": "2026-11-11T19:24:45.063Z",
+   "type": "reflection",
+   "customId": "cp-POP-00346-c115-PRESS-wed-hnkcni",
+   "content": "To be honest, I've lost on the UNDOCKED book, but it's not really on my mind when I'm thinking about the neighborhood changes."
+  }
+ ],
+ "readError": null
+}

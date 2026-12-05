@@ -1,0 +1,41 @@
+{
+ "popid": "POP-01061",
+ "name": "Celeste Moon",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "singer",
+  "Neighborhood": "KONO",
+  "OrginCity": "",
+  "BirthYear": "1988",
+  "ageAt2042": 54,
+  "Gender": "",
+  "MaritalStatus": "single",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "SELF_EMPLOYED",
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 12 entries | ? → ? | Dominant:Daily,Neighborhood,Civic Perception | Archetype:Drifter | AsOf:c116]\nY3C5 — [Neighborhood] haggled for a flat of bruised peaches at the Saturday market just to have a reason to talk to someone\nY3C5 — [Sports] hung the new Oaks banner in the window facing the street\nY3C5 — [Media] saved the Tribune clipping with their neighborhood in it — the good one near a mural-lined block\nY3C5 — [Money] the bad week cost more than the savings could hold — borrowed to cover it\nY3C6 — [Media] disagreed with a Tribune column out loud to an empty kitchen\nY3C6 — [PrevEvening] noticed neighbors being more watchful today\nY3C7 — [Civic Perception] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence near a studio doorway\nY3C7 — [Daily] coped with the colder winter evening\nY3C7 — [Personal] remembered a teacher who'd said one thing that stuck\nY3C8 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit\nY3C9 — [Lifestyle-Openness-Up-S] walked a different street home just to see it\nY3C9 — [Neighborhood-Composure-Up-S] watched the fog roll over the port cranes from their front window\nY3C9 — [Daily-Warmth-Up-S] organized the clothing drive donations and recognized a coat they had donated two years ago\nY3C10 — [Background-Openness-Up-S] felt the creative buzz of KONO's nightlife\nY3C10 — [Sports-Fandom-Up-S] the city buzzes with energy after the A's third straight win, fans wearing green and gold everywhere.\nY3C10 — [Sports-Fandom-Up-S] taped the A's season schedule inside the hall closet door near a gallery opening\nY3C10 — [Daily-Composure-Up-S] closed their eyes during the choir solo and actually felt the tension leave their shoulders\nY3C12 — [Civic Perception-Warmth-Up-S] helped a neighbor navigate the West Oakland Stabilization Fund portal because the interface was confusing\nY3C12 — [Neighborhood-Sociability-Up-S] a flyer for a seniors lunch program flutters on a community bulletin board\nY3C12 — [Sports-Fandom-Up-S] the city buzzes with energy after the A's third straight win, fans wearing green and gold everywhere.\nY3C13 — [Personal-Warmth-Down-S] kept score of every time their brother arrived late to dinner\nY3C13 — [Civic Perception-Warmth-Down-S] watched a neighbor fight the Stabilization Fund portal on a phone and kept what they knew to themselves\nY3C14 — [Daily-Warmth-Down-S] read a relative's good news and felt the small mean pinch before the gladness\nY3C14 — [Background-Composure-Up-S] unpacked a box that had stayed sealed since the last move\nY3C14 — [Daily-Outabout-Up-S] felt energy from seasonal change\nY3C14 — [Civic Perception-Composure-Down-S] recognized the OARI van idling outside the corner store and knew better than to ask who they were waiting for"
+ },
+ "page": [
+  {
+   "createdAt": "2026-09-09T18:15:53.182Z",
+   "type": "reflection",
+   "customId": "cp-POP-01061-c106-PRESS",
+   "content": "I haven't really thought about it, but I did hear Downtown was packed last night. That's all I know."
+  },
+  {
+   "createdAt": "2026-11-18T19:16:05.454Z",
+   "type": "reflection",
+   "customId": "cp-POP-01061-c116-PRESS-wed-ophfjg",
+   "content": "To be honest, I've noticed that around here, there's a lot of community spirit, people looking out for each other. I helped a neighbor with the West Oakland Stabilization Fund portal recently because it was really confusing for them. We also have a seniors lunch program flyer on our community board. It's nice to see that kind of activity. At the same time, housing feels like a big issue. I've seen newcomers moving in, like the person from Jack London who just settled in down the street. But there's also the lingering smell of smoke from that recent blaze, which is a harsh reminder of some of the challenges we're facing."
+  }
+ ],
+ "readError": null
+}

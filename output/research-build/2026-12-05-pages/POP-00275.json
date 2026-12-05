@@ -1,0 +1,41 @@
+{
+ "popid": "POP-00275",
+ "name": "Elijah Roberts",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Construction laborer",
+  "Neighborhood": "West Oakland",
+  "OrginCity": "",
+  "BirthYear": "1992",
+  "ageAt2042": 50,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00060",
+  "employerName": "Northgate Construction",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 23 entries | ? → ? | Dominant:Civic Perception,Strain,Holiday | Archetype:Connector | Mods:relentless,magnetic,curious,family-minded | AsOf:c115]\nY3C7 — [Neighborhood] noticed West Oakland's changing landscape\nY3C7 — [Neighborhood] navigated the stroller traffic on College Avenue and silently judged the parking jobs near a campus quad\nY3C8 — [Strain] the third late night this week, and the ceiling again at four\nY3C8 — [Career-Training] spent time sharpening a skill that might matter later\nY3C8 — [Neighborhood-Openness-Up-S] walked the perimeter of the Coliseum District Development and tried to picture what it would look like in five years\nY3C8 — [Media] saved the Tribune clipping with their neighborhood in it — the good one near a campus quad\nY3C9 — [Strain] worked through another weekend and called it fine\nY3C9 — [Media] caught the recap of last night's game at the counter and stayed for the second retelling\nY3C9 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit\nY3C9 — [Bond] Jude Hess became a real friend, not just a colleague\nY3C10 — [Maneuver-Climb] playing to climb — the house first\nY3C10 — [Strain] could not switch off, even at the table\nY3C10 — [Civic Perception-Composure-Up-S] saw an Oakland Alternative Response Initiative team de-escalate a situation quietly on the corner\nY3C10 — [Work] waited out the delays with everyone else on the platform\nY3C10 — [Personal-Integrity-Up-S] kept a small promise to themselves nobody else knew about\nY3C10 — [Personal-Composure-Up-S] found a quiet minute at a campus quad and the muffled thump of a car stereo playing last summer's hit\nY3C11 — [Strain] the third late night this week, and the ceiling again at four\nY3C11 — [Neighborhood-Outabout-Up-S] noticed the new streetlights went in before anyone had to ask\nY3C11 — [Civic Perception-Openness-Up-S] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence\nY3C11 — [Daily-Integrity-Up-S] put on their good suit for the Sunday service because some traditions still matter\nY3C12 — [Strain] worked through another weekend and called it fine\nY3C12 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit near a porch-lit block\nY3C12 — [Civic Perception-Sociability-Up-S] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C12 — [Sports-Fandom-Up-S] stopped to watch the game replay on the bar tv, leaning against the counter\nY3C12 — [PrevEvening-Composure-Down-S] stayed cautious after hearing last night felt tense\nY3C12 — [Money] an unplanned $7100 week — savings took the hit\nY3C13 — [Community-Sociability-Up-S] appreciated the local camaraderie\nY3C13 — [Strain] worked through another weekend and called it fine\nY3C13 — [Personal-Drive-Down-S] heard about the opening, thought about applying, and made dinner instead\nY3C13 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit\nY3C13 — [Civic Perception-Openness-Down-S] walked past the renderings for the Temescal Community Health Center and decided it would never look like that\nY3C14 — [Strain] worked through another weekend and called it fine\nY3C14 — [Civic Perception-Warmth-Up-S] helped a neighbor navigate the West Oakland Stabilization Fund portal because the interface was confusing\nY3C14 — [Daily-Family-Up-S] cooked an old family recipe from memory, mostly getting it right\nY3C14 — [Personal-Composure-Up-S] found a quiet minute at Blue Lantern Bar and felt the season starting to turn\nY3C14 — [Daily-Drive-Up-M] ran drills with Jaylen Cloak at Keane Auxiliary Flag Football League until the coach sent everyone home\nY3C14 — [Neighborhood-Warmth-Up-M] stopped by Calvin Mwangi's place and stayed longer than planned\nY3C14 — [Daily-Family-Up-M] played catch with Jaylen Cloak until it got too dark to see the ball"
+ },
+ "page": [
+  {
+   "createdAt": "2026-07-12T12:30:16.136Z",
+   "type": "reflection",
+   "customId": "cp-POP-00275-c101-morning",
+   "content": "Man, soon as that last nail's hammered and my tools are put away, I beeline for that little bench by the train tracks on Peralta. Not the fancy part—the one where the concrete's cracked and the graffiti's half-peeled. Sit there with my knees wide, let the trains shake through me, watch the kids from the neighborhood dart across like they own the place. Smell that mix of diesel and somebody's grandma cooking greens two blocks over. That's where the day finally drains out my shoulders."
+  },
+  {
+   "createdAt": "2026-10-21T12:30:25.240Z",
+   "type": "reflection",
+   "customId": "cp-POP-00275-c112-morning",
+   "content": "That little dent in my thermos lid, the one I’ve been meaning to fix for a month — it whistled when I poured my coffee this morning. Just a tiny, high note, like a bird that got lost in the kitchen. Annoyed me at first, made me stop and listen to it instead of rushing out the door. But it kind of held me there for a second, that little flaw, the leaky thing I keep meaning to patch up. Made me think about how I’m the same way — a little worn, but still pouring out something useful."
+  }
+ ],
+ "readError": null
+}

@@ -1,0 +1,39 @@
+{
+ "popid": "POP-00980",
+ "name": "Karim Avery",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Security Guard",
+  "Neighborhood": "Fruitvale",
+  "OrginCity": "",
+  "BirthYear": "2024",
+  "ageAt2042": 18,
+  "Gender": "male",
+  "MaritalStatus": "single",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [
+   "POP-00728"
+  ],
+  "parentNames": [
+   "DeShawn Avery"
+  ],
+  "EmployerBizId": "BIZ-00033",
+  "employerName": "Jack London Square Markets",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 18 entries | ? → ? | Dominant:Civic Perception,Neighborhood,Strain | Archetype:Drifter | AsOf:c116]\nY3C7 — [Daily] saw a new name go up on a mailbox and an old one come down\nY3C7 — [Civic Perception] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C7 — [Strain] borrowed against next month to close this one\nY3C8 — [Money] defaulted on the debts — the savings are gone and the record carries it\nY3C9 — [Maneuver-Hold] settling — the house first\nY3C9 — [Career] grabbed something near the station on a break\nY3C9 — [Cultural] put a first show up in a campus hallway and stood near it all afternoon\nY3C9 — [Neighborhood-Sociability-Up-S] haggled for a flat of bruised peaches at the Saturday market just to have a reason to talk to someone\nY3C9 — [Neighborhood-Outabout-Up-S] noticed the new streetlights went in before anyone had to ask\nY3C9 — [Neighborhood-Outabout-Up-S] watched the morning shuttles roll along the waterfront into the Baylight District and timed their own walk to beat them\nY3C10 — [Personal-Warmth-Up-S] felt unexpectedly nostalgic at the smell of rain on warm pavement\nY3C10 — [Daily-Sociability-Up-S] drove the church van for the senior trip and listened to three hours of unfiltered neighborhood gossip\nY3C11 — [Community] joined three clubs at the fair and kept one\nY3C11 — [Sports-Fandom-Up-S] the city buzzes with energy after the A's third straight win, fans wearing green and gold everywhere.\nY3C11 — [Undocked-Audience] went quiet with the rest of the room when a pilot fired on another ship for the first time, because everyone knew the board would count it\nY3C12 — [Neighborhood-Outabout-Up-S] enjoyed Fruitvale's community atmosphere\nY3C12 — [Career] grabbed lunch from a local taqueria\nY3C12 — [Neighborhood-Composure-Down-S] noticed a familiar face missing from the morning routine\nY3C12 — [Sports-Fandom-Up-S] bought a new A's jersey and the hum of a bassline from a passing car near the station plaza\nY3C12 — [Neighborhood-Outabout-Up-S] watched the morning shuttles roll along the waterfront into the Baylight District and timed their own walk to beat them\nY3C13 — [Education-Composure-Up-S] was recognized at Fruitvale Transit Corridor Mutual Aid\nY3C13 — [Civic Perception-Openness-Down-S] read the flyer about the Fruitvale Transit Hub delays and shook their head at the timeline\nY3C13 — [Civic Perception-Sociability-Down-S] saw the sign-up sheet for the recreation center clean-up and walked past it a second time\nY3C13 — [PrevEvening-Composure-Down-S] noticed neighbors being more watchful today\nY3C14 — [Personal-Integrity-Down-S] nodded when the boss praised a report a coworker had finished\nY3C14 — [Personal-Sociability-Down-S] heard laughter from the next table and felt it as something that happens to other people"
+ },
+ "page": [
+  {
+   "createdAt": "2026-11-20T19:15:34.396Z",
+   "type": "reflection",
+   "customId": "cp-POP-00980-c116-PRESS-fri-oddblf",
+   "content": "I see the pressure before it even gets to the kitchen. The markets are the first stop for a lot of folks coming off the shuttle or the BART — they're grabbing coffee, grabbing something quick, and they're already running late or already tired. The kitchen workers, they're inside, they're focused on the tickets, the heat, the rush. But I'm out front, watching who's waiting, who's checking their phone for the third time, who's arguing with a vendor over a dollar. That's the neighborhood's pressure — it's not just about the work, it's about the whole day stacking up on you before you even clock in. And when I walk through Jack London after my shift, I see the same faces at the taquerias and the same tired eyes. The kitchen folks see the plates, I see the people carrying the weight that brought them to those plates."
+  }
+ ],
+ "readError": null
+}

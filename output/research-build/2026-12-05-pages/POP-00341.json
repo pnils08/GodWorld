@@ -1,0 +1,47 @@
+{
+ "popid": "POP-00341",
+ "name": "Emilia Wurford",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Tea House Owner",
+  "Neighborhood": "Chinatown",
+  "OrginCity": "",
+  "BirthYear": "1970",
+  "ageAt2042": 72,
+  "Gender": "female",
+  "MaritalStatus": "widowed",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "1",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "SELF_EMPLOYED",
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 18 entries | ? → ? | Dominant:Daily,Civic Perception,Neighborhood | Archetype:Striver | Mods:driven,family-minded | AsOf:c116]\nY3C7 — [Neighborhood] stepped over a puddle reflecting the Tribune Tower neon and thought about taking a picture\nY3C7 — [Daily] paid a bill early just because the option existed\nY3C7 — [Work] drank the free cold brew in the company kitchen and felt completely disconnected from the neighborhood outside\nY3C8 — [Daily-Warmth-Up-S] set two cups out by habit and let the second one stay\nY3C8 — [Neighborhood-Sociability-Up-S] argued about the best tamale cart on International Boulevard and refused to back down\nY3C8 — [Neighborhood-Sociability-Up-S] a flyer for a seniors lunch program flutters on a community bulletin board near a herb shop\nY3C8 — [Personal-Drive-Up-S] noticed younger people asking them for advice now\nY3C8 — [Money] the last debt cleared — the ledger finally reads clean\nY3C9 — [Civic Perception-Outabout-Up-S] took the long way home just to check the Baylight fence line's progress near a lantern-lit storefront\nY3C9 — [Daily-Composure-Up-S] closed their eyes during the choir solo and actually felt the tension leave their shoulders\nY3C10 — [Neighborhood-Sociability-Up-S] waved at the regulars on the usual route, all present and accounted for\nY3C10 — [Neighborhood-Sociability-Up-S] a flyer for a seniors lunch program flutters on a community bulletin board\nY3C11 — [Civic Perception-Composure-Up-S] saw an Oakland Alternative Response Initiative team de-escalate a situation quietly on the corner near a small bakery line\nY3C11 — [Media] disagreed with a Tribune column out loud to an empty kitchen\nY3C11 — [Sports-Fandom-Up-S] the chatter at the corner store turns to the A's recent win and the Oaks' pre-season frustrations\nY3C11 — [Neighborhood-Sociability-Up-S] attended a small local gathering and stayed later than planned\nY3C12 — [Media] disagreed with a Tribune column out loud to an empty kitchen\nY3C12 — [Neighborhood-Openness-Up-S] spent the afternoon at the Oakland Asian Cultural Center before dinner\nY3C12 — [Civic Perception-Openness-Up-S] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence\nY3C12 — [Bond] Hal Richmond became a real friend, not just a colleague\nY3C13 — [Daily-Sociability-Down-S] left by the side aisle during the last hymn to miss the talk in the parking lot near a family-run counter\nY3C13 — [Daily-Sociability-Up-S] stayed thirty minutes after the service just catching up in the parking lot\nY3C14 — [Neighborhood-Warmth-Up-M] split a plate with Hal Richmond at Foundry Climb & Cafe and argued over the bill\nY3C14 — [Personal-Drive-Down-S] heard about the opening, thought about applying, and made dinner instead\nY3C14 — [Personal-Drive-Down-S] closed the drawer of half-started projects without looking inside\nY3C14 — [Daily-Family-Up-M] played catch with Hal Richmond until it got too dark to see the ball\nY3C14 — [Daily-Drive-Up-M] stayed after school with Hal Richmond to finish the project due in the morning\nY3C14 — [Neighborhood-Warmth-Up-M] stopped by Abraham Wright's place and stayed longer than planned\nY3C14 — [Daily-Fandom-Up-M] took Marisio Curazo to the game and explained the infield fly rule twice"
+ },
+ "page": [
+  {
+   "createdAt": "2026-08-02T17:30:16.572Z",
+   "type": "reflection",
+   "customId": "cp-POP-00341-c102-midday",
+   "content": "Hal... that old historian. We've known each other since the early days, back when Abe first introduced us at that dim sum place on 8th. He's a good man, always scribbling in that notebook of his like the world's stories might disappear overnight. But honestly? Sometimes I think he sees Chinatown more as an exhibit than a living place. Still, when he sits at my counter drinking tea, for a moment he listens—really listens—to the neighborhood's pulse. That's worth something."
+  },
+  {
+   "createdAt": "2026-08-10T22:00:37.778Z",
+   "type": "reflection",
+   "customId": "cp-POP-00341-c103-CONVO",
+   "content": "Hal Richmond! Still scribbling away in that battered old notebook of yours, I see. (chuckles) Did you ever get around to finishing that article about the old dim sum places on 8th? Abe would've loved to read that.\n(leaning against the tea counter with a nostalgic sigh) That he did. You know, I still use his method for brewing oolong - three rinses before the first steep. (glancing at the steeping tea behind you) Say, you look like you could use a proper cup yourself. Too much time hunched over those notes, not enough time sitting.\n(pouring tea with practiced hands) Exactly. (passes him a cup) You historians sometimes forget to let things steep, Hal. Chinatown's more than just dates and menus - it's morning voices in the park, the clatter of mahjong tiles, my granddaughter's laughter echoing through these streets. (smiles gently) Tea's ready - let it tell its story."
+  },
+  {
+   "createdAt": "2026-09-08T22:00:48.429Z",
+   "type": "reflection",
+   "customId": "cp-POP-00341-c106-CONVO",
+   "content": "(laughing while pouring him a cup of oolong) \"You're one to talk about sleep, Hal Richmond. Look at those dark circles - still chasing deadlines like you're thirty?\" *pushes the cup across the counter* \"That shipyard piece... God, Marisio and I stayed up arguing about it till sunrise.\"\n(leaning on the counter, fingers tracing a worn groove in the wood) \"Miss the ink stains more than you'd think. But this...\" *gestures to the steaming teapots* \"This keeps my hands busy now. Though I swear Abe's ghost still scolds me when I skip meals working inventory.\"\n(smoothing the spreadsheet with a wry smile) \"Ledgers are kinder than editors, Hal. And the silence... it's something else, isn't it? No phones ringing off the hook, just the clink of cups and the rumble of the Kaiser cart outside.\" *pours more tea* \"Though I still jump when the teapot whistles - sounds just like that old intercom.\""
+  }
+ ],
+ "readError": null
+}

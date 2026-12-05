@@ -1,0 +1,47 @@
+{
+ "popid": "POP-00537",
+ "name": "Marin Tao",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Musician",
+  "Neighborhood": "Chinatown",
+  "OrginCity": "",
+  "BirthYear": "2009",
+  "ageAt2042": 33,
+  "Gender": "female",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00015",
+  "employerName": "Oakland Hospital",
+  "CitizenBio": null,
+  "LifeHistory": "Y3C10 — [CareerState] industry=creative|employer=small|level=1|tenure=1|income=low|careerMod=0.92|lastT=0|skill=general:0.21,craft:0.02|bizId=BIZ-00015|Updated:c114\n[Compressed: 12 entries | ? → ? | Dominant:Personal,Daily,Money | Archetype:Drifter | AsOf:c116]\nY3C3 — [Civic Perception] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C5 — [Neighborhood] stepped over a puddle reflecting the Tribune Tower neon and thought about taking a picture near a family-run counter\nY3C5 — [Daily] rode it out together at home when the crisis_response hit the block\nY3C5 — [Reputation] got recognized at the corner store from a Tribune story and pretended to mind\nY3C5 — [Daily] felt the city's pace pulling them forward\nY3C6 — [Civic Perception] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C6 — [Daily] moved cautiously due to fog\nY3C6 — [Daily] kept running into Shawn Wright this week — the neighborhood kind of coincidence\nY3C7 — [Neighborhood] noticed another new spot opening up in Chinatown\nY3C8 — [Civic Perception-Composure-Up-S] saw an Oakland Alternative Response Initiative team de-escalate a situation quietly on the corner\nY3C9 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit\nY3C9 — [Neighborhood-Composure-Up-S] dodged the running groups circling the lake and found a quiet bench near the pergola\nY3C9 — [Daily-Warmth-Up-S] found a forgotten photograph tucked in a book and sat with it a while\nY3C10 — [Career] felt subtle workplace tension due to city happenings\nY3C10 — [Personal-Warmth-Up-S] saw someone running for the bus make it, and felt weirdly invested\nY3C10 — [Neighborhood-Outabout-Up-S] felt quietly lucky to call Chinatown home\nY3C10 — [Neighborhood-Sociability-Up-S] squeezed past three-generation tables at Eight Treasures Dim Sum House\nY3C11 — [Personal-Openness-Up-S] saw a stranger laugh at their phone and invented the joke all the way home\nY3C12 — [Sports-Fandom-Up-S] the crack of a bat echoes from a nearby screen, drawing a small crowd of pedestrians to pause near the market street\nY3C12 — [PrevEvening-Composure-Down-S] noticed neighbors being more watchful today\nY3C13 — [Civic Perception-Openness-Down-S] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C14 — [Daily-Family-Up-M] played catch with Soria Herrin until it got too dark to see the ball\nY3C14 — [Background-Outabout-Down-S] let the tickets go unused on the counter and did not offer them to anyone\nY3C14 — [Sports-Loss] memorized the starting five for the Oaks and tested themselves on the BART ride home"
+ },
+ "page": [
+  {
+   "createdAt": "2026-09-25T18:18:37.322Z",
+   "type": "reflection",
+   "customId": "cp-POP-00537-c108-PRESS",
+   "content": "Honestly, I don't think about it that much. I'm just doing my thing, playing music, and trying to make a living. If people are talking about me, that's cool, but it's not something I focus on. I'm just trying to be true to myself and my art."
+  },
+  {
+   "createdAt": "2026-10-23T18:17:28.005Z",
+   "type": "reflection",
+   "customId": "cp-POP-00537-c112-PRESS",
+   "content": "To be honest, I haven't really thought about Lena Cross or Piedmont Ave that much. I'm pretty focused on my own music scene here in Chinatown. I've noticed some new faces around, probably from the Winter Lights festival, but I don't really know what's going on elsewhere."
+  },
+  {
+   "createdAt": "2026-11-27T19:15:48.083Z",
+   "type": "reflection",
+   "customId": "cp-POP-00537-c117-PRESS-fri-cffogn",
+   "content": "Honestly? The night it first happened, I didn’t even realize it was happening at first. I was just playing, eyes half-closed, feeling the room like I always do. Then I looked up and there were people standing still — not walking through, not chatting, just *stopped*. That’s the moment, you know? The silence between songs gets heavier, and you feel this little electric thing in the air. It’s not loud. It’s like the whole room takes a breath together.\n\nBut holding onto it? That’s the trick. Attention is a wave — it can wash right over you if you let it. I don’t chase it. I just keep playing what I was playing, keep being honest with the sound, and I look at the people like they’re the reason I’m there, not the other way around. If you start performing *for* the attention, you lose it. So I hold the room by not grabbing it. I just keep the groove warm, keep the door open, and let them stay if they want to. That’s all I can do."
+  }
+ ],
+ "readError": null
+}

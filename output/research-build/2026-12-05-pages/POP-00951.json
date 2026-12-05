@@ -1,0 +1,35 @@
+{
+ "popid": "POP-00951",
+ "name": "Niani Oakley",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Plumber",
+  "Neighborhood": "Chinatown",
+  "OrginCity": "Oakland",
+  "BirthYear": "2011",
+  "ageAt2042": 31,
+  "Gender": "female",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "2",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "UNTRACKED",
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 11 entries | ? → ? | Dominant:Sports,Money,Daily | Archetype:Drifter | AsOf:c116]\nY3C2 — [Media] saved the Tribune clipping with their neighborhood in it — the good one\nY3C3 — [Sports] argued with a stranger about the Oaks bullpen depth and ended up buying them a beer\nY3C4 — [Neighborhood] waited thirty minutes for a table at a brunch spot because the out-of-town friends insisted on it\nY3C4 — [Personal] wondered when exactly they became the adult in the room\nY3C5 — [Daily] caught their partner humming the song they'd had stuck all day\nY3C5 — [Daily] noticed strangers actually holding doors and making eye contact today\nY3C6 — [PrevEvening] stayed cautious after hearing last night felt tense\nY3C6 — [Civic Perception] recognized the OARI van idling outside the corner store and knew better than to ask who they were waiting for\nY3C7 — [Media] read the Tribune's front page twice — once for the news, once to see who was in it\nY3C7 — [Personal] said no to something and felt the shape of who they are in it\nY3C8 — [Media] caught the recap of last night's game at the counter and stayed for the second retelling\nY3C9 — [Neighborhood-Sociability-Up-S] traded produce over a fence and came out ahead\nY3C10 — [Daily-Integrity-Up-S] showed up to set up the chairs in the fellowship hall because if they didn't do it, no one would\nY3C10 — [Personal-Warmth-Up-S] heard a kid explain something to a parent with total authority and grinned\nY3C10 — [Daily-Warmth-Up-S] carried three boxes of canned goods from the pantry truck and felt it in their lower back\nY3C10 — [Money] the last debt cleared — the ledger finally reads clean\nY3C11 — [Background-Composure-Up-S] had a quiet moment at home\nY3C12 — [Work] badged into the Baylight office early and tried not to think about the protestors from last month near a lantern-lit storefront\nY3C12 — [Civic Perception-Outabout-Up-S] took the long way home just to check the Baylight fence line's progress\nY3C12 — [Sports-Fandom-Up-S] watched the finish from a packed bar and walked home in a crowd that didn't want to disperse\nY3C13 — [Daily-Family-Up-S] found a school drawing folded in a jacket pocket and kept it\nY3C14 — [Lifestyle-Openness-Down-S] told the table that things were better the old way and did not take questions\nY3C14 — [Personal-Integrity-Down-S] rounded the story up in their own favor and watched it land"
+ },
+ "page": [
+  {
+   "createdAt": "2026-10-12T18:16:30.763Z",
+   "type": "reflection",
+   "customId": "cp-POP-00951-c111-PRESS",
+   "content": "Most folks around here, if it's not an emergency but they need more than home remedies, they'll head over to the community clinic on 8th Street. It's close, and they know how to handle the usual stuff without making a big deal out of it."
+  }
+ ],
+ "readError": null
+}

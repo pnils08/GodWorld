@@ -1,0 +1,41 @@
+{
+ "popid": "POP-00670",
+ "name": "Drew Lemon",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Housing Authority Inspector",
+  "Neighborhood": "Downtown",
+  "OrginCity": "",
+  "BirthYear": "1979",
+  "ageAt2042": 63,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "3",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00034",
+  "employerName": "Oakland Housing Authority",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 13 entries | ? → ? | Dominant:Neighborhood,Civic Perception,Daily | Archetype:Striver | Mods:driven,family-minded | AsOf:c116]\nY3C4 — [Daily] swapped stories with DeShawn Mendoza while the line at the corner store crawled\nY3C5 — [Civic Perception] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C5 — [Faith] joined the Epiphany observance at Telegraph Presbyterian Fellowship\nY3C5 — [Neighborhood] heard the freight trains clanking near the Port and timed their breathing to the rhythm\nY3C5 — [Neighborhood] noticed the new streetlights went in before anyone had to ask\nY3C6 — [Civic Perception] someone tapes a flyer for the transit hub meeting to a lamppost\nY3C7 — [Neighborhood] watched the ferry cut across the bay at sunset and felt lucky to live this close to the water\nY3C7 — [Neighborhood] passed the civic offices on routine business near City Hall steps\nY3C8 — [Background-Composure-Up-S] enjoyed a calm, uneventful day\nY3C8 — [Neighborhood-Outabout-Up-S] stepped over a puddle reflecting the Tribune Tower neon and thought about taking a picture\nY3C8 — [Daily-Family-Up-S] caught their partner humming the song they'd had stuck all day\nY3C8 — [PrevEvening-Outabout-Up-S] a DJ spins records at a crowded bar near Broadway, the bassline thumping through the foggy night\nY3C9 — [Friction] noticed the corner had a different crowd after dark\nY3C9 — [Neighborhood-Outabout-Up-S] stepped over a puddle reflecting the Tribune Tower neon and thought about taking a picture\nY3C10 — [Daily-Family-Up-S] wrote half a letter to family, then decided to call instead\nY3C10 — [Personal-Composure-Down-S] didn't recognize themselves in an old photograph at first glance\nY3C11 — [Neighborhood-Outabout-Up-S] passed through the civic center area\nY3C11 — [Neighborhood-Composure-Down-S] counted the register twice before closing up, just in case\nY3C12 — [Personal-Composure-Up-S] felt quietly proud of how they handled something small\nY3C12 — [Personal-Drive-Down-S] realized the week had passed without a single thing worth retelling\nY3C13 — [Personal-Integrity-Down-S] promised to return the borrowed tool and left it in the drawer another month\nY3C13 — [PrevEvening-Outabout-Down-S] adjusted today's plans after last night's gridlock\nY3C13 — [Faith-Warmth-Up-S] stopped by a community program run out of Telegraph Presbyterian Fellowship\nY3C13 — [Civic Perception-Openness-Down-S] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots"
+ },
+ "page": [
+  {
+   "createdAt": "2026-08-31T18:15:22.023Z",
+   "type": "reflection",
+   "customId": "cp-POP-00670-c105-PRESS",
+   "content": "When the seasons shift, I notice it in my joints first—makes climbing those apartment staircases tougher. But you learn to pace yourself, layer up before inspections, keep the thermos full.\n\n---\n\nThis past winter hit my joints harder than usual - all those damp mornings inspecting walk-ups in the cold. But you adapt - I started doing my stretches right there on-site between buildings, kept moving. Downtown's got its challenges, but we find ways."
+  },
+  {
+   "createdAt": "2026-10-23T18:15:33.607Z",
+   "type": "reflection",
+   "customId": "cp-POP-00670-c112-PRESS",
+   "content": "I see Devon and Andre most mornings when I grab coffee before inspections. Devon's always moving fast behind that counter, wiping down the same spots over and over, and he still finds time to nod at me. Andre, he's back in the kitchen at Miso Metro, and I can hear the sizzle from the sidewalk. Their days are long and hot, and they don't get much credit, but they keep this neighborhood fed. That's real work."
+  }
+ ],
+ "readError": null
+}

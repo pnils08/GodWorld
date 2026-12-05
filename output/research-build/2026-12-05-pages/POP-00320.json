@@ -1,0 +1,59 @@
+{
+ "popid": "POP-00320",
+ "name": "Cee Lee",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Autonomous Systems Engineer",
+  "Neighborhood": "Lake Merritt",
+  "OrginCity": "",
+  "BirthYear": "1980",
+  "ageAt2042": 62,
+  "Gender": "male",
+  "MaritalStatus": "single",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "UNTRACKED",
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 9 entries | ? → ? | Dominant:Daily,Compressed,Money | Archetype:Striver | Mods:driven,warm,family-minded | AsOf:c116]\nY3C2 — [Reputation] wondered what it would take to sit that chair for one episode\nY3C2 — [Civic Perception] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever. near a bench near the water\nY3C3 — [Daily] saw someone familiar at a front porch, exchanged a few words\nY3C3 — [Personal] realized the week had passed without a single thing worth retelling\nY3C3 — [Lifestyle] looked up how something works and came away more amazed, not less near a bench near the water\nY3C3 — [Neighborhood] navigated around a film crew blocking the sidewalk near the waterfront and rolled their eyes\nY3C5 — [Personal] re-read an old journal page and didn't recognize the handwriting mood\nY3C5 — [Civic Perception] attended a community feedback session for the Fruitvale Transit Hub Phase II and actually felt heard near a bench near the water\nY3C5 — [PrevEvening] heard about Dimond Neighborhood Stabilization Panel over in Dimond last night\nY3C6 — [Micro-Event] noticed the calendar squares all look alike lately, and couldn't decide if that's peace\nY3C7 — [Sports] picked a favorite Oak before the team had even settled its rotation\nY3C7 — [Daily] swapped stories with a neighbor about the lakeshore unitarian universalist fellowship: seniors lunch program marks milestone\nY3C8 — [Background-Composure-Up-S] unpacked a box that had stayed sealed since the last move\nY3C8 — [Daily-Warmth-Up-S] carried three boxes of canned goods from the pantry truck and felt it in their lower back\nY3C8 — [Background-Composure-Up-S] had a quiet moment at home\nY3C8 — [Daily-Sociability-Up-S] drove the church van for the senior trip and listened to three hours of unfiltered neighborhood gossip\nC113 — [Health] dealt with a seasonal health concern\nY3C9 — [Lifestyle-Openness-Up-S] tried a new recipe that mostly worked\nY3C10 — [Civic Perception-Composure-Down-S] recognized the OARI van idling outside the corner store and knew better than to ask who they were waiting for\nY3C11 — [Maneuver-Climb] playing to climb — the house first\nY3C13 — [Education-Drive-Up-S] spent time learning new skills informally\nY3C13 — [Background-Composure-Up-S] reorganized a closet and found something thought lost\nY3C13 — [Personal-Composure-Down-S] didn't recognize themselves in an old photograph at first glance\nY3C13 — [Daily-Family-Up-S] wrote half a letter to family, then decided to call instead\nY3C14 — [FirstFriday-Sociability-Up-S] wandered through open studios\nY3C14 — [Neighborhood-Sociability-Down-S] let the phone ring out, watched it stop, and felt the room go quiet"
+ },
+ "page": [
+  {
+   "createdAt": "2026-06-23T00:30:11.688Z",
+   "type": "reflection",
+   "customId": "cp-POP-00320-c99-evening",
+   "content": "The All Saints observance still lingers in my mind—the candles, the quiet hum of prayer. I keep thinking about how fast this year has gone, how much older the kids look every time I see them. Mags mentioned the A’s game this weekend, but I’m not sure I have the energy for crowds anymore. The lake was restless today, wind chopping up the water, and I couldn’t shake the feeling that something’s shifting, but I don’t know what. Maybe just the season. Maybe more."
+  },
+  {
+   "createdAt": "2026-08-05T02:30:18.127Z",
+   "type": "reflection",
+   "customId": "cp-POP-00320-c102-night",
+   "content": "That dream from last night still clings—something about my mother’s old house, but the rooms kept shifting. I don’t know why it unsettled me so much. Fixed the garage door sensor today, finally, after putting it off for months. Felt good to solve something tangible. But now, in the quiet, I keep circling back to how time feels like it’s slipping, like I’m always just catching up."
+  },
+  {
+   "createdAt": "2026-09-30T02:30:21.324Z",
+   "type": "reflection",
+   "customId": "cp-POP-00320-c109-night",
+   "content": "Honestly? I’m tired. Not the kind sleep fixes—the kind that makes you wonder if all the moving parts you’ve built are just noise. The garage sensor was easy; people aren’t. The kids are growing, the year’s vanishing, and I keep thinking about my mother’s shifting house in that dream—like I’m losing the map to something. Maybe I just miss having someone to hand the wrench to when my hands are full."
+  },
+  {
+   "createdAt": "2026-10-28T18:17:07.868Z",
+   "type": "reflection",
+   "customId": "cp-POP-00320-c113-PRESS",
+   "content": "Three clear days helps, I won't lie. The cold stretch had me moving slower than I like—that kind of tired that sits in your bones. But 'lifted'? I'd say paused. Seasonal stuff like this, it lingers in the background. I'm out walking the lake path again, getting back to normal, but I'm not foolish enough to think it's gone for good. You learn to live with the ebb and flow of it."
+  },
+  {
+   "createdAt": "2026-11-03T19:17:07.765Z",
+   "type": "reflection",
+   "customId": "cp-POP-00320-c114-PRESS-tue-apekke",
+   "content": "I've seen Elle Lilo move into a place of their own in Jack London. It made me think about when I finally got my own place in Lake Merritt. It's a big step, you know? I was dealing with some health stuff around that time too, so I feel for them. I'm just glad I could get back on track and enjoy the lake path again."
+  }
+ ],
+ "readError": null
+}

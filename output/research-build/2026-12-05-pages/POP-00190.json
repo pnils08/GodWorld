@@ -1,0 +1,53 @@
+{
+ "popid": "POP-00190",
+ "name": "Jackson Sift",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Ex-Offender Reentry Counselor",
+  "Neighborhood": "West Oakland",
+  "OrginCity": "",
+  "BirthYear": "1995",
+  "ageAt2042": 47,
+  "Gender": "male",
+  "MaritalStatus": "single",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00034",
+  "employerName": "Oakland Housing Authority",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 10 entries | ? → ? | Dominant:Neighborhood,Civic Perception,Compressed | Archetype:Connector | Mods:driven,magnetic,warm,curious,steady,family-minded | AsOf:c115]\nY3C4 — [Neighborhood] grabbed coffee from the cart outside Kaiser Permanente Oakland before the morning rush hit\nY3C5 — [Background] noticed minor shifts in everyday neighborhood flow\nY3C5 — [Civic Perception] counted cranes on the skyline from the bus stop and got a different number than yesterday\nY3C5 — [PrevEvening] heard about Temescal Holiday Market over in Temescal last night\nY3C5 — [Lifestyle] looked up how something works and came away more amazed, not less\nY3C5 — [Daily] carried three boxes of canned goods from the pantry truck and felt it in their lower back\nC110 — [Health] dealt with a seasonal health concern\nY3C6 — [Reputation] came back down and the week was still the flight\nY3C6 — [Reputation] was already running the next night in their head before they docked\nY3C6 — [Personal] cheered the dishwasher like he had already made the paper\nY3C6 — [Personal] got into it over whether Jumper froze or just refused to take the cheap shot near a new-construction corner\nY3C7 — [Lifestyle] tried a new recipe that mostly worked near a local pop-up\nY3C8 — [Sports-Fandom-Up-S] framed an old ticket stub that had finally earned its frame\nY3C8 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit\nY3C9 — [Neighborhood-Sociability-Up-S] recognized a face from years ago across the street\nY3C10 — [Daily-Sociability-Up-S] stayed thirty minutes after the service just catching up in the parking lot\nY3C11 — [Education] explored local history and development topics\nY3C11 — [Daily-Integrity-Up-S] put on their good suit for the Sunday service because some traditions still matter\nY3C11 — [Neighborhood-Composure-Up-S] watched the fog roll over the port cranes from their front window\nY3C11 — [Neighborhood-Outabout-Up-S] walked the Mandela Parkway median under the trees and took the long way home\nY3C12 — [Household] noticed construction dust on the windowsill\nY3C12 — [Sports-Fandom-Up-S] the city buzzes with energy after the A's third straight win, fans wearing green and gold everywhere.\nY3C12 — [Lifestyle-Outabout-Up-S] checked out a new shop that just opened nearby near a porch-lit block\nY3C13 — [LifeEvent-Promotion-Up-S] Got the shift at Oakland Housing Authority everyone wants, and nobody argued.\nY3C13 — [Lifestyle-Outabout-Up-S] browsed a busy weekend market in West Oakland\nY3C14 — [FirstFriday-Sociability-Up-S] ran into half the block at the art walk and came home hoarse\nY3C14 — [Civic Perception-Outabout-Up-S] the West Oakland Stabilization Fund is bringing new life to the neighborhood, with bustling storefronts and hopeful conversations.\nY3C14 — [Neighborhood-Warmth-Up-M] split a plate with Elio Perez at Railhead Coffee Roasters and argued over the bill\nY3C14 — [Daily-Drive-Up-M] ran drills with Celeste Tran at Keane Auxiliary Flag Football League until the coach sent everyone home"
+ },
+ "page": [
+  {
+   "createdAt": "2026-07-22T23:40:12.682Z",
+   "type": "reflection",
+   "customId": "cp-POP-00190-c103-evening",
+   "content": "Elias...man, that's complicated. We used to be tight when I was coming up—he saw something in me when no one else did. But ever since he started Civis Systems, it's like we're living in different worlds. I respect his hustle, but sometimes I wonder if he even sees the people he's stepping over to get where he's going. Still, when we do cross paths, there's that old warmth—but it's buried under layers now."
+  },
+  {
+   "createdAt": "2026-07-24T22:00:42.913Z",
+   "type": "reflection",
+   "customId": "cp-POP-00190-c102-CONVO",
+   "content": "*laughing while doing a little two-step* Oh you know I keep 'em polished just in case! Been good though, busy with the reentry program - had three new guys come through this week who really wanna turn things around. How's that beautiful wife of yours?\n*leaning against the fence, voice dropping a little* Man...I been meaning to reach out to Simone. Things got complicated after her brother got locked up again. You know how it is - sometimes the work hits too close to home. But yeah, maybe it's time.\n*clapping you on the shoulder* That's why I keep you around, man - always know how to steer me right. Tuesday morning work? I'll even let you pick the pastries this time. *grinning* Just none of those fancy ones with the sprinkles."
+  },
+  {
+   "createdAt": "2026-08-08T02:30:17.546Z",
+   "type": "reflection",
+   "customId": "cp-POP-00190-c102-night",
+   "content": "Man...late nights I always end up on that bench near the old train tracks where they meet 7th. Nobody out there but the ghosts and the hum of the city. Can still smell the grease from Eddie’s Fish Shack even though it closed years ago—place where deals got made and broken over catfish plates. My knees pop when I stretch out, but I don’t mind. Out here, the wind carries all the mistakes and mercies this neighborhood ever held. Reminds me why I keep fighting for these boys coming home—somebody’s gotta bear witness."
+  },
+  {
+   "createdAt": "2026-09-30T18:18:18.348Z",
+   "type": "reflection",
+   "customId": "cp-POP-00190-c109-PRESS",
+   "content": "I've been feeling the energy in the city, especially with the A's doing well. It's like the whole town is coming together, you know? But when it comes to how the city responds to certain episodes, I think we're still figuring some things out. I've seen how it can impact the standings, and it's not just about the game - it's about the community. As someone who works with reentry programs, I see how it affects people's lives, and I hope we can find a way to make it work for everyone.\n\n---\n\nI was talking to some folks last night and they mentioned the Temescal Holiday Market, it sounds like a great way for the community to come together. I'm looking forward to checking it out and seeing what it's all about.\n\n---\n\nHonestly, I haven't been paying much attention to the standings and performances of the pilots. I've been busy with my work as a reentry counselor and trying to stay connected with my community here in West Oakland. I do know that the energy in the city has been electric with the A's doing well, and it's been great to see people coming together to support them."
+  }
+ ],
+ "readError": null
+}

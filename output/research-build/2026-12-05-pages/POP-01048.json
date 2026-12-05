@@ -1,0 +1,35 @@
+{
+ "popid": "POP-01048",
+ "name": "Maya Cordova",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Job-Training Workshop Coordinator",
+  "Neighborhood": "Downtown",
+  "OrginCity": "Oakland",
+  "BirthYear": "2005",
+  "ageAt2042": 37,
+  "Gender": "female",
+  "MaritalStatus": "single",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00093",
+  "employerName": "Telegraph Presbyterian Fellowship",
+  "CitizenBio": "Runs the job-training workshop at Telegraph Presbyterian Fellowship downtown. Entered canon via C100-C101 Cycle Pulse coverage.",
+  "LifeHistory": "[Compressed: 9 entries | ? → ? | Dominant:Neighborhood,Compressed,Media | Archetype:Drifter | AsOf:c118]\nY3C3 — [PrevEvening] still feeling the energy from last night's city buzz near a bench outside the courthouse\nY3C5 — [Civic Perception] heard Anthony Raines's name come up at the counter and found themselves taking their side\nY3C5 — [Civic Perception] stared at the Stabilization Fund application requirements until the numbers blurred together near City Hall steps\nY3C6 — [FirstFriday] wandered through open studios\nY3C6 — [Civic Perception] someone tapes a flyer for the transit hub meeting to a lamppost\nY3C7 — [Neighborhood] walked through the alleyways behind Telegraph to avoid the weekend crowd\nY3C7 — [Civic Perception] someone tapes a flyer for the transit hub meeting to a lamppost\nY3C8 — [Neighborhood-Outabout-Up-S] navigated Downtown's busy streets\nY3C8 — [Neighborhood-Composure-Up-S] watched the fog roll over the port cranes from their front window\nY3C8 — [Neighborhood-Sociability-Up-S] a flyer for a seniors lunch program flutters on a community bulletin board\nY3C9 — [Sports-Win] checked the Civis Systems Field livestream just to see if the grass had been laid down yet\nY3C9 — [Bond] Ryan Stark became a real friend, not just a colleague\nY3C10 — [Personal-Drive-Down-S] watched someone repair a fence for an hour and wondered when they last finished anything\nY3C12 — [Neighborhood-Outabout-Up-S] watched the morning shuttles roll along the waterfront into the Baylight District and timed their own walk to beat them\nY3C13 — [Neighborhood-Outabout-Up-S] navigated Downtown's busy streets\nY3C13 — [Neighborhood-Outabout-Up-S] felt quietly lucky to call Downtown home\nY3C13 — [Media-Sociability-Up-S] caught the recap of last night's game at the counter and stayed for the second retelling\nY3C13 — [Daily-Family-Down-S] let their sister's call ring out and felt lighter afterward\nY3C14 — [Neighborhood-Sociability-Up-M] had dinner with Ruth Gaines at Midnight Bistro\nY3C14 — [PrevEvening-Outabout-Up-S] wandered through the late-night market stalls, clutching a paper cup of hot tea"
+ },
+ "page": [
+  {
+   "createdAt": "2026-11-27T23:00:36.821Z",
+   "type": "reflection",
+   "customId": "cp-POP-01048-c117-CONVO-fri",
+   "content": "Eric! Good to see you too. Yeah, things are going pretty well — work's steady, and the neighborhood feels a little more settled with the transit back on schedule. How about you?\nPiedmont Ave, huh? That's a nice spot — all those little cafés and the park nearby. And yeah, I bet the clubhouse is buzzing with Keane retiring and that Valdez stuff floating around. You think they'll actually pull it off?\nI hear you. It's easy to get attached to the idea of a big signing, but the front office always plays it close to the vest. Still, having a guy like Valdez would be a statement — like the A's are saying they're not just a flash in the pan. You think he'd actually want to come here, though?"
+  }
+ ],
+ "readError": null
+}

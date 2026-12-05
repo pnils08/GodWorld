@@ -1,0 +1,35 @@
+{
+ "popid": "POP-00968",
+ "name": "Jose Johnson",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Warehouse Worker",
+  "Neighborhood": "Temescal",
+  "OrginCity": "",
+  "BirthYear": "1979",
+  "ageAt2042": 63,
+  "Gender": "",
+  "MaritalStatus": "single",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "UNTRACKED",
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 10 entries | ? → ? | Dominant:Money,Compressed,FirstFriday | Archetype:Drifter | AsOf:c116]\nY3C2 — [Personal] overheard a goodbye at the corner that sounded permanent, and carried it a block\nY3C2 — [Civic Perception] helped a neighbor navigate the West Oakland Stabilization Fund portal because the interface was confusing\nY3C2 — [Neighborhood] noticed another new spot opening up in Temescal\nY3C2 — [Daily] washed hands a beat longer after the health talk going around\nY3C3 — [Sports] heard the block erupt through an open window when the final out landed\nY3C6 — [Daily] heard the block was turning over faster than it used to\nY3C6 — [Personal] kept a small promise to themselves nobody else knew about\nY3C7 — [Daily] got roped into helping Amira Whitfield haul something heavy up a flight of stairs\nY3C7 — [Personal] caught a stranger humming their song and felt briefly, wrongly, known\nY3C7 — [Sports] checked the Civis Systems Field livestream just to see if the grass had been laid down yet\nY3C7 — [Civic Perception] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever. near a Temescal cafe\nY3C8 — [Neighborhood-Outabout-Up-S] watched the morning shuttles roll along the waterfront into the Baylight District and timed their own walk to beat them\nY3C8 — [Civic Perception-Openness-Down-S] read the flyer about the Fruitvale Transit Hub delays and shook their head at the timeline\nY3C9 — [Personal-Sociability-Up-S] caught a stranger humming their song and felt briefly, wrongly, known\nY3C10 — [FirstFriday-Sociability-Up-S] observed art enthusiasts wandering the streets\nY3C10 — [Sports-Fandom-Up-S] a group of fans huddle under an awning debating last night's game, their voices rising above the sound of rain hitting the pavement\nY3C10 — [Sports-Fandom-Up-S] the crack of a bat echoes from a nearby screen, drawing a small crowd of pedestrians to pause near a small gallery\nY3C11 — [Sports-Fandom-Up-S] the city buzzes with energy after the A's third straight win, fans wearing green and gold everywhere.\nY3C11 — [Civic Perception-Openness-Up-S] a nurse walks briskly toward the new health center, clipboard tucked under her arm\nY3C12 — [Media] caught the recap of last night's game at the counter and stayed for the second retelling\nY3C13 — [Neighborhood-Composure-Down-S] noticed a familiar face missing from the morning routine\nY3C13 — [PrevEvening-Outabout-Up-S] overheard coworkers talking about last night's scene\nY3C13 — [Neighborhood-Outabout-Up-S] felt a lift at Dario's Bar after the win\nY3C14 — [Daily-Sociability-Up-S] stayed thirty minutes after the service just catching up in the parking lot\nY3C14 — [Neighborhood-Outabout-Up-S] watched the morning shuttles roll along the waterfront into the Baylight District and timed their own walk to beat them"
+ },
+ "page": [
+  {
+   "createdAt": "2026-10-29T02:30:22.696Z",
+   "type": "reflection",
+   "customId": "cp-POP-00968-c113-night",
+   "content": "You know, I’ve been here long enough to see teams come and go, but Danny Horn is something else. When he’s out there, you just feel like the game ain’t over till it’s over. That left field thing, though—I mean, I’m no GM, but you gotta give it to the kid with the drive. Morton’s got that spark, like he’s hungry. Rosado’s solid, but this town’s got a short memory for \"just solid.\" You gotta take the chance on the one who makes you hold your breath."
+  }
+ ],
+ "readError": null
+}

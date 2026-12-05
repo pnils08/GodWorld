@@ -1,0 +1,53 @@
+{
+ "popid": "POP-01188",
+ "name": "Marguerite Kimball-Ostrow",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Elementary Teacher",
+  "Neighborhood": "Piedmont Ave",
+  "OrginCity": "",
+  "BirthYear": "2004",
+  "ageAt2042": 38,
+  "Gender": "female",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00016",
+  "employerName": "Oakland City Schools",
+  "CitizenBio": "Third-grade teacher who has the class write letters to the city council every spring.",
+  "LifeHistory": "Promoted to Tier 4 in Cycle 110. Elementary teacher, Oakland Unified.\nY3C7 — [Daily] put on their good suit for the Sunday service because some traditions still matter near a bench on the hospital grounds\nY3C7 — [Neighborhood] heard the freight trains clanking near the Port and timed their breathing to the rhythm\nY3C7 — [Sports] stopped to watch the game replay on the bar tv, leaning against the counter\nY3C8 — [Micro-Event-Composure-Down-S] answered 'how's it going' the exact same way for the fifth time this week\nY3C8 — [Daily-Sociability-Up-S] drove the church van for the senior trip and listened to three hours of unfiltered neighborhood gossip\nY3C10 — [PrevEvening-Outabout-Up-S] still feeling the energy from last night's city buzz near the hospital cafeteria\nY3C11 — [Daily-Warmth-Up-S] organized the clothing drive donations and recognized a coat they had donated two years ago\nY3C12 — [LifeEvent-Promotion-Up-M] The lead at Oakland City Schools is leaving and told them privately to go for it.\nY3C12 — [Sports-Fandom-Up-S] traded an extra ticket for a promise to bring the kid next time\nY3C12 — [Neighborhood-Composure-Down-S] waited a long time at the medical center before the appointment\nY3C12 — [Daily-Outabout-Up-S] felt energy from seasonal change\nY3C13 — [Neighborhood-Outabout-Up-S] strolled along Piedmont Avenue\nY3C13 — [Undocked-Audience] argued whether a plumber belongs in a cockpit at all and lost the argument to the belt haul\nY3C14 — [PrevEvening-Fandom-Up-S] had Oakland Sports Tonight on last night\nY3C14 — [Background-Outabout-Down-S] decided on a clear day that the walk around the lake could wait for better weather\nY3C14 — [Neighborhood-Outabout-Down-S] found the florist already closed in the middle of the afternoon\nY3C14 — [Money-Composure-Up-M] the last debt cleared — the ledger finally reads clean"
+ },
+ "page": [
+  {
+   "createdAt": "2026-11-16T03:30:27.381Z",
+   "type": "reflection",
+   "customId": "cp-POP-01188-c116-night-sun",
+   "content": "I’m sitting on the back steps of our apartment, where the light from the kitchen spills just enough to see the tomato plants Luis keeps in pots. The street is dead quiet, and I can hear the fridge hum through the wall. This is the only time of day the noise in my head settles — not grading, not planning, not worrying about whether I should push for the lead position or stay put. I just breathe, and I think about how the kids’ letters to the city council are going to be even better this year, and how maybe that’s enough to be proud of."
+  },
+  {
+   "createdAt": "2026-11-16T19:18:41.750Z",
+   "type": "reflection",
+   "customId": "cp-POP-01188-c116-PRESS-mon-lhgpgc",
+   "content": "I didn't really do anything special on Sunday. I just flew through the systems one by one, and it happened to come out even on credits. I wasn't really focusing on that; I was just trying to explore and see where the show would take me."
+  },
+  {
+   "createdAt": "2026-11-19T19:19:02.809Z",
+   "type": "reflection",
+   "customId": "cp-POP-01188-c116-PRESS-thu-mbmohf",
+   "content": "I didn't really have a strategy on Wednesday night. I just flew through the systems one by one, and it happened to come out even on credits. I wasn't really focusing on that; I was just trying to explore and see where the show would take me."
+  },
+  {
+   "createdAt": "2026-11-21T15:15:17.885Z",
+   "type": "reflection",
+   "customId": "cp-POP-01188-c116-PRESS-sat-kaebfc",
+   "content": "I didn't really have a strategy on Sunday or Wednesday nights. I just flew through the systems one by one, and it happened to come out even on credits. I wasn't really focusing on that; I was just trying to explore and see where the show would take me."
+  }
+ ],
+ "readError": null
+}

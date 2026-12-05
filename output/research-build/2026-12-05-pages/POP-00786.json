@@ -1,0 +1,41 @@
+{
+ "popid": "POP-00786",
+ "name": "Colin Phillips",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Bakery Worker",
+  "Neighborhood": "Laurel",
+  "OrginCity": "Oakland",
+  "BirthYear": "2011",
+  "ageAt2042": 31,
+  "Gender": "male",
+  "MaritalStatus": "single",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00077",
+  "employerName": "Nino's",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 7 entries | ? → ? | Dominant:Daily,Compressed,Neighborhood | Archetype:Drifter | AsOf:c116]\nY2C52 — [Sports] bought a new A's jersey and counted what was going right for once\nY2C52 — [Reputation] spent the walk home insisting the DA should have sold instead of holding\nY2C52 — [Daily] caught the talk going around about the staff walkout\nY3C1 — [Daily] ran into someone familiar near a school fundraiser\nY3C1 — [Work] tossed the day-old loaves into the donation bins knowing exactly where they were headed\nY3C1 — [Neighborhood] smelled the al pastor roasting from three blocks down International and realized they hadn't eaten all day\nY3C1 — [Personal] caught their reflection in a shop window and stood a little straighter\nY3C3 — [PrevEvening] avoided Jack London after hearing about last night's crowds\nY3C3 — [Daily] felt the city's pace pulling them forward\nY3C4 — [Reputation] the kids knew Walker's name before they knew the mayor's\nY3C4 — [Daily] felt uplifted by the city mood\nY3C6 — [Daily] spent the evening sorting a box of things that used to be someone's\nY3C7 — [Neighborhood] walked past the old Mandela Parkway encampment site and felt the quiet tension of the new development\nY3C7 — [Personal] said no to something and felt the shape of who they are in it\nY3C9 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit\nY3C9 — [Personal-Composure-Up-S] found a quiet minute at a neighborhood bakery and a sense of anticipation hangs in the air\nY3C11 — [QoL-Outabout-Down-S] found another shop on the block keeping short hours\nY3C11 — [Civic Perception-Composure-Up-S] saw an Oakland Alternative Response Initiative team de-escalate a situation quietly on the corner\nY3C11 — [Daily-Family-Up-S] one of the kids asked a question at dinner that stopped the room near a corner shop\nY3C12 — [Civic Perception-Sociability-Up-S] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C13 — [Background-Openness-Down-S] put the new lamp back in its box and set the old one where it had always been\nY3C13 — [Undocked-Audience] watched a plumber fly UNDOCKED and the whole block had a stake in it by the second mission\nY3C13 — [Personal-Drive-Down-S] did the job well enough that nobody would say anything and no better near a small park\nY3C13 — [Personal-Integrity-Down-S] agreed with the neighbor that the new family seemed unfriendly, having never spoken to them\nY3C14 — [Daily-Composure-Down-S] moved money between two accounts to cover a bill without anyone noticing\nY3C14 — [QoL-Outabout-Down-S] found another shop on the block keeping short hours"
+ },
+ "page": [
+  {
+   "createdAt": "2026-09-17T18:18:11.831Z",
+   "type": "reflection",
+   "customId": "cp-POP-00786-c107-PRESS",
+   "content": "I haven't really thought about how it affects my daily life, but I guess the impact on the standings is something people around here talk about, I don't really follow it closely though."
+  },
+  {
+   "createdAt": "2026-10-09T18:15:16.040Z",
+   "type": "reflection",
+   "customId": "cp-POP-00786-c110-PRESS",
+   "content": "Most days at Nino's start before sunrise - mixing dough, shaping loaves, that kind of thing. It's steady work, not glamorous, but there's something satisfying about seeing the racks fill up before the morning rush. Lately I've been training on the pastry side too, which keeps things interesting."
+  }
+ ],
+ "readError": null
+}

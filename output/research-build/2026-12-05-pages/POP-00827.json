@@ -1,0 +1,47 @@
+{
+ "popid": "POP-00827",
+ "name": "Gloria Liu",
+ "tier": "4",
+ "status": "Retired",
+ "row": {
+  "RoleType": "School Principal",
+  "Neighborhood": "Rockridge",
+  "OrginCity": "Oakland",
+  "BirthYear": "1955",
+  "ageAt2042": 87,
+  "Gender": "female",
+  "MaritalStatus": "divorced",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00016",
+  "employerName": "Oakland City Schools",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 13 entries | ? → ? | Dominant:Neighborhood,Daily,Compressed | Archetype:Drifter | AsOf:c116]\nY3C4 — [Daily] spent an hour moving money around to work a little harder\nY3C5 — [Neighborhood] compared rent notes with a neighbor over the fence in Rockridge\nY3C5 — [PostCareer] took the long morning walk that used to be a commute\nY3C6 — [Neighborhood] ran into someone familiar near a small business association\nY3C6 — [Sports] listened to the ninth inning on the porch radio and let the street hear it too\nY3C7 — [Neighborhood] walked past the old Mandela Parkway encampment site and felt the quiet tension of the new development\nY3C7 — [PrevEvening] heard about Piedmont Ave Winter Walk over in Piedmont Ave last night\nY3C7 — [Daily] cooked an old family recipe from memory, mostly getting it right near a coffee line\nY3C9 — [Civic Perception-Openness-Down-S] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C9 — [Neighborhood-Composure-Up-S] dodged the running groups circling the lake and found a quiet bench near the pergola\nY3C9 — [PrevEvening-Outabout-Up-S] still feeling the energy from last night's city buzz\nY3C10 — [PostCareer] reorganized the garage into a system only he understood near College Avenue\nY3C10 — [PostCareer] wrote a letter by hand because email felt like cheating\nY3C11 — [Sports-Win] checked the Civis Systems Field livestream just to see if the grass had been laid down yet\nY3C11 — [Neighborhood-Warmth-Up-S] held the door for the crowd coming out of Temple Beth Or\nY3C11 — [Sports-Fandom-Up-S] argued the bullpen order at the barbershop like it was city policy\nY3C11 — [Neighborhood-Composure-Down-S] took a different route home after the recent break-ins around Rockridge\nY3C12 — [PrevEvening-Outabout-Up-S] overheard coworkers talking about last night's scene near College Avenue\nY3C12 — [Civic Perception-Openness-Down-S] read the flyer about the Fruitvale Transit Hub delays and shook their head at the timeline\nY3C12 — [Civic Perception-Openness-Down-S] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C13 — [PostCareer-Openness-Up-S] gave a whole afternoon to a hobby without once checking the clock\nY3C14 — [Neighborhood-Sociability-Down-S] nodded at a neighbor's hello and kept walking so it couldn't become a conversation\nY3C14 — [Daily-Composure-Up-S] quietly covered the table's coffee and waved off the thanks\nY3C14 — [Civic Perception-Openness-Up-S] attended a community feedback session for the Fruitvale Transit Hub Phase II and actually felt heard"
+ },
+ "page": [
+  {
+   "createdAt": "2026-09-22T18:17:53.449Z",
+   "type": "reflection",
+   "customId": "cp-POP-00827-c108-PRESS",
+   "content": "Rockridge schools have always been a cornerstone of this community. Even with the shifts in enrollment across the city, we've managed to maintain a high standard of education. It's not just about the numbers; it's about the dedication of our teachers, the support from families, and the shared belief in the value of a good education."
+  },
+  {
+   "createdAt": "2026-11-03T19:16:15.958Z",
+   "type": "reflection",
+   "customId": "cp-POP-00827-c114-PRESS-tue-mapadn",
+   "content": "A one-point drop on a scale like that — I'll be honest, it doesn't change what happens in the building on Monday morning. The kids still come in, the teachers still teach, and I still walk the halls. The district watches that number, sure, but I watch the kids. If anything, a dip like that makes me look closer at where we might be slipping — maybe it's a cohort thing, maybe it's a resource thing — but it doesn't mean I'm suddenly going to pull books off shelves or cut a program. We're still the strongest school in the city, and that's not because of a number. It's because of the people here."
+  },
+  {
+   "createdAt": "2026-11-17T19:16:10.410Z",
+   "type": "reflection",
+   "customId": "cp-POP-00827-c116-PRESS-tue-lkjgla",
+   "content": "When a new student comes in mid-cycle, the first thing I notice is the quiet. Not the building being quiet, but the way the hallways get a little more careful. Teachers glance up a beat longer when they hear footsteps they don't recognize. The office staff moves a little faster. And the child themselves — they're usually trying to take up as little space as possible, which is the opposite of what we want. Getting them caught up isn't about a test or a worksheet. It's about finding one adult in the building who they trust by the end of the first week. That's the whole job. The academics follow once that trust is there. We're lucky in Rockridge because we have the resources to do that well — small classes, aides who know the kids by name, a PTA that shows up. But I've seen it work in schools with a fraction of our funding, and it always comes down to the same thing: one person who says, 'I've got you.' That's what I look for first, and that's what I make sure happens before we even talk about grade-level standards."
+  }
+ ],
+ "readError": null
+}

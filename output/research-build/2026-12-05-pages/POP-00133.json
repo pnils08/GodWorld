@@ -1,0 +1,41 @@
+{
+ "popid": "POP-00133",
+ "name": "Ariana Reyes",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Data Analyst (Gridiron Analytics)",
+  "Neighborhood": "West Oakland",
+  "OrginCity": "Oakland",
+  "BirthYear": "2017",
+  "ageAt2042": 25,
+  "Gender": "female",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "4",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00008",
+  "employerName": "Gridiron Analytics",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 13 entries | ? → ? | Dominant:Personal,PrevEvening,Money | Archetype:Caretaker | Mods:family-minded | AsOf:c117]\nY3C5 — [Daily] checked the front door lock three times after everyone else was asleep\nY3C5 — [Civic Perception] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C6 — [PrevEvening] noticed neighbors being more watchful today\nY3C6 — [Personal] the bar went silent for UNDOCKED the way it used to for a late A's lead\nY3C7 — [Sports] the crack of a bat echoes from a nearby screen, drawing a small crowd of pedestrians to pause\nY3C7 — [Neighborhood] crossed paths with someone familiar at a civic plaza\nY3C7 — [Lifestyle] spent too long in a bookstore aisle they'd never stopped at\nY3C8 — [Neighborhood-Composure-Down-S] navigated around a film crew blocking the sidewalk near the waterfront and rolled their eyes near a late-night diner\nY3C9 — [Civic Perception-Composure-Up-S] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C9 — [Neighborhood-Composure-Down-S] navigated around a film crew blocking the sidewalk near the waterfront and rolled their eyes\nY3C9 — [Sports-Win] argued A's loyalty versus Oaks curiosity over dinner and lost to both near a civic plaza\nY3C9 — [Home] sold the place in Downtown — $160934 in the bank, renting in West Oakland until buying there is in reach\nY3C9 — [Relocation-Drive-Up-M] moved from Downtown to West Oakland — moving up from Downtown — sold the house in Downtown to rent up\nY3C10 — [Sports-Fandom-Up-S] kept score by hand at the kitchen table the way their father taught them\nY3C11 — [Civic Perception-Composure-Up-S] saw an Oakland Alternative Response Initiative team de-escalate a situation quietly on the corner\nY3C11 — [Neighborhood-Composure-Down-S] counted the register twice before closing up, just in case\nY3C12 — [PrevEvening-Sociability-Up-S] heard Jack London was packed last night near an old warehouse corridor\nY3C13 — [Civic Perception-Composure-Up-S] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C13 — [Bond] Owen Tower became a real friend, not just a colleague\nY3C13 — [LifeEvent-Home-Down-S] A seller in West Oakland took a higher offer the same afternoon theirs went in.\nY3C14 — [Personal-Composure-Up-S] found a quiet minute at Blue Lantern Bar and the muffled thump of a car stereo playing last summer's hit\nY3C14 — [Civic Perception-Openness-Down-S] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C14 — [Daily-Sociability-Up-M] spent the afternoon with Owen Tower at Darrin Davis Youth Community Events and lost at a game they had just learned"
+ },
+ "page": [
+  {
+   "createdAt": "2026-09-14T18:16:31.971Z",
+   "type": "reflection",
+   "customId": "cp-POP-00133-c107-PRESS",
+   "content": "Working at Gridiron Analytics, I see how tight-knit the Temescal business community is. We've got this unspoken rhythm—the baristas at OakTown Social know our coffee orders before we walk in, and the folks at Temescal Community Health Center always nod hello when we pass by. It's not just about the work—it's about recognizing faces, knowing we're all part of the same neighborhood fabric."
+  },
+  {
+   "createdAt": "2026-10-26T18:33:17.624Z",
+   "type": "reflection",
+   "customId": "cp-POP-00133-c113-PRESS",
+   "content": "Honestly, I got into Gridiron Analytics because I love the mix of numbers and people — sports stats are just data with a story, and that fits how I think. But the neighborhood part? Yeah, I feel it. Temescal has this rhythm — the coffee spots, the health center, the construction crews — and we're all part of it. When I walk to work, I see the same faces, and that makes the growth feel real, not just something on a spreadsheet. It's like we're growing together, even if it's messy sometimes."
+  }
+ ],
+ "readError": null
+}

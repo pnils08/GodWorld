@@ -1,0 +1,28 @@
+{
+ "popid": "POP-00660",
+ "name": "Ala Lewis",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Tailor",
+  "Neighborhood": "Piedmont Ave",
+  "OrginCity": "",
+  "BirthYear": "1989",
+  "ageAt2042": 53,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "SELF_EMPLOYED",
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 14 entries | ? → ? | Dominant:Civic Perception,Neighborhood,Daily | Archetype:Anchor | Mods:driven,steady,family-minded | AsOf:c116]\nY3C6 — [Neighborhood] navigated the stroller traffic on College Avenue and silently judged the parking jobs near a coffee cart by the entrance\nY3C6 — [Neighborhood] watched the ferry cut across the bay at sunset and felt lucky to live this close to the water near a boutique corner\nY3C6 — [Neighborhood] grabbed coffee from the cart outside Kaiser Permanente Oakland before the morning rush hit\nY3C7 — [Neighborhood] dodged the running groups circling the lake and found a quiet bench near the pergola\nY3C7 — [Daily] caught the talk going around about the earthquake rumble\nY3C7 — [Personal] watched a couple argue quietly over groceries and rooted for them anyway\nY3C7 — [Civic Perception] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots near a calm sidewalk stretch\nY3C8 — [Lifestyle-Openness-Up-S] walked a different street home just to see it\nY3C8 — [Micro-Event-Composure-Down-S] answered 'how's it going' the exact same way for the fifth time this week\nY3C9 — [Civic Perception-Sociability-Up-S] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C9 — [PrevEvening-Composure-Down-S] noticed neighbors being more watchful today\nY3C10 — [Sports-Win] memorized the starting rotation for the Oaks and tested themselves on the BART ride home\nY3C10 — [Personal-Composure-Down-S] overheard a goodbye at the corner that sounded permanent, and carried it a block\nY3C10 — [PrevEvening-Outabout-Up-S] still feeling the energy from last night's city buzz\nY3C10 — [Sports-Fandom-Up-S] a group of fans huddle under an awning debating last night's game, their voices rising above the sound of rain hitting the pavement\nY3C11 — [Civic Perception-Openness-Down-S] read the flyer about the Fruitvale Transit Hub delays and shook their head at the timeline\nY3C11 — [Civic Perception-Openness-Up-S] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence near a bench on the hospital grounds\nY3C11 — [Civic Perception-Openness-Up-S] counted cranes on the skyline from the bus stop and got a different number than yesterday\nY3C11 — [Civic Perception-Sociability-Up-S] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C12 — [Neighborhood-Outabout-Down-S] found the florist already closed in the middle of the afternoon\nY3C13 — [Personal-Composure-Up-S] found a quiet minute at the hospital cafeteria and a sense of anticipation hangs in the air\nY3C13 — [Civic Perception-Composure-Up-S] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever. near a bench on the hospital grounds\nY3C13 — [Civic Perception-Openness-Down-S] read the flyer about the Fruitvale Transit Hub delays and shook their head at the timeline\nY3C14 — [Daily-Warmth-Down-S] sorted the donation bags and judged, privately, what people had seen fit to give\nY3C14 — [Personal-Drive-Down-S] left the gym bag by the door for the second week\nY3C14 — [Daily-Family-Up-S] treated the family to takeout on a Friday and called it earned"
+ },
+ "page": [],
+ "readError": null
+}

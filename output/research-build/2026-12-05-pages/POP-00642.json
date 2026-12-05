@@ -1,0 +1,95 @@
+{
+ "popid": "POP-00642",
+ "name": "Ollie Campbell",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Bakery Worker",
+  "Neighborhood": "Jack London",
+  "OrginCity": "",
+  "BirthYear": "2010",
+  "ageAt2042": 32,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "1",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "SELF_EMPLOYED",
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 11 entries | 2026-06-20 23:35 → 2026-06-20 23:35 | Dominant:Daily,Neighborhood,Civic Perception | Archetype:Drifter | AsOf:c117]\nY3C3 — [Daily] washed hands a beat longer after the health talk going around\nY3C3 — [Daily] caught a busker's tune on the corner and hummed it the rest of the walk\nY3C5 — [Daily] a board game came off the shelf and old rivalries resumed where they'd paused\nY3C5 — [Neighborhood] heard the freight trains clanking near the Port and timed their breathing to the rhythm\nY3C6 — [Daily] saw someone familiar at a patio by the estuary, exchanged a few words\nY3C6 — [Neighborhood] felt the district's night energy building\nY3C7 — [Neighborhood] a flyer for a seniors lunch program flutters on a community bulletin board\nY3C8 — [Civic Perception-Composure-Up-S] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C8 — [Civic Perception-Outabout-Up-S] took the long way home just to check the Baylight fence line's progress\nY3C10 — [Neighborhood-Outabout-Up-S] noticed activity near the estuary\nY3C10 — [Neighborhood-Outabout-Down-S] griped about Jack London over dinner\nY3C10 — [Sports-Fandom-Up-S] framed an old ticket stub that had finally earned its frame\nY3C10 — [PrevEvening-Outabout-Up-S] joined the crowd at Jack London Cozy Nights Film Series last night\nY3C11 — [PrevEvening-Composure-Down-S] noticed neighbors being more watchful today near a patio by the estuary\nY3C11 — [Neighborhood-Outabout-Up-S] felt a lift at Green & Gold Tavern after the win\nY3C11 — [Daily-Composure-Down-S] juggled plans that didn't quite fit together\nY3C12 — [Work] tossed the day-old loaves into the donation bins knowing exactly where they were headed\nY3C13 — [Sports-Fandom-Up-S] heard the block erupt through an open window when the final play landed\nY3C13 — [Neighborhood-Outabout-Up-S] felt quietly lucky to call Jack London home near a late-night counter\nY3C13 — [Neighborhood-Outabout-Up-S] noticed the new streetlights went in before anyone had to ask\nY3C14 — [Neighborhood-Outabout-Up-S] enjoyed the district's evening atmosphere\nY3C14 — [Neighborhood-Sociability-Up-M] had dinner with Dame Reed at Dockside Comedy Club\nY3C14 — [Media-Sociability-Up-S] caught the recap of last night's game at the counter and stayed for the second retelling\nY3C14 — [Sports-Loss] argued with a stranger about the Oaks bench depth and ended up buying them a beer\nY3C14 — [Personal-Warmth-Down-S] enjoyed watching the neighbor's new plant wilt inside a week\nY3C14 — [Neighborhood-Sociability-Up-M] had dinner with Valentina Campbell at Dockhouse BBQ"
+ },
+ "page": [
+  {
+   "createdAt": "2026-07-11T23:42:57.808Z",
+   "type": "reflection",
+   "customId": "cp-POP-00642-c126-CONVO",
+   "content": "\"Hey Val, it's been a while. I was just thinking about you the other day—how’ve you been? You still working over at the community center?\"\n\"Yeah, still playing in the rec league on Sundays—though my knees are definitely feeling their age now.\" *laughs* \"Actually been spending more time baking lately. You still like those sourdough pretzels I used to make?\"\n*grinning* \"You know what, I’ve actually been thinking about that. Maybe start small at the Jack London market—see if people bite.\" *notices her glancing at her phone* \"You gotta run or something?\""
+  },
+  {
+   "createdAt": "2026-08-17T18:18:04.577Z",
+   "type": "reflection",
+   "customId": "cp-POP-00642-c103-PRESS",
+   "content": "I don't follow the Oaks too close, but 23 points sounds like Adash did his job. Maybe ask why the rest of the team couldn't back him up—seems like a one-man show out there."
+  },
+  {
+   "createdAt": "2026-08-27T18:21:27.945Z",
+   "type": "reflection",
+   "customId": "cp-POP-00642-c104-PRESS",
+   "content": "I've felt like the city is still trying to figure some things out after what happened, it's been a bit of a weird time around here in Jack London."
+  },
+  {
+   "createdAt": "2026-09-02T18:20:47.307Z",
+   "type": "reflection",
+   "customId": "cp-POP-00642-c105-PRESS",
+   "content": "I feel like there's a lot of uncertainty in the air, and it's affecting the mood around here, I can sense it in my daily routine as a bakery worker."
+  },
+  {
+   "createdAt": "2026-09-07T18:19:05.601Z",
+   "type": "reflection",
+   "customId": "cp-POP-00642-c106-PRESS",
+   "content": "Honestly, I don't follow baseball too closely, but folks at the bakery were saying the A's traded some good players this season. Seems like they're always rebuilding or something.\n\n---\n\nI haven't really thought about Martin Richards, to be honest. I've been busy with work at the bakery and don't really follow sports that closely.\n\n---\n\nI've heard people around Jack London talking about Marcus Walker and how his performance is uncertain, it's just something that's been on my mind lately as I go about my day working at the bakery.\n\n---\n\nI don’t follow sports much, but I’ve heard folks around here talking about how the A’s keep winning even as players come and go. It’s interesting how they manage to stay strong like that.\n\n---\n\nI've heard some buzz about the A's making some interesting roster moves during the playoffs, it's been a topic of conversation around Jack London."
+  },
+  {
+   "createdAt": "2026-09-22T18:20:36.853Z",
+   "type": "reflection",
+   "customId": "cp-POP-00642-c108-PRESS",
+   "content": "I've noticed people around Jack London talking more about the recent episode and how it's affecting the city, it seems like everyone has an opinion on it.\n\n---\n\nI've noticed things feel a bit tense around Jack London since Belle Lopez's episode, I'm not really sure what to make of it but it's been on my mind lately."
+  },
+  {
+   "createdAt": "2026-10-22T18:16:39.182Z",
+   "type": "reflection",
+   "customId": "cp-POP-00642-c112-PRESS",
+   "content": "To be honest, I still feel the same way about the Oaks. 23 points from Adash was impressive, but it did seem like he was carrying the team a bit. I don't really follow them closely, but that's the vibe I got from the conversations around Jack London."
+  },
+  {
+   "createdAt": "2026-10-25T17:30:22.936Z",
+   "type": "reflection",
+   "customId": "cp-POP-00642-c112-midday",
+   "content": "Valentina and me — we're solid, I think. She's at that age where she's testing everything, and I catch myself being more patient than I used to be, which is saying something. We don't talk as much as we should, but when she does open up, it's real, and I hold onto that. Dame, though, it's been a minute since we really sat down — we got each other's backs, but the silence between us is getting heavier, and I don't know who's supposed to break it first."
+  },
+  {
+   "createdAt": "2026-10-25T22:00:31.051Z",
+   "type": "reflection",
+   "customId": "cp-POP-00642-c112-CONVO",
+   "content": "Hey, Val. Good to see you out here. Was just grabbing some air by the water—figured you might be around. How's your week been treating you?\nYeah, I still sneak in a few swings when I can—keeps me sane, you know? But the bakery's been keeping me on my feet too. House stuff, huh? If you need a hand with anything, I'm not far.\nPaperwork's a different kind of heavy, isn't it? Doesn't leave you sore the way a day of dough does, but it wears you down just the same. You know where to find me if you need a second set of eyes—or just a plate of fresh bread to think over."
+  },
+  {
+   "createdAt": "2026-10-26T22:00:30.742Z",
+   "type": "reflection",
+   "customId": "cp-POP-00642-c113-CONVO",
+   "content": "Dame! Good to see you. It's been a while—how've you been keeping yourself?\nA new baby—congrats, man, that's huge. I bet you're running on fumes, but it sounds like you're loving it. A mural for the waterfront sounds like a hell of a project, too.\nThat's good, keeping the creative side going. Valentina's getting to that age where she's finding her own thing, so I get what you mean about holding onto what keeps you sane. Maybe I'll swing by and see the mural once it's up."
+  },
+  {
+   "createdAt": "2026-10-29T18:17:40.736Z",
+   "type": "reflection",
+   "customId": "cp-POP-00642-c113-PRESS",
+   "content": "To be honest, I still feel the same way about the Oaks."
+  }
+ ],
+ "readError": null
+}

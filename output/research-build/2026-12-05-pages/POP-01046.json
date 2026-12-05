@@ -1,0 +1,47 @@
+{
+ "popid": "POP-01046",
+ "name": "Elliot Abraham",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "General Manager, Oakland Oaks",
+  "Neighborhood": "Jack London",
+  "OrginCity": "Port-au-Prince, Haiti",
+  "BirthYear": "2003",
+  "ageAt2042": 39,
+  "Gender": "male",
+  "MaritalStatus": "single",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00074",
+  "employerName": "Oakland Oaks",
+  "CitizenBio": "Born in Port-au-Prince, Haiti; adopted young by an American family — novelist father, educator mother. MIT (Business minor). Built the first successful professional pickleball league, rose to senior operations leadership at Civis Systems under Elias Varek, ran day-to-day operations for Mike Paulson's one-season Chicago Bulls stint, and was hired General Manager of the Oakland Oaks in Cycle 101.",
+  "LifeHistory": "[Compressed: 21 entries | ? → ? | Dominant:Neighborhood,Daily,Personal | Archetype:Drifter | Mods:a real fan | AsOf:c118]\nY3C10 — [Sports-Win] let the week's wins carry dinner\nY3C10 — [Civic Perception-Outabout-Up-S] took the long way home just to check the Baylight fence line's progress\nY3C10 — [Neighborhood-Composure-Down-S] navigated around a film crew blocking the sidewalk near the waterfront and rolled their eyes\nY3C11 — [Sports-Win] let the week's wins carry dinner\nY3C11 — [Micro-Event-Composure-Down-S] noticed the calendar squares all look alike lately, and couldn't decide if that's peace\nY3C11 — [Media] caught the recap of last night's game at the counter and stayed for the second retelling\nY3C12 — [Sports-Sociability-Up-S] heard their name come up on the radio on the drive in\nY3C12 — [Sports-Composure-Up-M] told the story of the moment three times at dinner and it got better each time\nY3C12 — [Sports-Sociability-Up-S] heard their name come up on the radio on the drive in\nY3C12 — [Sports-Composure-Up-M] kept the phone buzzing on the counter all night and let it\nY3C12 — [Sports-Sociability-Up-S] heard their name come up on the radio on the drive in\nY3C12 — [Sports-Composure-Up-M] got home to a hand-lettered sign on the door from the kids on the block\nY3C12 — [Question] The Oaks are number one in the NBA.com power rankings, and lost at home to number two San Antonio before the next update. Do the Oaks stay on top in next week's rankings? Does a number one ranking change how teams prepare for Oakland? And how does Wilson Shepard keep a young roster from reading its own headlines?\nY3C12 — [Daily-Composure-Up-S] slipped into the back pew at Foothill Baptist Tabernacle just to sit somewhere air-conditioned and quiet\nY3C13 — [Sports-Win] stayed late in the clubhouse while the music was still on\nY3C13 — [Personal-Warmth-Down-S] decided a friend's apology was not enough and said so\nY3C13 — [Civic Perception-Composure-Up-S] braced for the sound of pile drivers and realized they had already started tuning it out\nY3C13 — [Daily-Sociability-Up-S] drove the church van for the senior trip and listened to three hours of unfiltered neighborhood gossip\nY3C14 — [Sports-Loss] went quiet at home after a bad week at work\nY3C14 — [Daily-Composure-Up-S] closed their eyes during the choir solo and actually felt the tension leave their shoulders"
+ },
+ "page": [
+  {
+   "createdAt": "2026-11-18T02:20:37.450Z",
+   "type": "reflection",
+   "customId": "cp-POP-01046-c116-work-tue",
+   "content": "Look, I’m not going to sit here and pretend that 0-9 didn’t happen. It did. And I’m not going to pretend it was all part of some grand, four-dimensional chess plan, because that would be disrespecting the intelligence of every fan in this building. What I will say is this: we told you we weren’t panicking. We told you we were evaluating. We told you the real product would look different.\n\nAnd now you’re seeing it.\n\nWe’re 9-1 in games that count. Number one in the power rankings. We went into Detroit, OKC, New York, and Philly—four of the best teams in this league—and we beat them all on their home floors. That’s not a fluke. That’s a foundation.\n\nThe 0-9 was ugly. It was uncomfortable. But it gave Wilson and his staff a chance to see every combination, to figure out who fits next to who, and to drill the defensive principles that are winning us games right now. I said in C111 that we were prioritizing rest and reps over results. That was true. But I’ll be honest with you: we also tweaked some things. We adjusted the lineups, we tightened the rotations, and we asked Adash and T. to be more aggressive in transition. That’s on the staff. That’s on the players. That’s not on me.\n\nThe Draymond situation is settled. He’s been a professional, he’s been in the building, and he’s been a voice in that locker room that these young guys need"
+  },
+  {
+   "createdAt": "2026-11-18T13:30:26.413Z",
+   "type": "reflection",
+   "customId": "cp-POP-01046-c116-morning-wed",
+   "content": "Numbers don't lie, and we've got the wins to back that top spot, but that San Antonio loss was a good, honest gut-check. Teams are absolutely circling us differently now — you don't get to be the hunted without earning it, and the scouting reports are going to come at us harder than any preseason. As for Wilson, that's his job and he's lived it: he keeps them focused on the next possession, not the standings, because a young group can read its own headlines and start believing the work is done. My job is to give him cover from the noise and make sure the front office doesn't get cute when the schedule tightens. We stay humble, we stay hungry, and the rankings take care of themselves."
+  },
+  {
+   "createdAt": "2026-11-19T19:17:15.806Z",
+   "type": "reflection",
+   "customId": "cp-POP-01046-c116-PRESS-thu-pifmai",
+   "content": "I've seen the fans are excited, and it's infectious. The team's turnaround has really brought them out, and you can feel the energy. We're 8-1 now after a tough start, and it's like a different team. The confidence in the room is palpable, and it's translating to the stands."
+  }
+ ],
+ "readError": null
+}

@@ -1,0 +1,47 @@
+{
+ "popid": "POP-00195",
+ "name": "Lonzo Jailon",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Sea Level Monitoring Technician",
+  "Neighborhood": "Lake Merritt",
+  "OrginCity": "",
+  "BirthYear": "1993",
+  "ageAt2042": 49,
+  "Gender": "male",
+  "MaritalStatus": "divorced",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "1",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "UNTRACKED",
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 15 entries | ? → ? | Dominant:Neighborhood,Daily,Compressed | Archetype:Connector | Mods:driven,magnetic,curious,steady,devoted to family | AsOf:c115]\nY3C4 — [Daily] washed hands a beat longer after the health talk going around\nY3C4 — [Neighborhood] the festival of lights at Lake Merritt draws families bundled in coats, their breath visible in the cold air\nY3C4 — [Daily] set up automatic transfers to the savings account and felt briefly like an adult\nY3C5 — [Background] enjoyed a calm, uneventful day\nY3C5 — [Neighborhood] stepped over a puddle reflecting the Tribune Tower neon and thought about taking a picture near a front porch\nY3C6 — [Personal] heard a kid explain something to a parent with total authority and grinned\nY3C7 — [Maneuver-Climb] playing to climb — the house first\nY3C7 — [Daily] cooked an old family recipe from memory, mostly getting it right\nY3C7 — [Daily] the whole household traded theories over dinner about the community_program\nY3C7 — [Personal] caught their reflection in a shop window and stood a little straighter\nY3C7 — [Daily] one of the kids asked a question at dinner that stopped the room\nY3C8 — [Neighborhood-Openness-Up-S] noticed three new pop-up restaurants on Telegraph and wondered how long any of them would last\nY3C8 — [Neighborhood-Outabout-Up-S] navigated the stroller traffic on College Avenue and silently judged the parking jobs near the lakeside path\nY3C9 — [Background-Composure-Up-S] enjoyed a calm, uneventful day\nY3C9 — [Sports-Fandom-Up-S] bought a new A's jersey and the muffled thump of a car stereo playing last summer's hit\nY3C9 — [Neighborhood-Sociability-Up-S] recognized a face from years ago across the street\nY3C9 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit\nY3C10 — [Lifestyle-Openness-Up-S] started a small project with no deadline and no reason\nY3C11 — [Daily-Composure-Up-S] slipped into the back pew at Foothill Baptist Tabernacle just to sit somewhere air-conditioned and quiet\nY3C11 — [Civic Perception-Openness-Down-S] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C12 — [Civic Perception-Openness-Down-S] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C12 — [Neighborhood-Sociability-Up-S] held the door and got a whole conversation for it near a bench near the water\nY3C13 — [Community-Sociability-Up-S] helped organize something with neighbors\nY3C13 — [Background-Outabout-Down-S] told a coworker they were already asleep when the plan for the evening came through\nY3C14 — [Education-Composure-Down-S] sought more information due to recent city events\nY3C14 — [Daily-Family-Up-S] wrote half a letter to family, then decided to call instead"
+ },
+ "page": [
+  {
+   "createdAt": "2026-08-29T12:30:24.986Z",
+   "type": "reflection",
+   "customId": "cp-POP-00195-c104-morning",
+   "content": "Quiet morning. Already had my coffee—cart by Kaiser, extra shot—but that knot in my gut won’t shake. Hoping today’s the day the city finally patches that sinking sidewalk by the Lakeshore edge before some tourist twists an ankle on my watch. Dreading the call from Tara’s school about another “incident”—that new teacher acts like my kid’s a ticking time bomb just ‘cause she inherited my temper. And Almanzar’s pitching again tonight; should be electric, but last time the crowd noise made the tidal sensors spike like a false tsunami alert. Three hours of recalibration, unpaid."
+  },
+  {
+   "createdAt": "2026-09-16T18:17:08.624Z",
+   "type": "reflection",
+   "customId": "cp-POP-00195-c107-PRESS",
+   "content": "That fog rolls in and suddenly the whole lake feels like it's holding its breath. Makes my morning rounds slower—can't trust my eyes with the markers when everything's gray soup. And yeah, it gets in your head after weeks of this. Been keeping to myself more than usual, just... waiting for some sunlight to punch through."
+  },
+  {
+   "createdAt": "2026-10-13T02:30:22.452Z",
+   "type": "reflection",
+   "customId": "cp-POP-00195-c111-night",
+   "content": "The sidewalk. That damn sinking sidewalk by the Lakeshore edge. I walked it again tonight after my shift, and it's worse—that lip's got to be three inches now, and somebody's gonna catch a heel in it. I keep picturing some kid on a scooter, or Mags with her arms full of groceries, and it eats at me more than it should. The city's got a whole budget for beautification, for banners and planters, but they can't send one crew with a bag of concrete? And maybe that's not really it—maybe I'm just tired of watching things crack and waiting for someone else to fix them. Worn down, yeah. But it still matters, because if I don't notice it, who the hell will?"
+  }
+ ],
+ "readError": null
+}

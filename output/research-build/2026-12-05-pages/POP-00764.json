@@ -1,0 +1,47 @@
+{
+ "popid": "POP-00764",
+ "name": "Tao Lee",
+ "tier": "2",
+ "status": "Active",
+ "row": {
+  "RoleType": "Community Organizer",
+  "Neighborhood": "Downtown",
+  "OrginCity": "Oakland",
+  "BirthYear": "1986",
+  "ageAt2042": 56,
+  "Gender": "male",
+  "MaritalStatus": "single",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00028",
+  "employerName": "West Oakland Community Center",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 12 entries | ? → ? | Dominant:Neighborhood,Background,Sports | Archetype:Drifter | AsOf:c116]\nY3C5 — [Sports] argued the bullpen order at the barbershop like it was city policy\nY3C5 — [Personal] caught their reflection in a shop window and stood a little straighter\nY3C5 — [Neighborhood] noticed another new spot opening up in Downtown\nY3C6 — [Neighborhood] dodged the running groups circling the lake and found a quiet bench near the pergola\nY3C6 — [Civic Perception] read the flyer about the Fruitvale Transit Hub delays and shook their head at the timeline\nY3C6 — [Personal] found a quiet minute at a busy plaza and felt the season starting to turn\nY3C7 — [Lifestyle] listened to a style of music they'd always skipped, twice\nY3C7 — [Civic Perception] heard someone at the cafe complain about the Baylight District noise and bit their tongue\nY3C7 — [Work] counted folding chairs twice before the meeting and set out one more\nY3C8 — [Neighborhood-Composure-Down-S] ran the numbers on staying put another year\nY3C8 — [Civic Perception-Composure-Up-S] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C9 — [Faith] stopped by a community program run out of Lake Merritt Mindfulness Sangha\nY3C9 — [Personal-Composure-Up-S] found a quiet minute at a late-night diner and still riding the high from last night's win\nY3C9 — [TrustGuarded] had it out with Russell Hayward, and it did not settle\nY3C10 — [Neighborhood-Outabout-Up-S] felt quietly lucky to call Downtown home\nY3C10 — [Civic Perception-Openness-Up-S] someone tapes a flyer for the transit hub meeting to a lamppost\nY3C11 — [Neighborhood-Outabout-Up-S] felt a lift at SpeedyBurger after the win\nY3C11 — [Lifestyle-Openness-Up-S] looked up how something works and came away more amazed, not less\nY3C12 — [Neighborhood-Sociability-Up-S] a flyer for a seniors lunch program flutters on a community bulletin board\nY3C12 — [Civic Perception-Composure-Up-S] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C13 — [Sports-Fandom-Up-S] argued the bullpen order at the barbershop like it was city policy\nY3C14 — [Daily-Warmth-Down-S] sorted the donation bags and judged, privately, what people had seen fit to give\nY3C14 — [Daily-Sociability-Down-S] took the job at the back of the fellowship hall, the one nobody talks during"
+ },
+ "page": [
+  {
+   "createdAt": "2026-09-17T18:15:18.012Z",
+   "type": "reflection",
+   "customId": "cp-POP-00764-c107-PRESS",
+   "content": "To be honest, I haven't really thought about the Lake Merritt Mindfulness Sangha that much, but I do know that our neighborhood has a strong sense of community, and it's great to see places like the Telegraph Presbyterian Fellowship opening their doors for support."
+  },
+  {
+   "createdAt": "2026-09-30T18:15:27.206Z",
+   "type": "reflection",
+   "customId": "cp-POP-00764-c109-PRESS",
+   "content": "I haven't really noticed any decay in our neighborhood, to be honest. It feels like there's always something new happening, and people seem to be looking out for each other. I mean, just the other day I saw a new face at the Telegraph Presbyterian Fellowship, and that's a great sign that our community is still growing and welcoming. As for initiatives, I think we've got a good thing going with the way our neighborhood comes together to support each other, even if it's not always formal or official."
+  },
+  {
+   "createdAt": "2026-11-15T03:30:21.714Z",
+   "type": "reflection",
+   "customId": "cp-POP-00764-c115-night-sat",
+   "content": "Quiet night. I keep thinking about Mesa, how he threw that shutout and still couldn't get a real shot here. That's the part that sticks. He lived in Lake Merritt, he was one of us, and the front office just moved him along like he was inventory. I get the business of it, but the kid deserved better than a $780K seat on the bench while the rotation stayed as is.\n\nHernandez though — his glove is the real deal, and I've seen enough baseball to know defense wins in October. If he can hit even a little, that's a solid pickup. But I wonder if this means Aitken is gone, and that's a bigger loss than anyone's saying out loud.\n\nMostly I just hope the young guys coming up feel what this city gives them. We show up, we care, we remember their names. That's not nothing."
+  }
+ ],
+ "readError": null
+}

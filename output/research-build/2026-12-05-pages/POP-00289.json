@@ -1,0 +1,35 @@
+{
+ "popid": "POP-00289",
+ "name": "Joesph Allen",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Taxi driver",
+  "Neighborhood": "West Oakland",
+  "OrginCity": "",
+  "BirthYear": "1997",
+  "ageAt2042": 45,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "2",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "SELF_EMPLOYED",
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 12 entries | ? → ? | Dominant:Neighborhood,Sports,Compressed | Archetype:Connector | Mods:magnetic,curious,steady,family-minded,often out | AsOf:c115]\nY3C2 — [Neighborhood] stopped by a corner shop near the school\nY3C4 — [Lifestyle] spent too long in a bookstore aisle they'd never stopped at\nY3C4 — [Daily] woke up at 5 AM just to have thirty minutes of total silence before the house woke up\nY3C4 — [Neighborhood] walked through the alleyways behind Telegraph to avoid the weekend crowd\nY3C4 — [Neighborhood] walked the perimeter of the Coliseum District Development and tried to picture what it would look like in five years near a small park\nY3C5 — [PrevEvening] overheard sports talk from last night's game\nY3C5 — [Daily] handled responsibilities that didn't make the news\nY3C5 — [Neighborhood] stopped by the school gate and noticed something small\nY3C6 — [Casino] the window paid — the week changed color\nY3C7 — [Civic Perception] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C7 — [Civic Perception] recognized the OARI van idling outside the corner store and knew better than to ask who they were waiting for\nY3C8 — [Lifestyle-Openness-Up-S] learned a useless, wonderful fact and told two people\nY3C8 — [Daily-Composure-Up-S] felt a quiet tradeoff settle into place\nY3C8 — [Lifestyle-Openness-Up-S] tried a new recipe that mostly worked\nY3C9 — [Personal-Composure-Up-S] realized they're becoming more like an older relative — and didn't mind near a neighborhood bakery\nY3C9 — [Civic Perception-Openness-Up-S] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence\nY3C10 — [Daily-Family-Down-S] watched their teenager walk into school without looking back and remembered when they used to wave\nY3C10 — [Sports-Fandom-Up-S] bought a new A's jersey and the quiet satisfaction of finding a favorite song on the jukebox\nY3C11 — [Home] sold the place in Laurel, renting in West Oakland until buying there is in reach\nY3C11 — [Relocation-Drive-Up-M] moved from Laurel to West Oakland — moving up from Laurel — sold the house in Laurel to rent up\nY3C12 — [Daily-Sociability-Up-S] stayed thirty minutes after the service just catching up in the parking lot\nY3C12 — [QoL] noticed neighbors looking out for each other\nY3C12 — [PrevEvening-Outabout-Up-S] headed over to Glenview Civic Response Meeting in Glenview last night\nY3C12 — [Background-Warmth-Up-S] brought home a new plant and picked its spot carefully near a porch-lit block\nY3C13 — [Personal-Composure-Up-S] found a quiet minute at a porch-lit block and a sense of anticipation hangs in the air\nY3C13 — [Neighborhood-Outabout-Up-S] overheard a stranger asking the way to a new shop on the block and pointed them right to it\nY3C13 — [Sports-Fandom-Up-S] argued the bullpen order at the barbershop like it was city policy\nY3C13 — [PrevEvening-Outabout-Up-S] still feeling the energy from last night's city buzz\nY3C14 — [Personal-Openness-Down-S] realized they had told the same three stories all year and wanted no fourth\nY3C14 — [Daily-Outabout-Up-S] felt energy from seasonal change\nY3C14 — [Daily-Composure-Up-S] closed their eyes during the choir solo and actually felt the tension leave their shoulders\nY3C14 — [Neighborhood-Sociability-Down-M] crossed the street rather than pass Rhea Morgan\nY3C14 — [TrustGuarded] had it out with Rhea Morgan, and it did not settle"
+ },
+ "page": [
+  {
+   "createdAt": "2026-07-31T02:30:15.664Z",
+   "type": "reflection",
+   "customId": "cp-POP-00289-c102-night",
+   "content": "Man, Darrin... I see him at the gas station sometimes, him nodding at me like we're old friends when we ain't. Truth? I used to ride him hard about those slumps back in '22—probably too hard, shouting from my cab window like an ass. Now he's hitting .300 and suddenly he's all smiles, but I see how his jaw tightens when he thinks nobody's looking. Part of me wants to buy him a beer, say sorry for being that fan... other part thinks maybe we both like it this way—just nods, no words."
+  }
+ ],
+ "readError": null
+}

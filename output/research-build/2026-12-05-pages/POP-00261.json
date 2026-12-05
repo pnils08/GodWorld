@@ -1,0 +1,35 @@
+{
+ "popid": "POP-00261",
+ "name": "Ronnie Lar",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Painter",
+  "Neighborhood": "Fruitvale",
+  "OrginCity": "",
+  "BirthYear": "1988",
+  "ageAt2042": 54,
+  "Gender": "male",
+  "MaritalStatus": "divorced",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "SELF_EMPLOYED",
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 17 entries | ? → ? | Dominant:Neighborhood,Civic Perception,Daily | Archetype:Connector | Mods:driven,magnetic,steady,family-minded | AsOf:c115]\nY3C5 — [Civic Perception] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C5 — [Daily] played a relative's voicemail twice before saving it again\nY3C5 — [Neighborhood] caught themselves bragging a little about the neighborhood lately\nY3C6 — [Neighborhood] heard the freight trains clanking near the Port and timed their breathing to the rhythm\nY3C7 — [Neighborhood] passed through the station crowd\nY3C7 — [Neighborhood] navigated the stroller traffic on College Avenue and silently judged the parking jobs\nY3C7 — [Civic Perception] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C7 — [Daily] spent the evening sorting a box of things that used to be someone's\nY3C8 — [Personal-Warmth-Up-S] thought about an old friend on the walk home\nY3C8 — [Neighborhood-Outabout-Up-S] navigated the stroller traffic on College Avenue and silently judged the parking jobs\nY3C8 — [Personal-Drive-Down-S] watched someone repair a fence for an hour and wondered when they last finished anything\nY3C9 — [Neighborhood-Composure-Up-S] watched the ferry cut across the bay at sunset and felt lucky to live this close to the water\nY3C9 — [Personal-Composure-Up-S] wondered when exactly they became the adult in the room\nY3C9 — [Daily-Warmth-Up-S] found a forgotten photograph tucked in a book and sat with it a while\nY3C9 — [Civic Perception-Sociability-Up-S] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C10 — [Neighborhood-Outabout-Up-S] overheard a stranger asking the way to a new shop on the block and pointed them right to it\nY3C10 — [Daily-Composure-Up-S] closed their eyes during the choir solo and actually felt the tension leave their shoulders\nY3C10 — [Civic Perception-Openness-Down-S] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C11 — [Neighborhood-Sociability-Up-S] waved at the regulars on the usual route, all present and accounted for\nY3C11 — [Daily-Family-Up-S] spent the evening sorting a box of things that used to be someone's\nY3C12 — [Daily-Sociability-Up-S] drove the church van for the senior trip and listened to three hours of unfiltered neighborhood gossip near a corner market\nY3C13 — [Background-Openness-Up-S] noticed seasonal change in the air\nY3C13 — [Recovering] got back into a morning walk routine\nY3C14 — [FirstFriday-Outabout-Up-S] checked out First Friday galleries\nY3C14 — [Sports-Fandom-Up-S] checked the Civis Systems Field livestream just to see if the grass had been laid down yet\nY3C14 — [Civic Perception-Openness-Down-S] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C14 — [Neighborhood-Sociability-Up-M] ran into Millicent Kumar at International Cycle Works and ended up staying"
+ },
+ "page": [
+  {
+   "createdAt": "2026-07-31T17:30:14.734Z",
+   "type": "reflection",
+   "customId": "cp-POP-00261-c102-midday",
+   "content": "This damn squeak in my stepladder - third rung from the top. Been meaning to fix it for weeks now. Every time I climb up to work on a higher section, that little screech sets my teeth on edge. But do I grab the damn WD-40 when I'm at the hardware store? No, I forget every single time. Maybe it's not the ladder. Maybe it's that I keep putting off the small things that would make life smoother. Christ, Ronnie, it's a ten-second fix - why do we live like this?"
+  }
+ ],
+ "readError": null
+}

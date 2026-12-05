@@ -1,0 +1,191 @@
+{
+ "popid": "POP-00636",
+ "name": "Luis Navarro",
+ "tier": "2",
+ "status": "Active",
+ "row": {
+  "RoleType": "Journalist, Managing Editor & Investigations",
+  "Neighborhood": "Fruitvale",
+  "OrginCity": "Oakland",
+  "BirthYear": "2003",
+  "ageAt2042": 39,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "1",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00018",
+  "employerName": "Bay Tribune",
+  "CitizenBio": "Grew up in Fruitvale. Eight years at a wire service before the Tribune brought him on for deeper investigative work; now Managing Editor and head of Investigations. Keeps a running list taped inside his desk drawer — every unanswered request, the day he sent it, and the day count.",
+  "LifeHistory": "[Compressed: 17 entries | ? → ? | Dominant:Neighborhood,Civic Perception,Personal | Archetype:Striver | Mods:driven,outgoing,curious,steady,principled | AsOf:c114]\nY3C4 — [Media] chased a lead that turned into two more leads\nY3C4 — [Civic Perception] recognized the OARI van idling outside the corner store and knew better than to ask who they were waiting for near a taqueria patio\nY3C5 — [Civic Perception] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence\nY3C5 — [Neighborhood] made a quick stop at a taqueria patio\nY3C6 — [Neighborhood] the crowd at the transit hub buzzed about the game long after the final play\nY3C6 — [Civic Perception] the Fruitvale Transit Hub Phase II is sparking excitement, with plans for a brighter future taking shape.\nY3C6 — [Sports] a group of fans huddle under an awning debating last night's game, their voices rising above the sound of rain hitting the pavement\nY3C7 — [Media] covered the Valentine's celebrations across the city\nY3C7 — [Sports] checked the Civis Systems Field livestream just to see if the grass had been laid down yet\nY3C7 — [Civic Perception] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C7 — [PrevEvening] heard about Downtown First Friday Live Music over in Downtown last night\nY3C7 — [Casino] the slip came back empty\nY3C8 — [Personal-Outabout-Up-S] walked home through the neighborhood instead of driving\nY3C8 — [Neighborhood-Composure-Down-S] ran the numbers on staying put another year\nY3C9 — [Personal-Composure-Down-S] overheard a goodbye at the corner that sounded permanent, and carried it a block\nY3C9 — [Neighborhood-Sociability-Up-S] waved at the regulars on the usual route, all present and accounted for\nY3C9 — [Personal-Drive-Up-S] noticed younger people asking them for advice now\nY3C10 — [Neighborhood-Sociability-Up-S] a flyer for a seniors lunch program flutters on a community bulletin board near a taqueria patio\nY3C10 — [Neighborhood-Outabout-Up-S] felt a lift at Hub Ramen after the win\nY3C10 — [Media] disagreed with a Tribune column out loud to an empty kitchen\nY3C11 — [Lifestyle-Openness-Up-S] tried a new recipe that mostly worked\nY3C12 — [Personal-Outabout-Up-S] walked home through the neighborhood instead of driving\nY3C12 — [Background-Composure-Down-S] couldn't sleep for the wind rattling the window frame\nY3C12 — [Civic Perception-Composure-Up-S] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C12 — [Media] Updated to Tier 2 — the work keeps making the Saturday paper (3 published)\nY3C13 — [Sports-Fandom-Up-S] the city buzzes with energy after the A's third straight win, fans wearing green and gold everywhere.\nY3C13 — [Civic Perception-Composure-Up-S] saw an Oakland Alternative Response Initiative team de-escalate a situation quietly on the corner\nY3C14 — [Daily-Family-Up-M] stood at the fence with Isabel Lopes for a Saturday game at Fruitvale Summer Speed Series\nY3C14 — [Micro-Event-Composure-Down-S] drove the whole way home without remembering a single turn"
+ },
+ "page": [
+  {
+   "createdAt": "2026-07-22T23:44:24.875Z",
+   "type": "reflection",
+   "customId": "cp-POP-00636-c103-evening",
+   "content": "The damn dishwasher’s been making that clicking noise again—like a pen tapping against a table, over and over. I keep telling myself I’ll call the landlord tomorrow, but I know I won’t. It’s not even that loud, just… persistent. And I think that’s what’s getting to me—the way small things don’t stop, don’t care if you’re tired. Maybe it’s not the sound. Maybe it’s that I’m too worn to fix something so simple."
+  },
+  {
+   "createdAt": "2026-08-05T22:00:43.960Z",
+   "type": "reflection",
+   "customId": "cp-POP-00636-c102-CONVO",
+   "content": "(leans against the doorway, rubbing his temple) \"Ah, mierda—sorry, Isa. Yesterday was... one of those days where the minutes disappeared. But a dream? Tell me.\" (folds arms, brow furrowing) \"You know I don’t believe in coincidences.\"\n(scoffs, but his eyes sharpen) \"Not stupid. Last week I dreamed my teeth were crumbling—turns out it was just the dishwasher finally dying.\" (jerks thumb toward kitchen) \"But keys? That’s classic. You figuring something out, or losing your way?\"\n(leans forward slightly, lowering his voice) \"Could be. But dreams are sneaky—they don’t just show you the obvious. That house? Maybe it’s not a place. Could be something you’re holding onto—or something you need to let go of.\" (pauses) \"You’ve been quiet lately. Something’s up.\""
+  },
+  {
+   "createdAt": "2026-08-13T17:45:51.347Z",
+   "type": "reflection",
+   "customId": "cp-POP-00636-c103-PRESS",
+   "content": "Fruitvale Transit Hub Phase II — Visioning: stalled in the supplied planning phase"
+  },
+  {
+   "createdAt": "2026-09-03T23:17:08.523Z",
+   "type": "reflection",
+   "customId": "cp-POP-00636-c105-PRESS",
+   "content": "Civic"
+  },
+  {
+   "createdAt": "2026-09-08T23:15:55.799Z",
+   "type": "reflection",
+   "customId": "cp-POP-00636-c106-PRESS",
+   "content": "Council Talk, Neighborhood Math"
+  },
+  {
+   "createdAt": "2026-09-15T23:16:10.136Z",
+   "type": "reflection",
+   "customId": "cp-POP-00636-c107-PRESS",
+   "content": "Fruitvale, After the Bell"
+  },
+  {
+   "createdAt": "2026-09-19T22:00:45.929Z",
+   "type": "reflection",
+   "customId": "cp-POP-00636-c107-CONVO",
+   "content": "\"Isabel, hey! Yeah, sorry about that—I was knee-deep in transcriptions for the Coliseum District piece. Losing keys in a dream? That’s classic stress talking. You’ve been juggling too much lately.\" I lean forward, lowering my voice. \"Tell me it wasn’t the house with the red door again. That place haunts you.\"\n\"Slow, but worth it—digging into who actually benefits from all this 'revitalization'. You’d think the word 'community' in these plans meant something.\" I glance at the rain hitting the awning outside. \"Listen, if the kids are driving you nuts, bring them by Saturday. Mateo’s been begging for someone to play with while I fix that damn clicking dishwasher.\"\n\"Yeah, no floods—I’ve got it under control this time. Mostly.\" I grin, then pause. \"Wait, you’re bailing out basements now? What’s next, rescuing cats from trees? You’re turning into Fruitvale’s handywoman.\""
+  },
+  {
+   "createdAt": "2026-09-22T23:16:28.917Z",
+   "type": "reflection",
+   "customId": "cp-POP-00636-c108-PRESS",
+   "content": "The File Nobody's Holding"
+  },
+  {
+   "createdAt": "2026-09-29T23:16:16.304Z",
+   "type": "reflection",
+   "customId": "cp-POP-00636-c109-PRESS",
+   "content": "The Same Empty Lot, Four Times"
+  },
+  {
+   "createdAt": "2026-10-06T23:16:25.548Z",
+   "type": "reflection",
+   "customId": "cp-POP-00636-c110-PRESS",
+   "content": "Three Cycles, Same Sentence"
+  },
+  {
+   "createdAt": "2026-10-15T03:50:47.249Z",
+   "type": "reflection",
+   "customId": "cp-POP-00636-c111-PRESS",
+   "content": "The Pipeline Is Running. The Count Isn't Moving.\n\n---\n\n2/4 — The opening lacks the unresolved question in the first paragraph, and the closing ends on a rhetorical question rather than the next needed record or answer.\n\n---\n\nThe Pipeline Is Running. The Count Isn't Moving."
+  },
+  {
+   "createdAt": "2026-10-15T03:58:04.801Z",
+   "type": "reflection",
+   "customId": "cp-POP-00636-c111-PRESS-graded",
+   "content": "2/4 — The opening lacks the unresolved question in the first paragraph, and the closing ends on a rhetorical question rather than the next needed record or answer."
+  },
+  {
+   "createdAt": "2026-10-20T23:15:56.226Z",
+   "type": "reflection",
+   "customId": "cp-POP-00636-c112-PRESS",
+   "content": "The Fence That Answers"
+  },
+  {
+   "createdAt": "2026-10-20T23:16:10.762Z",
+   "type": "reflection",
+   "customId": "cp-POP-00636-c112-PRESS-graded-luis-navarro",
+   "content": "4/4 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-10-27T23:15:50.915Z",
+   "type": "reflection",
+   "customId": "cp-POP-00636-c113-PRESS",
+   "content": "Baylight District: The Vote Is Recorded. So What Is Still Waiting?"
+  },
+  {
+   "createdAt": "2026-10-27T23:16:02.922Z",
+   "type": "reflection",
+   "customId": "cp-POP-00636-c113-PRESS-graded-luis-navarro",
+   "content": "4/4 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-11-04T07:46:38.255Z",
+   "type": "reflection",
+   "customId": "cp-POP-00636-c114-PRESS-graded-luis-navarro",
+   "content": "3/4 — The opening leads with narrative framing rather than the strongest Packet-backed fact followed by the unresolved question.\n\n---\n\n4/4 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-11-07T18:00:52.770Z",
+   "type": "reflection",
+   "customId": "cp-POP-00636-c114-PRESS-sat-ahhipb",
+   "content": "Laurel Has a Shop Counter and a Silence"
+  },
+  {
+   "createdAt": "2026-11-11T00:15:50.851Z",
+   "type": "reflection",
+   "customId": "cp-POP-00636-c115-PRESS-tue-imcnli",
+   "content": "Three Cycles Without a Move: The Youth Apprenticeship Pipeline"
+  },
+  {
+   "createdAt": "2026-11-11T00:16:04.650Z",
+   "type": "reflection",
+   "customId": "cp-POP-00636-c115-PRESS-graded-luis-navarro",
+   "content": "4/4 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-11-18T00:16:04.061Z",
+   "type": "reflection",
+   "customId": "cp-POP-00636-c116-PRESS-tue-jjjclk",
+   "content": "Four Cycles, One Stage: The Apprenticeship Pipeline's Gap Analysis Is Due Next Cycle"
+  },
+  {
+   "createdAt": "2026-11-18T00:16:15.417Z",
+   "type": "reflection",
+   "customId": "cp-POP-00636-c116-PRESS-graded-luis-navarro",
+   "content": "3/3 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-11-25T00:16:04.073Z",
+   "type": "reflection",
+   "customId": "cp-POP-00636-c117-PRESS-graded-luis-navarro",
+   "content": "3/3 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-11-28T18:03:30.999Z",
+   "type": "reflection",
+   "customId": "cp-POP-00636-c117-PRESS-sat-cokpnh",
+   "content": "Fruitvale's Transit Hub Was Printed as Under Construction. The Record Says Design, and Design Is Hel"
+  },
+  {
+   "createdAt": "2026-11-28T18:03:42.885Z",
+   "type": "reflection",
+   "customId": "cp-POP-00636-c117-PRESS-graded-luis-navarro-20261128",
+   "content": "3/3 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-12-02T00:16:16.765Z",
+   "type": "reflection",
+   "customId": "cp-POP-00636-c118-PRESS-tue-gjpmmj",
+   "content": "Fruitvale Has Three Open Files, and None of Them Has Its Paper"
+  },
+  {
+   "createdAt": "2026-12-02T00:16:33.202Z",
+   "type": "reflection",
+   "customId": "cp-POP-00636-c118-PRESS-graded-luis-navarro-20261201",
+   "content": "3/3 — nothing fell short"
+  }
+ ],
+ "readError": null
+}

@@ -1,0 +1,65 @@
+{
+ "popid": "POP-00044",
+ "name": "Elliott Crane",
+ "tier": "2",
+ "status": "Active",
+ "row": {
+  "RoleType": "City Council District 6",
+  "Neighborhood": "Uptown",
+  "OrginCity": "Oakland",
+  "BirthYear": "1981",
+  "ageAt2042": 61,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00017",
+  "employerName": "City of Oakland",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 15 entries | ? → ? | Dominant:Neighborhood,Civic Perception,Personal | Archetype:Connector | Mods:magnetic,anxious | AsOf:c116]\nY3C6 — [Personal] felt quietly proud of how they handled something small\nY3C6 — [Sports] heard the block erupt through an open window when the final out landed\nY3C7 — [Personal] noticed younger people asking them for advice now\nY3C7 — [Civic Perception] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C7 — [Background] lent a neighbor a tool and got a story back with it near a bar patio\nY3C7 — [Neighborhood] watched the ferry cut across the bay at sunset and felt lucky to live this close to the water\nY3C8 — [Daily-Composure-Up-S] quietly covered the table's coffee and waved off the thanks\nY3C8 — [Daily-Warmth-Up-S] organized the clothing drive donations and recognized a coat they had donated two years ago\nY3C9 — [CivicRole-Down-L] A Uptown elder stood in front of a full room and read every unanswered letter aloud, with dates.\nY3C9 — [Personal-Integrity-Up-S] said no to something and felt the shape of who they are in it\nY3C9 — [Daily-Integrity-Up-S] showed up to set up the chairs in the fellowship hall because if they didn't do it, no one would\nY3C9 — [Bond] Janae Rivers became a real friend, not just a colleague\nY3C10 — [Personal-Family-Up-S] caught up with family after a long day\nY3C10 — [CivicRole-Up-L] A Uptown neighborhood festival filled the park and the stage called their name.\nY3C10 — [Lifestyle-Openness-Up-S] read about something unfamiliar and kept pulling the thread\nY3C11 — [Civic Perception-Sociability-Up-S] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C11 — [Lifestyle-Outabout-Up-S] checked out a new shop that just opened nearby\nY3C11 — [Work] drank the free cold brew in the company kitchen and felt completely disconnected from the neighborhood outside\nY3C12 — [Daily-Family-Up-S] spent the evening sorting a box of things that used to be someone's\nY3C12 — [Personal-Drive-Down-S] realized the week had passed without a single thing worth retelling\nY3C13 — [Civic Perception-Sociability-Up-S] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C13 — [Media-Composure-Down-S] disagreed with a Tribune column out loud to an empty kitchen\nY3C14 — [Neighborhood-Warmth-Up-M] split a plate with Janae Rivers at Montclair Patisserie and argued over the bill\nY3C14 — [Civic Perception-Sociability-Down-S] saw the sign-up sheet for the recreation center clean-up and walked past it a second time\nY3C14 — [Personal-Composure-Down-S] didn't recognize themselves in an old photograph at first glance\nY3C14 — [Sports-Fandom-Up-S] kept score by hand at the kitchen table the way their father taught them\nY3C14 — [Civic Perception-Openness-Down-S] walked past the renderings for the Temescal Community Health Center and decided it would never look like that\nY3C14 — [Daily-Fandom-Up-M] took Lilac Hint to the game and explained the infield fly rule twice\nY3C14 — [Media-Composure-Down-M] Named in a hard light — the coverage was not kind (a Bay Tribune civic desk piece, C117)"
+ },
+ "page": [
+  {
+   "createdAt": "2026-11-13T02:21:01.996Z",
+   "type": "reflection",
+   "customId": "cp-POP-00044-c115-work-thu",
+   "content": "The closeout language held, and that’s what matters. I keep circling the same truth: we can’t spend on promise when the ledger is still open, and I won’t pretend otherwise just to move a charter faster. Piedmont Avenue doesn’t need me to invent problems—it needs the trash picked up and the permits moving, and that’s the work I’m actually paid to protect. I’m restless tonight because the quiet feels like a trap; someone’s going to float a shiny project tomorrow and I’ll have to say no again. Fine. Discipline isn’t flashy, but it’s the only thing that keeps the corridor from becoming a photo op."
+  },
+  {
+   "createdAt": "2026-11-20T02:19:48.325Z",
+   "type": "reflection",
+   "customId": "cp-POP-00044-c116-work-thu",
+   "content": "That’s a fair record, and I’ll own every line of it. The through-line is simple: I’m not going to buy a promise with money we haven’t verified yet. My constituents on Piedmont Avenue don’t need slogans—they need the sidewalk power-washed and the permit counter moving. And the health spike affecting 93 residents? That’s not a talking point, that’s a number I can’t shake. I want the public health folks to give us a straight answer and a clear timeline, not a new layer of city process that takes six months to tell us what we already know.\n\nSo if you’re asking whether I’m open to a charter extension or a new investment package—yes, but only if the closeout audits are clean and the milestones are enforceable. I’ll cross lines when the numbers hold up. That’s not stubbornness, that’s just how I sleep at night."
+  },
+  {
+   "createdAt": "2026-11-22T15:15:40.868Z",
+   "type": "reflection",
+   "customId": "cp-POP-00044-c116-PRESS-sun-aelknk",
+   "content": "The conversation around rent hikes and neighborhood changes in Uptown is real, and it's on my mind. I've heard residents openly discussing plans to leave because of the hikes. As their representative, it creates accountability for me to ensure that we're doing everything we can to support the community. I want to see us focus on maintaining the vitality of our commercial corridors like Piedmont Avenue, ensuring basic city services are effective, and being transparent about our fiscal oversight."
+  },
+  {
+   "createdAt": "2026-11-26T19:17:13.409Z",
+   "type": "reflection",
+   "customId": "cp-POP-00044-c117-PRESS-thu-kemakm",
+   "content": "Farrah, I appreciate you coming down to the district. Let me be plain with you, because this is the part of the job that doesn't make the highlight reel.\n\nVerification means exactly what it says: the closeout ledger for the Baylight project, itemized line by line, with the city controller's signature on every page. Not a summary. Not a dashboard. Not a promise from the project lead that \"we're basically there.\" I want the actual receipts — the draws against the bond, the change orders, the inspection sign-offs — and I want them in a format my office and the public can review, not buried in a PDF attachment nobody can open.\n\nAnd I want an independent audit, not the contractor's own numbers. That's the difference between trusting and verifying. I've seen too many projects in this city — and too many closeouts that took eighteen months and a subpoena — to take anyone's word on a handshake.\n\nAs for timing: I'd like it on my desk within 30 days, before the next council budget committee hearing. If it takes longer than that, the honest answer is — the renewal vote doesn't move until it's there. I'd rather lose a vote on schedule than win one on a lie. My folks on Piedmont Avenue know the difference, and so do I."
+  },
+  {
+   "createdAt": "2026-11-27T02:19:49.065Z",
+   "type": "reflection",
+   "customId": "cp-POP-00044-c117-work-thu",
+   "content": "Let me be real with you — I appreciate you pulling the record. That's a fair summary of where I've landed, and I'll own every line of it.\n\nThe through-line is simple: I'm not going to buy a promise with money we haven't verified yet. My constituents on Piedmont Avenue don't need slogans — they need the sidewalk power-washed and the permit counter moving. And that health spike affecting 92, 93 residents? That's exactly why we need disciplined follow-through, not a press conference and a new task force.\n\nNow, I know some folks in the Business Caucus are antsy. They see me holding the line on the charter renewal and think I'm stalling growth. I'm not. I'm protecting the next dollar before we spend the current one. West Oakland deserves a closeout ledger with the controller's signature on every page — that's not bureaucracy, that's respect for the people who paid for it.\n\nSo no, I'm not making moves this cycle. I'm watching the departments do their jobs, and I'm watching the health data. When the facts are in, I'll move. Until then, the answer stays the same: verify first, spend second. That's not obstruction — that's stewardship."
+  },
+  {
+   "createdAt": "2026-12-04T02:19:43.856Z",
+   "type": "reflection",
+   "customId": "cp-POP-00044-c118-work-thu",
+   "content": "That's my record, and I'll stand by it line by line. Let me be direct with you about what it means.\n\nThe through-line on all of those is simple: verification before commitment. West Oakland got burned by a promise that didn't have a paper trail — that's not me being ideological, that's me being accountable to the people who live with the consequences. And Piedmont Avenue? I'm walking the avenue every week. I've got 90 residents sick, a minor fire logged, and sentiment at 0.04. That's not a talking point, that's a Tuesday.\n\nPublic capital earns my vote when the audits are enforceable and the milestones are transparent. That's not a slogan — that's the standard I applied when I crossed the aisle on the Baylight closeout, and it's the standard I'll apply to any renewal. You want my support? Show me the ledger with the controller's signature on every page, and we'll talk.\n\nBut what I'm not going to do — and this is the part people sometimes miss — is let administrative panic drive the response on Piedmont. The growth momentum is still there at 8. Crime is below citywide baseline. We've got real strain, and I'm not minimizing it, but the answer is steady departmental accountability and core public safety coordination, not knee-jerk spending that we can't track. That's how you actually serve the avenue — by making sure the sidewalk gets power-washed and the permit counter moves, not by throwing money at a problem without a way to verify it landed."
+  }
+ ],
+ "readError": null
+}

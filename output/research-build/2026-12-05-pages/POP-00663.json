@@ -1,0 +1,59 @@
+{
+ "popid": "POP-00663",
+ "name": "Soo Loo",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Corporate Accountant",
+  "Neighborhood": "Downtown",
+  "OrginCity": "",
+  "BirthYear": "2000",
+  "ageAt2042": 42,
+  "Gender": "female",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "SELF_EMPLOYED",
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 10 entries | ? → ? | Dominant:Money,Neighborhood,Compressed | Archetype:Striver | Mods:relentless,outgoing,steady,family-minded,a real fan | AsOf:c116]\nY3C3 — [Personal] watched an old man feed pigeons like a ritual and wondered what theirs was\nY3C3 — [Personal] overheard a goodbye at the corner that sounded permanent, and carried it a block\nY3C3 — [Sports] a group of fans huddle under an awning debating last night's game, their voices rising above the sound of rain hitting the pavement\nY3C4 — [Daily] slipped into the back pew at Foothill Baptist Tabernacle just to sit somewhere air-conditioned and quiet\nY3C4 — [PrevEvening] wandered through the late-night market stalls, clutching a paper cup of hot tea\nY3C5 — [Reputation] the belt paid and the chair still felt like a job\nY3C5 — [Reputation] sat the chair and felt the night get small around the instruments\nY3C6 — [Lifestyle] looked up how something works and came away more amazed, not less\nY3C6 — [PrevEvening] still feeling the energy from last night's city buzz\nY3C6 — [PrevEvening] a DJ spins records at a crowded bar near Broadway, the bassline thumping through the foggy night\nY3C7 — [PrevEvening] ran into neighbors at Downtown First Friday Live Music\nY3C8 — [Neighborhood-Outabout-Up-S] passed through the civic center area\nY3C8 — [Neighborhood-Openness-Up-S] noticed three new pop-up restaurants on Telegraph and wondered how long any of them would last\nY3C8 — [Personal-Openness-Up-S] saw a stranger laugh at their phone and invented the joke all the way home\nY3C8 — [Sports-Fandom-Up-S] bought a new A's jersey and the muffled thump of a car stereo playing last summer's hit\nY3C10 — [Neighborhood-Outabout-Up-S] watched the morning shuttles roll along the waterfront into the Baylight District and timed their own walk to beat them\nY3C10 — [PrevEvening-Composure-Down-S] stayed cautious after hearing last night felt tense\nY3C10 — [Daily-Sociability-Up-S] drove the church van for the senior trip and listened to three hours of unfiltered neighborhood gossip\nY3C12 — [Civic Perception-Sociability-Up-S] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C12 — [Neighborhood-Sociability-Up-S] a flyer for a seniors lunch program flutters on a community bulletin board\nY3C13 — [Neighborhood-Outabout-Up-S] navigated Downtown's busy streets\nY3C13 — [Strain] worked through another weekend and called it fine\nY3C13 — [Undocked-Audience] watched an elementary teacher fly UNDOCKED and the whole block had a stake in it by the second mission\nY3C14 — [Strain] worked through another weekend and called it fine\nY3C14 — [Neighborhood-Outabout-Down-S] griped about Downtown over dinner\nY3C14 — [Lifestyle-Outabout-Up-S] browsed a busy weekend market in Downtown\nY3C14 — [Daily-Drive-Up-S] handled responsibilities that didn't make the news\nY3C14 — [Bond] Dean Nelson became a real friend, not just a colleague"
+ },
+ "page": [
+  {
+   "createdAt": "2026-07-25T00:30:21.801Z",
+   "type": "reflection",
+   "customId": "cp-POP-00663-c102-evening",
+   "content": "Honestly, I still miss seeing Martin Richards at third—that man had hands like glue. But damn, 107 wins? Paulson’s playing chess while the rest of us are checking box scores over coffee. Makes me wonder if I’m too stubborn with my own routines, you know? Like, maybe shaking things up isn’t chaos—just necessary. Still, part of me side-eyes all these new faces at the Coliseum like, *Who even are you people?* But then they win. Again. So what do I know?"
+  },
+  {
+   "createdAt": "2026-09-21T18:19:51.803Z",
+   "type": "reflection",
+   "customId": "cp-POP-00663-c108-PRESS",
+   "content": "I've been noticing how the city's energy shifts when the A's are doing well. It's like the whole neighborhood comes together, and even the usual routines feel a bit more vibrant. I've seen fans like Mason Miller and Travis Coles around, and it's interesting to see how their presence affects the local vibe. As someone who's always drawn to the steady, hard-to-shake aspects of life, I find it fascinating to observe how the team's performance can bring people together.\n\n---\n\nI've noticed the city's energy shifts when the A's are doing well, it's like the whole neighborhood comes together and even the usual routines feel a bit more vibrant.\n\n---\n\nI've been feeling like I'm always on, like I'm working myself thin, and it's hard to shake that feeling. I think that's what I've understood about performance - it's not just about doing well, it's about being able to keep going, to keep pushing through. For me, it's about finding that balance between giving it my all and taking care of myself."
+  },
+  {
+   "createdAt": "2026-11-18T03:30:32.245Z",
+   "type": "reflection",
+   "customId": "cp-POP-00663-c116-night-tue",
+   "content": "The city hums at a lower frequency now—distant BART rumbles, a bus sighing at the stop, the occasional siren that fades quick, like it knows better than to linger. From my window, the lights of Jack London Square blur into the water, and I catch myself looking toward the Coliseum even though it's dark, even though Aitken's gone. The quiet makes room for the noise in my head: the spreadsheets still open on my laptop, the rent check I'll write Friday, the text from my wife saying she's already asleep. I'm still wired from the flight tonight—that belt-grazer kill, the 24 credits, the way the ship hummed when we docked—and I keep turning it over like a lucky coin. I know I should shut the screen and join her, but the stillness feels like the only time the city and I are both being honest about what we're holding."
+  },
+  {
+   "createdAt": "2026-11-18T19:19:44.208Z",
+   "type": "reflection",
+   "customId": "cp-POP-00663-c116-PRESS-wed-bjoibl",
+   "content": "I think the key to my success on Tuesday night was staying focused and adapting to the situations as they came up. I took the First Hunt contract, sold some iron ore, and managed to come out 24 credits up despite getting into a few fights. It's all about making the right decisions under pressure, something I'm used to from my day job as a Corporate Accountant."
+  },
+  {
+   "createdAt": "2026-11-21T15:15:39.319Z",
+   "type": "reflection",
+   "customId": "cp-POP-00663-c116-PRESS-sat-hipmne",
+   "content": "I think what changed between Tuesday and Friday nights was my strategy and the contracts I took. On Tuesday, I focused on the First Hunt: Belt-Grazers contract and sold some iron ore, but I got into a few fights. By Friday, I'd finished the First Hunt contract for a big payout and took on more contracts that rewarded exploration and trading, like Copper Requisition and Market Participation: Selling. I also sold more resources, which helped my credits. It was a more varied and successful approach, I guess."
+  }
+ ],
+ "readError": null
+}

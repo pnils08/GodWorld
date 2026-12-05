@@ -1,0 +1,41 @@
+{
+ "popid": "POP-00040",
+ "name": "Aaron Whitfield",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "City Manager",
+  "Neighborhood": "Rockridge",
+  "OrginCity": "Oakland",
+  "BirthYear": "1983",
+  "ageAt2042": 59,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": "POP-01036 Mei Wong",
+  "spouseName": "Mei Wong",
+  "NumChildren": "2",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00017",
+  "employerName": "City of Oakland",
+  "CitizenBio": "Former school principal in Rockridge. Locally embedded educator operating in direct proximity to several high-profile Oakland families including the Dillons. Steady civic presence in the neighborhood.",
+  "LifeHistory": "[Compressed: 12 entries | ? → ? | Dominant:Neighborhood,Daily,Compressed | Archetype:Drifter | AsOf:c116]\nY3C5 — [Neighborhood] navigated the stroller traffic on College Avenue and silently judged the parking jobs\nY3C5 — [Daily] slipped into the back pew at Foothill Baptist Tabernacle just to sit somewhere air-conditioned and quiet\nY3C5 — [Holiday] the holiday season brings warmth to the city, with Hanukkah lights twinkling in windows and festive gatherings filling the air.\nY3C6 — [Neighborhood] noticed the office crowd heading home\nY3C6 — [Lifestyle] read about something unfamiliar and kept pulling the thread\nY3C6 — [Neighborhood] argued about the best tamale cart on International Boulevard and refused to back down\nY3C6 — [Casino] the window paid — the week changed color\nY3C7 — [Civic] coordinated logistics across city departments\nY3C7 — [Neighborhood] stepped over a puddle reflecting the Tribune Tower neon and thought about taking a picture\nY3C8 — [Neighborhood-Sociability-Up-S] a flyer for a seniors lunch program flutters on a community bulletin board near a tidy sidewalk stretch\nY3C8 — [Neighborhood-Openness-Up-S] noticed three new pop-up restaurants on Telegraph and wondered how long any of them would last\nY3C8 — [Lifestyle-Openness-Up-S] started a small project with no deadline and no reason\nY3C9 — [Daily-Sociability-Up-S] drove the church van for the senior trip and listened to three hours of unfiltered neighborhood gossip\nY3C10 — [Personal-Composure-Up-S] found a quiet minute at a bookstore corner and a sense of anticipation hangs in the air\nY3C11 — [CivicRole-Down-S] A neighbor in Rockridge said people stopped showing up to the block meeting.\nY3C11 — [Neighborhood-Sociability-Up-S] a flyer for a seniors lunch program flutters on a community bulletin board\nY3C11 — [Daily-Composure-Up-S] slipped into the back pew at Foothill Baptist Tabernacle just to sit somewhere air-conditioned and quiet\nY3C12 — [Sports-Fandom-Up-S] kept score by hand at the kitchen table the way their father taught them\nY3C12 — [Sports-Fandom-Up-S] debated what an expansion team owes its city and decided: everything\nY3C12 — [Neighborhood-Composure-Down-S] compared rent notes with a neighbor over the fence in Rockridge\nY3C13 — [CivicRole-Up-S] An old acquaintance in Rockridge stopped them to say they are doing right by the neighborhood.\nY3C13 — [Sports-Win] checked the Civis Systems Field livestream just to see if the grass had been laid down yet\nY3C14 — [Sports-Fandom-Up-S] bought a new A's jersey and still riding the high from last night's win\nY3C14 — [Daily-Fandom-Up-M] took Mei Wong to the game and explained the infield fly rule twice\nY3C14 — [Daily-Drive-Up-M] stayed after school with Nia Patel to finish the project due in the morning"
+ },
+ "page": [
+  {
+   "createdAt": "2026-10-06T18:16:02.327Z",
+   "type": "reflection",
+   "customId": "cp-POP-00040-c110-PRESS",
+   "content": "Rockridge schools have always been a point of pride for the neighborhood. The quality index speaks for itself, and it’s clear that families here value education deeply. Enrollment’s been steady, which tells me people are committed to maintaining that standard."
+  },
+  {
+   "createdAt": "2026-11-26T19:16:49.636Z",
+   "type": "reflection",
+   "customId": "cp-POP-00040-c117-PRESS-thu-hegjbm",
+   "content": "Farrah, that’s a specific question, and I’d rather give you an accurate answer than a fast one. The C114 closeout and any other held items would go through our City Clerk’s office for records verification and public release—that’s standard procedure. But as for the exact date each becomes public? I don’t have that in front of me, and I won’t pretend I do. If you want, I can have my staff loop in the Clerk’s office this afternoon and get you a precise timeline. That’s the honest way to handle it."
+  }
+ ],
+ "readError": null
+}

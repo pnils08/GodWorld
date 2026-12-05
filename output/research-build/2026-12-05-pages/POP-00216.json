@@ -1,0 +1,65 @@
+{
+ "popid": "POP-00216",
+ "name": "Victor Alize",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Warehouse worker",
+  "Neighborhood": "Piedmont Ave",
+  "OrginCity": "",
+  "BirthYear": "1991",
+  "ageAt2042": 51,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "UNTRACKED",
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 16 entries | ? → ? | Dominant:Neighborhood,Daily,PrevEvening | Archetype:Connector | Mods:driven,magnetic,warm,steady,devoted to family | AsOf:c115]\nY3C4 — [Neighborhood] grabbed coffee from the cart outside Kaiser Permanente Oakland before the morning rush hit\nY3C5 — [Neighborhood] watched the fog roll over the port cranes from their front window\nY3C6 — [Lifestyle] spent too long in a bookstore aisle they'd never stopped at\nY3C6 — [Neighborhood] walked through the alleyways behind Telegraph to avoid the weekend crowd\nY3C6 — [Neighborhood] heard the freight trains clanking near the Port and timed their breathing to the rhythm\nY3C7 — [Personal] re-read an old journal page and didn't recognize the handwriting mood\nY3C7 — [Media] read the Tribune's front page twice — once for the news, once to see who was in it\nY3C8 — [Sports-Win] debated what an expansion team owes its city and decided: everything\nY3C9 — [Neighborhood-Composure-Up-S] dodged the running groups circling the lake and found a quiet bench near the pergola\nY3C9 — [Work] drank the free cold brew in the company kitchen and felt completely disconnected from the neighborhood outside\nY3C9 — [Personal-Composure-Up-S] found a quiet minute at a tree-lined cafe and let the week's noise settle\nY3C10 — [Civic Perception-Openness-Up-S] attended a community feedback session for the Fruitvale Transit Hub Phase II and actually felt heard\nY3C10 — [FirstFriday-Sociability-Up-S] enjoyed the art walk atmosphere\nY3C10 — [Civic Perception-Openness-Down-S] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C10 — [Personal-Warmth-Up-S] watched a couple argue quietly over groceries and rooted for them anyway\nY3C11 — [Micro-Event-Composure-Up-S] caught the coffee order coming out of their mouth before deciding to order it\nY3C11 — [Work] had a work moment: a safety drill that got real\nY3C11 — [Work] left work thinking about a safety drill that got real\nY3C11 — [Sports-Win] checked the Civis Systems Field livestream just to see if the grass had been laid down yet\nY3C11 — [Bond] Elliot Marbury became a real friend, not just a colleague\nY3C12 — [Relationship] spent time with a close friend\nY3C12 — [Neighborhood-Sociability-Up-S] a flyer for a seniors lunch program flutters on a community bulletin board\nY3C12 — [Lifestyle-Openness-Up-S] started a small project with no deadline and no reason\nY3C12 — [Work] left work thinking about a shift rumor that felt too accurate\nY3C13 — [Background-Outabout-Down-S] turned back halfway to the bus and unlocked the apartment door again\nY3C13 — [Sports-Fandom-Up-S] watched the finish from a packed bar and walked home in a crowd that didn't want to disperse\nY3C14 — [Neighborhood-Warmth-Up-M] split a plate with Elliot Marbury at Piedmont Avenue Bistro and argued over the bill\nY3C14 — [Background-Outabout-Down-S] took the short way home to avoid the block where something was going on\nY3C14 — [Media-Sociability-Up-S] caught the recap of last night's game at the counter and stayed for the second retelling\nY3C14 — [Daily-Sociability-Down-S] left by the side aisle during the last hymn to miss the talk in the parking lot\nY3C14 — [Neighborhood-Sociability-Up-M] met Dimas Wong for coffee at Piedmont Avenue Bistro and lost track of the hour"
+ },
+ "page": [
+  {
+   "createdAt": "2026-07-28T12:30:22.619Z",
+   "type": "reflection",
+   "customId": "cp-POP-00216-c102-morning",
+   "content": "Dimas and I? We’re solid—always have been. Even if we don’t grab drinks as much as we used to, I know he’s got my back, and I’ve got his. Elliot, though… work’s work. We get the job done, but there’s a distance there. Maybe it’s the years, maybe it’s just how things shook out. Either way, I don’t lose sleep over it."
+  },
+  {
+   "createdAt": "2026-08-07T22:00:39.870Z",
+   "type": "reflection",
+   "customId": "cp-POP-00216-c102-CONVO",
+   "content": "\"Dimas, man, it’s been too long! How’ve you been? I was just thinking about you the other day—remember that time we got lost driving to that MUBA game and ended up in the middle of nowhere?\" *laughs* \"Seriously though, we gotta catch up more often. You still rocking that old-school jumper?\"\n\"Life’s good, man, just keeping busy—you know how it is. The warehouse keeps me on my toes, and the family’s doing great. Hey, speaking of Freddie, I ran into him last month—he was talking about organizing a reunion game. You in? Or are you too rusty now?\" *grins, nudging him playfully*\n\"Defense? Man, I was the only one who could guard your sorry ass back in the day!\" *laughs hard, then sobers a little* \"Seriously though, let’s grab a beer soon—none of this running-into-each-other-every-five-years crap. You still go to that spot by the old train yard?\"\n\n---\n\n*adjusting the straps on my work gloves* Elliot, hey—been a minute. How’s the warehouse treating you these days? Heard they shuffled some crews around. *leans against a pallet, crossing my arms* You holding up alright with all that?\n*grunts, rolling my shoulders* Nah, finally got swapped to mornings—better for the knees, worse for dodging traffic. *rubs at a sore spot on my lower back* Though some days I miss the old crew’s noise. Place feels different without y’all around.\n*chuckles, shaking my head* Freddie? Man, that guy’s a legend. Saw him at the corner store last week—still puffing on those cigars, still talking about his glory days in MUBA. *smirks* Tried to recruit me for some pickup game, but these knees aren’t what they used to be. You still hoop at all?"
+  },
+  {
+   "createdAt": "2026-08-18T18:19:42.788Z",
+   "type": "reflection",
+   "customId": "cp-POP-00216-c103-PRESS",
+   "content": "Piedmont Heights? That don't sound right—ain't no restaurant by that name around here. Tribune oughta ask who's putting that out there and why.\n\n---\n\nPiedmont Heights? That’s not a place I’ve ever heard of around here, and I’ve been walking these streets for years. The Tribune should ask who’s behind it and why it’s popping up now."
+  },
+  {
+   "createdAt": "2026-08-20T18:15:58.606Z",
+   "type": "reflection",
+   "customId": "cp-POP-00216-c104-PRESS",
+   "content": "Sandra's always been tough as nails—if she's got a seasonal health concern, it's got to be something real serious. The Tribune should ask what changed this year that hit her harder than usual."
+  },
+  {
+   "createdAt": "2026-10-27T12:30:21.828Z",
+   "type": "reflection",
+   "customId": "cp-POP-00216-c113-morning",
+   "content": "Darrin. Man, that guy's been through the ringer and back, and he's still standing. We ain't tight like Dimas and me, but I respect the hell out of him. Missed half a season, comes back, and still swings like he's got something to prove. Between us? I think he knows I'm in his corner—hell, this whole city is. But there's a quiet part where we both know his body's betrayed him twice now, and that weighs on him more than he lets on. I just hope he's got one more full season in him, for his sake, not just for the scoreboard."
+  },
+  {
+   "createdAt": "2026-10-28T22:00:24.602Z",
+   "type": "reflection",
+   "customId": "cp-POP-00216-c113-CONVO",
+   "content": "Dimas! Good to see you, man. Was just thinking about you the other day—how long’s it been since we actually caught up, not just waved from across the street?\nThe family's good, real good. Maria's been talking about planning a big summer barbecue, and the kids are keeping us busy—which is exactly how I like it. How about you? Your folks still staying over in Alameda?\nThat's exactly what I keep telling myself—nothing beats good food and good people on a warm evening. Listen, we should make it official. You and your family come over once the weather holds, and we'll fire up the grill. No excuses this time."
+  }
+ ],
+ "readError": null
+}

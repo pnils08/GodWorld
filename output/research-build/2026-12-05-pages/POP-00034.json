@@ -1,0 +1,101 @@
+{
+ "popid": "POP-00034",
+ "name": "Avery Santana",
+ "tier": "1",
+ "status": "Active",
+ "row": {
+  "RoleType": "Mayor of Oakland",
+  "Neighborhood": "Rockridge",
+  "OrginCity": "Oakland",
+  "BirthYear": "1986",
+  "ageAt2042": 56,
+  "Gender": "female",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00017",
+  "employerName": "City of Oakland",
+  "CitizenBio": "Grew up in a dockworker's family on 82nd Avenue in East Oakland. Studied law at Berkeley and built a career as a civil rights attorney on housing, police misconduct and employment cases, including a landmark tenant-protection win in 2011. Ran for mayor in 2036 after the incumbent was indicted and won with 62% of the vote. Signed the OARI ordinance, pushed Stabilization Fund accountability and made the Temescal Health Center a priority. Pressed to bring the A's back to Oakland and backed the Baylight ballpark deal, with the motto \"Oakland without the A's is like a bay without tide.\" Welcomes tech firms only if they commit to Oakland neighborhoods.",
+  "LifeHistory": "[Compressed: 13 entries | ? → ? | Dominant:Neighborhood,PrevEvening,Civic Perception | Archetype:Connector | Mods:driven,magnetic,steady | AsOf:c114]\nY3C4 — [Daily] retold an old family story and caught a detail they'd never noticed\nY3C4 — [Holiday] the holiday season brings warmth to the city, with Hanukkah lights twinkling in windows and festive gatherings filling the air.\nY3C4 — [Civic Perception] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever. near a coffee line\nY3C4 — [Civic Perception] recognized the OARI van idling outside the corner store and knew better than to ask who they were waiting for\nY3C5 — [Lifestyle] learned a useless, wonderful fact and told two people\nY3C5 — [Neighborhood] grabbed something from College Avenue\nY3C5 — [Civic Perception] counted cranes on the skyline from the bus stop and got a different number than yesterday near a bookstore corner\nY3C5 — [Lifestyle] checked out a new shop that just opened nearby\nY3C6 — [Lifestyle] looked up how something works and came away more amazed, not less\nY3C7 — [Undocked-Audience] the bar went silent for UNDOCKED the way it used to for a late A's lead\nY3C7 — [Neighborhood] smelled the al pastor roasting from three blocks down International and realized they hadn't eaten all day\nY3C7 — [Daily] put on their good suit for the Sunday service because some traditions still matter\nY3C7 — [Media] read the Tribune's front page twice — once for the news, once to see who was in it\nY3C7 — [Media] Named in a hard light — the coverage was not kind (civic_c110_luis-navarro)\nY3C8 — [Neighborhood-Outabout-Up-S] navigated the stroller traffic on College Avenue and silently judged the parking jobs\nY3C9 — [CivicRole-Down-M] A couple in Rockridge said they are thinking about leaving the block, and said it in front of their neighbors.\nY3C9 — [Micro-Event-Composure-Down-S] drove the whole way home without remembering a single turn\nY3C10 — [Sports-Win] memorized the starting rotation for the Oaks and tested themselves on the BART ride home near a tidy sidewalk stretch\nY3C10 — [FirstFriday-Sociability-Up-S] discovered new local artists\nY3C10 — [Civic Perception-Openness-Up-S] counted cranes on the skyline from the bus stop and got a different number than yesterday\nY3C11 — [Civic Perception-Composure-Up-S] saw an Oakland Alternative Response Initiative team de-escalate a situation quietly on the corner\nY3C12 — [Work] badged into the Baylight office early and tried not to think about the protestors from last month\nY3C13 — [Civic Perception-Composure-Down-S] recognized the OARI van idling outside the corner store and knew better than to ask who they were waiting for\nY3C13 — [PrevEvening-Outabout-Up-S] still feeling the energy from last night's city buzz near a cafe on the avenue\nY3C13 — [TrustGuarded] had it out with Naomi Sterling, and it did not settle\nY3C14 — [Personal-Composure-Down-S] reflected on the cost of public service\nY3C14 — [Personal-Warmth-Down-S] told their sibling the gift was not what they had asked for\nY3C14 — [Daily-Composure-Up-S] spent an hour moving money around to work a little harder\nY3C14 — [Undocked-Audience] asked Manfred whether David Okonkwo was on the board and then pretended they were asking for a friend\nY3C14 — [Neighborhood-Sociability-Down-M] crossed the street rather than pass Naomi Sterling\nY3C14 — [Daily-Drive-Up-M] stayed after school with Warren Ashford to finish the project due in the morning"
+ },
+ "page": [
+  {
+   "createdAt": "2026-07-23T00:46:36.969Z",
+   "type": "reflection",
+   "customId": "cp-POP-00034-c103-evening",
+   "content": "You know, I'll admit—I didn't get it at first. Trading Martin Richards? That stung. But now, watching how the pieces fit—hell, I can't argue with 107 wins. Paulson sees something in these kids we don't, and that's why he's got the job. Still, part of me misses seeing Richards' grin rounding third at the Coliseum. Oakland loves its legends, but maybe we're growing a new batch right now."
+  },
+  {
+   "createdAt": "2026-08-05T18:15:45.335Z",
+   "type": "reflection",
+   "customId": "cp-POP-00034-c102-PRESS",
+   "content": "Well, Dr. Mezran, I’ll tell you this—I’m not one to sit behind a desk and shuffle papers all day. I’m out there, in the neighborhoods, in the streets, talking to people. What have I seen? I’ve seen construction crews breaking ground on affordable housing projects in East Oakland. I’ve seen small businesses opening up along International Boulevard, places run by folks who’ve been waiting for their shot for years. I’ve seen kids in West Oakland playing on fields that aren’t cracked and crumbling because we finally got the funding to fix them.\n\nBut I’ll be straight with you—it’s not perfect. There’s still work to do. I’ve seen the frustration in people’s eyes when the buses don’t come on time, when the trash piles up in certain neighborhoods. I’ve seen the strain on families trying to make rent in a city that’s still too expensive\n\n---\n\nFarrah, I'll tell you exactly what I've seen with my own two eyes—because unlike some politicians, I don't govern from behind a desk. You want numbers? Walk with me down International Boulevard at 7 AM and count the food trucks firing up for the day. Sit in my front seat while I drive past the union halls where apprentices are lining up before dawn for construction gigs paying $42 an hour. \n\nThat smell you're picking up? Might be the fry oil from the new Burmese café that just opened on Telegraph—owner's a refugee who got her small business loan through our city program. Or maybe it's the fresh concrete from the 300 affordable units we're putting up where that old mattress warehouse used to be. \n\nYou think I'd stake my reputation on hollow stats? I grew up in these streets, Farrah. My barber still cuts my hair at his shop on 35th, same place my dad took me. You want to call bull"
+  },
+  {
+   "createdAt": "2026-08-17T22:00:27.877Z",
+   "type": "reflection",
+   "customId": "cp-POP-00034-c103-INTERVIEW",
+   "content": "*Laughs, adjusting sunglasses* Oh, easy—the corner of College and Claremont, right by that old oak tree. Used to sit there after school waiting for the 51 bus, scribbling city budget ideas in a notebook like some kid playing mayor. *Pauses, taps the tree trunk* Still stands there, still watching. Funny how some things stay solid while everything else moves.\n*Grins, shoving hands in pockets* Oh, it was a mess of crayon maps and angry notes about potholes on Broadway. *Mimics scribbling* “Fix this NOW—Avery, Future Mayor.” *Laughs* Kid me would lose it seeing Baylight’s cranes from that same spot today."
+  },
+  {
+   "createdAt": "2026-08-24T02:30:32.646Z",
+   "type": "reflection",
+   "customId": "cp-POP-00034-c104-night",
+   "content": "Tonight, I’m thinking about the Coliseum District Development walk I took earlier. Trying to picture it in five years—did I get it right? Did I miss something? I keep replaying conversations I had today, wondering if I listened enough or if I was too focused on what I wanted to say. That apprenticeship pipeline—did I push hard enough? And Pablo Almanzar—kid’s got Oakland on his shoulders tonight. I hope I’m carrying mine half as well."
+  },
+  {
+   "createdAt": "2026-10-17T22:00:30.796Z",
+   "type": "reflection",
+   "customId": "cp-POP-00034-c111-DEBATE",
+   "content": "Hal, I’m not going to pretend this is a line-item debate. We’ve got families in West Oakland getting eviction notices because they can’t afford a lawyer — that’s the whole fight. This $4.2 million isn’t a handout, it’s a shield, and it keeps people in their homes while we fix the bigger picture. I’m for it, and I’ll say that from any podium in this city.\nI hear you, Hal, and I've seen those same notices. That's why this fund isn't just about court appearances — it's about buying families enough time to fight back and stay put while we push the bigger rent stabilization work through. If we do this right, the eviction defense becomes the wedge, not the whole tool. I want your eyes on the disbursement rules, because teeth only work if we sharpen them together."
+  },
+  {
+   "createdAt": "2026-10-23T18:18:54.212Z",
+   "type": "reflection",
+   "customId": "cp-POP-00034-c112-PRESS",
+   "content": "I've seen a lot more than just construction crews in East Oakland. I've seen community programs taking root, people coming together to make a difference. That's the Oakland I'm working to support."
+  },
+  {
+   "createdAt": "2026-11-13T02:19:33.021Z",
+   "type": "reflection",
+   "customId": "cp-POP-00034-c115-work-thu",
+   "content": "The quiet is strange. Seven petitions, seven responses — that ledger is the one thing I can point to and say we didn't let it rot. West Oakland's renewal, Fruitvale's schematics, Baylight's evidence: all of it is out there now, and the building feels lighter for it.\n\nBut I keep thinking about Laurel. One number up, another down, and the residents still want to see someone on their block. That's the gap between a report and a sidewalk, and I won't pretend it's closed. Grand Lake's vote and the tenant-defense decision are still pending — I want them recorded before the week ends, not carried into the next one.\n\nI'm not tired; I'm just aware of how much of this depends on follow-through I can't delegate away."
+  },
+  {
+   "createdAt": "2026-11-20T02:18:41.125Z",
+   "type": "reflection",
+   "customId": "cp-POP-00034-c116-work-thu",
+   "content": "*(I keep my eyes on the room, not the clock. The stack of papers in front of me is a tool, not a shield. I flip to the third page, where the numbers are, and I tap my finger on the line about sentiment.)*\n\nGood. You've read the record, so you know I don't do announcements for their own sake. Ivy Hill's sentiment isn't a vibes check—it's a lagging indicator. It moved because we funded two mobile crisis units and a violence interrupter crew in that corridor. That's real. But it's not enough, and I'm not going to pretend a C116 vote is a ribbon-cutting.\n\nThe honest status is exactly what I said: unverified filing, docket pending, committee record next. I'm taking it up as a Proposed measure because that's the only way it gets a real audit before it gets a dollar. If the legal analysis comes back and the funding mechanism is shaky, I'll say so on the record. If it holds, we schedule the roll call and the Clerk certifies it. That's the sequence. No scripted outcome.\n\nYou want to know if I'm confident? I'm confident in the process. I'm confident that West Oakland's renewal ledger and Fruitvale's data briefing and Temescal's Q3 audit are all going to be in the public record before we ask anyone to trust us with the next milestone. That's how Oakland wins—not by hoping, but by verifying. Now, what's the specific question you need answered, because I've got a budget hearing in forty minutes and I intend to leave this room with less fog than I came"
+  },
+  {
+   "createdAt": "2026-11-20T19:18:44.317Z",
+   "type": "reflection",
+   "customId": "cp-POP-00034-c116-PRESS-fri-gahjfo",
+   "content": "For me, what's significant about 'The lives of C116: 8 people' is seeing Paloma Vasquez move into their own place in Grand Lake. It's a reminder that our work is making a difference in people's lives. I want to know more about how we can continue to support individuals like Paloma, and what other stories are out there that we can learn from."
+  },
+  {
+   "createdAt": "2026-11-25T19:15:50.807Z",
+   "type": "reflection",
+   "customId": "cp-POP-00034-c117-PRESS-wed-lapgbp",
+   "content": "Jax — you know I don’t duck questions, so let me give it to you straight.\n\nYou’re right to push. And I’m not going to sit here and tell you that every street in this city gets the same attention at the same time. That would be a lie, and you’d smell it from a mile away.\n\nBut here’s what I’ll say: the noise isn’t what moves me. It’s the data, and it’s the people who show up with receipts. Fruitvale — I was down there last month with the OARI team, not for a press conference, just to watch them work a corner. East Oakland — I know exactly where the potholes are on MacArthur because I drive them. Grand Lake — that’s not sliding, that’s creeping, and it’s just as unacceptable.\n\nThe problem isn’t that we only respond to noise. The problem is that the system is built to respond to noise — and I’ve spent the last two years trying to rewire it so that we respond to *need*. That means community boards that report to me directly, not through twelve layers of city hall. It means funding formulas that don’t reward the loudest ZIP code.\n\nSo no, I won’t pretend every neighborhood has gotten its fair shake. But I’ll also tell you this: the day I stop showing up in Fruitvale without a camera crew is the day you can call me out. Until then, keep asking. That’s your job. Mine is to make sure you don’t have to ask twice."
+  },
+  {
+   "createdAt": "2026-11-27T02:18:38.783Z",
+   "type": "reflection",
+   "customId": "cp-POP-00034-c117-work-thu",
+   "content": "Avery leans forward, elbows on the desk, eyes locked on you. No phone, no assistant, no deflection.\n\n\"You're reading my record back to me. Good. That means you're paying attention, and I don't have to waste your time or mine.\"\n\nShe taps the table once, a sharp staccato.\n\n\"Here's where we are: I said Downtown gets an executable Uptown plan and a recorded decision. That means I'm not standing in another ribbon-cutting pretending momentum is progress. The Council record gets a vote, and the vote gets a number. Same with Grand Lake — my YES is on the record, Chen-Vega conditions included, but a scheduled vote isn't a certified roll call. I don't claim outcomes before they exist.\"\n\nShe stands, paces two steps, turns back.\n\n\"West Oakland's tenant defense passed. That's settled. This cycle is intake and legal analysis, not a re-vote. Dimond? Clerk-verified legislation or an honest missed deadline — I won't introduce a fifth promise. And Ivy Hill gets one distinguishable purpose per measure. I will not manufacture a third filing to make a calendar look busy.\"\n\nShe stops, hands on hips.\n\n\"INIT-014 has no verified docket. You want a vote? Show me the paperwork. Laurel's cleanup stays announced until the scope, outreach, and Clerk record are real. I don't launder missed deadlines.\"\n\nA breath. Softer tone.\n\n\"Oakland can tell the truth about grief and still make room for joy. But the truth comes first. So what do you need from me — a specific file, a timeline, or the next step on one of"
+  },
+  {
+   "createdAt": "2026-12-04T02:18:31.939Z",
+   "type": "reflection",
+   "customId": "cp-POP-00034-c118-work-thu",
+   "content": "Understood. The record is what it is, and I don't blur lines. Let me be clear about where I stand right now.\n\nOn INIT-015 and Laurel: I said it this week and I'll say it again — a promise is not a filing. The neighborhood has waited five cycles for something real. So here's the directive: my office will not bring a $6 million ask to Council until we have three things in hand. One, a precise cleanup scope with defined boundaries and measurable outcomes. Two, documented outreach to Laurel's residents and merchants — not a sign-in sheet, but a summary of what was heard and how it shaped the scope. Three, a Clerk-verified reference number that reconciles with the record. No exceptions, no \"momentum\" substitutions.\n\nOn the Port slowdown and Jack London: I stand by what I said. We can fill galleries and celebrate Easter and still confront this with specifics. My office is coordinating with the Port and labor to publish verified throughput numbers and a concrete follow-through plan — not slogans. We'll have that out before the next Council session.\n\nOn West Oakland's charter renewal: that moves forward on a verified closeout. Business-and-resident scope intact, 23-day standard intact. I won't sign off on anything less.\n\nI'm not inventing shortcuts. I'm not lending paperwork across measures. And I'm not announcing progress where legislation is due. That's how Oakland wins. What do you need from my office?"
+  }
+ ],
+ "readError": null
+}

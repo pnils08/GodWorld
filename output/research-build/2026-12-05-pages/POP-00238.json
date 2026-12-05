@@ -1,0 +1,41 @@
+{
+ "popid": "POP-00238",
+ "name": "Clearence Leighton",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Physical Therapist",
+  "Neighborhood": "Piedmont Ave",
+  "OrginCity": "",
+  "BirthYear": "1990",
+  "ageAt2042": 52,
+  "Gender": "male",
+  "MaritalStatus": "divorced",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "1",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00097",
+  "employerName": "Temescal Community Health Center",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 12 entries | ? → ? | Dominant:Neighborhood,Compressed,Promotion | Archetype:Connector | Mods:driven,magnetic,warm,steady,family-minded | AsOf:c115]\nY3C5 — [Civic Perception] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence\nY3C5 — [Sports] heard the block erupt through an open window when the final out landed\nY3C5 — [Sports] hung the new Oaks banner in the window facing the street\nY3C5 — [Daily] caught the talk going around about the customer dispute\nY3C6 — [Career-Hired] Left Oakland Hospital for an opening at Temescal Community Health Center\nY3C6 — [Daily] smelled something on the stove next door that belonged to childhood\nY3C6 — [Neighborhood] walked through the alleyways behind Telegraph to avoid the weekend crowd\nY3C6 — [Neighborhood] smelled the al pastor roasting from three blocks down International and realized they hadn't eaten all day\nY3C6 — [Neighborhood] noticed a familiar face missing from the morning routine\nY3C7 — [LifeEvent-Promotion-Down-S] A supervisor at Temescal Community Health Center corrected them in front of a customer.\nY3C7 — [Personal] kept a small promise to themselves nobody else knew about near a bench on the hospital grounds\nY3C8 — [Personal-Composure-Up-S] wondered when exactly they became the adult in the room\nY3C9 — [Work] badged into the Baylight office early and tried not to think about the protestors from last month\nY3C10 — [Civic Perception-Openness-Up-S] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence\nY3C10 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit\nY3C10 — [Daily-Warmth-Up-S] organized the clothing drive donations and recognized a coat they had donated two years ago near a tree-lined cafe\nY3C11 — [Education] spent time learning new skills informally\nY3C11 — [Civic Perception-Openness-Down-S] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C11 — [Daily-Integrity-Up-S] put on their good suit for the Sunday service because some traditions still matter near a calm sidewalk stretch\nY3C11 — [Undocked-Audience] someone at the bar called a napkin a ledger and nobody laughed\nY3C12 — [Neighborhood-Family-Up-S] bought pastries for the Sunday table at the patisserie on the avenue\nY3C12 — [Civic Perception-Composure-Up-S] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C13 — [Daily-Composure-Down-S] checked the front door lock three times after everyone else was asleep near the hospital cafeteria\nY3C13 — [Background-Outabout-Down-S] shut the curtains when a neighbor called up about the evening stroll\nY3C14 — [Neighborhood-Warmth-Up-S] stepped aside for families walking home from B'nai Tikvah"
+ },
+ "page": [
+  {
+   "createdAt": "2026-07-26T00:30:14.440Z",
+   "type": "reflection",
+   "customId": "cp-POP-00238-c102-evening",
+   "content": "I keep thinking about that moment this morning when I almost skipped stretching before my first session, but then I took the time anyway. It’s funny how those little choices can ripple through the day. I felt more grounded, more present with my patients. Later, when I called my daughter and she sounded stressed about school, I was glad I had the patience to really listen instead of rushing through it. It’s those small, quiet decisions that leave me feeling like I’m aligning with something deeper, even if I can’t quite name it."
+  },
+  {
+   "createdAt": "2026-10-20T12:30:25.254Z",
+   "type": "reflection",
+   "customId": "cp-POP-00238-c112-morning",
+   "content": "Darrin. Yeah, he's been on my mind more than I'd like to admit. We’re not friends, not really—not the kind you call for a beer. But there’s a respect there, a quiet nod across the clinic hallway that says we’ve both been through the wringer and come out the other side. Lately though, I catch myself wondering if he sees me as more than just the guy who fixes his shoulder. Maybe I’m just looking for a familiar face in a city that’s been feeling a little too big for me these days. Truth is, I don’t know where we stand, and that uncertainty sits heavier than I’d like to say out loud."
+  }
+ ],
+ "readError": null
+}

@@ -1,0 +1,35 @@
+{
+ "popid": "POP-00916",
+ "name": "Jia Pena",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Dental Hygienist",
+  "Neighborhood": "Temescal",
+  "OrginCity": "Oakland",
+  "BirthYear": "2007",
+  "ageAt2042": 35,
+  "Gender": "female",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "2",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00025",
+  "employerName": "Piedmont Avenue Medical Center",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 12 entries | ? → ? | Dominant:Daily,Neighborhood,Money | Archetype:Drifter | AsOf:c116]\nY3C3 — [Sports] watched the ninth from a packed bar and walked home in a crowd that didn't want to disperse\nY3C3 — [Neighborhood] passed the community clinic line and recognized three people they went to high school with\nY3C3 — [Holiday] the holiday season brings warmth to the city, with Hanukkah lights twinkling in windows and festive gatherings filling the air.\nY3C4 — [Sports] watched the kids on the corner re-enact the play twice, arguing the call both times\nY3C4 — [Neighborhood] dodged the running groups circling the lake and found a quiet bench near the pergola near a small gallery\nY3C4 — [Neighborhood] walked past the old Mandela Parkway encampment site and felt the quiet tension of the new development near a small gallery\nY3C4 — [Media] disagreed with a Tribune column out loud to an empty kitchen\nY3C6 — [Lifestyle] spent too long in a bookstore aisle they'd never stopped at\nY3C7 — [Neighborhood] compared rent notes with a neighbor over the fence in Temescal\nY3C8 — [Neighborhood-Outabout-Up-S] smelled the al pastor roasting from three blocks down International and realized they hadn't eaten all day near a clinic waiting room\nY3C8 — [Civic Perception-Sociability-Up-S] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C8 — [Neighborhood-Sociability-Up-S] held the door and got a whole conversation for it\nY3C9 — [Neighborhood-Composure-Up-S] watched the fog roll over the port cranes from their front window near Temescal Alley\nY3C10 — [FirstFriday-Sociability-Up-S] checked out First Friday galleries\nY3C10 — [FirstFriday-Sociability-Up-S] wandered through open studios\nY3C11 — [Daily-Integrity-Up-S] showed up to set up the chairs in the fellowship hall because if they didn't do it, no one would\nY3C11 — [Sports-Fandom-Up-S] heard the block erupt through an open window when the final play landed\nY3C11 — [Background-Warmth-Up-S] brought home a new plant and picked its spot carefully\nY3C12 — [PrevEvening-Outabout-Up-S] still feeling the energy from last night's city buzz\nY3C12 — [Civic Perception-Openness-Up-S] attended a community feedback session for the Fruitvale Transit Hub Phase II and actually felt heard\nY3C13 — [Undocked-Audience] kept count of the systems a pilot had seen out loud, waiting for the tenth like it was a home run\nY3C13 — [Daily-Warmth-Up-S] carried three boxes of canned goods from the pantry truck and felt it in their lower back\nY3C13 — [Civic Perception-Composure-Up-S] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C13 — [Civic Perception-Openness-Up-S] attended a community feedback session for the Fruitvale Transit Hub Phase II and actually felt heard\nY3C14 — [Neighborhood-Warmth-Up-S] bagged groceries on the line at Temescal Islamic Center Food Pantry for two hours\nY3C14 — [Civic Perception-Warmth-Up-S] helped a neighbor navigate the West Oakland Stabilization Fund portal because the interface was confusing\nY3C14 — [Neighborhood-Openness-Up-S] sat in the folding chairs at Postpartum Oakland Network longer than they meant to, listening"
+ },
+ "page": [
+  {
+   "createdAt": "2026-09-25T18:15:53.181Z",
+   "type": "reflection",
+   "customId": "cp-POP-00916-c108-PRESS",
+   "content": "It's the rhythm of it, I think. The way the neighborhood moves and breathes, and you’re part of that. It’s not glamorous, but it’s steady. You know the faces, the routines, and there’s something comforting in that. It’s like being part of a bigger thing, even if it’s just pulling shots or cleaning the machine."
+  }
+ ],
+ "readError": null
+}

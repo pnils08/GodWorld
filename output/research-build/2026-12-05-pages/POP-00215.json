@@ -1,0 +1,41 @@
+{
+ "popid": "POP-00215",
+ "name": "Ricky Wilton",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Janitor",
+  "Neighborhood": "Downtown",
+  "OrginCity": "",
+  "BirthYear": "1983",
+  "ageAt2042": 59,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "2",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00017",
+  "employerName": "City of Oakland",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 8 entries | ? → ? | Dominant:Compressed,Micro-Event,Neighborhood | Archetype:Anchor | Mods:driven,outgoing,unshakable,devoted to family | AsOf:c115]\nY3C1 — [Education-Cultural] engaged with cultural programming and events\nY3C1 — [Neighborhood] smelled the al pastor roasting from three blocks down International and realized they hadn't eaten all day\nY3C1 — [Civic Perception] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C1 — [Personal] saw someone running for the bus make it, and felt weirdly invested\nY3C1 — [Money] an unplanned $2100 week — savings took the hit\nY3C2 — [Maneuver-Climb] playing to climb — the house first\nY3C2 — [Work] pushed the wide broom down the school hallway after the bell rang and enjoyed the total silence\nY3C2 — [Neighborhood] Downtown is thriving, with events drawing crowds and new faces adding to the vibrant mix of the neighborhood.\nY3C3 — [Neighborhood] grabbed coffee from the cart outside Kaiser Permanente Oakland before the morning rush hit\nY3C5 — [Personal] found a quiet minute at a public office lobby and $MOOD\nY3C5 — [Personal] heard a kid explain something to a parent with total authority and grinned\nY3C6 — [PrevEvening] lined up at the night market stall that always runs out of skewers by 10pm\nY3C6 — [Neighborhood] stepped over a puddle reflecting the Tribune Tower neon and thought about taking a picture\nY3C7 — [Friction] noticed the corner had a different crowd after dark\nY3C7 — [PrevEvening] noticed neighbors being more watchful today\nY3C7 — [Media] read the Tribune's front page twice — once for the news, once to see who was in it\nY3C8 — [Civic Perception-Composure-Up-S] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C8 — [Casino] the slip came back empty\nY3C9 — [Personal-Composure-Up-S] caught their reflection in a shop window and stood a little straighter\nY3C9 — [Neighborhood-Composure-Up-S] dodged the running groups circling the lake and found a quiet bench near the pergola\nY3C12 — [Media] saved the Tribune clipping with their neighborhood in it — the good one\nY3C13 — [Neighborhood-Sociability-Down-S] heard the laughter next door through the wall and turned the television up\nY3C13 — [Neighborhood-Composure-Down-S] compared rent notes with a neighbor over the fence in Downtown\nY3C13 — [Civic Perception-Openness-Down-S] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C14 — [Neighborhood-Sociability-Up-M] had dinner with Beatrix Santos at Midnight Bistro\nY3C14 — [FirstFriday-Outabout-Up-S] enjoyed the art walk atmosphere\nY3C14 — [PrevEvening-Outabout-Up-S] lined up at the night market stall that always runs out of skewers by 10pm\nY3C14 — [Neighborhood-Sociability-Up-M] met Iris Baron for coffee at SpeedyBurger and lost track of the hour\nY3C14 — [Daily-Fandom-Up-M] took Beatrix Santos to the game and explained the infield fly rule twice"
+ },
+ "page": [
+  {
+   "createdAt": "2026-10-03T12:30:20.257Z",
+   "type": "reflection",
+   "customId": "cp-POP-00215-c109-morning",
+   "content": "That damn radiator in the bedroom started clanking again before the sun was even up. Like it’s got something to prove, rattling like an old subway car. Iris swears it just needs a good bleed, but I swear it’s laughing at me. Makes me miss the old place—quieter walls, at least. Wonder if the super’s even awake yet to hear me cuss at it."
+  },
+  {
+   "createdAt": "2026-10-04T22:00:53.014Z",
+   "type": "reflection",
+   "customId": "cp-POP-00215-c109-CONVO",
+   "content": "\"Hey Iris, long time no see. How've you been? Still keeping up with that radiator advice?\" *I grin, shaking my head.* \"I swear it’s got a mind of its own—clanking away like it’s auditioning for some noisy orchestra.\"\n\"Life’s been steady—work’s keeping me on my toes, as usual. But you know me, I can’t sit still for long. How are the kids? Still running circles around you?\" *I chuckle, leaning against the wall.* \"They grow up so fast—feels like yesterday mine were that age.\"\n*I nod, grinning.* \"Sounds like you’ve got a future shortstop and a rock climber on your hands. Speaking of baseball—did you catch that last A’s game? The way Ellis pitched? Man, that was something else. Makes me miss catching my boys’ little league games.\""
+  }
+ ],
+ "readError": null
+}

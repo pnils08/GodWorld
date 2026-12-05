@@ -1,0 +1,47 @@
+{
+ "popid": "POP-00317",
+ "name": "Lila Bennington",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Oakland City Schools Elementary Teacher",
+  "Neighborhood": "Fruitvale",
+  "OrginCity": "",
+  "BirthYear": "1989",
+  "ageAt2042": 53,
+  "Gender": "female",
+  "MaritalStatus": "single",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00016",
+  "employerName": "Oakland City Schools",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 17 entries | ? → ? | Dominant:Neighborhood,Maneuver-Climb,Daily | Archetype:Striver | Mods:driven,outgoing,warm,curious,family-minded,a real fan | AsOf:c115]\nY3C6 — [Strain] worked through another weekend and called it fine\nY3C6 — [Personal] wondered when exactly they became the adult in the room\nY3C6 — [Neighborhood] grabbed coffee from the cart outside Kaiser Permanente Oakland before the morning rush hit\nY3C6 — [Neighborhood] walked the perimeter of the Coliseum District Development and tried to picture what it would look like in five years\nY3C7 — [Neighborhood] stopped by a familiar Fruitvale spot\nY3C7 — [Strain] could not switch off, even at the table\nY3C7 — [Civic Perception] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C7 — [Neighborhood] the crowd at the transit hub buzzed about the game long after the final play\nY3C8 — [Strain] the third late night this week, and the ceiling again at four\nY3C9 — [Strain] worked through another weekend and called it fine\nY3C9 — [Sports-Fandom-Up-S] wore the green-and-gold cap to the corner store and got three nods for it\nY3C9 — [Neighborhood-Outabout-Up-S] felt quietly lucky to call Fruitvale home near Fruitvale BART area\nY3C9 — [Media] saved the Tribune clipping with their neighborhood in it — the good one\nY3C9 — [Background-Composure-Up-S] reorganized a closet and found something thought lost\nY3C10 — [Strain] could not switch off, even at the table\nY3C10 — [Civic Perception-Composure-Up-S] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C11 — [Friction] the for-rent signs outnumbered the welcome mats this month\nY3C11 — [Strain] the third late night this week, and the ceiling again at four\nY3C11 — [Media] saved the Tribune clipping with their neighborhood in it — the good one\nY3C11 — [Neighborhood-Outabout-Up-S] felt a lift at Fruitvale Diner after the win\nY3C12 — [Strain] worked through another weekend and called it fine\nY3C12 — [Undocked-Audience] argued over whether a night spent chasing contracts beats a night chasing the galaxy's own marks, now that the board counts the marks first\nY3C13 — [Personal-Openness-Up-S] re-read an old journal page and didn't recognize the handwriting mood\nY3C13 — [Civic Perception-Openness-Up-S] the Fruitvale Transit Hub Phase II is sparking excitement, with plans for a brighter future taking shape.\nY3C13 — [Civic Perception-Composure-Up-S] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C13 — [PrevEvening-Outabout-Up-S] overheard coworkers talking about last night's scene\nY3C14 — [Background-Openness-Up-S] noticed minor shifts in everyday neighborhood flow\nY3C14 — [Friction] heard the rent talk on the block turn sharp\nY3C14 — [Strain] worked through another weekend and called it fine\nY3C14 — [Daily-Family-Up-M] stood at the fence with Bodhi Davis for a Saturday game at Fruitvale Summer Speed Series\nY3C14 — [Personal-Integrity-Up-S] said no to something and felt the shape of who they are in it\nY3C14 — [Personal-Drive-Down-S] decided the plan could wait until the new year and felt lighter for it\nY3C14 — [Personal-Warmth-Down-S] watched a kid try the same trick twenty times and was annoyed, briefly, by the hope in it"
+ },
+ "page": [
+  {
+   "createdAt": "2026-07-23T00:53:07.080Z",
+   "type": "reflection",
+   "customId": "cp-POP-00317-c103-evening",
+   "content": "The hum of the Fruitvale night wraps around me like a familiar blanket — distant car engines, the occasional bark of a dog, the faint echoes of laughter from a porch down the street. The air smells faintly of earth and concrete, still holding onto the day’s warmth. I can hear the BART train rumbling in the distance, its rhythm steady and grounding. The streetlights cast soft pools of light, and I feel the pulse of life here, quiet but alive, like a heartbeat in the dark. It’s comforting, this mix of stillness and motion, like the city is exhaling after another day of hustle."
+  },
+  {
+   "createdAt": "2026-10-05T12:30:24.041Z",
+   "type": "reflection",
+   "customId": "cp-POP-00317-c110-morning",
+   "content": "Martin... I don’t know. Some days it feels like we’re just two people orbiting the same space but not really connecting. We’ve been friends for years, but lately, there’s this distance, like we’re both too wrapped up in our own worlds to really see each other. Maybe it’s me—I’ve been so caught up in work, in trying to keep everything together, that I haven’t made the effort. Or maybe it’s him, always moving, always focused on the next thing. Either way, it feels like something’s slipping, and I’m not sure how to catch it."
+  },
+  {
+   "createdAt": "2026-10-06T18:15:23.248Z",
+   "type": "reflection",
+   "customId": "cp-POP-00317-c110-PRESS",
+   "content": "Oh, I actually teach in Fruitvale, not Rockridge. But I can tell you that teaching anywhere in Oakland means constantly balancing the needs of so many different kids with what resources we actually have. The community here—when they show up for us—it makes all the difference. Just last week, one of my student's grandparents volunteered to help with reading circles. That kind of thing keeps me going."
+  }
+ ],
+ "readError": null
+}

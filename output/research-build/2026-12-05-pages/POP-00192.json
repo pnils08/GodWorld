@@ -1,0 +1,41 @@
+{
+ "popid": "POP-00192",
+ "name": "Bea Cartier",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Roofing Contractor",
+  "Neighborhood": "Laurel",
+  "OrginCity": "",
+  "BirthYear": "1977",
+  "ageAt2042": 65,
+  "Gender": "female",
+  "MaritalStatus": "single",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00020",
+  "employerName": "Baylight Construction Authority",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 14 entries | ? → ? | Dominant:Neighborhood,Personal,Daily | Archetype:Connector | Mods:driven,magnetic,curious,devoted to family | AsOf:c116]\nY3C6 — [Neighborhood] appreciated Laurel's quiet streets\nY3C6 — [Education] focused on indoor reading during fog\nY3C6 — [Neighborhood] navigated the stroller traffic on College Avenue and silently judged the parking jobs\nY3C6 — [Micro-Event] drove the whole way home without remembering a single turn\nY3C7 — [Community] felt stronger connection to their block\nY3C7 — [Undocked-Audience] practiced what they would say if the draw ever landed on them\nY3C7 — [Personal] wondered when exactly they became the adult in the room\nY3C8 — [QoL-Composure-Down-S] saw the clinic line stretch out the door\nY3C8 — [Neighborhood-Outabout-Up-S] smelled the al pastor roasting from three blocks down International and realized they hadn't eaten all day\nY3C8 — [Sports-Fandom-Up-S] the crack of a bat echoes from a nearby screen, drawing a small crowd of pedestrians to pause\nY3C9 — [Education] visited the neighborhood school library\nY3C9 — [Daily-Composure-Up-S] slipped into the back pew at Foothill Baptist Tabernacle just to sit somewhere air-conditioned and quiet\nY3C9 — [Neighborhood-Composure-Up-S] dodged the running groups circling the lake and found a quiet bench near the pergola\nY3C10 — [Neighborhood-Drive-Up-S] passed the Laurel campus lit up for night classes after the day shift\nY3C10 — [Civic Perception-Sociability-Up-S] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C10 — [Daily-Integrity-Up-S] put on their good suit for the Sunday service because some traditions still matter near a quiet main street\nY3C10 — [Civic Perception-Openness-Up-S] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence\nY3C11 — [Daily-Family-Down-S] cooked the full Sunday dinner out of habit and packed half of it straight into the freezer\nY3C12 — [Background-Openness-Up-S] noticed seasonal change in the air\nY3C12 — [Sports-Fandom-Up-S] debated what an expansion team owes its city and decided: everything\nY3C13 — [LifeEvent-Promotion-Down-S] Was left off the invite at Baylight Construction Authority for the meeting about their own account.\nY3C13 — [Personal-Composure-Down-S] wondered if a decision from years back had been the right one\nY3C13 — [Background-Outabout-Down-S] let the tickets go unused on the counter and did not offer them to anyone\nY3C13 — [Neighborhood-Drive-Up-S] passed the Laurel campus lit up for night classes after the day shift\nY3C13 — [Neighborhood-Outabout-Down-S] watched the third storefront this year paper over its windows\nY3C14 — [Personal-Composure-Up-S] found a quiet minute at Laurel Pharmacy and felt the season starting to turn\nY3C14 — [FirstFriday-Openness-Up-S] felt the creative energy of First Friday\nY3C14 — [Personal-Openness-Up-S] saw a stranger laugh at their phone and invented the joke all the way home"
+ },
+ "page": [
+  {
+   "createdAt": "2026-08-02T12:30:17.637Z",
+   "type": "reflection",
+   "customId": "cp-POP-00192-c102-morning",
+   "content": "Honestly? I'm restless. The kids are grown, the business is steady, but I keep feeling like I should be doing more—like there's something bigger I'm missing. Maybe it's seeing those A's players around town, all that energy and purpose, that makes me wonder if I settled too soon. But then I think about my crew, my family, and I know this life is enough. Still... that itch won't go away. Maybe I need to take on a bigger project, shake things up before I get too comfortable."
+  },
+  {
+   "createdAt": "2026-11-26T19:17:52.361Z",
+   "type": "reflection",
+   "customId": "cp-POP-00192-c117-PRESS-thu-coonfl",
+   "content": "*leans back on the tailgate of my truck, wipes a hand across the sweat on my forehead, and squints at the reporter like she just asked me to re-roof her grandma’s place in a hailstorm*\n\nTamsin, I’ll tell you straight—I wasn’t on that invite, and that stung a little, not gonna lie. My account? It’s the roofing contract with Baylight Construction Authority—been doing their commercial flat roofs for about six years now. Steady work, good crew, pays the bills and then some.\n\nHow’d I find out about the meeting? One of my foremen, Danny, heard it from a guy at the supply yard who saw the notice posted on their internal board. Then my oldest daughter’s neighbor works in their front office and mentioned it over the fence. So I found out secondhand, thirdhand, and by the time I got the actual email, it was already done. They didn’t even have the decency to tell me to my face.\n\nAnd the tickets on the counter? Yeah. Those were A’s tickets—box seats, behind home plate, a client gave them to me for last Sunday’s game. But after that meeting snub, I just let them sit there. Didn’t offer them to anyone. Let ’em go unused. It wasn’t about the game—it was about feeling like I wasn’t worth a damn invite to a conversation about my own work. So no, nobody got a free seat. Sometimes you just gotta let the ticket expire to remind yourself you’re not a doormat."
+  }
+ ],
+ "readError": null
+}

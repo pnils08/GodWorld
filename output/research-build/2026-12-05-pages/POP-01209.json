@@ -1,0 +1,47 @@
+{
+ "popid": "POP-01209",
+ "name": "Daniela Kapoor",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Teacher",
+  "Neighborhood": "Glenview",
+  "OrginCity": "",
+  "BirthYear": "2003",
+  "ageAt2042": 39,
+  "Gender": "female",
+  "MaritalStatus": "single",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": null,
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "Arrived in Glenview with the Cycle 112 migration wave — one of the households that filled the neighborhood's empty streets. Migration wave: settled Glenview under the citizen floor. Cycle marked by heightened city movement. Positive public sentiment supported emergence. \nY3C9 — [Neighborhood-Sociability-Up-S] passed the community clinic line and recognized three people they went to high school with near a front porch\nY3C10 — [Lifestyle-Openness-Up-S] started a small project with no deadline and no reason\nY3C10 — [Daily-Warmth-Up-S] found a forgotten photograph tucked in a book and sat with it a while near a quiet side street\nY3C10 — [Sports-Fandom-Up-S] the crack of a bat echoes from a nearby screen, drawing a small crowd of pedestrians to pause\nY3C11 — [Undocked-Audience] argued at the bar that Luis Taz only leads because nobody has flown a real contract yet\nY3C11 — [Neighborhood-Outabout-Up-S] watched the morning shuttles roll along the waterfront into the Baylight District and timed their own walk to beat them\nY3C11 — [Sports-Fandom-Up-S] the crack of a bat echoes from a nearby screen, drawing a small crowd of pedestrians to pause\nY3C12 — [PrevEvening-Sociability-Up-S] avoided Uptown after hearing about last night's crowds\nY3C12 — [Media] saved the Tribune clipping with their neighborhood in it — the good one\nY3C12 — [Neighborhood-Outabout-Up-S] watched the morning shuttles roll along the waterfront into the Baylight District and timed their own walk to beat them\nY3C12 — [Neighborhood-Outabout-Down-S] watched the third storefront this year paper over its windows\nY3C14 — [Undocked-Audience] folded a slip for David Okonkwo and then would not look at the table\nY3C14 — [Reputation] came back down and the week was still the flight\nY3C14 — [Undocked-Audience] heard two strangers on the 12 arguing Jett Walker's sell like it was civic business\nY3C14 — [Reputation] the belt paid and the chair still felt like a job"
+ },
+ "page": [
+  {
+   "createdAt": "2026-11-23T03:30:24.028Z",
+   "type": "reflection",
+   "customId": "cp-POP-01209-c117-night-sun",
+   "content": "*(I look up from the kitchen counter, a half-empty mug of tea in my hand. The window is cracked open a couple inches, letting in the cool air.)*\n\nHonestly? Right now it feels... quieter than it should be. There's a hum from the freeway a few blocks over, but it's distant, like a lullaby. I can hear a dog barking somewhere down the hill, and maybe the low rumble of a shuttle making its last run. But it's not the same as it used to be. Not since Jack London got so rowdy and we started avoiding Uptown. \n\nThe crack of a bat from a screen outside a bar used to carry all the way up here on nights like this. People would stop and watch, you know? Now it's just... my neighbor's porch light flickering. The paper over the windows at the corner store has started flapping in the wind. That sound — that's the one that sticks. It's like the neighborhood is holding its breath. \n\nI keep the TV on low, even when I'm not watching. Just to have a voice in the room. It's a single woman thing, I guess. But tonight, it's tuned to the sports recap, and they're still talking"
+  },
+  {
+   "createdAt": "2026-11-23T19:18:46.974Z",
+   "type": "reflection",
+   "customId": "cp-POP-01209-c117-PRESS-mon-edpoln",
+   "content": "Sunday night was a great flight on UNDOCKED. I was happy with how it went, I mined some good resources and jumped around to different systems. I went through Sol, Alpha Centauri, and a few others, and managed to earn a bunch of achievements. It was a lot of fun."
+  },
+  {
+   "createdAt": "2026-11-26T19:18:49.315Z",
+   "type": "reflection",
+   "customId": "cp-POP-01209-c117-PRESS-thu-hnpgbj",
+   "content": "(she glances up from the counter, wiping a stray crumb away with her thumb)\nHuh. That's a good question. Most people ask about the mining or the rankings, not the looking part.\n\nHonestly? I wasn't chasing any particular thing. It's more like... you know that feeling when you're walking through a neighborhood and you take a side street you've never noticed before, just to see where it goes? That's what it was. Each jump, I wanted to know what was out there. Sol, Alpha Centauri, the quiet little systems nobody talks about—they all have their own pace, their own kind of light.\n\nThe achievements? They're nice, sure. The points add up and it's fun to see your name climb the board. But they weren't the point. The point was the log at the end of the night. Writing down where I'd been, what I'd seen, what I'd pulled out of an asteroid belt—it made it feel like I'd actually *gone* somewhere. Like the city outside could stay quiet and shuttered, but up there, I was still moving."
+  }
+ ],
+ "readError": null
+}

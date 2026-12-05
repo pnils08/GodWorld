@@ -1,0 +1,39 @@
+{
+ "popid": "POP-00697",
+ "name": "Declan Toto",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Gene Therapy Counselor",
+  "Neighborhood": "Lake Merritt",
+  "OrginCity": "",
+  "BirthYear": "2002",
+  "ageAt2042": 40,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "1",
+  "ChildrenIds": [
+   "POP-00997"
+  ],
+  "childrenNames": [
+   "Omar Toto"
+  ],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00015",
+  "employerName": "Oakland Hospital",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 10 entries | ? → ? | Dominant:Money,PrevEvening,Compressed | Archetype:Striver | Mods:driven,family-minded | AsOf:c116]\nY3C2 — [Background] lent a neighbor a tool and got a story back with it\nY3C3 — [PrevEvening] avoided Jack London after hearing about last night's crowds\nY3C3 — [Daily] smelled something on the stove next door that belonged to childhood\nY3C3 — [Reputation] the bar went silent for UNDOCKED the way it used to for a late A's lead\nY3C3 — [Neighborhood] grabbed coffee from the cart outside Kaiser Permanente Oakland before the morning rush hit\nY3C5 — [Neighborhood] dodged the running groups circling the lake and found a quiet bench near the pergola\nY3C6 — [Neighborhood] recognized a face from years ago across the street\nY3C6 — [Civic Perception] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C6 — [Personal] found a quiet minute at a quiet side street and felt the season starting to turn\nY3C6 — [Daily] showed up to set up the chairs in the fellowship hall because if they didn't do it, no one would\nY3C7 — [Civic Perception] read the flyer about the Fruitvale Transit Hub delays and shook their head at the timeline\nY3C8 — [Neighborhood-Outabout-Up-S] stepped over a puddle reflecting the Tribune Tower neon and thought about taking a picture\nY3C8 — [Faith] the scent of incense drifts from the temple doors left ajar\nY3C8 — [Neighborhood-Composure-Up-S] watched the fog roll over the port cranes from their front window\nY3C8 — [Faith] joined the congregation at Cathedral of the Living Word\nY3C9 — [Neighborhood-Openness-Up-S] walked the perimeter of the Coliseum District Development and tried to picture what it would look like in five years\nY3C9 — [Civic Perception-Composure-Up-S] heard someone at the cafe complain about the Baylight District noise and bit their tongue\nY3C11 — [Background-Composure-Up-S] enjoyed a calm, uneventful day\nY3C11 — [Neighborhood-Composure-Down-S] took a different route home after the recent break-ins around Lake Merritt\nY3C12 — [Civic Perception-Composure-Up-S] saw an Oakland Alternative Response Initiative team de-escalate a situation quietly on the corner\nY3C13 — [Daily-Family-Down-S] ate dinner standing in the kitchen instead of at the table with the others\nY3C13 — [Personal-Warmth-Down-S] felt glad when the kid across the hall got scolded on the landing\nY3C13 — [Background-Composure-Up-S] reorganized a closet and found something thought lost\nY3C13 — [Neighborhood-Sociability-Down-S] saw a familiar face across the street and studied a shop window until it passed near a small park\nY3C14 — [Sports-Loss] argued with a stranger about the Oaks bench depth and ended up buying them a beer\nY3C14 — [Personal-Composure-Down-S] wondered if a decision from years back had been the right one\nY3C14 — [Sports-Fandom-Down-S] turned the game off before the end and told nobody\nY3C14 — [Media-Sociability-Up-S] read the Tribune's front page twice — once for the news, once to see who was in it\nY3C14 — [Neighborhood-Warmth-Up-M] stopped by Inez Diop's place and stayed longer than planned\nY3C14 — [Neighborhood-Warmth-Up-M] split a plate with Miriam Shelton at The Pergola Cafe and argued over the bill"
+ },
+ "page": [
+  {
+   "createdAt": "2026-11-05T19:15:47.901Z",
+   "type": "reflection",
+   "customId": "cp-POP-00697-c114-PRESS-thu-oepdjl",
+   "content": "I've joined the congregation at Cathedral of the Living Word, and I have to say, it's been a really uplifting experience. The scent of incense drifting from the temple doors left ajar is a familiar comfort for me, and it's great to see the community coming together there."
+  }
+ ],
+ "readError": null
+}

@@ -1,0 +1,35 @@
+{
+ "popid": "POP-00245",
+ "name": "Jaren Lanning",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Mechanic",
+  "Neighborhood": "Uptown",
+  "OrginCity": "",
+  "BirthYear": "1995",
+  "ageAt2042": 47,
+  "Gender": "male",
+  "MaritalStatus": "single",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "SELF_EMPLOYED",
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 16 entries | ? → ? | Dominant:Neighborhood,Lifestyle,Background | Archetype:Connector | Mods:driven,magnetic,curious,steady,family-minded | AsOf:c115]\nY3C3 — [Lifestyle] tried a new recipe that mostly worked\nY3C3 — [Sports] bought a new A's jersey and $MOOD\nY3C3 — [Daily] found a forgotten photograph tucked in a book and sat with it a while\nY3C3 — [Sports] watched the ninth from a packed bar and walked home in a crowd that didn't want to disperse\nY3C5 — [Personal] watched someone repair a fence for an hour and wondered when they last finished anything\nY3C7 — [Sports] framed an old ticket stub that had finally earned its frame\nY3C7 — [Personal] re-read an old journal page and didn't recognize the handwriting mood\nY3C7 — [Daily] organized the clothing drive donations and recognized a coat they had donated two years ago near a venue doorway\nY3C7 — [Personal] didn't recognize themselves in an old photograph at first glance\nY3C8 — [Personal-Integrity-Up-S] kept a small promise to themselves nobody else knew about\nY3C8 — [Undocked-Audience] did the math on how many nights it would take to catch Eric Taveras and kept the number to themselves\nY3C8 — [Civic Perception-Composure-Up-S] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C8 — [Neighborhood-Outabout-Up-S] stepped over a puddle reflecting the Tribune Tower neon and thought about taking a picture near a gallery opening\nY3C9 — [Neighborhood-Composure-Down-S] navigated around a film crew blocking the sidewalk near the waterfront and rolled their eyes\nY3C10 — [Personal-Composure-Up-S] found a quiet minute at a late-night counter and let the week's noise settle\nY3C10 — [Undocked-Audience] kept count of the systems a pilot had seen out loud, waiting for the tenth like it was a home run\nY3C11 — [Media] caught the recap of last night's game at the counter and stayed for the second retelling\nY3C11 — [Background-Composure-Up-S] reorganized a closet and found something thought lost\nY3C11 — [Civic Perception-Openness-Up-S] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence\nY3C11 — [Daily-Outabout-Up-S] felt energy from seasonal change\nY3C12 — [Personal-Composure-Up-S] found a quiet minute at a street mural and a sense of anticipation hangs in the air\nY3C13 — [Sports-Fandom-Up-S] listened to the ninth inning on the porch radio and let the street hear it too\nY3C13 — [Neighborhood-Composure-Down-S] ran the numbers on staying put another year near a bar patio\nY3C13 — [Daily-Outabout-Up-S] felt energy from seasonal change\nY3C13 — [Neighborhood-Outabout-Up-S] caught themselves bragging a little about the neighborhood lately\nY3C14 — [BoundaryKept] had access to a shared fund no one audited and left it whole\nY3C14 — [Personal-Drive-Down-S] realized the week had passed without a single thing worth retelling\nY3C14 — [Daily-Composure-Down-S] weighed a weekend trip against the water heater and picked the water heater\nY3C14 — [Lifestyle-Openness-Down-S] decided what they thought of the new neighbors before meeting them\nY3C14 — [Personal-Composure-Up-S] caught their reflection in a shop window and stood a little straighter\nY3C14 — [Daily-Fandom-Up-M] took Derry Webb to the game and explained the infield fly rule twice"
+ },
+ "page": [
+  {
+   "createdAt": "2026-06-21T00:30:10.336Z",
+   "type": "reflection",
+   "customId": "cp-POP-00245-c98-evening",
+   "content": "Man, the news has been a lot lately—hard to turn away from, but also hard to sit with. I keep thinking about how much of it sticks with me versus how much just rolls off. Been trying to balance staying informed without letting it weigh me down. Maybe I should take a walk later, clear my head. Uptown’s quiet tonight, at least—that’s something."
+  }
+ ],
+ "readError": null
+}

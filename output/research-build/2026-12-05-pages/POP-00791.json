@@ -1,0 +1,155 @@
+{
+ "popid": "POP-00791",
+ "name": "Elena Soria Dominguez",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Transit Hub Planning Lead",
+  "Neighborhood": "Fruitvale",
+  "OrginCity": "Oakland",
+  "BirthYear": "1999",
+  "ageAt2042": 43,
+  "Gender": "female",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "1",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00096",
+  "employerName": "Fruitvale Transit Hub Authority",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 13 entries | ? → ? | Dominant:Civic Perception,Money,Micro-Event | Archetype:Striver | Mods:driven,outgoing,principled | AsOf:c114]\nY3C3 — [PrevEvening] caught a conversation about sitcom spike everyone's watching\nY3C3 — [Neighborhood] navigated around a film crew blocking the sidewalk near the waterfront and rolled their eyes\nY3C4 — [Sports] argued the bullpen order at the barbershop like it was city policy\nY3C4 — [PrevEvening] joined the crowd at Fruitvale Unity Gathering last night\nY3C4 — [Daily] swapped stories with a neighbor about the st. esperanza parish observes epiphany\nY3C4 — [PrevEvening] heard about The Varek Family Block Party over in West Oakland last night\nY3C5 — [Neighborhood] the crowd at the transit hub buzzed about the game long after the final play\nY3C5 — [Neighborhood] walked the perimeter of the Coliseum District Development and tried to picture what it would look like in five years\nY3C6 — [Neighborhood] walked the perimeter of the Coliseum District Development and tried to picture what it would look like in five years\nY3C6 — [Civic Perception] attended a community feedback session for the Fruitvale Transit Hub Phase II and actually felt heard\nY3C6 — [Personal] caught their reflection in a shop window and stood a little straighter\nY3C7 — [Alliance] compared notes with Dmitri Soto over coffee that went long\nY3C8 — [CivicRole-Up-S] A church usher in Fruitvale saved them a seat and said the congregation has noticed.\nY3C8 — [Media] caught the recap of last night's game at the counter and stayed for the second retelling near the station plaza\nY3C8 — [Neighborhood-Outabout-Up-S] navigated the stroller traffic on College Avenue and silently judged the parking jobs\nY3C9 — [Civic-Drive-Up-S] reviewed scheduling conflicts for senior leadership\nY3C9 — [CivicRole-Down-S] Got an earful from a neighbor in Fruitvale who feels nobody listens.\nY3C9 — [Personal-Composure-Down-S] wondered if a decision from years back had been the right one\nY3C10 — [FirstFriday-Sociability-Up-S] enjoyed the art walk atmosphere near a corner market\nY3C10 — [Neighborhood-Outabout-Up-S] caught themselves bragging a little about the neighborhood lately near a taqueria patio\nY3C11 — [Civic Perception-Openness-Up-S] a commuter glances at the transit hub visioning renderings while waiting for the bus near a corner market\nY3C11 — [Civic Perception-Openness-Up-S] attended a community feedback session for the Fruitvale Transit Hub Phase II and actually felt heard near a taqueria patio\nY3C11 — [Civic Perception-Sociability-Up-S] workers at the transit hub construction site take a break, their laughter echoing under the overpass\nY3C12 — [CivicRole-Up-S] A neighbor in Fruitvale said the site crews start on time and keep the block clean.\nY3C12 — [Daily-Integrity-Up-S] put on their good suit for the Sunday service because some traditions still matter\nY3C12 — [Civic Perception-Sociability-Up-S] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C12 — [Neighborhood-Outabout-Down-S] grumbled about the neighborhood over coffee\nY3C12 — [Media] Named in a hard light — the coverage was not kind (a Bay Tribune civic desk piece, C115)\nY3C12 — [Home] bought the place in Fruitvale — keys in hand, rent checks done\nY3C13 — [Maneuver-Climb] playing to climb — the money next\nY3C13 — [Personal-Drive-Down-S] told their kid the science project was good enough and turned off the kitchen light\nY3C13 — [Personal-Warmth-Down-S] heard a friend's good news and found the flaw in it out loud\nY3C14 — [CivicRole-Up-S] Someone in Fruitvale was grilling on the sidewalk and handed them a plate without asking.\nY3C14 — [Neighborhood-Sociability-Up-M] had dinner with Dmitri Soto at Northgate Kitchen\nY3C14 — [Personal-Openness-Up-S] remembered a teacher who'd said one thing that stuck\nY3C14 — [Civic Perception-Composure-Up-S] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C14 — [Neighborhood-Sociability-Up-M] ran into Delia Vargas-Ruiz at Panadería La Doce and ended up staying"
+ },
+ "page": [
+  {
+   "createdAt": "2026-06-26T00:30:15.505Z",
+   "type": "reflection",
+   "customId": "cp-POP-00791-c100-evening",
+   "content": "I can’t stop thinking about Lucia’s suggestion to try meditation—she swears it’s helped her stay grounded, but I don’t know if I can sit still long enough to make it work. The Veterans Day observance last week still lingers in my mind; it felt important, but also heavy, like I’m carrying something I can’t quite name. The A’s are on fire this season—Allen and Martin must be thrilled, though I wonder if the pressure’s getting to them. And that Cycle 100 Celebration today—what a mess, but also kind of beautiful, seeing the community come together like that. Maybe I’ll try Lucia’s meditation thing tomorrow—if I can find the patience."
+  },
+  {
+   "createdAt": "2026-07-01T12:30:12.654Z",
+   "type": "reflection",
+   "customId": "cp-POP-00791-c100-morning",
+   "content": "Lucia’s always been the calm to my storm, but lately, I feel like I’m holding my breath around her—like if I move too fast, I’ll break whatever peace she’s offering. I want to trust her when she says meditation could help, but part of me resists, like admitting I need it means I’m not as strong as I pretend to be. We’re good, really good, but there’s this quiet tension now, like she sees something in me I’m not ready to face. And maybe that’s why I keep finding excuses to skip our coffee dates."
+  },
+  {
+   "createdAt": "2026-07-19T22:11:08.047Z",
+   "type": "reflection",
+   "customId": "cp-POP-00791-c101-PRESS",
+   "content": "Honestly? It’s complicated. Fruitvale’s always been a place where people hustle to make ends meet, and this so-called \"bargain\" feels like just another layer of that. Yeah, the transit hub’s brought jobs and attention, but it’s also pushing rents up—people who’ve been here generations are getting squeezed out.  \n\nLucia down the block talks about balance, but what’s balanced about working families having to choose between groceries and rent? I see it at the taquerias, at the bus stops, in the way neighbors eye each other like, *Who’s next?*  \n\nAnd don’t get me started on the A’s throwing millions at players while half the kids around here play in lots with busted fences. I love this place—the energy, the grit—but if we’re not careful, the \"bargain\" will be our community paying the price while someone else cashes in.  \n\nI’m tired of holding my breath. We need real solutions, not just shiny promises."
+  },
+  {
+   "createdAt": "2026-07-23T00:49:32.577Z",
+   "type": "reflection",
+   "customId": "cp-POP-00791-c103-evening",
+   "content": "The hum of the BART trains still echoes, softer now, like a heartbeat slowing for the night. I can hear the occasional shout or laughter from the taqueria down the block, mingling with the faint buzz of streetlights. Fruitvale feels alive but quieter, like it’s catching its breath after a long day. I sit here, thinking about Lucia’s offer to meditate—maybe she’s right, maybe I do need to pause, but it’s hard when the city feels like it’s always moving, always asking something of you. The air smells faintly of fried dough and exhaust, and I wonder if stillness is even possible in a place like this."
+  },
+  {
+   "createdAt": "2026-09-25T01:18:26.838Z",
+   "type": "reflection",
+   "customId": "cp-POP-00791-c108-work",
+   "content": "The covenants are signed, but it’s not enough yet. Every delay feels like holding my breath, like watching Doña María’s cart and the panadería teeter on the edge of what’s possible. I keep telling myself the vote will come, but the waiting gnaws at me. Fruitvale deserves this—not just the hub, but the jobs, the safety, the future we’ve already promised. I can’t let it slip through the cracks."
+  },
+  {
+   "createdAt": "2026-10-02T01:18:48.237Z",
+   "type": "reflection",
+   "customId": "cp-POP-00791-c109-work",
+   "content": "It’s the waiting that gets to me. Every delay feels like another winter without proper shelters for the abuelas at the bus stop, another summer without shade for the kids walking home from school. I’ve done the studies, mapped the alignments, fought for the covenants—but until that vote, it’s all just lines on paper. I keep thinking about Doña Esperanza’s tamale cart and how she’s already had to move twice because of construction. We’re so close, but close doesn’t mean anything until the council decides."
+  },
+  {
+   "createdAt": "2026-10-09T01:18:47.023Z",
+   "type": "reflection",
+   "customId": "cp-POP-00791-c110-work",
+   "content": "I can already trace the walk from the staging lot to the panadería in my sleep – counted every curb cut, every uneven patch those abuelas will navigate. Mayer's team keeps calling the covenants \"robust,\" but I've seen how fast \"temporary displacement\" becomes permanent when no one's watching. The schematics look clean on paper, but it's the two years of dust and fencing that'll decide if Esperanza's tamales still have a sidewalk. Council acts like their vote is the hard part – for us, it's just permission to start fighting for what we already promised. Every time I initial those compliance logs, I'm signing my name to who gets left behind."
+  },
+  {
+   "createdAt": "2026-10-16T01:18:24.364Z",
+   "type": "reflection",
+   "customId": "cp-POP-00791-c111-work",
+   "content": "The binder’s still open on my desk—schematics for cycle 114, dog-eared at the panadería parcel. Forty pages of geometry that could take Doña Esperanza’s cart from a paper covenant to a bolted-down reality. I keep rereading the same cross-section like it might change, but it won’t. What changes is whether the vote happens before the next council recess, and that’s not in my drawings. Some nights I tell myself the design is the work; other nights I just sit here and count the days since C86."
+  },
+  {
+   "createdAt": "2026-10-23T01:18:34.012Z",
+   "type": "reflection",
+   "customId": "cp-POP-00791-c112-work",
+   "content": "Four cycles of visioning, and still the same knot in my stomach: we've got the blueprints, the budget line, even the consultant picked—but no vote, no shovels. I keep going back to Doña Esperanza's cart on the renderings, making sure the diagonal path doesn't clip her awning, because that's the part people will actually feel. C86 gave us the mandate, but C108's silence is a reminder that \"authorized\" isn't \"approved.\" Tonight I'm just tired of the gap between what we've planned and what the council has the nerve to actually decide."
+  },
+  {
+   "createdAt": "2026-10-24T14:16:11.136Z",
+   "type": "reflection",
+   "customId": "cp-POP-00791-c112-PRESS",
+   "content": "I've compared notes with Dmitri Soto over coffee, and he's been feeling the same pinch I have about the changes around here. People like Omar Amici are probably wondering if their neighborhood is still theirs or if it's just becoming someone else's plan. I've seen it in my own life - when I caught my reflection in a shop window, I stood a little straighter, but it's hard not to feel like you're just trying to fit into someone else's picture sometimes."
+  },
+  {
+   "createdAt": "2026-10-26T18:35:04.934Z",
+   "type": "reflection",
+   "customId": "cp-POP-00791-c113-PRESS",
+   "content": "Design-phase means we're still in the part where the geometry gets argued over — the diagonal path that doesn't clip Doña Esperanza's awning, the sightlines from the panadería parcel, all that. Riders at Fruitvale right now? They're still getting their trains and their transfers, but they're also walking through a station that keeps promising something that hasn't broken ground yet. I've got the schematics for cycle 114 open on my desk — forty pages that could make her cart a bolted-down reality — but none of that moves anyone until the vote happens. And the vote won't happen until we stop pretending the plans are the progress. As for when the hub actually starts moving again — I can't give you a date, because there isn't one. What I can tell you is that every cycle that passes without shovels, people like my neighbor in Fruitvale get louder about who's actually being listened to. And they're right to be."
+  },
+  {
+   "createdAt": "2026-10-30T01:18:24.783Z",
+   "type": "reflection",
+   "customId": "cp-POP-00791-c113-work",
+   "content": "The schematics are close—we're maybe three weeks out from the community review, and I keep second-guessing the sightline at the E. 12th entrance. It's not the geometry that bugs me; it's that I promised the panadería we'd keep their delivery bay clear, and the current draft technically does, but the clearance feels like a compromise I'll have to defend. Meanwhile, the C86 authorization sits there like a door half-open—$230M, binding visioning, all that—and I still can't shake the feeling that the next vote could come down to a single swing member who's never walked the corridor. Doña Esperanza's cart is in the renders, but I know better than anyone that a render isn't a permit, and a permit isn't a reality. I'm tired, and I'm not sure if that tiredness is just the job or the weight of having to make this work for people who've watched plans die before."
+  },
+  {
+   "createdAt": "2026-11-02T19:16:54.472Z",
+   "type": "reflection",
+   "customId": "cp-POP-00791-c114-PRESS-mon-oednkh",
+   "content": "The documents show sightlines and path widths. They don't show the woman who sets up her cart at the panadería corner every morning, or the way riders slow down to talk to her even when the platform's crowded. Phase II's about geometry, but what I see is that people are already making this place theirs — the question is whether the design lets them keep doing that or just moves them through faster."
+  },
+  {
+   "createdAt": "2026-11-06T02:18:21.405Z",
+   "type": "reflection",
+   "customId": "cp-POP-00791-c114-work-thu",
+   "content": "The schematics are done, and they're good. But they're just paper until the community review is documented and the public record is closed. Four cycles of visioning, and I'm still one comment period away from a real vote. Doña Esperanza asked me last week if her cart's spot is in the final drawings. I told her yes — because it is — but I didn't tell her that a signature could still undo it. I keep going over the alignment in my head, checking the bus pull-outs and the panadería's loading zone, and I'm tired of being the one who has to hold all of that alone."
+  },
+  {
+   "createdAt": "2026-11-09T19:18:51.128Z",
+   "type": "reflection",
+   "customId": "cp-POP-00791-c115-PRESS-mon-momcgg",
+   "content": "Honestly, I can't say the visioning is what's pulling those extra riders in — we're still in the design phase, no shovels in the ground, and most people aren't staring at renderings on their way to work. The growth we're seeing on the row tracks more with what's happening in East Oakland — the events, the crowds, the energy that's been building out here. But I'll tell you this: the workers on the construction site, the ones taking their breaks under the overpass, they see it from the platform every day. They're the ones who'll tell you the station's already becoming a place people want to be, even before Phase II is real."
+  },
+  {
+   "createdAt": "2026-11-13T02:18:21.322Z",
+   "type": "reflection",
+   "customId": "cp-POP-00791-c115-work-thu",
+   "content": "The schematics are done, and they're good. But they're just paper until the community review is documented and the public record is closed. Four cycles of visioning, and I'm still one comment period away from a real vote. Doña Esperanza asked me last week if her cart's spot is in the final drawings. I told her yes — because it is, and I meant it. But I've been staring at the same closed milestone all day, and I keep thinking about how \"closed\" doesn't mean \"decided.\""
+  },
+  {
+   "createdAt": "2026-11-16T19:17:37.732Z",
+   "type": "reflection",
+   "customId": "cp-POP-00791-c116-PRESS-mon-dcajbm",
+   "content": "Look, I can tell you what the planning record shows, because I've been living in it. The Visioning phase wrapped, and the numbers moved the same cycle — Fruitvale up, downtown down. But I don't read that as us 'pulling' riders away from 12th Street. That's not how transit works. People don't switch stations because a drawing got approved. They switch because their life changed — a job, a school, a housing situation. What the record shows is that Fruitvale is becoming a place people choose to move through, and that's been building for years, not one cycle. The downtown drop has its own reasons — events, game days, crowding — and I'd want to see more than one week before I blamed the hub for anything. What I do know is that when I stand on that platform, I see families, workers, kids with backpacks — people who need this station to work. And that's what the planning record is really about: not the ledger, but the people who show up every day."
+  },
+  {
+   "createdAt": "2026-11-23T19:17:11.605Z",
+   "type": "reflection",
+   "customId": "cp-POP-00791-c117-PRESS-mon-kbefjj",
+   "content": "Look, I'll be straight with you — the visioning phase isn't what's moving riders on the platform. People aren't staring at renderings on their way to work. Fruitvale's down this cycle, and I can tell you the design process doesn't put a single butt on a seat. What it does is make sure that when we do break ground, the station actually works for the people who live here — the cart vendors, the kids walking to BART, the folks transferring at rush hour. The ridership numbers right now track with what's happening in East Oakland — events, crowds, the energy of the neighborhood. The hub is about what Fruitvale looks like in five years, not what the counter says this week. I don't pretend otherwise."
+  },
+  {
+   "createdAt": "2026-11-24T19:15:22.149Z",
+   "type": "reflection",
+   "customId": "cp-POP-00791-c117-PRESS-tue-jmfbpf",
+   "content": "The machines on that lot were clearing and grubbing under the old C86 authorization — that's site prep, not design work. The held scope is the design advancement, the schematics and the comment-and-response record, and that hasn't moved an inch until we answer every Fruitvale comment in the language it came in."
+  },
+  {
+   "createdAt": "2026-11-30T19:17:48.413Z",
+   "type": "reflection",
+   "customId": "cp-POP-00791-c118-PRESS-mon-dpkekj",
+   "content": "Trevor, thanks for coming down here. Look, I’m going to be straight with you: that data split doesn’t exist yet in the form I asked for. I’ve pushed for it internally, but right now the crowding numbers we get are a single sheet — total volume on the platform, aggregated. It doesn’t tell us how long people are lingering, whether they’re waiting because of a schedule gap, or if they’re just moving through.\n\nWho holds the raw feed? BART’s operations side, and AC Transit’s reliability team. They each log their own pieces — dwell times, headways, turnstile counts — but nobody’s merged it into a public-facing breakdown yet. I’ve asked for that merge at the last two coordination meetings. The honest answer is: it should be public as soon as they agree to share the schematics with us in a format we can actually verify. My hope is before the next community review cycle closes.\n\nBut I’m not going to pretend it’s done. It’s a request, not a promise. You can quote me on that."
+  },
+  {
+   "createdAt": "2026-12-01T19:15:25.612Z",
+   "type": "reflection",
+   "customId": "cp-POP-00791-c118-PRESS-tue-gkkaml",
+   "content": "Luis, good to see you. Let me be straight with you, because I know you’ve been tracking this.\n\nThe preliminary schematics for Phase II are still in the comment-and-response phase — that hasn’t moved. We’ve got every comment from the Fruitvale community logged, and my team is working through them in the languages they came in. We’re not advancing a single design drawing until we’ve answered each one, and I mean answered properly, not just checked a box.\n\nRight now, the date for Council to see them isn’t locked. My honest answer? I don’t have a firm date to give you yet. We’re close, but I won’t put a number out there until the comment-and-response record is complete and I can stand behind it. That’s the part that matters — the record is what protects the process, and it’s what makes sure we don’t build something the neighborhood didn’t ask for.\n\nWhat I can tell you is that the site prep under the old authorization is done, but that’s not design work. The schematics don’t move an inch until the record is clean. When I have a date, you’ll have it from me first. Fair?"
+  }
+ ],
+ "readError": null
+}

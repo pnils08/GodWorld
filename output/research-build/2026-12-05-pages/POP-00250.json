@@ -1,0 +1,41 @@
+{
+ "popid": "POP-00250",
+ "name": "Ty Yule",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Taxi driver",
+  "Neighborhood": "Jack London",
+  "OrginCity": "",
+  "BirthYear": "1987",
+  "ageAt2042": 55,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "2",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "SELF_EMPLOYED",
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 16 entries | ? → ? | Dominant:PrevEvening,Personal,Neighborhood | Archetype:Connector | Mods:driven,magnetic,warm,family-minded,often out | AsOf:c116]\nY3C7 — [Friction] heard the rent talk on the block turn sharp\nY3C7 — [Personal] felt quietly proud of how they handled something small\nY3C7 — [PrevEvening] overheard someone saw Warriors Alumni Thompson at Da Dough in Temescal last night\nY3C7 — [Lifestyle] walked a different street home just to see it near a patio by the estuary\nY3C7 — [Neighborhood] felt Jack London's waterfront energy\nY3C8 — [Lifestyle-Openness-Up-S] looked up how something works and came away more amazed, not less near a venue doorway\nY3C9 — [Household] cooked dinner with their spouse and talked through the week\nY3C10 — [Neighborhood-Composure-Down-S] ran the numbers on staying put another year\nY3C10 — [Daily-Composure-Up-S] slipped into the back pew at Foothill Baptist Tabernacle just to sit somewhere air-conditioned and quiet\nY3C10 — [Work] took the long way once to avoid the backed-up bridge and explained why\nY3C10 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit near a venue doorway\nY3C10 — [Bond] Riley Boon became a real friend, not just a colleague\nY3C11 — [Education] reflected on personal growth and understanding\nY3C11 — [Neighborhood-Outabout-Up-S] caught themselves bragging a little about the neighborhood lately near a venue doorway\nY3C11 — [Background-Outabout-Up-S] a mover's truck idles outside a newly renovated building\nY3C11 — [Neighborhood-Outabout-Up-S] felt a lift at Dockhouse BBQ after the win\nY3C12 — [Personal-Composure-Up-S] found a quiet minute at a ferry-adjacent corner and let the week's noise settle\nY3C12 — [Daily-Family-Down-S] cooked the full Sunday dinner out of habit and packed half of it straight into the freezer\nY3C12 — [Sports-Fandom-Up-S] caught the recap at the counter this morning and stayed for the second retelling\nY3C12 — [Daily-Integrity-Up-S] put on their good suit for the Sunday service because some traditions still matter\nY3C13 — [Sports-Fandom-Up-S] argued the bullpen order at the barbershop like it was city policy\nY3C13 — [Daily-Integrity-Up-S] showed up to set up the chairs in the fellowship hall because if they didn't do it, no one would\nY3C13 — [PrevEvening-Outabout-Up-S] left the playoff watch party with hoarse vocals and sticky shoes\nY3C14 — [Daily-Drive-Up-M] stayed after school with Kevin Clark to finish the project due in the morning\nY3C14 — [Daily-Drive-Up-M] stayed after school with Sergio Aybar to finish the project due in the morning\nY3C14 — [Daily-Drive-Up-M] stayed after school with Riley Boon to finish the project due in the morning"
+ },
+ "page": [
+  {
+   "createdAt": "2026-07-23T00:48:57.629Z",
+   "type": "reflection",
+   "customId": "cp-POP-00250-c103-evening",
+   "content": "The hum of the ferry terminal still lingers in my ears, even though I parked the cab an hour ago. Can hear some kids laughing down by the water – probably daring each other to dip a toe in, even though it's too damn cold now. Smells like someone's grilling carne asada a few blocks over, that charcoal and cumin mixing with the bay air. My knees ache from sitting all day, but there's something about these September nights where the air's just restless enough to keep me from going inside. Keep thinking about that briefing last night – whole city feels like it's holding its breath, waiting to see what shakes loose."
+  },
+  {
+   "createdAt": "2026-11-27T19:16:41.236Z",
+   "type": "reflection",
+   "customId": "cp-POP-00250-c117-PRESS-fri-ejdkcd",
+   "content": "Oh, I was there, all right. Hoarse voice, sticky shoes — that was me. I’d driven fares all day and thought I’d just catch the last couple innings. But you know how it goes — you sit down, somebody hands you a cold one, and the next thing you know it’s the bottom of the ninth and the whole bar is on its feet.\n\nWhen that final out dropped, the place just erupted. I saw grown men crying, big guys hugging strangers like they were brothers. The kid who pours the coffee at the diner was jumping on a chair, screaming, and the owner didn’t even yell at him. People were throwing napkins in the air, spilling beer everywhere — nobody cared. A couple of old-timers at the end of the bar just sat there with their hands over their mouths, shaking their heads, like they couldn’t believe they’d lived to see it.\n\nAnd after? Nobody wanted to leave. We all poured out onto the sidewalk, and someone’s car radio was blasting the postgame. People were high-fiving folks driving by. I stayed till the streetlights came on, just talking with everyone about the series, about the team, about what it meant for this town. It wasn’t about the game anymore. It was about all of us being in it together. That’s why I stayed. You don’t walk away from that."
+  }
+ ],
+ "readError": null
+}

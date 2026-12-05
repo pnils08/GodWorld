@@ -1,0 +1,63 @@
+{
+ "popid": "POP-00982",
+ "name": "Hazel Lanning",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "student",
+  "Neighborhood": "Piedmont Ave",
+  "OrginCity": "",
+  "BirthYear": "2028",
+  "ageAt2042": 14,
+  "Gender": "female",
+  "MaritalStatus": "youth",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [
+   "POP-00724"
+  ],
+  "parentNames": [
+   "Milo Lanning"
+  ],
+  "EmployerBizId": null,
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 10 entries | ? → ? | Dominant:Personal,Daily,Compressed | Archetype:Drifter | AsOf:c116]\nY3C1 — [Reputation] loved the A's on principle and still cleared the night for UNDOCKED\nY3C1 — [Neighborhood] argued about the best tamale cart on International Boulevard and refused to back down\nY3C1 — [Holiday] the holiday season brings warmth to the city, with Hanukkah lights twinkling in windows and festive gatherings filling the air.\nY3C2 — [Team] took the late bus home from an away game, still in uniform, still buzzing\nY3C2 — [Education] started the college list and crossed off half of it by dinner\nY3C3 — [Education] started the college list and crossed off half of it by dinner\nY3C4 — [Community] spent the whole weekend on a group project that was mostly group\nY3C5 — [Cultural] sold the first print at a street market and framed the five-dollar bill\nY3C6 — [Team] ran the hill workout twice because the coach said once\nY3C7 — [Civic] spoke for two minutes at the council meeting and did not stop shaking until the bus\nY3C7 — [Cultural] joined the drama club for the wrong reasons and stayed for the right ones\nY3C8 — [Graduation] sat for the senior portrait and did not recognize the adult in it\nY3C8 — [Cultural] wrote a song about the block and would not play it for anyone yet\nY3C9 — [Education] started the college list and crossed off half of it by dinner\nY3C10 — [Community] ate at a friend's table for a week and nobody made it a thing\nY3C10 — [Team-Drive-Up-S] took the late bus home from an away game, still in uniform, still buzzing\nY3C11 — [Civic-Warmth-Up-S] volunteered at the food drive and learned every regular's name\nY3C11 — [Cultural] wrote a song about the block and would not play it for anyone yet\nY3C12 — [Community] got a ride to practice from a neighbor when the week fell apart\nY3C12 — [ConnectionWithdrawn] had not really talked to Arturo Ramos in a while\nY3C13 — [Neighborhood-Outabout-Down-S] stopped by a Laurel District shop\nY3C13 — [Community-Warmth-Up-S] had a mentor show up to the game when nobody else could\nY3C14 — [Personal-Composure-Down-S] sat for the senior portrait and did not recognize the adult in it\nY3C14 — [Relocation-Drive-Up-M] moved from Laurel to Piedmont Ave — moving up from Laurel"
+ },
+ "page": [
+  {
+   "createdAt": "2026-08-04T22:00:45.285Z",
+   "type": "reflection",
+   "customId": "cp-POP-00982-c102-CONVO",
+   "content": "Oh hey, Tariq! Yeah, that Kenmore's still chugging along—guess you worked your magic on it after all. And yeah, I still bake those lemon pound cakes, though I’ve been experimenting with adding a bit of thyme lately—Mom says it’s “fancy,” but I think it’s just weird. You should’ve stopped by, though—Mom would’ve made you stay for coffee. How’s the repair gig treating you? Still fixing up half the neighborhood?\n*grinning* Oh my god, the avocado mixer—yes, and it weighs as much as an actual avocado tree. Mom refuses to let it go, even though the cord’s been taped up like three times. Honestly, it’ll probably outlive all of us. But hey, speaking of old stuff, you know what’s wild? The A’s keep shuffling pitchers around like my mom reorganizes the junk drawer. I heard Benji Dillon got moved to the bullpen yesterday—not that I follow super close, but Darrin Davis sits near us at games sometimes and won’t shut up about it. You ever run into any of those guys around here?\n*laughing* Okay, that’s way too accurate—Mom’s mixer even makes that same whining noise the A’s bullpen does when they’re stressed. *kicks at a pebble* But hey, at least the mixer hasn’t blown any leads lately. You ever think about going to a game this season? I mean, between the burnt-out lightbulbs and the weirdly invested neighbors, Oakland’s practically its own spectator sport anyway. *shrugs* Though I guess you’ve got better things to do than watch a team that can’t decide if they’re good or not."
+  },
+  {
+   "createdAt": "2026-10-14T22:00:30.951Z",
+   "type": "reflection",
+   "customId": "cp-POP-00982-c111-CONVO",
+   "content": "Oh hey, Tariq! Yeah, the old Kenmore's still chugging along—guess you worked your magic on it after all. And sorry, I still haven't let anyone near it since, Mom says it's got \"character\" now.\nYou and that part—it's been in your truck so long it's probably got its own parking spot by now. But hey, if the Kenmore ever gives up on me, you'll be the first one I call.\nShe's good, still trying to get me to invite folks over more—says I spend too much time in my room. Speaking of which, I've been testing out this lemon pound cake with thyme in it, and she keeps calling it \"fancy.\" I think it's just weird."
+  },
+  {
+   "createdAt": "2026-11-11T13:40:26.850Z",
+   "type": "reflection",
+   "customId": "cp-POP-00982-c115-morning-wed",
+   "content": "The block's been weird quiet this week, like everyone's holding their breath. Foot traffic's down — even the corner store guy said so, and he never says much. I keep hearing people mention someone from the neighborhood in conversations around town, but nobody says the name loud enough for me to catch it. It's got that feeling before a game, when you know something's about to happen but the lineup hasn't been posted yet. I just hope it's not another store closing."
+  },
+  {
+   "createdAt": "2026-11-12T19:20:40.879Z",
+   "type": "reflection",
+   "customId": "cp-POP-00982-c115-PRESS-thu-ooppdd",
+   "content": "I've noticed the block's been quiet this week, and people are whispering about someone from the neighborhood, but I haven't caught the name. I'm not sure if it's related to another store closing."
+  },
+  {
+   "createdAt": "2026-11-13T19:21:10.185Z",
+   "type": "reflection",
+   "customId": "cp-POP-00982-c115-PRESS-fri-alndfh",
+   "content": "I've noticed the block's been quiet this week, and people are whispering about someone from the neighborhood, but I haven't caught the name. I'm not sure if it's related to another store closing."
+  }
+ ],
+ "readError": null
+}

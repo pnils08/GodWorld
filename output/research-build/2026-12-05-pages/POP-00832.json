@@ -1,0 +1,35 @@
+{
+ "popid": "POP-00832",
+ "name": "Matilda Diop",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Paramedic",
+  "Neighborhood": "Lake Merritt",
+  "OrginCity": "Oakland",
+  "BirthYear": "2000",
+  "ageAt2042": 42,
+  "Gender": "female",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00015",
+  "employerName": "Oakland Hospital",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 8 entries | ? → ? | Dominant:Money,Civic Perception,Compressed | Archetype:Drifter | AsOf:c116]\nY3C1 — [Neighborhood] stepped over a puddle reflecting the Tribune Tower neon and thought about taking a picture\nY3C1 — [Daily] washed hands a beat longer after the health talk going around\nY3C3 — [Civic Perception] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C4 — [Neighborhood] walked the quiet residential blocks\nY3C4 — [Neighborhood] noticed another new spot opening up in Lake Merritt\nY3C5 — [Neighborhood] watched the fog roll over the port cranes from their front window near a quiet side street\nY3C5 — [Civic Perception] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C5 — [Sports] bought a new A's jersey and felt the season starting to turn\nY3C6 — [Civic Perception] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C7 — [Civic Perception] recognized the OARI van idling outside the corner store and knew better than to ask who they were waiting for\nY3C7 — [Work] drank the free cold brew in the company kitchen and felt completely disconnected from the neighborhood outside\nY3C7 — [Neighborhood] attended a small local gathering and stayed later than planned near a bench near the water\nY3C7 — [Neighborhood] navigated the stroller traffic on College Avenue and silently judged the parking jobs\nY3C8 — [Daily-Warmth-Up-S] organized the clothing drive donations and recognized a coat they had donated two years ago\nY3C9 — [Faith] stopped by a community program run out of Lakeshore Unitarian Universalist Fellowship\nY3C10 — [Personal-Composure-Down-S] wondered if a decision from years back had been the right one\nY3C11 — [Personal-Composure-Up-S] found a quiet minute at a front porch and the muffled thump of a car stereo playing last summer's hit\nY3C11 — [Media] disagreed with a Tribune column out loud to an empty kitchen near a bench near the water\nY3C12 — [Work] restocked the rig at shift change and counted the gauze twice\nY3C12 — [Work] washed the blood out of the rig at the end of shift and tried not to think about the address\nY3C14 — [Daily-Family-Up-M] sat through the school assembly beside Inez Diop and clapped at the wrong moment\nY3C14 — [Neighborhood-Warmth-Up-M] stopped by Vanessa Ramas's place and stayed longer than planned"
+ },
+ "page": [
+  {
+   "createdAt": "2026-11-20T13:30:24.573Z",
+   "type": "reflection",
+   "customId": "cp-POP-00832-c116-morning-fri",
+   "content": "The one thing I'm quietly hoping for is that today is a slow day. Not for me — I can handle the pace, always have — but for the rig, for whoever's out there. I keep counting the gauze twice and checking the address list, and I know that's not about the inventory. It's about the last one. The blood. The way I washed it off and still felt it on my hands at dinner.\n\nAnd I'm dreading the quiet, too. Because when it's quiet, my head gets loud — and it starts asking me if I made the right call, years back, the one that led me here. Inez tells me I save lives for a living, that the doubt is just proof I care. But there's a bench near the water where I sat last week and argued with a column out loud to an empty kitchen, and I still don't know who I was arguing with — the writer or myself."
+  }
+ ],
+ "readError": null
+}

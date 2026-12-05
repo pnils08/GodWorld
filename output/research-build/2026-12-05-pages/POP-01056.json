@@ -1,0 +1,47 @@
+{
+ "popid": "POP-01056",
+ "name": "Theo Banks",
+ "tier": "2",
+ "status": "Active",
+ "row": {
+  "RoleType": "rapper",
+  "Neighborhood": "Uptown",
+  "OrginCity": "",
+  "BirthYear": "1996",
+  "ageAt2042": 46,
+  "Gender": "",
+  "MaritalStatus": "single",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "SELF_EMPLOYED",
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 12 entries | ? → ? | Dominant:Neighborhood,Sports,Daily | Archetype:Drifter | AsOf:c116]\nY3C5 — [Civic Perception] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C5 — [Sports] priced Oaks season tickets and started a savings jar on the counter near a bar patio\nY3C6 — [Neighborhood] caught themselves bragging a little about the neighborhood lately\nY3C6 — [Daily] stretched the grocery list across two stores for the better prices\nY3C6 — [Neighborhood] walked through the alleyways behind Telegraph to avoid the weekend crowd\nY3C7 — [Civic Perception] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C7 — [Lifestyle] listened to a style of music they'd always skipped, twice\nY3C7 — [Neighborhood] felt the district's night energy building\nY3C7 — [Civic Perception] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence\nY3C8 — [Daily-Family-Up-S] cooked an old family recipe from memory, mostly getting it right\nY3C8 — [Personal-Openness-Up-S] remembered a teacher who'd said one thing that stuck\nY3C8 — [Neighborhood-Composure-Down-S] ran the numbers on staying put another year\nY3C8 — [Neighborhood-Outabout-Up-S] caught themselves bragging a little about the neighborhood lately\nY3C9 — [Personal-Integrity-Up-S] kept a small promise to themselves nobody else knew about\nY3C9 — [Neighborhood-Outabout-Up-S] navigated the stroller traffic on College Avenue and silently judged the parking jobs\nY3C10 — [Undocked-Audience] folded a slip for Cristina Booker and then would not look at the table\nY3C10 — [Neighborhood-Outabout-Up-S] noticed the new streetlights went in before anyone had to ask\nY3C11 — [PrevEvening-Outabout-Down-S] sensed the after-effects of a busy night in the city\nY3C11 — [Daily-Integrity-Up-S] put on their good suit for the Sunday service because some traditions still matter\nY3C11 — [Sports-Fandom-Up-S] traded an extra ticket for a promise to bring the kid next time\nY3C13 — [Daily-Composure-Down-S] split a bill three ways down to the coin and made it work\nY3C13 — [Lifestyle-Openness-Down-S] walked past the open door of the new shop without glancing inside\nY3C14 — [Personal-Integrity-Down-S] agreed with the neighbor that the new family seemed unfriendly, having never spoken to them\nY3C14 — [Personal-Integrity-Down-S] kept the extra change from the corner store without saying a word\nY3C14 — [Neighborhood-Outabout-Up-S] overheard a stranger asking the way to a new shop on the block and pointed them right to it\nY3C14 — [Daily-Composure-Down-S] ignored the check engine light for another week because rent was due on Tuesday"
+ },
+ "page": [
+  {
+   "createdAt": "2026-10-09T18:15:48.941Z",
+   "type": "reflection",
+   "customId": "cp-POP-01056-c110-PRESS",
+   "content": "Honestly, I don't really know much about Tara Ellison or how her rising fame is affecting the Baylight District's arts and culture scene. I'm over in Uptown, so I don't really get out that way too often. I've been focused on my own music and the scene around here."
+  },
+  {
+   "createdAt": "2026-11-20T19:16:54.515Z",
+   "type": "reflection",
+   "customId": "cp-POP-01056-c116-PRESS-fri-kebnhl",
+   "content": "I've seen Vinnie Keane's name around, heard he's retired. That's a big deal for the A's, you know? Losing a face like that, it's not just about the player, it's about what they mean to the community. I don't know him personally, but you can feel the impact. People around here talk about it, how it's another change for the team."
+  },
+  {
+   "createdAt": "2026-11-22T15:15:29.193Z",
+   "type": "reflection",
+   "customId": "cp-POP-01056-c116-PRESS-sun-nbkkem",
+   "content": "The streets are alive with energy, but rent hikes dominate conversations, with some residents openly discussing plans to leave."
+  }
+ ],
+ "readError": null
+}

@@ -1,0 +1,59 @@
+{
+ "popid": "POP-00325",
+ "name": "Isabel Lopes",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "ESL Teacher",
+  "Neighborhood": "Fruitvale",
+  "OrginCity": "",
+  "BirthYear": "2000",
+  "ageAt2042": 42,
+  "Gender": "female",
+  "MaritalStatus": "divorced",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "2",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00016",
+  "employerName": "Oakland City Schools",
+  "CitizenBio": null,
+  "LifeHistory": "Y3C2 — [CareerState] industry=creative|employer=large|level=1|tenure=1|income=low|careerMod=0.92|lastT=0|skill=general:0.21,craft:0.02|bizId=BIZ-00016|Updated:c106\n[Compressed: 17 entries | ? → ? | Dominant:Personal,Neighborhood,PrevEvening | Archetype:Caretaker | Mods:driven,outgoing,warm,curious,family-minded,a real fan | AsOf:c116]\nY3C6 — [Daily] got roped into helping Calvin Clark haul something heavy up a flight of stairs\nY3C7 — [Background] noticed minor shifts in everyday neighborhood flow\nY3C7 — [Education] felt encouraged to focus on self-improvement\nY3C7 — [Daily] stopped by a taqueria patio and noticed something small\nY3C8 — [Neighborhood-Openness-Up-S] walked the perimeter of the Coliseum District Development and tried to picture what it would look like in five years\nY3C9 — [Neighborhood-Outabout-Up-S] walked the Mandela Parkway median under the trees and took the long way home\nY3C9 — [Civic Perception-Openness-Up-S] the Fruitvale Transit Hub Phase II is sparking excitement, with plans for a brighter future taking shape.\nY3C10 — [Lifestyle-Openness-Up-S] started a small project with no deadline and no reason\nY3C10 — [Neighborhood-Composure-Down-S] compared rent notes with a neighbor over the fence in Fruitvale\nY3C10 — [Bond] something shifted with Shawn Neighbor — more than friends now\nY3C11 — [Neighborhood-Outabout-Up-S] stopped by a familiar Fruitvale spot\nY3C11 — [Civic Perception-Composure-Down-S] recognized the OARI van idling outside the corner store and knew better than to ask who they were waiting for\nY3C11 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit\nY3C11 — [Personal-Drive-Down-S] watched someone repair a fence for an hour and wondered when they last finished anything\nY3C12 — [Household] spent a calm evening in their living space\nY3C12 — [Media] disagreed with a Tribune column out loud to an empty kitchen\nY3C12 — [Neighborhood-Sociability-Up-S] a flyer for a seniors lunch program flutters on a community bulletin board near the station plaza\nY3C12 — [Sports-Fandom-Up-S] listened to the ninth inning on the porch radio and let the street hear it too\nY3C12 — [Neighborhood-Sociability-Up-S] attended a small local gathering and stayed later than planned\nY3C12 — [TrustGuarded] had it out with Milo Lanning, and it did not settle\nY3C13 — [Micro-Event-Composure-Down-S] noticed the calendar squares all look alike lately, and couldn't decide if that's peace\nY3C13 — [Money-Composure-Up-M] the last debt cleared — the ledger finally reads clean\nY3C14 — [Neighborhood-Sociability-Down-S] heard the laughter next door through the wall and turned the television up\nY3C14 — [Neighborhood-Outabout-Down-S] griped about Fruitvale over dinner\nY3C14 — [Daily-Family-Up-M] stood at the fence with Luis Navarro for a Saturday game at Fruitvale Summer Speed Series\nY3C14 — [Neighborhood-Sociability-Up-M] had dinner with Shawn Neighbor at Fruitvale Diner\nY3C14 — [Neighborhood-Sociability-Down-M] crossed the street rather than pass Milo Lanning"
+ },
+ "page": [
+  {
+   "createdAt": "2026-07-26T20:30:19.061Z",
+   "type": "reflection",
+   "customId": "cp-POP-00325-c102-afternoon",
+   "content": "It's that damn pothole on 35th again. Every morning, the same jolt—like the street's reminding me to pay attention. But today? Today it just pissed me off. Maybe because I'm tired from that dream last night—the one where I kept losing my keys in a house that wasn't mine. Or maybe because I called Luis about it and he laughed and said \"Welcome to Oakland,\" like that fixes anything. It doesn't, but I guess neither does stewing over it."
+  },
+  {
+   "createdAt": "2026-08-05T22:00:38.605Z",
+   "type": "reflection",
+   "customId": "cp-POP-00325-c102-CONVO",
+   "content": "\"Luis, hey—I was just thinking about you. That dream I had… I called you yesterday, but I guess you were busy. It’s been sticking with me all morning.\" I pause, glancing at him, curious if he’ll remember my message or if I’m just letting it spill out too fast.\n\"Yeah, well, it was one of those dreams that feels too real—like I was in this house, but it wasn’t mine, and I kept losing my keys. It’s stupid, but it’s been nagging at me.\" I pause, shaking my head lightly. \"You’d probably say it means something, right?\"\n\"I don’t know—maybe both? The house felt familiar, but not mine. It’s like I was searching for something, but I couldn’t even figure out what.\" I shrug, trying to laugh it off, but it’s clear the dream’s still got me tangled. \"You think it’s just stress?\""
+  },
+  {
+   "createdAt": "2026-09-18T02:30:30.587Z",
+   "type": "reflection",
+   "customId": "cp-POP-00325-c107-night",
+   "content": "Luis, god—some days I still expect him to answer the phone the way he used to, like no time had passed at all. But now? There’s this space between us that wasn’t there before, and I don’t know if it’s the divorce or just... life moving us in different directions. Shawn’s easier—no history, no weight—but that almost makes it worse, like I’m choosing the shallow end. And then I wonder if I’m just holding on to Luis because I’m afraid of what’s left when I let go."
+  },
+  {
+   "createdAt": "2026-09-19T22:00:43.381Z",
+   "type": "reflection",
+   "customId": "cp-POP-00325-c107-CONVO",
+   "content": "\"Luis—hey, it's good to see you. I actually called you yesterday after that weird dream I had... the one where I kept losing my keys in a house I didn’t recognize.\" I fidget with my coffee cup. \"You didn’t answer, but I get it—busy, right?\"\n\"That damn red door—no, thank god. Just some generic suburban box this time.\" I laugh, but it comes out tight. \"Though honestly, between grading papers and keeping the kids from burning the house down, stress dreams are the least of my problems.\" My fingers tap the side of the cup. \"How's the piece coming?\"\n\"You're a lifesaver. Theo would lose his mind over your old Nintendo.\" I exhale, shoulders dropping. \"Just promise me that dishwasher won’t flood like last time. One kitchen disaster’s enough—had to bail out the neighbor’s basement last week after our sink incident.\""
+  },
+  {
+   "createdAt": "2026-09-20T22:01:06.798Z",
+   "type": "reflection",
+   "customId": "cp-POP-00325-c108-CONVO",
+   "content": "\"Shawn! Hey, it’s good to see you. I was just thinking about how much Fruitvale feels like it’s buzzing lately—have you noticed? It’s like everyone’s out and connected.\" I smile, feeling the warmth of the neighborhood around us. \"How’ve you been?\"\n\"Busy is the word for it,\" I say with a small laugh. \"Between the kids, work, and trying to climb this house project—it feels like there’s never enough time. But it’s good, honestly. Keeps me moving.\" I pause, glancing around. \"You ever feel like the neighborhood’s pulling you in deeper lately? Almost like it’s asking more of us?\"\n\"Yeah, climbing together—that’s a good way to put it,\" I say, feeling that familiar pull to lean into the moment. \"It’s like every little thing—the new faces on the block, the seniors’ lunch program, even that damn pothole on 35th—it’s all part of something bigger.\" I smile, tucking my hands into my jacket pockets. \"We should grab coffee sometime and really talk about it. Feels like there’s more to unpack.\""
+  }
+ ],
+ "readError": null
+}

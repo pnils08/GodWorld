@@ -1,0 +1,41 @@
+{
+ "popid": "POP-00305",
+ "name": "Rico Fister",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "High School Science Teacher",
+  "Neighborhood": "Rockridge",
+  "OrginCity": "",
+  "BirthYear": "1973",
+  "ageAt2042": 69,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "1",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00016",
+  "employerName": "Oakland City Schools",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 11 entries | ? → ? | Dominant:Neighborhood,Compressed,Daily | Archetype:Striver | Mods:relentless,adventurous,steady,family-minded | AsOf:c116]\nY3C4 — [Neighborhood] walked the perimeter of the Coliseum District Development and tried to picture what it would look like in five years\nY3C4 — [Casino] the slip came back empty\nY3C5 — [Daily] caught a busker's tune on the corner and hummed it the rest of the walk\nY3C5 — [Neighborhood] dodged the running groups circling the lake and found a quiet bench near the pergola\nY3C5 — [Civic Perception] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C6 — [FirstFriday] wandered through open studios\nY3C6 — [Neighborhood] heard the freight trains clanking near the Port and timed their breathing to the rhythm\nY3C6 — [FirstFriday] wandered through open studios\nY3C7 — [Lifestyle] started a small project with no deadline and no reason\nY3C7 — [Daily] slipped into the back pew at Foothill Baptist Tabernacle just to sit somewhere air-conditioned and quiet\nY3C8 — [Civic Perception-Composure-Up-S] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C9 — [Daily-Composure-Up-S] closed their eyes during the choir solo and actually felt the tension leave their shoulders\nY3C9 — [Bond] Vinnie Keane became a real friend, not just a colleague\nY3C10 — [Daily-Warmth-Up-S] carried three boxes of canned goods from the pantry truck and felt it in their lower back\nY3C10 — [Civic Perception-Outabout-Up-S] the Rockridge streets are bustling with shoppers and diners near a cafe on the avenue\nY3C10 — [Daily-Warmth-Up-S] retold an old family story and caught a detail they'd never noticed\nY3C11 — [Civic Perception-Sociability-Up-S] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C11 — [Neighborhood-Sociability-Up-S] recognized a face from years ago across the street\nY3C11 — [Daily-Family-Up-S] let the phone ring twice before answering so it wouldn't seem like they'd been waiting\nY3C12 — [Personal-Openness-Up-S] re-read an old journal page and didn't recognize the handwriting mood\nY3C13 — [Education-Drive-Up-S] attended a professional development session nearby\nY3C13 — [Civic Perception-Outabout-Up-S] the Rockridge streets are bustling with shoppers and diners\nY3C13 — [Lifestyle-Openness-Down-S] changed the channel when their spouse mentioned a different show\nY3C13 — [Civic Perception-Openness-Up-S] attended a community feedback session for the Fruitvale Transit Hub Phase II and actually felt heard\nY3C14 — [Personal-Composure-Down-S] caught themselves narrating the day as if telling it to someone gone\nY3C14 — [PrevEvening-Outabout-Up-S] ran into neighbors at Rockridge Garden Market\nY3C14 — [Neighborhood-Composure-Down-S] waited in the lobby at College Avenue Medical Group until the specialist came out\nY3C14 — [FirstFriday-Openness-Down-S] stood at the back of a crowded gallery, decided none of it was for them, and went home\nY3C14 — [Neighborhood-Sociability-Up-M] sat on Kim Peru's steps until the streetlights came on"
+ },
+ "page": [
+  {
+   "createdAt": "2026-07-16T12:30:16.517Z",
+   "type": "reflection",
+   "customId": "cp-POP-00305-c101-morning",
+   "content": "You know, Vinnie’s always been larger than life—the kind of guy who walks into a room and everyone perks up. I respect his hustle, how he stayed rooted here even after the glory days. But there’s this…distance, I guess, like we’re both too wrapped up in our own orbits to really connect. Maybe it’s me—I get restless, dive into work, let things drift. Still, when I see him at the café or the park, there’s a nod, a flicker of the old camaraderie, and I wonder if we’ll ever bridge that gap again."
+  },
+  {
+   "createdAt": "2026-08-08T17:30:16.661Z",
+   "type": "reflection",
+   "customId": "cp-POP-00305-c102-midday",
+   "content": "We've been neighbors for what, twenty years? And yet most days it feels like we're just nodding across the fence, two old engines idling in separate garages. I catch him sometimes—that same fire in his eyes when he talks about the game—and I wonder why we never found our way back to those late-night BBQs where the jokes flew easy. Maybe it's the years, or just life piling up between us. But damn if I don't miss the way his laugh used to cut through my restless spells."
+  }
+ ],
+ "readError": null
+}

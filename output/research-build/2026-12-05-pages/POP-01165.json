@@ -1,0 +1,35 @@
+{
+ "popid": "POP-01165",
+ "name": "Imani Delacroix",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Crisis Clinician",
+  "Neighborhood": "West Oakland",
+  "OrginCity": "",
+  "BirthYear": "2009",
+  "ageAt2042": 33,
+  "Gender": "female",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00095",
+  "employerName": "Oakland Alternative Response Initiative",
+  "CitizenBio": "Crisis clinician on the West Oakland team; a licensed counselor who rides in the van rather than waiting in an office.",
+  "LifeHistory": "Promoted to Tier 4 in Cycle 110. Crisis clinician, West Oakland team, OARI.\nY3C7 — [Personal] saw a stranger laugh at their phone and invented the joke all the way home\nY3C7 — [Daily] organized the clothing drive donations and recognized a coat they had donated two years ago\nY3C7 — [Neighborhood] watched the Anthropic shuttles roll into the Baylight District and wondered if the neighborhood was changing too fast\nY3C7 — [Civic Perception] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C8 — [Sports-Win] hung the new Oaks banner in the window facing the street\nY3C8 — [Media] read the Tribune's front page twice — once for the news, once to see who was in it\nY3C10 — [Neighborhood-Outabout-Up-S] found the warehouse-campus lot full on a weekday\nY3C10 — [Personal-Warmth-Up-S] heard a kid explain something to a parent with total authority and grinned\nY3C10 — [QoL] noticed neighbors looking out for each other\nY3C11 — [Casino] the slip came back empty\nY3C12 — [Civic Perception-Composure-Down-S] recognized the OARI van idling outside the corner store and knew better than to ask who they were waiting for\nY3C12 — [Background-Warmth-Up-S] brought home a new plant and picked its spot carefully\nY3C12 — [Civic Perception-Warmth-Up-S] helped a neighbor navigate the West Oakland Stabilization Fund portal because the interface was confusing near a new-construction corner\nY3C13 — [Lifestyle-Openness-Down-S] heard how something works explained wrong and couldn't be bothered to look it up\nY3C13 — [Sports-Win] argued with a stranger about the Oaks bullpen depth and ended up buying them a beer\nY3C13 — [Personal-Warmth-Down-S] went back over an old slight on the walk home and found it had kept every edge\nY3C13 — [Neighborhood-Composure-Down-S] ran the numbers on staying put another year\nY3C14 — [Background-Fandom-Up-S] watched part of a daily sports highlight\nY3C14 — [Neighborhood-Drive-Up-S] sat in on an evening session at Civis Systems Civic Fellows Program and took notes on the back of a receipt\nY3C14 — [Daily-Composure-Down-S] weighed a weekend trip against the water heater and picked the water heater\nY3C14 — [Media-Composure-Down-S] disagreed with a Tribune column out loud to an empty kitchen\nY3C14 — [Lifestyle-Openness-Down-S] decided what they thought of the new neighbors before meeting them"
+ },
+ "page": [
+  {
+   "createdAt": "2026-11-10T19:17:44.582Z",
+   "type": "reflection",
+   "customId": "cp-POP-01165-c115-PRESS-tue-lhbljl",
+   "content": "I lost on the UNDOCKED book. It was a bad beat, but I've been down this road before. My slip came back empty, that's all. I'm not too shaken up about it."
+  }
+ ],
+ "readError": null
+}

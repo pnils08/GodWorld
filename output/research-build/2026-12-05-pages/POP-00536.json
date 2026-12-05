@@ -1,0 +1,35 @@
+{
+ "popid": "POP-00536",
+ "name": "Evan Morello",
+ "tier": "2",
+ "status": "Active",
+ "row": {
+  "RoleType": "Actor",
+  "Neighborhood": "Uptown",
+  "OrginCity": "",
+  "BirthYear": "2005",
+  "ageAt2042": 37,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": "POP-01040 Aaliyah Santos",
+  "spouseName": "Aaliyah Santos",
+  "NumChildren": "2",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "SELF_EMPLOYED",
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 14 entries | ? → ? | Dominant:Personal,Daily,Compressed | Archetype:Drifter | AsOf:c116]\nY3C4 — [Neighborhood] dodged the running groups circling the lake and found a quiet bench near the pergola near a gallery opening\nY3C4 — [Media] caught the recap of last night's game at the counter and stayed for the second retelling\nY3C6 — [Daily] leftovers night turned into everyone cooking their one specialty at once\nY3C6 — [Neighborhood] dodged the running groups circling the lake and found a quiet bench near the pergola\nY3C6 — [Sports] watched the ninth from a packed bar and walked home in a crowd that didn't want to disperse near a late-night counter\nY3C6 — [Sports] heard the block erupt through an open window when the final out landed near Fox Theater frontage\nY3C6 — [Neighborhood] felt the district's night energy building\nY3C8 — [Reputation] fielded questions at the corner store about the story they'd appeared in\nY3C8 — [Sports-Fandom-Up-S] the city buzzes with energy after the A's third straight win, fans wearing green and gold everywhere.\nY3C8 — [Neighborhood-Sociability-Up-S] argued about the best tamale cart on International Boulevard and refused to back down\nY3C8 — [Neighborhood-Outabout-Down-S] walked through the alleyways behind Telegraph to avoid the weekend crowd\nY3C9 — [Reputation] got recognized at the corner store from a Tribune story and pretended to mind near a bar patio\nY3C9 — [Sports-Fandom-Up-S] taped the A's season schedule inside the hall closet door near a late-night counter\nY3C9 — [Sports-Win] memorized the starting rotation for the Oaks and tested themselves on the BART ride home\nY3C10 — [Neighborhood-Sociability-Up-S] talked with a stranger long enough to learn a name\nY3C10 — [Neighborhood-Outabout-Down-S] found the gallery cafe already closed before the evening crowd arrived\nY3C11 — [Undocked-Audience] put UNDOCKED on at work because a daycare director was in the chair and that felt like a reason\nY3C11 — [Daily-Family-Up-S] negotiated bedtime like a seasoned diplomat, and lost gracefully\nY3C12 — [Sports-Fandom-Up-S] memorized the starting rotation for the Oaks and tested themselves on the BART ride home\nY3C12 — [Sports-Fandom-Up-S] bought a new A's jersey and felt the season starting to turn\nY3C13 — [Micro-Event-Composure-Down-S] noticed the calendar squares all look alike lately, and couldn't decide if that's peace\nY3C14 — [Media-Sociability-Down-S] heard the recap of last night's game start up at the counter and took the coffee to go\nY3C14 — [Daily-Family-Up-M] walked Aaliyah Santos to school and waited at the gate until the bell"
+ },
+ "page": [
+  {
+   "createdAt": "2026-11-13T13:30:29.906Z",
+   "type": "reflection",
+   "customId": "cp-POP-00536-c115-morning-fri",
+   "content": "The corner store on 23rd got its newspaper delivery early, and the guy stacking them left the rubber bands off this time. That's it. That's the whole thing. I noticed because the papers fanned out on the curb like they were waiting for someone to read them, and no one did. Felt like a small mercy, a quiet morning where nothing needed to be performed. I stood there a second longer than I should have, just watching the ink dry in the sun."
+  }
+ ],
+ "readError": null
+}

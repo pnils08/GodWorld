@@ -1,0 +1,65 @@
+{
+ "popid": "POP-00176",
+ "name": "Talmon Lint",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Solar Panel Installation Lead",
+  "Neighborhood": "West Oakland",
+  "OrginCity": "",
+  "BirthYear": "1996",
+  "ageAt2042": 46,
+  "Gender": "male",
+  "MaritalStatus": "divorced",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00020",
+  "employerName": "Baylight Construction Authority",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 16 entries | ? → ? | Dominant:Daily,Neighborhood,Strain | Archetype:Connector | Mods:relentless,magnetic,warm,curious,devoted to family | AsOf:c115]\nY3C5 — [Daily] caught the talk going around about the customer dispute\nY3C6 — [Strain] worked through another weekend and called it fine\nY3C6 — [Neighborhood] West Oakland feels quieter than usual, with fewer people on the streets and storefronts less bustling.\nY3C6 — [Civic Perception] attended a community feedback session for the Fruitvale Transit Hub Phase II and actually felt heard\nY3C6 — [Daily] stayed thirty minutes after the service just catching up in the parking lot\nY3C7 — [Strain] could not switch off, even at the table\nY3C7 — [Sports] the crack of a bat echoes from a nearby screen, drawing a small crowd of pedestrians to pause\nY3C8 — [Strain] the third late night this week, and the ceiling again at four\nY3C8 — [Media] caught the recap of last night's game at the counter and stayed for the second retelling\nY3C8 — [Neighborhood-Outabout-Up-S] noticed another new spot opening up in West Oakland\nY3C9 — [Strain] worked through another weekend and called it fine\nY3C9 — [Neighborhood-Openness-Up-S] noticed three new pop-up restaurants on Telegraph and wondered how long any of them would last\nY3C9 — [Neighborhood-Sociability-Up-S] a flyer for a seniors lunch program flutters on a community bulletin board\nY3C9 — [Bond] Daniel Cloak became a real friend, not just a colleague\nY3C10 — [Strain] could not switch off, even at the table\nY3C10 — [Media] read the Tribune's front page twice — once for the news, once to see who was in it\nY3C11 — [Strain] the third late night this week, and the ceiling again at four\nY3C11 — [Personal-Composure-Down-S] didn't recognize themselves in an old photograph at first glance\nY3C11 — [Personal-Openness-Up-S] remembered a teacher who'd said one thing that stuck\nY3C11 — [Micro-Event-Composure-Up-S] realized the same seven meals had rotated for a month, and shrugged\nY3C12 — [Strain] worked through another weekend and called it fine\nY3C12 — [Neighborhood-Sociability-Up-S] held the door and got a whole conversation for it\nY3C13 — [Strain] worked through another weekend and called it fine\nY3C13 — [Civic Perception-Openness-Down-S] walked past the renderings for the Temescal Community Health Center and decided it would never look like that\nY3C13 — [Civic Perception-Openness-Up-S] attended a community feedback session for the Fruitvale Transit Hub Phase II and actually felt heard\nY3C13 — [Neighborhood-Sociability-Up-S] talked with a stranger long enough to learn a name\nY3C13 — [Neighborhood-Sociability-Up-S] waved at the regulars on the usual route, all present and accounted for\nY3C14 — [Strain] worked through another weekend and called it fine\nY3C14 — [Daily-Sociability-Up-M] spent the afternoon with Quinn Adeyemi at Darrin Davis Youth Community Events and lost at a game they had just learned\nY3C14 — [Neighborhood-Warmth-Up-M] checked in on Daniel Cloak at home and left a covered dish\nY3C14 — [Daily-Warmth-Up-M] dropped Dom Will at Darrin Davis Youth Community Events and stayed to help stack the chairs"
+ },
+ "page": [
+  {
+   "createdAt": "2026-06-17T17:30:16.197Z",
+   "type": "reflection",
+   "customId": "cp-POP-00176-c97-midday",
+   "content": "I keep thinking about that conversation with Elias last week—how he sees the city changing, how he’s trying to shape it. Makes me wonder if I’m doing enough, or if I’m just watching it all happen. Brenda’s been pushing for more community meetings, but half the time it feels like we’re talking in circles. And Greg… well, he’s always there, lurking at the edges, reminding me that not everyone plays by the rules. Maybe that’s just life here—trying to build something good while the ground keeps shifting under you."
+  },
+  {
+   "createdAt": "2026-06-27T02:30:13.395Z",
+   "type": "reflection",
+   "customId": "cp-POP-00176-c100-night",
+   "content": "Elias and I... it's complicated. I respect what he's trying to do with Civis, but sometimes I wonder if he sees people like me as part of the solution or just obstacles to his vision. We talk, but it feels like we're speaking different languages—he's got these grand plans, and I'm just trying to keep my block safe and fed. There's warmth there, but also this... distance, like we're standing on opposite sides of something neither of us fully understands. Maybe that's just how it is when one person's building the future and the other's living in the present."
+  },
+  {
+   "createdAt": "2026-07-07T00:30:28.929Z",
+   "type": "reflection",
+   "customId": "cp-POP-00176-c100-evening",
+   "content": "I find myself drawn to the old oak tree at DeFremery Park—the one with the tire swing that’s been there since I was a kid. It’s quieter now, but the hum of the city still feels close, like a heartbeat. Sitting there, I can almost hear my dad’s voice, telling me to keep my head up and my hands busy. It’s where I remember who I’m doing this for—my family, my neighbors, this piece of the world that’s ours. Sometimes, I just sit and watch the sunset, thinking about how much this place has changed, and how much I want to make sure it stays true to itself."
+  },
+  {
+   "createdAt": "2026-07-28T02:30:19.864Z",
+   "type": "reflection",
+   "customId": "cp-POP-00176-c102-night",
+   "content": "It’s the damn noise ordinance. Every night, some car or bike rips through the streets like they own the place, and it’s not even about the noise anymore—it’s the arrogance. Like we’re just background characters in their movie. I’ve been telling myself it’s not worth getting worked up over, but tonight it feels personal. Maybe it’s not the noise; maybe it’s just me, tired of feeling like I’m fighting to hold onto something slipping through my fingers."
+  },
+  {
+   "createdAt": "2026-09-13T17:30:26.449Z",
+   "type": "reflection",
+   "customId": "cp-POP-00176-c106-midday",
+   "content": "The damn leaf blower outside my window for the last hour—same spot, back and forth like they’re chasing a single leaf to the edge of the earth. I know it’s just some guy doing his job, but Christ, can’t they invent something quieter by now? Maybe it’s not the noise itself—just feels like one more thing I don’t have control over. And that’s the real itch, isn’t it? Every little irritation lately piles up until I’m clenched over nothing."
+  },
+  {
+   "createdAt": "2026-09-21T18:15:47.010Z",
+   "type": "reflection",
+   "customId": "cp-POP-00176-c108-PRESS",
+   "content": "I’ve heard folks talking about the Stabilization Fund at the community center, but honestly, I’ve been so tied up with installations that I haven’t seen much of its impact firsthand."
+  }
+ ],
+ "readError": null
+}

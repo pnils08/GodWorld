@@ -1,0 +1,41 @@
+{
+ "popid": "POP-00863",
+ "name": "Charlene Gutierrez",
+ "tier": "4",
+ "status": "Retired",
+ "row": {
+  "RoleType": "Dental Hygienist",
+  "Neighborhood": "Temescal",
+  "OrginCity": "Oakland",
+  "BirthYear": "1964",
+  "ageAt2042": 78,
+  "Gender": "female",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00025",
+  "employerName": "Piedmont Avenue Medical Center",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 9 entries | ? → ? | Dominant:Neighborhood,Daily,Compressed | Archetype:Drifter | AsOf:c117]\nY3C5 — [Lifestyle] walked a different street home just to see it near Temescal Alley\nY3C5 — [Neighborhood] ran the numbers on staying put another year\nY3C5 — [Civic Perception] saw an Oakland Alternative Response Initiative team de-escalate a situation quietly on the corner\nY3C6 — [Sports] caught the recap at the counter this morning and stayed for the second retelling\nY3C6 — [Sports] followed the late-stage run closely near a Temescal cafe\nY3C6 — [QoL] noticed more neighbors home on a weekday afternoon\nY3C7 — [PrevEvening] heard about Downtown First Friday Live Music over in Downtown last night\nY3C7 — [Civic Perception] braced for the sound of pile drivers and realized they had already started tuning it out\nY3C8 — [Personal-Integrity-Up-S] said no to something and felt the shape of who they are in it\nY3C8 — [Personal-Composure-Up-S] found a quiet minute at a cafe near the clinics and the hum of a bassline from a passing car\nY3C8 — [Daily-Integrity-Up-S] put on their good suit for the Sunday service because some traditions still matter\nY3C8 — [Civic Perception-Composure-Down-S] recognized the OARI van idling outside the corner store and knew better than to ask who they were waiting for\nY3C9 — [PostCareer] dispensed advice at the hardware store — unsolicited, graciously received\nY3C10 — [Daily-Composure-Up-S] quietly covered the table's coffee and waved off the thanks\nY3C10 — [FirstFriday-Sociability-Up-S] wandered through open studios\nY3C11 — [Personal-Composure-Down-S] couldn't shake a strange dream through the morning coffee\nY3C11 — [Sports-Win] caught the Oaks chatter at the gym and joined in like a regular\nY3C12 — [Background-Openness-Up-S] rearranged the front room and kept walking in to look at it\nY3C13 — [Daily-Integrity-Up-S] put on their good suit for the Sunday service because some traditions still matter\nY3C13 — [Background-Drive-Up-S] finally fixed the thing that had been broken for months\nY3C14 — [Sports-Loss] memorized the starting five for the Oaks and tested themselves on the BART ride home"
+ },
+ "page": [
+  {
+   "createdAt": "2026-07-27T22:00:44.774Z",
+   "type": "reflection",
+   "customId": "cp-POP-00863-c102-CONVO",
+   "content": "\"Oh Brie, you always know how to make an old woman blush,\" I chuckle, squeezing her hand back. \"Ranunculus, really? Those fussy little things - though I suppose they do last longer than you'd expect.\" I fall into step beside her, my sensible shoes tapping lightly on the sidewalk. \"What's got your thoughts tangled today?\"\n\"Oh honey, at my age I've got more memories than problems to counsel,\" I say with a wry smile, patting my silver bun. \"Though I did catch myself staring at an old photo near the Alley yesterday - took me a full minute to realize it was me!\" We pass by the cafe where I'd stopped earlier, the smell of fresh coffee mixing with Brie's flowers. \"But you've always had a gift for helping things grow - people included.\"\n\"Now that would be a sight - Javier the Ranunculus with his dramatic droop,\" I tease, following her inside. The familiar floral scent wraps around me like a well-worn sweater. \"Though I think we'd need a whole greenhouse just for all the characters we've known on this block.\" I reach for my reading glasses, perched permanently on my head. \"Show me where you want these fussy blooms, dear.\""
+  },
+  {
+   "createdAt": "2026-09-12T22:00:49.453Z",
+   "type": "reflection",
+   "customId": "cp-POP-00863-c106-CONVO",
+   "content": "\"Oh Brie, you always know how to make an old woman blush,\" I chuckle, squeezing her hand as we walk. \"Ranunculus, really? Those fussy little things - though I suppose they do last longer than most would expect from something so delicate.\" I glance at the flower shop window we're passing. \"How's that new batch of tulips doing? Saw them wilting a bit yesterday in all this odd spring heat.\"\n\"Nursing stubborn things back to health does seem to be our specialty,\" I say with a knowing smile, thinking of how long Brie and I have been tending our respective gardens—hers with flowers, mine with dental patients. \"Speaking of pushing limits, did you see Danny Horn's catch last night? That man plays like he's got springs in his shoes.\"\n\"That's the truth,\" I laugh, patting my pocket where I still keep my '72 A's season ticket stub like a holy relic. \"Though between Danny's acrobatics and your flowers, Temescal's got more miracles per square block than Lourdes. Speaking of—Javier still bringing you those terrible grocery store bouquets every Friday?\" I wink, knowing full well her answer."
+  }
+ ],
+ "readError": null
+}

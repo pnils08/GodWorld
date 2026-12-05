@@ -1,0 +1,35 @@
+{
+ "popid": "POP-00844",
+ "name": "Harmony Gupta",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Plumber",
+  "Neighborhood": "Laurel",
+  "OrginCity": "Oakland",
+  "BirthYear": "1981",
+  "ageAt2042": 61,
+  "Gender": "female",
+  "MaritalStatus": "single",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "UNTRACKED",
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 13 entries | ? → ? | Dominant:Civic Perception,Money,Neighborhood | Archetype:Drifter | AsOf:c116]\nY3C5 — [Personal] found a quiet minute at the main street sidewalk and felt the season starting to turn\nY3C5 — [Civic Perception] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C6 — [Neighborhood] stepped over a puddle reflecting the Tribune Tower neon and thought about taking a picture\nY3C6 — [PrevEvening] heard about Playoff tension dining - sports bar surge trending at local restaurants near a quiet main street\nY3C7 — [Career] enjoyed the residential-adjacent workplace\nY3C7 — [Civic Perception] a stack of garbage bags grows at the curb, drawing complaints from passersby\nY3C7 — [Neighborhood] saw someone familiar at the main street sidewalk, exchanged a few words\nY3C7 — [Daily] caught the talk going around about the teacher highlight\nY3C8 — [Civic Perception-Sociability-Up-S] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C8 — [Neighborhood-Sociability-Up-S] waved at the regulars on the usual route, all present and accounted for\nY3C9 — [Neighborhood-Outabout-Up-S] stepped over a puddle reflecting the Tribune Tower neon and thought about taking a picture\nY3C9 — [Personal-Composure-Down-S] caught themselves narrating the day as if telling it to someone gone\nY3C10 — [Sports-Win] checked the Civis Systems Field livestream just to see if the grass had been laid down yet\nY3C10 — [Daily-Composure-Up-S] closed their eyes during the choir solo and actually felt the tension leave their shoulders\nY3C10 — [PrevEvening-Composure-Down-S] stayed cautious after hearing last night felt tense\nY3C11 — [Neighborhood-Drive-Down-S] waited at the Laurel Cleaners counter while someone hunted for the claim ticket\nY3C12 — [Neighborhood-Outabout-Down-S] enjoyed the residential calm\nY3C12 — [Personal-Warmth-Up-S] thought about an old friend on the walk home\nY3C12 — [Daily-Warmth-Up-S] carried three boxes of canned goods from the pantry truck and felt it in their lower back\nY3C12 — [Sports-Fandom-Up-S] Laurel feels alive with sports energy, the streets busier as fans gather to celebrate the season.\nY3C13 — [PrevEvening-Outabout-Up-S] heard Jack London was lively last night\nY3C13 — [Personal-Integrity-Down-S] said they had read the book their sister kept asking about\nY3C13 — [Media-Composure-Down-S] disagreed with a Tribune column out loud to an empty kitchen\nY3C13 — [Civic Perception-Openness-Down-S] read the flyer about the Fruitvale Transit Hub delays and shook their head at the timeline\nY3C13 — [Work-Composure-Up-S] snaked a drain on the first try and didn't brag about it, much\nY3C14 — [Daily-Family-Up-M] played catch with Matty Lipo until it got too dark to see the ball\nY3C14 — [Daily-Sociability-Up-S] stayed thirty minutes after the service just catching up in the parking lot\nY3C14 — [Civic Perception-Composure-Up-S] braced for the sound of pile drivers and realized they had already started tuning it out\nY3C14 — [Work-Drive-Up-S] traced a whistle in the pipes to a loose washer and silenced the whole house\nY3C14 — [Sports-Fandom-Up-S] Laurel feels alive with sports energy, the streets busier as fans gather to celebrate the season."
+ },
+ "page": [
+  {
+   "createdAt": "2026-11-12T19:19:40.000Z",
+   "type": "reflection",
+   "customId": "cp-POP-00844-c115-PRESS-thu-hdbhhl",
+   "content": "This cycle has been pretty normal for me. I waited at the Laurel Cleaners counter while someone hunted for the claim ticket. Other than that, it's been business as usual."
+  }
+ ],
+ "readError": null
+}

@@ -1,0 +1,35 @@
+{
+ "popid": "POP-00785",
+ "name": "Matra Woven",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Janitor",
+  "Neighborhood": "Chinatown",
+  "OrginCity": "Oakland",
+  "BirthYear": "1988",
+  "ageAt2042": 54,
+  "Gender": "male",
+  "MaritalStatus": "single",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "UNTRACKED",
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 14 entries | ? → ? | Dominant:Personal,Neighborhood,Money | Archetype:Drifter | AsOf:c116]\nY3C5 — [Sports] bought a new A's jersey and still riding the high from last night's win\nY3C5 — [Lifestyle] walked a different street home just to see it near a lantern-lit storefront\nY3C5 — [PrevEvening] adjusted today's plans after last night's gridlock\nY3C6 — [Daily] kept running into Rick Green this week — the neighborhood kind of coincidence\nY3C6 — [Civic Perception] attended a community feedback session for the Fruitvale Transit Hub Phase II and actually felt heard\nY3C7 — [Neighborhood] watched the ferry cut across the bay at sunset and felt lucky to live this close to the water\nY3C7 — [Holiday] felt the romantic atmosphere\nY3C9 — [Neighborhood-Outabout-Up-S] noticed the blend of old and new storefronts\nY3C9 — [Neighborhood-Outabout-Up-S] noticed the busy morning markets\nY3C9 — [Neighborhood-Outabout-Up-S] stepped over a puddle reflecting the Tribune Tower neon and thought about taking a picture\nY3C9 — [Civic Perception-Sociability-Up-S] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C11 — [Sports-Fandom-Up-S] wore the green-and-gold cap to the corner store and got three nods for it\nY3C11 — [Work] had a work moment: a found object with a story\nY3C11 — [Civic Perception-Composure-Down-S] recognized the OARI van idling outside the corner store and knew better than to ask who they were waiting for\nY3C11 — [Daily-Integrity-Up-S] put on their good suit for the Sunday service because some traditions still matter\nY3C12 — [Background-Fandom-Up-S] watched part of a daily sports highlight\nY3C12 — [Personal-Integrity-Up-S] said no to something and felt the shape of who they are in it\nY3C12 — [PrevEvening-Outabout-Up-S] the bartender wipes down the counter between rounds of A's highlights\nY3C12 — [Personal-Warmth-Up-S] thought about an old friend on the walk home\nY3C12 — [Work] left work thinking about a hallway that felt different tonight\nY3C13 — [Personal-Drive-Down-S] put the paintbrush back in the jar without finishing the canvas near a bakery line\nY3C13 — [Civic Perception-Openness-Up-S] attended a community feedback session for the Fruitvale Transit Hub Phase II and actually felt heard\nY3C14 — [Neighborhood-Sociability-Up-M] met Reed Thompson for coffee at Parkway Press & Bowl and lost track of the hour\nY3C14 — [Neighborhood-Sociability-Down-S] took the long way around the block to miss the people on the corner\nY3C14 — [Daily-Warmth-Down-S] sorted the donation bags and judged, privately, what people had seen fit to give\nY3C14 — [Civic Perception-Openness-Down-S] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C14 — [Bond] Reed Thompson became a real friend, not just a colleague"
+ },
+ "page": [
+  {
+   "createdAt": "2026-10-19T18:16:14.849Z",
+   "type": "reflection",
+   "customId": "cp-POP-00785-c112-PRESS",
+   "content": "I see the same faces every day, and lately some of them aren't there. It's not like I keep a list, but you notice when Mrs. Chen's grandson is the one walking her dog, or when the usual guy at the corner store has his daughter running the register. I don't know who's in the hospital beds, but I know who's covering for someone at home. That's just how it goes around here — family steps in, neighbors help out, and we don't always ask why."
+  }
+ ],
+ "readError": null
+}

@@ -1,0 +1,53 @@
+{
+ "popid": "POP-00302",
+ "name": "Toto Foto",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Theater Director",
+  "Neighborhood": "Uptown",
+  "OrginCity": "",
+  "BirthYear": "1974",
+  "ageAt2042": 68,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "1",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "SELF_EMPLOYED",
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 13 entries | ? → ? | Dominant:Neighborhood,Personal,Compressed | Archetype:Caretaker | Mods:outgoing,warm,steady,devoted to family | AsOf:c116]\nY3C3 — [Civic Perception] heard someone at the cafe complain about the Baylight District noise and bit their tongue\nY3C3 — [PrevEvening] overheard coworkers talking about last night's scene near a bar patio\nY3C3 — [Sports] the city buzzes with energy after the A's third straight win, fans wearing green and gold everywhere.\nY3C5 — [Neighborhood] attended a small local gathering and stayed later than planned\nY3C6 — [Background] picked up on a slightly positive city mood\nY3C6 — [Daily] quietly covered the table's coffee and waved off the thanks\nY3C7 — [Background] overheard brief talk about recent city events\nY3C7 — [Daily] stayed thirty minutes after the service just catching up in the parking lot\nY3C8 — [Friction] the for-rent signs outnumbered the welcome mats this month\nY3C8 — [Undocked-Audience] explained to the table that the board is only credits brought home, added up over every night a pilot has flown, and nothing else on the screen counts\nY3C9 — [Neighborhood-Outabout-Up-S] felt the neighborhood's artistic energy\nY3C9 — [Neighborhood-Sociability-Up-S] traded produce over a fence and came out ahead\nY3C9 — [Neighborhood-Outabout-Up-S] overheard a stranger asking the way to a new shop on the block and pointed them right to it\nY3C9 — [Neighborhood-Outabout-Up-S] felt quietly lucky to call Uptown home near a late-night counter\nY3C9 — [Neighborhood-Outabout-Up-S] noticed the new streetlights went in before anyone had to ask\nY3C10 — [Civic Perception-Openness-Down-S] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C10 — [Personal-Sociability-Up-S] caught a stranger humming their song and felt briefly, wrongly, known\nY3C11 — [Lifestyle-Outabout-Up-S] browsed a busy weekend market in Uptown\nY3C11 — [Civic Perception-Outabout-Up-S] took the long way home just to check the Baylight fence line's progress\nY3C12 — [Neighborhood-Outabout-Up-S] felt quietly lucky to call Uptown home\nY3C13 — [Friction] heard the rent talk on the block turn sharp\nY3C13 — [Neighborhood-Composure-Down-S] compared rent notes with a neighbor over the fence in Uptown\nY3C13 — [Neighborhood-Sociability-Up-S] traded produce over a fence and came out ahead\nY3C13 — [Sports-Win] caught the Oaks chatter at the gym and joined in like a regular\nY3C14 — [BoundaryKept] found a wallet full of cash and turned it in untouched\nY3C14 — [Retirement] stepped back from professional life\nY3C14 — [Neighborhood-Warmth-Up-M] split a plate with Richie Ramiro at Telegraph Supper Club and argued over the bill\nY3C14 — [Personal-Integrity-Down-S] promised to cook for the gathering and brought a bought dish in their own bowl"
+ },
+ "page": [
+  {
+   "createdAt": "2026-09-28T02:30:17.964Z",
+   "type": "reflection",
+   "customId": "cp-POP-00302-c108-night",
+   "content": "Sometimes I wonder if I'm really listening or just performing the role of listener. The way people lean into me, how their eyes soften when they talk—it feels good to hold that space, but...am I doing it for them or for how it makes me feel needed? My family depends on me to be this steady presence, and I love them fiercely, but there's this quiet exhaustion under it all. Like I'm directing a play where everyone else gets to be fully alive while I'm just making sure the scenes run smoothly. Tonight, with the streets finally still, I can almost hear my own voice under all those performances."
+  },
+  {
+   "createdAt": "2026-11-13T19:17:40.286Z",
+   "type": "reflection",
+   "customId": "cp-POP-00302-c115-PRESS-fri-opdgia",
+   "content": "I love walking through Uptown on a busy Saturday like that. The market was buzzing, and it felt like everyone was out enjoying the day. I saw some familiar faces, exchanged a few hellos. The energy's always good there."
+  },
+  {
+   "createdAt": "2026-11-30T13:30:30.498Z",
+   "type": "reflection",
+   "customId": "cp-POP-00302-c118-morning-mon",
+   "content": "*(I settle into the worn leather chair by the window, the morning light cutting across the kitchen table. I've got a cup of coffee in my hands, still warm. I look at it for a moment before answering, the steam rising in slow curls.)*\n\nYou know, retirement... it's a strange thing. People say it's a gift, and I suppose it is. But the first morning—the first morning I didn't have somewhere to be—it felt less like a gift and more like a quiet room you walk into when you're not sure you're ready for the quiet.\n\nThe first few days, I caught myself reaching for the clock. Checking my phone for calls that weren't coming. The theater doesn't need me the way it did. And that's good, I know that's good. I've been doing this for forty years, and the body doesn't lie. The knees know when it's time to sit down.\n\nBut here's the thing nobody tells you. When you step back from something you've poured yourself into, you start asking questions you avoided for years. Like, who am I when I'm not the director? When I'm not the one holding the room together?\n\n*(I take a sip, let it sit.)*\n\nMy daughter called yesterday"
+  },
+  {
+   "createdAt": "2026-11-30T19:18:20.278Z",
+   "type": "reflection",
+   "customId": "cp-POP-00302-c118-PRESS-mon-febkof",
+   "content": "*I set the coffee down and look out the window for a moment before answering.*\n\nThe last day... it wasn't a big thing. No speeches, no plaque. I hung around after the final run-through of the season, just walking the aisles with the house lights on. You spend so many years seeing that room dark, seeing it lit, seeing it in every state in between. But that afternoon it was just... a room. An empty room with good bones.\n\nI took home a small ceramic bowl one of the props people had made years ago. It's chipped on the rim. I keep my keys in it now.\n\nThe first free morning, I woke up before my wife and just sat in the kitchen with the paper. Didn't rush. Made a proper pot of coffee instead of that single cup I used to grab on my way out the door. Walked over to the market—not for anything particular, just to see the neighborhood doing its thing. Ran into Richie at the counter and we split a plate like we always do, argued over the bill like we always do. Some things don't retire, I guess.\n\nSo that's it. No grand transition. Just coffee, a walk, and a friend who still won't let me pay."
+  }
+ ],
+ "readError": null
+}

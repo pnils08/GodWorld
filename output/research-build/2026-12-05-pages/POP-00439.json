@@ -1,0 +1,35 @@
+{
+ "popid": "POP-00439",
+ "name": "Timmie Hall",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Refugee Resettlement Case Worker",
+  "Neighborhood": "Chinatown",
+  "OrginCity": "",
+  "BirthYear": "1995",
+  "ageAt2042": 47,
+  "Gender": "male",
+  "MaritalStatus": "divorced",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "2",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00028",
+  "employerName": "West Oakland Community Center",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 9 entries | ? → ? | Dominant:Personal,Compressed,Background | Archetype:Drifter | AsOf:c116]\nY3C3 — [Daily] slipped into the back pew at Foothill Baptist Tabernacle just to sit somewhere air-conditioned and quiet\nY3C4 — [Sports] bought a new A's jersey and felt the season starting to turn\nY3C4 — [Holiday] the holiday season brings warmth to the city, with Hanukkah lights twinkling in windows and festive gatherings filling the air.\nY3C4 — [Neighborhood] navigated around a film crew blocking the sidewalk near the waterfront and rolled their eyes\nY3C5 — [Daily] weighed a weekend trip against the water heater and picked the water heater\nY3C5 — [Daily] felt a quiet tradeoff settle into place\nY3C6 — [Neighborhood] dodged the running groups circling the lake and found a quiet bench near the pergola\nY3C6 — [Sports] heard the block erupt through an open window when the final out landed\nY3C7 — [PrevEvening] the bartender wipes down the counter between rounds of A's highlights\nY3C7 — [QoL] saw the clinic line stretch out the door\nY3C7 — [Neighborhood] stopped by Chinatown for familiar flavors\nY3C7 — [PrevEvening] overheard someone saw Warriors Alumni Thompson at Da Dough in Temescal last night\nY3C8 — [Neighborhood-Sociability-Up-S] haggled for a flat of bruised peaches at the Saturday market just to have a reason to talk to someone\nY3C8 — [Daily-Family-Up-S] cooked an old family recipe from memory, mostly getting it right\nY3C9 — [Daily-Sociability-Up-S] stayed thirty minutes after the service just catching up in the parking lot\nY3C9 — [Neighborhood-Outabout-Up-S] watched the morning shuttles roll along the waterfront into the Baylight District and timed their own walk to beat them\nY3C9 — [Civic Perception-Openness-Up-S] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence\nY3C9 — [TrustGuarded] had it out with Jessie Hess, and it did not settle\nY3C11 — [Personal-Openness-Up-S] watched an old man feed pigeons like a ritual and wondered what theirs was\nY3C11 — [Neighborhood-Sociability-Up-S] a flyer for a seniors lunch program flutters on a community bulletin board\nY3C13 — [Neighborhood-Sociability-Up-S] felt neighbors more engaged with each other\nY3C13 — [Civic Perception-Outabout-Up-S] took the long way home just to check the Baylight fence line's progress\nY3C13 — [Personal-Integrity-Down-S] let their kid believe the toy had simply disappeared from the shelf\nY3C14 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit\nY3C14 — [Personal-Warmth-Down-S] answered a friend's long message with one word"
+ },
+ "page": [
+  {
+   "createdAt": "2026-10-28T18:15:20.387Z",
+   "type": "reflection",
+   "customId": "cp-POP-00439-c113-PRESS",
+   "content": "I've noticed some changes around here, like the lunch spot on the corner being closed suddenly. And just now, there was a medical emergency on the sidewalk. It's not usually like that here."
+  }
+ ],
+ "readError": null
+}

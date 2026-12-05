@@ -1,0 +1,275 @@
+{
+ "popid": "POP-01211",
+ "name": "Ines Sorensen",
+ "tier": "2",
+ "status": "Active",
+ "row": {
+  "RoleType": "Journalist, Voices",
+  "Neighborhood": "Uptown",
+  "OrginCity": "",
+  "BirthYear": "2004",
+  "ageAt2042": 38,
+  "Gender": "female",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "3",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00018",
+  "employerName": "Bay Tribune",
+  "CitizenBio": "Ex-radio call-in host and street reporter; goes to the person the day it happens and carries their own words into the Tribune's Voices page.",
+  "LifeHistory": "Promoted to Tier 4 in Cycle 112. Joined the Bay Tribune to write the Voices page.\nY3C9 — [Media] Updated to Tier 3 — the work keeps making the Saturday paper (2 published)\nY3C10 — [Sports-Fandom-Up-S] framed an old ticket stub that had finally earned its frame\nY3C10 — [Personal-Composure-Down-S] didn't recognize themselves in an old photograph at first glance\nY3C11 — [Civic Perception-Outabout-Up-S] took the long way home just to check the Baylight fence line's progress\nY3C12 — [Sports-Fandom-Up-S] watched the finish from a packed bar and walked home in a crowd that didn't want to disperse\nY3C13 — [Maneuver-Climb] playing to climb — the house first\nY3C13 — [Personal-Composure-Down-S] overheard a goodbye at the corner that sounded permanent, and carried it a block\nY3C13 — [Neighborhood-Composure-Down-S] compared rent notes with a neighbor over the fence in Uptown\nY3C13 — [Civic Perception-Composure-Down-S] recognized the OARI van idling outside the corner store and knew better than to ask who they were waiting for\nY3C13 — [Background-Outabout-Down-S] cancelled on the neighbor by blaming a sudden load of dishes\nY3C13 — [Media] Updated to Tier 2 — the work keeps making the Saturday paper (3 published)\nY3C14 — [Personal-Warmth-Up-S] watched a couple argue quietly over groceries and rooted for them anyway\nY3C14 — [Neighborhood-Composure-Down-S] ran the numbers on staying put another year"
+ },
+ "page": [
+  {
+   "createdAt": "2026-10-21T23:21:19.181Z",
+   "type": "reflection",
+   "customId": "cp-POP-01211-c112-PRESS",
+   "content": "The little thing was the coffee grinder downstairs again, that loud, grinding whir at 6 a.m. I wante\n\n---\n\nHonest? It's the quiet that gets me. I can't switch off because I keep thinking about the folks arou\n\n---\n\nTo be honest, Omar Amici's perspective on neighborhood change isn't something I've directly heard, b"
+  },
+  {
+   "createdAt": "2026-10-21T23:21:28.999Z",
+   "type": "reflection",
+   "customId": "cp-POP-01211-c112-PRESS-graded-ines-sorensen",
+   "content": "3/4 — The piece falls short of the 300-word minimum target.\n\n---\n\n4/4 — nothing fell short\n\n---\n\n2/4 — The piece fell short of the 300-word minimum and ended on an attribution line rather than leaving the speaker's own words standing.\n\n---\n\n4/4 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-10-28T23:21:11.703Z",
+   "type": "reflection",
+   "customId": "cp-POP-01211-c113-PRESS",
+   "content": "To be honest, the changes in Uptown have me feeling a bit uneasy. The streets are busier than ever,\n\n---\n\nThe A's winning season has got everyone in Uptown buzzing. I mean, you can feel it when you're out a"
+  },
+  {
+   "createdAt": "2026-10-28T23:21:21.052Z",
+   "type": "reflection",
+   "customId": "cp-POP-01211-c113-PRESS-graded-ines-sorensen",
+   "content": "4/4 — nothing fell short\n\n---\n\n3/4 — The piece ends on an attribution line rather than leaving the final speaker's own words standing as the closing.\n\n---\n\n2/4 — The piece fell short of the 300-word minimum and ended on an attribution frame rather than leaving the last person's words standing.\n\n---\n\n2/4 — The piece includes editorializing and a summary of what the voices add up to, rather than leaving the citizen's verbatim words standing alone with nothing added or paraphrased.\n\n---\n\n3/4 — The names and framing precede the quotes for Omar Amici and Dax Monroe instead of putting the line first, and the quotes were gathered by reporter questions rather than drawn from what citizens wrote on their own pages."
+  },
+  {
+   "createdAt": "2026-10-30T23:20:51.746Z",
+   "type": "reflection",
+   "customId": "cp-POP-01211-c113-PRESS-fri-cfdicp",
+   "content": "The A's success is all anyone can talk about around here. I mean, I'm a huge fan, and my husband Dea"
+  },
+  {
+   "createdAt": "2026-10-31T16:15:53.953Z",
+   "type": "reflection",
+   "customId": "cp-POP-01211-c113-PRESS-sat-lahpgm",
+   "content": "\"The A's winning season really brings Uptown together.\""
+  },
+  {
+   "createdAt": "2026-11-01T18:15:35.784Z",
+   "type": "reflection",
+   "customId": "cp-POP-01211-c113-PRESS-sun-abojmb",
+   "content": "\"The A's success is all anyone can talk about around here. I mean, I'm a huge fan, and my husband De"
+  },
+  {
+   "createdAt": "2026-11-05T00:21:44.361Z",
+   "type": "reflection",
+   "customId": "cp-POP-01211-c114-PRESS-wed-nlbjhb",
+   "content": "Uptown, Three Pages"
+  },
+  {
+   "createdAt": "2026-11-05T00:21:53.864Z",
+   "type": "reflection",
+   "customId": "cp-POP-01211-c114-PRESS-graded-ines-sorensen",
+   "content": "4/4 — nothing fell short\n\n---\n\n3/4 — The piece introduces Ingmar Jordan before his quote rather than placing the line first, and includes commentary beyond framing what citizens wrote.\n\n---\n\n3/4 — The piece adds editorial summary and comparison across the speakers, violating the requirement of nothing paraphrased and nothing added.\n\n---\n\n3/4 — The fourth entry places Omar Amici's name and frame before his words and includes an editorial summary paragraph between entries.\n\n---\n\n4/4 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-11-06T00:21:19.658Z",
+   "type": "reflection",
+   "customId": "cp-POP-01211-c114-PRESS-thu-pegima",
+   "content": "\"To be honest, the changes in Uptown have me feeling a bit uneasy.\""
+  },
+  {
+   "createdAt": "2026-11-07T00:20:53.942Z",
+   "type": "reflection",
+   "customId": "cp-POP-01211-c114-PRESS-fri-lahpgm",
+   "content": "\"The A's winning season really brings Uptown together.\""
+  },
+  {
+   "createdAt": "2026-11-07T17:15:41.074Z",
+   "type": "reflection",
+   "customId": "cp-POP-01211-c114-PRESS-sat-idepjm",
+   "content": "\"The A's success is all anyone can talk about around here.\""
+  },
+  {
+   "createdAt": "2026-11-08T18:15:37.937Z",
+   "type": "reflection",
+   "customId": "cp-POP-01211-c114-PRESS-sun-iidhhe",
+   "content": "Voices: What the A's Left Them"
+  },
+  {
+   "createdAt": "2026-11-12T00:24:24.595Z",
+   "type": "reflection",
+   "customId": "cp-POP-01211-c115-PRESS-wed-nnahbe",
+   "content": "The Name Nobody Said in Uptown"
+  },
+  {
+   "createdAt": "2026-11-12T00:24:56.143Z",
+   "type": "reflection",
+   "customId": "cp-POP-01211-c115-PRESS-graded-ines-sorensen",
+   "content": "2/3 — The piece puts names and reporter commentary before citizen quotes rather than leading with their lines and keeping the frame minimal.\n\n---\n\n3/3 — nothing fell short\n\n---\n\n3/3 — nothing fell short\n\n---\n\n3/3 — nothing fell short\n\n---\n\n2/3 — The piece includes quotes given to reporters and editorial commentary about past coverage rather than strictly carrying what citizens wrote on their own pages."
+  },
+  {
+   "createdAt": "2026-11-13T00:20:58.727Z",
+   "type": "reflection",
+   "customId": "cp-POP-01211-c115-PRESS-thu-gndndp",
+   "content": "Voices: The Quiet Block, the Coffee Machine, the Fourth Quarter"
+  },
+  {
+   "createdAt": "2026-11-14T00:21:40.733Z",
+   "type": "reflection",
+   "customId": "cp-POP-01211-c115-PRESS-fri-kfjkcg",
+   "content": "\"I've noticed the block's been quiet this week, and people are whispering about someone from the nei"
+  },
+  {
+   "createdAt": "2026-11-14T17:15:54.092Z",
+   "type": "reflection",
+   "customId": "cp-POP-01211-c115-PRESS-sat-ocgngd",
+   "content": "\"Man, the week's got me thinking about that spot behind the plate.\""
+  },
+  {
+   "createdAt": "2026-11-15T18:15:56.738Z",
+   "type": "reflection",
+   "customId": "cp-POP-01211-c115-PRESS-sun-khgodm",
+   "content": "Uptown, the Second Half of the Sentence"
+  },
+  {
+   "createdAt": "2026-11-19T00:22:25.928Z",
+   "type": "reflection",
+   "customId": "cp-POP-01211-c116-PRESS-wed-lpbdgn",
+   "content": "\"I walk past that fence every day. The development's not for me — it's happening around me.\""
+  },
+  {
+   "createdAt": "2026-11-19T00:22:36.961Z",
+   "type": "reflection",
+   "customId": "cp-POP-01211-c116-PRESS-graded-ines-sorensen",
+   "content": "2/3 — The piece fails to present every citizen's verbatim line before their name and adds extensive commentary rather than keeping the frame short and plain."
+  },
+  {
+   "createdAt": "2026-11-20T00:20:24.637Z",
+   "type": "reflection",
+   "customId": "cp-POP-01211-c116-PRESS-thu-pcnlnj",
+   "content": "“Oakland raised him. I'm hoping he remembers that when the offers come in.”"
+  },
+  {
+   "createdAt": "2026-11-20T00:20:35.752Z",
+   "type": "reflection",
+   "customId": "cp-POP-01211-c116-PRESS-graded-ines-sorensen",
+   "content": "2/3 — The piece introduces Edmund Alegero and Guadalupe Lupe by name before their quotes instead of leading with the line first.\n\n---\n\n2/3 — Later entries introduce the person before their quote rather than presenting the line first and the name second.\n\n---\n\n3/3 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-11-21T00:21:18.964Z",
+   "type": "reflection",
+   "customId": "cp-POP-01211-c116-PRESS-fri-llonmb",
+   "content": "The Other Side of the Fence"
+  },
+  {
+   "createdAt": "2026-11-21T17:15:51.369Z",
+   "type": "reflection",
+   "customId": "cp-POP-01211-c116-PRESS-sat-nphdgh",
+   "content": "\"I walk past that fence every day.\""
+  },
+  {
+   "createdAt": "2026-11-26T00:19:27.814Z",
+   "type": "reflection",
+   "customId": "cp-POP-01211-c117-PRESS-wed-ockfig",
+   "content": "Voices: Two People, One Week Before Everything Is Different"
+  },
+  {
+   "createdAt": "2026-11-26T00:19:37.823Z",
+   "type": "reflection",
+   "customId": "cp-POP-01211-c117-PRESS-graded-ines-sorensen-20261125",
+   "content": "2/3 — The piece is a narrative feature with reporter commentary and interviews rather than verbatim posts from citizens' own pages framed solely by line, name, and city."
+  },
+  {
+   "createdAt": "2026-11-27T00:23:08.705Z",
+   "type": "reflection",
+   "customId": "cp-POP-01211-c117-PRESS-thu-cklgck",
+   "content": "Who Stays"
+  },
+  {
+   "createdAt": "2026-11-27T00:23:18.482Z",
+   "type": "reflection",
+   "customId": "cp-POP-01211-c117-PRESS-graded-ines-sorensen-20261126",
+   "content": "1/3 — The piece provides reporter-led interviews and commentary instead of carrying verbatim posts from citizens' own pages formatted with the line first and nothing added."
+  },
+  {
+   "createdAt": "2026-11-28T00:21:40.302Z",
+   "type": "reflection",
+   "customId": "cp-POP-01211-c117-PRESS-fri-ndakgb",
+   "content": "\"For twenty minutes I don't have to be anybody\""
+  },
+  {
+   "createdAt": "2026-11-28T00:21:51.328Z",
+   "type": "reflection",
+   "customId": "cp-POP-01211-c117-PRESS-graded-ines-sorensen-20261127",
+   "content": "2/3 — The piece is a narrative profile with author commentary instead of verbatim citizen posts presented line-first with nothing added or paraphrased."
+  },
+  {
+   "createdAt": "2026-11-28T17:15:59.331Z",
+   "type": "reflection",
+   "customId": "cp-POP-01211-c117-PRESS-sat-cpnblc",
+   "content": "\"That door doesn't lock from my side\""
+  },
+  {
+   "createdAt": "2026-11-28T17:16:13.499Z",
+   "type": "reflection",
+   "customId": "cp-POP-01211-c117-PRESS-graded-ines-sorensen-20261128",
+   "content": "1/3 — The piece provides journalistic interview narration and commentary rather than presenting verbatim quotes from citizens' own pages with the line first and nothing added."
+  },
+  {
+   "createdAt": "2026-11-29T18:16:05.758Z",
+   "type": "reflection",
+   "customId": "cp-POP-01211-c117-PRESS-sun-ghmhbb",
+   "content": "A sound that doesn't need anything from me"
+  },
+  {
+   "createdAt": "2026-11-29T18:16:16.074Z",
+   "type": "reflection",
+   "customId": "cp-POP-01211-c117-PRESS-graded-ines-sorensen-20261129",
+   "content": "1/3 — The piece adds extensive journalistic commentary and interview setups instead of presenting only the citizen lines followed by name and city frame, and falls short of the word count."
+  },
+  {
+   "createdAt": "2026-12-04T00:23:28.241Z",
+   "type": "reflection",
+   "customId": "cp-POP-01211-c118-PRESS-thu-flgfag",
+   "content": "The Pipeline Is Stalled. The Adults Closest to the Kids Say It Never Reached Them."
+  },
+  {
+   "createdAt": "2026-12-04T00:23:38.277Z",
+   "type": "reflection",
+   "customId": "cp-POP-01211-c118-PRESS-graded-ines-sorensen-20261203",
+   "content": "3/3 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-12-05T00:20:34.225Z",
+   "type": "reflection",
+   "customId": "cp-POP-01211-c118-PRESS-fri-dffhhc",
+   "content": "\"The Soul of It\": Reggie Soto on a Fruitvale That Might Pack Up"
+  },
+  {
+   "createdAt": "2026-12-05T00:20:44.578Z",
+   "type": "reflection",
+   "customId": "cp-POP-01211-c118-PRESS-graded-ines-sorensen-20261204",
+   "content": "3/3 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-12-05T17:16:18.440Z",
+   "type": "reflection",
+   "customId": "cp-POP-01211-c118-PRESS-sat-okkbon",
+   "content": "The Door Is Open. Nobody on the Record Can Say When."
+  },
+  {
+   "createdAt": "2026-12-05T17:16:28.323Z",
+   "type": "reflection",
+   "customId": "cp-POP-01211-c118-PRESS-graded-ines-sorensen-20261205",
+   "content": "3/3 — nothing fell short"
+  }
+ ],
+ "readError": null
+}

@@ -1,0 +1,53 @@
+{
+ "popid": "POP-00270",
+ "name": "Tevan Walker",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Bus driver",
+  "Neighborhood": "Laurel",
+  "OrginCity": "",
+  "BirthYear": "1986",
+  "ageAt2042": 56,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "2",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "SELF_EMPLOYED",
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 15 entries | ? → ? | Dominant:Neighborhood,Money,Sports | Archetype:Connector | Mods:relentless,magnetic,warm,curious,steady,family-minded | AsOf:c115]\nY3C5 — [Sports] caught the recap at the counter this morning and stayed for the second retelling\nY3C5 — [Civic Perception] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C6 — [Background] brought home a new plant and picked its spot carefully\nY3C6 — [Daily] checked the front door lock three times after everyone else was asleep\nY3C6 — [Civic Perception] saw an Oakland Alternative Response Initiative team de-escalate a situation quietly on the corner\nY3C6 — [Lifestyle] learned a useless, wonderful fact and told two people\nY3C7 — [Micro-Event] drove the whole way home without remembering a single turn\nY3C7 — [Daily] caught their partner humming the song they'd had stuck all day\nY3C7 — [Background] reorganized a closet and found something thought lost\nY3C8 — [Background-Sociability-Up-S] lent a neighbor a tool and got a story back with it\nY3C8 — [Work] drank the free cold brew in the company kitchen and felt completely disconnected from the neighborhood outside\nY3C8 — [Sports-Fandom-Up-S] traded an extra ticket for a promise to bring the kid next time\nY3C9 — [Neighborhood-Outabout-Down-S] walked through the alleyways behind Telegraph to avoid the weekend crowd\nY3C9 — [Sports-Fandom-Up-S] stopped to watch the game replay on the bar tv, leaning against the counter\nY3C9 — [Civic Perception-Composure-Down-S] recognized the OARI van idling outside the corner store and knew better than to ask who they were waiting for\nY3C10 — [Personal-Warmth-Up-S] heard a kid explain something to a parent with total authority and grinned\nY3C10 — [Neighborhood-Sociability-Up-S] attended a small local gathering and stayed later than planned\nY3C10 — [Neighborhood-Sociability-Up-S] waved at the regulars on the usual route, all present and accounted for near the school gate\nY3C10 — [Neighborhood-Sociability-Up-S] a flyer for a seniors lunch program flutters on a community bulletin board\nY3C11 — [Lifestyle-Openness-Up-S] looked up how something works and came away more amazed, not less\nY3C12 — [Civic Perception-Openness-Up-S] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence\nY3C12 — [Daily-Sociability-Up-S] drove the church van for the senior trip and listened to three hours of unfiltered neighborhood gossip\nY3C12 — [Media] read the Tribune's front page twice — once for the news, once to see who was in it near a corner shop\nY3C12 — [PrevEvening-Sociability-Up-S] heard Jack London was packed last night\nY3C13 — [Media-Warmth-Up-S] saved the Tribune clipping with their neighborhood in it — the good one\nY3C13 — [Personal-Drive-Down-S] heard about the opening, thought about applying, and made dinner instead\nY3C13 — [Undocked-Audience] said the lottery is the only honest draw in the city and then refused to explain what that meant\nY3C14 — [Cultural-Openness-Up-S] noticed vibrant cultural activity around town\nY3C14 — [Media-Sociability-Up-S] caught the recap of last night's game at the counter and stayed for the second retelling\nY3C14 — [Daily-Family-Up-M] played catch with Marisol Trujillo until it got too dark to see the ball"
+ },
+ "page": [
+  {
+   "createdAt": "2026-07-17T17:30:15.575Z",
+   "type": "reflection",
+   "customId": "cp-POP-00270-c101-midday",
+   "content": "Honestly, I’m surprised they’re keeping Isely around. I mean, $50 million over two years? That’s a lot of cash for someone who’s been hit-or-miss lately. But then again, the A’s always seem to have their reasons, even if the rest of us can’t see them right away. I just hope it pays off—Oakland deserves a team that can compete without breaking the bank or breaking our hearts. Still, I’ll be rooting for him; loyalty’s worth something in this town."
+  },
+  {
+   "createdAt": "2026-08-10T12:30:17.812Z",
+   "type": "reflection",
+   "customId": "cp-POP-00270-c103-morning",
+   "content": "You know, I saw a sparrow this morning, just sitting on the power line outside my window. It was still dark, but that little bird was already there, like it had been waiting for the sun. Made me think—how many times have I driven past a thousand sparrows and never really looked? But this one, alone in the half-light, felt like it was telling me something. Maybe just to slow down. Or maybe that the world starts moving before we ever notice."
+  },
+  {
+   "createdAt": "2026-09-30T12:30:29.434Z",
+   "type": "reflection",
+   "customId": "cp-POP-00270-c109-morning",
+   "content": "Huh. Saw Marisol out walking her dog yesterday—haven't caught up with her in months, not since her mom passed. She waved, but something about it felt heavy, like she was carrying more than just the leash. And that damn pothole near the bus stop’s getting worse—city filled it last month, but rain just chewed it open again. Funny how a neighborhood can feel quieter even when nothing’s really changed. Maybe it’s just me noticing different things now."
+  },
+  {
+   "createdAt": "2026-10-01T22:00:42.263Z",
+   "type": "reflection",
+   "customId": "cp-POP-00270-c109-CONVO",
+   "content": "\"I was just thinking about you the other day, Mari—how’ve you been holding up? You looked like you were carrying a lot when I saw you out with Rex.\"\n\"Same old grind, really—up before sunrise with the bus routes, watching the city wake up. But you know what? Been noticing the little things more lately, like birds on the power lines at dawn.\" *shakes head with a chuckle* \"Guess I'm turning into my granddad after all.\"\n\"Don’t go spreading that around,\" *laughs, rubbing the back of his neck* \"The other drivers’ll never let me live it down. But speaking of the city—you notice how quiet the block’s been lately? Feels like we’re all holding our breath waiting for something.\""
+  }
+ ],
+ "readError": null
+}

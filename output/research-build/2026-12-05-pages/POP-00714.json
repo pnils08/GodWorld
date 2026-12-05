@@ -1,0 +1,39 @@
+{
+ "popid": "POP-00714",
+ "name": "Drago Helio",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Home Health Aide",
+  "Neighborhood": "Brooklyn",
+  "OrginCity": "",
+  "BirthYear": "1995",
+  "ageAt2042": 47,
+  "Gender": "male",
+  "MaritalStatus": "single",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "1",
+  "ChildrenIds": [
+   "POP-00988"
+  ],
+  "childrenNames": [
+   "Sefu Helio"
+  ],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00015",
+  "employerName": "Oakland Hospital",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 10 entries | ? → ? | Dominant:Neighborhood,Sports,Compressed | Archetype:Caretaker | Mods:family-minded | AsOf:c116]\nY3C3 — [Civic Perception] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C4 — [Neighborhood] grabbed coffee from the cart outside Kaiser Permanente Oakland before the morning rush hit\nY3C4 — [Daily] carried three boxes of canned goods from the pantry truck and felt it in their lower back\nY3C5 — [Personal] wondered if a decision from years back had been the right one\nY3C5 — [Daily] put on their good suit for the Sunday service because some traditions still matter\nY3C5 — [Sports] watched the ninth from a packed bar and walked home in a crowd that didn't want to disperse\nY3C6 — [Neighborhood] watched the ferry cut across the bay at sunset and felt lucky to live this close to the water near a front porch\nY3C7 — [Daily] carried three boxes of canned goods from the pantry truck and felt it in their lower back\nY3C7 — [Civic Perception] counted cranes on the skyline from the bus stop and got a different number than yesterday near a quiet side street\nY3C7 — [Neighborhood] smelled the al pastor roasting from three blocks down International and realized they hadn't eaten all day\nY3C7 — [Daily] priced out the bigger apartment and decided to wait another year\nY3C8 — [LifeEvent-Promotion-Up-S] A client thanked them by name in front of the whole floor at Oakland Hospital.\nY3C8 — [Background-Drive-Up-S] finally fixed the thing that had been broken for months\nY3C9 — [Neighborhood-Composure-Up-S] heard the freight trains clanking near the Port and timed their breathing to the rhythm\nY3C10 — [Personal-Drive-Down-S] realized the week had passed without a single thing worth retelling near a small park\nY3C10 — [Undocked-Audience] watched a parish priest fly UNDOCKED and the whole block had a stake in it by the second mission near a front porch\nY3C11 — [Neighborhood-Sociability-Up-S] a flyer for a seniors lunch program flutters on a community bulletin board\nY3C12 — [Daily-Family-Up-S] everyone's week landed on the table over one long dinner\nY3C12 — [Neighborhood-Composure-Down-S] caught themselves lowering their voice when talking about the block's future near a quiet side street\nY3C12 — [Casino] the window paid — the week changed color\nY3C13 — [Media-Warmth-Up-S] saved the Tribune clipping with their neighborhood in it — the good one\nY3C13 — [Daily-Sociability-Down-S] left by the side aisle during the last hymn to miss the talk in the parking lot\nY3C13 — [Daily-Family-Up-S] spent the evening sorting a box of things that used to be someone's\nY3C14 — [FirstFriday-Sociability-Up-S] checked out a First Friday gallery\nY3C14 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit\nY3C14 — [Micro-Event-Composure-Down-S] drove the whole way home without remembering a single turn\nY3C14 — [Daily-Family-Up-M] walked Sefu Helio to school and waited at the gate until the bell"
+ },
+ "page": [
+  {
+   "createdAt": "2026-11-17T19:17:10.145Z",
+   "type": "reflection",
+   "customId": "cp-POP-00714-c116-PRESS-tue-pbomim",
+   "content": "The win on the UNDOCKED book put a little extra cash in my pocket, and it was nice to share the story with my family over dinner. We were all talking about our weeks, and it was a good night. It didn't change my outlook, but it was a welcome surprise."
+  }
+ ],
+ "readError": null
+}

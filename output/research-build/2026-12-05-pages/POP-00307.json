@@ -1,0 +1,47 @@
+{
+ "popid": "POP-00307",
+ "name": "Minka Slayton",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Jazz Musician",
+  "Neighborhood": "Uptown",
+  "OrginCity": "",
+  "BirthYear": "1988",
+  "ageAt2042": 54,
+  "Gender": "female",
+  "MaritalStatus": "divorced",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "SELF_EMPLOYED",
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 12 entries | ? → ? | Dominant:Neighborhood,Compressed,Money | Archetype:Caretaker | Mods:driven,outgoing,steady,devoted to family | AsOf:c115]\nY3C4 — [Background] brought home a new plant and picked its spot carefully\nY3C4 — [Media] caught the recap of last night's game at the counter and stayed for the second retelling\nY3C4 — [Civic Perception] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C5 — [PrevEvening] overheard coworkers talking about last night's scene\nY3C6 — [Background] overheard brief talk about recent city events\nY3C6 — [Personal] caught their reflection in a shop window and stood a little straighter\nY3C6 — [Civic Perception] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C6 — [Civic Perception] read the flyer about the Fruitvale Transit Hub delays and shook their head at the timeline\nY3C6 — [Lifestyle] spent too long in a bookstore aisle they'd never stopped at\nY3C7 — [Neighborhood] walked through the alleyways behind Telegraph to avoid the weekend crowd\nY3C7 — [Lifestyle] listened to a style of music they'd always skipped, twice\nY3C8 — [Neighborhood-Sociability-Up-S] a flyer for a seniors lunch program flutters on a community bulletin board\nY3C8 — [Daily-Drive-Up-S] handled responsibilities that didn't make the news\nY3C9 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit near a gallery opening\nY3C9 — [Neighborhood-Composure-Down-S] ran the numbers on staying put another year\nY3C9 — [Background-Composure-Down-S] couldn't sleep for the wind rattling the window frame\nY3C10 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit\nY3C10 — [Personal-Warmth-Up-S] felt unexpectedly nostalgic at the smell of rain on warm pavement\nY3C11 — [Career] walked past bars setting up for the night\nY3C11 — [Sports-Fandom-Up-S] caught the recap at the counter this morning and stayed for the second retelling\nY3C12 — [Neighborhood-Openness-Up-S] spent an afternoon at the sound archive listening to recordings near a venue doorway\nY3C12 — [Undocked-Audience] asked Manfred whether Elijah Brown was on the board and then pretended they were asking for a friend\nY3C13 — [Personal-Warmth-Down-S] remembered a kindness never returned and decided it was too late to matter\nY3C13 — [Personal-Drive-Down-S] looked at the list of things to fix around the house and added to it\nY3C13 — [PrevEvening-Composure-Down-S] stayed cautious after hearing last night felt tense\nY3C13 — [Neighborhood-Composure-Down-S] waited a long while for a table at the supper club\nY3C14 — [Lifestyle-Openness-Up-S] learned a useless, wonderful fact and told two people\nY3C14 — [Daily-Family-Up-M] played catch with Cedric Nakamura until it got too dark to see the ball"
+ },
+ "page": [
+  {
+   "createdAt": "2026-07-20T02:30:24.202Z",
+   "type": "reflection",
+   "customId": "cp-POP-00307-c101-night",
+   "content": "If I'm honest, beneath all this drive and energy, there's a quiet ache that's been lingering. It's not just the usual hustle of life—there's something deeper, like I'm searching for a connection I can't quite name. Family is everything, sure, but sometimes it feels like the pieces don’t fit the way they used to. I keep pouring myself into my music, into the people around me, but there’s this shadow of longing, like I’m trying to fill a void I can’t see. Maybe it’s the years catching up, or maybe it’s just the silence when the music stops."
+  },
+  {
+   "createdAt": "2026-08-23T02:30:22.164Z",
+   "type": "reflection",
+   "customId": "cp-POP-00307-c104-night",
+   "content": "*Sighs, running a hand through my hair, staring at the half-empty glass of whiskey on the table*  \n\nCedric and me—we’ve got years between us, you know? Laughs that came easy, arguments that didn’t. But now? It’s like we’re both dancing around something neither of us wants to name. Maybe it’s the divorce, maybe it’s just time, but the spaces between our words feel wider than they used to. And I don’t know if it’s him pulling back or me doing the same—just know it aches."
+  },
+  {
+   "createdAt": "2026-08-23T22:00:50.515Z",
+   "type": "reflection",
+   "customId": "cp-POP-00307-c104-CONVO",
+   "content": "*Minka looks up, startled, then a slow smile spreads across her face* \"Cedric. Been a while. You still got that old trumpet you used to play?\" *Her voice carries a warmth that belies the years apart* \"Thought about you the other day, when I was tuning up for a gig.\"\n\"Yeah, still at the Alley Cat. They spruced it up, but kept the soul, thank god.\" *I shake my head with a laugh* \"Laila always did have good instincts—maybe she's on to something with that trumpet. You should dust it off, come sit in with me sometime.\"\n\"Pablo's a phenom, huh?\" *I nod, a spark of excitement in my eyes* \"Catch you at the next gig, then? I'll save you a spot on stage—just don't make me regret it.\" *I wink, a playful challenge in my tone*"
+  }
+ ],
+ "readError": null
+}

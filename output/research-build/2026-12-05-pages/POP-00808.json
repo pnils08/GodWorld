@@ -1,0 +1,28 @@
+{
+ "popid": "POP-00808",
+ "name": "Sahana Joshi",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Elevator Mechanic",
+  "Neighborhood": "KONO",
+  "OrginCity": "Oakland",
+  "BirthYear": "2010",
+  "ageAt2042": 32,
+  "Gender": "female",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "1",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00020",
+  "employerName": "Baylight Construction Authority",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 11 entries | 2026-06-20 23:35 → 2026-06-20 23:35 | Dominant:Neighborhood,Daily,Money | Archetype:Drifter | AsOf:c116]\nY3C1 — [PrevEvening] adjusted today's plans after last night's gridlock\nY3C1 — [Neighborhood] dodged the running groups circling the lake and found a quiet bench near the pergola\nY3C2 — [Daily] set up automatic transfers to the savings account and felt briefly like an adult\nY3C3 — [Daily] caught a busker's tune on the corner and hummed it the rest of the walk\nY3C6 — [FirstFriday] checked out First Friday galleries\nY3C6 — [Daily] caught a busker's tune on the corner and hummed it the rest of the walk\nY3C6 — [Sports] taught the kid to boo respectfully — an Oakland art form\nY3C7 — [Personal] noticed younger people asking them for advice now\nY3C7 — [Civic Perception] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C8 — [Neighborhood-Composure-Up-S] dodged the running groups circling the lake and found a quiet bench near the pergola near a studio doorway\nY3C9 — [LifeEvent-Promotion-Down-S] Was left off the invite at Baylight Construction Authority for the meeting about their own account.\nY3C9 — [Neighborhood-Outabout-Up-S] stepped over a puddle reflecting the Tribune Tower neon and thought about taking a picture\nY3C9 — [Civic Perception-Sociability-Up-S] watched a Baylight shuttle and a city bus pull up side by side at the light and waved at both drivers\nY3C9 — [Daily-Family-Up-S] one of the kids asked a question at dinner that stopped the room\nY3C9 — [Neighborhood-Openness-Up-S] walked the perimeter of the Coliseum District Development and tried to picture what it would look like in five years\nY3C10 — [Background-Warmth-Up-S] brought home a new plant and picked its spot carefully\nY3C10 — [Neighborhood-Outabout-Up-S] watched the morning shuttles roll along the waterfront into the Baylight District and timed their own walk to beat them\nY3C11 — [Personal-Composure-Up-S] felt quietly proud of how they handled something small\nY3C11 — [Media] disagreed with a Tribune column out loud to an empty kitchen near a mural-lined block\nY3C12 — [Civic Perception-Composure-Down-S] recognized the OARI van idling outside the corner store and knew better than to ask who they were waiting for\nY3C13 — [LifeEvent-Promotion-Up-S] Finished the week at Baylight Construction Authority with the hardest account on the floor squared away.\nY3C14 — [Undocked-Audience] said a captain who hands fuel to a stranger out there has done more than one who sold a full hold, and the board agrees\nY3C14 — [Background-Outabout-Down-S] cancelled on the neighbor by blaming a sudden load of dishes\nY3C14 — [Civic Perception-Warmth-Down-S] watched a neighbor fight the Stabilization Fund portal on a phone and kept what they knew to themselves"
+ },
+ "page": [],
+ "readError": null
+}

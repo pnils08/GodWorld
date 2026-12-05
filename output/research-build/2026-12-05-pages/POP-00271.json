@@ -1,0 +1,41 @@
+{
+ "popid": "POP-00271",
+ "name": "Luca Petrov",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Dance Choreographer",
+  "Neighborhood": "Uptown",
+  "OrginCity": "",
+  "BirthYear": "2000",
+  "ageAt2042": 42,
+  "Gender": "female",
+  "MaritalStatus": "divorced",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "SELF_EMPLOYED",
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 27 entries | ? → ? | Dominant:Neighborhood,Sports,Strain | Archetype:Connector | Mods:relentless,magnetic,warm,curious,devoted to family | AsOf:c115]\nY3C8 — [Friction] noticed the corner had a different crowd after dark\nY3C8 — [Strain] could not switch off, even at the table\nY3C8 — [Civic Perception-Openness-Up-S] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence\nY3C8 — [Civic Perception-Composure-Up-S] braced for the sound of pile drivers and realized they had already started tuning it out\nY3C8 — [Neighborhood-Outabout-Up-S] caught themselves bragging a little about the neighborhood lately\nY3C9 — [Neighborhood-Outabout-Up-S] noticed the creative scene near the Fox\nY3C9 — [Relationship] spent time with a close friend\nY3C9 — [Strain] the third late night this week, and the ceiling again at four\nY3C9 — [Household] felt the creative energy from inside\nY3C9 — [Sports-Fandom-Up-S] stopped to watch the game replay on the bar tv, leaning against the counter near a bar patio\nY3C9 — [Personal-Warmth-Up-S] heard a kid explain something to a parent with total authority and grinned\nY3C9 — [Media] read the Tribune's front page twice — once for the news, once to see who was in it\nY3C10 — [Strain] worked through another weekend and called it fine\nY3C10 — [Personal-Composure-Up-S] found a quiet minute at a bar patio and let the week's noise settle\nY3C10 — [Work] badged into the Baylight office early and tried not to think about the protestors from last month\nY3C10 — [Daily-Sociability-Up-S] stayed thirty minutes after the service just catching up in the parking lot near a venue doorway\nY3C11 — [Strain] could not switch off, even at the table\nY3C11 — [BoundaryCompromised] told the landlord the check was already in the mail\nY3C11 — [Neighborhood-Sociability-Up-S] a flyer for a seniors lunch program flutters on a community bulletin board\nY3C11 — [Neighborhood-Outabout-Down-S] griped about Uptown over dinner near a gallery opening\nY3C12 — [Strain] the third late night this week, and the ceiling again at four\nY3C12 — [PrevEvening-Sociability-Up-S] noticed the neighborhood was still buzzing from last night\nY3C13 — [Strain] the third late night this week, and the ceiling again at four\nY3C13 — [Civic Perception-Openness-Up-S] attended a community feedback session for the Fruitvale Transit Hub Phase II and actually felt heard\nY3C13 — [Daily-Warmth-Up-S] paid for the coffee of the person behind them in line without thinking twice\nY3C14 — [Neighborhood-Sociability-Down-M] crossed the street rather than pass Brooks Wright\nY3C14 — [TrustGuarded] had it out with Brooks Wright, and it did not settle"
+ },
+ "page": [
+  {
+   "createdAt": "2026-06-29T12:30:14.360Z",
+   "type": "reflection",
+   "customId": "cp-POP-00271-c100-morning",
+   "content": "Honestly? Underneath all this energy, I think I'm afraid of slowing down. If I stop moving, I might actually feel how tired I am—how much my knees ache in the morning, how my son’s voice on the phone sounds farther away every year. Uptown’s nightlife keeps me buzzing, but sometimes I wonder if I’m just chasing the noise so I don’t have to hear myself think. And yet… I still love it. The thrill of a crowded room, the way strangers become friends by last call—that’s real, too. Maybe I’m not ready to let go of that spark yet."
+  },
+  {
+   "createdAt": "2026-09-23T12:30:41.362Z",
+   "type": "reflection",
+   "customId": "cp-POP-00271-c108-morning",
+   "content": "The block feels... charged, somehow. Like everyone’s holding their breath, waiting for something. The A’s are on everyone’s lips—Henry’s been quieter than usual, though. I can’t tell if it’s pressure or excitement. Elliott’s been out front of City Hall a lot, talking to folks, but it feels... performative. Like he’s dancing a routine he’s rehearsed too many times. And Rachel—she’s been tense, sharper with her words. The film crew by the waterfront didn’t help. They’ve turned the sidewalk into a stage, and none of us asked for a part in their show."
+  }
+ ],
+ "readError": null
+}

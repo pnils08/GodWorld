@@ -1,0 +1,59 @@
+{
+ "popid": "POP-00137",
+ "name": "Kimberly Cho",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "DEPUTY CHIEF OF OPERATIONS",
+  "Neighborhood": "Piedmont Ave",
+  "OrginCity": "Oakland",
+  "BirthYear": "1986",
+  "ageAt2042": 56,
+  "Gender": "female",
+  "MaritalStatus": "widowed",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "1",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00024",
+  "employerName": "Oakland Police Department",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 16 entries | ? → ? | Dominant:Neighborhood,Civic Perception,Personal | Archetype:Connector | Mods:outgoing,family-minded | AsOf:c116]\nY3C5 — [Neighborhood] grabbed coffee from the cart outside Kaiser Permanente Oakland before the morning rush hit\nY3C5 — [Sports] hoped for a deep run\nY3C6 — [Daily] showed up to set up the chairs in the fellowship hall because if they didn't do it, no one would\nY3C6 — [Personal] saw a stranger laugh at their phone and invented the joke all the way home near a tree-lined cafe\nY3C6 — [Money] an unplanned $2900 week — savings took the hit\nY3C8 — [Neighborhood-Outabout-Up-S] navigated the stroller traffic on College Avenue and silently judged the parking jobs near a tree-lined cafe\nY3C8 — [Civic Perception-Sociability-Up-S] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C8 — [Daily-Composure-Up-S] closed their eyes during the choir solo and actually felt the tension leave their shoulders\nY3C8 — [Money] the last debt cleared — the ledger finally reads clean\nY3C9 — [CivicRole-Down-S] Neighbors in Piedmont Ave wanted answers about the trouble on the block this week.\nY3C9 — [Neighborhood-Openness-Up-S] walked the perimeter of the Coliseum District Development and tried to picture what it would look like in five years\nY3C9 — [Daily-Family-Up-S] let the phone ring twice before answering so it wouldn't seem like they'd been waiting\nY3C9 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit\nY3C9 — [TrustGuarded] had it out with Weston Herrin, and it did not settle\nY3C10 — [Personal-Composure-Up-S] found a quiet minute at a coffee cart by the entrance and the hum of a bassline from a passing car\nY3C11 — [Civic Perception-Sociability-Up-S] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C11 — [Daily-Warmth-Up-S] retold an old family story and caught a detail they'd never noticed\nY3C12 — [Civic-Sociability-Up-S] coordinated logistics across city departments\nY3C12 — [Civic Perception-Openness-Down-S] read the flyer about the Fruitvale Transit Hub delays and shook their head at the timeline\nY3C12 — [Civic Perception-Openness-Up-S] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence\nY3C13 — [Personal-Warmth-Down-S] let the silence stand after someone's small mistake was noticed near a coffee cart by the entrance\nY3C13 — [Sports-Fandom-Up-S] watched the finish from a packed bar and walked home in a crowd that didn't want to disperse\nY3C13 — [Background-Outabout-Down-S] ignored the knock and kept the lights off until the footsteps faded\nY3C14 — [CivicRole-Up-S] A shopkeeper in Piedmont Ave said the block feels like somebody is paying attention.\nY3C14 — [Personal-Warmth-Up-S] thought about an old friend on the walk home\nY3C14 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit\nY3C14 — [Personal-Composure-Up-S] found a quiet minute at Pleasant Valley Menswear and the hum of a bassline from a passing car\nY3C14 — [Background-Outabout-Down-S] stayed on the couch while the street fair started outside\nY3C14 — [Neighborhood-Sociability-Down-M] crossed the street rather than pass Weston Herrin"
+ },
+ "page": [
+  {
+   "createdAt": "2026-07-22T23:35:29.911Z",
+   "type": "reflection",
+   "customId": "cp-POP-00137-c103-evening",
+   "content": "There’s always that one car parked just slightly over the line, isn’t there? Today it was a white SUV on College Ave, crooked enough to make me pause and wonder how someone could be so unaware. I caught myself judging—shaking my head, muttering under my breath—but then I laughed at myself. Who am I to fuss over someone’s parking when I’ve probably done the same thing more times than I’d admit? It’s funny how the smallest things can bring out that little spark of annoyance, and then, just as quickly, humility.\n\n---\n\nThat damn parking job again today—some silver sedan half in the bike lane near Peet's, like they just gave up halfway through the turn. I caught myself gripping the wheel too tight, that old irritation flaring up. But then I remembered the time I parallel parked with my kid screaming in the backseat years ago, how my hands shook trying to wedge us in. Maybe they were just having one of those days too. Funny how age turns your petty judgments into little mirrors."
+  },
+  {
+   "createdAt": "2026-09-02T02:30:28.052Z",
+   "type": "reflection",
+   "customId": "cp-POP-00137-c105-night",
+   "content": "Weston Herrin. Even his name brings a twist to my gut. We’ve been clashing for years—over budgets, over priorities, over who gets the last word. But lately, I’ve caught myself wondering if it’s all just ego. Maybe we’re both clinging to some old grudge because it’s easier than admitting we’re not so different after all. Still, every time I see him, my guard goes up. Maybe that’s just who we are to each other now—two people who’ll always be ready for the next fight."
+  },
+  {
+   "createdAt": "2026-09-02T22:00:40.641Z",
+   "type": "reflection",
+   "customId": "cp-POP-00137-c105-CONVO",
+   "content": "\"Weston, it’s been a while. Funny how we keep bumping into each other in this city, isn’t it? I’ve been thinking lately—maybe we’ve been holding onto this rivalry too tight. What do you say we finally let it go?\"\n\"I'm glad to hear you say that. Honestly, I think we'd make a hell of a team if we could actually work together for once. Hell, between your stubbornness and mine, we could probably fix half this city's problems.\" (I chuckle, shaking my head) \"You still drinking that terrible black coffee from that shop on 14th?\"\n\"Wouldn't dream of it—I'd think you'd gone soft if we ever agreed completely.\" (I grin, then glance at my watch) \"Listen, I've got a meeting with the chief about the Fruitvale transit delays—the ones you love complaining about—but let's grab that terrible coffee sometime. Maybe even sit through one of those endless budget hearings together.\""
+  },
+  {
+   "createdAt": "2026-11-24T19:15:53.531Z",
+   "type": "reflection",
+   "customId": "cp-POP-00137-c117-PRESS-tue-ealidj",
+   "content": "Look, I've been in this job long enough to know that every open case in Temescal is somebody's front door, somebody's sense of safety. When we're looking at eight incidents and only making two arrests, the detectives go where the evidence is strongest and where the victim is most vulnerable—but I won't pretend that's always fair. The hard truth is we triage with what we've got, and the cases that stay open are the ones that keep me up at night, because I know the people on those blocks are still waiting for a knock on their door that might not come."
+  },
+  {
+   "createdAt": "2026-12-01T19:16:37.329Z",
+   "type": "reflection",
+   "customId": "cp-POP-00137-c118-PRESS-tue-fljaop",
+   "content": "Rachel, I appreciate you coming to me directly on this. My honest answer: I don’t have a clean line on who owns follow-up for every Fruitvale open case right now — that’s not something I’ve personally tracked cycle by cycle, and I won’t pretend otherwise.\n\nWhat I can tell you is how it’s supposed to work: Operations holds the clearance portfolio, but we don’t run investigations alone — that falls to the investigative units in partnership with us. Follow-up ownership depends on the case type, the lead detective, and whether it’s been flagged for priority review. I can’t speak to a specific case file without pulling it.\n\nOn the in-cycle measure — yes, I’ve seen cases close a cycle later, sometimes more than one. That’s not a secret, and it’s not something I’m proud of. The measure is designed to push cases to resolution within a window, but if a case slips just past the cutoff, it can look closed on paper while the follow-up is still moving. That gap is a real concern for me — it’s the kind of thing that makes me wonder if I’m choosing the right cases to chase first, and whether the blocks that don’t make the cycle are getting the attention they deserve.\n\nIf you want, I can have my team pull the Fruitvale list and walk through it with you — no spin, just the facts as they stand."
+  }
+ ],
+ "readError": null
+}

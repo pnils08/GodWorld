@@ -1,0 +1,47 @@
+{
+ "popid": "POP-00783",
+ "name": "Yuki Ji",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Bartender",
+  "Neighborhood": "Lake Merritt",
+  "OrginCity": "Oakland",
+  "BirthYear": "1993",
+  "ageAt2042": 49,
+  "Gender": "female",
+  "MaritalStatus": "single",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00036",
+  "employerName": "Blue Lantern Bar",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 10 entries | ? → ? | Dominant:Neighborhood,Compressed,Money | Archetype:Drifter | AsOf:c116]\nY3C4 — [PrevEvening] noticed neighbors being more watchful today\nY3C5 — [Reputation] said the lottery is the only honest draw in the city and then refused to explain what that meant\nY3C5 — [Daily] closed their eyes during the choir solo and actually felt the tension leave their shoulders\nY3C5 — [Personal] caught a stranger humming their song and felt briefly, wrongly, known\nY3C6 — [Daily] heard the block was turning over faster than it used to\nY3C6 — [Neighborhood] walked the perimeter of the Coliseum District Development and tried to picture what it would look like in five years\nY3C6 — [Neighborhood] smelled the al pastor roasting from three blocks down International and realized they hadn't eaten all day\nY3C7 — [Civic Perception] saw an Oakland Alternative Response Initiative team de-escalate a situation quietly on the corner\nY3C7 — [Personal] watched a couple argue quietly over groceries and rooted for them anyway\nY3C7 — [Personal] thought about an old friend on the walk home\nY3C7 — [Undocked-Audience] kept the secret that they check the UNDOCKED names every cycle the way some people check scores near a bench near the water\nY3C8 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit\nY3C9 — [Faith] the scent of incense drifts from the temple doors left ajar\nY3C9 — [Faith] joined the congregation at Lakeshore Unitarian Universalist Fellowship\nY3C10 — [Work] cut someone off at the bar and smoothly handed them a glass of water before they could argue\nY3C10 — [Civic Perception-Openness-Up-S] attended a community feedback session for the Fruitvale Transit Hub Phase II and actually felt heard\nY3C10 — [Civic Perception-Openness-Up-S] counted cranes on the skyline from the bus stop and got a different number than yesterday\nY3C11 — [Civic Perception-Composure-Up-S] braced for the sound of pile drivers and realized they had already started tuning it out\nY3C12 — [Civic Perception-Composure-Up-S] braced for the sound of pile drivers and realized they had already started tuning it out\nY3C12 — [Civic Perception-Composure-Up-S] saw an Oakland Alternative Response Initiative team de-escalate a situation quietly on the corner\nY3C13 — [Work-Composure-Up-S] cut someone off at the bar and smoothly handed them a glass of water before they could argue\nY3C13 — [Neighborhood-Sociability-Down-S] took the long way around the block to miss the people on the corner near the lakeside path\nC117 — [Media-Sociability-Down-M] The spotlight moved on — back to Tier 4 life, quieter and no less lived\nY3C14 — [Civic Perception-Openness-Up-S] counted cranes on the skyline from the bus stop and got a different number than yesterday\nY3C14 — [Personal-Warmth-Down-S] watched a kid try the same trick twenty times and was annoyed, briefly, by the hope in it\nY3C14 — [Work-Composure-Up-S] cut someone off at the bar and smoothly handed them a glass of water before they could argue\nY3C14 — [Daily-Drive-Up-S] handled responsibilities that didn't make the news"
+ },
+ "page": [
+  {
+   "createdAt": "2026-08-17T18:17:13.832Z",
+   "type": "reflection",
+   "customId": "cp-POP-00783-c103-PRESS",
+   "content": "Seems strange to move a pitcher when the team's doing this well—why fix what isn't broken? Maybe ask what the manager sees that we don't.\n\n---\n\nIt feels off because the A's are doing so well—why change anything? The Tribune should ask if there’s something going on behind the scenes we don’t know about."
+  },
+  {
+   "createdAt": "2026-09-01T18:19:29.095Z",
+   "type": "reflection",
+   "customId": "cp-POP-00783-c105-PRESS",
+   "content": "I’ve heard Merritt Reserve gets pretty lively in the evenings, but I haven’t been there myself—I’m usually behind the bar at my own spot by then."
+  },
+  {
+   "createdAt": "2026-09-11T18:16:09.656Z",
+   "type": "reflection",
+   "customId": "cp-POP-00783-c106-PRESS",
+   "content": "I've worked at Lakeside Whisper Bar on quiet nights, and to me, the atmosphere feels pretty chill, you know, just a few regulars coming in for a drink, it's a relaxed vibe.\n\n---\n\nI've heard Lakeside Whisper Bar is a quiet spot, I work as a bartender around here and I've seen it's open at night, it seems like a calm place to grab a drink.\n\n---\n\nI've noticed that the nightlife at Lakeside Whisper Bar is pretty quiet, it's a chill spot where people can just relax and have a drink."
+  }
+ ],
+ "readError": null
+}

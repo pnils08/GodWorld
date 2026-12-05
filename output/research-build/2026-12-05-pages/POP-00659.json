@@ -1,0 +1,41 @@
+{
+ "popid": "POP-00659",
+ "name": "Ripley Court",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "STEM Program Coordinator",
+  "Neighborhood": "Rockridge",
+  "OrginCity": "",
+  "BirthYear": "1996",
+  "ageAt2042": 46,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00016",
+  "employerName": "Oakland City Schools",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 13 entries | ? → ? | Dominant:Neighborhood,Personal,Daily | Archetype:Striver | Mods:driven,outgoing,warm,devoted to family | AsOf:c116]\nY3C2 — [Civic Perception] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C4 — [Neighborhood] dodged the running groups circling the lake and found a quiet bench near the pergola\nY3C6 — [Sports] heard the block erupt through an open window when the final out landed\nY3C6 — [Civic Perception] helped a neighbor navigate the West Oakland Stabilization Fund portal because the interface was confusing near a bookstore corner\nY3C6 — [Neighborhood] grabbed coffee from the cart outside Kaiser Permanente Oakland before the morning rush hit\nY3C7 — [Neighborhood] ran the numbers on staying put another year\nY3C7 — [Daily] wrote half a letter to family, then decided to call instead\nY3C7 — [Civic Perception] heard someone at the cafe complain about the Baylight District noise and bit their tongue\nY3C8 — [Friction] noticed the corner had a different crowd after dark\nY3C8 — [Personal-Composure-Up-S] found a quiet minute at College Avenue and let the week's noise settle\nY3C9 — [LifeEvent-Promotion-Up-S] The Rockridge commute felt short this week; work at Oakland City Schools is going well and they know it.\nY3C9 — [Neighborhood-Sociability-Up-S] a flyer for a seniors lunch program flutters on a community bulletin board\nY3C10 — [Personal-Composure-Down-S] didn't recognize themselves in an old photograph at first glance\nY3C10 — [Media] read the Tribune's front page twice — once for the news, once to see who was in it\nY3C10 — [Civic Perception-Warmth-Up-S] helped a neighbor navigate the West Oakland Stabilization Fund portal because the interface was confusing\nY3C11 — [Sports-Win] argued with a stranger about the Oaks bullpen depth and ended up buying them a beer\nY3C11 — [Background-Warmth-Up-S] brought home a new plant and picked its spot carefully\nY3C12 — [Daily-Warmth-Up-S] found a forgotten photograph tucked in a book and sat with it a while\nY3C12 — [Lifestyle-Openness-Up-S] started a small project with no deadline and no reason\nY3C12 — [Civic Perception-Warmth-Up-S] helped a neighbor navigate the West Oakland Stabilization Fund portal because the interface was confusing\nY3C13 — [Strain] the third late night this week, and the ceiling again at four\nY3C13 — [Daily-Composure-Down-S] weighed a weekend trip against the water heater and picked the water heater\nY3C13 — [Personal-Drive-Down-S] did the job well enough that nobody would say anything and no better\nY3C14 — [Strain] the third late night this week, and the ceiling again at four\nY3C14 — [Civic Perception-Warmth-Down-S] watched a neighbor fight the Stabilization Fund portal on a phone and kept what they knew to themselves\nY3C14 — [Neighborhood-Outabout-Up-S] navigated the stroller traffic on College Avenue and silently judged the parking jobs\nY3C14 — [Lifestyle-Openness-Up-S] learned a useless, wonderful fact and told two people\nY3C14 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit"
+ },
+ "page": [
+  {
+   "createdAt": "2026-07-13T12:30:18.659Z",
+   "type": "reflection",
+   "customId": "cp-POP-00659-c101-morning",
+   "content": "Wow. I mean, good for Isely—that’s a hell of a payday—but two years? Feels like the A’s are hedging hard, like they don’t trust their own rebuild. And honestly, after everything with the stadium drama and the way they’ve jerked fans around, I don’t blame them for being cautious. Still, it’s weird to see them spend like this when half the city’s waiting for the other shoe to drop. Maybe they’re finally trying to win people back, but man, it’s gonna take more than one contract."
+  },
+  {
+   "createdAt": "2026-08-30T02:30:20.378Z",
+   "type": "reflection",
+   "customId": "cp-POP-00659-c104-night",
+   "content": "I can't stop thinking about that STEM grant deadline coming up. It shouldn't be this stressful—it's just paperwork—but it feels like the whole program hinges on it. Maybe I'm just tired from juggling too much lately, but what if I missed something? The funding isn't huge, but it's enough to keep things running for another year. I hate that pit in my stomach when I second-guess myself like this. It's probably fine. But damn, I wish I could turn my brain off."
+  }
+ ],
+ "readError": null
+}

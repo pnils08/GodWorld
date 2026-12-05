@@ -1,0 +1,41 @@
+{
+ "popid": "POP-01144",
+ "name": "Benjamin Tsai",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Police Sergeant",
+  "Neighborhood": "Chinatown",
+  "OrginCity": "",
+  "BirthYear": "2006",
+  "ageAt2042": 36,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00024",
+  "employerName": "Oakland Police Department",
+  "CitizenBio": "Day-shift sergeant covering Chinatown and Downtown; speaks Cantonese at the counter when the interpreter is late.",
+  "LifeHistory": "Promoted to Tier 4 in Cycle 110. Sergeant, Oakland Police Department.\nY3C7 — [Daily] kept running into Mateo Walker this week — the neighborhood kind of coincidence near a small bakery line\nY3C7 — [Personal] said no to something and felt the shape of who they are in it near a family-run counter\nY3C7 — [Personal] couldn't shake a strange dream through the morning coffee\nY3C9 — [Civic Perception-Outabout-Up-S] took the long way home just to check the Baylight fence line's progress near the market street\nY3C9 — [Personal-Composure-Down-S] didn't recognize themselves in an old photograph at first glance\nY3C10 — [Lifestyle-Openness-Up-S] walked a different street home just to see it\nY3C11 — [Neighborhood-Outabout-Up-S] watched the morning shuttles roll along the waterfront into the Baylight District and timed their own walk to beat them\nY3C12 — [Personal-Warmth-Up-S] watched a couple argue quietly over groceries and rooted for them anyway\nY3C12 — [Civic Perception-Warmth-Up-S] helped a neighbor navigate the West Oakland Stabilization Fund portal because the interface was confusing\nY3C13 — [LifeEvent-Promotion-Up-M] The owner at Oakland Police Department said a bigger job is opening and asked if they wanted to be considered.\nY3C13 — [Daily-Family-Down-S] corrected their spouse's story in front of the table for no reason near a small bakery line\nY3C13 — [PrevEvening-Outabout-Up-S] overheard coworkers talking about last night's scene\nY3C13 — [Civic Perception-Sociability-Up-S] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C14 — [Neighborhood-Openness-Up-S] sat in the folding chairs at Elders in Place Program longer than they meant to, listening\nY3C14 — [Personal-Drive-Down-S] looked at the list of things to fix around the house and added to it\nY3C14 — [Media-Composure-Down-M] Named in a hard light — the coverage was not kind (a Bay Tribune culture desk piece, C117)"
+ },
+ "page": [
+  {
+   "createdAt": "2026-11-05T18:30:32.305Z",
+   "type": "reflection",
+   "customId": "cp-POP-01144-c114-midday-thu",
+   "content": "Honestly, I’m still sore about Devine being left off the playoff roster. I get that Saryan was hot, but you don’t bench a guy you’re paying eight figures just to save face. And Cross at 0.9 WAR for that money — that’s the kind of contract that makes you wonder if Paulson’s gonna finally learn his lesson. The kids look real, but I’ve seen too many promising rookies get rushed and burned out. If I’m them, I move one of those veteran deals and grab a reliable arm — the pen was fine in July, but it cracked exactly when it mattered."
+  },
+  {
+   "createdAt": "2026-11-27T19:18:30.743Z",
+   "type": "reflection",
+   "customId": "cp-POP-01144-c117-PRESS-fri-kdaigc",
+   "content": "Yeah, I said yes. My lieutenant asked me straight up if I wanted my name in the hat for the open sergeant’s spot over in Property Crimes. I told him I’d think about it, but honestly, I already knew the answer before I walked out of his office. You don’t get that kind of ask every day, and I’ve been putting in the work around here — nothing fancy, just showing up, knowing the neighborhood, doing the job right.\n\nWho did I tell first? My wife. I called her from the car before I even left the lot. She’s the one who has to live with the longer hours and the shift changes if it happens, so she gets first say. She was quiet for a second, then said, “You’ve earned it. Don’t screw it up.” So, yeah. That’s the plan."
+  }
+ ],
+ "readError": null
+}

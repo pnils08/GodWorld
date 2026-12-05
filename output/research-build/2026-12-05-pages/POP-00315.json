@@ -1,0 +1,47 @@
+{
+ "popid": "POP-00315",
+ "name": "Jahill West",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Hair Stylist",
+  "Neighborhood": "Temescal",
+  "OrginCity": "",
+  "BirthYear": "1993",
+  "ageAt2042": 49,
+  "Gender": "female",
+  "MaritalStatus": "single",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "SELF_EMPLOYED",
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 12 entries | ? → ? | Dominant:Neighborhood,Personal,Compressed | Archetype:Striver | Mods:driven,family-minded | AsOf:c117]\nY3C5 — [Neighborhood] held the door and got a whole conversation for it\nY3C5 — [Civic Perception] heard someone at the cafe complain about the Baylight District noise and bit their tongue\nY3C5 — [Money] an unplanned $7200 week — savings took the hit\nY3C6 — [Personal] the block put UNDOCKED on and went quiet when the belt haul came up\nY3C6 — [Neighborhood] felt the neighborhood's caring, worn pace\nY3C6 — [Neighborhood] recognized a face from years ago across the street\nY3C7 — [Neighborhood] noticed the creative energy around Temescal\nY3C7 — [Daily] organized the clothing drive donations and recognized a coat they had donated two years ago near a small gallery\nY3C7 — [Daily] moved money between two accounts to cover a bill without anyone noticing\nY3C10 — [Civic Perception-Sociability-Up-S] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C10 — [Sports-Fandom-Up-S] the city buzzes with energy after the A's third straight win, fans wearing green and gold everywhere. near a small gallery\nY3C11 — [Sports-Fandom-Up-S] planned the whole weekend around a day game\nY3C12 — [Neighborhood-Sociability-Up-S] attended a small local gathering and stayed later than planned\nY3C12 — [Daily-Warmth-Up-S] retold an old family story and caught a detail they'd never noticed\nY3C12 — [Personal-Composure-Up-S] found a quiet minute at a clinic waiting room and the quiet satisfaction of finding a favorite song on the jukebox\nY3C12 — [Civic Perception-Composure-Up-S] heard someone at the cafe complain about the Baylight District noise and bit their tongue\nY3C13 — [Civic Perception-Composure-Up-S] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C13 — [Civic Perception-Sociability-Down-S] saw the sign-up sheet for the recreation center clean-up and walked past it a second time\nY3C13 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit\nY3C13 — [Neighborhood-Outabout-Up-S] felt a lift at OakTown Social after the win\nY3C14 — [Neighborhood-Warmth-Up-M] split a plate with Brie Harris at Shafter Street Coffee and argued over the bill\nY3C14 — [Neighborhood-Sociability-Up-M] met Priya Marchetti for coffee at Shafter Street Coffee and lost track of the hour\nY3C14 — [Lifestyle-Openness-Down-S] told their sister the book club pick would disappoint and named an author they already liked\nY3C14 — [Bond] Marquis Cale became a real friend, not just a colleague\nY3C14 — [Money-Composure-Up-M] the last debt cleared — the ledger finally reads clean"
+ },
+ "page": [
+  {
+   "createdAt": "2026-07-26T02:30:17.055Z",
+   "type": "reflection",
+   "customId": "cp-POP-00315-c102-night",
+   "content": "Danny and I—it’s complicated, you know? He’s always been this larger-than-life figure, even before he made it big with the A’s. I’ve known him since we were kids running around Temescal, but lately, it feels like there’s this distance between us. He’s caught up in his world of baseball and fame, and I’m just here, cutting hair and trying to keep up with my own hustle. Sometimes I wonder if he even remembers the old days, or if I’m just a relic from a past he’s moved on from. It’s not bitterness, just… a quiet ache of something lost."
+  },
+  {
+   "createdAt": "2026-09-07T12:30:20.512Z",
+   "type": "reflection",
+   "customId": "cp-POP-00315-c106-morning",
+   "content": "I’m hoping today isn’t another day where I feel stuck in place. The shop’s been steady, but steady ain’t enough—not with the way rent’s climbing and my savings just took that hit. And then there’s Danny... I don’t even know if I wanna bump into him. Last time, it was all surface, like I was just another fan. I dread that hollow small-talk, but part of me still hopes he’ll snap out of it, remember who we were before the jerseys and the cameras. Maybe today, but I’m not holding my breath."
+  },
+  {
+   "createdAt": "2026-12-05T23:00:30.437Z",
+   "type": "reflection",
+   "customId": "cp-POP-00315-c118-CONVO-sat",
+   "content": "Priya! Good to see you. That hour flew by for me too—felt like we were just getting warmed up when you had to run. How's things been since?\nYeah, I'll swing by Thursday if that works. Been meaning to ask you about that MacArthur spot—I know a guy who does the books for a few places around there, might be able to give you a heads-up on what to expect.\nAppreciate that, Priya. I'll make a call tonight and see what he's got to say. And hey, if the numbers don't work out on that spot, there's other corners in this neighborhood that got potential—we just gotta look at 'em right."
+  }
+ ],
+ "readError": null
+}

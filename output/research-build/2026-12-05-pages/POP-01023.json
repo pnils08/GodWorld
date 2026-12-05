@@ -1,0 +1,125 @@
+{
+ "popid": "POP-01023",
+ "name": "Adash Stanley",
+ "tier": "1",
+ "status": "Active",
+ "row": {
+  "RoleType": "PG / The Oaks ",
+  "Neighborhood": "Piedmont Ave",
+  "OrginCity": "Kraków, Poland",
+  "BirthYear": "2020",
+  "ageAt2042": 22,
+  "Gender": "male",
+  "MaritalStatus": "single",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00074",
+  "employerName": "Oakland Oaks",
+  "CitizenBio": "Undrafted. Reached the Chicago Bulls from the G League at 19 on a minimum deal, speaking little English. Says he had to fight for everything, growing up where basketball wasn't the first sport. Hustle player with a fearless edge; Bulls' spark plug off the bench and Sixth Man of the Year as a rookie. Signed with the expansion Oaks as starting point guard and led the franchise's first win. Laid back off the court; reads Polish literature and seeks out Eastern European diners.",
+  "LifeHistory": "[Compressed: 28 entries | ? → ? | Dominant:Sports-PlayedWin,Neighborhood,Sports-Win | Archetype:Anchor | Mods:steady,a real fan | AsOf:c117]\nY3C10 — [Background-Composure-Up-S] unpacked a box that had stayed sealed since the last move\nY3C11 — [Sports-PlayedWin] came home to find the neighbors had left a case of something cold on the porch — already running the next game in their head\nY3C11 — [Sports-Composure-Up-M] kept the phone buzzing on the counter all night and let it\nY3C11 — [Sports-PlayedWin] came home to find the neighbors had left a case of something cold on the porch — unable to stop pacing the kitchen\nY3C11 — [Sports-Composure-Up-M] told the story of the moment three times at dinner and it got better each time\nY3C11 — [Sports-Win] drove home from a good week with the window down\nY3C11 — [Neighborhood-Composure-Down-S] swapped stories with a neighbor about what got taken up the block near a bench outside the courthouse\nY3C12 — [Life-Outabout-Down-S] found a moment of privacy\nY3C12 — [Sports-Played] drove home with the radio off, letting the win settle — unable to stop pacing the kitchen\nY3C12 — [Sports-Composure-Up-M] told the story of the moment three times at dinner and it got better each time\nY3C12 — [Sports-Played] stayed up rewatching two plays that will not matter to anyone else — unable to let the night go\nY3C12 — [Sports-Composure-Down-M] let the family carry dinner and said almost nothing\nY3C12 — [Sports-Sociability-Up-S] saw their name in the sports pages again\nY3C12 — [Sports-Composure-Up-M] told the story of the moment three times at dinner and it got better each time\nY3C12 — [Relocation-Drive-Up-M] moved from Downtown to Piedmont Ave — moving up from Downtown\nY3C13 — [Sports-Win] let the week's wins carry dinner\nY3C13 — [Personal-Warmth-Up-S] saw someone running for the bus make it, and felt weirdly invested\nY3C13 — [Neighborhood-Outabout-Up-S] overheard a stranger asking the way to a new shop on the block and pointed them right to it\nY3C13 — [Personal-Drive-Down-S] watched the chance to speak up pass and felt relief\nY3C13 — [Daily-Warmth-Up-S] covered a friend's part of the tab without making it a thing\nY3C14 — [Sports-Played] told the family it was fine over dinner, and everyone let the lie stand — unable to let the night go\nY3C14 — [Sports-Composure-Down-M] walked the block twice before going in\nY3C14 — [Sports-Played] came home to find the neighbors had left a case of something cold on the porch — sure the next one belongs to them too\nY3C14 — [Sports-Drive-Up-S] felt the calendar turn and went to bed earlier than usual\nY3C14 — [Sports-Loss] went quiet at home after a bad week at work\nY3C14 — [Background-Outabout-Down-S] said they had laundry to finish when a neighbor suggested splitting a ride downtown\nY3C14 — [LifeEvent-Home-Down-S] A unit in their Piedmont Ave building sold and the new owner is not renting it."
+ },
+ "page": [
+  {
+   "createdAt": "2026-08-17T18:17:43.006Z",
+   "type": "reflection",
+   "customId": "cp-POP-01023-c103-PRESS",
+   "content": "It's just preseason, so I'm not putting too much stock in one game, but 23 and 7 is a solid start. The Tribune should probably ask how the team plans to build on that performance moving forward."
+  },
+  {
+   "createdAt": "2026-08-25T22:00:30.645Z",
+   "type": "reflection",
+   "customId": "cp-POP-01023-c104-INTERVIEW",
+   "content": "Honestly, the light. That first blush of sun coming up over the lake makes the whole city look like it's waking up with you. But lately? The hum of excitement's been real—heard some guys arguing about Pablo Almanzar's stat line by the breakfast truck yesterday. Oakland's got this buzz when things are going right.\n*Chuckles while adjusting my sleeve* Man, the Oaks talk definitely creeps into rest periods between sets now. Used to just be grunts and weights clanging, but last week? Whole squat rack debate about whether our defense could hold if Pablo gets in foul trouble again. It's cool though—gives the regulars something to bond over besides complaining about rerack etiquette."
+  },
+  {
+   "createdAt": "2026-09-17T18:17:11.941Z",
+   "type": "reflection",
+   "customId": "cp-POP-01023-c107-PRESS",
+   "content": "I've felt the excitement building around the Oaks, it's like the whole city is waking up with the team. There's a buzz in the air, and I think people are really looking forward to seeing what they can do this season."
+  },
+  {
+   "createdAt": "2026-09-22T18:19:15.020Z",
+   "type": "reflection",
+   "customId": "cp-POP-01023-c108-PRESS",
+   "content": "I've felt the excitement building around the Oaks, it's like the whole city is waking up with the team. There's a buzz in the air, and I think people are really looking forward to seeing what they can do this season.\n\n---\n\nI've felt a bit anxious about the Oaks' preseason, it's like there's a lot of uncertainty in the air. I'm trying to stay even-keeled about it, but it's hard not to worry when everyone around me is talking about it."
+  },
+  {
+   "createdAt": "2026-10-21T18:19:01.544Z",
+   "type": "reflection",
+   "customId": "cp-POP-01023-c112-PRESS",
+   "content": "Honestly, after going 0-9 in preseason, there was this weight in the room that just wouldn't lift. Tonight, once that lead felt secure, it was like everybody finally exhaled at the same time. Coach was laughing, guys were just hugging it out — it wasn't about being perfect, it was about finally seeing all the work show up on the scoreboard. But we all know it's one game. The vibe was more 'okay, we can do this' than 'we've arrived.' That's the reset we needed.\n\n---\n\nHonestly, I didn't feel the floor shift under me. One win is one win — it's a good start, but it's not like the whole structure changed overnight. We're still figuring out how we fit together, and that takes more than a single game to sort out. The win feels good, sure, but I'm not about to pretend it means everything's solved. We've got a long season ahead, and the real test is whether we can build on this and keep that rhythm going.\n\n---\n\nThe mood around the Oaks game has been really electric lately. I've felt the excitement building, and it's like the whole city is waking up with the team. After a tough preseason, it was a huge relief to see them win their first game. The buzz in the air is palpable, and I think people are really looking forward to seeing what they can do this season."
+  },
+  {
+   "createdAt": "2026-10-29T18:16:42.567Z",
+   "type": "reflection",
+   "customId": "cp-POP-01023-c113-PRESS",
+   "content": "When the role changes, the record doesn't care who's carrying it. It just sits there at 2-0 and asks the next guy to keep it honest. For me, that means showing up the same way I always have — steady, ready, not making it about me. The continuity is in the work, not the title.\n\n---\n\nThe mood among fans is electric. I've felt the excitement building around the Oaks, it's like the whole city is waking up with the team. There's a buzz in the air, and I think people are really looking forward to seeing what they can do this season."
+  },
+  {
+   "createdAt": "2026-11-04T19:17:08.711Z",
+   "type": "reflection",
+   "customId": "cp-POP-01023-c114-PRESS-wed-egabmd",
+   "content": "The loss stings, but you could feel the energy in the stands still. We came back from 20 down, so there's a lot to build on. The guys fought hard, and that's what matters."
+  },
+  {
+   "createdAt": "2026-11-05T19:16:06.942Z",
+   "type": "reflection",
+   "customId": "cp-POP-01023-c114-PRESS-thu-mbhion",
+   "content": "The part that feels constant is the work itself. When the lineup shifts or the assignment changes, the game still asks the same thing — show up, do your job, don't make it about you. The record sits there at 5-1 and it doesn't care who's carrying it. That's what I hold onto."
+  },
+  {
+   "createdAt": "2026-11-05T19:16:30.280Z",
+   "type": "reflection",
+   "customId": "cp-POP-01023-c114-PRESS-thu-foeckf",
+   "content": "The mood among fans is electric. I've felt the excitement building around the Oaks, it's like the whole city is waking up with the team. There's a buzz in the air, and I think people are really looking forward to seeing what they can do this season."
+  },
+  {
+   "createdAt": "2026-11-11T02:20:04.171Z",
+   "type": "reflection",
+   "customId": "cp-POP-01023-c115-work-tue",
+   "content": "Eight and one, four straight. That's the record, and I keep coming back to the fourth quarter in Philly — down two, and we just flipped a switch. Forty to twenty-four. That's not luck, that's a team finally trusting the system when it gets tight.\n\nThree straight games where I've had more assists than turnovers, and the last two I had zero. That's the thing I'm most proud of, honestly. Not the points. The ball moving, the guys knowing where I'll be, me knowing where they'll be. That's the work showing up.\n\nAJ is heating up too — 11 of 13, then 10 of 16. When he's rolling like that, and Harry's coming off the bench giving us 19, we're a different animal. The whole city feels it. That buzz I heard by the breakfast truck? It's real, and it's earned."
+  },
+  {
+   "createdAt": "2026-11-11T19:22:12.127Z",
+   "type": "reflection",
+   "customId": "cp-POP-01023-c115-PRESS-wed-hdjjci",
+   "content": "The energy around the Oaks is electric. I've felt it building, and it's like the whole city is waking up with the team. When we're playing like we are now, it's clear the fans are excited. The fourth quarter against Philly was a turning point for us, and it's been great to see the fans respond. They're hungry for more, and we're feeding that hunger with wins."
+  },
+  {
+   "createdAt": "2026-11-12T19:18:04.061Z",
+   "type": "reflection",
+   "customId": "cp-POP-01023-c115-PRESS-thu-kblcep",
+   "content": "My neighbors seem to be catching the buzz around the Oaks' success. I came home after a win and found they'd left a case of something cold on my porch. We swapped stories about what was going on around the block near the courthouse, and the vibe was positive. They know I'm part of the team, so I think they're happy to see us doing well."
+  },
+  {
+   "createdAt": "2026-11-18T02:19:56.251Z",
+   "type": "reflection",
+   "customId": "cp-POP-01023-c116-work-tue",
+   "content": "*leans back in the chair, letting the screen glow fade for a second*\n\nYeah. That Denver game. That's the one we've been building toward. 147 points, 80 percent from the field — I've been around this game a long time, and I've never seen a box score that looks like that. Five guys on our team didn't miss a shot. I was one of them. Six-for-six, three-for-three from deep. That's not a hot night, that's a statement.\n\nAnd then San Antonio came in and reminded us we're still human. First home loss. That one stings, I won't lie. But you know what? It happened in a Cup game, we were tied going into the fourth, and we just went cold. That's basketball. You don't hang your head over it when you're 9-2 and sitting at number one in the power rankings.\n\nThe thing I keep coming back to — that Denver game — that's the ceiling. That's what this group can do when everything clicks. Wilson's got us playing with a pace that teams can't match, T. Jerome's been a flamethrower off the bench, and the ball movement? Forty assists on sixty-three makes. That's not isolation basketball, that's a team that trusts each other.\n\nThe mood in the room is confident, and it should be. We just got punched in the mouth for the first time at home, and now we get to see how we respond. That's what separates the good teams from the ones that make a real run."
+  },
+  {
+   "createdAt": "2026-12-02T02:19:31.879Z",
+   "type": "reflection",
+   "customId": "cp-POP-01023-c118-work-tue",
+   "content": "The Bulls one stings a little, I won't lie. Chicago's always gonna be a place with a piece of my heart — that's where I got my start, that's where I proved I belonged. But walking out of that building with an L, especially against Trep, that's fuel. I know that roster, I know what they run, I should've been better down the stretch. Fifteen points isn't gonna cut it when we're trying to make a statement on the road.\n\nBut that Phoenix game? That's the one that's got me feeling good. Not because of the numbers — nine points is whatever — but because we didn't fold. Second night of a back-to-back, legs heavy, and Draymond's out there doing his whole thing, trying to get under our skin. That flagrant? I've been hit harder in warmups. But Dillon stepping up the way he did, that's what this team's about. We don't back down. We're 12-4, we're learning how to win ugly, and we're doing it together.\n\nThat 147 in Denver though... that's the ceiling we're chasing. When we move the ball like that, when Austin and Wendell are clicking and Harry's stretching the floor, we're a nightmare to guard. I'm just trying to find that balance every night — knowing when to hunt my shot and when to keep the machine humming. As long as we're stacking wins, I'll figure out the rest on the fly."
+  },
+  {
+   "createdAt": "2026-12-02T19:17:35.575Z",
+   "type": "reflection",
+   "customId": "cp-POP-01023-c118-PRESS-wed-dllnfk",
+   "content": "Honestly, that fourth quarter in Chicago felt like we ran out of gas more than anything else. We had the lead at the half, we were playing our game, and then they just turned up the pressure and we stopped moving the ball the way we had been. On this homestand, when it got tight, we trusted the system — we got stops, we made the extra pass, we closed. In Chicago, we got stagnant. We settled. That's the difference. It's a lesson, not a panic. We know who we are when we're right."
+  },
+  {
+   "createdAt": "2026-12-03T19:16:14.280Z",
+   "type": "reflection",
+   "customId": "cp-POP-01023-c118-PRESS-thu-kmgiag",
+   "content": "Yeah, the foul—I mean, I felt it. Flagrant's a flagrant. Draymond plays hard, that's who he is, and I got caught in the middle of it. It's basketball. I got up, shook it off. That's the job.\n\nWhat I noticed after Brooks stepped in—that's the part that mattered. Dillon's not out there looking for trouble, but he's not gonna let somebody run at his point guard and just stand there. That's family. That's what we're building. It's not fake, it's not for the cameras—it's real, and it's the kind of thing you can't coach into a group. You either have it or you don't, and we have it.\n\nDoes it feel like the Oaks are becoming Oakland's team? I think so. The city's been waiting for something to grab onto, and you can feel it on Piedmont, in the diners, everywhere I go. People stop me and they're not just talking about the win—they're talking about the way we fight. That's Oakland. That's us. One night at a time, we're earning that."
+  }
+ ],
+ "readError": null
+}

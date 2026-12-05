@@ -1,0 +1,53 @@
+{
+ "popid": "POP-00244",
+ "name": "Derlik Green",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Delivery Driver",
+  "Neighborhood": "Downtown",
+  "OrginCity": "",
+  "BirthYear": "2000",
+  "ageAt2042": 42,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "5",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "UNTRACKED",
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "2026-06-20 23:35 — [CareerState] industry=service|employer=small|level=1|tenure=2|income=low|careerMod=0.93|lastT=0|skill=general:0.22,operations:0.05|bizId=BIZ-00030|Updated:c99\n[Compressed: 17 entries | ? → ? | Dominant:Neighborhood,Civic Perception,Compressed | Archetype:Striver | Mods:relentless,outgoing,curious,steady,family-minded,a real fan | AsOf:c115]\nY3C5 — [Personal] didn't recognize themselves in an old photograph at first glance\nY3C5 — [Faith] joined the congregation at Lake Merritt Mindfulness Sangha\nY3C6 — [Sports] bought a new A's jersey and felt the season starting to turn\nY3C6 — [Media] saved the Tribune clipping with their neighborhood in it — the good one\nY3C7 — [Neighborhood] waited thirty minutes for a table at a brunch spot because the out-of-town friends insisted on it\nY3C7 — [Neighborhood] saw someone familiar at a bench outside the courthouse, exchanged a few words\nY3C7 — [Personal] saw a stranger laugh at their phone and invented the joke all the way home\nY3C7 — [Neighborhood] grabbed coffee from the cart outside Kaiser Permanente Oakland before the morning rush hit\nY3C8 — [Relationship] relied on familiar social circles during cold period\nY3C8 — [Work] badged into the Baylight office early and tried not to think about the protestors from last month near a busy plaza\nY3C8 — [PrevEvening-Outabout-Up-S] joined the crowd at Downtown Neon Terrace DJ Night last night\nY3C8 — [Civic Perception-Composure-Up-S] saw an Oakland Alternative Response Initiative team de-escalate a situation quietly on the corner\nY3C8 — [Neighborhood-Outabout-Up-S] noticed another new spot opening up in Downtown\nY3C8 — [Faith-Drift] drifted from the congregation at Lake Merritt Mindfulness Sangha, quietly\nY3C9 — [Neighborhood-Composure-Down-S] navigated around a film crew blocking the sidewalk near the waterfront and rolled their eyes\nY3C9 — [Background-Drive-Up-S] finally fixed the thing that had been broken for months\nY3C9 — [Micro-Event-Composure-Down-S] drove the whole way home without remembering a single turn\nY3C10 — [Friction] heard the rent talk on the block turn sharp\nY3C11 — [Daily-Integrity-Up-S] showed up to set up the chairs in the fellowship hall because if they didn't do it, no one would\nY3C11 — [Undocked-Audience] checked the board on the walk to work and Luis Taz was still the name at the top\nY3C12 — [Daily-Warmth-Up-S] smelled something on the stove next door that belonged to childhood\nY3C13 — [Friction] the for-rent signs outnumbered the welcome mats this month\nY3C13 — [Strain] the third late night this week, and the ceiling again at four\nY3C13 — [Education-Drive-Up-S] felt renewed motivation to learn as the season shifted\nY3C13 — [Sports-Fandom-Up-S] wore the green-and-gold cap to the corner store and got three nods for it\nY3C13 — [Civic Perception-Sociability-Up-S] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C13 — [Neighborhood-Outabout-Up-S] caught themselves bragging a little about the neighborhood lately\nY3C14 — [Daily-Warmth-Up-S] organized the clothing drive donations and recognized a coat they had donated two years ago\nY3C14 — [Lifestyle-Openness-Up-S] learned a useless, wonderful fact and told two people\nY3C14 — [Daily-Drive-Up-M] stayed after school with Santiago Carter to finish the project due in the morning"
+ },
+ "page": [
+  {
+   "createdAt": "2026-07-04T20:34:33.587Z",
+   "type": "reflection",
+   "customId": "cp-POP-00244-c100-afternoon",
+   "content": "Eric... man, I see him around sometimes when he’s heading to the Coliseum. We nod, maybe exchange a quick \"how’s it going,\" but it’s surface-level. I respect his hustle, but we don’t really *know* each other—just two guys sharing the same streets. Part of me wonders if he even remembers my name. Oakland’s like that—close, but not always *connected*."
+  },
+  {
+   "createdAt": "2026-07-22T23:41:03.472Z",
+   "type": "reflection",
+   "customId": "cp-POP-00244-c103-evening",
+   "content": "Man, Eric... we ain't friends, not really. But there's something in that nod we share—like we both know what it means to grind every damn day in this city. I see him carrying that bat bag like I carry my delivery manifests, both of us worn but showing up. Maybe that's enough. Oakland ties folks together without needing words."
+  },
+  {
+   "createdAt": "2026-08-24T12:30:20.393Z",
+   "type": "reflection",
+   "customId": "cp-POP-00244-c104-morning",
+   "content": "Man, Pablo’s debut had me up late rewatching highlights like I was 20 again. Kid’s got that Oakland fire—throws like he’s got something to prove to the whole damn league. But today? Today’s different. Coliseum’s gonna feel like a family reunion, all of us screaming ourselves hoarse for him. Hope he knows we’re not just a crowd—we’re his people. Pressure’s on, but that’s where Oakland thrives."
+  },
+  {
+   "createdAt": "2026-10-20T18:18:12.668Z",
+   "type": "reflection",
+   "customId": "cp-POP-00244-c112-PRESS",
+   "content": "I've seen Jerald Jensen around, they were promoted as a Janitor in West Oakland. I haven't met them personally, but I've noticed people younger than them asking for advice now. It shows they're respected in their community.\n\n---\n\nA clear day after a gray stretch? Yeah, it changes things. When the sun's out and the air's crisp like this, I don't rush the same way. I'll take the long way down Broadway, catch a few more folks on the sidewalk, maybe linger a beat longer at the light. The pace softens. People look up more, nod more. I check in with the regulars — the barista at Midnight Bistro, the crew at SpeedyBurger — and it feels less like a transaction and more like we're all just glad the fog lifted. I'm still working, don't get me wrong, but the city breathes different when it's clear, and I breathe with it."
+  }
+ ],
+ "readError": null
+}

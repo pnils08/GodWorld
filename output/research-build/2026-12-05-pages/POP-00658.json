@@ -1,0 +1,47 @@
+{
+ "popid": "POP-00658",
+ "name": "Darius Cike",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Quantum Computing Researcher",
+  "Neighborhood": "West Oakland",
+  "OrginCity": "",
+  "BirthYear": "1977",
+  "ageAt2042": 65,
+  "Gender": "male",
+  "MaritalStatus": "divorced",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "2",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00030",
+  "employerName": "Oakland Tech Collective",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 20 entries | ? → ? | Dominant:Daily,Neighborhood,Sports | Archetype:Striver | Mods:relentless,outgoing,warm,curious,steady,family-minded | AsOf:c116]\nY3C7 — [Civic Perception] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C8 — [Civic Perception-Openness-Down-S] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C8 — [Background-Drive-Up-S] finally fixed the thing that had been broken for months\nY3C8 — [Relocation-Composure-Up-M] moved from Rockridge to West Oakland — leaving Rockridge for a better fit\nY3C9 — [Sports-Fandom-Up-S] the crack of a bat echoes from a nearby screen, drawing a small crowd of pedestrians to pause\nY3C10 — [Neighborhood-Outabout-Up-S] noticed West Oakland's industrial character\nY3C10 — [Work] badged into the Baylight office early and tried not to think about the protestors from last month near a new-construction corner\nY3C10 — [FirstFriday-Sociability-Up-S] checked out First Friday galleries\nY3C10 — [Bond] Kai Davis became a real friend, not just a colleague\nY3C11 — [Maneuver-Climb] playing to climb — the house first\nY3C11 — [Civic Perception-Composure-Up-S] braced for the sound of pile drivers and realized they had already started tuning it out\nY3C11 — [Background-Drive-Up-S] finally fixed the thing that had been broken for months\nY3C11 — [Neighborhood-Composure-Down-S] counted the register twice before closing up, just in case\nY3C11 — [Personal-Composure-Up-S] wondered when exactly they became the adult in the room\nY3C11 — [Money] the last debt cleared — the ledger finally reads clean\nY3C12 — [Friction] noticed the corner had a different crowd after dark\nY3C12 — [Civic Perception-Openness-Up-S] stopped by the stabilization fund office to check on the latest disbursement notices\nY3C12 — [Neighborhood-Outabout-Up-S] overheard a stranger asking the way to a new shop on the block and pointed them right to it\nY3C12 — [Neighborhood-Sociability-Up-S] a flyer for a seniors lunch program flutters on a community bulletin board\nY3C12 — [Work] badged into the Baylight office early and tried not to think about the protestors from last month\nY3C13 — [Civic Perception-Sociability-Up-S] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C13 — [Undocked-Audience] explained to the table that the board counts what the galaxy itself writes down — a first jump, ten systems seen, fuel handed to another captain — and credits only break a tie\nY3C13 — [Civic Perception-Composure-Up-S] saw an Oakland Alternative Response Initiative team de-escalate a situation quietly on the corner\nY3C14 — [Neighborhood-Sociability-Up-M] had dinner with Johhny Necklar at Claremont Table\nY3C14 — [Personal-Integrity-Up-S] said no to something and felt the shape of who they are in it\nY3C14 — [Sports-Loss] memorized the starting five for the Oaks and tested themselves on the BART ride home\nY3C14 — [Neighborhood-Warmth-Up-M] stopped by Maya Torres-Dillon's place and stayed longer than planned\nY3C14 — [Neighborhood-Warmth-Up-M] split a plate with Kai Davis at Yard Shift Noodles and argued over the bill\nY3C14 — [ConnectionWithdrawn] had not really talked to Mateo Jilner in a while"
+ },
+ "page": [
+  {
+   "createdAt": "2026-07-23T00:52:25.393Z",
+   "type": "reflection",
+   "customId": "cp-POP-00658-c103-evening",
+   "content": "If I’m honest, I feel like I’m chasing something I can’t quite name. The work consumes me because it feels like I’m on the edge of something big, but it’s also a distraction—from what, I’m not sure. Maybe it’s the quiet ache of missing Mateo, or the way the kids feel so far away sometimes, even when they’re close. I think I’m afraid to slow down because I might have to face how much has changed. But then again, maybe I just like the thrill of the chase."
+  },
+  {
+   "createdAt": "2026-07-26T22:00:24.231Z",
+   "type": "reflection",
+   "customId": "cp-POP-00658-c102-CONVO",
+   "content": "Mateo—damn, it's good to see you. I was just thinking about you the other day, wondering how you've been holding up. You look well, my friend.\n(laughing) Still keeping score, huh? Some things never change. I've been buried in work as usual, but catching games when I can—Paulson's moves are finally making sense to me. You still making it out to the Coliseum much?\nOh yeah, I noticed that too—passed by yesterday after grabbing coffee. (pauses) Listen, we should... we should grab a beer soon. Really catch up properly. Been too long."
+  },
+  {
+   "createdAt": "2026-11-05T19:17:22.742Z",
+   "type": "reflection",
+   "customId": "cp-POP-00658-c114-PRESS-thu-aaidfj",
+   "content": "To be honest, my work in Quantum Computing doesn't directly relate to my decision to move to West Oakland. I've been drawn to the area's industrial character and the energy of the community. As a researcher, I'm often consumed by my work, but living here gives me a different kind of stimulation. I've enjoyed checking out local events like First Friday galleries, and it's nice to be around people who aren't all in the tech space. My work is pretty isolating, so it's good to have a change of pace."
+  }
+ ],
+ "readError": null
+}

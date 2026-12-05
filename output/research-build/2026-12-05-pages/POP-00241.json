@@ -1,0 +1,53 @@
+{
+ "popid": "POP-00241",
+ "name": "Marc Allie",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Security guard",
+  "Neighborhood": "Laurel",
+  "OrginCity": "",
+  "BirthYear": "1989",
+  "ageAt2042": 53,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "4",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00095",
+  "employerName": "Oakland Alternative Response Initiative",
+  "CitizenBio": null,
+  "LifeHistory": "Y3C5 — [CareerState] industry=service|employer=large|level=1|tenure=2|income=low|careerMod=0.93|lastT=0|skill=general:0.22,operations:0.06|bizId=SELF_EMPLOYED|Updated:c109\n[Compressed: 9 entries | ? → ? | Dominant:Neighborhood,Daily,Compressed | Archetype:Connector | Mods:driven,magnetic,warm,curious,steady,family-minded | AsOf:c115]\nY3C3 — [Neighborhood] noticed three new pop-up restaurants on Telegraph and wondered how long any of them would last\nY3C4 — [Career] noticed the neighborhood's calm energy\nY3C4 — [Household] helped the kids with homework at the kitchen table\nY3C4 — [Work] logged a delivery truck in and out and waved at the driver by name\nY3C5 — [Career] noticed slower workplace activity during winter months\nY3C5 — [Daily] slipped into the back pew at Foothill Baptist Tabernacle just to sit somewhere air-conditioned and quiet near a corner shop\nY3C5 — [Reputation] told anyone who would listen Walker was going to get noticed this time\nY3C5 — [PrevEvening] heard about Temescal Holiday Market over in Temescal last night near a quiet main street\nY3C5 — [Neighborhood] noticed three new pop-up restaurants on Telegraph and wondered how long any of them would last\nY3C6 — [Career-Hired] Left SELF_EMPLOYED for an opening at Oakland Alternative Response Initiative\nY3C6 — [Civic Perception] took the long way home just to check the Baylight fence line's progress near the school gate\nY3C6 — [Neighborhood] grabbed coffee from the cart outside Kaiser Permanente Oakland before the morning rush hit\nY3C7 — [Personal] thought about an old friend on the walk home\nY3C7 — [Undocked-Audience] told the table Walker got robbed by the fuel price and would not hear otherwise\nY3C8 — [Relationship] felt distant from people around them\nY3C8 — [Personal-Drive-Down-S] watched someone repair a fence for an hour and wondered when they last finished anything\nY3C9 — [Civic Perception-Composure-Up-S] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C9 — [Neighborhood-Sociability-Up-S] a flyer for a seniors lunch program flutters on a community bulletin board\nY3C10 — [PrevEvening-Outabout-Down-S] sensed the after-effects of a busy night in the city\nY3C10 — [Lifestyle-Openness-Up-S] spent too long in a bookstore aisle they'd never stopped at\nY3C12 — [LifeEvent-Promotion-Up-S] Someone from another team at Oakland Alternative Response Initiative asked if they would ever consider moving over.\nY3C12 — [Neighborhood-Warmth-Up-S] helped someone carry groceries up the block\nY3C13 — [Civic Perception-Composure-Up-S] heard someone at the cafe complain about the Baylight District noise and bit their tongue\nY3C14 — [Civic Perception-Openness-Up-S] counted cranes on the skyline from the bus stop and got a different number than yesterday\nY3C14 — [Personal-Composure-Up-S] found a quiet minute at Laurel Market and the hum of a bassline from a passing car\nY3C14 — [Daily-Integrity-Up-S] put on their good suit for the Sunday service because some traditions still matter\nY3C14 — [Work-Sociability-Up-M] took a break with Lena Marchetti out back and came in laughing"
+ },
+ "page": [
+  {
+   "createdAt": "2026-08-03T17:30:18.433Z",
+   "type": "reflection",
+   "customId": "cp-POP-00241-c102-midday",
+   "content": "Huh. That crooked \"Slow Down\" sign at the corner of High and MacArthur finally got straightened. Been listing to the left since last winter's storms. Funny how nobody else seems to clock it - just kept driving past like always. Makes me wonder if the city fixed it or if some tired parent finally snapped after watching one too many cars blow through the crosswalk. Either way, about damn time."
+  },
+  {
+   "createdAt": "2026-09-23T18:16:40.582Z",
+   "type": "reflection",
+   "customId": "cp-POP-00241-c108-PRESS",
+   "content": "The fog in Oakland? It’s like a quiet blanket that slows everything down. You feel it in your bones, especially early mornings when I’m heading out for my shift. It’s not just the chill—it’s the way it makes the neighborhood feel smaller, more intimate. Like the world’s holding its breath. It’s grounding, in a way, reminds you to take things one step at a time."
+  },
+  {
+   "createdAt": "2026-10-02T18:16:37.674Z",
+   "type": "reflection",
+   "customId": "cp-POP-00241-c109-PRESS",
+   "content": "I was just walking by and heard some folks talking about the Temescal Holiday Market, sounded like it's going to be a nice event, you know, something to bring the community together. I didn't get all the details, but it seemed like it was going to be on a quiet main street over in Temescal."
+  },
+  {
+   "createdAt": "2026-10-20T18:18:01.156Z",
+   "type": "reflection",
+   "customId": "cp-POP-00241-c112-PRESS",
+   "content": "To be honest, I've never really heard of Jerald Jensen. I know they're a janitor in West Oakland and got promoted recently. I've seen some younger folks around here asking older people for advice, so I guess it's possible they've become somewhat of a go-to person, but I don't know them personally."
+  }
+ ],
+ "readError": null
+}

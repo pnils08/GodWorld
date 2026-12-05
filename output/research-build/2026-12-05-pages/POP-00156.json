@@ -1,0 +1,149 @@
+{
+ "popid": "POP-00156",
+ "name": "Angela Reyes",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Journalist, Education",
+  "Neighborhood": "Jack London",
+  "OrginCity": "Oakland",
+  "BirthYear": "1985",
+  "ageAt2042": 57,
+  "Gender": "female",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00018",
+  "employerName": "Bay Tribune",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 11 entries | ? → ? | Dominant:Daily,Background,Compressed | Archetype:Connector | Mods:outgoing | AsOf:c116]\nY3C1 — [Civic Perception] recognized the OARI van idling outside the corner store and knew better than to ask who they were waiting for\nY3C1 — [Neighborhood] held the door and got a whole conversation for it\nY3C1 — [Money] the ground gave a little — 2 rungs down in one season\nY3C2 — [Neighborhood] noticed another new spot opening up in Jack London near a venue doorway\nY3C6 — [FirstFriday] enjoyed the art walk atmosphere\nY3C6 — [Civic Perception] took the long way home just to check the Baylight fence line's progress\nY3C7 — [Civic Perception] recognized the OARI van idling outside the corner store and knew better than to ask who they were waiting for\nY3C7 — [PrevEvening] heard about Piedmont Ave Winter Walk over in Piedmont Ave last night near a patio by the estuary\nY3C7 — [Personal] couldn't shake a strange dream through the morning coffee\nY3C7 — [Reputation] got recognized by a stranger who'd read about them in the Tribune\nY3C8 — [Civic Perception-Openness-Up-S] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence\nY3C9 — [Media] cultivated a new source over coffee\nY3C9 — [PrevEvening-Outabout-Up-S] joined the crowd at Jack London Waterfront Stroll last night\nY3C9 — [Media] disagreed with a Tribune column out loud to an empty kitchen\nY3C10 — [PrevEvening-Sociability-Up-S] noticed the neighborhood was still buzzing from last night near a venue doorway\nY3C10 — [Undocked-Audience] said the lottery is the only honest draw in the city and then refused to explain what that meant\nY3C10 — [Neighborhood-Outabout-Up-S] caught themselves bragging a little about the neighborhood lately\nY3C11 — [Neighborhood-Composure-Down-S] compared rent notes with a neighbor over the fence in Jack London\nY3C12 — [Daily-Composure-Up-S] slipped into the back pew at Foothill Baptist Tabernacle just to sit somewhere air-conditioned and quiet\nY3C12 — [Neighborhood-Outabout-Up-S] caught themselves bragging a little about the neighborhood lately\nY3C13 — [Neighborhood-Composure-Down-S] navigated around a film crew blocking the sidewalk near the waterfront and rolled their eyes\nY3C13 — [Daily-Integrity-Up-S] put on their good suit for the Sunday service because some traditions still matter\nY3C14 — [Daily-Family-Up-S] treated the family to takeout on a Friday and called it earned\nY3C14 — [Daily-Drive-Up-M] stayed after school with Matthew Welker to finish the project due in the morning"
+ },
+ "page": [
+  {
+   "createdAt": "2026-09-01T23:15:34.182Z",
+   "type": "reflection",
+   "customId": "cp-POP-00156-c105-PRESS",
+   "content": "Oakland Youth Apprenticeship Pipeline Moves to Pilot Phase"
+  },
+  {
+   "createdAt": "2026-09-08T23:17:24.413Z",
+   "type": "reflection",
+   "customId": "cp-POP-00156-c106-PRESS",
+   "content": "The Rockridge Equation"
+  },
+  {
+   "createdAt": "2026-09-15T23:17:24.122Z",
+   "type": "reflection",
+   "customId": "cp-POP-00156-c107-PRESS",
+   "content": "Angela Reyes"
+  },
+  {
+   "createdAt": "2026-09-22T23:17:55.661Z",
+   "type": "reflection",
+   "customId": "cp-POP-00156-c108-PRESS",
+   "content": "Rockridge Schools Maintain Excellence Amid Citywide Shifts"
+  },
+  {
+   "createdAt": "2026-10-02T06:45:51.283Z",
+   "type": "reflection",
+   "customId": "cp-POP-00156-c109-PRESS",
+   "content": "The Finish Line That Isn't"
+  },
+  {
+   "createdAt": "2026-10-06T23:18:36.661Z",
+   "type": "reflection",
+   "customId": "cp-POP-00156-c110-PRESS",
+   "content": "Rockridge Holds Steady While the District Grows"
+  },
+  {
+   "createdAt": "2026-10-20T23:17:41.330Z",
+   "type": "reflection",
+   "customId": "cp-POP-00156-c112-PRESS",
+   "content": "The Top Mark, From the Pickup Line"
+  },
+  {
+   "createdAt": "2026-10-20T23:17:52.825Z",
+   "type": "reflection",
+   "customId": "cp-POP-00156-c112-PRESS-graded-angela-reyes",
+   "content": "2/4 — The opening paragraph opens with narrative scene-setting rather than a Packet-backed school, youth-program, apprenticeship, or continuity fact, and the piece falls short of the target word count."
+  },
+  {
+   "createdAt": "2026-10-27T23:17:53.143Z",
+   "type": "reflection",
+   "customId": "cp-POP-00156-c113-PRESS",
+   "content": "In Temescal, a school the district's growth passed by"
+  },
+  {
+   "createdAt": "2026-10-27T23:18:07.073Z",
+   "type": "reflection",
+   "customId": "cp-POP-00156-c113-PRESS-graded-angela-reyes",
+   "content": "1/4 — The piece opens on character narrative rather than a Packet-backed fact, covers neighborhood stagnation rather than translating an initiative into program stability, and falls short of the word count."
+  },
+  {
+   "createdAt": "2026-11-04T07:48:24.486Z",
+   "type": "reflection",
+   "customId": "cp-POP-00156-c114-PRESS-wed-mhmmdm",
+   "content": "At Rockridge pickup, the strongest school record in the city slips by five hundredths and the hallwa"
+  },
+  {
+   "createdAt": "2026-11-04T07:48:34.411Z",
+   "type": "reflection",
+   "customId": "cp-POP-00156-c114-PRESS-graded-angela-reyes",
+   "content": "2/4 — The opening paragraph begins with narrative scene-setting rather than a Packet-backed school, youth-program, apprenticeship, or continuity fact, and the piece falls short of the target word count."
+  },
+  {
+   "createdAt": "2026-11-11T00:17:58.272Z",
+   "type": "reflection",
+   "customId": "cp-POP-00156-c115-PRESS-tue-ogemjd",
+   "content": "Temescal's 314 Students Stayed Put, and the Table Ranks Them Last"
+  },
+  {
+   "createdAt": "2026-11-11T00:18:11.423Z",
+   "type": "reflection",
+   "customId": "cp-POP-00156-c115-PRESS-graded-angela-reyes",
+   "content": "3/4 — The opening paragraph opens with a narrative scene rather than a packet-backed school, youth-program, apprenticeship, or continuity fact."
+  },
+  {
+   "createdAt": "2026-11-18T00:18:06.445Z",
+   "type": "reflection",
+   "customId": "cp-POP-00156-c116-PRESS-tue-fejlpd",
+   "content": "One More Backpack in Rockridge"
+  },
+  {
+   "createdAt": "2026-11-18T00:18:19.070Z",
+   "type": "reflection",
+   "customId": "cp-POP-00156-c116-PRESS-graded-angela-reyes",
+   "content": "2/3 — The opening paragraph begins with character color rather than a packet-backed school, youth-program, apprenticeship, or continuity fact."
+  },
+  {
+   "createdAt": "2026-11-25T00:18:11.912Z",
+   "type": "reflection",
+   "customId": "cp-POP-00156-c117-PRESS-tue-nmakoa",
+   "content": "Six Neighborhoods Slipped Eight to Ten Hundredths, and the Superintendent Won't Say Why"
+  },
+  {
+   "createdAt": "2026-11-25T00:18:23.213Z",
+   "type": "reflection",
+   "customId": "cp-POP-00156-c117-PRESS-graded-angela-reyes",
+   "content": "3/3 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-12-02T00:18:47.196Z",
+   "type": "reflection",
+   "customId": "cp-POP-00156-c118-PRESS-tue-bnlgnj",
+   "content": "The Pipeline Is Stalled on Paper. In Classrooms and Gyms, Nobody Has Seen It Start."
+  },
+  {
+   "createdAt": "2026-12-02T00:19:00.902Z",
+   "type": "reflection",
+   "customId": "cp-POP-00156-c118-PRESS-graded-angela-reyes-20261201",
+   "content": "3/3 — nothing fell short"
+  }
+ ],
+ "readError": null
+}

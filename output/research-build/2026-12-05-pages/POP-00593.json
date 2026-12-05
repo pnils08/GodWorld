@@ -1,0 +1,35 @@
+{
+ "popid": "POP-00593",
+ "name": "Priscilla Odom",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Independent Bookstore Owner",
+  "Neighborhood": "Temescal",
+  "OrginCity": "Oakland",
+  "BirthYear": "2001",
+  "ageAt2042": 41,
+  "Gender": "female",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "3",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "SELF_EMPLOYED",
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 11 entries | 2026-06-20 23:35 → 2026-06-20 23:35 | Dominant:Civic Perception,PrevEvening,Money | Archetype:Drifter | AsOf:c116]\nY3C4 — [Micro-Event] noticed the calendar squares all look alike lately, and couldn't decide if that's peace\nY3C5 — [Neighborhood] grabbed coffee from the cart outside Kaiser Permanente Oakland before the morning rush hit\nY3C5 — [Civic Perception] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C5 — [Neighborhood] haggled for a flat of bruised peaches at the Saturday market just to have a reason to talk to someone\nY3C6 — [Work] rearranged the front table around a book nobody had noticed in months\nY3C7 — [Civic Perception] heard someone at the cafe complain about the Baylight District noise and bit their tongue\nY3C7 — [Undocked-Audience] wondered what it would take to sit that chair for one episode near Temescal Alley\nY3C7 — [Neighborhood] haggled for a flat of bruised peaches at the Saturday market just to have a reason to talk to someone\nY3C7 — [Work] walked past the health center construction site, noting the steel beams rising faster than expected\nY3C8 — [Sports-Fandom-Up-S] traded an extra ticket for a promise to bring the kid next time near a small gallery\nY3C9 — [Neighborhood-Outabout-Up-S] watched the morning shuttles roll along the waterfront into the Baylight District and timed their own walk to beat them\nY3C10 — [Personal-Composure-Up-S] found a quiet minute at Temescal Alley and the hum of a bassline from a passing car\nY3C10 — [PrevEvening-Outabout-Up-S] the health center staff unwind at the bar after their first busy week\nY3C10 — [Civic Perception-Composure-Up-S] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever. near Temescal Alley\nY3C11 — [Micro-Event-Composure-Down-S] drove the whole way home without remembering a single turn\nY3C11 — [Personal-Drive-Up-S] noticed younger people asking them for advice now\nY3C11 — [PrevEvening-Outabout-Up-S] still feeling the energy from last night's city buzz\nY3C11 — [Neighborhood-Sociability-Up-S] a flyer for a seniors lunch program flutters on a community bulletin board\nY3C12 — [Civic Perception-Warmth-Up-S] a neighbor recommends the new health center to someone clutching a pharmacy bag\nY3C12 — [Neighborhood-Composure-Up-S] felt Temescal riding a genuine good stretch\nY3C13 — [Personal-Sociability-Up-S] caught a stranger humming their song and felt briefly, wrongly, known\nY3C14 — [Daily-Family-Up-M] played catch with Yammie Perez until it got too dark to see the ball\nY3C14 — [Daily-Family-Up-S] treated the family to takeout on a Friday and called it earned\nY3C14 — [Daily-Warmth-Down-S] sorted the donation bags and judged, privately, what people had seen fit to give"
+ },
+ "page": [
+  {
+   "createdAt": "2026-07-29T22:00:37.562Z",
+   "type": "reflection",
+   "customId": "cp-POP-00593-c102-CONVO",
+   "content": "\"Yammie! God, it really has been too long.\" *adjusts glasses, smiling* \"The store's kept me busy, but honestly? I've missed our coffee talks. Saw the wildest thing yesterday—some guy tried to parallel park his food truck on Telegraph and just... gave up halfway.\"\n\"It's... well, you know how it goes.\" *leans against the storefront brick* \"Still selling more poetry than thriller novels, which I take as a good sign for humanity. But between the new Amazon warehouse and people being weirdly jumpy lately—\" *glances at passing patrol car* \"—it's been an adjustment.\"\n*bursts out laughing* \"Oh god, 'Love in the Time of Zucchini'! I'd forgotten about that disaster.\" *wipes eyes* \"You know what? Let's do it. Next Thursday? I've got a stack of questionable new arrivals that practically beg to be mocked.\""
+  }
+ ],
+ "readError": null
+}

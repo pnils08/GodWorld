@@ -1,0 +1,65 @@
+{
+ "popid": "POP-00599",
+ "name": "Jose Colon",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Catcher, Oakland A's",
+  "Neighborhood": "Chinatown",
+  "OrginCity": "Dominican Republic",
+  "BirthYear": "2015",
+  "ageAt2042": 27,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "1",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00005",
+  "employerName": "Oakland Athletics",
+  "CitizenBio": "Catcher living in Chinatown. Active player in GAME mode. Shares the neighborhood with youth baseball coach Dalton.",
+  "LifeHistory": "[Compressed: 15 entries | ? → ? | Dominant:Neighborhood,Personal,Money | Archetype:Drifter | Mods:a real fan | AsOf:c115]\nY3C2 — [Sports] avoided the score all morning and got told anyway, twice near a family-run counter\nY3C4 — [Daily] heard the safety talk and walked a little faster after dark\nY3C5 — [Neighborhood] dodged the running groups circling the lake and found a quiet bench near the pergola\nY3C6 — [Daily] checked the housing market in Rockridge on their lunch break and realized they could actually afford it near a lantern-lit storefront\nY3C6 — [Neighborhood] grabbed coffee from the cart outside Kaiser Permanente Oakland before the morning rush hit\nY3C6 — [Daily] spent the evening sorting a box of things that used to be someone's\nY3C7 — [Neighborhood] saw someone familiar at a small bakery line, exchanged a few words\nY3C8 — [Neighborhood-Composure-Up-S] dodged the running groups circling the lake and found a quiet bench near the pergola\nY3C8 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit\nY3C8 — [Neighborhood-Sociability-Up-S] waited thirty minutes for a table at a brunch spot because the out-of-town friends insisted on it\nY3C9 — [Civic Perception-Composure-Up-S] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C9 — [Civic Perception-Openness-Down-S] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C9 — [Daily-Sociability-Up-S] drove the church van for the senior trip and listened to three hours of unfiltered neighborhood gossip\nY3C9 — [Civic Perception-Openness-Up-S] attended a community feedback session for the Fruitvale Transit Hub Phase II and actually felt heard\nY3C10 — [Daily-Family-Up-S] split the last of the coffee and the morning's plans with their partner\nY3C10 — [Faith] caught a notable service at Interfaith Council\nY3C10 — [Neighborhood-Sociability-Up-S] waved at the regulars on the usual route, all present and accounted for\nY3C10 — [Personal-Drive-Down-S] watched someone repair a fence for an hour and wondered when they last finished anything\nY3C11 — [Sports-Sociability-Up-S] saw their name in the sports pages again\nY3C11 — [Personal-Openness-Up-S] remembered a teacher who'd said one thing that stuck\nY3C12 — [Personal-Composure-Up-S] caught their reflection in a shop window and stood a little straighter\nY3C12 — [PrevEvening-Sociability-Up-S] avoided Uptown after hearing about last night's crowds\nY3C12 — [Civic Perception-Composure-Down-S] recognized the OARI van idling outside the corner store and knew better than to ask who they were waiting for\nY3C13 — [Personal-Drive-Down-S] noticed they had stopped saying what they meant to do next\nY3C13 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit\nY3C14 — [Question] Leo Valdez, the 99 overall catcher from Philadelphia, is being linked to Oakland in free agency. The A's already have a catcher in Jose Colon, who hit .250 with 83 hits, 16 homeruns and 42 RBI in 332 at bats in 2041, worth 1.7 WAR on a $3.5 million salary. Why would the A's be interested in Valdez when they have Colon?\nY3C14 — [Sports-Moved] spent the night on the phone working out where the family would land\nY3C14 — [Sports-Moved] sat at the kitchen table with the family working out what the news means for the house\nY3C14 — [Civic Perception-Openness-Down-S] walked past the renderings for the Temescal Community Health Center and decided it would never look like that\nY3C14 — [Personal-Drive-Down-S] promised themselves an early start and turned the alarm off twice\nY3C14 — [Work-Sociability-Up-M] took a break with Dan Perez out back and came in laughing"
+ },
+ "page": [
+  {
+   "createdAt": "2026-09-28T18:19:18.628Z",
+   "type": "reflection",
+   "customId": "cp-POP-00599-c109-PRESS",
+   "content": "Man, Pablo was locked in. Seven strong innings, just two runs? That's the kind of performance that wins you games in October. I caught him a few times this season, and when he's on like that, it's not luck—it's him hitting his spots and trusting his stuff. The way he mixed his pitches kept their hitters guessing all night. That's not variance, that's just good pitching."
+  },
+  {
+   "createdAt": "2026-11-11T02:19:49.073Z",
+   "type": "reflection",
+   "customId": "cp-POP-00599-c115-work-tue",
+   "content": "Man, the week's got me thinking about that spot behind the plate. I know my numbers dipped—.250, that's not me, that's not who I've been. And seeing Calzado's name right there, outhitting me in fewer games, that stings more than I wanna admit. I ain't blind to the fact that Mike's looking at options, and with those kids in Vegas pushing up, I can't just coast. I got the arm, I got the tag, but this game's about results, and I gotta prove 2041 was the exception, not the rule."
+  },
+  {
+   "createdAt": "2026-11-14T15:15:29.772Z",
+   "type": "reflection",
+   "customId": "cp-POP-00599-c115-PRESS-sat-gcicka",
+   "content": "To be honest, it's been on my mind. My numbers weren't great last season, and seeing Henry Calzado's name right there alongside mine, it stings a bit. I know Mike Paulson's looking at the bigger picture, and with those young catchers pushing up, it's a lot to consider."
+  },
+  {
+   "createdAt": "2026-11-30T18:30:27.084Z",
+   "type": "reflection",
+   "customId": "cp-POP-00599-c118-midday-mon",
+   "content": "*(I'm at a small table outside a café on Webster Street, nursing a coffee I've barely touched. The paper's folded next to my elbow, open to the sports page. I glance at it, then back at you, and let out a short breath that's half laugh, half sigh.)*\n\nMan, you saw that too, huh? Yeah. I've been sitting here trying to figure out the same thing.\n\nLook, I'm not gonna sit here and pretend I had the season I wanted. I know what the numbers say. I know what the front office sees. Mike Paulson's a smart guy, and he's got a whole building full of smarter guys telling him what the next five years look like. If Leo Valdez is out there—99 overall, a guy like that—you gotta at least kick the tires. That's just business.\n\nBut here's the thing about catching. It's not just the bat. It's the staff. It's knowing when Pablo's got his two-seamer working and when to go to the hook. It's the bruises on your shins in September when every game matters. I've caught these guys. I know their tells. That's not something you can plug in overnight, even if you're a 99.\n\n*(I take a sip of coffee, stare at the street for a second.)*\n\nDoes it sting? Yeah, a little. Seeing Calzado's name up there next to mine, outhitting me in fewer games—that's on me. I own that. I've been grinding all winter, changing some things up, trying to get back to who I am. But if Mike decides"
+  },
+  {
+   "createdAt": "2026-12-02T02:19:17.214Z",
+   "type": "reflection",
+   "customId": "cp-POP-00599-c118-work-tue",
+   "content": "*(I set the coffee cup down slowly, staring at the paper for a long moment. A dry, humorless laugh escapes me.)*\n\nYeah. Yeah, that's me on the record. I guess the whole world knows now, huh? Traded to New York, package deal with Richie. Two days ago I was worried about my spot on the depth chart, and now I'm packing a duffel bag for the Bronx.\n\n*(I turn the paper toward you, tapping the trade recap with my finger.)*\n\nYou see this line here? \"Jose Colon, 84 overall, A potential.\" That's what they're saying I was worth. But then they traded me anyway. You don't trade an A potential catcher unless you're looking at someone else. They got Valdez still on the market, and Aybar waiting in Vegas. I'm just... the piece they moved to make room.\n\n*(I lean back, exhaling slowly.)*\n\nI ain't gonna lie to you. Part of me is pissed. I worked my tail off in Oakland, played through the bad stretches, tried to be the guy they could count on. But the numbers... .250, .290 on-base. That ain't me. That's not who I've been my whole career. And now I gotta go prove that to a whole new fanbase.\n\n*(A small, wry smile crosses my face.)*\n\nYankees though, huh? At least I won't have to worry about the October schedule. With that lineup, maybe they're hoping I just call a good game and let the bats do the talking."
+  },
+  {
+   "createdAt": "2026-12-02T19:16:53.343Z",
+   "type": "reflection",
+   "customId": "cp-POP-00599-c118-PRESS-wed-emkbij",
+   "content": "Yeah. Um. *(I pick up the coffee, take a sip, set it back down slowly.)*\n\nI heard it from my agent, actually. Middle of the afternoon, I was at home with my wife and the kid, just getting ready to head to the park for treatment. Phone rings, and it's him, and he's got that voice — you know the one, where you can tell before he even says it that something's shifted. He just said, \"You're a Yankee.\" And I stood there in the kitchen holding the phone, and my wife saw my face, and she just knew.\n\nI don't want Oakland fans to think I'm leaving angry or anything. I'm not. This city — Chinatown, the Coliseum, the noise, the whole thing — it made me. I got to call games behind that plate in front of people who actually care about the little stuff, the dirt, the foul tips, the way a catcher frames a pitch. My numbers dipped this year, I know that. I know I didn't give them my best season. But I gave them everything I had in the games I was out there. I hope that's what they remember. That I bled for that uniform."
+  }
+ ],
+ "readError": null
+}

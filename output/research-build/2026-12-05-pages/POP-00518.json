@@ -1,0 +1,35 @@
+{
+ "popid": "POP-00518",
+ "name": "Chase West",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Mechanic",
+  "Neighborhood": "Fruitvale",
+  "OrginCity": "",
+  "BirthYear": "1998",
+  "ageAt2042": 44,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "2",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "SELF_EMPLOYED",
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 13 entries | ? → ? | Dominant:Daily,Civic Perception,Compressed | Archetype:Striver | Mods:driven | AsOf:c116]\nY3C4 — [Daily] watched their teenager walk into school without looking back and remembered when they used to wave\nY3C5 — [Neighborhood] Fruitvale is on the rise, with retail busy and events drawing crowds, the neighborhood feels more connected than ever.\nY3C5 — [Civic Perception] saw an Oakland Alternative Response Initiative team de-escalate a situation quietly on the corner\nY3C5 — [Personal] realized the week had passed without a single thing worth retelling\nY3C5 — [Civic Perception] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C6 — [Recovering] Cop car: helped by police.\nY3C6 — [Civic Perception] recognized the OARI van idling outside the corner store and knew better than to ask who they were waiting for\nY3C7 — [Neighborhood] caught themselves bragging a little about the neighborhood lately\nY3C8 — [Daily-Composure-Down-S] sat up pretending to read until the headlights swung into the driveway at 11:40\nY3C8 — [Daily-Composure-Down-S] checked the front door lock three times after everyone else was asleep\nY3C8 — [Daily-Composure-Up-S] slipped into the back pew at Foothill Baptist Tabernacle just to sit somewhere air-conditioned and quiet\nY3C9 — [Friction] BART train: medical hold on board.\nY3C9 — [Friction] heard the rent talk on the block turn sharp\nY3C9 — [Sports-Fandom-Up-S] argued the bullpen order at the barbershop like it was city policy\nY3C9 — [Neighborhood-Composure-Down-S] compared rent notes with a neighbor over the fence in Fruitvale near a market near the tracks\nY3C10 — [Neighborhood-Sociability-Up-S] a flyer for a seniors lunch program flutters on a community bulletin board\nY3C10 — [Daily-Family-Down-S] watched their teenager walk into school without looking back and remembered when they used to wave\nY3C11 — [Civic Perception-Openness-Up-S] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence\nY3C12 — [Sports-Fandom-Up-S] picked a favorite Oak before the team had even settled its rotation\nY3C12 — [Sports-Fandom-Up-S] kept score by hand at the kitchen table the way their father taught them\nY3C13 — [Personal-Warmth-Down-S] said the sharp thing to their sister and let it stand\nY3C14 — [Neighborhood-Sociability-Up-M] ran into Shai Diaz at International Cycle Works and ended up staying\nY3C14 — [Daily-Family-Up-S] handed over the car keys and delivered the entire speech in one long breath\nY3C14 — [Personal-Drive-Down-S] told their kid the science project was good enough and turned off the kitchen light\nY3C14 — [Undocked-Audience] loved the A's on principle and still cleared the night for UNDOCKED\nY3C14 — [Neighborhood-Sociability-Up-M] ran into Darren Briggs at International Cycle Works and ended up staying"
+ },
+ "page": [
+  {
+   "createdAt": "2026-11-01T18:30:25.768Z",
+   "type": "reflection",
+   "customId": "cp-POP-00518-c113-midday-sun",
+   "content": "Honestly? I’m tired of feeling like I’m one bad month away from the whole thing tipping. The mortgage is solid, but it eats a third of what we bring in, and every time I hear rent talk on the block, I get this knot in my chest—like I’m supposed to be grateful I own a house but I’m still counting every oil change and brake job to keep it. I’ve been working with my hands for twenty years, and I still can’t shake the feeling that the ground under us is thinner than people think. It ain’t pride, it’s just—I want my kids to have a life that doesn’t start with a calculator. That’s what keeps me moving, even when I’m supposed to be resting."
+  }
+ ],
+ "readError": null
+}

@@ -1,0 +1,39 @@
+{
+ "popid": "POP-00974",
+ "name": "Haruto Liu",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "student",
+  "Neighborhood": "Downtown",
+  "OrginCity": "",
+  "BirthYear": "2027",
+  "ageAt2042": 15,
+  "Gender": "male",
+  "MaritalStatus": "youth",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [
+   "POP-00750"
+  ],
+  "parentNames": [
+   "Sandra Liu"
+  ],
+  "EmployerBizId": null,
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 3 entries | 2026-06-20 23:35 → 2026-06-20 23:35 | Dominant:Daily,Neighborhood,PrevEvening | Archetype:Drifter | AsOf:c116]\nY2C49 — [Personal] watched a couple argue quietly over groceries and rooted for them anyway\nY2C49 — [Daily] swapped stories with a neighbor about the telegraph presbyterian fellowship observes advent and christmas\nY2C49 — [Daily] retold an old family story and caught a detail they'd never noticed\nY2C50 — [Graduation] eighteenth birthday milestone (in progress)\nY2C50 — [Background] had a quiet moment at home\nY2C51 — [Daily] played a relative's voicemail twice before saving it again\nY2C51 — [Neighborhood] noticed a familiar face missing from the morning routine\nY2C51 — [Neighborhood] Downtown is thriving, with events drawing crowds and new faces adding to the vibrant mix of the neighborhood.\nY3C1 — [FirstFriday] felt the creative energy of First Friday\nY3C1 — [Background] couldn't sleep for the wind rattling the window frame\nY3C3 — [Civic] volunteered at NeuroCity Youth Lab\nY3C4 — [Civic] volunteered at the food drive and learned every regular's name\nY3C4 — [Education] rewrote the essay at midnight and knew the second draft was the real one\nY3C5 — [Cultural] got a solo in the spring concert and told exactly one person\nY3C7 — [Cultural] got a solo in the spring concert and told exactly one person\nY3C9 — [Friction] noticed the corner had a different crowd after dark\nY3C10 — [Community] found the youth center open late and someone who asked how it was really going\nY3C11 — [Civic-Drive-Up-S] wrote a letter to the Tribune about the bus route and got a reply\nY3C11 — [Civic-Sociability-Up-S] registered classmates for the youth advisory board with a clipboard and a grin\nY3C12 — [Team-Drive-Up-S] took the late bus home from an away game, still in uniform, still buzzing\nY3C13 — [Community-Sociability-Up-S] spent the whole weekend on a group project that was mostly group"
+ },
+ "page": [
+  {
+   "createdAt": "2026-11-29T18:30:29.599Z",
+   "type": "reflection",
+   "customId": "cp-POP-00974-c117-midday-sun",
+   "content": "Honestly? It's the bus. I waited 20 minutes this morning for the 12, and the driver barely looked at me when I got on. I wrote that letter to the Tribune about the route a while back, got a nice reply, and things did get better for a bit. But this week it's been slipping again.\n\nDoes it actually matter? Yeah, kinda. I take that bus to school and to my friends' places. When it's late, I'm late. But also... maybe I'm just tired. We had that away game last week and I got home super late, still in my uniform. And the group project this weekend was mostly me doing the work while everyone else talked.\n\nSo maybe it's not really the bus. It's just that little stuff piles up, you know? One late bus is nothing. But when it's the same thing over and over, it starts to feel like nobody's really paying attention."
+  }
+ ],
+ "readError": null
+}

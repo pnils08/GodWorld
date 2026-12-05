@@ -1,0 +1,47 @@
+{
+ "popid": "POP-00025",
+ "name": "Arturo Ramos",
+ "tier": "1",
+ "status": "Active",
+ "row": {
+  "RoleType": "Starting Pitcher, Oakland A's",
+  "Neighborhood": "Laurel",
+  "OrginCity": "Puerto Rico",
+  "BirthYear": "2015",
+  "ageAt2042": 27,
+  "Gender": "male",
+  "MaritalStatus": "single",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00005",
+  "employerName": "Oakland Athletics",
+  "CitizenBio": "Drafted in the first round in 2032 and traded to the A's from Toronto in 2033. Rookie of the Year in 2039 and an All-Star in each of his three seasons. Became the staff ace in 2041: Opening Day starter, 23-1 with a 2.41 ERA, Cy Young runner-up, and Game 1 starter in the World Series on the way to his first ring. 59-15 with a 2.79 ERA for his career, under contract through 2043. Raised in Oakland through its public schools, and spends off days on hand-cut carpentry in his garage.",
+  "LifeHistory": "[Compressed: 20 entries | ? → ? | Dominant:Neighborhood,Daily,Sports | Archetype:Striver | Mods:driven,a real fan | AsOf:c114]\nY3C5 — [PrevEvening] heard Jack London was packed last night\nY3C6 — [Life] navigated being recognized in public\nY3C6 — [Sports] came home to find the neighbors had left a case of something cold on the porch\nY3C6 — [Neighborhood] walked through the alleyways behind Telegraph to avoid the weekend crowd\nY3C6 — [Lifestyle] started a small project with no deadline and no reason\nY3C6 — [Neighborhood] grabbed coffee from the cart outside Kaiser Permanente Oakland before the morning rush hit near the main street sidewalk\nY3C6 — [Neighborhood] dodged the running groups circling the lake and found a quiet bench near the pergola\nY3C7 — [Lifestyle] started a small project with no deadline and no reason\nY3C7 — [Neighborhood] passed the community clinic line and recognized three people they went to high school with\nY3C7 — [Daily] caught a busker's tune on the corner and hummed it the rest of the walk near the main street sidewalk\nY3C7 — [Neighborhood] a flyer for a seniors lunch program flutters on a community bulletin board\nY3C8 — [Civic Perception-Openness-Up-S] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence\nY3C8 — [Reputation] was greeted by name by someone they'd never met near the school gate\nY3C9 — [Media] caught the recap of last night's game at the counter and stayed for the second retelling\nY3C9 — [Personal-Composure-Down-S] couldn't shake a strange dream through the morning coffee\nY3C9 — [Civic Perception-Sociability-Up-S] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C9 — [Bond] Rilen Lend became a real friend, not just a colleague\nY3C10 — [Sports-Sociability-Up-S] heard their name come up on the radio on the drive in\nY3C10 — [Daily-Sociability-Up-S] drove the church van for the senior trip and listened to three hours of unfiltered neighborhood gossip\nY3C10 — [Civic Perception-Composure-Up-S] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C11 — [Reputation] was greeted by name by someone they'd never met\nY3C11 — [Media] caught the recap of last night's game at the counter and stayed for the second retelling\nY3C11 — [Civic Perception-Openness-Up-S] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence\nY3C11 — [Work] badged into the Baylight office early and tried not to think about the protestors from last month near a quiet main street\nY3C11 — [Money] the last debt cleared — the ledger finally reads clean\nY3C12 — [Personal-Composure-Up-S] realized they're becoming more like an older relative — and didn't mind\nY3C12 — [Reputation] fielded questions at the corner store about the story they'd appeared in near a corner shop\nY3C12 — [Civic Perception-Openness-Up-S] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence\nY3C12 — [ConnectionWithdrawn] had not really talked to Hazel Lanning in a while\nY3C13 — [Personal-Composure-Up-S] found a quiet minute at a small park and still riding the high from last night's win\nY3C13 — [Daily-Family-Down-S] let their sister's call ring out and felt lighter afterward\nY3C14 — [Civic Perception-Composure-Up-S] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C14 — [Daily-Composure-Up-S] picked the nicer cut of meat without checking the second price tag\nY3C14 — [Media-Sociability-Up-S] caught the recap of last night's game at the counter and stayed for the second retelling\nY3C14 — [Personal-Warmth-Down-S] let the silence stand after someone's small mistake was noticed\nY3C14 — [Neighborhood-Warmth-Up-M] checked in on Devika Wu at home and left a covered dish\nY3C14 — [Daily-Fandom-Up-M] took Rilen Lend to the game and explained the infield fly rule twice"
+ },
+ "page": [
+  {
+   "createdAt": "2026-08-04T18:16:49.289Z",
+   "type": "reflection",
+   "customId": "cp-POP-00025-c102-PRESS",
+   "content": "Alright, Carmen. I’ll give it to you straight. I’ve been living in Laurel for a while now, and yeah, something’s off. It’s not just one thing, it’s… everything. The sidewalks are cracked, the streetlights flicker like they’re about to give out, and half the time, the trash bins overflow because they don’t get emptied on schedule. I’ve seen people call the city about it, but nothing changes.\n\nLast week, I was walking near Laurel Park, and there was this fence—someone was repairing it. I stopped and watched for a bit. It was this old guy, just working away, trying to fix something that’s been broken for who knows how long. I couldn’t help but think, when’s the last time the city actually finished anything here? It feels like they start stuff, then forget about it. \n\nAnd the council? I don’t know. I’"
+  },
+  {
+   "createdAt": "2026-09-21T18:19:30.046Z",
+   "type": "reflection",
+   "customId": "cp-POP-00025-c108-PRESS",
+   "content": "Look, Danny's been grinding like the rest of us. Numbers don't always tell the whole story—he's got the kind of at-bats that wear pitchers down, and in a long series, that matters. We're not worried. When it clicks for him, it's gonna be big."
+  },
+  {
+   "createdAt": "2026-10-01T18:16:15.147Z",
+   "type": "reflection",
+   "customId": "cp-POP-00025-c109-PRESS",
+   "content": "Look, I'm just here to compete every time I get the ball. Team's 1-0, we're riding a couple wins—that's all that matters. My role? Same as always: give us a chance to win. If they need me to go five innings or seven, I'll be ready. That's the job."
+  }
+ ],
+ "readError": null
+}

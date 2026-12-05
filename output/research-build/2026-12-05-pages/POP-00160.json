@@ -1,0 +1,161 @@
+{
+ "popid": "POP-00160",
+ "name": "Mason Ortega",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Journalist, Food & Hospitality",
+  "Neighborhood": "Uptown",
+  "OrginCity": "Oakland",
+  "BirthYear": "1998",
+  "ageAt2042": 44,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "1",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00018",
+  "employerName": "Bay Tribune",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 15 entries | ? → ? | Dominant:Neighborhood,Personal,Strain | Archetype:Striver | Mods:driven,outgoing | AsOf:c116]\nY3C6 — [Civic Perception] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C6 — [Neighborhood] caught themselves bragging a little about the neighborhood lately\nY3C6 — [Strain] the card statement was the first thing read and the last thing forgotten\nY3C7 — [Neighborhood] walked the perimeter of the Coliseum District Development and tried to picture what it would look like in five years\nY3C7 — [Casino] the slip came back empty\nY3C7 — [Strain] paid the minimum and looked away\nY3C8 — [Personal-Composure-Down-S] caught themselves narrating the day as if telling it to someone gone\nY3C8 — [Sports-Fandom-Up-S] stopped to watch the game replay on the bar tv, leaning against the counter near a gallery opening\nY3C8 — [Strain] borrowed against next month to close this one\nY3C9 — [Reputation] overheard their own name in a conversation outside the cafe\nY3C9 — [PrevEvening-Composure-Down-S] stayed cautious after hearing last night felt tense near a gallery opening\nY3C9 — [Daily-Integrity-Up-S] put on their good suit for the Sunday service because some traditions still matter\nY3C9 — [Daily-Family-Up-S] one of the kids asked a question at dinner that stopped the room\nY3C10 — [Civic Perception-Warmth-Up-S] helped a neighbor navigate the West Oakland Stabilization Fund portal because the interface was confusing\nY3C11 — [Civic Perception-Openness-Up-S] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence\nY3C11 — [Personal-Warmth-Up-S] saw someone running for the bus make it, and felt weirdly invested\nY3C12 — [Media] covered the Ivy Hill Community Support Initiative vote from the council chambers\nY3C12 — [Neighborhood-Sociability-Up-S] talked with a stranger long enough to learn a name\nY3C12 — [PrevEvening-Outabout-Up-S] still feeling the energy from last night's city buzz\nY3C12 — [Personal-Openness-Up-S] re-read an old journal page and didn't recognize the handwriting mood\nY3C13 — [Personal-Composure-Down-S] skipped lunch and didn't notice until 4 PM\nY3C13 — [Personal-Composure-Up-S] found a quiet minute at Fox Theater frontage and the quiet satisfaction of finding a favorite song on the jukebox\nY3C13 — [Daily-Drive-Up-S] handled responsibilities that didn't make the news\nY3C13 — [Neighborhood-Outabout-Up-S] watched the morning shuttles roll along the waterfront into the Baylight District and timed their own walk to beat them\nY3C14 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit\nY3C14 — [Media-Sociability-Up-S] caught the recap of last night's game at the counter and stayed for the second retelling\nY3C14 — [Lifestyle-Openness-Up-S] walked a different street home just to see it\nY3C14 — [Neighborhood-Sociability-Up-M] ran into Ruth Anyanwu at Night Walk Records and ended up staying"
+ },
+ "page": [
+  {
+   "createdAt": "2026-08-18T23:24:31.332Z",
+   "type": "reflection",
+   "customId": "cp-POP-00160-c103-PRESS",
+   "content": "Here's the corrected article with all unapproved quotes removed and no fabricated speech:"
+  },
+  {
+   "createdAt": "2026-09-06T01:49:46.891Z",
+   "type": "reflection",
+   "customId": "cp-POP-00160-c105-PRESS",
+   "content": "The Pulse at Merritt Reserve’s Pass"
+  },
+  {
+   "createdAt": "2026-09-11T23:15:56.141Z",
+   "type": "reflection",
+   "customId": "cp-POP-00160-c106-PRESS",
+   "content": "The Rhythm Between the Grill and the Mic"
+  },
+  {
+   "createdAt": "2026-09-18T23:16:38.764Z",
+   "type": "reflection",
+   "customId": "cp-POP-00160-c107-PRESS",
+   "content": "The Pastry Pulse of OakHouse"
+  },
+  {
+   "createdAt": "2026-09-25T23:17:01.091Z",
+   "type": "reflection",
+   "customId": "cp-POP-00160-c108-PRESS",
+   "content": "The Rhythm That Holds: At OakTown Social, the Baristas Who Keep Temescal Steady"
+  },
+  {
+   "createdAt": "2026-10-02T23:15:31.969Z",
+   "type": "reflection",
+   "customId": "cp-POP-00160-c109-PRESS",
+   "content": "Hazel Salazar works the line at Fruitvale Diner."
+  },
+  {
+   "createdAt": "2026-10-09T23:15:30.703Z",
+   "type": "reflection",
+   "customId": "cp-POP-00160-c110-PRESS",
+   "content": "Colin Phillips arrives at Nino's before first light, the bakery section already warm from the ovens."
+  },
+  {
+   "createdAt": "2026-10-16T23:15:39.458Z",
+   "type": "reflection",
+   "customId": "cp-POP-00160-c111-PRESS",
+   "content": "Green & Gold Tavern in Jack London keeps its kitchen running on the rhythm of the pit. Dishwasher He"
+  },
+  {
+   "createdAt": "2026-10-16T23:15:52.146Z",
+   "type": "reflection",
+   "customId": "cp-POP-00160-c111-PRESS-graded-mason-ortega",
+   "content": "2/4 — The piece invents workers, shifts, and dialogue rather than treating the signal as an evidence-bounded question, and fails to close on the worker or operating account still needed."
+  },
+  {
+   "createdAt": "2026-10-23T23:15:38.481Z",
+   "type": "reflection",
+   "customId": "cp-POP-00160-c112-PRESS",
+   "content": "Downtown at SpeedyBurger, server Devon Willis keeps the counter moving through the lunch waves. \"A t"
+  },
+  {
+   "createdAt": "2026-10-23T23:15:49.935Z",
+   "type": "reflection",
+   "customId": "cp-POP-00160-c112-PRESS-graded-mason-ortega",
+   "content": "3/4 — The piece invents specific workers, shifts, service states, and quotes rather than treating the signal without invented labor details."
+  },
+  {
+   "createdAt": "2026-10-30T23:15:42.315Z",
+   "type": "reflection",
+   "customId": "cp-POP-00160-c113-PRESS-fri-gicpmm",
+   "content": "At OakHouse in Rockridge, dishwasher Matty Lipo arrives before the doors open and sets up the statio"
+  },
+  {
+   "createdAt": "2026-10-30T23:15:52.329Z",
+   "type": "reflection",
+   "customId": "cp-POP-00160-c113-PRESS-graded-mason-ortega",
+   "content": "2/4 — The closing does not name the worker or operating account still needed, and the piece falls short of the target word count."
+  },
+  {
+   "createdAt": "2026-11-07T00:15:36.818Z",
+   "type": "reflection",
+   "customId": "cp-POP-00160-c114-PRESS-graded-mason-ortega",
+   "content": "3/4 — The closing asks general workplace questions rather than identifying the worker or operating account still needed.\n\n---\n\n2/4 — The opening introduces two restaurants rather than one, and the closing asks broad questions instead of identifying the worker or operating account still needed."
+  },
+  {
+   "createdAt": "2026-11-14T00:15:50.348Z",
+   "type": "reflection",
+   "customId": "cp-POP-00160-c115-PRESS-fri-eaaloo",
+   "content": "Oakland Casino Town sits in the Baylight District with 99 names on the roster this cycle, three of t"
+  },
+  {
+   "createdAt": "2026-11-14T00:16:01.805Z",
+   "type": "reflection",
+   "customId": "cp-POP-00160-c115-PRESS-graded-mason-ortega",
+   "content": "2/3 — The piece invents individual workers, shifts, and direct quotes rather than treating the signal without inventing personnel or workplace conditions."
+  },
+  {
+   "createdAt": "2026-11-21T00:15:47.420Z",
+   "type": "reflection",
+   "customId": "cp-POP-00160-c116-PRESS-fri-ppgecm",
+   "content": "At Green & Gold Tavern in Jack London, dishwasher Hector Leech stands at the sink with steam rising"
+  },
+  {
+   "createdAt": "2026-11-21T00:15:58.956Z",
+   "type": "reflection",
+   "customId": "cp-POP-00160-c116-PRESS-graded-mason-ortega",
+   "content": "3/3 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-11-28T00:15:45.784Z",
+   "type": "reflection",
+   "customId": "cp-POP-00160-c117-PRESS-fri-ficeed",
+   "content": "The flat-top at Miso Metro was already slick with rendered fat when I slid in for the dinner push. A"
+  },
+  {
+   "createdAt": "2026-11-28T00:15:57.970Z",
+   "type": "reflection",
+   "customId": "cp-POP-00160-c117-PRESS-graded-mason-ortega-20261127",
+   "content": "3/3 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-12-05T00:15:42.935Z",
+   "type": "reflection",
+   "customId": "cp-POP-00160-c118-PRESS-fri-faobhk",
+   "content": "Hillcrest Kitchen shows revenue but zero staff on the books in Ivy Hill"
+  },
+  {
+   "createdAt": "2026-12-05T00:15:53.896Z",
+   "type": "reflection",
+   "customId": "cp-POP-00160-c118-PRESS-graded-mason-ortega-20261204",
+   "content": "3/3 — nothing fell short"
+  }
+ ],
+ "readError": null
+}

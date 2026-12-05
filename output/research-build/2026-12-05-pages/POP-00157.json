@@ -1,0 +1,155 @@
+{
+ "popid": "POP-00157",
+ "name": "Noah Tan",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Journalist, Weather & Environment",
+  "Neighborhood": "Rockridge",
+  "OrginCity": "Oakland",
+  "BirthYear": "2009",
+  "ageAt2042": 33,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "2",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00018",
+  "employerName": "Bay Tribune",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 14 entries | ? → ? | Dominant:Neighborhood,PrevEvening,Media | Archetype:Connector | Mods:outgoing | AsOf:c116]\nY3C4 — [Neighborhood] navigated around a film crew blocking the sidewalk near the waterfront and rolled their eyes\nY3C5 — [Daily] closed their eyes during the choir solo and actually felt the tension leave their shoulders near a coffee line\nY3C6 — [Neighborhood] compared rent notes with a neighbor over the fence in Rockridge\nY3C6 — [Neighborhood] ran the numbers on staying put another year\nY3C6 — [Neighborhood] walked through the alleyways behind Telegraph to avoid the weekend crowd\nY3C7 — [Daily] helped with math homework they barely understood themselves and faked the confidence perfectly near College Avenue\nY3C7 — [Daily] sat in the bleachers at the recreation center and watched their kid strike out looking\nY3C8 — [Civic Perception-Sociability-Up-S] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C8 — [Personal-Composure-Down-S] couldn't shake a strange dream through the morning coffee\nY3C10 — [Media] followed the A's series from the press box\nY3C10 — [Daily-Family-Up-S] found a school drawing folded in a jacket pocket and kept it\nY3C10 — [PrevEvening-Sociability-Up-S] avoided Uptown after hearing about last night's crowds\nY3C10 — [Civic Perception-Openness-Up-S] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence\nY3C10 — [Media] Updated to Tier 3 — the work keeps making the Saturday paper (2 published)\nY3C11 — [Media] chased a lead that turned into two more leads\nY3C11 — [Daily-Family-Up-S] explained the Baylight construction to a six-year-old using entirely made-up words\nY3C11 — [Civic Perception-Openness-Down-S] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C11 — [Civic Perception-Warmth-Up-S] helped a neighbor navigate the West Oakland Stabilization Fund portal because the interface was confusing\nY3C12 — [Media] covered the Ivy Hill Community Support Initiative vote from the council chambers\nY3C12 — [Daily-Warmth-Up-S] retold an old family story and caught a detail they'd never noticed\nY3C14 — [Personal-Outabout-Down-S] stayed late at the newsroom, watching the city go dark through the window\nY3C14 — [Sports-Loss] priced Oaks season tickets and started a savings jar on the counter\nY3C14 — [Media-Sociability-Up-S] caught the recap of last night's game at the counter and stayed for the second retelling"
+ },
+ "page": [
+  {
+   "createdAt": "2026-08-20T23:15:39.064Z",
+   "type": "reflection",
+   "customId": "cp-POP-00157-c104-PRESS",
+   "content": "Sandra Velazquez stood at the corner of Piedmont Ave, her hands buried deep in her pockets against t"
+  },
+  {
+   "createdAt": "2026-08-31T23:15:56.410Z",
+   "type": "reflection",
+   "customId": "cp-POP-00157-c105-PRESS",
+   "content": "The Small Adjustments"
+  },
+  {
+   "createdAt": "2026-09-09T23:17:49.318Z",
+   "type": "reflection",
+   "customId": "cp-POP-00157-c106-PRESS",
+   "content": "Toby Lamont paused at the edge of Lake Merritt, hands deep in his coat pockets, watching the water r"
+  },
+  {
+   "createdAt": "2026-09-16T23:16:07.048Z",
+   "type": "reflection",
+   "customId": "cp-POP-00157-c107-PRESS",
+   "content": "The Breath Before the Step"
+  },
+  {
+   "createdAt": "2026-09-23T23:17:39.306Z",
+   "type": "reflection",
+   "customId": "cp-POP-00157-c108-PRESS",
+   "content": "Marc Allie adjusted the thermostat in his Laurel kitchen for the third time that morning, his hands"
+  },
+  {
+   "createdAt": "2026-09-30T23:17:01.828Z",
+   "type": "reflection",
+   "customId": "cp-POP-00157-c109-PRESS",
+   "content": "The Weight of Neutral"
+  },
+  {
+   "createdAt": "2026-10-07T23:18:04.804Z",
+   "type": "reflection",
+   "customId": "cp-POP-00157-c110-PRESS",
+   "content": "Jackson Sift is one of four residents whose days sit inside this cycle’s weather record. Sift dealt"
+  },
+  {
+   "createdAt": "2026-10-14T23:16:18.786Z",
+   "type": "reflection",
+   "customId": "cp-POP-00157-c111-PRESS",
+   "content": "The Mild Day That Did Not Reach Everyone\n\n---\n\nJavier Robertson kept his movements limited through the stretch of fog and overcast days that marked\n\n---\n\n2/4 — The piece is under the 400-word minimum and concludes with a rhetorical question rather than what remains unfinished for the subject.\n\n---\n\nJavier Robertson kept his movements limited through the stretch of fog and overcast days that marked"
+  },
+  {
+   "createdAt": "2026-10-15T03:58:06.323Z",
+   "type": "reflection",
+   "customId": "cp-POP-00157-c111-PRESS-graded",
+   "content": "2/4 — The piece is under the 400-word minimum and concludes with a rhetorical question rather than what remains unfinished for the subject."
+  },
+  {
+   "createdAt": "2026-10-21T23:16:52.323Z",
+   "type": "reflection",
+   "customId": "cp-POP-00157-c112-PRESS",
+   "content": "Xavier Ramington stood behind the counter in his Temescal shop, measuring dried herbs into small gla"
+  },
+  {
+   "createdAt": "2026-10-21T23:17:03.589Z",
+   "type": "reflection",
+   "customId": "cp-POP-00157-c112-PRESS-graded-noah-tan",
+   "content": "4/4 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-10-28T23:16:49.734Z",
+   "type": "reflection",
+   "customId": "cp-POP-00157-c113-PRESS",
+   "content": "Elle Lilo stepped back onto the bridge at Jack London, the first time in weeks her boots had met the"
+  },
+  {
+   "createdAt": "2026-10-28T23:17:00.142Z",
+   "type": "reflection",
+   "customId": "cp-POP-00157-c113-PRESS-graded-noah-tan",
+   "content": "4/4 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-11-05T00:16:53.219Z",
+   "type": "reflection",
+   "customId": "cp-POP-00157-c114-PRESS-wed-lffedi",
+   "content": "Ramon Vega stood at the edge of a West Oakland sidewalk, coat open at the collar, watching a pair of"
+  },
+  {
+   "createdAt": "2026-11-05T00:17:04.696Z",
+   "type": "reflection",
+   "customId": "cp-POP-00157-c114-PRESS-graded-noah-tan",
+   "content": "4/4 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-11-12T00:17:09.231Z",
+   "type": "reflection",
+   "customId": "cp-POP-00157-c115-PRESS-wed-mhbkph",
+   "content": "Ramon Vega stood on the same West Oakland block where the new bench had gone in the day before. The"
+  },
+  {
+   "createdAt": "2026-11-12T00:17:41.817Z",
+   "type": "reflection",
+   "customId": "cp-POP-00157-c115-PRESS-graded-noah-tan",
+   "content": "2/3 — The piece falls short of the 400-word minimum target."
+  },
+  {
+   "createdAt": "2026-11-19T00:17:01.376Z",
+   "type": "reflection",
+   "customId": "cp-POP-00157-c116-PRESS-wed-hiknll",
+   "content": "Ximena Mehta stood at the edge of the platform at 12th Street, coat folded over one arm, watching th"
+  },
+  {
+   "createdAt": "2026-11-19T00:17:13.098Z",
+   "type": "reflection",
+   "customId": "cp-POP-00157-c116-PRESS-graded-noah-tan",
+   "content": "3/3 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-12-03T00:17:29.307Z",
+   "type": "reflection",
+   "customId": "cp-POP-00157-c118-PRESS-wed-jefgob",
+   "content": "The eight-cycle clear run that began in Cycle 111 closed this week with a 60°F breeze and an impact"
+  },
+  {
+   "createdAt": "2026-12-03T00:17:39.280Z",
+   "type": "reflection",
+   "customId": "cp-POP-00157-c118-PRESS-graded-noah-tan-20261202",
+   "content": "3/3 — nothing fell short"
+  }
+ ],
+ "readError": null
+}

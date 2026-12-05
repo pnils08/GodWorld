@@ -1,0 +1,47 @@
+{
+ "popid": "POP-00769",
+ "name": "Dax Monroe",
+ "tier": "2",
+ "status": "Active",
+ "row": {
+  "RoleType": "Artist",
+  "Neighborhood": "Rockridge",
+  "OrginCity": "Oakland",
+  "BirthYear": "2001",
+  "ageAt2042": 41,
+  "Gender": "male",
+  "MaritalStatus": "single",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "SELF_EMPLOYED",
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 18 entries | ? → ? | Dominant:Neighborhood,Daily,Personal | Archetype:Drifter | AsOf:c116]\nY3C7 — [Daily] slipped into the back pew at Foothill Baptist Tabernacle just to sit somewhere air-conditioned and quiet\nY3C7 — [Personal] realized they're becoming more like an older relative — and didn't mind\nY3C7 — [PrevEvening] heard about Downtown First Friday Live Music over in Downtown last night\nY3C8 — [Daily-Composure-Up-S] noticed strangers actually holding doors and making eye contact today\nY3C8 — [Neighborhood-Sociability-Up-S] a flyer for a seniors lunch program flutters on a community bulletin board\nY3C8 — [Media] disagreed with a Tribune column out loud to an empty kitchen\nY3C8 — [Civic Perception-Openness-Down-S] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C9 — [Media] caught the recap of last night's game at the counter and stayed for the second retelling\nY3C9 — [Neighborhood-Composure-Down-S] navigated around a film crew blocking the sidewalk near the waterfront and rolled their eyes near a bookstore corner\nY3C9 — [Neighborhood-Composure-Up-S] dodged the running groups circling the lake and found a quiet bench near the pergola near a cafe on the avenue\nY3C9 — [Daily-Family-Up-S] spent the evening sorting a box of things that used to be someone's\nY3C9 — [Casino] the slip came back empty\nY3C10 — [FirstFriday-Sociability-Up-S] discovered new local artists\nY3C10 — [Neighborhood-Sociability-Up-S] a flyer for a seniors lunch program flutters on a community bulletin board\nY3C10 — [Sports-Win] memorized the starting rotation for the Oaks and tested themselves on the BART ride home near a cafe on the avenue\nY3C11 — [Background-Composure-Up-S] had a quiet moment at home\nY3C11 — [Neighborhood-Outabout-Up-S] caught themselves bragging a little about the neighborhood lately\nY3C11 — [Neighborhood-Composure-Down-S] counted the register twice before closing up, just in case near a bookstore corner\nY3C11 — [Daily-Warmth-Up-S] found a forgotten photograph tucked in a book and sat with it a while\nY3C12 — [Daily-Family-Up-S] spent the evening sorting a box of things that used to be someone's\nY3C13 — [Personal-Integrity-Down-S] skipped the last item on the checklist since no one would check\nY3C13 — [Personal-Openness-Down-S] listened to someone explain a new way of doing a thing and decided the old way was fine before they finished\nY3C13 — [PrevEvening-Outabout-Up-S] joined the crowd at The Kelley Family Block Party last night\nY3C14 — [Neighborhood-Sociability-Up-M] met Yu Zen for coffee at OakHouse and lost track of the hour\nY3C14 — [Lifestyle-Openness-Down-S] waved off an idea before the neighbor had finished describing it"
+ },
+ "page": [
+  {
+   "createdAt": "2026-09-25T18:18:47.313Z",
+   "type": "reflection",
+   "customId": "cp-POP-00769-c108-PRESS",
+   "content": "Honestly, I haven't really thought about Marin Tao's rising fame and how it affects Oakland's cultural scene. I'm just trying to focus on my own art and life in Rockridge. I do know that there's been a lot of talk about the city's cultural scene lately, but I don't really feel like I'm in the loop."
+  },
+  {
+   "createdAt": "2026-10-30T18:20:01.949Z",
+   "type": "reflection",
+   "customId": "cp-POP-00769-c113-PRESS-fri-gioooi",
+   "content": "I've been thinking a lot about the cycles of life in Rockridge lately. The other night, I was at the window, just observing the world go by. It made me reflect on how people's lives are intertwined with the events around them. I've seen it in my own life, with my kids growing up and the community changing. It's like the lives of those 11 people must have been shaped by the events they experienced, just like mine are shaped by the everyday moments here in Rockridge."
+  },
+  {
+   "createdAt": "2026-11-01T15:16:12.974Z",
+   "type": "reflection",
+   "customId": "cp-POP-00769-c113-PRESS-sun-ngcnii",
+   "content": "I've been thinking a lot about the cycles of life in Rockridge lately. The other night, I was at the window, just observing the world go by. It made me reflect on how people's lives are intertwined with the events around them. I've seen it in my own life, with my kids growing up and the community changing."
+  }
+ ],
+ "readError": null
+}

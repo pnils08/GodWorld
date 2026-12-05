@@ -1,0 +1,41 @@
+{
+ "popid": "POP-01092",
+ "name": "Desmond Achebe",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Managing Partner, Coastline Construction",
+  "Neighborhood": "West Oakland",
+  "OrginCity": "",
+  "BirthYear": "1984",
+  "ageAt2042": 58,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "2",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00056",
+  "employerName": "Coastline Construction",
+  "CitizenBio": "Runs the Oakland office of the largest contractor in the city. Came up through site management on the first West Oakland campuses and has had a hand in most of the skyline since.",
+  "LifeHistory": "[Compressed: 10 entries | ? → ? | Dominant:Maneuver-Climb,Civic Perception,Neighborhood | Archetype:Striver | Mods:driven,steady,principled,family-minded,a real fan | AsOf:c117]\nY3C4 — [Personal] re-read an old journal page and didn't recognize the handwriting mood\nY3C4 — [Background] finally fixed the thing that had been broken for months\nY3C5 — [Civic Perception] attended a community feedback session for the Fruitvale Transit Hub Phase II and actually felt heard\nY3C6 — [Daily] paid a bill early just because the option existed\nY3C7 — [Daily] walked past the bedroom that stays clean now and closed the door without going in\nY3C7 — [Civic Perception] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence\nY3C7 — [Daily] stayed thirty minutes after the service just catching up in the parking lot near a bookstore corner\nY3C8 — [Undocked-Audience] practiced what they would say if the draw ever landed on them\nY3C8 — [Neighborhood-Outabout-Up-S] overheard a stranger asking the way to a new shop on the block and pointed them right to it\nY3C8 — [Neighborhood-Sociability-Up-S] traded produce over a fence and came out ahead\nY3C9 — [Neighborhood-Outabout-Up-S] overheard a stranger asking the way to a new shop on the block and pointed them right to it\nY3C10 — [Daily-Integrity-Up-S] put on their good suit for the Sunday service because some traditions still matter\nY3C10 — [Lifestyle-Openness-Up-S] walked a different street home just to see it near a new-construction corner\nY3C10 — [Media] disagreed with a Tribune column out loud to an empty kitchen\nY3C11 — [Lifestyle-Openness-Up-S] learned a useless, wonderful fact and told two people\nY3C11 — [Daily-Warmth-Up-S] carried three boxes of canned goods from the pantry truck and felt it in their lower back\nY3C11 — [Undocked-Audience] Casino Town put the belt haul next to the A's and the window did not pretend they were different nights\nY3C12 — [Undocked-Audience] someone at the bar called a napkin a ledger and nobody laughed\nY3C12 — [Daily-Family-Up-S] split the last of the coffee and the morning's plans with their partner\nY3C13 — [Money] a windfall landed — $10500, banked\nY3C14 — [Civic Perception-Composure-Up-S] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C14 — [Personal-Openness-Down-S] caught themselves arguing with a new idea before they had heard the end of it\nY3C14 — [PrevEvening-Sociability-Up-S] heard Uptown was packed last night\nY3C14 — [Money-Composure-Up-M] the last debt cleared — the ledger finally reads clean"
+ },
+ "page": [
+  {
+   "createdAt": "2026-09-19T02:30:35.804Z",
+   "type": "reflection",
+   "customId": "cp-POP-01092-c107-night",
+   "content": "Man, I still remember '89. Folks spilling out into the streets after the earthquake series, strangers hugging. This city’s been hungry for that feeling again—real hunger, not just bayfront condo hunger. But honestly? I’m tired of hearing about the damn stadium drama. Let’s just play ball. And win. My kids don’t even know what a full Coliseum sounds like.  \n\n(Besides, Benji at the Pitcher’s Alley last week? Dude looked like he could still throw heat at 60. That’s Oakland.)"
+  },
+  {
+   "createdAt": "2026-11-02T19:15:28.162Z",
+   "type": "reflection",
+   "customId": "cp-POP-01092-c114-PRESS-mon-mabmjm",
+   "content": "What keeps me up at night isn't the growth on the ledger — I can read a spreadsheet. It's the quiet stuff the numbers don't show. I walk a different street home sometimes, just to see what's actually happening on the block, and I see the new folks settling in from Chinatown, the Stabilization Fund money finally moving. That's good. But I also see the workers — my plumbers, the electricians, the carpenters at the other shops — and I know a 9% growth number doesn't tell you whether a guy can afford to stay in the neighborhood he's helping rebuild. The contraction isn't loud. It's the guy who's been on the crew for twelve years quietly looking at rents across the bridge. That's what I'm watching. The growth is real, but if it's not growing for the people doing the work, it's just a taller building on the same shaky ground."
+  }
+ ],
+ "readError": null
+}

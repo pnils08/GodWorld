@@ -1,0 +1,35 @@
+{
+ "popid": "POP-01063",
+ "name": "Alma Vasquez",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "sculptor",
+  "Neighborhood": "Laurel",
+  "OrginCity": "",
+  "BirthYear": "1988",
+  "ageAt2042": 54,
+  "Gender": "",
+  "MaritalStatus": "single",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "SELF_EMPLOYED",
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 5 entries | ? → ? | Dominant:Sports,Background,Reputation | Archetype:Drifter | AsOf:c115]\nY3C2 — [Civic Perception] stared at the Stabilization Fund application requirements until the numbers blurred together\nY3C4 — [Civic Perception] attended a community feedback session for the Fruitvale Transit Hub Phase II and actually felt heard\nY3C4 — [Neighborhood] talked with a stranger long enough to learn a name\nY3C4 — [QoL] noticed more people keeping to themselves lately near a corner shop\nY3C4 — [Personal] found a quiet minute at a neighborhood bakery and counted what was going right for once\nY3C5 — [Civic Perception] saw an Oakland Alternative Response Initiative team de-escalate a situation quietly on the corner\nY3C6 — [Civic Perception] stared at the Stabilization Fund application requirements until the numbers blurred together\nY3C6 — [Civic Perception] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C6 — [Neighborhood] felt the block's after-school bustle\nY3C6 — [Neighborhood] heard the steady thump of a bassline from three cars down at the stoplight and nodded along\nY3C7 — [Civic Perception] a stack of garbage bags grows at the curb, drawing complaints from passersby near a quiet main street\nY3C8 — [Sports-Fandom-Up-S] kept score by hand at the kitchen table the way their father taught them\nY3C8 — [Personal-Openness-Up-S] saw a stranger laugh at their phone and invented the joke all the way home near a corner shop\nY3C9 — [Personal-Sociability-Up-S] caught a stranger humming their song and felt briefly, wrongly, known\nY3C9 — [Neighborhood-Outabout-Up-S] navigated the stroller traffic on College Avenue and silently judged the parking jobs near a small park\nY3C10 — [Daily-Family-Up-S] checked in with a relative\nY3C10 — [Undocked-Audience] loved the A's on principle and still cleared the night for UNDOCKED near a corner shop\nY3C11 — [Neighborhood-Composure-Down-S] counted the register twice before closing up, just in case near a small park\nY3C11 — [Micro-Event-Composure-Down-S] answered 'how's it going' the exact same way for the fifth time this week\nY3C11 — [Civic Perception-Composure-Up-S] braced for the sound of pile drivers and realized they had already started tuning it out\nY3C12 — [Daily-Sociability-Up-S] stayed thirty minutes after the service just catching up in the parking lot\nY3C13 — [Neighborhood-Outabout-Down-S] enjoyed the residential calm\nY3C13 — [Sports-Fandom-Up-S] heard the block erupt through an open window when the final play landed\nY3C13 — [Neighborhood-Outabout-Up-S] watched the morning shuttles roll along the waterfront into the Baylight District and timed their own walk to beat them\nY3C13 — [Neighborhood-Sociability-Down-S] let an old friend's message sit until answering it would have been strange\nY3C13 — [Daily-Sociability-Down-S] left by the side aisle during the last hymn to miss the talk in the parking lot near a small park\nY3C14 — [Sports-Loss] memorized the starting five for the Oaks and tested themselves on the BART ride home"
+ },
+ "page": [
+  {
+   "createdAt": "2026-10-16T18:16:21.219Z",
+   "type": "reflection",
+   "customId": "cp-POP-01063-c111-PRESS",
+   "content": "To be honest, I don't really know much about Tara Ellison or her rise in Rockridge. I live in Laurel, and while I'm aware of the general vibe around Oakland, I don't have a clear view of what's going on in Rockridge. I do see that there are a lot of cultural figures rising in fame, and that's interesting. Sometimes when I'm driving through other neighborhoods, I catch snippets of the local culture, like the bassline from a car at the stoplight here in Laurel."
+  }
+ ],
+ "readError": null
+}

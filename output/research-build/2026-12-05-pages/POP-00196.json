@@ -1,0 +1,59 @@
+{
+ "popid": "POP-00196",
+ "name": "Inga Creator",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Boutique Owner",
+  "Neighborhood": "Uptown",
+  "OrginCity": "",
+  "BirthYear": "1970",
+  "ageAt2042": 72,
+  "Gender": "female",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "3",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "SELF_EMPLOYED",
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 17 entries | ? → ? | Dominant:Civic Perception,Daily,Neighborhood | Archetype:Striver | Mods:relentless,magnetic,warm,curious,steady,devoted to family | AsOf:c115]\nY3C5 — [Civic Perception] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C5 — [Daily] played a relative's voicemail twice before saving it again\nY3C6 — [Lifestyle] spent too long in a bookstore aisle they'd never stopped at\nY3C6 — [Neighborhood] dodged the running groups circling the lake and found a quiet bench near the pergola\nY3C7 — [Education] participated in community learning initiatives\nY3C7 — [Civic Perception] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C7 — [Sports] bought a new A's jersey and still riding the high from last night's win\nY3C8 — [Education] felt encouraged to focus on self-improvement\nY3C8 — [Civic Perception-Composure-Up-S] saw an Oakland Alternative Response Initiative team de-escalate a situation quietly on the corner\nY3C8 — [Personal-Warmth-Up-S] felt unexpectedly nostalgic at the smell of rain on warm pavement\nY3C9 — [Background-Composure-Up-S] stepped outside briefly; peaceful moment\nY3C9 — [Sports-Fandom-Up-S] planned the whole weekend around a day game near a bar patio\nY3C9 — [Civic Perception-Composure-Up-S] heard someone at the cafe complain about the Baylight District noise and bit their tongue\nY3C9 — [Neighborhood-Outabout-Up-S] felt a lift at Telegraph Supper Club after the win\nY3C9 — [Personal-Composure-Up-S] found a quiet minute at a venue doorway and felt the season starting to turn\nY3C10 — [Background-Openness-Up-S] noticed minor shifts in everyday neighborhood flow\nY3C10 — [Personal-Openness-Up-S] re-read an old journal page and didn't recognize the handwriting mood\nY3C10 — [FirstFriday-Sociability-Up-S] checked out First Friday galleries\nY3C10 — [PrevEvening-Composure-Down-S] stayed cautious after hearing last night felt tense\nY3C11 — [Civic Perception-Openness-Down-S] read the flyer about the Fruitvale Transit Hub delays and shook their head at the timeline near a street mural\nY3C12 — [Neighborhood-Outabout-Up-S] caught themselves bragging a little about the neighborhood lately\nY3C13 — [Neighborhood-Openness-Up-S] spent an afternoon at the sound archive listening to recordings near a late-night counter\nY3C14 — [Daily-Sociability-Up-S] drove the church van for the senior trip and listened to three hours of unfiltered neighborhood gossip\nY3C14 — [Personal-Warmth-Down-S] told their sibling the gift was not what they had asked for\nY3C14 — [PrevEvening-Outabout-Up-S] ran into neighbors at Uptown Outdoor Gallery"
+ },
+ "page": [
+  {
+   "createdAt": "2026-06-20T00:30:13.158Z",
+   "type": "reflection",
+   "customId": "cp-POP-00196-c98-evening",
+   "content": "I can't shake how much I loved seeing those kids' faces at the library today—they were so into the storytelling session, eyes wide with wonder. Makes me think about how important these little moments are, how they shape us. Henry mentioned he's feeling the pressure of the new season, and I wish I could do more to support him. Laila's been swamped lately—I should check in on her tomorrow. Life feels full, but sometimes I wonder if I'm truly present in all of it."
+  },
+  {
+   "createdAt": "2026-06-28T12:30:12.674Z",
+   "type": "reflection",
+   "customId": "cp-POP-00196-c100-morning",
+   "content": "The chair by my window—that’s where I settle in, coffee steaming, watching the light spill over the rooftops. The noise hasn’t kicked in yet, just the occasional clatter of a delivery truck or the hum of the city waking. I feel grounded here, like I can breathe before the world starts pulling. Sometimes I think about Henry’s games or the kids at the library, but mostly, I just let the quiet wrap around me. This is where I remember who I am, before the day takes over."
+  },
+  {
+   "createdAt": "2026-07-03T20:30:12.972Z",
+   "type": "reflection",
+   "customId": "cp-POP-00196-c100-afternoon",
+   "content": "I saw a crow perched on the awning of the pizzeria on 20th Street, just sitting there with a french fry in its beak. It wasn’t eating it, just holding it, like it was waiting for something or someone. I stood there for a moment, wondering if it was saving it or just forgot it was there. The way it tilted its head, so still, so patient—it made me think about how much we rush through things, always moving, always doing. That crow, though, it seemed to have all the time in the world."
+  },
+  {
+   "createdAt": "2026-08-08T12:30:18.129Z",
+   "type": "reflection",
+   "customId": "cp-POP-00196-c102-morning",
+   "content": "Henry and I—it’s that strange mix of easy and complicated, you know? We’ve been through so much together, but sometimes I catch him looking at me like he’s trying to solve a puzzle, and I wonder if he sees the same woman he married. The shop keeps me busy, and the kids, and his pitching schedule—we’re like two trains passing, close but never quite stopping at the same station. Still, when we do slow down, even for a minute, it’s like coming home. I just wish we had more of those minutes."
+  },
+  {
+   "createdAt": "2026-10-14T18:16:27.570Z",
+   "type": "reflection",
+   "customId": "cp-POP-00196-c111-PRESS",
+   "content": "I'm still on cloud nine after last night's win! I celebrated by buying a new A's jersey - it's my way of showing team spirit. The energy around here is electric, and I'm loving every minute of it."
+  }
+ ],
+ "readError": null
+}

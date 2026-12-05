@@ -1,0 +1,53 @@
+{
+ "popid": "POP-00294",
+ "name": "Miguel Joson",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Plumber",
+  "Neighborhood": "Chinatown",
+  "OrginCity": "",
+  "BirthYear": "1980",
+  "ageAt2042": 62,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "2",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00059",
+  "employerName": "Foothill Builders",
+  "CitizenBio": null,
+  "LifeHistory": "Y3C11 — [CareerState] industry=service|employer=small|level=1|tenure=1|income=low|careerMod=0.92|lastT=0|skill=general:0.21,operations:0.03|bizId=BIZ-00059|Updated:c115\n[Compressed: 12 entries | ? → ? | Dominant:Neighborhood,Sports,Compressed | Archetype:Connector | Mods:relentless,magnetic,warm,curious,steady,family-minded | AsOf:c116]\nY3C5 — [Civic Perception] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C6 — [Civic Perception] attended a community feedback session for the Fruitvale Transit Hub Phase II and actually felt heard\nY3C6 — [Neighborhood] traded produce over a fence and came out ahead near a family-run counter\nY3C6 — [Sports] bought a new A's jersey and felt the season starting to turn\nY3C6 — [Daily] stayed thirty minutes after the service just catching up in the parking lot\nY3C7 — [LifeEvent-Promotion-Up-S] A manager at Foothill Builders stopped by their desk to say the last stretch of work had not gone unnoticed.\nY3C7 — [Media] read the Tribune's front page twice — once for the news, once to see who was in it near a family-run counter\nY3C7 — [Neighborhood] overheard a stranger asking about rents on a block nobody used to ask about\nY3C7 — [Daily] smelled something on the stove next door that belonged to childhood\nY3C9 — [Neighborhood-Outabout-Up-S] navigated the stroller traffic on College Avenue and silently judged the parking jobs near a small bakery line\nY3C10 — [Neighborhood-Outabout-Up-S] appreciated the bustling market energy\nY3C10 — [Civic Perception-Composure-Up-S] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C10 — [Neighborhood-Outabout-Up-S] felt a lift at Heritage Bakehouse after the win\nY3C10 — [Personal-Warmth-Up-S] felt unexpectedly nostalgic at the smell of rain on warm pavement\nY3C11 — [Career-Training] improved a routine process and kept it quiet\nY3C11 — [Personal-Warmth-Up-S] thought about an old friend on the walk home\nY3C12 — [Personal-Openness-Up-S] watched an old man feed pigeons like a ritual and wondered what theirs was\nY3C12 — [Sports-Fandom-Up-S] checked the Civis Systems Field livestream just to see if the grass had been laid down yet\nY3C12 — [Civic Perception-Openness-Down-S] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C12 — [Home] bought the place in Chinatown — keys in hand, rent checks done\nY3C13 — [Neighborhood-Sociability-Up-S] felt neighbors more engaged with each other\nY3C13 — [Maneuver-Climb] playing to climb — the money next\nY3C13 — [PrevEvening-Outabout-Down-S] adjusted today's plans after last night's gridlock\nY3C14 — [Daily-Family-Up-M] played catch with Marcus Osei until it got too dark to see the ball\nY3C14 — [Daily-Drive-Up-M] stayed after school with Daphne Stafford to finish the project due in the morning\nY3C14 — [ConnectionWithdrawn] had not really talked to Eleanor Fong in a while"
+ },
+ "page": [
+  {
+   "createdAt": "2026-06-28T17:30:11.411Z",
+   "type": "reflection",
+   "customId": "cp-POP-00294-c100-midday",
+   "content": "The old man next door—Mr. Chen—left a bag of oranges on my stoop again. No note, just those bright globes in a crumpled plastic bag. I know he does this because his daughter moved to Sacramento and won’t visit. The peels smell sharp when I press my thumbnail into them. I’ll take him some of my dumplings tomorrow, even though he always says they’re too salty."
+  },
+  {
+   "createdAt": "2026-07-19T12:30:15.393Z",
+   "type": "reflection",
+   "customId": "cp-POP-00294-c101-morning",
+   "content": "Honestly? I’m tired. Not the kind sleep fixes—the kind that sits in your bones. The kids are grown, but the house still feels too quiet sometimes. I keep working because if I stop, I might start thinking too much about how fast it all went. But then Mr. Chen leaves those oranges, and I remember: we’re all just trying to say *I see you* before it’s too late. So I’ll make the dumplings. Keep moving."
+  },
+  {
+   "createdAt": "2026-10-01T02:30:27.140Z",
+   "type": "reflection",
+   "customId": "cp-POP-00294-c109-night",
+   "content": "The damn drip in the upstairs bathroom. I fixed it last week—or thought I did. Now it’s back, ticking like a clock I can’t shut off. It’s not even loud, just... there, nagging. Maybe it’s not the drip, though. Maybe it’s just me, worn thin, hearing things that don’t need fixing. Or maybe it’s everything, all at once, and the drip’s just the thing I can point to."
+  },
+  {
+   "createdAt": "2026-10-31T22:00:34.670Z",
+   "type": "reflection",
+   "customId": "cp-POP-00294-c113-CONVO-sat",
+   "content": "Daphne, good to see you too. The family’s doing alright—kids keep busy, and the wife’s got her hands full with her own projects. Me, I’m just trying to keep the house in one piece and the drip in the upstairs bathroom quiet before it drives me mad.\nI appreciate that, Daphne, but I *am* the plumber—I think I’d lose my card if I called someone else for a drip I can’t shake. But thanks, truly. Sometimes it’s just nice knowing a neighbor’s got your back, even if it’s about a stubborn pipe.\nEshe’s good—busy with her garden and her volunteer work at the community center, always on her feet. She’s been asking about you, you know. Says the neighborhood doesn’t feel the same without your laugh echoing down the block."
+  }
+ ],
+ "readError": null
+}

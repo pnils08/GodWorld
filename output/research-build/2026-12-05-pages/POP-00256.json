@@ -1,0 +1,41 @@
+{
+ "popid": "POP-00256",
+ "name": "Brady Lopez",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Dishwasher",
+  "Neighborhood": "Piedmont Ave",
+  "OrginCity": "",
+  "BirthYear": "1983",
+  "ageAt2042": 59,
+  "Gender": "male",
+  "MaritalStatus": "widowed",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00064",
+  "employerName": "Art Walk Cafe",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 18 entries | ? → ? | Dominant:Civic Perception,Daily,Holiday | Archetype:Striver | Mods:relentless,magnetic,curious,steady,family-minded | AsOf:c115]\nY3C6 — [Civic Perception] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C6 — [Neighborhood] recognized a face from years ago across the street\nY3C6 — [Neighborhood] stepped over a puddle reflecting the Tribune Tower neon and thought about taking a picture\nY3C7 — [Neighborhood] grabbed coffee from the cart outside Kaiser Permanente Oakland before the morning rush hit\nY3C7 — [Daily] cooked an old family recipe from memory, mostly getting it right\nY3C7 — [Personal] found a quiet minute at the hospital cafeteria and a sense of anticipation hangs in the air\nY3C8 — [Media] saved the Tribune clipping with their neighborhood in it — the good one\nY3C8 — [Civic Perception-Composure-Up-S] saw an Oakland Alternative Response Initiative team de-escalate a situation quietly on the corner\nY3C8 — [Civic Perception-Sociability-Up-S] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C8 — [Daily-Outabout-Down-S] coped with the colder winter evening\nY3C8 — [Money] the last debt cleared — the ledger finally reads clean\nY3C9 — [Micro-Event-Composure-Down-S] noticed the calendar squares all look alike lately, and couldn't decide if that's peace\nY3C10 — [Maneuver-Climb] playing to climb — the house first\nY3C10 — [Education-FirstFriday] explored art and cultural learning at First Friday\nY3C10 — [Sports-Fandom-Up-S] bought a new A's jersey and felt the season starting to turn\nY3C10 — [Sports-Fandom-Up-S] taped the A's season schedule inside the hall closet door\nY3C10 — [Media] disagreed with a Tribune column out loud to an empty kitchen\nY3C11 — [Education] paid closer attention to news and information this cycle\nY3C11 — [Lifestyle-Openness-Up-S] spent too long in a bookstore aisle they'd never stopped at\nY3C11 — [Undocked-Audience] said a daycare director flies like a daycare director and would not say whether that was praise\nY3C12 — [Micro-Event-Composure-Up-S] caught the coffee order coming out of their mouth before deciding to order it\nY3C12 — [PrevEvening-Outabout-Up-S] overheard coworkers talking about last night's scene\nY3C13 — [Relationship-Warmth-Up-S] spent time with a close friend\nY3C13 — [LifeEvent-Promotion-Up-S] Their name came up in a good way at the Art Walk Cafe staff meeting.\nY3C13 — [Education-Openness-Up-S] reflected on personal growth and understanding\nY3C13 — [Civic Perception-Sociability-Down-S] saw the sign-up sheet for the recreation center clean-up and walked past it a second time\nY3C13 — [Personal-Warmth-Down-S] decided a friend's apology was not enough and said so\nY3C13 — [Neighborhood-Sociability-Down-S] read the invitation, pictured the small talk, and let the date go by\nY3C14 — [Strain] the third late night this week, and the ceiling again at four\nY3C14 — [Household-Composure-Up-S] felt the steady pace of the block from inside\nY3C14 — [Personal-Composure-Up-S] realized they're becoming more like an older relative — and didn't mind"
+ },
+ "page": [
+  {
+   "createdAt": "2026-10-19T18:15:34.276Z",
+   "type": "reflection",
+   "customId": "cp-POP-00256-c112-PRESS",
+   "content": "Things have picked up some, sure. The lunch rush gets longer, and the coffee machine doesn't stop. But I'm in the back, elbow-deep in suds. I see the plates coming in, not the balance sheets. The bigger places, they've got their own rhythm, their own crowds. I just keep up with the dishes. It's a good job, steady. It pays the bills, and that's what matters."
+  },
+  {
+   "createdAt": "2026-10-28T18:20:28.340Z",
+   "type": "reflection",
+   "customId": "cp-POP-00256-c113-PRESS",
+   "content": "I've been playing to climb — a place of my own first. The last stretch threw a money week that mattered. Now I'm renting a place on Piedmont Ave."
+  }
+ ],
+ "readError": null
+}

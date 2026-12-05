@@ -1,0 +1,35 @@
+{
+ "popid": "POP-01054",
+ "name": "Delia Vargas-Ruiz",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Transit Hub D3 Intake Liaison",
+  "Neighborhood": "San Antonio",
+  "OrginCity": "Oakland",
+  "BirthYear": "2008",
+  "ageAt2042": 34,
+  "Gender": "female",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "1",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00096",
+  "employerName": "Fruitvale Transit Hub Authority",
+  "CitizenBio": "D3 intake liaison for the Fruitvale Transit Hub CBA, connecting district residents to pre-apprenticeship prep.",
+  "LifeHistory": "[Compressed: 8 entries | ? → ? | Dominant:Civic,Daily,Civic Perception | Archetype:Drifter | AsOf:c118]\nY3C4 — [Sports] wore the cap to work and got three nods before the first coffee\nY3C4 — [Holiday] the holiday season brings warmth to the city, with Hanukkah lights twinkling in windows and festive gatherings filling the air.\nY3C4 — [Lifestyle] listened to a style of music they'd always skipped, twice\nY3C5 — [Civic Perception] took the long way home just to check the Baylight fence line's progress\nY3C5 — [PrevEvening] heard about Lake Merritt Lantern Parade over in Lake Merritt last night\nY3C5 — [PrevEvening] caught a conversation about comfort-TV marathon everyone's watching\nY3C6 — [Lifestyle] spent too long in a bookstore aisle they'd never stopped at\nY3C6 — [Background] had a quiet moment at home\nY3C7 — [Personal] kept a small promise to themselves nobody else knew about\nY3C7 — [Civic Perception] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C7 — [PrevEvening] overheard someone saw Warriors Alumni Thompson at Da Dough in Temescal last night\nY3C7 — [Daily] caught the talk going around about the teacher highlight\nY3C9 — [Neighborhood-Outabout-Up-S] stepped over a puddle reflecting the Tribune Tower neon and thought about taking a picture\nY3C10 — [Sports-Win] picked a favorite Oak before the team had even settled its rotation\nY3C12 — [Civic Perception-Openness-Down-S] read the flyer about the Fruitvale Transit Hub delays and shook their head at the timeline\nY3C13 — [PrevEvening-Composure-Down-S] noticed neighbors being more watchful today\nY3C13 — [Personal-Warmth-Down-S] watched a kid try the same trick twenty times and was annoyed, briefly, by the hope in it\nY3C13 — [Civic Perception-Openness-Up-S] counted cranes on the skyline from the bus stop and got a different number than yesterday\nY3C14 — [CivicRole-Down-S] An elder in San Antonio said they remember when officials knocked on doors, and asked when that stopped.\nY3C14 — [Neighborhood-Sociability-Up-M] ran into Elena Soria Dominguez at Panadería La Doce and ended up staying"
+ },
+ "page": [
+  {
+   "createdAt": "2026-09-22T18:17:15.038Z",
+   "type": "reflection",
+   "customId": "cp-POP-01054-c108-PRESS",
+   "content": "Working at the transit hub, I hear people talk about the response times, but honestly, most folks around here just keep their heads down and go about their day. The numbers are what they are."
+  }
+ ],
+ "readError": null
+}

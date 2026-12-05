@@ -1,0 +1,35 @@
+{
+ "popid": "POP-01128",
+ "name": "Liliana Salazar",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "EV mechanic",
+  "Neighborhood": "Glenview",
+  "OrginCity": "",
+  "BirthYear": "1968",
+  "ageAt2042": 74,
+  "Gender": "female",
+  "MaritalStatus": "single",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": null,
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "Arrived in Glenview with the Cycle 109 migration wave — one of the households that filled the neighborhood's empty streets. Migration wave: settled Glenview under the citizen floor. Cycle marked by heightened city movement. Positive public sentiment supported emergence. Playoff energy increased neighborhood activity. \nY3C6 — [PrevEvening] heard Jack London was packed last night\nY3C6 — [Daily] caught the talk going around about the art installation mishap\nY3C6 — [Civic Perception] saw an Oakland Alternative Response Initiative team de-escalate a situation quietly on the corner near a quiet side street\nY3C6 — [Sports] heard the block erupt through an open window when the final out landed\nY3C7 — [Neighborhood] walked past a storefront that never reopened in Glenview\nY3C7 — [Daily] put on their good suit for the Sunday service because some traditions still matter\nY3C8 — [Civic Perception-Composure-Up-S] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C8 — [Daily-Family-Up-S] cooked an old family recipe from memory, mostly getting it right\nY3C9 — [Personal-Warmth-Up-S] thought about an old friend on the walk home\nY3C9 — [Personal-Composure-Up-S] realized they're becoming more like an older relative — and didn't mind\nY3C9 — [Neighborhood-Composure-Up-S] watched the fog roll over the port cranes from their front window\nY3C9 — [Undocked-Audience] argued at the bar that Eric Taveras only leads because nobody has flown a real contract yet\nY3C10 — [Civic Perception-Composure-Up-S] heard someone at the cafe complain about the Baylight District noise and bit their tongue\nY3C11 — [Neighborhood-Outabout-Down-S] felt the block's quiet settle in\nY3C11 — [Micro-Event-Composure-Up-S] caught the coffee order coming out of their mouth before deciding to order it\nY3C11 — [Civic Perception-Warmth-Up-S] helped a neighbor navigate the West Oakland Stabilization Fund portal because the interface was confusing\nY3C12 — [Neighborhood-Outabout-Up-S] watched the morning shuttles roll along the waterfront into the Baylight District and timed their own walk to beat them\nY3C13 — [PrevEvening-Outabout-Up-S] still feeling the energy from last night's city buzz\nY3C13 — [Neighborhood-Outabout-Down-S] has watched Slopeview Hardware go quiet lately\nY3C13 — [Civic Perception-Composure-Up-S] saw an Oakland Alternative Response Initiative team de-escalate a situation quietly on the corner\nY3C13 — [Neighborhood-Outabout-Down-S] watched the third storefront this year paper over its windows\nY3C14 — [Neighborhood-Outabout-Down-S] has watched Slopeview Hardware go quiet lately\nY3C14 — [Civic Perception-Composure-Down-S] recognized the OARI van idling outside the corner store and knew better than to ask who they were waiting for\nY3C14 — [Neighborhood-Outabout-Down-S] heard Slopeview Hardware let some staff go\nY3C14 — [Neighborhood-Sociability-Down-S] heard the laughter next door through the wall and turned the television up"
+ },
+ "page": [
+  {
+   "createdAt": "2026-10-28T18:16:32.485Z",
+   "type": "reflection",
+   "customId": "cp-POP-01128-c113-PRESS",
+   "content": "I've seen the news about Chinatown, and to be honest, it doesn't surprise me. I've watched the fog roll over the port cranes from my front window, and it's made me think about how some parts of Oakland are changing while others seem stuck. I don't know what's going on with Chinatown, but it feels like it's been on a downward slide for a while. I haven't been there recently, but I've heard things from friends. It's a shame, really."
+  }
+ ],
+ "readError": null
+}

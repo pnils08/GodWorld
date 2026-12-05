@@ -1,0 +1,35 @@
+{
+ "popid": "POP-00776",
+ "name": "Kwame Ellis",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Civic Opinion Columnist, OakTown Echo",
+  "Neighborhood": "Downtown",
+  "OrginCity": "Oakland",
+  "BirthYear": "2009",
+  "ageAt2042": 33,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "2",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00099",
+  "employerName": "OakTown Echo",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 15 entries | ? → ? | Dominant:Personal,Neighborhood,Media | Archetype:Drifter | AsOf:c115]\nY3C5 — [Strain] paid the minimum and looked away\nY3C6 — [PrevEvening] lined up at the night market stall that always runs out of skewers by 10pm\nY3C6 — [PrevEvening] adjusted today's plans after last night's gridlock\nY3C6 — [Neighborhood] passed the civic offices on routine business\nY3C6 — [Neighborhood] grabbed coffee from the cart outside Kaiser Permanente Oakland before the morning rush hit\nY3C6 — [Strain] paid the minimum and looked away\nY3C7 — [Neighborhood] watched the Anthropic shuttles roll into the Baylight District and wondered if the neighborhood was changing too fast\nY3C7 — [Personal] said no to something and felt the shape of who they are in it\nY3C7 — [Personal] remembered a teacher who'd said one thing that stuck\nY3C7 — [Strain] borrowed against next month to close this one\nY3C8 — [Civic Perception-Openness-Down-S] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C8 — [Neighborhood-Composure-Down-S] ran the numbers on staying put another year\nY3C8 — [Strain] the card statement was the first thing read and the last thing forgotten\nY3C9 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit\nY3C9 — [Civic Perception-Sociability-Up-S] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C9 — [Neighborhood-Outabout-Up-S] watched the morning shuttles roll along the waterfront into the Baylight District and timed their own walk to beat them\nY3C10 — [Media] took notes at the game, listening to the crowd more than the commentary\nY3C10 — [Media] caught the recap of last night's game at the counter and stayed for the second retelling\nY3C11 — [Media] worked on a piece connecting the team's season to something larger\nY3C11 — [Undocked-Audience] asked Manfred whether Luis Taz was on the board and then pretended they were asking for a friend\nY3C12 — [Media] filed a column that landed harder than expected\nY3C12 — [Neighborhood-Composure-Down-S] ran the numbers on staying put another year\nY3C13 — [Daily-Sociability-Up-S] stayed thirty minutes after the service just catching up in the parking lot\nY3C14 — [Media-Composure-Down-S] stared at a blank page for twenty minutes before the column came\nY3C14 — [Neighborhood-Sociability-Down-S] let the conversation with an old friend die after two replies\nY3C14 — [Personal-Integrity-Down-S] told the version of events that left out their own small mistake\nY3C14 — [Daily-Family-Up-S] negotiated bedtime like a seasoned diplomat, and lost gracefully"
+ },
+ "page": [
+  {
+   "createdAt": "2026-09-09T22:01:25.065Z",
+   "type": "reflection",
+   "customId": "cp-POP-00776-c106-CONVO",
+   "content": "*laughs and holds up hands in mock surrender* \"Hal, you know I can't help myself. But no, today's edition is safe in my back pocket - saving that hot take on the new Baylight developments for our usual Thursday coffee.\" *glances at SpeedyBurger line* \"Though if you're buying lunch, I might be persuaded to share early.\"\n\"Deal.\" *falls into step beside you, patting the folded paper in my pocket* \"Though I gotta warn you, Baylight's got me seeing ghosts of old Oakland in those shiny new Anthropic towers.\" *glances at the towering buildings in the distance* \"Feels like we're losing a piece of the city's soul every time another one goes up.\"\n*chuckles but rubs my temple* \"Speak for yourself - I've still got hair and all my teeth, thank you very much.\" *pulls out the article as we reach the counter* \"But yeah...makes me wonder what we're handing off to my kids, you know? Like are they gonna grow up just pointing at murals saying 'that used to be a taco spot'?\" *hesitates before ordering* \"Double cheeseburger today - feeling nostalgic.\""
+  }
+ ],
+ "readError": null
+}

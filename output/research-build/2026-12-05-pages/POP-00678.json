@@ -1,0 +1,51 @@
+{
+ "popid": "POP-00678",
+ "name": "Celo Patel",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Container Yard Supervisor",
+  "Neighborhood": "Jack London",
+  "OrginCity": "",
+  "BirthYear": "1984",
+  "ageAt2042": 58,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "1",
+  "ChildrenIds": [
+   "POP-01007"
+  ],
+  "childrenNames": [
+   "Mei Patel"
+  ],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00012",
+  "employerName": "Port of Oakland",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 17 entries | ? → ? | Dominant:Neighborhood,Work,Sports | Archetype:Anchor | Mods:steady,family-minded | AsOf:c116]\nY3C6 — [PrevEvening] left the playoff watch party with hoarse vocals and sticky shoes\nY3C6 — [FirstFriday] checked out First Friday galleries\nY3C7 — [Undocked-Audience] the kids knew Walker's name before they knew the mayor's\nY3C7 — [PrevEvening] stood by the bar at a patio by the estuary, nodding along to the DJ’s set\nY3C8 — [Civic Perception-Sociability-Up-S] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C8 — [Neighborhood-Outabout-Up-S] noticed another new spot opening up in Jack London\nY3C8 — [Background-Warmth-Up-S] brought home a new plant and picked its spot carefully\nY3C9 — [Neighborhood-Outabout-Up-S] enjoyed the district's evening atmosphere\nY3C9 — [Neighborhood-Composure-Down-S] compared rent notes with a neighbor over the fence in Jack London\nY3C9 — [Neighborhood-Outabout-Up-S] felt a lift at Blue Lantern Bar after the win\nY3C9 — [Daily-Sociability-Up-S] stayed thirty minutes after the service just catching up in the parking lot near a bar patio\nY3C9 — [Money] the last debt cleared — the ledger finally reads clean\nY3C10 — [FirstFriday-Sociability-Up-S] checked out First Friday galleries\nY3C10 — [Micro-Event-Composure-Down-S] drove the whole way home without remembering a single turn\nY3C10 — [Neighborhood-Composure-Up-S] watched the ferry cut across the bay at sunset and felt lucky to live this close to the water\nY3C11 — [Civic Perception-Composure-Up-S] saw an Oakland Alternative Response Initiative team de-escalate a situation quietly on the corner\nY3C11 — [Neighborhood-Outabout-Up-S] felt a lift at Blue Lantern Bar after the win\nY3C12 — [Neighborhood-Composure-Down-S] compared rent notes with a neighbor over the fence in Jack London\nY3C12 — [Neighborhood-Outabout-Up-S] noticed the new streetlights went in before anyone had to ask\nY3C12 — [Sports-Fandom-Up-S] the crack of a bat echoes from a nearby screen, drawing a small crowd of pedestrians to pause\nY3C13 — [Civic Perception-Openness-Down-S] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C14 — [Daily-Fandom-Up-M] took Elena Vásquez to the game and explained the infield fly rule twice\nY3C14 — [Daily-Fandom-Up-M] took Xing Patel to the game and explained the infield fly rule twice\nY3C14 — [PrevEvening-Outabout-Up-S] stood by the bar at Warehouse Nine Brewing, nodding along to the DJ’s set\nY3C14 — [Neighborhood-Outabout-Down-S] grumbled about the neighborhood over coffee\nY3C14 — [Daily-Family-Up-M] walked Mei Patel to school and waited at the gate until the bell"
+ },
+ "page": [
+  {
+   "createdAt": "2026-11-16T23:00:29.707Z",
+   "type": "reflection",
+   "customId": "cp-POP-00678-c116-CONVO-mon",
+   "content": "Yeah, they got on it fast. That crew worked through the night, had it patched before the morning commute even started. Reminds me of how the city used to drag its feet on stuff like that.\nFunny you mention that. I was just talking to a buddy at the yard—everyone's got the same question on their minds. Even with the championship fresh, you can feel the nerves about whether Mark sticks around or heads south.\nThat's the thing, isn't it? We've seen players come and go, but Mark's different. He's got roots here deeper than the BART tracks. When he walked into the Little Leaguers' practice last month, just to watch, you'd think he was their uncle. That kind of connection doesn't just transfer to another uniform."
+  },
+  {
+   "createdAt": "2026-11-28T15:15:55.957Z",
+   "type": "reflection",
+   "customId": "cp-POP-00678-c117-PRESS-sat-hmcnlm",
+   "content": "Well, Ines, I appreciate you askin’. You know, from my spot at the yard, I see a lot of fellas come and go. But Mark, he’s different. When he first came up, he’d be down here at the oyster bar with his old man, just talking shop with the dockworkers, not putting on airs. That’s a root, right there. He knows this town ain’t just a backdrop; it’s got a pulse. His mama still lives over by Lake Merritt, and I know for a fact he comes back to walk that dog of hers every time he’s in town. That’s the kind of thing you can’t buy.\n\nAnd what do I say to my guys on shift? I tell them the same thing I tell myself: you don’t walk away from a place that patched the potholes before you even had to ask, and you don’t walk away from a city that cheers your name on a Tuesday night in September. He’s got a ring now. But a ring gets heavy if you don’t have a hometown to hang it on.\n\nSo yeah, I hope he stays. From the yard, I see the cranes and the container stacks, but I also see the lights of the new stadium. That’s his field. That’s his town. He’d be a fool to leave it. And Mark ain’t no fool."
+  },
+  {
+   "createdAt": "2026-12-04T19:15:45.188Z",
+   "type": "reflection",
+   "customId": "cp-POP-00678-c118-PRESS-fri-nbfcek",
+   "content": "Ah, that night at Warehouse Nine—yeah, I remember it. I wasn't there for the DJ, honestly. I mean, I like a good beat as much as the next guy, but I was there because it was game night, and I wanted to catch the tail end of the A's game before heading home. My daughter Mei was with my wife, so I had a free pass, you know? Figured I'd grab a pint, stand by the bar, and just soak it in.\n\nThe DJ set was fine—nothing against it—but the real energy was the crowd. Everyone had their eyes on those screens, groaning or cheering together. Even the folks who weren't hardcore into baseball were caught up in it. It felt like the whole neighborhood was pulling for the same thing. That's what got me, to be honest. It's not just the game; it's the feeling that we're all in it together, even for a few hours. Made me forget about the port slowdown and the rent talk for a bit. Just... people being people, sharing a moment. I needed that."
+  }
+ ],
+ "readError": null
+}

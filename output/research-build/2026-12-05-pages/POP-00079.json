@@ -1,0 +1,35 @@
+{
+ "popid": "POP-00079",
+ "name": "Frank Reyna",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Right Fielder, Oakland A's",
+  "Neighborhood": "Lake Merritt",
+  "OrginCity": "Pennsylvania",
+  "BirthYear": "2020",
+  "ageAt2042": 22,
+  "Gender": "male",
+  "MaritalStatus": "single",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00005",
+  "employerName": "Oakland Athletics",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 15 entries | ? → ? | Dominant:Personal,Strain,Daily | Archetype:Drifter | Mods:a real fan | AsOf:c117]\nY3C7 — [Sports] got asked about the club at a family dinner\nY3C7 — [Education] read the syllabus twice and the assigned reading once\nY3C7 — [Personal] found a quiet minute at the lakeside path and still riding the high from last night's win\nY3C7 — [Strain] paid the minimum and looked away\nY3C8 — [Neighborhood-Composure-Up-S] dodged the running groups circling the lake and found a quiet bench near the pergola\nY3C8 — [Strain] borrowed against next month to close this one\nY3C9 — [Sports-Sociability-Up-S] heard their name come up on the radio on the drive in\nY3C9 — [Media] read the Tribune's front page twice — once for the news, once to see who was in it\nY3C9 — [Faith] stopped by a community program run out of Lakeshore Unitarian Universalist Fellowship\nY3C9 — [Faith] joined the congregation at Lakeshore Unitarian Universalist Fellowship\nY3C10 — [Civic Perception-Openness-Up-S] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence\nY3C10 — [Daily-Warmth-Up-S] retold an old family story and caught a detail they'd never noticed\nY3C10 — [Civic Perception-Sociability-Up-S] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C11 — [Civic Perception-Openness-Up-S] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence\nY3C11 — [Faith] the scent of incense drifts from the temple doors left ajar\nY3C11 — [Personal-Warmth-Up-S] heard a kid explain something to a parent with total authority and grinned\nY3C12 — [PrevEvening-Sociability-Up-S] avoided Uptown after hearing about last night's crowds\nY3C12 — [Civic Perception-Openness-Up-S] attended a community feedback session for the Fruitvale Transit Hub Phase II and actually felt heard\nY3C13 — [Media-Sociability-Up-S] caught the recap of last night's game at the counter and stayed for the second retelling\nY3C13 — [Lifestyle-Openness-Down-S] told their sister the book club pick would disappoint and named an author they already liked\nY3C14 — [Civic Perception-Openness-Down-S] walked past the renderings for the Temescal Community Health Center and decided it would never look like that\nY3C14 — [Daily-Warmth-Down-S] sorted the donation bags and judged, privately, what people had seen fit to give\nY3C14 — [Neighborhood-Warmth-Up-M] stopped by Rayon Dart's place and stayed longer than planned"
+ },
+ "page": [
+  {
+   "createdAt": "2026-10-28T18:19:19.383Z",
+   "type": "reflection",
+   "customId": "cp-POP-00079-c113-PRESS",
+   "content": "I'm one of the guys fighting for a spot, to be honest. It's tough seeing five outfielders for three positions. I know I'm a power hitter and have shown I can succeed at this level, but it's a grind. I've been around the block with Rayon Dart, and we talk about stuff like this. He's seen it before. I just need to stay focused and keep doing what I'm doing.\n\n---\n\nHonestly, I don't think about separating myself from Desmond or JR. I think about what I bring that they don't. They've both proven they belong, no question. But I'm a power bat, and in this ballpark, that plays. I've shown I can do it at this level. The way I see it, the decision isn't about who's better — it's about what the lineup needs. And I'm going to make sure that answer is me."
+  }
+ ],
+ "readError": null
+}

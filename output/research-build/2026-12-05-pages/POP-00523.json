@@ -1,0 +1,39 @@
+{
+ "popid": "POP-00523",
+ "name": "Serg Cerrano",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Mover",
+  "Neighborhood": "Fruitvale",
+  "OrginCity": "",
+  "BirthYear": "2008",
+  "ageAt2042": 34,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "2",
+  "ChildrenIds": [
+   "POP-01250"
+  ],
+  "childrenNames": [
+   "Ravi Cerrano"
+  ],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "UNTRACKED",
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 7 entries | 2026-06-20 23:35 → 2026-06-20 23:35 | Dominant:Daily,Sports,Faith | Archetype:Striver | Mods:driven | AsOf:c116]\nY3C2 — [Daily] played a relative's voicemail twice before saving it again\nY3C2 — [Lifestyle] started a small project with no deadline and no reason\nY3C5 — [Neighborhood] appreciated the neighborhood's cultural vibrancy\nY3C6 — [Civic Perception] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence near a taqueria patio\nY3C7 — [Daily] made a quick stop at a market near the tracks\nY3C7 — [Civic Perception] attended a community feedback session for the Fruitvale Transit Hub Phase II and actually felt heard\nY3C8 — [Neighborhood-Outabout-Up-S] watched the morning shuttles roll along the waterfront into the Baylight District and timed their own walk to beat them\nY3C8 — [Civic Perception-Openness-Up-S] attended a community feedback session for the Fruitvale Transit Hub Phase II and actually felt heard\nY3C9 — [Civic Perception-Openness-Down-S] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C9 — [Neighborhood-Composure-Down-S] compared rent notes with a neighbor over the fence in Fruitvale\nY3C9 — [Daily-Family-Up-S] caught their partner humming the song they'd had stuck all day near Fruitvale BART area\nY3C9 — [Personal-Composure-Up-S] found a quiet minute at a corner market and felt the season starting to turn\nY3C10 — [Career] handled ordinary work responsibilities without incident\nY3C10 — [Civic Perception-Openness-Up-S] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence\nY3C10 — [Civic Perception-Warmth-Up-S] helped a neighbor navigate the West Oakland Stabilization Fund portal because the interface was confusing\nY3C11 — [Personal-Warmth-Up-S] watched a couple argue quietly over groceries and rooted for them anyway\nY3C12 — [Neighborhood-Outabout-Up-S] felt quietly lucky to call Fruitvale home\nY3C12 — [Personal-Openness-Up-S] watched an old man feed pigeons like a ritual and wondered what theirs was\nY3C12 — [Daily-Sociability-Up-S] stayed thirty minutes after the service just catching up in the parking lot\nY3C12 — [Sports-Fandom-Up-S] argued A's loyalty versus Oaks curiosity over dinner and lost to both\nC117 — [Birth] welcomed a new child into their family\nY3C13 — [Neighborhood-Sociability-Down-S] set the table for one though their sister had said she might stop by\nY3C13 — [Daily-Drive-Up-S] felt the city's pace pulling them forward\nY3C13 — [Lifestyle-Openness-Down-S] walked by the new place on the corner and decided from the sidewalk it wasn't for them near a taqueria patio\nY3C13 — [Neighborhood-Composure-Down-S] ran the numbers on staying put another year\nY3C14 — [Daily-Warmth-Up-S] organized the clothing drive donations and recognized a coat they had donated two years ago"
+ },
+ "page": [
+  {
+   "createdAt": "2026-11-23T19:17:55.308Z",
+   "type": "reflection",
+   "customId": "cp-POP-00523-c117-PRESS-mon-aaiidc",
+   "content": "After welcoming my new child, I felt the city's pace pulling me forward. Life's been busy, and I've been close to family a lot lately."
+  }
+ ],
+ "readError": null
+}

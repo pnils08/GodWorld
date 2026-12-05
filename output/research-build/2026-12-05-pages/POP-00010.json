@@ -1,0 +1,47 @@
+{
+ "popid": "POP-00010",
+ "name": "Dana Reeve",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Lead Journalist",
+  "Neighborhood": "Chinatown",
+  "OrginCity": "Oakland",
+  "BirthYear": "2001",
+  "ageAt2042": 41,
+  "Gender": "female",
+  "MaritalStatus": "divorced",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00018",
+  "employerName": "Bay Tribune",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 13 entries | ? → ? | Dominant:Neighborhood,Holiday,Lifestyle | Archetype:Connector | Mods:outgoing | AsOf:c117]\nY3C6 — [Neighborhood] walked the perimeter of the Coliseum District Development and tried to picture what it would look like in five years\nY3C6 — [Personal] found a quiet minute at a family-run counter and let the week's noise settle\nY3C7 — [Personal] thought about whether the work still matters the way it used to\nY3C7 — [Civic Perception] heard someone at the cafe complain about the Baylight District noise and bit their tongue\nY3C7 — [Neighborhood] noticed another new spot opening up in Chinatown\nY3C8 — [Media] fact-checked a tip that turned out to be half-true\nY3C8 — [Civic Perception-Openness-Up-S] counted cranes on the skyline from the bus stop and got a different number than yesterday\nY3C8 — [Sports-Win] memorized the starting rotation for the Oaks and tested themselves on the BART ride home\nY3C9 — [PrevEvening-Outabout-Up-S] the bartender wipes down the counter between rounds of A's highlights\nY3C9 — [Personal-Composure-Down-S] wondered if a decision from years back had been the right one\nY3C9 — [Civic Perception-Composure-Up-S] braced for the sound of pile drivers and realized they had already started tuning it out\nY3C9 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit\nY3C11 — [Civic Perception-Openness-Down-S] read the flyer about the Fruitvale Transit Hub delays and shook their head at the timeline\nY3C11 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit near a herb shop\nY3C12 — [Civic Perception-Openness-Up-S] attended a community feedback session for the Fruitvale Transit Hub Phase II and actually felt heard\nY3C12 — [Micro-Event-Composure-Up-S] realized the same seven meals had rotated for a month, and shrugged\nY3C12 — [Neighborhood-Sociability-Up-S] a flyer for a seniors lunch program flutters on a community bulletin board near a small bakery line\nY3C13 — [Civic Perception-Openness-Down-S] read the flyer about the Fruitvale Transit Hub delays and shook their head at the timeline\nY3C13 — [Daily-Family-Up-S] wrote half a letter to family, then decided to call instead\nY3C13 — [Personal-Composure-Up-S] caught their reflection in a shop window and stood a little straighter\nY3C14 — [Neighborhood-Warmth-Up-M] checked in on Wei Thomas at home and left a covered dish\nY3C14 — [Neighborhood-Composure-Down-S] noticed a familiar face missing from the morning routine\nY3C14 — [Daily-Drive-Up-M] stayed after school with Wei Thomas to finish the project due in the morning\nY3C14 — [Neighborhood-Sociability-Up-M] ran into Quynh Abebe at Lantern Pharmacy and ended up staying\nY3C14 — [Daily-Family-Up-M] played catch with Tanya Cruz until it got too dark to see the ball"
+ },
+ "page": [
+  {
+   "createdAt": "2026-08-01T08:03:29.999Z",
+   "type": "reflection",
+   "customId": "cp-POP-00010-c102-PRESS",
+   "content": "Business Ticker"
+  },
+  {
+   "createdAt": "2026-08-01T08:42:00.648Z",
+   "type": "reflection",
+   "customId": "cp-POP-00010-c102-deskwork-smoke-s347",
+   "content": "Working note (S347 wiring smoke): the Fruitvale transit-economics thread has legs — follow the vendor relocations next wake."
+  },
+  {
+   "createdAt": "2026-08-17T18:15:50.743Z",
+   "type": "reflection",
+   "customId": "cp-POP-00010-c103-PRESS",
+   "content": "To me, the civic gap in the city means that there's a disconnect between the community and the initiatives that are supposed to be serving us, and I think the Tribune should ask next what's causing this gap and how we can work together to close it.\n\n---\n\nI think the civic gap in our city means that there's a disconnect between the people and the initiatives that are supposed to be helping us, and I believe the Tribune should ask next what's being done to address this gap and bring our community closer together.\n\n---\n\nTo me, the civic gap in the city means there's a disconnect between what the community needs and what's being addressed, and I think the Tribune should ask next how this gap is affecting the daily lives of residents like those in my neighborhood, Chinatown.\n\n---\n\nTo me, a civic gap in the city means that there's a disconnect between the community's needs and the initiatives that are supposed to be serving us, and I think the Tribune should ask next what's causing this gap and how we can work together to close it."
+  }
+ ],
+ "readError": null
+}

@@ -1,0 +1,41 @@
+{
+ "popid": "POP-00796",
+ "name": "Dank Abara",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Waiter",
+  "Neighborhood": "San Antonio",
+  "OrginCity": "Oakland",
+  "BirthYear": "2000",
+  "ageAt2042": 42,
+  "Gender": "male",
+  "MaritalStatus": "single",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "UNTRACKED",
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 15 entries | ? → ? | Dominant:Civic Perception,Neighborhood,Money | Archetype:Drifter | AsOf:c116]\nY3C5 — [Daily] felt uplifted by the city mood\nY3C6 — [Sports] a group of fans huddle under an awning debating last night's game, their voices rising above the sound of rain hitting the pavement\nY3C7 — [Civic Perception] helped a neighbor navigate the West Oakland Stabilization Fund portal because the interface was confusing\nY3C7 — [Neighborhood] watched the Anthropic shuttles roll into the Baylight District and wondered if the neighborhood was changing too fast near a bus stop before dawn\nY3C7 — [Daily] heard the block was turning over faster than it used to\nY3C7 — [Daily] cooked an old family recipe from memory, mostly getting it right\nY3C8 — [Sports-Win] memorized the starting rotation for the Oaks and tested themselves on the BART ride home\nY3C8 — [Civic Perception-Openness-Up-S] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence\nY3C9 — [Civic Perception-Warmth-Up-S] helped a neighbor navigate the West Oakland Stabilization Fund portal because the interface was confusing\nY3C9 — [Civic Perception-Sociability-Up-S] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C9 — [Neighborhood-Composure-Up-S] dodged the running groups circling the lake and found a quiet bench near the pergola\nY3C9 — [Civic Perception-Openness-Up-S] counted cranes on the skyline from the bus stop and got a different number than yesterday near a bus stop before dawn\nY3C10 — [Personal-Openness-Up-S] saw a stranger laugh at their phone and invented the joke all the way home\nY3C11 — [Sports-Win] checked the Civis Systems Field livestream just to see if the grass had been laid down yet\nY3C11 — [Sports-Win] debated what an expansion team owes its city and decided: everything\nY3C11 — [Daily-Drive-Up-S] handled responsibilities that didn't make the news\nY3C11 — [Personal-Integrity-Up-S] said no to something and felt the shape of who they are in it\nY3C12 — [PrevEvening-Outabout-Down-S] sensed the after-effects of a busy night in the city\nY3C12 — [Civic Perception-Openness-Down-S] read the flyer about the Fruitvale Transit Hub delays and shook their head at the timeline\nY3C12 — [Media] saved the Tribune clipping with their neighborhood in it — the good one near a bus stop before dawn\nY3C13 — [Neighborhood-Outabout-Up-S] shrugged off the grumbling about San Antonio and got on with the week near a corner market\nY3C13 — [Civic Perception-Warmth-Down-S] watched a neighbor fight the Stabilization Fund portal on a phone and kept what they knew to themselves near a bus stop before dawn\nY3C14 — [Civic Perception-Openness-Down-S] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C14 — [Civic Perception-Composure-Up-S] heard someone at the cafe complain about the Baylight District noise and bit their tongue\nY3C14 — [Neighborhood-Family-Up-S] passed parents dropping kids at Early Shift Childcare before the morning shift"
+ },
+ "page": [
+  {
+   "createdAt": "2026-09-22T18:17:02.283Z",
+   "type": "reflection",
+   "customId": "cp-POP-00796-c108-PRESS",
+   "content": "I’ve heard San Antonio has more incidents than other neighborhoods, and Lake Merritt’s response times are slow, but I don’t know the specifics. It’s just something people talk about around here.\n\n---\n\nI've noticed that Marin Tao's rising fame seems to be getting a lot of attention in Oakland, and as a waiter, I've heard people talking about it around San Antonio."
+  },
+  {
+   "createdAt": "2026-11-11T19:20:48.875Z",
+   "type": "reflection",
+   "customId": "cp-POP-00796-c115-PRESS-wed-nnpgbm",
+   "content": "I've heard people talking about KONO neighborhood decay, and to be honest, it's something that's on my mind. As a waiter, I see a lot of new faces coming into San Antonio, and it feels like the neighborhood is changing. I've heard some folks say that KONO is struggling, but I don't really know the specifics. I just know that around here, people are talking about it."
+  }
+ ],
+ "readError": null
+}

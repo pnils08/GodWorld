@@ -1,0 +1,39 @@
+{
+ "popid": "POP-00977",
+ "name": "Mai Tse",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "student",
+  "Neighborhood": "Chinatown",
+  "OrginCity": "",
+  "BirthYear": "2033",
+  "ageAt2042": 9,
+  "Gender": "female",
+  "MaritalStatus": "youth",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [
+   "POP-00738"
+  ],
+  "parentNames": [
+   "Vivian Tse"
+  ],
+  "EmployerBizId": null,
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 9 entries | ? → ? | Dominant:Daily,Personal,Compressed | Archetype:Drifter | AsOf:c116]\nY2C51 — [Neighborhood] navigated the stroller traffic on College Avenue and silently judged the parking jobs\nY2C51 — [Personal] watched someone repair a fence for an hour and wondered when they last finished anything\nY2C51 — [Media] disagreed with a Tribune column out loud to an empty kitchen\nY2C51 — [Lifestyle] looked up how something works and came away more amazed, not less near a herb shop\nY2C52 — [Neighborhood] stepped over a puddle reflecting the Tribune Tower neon and thought about taking a picture\nY3C1 — [Neighborhood] stepped over a puddle reflecting the Tribune Tower neon and thought about taking a picture\nY3C2 — [Cultural] found the hidden chords on a borrowed ukulele and would not put it down\nY3C3 — [Community] found the after-school room open late and a grown-up who remembered their name\nY3C5 — [Education] turned the walk home from school into an expedition\nY3C6 — [Civic] picked up litter along the creek trail with the class and counted every piece\nY3C6 — [ConnectionWithdrawn] had not really talked to Hal Richmond in a while\nY3C7 — [Community] got walked to school by a neighbor when the morning went sideways\nY3C8 — [Cultural] sang the school-concert song in the shower until the house knew it too\nY3C9 — [Community] started a club at recess with two members and a constitution\nY3C9 — [ConnectionWithdrawn] had not really talked to Eshe Norwood in a while\nY3C9 — [ConnectionMaintained] picked things back up with Hal Richmond\nY3C10 — [Team-Composure-Up-S] got picked first for once and pretended not to notice\nY3C11 — [Education] read ahead in the chapter book and had to sit on the ending all week\nY3C12 — [Education] turned the walk home from school into an expedition\nY3C12 — [ConnectionMaintained] picked things back up with Eshe Norwood\nY3C14 — [Community-Sociability-Up-S] joined the chess table at lunch and lost to the same kid four times, gladly"
+ },
+ "page": [
+  {
+   "createdAt": "2026-10-12T18:16:48.286Z",
+   "type": "reflection",
+   "customId": "cp-POP-00977-c111-PRESS",
+   "content": "I see the clinic lines every morning when I walk to school. Mostly, it's older people who go in, and sometimes parents with little kids. I don't see many people my age there. Some people wait for a while, but others just look at the line and walk away. I don't know why they leave—maybe it's too long, or they don't think they need it."
+  }
+ ],
+ "readError": null
+}

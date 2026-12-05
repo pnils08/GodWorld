@@ -1,0 +1,35 @@
+{
+ "popid": "POP-00806",
+ "name": "Nakia Pena",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Independent Bookstore Owner",
+  "Neighborhood": "Temescal",
+  "OrginCity": "Oakland",
+  "BirthYear": "1987",
+  "ageAt2042": 55,
+  "Gender": "female",
+  "MaritalStatus": "divorced",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "1",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "SELF_EMPLOYED",
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 11 entries | ? → ? | Dominant:Daily,PrevEvening,Compressed | Archetype:Drifter | Mods:a real fan | AsOf:c116]\nY3C4 — [QoL] heard the rent talk on the block turn anxious near a small gallery\nY3C4 — [Micro-Event] caught the coffee order coming out of their mouth before deciding to order it\nY3C5 — [Civic Perception] attended a community feedback session for the Fruitvale Transit Hub Phase II and actually felt heard\nY3C5 — [Neighborhood] stepped over a puddle reflecting the Tribune Tower neon and thought about taking a picture\nY3C6 — [Personal] didn't recognize themselves in an old photograph at first glance\nY3C6 — [Personal] saw someone running for the bus make it, and felt weirdly invested\nY3C6 — [Personal] remembered a teacher who'd said one thing that stuck\nY3C6 — [Media] read the Tribune's front page twice — once for the news, once to see who was in it near a cafe near the clinics\nY3C7 — [Work] balanced the till twice and came out three dollars ahead, a mystery\nY3C7 — [Daily] handled responsibilities that didn't make the news\nY3C8 — [Friction] the for-rent signs outnumbered the welcome mats this month\nY3C8 — [Civic Perception-Composure-Up-S] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C9 — [PrevEvening-Sociability-Up-S] avoided Downtown after hearing about last night's crowds\nY3C10 — [Sports-Win] picked a favorite Oak before the team had even settled its rotation\nY3C10 — [Lifestyle-Openness-Up-S] read about something unfamiliar and kept pulling the thread\nY3C10 — [PrevEvening-Outabout-Up-S] still feeling the energy from last night's city buzz\nY3C10 — [Money] an unplanned $6800 week — savings took the hit\nY3C12 — [Civic Perception-Sociability-Up-S] painted over graffiti on the recreation center wall alongside five neighbors they barely knew near a cafe near the clinics\nY3C12 — [Civic Perception-Openness-Up-S] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence\nY3C12 — [Civic Perception-Composure-Up-S] saw an Oakland Alternative Response Initiative team de-escalate a situation quietly on the corner near a clinic waiting room\nY3C14 — [Neighborhood-Sociability-Up-S] held the door and got a whole conversation for it\nY3C14 — [Lifestyle-Openness-Up-S] spent too long in a bookstore aisle they'd never stopped at\nY3C14 — [Daily-Sociability-Up-S] drove the church van for the senior trip and listened to three hours of unfiltered neighborhood gossip"
+ },
+ "page": [
+  {
+   "createdAt": "2026-10-29T12:30:21.017Z",
+   "type": "reflection",
+   "customId": "cp-POP-00806-c113-morning",
+   "content": "Mornin'. Coffee's half brewed, and I'm already thinkin' about the till at the shop. I'm quietly hoping today's a steady one — not dead, not a rush of folks who just want to browse and leave fingerprints on the new arrivals. Dreading the rent notice that's been sittin' on my desk for three days, unopened, because I know it's gonna be tighter than I'd like. And I keep catchin' myself checkin' the A's schedule, wonderin' if Danny's got another walk-off in him tonight — that's the one thing that can actually lift my mood without costin' me a dime. Just need one small win today, you know? Something that ain't a bill or a worry."
+  }
+ ],
+ "readError": null
+}

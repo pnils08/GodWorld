@@ -1,0 +1,35 @@
+{
+ "popid": "POP-00878",
+ "name": "Quynh Le",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Line Cook",
+  "Neighborhood": "Jack London",
+  "OrginCity": "Oakland",
+  "BirthYear": "2000",
+  "ageAt2042": 42,
+  "Gender": "female",
+  "MaritalStatus": "divorced",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "1",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00044",
+  "employerName": "Harborline Grill",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 12 entries | ? → ? | Dominant:Neighborhood,Daily,Compressed | Archetype:Drifter | AsOf:c116]\nY3C3 — [Civic Perception] saw an Oakland Alternative Response Initiative team de-escalate a situation quietly on the corner\nY3C4 — [Neighborhood] enjoyed the district's evening atmosphere\nY3C4 — [Civic Perception] took the long way home just to check the Baylight fence line's progress\nY3C4 — [Reputation] said the lottery is the only honest draw in the city and then refused to explain what that meant near a ferry-adjacent corner\nY3C5 — [PrevEvening] heard folks still talking about last night's Through 3 games the A's lead the Twins 3-0. Game 1 As (6) Twins (2), Game 2 As (3) Twins (2), Game 3 As (9) Twins (6). | John Ellis struggles in a game 4 loss, while Pablo Almanzar playoff debut reads almost like his MLB debut pitching a 1 hit shutout. Game 4 As (4) Twins (9), Game 5 As (4) Twins (0). | Eric Taveras win Post Season MVP | World Series is set, A's vs Phillies. Arturo Ramos to take the mound in game 1. Offensive stars so far this playoffs; Eric Taveras, Vladimir Gonzalez, Ernesto Quintero | Coach Wilson Shepard prepares his rookies for preseaon. | The Oaks stumble in game 1 of the preseason and have yet to get a win in the era of The Oaks.\nY3C6 — [Civic Perception] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C6 — [Neighborhood] dodged the running groups circling the lake and found a quiet bench near the pergola\nY3C7 — [Neighborhood] stepped over a puddle reflecting the Tribune Tower neon and thought about taking a picture\nY3C7 — [Daily] wrote half a letter to family, then decided to call instead\nY3C8 — [Neighborhood-Outabout-Up-S] enjoyed the district's evening atmosphere\nY3C8 — [Neighborhood-Composure-Down-S] navigated around a film crew blocking the sidewalk near the waterfront and rolled their eyes\nY3C8 — [PrevEvening-Outabout-Up-S] stood by the bar at a bar patio, nodding along to the DJ’s set\nY3C10 — [Neighborhood-Sociability-Up-S] a flyer for a seniors lunch program flutters on a community bulletin board\nY3C10 — [Daily-Composure-Down-S] sat up pretending to read until the headlights swung into the driveway at 11:40\nY3C10 — [FirstFriday-Sociability-Up-S] checked out First Friday galleries near a late-night counter\nY3C11 — [Media] caught the recap of last night's game at the counter and stayed for the second retelling\nY3C11 — [PrevEvening-Outabout-Up-S] the crowd spills out of a waterfront bar after the Oaks game, laughter mixing with the clink of bottles\nY3C12 — [Daily-Composure-Up-S] felt a quiet tradeoff settle into place near a ferry-adjacent corner\nY3C12 — [Neighborhood-Sociability-Up-S] waved at the regulars on the usual route, all present and accounted for\nY3C12 — [Daily-Family-Down-S] had the argument about the dishes that was not actually about the dishes\nY3C13 — [Personal-Drive-Down-S] looked at the list of things to fix around the house and added to it\nY3C14 — [Personal-Drive-Down-S] put the book they meant to finish back on the shelf with the marker still in it"
+ },
+ "page": [
+  {
+   "createdAt": "2026-09-11T18:15:28.125Z",
+   "type": "reflection",
+   "customId": "cp-POP-00878-c106-PRESS",
+   "content": "Tomas? Yeah, he's got this energy about him—like he's always working on something bigger, even when he's just plating up orders. The podcast thing doesn't surprise me. He's the kind of guy who talks to everyone, remembers their stories. You can tell he's listening, not just waiting for his turn to speak. That's probably why it works—both the kitchen and the mic."
+  }
+ ],
+ "readError": null
+}

@@ -1,0 +1,35 @@
+{
+ "popid": "POP-00687",
+ "name": "Alexa Ward",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Licensed Plumber",
+  "Neighborhood": "West Oakland",
+  "OrginCity": "",
+  "BirthYear": "1976",
+  "ageAt2042": 66,
+  "Gender": "female",
+  "MaritalStatus": "single",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00020",
+  "employerName": "Baylight Construction Authority",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 10 entries | ? → ? | Dominant:Neighborhood,Daily,Compressed | Archetype:Caretaker | Mods:family-minded | AsOf:c116]\nY3C4 — [Civic Perception] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C4 — [Neighborhood] walked the perimeter of the Coliseum District Development and tried to picture what it would look like in five years\nY3C5 — [Neighborhood] stepped over a puddle reflecting the Tribune Tower neon and thought about taking a picture\nY3C5 — [Personal] re-read an old journal page and didn't recognize the handwriting mood\nY3C5 — [Neighborhood] navigated the stroller traffic on College Avenue and silently judged the parking jobs\nY3C6 — [Sports] stopped to watch the game replay on the bar tv, leaning against the counter\nY3C6 — [Daily] showed up to set up the chairs in the fellowship hall because if they didn't do it, no one would\nY3C6 — [Neighborhood] grabbed coffee from the cart outside Kaiser Permanente Oakland before the morning rush hit\nY3C7 — [Personal] felt quietly proud of how they handled something small\nY3C7 — [Neighborhood] overheard a stranger asking about rents on a block nobody used to ask about near a local pop-up\nY3C7 — [PrevEvening] avoided Jack London after hearing about last night's crowds\nY3C8 — [Neighborhood-Outabout-Up-S] passed by Victorian homes on the block\nY3C8 — [PrevEvening-Sociability-Up-S] heard Jack London was packed last night\nY3C8 — [PrevEvening-Sociability-Up-S] avoided Downtown after hearing about last night's crowds\nY3C10 — [Lifestyle-Openness-Up-S] spent too long in a bookstore aisle they'd never stopped at\nY3C11 — [Background-Warmth-Up-S] felt warmth from West Oakland's community connections\nY3C11 — [LifeEvent-Promotion-Down-S] A supervisor at Baylight Construction Authority corrected them in front of a customer.\nY3C11 — [Media] caught the recap of last night's game at the counter and stayed for the second retelling\nY3C11 — [Neighborhood-Composure-Down-S] noticed a familiar face missing from the morning routine\nY3C12 — [Daily-Warmth-Up-S] smelled something on the stove next door that belonged to childhood\nY3C13 — [Friction] heard the rent talk on the block turn sharp\nY3C13 — [Daily-Integrity-Up-S] put on their good suit for the Sunday service because some traditions still matter\nY3C13 — [Personal-Composure-Up-S] found a quiet minute at a campus quad and the muffled thump of a car stereo playing last summer's hit\nY3C13 — [Lifestyle-Openness-Down-S] turned down the class a friend invited them to and said they were tired"
+ },
+ "page": [
+  {
+   "createdAt": "2026-11-06T19:20:10.461Z",
+   "type": "reflection",
+   "customId": "cp-POP-00687-c114-PRESS-fri-efkjfb",
+   "content": "I haven't moved into a new place recently. I've been living in West Oakland for a while now."
+  }
+ ],
+ "readError": null
+}

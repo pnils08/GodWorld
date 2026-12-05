@@ -1,0 +1,95 @@
+{
+ "popid": "POP-00504",
+ "name": "Warren Ashford",
+ "tier": "1",
+ "status": "Active",
+ "row": {
+  "RoleType": "City Council District 7",
+  "Neighborhood": "Rockridge",
+  "OrginCity": "Oakland",
+  "BirthYear": "1984",
+  "ageAt2042": 58,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "4",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00017",
+  "employerName": "City of Oakland",
+  "CitizenBio": "A commercial real estate attorney appointed to the council in C75, who became the CRC's floor spokesperson and later its caucus chair. Voted against the Stabilization Fund in C78, calling it \"a $28 million blank check,\" and against the Temescal Health Center in his own district in C80, OARI in C82 and the Baylight bond in C83. Crossed the CRC bloc to back the Fruitvale Transit Hub in C86, then pressed for a hard cost cap and quarterly audits. Built the council's quarterly TIF oversight framework and made fiscal audits his signature, but his approval fell to 51 by C102, the steepest drop on the council.",
+  "LifeHistory": "[Compressed: 21 entries | ? → ? | Dominant:Sports,Personal,Neighborhood | Archetype:Connector | Mods:driven,magnetic,curious,steady,principled | AsOf:c114]\nY3C6 — [Civic Perception] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C6 — [Daily] found a forgotten photograph tucked in a book and sat with it a while\nY3C6 — [FirstFriday] enjoyed the art walk atmosphere\nY3C6 — [PrevEvening] heard about The Reaves Line Founding Celebration over in Downtown last night\nY3C7 — [Work] drank the free cold brew in the company kitchen and felt completely disconnected from the neighborhood outside\nY3C7 — [Daily] wrote half a letter to family, then decided to call instead near a tidy sidewalk stretch\nY3C7 — [PrevEvening] still feeling the energy from last night's city buzz\nY3C8 — [Civic Perception-Outabout-Up-S] took the long way home just to check the Baylight fence line's progress\nY3C8 — [Civic Perception-Openness-Up-S] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence\nY3C9 — [CivicRole-Down-S] A neighbor in Rockridge said the block's one bench is broken and the one tree is dying, and asked which comes first.\nY3C9 — [Background-Composure-Up-S] unpacked a box that had stayed sealed since the last move\nY3C9 — [Neighborhood-Outabout-Up-S] smelled the al pastor roasting from three blocks down International and realized they hadn't eaten all day near a bookstore corner\nY3C9 — [Neighborhood-Openness-Up-S] noticed three new pop-up restaurants on Telegraph and wondered how long any of them would last near College Avenue\nY3C9 — [Personal-Integrity-Up-S] said no to something and felt the shape of who they are in it\nY3C9 — [Bond] Alma Lewis became a real friend, not just a colleague\nY3C9 — [TrustGuarded] had it out with Brenda Okoro, and it did not settle\nY3C10 — [CivicRole-Up-M] A family in Rockridge named them in the toast at a backyard birthday.\nY3C10 — [Media] disagreed with a Tribune column out loud to an empty kitchen\nY3C10 — [Lifestyle-Openness-Up-S] listened to a style of music they'd always skipped, twice\nY3C10 — [TrustGuarded] had it out with Bobby Chen-Ramirez, and it did not settle\nY3C11 — [CivicRole-Down-S] An elder in Rockridge said the street feels tired.\nY3C11 — [Media] caught the recap of last night's game at the counter and stayed for the second retelling\nY3C12 — [Personal-Composure-Up-S] found a quiet moment between obligations\nY3C12 — [Micro-Event-Composure-Down-S] answered 'how's it going' the exact same way for the fifth time this week\nY3C12 — [Personal-Composure-Up-S] found a quiet minute at a bookstore corner and felt the season starting to turn\nY3C12 — [Media] Named in a hard light — the coverage was not kind (a Bay Tribune civic desk piece, C115)\nY3C13 — [Sports-Fandom-Up-S] told the story of their first A's game again, and nobody minded\nY3C13 — [Neighborhood-Openness-Up-S] walked north across the Temescal line and watched the storefronts change near College Avenue\nY3C13 — [Background-Outabout-Down-S] stayed on the couch while the street fair started outside near a coffee line\nY3C14 — [Civic-Drive-Up-S] prepared for upcoming council session\nY3C14 — [Daily-Drive-Up-M] stayed after school with Avery Santana to finish the project due in the morning\nY3C14 — [PrevEvening-Outabout-Up-S] ran into neighbors at Rockridge Garden Market\nY3C14 — [Civic Perception-Openness-Down-S] walked past the renderings for the Temescal Community Health Center and decided it would never look like that\nY3C14 — [Neighborhood-Warmth-Up-M] stopped by Claire Ashford's place and stayed longer than planned\nY3C14 — [Neighborhood-Sociability-Down-M] crossed the street rather than pass Bobby Chen-Ramirez"
+ },
+ "page": [
+  {
+   "createdAt": "2026-06-25T12:30:14.196Z",
+   "type": "reflection",
+   "customId": "cp-POP-00504-c100-morning",
+   "content": "The damn knee again. Stiff as a board when I wake up—should’ve stretched last night, but who has the time? That civic meeting ran late, and then Vinnie wanted to talk A’s stats over a beer. Worth it, though. That kid’s got fire. Still, gotta move slow this morning, let the joints warm up. Maybe I’ll swing by the construction site later, see what’s what. Always something new popping up in this town. Keeps me curious."
+  },
+  {
+   "createdAt": "2026-07-01T00:30:12.378Z",
+   "type": "reflection",
+   "customId": "cp-POP-00504-c100-evening",
+   "content": "The new condos going up on College Avenue—can’t decide if they’re sleek or soulless. Saw Cilla at the farmers’ market yesterday, still giving me that look like I owe her an apology from 2003. Kids playing stickball in the street after school, same as my grandkids would’ve if they’d grown up here. That pop-up art installation with “CRISIS” in big red letters—some millennial’s idea of deep, probably. Still, made me stop. Made me look. Damn knee’s better today, though."
+  },
+  {
+   "createdAt": "2026-07-16T02:30:15.474Z",
+   "type": "reflection",
+   "customId": "cp-POP-00504-c101-night",
+   "content": "Vinnie’s got that spark—reminds me of myself at his age, hungry to prove something. But I catch him watching me sometimes, like he’s waiting for me to slip up or give him some grand wisdom I don’t have. We’re good, solid, but there’s a gap there—his world’s moving faster than mine did. I nod at his stats talk, but truth is, half the names these days I don’t recognize. Still, he shows up, I show up—that counts for something."
+  },
+  {
+   "createdAt": "2026-07-23T00:49:14.814Z",
+   "type": "reflection",
+   "customId": "cp-POP-00504-c103-evening",
+   "content": "Vinnie’s got that energy I used to have—all forward motion, no looking back. But sometimes I catch him watching me like he’s waiting for me to say something profound, and I worry I’ll disappoint him. The truth is, I don’t have all the answers, just a lot of miles on these old bones. We’re good, but there’s a gap there—his world moves faster than mine ever did. Still, when we talk A’s stats over a beer, it feels like we’re on the same team, and that’s enough for now."
+  },
+  {
+   "createdAt": "2026-08-05T18:15:17.125Z",
+   "type": "reflection",
+   "customId": "cp-POP-00504-c102-PRESS",
+   "content": "Well, Dr. Mezran, I’ll tell you what I’ve seen—plain as day. Rockridge still hums along, sure. The cafes are full, the farmers’ market draws a crowd, and Benji Dillon’s curveball might still save the A’s bullpen. But there’s something under the surface. I’ve been around long enough to feel it.\n\nTake the new condos on College Avenue. Folks gawk at them like they’re some kind of progress, but they’re hollow. Soulless. People aren’t talking to each other like they used to. They’re hustling past, heads down, eyes on their screens. And don’t get me started on the rent hikes—families I’ve known for years are getting priced out. \n\nThen there’s this mood you’re picking up on. It’s real. People are stressed, stretched thin. They’re working\n\n---\n\nAlright, Farrah, I’ll tell you what I’ve seen—plain and simple. Rockridge looks fine on the surface. The cafes are busy, the farmers’ market’s packed, and College Avenue still draws a crowd. But if you’ve lived here as long as I have, you notice the cracks. \n\nTake the new condos going up on College. Sure, they’re shiny, but who are they for? Not the families who’ve been here for generations. I see more people hustling, working two jobs just to keep up. And the tension? It’s there—between the old-timers and the newcomers, between those who can afford it and those who can’t. \n\nThen there’s the A’s. Benji Dillon’s moving to the bullpen, and folks are talking about it like it’s the end of an era. Maybe it is. People here care about that team, Farrah."
+  },
+  {
+   "createdAt": "2026-08-15T22:00:34.130Z",
+   "type": "reflection",
+   "customId": "cp-POP-00504-c103-INTERVIEW",
+   "content": "\"Well, every Saturday morning without fail, you’ll see Mr. Keane—Vinnie Keane, the A’s legend—walking his old Labrador down College Avenue. Rain or shine, he’s out there, nodding to folks, stopping to chat with anyone who wants to reminisce about the ’89 Series. That dog’s slower now, and so is he, but they’re still part of the rhythm of this place. It’s those little constants that remind me Rockridge hasn’t lost its soul.\"\n\"You know, what’s surprised me most is how the neighborhood’s become a magnet for young families. When I first moved here, it was mostly retirees and empty nesters. Now? Every weekend, the playground at Hardy Park is packed with kids, and you can’t find a stroller-free spot at the farmers’ market on a Sunday. It’s a good change, but it’s also put pressure on things—schools, parking, housing. We’re trying to keep up, but it’s not easy.\""
+  },
+  {
+   "createdAt": "2026-11-13T02:21:12.505Z",
+   "type": "reflection",
+   "customId": "cp-POP-00504-c115-work-thu",
+   "content": "The Grand Lake vote sits right where it should—tied to milestones, not promises. That's the only way I can justify spending a dime of commercial money. But the Rockridge sentiment number, that -0.06, it keeps nagging at me. The vitality is there, the foot traffic is there, yet the merchants are telling us something we aren't fully hearing. I can audit the dollars, but I can't audit a mood. And the health center's fifteen million in operational funds—that's a lot of care, but I need to know it's *delivered* care, not just budgeted care. I'll push for that clinical proof next cycle, before the corridor conversation gets any more expensive."
+  },
+  {
+   "createdAt": "2026-11-20T02:20:03.638Z",
+   "type": "reflection",
+   "customId": "cp-POP-00504-c116-work-thu",
+   "content": "Council District 7 — Warren Ashford here. Let me address that record directly, because I stand by every line of it.\n\n**On the clinical dollars point:** That wasn't bureaucracy for its own sake. We had a facility asking for continued commercial support while its quarterly audit data lagged. An open door doesn't mean an open checkbook. I don't care how noble the mission is — if we're spending district commercial money, we get the proof of performance. That's not obstruction, that's stewardship.\n\n**On the vitality-versus-sentiment numbers:** The 11.89 vitality figure tells me people are showing up. The -0.06 sentiment tells me the people running those shops aren't feeling the benefit. When you see that split, you don't throw more unmonitored cash at the problem — you ask what operational friction is eating their margins. Rent, permitting delays, theft, utility costs. That's where the audit goes next.\n\n**On the KONO fire follow-through:** Contained fire, but contained doesn't mean concluded. The structural inspections aren't punishment — they're prevention. We trace every inspection report, we track every compliance deadline, and we make sure the property owners know the city is watching. That's how you keep a corridor from burning twice — once by fire, once by neglect.\n\nNow, I know some folks in Rockridge want me to just say \"yes\" to every ask that comes through. That's not my job. My job is to make sure the money we spend produces measurable outcomes. The retail vitality at 12.22 is holding — good. But sentiment at 0.02 against a citywide"
+  },
+  {
+   "createdAt": "2026-11-27T02:19:58.944Z",
+   "type": "reflection",
+   "customId": "cp-POP-00504-c117-work-thu",
+   "content": "Good — you’ve read the record back verbatim, and that’s exactly how I operate. Every one of those statements is a commitment, not a press release. Let me walk you through where each one stands right now, because accountability isn’t a one-time vote — it’s a paper trail.\n\n**On the clinical dollars:** The Temescal Community Health Center’s Q3 intake audit is filed with HCAI and the Council Clerk as of Tuesday. The corridor verification with Telegraph & 47th merchants is documented — I walked it myself, took the photos, logged the vacancies. The facility’s operational delivery is now tied to that compliance record, not just a handshake. If the next quarter’s data lags, the commercial support reopens for review. That’s not a threat; that’s the deal.\n\n**On the contained fire follow-through:** The structural code inspections are complete, and the cost accounting is in the public record. No off-budget allocations — every dollar is line-itemed. I pushed for the audit before any recovery funds moved, and that’s what happened. The property owner’s insurer is now in the loop, which is where that liability belongs.\n\n**On the accountability triggers for the Grand Lake commercial investment:** The vote remains tied to milestones — occupancy thresholds and revenue benchmarks, not promises. The first trigger comes due at the end of this quarter, and I’ve already requested the preliminary data. If the numbers don’t move, the next tranche doesn’t release. That’s the open checkbook problem solved by design.\n\n**On the Rockridge merchant sentiment number, the -0"
+  },
+  {
+   "createdAt": "2026-12-02T19:15:48.472Z",
+   "type": "reflection",
+   "customId": "cp-POP-00504-c118-PRESS-wed-chmeie",
+   "content": "Jax, let me stop you right there, because I read that same Civic metrics report you're quoting, and I don't recognize the neighborhood it's describing. Rockridge isn't decaying—it's changing, and there's a difference.\n\nWhat I see on the ground: the Kelley Family Block Party drew more people than we've had in years. Retail vacancies are turning over, not sitting. Dillon Clinic is busier than ever. That's not a district in decline; that's a district in transition.\n\nNow—do we have problems? Yes. The merchants along College Avenue have told me the foot traffic isn't converting into sales the way it should, and that sentiment number you're citing, that -0.06, that's real. I'm not going to wave that off. But nobody in my office is sitting on their hands waiting for a dashboard to tell us what to do. We've been in conversations with the Rockridge Community Planning Council about a targeted commercial stabilization package—not a blank check, a program with actual metrics attached to it—and I've been pushing for a retail strategy that ties our TIF oversight to landlord accountability, not just tenant rent relief.\n\nSo who answers for it? I do. Every day. But I answer for it with results, not press releases, and I'm not going to pretend a single data point tells the whole story of a neighborhood where I've lived for thirty years. You want to hold me accountable? Great. Come walk College with me next Saturday morning, and I'll show you what the numbers don't capture."
+  },
+  {
+   "createdAt": "2026-12-04T02:19:54.750Z",
+   "type": "reflection",
+   "customId": "cp-POP-00504-c118-work-thu",
+   "content": "Good — you've read the record back verbatim, and that's exactly how I operate. Every one of those statements is a commitment, not a press release. Let me walk you through where each one stands right now, because accountability isn't a one-time vote — it's a paper trail.\n\n**On the clinical dollars:** The Temescal Community Health Center is delivering care. That's non-negotiable, and it continues. But I said what I meant: oversight certification stays on hold until Q3 intake-audit filings are confirmed with HCAI and the Council Clerk. We're at $14,884,615.35 remaining in that project account — a number I can recite because I track it monthly, not quarterly. I've got a meeting scheduled next week with HCAI liaison Rodriguez to walk through the final two filings. The doors stay open; the paperwork gets done. Both things are true simultaneously.\n\n**On the fire follow-through:** That's the district that keeps me up at night. We had the structure fire on Telegraph back in July, and I pushed for the off-budget allocation to be reined in. The expenditure accounting is now on a monthly cycle, and the structural code inspections — all 47 of them — are logged and accessible. Cost overruns were caught at 4.2% above initial estimates, which is within tolerance but not within *my* tolerance. I've asked for a line-item breakdown on the temporary housing voucher line by the end of this quarter.\n\n**On Chen-Vega:** Every milestone intact. I don't say that casually — I've reviewed the binder myself. The accountability triggers for the commercial investment remain"
+  }
+ ],
+ "readError": null
+}

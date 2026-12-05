@@ -1,0 +1,53 @@
+{
+ "popid": "POP-00031",
+ "name": "Martin Richards",
+ "tier": "1",
+ "status": "Active",
+ "row": {
+  "RoleType": "Third Baseman, Kansas City Royals",
+  "Neighborhood": "Piedmont Ave",
+  "OrginCity": "Maryland",
+  "BirthYear": "2012",
+  "ageAt2042": 30,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": "POP-01032 Sakura Foster",
+  "spouseName": "Sakura Foster",
+  "NumChildren": "2",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "UNTRACKED",
+  "employerName": null,
+  "CitizenBio": "Drafted by the A's in the first round in 2028 and debuted in 2033. Spent nine seasons at third base in Oakland: three-time All-Star (2034, 2037, 2038), two Gold Gloves (2034, 2037) and two World Series rings. Broke out in 2036 with a .311 average and 30 home runs, and in 2040 posted 6.8 WAR without an error at third. Lost his everyday job to a rookie in C99 and was traded to the Mets at the C101 deadline. Signed with the Royals as a free agent after the 2041 season. Career .283 hitter with 179 home runs and 35.9 WAR. Still keeps his home in Oakland and flies back on off days.",
+  "LifeHistory": "[Compressed: 13 entries | ? → ? | Dominant:Daily,Personal,Neighborhood | Archetype:Striver | Mods:driven,steady,principled,a real fan | AsOf:c114]\nY3C2 — [Neighborhood] dodged the running groups circling the lake and found a quiet bench near the pergola\nY3C2 — [Neighborhood] watched the fog roll over the port cranes from their front window\nY3C3 — [PrevEvening] overheard coworkers talking about last night's scene near the station plaza\nY3C4 — [Reputation] came back down and the week was still the flight near Fruitvale BART area\nY3C4 — [Reputation] was already running the next night in their head before they docked\nY3C4 — [Reputation] did not take the cheap shot and knew the hallway would still have an opinion\nY3C4 — [Reputation] kept the secret that they check the UNDOCKED names every cycle the way some people check scores\nY3C5 — [Lifestyle] looked up how something works and came away more amazed, not less\nY3C6 — [Personal] didn't recognize themselves in an old photograph at first glance near a vendor by the transit stop\nY3C7 — [Personal] wondered if a decision from years back had been the right one\nY3C7 — [Personal] thought about an old friend on the walk home near Fruitvale BART area\nY3C7 — [Reputation] fielded questions at the corner store about the story they'd appeared in\nY3C8 — [Public] posed for photos with young fans\nY3C8 — [Reputation] fielded a round of texts from people who hadn't called in years\nY3C9 — [Personal-Composure-Down-S] overheard a goodbye at the corner that sounded permanent, and carried it a block\nY3C9 — [Daily-Warmth-Up-S] retold an old family story and caught a detail they'd never noticed near the station plaza\nY3C9 — [Neighborhood-Composure-Down-S] compared rent notes with a neighbor over the fence in Fruitvale near a vendor by the transit stop\nY3C10 — [Neighborhood-Sociability-Up-S] a flyer for a seniors lunch program flutters on a community bulletin board\nY3C10 — [Neighborhood-Sociability-Up-S] waved at the regulars on the usual route, all present and accounted for\nY3C10 — [Civic Perception-Composure-Up-S] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever. near a taqueria patio\nY3C11 — [Personal-Composure-Up-S] found a quiet minute at a taqueria patio and let the week's noise settle\nY3C12 — [Neighborhood-Outabout-Up-S] overheard a stranger asking the way to a new shop on the block and pointed them right to it\nY3C13 — [Civic Perception-Composure-Down-S] recognized the OARI van idling outside the corner store and knew better than to ask who they were waiting for\nY3C13 — [Relocation-Drive-Up-M] moved from Fruitvale to Piedmont Ave — moving up from Fruitvale\nY3C14 — [FirstFriday-Sociability-Down-S] went to the art walk alone, spoke to no one, and left before the music started\nY3C14 — [Reputation-Sociability-Up-S] got recognized by a stranger who'd read about them in the Tribune\nY3C14 — [Personal-Drive-Down-S] did the job well enough that nobody would say anything and no better\nY3C14 — [Personal-Openness-Up-S] re-read an old journal page and didn't recognize the handwriting mood"
+ },
+ "page": [
+  {
+   "createdAt": "2026-07-19T22:09:49.358Z",
+   "type": "reflection",
+   "customId": "cp-POP-00031-c101-PRESS",
+   "content": "Honestly? It’s a gut punch. I’ve spent my entire career here—built a life in Fruitvale, know the streets, the people, the rhythm of this place. One day you’re grabbing coffee at the corner market, nodding at Lucia on her way to the wellness center, joking with Allen about his last start, and the next? You’re packing boxes for Queens. \n\nI get it. It’s business. The A’s are reshuffling, Isely’s back, and suddenly I’m expendable. But damn, it’s not just about the uniform. It’s the kids who yell \"Hey, Mr. Richards!\" when I’m walking to BART, the old-timers at the mechanic shop who’ve been talking A’s baseball with me since I was a rookie. That stuff doesn’t just transfer with a contract. \n\nNew York’s a hell of an opportunity, sure. Big stage, new energy. But today? Today I’m just standing in my apartment staring at the Oakland skyline, wondering how the hell I’m supposed to say goodbye to a place that’s not just home—it’s who I am."
+  },
+  {
+   "createdAt": "2026-09-07T18:18:45.330Z",
+   "type": "reflection",
+   "customId": "cp-POP-00031-c106-PRESS",
+   "content": "Look, when you're the one getting traded, it's not about roster architecture—it's about your life getting flipped overnight. One day you're part of the fabric here, the next you're packing boxes while the team moves on. They call it 'roster architecture,' but it's real people's lives getting rearranged.\n\n---\n\nIt's tough to see my name come up in trade talks, feels like my life is getting turned upside down. I've built a home here, got a family, friends - it's not just about the game, it's about the people and the place I care about.\n\n---\n\nRole changes? They’re inevitable when you’re chasing success. You think you’re settled, that you’ve found your place, but the game doesn’t stop for anyone. It’s not just about adapting—it’s about understanding that your value shifts, sometimes overnight. You’ve got to keep moving, keep proving yourself, even when it feels like the ground’s been pulled out from under you.\n\n---\n\nTo be honest, I've been so focused on my own game and the Mets' season that I haven't had much time to think about the A's player features and roster moves during the playoffs. But from what I've seen, it seems like they've made some bold moves that have paid off for them."
+  },
+  {
+   "createdAt": "2026-09-15T22:01:26.815Z",
+   "type": "reflection",
+   "customId": "cp-POP-00031-c107-PRESS",
+   "content": "I've seen the city come together in ways that feel really meaningful, like at the Fruitvale Unity Gathering. It's like we're all trying to make sense of what's happening and find our place in it. As someone who's lived here for a while, it's been interesting to see how people are reacting and trying to move forward.\n\n---\n\nHonestly, I've been trying to process everything that's been happening, and it's hard to put into words. As someone who's lived in Fruitvale for a while, I feel like I'm still trying to make sense of it all. I've seen the city come together in ways that feel really meaningful, but at the same time, I'm still trying to figure out my own place in it."
+  },
+  {
+   "createdAt": "2026-10-10T02:30:21.731Z",
+   "type": "reflection",
+   "customId": "cp-POP-00031-c110-night",
+   "content": "Man, even with the windows closed, I can still hear the BART trains rattling in the distance—that metallic groan that’s been the soundtrack to my whole life here. The streetlights outside our place cast these long shadows that make the neighborhood feel smaller, like it’s just us and the quiet. Sometimes a car rolls by slow, bass thumping, and for a second the whole block vibrates before it fades again. The city never really sleeps, but right now? It’s catching its breath."
+  }
+ ],
+ "readError": null
+}

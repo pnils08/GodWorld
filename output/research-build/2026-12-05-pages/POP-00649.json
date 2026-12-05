@@ -1,0 +1,35 @@
+{
+ "popid": "POP-00649",
+ "name": "Jire Hilt",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Line Cook",
+  "Neighborhood": "Jack London",
+  "OrginCity": "",
+  "BirthYear": "2009",
+  "ageAt2042": 33,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "UNTRACKED",
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 14 entries | ? → ? | Dominant:Neighborhood,Civic Perception,Personal | Archetype:Drifter | AsOf:c116]\nY3C5 — [Reputation] told the table Walker got robbed by the fuel price and would not hear otherwise near a venue doorway\nY3C5 — [Sports] traded an extra ticket for a promise to bring the kid next time\nY3C6 — [Daily] carried three boxes of canned goods from the pantry truck and felt it in their lower back\nY3C6 — [Personal] found a quiet minute at the waterfront and let the week's noise settle\nY3C6 — [Civic Perception] helped a neighbor navigate the West Oakland Stabilization Fund portal because the interface was confusing\nY3C7 — [Sports] caught the Oaks chatter at the gym and joined in like a regular\nY3C7 — [Casino] the window paid — the week changed color\nY3C8 — [Sports-Fandom-Up-S] bought a new A's jersey and a sense of anticipation hangs in the air\nY3C8 — [Neighborhood-Composure-Down-S] navigated around a film crew blocking the sidewalk near the waterfront and rolled their eyes\nY3C8 — [Daily-Warmth-Up-S] found a forgotten photograph tucked in a book and sat with it a while\nY3C9 — [Personal-Sociability-Up-S] caught a stranger humming their song and felt briefly, wrongly, known\nY3C9 — [Neighborhood-Outabout-Up-S] heard the steady thump of a bassline from three cars down at the stoplight and nodded along\nY3C9 — [Bond] Riley Boon became a real friend, not just a colleague\nY3C10 — [Media] caught the recap of last night's game at the counter and stayed for the second retelling\nY3C10 — [PrevEvening-Outabout-Up-S] stood by the bar at a late-night counter, nodding along to the DJ’s set\nY3C10 — [Lifestyle-Outabout-Up-S] checked out a new shop that just opened nearby near the waterfront\nY3C10 — [Bond] Funmi Ng became a real friend, not just a colleague\nY3C11 — [PrevEvening-Composure-Down-S] stayed cautious after hearing last night felt tense near a ferry-adjacent corner\nY3C11 — [Civic Perception-Openness-Down-S] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C12 — [Lifestyle-Openness-Up-S] tried a new recipe that mostly worked\nY3C13 — [Neighborhood-Outabout-Up-S] felt a lift at The Hold after the win\nY3C14 — [Neighborhood-Outabout-Up-S] felt quietly lucky to call Jack London home"
+ },
+ "page": [
+  {
+   "createdAt": "2026-10-21T18:17:41.815Z",
+   "type": "reflection",
+   "customId": "cp-POP-00649-c112-PRESS",
+   "content": "I bought a new A's jersey and I have to say, it's got me pretty excited. The anticipation is building up, I can feel it. I've been looking forward to the season, and now that I've got my new gear, I feel like I'm ready to go."
+  }
+ ],
+ "readError": null
+}

@@ -1,0 +1,35 @@
+{
+ "popid": "POP-01019",
+ "name": "Patrick Hill",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Line cook",
+  "Neighborhood": "Laurel",
+  "OrginCity": "",
+  "BirthYear": "1983",
+  "ageAt2042": 59,
+  "Gender": "",
+  "MaritalStatus": "single",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "UNTRACKED",
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 9 entries | ? → ? | Dominant:Daily,Neighborhood,Compressed | Archetype:Striver | Mods:driven | AsOf:c116]\nY3C5 — [Neighborhood] stepped over a puddle reflecting the Tribune Tower neon and thought about taking a picture\nY3C5 — [Neighborhood] grabbed coffee from the cart outside Kaiser Permanente Oakland before the morning rush hit near a quiet main street\nY3C6 — [Neighborhood] caught themselves lowering their voice when talking about the block's future\nY3C6 — [Neighborhood] navigated around a film crew blocking the sidewalk near the waterfront and rolled their eyes\nY3C6 — [Friction] paid the minimum and looked away\nY3C6 — [Money] the debts crossed a line this week — sleep comes harder now\nY3C7 — [Maneuver-Retreat] pulling in — the debt says so\nY3C7 — [Daily] ran the week's numbers again and counted what was going right for once\nY3C7 — [Work] burned a thumb on the flat-top and kept plating anyway near a small park\nY3C7 — [Civic Perception] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C7 — [Neighborhood] navigated around a film crew blocking the sidewalk near the waterfront and rolled their eyes\nY3C7 — [Money] defaulted on the debts — the savings are gone and the record carries it\nY3C8 — [Maneuver-Hold] settling — a place of their own first\nY3C8 — [Neighborhood-Composure-Up-S] heard the freight trains clanking near the Port and timed their breathing to the rhythm\nY3C8 — [Sports-Fandom-Up-S] Laurel feels alive with sports energy, the streets busier as fans gather to celebrate the season.\nY3C10 — [Sports-Fandom-Up-S] Laurel feels alive with sports energy, the streets busier as fans gather to celebrate the season.\nY3C10 — [Work] prepped onions until the eyes gave out, then kept going\nY3C11 — [Daily-Warmth-Up-S] smelled something on the stove next door that belonged to childhood\nY3C11 — [Money] the bad week cost more than the savings could hold — borrowed to cover it\nY3C12 — [Civic Perception-Openness-Up-S] counted cranes on the skyline from the bus stop and got a different number than yesterday\nY3C13 — [Neighborhood-Outabout-Up-S] watched the morning shuttles roll along the waterfront into the Baylight District and timed their own walk to beat them\nY3C13 — [Civic Perception-Composure-Down-S] recognized the OARI van idling outside the corner store and knew better than to ask who they were waiting for\nY3C14 — [Sports-Fandom-Up-S] stopped to watch the game replay on the bar tv, leaning against the counter\nY3C14 — [Civic Perception-Composure-Down-S] stared at the Stabilization Fund application requirements until the numbers blurred together"
+ },
+ "page": [
+  {
+   "createdAt": "2026-09-17T18:18:20.211Z",
+   "type": "reflection",
+   "customId": "cp-POP-01019-c107-PRESS",
+   "content": "I feel like the impact on the standings is something I hear about but don't really see affecting my daily life as a line cook in Laurel, I'm more worried about getting orders out on time."
+  }
+ ],
+ "readError": null
+}

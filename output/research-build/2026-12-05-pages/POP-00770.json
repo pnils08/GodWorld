@@ -1,0 +1,35 @@
+{
+ "popid": "POP-00770",
+ "name": "Kato Rivers",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Fitness Trainer",
+  "Neighborhood": "Laurel",
+  "OrginCity": "Oakland",
+  "BirthYear": "1998",
+  "ageAt2042": 44,
+  "Gender": "male",
+  "MaritalStatus": "single",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "SELF_EMPLOYED",
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 9 entries | ? → ? | Dominant:Personal,PrevEvening,Civic Perception | Archetype:Drifter | AsOf:c116]\nY2C52 — [Neighborhood] overheard a stranger asking about rents on a block nobody used to ask about\nY3C1 — [Personal] found a quiet minute at a neighborhood bakery and let the week's noise settle\nY3C2 — [Daily] one of the kids asked a question at dinner that stopped the room\nY3C2 — [Sports] Laurel feels alive with sports energy, the streets busier as fans gather to celebrate the season. near a neighborhood bakery\nY3C3 — [Civic Perception] counted cranes on the skyline from the bus stop and got a different number than yesterday\nY3C4 — [Daily] priced out the bigger apartment and decided to wait another year\nY3C5 — [Neighborhood] haggled for a flat of bruised peaches at the Saturday market just to have a reason to talk to someone\nY3C5 — [Sports] caught the recap at the counter this morning and stayed for the second retelling near a quiet main street\nY3C5 — [Neighborhood] walked the perimeter of the Coliseum District Development and tried to picture what it would look like in five years\nY3C5 — [Background] finally fixed the thing that had been broken for months near a neighborhood bakery\nY3C7 — [Reputation] did not take the cheap shot and knew the hallway would still have an opinion\nY3C7 — [Undocked-Audience] heard two strangers on the 12 arguing the dishwasher's sell like it was civic business\nY3C8 — [Personal-Integrity-Up-S] said no to something and felt the shape of who they are in it\nY3C8 — [Daily-Sociability-Up-S] drove the church van for the senior trip and listened to three hours of unfiltered neighborhood gossip\nY3C9 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit\nY3C10 — [Personal-Warmth-Up-S] heard a kid explain something to a parent with total authority and grinned\nY3C11 — [Civic Perception-Openness-Down-S] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C11 — [Daily-Drive-Up-S] handled responsibilities that didn't make the news near a small park\nY3C12 — [Neighborhood-Warmth-Up-S] picked up a takeout order from the counter at Nino's\nY3C12 — [Civic Perception-Openness-Up-S] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence\nY3C13 — [Undocked-Audience] argued over whether a night spent chasing contracts beats a night chasing the galaxy's own marks, now that the board counts the marks first\nY3C13 — [Daily-Composure-Up-S] closed their eyes during the choir solo and actually felt the tension leave their shoulders\nY3C13 — [Background-Outabout-Down-S] ordered in for the third night and asked for it to be left at the door\nY3C14 — [Neighborhood-Outabout-Down-S] felt the block settle once the school bells finished\nY3C14 — [Personal-Warmth-Down-S] watched a coworker struggle with the door and kept both hands on their coffee\nY3C14 — [Daily-Family-Down-S] stayed in the car a few minutes longer than needed after pulling up at home\nY3C14 — [Micro-Event-Composure-Up-S] realized the same seven meals had rotated for a month, and shrugged\nY3C14 — [Civic Perception-Openness-Down-S] walked past the renderings for the Temescal Community Health Center and decided it would never look like that\nY3C14 — [Money-Composure-Up-M] the last debt cleared — the ledger finally reads clean"
+ },
+ "page": [
+  {
+   "createdAt": "2026-10-05T18:18:11.162Z",
+   "type": "reflection",
+   "customId": "cp-POP-00770-c110-PRESS",
+   "content": "I'm not really sure what you're talking about with standings, I'm a fitness trainer, not a pilot. I've been too busy with my daily routine and watching the A's games to think about anything like that."
+  }
+ ],
+ "readError": null
+}

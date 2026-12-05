@@ -1,0 +1,39 @@
+{
+ "popid": "POP-00685",
+ "name": "Eliza Nguyen",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Climate Adaptation Specialist",
+  "Neighborhood": "Downtown",
+  "OrginCity": "",
+  "BirthYear": "1987",
+  "ageAt2042": 55,
+  "Gender": "female",
+  "MaritalStatus": "single",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "1",
+  "ChildrenIds": [
+   "POP-01004"
+  ],
+  "childrenNames": [
+   "Tunde Nguyen"
+  ],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00017",
+  "employerName": "City of Oakland",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 14 entries | ? → ? | Dominant:Neighborhood,Holiday,Daily | Archetype:Caretaker | Mods:family-minded | AsOf:c116]\nY3C6 — [Personal] heard a kid explain something to a parent with total authority and grinned\nY3C6 — [Daily] checked the housing market in Rockridge on their lunch break and realized they could actually afford it\nY3C6 — [Sports] hung the new Oaks banner in the window facing the street\nY3C7 — [Daily] quietly covered the table's coffee and waved off the thanks\nY3C7 — [PrevEvening] paper lanterns sway over the night market stalls\nY3C7 — [Civic Perception] braced for the sound of pile drivers and realized they had already started tuning it out\nY3C7 — [Neighborhood] stepped over a puddle reflecting the Tribune Tower neon and thought about taking a picture\nY3C8 — [Media] read the Tribune's front page twice — once for the news, once to see who was in it\nY3C8 — [Neighborhood-Outabout-Up-S] heard the steady thump of a bassline from three cars down at the stoplight and nodded along\nY3C9 — [Neighborhood-Outabout-Up-S] navigated Downtown's busy streets\nY3C9 — [Background-Warmth-Up-S] brought home a new plant and picked its spot carefully\nY3C9 — [Undocked-Audience] checked the board on the walk to work and Eric Taveras was still the name at the top\nY3C9 — [Bond] Gordon Tate became a real friend, not just a colleague\nY3C9 — [TrustGuarded] had it out with Winifred Jordan, and it did not settle\nY3C10 — [Neighborhood-Composure-Down-S] ran the numbers on staying put another year\nY3C11 — [PrevEvening-Outabout-Up-S] the clink of glasses and murmur of conversation spills out onto the sidewalk from a packed bar\nY3C11 — [Civic Perception-Sociability-Up-S] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C12 — [Neighborhood-Outabout-Up-S] passed through the civic center area\nY3C12 — [PrevEvening-Outabout-Up-S] overheard coworkers talking about last night's scene\nY3C12 — [Civic Perception-Composure-Down-S] recognized the OARI van idling outside the corner store and knew better than to ask who they were waiting for\nY3C14 — [Neighborhood-Sociability-Up-M] had dinner with Gordon Tate at Midnight Bistro\nY3C14 — [Neighborhood-Sociability-Up-M] met Ryan Stark for coffee at Miso Metro and lost track of the hour\nY3C14 — [Personal-Composure-Up-S] felt quietly proud of how they handled something small\nY3C14 — [Lifestyle-Openness-Down-S] ordered the usual without looking at the board and felt nothing about it\nY3C14 — [Neighborhood-Outabout-Up-S] noticed the new streetlights went in before anyone had to ask\nY3C14 — [Neighborhood-Sociability-Down-M] crossed the street rather than pass Winifred Jordan"
+ },
+ "page": [
+  {
+   "createdAt": "2026-11-26T18:30:22.861Z",
+   "type": "reflection",
+   "customId": "cp-POP-00685-c117-midday-thu",
+   "content": "Mason and me? We're friendly, but it's not like we're close. He's a little younger, we don't run in the same circles, but he's a good guy. We've talked a few times at neighborhood things—he's always got a story about the old days with the A's. I respect that he's put in the work in this city, both on the mound and off it. Truth is, I don't know him much beyond that. But he's the kind of neighbor you're glad to see when you do."
+  }
+ ],
+ "readError": null
+}

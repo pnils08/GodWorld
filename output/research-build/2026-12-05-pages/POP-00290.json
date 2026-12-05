@@ -1,0 +1,53 @@
+{
+ "popid": "POP-00290",
+ "name": "Omar Cleo",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Line Cook",
+  "Neighborhood": "Temescal",
+  "OrginCity": "",
+  "BirthYear": "1992",
+  "ageAt2042": 50,
+  "Gender": "male",
+  "MaritalStatus": "single",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "SELF_EMPLOYED",
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "Y3C2 — [CareerState] industry=tech|employer=large|level=1|tenure=1|income=low|careerMod=0.92|lastT=0|skill=general:0.21,systems:0.01|bizId=SELF_EMPLOYED|Updated:c106\n[Compressed: 13 entries | ? → ? | Dominant:Neighborhood,Compressed,Civic Perception | Archetype:Connector | Mods:relentless,magnetic,steady | AsOf:c115]\nY3C3 — [Neighborhood] heard the freight trains clanking near the Port and timed their breathing to the rhythm near a Temescal cafe\nY3C4 — [Daily] heard the safety talk and walked a little faster after dark near a cafe near the clinics\nY3C4 — [Daily] heard the safety talk and walked a little faster after dark\nY3C4 — [Micro-Event] caught the coffee order coming out of their mouth before deciding to order it\nY3C4 — [Neighborhood] compared rent notes with a neighbor over the fence in Temescal\nY3C5 — [Faith] epiphany celebrations bring a sense of community across the city\nY3C6 — [Daily] spent the evening sorting a box of things that used to be someone's\nY3C6 — [Civic Perception] painted over graffiti on the recreation center wall alongside five neighbors they barely knew near a cafe near the clinics\nY3C7 — [Daily] stayed thirty minutes after the service just catching up in the parking lot near a small gallery\nY3C7 — [Personal] felt unexpectedly nostalgic at the smell of rain on warm pavement\nY3C7 — [Neighborhood] noticed the neighborhood's creative energy\nY3C7 — [Neighborhood] waited thirty minutes for a table at a brunch spot because the out-of-town friends insisted on it\nY3C8 — [Background-Composure-Up-S] enjoyed a calm, uneventful day\nY3C8 — [Neighborhood-Outabout-Down-S] walked through the alleyways behind Telegraph to avoid the weekend crowd\nY3C9 — [PrevEvening-Outabout-Down-S] sensed the after-effects of a busy night in the city\nY3C9 — [Personal-Composure-Up-S] caught their reflection in a shop window and stood a little straighter\nY3C10 — [Money] the last debt cleared — the ledger finally reads clean\nY3C11 — [PrevEvening-Outabout-Up-S] the health center staff unwind at the bar after their first busy week near a small gallery\nY3C11 — [PrevEvening-Outabout-Down-S] adjusted today's plans after last night's gridlock\nY3C11 — [Civic Perception-Composure-Down-S] recognized the OARI van idling outside the corner store and knew better than to ask who they were waiting for\nY3C12 — [Lifestyle-Openness-Up-S] spent too long in a bookstore aisle they'd never stopped at\nY3C12 — [Neighborhood-Openness-Up-S] noticed three new pop-up restaurants on Telegraph and wondered how long any of them would last\nY3C12 — [Civic Perception-Composure-Up-S] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C13 — [PrevEvening-Outabout-Up-S] joined the crowd at The Horn Family Block Party last night\nY3C13 — [Lifestyle-Openness-Down-S] walked past the open door of the new shop without glancing inside\nY3C14 — [FirstFriday-Outabout-Up-S] noticed First Friday spillover into Temescal\nY3C14 — [Daily-Drive-Up-M] stayed after school with Ravi O'Connell to finish the project due in the morning\nY3C14 — [Personal-Drive-Down-S] realized the week had passed without a single thing worth retelling\nY3C14 — [PrevEvening-Outabout-Down-S] stayed in and watched Bay Area Alert last night\nY3C14 — [Sports-Fandom-Up-S] stopped to watch the game replay on the bar tv, leaning against the counter"
+ },
+ "page": [
+  {
+   "createdAt": "2026-08-17T18:16:37.452Z",
+   "type": "reflection",
+   "customId": "cp-POP-00290-c103-PRESS",
+   "content": "They keep talking about access, but nobody's asking where the overnight staff's gonna park. I work late shifts—if this place closes at 5pm, what good's it doing the folks scraping by after dark?"
+  },
+  {
+   "createdAt": "2026-09-02T18:15:47.918Z",
+   "type": "reflection",
+   "customId": "cp-POP-00290-c105-PRESS",
+   "content": "I’ve heard folks talking about the health center construction, and honestly, I’m just hoping it doesn’t disrupt the flow of the neighborhood too much—people need to get to work, and we’ve got lives to live."
+  },
+  {
+   "createdAt": "2026-10-21T17:30:29.479Z",
+   "type": "reflection",
+   "customId": "cp-POP-00290-c112-midday",
+   "content": "The grate outside the old laundromat's been crooked for years, water pooling in that one corner after the morning rinse-down. Today I watched a kid on a scooter hit it just right, splash a little arc onto the curb, and keep going without even slowing. Nobody else saw it, but for a second I thought about how that same puddle catches the streetlight at 2 a.m. when I'm walking home from the diner, and it's the only pretty thing on that block. Made me wonder if the health center folks ever notice the small stuff like that, or if they're too busy staring at blueprints. Probably not their job to fix a grate, but it's somebody's."
+  },
+  {
+   "createdAt": "2026-12-05T15:15:33.253Z",
+   "type": "reflection",
+   "customId": "cp-POP-00290-c118-PRESS-sat-onallk",
+   "content": "Yeah, I asked that. And I’ll be honest with you—I haven’t seen much of the center itself. I work nights mostly, and my days are a blur of sleep and prep. But I see the construction from the bus stop. The fencing, the workers, the noise. It’s there, you know? It’s going up. But I haven’t walked through those doors.\n\nAs for anyone on my line using it? Not that I know of. We’re line cooks, dishwashers, servers—most of us just push through. If someone’s got a bad back or a kid with a fever, they’re more likely to hit the urgent care on Telegraph or just tough it out. The center’s got good intentions, I’m sure. But between you and me, the folks I work with don’t have a lot of time to sit in a waiting room. And the ones who work graveyard? They’re not gonna get much out of a place that closes at five.\n\nSo yeah, the grate. That little crooked grate outside the old laundromat. It’s been like that for years. I see it every morning on my walk home. And I just think—if you’re building something new for the neighborhood, you oughta know what’s already broken in it. That’s all."
+  }
+ ],
+ "readError": null
+}

@@ -1,0 +1,47 @@
+{
+ "popid": "POP-00667",
+ "name": "Lo Thoop",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Creative Writing Teacher",
+  "Neighborhood": "Jack London",
+  "OrginCity": "",
+  "BirthYear": "1974",
+  "ageAt2042": 68,
+  "Gender": "male",
+  "MaritalStatus": "divorced",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "1",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00016",
+  "employerName": "Oakland City Schools",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 15 entries | ? → ? | Dominant:Neighborhood,Civic Perception,Personal | Archetype:Caretaker | Mods:family-minded | AsOf:c116]\nY3C6 — [Daily] closed their eyes during the choir solo and actually felt the tension leave their shoulders\nY3C6 — [TrustGuarded] had it out with Maryam Dawson, and it did not settle\nY3C7 — [Neighborhood] walked the perimeter of the Coliseum District Development and tried to picture what it would look like in five years\nY3C7 — [Daily] kept running into Jose Johnson this week — the neighborhood kind of coincidence\nY3C7 — [Daily] caught a busker's tune on the corner and hummed it the rest of the walk\nY3C7 — [Daily] swapped stories with Jose Johnson while the line at the corner store crawled\nY3C8 — [Lifestyle-Openness-Up-S] started a small project with no deadline and no reason\nY3C8 — [Neighborhood-Outabout-Up-S] smelled the al pastor roasting from three blocks down International and realized they hadn't eaten all day\nY3C8 — [TrustGuarded] had it out with LaTrice Desai, and it did not settle\nY3C8 — [Relocation-Drive-Up-M] moved from Temescal to Jack London — moving up from Temescal\nY3C9 — [Sports-Win] caught the Oaks chatter at the gym and joined in like a regular\nY3C10 — [Daily-Integrity-Up-S] put on their good suit for the Sunday service because some traditions still matter near a late-night counter\nY3C10 — [Civic Perception-Composure-Up-S] heard someone at the cafe complain about the Baylight District noise and bit their tongue\nY3C10 — [Personal-Drive-Up-S] noticed younger people asking them for advice now\nY3C11 — [Work] drank the free cold brew in the company kitchen and felt completely disconnected from the neighborhood outside\nY3C11 — [PrevEvening-Sociability-Up-S] avoided Jack London after hearing about last night's crowds near a patio by the estuary\nY3C11 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit\nY3C11 — [Daily-Composure-Up-S] noticed patterns repeating—and chose not to comment\nY3C12 — [Neighborhood-Composure-Up-S] watched the ferry cut across the bay at sunset and felt lucky to live this close to the water near a ferry-adjacent corner\nY3C12 — [Daily-Family-Up-S] let the phone ring twice before answering so it wouldn't seem like they'd been waiting\nY3C13 — [Civic Perception-Composure-Up-S] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C13 — [ConnectionWithdrawn] had not really talked to Salma Navarro in a while\nY3C13 — [Bond] Tim Allenson became a real friend, not just a colleague\nY3C13 — [TrustGuarded] had it out with Maryam Dawson, and it did not settle\nY3C14 — [LifeEvent-Promotion-Up-S] Was asked to run the morning meeting at Oakland City Schools while the lead was out.\nY3C14 — [Daily-Drive-Up-M] stayed after school with Theo Park to finish the project due in the morning\nY3C14 — [Daily-Family-Up-M] played catch with Tim Allenson until it got too dark to see the ball\nY3C14 — [Civic Perception-Composure-Down-S] recognized the OARI van idling outside the corner store and knew better than to ask who they were waiting for\nY3C14 — [Neighborhood-Composure-Down-M] saw Maryam Dawson across the room and stayed on their own side of it"
+ },
+ "page": [
+  {
+   "createdAt": "2026-09-29T18:17:17.824Z",
+   "type": "reflection",
+   "customId": "cp-POP-00667-c109-PRESS",
+   "content": "You know, living here in Temescal, I’ve seen kids graduate—they walk across that stage, families cheering—but then there’s this quiet worry afterward. Are they really ready for what’s next? It’s like we’re celebrating the finish line, but the race isn’t over. I teach creative writing, and I see it in their essays—bright ideas, but sometimes they’re missing the tools to build on them. It’s not just about getting them out the door; it’s about making sure they’re equipped to walk through the next one."
+  },
+  {
+   "createdAt": "2026-10-28T02:30:22.864Z",
+   "type": "reflection",
+   "customId": "cp-POP-00667-c113-night",
+   "content": "The day settles into something heavier than the headlines, I guess. That piece in the Tribune — the one about Jack London — it got me thinking about the kids who walked across that stage last spring, the ones I taught. We cheer them on, but then there's this quiet after, like the air leaving a room, and I wonder if I did enough to ready them for the long haul, not just the ceremony. I think about my own kid, too, the way we drift in and out of each other's weeks now. The water main break, the film crowd lingering — those are just noises. What stays is that unfinished feeling, the race still running long after the applause fades."
+  },
+  {
+   "createdAt": "2026-12-01T19:17:46.715Z",
+   "type": "reflection",
+   "customId": "cp-POP-00667-c118-PRESS-tue-lambpg",
+   "content": "*I lean back in my chair at the corner table in the Green & Gold, the afternoon light catching the dust in the air. I take a breath before I answer, because this one's close to the bone.*\n\nLook, I'll be honest with you, Angela. I've been in that classroom for over thirty years, and I've seen a hundred of these programs come and go. The ones that reach kids? They don't start with a grant application or a partnership agreement. They start with somebody looking a seventeen-year-old in the eye and saying, \"I see you. I know you're scared, and that's okay. Let's figure this out together.\"\n\nThe best school-to-work programs I've seen—they treat the student like a whole person, not a pipeline target. Theo Park and I ran a writing workshop a few years back where we had kids from the port families, kids whose dads and uncles were being laid off from the shipping slowdown. We didn't just teach them cover letters. We had them write about what their neighborhood was losing. That's when they showed up. That's when they leaned in. Because it was *theirs*.\n\nBut the paperwork? I've watched good intentions drown in it. I've seen a kid get a placement offer, and then the funding verification takes six weeks, and by then the kid's moved twice or taken a night shift at the corner store just to keep the lights on. The system stalls, and the kid doesn't stall—the kid adapts, survives, and the opportunity closes like a door in a draft.\n\nSo what makes it reach them? It's the human contact that outlasts"
+  }
+ ],
+ "readError": null
+}

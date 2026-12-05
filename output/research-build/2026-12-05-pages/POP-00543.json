@@ -1,0 +1,35 @@
+{
+ "popid": "POP-00543",
+ "name": "Derek Obi",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "IT Support Specialist",
+  "Neighborhood": "Rockridge",
+  "OrginCity": "",
+  "BirthYear": "2003",
+  "ageAt2042": 39,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "2",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00030",
+  "employerName": "Oakland Tech Collective",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 17 entries | ? → ? | Dominant:Personal,Neighborhood,Money | Archetype:Drifter | AsOf:c116]\nY3C6 — [Reputation] overheard their own name in a conversation outside the cafe\nY3C6 — [Micro-Event] drove the whole way home without remembering a single turn\nY3C7 — [Personal] heard a kid explain something to a parent with total authority and grinned\nY3C7 — [Civic Perception] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C8 — [Lifestyle-Openness-Up-S] spent too long in a bookstore aisle they'd never stopped at\nY3C8 — [Personal-Openness-Up-S] watched an old man feed pigeons like a ritual and wondered what theirs was\nY3C8 — [Civic Perception-Openness-Up-S] a bartender wipes glasses while half-listening to regulars debate downtown revitalization plans\nY3C9 — [Neighborhood-Outabout-Up-S] felt a lift at Miso Metro after the win\nY3C9 — [Daily-Sociability-Up-S] stayed thirty minutes after the service just catching up in the parking lot\nY3C9 — [Bond] Farah Lindqvist became a real friend, not just a colleague\nY3C10 — [Home] sold the place in Downtown — $161251 in the bank, renting in Rockridge until buying there is in reach\nY3C10 — [Relocation-Drive-Up-M] moved from Downtown to Rockridge — moving up from Downtown — sold the house in Downtown to rent up\nY3C11 — [Neighborhood-Outabout-Up-S] browsed Rockridge's shops briefly\nY3C11 — [Micro-Event-Composure-Down-S] drove the whole way home without remembering a single turn\nY3C11 — [Daily-Family-Up-S] sat in the bleachers at the recreation center and watched their kid strike out looking\nY3C11 — [Undocked-Audience] someone at the bar called a napkin a ledger and nobody laughed\nY3C11 — [Daily-Warmth-Up-S] organized the clothing drive donations and recognized a coat they had donated two years ago\nY3C12 — [Daily-Family-Up-S] wrote half a letter to family, then decided to call instead\nY3C12 — [Neighborhood-Outabout-Up-S] navigated the stroller traffic on College Avenue and silently judged the parking jobs near a tidy sidewalk stretch\nY3C12 — [Personal-Composure-Down-S] couldn't shake a strange dream through the morning coffee\nY3C13 — [Neighborhood-Outabout-Up-S] navigated the stroller traffic on College Avenue and silently judged the parking jobs\nY3C14 — [Neighborhood-Sociability-Up-M] met Farah Lindqvist for coffee at Midnight Bistro and lost track of the hour\nY3C14 — [Neighborhood-Sociability-Down-S] left a small local gathering after ten minutes by the side door\nY3C14 — [Civic Perception-Composure-Up-S] heard someone at the cafe complain about the Baylight District noise and bit their tongue\nY3C14 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit"
+ },
+ "page": [
+  {
+   "createdAt": "2026-10-19T18:15:43.244Z",
+   "type": "reflection",
+   "customId": "cp-POP-00543-c112-PRESS",
+   "content": "I work at Oakland Tech Collective, so I'm on the side that feels the block moving. The building's got new people coming in all the time, and there's a hum to it. But when I walk past Art Walk Cafe or Night Walk Records, I see the same folks, the same pace. They're not standing still, but it's a different rhythm. I think the tech places bring a certain energy, but the small spots—they're the ones that make the block feel like a neighborhood. You watch them, and you wonder if they feel the same push we do, or if they're just holding on."
+  }
+ ],
+ "readError": null
+}

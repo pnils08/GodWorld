@@ -1,0 +1,35 @@
+{
+ "popid": "POP-00299",
+ "name": "Joel Henry",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Plumber",
+  "Neighborhood": "Uptown",
+  "OrginCity": "",
+  "BirthYear": "1976",
+  "ageAt2042": 66,
+  "Gender": "female",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "2",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00018",
+  "employerName": "Bay Tribune",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 17 entries | ? → ? | Dominant:Personal,Media,Neighborhood | Archetype:Connector | Mods:driven,magnetic,warm,curious,steady,family-minded | AsOf:c115]\nY3C5 — [Media] caught the recap of last night's game at the counter and stayed for the second retelling\nY3C5 — [Civic Perception] recognized the OARI van idling outside the corner store and knew better than to ask who they were waiting for\nY3C5 — [Neighborhood] waved at the regulars on the usual route, all present and accounted for\nY3C6 — [Daily] drove the church van for the senior trip and listened to three hours of unfiltered neighborhood gossip\nY3C7 — [Holiday] saw couples enjoying the day\nY3C7 — [Background] had a quiet moment at home\nY3C7 — [Neighborhood] heard the freight trains clanking near the Port and timed their breathing to the rhythm\nY3C7 — [Neighborhood] stopped by a bar patio and noticed something small\nY3C7 — [PrevEvening] overheard someone saw Warriors Alumni Thompson at Da Dough in Temescal last night\nY3C8 — [Daily-Composure-Up-S] closed their eyes during the choir solo and actually felt the tension leave their shoulders near Fox Theater frontage\nY3C8 — [Neighborhood-Sociability-Up-S] waited thirty minutes for a table at a brunch spot because the out-of-town friends insisted on it\nY3C8 — [Casino] the window paid — the week changed color\nY3C9 — [Background-Openness-Up-S] noticed minor shifts in everyday neighborhood flow\nY3C9 — [Sports-Win] argued with a stranger about the Oaks bullpen depth and ended up buying them a beer near a late-night counter\nY3C9 — [Neighborhood-Outabout-Up-S] felt a lift at First Lamp Club after the win\nY3C9 — [Civic Perception-Openness-Up-S] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence\nY3C9 — [Personal-Composure-Up-S] caught their reflection in a shop window and stood a little straighter\nY3C10 — [Personal-Openness-Up-S] watched an old man feed pigeons like a ritual and wondered what theirs was\nY3C10 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit\nY3C11 — [Daily-Family-Down-S] walked past the bedroom that stays clean now and closed the door without going in\nY3C12 — [Undocked-Audience] got into it over whether Elijah Brown froze or just refused to take the cheap shot\nY3C12 — [Sports-Fandom-Up-S] wore the green-and-gold cap to the corner store and got three nods for it\nY3C12 — [Money] the last debt cleared — the ledger finally reads clean\nY3C13 — [Civic Perception-Openness-Down-S] read the flyer about the Fruitvale Transit Hub delays and shook their head at the timeline\nY3C13 — [Neighborhood-Outabout-Down-S] grumbled about the neighborhood over coffee\nY3C14 — [Background-Warmth-Up-S] felt warmth from Uptown's community connections\nY3C14 — [Neighborhood-Sociability-Down-S] skipped a friend's birthday lunch and did not bother to make up a reason"
+ },
+ "page": [
+  {
+   "createdAt": "2026-07-10T02:30:13.253Z",
+   "type": "reflection",
+   "customId": "cp-POP-00299-c100-night",
+   "content": "Man, I still can't believe they traded Richards. That kid was Oakland—homegrown, loyal, gave everything. Paulson talks \"future prospects,\" but what about now? We’re 90-29, and they rip out the heart of the clubhouse? Feels like they’re betting against us, even when we’re winning. Makes you wonder if they ever really believed in this city."
+  }
+ ],
+ "readError": null
+}

@@ -1,0 +1,41 @@
+{
+ "popid": "POP-00277",
+ "name": "Emmet Gorn",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Nurse aide",
+  "Neighborhood": "Uptown",
+  "OrginCity": "",
+  "BirthYear": "1987",
+  "ageAt2042": 55,
+  "Gender": "male",
+  "MaritalStatus": "single",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "SELF_EMPLOYED",
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 10 entries | ? → ? | Dominant:Civic Perception,Neighborhood,Compressed | Archetype:Connector | Mods:relentless,magnetic,steady | AsOf:c115]\nY3C3 — [Daily] heard the commute horror stories secondhand and felt lucky, this once\nY3C3 — [Civic Perception] took the long way home just to check the Baylight fence line's progress near a venue doorway\nY3C4 — [Neighborhood] caught themselves bragging a little about the neighborhood lately\nY3C4 — [Daily] organized the clothing drive donations and recognized a coat they had donated two years ago\nY3C4 — [Neighborhood] passed the community clinic line and recognized three people they went to high school with\nY3C4 — [Background] unpacked a box that had stayed sealed since the last move near a street mural\nY3C5 — [Neighborhood] noticed another new spot opening up in Uptown\nY3C5 — [Sports] a group of fans huddle under an awning debating last night's game, their voices rising above the sound of rain hitting the pavement\nY3C5 — [Media] caught the recap of last night's game at the counter and stayed for the second retelling near a gallery opening\nY3C5 — [Neighborhood] grabbed coffee from the cart outside Kaiser Permanente Oakland before the morning rush hit\nY3C6 — [Daily] checked in with a relative\nY3C7 — [Personal] caught their reflection in a shop window and stood a little straighter\nY3C7 — [Personal] wondered when exactly they became the adult in the room\nY3C8 — [Neighborhood-Sociability-Up-S] recognized a face from years ago across the street\nY3C8 — [Daily-Integrity-Up-S] put on their good suit for the Sunday service because some traditions still matter\nY3C8 — [Personal-Openness-Up-S] re-read an old journal page and didn't recognize the handwriting mood\nY3C9 — [Background-Composure-Up-S] had a quiet moment at home\nY3C10 — [Neighborhood-Sociability-Up-S] a flyer for a seniors lunch program flutters on a community bulletin board\nY3C10 — [Civic Perception-Openness-Up-S] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence\nY3C11 — [Work] drank the free cold brew in the company kitchen and felt completely disconnected from the neighborhood outside\nY3C12 — [Personal-Composure-Down-S] didn't recognize themselves in an old photograph at first glance\nY3C12 — [Work] badged into the Baylight office early and tried not to think about the protestors from last month\nY3C13 — [Neighborhood-Outabout-Up-S] walked the gallery row, stopping at every lit window\nY3C13 — [Daily-Integrity-Up-S] put on their good suit for the Sunday service because some traditions still matter\nY3C13 — [Personal-Drive-Down-S] decided the plan could wait until the new year and felt lighter for it\nY3C14 — [Sports-Loss] caught the Oaks chatter at the gym and joined in like a regular\nY3C14 — [Daily-Sociability-Up-S] stayed thirty minutes after the service just catching up in the parking lot\nY3C14 — [Daily-Family-Up-S] treated the family to takeout on a Friday and called it earned"
+ },
+ "page": [
+  {
+   "createdAt": "2026-07-24T20:30:32.390Z",
+   "type": "reflection",
+   "customId": "cp-POP-00277-c102-afternoon",
+   "content": "*Sighs, rubbing my temples* Honestly? I don’t know half these names Paulson’s moving around, but damn if it ain’t working. Feels like every time I turn on the radio, they’re up another game. Still miss seeing some of the old faces at the Coliseum, though—Richards was a good kid, always waved to us in the stands. But 107 wins? Can’t argue with that. Just hope they don’t price us all out when they finally get that new stadium."
+  },
+  {
+   "createdAt": "2026-08-20T12:30:22.364Z",
+   "type": "reflection",
+   "customId": "cp-POP-00277-c104-morning",
+   "content": "Honestly? I’m quietly hoping today isn’t one of those days where I’m pulled in fifty directions at once. You know, the kind where I don’t even have a moment to catch my breath between patients. But I’m also dreading the silence—those rare quiet moments where my mind starts wandering back to old faces, old times. Sometimes, it’s easier to keep moving than to sit still with it all."
+  }
+ ],
+ "readError": null
+}

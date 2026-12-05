@@ -1,0 +1,41 @@
+{
+ "popid": "POP-00036",
+ "name": "Marcus Osei",
+ "tier": "2",
+ "status": "Active",
+ "row": {
+  "RoleType": "Deputy Mayor (Econ Dev)",
+  "Neighborhood": "Chinatown",
+  "OrginCity": "Oakland",
+  "BirthYear": "1983",
+  "ageAt2042": 59,
+  "Gender": "male",
+  "MaritalStatus": "widowed",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "2",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00017",
+  "employerName": "City of Oakland",
+  "CitizenBio": "Deputy Mayor of Oakland. Has not appeared publicly in several weeks due to a serious health condition. His absence has created a visible gap in city executive operations during a critical policy period.",
+  "LifeHistory": "[Compressed: 18 entries | ? → ? | Dominant:Daily,Civic,Sports | Archetype:Drifter | Mods:anxious | AsOf:c115]\nY3C6 — [Personal] stepped away from City Hall for a quiet walk\nY3C6 — [Media] disagreed with a Tribune column out loud to an empty kitchen\nY3C6 — [Neighborhood] saw someone familiar at a herb shop, exchanged a few words\nY3C7 — [CivicRole-Down-S] A barber in Chinatown kept cutting and said he would believe it when he saw it.\nY3C7 — [Personal] realized the week had passed without a single thing worth retelling\nY3C7 — [Personal] caught a stranger humming their song and felt briefly, wrongly, known\nY3C8 — [Personal-Composure-Down-S] overheard a goodbye at the corner that sounded permanent, and carried it a block\nY3C8 — [Lifestyle-Openness-Up-S] walked a different street home just to see it near a bakery line\nY3C8 — [Neighborhood-Sociability-Up-S] a flyer for a seniors lunch program flutters on a community bulletin board\nY3C9 — [Undocked-Audience] the block put UNDOCKED on and went quiet when the belt haul came up\nY3C9 — [Daily-Sociability-Up-S] drove the church van for the senior trip and listened to three hours of unfiltered neighborhood gossip\nY3C9 — [Bond] Jacquez Tearn became a real friend, not just a colleague\nY3C10 — [Neighborhood-Outabout-Up-S] noticed the new streetlights went in before anyone had to ask\nY3C10 — [Daily-Composure-Up-S] felt a quiet tradeoff settle into place near a herb shop\nY3C10 — [Daily-Integrity-Up-S] put on their good suit for the Sunday service because some traditions still matter\nY3C10 — [FirstFriday-Sociability-Up-S] enjoyed the art walk atmosphere\nY3C11 — [Personal-Composure-Up-S] balanced the weight of the office with personal needs\nY3C11 — [Neighborhood-Sociability-Up-S] squeezed past three-generation tables at Eight Treasures Dim Sum House\nY3C11 — [Personal-Composure-Down-S] didn't recognize themselves in an old photograph at first glance\nY3C11 — [Neighborhood-Openness-Up-S] spent the afternoon at the Oakland Asian Cultural Center before dinner\nY3C12 — [Personal-Composure-Up-S] wondered when exactly they became the adult in the room\nY3C12 — [Civic Perception-Openness-Down-S] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C13 — [Background-Outabout-Down-S] stayed on the couch while the street fair started outside\nY3C14 — [Background-Outabout-Down-S] ignored the knock and kept the lights off until the footsteps faded\nY3C14 — [Work-Drive-Up-M] stayed late to finish the count with Jillian Tort\nY3C14 — [Daily-Family-Up-M] played catch with Miguel Joson until it got too dark to see the ball"
+ },
+ "page": [
+  {
+   "createdAt": "2026-09-07T18:17:13.293Z",
+   "type": "reflection",
+   "customId": "cp-POP-00036-c106-PRESS",
+   "content": "Look, I got banged up in that accident, sure, but walking these streets now—seeing how many folks are struggling worse than me—that's what rattles me. Chinatown's got more sick people than any other neighborhood right now. Five names on the hospital records just this cycle, and I'm one of 'em. Makes you wonder what's slipping through the cracks when even the council member can't dodge it."
+  },
+  {
+   "createdAt": "2026-11-16T19:18:15.899Z",
+   "type": "reflection",
+   "customId": "cp-POP-00036-c116-PRESS-mon-ldbffe",
+   "content": "What's rattling me is seeing how many folks in Chinatown are struggling, and it's not just us. Downtown Oakland's got its own issues. If 13 people there are making headlines, that's 13 too many. We need to make sure our economic development plans are actually helping people on the ground, not just the ones with the loudest voices."
+  }
+ ],
+ "readError": null
+}

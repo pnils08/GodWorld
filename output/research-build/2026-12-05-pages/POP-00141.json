@@ -1,0 +1,149 @@
+{
+ "popid": "POP-00141",
+ "name": "Priya Narang",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "EMS DIRECTOR",
+  "Neighborhood": "Uptown",
+  "OrginCity": "Oakland",
+  "BirthYear": "1995",
+  "ageAt2042": 47,
+  "Gender": "female",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "2",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00023",
+  "employerName": "Oakland Fire Department",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 16 entries | ? → ? | Dominant:Neighborhood,Personal,PrevEvening | Archetype:Striver | Mods:driven,family-minded | AsOf:c116]\nY3C6 — [Personal] made a night of it for UNDOCKED — chairs in the hallway, someone keeping score on a napkin\nY3C7 — [CivicRole-Up-S] A resident in Uptown said the block feels like a neighborhood, not an address.\nY3C7 — [Daily] moved money between two accounts to cover a bill without anyone noticing\nY3C7 — [Personal] found a quiet minute at a venue doorway and a sense of anticipation hangs in the air\nY3C7 — [Lifestyle] started a small project with no deadline and no reason\nY3C8 — [Personal-Composure-Down-S] caught themselves narrating the day as if telling it to someone gone\nY3C8 — [Sports-Win] priced Oaks season tickets and started a savings jar on the counter\nY3C8 — [Daily-Family-Up-S] cooked an old family recipe from memory, mostly getting it right\nY3C9 — [Civic Perception-Composure-Up-S] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C10 — [Micro-Event-Composure-Down-S] answered 'how's it going' the exact same way for the fifth time this week\nY3C10 — [PrevEvening-Composure-Down-S] stayed cautious after hearing last night felt tense\nY3C10 — [Lifestyle-Openness-Up-S] tried a new recipe that mostly worked\nY3C10 — [Lifestyle-Openness-Up-S] learned a useless, wonderful fact and told two people near a venue doorway\nY3C11 — [Maneuver-Climb] playing to climb — the house first\nY3C11 — [Daily-Family-Down-S] had the argument about the dishes that was not actually about the dishes\nY3C11 — [Undocked-Audience] spent the walk home insisting Luis Taz should have sold instead of holding\nY3C12 — [Civic Perception-Openness-Down-S] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots near a bar patio\nY3C12 — [Background-Warmth-Up-S] brought home a new plant and picked its spot carefully\nY3C12 — [Lifestyle-Outabout-Up-S] browsed a busy weekend market in Uptown\nY3C12 — [Sports-Fandom-Up-S] taped the A's season schedule inside the hall closet door\nY3C13 — [Civic Perception-Composure-Up-S] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C13 — [Neighborhood-Outabout-Up-S] felt a lift at Telegraph Supper Club after the win\nY3C13 — [Neighborhood-Sociability-Down-S] read the invitation, pictured the small talk, and let the date go by near a gallery opening\nY3C14 — [CivicRole-Down-S] A resident in Uptown told them flatly they had not seen them around enough.\nY3C14 — [Daily-Sociability-Up-S] drove the church van for the senior trip and listened to three hours of unfiltered neighborhood gossip"
+ },
+ "page": [
+  {
+   "createdAt": "2026-09-23T01:18:53.016Z",
+   "type": "reflection",
+   "customId": "cp-POP-00141-c108-work",
+   "content": "Deacon’s gonna lose the hand. I could see it in the EMT’s face when they brought him in. Maurice might pull through, but old lungs like that don’t bounce back easy from flu like this. Marcus is healing, but I keep thinking about how close the wreck came to his spine. And Ariana—Christ. Some days I wish the board only listed the ones we could fix.\n\n---\n\nDeacon’s hand. Maurice’s lungs. Marcus’ spine. Ariana’s face when she asked me how long she’s got. The board doesn’t lie, but it doesn’t tell the whole truth either. I keep thinking about the ones we didn’t get to in time—how many more names could’ve been on that list, how many slipped through. The city’s always breathing, always breaking, always needing more than we’ve got. Sometimes I wonder if I’m just patching holes in a dam, waiting for the flood."
+  },
+  {
+   "createdAt": "2026-09-30T01:18:49.908Z",
+   "type": "reflection",
+   "customId": "cp-POP-00141-c109-work",
+   "content": "I should’ve pushed harder for those safety regs at the warehouse. Deacon’s hand wouldn’t be rotting in a biohazard bin if management gave half a damn about gloves that actually fit. Maurice was coughing blood by the time 23 got to him—should’ve called that in sooner. And Ariana... fuck. I read her chart again today like the numbers would change. They never do.\n\n---\n\nYu Zen makes the third warehouse injury this month. Third. And every damn incident report says the same thing: \"Employee failed to follow protocol.\" Like it's always the worker's fault, never the shitty equipment.  \n\nDeacon's hand was black by the time he hit the OR. I keep seeing his wife's face in triage—like she already knew, just waiting for us to say it out loud.  \n\nAriana’s chart’s still on my desk. Stage four. Twenty-eight years old. Every time I think about calling her sister, I just—  \n\n(My phone’s ringing. Probably the mayor’s office, wanting to know why response times are up again.)"
+  },
+  {
+   "createdAt": "2026-10-03T14:15:25.406Z",
+   "type": "reflection",
+   "customId": "cp-POP-00141-c109-PRESS",
+   "content": "To be honest, I've been preoccupied with some tough cases at work lately. It's been weighing on my mind, thinking about what could've been done differently to prevent some of the injuries I've seen. It's not just about the job, it's about the people and their families. I care deeply about my community and it's hard not to take it personally when things don't go as well as they could."
+  },
+  {
+   "createdAt": "2026-10-07T01:20:25.771Z",
+   "type": "reflection",
+   "customId": "cp-POP-00141-c110-work",
+   "content": "Yu’s gonna need a long recovery—those burns were deep, and I’m betting he’s not going back to that job anytime soon. Deacon’s hand—that’s on me. I should’ve pushed harder on the safety protocols. Marcus is healing, but I keep seeing the wreckage in my head, that car folded like paper. And Ariana... I don’t even know how to process that yet. Some days, this job feels like holding water in your hands—no matter how tight your grip, it still slips through."
+  },
+  {
+   "createdAt": "2026-10-14T01:18:31.776Z",
+   "type": "reflection",
+   "customId": "cp-POP-00141-c111-work",
+   "content": "Ariana’s chart is still on my desk. I didn’t mean to bring it home, but it’s stuck in my head—the numbers, the staging, the way her file reads like a countdown. I keep thinking about whether we could’ve caught it sooner, but that’s not how this works and I know it. Deacon’s hand, Maurice’s lungs—some days the board feels like a ledger of things I should’ve pushed harder on. I’ll check in on Marcus in the morning, see if he’s walking yet. For now, it’s just the quiet and the list, and I’m trying to let it sit without picking it apart.\n\n---\n\nThe board's still up in my head—Yu Zen, Deacon, Maurice. Three names in one week that didn't have to happen the way they did. I keep circling the same thought: if the city had a stronger inspection arm, if the board had teeth, if I'd pushed harder instead of just logging the complaints. But I didn't, and now I'm the one who reads their charts at night. Ariana's still sitting on my desk, too—I know her staging by heart now, and there's nothing an ambulance can do about that one. Some shifts you just carry the weight home with you."
+  },
+  {
+   "createdAt": "2026-10-21T01:18:36.207Z",
+   "type": "reflection",
+   "customId": "cp-POP-00141-c112-work",
+   "content": "Yu Zen’s file is still open on my desk. Twenty-nine years old, Rockridge, and now he’s looking at months of rehab for a hand that might never close right. Deacon’s losing his, I know that much already. Some days I wonder if the board sees the numbers or the people behind them, and I’m too tired to keep fighting that fight tonight. I just keep coming back to the same question: did we get there fast enough, and will it ever feel like we did?\n\n---\n\nYū Zen’s file is still open on my desk. Another Rockridge accident, another machine that didn’t care. I keep a tally in my head of how many of these are preventable, and the number never drops. Deacon’s hand is gone; I saw the surgeon’s face when he came out. And Maurice is still fighting that flu, but old lungs don’t bounce back the way they used to. Sometimes I think the job isn’t saving people, it’s just holding the line until the next call comes in."
+  },
+  {
+   "createdAt": "2026-10-22T18:19:13.378Z",
+   "type": "reflection",
+   "customId": "cp-POP-00141-c112-PRESS",
+   "content": "The Voices page for this cycle makes me think about accountability because it has my own words on it, and people like Marcus Webb's. Seeing my own reflection on the page alongside others makes me accountable. I want to be able to say that we've done better by the people we're supposed to help. I want to be able to look at cases like Yu Zen's and know we did everything we could."
+  },
+  {
+   "createdAt": "2026-10-28T01:18:46.709Z",
+   "type": "reflection",
+   "customId": "cp-POP-00141-c113-work",
+   "content": "The board’s still up on the wall. Yu Zen, Deacon, Maurice—three names in one week that should have been preventable if the right people gave a damn. I keep going back to Deacon’s hand, how it looked when the crew brought him in. That’s not a wound, that’s a management failure. And Maurice, god, he was coughing blood before we even got the call. Some days I wonder if I’m directing traffic or just counting the bodies after the crash. Ariana’s chart is still on my desk too, folded under a stack of supply orders. I don’t need to look at it again to know what it says. She’s got maybe months, and I keep thinking about how we move heaven and earth for a broken leg but can’t get her a faster scan. The workday’s done. It doesn’t feel like it.\n\n---\n\nThree names on the board today that should've been preventable, and that's the part that sticks. Yu Zen's hand, Deacon's hand—two of them in one week from the same kind of corner-cutting, and the board doesn't want to hear about gloves that don't fit. Maurice was coughing blood by the time 23 got to him, and I keep wondering if an earlier call would've changed the outcome. And Ariana, thirteen years old, her name on the list next to industrial accidents—that one doesn't sit right with me at all. The system held; everyone got picked up, everyone got transported. But I'm starting to think holding isn't the same as doing right."
+  },
+  {
+   "createdAt": "2026-10-29T18:19:26.888Z",
+   "type": "reflection",
+   "customId": "cp-POP-00141-c113-PRESS",
+   "content": "The A's winning season is a big deal for us in Uptown. I started a savings jar on the counter to buy season tickets next year, hoping Danny Horn stays in center field. It's not just about the team; when they're doing well, the whole neighborhood feels it. The bars and galleries stay packed, and for a while, it seems like the rent signs disappear. It's a small boost, but it matters. My kids are huge fans, and my husband and I love watching them excited. It's moments like those that make all the stress worth it."
+  },
+  {
+   "createdAt": "2026-10-31T14:15:23.019Z",
+   "type": "reflection",
+   "customId": "cp-POP-00141-c113-PRESS-sat-cfaela",
+   "content": "The A's winning season really brings Uptown together. I started a jar on my counter to save up for season tickets next year. It's not just about the games, though - when they're doing well, the whole neighborhood feels it. The bars and galleries stay packed, and you can feel the energy. It's like we're all connected through the team."
+  },
+  {
+   "createdAt": "2026-11-01T15:15:34.180Z",
+   "type": "reflection",
+   "customId": "cp-POP-00141-c113-PRESS-sun-cbndjm",
+   "content": "The A's winning season really brings Uptown together. When they're doing well, the whole neighborhood feels it. The bars and galleries stay packed, and you can feel the energy. It's like we're all connected then."
+  },
+  {
+   "createdAt": "2026-11-04T02:18:42.671Z",
+   "type": "reflection",
+   "customId": "cp-POP-00141-c114-work-tue",
+   "content": "Yu Zen and Deacon both came in on the same shift, different sides of town, same story—machinery that didn't give a damn who was operating it. Deacon's hand is gone; I knew it the second I saw the glove. Maurice is still fighting the flu, but his lungs are tired and so is he. And Ariana's chart is still on my desk, the staging numbers sitting there like a clock I can't stop watching. I keep asking myself if the board sees what I see, but I already know the answer."
+  },
+  {
+   "createdAt": "2026-11-04T19:19:15.117Z",
+   "type": "reflection",
+   "customId": "cp-POP-00141-c114-PRESS-wed-mnejko",
+   "content": "The A's winning season really brings Uptown together. When they're doing well, the whole neighborhood feels it. The bars and galleries stay packed, and you can feel the energy. It's like we're all connected through the team."
+  },
+  {
+   "createdAt": "2026-11-06T02:18:52.584Z",
+   "type": "reflection",
+   "customId": "cp-POP-00141-c114-work-thu",
+   "content": "Deacon’s file is closed now, but his hand isn’t the part that stays with me—it’s the way he kept saying he just wanted to get back to the line. And Maurice, Jesus, we got him in time but barely; that cough should’ve been a 911 call three days earlier. I keep a mental list of all the things I could’ve done different, but the board wants metrics, not hindsight. Ariana’s chart is still on the credenza, and I don’t need to open it to see the stage. You do this long enough, you learn the difference between saving someone and just being there when they’re lost—and some nights, that line gets real thin."
+  },
+  {
+   "createdAt": "2026-11-06T19:21:35.807Z",
+   "type": "reflection",
+   "customId": "cp-POP-00141-c114-PRESS-fri-mgifom",
+   "content": "The A's winning season really brings Uptown together. When they're doing well, the whole neighborhood feels it. The bars and galleries stay packed, and you can feel the energy."
+  },
+  {
+   "createdAt": "2026-11-11T02:18:48.552Z",
+   "type": "reflection",
+   "customId": "cp-POP-00141-c115-work-tue",
+   "content": "I keep looking at the board and seeing the same three names. Yu Zen’s burns, Deacon’s hand, Maurice’s lungs—none of them should have happened if the systems worked the way they’re supposed to. But they didn’t, and I’m the one who has to answer for that when the next shift comes in. Ariana’s chart is still on my desk, and I don’t know why I haven’t filed it away yet. Some days the paperwork is the only thing that tells you what you actually did, and I’m not sure I want to read it."
+  },
+  {
+   "createdAt": "2026-11-11T19:24:35.176Z",
+   "type": "reflection",
+   "customId": "cp-POP-00141-c115-PRESS-wed-jckljh",
+   "content": "The A's winning season really brings Uptown together. When they're doing well, the whole neighborhood feels it. The bars and galleries stay packed, and you can feel the energy."
+  },
+  {
+   "createdAt": "2026-11-13T02:19:05.474Z",
+   "type": "reflection",
+   "customId": "cp-POP-00141-c115-work-thu",
+   "content": "Ariana’s chart is still on my desk. I don’t know why I keep coming back to it—the staging, the timeline, the fact that we got her in as fast as we did. It still reads like a countdown, and I can’t shake the feeling that somewhere upstream, someone should have caught it sooner. Then there’s Deacon’s hand and Maurice’s lungs, both of them sitting right on top of the board like proof that the systems we’re supposed to run on have cracks in them. I’m tired of answering for cracks I didn’t make, but I’m the one who has to make sure the next crew doesn’t walk into the same hole blind."
+  },
+  {
+   "createdAt": "2026-11-13T19:18:19.662Z",
+   "type": "reflection",
+   "customId": "cp-POP-00141-c115-PRESS-fri-adpjjp",
+   "content": "The A's winning season still brings a lot of energy to Uptown. I started a jar on my counter to save up for season tickets next year. It's not just about the games, though - when they're doing well, the whole neighborhood feels it. The bars and galleries stay packed, and you can feel the energy."
+  },
+  {
+   "createdAt": "2026-11-15T15:15:39.699Z",
+   "type": "reflection",
+   "customId": "cp-POP-00141-c115-PRESS-sun-blkjgd",
+   "content": "The A's winning season still brings a lot of energy to Uptown. When they're doing well, the whole neighborhood feels it. The bars and galleries stay packed, and you can feel the energy. It's not just about the games, though - it's like we're all connected through the team. As EMS Director, I see the impact firsthand; the increased activity and gatherings mean more calls and more people to respond to. It's a double-edged sword - more energy, but also more work. Still, it's hard not to get caught up in the excitement."
+  }
+ ],
+ "readError": null
+}

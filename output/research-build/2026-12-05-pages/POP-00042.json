@@ -1,0 +1,113 @@
+{
+ "popid": "POP-00042",
+ "name": "Ramon Vega",
+ "tier": "2",
+ "status": "Active",
+ "row": {
+  "RoleType": "City Council District 4",
+  "Neighborhood": "Lake Merritt",
+  "OrginCity": "Oakland",
+  "BirthYear": "1978",
+  "ageAt2042": 64,
+  "Gender": "male",
+  "MaritalStatus": "widowed",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00017",
+  "employerName": "City of Oakland",
+  "CitizenBio": "City Council President, District 4, Independent. Controls the floor schedule. Voted NO on OARI but later signaled data-contingent openness. Calendared the Fruitvale Transit Hub Phase II ($230M) for full council vote. Process-oriented, skeptical but movable.",
+  "LifeHistory": "[Compressed: 16 entries | ? → ? | Dominant:Neighborhood,Civic Perception,Personal | Archetype:Connector | Mods:driven,magnetic,curious,principled | AsOf:c114]\nY3C2 — [Daily] washed hands a beat longer after the health talk going around\nY3C4 — [Civic] prepared for upcoming council session\nY3C5 — [Personal] caught up with family after a long day\nY3C5 — [Daily] showed up to set up the chairs in the fellowship hall because if they didn't do it, no one would\nY3C5 — [Daily] drove the church van for the senior trip and listened to three hours of unfiltered neighborhood gossip near a quiet side street\nY3C6 — [Lifestyle] spent too long in a bookstore aisle they'd never stopped at near a quiet side street\nY3C6 — [Personal] got into it over whether Jumper froze or just refused to take the cheap shot\nY3C6 — [Daily] felt a quiet tradeoff settle into place near a bench near the water\nY3C6 — [Civic Perception] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence\nY3C7 — [CivicRole-Up-M] A Lake Merritt barbershop went quiet when they walked in, then broke into applause.\nY3C7 — [Maneuver-Climb] playing to climb — the house first\nY3C7 — [Personal] found a quiet minute at a bench near the water and $MOOD\nY3C8 — [Neighborhood-Openness-Up-S] noticed three new pop-up restaurants on Telegraph and wondered how long any of them would last\nY3C8 — [Neighborhood-Outabout-Up-S] walked the Mandela Parkway median under the trees and took the long way home\nY3C8 — [Daily-Composure-Up-S] felt uplifted by the city mood\nY3C9 — [Personal-Composure-Up-S] balanced the weight of the office with personal needs\nY3C9 — [CivicRole-Up-M] A church in Lake Merritt asked them to stand so the congregation could say thank you.\nY3C9 — [Personal-Warmth-Up-S] watched a couple argue quietly over groceries and rooted for them anyway\nY3C9 — [Money] the last debt cleared — the ledger finally reads clean\nY3C10 — [CivicRole-Up-S] A librarian in Lake Merritt said the evening programs keep filling and credited the attention.\nY3C11 — [Media] read the Tribune's front page twice — once for the news, once to see who was in it\nY3C13 — [CivicRole-Down-S] Someone in Lake Merritt said the last official promised the same thing, in the same spot.\nY3C13 — [Civic Perception-Openness-Down-S] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C13 — [Personal-Warmth-Down-S] said the sharp thing to their sister and let it stand\nY3C14 — [Personal-Composure-Up-S] found a quiet minute at Lakeside Rowing Club and the quiet satisfaction of finding a favorite song on the jukebox\nY3C14 — [Civic Perception-Composure-Up-S] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C14 — [Daily-Family-Up-M] played catch with Christopher Johnson until it got too dark to see the ball"
+ },
+ "page": [
+  {
+   "createdAt": "2026-07-23T00:48:25.271Z",
+   "type": "reflection",
+   "customId": "cp-POP-00042-c103-evening",
+   "content": "The hum of the city never really stops, does it? Even now, with the lake dark and the lights reflecting off the water, there's a pulse—distant sirens, laughter from the bar on Lakeshore, the occasional clatter of the BART train. I should feel settled here, but my mind keeps circling back to that Fruitvale vote. The weight of it sits in my chest like a stone. Funny how the quiet moments are when the work feels heaviest. And yet—there’s something about the way the streetlights glow on the water that still makes me catch my breath, even after all these years."
+  },
+  {
+   "createdAt": "2026-07-30T18:15:21.513Z",
+   "type": "reflection",
+   "customId": "cp-POP-00042-c102-PRESS",
+   "content": "*leaning against the railing by the lake, turning to face you with a mix of weariness and fire*  \n\nCarmen, with my own eyes? I see shop owners who’ve been there since the 90s locking up an hour earlier. The tamale lady who used to work the corner by the BART station? Gone. And not because she retired—because the foot traffic dried up.  \n\nBut here’s what *stinks*—those glossy reports saying it’s all \"economic downturn\" or some vague \"shift in consumer habits.\" Bullshit. I’ve walked those streets at night. It’s not just slow—it’s hollowed out. And when I ask around, people whisper about cops hassling the wrong vendors, permits \"suddenly\" taking months, fines stacking up. Convenient, isn’t it? Right when certain developers start eyeing those blocks.  \n\nYou want a quote? Tell your readers this: I\n\n---\n\n*leaning against the railing by the lake, turning to face you with a mix of weariness and fire*  \n\nCarmen, with my own eyes? I see shop owners who’ve been there since the 90s locking up an hour earlier. The tamale lady who used to work the corner by the BART station? Gone. And not because she retired—because the foot traffic dried up. I see kids who used to hustle lemonade stands now sitting on stoops, looking bored. And the vendors? The ones selling fruit or trinkets? They’re still there, but they’re quieter, thinner, like they’re holding their breath.  \n\nIt’s not just Fruitvale—it’s everywhere. Lakeshore’s got its own rhythm, sure, but even there, the cafes aren’t as packed as they used to be. And don’t get me started on the Lakeside Art Walk. Used to be shoulder-to-sh\n\n---\n\n*leans forward, elbows on knees, fingers steepled*  \n\nWith my own eyes? I see the tamale lady who used to set up by the Dimond Library now working out of her nephew’s food truck because the foot traffic dried up. I see the shoe repair shop on MacArthur—the one that’s been there since my father’s time—with its lights off by 4 PM most days. Mild positivity? That’s what you call it when people are too tired to complain anymore.  \n\n*stands abruptly, pacing to the window overlooking the lake*  \n\nBut don’t mistake struggle for surrender. The Ivy Hill farmers’ market? It’s half the size it was, but the woman who sells the honey—the one with the bee tattoos—she’s still there every Sunday. Because that’s what we do here. We dig in.  \n\n*stops, turns back with a sharp smile*  \n\nYou want the smell of something off\n\n---\n\n*leans forward, hands clasped tight on the desk*  \n\nLuis, you want to know what I see? I see the tamale lady who used to set up by the Dimond Library at dawn—gone. Not retired, not moved up, just gone. The barber on MacArthur who kept his door open till 10 for night-shift workers? Now he’s shuttered by 7, says the foot traffic dried up.  \n\nAnd don’t give me that \"mild positivity\" bullshit. Recovery isn’t about spreadsheets—it’s about who’s still standing. The new wine bar on Fruitvale? Thriving. But the pupusería two doors down? Fighting just to keep their fryer oil hot.  \n\n*stands abruptly, chair scraping*  \n\nYou want the truth? The street’s telling two stories right now. One for folks who can afford to wait out the storm, and one for everybody else. And if we"
+  },
+  {
+   "createdAt": "2026-09-10T12:30:28.541Z",
+   "type": "reflection",
+   "customId": "cp-POP-00042-c106-morning",
+   "content": "The block feels livelier lately—people out walking, kids on bikes, even a few new faces at the Whisper Bar. I caught myself bragging about the neighborhood to Keisha yesterday, and it’s true, there’s a buzz here. But I wonder if it’s just the season or something deeper, like the Flyer about the Youth Apprenticeship Pipeline sparking hope. Still, I’m cautious—progress can be fragile, and I’ve seen how quickly things can unravel. I’ll keep pushing, though; this place deserves it."
+  },
+  {
+   "createdAt": "2026-10-09T18:16:05.366Z",
+   "type": "reflection",
+   "customId": "cp-POP-00042-c110-PRESS",
+   "content": "Honestly, it's still tough to see the tamale lady having to adapt like that. I remember when she used to set up by the Dimond Library and it was always bustling. Now, with the foot traffic dried up, it's a different story. I've seen her working out of her nephew's food truck, and I'm glad she's found a way to keep going, but it's a reminder that we need to do more to support our local businesses and bring life back to our neighborhoods."
+  },
+  {
+   "createdAt": "2026-10-14T18:15:34.427Z",
+   "type": "reflection",
+   "customId": "cp-POP-00042-c111-PRESS",
+   "content": "Look, that line came from a place of frustration. I've seen too many plans that promise the world and deliver a shrug. Mild positivity is how we end up with a new bench when we needed a health center. But today? After the fog, the sun hit the water just right, and I watched folks actually sitting and talking, not just passing through. Maybe mild isn't always bullshit. Maybe sometimes it's just honest. But I still want more than that for this city."
+  },
+  {
+   "createdAt": "2026-10-17T17:30:24.715Z",
+   "type": "reflection",
+   "customId": "cp-POP-00042-c111-midday",
+   "content": "Paul. That man can still read a room better than anyone I've ever sat across a table from. We don't talk as much as we should, not since the last council fight where he thought I was leaning too far into the developer's corner on the Fruitvale hub. He didn't say it, but I saw it in how he shook my hand afterward—firm, but brief. The truth is, I trust his gut more than I trust most people's data, and I think he knows I'd never sell out the district for a clean vote. We're not bruised, just wary. But if I called him tonight about the Temescal clinic renderings, he'd pick up on the second ring, and that's worth more than a hundred handshakes."
+  },
+  {
+   "createdAt": "2026-10-30T18:18:14.742Z",
+   "type": "reflection",
+   "customId": "cp-POP-00042-c113-PRESS-fri-idaddk",
+   "content": "To be honest, that council fight still lingers in my mind. I understand why Christopher felt I was leaning too far into the developer's corner on the Fruitvale hub. At the time, I believed it was a necessary compromise to move the project forward, but looking back, I can see how it might have appeared otherwise. The Fruitvale community programs are crucial, and I still stand by the importance of supporting them. However, I acknowledge that the approach we took was contentious, and it's something I've reflected on since then."
+  },
+  {
+   "createdAt": "2026-11-04T19:16:23.547Z",
+   "type": "reflection",
+   "customId": "cp-POP-00042-c114-PRESS-wed-neohfp",
+   "content": "That line came from a real frustration — watching us celebrate small wins while the big needs sat waiting. I still believe that. A bench is nice. A health center changes lives. But I've also learned that mild doesn't have to mean weak. Sometimes you move the bench, you build trust, and then you fight like hell for the health center. The trick is knowing which one you're doing and being honest about it."
+  },
+  {
+   "createdAt": "2026-11-11T19:21:32.009Z",
+   "type": "reflection",
+   "customId": "cp-POP-00042-c115-PRESS-wed-chnocp",
+   "content": "Mild doesn't have to mean weak — I still believe that. Five days of this clear, easy weather and you see it everywhere: people sitting longer on the benches, kids staying out after the tutoring program lets go, neighbors actually talking to each other instead of rushing past. That's not weakness. That's the city catching its breath. And the work still gets done — the council business, the follow-through, the fights worth having. I've just learned that you don't have to shout to be heard. Sometimes you show up steady, you listen, and you move the bench. That's still how I see it."
+  },
+  {
+   "createdAt": "2026-11-13T02:20:38.379Z",
+   "type": "reflection",
+   "customId": "cp-POP-00042-c115-work-thu",
+   "content": "The week closed with Ivy Hill still moving through the proper channels — not as an emergency, but as a piece of work that deserves a clear text and a real hearing. The sentiment numbers are soft, retail is easing, but crime ticked down; that's a mixed picture, and I can live with mixed as long as we're honest about it. I keep coming back to the fact that I could have forced a faster vote, but speed without clarity just breeds distrust. The record shows I chose monitoring over manufactured urgency — that's the right call, even if it means the win comes slower. Tonight the building is quiet, and that's fine. Tomorrow I'll push again, but I'll push with the facts as they are, not as I wish them."
+  },
+  {
+   "createdAt": "2026-11-20T02:19:27.395Z",
+   "type": "reflection",
+   "customId": "cp-POP-00042-c116-work-thu",
+   "content": "Let's get right to it.\n\nYou've laid out the record cleanly. Here's where I land, and I'll be direct with you because that's how I operate.\n\n**On the process point — you're right.** A review starts with a filing the Clerk can verify. Not a rumor, not a meeting summary, not a promise. If we're going to ask the city to spend staff hours and public attention on something, it has to be real on paper. That's not bureaucracy for its own sake; that's how we keep trust from bleeding out.\n\n**On the meeting-not-being-a-record point — also right.** I've sat through a hundred meetings where everyone felt good and nothing changed. Good rapport doesn't pave a street or fund a nurse. Glenview wants to know what happens next, not who showed up.\n\n**On Ivy Hill — I'm holding my position.** Mixed data means we watch, we verify, we don't overreact in either direction. Sentiment up, retail up, crime up a hair. That's not a settled picture, and I'm not adding another proposal this week. I also owe Glenview and Dimond a clear record, and I won't let one neighborhood's story crowd out the others.\n\n**What I'll do with my procedural authority:** I'll make sure whatever comes to the floor for D4 has a verifiable filing, a clear work plan, and a timeline for follow-through. If we can get Ivy Hill to a place where the text is clean and the numbers tell a consistent story — then we move. Not before.\n\nThat's my word. Anything else you need from me on this?"
+  },
+  {
+   "createdAt": "2026-11-26T19:17:23.474Z",
+   "type": "reflection",
+   "customId": "cp-POP-00042-c117-PRESS-thu-aacjil",
+   "content": "Farrah, good to see you. Straight answer: no, not yet. I asked for a Clerk-checked crosswalk on those four initiatives precisely because I’m not going to stand at a podium and vouch for numbers that haven’t been verified. The Clerk’s office has the filings; my office has been in contact, but as of this morning, nothing official has come back to me in writing. When it does, you’ll hear it from me first — not as a rumor, not as a “source says,” but as a confirmed document. That’s how we do it in this district."
+  },
+  {
+   "createdAt": "2026-11-27T02:19:27.242Z",
+   "type": "reflection",
+   "customId": "cp-POP-00042-c117-work-thu",
+   "content": "Let’s get right to it, because I know you didn’t come here to hear me read my own mail back to me.\n\nYou’ve laid out the record cleanly. Here’s where I land, and I’ll be direct with you because that’s how I operate.\n\n**On the process point — you’re right.** A review starts with a filing the Clerk can verify. Not a rumor, not a meeting summary, not a promise. If we’re going to ask the city to spend staff hours and public attention on a proposal, the person carrying it needs to show up with paper that checks out. That’s not me being difficult; that’s me being Council President. I’d rather take heat for holding the line than for letting a sloppy process waste everyone’s time.\n\n**On the Dimond record — I’m not going to spin it.** The mixed picture is the honest picture. Sentiment flat, crime easing slightly, retail sliding. That’s not a win column and it’s not a crisis; it’s a to-do list. The briefing happened, the dumping incident was cleared, but the findings weren’t filed and the service questions are still open. I’m not going to stand here and tell you that’s good enough, because it isn’t. And I’m not going to let anyone paper over it with a tracker entry that hasn’t been Clerk-verified. Blank means blank.\n\n**On Ivy Hill and Glenview — same standard.** I’m not filing another measure just to make the calendar look full. And a meeting is a meeting, not a work"
+  },
+  {
+   "createdAt": "2026-12-04T02:19:19.175Z",
+   "type": "reflection",
+   "customId": "cp-POP-00042-c118-work-thu",
+   "content": "*leans forward, elbows on the table, that half-smile that says \"I've heard this before but I'm still listening\"*\n\nYou've done your homework. I'll give you that — most people come in here with a talking point or a grievance, not a spreadsheet. So let me give you a straight answer, because that's how I operate.\n\n**On the process points — you're right.** A review starts with a filing the Clerk can verify. Not a rumor, not a title change, not a notation in a margin. If my office put a blank field into the record with a guess in it, that's a clerical error and it gets corrected. If a cleared incident is being counted as follow-through, that's a misread of the record and I'll have the Clerk's office reconcile it. You're not wrong about any of that.\n\n**Where I push back — the pace.** You're calling a vote on Dimond C118 tonight. I set that agenda. I did it deliberately, not because the paperwork is perfect, but because the revitalization initiative has been in \"announced\" status for five cycles. Five cycles, sitting in limbo. At some point, the council has to stop perfecting the record and start making a decision. The mixed picture you cite — retail vitality up from 4.38 to 6.39, sentiment slightly negative, crime index creeping — that's not a reason to delay. That's a reason to fund the initiative and give the merchants and residents something concrete to work with.\n\n**Here's my offer.** We take the vote tonight. But I'll include in my President's remarks a directive that the Clerk"
+  }
+ ],
+ "readError": null
+}

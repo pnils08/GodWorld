@@ -1,0 +1,41 @@
+{
+ "popid": "POP-00247",
+ "name": "Baxter Thompson",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Construction laborer",
+  "Neighborhood": "Rockridge",
+  "OrginCity": "",
+  "BirthYear": "2000",
+  "ageAt2042": 42,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "UNTRACKED",
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 14 entries | ? → ? | Dominant:PrevEvening,Civic Perception,Personal | Archetype:Connector | Mods:driven,magnetic,steady | AsOf:c115]\nY3C4 — [Reputation] made a night of it for UNDOCKED — chairs in the hallway, someone keeping score on a napkin\nY3C5 — [Friction] noticed the corner had a different crowd after dark\nY3C5 — [Civic Perception] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C6 — [Daily] drove the church van for the senior trip and listened to three hours of unfiltered neighborhood gossip\nY3C6 — [Sports] caught the recap at the counter this morning and stayed for the second retelling\nY3C6 — [Sports] sensed the city's sports excitement\nY3C6 — [Personal] watched a couple argue quietly over groceries and rooted for them anyway\nY3C7 — [Sports] planned the whole weekend around a day game\nY3C7 — [PrevEvening] heard folks still talking about last night's Henry Rivas shines in game 4, while Horn stays hot and Mark Aitken and Isley Kelley provide power. | John Ellis bounces back in game 5 to win the A's their 7th World Series title under Mike Paulson. Eric Taveras fittingly provides the power along with veterans Darrin Davis , and Mark Aitken. Vinnie Keane , Benji Dillon appear in their final games. | The Oaks visit the Chicago Bulls, The Oaks lose their 4th straight pre-season game. The Chicago Bulls, where Paulson ran the the front office last season, gets the better of him in this matchup | The Oaks welcome the Miami Heat to Oakland to lose their final preseason game. The Oaks are winless as a franchise between rookie camp and preseason. | A's win their 7th championship in the \"Paulson\" era. A storybook ending to a farewell season for both Vinnie Keane and Benji Dillon near a bookstore corner\nY3C7 — [Background] couldn't sleep for the wind rattling the window frame\nY3C7 — [Daily] coped with the colder winter evening\nY3C8 — [Civic Perception-Openness-Down-S] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C8 — [Personal-Drive-Down-S] realized the week had passed without a single thing worth retelling\nY3C8 — [Sports-Fandom-Up-S] framed an old ticket stub that had finally earned its frame\nY3C9 — [Micro-Event-Composure-Up-S] realized the same seven meals had rotated for a month, and shrugged\nY3C10 — [Media] read the Tribune's front page twice — once for the news, once to see who was in it\nY3C11 — [Civic Perception-Sociability-Up-S] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C11 — [Lifestyle-Outabout-Up-S] browsed a busy weekend market in Rockridge\nY3C11 — [Daily-Family-Up-S] checked in with a relative\nY3C11 — [Neighborhood-Outabout-Up-S] felt a lift at Claremont Table after the win\nY3C12 — [Background-Composure-Up-S] stepped outside briefly; peaceful moment\nY3C13 — [Personal-Drive-Down-S] noticed they had stopped saying what they meant to do next near a bookstore corner\nY3C13 — [Civic Perception-Composure-Up-S] saw an Oakland Alternative Response Initiative team de-escalate a situation quietly on the corner\nY3C13 — [Civic Perception-Openness-Down-S] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C14 — [FirstFriday-Openness-Up-S] soaked in the creative energy\nY3C14 — [Undocked-Audience] told anyone who would listen David Okonkwo was going to get noticed this time\nY3C14 — [Personal-Drive-Down-S] noticed they had stopped saying what they meant to do next\nY3C14 — [Personal-Openness-Up-S] re-read an old journal page and didn't recognize the handwriting mood"
+ },
+ "page": [
+  {
+   "createdAt": "2026-07-22T00:30:18.107Z",
+   "type": "reflection",
+   "customId": "cp-POP-00247-c102-evening",
+   "content": "Honestly? I think I'm restless because I can feel time moving faster these days. Fifty-seven ain't old, but it's not young either, and there's still so much I want to build, to fix, to leave behind. That A's team firing on all cylinders reminds me of being 30 and feeling unstoppable—now I gotta find that fire in different ways. Maybe that's why I bought that coffee today—small gestures feel like planting seeds. And hearing Jan hum my song... damn, that's the stuff that keeps me steady when the rest of me wants to run a mile a minute."
+  },
+  {
+   "createdAt": "2026-12-04T19:17:29.889Z",
+   "type": "reflection",
+   "customId": "cp-POP-00247-c118-PRESS-fri-iikiam",
+   "content": "Celeste, I appreciate you coming by. Look, I’ll be straight with you — I’ve been saying that about David for a while now. Not because I’m some scout or know the game inside out, but because I’ve been around enough to recognize when a guy’s got that *it*. The way he moves, the way he doesn’t waste a second on the field — he’s got that fire you can’t teach. I told anyone at the block party who’d listen: this time, people are gonna see him.\n\nAs for the argument — I’m not sure which one you mean. I’ve had a few loud conversations about baseball and life, but if you’re talking about something specific that happened, I wasn’t part of it. I’m a construction guy, not a sports writer. I just call it like I see it, and I still think David’s gonna make noise. You don’t need a press box to know that."
+  }
+ ],
+ "readError": null
+}

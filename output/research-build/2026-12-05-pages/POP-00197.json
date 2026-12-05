@@ -1,0 +1,35 @@
+{
+ "popid": "POP-00197",
+ "name": "Rigo Ryno",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Vintage Clothing Store Owner",
+  "Neighborhood": "Temescal",
+  "OrginCity": "",
+  "BirthYear": "1980",
+  "ageAt2042": 62,
+  "Gender": "male",
+  "MaritalStatus": "single",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "SELF_EMPLOYED",
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 13 entries | ? → ? | Dominant:Neighborhood,Personal,Civic Perception | Archetype:Anchor | Mods:driven,outgoing,steady,devoted to family | AsOf:c116]\nY3C3 — [Neighborhood] navigated the stroller traffic on College Avenue and silently judged the parking jobs\nY3C4 — [Civic Perception] counted cranes on the skyline from the bus stop and got a different number than yesterday\nY3C4 — [Neighborhood] dodged the running groups circling the lake and found a quiet bench near the pergola\nY3C6 — [PrevEvening] adjusted today's plans after last night's gridlock\nY3C6 — [Neighborhood] heard the steady thump of a bassline from three cars down at the stoplight and nodded along near Temescal Alley\nY3C6 — [Daily] caught the talk going around about the wine spill on artwork\nY3C7 — [Neighborhood] navigated the stroller traffic on College Avenue and silently judged the parking jobs\nY3C7 — [Micro-Event] noticed the calendar squares all look alike lately, and couldn't decide if that's peace\nY3C8 — [Civic Perception-Composure-Up-S] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C8 — [Daily-Outabout-Down-S] coped with the colder winter evening\nY3C8 — [Neighborhood-Composure-Down-S] navigated around a film crew blocking the sidewalk near the waterfront and rolled their eyes near a Temescal cafe\nY3C8 — [Undocked-Audience] kept the secret that they check the UNDOCKED names every cycle the way some people check scores\nY3C9 — [Sports-Win] argued with a stranger about the Oaks bullpen depth and ended up buying them a beer\nY3C9 — [QoL-Outabout-Down-S] found another shop on the block keeping short hours\nY3C9 — [Lifestyle-Openness-Up-S] listened to a style of music they'd always skipped, twice\nY3C10 — [Neighborhood-Sociability-Up-S] a flyer for a seniors lunch program flutters on a community bulletin board\nY3C10 — [Civic Perception-Openness-Up-S] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence\nY3C10 — [Sports-Fandom-Up-S] bought a new A's jersey and still riding the high from last night's win\nY3C10 — [Undocked-Audience] kept count of the systems a pilot had seen out loud, waiting for the tenth like it was a home run\nY3C12 — [Daily-Family-Up-S] cooked an old family recipe from memory, mostly getting it right near a pharmacy counter\nY3C13 — [Personal-Composure-Up-S] realized they're becoming more like an older relative — and didn't mind\nY3C13 — [Background-Drive-Down-S] moved the half-built shelf from the table to the closet, still half-built\nY3C14 — [Undocked-Audience] argued whether a retired insurance adjuster belongs in a cockpit at all and lost the argument to the belt haul\nY3C14 — [Personal-Drive-Up-S] noticed younger people asking them for advice now"
+ },
+ "page": [
+  {
+   "createdAt": "2026-07-23T00:53:42.265Z",
+   "type": "reflection",
+   "customId": "cp-POP-00197-c103-evening",
+   "content": "The hum of AC units and distant BART trains never really stops, does it? I can hear Danny's kids laughing in their backyard two houses down - that sound carries like church bells in this neighborhood. The shop's neon sign flickers when the 57 bus goes by, casting these quick blue shadows across my living room wall. Sometimes I think about all the hands that touched the clothes in my store before they got here - all those lives pressing against ours without knowing it. My daughter left a sweater here last visit, still draped over the chair like she might walk in any minute."
+  }
+ ],
+ "readError": null
+}

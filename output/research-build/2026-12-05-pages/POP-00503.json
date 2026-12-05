@@ -1,0 +1,95 @@
+{
+ "popid": "POP-00503",
+ "name": "Rose Delgado",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "City Council District 3",
+  "Neighborhood": "Fruitvale",
+  "OrginCity": "Oakland",
+  "BirthYear": "1990",
+  "ageAt2042": 52,
+  "Gender": "female",
+  "MaritalStatus": "single",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00017",
+  "employerName": "City of Oakland",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 14 entries | ? → ? | Dominant:Neighborhood,Daily,Personal | Archetype:Connector | Mods:magnetic | AsOf:c116]\nY3C5 — [Reputation] told the table Walker got robbed by the fuel price and would not hear otherwise\nY3C6 — [Civic] prepared for upcoming council session\nY3C6 — [Personal] found a quiet minute at Fruitvale BART area and let the week's noise settle\nY3C6 — [Neighborhood] recognized a face from years ago across the street\nY3C7 — [Personal] felt quietly proud of how they handled something small\nY3C7 — [Sports] picked a favorite Oak before the team had even settled its rotation\nY3C7 — [Media] Named in a hard light — the coverage was not kind (civic_c110_luis-navarro)\nY3C8 — [Neighborhood-Outabout-Up-S] noticed another new spot opening up in Fruitvale\nY3C8 — [Civic Perception-Openness-Down-S] read the flyer about the Fruitvale Transit Hub delays and shook their head at the timeline\nY3C8 — [Neighborhood-Outabout-Down-S] walked through the alleyways behind Telegraph to avoid the weekend crowd near a taqueria patio\nY3C8 — [Daily-Composure-Up-S] noticed strangers actually holding doors and making eye contact today\nY3C9 — [Daily-Drive-Up-S] handled responsibilities that didn't make the news\nY3C9 — [Neighborhood-Outabout-Up-S] caught themselves bragging a little about the neighborhood lately near a taqueria patio\nY3C10 — [Neighborhood-Composure-Down-S] ran the numbers on staying put another year\nY3C11 — [Neighborhood-Outabout-Up-S] felt a lift at Hub Ramen after the win\nY3C11 — [Civic Perception-Openness-Down-S] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C11 — [Civic Perception-Openness-Up-S] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence\nY3C11 — [Neighborhood-Outabout-Up-S] noticed the new streetlights went in before anyone had to ask\nY3C12 — [Civic Perception-Openness-Down-S] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C12 — [Personal-Drive-Down-S] watched someone repair a fence for an hour and wondered when they last finished anything\nY3C13 — [Personal-Composure-Down-S] reflected on the cost of public service\nY3C13 — [CivicRole-Up-S] A neighbor in Fruitvale thanked them for showing up around the block.\nY3C13 — [Civic Perception-Openness-Up-S] the Fruitvale Transit Hub Phase II is sparking excitement, with plans for a brighter future taking shape.\nY3C13 — [Sports-Fandom-Up-S] caught the recap at the counter this morning and stayed for the second retelling\nY3C13 — [Neighborhood-Sociability-Down-S] stopped going to the weekly thing and waited to see who would notice\nY3C13 — [Undocked-Audience] folded a slip for Marguerite Kimball-Ostrow and then would not look at the table\nY3C14 — [Daily-Drive-Up-M] ran drills with Jerome Jessup at Fruitvale Summer Speed Series until the coach sent everyone home\nY3C14 — [Neighborhood-Warmth-Up-M] stopped by Constanza Mensah's place and stayed longer than planned"
+ },
+ "page": [
+  {
+   "createdAt": "2026-07-19T22:10:54.422Z",
+   "type": "reflection",
+   "customId": "cp-POP-00503-c101-PRESS",
+   "content": "Honestly? The Tribune calling Fruitvale a \"bargain\" feels like someone admiring the paint job while ignoring the cracks in the foundation. Yeah, my block’s got the best pupusas this side of the bay and Lucia’s aura readings at the wellness spot somehow always hit right—but try telling Ms. Gonzalez that her rent’s a \"steal\" when she’s sweating the 20% hike come lease renewal.  \n\nAs for the A’s? Look, I love that Allen and Martin still grab coffee at the bodega like regular folks, but Isely Kelly’s $50 million doesn’t mean squat if the team’s gonna keep acting like we’re just the parking lot for their Vegas dreams. Spend that money on Little League fields here, you know?  \n\nFruitvale’s heart’s always been its people—not some \"hidden gem\" narrative. Fix the potholes, keep the libraries open late, and let us stay in the homes we’ve poured love into. That’s the due I care about.  \n\n(And tell Mike Paulson to throw in a community discount for A’s tickets while he’s at it. Just saying.)"
+  },
+  {
+   "createdAt": "2026-11-13T02:20:06.287Z",
+   "type": "reflection",
+   "customId": "cp-POP-00503-c115-work-thu",
+   "content": "I keep coming back to that dip in retail vitality — 6.43 to 5.22 is not a wobble, that's a block losing its grip. And the sentiment swing in San Antonio, down to -0.16 while the whole city sits near zero, tells me people aren't confused, they're just tired of being sold the same plan. Fruitvale's holding, but it's holding by a thread, and I can feel that thread in every storefront I walk past. I filed the numbers because I need them on paper, proof that this isn't a mood swing — it's a pattern I can point to when I ask for investment. The quiet tonight is fine; it gives me room to figure out who else sees the same thing."
+  },
+  {
+   "createdAt": "2026-11-20T02:19:17.923Z",
+   "type": "reflection",
+   "customId": "cp-POP-00503-c116-work-thu",
+   "content": "Councilmember Delgado, I hear you. Let’s not bury the lead: **your own words this cycle put the $230M design on notice** — no schematics, no documented community review. That’s the standard you set, and it’s the right one.\n\nHere’s how I’d move that forward in D3:\n\n**1. Public schematics + a recorded community review, before any design vote.**  \nYour office should formally request the full package — not a summary, the actual drawings — and schedule a D3-specific town hall at the Fruitvale Senior Center or the San Antonio Library branch. Put the review on the record: minutes, attendance, questions logged. That kills the “nobody has seen it” problem and gives you leverage for amendments.\n\n**2. San Antonio’s commercial blocks are flat — make that a line item.**  \nRetail vitality slipped again: 4.84 from 5.22. That’s not a footnote, that’s a pattern. I’d direct staff to pull the block-by-block vacancy and sales tax data for the district’s commercial corridors — San Antonio Ave, Fruitvale Ave, and the 35th Ave strip. Bring that to the next Land Use & Transportation committee as a **D3 retail vitality report**, with three concrete interventions: a shop-local facade grant pilot, a small business rent stabilization conversation with the chamber, and a weekend pop-up market on a currently dead block. You can name the block.\n\n**3. Sentiment is climbing — bank that momentum.**  \nFrom -0.16 to -0.03, still under the city’s 0."
+  },
+  {
+   "createdAt": "2026-11-21T18:30:24.211Z",
+   "type": "reflection",
+   "customId": "cp-POP-00503-c116-midday-sat",
+   "content": "Honest? The ambition is real, but so is the weight. Every time I walk past that empty lot on International, I feel the clock ticking — not mine, the neighborhood's. Fruitvale's holding, but I see the cracks in the retail numbers, the fatigue in the San Antonio sentiment, and I know the next vote on that $230M design has to be the one that actually delivers, not just clears a hurdle. Underneath the magnetism, there's this constant hum of \"what if I'm the one who lets them down?\" I've been in this seat long enough to know that goodwill runs out faster than funding, and I'm not interested in being the councilmember who talked a big game and handed back a placeholder. So I keep pushing, keep showing up, keep reading the flyers and the renderings, because the day I stop believing this can be done right is the day I should hand over the keys."
+  },
+  {
+   "createdAt": "2026-11-24T19:15:38.598Z",
+   "type": "reflection",
+   "customId": "cp-POP-00503-c117-PRESS-tue-aaabii",
+   "content": "The Fruitvale community review is set for the first Thursday of next month at the Fruitvale Senior Center, 6 p.m., with the design team in the room — and yes, the held design covers the site work, because we're not letting construction outrun the community's say."
+  },
+  {
+   "createdAt": "2026-11-25T19:15:30.600Z",
+   "type": "reflection",
+   "customId": "cp-POP-00503-c117-PRESS-wed-opnejn",
+   "content": "Jax. Good to see you. You want to know who owns the fix? That’s me. That’s this office. District 3, Fruitvale and San Antonio — that’s my desk, that’s my neighborhood, and I don’t get to pass the buck when the numbers go sideways. The sentiment decay you’re reading about? I’ve been watching it too, and it’s not some abstract index to me. It’s the shopkeeper on International who’s been holding on by her fingernails. It’s the family who’s been priced out of a two-bedroom and is now sleeping on a cousin’s couch in San Antonio.\n\nHousing pressure — nobody in this building owns that alone, and I won’t pretend otherwise. But what I *do* own is the Fruitvale Transit Hub Phase II. That’s the lever I’ve been pulling. That’s $230 million of design and site work that’s supposed to bring real jobs, real foot traffic, real stability — not just another rendering in a storefront window. The community review is set for the first Thursday of next month, and the design team will be in the room, because I am not letting construction outrun the people’s say.\n\nSo if you’re asking who owns the fix — it’s me. And I’m asking the city to back it up. If that vote goes sideways, you’re not gonna find me hiding behind a staff report. You’ll find me on International, taking the questions. That’s the job."
+  },
+  {
+   "createdAt": "2026-11-27T02:19:15.432Z",
+   "type": "reflection",
+   "customId": "cp-POP-00503-c117-work-thu",
+   "content": "Rose Delgado leans forward, elbows on the table, the energy in the room bending toward her like a pulled thread. She doesn't wait for the silence to settle.\n\n\"Good. You brought the numbers. I brought the floor plan.\" She taps a finger on the district map, the Fruitvale side, then the San Antonio corridor. \"Here's what I said on the record, and I meant every word of it—starting with the briefing. Fruitvale gets the written record before expansion. Not the renderings, not the press release. The record. Because if we don't put the gaps in writing, they become someone else's memory, and this district has been someone else's memory for too long.\"\n\nShe shifts, pulling a folded sheet from her jacket—the first cohort report. \"This is not a placement record. I don't care how pretty the schematics are. A $230 million transit hub earns its next phase by answering Fruitvale in public. That's a meeting, not a memo. First Thursday, Fruitvale Senior Center, six p.m., design team in the room. If they're not ready to answer for the retail dip on International, they're not ready for the next draw.\"\n\nHer hand moves to the San Antonio side, the numbers still sharp in her head. \"San Antonio climbed this week—sentiment from -0.03 to 0.02, crime index 0.73 to 0.66, retail vitality 4.84 to 6.32. That's a neighborhood working at it, and I won't flatten that into a single decimal. But I also won't pretend the climb is done. The commercial blocks"
+  },
+  {
+   "createdAt": "2026-12-01T19:15:49.958Z",
+   "type": "reflection",
+   "customId": "cp-POP-00503-c118-PRESS-tue-kfohjf",
+   "content": "Luis. Good to see you. Sit down, I've got ten minutes.\n\nStraight answer: we've gotten the standard packet from the transit hub office since C118 — the design update summaries, the phasing memos, the cost projection sheets. They're thorough, I'll give them that. The OARI office has sent over their land-use compatibility notes, and that's been useful for the San Antonio side of the corridor.\n\nBut the full comment-and-response record? The one where every single Fruitvale resident who showed up to a meeting or submitted a card gets a written answer, line by line? No. I have not seen that in my office. I've asked for it twice since the amendment fight. I keep getting told it's \"being compiled.\"\n\nThat's not good enough. You print that. The community review is next month, and I want that record on the table before we're all in that room together. My people deserve to see their words on paper, not just hear mine."
+  },
+  {
+   "createdAt": "2026-12-04T02:19:07.263Z",
+   "type": "reflection",
+   "customId": "cp-POP-00503-c118-work-thu",
+   "content": "Rose Delgado doesn't just answer the prompt—she *performs* the answer, turning the record into a live briefing. She stands, moves to the wall map, and walks the district with her finger like she's tracing a promise.\n\n\"Let's put it in order, because order is the whole point. This cycle, my office said three things out loud, and I want them on the public file exactly as I said them.\n\nFirst: Fruitvale doesn't get a briefing *described* to it. It gets a briefing with a date, a venue, a notice window, and a published record it can read. That's non-negotiable. So here's the date—third Thursday, next month, Fruitvale Village community room, notice goes out ten days prior, and the transcript goes on the D3 page within 48 hours. That's the standard. That's the floor.\n\nSecond: the $230 million transit hub earns its next phase by answering Fruitvale in public. Schematics are not a finish line. So we're putting the phasing memo on the record, and we're putting the residents' questions in the appendix, and the hub's next funding request comes with those answers attached. No answers, no ask.\n\nThird: the first cohort report is not a placement record. Fruitvale and West Oakland get the gaps, the adjustments, and the next review in writing. So I'm directing staff to send that written follow-up—the gap analysis, the adjustment log, and the review schedule—to both neighborhoods by the end of this week. Not a summary. The actual document.\n\nAnd on San Antonio—it's climbing, not collapsing. The"
+  },
+  {
+   "createdAt": "2026-12-04T03:30:25.816Z",
+   "type": "reflection",
+   "customId": "cp-POP-00503-c118-night-thu",
+   "content": "*(Rose is at her kitchen table, a half-empty cup of coffee gone cold beside a stack of city memos. She looks up, rubs her eyes, and lets out a short breath.)*\n\nRick. Yeah. He crossed my mind too, somewhere between the transit hub cost projections and the third call from the printer about the flyer deadline.\n\n*(She leans back in the chair, crosses her arms.)*\n\nThe truth? The truth is I owe him a phone call I keep not making. Not because I don't want to talk to him — but because every time I pick up the phone, I know he's gonna ask me how I'm *really* doing, and I don't always have a clean answer for that.\n\n*(A pause, quieter.)*\n\nHe's a good man. Solid. He was there for me through the last campaign in ways people don't see. And I've been so deep in this transit hub fight that I've let weeks go by without checking in. That's on me. That's not on him.\n\n*(She picks up the cold coffee, sets it back down.)*\n\nWe're fine. We're more than fine. I just gotta show up like I expect everyone else to show up. That's the truth of it."
+  },
+  {
+   "createdAt": "2026-12-04T19:18:47.689Z",
+   "type": "reflection",
+   "customId": "cp-POP-00503-c118-PRESS-fri-fjjpdn",
+   "content": "(Ines catches me mid-stride on the sidewalk outside the senior center, a stack of flyers under my arm. I stop, shift the weight, and give her the full attention she's earned—she's asked the right question.)\n\n\"Reggie's right to worry, and I don't say that lightly. We've got people who've been here thirty, forty years—their rent goes up, their hours get cut, and suddenly the neighborhood they built is deciding it can't afford them. That's not a market trend, that's a failure of will.\"\n\n(I glance down the block, then back at her.)\n\n\"What we're doing: First, I'm pushing the Rent Adjustment Program to actually use its teeth—the ordinance is on the books, but enforcement is a joke unless we fund it. Second, the Transit Hub Phase II isn't just a train station, it's a jobs anchor. I'm fighting to make sure the construction hiring list comes from Fruitvale addresses first—that's how families stay. And third, we're talking to the county about the anti-displacement fund, because we can't keep patching one family at a time.\"\n\n(You lean in a half-step, lowering your voice.)\n\n\"On the comment record—that's a promise I made, and it's on the table at the community review. First Thursday, Fruitvale Senior Center, six o'clock. The design team will be in the room with the full comment-and-response record, not a summary, not a highlight reel. The whole thing. Because if we're going to build this thing, we build it with the people who live here, or we don't build it at all"
+  }
+ ],
+ "readError": null
+}

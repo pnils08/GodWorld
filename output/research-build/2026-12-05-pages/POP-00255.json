@@ -1,0 +1,35 @@
+{
+ "popid": "POP-00255",
+ "name": "Howard Travis",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Construction laborer",
+  "Neighborhood": "Piedmont Ave",
+  "OrginCity": "",
+  "BirthYear": "1995",
+  "ageAt2042": 47,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "2",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "UNTRACKED",
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "Y3C2 — [CareerState] industry=service|employer=large|level=1|tenure=1|income=low|careerMod=0.92|lastT=0|skill=general:0.2,operations:0.01|bizId=UNTRACKED|Updated:c106\n[Compressed: 14 entries | ? → ? | Dominant:Neighborhood,Civic Perception,Compressed | Archetype:Connector | Mods:driven,outgoing,steady,family-minded | AsOf:c115]\nY3C2 — [Personal] watched a couple argue quietly over groceries and rooted for them anyway\nY3C3 — [Sports] traded an extra ticket for a promise to bring the kid next time\nY3C3 — [Lifestyle] spent too long in a bookstore aisle they'd never stopped at near the hospital cafeteria\nY3C4 — [Background] moved quietly through a cold evening\nY3C4 — [Personal] found a quiet minute at the hospital cafeteria and let the week's noise settle\nY3C4 — [Neighborhood] walked past the old Mandela Parkway encampment site and felt the quiet tension of the new development\nY3C6 — [PrevEvening] still feeling the energy from last night's city buzz near a tree-lined cafe\nY3C7 — [Community] noticed community members connecting\nY3C7 — [Daily] drove the church van for the senior trip and listened to three hours of unfiltered neighborhood gossip\nY3C7 — [Neighborhood] dodged the running groups circling the lake and found a quiet bench near the pergola\nY3C7 — [Civic Perception] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C8 — [Sports-Fandom-Up-S] bought a new A's jersey and felt the season starting to turn\nY3C9 — [Neighborhood-Outabout-Up-S] stepped over a puddle reflecting the Tribune Tower neon and thought about taking a picture\nY3C9 — [Work] swept sawdust into a pile taller than the trash can beside it\nY3C9 — [Bond] Ariana Lee became a real friend, not just a colleague\nY3C9 — [TrustGuarded] had it out with Julie Santos, and it did not settle\nY3C11 — [Recovering] caught up on sleep and woke up feeling like themselves again\nY3C11 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit\nY3C11 — [Daily-Family-Up-S] caught their partner humming the song they'd had stuck all day\nY3C11 — [Lifestyle-Openness-Up-S] tried a new recipe that mostly worked near a bench on the hospital grounds\nY3C12 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit\nY3C12 — [Civic Perception-Composure-Down-S] recognized the OARI van idling outside the corner store and knew better than to ask who they were waiting for\nY3C13 — [Personal-Composure-Up-S] found a quiet minute at a bench on the hospital grounds and the muffled thump of a car stereo playing last summer's hit\nY3C13 — [PrevEvening-Outabout-Down-S] adjusted today's plans after last night's gridlock near a calm sidewalk stretch\nY3C13 — [PrevEvening-Outabout-Up-S] ran into neighbors at The Keane Family Block Party near a tree-lined cafe\nY3C14 — [Daily-Fandom-Up-M] took JR Rosado to the game and explained the infield fly rule twice\nY3C14 — [PrevEvening-Outabout-Down-S] stayed in and watched Bay Area Alert last night\nY3C14 — [Personal-Drive-Down-S] put the paintbrush back in the jar without finishing the canvas\nY3C14 — [Civic Perception-Composure-Up-S] heard someone at the cafe complain about the Baylight District noise and bit their tongue\nY3C14 — [Daily-Family-Up-M] played catch with Kaila Jordache until it got too dark to see the ball"
+ },
+ "page": [
+  {
+   "createdAt": "2026-09-04T17:30:26.289Z",
+   "type": "reflection",
+   "customId": "cp-POP-00255-c105-midday",
+   "content": "Honestly, it’s the damn noise from that construction site on Grand. It’s been weeks now, and every morning it’s the same jackhammer drill right into my skull. I know they’ve got a job to do, but it’s like they’re timing it for when I’m trying to focus. Maybe it’s not the noise itself—just everything piling up lately. Feels like I’m carrying a weight I didn’t even notice until something like this shakes it loose."
+  }
+ ],
+ "readError": null
+}

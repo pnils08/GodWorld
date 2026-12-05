@@ -1,0 +1,41 @@
+{
+ "popid": "POP-00905",
+ "name": "Kalyani Alvarez",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Pastry Chef",
+  "Neighborhood": "Temescal",
+  "OrginCity": "Oakland",
+  "BirthYear": "1999",
+  "ageAt2042": 43,
+  "Gender": "female",
+  "MaritalStatus": "divorced",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "2",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00043",
+  "employerName": "OakHouse",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 15 entries | ? → ? | Dominant:Neighborhood,Money,Compressed | Archetype:Drifter | AsOf:c116]\nY3C2 — [Daily] saw someone familiar at a pharmacy counter, exchanged a few words\nY3C6 — [Daily] caught a busker's tune on the corner and hummed it the rest of the walk\nY3C6 — [Sports] picked a favorite Oak before the team had even settled its rotation\nY3C7 — [Neighborhood] noticed a familiar face missing from the morning routine\nY3C7 — [Background] unpacked a box that had stayed sealed since the last move\nY3C7 — [Daily] played a relative's voicemail twice before saving it again\nY3C8 — [Undocked-Audience] did the math on how many nights it would take to catch Eric Taveras and kept the number to themselves\nY3C8 — [Personal-Drive-Down-S] realized the week had passed without a single thing worth retelling\nY3C8 — [Civic Perception-Sociability-Up-S] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C8 — [Civic Perception-Openness-Up-S] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence\nY3C9 — [Daily-Warmth-Up-S] smelled something on the stove next door that belonged to childhood\nY3C9 — [Neighborhood-Sociability-Up-S] held the door and got a whole conversation for it\nY3C9 — [Sports-Win] memorized the starting rotation for the Oaks and tested themselves on the BART ride home\nY3C10 — [Daily-Warmth-Up-S] organized the clothing drive donations and recognized a coat they had donated two years ago\nY3C10 — [PrevEvening-Outabout-Down-S] adjusted today's plans after last night's gridlock\nY3C10 — [Media] read the Tribune's front page twice — once for the news, once to see who was in it\nY3C10 — [Neighborhood-Outabout-Up-S] felt a lift at OakTown Social after the win\nY3C11 — [Lifestyle-Openness-Up-S] looked up how something works and came away more amazed, not less\nY3C11 — [Work] badged into the Baylight office early and tried not to think about the protestors from last month\nY3C12 — [Daily-Composure-Up-S] slipped into the back pew at Foothill Baptist Tabernacle just to sit somewhere air-conditioned and quiet\nY3C13 — [Background-Composure-Up-S] spent time at a corner store; routine stop\nY3C13 — [Neighborhood-Sociability-Down-S] nodded at a neighbor's hello and kept walking so it couldn't become a conversation\nY3C13 — [Civic Perception-Openness-Up-S] counted cranes on the skyline from the bus stop and got a different number than yesterday\nY3C13 — [Background-Outabout-Down-S] told their kid the water looked cold and put the swimsuits back in the closet\nY3C13 — [Personal-Composure-Up-S] found a quiet minute at a pharmacy counter and the hum of a bassline from a passing car\nY3C14 — [Daily-Family-Up-M] played catch with Juniper Walken until it got too dark to see the ball\nY3C14 — [Neighborhood-Sociability-Up-M] met Idris Karim for coffee at Shafter Street Coffee and lost track of the hour\nY3C14 — [Neighborhood-Sociability-Down-S] chose the self-checkout to skip the usual few words with the cashier\nY3C14 — [Daily-Family-Up-S] wrote half a letter to family, then decided to call instead"
+ },
+ "page": [
+  {
+   "createdAt": "2026-09-18T18:16:09.350Z",
+   "type": "reflection",
+   "customId": "cp-POP-00905-c107-PRESS",
+   "content": "Working with Mimmie and Jesus at OakHouse has been a real pleasure. We each bring something unique to the table, and it’s been rewarding to see how our different styles complement each other. It’s not just about the pastries we create, but the camaraderie and shared passion that make the team special."
+  },
+  {
+   "createdAt": "2026-11-10T18:30:26.776Z",
+   "type": "reflection",
+   "customId": "cp-POP-00905-c115-midday-tue",
+   "content": "The parking spot in front of my building. Somebody in a white van with a plumbing logo has been squatting there for three days now, not even moving for street sweeping. I know it’s public parking. I know I don’t own it. But I circled the block twice this morning with a trunk full of pastry boxes and my back already aching. It’s such a small thing. I think I’m just tired — tired of the little frictions, the way the city crowds in on you even when you’re just trying to get from your car to your door. It doesn’t matter. It really doesn’t. But I stood there a second longer than I should have, just staring at that van, and I felt the whole week sitting in my shoulders."
+  }
+ ],
+ "readError": null
+}

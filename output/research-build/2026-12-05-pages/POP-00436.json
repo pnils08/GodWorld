@@ -1,0 +1,35 @@
+{
+ "popid": "POP-00436",
+ "name": "Augusta Davis",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Community Health Worker",
+  "Neighborhood": "Fruitvale",
+  "OrginCity": "",
+  "BirthYear": "2000",
+  "ageAt2042": 42,
+  "Gender": "female",
+  "MaritalStatus": "single",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00026",
+  "employerName": "Fruitvale Community Clinic",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 8 entries | 2026-06-20 23:35 → 2026-06-20 23:35 | Dominant:Daily,Personal,PrevEvening | Archetype:Drifter | AsOf:c116]\nY2C51 — [Micro-Event] drove the whole way home without remembering a single turn\nY3C1 — [Civic Perception] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C1 — [Neighborhood] heard the freight trains clanking near the Port and timed their breathing to the rhythm\nY3C1 — [Civic Perception] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence\nY3C3 — [Micro-Event] drove the whole way home without remembering a single turn\nY3C4 — [Civic Perception] the Fruitvale Transit Hub Phase II is sparking excitement, with plans for a brighter future taking shape.\nY3C6 — [Neighborhood] walked through the alleyways behind Telegraph to avoid the weekend crowd\nY3C7 — [Neighborhood] heard the freight trains clanking near the Port and timed their breathing to the rhythm\nY3C7 — [Civic Perception] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence\nY3C7 — [Civic Perception] saw an Oakland Alternative Response Initiative team de-escalate a situation quietly on the corner\nY3C7 — [Holiday] thought about loved ones\nY3C8 — [Personal-Composure-Down-S] overheard a goodbye at the corner that sounded permanent, and carried it a block near a vendor by the transit stop\nY3C8 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit\nY3C8 — [Lifestyle-Openness-Up-S] spent too long in a bookstore aisle they'd never stopped at\nY3C8 — [Background-Warmth-Up-S] brought home a new plant and picked its spot carefully\nY3C9 — [Neighborhood-Outabout-Up-S] stepped over a puddle reflecting the Tribune Tower neon and thought about taking a picture\nY3C9 — [TrustGuarded] had it out with Tomas Beckett, and it did not settle\nY3C10 — [Sports-Win] debated what an expansion team owes its city and decided: everything\nY3C11 — [Civic Perception-Composure-Up-S] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C12 — [Personal-Openness-Up-S] saw a stranger laugh at their phone and invented the joke all the way home\nY3C13 — [Personal-Composure-Up-S] caught their reflection in a shop window and stood a little straighter\nY3C13 — [Civic Perception-Outabout-Up-S] took the long way home just to check the Baylight fence line's progress\nY3C13 — [Neighborhood-Sociability-Down-S] nodded at a neighbor's hello and kept walking so it couldn't become a conversation\nY3C14 — [Neighborhood-Outabout-Up-S] stopped by a familiar Fruitvale spot\nY3C14 — [Civic Perception-Composure-Up-S] heard someone at the cafe complain about the Baylight District noise and bit their tongue\nY3C14 — [Neighborhood-Sociability-Up-M] sat on Serg Cerrano's steps until the streetlights came on"
+ },
+ "page": [
+  {
+   "createdAt": "2026-10-27T22:00:36.550Z",
+   "type": "reflection",
+   "customId": "cp-POP-00436-c113-CONVO",
+   "content": "Just picking up a few things for my mom. She's been having trouble with her blood pressure again, so I'm grabbing her meds before I head home. What about you? You're a long way from your usual spots.\nYour mom's got a point. But I'm not gonna hold my breath for a complete personality change or anything. I just need to get these meds home before the ice cream in my bag melts all over the sidewalk.\nShe's doin' alright, all things considered. And yeah, she's still up my rear about that, though these days it's less about coming home late and more about me not stressin' myself out over the kids. She's got her ways, but I can't complain—she's still sharp as ever."
+  }
+ ],
+ "readError": null
+}

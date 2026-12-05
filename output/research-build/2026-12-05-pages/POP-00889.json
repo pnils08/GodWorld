@@ -1,0 +1,35 @@
+{
+ "popid": "POP-00889",
+ "name": "Noor Ng",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Environmental Consultant",
+  "Neighborhood": "KONO",
+  "OrginCity": "Oakland",
+  "BirthYear": "2016",
+  "ageAt2042": 26,
+  "Gender": "female",
+  "MaritalStatus": "single",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "SELF_EMPLOYED",
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 11 entries | ? → ? | Dominant:Neighborhood,Civic Perception,Compressed | Archetype:Drifter | AsOf:c116]\nY3C5 — [Sports] hung the new Oaks banner in the window facing the street\nY3C5 — [Daily] treated the family to takeout on a Friday and called it earned\nY3C6 — [Daily] found a forgotten photograph tucked in a book and sat with it a while\nY3C6 — [Neighborhood] held the door and got a whole conversation for it\nY3C6 — [Daily] wrote half a letter to family, then decided to call instead\nY3C6 — [Civic Perception] saw an Oakland Alternative Response Initiative team de-escalate a situation quietly on the corner\nY3C7 — [Civic Perception] read the flyer about the Fruitvale Transit Hub delays and shook their head at the timeline\nY3C7 — [Civic Perception] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C7 — [Neighborhood] smelled the al pastor roasting from three blocks down International and realized they hadn't eaten all day\nY3C7 — [Neighborhood] stopped by a pop-up studio and noticed something small\nY3C8 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit\nY3C8 — [PrevEvening-Composure-Down-S] stayed cautious after hearing last night felt tense\nY3C8 — [Neighborhood-Warmth-Up-S] helped someone carry groceries up the block\nY3C8 — [Background-Drive-Up-S] finally fixed the thing that had been broken for months\nY3C9 — [Micro-Event-Composure-Up-S] caught the coffee order coming out of their mouth before deciding to order it\nY3C9 — [Neighborhood-Outabout-Up-S] caught themselves bragging a little about the neighborhood lately\nY3C9 — [TrustGuarded] had it out with Andre Lee, and it did not settle\nY3C10 — [Personal-Integrity-Up-S] said no to something and felt the shape of who they are in it\nY3C11 — [Daily-Family-Up-S] drove the long loop past Lake Merritt at 2 AM because the car was the only place the baby would sleep\nY3C12 — [Neighborhood-Outabout-Up-S] explored KONO's creative corridor\nY3C13 — [Neighborhood-Outabout-Up-S] noticed murals along the streets\nY3C13 — [Background-Outabout-Down-S] shut the curtains when a neighbor called up about the evening stroll near a DIY show space\nY3C13 — [Media-Sociability-Up-S] read the Tribune's front page twice — once for the news, once to see who was in it\nY3C13 — [Neighborhood-Outabout-Up-S] watched the morning shuttles roll along the waterfront into the Baylight District and timed their own walk to beat them\nY3C14 — [Daily-Fandom-Up-M] took Sergio Aybar to the game and explained the infield fly rule twice\nY3C14 — [Neighborhood-Sociability-Up-M] ran into Sergio Aybar at Twentieth Street Gallery and ended up staying\nY3C14 — [Civic Perception-Openness-Down-S] walked past the renderings for the Temescal Community Health Center and decided it would never look like that\nY3C14 — [Media-Sociability-Up-S] read the Tribune's front page twice — once for the news, once to see who was in it\nY3C14 — [Personal-Drive-Down-S] watched the chance to speak up pass and felt relief\nY3C14 — [Bond] Crystal Oh became a real friend, not just a colleague"
+ },
+ "page": [
+  {
+   "createdAt": "2026-11-18T19:18:50.717Z",
+   "type": "reflection",
+   "customId": "cp-POP-00889-c116-PRESS-wed-lfonnc",
+   "content": "I explored KONO's creative corridor."
+  }
+ ],
+ "readError": null
+}

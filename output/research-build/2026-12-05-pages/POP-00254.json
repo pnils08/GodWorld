@@ -1,0 +1,41 @@
+{
+ "popid": "POP-00254",
+ "name": "Tyrie Groin",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Retail worker",
+  "Neighborhood": "Laurel",
+  "OrginCity": "",
+  "BirthYear": "1983",
+  "ageAt2042": 59,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "4",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "SELF_EMPLOYED",
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 12 entries | ? → ? | Dominant:Neighborhood,Compressed,Daily | Archetype:Connector | Mods:driven,outgoing,steady,devoted to family | AsOf:c115]\nY3C4 — [Personal] thought about an old friend on the walk home\nY3C4 — [Reputation] kept the secret that they check the UNDOCKED names every cycle the way some people check scores\nY3C5 — [Neighborhood] stopped by a Laurel District shop\nY3C5 — [Work] talked a customer out of the wrong size and into the right one\nY3C5 — [Background] reorganized a closet and found something thought lost\nY3C5 — [Reputation] made a night of it for UNDOCKED — chairs in the hallway, someone keeping score on a napkin\nY3C5 — [Neighborhood] navigated the stroller traffic on College Avenue and silently judged the parking jobs\nY3C6 — [Daily] played a relative's voicemail twice before saving it again\nY3C6 — [Daily] felt a quiet tradeoff settle into place near the main street sidewalk\nY3C7 — [Work] talked a customer out of the wrong size and into the right one\nY3C7 — [Sports] listened to the ninth inning on the porch radio and let the street hear it too\nY3C8 — [Neighborhood-Composure-Up-S] dodged the running groups circling the lake and found a quiet bench near the pergola\nY3C9 — [Work] talked a customer out of the wrong size and into the right one\nY3C9 — [Sports-Win] memorized the starting rotation for the Oaks and tested themselves on the BART ride home\nY3C9 — [Civic Perception-Composure-Up-S] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever. near the school gate\nY3C9 — [Daily-Drive-Up-S] handled responsibilities that didn't make the news\nY3C10 — [Civic Perception-Composure-Down-S] recognized the OARI van idling outside the corner store and knew better than to ask who they were waiting for near the school gate\nY3C10 — [Background-Composure-Up-S] had a quiet moment at home\nY3C11 — [Daily-Family-Down-S] cooked the full Sunday dinner out of habit and packed half of it straight into the freezer\nY3C11 — [Daily-Warmth-Up-S] smelled something on the stove next door that belonged to childhood\nY3C12 — [QoL-Outabout-Down-S] found another shop on the block keeping short hours\nY3C13 — [Civic Perception-Composure-Up-S] heard someone at the cafe complain about the Baylight District noise and bit their tongue\nY3C13 — [Neighborhood-Composure-Down-S] caught themselves lowering their voice when talking about the block's future\nY3C14 — [Personal-Warmth-Down-S] watched a kid try the same trick twenty times and was annoyed, briefly, by the hope in it\nY3C14 — [Personal-Integrity-Down-S] kept quiet when the wrong person was blamed for the noise\nY3C14 — [Neighborhood-Warmth-Up-M] checked in on Rosa Simon at home and left a covered dish"
+ },
+ "page": [
+  {
+   "createdAt": "2026-09-23T18:16:27.054Z",
+   "type": "reflection",
+   "customId": "cp-POP-00254-c108-PRESS",
+   "content": "The fog in Oakland, it’s like a quiet blanket that slows things down, makes you think a little deeper. It’s not just the chill—it’s the way it wraps around you, makes the familiar streets feel different, like you’re seeing them through a new lens. It’s introspective, you know? Makes you appreciate the warmth of family and the comfort of routine even more."
+  },
+  {
+   "createdAt": "2026-09-27T12:30:21.403Z",
+   "type": "reflection",
+   "customId": "cp-POP-00254-c108-morning",
+   "content": "I guess I’m quietly hoping today feels like it’s mine, you know? Not just the routine—getting up, work, the kids, the same old grind. I want to feel like I’m moving something forward, not just keeping the wheels turning. But there’s this nagging dread too—what if it’s just another day where nothing changes, nothing breaks through? Like I’m stuck in this loop, and the fog outside mirrors the fog in my head."
+  }
+ ],
+ "readError": null
+}

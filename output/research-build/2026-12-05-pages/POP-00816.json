@@ -1,0 +1,59 @@
+{
+ "popid": "POP-00816",
+ "name": "Daphne Stafford",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Home Health Aide",
+  "Neighborhood": "West Oakland",
+  "OrginCity": "Oakland",
+  "BirthYear": "1992",
+  "ageAt2042": 50,
+  "Gender": "female",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "2",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00015",
+  "employerName": "Oakland Hospital",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 17 entries | ? → ? | Dominant:Civic Perception,Daily,Sports | Archetype:Drifter | AsOf:c116]\nY3C6 — [FirstFriday] felt the creative energy of First Friday\nY3C7 — [Neighborhood] navigated the stroller traffic on College Avenue and silently judged the parking jobs\nY3C7 — [Neighborhood] grabbed coffee from the cart outside Kaiser Permanente Oakland before the morning rush hit\nY3C7 — [Sports] debated what an expansion team owes its city and decided: everything\nY3C8 — [Daily-Warmth-Up-S] found a forgotten photograph tucked in a book and sat with it a while\nY3C8 — [PrevEvening-Outabout-Up-S] the bartender wipes down the counter between rounds of A's highlights\nY3C8 — [Daily-Composure-Up-S] caught a busker's tune on the corner and hummed it the rest of the walk\nY3C8 — [Relocation-Drive-Up-M] moved from Chinatown to West Oakland — moving up from Chinatown\nY3C9 — [Sports-Win] checked the Civis Systems Field livestream just to see if the grass had been laid down yet\nY3C9 — [Sports-Fandom-Up-S] argued the bullpen order at the barbershop like it was city policy\nY3C9 — [Neighborhood-Sociability-Up-S] a flyer for a seniors lunch program flutters on a community bulletin board\nY3C10 — [Reputation] held when selling would have been easier and did not explain it to anyone\nY3C10 — [Reputation] came back down and the week was still the flight\nY3C10 — [Reputation] sat the chair and felt the night get small around the instruments near a new-construction corner\nY3C10 — [Media] Named in a hard light — the coverage was not kind (a Bay Tribune undocked-digest desk piece, C113)\nY3C11 — [PrevEvening-Sociability-Up-S] avoided Jack London after hearing about last night's crowds\nY3C11 — [Neighborhood-Sociability-Up-S] a flyer for a seniors lunch program flutters on a community bulletin board\nY3C11 — [Personal-Composure-Up-S] realized they're becoming more like an older relative — and didn't mind\nY3C11 — [Work] helped with a slow walk to the mailbox and called it the day's win\nY3C12 — [Civic Perception-Openness-Up-S] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence\nY3C13 — [Neighborhood-Sociability-Down-S] saw a familiar face across the street and studied a shop window until it passed\nY3C14 — [Daily-Drive-Up-M] stayed after school with Miguel Joson to finish the project due in the morning\nY3C14 — [Neighborhood-Sociability-Up-M] sat on Miguel Joson's steps until the streetlights came on\nY3C14 — [Sports-Fandom-Up-S] checked the Civis Systems Field livestream just to see if the grass had been laid down yet\nY3C14 — [Neighborhood-Sociability-Down-S] took the long way around the block to miss the people on the corner\nY3C14 — [Neighborhood-Outabout-Up-S] noticed the new streetlights went in before anyone had to ask\nY3C14 — [Daily-Family-Up-M] stood at the fence with Eshe Norwood for a Saturday game at Keane Auxiliary Flag Football League"
+ },
+ "page": [
+  {
+   "createdAt": "2026-10-05T18:15:57.285Z",
+   "type": "reflection",
+   "customId": "cp-POP-00816-c110-PRESS",
+   "content": "It’s been tough for families here in Chinatown. With more people getting sick, there’s a lot of worry about how to care for loved ones while keeping up with work and daily life. Many are juggling doctor visits, medications, and trying to keep everyone healthy at home. It’s a lot to handle, especially when resources feel stretched."
+  },
+  {
+   "createdAt": "2026-10-31T12:30:18.822Z",
+   "type": "reflection",
+   "customId": "cp-POP-00816-c113-morning-sat",
+   "content": "Miguel and Eshe—those two have been my rocks through everything. We don't talk every day, but we don't have to. When the move happened, they were the ones helping me pack boxes at midnight, not asking questions, just there. I guess I've been wondering if I've been giving back as much as I take from them. Life gets so busy with work and the kids, and I catch myself drifting, letting weeks go by without checking in. But they're the kind of friends who pick up right where we left off, no grudges, no weirdness. I think that's just how it is with people who've seen you at your worst and still choose to stick around."
+  },
+  {
+   "createdAt": "2026-10-31T14:15:42.272Z",
+   "type": "reflection",
+   "customId": "cp-POP-00816-c113-PRESS-sat-hkfndf",
+   "content": "I'm 23rd out of 24 on the leaderboard, and I only got 5 points last week, so I guess my struggles didn't change the standings much. I mean, there were people above and below me who didn't do much better or worse."
+  },
+  {
+   "createdAt": "2026-10-31T22:00:28.891Z",
+   "type": "reflection",
+   "customId": "cp-POP-00816-c113-CONVO-sat",
+   "content": "Hey, Miguel. Good to see you. How’s everything going with you and the family?\nHa, that upstairs drip sounds like the same one we had at our old place—drove me crazy until we finally got it fixed. You know, if it keeps bothering you, I can ask around and see if anyone in the neighborhood knows a good plumber who won't charge an arm and a leg.\nWell, you being the plumber makes me feel a little silly offering. But I guess that’s what friends are for—we all got our stubborn pipes somewhere. How’s Eshe doing? I haven’t seen her since we all got together before the move."
+  },
+  {
+   "createdAt": "2026-11-01T23:00:27.897Z",
+   "type": "reflection",
+   "customId": "cp-POP-00816-c114-CONVO-sun",
+   "content": "Hey, Eshe. It's good to see you—feels like it's been too long. How's the family doing, and that new garden you were starting up?\nThat's good to hear, honey. Tomatoes are stubborn little things, but once they get going, they don't stop. I've been thinking about you a lot lately—sometimes I wonder if I'm giving enough back to the folks who've been there for me.\nYou always know just what to say, Eshe. That means more than you know. I guess I just get caught up in the little stuff and forget that showing up when it counts is what really matters."
+  }
+ ],
+ "readError": null
+}

@@ -1,0 +1,35 @@
+{
+ "popid": "POP-00937",
+ "name": "Manju Crenshaw",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Midwife",
+  "Neighborhood": "Piedmont Ave",
+  "OrginCity": "Oakland",
+  "BirthYear": "2015",
+  "ageAt2042": 27,
+  "Gender": "female",
+  "MaritalStatus": "single",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00015",
+  "employerName": "Oakland Hospital",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 21 entries | ? → ? | Dominant:Neighborhood,PrevEvening,Media | Archetype:Drifter | AsOf:c116]\nY3C8 — [Daily-Family-Up-S] cooked an old family recipe from memory, mostly getting it right near a boutique corner\nY3C8 — [Civic Perception-Openness-Up-S] attended a community feedback session for the Fruitvale Transit Hub Phase II and actually felt heard\nY3C8 — [Background-Composure-Up-S] unpacked a box that had stayed sealed since the last move\nY3C8 — [Casino] the slip came back empty\nY3C9 — [Civic Perception-Sociability-Up-S] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C9 — [Civic Perception-Warmth-Up-S] helped a neighbor navigate the West Oakland Stabilization Fund portal because the interface was confusing\nY3C9 — [Neighborhood-Outabout-Up-S] walked the Mandela Parkway median under the trees and took the long way home\nY3C9 — [Personal-Composure-Up-S] caught their reflection in a shop window and stood a little straighter\nY3C9 — [TrustGuarded] had it out with Bambi Wart, and it did not settle\nY3C10 — [Background-Fandom-Up-S] watched part of a daily sports highlight\nY3C10 — [Rivalry] crossed paths with Bambi Wart and kept it civil — barely near a boutique corner\nY3C11 — [Sports-Fandom-Up-S] planned the whole weekend around a day game\nY3C11 — [Personal-Warmth-Up-S] thought about an old friend on the walk home\nY3C11 — [Background-Openness-Up-S] rearranged the front room and kept walking in to look at it\nY3C11 — [Media] caught the recap of last night's game at the counter and stayed for the second retelling\nC116 — [Graduation] walked across the stage at their commencement ceremony\nY3C12 — [Civic Perception-Composure-Up-S] saw an Oakland Alternative Response Initiative team de-escalate a situation quietly on the corner\nY3C12 — [Work] timed contractions on a stopwatch and kept a steady voice through the loud part\nY3C12 — [Lifestyle-Openness-Up-S] learned a useless, wonderful fact and told two people\nY3C12 — [Personal-Composure-Up-S] wondered when exactly they became the adult in the room\nY3C13 — [Background-Outabout-Up-S] took a casual walk through their area\nY3C13 — [Sports-Fandom-Up-S] traded an extra ticket for a promise to bring the kid next time\nY3C13 — [Sports-Fandom-Up-S] the city buzzes with energy after the A's third straight win, fans wearing green and gold everywhere.\nY3C13 — [Personal-Sociability-Up-S] caught a stranger humming their song and felt briefly, wrongly, known\nY3C14 — [Lifestyle-Openness-Down-S] walked by the new place on the corner and decided from the sidewalk it wasn't for them\nY3C14 — [Lifestyle-Openness-Down-S] put the unfamiliar spice back on the shelf and reached for the old jar\nY3C14 — [Daily-Family-Down-S] let their sister's call ring out and felt lighter afterward\nY3C14 — [Bond] Sandra Velazquez went from neighbor to friend"
+ },
+ "page": [
+  {
+   "createdAt": "2026-08-29T22:00:49.485Z",
+   "type": "reflection",
+   "customId": "cp-POP-00937-c104-CONVO",
+   "content": "*smiles warmly* Bambi, it's good to see you. Glad to hear you got that faucet—and your attitude—sorted out. Life's smoother when both are running right, isn't it?\n*laughs softly* Still me, Bambi. And you know I’ll always tell you what you need to hear, not just what you want to hear. Life’s been steady—rearranged the front room last week and it’s been a nice change. Little things, you know?\n*soft sigh* Exactly. It’s the small things that ground you. And yeah, I’ve still got that eye—helps in midwifing too, noticing the details. How about you? Found anything lately that’s been grounding you?"
+  }
+ ],
+ "readError": null
+}

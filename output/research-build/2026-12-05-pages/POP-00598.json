@@ -1,0 +1,59 @@
+{
+ "popid": "POP-00598",
+ "name": "Vladimir Gonzalez",
+ "tier": "2",
+ "status": "Active",
+ "row": {
+  "RoleType": "Right Fielder, Oakland A's",
+  "Neighborhood": "Fruitvale",
+  "OrginCity": "Dominican Republic",
+  "BirthYear": "2014",
+  "ageAt2042": 28,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "2",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00005",
+  "employerName": "Oakland Athletics",
+  "CitizenBio": "Right fielder living in Fruitvale. Active player in GAME mode. Neighborhood adjacent to the Fruitvale Transit Hub Phase II project.",
+  "LifeHistory": "[Compressed: 20 entries | ? → ? | Dominant:Neighborhood,Daily,Civic Perception | Archetype:Drifter | Mods:a real fan | AsOf:c115]\nY3C6 — [Neighborhood] walked the perimeter of the Coliseum District Development and tried to picture what it would look like in five years\nY3C7 — [Life] managed the demands of public life\nY3C7 — [Sports] saw their name in the sports pages again\nY3C7 — [Daily] cooked an old family recipe from memory, mostly getting it right\nY3C7 — [Daily] felt uplifted by the city mood\nY3C7 — [LifeEvent-Home-Up-S] Started a folder for a down payment and put the first real number in it.\nY3C8 — [Neighborhood-Composure-Down-S] compared rent notes with a neighbor over the fence in Fruitvale\nY3C8 — [Daily-Composure-Down-S] juggled plans that didn't quite fit together\nY3C8 — [Personal-Composure-Up-S] felt quietly proud of how they handled something small\nY3C9 — [Sports-Sociability-Up-S] saw their name in the sports pages again\nY3C9 — [Neighborhood-Sociability-Up-S] a flyer for a seniors lunch program flutters on a community bulletin board\nY3C10 — [Sports-Sociability-Up-S] got asked about the club at a family dinner\nY3C10 — [Neighborhood-Sociability-Up-S] the crowd at the transit hub buzzed about the game long after the final play\nY3C10 — [Personal-Openness-Up-S] re-read an old journal page and didn't recognize the handwriting mood\nY3C10 — [Civic Perception-Composure-Up-S] heard someone at the cafe complain about the Baylight District noise and bit their tongue\nY3C11 — [Civic Perception-Openness-Up-S] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence\nY3C11 — [Lifestyle-Openness-Up-S] tried a new recipe that mostly worked\nY3C11 — [Media] read the Tribune's front page twice — once for the news, once to see who was in it\nY3C11 — [Daily-Family-Up-S] cooked an old family recipe from memory, mostly getting it right\nY3C11 — [Media] Updated to Tier 2 — the city keeps saying the name (6 citations on record)\nY3C12 — [PrevEvening-Sociability-Up-S] avoided Uptown after hearing about last night's crowds\nY3C13 — [Sports-Moved] called home first, before the club announced anything\nY3C13 — [Sports-Moved] took the long way home with the news still sinking in\nY3C13 — [Neighborhood-Sociability-Down-S] heard the laughter next door through the wall and turned the television up\nY3C14 — [FirstFriday-Sociability-Up-S] soaked in the community arts scene\nY3C14 — [Work-Drive-Up-M] stayed late to finish the count with Otis Redd\nY3C14 — [Personal-Drive-Down-S] put the paintbrush back in the jar without finishing the canvas\nY3C14 — [Daily-Drive-Up-M] ran drills with Rosario Medina at Fruitvale Summer Speed Series until the coach sent everyone home\nY3C14 — [Neighborhood-Sociability-Up-M] ran into Minh Raimon at Boutique Reina and ended up staying\nY3C14 — [Daily-Drive-Up-M] ran drills with An Lopez at Fruitvale Summer Speed Series until the coach sent everyone home"
+ },
+ "page": [
+  {
+   "createdAt": "2026-08-17T18:15:28.144Z",
+   "type": "reflection",
+   "customId": "cp-POP-00598-c103-PRESS",
+   "content": "To me, a civic gap in the city means that there's a disconnect between what the community needs and what's actually being done to address those needs. I think the Tribune should ask next how this gap is affecting different neighborhoods, like mine in Fruitvale.\n\n---\n\nTo me, a civic gap in the city means that there's a disconnect between the people and the things that are supposed to be helping us, like initiatives and programs. I think the Tribune should ask next what's causing this gap and how we can work together to close it.\n\n---\n\nTo me, a civic gap in the city means that there's a disconnect between what the community needs and what's being done to address those needs. I think the Tribune should ask next how this gap is affecting different neighborhoods, like mine in Fruitvale."
+  },
+  {
+   "createdAt": "2026-09-18T01:11:26.459Z",
+   "type": "reflection",
+   "customId": "cp-POP-00598-c107-PRESS",
+   "content": "You know, starting the playoffs with a win always sets a good tone. The clubhouse feels loose but focused—guys are joking around but you can tell everyone's locked in. It's that quiet confidence, you know? Like we've been here before and we know what it takes.\n\n---\n\nIt's been amazing to see how the community has come together after our win, I feel like it's brought a lot of energy and excitement to the neighborhood. As a player, it's great to see how our performance can impact the people around us."
+  },
+  {
+   "createdAt": "2026-09-24T18:16:43.250Z",
+   "type": "reflection",
+   "customId": "cp-POP-00598-c108-PRESS",
+   "content": "When you're part of a team like this, winning becomes the standard. It's not about any one guy carrying the load—we all know our roles and trust each other to do our part. That's how you sustain success over time. You see it in how guys prepare every day, how nobody gets too high or too low. We just keep grinding."
+  },
+  {
+   "createdAt": "2026-10-28T18:18:44.976Z",
+   "type": "reflection",
+   "customId": "cp-POP-00598-c113-PRESS",
+   "content": "To be honest, I'm not sure how my clutch performance will impact my chances in the outfield. We've got a lot of talented guys vying for spots, and it's up to Paulson to decide. I know I've had a good season, but with Desmond Morton and Frank Reyna also playing well, it's a tough call.\n\n---\n\nHonestly, the vibe is a lot less tense than you'd think. We all know the business side of it — somebody's gonna get moved or sent down, that's just how it goes. What I tell the young guys is you can't control what Paulson decides. You just control how you show up. And truth be told, it's a good problem for the A's to have. Means we got depth, and that's how you win. I earned my spot, sure, but I remember what it was like trying to crack a crowded room. You just hope the decision gets made quick so whoever it is lands somewhere they can play."
+  },
+  {
+   "createdAt": "2026-11-25T02:18:48.170Z",
+   "type": "reflection",
+   "customId": "cp-POP-00598-c117-work-tue",
+   "content": "Man, when I saw that number on the screen—$119 million over five years—I had to sit down for a second. That's not just a contract; that's the organization telling me they believe in what I've been building. Coming up through the minors, you dream about this, but you never really know how it's gonna feel until it's real.\n\nThe way it worked out with Mark heading to Colorado, and me getting that same money... it's a little surreal. I know this game is a business, but it's hard not to take it personally in the best way. Paulson didn't just hand me a raise; he handed me the keys to right field for the next five years. That's trust.\n\nI've been grinding my whole career to get to this point—staying late, studying pitchers, cutting down on those strikeouts. Last season finally felt like everything clicked. The power was there, the average was there, and I proved I can be a complete player. I know there are guys like Desmond and Frank pushing for time, and that's good for us as a team. But I plan to make it impossible for Paulson to take me out of that lineup.\n\nNow I've got the security to really settle in, buy a place in Fruitvale for good, and keep doing what I love. The money's life-changing, sure, but what it really means is stability—for me, for my family back in the DR, and for my future here in Oakland. I'm ready to earn every dollar of it."
+  }
+ ],
+ "readError": null
+}

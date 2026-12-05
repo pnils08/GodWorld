@@ -1,0 +1,35 @@
+{
+ "popid": "POP-00922",
+ "name": "Rasha Brown",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Disability Rights Advocate",
+  "Neighborhood": "Fruitvale",
+  "OrginCity": "Oakland",
+  "BirthYear": "2016",
+  "ageAt2042": 26,
+  "Gender": "female",
+  "MaritalStatus": "single",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00034",
+  "employerName": "Oakland Housing Authority",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 22 entries | ? → ? | Dominant:Daily,Neighborhood,Personal | Archetype:Drifter | AsOf:c116]\nY3C8 — [Neighborhood-Outabout-Up-S] noticed another new spot opening up in Fruitvale\nY3C8 — [Lifestyle-Openness-Up-S] started a small project with no deadline and no reason\nY3C8 — [Daily-Warmth-Up-S] carried three boxes of canned goods from the pantry truck and felt it in their lower back\nY3C9 — [Neighborhood-Outabout-Up-S] appreciated the neighborhood's cultural vibrancy\nY3C9 — [Neighborhood-Outabout-Up-S] stepped over a puddle reflecting the Tribune Tower neon and thought about taking a picture\nY3C9 — [Neighborhood-Composure-Down-S] compared rent notes with a neighbor over the fence in Fruitvale\nY3C9 — [Lifestyle-Openness-Up-S] looked up how something works and came away more amazed, not less\nY3C10 — [Background-Warmth-Up-S] felt warmth from Fruitvale's community connections\nY3C10 — [Personal-Warmth-Up-S] watched a couple argue quietly over groceries and rooted for them anyway near a market near the tracks\nY3C10 — [Work] gave up on the train and found another way in to work\nY3C10 — [PrevEvening-Outabout-Up-S] overheard coworkers talking about last night's scene\nY3C11 — [Neighborhood-Outabout-Up-S] smelled the al pastor roasting from three blocks down International and realized they hadn't eaten all day near the station plaza\nY3C11 — [Background-Composure-Up-S] reorganized a closet and found something thought lost\nY3C11 — [Civic Perception-Composure-Up-S] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C11 — [Neighborhood-Outabout-Up-S] caught themselves bragging a little about the neighborhood lately\nC116 — [Graduation] received their diploma at the outdoor commencement\nY3C12 — [Civic Perception-Openness-Up-S] the Fruitvale Transit Hub Phase II is sparking excitement, with plans for a brighter future taking shape.\nY3C12 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit\nY3C12 — [Civic Perception-Composure-Up-S] saw an Oakland Alternative Response Initiative team de-escalate a situation quietly on the corner\nY3C12 — [Civic Perception-Warmth-Up-S] helped a neighbor navigate the West Oakland Stabilization Fund portal because the interface was confusing\nY3C13 — [Neighborhood-Outabout-Up-S] watched the morning shuttles roll along the waterfront into the Baylight District and timed their own walk to beat them\nY3C13 — [Undocked-Audience] said a captain who hands fuel to a stranger out there has done more than one who sold a full hold, and the board agrees\nY3C14 — [Neighborhood-Sociability-Up-S] held the door and got a whole conversation for it"
+ },
+ "page": [
+  {
+   "createdAt": "2026-11-07T18:30:24.499Z",
+   "type": "reflection",
+   "customId": "cp-POP-00922-c114-midday-sat",
+   "content": "I walk down to the little pocket park off Fruitvale Avenue, the one with the bench that faces the tracks. There's something about the hum of the BART passing overhead that settles me — steady, predictable, not asking anything of me. I watch folks roll by, kids on scooters, an old man feeding pigeons, and I don't have to explain myself or fight for anyone's access. It's just me, existing, and that's enough. Nobody here needs me to be an advocate for a minute, so I can just be Rasha."
+  }
+ ],
+ "readError": null
+}

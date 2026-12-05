@@ -1,0 +1,51 @@
+{
+ "popid": "POP-00691",
+ "name": "Tom Jilner",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Wine Bar Owner",
+  "Neighborhood": "Rockridge",
+  "OrginCity": "",
+  "BirthYear": "2003",
+  "ageAt2042": 39,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "1",
+  "ChildrenIds": [
+   "POP-01001"
+  ],
+  "childrenNames": [
+   "Mateo Jilner"
+  ],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "SELF_EMPLOYED",
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 13 entries | ? → ? | Dominant:Neighborhood,Daily,Personal | Archetype:Caretaker | Mods:family-minded | AsOf:c117]\nY3C5 — [Neighborhood] noticed another renovated Victorian on the block and calculated what the property taxes must be\nY3C5 — [Civic Perception] counted cranes on the skyline from the bus stop and got a different number than yesterday\nY3C5 — [Civic Perception] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C6 — [Daily] split the last of the coffee and the morning's plans with their partner\nY3C9 — [Daily-Composure-Up-S] slipped into the back pew at Foothill Baptist Tabernacle just to sit somewhere air-conditioned and quiet\nY3C9 — [Personal-Openness-Up-S] remembered a teacher who'd said one thing that stuck\nY3C9 — [Neighborhood-Composure-Up-S] heard the freight trains clanking near the Port and timed their breathing to the rhythm\nY3C9 — [TrustGuarded] had it out with Diego Remo, and it did not settle\nY3C10 — [Civic Perception-Openness-Down-S] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C10 — [Micro-Event-Composure-Down-S] drove the whole way home without remembering a single turn\nY3C11 — [Daily-Composure-Up-S] woke up at 5 AM just to have thirty minutes of total silence before the house woke up near a tidy sidewalk stretch\nY3C11 — [Personal-Integrity-Up-S] said no to something and felt the shape of who they are in it\nY3C11 — [Casino] the slip came back empty\nY3C12 — [Neighborhood-Composure-Down-S] waited in the lobby at College Avenue Medical Group until the specialist came out\nY3C12 — [Lifestyle-Outabout-Up-S] checked out a new shop that just opened nearby\nY3C12 — [Daily-Sociability-Up-S] stayed thirty minutes after the service just catching up in the parking lot\nY3C13 — [Civic Perception-Composure-Up-S] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C13 — [PrevEvening-Sociability-Up-S] heard Jack London was packed last night\nY3C13 — [Civic Perception-Openness-Down-S] walked past the renderings for the Temescal Community Health Center and decided it would never look like that\nY3C13 — [Lifestyle-Openness-Down-S] skipped past the song they didn't know to get to the one they did near a bookstore corner\nY3C14 — [Daily-Warmth-Up-S] organized the clothing drive donations and recognized a coat they had donated two years ago\nY3C14 — [Civic Perception-Composure-Up-S] braced for the sound of pile drivers and realized they had already started tuning it out\nY3C14 — [Daily-Family-Up-M] walked Mateo Jilner to school and waited at the gate until the bell"
+ },
+ "page": [
+  {
+   "createdAt": "2026-10-10T22:00:49.737Z",
+   "type": "reflection",
+   "customId": "cp-POP-00691-c110-CONVO",
+   "content": "*Sipping my coffee, I raise an eyebrow at Diego* \"Still got that knack for bringing up old news, huh? The gallery closed two years back—running a wine bar now, over on College. More stable hours for Mateo's little league games.\" *Gestures vaguely toward the eviction notice down the block* \"Unlike some spots around here.\"\n*Tugs at my suit sleeve absentmindedly* \"Kid's tougher than I was at his age—tells the A's stats like scripture since they won the Series. Though between the cranes sprouting up and...\" *jerks chin toward the rec center* \"...the nightly taggers, I miss when this block just worried about parking tickets.\"\n*Snorts, pulling out my phone to check the time* \"Doubt it—kid’s got his mother’s sweet tooth. But speaking of history...\" *gestures toward Benji Dillon’s mural near the BART station* \"That’s the real education. Took Mateo there after game five, told him that’s what Oakland looks like when we show up for each other.\" *Shuts off the screen* \"Even if the city keeps trying to price us out.\""
+  },
+  {
+   "createdAt": "2026-11-04T19:15:47.528Z",
+   "type": "reflection",
+   "customId": "cp-POP-00691-c114-PRESS-wed-dhjcjk",
+   "content": "I've noticed new faces around my wine bar, people from Downtown exploring Rockridge. The retail strip is still lively, although BART delays can be a bit of a hassle for some customers. Overall, business feels steady."
+  },
+  {
+   "createdAt": "2026-11-11T19:23:36.236Z",
+   "type": "reflection",
+   "customId": "cp-POP-00691-c115-PRESS-wed-afmbcf",
+   "content": "I've seen Maurice Franklin around Rockridge; they just moved into a place of their own. I haven't had a chance to talk to them yet, but it's good to see new faces in the neighborhood."
+  }
+ ],
+ "readError": null
+}

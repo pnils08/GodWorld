@@ -1,0 +1,53 @@
+{
+ "popid": "POP-00787",
+ "name": "Robert Hayes",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Community Director",
+  "Neighborhood": "West Oakland",
+  "OrginCity": "Oakland",
+  "BirthYear": "1983",
+  "ageAt2042": 59,
+  "Gender": "male",
+  "MaritalStatus": "single",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "UNTRACKED",
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 9 entries | 2026-06-20 23:35 → 2026-06-20 23:35 | Dominant:Neighborhood,Daily,Money | Archetype:Drifter | AsOf:c116]\nY3C2 — [Maneuver-Retreat] pulling in — the debt says so\nY3C3 — [Reputation] the block put UNDOCKED on and went quiet when the belt haul came up\nY3C3 — [Friction] borrowed against next month to close this one\nY3C4 — [Strain] borrowed against next month to close this one\nY3C5 — [Strain] the card statement was the first thing read and the last thing forgotten\nY3C6 — [Lifestyle] read about something unfamiliar and kept pulling the thread\nY3C6 — [Sports] priced Oaks season tickets and started a savings jar on the counter near a student cafe\nY3C6 — [Strain] the card statement was the first thing read and the last thing forgotten\nY3C7 — [Daily] woke up at 5 AM just to have thirty minutes of total silence before the house woke up\nY3C7 — [PrevEvening] heard Downtown was packed last night\nY3C7 — [Strain] paid the minimum and looked away\nY3C8 — [Personal-Composure-Up-S] caught their reflection in a shop window and stood a little straighter\nY3C8 — [PrevEvening-Sociability-Up-S] avoided Downtown after hearing about last night's crowds\nY3C8 — [Strain] borrowed against next month to close this one\nY3C9 — [Friction] Mail truck: vital document delivered.\nY3C9 — [Neighborhood-Sociability-Up-S] traded produce over a fence and came out ahead\nY3C9 — [Neighborhood-Outabout-Down-S] walked through the alleyways behind Telegraph to avoid the weekend crowd\nY3C11 — [Lifestyle-Openness-Up-S] tried a new recipe that mostly worked\nY3C11 — [Lifestyle-Openness-Up-S] learned a useless, wonderful fact and told two people\nY3C12 — [Sports-Fandom-Up-S] memorized the starting rotation for the Oaks and tested themselves on the BART ride home\nY3C13 — [Personal-Warmth-Up-S] heard a kid explain something to a parent with total authority and grinned\nY3C13 — [Neighborhood-Outabout-Down-S] West Oakland feels quieter than usual, with fewer people on the streets and storefronts less bustling.\nY3C13 — [Personal-Openness-Up-S] watched an old man feed pigeons like a ritual and wondered what theirs was\nY3C14 — [Background-Composure-Up-S] stepped outside briefly; peaceful moment\nY3C14 — [Cultural-Openness-Up-S] felt energized by the city's creative buzz\nY3C14 — [Neighborhood-Sociability-Up-M] met Andrew Cook for coffee at West Side Cafe and lost track of the hour\nY3C14 — [Daily-Sociability-Up-M] spent the afternoon with Ilandra Tain at Darrin Davis Youth Community Events and lost at a game they had just learned\nY3C14 — [Neighborhood-Composure-Down-S] noticed another renovated Victorian on the block and calculated what the property taxes must be\nY3C14 — [Personal-Composure-Down-S] didn't recognize themselves in an old photograph at first glance"
+ },
+ "page": [
+  {
+   "createdAt": "2026-11-02T13:30:21.594Z",
+   "type": "reflection",
+   "customId": "cp-POP-00787-c114-morning-mon",
+   "content": "Andrew and I, we go back further than most. He’s seen me through the rough patches, the ones I don't talk about. But lately, I catch myself holding back more around him — not because of anything he did, just that I'm tired of leaning on people. Ilandra, she's different; she gets the quiet side of me without me having to explain it. We don't talk as much as we used to, but when we do, it's like no time passed. Colt, he's the one I grab a beer with, keep it light. I think we're all still solid, but the truth is, I've been so focused on keeping my own head above water that I haven't checked in like I should. That sits on me."
+  },
+  {
+   "createdAt": "2026-11-02T23:00:23.083Z",
+   "type": "reflection",
+   "customId": "cp-POP-00787-c114-CONVO-mon",
+   "content": "Hey Andrew. Good to see you. I was just thinking about you the other day—been a while since we just sat down and talked.\nI hear you. Between work and the kids, my weeks blur together lately. But I'd like to change that—maybe grab a coffee sometime this week, just the two of us.\nThursday morning works fine for me. I'll be done with my usual errands by then, so I'll have some time to spare. What time were you thinking?"
+  },
+  {
+   "createdAt": "2026-11-03T23:00:25.370Z",
+   "type": "reflection",
+   "customId": "cp-POP-00787-c114-CONVO-tue",
+   "content": "Hey, Ilandra. Good to see you out here. I was just thinking the other day about how long it's been since we really caught up.\nI know that feeling all too well. Kids and work don't leave much room for anything else. But it's good to see you're still making art—that's something, at least. How's the mural coming along?\nThat's good to hear. There's something real about leaving your mark on a wall like that. I've been mostly just trying to keep the house steady and the bills paid, you know? But seeing people put their work out there—it's a good reminder of what matters."
+  },
+  {
+   "createdAt": "2026-11-04T23:00:24.240Z",
+   "type": "reflection",
+   "customId": "cp-POP-00787-c114-CONVO-wed",
+   "content": "Colt. Good to see you out here. I was just thinking about you the other day—been a minute since we crossed paths like this.\nYeah, the block does feel different these days. More folks out and about, kids running around. I've been keeping closer to home myself, but it's nice to see the place waking up a bit.\nThat's good work, Colt. Real good. Sometimes it takes paint and a few hours of sweat to make a place feel like yours again. I've been mostly keeping my head down, but hearing that makes me think I ought to get out more."
+  }
+ ],
+ "readError": null
+}

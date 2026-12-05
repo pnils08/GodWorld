@@ -1,0 +1,35 @@
+{
+ "popid": "POP-01062",
+ "name": "Marisol Rivera",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Community Advocate",
+  "Neighborhood": "Rockridge",
+  "OrginCity": "",
+  "BirthYear": "1990",
+  "ageAt2042": 52,
+  "Gender": "",
+  "MaritalStatus": "single",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00094",
+  "employerName": "West Oakland Stabilization Fund",
+  "CitizenBio": null,
+  "LifeHistory": "Y3C1 — [Sports] followed postseason updates closely\nY3C1 — [Neighborhood] grabbed coffee from the cart outside Kaiser Permanente Oakland before the morning rush hit\nY3C1 — [Personal] found a quiet minute at a bookstore corner and $MOOD\nY3C1 — [PrevEvening] heard about The Keane Line Founding Celebration over in Grand Lake last night\nY3C2 — [Neighborhood] ran into someone familiar near a PTA meeting\nY3C2 — [Personal] didn't recognize themselves in an old photograph at first glance\nY3C3 — [Civic Perception] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C5 — [Daily] ignored the check engine light for another week because rent was due on Tuesday\nY3C5 — [Civic Perception] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C7 — [Career-Hired] Hired at West Oakland Stabilization Fund\nY3C7 — [Media] read the Tribune's front page twice — once for the news, once to see who was in it\nY3C8 — [Personal-Composure-Down-S] couldn't shake a strange dream through the morning coffee\nY3C8 — [Neighborhood-Sociability-Up-S] a flyer for a seniors lunch program flutters on a community bulletin board\nY3C9 — [Neighborhood-Outabout-Up-S] heard the steady thump of a bassline from three cars down at the stoplight and nodded along\nY3C9 — [Personal-Composure-Up-S] found a quiet minute at a coffee line and counted what was going right for once\nY3C9 — [Daily-Composure-Up-S] slipped into the back pew at Foothill Baptist Tabernacle just to sit somewhere air-conditioned and quiet\nY3C9 — [Civic Perception-Outabout-Up-S] the Rockridge streets are bustling with shoppers and diners\nY3C10 — [PrevEvening-Outabout-Up-S] still feeling the energy from last night's city buzz\nY3C10 — [Undocked-Audience] got into it over whether Cristina Booker froze or just refused to take the cheap shot\nY3C11 — [Daily-Warmth-Up-S] carried three boxes of canned goods from the pantry truck and felt it in their lower back near a bookstore corner\nY3C12 — [Media] read the Tribune's front page twice — once for the news, once to see who was in it\nY3C14 — [PrevEvening-Outabout-Up-S] joined the crowd at Rockridge Garden Market last night\nY3C14 — [Personal-Warmth-Down-S] let the silence stand after someone's small mistake was noticed\nY3C14 — [Neighborhood-Sociability-Down-S] saw a familiar face across the street and studied a shop window until it passed\nY3C14 — [Neighborhood-Sociability-Up-S] traded produce over a fence and came out ahead"
+ },
+ "page": [
+  {
+   "createdAt": "2026-11-06T19:17:19.355Z",
+   "type": "reflection",
+   "customId": "cp-POP-01062-c114-PRESS-fri-fpmdmp",
+   "content": "To be honest, I haven't seen much of Lena Cross around Rockridge or Piedmont Ave lately. I used to see her at some events, but now it seems like she's not as involved in the community as she used to be. I don't know if she's just busy or what, but it's like she's faded into the background."
+  }
+ ],
+ "readError": null
+}

@@ -1,0 +1,51 @@
+{
+ "popid": "POP-00987",
+ "name": "Tomas Beckett",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "student",
+  "Neighborhood": "Piedmont Ave",
+  "OrginCity": "",
+  "BirthYear": "2032",
+  "ageAt2042": 10,
+  "Gender": "male",
+  "MaritalStatus": "youth",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [
+   "POP-00715"
+  ],
+  "parentNames": [
+   "Nadine Beckett"
+  ],
+  "EmployerBizId": null,
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 5 entries | 2026-06-20 23:35 → 2026-06-20 23:35 | Dominant:Daily,Neighborhood,Personal | Archetype:Drifter | Mods:a real fan | AsOf:c116]\nY2C51 — [Personal] noticed younger people asking them for advice now\nY2C51 — [Neighborhood] helped someone carry groceries up the block\nY2C51 — [Daily] noticed strangers actually holding doors and making eye contact today\nY2C52 — [Daily] heard the safety talk and walked a little faster after dark\nY2C52 — [Neighborhood] stepped over a puddle reflecting the Tribune Tower neon and thought about taking a picture\nY3C1 — [Neighborhood] talked with a stranger long enough to learn a name\nY3C1 — [Neighborhood] haggled for a flat of bruised peaches at the Saturday market just to have a reason to talk to someone\nY3C1 — [Holiday] the holiday season brings warmth to the city, with Hanukkah lights twinkling in windows and festive gatherings filling the air.\nY3C1 — [Personal] saw a stranger laugh at their phone and invented the joke all the way home\nY3C2 — [Education] turned the walk home from school into an expedition\nY3C4 — [Education] asked the teacher a question nobody in the room could answer and liked that\nY3C5 — [Team] ran the bases at the park until the streetlights came on\nY3C5 — [Community] started a club at recess with two members and a constitution\nY3C6 — [Team] learned to ride without training wheels on the flat stretch by the lake\nY3C7 — [Education] asked the teacher a question nobody in the room could answer and liked that\nY3C9 — [Education] turned the walk home from school into an expedition\nY3C9 — [TrustGuarded] had it out with Augusta Davis, and it did not settle\nY3C10 — [Education] turned the walk home from school into an expedition\nY3C11 — [Cultural] found the hidden chords on a borrowed ukulele and would not put it down\nY3C11 — [Civic-Integrity-Up-S] picked up litter along the creek trail with the class and counted every piece\nY3C13 — [Civic-Sociability-Up-S] helped hand out flyers for the block party and took the job very seriously\nY3C13 — [Cultural-Openness-Up-S] painted a mural on butcher paper across the kitchen floor\nY3C14 — [Team-Composure-Down-S] lost the pickup game on the blacktop and argued the last call all the way home\nY3C14 — [Cultural-Openness-Up-S] drew the whole block from memory and got most of the doors right"
+ },
+ "page": [
+  {
+   "createdAt": "2026-10-27T02:30:21.864Z",
+   "type": "reflection",
+   "customId": "cp-POP-00987-c113-night",
+   "content": "Man. Augusta. I don't even know, honestly. We had it out, and it did not settle—she's got that way of making everything a fight, and I ain't backing down just 'cause she's older. But it's late, and the house is quiet, and my mom's been real patient with me lately, so maybe I'm thinking about it all wrong. I still get hot thinking about whatever it was, but part of me wonders if I'm just holding onto it because I don't like losing. With Mom, we're solid—she gets me, even when I'm bouncing off the walls. With Augusta, I guess we're just stuck in a stalemate, and I don't know if I've got the guts to call a truce yet."
+  },
+  {
+   "createdAt": "2026-10-27T22:00:28.853Z",
+   "type": "reflection",
+   "customId": "cp-POP-00987-c113-CONVO",
+   "content": "Oh. Hey, Augusta. Didn't expect to see you here. You gettin' somethin' from the pharmacy or just walkin' around?\nYeah, I was just headin' to the park to check out if the new season schedule's up yet. But I can walk with you a bit, I guess. My mom's always sayin' I should be nicer to people anyway.\nHa, fair enough. I'll try not to slow you down then. How's your mom doin' anyway? Still givin' you a hard time about stayin' out late?"
+  },
+  {
+   "createdAt": "2026-11-15T18:30:28.086Z",
+   "type": "reflection",
+   "customId": "cp-POP-00987-c115-midday-sun",
+   "content": "Darrin. Man, he's a legend. Left fielder for the A's, the real deal. I see him around the block sometimes, and I just freeze up, you know? I wanna run up and ask him a hundred questions about batting stances and the World Series, but I never do. I just nod and keep walking, like I'm too cool. But I'm not. I'm just scared he'll think I'm some annoying kid and that'll be it. I guess the truth is, I want him to see me, like really see me, not just as the kid from Piedmont Ave. But I don't know how to make that happen without making a fool of myself."
+  }
+ ],
+ "readError": null
+}

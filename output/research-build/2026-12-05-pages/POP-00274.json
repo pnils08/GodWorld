@@ -1,0 +1,41 @@
+{
+ "popid": "POP-00274",
+ "name": "Evan Bing",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Retail worker",
+  "Neighborhood": "Rockridge",
+  "OrginCity": "",
+  "BirthYear": "1989",
+  "ageAt2042": 53,
+  "Gender": "male",
+  "MaritalStatus": "divorced",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00015",
+  "employerName": "Oakland Hospital",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 13 entries | ? → ? | Dominant:Personal,Civic Perception,Neighborhood | Archetype:Connector | Mods:driven,magnetic,warm,family-minded | AsOf:c116]\nY3C4 — [Daily] heard half the block had been comparing notes on the stuttering lights\nY3C4 — [Personal] saw someone running for the bus make it, and felt weirdly invested\nY3C5 — [Sports] stopped to watch the game replay on the bar tv, leaning against the counter\nY3C6 — [Civic Perception] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C6 — [TrustGuarded] had it out with Maren Johns, and it did not settle\nY3C7 — [Micro-Event] answered 'how's it going' the exact same way for the fifth time this week\nY3C7 — [Civic Perception] heard someone at the cafe complain about the Baylight District noise and bit their tongue\nY3C7 — [Daily] heard the block was turning over faster than it used to\nY3C8 — [Media] disagreed with a Tribune column out loud to an empty kitchen\nY3C9 — [Civic Perception-Composure-Up-S] saw an Oakland Alternative Response Initiative team de-escalate a situation quietly on the corner\nY3C9 — [Personal-Composure-Up-S] felt quietly proud of how they handled something small near a tidy sidewalk stretch\nY3C10 — [Civic Perception-Openness-Up-S] attended a community feedback session for the Fruitvale Transit Hub Phase II and actually felt heard\nY3C10 — [Neighborhood-Composure-Down-S] ran the numbers on staying put another year\nY3C10 — [Daily-Sociability-Up-S] drove the church van for the senior trip and listened to three hours of unfiltered neighborhood gossip\nY3C11 — [Civic Perception-Composure-Up-S] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C11 — [Civic Perception-Outabout-Up-S] the Rockridge streets are bustling with shoppers and diners\nY3C11 — [Civic Perception-Openness-Up-S] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence\nY3C11 — [Daily-Family-Up-S] checked in with a relative\nY3C12 — [LifeEvent-Promotion-Up-S] Their name came up in a good way at the Oakland Hospital staff meeting.\nY3C12 — [Background-Composure-Down-S] couldn't sleep for the wind rattling the window frame\nY3C13 — [Sports-Fandom-Up-S] the city buzzes with energy after the A's third straight win, fans wearing green and gold everywhere.\nY3C13 — [Sports-Fandom-Up-S] stopped to watch the game replay on the bar tv, leaning against the counter\nY3C13 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit near College Avenue\nY3C13 — [Civic Perception-Openness-Up-S] attended a community feedback session for the Fruitvale Transit Hub Phase II and actually felt heard\nY3C13 — [TrustGuarded] had it out with Maren Johns, and it did not settle\nY3C14 — [Maneuver-Climb] playing to climb — a place of their own first\nY3C14 — [Neighborhood-Warmth-Up-M] split a plate with Brian Adams at Green & Gold Tavern and argued over the bill\nY3C14 — [Daily-Drive-Up-M] stayed after school with Brian Adams to finish the project due in the morning\nY3C14 — [Daily-Sociability-Up-S] stayed thirty minutes after the service just catching up in the parking lot\nY3C14 — [Civic Perception-Sociability-Up-S] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C14 — [Personal-Warmth-Down-S] laughed when their brother tripped on the curb and dropped everything\nY3C14 — [Personal-Integrity-Down-S] rounded the story up in their own favor and watched it land\nY3C14 — [Neighborhood-Openness-Up-M] asked Linda Chow how they would handle it, and listened\nY3C14 — [Neighborhood-Composure-Down-M] saw Maren Johns across the room and stayed on their own side of it\nY3C14 — [Bond] Linda Chow became a real friend, not just a colleague"
+ },
+ "page": [
+  {
+   "createdAt": "2026-08-05T12:30:17.244Z",
+   "type": "reflection",
+   "customId": "cp-POP-00274-c102-morning",
+   "content": "The faint hum of the fridge keeps pulling me out of that half-asleep haze. My knee twinges when I shift—same spot as always, from that old biking spill years back. I keep meaning to ice it, but then the day takes over. Maybe that’s it—not the knee, just how the small things pile up until they feel like weights. Or maybe I’m just getting older, and mornings don’t come as easy as they used to."
+  },
+  {
+   "createdAt": "2026-10-07T02:30:43.763Z",
+   "type": "reflection",
+   "customId": "cp-POP-00274-c110-night",
+   "content": "The park bench by the creek—that’s where I end up when I need to breathe. The water’s low this time of year, just a trickle, but it’s steady, you know? Like it’s got somewhere to be, but it’s in no rush to get there. I sit there sometimes and just listen to it, let it drown out the noise in my head. It’s funny how something so small can feel like it’s holding the whole world together."
+  }
+ ],
+ "readError": null
+}

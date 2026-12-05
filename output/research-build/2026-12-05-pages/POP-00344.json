@@ -1,0 +1,35 @@
+{
+ "popid": "POP-00344",
+ "name": "Tobert Lewis",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Civil Rights Attorney",
+  "Neighborhood": "Downtown",
+  "OrginCity": "",
+  "BirthYear": "1978",
+  "ageAt2042": 64,
+  "Gender": "male",
+  "MaritalStatus": "divorced",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "SELF_EMPLOYED",
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 15 entries | ? → ? | Dominant:Daily,PrevEvening,Personal | Archetype:Caretaker | Mods:driven,family-minded | AsOf:c116]\nY3C5 — [Holiday] the holiday season brings warmth to the city, with Hanukkah lights twinkling in windows and festive gatherings filling the air. near City Hall steps\nY3C5 — [Civic Perception] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C5 — [Media] caught the recap of last night's game at the counter and stayed for the second retelling\nY3C5 — [Personal] found a quiet minute at a public office lobby and still riding the high from last night's win\nY3C6 — [Personal] felt quietly proud of how they handled something small\nY3C7 — [Daily] paid a bill early just because the option existed near City Hall steps\nY3C8 — [Sports-Fandom-Up-S] taped the A's season schedule inside the hall closet door\nY3C9 — [Money] the last debt cleared — the ledger finally reads clean\nY3C10 — [Civic Perception-Openness-Down-S] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C10 — [Work] badged into the Baylight office early and tried not to think about the protestors from last month\nY3C10 — [Neighborhood-Outabout-Up-S] Downtown is thriving, with events drawing crowds and new faces adding to the vibrant mix of the neighborhood.\nY3C10 — [Bond] Aisha Toure became a real friend, not just a colleague\nY3C10 — [Bond] Jillian Tort became a real friend, not just a colleague\nY3C11 — [Background-Drive-Up-S] finally fixed the thing that had been broken for months\nY3C12 — [PrevEvening-Outabout-Up-S] heard Jack London was lively last night\nY3C12 — [Maneuver-Climb] playing to climb — the house first\nY3C12 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit\nY3C12 — [Civic Perception-Openness-Down-S] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C12 — [Sports-Fandom-Up-S] stopped to watch the game replay on the bar tv, leaning against the counter\nY3C12 — [Neighborhood-Composure-Down-S] compared rent notes with a neighbor over the fence in Downtown\nY3C13 — [Civic Perception-Sociability-Up-S] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C14 — [Personal-Openness-Up-S] re-read an old journal page and didn't recognize the handwriting mood\nY3C14 — [Neighborhood-Sociability-Up-M] sat on Aisha Toure's steps until the streetlights came on\nY3C14 — [Neighborhood-Sociability-Up-M] had dinner with Jillian Tort at Midnight Bistro"
+ },
+ "page": [
+  {
+   "createdAt": "2026-11-04T19:18:59.782Z",
+   "type": "reflection",
+   "customId": "cp-POP-00344-c114-PRESS-wed-foeejk",
+   "content": "I read the flyer for the Oakland Youth Apprenticeship Pipeline and honestly, I wondered who was actually going to get those spots. It's great they're offering opportunities, but I've seen programs like this before where the benefits don't always reach the kids who need them most."
+  }
+ ],
+ "readError": null
+}

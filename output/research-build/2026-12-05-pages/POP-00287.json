@@ -1,0 +1,65 @@
+{
+ "popid": "POP-00287",
+ "name": "Simone Adesanya",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "School Principal",
+  "Neighborhood": "Rockridge",
+  "OrginCity": "",
+  "BirthYear": "1986",
+  "ageAt2042": 56,
+  "Gender": "female",
+  "MaritalStatus": "divorced",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00016",
+  "employerName": "Oakland City Schools",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 17 entries | ? → ? | Dominant:Neighborhood,Daily,Civic Perception | Archetype:Connector | Mods:driven,magnetic,warm,family-minded | AsOf:c116]\nY3C7 — [Reputation] was already running the next night in their head before they docked near a tidy sidewalk stretch\nY3C7 — [Undocked-Audience] told anyone who would listen Walker was going to get noticed this time near College Avenue\nY3C7 — [Reputation] did not take the cheap shot and knew the hallway would still have an opinion\nY3C7 — [Undocked-Audience] caught themselves planning a better episode than Walker's while the water ran near a tidy sidewalk stretch\nY3C8 — [Strain] the third late night this week, and the ceiling again at four\nY3C8 — [Undocked-Audience] spent the walk home insisting Eric Taveras should have sold instead of holding\nY3C8 — [Micro-Event-Composure-Up-S] realized the same seven meals had rotated for a month, and shrugged near a bookstore corner\nY3C9 — [Education] sought more information due to recent city events\nY3C9 — [Daily-Composure-Up-S] closed their eyes during the choir solo and actually felt the tension leave their shoulders\nY3C9 — [Civic Perception-Sociability-Up-S] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C9 — [Sports-Fandom-Up-S] kept score by hand at the kitchen table the way their father taught them\nY3C10 — [Strain] could not switch off, even at the table\nY3C10 — [Daily-Sociability-Up-S] drove the church van for the senior trip and listened to three hours of unfiltered neighborhood gossip\nY3C10 — [Neighborhood-Sociability-Up-S] a flyer for a seniors lunch program flutters on a community bulletin board\nY3C11 — [Strain] the third late night this week, and the ceiling again at four\nY3C11 — [Neighborhood-Outabout-Up-S] caught themselves bragging a little about the neighborhood lately\nY3C11 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit\nY3C12 — [Strain] worked through another weekend and called it fine\nY3C12 — [Daily-Family-Up-S] checked in with a relative\nY3C12 — [Money] an unplanned $6900 week — savings took the hit\nY3C13 — [Strain] worked through another weekend and called it fine\nY3C13 — [Personal-Drive-Down-S] started the application and closed the tab after the first page\nY3C13 — [Civic Perception-Openness-Down-S] walked past the renderings for the Temescal Community Health Center and decided it would never look like that\nY3C14 — [Strain] worked through another weekend and called it fine\nY3C14 — [LifeEvent-Promotion-Up-S] A manager at Oakland City Schools stopped by their desk to say the last stretch of work had not gone unnoticed.\nY3C14 — [Sports-Fandom-Up-S] argued the bullpen order at the barbershop like it was city policy\nY3C14 — [Civic Perception-Sociability-Down-S] saw the sign-up sheet for the recreation center clean-up and walked past it a second time"
+ },
+ "page": [
+  {
+   "createdAt": "2026-07-22T23:42:37.472Z",
+   "type": "reflection",
+   "customId": "cp-POP-00287-c103-evening",
+   "content": "I walk down to the little stretch of grass behind the school where the kids play at recess. There's a bench there that catches the last of the evening sun, and I sit with my face turned up, feeling the warmth. The chatter of the neighborhood drifts over—someone's cooking with the windows open, a dog barking, the distant clatter of the BART train. I think about the kids today, the ones who struggled and the ones who shone, and let the quiet settle into my bones. It's not much, but it's mine, this small moment where the world slows down just enough to breathe."
+  },
+  {
+   "createdAt": "2026-08-24T17:30:29.473Z",
+   "type": "reflection",
+   "customId": "cp-POP-00287-c104-midday",
+   "content": "Anthony—he’s always been easy to talk to, quick with a laugh, and his passion for the A’s is infectious. But lately, there’s been this... distance. It’s not anything he’s said or done, really, just a feeling that we’re orbiting each other without really connecting. Maybe it’s the rhythm of life, or maybe it’s me, always moving, always filling every silence. I miss the ease we used to have, the way conversations flowed without effort. I wonder if he feels it too."
+  },
+  {
+   "createdAt": "2026-09-08T18:18:13.673Z",
+   "type": "reflection",
+   "customId": "cp-POP-00287-c106-PRESS",
+   "content": "You know, what makes Rockridge schools special isn't any one thing you can point to—it's how this community wraps itself around these kids. It's teachers who've been here for decades knowing every student by name, parents who show up not just for their own child but for the whole class, and this unspoken expectation that we're all in this together. We don't just educate children here—we raise them."
+  },
+  {
+   "createdAt": "2026-10-02T02:30:21.610Z",
+   "type": "reflection",
+   "customId": "cp-POP-00287-c109-night",
+   "content": "Those night games always make me restless—I can hear the distant roar of the crowd from here when the wind’s right. Henry’s pitching today feels like something out of an old story, the kind Anthony would tell with his hands waving. God, I miss that. Miss the way he’d lean in when the game got tight, like he could will the ball himself. Now I just watch the score updates alone, the house too quiet. Maybe tomorrow I’ll call him—or maybe I’ll just sit with this ache a little longer."
+  },
+  {
+   "createdAt": "2026-10-07T18:17:58.573Z",
+   "type": "reflection",
+   "customId": "cp-POP-00287-c110-PRESS",
+   "content": "To be honest, I don't think my performance as a school principal has any direct impact on the city's power structure. I'm just focused on doing my job to the best of my ability and supporting my community.\n\n---\n\nTo be honest, I don't think I've had any major successes recently, I've just been handling my responsibilities as a school principal and trying to stay connected with my community. I've been feeling a bit restless with the night games and the World Series excitement, but that's about it."
+  },
+  {
+   "createdAt": "2026-10-20T18:16:23.358Z",
+   "type": "reflection",
+   "customId": "cp-POP-00287-c112-PRESS",
+   "content": "Honestly, that dip is a blip on a page to most of us. Teacher quality at 9.08 — that's the number my staff feels every single day, in the hallways, in the way a kid who was struggling suddenly gets it. The index is a snapshot; the teachers are the whole album. We don't walk around quoting our own score. We walk around making sure every kid in this building knows someone's got their back. That's the real index, and it doesn't move a tenth of a point because of a cycle."
+  }
+ ],
+ "readError": null
+}

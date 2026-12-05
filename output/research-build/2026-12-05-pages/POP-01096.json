@@ -1,0 +1,41 @@
+{
+ "popid": "POP-01096",
+ "name": "Priyanka Raman",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Principal, Oakland Tech Collective",
+  "Neighborhood": "West Oakland",
+  "OrginCity": "",
+  "BirthYear": "1998",
+  "ageAt2042": 44,
+  "Gender": "female",
+  "MaritalStatus": "single",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00030",
+  "employerName": "Oakland Tech Collective",
+  "CitizenBio": "Sold a logistics software company and put the money into the Uptown hub. Sixty-two people work for her now and several hundred rent desks. Believes the next Civis is already in the building.",
+  "LifeHistory": "[Compressed: 18 entries | ? → ? | Dominant:Neighborhood,Personal,Civic Perception | Archetype:Striver | Mods:relentless,outgoing,curious,steady,independent | AsOf:c117]\nY3C8 — [Personal-Drive-Down-S] watched someone repair a fence for an hour and wondered when they last finished anything\nY3C8 — [Neighborhood-Outabout-Up-S] overheard a stranger asking the way to a new shop on the block and pointed them right to it\nY3C8 — [Sports-Win] argued A's loyalty versus Oaks curiosity over dinner and lost to both\nY3C9 — [Media] disagreed with a Tribune column out loud to an empty kitchen\nY3C9 — [Personal-Integrity-Up-S] said no to something and felt the shape of who they are in it\nY3C10 — [Sports-Fandom-Up-S] a group of fans huddle under an awning debating last night's game, their voices rising above the sound of rain hitting the pavement\nY3C10 — [Personal-Openness-Up-S] watched an old man feed pigeons like a ritual and wondered what theirs was\nY3C10 — [Undocked-Audience] told the table Daphne Stafford got robbed by the fuel price and would not hear otherwise\nY3C10 — [Neighborhood-Composure-Down-S] noticed another renovated Victorian on the block and calculated what the property taxes must be\nY3C10 — [Money] the last debt cleared — the ledger finally reads clean\nY3C11 — [LifeEvent-Promotion-Up-S] A supervisor at Oakland Tech Collective asked what they want next, and seemed to mean it.\nY3C11 — [Daily-Family-Up-S] spent the evening sorting a box of things that used to be someone's\nY3C11 — [Neighborhood-Composure-Down-S] noticed another renovated Victorian on the block and calculated what the property taxes must be\nY3C11 — [Background-Warmth-Up-S] brought home a new plant and picked its spot carefully\nY3C11 — [Neighborhood-Sociability-Up-S] held the door and got a whole conversation for it\nY3C12 — [Neighborhood-Outabout-Up-S] noticed the new streetlights went in before anyone had to ask\nY3C13 — [Neighborhood-Outabout-Up-S] overheard a stranger asking the way to a new shop on the block and pointed them right to it\nY3C13 — [Daily-Family-Down-S] did not mention the good thing that happened to them that day\nY3C13 — [Lifestyle-Openness-Down-S] told an old friend the new shoes would hurt and laced up the broken-in pair\nY3C13 — [Civic Perception-Composure-Up-S] saw an Oakland Alternative Response Initiative team de-escalate a situation quietly on the corner\nY3C14 — [Daily-Warmth-Down-S] sorted the donation bags and judged, privately, what people had seen fit to give"
+ },
+ "page": [
+  {
+   "createdAt": "2026-09-20T17:30:24.622Z",
+   "type": "reflection",
+   "customId": "cp-POP-01096-c107-midday",
+   "content": "I keep noticing how the light hits the sidewalk around 2 PM—sharp and clear, like it’s pointing things out to me. The orderly hum of people darting between Canopy Market and OakHouse feels steady, predictable in a way that settles me. Saw Rico Valez laughing with someone by the coffee cart, and it struck me how little I actually stop to talk to anyone here, even though I recognize half the faces. Earlier, I almost snapped a picture of that puddle reflecting the Tribune Tower sign, but then thought, who would I even show it to? Maybe that’s the thing—I’m always moving, but not always toward anything."
+  },
+  {
+   "createdAt": "2026-11-20T19:18:23.235Z",
+   "type": "reflection",
+   "customId": "cp-POP-01096-c116-PRESS-fri-nlfnoh",
+   "content": "One thing that's stood out to me in West Oakland recently is how the community turn seems to be paying off. I noticed the new streetlights went in before anyone had to ask, which was a nice surprise."
+  }
+ ],
+ "readError": null
+}

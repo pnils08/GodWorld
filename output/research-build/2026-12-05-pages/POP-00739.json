@@ -1,0 +1,53 @@
+{
+ "popid": "POP-00739",
+ "name": "Karem Asante",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Youth Counselor",
+  "Neighborhood": "West Oakland",
+  "OrginCity": "Oakland",
+  "BirthYear": "2008",
+  "ageAt2042": 34,
+  "Gender": "male",
+  "MaritalStatus": "single",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00016",
+  "employerName": "Oakland City Schools",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 14 entries | ? → ? | Dominant:Personal,Lifestyle,Daily | Archetype:Drifter | Mods:a real fan | AsOf:c116]\nY3C3 — [PrevEvening] overheard coworkers talking about last night's scene\nY3C4 — [Neighborhood] dodged the running groups circling the lake and found a quiet bench near the pergola\nY3C4 — [Sports] watched the kids on the corner re-enact the play twice, arguing the call both times\nY3C6 — [Casino] the slip came back empty\nY3C7 — [Neighborhood] talked with a stranger long enough to learn a name\nY3C7 — [Sports] the chatter at the corner store turns to the A's recent win and the Oaks' pre-season frustrations\nY3C7 — [Sports] the crack of a bat echoes from a nearby screen, drawing a small crowd of pedestrians to pause\nY3C8 — [Neighborhood-Outabout-Up-S] overheard a stranger asking the way to a new shop on the block and pointed them right to it\nY3C9 — [Civic Perception-Composure-Up-S] braced for the sound of pile drivers and realized they had already started tuning it out\nY3C9 — [Lifestyle-Outabout-Up-S] browsed a busy weekend market in West Oakland\nY3C10 — [BoundaryKept] had every chance to take credit for someone's work and didn't\nY3C10 — [FirstFriday-Sociability-Up-S] enjoyed the art walk atmosphere\nY3C10 — [Civic Perception-Composure-Down-S] recognized the OARI van idling outside the corner store and knew better than to ask who they were waiting for\nY3C10 — [Civic Perception-Warmth-Up-S] helped a neighbor navigate the West Oakland Stabilization Fund portal because the interface was confusing\nY3C10 — [Civic Perception-Openness-Up-S] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence\nY3C11 — [Personal-Drive-Down-S] watched someone repair a fence for an hour and wondered when they last finished anything near a student cafe\nY3C12 — [Micro-Event-Composure-Up-S] realized the same seven meals had rotated for a month, and shrugged\nY3C12 — [Neighborhood-Outabout-Up-S] noticed the new streetlights went in before anyone had to ask\nY3C12 — [Background-Composure-Up-S] unpacked a box that had stayed sealed since the last move\nY3C12 — [PrevEvening-Composure-Down-S] stayed cautious after hearing last night felt tense\nY3C13 — [LifeEvent-Promotion-Down-S] Sat through a meeting at Oakland City Schools where every idea was theirs and none had their name on it.\nY3C14 — [Relationship-Warmth-Down-S] had a minor disagreement with someone they know"
+ },
+ "page": [
+  {
+   "createdAt": "2026-11-24T19:16:54.289Z",
+   "type": "reflection",
+   "customId": "cp-POP-00739-c117-PRESS-tue-abcock",
+   "content": "Man, I sit in those meetings and I hear a lot of talk about numbers, but what I see in my one-on-ones is kids carrying stuff they shouldn't have to. The index slipping? That's just a mirror of what they're bringing in—stress from home, from the block, from not knowing if they'll eat tonight. It's not a stat to me; it's their backpacks getting heavier."
+  },
+  {
+   "createdAt": "2026-11-26T19:18:06.212Z",
+   "type": "reflection",
+   "customId": "cp-POP-00739-c117-PRESS-thu-mgkafm",
+   "content": "Ines, I appreciate you asking. There’s this kid—let’s call him Marcus, because I don’t want his name in the paper. He’s 14, comes to my group sessions every Tuesday, never misses. On paper, he’s one of those numbers that slipped: attendance down, grades dipped, the whole thing. But what the numbers don’t tell you is that Marcus has been the one waking his little sister up, making sure she gets to school, because their mom works double shifts and their dad’s not in the picture. He’s got a backpack that’s falling apart, but he’s not asking for a new one—he’s asking if we can get his sister a coat before it gets cold.\n\nWhat I wish the people who only watch the numbers would see is that Marcus isn’t a problem to fix. He’s a kid carrying weight that would break most adults I know. And if they could see him for one Tuesday, just see him show up and hold it together, they’d understand that the index isn’t the story. The story is that he’s still here, still trying, and he needs somebody to see him, not just his stats. That’s what I meant. That’s what I wish they’d see."
+  },
+  {
+   "createdAt": "2026-12-01T19:17:09.889Z",
+   "type": "reflection",
+   "customId": "cp-POP-00739-c118-PRESS-tue-hhbkme",
+   "content": "Angela, I appreciate you asking. But I gotta be straight with you — the Apprenticeship Pipeline hasn't come up with my kids. Not once. Not in group, not in one-on-ones, not in the hallways. I know the city's been pushing those trade pathways and applications, and I've seen the flyers around the center. But my kids aren't asking me about that. They're asking me about whether they're gonna make it to Friday, or whether their mom's okay, or why the lights went out again last night.\n\nAnd I'll be honest — I haven't brought it up to them either. Not yet. Because before I hand a kid an application, I need to know they've got a stable place to sleep, a meal in their stomach, and a reason to believe the system's actually gonna hold up its end. Marcus — not his real name — he's got the hands for carpentry, I've seen it. But right now he's carrying stress I wouldn't wish on any adult. The pipeline might be the answer for him someday. But first somebody's gotta see the whole kid, not just the stat line.\n\nSo no, I haven't had that conversation. But I'd like to. I'd like to be the one who gets to have it."
+  },
+  {
+   "createdAt": "2026-12-03T19:18:28.025Z",
+   "type": "reflection",
+   "customId": "cp-POP-00739-c118-PRESS-thu-peeilc",
+   "content": "Ines, I appreciate you asking. That moment—honestly, it hasn't come yet. Not cleanly. And I'll tell you why.\n\nMarcus—the kid I mentioned—he's 14, comes every Tuesday, never misses. On paper, his numbers are ugly: attendance down, grades slipping. But what I see is a kid who shows up anyway. He's carrying stuff no kid should have to: his mom's work schedule, his little brother's meals, the lights flickering at home. He's got more weight on his shoulders than most adults I know.\n\nSo when do I hand him the application? It's not about a score on some index. It's about a Tuesday when he walks in and his shoulders are a little looser. When he laughs at something stupid I say, and it's not forced. When he tells me about a problem—not the big one, but a small one, like a teacher bugging him—and he's already got an idea for how to handle it. That's the moment. When a kid's got enough room in their head to think ahead, not just survive the day.\n\nWhat's stopped me? The lights going out. Literally and figuratively. I've had kids who were ready—sharp, motivated, the whole thing—but then the rent jumps, or the block gets hot, or their mom loses a shift. And suddenly that application doesn't matter because they can't even guarantee a warm place to sleep. You can't hand a kid a future when they're not sure about tonight. That's the hard truth.\n\nSo no, I haven't handed one over yet. But I'm"
+  }
+ ],
+ "readError": null
+}

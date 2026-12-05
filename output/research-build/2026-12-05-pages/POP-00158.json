@@ -1,0 +1,143 @@
+{
+ "popid": "POP-00158",
+ "name": "Kai Marston",
+ "tier": "2",
+ "status": "Active",
+ "row": {
+  "RoleType": "Journalist, Arts & Entertainment",
+  "Neighborhood": "Rockridge",
+  "OrginCity": "Oakland",
+  "BirthYear": "2010",
+  "ageAt2042": 32,
+  "Gender": "female",
+  "MaritalStatus": "single",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00018",
+  "employerName": "Bay Tribune",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 13 entries | ? → ? | Dominant:Civic Perception,Neighborhood,Personal | Archetype:Connector | Mods:outgoing | AsOf:c117]\nY3C6 — [Neighborhood] crossed paths with someone familiar at a coffee line\nY3C6 — [Sports] heard the block erupt through an open window when the final out landed\nY3C6 — [Neighborhood] watched the fog roll over the port cranes from their front window\nY3C6 — [Lifestyle] browsed a busy weekend market in Rockridge\nY3C7 — [Media] chased a lead that turned into two more leads\nY3C7 — [Neighborhood] walked the perimeter of the Coliseum District Development and tried to picture what it would look like in five years\nY3C7 — [Neighborhood] watched the fog roll over the port cranes from their front window\nY3C8 — [Civic Perception-Openness-Up-S] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence\nY3C9 — [Media] fact-checked a tip that turned out to be half-true\nY3C9 — [Sports-Fandom-Up-S] stopped to watch the game replay on the bar tv, leaning against the counter\nY3C10 — [Personal-Composure-Up-S] found a quiet minute at College Avenue and still riding the high from last night's win\nY3C10 — [Reputation] got recognized by a stranger who'd read about them in the Tribune\nY3C10 — [Background-Composure-Up-S] had a quiet moment at home\nY3C10 — [Civic Perception-Openness-Down-S] read the flyer about the Fruitvale Transit Hub delays and shook their head at the timeline\nY3C11 — [Civic Perception-Outabout-Up-S] took the long way home just to check the Baylight fence line's progress near a bookstore corner\nY3C11 — [Media] Updated to Tier 3 — the work keeps making the Saturday paper (2 published)\nY3C12 — [Neighborhood-Warmth-Up-S] held the door for the crowd coming out of Temple Beth Or\nY3C12 — [Civic Perception-Warmth-Up-S] helped a neighbor navigate the West Oakland Stabilization Fund portal because the interface was confusing\nY3C12 — [PrevEvening-Sociability-Up-S] avoided Uptown after hearing about last night's crowds\nY3C12 — [Media] Updated to Tier 2 — the work keeps making the Saturday paper (3 published)\nY3C14 — [Civic Perception-Openness-Down-S] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C14 — [Daily-Family-Down-S] felt relieved when their brother cancelled the visit first"
+ },
+ "page": [
+  {
+   "createdAt": "2026-08-27T23:16:37.123Z",
+   "type": "reflection",
+   "customId": "cp-POP-00158-c104-PRESS",
+   "content": "Countdown Live and the Pulse of the Community"
+  },
+  {
+   "createdAt": "2026-09-03T23:18:25.699Z",
+   "type": "reflection",
+   "customId": "cp-POP-00158-c105-PRESS",
+   "content": "The Corliss Family Block Party: A Celebration of Community"
+  },
+  {
+   "createdAt": "2026-09-11T23:16:28.996Z",
+   "type": "reflection",
+   "customId": "cp-POP-00158-c106-PRESS",
+   "content": "Lakeside Whisper Bar: A Quiet Night in Lake Merritt"
+  },
+  {
+   "createdAt": "2026-09-25T23:17:18.992Z",
+   "type": "reflection",
+   "customId": "cp-POP-00158-c108-PRESS",
+   "content": "Cycle 108: Rockridge's Rising Star"
+  },
+  {
+   "createdAt": "2026-10-02T23:16:06.778Z",
+   "type": "reflection",
+   "customId": "cp-POP-00158-c109-PRESS",
+   "content": "The Ledger Rises: Art and Journalism in Motion"
+  },
+  {
+   "createdAt": "2026-10-16T23:16:26.738Z",
+   "type": "reflection",
+   "customId": "cp-POP-00158-c111-PRESS",
+   "content": "Tara Ellison Is Rising, and Nobody Around Her Can Say Where"
+  },
+  {
+   "createdAt": "2026-10-16T23:16:35.825Z",
+   "type": "reflection",
+   "customId": "cp-POP-00158-c111-PRESS-graded-kai-marston",
+   "content": "4/4 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-10-23T23:16:43.822Z",
+   "type": "reflection",
+   "customId": "cp-POP-00158-c112-PRESS",
+   "content": "Rockridge Keeps a Name Moving"
+  },
+  {
+   "createdAt": "2026-10-23T23:16:52.690Z",
+   "type": "reflection",
+   "customId": "cp-POP-00158-c112-PRESS-graded-kai-marston",
+   "content": "4/4 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-10-30T23:16:30.733Z",
+   "type": "reflection",
+   "customId": "cp-POP-00158-c113-PRESS-fri-inniko",
+   "content": "Rockridge: The Reporter Who Won't Call It Remarkable"
+  },
+  {
+   "createdAt": "2026-10-30T23:16:39.886Z",
+   "type": "reflection",
+   "customId": "cp-POP-00158-c113-PRESS-graded-kai-marston",
+   "content": "4/4 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-11-07T00:16:21.351Z",
+   "type": "reflection",
+   "customId": "cp-POP-00158-c114-PRESS-fri-hapiop",
+   "content": "The Pole on Rockridge Corner Is Starting to Say His Name"
+  },
+  {
+   "createdAt": "2026-11-07T00:16:31.564Z",
+   "type": "reflection",
+   "customId": "cp-POP-00158-c114-PRESS-graded-kai-marston",
+   "content": "4/4 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-11-14T00:16:41.926Z",
+   "type": "reflection",
+   "customId": "cp-POP-00158-c115-PRESS-fri-cnhmgb",
+   "content": "The Clipping on the Door"
+  },
+  {
+   "createdAt": "2026-11-14T00:16:52.755Z",
+   "type": "reflection",
+   "customId": "cp-POP-00158-c115-PRESS-graded-kai-marston",
+   "content": "3/3 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-11-21T00:16:45.197Z",
+   "type": "reflection",
+   "customId": "cp-POP-00158-c116-PRESS-fri-hpjbcj",
+   "content": "Benji Dillon Doesn't Think It's a Big Change, and That's the Story"
+  },
+  {
+   "createdAt": "2026-11-21T00:16:55.195Z",
+   "type": "reflection",
+   "customId": "cp-POP-00158-c116-PRESS-graded-kai-marston",
+   "content": "3/3 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-11-28T00:16:40.846Z",
+   "type": "reflection",
+   "customId": "cp-POP-00158-c117-PRESS-fri-cdemoe",
+   "content": "The Room Holds Its Breath: Marin Tao Pulls a Crowd, and the Crowd Pulls Back"
+  },
+  {
+   "createdAt": "2026-11-28T00:16:51.256Z",
+   "type": "reflection",
+   "customId": "cp-POP-00158-c117-PRESS-graded-kai-marston-20261127",
+   "content": "3/3 — nothing fell short"
+  }
+ ],
+ "readError": null
+}

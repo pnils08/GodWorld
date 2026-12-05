@@ -1,0 +1,53 @@
+{
+ "popid": "POP-00651",
+ "name": "Howard Yell",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Barista",
+  "Neighborhood": "Rockridge",
+  "OrginCity": "",
+  "BirthYear": "1994",
+  "ageAt2042": 48,
+  "Gender": "male",
+  "MaritalStatus": "widowed",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "2",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00015",
+  "employerName": "Oakland Hospital",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 11 entries | 2026-06-20 23:35 → 2026-06-20 23:35 | Dominant:Lifestyle,Neighborhood,Money | Archetype:Drifter | AsOf:c116]\nY3C1 — [Work] badged into the Baylight office early and tried not to think about the protestors from last month\nY3C1 — [Daily] felt a quiet tradeoff settle into place\nY3C1 — [Civic Perception] read the flyer about the Fruitvale Transit Hub delays and shook their head at the timeline\nY3C2 — [Neighborhood] dodged the running groups circling the lake and found a quiet bench near the pergola\nY3C6 — [Daily] checked the housing market in Rockridge on their lunch break and realized they could actually afford it\nY3C7 — [Neighborhood] grabbed coffee from the cart outside Kaiser Permanente Oakland before the morning rush hit\nY3C7 — [Lifestyle] browsed a busy weekend market in Rockridge near a tidy sidewalk stretch\nY3C7 — [Civic Perception] heard Desmond Morton's name twice in one day and decided they didn't much care for them near a cafe on the avenue\nY3C7 — [Daily] handled responsibilities that didn't make the news\nY3C8 — [ConnectionWithdrawn] had not really talked to Salma Campbell in a while\nY3C9 — [Civic Perception-Outabout-Up-S] the Rockridge streets are bustling with shoppers and diners\nY3C10 — [Civic Perception-Openness-Down-S] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C11 — [Neighborhood-Sociability-Up-S] waved at the regulars on the usual route, all present and accounted for\nY3C11 — [Neighborhood-Composure-Down-S] counted the register twice before closing up, just in case near College Avenue\nY3C11 — [Personal-Openness-Up-S] saw a stranger laugh at their phone and invented the joke all the way home\nY3C11 — [ConnectionMaintained] picked things back up with Salma Campbell\nY3C12 — [PrevEvening-Outabout-Up-S] heard Jack London was lively last night\nY3C12 — [Civic Perception-Composure-Up-S] saw an Oakland Alternative Response Initiative team de-escalate a situation quietly on the corner\nY3C12 — [Civic Perception-Sociability-Up-S] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C12 — [Daily-Composure-Up-S] woke up at 5 AM just to have thirty minutes of total silence before the house woke up\nY3C13 — [Personal-Composure-Up-S] found a quiet minute at a bookstore corner and the muffled thump of a car stereo playing last summer's hit\nY3C14 — [Neighborhood-Sociability-Up-M] met Jem Steele for coffee at OakHouse and lost track of the hour\nY3C14 — [Daily-Family-Down-S] forgot the one thing their kid had asked for from the store\nY3C14 — [Daily-Drive-Up-S] handled responsibilities that didn't make the news\nY3C14 — [Bond] Jem Steele became a real friend, not just a colleague"
+ },
+ "page": [
+  {
+   "createdAt": "2026-08-25T18:19:24.364Z",
+   "type": "reflection",
+   "customId": "cp-POP-00651-c104-PRESS",
+   "content": "I've noticed Seasonal Spirits seems to attract a different crowd depending on the time of year - more wine people in the fall, cocktail folks in summer. From what I overhear at the coffee shop, their menu changes really make an impression."
+  },
+  {
+   "createdAt": "2026-08-31T18:21:47.725Z",
+   "type": "reflection",
+   "customId": "cp-POP-00651-c105-PRESS",
+   "content": "I’ve noticed more people out and about, especially around places like Cozy Pot and HotSlice Pizza—it feels like the neighborhood’s got a bit more energy lately.\n\n---\n\nI’ve noticed Cozy Pot and HotSlice Pizza seem busier lately, but it’s hard to tell if it’s just a seasonal thing or if the neighborhood’s really turning a corner.\n\n---\n\nI’ve noticed more people out and about lately, especially around Cozy Pot and HotSlice Pizza—it feels like the neighborhood’s picking up some energy.\n\n---\n\nI’ve noticed more people out and about lately, especially around Cozy Pot and HotSlice Pizza—it feels like the neighborhood’s got a bit more energy these days."
+  },
+  {
+   "createdAt": "2026-09-16T18:18:31.657Z",
+   "type": "reflection",
+   "customId": "cp-POP-00651-c107-PRESS",
+   "content": "I've noticed people talking about the UNDOCKED episode a lot lately, it seems like it's on everyone's mind in Rockridge, I'm not really sure what to make of it but it's definitely a conversation starter."
+  },
+  {
+   "createdAt": "2026-11-10T19:17:27.395Z",
+   "type": "reflection",
+   "customId": "cp-POP-00651-c115-PRESS-tue-ckkone",
+   "content": "I'm not sure what you're referring to about my living situation. I haven't moved recently, I've been living in Rockridge for a while now. It's a nice neighborhood, I've gotten used to the routine here."
+  }
+ ],
+ "readError": null
+}

@@ -1,0 +1,35 @@
+{
+ "popid": "POP-00848",
+ "name": "Tanisha Freeman",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Electrician",
+  "Neighborhood": "Grand Lake",
+  "OrginCity": "Oakland",
+  "BirthYear": "1993",
+  "ageAt2042": 49,
+  "Gender": "female",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "1",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "UNTRACKED",
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 11 entries | ? → ? | Dominant:Personal,Daily,Money | Archetype:Drifter | AsOf:c116]\nY3C3 — [Lifestyle] listened to a style of music they'd always skipped, twice\nY3C3 — [Daily] drove the church van for the senior trip and listened to three hours of unfiltered neighborhood gossip\nY3C3 — [Daily] showed up to set up the chairs in the fellowship hall because if they didn't do it, no one would\nY3C4 — [Daily] closed their eyes during the choir solo and actually felt the tension leave their shoulders\nY3C4 — [QoL] watched a neighbor pack up for somewhere cheaper\nY3C5 — [Civic Perception] read the flyer about the Fruitvale Transit Hub delays and shook their head at the timeline\nY3C6 — [Civic Perception] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C6 — [Daily] caught their partner humming the song they'd had stuck all day\nY3C7 — [Neighborhood] watched the Anthropic shuttles roll into the Baylight District and wondered if the neighborhood was changing too fast near a coffee line\nY3C7 — [Sports] priced Oaks season tickets and started a savings jar on the counter\nY3C8 — [Friction] heard the rent talk on the block turn sharp\nY3C8 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit\nY3C8 — [Background-Drive-Up-S] finally fixed the thing that had been broken for months\nY3C9 — [Neighborhood-Sociability-Up-S] a flyer for a seniors lunch program flutters on a community bulletin board\nY3C9 — [Bond] Briar Soto became a real friend, not just a colleague\nY3C10 — [Neighborhood-Outabout-Up-S] watched the morning shuttles roll along the waterfront into the Baylight District and timed their own walk to beat them\nY3C10 — [Daily-Integrity-Up-S] showed up to set up the chairs in the fellowship hall because if they didn't do it, no one would\nY3C11 — [Neighborhood-Sociability-Up-S] a flyer for a seniors lunch program flutters on a community bulletin board\nY3C11 — [Civic Perception-Warmth-Up-S] helped a neighbor navigate the West Oakland Stabilization Fund portal because the interface was confusing\nY3C12 — [Civic Perception-Openness-Up-S] attended a community feedback session for the Fruitvale Transit Hub Phase II and actually felt heard\nY3C13 — [Civic Perception-Composure-Down-S] recognized the OARI van idling outside the corner store and knew better than to ask who they were waiting for\nY3C13 — [Personal-Integrity-Down-S] told the version of events that left out their own small mistake\nY3C14 — [Civic Perception-Openness-Down-S] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C14 — [Civic Perception-Warmth-Down-S] watched a neighbor fight the Stabilization Fund portal on a phone and kept what they knew to themselves\nY3C14 — [Neighborhood-Warmth-Up-M] stopped by Briar Soto's place and stayed longer than planned"
+ },
+ "page": [
+  {
+   "createdAt": "2026-11-05T19:17:43.699Z",
+   "type": "reflection",
+   "customId": "cp-POP-00848-c114-PRESS-thu-ojneoj",
+   "content": "I haven't seen Lena Cross's new home, but I did hear they moved into a place on Piedmont Ave. I don't know much about it, though."
+  }
+ ],
+ "readError": null
+}

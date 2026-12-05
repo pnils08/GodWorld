@@ -1,0 +1,35 @@
+{
+ "popid": "POP-00046",
+ "name": "Manny Ellen",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Elections Office",
+  "Neighborhood": "Lake Merritt",
+  "OrginCity": "Oakland",
+  "BirthYear": "1999",
+  "ageAt2042": 43,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "2",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00017",
+  "employerName": "City of Oakland",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 13 entries | ? → ? | Dominant:Neighborhood,Money,Compressed | Archetype:Drifter | AsOf:c116]\nY3C6 — [Media] read the Tribune's front page twice — once for the news, once to see who was in it\nY3C6 — [Daily] moved money between two accounts to cover a bill without anyone noticing\nY3C7 — [CivicRole-Up-S] The owner of the Lake Merritt corner market set aside the good peaches and said they were for them.\nY3C7 — [Personal] watched an old man feed pigeons like a ritual and wondered what theirs was\nY3C7 — [Daily] caught the talk going around about the teacher highlight\nY3C7 — [Faith] the scent of incense drifts from the temple doors left ajar\nY3C7 — [Holiday] noticed Valentine's displays around town\nY3C7 — [Faith] joined the congregation at Lakeshore Unitarian Universalist Fellowship\nY3C8 — [Civic-Drive-Up-S] reviewed scheduling conflicts for senior leadership\nY3C8 — [Money] the debts crossed a line this week — sleep comes harder now\nY3C9 — [Neighborhood-Composure-Down-S] noticed a familiar face missing from the morning routine\nY3C9 — [Personal-Composure-Up-S] wondered when exactly they became the adult in the room near the lakeside path\nY3C9 — [Neighborhood-Sociability-Up-S] held the door and got a whole conversation for it near a quiet side street\nY3C9 — [Sports-Fandom-Up-S] the city buzzes with energy after the A's third straight win, fans wearing green and gold everywhere.\nY3C11 — [Neighborhood-Outabout-Up-S] watched the morning shuttles roll along the waterfront into the Baylight District and timed their own walk to beat them near a bench near the water\nY3C11 — [Civic Perception-Composure-Up-S] saw an Oakland Alternative Response Initiative team de-escalate a situation quietly on the corner\nY3C11 — [Faith] the scent of incense drifts from the temple doors left ajar\nY3C12 — [CivicRole-Up-S] A shopkeeper in Lake Merritt said the block feels like somebody is paying attention.\nY3C12 — [Personal-Openness-Up-S] remembered a teacher who'd said one thing that stuck\nY3C12 — [Personal-Composure-Down-S] didn't recognize themselves in an old photograph at first glance\nY3C13 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit\nY3C13 — [Civic Perception-Composure-Down-S] recognized the OARI van idling outside the corner store and knew better than to ask who they were waiting for near a small park\nY3C13 — [Civic Perception-Openness-Down-S] walked past the renderings for the Temescal Community Health Center and decided it would never look like that\nY3C14 — [CivicRole-Up-S] The owner of the Lake Merritt taqueria refused to let them pay and said that was the whole point.\nY3C14 — [Civic Perception-Sociability-Down-S] saw the sign-up sheet for the recreation center clean-up and walked past it a second time\nY3C14 — [Media-Sociability-Down-S] heard the recap of last night's game start up at the counter and took the coffee to go"
+ },
+ "page": [
+  {
+   "createdAt": "2026-10-15T18:15:54.429Z",
+   "type": "reflection",
+   "customId": "cp-POP-00046-c111-PRESS",
+   "content": "I've joined the congregation there. I was just over at the church recently when the lunch program was wrapping up; I saw the volunteers stacking chairs while some of the seniors stayed behind to finish their coffee."
+  }
+ ],
+ "readError": null
+}

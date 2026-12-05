@@ -1,0 +1,71 @@
+{
+ "popid": "POP-00763",
+ "name": "Kenji Tanaka",
+ "tier": "2",
+ "status": "Active",
+ "row": {
+  "RoleType": "Senior Pastor / Faith Leader",
+  "Neighborhood": "Chinatown",
+  "OrginCity": "Oakland",
+  "BirthYear": "1997",
+  "ageAt2042": 45,
+  "Gender": "male",
+  "MaritalStatus": "single",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00028",
+  "employerName": "West Oakland Community Center",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 12 entries | ? → ? | Dominant:Money,Neighborhood,Civic Perception | Archetype:Drifter | AsOf:c116]\nY3C5 — [Background] brought home a new plant and picked its spot carefully\nY3C5 — [Personal] caught their reflection in a shop window and stood a little straighter near a bakery line\nY3C5 — [Neighborhood] navigated the stroller traffic on College Avenue and silently judged the parking jobs\nY3C6 — [Neighborhood] noticed three new pop-up restaurants on Telegraph and wondered how long any of them would last near a bakery line\nY3C6 — [Personal] said no to something and felt the shape of who they are in it near the market street\nY3C6 — [Neighborhood] traded produce over a fence and came out ahead\nY3C7 — [Personal] saw a stranger laugh at their phone and invented the joke all the way home\nY3C7 — [Undocked-Audience] the kids knew Walker's name before they knew the mayor's\nY3C7 — [Neighborhood] grabbed coffee from the cart outside Kaiser Permanente Oakland before the morning rush hit\nY3C8 — [Civic Perception-Composure-Up-S] saw an Oakland Alternative Response Initiative team de-escalate a situation quietly on the corner\nY3C9 — [Neighborhood-Composure-Up-S] dodged the running groups circling the lake and found a quiet bench near the pergola\nY3C9 — [Daily-Warmth-Up-S] found a forgotten photograph tucked in a book and sat with it a while\nY3C10 — [Civic Perception-Openness-Up-S] attended a community feedback session for the Fruitvale Transit Hub Phase II and actually felt heard\nY3C10 — [Daily-Outabout-Up-S] felt energy from seasonal change\nY3C11 — [Personal-Warmth-Up-S] watched a couple argue quietly over groceries and rooted for them anyway\nY3C11 — [Civic Perception-Openness-Down-S] read the flyer about the Fruitvale Transit Hub delays and shook their head at the timeline\nY3C11 — [Daily-Sociability-Up-S] drove the church van for the senior trip and listened to three hours of unfiltered neighborhood gossip\nY3C12 — [Personal-Composure-Up-S] found a quiet minute at a bakery line and the quiet satisfaction of finding a favorite song on the jukebox\nY3C12 — [Civic Perception-Composure-Up-S] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C12 — [PrevEvening-Composure-Down-S] stayed cautious after hearing last night felt tense\nY3C13 — [Daily-Family-Down-S] let their sister's call ring out and felt lighter afterward\nY3C14 — [Sports-Loss] argued with a stranger about the Oaks bench depth and ended up buying them a beer\nY3C14 — [Neighborhood-Sociability-Down-S] stayed in the car until the lobby had emptied of familiar voices\nY3C14 — [Undocked-Audience] knew the rules cold — two nights in the chair, the galaxy keeps the score, the board adds it up — and had never been drawn"
+ },
+ "page": [
+  {
+   "createdAt": "2026-09-10T18:15:17.635Z",
+   "type": "reflection",
+   "customId": "cp-POP-00763-c106-PRESS",
+   "content": "I've seen the Bay Pure Land Buddhist Temple as a place of peace and comfort in our community. As a faith leader, I appreciate the importance of having such a space in Chinatown."
+  },
+  {
+   "createdAt": "2026-10-01T18:15:38.092Z",
+   "type": "reflection",
+   "customId": "cp-POP-00763-c109-PRESS",
+   "content": "To be honest, I haven't really seen the Bay Pure Land Buddhist Temple's crisis response efforts in action, so I don't want to speculate. As a faith leader, I appreciate the importance of having a space like that in our community, but I don't have personal experience with their crisis response."
+  },
+  {
+   "createdAt": "2026-10-15T18:15:25.092Z",
+   "type": "reflection",
+   "customId": "cp-POP-00763-c111-PRESS",
+   "content": "I'm not sure. I know the Bay Pure Land Buddhist Temple is a place of peace for our community, but I haven't seen their crisis response efforts in action myself, so I can't say what specifically brought those people in."
+  },
+  {
+   "createdAt": "2026-10-19T18:15:59.474Z",
+   "type": "reflection",
+   "customId": "cp-POP-00763-c112-PRESS",
+   "content": "The numbers tell us how many are sick, but they don't tell you about the quiet ones. I see the faces of people who don't want to be a burden — the grandmother who still shows up to help fold flyers even though she's been coughing for weeks, the man who waves from his doorway but won't come to the community meal because he doesn't want to answer questions about his health. The city counts beds and cases. I count the people who are too proud, too scared, or too tired to be counted."
+  },
+  {
+   "createdAt": "2026-10-29T18:16:30.119Z",
+   "type": "reflection",
+   "customId": "cp-POP-00763-c113-PRESS",
+   "content": "To be honest, I don't know much about Foothill Baptist Tabernacle. I've seen that faith communities in Oakland, like the Bay Pure Land Buddhist Temple in my own neighborhood, can be a source of comfort and support for people. I appreciate the role they play, even if I'm not directly familiar with their specific activities or events."
+  },
+  {
+   "createdAt": "2026-11-08T13:30:28.861Z",
+   "type": "reflection",
+   "customId": "cp-POP-00763-c114-morning-sun",
+   "content": "The corner near the bakery has been quieter lately. I saw Mrs. Chen sweeping her stoop at six in the morning like she always does, and she waved—but we didn't talk. There was a flyer taped to the lamppost about the dialogue series at the Cultural Center, and I noticed someone had torn off one corner, like they wanted to take it but were embarrassed to be seen doing so. That's the thing that sticks with me—people here want to reach out, but they're not sure what they'll find on the other side. I keep thinking about how many of us are holding our breath, waiting for someone to make the first move."
+  },
+  {
+   "createdAt": "2026-11-12T19:16:39.113Z",
+   "type": "reflection",
+   "customId": "cp-POP-00763-c115-PRESS-thu-egdfci",
+   "content": "I've seen that faith communities in Oakland are stepping up to support each other, like the Bay Pure Land Buddhist Temple opening their doors for community support. It's a reminder that we're not alone, and that there's a network of care in the city."
+  }
+ ],
+ "readError": null
+}

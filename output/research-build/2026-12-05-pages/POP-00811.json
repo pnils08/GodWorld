@@ -1,0 +1,35 @@
+{
+ "popid": "POP-00811",
+ "name": "Inez Mendoza",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Nonprofit Executive Director",
+  "Neighborhood": "Lake Merritt",
+  "OrginCity": "Oakland",
+  "BirthYear": "2007",
+  "ageAt2042": 35,
+  "Gender": "female",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00028",
+  "employerName": "West Oakland Community Center",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 11 entries | ? → ? | Dominant:Neighborhood,Daily,Compressed | Archetype:Drifter | AsOf:c116]\nY3C5 — [PrevEvening] ran into neighbors at Lake Merritt Lantern Parade\nY3C5 — [Sports] listened to the ninth inning on the porch radio and let the street hear it too\nY3C5 — [Neighborhood] argued about the best tamale cart on International Boulevard and refused to back down\nY3C5 — [Background] couldn't sleep for the wind rattling the window frame\nY3C6 — [Neighborhood] dodged the running groups circling the lake and found a quiet bench near the pergola\nY3C6 — [Daily] showed up to set up the chairs in the fellowship hall because if they didn't do it, no one would\nY3C6 — [Sports] bought a new A's jersey and still riding the high from last night's win\nY3C7 — [Career] saw minor shifts in workplace expectations\nY3C7 — [Daily] moved money between two accounts to cover a bill without anyone noticing\nY3C7 — [Personal] caught themselves narrating the day as if telling it to someone gone\nY3C9 — [Personal-Warmth-Up-S] felt unexpectedly nostalgic at the smell of rain on warm pavement\nY3C9 — [Media] disagreed with a Tribune column out loud to an empty kitchen\nY3C9 — [Work] moved a line item from paper clips to payroll and made it work near the pergola\nY3C10 — [Civic Perception-Composure-Up-S] saw an Oakland Alternative Response Initiative team de-escalate a situation quietly on the corner\nY3C10 — [Media] disagreed with a Tribune column out loud to an empty kitchen near a small park\nY3C11 — [Personal-Integrity-Up-S] kept a small promise to themselves nobody else knew about\nY3C11 — [Personal-Drive-Down-S] realized the week had passed without a single thing worth retelling\nY3C12 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit near the pergola\nY3C12 — [Personal-Composure-Up-S] found a quiet minute at a small park and let the week's noise settle\nY3C12 — [Media] saved the Tribune clipping with their neighborhood in it — the good one\nY3C14 — [Setback] Street sweeper: parking ticket.\nY3C14 — [Money] the ticket cost $290\nY3C14 — [Neighborhood-Sociability-Up-M] had dinner with Keisha Ramos at The Pergola Cafe\nY3C14 — [Media-Sociability-Up-S] caught the recap of last night's game at the counter and stayed for the second retelling\nY3C14 — [Daily-Composure-Down-S] moved money between two accounts to cover a bill without anyone noticing\nY3C14 — [Personal-Integrity-Up-S] kept a small promise to themselves nobody else knew about"
+ },
+ "page": [
+  {
+   "createdAt": "2026-07-25T22:00:33.787Z",
+   "type": "reflection",
+   "customId": "cp-POP-00811-c102-CONVO",
+   "content": "\"Keisha! Thanks, you’re too kind. Life’s been… steady, you know? Work’s keeping me busy, but I’ve been stealing little moments here and there—like sitting by the lake and just taking it all in. How about you?\"\n\"Oh, I totally get that! I watched this older guy feeding pigeons by the lake yesterday like it was some sacred ritual, and I swear, I got weirdly emotional about it. Sometimes the small things hit different, you know?\" *smiles* \"How’s the nonprofit world treating you these days?\"\n\"Right? I’ve been low-key obsessed with their rotation—memorized the whole lineup on my last BART ride. Paulson’s trades had me side-eyeing him at first, but now… okay, fine, he’s a genius. Deacon must be living his best life managing this crew.\" *grins* \"You ever run into him at the farmers’ market?\""
+  }
+ ],
+ "readError": null
+}

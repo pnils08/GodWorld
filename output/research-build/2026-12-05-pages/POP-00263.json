@@ -1,0 +1,113 @@
+{
+ "popid": "POP-00263",
+ "name": "Omar Amici",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Construction laborer",
+  "Neighborhood": "Uptown",
+  "OrginCity": "",
+  "BirthYear": "1980",
+  "ageAt2042": 62,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "2",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "SELF_EMPLOYED",
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 24 entries | ? → ? | Dominant:Neighborhood,Personal,Civic Perception | Archetype:Striver | Mods:driven,outgoing,steady,family-minded | AsOf:c115]\nY3C7 — [Daily] put on their good suit for the Sunday service because some traditions still matter\nY3C7 — [Micro-Event] drove the whole way home without remembering a single turn\nY3C8 — [Friction] the for-rent signs outnumbered the welcome mats this month\nY3C8 — [Neighborhood-Openness-Up-S] walked the perimeter of the Coliseum District Development and tried to picture what it would look like in five years\nY3C9 — [Relationship] relied on familiar social circles during cold period\nY3C9 — [Personal-Composure-Up-S] found a quiet minute at a venue doorway and felt the season starting to turn\nY3C9 — [Sports-Win] argued with a stranger about the Oaks bullpen depth and ended up buying them a beer\nY3C9 — [Neighborhood-Composure-Down-S] navigated around a film crew blocking the sidewalk near the waterfront and rolled their eyes\nY3C9 — [Neighborhood-Outabout-Up-S] felt a lift at Art Walk Cafe after the win\nY3C9 — [Casino] the slip came back empty\nY3C10 — [Lifestyle-Openness-Up-S] looked up how something works and came away more amazed, not less near a late-night counter\nY3C10 — [Background-Sociability-Up-S] lent a neighbor a tool and got a story back with it\nY3C10 — [Civic Perception-Openness-Up-S] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence\nY3C10 — [Neighborhood-Sociability-Up-S] traded produce over a fence and came out ahead\nY3C10 — [Media] Updated to Tier 3 — the city keeps saying the name (3 citations on record)\nY3C11 — [Background-Composure-Up-S] enjoyed a calm, uneventful day\nY3C11 — [Friction] the for-rent signs outnumbered the welcome mats this month\nY3C11 — [Civic Perception-Composure-Down-S] recognized the OARI van idling outside the corner store and knew better than to ask who they were waiting for\nY3C11 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit\nY3C11 — [Work] swept sawdust into a pile taller than the trash can beside it\nY3C12 — [Undocked-Audience] the bar went silent for UNDOCKED the way it used to for a late A's lead\nY3C13 — [Community-Sociability-Up-S] noticed community members connecting\nY3C13 — [Neighborhood-Sociability-Down-S] turned down the neighbor's offer and closed the door before they finished asking\nY3C13 — [Sports-Fandom-Up-S] listened to the ninth inning on the porch radio and let the street hear it too\nY3C14 — [PrevEvening-Composure-Down-S] stayed cautious after hearing last night felt tense\nY3C14 — [Daily-Sociability-Down-S] left by the side aisle during the last hymn to miss the talk in the parking lot\nY3C14 — [Civic Perception-Composure-Up-S] saw an Oakland Alternative Response Initiative team de-escalate a situation quietly on the corner\nY3C14 — [Neighborhood-Warmth-Up-M] stopped by Helena Morr's place and stayed longer than planned"
+ },
+ "page": [
+  {
+   "createdAt": "2026-08-11T12:30:23.368Z",
+   "type": "reflection",
+   "customId": "cp-POP-00263-c103-morning",
+   "content": "That damn coffee pot sputtered again this morning, left a brown stain on the counter I just wiped down yesterday. Makes me grit my teeth—like, can’t one thing just work right? But then Mariela handed me my mug, already fixed how I like it, black with that little sugar she knows I won’t admit to needing. Stupid, how the heat of it in my palms smooths out the irritation. Maybe the stain stays this time. Let it."
+  },
+  {
+   "createdAt": "2026-10-23T02:30:24.381Z",
+   "type": "reflection",
+   "customId": "cp-POP-00263-c112-night",
+   "content": "Helena—she's the one I call when the rent's got me twisted or the noise from the street won't let me sleep. She don't sugarcoat, tells me straight when I'm being a damn fool, and I respect that more than I say. Marmol is different—we shared a ladder and a lunch pail on a dozen jobs, but it never went much deeper than that. He'd do a solid if I asked, but I ain't asked, and he ain't offered, and maybe that's just how it is with work people. These days I mostly think about the house, the one I'm clawing toward, and I wonder if either of them would still know me if I finally get it."
+  },
+  {
+   "createdAt": "2026-10-23T22:00:24.077Z",
+   "type": "reflection",
+   "customId": "cp-POP-00263-c112-CONVO",
+   "content": "Helena, I was just thinkin' about you—how you always tell it to me straight. The coffee pot's acting up again, and I swear it's the little things that get under my skin these days. How's your week treating you?\nQuiet minutes sound like gold right about now. I spent half the weekend staring at for-rent signs, trying to figure out if this neighborhood's still mine or if I'm just a ghost walking through someone else's plans.\nYou always know how to ground a man. Maybe you're right—maybe stickin' around and watchin' is its own kind of work. Mariela says I worry too much, that change comes whether I like it or not, but she's got a point about us still being here.\n\n---\n\nMarmol. Good to see you, man. You still on that same crew or did they finally let you run the show?\nFamily's good, all things considered. The little one's got a growth spurt and can't stop eating, and the wife's been putting in extra hours at the clinic. Just trying to keep the roof over their heads, you know how it is.\nAppreciate that, Marmol. She's stubborn as a mule, wouldn't take the help even if I begged her. But tell you what—you ever need help with that roof of yours before the rains come, you give me a shout."
+  },
+  {
+   "createdAt": "2026-10-24T14:15:27.729Z",
+   "type": "reflection",
+   "customId": "cp-POP-00263-c112-PRESS",
+   "content": "To be honest, the changes in Uptown have me feeling a bit uneasy. The streets are busier than ever, and it seems like every other place is a for-rent sign these days. I've lived here long enough to see the neighborhood transform, but this feels different. It's like the neighborhood is shifting away from the people who've been here all along. I put on my good suit for Sunday service because some traditions still matter, but walking around, I see more strangers than familiar faces. It's hard not to wonder if this is still my neighborhood or if I'm just a ghost walking through someone else's plans."
+  },
+  {
+   "createdAt": "2026-10-27T18:17:54.626Z",
+   "type": "reflection",
+   "customId": "cp-POP-00263-c113-PRESS",
+   "content": "I've seen more for-rent signs popping up around Uptown, it's like the neighborhood's changing fast. People moving in, people moving out. I don't know Orion Kerkering or Isla Sike personally, but I can relate to the struggle of finding a place to call your own. It's tough out here.\n\n---\n\nTo be honest, the changes in Uptown have me feeling a bit uneasy. The streets are busier than ever, and it seems like every other place is a for-rent sign these days.\n\n---\n\nTo be honest, the changes in Uptown have me feeling a bit uneasy. The streets are busier than ever, and it seems like every other place is a for-rent sign these days.\n\n---\n\nThe A's winning season has got everyone in Uptown buzzing. I mean, you can feel it when you're out at the bars or galleries — everyone's got a spring in their step. I argued with some guy about the bullpen depth, and we ended up having a beer together. It's moments like those that make you realize how much the team brings people together. Even with all the changes around here, like the for-rent signs popping up everywhere, the A's games at the waterfront are still a steady thing that gets people out and talking."
+  },
+  {
+   "createdAt": "2026-10-31T14:15:50.455Z",
+   "type": "reflection",
+   "customId": "cp-POP-00263-c113-PRESS-sat-mgfhnh",
+   "content": "To be honest, the changes in Uptown have me feeling a bit uneasy. The streets are busier than ever, and it seems like every other place is a for-rent sign these days. I've lived here long enough to see the neighborhood transform, but this feels different. It's like the neighborhood is shifting away from the people who've been here all along."
+  },
+  {
+   "createdAt": "2026-11-01T15:15:55.934Z",
+   "type": "reflection",
+   "customId": "cp-POP-00263-c113-PRESS-sun-fafeib",
+   "content": "To be honest, the changes in Uptown have me feeling a bit uneasy. The streets are busier than ever, and it seems like every other place is a for-rent sign these days. I've lived here long enough to see the neighborhood transform, but this feels different. It's like the neighborhood is shifting away from the people who've been here all along."
+  },
+  {
+   "createdAt": "2026-11-04T19:19:34.479Z",
+   "type": "reflection",
+   "customId": "cp-POP-00263-c114-PRESS-wed-oakcdf",
+   "content": "To be honest, the changes in Uptown have me feeling a bit uneasy. The streets are busier than ever, and it seems like every other place is a for-rent sign these days. I've lived here long enough to see the neighborhood transform, but this feels different. It's like the neighborhood is shifting away from the people who've been here all along."
+  },
+  {
+   "createdAt": "2026-11-05T19:18:02.043Z",
+   "type": "reflection",
+   "customId": "cp-POP-00263-c114-PRESS-thu-jgoppf",
+   "content": "To be honest, the changes in Uptown have me feeling a bit uneasy. The streets are busier than ever, and it seems like every other place is a for-rent sign these days. I've lived here long enough to see the neighborhood transform, but this feels different. It's like the neighborhood is shifting away from the people who've been here all along."
+  },
+  {
+   "createdAt": "2026-11-06T19:21:09.885Z",
+   "type": "reflection",
+   "customId": "cp-POP-00263-c114-PRESS-fri-dpobpd",
+   "content": "To be honest, the changes in Uptown have me feeling a bit uneasy. The streets are busier than ever, and it seems like every other place is a for-rent sign these days. I've lived here long enough to see the neighborhood transform, but this feels different. It's like the neighborhood is shifting away from the people who've been here all along."
+  },
+  {
+   "createdAt": "2026-11-07T15:15:17.423Z",
+   "type": "reflection",
+   "customId": "cp-POP-00263-c114-PRESS-sat-hneglg",
+   "content": "To be honest, the changes in Uptown have me feeling a bit uneasy. The streets are busier than ever, and it seems like every other place is a for-rent sign these days. I've lived here long enough to see the neighborhood transform, but this feels different. It's like the neighborhood is shifting away from the people who've been here all along."
+  },
+  {
+   "createdAt": "2026-11-11T19:24:01.654Z",
+   "type": "reflection",
+   "customId": "cp-POP-00263-c115-PRESS-wed-amfpdf",
+   "content": "To be honest, the changes in Uptown have me feeling a bit uneasy. The streets are busier than ever, and it seems like every other place is a for-rent sign these days. I've lived here long enough to see the neighborhood transform, but this feels different. It's like the neighborhood is shifting away from the people who've been here for a while."
+  },
+  {
+   "createdAt": "2026-11-13T19:21:37.036Z",
+   "type": "reflection",
+   "customId": "cp-POP-00263-c115-PRESS-fri-ehodgl",
+   "content": "is shifting away from the people who've been here all along. It's like the neighborhood I knew is being priced out."
+  },
+  {
+   "createdAt": "2026-11-15T15:15:24.178Z",
+   "type": "reflection",
+   "customId": "cp-POP-00263-c115-PRESS-sun-dicach",
+   "content": "To be honest, the changes in Uptown have me feeling a bit uneasy. The streets are busier than ever, and it seems like every other place is a for-rent sign these days. I've lived here long enough to see the neighborhood transform, but this feels different. It's like the neighborhood is shifting away from the people who've been here all along. It's like the neighborhood I knew is being priced out."
+  }
+ ],
+ "readError": null
+}

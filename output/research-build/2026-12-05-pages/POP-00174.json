@@ -1,0 +1,59 @@
+{
+ "popid": "POP-00174",
+ "name": "Tariq Jello",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Appliance Repair Technician",
+  "Neighborhood": "Laurel",
+  "OrginCity": "",
+  "BirthYear": "1981",
+  "ageAt2042": 61,
+  "Gender": "male",
+  "MaritalStatus": "divorced",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00020",
+  "employerName": "Baylight Construction Authority",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 15 entries | ? → ? | Dominant:Daily,Neighborhood,Maneuver-Climb | Archetype:Connector | Mods:driven,magnetic,warm,steady,family-minded | AsOf:c115]\nY3C5 — [Neighborhood] grabbed coffee from the cart outside Kaiser Permanente Oakland before the morning rush hit\nY3C5 — [Neighborhood] navigated the stroller traffic on College Avenue and silently judged the parking jobs\nY3C6 — [Neighborhood] argued about the best tamale cart on International Boulevard and refused to back down\nY3C6 — [Civic Perception] saw an Oakland Alternative Response Initiative team de-escalate a situation quietly on the corner\nY3C6 — [Sports] the chatter at the corner store turns to the A's recent win and the Oaks' pre-season frustrations\nY3C6 — [Daily] kept running into Sakura Dubois this week — the neighborhood kind of coincidence\nY3C7 — [Neighborhood] stopped by a Laurel District shop\nY3C7 — [Daily] coped with the colder winter evening near a neighborhood bakery\nY3C7 — [PrevEvening] still feeling the energy from last night's city buzz\nY3C8 — [Civic Perception-Sociability-Up-S] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C8 — [Casino] the slip came back empty\nY3C9 — [Sports-Fandom-Up-S] Laurel feels alive with sports energy, the streets busier as fans gather to celebrate the season.\nY3C9 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit\nY3C10 — [Education] visited the neighborhood school library\nY3C10 — [Household-GameNight] went quiet as a house after the final score\nY3C10 — [Sports-Fandom-Up-S] Laurel feels alive with sports energy, the streets busier as fans gather to celebrate the season.\nY3C11 — [Sports-Win] argued A's loyalty versus Oaks curiosity over dinner and lost to both\nY3C11 — [Civic Perception-Openness-Up-S] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence\nY3C11 — [Sports-Win] checked the Civis Systems Field livestream just to see if the grass had been laid down yet\nY3C11 — [Civic Perception-Composure-Up-S] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C12 — [Lifestyle-Openness-Up-S] looked up how something works and came away more amazed, not less\nY3C12 — [ConnectionWithdrawn] had not really talked to Hazel Lanning in a while\nY3C13 — [Lifestyle-Openness-Down-S] shut the recipe book at the first unfamiliar step and opened the drawer of takeout menus\nY3C14 — [Daily-Sociability-Up-S] stayed thirty minutes after the service just catching up in the parking lot\nY3C14 — [Personal-Composure-Up-S] found a quiet minute at Schoolgate Cafe and felt the season starting to turn"
+ },
+ "page": [
+  {
+   "createdAt": "2026-07-25T20:30:17.095Z",
+   "type": "reflection",
+   "customId": "cp-POP-00174-c102-afternoon",
+   "content": "I find myself pulling into that little parking lot behind the Laurel Bookstore more often than not these days. Something about the way the afternoon light hits those big windows makes the whole place glow like an old oven element warming up. I don't always go in - sometimes I just sit in the truck with the window down, listening to the kids from the high school laughing as they walk by with their iced coffees. Reminds me of when my own boys were that age, back when Hazel and I still talked regular. That was before everything got so... complicated. The hum of the refrigerator trucks idling at the grocery store across the street mixes with the smell of fresh asphalt from the roadwork they're always doing around here - Oakland's never quiet, not really, but this corner's got its own kind of peace."
+  },
+  {
+   "createdAt": "2026-08-04T22:00:41.829Z",
+   "type": "reflection",
+   "customId": "cp-POP-00174-c102-CONVO",
+   "content": "*Wiping hands on a shop rag still in my pocket* Hazel? Well I'll be damned - haven't seen you since that busted dryer situation over on MacArthur. How's that old Kenmore holding up? You still running it like a marathon runner? *chuckles* Meant to swing by your place last month when I was fixing Ms. Patterson's fridge but time got away from me. You still baking those lemon pound cakes that used to make my tool bag smell like sunshine?\n*laughing while leaning against a parking meter* Thyme in pound cake? Now that's something Ms. Patterson would call \"highfalutin\" - she'd probably ask if you serve it on china plates too. *shakes head* But yeah, the shop keeps me busy - just replaced the compressor in a '92 Frigidaire this morning that looked like it survived the Loma Prieta quake. You know how it is - these old Oakland houses got appliances with more history than some museums. Say, your mom still got that avocado green mixer from the 70s? That thing was a tank.\n*adjusting my A's cap* Ha! Now that's a truth - Darrin's always yapping about pitching rotations at the hardware store like we're his personal sports radio show. *leans in* Saw Ellis just last week at that new coffee spot by the library - man looked like he'd rather be anywhere else. Probably tired of folks like me asking why they can't win a damn series. *snorts* Your mom's mixer and the A's bullpen got one thing in common - held together by duct tape and prayers."
+  },
+  {
+   "createdAt": "2026-09-12T17:30:21.001Z",
+   "type": "reflection",
+   "customId": "cp-POP-00174-c106-midday",
+   "content": "You know, me and Darrin... it's one of those things where time just keeps stacking up between us like old appliance parts. Used to grab beers after his games, back when we were both younger and dumber. Now? Feels like we're both waiting for the other to make the first move. I see his face on those A's billboards downtown and I still nod like we're good. But truth is, that last argument about Hazel... that's still rattling around in both our toolboxes, unspoken."
+  },
+  {
+   "createdAt": "2026-09-21T18:16:43.595Z",
+   "type": "reflection",
+   "customId": "cp-POP-00174-c108-PRESS",
+   "content": "You know, working over at Baylight Construction Authority, I see those Anthropic folks coming and going. They've got that new building going up near the old rail yard - sleek thing, all glass and steel. Different crowd than us blue-collar types, but they keep our coffee shops busy. Funny how the neighborhood's changing - still got the same old problems with the plumbing though, no matter how fancy the offices get."
+  },
+  {
+   "createdAt": "2026-10-14T22:00:25.246Z",
+   "type": "reflection",
+   "customId": "cp-POP-00174-c111-CONVO",
+   "content": "Well, I'll be damned. Look who it is. You still running that old Kenmore into the ground, or did you finally let me come fix that squeak for you?\nHa! Character, huh? That's one way of saying it's got more miles on it than my old pickup. You know I still got that part I ordered special for it sitting in my truck, just in case you change your mind.\nFair enough. But don't wait 'til the thing's coughing up a lung to give me a ring. I'm not getting any younger, and neither is that dryer. How's your mom doing anyway? Still keeping you on your toes?"
+  }
+ ],
+ "readError": null
+}

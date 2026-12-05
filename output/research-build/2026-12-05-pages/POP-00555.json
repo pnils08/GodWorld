@@ -1,0 +1,35 @@
+{
+ "popid": "POP-00555",
+ "name": "Mariano Rosales",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Closing Pitcher, Oakland As",
+  "Neighborhood": "Jack London",
+  "OrginCity": "Utah",
+  "BirthYear": "2015",
+  "ageAt2042": 27,
+  "Gender": "male",
+  "MaritalStatus": "single",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00005",
+  "employerName": "Oakland Athletics",
+  "CitizenBio": " A's closer.",
+  "LifeHistory": "[Compressed: 14 entries | ? → ? | Dominant:Neighborhood,Daily,PrevEvening | Archetype:Drifter | Mods:a real fan | AsOf:c116]\nY3C6 — [Sports] traded an extra ticket for a promise to bring the kid next time\nY3C6 — [Neighborhood] grabbed coffee from the cart outside Kaiser Permanente Oakland before the morning rush hit\nY3C6 — [Casino] the slip came back empty\nY3C7 — [Personal] connected with close friends\nY3C7 — [Neighborhood] heard the freight trains clanking near the Port and timed their breathing to the rhythm\nY3C7 — [Civic Perception] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C7 — [Personal] realized the week had passed without a single thing worth retelling\nY3C8 — [Civic Perception-Openness-Down-S] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots near a ferry-adjacent corner\nY3C8 — [Neighborhood-Composure-Down-S] noticed another renovated Victorian on the block and calculated what the property taxes must be near a bar patio\nY3C9 — [Daily-Family-Up-S] one of the kids asked a question at dinner that stopped the room\nY3C9 — [Neighborhood-Outabout-Up-S] felt a lift at Harborline Grill after the win\nY3C9 — [Neighborhood-Openness-Up-S] walked the perimeter of the Coliseum District Development and tried to picture what it would look like in five years\nY3C9 — [Neighborhood-Composure-Up-S] watched the fog roll over the port cranes from their front window\nY3C10 — [Sports-Sociability-Up-S] heard their name come up on the radio on the drive in\nY3C10 — [Personal-Composure-Down-S] didn't recognize themselves in an old photograph at first glance\nY3C10 — [Undocked-Audience] went quiet with the rest of the room when a pilot fired on another ship for the first time, because everyone knew the board would count it near a ferry-adjacent corner\nY3C11 — [Personal-Drive-Down-S] watched someone repair a fence for an hour and wondered when they last finished anything\nY3C11 — [Bond] Jessie Berry became a real friend, not just a colleague\nY3C12 — [Media] read the Tribune's front page twice — once for the news, once to see who was in it\nY3C12 — [LifeEvent-Home-Down-S] Looked at the Jack London market numbers and the gap had widened.\nY3C13 — [Sports-Moved] called home first, before the club announced anything\nY3C13 — [Sports-Moved] took the long way home with the news still sinking in\nY3C13 — [Micro-Event-Composure-Up-S] caught the coffee order coming out of their mouth before deciding to order it\nY3C13 — [Neighborhood-Composure-Down-S] compared rent notes with a neighbor over the fence in Jack London\nY3C13 — [Neighborhood-Outabout-Up-S] felt quietly lucky to call Jack London home\nY3C14 — [Lifestyle-Openness-Down-S] heard how something works explained wrong and couldn't be bothered to look it up\nY3C14 — [Neighborhood-Outabout-Up-S] noticed the new streetlights went in before anyone had to ask\nY3C14 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit\nY3C14 — [Neighborhood-Warmth-Up-M] stopped by Jessie Berry's place and stayed longer than planned"
+ },
+ "page": [
+  {
+   "createdAt": "2026-11-25T02:18:40.365Z",
+   "type": "reflection",
+   "customId": "cp-POP-00555-c117-work-tue",
+   "content": "*(Mariano glances up from his phone, a slight smirk on his face as he reads the feed over a post-workout protein shake in the clubhouse tunnel)*\n\n\"Yeah, that's the headline they'll remember. Five years, eighty-eight million, no opt-outs. They wanted to lock me down, and I wanted to stay. Simple as that.\"\n\n*(He scrolls back a bit, reading the part about the World Series)*\n\n\"Game 2, huh? They always gotta dig up the one bad inning. I gave up a three-run shot to Valdez in the sixth—only mistake I made all postseason. We still won the series in five. That's what matters. The saves, the ERA, the All-Star nod—those are just numbers. The ring is forever.\"\n\n*(He sets the phone down, leaning back against the locker)*\n\n\"Edmundo Pena's shadow? I don't think about it anymore. C39 feels like a lifetime ago. The fans in Oakland—they've seen me grow up right in front of them. They know what I am now. I'm not the next Pena. I'm just Mariano, and I'm here to win more of these.\""
+  }
+ ],
+ "readError": null
+}

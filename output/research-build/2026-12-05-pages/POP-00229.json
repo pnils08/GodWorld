@@ -1,0 +1,35 @@
+{
+ "popid": "POP-00229",
+ "name": "Bennet Green",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Painter",
+  "Neighborhood": "Laurel",
+  "OrginCity": "",
+  "BirthYear": "1982",
+  "ageAt2042": 60,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "4",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "SELF_EMPLOYED",
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 19 entries | ? → ? | Dominant:Neighborhood,Civic Perception,Daily | Archetype:Connector | Mods:driven,magnetic,warm,curious,steady,family-minded | AsOf:c116]\nY3C7 — [Micro-Event] answered 'how's it going' the exact same way for the fifth time this week\nY3C7 — [PrevEvening] stayed cautious after hearing last night felt tense\nY3C8 — [Background-Composure-Up-S] spent time at a corner store; routine stop\nY3C8 — [Daily-Family-Down-S] walked past the bedroom that stays clean now and closed the door without going in\nY3C8 — [Personal-Openness-Up-S] saw a stranger laugh at their phone and invented the joke all the way home\nY3C8 — [Personal-Openness-Up-S] remembered a teacher who'd said one thing that stuck\nY3C8 — [Neighborhood-Outabout-Up-S] smelled the al pastor roasting from three blocks down International and realized they hadn't eaten all day\nY3C9 — [Education] visited the neighborhood school library\nY3C9 — [Neighborhood-Sociability-Up-S] argued about the best tamale cart on International Boulevard and refused to back down\nY3C9 — [Personal-Composure-Up-S] caught their reflection in a shop window and stood a little straighter\nY3C9 — [Bond] Bali Cruz became a real friend, not just a colleague\nY3C10 — [Education] reviewed news to understand developing situations\nY3C10 — [Civic Perception-Sociability-Up-S] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C10 — [Civic Perception-Composure-Up-S] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C10 — [Sports-Fandom-Up-S] told the story of their first A's game again, and nobody minded\nY3C10 — [Neighborhood-Sociability-Up-S] a flyer for a seniors lunch program flutters on a community bulletin board\nY3C11 — [Sports-Fandom-Up-S] Laurel feels alive with sports energy, the streets busier as fans gather to celebrate the season.\nY3C12 — [Relationship] connected with new people as spring began\nY3C12 — [Sports-Fandom-Up-S] the chatter at the corner store turns to the A's recent win and the Oaks' pre-season frustrations\nY3C12 — [Personal-Drive-Down-S] realized the week had passed without a single thing worth retelling\nY3C13 — [Media-Sociability-Down-S] heard the recap of last night's game start up at the counter and took the coffee to go\nY3C13 — [Personal-Warmth-Down-S] saw a stranger drop a glove and let them get half a block before deciding it wasn't theirs to chase\nY3C13 — [Sports-Fandom-Up-S] argued the bullpen order at the barbershop like it was city policy near a small park\nY3C14 — [Civic Perception-Warmth-Up-S] helped a neighbor navigate the West Oakland Stabilization Fund portal because the interface was confusing\nY3C14 — [Background-Composure-Up-S] had a quiet moment at home\nY3C14 — [Neighborhood-Sociability-Up-S] held the door and got a whole conversation for it\nY3C14 — [Daily-Drive-Up-M] stayed after school with Bali Cruz to finish the project due in the morning\nY3C14 — [Neighborhood-Openness-Up-M] asked Genevieve Wu how they would handle it, and listened\nY3C14 — [Bond] Genevieve Wu became a real friend, not just a colleague"
+ },
+ "page": [
+  {
+   "createdAt": "2026-07-27T20:30:16.646Z",
+   "type": "reflection",
+   "customId": "cp-POP-00229-c102-afternoon",
+   "content": "That damn squeak in the garage door again. Every time I pull in or out, it’s like nails on a chalkboard. I keep telling myself I’ll fix it, but then the day gets away from me—kids, work, dinner, life. It’s not even a big deal, really, but today it’s just... louder. Maybe it’s not the door. Maybe I’m just tired of all the little things that never get done."
+  }
+ ],
+ "readError": null
+}

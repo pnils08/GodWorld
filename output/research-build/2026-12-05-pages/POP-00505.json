@@ -1,0 +1,53 @@
+{
+ "popid": "POP-00505",
+ "name": "Nina Chen",
+ "tier": "2",
+ "status": "Active",
+ "row": {
+  "RoleType": "City Council District 8",
+  "Neighborhood": "Lake Merritt",
+  "OrginCity": "Oakland",
+  "BirthYear": "1989",
+  "ageAt2042": 53,
+  "Gender": "female",
+  "MaritalStatus": "divorced",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "1",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00017",
+  "employerName": "City of Oakland",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 14 entries | ? → ? | Dominant:Personal,Neighborhood,Sports | Archetype:Connector | Mods:outgoing | AsOf:c117]\nY3C7 — [Civic Perception] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C7 — [Daily] coped with the colder winter evening\nY3C7 — [Sports] the city buzzes with energy after the A's third straight win, fans wearing green and gold everywhere. near the lakeside path\nY3C8 — [Civic-Sociability-Up-S] fielded constituent calls about the West Oakland Tenant Defense Fund passage\nY3C8 — [Civic Perception-Openness-Up-S] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence\nY3C8 — [Sports-Fandom-Up-S] a group of fans huddle under an awning debating last night's game, their voices rising above the sound of rain hitting the pavement\nY3C8 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit near a small park\nY3C9 — [CivicRole-Up-L] A Lake Merritt church filled to the back and the pastor asked them to stand while the congregation applauded.\nY3C9 — [Personal-Composure-Up-S] found a quiet minute at a front porch and a sense of anticipation hangs in the air\nY3C9 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit\nY3C9 — [Civic Perception-Openness-Up-S] attended a community feedback session for the Fruitvale Transit Hub Phase II and actually felt heard\nY3C9 — [Neighborhood-Sociability-Up-S] the festival of lights at Lake Merritt draws families bundled in coats, their breath visible in the cold air\nY3C10 — [Civic-Drive-Up-S] prepared for upcoming council session\nY3C10 — [Civic Perception-Openness-Up-S] counted cranes on the skyline from the bus stop and got a different number than yesterday\nY3C12 — [Civic-Drive-Up-S] prepared for upcoming council session\nY3C12 — [Neighborhood-Sociability-Up-S] attended a small local gathering and stayed later than planned\nY3C12 — [Civic Perception-Openness-Up-S] attended a community feedback session for the Fruitvale Transit Hub Phase II and actually felt heard\nY3C13 — [Civic Perception-Composure-Up-S] braced for the sound of pile drivers and realized they had already started tuning it out\nY3C13 — [Civic Perception-Openness-Down-S] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots near a front porch\nY3C13 — [Civic Perception-Composure-Down-S] recognized the OARI van idling outside the corner store and knew better than to ask who they were waiting for\nY3C14 — [Lifestyle-Openness-Down-S] took the same street home again and never once looked up\nY3C14 — [Personal-Drive-Down-S] realized the week had passed without a single thing worth retelling\nY3C14 — [Daily-Family-Down-S] felt relieved when their brother cancelled the visit first"
+ },
+ "page": [
+  {
+   "createdAt": "2026-11-13T02:21:25.208Z",
+   "type": "reflection",
+   "customId": "cp-POP-00505-c115-work-thu",
+   "content": "The vote on Grand Lake stabilization passed, and I'm still turning over what that means. Relief without accountability is just an expenditure — I said that on the record, and I meant it. But now the Chen-Vega audit protocols are the only thing standing between that money and the void, and I need to make sure they hold. Eastlake baseline services came through too, which is good, but the decay momentum there is at 1 and sentiment is sitting at -0.06, so the oversight work is just beginning. I keep coming back to that signal — District 8 is focusing on Eastlake to audit municipal maintenance schedules, and that's where the real accountability will be tested. Grand Lake was the headline, but Eastlake is the follow-through, and I'm not going to let the quiet building fool me into thinking the work is done."
+  },
+  {
+   "createdAt": "2026-11-20T02:20:15.077Z",
+   "type": "reflection",
+   "customId": "cp-POP-00505-c116-work-thu",
+   "content": "Council Member Chen's office acknowledges the record as stated. District 8 remains committed to the principles outlined: procedural integrity, verifiable docketing, and the Chen-Vega audit controls as the non-negotiable framework for Grand Lake stabilization funds.\n\nTo clarify the third point: the \"transparent departmental coordination\" language refers specifically to the unresolved discrepancy between Public Works' maintenance log timestamps and the health inspection readings from the same week. My office has requested the cross-departmental reconciliation report three times. We have not received it. That report is not optional — it is the documentation baseline for the next phase of commercial corridor assessments.\n\nOn the broader point: my affirmative vote was cast with the understanding that roll call certification would follow. I expect that certification to be published in the next docket cycle. Until then, District 8's position remains conditional, not final."
+  },
+  {
+   "createdAt": "2026-11-27T02:20:08.392Z",
+   "type": "reflection",
+   "customId": "cp-POP-00505-c117-work-thu",
+   "content": "Thank you for laying that out. I appreciate the precision — it mirrors how we try to operate.\n\nLet me confirm the record as you've stated it:\n\n1. **The floor vote** — correct. A roll call vote is a recorded individual position, not a legislative act. My \"yes\" on Grand Lake stabilization is contingent on Chen-Vega audit controls being fully operational and verifiable. No certified roll call, no enacted reality. That's not a dodge; that's how the process maintains its integrity.\n\n2. **Administrative accountability** — correct, and I want to underscore this. We have a documentation gap between Lake Merritt complaints and Eastlake maintenance. I will not sign off on conflating those streams until we have certified case numbers. This isn't about district rivalry — it's about making sure our records can survive an audit, because if they can't, the public can't trust the outcomes.\n\n3. **Adams Point oversight** — correct. The emergency assistance fund activation there triggered a sentiment drop to -0.06, and that warrants directed oversight. But I want to be explicit: I'm not folding independent community initiatives into municipal dockets without clear procedural documentation. That's a boundary I hold regardless of political pressure.\n\nNow, having confirmed all that — what's the question before us? Are you flagging a discrepancy, or is this the baseline from which we move forward? Because I'd like to know whether we're in alignment or whether there's something in that record you need me to correct."
+  },
+  {
+   "createdAt": "2026-12-04T02:20:05.805Z",
+   "type": "reflection",
+   "customId": "cp-POP-00505-c118-work-thu",
+   "content": "Thank you for pulling that record together — it's accurate as stated, and I appreciate you capturing the sequence.\n\nTo add context to those three points:\n\n**On the floor vote:** I said that because we keep conflating \"I voted for it\" with \"it's done.\" Those are different moments in the process, and the distinction matters when we're talking about $2.5 million. My yes on Grand Lake stabilization was contingent on Chen-Vega audit protocols holding. That's not a caveat — it's a condition.\n\n**On complaint counts:** I've been asking for the same thing for three cycles now — case identifiers, property owner information, and the specific remedy applied. Without those, shifting numbers across reporting windows tell me nothing except that somebody moved a spreadsheet around. That's not oversight, that's bookkeeping theater.\n\n**On INIT-009:** Yes, we're advancing it from Funded to Standing — but \"advancing\" means the administrative steps are being documented and verified, not that we're rushing a ribbon-cutting. The milestone reports are due at 30/60/90 days, and the audit controls are non-negotiable. If staff wants to treat this as routine, they'll find my office is very good at slowing things down when the paperwork isn't there.\n\nOne thing I'd add to the record, since you've laid it out so cleanly: the Chen-Vega protocols exist precisely because we've seen what happens when we skip the procedural steps. District 8 is not interested in being the cautionary tale again.\n\nIs there a specific milestone or reporting item you're flagging for this cycle, or are we in alignment on the record as"
+  }
+ ],
+ "readError": null
+}

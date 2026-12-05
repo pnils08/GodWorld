@@ -1,0 +1,35 @@
+{
+ "popid": "POP-01094",
+ "name": "Ignacio Zavala",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Managing Partner, Foothill Builders",
+  "Neighborhood": "West Oakland",
+  "OrginCity": "",
+  "BirthYear": "1981",
+  "ageAt2042": 61,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "3",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00059",
+  "employerName": "Foothill Builders",
+  "CitizenBio": "Thirty years with Foothill, the last twelve running it. His crews built the Fruitvale transit hub platform housing. Lake Merritt by marriage, and it shows.",
+  "LifeHistory": "[Compressed: 14 entries | ? → ? | Dominant:Civic Perception,Sports,Faith | Archetype:Anchor | Mods:driven,steady,principled,family-minded | AsOf:c117]\nY3C6 — [Daily] closed their eyes during the choir solo and actually felt the tension leave their shoulders near a small park\nY3C6 — [Sports] heard the block erupt through an open window when the final out landed\nY3C7 — [Neighborhood] waited thirty minutes for a table at a brunch spot because the out-of-town friends insisted on it near a bench near the water\nY3C8 — [Daily-Family-Up-S] checked in with a relative\nY3C8 — [Neighborhood-Composure-Up-S] watched the ferry cut across the bay at sunset and felt lucky to live this close to the water near an old warehouse corridor\nY3C8 — [Civic Perception-Openness-Down-S] read the flyer about the Fruitvale Transit Hub delays and shook their head at the timeline\nY3C9 — [Daily-Outabout-Down-S] coped with the colder winter evening\nY3C10 — [Personal-Composure-Down-S] wondered if a decision from years back had been the right one\nY3C10 — [Civic Perception-Composure-Up-S] braced for the sound of pile drivers and realized they had already started tuning it out\nY3C10 — [Sports-Fandom-Up-S] the crack of a bat echoes from a nearby screen, drawing a small crowd of pedestrians to pause\nY3C11 — [Personal-Integrity-Up-S] said no to something and felt the shape of who they are in it\nY3C12 — [Personal-Openness-Up-S] saw a stranger laugh at their phone and invented the joke all the way home\nY3C12 — [Neighborhood-Sociability-Up-S] a flyer for a seniors lunch program flutters on a community bulletin board\nY3C12 — [Neighborhood-Composure-Up-S] felt West Oakland riding a genuine good stretch\nY3C13 — [Personal-Warmth-Down-S] passed the bowl along without serving the person waiting beside them\nY3C13 — [Personal-Warmth-Down-S] went back over an old slight on the walk home and found it had kept every edge\nY3C13 — [PrevEvening-Sociability-Up-S] heard Jack London was packed last night\nY3C13 — [LifeEvent-Home-Up-S] A lender in West Oakland said the word pre-approval and nobody flinched.\nY3C13 — [Home] bought the place in West Oakland — keys in hand, rent checks done\nY3C13 — [Heritage] the Zavala line is founded — a home, a name, and the standing to keep both\nY3C14 — [Personal-Drive-Down-S] told their kid the science project was good enough and turned off the kitchen light\nY3C14 — [Undocked-Audience] argued whether a teacher belongs in a cockpit at all and lost the argument to the belt haul"
+ },
+ "page": [
+  {
+   "createdAt": "2026-11-05T19:15:27.962Z",
+   "type": "reflection",
+   "customId": "cp-POP-01094-c114-PRESS-thu-gjnhfj",
+   "content": "I've driven by the Cathedral of the Living Word a few times, it's a big presence around Lake Merritt. I haven't been inside, but I've noticed it's always bustling. I guess that's what 1,000+ people on Epiphany looks like. My wife is into that sort of thing, she's always talking about the different faith communities around Oakland."
+  }
+ ],
+ "readError": null
+}

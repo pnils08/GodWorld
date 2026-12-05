@@ -1,0 +1,35 @@
+{
+ "popid": "POP-01239",
+ "name": "Giancarlo Hernandez",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Third Baseman, Oakland A's",
+  "Neighborhood": "West Oakland",
+  "OrginCity": "Dominican Republic",
+  "BirthYear": "2019",
+  "ageAt2042": 23,
+  "Gender": "male",
+  "MaritalStatus": "single",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00005",
+  "employerName": "Oakland Athletics",
+  "CitizenBio": "Came up in the Philadelphia Phillies system as a first round pick and was traded to Oakland in C116. A glove-first third baseman, new to the city.",
+  "LifeHistory": "Y3C12 — [Sports-Moved] packed a bag with the news still settling\nY3C12 — [Sports-Moved] took the long way home with the news still sinking in\nY3C12 — [Reputation] had a neighbor tape the article to the building's front door\nY3C12 — [Sports-Drive-Up-S] checked the schedule twice and circled a date for the family\nY3C12 — [Sports-Moved] called home first, before the club announced anything\nY3C12 — [Sports-Moved] sat at the kitchen table with the family working out what the news means for the house\nY3C12 — [Personal-Composure-Down-S] couldn't shake a strange dream through the morning coffee\nY3C12 — [Civic Perception-Composure-Up-S] braced for the sound of pile drivers and realized they had already started tuning it out\nY3C13 — [Micro-Event-Composure-Down-S] drove the whole way home without remembering a single turn near a new-construction corner\nY3C13 — [Personal-Warmth-Down-S] saw a stranger drop a glove and let them get half a block before deciding it wasn't theirs to chase\nY3C13 — [Daily-Drive-Up-S] felt the city's pace pulling them forward\nY3C14 — [Neighborhood-Outabout-Up-S] noticed the new streetlights went in before anyone had to ask\nY3C14 — [Personal-Drive-Down-S] realized the week had passed without a single thing worth retelling\nY3C14 — [Neighborhood-Composure-Up-S] watched the fog roll over the port cranes from their front window"
+ },
+ "page": [
+  {
+   "createdAt": "2026-11-18T02:21:04.522Z",
+   "type": "reflection",
+   "customId": "cp-POP-01239-c116-work-tue",
+   "content": "Yeah, I saw the articles. I know what they're saying — that Kevin's looking over his shoulder, that I'm some kind of glove-first insurance policy, or that one of us is a trade chip.\n\nI'll say this: I didn't ask to come here to take anybody's job. I came here to help the team win. That's it.\n\nKevin's a good player. He's young, he can hit. And I know what I bring — defense. I take pride in that. I've worked my whole life to make plays people don't expect. If they want me out there every day, I'll give them everything I've got. If they need me off the bench late in games, I'll be ready for that too.\n\nThe trade stuff, the speculation — that's above my pay grade. I just showed up to work."
+  }
+ ],
+ "readError": null
+}

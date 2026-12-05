@@ -1,0 +1,35 @@
+{
+ "popid": "POP-00830",
+ "name": "Sandra Velazquez",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Midwife",
+  "Neighborhood": "Piedmont Ave",
+  "OrginCity": "Oakland",
+  "BirthYear": "1987",
+  "ageAt2042": 55,
+  "Gender": "female",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "2",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00015",
+  "employerName": "Oakland Hospital",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 19 entries | ? → ? | Dominant:Daily,Personal,Money | Archetype:Drifter | AsOf:c116]\nY3C7 — [Personal] re-read an old journal page and didn't recognize the handwriting mood\nY3C7 — [Civic Perception] heard someone at the cafe complain about the Baylight District noise and bit their tongue\nY3C8 — [Daily-Composure-Up-S] felt uplifted by the city mood\nY3C8 — [Background-Composure-Up-S] had a quiet moment at home near a boutique corner\nY3C9 — [Civic Perception-Openness-Down-S] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C9 — [Neighborhood-Composure-Down-S] navigated around a film crew blocking the sidewalk near the waterfront and rolled their eyes\nY3C9 — [Personal-Integrity-Up-S] said no to something and felt the shape of who they are in it\nY3C9 — [Civic Perception-Openness-Up-S] counted cranes on the skyline from the bus stop and got a different number than yesterday\nY3C10 — [Background-Openness-Up-S] noticed minor shifts in everyday neighborhood flow\nY3C10 — [Civic Perception-Composure-Up-S] saw an Oakland Alternative Response Initiative team de-escalate a situation quietly on the corner\nY3C10 — [FirstFriday-Sociability-Up-S] discovered new local artists\nY3C10 — [Lifestyle-Openness-Up-S] walked a different street home just to see it\nY3C11 — [Media] read the Tribune's front page twice — once for the news, once to see who was in it\nY3C11 — [Daily-Composure-Up-S] quietly covered the table's coffee and waved off the thanks\nY3C11 — [Work] badged into the Baylight office early and tried not to think about the protestors from last month near the hospital cafeteria\nY3C11 — [Civic Perception-Openness-Up-S] attended a community feedback session for the Fruitvale Transit Hub Phase II and actually felt heard\nY3C12 — [Civic Perception-Sociability-Up-S] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C12 — [Neighborhood-Composure-Down-S] waited a long time at the medical center before the appointment\nY3C12 — [PrevEvening-Outabout-Down-S] adjusted today's plans after last night's gridlock\nY3C12 — [Civic Perception-Composure-Down-S] recognized the OARI van idling outside the corner store and knew better than to ask who they were waiting for\nY3C13 — [Background-Outabout-Down-S] let the tickets go unused on the counter and did not offer them to anyone\nY3C13 — [Sports-Win] checked the Civis Systems Field livestream just to see if the grass had been laid down yet\nY3C13 — [Daily-Composure-Up-S] felt a quiet tradeoff settle into place\nY3C13 — [Media-Sociability-Up-S] caught the recap of last night's game at the counter and stayed for the second retelling near the hospital cafeteria\nY3C14 — [Daily-Fandom-Up-M] took Janae Rivers to the game and explained the infield fly rule twice\nY3C14 — [Daily-Fandom-Up-M] took Xavier Ramington to the game and explained the infield fly rule twice\nY3C14 — [Neighborhood-Sociability-Up-S] recognized a face from years ago across the street\nY3C14 — [Personal-Composure-Up-S] wondered when exactly they became the adult in the room\nY3C14 — [Neighborhood-Warmth-Up-M] checked in on Manju Crenshaw at home and left a covered dish\nY3C14 — [Bond] Manju Crenshaw went from neighbor to friend"
+ },
+ "page": [
+  {
+   "createdAt": "2026-08-20T18:15:18.678Z",
+   "type": "reflection",
+   "customId": "cp-POP-00830-c104-PRESS",
+   "content": "I don't usually have seasonal health concerns—I'm pretty careful about staying active and eating right year-round. Maybe the Tribune should ask if this is based on actual doctor visits or just general neighborhood chatter."
+  }
+ ],
+ "readError": null
+}

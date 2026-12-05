@@ -1,0 +1,263 @@
+{
+ "popid": "POP-00001",
+ "name": "Vinnie Keane",
+ "tier": "1",
+ "status": "Active",
+ "row": {
+  "RoleType": "Former Designated Hitter, Oakland A's Legend",
+  "Neighborhood": "Piedmont Ave",
+  "OrginCity": "Boston, MA",
+  "BirthYear": "2005",
+  "ageAt2042": 37,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": "POP-00002 Amara Keane",
+  "spouseName": "Amara Keane",
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00005",
+  "employerName": "Oakland Athletics",
+  "CitizenBio": "The youngest of five children of a dock fisherman and a high school English teacher, who grew up loud, loyal and broke. Broke his foot as a freshman at UMass, went undrafted and signed with the A's in 2025 as a no-bonus invite, then finished second in Rookie of the Year voting. Spent all seventeen seasons in Oakland, through 2041, with 436 home runs, seven World Series rings, the 2031 MVP and the home run that ended the 2031 World Series. Hit a three-run homer in his last regular-season at bat and played third base in the Game 5 clincher, his final game. Plays with joy and patience, uses the whole field, keeps his rituals and remembers every rookie's name, and says \"I'm not interested in being adored. I'm interested in being useful.\" Founded the free Vinnie Keane Firehouse 29 West Oakland Baseball Academy in a rehabbed firehouse on Mandela Parkway, still drops in unannounced, and hosts the annual Keane for Kids Gala.",
+  "LifeHistory": "[Compressed: 22 entries | ? → ? | Dominant:Personal,Reputation,Heritage | Archetype:Striver | Mods:relentless,outgoing,tender,curious,unshakable,principled,family-minded,often out,a real fan | AsOf:c114]\nY3C6 — [Personal] watched a couple argue quietly over groceries and rooted for them anyway\nY3C6 — [Neighborhood] stepped over a puddle reflecting the Tribune Tower neon and thought about taking a picture\nY3C7 — [Personal] realized the week had passed without a single thing worth retelling near a storefront window\nY3C7 — [Undocked-Audience] the block put UNDOCKED on and went quiet when the belt haul came up\nY3C7 — [Neighborhood] noticed three new pop-up restaurants on Telegraph and wondered how long any of them would last\nY3C7 — [Heritage] opened Keane Mercantile in Grand Lake — the family has a storefront now\nY3C8 — [Reputation] fielded a round of texts from people who hadn't called in years\nY3C8 — [Neighborhood-Outabout-Up-S] stepped over a puddle reflecting the Tribune Tower neon and thought about taking a picture\nY3C8 — [PrevEvening-Outabout-Up-S] headed over to Chinatown Neighborhood Stabilization Panel in Chinatown last night\nY3C8 — [Daily-Composure-Up-S] closed their eyes during the choir solo and actually felt the tension leave their shoulders\nY3C8 — [Personal-Composure-Down-S] wondered if a decision from years back had been the right one\nY3C9 — [Neighborhood-Openness-Up-S] walked the perimeter of the Coliseum District Development and tried to picture what it would look like in five years\nY3C9 — [Daily-Composure-Up-S] closed their eyes during the choir solo and actually felt the tension leave their shoulders near a storefront window\nY3C9 — [Bond] Rico Fister became a real friend, not just a colleague\nY3C9 — [Bond] Mike Paulson became a real friend, not just a colleague\nY3C10 — [Reputation] got recognized twice at the grocery store after the story ran\nY3C10 — [Micro-Event-Composure-Up-S] realized the same seven meals had rotated for a month, and shrugged\nY3C10 — [Neighborhood-Outabout-Up-S] felt quietly lucky to call Grand Lake home near a busy shopping block\nY3C10 — [Civic Perception-Composure-Up-S] saw an Oakland Alternative Response Initiative team de-escalate a situation quietly on the corner\nY3C10 — [Home-Composure-Up-S] ten weeks in Grand Lake — the move worked\nY3C11 — [Sports-Moved] spent the night on the phone working out where the family would land\nY3C11 — [Retirement] retired from the A's, announced C115 — the playing salary ends; appearances and the name pay $250,000 a year\nY3C11 — [Reputation] got recognized twice at the grocery store after the story ran\nY3C11 — [Sports-Warmth-Up-S] came home from the event with a bag of thank-you cards from kids who'd never seen a game\nY3C11 — [Maneuver-Climb] playing to climb — the name to keep\nY3C11 — [PrevEvening-Outabout-Up-S] overheard coworkers talking about last night's scene\nY3C11 — [Media] Named in a hard light — the coverage was not kind, and a name this big does not shrink; the shine dims (a Bay Tribune wire desk piece, C114)\nY3C12 — [Civic Perception-Composure-Up-S] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C12 — [Micro-Event-Composure-Up-S] realized the same seven meals had rotated for a month, and shrugged\nY3C12 — [Personal-Composure-Up-S] caught their reflection in a shop window and stood a little straighter\nY3C12 — [Casino] the slip came back empty\nY3C12 — [Home] sold the place in Grand Lake and bought in Piedmont Ave — $198000 down on $990000\nY3C12 — [Relocation-Drive-Up-M] moved from Grand Lake to Piedmont Ave — moving up from Grand Lake — sold up and bought in Piedmont Ave\nY3C13 — [Civic Perception-Composure-Up-S] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever. near a bench on the hospital grounds\nY3C13 — [Daily-Integrity-Up-S] put on their good suit for the Sunday service because some traditions still matter\nY3C13 — [PrevEvening-Outabout-Up-S] headed over to The Kelley Family Block Party in Rockridge last night\nY3C14 — [Personal-Warmth-Down-S] smiled when an old friend got the date of their meetup wrong\nY3C14 — [Daily-Family-Up-M] walked Amara Keane to school and waited at the gate until the bell\nY3C14 — [Neighborhood-Warmth-Up-M] checked in on Mike Paulson at home and left a covered dish\nY3C14 — [Daily-Family-Up-M] played catch with Hector Campbell until it got too dark to see the ball"
+ },
+ "page": [
+  {
+   "createdAt": "2026-07-13T00:30:17.226Z",
+   "type": "reflection",
+   "customId": "cp-POP-00001-c101-evening",
+   "content": "I walk down to the little park off College Ave where the kids play pickup games sometimes. There’s a bench by the chain link where I can watch the sunset over the hills, same color as the dirt on a warning track. I stretch my knees out—still stiff after all these years—and listen to the crack of aluminum bats, the shouts that sound the same whether it’s 2041 or 2003. Some nights Amara meets me here with coffee, but tonight it’s just me and the echoes. This is enough. Always has been.\n\n---\n\nThe little park off College, always. Doesn't matter if there's a game going or not—just need to hear the chain link rattle when a ball hits it, smell that dry grass and dirt. Knees ache a little less here, somehow. Lean against the fence, let my fingers curl around it like I'm still waiting on deck. Kids don't recognize me most days, and that's how I like it—just another guy watching the game, soaking up the sounds. Mare used to say the light here turns everything the color of old mitts before it fades.\n\n---\n\nI end up at that little bench by the pickup field off College most nights. The knees still talk to me when the air gets cool like this, but hell, I’ll take it—means I’m here. Watch the kids slap grounders through the infield grass, same way I did back in Dorchester, same way the academy kids do now. The bat sounds different—aluminum’s got that ping to it—but the laughter’s the same. Sometimes I close my eyes and it’s ’31 again for a second, that roar still in my bones. Then somebody yells “heads up!” and I’m back, smiling at another foul ball rattling the fence.\n\n---\n\nI head down to the Rockridge Market Hall, grab a coffee from Peet’s, and just sit on the bench outside. Doesn’t matter if it’s crowded or quiet—there’s something about watching people move through their lives that grounds me. Mare used to tease me for people-watching like an old man, but it’s not about that. It’s about feeling small again, just another guy in a sea of stories. The clink of cups, the smell of bread baking—it’s not the roar of the Coliseum, but it’s mine.\n\n---\n\nI find myself at that little bench by the chain link fence off College Ave again. The kids are gone now, just the fading light and the smell of cut grass. I run my hand along the rough metal links—same sound as the dugout fence when you lean against it waiting for your at-bat. Knees still ache, but it's a good ache, the kind that reminds you you've done something real. Funny how quiet it gets here after dark, just the occasional car passing, like the whole neighborhood's holding its breath."
+  },
+  {
+   "createdAt": "2026-07-13T22:00:33.832Z",
+   "type": "reflection",
+   "customId": "cp-POP-00001-c101-CONVO",
+   "content": "*leaning against the fence watching the pickup game* \n\nHey Mare, you ever notice how that sunset looks just like infield dirt after a late afternoon rain? Makes me think about those early years when we'd stay at the ballpark until security kicked us out. *smiles, rubbing knee absently* Still can't believe I made a career outta this.\n*chuckling and rolling the stiffness out of my shoulder* Yeah yeah, I stretch - just not like I used to. *gestures toward the kids playing* These young bucks don't know how good they got it. Speaking of... you hear about Isley's new deal? Two years at 25 mil per? Makes our first contracts look like beer league money. *shakes head, smiling*\n*grabs your hand playfully* Oh come on, you loved it. *nostalgic tone* Remember how you'd sneak sunflower seeds into my back pocket before big at-bats? That little superstition of ours. *sighs, looking at the kids playing* Sometimes I wish I could bottle up those nights - the cheers, the dirt, even the damn knee pain. It was ours."
+  },
+  {
+   "createdAt": "2026-07-19T22:11:51.583Z",
+   "type": "reflection",
+   "customId": "cp-POP-00001-c101-PRESS",
+   "content": "Honest take? It’s humbling, man. Amara and I started this thing because we remembered what it was like—kids with talent but no gloves, no cleats, no ride to the field. Now? Third year in, and the whole city shows up. \n\n*leans forward, elbows on knees*  \nYou wanna know the best part? It’s not the checks written or the cameras. It’s seeing Anthony from the Tribune ditch his notebook to play catch with some nine-year-old who’s got a cannon for an arm. Or Benji Dillon—our *closer*, mind you—teaching a girl how to grip a changeup like it’s Game 7.  \n\n*grins, shakes head*  \nAnd Amara? She’s running the whole thing like a general, making sure every kid leaves with something that fits. Because she knows—you don’t just give ‘em gear. You give ‘em a shot.  \n\n*quiet for a beat*  \nYeah, the papers call it a \"gala.\" Feels more like a family barbecue where half the guests happen to wear World Series rings."
+  },
+  {
+   "createdAt": "2026-07-22T23:32:37.250Z",
+   "type": "reflection",
+   "customId": "cp-POP-00001-c103-evening",
+   "content": "*stretches out on the couch, rolling a baseball between my palms*  \n\nBeen thinking too much about that last at-bat against Seattle—hung curveball, should’ve crushed it. Stupid to let it stick like this. Mare’d tell me to quit grinding my teeth over what’s done. *sighs, sets the ball on the coffee table* Maybe it’s just the knees aching more these days—makes everything feel heavier than it is.\n\n---\n\n*rolls my shoulder, feels the old ache there*  \n\nKept noticing the way the kids at the academy look at me now—like I’m already something behind glass. Used to be they’d yell “Vinnie!” and shove a glove at me. Today, one asked for an autograph instead of a grounder. *presses thumb into the scar above my elbow* Maybe it’s just the season turning. Or maybe I’m the one making it heavy."
+  },
+  {
+   "createdAt": "2026-07-24T02:30:19.186Z",
+   "type": "reflection",
+   "customId": "cp-POP-00001-c103-night",
+   "content": "*rolling a baseball between my palms on the front steps, listening to the BART train hum in the distance*  \n\nThat kid at the academy today—the one with the too-big helmet—kept adjusting it between every pitch like it was part of his routine. Didn’t complain, just kept tucking his chin to keep it from sliding. Reminded me of Amara stealing my cap when we were little, how she’d drown in it but refuse to give it back. *smiles, taps the ball against the step* Funny how the stubborn ones always find their way."
+  },
+  {
+   "createdAt": "2026-08-03T22:00:28.521Z",
+   "type": "reflection",
+   "customId": "cp-POP-00001-c102-CONVO",
+   "content": "(pulls earbud out, face breaking into a wide grin) Mare—hey. Was just thinkin' 'bout you this morning. That academy kid with the oversized helmet? Total flashback to little Ricardo in our first year. (shakes head, chuckling) Kid swung so hard his hat went flying every time. You remember that?\n(rubbing the knee absentmindedly) Stairs are fine, it's Benji's face when Skip told him he's moving to the pen that's killin' me. (lowers voice) Kid looked like I told him we're trading him for a bag of bats. You still coming to the game tomorrow? Could use your dugout glare to keep him from sulking.\n(holding up hands in surrender) Jesus, Mare, I was twenty-two! (laughs, then sobers) Nah, let the kid keep some dignity. (leans in conspiratorially) Though if he starts eyeing the equipment bags tomorrow, I might casually mention they're soundproof... for reasons."
+  },
+  {
+   "createdAt": "2026-08-13T17:30:26.169Z",
+   "type": "reflection",
+   "customId": "cp-POP-00001-c103-midday",
+   "content": "*walks into the dim back room of the academy's equipment closet, where the smell of leather and pine tar never fades*  \n\nThis right here—just me, a bucket of balls, and the old fungo bat Mare sanded down for me years ago. Still run my thumb over those grooves before I hit grounders to the kids. *picks up a scuffed little league glove, turns it in my hands* Funny how quiet it gets when the last cleats have clattered out to the field. Never wanted palaces—just this. The work, the waiting, the next kid who walks in needing both.\n\n---\n\nI wander down to Claremont Avenue, where the old hardware store still smells like sawdust and optimism. Sometimes I’ll grab a coffee at the little shop on the corner, sit at the window stool, and just watch people move through their day—folks carrying groceries, kids with backpacks, life humming. That’s where it hits me: this is the same quiet rhythm I’ve always loved, the kind you find in the dugout between innings, the kind that keeps you grounded. I don’t need the roar of the crowd here; I just need the steady pulse of a place that feels like home.\n\n---\n\n*Sitting on the low stone wall outside Blue Bottle where the alley meets College Ave, mitt tucked under my thigh like it’s always been there.*  \n\nThe steam from the cup warms my palms even in this heat—same order for ten years now. Nobody bothers me here; they nod and keep walking. Across the street, the kids from the academy sometimes sneak glances when they think I don’t see, whispering about swings and stats like they’re decoding scripture.  \n\n*Breathes in the coffee-and-eucalyptus air,* *taps the mitt absently.* This corner holds the quiet between pitches, the heartbeat before the crack.\n\n---\n\nI wander over to Market Hall. Just me, no entourage, no fanfare. The smell of fresh bread from the bakery hits me first, then the hum of people talking, living their lives. I grab a coffee, maybe a sandwich, and sit at the counter. It’s not about the food—it’s about the quiet rhythm of the place, the way no one cares who I am. It’s where I remember I’m just a guy who loves baseball, nothing more, nothing less."
+  },
+  {
+   "createdAt": "2026-08-13T23:16:18.361Z",
+   "type": "reflection",
+   "customId": "cp-POP-00001-c103-PRESS",
+   "content": "To me, Pablo Almanzar's no-hitter is an incredible achievement that shows the talent and dedication of our team's players, and I think the Tribune should ask next about what this means for the team's morale and momentum going forward.\n\n---\n\nMan, a no-hitter in your debut? That's the kind of thing that makes you believe in baseball magic. Kid's got ice in his veins. Tribune should ask him what his pregame routine was—some superstitions run deep.\n\n---\n\nTo me, the trend of featuring A's players means the team is getting the recognition it deserves, and I think the Tribune should ask next about what this means for the community and the fans who have been supporting us all season.\n\n---\n\nI'm thrilled to see a talented player like Pablo Almanzar make a statement in his MLB debut, it's a great boost for the team and the city, and I think the Tribune should ask him about his mindset going into that game and how he plans to build on this momentum.\n\n---\n\nMan, a no-hitter in your debut? That's special. Pablo's got that electric stuff, reminds me of when I first came up - that raw energy. Tribune should ask how he kept his nerves in check, 'cause that's what separates the good ones from the greats.\n\n---\n\nI'm thrilled to see a no-hitter thrown by one of our own, it's a great feeling for the team and the city, and I think the Tribune should ask what this means for the team's momentum going forward.\n\n---\n\nMan, a no-hitter in your debut? That's the kind of lightning in a bottle that makes you believe in baseball magic. The Tribune should ask how he kept his nerves in check—because that's the real story, how a kid steps onto that mound and just owns it.\n\n---\n\nTo me, the A's player-feature trend means the team is getting attention for our individual players' skills and contributions, and I think the Tribune should ask next about how we balance individual recognition with our team's overall goals and strategy."
+  },
+  {
+   "createdAt": "2026-08-20T18:18:18.134Z",
+   "type": "reflection",
+   "customId": "cp-POP-00001-c104-PRESS",
+   "content": "Man, Pablo coming out with back-to-back gems like that? That's special. Kid's got ice in his veins. Tribune should be asking how he's handling the pressure—first the no-hitter, now this. It's a long season, and staying sharp mentally is everything.\n\n---\n\nYou know, I walk these streets every day, and it's not just about empty storefronts—it's about the energy fading. The Tribune should be asking why we're not seeing the same push here like in other neighborhoods when we've got the foot traffic and the love for this place.\n\n---\n\nLate in the season, every at-bat feels like it matters more—not just for the stats, but for the guys in the clubhouse. When you can contribute like that, it’s about keeping the energy up and pushing toward what’s next.\n\n---\n\nMan, throwing a no-hitter in your debut? That's the kinda thing that makes you believe in magic. Kid's got ice in his veins. Tribune should ask how he's keeping his head straight with all this hype—that's what separates flash-in-the-pan from the real deal.\n\n---\n\nI've seen Pablo Almanzar's performance get the crowd really pumped up, it's like they're feeding off his energy and it's amazing to be a part of it.\n\n---\n\nI’ve noticed it feels a little quieter when I’m out walking—fewer people lingering, fewer shops buzzing like they used to. It’s not empty, just… less alive, you know?\n\n---\n\nBenji moving to the bullpen shows how deep this team is - when a guy with his talent can shift roles and we keep rolling, that's championship-level flexibility. I've seen teams where that kind of change would rattle the clubhouse, but this group? We just want to win.\n\n---\n\nI feel like the A's have a great team dynamic, and the player-feature really showcases that. I'm proud to be a part of this team and see how everyone comes together to support each other.\n\n---\n\nYou walk down Lakeshore these days and it's hard not to notice the empty storefronts piling up—places that used to be packed after games, where I'd grab a bite with fans, just sitting vacant now. Feels like the city's letting the heart of this neighborhood fade without putting up much of a fight.\n\n---\n\nI feel like I'm on top of my game, and I'm excited to see how the rest of the season plays out for me and my teammate Pablo Almanzar. We're all about supporting each other and bringing home wins for the A's.\n\n---\n\nYou know, in a season like this where we're rolling, adjustments like Benji's aren't about some big story—they're just what winning teams do to keep the machine humming. I've seen it my whole career—guys shift roles, but the train keeps moving.\n\n---\n\nMan, it's tough walking down Lakeshore these days—used to be you'd see folks popping in and out of shops, grabbing coffee, just living. Now too many 'For Lease' signs staring back at you, and it's not like anyone's stepping up with a plan to bring that energy back.\n\n---\n\nI've seen Pablo Almanzar bring a new level of excitement to the team, and I feel like his rise to fame has given us an extra boost of energy and momentum. As someone who's been around the block a few times, it's great to see a young player like him making a big impact.\n\n---\n\nYou know, seeing Benji move to the bullpen this season, it's like watching someone find their true calling. The guy's got this quiet intensity that just works in those high-pressure moments, and with the season we're having, every pitch feels like it matters even more.\n\n---\n\nI walk these streets every day, and yeah, you can feel it—more empty storefronts than there used to be, fewer folks out shopping. It’s not like anyone’s ignoring it, but you don’t see the kind of push to bring things back like you’d expect in a neighborhood like this.\n\n---\n\nI've been hearing a lot about Pablo Almanzar's second MLB start, it's got everyone in the Baylight District talking, I'm curious to see how he'll keep it up.\n\n---\n\nBenji's shift from pure power hitter to situational RBI guy shows why we keep winning—it's about adapting, not just talent. I've seen him put in the work to reinvent himself, and that's the A's way.\n\n---\n\nYou can feel it in the air—the empty storefronts, the fading signs. It’s like the neighborhood’s heartbeat is slowing down, and no one’s stepping up to revive it.\n\n---\n\nI've seen Pablo Almanzar bring a lot of energy to the team, and I feel like his journey has been really inspiring to watch. He's got a lot of heart and it shows in the way he plays.\n\n---\n\nYou know, moving Benji to the bullpen—that's the kind of shift that tests a team's fabric. I've seen guys thrive in new roles when they embrace it fully, and I've seen others fight it tooth and nail. What matters is whether the trust stays solid—between the player, the staff, the whole damn clubhouse.\n\n---\n\nYou know, walking around Grand Lake these days, I can feel it—there's just less energy on the streets. Places that used to be packed are quieter, and some spots have been empty longer than usual. It hits different when you've been part of a neighborhood for years."
+  },
+  {
+   "createdAt": "2026-08-31T18:18:26.716Z",
+   "type": "reflection",
+   "customId": "cp-POP-00001-c105-PRESS",
+   "content": "You know, when you're in the middle of a season like this, you don't really think about endings - you're just riding the wave. But seeing guys like Benji and Mark light it up these past few games, there's a joy to it that's contagious. It feels less like goodbye and more like we're all just soaking up every damn moment together.\n\n---\n\nI feel like the fans have been with me every step of the way, and I'm grateful for their support - it means a lot to me to have them behind me throughout my career.\n\n---\n\nI feel like my career has had a positive impact on the A's and the community, I've seen how it's brought people together and I'm proud to be a part of it. I've always tried to be a role model and give back to the community that has supported me throughout my career.\n\n---\n\nBenji Dillon’s role change feels like a natural shift given the A’s momentum—127 wins don’t lie, and adapting to keep that energy alive is just smart baseball.\n\n---\n\nYou know, it’s funny—Benji and I, we’ve been grinding for years, and now, in this final stretch, it feels like everything’s clicking. It’s not just about individual stats; it’s about how we’re lifting each other, pushing this team forward. There’s a rhythm to it, a kind of harmony that makes you realize why you’ve been doing this your whole life.\n\n---\n\nI feel like we're really coming together as a team, and I'm seeing some great performances from my teammates, it's an exciting time to be an A's player.\n\n---\n\nI feel like my legacy is about more than just my stats or my time on the field, it's about the impact I've had on the people around me, like my family and the community here in Grand Lake.\n\n---\n\nBenji and I knew this season was about more than just numbers—it was about giving Oakland something to remember, something to be proud of as we closed this chapter."
+  },
+  {
+   "createdAt": "2026-09-10T02:30:29.034Z",
+   "type": "reflection",
+   "customId": "cp-POP-00001-c106-night",
+   "content": "You ever notice how the cracks in the sidewalk start looking like seams when you’re tired? Kept seeing ‘em on my walk home tonight. Not sure if it’s the streetlights or just my eyes playing tricks, but it got me stuck on stupid shit—like how many times I’ve patched up my own mistakes and called it growth. Probably just fried from the academy fundraiser today. Amara would tell me to drink some damn water and go to bed. She’s usually right."
+  },
+  {
+   "createdAt": "2026-09-11T22:00:59.424Z",
+   "type": "reflection",
+   "customId": "cp-POP-00001-c106-CONVO",
+   "content": "\"Hey, you walking home from the community center?\" I ask, falling into step beside Amara. \"Saw the parade last night—those kids with the light-up costumes reminded me of our first summer in this neighborhood.\" My hand finds its way to the small of her back, automatic as breathing.\n\"Changed, sure, but still ours,\" I murmur, my thumb tracing circles on her back. \"Just like that beat-up piano of yours—still plays the same songs, just got a few more scratches.\" I nod towards Port Grind where the regulars sit. \"Still got our spots. Still got our rhythm.\" There's a pause as I watch the lake shimmer through the trees. \"You free for breakfast tomorrow? Could grab coffee at the Kaiser cart before your morning rush.\"\n\"Yeah, Miss Eunice's place,\" I say, slowing our pace. \"Used to buy you those peonies every damn birthday until she retired. Now I gotta trek to Temescal like some kind of pilgrim.\" My laugh comes out rougher than I meant it to. \"You remember that time Rico bet me I couldn't name all the flower types? Lost twenty bucks because I called a ranunculus a 'fancy buttercup.'\""
+  },
+  {
+   "createdAt": "2026-09-16T12:30:29.687Z",
+   "type": "reflection",
+   "customId": "cp-POP-00001-c107-morning",
+   "content": "Ellis... man. What a performance. Kid’s got the kind of focus that makes you feel like he’s been here before, even though he hasn’t. I watched it from the bench, knee wrapped, and couldn’t help but smile. That’s Oakland baseball—when it’s right, it’s magic. Still, I keep thinking about the rhythm of this place, how it breathes through moments like that. Feels like Ellis tapped into something bigger than himself, bigger than the game.\n\n---\n\nMan, the Coliseum’s gonna feel like a heartbeat again. We’ve been here before—Phillies, pressure, the whole damn circus—but this time? It’s different. Watching these kids play like every pitch is a gift... it’s not about chasing rings anymore. It’s just baseball, pure and simple. And maybe that’s the point."
+  },
+  {
+   "createdAt": "2026-09-24T17:30:29.946Z",
+   "type": "reflection",
+   "customId": "cp-POP-00001-c108-midday",
+   "content": "The old firehouse on Mandela, always. Even when the kids aren’t there running drills, the place smells like clay and cut grass. I’ll sit on the bleachers we salvaged from the Coliseum renovation, the ones with the faded “A’s” still stamped on them. The weight lifts here — not the stats or the rings, just the crack of a bat, the way a kid’s eyes widen when they connect. This dirt holds what I love about the game, no cameras, no roar, just the work and the giving it back."
+  },
+  {
+   "createdAt": "2026-09-24T18:17:12.093Z",
+   "type": "reflection",
+   "customId": "cp-POP-00001-c108-PRESS",
+   "content": "The role change inside the A's sustained record? It's about trust. Trust in each other, trust in the process. When you’ve been around as long as I have, you see how the pieces fit—how everyone’s role shifts to keep the machine running smooth. It’s not just about the wins; it’s about knowing your part and playing it right, even when the spotlight’s not on you."
+  },
+  {
+   "createdAt": "2026-09-25T22:01:01.214Z",
+   "type": "reflection",
+   "customId": "cp-POP-00001-c108-CONVO",
+   "content": "\"Benji, good to see you,\" I say, smiling and leaning against the wall beside you. \"Life’s been... full, you know? Between the games and everything else, I feel like I’m spinning plates sometimes.\" I pause, looking out at the street. \"But man, watching you on the field these past few weeks—it’s been something special.\"\n\"Every damn season,\" I say with a laugh, crossing my arms and nodding. \"But that’s the beauty of it—the way it keeps you guessing. You’re not just finding your rhythm, Benji—you’re shaping it.\" I tilt my head, catching your eye. \"And hell, I’d say you’re doing it damn well.\"\n\"God, yeah,\" I say, voice dropping into something warmer. \"Been sitting on the firehouse bleachers lately—stolen a few quiet moments there.\" I bump your shoulder back. \"Tell you what—after the Phillies series, win or lose, we make it happen. Just like old times.\""
+  },
+  {
+   "createdAt": "2026-09-28T17:30:40.874Z",
+   "type": "reflection",
+   "customId": "cp-POP-00001-c109-midday",
+   "content": "*Sighs, rubs the back of my neck*  \n\nI keep thinking about when they’ll tell me it’s time to hang ‘em up. Not the front office—my own body. Been waking up with my knees singing the national anthem every morning. But when I’m out there at the Academy, watching these kids turn double plays in the dirt where burned-out cars used to be? That’s the stuff that keeps the engine running. Still...gotta ask myself how many more seasons I’ve got where I can look Amara in the eye and swear I’m not just being selfish. Love this game like breathing, but love her more.  \n\n*Taps bat against cleats absently*  \n\nAnd hell—who’s gonna fight for this city when the old guard’s gone? Not just the Coliseum, but the soul of the place. Feels like we’re always one bad vote away from losing another piece.\n\n---\n\nI keep telling myself it's just the grind of the season, but honestly, it feels deeper than that. I see the neighborhood changing, the energy shifting, and I can't help but wonder if I’m doing enough—not just for the team, but for the people here. There’s a weight to it, like I’m supposed to leave something behind that matters more than a few home runs or a couple of rings. And then there’s Amara, always steady, always reminding me to breathe, but I’m not sure I know how to stop long enough to really feel it. Maybe that’s the real fear—that I’ll look back and see I missed the moments that mattered most because I was too busy trying to make them perfect."
+  },
+  {
+   "createdAt": "2026-09-29T22:00:44.139Z",
+   "type": "reflection",
+   "customId": "cp-POP-00001-c109-CONVO",
+   "content": "*Leaning against the market stall, smiling as she approaches* \"Hey, you remember that time we tried to bake cookies after the '21 WS and nearly burned down the apartment? Just saw some of those same chocolate chunks at the stall over there.\" *laughs, rubbing my left knee absentmindedly* \"Think we'd survive round two?\"\n*Snorts, shaking my head* \"Nah, let's not traumatize the neighbors again. Though...\" *gestures toward the bakery stand with a grin* \"I did see they're selling those molasses cookies you love, and I won't tell if you wanna pretend we baked 'em.\" *Stretches, wincing slightly* \"Long as we're home by first pitch.\"\n*Fake gasps, nudging you with my elbow* \"Old man? That's how you talk to a WS legend?\" *But immediately starts limping exaggeratedly for comedic effect* \"Fine, but only if you play me something jazzy while I dramatically ice this 'veteran warrior's knee' in your fancy new shop.\""
+  },
+  {
+   "createdAt": "2026-10-05T22:00:58.695Z",
+   "type": "reflection",
+   "customId": "cp-POP-00001-c110-CONVO",
+   "content": "\"Hey, Amara. Just got back from the market—saw that couple arguing over avocados again. They’ll make it, though. You headed somewhere?\"\n\"Like an old jalopy after a cross-country trip,\" *grinning as I shift my weight* \"but seeing those kids at the Academy move like lightning helps me forget it. You think Isaac would let me take a crack at tuning that piano? Always wanted to try.\"\n\"Yeah, he’s got that same look I get when I’m breaking in a new glove—like he’s finding his rhythm again,\" *nodding thoughtfully*. \"Speaking of rhythm, don’t let me keep you. Knock ‘em dead tonight.\" *smiles warmly* \"I’ll save you a seat, front row.\""
+  },
+  {
+   "createdAt": "2026-10-14T12:30:24.541Z",
+   "type": "reflection",
+   "customId": "cp-POP-00001-c111-morning",
+   "content": "There's a crack in the sidewalk outside the Mercantile that's been filling with morning light for years now. I stood over it today, watching the way it caught the sunrise, and it hit me — that crack's been there longer than some of the kids at the Academy have been alive. The city keeps patching things, painting over, but that one's got roots. I thought about taking a picture, but you don't photograph things like that; you just let them hold you for a second. Then I unlocked the door and started the coffee.\n\n---\n\nThe one thing I'm quietly hoping for is that the crack in the sidewalk outside the Mercantile is still there when I walk by this morning. That sounds small, I know, but some things you just want to stay put. And I'm dreading the phone call that tells me one of the Academy kids got into trouble again — not because of the trouble, but because it means I've got to figure out how to reach them before the streets do. I've got practice, I've got the store, I've got dinner with Amara — but those two things, they sit with me before the coffee's even done."
+  },
+  {
+   "createdAt": "2026-10-15T18:16:25.906Z",
+   "type": "reflection",
+   "customId": "cp-POP-00001-c111-PRESS",
+   "content": "You know, people hear 'role change' and they brace for something breaking. But a 4-1 start with three straight — that's not a crack in the foundation, that's the foundation telling you it can hold more than one shape. I've seen it in this game a hundred times: a guy moves from cleanup to second, or a pitcher shifts from starter to relief, and everyone acts like the earth moved. But the load doesn't disappear — it just finds a new way to sit. The wins don't lie. When the machine keeps humming through a change, that's not disruption, that's the team telling you it knows what it's doing. It's like the crack in the sidewalk outside our store — the city patches it, but the light still finds its way through. The structure holds. It always did. The role was never the point; the trust was. And right now, that trust is carrying the load just fine."
+  },
+  {
+   "createdAt": "2026-10-18T22:00:26.658Z",
+   "type": "reflection",
+   "customId": "cp-POP-00001-c111-CONVO",
+   "content": "Hey, Amara. Was just thinking about you — saw that new spot on Lakeshore and wondered if you'd scoped it out yet. How's the piano been treating you?\nMama Keane's books — that's good of you. That storefront means more to her than she'd ever say out loud. And new arrangements, huh? I'd love to hear 'em sometime. Maybe over dinner, if you can find a spare hour between everything.\nThat's a promise I'll hold you to — the humming part, I mean. And for the record, you helping her like that... it means more to the whole family than you'll ever know. How about Friday at the Mercantile? I'll close up early and we can catch that sunset over the lake."
+  },
+  {
+   "createdAt": "2026-10-21T18:18:10.049Z",
+   "type": "reflection",
+   "customId": "cp-POP-00001-c112-PRESS",
+   "content": "To be honest, I haven't been honored in the way you're suggesting. I'm not aware of any specific event or recognition that I'm being referred to. I did attend a farewell event for Benji Dillon and me at the Blue Lattern Bar in Jack London, and it was a great turn-out. The atmosphere was lively, and it felt like a mix of nostalgia and celebration. I'm still getting used to not being as active with the A's, but it's nice to see people coming together like that.\n\n---\n\nI've seen a lot of love for the A's around here, and it's great to see the community rallying around the team. I was at a community health fair at Or Hashalom Renewal Community recently, and it felt like the whole neighborhood was coming together. People were talking about the A's, and it was clear that the team is still a big part of our identity. I'm proud to be a part of that, even if it's just as a legend now. The energy around the team is still electric, and it's something that brings us all together."
+  },
+  {
+   "createdAt": "2026-11-04T06:37:09.885Z",
+   "type": "talk",
+   "customId": "cp-POP-00001-c114-DISCORD-talk-202611040637",
+   "content": "I wasn't sure where the talk was going, but I kept coming back to how easily everyone assumed the ending was already written, when I still haven't decided anything for myself."
+  },
+  {
+   "createdAt": "2026-11-05T08:18:52.053Z",
+   "type": "talk",
+   "customId": "cp-POP-00001-c114-DISCORD-talk-202611050818",
+   "content": "The sentences that stuck with me were the ones about the half-second at contact and the sound cutting out, not the parade or the plaque. The kid's clean swing was the only thing I noticed beyond that, and I'm not sure yet what it means."
+  },
+  {
+   "createdAt": "2026-11-06T19:17:36.725Z",
+   "type": "reflection",
+   "customId": "cp-POP-00001-c114-PRESS-fri-codokk",
+   "content": "To be honest, I haven't really noticed anything about Lena Cross's fame fading around Rockridge or Piedmont Ave. I live in Grand Lake, and while I'm aware of the A's and some local faces, I don't really keep up with the Arts scene on Piedmont Ave that closely. I do know Louis Cross, though - he's a teammate, and we got a big contract for him and Ian Devine last season. I haven't seen much about Lena around, but I don't know if that's because she's fading from the spotlight or just not something I pay attention to."
+  },
+  {
+   "createdAt": "2026-11-06T19:19:21.947Z",
+   "type": "reflection",
+   "customId": "cp-POP-00001-c114-PRESS-fri-mjnibd",
+   "content": "The A's are a big part of Oakland's identity, and I'm proud to have been a part of it. I feel like they bring the community together, especially on game days. I've seen it firsthand in Grand Lake, where people come out to support the team. It's not just about the games, though - the A's have a presence in the city that's hard to ignore. I've been recognized a couple of times at the grocery store recently, and it's nice to feel like I'm still a part of something bigger than myself. As for their influence on the community, I think it's positive overall. They've got a lot of young talent coming up, and it's exciting to see what the future holds."
+  },
+  {
+   "createdAt": "2026-11-09T18:30:36.740Z",
+   "type": "reflection",
+   "customId": "cp-POP-00001-c115-midday-mon",
+   "content": "I keep waking up at the same hour I always did, before the sun's up, and then I remember there's nowhere to be. That's the strange part—not the quiet, but the lack of the thing that used to pull me out of bed. I've been walking Grand Lake in the mornings, just watching people head to work, and I catch myself looking for the box score in someone's phone like it's still my job to know. Amara says I'm circling it, and she's right. I'm not sad, exactly—it's more like the bat's still in my hands and I keep checking to see if it's got another swing in it. But the kids at the Academy don't care about any of that. They just want to know if I'll show up tomorrow, and that's been the truest thing all week."
+  },
+  {
+   "createdAt": "2026-11-09T19:19:19.948Z",
+   "type": "reflection",
+   "customId": "cp-POP-00001-c115-PRESS-mon-eiofnj",
+   "content": "After retiring from the A's, I've been keeping busy with appearances and staying involved with the community. I still get recognized around Grand Lake, which is nice. My wife Amara and I are enjoying our time together, and I'm looking forward to seeing what's next for the A's, especially with the catcher situation being a topic of discussion."
+  },
+  {
+   "createdAt": "2026-11-09T23:00:32.405Z",
+   "type": "reflection",
+   "customId": "cp-POP-00001-c115-CONVO-mon",
+   "content": "Amara, hey. I was just thinking about you—walking the lake this morning and remembering how we used to grab coffee before my early workouts. How's your day shaping up?\nPort Grind sounds good—I could use a decent cup and some of that quiet myself. You know, I was over there yesterday and overheard folks talking about the Commercial Stabilization vote. Seems like the whole neighborhood's got an eye on it.\nThat's the thing, isn't it? Grand Lake's got a heart that can't be bought or sold. I've been thinking about that a lot lately—how some things are worth more than what's on paper.\n\nBut listen, I don't want to get heavy. How's the piano treating you these days? Still working on something new?"
+  },
+  {
+   "createdAt": "2026-11-10T23:00:50.089Z",
+   "type": "reflection",
+   "customId": "cp-POP-00001-c115-DEBATE-tue",
+   "content": "Clarissa, I hear you on the storefronts — I've watched three different businesses turn over on Lakeshore since I moved here, and that dust on the windows is a hard thing to see. Stabilization sounds good on paper, but I want to know it's not just patching one block while another neighborhood waits its turn. If this fund actually holds the line for the little guys, I'm with you.\nFair shake, not a handout — that lands with me, Clarissa. I've seen what an unpredictable rent hike does to a family-run spot; it's the difference between a place that's been on the corner for twenty years and a For Lease sign. If this fund actually gets dollars into their hands without a pile of paperwork slowing it down, that's a precedent worth backing."
+  },
+  {
+   "createdAt": "2026-11-11T02:19:04.414Z",
+   "type": "reflection",
+   "customId": "cp-POP-00001-c115-work-tue",
+   "content": "Alright. It's official now. Paper says it, so it's real. No more limbo. I walked away from the game I chased my whole life, and I did it with a full swing. That's the part that keeps coming back — not the homers, not the rings, but the sound of the bat at contact. Clean. That's all I wanted out of it.\n\nAnd then there's Eric. Kid's got a big heart, pledging his Undocked winnings to the Firehouse kids before he even knows what he's got. That's not about the money. That's about him understanding what the program means before he's even the face of it. Good kid. Good sign.\n\nThe mood in the room is hungry. I like that. A hungry team is a team that's still listening. They'll be fine. I'll be fine. I got the mercantile, the foundation, and a wife who still looks at me like I'm the same undrafted kid from New Jersey. That's enough. That's plenty."
+  },
+  {
+   "createdAt": "2026-11-11T19:22:37.486Z",
+   "type": "reflection",
+   "customId": "cp-POP-00001-c115-PRESS-wed-cfoine",
+   "content": "The formal part doesn't change the silence — the silence was already there. I walked in and out of that clubhouse for twenty years, and the thing people don't understand is that the voice they're talking about was never just mine. It was the sound of the game itself, the way it asks something of you every single day. Now it's Taveras's turn to answer that, and Quintero's, and I've got nothing but faith in both of them. The clubhouse doesn't see itself differently because I signed a paper — it sees itself the way it always has: hungry, young, and ready to prove something. That's the Oakland way. That doesn't retire with me."
+  },
+  {
+   "createdAt": "2026-11-13T19:17:12.943Z",
+   "type": "reflection",
+   "customId": "cp-POP-00001-c115-PRESS-fri-enbfnk",
+   "content": "To be honest, I haven't heard much about Anthony Raines around Grand Lake. I know he's a journalist covering the A's, and I've seen his name pop up in the sports feed. I'm still getting used to not being on the field every day, so I don't really know him personally, but it sounds like he's making a name for himself in the sports scene."
+  },
+  {
+   "createdAt": "2026-11-13T19:18:48.975Z",
+   "type": "reflection",
+   "customId": "cp-POP-00001-c115-PRESS-fri-bblilh",
+   "content": "The A's trade is a mixed bag for me. On one hand, getting Giancarlo Hernandez is huge for the team's future. His glove is elite, and he's got a lot of potential. On the other hand, losing Carmen Mesa stings — he was stuck here, and I'm glad he's getting a chance to start in Philadelphia. As for the community, I'm keeping an eye on how this all plays out. We're a baseball town, and trades like this can go either way. I'm just happy to be involved, staying connected through the Firehouse 29 academy."
+  },
+  {
+   "createdAt": "2026-11-18T19:18:25.090Z",
+   "type": "reflection",
+   "customId": "cp-POP-00001-c116-PRESS-wed-jpiadm",
+   "content": "Benji's not done yet, and I think that's the thing people keep missing. We came up together, we won together, and when I walked away I felt that weight lift off my shoulders — but Benji's carrying something different. He's got the clinic, he's got Rick, he's got Maya, and he's got a city that still sees him as the guy who threw three no-hitters. That's not pressure, that's a reason to stay. And for the clubhouse? Look, I was the voice in there for a long time, and Mark was the other one. Now both of us are gone. If Benji comes back, he's not just pitching — he's the bridge. He's the guy who can tell Kevin Clark what it means to wear this uniform in this city, because he's lived it. If he doesn't, then the young guys have to figure it out on their own, and that's a harder road. I hope he takes his time. I hope he listens to what he actually wants, not what the calendar says. Because the game will still be there. The city will still be there. But that feeling of being the last one standing from a group that meant something — that's a heavy thing to carry alone. I know because I just put it down."
+  },
+  {
+   "createdAt": "2026-11-20T19:16:45.193Z",
+   "type": "reflection",
+   "customId": "cp-POP-00001-c116-PRESS-fri-mmbchi",
+   "content": "My daily life hasn't changed that much since I retired. I still get recognized around town, like at the grocery store. People know me, and I like that. I'm still involved with the A's, just in a different way now. I'm not on the field every day, but I'm still around the neighborhood, and folks say hello. It's a good life."
+  },
+  {
+   "createdAt": "2026-11-20T19:17:31.347Z",
+   "type": "reflection",
+   "customId": "cp-POP-00001-c116-PRESS-fri-flofjm",
+   "content": "I've founded a couple of programs in West Oakland, like the Firehouse 29 Baseball Academy and the Keane Auxiliary Flag Football League. I plan to keep being involved with them, just in a different way now that I'm retired. I'm still around the neighborhood, and I'll keep showing up to support the kids and the community. Mark Aitken leaving the A's was a tough pill to swallow, but I'm proud of what he's done for the city, and I know he'll keep making a difference wherever he goes."
+  },
+  {
+   "createdAt": "2026-11-22T16:30:39.710Z",
+   "type": "talk",
+   "customId": "cp-POP-00001-c116-DISCORD-talk-202611221630",
+   "content": "It was a warm, easy call with Mike, and it left me feeling settled, mostly about how the mornings are my own now even if my body hasn't caught up to that. The part about the kids at the firehouse stuck with me the most, since throwing to them is clearly the thing I still look forward to."
+  }
+ ],
+ "readError": null
+}

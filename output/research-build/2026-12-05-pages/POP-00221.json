@@ -1,0 +1,65 @@
+{
+ "popid": "POP-00221",
+ "name": "Broderick Mitchell",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Security guard",
+  "Neighborhood": "Rockridge",
+  "OrginCity": "",
+  "BirthYear": "1978",
+  "ageAt2042": 64,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "4",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00001",
+  "employerName": "Anthropic",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 16 entries | ? → ? | Dominant:Neighborhood,Career,Daily | Archetype:Connector | Mods:relentless,magnetic,warm,curious,steady,family-minded | AsOf:c115]\nY3C5 — [Daily] stopped by a bookstore corner and noticed something small\nY3C5 — [Neighborhood] grabbed something from College Avenue\nY3C5 — [Daily] checked in with a relative\nY3C5 — [Sports] felt the tense momentum of elimination games\nY3C6 — [Neighborhood] heard the freight trains clanking near the Port and timed their breathing to the rhythm\nY3C7 — [Friction] noticed the corner had a different crowd after dark\nY3C7 — [Sports] debated what an expansion team owes its city and decided: everything\nY3C7 — [Work] walked the same loop past midnight and noticed the light that was finally fixed\nY3C8 — [Neighborhood-Sociability-Up-S] a flyer for a seniors lunch program flutters on a community bulletin board near a cafe on the avenue\nY3C8 — [Neighborhood-Composure-Down-S] ran the numbers on staying put another year\nY3C9 — [Civic Perception-Outabout-Up-S] the Rockridge streets are bustling with shoppers and diners\nY3C9 — [Personal-Warmth-Up-S] felt unexpectedly nostalgic at the smell of rain on warm pavement\nY3C10 — [Civic Perception-Composure-Up-S] saw an Oakland Alternative Response Initiative team de-escalate a situation quietly on the corner\nY3C10 — [Neighborhood-Sociability-Up-S] a flyer for a seniors lunch program flutters on a community bulletin board\nY3C10 — [Civic Perception-Outabout-Up-S] the Rockridge streets are bustling with shoppers and diners\nY3C11 — [Background-Outabout-Up-S] took a casual walk through their area\nY3C11 — [Daily-Family-Up-S] cooked an old family recipe from memory, mostly getting it right\nY3C11 — [Neighborhood-Composure-Down-S] swapped stories with a neighbor about what got taken up the block\nY3C11 — [Daily-Composure-Up-S] felt a quiet tradeoff settle into place\nY3C11 — [Daily-Composure-Up-S] slipped into the back pew at Foothill Baptist Tabernacle just to sit somewhere air-conditioned and quiet near College Avenue\nY3C12 — [LifeEvent-Promotion-Up-S] Was handed the keys at Anthropic to open on their own for the first time.\nY3C12 — [Media] saved the Tribune clipping with their neighborhood in it — the good one\nY3C13 — [Civic Perception-Outabout-Up-S] the Rockridge streets are bustling with shoppers and diners near a bookstore corner\nY3C13 — [Daily-Sociability-Up-S] drove the church van for the senior trip and listened to three hours of unfiltered neighborhood gossip\nY3C13 — [Lifestyle-Openness-Down-S] walked by the new place on the corner and decided from the sidewalk it wasn't for them\nY3C14 — [Friction] heard the rent talk on the block turn sharp\nY3C14 — [Civic Perception-Outabout-Up-S] the Rockridge streets are bustling with shoppers and diners\nY3C14 — [Daily-Fandom-Up-M] took Hector Navarro to the game and explained the infield fly rule twice\nY3C14 — [Neighborhood-Warmth-Up-M] split a plate with Jack Phillips at Claremont Table and argued over the bill\nY3C14 — [Home-Composure-Up-S] ten weeks in Rockridge — the move worked"
+ },
+ "page": [
+  {
+   "createdAt": "2026-06-28T00:30:13.555Z",
+   "type": "reflection",
+   "customId": "cp-POP-00221-c100-evening",
+   "content": "I walk down to that little stretch of grass by the Temescal Library—not the busy part with the benches, but around back where the old oak leans heavy. Nobody bothers me there. I press my palm against the bark, rough as my granddad’s hands after a harvest, and listen to the BART trains rumbling past. The air smells like eucalyptus and somebody’s far-off grill. It’s the only place that ever feels quiet enough to remember who I was before the city got its hooks in me."
+  },
+  {
+   "createdAt": "2026-07-03T12:30:13.017Z",
+   "type": "reflection",
+   "customId": "cp-POP-00221-c100-morning",
+   "content": "That oak out back of the library’s got more yellow in its leaves this week—autumn coming in slow but sure. Saw Danny Horn jogging past NoodleFast at dawn again, headphones in, face set like he’s running bases even when he’s not. The new security lights they put up near Philly’s place buzz too loud at night, throws off the rhythm of the block. Caught Theo Park arguing with some city worker about the gallery walk posters peeling already; man’s got a point, but nobody likes how he makes it. And me? I keep touching that tree bark like it’ll tell me something, but all I get is grit under my nails and the distant hum of trains."
+  },
+  {
+   "createdAt": "2026-07-14T02:30:14.140Z",
+   "type": "reflection",
+   "customId": "cp-POP-00221-c101-night",
+   "content": "The old oak behind the library—that’s where I go. Not the side with the benches where folks chat, but the back where the roots buckle the pavement. I lean against it, feel the bark dig into my shoulders, same way it did when I was a kid skipping Sunday school. The trains rattle past on the BART line, and for a minute, it’s just me and that tree, neither of us young but both still standing. Sometimes I press my forehead to the trunk and breathe in that damp-earth smell, like the whole neighborhood’s exhaling."
+  },
+  {
+   "createdAt": "2026-07-23T12:30:21.224Z",
+   "type": "reflection",
+   "customId": "cp-POP-00221-c103-morning",
+   "content": "I’m hoping today feels steady—no surprises, just the usual rhythm of things. Lately, there’s been this nagging thought about Hector Navarro; we haven’t talked in months, and I keep meaning to call him, but something always gets in the way. I guess I’m dreading that moment when I finally pick up the phone and it feels awkward, like too much time has passed. Mostly, though, I just want to keep things simple today—catch my breath, do my job, and let the day unfold without pushing too hard. It’s the small things, like that first sip of coffee in the quiet, that keep me grounded."
+  },
+  {
+   "createdAt": "2026-08-02T22:00:33.932Z",
+   "type": "reflection",
+   "customId": "cp-POP-00221-c102-CONVO",
+   "content": "*adjusting my security cap as I spot him* Hector? Man, it's been too long. I was just thinking about you the other day—kept meaning to call. How you been holding up?\n\"Yeah, Temescal Alley’s got that charm, doesn’t it? I’ve been hitting up that little gallery on 49th—quiet spot to reset after a long week. You ever pop in there?\" *I give him a warm smile, glad to see him after so long.*\n\"Yeah, still grinding—can’t seem to stop, you know how it is. Been waking up at 5 AM just to catch some quiet before the day kicks off. Feels good to have that little pocket of stillness.\" *I nod, feeling the rhythm of the conversation settle in.* \"You still hitting up those early morning runs?\""
+  },
+  {
+   "createdAt": "2026-10-03T02:30:28.526Z",
+   "type": "reflection",
+   "customId": "cp-POP-00221-c109-night",
+   "content": "The hum of those new security lights buzzes like a mosquito in my ear, louder now that the streets are empty. I can hear the occasional rustle of leaves from that old oak by the library, its yellowing branches catching the faint glow of the streetlamp. The air feels heavy, like it’s holding its breath, and the silence stretches thin between the distant hum of a car engine and the faint chirp of crickets. I keep glancing toward Philly’s place, wondering if he’s got his TV on too loud again, but it’s quiet tonight. The quiet feels restless, like it’s waiting for something to break it."
+  }
+ ],
+ "readError": null
+}

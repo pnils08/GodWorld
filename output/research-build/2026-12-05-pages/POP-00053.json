@@ -1,0 +1,47 @@
+{
+ "popid": "POP-00053",
+ "name": "Kevin Clark",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Third Baseman, Oakland A's",
+  "Neighborhood": "Jack London",
+  "OrginCity": "Connecticut",
+  "BirthYear": "2020",
+  "ageAt2042": 22,
+  "Gender": "male",
+  "MaritalStatus": "single",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00005",
+  "employerName": "Oakland Athletics",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 21 entries | ? → ? | Dominant:Daily,Neighborhood,Civic Perception | Archetype:Drifter | Mods:a real fan | AsOf:c116]\nY3C8 — [Sports-Sociability-Up-S] got asked about the club at a family dinner\nY3C9 — [Lifestyle-Openness-Up-S] walked a different street home just to see it\nY3C9 — [Neighborhood-Openness-Up-S] walked the perimeter of the Coliseum District Development and tried to picture what it would look like in five years\nY3C9 — [Civic Perception-Composure-Down-S] recognized the OARI van idling outside the corner store and knew better than to ask who they were waiting for\nY3C10 — [Civic Perception-Sociability-Up-S] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C10 — [Neighborhood-Sociability-Up-S] haggled for a flat of bruised peaches at the Saturday market just to have a reason to talk to someone\nY3C10 — [Neighborhood-Composure-Down-S] navigated around a film crew blocking the sidewalk near the waterfront and rolled their eyes near a venue doorway\nY3C10 — [Neighborhood-Composure-Down-S] compared rent notes with a neighbor over the fence in Jack London\nY3C11 — [Civic Perception-Openness-Up-S] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence\nY3C11 — [PrevEvening-Outabout-Up-S] stood by the bar at a patio by the estuary, nodding along to the DJ’s set\nY3C11 — [Civic Perception-Composure-Down-S] recognized the OARI van idling outside the corner store and knew better than to ask who they were waiting for\nY3C12 — [Sports-Moved] spent the night on the phone working out where the family would land\nY3C12 — [Sports-Moved] started a list of what would have to change and stopped halfway down\nY3C12 — [Reputation] got recognized twice at the grocery store after the story ran\nY3C12 — [Sports-Drive-Up-S] stood in the yard a while thinking about the stretch ahead\nY3C12 — [Sports-Moved] spent the night on the phone working out where the family would land\nY3C12 — [Sports-Moved] started a list of what would have to change and stopped halfway down\nY3C12 — [Personal-Drive-Up-S] noticed younger people asking them for advice now\nY3C12 — [Daily-Sociability-Up-S] drove the church van for the senior trip and listened to three hours of unfiltered neighborhood gossip\nY3C12 — [Media] saved the Tribune clipping with their neighborhood in it — the good one\nY3C13 — [Civic Perception-Openness-Down-S] walked past the renderings for the Temescal Community Health Center and decided it would never look like that near the waterfront\nY3C13 — [Personal-Warmth-Down-S] watched a coworker struggle with the door and kept both hands on their coffee\nY3C13 — [Media-Composure-Down-M] Named in a hard light — the coverage was not kind (a Bay Tribune sports desk piece, C116)\nY3C14 — [Personal-Drive-Down-S] watched someone repair a fence for an hour and wondered when they last finished anything\nY3C14 — [Daily-Drive-Up-M] stayed after school with Ty Yule to finish the project due in the morning"
+ },
+ "page": [
+  {
+   "createdAt": "2026-07-19T22:11:24.242Z",
+   "type": "reflection",
+   "customId": "cp-POP-00053-c101-PRESS",
+   "content": "Honestly? It’s wild. One minute I’m taking grounders in Vegas, thinking about how to get through the summer heat, and the next I’m getting a call telling me to pack for Oakland. The whole trade fallout mess—guys moving, guys hurt, front office scrambling—it’s not really my business to overthink it. I just know there’s a spot, and they think I can fill it.  \n\nTy Yule texted me as soon as the news broke. We came up together, so he gets it—how weird it feels to get your shot because somebody else’s luck ran out. But baseball’s like that. You grind in the minors, wait for the phone to ring, and when it does, you don’t ask why. You just show up ready.  \n\nMark Aitken’s already reached out too, told me to keep it simple. That’s the vibe in Oakland right now—noise everywhere, but in the clubhouse, it’s about playing clean and staying steady. I’m not here to replace anyone. Just here to help.  \n\nAnd yeah, I’d be lying if I said I didn’t think about the photo I found last week—some old"
+  },
+  {
+   "createdAt": "2026-11-18T02:19:03.832Z",
+   "type": "reflection",
+   "customId": "cp-POP-00053-c116-work-tue",
+   "content": "*(Kevin looks up from his phone, rubbing the back of his neck with a wry smile)*\n\nYeah, I saw the feed. Hard not to, with my name right there next to \"trade chip\" and \"looking over his shoulder.\" That's the business, though. I've been in this game long enough to know the same front office that gives you a shot can just as easily take it away.\n\n*(He pauses, glancing out toward the field)*\n\nBut here's the thing — Giancarlo Hernandez? Good glove, I'll give him that. A potential, they say. But I didn't come up from Vegas to just hand over the bag. I hit .327 last year, stole five bags, put up a WAR in 55 at-bats. I'm not a placeholder. I'm a ballplayer. If they want to platoon us, fine. If they want competition, even better. I've never backed down from a fight, and I'm not about to start now.\n\n*(He chuckles, shaking his head)*\n\nBesides, Deacon Seymour knows what I bring. Mike Paulson made the deal, but Deacon's the one writing the lineup card. And Ernesto sliding to first? That tells me they're planning for life after Aitken. So yeah, there's uncertainty. But that's baseball. You show up, you work, you let the bat and glove do the talking."
+  },
+  {
+   "createdAt": "2026-11-18T19:17:09.852Z",
+   "type": "reflection",
+   "customId": "cp-POP-00053-c116-PRESS-wed-jcblmn",
+   "content": "I'm not gonna lie, it's a little weird having Giancarlo Hernandez on the team now. I mean, we're talking about a guy with an A-potential glove at third base, which is my position. It's a competition, and I'm ready for it. I've been around long enough to know that the front office is looking for the best fit, and if that means Hernandez gets more playing time, so be it. I'm just here to help the team win."
+  }
+ ],
+ "readError": null
+}

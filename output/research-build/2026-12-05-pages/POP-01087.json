@@ -1,0 +1,35 @@
+{
+ "popid": "POP-01087",
+ "name": "Marcus King",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Warehouse worker",
+  "Neighborhood": "Glenview",
+  "OrginCity": "",
+  "BirthYear": "2002",
+  "ageAt2042": 40,
+  "Gender": "male",
+  "MaritalStatus": "single",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": null,
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 8 entries | ? → ? | Dominant:Sports,Arrival,Background | Archetype:Drifter | AsOf:c118]\nY3C6 — [PrevEvening] overheard coworkers talking about last night's scene\nY3C7 — [Daily] found a forgotten photograph tucked in a book and sat with it a while\nY3C8 — [Daily-Composure-Up-S] felt a quiet tradeoff settle into place\nY3C8 — [Neighborhood-Composure-Down-S] noticed a familiar face missing from the morning routine\nY3C9 — [Undocked-Audience] argued at the bar that Eric Taveras only leads because nobody has flown a real contract yet near a small park\nY3C9 — [Daily-Integrity-Up-S] showed up to set up the chairs in the fellowship hall because if they didn't do it, no one would\nY3C10 — [PrevEvening-Outabout-Up-S] overheard coworkers talking about last night's scene\nY3C11 — [Civic Perception-Composure-Up-S] braced for the sound of pile drivers and realized they had already started tuning it out\nY3C11 — [Sports-Win] memorized the starting rotation for the Oaks and tested themselves on the BART ride home near a quiet side street\nY3C11 — [Sports-Fandom-Up-S] caught the recap at the counter this morning and stayed for the second retelling\nY3C11 — [Work] left work thinking about a safety drill that got real near a front porch\nY3C12 — [Neighborhood-Outabout-Down-S] has watched Glenview Kitchen go quiet lately\nY3C12 — [PrevEvening-Sociability-Up-S] avoided Uptown after hearing about last night's crowds\nY3C12 — [Sports-Fandom-Up-S] bought a new A's jersey and the quiet satisfaction of finding a favorite song on the jukebox\nY3C12 — [Neighborhood-Outabout-Up-S] stuck up for the neighborhood to a friend across town\nY3C13 — [Personal-Drive-Down-S] promised themselves an early start and turned the alarm off twice\nY3C13 — [Daily-Composure-Down-S] weighed a weekend trip against the water heater and picked the water heater\nY3C13 — [Personal-Composure-Up-S] found a quiet minute at a front porch and the hum of a bassline from a passing car\nY3C14 — [Neighborhood-Outabout-Down-S] has watched Glenview Kitchen go quiet lately\nY3C14 — [Money-Composure-Up-M] the last debt cleared — the ledger finally reads clean"
+ },
+ "page": [
+  {
+   "createdAt": "2026-09-17T18:16:39.607Z",
+   "type": "reflection",
+   "customId": "cp-POP-01087-c107-PRESS",
+   "content": "I don’t really follow sports much, but I’ve heard people talking about the A’s record lately. It seems like they’re doing alright this season."
+  }
+ ],
+ "readError": null
+}

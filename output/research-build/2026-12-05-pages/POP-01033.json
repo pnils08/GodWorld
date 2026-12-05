@@ -1,0 +1,41 @@
+{
+ "popid": "POP-01033",
+ "name": "Cedric Nakamura",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Retail clerk",
+  "Neighborhood": "West Oakland",
+  "OrginCity": "Oakland",
+  "BirthYear": "1982",
+  "ageAt2042": 60,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": "POP-00035 Laila Cortez",
+  "spouseName": "Laila Cortez",
+  "NumChildren": "",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00179",
+  "employerName": "Night Walk Records",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 18 entries | ? → ? | Dominant:Neighborhood,Sports,Civic Perception | Archetype:Drifter | AsOf:c118]\nY3C8 — [Neighborhood-Outabout-Up-S] stepped over a puddle reflecting the Tribune Tower neon and thought about taking a picture\nY3C9 — [Neighborhood-Outabout-Up-S] smelled the al pastor roasting from three blocks down International and realized they hadn't eaten all day\nY3C9 — [Sports-Fandom-Up-S] bought a new A's jersey and the muffled thump of a car stereo playing last summer's hit\nY3C10 — [Media] disagreed with a Tribune column out loud to an empty kitchen\nY3C11 — [Neighborhood-Outabout-Up-S] noticed the creative scene near the Fox\nY3C11 — [Friction] noticed the corner had a different crowd after dark\nY3C11 — [Sports-Fandom-Up-S] bought a new A's jersey and counted what was going right for once\nY3C11 — [Civic Perception-Openness-Up-S] attended a community feedback session for the Fruitvale Transit Hub Phase II and actually felt heard\nY3C11 — [Relocation-Drive-Up-M] moved from Uptown to West Oakland — moving up from Uptown\nY3C12 — [Neighborhood-Sociability-Up-S] a flyer for a seniors lunch program flutters on a community bulletin board\nY3C12 — [Daily-Family-Up-S] wrote half a letter to family, then decided to call instead\nY3C13 — [Civic Perception-Warmth-Up-S] helped a neighbor navigate the West Oakland Stabilization Fund portal because the interface was confusing\nY3C14 — [Friction] the for-rent signs outnumbered the welcome mats this month\nY3C14 — [LifeEvent-Promotion-Down-S] Someone at Night Walk Records is being groomed for the next step up, and it is not them.\nY3C14 — [Daily-Drive-Up-M] stayed after school with Laila Cortez to finish the project due in the morning\nY3C14 — [Daily-Family-Up-M] played catch with Minka Slayton until it got too dark to see the ball\nY3C14 — [Neighborhood-Warmth-Up-M] split a plate with Aaliyah Yamamoto at Yard Shift Noodles and argued over the bill\nY3C14 — [Personal-Integrity-Down-S] agreed with the neighbor that the new family seemed unfriendly, having never spoken to them\nY3C14 — [Daily-Family-Up-S] caught their partner humming the song they'd had stuck all day\nY3C14 — [Personal-Openness-Up-S] re-read an old journal page and didn't recognize the handwriting mood"
+ },
+ "page": [
+  {
+   "createdAt": "2026-08-23T22:00:56.176Z",
+   "type": "reflection",
+   "customId": "cp-POP-01033-c104-CONVO",
+   "content": "*chuckles and rubs the back of my neck* \"That old thing? Still sits in the closet, though Laila keeps threatening to donate it if I don't play again soon.\" *grinning* \"You still doing jazz nights over at Alley Cat? Heard they renovated the place.\"\n*smiling* \"You know, I just might take you up on that. Been meaning to get back into it, especially with all this A's excitement lately - feels like the whole city's got music in its bones.\" *glances at watch* \"Speaking of, gotta catch the game - Pablo's pitching again.\"\n*laughing* \"Now there's the Minka I remember - always pushing me out of my comfort zone.\" *adjusting my cap* \"But yeah, you got yourself a deal. Though fair warning, my chops might sound like the Coliseum after a 10-game losing streak at first.\""
+  },
+  {
+   "createdAt": "2026-10-19T18:15:20.462Z",
+   "type": "reflection",
+   "customId": "cp-POP-01033-c112-PRESS",
+   "content": "From behind the counter, you see two different crowds. The folks walking past on Telegraph are mostly new — younger, on their phones, heading to the tech offices or the pop-ups. The ones who actually come in are the regulars, the ones who've been here since before the rent signs went up. We get a few curious walk-ins, sure, but the people who buy records are the same faces I've seen for years. The block's moving faster than the store is, if that makes sense."
+  }
+ ],
+ "readError": null
+}

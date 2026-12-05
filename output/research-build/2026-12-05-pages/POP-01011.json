@@ -1,0 +1,39 @@
+{
+ "popid": "POP-01011",
+ "name": "Layla Scott",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "student",
+  "Neighborhood": "Lake Merritt",
+  "OrginCity": "",
+  "BirthYear": "2039",
+  "ageAt2042": 3,
+  "Gender": "female",
+  "MaritalStatus": "youth",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [
+   "POP-00665"
+  ],
+  "parentNames": [
+   "Art Scott"
+  ],
+  "EmployerBizId": null,
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "2026-06-20 23:35 — [Daily] reflected briefly on today's city happenings near the pergola\nY2C48 — [Daily] made a small choice at the pergola that might echo later\nY2C49 — [Neighborhood] felt Lake Merritt riding a genuine good stretch\nY2C50 — [Neighborhood] heard the steady thump of a bassline from three cars down at the stoplight and nodded along near the lakeside path\nY2C51 — [Sports] told the story of their first A's game again, and nobody minded\nY2C51 — [Daily] heard the commute horror stories secondhand and felt lucky, this once near the pergola\nY2C51 — [Neighborhood] helped someone carry groceries up the block\nY3C7 — [Daily] an old photo album surfaced and the evening went where it wanted\nY3C10 — [ConnectionWithdrawn] had not really talked to Brenda Okoro in a while\nY3C13 — [ConnectionMaintained] picked things back up with Brenda Okoro"
+ },
+ "page": [
+  {
+   "createdAt": "2026-09-05T22:00:46.438Z",
+   "type": "reflection",
+   "customId": "cp-POP-01011-c105-CONVO",
+   "content": "(Adjusting stride to match) Oh man, you remember that? I think I got it from some old storybook. (Laughs) Those tamales though - you're not wrong. Saw Mags waiting in line there yesterday and she gave me this knowing nod like we're part of some secret club.\n(Shaking head with a grin) Classic Oakland - work hard, celebrate harder. (Points to crushed confetti underfoot) Saw the cleanup crew earlier actually - Brenda was there with her grabber stick, muttering about \"glitter being the herpes of craft supplies.\" Love that woman.\n(Gasping dramatically) No! Not the al pastor one! (Mimicking a dramatic reenactment) You gotta tell me everything - did it do that smug seagull strut afterward? (Lowering voice) I swear the ones by the lake have gotten bolder since the A's started winning. Even the birds are feeling triumphant."
+  }
+ ],
+ "readError": null
+}

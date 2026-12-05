@@ -1,0 +1,35 @@
+{
+ "popid": "POP-01107",
+ "name": "Daniel Yoon",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Co-Founder, Gridiron Analytics",
+  "Neighborhood": "West Oakland",
+  "OrginCity": "",
+  "BirthYear": "2006",
+  "ageAt2042": 36,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "1",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00008",
+  "employerName": "Gridiron Analytics",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 2 entries | ? → ? | Dominant:Untagged,Business | Archetype:Drifter | AsOf:c114]\nY3C5 — [Neighborhood] held the door and got a whole conversation for it\nY3C5 — [Personal] kept a small promise to themselves nobody else knew about\nY3C5 — [Civic Perception] braced for the sound of pile drivers and realized they had already started tuning it out\nY3C5 — [PrevEvening] heard about Lake Merritt Lantern Parade over in Lake Merritt last night\nY3C6 — [Career] had a longer commute due to weather\nY3C6 — [Sports] traded an extra ticket for a promise to bring the kid next time\nY3C6 — [Neighborhood] heard the steady thump of a bassline from three cars down at the stoplight and nodded along\nY3C6 — [Neighborhood] watched the fog roll over the port cranes from their front window\nY3C6 — [Personal] didn't recognize themselves in an old photograph at first glance\nY3C7 — [Sports] bought a new A's jersey and still riding the high from last night's win\nY3C7 — [Neighborhood] noticed another new spot opening up in West Oakland\nY3C7 — [Civic Perception] recognized the OARI van idling outside the corner store and knew better than to ask who they were waiting for\nY3C8 — [Sports-Fandom-Up-S] the city buzzes with energy after the A's third straight win, fans wearing green and gold everywhere.\nY3C8 — [Personal-Composure-Down-S] caught themselves narrating the day as if telling it to someone gone\nY3C9 — [Lifestyle-Outabout-Up-S] browsed a busy weekend market in West Oakland\nY3C9 — [Background-Openness-Up-S] rearranged the front room and kept walking in to look at it\nY3C9 — [Neighborhood-Composure-Up-S] dodged the running groups circling the lake and found a quiet bench near the pergola\nY3C10 — [Micro-Event-Composure-Up-S] realized the same seven meals had rotated for a month, and shrugged\nY3C10 — [Background-Sociability-Up-S] lent a neighbor a tool and got a story back with it\nY3C10 — [Neighborhood-Composure-Up-S] heard the freight trains clanking near the Port and timed their breathing to the rhythm\nY3C11 — [Sports-Fandom-Up-S] the city buzzes with energy after the A's third straight win, fans wearing green and gold everywhere.\nY3C12 — [Personal-Composure-Down-S] didn't recognize themselves in an old photograph at first glance\nY3C12 — [Personal-Warmth-Up-S] saw someone running for the bus make it, and felt weirdly invested\nY3C12 — [Neighborhood-Composure-Down-S] compared rent notes with a neighbor over the fence in West Oakland near a campus quad\nY3C13 — [Background-Drive-Down-S] moved the half-built shelf from the table to the closet, still half-built\nY3C14 — [Neighborhood-Sociability-Up-S] carried the folding table back to West Oakland Neighbors Association and ended up on a committee\nY3C14 — [Neighborhood-Outabout-Up-S] walked the Mandela Parkway median under the trees and took the long way home"
+ },
+ "page": [
+  {
+   "createdAt": "2026-10-14T18:15:48.960Z",
+   "type": "reflection",
+   "customId": "cp-POP-01107-c111-PRESS",
+   "content": "I just picked up a new A's jersey. Honestly, I'm still riding the high from that win last night."
+  }
+ ],
+ "readError": null
+}

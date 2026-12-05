@@ -1,0 +1,41 @@
+{
+ "popid": "POP-00253",
+ "name": "Jango Lango",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Hardware Store Owner",
+  "Neighborhood": "Piedmont Ave",
+  "OrginCity": "",
+  "BirthYear": "1990",
+  "ageAt2042": 52,
+  "Gender": "female",
+  "MaritalStatus": "single",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "SELF_EMPLOYED",
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 19 entries | ? → ? | Dominant:Neighborhood,Strain,Daily | Archetype:Connector | Mods:relentless,magnetic,curious,a real fan | AsOf:c115]\nY3C6 — [Neighborhood] noticed three new pop-up restaurants on Telegraph and wondered how long any of them would last\nY3C6 — [Civic Perception] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence\nY3C7 — [Strain] worked through another weekend and called it fine\nY3C7 — [Micro-Event] realized the same seven meals had rotated for a month, and shrugged\nY3C7 — [Civic Perception] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever. near a tree-lined cafe\nY3C8 — [PrevEvening-Outabout-Up-S] heard Jack London was lively last night\nY3C8 — [Strain] could not switch off, even at the table\nY3C8 — [Civic Perception-Openness-Down-S] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C8 — [Neighborhood-Outabout-Up-S] smelled the al pastor roasting from three blocks down International and realized they hadn't eaten all day\nY3C8 — [Neighborhood-Composure-Up-S] dodged the running groups circling the lake and found a quiet bench near the pergola\nY3C9 — [Strain] the third late night this week, and the ceiling again at four\nY3C9 — [Civic Perception-Sociability-Up-S] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C9 — [Neighborhood-Composure-Up-S] heard the freight trains clanking near the Port and timed their breathing to the rhythm\nY3C9 — [Daily-Warmth-Up-S] carried three boxes of canned goods from the pantry truck and felt it in their lower back\nY3C10 — [Strain] worked through another weekend and called it fine\nY3C11 — [Strain] could not switch off, even at the table\nY3C11 — [Education] engaged lightly with educational or informational content\nY3C11 — [Undocked-Audience] said a captain who hands fuel to a stranger out there has done more than one who sold a full hold, and the board agrees\nY3C11 — [Civic Perception-Openness-Down-S] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C11 — [Personal-Composure-Up-S] found a quiet minute at a boutique corner and felt the season starting to turn\nY3C12 — [Relationship] felt distant from people around them\nY3C12 — [Strain] the third late night this week, and the ceiling again at four\nY3C12 — [Education] spent time learning new skills informally\nY3C12 — [PrevEvening-Composure-Down-S] stayed cautious after hearing last night felt tense\nY3C12 — [Undocked-Audience] checked the board on the walk to work and Luis Taz was still the name at the top\nY3C13 — [Strain] the third late night this week, and the ceiling again at four\nY3C13 — [Daily-Warmth-Down-S] sorted the donation bags and judged, privately, what people had seen fit to give\nY3C13 — [Sports-Fandom-Up-S] watched the finish from a packed bar and walked home in a crowd that didn't want to disperse\nY3C13 — [Neighborhood-Outabout-Down-S] found the florist already closed in the middle of the afternoon\nY3C14 — [Strain] the third late night this week, and the ceiling again at four\nY3C14 — [Neighborhood-Sociability-Down-S] nodded at a neighbor's hello and kept walking so it couldn't become a conversation\nY3C14 — [Personal-Composure-Up-S] found a quiet minute at Montclair Patisserie and still riding the high from last night's win\nY3C14 — [Neighborhood-Sociability-Down-M] crossed the street rather than pass Kenji Okafor\nY3C14 — [TrustGuarded] had it out with Kenji Okafor, and it did not settle"
+ },
+ "page": [
+  {
+   "createdAt": "2026-08-16T12:30:26.153Z",
+   "type": "reflection",
+   "customId": "cp-POP-00253-c103-morning",
+   "content": "Man, Benji Dillon… I mean, I get it. The guy’s been grinding, but the numbers don’t lie. Still, moving him to the bullpen feels like a kick in the gut, you know? He’s been part of this wild ride with the A’s this season, and now he’s getting shuffled. It’s gotta sting for him, but I guess that’s baseball—always about what’s next. Honestly, though, I hope he finds his groove again. Oakland’s got his back, even if the stats don’t."
+  },
+  {
+   "createdAt": "2026-09-29T02:30:18.460Z",
+   "type": "reflection",
+   "customId": "cp-POP-00253-c109-night",
+   "content": "You know where I always end up? That little stretch of sidewalk outside The Parlor, even when it's closed. Just leaning against one of those old iron lamp posts, listening to the creak of the sign swinging in the breeze. Something about the smell of that polish they use on the floors—pine and lemon—seeping out under the door. Reminds me of the store after a long day, that quiet hum of everything in its place. And hell, maybe it’s just the weight of the damn keys in my pocket, but standing there, I don’t feel like the guy who’s gotta fix everyone else’s leaks. Just me and the Oakland night, figuring out if I’m tired or wide awake."
+  }
+ ],
+ "readError": null
+}

@@ -1,0 +1,71 @@
+{
+ "popid": "POP-00267",
+ "name": "Jacob King",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Line cook",
+  "Neighborhood": "Rockridge",
+  "OrginCity": "",
+  "BirthYear": "1986",
+  "ageAt2042": 56,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "4",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00176",
+  "employerName": "Park Boulevard Cafe",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 20 entries | ? → ? | Dominant:PrevEvening,Neighborhood,Background | Archetype:Striver | Mods:relentless,outgoing,curious,family-minded | AsOf:c115]\nY3C6 — [Strain] could not switch off, even at the table\nY3C7 — [Strain] the third late night this week, and the ceiling again at four\nY3C7 — [Neighborhood] watched the Anthropic shuttles roll into the Baylight District and wondered if the neighborhood was changing too fast\nY3C8 — [Strain] worked through another weekend and called it fine\nY3C8 — [PrevEvening-Composure-Down-S] noticed neighbors being more watchful today\nY3C8 — [Personal-Drive-Down-S] realized the week had passed without a single thing worth retelling\nY3C8 — [Personal-Openness-Up-S] remembered a teacher who'd said one thing that stuck near a tidy sidewalk stretch\nY3C9 — [Strain] could not switch off, even at the table\nY3C9 — [Personal-Composure-Up-S] found a quiet minute at a coffee line and the quiet satisfaction of finding a favorite song on the jukebox\nY3C9 — [Micro-Event-Composure-Down-S] answered 'how's it going' the exact same way for the fifth time this week\nY3C9 — [Daily-Warmth-Up-S] organized the clothing drive donations and recognized a coat they had donated two years ago\nY3C9 — [Home-Composure-Up-S] ten weeks in Rockridge — the move worked\nY3C10 — [Strain] the third late night this week, and the ceiling again at four\nY3C10 — [Health] nursed a sore back after overdoing it around the house\nY3C10 — [Sports-Win] argued A's loyalty versus Oaks curiosity over dinner and lost to both\nY3C10 — [Daily-Family-Up-S] caught their partner humming the song they'd had stuck all day\nY3C10 — [Lifestyle-Outabout-Up-S] browsed a busy weekend market in Rockridge\nY3C11 — [Strain] worked through another weekend and called it fine\nY3C11 — [Lifestyle-Outabout-Up-S] browsed a busy weekend market in Rockridge\nY3C11 — [Civic Perception-Openness-Up-S] attended a community feedback session for the Fruitvale Transit Hub Phase II and actually felt heard\nY3C12 — [Background-Outabout-Up-S] took a casual walk through their area\nY3C12 — [Strain] could not switch off, even at the table\nY3C12 — [Sports-Fandom-Up-S] picked a favorite Oak before the team had even settled its rotation\nY3C12 — [Personal-Composure-Up-S] found a quiet minute at a cafe on the avenue and the hum of a bassline from a passing car\nY3C13 — [Strain] could not switch off, even at the table\nY3C14 — [Strain] could not switch off, even at the table\nY3C14 — [Daily-Drive-Up-M] ran drills with Laila Cortez at Vinnie Keane Firehouse 29 West Oakland Baseball Academy until the coach sent everyone home\nY3C14 — [Daily-Family-Up-M] played catch with JR Rosado until it got too dark to see the ball\nY3C14 — [Daily-Fandom-Up-M] took Victor King to the game and explained the infield fly rule twice\nY3C14 — [Sports-Fandom-Down-S] watched the bar go quiet before the finish and settle the tab early"
+ },
+ "page": [
+  {
+   "createdAt": "2026-08-25T18:19:10.259Z",
+   "type": "reflection",
+   "customId": "cp-POP-00267-c104-PRESS",
+   "content": "Working in kitchens around Rockridge, you pick up on the rhythm of the seasons—what's fresh, what people crave when the weather turns. Seasonal Spirits seems to have tapped into that, though I haven't had the chance to check it out myself yet."
+  },
+  {
+   "createdAt": "2026-08-31T18:21:33.031Z",
+   "type": "reflection",
+   "customId": "cp-POP-00267-c105-PRESS",
+   "content": "I've been working the line at a restaurant near Cozy Pot for years, and lately there's just more energy—more people out at night, more folks sticking around after dinner to chat. Feels like the whole block's waking up again.\n\n---\n\nI've been working the line at a place down the street for years, and lately I've noticed more folks coming in from Cozy Pot and HotSlice Pizza during their breaks—seems like those spots are holding their own. But who knows? This neighborhood always has its ups and downs.\n\n---\n\nI’ve noticed more people out and about, especially around Cozy Pot and HotSlice Pizza—it feels like the neighborhood’s got a new energy, like folks are investing in this place again.\n\n---\n\nI've noticed more folks out and about lately, especially around dinner time. Cozy Pot always seems busy when I walk by after my shift, and HotSlice Pizza's got that new neon sign that really catches your eye at night."
+  },
+  {
+   "createdAt": "2026-09-03T12:30:25.546Z",
+   "type": "reflection",
+   "customId": "cp-POP-00267-c105-morning",
+   "content": "*Runs a hand over my face, still half in yesterday’s dishwater-sore knuckles*  \nQuietly? Hoping the Rockies game tonight doesn’t drag the whole dinner rush into a parking lot party before we’ve even plated the special. Dreading that the new kid—again—will ghost his shift, leave me juggling pans alone while Victor texts asking when I’ll finally take a damn night off. But also… can’t lie, there’s a buzz under it. This block’s got a pulse lately, like Cozy Pot’s steam fogging up more than just windows. Makes me wonder if I’m too old to catch whatever spark they’re all breathing in."
+  },
+  {
+   "createdAt": "2026-09-04T22:00:42.482Z",
+   "type": "reflection",
+   "customId": "cp-POP-00267-c105-CONVO",
+   "content": "\"Hey, Vic. Was just thinking about you earlier—how’s it going? You still planning on swinging by the kitchen tonight? We’re slammed, and I could use the extra hands.\"\n*Nodding sympathetically while wiping my hands on my apron* \"Tell me about it. Between the dinner rush and those Rockies fans last night, I'm running on coffee and fumes myself. Maybe we can grab a quick beer after close if you're not too wiped?\"\n*Barking out a laugh* \"Oh god, I remember that! You were snoring into your IPA while she went on about downtown revitalization. Look, if you pass out tonight, I'll throw you over my shoulder like we're 20 again. The kids would get a kick out of that at least.\" *glancing at the clock* \"Damn, I gotta get back to the line—see you by six?\""
+  },
+  {
+   "createdAt": "2026-09-16T18:18:22.252Z",
+   "type": "reflection",
+   "customId": "cp-POP-00267-c107-PRESS",
+   "content": "I've noticed people around Rockridge talking more about the UNDOCKED episode and how it's affecting our community, it's like everyone's trying to make sense of it together."
+  },
+  {
+   "createdAt": "2026-09-23T18:18:53.789Z",
+   "type": "reflection",
+   "customId": "cp-POP-00267-c108-PRESS",
+   "content": "I've seen the city react with a mix of shock and curiosity to Wanjiru Liu's episode, and as someone who lives and works in Rockridge, I feel like it's been a topic of conversation among my neighbors and coworkers."
+  },
+  {
+   "createdAt": "2026-12-03T23:00:24.924Z",
+   "type": "reflection",
+   "customId": "cp-POP-00267-c118-CONVO-thu",
+   "content": "*Wipes my hands on my apron, nodding* Yeah, I'm in. My back's been giving me hell lately, but I'll take it slow if you don't mind me stopping for a beer every hour. And don't worry, I've crawled through enough attics to know you're better off over-insulating than guessing.\n*Chuckles, shaking my head* Marta's got the right idea. Last time I ignored my back, I was stuck on the floor for two days. We'll pace ourselves—plenty of water, stretch breaks, and if the IPA's cold, that's half the battle.\n*Grins, leaning against the counter* Sensible? Us? Don't go spreading rumors like that around the neighborhood. But yeah, ice packs are a solid call—I'll bring my heating pad too, just in case we need to trade off. You grab the beer, I'll grab the gear."
+  }
+ ],
+ "readError": null
+}

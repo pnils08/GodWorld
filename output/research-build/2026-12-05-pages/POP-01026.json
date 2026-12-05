@@ -1,0 +1,35 @@
+{
+ "popid": "POP-01026",
+ "name": "Coen Carr",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "SG / The Oaks",
+  "Neighborhood": "Uptown",
+  "OrginCity": "Alabama",
+  "BirthYear": "2026",
+  "ageAt2042": 16,
+  "Gender": "male",
+  "MaritalStatus": "youth",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00074",
+  "employerName": "Oakland Oaks",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 6 entries | ? → ? | Dominant:Personal,Neighborhood,Daily | Archetype:Drifter | Mods:a real fan | AsOf:c116]\nY2C51 — [Money] moved up in the world — the ledger says so\nY2C52 — [Civic] volunteered at Oakland Sound Archive (participated)\nY3C1 — [Civic Perception] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C1 — [Sports] turned the game off before the end and told nobody\nY3C5 — [Setback] Street sweeper: parking ticket.\nY3C8 — [Sports-Win] drove home from a good week with the window down\nY3C9 — [Sports-Win] drove home from a good week with the window down\nY3C10 — [Sports-Win] drove home from a good week with the window down\nY3C11 — [Life-Composure-Up-S] handled attention with practiced ease\nY3C11 — [Sports-Win] drove home from a good week with the window down\nY3C13 — [Sports-Win] let the week's wins carry dinner\nY3C14 — [Sports-Loss] went quiet at home after a bad week at work\nY3C14 — [ConnectionWithdrawn] had not really talked to Juliette Park in a while"
+ },
+ "page": [
+  {
+   "createdAt": "2026-08-31T18:19:35.300Z",
+   "type": "reflection",
+   "customId": "cp-POP-01026-c105-PRESS",
+   "content": "I’ve heard Dame Sarr’s been putting in work, but the Oaks’ preseason record isn’t where we want it to be. We’ve got to step it up.\n\n---\n\nCoach Shepard keeps telling us preseason is about finding our rhythm, not the wins. It's frustrating to start 0-3, but I can see guys putting in the work to turn it around."
+  }
+ ],
+ "readError": null
+}

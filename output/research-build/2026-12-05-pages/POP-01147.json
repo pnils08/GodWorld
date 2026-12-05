@@ -1,0 +1,35 @@
+{
+ "popid": "POP-01147",
+ "name": "Ruth Anyanwu",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Police Officer",
+  "Neighborhood": "Downtown",
+  "OrginCity": "",
+  "BirthYear": "2012",
+  "ageAt2042": 30,
+  "Gender": "female",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00024",
+  "employerName": "Oakland Police Department",
+  "CitizenBio": "Patrol officer on the East Oakland beat; coaches a youth track club on her off days.",
+  "LifeHistory": "Promoted to Tier 4 in Cycle 110. Patrol officer, Oakland Police Department.\nY3C7 — [Sports] the crack of a bat echoes from a nearby screen, drawing a small crowd of pedestrians to pause\nY3C7 — [Lifestyle] started a small project with no deadline and no reason\nY3C8 — [Neighborhood-Outabout-Up-S] heard the steady thump of a bassline from three cars down at the stoplight and nodded along\nY3C8 — [Personal-Warmth-Up-S] thought about an old friend on the walk home\nY3C8 — [Money] a windfall landed — $7100, banked\nY3C8 — [LifeEvent-Home-Down-S] An open house in East Oakland had a line out the door, and every person in it looked more ready than they felt.\nY3C9 — [Personal-Composure-Up-S] found a quiet minute at a lot mid-frame and let the week's noise settle\nY3C9 — [Sports-Fandom-Up-S] the city buzzes with energy after the A's third straight win, fans wearing green and gold everywhere.\nY3C9 — [Sports-Win] checked the Civis Systems Field livestream just to see if the grass had been laid down yet near a fenced build site\nY3C10 — [Media] disagreed with a Tribune column out loud to an empty kitchen near a lot mid-frame\nY3C10 — [Civic Perception-Composure-Up-S] braced for the sound of pile drivers and realized they had already started tuning it out\nY3C10 — [Background-Composure-Up-S] reorganized a closet and found something thought lost\nY3C11 — [Sports-Fandom-Up-S] bought a new A's jersey and the quiet satisfaction of finding a favorite song on the jukebox\nY3C11 — [Lifestyle-Openness-Up-S] walked a different street home just to see it\nY3C11 — [Daily-Family-Up-S] played a relative's voicemail twice before saving it again near a lot mid-frame\nY3C11 — [Civic Perception-Composure-Down-S] recognized the OARI van idling outside the corner store and knew better than to ask who they were waiting for\nY3C11 — [Relocation-Drive-Up-M] moved from East Oakland to Downtown — moving up from East Oakland\nY3C12 — [Daily-Family-Up-S] split the last of the coffee and the morning's plans with their partner\nY3C12 — [Daily-Warmth-Up-S] smelled something on the stove next door that belonged to childhood\nY3C14 — [Neighborhood-Sociability-Up-M] ran into Mason Ortega at Night Walk Records and ended up staying\nY3C14 — [Neighborhood-Composure-Down-S] ran the numbers on staying put another year\nY3C14 — [Sports-Fandom-Down-S] avoided the score all morning and got told anyway, twice"
+ },
+ "page": [
+  {
+   "createdAt": "2026-11-27T03:30:21.664Z",
+   "type": "reflection",
+   "customId": "cp-POP-01147-c117-night-thu",
+   "content": "Downtown at night is… quieter than people think. You get the occasional car, a bus hissing by, but mostly it's the hum of the streetlights and the low bass from somebody's apartment two blocks over. It's not the same as East Oakland. That was alive all night — music, voices, someone always outside. Here it's like the city holds its breath a little.\n\nI like it, though. It's easier to think. I walk home from the BART station and I can hear my own footsteps. That took getting used to. Tonight especially, after a long shift, that quiet feels like a reward. Like the city is finally clocking out too."
+  }
+ ],
+ "readError": null
+}

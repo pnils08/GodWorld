@@ -1,0 +1,47 @@
+{
+ "popid": "POP-00150",
+ "name": "Helena Morr",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "City Ombudsman",
+  "Neighborhood": "Jack London",
+  "OrginCity": "Oakland",
+  "BirthYear": "1994",
+  "ageAt2042": 48,
+  "Gender": "female",
+  "MaritalStatus": "divorced",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "2",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00017",
+  "employerName": "City of Oakland",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 9 entries | ? → ? | Dominant:Daily,Compressed,Public | Archetype:Drifter | AsOf:c115]\nY3C2 — [Neighborhood] navigated around a film crew blocking the sidewalk near the waterfront and rolled their eyes near a patio by the estuary\nY3C2 — [Sports] watched the bar go quiet by the eighth and settle the tab early\nY3C2 — [Personal] found a quiet minute at a bar patio and $MOOD\nY3C2 — [Neighborhood] stepped over a puddle reflecting the Tribune Tower neon and thought about taking a picture\nY3C3 — [Civic Perception] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C3 — [Civic Perception] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C4 — [Civic] managed communications for upcoming public announcements\nY3C4 — [Neighborhood] stepped over a puddle reflecting the Tribune Tower neon and thought about taking a picture\nY3C5 — [Neighborhood] noticed another new spot opening up in Jack London\nY3C5 — [Neighborhood] noticed the crowd gathering on the corner\nY3C6 — [Personal] found a quiet moment between obligations\nY3C6 — [Media] saved the Tribune clipping with their neighborhood in it — the good one\nY3C7 — [Neighborhood] noticed another new spot opening up in Jack London\nY3C7 — [Civic Perception] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C7 — [Daily] heard the commute horror stories secondhand and felt lucky, this once\nY3C9 — [CivicRole-Up-S] The owner of a Jack London gym said memberships filled before the sign went up.\nY3C10 — [Background-Outabout-Up-S] a mover's truck idles outside a newly renovated building\nY3C10 — [Neighborhood-Sociability-Up-S] a flyer for a seniors lunch program flutters on a community bulletin board near a bar patio\nY3C11 — [Daily-Family-Up-S] one of the kids asked a question at dinner that stopped the room\nY3C11 — [Personal-Composure-Up-S] found a quiet minute at a late-night counter and a sense of anticipation hangs in the air\nY3C12 — [Daily-Warmth-Up-S] smelled something on the stove next door that belonged to childhood\nY3C12 — [PrevEvening-Outabout-Up-S] a DJ spinning records at a packed bar in Jack London near a late-night counter\nY3C12 — [Background-Composure-Up-S] had a quiet moment at home\nY3C13 — [Media-Sociability-Down-S] recognized a name in the Tribune and decided against mentioning it to anyone\nY3C13 — [Neighborhood-Composure-Down-S] ran the numbers on staying put another year\nY3C14 — [Civic-Sociability-Up-S] coordinated logistics across city departments\nY3C14 — [Personal-Composure-Down-S] overheard a goodbye at the corner that sounded permanent, and carried it a block\nY3C14 — [Undocked-Audience] asked Manfred whether David Okonkwo was on the board and then pretended they were asking for a friend\nY3C14 — [Sports-Loss] argued with a stranger about the Oaks bench depth and ended up buying them a beer\nY3C14 — [Personal-Composure-Up-S] found a quiet minute at Third Street Late Kitchen and felt the season starting to turn\nY3C14 — [Neighborhood-Warmth-Up-M] stopped by Omar Amici's place and stayed longer than planned\nY3C14 — [Neighborhood-Openness-Up-M] asked Travis Golin how they would handle it, and listened\nY3C14 — [Bond] Travis Golin became a real friend, not just a colleague"
+ },
+ "page": [
+  {
+   "createdAt": "2026-10-23T22:00:30.869Z",
+   "type": "reflection",
+   "customId": "cp-POP-00150-c112-CONVO",
+   "content": "Omar, you know me—I don't sugarcoat anything. The coffee pot sounds like it's got more drama than the city council meetings I sit through. My week's been steady, just trying to carve out a few quiet minutes between everything.\nI get that, Omar. I watched another storefront flip over on the promenade just last week, and it felt like I blinked and the whole block changed. But you're not a ghost—you're one of the ones who's still here, paying attention. That counts for more than you think.\nMariela's got a good head on her shoulders. We can't stop the tide, but we sure can decide how we stand in it. I painted over graffiti with five neighbors I barely knew last month, and it felt like we were drawing a line that said we're still here."
+  },
+  {
+   "createdAt": "2026-11-02T19:18:03.839Z",
+   "type": "reflection",
+   "customId": "cp-POP-00150-c114-PRESS-mon-jjaeib",
+   "content": "I did move into a new place in Jack London. To be honest, it's been a big change for me and my kids since my divorce. I've been getting used to the new neighborhood, and it's been nice to see the community come together. I recently noticed a mover's truck idling outside a newly renovated building nearby, which made me think about how the area is evolving. I've also seen a flyer for a seniors lunch program near a bar patio, which suggests there's still a strong sense of community here."
+  },
+  {
+   "createdAt": "2026-12-04T19:17:21.164Z",
+   "type": "reflection",
+   "customId": "cp-POP-00150-c118-PRESS-fri-deepdn",
+   "content": "Celeste, I’m going to be straight with you—I wasn’t asking for a friend. I was asking because my job is to notice the seams in this city before they split. The board of the Port Authority has a lot of say in what happens on these waterfront blocks, and I’ve been watching a couple of developments slide through without much public airing.\n\nDavid Okonkwo is a name that carries weight in Oakland, and I wanted to know if he was in the room when certain decisions got made—particularly about the shipping slowdown and the rent pressure on small businesses down here. It’s not a gotcha thing. It’s just due diligence. I don’t like surprises, and I like even less when the people who live here get surprised by something that was decided two floors above them.\n\nSo no, not for a friend. For the record, and for the folks who don’t get a seat at that table."
+  }
+ ],
+ "readError": null
+}

@@ -1,0 +1,47 @@
+{
+ "popid": "POP-01093",
+ "name": "Marguerite Salcedo",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Managing Partner, Anchor Build",
+  "Neighborhood": "Piedmont Ave",
+  "OrginCity": "",
+  "BirthYear": "1988",
+  "ageAt2042": 54,
+  "Gender": "female",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "1",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00057",
+  "employerName": "Anchor Build",
+  "CitizenBio": "Structural engineer who runs Anchor Build's Bay Area practice from Jack London. Known for delivering waterfront work on schedule and for not suffering change orders.",
+  "LifeHistory": "[Compressed: 6 entries | ? → ? | Dominant:Maneuver-Climb,Daily,Intake | Archetype:Striver | Mods:driven,outgoing,steady,principled | AsOf:c117]\nY3C4 — [Civic Perception] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence near the hospital cafeteria\nY3C5 — [Personal] found a quiet minute at a coffee cart by the entrance and $MOOD\nY3C5 — [Neighborhood] watched the fog roll over the port cranes from their front window\nY3C6 — [Media] saved the Tribune clipping with their neighborhood in it — the good one near a calm sidewalk stretch\nY3C7 — [Neighborhood] walked through the alleyways behind Telegraph to avoid the weekend crowd\nY3C7 — [Daily] split the last of the coffee and the morning's plans with their partner near a coffee cart by the entrance\nY3C8 — [Undocked-Audience] the kids could say Eric Taveras before they could say the mayor's name\nY3C8 — [Daily-Warmth-Up-S] carried three boxes of canned goods from the pantry truck and felt it in their lower back\nY3C9 — [Sports-Win] caught the Oaks chatter at the gym and joined in like a regular\nY3C10 — [Neighborhood-Warmth-Up-S] picked out a gift at the boutique on the avenue for a friend\nY3C10 — [Personal-Warmth-Up-S] heard a kid explain something to a parent with total authority and grinned near a bench on the hospital grounds\nY3C11 — [Promotion] Promoted at Anchor Build (Tier 3 counted) after 9 years as a Managing Partner, Anchor Build.\nY3C11 — [Daily-Sociability-Up-S] drove the church van for the senior trip and listened to three hours of unfiltered neighborhood gossip\nY3C11 — [Personal-Composure-Up-S] realized they're becoming more like an older relative — and didn't mind\nY3C11 — [Daily-Composure-Up-S] closed their eyes during the choir solo and actually felt the tension leave their shoulders\nY3C11 — [QoL] noticed the morning rush of neighbors heading to work\nY3C12 — [Neighborhood-Sociability-Up-S] a flyer for a seniors lunch program flutters on a community bulletin board near a bench on the hospital grounds\nY3C12 — [Civic Perception-Outabout-Up-S] took the long way home just to check the Baylight fence line's progress\nY3C13 — [Daily-Family-Down-S] did not mention the good thing that happened to them that day\nY3C13 — [Neighborhood-Sociability-Down-S] set the table for one though their sister had said she might stop by near a bench on the hospital grounds\nY3C14 — [Neighborhood-Outabout-Down-S] grumbled about the neighborhood over coffee\nY3C14 — [Personal-Integrity-Up-S] kept a small promise to themselves nobody else knew about\nY3C14 — [Home] bought the place in Piedmont Ave — keys in hand, rent checks done\nY3C14 — [Heritage] the Salcedo line is founded — a home, a name, and the standing to keep both"
+ },
+ "page": [
+  {
+   "createdAt": "2026-09-19T17:30:33.460Z",
+   "type": "reflection",
+   "customId": "cp-POP-01093-c107-midday",
+   "content": "Sometimes, when the day’s weight piles up, I slip into Piedmont Pub. It’s not about the drinks—it’s the hum of conversation, the way the light filters through the windows, steady and grounding. I sit in the corner with a coffee, not talking to anyone, just letting the noise wash over me. It’s a rare moment to untangle the chaos in my head, to remind myself of what’s real outside the spreadsheets and deadlines. There’s something about the simplicity of it that feels like coming home, even if just for a little while."
+  },
+  {
+   "createdAt": "2026-11-09T19:19:45.842Z",
+   "type": "reflection",
+   "customId": "cp-POP-01093-c115-PRESS-mon-ljjkdk",
+   "content": "I've seen Vinnie Keane around Grand Lake a few times since he retired. He seems to be enjoying his post-baseball life, taking it easy, and spending time with family. I've noticed he's still got that same energy, just not on the field anymore. We haven't had a chance to really catch up, but it's clear he's savoring this new chapter."
+  },
+  {
+   "createdAt": "2026-11-16T19:15:32.323Z",
+   "type": "reflection",
+   "customId": "cp-POP-01093-c116-PRESS-mon-ifeokm",
+   "content": "Look, I run the numbers every day. Anchor Build is growing — 13.7%, 181 people on the payroll. That's real. But I'd be lying if I said I don't see the squeeze. My crews — the electricians, the laborers, the folks swinging hammers — they're the ones building these new units, and half of them can't afford to live in the buildings they're putting up. That's not a talking point, that's what I hear at the job site. I've got guys driving in from Antioch, from Stockton, because Jack London rent went up again. We're not pricing out strangers — we're pricing out the people who pour the concrete. And that keeps me up at night, because I've been in this business long enough to know you can't build a neighborhood on the backs of people who can't stay in it."
+  }
+ ],
+ "readError": null
+}

@@ -1,0 +1,93 @@
+{
+ "popid": "POP-00722",
+ "name": "Daniel Cloak",
+ "tier": "1",
+ "status": "Active",
+ "row": {
+  "RoleType": "Bakery Worker",
+  "Neighborhood": "West Oakland",
+  "OrginCity": "",
+  "BirthYear": "1986",
+  "ageAt2042": 56,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "1",
+  "ChildrenIds": [
+   "POP-00984"
+  ],
+  "childrenNames": [
+   "Jaylen Cloak"
+  ],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00076",
+  "employerName": "Port Grind",
+  "CitizenBio": "Works the counter and register at Community Bakery with flour on his apron, and the Tribune keeps coming back to him for the neighborhood's read on the news. Measured and patiently skeptical, he said of the Stabilization Fund that \"everyone's watching to see where it lands,\" and later that he was \"not sure yet how it's touching the ground here.\" A real Oaks fan, he watches games from the counter and was outside the arena after a preseason loss. He believes the Oaks are \"really making an effort to be part of the community,\" but keeps that apart from the scoreboard: \"Winning always makes things feel better, no question. But for me, that's a separate thing.\" What he wants to know is whether the Oaks \"will still be there after the season, when the cameras leave.\"",
+  "LifeHistory": "[Compressed: 9 entries | ? → ? | Dominant:Civic Perception,Daily,Compressed | Archetype:Connector | Mods:outgoing,steady,a real fan | AsOf:c116]\nY3C5 — [Civic Perception] took the long way home just to check the Baylight fence line's progress\nY3C5 — [Daily] found a forgotten photograph tucked in a book and sat with it a while\nY3C5 — [Media] disagreed with a Tribune column out loud to an empty kitchen\nY3C6 — [Daily] set up automatic transfers to the savings account and felt briefly like an adult\nY3C6 — [Daily] wrote half a letter to family, then decided to call instead near a campus quad\nY3C6 — [Media] Updated to Tier 2 — the city keeps saying the name (6 citations on record)\nY3C7 — [Daily] let the phone ring twice before answering so it wouldn't seem like they'd been waiting near a student cafe\nY3C7 — [Daily] wrote half a letter to family, then decided to call instead\nY3C7 — [PrevEvening] heard about Downtown First Friday Live Music over in Downtown last night\nY3C7 — [Personal] re-read an old journal page and didn't recognize the handwriting mood\nY3C7 — [Casino] the slip came back empty\nY3C7 — [Money] an unplanned $4500 week — savings took the hit\nY3C8 — [PrevEvening-Outabout-Down-S] adjusted today's plans after last night's gridlock\nY3C8 — [Neighborhood-Composure-Down-S] navigated around a film crew blocking the sidewalk near the waterfront and rolled their eyes near a campus quad\nY3C9 — [Neighborhood-Sociability-Up-S] a flyer for a seniors lunch program flutters on a community bulletin board\nY3C9 — [Bond] Talmon Lint became a real friend, not just a colleague\nY3C10 — [Civic Perception-Openness-Up-S] attended a community feedback session for the Fruitvale Transit Hub Phase II and actually felt heard\nY3C10 — [Media] saved the Tribune clipping with their neighborhood in it — the good one\nY3C11 — [Media] Updated to Tier 1 — the city keeps saying the name (9 citations on record)\nY3C12 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit\nY3C14 — [Neighborhood-Sociability-Up-M] had dinner with Jaylen Cloak at Foundry Climb & Cafe"
+ },
+ "page": [
+  {
+   "createdAt": "2026-08-13T23:18:34.145Z",
+   "type": "reflection",
+   "customId": "cp-POP-00722-c103-PRESS",
+   "content": "I think what feels off about Nightline Station is that it's usually not that quiet, and I'm wondering if the Tribune should ask if everything is okay over there.\n\n---\n\nI think what feels off about Nightline Station is that it's usually quiet, and I'm not sure why that is. The Tribune should ask why it's so quiet at Nightline Station, seems like something's missing.\n\n---\n\nI think what feels off about Nightline Station is that it's always supposed to be lively, but lately, it's been really quiet, and I'm not sure what's behind that. I think the Tribune should ask what's causing the change in atmosphere."
+  },
+  {
+   "createdAt": "2026-08-21T18:16:28.927Z",
+   "type": "reflection",
+   "customId": "cp-POP-00722-c104-PRESS",
+   "content": "I've heard folks at the bakery talking about that fund, but honestly, I just keep my head down and focus on my work. If the money's helping the neighborhood, that's good enough for me.\n\n---\n\nI've heard about the Stabilization Fund at the bakery - some folks say it's helping, but I still see empty storefronts on my way to work every morning."
+  },
+  {
+   "createdAt": "2026-09-03T18:15:39.187Z",
+   "type": "reflection",
+   "customId": "cp-POP-00722-c105-PRESS",
+   "content": "I've heard folks at the bakery talking about the Stabilization Fund like it's supposed to help, but honestly, I don't see much changing on my block yet. People still struggling same as before."
+  },
+  {
+   "createdAt": "2026-09-07T18:15:41.224Z",
+   "type": "reflection",
+   "customId": "cp-POP-00722-c106-PRESS",
+   "content": "I’ve heard folks talking about the Stabilization Fund at the bakery, but it’s hard to tell where the money’s really going—it feels like we’re waiting for something solid to show up in the neighborhood.\n\n---\n\nI feel like the Oaks team is trying to reach out to us, to the community, and it's good to see that. As someone who works in a bakery and lives in West Oakland, I think community engagement is important and I'm glad they're making an effort."
+  },
+  {
+   "createdAt": "2026-09-14T18:15:34.945Z",
+   "type": "reflection",
+   "customId": "cp-POP-00722-c107-PRESS",
+   "content": "I’ve heard folks talking about the funds coming in, but it’s hard to tell who’s really getting helped—it feels like whispers more than clear answers."
+  },
+  {
+   "createdAt": "2026-09-21T18:15:19.795Z",
+   "type": "reflection",
+   "customId": "cp-POP-00722-c108-PRESS",
+   "content": "I’ve heard folks talking about the Stabilization Fund at the bakery—some hopeful, some skeptical, but everyone’s watching to see where it lands."
+  },
+  {
+   "createdAt": "2026-09-28T18:15:29.021Z",
+   "type": "reflection",
+   "customId": "cp-POP-00722-c109-PRESS",
+   "content": "I’ve heard folks talking about the Stabilization Fund at the bakery, but honestly, I’m not sure yet how it’s touching the ground here. It feels like something big, but I’m waiting to see it in action.\n\n---\n\nI've seen the city trying to respond to the situation, but I'm not sure how it will all play out, it's got me and my neighbors talking about what it could mean for our community."
+  },
+  {
+   "createdAt": "2026-10-07T18:16:17.910Z",
+   "type": "reflection",
+   "customId": "cp-POP-00722-c110-PRESS",
+   "content": "I still feel that way about the Oaks, they're trying to reach out and be part of the community, and that's something positive. Even with the preseason loss to the Miami Heat, I believe their effort to connect with us is genuine and that's what matters to me.\n\n---\n\nI still feel that way about the Oaks, they're really making an effort to be part of the community and that's something positive. I've seen it with the preseason games, they're trying to reach out and it's great to see."
+  },
+  {
+   "createdAt": "2026-11-04T19:16:56.031Z",
+   "type": "reflection",
+   "customId": "cp-POP-00722-c114-PRESS-wed-mjoana",
+   "content": "Yeah, that's still how I feel. The Oaks trying to be part of the community is a positive step. I was at the community feedback session for the Fruitvale Transit Hub, and it felt like they were really listening. Maybe the Oaks can be like that too, you know, more involved locally."
+  },
+  {
+   "createdAt": "2026-11-26T19:16:26.013Z",
+   "type": "reflection",
+   "customId": "cp-POP-00722-c117-PRESS-thu-ighepp",
+   "content": "Talia, I appreciate you asking. Winning always makes things feel better, no question. But for me, that's a separate thing. Whether they win or lose on the court, what I'm watching is whether they show up here—not just at the big events downtown, but in the neighborhoods, at the community sessions, at the food pantry, at the little things that don't make the highlight reel.\n\nI've seen them make moves that feel genuine. I was at that Fruitvale Transit Hub meeting, and it felt like they were listening. That's what I'm holding onto. The wins are nice for the city, sure, but what matters to me is whether they're still here when the season's over and the cameras are gone. That's the part that'll make it real to folks like me."
+  }
+ ],
+ "readError": null
+}

@@ -1,0 +1,47 @@
+{
+ "popid": "POP-01057",
+ "name": "Nina Reyes",
+ "tier": "2",
+ "status": "Active",
+ "row": {
+  "RoleType": "actress",
+  "Neighborhood": "Fruitvale",
+  "OrginCity": "",
+  "BirthYear": "1986",
+  "ageAt2042": 56,
+  "Gender": "",
+  "MaritalStatus": "single",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00018",
+  "employerName": "Bay Tribune",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 4 entries | ? → ? | Dominant:Civic Perception,Neighborhood | Archetype:Drifter | AsOf:c115]\nY3C2 — [Personal] found a quiet minute at a vendor by the transit stop and $MOOD\nY3C4 — [Neighborhood] overheard a stranger asking about rents on a block nobody used to ask about\nY3C4 — [Neighborhood] navigated the stroller traffic on College Avenue and silently judged the parking jobs\nY3C4 — [Personal] found a quiet minute at a taqueria patio and counted what was going right for once\nY3C5 — [Personal] kept a small promise to themselves nobody else knew about\nY3C6 — [FirstFriday] enjoyed the art walk atmosphere\nY3C6 — [Neighborhood] grabbed coffee from the cart outside Kaiser Permanente Oakland before the morning rush hit\nY3C7 — [Neighborhood] dodged the running groups circling the lake and found a quiet bench near the pergola\nY3C8 — [Micro-Event-Composure-Up-S] realized the same seven meals had rotated for a month, and shrugged near the station plaza\nY3C8 — [Sports-Fandom-Up-S] the crack of a bat echoes from a nearby screen, drawing a small crowd of pedestrians to pause\nY3C8 — [Personal-Composure-Up-S] found a quiet minute at the station plaza and the muffled thump of a car stereo playing last summer's hit\nY3C9 — [Money] borrowed against tomorrow to keep the household afloat\nY3C10 — [Neighborhood-Outabout-Up-S] appreciated the neighborhood's cultural vibrancy\nY3C10 — [Personal-Composure-Down-S] overheard a goodbye at the corner that sounded permanent, and carried it a block near a market near the tracks\nY3C10 — [Personal-Openness-Up-S] remembered a teacher who'd said one thing that stuck\nY3C10 — [Neighborhood-Outabout-Up-S] felt a lift at Masa & Vine after the win\nY3C10 — [Personal-Openness-Up-S] re-read an old journal page and didn't recognize the handwriting mood\nY3C11 — [Neighborhood-Composure-Up-S] felt Fruitvale riding a genuine good stretch\nY3C11 — [Sports-Fandom-Up-S] stopped to watch the game replay on the bar tv, leaning against the counter\nY3C11 — [PrevEvening-Sociability-Up-S] heard Downtown was packed last night\nY3C12 — [Sports-Fandom-Up-S] bought a new A's jersey and a sense of anticipation hangs in the air\nY3C13 — [Career-Hired] Hired at Bay Tribune (Tier 2 counted)\nY3C13 — [Civic Perception-Openness-Up-S] attended a community feedback session for the Fruitvale Transit Hub Phase II and actually felt heard\nY3C13 — [PrevEvening-Outabout-Down-S] avoided Uptown after hearing about last night's crowds\nY3C13 — [Daily-Warmth-Up-S] found a forgotten photograph tucked in a book and sat with it a while near a vendor by the transit stop\nY3C13 — [Personal-Drive-Down-S] let someone else volunteer and studied the table until it was settled\nY3C14 — [PrevEvening-Composure-Down-S] noticed neighbors being more watchful today\nY3C14 — [Personal-Integrity-Down-S] put the cracked mug back on the shelf without pointing it out\nY3C14 — [Daily-Composure-Down-S] ignored the check engine light for another week because rent was due on Tuesday"
+ },
+ "page": [
+  {
+   "createdAt": "2026-09-01T18:16:14.355Z",
+   "type": "reflection",
+   "customId": "cp-POP-01057-c105-PRESS",
+   "content": "I heard they were making progress on the transit hub, but now it sounds like they're back to square one. That's Oakland for you - always planning, never doing."
+  },
+  {
+   "createdAt": "2026-10-09T18:15:36.614Z",
+   "type": "reflection",
+   "customId": "cp-POP-01057-c110-PRESS",
+   "content": "Honestly, I haven't really thought about Tara Ellison's rising fame and its impact on the Baylight District's arts and culture scene. I've been focused on my own life and the things that are happening in Fruitvale."
+  },
+  {
+   "createdAt": "2026-10-16T18:16:32.918Z",
+   "type": "reflection",
+   "customId": "cp-POP-01057-c111-PRESS",
+   "content": "To be honest, I haven't really thought about Tara Ellison's fame or what's happening over in Rockridge. I've just been focusing on my own life and things here in Fruitvale."
+  }
+ ],
+ "readError": null
+}

@@ -1,0 +1,51 @@
+{
+ "popid": "POP-00741",
+ "name": "Hector Navarro",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "HVAC Technician",
+  "Neighborhood": "Temescal",
+  "OrginCity": "Oakland",
+  "BirthYear": "1990",
+  "ageAt2042": 52,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "1",
+  "ChildrenIds": [
+   "POP-00975"
+  ],
+  "childrenNames": [
+   "Salma Navarro"
+  ],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00020",
+  "employerName": "Baylight Construction Authority",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 14 entries | ? → ? | Dominant:Neighborhood,Daily,Civic Perception | Archetype:Drifter | AsOf:c116]\nY3C5 — [Reputation] the bar went silent for UNDOCKED the way it used to for a late A's lead near a small gallery\nY3C5 — [Neighborhood] attended a small local gathering and stayed later than planned near a clinic waiting room\nY3C6 — [Civic Perception] took the long way home just to check the Baylight fence line's progress\nY3C6 — [Micro-Event] answered 'how's it going' the exact same way for the fifth time this week\nY3C7 — [Civic Perception] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C7 — [Work] drank the free cold brew in the company kitchen and felt completely disconnected from the neighborhood outside\nY3C7 — [Personal] remembered a teacher who'd said one thing that stuck\nY3C8 — [Civic Perception-Composure-Up-S] saw an Oakland Alternative Response Initiative team de-escalate a situation quietly on the corner\nY3C9 — [LifeEvent-Promotion-Up-S] A coworker at Baylight Construction Authority said the new hires keep getting pointed their way for answers.\nY3C9 — [Background-Drive-Up-S] finally fixed the thing that had been broken for months\nY3C9 — [Daily-Composure-Down-S] did rent math on the back of an envelope and sat back hard\nY3C9 — [Civic Perception-Composure-Up-S] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever. near a clinic waiting room\nY3C9 — [Personal-Openness-Up-S] remembered a teacher who'd said one thing that stuck\nY3C10 — [FirstFriday-Sociability-Up-S] felt the neighborhood's evening energy rise\nY3C10 — [Sports-Fandom-Up-S] the crack of a bat echoes from a nearby screen, drawing a small crowd of pedestrians to pause\nY3C10 — [Lifestyle-Openness-Up-S] started a small project with no deadline and no reason\nY3C10 — [Daily-Outabout-Up-S] felt energy from seasonal change\nY3C11 — [Lifestyle-Openness-Up-S] spent too long in a bookstore aisle they'd never stopped at\nY3C12 — [Personal-Drive-Up-S] noticed younger people asking them for advice now\nY3C12 — [Neighborhood-Sociability-Up-S] a flyer for a seniors lunch program flutters on a community bulletin board\nY3C13 — [Work-Outabout-Up-S] walked past the health center construction site, noting the steel beams rising faster than expected near a cafe near the clinics\nY3C13 — [Personal-Openness-Up-S] re-read an old journal page and didn't recognize the handwriting mood\nY3C13 — [Personal-Composure-Down-S] caught themselves narrating the day as if telling it to someone gone\nY3C13 — [Media-Sociability-Down-S] heard the recap of last night's game start up at the counter and took the coffee to go\nY3C13 — [LifeEvent-Home-Up-S] Walked the block in Temescal they would buy on, if they bought.\nY3C14 — [Daily-Fandom-Up-M] took Broderick Mitchell to the game and explained the infield fly rule twice\nY3C14 — [Media-Sociability-Up-S] read the Tribune's front page twice — once for the news, once to see who was in it\nY3C14 — [PrevEvening-Composure-Down-S] noticed neighbors being more watchful today\nY3C14 — [Personal-Composure-Up-S] found a quiet minute at Shafter Street Coffee and the muffled thump of a car stereo playing last summer's hit\nY3C14 — [Daily-Family-Up-M] walked Salma Navarro to school and waited at the gate until the bell\nY3C14 — [Bond] Chandni Kessler became a real friend, not just a colleague\nY3C14 — [TrustGuarded] had it out with Ingmar Jordan, and it did not settle\nY3C14 — [LifeEvent-Home-Up-S] A friend in Temescal who just bought said it was less impossible than it looked."
+ },
+ "page": [
+  {
+   "createdAt": "2026-08-02T22:00:39.173Z",
+   "type": "reflection",
+   "customId": "cp-POP-00741-c102-CONVO",
+   "content": "\"Broderick! Good to see you, man. I've been alright, keeping busy with work and checking out the local spots. Actually, just yesterday I was browsing the Temescal Alley shops—always something new to discover there.\"\n\"Yeah, I was there just the other day—ran into someone familiar, exchanged a few words. It’s a nice spot, peaceful. How about you? Still managing all that hustle at work?\"\n\"Nah, not as much these days—knees aren’t what they used to be. But I did take a moment to just sit and rest yesterday, no phone, no noise. Felt good. Speaking of slowing down, you hear about that new Creation Day dining thing? Local roots trend, seems like your kind of scene.\""
+  },
+  {
+   "createdAt": "2026-11-03T13:30:21.000Z",
+   "type": "reflection",
+   "customId": "cp-POP-00741-c114-morning-tue",
+   "content": "Chandni. We go back through the trade, her dispatches and my service calls — a decade of small talk at the supply house. But lately I catch myself wondering if we're actually friends or just two people who got used to being in the same room. She's good people, don't get me wrong, but I don't think she'd call me if her pipes burst at midnight. And I'm not sure I'd call her either. It's fine. Some people are just part of the scenery, and that's okay."
+  },
+  {
+   "createdAt": "2026-11-05T23:00:27.704Z",
+   "type": "reflection",
+   "customId": "cp-POP-00741-c114-CONVO-thu",
+   "content": "Hey Chandni. Good to see you. You still keeping that old van of yours running, or did you finally give in and get something new?\nHa, that's the truth. Sometimes I think the old ones are easier to deal with than all this new tech. You heading over to the supply house or just out and about?\nNah, I'll pass on that. I've had enough elevator adventures for one lifetime. But hey, if you're ever free for coffee at that place on Telegraph, let me know. It's been a while since we just sat down and talked."
+  }
+ ],
+ "readError": null
+}

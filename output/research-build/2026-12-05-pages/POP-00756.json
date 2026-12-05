@@ -1,0 +1,53 @@
+{
+ "popid": "POP-00756",
+ "name": "Ramon Solano",
+ "tier": "2",
+ "status": "Active",
+ "row": {
+  "RoleType": "Senior Pastor / Faith Leader",
+  "Neighborhood": "Fruitvale",
+  "OrginCity": "Oakland",
+  "BirthYear": "1976",
+  "ageAt2042": 66,
+  "Gender": "male",
+  "MaritalStatus": "single",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00028",
+  "employerName": "West Oakland Community Center",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 16 entries | ? → ? | Dominant:Daily,Personal,Sports | Archetype:Drifter | AsOf:c116]\nY3C6 — [Personal] the kids knew Walker's name before they knew the mayor's near Fruitvale BART area\nY3C6 — [Background] couldn't sleep for the wind rattling the window frame\nY3C7 — [Neighborhood] caught themselves bragging a little about the neighborhood lately\nY3C7 — [Daily] heard the block was turning over faster than it used to\nY3C7 — [Daily] closed their eyes during the choir solo and actually felt the tension leave their shoulders\nY3C8 — [Daily-Family-Up-S] one of the kids asked a question at dinner that stopped the room near the station plaza\nY3C8 — [Daily-Warmth-Up-S] smelled something on the stove next door that belonged to childhood\nY3C8 — [Neighborhood-Composure-Down-S] ran the numbers on staying put another year\nY3C8 — [Undocked-Audience] the bar went silent for UNDOCKED the way it used to for a late A's lead\nY3C9 — [Daily-Sociability-Up-S] stayed thirty minutes after the service just catching up in the parking lot\nY3C9 — [Personal-Integrity-Up-S] kept a small promise to themselves nobody else knew about\nY3C9 — [Neighborhood-Outabout-Down-S] walked through the alleyways behind Telegraph to avoid the weekend crowd\nY3C9 — [Work] badged into the Baylight office early and tried not to think about the protestors from last month\nY3C9 — [Money] the last debt cleared — the ledger finally reads clean\nY3C10 — [Civic Perception-Composure-Up-S] saw an Oakland Alternative Response Initiative team de-escalate a situation quietly on the corner\nY3C10 — [Civic Perception-Openness-Up-S] attended a community feedback session for the Fruitvale Transit Hub Phase II and actually felt heard\nY3C10 — [Bond] DeShawn Avery became a real friend, not just a colleague\nY3C11 — [Civic Perception-Openness-Up-S] attended a community feedback session for the Fruitvale Transit Hub Phase II and actually felt heard\nY3C11 — [Neighborhood-Outabout-Up-S] noticed the new streetlights went in before anyone had to ask\nY3C12 — [Sports-Fandom-Up-S] bought a new A's jersey and still riding the high from last night's win near the station plaza\nY3C13 — [Civic Perception-Openness-Down-S] walked past the renderings for the Temescal Community Health Center and decided it would never look like that\nY3C13 — [Neighborhood-Sociability-Down-S] stayed in the car until the lobby had emptied of familiar voices\nY3C14 — [Personal-Drive-Down-S] heard about the opening, thought about applying, and made dinner instead\nY3C14 — [Background-Drive-Up-S] finally fixed the thing that had been broken for months\nY3C14 — [Civic Perception-Openness-Up-S] attended a community feedback session for the Fruitvale Transit Hub Phase II and actually felt heard\nY3C14 — [Personal-Composure-Up-S] realized they're becoming more like an older relative — and didn't mind"
+ },
+ "page": [
+  {
+   "createdAt": "2026-09-02T18:16:56.030Z",
+   "type": "reflection",
+   "customId": "cp-POP-00756-c105-PRESS",
+   "content": "I've noticed that there seems to be a disconnect between what's being said about the initiative's progress and the concerns I'm hearing from people in my community about safety, it's something that's been on my mind lately.\n\n---\n\nI've heard that the Oakland Alternative Response Initiative is supposed to be making our community safer, but from what I see in my neighborhood, it's not entirely clear that's happening. As a faith leader, I want to believe that our city is working to make things better, but it's hard not to feel a little uncertain when you see things that don't seem to be adding up."
+  },
+  {
+   "createdAt": "2026-10-25T12:30:18.476Z",
+   "type": "reflection",
+   "customId": "cp-POP-00756-c112-morning",
+   "content": "I head to the bench by the community garden, the one under the old pepper tree. It's quiet there before the morning traffic picks up, and I can hear the sprinklers hissing on the lettuce beds. I don't pray right away, I just sit and let the soil smell settle me. That's where I can be Ramon, not Father, and let the day come to me instead of the other way around."
+  },
+  {
+   "createdAt": "2026-11-12T19:15:35.546Z",
+   "type": "reflection",
+   "customId": "cp-POP-00756-c115-PRESS-thu-achkff",
+   "content": "As the Senior Pastor of St. Esperanza Parish, I've seen firsthand how our church supports the Latino community in Fruitvale. We serve as a community center and a place of worship, with a focus on family. Our congregation is about 800 strong, and we've been a part of this neighborhood for 119 years. We provide various services and activities that cater to the needs of our community, and I'm proud to be a part of it."
+  },
+  {
+   "createdAt": "2026-11-19T19:15:34.610Z",
+   "type": "reflection",
+   "customId": "cp-POP-00756-c116-PRESS-thu-kkdhol",
+   "content": "I've heard that Adams Point United Methodist is involved with the Interfaith Council, and that they had a prayer breakfast that brought leaders together. As a faith leader myself, I appreciate efforts to build bridges between different communities."
+  }
+ ],
+ "readError": null
+}

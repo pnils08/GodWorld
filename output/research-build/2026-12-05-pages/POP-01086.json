@@ -1,0 +1,35 @@
+{
+ "popid": "POP-01086",
+ "name": "Bruce Turner",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Server",
+  "Neighborhood": "Dimond",
+  "OrginCity": "",
+  "BirthYear": "1994",
+  "ageAt2042": 48,
+  "Gender": "male",
+  "MaritalStatus": "single",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": null,
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "Arrived in Dimond with the Cycle 106 migration wave — one of the households that filled the neighborhood's empty streets. Migration wave: settled Dimond under the citizen floor. Cycle marked by heightened city movement. Playoff energy increased neighborhood activity. \nY3C3 — [Daily] caught a busker's tune on the corner and hummed it the rest of the walk\nY3C5 — [Background] rearranged the front room and kept walking in to look at it\nY3C6 — [Daily] wrote half a letter to family, then decided to call instead\nY3C6 — [Neighborhood] noticed another renovated Victorian on the block and calculated what the property taxes must be\nY3C6 — [Personal] loved the A's on principle and still cleared the night for UNDOCKED\nY3C7 — [Neighborhood] watched the ferry cut across the bay at sunset and felt lucky to live this close to the water\nY3C8 — [Daily-Composure-Up-S] felt a quiet tradeoff settle into place\nY3C8 — [Daily-Composure-Up-S] slipped into the back pew at Foothill Baptist Tabernacle just to sit somewhere air-conditioned and quiet\nY3C10 — [QoL] heard another neighbor was between jobs\nY3C10 — [Lifestyle-Openness-Up-S] walked a different street home just to see it\nY3C10 — [Sports-Fandom-Up-S] told the story of their first A's game again, and nobody minded\nY3C11 — [Daily-Warmth-Up-S] smelled something on the stove next door that belonged to childhood\nY3C11 — [Personal-Integrity-Up-S] said no to something and felt the shape of who they are in it\nY3C11 — [Sports-Fandom-Up-S] the city buzzes with energy after the A's third straight win, fans wearing green and gold everywhere. near the bakery\nY3C12 — [Neighborhood-Family-Up-S] paid cash at the old butcher on the strip out of habit\nY3C13 — [PrevEvening-Sociability-Up-S] heard Jack London was packed last night\nY3C13 — [Sports-Fandom-Up-S] watched the finish from a packed bar and walked home in a crowd that didn't want to disperse\nY3C13 — [Background-Outabout-Down-S] turned back halfway to the bus and unlocked the apartment door again\nY3C13 — [Neighborhood-Outabout-Down-S] complained about the neighborhood to anyone who'd listen\nY3C14 — [PrevEvening-Outabout-Up-S] heard Uptown was lively last night\nY3C14 — [Daily-Composure-Down-S] moved money between two accounts to cover a bill without anyone noticing\nY3C14 — [Neighborhood-Warmth-Up-M] checked in on Xavier Green at home and left a covered dish"
+ },
+ "page": [
+  {
+   "createdAt": "2026-11-06T19:20:48.200Z",
+   "type": "reflection",
+   "customId": "cp-POP-01086-c114-PRESS-fri-cpjeca",
+   "content": "I heard another neighbor was between jobs and it didn't really surprise me, to be honest. The neighborhood's been a bit subdued lately, with some storefronts looking quieter than usual. It's just one of those things you notice when you're around."
+  }
+ ],
+ "readError": null
+}

@@ -1,0 +1,35 @@
+{
+ "popid": "POP-00355",
+ "name": "Sammie Soft",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Community Organizer",
+  "Neighborhood": "West Oakland",
+  "OrginCity": "",
+  "BirthYear": "1973",
+  "ageAt2042": 69,
+  "Gender": "female",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "4",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00028",
+  "employerName": "West Oakland Community Center",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 11 entries | ? → ? | Dominant:Sports,Neighborhood,PrevEvening | Archetype:Caretaker | Mods:family-minded | AsOf:c116]\nY3C3 — [Daily] checked the housing market in Rockridge on their lunch break and realized they could actually afford it\nY3C5 — [PrevEvening] caught a conversation about comfort-TV marathon everyone's watching\nY3C5 — [Daily] carried three boxes of canned goods from the pantry truck and felt it in their lower back near a campus quad\nY3C5 — [Neighborhood] grabbed coffee from the cart outside Kaiser Permanente Oakland before the morning rush hit\nY3C5 — [Background] couldn't sleep for the wind rattling the window frame\nY3C6 — [Sports] heard the block erupt through an open window when the final out landed\nY3C7 — [LifeEvent-Promotion-Up-S] A colleague at West Oakland Community Center said the team runs smoother on their days.\nC111 — [Health] took time to recover from the flu\nY3C7 — [Undocked-Audience] practiced what they would say if the draw ever landed on them\nY3C7 — [PrevEvening] overheard coworkers talking about last night's scene\nY3C8 — [Neighborhood-Outabout-Up-S] overheard a stranger asking the way to a new shop on the block and pointed them right to it\nY3C8 — [Work] badged into the Baylight office early and tried not to think about the protestors from last month\nY3C10 — [Media] caught the recap of last night's game at the counter and stayed for the second retelling\nY3C10 — [FirstFriday-Sociability-Up-S] soaked in the community arts scene\nY3C11 — [Civic Perception-Composure-Down-S] recognized the OARI van idling outside the corner store and knew better than to ask who they were waiting for\nY3C11 — [Daily-Composure-Up-S] noticed patterns repeating—and chose not to comment\nY3C11 — [Micro-Event-Composure-Up-S] caught the coffee order coming out of their mouth before deciding to order it\nY3C11 — [Daily-Warmth-Up-S] carried three boxes of canned goods from the pantry truck and felt it in their lower back\nY3C12 — [Media] caught the recap of last night's game at the counter and stayed for the second retelling\nY3C12 — [Daily-Composure-Down-S] checked the front door lock three times after everyone else was asleep near a new-construction corner\nY3C13 — [Neighborhood-Outabout-Up-S] felt a lift at West Side Cafe after the win\nY3C14 — [Daily-Sociability-Down-S] left by the side aisle during the last hymn to miss the talk in the parking lot\nY3C14 — [Faith-Warmth-Up-S] joined the Easter observance at New Covenant Pentecostal Assembly\nY3C14 — [Work-Sociability-Up-S] knocked on doors up the block collecting signatures for the petition"
+ },
+ "page": [
+  {
+   "createdAt": "2026-12-03T19:15:35.766Z",
+   "type": "reflection",
+   "customId": "cp-POP-00355-c118-PRESS-thu-jcoigg",
+   "content": "Elliot, good to see you. I’ll be honest with you — I came to New Covenant on Easter first as a neighbor, then as a congregant, and somewhere in the middle of it all, as an organizer. But if I had to pick one hat, it was neighbor. My wife and I have been going there off and on for years, not every Sunday, but for the big days and when the community needs to gather.\n\nWhat I see that doesn’t make the news? It’s the little things. It’s the church basement being open on weekdays for folks who need a place to sit and cool off. It’s the deacons quietly making sure the older folks have rides to the pharmacy. It’s the youth group helping with the community garden behind the parking lot — nothing glamorous, but it keeps kids busy and gives them something to be proud of.\n\nAnd after Easter service, I noticed a few neighbors talking about the Tenant Defense Fund and the Stabilization Fund payouts — not in a meeting, just in the pews and the side aisle. That’s where the real organizing happens, Elliot. In the handshakes and the “you should apply for that” whispers. The church doesn’t make headlines for that, but it’s the glue.\n\nSo I guess my answer is: I came as all three, but the church is doing the quiet work that holds this neighborhood together. That’s what I see."
+  }
+ ],
+ "readError": null
+}

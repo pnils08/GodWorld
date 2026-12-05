@@ -1,0 +1,47 @@
+{
+ "popid": "POP-00236",
+ "name": "Ravi O'Connell",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Independent Bookstore Owner",
+  "Neighborhood": "Temescal",
+  "OrginCity": "",
+  "BirthYear": "1979",
+  "ageAt2042": 63,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "3",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "SELF_EMPLOYED",
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "Y2C48 — [CareerState] industry=service|employer=small|level=1|tenure=1|income=low|careerMod=0.92|lastT=0|skill=general:0.21,operations:0.03|bizId=SELF_EMPLOYED|Updated:c100\n[Compressed: 12 entries | ? → ? | Dominant:Civic Perception,PrevEvening,Lifestyle | Archetype:Striver | Mods:driven,outgoing,curious,steady,a real fan | AsOf:c115]\nY3C4 — [Neighborhood] compared rent notes with a neighbor over the fence in Temescal\nY3C4 — [Casino] the window paid — the week changed color\nY3C5 — [Civic Perception] heard someone at the cafe complain about the Baylight District noise and bit their tongue\nY3C5 — [Neighborhood] walked the perimeter of the Coliseum District Development and tried to picture what it would look like in five years\nY3C5 — [Sports] the chatter at the corner store turns to the A's recent win and the Oaks' pre-season frustrations\nY3C5 — [PrevEvening] joined the crowd at Temescal Holiday Market last night near a small gallery\nY3C6 — [Neighborhood] saw someone familiar at a pharmacy counter, exchanged a few words\nY3C6 — [Background] reorganized a closet and found something thought lost\nY3C6 — [Sports] the city buzzes with energy after the A's third straight win, fans wearing green and gold everywhere.\nY3C7 — [Neighborhood] a flyer for a seniors lunch program flutters on a community bulletin board\nY3C8 — [Career] had a routine period at work with no major changes\nY3C8 — [Daily-Warmth-Up-S] carried three boxes of canned goods from the pantry truck and felt it in their lower back\nY3C9 — [Civic Perception-Composure-Down-S] recognized the OARI van idling outside the corner store and knew better than to ask who they were waiting for\nY3C9 — [Neighborhood-Outabout-Down-S] walked through the alleyways behind Telegraph to avoid the weekend crowd\nY3C9 — [Sports-Win] argued with a stranger about the Oaks bullpen depth and ended up buying them a beer\nY3C10 — [Civic Perception-Composure-Up-S] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C10 — [Neighborhood-Outabout-Up-S] felt a lift at OakTown Social after the win\nY3C11 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit\nY3C11 — [Personal-Integrity-Up-S] kept a small promise to themselves nobody else knew about near a Temescal cafe\nY3C11 — [Lifestyle-Openness-Up-S] looked up how something works and came away more amazed, not less\nY3C12 — [PrevEvening-Composure-Down-S] stayed cautious after hearing last night felt tense near a cafe near the clinics\nY3C13 — [Neighborhood-Openness-Up-S] noticed three new pop-up restaurants on Telegraph and wondered how long any of them would last\nY3C13 — [Neighborhood-Sociability-Up-S] waited thirty minutes for a table at a brunch spot because the out-of-town friends insisted on it\nY3C14 — [Daily-Integrity-Up-S] showed up to set up the chairs in the fellowship hall because if they didn't do it, no one would\nY3C14 — [Work-Openness-Up-S] rearranged the front table around a book nobody had noticed in months\nY3C14 — [Daily-Drive-Up-M] stayed after school with Omar Cleo to finish the project due in the morning\nY3C14 — [Daily-Family-Up-M] played catch with Briar Soto until it got too dark to see the ball"
+ },
+ "page": [
+  {
+   "createdAt": "2026-07-22T23:43:55.425Z",
+   "type": "reflection",
+   "customId": "cp-POP-00236-c103-evening",
+   "content": "Danny and I, we’ve always been good, but things feel a little strained lately. Maybe it’s the pressure of the season, or maybe it’s something unspoken between us. I’ve noticed he’s been quieter when he stops by the shop, like he’s carrying something heavy he doesn’t want to share. I should ask him outright, but I hesitate—don’t want to pry if he’s not ready. Still, it nags at me, this distance that wasn’t there before."
+  },
+  {
+   "createdAt": "2026-09-25T02:30:22.705Z",
+   "type": "reflection",
+   "customId": "cp-POP-00236-c108-night",
+   "content": "This week, the block's had a strange hum to it—not bad, just... different. The scaffolding by the health center creaks in the wind like it's whispering secrets, and I swear I caught Danny walking past the shop twice without coming in. The market crowd’s been steady, but there’s a tension underneath, like everyone’s holding their breath for something. Maybe it’s the series coming up, or just the way Oakland feels when the seasons start to turn. Either way, I keep catching myself staring out the window, waiting for whatever’s next to show itself."
+  },
+  {
+   "createdAt": "2026-12-05T15:15:44.269Z",
+   "type": "reflection",
+   "customId": "cp-POP-00236-c118-PRESS-sat-jbnlgg",
+   "content": "Oh, the health center scaffolding. Yeah, that thing's been up since—what, March? April? It creaks something fierce when the wind kicks up off the bay. I've got a clear line of sight from the front window, right past the new arrivals table.\n\nHonestly, Ines, I haven't seen much that would make your editor's ears perk up. It's a health center. People go in, people come out. The hours are pretty regular—the early shift starts around seven-thirty, and the evening folks straggle in as late as six, six-thirty. But I'm not one to clock people's comings and goings like some neighborhood watch. That's not my business, and it shouldn't be yours either, unless there's something specific you're chasing.\n\nWhat I *have* noticed is that the sidewalk's been quieter since they put the scaffolding up. Fewer folks lingering, more folks walking with their heads down. That's what a construction eyesore does to a block. I've seen Danny Horn walk past twice without stopping in—that's unusual for him. He's a regular, always good for a ten-minute talk about the season or his kid's school project. Twice in one week without a wave? That's got me thinking, but it's got nothing to do with the health center.\n\nIf you're asking because something happened in there, you'd be better off talking to the staff. I run a bookstore. I see paperbacks, not patients."
+  }
+ ],
+ "readError": null
+}

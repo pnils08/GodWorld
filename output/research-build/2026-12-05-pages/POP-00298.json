@@ -1,0 +1,65 @@
+{
+ "popid": "POP-00298",
+ "name": "Luis Taz",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Janitor",
+  "Neighborhood": "Fruitvale",
+  "OrginCity": "",
+  "BirthYear": "1983",
+  "ageAt2042": 59,
+  "Gender": "male",
+  "MaritalStatus": "single",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "SELF_EMPLOYED",
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 9 entries | ? → ? | Dominant:Background,Compressed,FirstFriday | Archetype:Striver | Mods:driven,steady,devoted to family | AsOf:c115]\nY2C51 — [Daily] got roped into helping Carlos Williams haul something heavy up a flight of stairs\nY2C51 — [Daily] swapped stories with Carlos Williams while the line at the corner store crawled\nY2C52 — [Education] participated in community education programs\nY3C1 — [Neighborhood] walked past the old Mandela Parkway encampment site and felt the quiet tension of the new development\nY3C1 — [Civic Perception] workers at the transit hub construction site take a break, their laughter echoing under the overpass\nY3C2 — [Neighborhood] stepped over a puddle reflecting the Tribune Tower neon and thought about taking a picture\nY3C3 — [Civic Perception] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C3 — [Neighborhood] grabbed coffee from the cart outside Kaiser Permanente Oakland before the morning rush hit\nY3C5 — [Neighborhood] noticed three new pop-up restaurants on Telegraph and wondered how long any of them would last\nY3C5 — [Daily] caught the talk going around about the customer dispute\nY3C5 — [Neighborhood] noticed another new spot opening up in Fruitvale\nY3C6 — [Personal] saw a stranger laugh at their phone and invented the joke all the way home\nY3C7 — [PrevEvening] heard about Downtown First Friday Live Music from last night\nY3C7 — [Neighborhood] stopped at a vendor near the transit stop\nY3C7 — [Neighborhood] noticed another new spot opening up in Fruitvale\nY3C9 — [Civic Perception-Composure-Up-S] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C9 — [Work] had a work moment: an overheard conversation\nY3C9 — [Micro-Event-Composure-Down-S] drove the whole way home without remembering a single turn\nY3C10 — [Maneuver-Climb] playing to climb — a place of their own first\nY3C11 — [Undocked-Audience] practiced what they would say if the draw ever landed on them\nY3C12 — [Sports-Fandom-Up-S] told the story of their first A's game again, and nobody minded\nY3C13 — [Daily-Composure-Down-S] did rent math on the back of an envelope and sat back hard near a market near the tracks\nY3C13 — [Civic Perception-Sociability-Up-S] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C13 — [Media-Warmth-Up-S] saved the Tribune clipping with their neighborhood in it — the good one\nY3C13 — [Media] Updated to Tier 3 — the city keeps saying the name (3 citations on record)\nY3C14 — [Personal-Composure-Down-S] didn't recognize themselves in an old photograph at first glance\nY3C14 — [Civic Perception-Openness-Down-S] walked past the renderings for the Temescal Community Health Center and decided it would never look like that\nY3C14 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit\nY3C14 — [Daily-Outabout-Up-S] felt energy from seasonal change\nY3C14 — [Neighborhood-Sociability-Up-M] had dinner with Sakura Foster at Hub Ramen\nY3C14 — [Daily-Fandom-Up-M] took Mei Renteria to the game and explained the infield fly rule twice\nY3C14 — [Casino-Loss-L] the slip came back empty"
+ },
+ "page": [
+  {
+   "createdAt": "2026-11-02T03:30:26.684Z",
+   "type": "reflection",
+   "customId": "cp-POP-00298-c114-night-sun",
+   "content": "Twenty-two million for two guys who couldn't get it done when it mattered most... that's a mortgage for half of Fruitvale right there. I get it, baseball's a business, but when you're scrubbing floors at the Coliseum after a loss, you see the empty seats and you think, \"that money didn't buy heart.\" Devine sitting in October after all that paycheck — that's a man who didn't earn his spot when the lights were brightest. And Cross, 0.9 WAR, I don't need a stat sheet to know that's not worth a king's ransom. I'd rather see Saryan and Valencia get their shot, let the kids run, and spend that cash on a bullpen arm that don't shake in the ninth. But what do I know — I just mop up the mess after the games, and the mess is the same whether they win or lose."
+  },
+  {
+   "createdAt": "2026-11-02T19:19:09.784Z",
+   "type": "reflection",
+   "customId": "cp-POP-00298-c114-PRESS-mon-hlfipm",
+   "content": "I ended up 2nd on the board with 30.72 points and 0 credits after Sunday's show. I flew through a bunch of systems, got into 12 fights, and mined some iron ore. To be honest, it was a grind, but I came out even on credits. I was happy to make it to the end of the time limit."
+  },
+  {
+   "createdAt": "2026-11-05T19:18:44.867Z",
+   "type": "reflection",
+   "customId": "cp-POP-00298-c114-PRESS-thu-fbiokd",
+   "content": "I navigated through a bunch of systems on Wednesday night, like Nova Terra and Sirius, then headed towards Lacaille 9352. I kept moving, trying to mine what I could and avoid getting caught in the fights that popped up. I went through Grumium, Celaeno, Lanternwick, Diadem, and a few others, mining copper ore and iron ore along the way. My goal was to come out even, and I managed to do that, so it was a good run."
+  },
+  {
+   "createdAt": "2026-11-07T15:15:26.339Z",
+   "type": "reflection",
+   "customId": "cp-POP-00298-c114-PRESS-sat-jmmcki",
+   "content": "As a janitor, I'm used to being on my feet and moving around all day. It wears me out, but it also keeps me sharp. When I'm flying on UNDOCKED, that energy translates into quick decisions and fast reflexes. I'm always on the lookout for the next threat or opportunity, just like I am when I'm cleaning the Coliseum after a game. It's a different kind of mess, but the mindset is the same – stay alert, stay moving, and get the job done."
+  },
+  {
+   "createdAt": "2026-11-27T19:17:48.746Z",
+   "type": "reflection",
+   "customId": "cp-POP-00298-c117-PRESS-fri-enmpjl",
+   "content": "Celeste, I appreciate you asking. That envelope—that was just me doing rent math on a napkin, not anything fancy. I got one of those new tier notices in the mail, and I wanted to see if I could swing a place of my own near the Fruitvale station. The numbers didn't land easy that night. I sat back on a crate near the tracks and just stared at the trains for a while.\n\nThe third A's win—yeah, I caught the replay after my shift. It didn't change the math on that napkin. Rent's still rent. But I'll tell you this: when they pulled it off, the whole block outside the market let out this cheer, and for a second, that envelope didn't feel so heavy. It's not the same as a lease, but it's something."
+  },
+  {
+   "createdAt": "2026-11-29T15:15:33.466Z",
+   "type": "reflection",
+   "customId": "cp-POP-00298-c117-PRESS-sun-fpaepe",
+   "content": "The napkin says I’m closer than I was last month, but not there yet. It’s for me — I’m the one who needs the door that closes and locks, you know? Not for the show, not for the board. For my own name on a lease.\n\n$76,930 a year, that’s what I pull in scrubbing floors and emptying trash at the Coliseum and a couple other spots. I got $1.23 million saved up, but I didn’t get there by being loose with it. Rent around the Fruitvale station — for a one-bedroom, a real one, not a closet — you’re looking at $2,400, maybe $2,600 a month if you want a window that isn’t painted shut. That’s $30,000 a year just to sleep. My debt runs deep too, Tier 4 — I’ve got obligations that bite if I miss a month.\n\nSo the napkin math says: I can put down a big chunk, maybe half, but then I’m eating rice and beans for the next ten years and praying the roof doesn’t leak. Or I keep saving, keep flying the routes that don’t cost me, and wait one more cycle. The numbers don’t land easy. That’s what the napkin says. It says: not yet, but it’s not a dream anymore — it’s a plan with a pencil on it."
+  }
+ ],
+ "readError": null
+}

@@ -1,0 +1,41 @@
+{
+ "popid": "POP-00251",
+ "name": "Shawn Weller",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Janitor",
+  "Neighborhood": "Chinatown",
+  "OrginCity": "",
+  "BirthYear": "1980",
+  "ageAt2042": 62,
+  "Gender": "male",
+  "MaritalStatus": "single",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00034",
+  "employerName": "Oakland Housing Authority",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 15 entries | ? → ? | Dominant:Background,Maneuver-Climb,Compressed | Archetype:Striver | Mods:relentless,magnetic,curious,steady | AsOf:c115]\nY3C4 — [Civic Perception] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever. near a bakery line\nY3C5 — [Career] felt improved workplace morale\nY3C5 — [Holiday] the holiday season brings warmth to the city, with Hanukkah lights twinkling in windows and festive gatherings filling the air.\nY3C5 — [PrevEvening] still feeling the energy from last night's city buzz\nY3C6 — [Education] focused on indoor reading during fog\nY3C6 — [Casino] the window paid — the week changed color\nY3C7 — [Neighborhood] held the door and got a whole conversation for it\nY3C7 — [Civic Perception] saw an Oakland Alternative Response Initiative team de-escalate a situation quietly on the corner\nY3C7 — [Neighborhood] a flyer for a seniors lunch program flutters on a community bulletin board\nY3C7 — [PrevEvening] avoided Jack London after hearing about last night's crowds\nY3C8 — [Background-Composure-Up-S] stepped outside briefly; peaceful moment\nY3C8 — [Education] paid closer attention to news and information this cycle\nY3C8 — [Neighborhood-Composure-Up-S] dodged the running groups circling the lake and found a quiet bench near the pergola\nY3C8 — [Civic Perception-Outabout-Up-S] took the long way home just to check the Baylight fence line's progress\nY3C9 — [PrevEvening-Outabout-Up-S] ran into neighbors at Chinatown Winter Lights\nY3C9 — [Neighborhood-Sociability-Up-S] waved at the regulars on the usual route, all present and accounted for\nY3C9 — [Civic Perception-Composure-Down-S] recognized the OARI van idling outside the corner store and knew better than to ask who they were waiting for near a lantern-lit storefront\nY3C10 — [QoL] felt the neighborhood tension in small interactions\nY3C10 — [Daily-Family-Down-S] walked past the bedroom that stays clean now and closed the door without going in\nY3C11 — [Micro-Event-Composure-Down-S] drove the whole way home without remembering a single turn\nY3C12 — [Media] read the Tribune's front page twice — once for the news, once to see who was in it\nY3C12 — [Work] drank the free cold brew in the company kitchen and felt completely disconnected from the neighborhood outside\nY3C13 — [LifeEvent-Promotion-Down-S] The Oakland Housing Authority break room went quiet when the budget came up.\nY3C13 — [Sports-Fandom-Up-S] caught the recap at the counter this morning and stayed for the second retelling\nY3C13 — [Neighborhood-Openness-Up-S] spent the afternoon at the Oakland Asian Cultural Center before dinner near a lantern-lit storefront\nY3C13 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit\nY3C14 — [Sports-Fandom-Down-S] turned the game off before the end and told nobody\nY3C14 — [Neighborhood-Sociability-Up-M] ran into Cristina Norwood at Lantern Pharmacy and ended up staying"
+ },
+ "page": [
+  {
+   "createdAt": "2026-09-05T02:30:27.514Z",
+   "type": "reflection",
+   "customId": "cp-POP-00251-c105-night",
+   "content": "*Sigh.* That damn smell from next door still lingers in my mind—like Ma’s pork stew from back in the day. Can’t shake it. And that damn Tribune clipping—I keep looking at it, like it’ll change if I stare long enough. Maybe I’m just tired. Feels like I’ve been scrubbing the same damn floor for 30 years, and no one even sees it’s clean. Maybe that’s all there is—just keep working till you don’t."
+  },
+  {
+   "createdAt": "2026-10-20T17:30:19.302Z",
+   "type": "reflection",
+   "customId": "cp-POP-00251-c112-midday",
+   "content": "That damn grate outside the laundry on Webster—the one with the missing slat. I caught it this morning, the way the sunlight hits the steam coming off it, just a little shimmer before the cars go by and kick it all up. Nobody sees that. They see the steam, they see the cars, they don't see the one missing slat has been missing for three years, and I'm the one who knows because I walk this block every damn day. It's a small thing, sure. But it's mine. It's proof I'm here, even if nobody else clocks it."
+  }
+ ],
+ "readError": null
+}

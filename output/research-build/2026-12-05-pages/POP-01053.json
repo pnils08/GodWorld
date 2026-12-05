@@ -1,0 +1,53 @@
+{
+ "popid": "POP-01053",
+ "name": "Rosario Medina",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "CBA Compliance Monitor, Fruitvale Transit Hub",
+  "Neighborhood": "Fruitvale",
+  "OrginCity": "Oakland",
+  "BirthYear": "2001",
+  "ageAt2042": 41,
+  "Gender": "female",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "3",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00096",
+  "employerName": "Fruitvale Transit Hub Authority",
+  "CitizenBio": "Designated compliance monitor for the Fruitvale Transit Hub CBA — tracks whether local-hire commitments survive contact with contractor staffing preferences.",
+  "LifeHistory": "[Compressed: 20 entries | ? → ? | Dominant:Civic Perception,Money,Neighborhood | Archetype:Striver | Mods:driven | AsOf:c118]\nY3C9 — [Daily-Family-Up-S] cooked an old family recipe from memory, mostly getting it right\nY3C10 — [CivicRole-Up-L] Every storefront on the Fruitvale corridor had a hiring sign this week, and the merchants walked them the whole length to prove it.\nY3C10 — [Civic Perception-Openness-Up-S] a group gathers around a transit hub map, pointing and discussing the proposed changes\nY3C10 — [Neighborhood-Outabout-Up-S] caught themselves bragging a little about the neighborhood lately\nY3C10 — [Neighborhood-Outabout-Up-S] noticed the new streetlights went in before anyone had to ask\nY3C10 — [Sports-Win] picked a favorite Oak before the team had even settled its rotation\nY3C11 — [Daily-Composure-Up-S] woke up at 5 AM just to have thirty minutes of total silence before the house woke up near the station plaza\nY3C11 — [Sports-Fandom-Up-S] heard the block erupt through an open window when the final play landed\nY3C11 — [Bond] Imie Calero became a real friend, not just a colleague\nY3C12 — [Neighborhood-Sociability-Up-S] a flyer for a seniors lunch program flutters on a community bulletin board\nY3C12 — [Sports-Fandom-Up-S] memorized the starting rotation for the Oaks and tested themselves on the BART ride home\nY3C12 — [Civic Perception-Openness-Up-S] attended a community feedback session for the Fruitvale Transit Hub Phase II and actually felt heard\nY3C12 — [Civic Perception-Drive-Up-S] argued over dinner about which of the Baylight job postings were worth applying for\nY3C13 — [CivicRole-Up-S] Busy sidewalks in Fruitvale; a few business owners wanted them to see it.\nY3C13 — [Media-Sociability-Up-S] read the Tribune's front page twice — once for the news, once to see who was in it near the station plaza\nY3C14 — [CivicRole-Up-S] A kid in Fruitvale chalked the whole sidewalk and the adults stepped around it, smiling.\nY3C14 — [Daily-Drive-Up-M] ran drills with Vladimir Gonzalez at Fruitvale Summer Speed Series until the coach sent everyone home\nY3C14 — [Daily-Composure-Up-S] put half the paycheck toward the past-due notice and breathed easier\nY3C14 — [Daily-Family-Up-M] stood at the fence with Imie Calero for a Saturday game at Fruitvale Summer Speed Series\nY3C14 — [Personal-Warmth-Up-S] watched a couple argue quietly over groceries and rooted for them anyway"
+ },
+ "page": [
+  {
+   "createdAt": "2026-10-12T18:18:37.216Z",
+   "type": "reflection",
+   "customId": "cp-POP-01053-c111-PRESS",
+   "content": "I'm not really sure what you're referring to, I'm a CBA Compliance Monitor, not a pilot. I've been too busy enjoying the A's championship win and spending time with my family to think about anything else.\n\n---\n\nI'm not really sure what you're talking about. I'm a CBA Compliance Monitor, not a pilot.\n\n---\n\nI'm not really sure what you're talking about. I'm a CBA Compliance Monitor, not a pilot."
+  },
+  {
+   "createdAt": "2026-10-26T18:35:16.436Z",
+   "type": "reflection",
+   "customId": "cp-POP-01053-c113-PRESS",
+   "content": "I can't speak to the specifics of what's happening at 12th Street versus 19th — that's not where my desk is, and I haven't been out on that corridor. But the CBA work I do at Fruitvale is about the same thing: making sure the promises made when construction starts actually hold up for the people on the platform and the folks driving the trains. If the Baylight work is active, then the question is whether the protections are being enforced on the ground, not just on paper. I haven't seen anything from my end that suggests they're not, but I'd want to hear from the workers and riders on that line before I said it was holding."
+  },
+  {
+   "createdAt": "2026-11-16T19:17:48.384Z",
+   "type": "reflection",
+   "customId": "cp-POP-01053-c116-PRESS-mon-fcigpj",
+   "content": "I can tell you what I see from the platform at Fruitvale, and it's not the same picture downtown is painting. The riders I see every day are the ones who live here — the folks who need this hub to get to work, to get their kids to school, to get to the doctor. The Visioning phase being done doesn't change that; it just means we finally put names to what we already knew. Downtown shedding riders while we gain? That's not a mystery to me. That's a different population with different options. The people on my platform don't have the luxury of working from home or driving in when the weather's mild. They're here because this is the line that gets them where they need to go. The ledger can show numbers going up and down, but it can't show the woman with three bags of groceries who just made the transfer, or the kid with a backpack who's heading to a job training session at St. Esperanza. That's who's using this station. And that's who the city needs to keep in mind when they talk about what's working and what's not."
+  },
+  {
+   "createdAt": "2026-12-04T19:18:35.033Z",
+   "type": "reflection",
+   "customId": "cp-POP-01053-c118-PRESS-fri-ekbehk",
+   "content": "Ines, I appreciate you asking, because that's the exact question I sit with every day at my desk. The CBA protects the promises on paper: local hiring targets, first-source referrals, wage floors on the construction trades — the stuff that's supposed to keep a neighbor from being passed over for a crew that gets bussed in from somewhere else. For a household that's been here twenty years, it should mean your kid gets a real shot at an apprentice slot, and your rent doesn't get priced out by a project that's supposed to serve you.\n\nBut what it leaves open — and I'll be honest with you — is enforcement when the rubber meets the road. I can track the numbers, I can flag the discrepancies, but if a contractor finds a loophole in the referral list, or the city doesn't count the riders who actually live here, then the agreement is just ink. I haven't seen it fail yet on my watch, but I also haven't seen it fully tested. The protections are real, but they're only as strong as the people willing to hold them up — and that includes the community staying loud."
+  }
+ ],
+ "readError": null
+}

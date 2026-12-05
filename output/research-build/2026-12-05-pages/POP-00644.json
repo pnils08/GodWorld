@@ -1,0 +1,75 @@
+{
+ "popid": "POP-00644",
+ "name": "Rafael Pilgrim",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Server",
+  "Neighborhood": "Fruitvale",
+  "OrginCity": "",
+  "BirthYear": "2007",
+  "ageAt2042": 35,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "1",
+  "ChildrenIds": [
+   "POP-01016"
+  ],
+  "childrenNames": [
+   "Amina Pilgrim"
+  ],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "SELF_EMPLOYED",
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 10 entries | ? → ? | Dominant:Neighborhood,Compressed,Background | Archetype:Connector | Mods:outgoing | AsOf:c116]\nY3C3 — [Sports] the chatter at the corner store turns to the A's recent win and the Oaks' pre-season frustrations\nY3C3 — [Daily] felt the city's pace pulling them forward\nY3C3 — [Civic Perception] attended a community feedback session for the Fruitvale Transit Hub Phase II and actually felt heard\nY3C3 — [Personal] re-read an old journal page and didn't recognize the handwriting mood\nY3C5 — [Personal] found a quiet minute at a market near the tracks and counted what was going right for once\nY3C5 — [Neighborhood] grabbed coffee from the cart outside Kaiser Permanente Oakland before the morning rush hit\nY3C5 — [Lifestyle] started a small project with no deadline and no reason\nY3C6 — [Micro-Event] realized the same seven meals had rotated for a month, and shrugged\nY3C7 — [Neighborhood] dodged the running groups circling the lake and found a quiet bench near the pergola\nY3C7 — [Neighborhood] walked through the alleyways behind Telegraph to avoid the weekend crowd\nY3C7 — [Undocked-Audience] the block put UNDOCKED on and went quiet when the belt haul came up near a market near the tracks\nY3C8 — [Neighborhood-Composure-Up-S] heard the freight trains clanking near the Port and timed their breathing to the rhythm\nY3C10 — [Work] had a work moment: a customer who tipped in a story\nY3C11 — [Neighborhood-Outabout-Up-S] felt a lift at Platform Brunch after the win\nY3C11 — [Daily-Warmth-Up-S] found a forgotten photograph tucked in a book and sat with it a while\nY3C11 — [PrevEvening-Composure-Down-S] noticed neighbors being more watchful today\nY3C11 — [Background-Composure-Up-S] had a quiet moment at home\nY3C12 — [Neighborhood-Outabout-Up-S] enjoyed Fruitvale's community atmosphere\nY3C12 — [Neighborhood-Outabout-Up-S] caught themselves bragging a little about the neighborhood lately\nY3C12 — [Sports-Fandom-Up-S] watched the finish from a packed bar and walked home in a crowd that didn't want to disperse\nY3C13 — [Neighborhood-Sociability-Up-S] argued about the best tamale cart on International Boulevard and refused to back down\nY3C14 — [Civic Perception-Composure-Up-S] heard someone at the cafe complain about the Baylight District noise and bit their tongue\nY3C14 — [Civic Perception-Openness-Down-S] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C14 — [Neighborhood-Sociability-Up-M] sat on Sage Vienta's steps until the streetlights came on\nY3C14 — [Daily-Drive-Up-M] ran drills with Sage Vienta at Vinnie Keane Firehouse 29 West Oakland Baseball Academy until the coach sent everyone home"
+ },
+ "page": [
+  {
+   "createdAt": "2026-08-18T18:17:06.636Z",
+   "type": "reflection",
+   "customId": "cp-POP-00644-c103-PRESS",
+   "content": "It feels off that the Transit Hub Phase II hasn’t moved forward in so long—what’s holding up the visioning process? The Tribune should ask why there’s been no progress and who’s responsible for moving it forward.\n\n---\n\nI take the bus every day and they've had those 'coming soon' signs up for years now. Shouldn't someone be asking why the planning keeps stalling when we're the ones waiting in the rain for buses that don't come?\n\n---\n\nI'm not sure what to make of this Clarissa Dane's UNDOCKED episode, it just feels off, like something isn't being said, and I think the Tribune should ask what's really going on behind the scenes."
+  },
+  {
+   "createdAt": "2026-08-26T18:22:24.852Z",
+   "type": "reflection",
+   "customId": "cp-POP-00644-c104-PRESS",
+   "content": "I've seen how people around here are really into Clarissa Dane's performance, it's like they're all talking about it and it's bringing them together."
+  },
+  {
+   "createdAt": "2026-09-01T18:21:19.170Z",
+   "type": "reflection",
+   "customId": "cp-POP-00644-c105-PRESS",
+   "content": "I've seen how people around Fruitvale talk about Clarissa Dane, and it seems like her episode has really changed how they think of her, I'm not sure what to make of it myself but it's definitely a topic of conversation.\n\n---\n\nI feel like there's a lot of uncertainty in the air, and it's hard to know what's going to happen next. I've been talking to people around Fruitvale, and everyone seems to be waiting to see what happens. It's like we're all holding our breath, trying to make sense of things."
+  },
+  {
+   "createdAt": "2026-09-08T18:19:59.127Z",
+   "type": "reflection",
+   "customId": "cp-POP-00644-c106-PRESS",
+   "content": "I feel like the community is still trying to process everything that's happened, and as someone who serves people every day, I can see the impact it has on their lives.\n\n---\n\nI've seen how people around here in Fruitvale talk about Clarissa Dane's situation, and it seems like it's had a big impact on her lead, whatever that means for her."
+  },
+  {
+   "createdAt": "2026-09-14T18:19:47.905Z",
+   "type": "reflection",
+   "customId": "cp-POP-00644-c107-PRESS",
+   "content": "Man, Ellis throwing that shutout in New York? That's the kind of grit we need from our guys. Makes me think the A's might actually have a shot if they keep pitching like that when it counts.\n\n---\n\nI've seen people around Fruitvale trying to make sense of what's going on, and I feel like we're all just trying to understand the implications together.\n\n---\n\nI heard about John Ellis' shutout—nine innings, no runs. It’s got people here in Fruitvale buzzing, thinking the A’s might just have the pitching depth to go deep in the playoffs.\n\n---\n\nI've seen people around Fruitvale talking about Martin Richards's episode and how it's affecting the UNDOCKED leaderboard, it's like everyone's waiting to see what happens next."
+  },
+  {
+   "createdAt": "2026-09-25T18:17:53.562Z",
+   "type": "reflection",
+   "customId": "cp-POP-00644-c108-PRESS",
+   "content": "I've seen the community programs in Fruitvale really make a difference, and I appreciate the work of founders like Lucia Polito who are dedicated to helping our neighborhood thrive."
+  },
+  {
+   "createdAt": "2026-12-04T19:16:49.058Z",
+   "type": "reflection",
+   "customId": "cp-POP-00644-c118-PRESS-fri-jnfbbl",
+   "content": "Honestly? I wanted to say, \"You ever live next to the Fruitvale station at 6 a.m. when the bus brakes sound like a dying whale? Because I do, and I still don't complain when someone's kid throws a birthday party on a Tuesday night.\"\n\nBut I didn't say that. I just nodded and finished my coffee. Because that's what you do when you're trying to keep the peace — you let people have their little complaints, even if they've got no idea what real noise is. The Baylight District's a different kind of loud, sure, but it's not the same as a neighborhood that's been holding its breath for years waiting for a transit hub that still says \"coming soon.\" Some folks just need something to gripe about, and I figured they'd find it anywhere."
+  }
+ ],
+ "readError": null
+}

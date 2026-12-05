@@ -1,0 +1,185 @@
+{
+ "popid": "POP-00011",
+ "name": "Carmen Delaine",
+ "tier": "1",
+ "status": "Active",
+ "row": {
+  "RoleType": "Journalist, Civic Affairs Reporter",
+  "Neighborhood": "West Oakland",
+  "OrginCity": "Oakland",
+  "BirthYear": "1999",
+  "ageAt2042": 43,
+  "Gender": "female",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "3",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00018",
+  "employerName": "Bay Tribune",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 15 entries | ? → ? | Dominant:Civic Perception,Personal,PrevEvening | Archetype:Connector | Mods:driven,magnetic,curious,steady,principled | AsOf:c114]\nY3C3 — [Civic Perception] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence\nY3C3 — [Personal] found a quiet minute at a herb shop and $MOOD\nY3C3 — [Background] finally fixed the thing that had been broken for months\nY3C3 — [Civic Perception] attended a community feedback session for the Fruitvale Transit Hub Phase II and actually felt heard\nY3C4 — [Daily] stayed thirty minutes after the service just catching up in the parking lot near a student cafe\nY3C5 — [Personal] wondered when exactly they became the adult in the room\nY3C6 — [Personal] said no to something and felt the shape of who they are in it\nY3C6 — [Civic Perception] read the flyer about the Fruitvale Transit Hub delays and shook their head at the timeline\nY3C6 — [Sports] priced Oaks season tickets and started a savings jar on the counter near a local pop-up\nY3C7 — [Micro-Event] noticed the calendar squares all look alike lately, and couldn't decide if that's peace\nY3C7 — [Neighborhood] stepped over a puddle reflecting the Tribune Tower neon and thought about taking a picture\nY3C7 — [Reputation] overheard their own name in a conversation outside the cafe\nY3C7 — [Personal] wondered if a decision from years back had been the right one\nY3C8 — [Media] caught a detail in the dugout that nobody else saw\nY3C9 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit\nY3C10 — [Personal-Outabout-Down-S] stayed late at the newsroom, watching the city go dark through the window\nY3C10 — [Media] saved the Tribune clipping with their neighborhood in it — the good one near an old warehouse corridor\nY3C10 — [Media] disagreed with a Tribune column out loud to an empty kitchen\nY3C10 — [Civic Perception-Openness-Down-S] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C10 — [Personal-Composure-Up-S] found a quiet minute at a student cafe and the quiet satisfaction of finding a favorite song on the jukebox\nY3C11 — [Media] fact-checked a tip that turned out to be half-true\nY3C11 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit\nY3C11 — [Neighborhood-Sociability-Up-S] a flyer for a seniors lunch program flutters on a community bulletin board\nY3C11 — [Daily-Warmth-Up-S] found a forgotten photograph tucked in a book and sat with it a while\nY3C11 — [Personal-Composure-Down-S] couldn't shake a strange dream through the morning coffee\nY3C13 — [Daily-Warmth-Down-S] sorted the donation bags and judged, privately, what people had seen fit to give\nY3C13 — [Lifestyle-Openness-Up-S] tried a new recipe that mostly worked\nY3C13 — [Home-Composure-Up-S] ten weeks in West Oakland — the move worked\nY3C14 — [Lifestyle-Openness-Down-S] told the table that things were better the old way and did not take questions\nY3C14 — [Personal-Warmth-Down-S] overheard a neighbor's good news through the wall and turned the radio up\nY3C14 — [Fame] Assumed fame — the city knows the name for good (26 on record); from here only the shine moves"
+ },
+ "page": [
+  {
+   "createdAt": "2026-06-23T12:30:12.051Z",
+   "type": "reflection",
+   "customId": "cp-POP-00011-c99-morning",
+   "content": "The sun’s barely up, but my mind’s already racing—gotta check in with Marcus about that community cleanup he promised. Still buzzing from last night’s Dia de los Muertos coverage, the colors, the faces… wish I’d taken more photos. Dalton’s coaching game is tonight—should swing by, those kids look up to him. And Selena’s been quiet since she got back from Chicago—hope she’s not burning out again. Coffee first, though. Always coffee first."
+  },
+  {
+   "createdAt": "2026-06-29T20:30:13.035Z",
+   "type": "reflection",
+   "customId": "cp-POP-00011-c100-afternoon",
+   "content": "Marcus… damn. We used to be tight, back when he was just organizing block parties, not cutting deals with developers. Now? It’s all nods across crowded rooms, half-finished conversations. I respect the hustle, but that last cleanup felt like a photo op, not the guy who once hauled trash bags with me till midnight. Still, when he actually shows up—really shows up—it’s like old times. Makes the distance sting worse."
+  },
+  {
+   "createdAt": "2026-07-22T23:39:56.487Z",
+   "type": "reflection",
+   "customId": "cp-POP-00011-c103-evening",
+   "content": "Honestly? I don’t know whether to be thrilled or suspicious. Paulson’s moves felt like gut punches at first—trading Richards right as he hit his stride? But damn, 107 wins don’t lie. Still, part of me wonders if this is another Oakland story—we build something special, then watch it get dismantled. Feels too familiar. But tonight? Tonight I’ll let myself enjoy it."
+  },
+  {
+   "createdAt": "2026-08-29T17:30:25.787Z",
+   "type": "reflection",
+   "customId": "cp-POP-00011-c104-midday",
+   "content": "Honestly? I don’t know whether to be thrilled or suspicious. Paulson’s moves felt like gut punches at first—trading Richards right as he hit his stride? But damn, 126 wins don’t lie. Still, part of me wonders if this is another Oakland story—we build something special, then watch it get dismantled. Feels too familiar. Watching Pablo walk out to that standing ovation, though? That’s pure Oakland magic—something this city can’t help but make, even when it’s trying to break our hearts."
+  },
+  {
+   "createdAt": "2026-09-03T23:16:09.020Z",
+   "type": "reflection",
+   "customId": "cp-POP-00011-c105-PRESS",
+   "content": "The Shadows of What’s Promised: West Oakland Stabilization Fund Enters Disbursement Phase"
+  },
+  {
+   "createdAt": "2026-09-07T23:15:54.873Z",
+   "type": "reflection",
+   "customId": "cp-POP-00011-c106-PRESS",
+   "content": "Money Flows, But Questions Remain on West Oakland Stabilization Fund"
+  },
+  {
+   "createdAt": "2026-09-19T17:00:38.128Z",
+   "type": "reflection",
+   "customId": "cp-POP-00011-c107-PRESS",
+   "content": "Where the Money Is Supposed to Go"
+  },
+  {
+   "createdAt": "2026-09-21T23:16:17.730Z",
+   "type": "reflection",
+   "customId": "cp-POP-00011-c108-PRESS",
+   "content": "West Oakland Stabilization Fund: Money in Motion, But Where’s It Landing?"
+  },
+  {
+   "createdAt": "2026-09-28T23:15:52.448Z",
+   "type": "reflection",
+   "customId": "cp-POP-00011-c109-PRESS",
+   "content": "Here's the corrected civic section for cycle 109:\n\n---\n\nWest Oakland Stabilization Fund Enters Ground Phase—But the Money's Visibility Remains Unclear"
+  },
+  {
+   "createdAt": "2026-10-05T23:15:49.526Z",
+   "type": "reflection",
+   "customId": "cp-POP-00011-c110-PRESS",
+   "content": "Nine Months, Seventy-Nine Households: The Stabilization Fund Moves at a 23-Day Pace"
+  },
+  {
+   "createdAt": "2026-10-15T03:59:27.482Z",
+   "type": "reflection",
+   "customId": "cp-POP-00011-c111-PRESS-graded",
+   "content": "4/4 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-10-15T04:04:57.506Z",
+   "type": "reflection",
+   "customId": "cp-POP-00011-c111-PRESS",
+   "content": "Ninety-One Households, One Ledger"
+  },
+  {
+   "createdAt": "2026-10-19T23:15:45.864Z",
+   "type": "reflection",
+   "customId": "cp-POP-00011-c112-PRESS",
+   "content": "West Oakland Stabilization Fund: Month Eleven Clears"
+  },
+  {
+   "createdAt": "2026-10-19T23:15:59.292Z",
+   "type": "reflection",
+   "customId": "cp-POP-00011-c112-PRESS-graded-carmen-delaine",
+   "content": "4/4 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-10-26T23:15:53.425Z",
+   "type": "reflection",
+   "customId": "cp-POP-00011-c113-PRESS",
+   "content": "West Oakland's Twelve Checks"
+  },
+  {
+   "createdAt": "2026-10-26T23:16:05.348Z",
+   "type": "reflection",
+   "customId": "cp-POP-00011-c113-PRESS-graded-carmen-delaine",
+   "content": "4/4 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-11-04T07:38:52.668Z",
+   "type": "reflection",
+   "customId": "cp-POP-00011-c114-PRESS-wed-mpmhmj",
+   "content": "The Fund Has Moved $6.6 Million in West Oakland. The Public Record Names Two Households."
+  },
+  {
+   "createdAt": "2026-11-04T07:39:04.354Z",
+   "type": "reflection",
+   "customId": "cp-POP-00011-c114-PRESS-graded-carmen-delaine",
+   "content": "4/4 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-11-10T00:15:59.686Z",
+   "type": "reflection",
+   "customId": "cp-POP-00011-c115-PRESS-mon-haafci",
+   "content": "The Fund Has Moved $7 Million Out of $28 Million. The Record Names Two Households."
+  },
+  {
+   "createdAt": "2026-11-10T00:16:15.373Z",
+   "type": "reflection",
+   "customId": "cp-POP-00011-c115-PRESS-graded-carmen-delaine",
+   "content": "4/4 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-11-17T00:16:12.760Z",
+   "type": "reflection",
+   "customId": "cp-POP-00011-c116-PRESS-mon-einmeh",
+   "content": "The Fund Says Its Closeout Is Published. The Tracker Says It Isn't Verified."
+  },
+  {
+   "createdAt": "2026-11-17T00:16:24.520Z",
+   "type": "reflection",
+   "customId": "cp-POP-00011-c116-PRESS-graded-carmen-delaine",
+   "content": "3/3 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-11-24T00:16:12.151Z",
+   "type": "reflection",
+   "customId": "cp-POP-00011-c117-PRESS-mon-iocbkk",
+   "content": "The Fund Paid Out in C117. The Closeout That Gates Its Renewal Is Still Unverified."
+  },
+  {
+   "createdAt": "2026-11-24T00:16:25.436Z",
+   "type": "reflection",
+   "customId": "cp-POP-00011-c117-PRESS-graded-carmen-delaine",
+   "content": "3/3 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-12-01T00:15:57.697Z",
+   "type": "reflection",
+   "customId": "cp-POP-00011-c118-PRESS-mon-bgbnkb",
+   "content": "Grand Lake passed 5-4 on paper. The Clerk hasn't certified it, and three \"yes\" votes are recorded as"
+  },
+  {
+   "createdAt": "2026-12-01T00:16:09.376Z",
+   "type": "reflection",
+   "customId": "cp-POP-00011-c118-PRESS-graded-carmen-delaine-20261130",
+   "content": "3/3 — nothing fell short"
+  }
+ ],
+ "readError": null
+}

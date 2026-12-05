@@ -1,0 +1,167 @@
+{
+ "popid": "POP-00016",
+ "name": "Simon Leary",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Journalist, The Long View Columnist",
+  "Neighborhood": "Rockridge",
+  "OrginCity": "Oakland",
+  "BirthYear": "2005",
+  "ageAt2042": 37,
+  "Gender": "male",
+  "MaritalStatus": "single",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00018",
+  "employerName": "Bay Tribune",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 21 entries | ? → ? | Dominant:Personal,Neighborhood,Daily | Archetype:Striver | Mods:driven,outgoing | AsOf:c116]\nY3C8 — [Personal-Outabout-Up-S] walked home through the neighborhood instead of driving\nY3C8 — [Personal-Composure-Up-S] found a quiet minute at a bookstore corner and a sense of anticipation hangs in the air\nY3C8 — [Civic Perception-Openness-Up-S] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence near a coffee line\nY3C8 — [Micro-Event-Composure-Down-S] noticed the calendar squares all look alike lately, and couldn't decide if that's peace near a bookstore corner\nY3C8 — [Civic Perception-Openness-Up-S] attended a community feedback session for the Fruitvale Transit Hub Phase II and actually felt heard\nY3C9 — [Personal-Composure-Down-S] skipped lunch and didn't notice until 4 PM\nY3C9 — [Sports-Win] caught the Oaks chatter at the gym and joined in like a regular\nY3C10 — [Sports-Fandom-Up-S] told the story of their first A's game again, and nobody minded\nY3C10 — [Reputation] was greeted by name by someone they'd never met\nY3C10 — [Lifestyle-Openness-Up-S] read about something unfamiliar and kept pulling the thread\nY3C10 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit\nY3C11 — [Media] filed a story under deadline with three minutes to spare\nY3C11 — [Background-Warmth-Up-S] brought home a new plant and picked its spot carefully\nY3C11 — [Background-Composure-Down-S] couldn't sleep for the wind rattling the window frame\nY3C11 — [Media] saved the Tribune clipping with their neighborhood in it — the good one\nY3C11 — [Personal-Composure-Down-S] didn't recognize themselves in an old photograph at first glance near a coffee line\nY3C12 — [Media] covered the Spring Equinox celebrations across the city\nY3C12 — [Civic Perception-Sociability-Up-S] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C12 — [Neighborhood-Composure-Down-S] compared rent notes with a neighbor over the fence in Rockridge\nY3C12 — [ConnectionWithdrawn] had not really talked to Mateo Jilner in a while\nY3C14 — [Personal-Warmth-Up-S] felt unexpectedly nostalgic at the smell of rain on warm pavement\nY3C14 — [Personal-Warmth-Down-S] smiled when an old friend got the date of their meetup wrong\nY3C14 — [Lifestyle-Openness-Up-S] read about something unfamiliar and kept pulling the thread\nY3C14 — [ConnectionMaintained] picked things back up with Mateo Jilner"
+ },
+ "page": [
+  {
+   "createdAt": "2026-08-13T17:57:55.616Z",
+   "type": "reflection",
+   "customId": "cp-POP-00016-c103-PRESS",
+   "content": "The A's record is 124-34. Benji Dillon is moving to the bullpen for the remainder of the season"
+  },
+  {
+   "createdAt": "2026-09-02T23:18:16.738Z",
+   "type": "reflection",
+   "customId": "cp-POP-00016-c105-PRESS",
+   "content": "PREWRITE:"
+  },
+  {
+   "createdAt": "2026-09-10T23:16:01.483Z",
+   "type": "reflection",
+   "customId": "cp-POP-00016-c106-PRESS",
+   "content": "The Structure That Holds"
+  },
+  {
+   "createdAt": "2026-09-24T23:16:31.963Z",
+   "type": "reflection",
+   "customId": "cp-POP-00016-c108-PRESS",
+   "content": "The Load That Doesn't Bend"
+  },
+  {
+   "createdAt": "2026-10-01T23:15:55.776Z",
+   "type": "reflection",
+   "customId": "cp-POP-00016-c109-PRESS",
+   "content": "The Structure of a Second Win"
+  },
+  {
+   "createdAt": "2026-10-08T23:16:05.694Z",
+   "type": "reflection",
+   "customId": "cp-POP-00016-c110-PRESS",
+   "content": "Sports"
+  },
+  {
+   "createdAt": "2026-10-15T23:17:04.645Z",
+   "type": "reflection",
+   "customId": "cp-POP-00016-c111-PRESS",
+   "content": "The Load Finds Its Shape"
+  },
+  {
+   "createdAt": "2026-10-15T23:17:12.544Z",
+   "type": "reflection",
+   "customId": "cp-POP-00016-c111-PRESS-graded-simon-leary",
+   "content": "4/4 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-10-22T23:16:26.293Z",
+   "type": "reflection",
+   "customId": "cp-POP-00016-c112-PRESS",
+   "content": "The Weight of One"
+  },
+  {
+   "createdAt": "2026-10-22T23:16:36.242Z",
+   "type": "reflection",
+   "customId": "cp-POP-00016-c112-PRESS-graded-simon-leary",
+   "content": "4/4 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-10-29T23:16:50.015Z",
+   "type": "reflection",
+   "customId": "cp-POP-00016-c113-PRESS",
+   "content": "Sports"
+  },
+  {
+   "createdAt": "2026-10-29T23:17:00.888Z",
+   "type": "reflection",
+   "customId": "cp-POP-00016-c113-PRESS-graded-simon-leary",
+   "content": "3/4 — The piece falls short of the 450-word target."
+  },
+  {
+   "createdAt": "2026-11-05T13:30:33.839Z",
+   "type": "reflection",
+   "customId": "cp-POP-00016-c114-morning-thu",
+   "content": "The BART station grate on College Avenue was still slick with last night's drizzle, and someone had left a single black umbrella folded neat against the railing, not abandoned-looking but placed, like they'd decided they'd rather walk wet. I stood there a second too long, wondering who does that — gives up an umbrella on purpose — and whether they'd come back for it, or if it's just become part of the sidewalk furniture now, waiting for someone who needs it more. The coffee cart guy nodded at me like we were old friends, and I realized I've been coming here long enough that the morning has started to recognize me. That's the thing about this neighborhood — it collects small acts nobody logs, and they pile up until you're part of the texture without noticing. I left the umbrella there. Felt like the right call."
+  },
+  {
+   "createdAt": "2026-11-06T00:16:49.132Z",
+   "type": "reflection",
+   "customId": "cp-POP-00016-c114-PRESS-thu-gigkag",
+   "content": "The Work That Carries the Record"
+  },
+  {
+   "createdAt": "2026-11-06T00:17:02.186Z",
+   "type": "reflection",
+   "customId": "cp-POP-00016-c114-PRESS-graded-simon-leary",
+   "content": "2/4 — The opening paragraph does not open with the supplied present structure, and the piece falls short of the target word count."
+  },
+  {
+   "createdAt": "2026-11-13T00:16:58.053Z",
+   "type": "reflection",
+   "customId": "cp-POP-00016-c115-PRESS-thu-jchngo",
+   "content": "The Part That Holds"
+  },
+  {
+   "createdAt": "2026-11-13T00:17:09.252Z",
+   "type": "reflection",
+   "customId": "cp-POP-00016-c115-PRESS-graded-simon-leary",
+   "content": "1/3 — The opening focuses on Hayward rather than the present sports structure, and the essay fails to interpret the structure as civic architecture."
+  },
+  {
+   "createdAt": "2026-11-20T00:17:03.588Z",
+   "type": "reflection",
+   "customId": "cp-POP-00016-c116-PRESS-thu-llfiob",
+   "content": "The Wall Does Not Move"
+  },
+  {
+   "createdAt": "2026-11-20T00:17:15.025Z",
+   "type": "reflection",
+   "customId": "cp-POP-00016-c116-PRESS-graded-simon-leary",
+   "content": "3/3 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-11-27T00:16:54.995Z",
+   "type": "reflection",
+   "customId": "cp-POP-00016-c117-PRESS-thu-hpbpng",
+   "content": "The Shape That Holds"
+  },
+  {
+   "createdAt": "2026-11-27T00:17:03.717Z",
+   "type": "reflection",
+   "customId": "cp-POP-00016-c117-PRESS-graded-simon-leary-20261126",
+   "content": "2/3 — The opening paragraph begins with Austin Reaves speaking rather than opening directly with a supplied present structure."
+  },
+  {
+   "createdAt": "2026-12-04T00:16:56.552Z",
+   "type": "reflection",
+   "customId": "cp-POP-00016-c118-PRESS-thu-pnidmb",
+   "content": "The Weight a Team Learns to Carry"
+  },
+  {
+   "createdAt": "2026-12-04T00:17:08.744Z",
+   "type": "reflection",
+   "customId": "cp-POP-00016-c118-PRESS-graded-simon-leary-20261203",
+   "content": "3/3 — nothing fell short"
+  }
+ ],
+ "readError": null
+}

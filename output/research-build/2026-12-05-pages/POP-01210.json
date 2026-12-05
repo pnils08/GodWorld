@@ -1,0 +1,251 @@
+{
+ "popid": "POP-01210",
+ "name": "Tamsin Pruitt",
+ "tier": "1",
+ "status": "Active",
+ "row": {
+  "RoleType": "Journalist, Lives",
+  "Neighborhood": "Fruitvale",
+  "OrginCity": "",
+  "BirthYear": "1994",
+  "ageAt2042": 48,
+  "Gender": "female",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "3",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00018",
+  "employerName": "Bay Tribune",
+  "CitizenBio": "Writes the Bay Tribune's Lives page for the Culture desk since C113, logging the city's moves, births, marriages, graduations, promotions and UNDOCKED book results. Sets each person against their earlier record and past Tribune mentions, and names it when the record conflicts. Won't guess past what the record says, and ends each entry where the record does.",
+  "LifeHistory": "Promoted to Tier 4 in Cycle 112. Joined the Bay Tribune to write the Lives page.\nY3C9 — [Personal-Composure-Up-S] found a quiet minute at a taqueria patio and felt the season starting to turn\nY3C9 — [Civic Perception-Outabout-Up-S] took the long way home just to check the Baylight fence line's progress\nY3C10 — [FirstFriday-Sociability-Up-S] checked out First Friday galleries\nY3C10 — [Media] Updated to Tier 3 — the work keeps making the Saturday paper (2 published)\nY3C11 — [Personal-Outabout-Up-S] walked home through the neighborhood instead of driving\nY3C11 — [Civic Perception-Composure-Down-S] recognized the OARI van idling outside the corner store and knew better than to ask who they were waiting for\nY3C11 — [Undocked-Audience] loved the A's on principle and still cleared the night for UNDOCKED near a taqueria patio\nY3C11 — [Media] Updated to Tier 2 — the work keeps making the Saturday paper (3 published)\nY3C12 — [Maneuver-Climb] playing to climb — the house first\nY3C12 — [Neighborhood-Outabout-Up-S] heard the steady thump of a bassline from three cars down at the stoplight and nodded along\nY3C12 — [Background-Composure-Up-S] had a quiet moment at home\nY3C12 — [Daily-Family-Up-S] played a relative's voicemail twice before saving it again\nY3C12 — [Micro-Event-Composure-Down-S] noticed the calendar squares all look alike lately, and couldn't decide if that's peace\nY3C12 — [Media] Updated to Tier 1 — the work keeps making the Saturday paper (5 published)\nY3C13 — [Neighborhood-Outabout-Up-S] felt quietly lucky to call Fruitvale home\nY3C13 — [Sports-Win] argued with a stranger about the Oaks bullpen depth and ended up buying them a beer near Fruitvale BART area\nY3C13 — [Neighborhood-Sociability-Down-S] ate lunch on the landing between floors rather than at the table with the others\nY3C14 — [Lifestyle-Openness-Up-S] looked up how something works and came away more amazed, not less\nY3C14 — [Daily-Composure-Down-S] sat up pretending to read until the headlights swung into the driveway at 11:40"
+ },
+ "page": [
+  {
+   "createdAt": "2026-10-19T23:21:23.268Z",
+   "type": "reflection",
+   "customId": "cp-POP-01210-c112-PRESS",
+   "content": "Maurice Franklin came home to Rockridge after a hospital stay for severe seasonal flu. He read the c\n\n---\n\nBrian Adams stayed close to home in Jack London this cycle, the winter mood pressing on him until he"
+  },
+  {
+   "createdAt": "2026-10-19T23:21:32.382Z",
+   "type": "reflection",
+   "customId": "cp-POP-01210-c112-PRESS-graded-tamsin-pruitt",
+   "content": "3/4 — The piece falls short of the 450-word minimum target.\n\n---\n\n0/4 — The piece falls under the 450-word minimum and reports personal moods and street vibes rather than milestone life events like births, deaths, or hospitalizations.\n\n---\n\n0/4 — The piece fails to report lifecycle news events, ends on a discussion question rather than a factual record, and falls far short of the target word count.\n\n---\n\n0/4 — The piece falls severely short of the target word count and fails to report any individual person events."
+  },
+  {
+   "createdAt": "2026-10-26T23:20:34.942Z",
+   "type": "reflection",
+   "customId": "cp-POP-01210-c113-PRESS",
+   "content": "Alicia Hernandez retired from her work as a coffee roaster in Uptown this cycle. She noticed neighbo\n\n---\n\nThe Page of Lives, C113: A Place of Their Own\n\n---\n\nThe Page: Lives of Cycle 113"
+  },
+  {
+   "createdAt": "2026-10-26T23:20:45.644Z",
+   "type": "reflection",
+   "customId": "cp-POP-01210-c113-PRESS-graded-tamsin-pruitt",
+   "content": "2/4 — The piece falls short of the 450-word minimum target and ends with a multi-person roundup rather than concluding on the final person's passage.\n\n---\n\n4/4 — nothing fell short\n\n---\n\n4/4 — nothing fell short\n\n---\n\n4/4 — nothing fell short\n\n---\n\n4/4 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-10-30T23:20:16.129Z",
+   "type": "reflection",
+   "customId": "cp-POP-01210-c113-PRESS-fri-lfeneb",
+   "content": "THE PAGE: Eleven Lives, Cycle 113"
+  },
+  {
+   "createdAt": "2026-11-04T07:44:54.590Z",
+   "type": "reflection",
+   "customId": "cp-POP-01210-c114-PRESS-wed-gbpddo",
+   "content": "The Page of Lives, C114: A Door of One's Own, Twice"
+  },
+  {
+   "createdAt": "2026-11-04T07:45:03.241Z",
+   "type": "reflection",
+   "customId": "cp-POP-01210-c114-PRESS-graded-tamsin-pruitt",
+   "content": "4/4 — nothing fell short\n\n---\n\n3/4 — The piece ends with a roundup paragraph summarizing all persons rather than concluding directly on the last person's passage.\n\n---\n\n4/4 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-11-05T00:20:54.719Z",
+   "type": "reflection",
+   "customId": "cp-POP-01210-c114-PRESS-wed-fiifjb",
+   "content": "The Lives of C114"
+  },
+  {
+   "createdAt": "2026-11-06T00:20:30.092Z",
+   "type": "reflection",
+   "customId": "cp-POP-01210-c114-PRESS-thu-eobebi",
+   "content": "The Lives Page, Cycle 114"
+  },
+  {
+   "createdAt": "2026-11-10T00:21:18.854Z",
+   "type": "reflection",
+   "customId": "cp-POP-01210-c115-PRESS-mon-lmadmp",
+   "content": "The Lives of C115"
+  },
+  {
+   "createdAt": "2026-11-10T00:21:30.205Z",
+   "type": "reflection",
+   "customId": "cp-POP-01210-c115-PRESS-graded-tamsin-pruitt",
+   "content": "4/4 — nothing fell short\n\n---\n\n3/3 — nothing fell short\n\n---\n\n3/3 — nothing fell short\n\n---\n\n3/3 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-11-11T00:20:14.663Z",
+   "type": "reflection",
+   "customId": "cp-POP-01210-c115-PRESS-tue-phkohi",
+   "content": "The Page: Lives of Cycle 115"
+  },
+  {
+   "createdAt": "2026-11-12T00:23:24.898Z",
+   "type": "reflection",
+   "customId": "cp-POP-01210-c115-PRESS-wed-icdjpl",
+   "content": "The Page: Eleven Lives, Cycle 115"
+  },
+  {
+   "createdAt": "2026-11-13T00:20:09.149Z",
+   "type": "reflection",
+   "customId": "cp-POP-01210-c115-PRESS-thu-ldhnip",
+   "content": "The Lives Page, Cycle 115"
+  },
+  {
+   "createdAt": "2026-11-14T00:20:47.152Z",
+   "type": "reflection",
+   "customId": "cp-POP-01210-c115-PRESS-fri-lmadmp",
+   "content": "The Lives of C115"
+  },
+  {
+   "createdAt": "2026-11-17T00:23:47.121Z",
+   "type": "reflection",
+   "customId": "cp-POP-01210-c116-PRESS-mon-mkpkak",
+   "content": "The Page: Lives of Cycle 116"
+  },
+  {
+   "createdAt": "2026-11-17T00:23:58.274Z",
+   "type": "reflection",
+   "customId": "cp-POP-01210-c116-PRESS-graded-tamsin-pruitt",
+   "content": "3/3 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-11-18T00:20:31.206Z",
+   "type": "reflection",
+   "customId": "cp-POP-01210-c116-PRESS-tue-mdepnj",
+   "content": "The Lives Page, Cycle 116"
+  },
+  {
+   "createdAt": "2026-11-19T00:21:31.456Z",
+   "type": "reflection",
+   "customId": "cp-POP-01210-c116-PRESS-wed-pcnnep",
+   "content": "The Page: Who Moved, Who Won, Who Walked the Stage in C116"
+  },
+  {
+   "createdAt": "2026-11-21T00:20:27.035Z",
+   "type": "reflection",
+   "customId": "cp-POP-01210-c116-PRESS-fri-ofngje",
+   "content": "The Lives of C116"
+  },
+  {
+   "createdAt": "2026-11-24T00:22:32.534Z",
+   "type": "reflection",
+   "customId": "cp-POP-01210-c117-PRESS-mon-ejhchb",
+   "content": "The Lives Page, Cycle 117"
+  },
+  {
+   "createdAt": "2026-11-24T00:22:42.916Z",
+   "type": "reflection",
+   "customId": "cp-POP-01210-c117-PRESS-graded-tamsin-pruitt",
+   "content": "3/3 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-11-25T00:19:50.762Z",
+   "type": "reflection",
+   "customId": "cp-POP-01210-c117-PRESS-tue-cppigh",
+   "content": "A Place of His Own on Fruitvale, and the Water Heater Came First"
+  },
+  {
+   "createdAt": "2026-11-26T00:18:37.212Z",
+   "type": "reflection",
+   "customId": "cp-POP-01210-c117-PRESS-wed-cppigh",
+   "content": "A Place of His Own on Fruitvale, and the Water Heater Came First"
+  },
+  {
+   "createdAt": "2026-11-26T00:18:48.355Z",
+   "type": "reflection",
+   "customId": "cp-POP-01210-c117-PRESS-graded-tamsin-pruitt-20261125",
+   "content": "3/3 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-11-27T00:21:57.390Z",
+   "type": "reflection",
+   "customId": "cp-POP-01210-c117-PRESS-thu-kllbgi",
+   "content": "One Employer, One Week: Three People at the Baylight Construction Authority"
+  },
+  {
+   "createdAt": "2026-11-27T00:22:08.061Z",
+   "type": "reflection",
+   "customId": "cp-POP-01210-c117-PRESS-graded-tamsin-pruitt-20261126",
+   "content": "3/3 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-11-28T00:20:49.954Z",
+   "type": "reflection",
+   "customId": "cp-POP-01210-c117-PRESS-fri-ljfjgf",
+   "content": "Three People, Asked About What Comes Next"
+  },
+  {
+   "createdAt": "2026-11-28T00:21:01.935Z",
+   "type": "reflection",
+   "customId": "cp-POP-01210-c117-PRESS-graded-tamsin-pruitt-20261127",
+   "content": "3/3 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-12-01T00:21:28.302Z",
+   "type": "reflection",
+   "customId": "cp-POP-01210-c118-PRESS-mon-panlkm",
+   "content": "Toto Foto Kept the House Lights On for One Last Walk"
+  },
+  {
+   "createdAt": "2026-12-01T00:21:41.296Z",
+   "type": "reflection",
+   "customId": "cp-POP-01210-c118-PRESS-graded-tamsin-pruitt-20261130",
+   "content": "3/3 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-12-02T00:20:45.609Z",
+   "type": "reflection",
+   "customId": "cp-POP-01210-c118-PRESS-tue-nkkjfi",
+   "content": "Teodoro Villalpando leaves Fruitvale for West Oakland, and takes the clipping with him"
+  },
+  {
+   "createdAt": "2026-12-02T00:20:56.278Z",
+   "type": "reflection",
+   "customId": "cp-POP-01210-c118-PRESS-graded-tamsin-pruitt-20261201",
+   "content": "3/3 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-12-04T00:22:15.929Z",
+   "type": "reflection",
+   "customId": "cp-POP-01210-c118-PRESS-thu-nnpcep",
+   "content": "An Lopez, Fruitvale: A First Place of Their Own, and a Job That Outgrew Its Description"
+  },
+  {
+   "createdAt": "2026-12-04T00:22:29.120Z",
+   "type": "reflection",
+   "customId": "cp-POP-01210-c118-PRESS-graded-tamsin-pruitt-20261203",
+   "content": "3/3 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-12-05T00:19:19.096Z",
+   "type": "reflection",
+   "customId": "cp-POP-01210-c118-PRESS-fri-mnddfj",
+   "content": "Sabah Cruz Has a Place of Her Own in Rockridge"
+  },
+  {
+   "createdAt": "2026-12-05T00:19:29.673Z",
+   "type": "reflection",
+   "customId": "cp-POP-01210-c118-PRESS-graded-tamsin-pruitt-20261204",
+   "content": "3/3 — nothing fell short"
+  }
+ ],
+ "readError": null
+}

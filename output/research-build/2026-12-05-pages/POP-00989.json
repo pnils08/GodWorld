@@ -1,0 +1,45 @@
+{
+ "popid": "POP-00989",
+ "name": "Nour Santos",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "student",
+  "Neighborhood": "West Oakland",
+  "OrginCity": "",
+  "BirthYear": "2037",
+  "ageAt2042": 5,
+  "Gender": "female",
+  "MaritalStatus": "youth",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [
+   "POP-00710"
+  ],
+  "parentNames": [
+   "Julie Santos"
+  ],
+  "EmployerBizId": null,
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 3 entries | 2026-06-20 23:35 → 2026-06-20 23:35 | Dominant:Daily,Neighborhood,Recovering | Archetype:Drifter | AsOf:c117]\nY2C50 — [Neighborhood] ran into someone familiar near a merchant association\nY2C51 — [Lifestyle] looked up how something works and came away more amazed, not less\nY2C51 — [Neighborhood] navigated the stroller traffic on College Avenue and silently judged the parking jobs near a small bakery line\nY2C51 — [Daily] closed their eyes during the choir solo and actually felt the tension leave their shoulders\nY2C51 — [Daily] slipped into the back pew at Foothill Baptist Tabernacle just to sit somewhere air-conditioned and quiet\nY3C1 — [Daily] smelled something on the stove next door that belonged to childhood\nY3C3 — [Civic] sat through a community meeting with the adults and drew the speakers\nY3C6 — [Cultural] painted a mural on butcher paper across the kitchen floor\nY3C7 — [Community] traded the good sticker for the rare one and called it a fair deal\nY3C9 — [Team-Drive-Up-S] ran the bases at the park until the streetlights came on\nY3C9 — [ConnectionWithdrawn] had not really talked to Simone Limone in a while\nY3C10 — [Community] got their name on the wall at West Oakland Neighbors Association\nY3C11 — [Background-Warmth-Up-S] felt warmth from West Oakland's community connections\nY3C11 — [Civic-Integrity-Up-S] picked up litter along the creek trail with the class and counted every piece\nY3C11 — [Civic-Openness-Up-S] asked the librarian how the library decides what to buy and got a real answer\nY3C12 — [Education] was recognized at West Oakland Mural Collective\nY3C13 — [Neighborhood-Outabout-Up-S] noticed West Oakland's industrial character\nY3C13 — [Community-Sociability-Up-S] traded the good sticker for the rare one and called it a fair deal\nY3C13 — [Education-Openness-Up-S] turned the walk home from school into an expedition\nY3C13 — [ConnectionMaintained] picked things back up with Simone Limone\nY3C14 — [Education-Drive-Up-S] brought home a spelling list and taped it to the fridge like a treaty\nY3C14 — [Daily-Family-Up-S] an old photo album surfaced and the evening went where it wanted"
+ },
+ "page": [
+  {
+   "createdAt": "2026-08-04T05:33:21.671Z",
+   "type": "reflection",
+   "customId": "cp-POP-00989-c102-PRESS",
+   "content": "It was kind of weird, honestly. I was just walking home from school when the van pulled up near me. At first, I thought it was just another delivery truck or something—there’s always stuff moving around here. But then this lady got out and asked if I was okay. She had this badge, but she wasn’t a cop. Just... calm, you know?  \n\nI told her I was fine, just heading home. She asked if I needed anything—food, or if I felt safe. I wasn’t sure what to say because nothing was really wrong? But it didn’t feel bad, either. Like, she wasn’t rushing or acting like I was in trouble. Just checking.  \n\nAfter a minute, she gave me this little card with a number to call if I ever needed help. Then she left. It was quick. I don’t know if I *needed* it, but it didn’t feel scary like when cops show up. That’s something, I guess.  \n\nMy aunt Julie says things like this are supposed to be better, but she also says they don’t always work. I don’"
+  },
+  {
+   "createdAt": "2026-08-20T22:00:27.830Z",
+   "type": "reflection",
+   "customId": "cp-POP-00989-c104-INTERVIEW",
+   "content": "“Oh, definitely the bakery on Eighth Street. My aunt Julie and I go there every Sunday morning. The smell of fresh bread fills the whole block, and the line’s always full of familiar faces. It’s like everyone’s part of the same rhythm, you know?”\n(Swinging legs slightly on the bench) \"It gets kinda... thicker? Like when the A's won last week, the whole sidewalk was clapping and shouting. But Mr. Lee at the bakery still rolled his dough the same way. I think the busy stuff just goes on top of the real Chinatown.\" (Pauses, then points) \"Like how my shoes get dirty, but my feet stay the same underneath.\""
+  }
+ ],
+ "readError": null
+}

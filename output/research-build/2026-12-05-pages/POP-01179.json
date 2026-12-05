@@ -1,0 +1,39 @@
+{
+ "popid": "POP-01179",
+ "name": "Ximena Salcedo",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Anesthesiologist",
+  "Neighborhood": "San Antonio",
+  "OrginCity": "",
+  "BirthYear": "2007",
+  "ageAt2042": 35,
+  "Gender": "female",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "3",
+  "ChildrenIds": [
+   "POP-01225"
+  ],
+  "childrenNames": [
+   "Mateo Salcedo"
+  ],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00015",
+  "employerName": "Oakland Hospital",
+  "CitizenBio": "Anesthesiologist in the main surgical suite; the calm voice patients remember counting backward to.",
+  "LifeHistory": "Promoted to Tier 4 in Cycle 110. Anesthesiologist, Oakland Hospital.\nY3C7 — [Neighborhood] walked the perimeter of the Coliseum District Development and tried to picture what it would look like in five years\nY3C7 — [Personal] saw a stranger laugh at their phone and invented the joke all the way home\nY3C7 — [Personal] wondered if a decision from years back had been the right one\nY3C7 — [LifeEvent-Home-Down-S] An open house in San Antonio had a line out the door, and every person in it looked more ready than they felt.\nY3C8 — [Sports-Win] debated what an expansion team owes its city and decided: everything\nY3C9 — [Neighborhood-Composure-Down-S] caught themselves lowering their voice when talking about the block's future\nC114 — [Birth] became a parent for the 1st time\nY3C10 — [Civic Perception-Warmth-Up-S] helped a neighbor navigate the West Oakland Stabilization Fund portal because the interface was confusing\nY3C10 — [Civic Perception-Composure-Up-S] braced for the sound of pile drivers and realized they had already started tuning it out\nY3C10 — [Background-Composure-Down-S] couldn't sleep for the wind rattling the window frame\nY3C11 — [Neighborhood-Outabout-Down-S] noticed the lunch counters on International quieter than usual this week\nY3C11 — [LifeEvent-Promotion-Up-S] Finished the week at Oakland Hospital with the hardest account on the floor squared away.\nY3C12 — [Daily-Warmth-Up-S] carried three boxes of canned goods from the pantry truck and felt it in their lower back\nY3C12 — [Background-Sociability-Up-S] lent a neighbor a tool and got a story back with it\nY3C13 — [Background-Outabout-Down-S] decided on a clear day that the walk around the lake could wait for better weather\nY3C14 — [LifeEvent-Promotion-Up-S] Finished the week at Oakland Hospital with the hardest account on the floor squared away.\nY3C14 — [Civic Perception-Openness-Up-S] attended a community feedback session for the Fruitvale Transit Hub Phase II and actually felt heard\nY3C14 — [Daily-Integrity-Up-S] put on their good suit for the Sunday service because some traditions still matter"
+ },
+ "page": [
+  {
+   "createdAt": "2026-11-04T13:30:19.391Z",
+   "type": "reflection",
+   "customId": "cp-POP-01179-c114-morning-wed",
+   "content": "The baby finally fell asleep at 4 a.m., and I just lay there listening to him breathe. I keep thinking about how my whole life before Mateo feels like a dry run now. All those years of residency, sleepless nights over patients, and I never understood what it meant to be truly responsible for someone until I held him. It's not the big moments that hit me — it's the small ones, like the way he grabs my finger when I'm checking his temperature. I guess I'm realizing that becoming a parent doesn't happen once; it's happening again and again, every time I learn a new way to love him."
+  }
+ ],
+ "readError": null
+}

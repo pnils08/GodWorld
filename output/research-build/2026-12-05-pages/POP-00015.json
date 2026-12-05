@@ -1,0 +1,41 @@
+{
+ "popid": "POP-00015",
+ "name": "DeShawn Hartley",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Photographer",
+  "Neighborhood": "Jack London",
+  "OrginCity": "Oakland",
+  "BirthYear": "2010",
+  "ageAt2042": 32,
+  "Gender": "male",
+  "MaritalStatus": "single",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00018",
+  "employerName": "Bay Tribune",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 16 entries | ? → ? | Dominant:Daily,Neighborhood,Personal | Archetype:Watcher | Mods:driven,adventurous,family-minded,often out | AsOf:c114]\nY3C4 — [Civic Perception] saw an Oakland Alternative Response Initiative team de-escalate a situation quietly on the corner\nY3C4 — [Personal] watched an old man feed pigeons like a ritual and wondered what theirs was\nY3C5 — [Daily] ran into someone familiar near a port office\nY3C5 — [PrevEvening] adjusted today's plans after last night's gridlock\nY3C5 — [Neighborhood] noticed another new spot opening up in Jack London\nY3C6 — [Personal] walked home through the neighborhood instead of driving\nY3C6 — [Neighborhood] dodged the running groups circling the lake and found a quiet bench near the pergola\nY3C6 — [Neighborhood] argued about the best tamale cart on International Boulevard and refused to back down\nY3C6 — [Background] unpacked a box that had stayed sealed since the last move\nY3C7 — [PrevEvening] the holiday market at Jack London Square is bustling, the scent of roasted chestnuts mingling with the sound of carolers\nY3C8 — [Personal-Drive-Up-S] carried forty pounds of gear up three flights of stairs\nY3C8 — [Civic Perception-Sociability-Up-S] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C8 — [Neighborhood-Composure-Up-S] dodged the running groups circling the lake and found a quiet bench near the pergola\nY3C8 — [Neighborhood-Sociability-Up-S] haggled for a flat of bruised peaches at the Saturday market just to have a reason to talk to someone\nY3C9 — [Maneuver-Climb] playing to climb — the house first\nY3C9 — [Neighborhood-Outabout-Up-S] watched the morning shuttles roll along the waterfront into the Baylight District and timed their own walk to beat them\nY3C9 — [Civic Perception-Warmth-Up-S] helped a neighbor navigate the West Oakland Stabilization Fund portal because the interface was confusing\nY3C9 — [Neighborhood-Outabout-Up-S] stepped over a puddle reflecting the Tribune Tower neon and thought about taking a picture\nY3C9 — [Civic Perception-Composure-Up-S] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C10 — [PrevEvening-Outabout-Up-S] headed over to The Villanueva Family Block Party in San Antonio last night\nY3C11 — [Neighborhood-Composure-Down-S] navigated around a film crew blocking the sidewalk near the waterfront and rolled their eyes\nY3C12 — [Neighborhood-Composure-Down-S] compared rent notes with a neighbor over the fence in Jack London\nY3C12 — [Sports-Fandom-Up-S] bought a new A's jersey and let the week's noise settle\nY3C12 — [PrevEvening-Sociability-Up-S] noticed the neighborhood was still buzzing from last night near a late-night counter\nY3C13 — [PrevEvening-Outabout-Up-S] headed over to The Horn Family Block Party in Temescal last night\nY3C14 — [Personal-Openness-Down-S] caught themselves arguing with a new idea before they had heard the end of it"
+ },
+ "page": [
+  {
+   "createdAt": "2026-07-23T00:50:04.701Z",
+   "type": "reflection",
+   "customId": "cp-POP-00015-c103-evening",
+   "content": "I end up at that little stretch by the water near the ferry terminal, where the light hits different this time of day. Not to shoot, just to be. The hum of the city’s still there, but it’s softer, like the bay’s swallowing the edges of it. I think about how my sister used to say this spot felt like the whole town was breathing out. Sometimes I’ll catch the ferry lights reflecting on the water and for a second, it’s like the city’s winking at me—like we’re in on something together."
+  },
+  {
+   "createdAt": "2026-09-09T12:30:28.961Z",
+   "type": "reflection",
+   "customId": "cp-POP-00015-c106-morning",
+   "content": "I end up at that little stretch by the water near the ferry terminal, where the light hits different this time of day. Not to shoot, just to be. The hum of the city’s still there, but it’s softer, like the bay’s swallowing the edges of it. I think about how my sister used to say this spot felt like the whole town was breathing—keeps me grounded, even when everything else feels like it’s moving too fast. Sometimes I’ll sit with my back against the railing, just watching the water ripple, letting the stillness settle me."
+  }
+ ],
+ "readError": null
+}

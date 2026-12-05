@@ -1,0 +1,71 @@
+{
+ "popid": "POP-01223",
+ "name": "Harry Hayward",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Oakland Oaks - Power Forward",
+  "Neighborhood": "KONO",
+  "OrginCity": "",
+  "BirthYear": "2020",
+  "ageAt2042": 22,
+  "Gender": "male",
+  "MaritalStatus": "single",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00074",
+  "employerName": "Oakland Oaks",
+  "CitizenBio": null,
+  "LifeHistory": "Promoted to Tier 4 in Cycle 113. Second Round Draft Pick\nY3C10 — [Reputation] had a neighbor tape the article to the building's front door\nY3C10 — [Reputation] had a neighbor tape the article to the building's front door\nY3C10 — [Sports-Win] stayed late in the clubhouse while the music was still on\nY3C11 — [Reputation] fielded a round of texts from people who hadn't called in years\nY3C11 — [Sports-PlayedWin] stayed late signing for the kids by the player lot after the win — unable to stop pacing the kitchen\nY3C11 — [Sports-Composure-Up-M] got home to a hand-lettered sign on the door from the kids on the block\nY3C11 — [Sports-Win] drove home from a good week with the window down\nY3C11 — [Lifestyle-Openness-Up-S] listened to a style of music they'd always skipped, twice\nY3C11 — [Media] read the Tribune's front page twice — once for the news, once to see who was in it\nY3C11 — [Neighborhood-Outabout-Up-S] felt a lift at Northgate Kitchen after the win\nY3C11 — [Neighborhood-Sociability-Up-S] recognized a face from years ago across the street\nY3C12 — [Sports-Played] replayed one play the whole drive home and finally smiled at a red light — unable to stop pacing the kitchen\nY3C12 — [Sports-Composure-Up-M] kept the phone buzzing on the counter all night and let it\nY3C12 — [Sports-Played] told the family it was fine over dinner, and everyone let the lie stand — still chewing on the one play that went wrong\nY3C12 — [Sports-Composure-Down-M] came home and went straight to the garage to hit off the tee in the dark\nY3C12 — [Lifestyle-Openness-Up-S] listened to a style of music they'd always skipped, twice\nY3C13 — [Sports-Win] let the week's wins carry dinner\nY3C13 — [Daily-Family-Down-S] kept their brother's secret mostly to have something to hold over them\nY3C13 — [Media-Sociability-Up-S] read the Tribune's front page twice — once for the news, once to see who was in it\nY3C13 — [Civic Perception-Sociability-Down-S] saw the sign-up sheet for the recreation center clean-up and walked past it a second time\nY3C13 — [Micro-Event-Composure-Up-S] realized the same seven meals had rotated for a month, and shrugged\nY3C14 — [Sports-Played] stayed late signing for the kids by the player lot after the win — sure the next one belongs to them too\nY3C14 — [Sports-Drive-Up-S] stood in the yard a while thinking about the stretch ahead\nY3C14 — [Sports-Loss] went quiet at home after a bad week at work\nY3C14 — [Daily-Composure-Down-S] stretched the grocery list across two stores for the better prices\nY3C14 — [Personal-Warmth-Down-S] heard a friend's good news and found the flaw in it out loud"
+ },
+ "page": [
+  {
+   "createdAt": "2026-11-11T02:20:41.654Z",
+   "type": "reflection",
+   "customId": "cp-POP-01223-c115-work-tue",
+   "content": "The Philly game keeps playing back in my head. Nineteen on nine-of-fifteen, and the funny part is I didn't feel hot — I just took what they gave me and didn't rush. Two blocks, seven boards, all in 22 minutes. That's the version of me that earns trust, and I know it. Coach Shepard put me out there in the fourth when we were down two, and I didn't make him regret it. Eight-and-one feels like a dream, but the stat sheet says it's real. I keep waiting for the other shoe, for the minutes to dry up, but right now I'm just trying to hold onto this feeling."
+  },
+  {
+   "createdAt": "2026-11-11T19:22:21.346Z",
+   "type": "reflection",
+   "customId": "cp-POP-01223-c115-PRESS-wed-dokicj",
+   "content": "I've seen more people around the neighborhood, and they seem excited. The energy's good. Retail's been busy, and I've recognized a few faces from years ago. It's like everyone's feeling the win streak."
+  },
+  {
+   "createdAt": "2026-11-12T19:17:21.807Z",
+   "type": "reflection",
+   "customId": "cp-POP-01223-c115-PRESS-thu-ikmnbo",
+   "content": "I mean, the record is the record — 8-1, four straight. That's what we're all carrying. For me, the role shifts game to game, and I just try to be ready for whatever minutes Coach gives me. The Philly night was a good one, but it doesn't change how I approach the next one. You don't overthink it. You just keep playing your part and let the structure hold."
+  },
+  {
+   "createdAt": "2026-11-12T19:18:32.102Z",
+   "type": "reflection",
+   "customId": "cp-POP-01223-c115-PRESS-thu-ffmdog",
+   "content": "I'm just trying to do my part and help the team win. The fans seem really excited, and it's great to see them enjoying the games. We feel the energy when we're on the court, and it's a good vibe. I haven't really had a chance to talk to many fans directly, but I've seen the signs and heard the cheers. It's nice to know they're supporting us."
+  },
+  {
+   "createdAt": "2026-11-12T19:26:07.710Z",
+   "type": "reflection",
+   "customId": "cp-POP-01223-c115-PRESS-thu-ncmeip",
+   "content": "and didn't rush. Two blocks, seven boards, all in 22 minutes. That's the version of me that earns trust, and I know it. Coach Shepard put me out there in the fourth when we needed it most."
+  },
+  {
+   "createdAt": "2026-11-18T02:20:55.659Z",
+   "type": "reflection",
+   "customId": "cp-POP-01223-c116-work-tue",
+   "content": "Yeah, I saw the feed. Both games. They're real, they happened, and I was there for both of them.\n\nThe Denver night was special. That's the kind of game you dream about as a kid, where every shot you put up feels like it's got a magnet on it. Five-for-five, four-for-four from deep, 14 points in 19 minutes. But the real story wasn't me — it was the whole team. Forty assists, five turnovers, 80 percent from the floor. That's not just a hot night, that's a statement. We looked like a machine out there.\n\nThen San Antonio happened.\n\nThat one stings more than the stat sheet shows. I went 2-for-9, which is ugly, and I know it. But 10 boards? I competed. I tried to make up for the misses with the dirty work. Still, when your shot isn't falling and the team needs a spark, you feel every miss weigh on you. Coach kept me in there down the stretch, which tells me he still trusts me, but I left that locker room frustrated like everyone else.\n\nHere's the thing though — you can't get too high on Denver or too low on San Antonio. That's the trap. We're 9-2, still one of the best records in the league. The loss is a gut check, not a crisis. We had a night where everything fell, and we had a night where it didn't. The difference between good teams and great teams is how they respond to the second one.\n\nI'll be ready for the next game. Same approach, same work, same trust in the"
+  },
+  {
+   "createdAt": "2026-12-02T02:20:25.937Z",
+   "type": "reflection",
+   "customId": "cp-POP-01223-c118-work-tue",
+   "content": "Yeah, I saw the feed. Both games. They're real, they happened, and I was there for both of them.\n\nThe Denver night was special. That's the kind of game you dream about as a kid, where every shot you put up feels like it's got a magnet on it. Five-for-five, four-for-four from deep, 14 points in 19 minutes. But the real story that night was the whole unit clicking — 147 points, franchise record. We were moving the ball like we'd been playing together for years, not just a couple of months. Coach Shepard had us in flow, and it showed.\n\nThe Phoenix game was different. That one had some edge to it, with the Draymond stuff hanging over everything. I don't need to rehash the podcast drama — that's between him and the guys who were here for it. But I'll say this: the locker room was locked in before tip-off. When Dillon picked up that tech, it wasn't a distraction. It fired us up. Guys came out with a little extra pop.\n\nMy night was solid — 15 points, six-of-ten, three-of-five from deep — but honestly, the thing I remember most was the physicality. That game had playoff intensity in November. Wendell anchored us, Dillon set the tone, and Adash took some hits and kept getting up. That's the kind of win that builds something.\n\nThe record is 12-4 now. We're confident, but not cocky. We know the West is a gauntlet, and every night someone's coming for us. For me, the role shifts game to game"
+  }
+ ],
+ "readError": null
+}

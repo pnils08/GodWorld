@@ -1,0 +1,35 @@
+{
+ "popid": "POP-00721",
+ "name": "Jesus Jorden",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Pastry Chef, OakHouse",
+  "Neighborhood": "Fruitvale",
+  "OrginCity": "",
+  "BirthYear": "1990",
+  "ageAt2042": 52,
+  "Gender": "male",
+  "MaritalStatus": "single",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00043",
+  "employerName": "OakHouse",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 13 entries | ? → ? | Dominant:Neighborhood,Personal,Compressed | Archetype:Drifter | AsOf:c116]\nY3C4 — [Money] an unplanned $2700 week — savings took the hit\nY3C5 — [Neighborhood] walked the perimeter of the Coliseum District Development and tried to picture what it would look like in five years\nY3C6 — [Personal] thought about an old friend on the walk home near a clinic waiting room\nY3C6 — [Daily] smelled something on the stove next door that belonged to childhood near a clinic waiting room\nY3C6 — [Neighborhood] noticed three new pop-up restaurants on Telegraph and wondered how long any of them would last\nY3C6 — [PrevEvening] heard Jack London was packed last night\nY3C7 — [Daily] showed up to set up the chairs in the fellowship hall because if they didn't do it, no one would\nY3C7 — [Neighborhood] made a quick stop at a Temescal cafe\nY3C8 — [Neighborhood-Composure-Down-S] compared rent notes with a neighbor over the fence in Temescal\nY3C8 — [Neighborhood-Sociability-Up-S] argued about the best tamale cart on International Boulevard and refused to back down\nY3C8 — [Civic Perception-Openness-Up-S] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence\nY3C8 — [Neighborhood-Composure-Up-S] dodged the running groups circling the lake and found a quiet bench near the pergola\nY3C9 — [Neighborhood-Sociability-Up-S] passed the community clinic line and recognized three people they went to high school with\nY3C10 — [Neighborhood-Outabout-Up-S] felt a lift at Dario's Bar after the win\nY3C10 — [Civic Perception-Openness-Down-S] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots near a cafe near the clinics\nY3C10 — [Personal-Composure-Up-S] caught their reflection in a shop window and stood a little straighter\nY3C11 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit\nY3C11 — [Daily-Family-Up-S] wrote half a letter to family, then decided to call instead\nY3C11 — [Relocation-Drive-Up-M] moved from Temescal to Fruitvale — moving up from Temescal\nY3C12 — [Civic Perception-Composure-Down-S] recognized the OARI van idling outside the corner store and knew better than to ask who they were waiting for\nY3C13 — [Civic Perception-Openness-Up-S] counted cranes on the skyline from the bus stop and got a different number than yesterday\nY3C14 — [Neighborhood-Outabout-Up-S] appreciated the neighborhood's cultural vibrancy\nY3C14 — [Neighborhood-Outabout-Up-S] Fruitvale is on the rise, with retail busy and events drawing crowds, the neighborhood feels more connected than ever.\nY3C14 — [Neighborhood-Outabout-Up-S] overheard a stranger asking the way to a new shop on the block and pointed them right to it\nY3C14 — [Civic Perception-Openness-Up-S] attended a community feedback session for the Fruitvale Transit Hub Phase II and actually felt heard\nY3C14 — [Neighborhood-Warmth-Up-S] stayed late to help rake the infield at Fruitvale Summer Speed Series"
+ },
+ "page": [
+  {
+   "createdAt": "2026-09-18T18:15:49.190Z",
+   "type": "reflection",
+   "customId": "cp-POP-00721-c107-PRESS",
+   "content": "Working with Mimmie and Kalyani at OakHouse has been a steady rhythm—like the kind of teamwork that doesn’t need much talking. We just know what needs to be done, and it gets done. It’s not flashy, but it’s reliable, and that’s what matters in a kitchen."
+  }
+ ],
+ "readError": null
+}

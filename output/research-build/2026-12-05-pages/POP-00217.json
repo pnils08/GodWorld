@@ -1,0 +1,59 @@
+{
+ "popid": "POP-00217",
+ "name": "Kenton Pearl",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Plumber",
+  "Neighborhood": "Piedmont Ave",
+  "OrginCity": "Oakland",
+  "BirthYear": "1996",
+  "ageAt2042": 46,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "1",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00060",
+  "employerName": "Northgate Construction",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 19 entries | ? → ? | Dominant:Neighborhood,Sports,Strain | Archetype:Connector | Mods:relentless,magnetic,warm,curious,family-minded | AsOf:c115]\nY3C6 — [Background] unpacked a box that had stayed sealed since the last move\nY3C6 — [Sports] caught the recap at the counter this morning and stayed for the second retelling\nY3C7 — [Strain] worked through another weekend and called it fine\nY3C7 — [Personal] re-read an old journal page and didn't recognize the handwriting mood\nY3C7 — [PrevEvening] heard about First Friday arts district dining - gallery crowd trending at local restaurants\nY3C7 — [Casino] the window paid — the week changed color\nY3C8 — [Strain] could not switch off, even at the table\nY3C8 — [Neighborhood-Composure-Up-S] watched the ferry cut across the bay at sunset and felt lucky to live this close to the water\nY3C8 — [Neighborhood-Composure-Up-S] dodged the running groups circling the lake and found a quiet bench near the pergola\nY3C8 — [Undocked-Audience] kept the secret that they check the UNDOCKED names every cycle the way some people check scores\nY3C8 — [Neighborhood-Composure-Down-S] noticed another renovated Victorian on the block and calculated what the property taxes must be\nY3C9 — [Strain] the third late night this week, and the ceiling again at four\nY3C9 — [Civic Perception-Openness-Down-S] read the flyer about the Fruitvale Transit Hub delays and shook their head at the timeline\nY3C9 — [PrevEvening-Outabout-Down-S] adjusted today's plans after last night's gridlock\nY3C9 — [Civic Perception-Outabout-Up-S] took the long way home just to check the Baylight fence line's progress\nY3C10 — [Strain] worked through another weekend and called it fine\nY3C10 — [Personal-Drive-Down-S] realized the week had passed without a single thing worth retelling\nY3C11 — [Strain] could not switch off, even at the table\nY3C11 — [Civic Perception-Sociability-Up-S] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C11 — [Work] traced a whistle in the pipes to a loose washer and silenced the whole house\nY3C12 — [Strain] the third late night this week, and the ceiling again at four\nY3C12 — [Personal-Openness-Up-S] watched an old man feed pigeons like a ritual and wondered what theirs was\nY3C12 — [Civic Perception-Composure-Down-S] recognized the OARI van idling outside the corner store and knew better than to ask who they were waiting for\nY3C12 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit\nY3C12 — [Civic Perception-Sociability-Up-S] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C13 — [Strain] the third late night this week, and the ceiling again at four\nY3C13 — [Background-Outabout-Down-S] let the weekend go by without once putting on shoes\nY3C13 — [Civic Perception-Openness-Down-S] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C14 — [Neighborhood-Outabout-Up-S] appreciated the leafy residential streets\nY3C14 — [Strain] the third late night this week, and the ceiling again at four\nY3C14 — [Daily-Family-Up-M] played catch with Lena Cross until it got too dark to see the ball"
+ },
+ "page": [
+  {
+   "createdAt": "2026-07-10T00:30:14.149Z",
+   "type": "reflection",
+   "customId": "cp-POP-00217-c100-evening",
+   "content": "The hum of the traffic on 51st never really stops, but it quiets down enough that I can hear the clink of dishes from that little Italian place down the block. Feels like the whole street’s exhaling—couples laughing under the string lights at the wine bar, some kid’s skateboard wheels clicking over sidewalk cracks. Still can’t shake that weird emptiness though, not seeing old Mrs. Ruiz out watering her roses like clockwork at dusk. Wonder if she’s okay. Should’ve checked in sooner."
+  },
+  {
+   "createdAt": "2026-08-07T17:30:19.028Z",
+   "type": "reflection",
+   "customId": "cp-POP-00217-c102-midday",
+   "content": "I head to that bench by the corner of 41st and Piedmont, right by the bakery. The smell of fresh bread always hits me first — warm and yeasty, like Sundays at my grandma’s house. I sit there, letting my boots rest on the pavement, and just watch people pass. It’s not about talking to anyone; it’s about feeling the rhythm of the neighborhood, the way it hums along even when I’m not working. That’s when I feel most like me — part of something bigger, but still grounded, still Kenton."
+  },
+  {
+   "createdAt": "2026-08-18T18:19:55.599Z",
+   "type": "reflection",
+   "customId": "cp-POP-00217-c103-PRESS",
+   "content": "Piedmont Heights? That doesn't sound right—I've been fixing pipes up and down this block for twenty years, and I've never heard of a restaurant by that name here. Maybe the Tribune should ask where they're getting their info, because it doesn't match what folks around here know.\n\n---\n\nPiedmont Heights? That doesn't sound right—I've been fixing pipes up and down this block for twenty years, and I've never heard of a restaurant by that name on Piedmont Ave. The Tribune should ask who's behind it and where exactly they're claiming to be located."
+  },
+  {
+   "createdAt": "2026-08-26T17:30:25.585Z",
+   "type": "reflection",
+   "customId": "cp-POP-00217-c104-midday",
+   "content": "Chandni and I... we used to be thick as thieves when the kids were little, always helping each other out. But these days? Feels like we're just nodding at each other in the bakery line. Maybe it's me—I've been so damn busy with work that I stopped making time. And Lena... hell, I don't even know if we're still friends or just familiar faces. We used to talk pipes and politics over beers, but now it's just quick hellos at the hardware store. Maybe I let things drift too far without noticing."
+  },
+  {
+   "createdAt": "2026-08-27T22:00:42.124Z",
+   "type": "reflection",
+   "customId": "cp-POP-00217-c104-CONVO",
+   "content": "*holding coffee, walking down Piedmont Ave when Chandni comes into view* \n\n\"Hey Chandni—damn, it's been too long. How's that boy of yours doing? Still tearing up the baseball diamond?\" *pauses, scratches beard* \"You know I still owe you for watching Max back when he had that busted ankle in third grade.\"\n*laughs, shifting plumbing toolbox to other hand* \n\n\"Glad to hear it—though between you and me, I think half those 'emergencies' were just me needing an excuse to eat your tamales.\" *sobers slightly* \"Listen, Lena mentioned you've been dealing with some tough cases lately—you holding up okay?\"\n*nods, voice dropping softer* \n\n\"Damn straight—this neighborhood wouldn't run without people like you. Hell, I still remember you delivering the Ortiz twins during that blackout.\" *checks watch* \"You free for coffee soon? Real talk, I've missed our...\" *waves hand* \"...whatever you call these sidewalk therapy sessions.\"\n\n---\n\n\"Hey Lena, wow, it’s been forever. How’ve you been? I was just thinking about you the other day—we used to have some good times back in the day.\" *smiles warmly, adjusting my tool belt* \"You still working over at the community center? Max keeps asking about that art class you used to run.\"\n*chuckles and pats my wrench* \"You know it—can't seem to stop even if I wanted to. Just finished up a job on 42nd, old pipes singing like a choir. But hey, if you do start that class back up? Sign Max up first—kid still has those clay sculptures you helped him make on his dresser.\" *shifts weight, more serious* \"Listen, we should grab coffee sometime. Been meaning to catch up properly.\"\n*grinning* \"Hell, that cinnamon roll’s the only reason I survive some Thursdays. Next week’s perfect—I’ll be done rerouting Mrs. Chen’s dishwasher by then.\" *pulls out my phone* \"You still got the same number? I’ll shoot you a text, make it official before one of us gets swallowed by work again.\""
+  }
+ ],
+ "readError": null
+}

@@ -1,0 +1,35 @@
+{
+ "popid": "POP-00243",
+ "name": "Xanny Allen",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Warehouse worker",
+  "Neighborhood": "Jack London",
+  "OrginCity": "",
+  "BirthYear": "1986",
+  "ageAt2042": 56,
+  "Gender": "male",
+  "MaritalStatus": "widowed",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00012",
+  "employerName": "Port of Oakland",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 22 entries | ? → ? | Dominant:Strain,Neighborhood,Daily | Archetype:Striver | Mods:relentless,outgoing,curious,family-minded | AsOf:c116]\nY3C8 — [Civic Perception-Openness-Down-S] read the flyer about the Fruitvale Transit Hub delays and shook their head at the timeline\nY3C8 — [Neighborhood-Openness-Up-S] walked the perimeter of the Coliseum District Development and tried to picture what it would look like in five years\nY3C8 — [Neighborhood-Sociability-Up-S] a flyer for a seniors lunch program flutters on a community bulletin board\nY3C8 — [Sports-Win] argued A's loyalty versus Oaks curiosity over dinner and lost to both near the waterfront\nY3C9 — [Friction] noticed the corner had a different crowd after dark\nY3C9 — [Strain] could not switch off, even at the table\nY3C9 — [Civic Perception-Composure-Up-S] saw an Oakland Alternative Response Initiative team de-escalate a situation quietly on the corner\nY3C9 — [Daily-Drive-Up-S] handled responsibilities that didn't make the news\nY3C9 — [Neighborhood-Outabout-Up-S] watched the morning shuttles roll along the waterfront into the Baylight District and timed their own walk to beat them\nY3C10 — [Strain] the third late night this week, and the ceiling again at four\nY3C10 — [PrevEvening-Composure-Down-S] noticed neighbors being more watchful today\nY3C10 — [Background-Outabout-Up-S] a mover's truck idles outside a newly renovated building\nY3C10 — [Background-Composure-Up-S] had a quiet moment at home\nY3C11 — [Strain] worked through another weekend and called it fine\nY3C11 — [Neighborhood-Sociability-Up-S] a flyer for a seniors lunch program flutters on a community bulletin board\nY3C11 — [Daily-Sociability-Up-S] stayed thirty minutes after the service just catching up in the parking lot\nY3C12 — [Strain] could not switch off, even at the table\nY3C12 — [Neighborhood-Outabout-Up-S] noticed the new streetlights went in before anyone had to ask\nY3C12 — [Personal-Integrity-Up-S] kept a small promise to themselves nobody else knew about\nY3C12 — [Neighborhood-Outabout-Up-S] overheard a stranger asking the way to a new shop on the block and pointed them right to it near the waterfront\nY3C13 — [Strain] could not switch off, even at the table\nY3C13 — [Daily-Drive-Up-S] set up automatic transfers to the savings account and felt briefly like an adult near a venue doorway\nY3C13 — [Daily-Warmth-Up-S] found a forgotten photograph tucked in a book and sat with it a while\nY3C14 — [Strain] could not switch off, even at the table\nY3C14 — [Neighborhood-Outabout-Up-S] felt quietly lucky to call Jack London home\nY3C14 — [Neighborhood-Sociability-Down-S] looked down at their keys until the familiar face had passed the window\nY3C14 — [Personal-Composure-Up-S] found a quiet minute at Dockside Comedy Club and let the week's noise settle\nY3C14 — [Money-Composure-Down-S] an unplanned $1800 week — savings took the hit"
+ },
+ "page": [
+  {
+   "createdAt": "2026-07-27T00:30:22.268Z",
+   "type": "reflection",
+   "customId": "cp-POP-00243-c102-evening",
+   "content": "Honestly? I think I'm afraid to stop. The warehouse keeps my hands busy, but my mind... it circles back to empty chairs at the table. That box of her things I sorted last week—I touched every damn button on her favorite blouse like they were rosary beads. The kids at work ask me for advice now, and I give it, but sometimes I wonder if they hear the hollowness in my voice. The estuary helps, though. Water's good at holding what you can't say out loud."
+  }
+ ],
+ "readError": null
+}

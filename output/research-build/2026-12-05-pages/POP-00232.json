@@ -1,0 +1,41 @@
+{
+ "popid": "POP-00232",
+ "name": "Jori Clame",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Server",
+  "Neighborhood": "Laurel",
+  "OrginCity": "",
+  "BirthYear": "1990",
+  "ageAt2042": 52,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "1",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00161",
+  "employerName": "Schoolgate Cafe",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 14 entries | ? → ? | Dominant:Daily,Neighborhood,Personal | Archetype:Connector | Mods:magnetic,steady,devoted to family | AsOf:c115]\nY3C4 — [Personal] caught a stranger humming their song and felt briefly, wrongly, known\nY3C4 — [Neighborhood] heard the freight trains clanking near the Port and timed their breathing to the rhythm\nY3C4 — [Sports] checked the Civis Systems Field livestream just to see if the grass had been laid down yet\nY3C5 — [Household] discussed light city news with household members\nY3C5 — [PrevEvening] heard about Lake Merritt Lantern Parade over in Lake Merritt last night\nY3C5 — [Sports] bought a new A's jersey and $MOOD\nY3C6 — [Neighborhood] enjoyed the residential calm\nY3C7 — [Neighborhood] navigated the stroller traffic on College Avenue and silently judged the parking jobs\nY3C7 — [Personal] saw a stranger laugh at their phone and invented the joke all the way home\nY3C8 — [Personal-Warmth-Up-S] felt unexpectedly nostalgic at the smell of rain on warm pavement\nY3C8 — [Neighborhood-Openness-Up-S] noticed three new pop-up restaurants on Telegraph and wondered how long any of them would last\nY3C9 — [LifeEvent-Promotion-Up-S] Left Schoolgate Cafe on Friday with a thank-you from the person whose job they covered all week.\nY3C9 — [Work] left work thinking about a late reservation that changed the shift\nY3C9 — [Undocked-Audience] the kids could say Sammie Alvarez before they could say the mayor's name\nY3C10 — [Personal-Composure-Up-S] realized they're becoming more like an older relative — and didn't mind\nY3C10 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit near a quiet main street\nY3C11 — [Undocked-Audience] folded a slip for Luis Taz and then would not look at the table\nY3C11 — [Sports-Win] argued A's loyalty versus Oaks curiosity over dinner and lost to both\nY3C11 — [Daily-Family-Down-S] walked past the bedroom that stays clean now and closed the door without going in\nY3C11 — [Micro-Event-Composure-Down-S] answered 'how's it going' the exact same way for the fifth time this week\nY3C12 — [Civic Perception-Composure-Up-S] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever. near a small park\nY3C13 — [Undocked-Audience] said the lottery is the only honest draw in the city and then refused to explain what that meant\nY3C14 — [PrevEvening-Outabout-Up-S] heard Uptown was lively last night\nY3C14 — [Education-Drive-Up-S] felt renewed motivation to learn as the season shifted\nY3C14 — [Personal-Integrity-Down-S] said the previous meeting ran late to cover arriving after it started\nY3C14 — [Neighborhood-Outabout-Up-S] stuck up for the neighborhood to a friend across town\nY3C14 — [Undocked-Audience] loved the A's on principle and still cleared the night for UNDOCKED\nY3C14 — [Daily-Warmth-Up-S] smelled something on the stove next door that belonged to childhood"
+ },
+ "page": [
+  {
+   "createdAt": "2026-09-06T12:30:28.505Z",
+   "type": "reflection",
+   "customId": "cp-POP-00232-c105-morning",
+   "content": "Man, 127-35. That’s wild. I’ve been here my whole life, and I’ve never seen anything like it. It’s bittersweet, though—knowing we’re losing Martin Richards after that trade still stings. He was such a cornerstone for this team, and now he’s gone. But, hey, that’s baseball, right? You move forward, and you keep cheering, because that’s what Oakland does."
+  },
+  {
+   "createdAt": "2026-09-17T18:18:04.098Z",
+   "type": "reflection",
+   "customId": "cp-POP-00232-c107-PRESS",
+   "content": "I feel like the impact on the standings is something everyone in Laurel is talking about, and as a server, I hear a lot of conversations about it from my customers."
+  }
+ ],
+ "readError": null
+}

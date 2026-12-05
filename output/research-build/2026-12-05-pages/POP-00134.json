@@ -1,0 +1,65 @@
+{
+ "popid": "POP-00134",
+ "name": "Brianna Lee",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Historic Preservation Carpenter",
+  "Neighborhood": "Laurel",
+  "OrginCity": "Oakland",
+  "BirthYear": "2004",
+  "ageAt2042": 38,
+  "Gender": "female",
+  "MaritalStatus": "single",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00020",
+  "employerName": "Baylight Construction Authority",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 10 entries | ? → ? | Dominant:Daily,Personal,Compressed | Archetype:Connector | Mods:outgoing,warm,family-minded | AsOf:c115]\nY3C3 — [Sports] listened to the ninth inning on the porch radio and let the street hear it too\nY3C4 — [Education] took small steps toward self-development\nY3C4 — [Sports] the chatter at the corner store turns to the A's recent win and the Oaks' pre-season frustrations\nY3C4 — [Neighborhood] appreciated Laurel's quiet streets\nY3C4 — [Personal] found a quiet minute at the main street sidewalk and let the week's noise settle\nY3C5 — [Civic Perception] helped a neighbor navigate the West Oakland Stabilization Fund portal because the interface was confusing\nY3C5 — [Civic Perception] stared at the Stabilization Fund application requirements until the numbers blurred together\nY3C5 — [Sports] the chatter at the corner store turns to the A's recent win and the Oaks' pre-season frustrations\nY3C5 — [Neighborhood] watched the fog roll over the port cranes from their front window\nY3C6 — [Lifestyle] started a small project with no deadline and no reason\nY3C6 — [Personal] the kids knew Walker's name before they knew the mayor's\nY3C7 — [Household] watched a movie with the kids piled on the couch\nY3C7 — [Undocked-Audience] got into it over whether Jumper froze or just refused to take the cheap shot\nY3C7 — [Daily] kept running into Elijah Davis this week — the neighborhood kind of coincidence\nY3C7 — [Civic Perception] a stack of garbage bags grows at the curb, drawing complaints from passersby\nY3C7 — [Daily] coped with the colder winter evening\nY3C8 — [Sports-Fandom-Up-S] Laurel feels alive with sports energy, the streets busier as fans gather to celebrate the season.\nY3C9 — [Sports-Fandom-Up-S] the chatter at the corner store turns to the A's recent win and the Oaks' pre-season frustrations\nY3C10 — [Sports-Win] checked the Civis Systems Field livestream just to see if the grass had been laid down yet near the school gate\nY3C11 — [Neighborhood-Sociability-Up-S] held the door and got a whole conversation for it near the main street sidewalk\nY3C12 — [Personal-Composure-Up-S] found a quiet minute at the school gate and still riding the high from last night's win\nY3C13 — [Community-Warmth-Up-S] felt stronger connection to their block\nY3C13 — [Media-Sociability-Up-S] caught the recap of last night's game at the counter and stayed for the second retelling near the school gate\nY3C13 — [Sports-Fandom-Up-S] caught the recap at the counter this morning and stayed for the second retelling\nY3C13 — [Personal-Openness-Down-S] listened to someone explain a new way of doing a thing and decided the old way was fine before they finished\nY3C13 — [Personal-Warmth-Down-S] watched a coworker struggle with the door and kept both hands on their coffee\nY3C14 — [PrevEvening-Sociability-Up-S] heard Uptown was packed last night\nY3C14 — [Undocked-Audience] said a retired insurance adjuster flies like a retired insurance adjuster and would not say whether that was praise"
+ },
+ "page": [
+  {
+   "createdAt": "2026-07-11T23:11:33.912Z",
+   "type": "reflection",
+   "customId": "cp-POP-00134-c126-PRESS",
+   "content": "Honestly? I’ve been thinking about health care a lot lately—not so much the numbers, but the feeling of it. Like when I was sitting at that bakery last week, the one with the good sourdough, and I overheard two older folks talking about how long it took to get a doctor’s appointment. One of them said, “You gotta be patient to get patience.” And isn’t that the truth?  \n\nWe’ve got clinics here, sure, but it’s the little things that stick. Like how Rosa, my friend from down the block, had to take three buses to get her grandson to a specialist. Or the way the urgent care on MacArthur always seems to have a line out the door by noon. But then—and this matters too—there’s the nurse at the pharmacy who remembers everyone’s name, or the physical therapist who helped me after I tweaked my shoulder last summer. She worked with me like I was her only patient.  \n\nSo yeah, it’s patchwork. Some days it feels like we’re holding each other up more than the system is holding us up. But you know what’s funny? When I was watching that guy fix the fence the other day, I thought: that"
+  },
+  {
+   "createdAt": "2026-09-07T02:30:48.084Z",
+   "type": "reflection",
+   "customId": "cp-POP-00134-c105-night",
+   "content": "I find myself drawn to the old oak tree on MacArthur, the one with the bench carved into its roots. It’s quiet here, just the rustle of leaves and distant hum of the city. I sit and run my fingers over the grain of the wood, rough and alive, like the work I do during the day. It’s a place where time feels slower, where I can breathe and remember why I care about preserving these old things—because they hold stories, like this tree, like me. Sometimes I think about Tomas, how we used to come here after work, laughing about the mess we’d made of the day’s project. Now it’s just me, but it still feels like home."
+  },
+  {
+   "createdAt": "2026-09-21T18:16:33.225Z",
+   "type": "reflection",
+   "customId": "cp-POP-00134-c108-PRESS",
+   "content": "You know, working at Baylight Construction Authority, I see the growth firsthand—not just in the numbers, but in the way the neighborhood feels. More people stopping by the coffee shops before heading to work, more faces I don't recognize but nod to anyway. There's a buzz, especially around Anthropic—folks in tech wear walking alongside us in hardhats. It's not just buildings going up; it's the kind of energy that makes you feel like the district's alive, you know?"
+  },
+  {
+   "createdAt": "2026-10-16T22:00:22.913Z",
+   "type": "reflection",
+   "customId": "cp-POP-00134-c111-CONVO",
+   "content": "Tomas! Hey, it's good to see you. I was just thinking about that time we tried to fix my porch and ended up having to rebuild half the railing.\nHa! That's because you kept trying to use the claw side to drive the nails in. But hey, we got it done and the porch is still standing, so I'd say we did alright.\nYour mom was always good about that—letting us figure things out even when we were making a mess of it. I still think about those days whenever I'm working on a tricky joint or a stubborn piece of wood."
+  },
+  {
+   "createdAt": "2026-11-09T19:17:19.259Z",
+   "type": "reflection",
+   "customId": "cp-POP-00134-c115-PRESS-mon-ibfhpo",
+   "content": "I work over at Baylight Construction Authority, so I see the district from the scaffolding side of things. When I heard Marine Systems cut half their staff, it hit different than the usual business news. That's not just a line on a ledger — that's people I probably nodded to at the coffee cart, folks whose kids go to the same school. The district's booming, sure, but a contraction like that reminds you the boom isn't landing on everyone the same way. For the block, it means quieter mornings, maybe some empty chairs at the diner. For the work, it means we keep building, but I find myself paying more attention to who's still standing next to me on the job site."
+  },
+  {
+   "createdAt": "2026-12-04T19:17:39.586Z",
+   "type": "reflection",
+   "customId": "cp-POP-00134-c118-PRESS-fri-dmjchn",
+   "content": "Oh, that was at the bar the other night, watching the game. Yeah, I said that. And no, I wouldn't call it praise exactly. It was just... true. There's a way a guy who spent thirty years behind a desk moves when he's out there on the mound. It's not flashy. It's careful. It's like he's done the math before he throws.\n\nThe table went quiet for a second, then one guy laughed and said, \"That's the nicest backhanded compliment I've ever heard.\" And honestly? That's kind of it. I wasn't trying to cut the guy down. He's not gonna blow anyone away, but he'll keep the ball in play. That has its own kind of value. The table sort of nodded and went back to their beers, and that was that."
+  }
+ ],
+ "readError": null
+}

@@ -1,0 +1,35 @@
+{
+ "popid": "POP-00923",
+ "name": "Eshe Norwood",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Home Health Aide",
+  "Neighborhood": "West Oakland",
+  "OrginCity": "Oakland",
+  "BirthYear": "1995",
+  "ageAt2042": 47,
+  "Gender": "female",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "1",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00015",
+  "employerName": "Oakland Hospital",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 17 entries | ? → ? | Dominant:Neighborhood,Daily,Money | Archetype:Drifter | AsOf:c116]\nY3C7 — [Neighborhood] ran the numbers on staying put another year\nY3C7 — [Neighborhood] a flyer for a seniors lunch program flutters on a community bulletin board\nY3C7 — [Neighborhood] attended a small local gathering and stayed later than planned\nY3C7 — [LifeEvent-Home-Up-S] A unit in their Rockridge building went up for sale and they found themselves reading the listing twice.\nY3C8 — [Neighborhood-Sociability-Up-S] passed the community clinic line and recognized three people they went to high school with\nY3C8 — [Neighborhood-Outabout-Up-S] heard the steady thump of a bassline from three cars down at the stoplight and nodded along\nY3C8 — [Neighborhood-Sociability-Up-S] talked with a stranger long enough to learn a name\nY3C8 — [Relocation-Composure-Up-M] moved from Rockridge to West Oakland — leaving Rockridge for a better fit\nY3C9 — [Civic Perception-Openness-Up-S] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence\nY3C9 — [ConnectionMaintained] picked things back up with Mariana Kapoor\nY3C9 — [ConnectionWithdrawn] had not really talked to Mai Tse in a while\nY3C10 — [Civic Perception-Openness-Down-S] read the flyer about the Fruitvale Transit Hub delays and shook their head at the timeline near a new-construction corner\nY3C10 — [Neighborhood-Outabout-Up-S] felt quietly lucky to call West Oakland home\nY3C10 — [Neighborhood-Composure-Up-S] watched the fog roll over the port cranes from their front window\nY3C11 — [LifeEvent-Promotion-Up-S] A quiet nod from the owner at Oakland Hospital on the way out, the kind that means something.\nY3C11 — [Civic Perception-Composure-Up-S] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C11 — [Background-Composure-Down-S] couldn't sleep for the wind rattling the window frame\nY3C11 — [Work] timed the pills to the minute and wrote the next dose on the calendar\nY3C12 — [Neighborhood-Sociability-Up-S] talked with a stranger long enough to learn a name\nY3C12 — [ConnectionMaintained] picked things back up with Mai Tse\nY3C13 — [Daily-Outabout-Up-S] felt energy from seasonal change near a local pop-up\nY3C13 — [Personal-Warmth-Down-S] answered their kid's question with the shortest reply that would end it\nY3C13 — [Work-Integrity-Up-S] timed the pills to the minute and wrote the next dose on the calendar\nY3C13 — [Work-Warmth-Up-S] helped with a slow walk to the mailbox and called it the day's win\nY3C14 — [Daily-Family-Up-S] everyone's week landed on the table over one long dinner\nY3C14 — [Daily-Family-Up-M] stood at the fence with Daphne Stafford for a Saturday game at Keane Auxiliary Flag Football League\nY3C14 — [Sports-Loss] argued with a stranger about the Oaks bench depth and ended up buying them a beer"
+ },
+ "page": [
+  {
+   "createdAt": "2026-11-01T23:00:33.891Z",
+   "type": "reflection",
+   "customId": "cp-POP-00923-c114-CONVO-sun",
+   "content": "Hey Daphne, it's good to see you too. The family's doing alright—Cristina's been busy with work, and the kid's keeping us on our toes. The garden's coming along slower than I'd like, but the tomatoes are finally starting to take off.\nI know what you mean, Daphne. It's easy to feel that way, especially with everything going on. But the folks in my life know I show up when it counts, and I'm sure yours do too—you've always had a good heart for people.\nThat's all any of us can do, really. We can't be everywhere at once, but we can be where we're needed. And you've always been good at that, even when you don't see it yourself."
+  }
+ ],
+ "readError": null
+}

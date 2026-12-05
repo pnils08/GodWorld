@@ -1,0 +1,41 @@
+{
+ "popid": "POP-00798",
+ "name": "Grace Yamamoto",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Independent Bookstore Owner",
+  "Neighborhood": "Adams Point",
+  "OrginCity": "Oakland",
+  "BirthYear": "2017",
+  "ageAt2042": 25,
+  "Gender": "female",
+  "MaritalStatus": "single",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "SELF_EMPLOYED",
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 9 entries | ? → ? | Dominant:Neighborhood,Civic Perception,Compressed | Archetype:Drifter | AsOf:c116]\nY3C4 — [Strain] the card statement was the first thing read and the last thing forgotten\nY3C5 — [Civic Perception] stared at the Stabilization Fund application requirements until the numbers blurred together\nY3C5 — [Daily] ran the week's numbers again and counted what was going right for once\nY3C5 — [Sports] the city buzzes with energy after the A's third straight win, fans wearing green and gold everywhere.\nY3C5 — [PrevEvening] heard about Lake Merritt Lantern Parade over in Lake Merritt last night\nY3C5 — [Strain] paid the minimum and looked away\nY3C6 — [Neighborhood] stepped over a puddle reflecting the Tribune Tower neon and thought about taking a picture\nY3C6 — [Money] defaulted on the debts — the savings are gone and the record carries it\nY3C7 — [Maneuver-Hold] settling — a place of their own first\nY3C7 — [Civic Perception] saw an Oakland Alternative Response Initiative team de-escalate a situation quietly on the corner\nY3C7 — [Personal] watched someone repair a fence for an hour and wondered when they last finished anything near a front porch\nY3C7 — [Neighborhood] dodged the running groups circling the lake and found a quiet bench near the pergola\nY3C8 — [Daily-Warmth-Up-S] organized the clothing drive donations and recognized a coat they had donated two years ago\nY3C9 — [Sports-Win] memorized the starting rotation for the Oaks and tested themselves on the BART ride home near a front porch\nY3C9 — [Civic Perception-Openness-Up-S] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence\nY3C9 — [Neighborhood-Composure-Up-S] dodged the running groups circling the lake and found a quiet bench near the pergola\nY3C10 — [Personal-Sociability-Up-S] caught a stranger humming their song and felt briefly, wrongly, known\nY3C10 — [Lifestyle-Openness-Up-S] started a small project with no deadline and no reason\nY3C11 — [Neighborhood-Composure-Down-S] waited a long time in the Saturday checkout line at Vernon Street Market\nY3C12 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit\nY3C13 — [Civic Perception-Openness-Down-S] walked past the renderings for the Temescal Community Health Center and decided it would never look like that\nY3C13 — [Neighborhood-Sociability-Down-S] set the table for one though their sister had said she might stop by near a front porch\nY3C13 — [Daily-Composure-Down-S] ignored the check engine light for another week because rent was due on Tuesday\nY3C14 — [Daily-Family-Down-S] did not mention the good thing that happened to them that day\nY3C14 — [Neighborhood-Outabout-Down-S] watched the third storefront this year paper over its windows\nY3C14 — [PrevEvening-Outabout-Up-S] overheard coworkers talking about last night's scene\nY3C14 — [Neighborhood-Sociability-Up-M] met AJ Dybantsa for coffee at Bellevue Coffee Roasters and lost track of the hour\nY3C14 — [Bond] AJ Dybantsa became a real friend, not just a colleague\nY3C14 — [Bond] something shifted with Ezekiel Campbell — more than friends now"
+ },
+ "page": [
+  {
+   "createdAt": "2026-08-21T18:18:27.642Z",
+   "type": "reflection",
+   "customId": "cp-POP-00798-c104-PRESS",
+   "content": "I've heard that Mark Aitken has been spotted at the Adams Point United Methodist Church, but I don't really know what to make of it. As someone who lives and works in the area, I'm just trying to stay neutral and focus on my bookstore.\n\n---\n\nI've heard that Mark Aitken appeared at Adams Point United Methodist Church, but I don't know much about it. It's not something I've really thought about or discussed with anyone. I'm just focused on running my bookstore and serving the community here in Adams Point.\n\n---\n\nI've heard that Mark Aitken visited Adams Point United Methodist Church, but I don't know much about it. As someone who lives and works in Adams Point, I'm interested in what brings people to our neighborhood."
+  },
+  {
+   "createdAt": "2026-09-04T18:20:24.288Z",
+   "type": "reflection",
+   "customId": "cp-POP-00798-c105-PRESS",
+   "content": "I think it's interesting to consider how someone like Benji Dillon being in the neighborhood might change things for people like me, who own small businesses here. As someone who runs a bookstore, I'm used to seeing a variety of people come and go, but I can imagine that having a famous person around might bring in some new faces. I'm not sure how it would affect my daily life, but it's definitely something to think about."
+  }
+ ],
+ "readError": null
+}

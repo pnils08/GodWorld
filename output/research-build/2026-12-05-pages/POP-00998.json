@@ -1,0 +1,45 @@
+{
+ "popid": "POP-00998",
+ "name": "Mariana Kapoor",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "student",
+  "Neighborhood": "Chinatown",
+  "OrginCity": "",
+  "BirthYear": "2031",
+  "ageAt2042": 11,
+  "Gender": "female",
+  "MaritalStatus": "youth",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [
+   "POP-00696"
+  ],
+  "parentNames": [
+   "Soleil Kapoor"
+  ],
+  "EmployerBizId": null,
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 8 entries | ? → ? | Dominant:Personal,Compressed,PrevEvening | Archetype:Drifter | AsOf:c116]\nY2C52 — [Neighborhood] appreciated the neighborhood's bustling energy\nY3C1 — [Personal] caught themselves narrating the day as if telling it to someone gone\nY3C1 — [Personal] found a quiet minute at a herb shop and counted what was going right for once\nY3C1 — [Sports] bought a new A's jersey and let the week's noise settle\nY3C2 — [Community] got walked to school by a neighbor when the morning went sideways\nY3C2 — [Daily] everyone's week landed on the table over one long dinner\nY3C3 — [Cultural] sang the school-concert song in the shower until the house knew it too\nY3C4 — [Team] wore the new cleats to school even though there was no practice\nY3C5 — [Cultural] drew the whole block from memory and got most of the doors right\nY3C5 — [Community] started a club at recess with two members and a constitution\nY3C6 — [Education] asked the teacher a question nobody in the room could answer and liked that\nY3C6 — [ConnectionWithdrawn] had not really talked to Eshe Norwood in a while\nY3C7 — [Team] ran the bases at the park until the streetlights came on\nY3C8 — [Education] turned the walk home from school into an expedition\nY3C8 — [Community] organized the block's kids into a parade nobody had scheduled\nY3C9 — [Community] found the after-school room open late and a grown-up who remembered their name\nY3C9 — [ConnectionMaintained] picked things back up with Eshe Norwood\nY3C10 — [Cultural] sang the school-concert song in the shower until the house knew it too\nY3C11 — [Community] traded the good sticker for the rare one and called it a fair deal\nY3C12 — [Community] organized the block's kids into a parade nobody had scheduled\nY3C13 — [Education-Drive-Up-S] read ahead in the chapter book and had to sit on the ending all week\nY3C13 — [Team-Drive-Up-S] wore the new cleats to school even though there was no practice\nY3C14 — [Community-Sociability-Up-S] started a club at recess with two members and a constitution"
+ },
+ "page": [
+  {
+   "createdAt": "2026-11-07T03:30:23.615Z",
+   "type": "reflection",
+   "customId": "cp-POP-00998-c114-night-fri",
+   "content": "Honestly? It's like my brain won't stop. I keep thinking about how the grown-ups at the cultural center talk about things like rent and jobs, and I don't get all of it, but I feel it in my stomach. And then I think about that parade I made with the kids, and how for one second everyone was just laughing, and it felt like we were bigger than this block. Underneath the curiosity, I think I'm scared that the quiet streets mean something's ending, like maybe my mom's tired or the A's are leaving again, and I don't know how to hold onto the good parts. So I guess I just keep looking for new things to distract me from that knot."
+  },
+  {
+   "createdAt": "2026-11-08T15:15:29.385Z",
+   "type": "reflection",
+   "customId": "cp-POP-00998-c114-PRESS-sun-eahfka",
+   "content": "To be honest, I don't really know much about the A's success. I mean, I know they're the A's and they play baseball, but I haven't really been following how they're doing this season. My mom talks about the neighborhood and how people are feeling, and sometimes we see A's players around Chinatown, like Desmond Morton, he's a left fielder and my friend Eshe's mom loves watching him play. But I don't really know how the team's doing right now or how it affects our neighborhood. I just know that when we had that parade with the kids on our block, it felt like everyone was happy and having fun, and that's what stuck with me."
+  }
+ ],
+ "readError": null
+}

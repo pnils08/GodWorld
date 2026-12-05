@@ -1,0 +1,39 @@
+{
+ "popid": "POP-00981",
+ "name": "Eleanor Fong",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "student",
+  "Neighborhood": "Chinatown",
+  "OrginCity": "",
+  "BirthYear": "2025",
+  "ageAt2042": 17,
+  "Gender": "female",
+  "MaritalStatus": "youth",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [
+   "POP-00726"
+  ],
+  "parentNames": [
+   "Vivian Fong"
+  ],
+  "EmployerBizId": null,
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 5 entries | 2026-06-20 23:35 → 2026-06-20 23:35 | Dominant:Daily,Holiday,FirstFriday | Archetype:Drifter | AsOf:c116]\nY2C50 — [Daily] cooked an old family recipe from memory, mostly getting it right\nY2C51 — [Civic Perception] helped a neighbor navigate the West Oakland Stabilization Fund portal because the interface was confusing\nY2C52 — [Education] youth activity (participated)\nY2C52 — [Personal] heard a kid explain something to a parent with total authority and grinned\nY2C52 — [Holiday] felt anticipation for the new year near a small bakery line\nY2C52 — [Personal] saw a stranger laugh at their phone and invented the joke all the way home\nY3C1 — [Personal] noticed younger people asking them for advice now\nY3C3 — [Civic] wrote a letter to the Tribune about the bus route and got a reply\nY3C4 — [Civic] volunteered at the food drive and learned every regular's name\nY3C6 — [Civic] volunteered at the food drive and learned every regular's name\nY3C7 — [Team] made the cut at tryouts and walked home without touching the ground\nY3C8 — [Community] had a mentor show up to the game when nobody else could\nY3C8 — [Education] crammed for finals with the whole group at the library until closing\nY3C9 — [Neighborhood-Outabout-Up-S] stopped by Chinatown for familiar flavors\nY3C9 — [Education] got the letter about the honors section and read it twice in the hallway\nY3C9 — [Graduation] got the acceptance email at lunch and let the table read it first\nY3C10 — [Civic-Integrity-Up-S] helped run the block cleanup and argued for better trash cans\nY3C11 — [Team-Composure-Up-S] played pickup at the park with people twice their age and held their own\nY3C12 — [Cultural] stayed late in the art room until the janitor turned the lights off\nY3C12 — [Community] found the youth center open late and someone who asked how it was really going\nY3C13 — [Community-Drive-Up-S] ran the robotics meeting because the senior was out and nobody else would\nY3C14 — [Civic-Drive-Up-S] spoke for two minutes at the council meeting and did not stop shaking until the bus\nY3C14 — [ConnectionWithdrawn] had not really talked to Miguel Joson in a while"
+ },
+ "page": [
+  {
+   "createdAt": "2026-10-24T12:30:17.906Z",
+   "type": "reflection",
+   "customId": "cp-POP-00981-c112-morning",
+   "content": "The little thing is the way the coffee shop guy—Marcus, I think?—remembered my order without me saying it. It’s dumb, but it felt like being seen. I don’t get that a lot, not really, not in a city that big. It made me want to be that kind of person, the one who notices. Or maybe it just made me feel less invisible, and that’s enough."
+  }
+ ],
+ "readError": null
+}

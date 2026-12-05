@@ -1,0 +1,53 @@
+{
+ "popid": "POP-00191",
+ "name": "Darius Scoot",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Patent Attorney",
+  "Neighborhood": "Rockridge",
+  "OrginCity": "",
+  "BirthYear": "1992",
+  "ageAt2042": 50,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "SELF_EMPLOYED",
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 12 entries | ? → ? | Dominant:Maneuver-Climb,Neighborhood,Compressed | Archetype:Striver | Mods:relentless,outgoing,adventurous,steady,devoted to family,a real fan | AsOf:c115]\nY3C4 — [Civic Perception] argued over dinner about whether the Baylight money would ever reach their block\nY3C5 — [Personal] realized the week had passed without a single thing worth retelling\nY3C5 — [Sports] watched the ninth from a packed bar and walked home in a crowd that didn't want to disperse\nY3C5 — [Holiday] the holiday season brings warmth to the city, with Hanukkah lights twinkling in windows and festive gatherings filling the air.\nY3C5 — [Personal] thought about an old friend on the walk home\nY3C6 — [PrevEvening] stayed cautious after hearing last night felt tense near a coffee line\nY3C6 — [Neighborhood] navigated the stroller traffic on College Avenue and silently judged the parking jobs near a bookstore corner\nY3C6 — [Daily] coped with the colder winter evening\nY3C6 — [Neighborhood] stepped over a puddle reflecting the Tribune Tower neon and thought about taking a picture\nY3C7 — [Neighborhood] passed the community clinic line and recognized three people they went to high school with\nY3C8 — [Media] saved the Tribune clipping with their neighborhood in it — the good one\nY3C9 — [Civic Perception-Composure-Up-S] saw an Oakland Alternative Response Initiative team de-escalate a situation quietly on the corner\nY3C10 — [PrevEvening-Outabout-Up-S] heard Jack London was lively last night\nY3C10 — [Daily-Integrity-Up-S] showed up to set up the chairs in the fellowship hall because if they didn't do it, no one would\nY3C10 — [Daily-Warmth-Up-S] organized the clothing drive donations and recognized a coat they had donated two years ago\nY3C11 — [Neighborhood-Sociability-Up-S] traded produce over a fence and came out ahead\nY3C11 — [Neighborhood-Sociability-Up-S] waved at the regulars on the usual route, all present and accounted for\nY3C11 — [Daily-Outabout-Up-S] felt energy from seasonal change\nY3C11 — [Civic Perception-Composure-Up-S] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C11 — [Casino] the window paid — the week changed color\nY3C12 — [Background-Drive-Up-S] finally fixed the thing that had been broken for months\nY3C12 — [Neighborhood-Warmth-Up-S] helped someone carry groceries up the block\nY3C13 — [Personal-Warmth-Down-S] heard a friend's good news and found the flaw in it out loud\nY3C13 — [Lifestyle-Openness-Down-S] skipped past the song they didn't know to get to the one they did\nY3C13 — [Neighborhood-Sociability-Down-S] skipped a friend's birthday lunch and did not bother to make up a reason\nY3C14 — [FirstFriday-Openness-Up-S] felt the creative energy of First Friday\nY3C14 — [Money-Composure-Up-M] the last debt cleared — the ledger finally reads clean"
+ },
+ "page": [
+  {
+   "createdAt": "2026-06-17T12:30:14.536Z",
+   "type": "reflection",
+   "customId": "cp-POP-00191-c97-morning",
+   "content": "The A’s losing streak is gnawing at me—Vinnie’s been quiet at the café lately, and I can tell it’s weighing on him. Need to check in with him today. Benji’s arm better hold up, or this season’s done before it even starts. Anthony’s articles are getting sharper, but I wonder if he’s sleeping enough—kid’s always buried in his notes. Meanwhile, I’ve got that damn leak under the sink to deal with, and the landlord’s dragging his feet again."
+  },
+  {
+   "createdAt": "2026-07-09T20:30:13.607Z",
+   "type": "reflection",
+   "customId": "cp-POP-00191-c100-afternoon",
+   "content": "The damn trade still doesn’t sit right with me—Richards was the heart of this team, and now he’s gone. I keep replaying that last game in my head, the way the crowd went quiet when the news broke. It’s not just baseball; it’s the city’s spirit getting chipped away again. Maybe I’m just tired, but it feels like another piece of Oakland slipping through our fingers. And Vinnie’s silence at the café this morning? That’s what really twisted the knife."
+  },
+  {
+   "createdAt": "2026-07-29T17:30:17.840Z",
+   "type": "reflection",
+   "customId": "cp-POP-00191-c102-midday",
+   "content": "That goddamn espresso machine at the café finally got fixed after two weeks, but the barista still burned my shot. I watched the crema disintegrate the second it hit the cup—like watching a bad fastball sink right out of the zone. Should’ve said something, but Vinnie was hunched over his usual table, staring at his phone like it owed him money. Didn’t have the heart to complain. The A’s lost again last night, and suddenly a shitty espresso feels like the least of anyone’s problems around here."
+  },
+  {
+   "createdAt": "2026-09-14T17:30:26.752Z",
+   "type": "reflection",
+   "customId": "cp-POP-00191-c107-midday",
+   "content": "That damn zoning notice for the new apartment complex on Telegraph—another one squeezing in without enough parking or tree canopy. I keep tallying the changes to our skyline like lost bets, wondering when it stops feeling like progress and starts feeling like erosion. Half the clients at the firm are developers now, which shouldn’t chafe me, but I catch myself nitpicking their contracts harder than necessary. Maybe I’m just sore because Isley mentioned selling his bungalow last week—another original gone. Christ, when did I become the guy counting losses instead of ups?"
+  }
+ ],
+ "readError": null
+}

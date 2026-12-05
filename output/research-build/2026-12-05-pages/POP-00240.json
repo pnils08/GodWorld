@@ -1,0 +1,47 @@
+{
+ "popid": "POP-00240",
+ "name": "Daley Hill",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Painter",
+  "Neighborhood": "Downtown",
+  "OrginCity": "",
+  "BirthYear": "1997",
+  "ageAt2042": 45,
+  "Gender": "male",
+  "MaritalStatus": "single",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "SELF_EMPLOYED",
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "2026-06-20 23:35 — [CareerState] industry=service|employer=large|level=1|tenure=1|income=low|careerMod=0.92|lastT=0|skill=general:0.21,operations:0.03|bizId=BIZ-00030|Updated:c99\n[Compressed: 20 entries | ? → ? | Dominant:Neighborhood,PrevEvening,Sports | Archetype:Striver | Mods:relentless,outgoing,devoted to family | AsOf:c115]\nY3C6 — [Personal] re-read an old journal page and didn't recognize the handwriting mood\nY3C7 — [Neighborhood] navigated Downtown's busy streets\nY3C7 — [Personal] thought about an old friend on the walk home\nY3C7 — [Civic Perception] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C8 — [Strain] worked through another weekend and called it fine\nY3C8 — [Sports-Win] memorized the starting rotation for the Oaks and tested themselves on the BART ride home\nY3C8 — [Civic Perception-Openness-Down-S] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C8 — [Daily-Composure-Up-S] slipped into the back pew at Foothill Baptist Tabernacle just to sit somewhere air-conditioned and quiet\nY3C8 — [Civic Perception-Openness-Up-S] a bartender wipes glasses while half-listening to regulars debate downtown revitalization plans\nY3C9 — [Strain] could not switch off, even at the table\nY3C9 — [Neighborhood-Openness-Up-S] walked the perimeter of the Coliseum District Development and tried to picture what it would look like in five years\nY3C9 — [Neighborhood-Outabout-Up-S] felt a lift at Miso Metro after the win\nY3C9 — [Daily-Integrity-Up-S] put on their good suit for the Sunday service because some traditions still matter\nY3C9 — [Money] the last debt cleared — the ledger finally reads clean\nY3C10 — [Strain] the third late night this week, and the ceiling again at four\nY3C10 — [Undocked-Audience] argued whether an immigration attorney belongs in a cockpit at all and lost the argument to the belt haul\nY3C10 — [PrevEvening-Outabout-Up-S] the clink of glasses and murmur of conversation spills out onto the sidewalk from a packed bar\nY3C11 — [Strain] worked through another weekend and called it fine\nY3C11 — [Neighborhood-Composure-Down-S] ran the numbers on staying put another year\nY3C11 — [PrevEvening-Outabout-Up-S] still feeling the energy from last night's city buzz\nY3C12 — [Neighborhood-Outabout-Up-S] felt the urban rhythm of the city center\nY3C12 — [Strain] could not switch off, even at the table\nY3C13 — [Background-Fandom-Up-S] watched part of a daily sports highlight\nY3C13 — [Sports-Fandom-Up-S] traded an extra ticket for a promise to bring the kid next time\nY3C13 — [Media-Composure-Down-S] disagreed with a Tribune column out loud to an empty kitchen near a bench outside the courthouse\nY3C14 — [Strain] could not switch off, even at the table\nY3C14 — [Neighborhood-Outabout-Up-S] stepped over a puddle reflecting the Tribune Tower neon and thought about taking a picture"
+ },
+ "page": [
+  {
+   "createdAt": "2026-07-09T12:30:14.091Z",
+   "type": "reflection",
+   "customId": "cp-POP-00240-c119-morning",
+   "content": "Honestly? I’m tired. Not just from the long hours—it’s the weight of making sure my family never feels the lack I did growing up. Every brushstroke feels like a step toward something, but sometimes I wonder if I’m running just to stay in place. Downtown’s energy keeps me going, but deep down, I’m scared of slowing down, scared of what happens if I do. And now with the A’s trading Richards… it’s like even the things you think are solid can just vanish."
+  },
+  {
+   "createdAt": "2026-08-06T02:30:18.434Z",
+   "type": "reflection",
+   "customId": "cp-POP-00240-c102-night",
+   "content": "The streetlights flicker near the old laundromat—same as always—but I noticed Mrs. Chen’s grandson fixing the sign yesterday, hammering it straight. Kids still laugh past midnight sometimes, tossing a ball against the brick wall by SpeedyBurger, and part of me wants to tell them to quiet down, but another part remembers doing the same damn thing. The 44th Table had its Christmas lights up early this year, twinkling through the fog, and I caught myself staring too long one night, wondering when holidays stopped feeling like rest and just became more work. Downtown hums even when it’s silent, like the buildings are holding their breath."
+  },
+  {
+   "createdAt": "2026-09-17T02:30:25.135Z",
+   "type": "reflection",
+   "customId": "cp-POP-00240-c107-night",
+   "content": "The new streetlights cut deep shadows between the buildings—better, I guess, but still feels like something’s lurking in those sharp lines. Heard Mrs. Chen arguing with her grandson again last night, voice tight over the clatter of dishes. That kid’s always fixing things, but no one’s fixing what’s between them. And the hum of the freeway never stops, even at 3 AM—like the city’s whispering it won’t let anyone rest too easy. Sometimes I just stand at the window, wondering if quiet’s even possible here."
+  }
+ ],
+ "readError": null
+}

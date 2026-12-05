@@ -1,0 +1,51 @@
+{
+ "popid": "POP-00732",
+ "name": "Deon Whitfield",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Community Organizer",
+  "Neighborhood": "West Oakland",
+  "OrginCity": "",
+  "BirthYear": "1988",
+  "ageAt2042": 54,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "1",
+  "ChildrenIds": [
+   "POP-00979"
+  ],
+  "childrenNames": [
+   "Jasper Whitfield"
+  ],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00028",
+  "employerName": "West Oakland Community Center",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 13 entries | ? → ? | Dominant:Personal,Daily,Civic Perception | Archetype:Drifter | AsOf:c116]\nY3C3 — [Holiday] the holiday season brings warmth to the city, with Hanukkah lights twinkling in windows and festive gatherings filling the air.\nY3C5 — [Neighborhood] argued about the best tamale cart on International Boulevard and refused to back down\nY3C6 — [FirstFriday] discovered new local artists\nY3C7 — [Career] felt slightly more confident in their role\nY3C7 — [Neighborhood] watched the ferry cut across the bay at sunset and felt lucky to live this close to the water\nY3C7 — [Daily] caught a busker's tune on the corner and hummed it the rest of the walk\nY3C7 — [Neighborhood] a flyer for a seniors lunch program flutters on a community bulletin board\nY3C7 — [Daily] spent an hour moving money around to work a little harder\nY3C8 — [Neighborhood-Composure-Up-S] watched the ferry cut across the bay at sunset and felt lucky to live this close to the water\nY3C9 — [Lifestyle-Openness-Up-S] listened to a style of music they'd always skipped, twice near a porch-lit block\nY3C9 — [Civic Perception-Composure-Up-S] saw an Oakland Alternative Response Initiative team de-escalate a situation quietly on the corner\nY3C9 — [Bond] Celeste Tran became a real friend, not just a colleague\nY3C10 — [Civic Perception-Composure-Up-S] braced for the sound of pile drivers and realized they had already started tuning it out\nY3C10 — [Personal-Openness-Up-S] re-read an old journal page and didn't recognize the handwriting mood\nY3C10 — [Micro-Event-Composure-Up-S] caught the coffee order coming out of their mouth before deciding to order it\nY3C11 — [Neighborhood-Composure-Down-S] took a different route home after the recent break-ins around West Oakland\nY3C12 — [Sports-Fandom-Up-S] listened to the ninth inning on the porch radio and let the street hear it too\nY3C12 — [Civic Perception-Composure-Up-S] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C12 — [Neighborhood-Composure-Down-S] ran the numbers on staying put another year\nY3C12 — [Daily-Warmth-Up-S] carried three boxes of canned goods from the pantry truck and felt it in their lower back\nY3C13 — [Daily-Family-Down-S] walked past the bedroom that stays clean now and closed the door without going in\nY3C13 — [Civic Perception-Composure-Up-S] heard someone at the cafe complain about the Baylight District noise and bit their tongue\nY3C13 — [Sports-Fandom-Up-S] stopped to watch the game replay on the bar tv, leaning against the counter\nY3C13 — [Sports-Fandom-Up-S] the city buzzes with energy after the A's third straight win, fans wearing green and gold everywhere.\nY3C14 — [Daily-Composure-Up-S] closed their eyes during the choir solo and actually felt the tension leave their shoulders\nY3C14 — [Work-Sociability-Up-S] counted folding chairs twice before the meeting and set out one more\nY3C14 — [Neighborhood-Warmth-Up-M] stopped by Celeste Tran's place and stayed longer than planned"
+ },
+ "page": [
+  {
+   "createdAt": "2026-11-24T18:30:22.882Z",
+   "type": "reflection",
+   "customId": "cp-POP-00732-c117-midday-tue",
+   "content": "You know, I was walking past the corner store on Market this morning, and there was this old man—Mr. Delgado, he's been on this block for thirty years—sitting on the milk crate he keeps out front. He wasn't doing anything special, just watching the street. And there was a kid, maybe twelve, on a scooter who stopped and asked him for the time. Mr. Delgado told him, and then he said, \"You know, they used to sell penny candy right there,\" pointing at the spot where the ATM now is. The kid just nodded and scooted off.\n\nNobody else would've caught that. But that's West Oakland for you—the layers. The new stuff sits right on top of the old, and if you're not paying attention, you miss the way it all stacks. I stood there a second, thinking about how my own kid Jasper used to ride that same sidewalk, and now he's grown. It's just... a moment you don't get back."
+  },
+  {
+   "createdAt": "2026-11-24T23:00:24.491Z",
+   "type": "reflection",
+   "customId": "cp-POP-00732-c117-CONVO-tue",
+   "content": "Hey, Jasper. Good to see you out here. Your mom said you've been putting in extra hours at the shop—you taking a break, or just passing through the neighborhood?\nThat's good to hear, son. Busy's better than the alternative. Listen, I was thinking about grabbing a bite at the usual spot—you got time for a quick lunch, or you gotta get back?\nAlright then, I won't argue with that. You know, I was watching the replay at the bar yesterday—that young kid Clark's got some real promise at the plate. Reminds me a bit of how Aitken started out."
+  },
+  {
+   "createdAt": "2026-11-26T19:18:35.567Z",
+   "type": "reflection",
+   "customId": "cp-POP-00732-c117-PRESS-thu-obpccp",
+   "content": "*[Deon shifts on his feet a little, looks out toward the street as if checking for someone, then nods slowly.]*\n\nYeah, I can talk about that. I've lived here twenty-some years now. I own my house—barely, mortgage's still a big chunk of every month. But I've seen a lot of folks come and go. And the ones who stay, they ain't the ones with the most money. They're the ones with the deepest roots, or the ones too stubborn to let go.\n\nStaying costs. It costs you peace of mind when you see the rent go up on your neighbor who's been there since before you. It costs you sleep when the landlord starts making noise about \"renovating\" and you know what that means. It costs you energy—every day, you're watching, you're helping folks with the pantry, you're going to the tenant defense office, you're talking to people at the cafe even when you'd rather just eat your sandwich.\n\nI'm lucky. I can pay my bills. But I got neighbors who work two jobs and still wonder if they'll be here next year. Staying means being there for each other, even when you're tired. It means biting your tongue sometimes, because you can't afford to lose your cool—you gotta keep the relationships so you can keep the block together.\n\nAnd what does it cost? It costs you some of your dreams, honestly. You don't plan that big trip, you don't fix the fence, you put it off. You pour your money and your time into just *holding the line*. That's what it takes. It ain't glam"
+  }
+ ],
+ "readError": null
+}

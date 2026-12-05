@@ -1,0 +1,35 @@
+{
+ "popid": "POP-00119",
+ "name": "Beverly Peterson",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Scout, Oakland A's",
+  "Neighborhood": "East Oakland",
+  "OrginCity": "Oakland",
+  "BirthYear": "1997",
+  "ageAt2042": 45,
+  "Gender": "female",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "1",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00005",
+  "employerName": "Oakland Athletics",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 11 entries | ? → ? | Dominant:Neighborhood,Sports,Compressed | Archetype:Drifter | Mods:a real fan | AsOf:c116]\nY3C5 — [Neighborhood] made a quick stop at a lunch truck by the cranes\nY3C5 — [Background] rearranged the front room and kept walking in to look at it near a fenced build site\nY3C5 — [Sports] argued the bullpen order at the barbershop like it was city policy\nY3C5 — [Neighborhood] heard the steady thump of a bassline from three cars down at the stoplight and nodded along near a lunch truck by the cranes\nY3C6 — [Sports] sensed the city's sports excitement\nY3C6 — [PrevEvening] heard about The Reaves Line Founding Celebration over in Downtown last night\nY3C6 — [Civic Perception] read the flyer about the Fruitvale Transit Hub delays and shook their head at the timeline\nY3C7 — [Background] brought home a new plant and picked its spot carefully\nY3C7 — [Lifestyle] started a small project with no deadline and no reason\nY3C7 — [Holiday] felt the romantic atmosphere\nY3C9 — [Undocked-Audience] someone at the bar called a napkin a ledger and nobody laughed\nY3C10 — [Daily-Family-Down-S] watched their teenager walk into school without looking back and remembered when they used to wave\nY3C10 — [Personal-Composure-Down-S] couldn't shake a strange dream through the morning coffee\nY3C10 — [Civic Perception-Sociability-Up-S] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C11 — [Neighborhood-Openness-Up-S] walked the perimeter of the Coliseum District Development and tried to picture what it would look like in five years\nY3C11 — [Civic Perception-Openness-Down-S] read the flyer about the Fruitvale Transit Hub delays and shook their head at the timeline near a lot mid-frame\nY3C11 — [Civic Perception-Openness-Down-S] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C12 — [Media] read the Tribune's front page twice — once for the news, once to see who was in it\nY3C12 — [Civic Perception-Openness-Down-S] read the flyer about the Fruitvale Transit Hub delays and shook their head at the timeline\nY3C12 — [Home-Composure-Up-S] ten weeks in East Oakland — the move worked\nY3C13 — [Media-Warmth-Up-S] saved the Tribune clipping with their neighborhood in it — the good one\nY3C13 — [Civic Perception-Sociability-Up-S] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C14 — [Personal-Composure-Up-S] found a quiet minute at Flatlands Soul Kitchen and felt the season starting to turn\nY3C14 — [Media-Sociability-Down-S] heard the recap of last night's game start up at the counter and took the coffee to go\nY3C14 — [Neighborhood-Openness-Up-S] walked the perimeter of the Coliseum District Development and tried to picture what it would look like in five years\nY3C14 — [Neighborhood-Sociability-Up-M] talked with Mac Hillie over the fence about nothing in particular\nY3C14 — [Neighborhood-Sociability-Up-M] ran into Duarte Washerman at Eastside Family Market and ended up staying"
+ },
+ "page": [
+  {
+   "createdAt": "2026-09-18T18:17:19.374Z",
+   "type": "reflection",
+   "customId": "cp-POP-00119-c107-PRESS",
+   "content": "I've seen that community programs in East Oakland are really making a difference, and it's great to see people like Marcus Whitfield founding initiatives that help our neighborhood."
+  }
+ ],
+ "readError": null
+}

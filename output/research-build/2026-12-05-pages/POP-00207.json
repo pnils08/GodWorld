@@ -1,0 +1,59 @@
+{
+ "popid": "POP-00207",
+ "name": "Owen Tower",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Taxi driver",
+  "Neighborhood": "Fruitvale",
+  "OrginCity": "",
+  "BirthYear": "1985",
+  "ageAt2042": 57,
+  "Gender": "",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "1",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "SELF_EMPLOYED",
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 13 entries | ? → ? | Dominant:Neighborhood,Sports,Compressed | Archetype:Connector | Mods:relentless,magnetic,curious,steady,family-minded,often out | AsOf:c115]\nY3C4 — [Reputation] the bar went silent for UNDOCKED the way it used to for a late A's lead\nY3C4 — [Neighborhood] overheard a stranger asking about rents on a block nobody used to ask about\nY3C5 — [Civic Perception] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C6 — [Neighborhood] walked past the old Mandela Parkway encampment site and felt the quiet tension of the new development\nY3C6 — [Personal] made a night of it for UNDOCKED — chairs in the hallway, someone keeping score on a napkin\nY3C6 — [Sports] debated what an expansion team owes its city and decided: everything\nY3C6 — [Civic Perception] attended a community feedback session for the Fruitvale Transit Hub Phase II and actually felt heard near Fruitvale BART area\nY3C6 — [Money] an unplanned $6700 week — savings took the hit\nY3C7 — [Neighborhood] crossed paths with someone familiar at a vendor by the transit stop\nY3C7 — [PrevEvening] overheard someone saw Warriors Alumni Thompson at Da Dough in Temescal last night\nY3C8 — [PrevEvening-Composure-Down-S] stayed cautious after hearing last night felt tense\nY3C8 — [Daily-Composure-Down-S] checked the front door lock three times after everyone else was asleep\nY3C9 — [Media] disagreed with a Tribune column out loud to an empty kitchen\nY3C9 — [Lifestyle-Openness-Up-S] spent too long in a bookstore aisle they'd never stopped at\nY3C9 — [Civic Perception-Openness-Up-S] a group gathers around a transit hub map, pointing and discussing the proposed changes\nY3C10 — [Friction] the for-rent signs outnumbered the welcome mats this month\nY3C10 — [PrevEvening-Outabout-Up-S] overheard coworkers talking about last night's scene\nY3C10 — [Neighborhood-Composure-Down-S] ran the numbers on staying put another year\nY3C11 — [Civic Perception-Composure-Up-S] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever. near Fruitvale BART area\nY3C11 — [Civic Perception-Openness-Up-S] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence\nY3C12 — [Education] engaged lightly with educational or informational content\nY3C12 — [Sports-Fandom-Up-S] the city buzzes with energy after the A's third straight win, fans wearing green and gold everywhere.\nY3C12 — [Personal-Warmth-Up-S] thought about an old friend on the walk home\nY3C13 — [Daily-Family-Down-S] walked past the bedroom that stays clean now and closed the door without going in\nY3C13 — [Neighborhood-Outabout-Up-S] overheard a stranger asking the way to a new shop on the block and pointed them right to it near the station plaza\nY3C13 — [Neighborhood-Outabout-Up-S] noticed the new streetlights went in before anyone had to ask\nY3C13 — [Bond] Ariana Reyes became a real friend, not just a colleague\nY3C14 — [Daily-Sociability-Up-M] spent the afternoon with Ariana Reyes at Darrin Davis Youth Community Events and lost at a game they had just learned\nY3C14 — [Neighborhood-Outabout-Up-S] caught themselves bragging a little about the neighborhood lately\nY3C14 — [Neighborhood-Sociability-Up-M] had dinner with Nadia Alvarez at Taquería El Andén"
+ },
+ "page": [
+  {
+   "createdAt": "2026-07-05T12:30:17.117Z",
+   "type": "reflection",
+   "customId": "cp-POP-00207-c100-morning",
+   "content": "There’s that bench by the old plum tree near the community garden—the one with the chipped green paint. I sit there sometimes when the light’s just right, watching the neighborhood wake up. The abuelos walking their dogs, the kids dragging backpacks, the smell of coffee and pan dulce from the bakery down the block. Nobody bothers me there, but I’m still part of the hum of things. It’s where I remember why I stayed all these years."
+  },
+  {
+   "createdAt": "2026-07-10T17:30:13.386Z",
+   "type": "reflection",
+   "customId": "cp-POP-00207-c100-midday",
+   "content": "Saw Mrs. Nguyen's laundry line today - those bright pink rubber gloves clipped up next to her husband's A's jersey, flapping in the breeze. Thirty years she's been hanging those same gloves every wash day. Makes me wonder how many dishes those hands have scrubbed, how many grandkids they've held. Funny what sticks around in a neighborhood like ours - same gloves, same tree, same people, just older."
+  },
+  {
+   "createdAt": "2026-08-07T02:30:19.329Z",
+   "type": "reflection",
+   "customId": "cp-POP-00207-c102-night",
+   "content": "That damn squeak in the driver’s side door—been meaning to fix it for weeks. Every fare hears it, gives me that look like *you really gonna let your cab sound like this?* But then I get home, and Lucia’s got her hands full with the kid, and the A’s are blowing another lead, and suddenly it’s midnight. It’s not the squeak, really. It’s that I keep telling myself *tomorrow* and tomorrow’s just another day I let slide."
+  },
+  {
+   "createdAt": "2026-08-13T12:30:24.212Z",
+   "type": "reflection",
+   "customId": "cp-POP-00207-c103-morning",
+   "content": "Lucia and me—it’s steady, but it’s not always smooth. We’ve been together long enough to know how to move around each other’s edges, but sometimes I feel like we’re just treading water, keeping the house running, the kid fed. She’s got her thing with her wellness work, and I’m out driving all hours, and we don’t always get the time to really *talk*, you know? Still, there’s something about her laugh, the way she rolls her eyes at my jokes, that reminds me why we’re here. It’s not fireworks every day, but it’s solid, and I think that’s worth something."
+  },
+  {
+   "createdAt": "2026-09-24T02:30:27.953Z",
+   "type": "reflection",
+   "customId": "cp-POP-00207-c108-night",
+   "content": "Been feeling like I’m running on fumes lately, but I can’t stop moving. It’s like if I slow down, everything’ll catch up to me—the bills, the squeak in the cab door, the way Lucia and I keep missing each other. I tell myself it’s just the grind, but deep down, I’m scared I’m missing something bigger, something I can’t name. The neighborhood’s changing too, like it’s slipping through my fingers. I want to hold onto it, but I don’t even know if I’m holding onto myself anymore."
+  }
+ ],
+ "readError": null
+}

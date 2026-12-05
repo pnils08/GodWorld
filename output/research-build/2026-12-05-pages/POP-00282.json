@@ -1,0 +1,35 @@
+{
+ "popid": "POP-00282",
+ "name": "Edmund Alegero",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Construction laborer",
+  "Neighborhood": "Lake Merritt",
+  "OrginCity": "",
+  "BirthYear": "1990",
+  "ageAt2042": 52,
+  "Gender": "male",
+  "MaritalStatus": "divorced",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "4",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "SELF_EMPLOYED",
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 14 entries | ? → ? | Dominant:Neighborhood,Daily,Sports | Archetype:Anchor | Mods:driven,steady,family-minded | AsOf:c116]\nY3C6 — [Daily] treated the family to takeout on a Friday and called it earned\nY3C6 — [Civic Perception] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence near a small park\nY3C7 — [Background] had a quiet moment at home\nY3C7 — [PrevEvening] noticed neighbors being more watchful today near a bench near the water\nY3C7 — [Civic Perception] read the flyer about the Fruitvale Transit Hub delays and shook their head at the timeline\nY3C7 — [Personal] watched an old man feed pigeons like a ritual and wondered what theirs was\nY3C7 — [Money] the last debt cleared — the ledger finally reads clean\nY3C8 — [Neighborhood-Outabout-Up-S] walked the Mandela Parkway median under the trees and took the long way home\nY3C8 — [Civic Perception-Composure-Up-S] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C8 — [Neighborhood-Sociability-Up-S] the lantern parade winds its way around the lake, casting a warm glow\nY3C9 — [Personal-Composure-Down-S] overheard a goodbye at the corner that sounded permanent, and carried it a block\nY3C9 — [Personal-Composure-Up-S] found a quiet minute at a bench near the water and felt the season starting to turn\nY3C10 — [FirstFriday-Sociability-Up-S] felt the creative energy of First Friday\nY3C10 — [Daily-Integrity-Up-S] put on their good suit for the Sunday service because some traditions still matter\nY3C11 — [Undocked-Audience] walked past the window twice before they went in, then acted like it was nothing\nY3C11 — [Daily-Composure-Up-S] felt a quiet tradeoff settle into place near a front porch\nY3C12 — [Media] read the Tribune's front page twice — once for the news, once to see who was in it\nY3C12 — [Personal-Drive-Up-S] noticed younger people asking them for advice now\nY3C12 — [Sports-Fandom-Up-S] bought a new A's jersey and the hum of a bassline from a passing car\nY3C12 — [Media] disagreed with a Tribune column out loud to an empty kitchen\nY3C13 — [Maneuver-Climb] playing to climb — the house first\nY3C13 — [Personal-Warmth-Down-S] saw a stranger drop a glove and let them get half a block before deciding it wasn't theirs to chase\nY3C13 — [Civic Perception-Openness-Up-S] attended a community feedback session for the Fruitvale Transit Hub Phase II and actually felt heard near the pergola\nY3C14 — [Daily-Composure-Up-S] closed their eyes during the choir solo and actually felt the tension leave their shoulders"
+ },
+ "page": [
+  {
+   "createdAt": "2026-11-17T19:16:50.753Z",
+   "type": "reflection",
+   "customId": "cp-POP-00282-c116-PRESS-tue-eknjnj",
+   "content": "Getting my own place in Lake Merritt is a big deal for me. It's a step up, you know? I've been working hard, and it's nice to have a spot that's just mine. I've been following the A's news, and it's tough to see Mark Aitken leave. He's from around here, and he's always been involved in the community. But I'm trying to focus on my own game, you know? I've got my own things to work on."
+  }
+ ],
+ "readError": null
+}

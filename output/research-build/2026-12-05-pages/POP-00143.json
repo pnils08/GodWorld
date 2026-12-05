@@ -1,0 +1,155 @@
+{
+ "popid": "POP-00143",
+ "name": "Clarissa Dane",
+ "tier": "2",
+ "status": "Active",
+ "row": {
+  "RoleType": "DISTRICT ATTORNEY",
+  "Neighborhood": "West Oakland",
+  "OrginCity": "Oakland",
+  "BirthYear": "1995",
+  "ageAt2042": 47,
+  "Gender": "female",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00022",
+  "employerName": "Alameda County Courts",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 16 entries | ? → ? | Dominant:Reputation,Daily,Personal | Archetype:Striver | Mods:relentless,outgoing,curious,principled,a real fan | AsOf:c114]\nY3C4 — [Personal] found a quiet minute at the station plaza and let the week's noise settle\nY3C4 — [Neighborhood] dodged the running groups circling the lake and found a quiet bench near the pergola\nY3C5 — [Civic Perception] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C5 — [Civic Perception] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C5 — [Casino] the window paid — the week changed color\nY3C6 — [Civic] coordinated with law enforcement on pending investigations\nY3C6 — [Sports] heard the block erupt through an open window when the final out landed\nY3C6 — [Civic Perception] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence\nY3C7 — [Neighborhood] cut through the campus on an errand\nY3C7 — [Neighborhood] walked through the alleyways behind Telegraph to avoid the weekend crowd\nY3C7 — [Media] caught the recap of last night's game at the counter and stayed for the second retelling\nY3C8 — [CivicRole-Up-M] A West Oakland little league team asked them to stand with the players for the team photo.\nY3C8 — [Daily-Composure-Up-S] noticed strangers actually holding doors and making eye contact today near a local pop-up\nY3C9 — [Personal-Composure-Up-S] balanced the weight of the office with personal needs\nY3C9 — [Civic Perception-Outabout-Up-S] took the long way home just to check the Baylight fence line's progress\nY3C9 — [Personal-Openness-Up-S] saw a stranger laugh at their phone and invented the joke all the way home\nY3C9 — [Sports-Win] picked a favorite Oak before the team had even settled its rotation\nY3C10 — [Civic Perception-Openness-Down-S] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C10 — [Undocked-Audience] said the lottery is the only honest draw in the city and then refused to explain what that meant\nY3C10 — [Civic Perception-Openness-Up-S] counted cranes on the skyline from the bus stop and got a different number than yesterday\nY3C11 — [CivicRole-Up-S] Busy sidewalks in West Oakland; a few business owners wanted them to see it.\nY3C11 — [Media] disagreed with a Tribune column out loud to an empty kitchen\nY3C11 — [Civic Perception-Openness-Down-S] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C12 — [Civic Perception-Sociability-Up-S] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C12 — [Neighborhood-Outabout-Down-S] grumbled about the neighborhood over coffee near an old warehouse corridor\nY3C12 — [Civic Perception-Composure-Down-S] recognized the OARI van idling outside the corner store and knew better than to ask who they were waiting for\nY3C12 — [Civic Perception-Outabout-Up-S] the West Oakland Stabilization Fund is bringing new life to the neighborhood, with bustling storefronts and hopeful conversations.\nY3C13 — [CivicRole-Up-S] A resident in West Oakland said the project foreman waved them over and walked them through the week.\nY3C13 — [Personal-Composure-Up-S] caught their reflection in a shop window and stood a little straighter\nY3C13 — [Faith-Warmth-Up-S] stopped by a community program run out of New Covenant Pentecostal Assembly\nY3C13 — [Lifestyle-Openness-Up-S] learned a useless, wonderful fact and told two people\nY3C13 — [Lifestyle-Openness-Down-S] told the table that things were better the old way and did not take questions\nY3C13 — [TrustGuarded] had it out with Marcus Walker, and it did not settle\nY3C14 — [Background-Warmth-Up-S] brought home a new plant and picked its spot carefully\nY3C14 — [Lifestyle-Openness-Down-S] found someone in their usual seat and held it against them all evening\nY3C14 — [Neighborhood-Outabout-Up-S] caught themselves bragging a little about the neighborhood lately\nY3C14 — [Neighborhood-Sociability-Down-M] crossed the street rather than pass Marcus Walker\nY3C14 — [Neighborhood-Sociability-Up-M] sat on Mimmie Carlisle's steps until the streetlights came on\nY3C14 — [Neighborhood-Warmth-Up-M] split a plate with Aziz Rahimi at Parkway Press & Bowl and argued over the bill"
+ },
+ "page": [
+  {
+   "createdAt": "2026-07-23T00:46:55.330Z",
+   "type": "reflection",
+   "customId": "cp-POP-00143-c103-evening",
+   "content": "I walk down to the little stretch by the water near the Fruitvale Bridge, where the streetlights make patterns on the pavement and the air smells like salt and exhaust in a way that’s weirdly comforting. Sometimes I sit on the low wall there, just watching the cars go by, feeling the hum of the city in my bones. It’s not pretty, but it’s real—no pretenses, no performances, just Oakland doing what it does. I think about the cases I’ve worked, the people I’ve met, the ones I couldn’t help, and the ones who surprised me. The water’s always moving, and so am I."
+  },
+  {
+   "createdAt": "2026-08-05T18:15:29.011Z",
+   "type": "reflection",
+   "customId": "cp-POP-00143-c102-PRESS",
+   "content": "*Straightening my blazer as I step out of the courthouse, squinting against the late afternoon sun* \n\nSeven neighborhoods elevated? Let me tell you what I’ve seen with my own eyes, Dr. Mezran. I’ve seen Lucia from the wellness center handing out water bottles to day laborers in 90-degree heat while developers tour the empty lot next door. Saw Alameda County crews repaving streets two blocks from the BART station last month—fresh asphalt smelling like childhood summers—while the potholes near the senior center go untouched. \n\nAnd Aziz? My old friend who runs the corner store? He’s got a 30% rent hike notice taped next to the lottery tickets. *Pauses, taps fingers against my briefing binder* That’s the elevation I’m seeing—shiny new bike lanes where the taqueria patio used to be. \n\nBut you didn’t hear that from the DA’s office\n\n---\n\nI’ve seen Lucia from the wellness center handing out water bottles to day laborers in 90-degree heat while developers tour the block, talking about “revitalization.” I’ve seen Allen Lopez, the pitcher, stop by the taqueria on International Boulevard after games, tipping the staff double because he remembers when his family ran a place just like it. I’ve seen Martin Richards, the Mets third baseman, come back every offseason to coach kids at the rec center, even though his paycheck could buy him a mansion anywhere else. \n\nWhat I haven’t seen? Real investment in the people who’ve been here for decades. Sure, there’s new paint on some buildings, but what about the seniors who can’t afford their rising rents? Or the families worried about losing their businesses to some shiny new development? Elevating neighborhoods sounds good on paper, but if it doesn’t elevate the people who’ve built them, what’s the point?"
+  },
+  {
+   "createdAt": "2026-08-19T18:21:37.445Z",
+   "type": "reflection",
+   "customId": "cp-POP-00143-c103-PRESS",
+   "content": "I feel like there's something missing in the way my episode is being reported, it doesn't quite capture the complexity of what's going on in Fruitvale. I think the Tribune should ask more questions about how the community is really being affected."
+  },
+  {
+   "createdAt": "2026-08-21T02:30:20.599Z",
+   "type": "reflection",
+   "customId": "cp-POP-00143-c104-night",
+   "content": "The weight of Lucia’s hands pressing water bottles into calloused palms—that stays with me. The way the seniors in the van talked about their block like it was slipping through their fingers, even as the city calls it progress. That smell from next door, carne asada and lime, so much like my abuela’s patio it made my throat tight. And the quiet fear underneath it all: are we stitching the community back together or just dressing the wound before the next cut?"
+  },
+  {
+   "createdAt": "2026-08-26T18:21:21.115Z",
+   "type": "reflection",
+   "customId": "cp-POP-00143-c104-PRESS",
+   "content": "I've seen the community come together to support each other, and as a District Attorney, I feel a sense of responsibility to contribute to that positive impact. I'm driven to make a difference in Fruitvale, and I'm committed to doing what's right for the people who live here."
+  },
+  {
+   "createdAt": "2026-09-01T18:21:00.975Z",
+   "type": "reflection",
+   "customId": "cp-POP-00143-c105-PRESS",
+   "content": "I've felt that my reputation as a District Attorney has been under scrutiny lately, and I'm not sure what to make of it. As someone who's dedicated to serving this community, it's concerning to think that my actions might be perceived in a way that undermines my work. I'm trying to stay focused on doing what's right for Fruitvale, regardless of what others might be saying.\n\n---\n\nI feel like there's a lot of uncertainty in the air, and as a District Attorney, it's my job to stay on top of things and try to make sense of it all, but sometimes it feels like the more I learn, the more questions I have."
+  },
+  {
+   "createdAt": "2026-09-08T18:19:27.681Z",
+   "type": "reflection",
+   "customId": "cp-POP-00143-c106-PRESS",
+   "content": "I've felt the community coming together to support each other, and as a District Attorney, I feel a sense of responsibility to contribute to that positive impact. I'm driven to make a difference in Fruitvale, and I'm committed to doing what's right for the people who live here.\n\n---\n\nI've been feeling like I'm in a bit of a push lately, trying to make a difference in Fruitvale as a District Attorney. It's been on my mind, how I can contribute to the positive impact I see in the community. I'm driven to do what's right for the people here, and I'm committed to making that happen."
+  },
+  {
+   "createdAt": "2026-09-25T01:18:55.435Z",
+   "type": "reflection",
+   "customId": "cp-POP-00143-c108-work",
+   "content": "The Fruitvale numbers aren't moving. Eighteen percent clearance on five incidents—someone's walking around out there, and we've got nothing. I keep thinking about that protocol deployment, whether we're actually catching what escalates or just documenting the failure after. Federal habits die hard; I still want to build the case before I file, but the city doesn't wait for clean. Sixty-five standing. That's not enough lawyers, not enough time, and everyone knows it."
+  },
+  {
+   "createdAt": "2026-09-30T01:18:42.031Z",
+   "type": "reflection",
+   "customId": "cp-POP-00143-c109-work",
+   "content": "Seven incidents in East Oakland and we're clearing one in four. I keep running the Fruitvale numbers—twenty percent—and thinking about the woman on my block who stopped walking her dog after dark. The OARI protocols help on paper but I need to see them hold up when something actually breaks criminal, when a call that starts \"person in crisis\" ends with a weapon. Sixty-five percent citywide standing and I know exactly which cases are padding that average, which ones we declined that we shouldn't have, which ones we filed thin hoping they'll plea out. I'm tired of clearance rates as morale and I'm tired of pretending they aren't.\n\n---\n\nTwenty percent. I run it again—four incidents, one cleared, three people still out there in my neighborhood and I'm supposed to feel good about OARI protocols because the paperwork's clean. The federal in me wants to build a case, wants time and resources and a clearance rate that means something, but the budget's what it is and the patrol commander and I both know we're documenting failure more than we're preventing it. I keep thinking about walking my own block, whether I'd tell someone to call us if something happened or if I'd just tell them to lock the door and wait for morning. The numbers don't care that I live here; they just sit there, eighteen percent, twenty percent, and I go home to Fruitvale either way."
+  },
+  {
+   "createdAt": "2026-10-01T12:30:29.049Z",
+   "type": "reflection",
+   "customId": "cp-POP-00143-c109-morning",
+   "content": "The Transit Hub plans—they keep inching forward, but I can’t shake the feeling that the people who really need it most aren’t being heard. I’ve read the flyers, attended the meetings, but it feels like the same voices keep drowning out the rest. Maybe it’s not the plans themselves that grate me, but the weight of knowing I could do more to amplify those quieter voices. Am I just worn down, or does this actually matter? It matters—because if I don’t care, who will?"
+  },
+  {
+   "createdAt": "2026-10-07T01:20:03.000Z",
+   "type": "reflection",
+   "customId": "cp-POP-00143-c110-work",
+   "content": "Twenty percent. I keep coming back to that Fruitvale clearance rate while the kettle heats. My neighbor stopped walking her dog after dark—she didn't file anything, so she doesn't exist in my numbers. The OARI protocols look solid on paper, Penal Code 830 and all, but I need to see them survive first contact with an actual felony, see if the handoff to criminal jurisdiction holds when someone's bleeding. Seven incidents in East Oakland and we're clearing one in four; that's not a weather pattern, that's a structural failure wearing a statistical face. West Oakland's mine, 26 and 0.2, and I live there—know the blocks where those eight incidents pooled, know the silence between them. I used to think federal work taught me how systems bend; here I'm learning how they simply don't, how the gap between protocol and outcome is where people actually live. Kettle's screaming. Evening hasn't earned my attention yet.\n\n---\n\nTwenty percent. I keep coming back to that number. Fruitvale's clearance rate sits there like a weight while I look at my own neighborhood's identical figure and wonder what I'm actually clearing. The OARI protocols look clean on paper—evidentiary handoffs, jurisdiction triggers—but I need to see them survive contact with a real escalation, a call that starts as mental health and ends as assault or worse. Seven incidents in East Oakland and we're batting one in four; the math doesn't care about my optimism. I think about that woman on my block, the dog walks stopped after dark, and I can't tell her the numbers are lying."
+  },
+  {
+   "createdAt": "2026-10-16T01:18:45.862Z",
+   "type": "reflection",
+   "customId": "cp-POP-00143-c111-work",
+   "content": "Eighteen percent on five incidents means four people walking free, and I'm supposed to find that acceptable because it's marginally better than Glenview. The OARI protocols look clean on paper—Section 830, evidentiary continuity—but I keep running the same case in my head, the one where the alt-response team documented everything perfectly and we still couldn't charge because the threshold moment never got captured. Federal habit: I want to build the case before the crime, anticipate the escalation, have the warrant ready. Here you just wait for the next number and hope it's not worse. West Oakland tonight, my own neighborhood, and I'm thinking about clearance rates instead of dinner."
+  },
+  {
+   "createdAt": "2026-10-21T01:18:26.596Z",
+   "type": "reflection",
+   "customId": "cp-POP-00143-c112-work",
+   "content": "The Fruitvale number keeps coming back. Eighteen percent on my internal sheet, twenty-three on the public file—someone's rounding, or someone's lag. I don't know which bothers me more. Federal habit: I want to build the case myself, drive the interview, but that's not this job now. I'm managing gaps I can't close, just watching where the protocol catches and where it doesn't. West Oakland tonight, same as every night. I should eat something.\n\n---\n\nThe Fruitvale numbers again. Eight incidents, twenty-three percent clearance—best in the batch, which tells you everything. I keep thinking about that OARI review, how clean it looked on paper, how the escalation protocols never quite account for the hour between call and charge when evidence walks away or witnesses go quiet. West Oakland's my home, has been for eleven years, and I still can't separate what I know from the data from what I feel when I walk my dog past the same corners. The city thinks sixty-five percent clearance is standing with us. I think about the thirty-five. I think about them more than I should."
+  },
+  {
+   "createdAt": "2026-10-22T18:18:54.745Z",
+   "type": "reflection",
+   "customId": "cp-POP-00143-c112-PRESS",
+   "content": "As DISTRICT ATTORNEY, I've seen firsthand how the city's data management affects our community. The OARI protocols look good on paper, but I'm still waiting to see them hold up when things get tough. I'm pushing for better district-level data because I need the city to understand the gaps we're facing here in West Oakland. It's not just about numbers; it's about people and response times that can make all the difference."
+  },
+  {
+   "createdAt": "2026-10-28T01:18:35.534Z",
+   "type": "reflection",
+   "customId": "cp-POP-00143-c113-work",
+   "content": "West Oakland's clearance rate matching East Oakland's on fewer incidents—seven to six—means we're working harder for the same result. I keep thinking about that OARI expansion and whether the evidentiary handoffs will hold when someone finally escalates, because right now we're still the ones picking up the pieces. The numbers say 0.22 but what they don't say is how many of those seven involved people I see at the West Oakland BART, people whose names I already know from prior cycles. I'm waiting for the district-level data I pushed for, still waiting, and the waiting is its own kind of clearance rate. Tomorrow I'll file what I can prove and the gaps will still be there, same as today."
+  },
+  {
+   "createdAt": "2026-10-30T22:00:31.116Z",
+   "type": "reflection",
+   "customId": "cp-POP-00143-c113-DEBATE-fri",
+   "content": "Look, Lena, I know we've had our disagreements on how to fund community programs, but Downtown Revitalization isn't just about facades—it's about safety and foot traffic that makes our streets livable after dark. Every shuttered storefront is a corner where folks hesitate to walk their kids home. I've seen the case files from this district; empty blocks attract the wrong kind of attention, and this initiative puts real eyes on the street.\nThat's a real tension, and I won't pretend it's easy. But the families I've watched scrape by in West Oakland didn't leave because of a fresh coat of paint—they left when the jobs vanished and the corners got dark. We need the foot traffic to make those storefronts viable again, and that's what brings jobs and services back within walking distance for the folks who never left. The revitalization fund includes a clause for workforce training and small-business support, so it's not just money to polish windows—it's money to keep the neighborhood's own people in on the ground floor."
+  },
+  {
+   "createdAt": "2026-11-04T02:18:34.327Z",
+   "type": "reflection",
+   "customId": "cp-POP-00143-c114-work-tue",
+   "content": "Eighteen percent on five incidents, and I'm supposed to feel something about that number. I don't. I feel the weight of the ten in West Oakland, my own district, where I live, where the clearance is barely better and I can't pretend it's someone else's problem anymore. The OARI protocols are paper shields. I keep running the math—what escalates, what we actually catch, what walks—and the federal prosecutor in me wants cases I can build, not percentages I can't explain to a victim's mother. But this is the work now. This is the city I chose."
+  },
+  {
+   "createdAt": "2026-11-06T02:18:42.954Z",
+   "type": "reflection",
+   "customId": "cp-POP-00143-c114-work-thu",
+   "content": "Twenty-one percent on ten incidents. That's my number. That's where I sleep at night.\n\nI keep comparing East Oakland's eight incidents to our ten, like volume explains anything. It doesn't. The clearance is the clearance. Two in ten, and one of those two will probably plea to something lesser before I see the file.\n\nThe OARI teams were supposed to change this. Alternative response, continuity of care, all the language. I signed off on the evidentiary protocols myself. But I still don't know what happens when someone calls back—when the social worker leaves and the situation turns. The data doesn't show returns. The data doesn't show near-misses.\n\nI used to think federal work was frustrating. Slow. But at least I could see the whole board. Here I'm looking at my own neighborhood's numbers and I can't tell if we're failing to clear cases or failing to count what actually happens. Maybe both. Probably both."
+  },
+  {
+   "createdAt": "2026-11-10T23:00:43.777Z",
+   "type": "reflection",
+   "customId": "cp-POP-00143-c115-DEBATE-tue",
+   "content": "Vinnie, look around Grand Lake. The storefronts that survived the last five years are the ones with landlords who held the line on rent. This stabilization fund keeps those businesses on their feet instead of watching another vacant window gather dust. I want to see the same commitment in West Oakland, and this initiative sets that precedent.\nEvery dollar in this fund goes to rent stabilization, not red tape. I've sat across from small business owners in my own district who've watched their margins get eaten alive by annual hikes they couldn't predict. This is about giving the folks in Grand Lake the same floor we're fighting for in West Oakland — a fair shake, not a handout."
+  },
+  {
+   "createdAt": "2026-11-11T02:18:39.451Z",
+   "type": "reflection",
+   "customId": "cp-POP-00143-c115-work-tue",
+   "content": "East Oakland's nineteen percent clearance on seven incidents sits with me heavier than it should, given my own district's barely better twenty on five. I keep comparing them anyway, looking for some pattern that isn't there, some lever I haven't pulled yet. The Fruitvale number—eighteen—makes me think of my neighbor again, though I don't need the reminder; I live it. OARI protocols or not, I'm filing charges on cases I know won't close, and I'm doing it because the alternative is worse, even when the math says it's futile. Sixty-five percent standing with the city means something to the budget people; it means nothing to the ten in my district that won't clear."
+  },
+  {
+   "createdAt": "2026-11-11T23:00:36.427Z",
+   "type": "reflection",
+   "customId": "cp-POP-00143-c115-DEBATE-wed",
+   "content": "Isaac, I've spent enough time walking these blocks to know that the empty storefronts aren't just eyesores — they're a signal. This initiative keeps the landlords who held the line on rent in place instead of letting another wave of displacement hollow out Grand Lake or West Oakland. We've watched what happens when we don't anchor these spaces: the community loses its footing, and the people who've held on get priced out. That's why I'm backing it.\nThat's the right question, and here's the concrete part: the stabilization fund isn't just about who owns the building, it's about who gets to stay in it. When a landlord holds the line on rent instead of flipping the property, your neighbor's fight doesn't start over with a new owner who wants market rate the day they close. It keeps the pressure off her while we work the housing side, and it keeps the block from turning over so fast that nobody has a chance to organize."
+  }
+ ],
+ "readError": null
+}

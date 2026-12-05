@@ -1,0 +1,53 @@
+{
+ "popid": "POP-00252",
+ "name": "Hector Leech",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Dishwasher",
+  "Neighborhood": "Jack London",
+  "OrginCity": "",
+  "BirthYear": "1983",
+  "ageAt2042": 59,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "3",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00041",
+  "employerName": "Green & Gold Tavern",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 13 entries | ? → ? | Dominant:Background,Daily,Personal | Archetype:Striver | Mods:relentless,magnetic,warm,curious,steady,devoted to family | AsOf:c115]\nY3C3 — [Neighborhood] enjoyed the district's evening atmosphere\nY3C4 — [Civic Perception] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence\nY3C5 — [Lifestyle] tried a new recipe that mostly worked\nY3C5 — [Lifestyle] learned a useless, wonderful fact and told two people\nY3C5 — [Neighborhood] noticed three new pop-up restaurants on Telegraph and wondered how long any of them would last\nY3C5 — [Media] saved the Tribune clipping with their neighborhood in it — the good one\nY3C6 — [Civic Perception] braced for the sound of pile drivers and realized they had already started tuning it out\nY3C6 — [Neighborhood] walked past the old Mandela Parkway encampment site and felt the quiet tension of the new development\nY3C7 — [Neighborhood] noticed a familiar face missing from the morning routine\nY3C7 — [Daily] moved everything up off the floor, just in case\nY3C8 — [Neighborhood-Outabout-Up-S] navigated the stroller traffic on College Avenue and silently judged the parking jobs\nY3C8 — [Daily-Composure-Up-S] quietly covered the table's coffee and waved off the thanks\nY3C8 — [Civic Perception-Composure-Up-S] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C9 — [Neighborhood-Composure-Down-S] noticed a familiar face missing from the morning routine\nY3C9 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit\nY3C10 — [Education] attended an evening talk at a local venue\nY3C10 — [Neighborhood-Outabout-Up-S] felt a lift at Dockhouse BBQ after the win\nY3C11 — [Daily-Family-Up-S] spent the evening sorting a box of things that used to be someone's\nY3C11 — [Sports-Win] checked the Civis Systems Field livestream just to see if the grass had been laid down yet\nY3C11 — [Media] disagreed with a Tribune column out loud to an empty kitchen\nY3C12 — [Civic Perception-Composure-Up-S] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C12 — [Sports-Fandom-Up-S] traded an extra ticket for a promise to bring the kid next time\nY3C12 — [Daily-Composure-Up-S] quietly covered the table's coffee and waved off the thanks\nY3C13 — [Civic Perception-Openness-Up-S] attended a community feedback session for the Fruitvale Transit Hub Phase II and actually felt heard\nY3C14 — [Neighborhood-Composure-Down-S] compared rent notes with a neighbor over the fence in Jack London\nY3C14 — [Neighborhood-Sociability-Up-M] talked with Marcus Duval over the fence about nothing in particular"
+ },
+ "page": [
+  {
+   "createdAt": "2026-07-22T23:33:30.281Z",
+   "type": "reflection",
+   "customId": "cp-POP-00252-c103-evening",
+   "content": "Today, I found a penny on the sidewalk, heads up. I picked it up, rubbed it between my fingers, and slipped it into my pocket. It’s funny how something so small can make you feel like the universe is tipping its hat to you. Nothing big changed, but for a moment, I felt seen. Maybe it’s silly, but I’ll keep that penny as a little reminder that even in the grind, there’s a wink of luck."
+  },
+  {
+   "createdAt": "2026-09-26T12:30:19.797Z",
+   "type": "reflection",
+   "customId": "cp-POP-00252-c108-morning",
+   "content": "Mark’s always been larger than life to me, even now, with that big laugh and those stories from his playing days. But sometimes I catch him looking at me like he’s waiting for me to say something—like I’m supposed to have wisdom to match his. Truth is, I don’t. I’m just a dishwasher. And I think he knows that. Maybe that’s why we work—he doesn’t expect anything from me but a cold beer and a nod."
+  },
+  {
+   "createdAt": "2026-10-16T18:15:12.946Z",
+   "type": "reflection",
+   "customId": "cp-POP-00252-c111-PRESS",
+   "content": "A full shift in the pit is a marathon, not a sprint. You're in the steam before the first ticket even prints, and the heat just sits on you like a second skin. The sprayer's going, the racks are clanking, and your hands are in and out of the water so much they prune up and crack. But the rhythm is what keeps you going — you get into a groove where you're not even thinking about the plates, you're just moving. And that's when my mind wanders. I think about my kids, about the house, about the little things — like finding a penny heads-up on the sidewalk this morning and slipping it in my pocket. It's silly, but it made me feel seen for a second. Mostly, though, I'm thinking about the folks on the other side of that pass — the servers, the cooks, the regulars at the bar. I'm holding it together for them. That's the job. That's the whole job."
+  },
+  {
+   "createdAt": "2026-11-20T19:15:13.413Z",
+   "type": "reflection",
+   "customId": "cp-POP-00252-c116-PRESS-fri-iefjaa",
+   "content": "A full shift in the pit is a marathon, not a sprint. You're in the steam before the first ticket even prints, and the heat just sits on you like a second skin. The sprayer's going, the racks are clanking, and your hands are in and out of the water so much they prune up and crack. But the rhythm is what keeps you going — the plates come in dirty, you send them out clean, and there's a kind of peace in that. The breaks are short, just enough to catch your breath and drink some water, and then you're back at it. What keeps me there? It's the people. The crew at Green & Gold, they look out for each other. And honestly, there's something about being part of the machine that keeps the whole place humming. I've been doing this a long time, and I'm not looking to be anywhere else."
+  }
+ ],
+ "readError": null
+}

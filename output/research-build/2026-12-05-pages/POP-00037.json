@@ -1,0 +1,59 @@
+{
+ "popid": "POP-00037",
+ "name": "Brenda Okoro",
+ "tier": "1",
+ "status": "Active",
+ "row": {
+  "RoleType": "Deputy Mayor (Community Affairs)",
+  "Neighborhood": "Piedmont Ave",
+  "OrginCity": "Oakland",
+  "BirthYear": "1987",
+  "ageAt2042": 55,
+  "Gender": "female",
+  "MaritalStatus": "married",
+  "SpouseId": "POP-01034 Howard Perez",
+  "spouseName": "Howard Perez",
+  "NumChildren": "4",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00017",
+  "employerName": "City of Oakland",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 15 entries | ? → ? | Dominant:Neighborhood,Personal,Compressed | Archetype:Striver | Mods:driven,outgoing,warm,principled | AsOf:c114]\nY3C3 — [Neighborhood] noticed another renovated Victorian on the block and calculated what the property taxes must be\nY3C3 — [Sports] heard the block erupt through an open window when the final out landed near a new-construction corner\nY3C4 — [Civic Perception] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence\nY3C4 — [Daily] moved money between two accounts to cover a bill without anyone noticing\nY3C4 — [Daily] felt uplifted by the city mood near an old warehouse corridor\nY3C5 — [Career-Hired] Left City of Oakland for an opening at Oakland Alternative Response Initiative\nY3C6 — [Sports] caught the recap at the counter this morning and stayed for the second retelling\nY3C6 — [Daily] caught their partner humming the song they'd had stuck all day\nY3C6 — [PrevEvening] still feeling the energy from last night's city buzz\nY3C6 — [Neighborhood] ran the numbers on staying put another year\nY3C7 — [Personal] remembered a teacher who'd said one thing that stuck\nY3C8 — [Media] disagreed with a Tribune column out loud to an empty kitchen\nY3C8 — [Undocked-Audience] said a CBA compliance monitor flies like a CBA compliance monitor and would not say whether that was praise\nY3C8 — [Media] read the Tribune's front page twice — once for the news, once to see who was in it near a cafe on the avenue\nY3C8 — [Neighborhood-Composure-Up-S] dodged the running groups circling the lake and found a quiet bench near the pergola\nY3C9 — [Lifestyle-Openness-Up-S] read about something unfamiliar and kept pulling the thread\nY3C9 — [Bond] Simone Cleng became a real friend, not just a colleague\nY3C9 — [TrustGuarded] had it out with Warren Ashford, and it did not settle\nY3C10 — [Daily-Sociability-Up-S] stayed thirty minutes after the service just catching up in the parking lot\nY3C10 — [ConnectionWithdrawn] had not really talked to Layla Scott in a while\nY3C11 — [CivicRole-Down-S] A coach in Rockridge said the rec center lights still cut out at eight, same as last year.\nY3C11 — [Neighborhood-Composure-Down-S] compared rent notes with a neighbor over the fence in Rockridge\nY3C11 — [Daily-Drive-Up-S] handled responsibilities that didn't make the news\nY3C12 — [Daily-Integrity-Up-S] put on their good suit for the Sunday service because some traditions still matter near a bookstore corner\nY3C12 — [Work] the bartender wiping down counters while discussing the stalled train delays with a regular\nY3C12 — [Personal-Drive-Up-S] noticed younger people asking them for advice now\nY3C12 — [Civic Perception-Sociability-Up-S] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C12 — [Relocation-Composure-Up-M] moved from Rockridge to Piedmont Ave — leaving Rockridge for a better fit\nY3C13 — [Personal-Composure-Up-S] stepped away from City Hall for a quiet walk\nY3C13 — [CivicRole-Down-M] A Piedmont Ave barbershop went quiet when they walked in and stayed quiet.\nY3C13 — [Personal-Openness-Up-S] saw a stranger laugh at their phone and invented the joke all the way home\nY3C13 — [ConnectionMaintained] picked things back up with Layla Scott\nY3C14 — [Civic-Drive-Up-S] weighed competing priorities in the administration's agenda\nY3C14 — [Personal-Integrity-Down-S] let their kid believe the toy had simply disappeared from the shelf\nY3C14 — [Daily-Drive-Up-S] handled responsibilities that didn't make the news\nY3C14 — [Daily-Sociability-Up-S] stayed thirty minutes after the service just catching up in the parking lot\nY3C14 — [Neighborhood-Warmth-Up-M] checked in on Jackson Sift at home and left a covered dish\nY3C14 — [Neighborhood-Sociability-Up-M] met Simone Cleng for coffee at Montclair Patisserie and lost track of the hour\nY3C14 — [Neighborhood-Sociability-Up-M] ran into Marcus Tan at Montclair Patisserie and ended up staying\nY3C14 — [Media] Updated to Tier 1 — the city keeps saying the name (9 citations on record)"
+ },
+ "page": [
+  {
+   "createdAt": "2026-07-23T00:50:43.266Z",
+   "type": "reflection",
+   "customId": "cp-POP-00037-c103-evening",
+   "content": "Elias and I... we respect each other, but there’s always this tension simmering beneath the surface. He’s brilliant, no doubt, but sometimes I wonder if he sees people as pieces on a board rather than flesh and blood. I appreciate what Civis Systems does for the community, but his methods—too calculated, too detached. Still, when we talk, there’s a mutual understanding that we both want what’s best for Oakland, even if our paths diverge. I just wish he’d remember that progress isn’t just about efficiency; it’s about people."
+  },
+  {
+   "createdAt": "2026-08-01T08:19:58.689Z",
+   "type": "reflection",
+   "customId": "cp-POP-00037-c102-PRESS",
+   "content": "*leans forward, hands clasped on my desk*  \n\nLuis, I’ll tell you this—I’ve been to three of those apprenticeship job fairs in the last six months. Crowded rooms, eager kids, but half the booths were just city departments shuffling paperwork, not real trades or businesses hiring. And the ones that *were* hiring? Mostly temp agencies offering warehouse gigs with no path up.  \n\nNow, I don’t like pointing fingers without proof, but I’ve heard whispers—*whispers*—that certain contractors close to the Mayor’s office are getting first pick of the grant money tied to this. You want to dig? Follow the subcontractors. See who’s actually training these kids versus who’s just collecting checks.  \n\n*grinds my teeth*  \nHoward’s grandson got placed in one of those \"apprenticeships\" last year. Spent six months moving pallets for a logistics company that folded\n\n---\n\n*leans forward, hands clasped tightly on the desk*  \n\nRachel, let me tell you plainly—what I’ve seen with my own eyes is a lot of smoke and mirrors. Three job fairs I’ve attended in the last six months, and each one left me more frustrated than the last. Crowded rooms, eager kids with hope in their eyes, but half the booths were city departments shuffling paperwork, not real trades or businesses hiring. And the ones that *were* hiring? Mostly dead-end gigs, no apprenticeships, no pathways to real careers.  \n\nI’ve talked to kids, Rachel. Bright, driven kids who came out of those fairs with nothing but pamphlets and empty promises. Tobias Wing, a friend of mine who runs a trade program, told me straight—his shop hasn’t seen a single applicant from this initiative. Not one.  \n\nAnd don’t get me started on Elias and Civis Systems. He’s brilliant,\n\n---\n\n*sits forward, hands clasped tightly on the desk*  \n\nDr. Mezran, let me tell you—I’ve been to three of those apprenticeship job fairs in the last six months. Crowded rooms, eager kids, but half the booths were just city departments shuffling paperwork, not real trades or businesses hiring. And the ones that *were* hiring? Mostly low-wage gigs with no future.  \n\nIt’s not enough to slap a label on something and call it a “pipeline.” These kids need real opportunities, real mentors, real pay that lets them build a life. I’ve seen too many bright-eyed young people leave those fairs disillusioned, thinking the city’s promises are just hot air.  \n\nHoward and I raised four kids in West Oakland. I know what it takes to give young people hope and direction. This initiative? It’s missing the mark. It’s not connecting with the community, not delivering on its promises\n\n---\n\n*leans back in my chair, fingers drumming the armrests*  \n\nLuis, you know I don’t flinch from hard questions. But before we go digging into shadows, let’s talk daylight. Those disbursements? Every dime went to youth trades programs—electrical, plumbing, HVAC. Saw the invoices myself when Facilities signed off on the equipment purchases.  \n\nNow, is the money moving faster than usual? Sure. But walk with me to the vocational center on 14th Street—see the kids from McClymonds High welding actual pipes, not just filling out job apps. That’s Howard’s cousin Tobias’s shop running the training. Strict ratios, union-certified instructors.  \n\n*stands abruptly, walks to the window*  \n\nBut since you’re sniffing around—ask Elias at Civis Systems why his \"apprenticeship partners\" keep showing up with glossy brochures and zero hiring commitments. I’ve got a stack"
+  },
+  {
+   "createdAt": "2026-08-25T02:30:30.437Z",
+   "type": "reflection",
+   "customId": "cp-POP-00037-c104-night",
+   "content": "P and I... we move in the same circles but never quite align. They see the city through stats and angles, and I see the faces behind those numbers. I respect their work, but sometimes it feels like they're chasing headlines while I'm chasing stability. We share a goal, but not the urgency. Maybe that’s why our conversations always end with me restless, like we’re speaking different dialects of the same language."
+  },
+  {
+   "createdAt": "2026-11-13T02:21:46.918Z",
+   "type": "reflection",
+   "customId": "cp-POP-00037-c115-work-thu",
+   "content": "The closeout is out, the renewal is in council's hands, and I meant what I said — I won't call it before they do. That discipline cost me nothing but patience, and it's the only thing that keeps the fund's integrity intact when every block wants a piece of it. Grand Lake got its $2.5 million with the strings visible to everyone — I'd rather have the council on record than have them whisper later. The uneven mood map is what keeps me up, though; Ivy Hill and Brooklyn don't care about a charter renewal, they care if I show up. Three portfolios is triage, and triage means I'm not fooling myself into thinking a press line fixes a broken sidewalk. I'll take the quiet hour to breathe, then I'll be back on the street where the proof lives."
+  },
+  {
+   "createdAt": "2026-11-26T19:17:00.493Z",
+   "type": "reflection",
+   "customId": "cp-POP-00037-c117-PRESS-thu-ihlpfn",
+   "content": "Farrah, I appreciate you asking directly. The closeout is with the council right now, and the verification date is tied to their review — I don’t have a hard date to give you because I haven’t signed off on it myself. That’s the point: I won’t put my name on that renewal until the closeout is verified by the council’s process, not by me. The payments going out in C117 were about getting money to people who’d waited long enough. The renewal is a separate door, and it doesn’t open until the paperwork says it’s clean. I’ll be the first to tell you when that date is locked."
+  }
+ ],
+ "readError": null
+}

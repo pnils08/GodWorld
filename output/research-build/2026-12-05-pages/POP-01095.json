@@ -1,0 +1,47 @@
+{
+ "popid": "POP-01095",
+ "name": "Helena Voss-Adeyemi",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Managing Partner, Northgate Construction",
+  "Neighborhood": "Rockridge",
+  "OrginCity": "",
+  "BirthYear": "1993",
+  "ageAt2042": 49,
+  "Gender": "female",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "2",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00060",
+  "employerName": "Northgate Construction",
+  "CitizenBio": "Took over Northgate's Oakland division at 44, the youngest managing partner the firm has named. Bids hard, builds clean, and keeps the West Oakland yard humming.",
+  "LifeHistory": "[Compressed: 5 entries | ? → ? | Dominant:Maneuver-Climb,Intake,Business | Archetype:Striver | Mods:driven,outgoing,steady,family-minded,a real fan | AsOf:c117]\nY3C5 — [Neighborhood] noticed another new spot opening up in Rockridge\nY3C5 — [Neighborhood] noticed another renovated Victorian on the block and calculated what the property taxes must be\nY3C5 — [Civic Perception] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C6 — [Civic Perception] recognized the OARI van idling outside the corner store and knew better than to ask who they were waiting for\nY3C6 — [Neighborhood] noticed three new pop-up restaurants on Telegraph and wondered how long any of them would last\nY3C7 — [Civic Perception] heard someone at the cafe complain about the Baylight District noise and bit their tongue\nY3C7 — [Micro-Event] realized the same seven meals had rotated for a month, and shrugged\nY3C7 — [Civic Perception] read the flyer about the Fruitvale Transit Hub delays and shook their head at the timeline\nY3C9 — [Personal-Warmth-Up-S] thought about an old friend on the walk home\nY3C9 — [Micro-Event-Composure-Down-S] drove the whole way home without remembering a single turn\nY3C9 — [Civic Perception-Composure-Down-S] recognized the OARI van idling outside the corner store and knew better than to ask who they were waiting for\nY3C10 — [Neighborhood-Openness-Up-S] walked north across the Temescal line and watched the storefronts change\nY3C11 — [Neighborhood-Composure-Down-S] counted the register twice before closing up, just in case\nY3C11 — [Neighborhood-Composure-Down-S] compared rent notes with a neighbor over the fence in Rockridge near a coffee line\nY3C11 — [Personal-Drive-Down-S] watched someone repair a fence for an hour and wondered when they last finished anything\nY3C12 — [Sports-Fandom-Up-S] checked the Civis Systems Field livestream just to see if the grass had been laid down yet\nY3C12 — [Work] badged into the Baylight office early and tried not to think about the protestors from last month\nY3C12 — [Work] drank the free cold brew in the company kitchen and felt completely disconnected from the neighborhood outside\nY3C13 — [Sports-Fandom-Up-S] caught the recap at the counter this morning and stayed for the second retelling\nY3C13 — [Daily-Warmth-Down-S] read a relative's good news and felt the small mean pinch before the gladness\nY3C14 — [Strain] the third late night this week, and the ceiling again at four\nY3C14 — [LifeEvent-Promotion-Up-M] Was asked to interview at Northgate Construction for the step up, with the decision due in a few weeks.\nY3C14 — [Personal-Warmth-Down-S] saw a stranger drop a glove and let them get half a block before deciding it wasn't theirs to chase\nY3C14 — [Neighborhood-Sociability-Down-S] ate lunch on the landing between floors rather than at the table with the others\nY3C14 — [Daily-Family-Up-S] one of the kids asked a question at dinner that stopped the room\nY3C14 — [Media-Warmth-Down-S] found their neighborhood in the Tribune again and resented, a little, who got quoted"
+ },
+ "page": [
+  {
+   "createdAt": "2026-09-20T02:30:42.165Z",
+   "type": "reflection",
+   "customId": "cp-POP-01095-c107-night",
+   "content": "The image that lingers is the look on my kids' faces when I got home tonight—that quiet disappointment when I missed dinner again. I keep telling myself it's for them, for our future, but damn, it's hard to see it in the moment. The weight of Northgate feels heavier tonight, like I'm carrying it all on my shoulders. I keep thinking about the push, the gamble—what if it all falls apart? But then I remind myself, this is the climb. This is how we get to the top. Still, I wish I could be in two places at once."
+  },
+  {
+   "createdAt": "2026-11-02T19:15:39.444Z",
+   "type": "reflection",
+   "customId": "cp-POP-01095-c114-PRESS-mon-idcjpa",
+   "content": "Look, I'm not going to pretend I haven't noticed Coastline's numbers next to ours. Desmond runs a tight ship, and they've got scale we don't. But slow isn't the same as stuck. Northgate's been deliberate — we take on work we can actually finish well, and we keep our crews whole. The folks in the field, the plumbers and electricians who've been with us through the lean years, they know the difference between a company that chases growth and one that builds trust. We're growing, just at a pace that doesn't leave people behind. That's a choice, and I'll stand by it. Coastline can have the headlines; we've got the people who show up tomorrow. What matters to me is that when I drive through West Oakland and see our trucks, the guys on those jobs know their checks clear and their backs are covered. That's not constraint — that's commitment."
+  },
+  {
+   "createdAt": "2026-11-06T19:18:49.321Z",
+   "type": "reflection",
+   "customId": "cp-POP-01095-c114-PRESS-fri-mijbam",
+   "content": "I walked north across the Temescal line and watched the storefronts change. It's always interesting to see the different vibes on either side. Temescal's got a unique energy, lots of new businesses popping up."
+  }
+ ],
+ "readError": null
+}

@@ -1,0 +1,41 @@
+{
+ "popid": "POP-00554",
+ "name": "Patricia Nwosu",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Deputy Health Officer, Alameda County",
+  "Neighborhood": "Downtown",
+  "OrginCity": "",
+  "BirthYear": "1995",
+  "ageAt2042": 47,
+  "Gender": "female",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "2",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00022",
+  "employerName": "Alameda County Courts",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 13 entries | ? → ? | Dominant:Neighborhood,Sports,Compressed | Archetype:Drifter | AsOf:c116]\nY3C1 — [Neighborhood] talked with a stranger long enough to learn a name\nY3C1 — [Civic Perception] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots near a busy plaza\nY3C1 — [Media] read the Tribune's front page twice — once for the news, once to see who was in it near City Hall steps\nY3C4 — [Background] had a quiet moment at home near a late-night diner\nY3C4 — [Daily] handled responsibilities that didn't make the news\nY3C6 — [PrevEvening] heard about Temescal Street Vendors Block over in Temescal last night\nY3C6 — [Media] caught the recap of last night's game at the counter and stayed for the second retelling near a busy plaza\nY3C7 — [Sports] argued with a stranger about the Oaks bullpen depth and ended up buying them a beer\nY3C8 — [Personal-Composure-Up-S] found a quiet minute at a bench outside the courthouse and felt the season starting to turn\nY3C8 — [Daily-Warmth-Up-S] retold an old family story and caught a detail they'd never noticed\nY3C9 — [Civic Perception-Composure-Up-S] braced for the sound of pile drivers and realized they had already started tuning it out\nY3C9 — [Neighborhood-Composure-Down-S] noticed another renovated Victorian on the block and calculated what the property taxes must be\nY3C10 — [Daily-Family-Up-S] one of the kids asked a question at dinner that stopped the room near a public office lobby\nY3C10 — [Civic Perception-Openness-Down-S] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C10 — [Bond] Zaniya Adams became a real friend, not just a colleague\nY3C11 — [Neighborhood-Outabout-Up-S] passed through the civic center area\nY3C11 — [Civic Perception-Composure-Up-S] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C12 — [Personal-Composure-Up-S] found a quiet minute at a civic plaza and the hum of a bassline from a passing car\nY3C12 — [Neighborhood-Outabout-Up-S] noticed the new streetlights went in before anyone had to ask\nY3C12 — [Personal-Composure-Down-S] overheard a goodbye at the corner that sounded permanent, and carried it a block\nY3C13 — [Sports-Fandom-Up-S] wore the green-and-gold cap to the corner store and got three nods for it near a busy plaza\nY3C13 — [Civic Perception-Outabout-Up-S] took the long way home just to check the Baylight fence line's progress\nY3C13 — [Daily-Sociability-Down-S] left by the side aisle during the last hymn to miss the talk in the parking lot\nY3C14 — [Sports-Fandom-Down-S] avoided the score all morning and got told anyway, twice\nY3C14 — [Neighborhood-Outabout-Up-S] caught themselves bragging a little about the neighborhood lately\nY3C14 — [Sports-Fandom-Up-S] stopped to watch the game replay on the bar tv, leaning against the counter\nY3C14 — [Daily-Composure-Up-S] woke up at 5 AM just to have thirty minutes of total silence before the house woke up\nY3C14 — [Daily-Fandom-Up-M] took Austin Reaves to the game and explained the infield fly rule twice"
+ },
+ "page": [
+  {
+   "createdAt": "2026-11-10T13:30:28.294Z",
+   "type": "reflection",
+   "customId": "cp-POP-00554-c115-morning-tue",
+   "content": "The thing I’m quietly hoping for is that today stays ordinary. That the phone doesn’t ring with another cluster report, that nobody’s kid shows up at the clinic with that same hollow cough, that the data stays flat. I know that sounds small, but after the briefing, after Mrs. Ochoa’s call, ordinary feels like a luxury. And I’m dreading the moment one of my kids asks me another question about the apprenticeship flyer I left on the counter — because I still don’t have an honest answer for them about who actually gets those spots, and I’m not sure I want to say it out loud. So mostly I’m hoping for a quiet cup of coffee before anyone needs me to be the one with the facts."
+  },
+  {
+   "createdAt": "2026-11-22T03:30:23.171Z",
+   "type": "reflection",
+   "customId": "cp-POP-00554-c116-night-sat",
+   "content": "*(I set my tea down, the mug still warm. The house is quiet—kids asleep, husband reading in the other room. I look at the kitchen counter, where a half-folded flyer sits.)*\n\nIt's the flyer. The apprenticeship one. From the city's workforce development office.\n\nThey sent it home with my youngest. Big, bright, \"PATHWAYS TO THE FUTURE.\" And I keep looking at it, and I keep thinking—who actually gets those spots? I asked at a briefing once. Got a very smooth answer about equity metrics and outreach targets. But I've seen the data. I know which ZIP codes show up in the program rosters.\n\nAnd it's not the ones my kids' classmates live in.\n\nDoes it matter? Yes. It matters that the flyer promises something the numbers don't back up. But is it *this* flyer that's grating on me? No. I think it's that I'm tired. It's been a long week of case data and school board meetings and pretending I'm not bracing for the other shoe to drop.\n\nSo the flyer is just... the thing my tired brain picked to hold. It's easier to be annoyed at paper than at the whole slow grind of things that don't"
+  }
+ ],
+ "readError": null
+}

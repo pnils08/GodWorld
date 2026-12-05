@@ -1,0 +1,59 @@
+{
+ "popid": "POP-00226",
+ "name": "Jemeal Brim",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Bakery worker",
+  "Neighborhood": "Piedmont Ave",
+  "OrginCity": "",
+  "BirthYear": "1992",
+  "ageAt2042": 50,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "3",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "UNTRACKED",
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 12 entries | ? → ? | Dominant:Lifestyle,Daily,Compressed | Archetype:Connector | Mods:driven,magnetic,warm,curious,steady,family-minded,often out | AsOf:c115]\nY3C5 — [Daily] stopped by a coffee cart by the entrance and noticed something small\nY3C5 — [Neighborhood] noticed another renovated Victorian on the block and calculated what the property taxes must be\nY3C5 — [Sports] hoped for a deep run\nY3C6 — [FirstFriday] checked out a First Friday gallery\nY3C6 — [Relationship] felt distant from people around them\nY3C6 — [Lifestyle] spent too long in a bookstore aisle they'd never stopped at\nY3C6 — [Background] rearranged the front room and kept walking in to look at it\nY3C6 — [Personal] found a quiet minute at the hospital cafeteria and still riding the high from last night's win\nY3C6 — [Daily] the whole household traded theories over dinner about the community_program\nY3C7 — [Background] reorganized a closet and found something thought lost\nY3C8 — [PrevEvening-Composure-Down-S] noticed neighbors being more watchful today\nY3C8 — [Civic Perception-Composure-Up-S] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever. near a bench on the hospital grounds\nY3C8 — [Sports-Win] picked a favorite Oak before the team had even settled its rotation\nY3C8 — [Money] the last debt cleared — the ledger finally reads clean\nY3C9 — [Daily-Sociability-Up-S] stayed thirty minutes after the service just catching up in the parking lot near a bench on the hospital grounds\nY3C10 — [Lifestyle-Openness-Up-S] started a small project with no deadline and no reason\nY3C11 — [Neighborhood-Sociability-Up-S] a flyer for a seniors lunch program flutters on a community bulletin board\nY3C11 — [PrevEvening-Outabout-Up-S] overheard coworkers talking about last night's scene\nY3C11 — [Personal-Composure-Up-S] found a quiet minute at the hospital cafeteria and a sense of anticipation hangs in the air\nY3C11 — [Civic Perception-Composure-Down-S] recognized the OARI van idling outside the corner store and knew better than to ask who they were waiting for near a bench on the hospital grounds\nY3C12 — [Neighborhood-Warmth-Up-S] helped someone carry groceries up the block\nY3C13 — [Undocked-Audience] made a night of it for UNDOCKED — chairs in the hallway, someone keeping score on a napkin\nY3C13 — [Media-Sociability-Up-S] read the Tribune's front page twice — once for the news, once to see who was in it\nY3C13 — [Neighborhood-Sociability-Down-S] left a small local gathering after ten minutes by the side door\nY3C14 — [Cultural-Openness-Up-S] felt the city's creative pulse\nY3C14 — [Lifestyle-Openness-Down-S] read the first paragraph of something that disagreed with them and stopped\nY3C14 — [Sports-Fandom-Up-S] framed an old ticket stub that had finally earned its frame\nY3C14 — [Media-Sociability-Up-S] caught the recap of last night's game at the counter and stayed for the second retelling\nY3C14 — [Daily-Family-Up-S] caught their partner humming the song they'd had stuck all day\nY3C14 — [Casino-Loss-L] the slip came back empty"
+ },
+ "page": [
+  {
+   "createdAt": "2026-07-05T02:30:12.144Z",
+   "type": "reflection",
+   "customId": "cp-POP-00226-c100-night",
+   "content": "Honestly? I’m tired. Not the kind sleep fixes—the kind where your bones feel heavy from holding up everyone else’s energy. I love being the one folks lean on, but sometimes I wonder who’s holding *me*. Freddie jokes I’m like the old MUBA days—always on, always scoring—but even back then, I had teammates to pass to. These days, it’s just me dribbling up and down Piedmont Ave, smiling like the streetlights don’t flicker when nobody’s watching."
+  },
+  {
+   "createdAt": "2026-07-10T12:30:14.435Z",
+   "type": "reflection",
+   "customId": "cp-POP-00226-c100-morning",
+   "content": "Quietly hoping the bakery oven doesn’t act up again today—last week’s repairs cost me half a shift’s pay. Dreading that hollow feeling when the lunch rush ends and it’s just me, flour dust settling like all the conversations I didn’t get to finish. But also… hoping Yael stops by for her usual sourdough. She always asks how *I* am, really asks, like she can see the weight. Maybe today I’ll tell her."
+  },
+  {
+   "createdAt": "2026-08-18T18:19:18.448Z",
+   "type": "reflection",
+   "customId": "cp-POP-00226-c103-PRESS",
+   "content": "Piedmont Heights? That don't sound right to me—ain't no restaurant by that name around here. Tribune oughta ask who's putting that out there and why.\n\n---\n\nPiedmont Heights on Piedmont Ave? That doesn’t sound right—Piedmont Heights is a whole different neighborhood. Shouldn’t the Tribune ask why it’s being listed here?"
+  },
+  {
+   "createdAt": "2026-08-20T18:15:32.309Z",
+   "type": "reflection",
+   "customId": "cp-POP-00226-c104-PRESS",
+   "content": "Something about Sandra's seasonal health concern don't sit right with me—folks on Piedmont Ave know how to handle the seasons. The Tribune should ask if this is really about the weather or if something else in the neighborhood's changing that we ain't noticed yet."
+  },
+  {
+   "createdAt": "2026-11-30T19:16:13.325Z",
+   "type": "reflection",
+   "customId": "cp-POP-00226-c118-PRESS-mon-ifdmdo",
+   "content": "Oh, that wasn’t me. I don’t do casino bets—especially not with stakes like that. $253 is a decent chunk of change, and I work too hard for my money to hand it over to a house that’s just gonna keep it. That kind of thing sounds like somebody else’s story, or maybe somebody’s trying to make a story out of nothing.\n\nIf you’re asking about how I spend my week, I’d rather put that kind of money into something real—my family, a nice dinner out on Piedmont, or even just setting it aside. I’ve got three kids and a mortgage; I can’t afford to play around like that. Casino luck ain’t the kind of luck I trust."
+  }
+ ],
+ "readError": null
+}

@@ -1,0 +1,35 @@
+{
+ "popid": "POP-00876",
+ "name": "Jia Carmichael",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Physical Therapist",
+  "Neighborhood": "Fruitvale",
+  "OrginCity": "Oakland",
+  "BirthYear": "2000",
+  "ageAt2042": 42,
+  "Gender": "female",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "5",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00015",
+  "employerName": "Oakland Hospital",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 9 entries | ? → ? | Dominant:Neighborhood,Daily,Civic Perception | Archetype:Drifter | AsOf:c116]\nY3C4 — [Media] caught the recap of last night's game at the counter and stayed for the second retelling near the station plaza\nY3C4 — [Personal] saw someone running for the bus make it, and felt weirdly invested\nY3C4 — [Neighborhood] stepped over a puddle reflecting the Tribune Tower neon and thought about taking a picture near a vendor by the transit stop\nY3C4 — [Neighborhood] noticed another renovated Victorian on the block and calculated what the property taxes must be\nY3C5 — [Daily] felt uplifted by the city mood\nY3C5 — [Civic Perception] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C6 — [Work] badged into the Baylight office early and tried not to think about the protestors from last month\nY3C6 — [Neighborhood] walked the perimeter of the Coliseum District Development and tried to picture what it would look like in five years\nY3C6 — [Daily] noticed strangers actually holding doors and making eye contact today near Fruitvale BART area\nY3C7 — [Personal] watched a couple argue quietly over groceries and rooted for them anyway\nY3C7 — [Sports] memorized the starting rotation for the Oaks and tested themselves on the BART ride home\nY3C7 — [Neighborhood] heard the freight trains clanking near the Port and timed their breathing to the rhythm near a taqueria patio\nY3C9 — [Neighborhood-Composure-Up-S] dodged the running groups circling the lake and found a quiet bench near the pergola\nY3C9 — [Neighborhood-Outabout-Up-S] felt a lift at Taquería El Andén after the win\nY3C9 — [PrevEvening-Sociability-Up-S] heard Jack London was packed last night\nY3C9 — [Neighborhood-Outabout-Down-S] walked through the alleyways behind Telegraph to avoid the weekend crowd near a market near the tracks\nY3C10 — [Personal-Composure-Up-S] found a quiet minute at Fruitvale BART area and felt the season starting to turn\nY3C11 — [Daily-Family-Up-S] caught their partner humming the song they'd had stuck all day\nY3C11 — [Daily-Outabout-Up-S] felt energy from seasonal change\nY3C12 — [Personal-Drive-Up-S] noticed younger people asking them for advice now\nY3C13 — [Friction] the for-rent signs outnumbered the welcome mats this month\nY3C13 — [PrevEvening-Outabout-Down-S] avoided Uptown after hearing about last night's crowds near a vendor by the transit stop\nY3C13 — [Media-Sociability-Up-S] read the Tribune's front page twice — once for the news, once to see who was in it\nY3C13 — [Media-Warmth-Down-S] found their neighborhood in the Tribune again and resented, a little, who got quoted\nY3C13 — [Daily-Warmth-Down-S] sorted the donation bags and judged, privately, what people had seen fit to give near a market near the tracks\nY3C14 — [Civic Perception-Openness-Down-S] walked past the renderings for the Temescal Community Health Center and decided it would never look like that\nY3C14 — [Sports-Loss] hung the new Oaks banner in the window facing the street\nY3C14 — [Personal-Warmth-Down-S] kept score of every time their brother arrived late to dinner\nY3C14 — [Daily-Sociability-Up-M] spent the afternoon with Miguel Allen at Darrin Davis Youth Community Events — Fruitvale and lost at a game they had just learned"
+ },
+ "page": [
+  {
+   "createdAt": "2026-10-09T22:00:54.240Z",
+   "type": "reflection",
+   "customId": "cp-POP-00876-c110-CONVO",
+   "content": "Hey Patrick, good to see you. Yeah, I remember those days - whole neighborhood would come alive, kids playing stickball in the streets. Feels like a different world now. Mrs. Chen's place... it's tough seeing these changes, especially for folks who've been here forever. Did you hear if she found another spot yet?\nPatrick, I'm glad you got to share that with your son. Moments like those, they matter more than ever right now. Tell you what - I'll keep my ears open about any openings for Mrs. Chen. My friend Miguel might know something through his work with the seniors' program.\nWe're all holding on, Patrick. But we're still here, still looking out for each other. That counts for something. Let's catch up soon - maybe bring your boy to the park next weekend? Could use some youthful energy around."
+  }
+ ],
+ "readError": null
+}

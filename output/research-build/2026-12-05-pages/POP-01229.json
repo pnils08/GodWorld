@@ -1,0 +1,35 @@
+{
+ "popid": "POP-01229",
+ "name": "Noelia Bello",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Pharmacy tech",
+  "Neighborhood": "Brooklyn",
+  "OrginCity": "",
+  "BirthYear": "1972",
+  "ageAt2042": 70,
+  "Gender": "female",
+  "MaritalStatus": "single",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": null,
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "Arrived in Brooklyn with the Cycle 114 migration wave — one of the households that filled the neighborhood's empty streets. Migration wave: settled Brooklyn under the citizen floor. Promoted during spring renewal. Cycle marked by heightened city movement. First Friday energy rippled across the city. \nY3C11 — [Neighborhood-Sociability-Up-S] waved at the regulars on the usual route, all present and accounted for\nY3C11 — [PrevEvening-Composure-Down-S] stayed cautious after hearing last night felt tense\nY3C11 — [Background-Openness-Up-S] rearranged the front room and kept walking in to look at it\nY3C12 — [Daily-Warmth-Up-S] found a forgotten photograph tucked in a book and sat with it a while\nY3C12 — [Sports-Fandom-Up-S] caught the recap at the counter this morning and stayed for the second retelling near a small park\nY3C13 — [Sports-Fandom-Up-S] heard the block erupt through an open window when the final play landed\nY3C13 — [Daily-Family-Down-S] felt relieved when their brother cancelled the visit first\nY3C13 — [Neighborhood-Composure-Down-S] caught themselves lowering their voice when talking about the block's future\nY3C14 — [Undocked-Audience] explained to the table that the board counts what the galaxy itself writes down — a first jump, ten systems seen, fuel handed to another captain — and credits only break a tie\nY3C14 — [Lifestyle-Openness-Down-S] walked by the new place on the corner and decided from the sidewalk it wasn't for them"
+ },
+ "page": [
+  {
+   "createdAt": "2026-11-15T13:30:26.559Z",
+   "type": "reflection",
+   "customId": "cp-POP-01229-c115-morning-sun",
+   "content": "Honestly, underneath the even keel, there's a bit of a hum. Not worry, exactly, but a quiet alertness. I rearranged the front room the other day and I keep walking past it, looking at it like it might tell me something about the day ahead. It’s just me here, and I keep the routine steady—the route, the regulars, the same faces—and that’s fine. But sometimes I catch myself wondering if steady is the same as waiting for something I haven't named yet."
+  }
+ ],
+ "readError": null
+}

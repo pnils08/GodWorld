@@ -1,0 +1,35 @@
+{
+ "popid": "POP-00009",
+ "name": "Lena Carrow",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Field Reporter",
+  "Neighborhood": "Downtown",
+  "OrginCity": "Oakland",
+  "BirthYear": "2009",
+  "ageAt2042": 33,
+  "Gender": "female",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "3",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00018",
+  "employerName": "Bay Tribune",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 6 entries | ? → ? | Dominant:Compressed,Home,Media | Archetype:Connector | Mods:outgoing | AsOf:c116]\nY2C51 — [Micro-Event] caught the coffee order coming out of their mouth before deciding to order it\nY3C1 — [Daily] washed hands a beat longer after the health talk going around near City Hall steps\nY3C1 — [Daily] drove the church van for the senior trip and listened to three hours of unfiltered neighborhood gossip\nY3C1 — [Daily] felt uplifted by the city mood\nY3C2 — [Neighborhood] walked the perimeter of the Coliseum District Development and tried to picture what it would look like in five years\nY3C2 — [Holiday] the holiday season brings warmth to the city, with Hanukkah lights twinkling in windows and festive gatherings filling the air.\nY3C4 — [Personal] walked home through the neighborhood instead of driving\nY3C4 — [Civic Perception] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence near a public office lobby\nY3C5 — [Daily] checked the front door lock three times after everyone else was asleep\nY3C5 — [Civic Perception] painted over graffiti on the recreation center wall alongside five neighbors they barely knew near City Hall steps\nY3C5 — [Neighborhood] Downtown is thriving, with events drawing crowds and new faces adding to the vibrant mix of the neighborhood.\nY3C5 — [Neighborhood] held the door and got a whole conversation for it\nY3C6 — [Daily] wrote half a letter to family, then decided to call instead\nY3C7 — [Neighborhood] navigated around a film crew blocking the sidewalk near the waterfront and rolled their eyes\nY3C7 — [Media] disagreed with a Tribune column out loud to an empty kitchen\nY3C8 — [Background-Drive-Up-S] finally fixed the thing that had been broken for months\nY3C9 — [Neighborhood-Outabout-Up-S] stepped over a puddle reflecting the Tribune Tower neon and thought about taking a picture\nY3C10 — [QoL-Outabout-Up-S] found the corner shops busy on a weeknight\nY3C11 — [PrevEvening-Sociability-Up-S] heard Downtown was packed last night near a late-night diner\nY3C12 — [Personal-Composure-Down-S] wondered if a decision from years back had been the right one\nY3C13 — [Neighborhood-Outabout-Up-S] Downtown is thriving, with events drawing crowds and new faces adding to the vibrant mix of the neighborhood.\nY3C13 — [Neighborhood-Outabout-Up-S] felt a lift at Miso Metro after the win\nY3C13 — [Media-Composure-Down-S] disagreed with a Tribune column out loud to an empty kitchen\nY3C14 — [PrevEvening-Outabout-Up-S] wandered through the late-night market stalls, clutching a paper cup of hot tea\nY3C14 — [Personal-Composure-Up-S] realized they're becoming more like an older relative — and didn't mind\nY3C14 — [Money] a windfall landed — $8100, banked"
+ },
+ "page": [
+  {
+   "createdAt": "2026-10-30T22:00:39.377Z",
+   "type": "reflection",
+   "customId": "cp-POP-00009-c113-DEBATE-fri",
+   "content": "I hear you, Clarissa, and I don't think anyone's arguing against the goal of safety. But when I walk my kids past those boarded-up windows on 14th, the last thing I'm thinking about is whether the facade gets a fresh coat of paint—I'm thinking about whether the families who've been pushed out can even afford to come back once the rents climb. More foot traffic sounds good until it's priced out the people who've kept this neighborhood alive through the rough patches.\nYou're right that jobs are the backbone—I've watched too many neighbors pack up because there was nothing left to hold onto here. And I'll give you this: if the training programs are real and not just a line on a grant application, that changes the math for me. But I've seen initiatives like this before, and the small-business support always seems to favor the folks with connections, not the ones who've been running their shops through the hard years. If you can show me how this keeps the corner taqueria and the family repair shop in the picture, not just the new coffee spot, then I'll stand with you on this."
+  }
+ ],
+ "readError": null
+}

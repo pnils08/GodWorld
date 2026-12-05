@@ -1,0 +1,71 @@
+{
+ "popid": "POP-00218",
+ "name": "Joel Wren",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Mechanic",
+  "Neighborhood": "West Oakland",
+  "OrginCity": "",
+  "BirthYear": "1987",
+  "ageAt2042": 55,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "1",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00013",
+  "employerName": "AC Transit",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 14 entries | ? → ? | Dominant:Neighborhood,Civic Perception,Compressed | Archetype:Connector | Mods:relentless,magnetic,warm,curious,steady,family-minded | AsOf:c115]\nY3C5 — [Civic Perception] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C5 — [PrevEvening] noticed neighbors being more watchful today\nY3C6 — [Background] had a quiet moment at home\nY3C6 — [PrevEvening] caught a conversation about political commentary wave everyone's watching\nY3C6 — [Work] had a work moment: a customer who didn't tell the whole story\nY3C6 — [Daily] priced out the bigger apartment and decided to wait another year\nY3C6 — [Media] Updated to Tier 3 — the city keeps saying the name (3 citations on record)\nY3C7 — [Relationship] reconnected with an old friend\nY3C7 — [Civic Perception] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C8 — [Neighborhood-Outabout-Up-S] smelled the al pastor roasting from three blocks down International and realized they hadn't eaten all day\nY3C8 — [Neighborhood-Outabout-Up-S] heard the steady thump of a bassline from three cars down at the stoplight and nodded along near a local pop-up\nY3C8 — [Personal-Composure-Down-S] overheard a goodbye at the corner that sounded permanent, and carried it a block\nY3C8 — [Work] test-drove a car around the block twice to be sure the fix held\nY3C9 — [Work] had a work moment: a car problem that hinted at a bigger issue\nY3C9 — [Daily-Family-Up-S] played a relative's voicemail twice before saving it again\nY3C10 — [Neighborhood-Outabout-Up-S] overheard a stranger asking the way to a new shop on the block and pointed them right to it\nY3C10 — [Casino] the slip came back empty\nY3C11 — [Relationship] felt distant from people around them\nY3C11 — [Strain] the third late night this week, and the ceiling again at four\nY3C11 — [Daily-Family-Up-S] cooked an old family recipe from memory, mostly getting it right\nY3C12 — [Strain] worked through another weekend and called it fine\nY3C13 — [Neighborhood-Composure-Up-S] felt West Oakland riding a genuine good stretch near a porch-lit block\nY3C13 — [Faith-Warmth-Up-S] stopped by a community program run out of New Covenant Pentecostal Assembly\nY3C13 — [Neighborhood-Outabout-Down-S] West Oakland feels quieter than usual, with fewer people on the streets and storefronts less bustling.\nY3C13 — [Neighborhood-Outabout-Up-S] noticed the new streetlights went in before anyone had to ask\nY3C14 — [Neighborhood-Sociability-Up-S] attended a small local gathering and stayed later than planned\nY3C14 — [Personal-Integrity-Down-S] let their kid believe the toy had simply disappeared from the shelf\nY3C14 — [FirstFriday-Openness-Up-S] discovered new local artists\nY3C14 — [Personal-Composure-Up-S] found a quiet minute at Railhead Coffee Roasters and a sense of anticipation hangs in the air"
+ },
+ "page": [
+  {
+   "createdAt": "2026-07-06T02:30:15.592Z",
+   "type": "reflection",
+   "customId": "cp-POP-00218-c100-night",
+   "content": "The hum of the city still lingers in my ears, even though the streets are quiet now. I keep thinking about that conversation with Donna—something about her tone felt off, like she was holding back. And Elias’ latest project… ambitious, maybe too ambitious. Wonder if he’s biting off more than he can chew this time. The old Victorians on my walk home looked stately as ever, but I swear I saw another “For Lease” sign go up. This city’s changing faster than I can keep up."
+  },
+  {
+   "createdAt": "2026-07-11T12:30:14.642Z",
+   "type": "reflection",
+   "customId": "cp-POP-00218-c101-morning",
+   "content": "Quietly hoping the shop’s backlog isn’t as bad as yesterday—three engines half-torn apart and that kid from the auto program still learning the ropes. Dreading another call from Maston about his “quick fixes” that always turn into all-day headaches. But mostly, hoping Donna texts back normal today, not that clipped way she’s been lately. Coffee’s brewing, at least. That’s one thing that never lets me down."
+  },
+  {
+   "createdAt": "2026-09-07T18:18:07.180Z",
+   "type": "reflection",
+   "customId": "cp-POP-00218-c106-PRESS",
+   "content": "You know, I've been seeing more folks hopping on the buses lately—especially down at 12th Street. It's good to see people out and about, trusting the system again. But what really gets me is the crew keeping those buses running. Those mechanics and drivers? They're the ones putting in the long hours to make sure everyone gets where they need to go. It's not just numbers—it's people showing up every day, grease under their nails, making it work."
+  },
+  {
+   "createdAt": "2026-09-14T18:18:40.779Z",
+   "type": "reflection",
+   "customId": "cp-POP-00218-c107-PRESS",
+   "content": "You know, I've been seeing more folks hopping on the buses lately—especially down at 12th Street. It's good to see people out and about, trusting the system again. But what really gets me is the crew keeping those buses running. Those mechanics and drivers? They're the ones putting in the long hours to make sure everyone gets where they need to go, rain or shine, game day or not."
+  },
+  {
+   "createdAt": "2026-09-21T18:18:13.936Z",
+   "type": "reflection",
+   "customId": "cp-POP-00218-c108-PRESS",
+   "content": "You know, I've been seeing more folks hopping on the buses lately—especially down at 12th Street. It's good to see people out and about, trusting the system again. But what really gets me is the crew keeping those buses running. Those mechanics and drivers? They're the ones putting in the long hours to make sure everyone gets where they need to go."
+  },
+  {
+   "createdAt": "2026-09-28T18:18:11.139Z",
+   "type": "reflection",
+   "customId": "cp-POP-00218-c109-PRESS",
+   "content": "You know, I've been seeing more folks hopping on the buses lately—especially down at 12th Street. It's good to see people out and about, trusting the system again. But what really gets me is the crew keeping those buses running. Those mechanics and drivers? They're the ones putting in the long hours to make sure everyone gets where they need to go, especially with all these extra riders. Makes you appreciate the work that goes on behind the scenes."
+  },
+  {
+   "createdAt": "2026-10-12T18:18:16.251Z",
+   "type": "reflection",
+   "customId": "cp-POP-00218-c111-PRESS",
+   "content": "I’ve been noticing fewer folks at the 12th Street station lately, even though the buses are running smoother than ever. It’s strange—people used to pack in there, but now it feels quieter. Maybe it’s the Baylight construction approvals making folks rethink their routes. Hard to say, but something’s shifted."
+  }
+ ],
+ "readError": null
+}

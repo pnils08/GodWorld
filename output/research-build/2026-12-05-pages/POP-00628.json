@@ -1,0 +1,28 @@
+{
+ "popid": "POP-00628",
+ "name": "Tina Kozlov",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Dental Hygienist",
+  "Neighborhood": "Grand Lake",
+  "OrginCity": "Oakland",
+  "BirthYear": "2007",
+  "ageAt2042": 35,
+  "Gender": "female",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00025",
+  "employerName": "Piedmont Avenue Medical Center",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 15 entries | 2026-06-20 23:35 → 2026-06-20 23:35 | Dominant:Neighborhood,Daily,Money | Archetype:Drifter | AsOf:c116]\nY3C4 — [Personal] said no to something and felt the shape of who they are in it\nY3C4 — [Daily] heard the block was turning over faster than it used to near a Temescal cafe\nY3C6 — [Civic Perception] attended a community feedback session for the Fruitvale Transit Hub Phase II and actually felt heard\nY3C6 — [Personal] watched an old man feed pigeons like a ritual and wondered what theirs was\nY3C7 — [Background] rearranged the front room and kept walking in to look at it\nY3C8 — [LifeEvent-Promotion-Up-S] The schedule at Piedmont Avenue Medical Center came out with their name in the slot that used to belong to someone senior.\nY3C8 — [Daily-Sociability-Up-S] drove the church van for the senior trip and listened to three hours of unfiltered neighborhood gossip\nY3C8 — [Neighborhood-Outabout-Down-S] walked through the alleyways behind Telegraph to avoid the weekend crowd\nY3C8 — [Civic Perception-Composure-Up-S] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C9 — [Background-Composure-Up-S] reorganized a closet and found something thought lost\nY3C9 — [Relocation-Drive-Up-M] moved from Temescal to Grand Lake — moving up from Temescal\nY3C10 — [Personal-Warmth-Up-S] heard a kid explain something to a parent with total authority and grinned near a busy shopping block\nY3C10 — [Daily-Sociability-Up-S] stayed thirty minutes after the service just catching up in the parking lot\nY3C10 — [Lifestyle-Openness-Up-S] spent too long in a bookstore aisle they'd never stopped at near a coffee line\nY3C11 — [Personal-Composure-Up-S] found a quiet minute at a storefront window and the muffled thump of a car stereo playing last summer's hit\nY3C11 — [Undocked-Audience] Casino Town put the belt haul next to the A's and the window did not pretend they were different nights\nY3C11 — [Neighborhood-Composure-Down-S] compared rent notes with a neighbor over the fence in Grand Lake near a storefront window\nY3C12 — [Neighborhood-Composure-Down-S] compared rent notes with a neighbor over the fence in Grand Lake\nY3C12 — [Lifestyle-Openness-Up-S] learned a useless, wonderful fact and told two people\nY3C12 — [Neighborhood-Sociability-Up-S] traded produce over a fence and came out ahead\nY3C13 — [LifeEvent-Promotion-Down-M] Was told at Piedmont Avenue Medical Center that the lead role they wanted is being filled from outside.\nY3C13 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit\nY3C13 — [Civic Perception-Sociability-Down-S] saw the sign-up sheet for the recreation center clean-up and walked past it a second time\nY3C13 — [Civic Perception-Composure-Up-S] saw an Oakland Alternative Response Initiative team de-escalate a situation quietly on the corner\nY3C14 — [Personal-Openness-Down-S] realized they had told the same three stories all year and wanted no fourth\nY3C14 — [Personal-Integrity-Down-S] told the story as if they had been there when they had only heard it\nY3C14 — [Neighborhood-Sociability-Down-S] said \"we should get together\" to a neighbor and meant the opposite\nY3C14 — [Civic Perception-Composure-Up-S] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever."
+ },
+ "page": [],
+ "readError": null
+}

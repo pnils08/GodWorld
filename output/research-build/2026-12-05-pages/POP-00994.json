@@ -1,0 +1,51 @@
+{
+ "popid": "POP-00994",
+ "name": "Jun Leu",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "student",
+  "Neighborhood": "Temescal",
+  "OrginCity": "",
+  "BirthYear": "2030",
+  "ageAt2042": 12,
+  "Gender": "male",
+  "MaritalStatus": "youth",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [
+   "POP-00703"
+  ],
+  "parentNames": [
+   "Ira Leu"
+  ],
+  "EmployerBizId": null,
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "2026-06-20 23:35 — [PrevEvening] caught a conversation about city-impact livestream spike everyone's watching\nY2C48 — [Health] Ambulance: minor injury.\nY2C48 — [Neighborhood] grabbed coffee at a Temescal cafe\nY2C49 — [FirstFriday] discovered new local artists\nY2C49 — [Lifestyle] spent too long in a bookstore aisle they'd never stopped at\nY2C50 — [Daily] practiced cursive letters until the S finally looked right\nY2C51 — [Education] youth activity (participated)\nY2C51 — [Lifestyle] started a small project with no deadline and no reason\nY3C2 — [Team] lost the pickup game on the blacktop and argued the last call all the way home\nY3C4 — [Team] learned to ride without training wheels on the flat stretch by the lake\nY3C5 — [Cultural] painted a mural on butcher paper across the kitchen floor\nY3C6 — [Cultural] made something at Temescal Islamic Center Food Pantry and carried it home like glass\nY3C7 — [Education] got the long-division thing, finally, and explained it to the cat\nY3C8 — [Team-Drive-Up-S] wore the new cleats to school even though there was no practice\nY3C8 — [ConnectionWithdrawn] had not really talked to Lamine Sissoko in a while\nY3C9 — [Education] read ahead in the chapter book and had to sit on the ending all week\nY3C10 — [Cultural] made something at The Reaves Line Transit Fund and carried it home like glass\nY3C11 — [ConnectionMaintained] picked things back up with Lamine Sissoko\nY3C12 — [Community] found the after-school room open late and a grown-up who remembered their name\nY3C12 — [Education] was recognized at The Reaves Line Transit Fund\nY3C13 — [Community-Composure-Up-S] got their name on the wall at Temescal Islamic Center Food Pantry\nY3C14 — [Team-Drive-Up-S] wore the new cleats to school even though there was no practice"
+ },
+ "page": [
+  {
+   "createdAt": "2026-09-29T18:17:38.068Z",
+   "type": "reflection",
+   "customId": "cp-POP-00994-c109-PRESS",
+   "content": "I don't really think about graduation rates or college stuff yet. At school, we just do our work and go home. Some kids talk about college, but most just wanna play basketball or hang out after class. My cousin Ira says high school is harder than middle school though."
+  },
+  {
+   "createdAt": "2026-11-10T19:16:39.235Z",
+   "type": "reflection",
+   "customId": "cp-POP-00994-c115-PRESS-tue-enpack",
+   "content": "A typical day is pretty normal, I guess. I walk to school, sit through classes, eat lunch with my friends, try to pay attention when the teacher's talking. Some days are boring, some days are fun. I don't really think about numbers or ratings or whatever. I just know my teachers show up and try, and most kids are just trying to get through the day like anywhere else. I wish people outside the neighborhood wouldn't judge our school just by some score. We're not broken or anything. We're just a school. The people here care about us, and we're doing fine."
+  },
+  {
+   "createdAt": "2026-11-22T13:30:22.300Z",
+   "type": "reflection",
+   "customId": "cp-POP-00994-c116-morning-sun",
+   "content": "There's this one thing that keeps bugging me — my stupid shoelace. It's this one lace on my left shoe that keeps coming untied no matter how tight I tie it. This morning I'm walking to school, double-knotted it before I left, and by the time I crossed Telegraph it was dragging on the ground again. I had to stop and crouch down right there on the sidewalk, and I'm trying to re-tie it while this guy with a coffee waits to get past me.\n\nI don't know why it's so annoying. It's just a string. But it's like the shoe knows. It's the one lace, every time, like it's got a mind of its own. I almost just left it untied and let it flap around, but then I'd step on it and trip, and the kids at school would see me eat pavement.\n\nBut sitting there on the sidewalk, tying it for the third time this week, I got this dumb little laugh out of it. Like, of course it's this lace. Of course it's today, when I'm already running late. It's almost funny how predictable it is. I tied it again, stood up, and the guy with the coffee just nodded at me, no"
+  }
+ ],
+ "readError": null
+}

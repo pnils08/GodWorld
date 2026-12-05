@@ -1,0 +1,35 @@
+{
+ "popid": "POP-01142",
+ "name": "Tomas Reinholt",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Police Lieutenant",
+  "Neighborhood": "Laurel",
+  "OrginCity": "",
+  "BirthYear": "1998",
+  "ageAt2042": 44,
+  "Gender": "male",
+  "MaritalStatus": "single",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00024",
+  "employerName": "Oakland Police Department",
+  "CitizenBio": "Heads the investigations unit; a careful file-builder who distrusts a case that closes too quickly.",
+  "LifeHistory": "Promoted to Tier 3 in Cycle 110. Lieutenant, Investigations, Oakland Police Department.\nY3C7 — [Civic Perception] braced for the sound of pile drivers and realized they had already started tuning it out\nY3C8 — [Neighborhood-Composure-Up-S] watched the fog roll over the port cranes from their front window\nY3C8 — [Daily-Warmth-Up-S] carried three boxes of canned goods from the pantry truck and felt it in their lower back\nY3C10 — [Daily-Sociability-Up-S] stayed thirty minutes after the service just catching up in the parking lot\nY3C10 — [PrevEvening-Composure-Down-S] stayed cautious after hearing last night felt tense\nY3C11 — [Sports-Fandom-Up-S] listened to the ninth inning on the porch radio and let the street hear it too\nY3C11 — [Background-Composure-Up-S] had a quiet moment at home\nY3C11 — [Personal-Composure-Up-S] wondered when exactly they became the adult in the room\nY3C11 — [Daily-Warmth-Up-S] organized the clothing drive donations and recognized a coat they had donated two years ago\nY3C12 — [Neighborhood-Outabout-Down-S] appreciated Laurel's quiet streets\nY3C12 — [Background-Composure-Up-S] unpacked a box that had stayed sealed since the last move\nY3C12 — [Civic Perception-Composure-Up-S] saw an Oakland Alternative Response Initiative team de-escalate a situation quietly on the corner\nY3C12 — [Civic Perception-Composure-Down-S] a stack of garbage bags grows at the curb, drawing complaints from passersby\nY3C13 — [Personal-Warmth-Down-S] enjoyed watching the neighbor's new plant wilt inside a week\nY3C13 — [Neighborhood-Composure-Down-S] caught themselves lowering their voice when talking about the block's future\nY3C13 — [Neighborhood-Composure-Down-S] waited at the Laurel Cleaners counter while someone hunted for the claim ticket near the school gate\nY3C14 — [Civic Perception-Sociability-Up-S] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C14 — [Personal-Composure-Down-S] didn't recognize themselves in an old photograph at first glance"
+ },
+ "page": [
+  {
+   "createdAt": "2026-11-03T19:15:41.252Z",
+   "type": "reflection",
+   "customId": "cp-POP-01142-c114-PRESS-tue-gjdmcj",
+   "content": "Look, I can tell you what the numbers say — Uptown's got the most calls, and the clearance rate sits at 26%. That's not great. But what I see on the ground is a system that's stretched thin. We've got 39 public-safety staff on the roster for the whole city, and when you're juggling that many incidents across 22 neighborhoods, something's gotta give. The process breaks down when you've got a charge that should lead to an arrest, but there's nobody available to follow through, or the paperwork gets buried. It's not about anyone slacking off — it's about capacity. We're doing what we can with what we've got, but the gap between what the stats show and what actually happens on the street is real."
+  }
+ ],
+ "readError": null
+}

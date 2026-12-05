@@ -1,0 +1,101 @@
+{
+ "popid": "POP-00790",
+ "name": "Marcus Webb",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "OEWD Program Director",
+  "Neighborhood": "Downtown",
+  "OrginCity": "Oakland",
+  "BirthYear": "2000",
+  "ageAt2042": 42,
+  "Gender": "male",
+  "MaritalStatus": "single",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00094",
+  "employerName": "West Oakland Stabilization Fund",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 16 entries | ? → ? | Dominant:Neighborhood,Civic Perception,Money | Archetype:Striver | Mods:driven,outgoing,curious,principled | AsOf:c114]\nY3C4 — [Sports] bought a new A's jersey and $MOOD\nY3C4 — [Personal] caught a stranger humming their song and felt briefly, wrongly, known\nY3C5 — [Neighborhood] Downtown is thriving, with events drawing crowds and new faces adding to the vibrant mix of the neighborhood.\nY3C5 — [PrevEvening] still feeling the energy from last night's city buzz\nY3C5 — [Neighborhood] caught themselves bragging a little about the neighborhood lately\nY3C6 — [Sports] argued the bullpen order at the barbershop like it was city policy\nY3C7 — [Personal] found a quiet moment between obligations\nY3C7 — [CivicRole-Up-M] A community walk through the Downtown project site drew more neighbors than chairs.\nY3C7 — [PrevEvening] overheard someone saw Warriors Alumni Thompson at Da Dough in Temescal last night\nY3C7 — [Neighborhood] navigated Downtown's busy streets\nY3C7 — [Neighborhood] noticed another new spot opening up in Downtown\nY3C7 — [Daily] handled responsibilities that didn't make the news near City Hall steps\nY3C8 — [Neighborhood-Outabout-Up-S] caught themselves bragging a little about the neighborhood lately\nY3C8 — [Civic Perception-Openness-Down-S] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C9 — [CivicRole-Up-S] The Downtown farmers' stand had a line, and the line was in a good mood.\nY3C9 — [Media] read the Tribune's front page twice — once for the news, once to see who was in it\nY3C9 — [Personal-Integrity-Up-S] said no to something and felt the shape of who they are in it near a late-night diner\nY3C10 — [Sports-Win] memorized the starting rotation for the Oaks and tested themselves on the BART ride home\nY3C10 — [Daily-Sociability-Up-S] stayed thirty minutes after the service just catching up in the parking lot\nY3C10 — [Media] Named in a hard light — the coverage was not kind (a Bay Tribune civic desk piece, C113)\nY3C11 — [Neighborhood-Outabout-Up-S] felt a lift at Temple Lounge after the win\nY3C12 — [Public] attended a Spring Equinox civic observance\nY3C12 — [CivicRole-Up-S] A restaurant in Downtown had a wait at lunch on a weekday, and the owner wanted them to notice.\nY3C12 — [Daily-Family-Up-S] spent the evening sorting a box of things that used to be someone's\nY3C12 — [Daily-Drive-Up-S] handled responsibilities that didn't make the news near a public office lobby\nY3C13 — [Micro-Event-Composure-Up-S] realized the same seven meals had rotated for a month, and shrugged\nY3C13 — [Neighborhood-Outabout-Up-S] stepped over a puddle reflecting the Tribune Tower neon and thought about taking a picture near a busy plaza\nY3C13 — [Civic Perception-Openness-Down-S] walked past the renderings for the Temescal Community Health Center and decided it would never look like that\nY3C13 — [Media-Composure-Down-M] Named in a hard light — the coverage was not kind (a Bay Tribune civic desk piece, C116)\nY3C14 — [Maneuver-Climb] playing to climb — the house first\nY3C14 — [Sports-Fandom-Up-S] checked the Civis Systems Field livestream just to see if the grass had been laid down yet\nY3C14 — [Neighborhood-Sociability-Up-S] traded produce over a fence and came out ahead\nY3C14 — [Faith-Warmth-Up-S] joined the Easter observance at Telegraph Presbyterian Fellowship\nY3C14 — [Sports-Fandom-Up-S] bought a new A's jersey and a sense of anticipation hangs in the air"
+ },
+ "page": [
+  {
+   "createdAt": "2026-07-18T12:30:17.122Z",
+   "type": "reflection",
+   "customId": "cp-POP-00790-c101-morning",
+   "content": "Honestly? $50 million for two years feels reckless when I walk past tents on my way to work. I love the A's, but how many affordable housing units could that build in West Oakland? At least they’re keeping talent local—Kelley’s a beast—but it’s hard to stomach the numbers when the city’s bleeding elsewhere. Makes me wonder if Paulson’s trying to buy goodwill after all the relocation drama. Still, part of me’s relieved we’re not losing another homegrown star. Mixed bag, like everything here."
+  },
+  {
+   "createdAt": "2026-09-03T17:30:26.359Z",
+   "type": "reflection",
+   "customId": "cp-POP-00790-c105-midday",
+   "content": "The barista at Highwire remembered my order today—same oat milk cappuccino I’ve been getting for three years, but today she had it ready before I even reached the counter. It’s stupid how much that stuck with me. Maybe because the fund’s been nothing but delays and spreadsheets, or because the city feels like it’s either sprinting or collapsing, no in-between. A tiny, predictable kindness shouldn’t feel like a lifeline, but here we are. I tipped double and didn’t even pretend it was just change."
+  },
+  {
+   "createdAt": "2026-09-23T01:18:21.559Z",
+   "type": "reflection",
+   "customId": "cp-POP-00790-c108-work",
+   "content": "Sixty-nine households this month. That's good. That's real. But I keep staring at the Downtown canvass numbers—three times the outreach, half the response rate. What are we missing? These applications should be moving faster. Paperwork's clean, but the pace isn’t right. Feels like we’re pushing against something nobody’s naming yet. Could be the heat, could be trust. Either way, I need to figure it out before the Deputy starts asking why the uptake’s uneven."
+  },
+  {
+   "createdAt": "2026-09-30T01:18:16.326Z",
+   "type": "reflection",
+   "customId": "cp-POP-00790-c109-work",
+   "content": "I’m staring at the spreadsheet for the month-nine review, thinking about how many of these households are hanging on by a thread. We’ve got twelve apps audit-ready, but the paperwork’s so slow—every delay feels like a gamble with someone’s home. Downtown’s not in the fund’s scope, but I see the need every day just walking to work. Sometimes I wonder if we’re building a dam with holes in it, but hey, fifty-seven families are still standing because of this. That’s gotta count for something."
+  },
+  {
+   "createdAt": "2026-10-07T01:18:44.395Z",
+   "type": "reflection",
+   "customId": "cp-POP-00790-c110-work",
+   "content": "I keep circling back to the Johnson application—missing proof of residence from April. One document holding up an entire family. Feels like we’re threading needles blindfolded sometimes. Fifty-seven families stabilized sounds good in meetings, but it’s not enough. Need to push for faster processing. Every delay, I can’t stop thinking about the eviction notices stacking up on someone’s doorstep."
+  },
+  {
+   "createdAt": "2026-10-14T01:18:11.833Z",
+   "type": "reflection",
+   "customId": "cp-POP-00790-c111-work",
+   "content": "Ninety-one households this cycle. That number’s real, but so’s the stack waiting for the next review — I can feel the pressure building behind it. The paperwork’s clean, the audit trail’s solid, but I keep thinking about the ones who didn’t make the cut this month, the ones whose files are still sitting in the queue with missing documents or a landlord who won’t sign. I’m proud of the pace, but the pace isn’t the point — it’s the staying power, making sure every household that gets help actually keeps it. Tomorrow I’ll start pulling the month-eleven files, but tonight I’m just letting the weight of it sit for a second."
+  },
+  {
+   "createdAt": "2026-10-21T01:18:10.467Z",
+   "type": "reflection",
+   "customId": "cp-POP-00790-c112-work",
+   "content": "Month eleven’s done, $400K moved, and the queue’s finally down to six files waiting on title search. I keep telling myself twenty-three days is fine, it’s the standard, but the standard doesn’t tell me which of those six households is one missed payment from losing it all. I walked past a couple of the addresses on my way home—didn’t stop, just saw the lights on, and that’s the whole game, isn’t it. The spreadsheet says we’re ahead, but the spreadsheet never has to sit in a kitchen and explain a delay. Tomorrow I’ll push the title vendor again, and tonight I’ll just let the numbers sit."
+  },
+  {
+   "createdAt": "2026-10-22T18:18:14.863Z",
+   "type": "reflection",
+   "customId": "cp-POP-00790-c112-PRESS",
+   "content": "The Voices page for this cycle keeps me accountable because it shows the real people behind the numbers. I'm still thinking about the Johnson application, where one missing document is holding up an entire family's assistance. I want to know that we're processing these applications fast enough to make a difference in people's lives. I'm pushing for faster processing because every delay feels like we're risking someone falling through the cracks."
+  },
+  {
+   "createdAt": "2026-10-27T18:15:20.944Z",
+   "type": "reflection",
+   "customId": "cp-POP-00790-c113-PRESS",
+   "content": "Three cycles is a long time for something this big to sit in the same spot. For me, the accountability part is that the Baylight District is supposed to be the project that ties the neighborhood together — jobs, housing, the works — and when it stalls, I feel it in the applications on my desk. People are waiting on decisions that ripple out from that one vote. So what I want? I want the council to finish the job. Not another study, not another workshop — a final vote. And I want to know that when it happens, the construction pace we've already started doesn't just keep spinning its wheels. That's what I'm watching for."
+  },
+  {
+   "createdAt": "2026-10-28T01:18:13.401Z",
+   "type": "reflection",
+   "customId": "cp-POP-00790-c113-work",
+   "content": "Month eleven closed clean. Audit published, no findings flagged, and that four hundred K for next month is already sitting in the queue with the charter language intact. I keep coming back to the count—seventy-nine families, plus the thirty-six from before, all with checks out before the notices hit. The compliance files are straight, the disbursements move, and that's the job: keep the paper clean so the money does the talking. Tomorrow I chase the renewal draft, but tonight, the ledger balances. That's enough."
+  },
+  {
+   "createdAt": "2026-11-04T02:18:12.332Z",
+   "type": "reflection",
+   "customId": "cp-POP-00790-c114-work-tue",
+   "content": "The queue is clean tonight. One hundred fifteen households paid out, every file flagged for audit compliance, and the renewal draft still names the same cohort and the same neighborhood — no drift. That's the part I carry home: the fund moved again, another month where the check arrives before the notice does.\n\nThe 23-day standard held, but I keep circling the next cycle. The charter renewal is written, but the storefronts are still fading faster than the paperwork can catch up. I don't need a speech about it; I just need the next batch of eligibility letters to go out on time. That's the whole job, and it's enough."
+  },
+  {
+   "createdAt": "2026-11-11T02:18:19.834Z",
+   "type": "reflection",
+   "customId": "cp-POP-00790-c115-work-tue",
+   "content": "The renewal ordinance went to council today; that part's done, the draft held. I keep thinking about cycle 116, whether the charter language survives the committee cuts — that's the hinge for everything else. The queue's still clean from last month, one hundred fifteen households paid, no flags. But the Baylight District stall sits on me in a different way; those applications on my desk are people waiting on decisions that aren't mine to make. I'll check the council agenda Monday morning."
+  }
+ ],
+ "readError": null
+}

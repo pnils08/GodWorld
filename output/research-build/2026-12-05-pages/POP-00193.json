@@ -1,0 +1,53 @@
+{
+ "popid": "POP-00193",
+ "name": "Elena Leon",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Longshoreman (Port of Oakland)",
+  "Neighborhood": "Jack London",
+  "OrginCity": "",
+  "BirthYear": "1993",
+  "ageAt2042": 49,
+  "Gender": "female",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "2",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00012",
+  "employerName": "Port of Oakland",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 19 entries | ? → ? | Dominant:Neighborhood,PrevEvening,Personal | Archetype:Connector | Mods:driven,magnetic,curious,steady,devoted to family,often out | AsOf:c115]\nY3C6 — [Civic Perception] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C6 — [PrevEvening] stood by the bar at the waterfront, nodding along to the DJ’s set\nY3C7 — [Background] spent time at a corner store; routine stop\nY3C7 — [PrevEvening] the holiday market at Jack London Square is bustling, the scent of roasted chestnuts mingling with the sound of carolers\nY3C7 — [Neighborhood] walked the perimeter of the Coliseum District Development and tried to picture what it would look like in five years\nY3C7 — [Sports] a group of fans huddle under an awning debating last night's game, their voices rising above the sound of rain hitting the pavement\nY3C8 — [Recovering] cooked healthier meals all week and felt the difference\nY3C8 — [Daily-Integrity-Up-S] showed up to set up the chairs in the fellowship hall because if they didn't do it, no one would\nY3C8 — [Neighborhood-Composure-Up-S] watched the ferry cut across the bay at sunset and felt lucky to live this close to the water near a patio by the estuary\nY3C9 — [Civic Perception-Composure-Up-S] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C9 — [PrevEvening-Outabout-Up-S] stood by the bar at a bar patio, nodding along to the DJ’s set\nY3C9 — [Civic Perception-Openness-Up-S] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence\nY3C9 — [Lifestyle-Openness-Up-S] looked up how something works and came away more amazed, not less\nY3C10 — [PrevEvening-Outabout-Up-S] joined the crowd at Jack London Cozy Nights Film Series last night near a bar patio\nY3C10 — [Neighborhood-Outabout-Up-S] felt quietly lucky to call Jack London home\nY3C10 — [Work] badged into the Baylight office early and tried not to think about the protestors from last month\nY3C10 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit\nY3C11 — [Civic Perception-Composure-Up-S] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C11 — [Personal-Composure-Up-S] found a quiet minute at a patio by the estuary and the quiet satisfaction of finding a favorite song on the jukebox\nY3C11 — [Civic Perception-Openness-Down-S] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C12 — [LifeEvent-Home-Up-S] Walked the block in Jack London they would buy on, if they bought.\nY3C13 — [Neighborhood-Sociability-Up-S] talked with a stranger long enough to learn a name\nY3C13 — [Media-Sociability-Down-S] heard the recap of last night's game start up at the counter and took the coffee to go\nY3C14 — [Background-Outabout-Down-S] shut the curtains when a neighbor called up about the evening stroll"
+ },
+ "page": [
+  {
+   "createdAt": "2026-06-29T02:30:12.448Z",
+   "type": "reflection",
+   "customId": "cp-POP-00193-c100-night",
+   "content": "The construction fences finally came down near the old train station—revealed some fancy glass building I don’t recognize. Saw Manfred arguing with a city worker about the bike lane again, waving his arms like always. Kids left chalk drawings on the sidewalk by Creative Cocktails, little rainbows and dinosaurs, all smudged by evening. That new seafood truck by the waterfront? Lines around the block, but Mark swears it’s worth it. Sometimes I just stand at the window, watching the cranes over the port, wondering who decides what stays and what gets paved."
+  },
+  {
+   "createdAt": "2026-08-01T12:30:17.162Z",
+   "type": "reflection",
+   "customId": "cp-POP-00193-c102-morning",
+   "content": "Honestly? The docks never really leave me, even when I'm not there. But if I need to shake off the weight of the cranes and containers, I'll walk down to the edge of Water Street, near where the old train tracks still run. Doesn’t matter if it’s day or night—something about the way the bay hits the concrete, the salt in the air, reminds me this place was built by hands like mine. Not the shiny new buildings, not the fancy condos, but the sweat and rust and noise. That’s when I feel solid, like I’m standing where I’m supposed to be."
+  },
+  {
+   "createdAt": "2026-10-11T12:30:21.097Z",
+   "type": "reflection",
+   "customId": "cp-POP-00193-c110-morning",
+   "content": "Mark’s been a fixture in my life for so long, it’s hard to imagine Jack London without him. We’ve had our moments—like any friendship—but there’s a respect there that’s deeper than words. Lately, though, I’ve noticed a distance, like he’s caught up in something he’s not sharing. It’s not that we’ve drifted; it’s more like he’s carrying a weight he’s not ready to let go of. Still, I trust him to find his way—he always does."
+  },
+  {
+   "createdAt": "2026-10-12T18:16:13.089Z",
+   "type": "reflection",
+   "customId": "cp-POP-00193-c111-PRESS",
+   "content": "Elle? She's got that quiet strength about her—the kind that keeps the port running smooth even when the tides turn. I've seen her maneuver those tugs like they're extensions of her own body. As for Jack London... well, the money's moving differently these days. More glass towers going up where the old warehouses stood, but the docks? We're holding steady. You can feel the shift though—like the whole neighborhood's holding its breath waiting to see who benefits and who gets left behind."
+  }
+ ],
+ "readError": null
+}

@@ -1,0 +1,35 @@
+{
+ "popid": "POP-01098",
+ "name": "Naomi Castellanos",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Principal, Ridgeline Studio",
+  "Neighborhood": "Piedmont Ave",
+  "OrginCity": "",
+  "BirthYear": "1995",
+  "ageAt2042": 47,
+  "Gender": "female",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "1",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00053",
+  "employerName": "Ridgeline Studio",
+  "CitizenBio": "Principal of the Uptown studio, the younger rival to Pacific Standard. Made her name on the Baylight residential blocks and has been winning the civic competitions since.",
+  "LifeHistory": "[Compressed: 8 entries | ? → ? | Dominant:Maneuver-Climb,Intake,Business | Archetype:Striver | Mods:driven,outgoing,curious,steady,principled | AsOf:c117]\nY3C4 — [Civic Perception] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C4 — [Sports] argued with a stranger about the Oaks bullpen depth and ended up buying them a beer\nY3C5 — [Lifestyle] read about something unfamiliar and kept pulling the thread\nY3C5 — [Daily] stayed thirty minutes after the service just catching up in the parking lot near a coffee cart by the entrance\nY3C5 — [Daily] felt the money talk creep into every third conversation\nY3C5 — [Daily] split the last of the coffee and the morning's plans with their partner\nY3C6 — [Civic Perception] attended a community feedback session for the Fruitvale Transit Hub Phase II and actually felt heard\nY3C7 — [Civic Perception] took the long way home just to check the Baylight fence line's progress\nY3C7 — [Money] the last debt cleared — the ledger finally reads clean\nY3C8 — [PrevEvening-Sociability-Up-S] avoided Downtown after hearing about last night's crowds\nY3C8 — [Neighborhood-Openness-Up-S] noticed three new pop-up restaurants on Telegraph and wondered how long any of them would last\nY3C8 — [Sports-Fandom-Up-S] kept score by hand at the kitchen table the way their father taught them\nY3C9 — [Personal-Openness-Up-S] watched an old man feed pigeons like a ritual and wondered what theirs was\nY3C9 — [Background-Sociability-Up-S] lent a neighbor a tool and got a story back with it\nY3C11 — [Daily-Family-Up-S] handed over the car keys and delivered the entire speech in one long breath\nY3C12 — [Lifestyle-Openness-Up-S] read about something unfamiliar and kept pulling the thread\nY3C12 — [Neighborhood-Sociability-Up-S] a flyer for a seniors lunch program flutters on a community bulletin board near a tree-lined cafe\nY3C13 — [PrevEvening-Outabout-Up-S] ran into neighbors at The Keane Family Block Party\nY3C13 — [Sports-Fandom-Up-S] the city buzzes with energy after the A's third straight win, fans wearing green and gold everywhere.\nY3C13 — [Personal-Composure-Up-S] found a quiet minute at a tree-lined cafe and the hum of a bassline from a passing car\nY3C14 — [Neighborhood-Sociability-Up-M] ran into Li Wei at Mercado Fruitvale and ended up staying\nY3C14 — [Daily-Sociability-Up-S] drove the church van for the senior trip and listened to three hours of unfiltered neighborhood gossip\nY3C14 — [Daily-Family-Up-S] checked in with a relative"
+ },
+ "page": [
+  {
+   "createdAt": "2026-09-22T12:30:23.670Z",
+   "type": "reflection",
+   "customId": "cp-POP-01098-c108-morning",
+   "content": "I slip into Fenton’s before the crowd hits—just me, the counter, and that first bite of over-easy eggs with toast crisp enough to hold up against the yolks. The waitress, Rosa, doesn’t ask how I take my coffee anymore; she just slides it across, black and steaming, the way I’ve taken it since my kid was in diapers. There’s a quiet hum here, the clatter of plates and low chatter, that lets me untangle the knots of the day before they even form. Sometimes I’ll catch sight of the ferry cutting across the bay through the window, and for a second, everything feels like it’s exactly where it should be. It’s the one place where I don’t have to be the person who makes decisions—just the person who knows exactly how she likes her eggs."
+  }
+ ],
+ "readError": null
+}

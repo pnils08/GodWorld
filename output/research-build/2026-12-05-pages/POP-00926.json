@@ -1,0 +1,41 @@
+{
+ "popid": "POP-00926",
+ "name": "Briar Soto",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Electrician",
+  "Neighborhood": "KONO",
+  "OrginCity": "Oakland",
+  "BirthYear": "2013",
+  "ageAt2042": 29,
+  "Gender": "female",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "1",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00057",
+  "employerName": "Anchor Build",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 15 entries | ? → ? | Dominant:Neighborhood,Daily,Civic Perception | Archetype:Drifter | AsOf:c116]\nY3C4 — [Personal] wondered when exactly they became the adult in the room\nY3C4 — [Neighborhood] dodged the running groups circling the lake and found a quiet bench near the pergola\nY3C6 — [Personal] wondered when exactly they became the adult in the room\nY3C6 — [Neighborhood] crossed paths with someone familiar at a ferry-adjacent corner\nY3C7 — [Daily] kept running into Elisa Delgado this week — the neighborhood kind of coincidence\nY3C7 — [Neighborhood] compared rent notes with a neighbor over the fence in Jack London\nY3C8 — [Undocked-Audience] the bar went silent for UNDOCKED the way it used to for a late A's lead\nY3C9 — [Career] experienced a quieter workload than usual\nY3C9 — [Background-Composure-Up-S] unpacked a box that had stayed sealed since the last move\nY3C9 — [PrevEvening-Outabout-Up-S] still feeling the energy from last night's city buzz\nY3C9 — [Bond] Tanisha Freeman became a real friend, not just a colleague\nY3C10 — [Sports-Fandom-Up-S] bought a new A's jersey and felt the season starting to turn\nY3C10 — [Neighborhood-Sociability-Up-S] haggled for a flat of bruised peaches at the Saturday market just to have a reason to talk to someone\nY3C11 — [Neighborhood-Sociability-Up-S] held the door and got a whole conversation for it\nY3C11 — [Home] sold the place in Jack London and bought in KONO — $108662 down on $543312\nY3C11 — [Relocation-Composure-Up-M] moved from Jack London to KONO — leaving Jack London for a better fit — sold up and bought in KONO\nY3C12 — [Neighborhood-Outabout-Up-S] observed a gallery crowd drifting between openings\nY3C12 — [Sports-Fandom-Up-S] checked the Civis Systems Field livestream just to see if the grass had been laid down yet\nY3C12 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit\nY3C12 — [Work] double-checked a live wire out of habit and was glad for the habit\nY3C13 — [Work-Integrity-Up-S] double-checked a live wire out of habit and was glad for the habit\nY3C13 — [Daily-Composure-Up-S] woke up at 5 AM just to have thirty minutes of total silence before the house woke up\nY3C14 — [Daily-Family-Up-M] played catch with Ravi O'Connell until it got too dark to see the ball\nY3C14 — [Personal-Composure-Up-S] found a quiet minute at Seoul Corner Market and the quiet satisfaction of finding a favorite song on the jukebox\nY3C14 — [Personal-Drive-Down-S] heard about the opening, thought about applying, and made dinner instead\nY3C14 — [FirstFriday-Openness-Down-S] stood at the back of a crowded gallery, decided none of it was for them, and went home\nY3C14 — [Background-Composure-Up-S] had a quiet moment at home"
+ },
+ "page": [
+  {
+   "createdAt": "2026-10-14T18:17:01.677Z",
+   "type": "reflection",
+   "customId": "cp-POP-00926-c111-PRESS",
+   "content": "To be honest, I've never really had to deal with a situation where everything went smoothly but the books didn't balance out. I mean, I've worked on some tricky electrical jobs, but that's a different story. I don't really know how to reconcile that.\n\n---\n\nI don't really know how to reconcile it. I've had things go smoothly before, but when the books don't balance out and you're sitting at zero while everyone else is climbing, it's just a weird feeling."
+  },
+  {
+   "createdAt": "2026-11-11T18:30:32.796Z",
+   "type": "reflection",
+   "customId": "cp-POP-00926-c115-midday-wed",
+   "content": "The A's sent Mesa away, and I keep circling back to it. He threw that shutout against the Cubs, and I was there, yelling so loud my kid covered his ears. And now he's gone because they had Rivas and Almanzar and no room for a guy who just needed a chance. It's not really about Mesa, though. It's that I know what it's like to be good at something and have the numbers not work out — you do the job right, wire everything clean, and the invoice still comes back short. I don't know how to explain that to anyone. So I just sit here and feel annoyed about a baseball player, because it's easier than thinking about my own books."
+  }
+ ],
+ "readError": null
+}

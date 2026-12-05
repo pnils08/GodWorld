@@ -1,0 +1,47 @@
+{
+ "popid": "POP-00292",
+ "name": "Jack Phillips",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Bus driver",
+  "Neighborhood": "Temescal",
+  "OrginCity": "",
+  "BirthYear": "1990",
+  "ageAt2042": 52,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "SELF_EMPLOYED",
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 12 entries | ? → ? | Dominant:Neighborhood,Daily,FirstFriday | Archetype:Connector | Mods:driven,outgoing,devoted to family | AsOf:c116]\nY3C3 — [Civic Perception] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C3 — [Neighborhood] argued about the best tamale cart on International Boulevard and refused to back down\nY3C4 — [Work] badged into the Baylight office early and tried not to think about the protestors from last month\nY3C5 — [Civic Perception] recognized the OARI van idling outside the corner store and knew better than to ask who they were waiting for\nY3C5 — [Neighborhood] heard the freight trains clanking near the Port and timed their breathing to the rhythm\nY3C5 — [Sports] wore the green-and-gold cap to the corner store and got three nods for it near Temescal Alley\nY3C6 — [Background] finally fixed the thing that had been broken for months\nY3C6 — [Neighborhood] walked the perimeter of the Coliseum District Development and tried to picture what it would look like in five years\nY3C7 — [Neighborhood] smelled the al pastor roasting from three blocks down International and realized they hadn't eaten all day near a small gallery\nY3C8 — [Civic Perception-Openness-Up-S] attended a community feedback session for the Fruitvale Transit Hub Phase II and actually felt heard near a clinic waiting room\nY3C9 — [Sports-Fandom-Up-S] a group of fans huddle under an awning debating last night's game, their voices rising above the sound of rain hitting the pavement\nY3C9 — [LifeEvent-Home-Up-S] Drove past a house in Temescal with a sign in the yard and slowed down.\nY3C10 — [Daily-Integrity-Up-S] put on their good suit for the Sunday service because some traditions still matter\nY3C11 — [Civic Perception-Composure-Up-S] saw an Oakland Alternative Response Initiative team de-escalate a situation quietly on the corner\nY3C11 — [Personal-Composure-Up-S] found a quiet minute at a pharmacy counter and felt the season starting to turn\nY3C11 — [Civic Perception-Sociability-Up-S] painted over graffiti on the recreation center wall alongside five neighbors they barely knew near a clinic waiting room\nY3C11 — [Background-Composure-Up-S] had a quiet moment at home\nY3C12 — [Neighborhood-Outabout-Down-S] walked through the alleyways behind Telegraph to avoid the weekend crowd\nY3C12 — [Neighborhood-Warmth-Up-S] helped someone carry groceries up the block near a pharmacy counter\nY3C12 — [Personal-Composure-Up-S] found a quiet minute at a pharmacy counter and the muffled thump of a car stereo playing last summer's hit\nY3C13 — [Media-Warmth-Down-S] found their neighborhood in the Tribune again and resented, a little, who got quoted\nY3C13 — [Civic Perception-Openness-Up-S] the Temescal Community Health Center is rising, bringing a sense of pride and anticipation to the neighborhood.\nY3C13 — [Neighborhood-Sociability-Up-S] waited thirty minutes for a table at a brunch spot because the out-of-town friends insisted on it\nY3C14 — [Neighborhood-Warmth-Up-M] split a plate with Broderick Mitchell at Claremont Table and argued over the bill\nY3C14 — [Daily-Drive-Up-S] set up automatic transfers to the savings account and felt briefly like an adult\nY3C14 — [Daily-Warmth-Up-S] organized the clothing drive donations and recognized a coat they had donated two years ago\nY3C14 — [Neighborhood-Sociability-Down-S] stopped going to the weekly thing and waited to see who would notice\nY3C14 — [Neighborhood-Sociability-Up-M] sat on Kaila Raimon's steps until the streetlights came on"
+ },
+ "page": [
+  {
+   "createdAt": "2026-08-26T02:30:18.981Z",
+   "type": "reflection",
+   "customId": "cp-POP-00292-c104-night",
+   "content": "Damn. Kaila and Brody. We used to be thick as thieves—backyard BBQs every weekend, helping each other move, that kind of thing. But life, man. Between the long shifts driving the bus and trying to keep things steady at home, I haven’t seen Kaila in months. Brody... we talk here and there, but it’s mostly just quick texts now. Feels like we’re all running different routes these days, you know? Makes me miss it."
+  },
+  {
+   "createdAt": "2026-08-26T22:00:34.795Z",
+   "type": "reflection",
+   "customId": "cp-POP-00292-c104-CONVO",
+   "content": "\"Hey, Kaila! Wow, it’s been way too long—how have you been? I was just thinking about you the other day, reminiscing about those backyard BBQs we used to have.\"\n\"Oh man, don’t remind me—Brody still gives me grief about that! Speaking of, we should get the gang back together soon. I miss those lazy Sundays with you guys.\"\n\"That’s perfect—I’ll bring the burgers and promise not to torch them this time. And hey, maybe we can finally get Brody to show up—he’s been ghosting my texts lately.\""
+  },
+  {
+   "createdAt": "2026-10-09T12:30:21.022Z",
+   "type": "reflection",
+   "customId": "cp-POP-00292-c110-morning",
+   "content": "That goddamn squeak in the bathroom door again. Been meaning to fix it for weeks, but every time I think about it, something else pops up—bus schedule changes, the wife needs something, gotta check in on Ma. Ain't even a big deal, just... shouldn’t take this long to spray some WD-40, right? But it's always the small shit that piles up until it feels like the whole house is creaking. Maybe today’s the day. Or maybe I’ll just learn to live with it. Again."
+  }
+ ],
+ "readError": null
+}

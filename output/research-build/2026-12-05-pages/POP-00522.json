@@ -1,0 +1,28 @@
+{
+ "popid": "POP-00522",
+ "name": "Ethan Horton",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Plumber",
+  "Neighborhood": "Fruitvale",
+  "OrginCity": "",
+  "BirthYear": "1996",
+  "ageAt2042": 46,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "2",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "SELF_EMPLOYED",
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 11 entries | ? → ? | Dominant:Daily,Civic Perception,Compressed | Archetype:Striver | Mods:driven | AsOf:c116]\nY3C5 — [Neighborhood] Fruitvale is on the rise, with retail busy and events drawing crowds, the neighborhood feels more connected than ever.\nY3C5 — [Sports] watched the ninth from a packed bar and walked home in a crowd that didn't want to disperse\nY3C5 — [Daily] ran into someone familiar near a community clinic\nY3C6 — [Work] snaked a drain on the first try and didn't brag about it, much\nY3C6 — [Civic Perception] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C6 — [Micro-Event] answered 'how's it going' the exact same way for the fifth time this week\nY3C7 — [Neighborhood] walked past the old Mandela Parkway encampment site and felt the quiet tension of the new development\nY3C7 — [Neighborhood] dodged the running groups circling the lake and found a quiet bench near the pergola\nY3C7 — [Neighborhood] caught themselves bragging a little about the neighborhood lately near a market near the tracks\nY3C7 — [PrevEvening] heard about First Friday arts district dining - gallery crowd trending at local restaurants\nY3C8 — [Personal-Composure-Down-S] overheard a goodbye at the corner that sounded permanent, and carried it a block\nY3C9 — [Media] read the Tribune's front page twice — once for the news, once to see who was in it\nY3C10 — [Civic Perception-Openness-Up-S] attended a community feedback session for the Fruitvale Transit Hub Phase II and actually felt heard\nY3C10 — [Work] kept a spare trap gasket in every pocket and used one before lunch\nY3C10 — [Civic Perception-Openness-Up-S] a group gathers around a transit hub map, pointing and discussing the proposed changes\nY3C10 — [PrevEvening-Outabout-Up-S] still feeling the energy from last night's city buzz\nY3C11 — [Neighborhood-Outabout-Up-S] enjoyed Fruitvale's community atmosphere\nY3C11 — [Neighborhood-Sociability-Up-S] a flyer for a seniors lunch program flutters on a community bulletin board\nY3C11 — [Civic Perception-Composure-Down-S] recognized the OARI van idling outside the corner store and knew better than to ask who they were waiting for near a corner market\nY3C12 — [Neighborhood-Composure-Down-S] compared rent notes with a neighbor over the fence in Fruitvale\nY3C13 — [Sports-Fandom-Up-S] the city buzzes with energy after the A's third straight win, fans wearing green and gold everywhere.\nY3C13 — [Personal-Integrity-Down-S] told the version of events that left out their own small mistake\nY3C13 — [Daily-Family-Down-S] felt relieved when their brother cancelled the visit first\nY3C13 — [Daily-Family-Down-S] changed the subject when their kid brought up the school event\nY3C14 — [Personal-Openness-Up-S] re-read an old journal page and didn't recognize the handwriting mood\nY3C14 — [Lifestyle-Openness-Down-S] steered the talk back to the same complaint after a coworker offered a fix\nY3C14 — [Daily-Sociability-Up-S] stayed thirty minutes after the service just catching up in the parking lot\nY3C14 — [Daily-Fandom-Up-M] took Ivy Tran to the game and explained the infield fly rule twice\nY3C14 — [Bond] Yammie Perez became a real friend, not just a colleague"
+ },
+ "page": [],
+ "readError": null
+}

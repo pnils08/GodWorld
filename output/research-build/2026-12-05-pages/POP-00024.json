@@ -1,0 +1,59 @@
+{
+ "popid": "POP-00024",
+ "name": "Henry Rivas",
+ "tier": "2",
+ "status": "Active",
+ "row": {
+  "RoleType": "Starting Pitcher, Oakland A's",
+  "Neighborhood": "West Oakland",
+  "OrginCity": "Puerto Rico",
+  "BirthYear": "2012",
+  "ageAt2042": 30,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": "POP-01031 Aaliyah Yamamoto",
+  "spouseName": "Aaliyah Yamamoto",
+  "NumChildren": "2",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00005",
+  "employerName": "Oakland Athletics",
+  "CitizenBio": "Born 2013, Oakland native. Starting pitcher, Oakland Athletics. $28.2M contract. Spring opener: 3.0 IP, 4K, 1 ER. The rotation depth behind Coles and Dillon — reliable, never flashy, never unreliable. Anthony: \"The depth behind the top of this staff is real. Rivas has never been flashy. He has also never been unreliable.\" Part of the core that makes the post-dynasty transition possible. Lives in Uptown.",
+  "LifeHistory": "[Compressed: 15 entries | ? → ? | Dominant:Daily,Civic Perception,Sports | Archetype:Striver | Mods:driven,steady,a real fan | AsOf:c114]\nY3C3 — [Daily] noticed strangers actually holding doors and making eye contact today\nY3C3 — [Personal] said no to something and felt the shape of who they are in it\nY3C5 — [Daily] covered a friend's part of the tab without making it a thing\nY3C5 — [Background] brought home a new plant and picked its spot carefully\nY3C5 — [Daily] picked the nicer cut of meat without checking the second price tag\nY3C5 — [Sports] watched the ninth from a packed bar and walked home in a crowd that didn't want to disperse\nY3C6 — [Sports] replayed one at-bat the whole drive home and finally smiled at a red light\nY3C6 — [Sports] heard the block erupt through an open window when the final out landed\nY3C6 — [Neighborhood] passed the community clinic line and recognized three people they went to high school with near a gallery opening\nY3C6 — [Work] badged into the Baylight office early and tried not to think about the protestors from last month\nY3C7 — [Neighborhood] West Oakland feels quieter than usual, with fewer people on the streets and storefronts less bustling.\nY3C7 — [Civic Perception] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C7 — [Undocked-Audience] explained to the table that the board is only credits brought home, added up over every night a pilot has flown, and nothing else on the screen counts\nY3C8 — [Civic Perception-Composure-Down-S] recognized the OARI van idling outside the corner store and knew better than to ask who they were waiting for\nY3C9 — [Neighborhood-Sociability-Up-S] argued about the best tamale cart on International Boulevard and refused to back down\nY3C9 — [Neighborhood-Outabout-Up-S] stepped over a puddle reflecting the Tribune Tower neon and thought about taking a picture\nY3C10 — [Sports-Sociability-Up-S] got asked about the club at a family dinner\nY3C10 — [Personal-Composure-Up-S] found a quiet minute at a local pop-up and a sense of anticipation hangs in the air\nY3C10 — [Civic Perception-Composure-Up-S] heard someone at the cafe complain about the Baylight District noise and bit their tongue near a student cafe\nY3C10 — [Personal-Openness-Up-S] saw a stranger laugh at their phone and invented the joke all the way home\nY3C11 — [Undocked-Audience] explained to the table that the board counts what the galaxy itself writes down — a first jump, ten systems seen, fuel handed to another captain — and credits only break a tie\nY3C12 — [Friction] Cop car: pulled over warning.\nY3C13 — [Personal-Drive-Down-S] looked at the list of things to fix around the house and added to it\nY3C13 — [Civic Perception-Openness-Down-S] walked past the renderings for the Temescal Community Health Center and decided it would never look like that\nY3C13 — [Daily-Composure-Up-S] woke up at 5 AM just to have thirty minutes of total silence before the house woke up\nY3C13 — [TrustGuarded] had it out with Keenan Kim, and it did not settle\nY3C14 — [Micro-Event-Composure-Up-S] realized the same seven meals had rotated for a month, and shrugged\nY3C14 — [Neighborhood-Composure-Up-S] watched the fog roll over the port cranes from their front window\nY3C14 — [Neighborhood-Composure-Down-M] saw Keenan Kim across the room and stayed on their own side of it\nY3C14 — [Neighborhood-Warmth-Up-M] checked in on Aaliyah Yamamoto at home and left a covered dish"
+ },
+ "page": [
+  {
+   "createdAt": "2026-10-11T02:30:21.411Z",
+   "type": "reflection",
+   "customId": "cp-POP-00024-c110-night",
+   "content": "Man, this feeling... it's like winning the Series lit something in me I didn’t know was flickering. The parade, the kids looking up like I’m some kinda hero—what if I can’t keep delivering that for them? Oakland’s counting on us to stay solid, but what if my arm betrays me like it did in ‘39? And these new folks moving in, the city changing… I love the buzz, but damn, I don’t wanna wake up one day and not recognize home."
+  },
+  {
+   "createdAt": "2026-11-04T19:17:53.794Z",
+   "type": "reflection",
+   "customId": "cp-POP-00024-c114-PRESS-wed-obgfjo",
+   "content": "Look, I know what the numbers say. I'm the expensive arm, and the kid threw a no-hitter in his debut. That's not lost on me. But I've been in this game long enough to know that a rotation isn't a lineup card—it's a season. I missed time this year, and that hurt. But I came back and threw a complete game in the World Series. That's who I am. As for Carmen Mesa, he's a hell of a pitcher, and he's stuck in a tough spot. But I don't control the roster. My job is to take the ball every fifth day and give this team a chance to win. The cheap arms winning? Good for them. That's what we need. But I'm not worried about my spot. I've earned it, and I'll keep earning it."
+  },
+  {
+   "createdAt": "2026-11-05T19:17:33.605Z",
+   "type": "reflection",
+   "customId": "cp-POP-00024-c114-PRESS-thu-ljonfm",
+   "content": "As a Starting Pitcher for the Oakland A's, my daily life in West Oakland is pretty hectic. I'm always on the go, whether it's heading to the stadium or getting back to my family. The A's are a big part of my life, and I plan my days around the games. When I'm not pitching, I'm thinking about the next start or recovering from the last one. It's not easy, but it's worth it when I see the kids looking up to me like I'm some kinda hero."
+  },
+  {
+   "createdAt": "2026-11-06T19:19:31.194Z",
+   "type": "reflection",
+   "customId": "cp-POP-00024-c114-PRESS-fri-afehgh",
+   "content": "The A's are a big part of my life, and I plan my days around the games. When I'm not pitching, I'm thinking about the next start or recovering from the last one. I've lived in West Oakland for a while now, and I see the neighborhood changing. More people are moving in, and it's getting livelier. I think the A's bring a sense of community and pride to the area. I'm proud to be a part of it, and I hope we can keep being a positive presence here."
+  },
+  {
+   "createdAt": "2026-11-28T23:00:35.626Z",
+   "type": "reflection",
+   "customId": "cp-POP-00024-c117-CONVO-sat",
+   "content": "Starving, yeah. But let's keep it simple tonight—I've got a start coming up and I don't want to be heavy on my feet tomorrow. What were you thinking?\nThat sounds perfect. Stir-fry always hits right before a start—keeps me sharp without weighing me down. Give me ten minutes to rinse off, and I'll be right back down to help with the rice.\nI appreciate that, but you know me—I don't leave anything to chance. Even the small stuff adds up when you're out there for seven innings."
+  }
+ ],
+ "readError": null
+}

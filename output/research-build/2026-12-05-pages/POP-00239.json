@@ -1,0 +1,41 @@
+{
+ "popid": "POP-00239",
+ "name": "Xiu Cello",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Mover",
+  "Neighborhood": "Piedmont Ave",
+  "OrginCity": "Seattle",
+  "BirthYear": "2001",
+  "ageAt2042": 41,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "3",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00181",
+  "employerName": "Mayday Movers",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 18 entries | ? → ? | Dominant:Neighborhood,Business,Compressed | Archetype:Connector | Mods:driven,magnetic,warm,curious,steady,devoted to family | AsOf:c116]\nY3C7 — [Holiday] felt the romantic atmosphere\nY3C7 — [Personal] saw someone running for the bus make it, and felt weirdly invested\nY3C7 — [Business] Mayday Movers paid its owner $0 this year — the books cut the draw\nY3C8 — [Neighborhood-Openness-Up-S] walked the perimeter of the Coliseum District Development and tried to picture what it would look like in five years\nY3C8 — [Civic Perception-Composure-Up-S] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C8 — [PrevEvening-Composure-Down-S] noticed neighbors being more watchful today\nY3C8 — [Business] Mayday Movers paid its owner $0 this year — the books cut the draw\nY3C9 — [Neighborhood-Sociability-Up-S] held the door and got a whole conversation for it\nY3C9 — [Business] Mayday Movers paid its owner $0 this year — the books cut the draw\nY3C10 — [Media] read the Tribune's front page twice — once for the news, once to see who was in it\nY3C10 — [Media] saved the Tribune clipping with their neighborhood in it — the good one\nY3C10 — [Business] Mayday Movers paid its owner $0 this year — the books cut the draw\nY3C11 — [Sports-Fandom-Up-S] stopped to watch the game replay on the bar tv, leaning against the counter\nY3C11 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit\nY3C11 — [Daily-Family-Up-S] checked in with a relative\nY3C11 — [Business] Mayday Movers paid its owner $0 this year — the books cut the draw\nY3C12 — [Civic Perception-Sociability-Up-S] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C12 — [Civic Perception-Openness-Up-S] attended a community feedback session for the Fruitvale Transit Hub Phase II and actually felt heard\nY3C12 — [ConnectionWithdrawn] had not really talked to Tariq Cooper in a while\nY3C12 — [Business] Mayday Movers paid its owner $0 this year — the books cut the draw\nY3C13 — [Sports-Fandom-Up-S] stopped to watch the game replay on the bar tv, leaning against the counter\nY3C13 — [Sports-Win] argued with a stranger about the Oaks bullpen depth and ended up buying them a beer\nY3C13 — [Neighborhood-Outabout-Up-S] overheard a stranger asking the way to a new shop on the block and pointed them right to it\nY3C13 — [Business-Composure-Down-L] Mayday Movers paid its owner $0 this year — the books cut the draw\nY3C14 — [Daily-Family-Up-M] played catch with Yael Bauer until it got too dark to see the ball\nY3C14 — [Bond] Tiro Worso became a real friend, not just a colleague\nY3C14 — [Business-Composure-Down-L] Mayday Movers paid its owner $0 this year — the books cut the draw"
+ },
+ "page": [
+  {
+   "createdAt": "2026-10-06T17:30:25.144Z",
+   "type": "reflection",
+   "customId": "cp-POP-00239-c110-midday",
+   "content": "Man, Yael... we used to talk every damn day, but now? It’s all quick texts, like we’re scared to actually sit down and catch up. I miss her honesty—she was the one who’d tell me when I was working too hard, you know? But ever since she took that job in Sacramento, it’s like we’re living in different worlds. Still love her, but... it’s different now. Like we’re both too tired to keep the thread from fraying."
+  },
+  {
+   "createdAt": "2026-10-06T22:01:04.005Z",
+   "type": "reflection",
+   "customId": "cp-POP-00239-c110-CONVO",
+   "content": "*looks up, surprised, then breaks into a warm smile* Yael! Wow, it's been—*hesitates, then pulls you into a quick hug*—too long. How's Sacramento treating you? I swear Piedmont Ave isn't the same without your voice in my ear telling me I'm burning the candle at both ends. *laughs, but it's tinged with real nostalgia*\n*grins, shaking my head* Still the same Yael, huh? Always looking out for me. *pauses, voice softening* I miss that, you know. The way you’d just—cut through all the noise and tell it like it is. Work’s been... a lot. The kids keep me grounded, though. *glances at you* How about you? Any big plans pulling you back this way?\n*eyes light up, genuinely excited* You should! The kids would love to see you—they still talk about that time you brought them those ridiculous stuffed animals from Sacramento. *grins* And honestly, I’d love to have you back around. Maybe we could grab coffee at Kaiser again, like old times? Just... no morning rush this time, yeah?"
+  }
+ ],
+ "readError": null
+}

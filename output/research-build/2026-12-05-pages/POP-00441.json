@@ -1,0 +1,41 @@
+{
+ "popid": "POP-00441",
+ "name": "Soriya Rodriguez",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Ex-Offender Reentry Counselor",
+  "Neighborhood": "West Oakland",
+  "OrginCity": "",
+  "BirthYear": "1981",
+  "ageAt2042": 61,
+  "Gender": "female",
+  "MaritalStatus": "divorced",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00034",
+  "employerName": "Oakland Housing Authority",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 4 entries | 2026-06-20 23:35 → 2026-06-20 23:35 | Dominant:Personal,PrevEvening,Neighborhood | Archetype:Drifter | AsOf:c116]\nY2C50 — [Personal] watched someone repair a fence for an hour and wondered when they last finished anything\nY2C52 — [Daily] heard the safety talk and walked a little faster after dark\nY3C2 — [Neighborhood] stepped over a puddle reflecting the Tribune Tower neon and thought about taking a picture\nY3C2 — [Civic Perception] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence\nY3C3 — [Daily] handled responsibilities that didn't make the news\nY3C3 — [Neighborhood] heard a neighbor wondering out loud where the block's energy went\nY3C6 — [Sports] checked the Civis Systems Field livestream just to see if the grass had been laid down yet\nY3C6 — [Civic Perception] attended a community feedback session for the Fruitvale Transit Hub Phase II and actually felt heard\nY3C7 — [Sports] checked the Civis Systems Field livestream just to see if the grass had been laid down yet\nY3C8 — [Neighborhood-Outabout-Up-S] noticed the converted-warehouse cafes on the block busier than last season\nY3C8 — [Civic Perception-Sociability-Up-S] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C8 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit\nY3C9 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit\nY3C10 — [Neighborhood-Composure-Up-S] watched the fog roll over the port cranes from their front window\nY3C10 — [Daily-Composure-Up-S] closed their eyes during the choir solo and actually felt the tension leave their shoulders\nY3C11 — [Media] read the Tribune's front page twice — once for the news, once to see who was in it\nY3C11 — [Daily-Drive-Up-S] handled responsibilities that didn't make the news\nY3C12 — [Civic Perception-Openness-Up-S] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence\nY3C12 — [Neighborhood-Outabout-Up-S] caught themselves bragging a little about the neighborhood lately near a new-construction corner\nY3C12 — [Daily-Warmth-Up-S] retold an old family story and caught a detail they'd never noticed\nY3C13 — [Lifestyle-Openness-Down-S] decided what they thought of the new neighbors before meeting them near a local pop-up\nY3C13 — [Neighborhood-Composure-Down-S] ran the numbers on staying put another year near a new-construction corner\nY3C13 — [Sports-Fandom-Up-S] the city buzzes with energy after the A's third straight win, fans wearing green and gold everywhere.\nY3C14 — [Daily-Family-Down-S] changed the subject when their mother brought up the old argument\nY3C14 — [Civic Perception-Composure-Up-S] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C14 — [Neighborhood-Sociability-Up-M] met Winifred Chen for coffee at Parkway Press & Bowl and lost track of the hour"
+ },
+ "page": [
+  {
+   "createdAt": "2026-11-07T23:00:29.497Z",
+   "type": "reflection",
+   "customId": "cp-POP-00441-c114-CONVO-sat",
+   "content": "Yolanda, good to see you too. I've been alright—keeping busy with the reentry program and watching the neighborhood change day by day. How about you? How's the family?\nThat's good to hear about your mom and brother. Rent's been a beast for everyone around here lately, but that's good your brother landed the promotion. You hanging in there okay yourself?\nI know that math too well. I've been there more times than I can count. But you've got a good head on your shoulders, Yolanda—you've always figured things out. You need anything, you know where to find me."
+  },
+  {
+   "createdAt": "2026-11-13T03:30:23.589Z",
+   "type": "reflection",
+   "customId": "cp-POP-00441-c115-night-thu",
+   "content": "The thing that's been grating on me is how the new neighbors don't wave back. Sounds stupid, I know. But I've lived here twenty years and I've watched three families move in this month alone, and none of them look at you when you pass them on the sidewalk. They're probably just tired, or busy, or scared of the city, but I keep reading into it like it's a sign of something bigger. Maybe I'm just worn down from work, from hearing so many people's hard stories all day and coming home to a street that doesn't feel like mine no more. Honestly, it probably doesn't matter. But it's late, and I'm tired, and that's what's sitting with me."
+  }
+ ],
+ "readError": null
+}

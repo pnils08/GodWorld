@@ -1,0 +1,77 @@
+{
+ "popid": "POP-00753",
+ "name": "Eunice Marston",
+ "tier": "2",
+ "status": "Active",
+ "row": {
+  "RoleType": "Senior Pastor / Faith Leader",
+  "Neighborhood": "Downtown",
+  "OrginCity": "Oakland",
+  "BirthYear": "1985",
+  "ageAt2042": 57,
+  "Gender": "female",
+  "MaritalStatus": "single",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00028",
+  "employerName": "West Oakland Community Center",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 15 entries | ? → ? | Dominant:Neighborhood,Sports,Civic Perception | Archetype:Drifter | AsOf:c116]\nY3C6 — [Neighborhood] dodged the running groups circling the lake and found a quiet bench near the pergola\nY3C6 — [Money] the last debt cleared — the ledger finally reads clean\nY3C7 — [Civic Perception] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence\nY3C7 — [Neighborhood] crossed paths with someone familiar at City Hall steps\nY3C7 — [Personal] watched an old man feed pigeons like a ritual and wondered what theirs was\nY3C7 — [Neighborhood] walked through the alleyways behind Telegraph to avoid the weekend crowd\nY3C8 — [Civic Perception-Composure-Up-S] saw an Oakland Alternative Response Initiative team de-escalate a situation quietly on the corner\nY3C8 — [Daily-Sociability-Up-S] stayed thirty minutes after the service just catching up in the parking lot\nY3C8 — [Neighborhood-Outabout-Up-S] noticed the new streetlights went in before anyone had to ask\nY3C9 — [Neighborhood-Outabout-Up-S] felt the urban rhythm of the city center\nY3C9 — [Civic Perception-Composure-Up-S] heard someone at the cafe complain about the Baylight District noise and bit their tongue\nY3C9 — [Neighborhood-Composure-Down-S] compared rent notes with a neighbor over the fence in Downtown\nY3C10 — [Neighborhood-Outabout-Up-S] navigated Downtown's busy streets\nY3C10 — [Civic Perception-Composure-Up-S] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever. near a civic plaza\nY3C11 — [Background-Composure-Down-S] couldn't sleep for the wind rattling the window frame\nY3C11 — [Lifestyle-Openness-Up-S] learned a useless, wonderful fact and told two people near a late-night diner\nY3C11 — [Undocked-Audience] said the lottery is the only honest draw in the city and then refused to explain what that meant\nY3C11 — [Neighborhood-Composure-Down-S] ran the numbers on staying put another year\nY3C12 — [Neighborhood-Outabout-Up-S] caught themselves bragging a little about the neighborhood lately\nY3C12 — [Civic Perception-Openness-Down-S] read the flyer about the Fruitvale Transit Hub delays and shook their head at the timeline\nY3C13 — [Daily-Integrity-Up-S] put on their good suit for the Sunday service because some traditions still matter\nY3C14 — [Media-Composure-Down-S] disagreed with a Tribune column out loud to an empty kitchen\nY3C14 — [Lifestyle-Outabout-Up-S] checked out a new shop that just opened nearby\nY3C14 — [Neighborhood-Warmth-Up-M] stopped by Bria Ramirez's place and stayed longer than planned\nY3C14 — [Neighborhood-Warmth-Up-M] checked in on Bria Ramirez at home and left a covered dish"
+ },
+ "page": [
+  {
+   "createdAt": "2026-09-09T18:15:24.302Z",
+   "type": "reflection",
+   "customId": "cp-POP-00753-c106-PRESS",
+   "content": "I haven't really seen any significant changes or initiatives that address the concerns about Downtown decay, but I do see people from my community, like those coming out of Telegraph Presbyterian, going about their daily lives. As a faith leader, I try to stay focused on the people and their needs, rather than getting caught up in the broader issues."
+  },
+  {
+   "createdAt": "2026-09-17T18:15:27.698Z",
+   "type": "reflection",
+   "customId": "cp-POP-00753-c107-PRESS",
+   "content": "I haven't had any direct involvement with the Lake Merritt Mindfulness Sangha, but as a faith leader in Downtown, I appreciate the various initiatives and organizations that bring people together and foster a sense of community."
+  },
+  {
+   "createdAt": "2026-09-24T18:15:36.491Z",
+   "type": "reflection",
+   "customId": "cp-POP-00753-c108-PRESS",
+   "content": "I haven't had any direct involvement with the Bharat Mandir of the East Bay, but as a faith leader in Downtown, I appreciate the various initiatives and organizations that bring people together and foster a sense of community."
+  },
+  {
+   "createdAt": "2026-10-01T18:15:46.039Z",
+   "type": "reflection",
+   "customId": "cp-POP-00753-c109-PRESS",
+   "content": "I haven't had any direct involvement with the Gurdwara Singh Sabha Fruitvale, but as a faith leader in Downtown, I appreciate the various initiatives and organizations that bring people together and foster a sense of community."
+  },
+  {
+   "createdAt": "2026-10-08T18:15:32.564Z",
+   "type": "reflection",
+   "customId": "cp-POP-00753-c110-PRESS",
+   "content": "I haven't had any direct involvement with the Or Hashalom Renewal Community, but as a faith leader in Downtown, I appreciate the various initiatives and organizations that bring people together and foster a sense of community."
+  },
+  {
+   "createdAt": "2026-10-15T18:15:43.181Z",
+   "type": "reflection",
+   "customId": "cp-POP-00753-c111-PRESS",
+   "content": "It is a balance we have to maintain. We had those 72 people come to us for crisis support, and then we had 237 for Epiphany. As a faith leader, you just keep your focus on the people and their needs, whether that means providing emergency aid or coming together for a holy day. It's all part of the same work."
+  },
+  {
+   "createdAt": "2026-10-22T18:15:19.952Z",
+   "type": "reflection",
+   "customId": "cp-POP-00753-c112-PRESS",
+   "content": "As a faith leader, I believe our congregation's role in the community during times of crisis is to offer support and be present for those affected. We've seen this in action at Telegraph Presbyterian Fellowship, where we've opened our doors to provide a sense of community and comfort. I think it's essential for faith organizations to be available and welcoming, just as we've observed other faith communities doing in our area."
+  },
+  {
+   "createdAt": "2026-11-12T19:17:07.811Z",
+   "type": "reflection",
+   "customId": "cp-POP-00753-c115-PRESS-thu-jomnng",
+   "content": "I've heard that St. Esperanza Parish is active in the Fruitvale community, but I don't have direct knowledge of their specific activities or events. As a faith leader in Downtown, I appreciate the work of various faith organizations throughout Oakland, including those in Fruitvale."
+  }
+ ],
+ "readError": null
+}

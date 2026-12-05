@@ -1,0 +1,101 @@
+{
+ "popid": "POP-00225",
+ "name": "Andre Turner",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Line cook",
+  "Neighborhood": "Downtown",
+  "OrginCity": "",
+  "BirthYear": "1986",
+  "ageAt2042": 56,
+  "Gender": "male",
+  "MaritalStatus": "divorced",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "1",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00047",
+  "employerName": "Miso Metro",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 19 entries | ? → ? | Dominant:Sports,Neighborhood,Work | Archetype:Striver | Mods:relentless,magnetic,warm,curious,steady,family-minded | AsOf:c116]\nY3C7 — [Holiday] noticed Valentine's displays in windows\nY3C7 — [QoL] found the corner shops busy on a weeknight\nY3C8 — [Neighborhood-Outabout-Up-S] navigated the stroller traffic on College Avenue and silently judged the parking jobs\nY3C8 — [Neighborhood-Composure-Down-S] ran the numbers on staying put another year\nY3C9 — [Friction] noticed the corner had a different crowd after dark\nY3C9 — [Daily-Composure-Up-S] closed their eyes during the choir solo and actually felt the tension leave their shoulders\nY3C9 — [Neighborhood-Sociability-Up-S] a flyer for a seniors lunch program flutters on a community bulletin board\nY3C10 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit\nY3C10 — [Civic Perception-Composure-Up-S] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever. near a busy plaza\nY3C10 — [Undocked-Audience] argued whether an immigration attorney belongs in a cockpit at all and lost the argument to the belt haul\nY3C11 — [Background-Composure-Up-S] stepped outside briefly; peaceful moment\nY3C11 — [Relationship] felt distant from people around them\nY3C11 — [Friction] heard the rent talk on the block turn sharp\nY3C11 — [Career] felt the energy of new fiscal year initiatives\nY3C11 — [Civic Perception-Composure-Up-S] saw an Oakland Alternative Response Initiative team de-escalate a situation quietly on the corner\nY3C11 — [Neighborhood-Composure-Down-S] compared rent notes with a neighbor over the fence in Downtown\nY3C11 — [Media] saved the Tribune clipping with their neighborhood in it — the good one\nY3C12 — [Civic Perception-Openness-Up-S] a bartender wipes glasses while half-listening to regulars debate downtown revitalization plans near a public office lobby\nY3C12 — [Undocked-Audience] rewound the belt haul on the walk home and smiled at nothing in particular near a late-night diner\nY3C12 — [Daily-Warmth-Up-S] carried three boxes of canned goods from the pantry truck and felt it in their lower back\nY3C13 — [Sports-Fandom-Up-S] wore the green-and-gold cap to the corner store and got three nods for it\nY3C13 — [Bond] Vince Okoye became a real friend, not just a colleague\nY3C13 — [ConnectionWithdrawn] had not really talked to Kwame Jumper in a while\nY3C14 — [Daily-Family-Down-S] changed the subject when their mother brought up the old argument\nY3C14 — [Daily-Composure-Up-S] closed their eyes during the choir solo and actually felt the tension leave their shoulders\nY3C14 — [Neighborhood-Warmth-Up-M] split a plate with Vince Okoye at SpeedyBurger and argued over the bill"
+ },
+ "page": [
+  {
+   "createdAt": "2026-06-26T20:30:11.587Z",
+   "type": "reflection",
+   "customId": "cp-POP-00225-c100-afternoon",
+   "content": "The rooftop garden above the old bank building on 14th—that’s where I go in my head. Just me, the stubborn rosemary bush that survived last winter, and the view of the cranes over at the construction site. I run my thumb over the leaves, sticky with sun, and pretend I don’t hear the BART rumbling below. Up here, the city’s loud but it’s not *on* me, you know? Like I’m holding it instead of the other way around."
+  },
+  {
+   "createdAt": "2026-07-02T00:30:10.213Z",
+   "type": "reflection",
+   "customId": "cp-POP-00225-c100-evening",
+   "content": "Honestly? The work never stops because I’m afraid if I slow down, I’ll start counting all the cracks in this city—and in myself. Being the center of the room means no one looks too close at what I’m not saying. That rosemary bush on the roof? It’s stubborn like me, but even plants need more than just sunlight to thrive. Some nights, I miss the quiet of being unknown. But then the grill fires up down the street, someone calls my name, and I remember why I stay."
+  },
+  {
+   "createdAt": "2026-08-09T17:30:18.066Z",
+   "type": "reflection",
+   "customId": "cp-POP-00225-c102-midday",
+   "content": "The prep cook left the radio on that old jazz station again, the one that always plays Coltrane right when I'm elbow-deep in shallots. Gets me every time—my hands keep chopping but my shoulders drop half an inch like I'm twelve again, hearing that saxophone bleed through the screen door while Dad flipped burgers in the backyard. Damn onions shouldn't make my eyes water twice. Caught myself humming the bridge to \"Naima\" under my breath, the same way I did when the kid was small and I'd sway her to sleep standing up in our shoebox kitchen. That tune's got more ghosts than my cutting board has knife scars."
+  },
+  {
+   "createdAt": "2026-08-13T23:16:57.470Z",
+   "type": "reflection",
+   "customId": "cp-POP-00225-c103-PRESS",
+   "content": "I'm not sure what to make of this Pablo Almanzar guy throwing a no-hitter, it feels like something's off, like we're all supposed to be excited but I'm just not feeling it, I think the Tribune should ask what's really going on behind the scenes\n\n---\n\nI'm not sure what to make of this Pablo Almanzar guy throwing a no-hitter in his MLB debut, it feels like something's off, like it's too good to be true. I think the Tribune should ask if this is really a sign of things to come for our team or just a one-time fluke.\n\n---\n\nA no-hitter in a debut? That’s wild, but something feels off—like, how’d he handle the pressure? The Tribune should ask how he stayed so calm.\n\n---\n\nI'm not sure what to make of this Pablo Almanzar guy throwing a no-hitter, it feels like something's off, like it's too good to be true. I think the Tribune should ask if he's really as good as everyone's making him out to be.\n\n---\n\nA no-hitter in a debut? That’s wild, but something feels off—like, how’d he handle the pressure? The Tribune should ask how he stayed so calm out there.\n\n---\n\nI feel!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! like something's missing when I hear about the A's player-feature, it's all good news but it doesn't feel like the whole story, I think the Tribune should ask what's behind the numbers, what's driving their success"
+  },
+  {
+   "createdAt": "2026-08-28T18:21:49.105Z",
+   "type": "reflection",
+   "customId": "cp-POP-00225-c104-PRESS",
+   "content": "I've seen the energy around Merkin Jumper's performance bring a lot of excitement to Downtown, and as a Line cook, I feel like it's been good for business, people are coming out and enjoying themselves."
+  },
+  {
+   "createdAt": "2026-08-30T17:30:22.590Z",
+   "type": "reflection",
+   "customId": "cp-POP-00225-c104-midday",
+   "content": "That damn ticket stub from last night’s game is still sitting on my counter, curled at the edges from the steam when I made coffee this morning. Vinnie’s last home stretch—should’ve framed it or something instead of tossing it there like trash. Feels like everything’s slipping through my fingers lately, not just paper. Maybe it’s the season changing, or maybe I’m just tired of pretending I don’t count the years every time another legend walks off the field for good.  \n\n(And that rosemary on the roof—who’s gonna water it when I forget?)"
+  },
+  {
+   "createdAt": "2026-08-31T18:16:20.132Z",
+   "type": "reflection",
+   "customId": "cp-POP-00225-c105-PRESS",
+   "content": "You know, working in a kitchen, we're always mindful of health stuff—germs spread fast when you're shoulder to shoulder all day. Heard about Drew Lemon dealing with something seasonal, makes you think. We all adjust, wear masks when needed, keep things clean. It's just part of life downtown.\n\n---\n\nI feel like the city's been buzzing with all sorts of discussions and opinions lately, and as someone who's always around people, working as a line cook, I've gotten to hear a lot of different perspectives."
+  },
+  {
+   "createdAt": "2026-09-08T18:17:28.738Z",
+   "type": "reflection",
+   "customId": "cp-POP-00225-c106-PRESS",
+   "content": "Man, I see the cops racing through here all the time, lights flashing, but it never feels like enough. Vanessa's out here trying to hold it down alone, and that's just not right—this neighborhood deserves more than one person fighting for it.\n\n---\n\nI've seen people around Downtown talking about Merkin Jumper's episode and how it's making them think about the city differently, I feel like it's got everyone looking at things from a new angle."
+  },
+  {
+   "createdAt": "2026-09-15T21:59:21.466Z",
+   "type": "reflection",
+   "customId": "cp-POP-00225-c107-PRESS",
+   "content": "Man, I see the cops downtown all the time, lights flashing, but it feels like they're just spinning their wheels. Then you hear about folks over in East Oakland waiting forever when something really goes down - that ain't right. We're all Oakland."
+  },
+  {
+   "createdAt": "2026-09-21T18:21:02.916Z",
+   "type": "reflection",
+   "customId": "cp-POP-00225-c108-PRESS",
+   "content": "I've felt a shift in the city's vibe since Soo Loo's episode, like people are more on edge and unsure how to react, it's been weighing on me as I go about my day cooking for the community.\n\n---\n\nI feel like the city's dynamics are always shifting, you know, and as a line cook in Downtown, I see a lot of different people coming and going, it's like the city's always alive and moving, even when things get tough."
+  },
+  {
+   "createdAt": "2026-10-23T18:15:25.833Z",
+   "type": "reflection",
+   "customId": "cp-POP-00225-c112-PRESS",
+   "content": "Two-person kitchen means when the tickets stack up, there's no hiding. You're the whole line — grill, sauté, plating, expo — and the second you fall behind, the tickets just keep coming. The pressure point is that moment when you know you're buried and there's no one to call for backup. You just have to breathe and work faster, cleaner, and hope the servers are patient. What I wish people understood is that every plate that goes out is a little piece of us. We're not just pushing buttons back there. We're tasting, timing, coordinating, and trying to make sure your meal is right even when we're three deep in tickets and the fryer's screaming. It's hot, it's loud, and it's relentless — but when someone takes that first bite and you see them smile, that's the part that keeps you coming back."
+  },
+  {
+   "createdAt": "2026-11-27T19:15:20.984Z",
+   "type": "reflection",
+   "customId": "cp-POP-00225-c117-PRESS-fri-ejckbc",
+   "content": "Oh, the cap. Yeah, that's a good one. Look, I wear it mostly out of habit — it's my team, you know? But on the line? I mean, I'm back there sweating over the flat top, tickets spitting out, and I've got it on backward so it doesn't get in the way. It's not like I'm calling plays or anything.\n\nBut I'll tell you this — there's something about it. Those nights, when things get crazy and the tickets are stacked three deep, I catch a glimpse of that green and gold in the mirror and it kind of steadies me. Reminds me I've been through worse. Reminds me Oakland's been through worse. We don't fold. That's the whole thing, right? We just keep grinding.\n\nSo I guess it doesn't change the orders or the timing, but it changes me a little. Keeps my head right when the heat's on. That's got to count for something."
+  }
+ ],
+ "readError": null
+}

@@ -1,0 +1,41 @@
+{
+ "popid": "POP-00494",
+ "name": "Weston Herrin",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Refugee Resettlement Case Worker",
+  "Neighborhood": "Chinatown",
+  "OrginCity": "",
+  "BirthYear": "2001",
+  "ageAt2042": 41,
+  "Gender": "male",
+  "MaritalStatus": "divorced",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00028",
+  "employerName": "West Oakland Community Center",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 17 entries | ? → ? | Dominant:Personal,Neighborhood,Background | Archetype:Drifter | Mods:a real fan | AsOf:c116]\nY3C6 — [Background] couldn't sleep for the wind rattling the window frame\nY3C6 — [Casino] the window paid — the week changed color\nY3C7 — [Daily] felt a quiet tradeoff settle into place near a bakery line\nY3C7 — [Personal] remembered a teacher who'd said one thing that stuck\nY3C8 — [Background-Composure-Up-S] unpacked a box that had stayed sealed since the last move\nY3C8 — [Daily-Family-Up-S] played a relative's voicemail twice before saving it again\nY3C8 — [Neighborhood-Outabout-Down-S] walked through the alleyways behind Telegraph to avoid the weekend crowd\nY3C8 — [Neighborhood-Outabout-Up-S] navigated the stroller traffic on College Avenue and silently judged the parking jobs\nY3C8 — [Money] a windfall landed — $11600, banked\nY3C9 — [Setback] Street sweeper: parking ticket.\nY3C9 — [Money] the ticket cost $322\nY3C9 — [Personal-Composure-Down-S] wondered if a decision from years back had been the right one\nY3C9 — [PrevEvening-Outabout-Up-S] the bartender wipes down the counter between rounds of A's highlights\nY3C9 — [Neighborhood-Outabout-Up-S] overheard a stranger asking the way to a new shop on the block and pointed them right to it\nY3C9 — [TrustGuarded] had it out with Kimberly Cho, and it did not settle\nY3C11 — [Personal-Openness-Up-S] watched an old man feed pigeons like a ritual and wondered what theirs was\nY3C11 — [Sports-Win] checked the Civis Systems Field livestream just to see if the grass had been laid down yet\nY3C11 — [Lifestyle-Openness-Up-S] learned a useless, wonderful fact and told two people\nY3C12 — [Personal-Warmth-Up-S] thought about an old friend on the walk home\nY3C12 — [Neighborhood-Sociability-Up-S] a flyer for a seniors lunch program flutters on a community bulletin board\nY3C13 — [Daily-Integrity-Up-S] put on their good suit for the Sunday service because some traditions still matter near a bakery line\nY3C13 — [Media-Sociability-Down-S] recognized a name in the Tribune and decided against mentioning it to anyone\nY3C13 — [Rivalry-Drive-Up-S] caught themselves measuring the week against Kimberly Cho's"
+ },
+ "page": [
+  {
+   "createdAt": "2026-09-02T22:00:47.868Z",
+   "type": "reflection",
+   "customId": "cp-POP-00494-c105-CONVO",
+   "content": "\"Yeah, it’s been a while, Kimberly. Funny how Chinatown keeps bringing us together. You know, I’ve been thinking the same thing—this back-and-forth doesn’t feel worth it anymore. Let’s just move forward.\"\n\"Yeah, still drinking the sludge from that spot on 14th—old habits die hard, I guess. And hey, if we put our heads together, we might just end up being the duo Oakland didn’t know it needed. Just don’t expect me to agree with you on everything.\"\n\"Sounds good—though I’ll warn you, I’ll probably still complain about the Fruitvale delays. Next week work for you? We can trade rants over coffee and see if we can actually solve something for once.\""
+  },
+  {
+   "createdAt": "2026-11-01T02:30:19.077Z",
+   "type": "reflection",
+   "customId": "cp-POP-00494-c113-night-sat",
+   "content": "Today, this old couple on 8th asked me if the A's still play in Oakland, and I told them about the new ballpark talks. The guy's face lit up like I'd handed him a lottery ticket. That's the thing — it's not about the game itself, it's about people wanting to believe something good can stick around. I've been divorced two years now, and sometimes I wonder if I'm just as naive, holding onto the idea that a thing can be saved if you just talk about it enough. But that old man's smile, that's the small thing. It's hope wearing a baseball cap, and I'll take it."
+  }
+ ],
+ "readError": null
+}

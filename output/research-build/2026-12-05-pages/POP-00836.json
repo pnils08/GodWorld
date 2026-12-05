@@ -1,0 +1,41 @@
+{
+ "popid": "POP-00836",
+ "name": "Cristina Booker",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Immigration Attorney",
+  "Neighborhood": "Downtown",
+  "OrginCity": "Oakland",
+  "BirthYear": "2012",
+  "ageAt2042": 30,
+  "Gender": "female",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "SELF_EMPLOYED",
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 12 entries | ? → ? | Dominant:Neighborhood,Daily,Money | Archetype:Drifter | AsOf:c116]\nY3C2 — [Personal] wondered when exactly they became the adult in the room\nY3C2 — [Civic Perception] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence near a busy plaza\nY3C3 — [Neighborhood] caught themselves bragging a little about the neighborhood lately\nY3C5 — [Personal] found a quiet minute at a civic plaza and $MOOD\nY3C5 — [Reputation] wondered what it would take to sit that chair for one episode\nY3C5 — [Daily] moved money between two accounts to cover a bill without anyone noticing near a bench outside the courthouse\nY3C5 — [Daily] treated the family to takeout on a Friday and called it earned\nY3C6 — [Neighborhood] compared rent notes with a neighbor over the fence in Downtown\nY3C7 — [PrevEvening] noticed the neighborhood was still buzzing from last night\nY3C8 — [Lifestyle-Openness-Up-S] read about something unfamiliar and kept pulling the thread\nY3C8 — [Neighborhood-Outabout-Up-S] noticed another new spot opening up in Downtown\nY3C8 — [Neighborhood-Outabout-Up-S] noticed the new streetlights went in before anyone had to ask\nY3C9 — [Daily-Integrity-Up-S] put on their good suit for the Sunday service because some traditions still matter\nY3C10 — [Undocked-Audience] Baylight treated the UNDOCKED board like weather — you checked it whether you meant to or not\nY3C10 — [Media] Named in a hard light — the coverage was not kind (a Bay Tribune undocked-digest desk piece, C113)\nY3C11 — [Personal-Composure-Up-S] found a quiet minute at a civic plaza and still riding the high from last night's win\nY3C12 — [Civic Perception-Composure-Up-S] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever. near a bench outside the courthouse\nY3C12 — [PrevEvening-Outabout-Up-S] still feeling the energy from last night's city buzz\nY3C12 — [Personal-Warmth-Up-S] saw someone running for the bus make it, and felt weirdly invested\nY3C12 — [Neighborhood-Sociability-Up-S] held the door and got a whole conversation for it\nY3C13 — [Personal-Composure-Down-S] overheard a goodbye at the corner that sounded permanent, and carried it a block\nY3C13 — [Neighborhood-Outabout-Up-S] Downtown is thriving, with events drawing crowds and new faces adding to the vibrant mix of the neighborhood.\nY3C13 — [Daily-Sociability-Down-S] took the job at the back of the fellowship hall, the one nobody talks during\nY3C14 — [Daily-Drive-Up-M] stayed after school with Lorenzo Jordan to finish the project due in the morning\nY3C14 — [Daily-Warmth-Up-S] organized the clothing drive donations and recognized a coat they had donated two years ago"
+ },
+ "page": [
+  {
+   "createdAt": "2026-10-27T18:18:18.151Z",
+   "type": "reflection",
+   "customId": "cp-POP-00836-c113-PRESS",
+   "content": "To be honest, I'm not sure what you're referring to with my 'dead even performance.' I'm just going about my daily life as an immigration attorney here in Downtown Oakland. I haven't noticed anything out of the ordinary happening to me recently."
+  },
+  {
+   "createdAt": "2026-10-31T17:30:18.492Z",
+   "type": "reflection",
+   "customId": "cp-POP-00836-c113-midday-sat",
+   "content": "You know, I was walking back from a client meeting near the courthouse, and I noticed this one crack in the sidewalk—right by the new streetlights they put in. It’s shaped like a fork, and for some reason, it made me think about how we patch things up around here. Everyone’s always rushing past it, heading to Temple Lounge or grabbing lunch at SpeedyBurger, but nobody stops to look down. I don’t know why it stuck with me, but it did. Maybe because it’s the kind of thing that’s been there forever, and it’s not going anywhere, even as everything else changes."
+  }
+ ],
+ "readError": null
+}

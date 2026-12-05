@@ -1,0 +1,53 @@
+{
+ "popid": "POP-00183",
+ "name": "Toby Lamont",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Mutual Aid Network Organizer",
+  "Neighborhood": "Fruitvale",
+  "OrginCity": "",
+  "BirthYear": "1999",
+  "ageAt2042": 43,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "2",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00094",
+  "employerName": "West Oakland Stabilization Fund",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 15 entries | ? → ? | Dominant:Household,Personal,Neighborhood | Archetype:Connector | Mods:driven,magnetic,steady,devoted to family,often out | AsOf:c115]\nY3C5 — [Daily] sat up pretending to read until the headlights swung into the driveway at 11:40\nY3C5 — [Personal] realized the week had passed without a single thing worth retelling\nY3C5 — [Neighborhood] ran into someone familiar near a transit desk\nY3C6 — [Neighborhood] noticed community gathering patterns shift\nY3C6 — [Personal] wondered when exactly they became the adult in the room\nY3C6 — [Personal] couldn't shake a strange dream through the morning coffee\nY3C7 — [PrevEvening] overheard someone saw Warriors Alumni Thompson at Da Dough in Temescal last night\nY3C7 — [Neighborhood] grabbed coffee from the cart outside Kaiser Permanente Oakland before the morning rush hit\nY3C7 — [Personal] noticed younger people asking them for advice now\nY3C8 — [Media] caught the recap of last night's game at the counter and stayed for the second retelling\nY3C8 — [Personal-Composure-Up-S] found a quiet minute at the station plaza and the muffled thump of a car stereo playing last summer's hit\nY3C8 — [Undocked-Audience] explained to the table that the board is only credits brought home, added up over every night a pilot has flown, and nothing else on the screen counts\nY3C9 — [Career-Hired] Left West Oakland Community Center for an opening at West Oakland Stabilization Fund\nY3C9 — [Neighborhood-Outabout-Up-S] felt quietly lucky to call Fruitvale home\nY3C9 — [Lifestyle-Openness-Up-S] read about something unfamiliar and kept pulling the thread\nY3C9 — [Personal-Composure-Up-S] felt quietly proud of how they handled something small\nY3C10 — [Civic Perception-Composure-Up-S] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C10 — [Personal-Composure-Up-S] found a quiet minute at a market near the tracks and the muffled thump of a car stereo playing last summer's hit\nY3C10 — [Civic Perception-Openness-Up-S] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence\nY3C11 — [Background-Openness-Up-S] noticed seasonal change in the air\nY3C12 — [Daily-Composure-Up-S] closed their eyes during the choir solo and actually felt the tension leave their shoulders\nY3C12 — [Daily-Family-Up-S] caught their partner humming the song they'd had stuck all day near Fruitvale BART area\nY3C13 — [Neighborhood-Composure-Down-S] compared rent notes with a neighbor over the fence in Fruitvale\nY3C14 — [Career-Drive-Up-S] picked up a small skill that made the day easier\nY3C14 — [Daily-Family-Up-S] one of the kids asked a question at dinner that stopped the room"
+ },
+ "page": [
+  {
+   "createdAt": "2026-07-06T12:30:13.730Z",
+   "type": "reflection",
+   "customId": "cp-POP-00183-c100-morning",
+   "content": "Lucia’s got that quiet intensity—always makes me feel like she sees right through me, but in a way that’s comforting, not unsettling. We’ve been circling something for months now, neither of us pushing too hard, but the tension’s there, humming under every conversation. I respect her space—she’s got her practice, her rhythms—but damn if I don’t catch myself lingering when we talk. It’s the kind of thing that could either fizzle out or catch fire, and I’m not sure which scares me more."
+  },
+  {
+   "createdAt": "2026-07-22T23:43:41.521Z",
+   "type": "reflection",
+   "customId": "cp-POP-00183-c103-evening",
+   "content": "There's something about Lucia that makes me want to slow down and really listen, but I can't shake this feeling that I'm walking a tightrope. I respect her too much to rush anything, but the waiting is starting to gnaw at me. We’ve been dancing around this thing for months, and part of me wonders if we’re both just scared to take the leap. Still, I catch myself looking for her in every room, hoping she’ll be there. It’s not just attraction—it’s deeper than that, like she sees parts of me I didn’t know were there."
+  },
+  {
+   "createdAt": "2026-09-07T18:16:19.052Z",
+   "type": "reflection",
+   "customId": "cp-POP-00183-c106-PRESS",
+   "content": "Toby Lamont? Yeah, I know Toby—he's the kind of guy who doesn't just talk about community, he builds it. At the West Oakland Community Center, he's always moving, always connecting people. Doesn't matter if it's resources, skills, or just a listening ear—he makes sure folks get what they need. The man's got energy, you know? Like he's got three extra hours in his day the rest of us don't. But what really stands out? He doesn't just do the work—he makes sure people feel seen while he's doing it.\n\n---\n\nYou know, when that gray just sits over Lake Merritt for days, it's like the whole rhythm changes. People still walk the lake, but they're bundled up, heads down—less stopping to chat, more just moving through. I've noticed folks who usually linger at the benches or by the water just... don't. It's not bad, exactly, but it's quieter. Like everyone's conserving energy, waiting for the sun to come back."
+  },
+  {
+   "createdAt": "2026-10-06T12:30:22.881Z",
+   "type": "reflection",
+   "customId": "cp-POP-00183-c110-morning",
+   "content": "That damn drip from the kitchen faucet—been meaning to fix it for weeks now. Every morning it’s there, ticking like a clock counting down how long I’ve let it slide. Not even about the water bill, just… should be simple, but I keep putting it off. Maybe because fixing it means admitting I’ve got time for the small stuff, and I’m not sure I do. Or maybe I’m just tired of always being the one who notices."
+  }
+ ],
+ "readError": null
+}

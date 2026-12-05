@@ -1,0 +1,35 @@
+{
+ "popid": "POP-00520",
+ "name": "Derwin Train",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Grocery Store Owner",
+  "Neighborhood": "Chinatown",
+  "OrginCity": "",
+  "BirthYear": "1993",
+  "ageAt2042": 49,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "2",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "SELF_EMPLOYED",
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 12 entries | 2026-06-20 23:35 → 2026-06-20 23:35 | Dominant:Daily,Sports,Personal | Archetype:Striver | Mods:driven | AsOf:c116]\nY3C2 — [Neighborhood] dodged the running groups circling the lake and found a quiet bench near the pergola near a bakery line\nY3C3 — [Neighborhood] stopped by a family-run counter and noticed something small\nY3C5 — [Civic Perception] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C5 — [Civic Perception] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C5 — [Reputation] practiced what they would say if the draw ever landed on them\nY3C6 — [Civic Perception] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C6 — [Neighborhood] watched the ferry cut across the bay at sunset and felt lucky to live this close to the water\nY3C7 — [Civic Perception] saw an Oakland Alternative Response Initiative team de-escalate a situation quietly on the corner\nY3C8 — [Lifestyle-Openness-Up-S] listened to a style of music they'd always skipped, twice\nY3C8 — [Neighborhood-Sociability-Up-S] passed the community clinic line and recognized three people they went to high school with\nY3C9 — [Civic Perception-Sociability-Up-S] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C10 — [Neighborhood-Outabout-Up-S] noticed the busy morning markets\nY3C10 — [Sports-Fandom-Up-S] wore the green-and-gold cap to the corner store and got three nods for it\nY3C10 — [Neighborhood-Sociability-Up-S] waved at the regulars on the usual route, all present and accounted for\nY3C10 — [Daily-Composure-Up-S] slipped into the back pew at Foothill Baptist Tabernacle just to sit somewhere air-conditioned and quiet near a small bakery line\nY3C11 — [PrevEvening-Outabout-Up-S] the bartender wipes down the counter between rounds of A's highlights\nY3C11 — [Neighborhood-Outabout-Up-S] bought a tea blend at the herbalist shop on the way home\nY3C12 — [Undocked-Audience] said the lottery is the only honest draw in the city and then refused to explain what that meant\nY3C12 — [Personal-Composure-Up-S] found a quiet minute at a small bakery line and felt the season starting to turn\nY3C12 — [Civic Perception-Openness-Up-S] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence\nY3C13 — [Daily-Warmth-Up-S] organized the clothing drive donations and recognized a coat they had donated two years ago\nY3C13 — [Civic Perception-Composure-Up-S] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C13 — [Money] a windfall landed — $7900, banked\nY3C14 — [Neighborhood-Family-Up-S] walked the kids past the afternoon crowd letting out of Harrison Street Chinese School\nY3C14 — [Civic Perception-Openness-Down-S] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C14 — [Lifestyle-Openness-Down-S] walked by the new place on the corner and decided from the sidewalk it wasn't for them"
+ },
+ "page": [
+  {
+   "createdAt": "2026-09-16T18:15:18.751Z",
+   "type": "reflection",
+   "customId": "cp-POP-00520-c107-PRESS",
+   "content": "I've lived and worked in Chinatown my whole life, and I gotta say, it's changing. I see new faces around, people moving in from West Oakland, and it's not all bad. But sometimes I feel like we're losing a bit of our identity, you know? The Dragon Gate Lounge is still lively, but I'm not sure what the future holds. I've seen some initiatives come and go, but nothing that's really stuck. As a grocery store owner, I try to stay focused on my customers and my community, but it's hard not to wonder what's going to happen to our neighborhood."
+  }
+ ],
+ "readError": null
+}

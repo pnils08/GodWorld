@@ -1,0 +1,47 @@
+{
+ "popid": "POP-00530",
+ "name": "Lena Okafor",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Daycare Director",
+  "Neighborhood": "Fruitvale",
+  "OrginCity": "Oakland",
+  "BirthYear": "2002",
+  "ageAt2042": 40,
+  "Gender": "female",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "2",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "SELF_EMPLOYED",
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 8 entries | ? → ? | Dominant:Personal,Compressed,Daily | Archetype:Drifter | AsOf:c116]\nY3C2 — [Neighborhood] enjoyed the Fruitvale community vibe\nY3C4 — [PrevEvening] overheard coworkers talking about last night's scene\nY3C4 — [Daily] showed up to set up the chairs in the fellowship hall because if they didn't do it, no one would\nY3C4 — [Background] rearranged the front room and kept walking in to look at it\nY3C5 — [Daily] caught the talk going around about the customer dispute\nY3C5 — [Neighborhood] stepped over a puddle reflecting the Tribune Tower neon and thought about taking a picture\nY3C5 — [Neighborhood] grabbed coffee from the cart outside Kaiser Permanente Oakland before the morning rush hit\nY3C6 — [Daily] handled responsibilities that didn't make the news\nY3C6 — [Civic Perception] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C6 — [Sports] hung the new Oaks banner in the window facing the street\nY3C7 — [Neighborhood] passed the community clinic line and recognized three people they went to high school with\nY3C7 — [Undocked-Audience] argued that one closed contract is worth a season of ore and that the board does not care how the credits got there\nY3C7 — [PrevEvening] heard about Piedmont Ave Winter Walk over in Piedmont Ave last night\nY3C8 — [Career] saw minor shifts in workplace expectations\nY3C9 — [Civic Perception-Outabout-Up-S] took the long way home just to check the Baylight fence line's progress\nY3C10 — [Civic Perception-Composure-Up-S] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C10 — [Money] a windfall landed — $14000, banked\nY3C11 — [Undocked-Audience] checked the board on the walk to work and Luis Taz was still the name at the top\nY3C11 — [Reputation] sold the haul and then watched the tank price sit down on them\nY3C12 — [Neighborhood-Outabout-Up-S] overheard a stranger asking the way to a new shop on the block and pointed them right to it\nY3C13 — [Civic Perception-Sociability-Up-S] watched a Baylight shuttle and a city bus pull up side by side at the light and waved at both drivers\nY3C13 — [Civic Perception-Composure-Up-S] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C14 — [Sports-Loss] memorized the starting five for the Oaks and tested themselves on the BART ride home\nY3C14 — [Civic Perception-Openness-Down-S] walked past the renderings for the Temescal Community Health Center and decided it would never look like that\nY3C14 — [Daily-Family-Down-S] left a cousin's birthday card unsigned on the counter past the day"
+ },
+ "page": [
+  {
+   "createdAt": "2026-11-03T03:30:32.646Z",
+   "type": "reflection",
+   "customId": "cp-POP-00530-c114-night-mon",
+   "content": "The little thing was the way my youngest left his shoes by the door, not kicked off in the middle of the hall for once. It sounds stupid, but I noticed it when I came in from the late shift at the daycare—just the two sneakers, side by side, like he actually thought about it. I stood there a second longer than I needed to, holding my keys, and I felt this quiet warmth that caught me off guard. It wasn't about the shoes, really. It was that someone in this house, in the middle of all the usual chaos, did something that made the day feel a little less heavy. I didn't say anything to him about it—he's asleep—but I smiled to myself and just left them there."
+  },
+  {
+   "createdAt": "2026-11-03T19:17:37.629Z",
+   "type": "reflection",
+   "customId": "cp-POP-00530-c114-PRESS-tue-kpeomb",
+   "content": "To be honest, I just didn't want to stop. I'd had a good run, and I was on a roll. We'd just gotten that windfall, $14,000, and it was nice to feel like I was doing something for myself that night. Plus, the kids were doing well, and my husband was supportive as always. I wasn't thinking about the standings or the credits too much; I just flew until the show ended."
+  },
+  {
+   "createdAt": "2026-11-06T19:21:48.345Z",
+   "type": "reflection",
+   "customId": "cp-POP-00530-c114-PRESS-fri-djamam",
+   "content": "To be honest, I don't really see a connection between my performance in UNDOCKED and my role as a Daycare Director. I mean, they're just two different things I do. One is a hobby, really, and the other is my job. I enjoy flying on UNDOCKED, it's a way for me to unwind and challenge myself, but it doesn't directly relate to how I manage the daycare."
+  }
+ ],
+ "readError": null
+}

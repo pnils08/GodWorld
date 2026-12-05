@@ -1,0 +1,35 @@
+{
+ "popid": "POP-01247",
+ "name": "Theo Rahimi",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "student",
+  "Neighborhood": "Eastlake",
+  "OrginCity": "",
+  "BirthYear": "2030",
+  "ageAt2042": 12,
+  "Gender": "male",
+  "MaritalStatus": "youth",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": null,
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "Arrived in Eastlake with the Cycle 116 migration wave — one of the households that filled the neighborhood's empty streets. Migration wave: settled Eastlake under the citizen floor. Promoted during spring renewal. Cycle marked by heightened city movement. \nY3C13 — [Community-Warmth-Up-S] got walked to school by a neighbor when the morning went sideways\nY3C13 — [Community-Sociability-Up-S] organized the block's kids into a parade nobody had scheduled\nY3C14 — [PrevEvening-Outabout-Down-S] sensed the after-effects of a busy night in the city\nY3C14 — [Community-Warmth-Up-S] found the after-school room open late and a grown-up who remembered their name"
+ },
+ "page": [
+  {
+   "createdAt": "2026-11-19T19:18:10.080Z",
+   "type": "reflection",
+   "customId": "cp-POP-01247-c116-PRESS-thu-lhcnke",
+   "content": "Having a place of my own in Eastlake feels really great. It's like a new start for me. I've been working hard and it's nice to have a space that's just mine. The neighborhood is coming together too, with all the new households moving in. It's an exciting time."
+  }
+ ],
+ "readError": null
+}

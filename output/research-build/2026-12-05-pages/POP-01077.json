@@ -1,0 +1,41 @@
+{
+ "popid": "POP-01077",
+ "name": "Rafael Phillips",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Nurse aide",
+  "Neighborhood": "Rockridge",
+  "OrginCity": "",
+  "BirthYear": "2013",
+  "ageAt2042": 29,
+  "Gender": "male",
+  "MaritalStatus": "single",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00015",
+  "employerName": "Oakland Hospital",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 5 entries | ? → ? | Dominant:Neighborhood,Untagged,Sports | Archetype:Drifter | AsOf:c116]\nY3C3 — [Neighborhood] grabbed something from College Avenue\nY3C4 — [Personal] wondered when exactly they became the adult in the room\nY3C5 — [Personal] found a quiet minute at a tidy sidewalk stretch and felt the season starting to turn\nY3C5 — [Neighborhood] recognized a face from years ago across the street\nY3C5 — [Neighborhood] grabbed coffee from the cart outside Kaiser Permanente Oakland before the morning rush hit\nY3C5 — [Civic Perception] argued over dinner about whether the Baylight money would ever reach their block near a bookstore corner\nY3C6 — [Personal] felt quietly proud of how they handled something small\nY3C6 — [Daily] smelled something on the stove next door that belonged to childhood\nY3C6 — [Media] saved the Tribune clipping with their neighborhood in it — the good one\nY3C7 — [Neighborhood] heard the steady thump of a bassline from three cars down at the stoplight and nodded along\nY3C8 — [Friction] heard the rent talk on the block turn sharp\nY3C8 — [Daily-Warmth-Up-S] carried three boxes of canned goods from the pantry truck and felt it in their lower back\nY3C8 — [Neighborhood-Composure-Up-S] watched the fog roll over the port cranes from their front window\nY3C8 — [Daily-Sociability-Up-S] stayed thirty minutes after the service just catching up in the parking lot\nY3C9 — [Undocked-Audience] explained to the table that the board is only credits brought home, added up over every night a pilot has flown, and nothing else on the screen counts near a bookstore corner\nY3C11 — [Daily-Warmth-Up-S] found a forgotten photograph tucked in a book and sat with it a while\nY3C11 — [Micro-Event-Composure-Down-S] answered 'how's it going' the exact same way for the fifth time this week\nY3C11 — [Background-Sociability-Up-S] lent a neighbor a tool and got a story back with it\nY3C12 — [Media] disagreed with a Tribune column out loud to an empty kitchen\nY3C12 — [PrevEvening-Outabout-Up-S] overheard coworkers talking about last night's scene\nY3C13 — [Personal-Composure-Up-S] found a quiet minute at a coffee line and felt the season starting to turn\nY3C13 — [Neighborhood-Sociability-Down-S] nodded at a neighbor's hello and kept walking so it couldn't become a conversation\nY3C13 — [Background-Openness-Up-S] rearranged the front room and kept walking in to look at it\nY3C14 — [Personal-Drive-Up-S] noticed younger people asking them for advice now"
+ },
+ "page": [
+  {
+   "createdAt": "2026-10-21T18:21:55.214Z",
+   "type": "reflection",
+   "customId": "cp-POP-01077-c112-PRESS",
+   "content": "Being 'dead even on the night' doesn't mean much to me, to be honest. I'm just trying to make ends meet as a nurse aide. Money's been tight lately, but I'm managing. I've got my routine, and that's what keeps me going.\n\n---\n\nTo be honest, money's been tight lately. I've been managing, but it's a hard squeeze. My routine as a nurse aide is what keeps me going."
+  },
+  {
+   "createdAt": "2026-11-05T03:30:20.005Z",
+   "type": "reflection",
+   "customId": "cp-POP-01077-c114-night-wed",
+   "content": "Honestly, underneath it all, there's this low hum of worry I don't let show. That rent talk on the block, the way I had to skip a meal last week so the pantry boxes I was carrying weren't for my own kitchen — it just reminds me how thin the margin is. I keep telling myself the routine is enough, that keeping my head down at work and flying those contracts on the show for nothing but points will somehow turn it around. But at 2 a.m., staring at the ceiling, I know I'm just one bad month away from the whole thing tipping over. I don't have a plan for that, and that scares me more than I'd ever say out loud."
+  }
+ ],
+ "readError": null
+}

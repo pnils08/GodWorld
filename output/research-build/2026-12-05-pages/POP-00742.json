@@ -1,0 +1,75 @@
+{
+ "popid": "POP-00742",
+ "name": "Maya Torres-Dillon",
+ "tier": "2",
+ "status": "Active",
+ "row": {
+  "RoleType": "Bay Conservation Alliance Advisory board, High School Science Teacher",
+  "Neighborhood": "Piedmont Ave",
+  "OrginCity": "Oakland",
+  "BirthYear": "2010",
+  "ageAt2042": 32,
+  "Gender": "female",
+  "MaritalStatus": "married",
+  "SpouseId": "POP-00018 Benji Dillon",
+  "spouseName": "Benji Dillon",
+  "NumChildren": "1",
+  "ChildrenIds": [
+   "POP-00743"
+  ],
+  "childrenNames": [
+   "Rick Dillon"
+  ],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00016",
+  "employerName": "Oakland City Schools",
+  "CitizenBio": "Bay Conversation Alliance Advisory board member, High school science teacher with a marine biology background. Married to Benji Dillon (five-time Cy Young). Maintains her own professional identity in education while being married to one of Oakland's most prominent athletes. Lives in Rockridge.",
+  "LifeHistory": "[Compressed: 12 entries | 2026-06-20 23:35 → 2026-06-20 23:35 | Dominant:Daily,Neighborhood,Personal | Archetype:Drifter | Mods:a real fan | AsOf:c116]\nY3C4 — [Neighborhood] grabbed something from College Avenue\nY3C4 — [Civic Perception] attended a community feedback session for the Fruitvale Transit Hub Phase II and actually felt heard\nY3C5 — [Neighborhood] made a quick stop at a cafe on the avenue\nY3C6 — [Lifestyle] checked out a new shop that just opened nearby\nY3C7 — [Maneuver-Hold] settling — the name to keep\nY3C7 — [Civic Perception] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence\nY3C8 — [Daily-Drive-Up-S] felt the city's pace pulling them forward near a cafe on the avenue\nY3C8 — [Neighborhood-Composure-Up-S] dodged the running groups circling the lake and found a quiet bench near the pergola\nY3C8 — [Micro-Event-Composure-Down-S] answered 'how's it going' the exact same way for the fifth time this week\nY3C8 — [Personal-Drive-Down-S] watched someone repair a fence for an hour and wondered when they last finished anything\nY3C9 — [Civic Perception-Composure-Up-S] heard someone at the cafe complain about the Baylight District noise and bit their tongue\nY3C9 — [Civic Perception-Outabout-Up-S] the Rockridge streets are bustling with shoppers and diners\nY3C10 — [Neighborhood-Sociability-Up-S] a flyer for a seniors lunch program flutters on a community bulletin board\nY3C10 — [Sports-Fandom-Up-S] the crack of a bat echoes from a nearby screen, drawing a small crowd of pedestrians to pause\nY3C10 — [Undocked-Audience] said the lottery is the only honest draw in the city and then refused to explain what that meant\nY3C10 — [LifeEvent-Home-Down-S] A friend in Rockridge who bought last year said the first year is the hardest, and did not smile.\nY3C11 — [Civic Perception-Outabout-Up-S] took the long way home just to check the Baylight fence line's progress\nY3C12 — [Daily-Family-Up-S] heard a shopkeeper say the family name like it still meant something\nY3C12 — [Neighborhood-Sociability-Up-S] bought a bottle at Rockridge Wine Merchants before the dinner guests came\nY3C12 — [Daily-Family-Up-S] carried a family nickname into a new room and let it stick\nY3C13 — [Civic Perception-Outabout-Up-S] took the long way home just to check the Baylight fence line's progress near a cafe on the avenue\nY3C13 — [Media-Sociability-Up-S] read the Tribune's front page twice — once for the news, once to see who was in it\nY3C13 — [Sports-Fandom-Up-S] wore the green-and-gold cap to the corner store and got three nods for it near College Avenue\nY3C13 — [Relocation-Composure-Up-M] moved from Rockridge to Piedmont Ave — leaving Rockridge for a better fit\nY3C14 — [Daily-Family-Up-M] sat through the school assembly beside Benji Dillon and clapped at the wrong moment\nY3C14 — [Media-Composure-Down-S] disagreed with a Tribune column out loud to an empty kitchen"
+ },
+ "page": [
+  {
+   "createdAt": "2026-09-08T18:18:02.677Z",
+   "type": "reflection",
+   "customId": "cp-POP-00742-c106-PRESS",
+   "content": "As a teacher here, I think what makes Rockridge schools stand out is the combination of strong community support and dedicated educators. There's a real sense of shared responsibility—parents, teachers, and even local organizations like the Bay Conservation Alliance all pitch in. It's not just about funding, though that helps. It's about people showing up, consistently, for these kids."
+  },
+  {
+   "createdAt": "2026-09-15T22:00:01.687Z",
+   "type": "reflection",
+   "customId": "cp-POP-00742-c107-PRESS",
+   "content": "As an educator in Rockridge, I can’t speak directly to KONO’s schools, but I know that numbers don’t always tell the full story. A low index might not capture the dedication of teachers or the resilience of students. Sometimes, the lived experience—the community, the support, the effort—can feel richer than what the metrics show."
+  },
+  {
+   "createdAt": "2026-09-22T18:18:40.916Z",
+   "type": "reflection",
+   "customId": "cp-POP-00742-c108-PRESS",
+   "content": "As a teacher here, I’ve seen firsthand how Rockridge schools thrive because of the community’s commitment. It’s not just about funding—though that helps—it’s about everyone pitching in. Parents, teachers, and local organizations all work together to create an environment where students can succeed. That shared responsibility makes a real difference."
+  },
+  {
+   "createdAt": "2026-10-13T22:00:31.057Z",
+   "type": "reflection",
+   "customId": "cp-POP-00742-c111-CONVO",
+   "content": "Benji. It's good to hear your voice. Rick's doing well—he's been really into his science fair project on watersheds, which I can't help but be proud of. He's got your focus, that's for sure.\nHe's got a way of asking the questions that make you stop and think, that's for sure. Last week he wanted to know where the rain goes after it hits the pavement—and before I knew it, we were mapping out the whole Bay on the kitchen table. Reminds me why I love teaching.\nThat means a lot coming from you, Benji. The way you and your dad could talk baseball for hours—that's its own kind of gift. Rick's got that same spark, just aimed at different things. I think he's building something that's part both of us."
+  },
+  {
+   "createdAt": "2026-10-20T18:16:43.585Z",
+   "type": "reflection",
+   "customId": "cp-POP-00742-c112-PRESS",
+   "content": "Honestly, that 76% number — I recognize it in the hallways more than in any single test score. It's the kid who stays after class to ask one more question about the lab, or the group that argues about the data until the bell rings. I see it in the parents who show up to every back-to-school night, and in the way my colleagues share lesson plans without being asked. But I also teach long enough to know that number doesn't capture the kid who's brilliant but has to work nights, or the one who freezes on test day. It's a real signal, but it's not the whole story. What I recognize is the effort behind it — and that's something you can't put in a percentage."
+  },
+  {
+   "createdAt": "2026-11-03T19:16:26.533Z",
+   "type": "reflection",
+   "customId": "cp-POP-00742-c114-PRESS-tue-obboac",
+   "content": "Honestly, I read that 75% as both. It's a strength we should be proud of — that's a real number, and it means most of our kids are leaving ready for what's next. But if I'm being honest with you, as a teacher, I don't get to treat any number as a finish line. That 8.53 slipping, even a little, that's the kind of thing that gets my attention. It's not about panicking over a decimal point. It's about asking what that one student who just enrolled needs, and whether we're actually serving every kid in that building, not just the ones already on track. We've got the strongest record in the city, and that's something to protect — but the day we start thinking we've arrived is the day we stop pushing."
+  },
+  {
+   "createdAt": "2026-11-04T19:15:23.083Z",
+   "type": "reflection",
+   "customId": "cp-POP-00742-c114-PRESS-wed-dakjpf",
+   "content": "To be honest, I'm a bit torn about the changes in Rockridge. On one hand, it's great to see the retail strip bustling and new residents exploring the neighborhood. It's a sign of life and energy. On the other hand, I've heard from friends who bought homes here last year that the first year was really tough, and that's concerning. As someone who's been here a while and is involved with the Bay Conservation Alliance, I hope we can keep the community spirit strong while navigating these changes."
+  }
+ ],
+ "readError": null
+}

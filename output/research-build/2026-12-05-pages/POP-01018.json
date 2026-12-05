@@ -1,0 +1,39 @@
+{
+ "popid": "POP-01018",
+ "name": "Salma Campbell",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "student",
+  "Neighborhood": "Rockridge",
+  "OrginCity": "",
+  "BirthYear": "2025",
+  "ageAt2042": 17,
+  "Gender": "female",
+  "MaritalStatus": "youth",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [
+   "POP-00641"
+  ],
+  "parentNames": [
+   "Hector Campbell"
+  ],
+  "EmployerBizId": null,
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 4 entries | 2026-06-20 23:35 → 2026-06-20 23:35 | Dominant:Neighborhood,PrevEvening,Background | Archetype:Drifter | AsOf:c116]\nY2C49 — [FirstFriday] discovered new local artists near a bookstore corner\nY2C49 — [PrevEvening] heard about Temescal Late Night Gallery Walk over in Temescal last night\nY2C50 — [Personal] heard a kid explain something to a parent with total authority and grinned\nY2C50 — [Personal] found a quiet minute at a coffee line and counted what was going right for once\nY2C51 — [Personal] thought about an old friend on the walk home\nY2C51 — [Home] bought the place in Rockridge — keys in hand, rent checks done\nY3C1 — [Civic Perception] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence\nY3C1 — [Reputation] told the table Walker got robbed by the fuel price and would not hear otherwise\nY3C1 — [FirstFriday] checked out First Friday galleries\nY3C2 — [Team] made the cut at tryouts and walked home without touching the ground\nY3C3 — [Community] found the youth center open late and someone who asked how it was really going\nY3C6 — [Team] ran the hill workout twice because the coach said once\nY3C7 — [Civic] registered classmates for the youth advisory board with a clipboard and a grin\nY3C8 — [Community] ate at a friend's table for a week and nobody made it a thing\nY3C8 — [ConnectionWithdrawn] had not really talked to Howard Yell in a while\nY3C9 — [Team-Composure-Up-S] sat the bench for the first half and played the second like it mattered\nY3C11 — [Education] crammed for finals with the whole group at the library until closing\nY3C11 — [ConnectionMaintained] picked things back up with Howard Yell\nY3C12 — [Education] crammed for finals with the whole group at the library until closing\nY3C12 — [Education] started the college list and crossed off half of it by dinner\nY3C13 — [Education-Sociability-Up-S] crammed for finals with the whole group at the library until closing\nY3C14 — [Team-Composure-Down-S] iced a rolled ankle and watched film of a game they were not in"
+ },
+ "page": [
+  {
+   "createdAt": "2026-09-22T18:18:24.747Z",
+   "type": "reflection",
+   "customId": "cp-POP-01018-c108-PRESS",
+   "content": "I’ve always felt like Rockridge schools just have this steady vibe, you know? Like, they’re consistent, and it shows in how people talk about them. Even with all the changes happening in other parts of the city, it feels like things here just keep running smoothly."
+  }
+ ],
+ "readError": null
+}

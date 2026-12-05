@@ -1,0 +1,35 @@
+{
+ "popid": "POP-00466",
+ "name": "Juliette Park",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Venture Partner (Ridgeline Ventures)",
+  "Neighborhood": "West Oakland",
+  "OrginCity": "",
+  "BirthYear": "1992",
+  "ageAt2042": 50,
+  "Gender": "female",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "3",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00007",
+  "employerName": "Ridgeline Ventures",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 17 entries | ? → ? | Dominant:Neighborhood,Daily,PrevEvening | Archetype:Drifter | AsOf:c116]\nY3C7 — [Civic Perception] recognized the OARI van idling outside the corner store and knew better than to ask who they were waiting for near a local pop-up\nY3C7 — [Sports] hung the new Oaks banner in the window facing the street\nY3C7 — [PrevEvening] heard about Piedmont Ave Winter Walk over in Piedmont Ave last night near a local pop-up\nY3C7 — [Neighborhood] attended a small local gathering and stayed later than planned\nY3C8 — [Neighborhood-Openness-Up-S] walked the perimeter of the Coliseum District Development and tried to picture what it would look like in five years\nY3C8 — [Personal-Drive-Down-S] realized the week had passed without a single thing worth retelling\nY3C9 — [Neighborhood-Outabout-Up-S] overheard a stranger asking the way to a new shop on the block and pointed them right to it near an old warehouse corridor\nY3C9 — [Civic Perception-Composure-Up-S] braced for the sound of pile drivers and realized they had already started tuning it out\nY3C9 — [Media] disagreed with a Tribune column out loud to an empty kitchen\nY3C9 — [Bond] Shawn Gown became a real friend, not just a colleague\nY3C10 — [Neighborhood-Outabout-Up-S] passed by Victorian homes on the block\nY3C10 — [FirstFriday-Sociability-Up-S] wandered through open studios\nY3C10 — [Neighborhood-Composure-Up-S] heard the freight trains clanking near the Port and timed their breathing to the rhythm\nY3C11 — [Daily-Warmth-Up-S] carried three boxes of canned goods from the pantry truck and felt it in their lower back\nY3C11 — [Personal-Composure-Up-S] found a quiet minute at a local pop-up and still riding the high from last night's win\nY3C11 — [Sports-Fandom-Up-S] stopped to watch the game replay on the bar tv, leaning against the counter\nY3C11 — [Sports-Fandom-Up-S] framed an old ticket stub that had finally earned its frame\nY3C12 — [Civic Perception-Openness-Down-S] read the flyer about the Fruitvale Transit Hub delays and shook their head at the timeline\nY3C12 — [Lifestyle-Openness-Up-S] learned a useless, wonderful fact and told two people near a porch-lit block\nY3C12 — [Civic Perception-Openness-Up-S] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence\nY3C13 — [Civic Perception-Openness-Up-S] attended a community feedback session for the Fruitvale Transit Hub Phase II and actually felt heard\nY3C13 — [Neighborhood-Composure-Down-S] compared rent notes with a neighbor over the fence in West Oakland\nY3C14 — [Neighborhood-Sociability-Up-M] had dinner with Shawn Gown at Art Walk Cafe\nY3C14 — [Neighborhood-Sociability-Down-S] spread a bag across the next bus seat so nobody would take it\nY3C14 — [Daily-Integrity-Up-S] put on their good suit for the Sunday service because some traditions still matter\nY3C14 — [Background-Composure-Up-S] had a quiet moment at home\nY3C14 — [ConnectionWithdrawn] had not really talked to Coen Carr in a while"
+ },
+ "page": [
+  {
+   "createdAt": "2026-11-21T13:30:22.639Z",
+   "type": "reflection",
+   "customId": "cp-POP-00466-c116-morning-sat",
+   "content": "The little metal click of the blinds this morning — that cheap, tinny sound they make, like a toy latch. I’ve heard it a thousand times, but today it caught me. The light came through the slats in that hard, honest way West Oakland does at 6:30, and for a second I just stood there, coffee mug in hand, not thinking about the portfolio or the A's or the damn transit hub delays. It was the sound of a thing working exactly as it was supposed to. No fanfare, no drama. Just the day opening. That's what got me. The quiet certainty of it. The way a small, stupid mechanism can hold the whole morning together if you let it."
+  }
+ ],
+ "readError": null
+}

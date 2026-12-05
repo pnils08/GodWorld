@@ -1,0 +1,35 @@
+{
+ "popid": "POP-01099",
+ "name": "Wendell Price",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Principal, Coliseum District Development",
+  "Neighborhood": "West Oakland",
+  "OrginCity": "",
+  "BirthYear": "1983",
+  "ageAt2042": 59,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "2",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00029",
+  "employerName": "Coliseum District Development",
+  "CitizenBio": "Developer who bought Coliseum-area ground before Baylight made it worth anything, and is now the man the East Oakland frontier has to deal with. Old lake money betting on the flatlands.",
+  "LifeHistory": "[Compressed: 9 entries | ? → ? | Dominant:Maneuver-Climb,Daily,Neighborhood | Archetype:Striver | Mods:driven,outgoing,steady | AsOf:c117]\nY3C4 — [PrevEvening] noticed neighbors being more watchful today\nY3C4 — [Neighborhood] walked past the old Mandela Parkway encampment site and felt the quiet tension of the new development\nY3C6 — [Daily] organized the clothing drive donations and recognized a coat they had donated two years ago\nY3C7 — [Daily] ran into someone familiar near a public program\nY3C7 — [Neighborhood] navigated the stroller traffic on College Avenue and silently judged the parking jobs\nY3C7 — [Personal] thought about an old friend on the walk home\nY3C7 — [Daily] cooked the full Sunday dinner out of habit and packed half of it straight into the freezer\nY3C8 — [Personal-Drive-Up-S] noticed younger people asking them for advice now\nY3C8 — [Neighborhood-Sociability-Up-S] argued about the best tamale cart on International Boulevard and refused to back down near a front porch\nY3C8 — [Lifestyle-Openness-Up-S] walked a different street home just to see it\nY3C8 — [Relocation-Composure-Up-M] moved from Lake Merritt to West Oakland — leaving Lake Merritt for a better fit\nY3C9 — [Daily-Integrity-Up-S] showed up to set up the chairs in the fellowship hall because if they didn't do it, no one would\nY3C10 — [PrevEvening-Outabout-Up-S] still feeling the energy from last night's city buzz\nY3C10 — [FirstFriday-Sociability-Up-S] soaked in the community arts scene\nY3C11 — [Neighborhood-Outabout-Up-S] caught themselves bragging a little about the neighborhood lately\nY3C11 — [Personal-Warmth-Up-S] saw someone running for the bus make it, and felt weirdly invested near an old warehouse corridor\nY3C12 — [Personal-Composure-Up-S] realized they're becoming more like an older relative — and didn't mind\nY3C12 — [Micro-Event-Composure-Down-S] noticed the calendar squares all look alike lately, and couldn't decide if that's peace\nY3C13 — [Civic Perception-Sociability-Up-S] painted over graffiti on the recreation center wall alongside five neighbors they barely knew near a local pop-up\nY3C13 — [Civic Perception-Openness-Down-S] read the flyer about the Fruitvale Transit Hub delays and shook their head at the timeline\nY3C14 — [Neighborhood-Outabout-Up-S] noticed the new streetlights went in before anyone had to ask\nY3C14 — [Neighborhood-Sociability-Up-S] dropped off a casserole at New Covenant Pentecostal Assembly Seniors Lunch Program and got talked into staying to serve\nY3C14 — [Daily-Integrity-Up-S] put on their good suit for the Sunday service because some traditions still matter"
+ },
+ "page": [
+  {
+   "createdAt": "2026-09-23T02:30:29.696Z",
+   "type": "reflection",
+   "customId": "cp-POP-01099-c108-night",
+   "content": "You know, it’s something else to see the A’s on this kind of run again. Feels like a reminder of what this city can do when it gets behind something. But I gotta admit, part of me wonders how much of it is about us, the people here in Oakland, and how much of it’s just about the franchise chasing history. Still, it’s hard not to feel a little pride, especially with the neighborhood buzzing like it is. Just hoping they can pull it off—give us something to hold onto in a time when it feels like so much is slipping away."
+  }
+ ],
+ "readError": null
+}

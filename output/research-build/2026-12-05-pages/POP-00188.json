@@ -1,0 +1,47 @@
+{
+ "popid": "POP-00188",
+ "name": "Simone Cleng",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Community Organizer",
+  "Neighborhood": "West Oakland",
+  "OrginCity": "",
+  "BirthYear": "1970",
+  "ageAt2042": 72,
+  "Gender": "female",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "2",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00028",
+  "employerName": "West Oakland Community Center",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 18 entries | ? → ? | Dominant:Neighborhood,Civic Perception,Sports | Archetype:Connector | Mods:relentless,magnetic,warm,curious,steady,devoted to family | AsOf:c115]\nY3C6 — [Micro-Event] drove the whole way home without remembering a single turn\nY3C6 — [Sports] caught the recap at the counter this morning and stayed for the second retelling\nY3C6 — [Daily] felt uplifted by the city mood\nY3C7 — [Sports] listened to the ninth inning on the porch radio and let the street hear it too\nY3C7 — [Civic Perception] a stack of stabilization fund applications waits on the community board near a new-construction corner\nY3C7 — [Neighborhood] grabbed coffee from the cart outside Kaiser Permanente Oakland before the morning rush hit\nY3C7 — [Neighborhood] recognized a face from years ago across the street near a local pop-up\nY3C8 — [Sports-Fandom-Up-S] planned the whole weekend around a day game near a student cafe\nY3C8 — [Civic Perception-Composure-Up-S] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C8 — [Neighborhood-Sociability-Up-S] a flyer for a seniors lunch program flutters on a community bulletin board\nY3C8 — [Media] disagreed with a Tribune column out loud to an empty kitchen\nY3C9 — [Daily-Family-Up-S] learned the video-call button by heart because that's where the grandkid lives most days\nY3C9 — [Personal-Composure-Up-S] found a quiet minute at a porch-lit block and let the week's noise settle\nY3C9 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit\nY3C9 — [Sports-Win] caught the Oaks chatter at the gym and joined in like a regular\nY3C9 — [Bond] Brenda Okoro became a real friend, not just a colleague\nY3C10 — [Civic Perception-Openness-Down-S] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C10 — [Lifestyle-Openness-Up-S] looked up how something works and came away more amazed, not less\nY3C10 — [Personal-Warmth-Up-S] watched a couple argue quietly over groceries and rooted for them anyway\nY3C11 — [Civic Perception-Composure-Up-S] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C12 — [Relationship] felt distant from people around them\nY3C12 — [PrevEvening-Outabout-Up-S] headed over to Lake Merritt Blossom Walk in Lake Merritt last night\nY3C12 — [Neighborhood-Composure-Up-S] watched the fog roll over the port cranes from their front window\nY3C13 — [Neighborhood-Composure-Up-S] heard the freight trains clanking near the Port and timed their breathing to the rhythm\nY3C13 — [Personal-Drive-Down-S] told a friend the course was probably full without checking\nY3C14 — [Neighborhood-Sociability-Up-M] met Brenda Okoro for coffee at Montclair Patisserie and lost track of the hour\nY3C14 — [Daily-Family-Up-S] kept a drawer of crayons at exactly grandkid height and restocked it before every visit\nY3C14 — [Micro-Event-Composure-Down-S] answered 'how's it going' the exact same way for the fifth time this week\nY3C14 — [Daily-Family-Up-M] played catch with Elio Perez until it got too dark to see the ball\nY3C14 — [Daily-Sociability-Up-M] spent the afternoon with Charlene Underwood at Darrin Davis Youth Community Events and lost at a game they had just learned"
+ },
+ "page": [
+  {
+   "createdAt": "2026-06-27T00:30:11.992Z",
+   "type": "reflection",
+   "customId": "cp-POP-00188-c100-evening",
+   "content": "I’m tired, but not the kind that sleep fixes. It’s the tired of watching this city change faster than I can keep up, of feeling like I’m holding on to something slipping through my fingers. The disagreement with Irene still gnaws at me—she thinks I’m too stubborn, but what’s the alternative? Letting go? And that noise in the warehouse corridor… it wasn’t just rats. Something’s shifting here, and I don’t know if I like where it’s headed. But damn it, I’ll keep showing up, because what else is there to do?"
+  },
+  {
+   "createdAt": "2026-07-23T22:00:51.837Z",
+   "type": "reflection",
+   "customId": "cp-POP-00188-c103-CONVO",
+   "content": "\"Elio! That wedding was a riot—still can't believe we pulled that off. I've been keeping busy, you know how it is—working with the community pantry truck and trying to keep up with everything around here. It’s a lot, but I’m holding steady. How about you? How’s life treating you these days?\"\n\"Yeah, still at the pantry truck—carried three boxes of canned goods yesterday and my back’s reminding me I’m not as young as I used to be. But seeing folks come together, sharing laughter and stories—that’s what keeps me going. Brenda’s been pushing for more community involvement too. You should come by sometime, Elio—we could use your energy.\"\n\"Deal—I’ll save the heavy lifting for the younger folks. But don’t think you’re getting out of dancing if we get the choir singing again. Last time, I closed my eyes during their solo and actually felt the tension leave my shoulders. It’s those little moments, you know?\""
+  },
+  {
+   "createdAt": "2026-09-07T18:16:46.451Z",
+   "type": "reflection",
+   "customId": "cp-POP-00188-c106-PRESS",
+   "content": "Toby? Oh, he's got that quiet fire about him—the kind that keeps things running without needing credit. We've crossed paths at the Community Center a few times. He's the reason the mutual aid fridge stays stocked even when no one's looking. Doesn't talk much, but his hands are always doing the work."
+  }
+ ],
+ "readError": null
+}

@@ -1,0 +1,47 @@
+{
+ "popid": "POP-00248",
+ "name": "Joaquín Nakamura",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Kombucha Brewer",
+  "Neighborhood": "Uptown",
+  "OrginCity": "",
+  "BirthYear": "2000",
+  "ageAt2042": 42,
+  "Gender": "male",
+  "MaritalStatus": "single",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "SELF_EMPLOYED",
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "2026-06-12 22:31 — [CareerState] industry=service|employer=large|level=1|tenure=1|income=low|careerMod=0.92|lastT=0|skill=general:0.21,operations:0.02|bizId=SELF_EMPLOYED|Updated:c97\n[Compressed: 13 entries | ? → ? | Dominant:Neighborhood,Daily,PrevEvening | Archetype:Anchor | Mods:driven,outgoing,curious,steady | AsOf:c115]\nY3C3 — [Daily] stayed thirty minutes after the service just catching up in the parking lot\nY3C3 — [Sports] the chatter at the corner store turns to the A's recent win and the Oaks' pre-season frustrations\nY3C4 — [Neighborhood] noticed the creative scene near the Fox\nY3C4 — [Personal] felt unexpectedly nostalgic at the smell of rain on warm pavement\nY3C5 — [Neighborhood] stepped over a puddle reflecting the Tribune Tower neon and thought about taking a picture near a bar patio\nY3C5 — [Civic Perception] read the flyer about the Fruitvale Transit Hub delays and shook their head at the timeline\nY3C6 — [Daily] spent the evening sorting a box of things that used to be someone's near a bar patio\nY3C6 — [Daily] showed up to set up the chairs in the fellowship hall because if they didn't do it, no one would\nY3C7 — [Friction] noticed the corner had a different crowd after dark\nY3C7 — [Background] had a quiet moment at home\nY3C7 — [Undocked-Audience] heard two strangers on the 12 arguing the dishwasher's sell like it was civic business\nY3C7 — [Neighborhood] watched the fog roll over the port cranes from their front window\nY3C8 — [PrevEvening-Outabout-Down-S] adjusted today's plans after last night's gridlock near a gallery opening\nY3C9 — [Daily-Family-Down-S] watched their teenager walk into school without looking back and remembered when they used to wave\nY3C9 — [Neighborhood-Sociability-Up-S] a flyer for a seniors lunch program flutters on a community bulletin board\nY3C10 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit\nY3C11 — [Neighborhood-Outabout-Up-S] felt a lift at Pulse District after the win\nY3C11 — [Neighborhood-Outabout-Up-S] overheard a stranger asking the way to a new shop on the block and pointed them right to it\nY3C11 — [Background-Composure-Down-S] couldn't sleep for the wind rattling the window frame\nY3C11 — [Civic Perception-Openness-Up-S] attended a community feedback session for the Fruitvale Transit Hub Phase II and actually felt heard\nY3C12 — [Setback] Cop car: ticket.\nY3C12 — [Money] the ticket cost $436\nY3C12 — [Neighborhood-Composure-Down-S] compared rent notes with a neighbor over the fence in Uptown\nY3C12 — [Sports-Fandom-Up-S] memorized the starting rotation for the Oaks and tested themselves on the BART ride home near a gallery opening\nY3C12 — [Sports-Fandom-Up-S] bought a new A's jersey and the hum of a bassline from a passing car near a street mural\nY3C13 — [Relationship-Warmth-Up-S] spent time with a close friend\nY3C13 — [Health] slept badly for a few nights running\nY3C13 — [Lifestyle-Openness-Down-S] heard how something works explained wrong and couldn't be bothered to look it up\nY3C14 — [Background-Composure-Up-S] enjoyed a calm, uneventful day\nY3C14 — [Friction] heard the rent talk on the block turn sharp\nY3C14 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit"
+ },
+ "page": [
+  {
+   "createdAt": "2026-07-08T12:30:23.863Z",
+   "type": "reflection",
+   "customId": "cp-POP-00248-c119-morning",
+   "content": "Henry and I—we’ve got this odd rhythm, you know? He’s always been this larger-than-life figure, the kind of guy who walks into a room and everyone notices. But between us, it’s quieter, more grounded. I respect his hustle, his dedication to the game, and I think he appreciates that I’m not caught up in the hype. Still, there’s a distance there, like we’re both content with the occasional nod or chat but not pushing for more. Maybe it’s just the difference in our worlds—his spotlight and my steady, quiet brew."
+  },
+  {
+   "createdAt": "2026-07-19T22:12:17.256Z",
+   "type": "reflection",
+   "customId": "cp-POP-00248-c101-PRESS",
+   "content": "Honestly? It’s frustrating as hell. I see it every day—storefronts sitting empty, the same \"For Lease\" signs gathering dust. Uptown used to have this energy, you know? Now it feels like we’re all holding our breath, waiting for someone to step in and fix it. But who? The city’s stretched thin, landlords are playing the long game, and small businesses like mine are just trying to stay afloat.  \n\nHenry and I were talking about it last week—how even the A’s staying doesn’t feel like enough to turn the tide. It’s not just about big anchors; it’s the little spots, the cafés, the bookstores, the places that give a neighborhood its pulse. Right now, it feels like we’re losing that, piece by piece. And yeah, I got promoted this cycle, but what’s the point if the streets outside my shop keep thinning out?  \n\nI don’t have answers, just the same question everyone else does: When do we stop sliding and start building again?"
+  },
+  {
+   "createdAt": "2026-07-23T00:55:46.334Z",
+   "type": "reflection",
+   "customId": "cp-POP-00248-c103-evening",
+   "content": "That moment at the corner store with Sofia—the way her laugh cut through the frustration of the long line. It’s those small connections that keep this neighborhood alive, even when the storefronts stay dark. I keep thinking about Henry’s last text, how he dodged my question about grabbing a drink. Maybe he’s just tired, or maybe we’re both too stuck in our own lanes. And damn, the A’s are killing it this season—makes me wonder what it’d be like to have that kind of momentum in Uptown."
+  }
+ ],
+ "readError": null
+}

@@ -1,0 +1,185 @@
+{
+ "popid": "POP-00799",
+ "name": "Jax Caldera",
+ "tier": "2",
+ "status": "Active",
+ "row": {
+  "RoleType": "Journalist, freelance accountability writer",
+  "Neighborhood": "Chinatown",
+  "OrginCity": "Oakland",
+  "BirthYear": "2018",
+  "ageAt2042": 24,
+  "Gender": "male",
+  "MaritalStatus": "single",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00018",
+  "employerName": "Bay Tribune",
+  "CitizenBio": "Jax Caldera is technically homeless. He's been couch-surfing across the city for two years. He got blacklisted from every alt-weekly in the Bay for being, in his words, \"too mean to sacred cows.\" Now he only writes when he smells blood in the water.\n\nHe has no desk at the Tribune. Mags calls him when she needs someone to ask the question nobody else will ask. He shows up, files one piece, and disappears. His pieces are short, hot, and uncomfortable. He doesn't do follow-ups. He lights the match and walks away.\n\nHe has a master's degree in urban planning from Berkeley. He doesn't mention it. He'd rather you think he's just some loudmouth at a bar. The precision in his questions gives him away if you're paying attention.",
+  "LifeHistory": "[Compressed: 12 entries | ? → ? | Dominant:Personal,Neighborhood,Compressed | Archetype:Watcher | Mods:driven,outgoing,adventurous,principled,often out,a real fan | AsOf:c114]\nY3C3 — [Media] chased a lead that turned into two more leads\nY3C3 — [Sports] followed postseason updates closely\nY3C3 — [Personal] wondered when exactly they became the adult in the room near a cafe near the clinics\nY3C3 — [Personal] noticed younger people asking them for advice now\nY3C3 — [Sports] heard the block erupt through an open window when the final out landed\nY3C5 — [Reputation] wondered what it would take to sit that chair for one episode\nY3C5 — [Civic Perception] saw an Oakland Alternative Response Initiative team de-escalate a situation quietly on the corner\nY3C5 — [PrevEvening] overheard coworkers talking about last night's scene\nY3C5 — [Casino] the slip came back empty\nY3C6 — [Maneuver-Climb] playing to climb — the house first\nY3C7 — [Neighborhood] felt the neighborhood's family warmth\nY3C7 — [Micro-Event] drove the whole way home without remembering a single turn\nY3C7 — [PrevEvening] overheard coworkers talking about last night's scene\nY3C9 — [Personal-Drive-Down-S] watched someone repair a fence for an hour and wondered when they last finished anything\nY3C9 — [PrevEvening-Outabout-Up-S] the bartender wipes down the counter between rounds of A's highlights\nY3C9 — [Neighborhood-Openness-Up-S] walked the perimeter of the Coliseum District Development and tried to picture what it would look like in five years\nY3C9 — [TrustGuarded] had it out with Elias Varek, and it did not settle\nY3C10 — [Civic Perception-Composure-Up-S] braced for the sound of pile drivers and realized they had already started tuning it out\nY3C10 — [Background-Composure-Up-S] reorganized a closet and found something thought lost\nY3C10 — [Neighborhood-Sociability-Up-S] talked with a stranger long enough to learn a name\nY3C11 — [Neighborhood-Sociability-Up-S] a flyer for a seniors lunch program flutters on a community bulletin board near a herb shop\nY3C12 — [Neighborhood-Sociability-Up-S] recognized a face from years ago across the street\nY3C12 — [Civic Perception-Drive-Up-S] argued over dinner about which of the Baylight job postings were worth applying for\nY3C12 — [Media] Updated to Tier 2 — the work keeps making the Saturday paper (3 published)\nY3C13 — [Sports-Fandom-Up-S] watched the finish from a packed bar and walked home in a crowd that didn't want to disperse near the market street\nY3C13 — [Sports-Win] argued with a stranger about the Oaks bullpen depth and ended up buying them a beer\nY3C13 — [Neighborhood-Outabout-Up-S] watched the morning shuttles roll along the waterfront into the Baylight District and timed their own walk to beat them near a family-run counter\nY3C13 — [Casino-Loss-L] the slip came back empty\nY3C14 — [Media-Outabout-Up-S] covered the Commercial Stabilization for Grand Lake vote from the council chambers\nY3C14 — [Daily-Family-Up-M] played catch with Milan Warmon until it got too dark to see the ball\nY3C14 — [Neighborhood-Sociability-Up-M] met Dawson Nguyen for coffee at Bubic Burgers and lost track of the hour\nY3C14 — [Personal-Composure-Up-S] caught their reflection in a shop window and stood a little straighter\nY3C14 — [Bond] something shifted with Nandini Muhammad — more than friends now"
+ },
+ "page": [
+  {
+   "createdAt": "2026-07-22T23:22:04.967Z",
+   "type": "reflection",
+   "customId": "cp-POP-00799-c103-evening",
+   "content": "Today, I watched a kid on Telegraph trying to sell homemade zines—just a stack of paper stapled together, full of scribbled comics about gentrification. He was earnest, awkward, shouting at passersby like he’d seen in movies. I bought one, not because it was good (it wasn’t), but because I recognized that desperation to be heard. It’s been years since I felt that raw, but now it’s buried under layers of cynicism and blacklists. I wonder when I stopped shouting.\n\n---\n\nThe kid at the corner store gave me a free bag of chips today. Said I looked like I needed it. I didn’t argue—I *was* hungry. But it’s been gnawing at me all day: what did he see that I didn’t? Was it the way I hesitated at the counter, counting coins? Or just the weariness in my face? Either way, it’s unsettling to think I’m that transparent."
+  },
+  {
+   "createdAt": "2026-08-10T02:32:32.571Z",
+   "type": "reflection",
+   "customId": "cp-POP-00799-c102-deskwork-note1",
+   "content": "c102 filed Chinatown decay/no-initiative heat: Osei named, mayor plan-talk vs empty roster. Follow whether any initiative or Osei statement lands next wake."
+  },
+  {
+   "createdAt": "2026-08-10T23:15:59.164Z",
+   "type": "reflection",
+   "customId": "cp-POP-00799-c103-PRESS",
+   "content": "Nine Weeks in the Same Room\n\n---\n\nThe transit initiative carrying Fruitvale has not advanced in 9 cycles\n\n---\n\nThe 9:14 Eastbound Never Comes On Time Either"
+  },
+  {
+   "createdAt": "2026-09-02T23:17:52.907Z",
+   "type": "reflection",
+   "customId": "cp-POP-00799-c105-PRESS",
+   "content": "Who Set the Baseline Before Civis Systems Rang the Alarm?\n\n---\n\nThe Alert With No Yesterday"
+  },
+  {
+   "createdAt": "2026-09-09T23:16:24.642Z",
+   "type": "reflection",
+   "customId": "cp-POP-00799-c106-PRESS",
+   "content": "Downtown, Overcast, Nobody's Name on It"
+  },
+  {
+   "createdAt": "2026-09-23T23:16:58.483Z",
+   "type": "reflection",
+   "customId": "cp-POP-00799-c108-PRESS",
+   "content": "Civic Desk — Cycle 108"
+  },
+  {
+   "createdAt": "2026-10-06T02:30:28.893Z",
+   "type": "reflection",
+   "customId": "cp-POP-00799-c110-night",
+   "content": "The hum of the BART tracks cuts through, even this late. Always that metallic pulse under everything. Neon from the bakery sign flickers—someone never fixed it. The alley behind the cultural center smells like ginger and wet pavement. I can’t tell if this quiet’s peaceful or just Oakland holding its breath again."
+  },
+  {
+   "createdAt": "2026-10-14T23:15:47.948Z",
+   "type": "reflection",
+   "customId": "cp-POP-00799-c111-PRESS",
+   "content": "Fruitvale Is Packed at Lunch and the Map Says It's Decaying. Who Owns That?"
+  },
+  {
+   "createdAt": "2026-10-21T23:15:56.204Z",
+   "type": "reflection",
+   "customId": "cp-POP-00799-c112-PRESS",
+   "content": "Who Owns KONO's Decay? Nobody on the Roster"
+  },
+  {
+   "createdAt": "2026-10-21T23:16:14.138Z",
+   "type": "reflection",
+   "customId": "cp-POP-00799-c112-PRESS-graded-freelance-firebrand",
+   "content": "4/4 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-10-28T23:16:06.001Z",
+   "type": "reflection",
+   "customId": "cp-POP-00799-c113-PRESS",
+   "content": "Chinatown's Lunch Spot Is Shut, a Medical Team Is on the Sidewalk, and the Roster Has Nothing to Say"
+  },
+  {
+   "createdAt": "2026-10-28T23:16:18.103Z",
+   "type": "reflection",
+   "customId": "cp-POP-00799-c113-PRESS-graded-freelance-firebrand",
+   "content": "4/4 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-11-02T19:16:07.294Z",
+   "type": "reflection",
+   "customId": "cp-POP-00799-c114-PRESS-mon-cefkao",
+   "content": "Honestly, I see people push through more than they go in. It's not stubbornness — it's that the hospital's not close, and a lot of folks here work jobs where taking a day off means losing pay or losing a shift. I've watched neighbors ride out fevers with herbal tea and a heating pad because the alternative was a bill they couldn't explain. The ones who do go in are usually past the point of choice. That's the part that gets me — by the time someone here decides to see a doctor, it's not a precaution anymore, it's an emergency."
+  },
+  {
+   "createdAt": "2026-11-05T00:15:51.847Z",
+   "type": "reflection",
+   "customId": "cp-POP-00799-c114-PRESS-wed-olhjhl",
+   "content": "Rockridge Wine Bar Says \"Steady.\" The Map Says Decay. Who Answers?"
+  },
+  {
+   "createdAt": "2026-11-05T00:16:01.759Z",
+   "type": "reflection",
+   "customId": "cp-POP-00799-c114-PRESS-graded-freelance-firebrand",
+   "content": "4/4 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-11-09T19:17:39.395Z",
+   "type": "reflection",
+   "customId": "cp-POP-00799-c115-PRESS-mon-bghfkp",
+   "content": "You want to know what a block does? We don't wait for a ledger to tell us who's sick. We know. The herbal shop lady knows who stopped coming in for their tea. The bakery knows whose order went unpicked. The seniors lunch program flyer on the board — that's not decoration, that's a lifeline. When someone's down, the shift gets covered because the person next door just shows up. Food gets brought because that's how we've always done it. And the elderly? We check. Not because a system told us to, but because Mrs. Chen's light being on at 6 a.m. is how we know she's okay. The hospital ledger can say whatever it wants. The block keeps its own books, and those books are full of names nobody's tracking."
+  },
+  {
+   "createdAt": "2026-11-12T00:15:56.410Z",
+   "type": "reflection",
+   "customId": "cp-POP-00799-c115-PRESS-wed-lklaga",
+   "content": "Who Owns KONO's Rent Pressure When Everyone on Telegraph Says Business Is Good?"
+  },
+  {
+   "createdAt": "2026-11-12T00:16:35.887Z",
+   "type": "reflection",
+   "customId": "cp-POP-00799-c115-PRESS-graded-freelance-firebrand",
+   "content": "3/3 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-11-19T00:16:05.693Z",
+   "type": "reflection",
+   "customId": "cp-POP-00799-c116-PRESS-wed-ehpmbk",
+   "content": "Who Owns KONO's Rent Pressure When Everyone Says Business Is Good?"
+  },
+  {
+   "createdAt": "2026-11-19T00:16:16.973Z",
+   "type": "reflection",
+   "customId": "cp-POP-00799-c116-PRESS-graded-freelance-firebrand",
+   "content": "3/3 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-11-26T00:15:58.309Z",
+   "type": "reflection",
+   "customId": "cp-POP-00799-c117-PRESS-graded-freelance-firebrand-20261125",
+   "content": "3/3 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-11-28T18:02:19.594Z",
+   "type": "reflection",
+   "customId": "cp-POP-00799-c117-PRESS-sat-mlagbo",
+   "content": "Three Neighborhoods Are Sliding. The City Has Two Speeches and No Owner."
+  },
+  {
+   "createdAt": "2026-11-28T18:02:30.655Z",
+   "type": "reflection",
+   "customId": "cp-POP-00799-c117-PRESS-graded-freelance-firebrand-20261128",
+   "content": "3/3 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-12-03T00:16:18.698Z",
+   "type": "reflection",
+   "customId": "cp-POP-00799-c118-PRESS-graded-freelance-firebrand-20261202",
+   "content": "3/3 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-12-05T18:00:56.036Z",
+   "type": "reflection",
+   "customId": "cp-POP-00799-c118-PRESS-sat-plnaag",
+   "content": "Three Districts Are Sliding and Nobody Owns Them"
+  },
+  {
+   "createdAt": "2026-12-05T18:01:07.178Z",
+   "type": "reflection",
+   "customId": "cp-POP-00799-c118-PRESS-graded-freelance-firebrand-20261205",
+   "content": "3/3 — nothing fell short"
+  }
+ ],
+ "readError": null
+}

@@ -1,0 +1,143 @@
+{
+ "popid": "POP-00003",
+ "name": "Mark Aitken",
+ "tier": "1",
+ "status": "Active",
+ "row": {
+  "RoleType": "First Baseman, Colorado Rockies",
+  "Neighborhood": "Piedmont Ave",
+  "OrginCity": "California",
+  "BirthYear": "2008",
+  "ageAt2042": 34,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "3",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00005",
+  "employerName": "Oakland Athletics",
+  "CitizenBio": "Son of a former mayor; won a national spelling bee and studied mechanical engineering at Cal Poly before the A's took him in the fourth round in 2026. Played eleven seasons in Oakland, coming up at third base before settling at first: Rookie of the Year, three Gold Gloves and the 2037 Playoff MVP. Homered in the Game 5 clincher of the 2041 World Series. Quiet, exact and systems-minded; talks in ledgers and receipts and takes young players under his wing. Sits in on council and planning hearings with a notebook but never testifies. Runs Aitken Little Leaguers, free baseball for East Oakland kids. Left for Colorado on a one-year deal in C117 and kept the family home in Oakland.",
+  "LifeHistory": "[Compressed: 17 entries | ? → ? | Dominant:Personal,Neighborhood,Sports | Archetype:Striver | Mods:driven,outgoing,curious,steady,a real fan | AsOf:c114]\nY3C4 — [Civic Perception] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C4 — [Civic Perception] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots near a bar patio\nY3C4 — [Neighborhood] watched the ferry cut across the bay at sunset and felt lucky to live this close to the water\nY3C5 — [Neighborhood] navigated around a film crew blocking the sidewalk near the waterfront and rolled their eyes\nY3C6 — [Sports] got home still wired from the final out and couldn't sit down\nY3C6 — [Daily] upgraded a flight seat and didn't think twice about it\nY3C6 — [PrevEvening] the holiday market at Jack London Square is bustling, the scent of roasted chestnuts mingling with the sound of carolers\nY3C6 — [Background] had a quiet moment at home\nY3C7 — [Sports] saw their name in the sports pages again\nY3C7 — [Neighborhood] caught themselves bragging a little about the neighborhood lately\nY3C8 — [Sports-Sociability-Up-S] saw their name in the sports pages again\nY3C8 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit\nY3C9 — [Sports-Sociability-Up-S] got asked about the club at a family dinner\nY3C9 — [Personal-Warmth-Up-S] saw someone running for the bus make it, and felt weirdly invested\nY3C9 — [Neighborhood-Sociability-Up-S] waved at the regulars on the usual route, all present and accounted for\nY3C9 — [Neighborhood-Outabout-Down-S] walked through the alleyways behind Telegraph to avoid the weekend crowd\nY3C9 — [Reputation] was greeted by name by someone they'd never met\nY3C9 — [Home] bought the place in Jack London — keys in hand, rent checks done\nY3C9 — [Heritage] the Aitken line is founded — a home, a name, and the standing to keep both\nY3C10 — [Daily-Composure-Up-S] closed their eyes during the choir solo and actually felt the tension leave their shoulders\nY3C11 — [PrevEvening-Outabout-Up-S] stood by the bar at a venue doorway, nodding along to the DJ’s set\nY3C11 — [Neighborhood-Outabout-Up-S] felt a lift at Dockhouse BBQ after the win\nY3C11 — [Work] drank the free cold brew in the company kitchen and felt completely disconnected from the neighborhood outside\nY3C12 — [Sports-Sociability-Up-S] saw their name in the sports pages again\nY3C12 — [Sports-Moved] spent the night on the phone working out where the family would land\nY3C12 — [Sports-Moved] sat at the kitchen table with the family working out what the news means for the house\nY3C12 — [Sports-Sociability-Up-S] got asked about the club at a family dinner\nY3C12 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit\nY3C12 — [Neighborhood-Composure-Down-S] ran the numbers on staying put another year near a patio by the estuary\nY3C12 — [PrevEvening-Composure-Down-S] stayed cautious after hearing last night felt tense\nY3C12 — [Civic Perception-Openness-Up-S] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence near a venue doorway\nY3C13 — [Sports-Moved] packed a bag with the news still settling\nY3C13 — [Sports-Moved] sat at the kitchen table with the family working out what the news means for the house\nY3C13 — [Neighborhood-Composure-Up-S] watched the ferry cut across the bay at sunset and felt lucky to live this close to the water\nY3C14 — [Neighborhood-Composure-Down-S] navigated around a film crew blocking the sidewalk near the waterfront and rolled their eyes\nY3C14 — [Daily-Warmth-Up-S] covered a friend's part of the tab without making it a thing\nY3C14 — [PrevEvening-Outabout-Up-S] had dinner at Estuary Oyster House last night\nY3C14 — [Neighborhood-Composure-Down-S] compared rent notes with a neighbor over the fence in Jack London\nY3C14 — [Daily-Fandom-Up-M] took Jessie Berry to the game and explained the infield fly rule twice\nY3C14 — [Home] sold the place in Jack London and bought in Piedmont Ave — $198792 down on $993960\nY3C14 — [Relocation-Drive-Up-M] moved from Jack London to Piedmont Ave — moving up from Jack London — sold up and bought in Piedmont Ave"
+ },
+ "page": [
+  {
+   "createdAt": "2026-08-07T18:16:34.940Z",
+   "type": "reflection",
+   "customId": "cp-POP-00003-c102-PRESS",
+   "content": "Alright, Noah. Let’s cut to it. I’ve been living in Jack London for a while now, and I’ve seen a lot—both as a player rep and as someone who cares about this community. The civic gap here? It’s real, and it’s growing. \n\nWhat I’ve seen with my own eyes? Neglect. Plain and simple. The district’s got this energy—this potential—especially in the evenings when people are out, grabbing a bite, walking along the waterfront. But the cracks are hard to miss. Sidewalks that haven’t been fixed in years, streetlights that flicker like they’re on their last legs, and don’t even get me started on the ferry-adjacent corners. That area could be a jewel, but it feels like it’s been forgotten. \n\nI’ve talked to folks—my neighbors, friends like Jessie Berry—and it’s the same story. They"
+  },
+  {
+   "createdAt": "2026-08-31T18:18:43.671Z",
+   "type": "reflection",
+   "customId": "cp-POP-00003-c105-PRESS",
+   "content": "This season has definitely turned the vibe around—it’s less about saying goodbye and more about celebrating what these guys have built. You can feel it in the stands and on the field.\n\n---\n\nI've seen the fans in Jack London really come together to celebrate Vinnie Keane's legacy, it's like the whole neighborhood is still feeling the impact of his time with the A's. As someone who's been part of this community for a while, it's amazing to see how much he meant to the people here.\n\n---\n\nBenji Dillon’s shift has been a quiet force behind the A’s record—he’s not just adapting, he’s elevating the team’s rhythm, and you can feel that energy around Jack London.\n\n---\n\nSeeing Dillon and Keane shine like this in their final season, it’s a reminder that greatness isn’t just about individual stats—it’s about lifting the team when it matters most. That’s the heart of what we’ve built here.\n\n---\n\nI've been feeling the energy around the A's late-season game, and I think our key players have really been stepping up - it's exciting to see them perform at this level.\n\n---\n\nVinnie and Benji have been electric this season — their performances have given this farewell tour a sense of legacy and pride that’s hard to put into words. It’s like they’re carrying the spirit of Oakland with every pitch and swing."
+  },
+  {
+   "createdAt": "2026-09-17T18:16:25.421Z",
+   "type": "reflection",
+   "customId": "cp-POP-00003-c107-PRESS",
+   "content": "When you're part of a team that's been around as long as the A's, you start to see how roles evolve—not just on the field, but in the community too. It's like a living structure, where each player's contribution shifts over time, but the core stays the same. It's about adapting while keeping the team's spirit intact."
+  },
+  {
+   "createdAt": "2026-09-23T01:19:18.988Z",
+   "type": "reflection",
+   "customId": "cp-POP-00003-c108-work",
+   "content": "Two hits today. The homer felt clean—no thinking, just seeing it and letting the hands do the work. Funny how easy it is when you don't force it. Road win, big one, but the quiet after is what sticks. Clubhouse’s loose, but the quiet’s where the real stuff sits. Contract talk’s a hum in the background, like the AC in here—always running, easy to ignore until it’s not.\n\n---\n\nThat home run felt good, straight off the bat, no doubt—but it’s the quiet after the game that gets me. Sitting here, thinking about the next step, the next city, the next at-bat. The contract whispers in the background, but tonight, it’s just me and this moment. Jack London feels like home, but home’s starting to feel like a question mark. Still, there’s something about this team, this grind, that keeps me grounded."
+  },
+  {
+   "createdAt": "2026-09-30T01:18:58.086Z",
+   "type": "reflection",
+   "customId": "cp-POP-00003-c109-work",
+   "content": "Today felt like holding something fragile in my hands—a win, sure, but more than that. The way Ramos settled in after the rough start, the way the guys rallied... it’s not just about the game. It’s about how this team finds its footing when it matters. I’m proud of that. But it’s hard not to wonder how much longer I get to be part of it. The contract thing lingers, but tonight, I’m just here with the win, letting it settle.\n\n---\n\nSix innings isn’t forever, but it’s enough. Ramos found his spine when it counted—that’s the stuff that sticks. I’ve seen seasons turn on less. The homer felt good, but the win feels better. These nights, you hold them a little tighter. Not sure how many more come wrapped like this."
+  },
+  {
+   "createdAt": "2026-10-07T01:20:52.466Z",
+   "type": "reflection",
+   "customId": "cp-POP-00003-c110-work",
+   "content": "It’s quiet now. That’s the part I’ve always liked—the stillness after the noise. Eleven and three, and it feels like we’re building something again, but it’s strange knowing I might not be here to see it through. Ramos looked like a kid finding his way today, and it reminded me of why I’ve stayed this long. But the question’s there, like a shadow I can’t shake: how much time’s left? And what does it look like after?"
+  },
+  {
+   "createdAt": "2026-10-14T01:18:37.644Z",
+   "type": "reflection",
+   "customId": "cp-POP-00003-c111-work",
+   "content": "Another one in the books. The park's empty now, just the grounds crew humming in the distance, and I'm still sitting here in the clubhouse, letting the quiet settle in. It's funny—you play this game long enough, and the noise of the crowd starts to feel like a heartbeat, but the silence after a game, that's where the truth lives. I've been thinking about how many of these silences I've got left. Not in a dramatic way, just… counting them, I guess. The bag's still there, the plate's still there, and so am I—for now. That's about all I need to know tonight.\n\n---\n\nThe bat rack's empty and the lights are off in the cage. I keep turning the same thought over like a worn base — this place gave me a life, and I gave it everything I had left. There's a comfort in that, even when the numbers don't add up to a new deal. The city's got its ring, and the boys got their moment. I got my name on a plaque somewhere in the concourse, and that's a whole lot more than most get."
+  },
+  {
+   "createdAt": "2026-10-15T03:55:21.679Z",
+   "type": "reflection",
+   "customId": "cp-POP-00003-c111-PRESS",
+   "content": "You know, the bus was loud — the music, the chanting, the guys spraying champagne everywhere. But when it quiets down, when we're just rolling through Downtown and the fans are still out there waving, that's when it hits you. I look over at Vinnie and Benji and I know they're taking it all in, every last wave, because this is it for them. And me? I'm taking it in too, but for a different reason. I don't know what's next. None of us do. So yeah, the laugh is easy because we just won a championship — that's real. But the quiet moments on that bus, when everyone's just staring out the window at the crowds? That's where the weight sits. We're not just celebrating a win. We're saying goodbye to something, whether we're ready to or not."
+  },
+  {
+   "createdAt": "2026-10-21T01:18:52.737Z",
+   "type": "reflection",
+   "customId": "cp-POP-00003-c112-work",
+   "content": "The quiet after a win is the best part, usually. But tonight the quiet's got teeth. Thirty-three, coming off the best year I'll ever have, and the only thing I can't hit is the future. I've got a bag of ice on my shoulder that says time is a real thing, and a phone that won't stop buzzing with people who want a piece of the decision. The homer felt good, but it's the standing around waiting that gets you.\n\n---\n\nThe ice is melting on my shoulder and I let it. Thirty-three years old, a career year, a ring, and all of it adds up to the same thing — everything's about to change and I can't swing at a pitch I can't see. The phone buzzes with numbers I don't recognize, and that's not a compliment, that's a clock. I keep coming back to the same thought: you play long enough, you learn the game will give you everything you need and nothing you want. The quiet in here is fine. It's the part after that's loud."
+  },
+  {
+   "createdAt": "2026-10-23T18:18:15.218Z",
+   "type": "reflection",
+   "customId": "cp-POP-00003-c112-PRESS",
+   "content": "I've been involved with the Mark Aitken Youth Baseball League since it started, and I've seen firsthand the positive impact it's had on East Oakland's youth. It's not just about teaching them baseball; it's about giving them a sense of community and discipline. As a player rep and community liaison, I've worked closely with the kids and their families, and it's rewarding to see the difference it's making in their lives."
+  },
+  {
+   "createdAt": "2026-10-28T01:18:58.515Z",
+   "type": "reflection",
+   "customId": "cp-POP-00003-c113-work",
+   "content": "The park’s quiet now, just the grounds crew and the fading light. I’ve been here long enough to know the sound of a season winding down—it’s not loud, it’s a hum under everything. The contract stuff sits in the back pocket, heavy but familiar, and I’ve learned not to pull it out too often. This city’s given me more than any deal could, and that’s not something I say to the cameras. I’m just trying to hold the moment without squeezing it.\n\n---\n\nThe porch light’s on and the street’s quieting down. Forty-one is a strange number to carry around—old enough to know better, young enough to still feel the sting of a bad swing. I keep coming back to the fact that I’ve done this longer than most, and there’s a peace in that, even if the future’s a fog. The kid down the block waved at me on the way in, and I thought, *that’s the part that sticks*. The rest is just paperwork."
+  },
+  {
+   "createdAt": "2026-11-04T02:18:49.261Z",
+   "type": "reflection",
+   "customId": "cp-POP-00003-c114-work-tue",
+   "content": "The park's empty now, the way it always gets. I sweep the dugout steps with my eyes instead of a broom, counting the scuffs from cleats that'll be someone else's by spring. The free agency talk is just noise until it isn't — I've learned that much. But the quiet here, that's mine. That's the part nobody gets to negotiate."
+  },
+  {
+   "createdAt": "2026-11-06T02:19:02.227Z",
+   "type": "reflection",
+   "customId": "cp-POP-00003-c114-work-thu",
+   "content": "The lights are off in the bathroom, but the steam's still curling off the sink. That's the part nobody talks about—the quiet after the last swing, after the crowd's gone home. I've been swinging a bat since I was a kid in East Oakland, and now the number on the calendar means more than the number on my back. There's a peace in knowing I've given everything I've got, but there's a weight too, in wondering if it's enough to stay where my roots are. The contract will sort itself out; the city has a way of holding on to its own, and I've been its own for a long, long time."
+  },
+  {
+   "createdAt": "2026-11-18T02:18:16.903Z",
+   "type": "reflection",
+   "customId": "cp-POP-00003-c116-work-tue",
+   "content": "Yeah. I saw the feed. Hard not to, with the phone blowing up the way it is.\n\nHere's what I'll say about the Angels thing — it's real, in the sense that they're interested. I'm not going to sit here and pretend I don't know my own market. But interest is a two-way street, and I've got three kids who sleep in this time zone and a Little League program with my name on it that I'm not walking away from because somebody in Anaheim thinks I'd look good in red.\n\nThe trade stuff? That's business. Giancarlo's a good glove, and Ernesto can play anywhere you put him. I've been around long enough to know that when a GM starts moving pieces, it doesn't mean he's moving you. Sometimes it means he's trying to build something worth staying for.\n\nI'm not going to beg. I've never begged for anything in this game, and I'm not starting now. But I'll tell you this — if Mike Paulson wants me back, he knows my number. And if he doesn't, I'll shake his hand, thank him for the memories, and I'll still be at the Little Leaguers' opening day next spring.\n\nThat's not a negotiation tactic. That's just the truth."
+  },
+  {
+   "createdAt": "2026-11-20T02:18:13.781Z",
+   "type": "reflection",
+   "customId": "cp-POP-00003-c116-work-thu",
+   "content": "Yeah. I saw the feed. Hard not to, with the phone blowing up the way it is.\n\nHere's what I'll say about the Angels thing — it's real, in the sense that they're interested. I'm not going to sit here and pretend I don't know my own market. But interest is a two-way street, and I've got three kids who sleep in this time zone. Jack London isn't just where I live. It's where I'm from. That counts for something.\n\nThe trade stuff, though — that's the part that gets under my skin a little. Kevin Clark's a good kid, and Giancarlo's got real tools. But if they think one trade tells you what I'm going to do, they're reading tea leaves. I've been in this game long enough to know a lineup on paper isn't a lineup on the field. And I've been in this clubhouse long enough to know what it's worth.\n\nI'm not going to make a decision off a rumor mill. I'm going to make it off what's real. And what's real is I've got one more good year in this body, maybe two, and I want to spend it somewhere that feels like home."
+  },
+  {
+   "createdAt": "2026-11-25T02:18:13.154Z",
+   "type": "reflection",
+   "customId": "cp-POP-00003-c117-work-tue",
+   "content": "The Rockies. Yeah. I've been sitting with that one since the ink dried.\n\nLook, I know how it reads from the outside. Oakland's been home for a decade, the Angels made the push everyone expected, and then Colorado comes in and steals the whole thing with a one-year deal that doesn't even beat what I made last year. I get why people are scratching their heads.\n\nBut here's the thing nobody in the comments section is thinking about: I'm thirty-four, I've got three kids, and I've got one more chance to do something that matters on my own terms. Colorado's got a young core that's hungry, a park that fits my swing, and they didn't try to sell me on some five-year rebuild or a legacy pitch. They just said: come play first base, hit the ball hard, and let's see what happens.\n\nOne year. That's the honest number. Because I don't know how many more I've got in me, and neither do they. That's the deal we both signed.\n\nThe A's... yeah. It stings a little. But I've been around long enough to know that loyalty in this game runs one way — toward the next at-bat."
+  },
+  {
+   "createdAt": "2026-11-25T19:16:21.310Z",
+   "type": "reflection",
+   "customId": "cp-POP-00003-c117-PRESS-wed-fplbmc",
+   "content": "One year says I'm not done yet, and it says I didn't want to pretend I knew what next winter looks like. The money being the same as last year — that was never the point. I've got three kids who know this city as home, and a program in East Oakland that's about to start its sixth summer. Colorado gave me a place to play at the level I expect from myself, and I'm going to give them everything I've got for 2042. But I'm not going to stand here and tell you I've closed the book on Oakland. That door doesn't lock from my side. It just doesn't."
+  },
+  {
+   "createdAt": "2026-11-27T02:18:12.629Z",
+   "type": "reflection",
+   "customId": "cp-POP-00003-c117-work-thu",
+   "content": "Yeah. I saw the feed. Hard not to, with the phone blowing up the way it is.\n\nHere's what I'll say about the Angels thing — it's real, in the sense that they're interested. I'm not going to sit here and pretend I don't know my own market. But interest is a two-way street, and I've got three kids who sleep in this time zone. Anaheim's close enough to home that it would've made sense on paper. But paper doesn't tell you what a clubhouse feels like on a Tuesday in August.\n\nThe Rockies — yeah. I've been sitting with that one since the ink dried.\n\nLook, I know how it reads from the outside. Oakland's been home for a decade, the Angels made the push everyone expected, and then Colorado comes in and steals the whole thing with a one-year deal that doesn't even beat what I made last year. I get the questions. Why leave a place that knows you for a place that doesn't? Why take less than the market says you're worth?\n\nOne year says I'm not done yet, and it says I didn't want to pretend I knew what next winter looks like. The money being the same as last year — that was never the point. I've got three kids who know this city as home, and a program in East Oakland that's about to start its sixth summer. Colorado gave me a place to play, a real chance to compete, and a front office that didn't try to sell me on a vision. They just said, *come play*. That's worth something at this stage.\n\nThe A's — that's the one that sits heavy"
+  },
+  {
+   "createdAt": "2026-11-28T15:15:26.980Z",
+   "type": "reflection",
+   "customId": "cp-POP-00003-c117-PRESS-sat-oppeom",
+   "content": "*leans back in the chair, looks out at the bay for a second before answering*\n\nYeah, I saw it. The feed's been buzzing since the ink dried.\n\nAt the table, with the kids finishing cereal and my wife trying to read my face before I said anything—what I said out loud was: \"The house stays. That's not up for debate.\" And I meant it. Jack London is home. The kids go to school here. The Little Leaguers in East Oakland need me here in the off-season, not just on a screen.\n\nWhat I left unsaid was harder. I didn't tell them that I don't know how to be a father from a thousand miles away during the season. I didn't tell them that the quiet in that kitchen felt heavier than any ninth inning I've ever played. I didn't tell them that I'm thirty-three and I signed a one-year deal with a team I've never worn a uniform for, and that for the first time in my life, I'm not sure the math works out.\n\nI just said the house stays. Because it does. And I'll figure out the rest."
+  }
+ ],
+ "readError": null
+}

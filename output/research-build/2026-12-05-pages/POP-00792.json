@@ -1,0 +1,119 @@
+{
+ "popid": "POP-00792",
+ "name": "Bobby Chen-Ramirez",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Health Center Project Director",
+  "Neighborhood": "Jack London",
+  "OrginCity": "Oakland",
+  "BirthYear": "1989",
+  "ageAt2042": 53,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "2",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00097",
+  "employerName": "Temescal Community Health Center",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 17 entries | ? → ? | Dominant:Civic Perception,Money,Neighborhood | Archetype:Striver | Mods:driven,outgoing,warm,a real fan | AsOf:c114]\nY3C4 — [Sports] the chatter at the corner store turns to the A's recent win and the Oaks' pre-season frustrations\nY3C5 — [Neighborhood] grabbed coffee from the cart outside Kaiser Permanente Oakland before the morning rush hit\nY3C5 — [Personal] heard a kid explain something to a parent with total authority and grinned\nY3C5 — [Personal] remembered a teacher who'd said one thing that stuck\nY3C6 — [Sports] framed an old ticket stub that had finally earned its frame\nY3C6 — [Daily] moved money between two accounts to cover a bill without anyone noticing\nY3C6 — [Daily] drove the church van for the senior trip and listened to three hours of unfiltered neighborhood gossip\nY3C6 — [Neighborhood] walked through the alleyways behind Telegraph to avoid the weekend crowd\nY3C6 — [Casino] the slip came back empty\nY3C7 — [CivicRole-Up-L] Neighbors in Temescal threw a surprise block celebration for no reason at all, and the whole street turned out.\nY3C7 — [Daily] organized the clothing drive donations and recognized a coat they had donated two years ago\nY3C7 — [Media] saved the Tribune clipping with their neighborhood in it — the good one near a small gallery\nY3C8 — [Daily-Composure-Down-S] did rent math on the back of an envelope and sat back hard\nY3C8 — [Neighborhood-Composure-Up-S] dodged the running groups circling the lake and found a quiet bench near the pergola\nY3C8 — [Sports-Fandom-Up-S] wore the green-and-gold cap to the corner store and got three nods for it near a late-night counter\nY3C8 — [Neighborhood-Outabout-Up-S] a moving van blocks the bike lane as another new resident unboxes in Jack London\nY3C9 — [CivicRole-Up-L] Every storefront on the Jack London corridor had a hiring sign this week, and the merchants walked them the whole length to prove it.\nY3C9 — [Civic Perception-Openness-Up-S] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence near a late-night counter\nY3C10 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit\nY3C10 — [TrustGuarded] had it out with Warren Ashford, and it did not settle\nY3C12 — [Civic-Drive-Up-S] managed stakeholder expectations on project timelines\nY3C12 — [CivicRole-Up-M] A Jack London barbershop went quiet when they walked in, then broke into applause.\nY3C12 — [Personal-Composure-Up-S] found a quiet minute at a late-night counter and the quiet satisfaction of finding a favorite song on the jukebox\nY3C12 — [Daily-Composure-Up-S] closed their eyes during the choir solo and actually felt the tension leave their shoulders\nY3C13 — [CivicRole-Up-M] A new restaurant in Jack London held its soft opening and seated them at the family table.\nY3C13 — [PrevEvening-Outabout-Up-S] stood by the bar at a late-night counter, nodding along to the DJ’s set\nY3C13 — [Personal-Composure-Up-S] realized they're becoming more like an older relative — and didn't mind near a late-night counter\nY3C13 — [Personal-Drive-Down-S] looked at the list of things to fix around the house and added to it\nY3C13 — [Daily-Composure-Up-S] woke up at 5 AM just to have thirty minutes of total silence before the house woke up\nY3C14 — [Personal-Composure-Down-S] reflected on the cost of public service\nY3C14 — [Civic Perception-Openness-Up-S] attended a community feedback session for the Fruitvale Transit Hub Phase II and actually felt heard\nY3C14 — [Sports-Fandom-Down-S] watched the bar go quiet before the finish and settle the tab early\nY3C14 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit\nY3C14 — [Civic Perception-Openness-Down-S] walked past the renderings for the Temescal Community Health Center and decided it would never look like that\nY3C14 — [Neighborhood-Openness-Up-M] asked Patrice Rao how they would handle it, and listened"
+ },
+ "page": [
+  {
+   "createdAt": "2026-06-22T12:30:15.693Z",
+   "type": "reflection",
+   "customId": "cp-POP-00792-c99-morning",
+   "content": "The alarm went off too early again—still not used to these summer light mornings. Need to call Mom back today, she left a voicemail last night and I keep putting it off. That new coffee place on Telegraph opens today, might swing by before work, see if Danny’s around. Something about the city lately—people actually fixing potholes, planting trees—feels like we’re trying, you know? But my knee’s stiff from yesterday’s walk; gotta stretch or it’ll nag me all day."
+  },
+  {
+   "createdAt": "2026-07-23T00:54:30.959Z",
+   "type": "reflection",
+   "customId": "cp-POP-00792-c103-evening",
+   "content": "Honestly? I don't know if I trust Paulson's long game—feels like he's playing chess while the rest of us are just trying to enjoy a ballgame. Trading Richards stung, but now watching these kids he brought up play...damn if they don't have fire. Makes me think about the health center—sometimes you tear down good things to build something better, and people hate you for it until they don't. Still, part of me misses the old faces. Baseball shouldn't feel like a spreadsheet."
+  },
+  {
+   "createdAt": "2026-07-30T18:15:52.334Z",
+   "type": "reflection",
+   "customId": "cp-POP-00792-c102-PRESS",
+   "content": "You want to know about the health center dig? Hell yes, something’s off. I walk past that site twice a day—supposed to be underground parking and storage, right? Except last Thursday, I saw them hauling out these sealed industrial containers at 3 AM. Not rebar, not concrete—these were the kind of locked crates you see shipping lab equipment. And the security? Two guys in unmarked polos with earpieces, not our usual crew. \n\nLook, I’ve run enough construction projects to know when the timeline’s bullshit. That excavation’s moving too fast for the permits they’ve got posted. You want to check something? Follow the dump trucks—they’re taking soil samples every other load like they’re testing for more than bedrock.\n\nBut Carmen? Keep my name out of it. I still need to work with these people. Just… watch who’s signing off on their concrete deliveries. That’s\n\n---\n\n*Setting down his coffee cup with a little too much force, the ceramic clattering against the saucer*\n\nYou want to know about the health center dig? Hell yes, something’s off. I walk past that site twice a day—supposed to be underground parking and storage, right? Except last Thursday, I saw them hauling out these sealed industrial containers at 3 AM. Not rebar, not concrete—these were the kind of locked crates you see shipping lab equipment in. Made a joke to the foreman about midnight archaeology—guy froze like I'd caught him with his hand in the till.\n\n*Leaning in, voice dropping but still intense*\n\nThen there's the permits. I've built enough projects to know when the paperwork's thicker than it should be. Every time I ask the city for updates, it's like pulling teeth. You know what else? Three different subcontractors listed on the manifests, but only one crew ever shows up. And that"
+  },
+  {
+   "createdAt": "2026-08-23T12:30:19.909Z",
+   "type": "reflection",
+   "customId": "cp-POP-00792-c104-morning",
+   "content": "Danny... he’s a good kid, but there’s a distance there now. Maybe it’s the fame, maybe it’s me—I don’t know. I used to see him at the coffee shop, shooting the breeze, but now it’s like he’s always in motion, always somewhere else. Part of me wonders if we’re just too different these days—him with his spotlight, me in the trenches of this health center. Still, I hope he knows I’m proud of him, even if I don’t say it enough."
+  },
+  {
+   "createdAt": "2026-09-25T01:18:15.820Z",
+   "type": "reflection",
+   "customId": "cp-POP-00792-c108-work",
+   "content": "The drywall crew starts tomorrow, and I keep running the fire-stop details in my head—did we double-check the penetrations at the second-floor nurse station? That new inspector’s sharp, won’t let a single gap slide, and he’s right not to. The pharmacist down the block—Mr. Vang—asked again if we’ll still hit October. Told him the steel didn’t lie yet. Funny how the neighbors watch that crane like it’s their own kid’s growth chart."
+  },
+  {
+   "createdAt": "2026-10-02T01:18:19.634Z",
+   "type": "reflection",
+   "customId": "cp-POP-00792-c109-work",
+   "content": "The pharmacist’s kid taped a crayon drawing of our building to the bulletin board yesterday. Not the rendering—the actual steel skeleton. That’s the kind of sign-off no permit office gives you.  \n\nStill, three people asked me today when we’re really opening. As if concrete and steel aren’t real enough. Maybe it’s the plywood around the sidewalk that does it—makes the whole thing feel temporary, even with the signage up.  \n\nOSHPD signed off on the seismic, but I keep running the calculations in my head at stoplights. You don’t get do-overs with foundation work.  \n\nThat kid’s drawing’s still there. Taped right over the conduit diagrams. Progress."
+  },
+  {
+   "createdAt": "2026-10-09T01:18:32.224Z",
+   "type": "reflection",
+   "customId": "cp-POP-00792-c110-work",
+   "content": "The crane’s shadows stretched long today, and I caught myself staring up at it like it was some kind of cathedral spire. Funny how steel and concrete feel alive when they’re rising. Still, I keep thinking about that pharmacist’s bulletin board—how it’s become the neighborhood’s pulse, more than any of my spreadsheets. People ask when the doors will open, and I tell them soon, but “soon” feels heavy when you’re the one holding the keys. Sometimes I wonder if they’ll remember the crane or just the care it made room for."
+  },
+  {
+   "createdAt": "2026-10-16T01:18:14.431Z",
+   "type": "reflection",
+   "customId": "cp-POP-00792-c111-work",
+   "content": "Conduit runs up in the pharmacy today. That's a good day, when the bones start showing.\n\nGot the intake flow chart pinned next to my desk, red marks where we still got hiccups. Number one problem is still the front desk check-in line if we don't get that second intake window in. That's a real fix, not a feel-good fix.\n\nThe last change order denial saved us a pile of money, but that's not what I'm thinking about. I'm thinking about the crew packing up at 4:30, and how they still wave when they leave. That's the part you can't put in a report.\n\nTomorrow's about the plumbing tie-in and hoping the city inspector's in a decent mood. One day at a time, one inspection, one punch list. That's how you open a door."
+  },
+  {
+   "createdAt": "2026-10-23T01:18:14.365Z",
+   "type": "reflection",
+   "customId": "cp-POP-00792-c112-work",
+   "content": "The inspection list is clean again, which means I can sleep. But I keep coming back to that audit report — first cycle, D7 office, public portal. Numbers are the only thing that don't lie to you, but they don't tell you if Mrs. Okafor can actually get her blood pressure checked without taking two buses. We built the damn building, that part's done. Now we've got to prove it works, every quarter, on paper, in public. That's the job now. Fine. I'd rather be accountable than comfortable."
+  },
+  {
+   "createdAt": "2026-10-24T14:15:51.168Z",
+   "type": "reflection",
+   "customId": "cp-POP-00792-c112-PRESS",
+   "content": "To be honest, Omar Amici's perspective on neighborhood change isn't something I've directly heard, but I can relate to the feeling. Seeing a moving van block the bike lane as another new resident unboxes in Jack London makes me wonder if we're losing the neighborhood I know. I've been so focused on getting our health center up and running, making sure Mrs. Okafor can get her blood pressure checked without taking two buses. But when I see the crane's shadows stretching long over our building, it's a reminder that change is all around us. I'm not sure what Omar Amici thinks, but I know I've got to keep my eyes on the prize - making sure our community benefits from all this development."
+  },
+  {
+   "createdAt": "2026-10-26T18:33:07.925Z",
+   "type": "reflection",
+   "customId": "cp-POP-00792-c113-PRESS",
+   "content": "Look, I’m a health center guy, not a business guy. But when I see Gridiron Analytics adding jobs and Calderon-Nishi building, I think: more people need care. That’s what makes the health center the pressure gauge — every new hire is someone who might walk through our doors. It creates accountability because we have to be ready. We can’t just put up a building and hope. We have to make sure that when those workers and their families need us, we’re there, without them having to take two buses to get it. That’s the answer I want.\n\n---\n\nLook, I run a health center project, not a spreadsheet. But I walk that block every day, and I see the same thing you're describing — the numbers on the wall don't mean a damn thing if Mrs. Okafor still can't get her blood pressure checked without taking two buses. What creates accountability for me is simple: I've got 14 employees on my roster, and every one of them lives in this neighborhood. When I see hiring signs in every storefront on the Jack London corridor, I want to know who's actually getting those jobs — is it the kid who grew up here, or is it somebody who commutes in from the hills? That's the story. That's what I want answered. Because if growth just means the ledger gets fatter while the sidewalk stays the same, then we're building a ghost town with good accounting."
+  },
+  {
+   "createdAt": "2026-10-30T01:18:13.916Z",
+   "type": "reflection",
+   "customId": "cp-POP-00792-c113-work",
+   "content": "The audit went out clean, and I should feel done, but there's a knot in my chest I can't shake. Numbers don't lie, but they don't tell me if Mrs. Okafor can get her blood pressure checked without taking two buses to get here. We built this thing right, every inspection passed, but the service hours still don't match the need on the ground. I keep thinking about that change order denial — $1.2 million saved, but a dollar in the fund doesn't open a door after 5 p.m. Another cycle in ninety days, and I'll be back here, staring at the same gap between what we built and who still can't reach it."
+  },
+  {
+   "createdAt": "2026-11-06T02:18:12.379Z",
+   "type": "reflection",
+   "customId": "cp-POP-00792-c114-work-thu",
+   "content": "The quarterly numbers posted today, and they hold. Sixty-two percent of the visits are from the two zip codes we circled on the map back in the pre-construction meetings — that's the part that keeps me honest. I don't need the audit to tell me the building is sound; the walls don't move. But I need it to tell me Mrs. Okafor isn't taking two buses anymore, and it does. Tomorrow I start pulling the list for cycle two, same questions, same columns. The work is just keeping the door open long enough for the numbers to stop mattering."
+  },
+  {
+   "createdAt": "2026-11-13T02:18:11.261Z",
+   "type": "reflection",
+   "customId": "cp-POP-00792-c115-work-thu",
+   "content": "Q2 audit went out clean, filed on schedule, and the merchant-clinic walkthrough is now a standing thing. That should feel like a win. But I keep thinking about those service hours and whether they line up with the people we actually built for. The paperwork passes, the inspections pass, but I don't get to see Mrs. Okafor's face when she finds out if she can get here without two buses. We institutionalized the process, and that's real, but it's not the same as knowing the door opens when someone needs it. I'll send the Q3 reminder to my own calendar tonight, but I won't lie to myself — that knot in my chest isn't going anywhere until the hours match the need."
+  },
+  {
+   "createdAt": "2026-12-05T15:15:56.340Z",
+   "type": "reflection",
+   "customId": "cp-POP-00792-c118-PRESS-sat-fchakb",
+   "content": "Ines, I appreciate you asking. Straight answer: the door opens when the shift ends and the last patient is seen — that’s the policy, but I know that’s not what you’re really asking. You’re asking about the hours we post on the front glass, the ones that say 8 a.m. to 8 p.m., and whether that’s true for the people who work nights and need us at 6 a.m. or 10 p.m.\n\nHere’s the honest part: the Temescal center is still in pre-construction. The building isn’t up yet, so I can’t tell you from experience what the late shift will see when they walk up. What I *can* tell you is this — we’ve been having the conversation with the community health board, with the merchants, with the folks who live in the apartments behind the site. They told us loud and clear: don’t build a nine-to-five clinic and call it access. So we’re designing the staffing model around the actual work schedules in this neighborhood, not the other way around.\n\nBy the time we open, I want to be able to tell Mrs. Okafor — who works the overnight at the port and has been waiting for this center for years — that her shift ends at 6 a.m. and the door opens at 6:01. That’s the standard I’m holding us to. If I can’t say that, then I haven’t done my job."
+  }
+ ],
+ "readError": null
+}

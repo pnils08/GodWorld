@@ -1,0 +1,2842 @@
+[
+ {
+  "popid": "POP-00003",
+  "name": "Mark Aitken",
+  "tier": "1",
+  "status": "Active",
+  "pageDocs": 19,
+  "readError": null,
+  "row": {
+   "RoleType": "First Baseman, Colorado Rockies",
+   "Neighborhood": "Piedmont Ave",
+   "OrginCity": "California",
+   "BirthYear": "2008",
+   "ageAt2042": 34,
+   "Gender": "male",
+   "MaritalStatus": "married",
+   "SpouseId": null,
+   "spouseName": null,
+   "NumChildren": "3",
+   "ChildrenIds": [],
+   "childrenNames": [],
+   "ParentIds": [],
+   "parentNames": [],
+   "EmployerBizId": "BIZ-00005",
+   "employerName": "Oakland Athletics",
+   "CitizenBio": "Son of a former mayor; won a national spelling bee and studied mechanical engineering at Cal Poly before the A's took him in the fourth round in 2026. Played eleven seasons in Oakland, coming up at third base before settling at first: Rookie of the Year, three Gold Gloves and the 2037 Playoff MVP. Homered in the Game 5 clincher of the 2041 World Series. Quiet, exact and systems-minded; talks in ledgers and receipts and takes young players under his wing. Sits in on council and planning hearings with a notebook but never testifies. Runs Aitken Little Leaguers, free baseball for East Oakland kids. Left for Colorado on a one-year deal in C117 and kept the family home in Oakland."
+  },
+  "hits": [
+   {
+    "src": "page",
+    "when": "2026-10-23",
+    "kind": "children",
+    "text": "As a player rep and community liaison, I've worked closely with the kids and their families, and it's rewarding to see the difference it's making in their lives."
+   },
+   {
+    "src": "page",
+    "when": "2026-10-23",
+    "kind": "work",
+    "text": "As a player rep and community liaison, I've worked closely with the kids and their families, and it's rewarding to see the difference it's making in their lives."
+   },
+   {
+    "src": "page",
+    "when": "2026-11-20",
+    "kind": "origin",
+    "text": "It's where I'm from."
+   },
+   {
+    "src": "page",
+    "when": "2026-11-28",
+    "kind": "spouse",
+    "text": "At the table, with the kids finishing cereal and my wife trying to read my face before I said anything—what I said out loud was: \"The house stays."
+   },
+   {
+    "src": "page",
+    "when": "2026-11-28",
+    "kind": "children",
+    "text": "At the table, with the kids finishing cereal and my wife trying to read my face before I said anything—what I said out loud was: \"The house stays."
+   },
+   {
+    "src": "page",
+    "when": "2026-11-28",
+    "kind": "children",
+    "text": "The kids go to school here."
+   },
+   {
+    "src": "lifeHistory",
+    "kind": "origin",
+    "text": "Y3C14 — [Relocation-Drive-Up-M] moved from Jack London to Piedmont Ave — moving up from Jack London — sold up and bought in Piedmont Ave"
+   }
+  ]
+ },
+ {
+  "popid": "POP-00022",
+  "name": "Danny Horn",
+  "tier": "1",
+  "status": "Active",
+  "pageDocs": 6,
+  "readError": null,
+  "row": {
+   "RoleType": "Center Fielder, Oakland A's - Best player in the MLB",
+   "Neighborhood": "Temescal",
+   "OrginCity": "New Jersey",
+   "BirthYear": "2011",
+   "ageAt2042": 31,
+   "Gender": "male",
+   "MaritalStatus": "married",
+   "SpouseId": null,
+   "spouseName": null,
+   "NumChildren": "2",
+   "ChildrenIds": [],
+   "childrenNames": [],
+   "ParentIds": [],
+   "parentNames": [],
+   "EmployerBizId": "BIZ-00005",
+   "employerName": "Oakland Athletics",
+   "CitizenBio": "Drafted in the fourth round in 2029, broke in with Minnesota in 2033 and has played center field for the A's since 2035. Broke out in 2039 with 43 home runs, 13 triples and a .322 average. Said in C73 that he was the best player in baseball, then backed it up in 2041: MVP, batting title, home run crown and Hank Aaron Award on a 56-homer, 80-steal season. Four-time All-Star with two World Series rings, under contract through 2044. Started a wiffle ball tournament in West Oakland in C79 to celebrate the Stabilization Fund, moved it to Temescal in C80, and is bringing it back in Dimond for its second year."
+  },
+  "hits": [
+   {
+    "src": "page",
+    "when": "2026-08-01",
+    "kind": "children",
+    "text": "Then there’s the kids—mine and the ones on the block."
+   },
+   {
+    "src": "lifeHistory",
+    "kind": "children",
+    "text": "Y3C6 — [Sports] stayed late signing for the kids by the player lot after the win"
+   }
+  ]
+ },
+ {
+  "popid": "POP-00037",
+  "name": "Brenda Okoro",
+  "tier": "1",
+  "status": "Active",
+  "pageDocs": 5,
+  "readError": null,
+  "row": {
+   "RoleType": "Deputy Mayor (Community Affairs)",
+   "Neighborhood": "Piedmont Ave",
+   "OrginCity": "Oakland",
+   "BirthYear": "1987",
+   "ageAt2042": 55,
+   "Gender": "female",
+   "MaritalStatus": "married",
+   "SpouseId": "POP-01034 Howard Perez",
+   "spouseName": "Howard Perez",
+   "NumChildren": "4",
+   "ChildrenIds": [],
+   "childrenNames": [],
+   "ParentIds": [],
+   "parentNames": [],
+   "EmployerBizId": "BIZ-00017",
+   "employerName": "City of Oakland",
+   "CitizenBio": null
+  },
+  "hits": [
+   {
+    "src": "page",
+    "when": "2026-08-01",
+    "kind": "children",
+    "text": "But walk with me to the vocational center on 14th Street—see the kids from McClymonds High welding actual pipes, not just filling out job apps."
+   },
+   {
+    "src": "lifeHistory",
+    "kind": "origin",
+    "text": "Y3C12 — [Relocation-Composure-Up-M] moved from Rockridge to Piedmont Ave — leaving Rockridge for a better fit"
+   }
+  ]
+ },
+ {
+  "popid": "POP-00170",
+  "name": "Melton Neilon",
+  "tier": "1",
+  "status": "Active",
+  "pageDocs": 15,
+  "readError": null,
+  "row": {
+   "RoleType": "Sourdough Baker",
+   "Neighborhood": "Temescal",
+   "OrginCity": "Oakland",
+   "BirthYear": "1997",
+   "ageAt2042": 45,
+   "Gender": "male",
+   "MaritalStatus": "married",
+   "SpouseId": null,
+   "spouseName": null,
+   "NumChildren": "1",
+   "ChildrenIds": [],
+   "childrenNames": [],
+   "ParentIds": [],
+   "parentNames": [],
+   "EmployerBizId": "BIZ-00107",
+   "employerName": "Da Dough",
+   "CitizenBio": "A regular voice in the Tribune from C107 to C114, usually quoted with flour on his forearms. Sells sourdough at a farmers market table and talks most about keeping his starter alive and his regulars' favorite loaves. Pressed for answers on who is accountable for the Fruitvale Transit Hub Phase II in C108 and C109. Follows the Oaks closely but leaves the stats to others."
+  },
+  "hits": [
+   {
+    "src": "page",
+    "when": "2026-11-26",
+    "kind": "origin",
+    "text": "I grew up with the green and gold."
+   },
+   {
+    "src": "page",
+    "when": "2026-11-26",
+    "kind": "parents",
+    "text": "My dad had season tickets back when they were still at the Coliseum, and I've bled these colors my whole life."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00504",
+  "name": "Warren Ashford",
+  "tier": "1",
+  "status": "Active",
+  "pageDocs": 11,
+  "readError": null,
+  "row": {
+   "RoleType": "City Council District 7",
+   "Neighborhood": "Rockridge",
+   "OrginCity": "Oakland",
+   "BirthYear": "1984",
+   "ageAt2042": 58,
+   "Gender": "male",
+   "MaritalStatus": "married",
+   "SpouseId": null,
+   "spouseName": null,
+   "NumChildren": "4",
+   "ChildrenIds": [],
+   "childrenNames": [],
+   "ParentIds": [],
+   "parentNames": [],
+   "EmployerBizId": "BIZ-00017",
+   "employerName": "City of Oakland",
+   "CitizenBio": "A commercial real estate attorney appointed to the council in C75, who became the CRC's floor spokesperson and later its caucus chair. Voted against the Stabilization Fund in C78, calling it \"a $28 million blank check,\" and against the Temescal Health Center in his own district in C80, OARI in C82 and the Baylight bond in C83. Crossed the CRC bloc to back the Fruitvale Transit Hub in C86, then pressed for a hard cost cap and quarterly audits. Built the council's quarterly TIF oversight framework and made fiscal audits his signature, but his approval fell to 51 by C102, the steepest drop on the council."
+  },
+  "hits": [
+   {
+    "src": "page",
+    "when": "2026-07-01",
+    "kind": "children",
+    "text": "Kids playing stickball in the street after school, same as my grandkids would’ve if they’d grown up here."
+   },
+   {
+    "src": "page",
+    "when": "2026-11-20",
+    "kind": "work",
+    "text": "That's not my job."
+   },
+   {
+    "src": "page",
+    "when": "2026-11-20",
+    "kind": "work",
+    "text": "My job is to make sure the money we spend produces measurable outcomes."
+   },
+   {
+    "src": "page",
+    "when": "2026-12-02",
+    "kind": "work",
+    "text": "But nobody in my office is sitting on their hands waiting for a dashboard to tell us what to do."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00533",
+  "name": "Travis Coles",
+  "tier": "1",
+  "status": "Active",
+  "pageDocs": 12,
+  "readError": null,
+  "row": {
+   "RoleType": "Starting Pitcher, Oakland A's",
+   "Neighborhood": "Downtown",
+   "OrginCity": "South Carolina",
+   "BirthYear": "2020",
+   "ageAt2042": 22,
+   "Gender": "male",
+   "MaritalStatus": "single",
+   "SpouseId": null,
+   "spouseName": null,
+   "NumChildren": "0",
+   "ChildrenIds": [],
+   "childrenNames": [],
+   "ParentIds": [],
+   "parentNames": [],
+   "EmployerBizId": "BIZ-00005",
+   "employerName": "Oakland Athletics",
+   "CitizenBio": "An only child raised in the Lowcountry by a greenskeeper father and a labor-and-delivery nurse mother, he was a scratch golfer by 15 and pitched the final of the 2031 Little League World Series at 12, which his team won. Finished high school a year early, spent one season at Spartanburg Methodist and went to Washington in the first round of the 2037 draft. Lost fifteen games as a rookie for a bad Nationals team, then made the 2040 All-Star team with a 2.05 ERA before the A's traded for him that November. Oakland fans first mourned the prospects he cost, until he threw a one-hit, 14-strikeout complete game in his A's debut. In 2041 he started the All-Star Game, led the majors with 254 strikeouts, won the Cy Young, finished second in MVP voting and won a World Series. Throws a 98 mph four-seamer with a curve, slider, splitter and cutter, works fast and says almost nothing. Still plays golf on off days, alone and early, and says \"Golf taught me the target never moves. Baseball taught me it does. I wanted the one that moves.\""
+  },
+  "hits": [
+   {
+    "src": "page",
+    "when": "2026-09-23",
+    "kind": "work",
+    "text": "Just gotta keep doing my job."
+   },
+   {
+    "src": "page",
+    "when": "2026-10-14",
+    "kind": "work",
+    "text": "The boys battled back, but my job is to keep us ahead, not tied."
+   }
+  ]
+ },
+ {
+  "popid": "POP-01210",
+  "name": "Tamsin Pruitt",
+  "tier": "1",
+  "status": "Active",
+  "pageDocs": 37,
+  "readError": null,
+  "row": {
+   "RoleType": "Journalist, Lives",
+   "Neighborhood": "Fruitvale",
+   "OrginCity": "",
+   "BirthYear": "1994",
+   "ageAt2042": 48,
+   "Gender": "female",
+   "MaritalStatus": "married",
+   "SpouseId": null,
+   "spouseName": null,
+   "NumChildren": "3",
+   "ChildrenIds": [],
+   "childrenNames": [],
+   "ParentIds": [],
+   "parentNames": [],
+   "EmployerBizId": "BIZ-00018",
+   "employerName": "Bay Tribune",
+   "CitizenBio": "Writes the Bay Tribune's Lives page for the Culture desk since C113, logging the city's moves, births, marriages, graduations, promotions and UNDOCKED book results. Sets each person against their earlier record and past Tribune mentions, and names it when the record conflicts. Won't guess past what the record says, and ends each entry where the record does."
+  },
+  "hits": [
+   {
+    "src": "page",
+    "when": "2026-10-26",
+    "kind": "age",
+    "text": "Alicia Hernandez retired from her work as a coffee roaster in Uptown this cycle."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00033",
+  "name": "John Ellis",
+  "tier": "2",
+  "status": "Active",
+  "pageDocs": 4,
+  "readError": null,
+  "row": {
+   "RoleType": "Starting Pitcher, Oakland A's",
+   "Neighborhood": "Laurel",
+   "OrginCity": "New York",
+   "BirthYear": "2016",
+   "ageAt2042": 26,
+   "Gender": "male",
+   "MaritalStatus": "single",
+   "SpouseId": null,
+   "spouseName": null,
+   "NumChildren": "0",
+   "ChildrenIds": [],
+   "childrenNames": [],
+   "ParentIds": [],
+   "parentNames": [],
+   "EmployerBizId": "BIZ-00005",
+   "employerName": "Oakland Athletics",
+   "CitizenBio": "Born 2017. Starting pitcher, Oakland Athletics. Youngest arm on the staff at 24. $780K contract — pre-arbitration. Part of the next-generation rotation alongside Travis Coles. Still developing but on the roster. Lives in Laurel."
+  },
+  "hits": [
+   {
+    "src": "page",
+    "when": "2026-08-04",
+    "kind": "children",
+    "text": "The A’s do clinics there sometimes, and the kids show up in droves—same place where the dugout roof leaks when it rains."
+   },
+   {
+    "src": "page",
+    "when": "2026-10-07",
+    "kind": "work",
+    "text": "I'm just trying to keep doing my job, pitch by pitch, and trust these guys behind me to keep making plays."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00044",
+  "name": "Elliott Crane",
+  "tier": "2",
+  "status": "Active",
+  "pageDocs": 6,
+  "readError": null,
+  "row": {
+   "RoleType": "City Council District 6",
+   "Neighborhood": "Uptown",
+   "OrginCity": "Oakland",
+   "BirthYear": "1981",
+   "ageAt2042": 61,
+   "Gender": "male",
+   "MaritalStatus": "married",
+   "SpouseId": null,
+   "spouseName": null,
+   "NumChildren": "0",
+   "ChildrenIds": [],
+   "childrenNames": [],
+   "ParentIds": [],
+   "parentNames": [],
+   "EmployerBizId": "BIZ-00017",
+   "employerName": "City of Oakland",
+   "CitizenBio": null
+  },
+  "hits": [
+   {
+    "src": "page",
+    "when": "2026-11-26",
+    "kind": "work",
+    "text": "I want the actual receipts — the draws against the bond, the change orders, the inspection sign-offs — and I want them in a format my office and the public can review, not buried in a PDF attachment nobody can open."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00143",
+  "name": "Clarissa Dane",
+  "tier": "2",
+  "status": "Active",
+  "pageDocs": 21,
+  "readError": null,
+  "row": {
+   "RoleType": "DISTRICT ATTORNEY",
+   "Neighborhood": "West Oakland",
+   "OrginCity": "Oakland",
+   "BirthYear": "1995",
+   "ageAt2042": 47,
+   "Gender": "female",
+   "MaritalStatus": "married",
+   "SpouseId": null,
+   "spouseName": null,
+   "NumChildren": "0",
+   "ChildrenIds": [],
+   "childrenNames": [],
+   "ParentIds": [],
+   "parentNames": [],
+   "EmployerBizId": "BIZ-00022",
+   "employerName": "Alameda County Courts",
+   "CitizenBio": null
+  },
+  "hits": [
+   {
+    "src": "page",
+    "when": "2026-08-21",
+    "kind": "parents",
+    "text": "That smell from next door, carne asada and lime, so much like my abuela’s patio it made my throat tight."
+   },
+   {
+    "src": "page",
+    "when": "2026-09-01",
+    "kind": "work",
+    "text": "I'm trying to stay focused on doing what's right for Fruitvale, regardless of what others might be saying. --- I feel like there's a lot of uncertainty in the air, and as a District Attorney, it's my job to stay on top of things and try to make sense of it all, but sometimes it feels like the more I learn, the more questions I have."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00505",
+  "name": "Nina Chen",
+  "tier": "2",
+  "status": "Active",
+  "pageDocs": 4,
+  "readError": null,
+  "row": {
+   "RoleType": "City Council District 8",
+   "Neighborhood": "Lake Merritt",
+   "OrginCity": "Oakland",
+   "BirthYear": "1989",
+   "ageAt2042": 53,
+   "Gender": "female",
+   "MaritalStatus": "divorced",
+   "SpouseId": null,
+   "spouseName": null,
+   "NumChildren": "1",
+   "ChildrenIds": [],
+   "childrenNames": [],
+   "ParentIds": [],
+   "parentNames": [],
+   "EmployerBizId": "BIZ-00017",
+   "employerName": "City of Oakland",
+   "CitizenBio": null
+  },
+  "hits": [
+   {
+    "src": "page",
+    "when": "2026-11-20",
+    "kind": "work",
+    "text": "My office has requested the cross-departmental reconciliation report three times."
+   },
+   {
+    "src": "page",
+    "when": "2026-12-04",
+    "kind": "work",
+    "text": "If staff wants to treat this as routine, they'll find my office is very good at slowing things down when the paperwork isn't there."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00528",
+  "name": "Deacon Seymour",
+  "tier": "2",
+  "status": "Active",
+  "pageDocs": 22,
+  "readError": null,
+  "row": {
+   "RoleType": "Manager, Oakland A's",
+   "Neighborhood": "Lake Merritt",
+   "OrginCity": "Oakland",
+   "BirthYear": "1996",
+   "ageAt2042": 46,
+   "Gender": "male",
+   "MaritalStatus": "married",
+   "SpouseId": "POP-01039 Ximena Mehta",
+   "spouseName": "Ximena Mehta",
+   "NumChildren": "2",
+   "ChildrenIds": [],
+   "childrenNames": [],
+   "ParentIds": [],
+   "parentNames": [],
+   "EmployerBizId": "BIZ-00005",
+   "employerName": "Oakland Athletics",
+   "CitizenBio": null
+  },
+  "hits": [
+   {
+    "src": "page",
+    "when": "2026-07-12",
+    "kind": "children",
+    "text": "The kids are electric, sure, but electricity needs grounding, and I’m still figuring out where to hammer that stake. --- Beneath the drive, there's a quiet unease—the kind that comes with stepping into a role that’s bigger than you."
+   },
+   {
+    "src": "page",
+    "when": "2026-07-12",
+    "kind": "children",
+    "text": "The kids we brought in, they’ve got fire, but fire needs direction."
+   },
+   {
+    "src": "page",
+    "when": "2026-07-22",
+    "kind": "children",
+    "text": "The kids will be alright."
+   },
+   {
+    "src": "page",
+    "when": "2026-07-22",
+    "kind": "children",
+    "text": "The kids will be alright."
+   },
+   {
+    "src": "page",
+    "when": "2026-08-13",
+    "kind": "children",
+    "text": "I’ve been watching the kids play pickup games near the park, and it reminds me of when we first met."
+   },
+   {
+    "src": "page",
+    "when": "2026-11-16",
+    "kind": "work",
+    "text": "I got hurt at work, somebody called it in, the ambulance came, and I was admitted."
+   },
+   {
+    "src": "page",
+    "when": "2026-11-16",
+    "kind": "work",
+    "text": "If I'd lived a few blocks over, if my job didn't carry the insurance it does, if I didn't have people who knew my name and could make a call — that chain looks different."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00760",
+  "name": "Yael Bauer",
+  "tier": "2",
+  "status": "Active",
+  "pageDocs": 2,
+  "readError": null,
+  "row": {
+   "RoleType": "Senior Pastor / Faith Leader",
+   "Neighborhood": "Piedmont Ave",
+   "OrginCity": "Oakland",
+   "BirthYear": "1992",
+   "ageAt2042": 50,
+   "Gender": "female",
+   "MaritalStatus": "single",
+   "SpouseId": null,
+   "spouseName": null,
+   "NumChildren": "0",
+   "ChildrenIds": [],
+   "childrenNames": [],
+   "ParentIds": [],
+   "parentNames": [],
+   "EmployerBizId": "BIZ-00028",
+   "employerName": "West Oakland Community Center",
+   "CitizenBio": null
+  },
+  "hits": [
+   {
+    "src": "page",
+    "when": "2026-10-06",
+    "kind": "children",
+    "text": "Piedmont Ave has a way of calling you back, doesn’t it? *smiles* And I’d love to catch up with the kids—they must be growing so fast. *smiles warmly, nodding* Kaiser’s coffee sounds perfect—no rush, just us catching up. *pauses, thoughtful* And I’ll bring more stuffed animals if I have to—those kids deserve all the joy."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00794",
+  "name": "Irene Fay",
+  "tier": "2",
+  "status": "Active",
+  "pageDocs": 10,
+  "readError": null,
+  "row": {
+   "RoleType": "Barista",
+   "Neighborhood": "West Oakland",
+   "OrginCity": "Oakland",
+   "BirthYear": "2023",
+   "ageAt2042": 19,
+   "Gender": "female",
+   "MaritalStatus": "single",
+   "SpouseId": null,
+   "spouseName": null,
+   "NumChildren": "0",
+   "ChildrenIds": [],
+   "childrenNames": [],
+   "ParentIds": [],
+   "parentNames": [],
+   "EmployerBizId": "BIZ-00130",
+   "employerName": "Sunrise Cafe",
+   "CitizenBio": null
+  },
+  "hits": [
+   {
+    "src": "page",
+    "when": "2026-08-21",
+    "kind": "work",
+    "text": "It’d be good to see more clarity on that. --- I heard about the Stabilization Fund at work—some regulars were talking about how it's supposed to help small businesses, but honestly, I haven't noticed much change around here yet."
+   },
+   {
+    "src": "page",
+    "when": "2026-09-07",
+    "kind": "work",
+    "text": "As a barista, I mostly just focus on my job and don't really get involved in that kind of thing."
+   },
+   {
+    "src": "page",
+    "when": "2026-12-03",
+    "kind": "work",
+    "text": "I run a coffee shop on my street."
+   }
+  ]
+ },
+ {
+  "popid": "POP-01024",
+  "name": "AJ Dybantsa",
+  "tier": "2",
+  "status": "Active",
+  "pageDocs": 6,
+  "readError": null,
+  "row": {
+   "RoleType": "SF / The Oaks",
+   "Neighborhood": "KONO",
+   "OrginCity": "Memphis",
+   "BirthYear": "2024",
+   "ageAt2042": 18,
+   "Gender": "male",
+   "MaritalStatus": "single",
+   "SpouseId": null,
+   "spouseName": null,
+   "NumChildren": "0",
+   "ChildrenIds": [],
+   "childrenNames": [],
+   "ParentIds": [],
+   "parentNames": [],
+   "EmployerBizId": "BIZ-00074",
+   "employerName": "Oakland Oaks",
+   "CitizenBio": "Drafter #1 by The Oakland Oaks"
+  },
+  "hits": [
+   {
+    "src": "page",
+    "when": "2026-11-11",
+    "kind": "work",
+    "text": "That OKC night, 4-for-15, that was noise in my head I couldn't shake — but back-to-back games at 11-of-13 and 10-of-16, that's the rhythm I work for."
+   },
+   {
+    "src": "lifeHistory",
+    "kind": "children",
+    "text": "Y3C11 — [Sports-Composure-Up-M] got home to a hand-lettered sign on the door from the kids on the block"
+   }
+  ]
+ },
+ {
+  "popid": "POP-01211",
+  "name": "Ines Sorensen",
+  "tier": "2",
+  "status": "Active",
+  "pageDocs": 41,
+  "readError": null,
+  "row": {
+   "RoleType": "Journalist, Voices",
+   "Neighborhood": "Uptown",
+   "OrginCity": "",
+   "BirthYear": "2004",
+   "ageAt2042": 38,
+   "Gender": "female",
+   "MaritalStatus": "married",
+   "SpouseId": null,
+   "spouseName": null,
+   "NumChildren": "3",
+   "ChildrenIds": [],
+   "childrenNames": [],
+   "ParentIds": [],
+   "parentNames": [],
+   "EmployerBizId": "BIZ-00018",
+   "employerName": "Bay Tribune",
+   "CitizenBio": "Ex-radio call-in host and street reporter; goes to the person the day it happens and carries their own words into the Tribune's Voices page."
+  },
+  "hits": [
+   {
+    "src": "page",
+    "when": "2026-10-30",
+    "kind": "spouse",
+    "text": "I mean, I'm a huge fan, and my husband Dea"
+   },
+   {
+    "src": "page",
+    "when": "2026-11-01",
+    "kind": "spouse",
+    "text": "I mean, I'm a huge fan, and my husband De"
+   },
+   {
+    "src": "page",
+    "when": "2026-12-04",
+    "kind": "children",
+    "text": "The Adults Closest to the Kids Say It Never Reached Them."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00035",
+  "name": "Laila Cortez",
+  "tier": "3",
+  "status": "Active",
+  "pageDocs": 1,
+  "readError": null,
+  "row": {
+   "RoleType": "Chief of Staff",
+   "Neighborhood": "West Oakland",
+   "OrginCity": "Oakland",
+   "BirthYear": "1981",
+   "ageAt2042": 61,
+   "Gender": "female",
+   "MaritalStatus": "married",
+   "SpouseId": "POP-01033 Cedric Nakamura",
+   "spouseName": "Cedric Nakamura",
+   "NumChildren": "3",
+   "ChildrenIds": [],
+   "childrenNames": [],
+   "ParentIds": [],
+   "parentNames": [],
+   "EmployerBizId": "BIZ-00017",
+   "employerName": "City of Oakland",
+   "CitizenBio": "Chief of Staff to Mayor Santana. Operational gatekeeper for the Mayor's office during OARI implementation and Stabilization Fund accountability push. Stepped back from public spotlight briefly. Lives in Uptown."
+  },
+  "hits": [
+   {
+    "src": "page",
+    "when": "2026-07-17",
+    "kind": "age",
+    "text": "She retired about five years ago, and that storefront’s been three different things since."
+   },
+   {
+    "src": "lifeHistory",
+    "kind": "origin",
+    "text": "Y3C11 — [Relocation-Drive-Up-M] moved from Uptown to West Oakland — moving up from Uptown"
+   }
+  ]
+ },
+ {
+  "popid": "POP-00138",
+  "name": "Leonard Briggs",
+  "tier": "3",
+  "status": "Active",
+  "pageDocs": 2,
+  "readError": null,
+  "row": {
+   "RoleType": "DEPUTY CHIEF OF COMMUNITY ENGAGEMENT",
+   "Neighborhood": "Lake Merritt",
+   "OrginCity": "Oakland",
+   "BirthYear": "1990",
+   "ageAt2042": 52,
+   "Gender": "male",
+   "MaritalStatus": "married",
+   "SpouseId": null,
+   "spouseName": null,
+   "NumChildren": "4",
+   "ChildrenIds": [],
+   "childrenNames": [],
+   "ParentIds": [],
+   "parentNames": [],
+   "EmployerBizId": "BIZ-00024",
+   "employerName": "Oakland Police Department",
+   "CitizenBio": null
+  },
+  "hits": [
+   {
+    "src": "page",
+    "when": "2026-10-27",
+    "kind": "work",
+    "text": "My job is community engagement - that means I'm the one who has to stand in front of Eastlake residents and hear their frustration, and I do."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00194",
+  "name": "Yu Zen",
+  "tier": "3",
+  "status": "Active",
+  "pageDocs": 14,
+  "readError": null,
+  "row": {
+   "RoleType": "Commercial Insurance Broker",
+   "Neighborhood": "Rockridge",
+   "OrginCity": "",
+   "BirthYear": "1990",
+   "ageAt2042": 52,
+   "Gender": "female",
+   "MaritalStatus": "married",
+   "SpouseId": null,
+   "spouseName": null,
+   "NumChildren": "5",
+   "ChildrenIds": [],
+   "childrenNames": [],
+   "ParentIds": [],
+   "parentNames": [],
+   "EmployerBizId": "SELF_EMPLOYED",
+   "employerName": null,
+   "CitizenBio": null
+  },
+  "hits": [
+   {
+    "src": "page",
+    "when": "2026-10-19",
+    "kind": "children",
+    "text": "My family loves it; the kids are always talking about the latest artists and what's trending."
+   },
+   {
+    "src": "page",
+    "when": "2026-11-16",
+    "kind": "spouse",
+    "text": "My wife held down the house, the kids, the meals, the school runs — she always does."
+   },
+   {
+    "src": "page",
+    "when": "2026-11-16",
+    "kind": "children",
+    "text": "My wife held down the house, the kids, the meals, the school runs — she always does."
+   },
+   {
+    "src": "page",
+    "when": "2026-11-16",
+    "kind": "work",
+    "text": "At work, my team covered my accounts, my clients, the paperwork."
+   },
+   {
+    "src": "page",
+    "when": "2026-11-17",
+    "kind": "work",
+    "text": "I've been working non-stop, trying to get back on my feet after my accident, and a loss like that doesn't help."
+   },
+   {
+    "src": "page",
+    "when": "2026-11-23",
+    "kind": "spouse",
+    "text": "The nurses know my name, my wife's been here every visiting window, and the doctors have been straight with me about what recovery looks like."
+   },
+   {
+    "src": "page",
+    "when": "2026-11-23",
+    "kind": "children",
+    "text": "You asked about the path out — from my side of the bed, it's about getting strong enough to walk out on my own two feet, then getting home to my kids."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00298",
+  "name": "Luis Taz",
+  "tier": "3",
+  "status": "Active",
+  "pageDocs": 6,
+  "readError": null,
+  "row": {
+   "RoleType": "Janitor",
+   "Neighborhood": "Fruitvale",
+   "OrginCity": "",
+   "BirthYear": "1983",
+   "ageAt2042": 59,
+   "Gender": "male",
+   "MaritalStatus": "single",
+   "SpouseId": null,
+   "spouseName": null,
+   "NumChildren": "0",
+   "ChildrenIds": [],
+   "childrenNames": [],
+   "ParentIds": [],
+   "parentNames": [],
+   "EmployerBizId": "SELF_EMPLOYED",
+   "employerName": null,
+   "CitizenBio": null
+  },
+  "hits": [
+   {
+    "src": "page",
+    "when": "2026-11-02",
+    "kind": "children",
+    "text": "I'd rather see Saryan and Valencia get their shot, let the kids run, and spend that cash on a bullpen arm that don't shake in the ninth."
+   },
+   {
+    "src": "page",
+    "when": "2026-11-27",
+    "kind": "work",
+    "text": "The third A's win—yeah, I caught the replay after my shift."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00488",
+  "name": "Rupert Ochoa",
+  "tier": "3",
+  "status": "Active",
+  "pageDocs": 2,
+  "readError": null,
+  "row": {
+   "RoleType": "Mutual Aid Network Organizer",
+   "Neighborhood": "Fruitvale",
+   "OrginCity": "",
+   "BirthYear": "1972",
+   "ageAt2042": 70,
+   "Gender": "male",
+   "MaritalStatus": "divorced",
+   "SpouseId": null,
+   "spouseName": null,
+   "NumChildren": "2",
+   "ChildrenIds": [],
+   "childrenNames": [],
+   "ParentIds": [],
+   "parentNames": [],
+   "EmployerBizId": "BIZ-00028",
+   "employerName": "West Oakland Community Center",
+   "CitizenBio": null
+  },
+  "hits": [
+   {
+    "src": "page",
+    "when": "2026-10-16",
+    "kind": "children",
+    "text": "But out on the corner, the kids still call me Tío, and that's the title that actually keeps me honest."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00497",
+  "name": "Abraham Wright",
+  "tier": "3",
+  "status": "Active",
+  "pageDocs": 1,
+  "readError": null,
+  "row": {
+   "RoleType": "Tea House Owner",
+   "Neighborhood": "Chinatown",
+   "OrginCity": "",
+   "BirthYear": "1987",
+   "ageAt2042": 55,
+   "Gender": "male",
+   "MaritalStatus": "divorced",
+   "SpouseId": null,
+   "spouseName": null,
+   "NumChildren": "3",
+   "ChildrenIds": [],
+   "childrenNames": [],
+   "ParentIds": [],
+   "parentNames": [],
+   "EmployerBizId": "SELF_EMPLOYED",
+   "employerName": null,
+   "CitizenBio": null
+  },
+  "hits": [
+   {
+    "src": "page",
+    "when": "2026-11-06",
+    "kind": "children",
+    "text": "The kids were over Sunday, and the youngest kept asking why I live so far from their mom’s place."
+   },
+   {
+    "src": "lifeHistory",
+    "kind": "children",
+    "text": "Y3C7 — [Daily] one of the kids asked a question at dinner that stopped the room"
+   },
+   {
+    "src": "lifeHistory",
+    "kind": "children",
+    "text": "Y3C10 — [Daily-Family-Up-S] one of the kids asked a question at dinner that stopped the room"
+   }
+  ]
+ },
+ {
+  "popid": "POP-00541",
+  "name": "Theo Burkes",
+  "tier": "3",
+  "status": "Active",
+  "pageDocs": 2,
+  "readError": null,
+  "row": {
+   "RoleType": "Rapper",
+   "Neighborhood": "Downtown",
+   "OrginCity": "",
+   "BirthYear": "2007",
+   "ageAt2042": 35,
+   "Gender": "male",
+   "MaritalStatus": "married",
+   "SpouseId": null,
+   "spouseName": null,
+   "NumChildren": "2",
+   "ChildrenIds": [],
+   "childrenNames": [],
+   "ParentIds": [],
+   "parentNames": [],
+   "EmployerBizId": "SELF_EMPLOYED",
+   "employerName": null,
+   "CitizenBio": null
+  },
+  "hits": [
+   {
+    "src": "page",
+    "when": "2026-09-23",
+    "kind": "children",
+    "text": "I've been busy with my music and taking care of my kids."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00635",
+  "name": "Mei Chen",
+  "tier": "3",
+  "status": "Active",
+  "pageDocs": 2,
+  "readError": null,
+  "row": {
+   "RoleType": "Gallery Owner/Curator",
+   "Neighborhood": "Chinatown",
+   "OrginCity": "",
+   "BirthYear": "1994",
+   "ageAt2042": 48,
+   "Gender": "female",
+   "MaritalStatus": "single",
+   "SpouseId": null,
+   "spouseName": null,
+   "NumChildren": "0",
+   "ChildrenIds": [],
+   "childrenNames": [],
+   "ParentIds": [],
+   "parentNames": [],
+   "EmployerBizId": "SELF_EMPLOYED",
+   "employerName": null,
+   "CitizenBio": null
+  },
+  "hits": [
+   {
+    "src": "page",
+    "when": "2026-11-27",
+    "kind": "work",
+    "text": "So my job — my real job — is to catch some of that pull and redirect it."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00709",
+  "name": "Jessica Brooks",
+  "tier": "3",
+  "status": "Active",
+  "pageDocs": 1,
+  "readError": null,
+  "row": {
+   "RoleType": "Herbalist",
+   "Neighborhood": "Jack London",
+   "OrginCity": "",
+   "BirthYear": "1993",
+   "ageAt2042": 49,
+   "Gender": "female",
+   "MaritalStatus": "widowed",
+   "SpouseId": null,
+   "spouseName": null,
+   "NumChildren": "1",
+   "ChildrenIds": [
+    "POP-00990"
+   ],
+   "childrenNames": [
+    "Camila Brooks"
+   ],
+   "ParentIds": [],
+   "parentNames": [],
+   "EmployerBizId": "BIZ-00015",
+   "employerName": "Oakland Hospital",
+   "CitizenBio": null
+  },
+  "hits": [
+   {
+    "src": "page",
+    "when": "2026-11-13",
+    "kind": "work",
+    "text": "And I bet that coat's got a better story than half the things in my shop at this point."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00781",
+  "name": "Vanessa Treary",
+  "tier": "3",
+  "status": "Active",
+  "pageDocs": 5,
+  "readError": null,
+  "row": {
+   "RoleType": "Barista",
+   "Neighborhood": "Lake Merritt",
+   "OrginCity": "Oakland",
+   "BirthYear": "1999",
+   "ageAt2042": 43,
+   "Gender": "female",
+   "MaritalStatus": "single",
+   "SpouseId": null,
+   "spouseName": null,
+   "NumChildren": "0",
+   "ChildrenIds": [],
+   "childrenNames": [],
+   "ParentIds": [],
+   "parentNames": [],
+   "EmployerBizId": "BIZ-00038",
+   "employerName": "OakTown Social",
+   "CitizenBio": null
+  },
+  "hits": [
+   {
+    "src": "page",
+    "when": "2026-09-14",
+    "kind": "work",
+    "text": "I work at OakTown Social, so I see our regulars come through - mostly folks winding down after work or meeting up with friends."
+   }
+  ]
+ },
+ {
+  "popid": "POP-01036",
+  "name": "Mei Wong",
+  "tier": "3",
+  "status": "Active",
+  "pageDocs": 7,
+  "readError": null,
+  "row": {
+   "RoleType": "After-school program aide",
+   "Neighborhood": "Rockridge",
+   "OrginCity": "Oakland",
+   "BirthYear": "2000",
+   "ageAt2042": 42,
+   "Gender": "female",
+   "MaritalStatus": "married",
+   "SpouseId": "POP-00040 Aaron Whitfield",
+   "spouseName": "Aaron Whitfield",
+   "NumChildren": "",
+   "ChildrenIds": [],
+   "childrenNames": [],
+   "ParentIds": [],
+   "parentNames": [],
+   "EmployerBizId": "BIZ-00016",
+   "employerName": "Oakland City Schools",
+   "CitizenBio": null
+  },
+  "hits": [
+   {
+    "src": "page",
+    "when": "2026-09-22",
+    "kind": "children",
+    "text": "It’s not just about the numbers or funding—it’s about how everyone, from parents to teachers to local businesses, shows up and invests in the kids."
+   },
+   {
+    "src": "page",
+    "when": "2026-11-03",
+    "kind": "children",
+    "text": "If the index slipped a little, I wouldn't be surprised if it's because we're all stretched thinner, not because the kids or the staff care any less."
+   },
+   {
+    "src": "page",
+    "when": "2026-11-17",
+    "kind": "children",
+    "text": "They find a corner, they put their head down, or they get a little short with the kids next to them."
+   },
+   {
+    "src": "page",
+    "when": "2026-12-04",
+    "kind": "children",
+    "text": "We sat on the porch, and the kids from the block were playing tag, and we ended up staying out there until the streetlights came on."
+   }
+  ]
+ },
+ {
+  "popid": "POP-01092",
+  "name": "Desmond Achebe",
+  "tier": "3",
+  "status": "Active",
+  "pageDocs": 2,
+  "readError": null,
+  "row": {
+   "RoleType": "Managing Partner, Coastline Construction",
+   "Neighborhood": "West Oakland",
+   "OrginCity": "",
+   "BirthYear": "1984",
+   "ageAt2042": 58,
+   "Gender": "male",
+   "MaritalStatus": "married",
+   "SpouseId": null,
+   "spouseName": null,
+   "NumChildren": "2",
+   "ChildrenIds": [],
+   "childrenNames": [],
+   "ParentIds": [],
+   "parentNames": [],
+   "EmployerBizId": "BIZ-00056",
+   "employerName": "Coastline Construction",
+   "CitizenBio": "Runs the Oakland office of the largest contractor in the city. Came up through site management on the first West Oakland campuses and has had a hand in most of the skyline since."
+  },
+  "hits": [
+   {
+    "src": "page",
+    "when": "2026-09-19",
+    "kind": "children",
+    "text": "My kids don’t even know what a full Coliseum sounds like. (Besides, Benji at the Pitcher’s Alley last week?"
+   }
+  ]
+ },
+ {
+  "popid": "POP-01098",
+  "name": "Naomi Castellanos",
+  "tier": "3",
+  "status": "Active",
+  "pageDocs": 1,
+  "readError": null,
+  "row": {
+   "RoleType": "Principal, Ridgeline Studio",
+   "Neighborhood": "Piedmont Ave",
+   "OrginCity": "",
+   "BirthYear": "1995",
+   "ageAt2042": 47,
+   "Gender": "female",
+   "MaritalStatus": "married",
+   "SpouseId": null,
+   "spouseName": null,
+   "NumChildren": "1",
+   "ChildrenIds": [],
+   "childrenNames": [],
+   "ParentIds": [],
+   "parentNames": [],
+   "EmployerBizId": "BIZ-00053",
+   "employerName": "Ridgeline Studio",
+   "CitizenBio": "Principal of the Uptown studio, the younger rival to Pacific Standard. Made her name on the Baylight residential blocks and has been winning the civic competitions since."
+  },
+  "hits": [
+   {
+    "src": "page",
+    "when": "2026-09-22",
+    "kind": "children",
+    "text": "The waitress, Rosa, doesn’t ask how I take my coffee anymore; she just slides it across, black and steaming, the way I’ve taken it since my kid was in diapers."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00028",
+  "name": "Manfred Owens",
+  "tier": "4",
+  "status": "Active",
+  "pageDocs": 3,
+  "readError": null,
+  "row": {
+   "RoleType": "Booky",
+   "Neighborhood": "Jack London",
+   "OrginCity": "Oakland",
+   "BirthYear": "2012",
+   "ageAt2042": 30,
+   "Gender": "male",
+   "MaritalStatus": "single",
+   "SpouseId": null,
+   "spouseName": null,
+   "NumChildren": "0",
+   "ChildrenIds": [],
+   "childrenNames": [],
+   "ParentIds": [],
+   "parentNames": [],
+   "EmployerBizId": "BIZ-00100",
+   "employerName": "Oakland Casino Town",
+   "CitizenBio": null
+  },
+  "hits": [
+   {
+    "src": "page",
+    "when": "2026-11-13",
+    "kind": "work",
+    "text": "My shift starts when the evening crowd picks up and ends when the last table closes."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00123",
+  "name": "Tre Mingo",
+  "tier": "4",
+  "status": "Active",
+  "pageDocs": 4,
+  "readError": null,
+  "row": {
+   "RoleType": "Port Worker",
+   "Neighborhood": "Uptown",
+   "OrginCity": "Oakland",
+   "BirthYear": "2004",
+   "ageAt2042": 38,
+   "Gender": "male",
+   "MaritalStatus": "married",
+   "SpouseId": null,
+   "spouseName": null,
+   "NumChildren": "3",
+   "ChildrenIds": [],
+   "childrenNames": [],
+   "ParentIds": [],
+   "parentNames": [],
+   "EmployerBizId": "BIZ-00012",
+   "employerName": "Port of Oakland",
+   "CitizenBio": null
+  },
+  "hits": [
+   {
+    "src": "page",
+    "when": "2026-11-16",
+    "kind": "work",
+    "text": "I work at the port, I've got three kids, and I'm watching rents climb while the people I work with talk about leaving."
+   },
+   {
+    "src": "page",
+    "when": "2026-11-18",
+    "kind": "work",
+    "text": "I work at the port, I've got three kids, and I'm watching rents climb while the people I work with talk about leaving."
+   },
+   {
+    "src": "page",
+    "when": "2026-11-21",
+    "kind": "work",
+    "text": "I work at the port, I've got three kids, and I'm watching rents climb while the people I work with talk about leaving."
+   },
+   {
+    "src": "page",
+    "when": "2026-11-22",
+    "kind": "work",
+    "text": "Rents are climbing, and it's not just numbers on a page; it's people I know, people I work with, talking about leaving."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00172",
+  "name": "Marlon Hingsley",
+  "tier": "4",
+  "status": "Active",
+  "pageDocs": 2,
+  "readError": null,
+  "row": {
+   "RoleType": "Housing Authority Inspector",
+   "Neighborhood": "Downtown",
+   "OrginCity": "",
+   "BirthYear": "1986",
+   "ageAt2042": 56,
+   "Gender": "male",
+   "MaritalStatus": "married",
+   "SpouseId": null,
+   "spouseName": null,
+   "NumChildren": "2",
+   "ChildrenIds": [],
+   "childrenNames": [],
+   "ParentIds": [],
+   "parentNames": [],
+   "EmployerBizId": "BIZ-00034",
+   "employerName": "Oakland Housing Authority",
+   "CitizenBio": null
+  },
+  "hits": [
+   {
+    "src": "page",
+    "when": "2026-06-21",
+    "kind": "children",
+    "text": "The kids were wild last night—bedtime felt like wrangling cats."
+   },
+   {
+    "src": "page",
+    "when": "2026-09-12",
+    "kind": "children",
+    "text": "The kids are growing so fast, and I don’t want to miss a second, but damn, it’s a lot."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00176",
+  "name": "Talmon Lint",
+  "tier": "4",
+  "status": "Active",
+  "pageDocs": 6,
+  "readError": null,
+  "row": {
+   "RoleType": "Solar Panel Installation Lead",
+   "Neighborhood": "West Oakland",
+   "OrginCity": "",
+   "BirthYear": "1996",
+   "ageAt2042": 46,
+   "Gender": "male",
+   "MaritalStatus": "divorced",
+   "SpouseId": null,
+   "spouseName": null,
+   "NumChildren": "0",
+   "ChildrenIds": [],
+   "childrenNames": [],
+   "ParentIds": [],
+   "parentNames": [],
+   "EmployerBizId": "BIZ-00020",
+   "employerName": "Baylight Construction Authority",
+   "CitizenBio": null
+  },
+  "hits": [
+   {
+    "src": "page",
+    "when": "2026-07-07",
+    "kind": "parents",
+    "text": "Sitting there, I can almost hear my dad’s voice, telling me to keep my head up and my hands busy."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00184",
+  "name": "Brooklyn Nguyen",
+  "tier": "4",
+  "status": "Active",
+  "pageDocs": 6,
+  "readError": null,
+  "row": {
+   "RoleType": "Community Programs Coordinator",
+   "Neighborhood": "Fruitvale",
+   "OrginCity": "",
+   "BirthYear": "1986",
+   "ageAt2042": 56,
+   "Gender": "female",
+   "MaritalStatus": "single",
+   "SpouseId": null,
+   "spouseName": null,
+   "NumChildren": "0",
+   "ChildrenIds": [],
+   "childrenNames": [],
+   "ParentIds": [],
+   "parentNames": [],
+   "EmployerBizId": "BIZ-00094",
+   "employerName": "West Oakland Stabilization Fund",
+   "CitizenBio": null
+  },
+  "hits": [
+   {
+    "src": "page",
+    "when": "2026-10-22",
+    "kind": "children",
+    "text": "He still calls me for the stuff that matters, the block stuff, the kids' stuff, but it's not the same as when we were in the same building every day, trading stories over burnt coffee."
+   },
+   {
+    "src": "page",
+    "when": "2026-11-11",
+    "kind": "work",
+    "text": "The way the community center's coffee machine drips all night—I can hear it from my office."
+   },
+   {
+    "src": "page",
+    "when": "2026-11-11",
+    "kind": "work",
+    "text": "I keep the plant I brought home on my desk, and I watered it today, and I thought, \"When did I start keeping a plant at work because I'm here more than I'm home?\""
+   },
+   {
+    "src": "page",
+    "when": "2026-11-13",
+    "kind": "work",
+    "text": "The way the community center's coffee machine drips all night—I can hear it from my office."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00197",
+  "name": "Rigo Ryno",
+  "tier": "4",
+  "status": "Active",
+  "pageDocs": 1,
+  "readError": null,
+  "row": {
+   "RoleType": "Vintage Clothing Store Owner",
+   "Neighborhood": "Temescal",
+   "OrginCity": "",
+   "BirthYear": "1980",
+   "ageAt2042": 62,
+   "Gender": "male",
+   "MaritalStatus": "single",
+   "SpouseId": null,
+   "spouseName": null,
+   "NumChildren": "0",
+   "ChildrenIds": [],
+   "childrenNames": [],
+   "ParentIds": [],
+   "parentNames": [],
+   "EmployerBizId": "SELF_EMPLOYED",
+   "employerName": null,
+   "CitizenBio": null
+  },
+  "hits": [
+   {
+    "src": "page",
+    "when": "2026-07-23",
+    "kind": "work",
+    "text": "Sometimes I think about all the hands that touched the clothes in my store before they got here - all those lives pressing against ours without knowing it."
+   },
+   {
+    "src": "page",
+    "when": "2026-07-23",
+    "kind": "children",
+    "text": "My daughter left a sweater here last visit, still draped over the chair like she might walk in any minute."
+   },
+   {
+    "src": "lifeHistory",
+    "kind": "age",
+    "text": "Y3C14 — [Undocked-Audience] argued whether a retired insurance adjuster belongs in a cockpit at all and lost the argument to the belt haul"
+   }
+  ]
+ },
+ {
+  "popid": "POP-00209",
+  "name": "Tiu Xiong",
+  "tier": "4",
+  "status": "Active",
+  "pageDocs": 2,
+  "readError": null,
+  "row": {
+   "RoleType": "Kombucha Brewer",
+   "Neighborhood": "Uptown",
+   "OrginCity": "",
+   "BirthYear": "1981",
+   "ageAt2042": 61,
+   "Gender": "male",
+   "MaritalStatus": "single",
+   "SpouseId": null,
+   "spouseName": null,
+   "NumChildren": "0",
+   "ChildrenIds": [],
+   "childrenNames": [],
+   "ParentIds": [],
+   "parentNames": [],
+   "EmployerBizId": "SELF_EMPLOYED",
+   "employerName": null,
+   "CitizenBio": null
+  },
+  "hits": [
+   {
+    "src": "page",
+    "when": "2026-07-23",
+    "kind": "children",
+    "text": "The kids are playing basketball down the block, their laughter bouncing off the brick, and Mrs."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00216",
+  "name": "Victor Alize",
+  "tier": "4",
+  "status": "Active",
+  "pageDocs": 6,
+  "readError": null,
+  "row": {
+   "RoleType": "Warehouse worker",
+   "Neighborhood": "Piedmont Ave",
+   "OrginCity": "",
+   "BirthYear": "1991",
+   "ageAt2042": 51,
+   "Gender": "male",
+   "MaritalStatus": "married",
+   "SpouseId": null,
+   "spouseName": null,
+   "NumChildren": "0",
+   "ChildrenIds": [],
+   "childrenNames": [],
+   "ParentIds": [],
+   "parentNames": [],
+   "EmployerBizId": "UNTRACKED",
+   "employerName": null,
+   "CitizenBio": null
+  },
+  "hits": [
+   {
+    "src": "page",
+    "when": "2026-10-28",
+    "kind": "children",
+    "text": "Maria's been talking about planning a big summer barbecue, and the kids are keeping us busy—which is exactly how I like it."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00222",
+  "name": "Travis Paiz",
+  "tier": "4",
+  "status": "Active",
+  "pageDocs": 4,
+  "readError": null,
+  "row": {
+   "RoleType": "Mover",
+   "Neighborhood": "Lake Merritt",
+   "OrginCity": "",
+   "BirthYear": "1990",
+   "ageAt2042": 52,
+   "Gender": "male",
+   "MaritalStatus": "married",
+   "SpouseId": "POP-00547 Jocelyn Santo",
+   "spouseName": "Jocelyn Santo",
+   "NumChildren": "1",
+   "ChildrenIds": [],
+   "childrenNames": [],
+   "ParentIds": [],
+   "parentNames": [],
+   "EmployerBizId": "BIZ-00015",
+   "employerName": "Oakland Hospital",
+   "CitizenBio": null
+  },
+  "hits": [
+   {
+    "src": "page",
+    "when": "2026-11-23",
+    "kind": "spouse",
+    "text": "We just got married and were eager to start our life together."
+   },
+   {
+    "src": "page",
+    "when": "2026-11-27",
+    "kind": "spouse",
+    "text": "And then… then I married Jocelyn."
+   },
+   {
+    "src": "lifeHistory",
+    "kind": "children",
+    "text": "Y3C5 — [Daily] one of the kids asked a question at dinner that stopped the room"
+   },
+   {
+    "src": "lifeHistory",
+    "kind": "spouse",
+    "text": "Y3C13 — [Wedding] married Jocelyn Santo; a household begins in Lake Merritt"
+   }
+  ]
+ },
+ {
+  "popid": "POP-00228",
+  "name": "Javier Robertson",
+  "tier": "4",
+  "status": "Active",
+  "pageDocs": 3,
+  "readError": null,
+  "row": {
+   "RoleType": "Delivery driver",
+   "Neighborhood": "Temescal",
+   "OrginCity": "",
+   "BirthYear": "1989",
+   "ageAt2042": 53,
+   "Gender": "male",
+   "MaritalStatus": "married",
+   "SpouseId": null,
+   "spouseName": null,
+   "NumChildren": "1",
+   "ChildrenIds": [],
+   "childrenNames": [],
+   "ParentIds": [],
+   "parentNames": [],
+   "EmployerBizId": "SELF_EMPLOYED",
+   "employerName": null,
+   "CitizenBio": null
+  },
+  "hits": [
+   {
+    "src": "page",
+    "when": "2026-07-14",
+    "kind": "children",
+    "text": "I push hard because if I slow down, I’ll feel the weight of how fast time’s moving—my kid’s not little anymore, and I don’t want to miss a damn thing."
+   },
+   {
+    "src": "page",
+    "when": "2026-07-14",
+    "kind": "spouse",
+    "text": "Yeah, steady’s just another word for stubborn—ask my wife."
+   },
+   {
+    "src": "page",
+    "when": "2026-07-24",
+    "kind": "children",
+    "text": "Makes me think about how everything keeps growing even when we're not looking—my kid, that damn mortgage, the way my knees ache now when it rains."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00236",
+  "name": "Ravi O'Connell",
+  "tier": "4",
+  "status": "Active",
+  "pageDocs": 3,
+  "readError": null,
+  "row": {
+   "RoleType": "Independent Bookstore Owner",
+   "Neighborhood": "Temescal",
+   "OrginCity": "",
+   "BirthYear": "1979",
+   "ageAt2042": 63,
+   "Gender": "male",
+   "MaritalStatus": "married",
+   "SpouseId": null,
+   "spouseName": null,
+   "NumChildren": "3",
+   "ChildrenIds": [],
+   "childrenNames": [],
+   "ParentIds": [],
+   "parentNames": [],
+   "EmployerBizId": "SELF_EMPLOYED",
+   "employerName": null,
+   "CitizenBio": null
+  },
+  "hits": [
+   {
+    "src": "page",
+    "when": "2026-12-05",
+    "kind": "work",
+    "text": "I run a bookstore."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00243",
+  "name": "Xanny Allen",
+  "tier": "4",
+  "status": "Active",
+  "pageDocs": 1,
+  "readError": null,
+  "row": {
+   "RoleType": "Warehouse worker",
+   "Neighborhood": "Jack London",
+   "OrginCity": "",
+   "BirthYear": "1986",
+   "ageAt2042": 56,
+   "Gender": "male",
+   "MaritalStatus": "widowed",
+   "SpouseId": null,
+   "spouseName": null,
+   "NumChildren": "0",
+   "ChildrenIds": [],
+   "childrenNames": [],
+   "ParentIds": [],
+   "parentNames": [],
+   "EmployerBizId": "BIZ-00012",
+   "employerName": "Port of Oakland",
+   "CitizenBio": null
+  },
+  "hits": [
+   {
+    "src": "page",
+    "when": "2026-07-27",
+    "kind": "children",
+    "text": "The kids at work ask me for advice now, and I give it, but sometimes I wonder if they hear the hollowness in my voice."
+   },
+   {
+    "src": "page",
+    "when": "2026-07-27",
+    "kind": "work",
+    "text": "The kids at work ask me for advice now, and I give it, but sometimes I wonder if they hear the hollowness in my voice."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00258",
+  "name": "Brian Adams",
+  "tier": "4",
+  "status": "Active",
+  "pageDocs": 1,
+  "readError": null,
+  "row": {
+   "RoleType": "Janitor",
+   "Neighborhood": "Jack London",
+   "OrginCity": "",
+   "BirthYear": "1976",
+   "ageAt2042": 66,
+   "Gender": "male",
+   "MaritalStatus": "married",
+   "SpouseId": null,
+   "spouseName": null,
+   "NumChildren": "3",
+   "ChildrenIds": [],
+   "childrenNames": [],
+   "ParentIds": [],
+   "parentNames": [],
+   "EmployerBizId": "SELF_EMPLOYED",
+   "employerName": null,
+   "CitizenBio": null
+  },
+  "hits": [
+   {
+    "src": "page",
+    "when": "2026-10-21",
+    "kind": "spouse",
+    "text": "My wife and kids are used to it by now; they know when I'm like this, it's best to just let me be."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00265",
+  "name": "Matty Lipo",
+  "tier": "4",
+  "status": "Active",
+  "pageDocs": 4,
+  "readError": null,
+  "row": {
+   "RoleType": "Dishwasher",
+   "Neighborhood": "Lake Merritt",
+   "OrginCity": "",
+   "BirthYear": "1980",
+   "ageAt2042": 62,
+   "Gender": "male",
+   "MaritalStatus": "married",
+   "SpouseId": null,
+   "spouseName": null,
+   "NumChildren": "3",
+   "ChildrenIds": [],
+   "childrenNames": [],
+   "ParentIds": [],
+   "parentNames": [],
+   "EmployerBizId": "BIZ-00043",
+   "employerName": "OakHouse",
+   "CitizenBio": null
+  },
+  "hits": [
+   {
+    "src": "page",
+    "when": "2026-11-29",
+    "kind": "children",
+    "text": "It lets me think about my kids, about the little savings jar on the counter for those A's tickets."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00269",
+  "name": "Kevin Nelson",
+  "tier": "4",
+  "status": "Active",
+  "pageDocs": 7,
+  "readError": null,
+  "row": {
+   "RoleType": "Line cook",
+   "Neighborhood": "Temescal",
+   "OrginCity": "",
+   "BirthYear": "1986",
+   "ageAt2042": 56,
+   "Gender": "male",
+   "MaritalStatus": "widowed",
+   "SpouseId": null,
+   "spouseName": null,
+   "NumChildren": "1",
+   "ChildrenIds": [],
+   "childrenNames": [],
+   "ParentIds": [],
+   "parentNames": [],
+   "EmployerBizId": "SELF_EMPLOYED",
+   "employerName": null,
+   "CitizenBio": null
+  },
+  "hits": [
+   {
+    "src": "page",
+    "when": "2026-07-27",
+    "kind": "work",
+    "text": "The way the new kid at work—just started last week—remembered how I take my coffee."
+   },
+   {
+    "src": "page",
+    "when": "2026-11-30",
+    "kind": "children",
+    "text": "And my daughter, she's grown now, so I don't have to worry about dragging a kid to a doctor's visit."
+   },
+   {
+    "src": "page",
+    "when": "2026-11-30",
+    "kind": "work",
+    "text": "But for a guy like me, who works the hours I work?"
+   },
+   {
+    "src": "page",
+    "when": "2026-12-05",
+    "kind": "children",
+    "text": "Sunday I'm off, but \"off\" means I'm catching up on laundry, groceries, fixing stuff around the house, and trying to spend actual time with my kid before the week starts all over again."
+   },
+   {
+    "src": "lifeHistory",
+    "kind": "children",
+    "text": "Y3C4 — [Sports] watched the kids on the corner re-enact the play twice, arguing the call both times"
+   }
+  ]
+ },
+ {
+  "popid": "POP-00287",
+  "name": "Simone Adesanya",
+  "tier": "4",
+  "status": "Active",
+  "pageDocs": 6,
+  "readError": null,
+  "row": {
+   "RoleType": "School Principal",
+   "Neighborhood": "Rockridge",
+   "OrginCity": "",
+   "BirthYear": "1986",
+   "ageAt2042": 56,
+   "Gender": "female",
+   "MaritalStatus": "divorced",
+   "SpouseId": null,
+   "spouseName": null,
+   "NumChildren": "0",
+   "ChildrenIds": [],
+   "childrenNames": [],
+   "ParentIds": [],
+   "parentNames": [],
+   "EmployerBizId": "BIZ-00016",
+   "employerName": "Oakland City Schools",
+   "CitizenBio": null
+  },
+  "hits": [
+   {
+    "src": "page",
+    "when": "2026-07-22",
+    "kind": "children",
+    "text": "I walk down to the little stretch of grass behind the school where the kids play at recess."
+   },
+   {
+    "src": "page",
+    "when": "2026-07-22",
+    "kind": "children",
+    "text": "I think about the kids today, the ones who struggled and the ones who shone, and let the quiet settle into my bones."
+   },
+   {
+    "src": "page",
+    "when": "2026-10-07",
+    "kind": "work",
+    "text": "I'm just focused on doing my job to the best of my ability and supporting my community. --- To be honest, I don't think I've had any major successes recently, I've just been handling my responsibilities as a school principal and trying to stay connected with my community."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00308",
+  "name": "Cathy Skeet",
+  "tier": "4",
+  "status": "Retired",
+  "pageDocs": 1,
+  "readError": null,
+  "row": {
+   "RoleType": "Elder Tech Liaison",
+   "Neighborhood": "Chinatown",
+   "OrginCity": "",
+   "BirthYear": "1975",
+   "ageAt2042": 67,
+   "Gender": "female",
+   "MaritalStatus": "married",
+   "SpouseId": null,
+   "spouseName": null,
+   "NumChildren": "2",
+   "ChildrenIds": [],
+   "childrenNames": [],
+   "ParentIds": [],
+   "parentNames": [],
+   "EmployerBizId": "BIZ-00034",
+   "employerName": "Oakland Housing Authority",
+   "CitizenBio": null
+  },
+  "hits": [
+   {
+    "src": "page",
+    "when": "2026-11-08",
+    "kind": "age",
+    "text": "I keep thinking about the house, the numbers, whether I've got the timing right or whether I'm just tired of renting at my age."
+   },
+   {
+    "src": "lifeHistory",
+    "kind": "children",
+    "text": "Y3C13 — [Undocked-Audience] the kids could say Soo Loo before they could say the mayor's name"
+   }
+  ]
+ },
+ {
+  "popid": "POP-00323",
+  "name": "Cooper Erazmo",
+  "tier": "4",
+  "status": "Active",
+  "pageDocs": 1,
+  "readError": null,
+  "row": {
+   "RoleType": "Upholstery Shop Owner",
+   "Neighborhood": "Laurel",
+   "OrginCity": "",
+   "BirthYear": "1994",
+   "ageAt2042": 48,
+   "Gender": "male",
+   "MaritalStatus": "single",
+   "SpouseId": null,
+   "spouseName": null,
+   "NumChildren": "0",
+   "ChildrenIds": [],
+   "childrenNames": [],
+   "ParentIds": [],
+   "parentNames": [],
+   "EmployerBizId": "SELF_EMPLOYED",
+   "employerName": null,
+   "CitizenBio": null
+  },
+  "hits": [
+   {
+    "src": "page",
+    "when": "2026-07-22",
+    "kind": "children",
+    "text": "Dreading another call from my daughter about her car troubles—love her to death, but every time that phone rings lately it's another repair bill I'm helping cover."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00328",
+  "name": "Javier Trenton",
+  "tier": "4",
+  "status": "Active",
+  "pageDocs": 1,
+  "readError": null,
+  "row": {
+   "RoleType": "Affordable Childcare Advocate",
+   "Neighborhood": "Fruitvale",
+   "OrginCity": "",
+   "BirthYear": "2002",
+   "ageAt2042": 40,
+   "Gender": "male",
+   "MaritalStatus": "single",
+   "SpouseId": null,
+   "spouseName": null,
+   "NumChildren": "0",
+   "ChildrenIds": [],
+   "childrenNames": [],
+   "ParentIds": [],
+   "parentNames": [],
+   "EmployerBizId": "SELF_EMPLOYED",
+   "employerName": null,
+   "CitizenBio": null
+  },
+  "hits": [
+   {
+    "src": "page",
+    "when": "2026-08-17",
+    "kind": "children",
+    "text": "It’s not just about the kids, though—it’s the rhythm of it all, the way it feels like a reminder of why I do what I do."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00339",
+  "name": "Kaila Nguyen",
+  "tier": "4",
+  "status": "Active",
+  "pageDocs": 2,
+  "readError": null,
+  "row": {
+   "RoleType": "Pupuseria Owner",
+   "Neighborhood": "Fruitvale",
+   "OrginCity": "",
+   "BirthYear": "1974",
+   "ageAt2042": 68,
+   "Gender": "female",
+   "MaritalStatus": "divorced",
+   "SpouseId": null,
+   "spouseName": null,
+   "NumChildren": "1",
+   "ChildrenIds": [],
+   "childrenNames": [],
+   "ParentIds": [],
+   "parentNames": [],
+   "EmployerBizId": "SELF_EMPLOYED",
+   "employerName": null,
+   "CitizenBio": null
+  },
+  "hits": [
+   {
+    "src": "page",
+    "when": "2026-07-28",
+    "kind": "parents",
+    "text": "It’s all about the family recipes—my abuela taught me every trick in the book."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00366",
+  "name": "Alicia Hernandez",
+  "tier": "4",
+  "status": "Retired",
+  "pageDocs": 3,
+  "readError": null,
+  "row": {
+   "RoleType": "Coffee Roaster",
+   "Neighborhood": "Uptown",
+   "OrginCity": "",
+   "BirthYear": "1967",
+   "ageAt2042": 75,
+   "Gender": "female",
+   "MaritalStatus": "married",
+   "SpouseId": null,
+   "spouseName": null,
+   "NumChildren": "3",
+   "ChildrenIds": [],
+   "childrenNames": [],
+   "ParentIds": [],
+   "parentNames": [],
+   "EmployerBizId": "SELF_EMPLOYED",
+   "employerName": null,
+   "CitizenBio": null
+  },
+  "hits": [
+   {
+    "src": "page",
+    "when": "2026-11-08",
+    "kind": "age",
+    "text": "I've been too busy with my own transition into retirement to pay much attention."
+   },
+   {
+    "src": "lifeHistory",
+    "kind": "age",
+    "text": "C113 — [Retirement] transitioned into retirement"
+   }
+  ]
+ },
+ {
+  "popid": "POP-00514",
+  "name": "Vincent Ramirez",
+  "tier": "4",
+  "status": "Active",
+  "pageDocs": 2,
+  "readError": null,
+  "row": {
+   "RoleType": "OPOA President",
+   "Neighborhood": "Lake Merritt",
+   "OrginCity": "St Louis",
+   "BirthYear": "1987",
+   "ageAt2042": 55,
+   "Gender": "male",
+   "MaritalStatus": "married",
+   "SpouseId": "POP-00943 Pilar Ramirez",
+   "spouseName": "Pilar Ramirez",
+   "NumChildren": "0",
+   "ChildrenIds": [],
+   "childrenNames": [],
+   "ParentIds": [],
+   "parentNames": [],
+   "EmployerBizId": "BIZ-00024",
+   "employerName": "Oakland Police Department",
+   "CitizenBio": null
+  },
+  "hits": [
+   {
+    "src": "page",
+    "when": "2026-11-03",
+    "kind": "age",
+    "text": "He’s got his retired life and his opinions about the A's, and I’ve got my meetings and my quiet nights with Pilar."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00543",
+  "name": "Derek Obi",
+  "tier": "4",
+  "status": "Active",
+  "pageDocs": 1,
+  "readError": null,
+  "row": {
+   "RoleType": "IT Support Specialist",
+   "Neighborhood": "Rockridge",
+   "OrginCity": "",
+   "BirthYear": "2003",
+   "ageAt2042": 39,
+   "Gender": "male",
+   "MaritalStatus": "married",
+   "SpouseId": null,
+   "spouseName": null,
+   "NumChildren": "2",
+   "ChildrenIds": [],
+   "childrenNames": [],
+   "ParentIds": [],
+   "parentNames": [],
+   "EmployerBizId": "BIZ-00030",
+   "employerName": "Oakland Tech Collective",
+   "CitizenBio": null
+  },
+  "hits": [
+   {
+    "src": "page",
+    "when": "2026-10-19",
+    "kind": "work",
+    "text": "I work at Oakland Tech Collective, so I'm on the side that feels the block moving."
+   },
+   {
+    "src": "lifeHistory",
+    "kind": "origin",
+    "text": "Y3C10 — [Relocation-Drive-Up-M] moved from Downtown to Rockridge — moving up from Downtown — sold the house in Downtown to rent up"
+   }
+  ]
+ },
+ {
+  "popid": "POP-00645",
+  "name": "Ezekiel Campbell",
+  "tier": "4",
+  "status": "Active",
+  "pageDocs": 2,
+  "readError": null,
+  "row": {
+   "RoleType": "Taxi driver",
+   "Neighborhood": "Adams Point",
+   "OrginCity": "",
+   "BirthYear": "2004",
+   "ageAt2042": 38,
+   "Gender": "male",
+   "MaritalStatus": "divorced",
+   "SpouseId": null,
+   "spouseName": null,
+   "NumChildren": "0",
+   "ChildrenIds": [],
+   "childrenNames": [],
+   "ParentIds": [],
+   "parentNames": [],
+   "EmployerBizId": "SELF_EMPLOYED",
+   "employerName": null,
+   "CitizenBio": null
+  },
+  "hits": [
+   {
+    "src": "page",
+    "when": "2026-08-21",
+    "kind": "work",
+    "text": "I'm just trying to do my job and get people where they need to go. --- I've heard that Mark Aitken visited Adams Point United Methodist Church, but I don't know much about it."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00656",
+  "name": "Brianna Scott",
+  "tier": "4",
+  "status": "Active",
+  "pageDocs": 2,
+  "readError": null,
+  "row": {
+   "RoleType": "Food Truck Operator",
+   "Neighborhood": "Jack London",
+   "OrginCity": "",
+   "BirthYear": "2002",
+   "ageAt2042": 40,
+   "Gender": "female",
+   "MaritalStatus": "divorced",
+   "SpouseId": null,
+   "spouseName": null,
+   "NumChildren": "0",
+   "ChildrenIds": [],
+   "childrenNames": [],
+   "ParentIds": [],
+   "parentNames": [],
+   "EmployerBizId": "SELF_EMPLOYED",
+   "employerName": null,
+   "CitizenBio": null
+  },
+  "hits": [
+   {
+    "src": "page",
+    "when": "2026-08-28",
+    "kind": "parents",
+    "text": "My food truck smells like cumin and lime today, but all I can think about is how that tamale cart down on International still uses my abuela's exact recipe."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00669",
+  "name": "Tank Fiester",
+  "tier": "4",
+  "status": "Active",
+  "pageDocs": 1,
+  "readError": null,
+  "row": {
+   "RoleType": "Biotech Lab Director (Portside Bio)",
+   "Neighborhood": "Lake Merritt",
+   "OrginCity": "",
+   "BirthYear": "1994",
+   "ageAt2042": 48,
+   "Gender": "male",
+   "MaritalStatus": "divorced",
+   "SpouseId": null,
+   "spouseName": null,
+   "NumChildren": "1",
+   "ChildrenIds": [
+    "POP-01009"
+   ],
+   "childrenNames": [
+    "Emiliano Fiester"
+   ],
+   "ParentIds": [],
+   "parentNames": [],
+   "EmployerBizId": "BIZ-00010",
+   "employerName": "Portside Bio",
+   "CitizenBio": null
+  },
+  "hits": [
+   {
+    "src": "page",
+    "when": "2026-11-21",
+    "kind": "children",
+    "text": "He did everything right—showed up at every meeting, built that league for the kids, made himself part of the block."
+   },
+   {
+    "src": "lifeHistory",
+    "kind": "children",
+    "text": "Y3C13 — [Daily-Family-Up-S] one of the kids asked a question at dinner that stopped the room"
+   }
+  ]
+ },
+ {
+  "popid": "POP-00698",
+  "name": "Marisio Curazo",
+  "tier": "4",
+  "status": "Active",
+  "pageDocs": 1,
+  "readError": null,
+  "row": {
+   "RoleType": "Elder Care Coordinator",
+   "Neighborhood": "Chinatown",
+   "OrginCity": "",
+   "BirthYear": "1981",
+   "ageAt2042": 61,
+   "Gender": "male",
+   "MaritalStatus": "married",
+   "SpouseId": null,
+   "spouseName": null,
+   "NumChildren": "2",
+   "ChildrenIds": [],
+   "childrenNames": [],
+   "ParentIds": [],
+   "parentNames": [],
+   "EmployerBizId": "BIZ-00034",
+   "employerName": "Oakland Housing Authority",
+   "CitizenBio": null
+  },
+  "hits": [
+   {
+    "src": "page",
+    "when": "2026-10-26",
+    "kind": "work",
+    "text": "It's not always pretty, and it's not always enough, but we don't leave each other alone. --- When I see a number like 140 sick in Chinatown, I don't see a number — I see the families I work with every day."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00739",
+  "name": "Karem Asante",
+  "tier": "4",
+  "status": "Active",
+  "pageDocs": 4,
+  "readError": null,
+  "row": {
+   "RoleType": "Youth Counselor",
+   "Neighborhood": "West Oakland",
+   "OrginCity": "Oakland",
+   "BirthYear": "2008",
+   "ageAt2042": 34,
+   "Gender": "male",
+   "MaritalStatus": "single",
+   "SpouseId": null,
+   "spouseName": null,
+   "NumChildren": "0",
+   "ChildrenIds": [],
+   "childrenNames": [],
+   "ParentIds": [],
+   "parentNames": [],
+   "EmployerBizId": "BIZ-00016",
+   "employerName": "Oakland City Schools",
+   "CitizenBio": null
+  },
+  "hits": [
+   {
+    "src": "page",
+    "when": "2026-12-01",
+    "kind": "children",
+    "text": "But I gotta be straight with you — the Apprenticeship Pipeline hasn't come up with my kids."
+   },
+   {
+    "src": "page",
+    "when": "2026-12-01",
+    "kind": "children",
+    "text": "But my kids aren't asking me about that."
+   },
+   {
+    "src": "lifeHistory",
+    "kind": "children",
+    "text": "Y3C4 — [Sports] watched the kids on the corner re-enact the play twice, arguing the call both times"
+   }
+  ]
+ },
+ {
+  "popid": "POP-00783",
+  "name": "Yuki Ji",
+  "tier": "4",
+  "status": "Active",
+  "pageDocs": 3,
+  "readError": null,
+  "row": {
+   "RoleType": "Bartender",
+   "Neighborhood": "Lake Merritt",
+   "OrginCity": "Oakland",
+   "BirthYear": "1993",
+   "ageAt2042": 49,
+   "Gender": "female",
+   "MaritalStatus": "single",
+   "SpouseId": null,
+   "spouseName": null,
+   "NumChildren": "0",
+   "ChildrenIds": [],
+   "childrenNames": [],
+   "ParentIds": [],
+   "parentNames": [],
+   "EmployerBizId": "BIZ-00036",
+   "employerName": "Blue Lantern Bar",
+   "CitizenBio": null
+  },
+  "hits": [
+   {
+    "src": "page",
+    "when": "2026-09-11",
+    "kind": "work",
+    "text": "I've worked at Lakeside Whisper Bar on quiet nights, and to me, the atmosphere feels pretty chill, you know, just a few regulars coming in for a drink, it's a relaxed vibe. --- I've heard Lakeside Whisper Bar is a quiet spot, I work as a bartender around here and I've seen it's open at night, it seems like a calm place to grab a drink. --- I've noticed that the nightlife at Lakeside Whisper Bar is"
+   }
+  ]
+ },
+ {
+  "popid": "POP-00827",
+  "name": "Gloria Liu",
+  "tier": "4",
+  "status": "Retired",
+  "pageDocs": 3,
+  "readError": null,
+  "row": {
+   "RoleType": "School Principal",
+   "Neighborhood": "Rockridge",
+   "OrginCity": "Oakland",
+   "BirthYear": "1955",
+   "ageAt2042": 87,
+   "Gender": "female",
+   "MaritalStatus": "divorced",
+   "SpouseId": null,
+   "spouseName": null,
+   "NumChildren": "0",
+   "ChildrenIds": [],
+   "childrenNames": [],
+   "ParentIds": [],
+   "parentNames": [],
+   "EmployerBizId": "BIZ-00016",
+   "employerName": "Oakland City Schools",
+   "CitizenBio": null
+  },
+  "hits": [
+   {
+    "src": "page",
+    "when": "2026-11-03",
+    "kind": "children",
+    "text": "The kids still come in, the teachers still teach, and I still walk the halls."
+   },
+   {
+    "src": "page",
+    "when": "2026-11-03",
+    "kind": "children",
+    "text": "The district watches that number, sure, but I watch the kids."
+   },
+   {
+    "src": "page",
+    "when": "2026-11-17",
+    "kind": "children",
+    "text": "We're lucky in Rockridge because we have the resources to do that well — small classes, aides who know the kids by name, a PTA that shows up."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00847",
+  "name": "Caroline Cabrera",
+  "tier": "4",
+  "status": "Active",
+  "pageDocs": 2,
+  "readError": null,
+  "row": {
+   "RoleType": "After-School Program Director",
+   "Neighborhood": "Uptown",
+   "OrginCity": "Oakland",
+   "BirthYear": "1992",
+   "ageAt2042": 50,
+   "Gender": "female",
+   "MaritalStatus": "married",
+   "SpouseId": null,
+   "spouseName": null,
+   "NumChildren": "3",
+   "ChildrenIds": [],
+   "childrenNames": [],
+   "ParentIds": [],
+   "parentNames": [],
+   "EmployerBizId": "BIZ-00016",
+   "employerName": "Oakland City Schools",
+   "CitizenBio": null
+  },
+  "hits": [
+   {
+    "src": "page",
+    "when": "2026-09-15",
+    "kind": "work",
+    "text": "Look, I work with kids every day in Uptown, and what I see is that numbers don't always tell the whole story."
+   },
+   {
+    "src": "page",
+    "when": "2026-09-15",
+    "kind": "children",
+    "text": "They're somebody's children, just like the kids in my program."
+   },
+   {
+    "src": "page",
+    "when": "2026-11-13",
+    "kind": "children",
+    "text": "I've seen it firsthand with the kids in my after-school program and the people I talk to around the neighborhood."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00867",
+  "name": "Makayla Wu",
+  "tier": "4",
+  "status": "Active",
+  "pageDocs": 1,
+  "readError": null,
+  "row": {
+   "RoleType": "Electrician",
+   "Neighborhood": "KONO",
+   "OrginCity": "Oakland",
+   "BirthYear": "2007",
+   "ageAt2042": 35,
+   "Gender": "female",
+   "MaritalStatus": "married",
+   "SpouseId": null,
+   "spouseName": null,
+   "NumChildren": "0",
+   "ChildrenIds": [],
+   "childrenNames": [],
+   "ParentIds": [],
+   "parentNames": [],
+   "EmployerBizId": "UNTRACKED",
+   "employerName": null,
+   "CitizenBio": null
+  },
+  "hits": [
+   {
+    "src": "page",
+    "when": "2026-10-21",
+    "kind": "spouse",
+    "text": "My husband and I even talked about checking out the Fox Theater for a show."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00892",
+  "name": "Geneva Zhou",
+  "tier": "4",
+  "status": "Active",
+  "pageDocs": 5,
+  "readError": null,
+  "row": {
+   "RoleType": "Elevator Mechanic",
+   "Neighborhood": "West Oakland",
+   "OrginCity": "Oakland",
+   "BirthYear": "2010",
+   "ageAt2042": 32,
+   "Gender": "female",
+   "MaritalStatus": "married",
+   "SpouseId": null,
+   "spouseName": null,
+   "NumChildren": "3",
+   "ChildrenIds": [
+    "POP-01197"
+   ],
+   "childrenNames": [
+    "Rosa Zhou"
+   ],
+   "ParentIds": [],
+   "parentNames": [],
+   "EmployerBizId": "BIZ-00020",
+   "employerName": "Baylight Construction Authority",
+   "CitizenBio": null
+  },
+  "hits": [
+   {
+    "src": "page",
+    "when": "2026-11-26",
+    "kind": "children",
+    "text": "So I kept my mouth shut, did my work, and went home to Tess and the kids."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00962",
+  "name": "Marcus Walker",
+  "tier": "4",
+  "status": "Active",
+  "pageDocs": 3,
+  "readError": null,
+  "row": {
+   "RoleType": "Dishwasher",
+   "Neighborhood": "Jack London",
+   "OrginCity": "",
+   "BirthYear": "1993",
+   "ageAt2042": 49,
+   "Gender": "",
+   "MaritalStatus": "single",
+   "SpouseId": null,
+   "spouseName": null,
+   "NumChildren": "",
+   "ChildrenIds": [],
+   "childrenNames": [],
+   "ParentIds": [],
+   "parentNames": [],
+   "EmployerBizId": "UNTRACKED",
+   "employerName": null,
+   "CitizenBio": null
+  },
+  "hits": [
+   {
+    "src": "page",
+    "when": "2026-09-09",
+    "kind": "work",
+    "text": "I'm just trying to do my job and take care of myself, but it's hard not to feel like something's off."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00987",
+  "name": "Tomas Beckett",
+  "tier": "4",
+  "status": "Active",
+  "pageDocs": 3,
+  "readError": null,
+  "row": {
+   "RoleType": "student",
+   "Neighborhood": "Piedmont Ave",
+   "OrginCity": "",
+   "BirthYear": "2032",
+   "ageAt2042": 10,
+   "Gender": "male",
+   "MaritalStatus": "youth",
+   "SpouseId": null,
+   "spouseName": null,
+   "NumChildren": "0",
+   "ChildrenIds": [],
+   "childrenNames": [],
+   "ParentIds": [
+    "POP-00715"
+   ],
+   "parentNames": [
+    "Nadine Beckett"
+   ],
+   "EmployerBizId": null,
+   "employerName": null,
+   "CitizenBio": null
+  },
+  "hits": [
+   {
+    "src": "page",
+    "when": "2026-10-27",
+    "kind": "parents",
+    "text": "But it's late, and the house is quiet, and my mom's been real patient with me lately, so maybe I'm thinking about it all wrong."
+   },
+   {
+    "src": "page",
+    "when": "2026-10-27",
+    "kind": "parents",
+    "text": "My mom's always sayin' I should be nicer to people anyway."
+   }
+  ]
+ },
+ {
+  "popid": "POP-01001",
+  "name": "Mateo Jilner",
+  "tier": "4",
+  "status": "Active",
+  "pageDocs": 3,
+  "readError": null,
+  "row": {
+   "RoleType": "student",
+   "Neighborhood": "Rockridge",
+   "OrginCity": "",
+   "BirthYear": "2028",
+   "ageAt2042": 14,
+   "Gender": "male",
+   "MaritalStatus": "youth",
+   "SpouseId": null,
+   "spouseName": null,
+   "NumChildren": "0",
+   "ChildrenIds": [],
+   "childrenNames": [],
+   "ParentIds": [
+    "POP-00691"
+   ],
+   "parentNames": [
+    "Tom Jilner"
+   ],
+   "EmployerBizId": null,
+   "employerName": null,
+   "CitizenBio": null
+  },
+  "hits": [
+   {
+    "src": "page",
+    "when": "2026-11-28",
+    "kind": "age",
+    "text": "Why would he waste time on a 14-year-old?"
+   },
+   {
+    "src": "page",
+    "when": "2026-12-02",
+    "kind": "parents",
+    "text": "I mean, I’m just a kid, so I don’t really feel it the way my dad does."
+   }
+  ]
+ },
+ {
+  "popid": "POP-01039",
+  "name": "Ximena Mehta",
+  "tier": "4",
+  "status": "Active",
+  "pageDocs": 14,
+  "readError": null,
+  "row": {
+   "RoleType": "Bart Transit PR",
+   "Neighborhood": "Lake Merritt",
+   "OrginCity": "Oakland",
+   "BirthYear": "2002",
+   "ageAt2042": 40,
+   "Gender": "female",
+   "MaritalStatus": "married",
+   "SpouseId": "POP-00528 Deacon Seymour",
+   "spouseName": "Deacon Seymour",
+   "NumChildren": "",
+   "ChildrenIds": [],
+   "childrenNames": [],
+   "ParentIds": [],
+   "parentNames": [],
+   "EmployerBizId": "BIZ-00014",
+   "employerName": "BART Oakland Division",
+   "CitizenBio": null
+  },
+  "hits": [
+   {
+    "src": "page",
+    "when": "2026-10-30",
+    "kind": "spouse",
+    "text": "I mean, I'm a huge fan, and my husband Deacon is too."
+   },
+   {
+    "src": "page",
+    "when": "2026-11-01",
+    "kind": "spouse",
+    "text": "I mean, I'm a huge fan, and my husband Deacon is too."
+   },
+   {
+    "src": "page",
+    "when": "2026-11-07",
+    "kind": "spouse",
+    "text": "I'm a huge fan, and my husband Deacon is too."
+   }
+  ]
+ },
+ {
+  "popid": "POP-01144",
+  "name": "Benjamin Tsai",
+  "tier": "4",
+  "status": "Active",
+  "pageDocs": 2,
+  "readError": null,
+  "row": {
+   "RoleType": "Police Sergeant",
+   "Neighborhood": "Chinatown",
+   "OrginCity": "",
+   "BirthYear": "2006",
+   "ageAt2042": 36,
+   "Gender": "male",
+   "MaritalStatus": "married",
+   "SpouseId": null,
+   "spouseName": null,
+   "NumChildren": "0",
+   "ChildrenIds": [],
+   "childrenNames": [],
+   "ParentIds": [],
+   "parentNames": [],
+   "EmployerBizId": "BIZ-00024",
+   "employerName": "Oakland Police Department",
+   "CitizenBio": "Day-shift sergeant covering Chinatown and Downtown; speaks Cantonese at the counter when the interpreter is late."
+  },
+  "hits": [
+   {
+    "src": "page",
+    "when": "2026-11-05",
+    "kind": "children",
+    "text": "The kids look real, but I’ve seen too many promising rookies get rushed and burned out."
+   },
+   {
+    "src": "page",
+    "when": "2026-11-27",
+    "kind": "spouse",
+    "text": "My wife."
+   }
+  ]
+ },
+ {
+  "popid": "POP-01203",
+  "name": "Iris Pham",
+  "tier": "4",
+  "status": "Active",
+  "pageDocs": 2,
+  "readError": null,
+  "row": {
+   "RoleType": "Barista",
+   "Neighborhood": "Baylight District",
+   "OrginCity": "",
+   "BirthYear": "2018",
+   "ageAt2042": 24,
+   "Gender": "female",
+   "MaritalStatus": "single",
+   "SpouseId": null,
+   "spouseName": null,
+   "NumChildren": "",
+   "ChildrenIds": [],
+   "childrenNames": [],
+   "ParentIds": [],
+   "parentNames": [],
+   "EmployerBizId": null,
+   "employerName": null,
+   "CitizenBio": null
+  },
+  "hits": [
+   {
+    "src": "page",
+    "when": "2026-11-13",
+    "kind": "work",
+    "text": "I work at a coffee shop, so I know what it's like to be the person behind the counter that nobody thinks to name."
+   }
+  ]
+ }
+]

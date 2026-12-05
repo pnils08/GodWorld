@@ -1,0 +1,65 @@
+{
+ "popid": "POP-00184",
+ "name": "Brooklyn Nguyen",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Community Programs Coordinator",
+  "Neighborhood": "Fruitvale",
+  "OrginCity": "",
+  "BirthYear": "1986",
+  "ageAt2042": 56,
+  "Gender": "female",
+  "MaritalStatus": "single",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00094",
+  "employerName": "West Oakland Stabilization Fund",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 17 entries | ? → ? | Dominant:Neighborhood,Household,Daily | Archetype:Striver | Mods:relentless,magnetic,warm,curious,steady,family-minded | AsOf:c115]\nY3C5 — [Neighborhood] noticed the new streetlights went in before anyone had to ask\nY3C6 — [Personal] wondered if a decision from years back had been the right one\nY3C6 — [Sports] watched the ninth from a packed bar and walked home in a crowd that didn't want to disperse\nY3C6 — [Personal] found a quiet minute at Fruitvale BART area and felt the season starting to turn\nY3C7 — [Lifestyle] checked out a new shop that just opened nearby\nY3C7 — [Civic Perception] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C7 — [Civic Perception] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence\nY3C7 — [PrevEvening] heard about Downtown First Friday Live Music over in Downtown last night\nY3C8 — [Career-FieldChange] Changed fields — left West Oakland Community Center for an opening at West Oakland Stabilization Fund (Faith & Community)\nY3C8 — [Media] saved the Tribune clipping with their neighborhood in it — the good one\nY3C9 — [Personal-Composure-Down-S] overheard a goodbye at the corner that sounded permanent, and carried it a block\nY3C9 — [Daily-Integrity-Up-S] showed up to set up the chairs in the fellowship hall because if they didn't do it, no one would\nY3C9 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit\nY3C10 — [Education] sought more information due to recent city events\nY3C10 — [Undocked-Audience] spent the walk home insisting Daphne Stafford should have sold instead of holding\nY3C10 — [Sports-Win] checked the Civis Systems Field livestream just to see if the grass had been laid down yet\nY3C10 — [Sports-Fandom-Up-S] argued the bullpen order at the barbershop like it was city policy near a vendor by the transit stop\nY3C11 — [Background-Warmth-Up-S] brought home a new plant and picked its spot carefully\nY3C11 — [Sports-Fandom-Up-S] the crack of a bat echoes from a nearby screen, drawing a small crowd of pedestrians to pause\nY3C11 — [Daily-Warmth-Up-S] retold an old family story and caught a detail they'd never noticed\nY3C12 — [Background-Warmth-Up-S] felt warmth from Fruitvale's community connections\nY3C12 — [Undocked-Audience] argued over whether a night spent chasing contracts beats a night chasing the galaxy's own marks, now that the board counts the marks first\nY3C12 — [Undocked-Audience] spent the walk home insisting P Slayer should have sold instead of holding\nY3C12 — [Reputation] sat the chair and felt the night get small around the instruments\nY3C12 — [Reputation] the belt paid and the chair still felt like a job near a corner market\nY3C13 — [Media-Composure-Down-S] disagreed with a Tribune column out loud to an empty kitchen\nY3C14 — [Household-GameNight-Loss] skipped the postgame and went to bed early\nY3C14 — [Personal-Integrity-Down-S] agreed to split the task evenly and finished only their own half\nY3C14 — [Sports-Loss] argued A's loyalty versus Oaks curiosity over dinner and lost to both"
+ },
+ "page": [
+  {
+   "createdAt": "2026-09-07T18:16:35.750Z",
+   "type": "reflection",
+   "customId": "cp-POP-00184-c106-PRESS",
+   "content": "Toby Lamont? Yeah, I’ve seen him around the community center. He’s always got this energy, you know? Like he’s on a mission. I don’t know him personally, but you can tell he’s deeply invested in the neighborhood. He’s one of those people who makes you feel like West Oakland is in good hands."
+  },
+  {
+   "createdAt": "2026-10-22T17:30:21.130Z",
+   "type": "reflection",
+   "customId": "cp-POP-00184-c112-midday",
+   "content": "Martin. Yeah, he crossed my mind too. I think the truth is we're fine — we're good, actually — but there's a quiet distance that's crept in since I switched over to the Stabilization Fund. He still calls me for the stuff that matters, the block stuff, the kids' stuff, but it's not the same as when we were in the same building every day, trading stories over burnt coffee. I miss that. But I also know he's proud of me, and I'm proud of him, and that's enough for now. It's just… life got louder, and we got busier, and I have to believe that's not the same as drifting apart."
+  },
+  {
+   "createdAt": "2026-11-11T03:30:33.808Z",
+   "type": "reflection",
+   "customId": "cp-POP-00184-c115-night-tue",
+   "content": "It's the little things, honestly. The way the community center's coffee machine drips all night—I can hear it from my office. I know it's just a coffee machine. But it's become this tiny, constant reminder that I never leave this place at a decent hour, and the place never really goes quiet either. I keep the plant I brought home on my desk, and I watered it today, and I thought, \"When did I start keeping a plant at work because I'm here more than I'm home?\" That's the grating thing. And I know it doesn't matter—it's a coffee machine and a plant. But I think I'm just worn down, and my brain is pointing at the smallest things because the big ones—Martin, the distance, the neighborhood shifting under our feet—are too heavy to hold at 1 a.m. So I fixate on the drip. It's easier."
+  },
+  {
+   "createdAt": "2026-11-11T19:24:57.763Z",
+   "type": "reflection",
+   "customId": "cp-POP-00184-c115-PRESS-wed-denfmh",
+   "content": "I came out even on credits after Tuesday's UNDOCKED flight. I mined 3 copper ore, 3 iron ore, and 1 sol alloy ore flying through all those systems."
+  },
+  {
+   "createdAt": "2026-11-13T19:21:23.452Z",
+   "type": "reflection",
+   "customId": "cp-POP-00184-c115-PRESS-fri-iclikf",
+   "content": "It's the little things, honestly. The way the community center's coffee machine drips all night—I can hear it from my office. I know it's just a coffee machine. But it's become this tiny, constant reminder that I never leave this place at a decent hour, and the place never really goes quiet either."
+  },
+  {
+   "createdAt": "2026-11-14T15:15:25.120Z",
+   "type": "reflection",
+   "customId": "cp-POP-00184-c115-PRESS-sat-coodkb",
+   "content": "To be honest, my mining efforts didn't really pay off in terms of credits. I came out even on both Tuesday and Friday nights. I mined some copper, iron, and sol alloy ore, but it didn't translate into any profit."
+  }
+ ],
+ "readError": null
+}

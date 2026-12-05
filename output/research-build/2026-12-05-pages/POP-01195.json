@@ -1,0 +1,53 @@
+{
+ "popid": "POP-01195",
+ "name": "Elijah Brown",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Electrician",
+  "Neighborhood": "Rockridge",
+  "OrginCity": "",
+  "BirthYear": "2003",
+  "ageAt2042": 39,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00056",
+  "employerName": "Coastline Construction",
+  "CitizenBio": null,
+  "LifeHistory": "Promoted to Tier 4 in Cycle 110. GC emergence promotion — EmergenceCount 3, C110\nY3C7 — [Personal] felt unexpectedly nostalgic at the smell of rain on warm pavement near a bookstore corner\nY3C7 — [Holiday] felt the romantic atmosphere\nY3C9 — [Career] felt slightly more confident in their role\nY3C9 — [Neighborhood-Outabout-Up-S] smelled the al pastor roasting from three blocks down International and realized they hadn't eaten all day\nY3C9 — [Daily-Warmth-Up-S] carried three boxes of canned goods from the pantry truck and felt it in their lower back\nY3C9 — [Sports-Fandom-Up-S] traded an extra ticket for a promise to bring the kid next time\nY3C10 — [Personal-Composure-Down-S] couldn't shake a strange dream through the morning coffee near a tidy sidewalk stretch\nY3C10 — [Personal-Warmth-Up-S] thought about an old friend on the walk home\nY3C11 — [Neighborhood-Outabout-Up-S] felt quietly lucky to call Rockridge home near College Avenue\nY3C11 — [Neighborhood-Outabout-Up-S] felt a lift at OakHouse after the win\nY3C12 — [LifeEvent-Promotion-Up-S] A supervisor at Coastline Construction asked what they want next, and seemed to mean it.\nY3C12 — [Reputation] did not take the cheap shot and knew the hallway would still have an opinion near a bookstore corner\nY3C12 — [Reputation] sold the haul and then watched the tank price sit down on them\nY3C13 — [Neighborhood-Outabout-Up-S] felt a lift at OakHouse after the win\nY3C14 — [Neighborhood-Sociability-Up-M] had dinner with Soledad Coleman at OakHouse"
+ },
+ "page": [
+  {
+   "createdAt": "2026-11-10T03:30:25.353Z",
+   "type": "reflection",
+   "customId": "cp-POP-01195-c115-night-mon",
+   "content": "The little thing was the way the porch light at the end of the block flickered twice when I walked past tonight. I’ve walked that stretch a thousand times, and it never does that — or maybe it does, and I just don’t look up much. It made me stop for a second, and in that quiet I realized how rarely I actually notice the street I live on. Felt almost like the neighborhood was checking in on me, which is a dumb thought, but it stuck. I’m still holding onto it now, just that flicker, and it’s enough."
+  },
+  {
+   "createdAt": "2026-11-10T19:17:56.029Z",
+   "type": "reflection",
+   "customId": "cp-POP-01195-c115-PRESS-tue-dndkca",
+   "content": "I ended up 5th on the board after Monday night, with 28.13 points and 0 credits. I flew through a bunch of systems until the show's time ran out, and I came out even on credits."
+  },
+  {
+   "createdAt": "2026-11-13T19:21:49.950Z",
+   "type": "reflection",
+   "customId": "cp-POP-01195-c115-PRESS-fri-oaljeo",
+   "content": "I flew on UNDOCKED Thursday night and went through a bunch of systems until the show's time ran out. I ended up even on credits. My standing is 3rd of 30, with 38.35 points and 0 credits, so it didn't seem to hurt me."
+  },
+  {
+   "createdAt": "2026-11-14T15:15:15.293Z",
+   "type": "reflection",
+   "customId": "cp-POP-01195-c115-PRESS-sat-hfcdkm",
+   "content": "I didn't really have a strategy on my two nights on UNDOCKED. I just flew and tried to make it through as many systems as I could until the time ran out. I ended up even on credits both nights, so that was good."
+  }
+ ],
+ "readError": null
+}

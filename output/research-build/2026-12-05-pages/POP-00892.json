@@ -1,0 +1,63 @@
+{
+ "popid": "POP-00892",
+ "name": "Geneva Zhou",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Elevator Mechanic",
+  "Neighborhood": "West Oakland",
+  "OrginCity": "Oakland",
+  "BirthYear": "2010",
+  "ageAt2042": 32,
+  "Gender": "female",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "3",
+  "ChildrenIds": [
+   "POP-01197"
+  ],
+  "childrenNames": [
+   "Rosa Zhou"
+  ],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00020",
+  "employerName": "Baylight Construction Authority",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 13 entries | ? → ? | Dominant:Neighborhood,Money,Compressed | Archetype:Drifter | AsOf:c116]\nY3C2 — [Civic Perception] recognized the OARI van idling outside the corner store and knew better than to ask who they were waiting for\nY3C6 — [Work] traced a rattling car to a worn cable guide two floors up near a neighborhood bakery\nY3C6 — [Civic Perception] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence\nC111 — [Birth] welcomed a new child into their family\nY3C7 — [Lifestyle] spent too long in a bookstore aisle they'd never stopped at\nY3C7 — [Daily] retold an old family story and caught a detail they'd never noticed\nY3C7 — [Neighborhood] dodged the running groups circling the lake and found a quiet bench near the pergola\nY3C7 — [PrevEvening] noticed neighbors being more watchful today near a campus quad\nY3C8 — [Neighborhood-Outabout-Up-S] noticed West Oakland's industrial character\nY3C8 — [Personal-Openness-Up-S] watched an old man feed pigeons like a ritual and wondered what theirs was\nY3C9 — [Undocked-Audience] made a night of it for UNDOCKED — chairs in the hallway, someone keeping score on a napkin\nY3C9 — [Civic Perception-Openness-Down-S] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C9 — [Neighborhood-Sociability-Up-S] waved at the regulars on the usual route, all present and accounted for\nY3C10 — [Sports-Win] priced Oaks season tickets and started a savings jar on the counter\nY3C10 — [Neighborhood-Outabout-Up-S] caught themselves bragging a little about the neighborhood lately\nY3C10 — [Daily-Integrity-Up-S] showed up to set up the chairs in the fellowship hall because if they didn't do it, no one would\nY3C10 — [Bond] Winston Clarke became a real friend, not just a colleague\nY3C11 — [Neighborhood-Outabout-Up-S] felt a lift at West Side Cafe after the win\nY3C12 — [Media] caught the recap of last night's game at the counter and stayed for the second retelling\nY3C12 — [Civic Perception-Composure-Up-S] heard someone at the cafe complain about the Baylight District noise and bit their tongue near a student cafe\nY3C13 — [LifeEvent-Promotion-Down-S] A coworker at Baylight Construction Authority with less time in got the assignment they had asked about.\nY3C13 — [Civic Perception-Openness-Down-S] walked past the renderings for the Temescal Community Health Center and decided it would never look like that near a local pop-up\nY3C14 — [Neighborhood-Sociability-Up-M] met Winston Clarke for coffee at Nino's and lost track of the hour\nY3C14 — [Undocked-Audience] explained to the table that the board counts what the galaxy itself writes down — a first jump, ten systems seen, fuel handed to another captain — and credits only break a tie\nY3C14 — [Neighborhood-Outabout-Up-S] caught themselves bragging a little about the neighborhood lately"
+ },
+ "page": [
+  {
+   "createdAt": "2026-07-18T22:00:37.816Z",
+   "type": "reflection",
+   "customId": "cp-POP-00892-c101-CONVO",
+   "content": "(Chuckles, rubbing my knee) That old mugwort brew never fails to knock the rust loose. Portland's fine, but honestly... (glances at the elevator maintenance log on the counter) I keep finding reasons to come back to this old neighborhood. How's that knee of yours holding up?\n(Nods, eyes crinkling at the corners) Funny how those weeds outlast everything, isn't it? (Pulls a small tin from my pocket) Made some fresh salve last week - figured you'd need it with ball season starting. That rookie pitcher's been keeping your elevators busy, huh?\n(Shaking head with a soft laugh) Nah, these kids today want their fancy CBD creams and such. (Pauses, looking at your hands) Though I did show Winston's grandson how to harvest the mugwort proper - kid actually listened, for once. Still got that stubborn Zhou streak in him."
+  },
+  {
+   "createdAt": "2026-10-15T02:30:18.896Z",
+   "type": "reflection",
+   "customId": "cp-POP-00892-c111-night",
+   "content": "Tess is asleep next to me, and the baby's finally down. I keep thinking about how quiet it gets in here at night—how the whole city could be gone and I wouldn't notice. It's not the big stuff, the changing diapers or the feedings. It's watching Rosa press her nose against the crib bars, real gentle, like she's afraid she'll break something. I never knew I could hold two people this tight in my head at once. It's changing how I walk down the street, too—I catch myself looking at curbs and fences different, like I'm already planning where a kid can run safe."
+  },
+  {
+   "createdAt": "2026-10-19T18:18:22.461Z",
+   "type": "reflection",
+   "customId": "cp-POP-00892-c112-PRESS",
+   "content": "My life has changed a lot since welcoming a new child. It's not the big stuff like changing diapers or feedings that's surprising, it's the little moments like watching Rosa press her nose against the crib bars gently, like she's afraid of something. The house feels quieter at night now, like the whole city could be gone and I wouldn't notice."
+  },
+  {
+   "createdAt": "2026-10-29T17:30:24.428Z",
+   "type": "reflection",
+   "customId": "cp-POP-00892-c113-midday",
+   "content": "The elevator in that old building on Market Street’s been acting up again, so I was checking the cables when I noticed a crack in the sidewalk by the laundry mat—just wide enough for a dandelion to push through, and it's already got a bud on it. Nobody’s gonna care about that, but it made me stop. I’ve been thinking about how quiet the house gets at night with the new baby, and that little root holding on through the concrete, it’s the same kind of stubborn. Rosa’s been pressing her nose against the crib bars real gentle, like she’s checking if the baby’s still breathing, and I guess that’s what I was doing with that weed—just checking something’s still there."
+  },
+  {
+   "createdAt": "2026-11-26T19:17:42.926Z",
+   "type": "reflection",
+   "customId": "cp-POP-00892-c117-PRESS-thu-kmkdaf",
+   "content": "Oh, that. Yeah, that happened. There was a maintenance upgrade project on the old freight elevators down at the port—the ones that handle the shipping containers. It's a big job, lots of moving parts, and I've been on those units before. I put in for it, figured my time on the docks would count for something.\n\nI heard about it the way you usually do around here—one of the guys on the morning crew mentioned it over coffee, said the paperwork was already posted. I checked the board myself, and sure enough, the name on it wasn't mine. It was a kid who's been with the authority maybe two years, good enough, but he hasn't had to deal with the salt corrosion or the load-balancing issues on those old beasts.\n\nWhat did I do next? I went back to my toolbox, finished the call I was on, and took the rest of the day to chew on it. I thought about saying something to the foreman, but I've been around long enough to know that pushing too hard on that stuff just makes you the guy who complains. So I kept my mouth shut, did my work, and went home to Tess and the kids. Honestly, the baby's got a cold, so that put things in perspective pretty quick. It's just an assignment. It'll come around again."
+  }
+ ],
+ "readError": null
+}

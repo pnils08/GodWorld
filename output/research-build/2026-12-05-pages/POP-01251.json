@@ -1,0 +1,35 @@
+{
+ "popid": "POP-01251",
+ "name": "Elijah Davis",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Barista",
+  "Neighborhood": "Grand Lake",
+  "OrginCity": "",
+  "BirthYear": "2002",
+  "ageAt2042": 40,
+  "Gender": "male",
+  "MaritalStatus": "single",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": null,
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "Arrived in Grand Lake with the Cycle 117 migration wave — one of the households that filled the neighborhood's empty streets. Migration wave: settled Grand Lake under the citizen floor. Promoted during spring renewal. Cycle marked by heightened city movement. \nY3C14 — [Micro-Event-Composure-Down-S] drove the whole way home without remembering a single turn\nY3C14 — [Sports-Loss] memorized the starting five for the Oaks and tested themselves on the BART ride home"
+ },
+ "page": [
+  {
+   "createdAt": "2026-11-24T13:30:25.361Z",
+   "type": "reflection",
+   "customId": "cp-POP-01251-c117-morning-tue",
+   "content": "Honestly? I'm hoping the morning rush is smooth and I don't burn the first batch of oat milk. That sounds small, but it sets the whole day right. And I'm dreading... I guess I'm dreading the moment someone brings up Mark Aitken leaving. I get it, it's big news, everyone's got feelings. But I've got a regular, older guy, comes in every day for a black coffee and the paper. He's been an A's fan since the seventies. I just don't want to see that look in his eyes today, you know? The city's been through enough."
+  }
+ ],
+ "readError": null
+}

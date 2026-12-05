@@ -1,0 +1,57 @@
+{
+ "popid": "POP-00654",
+ "name": "Willy Wally",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "International Trade Consultant",
+  "Neighborhood": "Rockridge",
+  "OrginCity": "",
+  "BirthYear": "1994",
+  "ageAt2042": 48,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "1",
+  "ChildrenIds": [
+   "POP-01012"
+  ],
+  "childrenNames": [
+   "Mateo Wally"
+  ],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00012",
+  "employerName": "Port of Oakland",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 13 entries | ? → ? | Dominant:Daily,Neighborhood,Personal | Archetype:Anchor | Mods:outgoing,steady,family-minded,a real fan | AsOf:c116]\nY3C5 — [Personal] realized they're becoming more like an older relative — and didn't mind near a tidy sidewalk stretch\nY3C5 — [Daily] heard the safety talk and walked a little faster after dark\nY3C6 — [Neighborhood] waited thirty minutes for a table at a brunch spot because the out-of-town friends insisted on it\nY3C6 — [Civic Perception] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C7 — [Neighborhood] heard the steady thump of a bassline from three cars down at the stoplight and nodded along\nY3C7 — [Media] saved the Tribune clipping with their neighborhood in it — the good one\nY3C7 — [Daily] retold an old family story and caught a detail they'd never noticed near a bookstore corner\nY3C7 — [Sports] a group of fans huddle under an awning debating last night's game, their voices rising above the sound of rain hitting the pavement\nY3C8 — [LifeEvent-Promotion-Up-S] Someone from another team at Port of Oakland asked if they would ever consider moving over.\nY3C8 — [Neighborhood-Composure-Down-S] noticed a familiar face missing from the morning routine\nY3C8 — [Personal-Openness-Up-S] watched an old man feed pigeons like a ritual and wondered what theirs was\nY3C8 — [Civic Perception-Composure-Up-S] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C9 — [Civic Perception-Composure-Up-S] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C10 — [Media] saved the Tribune clipping with their neighborhood in it — the good one\nY3C11 — [Personal-Composure-Up-S] caught their reflection in a shop window and stood a little straighter\nY3C12 — [Undocked-Audience] kept the secret that they check the UNDOCKED names every cycle the way some people check scores\nY3C12 — [Neighborhood-Sociability-Up-S] talked with a stranger long enough to learn a name\nY3C12 — [Civic Perception-Openness-Down-S] read the flyer about the Fruitvale Transit Hub delays and shook their head at the timeline\nY3C12 — [Sports-Fandom-Up-S] caught the recap at the counter this morning and stayed for the second retelling\nY3C12 — [Money] the last debt cleared — the ledger finally reads clean\nY3C13 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit\nY3C13 — [Micro-Event-Composure-Down-S] drove the whole way home without remembering a single turn\nY3C14 — [Personal-Drive-Down-S] quit the practice schedule on the fourth day and stopped looking at the chart"
+ },
+ "page": [
+  {
+   "createdAt": "2026-07-14T17:30:15.996Z",
+   "type": "reflection",
+   "customId": "cp-POP-00654-c101-midday",
+   "content": "Huh. Mateo and I... we used to be tight, real tight. But these days? It's mostly just birthday texts and the occasional family gathering. I keep meaning to call more, but then work and the kids take over and... well. I guess we're still family, but it's different now. Not bad different, just... quieter. Sometimes I miss how we used to talk for hours about nothing."
+  },
+  {
+   "createdAt": "2026-07-14T22:00:29.666Z",
+   "type": "reflection",
+   "customId": "cp-POP-00654-c101-CONVO",
+   "content": "\"Mateo? Hey, man, it's been too long. Was just thinking about you the other day when I heard that old Springsteen song come on the radio - remember how we used to blast that in your old Camaro?\" *adjusts grocery bag in arm* \"How you been?\"\n\"Yeah, caught that news too - crazy money, right?\" *shifts weight and chuckles* \"Though I bet Vinnie Keane over at the corner store's already complaining about how they should've kept the young guys moving up. You still following the farm system as close as you used to?\"\n\"That'd be good - real good.\" *smiles wistfully* \"Feels like we used to talk about everything back then, from pitching rotations to... well, whatever was on our minds. We should make that happen soon, Mateo. Don't let it be another year, yeah?\""
+  },
+  {
+   "createdAt": "2026-07-30T17:30:15.137Z",
+   "type": "reflection",
+   "customId": "cp-POP-00654-c102-midday",
+   "content": "The bakery on College had the back door propped open again when I walked by this morning – same way Mateo and I used to sneak free day-old baguettes when we were kids. Caught that yeasty smell and for half a second I was sixteen again, grease stains on our jeans from his busted Camaro. Funny how your nose remembers what your head forgets. Almost turned around to tell him about it before remembering it's been years since we had that kind of rapport. Left the voicemail unsent."
+  },
+  {
+   "createdAt": "2026-08-09T22:00:30.751Z",
+   "type": "reflection",
+   "customId": "cp-POP-00654-c102-CONVO",
+   "content": "\"Mateo? Hey, man, it’s been too long. Was just thinking about you the other day when I heard that old Springsteen song come on the radio—remember how we used to blast that in your old Camaro?\" I adjust my grocery bag in my arm. \"How you been?\"\n\"Yeah, caught that news too—crazy money, right?\" I chuckle and shift my weight. \"Kid’s been working for it though. You still catching games when you can, or are you too buried in schoolwork these days?\"\n\"Yeah, real weird move.\" I frown, remembering Benji's last outing. \"Guy's got the stuff, just needs to find his rhythm again. Makes me think of when Dad used to say pitching's like life—gotta adjust or get left behind.\" A pause. \"We should catch a game together soon. Feels like ages since we just talked.\""
+  }
+ ],
+ "readError": null
+}

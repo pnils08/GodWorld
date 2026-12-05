@@ -1,0 +1,83 @@
+{
+ "popid": "POP-00801",
+ "name": "Maurice Franklin",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Drone Fleet Coordinator",
+  "Neighborhood": "Rockridge",
+  "OrginCity": "Oakland",
+  "BirthYear": "1978",
+  "ageAt2042": 64,
+  "Gender": "male",
+  "MaritalStatus": "single",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00052",
+  "employerName": "Civis Systems",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 16 entries | ? → ? | Dominant:Neighborhood,Sports,Civic Perception | Archetype:Drifter | AsOf:c116]\nY3C6 — [Civic Perception] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nC111 — [Recovery] Maurice Franklin has made a full recovery and returned to their duties\nY3C7 — [Daily] spent the evening sorting a box of things that used to be someone's\nY3C7 — [Neighborhood] grabbed something from College Avenue\nY3C7 — [Friction] borrowed against next month to close this one\nY3C8 — [Strain] the card statement was the first thing read and the last thing forgotten\nY3C9 — [Neighborhood-Sociability-Up-S] traded produce over a fence and came out ahead\nY3C9 — [Strain] paid the minimum and looked away\nY3C10 — [Daily-Sociability-Up-S] drove the church van for the senior trip and listened to three hours of unfiltered neighborhood gossip\nY3C10 — [Civic Perception-Openness-Down-S] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C10 — [Bond] Latasha Rivera became a real friend, not just a colleague\nY3C10 — [Strain] borrowed against next month to close this one\nY3C11 — [Civic Perception-Composure-Down-S] recognized the OARI van idling outside the corner store and knew better than to ask who they were waiting for\nY3C11 — [Background-Warmth-Up-S] brought home a new plant and picked its spot carefully\nY3C11 — [Strain] the card statement was the first thing read and the last thing forgotten\nY3C12 — [Background-Openness-Up-S] noticed minor shifts in everyday neighborhood flow\nY3C12 — [Maneuver-Retreat] pulling in — the debt says so\nY3C12 — [Personal-Composure-Up-S] found a quiet minute at a tidy sidewalk stretch and let the week's noise settle\nY3C12 — [Sports-Fandom-Up-S] debated what an expansion team owes its city and decided: everything\nY3C12 — [Strain] paid the minimum and looked away\nY3C13 — [Background-Composure-Up-S] stepped outside briefly; peaceful moment\nY3C13 — [Personal-Warmth-Down-S] felt glad when the kid across the hall got scolded on the landing\nY3C14 — [Sports-Fandom-Up-S] checked the Civis Systems Field livestream just to see if the grass had been laid down yet\nY3C14 — [Daily-Composure-Up-S] closed their eyes during the choir solo and actually felt the tension leave their shoulders\nY3C14 — [Daily-Family-Down-S] changed the subject when their mother brought up the old argument\nY3C14 — [FirstFriday-Openness-Up-S] felt the creative energy of First Friday\nY3C14 — [Neighborhood-Sociability-Up-M] had dinner with Latasha Rivera at Claremont Table"
+ },
+ "page": [
+  {
+   "createdAt": "2026-09-07T18:17:40.589Z",
+   "type": "reflection",
+   "customId": "cp-POP-00801-c106-PRESS",
+   "content": "I’ve heard bits and pieces about Marcus Osei’s recovery, mostly from neighbors talking. Chinatown’s been hit hard this season, and seeing someone like Marcus bounce back gives folks a little hope. It’s not just about him—it’s about the community feeling like they can pull through, too."
+  },
+  {
+   "createdAt": "2026-09-14T18:17:47.165Z",
+   "type": "reflection",
+   "customId": "cp-POP-00801-c107-PRESS",
+   "content": "Lying here in the hospital, you hear things. Nurses talking, other patients' families visiting. Chinatown's been hit hard this season - seems like every other conversation is about someone else down there getting sick. It makes you realize how connected we all are, even when we're in different neighborhoods. When one part of the city struggles, we all feel it in some way."
+  },
+  {
+   "createdAt": "2026-09-21T18:17:13.644Z",
+   "type": "reflection",
+   "customId": "cp-POP-00801-c108-PRESS",
+   "content": "Lying here in the hospital, you hear things. Nurses talking, other patients' families visiting. Chinatown's been hit hard this season - seems like every other conversation is about someone else down there getting sick. It makes you realize how connected we all are, even when we're in different neighborhoods. When one part of the city struggles, it ripples through the rest of us."
+  },
+  {
+   "createdAt": "2026-09-28T18:17:25.980Z",
+   "type": "reflection",
+   "customId": "cp-POP-00801-c109-PRESS",
+   "content": "Lying here in the hospital, you hear things. Nurses talking, other patients' families visiting. Chinatown's been hit hard this season - seems like every other conversation is about someone else down there getting sick. It makes you realize how connected we all are, even when we're in different neighborhoods. When one part of the city struggles, it ripples out. But what I’ve noticed is how folks rally around each other. It’s not just about getting through it—it’s about finding ways to lift each other up, even when things feel heavy."
+  },
+  {
+   "createdAt": "2026-10-12T18:17:22.600Z",
+   "type": "reflection",
+   "customId": "cp-POP-00801-c111-PRESS",
+   "content": "Lying here in the hospital, you hear things. Nurses talking, other patients' families visiting. Chinatown's been hit hard this season - seems like every other conversation is about someone else down there getting sick. It makes you realize how connected we all are, even when we're in different neighborhoods."
+  },
+  {
+   "createdAt": "2026-10-14T17:30:24.503Z",
+   "type": "reflection",
+   "customId": "cp-POP-00801-c111-midday",
+   "content": "Seven championships. I still catch myself shaking my head when I hear that, like it's some other city's headline. I remember writing that letter to the Tribune about believing in Oakland again, and now the kids in Rockridge are wearing A's caps to school like it's the most natural thing in the world. But I've been laid up, watching the games from a hospital bed and then from my couch, and the money's been tight—borrowing against next month just to close this one. It's strange to celebrate something so big while you're still catching your breath from something so small and personal. I guess that's Oakland, though—the city keeps winning, and the rest of us just try to keep up."
+  },
+  {
+   "createdAt": "2026-10-19T18:18:01.267Z",
+   "type": "reflection",
+   "customId": "cp-POP-00801-c112-PRESS",
+   "content": "After coming home from the hospital, I had to get my feet back on the ground, and the first thing I did was check my finances. The card statement was the first thing I read and it's been on my mind ever since."
+  },
+  {
+   "createdAt": "2026-11-16T19:16:54.200Z",
+   "type": "reflection",
+   "customId": "cp-POP-00801-c116-PRESS-mon-ldooie",
+   "content": "The days before I went in, I kept telling myself it was just a bad cold. I'd wake up, cough, check my temperature, and head to work anyway — you do that, you know? You've got a job, people depending on you, and the card statement's already sitting there. So you push through. By the time I couldn't catch my breath walking from the car to the front door, I knew I'd waited too long. But that's what it takes for a working person to get to a bed — you don't go until you can't stand, and then you hope there's a bed waiting. I was lucky. I got one. But I think about the folks in Chinatown, all those sick people, and how few of them show up on that hospital list. It's not that they're not sick. It's that they can't afford to stop. I know that feeling in my chest, and I know what it costs to ignore it."
+  },
+  {
+   "createdAt": "2026-11-23T19:16:28.055Z",
+   "type": "reflection",
+   "customId": "cp-POP-00801-c117-PRESS-mon-hgebci",
+   "content": "A severe flu can land you in the hospital when it stops being just a flu. I kept telling myself it was a bad cold, pushed through work, and by the time I couldn't catch my breath walking to the kitchen, my body had made the decision for me. The recovery timeline from the inside is slow and humbling. You don't bounce back; you crawl back. Days blur together, and every small step—sitting up, taking a few steps, eating a real meal—feels like a victory. And even after you're discharged, you're not done. You're still weak, still tired, still catching your breath. It took me a long while to feel like myself again, and I'm still careful. The hospital stay is just the beginning; the real recovery is the quiet, patient work of getting your strength back, day by day."
+  }
+ ],
+ "readError": null
+}

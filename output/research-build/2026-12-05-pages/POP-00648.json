@@ -1,0 +1,41 @@
+{
+ "popid": "POP-00648",
+ "name": "Mart Johns",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Nurse Aide",
+  "Neighborhood": "KONO",
+  "OrginCity": "",
+  "BirthYear": "2004",
+  "ageAt2042": 38,
+  "Gender": "male",
+  "MaritalStatus": "single",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00015",
+  "employerName": "Oakland Hospital",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 19 entries | ? → ? | Dominant:Neighborhood,Sports,Personal | Archetype:Drifter | AsOf:c116]\nY3C6 — [Personal] found a quiet minute at a front porch and $MOOD\nY3C7 — [Personal] found a quiet minute at a small park and still riding the high from last night's win\nY3C8 — [Civic Perception-Sociability-Up-S] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C8 — [Sports-Fandom-Up-S] told the story of their first A's game again, and nobody minded\nY3C8 — [Background-Warmth-Up-S] brought home a new plant and picked its spot carefully\nY3C8 — [Civic Perception-Composure-Up-S] saw an Oakland Alternative Response Initiative team de-escalate a situation quietly on the corner\nY3C8 — [Relocation-Composure-Up-M] moved from Adams Point to KONO — leaving Adams Point for a better fit\nY3C9 — [Neighborhood-Outabout-Up-S] noticed murals along the streets\nY3C9 — [Civic Perception-Openness-Down-S] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C10 — [PrevEvening-Composure-Down-S] stayed cautious after hearing last night felt tense\nY3C10 — [Civic Perception-Warmth-Up-S] helped a neighbor navigate the West Oakland Stabilization Fund portal because the interface was confusing\nY3C10 — [Daily-Composure-Up-S] closed their eyes during the choir solo and actually felt the tension leave their shoulders\nY3C11 — [Personal-Composure-Down-S] wondered if a decision from years back had been the right one\nY3C11 — [Daily-Composure-Up-S] closed their eyes during the choir solo and actually felt the tension leave their shoulders\nY3C11 — [PrevEvening-Sociability-Up-S] avoided Jack London after hearing about last night's crowds\nY3C12 — [Neighborhood-Outabout-Up-S] noticed more people along the Telegraph corridor after dark\nY3C12 — [Lifestyle-Openness-Up-S] looked up how something works and came away more amazed, not less\nY3C12 — [Neighborhood-Outabout-Up-S] watched the morning shuttles roll along the waterfront into the Baylight District and timed their own walk to beat them\nY3C12 — [Personal-Composure-Down-S] couldn't shake a strange dream through the morning coffee\nY3C12 — [Civic Perception-Openness-Down-S] read the flyer about the Fruitvale Transit Hub delays and shook their head at the timeline near a mural-lined block\nY3C13 — [Personal-Composure-Up-S] found a quiet minute at a DIY show space and felt the season starting to turn\nY3C13 — [Daily-Warmth-Up-S] organized the clothing drive donations and recognized a coat they had donated two years ago\nY3C13 — [Micro-Event-Composure-Down-S] answered 'how's it going' the exact same way for the fifth time this week near a mural-lined block\nY3C13 — [Neighborhood-Outabout-Up-S] watched the morning shuttles roll along the waterfront into the Baylight District and timed their own walk to beat them near a pop-up studio\nY3C14 — [Background-Outabout-Down-S] pulled the blanket higher instead of answering the front door\nY3C14 — [Media-Composure-Down-S] disagreed with a Tribune column out loud to an empty kitchen"
+ },
+ "page": [
+  {
+   "createdAt": "2026-08-21T18:18:05.952Z",
+   "type": "reflection",
+   "customId": "cp-POP-00648-c104-PRESS",
+   "content": "I've heard that Mark Aitken was spotted at the Adams Point United Methodist Church, but I don't really know what to make of it. I've lived in Adams Point for a while and I've never really seen him around before, so it's a bit surprising to me.\n\n---\n\nI've heard that Mark Aitken was at Adams Point United Methodist Church, but I don't really know what to make of it. I've lived in Adams Point for a while and I've never seen him around before. It's just something I've heard, that's all.\n\n---\n\nI've heard that Mark Aitken was spotted at the Adams Point United Methodist Church, but I don't really know what to make of it. As a Nurse Aide, I'm used to focusing on my patients, not local news. It's just something I've heard around the neighborhood, that's all.\n\n---\n\nI've heard that Mark Aitken visited Adams Point United Methodist Church, it's been talked about around the neighborhood, but I don't know much about it personally."
+  },
+  {
+   "createdAt": "2026-09-04T18:20:12.256Z",
+   "type": "reflection",
+   "customId": "cp-POP-00648-c105-PRESS",
+   "content": "I've noticed that having someone like Benji Dillon around can bring a lot of attention to our neighborhood, and as a Nurse Aide, I'm used to seeing people from all walks of life, but it's interesting to see how his presence affects the everyday lives of people in Adams Point."
+  }
+ ],
+ "readError": null
+}

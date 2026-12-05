@@ -1,0 +1,41 @@
+{
+ "popid": "POP-00324",
+ "name": "Milan Warmon",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Ceramicist",
+  "Neighborhood": "Temescal",
+  "OrginCity": "",
+  "BirthYear": "1980",
+  "ageAt2042": 62,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "3",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "SELF_EMPLOYED",
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 9 entries | ? → ? | Dominant:Civic Perception,Compressed,Personal | Archetype:Caretaker | Mods:driven,steady,family-minded | AsOf:c116]\nY3C2 — [Maneuver-Climb] playing to climb — the money next\nY3C2 — [Lifestyle] listened to a style of music they'd always skipped, twice near a clinic waiting room\nY3C2 — [Neighborhood] dodged the running groups circling the lake and found a quiet bench near the pergola\nY3C2 — [Neighborhood] grabbed coffee from the cart outside Kaiser Permanente Oakland before the morning rush hit\nY3C3 — [Media] saved the Tribune clipping with their neighborhood in it — the good one\nY3C3 — [Background] rearranged the front room and kept walking in to look at it\nY3C3 — [Lifestyle] looked up how something works and came away more amazed, not less\nY3C5 — [Weather] watched fog settle over Temescal while the rest of the city stayed clear\nY3C6 — [Civic Perception] attended a community feedback session for the Fruitvale Transit Hub Phase II and actually felt heard\nY3C6 — [Neighborhood] walked the perimeter of the Coliseum District Development and tried to picture what it would look like in five years\nY3C6 — [Daily] learned the video-call button by heart because that's where the grandkid lives most days\nY3C7 — [Lifestyle] started a small project with no deadline and no reason\nY3C8 — [Personal-Composure-Up-S] found a quiet minute at a Temescal cafe and still riding the high from last night's win\nY3C9 — [Personal-Warmth-Up-S] thought about an old friend on the walk home\nY3C9 — [Lifestyle-Openness-Up-S] tried a new recipe that mostly worked\nY3C10 — [QoL-Outabout-Down-S] found another shop on the block keeping short hours\nY3C10 — [Neighborhood-Warmth-Up-S] helped someone carry groceries up the block\nY3C10 — [Personal-Openness-Up-S] remembered a teacher who'd said one thing that stuck\nY3C11 — [Neighborhood-Openness-Up-S] noticed three new pop-up restaurants on Telegraph and wondered how long any of them would last\nY3C12 — [QoL] watched a neighbor pack up for somewhere cheaper\nY3C13 — [Civic Perception-Openness-Down-S] walked past the renderings for the Temescal Community Health Center and decided it would never look like that\nY3C13 — [Daily-Warmth-Down-S] sorted the donation bags and judged, privately, what people had seen fit to give\nY3C13 — [Civic Perception-Outabout-Up-S] took the long way home just to check the Baylight fence line's progress\nY3C13 — [Civic Perception-Composure-Up-S] heard someone at the cafe complain about the Baylight District noise and bit their tongue\nY3C14 — [Civic Perception-Sociability-Up-S] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C14 — [Daily-Family-Up-M] played catch with Jax Caldera until it got too dark to see the ball"
+ },
+ "page": [
+  {
+   "createdAt": "2026-07-21T20:30:15.392Z",
+   "type": "reflection",
+   "customId": "cp-POP-00324-c102-afternoon",
+   "content": "The way the light hits the chipped blue glaze on that one ceramic planter outside the corner store—same one I’ve passed for years, but today it caught me. Like the glaze had finally given up trying to be perfect and just let the cracks shine. Makes me think about that bowl I over-fired last week, the one with the hairline fracture running through the base. Maybe I’ll keep it instead of tossing it. Danny would call that sentimental, but hell, everything’s got its breaks if you look close enough."
+  },
+  {
+   "createdAt": "2026-10-02T12:30:22.668Z",
+   "type": "reflection",
+   "customId": "cp-POP-00324-c109-morning",
+   "content": "Danny’s got that easy charm, the kind that makes you forget he’s younger, sharper, moving in a world I don’t. But there’s a respect there, beneath it—he asks about my work like he means it, not just to be polite. Sometimes I catch him studying my hands when I’m shaping clay, like he’s trying to figure out the trick to making something last. We’re not close, not really, but there’s a quiet understanding—he’s got his spotlight, I’ve got my kiln. Enough to nod at over coffee, enough to mean it."
+  }
+ ],
+ "readError": null
+}

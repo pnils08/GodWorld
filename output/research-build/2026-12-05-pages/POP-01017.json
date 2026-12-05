@@ -1,0 +1,41 @@
+{
+ "popid": "POP-01017",
+ "name": "Valentina Campbell",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Server",
+  "Neighborhood": "Jack London",
+  "OrginCity": "",
+  "BirthYear": "2024",
+  "ageAt2042": 18,
+  "Gender": "female",
+  "MaritalStatus": "single",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00041",
+  "employerName": "Green & Gold Tavern",
+  "CitizenBio": null,
+  "LifeHistory": "Y3C7 — [CareerState] industry=service|employer=large|level=1|tenure=1|income=low|careerMod=0.92|lastT=0|skill=general:0.21,operations:0.02|bizId=BIZ-00041|Updated:c111\n[Compressed: 10 entries | ? → ? | Dominant:Neighborhood,Compressed,Maneuver-Retreat | Archetype:Drifter | AsOf:c116]\nY3C4 — [Background] brought home a new plant and picked its spot carefully\nY3C4 — [Strain] paid the minimum and looked away\nY3C5 — [Daily] a board game came off the shelf and old rivalries resumed where they'd paused\nY3C5 — [PrevEvening] left the playoff watch party with hoarse vocals and sticky shoes\nY3C5 — [Strain] borrowed against next month to close this one\nY3C6 — [Personal] caught a stranger humming their song and felt briefly, wrongly, known\nY3C6 — [Sports] sensed the city's sports excitement\nY3C6 — [Money] defaulted on the debts — the savings are gone and the record carries it\nY3C7 — [Maneuver-Hold] settling — the house first\nY3C7 — [Career] saw minor shifts in workplace expectations\nY3C7 — [Sports] the crack of a bat echoes from a nearby screen, drawing a small crowd of pedestrians to pause\nY3C8 — [Friction] noticed the corner had a different crowd after dark\nY3C9 — [LifeEvent-Promotion-Up-S] Was asked to run the morning meeting at Green & Gold Tavern while the lead was out.\nY3C9 — [Neighborhood-Openness-Up-S] noticed three new pop-up restaurants on Telegraph and wondered how long any of them would last\nY3C9 — [Daily-Composure-Down-S] moved a bill to next month and tried not to think about it\nY3C10 — [PrevEvening-Sociability-Up-S] noticed the neighborhood was still buzzing from last night near a bar patio\nY3C10 — [Daily-Composure-Up-S] closed their eyes during the choir solo and actually felt the tension leave their shoulders\nY3C11 — [Civic Perception-Openness-Up-S] attended a community feedback session for the Fruitvale Transit Hub Phase II and actually felt heard\nY3C12 — [Neighborhood-Outabout-Up-S] noticed the new streetlights went in before anyone had to ask\nY3C12 — [Bond] Dmitri Soto became a real friend, not just a colleague\nY3C13 — [Lifestyle-Openness-Down-S] skipped past the song they didn't know to get to the one they did\nY3C13 — [Neighborhood-Sociability-Down-S] turned down the neighbor's offer and closed the door before they finished asking\nY3C13 — [Civic Perception-Warmth-Down-S] watched a neighbor fight the Stabilization Fund portal on a phone and kept what they knew to themselves\nY3C13 — [Neighborhood-Sociability-Down-S] said \"we should get together\" to a neighbor and meant the opposite near a late-night counter\nY3C14 — [Civic-Openness-Up-S] sat on the first committee and learned what a quorum was the hard way\nY3C14 — [Neighborhood-Sociability-Up-M] had dinner with Ollie Campbell at Dockhouse BBQ\nY3C14 — [Daily-Composure-Down-S] patched a jacket sleeve instead of replacing it and called it fine\nY3C14 — [Personal-Drive-Down-S] let someone else volunteer and studied the table until it was settled\nY3C14 — [Civic Perception-Sociability-Up-S] watched a Baylight shuttle and a city bus pull up side by side at the light and waved at both drivers"
+ },
+ "page": [
+  {
+   "createdAt": "2026-07-11T23:43:04.856Z",
+   "type": "reflection",
+   "customId": "cp-POP-01017-c126-CONVO",
+   "content": "\"Ollie! Yeah, I'm still at the center most afternoons. Honestly? It's been kinda wild—I swear more people come in every week needing help. But it feels good to be doing something, you know?\" *sips coffee, trying to shake off last night's weird dream* \"How about you? Still playing ball?\"\n\"Oh my god, those pretzels were the best! I still remember bringing them to school and everyone trying to trade me for them.\" *smiles warmly* \"You should totally start selling them or something—I bet the farmers market would eat them up. No pun intended.\"\n\"Nah, just checking the time—I’ve got a shift at the center in an hour. But hey, let me know if you do the market thing, okay? I’ll be your first customer.\" *grabs her bag* \"And seriously, those pretzels? Legendary.\""
+  },
+  {
+   "createdAt": "2026-10-25T22:00:37.697Z",
+   "type": "reflection",
+   "customId": "cp-POP-01017-c112-CONVO",
+   "content": "Hey, Ollie. Good to see you too. Week's been... busy, honestly. Work's kept me on my toes, and I've been trying to sort out some stuff with the house, but I can't complain too much. How about you? Still finding time to hit the batting cages?\nThat means a lot, Ollie. It's mostly just paperwork and figuring out the budget—nothing too exciting, but it's gotta get done. I might take you up on that offer if things get too tangled, though.\nYou always know how to make things feel lighter, Ollie. A plate of fresh bread sounds like exactly what I need after staring at numbers all day. Maybe I'll swing by the bakery later this week—if you're not too swamped."
+  }
+ ],
+ "readError": null
+}

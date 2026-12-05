@@ -1,0 +1,35 @@
+{
+ "popid": "POP-00293",
+ "name": "Malot Bielo",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Warehouse worker",
+  "Neighborhood": "Lake Merritt",
+  "OrginCity": "",
+  "BirthYear": "1986",
+  "ageAt2042": 56,
+  "Gender": "male",
+  "MaritalStatus": "divorced",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "2",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00012",
+  "employerName": "Port of Oakland",
+  "CitizenBio": null,
+  "LifeHistory": "Y3C2 — [CareerState] industry=service|employer=small|level=1|tenure=1|income=low|careerMod=0.92|lastT=0|skill=general:0.2,operations:0.01|bizId=BIZ-00030|Updated:c106\n[Compressed: 13 entries | ? → ? | Dominant:Civic Perception,Neighborhood,Sports | Archetype:Striver | Mods:relentless,outgoing,steady,family-minded | AsOf:c115]\nY3C4 — [Civic Perception] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C4 — [Strain] paid the minimum and looked away\nY3C5 — [Faith] saw the epiphany ritual offerings left by the lakeshore, now soggy from morning fog\nY3C5 — [Personal] found a quiet minute at the pergola and let the week's noise settle\nY3C5 — [Strain] borrowed against next month to close this one\nY3C6 — [Sports] heard the block erupt through an open window when the final out landed\nY3C6 — [Neighborhood] took a moment by the lake near the lakeside path\nY3C6 — [Strain] the card statement was the first thing read and the last thing forgotten\nY3C7 — [Micro-Event] realized the same seven meals had rotated for a month, and shrugged\nY3C7 — [Sports] stopped to watch the game replay on the bar tv, leaning against the counter\nY3C7 — [Personal] overheard a goodbye at the corner that sounded permanent, and carried it a block\nY3C7 — [Strain] paid the minimum and looked away\nY3C8 — [Strain] borrowed against next month to close this one\nY3C9 — [Daily-Family-Up-S] texted the kid a news article as a way of saying good morning\nY3C9 — [Neighborhood-Outabout-Up-S] heard the steady thump of a bassline from three cars down at the stoplight and nodded along\nY3C10 — [Neighborhood-Composure-Up-S] dodged the running groups circling the lake and found a quiet bench near the pergola\nY3C10 — [Neighborhood-Sociability-Up-S] the lantern parade winds its way around the lake, casting a warm glow near a front porch\nY3C10 — [Daily-Family-Up-S] checked in with a relative near the lakeside path\nY3C10 — [Civic Perception-Openness-Down-S] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C11 — [Daily-Warmth-Up-S] organized the clothing drive donations and recognized a coat they had donated two years ago\nY3C12 — [LifeEvent-Promotion-Up-S] The schedule at Port of Oakland came out with their name in the slot that used to belong to someone senior.\nY3C12 — [PrevEvening-Outabout-Up-S] joined the crowd at Lake Merritt Blossom Walk last night\nY3C12 — [Neighborhood-Warmth-Up-S] helped someone carry groceries up the block\nY3C12 — [Daily-Family-Up-S] spent the evening sorting a box of things that used to be someone's\nY3C13 — [Personal-Integrity-Down-S] agreed with the neighbor that the new family seemed unfriendly, having never spoken to them near the lakeside path\nY3C13 — [PrevEvening-Composure-Down-S] noticed neighbors being more watchful today\nY3C13 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit\nY3C13 — [Daily-Family-Down-S] told their sister she was overreacting and felt calm saying it\nY3C14 — [Neighborhood-Sociability-Down-S] cancelled the standing coffee date and sent nothing in its place\nY3C14 — [Micro-Event-Composure-Down-S] answered 'how's it going' the exact same way for the fifth time this week\nY3C14 — [Sports-Fandom-Down-S] turned the game off before the end and told nobody\nY3C14 — [Daily-Drive-Up-M] stayed after school with Sam Fazio to finish the project due in the morning"
+ },
+ "page": [
+  {
+   "createdAt": "2026-07-26T12:30:15.750Z",
+   "type": "reflection",
+   "customId": "cp-POP-00293-c102-morning",
+   "content": "The damn coffee maker sputtered again this morning—that little hiss before it gives up halfway through the brew. Third time this week. I know I should just replace the damn thing, but there’s something about the fight, the way I have to jiggle the carafe to get the last drops out. Like it’s testing me. Or maybe I’m testing myself, seeing how long I can put up with it before I finally crack. Stubborn, maybe. Or just cheap. Either way, it’s me and that machine, staring each other down at 5:30 AM."
+  }
+ ],
+ "readError": null
+}

@@ -1,0 +1,47 @@
+{
+ "popid": "POP-00327",
+ "name": "Bambi Wart",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Ex-Offender Reentry Counselor",
+  "Neighborhood": "West Oakland",
+  "OrginCity": "",
+  "BirthYear": "1989",
+  "ageAt2042": 53,
+  "Gender": "female",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "3",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00034",
+  "employerName": "Oakland Housing Authority",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 15 entries | ? → ? | Dominant:Neighborhood,Daily,Compressed | Archetype:Striver | Mods:relentless,steady,family-minded | AsOf:c116]\nY3C5 — [Sports] bought a new A's jersey and let the week's noise settle\nY3C6 — [Sports] checked the Civis Systems Field livestream just to see if the grass had been laid down yet\nY3C6 — [FirstFriday] checked out First Friday galleries\nY3C7 — [Daily] caught their partner humming the song they'd had stuck all day\nY3C7 — [Daily] coped with the colder winter evening\nY3C7 — [Neighborhood] watched the fog roll over the port cranes from their front window\nY3C8 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit\nY3C8 — [Civic Perception-Sociability-Up-S] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C9 — [Background-Sociability-Up-S] lent a neighbor a tool and got a story back with it\nY3C9 — [Media] caught the recap of last night's game at the counter and stayed for the second retelling near a local pop-up\nY3C9 — [TrustGuarded] had it out with Manju Crenshaw, and it did not settle\nY3C10 — [LifeEvent-Promotion-Up-M] A client at Oakland Housing Authority asked that they be put in charge of the account, and the request went upstairs.\nY3C10 — [Sports-Win] debated what an expansion team owes its city and decided: everything near a local pop-up\nY3C10 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit\nY3C11 — [Civic Perception-Openness-Down-S] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C11 — [Personal-Openness-Up-S] watched an old man feed pigeons like a ritual and wondered what theirs was\nY3C11 — [Neighborhood-Composure-Up-S] heard the freight trains clanking near the Port and timed their breathing to the rhythm\nY3C12 — [Friction] noticed the corner had a different crowd after dark\nY3C12 — [LifeEvent-Promotion-Up-S] Finished the week at Oakland Housing Authority with the hardest account on the floor squared away.\nY3C12 — [Neighborhood-Outabout-Up-S] felt quietly lucky to call West Oakland home\nY3C13 — [Daily-Sociability-Down-S] took the job at the back of the fellowship hall, the one nobody talks during near a new-construction corner\nY3C13 — [Daily-Warmth-Down-S] found last year's birthday card still unsent in a drawer and left it there\nY3C13 — [Neighborhood-Composure-Down-S] ran the numbers on staying put another year\nY3C14 — [Daily-Composure-Down-S] moved money between two accounts to cover a bill without anyone noticing\nY3C14 — [Background-Composure-Up-S] had a quiet moment at home\nY3C14 — [Lifestyle-Openness-Up-S] tried a new recipe that mostly worked\nY3C14 — [Neighborhood-Sociability-Down-M] crossed the street rather than pass Manju Crenshaw"
+ },
+ "page": [
+  {
+   "createdAt": "2026-07-31T12:30:17.202Z",
+   "type": "reflection",
+   "customId": "cp-POP-00327-c102-morning",
+   "content": "P and I, we’ve got this steady rhythm, you know? Like, we’re not always in each other’s space, but when we cross paths, it’s solid—no drama, no fuss. I respect what he does with his writing, and I think he gets the grind I’m in with my work. There’s a mutual understanding there, like we’re both doing our thing in this neighborhood, trying to make something of it. It’s not deep talks or anything, but it’s real, and that’s enough."
+  },
+  {
+   "createdAt": "2026-08-27T02:30:22.965Z",
+   "type": "reflection",
+   "customId": "cp-POP-00327-c104-night",
+   "content": "That damn leaky faucet in the kitchen sink—drip, drip, drip—kept me up half the night. Wasn’t even loud, just... persistent. Like it was mocking me, you know? Reminded me of Manju saying I let little things fester instead of just fixing them. Maybe she’s right. Gonna grab the wrench tomorrow, no more putting it off."
+  },
+  {
+   "createdAt": "2026-08-29T22:00:40.603Z",
+   "type": "reflection",
+   "customId": "cp-POP-00327-c104-CONVO",
+   "content": "*adjusting my glasses, the streetlight catching the lenses* Manju—ain't seen you since you told me to fix my attitude faster than that leaky faucet. *small chuckle* Turns out you were right about that too.\n*nods, a faint smile tugging* Yeah, smoother—though honestly, the attitude’s still a work in progress. How’ve you been holding up? Still that same Manju who never shies away from telling me the hard truths?\n*lips quirking into a half-smile* Little things, huh? *glances down, then back up* That’s what I’ve been realizing—fixing the small stuff makes the big stuff feel...less heavy. You still got that sharp eye for what needs rearranging, then."
+  }
+ ],
+ "readError": null
+}

@@ -1,0 +1,41 @@
+{
+ "popid": "POP-00234",
+ "name": "Melo Arnez",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Plumber",
+  "Neighborhood": "Laurel",
+  "OrginCity": "",
+  "BirthYear": "1995",
+  "ageAt2042": 47,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "3",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "SELF_EMPLOYED",
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 9 entries | ? → ? | Dominant:Sports,Daily,Compressed | Archetype:Connector | Mods:driven,outgoing,curious,family-minded | AsOf:c115]\nY3C2 — [Daily] organized the clothing drive donations and recognized a coat they had donated two years ago\nY3C2 — [Civic Perception] read the flyer about the Fruitvale Transit Hub delays and shook their head at the timeline\nY3C2 — [PrevEvening] heard about First Friday arts district dining - gallery crowd trending at local restaurants\nY3C3 — [Holiday] noticed observance events being organized\nY3C3 — [Civic Perception] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C3 — [Neighborhood] walked past the old Mandela Parkway encampment site and felt the quiet tension of the new development\nY3C3 — [Lifestyle] tried a new recipe that mostly worked near a quiet main street\nY3C5 — [Civic Perception] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C5 — [Neighborhood] noticed a familiar face missing from the morning routine\nY3C5 — [Neighborhood] enjoyed the residential calm\nY3C5 — [Civic Perception] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence\nY3C6 — [Personal] watched someone repair a fence for an hour and wondered when they last finished anything\nY3C7 — [Civic Perception] watched an Anthropic shuttle pass a city bus and felt the divide in the city sharpen near a corner shop\nY3C7 — [Holiday] noticed Valentine's displays around town\nY3C7 — [Civic Perception] attended a community feedback session for the Fruitvale Transit Hub Phase II and actually felt heard\nY3C8 — [Neighborhood-Outabout-Down-S] walked through the alleyways behind Telegraph to avoid the weekend crowd\nY3C8 — [Sports-Fandom-Up-S] Laurel feels alive with sports energy, the streets busier as fans gather to celebrate the season.\nY3C9 — [Neighborhood-Outabout-Up-S] watched the morning shuttles roll along the waterfront into the Baylight District and timed their own walk to beat them\nY3C10 — [FirstFriday-Sociability-Up-S] enjoyed the art walk atmosphere\nY3C11 — [QoL-Outabout-Down-S] made the trip across town for errands again\nY3C12 — [Neighborhood-Outabout-Down-S] felt the block settle once the school bells finished\nY3C12 — [Neighborhood-Outabout-Up-S] watched the morning shuttles roll along the waterfront into the Baylight District and timed their own walk to beat them\nY3C12 — [Sports-Fandom-Up-S] memorized the starting rotation for the Oaks and tested themselves on the BART ride home\nY3C13 — [Civic Perception-Composure-Up-S] heard someone at the cafe complain about the Baylight District noise and bit their tongue\nY3C13 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit\nY3C13 — [Civic Perception-Openness-Down-S] walked past the renderings for the Temescal Community Health Center and decided it would never look like that\nY3C14 — [Neighborhood-Outabout-Down-S] noticed the corner shops on MacArthur closing up early\nY3C14 — [Strain] could not switch off, even at the table\nY3C14 — [Daily-Drive-Up-M] stayed after school with Marco Fabregas to finish the project due in the morning\nY3C14 — [Neighborhood-Sociability-Up-M] met Rosalind Young for coffee at Nino's and lost track of the hour\nY3C14 — [Neighborhood-Openness-Up-M] asked Rosalind Young how they would handle it, and listened"
+ },
+ "page": [
+  {
+   "createdAt": "2026-07-25T02:30:15.933Z",
+   "type": "reflection",
+   "customId": "cp-POP-00234-c102-night",
+   "content": "You know, sometimes after a long day of crawling under sinks and fixing pipes, I just drive down to that little stretch by the creek near the old bakery. Not to do anything, just to sit in the truck with the window down. The smell of yeast still hangs in the air even at night, mixes with the damp earth smell from the water. Makes me think of my dad teaching me how to fish, how he'd hum old mariachi songs under his breath. The quiet here isn't empty—it's full of things that don't need saying."
+  },
+  {
+   "createdAt": "2026-09-02T17:30:31.563Z",
+   "type": "reflection",
+   "customId": "cp-POP-00234-c105-midday",
+   "content": "Was fixing a leaky faucet this morning, same old routine, when I noticed the sunlight hitting the copper pipes just right—shimmered like liquid gold. Made me pause, you know? For a second, I forgot the busted knuckles and the sore back. That’s the thing about plumbing—it’s not just about the mess or the fixes, but the little moments that catch you off guard. Didn’t expect to find beauty in a rusty pipe today, but there it was, reminding me why I keep doing this. Makes me wonder what else I’m missing when I’m too busy rushing to the next job."
+  }
+ ],
+ "readError": null
+}

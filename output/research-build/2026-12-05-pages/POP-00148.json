@@ -1,0 +1,35 @@
+{
+ "popid": "POP-00148",
+ "name": "Gordon Tate",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "SUPERIOR COURT LIAISON",
+  "Neighborhood": "Downtown",
+  "OrginCity": "Oakland",
+  "BirthYear": "1991",
+  "ageAt2042": 51,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "1",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00022",
+  "employerName": "Alameda County Courts",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 17 entries | ? → ? | Dominant:Neighborhood,PrevEvening,Daily | Archetype:Drifter | AsOf:c116]\nY3C6 — [Money] an unplanned $4800 week — savings took the hit\nY3C7 — [Neighborhood] noticed another new spot opening up in Downtown\nY3C7 — [Daily] split the last of the coffee and the morning's plans with their partner\nY3C7 — [LifeEvent-Home-Up-S] The rent in Downtown went up again and for the first time that felt like an argument for buying.\nY3C8 — [Neighborhood-Outabout-Down-S] walked through the alleyways behind Telegraph to avoid the weekend crowd\nY3C8 — [Neighborhood-Outabout-Up-S] Downtown is thriving, with events drawing crowds and new faces adding to the vibrant mix of the neighborhood.\nY3C9 — [CivicRole-Up-S] A new hire at the Downtown bakery said they got the job because the line out the door never stops.\nY3C9 — [Neighborhood-Outabout-Up-S] caught themselves bragging a little about the neighborhood lately\nY3C9 — [Background-Composure-Down-S] couldn't sleep for the wind rattling the window frame\nY3C9 — [Bond] Eliza Nguyen became a real friend, not just a colleague\nY3C9 — [TrustGuarded] had it out with John Ellis, and it did not settle\nY3C10 — [PrevEvening-Composure-Down-S] noticed neighbors being more watchful today\nY3C10 — [Neighborhood-Sociability-Up-S] traded produce over a fence and came out ahead\nY3C10 — [Undocked-Audience] kept the secret that they check the UNDOCKED names every cycle the way some people check scores\nY3C11 — [Neighborhood-Outabout-Up-S] felt a lift at Midnight Bistro after the win\nY3C11 — [Media] saved the Tribune clipping with their neighborhood in it — the good one near a public office lobby\nY3C11 — [Neighborhood-Outabout-Up-S] overheard a stranger asking the way to a new shop on the block and pointed them right to it\nY3C11 — [Neighborhood-Outabout-Up-S] noticed the new streetlights went in before anyone had to ask\nY3C12 — [Daily-Family-Up-S] played a relative's voicemail twice before saving it again\nY3C12 — [Sports-Fandom-Up-S] bought a new A's jersey and a sense of anticipation hangs in the air\nY3C13 — [Daily-Family-Down-S] walked past the bedroom that stays clean now and closed the door without going in\nY3C13 — [Personal-Composure-Down-S] couldn't shake a strange dream through the morning coffee\nY3C14 — [Media-Sociability-Down-S] heard the recap of last night's game start up at the counter and took the coffee to go\nY3C14 — [Personal-Composure-Up-S] wondered when exactly they became the adult in the room\nY3C14 — [Neighborhood-Sociability-Up-M] had dinner with Eliza Nguyen at Midnight Bistro"
+ },
+ "page": [
+  {
+   "createdAt": "2026-10-16T18:17:02.225Z",
+   "type": "reflection",
+   "customId": "cp-POP-00148-c111-PRESS",
+   "content": "I just noticed another new spot opening up around Downtown. It's always something new popping up, which is fine, but with the rent going up the way it is, you start wondering who these places are actually for."
+  }
+ ],
+ "readError": null
+}

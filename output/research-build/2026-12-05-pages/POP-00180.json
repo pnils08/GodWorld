@@ -1,0 +1,35 @@
+{
+ "popid": "POP-00180",
+ "name": "Cameron Wallen",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Corporate Accountant",
+  "Neighborhood": "Downtown",
+  "OrginCity": "",
+  "BirthYear": "1990",
+  "ageAt2042": 52,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "3",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "SELF_EMPLOYED",
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 7 entries | ? → ? | Dominant:Compressed,Neighborhood,Maneuver-Climb | Archetype:Connector | Mods:driven,magnetic,warm,curious,devoted to family | AsOf:c115]\nY3C3 — [Faith] joined the congregation at Lake Merritt Mindfulness Sangha\nY3C4 — [Background] stepped outside briefly; peaceful moment\nY3C4 — [Relationship] had a minor disagreement with someone they know\nY3C4 — [Neighborhood] walked through the alleyways behind Telegraph to avoid the weekend crowd\nY3C4 — [Neighborhood] stepped over a puddle reflecting the Tribune Tower neon and thought about taking a picture\nY3C5 — [Neighborhood] stepped over a puddle reflecting the Tribune Tower neon and thought about taking a picture\nY3C5 — [Neighborhood] waited thirty minutes for a table at a brunch spot because the out-of-town friends insisted on it\nY3C5 — [Neighborhood] ran the numbers on staying put another year\nY3C5 — [Daily] drove the church van for the senior trip and listened to three hours of unfiltered neighborhood gossip\nY3C6 — [Background] moved quietly through a cold evening\nY3C6 — [PrevEvening] heard about Temescal Street Vendors Block over in Temescal last night\nY3C6 — [PrevEvening] lined up at the night market stall that always runs out of skewers by 10pm\nY3C6 — [Personal] wondered what it would take to sit that chair for one episode\nY3C6 — [Civic Perception] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C7 — [PrevEvening] overheard sports talk from last night's game\nY3C7 — [Neighborhood] stepped over a puddle reflecting the Tribune Tower neon and thought about taking a picture\nY3C9 — [Education] sought more information due to recent city events\nY3C9 — [Personal-Drive-Down-S] watched someone repair a fence for an hour and wondered when they last finished anything\nY3C10 — [Sports-Fandom-Up-S] a group of fans huddle under an awning debating last night's game, their voices rising above the sound of rain hitting the pavement\nY3C11 — [PrevEvening-Outabout-Up-S] joined the crowd at Downtown Plaza Noon Music Session last night\nY3C12 — [Daily-Composure-Up-S] quietly covered the table's coffee and waved off the thanks\nY3C13 — [Daily-Composure-Up-S] paid a bill early just because the option existed near a busy plaza\nY3C14 — [Sports-Loss] caught the Oaks chatter at the gym and joined in like a regular\nY3C14 — [Personal-Integrity-Down-S] kept quiet when the wrong person was blamed for the noise\nY3C14 — [Daily-Family-Up-S] caught their partner humming the song they'd had stuck all day\nY3C14 — [Daily-Composure-Up-S] upgraded a flight seat and didn't think twice about it"
+ },
+ "page": [
+  {
+   "createdAt": "2026-09-17T18:15:49.209Z",
+   "type": "reflection",
+   "customId": "cp-POP-00180-c107-PRESS",
+   "content": "I've recently joined the congregation at Lake Merritt Mindfulness Sangha and I have to say, it's been a really positive experience for me. I feel like it's helped me to cultivate a sense of calm and clarity in my life, which is really important to me, especially with my busy schedule as a Corporate Accountant."
+  }
+ ],
+ "readError": null
+}

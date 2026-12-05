@@ -1,0 +1,53 @@
+{
+ "popid": "POP-00135",
+ "name": "Mina Linas",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Sea Level Monitoring Technician",
+  "Neighborhood": "Lake Merritt",
+  "OrginCity": "Oakland",
+  "BirthYear": "2000",
+  "ageAt2042": 42,
+  "Gender": "female",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "1",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00002",
+  "employerName": "DigitalOcean",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 15 entries | ? → ? | Dominant:Neighborhood,Relationship,PrevEvening | Archetype:Connector | Mods:magnetic,warm,devoted to family | AsOf:c115]\nY3C5 — [Media] disagreed with a Tribune column out loud to an empty kitchen near a small park\nY3C6 — [Friction] the for-rent signs outnumbered the welcome mats this month\nY3C6 — [Sports] watched the ninth from a packed bar and walked home in a crowd that didn't want to disperse\nY3C6 — [Civic Perception] saw an Oakland Alternative Response Initiative team de-escalate a situation quietly on the corner\nY3C6 — [Daily] kept running into Patrick Clark this week — the neighborhood kind of coincidence\nY3C6 — [PrevEvening] heard Jack London was packed last night\nY3C7 — [Neighborhood] noticed activity patterns around the lake\nY3C7 — [Holiday] noticed Valentine's displays around town\nY3C7 — [PrevEvening] heard Downtown was packed last night\nY3C7 — [Daily] noticed strangers actually holding doors and making eye contact today\nY3C8 — [Neighborhood-Sociability-Up-S] passed the community clinic line and recognized three people they went to high school with\nY3C8 — [Civic Perception-Composure-Down-S] recognized the OARI van idling outside the corner store and knew better than to ask who they were waiting for\nY3C8 — [Civic Perception-Composure-Up-S] saw an Oakland Alternative Response Initiative team de-escalate a situation quietly on the corner\nY3C9 — [Neighborhood-Sociability-Up-S] passed the community clinic line and recognized three people they went to high school with\nY3C9 — [Sports-Fandom-Up-S] stopped to watch the game replay on the bar tv, leaning against the counter\nY3C10 — [Relationship] built a new casual acquaintance\nY3C10 — [Neighborhood-Outabout-Up-S] watched the morning shuttles roll along the waterfront into the Baylight District and timed their own walk to beat them\nY3C10 — [Sports-Fandom-Up-S] framed an old ticket stub that had finally earned its frame\nY3C11 — [Daily-Integrity-Up-S] showed up to set up the chairs in the fellowship hall because if they didn't do it, no one would\nY3C11 — [Undocked-Audience] had a plan for their night in the chair that started with picking through a wreck, since a first salvage counts on the board like anything else\nY3C12 — [Relationship] had a minor disagreement with someone they know\nY3C12 — [Career-Layoff] Lost their job when Marine Systems cut 1 position\nY3C12 — [PrevEvening-Outabout-Down-S] adjusted today's plans after last night's gridlock\nY3C12 — [Civic Perception-Warmth-Up-S] helped a neighbor navigate the West Oakland Stabilization Fund portal because the interface was confusing\nY3C12 — [Money] borrowed against tomorrow to keep the household afloat\nY3C13 — [Career-Hired] Hired at DigitalOcean\nY3C13 — [Personal-Integrity-Up-S] said no to something and felt the shape of who they are in it\nY3C13 — [Civic Perception-Composure-Down-S] recognized the OARI van idling outside the corner store and knew better than to ask who they were waiting for\nY3C14 — [Civic Perception-Openness-Down-S] read the flyer about the Fruitvale Transit Hub delays and shook their head at the timeline\nY3C14 — [Media-Sociability-Down-M] The spotlight moved on — back to Tier 4 life, quieter and no less lived"
+ },
+ "page": [
+  {
+   "createdAt": "2026-07-30T02:30:17.968Z",
+   "type": "reflection",
+   "customId": "cp-POP-00135-c102-night",
+   "content": "That ferry light cutting across the dark water still gets me every time. Saw a couple arguing soft by the benches Monday—reminded me how me and Javi used to hash things out walking these same paths. Been noticing more folks leaving flowers by the old oak near the community center, little memorials popping up like mushrooms after rain. Funny how this lakeside feels both crowded and lonely depending on the hour. Caught myself talking to the gulls again yesterday—probably should worry about that, but their squabbling sounds like home."
+  },
+  {
+   "createdAt": "2026-08-20T17:30:27.880Z",
+   "type": "reflection",
+   "customId": "cp-POP-00135-c104-midday",
+   "content": "Deacon’s got that nervous energy lately—like he’s trying too hard to prove he belongs in that manager’s seat. I catch him watching the water sometimes, same as me, but where I see peace, he just sees something to measure. We’re friendly enough, but there’s a distance there—maybe because I knew him when he was just another kid hustling for tips at the ballpark. Still, I buy him coffee when our shifts overlap. Oakland’s small like that—you take care of your ghosts."
+  },
+  {
+   "createdAt": "2026-09-09T18:16:15.523Z",
+   "type": "reflection",
+   "customId": "cp-POP-00135-c106-PRESS",
+   "content": "You know, when the gray just sits over the lake for days like this, it’s like everyone folds into themselves a little. I see it at the monitoring station—fewer people stopping to chat, more heads down, quick steps. Even the regulars who usually linger by the water just give me a nod and keep moving. It’s not unfriendly, just... quieter. Like we’re all conserving energy until the sun comes back.\n\n---\n\nI feel like Lakeside Whisper Bar has a really intimate atmosphere on quiet nights, it's a place where you can actually hear yourself think and have a meaningful conversation with someone.\n\n---\n\nI've heard Lakeside Whisper Bar is a quiet spot, I feel like it's a place where people can just relax and unwind, I've never really had a reason to go there myself but it seems nice.\n\n---\n\nI've felt that the quiet nightlife at Lakeside Whisper Bar is really something special, it's a place where people can just relax and be themselves, and I love that about our neighborhood."
+  },
+  {
+   "createdAt": "2026-11-09T19:15:26.810Z",
+   "type": "reflection",
+   "customId": "cp-POP-00135-c115-PRESS-mon-opgiok",
+   "content": "Honestly, I don't know the full story of why the other two left—one day they were here, the next they weren't. I'm not going to pretend I have details I don't. What I can tell you is that I'm the only one left on the monitoring side, and that means I'm stretching myself thin. I still do the daily readings, check the tide gauges, log the data, but there's only so many hours in a day. The work that used to take three of us now falls on me, and I'm doing what I can to keep the lake and the Baylight waterfront safe. But I'd be lying if I said I wasn't worried about what we might miss."
+  }
+ ],
+ "readError": null
+}

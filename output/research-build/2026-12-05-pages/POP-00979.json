@@ -1,0 +1,39 @@
+{
+ "popid": "POP-00979",
+ "name": "Jasper Whitfield",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "student",
+  "Neighborhood": "West Oakland",
+  "OrginCity": "",
+  "BirthYear": "2038",
+  "ageAt2042": 4,
+  "Gender": "male",
+  "MaritalStatus": "youth",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [
+   "POP-00732"
+  ],
+  "parentNames": [
+   "Deon Whitfield"
+  ],
+  "EmployerBizId": null,
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "2026-06-20 23:35 — [PrevEvening] heard about High mobility / civic-tension food trend trending at local restaurants\nY2C48 — [Neighborhood] stopped by a mutual aid table and realized the situation is shifting\nY2C50 — [Personal] felt quietly proud of how they handled something small\nY2C50 — [Personal] found a quiet minute at a porch-lit block and felt the season starting to turn\nY2C50 — [Background] brought home a new plant and picked its spot carefully\nY2C50 — [Lifestyle] listened to a style of music they'd always skipped, twice\nY2C51 — [Neighborhood] smelled the al pastor roasting from three blocks down International and realized they hadn't eaten all day\nY3C1 — [Personal] realized the week had passed without a single thing worth retelling\nY3C10 — [ConnectionWithdrawn] had not really talked to Denise Carter in a while\nY3C13 — [ConnectionMaintained] picked things back up with Denise Carter\nY3C14 — [Daily-Sociability-Up-M] spent the afternoon with Denise Carter at Darrin Davis Youth Community Events and lost at a game they had just learned"
+ },
+ "page": [
+  {
+   "createdAt": "2026-11-24T23:00:29.928Z",
+   "type": "reflection",
+   "customId": "cp-POP-00979-c117-CONVO-tue",
+   "content": "Hey, Dad. Yeah, just taking a quick walk before heading back. Needed some air, you know? The shop's been busy, but it's nothing I can't handle.\nYeah, I've got time. Could use a break and some food, honestly. Let's go—I'm buying this time.\nYeah, I've seen a couple of his games on TV. He's got a quick bat, that's for sure. Kind of sad about Aitken leaving, though—felt like he was part of this city, you know?"
+  }
+ ],
+ "readError": null
+}

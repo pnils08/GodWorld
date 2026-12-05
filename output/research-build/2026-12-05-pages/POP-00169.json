@@ -1,0 +1,65 @@
+{
+ "popid": "POP-00169",
+ "name": "Brie Harris",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Flower Shop Owner",
+  "Neighborhood": "Temescal",
+  "OrginCity": "San Fransico",
+  "BirthYear": "2000",
+  "ageAt2042": 42,
+  "Gender": "female",
+  "MaritalStatus": "single",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "SELF_EMPLOYED",
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "Y3C5 — [CareerState] industry=service|employer=large|level=1|tenure=1|income=low|careerMod=0.92|lastT=0|skill=general:0.21,operations:0.02|bizId=SELF_EMPLOYED|Updated:c109\n[Compressed: 17 entries | ? → ? | Dominant:Sports,Daily,Neighborhood | Archetype:Striver | Mods:relentless,outgoing,steady,devoted to family | AsOf:c115]\nY3C6 — [Daily] got roped into helping Brian Carter haul something heavy up a flight of stairs\nY3C6 — [Daily] swapped stories with Brian Carter while the line at the corner store crawled\nY3C6 — [Civic Perception] attended a community feedback session for the Fruitvale Transit Hub Phase II and actually felt heard\nY3C6 — [Neighborhood] stepped over a puddle reflecting the Tribune Tower neon and thought about taking a picture\nY3C7 — [Civic Perception] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C7 — [Neighborhood] stepped over a puddle reflecting the Tribune Tower neon and thought about taking a picture\nY3C7 — [Neighborhood] navigated the stroller traffic on College Avenue and silently judged the parking jobs\nY3C8 — [Friction] noticed the corner had a different crowd after dark\nY3C8 — [Household-GameNight] cheered the last out from the living room\nY3C8 — [Personal-Openness-Up-S] watched an old man feed pigeons like a ritual and wondered what theirs was\nY3C8 — [Civic Perception-Openness-Up-S] a community meeting at the health center site draws a mix of curious neighbors and vocal critics\nY3C9 — [Education] reviewed news to understand developing situations\nY3C9 — [Neighborhood-Outabout-Down-S] walked through the alleyways behind Telegraph to avoid the weekend crowd\nY3C9 — [Daily-Composure-Up-S] closed their eyes during the choir solo and actually felt the tension leave their shoulders\nY3C10 — [Neighborhood-Warmth-Up-S] helped someone carry groceries up the block\nY3C10 — [Civic Perception-Composure-Up-S] braced for the sound of pile drivers and realized they had already started tuning it out near a Temescal cafe\nY3C10 — [Sports-Fandom-Up-S] bought a new A's jersey and let the week's noise settle\nY3C11 — [Maneuver-Climb] playing to climb — the house first\nY3C11 — [PrevEvening-Outabout-Up-S] the health center staff unwind at the bar after their first busy week\nY3C11 — [Undocked-Audience] argued over whether a night spent chasing contracts beats a night chasing the galaxy's own marks, now that the board counts the marks first\nY3C12 — [Daily-Composure-Up-S] closed their eyes during the choir solo and actually felt the tension leave their shoulders\nY3C12 — [PrevEvening-Composure-Down-S] stayed cautious after hearing last night felt tense\nY3C12 — [PrevEvening-Outabout-Up-S] the health center staff unwind at the bar after their first busy week\nY3C12 — [Sports-Fandom-Up-S] listened to the ninth inning on the porch radio and let the street hear it too\nY3C13 — [Strain] the third late night this week, and the ceiling again at four\nY3C13 — [Personal-Warmth-Down-S] went back over an old slight on the walk home and found it had kept every edge\nY3C14 — [Strain] the third late night this week, and the ceiling again at four\nY3C14 — [Career-Outabout-Up-S] made plans to attend First Friday after work\nY3C14 — [CareerState] industry=service|employer=large|level=1|tenure=2|income=low|careerMod=0.93|lastT=0|skill=general:0.21,operations:0.03|bizId=SELF_EMPLOYED|Updated:c118\nY3C14 — [Education-Sociability-Up-S] engaged with local artists and their work\nY3C14 — [Micro-Event-Composure-Up-S] caught the coffee order coming out of their mouth before deciding to order it\nY3C14 — [Lifestyle-Openness-Down-S] told the table that things were better the old way and did not take questions\nY3C14 — [Personal-Drive-Down-S] let the question go unasked for the third meeting in a row\nY3C14 — [Neighborhood-Warmth-Up-M] split a plate with Jahill West at Shafter Street Coffee and argued over the bill"
+ },
+ "page": [
+  {
+   "createdAt": "2026-07-23T00:53:56.763Z",
+   "type": "reflection",
+   "customId": "cp-POP-00169-c103-evening",
+   "content": "Jahill and I... we’ve seen each other through so much, but lately, it’s like we’re ships passing in the fog. He still checks in, brings me coffee when he’s in the neighborhood, but there’s a distance now—not cold, just... occupied. Charlene, though? She’s steady. Doesn’t say much, but when she does, it lands. Funny how time shuffles people—some drift, others root deeper."
+  },
+  {
+   "createdAt": "2026-07-27T22:00:38.379Z",
+   "type": "reflection",
+   "customId": "cp-POP-00169-c102-CONVO",
+   "content": "\"Charlene! Just the person I needed to see today. You always have a way of showing up right when my thoughts are tangled.\" (I reach out to squeeze her hand, noticing how her steady presence already starts to untie the knots in my chest.) \"Walk with me to the shop? I've got some new ranunculus in that remind me of you - quiet but impossible to ignore.\"\n\"It's this neighborhood - always changing but somehow staying the same, you know?\" (I gesture toward Temescal Alley where we've both watched shops come and go for decades.) \"Saw the Islamic Center's new counseling sign yesterday... makes me wonder if we should start offering flower therapy at the shop.\" (I give her a sideways glance.) \"You'd be my first customer - free of charge, of course.\"\n(My eyes get misty as we pause outside the shop.) \"That's why I keep you around - you remember me when I was still putting petunias in my hair.\" (I unlock the door, the bell jingling like it has for thirty years.) \"Come help me rearrange these ranunculus before I get sentimental and name them all after our old neighbors.\""
+  },
+  {
+   "createdAt": "2026-09-11T17:30:22.318Z",
+   "type": "reflection",
+   "customId": "cp-POP-00169-c106-midday",
+   "content": "That bug just wouldn’t quit. Kept thinking, *Push through, it’ll pass*, but some days your body just says *no*. And now, looking at the wilting hydrangeas in the back cooler, I wonder if I’m still doing that—pushing until something gives. Charlene would say I’m worse than the plants, pretending I don’t need water. Maybe she’s right."
+  },
+  {
+   "createdAt": "2026-09-12T22:00:44.502Z",
+   "type": "reflection",
+   "customId": "cp-POP-00169-c106-CONVO",
+   "content": "\"Charlene! Just the person I needed to see today. You always have a way of showing up right when my thoughts are tangled. Walk with me to the shop? I've got some new ranunculus in that remind me of you—soft but bold, just like you.\"\n\"They’re hanging in there—barely. This weather’s been throwing everyone off, the tulips included. I swear, they’re as stubborn as I am, but even they have their limits.\" I shake my head, smiling faintly. \"It’s funny how plants teach you when to push and when to let go. I’m still learning that part myself.\"\n\"Oh, don’t even get me started—I nearly knocked over a vase when he made that dive! Mike Kinder used to say Danny had more heart than sense, but honestly? That reckless abandon is what makes him ours.\" I pause to adjust my grip on my keys, grinning. \"You know I keep his rookie year photo behind the counter. Customers think it’s for luck, but really? It’s a reminder that even wild things grow where they’re planted.\""
+  },
+  {
+   "createdAt": "2026-11-02T19:18:32.671Z",
+   "type": "reflection",
+   "customId": "cp-POP-00169-c114-PRESS-mon-affdhg",
+   "content": "To be honest, having a place of my own in Temescal has been a game-changer. I'm still getting used to it, but it's nice to have my own space after being on my feet all day at the flower shop. I can finally unwind without feeling like I'm imposing on anyone else. It's also made me appreciate the neighborhood even more - I can walk through the alleyways behind Telegraph without feeling overwhelmed by the weekend crowd, and I've even started to tune out the noise from the construction nearby. It's little things like that which make me feel more at home here."
+  },
+  {
+   "createdAt": "2026-11-06T19:18:29.931Z",
+   "type": "reflection",
+   "customId": "cp-POP-00169-c114-PRESS-fri-fjmjlk",
+   "content": "Having my own place in Temescal is still a game-changer for me. It's been nice to have a spot to unwind after being on my feet all day at the flower shop. I feel like I'm still getting used to it, but it's made me appreciate the neighborhood even more."
+  }
+ ],
+ "readError": null
+}

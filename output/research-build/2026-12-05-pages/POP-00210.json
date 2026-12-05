@@ -1,0 +1,89 @@
+{
+ "popid": "POP-00210",
+ "name": "Depak Ying",
+ "tier": "2",
+ "status": "Active",
+ "row": {
+  "RoleType": "Server",
+  "Neighborhood": "Rockridge",
+  "OrginCity": "",
+  "BirthYear": "1991",
+  "ageAt2042": 51,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "3",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "UNTRACKED",
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 15 entries | ? → ? | Dominant:Daily,Neighborhood,Media | Archetype:Connector | Mods:relentless,magnetic,warm,curious,steady,devoted to family | AsOf:c115]\nY3C5 — [Micro-Event] answered 'how's it going' the exact same way for the fifth time this week\nY3C6 — [PrevEvening] sensed the after-effects of a busy night in the city\nY3C6 — [Daily] retold an old family story and caught a detail they'd never noticed\nY3C6 — [Daily] showed up to set up the chairs in the fellowship hall because if they didn't do it, no one would near a cafe on the avenue\nY3C6 — [PrevEvening] caught a conversation about political commentary wave everyone's watching\nY3C6 — [Neighborhood] stopped by a shop along the avenue\nY3C7 — [Neighborhood] felt the neighborhood's orderly hum\nY3C7 — [Neighborhood] grabbed coffee from the cart outside Kaiser Permanente Oakland before the morning rush hit\nY3C8 — [Micro-Event-Composure-Up-S] caught the coffee order coming out of their mouth before deciding to order it\nY3C8 — [Neighborhood-Warmth-Up-S] helped someone carry groceries up the block\nY3C8 — [Civic Perception-Composure-Up-S] heard someone at the cafe complain about the Baylight District noise and bit their tongue\nY3C9 — [Media] disagreed with a Tribune column out loud to an empty kitchen\nY3C9 — [Sports-Fandom-Up-S] listened to the ninth inning on the porch radio and let the street hear it too\nY3C9 — [Sports-Fandom-Up-S] bought a new A's jersey and a sense of anticipation hangs in the air\nY3C9 — [Background-Openness-Up-S] rearranged the front room and kept walking in to look at it\nY3C9 — [Bond] Pamela Amelia became a real friend, not just a colleague\nY3C10 — [FirstFriday-Sociability-Up-S] felt the creative energy of First Friday\nY3C10 — [Undocked-Audience] knew the rules cold — two nights in the chair, the galaxy keeps the score, the board adds it up — and had never been drawn\nY3C11 — [Background-Composure-Up-S] spent time at a corner store; routine stop\nY3C11 — [Personal-Warmth-Up-S] saw someone running for the bus make it, and felt weirdly invested\nY3C12 — [Neighborhood-Openness-Up-S] walked north across the Temescal line and watched the storefronts change\nY3C12 — [Reputation] overheard their own name in a conversation outside the cafe\nY3C13 — [Civic Perception-Sociability-Up-S] painted over graffiti on the recreation center wall alongside five neighbors they barely knew near a bookstore corner\nY3C13 — [Neighborhood-Outabout-Up-S] had a long lunch at Claremont Table with friends from the block\nY3C13 — [Daily-Sociability-Down-S] took the job at the back of the fellowship hall, the one nobody talks during\nY3C14 — [Neighborhood-Composure-Down-S] waited in the lobby at College Avenue Medical Group until the specialist came out"
+ },
+ "page": [
+  {
+   "createdAt": "2026-07-05T20:30:12.245Z",
+   "type": "reflection",
+   "customId": "cp-POP-00210-c100-afternoon",
+   "content": "Vinnie’s always been larger than life—charisma like a damn force field—but lately, there’s this quiet tension when we talk. Maybe it’s the A’s slump, maybe it’s me reading too much into things. Still, when he claps me on the back at OakHouse, it feels like he’s holding something back. I keep wondering if I should push, or just let him be. Hard to tell what’s his burden and what’s mine."
+  },
+  {
+   "createdAt": "2026-07-21T17:30:16.581Z",
+   "type": "reflection",
+   "customId": "cp-POP-00210-c102-midday",
+   "content": "The barista at Cole Coffee remembered my usual order today—black coffee, no sugar, extra hot. It’s such a small thing, but it caught me off guard. Makes me wonder how many people actually notice the regulars, the quiet ones like me who just move through the day without much fuss. Kind of nice to be seen, even in something as simple as a coffee order. Makes the neighborhood feel like home, you know?"
+  },
+  {
+   "createdAt": "2026-08-13T23:16:05.169Z",
+   "type": "reflection",
+   "customId": "cp-POP-00210-c103-PRESS",
+   "content": "Winter hitting right at the start of Cycle 103 means I'm already layering up before my shifts—that chill cuts right through when you're carrying trays all day. Tribune should ask how many restaurants are bracing for the usual winter slump in patio seating.\n\n---\n\nI heard about that program—sounds like a good start, but the Tribune should ask how they're making sure kids from all over Oakland, not just the easy-to-reach neighborhoods, get a fair shot at those apprenticeships.\n\n---\n\nI hear about Dimond slowing down from customers at work—they say it's got this quiet feeling now, not like the buzz in other parts of town. The Tribune should ask why people aren’t staying to shop when they come through.\n\n---\n\nI hear about Dimond slowing down, but I'm always running between Rockridge and my shifts—don't have time to notice much. Maybe ask if people are just working more or if something's really changing.\n\n---\n\nI’ve heard about the Oakland Alternative Response Initiative, and it seems like a step toward addressing public safety differently in those neighborhoods. The Tribune should ask how it’s being measured—what success looks like and who’s tracking it.\n\n---\n\nI've heard folks talking about how Dimond's not as lively as it used to be—fewer people out shopping, more empty storefronts. Makes me wonder if rents are pushing out the small businesses that gave the neighborhood its charm."
+  },
+  {
+   "createdAt": "2026-08-18T22:00:41.977Z",
+   "type": "reflection",
+   "customId": "cp-POP-00210-c103-CONVO",
+   "content": "\"Hey, Steve! Good to see you. Been busy juggling work and the kids, you know how it is—always something needing attention. How about you? What's new?\" I lean in, genuinely curious.\n\"Yeah, I get that. The kids seem to hit a new milestone every week—feels like yesterday they were just toddlers. Walks by the water sound nice, though. Maybe I should steal that idea when the chaos settles.\" I smile, thinking about how rare those quiet moments are.\n\"That sounds perfect, honestly. Been feeling like I’m stuck in a loop lately—work, kids, repeat. A reset button might be just what I need.\" I nod, already picturing the bay at sunset. \"Thanks for the tip, Steve. Might just try it this weekend.\""
+  },
+  {
+   "createdAt": "2026-08-20T18:19:12.931Z",
+   "type": "reflection",
+   "customId": "cp-POP-00210-c104-PRESS",
+   "content": "To me, the TV slate is all about what's happening in our city, and I think the Tribune should ask next about how these shows are made and what goes into creating them.\n\n---\n\nTo me, the TV slate means a lineup of shows that I can watch after a long day of serving customers in Rockridge, and I think the Tribune should ask next what kind of impact these shows have on our community.\n\n---\n\nI hear people at the diner talking about how nobody's stepping up to fix what's broken—just a lot of finger-pointing at council meetings while the neighborhood keeps waiting.\n\n---\n\nI've heard some folks talking about the Alternative Response teams in the neighborhood, but honestly, I'm too busy working double shifts to notice much change. If it keeps people safe without cops always showing up, that sounds good to me.\n\n---\n\nWorking in restaurants, you feel the seasons change in the kitchen bags—summer's lighter produce, winter's root vegetables piling up. Seasonal Spirits? I hear they're doing interesting things with that rhythm, but I haven't had a night off to see for myself.\n\n---\n\nI feel like the TV slate has a big impact on our community, it's always something we talk about at work and I think it brings us together, I'm curious to see what's on tonight\n\n---\n\nI hear people at the diner grumbling about the Fruitvale project all the time—everyone wants to know who dropped the ball, but nobody steps up to take responsibility. Feels like the city keeps spinning its wheels while we wait."
+  },
+  {
+   "createdAt": "2026-08-31T18:17:46.958Z",
+   "type": "reflection",
+   "customId": "cp-POP-00210-c105-PRESS",
+   "content": "I’ve heard folks talking about the Alternative Response Initiative, and it seems like it’s starting to make a difference in how people feel about safety in those neighborhoods.\n\n---\n\nYou can feel the energy changing in Rockridge—places like Cozy Pot and HotSlice Pizza always have a line out the door now, and it's not just weekends. People want to be here, to connect, and that tells me this neighborhood's got real momentum.\n\n---\n\nI've been serving in Rockridge for years, and lately, I see more faces at Cozy Pot and HotSlice Pizza—regulars and newcomers both. It feels like the neighborhood's settling into something steady, not just a flash in the pan.\n\n---\n\nI've heard that Benji Dillon was spotted at Dimond Pharmacy, but I don't know much about it since I'm always busy working as a server in Rockridge.\n\n---\n\nI’ve noticed more people coming into Rockridge lately, especially to places like Cozy Pot and HotSlice Pizza—it feels like the neighborhood’s picking up steam.\n\n---\n\nI’ve heard people talking about the civic gap, and it feels like the council’s inaction is leaving us all hanging—like they’re not really hearing what the city needs.\n\n---\n\nI've heard The Corliss Family Block Party is happening, it sounds like a fun event for the community, I'm curious to see how it all comes together.\n\n---\n\nI’ve noticed more people out and about, especially around Cozy Pot and HotSlice Pizza—it feels like the neighborhood’s buzzing again.\n\n---\n\nI’ve noticed more people walking around, especially in the evenings—places like Cozy Pot and HotSlice Pizza seem busier than usual. It feels like there’s a buzz in the air, and businesses are definitely adapting to keep up with the crowd."
+  },
+  {
+   "createdAt": "2026-09-08T18:16:18.841Z",
+   "type": "reflection",
+   "customId": "cp-POP-00210-c106-PRESS",
+   "content": "I’ve heard people talking about the council not stepping up, and it feels like there’s a disconnect—like they’re not hearing what’s happening in the neighborhoods. It’s frustrating because we’re all just trying to make things work here."
+  },
+  {
+   "createdAt": "2026-09-15T21:58:10.753Z",
+   "type": "reflection",
+   "customId": "cp-POP-00210-c107-PRESS",
+   "content": "Honestly, I hear people at the diner talking about how nobody's taking responsibility for the gaps in services, but I'm too busy keeping up with orders to follow council meetings. I just hope someone steps up soon—we all feel it.\n\n---\n\nI've felt like the UNDOCKED episode has been on everyone's mind lately, and it's changed the way people are talking to each other in Rockridge - it's like we're all trying to make sense of it together.\n\n---\n\nI’ve heard people around Rockridge talking about how the pastry team at OakHouse—Mimmie, Jesus, and Kalyani—are really raising the bar with their desserts. It’s nice to see such talent in our neighborhood."
+  },
+  {
+   "createdAt": "2026-09-22T18:16:35.849Z",
+   "type": "reflection",
+   "customId": "cp-POP-00210-c108-PRESS",
+   "content": "I’ve heard people talking about the Fruitvale Transit Hub Phase II visioning, and it feels like there’s a lot of confusion about who’s really in charge and what’s being done. It’s frustrating because it’s such an important project for the community.\n\n---\n\nI've felt a sense of unease in Rockridge since I heard about Wanjiru Liu's episode, it's like the whole city is waiting to see what happens next and it's hard to focus on my work as a server."
+  },
+  {
+   "createdAt": "2026-09-29T18:16:04.471Z",
+   "type": "reflection",
+   "customId": "cp-POP-00210-c109-PRESS",
+   "content": "I’ve heard people talking about the Fruitvale Transit Hub delays, and it feels like no one’s stepping up to take responsibility—it’s frustrating because we need that progress."
+  }
+ ],
+ "readError": null
+}

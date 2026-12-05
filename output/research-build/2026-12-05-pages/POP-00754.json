@@ -1,0 +1,41 @@
+{
+ "popid": "POP-00754",
+ "name": "Ophelia Brenner",
+ "tier": "2",
+ "status": "Active",
+ "row": {
+  "RoleType": "Senior Pastor / Faith Leader",
+  "Neighborhood": "Fruitvale",
+  "OrginCity": "Oakland",
+  "BirthYear": "1979",
+  "ageAt2042": 63,
+  "Gender": "female",
+  "MaritalStatus": "single",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00028",
+  "employerName": "West Oakland Community Center",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 14 entries | 2026-06-20 23:35 → 2026-06-20 23:35 | Dominant:Neighborhood,Daily,Personal | Archetype:Drifter | AsOf:c116]\nY3C6 — [Neighborhood] walked the perimeter of the Coliseum District Development and tried to picture what it would look like in five years\nY3C6 — [Daily] found a forgotten photograph tucked in a book and sat with it a while\nY3C7 — [Background] unpacked a box that had stayed sealed since the last move\nY3C7 — [Daily] caught the talk going around about the teacher highlight\nY3C7 — [Civic Perception] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C7 — [Personal] didn't recognize themselves in an old photograph at first glance near a market near the tracks\nY3C8 — [Undocked-Audience] got into it over whether Eric Taveras froze or just refused to take the cheap shot near a taqueria patio\nY3C9 — [Civic Perception-Composure-Up-S] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C9 — [Sports-Win] memorized the starting rotation for the Oaks and tested themselves on the BART ride home\nY3C9 — [Undocked-Audience] put UNDOCKED on at work because a nurse aide was in the chair and that felt like a reason\nY3C10 — [Neighborhood-Outabout-Up-S] stopped by a familiar Fruitvale spot\nY3C10 — [Media] disagreed with a Tribune column out loud to an empty kitchen\nY3C10 — [Work] drank the free cold brew in the company kitchen and felt completely disconnected from the neighborhood outside\nY3C10 — [Lifestyle-Openness-Up-S] tried a new recipe that mostly worked near Fruitvale BART area\nY3C10 — [Neighborhood-Composure-Down-S] ran the numbers on staying put another year\nY3C11 — [Civic Perception-Openness-Up-S] the Fruitvale Transit Hub Phase II is sparking excitement, with plans for a brighter future taking shape.\nY3C11 — [Neighborhood-Composure-Down-S] noticed a familiar face missing from the morning routine\nY3C11 — [Civic Perception-Openness-Up-S] counted cranes on the skyline from the bus stop and got a different number than yesterday\nY3C12 — [Neighborhood-Composure-Down-S] compared rent notes with a neighbor over the fence in Fruitvale\nY3C12 — [Daily-Warmth-Up-S] organized the clothing drive donations and recognized a coat they had donated two years ago\nY3C13 — [Daily-Integrity-Up-S] showed up to set up the chairs in the fellowship hall because if they didn't do it, no one would\nY3C14 — [Civic Perception-Composure-Up-S] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C14 — [Neighborhood-Sociability-Down-S] took the long way around the block to miss the people on the corner"
+ },
+ "page": [
+  {
+   "createdAt": "2026-09-02T18:16:29.213Z",
+   "type": "reflection",
+   "customId": "cp-POP-00754-c105-PRESS",
+   "content": "I've noticed that there seems to be a disconnect between what's being reported about the initiative's progress and the concerns I'm hearing from my community about safety."
+  },
+  {
+   "createdAt": "2026-10-29T18:15:28.250Z",
+   "type": "reflection",
+   "customId": "cp-POP-00754-c113-PRESS",
+   "content": "As the Senior Pastor at Foothill Baptist Tabernacle, I've seen our community engagement grow significantly. We have various programs that cater to different age groups and needs. For instance, our expanded tutoring program, which is now visible with posters outside St. Esperanza Parish, has been a huge success. It's wonderful to see the mercado buzzing with activity as people grab lunch between train transfers. Our congregation is actively involved in supporting local initiatives, and we're committed to being a positive presence in Fruitvale."
+  }
+ ],
+ "readError": null
+}

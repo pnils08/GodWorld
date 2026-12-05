@@ -1,0 +1,41 @@
+{
+ "popid": "POP-00138",
+ "name": "Leonard Briggs",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "DEPUTY CHIEF OF COMMUNITY ENGAGEMENT",
+  "Neighborhood": "Lake Merritt",
+  "OrginCity": "Oakland",
+  "BirthYear": "1990",
+  "ageAt2042": 52,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "4",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00024",
+  "employerName": "Oakland Police Department",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 11 entries | ? → ? | Dominant:Civic Perception,Daily,Compressed | Archetype:Caretaker | Mods:outgoing,family-minded | AsOf:c116]\nY3C4 — [Daily] felt a quiet tradeoff settle into place\nY3C5 — [Neighborhood] walked the perimeter of the Coliseum District Development and tried to picture what it would look like in five years\nY3C5 — [Daily] wrote half a letter to family, then decided to call instead\nY3C5 — [Personal] realized they're becoming more like an older relative — and didn't mind\nY3C5 — [Personal] didn't recognize themselves in an old photograph at first glance\nY3C6 — [Neighborhood] the festival of lights at Lake Merritt draws families bundled in coats, their breath visible in the cold air near a small park\nY3C6 — [PrevEvening] still feeling the energy from last night's city buzz\nY3C7 — [CivicRole-Down-M] A couple in Lake Merritt said they are thinking about leaving the block, and said it in front of their neighbors.\nY3C7 — [PrevEvening] overheard someone saw Warriors Alumni Thompson at Da Dough in Temescal last night\nY3C7 — [Personal] watched an old man feed pigeons like a ritual and wondered what theirs was\nY3C8 — [Neighborhood-Composure-Down-S] navigated around a film crew blocking the sidewalk near the waterfront and rolled their eyes\nY3C8 — [Personal-Composure-Up-S] felt quietly proud of how they handled something small near a quiet side street\nY3C9 — [Civic-Drive-Up-S] managed communications for upcoming public announcements\nY3C9 — [Civic Perception-Openness-Down-S] read the flyer about the Fruitvale Transit Hub delays and shook their head at the timeline\nY3C10 — [Undocked-Audience] spent the walk home insisting Cristina Booker should have sold instead of holding near a small park\nY3C10 — [Micro-Event-Composure-Down-S] answered 'how's it going' the exact same way for the fifth time this week near a bench near the water\nY3C10 — [Sports-Fandom-Up-S] the crack of a bat echoes from a nearby screen, drawing a small crowd of pedestrians to pause\nY3C11 — [Personal-Openness-Up-S] watched an old man feed pigeons like a ritual and wondered what theirs was near a bench near the water\nY3C11 — [Neighborhood-Warmth-Up-S] helped someone carry groceries up the block\nY3C12 — [Lifestyle-Openness-Up-S] looked up how something works and came away more amazed, not less\nY3C13 — [Neighborhood-Sociability-Up-S] waved at the regulars on the usual route, all present and accounted for\nY3C13 — [Civic Perception-Sociability-Up-S] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C13 — [Sports-Win] picked a favorite Oak before the team had even settled its rotation\nY3C13 — [Civic Perception-Openness-Up-S] attended a community feedback session for the Fruitvale Transit Hub Phase II and actually felt heard\nY3C14 — [Personal-Integrity-Down-S] skipped the last item on the checklist since no one would check\nY3C14 — [Personal-Warmth-Down-S] kept score of every time their brother arrived late to dinner\nY3C14 — [Sports-Fandom-Down-S] turned the game off before the end and told nobody\nY3C14 — [Micro-Event-Composure-Up-S] realized the same seven meals had rotated for a month, and shrugged\nY3C14 — [Neighborhood-Sociability-Down-M] crossed the street rather than pass Tobias Ramas\nY3C14 — [TrustGuarded] had it out with Tobias Ramas, and it did not settle"
+ },
+ "page": [
+  {
+   "createdAt": "2026-10-27T18:15:52.054Z",
+   "type": "reflection",
+   "customId": "cp-POP-00138-c113-PRESS",
+   "content": "Eastlake's numbers are what they are, and I don't want to hide from that. Eight incidents is the most in the city, and it's up four from last cycle - that's a real jump, and it's on all of us, not just one person on the roster. The 9.9-minute response is faster than some neighborhoods, but it's still too slow for the folks waiting. And a 22% clearance rate means we're not closing the loop on too many cases. My job is community engagement - that means I'm the one who has to stand in front of Eastlake residents and hear their frustration, and I do. I want to work with the captain and the officers assigned to that beat to figure out what's driving the jump, and I want to be honest with people about what we're doing and what we're not doing yet. That's the answer I want - not a excuse, but a real plan we can share."
+  },
+  {
+   "createdAt": "2026-11-17T19:15:53.757Z",
+   "type": "reflection",
+   "customId": "cp-POP-00138-c116-PRESS-tue-mpoeog",
+   "content": "Look, Downtown's number is eight, and that's the most on the table. But the number that keeps me up is the clearance rate — 20 cents on the dollar. That means five out of every six incidents in the heart of the city don't get closed. That's not a statistic, that's a person who called us and didn't get an answer. When we sit around that 22-neighborhood table, I want us to stop talking about who's up and who's down and start talking about who's accountable for closing the loop. I want the answer to be: every one of us, starting with me."
+  }
+ ],
+ "readError": null
+}

@@ -1,0 +1,53 @@
+{
+ "popid": "POP-00233",
+ "name": "Mason Walt",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Electrician",
+  "Neighborhood": "Rockridge",
+  "OrginCity": "",
+  "BirthYear": "1996",
+  "ageAt2042": 46,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "1",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "UNTRACKED",
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 18 entries | ? → ? | Dominant:Personal,Neighborhood,Civic Perception | Archetype:Connector | Mods:relentless,magnetic,warm,curious,family-minded,a real fan | AsOf:c115]\nY3C6 — [Daily] listened to the gutters work all night and checked them at dawn\nY3C6 — [Neighborhood] talked with a stranger long enough to learn a name\nY3C6 — [Lifestyle] browsed a busy weekend market in Rockridge\nY3C7 — [Neighborhood] compared rent notes with a neighbor over the fence in Rockridge\nY3C8 — [Relationship] reconnected with an old friend\nY3C8 — [Strain] the third late night this week, and the ceiling again at four\nY3C8 — [Civic Perception-Openness-Up-S] counted cranes on the skyline from the bus stop and got a different number than yesterday\nY3C8 — [Neighborhood-Composure-Up-S] dodged the running groups circling the lake and found a quiet bench near the pergola\nY3C9 — [Strain] worked through another weekend and called it fine\nY3C9 — [Civic Perception-Sociability-Up-S] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C9 — [Civic Perception-Openness-Up-S] counted cranes on the skyline from the bus stop and got a different number than yesterday\nY3C9 — [Sports-Win] argued with a stranger about the Oaks bullpen depth and ended up buying them a beer\nY3C10 — [Strain] could not switch off, even at the table\nY3C10 — [Personal-Composure-Up-S] found a quiet minute at College Avenue and the quiet satisfaction of finding a favorite song on the jukebox\nY3C10 — [Lifestyle-Openness-Up-S] listened to a style of music they'd always skipped, twice\nY3C10 — [Civic Perception-Sociability-Up-S] painted over graffiti on the recreation center wall alongside five neighbors they barely knew near a cafe on the avenue\nY3C10 — [Bond] Bria Ramirez became a real friend, not just a colleague\nY3C11 — [Strain] the third late night this week, and the ceiling again at four\nY3C11 — [PrevEvening-Outabout-Down-S] adjusted today's plans after last night's gridlock near a cafe on the avenue\nY3C11 — [Daily-Family-Up-S] wrote half a letter to family, then decided to call instead\nY3C12 — [Strain] worked through another weekend and called it fine\nY3C12 — [Neighborhood-Composure-Down-S] waited in the lobby at College Avenue Medical Group until the specialist came out near a cafe on the avenue\nY3C12 — [Neighborhood-Outabout-Up-S] navigated the stroller traffic on College Avenue and silently judged the parking jobs near a coffee line\nY3C13 — [Strain] worked through another weekend and called it fine\nY3C13 — [Undocked-Audience] said a captain who hands fuel to a stranger out there has done more than one who sold a full hold, and the board agrees\nY3C13 — [Civic Perception-Outabout-Up-S] the Rockridge streets are bustling with shoppers and diners\nY3C14 — [Strain] worked through another weekend and called it fine\nY3C14 — [Neighborhood-Warmth-Up-M] split a plate with Bria Ramirez at OakHouse and argued over the bill\nY3C14 — [Daily-Drive-Up-M] stayed after school with Bria Ramirez to finish the project due in the morning\nY3C14 — [Lifestyle-Openness-Down-S] kept describing how the storefront used to look while the neighbor pointed at what it was now\nY3C14 — [Sports-Fandom-Up-S] checked the Civis Systems Field livestream just to see if the grass had been laid down yet\nY3C14 — [Daily-Family-Up-M] played catch with Bria Ramirez until it got too dark to see the ball"
+ },
+ "page": [
+  {
+   "createdAt": "2026-06-20T12:30:11.439Z",
+   "type": "reflection",
+   "customId": "cp-POP-00233-c98-morning",
+   "content": "Just woke up thinking about that damn leak under the kitchen sink—gotta deal with that today. Vinnie’s been texting about the A’s game last night, but honestly, I was too wiped to watch. Anthony’s article on the team’s rebuild had some sharp points, but I’m tired of hearing about “next season.” Benji’s elbow soreness worries me—kid’s got talent, but he pushes too hard. And that online course I signed up for? Still haven’t touched it. Gotta get moving."
+  },
+  {
+   "createdAt": "2026-07-06T00:30:13.271Z",
+   "type": "reflection",
+   "customId": "cp-POP-00233-c100-evening",
+   "content": "I always end up at that bench outside the Rockridge Library, near the big oak. Doesn't matter if I grab a coffee from Aroma first or not—just need to sit where I can watch people hurry by without needing to join them. The way the streetlights hit the sidewalk cracks just right makes the whole place feel like it's holding its breath. Sometimes I count how many A's caps walk past and wonder if any of them know Vinnie like I do. Mostly though, I just listen to the BART trains rattle underneath it all, steady as a heartbeat."
+  },
+  {
+   "createdAt": "2026-07-11T02:30:14.661Z",
+   "type": "reflection",
+   "customId": "cp-POP-00233-c100-night",
+   "content": "That damn leak under the sink—it’s not even a big deal, just a slow drip, but I keep putting it off. Feels like everything’s like that lately. Like I’m always one small task behind, and it piles up in my head. Maybe I’m just tired. But it’s not the leak, really—it’s that I don’t want to deal with anything else right now."
+  },
+  {
+   "createdAt": "2026-10-10T12:30:24.169Z",
+   "type": "reflection",
+   "customId": "cp-POP-00233-c110-morning",
+   "content": "Man, I missed the game last night—too wiped to stay up. Vinnie’s been texting me nonstop about it, but I can’t shake this feeling of exhaustion. It’s wild to think the A’s pulled it off again, but Anthony’s article about the rebuild keeps nagging at me. Like, yeah, it’s great to win, but what’s next? Benji’s elbow soreness has me worried too—we can’t keep pushing these guys to the brink. Feels like everything’s holding on by a thread, including me."
+  }
+ ],
+ "readError": null
+}

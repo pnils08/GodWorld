@@ -1,0 +1,47 @@
+{
+ "popid": "POP-01078",
+ "name": "Pablo Almanzar",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "SP / Oakland A's",
+  "Neighborhood": "Chinatown",
+  "OrginCity": "Dominican Republic",
+  "BirthYear": "2019",
+  "ageAt2042": 23,
+  "Gender": "male",
+  "MaritalStatus": "single",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00005",
+  "employerName": "Oakland Athletics",
+  "CitizenBio": "Late-season roster-expansion call-up, Oakland Athletics. Threw a no-hitter in his MLB debut start in C103 (9 IP, 0 H, 1 BB, 10 K) and followed it with a second no-hit start in C104.",
+  "LifeHistory": "[Compressed: 9 entries | ? → ? | Dominant:Neighborhood,Money,Sports | Archetype:Drifter | Mods:a real fan | AsOf:c116]\nY3C6 — [Sports] replayed one at-bat the whole drive home and finally smiled at a red light\nY3C6 — [Neighborhood] recognized a face from years ago across the street near a ferry-adjacent corner\nY3C6 — [Neighborhood] navigated around a film crew blocking the sidewalk near the waterfront and rolled their eyes\nY3C6 — [Neighborhood] haggled for a flat of bruised peaches at the Saturday market just to have a reason to talk to someone\nY3C7 — [Neighborhood] ran the numbers on staying put another year\nY3C7 — [Undocked-Audience] spent the walk home insisting the DA should have sold instead of holding\nY3C7 — [Personal] watched a couple argue quietly over groceries and rooted for them anyway\nY3C8 — [Neighborhood-Sociability-Up-S] haggled for a flat of bruised peaches at the Saturday market just to have a reason to talk to someone\nY3C8 — [Personal-Warmth-Up-S] saw someone running for the bus make it, and felt weirdly invested\nY3C8 — [Civic Perception-Openness-Up-S] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence\nY3C8 — [Relocation-Composure-Up-M] moved from Jack London to Chinatown — leaving Jack London for a better fit\nY3C9 — [Life-Composure-Up-S] handled attention with practiced ease\nY3C9 — [Neighborhood-Sociability-Up-S] a flyer for a seniors lunch program flutters on a community bulletin board\nY3C9 — [Daily-Family-Up-S] spent the evening sorting a box of things that used to be someone's\nY3C10 — [Sports-Sociability-Up-S] got asked about the club at a family dinner\nY3C10 — [Media] saved the Tribune clipping with their neighborhood in it — the good one near a herb shop\nY3C11 — [Neighborhood-Outabout-Up-S] watched the morning shuttles roll along the waterfront into the Baylight District and timed their own walk to beat them\nY3C11 — [Neighborhood-Sociability-Up-S] talked with a stranger long enough to learn a name\nY3C12 — [Lifestyle-Openness-Up-S] looked up how something works and came away more amazed, not less\nY3C12 — [Undocked-Audience] said a journalist flies like a journalist and would not say whether that was praise\nY3C13 — [Personal-Composure-Up-S] found a quiet minute at a family-run counter and felt the season starting to turn\nY3C13 — [Undocked-Audience] kept count of the systems a pilot had seen out loud, waiting for the tenth like it was a home run\nY3C13 — [Personal-Warmth-Down-S] smiled when an old friend got the date of their meetup wrong\nY3C13 — [Personal-Warmth-Down-S] overheard a neighbor's good news through the wall and turned the radio up near a lantern-lit storefront\nY3C14 — [Neighborhood-Openness-Up-S] sat in the folding chairs at Elders in Place Program longer than they meant to, listening\nY3C14 — [Personal-Warmth-Up-S] watched a couple argue quietly over groceries and rooted for them anyway"
+ },
+ "page": [
+  {
+   "createdAt": "2026-09-23T18:17:30.983Z",
+   "type": "reflection",
+   "customId": "cp-POP-01078-c108-PRESS",
+   "content": "I think the emotional toll of the game can be really high, not just for the players but for the fans too. I've seen how much it means to people around here, like when I'm out in the neighborhood and everyone's talking about the game. It's like the whole city is invested in it."
+  },
+  {
+   "createdAt": "2026-09-28T18:18:53.354Z",
+   "type": "reflection",
+   "customId": "cp-POP-01078-c109-PRESS",
+   "content": "I felt like I executed my pitches well and trusted my defense. It’s always a team effort, and I’m just glad I could contribute to the win."
+  },
+  {
+   "createdAt": "2026-11-04T19:17:42.286Z",
+   "type": "reflection",
+   "customId": "cp-POP-01078-c114-PRESS-wed-bmobpo",
+   "content": "Look, I know the story — everyone knows the story. I got the spot people thought Carmen would get, and then I went out and threw the games of my life. But in here, nobody treats it like I stole something. The guys in the clubhouse, they just want to win. When I came back in after that no-hitter, the first thing Desmond said to me wasn't about the box score — it was about how we're going to dinner at his mom's place in the Dimond on the off day. That's how it works. Carmen's a pro, he's been around, and he knows this game is weird. The front office will figure out the roster. My job is to keep throwing strikes and not get ahead of myself. The day I start thinking I'm bigger than the name on the front of the jersey is the day I lose it."
+  }
+ ],
+ "readError": null
+}

@@ -1,0 +1,71 @@
+{
+ "popid": "POP-00961",
+ "name": "Darius Clark",
+ "tier": "2",
+ "status": "Active",
+ "row": {
+  "RoleType": "Bakery Worker",
+  "Neighborhood": "West Oakland",
+  "OrginCity": "",
+  "BirthYear": "2001",
+  "ageAt2042": 41,
+  "Gender": "",
+  "MaritalStatus": "single",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "UNTRACKED",
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 10 entries | ? → ? | Dominant:Neighborhood,Daily,Compressed | Archetype:Drifter | Mods:a real fan | AsOf:c116]\nY3C3 — [Friction] borrowed against next month to close this one\nY3C4 — [Strain] borrowed against next month to close this one\nY3C5 — [Neighborhood] walked through the alleyways behind Telegraph to avoid the weekend crowd near an old warehouse corridor\nY3C5 — [Background] couldn't sleep for the wind rattling the window frame\nY3C5 — [Strain] the card statement was the first thing read and the last thing forgotten\nY3C6 — [Sports] caught the Oaks chatter at the gym and joined in like a regular\nY3C6 — [Neighborhood] walked the perimeter of the Coliseum District Development and tried to picture what it would look like in five years near an old warehouse corridor\nY3C6 — [Civic Perception] stared at the Stabilization Fund application requirements until the numbers blurred together\nY3C6 — [Media] Updated to Tier 2 — the city keeps saying the name (6 citations on record)\nY3C6 — [Strain] the card statement was the first thing read and the last thing forgotten\nY3C7 — [Money] defaulted on the debts — the savings are gone and the record carries it\nY3C8 — [Maneuver-Hold] settling — a place of their own first\nY3C8 — [Neighborhood-Sociability-Up-S] a flyer for a seniors lunch program flutters on a community bulletin board\nY3C9 — [Personal-Composure-Up-S] caught their reflection in a shop window and stood a little straighter near an old warehouse corridor\nY3C9 — [Civic Perception-Openness-Up-S] a stack of Stabilization Fund applications sits on a café counter, waiting to be reviewed\nY3C9 — [Neighborhood-Composure-Up-S] watched the fog roll over the port cranes from their front window\nY3C10 — [Sports-Fandom-Up-S] wore the green-and-gold cap to the corner store and got three nods for it\nY3C11 — [QoL] noticed neighbors looking out for each other\nY3C11 — [Civic Perception-Sociability-Up-S] watched a Baylight shuttle and a city bus pull up side by side at the light and waved at both drivers\nY3C12 — [Sports-Fandom-Up-S] traded an extra ticket for a promise to bring the kid next time\nY3C13 — [Daily-Family-Down-S] felt relieved when their brother cancelled the visit first near an old warehouse corridor\nY3C13 — [Money-Composure-Down-S] borrowed against tomorrow to keep the household afloat\nY3C14 — [PrevEvening-Outabout-Down-S] adjusted today's plans after last night's gridlock\nY3C14 — [Neighborhood-Sociability-Up-S] talked with a stranger long enough to learn a name\nY3C14 — [Neighborhood-Warmth-Up-M] split a plate with Tariq Harris at SpeedyBurger West Oakland and argued over the bill"
+ },
+ "page": [
+  {
+   "createdAt": "2026-08-17T18:19:02.476Z",
+   "type": "reflection",
+   "customId": "cp-POP-00961-c103-PRESS",
+   "content": "I feel like something's off about Nightline Station being so quiet, it's just not what I'm used to around here. I think the Tribune should ask why it's been so quiet lately.\n\n---\n\nI'm not sure what to make of the Nightline Station trend, it just feels off, like something's missing, and I think the Tribune should ask what's really going on behind the scenes"
+  },
+  {
+   "createdAt": "2026-08-28T18:16:00.530Z",
+   "type": "reflection",
+   "customId": "cp-POP-00961-c104-PRESS",
+   "content": "I heard about that fund at the bakery - some folks say it's helping, but I still see empty storefronts on my block. Hard to tell if it's making a real difference yet."
+  },
+  {
+   "createdAt": "2026-09-03T18:16:11.664Z",
+   "type": "reflection",
+   "customId": "cp-POP-00961-c105-PRESS",
+   "content": "I’ve heard folks talking about the Stabilization Fund at the bakery, but I haven’t seen much change around here yet."
+  },
+  {
+   "createdAt": "2026-09-07T18:16:02.045Z",
+   "type": "reflection",
+   "customId": "cp-POP-00961-c106-PRESS",
+   "content": "I heard folks at the bakery talking about that fund, but honestly, I don't know much about where the money's going. Just hoping it helps the neighborhood.\n\n---\n\nI feel like the community is pretty supportive of the Oaks team, I see people around here talking about them and it seems like they're trying to engage with us more."
+  },
+  {
+   "createdAt": "2026-09-14T18:16:14.598Z",
+   "type": "reflection",
+   "customId": "cp-POP-00961-c107-PRESS",
+   "content": "I've heard about the West Oakland Stabilization Fund, and I think it's important that the money gets to the people and businesses who really need it, but I haven't seen much detail on how they're tracking it."
+  },
+  {
+   "createdAt": "2026-09-21T18:15:57.800Z",
+   "type": "reflection",
+   "customId": "cp-POP-00961-c108-PRESS",
+   "content": "I’ve heard folks talking about the Stabilization Fund, but honestly, I haven’t seen much change around here yet. It’s hard to tell where the money’s going."
+  },
+  {
+   "createdAt": "2026-09-28T18:15:54.628Z",
+   "type": "reflection",
+   "customId": "cp-POP-00961-c109-PRESS",
+   "content": "I heard about that fund at the bakery - couple regulars were talking how it's supposed to help keep folks in their homes. Haven't seen much change on my block yet, but I hope it works out.\n\n---\n\nI've seen that the city's response to things can be pretty mixed, and it's hard to tell how it'll all play out for our neighborhood, but I'm just trying to do my job and take care of my community here in West Oakland."
+  }
+ ],
+ "readError": null
+}

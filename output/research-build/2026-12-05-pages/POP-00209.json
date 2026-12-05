@@ -1,0 +1,41 @@
+{
+ "popid": "POP-00209",
+ "name": "Tiu Xiong",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Kombucha Brewer",
+  "Neighborhood": "Uptown",
+  "OrginCity": "",
+  "BirthYear": "1981",
+  "ageAt2042": 61,
+  "Gender": "male",
+  "MaritalStatus": "single",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "SELF_EMPLOYED",
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "Y3C2 — [CareerState] industry=tech|employer=small|level=1|tenure=1|income=low|careerMod=0.92|lastT=0|skill=general:0.2,systems:0.01|bizId=SELF_EMPLOYED|Updated:c106\n[Compressed: 13 entries | ? → ? | Dominant:Neighborhood,Sports,Career | Archetype:Connector | Mods:driven,magnetic,warm,curious,steady,devoted to family,often out | AsOf:c115]\nY3C5 — [Health] skipped plans to rest off a stubborn bug\nY3C5 — [Personal] found a quiet minute at a gallery opening and felt the season starting to turn\nY3C5 — [Civic Perception] attended a community feedback session for the Fruitvale Transit Hub Phase II and actually felt heard\nY3C5 — [Civic Perception] read the flyer about the Fruitvale Transit Hub delays and shook their head at the timeline\nY3C6 — [Education] engaged with neighborhood education programs\nY3C6 — [PrevEvening] headed over to The Reaves Line Founding Celebration in Downtown last night near a venue doorway\nY3C6 — [Sports] caught the recap at the counter this morning and stayed for the second retelling\nY3C6 — [TrustGuarded] had it out with Cedric Yamamoto, and it did not settle\nY3C7 — [Sports] picked a favorite Oak before the team had even settled its rotation\nY3C8 — [Neighborhood-Composure-Up-S] watched the fog roll over the port cranes from their front window\nY3C9 — [Maneuver-Climb] playing to climb — the house first\nY3C9 — [Media] disagreed with a Tribune column out loud to an empty kitchen\nY3C9 — [Sports-Fandom-Up-S] listened to the ninth inning on the porch radio and let the street hear it too near a gallery opening\nY3C9 — [Daily-Warmth-Up-S] found a forgotten photograph tucked in a book and sat with it a while\nY3C10 — [Household] felt the block's evening energy from inside\nY3C10 — [Civic Perception-Composure-Up-S] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C10 — [Media] caught the recap of last night's game at the counter and stayed for the second retelling\nY3C11 — [Relationship] shared a moment of support with a neighbor\nY3C11 — [Media] saved the Tribune clipping with their neighborhood in it — the good one\nY3C11 — [Bond] Jabari Jack went from neighbor to friend\nY3C12 — [PrevEvening-Composure-Down-S] stayed cautious after hearing last night felt tense\nY3C12 — [Civic Perception-Openness-Down-S] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C12 — [Neighborhood-Composure-Down-S] compared rent notes with a neighbor over the fence in Uptown\nY3C12 — [Daily-Composure-Up-S] felt a quiet tradeoff settle into place\nY3C12 — [Bond] Aaliyah Santos went from neighbor to friend\nY3C13 — [Civic Perception-Composure-Up-S] heard someone at the cafe complain about the Baylight District noise and bit their tongue\nY3C13 — [Civic Perception-Composure-Down-S] recognized the OARI van idling outside the corner store and knew better than to ask who they were waiting for\nY3C13 — [Civic Perception-Openness-Down-S] read the flyer about the Fruitvale Transit Hub delays and shook their head at the timeline\nY3C13 — [Personal-Composure-Up-S] found a quiet minute at Fox Theater frontage and felt the season starting to turn\nY3C13 — [TrustGuarded] had it out with Cedric Yamamoto, and it did not settle\nY3C14 — [Daily-Family-Up-S] wrote half a letter to family, then decided to call instead\nY3C14 — [Personal-Warmth-Down-S] let the silence stand after someone's small mistake was noticed\nY3C14 — [Neighborhood-Sociability-Up-M] met Jee Lei for coffee at Art Walk Cafe and lost track of the hour\nY3C14 — [Daily-Drive-Up-M] stayed after school with Jabari Jack to finish the project due in the morning\nY3C14 — [Daily-Fandom-Up-M] took Aaliyah Santos to the game and explained the infield fly rule twice"
+ },
+ "page": [
+  {
+   "createdAt": "2026-07-23T00:49:48.357Z",
+   "type": "reflection",
+   "customId": "cp-POP-00209-c103-evening",
+   "content": "I walk down to the corner by the old auto shop where the pavement still smells like oil and the streetlights flicker just right. There's a bench there that nobody ever sits on except me—perfect for watching the neighborhood breathe in the evening. The kids are playing basketball down the block, their laughter bouncing off the brick, and Mrs. Nguyen is watering her roses like clockwork. I sip my own brew, the one I didn’t sell today because it tasted too much like home. This is where I remember why I stayed."
+  },
+  {
+   "createdAt": "2026-09-28T18:17:37.655Z",
+   "type": "reflection",
+   "customId": "cp-POP-00209-c109-PRESS",
+   "content": "Illness hits Chinatown hard, like it does anywhere, but there’s a resilience there that’s hard to miss. People look out for each other, share remedies, and make sure no one’s left behind. It’s a tight-knit community, and that closeness helps them cope."
+  }
+ ],
+ "readError": null
+}

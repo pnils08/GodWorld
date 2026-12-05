@@ -1,0 +1,35 @@
+{
+ "popid": "POP-00179",
+ "name": "Leo Leonard",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Juvenile Probation Officer",
+  "Neighborhood": "Downtown",
+  "OrginCity": "",
+  "BirthYear": "1998",
+  "ageAt2042": 44,
+  "Gender": "male",
+  "MaritalStatus": "widowed",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00022",
+  "employerName": "Alameda County Courts",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 16 entries | ? → ? | Dominant:Daily,Personal,Holiday | Archetype:Connector | Mods:magnetic,warm,steady,devoted to family | AsOf:c115]\nY3C5 — [Personal] watched someone repair a fence for an hour and wondered when they last finished anything\nY3C5 — [Neighborhood] Downtown is thriving, with events drawing crowds and new faces adding to the vibrant mix of the neighborhood.\nY3C5 — [Personal] overheard a goodbye at the corner that sounded permanent, and carried it a block\nY3C6 — [Sports] memorized the starting rotation for the Oaks and tested themselves on the BART ride home\nY3C6 — [Civic Perception] recognized the OARI van idling outside the corner store and knew better than to ask who they were waiting for\nY3C7 — [LifeEvent-Promotion-Up-S] Their name came up in a good way at the Alameda County Courts staff meeting.\nY3C7 — [Background] had a quiet moment at home near a bench outside the courthouse\nY3C7 — [Sports] kept score by hand at the kitchen table the way their father taught them near a late-night diner\nY3C7 — [Sports] checked the Civis Systems Field livestream just to see if the grass had been laid down yet\nY3C9 — [Neighborhood-Outabout-Up-S] felt a lift at Miso Metro after the win\nY3C9 — [Micro-Event-Composure-Down-S] drove the whole way home without remembering a single turn near a late-night diner\nY3C9 — [Neighborhood-Outabout-Down-S] walked through the alleyways behind Telegraph to avoid the weekend crowd\nY3C9 — [Neighborhood-Sociability-Up-S] passed the community clinic line and recognized three people they went to high school with near a bench outside the courthouse\nY3C10 — [Personal-Openness-Up-S] saw a stranger laugh at their phone and invented the joke all the way home\nY3C10 — [Civic Perception-Outabout-Up-S] took the long way home just to check the Baylight fence line's progress\nY3C10 — [Civic Perception-Openness-Up-S] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence\nY3C10 — [Neighborhood-Outabout-Up-S] caught themselves bragging a little about the neighborhood lately\nY3C11 — [Civic Perception-Openness-Up-S] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence\nY3C11 — [Daily-Warmth-Up-S] retold an old family story and caught a detail they'd never noticed\nY3C11 — [Sports-Fandom-Up-S] a group of fans huddle under an awning debating last night's game, their voices rising above the sound of rain hitting the pavement\nY3C12 — [Micro-Event-Composure-Down-S] answered 'how's it going' the exact same way for the fifth time this week\nY3C12 — [Daily-Outabout-Up-S] felt energy from seasonal change\nY3C13 — [Daily-Warmth-Up-S] organized the clothing drive donations and recognized a coat they had donated two years ago\nY3C13 — [Personal-Integrity-Down-S] kept quiet when the wrong person was blamed for the noise\nY3C14 — [Daily-Warmth-Up-S] set two cups out by habit and let the second one stay\nY3C14 — [Neighborhood-Outabout-Up-S] caught themselves bragging a little about the neighborhood lately\nY3C14 — [Civic Perception-Composure-Down-S] recognized the OARI van idling outside the corner store and knew better than to ask who they were waiting for\nY3C14 — [Bond] Colin Soria became a real friend, not just a colleague"
+ },
+ "page": [
+  {
+   "createdAt": "2026-07-10T20:30:18.635Z",
+   "type": "reflection",
+   "customId": "cp-POP-00179-c100-afternoon",
+   "content": "Honestly? Underneath all that warmth and steadiness, I’m tired. Not the kind sleep fixes—the kind that comes from holding too much for too long. The kids I work with, their stories, the city’s pulse, even the damn wind last night—it all piles up. I love being the rock for my people, but sometimes I wonder who’s holding me up. And now with the A’s trading Richards? Feels like even the things you count on can vanish overnight."
+  }
+ ],
+ "readError": null
+}

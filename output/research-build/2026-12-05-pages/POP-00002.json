@@ -1,0 +1,77 @@
+{
+ "popid": "POP-00002",
+ "name": "Amara Keane",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Pianist, Philanthropist",
+  "Neighborhood": "Piedmont Ave",
+  "OrginCity": "Oakland",
+  "BirthYear": "2010",
+  "ageAt2042": 32,
+  "Gender": "female",
+  "MaritalStatus": "married",
+  "SpouseId": "POP-00001 Vinnie Keane",
+  "spouseName": "Vinnie Keane",
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "SELF_EMPLOYED",
+  "employerName": null,
+  "CitizenBio": "Born 2010, Oakland native. Veterinarian in Rockridge. Married to Vinnie Keane (POP-00001) — six-time World Series champion, now in his farewell season. Lives with Vinnie in Rockridge (HH-KEANE). Appeared in E80 alongside Vinnie. Ambitious and reflective — building her own career while married to the most recognizable athlete in Oakland. Senior veterinarian, advancing in her field. The kind of person who pays attention to the news, appreciates local community, and handles the particular pressure of being married to a public figure with quiet independence.",
+  "LifeHistory": "[Compressed: 18 entries | ? → ? | Dominant:Neighborhood,Daily,Civic Perception | Archetype:Connector | Mods:outgoing,a real fan | AsOf:c116]\nY3C7 — [Daily] kept running into Elijah Campbell this week — the neighborhood kind of coincidence\nY3C7 — [Daily] split the last of the coffee and the morning's plans with their partner\nY3C7 — [Undocked-Audience] wondered what it would take to sit that chair for one episode\nY3C8 — [Daily-Warmth-Up-S] smelled something on the stove next door that belonged to childhood near a busy shopping block\nY3C9 — [Maneuver-Hold] settling — the name to keep\nY3C9 — [Media] disagreed with a Tribune column out loud to an empty kitchen\nY3C9 — [Neighborhood-Composure-Down-S] ran the numbers on staying put another year\nY3C9 — [Lifestyle-Openness-Up-S] walked a different street home just to see it\nY3C9 — [Civic Perception-Outabout-Up-S] took the long way home just to check the Baylight fence line's progress\nY3C10 — [PrevEvening-Outabout-Up-S] still feeling the energy from last night's city buzz\nY3C10 — [Neighborhood-Sociability-Up-S] a flyer for a seniors lunch program flutters on a community bulletin board near a busy shopping block\nY3C10 — [Home-Composure-Up-S] ten weeks in Grand Lake — the move worked\nY3C11 — [Lifestyle-Outabout-Up-S] browsed a busy weekend market in Grand Lake near a storefront window\nY3C11 — [Neighborhood-Openness-Up-S] stopped to listen to the singing outside Or Hashalom Renewal Community\nY3C12 — [Background-Openness-Up-S] noticed minor shifts in everyday neighborhood flow\nY3C12 — [Daily-Family-Up-S] split the last of the coffee and the morning's plans with their partner\nY3C12 — [Civic Perception-Sociability-Up-S] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C12 — [Casino] the window paid — the week changed color\nY3C12 — [Home] sold the place in Grand Lake and bought in Piedmont Ave — $198000 down on $990000\nY3C12 — [Relocation-Drive-Up-M] moved from Grand Lake to Piedmont Ave — moving up from Grand Lake — sold up and bought in Piedmont Ave\nY3C13 — [Neighborhood-Outabout-Up-S] strolled along Piedmont Avenue\nY3C13 — [Personal-Composure-Down-S] caught themselves narrating the day as if telling it to someone gone\nY3C13 — [PrevEvening-Outabout-Up-S] ran into neighbors at The Keane Family Block Party\nY3C14 — [Sports-Fandom-Down-S] turned the game off before the end and told nobody\nY3C14 — [Daily-Fandom-Up-M] took Hector Campbell to the game and explained the infield fly rule twice"
+ },
+ "page": [
+  {
+   "createdAt": "2026-07-13T22:00:36.570Z",
+   "type": "reflection",
+   "customId": "cp-POP-00002-c101-CONVO",
+   "content": "*laughing softly, nudging your shoulder with mine* You say that like it was some kind of accident. I watched you put in those hours - that swing didn't just magically appear. Though I do miss those empty stadium nights, just us and the echo of the PA system testing the speakers. *glances at your knee* You stretching enough these days?\n*raising an eyebrow* Honestly Vinnie, I'm just glad they're keeping him in Oakland. After all the talk about moving the team... *trails off, watching a kid slide into second* You know, I never thought I'd say this, but I kind of miss the smell of those old leather gloves. *smirks* Even if they did make my hands smell like a wet dog for days after a game.\n*squeezing your hand back* Those seeds were the real MVP, weren't they? *grinning* But you're right - it was more than just baseball. It was us figuring out life together in those dugouts, those long bus rides, those early morning practices. *leans against the fence* You know, sometimes when I'm teaching piano lessons, I still catch myself tapping out seventh inning stretch rhythms on the bench."
+  },
+  {
+   "createdAt": "2026-08-03T22:00:31.672Z",
+   "type": "reflection",
+   "customId": "cp-POP-00002-c102-CONVO",
+   "content": "(laughing, leaning against the counter) God, I had to duct tape Ricardo's hat to his head that first season. And you—(pauses, miming an exaggerated swing)—still swing like you're trying to hit it back to Dublin. Some things never change. How's the knee holding up with all these bullpen stairs lately?\n(smirking while pouring coffee) That glare only works on you, and you know it. (serious for a beat) But yeah, I'll be there. Maybe I'll bake those peanut butter cookies Benji likes—take the sting out. (eyes narrow) You tell him yet about the time *you* got demoted to triple-A and cried into your equipment bag for an hour?\n(almost spitting out coffee) You're terrible! (wipes mouth, grinning) Next you'll be telling him the bullpen phone only works if you whisper your deepest fears into it. (sobers slightly) But seriously—he'll find his rhythm again. Just needs time. And maybe more duct tape."
+  },
+  {
+   "createdAt": "2026-08-20T18:20:23.591Z",
+   "type": "reflection",
+   "customId": "cp-POP-00002-c104-PRESS",
+   "content": "I've noticed more empty storefronts lately, but what strikes me is how quiet the conversations about it have been—like it's just expected now. The Tribune should ask why there's no visible push to fill these spaces when the neighborhood clearly still has demand.\n\n---\n\nI've noticed fewer people lingering outside the shops during my morning walks—it's not empty, just less lively than it used to feel.\n\n---\n\nI've noticed more empty storefronts along Lakeshore lately—it's subtle, but you can feel the energy shifting when places that used to buzz just... don't.\n\n---\n\nI've noticed more empty storefronts lately when I walk to the farmers market, and it does make the neighborhood feel quieter than it used to.\n\n---\n\nIt’s hard not to notice the empty storefronts and the quiet stretches along the streets—it feels like a slow unraveling, and yet there’s no clear plan to address it.\n\n---\n\nI've noticed more empty storefronts along Lakeshore lately, and it does make the neighborhood feel a bit quieter than it used to. I hope we can find ways to support local businesses and keep the area vibrant."
+  },
+  {
+   "createdAt": "2026-09-11T22:01:04.279Z",
+   "type": "reflection",
+   "customId": "cp-POP-00002-c106-CONVO",
+   "content": "\"Yeah, just finished up a session with the youth orchestra,\" I say, leaning into your touch. \"Those costumes brought back memories, huh? Remember how we'd sit on the stoop and watch the neighborhood come to life in the evenings? Seems like forever ago.\" I glance up at you, catching the familiar crinkle at the corner of your eyes. \"Feels like the neighborhood's changed so much since then.\"\n\"Always time for you,\" I smile, squeezing your hand. \"Though I swear that Kaiser cart guy still thinks I'm going to finally order something other than black coffee after five years.\" I pause as we pass the empty storefront next to the theater, my brow furrowing slightly. \"You know what I miss? That little florist that used to be here - the one that always had peonies in spring.\"\n\"God, I'd forgotten about that!\" I laugh, the sound bouncing off the brick storefronts. \"Rico never let you live it down either - left a packet of ranunculus seeds in your locker every opening day for three seasons.\" My fingers tighten around yours. \"Think he's still doing that up in Seattle?\" We cross the street as the new streetlights flicker on, their glow painting the sidewalk in warm circles."
+  },
+  {
+   "createdAt": "2026-09-29T22:00:47.184Z",
+   "type": "reflection",
+   "customId": "cp-POP-00002-c109-CONVO",
+   "content": "*Pressing a hand to my chest in mock horror* \"Oh god, don't remind me - we had to air that place out for a week after your legendary 'victory brownies.'\" *Grabs your wrist playfully* \"But I did just get our fire extinguisher serviced... and I'm pretty sure Mrs. Chen next door still keeps hers by the door.\" *Winks* \"Your call, slugger.\"\n*Clutching the bag of cookies like stolen treasure* \"Our little secret. Though these have actual edible edges, which ruins my whole 'homemade charm' excuse.\" *Links my arm through yours as we walk* \"First pitch gives us just enough time to stop by that new piano shop on Lakeshore... if your knee can handle the detour, old man.\"\n*Doing an awful jazz hands motion* \"Prepare for the sound of a thousand cats walking across the keys.\" *Squeezes your arm tighter* \"Though at this point, I think your limp's more convincing than Altuve's 'hit by pitch' performances last series.\" *Points to shop ahead* \"Ready for your front row seat to musical crimes?\""
+  },
+  {
+   "createdAt": "2026-10-05T22:01:02.311Z",
+   "type": "reflection",
+   "customId": "cp-POP-00002-c110-CONVO",
+   "content": "\"Just running to the studio to practice before tonight’s set. Saw Isaac at the corner store earlier—he was telling me about fixing up that old piano his grandma left him. Kind of funny how things circle back, huh?\" *adjusts the strap of your bag* \"How’s your knee holding up after all those stairs at the game?\"\n\"Knowing Isaac, he’d probably hand you the wrench and a beer before you finish asking.\" *laughs softly* \"But maybe let me supervise—last time you got near a piano, we ended up with a C-sharp that sounded like a dying cat.\" *pauses, glancing toward the studio* \"Still, it’s nice seeing him pour energy into something like that.\"\n\"You better—and no heckling this time.\" *leans in to kiss your cheek* \"Though I do love when you try to mouth the notes along with me. Sweetest off-key backup I’ve ever had.\" *steps back with a wink* \"Leftover Thai in the fridge if I’m late.\""
+  },
+  {
+   "createdAt": "2026-10-18T22:00:32.666Z",
+   "type": "reflection",
+   "customId": "cp-POP-00002-c111-CONVO",
+   "content": "*Tucking a strand of hair behind my ear* \"I've seen it from the outside, but haven't had a chance to duck in yet. Between the youth orchestra sessions and checking in on Mama Keane's books, my days have been a little full.\" *Smiling softly* \"The piano's been good to me though - we've been working on some new arrangements that feel like they've got some real heart to them.\"\n*Warmth spreading through my chest at your words* \"You know she'd never ask for help, but I see the way her hands shake when she opens those ledgers. It's the least I can do.\" *A soft laugh escapes me* \"And dinner sounds perfect - I'll even promise not to talk shop the whole time. Though I should warn you, these new pieces might have you humming them on your way home.\"\n*My fingers drum a soft rhythm on my thigh at the thought* \"Friday at the Mercantile sounds like just the thing. That sunset view from the back patio is something else - almost makes you forget the city's right there.\" *I tilt my head, a gentle smile playing at my lips* \"And you closing up early? That might be the rarest sight in Grand Lake. I'll bring some sheet music - maybe we can figure out which one's been stuck in my head all week.\""
+  },
+  {
+   "createdAt": "2026-11-09T23:00:38.260Z",
+   "type": "reflection",
+   "customId": "cp-POP-00002-c115-CONVO-mon",
+   "content": "Hey, you. That's a sweet memory—those early mornings were something else. My day's shaping up nicely, actually; I've got a quiet afternoon with some sheet music and maybe a walk to Port Grind if I can tear myself away from the piano.\nI know—everyone's got opinions on it, and I've heard more than a few conversations at the market. I just hope whatever they decide keeps the neighborhood's heart intact, you know?\nThe piano's been good—I've been playing around with a softer arrangement, something that feels like early morning light on the lake. It's still a work in progress, but I'm enjoying the quiet company of it."
+  }
+ ],
+ "readError": null
+}

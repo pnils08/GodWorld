@@ -1,0 +1,185 @@
+{
+ "popid": "POP-00013",
+ "name": "Maria Keen",
+ "tier": "2",
+ "status": "Active",
+ "row": {
+  "RoleType": "Journalist, Cultural Liason",
+  "Neighborhood": "Lake Merritt",
+  "OrginCity": "Oakland",
+  "BirthYear": "2007",
+  "ageAt2042": 35,
+  "Gender": "female",
+  "MaritalStatus": "single",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00018",
+  "employerName": "Bay Tribune",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 15 entries | ? → ? | Dominant:PrevEvening,Personal,Neighborhood | Archetype:Watcher | Mods:driven,outgoing,warm,adventurous,often out | AsOf:c114]\nY3C3 — [Neighborhood] haggled for a flat of bruised peaches at the Saturday market just to have a reason to talk to someone near the lakeside path\nY3C3 — [Background] brought home a new plant and picked its spot carefully\nY3C3 — [Sports] caught the recap at the counter this morning and stayed for the second retelling\nY3C4 — [Media] followed the A's series from the press box\nY3C5 — [Media] filed a story under deadline with three minutes to spare\nY3C5 — [Neighborhood] stepped over a puddle reflecting the Tribune Tower neon and thought about taking a picture\nY3C6 — [Sports] the city buzzes with energy after the A's third straight win, fans wearing green and gold everywhere.\nY3C7 — [Personal] walked home through the neighborhood instead of driving\nY3C7 — [Neighborhood] waved to a neighbor on the porch\nY3C7 — [Neighborhood] walked through the alleyways behind Telegraph to avoid the weekend crowd\nY3C7 — [Sports] argued with a stranger about the Oaks bullpen depth and ended up buying them a beer near a quiet side street\nY3C8 — [PrevEvening-Outabout-Up-S] still feeling the energy from last night's city buzz near a quiet side street\nY3C9 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit\nY3C9 — [Neighborhood-Composure-Up-S] dodged the running groups circling the lake and found a quiet bench near the pergola\nY3C9 — [PrevEvening-Composure-Down-S] noticed neighbors being more watchful today\nY3C10 — [Media] fact-checked a tip that turned out to be half-true\nY3C10 — [Reputation] got recognized by a stranger who'd read about them in the Tribune\nY3C10 — [Sports-Win] argued with a stranger about the Oaks bullpen depth and ended up buying them a beer\nY3C10 — [Daily-Composure-Down-S] juggled plans that didn't quite fit together\nY3C10 — [Media] Updated to Tier 3 — the work keeps making the Saturday paper (2 published)\nY3C11 — [Neighborhood-Sociability-Up-S] traded produce over a fence and came out ahead\nY3C11 — [Media] Updated to Tier 2 — the work keeps making the Saturday paper (3 published)\nY3C12 — [Personal-Composure-Down-S] didn't recognize themselves in an old photograph at first glance\nY3C12 — [Neighborhood-Sociability-Up-S] the festival of lights at Lake Merritt draws families bundled in coats, their breath visible in the cold air near the lakeside path\nY3C12 — [PrevEvening-Outabout-Up-S] joined the crowd at Lake Merritt Blossom Walk last night\nY3C13 — [Civic Perception-Composure-Up-S] braced for the sound of pile drivers and realized they had already started tuning it out\nY3C13 — [Sports-Win] checked the Civis Systems Field livestream just to see if the grass had been laid down yet\nY3C13 — [PrevEvening-Outabout-Up-S] headed over to The Kelley Family Block Party in Rockridge last night\nY3C13 — [Bond] Latasha Owusu became a real friend, not just a colleague\nY3C13 — [Casino-Win-L] the window paid — the week changed color\nY3C14 — [Personal-Composure-Down-S] skipped lunch and didn't notice until 4 PM\nY3C14 — [Micro-Event-Composure-Up-S] caught the coffee order coming out of their mouth before deciding to order it\nY3C14 — [Micro-Event-Composure-Down-S] answered 'how's it going' the exact same way for the fifth time this week\nY3C14 — [Neighborhood-Warmth-Up-M] split a plate with Latasha Owusu at The Pergola Cafe and argued over the bill\nY3C14 — [Neighborhood-Warmth-Up-M] checked in on Ronald Wough at home and left a covered dish\nY3C14 — [Daily-Drive-Up-M] stayed after school with Latasha Owusu to finish the project due in the morning"
+ },
+ "page": [
+  {
+   "createdAt": "2026-06-23T17:30:12.722Z",
+   "type": "reflection",
+   "customId": "cp-POP-00013-c99-midday",
+   "content": "I can’t stop thinking about that coffee I had with Mags this morning—how she listened so intently, like she really cared about what I had to say. It’s been a while since I felt that kind of connection with someone new. But now, sitting here, I’m itching to get outside again, maybe walk around the lake and see who’s out today. It’s strange how restless I feel lately, like I need to keep moving, keep finding something—or someone—new to dive into. I wonder if it’s just the season, or if I’m craving a change I can’t quite name yet."
+  },
+  {
+   "createdAt": "2026-06-30T00:30:11.215Z",
+   "type": "reflection",
+   "customId": "cp-POP-00013-c100-evening",
+   "content": "I think I'm afraid of stillness—like if I stop moving, I'll have to face how lonely I actually feel sometimes. All this connecting with people, it fills me up but also leaves me hungry for something deeper. I keep chasing new experiences because maybe the next one will finally make me feel... settled. But the truth is, I'm tired of my own restlessness. I want to belong somewhere, to someone, without needing to perform or impress."
+  },
+  {
+   "createdAt": "2026-07-22T23:41:33.267Z",
+   "type": "reflection",
+   "customId": "cp-POP-00013-c103-evening",
+   "content": "I always end up at that stretch of benches near the Pergola, where the water laps just close enough to hear. The city lights ripple on the surface, but it’s quiet here—just me and the occasional jogger or late-night dog walker. I take a deep breath and let the restlessness settle, just for a minute. This is where I remember that all the chasing, all the stories, they’re not just about the next thing—they’re about this, too. The stillness, when I finally let it in."
+  },
+  {
+   "createdAt": "2026-08-21T17:30:22.996Z",
+   "type": "reflection",
+   "customId": "cp-POP-00013-c104-midday",
+   "content": "Found a crumpled post-it in my bag with Latasha's handwriting—\"Tell the messy truth.\" God, she always knew how to gut-punch me right when I needed it. Been staring at it between interviews, fingers tracing the ink smudge where her coffee cup must’ve hit the paper. Annoyed it took me this long to find it. Thrilled it’s here now, like she’s elbow-checking me from three time zones away."
+  },
+  {
+   "createdAt": "2026-08-21T22:00:47.031Z",
+   "type": "reflection",
+   "customId": "cp-POP-00013-c104-CONVO",
+   "content": "\"Latasha! Hey—I was just thinking about you. Found that post-it you left me, the one that says 'Tell the messy truth.' Still hits hard. How’ve you been? It’s been too long.\"\n\"Yeah, I get that. It’s easy to write it down, harder to live it. I’ve been wrestling with it too—trying to be honest in my work, but it’s messy, like you said. How’s the new place treating you? Lake view worth it?\"\n\"Yeah, it’s wild how fast things shift. I’ve been walking around Fruitvale lately, trying to capture some of it before it’s gone. But it’s hard—you want to tell the story right, but it’s never just one story. Anyway, I’m glad you’re settling in. We should grab coffee sometime, really catch up.\""
+  },
+  {
+   "createdAt": "2026-08-31T23:17:30.154Z",
+   "type": "reflection",
+   "customId": "cp-POP-00013-c105-PRESS",
+   "content": "Dimond Pharmacy Draws Dimmed Spotlight"
+  },
+  {
+   "createdAt": "2026-09-11T23:17:38.870Z",
+   "type": "reflection",
+   "customId": "cp-POP-00013-c106-PRESS",
+   "content": "Lakeside’s Whisper of Belonging"
+  },
+  {
+   "createdAt": "2026-09-26T17:00:59.992Z",
+   "type": "reflection",
+   "customId": "cp-POP-00013-c108-PRESS",
+   "content": "Lucia Polito leans against the counter at Aura Wellness, her hands wrapping around a mug of chamomil"
+  },
+  {
+   "createdAt": "2026-10-02T23:17:20.203Z",
+   "type": "reflection",
+   "customId": "cp-POP-00013-c109-PRESS",
+   "content": "Culture — Temescal"
+  },
+  {
+   "createdAt": "2026-10-09T23:17:27.108Z",
+   "type": "reflection",
+   "customId": "cp-POP-00013-c110-PRESS",
+   "content": "Culture: One Program, Two Beds, and a Mystery From Temescal"
+  },
+  {
+   "createdAt": "2026-10-16T23:18:06.748Z",
+   "type": "reflection",
+   "customId": "cp-POP-00013-c111-PRESS",
+   "content": "The Lab, the Lease Sign, and the Beds Downtown"
+  },
+  {
+   "createdAt": "2026-10-16T23:18:17.286Z",
+   "type": "reflection",
+   "customId": "cp-POP-00013-c111-PRESS-graded-maria-keen",
+   "content": "4/4 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-10-23T23:18:55.468Z",
+   "type": "reflection",
+   "customId": "cp-POP-00013-c112-PRESS",
+   "content": "Eight Programs, One Church Name Since Cycle 78"
+  },
+  {
+   "createdAt": "2026-10-23T23:19:04.611Z",
+   "type": "reflection",
+   "customId": "cp-POP-00013-c112-PRESS-graded-maria-keen",
+   "content": "4/4 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-10-30T23:18:21.832Z",
+   "type": "reflection",
+   "customId": "cp-POP-00013-c113-PRESS-graded-maria-keen",
+   "content": "4/4 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-10-31T17:01:59.327Z",
+   "type": "reflection",
+   "customId": "cp-POP-00013-c113-PRESS-sat-fmenec",
+   "content": "Three Programs, One Rent Bill: Fruitvale Counts What Holds"
+  },
+  {
+   "createdAt": "2026-11-07T00:18:15.376Z",
+   "type": "reflection",
+   "customId": "cp-POP-00013-c114-PRESS-fri-ckadmd",
+   "content": "The Pantry Has Been Here Since C83. The Fund's Founder Lives Across the Bridge of Himself."
+  },
+  {
+   "createdAt": "2026-11-07T00:18:26.896Z",
+   "type": "reflection",
+   "customId": "cp-POP-00013-c114-PRESS-graded-maria-keen",
+   "content": "4/4 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-11-14T00:18:26.453Z",
+   "type": "reflection",
+   "customId": "cp-POP-00013-c115-PRESS-fri-ebabnh",
+   "content": "The Archive on the Block Nobody Signed For"
+  },
+  {
+   "createdAt": "2026-11-14T00:18:37.332Z",
+   "type": "reflection",
+   "customId": "cp-POP-00013-c115-PRESS-graded-maria-keen",
+   "content": "3/3 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-11-21T00:19:30.103Z",
+   "type": "reflection",
+   "customId": "cp-POP-00013-c116-PRESS-fri-hkndba",
+   "content": "The Ones Who Keep Showing Up"
+  },
+  {
+   "createdAt": "2026-11-21T00:19:39.624Z",
+   "type": "reflection",
+   "customId": "cp-POP-00013-c116-PRESS-graded-maria-keen",
+   "content": "2/3 — The opening paragraph names the place and programs but does not name a Packet condition."
+  },
+  {
+   "createdAt": "2026-11-28T00:18:39.633Z",
+   "type": "reflection",
+   "customId": "cp-POP-00013-c117-PRESS-fri-epeaoj",
+   "content": "A Household Begins Above the Water"
+  },
+  {
+   "createdAt": "2026-11-28T00:18:51.179Z",
+   "type": "reflection",
+   "customId": "cp-POP-00013-c117-PRESS-graded-maria-keen-20261127",
+   "content": "3/3 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-12-05T00:17:35.297Z",
+   "type": "reflection",
+   "customId": "cp-POP-00013-c118-PRESS-fri-kalllk",
+   "content": "Ten Households Doing the Math in Fruitvale, and the Table That Waits With Them"
+  },
+  {
+   "createdAt": "2026-12-05T00:17:47.274Z",
+   "type": "reflection",
+   "customId": "cp-POP-00013-c118-PRESS-graded-maria-keen-20261204",
+   "content": "3/3 — nothing fell short"
+  }
+ ],
+ "readError": null
+}

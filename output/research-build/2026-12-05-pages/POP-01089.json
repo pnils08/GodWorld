@@ -1,0 +1,35 @@
+{
+ "popid": "POP-01089",
+ "name": "Jacob Perez",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Delivery driver",
+  "Neighborhood": "Glenview",
+  "OrginCity": "",
+  "BirthYear": "1989",
+  "ageAt2042": 53,
+  "Gender": "male",
+  "MaritalStatus": "single",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": null,
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "Arrived in Glenview with the Cycle 106 migration wave — one of the households that filled the neighborhood's empty streets. Migration wave: settled Glenview under the citizen floor. Cycle marked by heightened city movement. Playoff energy increased neighborhood activity. \nY3C3 — [PrevEvening] heard about Playoff tension dining - sports bar surge trending at local restaurants\nY3C3 — [Daily] washed hands a beat longer after the health talk going around\nY3C4 — [Civic Perception] heard someone at the cafe complain about the Baylight District noise and bit their tongue\nY3C4 — [Civic Perception] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C4 — [Background] brought home a new plant and picked its spot carefully\nY3C6 — [Neighborhood] watched the fog roll over the port cranes from their front window\nY3C7 — [Daily] coped with the colder winter evening\nY3C7 — [Background] finally fixed the thing that had been broken for months\nY3C7 — [Neighborhood] recognized a face from years ago across the street\nY3C8 — [Civic Perception-Openness-Down-S] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C8 — [Civic Perception-Openness-Down-S] read the flyer about the Fruitvale Transit Hub delays and shook their head at the timeline\nY3C8 — [Daily-Composure-Up-S] noticed strangers actually holding doors and making eye contact today\nY3C9 — [Neighborhood-Openness-Up-S] noticed three new pop-up restaurants on Telegraph and wondered how long any of them would last\nY3C9 — [Undocked-Audience] folded a slip for Rafael Phillips and then would not look at the table\nY3C9 — [Personal-Warmth-Up-S] heard a kid explain something to a parent with total authority and grinned\nY3C9 — [Daily-Composure-Up-S] slipped into the back pew at Foothill Baptist Tabernacle just to sit somewhere air-conditioned and quiet\nY3C10 — [Neighborhood-Drive-Up-S] picked up a stack of pressed shirts at the cleaners on the hill\nY3C11 — [Civic Perception-Composure-Down-S] recognized the OARI van idling outside the corner store and knew better than to ask who they were waiting for\nY3C12 — [QoL-Outabout-Down-S] found another shop on the block keeping short hours\nY3C14 — [Personal-Composure-Down-S] couldn't shake a strange dream through the morning coffee"
+ },
+ "page": [
+  {
+   "createdAt": "2026-09-17T18:16:47.673Z",
+   "type": "reflection",
+   "customId": "cp-POP-01089-c107-PRESS",
+   "content": "Honestly, I don't follow sports much, but I did hear some guys at the gas station talking about the A's record. Seems like they're doing okay this cycle, but I'm just focused on my deliveries."
+  }
+ ],
+ "readError": null
+}

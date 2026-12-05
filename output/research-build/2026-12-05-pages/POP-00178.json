@@ -1,0 +1,47 @@
+{
+ "popid": "POP-00178",
+ "name": "Tobi Sobi",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Climate Modeling Scientist",
+  "Neighborhood": "Lake Merritt",
+  "OrginCity": "",
+  "BirthYear": "1994",
+  "ageAt2042": 48,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "2",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "SELF_EMPLOYED",
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "Y3C6 — [CareerState] industry=service|employer=large|level=1|tenure=1|income=low|careerMod=0.92|lastT=0|skill=general:0.21,operations:0.03|bizId=SELF_EMPLOYED|Updated:c110\n[Compressed: 17 entries | ? → ? | Dominant:Daily,Neighborhood,Sports | Archetype:Striver | Mods:relentless,outgoing,curious,steady,devoted to family | AsOf:c115]\nY3C5 — [PrevEvening] stayed cautious after hearing last night felt tense\nY3C6 — [Relationship] felt social atmosphere shift due to today's happenings\nY3C6 — [Career] had a routine period at work with no major changes\nY3C6 — [Daily] treated the family to takeout on a Friday and called it earned\nY3C7 — [Neighborhood] navigated around a film crew blocking the sidewalk near the waterfront and rolled their eyes near a front porch\nY3C8 — [Neighborhood-Sociability-Up-S] haggled for a flat of bruised peaches at the Saturday market just to have a reason to talk to someone\nY3C8 — [Neighborhood-Composure-Up-S] dodged the running groups circling the lake and found a quiet bench near the pergola\nY3C8 — [Lifestyle-Openness-Up-S] listened to a style of music they'd always skipped, twice\nY3C9 — [Relationship] shared a moment of support with a neighbor\nY3C9 — [Civic Perception-Sociability-Up-S] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C9 — [Civic Perception-Openness-Up-S] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence\nY3C9 — [Neighborhood-Outabout-Down-S] walked through the alleyways behind Telegraph to avoid the weekend crowd\nY3C9 — [Neighborhood-Composure-Down-S] noticed another renovated Victorian on the block and calculated what the property taxes must be near the pergola\nY3C10 — [Lifestyle-Openness-Up-S] read about something unfamiliar and kept pulling the thread near a bench near the water\nY3C10 — [Civic Perception-Openness-Up-S] attended a community feedback session for the Fruitvale Transit Hub Phase II and actually felt heard\nY3C10 — [Civic Perception-Sociability-Up-S] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C11 — [Civic Perception-Sociability-Up-S] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C11 — [Daily-Composure-Up-S] closed their eyes during the choir solo and actually felt the tension leave their shoulders\nY3C11 — [Civic Perception-Openness-Up-S] attended a community feedback session for the Fruitvale Transit Hub Phase II and actually felt heard\nY3C11 — [PrevEvening-Outabout-Up-S] overheard coworkers talking about last night's scene\nY3C12 — [Daily-Family-Up-S] one of the kids asked a question at dinner that stopped the room\nY3C12 — [Neighborhood-Sociability-Up-S] the lantern parade winds its way around the lake, casting a warm glow\nY3C12 — [Daily-Composure-Up-S] closed their eyes during the choir solo and actually felt the tension leave their shoulders\nY3C13 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit\nY3C13 — [Civic Perception-Openness-Down-S] read the flyer about the Fruitvale Transit Hub delays and shook their head at the timeline\nY3C14 — [Career-Composure-Up-S] appreciated the quiet blocks around the workplace\nY3C14 — [Civic Perception-Openness-Down-S] read the flyer about the Fruitvale Transit Hub delays and shook their head at the timeline\nY3C14 — [Undocked-Audience] argued whether a teacher belongs in a cockpit at all and lost the argument to the belt haul"
+ },
+ "page": [
+  {
+   "createdAt": "2026-06-20T17:30:11.168Z",
+   "type": "reflection",
+   "customId": "cp-POP-00178-c98-midday",
+   "content": "The dishwasher’s been acting up again—that damn grinding noise. Mags says I should call the landlord, but I keep putting it off. Been thinking about Dad’s old tools in the garage, how he’d just fix things himself. Maybe I’ll tinker with it this weekend. Deacon texted about A’s tickets, but money’s tight right now. Robert would’ve said, \"Priorities, kid,\" and he’d be right."
+  },
+  {
+   "createdAt": "2026-08-07T12:30:18.182Z",
+   "type": "reflection",
+   "customId": "cp-POP-00178-c102-morning",
+   "content": "The way the light hits the water just before sunrise – not the golden kind you see in postcards, but this pale, almost metallic sheen. Like the lake’s holding its breath. The ducks are already out, smooth little ripples trailing them, but it’s so quiet you can hear the soft plop of a fish breaking the surface. There’s a single jogger, headphones in, lost in their own rhythm, and for a second I think about waving, but they wouldn’t see me. It’s that moment before the world wakes up, when the air still smells like damp concrete and last night’s rain."
+  },
+  {
+   "createdAt": "2026-09-09T18:17:18.542Z",
+   "type": "reflection",
+   "customId": "cp-POP-00178-c106-PRESS",
+   "content": "The overcast weather—it’s been weeks of it now—it’s like it’s settled into the bones of the neighborhood. People move slower, quieter. You see fewer folks out walking the lake, and when they are, they’re bundled up, heads down. It’s not just the cold; it’s the weight of it. The gray skies seem to press down, and everyone’s a little more inward, a little more reserved. Even the kids seem less eager to play outside. It’s like we’re all waiting for something to break, for the sun to come back and lift the mood."
+  }
+ ],
+ "readError": null
+}

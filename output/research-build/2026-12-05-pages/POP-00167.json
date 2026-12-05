@@ -1,0 +1,41 @@
+{
+ "popid": "POP-00167",
+ "name": "Carlo Jist",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Medical Social Worker",
+  "Neighborhood": "Lake Merritt",
+  "OrginCity": "Oakland",
+  "BirthYear": "1991",
+  "ageAt2042": 51,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "2",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00017",
+  "employerName": "City of Oakland",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 14 entries | ? → ? | Dominant:Neighborhood,Civic Perception,Daily | Archetype:Striver | Mods:relentless,outgoing,warm,family-minded | AsOf:c115]\nY3C4 — [Neighborhood] watched the fog roll over the port cranes from their front window\nY3C5 — [Strain] the third late night this week, and the ceiling again at four\nY3C5 — [Neighborhood] watched the fog roll over the port cranes from their front window\nY3C5 — [Lifestyle] looked up how something works and came away more amazed, not less\nY3C6 — [Strain] worked through another weekend and called it fine\nY3C6 — [Career] felt improved workplace morale\nY3C6 — [Micro-Event] answered 'how's it going' the exact same way for the fifth time this week\nY3C7 — [Strain] could not switch off, even at the table\nY3C7 — [Neighborhood] argued about the best tamale cart on International Boulevard and refused to back down near a small park\nY3C8 — [Strain] the third late night this week, and the ceiling again at four\nY3C8 — [PrevEvening-Outabout-Up-S] overheard coworkers talking about last night's scene\nY3C8 — [Civic Perception-Sociability-Up-S] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C9 — [Strain] worked through another weekend and called it fine\nY3C9 — [Daily-Family-Up-S] spent the evening sorting a box of things that used to be someone's\nY3C9 — [Neighborhood-Composure-Down-S] navigated around a film crew blocking the sidewalk near the waterfront and rolled their eyes\nY3C10 — [Strain] could not switch off, even at the table\nY3C11 — [Strain] the third late night this week, and the ceiling again at four\nY3C11 — [Civic Perception-Sociability-Up-S] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C11 — [Daily-Sociability-Up-S] drove the church van for the senior trip and listened to three hours of unfiltered neighborhood gossip\nY3C11 — [Daily-Integrity-Up-S] put on their good suit for the Sunday service because some traditions still matter near the lakeside path\nY3C12 — [Relationship] felt distant from people around them\nY3C12 — [Strain] worked through another weekend and called it fine\nY3C12 — [Daily-Warmth-Up-S] carried three boxes of canned goods from the pantry truck and felt it in their lower back\nY3C13 — [Strain] worked through another weekend and called it fine\nY3C13 — [PrevEvening-Sociability-Up-S] heard Jack London was packed last night\nY3C13 — [Lifestyle-Openness-Up-S] listened to a style of music they'd always skipped, twice near a bench near the water\nY3C13 — [Undocked-Audience] the bar went silent for UNDOCKED the way it used to for a late A's lead\nY3C13 — [Daily-Family-Up-S] wrote half a letter to family, then decided to call instead\nY3C13 — [Bond] Genevieve Liu became a real friend, not just a colleague\nY3C14 — [Strain] worked through another weekend and called it fine\nY3C14 — [PrevEvening-Outabout-Up-S] still feeling the energy from last night's city buzz\nY3C14 — [Background-Composure-Up-S] unpacked a box that had stayed sealed since the last move\nY3C14 — [Neighborhood-Sociability-Up-M] had dinner with Vince Okoye at The Pergola Cafe\nY3C14 — [Daily-Drive-Up-M] stayed after school with Genevieve Liu to finish the project due in the morning"
+ },
+ "page": [
+  {
+   "createdAt": "2026-08-09T12:30:22.888Z",
+   "type": "reflection",
+   "customId": "cp-POP-00167-c102-morning",
+   "content": "That damn creak in the bedroom floor. Every morning, it’s the same. I step out of bed, and there it is—that low groan beneath my foot. I’ve been meaning to fix it for weeks, but the days keep slipping by. Does it really matter? No, not in the grand scheme of things. But it’s one of those tiny irritants that stack up when you’re already feeling a little worn thin. Maybe today’s the day I finally grab the toolbox and silence it for good. Or maybe I’ll just grit my teeth and keep walking over it, like I have been."
+  },
+  {
+   "createdAt": "2026-08-26T12:30:21.897Z",
+   "type": "reflection",
+   "customId": "cp-POP-00167-c104-morning",
+   "content": "That patch of grass near the pergola where the sun hits just right in the late afternoon. I sit there with my shoes off sometimes, toes in the dirt, watching the geese wander too close to the water’s edge. Someone’s always playing music too loud from a speaker, but today it’s old salsa, and I don’t mind. The air smells like salt and fried dough from the vendor by the boathouse. For twenty minutes, I don’t have to fix anything—just watch the light move."
+  }
+ ],
+ "readError": null
+}

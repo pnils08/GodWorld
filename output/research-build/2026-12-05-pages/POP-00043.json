@@ -1,0 +1,107 @@
+{
+ "popid": "POP-00043",
+ "name": "Janae Rivers",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "City Council District 5",
+  "Neighborhood": "Piedmont Ave",
+  "OrginCity": "Oakland",
+  "BirthYear": "1985",
+  "ageAt2042": 57,
+  "Gender": "female",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "2",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00017",
+  "employerName": "City of Oakland",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 17 entries | ? → ? | Dominant:Personal,Neighborhood,Civic Perception | Archetype:Connector | Mods:driven,magnetic,warm,curious,a real fan | AsOf:c114]\nY3C4 — [Neighborhood] waved at the regulars on the usual route, all present and accounted for\nY3C4 — [Personal] re-read an old journal page and didn't recognize the handwriting mood near a calm sidewalk stretch\nY3C5 — [Neighborhood] watched the fog roll over the port cranes from their front window\nY3C5 — [Casino] the slip came back empty\nY3C6 — [Neighborhood] ran into someone familiar near a health program\nY3C6 — [Civic Perception] attended a community feedback session for the Fruitvale Transit Hub Phase II and actually felt heard near the hospital cafeteria\nY3C7 — [Daily] wrote half a letter to family, then decided to call instead near a coffee cart by the entrance\nY3C7 — [Micro-Event] answered 'how's it going' the exact same way for the fifth time this week\nY3C7 — [Personal] found a quiet minute at a calm sidewalk stretch and felt the season starting to turn\nY3C7 — [Civic Perception] recognized the OARI van idling outside the corner store and knew better than to ask who they were waiting for\nY3C8 — [Lifestyle-Openness-Up-S] walked a different street home just to see it\nY3C8 — [Neighborhood-Composure-Down-S] noticed another renovated Victorian on the block and calculated what the property taxes must be\nY3C8 — [Neighborhood-Outabout-Up-S] navigated the stroller traffic on College Avenue and silently judged the parking jobs\nY3C8 — [Civic Perception-Openness-Up-S] attended a community feedback session for the Fruitvale Transit Hub Phase II and actually felt heard near the hospital cafeteria\nY3C9 — [CivicRole-Up-S] Busy sidewalks in Piedmont Ave; a few business owners wanted them to see it.\nY3C9 — [Daily-Outabout-Down-S] coped with the colder winter evening\nY3C9 — [Civic Perception-Openness-Up-S] counted cranes on the skyline from the bus stop and got a different number than yesterday\nY3C9 — [Neighborhood-Sociability-Up-S] traded produce over a fence and came out ahead\nY3C9 — [Bond] Elliott Crane became a real friend, not just a colleague\nY3C10 — [Neighborhood-Outabout-Down-S] found the florist already closed in the middle of the afternoon\nY3C11 — [CivicRole-Up-S] The owner of a Piedmont Ave gym said memberships filled before the sign went up.\nY3C12 — [Personal-Composure-Up-S] found a quiet moment between obligations\nY3C12 — [Faith] stopped by a community program run out of B'nai Tikvah Synagogue\nY3C13 — [CivicRole-Up-S] The owner of a Piedmont Ave gym said memberships filled before the sign went up.\nY3C13 — [Background-Outabout-Down-S] ordered in for the third night and asked for it to be left at the door\nY3C13 — [Personal-Integrity-Down-S] let the other person believe the error had been theirs from the start\nY3C14 — [Lifestyle-Openness-Up-S] walked a different street home just to see it\nY3C14 — [Civic Perception-Openness-Down-S] walked past the renderings for the Temescal Community Health Center and decided it would never look like that\nY3C14 — [Daily-Fandom-Up-M] took Sandra Velazquez to the game and explained the infield fly rule twice\nY3C14 — [Daily-Drive-Up-M] stayed after school with Leonard Tran to finish the project due in the morning\nY3C14 — [Neighborhood-Warmth-Up-M] split a plate with Elliott Crane at Montclair Patisserie and argued over the bill"
+ },
+ "page": [
+  {
+   "createdAt": "2026-07-19T22:10:39.161Z",
+   "type": "reflection",
+   "customId": "cp-POP-00043-c101-PRESS",
+   "content": "Honestly? Seeing those numbers—86 applied, 31 placed—it's progress, but it's not enough. Not when we've got young folks in East Oakland, West Oakland, desperate for pathways out of the grind. I stood at that ribbon-cutting for the apprenticeship hub last year thinking, *This could change everything*. And it *is* changing things—just slower than I’d like.  \n\nI ran into Freddie Silecki at the bakery yesterday—you remember him, coached my nephew in MUBA back in the day—and he said, \"Janae, you got kids who don’t even know these programs exist.\" He’s right. We’re hitting the usual suspects: the kids already plugged in, already networked. But what about the ones slipping through? The ones who don’t have a Pastor Yael or a Coach Freddie nudging them forward?  \n\nAnd don’t get me started on the A’s throwing $50M at Isely Kelly. I love baseball, but imagine if we put that kind of money into *our* talent pipeline. Thirty-one placements? Let’s make it 300. Let’s make it so every kid who wants a shot can see a door open.  \n\nI’m proud of"
+  },
+  {
+   "createdAt": "2026-07-23T00:48:40.596Z",
+   "type": "reflection",
+   "customId": "cp-POP-00043-c103-evening",
+   "content": "Freddie and me—we’ve got that old love that doesn’t need words, but it’s been too long since we really talked. I saw him at the coffee shop last week, that same slow grin, but he looked tired. There’s history there, all those MUBA games, the way he’d always pass me the ball even when I wasn’t open. Now? We’re both so busy, but I miss him. Maybe I’ll call him tomorrow, just to hear his voice."
+  },
+  {
+   "createdAt": "2026-08-03T18:15:18.738Z",
+   "type": "reflection",
+   "customId": "cp-POP-00043-c102-PRESS",
+   "content": "You want to know what I’ve seen with my own eyes, Rachel? I’ve walked past Freddie’s old barbershop—the one that used to have a line out the door on Saturdays—and seen the chairs collecting dust. I’ve hugged single moms who lost their breakfast shifts at that diner on 41st when they cut hours, their kids clinging to their legs like anchors.  \n\nBut here’s what else I see: Yael’s congregation turning their basement into a food pantry overnight when Grocery Outlet scaled back. Pamela’s team auditing every vacant storefront so we don’t just hand ‘em over to the highest bidder without community say. And Sandra? She’s stitching together a worker co-op out of three shuttered storefronts because we refuse to let this strip become a graveyard.  \n\nYou’re right to sniff the air—this isn’t just \"market forces.\" It’s a gut punch.\n\n---\n\nWhat have I seen? I’ll tell you exactly what I’ve seen—Freddie’s barbershop on 41st, the one where the old MUBA crew used to congregate after games, chairs empty now. The diner down the block where Sandra’s sister worked mornings? They cut shifts to skeleton crews. And don’t get me started on the moms who used to bring their kids in there for pancakes after school—now they’re juggling two gigs just to keep the lights on.  \n\nYou want plain? I see my neighbors hustling twice as hard for half as much. I see the cracks in the pavement and the cracks in people’s faces when they tell me they’re one rent hike away from leaving Oakland altogether. But I also see Freddie still opening that shop every damn morning, even when nobody walks in. I see Yael turning that church basement into a food hub overnight when the pantry lines tripled.  \n\nYou think"
+  },
+  {
+   "createdAt": "2026-09-10T17:30:28.522Z",
+   "type": "reflection",
+   "customId": "cp-POP-00043-c106-midday",
+   "content": "There's this stretch of sidewalk near the co-op where the sun hits just right in the afternoons. I lean against the brick wall, just for five minutes, and let the neighborhood move around me—the barista waving through the cafe window, kids laughing by the bike racks, somebody's grandma arguing with the produce manager about avocado prices. Today I caught a whiff of the rosemary bush planted by the bus stop, that little guerrilla gardening project Lila started last spring. This is where I remember why we fight for the messy, glorious details of this city. Feet on the pavement, no binder in my hands for once, just breathing in the chaos we're trying to steer right."
+  },
+  {
+   "createdAt": "2026-10-23T18:19:17.566Z",
+   "type": "reflection",
+   "customId": "cp-POP-00043-c112-PRESS",
+   "content": "I'm still seeing the same desperation, same grind. But I'm also seeing some real change on the horizon. We've got the Youth Apprenticeship Pipeline launching in East Oakland, and that's a start. It's not just talk this time; we're putting the first rung of the ladder in their hands. The Alternative Response Initiative is changing how we answer calls, too. It's not just about East Oakland anymore; the cracks are spreading, and we need to act before West Oakland and Fruitvale get hit harder."
+  },
+  {
+   "createdAt": "2026-11-13T02:20:51.777Z",
+   "type": "reflection",
+   "customId": "cp-POP-00043-c115-work-thu",
+   "content": "The Alternative Response numbers are finally out in the open, and I keep coming back to the same thing: they don't tell me if the person on the other end of that call felt seen. I made a promise in East Oakland, and now I have to live with the fact that \"documented\" and \"felt\" aren't the same word. My office is still chasing down that one complaint that slipped through, and it's the quiet ones that keep me up. We got the ladder moving in the Pipeline, but I can already hear the next ask from West Oakland and Fruitvale, and I'm not sure I've got the legs for both. Grand Lake passed, but I voted for the receipts, not the ribbon-cutting. The building's empty now, and it's just me and the stack of names that still need answering."
+  },
+  {
+   "createdAt": "2026-11-20T02:19:38.357Z",
+   "type": "reflection",
+   "customId": "cp-POP-00043-c116-work-thu",
+   "content": "**Janae Rivers** *(standing at the front of the Community Meeting Room, Piedmont Ave Library — sleeves rolled up, a stack of printed call logs on the table in front of her)*\n\nListen, I know the Budget Committee wants a clean vote tomorrow. I know the Mayor's office sent over that memo saying \"we hear you, we'll get to it next cycle.\" And I know there are folks in this room who are tired of hearing me say the same thing over and over.\n\nBut here's the thing — I pulled the actual numbers this morning. East Oakland's Alternative Response calls are up 22% since we launched. Twenty-two percent. And you know what else is up? The number of times someone in Fruitvale or West Oakland has asked me, \"When do we get this?\" And I've had to say, \"Soon.\"\n\nI'm done with \"soon.\"\n\nSo here's what I did this afternoon, before I walked in here: I filed the motion. Not a resolution, not a \"we'll study it\" — a binding motion that ties the next phase of expansion to a public, open-format data release. East Oakland's record AND Fruitvale's record, side by side, in a spreadsheet my grandmother could open on her library computer. You want to expand? Great. You want to expand without showing receipts? You're going to have to do it over my objection, on the record, in front of the cameras.\n\n*(She pulls out a second sheet of paper)*\n\nAnd on Grand Lake — yes, we vote yes. But I've got two amendments ready. One requires the community benefits agreement to be attached to the final resolution"
+  },
+  {
+   "createdAt": "2026-11-27T02:19:39.651Z",
+   "type": "reflection",
+   "customId": "cp-POP-00043-c117-work-thu",
+   "content": "**Janae Rivers** *(leaning against the doorframe of her office, phone pressed between ear and shoulder, gesturing to her chief of staff with her free hand — she waves them in, points at the stack of printed call logs, mouths \"give me two minutes\")*\n\nYeah, I saw the Mayor's memo. I read it twice. And I want you to hear me say this slowly, because I think it got lost somewhere between the fifth floor and the Budget Committee dais:\n\n*East Oakland is not a pilot program.*\n\n*(She sets the phone down, picks up the printed call logs, flips through them.)*\n\nWe are not \"expanding into\" something. We are already inside it. Our calls are moving through this Alternative Response system right now, today, and my constituents cannot read a single record of what happened to them. That's not a pilot. That's a black box with a neighborhood inside it.\n\nSo here's what I need from you, and I need it before the Budget Committee votes tomorrow:\n\n**One.** The Fruitvale briefing record — the one D3 was promised — gets executed and published. Not \"drafted.\" Not \"in progress.\" Published. Families should be able to read their own calls.\n\n**Two.** East Oakland's record gets filed alongside theirs. Same format. Same access. Same deadline. I don't care if it's one page or one hundred pages — it has to exist, and it has to be readable.\n\n**Three.** The Masjid An-Nur gathering — the one where our neighbors held each other after that incident — gets a real response. Not a form letter. Not a \"we hear you"
+  },
+  {
+   "createdAt": "2026-12-01T19:16:04.248Z",
+   "type": "reflection",
+   "customId": "cp-POP-00043-c118-PRESS-tue-ihnegg",
+   "content": "*I stop mid-step on the way to my car, coffee in one hand, phone already buzzing. I turn to face Luis fully, squinting a little in the midday sun.*\n\nLuis. Good to see you.\n\nWhat we filed — and I want to be clear, this is public record, you can pull it yourself — is a formal request with the Pipeline's publishing office for a full accounting of the placement-gap analysis schedule. Not a memo, not a \"we'll get to it.\" A request. In writing. With a deadline.\n\nAnd to answer your second question directly: no. The analysis as currently scoped does not include a Fruitvale review. That's exactly the problem I've been raising. East Oakland has already absorbed the worst of it. West Oakland and Fruitvale are next in line if we don't correct course now. I asked for that correction in writing, and I'm not going to stop asking until I see it on the page.\n\n*I take a sip of coffee, then add, softer.*\n\nYou know I don't do press for press's sake. But this one matters. The people in District 5 deserve to know that someone's reading the fine print."
+  },
+  {
+   "createdAt": "2026-12-02T19:16:05.437Z",
+   "type": "reflection",
+   "customId": "cp-POP-00043-c118-PRESS-wed-gjbigb",
+   "content": "Council’s response is we don’t do panic, and we don’t do press-release theater. I’ve seen that Civis report — I read it the same morning you did, probably. And yeah, they flagged Piedmont Ave, and they flagged two other neighborhoods, and they said no program is touching them. That part’s true. There isn’t a line-item program with a ribbon-cutting attached. But that doesn’t mean nothing is happening, and it doesn’t mean I’m going to stand here and pretend a data flag is the same as boots on the ground.\n\nWhat I can tell you is this: the council’s response is not a single answer, because the neighborhoods aren’t a single problem. Piedmont Ave is not West Oakland, and it’s not Fruitvale, and I’m not going to lump them together just to make a soundbite. What I’m doing — what I’ve been doing — is pushing the OARI dispatch integration through this week. That’s the operational piece. That’s the thing that gets city services actually moving when a block starts to slide. And I’m also in the middle of a formal request with the Pipeline’s publishing office, because I want their answer in writing, not in a memo that says “we hear you” and then goes quiet.\n\nSo the council’s response is: we see it, we’re not ignoring it, and we’re not going to let a report sit on a shelf. If you want a program name, I don’t have one for you yet. If you want action, I can show you the"
+  },
+  {
+   "createdAt": "2026-12-03T19:17:30.368Z",
+   "type": "reflection",
+   "customId": "cp-POP-00043-c118-PRESS-thu-bccokf",
+   "content": "Farrah, good to see you. Let me be straight with you: those dates aren't filed yet because we're waiting on the Pipeline's publishing office to put their answer in writing. We filed the formal request—that's public record, you can pull it. But I'm not going to stand here and pretend the ball's in my court when it isn't.\n\nThe audit and the Baylight review? Those are joint items. My office set the table, but the Pipeline has to sign off on the timeline. And I've been clear with them: we need dates in writing before the next block starts to slide. East Oakland has already taken the hit. I'm not about to let West Oakland and Fruitvale get caught in the same trap because somebody's sitting on paperwork.\n\nWho files them? Ultimately, the City Administrator's office files the formal dates with the Council. But I've made it my job to make sure they actually do it. So if you're asking why they haven't landed yet—you're asking the right question, but you might want to point that microphone at the Administrator's door too."
+  },
+  {
+   "createdAt": "2026-12-03T19:18:43.699Z",
+   "type": "reflection",
+   "customId": "cp-POP-00043-c118-PRESS-thu-cbcjld",
+   "content": "Ines, good to see you. Look, I’m not going to play coy with you—you know exactly which memo I mean. The one from the Mayor’s office, the one that was supposed to be a clear answer on the Pipeline’s integration timeline with OARI dispatch. It came through last week, and it read like it was written by three different people who never spoke to each other. No dates, no commitment, just a lot of words that said nothing. That’s the stall I’m talking about.\n\nWhat I’m holding them to is simple: the formal request we filed with the Pipeline’s publishing office—that’s public record, you can pull it. We asked for a written answer on the next steps and a concrete timeline for when dispatch actually gets city services moving. I want that in writing by the end of this week. Not a press release, not a memo with fancy letterhead. A real answer, with a date on it, signed off by someone who can be held accountable.\n\nIf they don’t, I’ll say it plainly: the ball is not in my court. It’s in theirs. And I’m not going to stand here and pretend otherwise."
+  },
+  {
+   "createdAt": "2026-12-04T02:19:33.376Z",
+   "type": "reflection",
+   "customId": "cp-POP-00043-c118-work-thu",
+   "content": "*(Janae sets her coffee down, leans forward, both hands flat on the table — that look she gets when she's about to make the record herself)*\n\nThat's what I said, and that's what I meant. Every word.\n\nEast Oakland doesn't need to be \"expanded into\" a program we're already inside of — we need the program to actually *see* us. You want to know what's in front of me this week? It's the same thing that's been in front of me for eighteen months: neighbors in D5 who made a call, who showed up to a gathering, who put their names on a list — and who are still waiting on a piece of paper that says *we got you.*\n\nSo here's my answer, on the record, right now:\n\n**One.** The intake-and-placement record for D5 gets filed with the Planning Director by Friday. Not a draft. Not a summary. The full record, with names and outcomes redacted where the law requires, but the *shape* of it visible — how many calls, how many placements, how many referrals, how many still open. She asked for the paperwork. She gets the paperwork.\n\n**Two.** The Masjid An-Nur response — that's not a \"community engagement forum\" we schedule for next quarter. That's a direct follow-up to every household that filed a complaint, with a status update and a next step, delivered in writing and in person at the gathering itself. Our neighbors held each other. The city holds up its end.\n\n**Three.** The youth ladder — West Oakland and Fruitvale get their rungs named in the same document where"
+  }
+ ],
+ "readError": null
+}

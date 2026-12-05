@@ -1,0 +1,35 @@
+{
+ "popid": "POP-01110",
+ "name": "Amara Osei",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Founder, Portside Bio",
+  "Neighborhood": "West Oakland",
+  "OrginCity": "",
+  "BirthYear": "1990",
+  "ageAt2042": 52,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "3",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00010",
+  "employerName": "Portside Bio",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 9 entries | ? → ? | Dominant:Civic Perception,Personal,Intake | Archetype:Drifter | AsOf:c117]\nY3C6 — [Micro-Event] realized the same seven meals had rotated for a month, and shrugged\nY3C6 — [TrustGuarded] had it out with Tyrone Lulu, and it did not settle\nY3C7 — [Daily] cooked the full Sunday dinner out of habit and packed half of it straight into the freezer\nY3C9 — [Personal-Composure-Up-S] found a quiet minute at a venue doorway and let the week's noise settle\nY3C9 — [Daily-Integrity-Up-S] put on their good suit for the Sunday service because some traditions still matter\nY3C9 — [PrevEvening-Outabout-Up-S] stood by the bar at a ferry-adjacent corner, nodding along to the DJ’s set\nY3C9 — [Background-Composure-Up-S] had a quiet moment at home\nY3C9 — [Relocation-Drive-Up-M] moved from Jack London to West Oakland — moving up from Jack London\nY3C10 — [Daily-Drive-Up-S] handled responsibilities that didn't make the news\nY3C10 — [Background-Composure-Up-S] had a quiet moment at home\nY3C10 — [Personal-Warmth-Up-S] saw someone running for the bus make it, and felt weirdly invested\nY3C11 — [Neighborhood-Outabout-Up-S] felt the neighborhood's evolving energy\nY3C12 — [Background-Composure-Up-S] spent time at a corner store; routine stop\nY3C12 — [LifeEvent-Promotion-Up-S] A quiet nod from the owner at Portside Bio on the way out, the kind that means something.\nY3C12 — [BoundaryKept] found a wallet full of cash and turned it in untouched\nY3C12 — [Daily-Warmth-Up-S] smelled something on the stove next door that belonged to childhood\nY3C12 — [Micro-Event-Composure-Down-S] drove the whole way home without remembering a single turn\nY3C13 — [Micro-Event-Composure-Down-S] answered 'how's it going' the exact same way for the fifth time this week\nY3C13 — [Background-Outabout-Down-S] pulled the blanket higher instead of answering the front door near a student cafe\nY3C13 — [TrustGuarded] had it out with Tyrone Lulu, and it did not settle\nY3C14 — [Daily-Family-Up-S] split the last of the coffee and the morning's plans with their partner"
+ },
+ "page": [
+  {
+   "createdAt": "2026-11-20T18:30:20.900Z",
+   "type": "reflection",
+   "customId": "cp-POP-01110-c116-midday-fri",
+   "content": "The corner store on Mandela, the one with the squeaky screen door and the old man who’s been running it since before I moved here. I don’t need anything, but I’ll grab a bag of ice or a soda I won’t drink, just to stand in the fluorescent hum for a minute. Nobody bothers me there; I’m just another face in line, not the woman who signs the checks or sits in the meetings. It smells like dust and cheap soap and something sweet in the back, and for a second I’m not thinking about the lab or the payroll or the city’s plans. That’s the closest I get to a quiet corner in my own head."
+  }
+ ],
+ "readError": null
+}

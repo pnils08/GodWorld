@@ -1,0 +1,47 @@
+{
+ "popid": "POP-01160",
+ "name": "Yolanda Beckford",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Firefighter-Paramedic",
+  "Neighborhood": "West Oakland",
+  "OrginCity": "",
+  "BirthYear": "2008",
+  "ageAt2042": 34,
+  "Gender": "female",
+  "MaritalStatus": "single",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00023",
+  "employerName": "Oakland Fire Department",
+  "CitizenBio": "Firefighter-paramedic on the West Oakland ambulance; has delivered two babies on the way to the hospital.",
+  "LifeHistory": "Promoted to Tier 4 in Cycle 110. Firefighter-paramedic, Oakland Fire Department.\nY3C7 — [Micro-Event] realized the same seven meals had rotated for a month, and shrugged\nY3C8 — [Neighborhood-Outabout-Up-S] smelled the al pastor roasting from three blocks down International and realized they hadn't eaten all day\nY3C8 — [Civic Perception-Composure-Down-S] recognized the OARI van idling outside the corner store and knew better than to ask who they were waiting for\nY3C8 — [Personal-Integrity-Up-S] kept a small promise to themselves nobody else knew about\nY3C9 — [Friction] BART train: signal failure.\nY3C9 — [Neighborhood-Sociability-Up-S] passed the community clinic line and recognized three people they went to high school with\nY3C10 — [Background-Warmth-Up-S] brought home a new plant and picked its spot carefully\nY3C10 — [Undocked-Audience] practiced what they would say if the draw ever landed on them\nY3C10 — [Daily-Composure-Down-S] moved a bill to next month and tried not to think about it\nY3C11 — [Micro-Event-Composure-Down-S] noticed the calendar squares all look alike lately, and couldn't decide if that's peace\nY3C11 — [QoL] noticed neighbors looking out for each other near a porch-lit block\nY3C11 — [Neighborhood-Outabout-Up-S] walked the Mandela Parkway median under the trees and took the long way home near an old warehouse corridor\nY3C11 — [Neighborhood-Sociability-Up-S] talked with a stranger long enough to learn a name\nY3C12 — [Media] read the Tribune's front page twice — once for the news, once to see who was in it\nY3C12 — [Neighborhood-Sociability-Up-S] held the door and got a whole conversation for it near a porch-lit block\nY3C13 — [LifeEvent-Promotion-Up-S] A supervisor at Oakland Fire Department asked what they want next, and seemed to mean it.\nY3C13 — [Personal-Warmth-Down-S] watched a kid try the same trick twenty times and was annoyed, briefly, by the hope in it\nY3C13 — [Neighborhood-Outabout-Up-S] walked the Mandela Parkway median under the trees and took the long way home\nY3C13 — [Daily-Sociability-Up-S] drove the church van for the senior trip and listened to three hours of unfiltered neighborhood gossip\nY3C14 — [Daily-Family-Up-M] played catch with Travis Golin until it got too dark to see the ball\nY3C14 — [Neighborhood-Sociability-Down-S] let the phone ring out, watched it stop, and felt the room go quiet\nY3C14 — [Civic Perception-Warmth-Down-S] watched a neighbor fight the Stabilization Fund portal on a phone and kept what they knew to themselves"
+ },
+ "page": [
+  {
+   "createdAt": "2026-11-01T13:30:19.326Z",
+   "type": "reflection",
+   "customId": "cp-POP-01160-c113-morning-sun",
+   "content": "Honestly? Underneath the even keel, there's a low hum of tiredness. Not the bone-tired after a 24-hour shift, but the kind that sits in your chest when you do the math on rent again and it still comes out to 41 percent. I keep telling myself it's fine, that I chose this neighborhood, that the work is worth it. And it is. But sometimes I catch myself staring at the ceiling before my shift, wondering if I'm just treading water, waiting for something to give — a raise, a break, a sign that all this steady grinding is actually getting me somewhere. I haven't told anyone that. Not even Soriya."
+  },
+  {
+   "createdAt": "2026-11-07T23:00:22.098Z",
+   "type": "reflection",
+   "customId": "cp-POP-01160-c114-CONVO-sat",
+   "content": "Hey, Soriya. Good to see you. How’ve you been?\nFamily's good. Mom's still got that garden going, and my brother finally got that promotion he was chasing. Me, I'm just trying to keep up with the shifts and the rent.\nYeah, I'm hanging in there. Just moved a bill to next month so I could breathe a little, but that's nothing new. Some weeks the math is tighter than others, you know?"
+  },
+  {
+   "createdAt": "2026-11-27T19:18:21.371Z",
+   "type": "reflection",
+   "customId": "cp-POP-01160-c117-PRESS-fri-pphjph",
+   "content": "Oh, that. Yeah, that actually happened a couple weeks back. Captain Reyes pulled me aside after a shift—not a bad sign, she had that look like she was about to say something real. She asked where I saw myself going, what I wanted next. And honestly? I froze for a second. Nobody's ever asked me that point-blank before.\n\nI told her I wanted to keep doing the medic work, maybe get into training the new recruits. I've got a feel for the streets, you know? West Oakland's my home. I know which corners have the weird lighting, which buildings have the tricky stairwells, which blocks get quiet when they shouldn't. I think I could teach that.\n\nAfterward I didn't go far. Walked the Mandela Parkway median, took the long way home. Just needed to sit with it. It's still kind of settling in—that someone thinks I've got a somewhere to go."
+  }
+ ],
+ "readError": null
+}

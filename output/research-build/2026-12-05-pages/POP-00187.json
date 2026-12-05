@@ -1,0 +1,71 @@
+{
+ "popid": "POP-00187",
+ "name": "Isla Sike",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Domestic Violence Shelter Director",
+  "Neighborhood": "West Oakland",
+  "OrginCity": "",
+  "BirthYear": "1990",
+  "ageAt2042": 52,
+  "Gender": "male",
+  "MaritalStatus": "widowed",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00034",
+  "employerName": "Oakland Housing Authority",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 16 entries | ? → ? | Dominant:Civic Perception,Neighborhood,Personal | Archetype:Connector | Mods:relentless,magnetic,warm,curious,steady,family-minded | AsOf:c115]\nY3C5 — [Daily] stayed thirty minutes after the service just catching up in the parking lot\nY3C5 — [Neighborhood] walked past a storefront that never reopened in West Oakland near a porch-lit block\nY3C6 — [Civic Perception] counted cranes on the skyline from the bus stop and got a different number than yesterday\nY3C6 — [Civic Perception] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence\nY3C6 — [Sports] picked a favorite Oak before the team had even settled its rotation near a campus quad\nY3C7 — [Neighborhood] watched the ferry cut across the bay at sunset and felt lucky to live this close to the water\nY3C7 — [Daily] noticed strangers actually holding doors and making eye contact today\nY3C7 — [Neighborhood] navigated around a film crew blocking the sidewalk near the waterfront and rolled their eyes\nY3C7 — [Personal] wondered when exactly they became the adult in the room near a campus quad\nY3C8 — [Career] had a routine period at work with no major changes\nY3C8 — [Civic Perception-Openness-Up-S] a stack of stabilization fund applications waits on the community board\nY3C8 — [Personal-Composure-Down-S] couldn't shake a strange dream through the morning coffee\nY3C8 — [Neighborhood-Outabout-Up-S] stepped over a puddle reflecting the Tribune Tower neon and thought about taking a picture\nY3C9 — [PrevEvening-Outabout-Up-S] heard Jack London was lively last night\nY3C9 — [Personal-Warmth-Up-S] heard a kid explain something to a parent with total authority and grinned\nY3C10 — [Maneuver-Climb] playing to climb — the house first\nY3C10 — [Civic Perception-Openness-Up-S] attended a community feedback session for the Fruitvale Transit Hub Phase II and actually felt heard\nY3C10 — [Neighborhood-Composure-Up-S] watched the fog roll over the port cranes from their front window\nY3C11 — [Education] engaged lightly with educational or informational content\nY3C11 — [Personal-Composure-Down-S] wondered if a decision from years back had been the right one\nY3C12 — [Friction] the for-rent signs outnumbered the welcome mats this month\nY3C12 — [Civic Perception-Openness-Up-S] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence\nY3C13 — [Strain] the third late night this week, and the ceiling again at four\nY3C13 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit\nY3C13 — [PrevEvening-Outabout-Down-S] avoided Uptown after hearing about last night's crowds\nY3C13 — [Personal-Warmth-Down-S] called a neighbor's story boring halfway through the telling near a campus quad\nY3C14 — [Media-Composure-Down-S] disagreed with a Tribune column out loud to an empty kitchen\nY3C14 — [Civic Perception-Openness-Down-S] walked past the renderings for the Temescal Community Health Center and decided it would never look like that\nY3C14 — [Neighborhood-Sociability-Up-M] sat on Drew Lemon's steps until the streetlights came on"
+ },
+ "page": [
+  {
+   "createdAt": "2026-06-19T17:30:11.368Z",
+   "type": "reflection",
+   "customId": "cp-POP-00187-c97-midday",
+   "content": "The heat’s been relentless lately—makes the apartment feel smaller, like the walls are pressing in. Been thinking about that mural project down by the old train station, how it could bring some life back to these blocks. Elias mentioned Civis Systems might fund it, but I don’t trust how slick he talks. Brenda’s got her hands full with the deputy mayor gig, but she’d know how to navigate the red tape. And Greg… well, best not to dwell on that. Just wish the nights cooled off faster."
+  },
+  {
+   "createdAt": "2026-06-27T17:30:11.044Z",
+   "type": "reflection",
+   "customId": "cp-POP-00187-c100-midday",
+   "content": "The old bench by the community garden on Peralta—where the sun hits just right through the eucalyptus around 3 PM. I go there to let the sweat dry on my back and watch the kale leaves shudder in that hot breeze off the freeway. Nobody bothers me; they know I’m working something out in my head. Sometimes I count the freight trains rumbling past, same as I did when I first moved here, back when the tracks still shook the windows at night. The dirt under my nails feels right here."
+  },
+  {
+   "createdAt": "2026-07-03T02:30:14.768Z",
+   "type": "reflection",
+   "customId": "cp-POP-00187-c100-night",
+   "content": "That old bench by the community garden on Peralta—where the streetlights flicker just enough to keep the dark from swallowing everything whole. The air still smells like warm soil and diesel, but the quiet settles different at night, like the city’s finally exhaling. I press my palms against the wood, still holding the day’s heat, and listen to the distant hum of the freeway—steady as a heartbeat. Nobody’s around to ask me what I’m doing or why I’m out here alone. It’s the one place where the weight of everything—Elias’s schemes, Brenda’s politics, Greg’s shadow deals—can’t find me."
+  },
+  {
+   "createdAt": "2026-07-11T17:30:15.738Z",
+   "type": "reflection",
+   "customId": "cp-POP-00187-c101-midday",
+   "content": "The way the chain-link fence by the shelter's back lot hums when the 880 traffic hits just right—like it's singing some low, rusty hymn. Kids have tied strips of plastic bags through the gaps, and they flutter all frantic even when there's no real wind. Makes me think of that old church choir Jackson used to drag me to, how the voices would get tangled up in the rafters. Nobody ever fixes that fence, but it holds."
+  },
+  {
+   "createdAt": "2026-10-27T18:17:16.882Z",
+   "type": "reflection",
+   "customId": "cp-POP-00187-c113-PRESS",
+   "content": "Moving into a place of my own feels like a big step, especially after being widowed. It's not just about having a new space, it's about starting a new chapter. I've been focused on my work at the shelter and this feels like a personal milestone. I'm still getting used to it, but it's a relief to have some stability."
+  },
+  {
+   "createdAt": "2026-11-28T13:30:23.979Z",
+   "type": "reflection",
+   "customId": "cp-POP-00187-c117-morning-sat",
+   "content": "The humming. The chain-link fence out back of the shelter—when the 880 traffic hits it just right, it sings this low, rusty note that never quite leaves my head. I've been hearing it for fifteen years. It's part of the job, part of the place.\n\nAnd this morning, it's got me grinding my teeth. I stopped to fix a strip of plastic bag that came loose from the fence, and I stood there too long, listening to that hum, and I thought: *I can't afford to be haunted by a fence.*\n\nDoes it matter? No. It's just noise. The shelter's full, the pantry's low on canned goods, and there's a woman in the intake room who's been crying since 4 AM. That matters. The fence is just... the fence. But I stood there anyway, like it was waiting for me to say something back.\n\nMaybe I'm just worn down. Third late night this week. The ceiling at four. Moving into the new place has me turned around—good tired, but tired. The hum is just the soundtrack to all of it.\n\nI'll be fine. I've got coffee in my hand and a building full of people who need me to keep it together. The fence can hum all"
+  },
+  {
+   "createdAt": "2026-11-29T15:15:18.762Z",
+   "type": "reflection",
+   "customId": "cp-POP-00187-c117-PRESS-sun-gooicp",
+   "content": "(Ines catches me mid-morning, before the shelter doors open. I've got a cup of coffee gone lukewarm and a clipboard under my arm, but I stop when she asks the question. I don't blink, don't look away, just give her the truth flat and plain.)\n\nI didn't write that. I don't write anything—I run a shelter, not a column. But I know exactly what sound you're talking about, because I've been standing under that fence for fifteen years.\n\nIt's out back, behind the shelter, where the chain-link meets the BART tracks and the 880. When the traffic stacks up just right—that low, steady hum of tires and metal—the whole fence starts to sing. It's not a whistle. It's not a groan. It's this rusty, patient note that you feel more in your teeth than you hear in your ears. Some mornings I go out there just to check the gate lock and I find myself standing a little too long, letting it vibrate through me.\n\nThe building behind me is full of women who've been through hell and are trying to find their footing. They need me to be steady, to be present, to keep the lights on and the doors locked and the coffee hot. And that fence—it doesn't need anything from me. It just hums, no matter what. It doesn't ask me to fix it. It doesn't have a story that's going to break my heart if I listen too close.\n\nSo that's what it is. A sound that doesn't need anything from me, standing behind a building that needs everything. Some days I'm not sure"
+  }
+ ],
+ "readError": null
+}

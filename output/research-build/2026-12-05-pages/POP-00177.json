@@ -1,0 +1,65 @@
+{
+ "popid": "POP-00177",
+ "name": "Elle Lilo",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Harbor Tugboat Captain",
+  "Neighborhood": "Lake Merritt",
+  "OrginCity": "",
+  "BirthYear": "1973",
+  "ageAt2042": 69,
+  "Gender": "female",
+  "MaritalStatus": "divorced",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00012",
+  "employerName": "Port of Oakland",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 18 entries | ? → ? | Dominant:Civic Perception,Daily,Neighborhood | Archetype:Connector | Mods:driven,magnetic,warm,devoted to family | AsOf:c115]\nY3C5 — [Friction] heard the rent talk on the block turn sharp\nY3C5 — [Personal] thought about an old friend on the walk home\nY3C5 — [Sports] traded an extra ticket for a promise to bring the kid next time\nY3C7 — [Education] took small steps toward self-development\nY3C7 — [Civic Perception] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C8 — [Recovering] cooked healthier meals all week and felt the difference\nY3C8 — [Media] disagreed with a Tribune column out loud to an empty kitchen\nY3C9 — [Recovering] finally shook the cold that had been hanging around\nY3C9 — [Background-Outabout-Up-S] a mover's truck idles outside a newly renovated building near a bar patio\nY3C10 — [FirstFriday-Outabout-Up-S] grabbed food from a First Friday vendor\nY3C10 — [Relationship] experienced renewed social energy\nY3C10 — [Daily-Composure-Up-S] closed their eyes during the choir solo and actually felt the tension leave their shoulders\nY3C10 — [Background-Sociability-Up-S] lent a neighbor a tool and got a story back with it\nY3C10 — [Civic Perception-Openness-Down-S] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C10 — [Media] Updated to Tier 3 — the city keeps saying the name (3 citations on record)\nY3C11 — [Maneuver-Climb] playing to climb — the house first\nC115 — [Retirement] stepped back from professional life\nY3C11 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit\nY3C11 — [Daily-Sociability-Up-S] stayed thirty minutes after the service just catching up in the parking lot\nY3C11 — [PrevEvening-Outabout-Up-S] left the playoff watch party with hoarse vocals and sticky shoes\nY3C12 — [Civic Perception-Openness-Up-S] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence\nY3C12 — [Relocation-Composure-Down-M] moved from Jack London to Lake Merritt — moving for a better fit between household income and housing costs\nY3C13 — [Background-Outabout-Down-S] got dressed to go out, sat down for a minute, and stayed there\nY3C14 — [Background-Composure-Up-S] stepped outside briefly; peaceful moment\nY3C14 — [Neighborhood-Openness-Up-S] noticed increased cultural activity in the area\nY3C14 — [LifeEvent-Promotion-Up-S] Got the shift at Port of Oakland everyone wants, and nobody argued.\nY3C14 — [Education-Openness-Up-S] reflected on personal growth and understanding\nY3C14 — [Daily-Composure-Up-S] paid a bill early just because the option existed\nY3C14 — [Personal-Composure-Up-S] found a quiet minute at Lakeside Rowing Club and the quiet satisfaction of finding a favorite song on the jukebox\nY3C14 — [Personal-Drive-Down-S] skipped the evening walk they had promised themselves and did not blame the weather"
+ },
+ "page": [
+  {
+   "createdAt": "2026-07-17T12:30:15.398Z",
+   "type": "reflection",
+   "customId": "cp-POP-00177-c101-morning",
+   "content": "Mark and I... hell, we go way back. There's a comfort there, like an old pair of work gloves - worn in just right. But sometimes I catch him looking at me like he's waiting for me to say something, and I don't know what it is. Maybe it's that we both know we're not getting any younger, and time's slipping by. Still, when we share a beer after a long day, laughing about the old times, it feels like nothing's changed at all."
+  },
+  {
+   "createdAt": "2026-10-12T18:15:26.011Z",
+   "type": "reflection",
+   "customId": "cp-POP-00177-c111-PRESS",
+   "content": "The Port's growth? It's been steady, but honestly, my day-to-day hasn't changed much. I'm still out there guiding ships, same as always. The bustle's a bit louder, sure, but it's the kind of noise you get used to. What keeps me up at night is making sure we keep that balance—growth without losing the soul of this place."
+  },
+  {
+   "createdAt": "2026-10-28T18:17:23.472Z",
+   "type": "reflection",
+   "customId": "cp-POP-00177-c113-PRESS",
+   "content": "Three clear days in a row — that's a gift around here. When I finally shook that cold, the first morning I stepped back on the bridge, the sky was wide open, and I swear I could feel it in my chest. The work doesn't change, not really — the tugs still pull, the horns still sound — but the day feels lighter. You can see the whole bay, the cranes, the gulls, all of it. It's like the harbor is breathing again, and so am I."
+  },
+  {
+   "createdAt": "2026-11-09T13:30:29.065Z",
+   "type": "reflection",
+   "customId": "cp-POP-00177-c115-morning-mon",
+   "content": "The alarm still goes off at 4:30. Muscle memory, I guess. Thirty-nine years of it. I lie there for a minute and realize I don't have to move, and it feels... wrong. Like I'm skipping out on something. But then I think about that first cup of coffee, no rush, no radio chatter, no tide tables. And there's a little thrill in that, too. Mostly it's just strange, this quiet. I keep waiting for the horn."
+  },
+  {
+   "createdAt": "2026-11-09T19:19:35.670Z",
+   "type": "reflection",
+   "customId": "cp-POP-00177-c115-PRESS-mon-lobjfn",
+   "content": "I've seen Vinnie Keane around, and to be honest, it's been nice to see him taking it easy after stepping back from work. I know how hard it is to adjust to not being on the job every day. I retired recently too, and it's been...interesting. The alarm still goes off at 4:30, old habit. But now I get to enjoy that first cup of coffee without the rush. I think Vinnie's probably figuring out his own new routine. We don't talk about it much, but I can relate."
+  },
+  {
+   "createdAt": "2026-11-16T19:15:59.896Z",
+   "type": "reflection",
+   "customId": "cp-POP-00177-c116-PRESS-mon-eibffo",
+   "content": "I've been on that water for thirty-nine years, and I've watched this neighborhood grow up around the port. The numbers going up—the cranes, the new buildings—that's real. But I'll tell you what I see from the wheelhouse: the same faces showing up at the union hall, the same guys on the dock at 5 a.m. Tre Mingo's one of them. The work's steady, but the cost of living here keeps climbing, and I watch good people do the math on whether they can stay. I moved myself, just a few miles, to make it work. That's the part nobody puts on a spreadsheet—the quiet decisions people make every day to keep doing the job they love in the place they grew up."
+  }
+ ],
+ "readError": null
+}

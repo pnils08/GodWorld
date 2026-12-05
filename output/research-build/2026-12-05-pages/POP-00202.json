@@ -1,0 +1,47 @@
+{
+ "popid": "POP-00202",
+ "name": "Marky Beal",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Retail worker",
+  "Neighborhood": "West Oakland",
+  "OrginCity": "",
+  "BirthYear": "1986",
+  "ageAt2042": 56,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "2",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00070",
+  "employerName": "Vance's Vintage",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 13 entries | ? → ? | Dominant:Neighborhood,Daily,Sports | Archetype:Connector | Mods:relentless,magnetic,warm,curious,steady,devoted to family,lives and dies with them | AsOf:c115]\nY3C5 — [Sports] caught the recap at the counter this morning and stayed for the second retelling\nY3C5 — [Lifestyle] listened to a style of music they'd always skipped, twice\nY3C5 — [Civic Perception] the West Oakland Stabilization Fund is bringing new life to the neighborhood, with bustling storefronts and hopeful conversations.\nY3C6 — [Household] planned the month's budget together with their partner\nY3C6 — [Civic Perception] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C6 — [Personal] noticed younger people asking them for advice now\nY3C6 — [Sports] checked the Civis Systems Field livestream just to see if the grass had been laid down yet\nY3C6 — [Daily] crossed paths with someone familiar at a campus quad\nY3C7 — [PrevEvening] stayed cautious after hearing last night felt tense\nY3C8 — [Media] disagreed with a Tribune column out loud to an empty kitchen\nY3C8 — [Personal-Composure-Down-S] couldn't shake a strange dream through the morning coffee\nY3C8 — [PrevEvening-Outabout-Up-S] overheard coworkers talking about last night's scene\nY3C9 — [Personal-Sociability-Up-S] caught a stranger humming their song and felt briefly, wrongly, known\nY3C9 — [Work] drank the free cold brew in the company kitchen and felt completely disconnected from the neighborhood outside\nY3C10 — [Relationship] felt social atmosphere shift due to today's happenings\nY3C10 — [Daily-Integrity-Up-S] showed up to set up the chairs in the fellowship hall because if they didn't do it, no one would\nY3C10 — [PrevEvening-Outabout-Up-S] still feeling the energy from last night's city buzz near a porch-lit block\nY3C10 — [Personal-Drive-Down-S] watched someone repair a fence for an hour and wondered when they last finished anything\nY3C10 — [Personal-Composure-Up-S] found a quiet minute at a campus quad and a sense of anticipation hangs in the air\nY3C11 — [Civic Perception-Composure-Up-S] heard someone at the cafe complain about the Baylight District noise and bit their tongue near a local pop-up\nY3C12 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit\nY3C12 — [Civic Perception-Openness-Up-S] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence\nY3C12 — [Civic Perception-Composure-Down-S] recognized the OARI van idling outside the corner store and knew better than to ask who they were waiting for\nY3C13 — [Personal-Warmth-Up-S] felt unexpectedly nostalgic at the smell of rain on warm pavement\nY3C13 — [Daily-Sociability-Down-S] left by the side aisle during the last hymn to miss the talk in the parking lot\nY3C13 — [PrevEvening-Outabout-Down-S] avoided Uptown after hearing about last night's crowds\nY3C14 — [Neighborhood-Composure-Down-S] noticed another renovated Victorian on the block and calculated what the property taxes must be\nY3C14 — [Daily-Family-Down-S] corrected their spouse's story in front of the table for no reason\nY3C14 — [Neighborhood-Sociability-Down-S] nodded at a neighbor's hello and kept walking so it couldn't become a conversation"
+ },
+ "page": [
+  {
+   "createdAt": "2026-07-11T00:30:15.142Z",
+   "type": "reflection",
+   "customId": "cp-POP-00202-c100-evening",
+   "content": "You know, Curtis and I... we used to be tight, running these streets back in the day. But life moves, man. He's still around, but we don't kick it like we used to. Every now and then, we'll chop it up at the corner store or nod at each other from across the street, but that bond ain't what it was. And Soo? Solid coworker, always got my back at the store, but outside of that? We don't really move in the same circles. Friendly, but not friends, you feel me?"
+  },
+  {
+   "createdAt": "2026-07-23T00:53:28.428Z",
+   "type": "reflection",
+   "customId": "cp-POP-00202-c103-evening",
+   "content": "Today, this old guy shuffled into the store, and I swear, he must’ve taken five minutes just to pick out a loaf of bread. Normally, that’d bug me—got stuff to do, y’know? But something about the way he looked at each loaf, like it mattered, stuck with me. It made me think about slowing down, about how much I rush through things without really seeing them. Maybe there’s something to that—taking your time, even with the small stuff. Funny how something so simple can make you pause."
+  },
+  {
+   "createdAt": "2026-09-04T12:30:30.239Z",
+   "type": "reflection",
+   "customId": "cp-POP-00202-c105-morning",
+   "content": "Man, 127-35… that’s wild. I’ve been following the A’s my whole life, through thick and thin, but this season? It’s bittersweet. Watching Vinnie Keane close out his career feels like the end of an era, not just for the team but for Oakland itself. We’ve been through so much as a city, and the A’s have been a constant, win or lose. But now, with the farewell season winding down, it’s hard not to feel like we’re losing a piece of our identity."
+  }
+ ],
+ "readError": null
+}

@@ -1,0 +1,47 @@
+{
+ "popid": "POP-00214",
+ "name": "Jacquez Tearn",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Dishwasher",
+  "Neighborhood": "Chinatown",
+  "OrginCity": "",
+  "BirthYear": "1988",
+  "ageAt2042": 54,
+  "Gender": "male",
+  "MaritalStatus": "widowed",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00123",
+  "employerName": "Heritage Bakehouse",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 16 entries | ? → ? | Dominant:PrevEvening,Daily,Neighborhood | Archetype:Connector | Mods:driven,magnetic,warm,steady,a real fan | AsOf:c115]\nY3C5 — [Sports] a group of fans huddle under an awning debating last night's game, their voices rising above the sound of rain hitting the pavement\nY3C6 — [Setback] Mail truck: mail theft reported.\nY3C6 — [Community] appreciated the local camaraderie\nY3C6 — [Daily] caught a busker's tune on the corner and hummed it the rest of the walk\nY3C6 — [Neighborhood] watched the fog roll over the port cranes from their front window\nY3C7 — [Background] stepped outside briefly; peaceful moment\nY3C7 — [PrevEvening] overheard someone saw Warriors Alumni Thompson at Da Dough in Temescal last night\nY3C8 — [Daily-Warmth-Up-S] organized the clothing drive donations and recognized a coat they had donated two years ago\nY3C8 — [Personal-Drive-Down-S] watched someone repair a fence for an hour and wondered when they last finished anything near the market street\nY3C8 — [Neighborhood-Openness-Up-S] walked the perimeter of the Coliseum District Development and tried to picture what it would look like in five years near the market street\nY3C8 — [Civic Perception-Outabout-Up-S] took the long way home just to check the Baylight fence line's progress near a lantern-lit storefront\nY3C9 — [Neighborhood-Outabout-Up-S] felt a lift at Dragon Gate Lounge after the win\nY3C9 — [Sports-Win] checked the Civis Systems Field livestream just to see if the grass had been laid down yet\nY3C9 — [Civic Perception-Composure-Up-S] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C9 — [Bond] Marcus Osei became a real friend, not just a colleague\nY3C10 — [Personal-Composure-Up-S] found a quiet minute at a lantern-lit storefront and a sense of anticipation hangs in the air\nY3C10 — [Daily-Sociability-Up-S] drove the church van for the senior trip and listened to three hours of unfiltered neighborhood gossip\nY3C10 — [Neighborhood-Openness-Up-S] spent the afternoon at the Oakland Asian Cultural Center before dinner\nY3C11 — [Daily-Warmth-Up-S] organized the clothing drive donations and recognized a coat they had donated two years ago\nY3C11 — [Civic Perception-Composure-Up-S] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever. near a family-run counter\nY3C12 — [Civic Perception-Composure-Up-S] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C12 — [Civic Perception-Composure-Up-S] heard someone at the cafe complain about the Baylight District noise and bit their tongue near a family-run counter\nY3C12 — [PrevEvening-Outabout-Up-S] the bartender wipes down the counter between rounds of A's highlights\nY3C12 — [PrevEvening-Composure-Down-S] stayed cautious after hearing last night felt tense\nY3C13 — [Civic Perception-Composure-Up-S] braced for the sound of pile drivers and realized they had already started tuning it out\nY3C13 — [Sports-Win] argued with a stranger about the Oaks bullpen depth and ended up buying them a beer\nY3C13 — [Sports-Fandom-Up-S] stopped to watch the game replay on the bar tv, leaning against the counter\nY3C14 — [Media-Sociability-Up-S] read the Tribune's front page twice — once for the news, once to see who was in it\nY3C14 — [Civic Perception-Openness-Down-S] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C14 — [Civic Perception-Sociability-Up-S] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C14 — [Neighborhood-Sociability-Up-M] had dinner with Aaron Jackson at Eight Treasures Dim Sum House\nY3C14 — [Daily-Fandom-Up-M] took Tobias Nort to the game and explained the infield fly rule twice"
+ },
+ "page": [
+  {
+   "createdAt": "2026-07-27T12:30:18.289Z",
+   "type": "reflection",
+   "customId": "cp-POP-00214-c102-morning",
+   "content": "That damn leaky faucet in the kitchen sink—drip, drip, drip all night. I keep meaning to fix it, but by the time I get home from the restaurant, my hands ache and my back’s too stiff to crouch under there. It’s not even the sound that gets me, really. It’s that Marie would’ve had it fixed by now, humming some old tune while she worked. Just another thing left undone since she’s gone."
+  },
+  {
+   "createdAt": "2026-09-16T18:15:58.365Z",
+   "type": "reflection",
+   "customId": "cp-POP-00214-c107-PRESS",
+   "content": "I feel like Chinatown's been struggling, you know, it's not as lively as it used to be and I've noticed people talking about how things are falling apart around here. I care about this neighborhood and I wish someone would do something about it."
+  },
+  {
+   "createdAt": "2026-09-29T18:16:56.166Z",
+   "type": "reflection",
+   "customId": "cp-POP-00214-c109-PRESS",
+   "content": "Man, I hear Chinatown's got the most trouble right now, but I keep my head down, work my shift. Folks say the cops take their time clearing things up, but what can you do? Just keep moving, stay sharp."
+  }
+ ],
+ "readError": null
+}

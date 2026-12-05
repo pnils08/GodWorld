@@ -1,0 +1,41 @@
+{
+ "popid": "POP-00310",
+ "name": "Arnie Carter",
+ "tier": "4",
+ "status": "Retired",
+ "row": {
+  "RoleType": "Immigrant Legal Aid Worker",
+  "Neighborhood": "Fruitvale",
+  "OrginCity": "",
+  "BirthYear": "1971",
+  "ageAt2042": 71,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "2",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00022",
+  "employerName": "Alameda County Courts",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 13 entries | ? → ? | Dominant:Neighborhood,Daily,Micro-Event | Archetype:Striver | Mods:relentless,outgoing,warm,curious,steady,family-minded | AsOf:c115]\nY3C4 — [Neighborhood] walked the perimeter of the Coliseum District Development and tried to picture what it would look like in five years\nY3C4 — [Lifestyle] browsed a busy weekend market in Fruitvale\nY3C4 — [Civic Perception] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence\nY3C5 — [Neighborhood] dodged the running groups circling the lake and found a quiet bench near the pergola near a market near the tracks\nY3C5 — [Personal] said no to something and felt the shape of who they are in it near a taqueria patio\nY3C5 — [Lifestyle] started a small project with no deadline and no reason\nY3C5 — [Personal] noticed younger people asking them for advice now\nY3C6 — [Sports] caught the recap at the counter this morning and stayed for the second retelling\nY3C7 — [Sports] taped the A's season schedule inside the hall closet door\nY3C7 — [Civic Perception] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence\nY3C8 — [PrevEvening-Outabout-Down-S] sensed the after-effects of a busy night in the city\nY3C8 — [Civic Perception-Openness-Up-S] counted cranes on the skyline from the bus stop and got a different number than yesterday\nY3C8 — [Daily-Family-Up-S] walked a grandchild the slow way around the block, naming every dog they passed\nY3C9 — [Background-Composure-Up-S] had a quiet moment at home\nY3C9 — [Daily-Integrity-Up-S] showed up to set up the chairs in the fellowship hall because if they didn't do it, no one would\nY3C10 — [Daily-Family-Down-S] cooked the full Sunday dinner out of habit and packed half of it straight into the freezer\nY3C10 — [PrevEvening-Sociability-Up-S] heard Jack London was packed last night near a taqueria patio\nY3C10 — [Daily-Warmth-Up-S] shared a small piece of history with someone who needed it\nY3C11 — [Civic Perception-Openness-Up-S] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence\nY3C11 — [Daily-Composure-Up-S] closed their eyes during the choir solo and actually felt the tension leave their shoulders\nY3C12 — [Background-Composure-Up-S] unpacked a box that had stayed sealed since the last move\nY3C13 — [Daily-Family-Up-S] let the phone ring twice before answering so it wouldn't seem like they'd been waiting\nY3C13 — [Daily-Warmth-Up-S] organized the clothing drive donations and recognized a coat they had donated two years ago\nY3C14 — [Neighborhood-Outabout-Up-S] caught themselves bragging a little about the neighborhood lately"
+ },
+ "page": [
+  {
+   "createdAt": "2026-07-04T17:30:11.859Z",
+   "type": "reflection",
+   "customId": "cp-POP-00310-c100-midday",
+   "content": "Lately, I’ve been thinking about how I stepped back from my professional life. It wasn’t a dramatic decision, just a quiet acknowledgment that it was time. Now, in Fruitvale, surrounded by the rhythm of this vibrant neighborhood, I wonder if I’ve replaced one kind of busyness with another. The work here feels different—more grounded, more connected to people and place. Yet, there’s this lingering question: am I truly resting, or just redirecting that relentless energy into something new?"
+  },
+  {
+   "createdAt": "2026-07-22T23:43:20.542Z",
+   "type": "reflection",
+   "customId": "cp-POP-00310-c103-evening",
+   "content": "I’ve been telling myself I’m stepping back, but the truth is, I don’t know how to stop. Even here, in Fruitvale, I’m drawn in—helping with the clothing drive, talking with neighbors, always saying yes to something. It’s not rest, not really. I’m still chasing that feeling of being useful, like if I slow down, I’ll lose something essential about who I am. Maybe I’m afraid to find out what’s left when I’m not working."
+  }
+ ],
+ "readError": null
+}

@@ -1,0 +1,41 @@
+{
+ "popid": "POP-01041",
+ "name": "Ronald Williams",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Line cook",
+  "Neighborhood": "West Oakland",
+  "OrginCity": "Oakland",
+  "BirthYear": "2006",
+  "ageAt2042": 36,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": "POP-00591 Selena Grant",
+  "spouseName": "Selena Grant",
+  "NumChildren": "",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "UNTRACKED",
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 12 entries | ? → ? | Dominant:Neighborhood,Compressed,Money | Archetype:Drifter | AsOf:c118]\nY3C6 — [Media] caught the recap of last night's game at the counter and stayed for the second retelling\nY3C6 — [Neighborhood] navigated the stroller traffic on College Avenue and silently judged the parking jobs near a lantern-lit storefront\nY3C7 — [Daily] spent the evening sorting a box of things that used to be someone's\nY3C7 — [Civic Perception] saw an Oakland Alternative Response Initiative team de-escalate a situation quietly on the corner\nY3C7 — [Neighborhood] navigated the stroller traffic on College Avenue and silently judged the parking jobs\nY3C7 — [Sports] memorized the starting rotation for the Oaks and tested themselves on the BART ride home\nY3C9 — [Neighborhood-Outabout-Up-S] noticed West Oakland's industrial character\nY3C9 — [Background-Drive-Up-S] finally fixed the thing that had been broken for months\nY3C9 — [Lifestyle-Openness-Up-S] read about something unfamiliar and kept pulling the thread\nY3C10 — [Daily-Composure-Down-S] did the math twice at the register and put one thing back\nY3C10 — [Personal-Integrity-Up-S] said no to something and felt the shape of who they are in it\nY3C11 — [Neighborhood-Composure-Down-S] took a different route home after the recent break-ins around West Oakland\nY3C11 — [Sports-Fandom-Up-S] the crack of a bat echoes from a nearby screen, drawing a small crowd of pedestrians to pause\nY3C11 — [Civic Perception-Openness-Up-S] stopped by the stabilization fund office to check on the latest disbursement notices near a campus quad\nY3C11 — [PrevEvening-Outabout-Up-S] still feeling the energy from last night's city buzz\nY3C14 — [Friction] noticed the corner had a different crowd after dark\nY3C14 — [Daily-Sociability-Up-M] spent the afternoon with Selena Grant at Darrin Davis Youth Community Events and lost at a game they had just learned\nY3C14 — [Daily-Sociability-Down-S] took the job at the back of the fellowship hall, the one nobody talks during\nY3C14 — [Micro-Event-Composure-Down-S] answered 'how's it going' the exact same way for the fifth time this week\nY3C14 — [Work-Composure-Down-S] scraped the flat-top clean at 2 AM and felt the heat radiating through their boots"
+ },
+ "page": [
+  {
+   "createdAt": "2026-09-21T18:17:36.549Z",
+   "type": "reflection",
+   "customId": "cp-POP-01041-c108-PRESS",
+   "content": "I've heard folks talking about more people being sick around here lately. At the restaurant, we're just trying to keep things clean and stay healthy ourselves."
+  },
+  {
+   "createdAt": "2026-09-28T18:19:28.037Z",
+   "type": "reflection",
+   "customId": "cp-POP-01041-c109-PRESS",
+   "content": "I heard folks talking about Pablo Almanzar's game at the diner—sounds like he’s been solid on the mound.\n\n---\n\nI hear Chinatown's got more incidents than other spots lately, but honestly, at the restaurant we just keep our heads down and do our work. The numbers don't really change how we move through the day."
+  }
+ ],
+ "readError": null
+}

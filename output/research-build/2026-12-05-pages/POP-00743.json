@@ -1,0 +1,53 @@
+{
+ "popid": "POP-00743",
+ "name": "Rick Dillon",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Grade Schooler",
+  "Neighborhood": "Piedmont Ave",
+  "OrginCity": "Oakland",
+  "BirthYear": "2030",
+  "ageAt2042": 12,
+  "Gender": "male",
+  "MaritalStatus": "youth",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [
+   "POP-00018",
+   "POP-00742"
+  ],
+  "parentNames": [
+   "Benji Dillon",
+   "Maya Torres-Dillon"
+  ],
+  "EmployerBizId": null,
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 7 entries | ? → ? | Dominant:Compressed,CreationDay,PrevEvening | Archetype:Drifter | Mods:a real fan | AsOf:c116]\nY2C51 — [Personal] didn't recognize themselves in an old photograph at first glance\nY2C51 — [Personal] remembered a teacher who'd said one thing that stuck\nY2C51 — [Heritage] the Dillon line is founded — the family earned the ledger\nY2C52 — [Education] youth activity (participated)\nY2C52 — [Neighborhood] watched the Anthropic shuttles roll into the Baylight District and wondered if the neighborhood was changing too fast\nY2C52 — [Sports] the city buzzes with energy after the A's third straight win, fans wearing green and gold everywhere.\nY2C52 — [Holiday] the holiday season brings warmth to the city, with Hanukkah lights twinkling in windows and festive gatherings filling the air.\nY2C52 — [Neighborhood] navigated the stroller traffic on College Avenue and silently judged the parking jobs\nY3C2 — [Team] wore the new cleats to school even though there was no practice\nY3C2 — [Heritage] the Dillon line has roots deep enough to notice — established\nY3C3 — [Education] got the long-division thing, finally, and explained it to the cat\nY3C4 — [Community] found the after-school room open late and a grown-up who remembered their name\nY3C6 — [Community] traded the good sticker for the rare one and called it a fair deal\nY3C7 — [Team] ran the bases at the park until the streetlights came on\nY3C8 — [Friction] the for-rent signs outnumbered the welcome mats this month\nY3C9 — [Cultural] painted a mural on butcher paper across the kitchen floor\nY3C9 — [Team-Drive-Up-S] learned to ride without training wheels on the flat stretch by the lake\nY3C10 — [Education] got the long-division thing, finally, and explained it to the cat\nY3C11 — [Team-Composure-Down-S] lost the pickup game on the blacktop and argued the last call all the way home\nY3C12 — [ConnectionWithdrawn] had not really talked to Wanjiru Liu in a while\nY3C13 — [Community-Sociability-Up-S] traded the good sticker for the rare one and called it a fair deal\nY3C13 — [Relocation-Composure-Up-M] moved from Rockridge to Piedmont Ave — leaving Rockridge for a better fit\nY3C14 — [Cultural-Openness-Up-S] felt energized by the city's creative buzz\nY3C14 — [Education-Drive-Up-S] read ahead in the chapter book and had to sit on the ending all week"
+ },
+ "page": [
+  {
+   "createdAt": "2026-09-08T18:18:24.182Z",
+   "type": "reflection",
+   "customId": "cp-POP-00743-c106-PRESS",
+   "content": "I don't really think about it much, but I guess the teachers seem pretty good. My dad says it's because people here care about school and stuff. We just do our homework and play baseball after."
+  },
+  {
+   "createdAt": "2026-09-17T22:01:07.838Z",
+   "type": "reflection",
+   "customId": "cp-POP-00743-c107-CONVO",
+   "content": "\"Dad, I’ve been good! Just been practicing with the new cleats—wore them to school even though we didn’t have practice. Still figuring out the long-division thing, but I got it now—even explained it to the cat.\"\n(grinning and ducking away from the hair-ruffling) \"The pavement’s fine! I only sprint between parked cars—gotta dodge those strollers on College Ave anyway.\"  \n\n(serious for half a second) \"We’re Dillons. Dad says we don’t quit stuff. Even math.\" (immediately bouncing) \"Wanna see my slide into home with the new cleats? I’ve been practicing by the hydrant!\"\n(eyes lighting up) \"Deal! But—\" (grabs mitt from the floor) \"gotta test your arm first. The A’s are 3-1, so we gotta keep the streak going!\"  \n\n(low voice, like a broadcaster) \"*John Ellis just ended the Yankees’ season... and now Dillon steps up to the plate—*\""
+  },
+  {
+   "createdAt": "2026-11-03T19:16:44.405Z",
+   "type": "reflection",
+   "customId": "cp-POP-00743-c114-PRESS-tue-ejkdjm",
+   "content": "I don't really get the number stuff, but my dad says our school's still the best around. We got one new kid this year, and we're all still learning the same stuff. I think it just means we gotta keep trying hard, like in baseball when your batting average dips a little — you don't panic, you just take more swings."
+  }
+ ],
+ "readError": null
+}

@@ -1,0 +1,35 @@
+{
+ "popid": "POP-00139",
+ "name": "Samantha Viteri",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "INTERNAL AFFAIRS DIVISION LEAD",
+  "Neighborhood": "Uptown",
+  "OrginCity": "Oakland",
+  "BirthYear": "1992",
+  "ageAt2042": 50,
+  "Gender": "female",
+  "MaritalStatus": "single",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00024",
+  "employerName": "Oakland Police Department",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 12 entries | ? → ? | Dominant:Background,Neighborhood,PrevEvening | Archetype:Connector | Mods:outgoing | AsOf:c116]\nY3C5 — [Neighborhood] watched the fog roll over the port cranes from their front window\nY3C5 — [Neighborhood] dodged the running groups circling the lake and found a quiet bench near the pergola\nY3C6 — [Civic] reviewed scheduling conflicts for senior leadership\nY3C6 — [Micro-Event] answered 'how's it going' the exact same way for the fifth time this week\nY3C6 — [PrevEvening] heard about Lake Merritt Open-Air Book Market over in Lake Merritt last night\nY3C6 — [Neighborhood] caught themselves bragging a little about the neighborhood lately\nY3C7 — [CivicRole-Up-S] A florist in Uptown said weekday walk-ins used to be rare and now they are the day.\nY3C7 — [Civic Perception] saw an Oakland Alternative Response Initiative team de-escalate a situation quietly on the corner\nY3C7 — [Neighborhood] caught themselves bragging a little about the neighborhood lately\nY3C8 — [Civic Perception-Composure-Up-S] saw an Oakland Alternative Response Initiative team de-escalate a situation quietly on the corner near a street mural\nY3C8 — [Neighborhood-Outabout-Up-S] watched the morning shuttles roll along the waterfront into the Baylight District and timed their own walk to beat them\nY3C8 — [Neighborhood-Outabout-Up-S] caught themselves bragging a little about the neighborhood lately\nY3C9 — [Neighborhood-Outabout-Up-S] felt a lift at Gallery Night Lounge after the win\nY3C10 — [CivicRole-Up-S] The Uptown corner was all hellos this week.\nY3C10 — [Neighborhood-Sociability-Up-S] a flyer for a seniors lunch program flutters on a community bulletin board\nY3C10 — [Lifestyle-Openness-Up-S] read about something unfamiliar and kept pulling the thread\nY3C11 — [Daily-Family-Up-S] one of the kids asked a question at dinner that stopped the room\nY3C11 — [Sports-Fandom-Up-S] watched the finish from a packed bar and walked home in a crowd that didn't want to disperse near a late-night counter\nY3C11 — [Neighborhood-Outabout-Up-S] felt a lift at Gallery Night Lounge after the win\nY3C12 — [Sports-Fandom-Up-S] priced Oaks season tickets and started a savings jar on the counter\nY3C13 — [Media-Sociability-Down-S] heard the recap of last night's game start up at the counter and took the coffee to go\nY3C13 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit\nY3C13 — [Daily-Warmth-Down-S] read a relative's good news and felt the small mean pinch before the gladness\nY3C14 — [Daily-Drive-Up-S] handled responsibilities that didn't make the news\nY3C14 — [FirstFriday-Outabout-Up-S] enjoyed the art walk atmosphere"
+ },
+ "page": [
+  {
+   "createdAt": "2026-11-24T19:16:27.772Z",
+   "type": "reflection",
+   "customId": "cp-POP-00139-c117-PRESS-tue-gamkln",
+   "content": "Look, I can't walk you through specific case files — that's not how this works. But when a classification gets challenged, it lands on my desk because somebody on the street or in the ranks felt the paperwork didn't match what actually happened. That's the part people forget: we don't start with the file, we start with the doubt."
+  }
+ ],
+ "readError": null
+}

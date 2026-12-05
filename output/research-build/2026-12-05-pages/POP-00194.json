@@ -1,0 +1,113 @@
+{
+ "popid": "POP-00194",
+ "name": "Yu Zen",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Commercial Insurance Broker",
+  "Neighborhood": "Rockridge",
+  "OrginCity": "",
+  "BirthYear": "1990",
+  "ageAt2042": 52,
+  "Gender": "female",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "5",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "SELF_EMPLOYED",
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 21 entries | ? → ? | Dominant:Civic Perception,Sports,Neighborhood | Archetype:Connector | Mods:relentless,magnetic,warm,curious,devoted to family | AsOf:c115]\nY3C7 — [Weather] felt comfortable in the pleasant weather\nY3C7 — [Strain] could not switch off, even at the table\nY3C7 — [Neighborhood] waved at the regulars on the usual route, all present and accounted for\nY3C7 — [Sports] argued with a stranger about the Oaks bullpen depth and ended up buying them a beer\nY3C8 — [Strain] the third late night this week, and the ceiling again at four\nY3C8 — [PrevEvening-Outabout-Up-S] still feeling the energy from last night's city buzz\nY3C8 — [Daily-Composure-Up-S] slipped into the back pew at Foothill Baptist Tabernacle just to sit somewhere air-conditioned and quiet\nY3C8 — [Neighborhood-Sociability-Up-S] attended a small local gathering and stayed later than planned near a bookstore corner\nY3C8 — [Work] badged into the Baylight office early and tried not to think about the protestors from last month near a bookstore corner\nY3C9 — [Background-Outabout-Down-S] moved quietly through a cold evening\nY3C9 — [Strain] worked through another weekend and called it fine\nY3C9 — [Background-Drive-Up-S] finally fixed the thing that had been broken for months\nY3C9 — [Neighborhood-Outabout-Up-S] navigated the stroller traffic on College Avenue and silently judged the parking jobs\nY3C10 — [Strain] could not switch off, even at the table\nY3C10 — [Daily-Warmth-Up-S] smelled something on the stove next door that belonged to childhood\nY3C10 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit\nY3C10 — [Media] Updated to Tier 3 — the city keeps saying the name (3 citations on record)\nY3C11 — [Relationship] reconnected with an old friend\nY3C11 — [Strain] the third late night this week, and the ceiling again at four\nY3C11 — [Work] the bartender wiping down counters while discussing the stalled train delays with a regular\nY3C12 — [Strain] worked through another weekend and called it fine\nY3C12 — [PrevEvening-Sociability-Up-S] avoided Uptown after hearing about last night's crowds\nY3C12 — [Civic Perception-Outabout-Up-S] the Rockridge streets are bustling with shoppers and diners\nY3C12 — [Casino] the slip came back empty\nY3C13 — [PrevEvening-Outabout-Down-S] sensed the after-effects of a busy night in the city\nY3C13 — [PrevEvening-Composure-Down-S] stayed cautious after hearing last night felt tense near a tidy sidewalk stretch\nY3C13 — [Undocked-Audience] argued at the bar that Marguerite Kimball-Ostrow only leads because nobody has flown a real contract yet\nY3C13 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit\nY3C13 — [PrevEvening-Outabout-Up-S] joined the crowd at The Kelley Family Block Party last night near a bookstore corner\nY3C13 — [Media-Composure-Down-M] Named in a hard light — the coverage was not kind (a Bay Tribune culture desk piece, C116)\nY3C14 — [Strain] worked through another weekend and called it fine\nY3C14 — [Daily-Sociability-Down-S] left by the side aisle during the last hymn to miss the talk in the parking lot\nY3C14 — [Civic Perception-Sociability-Down-S] saw the sign-up sheet for the recreation center clean-up and walked past it a second time\nY3C14 — [Neighborhood-Sociability-Down-S] left the family dinner before the dishes reached the sink\nY3C14 — [Neighborhood-Sociability-Down-S] turned down the neighbor's offer and closed the door before they finished asking\nY3C14 — [Neighborhood-Sociability-Up-M] met Dax Monroe for coffee at OakHouse and lost track of the hour"
+ },
+ "page": [
+  {
+   "createdAt": "2026-09-07T18:17:26.121Z",
+   "type": "reflection",
+   "customId": "cp-POP-00194-c106-PRESS",
+   "content": "From where I'm lying in this hospital bed, all I hear are the nurses talking about how Chinatown's been hit hard this cycle. Marcus Osei's recovery? That's a bright spot in all this. When someone like him—someone known in the community—pulls through, it gives the rest of us hope. Chinatown's tight-knit; his recovery feels like a win for all of us fighting our own battles right now."
+  },
+  {
+   "createdAt": "2026-09-14T18:17:31.024Z",
+   "type": "reflection",
+   "customId": "cp-POP-00194-c107-PRESS",
+   "content": "From this hospital bed, all I hear are the nurses talking about how Chinatown's been hit hard. It's not just numbers—it's families, neighbors. When you're lying here, you feel the weight of it. Chinatown's tight-knit; when one suffers, it ripples through everyone. But there's hope too—seeing someone like Marcus Osei recover? That reminds us we're not alone in this."
+  },
+  {
+   "createdAt": "2026-09-21T18:17:02.923Z",
+   "type": "reflection",
+   "customId": "cp-POP-00194-c108-PRESS",
+   "content": "From where I'm lying in this hospital bed, all I hear are the nurses talking about how Chinatown's been hit hard. It's not just numbers—it's families, neighbors. When you're lying here, you feel the weight of it. Chinatown's tight-knit; when one suffers, it ripples through everyone. But there's hope too—seeing someone like Marcus Osei recover gives the rest of us strength."
+  },
+  {
+   "createdAt": "2026-09-28T18:17:07.417Z",
+   "type": "reflection",
+   "customId": "cp-POP-00194-c109-PRESS",
+   "content": "From where I'm lying in this hospital bed, all I hear are the nurses talking about how Chinatown's been hit hard. It's not just numbers—it's families, neighbors. When you're lying here, you feel the weight of it. Chinatown's tight-knit; when one suffers, it ripples through everyone. But there's hope too—seeing someone like Marcus Osei recover gives the rest of us something to hold onto."
+  },
+  {
+   "createdAt": "2026-10-05T18:16:10.795Z",
+   "type": "reflection",
+   "customId": "cp-POP-00194-c110-PRESS",
+   "content": "From this hospital bed, all I hear are the nurses talking about how Chinatown's been hit hard. It's not just numbers—it's families, neighbors. When you're lying here, you feel the weight of it. Chinatown's tight-knit; when one suffers, it ripples through everyone."
+  },
+  {
+   "createdAt": "2026-10-12T18:17:06.901Z",
+   "type": "reflection",
+   "customId": "cp-POP-00194-c111-PRESS",
+   "content": "From where I'm lying in this hospital bed, all I hear are the nurses talking about how Chinatown's been hit hard. It's not just numbers—it's families, neighbors. When you're lying here, you feel the weight of it. Chinatown's tight-knit; when one suffers, it ripples through everyone."
+  },
+  {
+   "createdAt": "2026-10-19T18:16:26.599Z",
+   "type": "reflection",
+   "customId": "cp-POP-00194-c112-PRESS",
+   "content": "When I was in that hospital bed, I kept thinking about the numbers I deal with every day as an insurance broker — the claims, the paperwork, the names on the forms. But lying there, I realized the names on the forms aren't the same as the names on the beds. Chinatown's been hit so hard, and I know it's not because those folks matter less. It's just that nobody's writing their names down the same way. I'm lucky — I've got people who can advocate for me, who know how to work the system. Not everyone has that. That gap isn't about who's sicker. It's about who gets seen.\n\n---\n\nI've seen more people moving into West Oakland and other neighborhoods around here. It's changing the vibe. With folks like Jade Orion making waves, it's like the whole city's buzzing. I mean, I've been out for morning walks and seen new faces, heard different music drifting from apartments. It's all pretty exciting, to be honest. My family loves it; the kids are always talking about the latest artists and what's trending."
+  },
+  {
+   "createdAt": "2026-10-26T18:34:15.528Z",
+   "type": "reflection",
+   "customId": "cp-POP-00194-c113-PRESS",
+   "content": "I've been on the other side of that ledger — lying in a hospital bed myself after my accident. And I'll tell you, when you're the one in the bed, you don't think about what neighborhood you're from. You think about getting home to your family. But those numbers — 140 sick in Chinatown — that's not a statistic to me. That's grandmothers and uncles and kids who share walls and markets and sidewalks. I've spent my whole career reading claims forms, and I know the names on those forms don't always match the names on the beds. The care trail — that's the part people forget. It's not just who's sick; it's who gets seen, who gets admitted, who gets counted. And when I see that gap, it tells me something about who we're paying attention to. That's the part that keeps me up at night.\n\n---\n\nWhen I was in that hospital bed after my accident, I kept thinking about the numbers I deal with every day as an insurance broker — the claims, the paperwork, the names on the forms. But lying there, I realized the names on the forms aren't the same as the names on the beds. Chinatown's been hit so hard, and I know it's not because those folks are any less careful or any less strong. It's that when illness clusters, it lands on households where someone's already stretched thin — caring for a parent, watching the grandkids, working two jobs. The six of us in hospital care, we've got nurses and monitors and someone bringing us meals. The other 134 — they've got a cousin or an auntie or a neighbor who's doing all that and still trying to keep the shop open. That's who's caring for them. And that's the part that keeps me up at night, because I know that kind of care doesn't show up on any ledger."
+  },
+  {
+   "createdAt": "2026-10-30T18:18:44.955Z",
+   "type": "reflection",
+   "customId": "cp-POP-00194-c113-PRESS-fri-ihdbmi",
+   "content": "To be honest, I don't know much about the changing demographics in West Oakland. I've been focused on my own neighborhood, Rockridge, and my family. I've been dealing with my own recovery and getting back to my routine after my accident. I haven't had a chance to pay much attention to what's going on in West Oakland. I can tell you that I've noticed the commotion at the train station when the delayed train leaves, and I've seen the regulars debating the A's game at the diner, but that's about it."
+  },
+  {
+   "createdAt": "2026-11-02T19:16:29.702Z",
+   "type": "reflection",
+   "customId": "cp-POP-00194-c114-PRESS-mon-nbkeph",
+   "content": "When I was in that hospital bed after my accident, I learned something about who shows up for you. It's not the building with the big sign — it's the people. Chinatown's got the most sick right now, and I know that neighborhood doesn't have the hospital footprint the rest of us take for granted. But I've seen how those communities work — the families, the shopkeepers, the elders checking on each other. That's where the caring happens when the beds are full. I think about that every morning now when I walk past the hospital cart for coffee. The city's at 70 beds, all full — that's not a number to me anymore. That's 70 people hoping someone shows up for them the way my family showed up for me."
+  },
+  {
+   "createdAt": "2026-11-04T19:16:06.885Z",
+   "type": "reflection",
+   "customId": "cp-POP-00194-c114-PRESS-wed-flaaho",
+   "content": "To be honest, I've seen some mixed things in Rockridge lately. On one hand, our retail strip is doing well, and it's nice to see new folks from Downtown checking out our neighborhood. But at the same time, I've noticed that with BART delays, commuters are getting a bit frustrated. As someone who's been around for a while and has a family to think about, it's made me wonder if we're doing enough to keep our neighborhood livable for everyone. I've been thinking a lot about community and what's important since my accident, and Rockridge feels like home, but I want to make sure it stays that way for everyone."
+  },
+  {
+   "createdAt": "2026-11-16T19:16:20.625Z",
+   "type": "reflection",
+   "customId": "cp-POP-00194-c116-PRESS-mon-gcanob",
+   "content": "The walk from Rockridge to the hospital is a straight shot down College Avenue, past the shops and the families out on the sidewalks, then over toward Broadway. It's a route I know well, but I wasn't walking it before I was admitted. The days before, I was working through another weekend, telling myself it was fine. My wife held down the house, the kids, the meals, the school runs — she always does. At work, my team covered my accounts, my clients, the paperwork. I didn't have a shift to hand off; I just had to trust people. And I did. But I'll tell you, when you're in that bed, you think about the people who carried you there — and the ones who carried you before you even fell."
+  },
+  {
+   "createdAt": "2026-11-17T19:17:21.247Z",
+   "type": "reflection",
+   "customId": "cp-POP-00194-c116-PRESS-tue-dkhjie",
+   "content": "To be honest, losing on the UNDOCKED book stung. I'd staked 372 on it, and it didn't come through. It's not just about the money; it's the frustration. I've been working non-stop, trying to get back on my feet after my accident, and a loss like that doesn't help. It's just another thing to deal with on top of everything else."
+  },
+  {
+   "createdAt": "2026-11-23T19:16:15.550Z",
+   "type": "reflection",
+   "customId": "cp-POP-00194-c117-PRESS-mon-pjbggf",
+   "content": "I've been in since C105 — that's the workplace accident. Twelve cycles now, give or take. The care's been steady, I'll say that. The nurses know my name, my wife's been here every visiting window, and the doctors have been straight with me about what recovery looks like. It's not fast. But I'm stable, and stable is a lot more than some folks get. You asked about the path out — from my side of the bed, it's about getting strong enough to walk out on my own two feet, then getting home to my kids. That's the whole plan. I know Chinatown's carrying the heaviest load in this city, and I know there are more sick people than there are beds with names attached. I'm one of the lucky ones — I've got a bed, I've got insurance, I've got family. Not everybody in this city can say that, and that gap keeps me up at night as much as the recovery does."
+  }
+ ],
+ "readError": null
+}

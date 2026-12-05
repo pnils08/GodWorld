@@ -1,0 +1,53 @@
+{
+ "popid": "POP-00501",
+ "name": "Denise Carter",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "City Council District 1",
+  "Neighborhood": "West Oakland",
+  "OrginCity": "Oakland",
+  "BirthYear": "1991",
+  "ageAt2042": 51,
+  "Gender": "female",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00017",
+  "employerName": "City of Oakland",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 8 entries | 2026-06-12 22:31 → 2026-06-18 16:12 | Dominant:Personal,Background,Public | Archetype:Connector | Mods:outgoing | AsOf:c116]\nY3C1 — [Daily] crossed paths with someone familiar at an old warehouse corridor\nY3C2 — [PrevEvening] heard about First Friday arts district dining - gallery crowd trending at local restaurants\nY3C2 — [Neighborhood] passed by historic Victorian homes\nY3C5 — [Daily] slipped into the back pew at Foothill Baptist Tabernacle just to sit somewhere air-conditioned and quiet\nY3C5 — [Neighborhood] heard the freight trains clanking near the Port and timed their breathing to the rhythm\nY3C5 — [Neighborhood] traded produce over a fence and came out ahead\nY3C5 — [Faith] stopped by a community program run out of New Covenant Pentecostal Assembly\nY3C6 — [Neighborhood] passed the community clinic line and recognized three people they went to high school with\nY3C7 — [Lifestyle] started a small project with no deadline and no reason\nY3C7 — [Civic Perception] read the flyer about the Fruitvale Transit Hub delays and shook their head at the timeline\nY3C7 — [Daily] saw someone familiar at a student cafe, exchanged a few words\nY3C8 — [Neighborhood-Outabout-Up-S] caught themselves bragging a little about the neighborhood lately\nY3C8 — [Neighborhood-Composure-Down-S] noticed another renovated Victorian on the block and calculated what the property taxes must be\nY3C8 — [Sports-Win] checked the Civis Systems Field livestream just to see if the grass had been laid down yet\nY3C9 — [QoL] noticed neighbors looking out for each other\nY3C10 — [ConnectionWithdrawn] had not really talked to Jasper Whitfield in a while\nY3C11 — [Media] caught the recap of last night's game at the counter and stayed for the second retelling\nY3C12 — [Lifestyle-Openness-Up-S] spent too long in a bookstore aisle they'd never stopped at\nY3C12 — [Civic Perception-Openness-Up-S] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence\nY3C12 — [Neighborhood-Composure-Up-S] heard the freight trains clanking near the Port and timed their breathing to the rhythm\nY3C13 — [Personal-Drive-Down-S] promised themselves an early start and turned the alarm off twice\nY3C13 — [Neighborhood-Sociability-Down-S] took the long way around the block to miss the people on the corner\nY3C13 — [Lifestyle-Openness-Down-S] walked by the new place on the corner and decided from the sidewalk it wasn't for them\nY3C13 — [ConnectionMaintained] picked things back up with Jasper Whitfield\nY3C14 — [Civic Perception-Openness-Down-S] walked past the renderings for the Temescal Community Health Center and decided it would never look like that\nY3C14 — [Personal-Drive-Down-S] let someone else volunteer and studied the table until it was settled\nY3C14 — [Neighborhood-Composure-Down-S] compared rent notes with a neighbor over the fence in West Oakland\nY3C14 — [Personal-Composure-Down-S] couldn't shake a strange dream through the morning coffee\nY3C14 — [Daily-Sociability-Up-M] spent the afternoon with Jasper Whitfield at Darrin Davis Youth Community Events and lost at a game they had just learned"
+ },
+ "page": [
+  {
+   "createdAt": "2026-11-13T02:19:43.825Z",
+   "type": "reflection",
+   "customId": "cp-POP-00501-c115-work-thu",
+   "content": "The dip in Brooklyn—that slide to -0.11—isn't just a number on a screen. It's Kaila and Drago and Sefu and Minh, the folks I pass at the market who don't know I carry their street's pulse with me. I keep saying I won't call it a catastrophe, but I also won't let it be waved off, and that tension sits heavy in my chest right now. The building's gone quiet, and I'm just sitting with the fact that momentum is flat, decay is the trajectory, and my job is to hold both the truth of that and the dignity of the people living inside it. I don't have a solution tonight, just the weight of knowing I'll have to speak for them tomorrow."
+  },
+  {
+   "createdAt": "2026-11-20T02:18:56.540Z",
+   "type": "reflection",
+   "customId": "cp-POP-00501-c116-work-thu",
+   "content": "Denise leans forward, her elbows on the table, voice low and steady. She doesn't wave off the numbers, but she refuses to let them be the whole story.\n\n\"That -0.04 is a start, not a finish. I said it plainly on the record, and I'll say it to you here: I'm not going to call a two-step climb out of a ditch a victory lap. Brooklyn's still the lowest in the city, and I carry that. But I also know the difference between a slide and a stand. We're standing now. The decay has stopped, and that matters to the folks who never left, the ones who watched empty storefronts multiply while the rest of the city talked about 'revitalization' like it was a weather report.\"\n\nShe pauses, letting the weight settle.\n\n\"What I won't do is let that number get used against my people. When the city sees -0.04, I see Kaila's produce stand finally getting a consistent supplier. I see Drago's nephew getting a steady shift at the new café. I see Sefu's block getting its streetlights fixed on time. The metrics are climbing, but the measure that matters to me is whether a grandmother can walk to the market after dark and whether a kid can point to a future here without leaving the neighborhood.\n\nSo yes, we're moving in the right direction. But my office isn't in the business of celebrating inches while the city counts miles. We're pushing for the full block, and I'll keep saying that until the numbers and the lived reality match.\""
+  },
+  {
+   "createdAt": "2026-11-27T02:18:51.476Z",
+   "type": "reflection",
+   "customId": "cp-POP-00501-c117-work-thu",
+   "content": "Denise Carter leans back in her chair, fingers drumming once on the table before she folds her hands. Her voice is low, unhurried, the cadence of someone who's been in too many rooms where folks talk fast to hide what they don't know.\n\n\"Let me tell you what that record says to me, sitting here today.\"\n\nShe doesn't blink, doesn't look away.\n\n\"That Fund—C112, six to three, signed—it was never a parade. It was a door. And I said it then and I'll say it now: I don't need to relitigate the vote. I need to publish the legal analysis so the neighbors it protects can actually walk through that door instead of standing outside with their hand on a handle that's locked because nobody explained the key.\"\n\nShe pauses, letting that settle.\n\n\"Enrollment is a sign-up sheet. It's the easy part—folks raise their hand, say 'I'm here.' Placement is the path. That's where the road gets real, and that's where I need the names and the numbers on paper. If West Oakland young people signed up, I need to see where they landed. If the gap is there—and I suspect it is—I need the adjustment plan in writing, with a date and an office that owns it. Not a promise. A record.\"\n\nDenise's voice drops just a shade, the way it does when she's about to say something the room doesn't want to hear.\n\n\"Brooklyn came up. -0.11 to -0.04. I said it plain, and I'll say it again: that's a climb, not"
+  },
+  {
+   "createdAt": "2026-12-04T02:18:44.090Z",
+   "type": "reflection",
+   "customId": "cp-POP-00501-c118-work-thu",
+   "content": "I hear what you're reading back to me, and it's accurate. Every word of it. That's my record this cycle, and I don't back away from a single line.\n\nBut let me be plain about what that record means, because there's a difference between what I said and what I did. The closeout standard—that's a promise kept. Twenty-three days, residents and businesses in scope. That's the floor, not the ceiling. The Fruitvale briefing in writing before expansion talk—that's process discipline. People in this district have been burned by fast talk and slow follow-through. I won't be part of that.\n\nThe enrollment piece—that one sits heavy. I asked where our young people landed, and I'm still waiting on an answer that tells me they're placed, not just signed up. A name on a list isn't a seat in a classroom. I said that then, I'm saying it now.\n\nThe tenant-defense fund—that passed, it was signed, and the work today is making sure the legal analysis gets published and intake actually gets verified. That's not me looking for a do-over. That's me making sure the thing we built doesn't crumble because we rushed the foundation.\n\nAnd Brooklyn. I won't sugarcoat it. The sentiment, the crime index, the retail vitality slipping half a point—that's not a crisis I'm inventing, and it's not fine either. It's a quiet worry, and quiet worries get loud if you ignore them long enough.\n\nSo here's where I stand: I said what I said, I did what I did, and the work is still in front of us."
+  }
+ ],
+ "readError": null
+}

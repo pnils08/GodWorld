@@ -1,0 +1,53 @@
+{
+ "popid": "POP-00206",
+ "name": "Omar Lingio",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Vintage Clothing Store Owner",
+  "Neighborhood": "Temescal",
+  "OrginCity": "",
+  "BirthYear": "1975",
+  "ageAt2042": 67,
+  "Gender": "male",
+  "MaritalStatus": "widowed",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "4",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "SELF_EMPLOYED",
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 11 entries | ? → ? | Dominant:Daily,PrevEvening,Compressed | Archetype:Connector | Mods:driven,magnetic,warm,steady,devoted to family | AsOf:c115]\nY3C4 — [Relationship] had a minor disagreement with someone they know\nY3C4 — [Neighborhood] compared rent notes with a neighbor over the fence in Temescal\nY3C4 — [Media] disagreed with a Tribune column out loud to an empty kitchen\nY3C4 — [Lifestyle] spent too long in a bookstore aisle they'd never stopped at\nY3C4 — [Neighborhood] waited thirty minutes for a table at a brunch spot because the out-of-town friends insisted on it\nY3C5 — [Daily] felt the money talk creep into every third conversation\nY3C5 — [Civic Perception] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C5 — [Neighborhood] dodged the running groups circling the lake and found a quiet bench near the pergola\nY3C5 — [Weather] watched fog settle over Temescal while the rest of the city stayed clear\nY3C6 — [Neighborhood] dodged the running groups circling the lake and found a quiet bench near the pergola\nY3C7 — [Background] unpacked a box that had stayed sealed since the last move near a pharmacy counter\nY3C7 — [Personal] watched a couple argue quietly over groceries and rooted for them anyway\nY3C7 — [Neighborhood] waved at the regulars on the usual route, all present and accounted for near a pharmacy counter\nY3C8 — [PrevEvening-Outabout-Up-S] still feeling the energy from last night's city buzz\nY3C8 — [Background-Sociability-Up-S] lent a neighbor a tool and got a story back with it\nY3C9 — [Neighborhood-Outabout-Up-S] navigated the stroller traffic on College Avenue and silently judged the parking jobs near a clinic waiting room\nY3C10 — [Relationship-FirstFriday] ran into acquaintances at First Friday\nY3C10 — [Neighborhood-Outabout-Up-S] felt a lift at OakTown Social after the win\nY3C10 — [Neighborhood-Sociability-Up-S] waved at the regulars on the usual route, all present and accounted for\nY3C11 — [Civic Perception-Sociability-Up-S] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C12 — [Household-GameNight-Win] moved dinner to the couch for the broadcast\nY3C12 — [Media] caught the recap of last night's game at the counter and stayed for the second retelling\nY3C13 — [Sports-Fandom-Up-S] heard the block erupt through an open window when the final play landed\nY3C13 — [Civic Perception-Openness-Up-S] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence\nY3C13 — [Personal-Warmth-Up-S] saw someone running for the bus make it, and felt weirdly invested\nY3C14 — [Background-Outabout-Up-S] took a casual walk through their area"
+ },
+ "page": [
+  {
+   "createdAt": "2026-07-23T00:55:00.779Z",
+   "type": "reflection",
+   "customId": "cp-POP-00206-c103-evening",
+   "content": "That damn squeak in the front door hinge again. I oiled it twice last week and still it whines like a kicked dog every time someone comes in. Makes the whole shop feel shabby when I’ve worked so hard to keep it classy. But hell—it’s just a hinge. Maybe I’m still raw from pricing out that bigger space, knowing we’re staying put another year. The shop’s fine. The kids are fed. The hinge can wait till morning."
+  },
+  {
+   "createdAt": "2026-10-02T18:16:02.640Z",
+   "type": "reflection",
+   "customId": "cp-POP-00206-c109-PRESS",
+   "content": "You know, it's moments like those that remind me why I love Temescal so much. I was just standing there, watching the fog roll in, and it felt like the whole neighborhood was wrapped in this quiet, peaceful blanket. The rest of the city might have been sunny and bustling, but here, it was like time stood still. I felt grateful to be a part of this community, to have my store here and be able to experience days like that."
+  },
+  {
+   "createdAt": "2026-10-26T17:30:21.131Z",
+   "type": "reflection",
+   "customId": "cp-POP-00206-c113-midday",
+   "content": "You know, I’ll be honest—I don’t follow the box scores like I used to, but Danny Horn? That kid is the real deal. When the A’s are good, this whole town walks a little taller, even in Temescal. I get why Paulson’s sweating the left field spot though—it’s like having three vintage Levi’s jackets in the back and only one rack to hang them on. Desmond’s got the shine, but Frank’s got that raw power that wins you games when the fog’s thick and the bats are cold. I just hope whoever gets the nod doesn’t let the chatter get in their head—this city loves hard, but it forgives even harder if you show up."
+  },
+  {
+   "createdAt": "2026-10-30T18:20:51.150Z",
+   "type": "reflection",
+   "customId": "cp-POP-00206-c113-PRESS-fri-epnccf",
+   "content": "When the A's are good, this whole town walks a little taller, even in Temescal. I mean, Danny Horn is the real deal."
+  }
+ ],
+ "readError": null
+}

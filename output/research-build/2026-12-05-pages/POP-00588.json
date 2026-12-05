@@ -1,0 +1,35 @@
+{
+ "popid": "POP-00588",
+ "name": "Darren Briggs",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "City Building Inspector",
+  "Neighborhood": "Fruitvale",
+  "OrginCity": "",
+  "BirthYear": "2001",
+  "ageAt2042": 41,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "4",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00017",
+  "employerName": "City of Oakland",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 13 entries | ? → ? | Dominant:Neighborhood,Daily,PrevEvening | Archetype:Drifter | AsOf:c116]\nY3C5 — [Personal] watched an old man feed pigeons like a ritual and wondered what theirs was\nY3C5 — [PrevEvening] caught a conversation about comfort-TV marathon everyone's watching near the station plaza\nY3C6 — [Sports] followed the late-stage run closely\nY3C6 — [Neighborhood] grabbed coffee from the cart outside Kaiser Permanente Oakland before the morning rush hit near a taqueria patio\nY3C6 — [Daily] noticed strangers actually holding doors and making eye contact today\nY3C7 — [Daily] caught the talk going around about the teacher highlight near the station plaza\nY3C7 — [Daily] noticed strangers actually holding doors and making eye contact today\nY3C7 — [Civic Perception] heard someone at the cafe complain about the Baylight District noise and bit their tongue\nY3C8 — [Friction] noticed the corner had a different crowd after dark\nY3C8 — [LifeEvent-Promotion-Up-S] A coworker at City of Oakland said the new hires keep getting pointed their way for answers.\nY3C8 — [Civic Perception-Sociability-Up-S] workers at the transit hub construction site take a break, their laughter echoing under the overpass\nY3C8 — [Personal-Composure-Up-S] felt quietly proud of how they handled something small\nY3C9 — [Strain] the for-rent signs outnumbered the welcome mats this month\nY3C10 — [Daily-Integrity-Up-S] showed up to set up the chairs in the fellowship hall because if they didn't do it, no one would near a vendor by the transit stop\nY3C10 — [Sports-Fandom-Up-S] the chatter at the corner store turns to the A's recent win and the Oaks' pre-season frustrations\nY3C10 — [Neighborhood-Outabout-Up-S] felt a lift at Marigold Cafe after the win\nY3C11 — [Neighborhood-Outabout-Up-S] caught themselves bragging a little about the neighborhood lately\nY3C11 — [Neighborhood-Outabout-Up-S] overheard a stranger asking the way to a new shop on the block and pointed them right to it\nY3C12 — [PrevEvening-Sociability-Up-S] avoided Uptown after hearing about last night's crowds\nY3C12 — [Neighborhood-Sociability-Up-S] talked with a stranger long enough to learn a name\nY3C13 — [Neighborhood-Outabout-Up-S] Fruitvale is on the rise, with retail busy and events drawing crowds, the neighborhood feels more connected than ever.\nY3C13 — [Civic Perception-Sociability-Up-S] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C14 — [Neighborhood-Sociability-Up-M] ran into Chase West at International Cycle Works and ended up staying\nY3C14 — [Daily-Sociability-Down-S] took the job at the back of the fellowship hall, the one nobody talks during\nY3C14 — [Sports-Loss] memorized the starting five for the Oaks and tested themselves on the BART ride home\nY3C14 — [Neighborhood-Warmth-Up-S] helped someone carry groceries up the block"
+ },
+ "page": [
+  {
+   "createdAt": "2026-09-01T18:15:34.925Z",
+   "type": "reflection",
+   "customId": "cp-POP-00588-c105-PRESS",
+   "content": "I’ve heard about the Oakland Youth Apprenticeship Pipeline starting up, and it feels like a step in the right direction for keeping kids connected to opportunities. Stability in education seems to come from having clear pathways like this."
+  }
+ ],
+ "readError": null
+}

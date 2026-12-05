@@ -1,0 +1,59 @@
+{
+ "popid": "POP-00502",
+ "name": "Leonard Tran",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "City Council District 2",
+  "Neighborhood": "Downtown",
+  "OrginCity": "Oakland",
+  "BirthYear": "1988",
+  "ageAt2042": 54,
+  "Gender": "male",
+  "MaritalStatus": "divorced",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "1",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00017",
+  "employerName": "City of Oakland",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 13 entries | ? → ? | Dominant:Neighborhood,Daily,Civic Perception | Archetype:Connector | Mods:driven,outgoing,curious,steady | AsOf:c114]\nY3C2 — [Maneuver-Climb] playing to climb — a place of their own first\nY3C2 — [Personal] caught their reflection in a shop window and stood a little straighter\nY3C3 — [Daily] felt uplifted by the city mood near a bench outside the courthouse\nY3C3 — [Sports] checked the Civis Systems Field livestream just to see if the grass had been laid down yet\nY3C3 — [Neighborhood] felt the pulse of the city center\nY3C4 — [PrevEvening] noticed the neighborhood was still buzzing from last night\nY3C4 — [Personal] thought about an old friend on the walk home\nY3C5 — [Neighborhood] walked the perimeter of the Coliseum District Development and tried to picture what it would look like in five years\nY3C6 — [FirstFriday] wandered through open studios\nY3C6 — [Civic Perception] saw an Oakland Alternative Response Initiative team de-escalate a situation quietly on the corner\nY3C7 — [CivicRole-Up-S] Someone at the Downtown bus stop said they had never seen an official take the bus before, and meant it kindly.\nY3C7 — [PrevEvening] wandered through the late-night market stalls, clutching a paper cup of hot tea\nY3C7 — [Personal] caught themselves narrating the day as if telling it to someone gone\nY3C8 — [Neighborhood-Openness-Up-S] walked the perimeter of the Coliseum District Development and tried to picture what it would look like in five years\nY3C8 — [Neighborhood-Outabout-Up-S] noticed another new spot opening up in Downtown\nY3C9 — [Maneuver-Climb] playing to climb — the house first\nY3C9 — [Neighborhood-Outabout-Up-S] felt quietly lucky to call Downtown home\nY3C9 — [Neighborhood-Outabout-Up-S] navigated the stroller traffic on College Avenue and silently judged the parking jobs\nY3C10 — [CivicRole-Up-S] A good week on the Downtown blocks; people waved them down just to chat.\nY3C10 — [Neighborhood-Outabout-Up-S] felt quietly lucky to call Downtown home\nY3C11 — [CivicRole-Down-S] A woman in Downtown said she is tired of explaining the same problem to a new face.\nY3C11 — [Undocked-Audience] loved the A's on principle and still cleared the night for UNDOCKED\nY3C12 — [Daily-Warmth-Up-S] carried three boxes of canned goods from the pantry truck and felt it in their lower back\nY3C12 — [Undocked-Audience] checked the board on the walk to work and Luis Taz was still the name at the top\nY3C12 — [Personal-Openness-Up-S] watched an old man feed pigeons like a ritual and wondered what theirs was near a busy plaza\nY3C13 — [Micro-Event-Composure-Up-S] realized the same seven meals had rotated for a month, and shrugged\nY3C13 — [Neighborhood-Outabout-Up-S] Downtown is thriving, with events drawing crowds and new faces adding to the vibrant mix of the neighborhood. near City Hall steps\nY3C13 — [Sports-Win] checked the Civis Systems Field livestream just to see if the grass had been laid down yet\nY3C14 — [Daily-Drive-Up-M] stayed after school with Janae Rivers to finish the project due in the morning\nY3C14 — [Neighborhood-Composure-Down-S] compared rent notes with a neighbor over the fence in Downtown"
+ },
+ "page": [
+  {
+   "createdAt": "2026-07-23T00:47:50.056Z",
+   "type": "reflection",
+   "customId": "cp-POP-00502-c103-evening",
+   "content": "I was walking back from City Hall late afternoon, the sun just starting to dip behind the buildings, when I passed by that little parklet on Broadway. There was a kid, couldn’t have been more than five or six, perched on the edge of the planter, holding a stick like it was a sword. He was talking to himself, pretending to duel some invisible foe, completely lost in it. Something about the simplicity of it, the way he was so absorbed in his own world, made me stop for a moment. It’s been a long time since I’ve seen something so uncomplicated, so pure — it hit me, how much of my day is spent tangled in the noise of everything else. I stood there longer than I meant to, just watching him, feeling something I can’t quite name."
+  },
+  {
+   "createdAt": "2026-11-13T02:19:55.875Z",
+   "type": "reflection",
+   "customId": "cp-POP-00502-c115-work-thu",
+   "content": "The Baylight file is closed on paper, but I keep circling back to it because \"passed\" and \"complete\" are not the same as \"working.\" Jack London’s numbers are holding up — sentiment eased, retail crept up — but that’s a snapshot, not a verdict. I said the milestone isn’t earned until the findings say so, and I meant it. Until I see implementation outcomes, there’s nothing more to vote on, just patience. Downtown and Grand Lake both got my support, but with the same condition: keep the reporting public, keep the data honest. I’d rather sit with a quiet week than manufacture a move that isn’t ready."
+  },
+  {
+   "createdAt": "2026-11-20T02:19:08.602Z",
+   "type": "reflection",
+   "customId": "cp-POP-00502-c116-work-thu",
+   "content": "The record is the record, and I don’t blur lines. A stated YES is a position, not a vote. A proposed allocation is a number on a page, not money moving. I learned that the hard way watching projects die in committee because everyone assumed the handshake meant the check cleared.\n\nSo let me be straight about Baylight: I voted for the conditions, not the completion. The board can mark it complete all they want, but the Clerk’s record is where accountability lives. If the findings don’t match the improvement flags, then we haven’t finished — we’ve just stopped.\n\nJack London’s numbers are real. Crime down, sentiment up. But retail vitality eased, and Baylight still carries the declining label. That gap tells me the pilot data is promising, not conclusive. I’m holding it until the evidence catches up to the paperwork.\n\nYou want my vote this week? Show me the construction findings tied to the flags. Show me the allocation tied to a roll call. Otherwise, the answer stays the same: conditions in the decision, decision in the record. That’s how D2 works."
+  },
+  {
+   "createdAt": "2026-11-27T02:19:02.260Z",
+   "type": "reflection",
+   "customId": "cp-POP-00502-c117-work-thu",
+   "content": "Good — you’ve read the record back to me, and that’s exactly how I like to work. My words, in order, and they still hold.\n\nLet me be plain about where this lands for me: a review is not a pass, and improved numbers are not a verdict. Chinatown’s retail is up, crime index is roughly city level now — that’s real change, and I’ll say so publicly. But 133 residents sick, and sentiment still far below the city figure? That tells me the measures we’re tracking aren’t capturing what neighbors are actually living through. That’s not a data problem — that’s a listening problem.\n\nSo here’s what I’m willing to do: I’ll support the next step, but not on faith. I want the health and safety brief expanded — who those 133 are, what they’re being treated for, and what the trendline looks like over the next two cycles. And I want a public-facing plan for Downtown that people can actually inspect, not a slide deck. Give me that evidence, and I’ll give you my vote. Show me the numbers earning the conclusion, and I’ll stand behind it.\n\nThat’s the record. That’s my position. It doesn’t move until the evidence moves."
+  },
+  {
+   "createdAt": "2026-12-04T02:18:56.157Z",
+   "type": "reflection",
+   "customId": "cp-POP-00502-c118-work-thu",
+   "content": "Understood — I’ve got the record in front of me, and I’ll keep it in order.\n\nHere’s where I land this cycle, plain and simple:\n\n**On Baylight:** The review is useful, but it’s not a pass. I said that when we started, and I still hold it. The infrastructure holds, the streets are steady — that’s worth protecting. But the authorization stays where Council left it: pending. I’m not moving it to a vote until the plan is something people can actually inspect and we’ve had a public airing. Good numbers don’t replace that step.\n\n**On Chinatown:** The measures are moving in different directions, and I won’t blur that. Sentiment up, retail up — good. Crime index up, property at 39, violent at 28, 7 incidents this cycle — that’s not a crisis headline, but it’s not nothing either. And 130 residents sick with no cause reported? I’m not going to assume the cause, and I’m not going to ignore it. I want the health data before we talk about any new programs. Evidence first, then position.\n\n**On Downtown:** A plan people can inspect, and practical attention where it matters. That’s my line, and it hasn’t moved.\n\nI don’t change positions for comfort. I change them for evidence. Show me the cause on the sickness, show me a Baylight plan the public can actually review, and I’ll be the first to update my stance. Until then, my votes stay where the record shows."
+  }
+ ],
+ "readError": null
+}

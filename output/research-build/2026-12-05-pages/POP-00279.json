@@ -1,0 +1,41 @@
+{
+ "popid": "POP-00279",
+ "name": "Mac Hillie",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Bakery worker",
+  "Neighborhood": "Uptown",
+  "OrginCity": "",
+  "BirthYear": "1984",
+  "ageAt2042": 58,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "2",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "SELF_EMPLOYED",
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 14 entries | ? → ? | Dominant:Neighborhood,Personal,PrevEvening | Archetype:Striver | Mods:driven,curious,steady,a real fan | AsOf:c115]\nY3C3 — [Neighborhood] stopped by a bar patio and noticed something small\nY3C4 — [Civic Perception] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence near a venue doorway\nY3C4 — [Work] badged into the Baylight office early and tried not to think about the protestors from last month\nY3C5 — [Education] reflected on personal growth and understanding\nY3C5 — [Neighborhood] talked with a stranger long enough to learn a name\nY3C5 — [PrevEvening] noticed the neighborhood was still buzzing from last night\nY3C6 — [Civic Perception] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C7 — [PrevEvening] noticed extra caution in the neighborhood today\nY3C7 — [Daily] closed their eyes during the choir solo and actually felt the tension leave their shoulders\nY3C7 — [Civic Perception] attended a community feedback session for the Fruitvale Transit Hub Phase II and actually felt heard\nY3C7 — [Undocked-Audience] the bar went silent for UNDOCKED the way it used to for a late A's lead\nY3C7 — [Casino] the slip came back empty\nY3C8 — [Civic Perception-Composure-Down-S] recognized the OARI van idling outside the corner store and knew better than to ask who they were waiting for\nY3C9 — [Relationship] reconnected with an old friend\nY3C10 — [Maneuver-Climb] playing to climb — the house first\nY3C10 — [Sports-Fandom-Up-S] the chatter at the corner store turns to the A's recent win and the Oaks' pre-season frustrations\nY3C11 — [Sports-Win] checked the Civis Systems Field livestream just to see if the grass had been laid down yet\nY3C11 — [Daily-Composure-Up-S] slipped into the back pew at Foothill Baptist Tabernacle just to sit somewhere air-conditioned and quiet near a bar patio\nY3C11 — [PrevEvening-Sociability-Up-S] heard Downtown was packed last night\nY3C11 — [Daily-Composure-Up-S] closed their eyes during the choir solo and actually felt the tension leave their shoulders\nY3C12 — [Sports-Fandom-Up-S] the city buzzes with energy after the A's third straight win, fans wearing green and gold everywhere.\nY3C12 — [Personal-Drive-Down-S] realized the week had passed without a single thing worth retelling near a bar patio\nY3C12 — [Money] the last debt cleared — the ledger finally reads clean\nY3C13 — [Sports-Fandom-Up-S] planned the whole weekend around a day game\nY3C14 — [Neighborhood-Sociability-Up-M] talked with Beverly Peterson over the fence about nothing in particular\nY3C14 — [Work-Warmth-Up-S] tossed the day-old loaves into the donation bins knowing exactly where they were headed\nY3C14 — [Civic Perception-Sociability-Down-S] saw the sign-up sheet for the recreation center clean-up and walked past it a second time\nY3C14 — [Daily-Warmth-Up-S] found a forgotten photograph tucked in a book and sat with it a while"
+ },
+ "page": [
+  {
+   "createdAt": "2026-08-30T12:30:19.249Z",
+   "type": "reflection",
+   "customId": "cp-POP-00279-c104-morning",
+   "content": "Man, 127 wins—that's unreal. Been watching Vinnie pitch since my oldest was in diapers, and now he's bowing out like this? Makes me proud, yeah, but also... shit, what's Oakland without the A's? That new stadium they're building better have the same soul. Walking past the Coliseum next week’s gonna hit different. Gotta take the kids to one last game, even if the tickets cost half my paycheck."
+  },
+  {
+   "createdAt": "2026-10-29T18:18:34.894Z",
+   "type": "reflection",
+   "customId": "cp-POP-00279-c113-PRESS",
+   "content": "To be honest, reconnecting with my old friend hasn't had much to do with my new living situation in Uptown. I mean, I've been living here for a bit now, and it's been great. The bars and galleries are always lively. But catching up with my friend was more about us finally having the time to reconnect. We hadn't spoken in ages, and it was nice to grab a coffee and reminisce. My new place has been a big change, though. It's my own space, and I'm really enjoying the freedom that comes with it. Playing to climb the ranks in my game has been a big part of my routine, too."
+  }
+ ],
+ "readError": null
+}

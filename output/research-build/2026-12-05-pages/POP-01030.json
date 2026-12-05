@@ -1,0 +1,35 @@
+{
+ "popid": "POP-01030",
+ "name": "Elena Patel",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Cook",
+  "Neighborhood": "West Oakland",
+  "OrginCity": "Oakland",
+  "BirthYear": "1994",
+  "ageAt2042": 48,
+  "Gender": "female",
+  "MaritalStatus": "married",
+  "SpouseId": "POP-00023 Gregory Mims",
+  "spouseName": "Gregory Mims",
+  "NumChildren": "",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "UNTRACKED",
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 9 entries | ? → ? | Dominant:Family,Lifestyle,Background | Archetype:Drifter | AsOf:c117]\nY3C2 — [Daily] did the math twice at the register and put one thing back\nY3C5 — [Faith] epiphany celebrations bring a sense of community across the city near a new-construction corner\nY3C5 — [Neighborhood] stepped over a puddle reflecting the Tribune Tower neon and thought about taking a picture\nY3C6 — [Neighborhood] grabbed coffee from the cart outside Kaiser Permanente Oakland before the morning rush hit\nY3C6 — [Media] read the Tribune's front page twice — once for the news, once to see who was in it\nY3C6 — [Neighborhood] navigated the stroller traffic on College Avenue and silently judged the parking jobs\nY3C6 — [Sports] memorized the starting rotation for the Oaks and tested themselves on the BART ride home\nY3C7 — [Background] rearranged the front room and kept walking in to look at it\nY3C8 — [Neighborhood-Outabout-Up-S] noticed West Oakland's industrial character\nY3C9 — [Neighborhood-Composure-Up-S] dodged the running groups circling the lake and found a quiet bench near the pergola\nY3C9 — [Money] the debts crossed a line this week — sleep comes harder now\nY3C10 — [Civic Perception-Openness-Up-S] attended a community feedback session for the Fruitvale Transit Hub Phase II and actually felt heard\nY3C10 — [Sports-Fandom-Up-S] kept score by hand at the kitchen table the way their father taught them\nY3C11 — [Media] saved the Tribune clipping with their neighborhood in it — the good one\nY3C12 — [BoundaryKept] found a wallet full of cash and turned it in untouched\nY3C12 — [Background-Drive-Up-S] finally fixed the thing that had been broken for months\nY3C12 — [Neighborhood-Composure-Up-S] watched the fog roll over the port cranes from their front window\nY3C13 — [Neighborhood-Outabout-Up-S] passed by Victorian homes on the block\nY3C13 — [Neighborhood-Outabout-Down-S] West Oakland feels quieter than usual, with fewer people on the streets and storefronts less bustling.\nY3C13 — [Media-Sociability-Down-S] heard the recap of last night's game start up at the counter and took the coffee to go\nY3C14 — [Neighborhood-Outabout-Up-S] noticed West Oakland's industrial character\nY3C14 — [Sports-Fandom-Up-S] framed an old ticket stub that had finally earned its frame\nY3C14 — [Sports-Loss] debated what an expansion team owes its city and decided: everything\nY3C14 — [Civic Perception-Sociability-Up-S] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C14 — [Sports-Fandom-Up-S] stopped to watch the game replay on the bar tv, leaning against the counter\nY3C14 — [Bond] Ronald Silk became a real friend, not just a colleague"
+ },
+ "page": [
+  {
+   "createdAt": "2026-09-28T18:16:03.774Z",
+   "type": "reflection",
+   "customId": "cp-POP-01030-c109-PRESS",
+   "content": "I heard about the Stabilization Fund at the community center last month, but honestly, I haven't noticed any changes on my block yet."
+  }
+ ],
+ "readError": null
+}

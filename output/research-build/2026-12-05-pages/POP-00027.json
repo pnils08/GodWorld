@@ -1,0 +1,35 @@
+{
+ "popid": "POP-00027",
+ "name": "Philly Rodriguez",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Casino Manager",
+  "Neighborhood": "West Oakland",
+  "OrginCity": "Oakland",
+  "BirthYear": "2012",
+  "ageAt2042": 30,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "4",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00100",
+  "employerName": "Oakland Casino Town",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 13 entries | ? → ? | Dominant:Neighborhood,Compressed,Background | Archetype:Drifter | AsOf:c115]\nY3C5 — [Daily] felt the city's pace pulling them forward\nY3C5 — [Personal] wondered when exactly they became the adult in the room\nY3C5 — [Daily] stayed thirty minutes after the service just catching up in the parking lot\nY3C6 — [Friction] the for-rent signs outnumbered the welcome mats this month\nY3C6 — [Sports] caught the recap at the counter this morning and stayed for the second retelling near a ferry-adjacent corner\nY3C6 — [Personal] caught themselves narrating the day as if telling it to someone gone\nY3C6 — [Neighborhood] heard the steady thump of a bassline from three cars down at the stoplight and nodded along\nY3C6 — [Daily] got roped into helping Rick Adams haul something heavy up a flight of stairs\nY3C7 — [Household] spent a calm evening in their living space\nY3C7 — [Daily] coped with the colder winter evening\nY3C7 — [Daily] kept running into Dante Campbell this week — the neighborhood kind of coincidence\nY3C8 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit\nY3C8 — [Neighborhood-Outabout-Up-S] stepped over a puddle reflecting the Tribune Tower neon and thought about taking a picture\nY3C9 — [Undocked-Audience] said a barista flies like a barista and would not say whether that was praise near a porch-lit block\nY3C10 — [Civic Perception-Sociability-Up-S] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C10 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit\nY3C10 — [Sports-Fandom-Up-S] told the story of their first A's game again, and nobody minded\nY3C10 — [Daily-Sociability-Up-S] stayed thirty minutes after the service just catching up in the parking lot near a campus quad\nY3C11 — [Civic Perception-Sociability-Up-S] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C11 — [Neighborhood-Outabout-Up-S] noticed the new streetlights went in before anyone had to ask\nY3C12 — [PrevEvening-Outabout-Down-S] sensed the after-effects of a busy night in the city\nY3C12 — [Sports-Fandom-Up-S] caught the recap at the counter this morning and stayed for the second retelling near a new-construction corner\nY3C12 — [Neighborhood-Sociability-Up-S] a flyer for a seniors lunch program flutters on a community bulletin board\nY3C12 — [Neighborhood-Outabout-Down-S] griped about West Oakland over dinner\nY3C13 — [Daily-Family-Up-S] showed up to work with a burp cloth still on one shoulder and didn't notice until lunch\nY3C13 — [Daily-Outabout-Up-S] felt energy from seasonal change near a campus quad\nY3C14 — [FirstFriday-Openness-Up-S] felt the creative energy of First Friday\nY3C14 — [Personal-Composure-Down-S] didn't recognize themselves in an old photograph at first glance\nY3C14 — [Lifestyle-Openness-Down-S] skipped past the song they didn't know to get to the one they did"
+ },
+ "page": [
+  {
+   "createdAt": "2026-11-23T19:15:22.625Z",
+   "type": "reflection",
+   "customId": "cp-POP-00027-c117-PRESS-mon-bjehgf",
+   "content": "Yeah, we lost three. It wasn't layoffs — it was attrition, people moving on. Two of them were dealers who got offers down in San Jose, and one was a security guy who went back to school. I can't give you their names, that's not my place. But I'll tell you this: nobody who stayed got a raise, and nobody got a cut either. Hours are the same, pay's the same. The floor's just a little thinner now, so we're all covering a bit more. The casino's not hurting — it's just not growing. And that's the thing about this town right now: the places around us in Baylight and Jack London are adding a job here and there, and we're the ones giving one up. I don't know what that says about who gains from the casino, but I know what it feels like to walk the floor with three fewer familiar faces."
+  }
+ ],
+ "readError": null
+}

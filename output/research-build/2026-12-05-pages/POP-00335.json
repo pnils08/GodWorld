@@ -1,0 +1,41 @@
+{
+ "popid": "POP-00335",
+ "name": "Imie Calero",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Civil Rights Attorney",
+  "Neighborhood": "Downtown",
+  "OrginCity": "",
+  "BirthYear": "1982",
+  "ageAt2042": 60,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "4",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "SELF_EMPLOYED",
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 16 entries | ? → ? | Dominant:Neighborhood,Personal,Daily | Archetype:Striver | Mods:driven,family-minded,a real fan | AsOf:c117]\nY3C7 — [Civic Perception] braced for the sound of pile drivers and realized they had already started tuning it out\nY3C8 — [Background-Outabout-Up-S] took a casual walk through their area\nY3C8 — [Micro-Event-Composure-Down-S] noticed the calendar squares all look alike lately, and couldn't decide if that's peace\nY3C8 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit\nY3C8 — [Civic Perception-Composure-Down-S] recognized the OARI van idling outside the corner store and knew better than to ask who they were waiting for\nY3C9 — [Daily-Warmth-Up-S] found a forgotten photograph tucked in a book and sat with it a while\nY3C9 — [Neighborhood-Outabout-Up-S] caught themselves bragging a little about the neighborhood lately\nY3C9 — [Background-Composure-Down-S] couldn't sleep for the wind rattling the window frame\nY3C9 — [Civic Perception-Openness-Up-S] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence\nY3C10 — [Neighborhood-Composure-Down-S] noticed a familiar face missing from the morning routine\nY3C10 — [Work] drank the free cold brew in the company kitchen and felt completely disconnected from the neighborhood outside near a bench outside the courthouse\nY3C11 — [Daily-Outabout-Up-S] felt energy from seasonal change\nY3C11 — [Bond] Rosario Medina became a real friend, not just a colleague\nY3C12 — [PrevEvening-Outabout-Up-S] a DJ spins records at a crowded bar near Broadway, the bassline thumping through the foggy night\nY3C12 — [Neighborhood-Sociability-Up-S] a flyer for a seniors lunch program flutters on a community bulletin board\nY3C12 — [Undocked-Audience] argued at the bar that Luis Taz only leads because nobody has flown a real contract yet\nY3C13 — [Neighborhood-Composure-Down-S] ran the numbers on staying put another year\nY3C13 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit\nY3C13 — [Neighborhood-Outabout-Up-S] stepped over a puddle reflecting the Tribune Tower neon and thought about taking a picture\nY3C13 — [PrevEvening-Outabout-Up-S] wandered through the late-night market stalls, clutching a paper cup of hot tea near a civic plaza\nY3C14 — [Neighborhood-Sociability-Up-M] met Carlos Presti for coffee at Miso Metro and lost track of the hour\nY3C14 — [Civic Perception-Openness-Down-S] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C14 — [Daily-Warmth-Up-S] organized the clothing drive donations and recognized a coat they had donated two years ago\nY3C14 — [Personal-Drive-Down-S] watched the chance to speak up pass and felt relief\nY3C14 — [Neighborhood-Sociability-Up-M] sat on Rosario Medina's steps until the streetlights came on\nY3C14 — [Daily-Family-Up-M] stood at the fence with Rosario Medina for a Saturday game at Fruitvale Summer Speed Series\nY3C14 — [Casino-Win-M] the window paid — the week changed color"
+ },
+ "page": [
+  {
+   "createdAt": "2026-09-30T18:15:48.564Z",
+   "type": "reflection",
+   "customId": "cp-POP-00335-c109-PRESS",
+   "content": "I've lived in Downtown for a while now, and I have to say, I've felt a sense of disinvestment in our community. As someone who's worked on civil rights issues, it's frustrating to see the lack of initiatives that directly benefit the people who live and work here. I've seen the streets hum with energy, but it's not always the kind that makes me feel like we're moving forward. There's a new face at our church, Telegraph Presbyterian Fellowship, and that's a reminder that there are still people who care about this community, but I worry about the pressure that's on us, the feeling that we're in demand but not always valued."
+  },
+  {
+   "createdAt": "2026-10-22T18:15:51.114Z",
+   "type": "reflection",
+   "customId": "cp-POP-00335-c112-PRESS",
+   "content": "I've seen Telegraph Presbyterian Fellowship hosting events in our neighborhood, like a choir performance that drew a small crowd. It's great to see community activities happening around here."
+  }
+ ],
+ "readError": null
+}

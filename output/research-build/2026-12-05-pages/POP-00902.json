@@ -1,0 +1,35 @@
+{
+ "popid": "POP-00902",
+ "name": "Yesenia Desai",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Security Guard",
+  "Neighborhood": "Jack London",
+  "OrginCity": "Oakland",
+  "BirthYear": "2011",
+  "ageAt2042": 31,
+  "Gender": "female",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "2",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00017",
+  "employerName": "City of Oakland",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 12 entries | ? → ? | Dominant:Money,Neighborhood,Civic Perception | Archetype:Drifter | AsOf:c116]\nY3C2 — [Daily] kept running into Xavier Garcia this week — the neighborhood kind of coincidence\nY3C2 — [Personal] saw a stranger laugh at their phone and invented the joke all the way home\nY3C3 — [Money] a windfall landed — $11500, banked\nY3C4 — [Sports] told the story of their first A's game again, and nobody minded\nY3C4 — [Daily] priced out the bigger apartment and decided to wait another year\nY3C4 — [Sports] wore the cap to work and got three nods before the first coffee near a late-night counter\nY3C4 — [Daily] set up automatic transfers to the savings account and felt briefly like an adult\nY3C6 — [Personal] felt quietly proud of how they handled something small\nY3C7 — [Neighborhood] walked through the alleyways behind Telegraph to avoid the weekend crowd\nY3C8 — [Neighborhood-Openness-Up-S] walked the perimeter of the Coliseum District Development and tried to picture what it would look like in five years\nY3C8 — [Personal-Composure-Up-S] found a quiet minute at a late-night counter and a sense of anticipation hangs in the air\nY3C8 — [PrevEvening-Composure-Down-S] noticed neighbors being more watchful today\nY3C9 — [Friction] noticed the corner had a different crowd after dark\nY3C9 — [Civic Perception-Sociability-Up-S] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C10 — [PrevEvening-Composure-Down-S] noticed neighbors being more watchful today\nY3C10 — [Neighborhood-Composure-Down-S] ran the numbers on staying put another year\nY3C11 — [Work] walked the perimeter of the Baylight site at 3 AM and checked the locks on the heavy equipment near the waterfront\nY3C11 — [Personal-Openness-Up-S] saw a stranger laugh at their phone and invented the joke all the way home\nY3C12 — [Daily-Family-Up-S] sat in the bleachers at the recreation center and watched their kid strike out looking\nY3C12 — [Sports-Fandom-Up-S] memorized the starting rotation for the Oaks and tested themselves on the BART ride home\nY3C13 — [PrevEvening-Outabout-Up-S] left the playoff watch party with hoarse vocals and sticky shoes\nY3C13 — [Neighborhood-Outabout-Up-S] noticed the new streetlights went in before anyone had to ask\nY3C13 — [Media-Warmth-Up-S] saved the Tribune clipping with their neighborhood in it — the good one\nY3C13 — [Personal-Sociability-Up-S] caught a stranger humming their song and felt briefly, wrongly, known\nY3C14 — [Neighborhood-Outabout-Down-S] griped about Jack London over dinner"
+ },
+ "page": [
+  {
+   "createdAt": "2026-11-19T13:30:36.807Z",
+   "type": "reflection",
+   "customId": "cp-POP-00902-c116-morning-thu",
+   "content": "The coffee cart on Webster was already out, but the guy running it had his paper cup balanced wrong—the lid wasn't snapped all the way, and he didn't notice. I almost said something, but then I thought, let him find out. That's the kind of morning it is. Also saw a seagull standing on one leg on the fence by the Baylight site, like it was waiting for the shift change. Nobody else clocks that stuff. I clock it."
+  }
+ ],
+ "readError": null
+}

@@ -1,0 +1,47 @@
+{
+ "popid": "POP-00337",
+ "name": "Iris Baron",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Emergency Management Coordinator",
+  "Neighborhood": "Downtown",
+  "OrginCity": "",
+  "BirthYear": "2002",
+  "ageAt2042": 40,
+  "Gender": "female",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "2",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00034",
+  "employerName": "Oakland Housing Authority",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 10 entries | ? → ? | Dominant:Personal,Neighborhood,Compressed | Archetype:Striver | Mods:driven,curious,family-minded,a real fan | AsOf:c116]\nY3C2 — [Media] read the Tribune's front page twice — once for the news, once to see who was in it\nY3C2 — [Civic Perception] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C2 — [Neighborhood] grabbed coffee from the cart outside Kaiser Permanente Oakland before the morning rush hit\nY3C3 — [Daily] checked on each other by text until the crisis_response passed near a civic plaza\nY3C3 — [Neighborhood] navigated the stroller traffic on College Avenue and silently judged the parking jobs\nY3C5 — [Background] couldn't sleep for the wind rattling the window frame\nY3C5 — [TrustGuarded] had it out with Marcus Hollowell, and it did not settle\nY3C5 — [Casino] the window paid — the week changed color\nY3C6 — [Neighborhood] caught themselves bragging a little about the neighborhood lately\nY3C7 — [PrevEvening] still feeling the energy from last night's city buzz\nY3C7 — [Lifestyle] read about something unfamiliar and kept pulling the thread near a busy plaza\nY3C8 — [Neighborhood-Outabout-Up-S] navigated Downtown's busy streets\nY3C8 — [Undocked-Audience] the kids could say Briar Soto before they could say the mayor's name near a public office lobby\nY3C8 — [Neighborhood-Outabout-Up-S] walked the Mandela Parkway median under the trees and took the long way home\nY3C10 — [Daily-Integrity-Up-S] showed up to set up the chairs in the fellowship hall because if they didn't do it, no one would\nY3C11 — [Neighborhood-Outabout-Up-S] felt a lift at Midnight Bistro after the win\nY3C12 — [Civic Perception-Openness-Up-S] attended a community feedback session for the Fruitvale Transit Hub Phase II and actually felt heard\nY3C12 — [Personal-Openness-Up-S] saw a stranger laugh at their phone and invented the joke all the way home\nY3C12 — [Bond] Ally Scott became a real friend, not just a colleague\nY3C12 — [TrustGuarded] had it out with Marcus Hollowell, and it did not settle\nY3C13 — [Strain] could not switch off, even at the table\nY3C13 — [PrevEvening-Outabout-Down-S] adjusted today's plans after last night's gridlock\nY3C13 — [Neighborhood-Outabout-Up-S] noticed the new streetlights went in before anyone had to ask\nY3C13 — [Media-Warmth-Down-S] found their neighborhood in the Tribune again and resented, a little, who got quoted\nY3C14 — [Daily-Drive-Up-M] stayed after school with Carlos Presti to finish the project due in the morning\nY3C14 — [Neighborhood-Sociability-Up-M] met Ricky Wilton for coffee at SpeedyBurger and lost track of the hour\nY3C14 — [Personal-Integrity-Up-S] said no to something and felt the shape of who they are in it\nY3C14 — [Lifestyle-Openness-Up-S] listened to a style of music they'd always skipped, twice"
+ },
+ "page": [
+  {
+   "createdAt": "2026-08-04T02:30:19.792Z",
+   "type": "reflection",
+   "customId": "cp-POP-00337-c102-night",
+   "content": "Eric and I... it’s complicated. There’s a history there, a closeness that feels both familiar and distant now. We’ve both moved on, built lives with other people, but sometimes I catch myself wondering what might have been. I don’t dwell on it, but the thought lingers, especially on nights like this when the world feels still and quiet. We’re friends, I guess, but there’s an unspoken something that neither of us addresses."
+  },
+  {
+   "createdAt": "2026-08-25T12:30:20.899Z",
+   "type": "reflection",
+   "customId": "cp-POP-00337-c104-morning",
+   "content": "Why do I still feel it—that little hitch in my chest when I see Eric’s name in the news? It’s not like I want anything to change. My life is full, my family’s good. But damn if that old ghost doesn’t whisper sometimes, especially on quiet mornings like this. Maybe it’s just fatigue, or the way the light hits the kitchen counter the same way it did back then. Stupid, really. I should let it go."
+  },
+  {
+   "createdAt": "2026-10-04T22:00:55.897Z",
+   "type": "reflection",
+   "customId": "cp-POP-00337-c109-CONVO",
+   "content": "\"Hey Ricky! Yeah, still dealing with that radiator—it’s like having a percussionist living in my walls. Honestly, I’ve been too busy chasing the kids around and juggling work to give it much thought. How’s life treating you?\"\n\"Oh, they’re relentless—never a dull moment. Mason’s obsessed with baseball now, thanks to Eric Taveras’s highlight reels. And Lily? She’s got this knack for climbing *everything*. Honestly, I’m exhausted just keeping up with them.\" *I laugh, shaking my head.* \"But yeah, they’re growing way too fast.\"\n\"Caught it—Ellis was on fire. It’s been wild watching this team come together after all the ups and downs. And yeah, Mason’s already begging me to sign him up for little league. Kinda bittersweet, you know? Watching him step into that world while I’m still trying to figure out how to balance it all.\" *I sigh, but smile.* \"It’s a good chaos, though.\""
+  }
+ ],
+ "readError": null
+}

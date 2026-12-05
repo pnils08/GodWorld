@@ -1,0 +1,47 @@
+{
+ "popid": "POP-00128",
+ "name": "Kris Bubic",
+ "tier": "2",
+ "status": "Retired",
+ "row": {
+  "RoleType": "Retired former As / Bubic Burgers",
+  "Neighborhood": "Lake Merritt",
+  "OrginCity": "Oakland",
+  "BirthYear": "1999",
+  "ageAt2042": 43,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "4",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00104",
+  "employerName": "Bubic Burgers",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 7 entries | ? → ? | Dominant:Civic Perception,Compressed,Holiday | Archetype:Connector | Mods:outgoing,family-minded | AsOf:c115]\nY3C2 — [Daily] coped with the colder winter evening\nY3C3 — [Civic Perception] took the long way home just to check the Baylight fence line's progress\nY3C3 — [Civic Perception] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence\nY3C3 — [PrevEvening] stayed cautious after hearing last night felt tense\nY3C3 — [PrevEvening] overheard someone saw Derek Obi at Golden Lotus Market in Chinatown last night\nY3C4 — [Personal] realized they're becoming more like an older relative — and didn't mind\nY3C4 — [Neighborhood] waited thirty minutes for a table at a brunch spot because the out-of-town friends insisted on it\nY3C5 — [PostCareer] read the whole paper front to back with coffee going cold beside it\nY3C5 — [Daily] the whole household traded theories over dinner about the community_program near a student cafe\nY3C5 — [Background] lent a neighbor a tool and got a story back with it\nY3C6 — [PostCareer] appreciating the neighborhood's character\nY3C6 — [Micro-Event] realized the same seven meals had rotated for a month, and shrugged\nY3C6 — [Daily] split the last of the coffee and the morning's plans with their partner\nY3C6 — [Media] saved the Tribune clipping with their neighborhood in it — the good one\nY3C7 — [Neighborhood] cut through the campus on an errand\nY3C7 — [LifeEvent-Home-Down-S] A friend in West Oakland who bought last year said the first year is the hardest, and did not smile.\nY3C8 — [Media] read the Tribune's front page twice — once for the news, once to see who was in it\nY3C9 — [Neighborhood-Outabout-Up-S] navigated the stroller traffic on College Avenue and silently judged the parking jobs\nY3C10 — [Civic Perception-Composure-Up-S] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C11 — [Neighborhood-Sociability-Up-S] a flyer for a seniors lunch program flutters on a community bulletin board\nY3C12 — [Neighborhood-Sociability-Up-S] talked with a stranger long enough to learn a name near a campus quad\nY3C12 — [Sports-Fandom-Up-S] bought a new A's jersey and let the week's noise settle\nY3C12 — [Neighborhood-Outabout-Up-S] felt quietly lucky to call West Oakland home\nY3C13 — [Personal-Composure-Down-S] overheard a goodbye at the corner that sounded permanent, and carried it a block\nY3C13 — [Relocation-Drive-Up-M] moved from West Oakland to Lake Merritt — moving up from West Oakland\nY3C14 — [Neighborhood-Composure-Up-S] dodged the running groups circling the lake and found a quiet bench near the pergola\nY3C14 — [Sports-Loss] argued with a stranger about the Oaks bench depth and ended up buying them a beer\nY3C14 — [Daily-Composure-Up-S] closed their eyes during the choir solo and actually felt the tension leave their shoulders"
+ },
+ "page": [
+  {
+   "createdAt": "2026-11-24T19:17:12.076Z",
+   "type": "reflection",
+   "customId": "cp-POP-00128-c117-PRESS-tue-ebccpm",
+   "content": "I moved to Lake Merritt because I wanted a change of scenery and a bit more space, and I'm taking the memories of my time in West Oakland with me, especially the community and the A's games."
+  },
+  {
+   "createdAt": "2026-11-26T19:18:24.472Z",
+   "type": "reflection",
+   "customId": "cp-POP-00128-c117-PRESS-thu-bbnjog",
+   "content": "*He lets the question sit for a second, turning his coffee cup slightly on the table. The lake's out there, flat and bright, but his eyes are on the steam.* I'm carrying the sound of the BART at night, rumbling through the platform when the crowd's gone. I'm carrying the smell of the grill at the old spot on Market, and the way my kids learned to ride their bikes in that parking lot behind the building — cracked asphalt, but it was ours. I'm carrying the neighbors who'd call me \"Bubic\" like we'd known each other forty years, not four. That's the thing about West Oakland — it doesn't let you leave clean. It stays in your hands. What I'm leaving behind? The noise in my head about the A's leaving. The worry that I wasn't doing enough for the place that gave me everything. The version of me that thought a zip code defined how much I belonged. I don't need that anymore. Lake Merritt's got its own light, and I'm learning it. But I'll always be a West Oakland guy who happens to live by the water now."
+  },
+  {
+   "createdAt": "2026-11-27T19:17:33.662Z",
+   "type": "reflection",
+   "customId": "cp-POP-00128-c117-PRESS-fri-hnoknf",
+   "content": "*He lets the question sit for a second, turning his coffee cup slightly on the table. The lake's out there, flat and bright, but his eyes are on the steam.*\n\nI'm carrying the sound of the BART at night, rumbling through the platform when the crowd's gone. I'm carrying the smell of the grill at the old spot on Market, and the way the light came through the chain-link at the Coliseum during a day game. That goodbye at the corner — it wasn't mine to keep, but I kept it anyway. Two people, older, one of them getting into a car with out-of-state plates. \"I'll call you when I get there,\" she said. And he said, \"You better.\" It wasn't dramatic. But something in the way he didn't watch the car pull away — he just turned and walked back inside — that told me it was a real one. Last one. I carried that down the block, and I still don't know what to do with it.\n\n*He looks up, out toward the water.*\n\nThe lake — I'm still figuring it out. It's quieter than West Oakland. Cleaner, sure. But it asks you a question every morning when you step outside: *who are you now?* And I don't always have an answer. But the water doesn't push. It just sits there, letting you walk around it until you decide."
+  }
+ ],
+ "readError": null
+}

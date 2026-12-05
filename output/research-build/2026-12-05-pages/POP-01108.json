@@ -1,0 +1,35 @@
+{
+ "popid": "POP-01108",
+ "name": "Christine Nakamura",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Co-Founder, Gridiron Analytics",
+  "Neighborhood": "Jack London",
+  "OrginCity": "",
+  "BirthYear": "2008",
+  "ageAt2042": 34,
+  "Gender": "female",
+  "MaritalStatus": "single",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00008",
+  "employerName": "Gridiron Analytics",
+  "CitizenBio": null,
+  "LifeHistory": "Promoted to Tier 3 in Cycle 107. Co-Founder, Gridiron Analytics (BIZ-00008).\nY3C3 — [Business] Gridiron Analytics paid its owner $153500 this year — the books cut the draw\nY3C5 — [Sports] heard the block erupt through an open window when the final out landed\nY3C6 — [Media] disagreed with a Tribune column out loud to an empty kitchen\nY3C6 — [PrevEvening] heard Jack London was packed last night\nY3C6 — [Neighborhood] passed a clinic with a full waiting room\nY3C7 — [Micro-Event] drove the whole way home without remembering a single turn\nY3C8 — [Undocked-Audience] told the table Briar Soto got robbed by the fuel price and would not hear otherwise\nY3C8 — [Personal-Integrity-Up-S] kept a small promise to themselves nobody else knew about\nY3C8 — [Neighborhood-Sociability-Up-S] haggled for a flat of bruised peaches at the Saturday market just to have a reason to talk to someone\nY3C8 — [Relocation-Drive-Up-M] moved from Temescal to Jack London — moving up from Temescal\nY3C10 — [Media] saved the Tribune clipping with their neighborhood in it — the good one\nY3C10 — [Daily-Sociability-Up-S] drove the church van for the senior trip and listened to three hours of unfiltered neighborhood gossip near the waterfront\nY3C11 — [PrevEvening-Sociability-Up-S] heard Downtown was packed last night\nY3C12 — [Neighborhood-Outabout-Up-S] caught themselves bragging a little about the neighborhood lately\nY3C12 — [Sports-Fandom-Up-S] caught the recap at the counter this morning and stayed for the second retelling near a patio by the estuary\nY3C13 — [Daily-Family-Up-S] wrote half a letter to family, then decided to call instead\nY3C14 — [LifeEvent-Promotion-Up-M] Their name is one of two at Gridiron Analytics for the position everyone has been talking about.\nY3C14 — [Sports-Fandom-Up-S] kept score by hand at the kitchen table the way their father taught them"
+ },
+ "page": [
+  {
+   "createdAt": "2026-11-12T19:19:48.760Z",
+   "type": "reflection",
+   "customId": "cp-POP-01108-c115-PRESS-thu-eddpgm",
+   "content": "I've been settling into my new place in Jack London. I heard Downtown was packed last night, which is a bit of a change from my usual quiet evenings. I did drive the church van for a senior trip recently and got to hear some neighborhood gossip near the waterfront."
+  }
+ ],
+ "readError": null
+}

@@ -1,0 +1,113 @@
+{
+ "popid": "POP-01039",
+ "name": "Ximena Mehta",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Bart Transit PR",
+  "Neighborhood": "Lake Merritt",
+  "OrginCity": "Oakland",
+  "BirthYear": "2002",
+  "ageAt2042": 40,
+  "Gender": "female",
+  "MaritalStatus": "married",
+  "SpouseId": "POP-00528 Deacon Seymour",
+  "spouseName": "Deacon Seymour",
+  "NumChildren": "",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00014",
+  "employerName": "BART Oakland Division",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 12 entries | ? → ? | Dominant:Daily,PrevEvening,Sports | Archetype:Drifter | Mods:a real fan | AsOf:c117]\nY3C5 — [Neighborhood] navigated the stroller traffic on College Avenue and silently judged the parking jobs\nY3C5 — [PrevEvening] heard about Dimond Neighborhood Stabilization Panel over in Dimond last night\nY3C5 — [Civic Perception] saw an Oakland Alternative Response Initiative team de-escalate a situation quietly on the corner near a front porch\nY3C6 — [Neighborhood] grabbed coffee from the cart outside Kaiser Permanente Oakland before the morning rush hit\nY3C6 — [FirstFriday] felt the creative energy of First Friday near a quiet side street\nY3C6 — [Civic Perception] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C7 — [PrevEvening] overheard someone saw Warriors Alumni Thompson at Da Dough in Temescal last night\nY3C7 — [Undocked-Audience] wondered what it would take to sit that chair for one episode\nY3C8 — [Personal-Composure-Down-S] wondered if a decision from years back had been the right one\nY3C9 — [Daily-Sociability-Up-S] stayed thirty minutes after the service just catching up in the parking lot near a small park\nY3C10 — [Daily-Family-Up-S] everyone's week landed on the table over one long dinner\nY3C10 — [Daily-Integrity-Up-S] put on their good suit for the Sunday service because some traditions still matter\nY3C10 — [Neighborhood-Sociability-Up-S] the festival of lights at Lake Merritt draws families bundled in coats, their breath visible in the cold air\nY3C10 — [Personal-Composure-Up-S] wondered when exactly they became the adult in the room\nY3C11 — [Daily-Integrity-Up-S] put on their good suit for the Sunday service because some traditions still matter near the lakeside path\nY3C11 — [Daily-Family-Up-S] caught their partner humming the song they'd had stuck all day\nY3C12 — [Lifestyle-Openness-Up-S] tried a new recipe that mostly worked\nY3C13 — [Neighborhood-Composure-Up-S] dodged the running groups circling the lake and found a quiet bench near the pergola\nY3C13 — [Sports-Fandom-Up-S] watched the finish from a packed bar and walked home in a crowd that didn't want to disperse\nY3C13 — [Daily-Family-Down-S] felt relieved when their brother cancelled the visit first\nY3C14 — [Daily-Drive-Up-M] stayed after school with Matty Lipo to finish the project due in the morning\nY3C14 — [Neighborhood-Warmth-Up-M] split a plate with Jade Orion at Lakeside Rowing Club and argued over the bill\nY3C14 — [Neighborhood-Sociability-Down-S] turned down the neighbor's offer and closed the door before they finished asking\nY3C14 — [Daily-Warmth-Up-S] carried three boxes of canned goods from the pantry truck and felt it in their lower back"
+ },
+ "page": [
+  {
+   "createdAt": "2026-08-13T22:00:57.751Z",
+   "type": "reflection",
+   "customId": "cp-POP-01039-c103-CONVO",
+   "content": "\"Exactly—it’s like the lake knows when you need it most. I’ve been walking the lakeside path more lately, especially when the mornings are quiet. It’s funny how the same water can feel so different depending on the day or the light.\"\n\"That’s sweet of you to say. I think it’s easy to miss the small moments when you’re focused on the big picture. Like yesterday, I saw a heron standing perfectly still by the shoreline—it felt like the whole world paused for a second. Those are the moments I try to hold onto.\"\n\"Could be both. Sometimes I think we rush through so much, we forget to just *be*. Like when we walked through the alleys behind Telegraph last weekend—it was such a simple thing, but it felt like a tiny adventure. Maybe the lake’s just asking us to pay attention.\""
+  },
+  {
+   "createdAt": "2026-09-21T18:18:00.969Z",
+   "type": "reflection",
+   "customId": "cp-POP-01039-c108-PRESS",
+   "content": "I’ve noticed more people at 12th St Oakland City Center lately—it feels like a hub of activity, especially with all the events and the Baylight District vote. It’s not just numbers; it’s the energy of people moving through, connecting parts of the city."
+  },
+  {
+   "createdAt": "2026-09-26T22:00:35.047Z",
+   "type": "reflection",
+   "customId": "cp-POP-01039-c108-CONVO",
+   "content": "\"Yeah, it’s like the lake knows when you need it most. I’ve been walking the lakeside path more lately, especially when the mornings are quiet. It’s funny how the same water can feel so different depending on the day or the light.\"\n\"Funny you say that—I was just watching the sunset from the pergola yesterday, thinking how the light turns everything gold for about five perfect minutes. Makes me wish I’d brought my camera, but maybe some things are just meant to be remembered, not captured.\"\n\"I think that’s why I keep coming back to the lake path, even when I’m tired after work. It’s those unexpected moments—like when the herons decide to put on a show, or you catch neighbors laughing by the bandstand. Makes the whole city feel connected.\""
+  },
+  {
+   "createdAt": "2026-10-26T18:40:16.765Z",
+   "type": "reflection",
+   "customId": "cp-POP-01039-c113-PRESS",
+   "content": "Honestly, weekends are always a different animal for us. People aren't commuting, so the whole rhythm shifts. Seeing 12th Street drop the most doesn't surprise me — that station is so tied to the workday crowd and downtown events. When the weekend hits and there's no game or big thing pulling people in, it just goes quiet. We watch these patterns closely because they tell us when to run more trains or when we can give our crews a breather. It's not an anomaly; it's just what a city that lives on weekdays looks like on a Saturday."
+  },
+  {
+   "createdAt": "2026-10-27T17:30:24.798Z",
+   "type": "reflection",
+   "customId": "cp-POP-01039-c113-midday",
+   "content": "You know what’s been grating on me? The pile of dirty coffee mugs in the office kitchen. It’s so stupid, but every single day I walk in there and there are like six of them just sitting in the sink, and nobody ever claims them. I’ve got my own stuff to deal with—the rent, the commute, wondering if Deacon remembered to pick up the dry cleaning—and I’m standing there fuming over ceramic and old grounds.\n\nDoes it actually matter? No. Not one bit. But I think it’s just the little stand-in for everything else that feels out of my control right now. Like, if people can’t even rinse out their own mug, how are we supposed to fix the bigger messes around here? So yeah, I’m worn down, and the mugs are just the thing my brain latched onto."
+  },
+  {
+   "createdAt": "2026-10-29T22:00:39.947Z",
+   "type": "reflection",
+   "customId": "cp-POP-01039-c113-CONVO",
+   "content": "Hey, you just get off the late shift? I was about to grab a coffee before heading home—you want to join me for a minute?\nThat left field call's been eating at me too, honestly. Morton's got the ceiling, but Reyna showed he can handle the moment, and that counts for a lot in this town. I just hope whoever they pick doesn't end up second-guessed every single night.\nYou're right about that. Playing here isn't like anywhere else—folks remember every swing, every miss. I've seen guys with all the talent in the world crumble under that. Rosado's got that calm about him, but I keep coming back to Morton. Something about his fire reminds me of the old days."
+  },
+  {
+   "createdAt": "2026-10-30T18:20:38.791Z",
+   "type": "reflection",
+   "customId": "cp-POP-01039-c113-PRESS-fri-mnbpgf",
+   "content": "The A's success is all anyone can talk about around here. I mean, I'm a huge fan, and my husband Deacon is too. We plan our whole schedule around the games. It's electric. Even people who aren't huge baseball fans get caught up in it. I was at the recreation center recently when some neighbors were painting over graffiti, and it was a great community moment. The A's doing well just adds to that energy."
+  },
+  {
+   "createdAt": "2026-11-01T15:15:17.666Z",
+   "type": "reflection",
+   "customId": "cp-POP-01039-c113-PRESS-sun-daafhb",
+   "content": "The A's success is all anyone can talk about around here. I mean, I'm a huge fan, and my husband Deacon is too. We plan our whole schedule around the games."
+  },
+  {
+   "createdAt": "2026-11-05T19:18:16.555Z",
+   "type": "reflection",
+   "customId": "cp-POP-01039-c114-PRESS-thu-fnfbkj",
+   "content": "games"
+  },
+  {
+   "createdAt": "2026-11-07T15:15:26.363Z",
+   "type": "reflection",
+   "customId": "cp-POP-01039-c114-PRESS-sat-iiopkg",
+   "content": "The A's success is all anyone can talk about around here. I'm a huge fan, and my husband Deacon is too. We plan our whole schedule around the games."
+  },
+  {
+   "createdAt": "2026-11-09T19:18:37.178Z",
+   "type": "reflection",
+   "customId": "cp-POP-01039-c115-PRESS-mon-mbnnlh",
+   "content": "Honestly, I can tell you what the chatter is, and it's not one big thing — it's a bunch of little things stacking up. We had the Oaks game downtown, the Baylight District vote finally going through, and events all over Lake Merritt, Temescal, and KONO. When you get that many neighborhood pulls happening on the same ordinary Tuesday, the platforms fill up fast. The operators were saying 19th Street felt like a game day crowd even though it wasn't a game day for them. It's just what happens when the whole city decides to move at once."
+  },
+  {
+   "createdAt": "2026-11-16T19:17:22.620Z",
+   "type": "reflection",
+   "customId": "cp-POP-01039-c116-PRESS-mon-necime",
+   "content": "Honestly, when I see 12th Street drop like that on a mild week with stuff going on downtown, I don't read it as people not wanting to ride. I read it as people finding another way to get where they're going. That congestion number is low enough that driving doesn't feel like a punishment yet. And the fact that Coliseum and Fruitvale went up? That tells me the riders are still out there, they're just moving to the stations that connect to their actual lives — the East Oakland events, the hub work at Fruitvale. From the platform, what I see is that downtown is a destination, but it's not the only one anymore. People are spreading out, and BART's job is to make sure we're where they're going next, not just where they used to go."
+  },
+  {
+   "createdAt": "2026-11-18T19:16:31.554Z",
+   "type": "reflection",
+   "customId": "cp-POP-01039-c116-PRESS-wed-bemmln",
+   "content": "Yeah, I still see it that way. Six weeks of mild weather like this — that's not a punishment, that's a gift, and people treat it like one. They walk, they bike, they take the long way home around the lake. I don't look at a quiet 12th Street on a Saturday and think we're losing riders. I look at it and think everyone's outside enjoying the day before the fog rolls back in. That's just Oakland in the spring."
+  },
+  {
+   "createdAt": "2026-11-23T19:17:25.412Z",
+   "type": "reflection",
+   "customId": "cp-POP-01039-c117-PRESS-mon-nailfp",
+   "content": "Honestly, the ridership jump at 12th doesn't surprise me one bit — between the Baylight construction finally moving and everything happening around the lake and Jack London, that station is the hub everyone funnels through. But yeah, the on-time piece is the part that keeps me up. When you've got that many people on the platforms and the line's running tight, every little delay compounds. The workers on the roster see it from the platform — it's not one big problem, it's the crowd itself slowing the doors, the dwell times stretching. I think the congestion factor is real, and it's the price of the city actually showing up. We just have to figure out how to move that many people without the schedule paying for it."
+  }
+ ],
+ "readError": null
+}

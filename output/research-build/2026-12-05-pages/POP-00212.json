@@ -1,0 +1,77 @@
+{
+ "popid": "POP-00212",
+ "name": "Jessie Hess",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Barista",
+  "Neighborhood": "Downtown",
+  "OrginCity": "",
+  "BirthYear": "1977",
+  "ageAt2042": 65,
+  "Gender": "male",
+  "MaritalStatus": "divorced",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "1",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00176",
+  "employerName": "Park Boulevard Cafe",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 21 entries | ? → ? | Dominant:Neighborhood,Daily,Sports | Archetype:Connector | Mods:driven,magnetic,curious,steady,devoted to family,a real fan | AsOf:c115]\nY3C7 — [Civic Perception] braced for the sound of pile drivers and realized they had already started tuning it out\nY3C7 — [Daily] carried three boxes of canned goods from the pantry truck and felt it in their lower back near City Hall steps\nY3C7 — [PrevEvening] heard about Piedmont Ave Winter Walk over in Piedmont Ave last night\nY3C7 — [Neighborhood] heard the steady thump of a bassline from three cars down at the stoplight and nodded along\nY3C8 — [Sports-Win] wore the cap all week\nY3C8 — [Neighborhood-Composure-Up-S] dodged the running groups circling the lake and found a quiet bench near the pergola near a bench outside the courthouse\nY3C8 — [Neighborhood-Outabout-Up-S] noticed the new streetlights went in before anyone had to ask\nY3C9 — [Sports-Win] wore the cap all week\nY3C9 — [Civic Perception-Openness-Up-S] attended a community feedback session for the Fruitvale Transit Hub Phase II and actually felt heard\nY3C9 — [Undocked-Audience] got into it over whether Iris Pham froze or just refused to take the cheap shot\nY3C9 — [Neighborhood-Sociability-Up-S] a flyer for a seniors lunch program flutters on a community bulletin board\nY3C9 — [TrustGuarded] had it out with Timmie Hall, and it did not settle\nY3C10 — [Sports-Win] checked the scores twice a day all week, happy every time\nY3C10 — [Background-Composure-Up-S] unpacked a box that had stayed sealed since the last move\nY3C10 — [Neighborhood-Outabout-Up-S] felt a lift at Midnight Bistro after the win\nY3C10 — [Civic Perception-Sociability-Up-S] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C11 — [Neighborhood-Outabout-Up-S] navigated Downtown's busy streets\nY3C11 — [Sports-Win] argued the team's case at work and won\nY3C11 — [PrevEvening-Outabout-Up-S] joined the crowd at Downtown Plaza Noon Music Session last night\nY3C11 — [Personal-Drive-Down-S] watched someone repair a fence for an hour and wondered when they last finished anything\nY3C12 — [Household] wrangled the kids through the bedtime routine\nY3C12 — [Neighborhood-Outabout-Up-S] Downtown is thriving, with events drawing crowds and new faces adding to the vibrant mix of the neighborhood. near City Hall steps\nY3C13 — [Sports-Win] argued the team's case at work and won\nY3C13 — [Friction] heard the rent talk on the block turn sharp\nY3C13 — [Civic Perception-Sociability-Down-S] saw the sign-up sheet for the recreation center clean-up and walked past it a second time\nY3C13 — [Daily-Family-Up-S] played a relative's voicemail twice before saving it again\nY3C14 — [Sports-Loss] turned the game off early and stewed about it\nY3C14 — [PrevEvening-Outabout-Up-S] lined up at the night market stall that always runs out of skewers by 10pm\nY3C14 — [Neighborhood-Composure-Down-M] saw Timmie Hall across the room and stayed on their own side of it\nY3C14 — [Daily-Drive-Up-M] stayed after school with Xavier Davis to finish the project due in the morning"
+ },
+ "page": [
+  {
+   "createdAt": "2026-08-13T23:17:16.608Z",
+   "type": "reflection",
+   "customId": "cp-POP-00212-c103-PRESS",
+   "content": "I'm not sure what to make of this Pablo Almanzar guy throwing a no-hitter, it feels like something's off, like we're all just supposed to be excited without questioning it. I think the Tribune should ask what's really going on behind the scenes.\n\n---\n\nI'm not sure what to make of this Pablo Almanzar guy throwing a no-hitter, it feels like something's off, like we're all just supposed to be excited without really thinking about it. I think the Tribune should ask what's behind all the hype, you know, get to the bottom of it.\n\n---\n\nA no-hitter in a debut? That's wild—but the A's are already killing it this season. Feels almost too perfect. Shouldn't the Tribune ask how much of this is the kid's raw talent versus the team's momentum carrying him?\n\n---\n\nI'm not sure what to make of this Pablo Almanzar guy throwing a no-hitter, it feels like something's off, like it's too good to be true or something. I think the Tribune should ask if this is really what the city needs right now, all this hype around one game.\n\n---\n\nA no-hitter in a debut? That's wild—I've been serving coffee to A's fans for years and never heard of that happening before. The Tribune should ask how many pitches he threw—something feels too perfect about this.\n\n---\n\nI feel like the A's player-feature trend is off because it seems too focused on individual players, what I'd like to know is how the team's overall strategy is going to change with this new focus"
+  },
+  {
+   "createdAt": "2026-08-28T18:21:29.306Z",
+   "type": "reflection",
+   "customId": "cp-POP-00212-c104-PRESS",
+   "content": "I've seen a lot of excitement around Merkin Jumper's performance and I feel like it's bringing a new energy to our city, I'm curious to see how it will all play out."
+  },
+  {
+   "createdAt": "2026-08-31T18:15:49.590Z",
+   "type": "reflection",
+   "customId": "cp-POP-00212-c105-PRESS",
+   "content": "I’ve noticed how people like Drew Lemon adapt to seasonal health concerns—it’s all about small, practical changes, like staying hydrated and keeping an eye on each other.\n\n---\n\nI've noticed that people in Downtown are really talking about the recent episode and how it's affecting our city's discussions and opinions, it's like everyone has something to say about it. As a Barista, I hear a lot of conversations and it seems like people are really passionate about what's going on. I feel like it's bringing our community together in some ways, but also creating some tension.\n\n---\n\nYou know, I heard about Drew Lemon dealing with that seasonal thing - makes you realize how we all just keep moving forward here in Downtown, adapting without much fuss. That's Oakland for you."
+  },
+  {
+   "createdAt": "2026-09-08T18:16:57.860Z",
+   "type": "reflection",
+   "customId": "cp-POP-00212-c106-PRESS",
+   "content": "I see the cops scrambling all the time down here - always in a hurry, never sticking around long enough to really fix anything. Vanessa's doing her best, but one person can't handle this whole neighborhood.\n\n---\n\nI've seen the city's opinion shift after Merkin Jumper's episode, and as a Barista in Downtown, I feel like people are more cautious now. I'm not sure what the future holds, but I'm steady and devoted to my community, and I'll keep doing my part to make Downtown a great place to live."
+  },
+  {
+   "createdAt": "2026-09-15T21:58:54.788Z",
+   "type": "reflection",
+   "customId": "cp-POP-00212-c107-PRESS",
+   "content": "I hear sirens all day Downtown, but it feels like nothing changes—same problems, same slow fixes. Meanwhile, folks in East Oakland are waiting even longer for help, and that’s just not right.\n\n---\n\nI feel like The Oaks are gearing up for a great season, I've heard they're a full go for opening night and their starting five has been announced, it's got me excited to see how they'll do.\n\n---\n\nI can feel the energy around Downtown, people are really excited about the Oaks' upcoming season, it's all anyone can talk about when they come in for their coffee."
+  },
+  {
+   "createdAt": "2026-09-21T18:20:18.578Z",
+   "type": "reflection",
+   "customId": "cp-POP-00212-c108-PRESS",
+   "content": "I've felt a shift in the city's social dynamics since Soo Loo's episode, it's like people are more on edge and cautious around each other. As a barista, I see all sorts of people come and go, and lately, it seems like everyone's a bit more guarded.\n\n---\n\nI've seen how some neighborhoods in Oakland, like Fruitvale, seem to be struggling. As someone who's lived in this city for a while, it's disheartening to see areas that need help not getting the attention they deserve. It feels like there's a lack of effort to really address the issues and make a positive change.\n\n---\n\nI feel like the game can be really tough on the players and the fans, it's like we're all in it together and when they lose, we feel it too.\n\n---\n\nI feel like the city's dynamics are always shifting, and as a barista, I get to see it up close - people from all walks of life coming together, and I love being a part of that."
+  },
+  {
+   "createdAt": "2026-10-07T18:15:46.938Z",
+   "type": "reflection",
+   "customId": "cp-POP-00212-c110-PRESS",
+   "content": "Honestly, I'm a bit disappointed after their last preseason game. I was really hyped about the Oaks' starting five and their chances this season, but losing to the Miami Heat doesn't exactly fill me with confidence. I still want to believe they can turn it around, though.\n\n---\n\nHonestly, I'm still trying to process how the Oaks did in their preseason games. I was really looking forward to seeing what they could do, but that loss to the Miami Heat was a letdown. I want to believe they can turn it around, but it's hard to shake off the feeling that it's going to be a tough season."
+  },
+  {
+   "createdAt": "2026-10-15T18:17:10.105Z",
+   "type": "reflection",
+   "customId": "cp-POP-00212-c111-PRESS",
+   "content": "Look, I'm a fan—I'm always gonna want to believe. But that loss to Miami? It stung. I was all in on that starting five, really hyped, but you can't just ignore a game like that. I'm still rooting for them, obviously, but I'm keeping my expectations a bit more grounded until they actually show me something on the court."
+  }
+ ],
+ "readError": null
+}

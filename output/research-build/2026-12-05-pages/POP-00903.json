@@ -1,0 +1,35 @@
+{
+ "popid": "POP-00903",
+ "name": "Tianna Mori",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Environmental Consultant",
+  "Neighborhood": "Downtown",
+  "OrginCity": "Oakland",
+  "BirthYear": "1986",
+  "ageAt2042": 56,
+  "Gender": "female",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "1",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "SELF_EMPLOYED",
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 8 entries | ? → ? | Dominant:Neighborhood,Money,Compressed | Archetype:Drifter | AsOf:c116]\nY3C1 — [Civic Perception] attended a community feedback session for the Fruitvale Transit Hub Phase II and actually felt heard near City Hall steps\nY3C1 — [Daily] checked the front door lock three times after everyone else was asleep near a late-night diner\nY3C1 — [Home] bought the place in Downtown — keys in hand, rent checks done\nY3C2 — [Neighborhood] walked the perimeter of the Coliseum District Development and tried to picture what it would look like in five years\nY3C3 — [Neighborhood] dodged the running groups circling the lake and found a quiet bench near the pergola near a late-night diner\nY3C3 — [Personal] re-read an old journal page and didn't recognize the handwriting mood\nY3C3 — [Work] badged into the Baylight office early and tried not to think about the protestors from last month\nY3C3 — [Neighborhood] navigated the stroller traffic on College Avenue and silently judged the parking jobs\nY3C6 — [Background] lent a neighbor a tool and got a story back with it\nY3C6 — [Personal] said the lottery is the only honest draw in the city and then refused to explain what that meant\nY3C6 — [Civic Perception] heard Vinnie Keane's name come up at the counter and found themselves taking their side\nY3C6 — [Sports] watched the ninth from a packed bar and walked home in a crowd that didn't want to disperse\nY3C7 — [Neighborhood] walked the perimeter of the Coliseum District Development and tried to picture what it would look like in five years\nY3C9 — [Neighborhood-Composure-Down-S] compared rent notes with a neighbor over the fence in Downtown\nY3C9 — [Civic Perception-Openness-Up-S] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence\nY3C9 — [Neighborhood-Openness-Up-S] walked the perimeter of the Coliseum District Development and tried to picture what it would look like in five years near a public office lobby\nY3C10 — [Neighborhood-Outabout-Up-S] Downtown is thriving, with events drawing crowds and new faces adding to the vibrant mix of the neighborhood. near a busy plaza\nY3C11 — [Civic Perception-Openness-Up-S] counted cranes on the skyline from the bus stop and got a different number than yesterday\nY3C12 — [Daily-Family-Up-S] let the phone ring twice before answering so it wouldn't seem like they'd been waiting\nY3C12 — [Neighborhood-Composure-Down-S] compared rent notes with a neighbor over the fence in Downtown\nY3C13 — [Civic Perception-Sociability-Down-S] saw the sign-up sheet for the recreation center clean-up and walked past it a second time\nY3C13 — [Background-Sociability-Down-S] heard a knock, stood still in the hallway, and waited for the footsteps to go\nY3C13 — [Lifestyle-Openness-Down-S] started reading about something unfamiliar and quit at the second paragraph\nY3C13 — [Civic Perception-Composure-Up-S] heard someone at the cafe complain about the Baylight District noise and bit their tongue\nY3C13 — [Money-Composure-Up-M] the last debt cleared — the ledger finally reads clean\nY3C14 — [Neighborhood-Outabout-Up-S] navigated Downtown's busy streets\nY3C14 — [PrevEvening-Composure-Down-S] stayed cautious after hearing last night felt tense\nY3C14 — [Neighborhood-Composure-Up-S] waited their turn at Digital Deed Registry Clinic with a folder of papers on their knee\nY3C14 — [Neighborhood-Sociability-Up-M] met Marlon Hingsley for coffee at Miso Metro and lost track of the hour"
+ },
+ "page": [
+  {
+   "createdAt": "2026-11-12T13:30:24.791Z",
+   "type": "reflection",
+   "customId": "cp-POP-00903-c115-morning-thu",
+   "content": "This morning I noticed the scaffolding on the old theater on Broadway has a new coat of primer, just on the bottom six feet. Most people would walk right past it, but I’ve been watching that building for months, and it’s the first time they’ve touched it since the rain stopped. It made me think about how long things take to change here, even when they’re finally moving. I stood there a second longer than I needed to, and then I just went about my day."
+  }
+ ],
+ "readError": null
+}

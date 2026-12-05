@@ -1,0 +1,35 @@
+{
+ "popid": "POP-00260",
+ "name": "Kevel Phoul",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Warehouse worker",
+  "Neighborhood": "Lake Merritt",
+  "OrginCity": "",
+  "BirthYear": "2000",
+  "ageAt2042": 42,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "2",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "UNTRACKED",
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 13 entries | ? → ? | Dominant:Daily,Neighborhood,Sports | Archetype:Striver | Mods:relentless,outgoing,family-minded | AsOf:c115]\nY3C5 — [Strain] the third late night this week, and the ceiling again at four\nY3C5 — [Work] left work thinking about a safety drill that got real\nY3C5 — [PrevEvening] joined the crowd at Lake Merritt Lantern Parade last night\nY3C6 — [Strain] worked through another weekend and called it fine\nY3C6 — [Neighborhood] dodged the running groups circling the lake and found a quiet bench near the pergola\nY3C6 — [Neighborhood] compared rent notes with a neighbor over the fence in Lake Merritt\nY3C6 — [Daily] caught their partner humming the song they'd had stuck all day\nY3C6 — [Sports] debated what an expansion team owes its city and decided: everything\nY3C7 — [Strain] could not switch off, even at the table\nY3C7 — [Daily] found a forgotten photograph tucked in a book and sat with it a while\nY3C7 — [Civic Perception] painted over graffiti on the recreation center wall alongside five neighbors they barely knew near the pergola\nY3C7 — [Neighborhood] attended a small local gathering and stayed later than planned\nY3C8 — [Strain] the third late night this week, and the ceiling again at four\nY3C9 — [Strain] worked through another weekend and called it fine\nY3C10 — [Strain] could not switch off, even at the table\nY3C10 — [Daily-Integrity-Up-S] put on their good suit for the Sunday service because some traditions still matter near a front porch\nY3C10 — [Media] disagreed with a Tribune column out loud to an empty kitchen\nY3C10 — [Civic Perception-Sociability-Up-S] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C11 — [Strain] the third late night this week, and the ceiling again at four\nY3C11 — [Civic Perception-Composure-Down-S] recognized the OARI van idling outside the corner store and knew better than to ask who they were waiting for\nY3C12 — [Strain] worked through another weekend and called it fine\nY3C12 — [Civic Perception-Composure-Up-S] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C12 — [Civic Perception-Openness-Up-S] attended a community feedback session for the Fruitvale Transit Hub Phase II and actually felt heard\nY3C13 — [Strain] worked through another weekend and called it fine\nY3C13 — [Media-Warmth-Up-S] saved the Tribune clipping with their neighborhood in it — the good one near the lakeside path\nY3C13 — [Civic Perception-Openness-Up-S] attended a community feedback session for the Fruitvale Transit Hub Phase II and actually felt heard\nY3C13 — [PrevEvening-Outabout-Down-S] avoided Uptown after hearing about last night's crowds\nY3C13 — [Neighborhood-Sociability-Down-S] stayed in the car until the lobby had emptied of familiar voices\nY3C14 — [Strain] worked through another weekend and called it fine\nY3C14 — [Civic Perception-Sociability-Up-S] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C14 — [Personal-Integrity-Down-S] promised to return the borrowed tool and left it in the drawer another month\nY3C14 — [Personal-Composure-Up-S] found a quiet minute at Grand Avenue Wine Bar and let the week's noise settle\nY3C14 — [Neighborhood-Composure-Up-S] dodged the running groups circling the lake and found a quiet bench near the pergola\nY3C14 — [Neighborhood-Sociability-Up-M] had dinner with Manju Chung at Lakeside Rowing Club"
+ },
+ "page": [
+  {
+   "createdAt": "2026-07-22T23:44:09.222Z",
+   "type": "reflection",
+   "customId": "cp-POP-00260-c103-evening",
+   "content": "Mags and I... it's complicated. We've known each other for years, worked side by side, shared laughs and frustrations. But lately, there's this tension, like we're both holding something back. Maybe it's the workload, or maybe it's something deeper, something neither of us wants to address. I miss the easy camaraderie we used to have, but I'm not sure how to get it back without unraveling whatever this is. Sometimes, I think we're both just too tired to figure it out."
+  }
+ ],
+ "readError": null
+}

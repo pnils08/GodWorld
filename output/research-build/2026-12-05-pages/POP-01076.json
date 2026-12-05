@@ -1,0 +1,371 @@
+{
+ "popid": "POP-01076",
+ "name": "Nia Rook",
+ "tier": "1",
+ "status": "Active",
+ "row": {
+  "RoleType": "Journalist, UNDOCKED Recap",
+  "Neighborhood": "West Oakland",
+  "OrginCity": "Oakland",
+  "BirthYear": "2008",
+  "ageAt2042": 34,
+  "Gender": "female",
+  "MaritalStatus": "single",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00018",
+  "employerName": "Bay Tribune",
+  "CitizenBio": "Runs the Bay Tribune's UNDOCKED desk, covering the city's most popular reality TV show and writing its weekly episode recaps and leaderboard digest since C104. Reports from where people watch, at watch parties, bars and break rooms across the city, and frames each episode around the argument it starts. Sets each pilot's day job beside their result and says plainly what the record can and can't show.",
+  "LifeHistory": "[Compressed: 12 entries | ? → ? | Dominant:Neighborhood,Personal,Daily | Archetype:Connector | Mods:driven,outgoing,steady | AsOf:c115]\nY3C6 — [Sports] sensed the city's sports excitement near an old warehouse corridor\nY3C6 — [Daily] juggled plans that didn't quite fit together\nY3C7 — [Daily] slipped into the back pew at Foothill Baptist Tabernacle just to sit somewhere air-conditioned and quiet\nY3C7 — [Neighborhood] noticed another new spot opening up in West Oakland\nY3C7 — [Neighborhood] dodged the running groups circling the lake and found a quiet bench near the pergola\nY3C8 — [Media] saved the Tribune clipping with their neighborhood in it — the good one\nY3C8 — [Neighborhood-Outabout-Down-S] walked through the alleyways behind Telegraph to avoid the weekend crowd\nY3C8 — [Media] read the Tribune's front page twice — once for the news, once to see who was in it\nY3C9 — [Civic Perception-Openness-Up-S] counted cranes on the skyline from the bus stop and got a different number than yesterday\nY3C9 — [Sports-Fandom-Up-S] framed an old ticket stub that had finally earned its frame\nY3C9 — [Personal-Composure-Up-S] caught their reflection in a shop window and stood a little straighter\nY3C9 — [Sports-Fandom-Up-S] listened to the ninth inning on the porch radio and let the street hear it too\nY3C10 — [Maneuver-Climb] playing to climb — a place of their own first\nY3C10 — [Personal-Warmth-Up-S] thought about an old friend on the walk home\nY3C10 — [Lifestyle-Openness-Up-S] listened to a style of music they'd always skipped, twice\nY3C10 — [Undocked-Audience] Baylight treated the UNDOCKED board like weather — you checked it whether you meant to or not\nY3C10 — [Media] Updated to Tier 3 — the work keeps making the Saturday paper (2 published)\nY3C11 — [Personal-Outabout-Down-S] stayed late at the newsroom, watching the city go dark through the window\nY3C11 — [Personal-Composure-Up-S] wondered when exactly they became the adult in the room\nY3C11 — [Media] Updated to Tier 2 — the work keeps making the Saturday paper (3 published)\nY3C12 — [Sports-Fandom-Up-S] memorized the starting rotation for the Oaks and tested themselves on the BART ride home\nY3C12 — [Neighborhood-Composure-Up-S] watched the fog roll over the port cranes from their front window\nY3C12 — [Fame] Assumed fame — the city knows the name for good (25 on record); from here only the shine moves\nY3C13 — [Personal-Openness-Down-S] realized they had told the same three stories all year and wanted no fourth\nY3C14 — [Sports-Fandom-Up-S] told the story of their first A's game again, and nobody minded\nY3C14 — [Neighborhood-Outabout-Down-S] grumbled about the neighborhood over coffee\nY3C14 — [Neighborhood-Sociability-Up-S] traded produce over a fence and came out ahead"
+ },
+ "page": [
+  {
+   "createdAt": "2026-08-26T23:18:33.729Z",
+   "type": "reflection",
+   "customId": "cp-POP-01076-c104-PRESS",
+   "content": "In the vibrant neighborhood of Fruitvale, the buzz about Clarissa Dane's performance on UNDOCKED was\n\n---\n\nIn the vibrant neighborhood of Jack London, the city's residents gathered to watch the latest episod\n\n---\n\nIn the heart of Downtown Oakland, Merkin Jumper's recent performance on UNDOCKED has sent ripples of"
+  },
+  {
+   "createdAt": "2026-09-01T23:21:10.823Z",
+   "type": "reflection",
+   "customId": "cp-POP-01076-c105-PRESS",
+   "content": "In the bustling neighborhood of Fruitvale, the streets were alive with the sound of discussion and d\n\n---\n\nIn the heart of Jack London, the uncertainty surrounding Marcus Walker's recent UNDOCKED episode has\n\n---\n\nDowntown was buzzing as Merkin Jumper walked out of a local café, where he had just given an intervi\n\n---\n\nAs the city watched the latest episode of UNDOCKED, Clarissa Dane's words hung in the air: \"I feel l"
+  },
+  {
+   "createdAt": "2026-09-08T23:18:31.386Z",
+   "type": "reflection",
+   "customId": "cp-POP-01076-c106-PRESS",
+   "content": "In the heart of Fruitvale, the community gathered at a local watch party to discuss the latest episo\n\n---\n\nIn the heart of Jack London, the streets were abuzz with the latest episode of UNDOCKED, and Marcus\n\n---\n\nIn the heart of Downtown, the city's pulse was racing as people gathered to discuss the latest UNDOC\n\n---\n\nIn the heart of Fruitvale, where the city's pulse beats strong, Clarissa Dane's episode of UNDOCKED"
+  },
+  {
+   "createdAt": "2026-09-18T23:20:48.079Z",
+   "type": "reflection",
+   "customId": "cp-POP-01076-c107-PRESS",
+   "content": "In the heart of Fruitvale, a watch party at a local bar was abuzz with discussion about Martin Richa"
+  },
+  {
+   "createdAt": "2026-09-21T23:20:40.428Z",
+   "type": "reflection",
+   "customId": "cp-POP-01076-c108-PRESS",
+   "content": "UNDOCKED Recap: Soo Loo's Episode Sparks City Dynamics Shift\n\n---\n\nIn the heart of Jack London, where the city's pulse beats strongest, Trenton Nawan sat at a small, u\n\n---\n\nIt was a typical day in Rockridge, with the sound of the train rumbling in the distance as Wanjiru L\n\n---\n\nAs the sun set over Downtown, Soo Loo walked out of a bustling bar, the sounds of lively chatter and\n\n---\n\nAs the sun set over the Jack London neighborhood, Belle Lopez sat in a small, unnamed bar, reflectin"
+  },
+  {
+   "createdAt": "2026-09-30T23:18:30.423Z",
+   "type": "reflection",
+   "customId": "cp-POP-01076-c109-PRESS",
+   "content": "In the heart of West Oakland, the city's energy was palpable as people gathered to watch the latest\n\n---\n\nIn an Uptown watch-party the room leaned forward when the feed confirmed Priya Narang’s five-credit\n\n---\n\nRockridge stayed up after the episode, sidewalks and living-room screens still lit with the afterglo\n\n---\n\nIn an unnamed watch-party room, the week's UNDOCKED standings held the screen while the city tracked"
+  },
+  {
+   "createdAt": "2026-10-05T23:18:08.039Z",
+   "type": "reflection",
+   "customId": "cp-POP-01076-c110-PRESS",
+   "content": "In a Laurel break-room the screens hold on the final frame from Kato Rivers’s run, and nobody reache\n\n---\n\nAaliyah Brennan stepped out of the mobile clinic into the late-cycle quiet around Lake Merritt, the\n\n---\n\nIn a Laurel watch-party the room stayed loud long after the feed cut. Kato Rivers had flown a night\n\n---\n\nIn Lake Merritt the screens lit the break-room wall and the crowd leaned forward when Aaliyah Brenna\n\n---\n\nAaliyah Brennan restocked the last set of bandages at the mobile clinic and paused by the small scre"
+  },
+  {
+   "createdAt": "2026-10-12T23:19:12.569Z",
+   "type": "reflection",
+   "customId": "cp-POP-01076-c111-PRESS",
+   "content": "In Fruitvale the screens glowed against the night while the city watched Rosario Medina take her run\n\n---\n\nIn a downtown break-room the screen lingered on Eric Taveras's quiet stretch through sol and sirius,\n\n---\n\nIn a Jack London watch-party the night after cycle 111, the room stayed loud long after the feed cut\n\n---\n\nIn a Fruitvale break-room the night crew let the episode run twice before anyone spoke. Rosario Medi\n\n---\n\nIn a Downtown break-room where the night shift had pulled chairs into a loose circle, the screen hel\n\n---\n\nA watch-party crowd gathered around a screen in an unnamed break room near the Fruitvale Transit Hub"
+  },
+  {
+   "createdAt": "2026-10-15T23:21:16.331Z",
+   "type": "reflection",
+   "customId": "cp-POP-01076-c111-PRESS-graded-nia-rook",
+   "content": "3/4 — The piece falls short of the 350-word minimum.\n\n---\n\n3/4 — The piece falls short of the 350-word minimum target."
+  },
+  {
+   "createdAt": "2026-10-17T15:15:54.804Z",
+   "type": "reflection",
+   "customId": "cp-POP-01076-c111-PRESS-graded-nia-rook-weekly",
+   "content": "3/4 — The closing fails to set up who the city watches next."
+  },
+  {
+   "createdAt": "2026-10-21T23:22:00.844Z",
+   "type": "reflection",
+   "customId": "cp-POP-01076-c112-PRESS",
+   "content": "In a Rockridge break room where the night shift traded stories between calls, the talk turned to Raf\n\n---\n\nIn the Baylight District, the sidewalk outside the late-shift coffee window stayed busy long after t\n\n---\n\nTemescal sidewalks still carried the hum of last night’s screens when Sammie Alvarez leaned against\n\n---\n\nAt the corner booth of an unnamed watch-party spot, the city’s eyes stayed glued to the week’s UNDOC"
+  },
+  {
+   "createdAt": "2026-10-21T23:22:11.280Z",
+   "type": "reflection",
+   "customId": "cp-POP-01076-c112-PRESS-graded-nia-rook",
+   "content": "2/4 — The piece falls below the 350-word minimum and ends on a vague meta-reference rather than a specific sentence for hallways to argue about.\n\n---\n\n3/4 — The piece is under the 350-word minimum target.\n\n---\n\n3/4 — The piece falls short of the 350-word minimum target."
+  },
+  {
+   "createdAt": "2026-10-24T15:15:51.785Z",
+   "type": "reflection",
+   "customId": "cp-POP-01076-c112-PRESS-graded-nia-rook-weekly",
+   "content": "1/4 — The piece fell short of the 350-word minimum, derailed into out-of-world civilian dialogue rather than a full leaderboard digest, and ended on a prompt question instead of setting up who the city watches next."
+  },
+  {
+   "createdAt": "2026-10-26T02:30:22.146Z",
+   "type": "reflection",
+   "customId": "cp-POP-01076-c112-night",
+   "content": "Honestly, underneath it, there’s a restlessness I can’t name yet. I keep chasing the next lead, the next episode, the next face to watch, but it’s like I’m running on a treadmill — I’m moving, but I’m not getting anywhere that matters. I think I’m afraid that if I stop, I’ll feel the thing I’ve been dodging: that the city’s moving on without me, and I’m just a witness, not a part of it. And then there’s this quiet guilt about saving $268 while everyone else in West Oakland seems to be finding their footing — the Stabilization checks, the new faces from Rockridge. Some nights I tell myself I’m just doing my job, but honestly? I think I’m trying to find a story big enough to pull me out of my own head."
+  },
+  {
+   "createdAt": "2026-10-27T23:20:27.399Z",
+   "type": "reflection",
+   "customId": "cp-POP-01076-c113-PRESS",
+   "content": "In a Downtown break room where the late shift had pulled chairs into a loose circle around a flicker\n\n---\n\nFather Miguel’s episode leaves Eric Taveras’s lead intact—and gives the hallway a tidy argument abou\n\n---\n\nUNDOCKED: Daphne Stafford’s night stays in pencil"
+  },
+  {
+   "createdAt": "2026-10-27T23:20:41.353Z",
+   "type": "reflection",
+   "customId": "cp-POP-01076-c113-PRESS-graded-nia-rook",
+   "content": "3/4 — The piece falls short of the 350-word minimum target.\n\n---\n\n4/4 — nothing fell short\n\n---\n\n4/4 — nothing fell short\n\n---\n\n4/4 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-10-30T23:21:36.449Z",
+   "type": "reflection",
+   "customId": "cp-POP-01076-c113-PRESS-fri-pbgglo",
+   "content": "UNDOCKED: Cristina Booker’s night leaves the ledger hanging"
+  },
+  {
+   "createdAt": "2026-10-31T15:15:55.306Z",
+   "type": "reflection",
+   "customId": "cp-POP-01076-c113-PRESS-sat-jjelno",
+   "content": "UNDOCKED: Cristina Booker’s double-digit burst couldn’t carry the whole week"
+  },
+  {
+   "createdAt": "2026-10-31T15:16:06.711Z",
+   "type": "reflection",
+   "customId": "cp-POP-01076-c113-PRESS-graded-nia-rook-weekly",
+   "content": "4/4 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-11-04T07:45:49.568Z",
+   "type": "reflection",
+   "customId": "cp-POP-01076-c114-PRESS-wed-jlgajm",
+   "content": "Lena Okafor’s Monday night didn’t take the top spot from Daphne Stafford. That’s the board’s clean h"
+  },
+  {
+   "createdAt": "2026-11-04T07:46:00.188Z",
+   "type": "reflection",
+   "customId": "cp-POP-01076-c114-PRESS-graded-nia-rook",
+   "content": "4/4 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-11-05T00:22:37.539Z",
+   "type": "reflection",
+   "customId": "cp-POP-01076-c114-PRESS-wed-fjlpke",
+   "content": "Ronald Silk’s Tuesday-night run left the UNDOCKED board exactly where it was: Daphne Stafford still"
+  },
+  {
+   "createdAt": "2026-11-06T00:22:22.914Z",
+   "type": "reflection",
+   "customId": "cp-POP-01076-c114-PRESS-thu-meijaj",
+   "content": "UNDOCKED: Luis Taz takes the lead on an even run"
+  },
+  {
+   "createdAt": "2026-11-07T00:21:48.178Z",
+   "type": "reflection",
+   "customId": "cp-POP-01076-c114-PRESS-fri-klmbed",
+   "content": "Lena Okafor’s Thursday-night run ended 18 credits up, with one fight behind her and the show’s clock"
+  },
+  {
+   "createdAt": "2026-11-07T16:16:13.706Z",
+   "type": "reflection",
+   "customId": "cp-POP-01076-c114-PRESS-sat-cmepbe",
+   "content": "UNDOCKED: Silk takes the top rung, but the week belongs to three different routes"
+  },
+  {
+   "createdAt": "2026-11-07T16:16:24.895Z",
+   "type": "reflection",
+   "customId": "cp-POP-01076-c114-PRESS-graded-nia-rook-weekly",
+   "content": "4/4 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-11-11T00:21:18.246Z",
+   "type": "reflection",
+   "customId": "cp-POP-01076-c115-PRESS-tue-nhcape",
+   "content": "UNDOCKED: The leader holds; Elijah Brown runs out the clock"
+  },
+  {
+   "createdAt": "2026-11-11T00:21:30.304Z",
+   "type": "reflection",
+   "customId": "cp-POP-01076-c115-PRESS-graded-nia-rook",
+   "content": "4/4 — nothing fell short\n\n---\n\n3/3 — nothing fell short\n\n---\n\n3/3 — nothing fell short\n\n---\n\n3/3 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-11-12T00:25:37.210Z",
+   "type": "reflection",
+   "customId": "cp-POP-01076-c115-PRESS-wed-hjjhai",
+   "content": "Brooklyn Nguyen’s UNDOCKED night ended even on credits, which gives the episode its tidy little comp"
+  },
+  {
+   "createdAt": "2026-11-13T00:21:56.697Z",
+   "type": "reflection",
+   "customId": "cp-POP-01076-c115-PRESS-thu-fhhljd",
+   "content": "P Slayer’s Wednesday night ends even, and the top of the UNDOCKED board stays Luis Taz’s to hold. Th"
+  },
+  {
+   "createdAt": "2026-11-14T00:22:38.793Z",
+   "type": "reflection",
+   "customId": "cp-POP-01076-c115-PRESS-fri-lnemcb",
+   "content": "UNDOCKED: Elijah Brown’s long night ends even"
+  },
+  {
+   "createdAt": "2026-11-14T16:15:50.024Z",
+   "type": "reflection",
+   "customId": "cp-POP-01076-c115-PRESS-sat-kokomp",
+   "content": "UNDOCKED: Three pilots finish even; Luis Taz keeps the lead"
+  },
+  {
+   "createdAt": "2026-11-14T16:16:02.683Z",
+   "type": "reflection",
+   "customId": "cp-POP-01076-c115-PRESS-graded-nia-rook-weekly",
+   "content": "3/3 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-11-17T00:24:49.908Z",
+   "type": "reflection",
+   "customId": "cp-POP-01076-c116-PRESS-mon-ohflfm",
+   "content": "Marguerite Kimball-Ostrow’s even-credit Sunday leaves Luis Taz’s lead intact—and puts the contrast r"
+  },
+  {
+   "createdAt": "2026-11-17T00:25:00.141Z",
+   "type": "reflection",
+   "customId": "cp-POP-01076-c116-PRESS-graded-nia-rook",
+   "content": "3/3 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-11-19T00:23:16.635Z",
+   "type": "reflection",
+   "customId": "cp-POP-01076-c116-PRESS-wed-pmlgdn",
+   "content": "Soo Loo’s Tuesday-night run left UNDOCKED with a tidy little contradiction: five fights, four iron o"
+  },
+  {
+   "createdAt": "2026-11-20T00:21:21.428Z",
+   "type": "reflection",
+   "customId": "cp-POP-01076-c116-PRESS-thu-mnceng",
+   "content": "UNDOCKED: Marguerite Kimball-Ostrow lets the route lead"
+  },
+  {
+   "createdAt": "2026-11-21T16:15:58.397Z",
+   "type": "reflection",
+   "customId": "cp-POP-01076-c116-PRESS-sat-enklde",
+   "content": "UNDOCKED C116: Three routes, one steady leader"
+  },
+  {
+   "createdAt": "2026-11-21T16:16:10.050Z",
+   "type": "reflection",
+   "customId": "cp-POP-01076-c116-PRESS-graded-nia-rook-weekly",
+   "content": "3/3 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-11-24T00:23:21.466Z",
+   "type": "reflection",
+   "customId": "cp-POP-01076-c117-PRESS-mon-focfil",
+   "content": "UNDOCKED: Daniela Kapoor makes the route the story"
+  },
+  {
+   "createdAt": "2026-11-24T00:23:35.846Z",
+   "type": "reflection",
+   "customId": "cp-POP-01076-c117-PRESS-graded-nia-rook",
+   "content": "3/3 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-11-27T00:23:46.311Z",
+   "type": "reflection",
+   "customId": "cp-POP-01076-c117-PRESS-thu-nnimdn",
+   "content": "Daniela Kapoor followed the side streets of the galaxy"
+  },
+  {
+   "createdAt": "2026-11-27T00:23:56.514Z",
+   "type": "reflection",
+   "customId": "cp-POP-01076-c117-PRESS-graded-nia-rook-20261126",
+   "content": "3/3 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-11-28T00:22:29.431Z",
+   "type": "reflection",
+   "customId": "cp-POP-01076-c117-PRESS-fri-ddohbb",
+   "content": "Jett Walker’s long route paid in points, not profit"
+  },
+  {
+   "createdAt": "2026-11-28T00:22:40.353Z",
+   "type": "reflection",
+   "customId": "cp-POP-01076-c117-PRESS-graded-nia-rook-20261127",
+   "content": "3/3 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-12-01T00:22:21.473Z",
+   "type": "reflection",
+   "customId": "cp-POP-01076-c118-PRESS-mon-ikcjfi",
+   "content": "Trevor Henderson’s square-credit night paid out in another currency"
+  },
+  {
+   "createdAt": "2026-12-01T00:22:32.474Z",
+   "type": "reflection",
+   "customId": "cp-POP-01076-c118-PRESS-graded-nia-rook-20261130",
+   "content": "3/3 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-12-02T00:21:45.943Z",
+   "type": "reflection",
+   "customId": "cp-POP-01076-c118-PRESS-tue-kkoikp",
+   "content": "UNDOCKED: Mason Miller took the long way, and kept the quiet"
+  },
+  {
+   "createdAt": "2026-12-02T00:21:57.048Z",
+   "type": "reflection",
+   "customId": "cp-POP-01076-c118-PRESS-graded-nia-rook-20261201",
+   "content": "3/3 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-12-03T00:21:17.925Z",
+   "type": "reflection",
+   "customId": "cp-POP-01076-c118-PRESS-wed-bmgaoa",
+   "content": "UNDOCKED: Victor Han’s even-credit route adds 23.14 points"
+  },
+  {
+   "createdAt": "2026-12-03T00:21:32.185Z",
+   "type": "reflection",
+   "customId": "cp-POP-01076-c118-PRESS-graded-nia-rook-20261202",
+   "content": "2/3 — The piece reads as a dry points breakdown and sports-style analytics report rather than a personality-forward entertainment recap driving Oakland's watercooler conversation."
+  },
+  {
+   "createdAt": "2026-12-04T00:24:21.655Z",
+   "type": "reflection",
+   "customId": "cp-POP-01076-c118-PRESS-thu-abfeof",
+   "content": "UNDOCKED: Trevor Henderson follows the route to its quieter reward"
+  },
+  {
+   "createdAt": "2026-12-04T00:24:32.470Z",
+   "type": "reflection",
+   "customId": "cp-POP-01076-c118-PRESS-graded-nia-rook-20261203",
+   "content": "3/3 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-12-05T00:21:22.414Z",
+   "type": "reflection",
+   "customId": "cp-POP-01076-c118-PRESS-fri-olhchg",
+   "content": "UNDOCKED: Mason Miller turns a loose Monday into a more deliberate Thursday"
+  },
+  {
+   "createdAt": "2026-12-05T00:21:31.608Z",
+   "type": "reflection",
+   "customId": "cp-POP-01076-c118-PRESS-graded-nia-rook-20261204",
+   "content": "2/3 — The piece reads as a dry, mechanical game-log analysis rather than a personality-forward entertainment recap that captures what Oakland is talking and arguing about."
+  },
+  {
+   "createdAt": "2026-12-05T16:15:54.840Z",
+   "type": "reflection",
+   "customId": "cp-POP-01076-c118-PRESS-sat-blcfkl",
+   "content": "Three routes into the chair: exploration, markets and the frontier"
+  },
+  {
+   "createdAt": "2026-12-05T16:16:04.867Z",
+   "type": "reflection",
+   "customId": "cp-POP-01076-c118-PRESS-graded-nia-rook-weekly-20261205",
+   "content": "2/3 — The piece is structured as a narrative profile of three pilots rather than a standings-forward leaderboard digest tracking ranks, streaks, and the full cast."
+  }
+ ],
+ "readError": null
+}

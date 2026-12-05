@@ -1,0 +1,41 @@
+{
+ "popid": "POP-00281",
+ "name": "Jay Adams",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Bakery worker",
+  "Neighborhood": "Uptown",
+  "OrginCity": "",
+  "BirthYear": "1982",
+  "ageAt2042": 60,
+  "Gender": "",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "2",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "SELF_EMPLOYED",
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "Y3C5 — [CareerState] industry=service|employer=large|level=1|tenure=1|income=low|careerMod=0.92|lastT=0|skill=general:0.2,operations:0.01|bizId=SELF_EMPLOYED|Updated:c109\n[Compressed: 8 entries | ? → ? | Dominant:Daily,PrevEvening,Compressed | Archetype:Striver | Mods:relentless,outgoing,curious,steady,family-minded | AsOf:c116]\nY3C3 — [Sports] caught the recap at the counter this morning and stayed for the second retelling\nY3C3 — [Neighborhood] caught themselves bragging a little about the neighborhood lately\nY3C4 — [Daily] saw someone familiar at a late-night counter, exchanged a few words\nY3C4 — [Lifestyle] tried a new recipe that mostly worked\nY3C4 — [Civic Perception] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence\nY3C4 — [Personal] found a quiet minute at a street mural and let the week's noise settle\nY3C5 — [Career] had a routine period at work with no major changes\nY3C5 — [Personal] realized they're becoming more like an older relative — and didn't mind\nY3C6 — [Sports] argued with a stranger about the Oaks bullpen depth and ended up buying them a beer\nY3C6 — [Civic Perception] attended a community feedback session for the Fruitvale Transit Hub Phase II and actually felt heard\nY3C7 — [Sports] the crack of a bat echoes from a nearby screen, drawing a small crowd of pedestrians to pause near Fox Theater frontage\nY3C7 — [Media] read the Tribune's front page twice — once for the news, once to see who was in it near a street mural\nY3C7 — [Sports] checked the Civis Systems Field livestream just to see if the grass had been laid down yet near a bar patio\nY3C8 — [Neighborhood-Composure-Down-S] navigated around a film crew blocking the sidewalk near the waterfront and rolled their eyes\nY3C8 — [Neighborhood-Sociability-Up-S] held the door and got a whole conversation for it near Fox Theater frontage\nY3C9 — [Neighborhood-Outabout-Up-S] walked through Uptown's gallery district\nY3C10 — [Media] read the Tribune's front page twice — once for the news, once to see who was in it\nY3C11 — [Daily-Composure-Up-S] closed their eyes during the choir solo and actually felt the tension leave their shoulders\nY3C11 — [Daily-Warmth-Up-S] smelled something on the stove next door that belonged to childhood\nY3C12 — [Personal-Composure-Up-S] found a quiet minute at Fox Theater frontage and still riding the high from last night's win\nY3C13 — [Daily-Family-Down-S] ate dinner standing in the kitchen instead of at the table with the others\nY3C14 — [Civic Perception-Sociability-Down-S] saw the sign-up sheet for the recreation center clean-up and walked past it a second time"
+ },
+ "page": [
+  {
+   "createdAt": "2026-07-29T12:30:19.194Z",
+   "type": "reflection",
+   "customId": "cp-POP-00281-c102-morning",
+   "content": "That little bench outside Fox Theater, right where the marquee light hits just right—that’s where I land. The hum of the city’s still there, but it’s softer, like background noise to my own thoughts. I sit there, still smelling like flour and sugar, and let the day peel off me. Sometimes I watch people rushing by, other times I just close my eyes and listen to the jazz drifting out from somewhere. It’s the one spot where I don’t have to be anything but tired, happy, or whatever I am that day."
+  },
+  {
+   "createdAt": "2026-08-19T12:30:17.348Z",
+   "type": "reflection",
+   "customId": "cp-POP-00281-c103-morning",
+   "content": "That damn creak in the bakery’s back door—been meaning to fix it for weeks now. Every time it whines open, it sets my teeth on edge. But truth is, it ain’t the door. It’s the way things pile up, small and steady, till they feel heavier than they ought to. Maybe I’m just tired of carrying what doesn’t matter. Or maybe I’m tired of pretending it doesn’t."
+  }
+ ],
+ "readError": null
+}

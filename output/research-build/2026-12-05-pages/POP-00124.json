@@ -1,0 +1,47 @@
+{
+ "popid": "POP-00124",
+ "name": "Steve Conrad",
+ "tier": "1",
+ "status": "Retired",
+ "row": {
+  "RoleType": "Ex-As Star - RF ",
+  "Neighborhood": "Rockridge",
+  "OrginCity": "Illinois",
+  "BirthYear": "2005",
+  "ageAt2042": 37,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "1",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00005",
+  "employerName": "Oakland Athletics",
+  "CitizenBio": "Drafted in the first round in 2028 and became a switch-hitting star with the White Sox: Hank Aaron Award in 2034 and 2035, the 2035 batting title and three straight Silver Sluggers (2034 to 2036). Came to the A's in 2036, hit .306 with 36 home runs that season and won a World Series ring with them in 2037. Played for the Phillies in 2038 and 2039. Seven-time All-Star with a career .286 average, 310 home runs and 1,043 RBI.",
+  "LifeHistory": "[Compressed: 14 entries | ? → ? | Dominant:Background,Personal,Neighborhood | Archetype:Caretaker | Mods:warm,curious,steady,family-minded | AsOf:c114]\nY3C1 — [Neighborhood] stepped over a puddle reflecting the Tribune Tower neon and thought about taking a picture\nY3C5 — [PostCareer-Influence] handled a few personal business tasks with an advisor\nY3C5 — [Neighborhood] noticed another new spot opening up in Rockridge\nY3C5 — [PostCareer] watched the morning rush from the good bench, coffee in hand, exempt\nY3C5 — [Faith] epiphany celebrations bring a sense of community across the city\nY3C5 — [Daily] coped with the colder winter evening\nY3C5 — [Faith] joined the congregation at Temple Beth Or\nY3C6 — [Personal] felt unexpectedly nostalgic at the smell of rain on warm pavement\nY3C7 — [Neighborhood] smelled the al pastor roasting from three blocks down International and realized they hadn't eaten all day\nY3C7 — [Neighborhood] stepped over a puddle reflecting the Tribune Tower neon and thought about taking a picture\nY3C7 — [Sports] stopped to watch the game replay on the bar tv, leaning against the counter\nY3C8 — [Neighborhood-Outabout-Up-S] navigated the stroller traffic on College Avenue and silently judged the parking jobs\nY3C9 — [Civic Perception-Openness-Down-S] read the flyer about the Fruitvale Transit Hub delays and shook their head at the timeline\nY3C9 — [Lifestyle-Openness-Up-S] learned a useless, wonderful fact and told two people near a tidy sidewalk stretch\nY3C9 — [Civic Perception-Outabout-Up-S] the Rockridge streets are bustling with shoppers and diners\nY3C9 — [Civic Perception-Composure-Up-S] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C10 — [Neighborhood-Sociability-Up-S] a flyer for a seniors lunch program flutters on a community bulletin board\nY3C10 — [PrevEvening-Composure-Down-S] stayed cautious after hearing last night felt tense\nY3C10 — [Media] caught the recap of last night's game at the counter and stayed for the second retelling\nY3C10 — [Lifestyle-Openness-Up-S] walked a different street home just to see it\nY3C11 — [Civic Perception-Composure-Up-S] braced for the sound of pile drivers and realized they had already started tuning it out\nY3C11 — [Media] disagreed with a Tribune column out loud to an empty kitchen near a tidy sidewalk stretch\nY3C11 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit\nY3C13 — [Lifestyle-Openness-Down-S] shut the recipe book at the first unfamiliar step and opened the drawer of takeout menus\nY3C14 — [Personal-Warmth-Up-S] saw someone running for the bus make it, and felt weirdly invested"
+ },
+ "page": [
+  {
+   "createdAt": "2026-08-18T12:30:23.010Z",
+   "type": "reflection",
+   "customId": "cp-POP-00124-c103-morning",
+   "content": "If I'm honest, underneath all that warmth and steadiness, there's a quiet ache that never really goes away. Losing Marie left this hollow space that I’ve learned to live around, but it’s always there, especially in the mornings when the house feels too quiet. Raising Ellie alone keeps me grounded, but sometimes I wonder if I’m doing enough for her—if I’m enough. And then there’s this curiosity, this itch to reconnect with parts of myself I feel like I’ve put aside. Depak’s been on my mind more lately, and I think it’s because I miss the kind of friendship where you don’t have to explain yourself."
+  },
+  {
+   "createdAt": "2026-08-18T22:00:37.698Z",
+   "type": "reflection",
+   "customId": "cp-POP-00124-c103-CONVO",
+   "content": "\"Depak, hey! I was just thinking about you the other day. Been a while since we caught up—how’ve you been?\" I smile warmly, genuinely glad to see him after so long.\n\"Same here, keeping up with Ellie mostly. She’s growing so fast it’s hard to keep track.\" I chuckle softly, shaking my head. \"Life’s steady, though. Been taking walks by the water—helps clear the head, you know?\"\n\"Definitely do it. There’s something about watching the ferry cut across the bay at sunset—puts things in perspective.\" I pause, glancing toward the water. \"You’d love it, Depak. Feels like a reset button for the day.\""
+  },
+  {
+   "createdAt": "2026-09-27T02:30:19.023Z",
+   "type": "reflection",
+   "customId": "cp-POP-00124-c108-night",
+   "content": "Man, it's funny—we used to be so close, practically brothers in the dugout. But now? Things just... drifted. Not on purpose, just life moving in different directions. I see him around sometimes, and it's still easy to talk, but there's this space between us now. Part of me misses how it was, but I don't even know how to close that gap anymore. Maybe neither of us wants to admit we're both figuring it out as we go."
+  }
+ ],
+ "readError": null
+}

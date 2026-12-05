@@ -1,0 +1,53 @@
+{
+ "popid": "POP-00189",
+ "name": "Blair Patel",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Ship Repair Foreman",
+  "Neighborhood": "Lake Merritt",
+  "OrginCity": "",
+  "BirthYear": "1982",
+  "ageAt2042": 60,
+  "Gender": "female",
+  "MaritalStatus": "divorced",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00012",
+  "employerName": "Port of Oakland",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 15 entries | ? → ? | Dominant:Education,Neighborhood,Maneuver-Climb | Archetype:Connector | Mods:driven,magnetic,warm,devoted to family | AsOf:c115]\nY3C5 — [Daily] handled a logistics call with an ex — civil, brief, done\nY3C6 — [Strain] could not switch off, even at the table\nY3C6 — [Civic Perception] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C6 — [Neighborhood] ran the numbers on staying put another year\nY3C6 — [Neighborhood] stepped over a puddle reflecting the Tribune Tower neon and thought about taking a picture\nY3C6 — [Sports] wore the green-and-gold cap to the corner store and got three nods for it\nY3C7 — [Strain] the third late night this week, and the ceiling again at four\nY3C7 — [Neighborhood] talked with a stranger long enough to learn a name\nY3C7 — [Neighborhood] grabbed coffee from the cart outside Kaiser Permanente Oakland before the morning rush hit\nY3C7 — [Civic Perception] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence near the lakeside path\nY3C8 — [Micro-Event-Composure-Up-S] realized the same seven meals had rotated for a month, and shrugged\nY3C9 — [Civic Perception-Openness-Down-S] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C9 — [Neighborhood-Sociability-Up-S] the festival of lights at Lake Merritt draws families bundled in coats, their breath visible in the cold air\nY3C9 — [PrevEvening-Sociability-Up-S] heard Jack London was packed last night near the pergola\nY3C10 — [Civic Perception-Openness-Down-S] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots near a front porch\nY3C10 — [Background-Openness-Up-S] rearranged the front room and kept walking in to look at it\nY3C11 — [Sports-Fandom-Up-S] bought a new A's jersey and the hum of a bassline from a passing car\nY3C11 — [Civic Perception-Openness-Up-S] attended a community feedback session for the Fruitvale Transit Hub Phase II and actually felt heard\nY3C11 — [Civic Perception-Openness-Down-S] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots near the lakeside path\nY3C11 — [Faith] the scent of incense drifts from the temple doors left ajar near a bench near the water\nY3C12 — [Daily-Composure-Up-S] quietly covered the table's coffee and waved off the thanks\nY3C13 — [Civic Perception-Composure-Down-S] recognized the OARI van idling outside the corner store and knew better than to ask who they were waiting for\nY3C14 — [Media-Warmth-Up-S] saved the Tribune clipping with their neighborhood in it — the good one\nY3C14 — [Personal-Warmth-Down-S] kept score of every time their brother arrived late to dinner\nY3C14 — [Neighborhood-Sociability-Up-M] ran into Terrence Wussin at Adams & Daughters Antiques and ended up staying\nY3C14 — [Home-Composure-Up-S] ten weeks in Lake Merritt — the move worked"
+ },
+ "page": [
+  {
+   "createdAt": "2026-07-22T23:42:19.267Z",
+   "type": "reflection",
+   "customId": "cp-POP-00189-c103-evening",
+   "content": "I can hear the distant hum of the city, the occasional clatter of a train heading towards the estuary, and the faint laughter from the patio where I saw that familiar face earlier. The air feels cooler now, carrying the scent of saltwater and the faint aroma of food from nearby restaurants. I’m sitting here, wondering if I made the right choice years ago—maybe I should’ve been more patient, more understanding. But the city doesn’t stop, it moves, and so do I. Tonight, though, I’m letting myself feel it all a bit more deeply."
+  },
+  {
+   "createdAt": "2026-08-04T05:11:32.431Z",
+   "type": "reflection",
+   "customId": "cp-POP-00189-c102-PRESS",
+   "content": "*leans on the railing by the estuary, watching a cargo ship being unloaded under the sodium lights* \n\nMan. *scoffs, shakes head* I been in this city long enough to see the paint dry on every \"revitalization project\" they sell us. First they promise the world, then the costs double, then the timeline stretches out like my grandma's old taffy. Now we got some kid who ain't even laced up his sneakers yet calling the whole operation trash? Sounds about right. \n\n*adjusts cap, squints at the Tribune headline crumpled on the bench* \n\nLook, I don’t care if they play in a damn parking lot—just win games, pay people fairly, and stop acting like these shiny new buildings are doing us favors. Half the folks who work the docks with me can’t afford to step foot in those arenas anyway. You wanna impress me? Get the damn lights working on 7th street. Have the A’s stop trading every decent arm we grow in the minors. \n\n*spits toward the water* \n\nAnd that kid? Hope he balls out. Nothing Oakland loves more than somebody who talks reckless and backs it up. But if he’s just flapping his"
+  },
+  {
+   "createdAt": "2026-09-28T12:30:19.661Z",
+   "type": "reflection",
+   "customId": "cp-POP-00189-c109-morning",
+   "content": "*sits on the edge of the bed, rubbing sleep from my eyes*  \n\nPaul and me... we’re good, but there’s always that tension—like we’re both waiting for the other to admit something. He’s got that retired athlete pride, and I’ve got my own damn stubbornness. We laugh, we drink, but some days it feels like we’re talking around the real stuff—the regrets, the what-ifs. Maybe that’s just how men like us are built. Doesn’t mean I don’t respect the hell out of him, though."
+  },
+  {
+   "createdAt": "2026-10-12T18:15:46.541Z",
+   "type": "reflection",
+   "customId": "cp-POP-00189-c111-PRESS",
+   "content": "The Port’s expansion? Yeah, I’ve been watching it closely. More ships coming in means more work for us, but it’s not all smooth sailing. The docks are busier than ever, and the pressure’s on to keep up with repairs and maintenance. It’s a double-edged sword—good for jobs, but the pace is relentless. And honestly, I’m not sure the infrastructure can handle it long-term without some serious upgrades."
+  }
+ ],
+ "readError": null
+}

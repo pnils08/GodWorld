@@ -1,0 +1,41 @@
+{
+ "popid": "POP-00488",
+ "name": "Rupert Ochoa",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Mutual Aid Network Organizer",
+  "Neighborhood": "Fruitvale",
+  "OrginCity": "",
+  "BirthYear": "1972",
+  "ageAt2042": 70,
+  "Gender": "male",
+  "MaritalStatus": "divorced",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "2",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00028",
+  "employerName": "West Oakland Community Center",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 13 entries | ? → ? | Dominant:Personal,PrevEvening,Neighborhood | Archetype:Drifter | AsOf:c116]\nY3C2 — [Personal] overheard a goodbye at the corner that sounded permanent, and carried it a block\nY3C3 — [Daily] carried three boxes of canned goods from the pantry truck and felt it in their lower back\nY3C3 — [Sports] watched the ninth from a packed bar and walked home in a crowd that didn't want to disperse\nY3C4 — [Reputation] told the table Walker got robbed by the fuel price and would not hear otherwise\nY3C6 — [Background] had a quiet moment at home\nY3C6 — [Civic Perception] saw an Oakland Alternative Response Initiative team de-escalate a situation quietly on the corner near Fruitvale BART area\nY3C7 — [Promotion] Promoted at West Oakland Community Center after 40 years as a Mutual Aid Network Organizer.\nY3C7 — [Personal] wondered if a decision from years back had been the right one near the station plaza\nY3C8 — [Micro-Event-Composure-Up-S] caught the coffee order coming out of their mouth before deciding to order it\nY3C9 — [Personal-Composure-Down-S] wondered if a decision from years back had been the right one\nY3C9 — [Neighborhood-Composure-Down-S] compared rent notes with a neighbor over the fence in Fruitvale\nY3C9 — [Neighborhood-Composure-Down-S] navigated around a film crew blocking the sidewalk near the waterfront and rolled their eyes\nY3C10 — [Maneuver-Climb] playing to climb — said so out loud, and meant it\nY3C11 — [Maneuver-Hold] settling — a place of their own first\nY3C11 — [LifeEvent-Promotion-Down-S] A client at West Oakland Community Center asked for someone more senior.\nY3C11 — [Civic Perception-Openness-Up-S] a commuter glances at the transit hub visioning renderings while waiting for the bus\nY3C11 — [Civic Perception-Openness-Up-S] attended a community feedback session for the Fruitvale Transit Hub Phase II and actually felt heard\nY3C12 — [LifeEvent-Promotion-Up-S] A coworker at West Oakland Community Center said the new hires keep getting pointed their way for answers.\nY3C12 — [Work] drank the free cold brew in the company kitchen and felt completely disconnected from the neighborhood outside\nY3C12 — [Sports-Fandom-Up-S] wore the green-and-gold cap to the corner store and got three nods for it\nY3C14 — [Neighborhood-Sociability-Up-S] recognized a face from years ago across the street\nY3C14 — [Personal-Integrity-Down-S] agreed to keep the secret and mentioned it before the day ended\nY3C14 — [Micro-Event-Composure-Down-S] noticed the calendar squares all look alike lately, and couldn't decide if that's peace"
+ },
+ "page": [
+  {
+   "createdAt": "2026-10-16T17:30:27.384Z",
+   "type": "reflection",
+   "customId": "cp-POP-00488-c111-midday",
+   "content": "Forty years. I keep saying that number out loud like it might mean something different the next time. The new title's got a plaque on the door, but the same files on my desk. What's changing is the quiet — people asking me what I think before I even open my mouth. Like the work was invisible before, and now it's got a name on a schedule. But out on the corner, the kids still call me Tío, and that's the title that actually keeps me honest. I'm tired, but it's a good tired — the kind that says I built something worth handing off."
+  },
+  {
+   "createdAt": "2026-10-20T18:17:39.357Z",
+   "type": "reflection",
+   "customId": "cp-POP-00488-c112-PRESS",
+   "content": "I've been doing this work for 40 years, and now people are coming to me for advice. I see Jerald Jensen was promoted and now they're getting asked for advice too. I think our experiences are relevant to each other because we're both in roles where we're helping our communities, just in different ways. I've seen it in Fruitvale, when people take on new responsibilities, they bring a new level of respect and attention from others."
+  }
+ ],
+ "readError": null
+}

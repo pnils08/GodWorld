@@ -1,0 +1,65 @@
+{
+ "popid": "POP-01141",
+ "name": "Dolores Nwachukwu",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Police Captain",
+  "Neighborhood": "West Oakland",
+  "OrginCity": "",
+  "BirthYear": "1994",
+  "ageAt2042": 48,
+  "Gender": "female",
+  "MaritalStatus": "single",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00024",
+  "employerName": "Oakland Police Department",
+  "CitizenBio": "Twenty-two years on the force, runs patrol out of the West Oakland station and still walks a beat on First Fridays.",
+  "LifeHistory": "Promoted to Tier 3 in Cycle 110. Captain, Patrol Division, Oakland Police Department.\nY3C7 — [Sports] stopped to watch the game replay on the bar tv, leaning against the counter\nY3C7 — [Personal] kept a small promise to themselves nobody else knew about\nY3C8 — [Lifestyle-Openness-Up-S] tried a new recipe that mostly worked\nY3C8 — [Sports-Fandom-Up-S] the crack of a bat echoes from a nearby screen, drawing a small crowd of pedestrians to pause\nY3C8 — [Civic Perception-Openness-Up-S] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence\nY3C9 — [Daily-Sociability-Up-S] stayed thirty minutes after the service just catching up in the parking lot\nY3C9 — [Sports-Fandom-Up-S] bought a new A's jersey and felt the season starting to turn\nY3C10 — [Personal-Warmth-Up-S] thought about an old friend on the walk home\nY3C12 — [Neighborhood-Outabout-Up-S] passed by Victorian homes on the block\nY3C12 — [PrevEvening-Outabout-Down-S] adjusted today's plans after last night's gridlock\nY3C12 — [Civic Perception-Composure-Up-S] saw an Oakland Alternative Response Initiative team de-escalate a situation quietly on the corner\nY3C13 — [Personal-Drive-Down-S] told a friend the course was probably full without checking near an old warehouse corridor\nY3C13 — [Daily-Composure-Up-S] closed their eyes during the choir solo and actually felt the tension leave their shoulders\nY3C14 — [FirstFriday-Sociability-Up-S] soaked in the community arts scene"
+ },
+ "page": [
+  {
+   "createdAt": "2026-10-20T18:15:29.024Z",
+   "type": "reflection",
+   "customId": "cp-POP-01141-c112-PRESS",
+   "content": "Dimond's number being the highest doesn't surprise me — it's a busy corridor with a lot of foot traffic and storefronts, and that's where a lot of the petty stuff gets reported. The clearance rate is a different problem. We're stretched thin, and a lot of those cases are property crimes where there's no witness and no DNA. I'm not going to make excuses, but I'll tell you this: we're prioritizing the ones we can actually solve, and we're asking the community to help us with the rest. If people see something, they need to call it in. That's how we close cases."
+  },
+  {
+   "createdAt": "2026-10-27T18:16:03.306Z",
+   "type": "reflection",
+   "customId": "cp-POP-01141-c113-PRESS",
+   "content": "Eastlake's been busy, no question — eight incidents is the most in the city, and that's up from last cycle. But I want to be straight with you: I don't have the breakdown of each of those eight calls in front of me right now, so I can't walk you through them one by one. What I can tell you is what we see generally in that corridor — a mix of property crimes and some violent stuff, and a lot of times by the time we get there, the person's gone and there's no witness willing to talk. That's why the clearance rate sits where it does. The 9.9-minute response is actually on the better side for us, but it doesn't matter much if there's nothing to find when we arrive. We're stretched thin, and Eastlake's a busy stretch. I'd rather give you an honest answer than pretend I've got details I don't have."
+  },
+  {
+   "createdAt": "2026-11-03T19:15:32.778Z",
+   "type": "reflection",
+   "customId": "cp-POP-01141-c114-PRESS-tue-bephnb",
+   "content": "I can tell you that Uptown's number being the highest doesn't surprise me — it's a busy corridor with a lot of foot traffic and storefronts, and that's where a lot of the petty stuff gets reported. The clearance rate is a different problem. We're stretched thin, and a lot of those cases are property crimes where there's no witness and no camera. To bring that number up, we'd need more bodies on the street and more time to follow through on the cases we do catch. It's not a mystery, it's just math."
+  },
+  {
+   "createdAt": "2026-11-17T19:15:41.341Z",
+   "type": "reflection",
+   "customId": "cp-POP-01141-c116-PRESS-tue-hpmphi",
+   "content": "Downtown's number being the highest doesn't surprise me — it's a busy corridor with a lot of foot traffic and storefronts, and that's where a lot of the petty stuff gets reported. The clearance rate is a different problem. We're stretched thin, and a lot of those cases are property crimes where there's no witness and no easy lead. Two arrests out of eight incidents — that's not a failure of effort, it's a reality of the caseload. We're doing what we can with the staff we have, and I'd rather be honest about that than pretend otherwise."
+  },
+  {
+   "createdAt": "2026-11-24T19:16:06.544Z",
+   "type": "reflection",
+   "customId": "cp-POP-01141-c117-PRESS-tue-ggogek",
+   "content": "Most Temescal property cases start as a walk-in or a phone call — someone's car got broken into, or a garage got hit. If there's no suspect and no usable evidence, it gets a case number but no report, and it stays that way unless something else comes in. It only gets reclassified if a pattern shows up — say, three break-ins on the same block in a week — then we pull the calls together and open a proper report. Otherwise, it sits as a low-priority entry until the file's closed out, usually after 90 days with no new leads."
+  },
+  {
+   "createdAt": "2026-12-01T19:16:47.034Z",
+   "type": "reflection",
+   "customId": "cp-POP-01141-c118-PRESS-tue-anakma",
+   "content": "From a captain’s view, an open case at the close of a cycle doesn’t just vanish. It stays on our books. It gets reviewed, reassigned if needed, and we keep working it as leads come in. The cycle number is a snapshot, not a tombstone.\n\nAnd yeah, I’ll be straight with you: a single-cycle clearance number can nudge things toward quick closes. That’s not some secret. You get pressure to show movement, to clear the board. But in practice, most of us on the ground know a rushed close isn’t a real close. It’s a box checked, and then the case comes back or the community loses trust. I’ve seen detectives pass on an easy-looking arrest because they wanted to build a stronger case that would actually hold up in court. That costs time. It might mean the number dips that cycle. But it’s the right call.\n\nI’m not saying the pressure isn’t there. It is. But I’ve been doing this twenty-two years, and I’d rather explain a lower number than explain why we railroaded somebody or left a victim hanging because we wanted a clean sheet."
+  }
+ ],
+ "readError": null
+}

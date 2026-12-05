@@ -1,0 +1,53 @@
+{
+ "popid": "POP-00440",
+ "name": "Xing Patel",
+ "tier": "3",
+ "status": "Retired",
+ "row": {
+  "RoleType": "Ship Repair Foreman",
+  "Neighborhood": "Jack London",
+  "OrginCity": "",
+  "BirthYear": "1968",
+  "ageAt2042": 74,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "3",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00012",
+  "employerName": "Port of Oakland",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 17 entries | ? → ? | Dominant:Neighborhood,Daily,Personal | Archetype:Drifter | AsOf:c116]\nY3C6 — [Neighborhood] dodged the running groups circling the lake and found a quiet bench near the pergola near a patio by the estuary\nY3C7 — [Neighborhood] dodged the running groups circling the lake and found a quiet bench near the pergola\nY3C7 — [PrevEvening] noticed the neighborhood was still buzzing from last night\nY3C7 — [PrevEvening] stood by the bar at the waterfront, nodding along to the DJ’s set\nY3C8 — [Neighborhood-Outabout-Up-S] caught themselves bragging a little about the neighborhood lately\nY3C8 — [Undocked-Audience] argued that one closed contract is worth a season of ore and that the board does not care how the credits got there\nY3C8 — [Daily-Composure-Up-S] slipped into the back pew at Foothill Baptist Tabernacle just to sit somewhere air-conditioned and quiet\nY3C9 — [Personal-Openness-Up-S] re-read an old journal page and didn't recognize the handwriting mood\nY3C9 — [Neighborhood-Outabout-Up-S] caught themselves bragging a little about the neighborhood lately\nY3C9 — [Personal-Integrity-Up-S] kept a small promise to themselves nobody else knew about\nY3C10 — [Personal-Warmth-Up-S] thought about an old friend on the walk home near the waterfront\nY3C10 — [PrevEvening-Outabout-Up-S] the bass from a Jack London club vibrates through the sidewalk as a bouncer checks IDs\nY3C10 — [Neighborhood-Composure-Up-S] watched the ferry cut across the bay at sunset and felt lucky to live this close to the water\nY3C11 — [Education] felt renewed motivation to learn as the season shifted\nY3C11 — [Background-Outabout-Up-S] a mover's truck idles outside a newly renovated building\nY3C11 — [PrevEvening-Composure-Down-S] noticed neighbors being more watchful today\nY3C11 — [Civic Perception-Sociability-Up-S] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nC116 — [Retirement] transitioned into retirement\nY3C12 — [Sports-Fandom-Up-S] the city buzzes with energy after the A's third straight win, fans wearing green and gold everywhere.\nY3C12 — [Sports-Fandom-Up-S] traded an extra ticket for a promise to bring the kid next time\nY3C13 — [Friction] noticed the corner had a different crowd after dark\nY3C13 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit\nY3C14 — [Neighborhood-Composure-Down-S] ran the numbers on staying put another year\nY3C14 — [Daily-Sociability-Down-S] left by the side aisle during the last hymn to miss the talk in the parking lot\nY3C14 — [Daily-Fandom-Up-M] took Celo Patel to the game and explained the infield fly rule twice\nY3C14 — [Neighborhood-Warmth-Up-M] stopped by Carmen Hong's place and stayed longer than planned"
+ },
+ "page": [
+  {
+   "createdAt": "2026-10-28T17:30:23.527Z",
+   "type": "reflection",
+   "customId": "cp-POP-00440-c113-midday",
+   "content": "The water main break Tuesday was something else. They had the street tore up right near the produce market, and the whole block smelled like wet concrete and rust for two days. I stood out there with my coffee watching the crew work, and it struck me how fast they got it sealed up. That's the kind of thing you don't think about until it's gone, then you just shrug and step over the hose. Later I walked past the film crowd setting up chairs in the square, and a couple of folks nodded at me like we were old friends. I guess that's the thing about this block — it's got a rhythm, even when something breaks. I don't know, it just felt fine to be part of it, even in a small way."
+  },
+  {
+   "createdAt": "2026-11-16T13:30:29.275Z",
+   "type": "reflection",
+   "customId": "cp-POP-00440-c116-morning-mon",
+   "content": "The first thing I notice is I don't have to check the time. That's still strange. Forty years of waking up to a shift, and now the day just... sits there, waiting on me. Celo's already up, making noise in the kitchen, and I can hear the grandkids stirring somewhere in the house, and it hits me that I get to be here for that now. Not rushing out the door, not missing the mornings. I keep waiting for the guilt to show up, the feeling that I'm supposed to be somewhere, but it hasn't come yet. Maybe that's the part nobody tells you about retirement — it's not the freedom that takes getting used to, it's the quiet."
+  },
+  {
+   "createdAt": "2026-11-16T19:18:05.858Z",
+   "type": "reflection",
+   "customId": "cp-POP-00440-c116-PRESS-mon-opfanf",
+   "content": "I've been enjoying my retirement. The A's games have been exciting lately, and I was able to trade an extra ticket for a promise from someone to bring their kid next time. It's been nice to have more free time and be able to watch the games with my family."
+  },
+  {
+   "createdAt": "2026-11-16T23:00:22.409Z",
+   "type": "reflection",
+   "customId": "cp-POP-00440-c116-CONVO-mon",
+   "content": "Hey, Celo. Good to see you out here. I was just thinking about that water main break last week—they fixed it up quicker than I expected.\nYeah, that's the truth. Back in my shipyard days, you'd be waiting weeks for a simple repair like that. But I guess the city's got a little more life in it these days, especially with all the excitement around the A's.\nI hear you. It's tough to think about losing a guy like Aitken. He's more than just a player to this city—he's the one who gets the kids out to the ballpark and shows up at all those community meetings. Can't imagine someone else filling those shoes."
+  }
+ ],
+ "readError": null
+}

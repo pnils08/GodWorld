@@ -1,0 +1,41 @@
+{
+ "popid": "POP-00172",
+ "name": "Marlon Hingsley",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Housing Authority Inspector",
+  "Neighborhood": "Downtown",
+  "OrginCity": "",
+  "BirthYear": "1986",
+  "ageAt2042": 56,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "2",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00034",
+  "employerName": "Oakland Housing Authority",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 12 entries | ? → ? | Dominant:Daily,Sports,Neighborhood | Archetype:Connector | Mods:driven,magnetic,warm,steady,devoted to family | AsOf:c115]\nY3C4 — [Career] received small positive feedback on daily tasks\nY3C4 — [Neighborhood] dodged the running groups circling the lake and found a quiet bench near the pergola\nY3C4 — [Sports] the chatter at the corner store turns to the A's recent win and the Oaks' pre-season frustrations\nY3C5 — [Reputation] got into it over whether Jumper froze or just refused to take the cheap shot\nY3C5 — [Background] reorganized a closet and found something thought lost\nY3C5 — [Neighborhood] stepped over a puddle reflecting the Tribune Tower neon and thought about taking a picture\nY3C5 — [PrevEvening] a DJ spins records at a crowded bar near Broadway, the bassline thumping through the foggy night\nY3C6 — [Neighborhood] navigated Downtown's busy streets\nY3C6 — [Neighborhood] ran the numbers on staying put another year\nY3C7 — [Background] moved quietly through a cold evening\nY3C7 — [Personal] realized they're becoming more like an older relative — and didn't mind\nY3C8 — [Neighborhood-Sociability-Up-S] traded produce over a fence and came out ahead\nY3C8 — [Sports-Fandom-Up-S] framed an old ticket stub that had finally earned its frame\nY3C8 — [Micro-Event-Composure-Up-S] realized the same seven meals had rotated for a month, and shrugged\nY3C9 — [Neighborhood-Openness-Up-S] walked the perimeter of the Coliseum District Development and tried to picture what it would look like in five years\nY3C10 — [Work] shared a rideshare with two strangers from the same stalled platform\nY3C10 — [PrevEvening-Outabout-Up-S] the clink of glasses and murmur of conversation spills out onto the sidewalk from a packed bar\nY3C10 — [Daily-Family-Down-S] walked past the bedroom that stays clean now and closed the door without going in\nY3C11 — [Education] felt renewed motivation to learn as the season shifted\nY3C11 — [Media] read the Tribune's front page twice — once for the news, once to see who was in it\nY3C12 — [Lifestyle-Openness-Up-S] spent too long in a bookstore aisle they'd never stopped at\nY3C12 — [Personal-Openness-Up-S] saw a stranger laugh at their phone and invented the joke all the way home near a bench outside the courthouse\nY3C13 — [Faith-Warmth-Up-S] stopped by a community program run out of Telegraph Presbyterian Fellowship\nY3C13 — [Personal-Composure-Up-S] realized they're becoming more like an older relative — and didn't mind\nY3C13 — [Daily-Warmth-Up-S] smelled something on the stove next door that belonged to childhood near a public office lobby\nY3C14 — [Neighborhood-Composure-Down-S] compared rent notes with a neighbor over the fence in Downtown\nY3C14 — [Personal-Composure-Down-S] didn't recognize themselves in an old photograph at first glance\nY3C14 — [Personal-Drive-Down-S] noticed they had stopped saying what they meant to do next\nY3C14 — [Daily-Family-Up-S] treated the family to takeout on a Friday and called it earned\nY3C14 — [Neighborhood-Warmth-Up-M] checked in on Tianna Mori at home and left a covered dish\nY3C14 — [Neighborhood-Sociability-Up-M] met Tianna Mori for coffee at Miso Metro and lost track of the hour"
+ },
+ "page": [
+  {
+   "createdAt": "2026-06-21T12:30:15.861Z",
+   "type": "reflection",
+   "customId": "cp-POP-00172-c98-morning",
+   "content": "The kids were wild last night—bedtime felt like wrangling cats. Still, I smile thinking about their laughter echoing through the house. I’ve been noticing those altars around town more lately; they make me pause, wonder about the stories behind them. Civic Center’s been bustling, too—something’s always stirring there. Today feels like one of those days where I’ll need to move, stay grounded, keep things steady. Quiet mornings like this are rare, though—I’ll take it."
+  },
+  {
+   "createdAt": "2026-09-12T12:30:27.268Z",
+   "type": "reflection",
+   "customId": "cp-POP-00172-c106-morning",
+   "content": "Man, I love the chaos of my house, the noise, the energy—but sometimes I wonder if I’m running just to keep up. The kids are growing so fast, and I don’t want to miss a second, but damn, it’s a lot. Those altars downtown? They make me think—what am I building, what’s gonna outlast me? I keep telling myself I’ve got time, but the days blur. Gotta make sure I’m not just moving—I’m moving toward something."
+  }
+ ],
+ "readError": null
+}

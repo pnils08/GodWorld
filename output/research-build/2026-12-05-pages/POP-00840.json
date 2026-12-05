@@ -1,0 +1,35 @@
+{
+ "popid": "POP-00840",
+ "name": "Soledad Coleman",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "AI Safety Researcher (Anthropic)",
+  "Neighborhood": "Rockridge",
+  "OrginCity": "Oakland",
+  "BirthYear": "1990",
+  "ageAt2042": 52,
+  "Gender": "female",
+  "MaritalStatus": "single",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00001",
+  "employerName": "Anthropic",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 12 entries | ? → ? | Dominant:Neighborhood,Civic Perception,PrevEvening | Archetype:Drifter | AsOf:c116]\nY3C2 — [Neighborhood] stepped over a puddle reflecting the Tribune Tower neon and thought about taking a picture\nY3C2 — [Neighborhood] navigated the stroller traffic on College Avenue and silently judged the parking jobs near a coffee line\nY3C6 — [PrevEvening] heard about Lake Merritt Open-Air Book Market over in Lake Merritt last night\nY3C6 — [Daily] got roped into helping Elijah Brown haul something heavy up a flight of stairs\nY3C6 — [Daily] kept running into Elijah Brown this week — the neighborhood kind of coincidence\nY3C6 — [Neighborhood] compared rent notes with a neighbor over the fence in Rockridge near a cafe on the avenue\nY3C7 — [Lifestyle] looked up how something works and came away more amazed, not less\nY3C7 — [Lifestyle] started a small project with no deadline and no reason\nY3C7 — [Neighborhood] ran into someone familiar near a small business association\nY3C8 — [Sports-Fandom-Up-S] listened to the ninth inning on the porch radio and let the street hear it too\nY3C8 — [Personal-Composure-Up-S] found a quiet minute at a cafe on the avenue and the muffled thump of a car stereo playing last summer's hit\nY3C9 — [Daily-Drive-Up-S] handled responsibilities that didn't make the news near a coffee line\nY3C10 — [Work] badged into the Baylight office early and tried not to think about the protestors from last month\nY3C11 — [Sports-Fandom-Up-S] traded an extra ticket for a promise to bring the kid next time\nY3C11 — [Neighborhood-Sociability-Up-S] attended a small local gathering and stayed later than planned\nY3C11 — [Micro-Event-Composure-Up-S] realized the same seven meals had rotated for a month, and shrugged\nY3C12 — [Civic Perception-Openness-Up-S] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence\nY3C12 — [Daily-Warmth-Up-S] smelled something on the stove next door that belonged to childhood\nY3C12 — [Work] badged into the Baylight office early and tried not to think about the protestors from last month\nY3C12 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit\nY3C13 — [Civic Perception-Composure-Up-S] saw an Oakland Alternative Response Initiative team de-escalate a situation quietly on the corner\nY3C14 — [Neighborhood-Sociability-Down-S] set the table for one though their sister had said she might stop by\nY3C14 — [Personal-Warmth-Up-S] saw someone running for the bus make it, and felt weirdly invested\nY3C14 — [Civic Perception-Openness-Down-S] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C14 — [Neighborhood-Sociability-Up-M] had dinner with Elijah Brown at OakHouse"
+ },
+ "page": [
+  {
+   "createdAt": "2026-11-11T19:23:25.590Z",
+   "type": "reflection",
+   "customId": "cp-POP-00840-c115-PRESS-wed-fglleb",
+   "content": "I've seen Maurice Franklin around the neighborhood, but I don't really know them. I moved into my place in Rockridge, and so did they, I think around the same time. We haven't really talked, just nodded at each other when we see each other."
+  }
+ ],
+ "readError": null
+}

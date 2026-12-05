@@ -1,0 +1,41 @@
+{
+ "popid": "POP-00268",
+ "name": "Shane Phelps",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Janitor",
+  "Neighborhood": "Lake Merritt",
+  "OrginCity": "",
+  "BirthYear": "1982",
+  "ageAt2042": 60,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "2",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "UNTRACKED",
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 13 entries | ? → ? | Dominant:Neighborhood,Compressed,Education-FirstFriday | Archetype:Striver | Mods:relentless,outgoing,curious,unshakable,family-minded | AsOf:c115]\nY3C3 — [Background] rearranged the front room and kept walking in to look at it\nY3C3 — [Daily] the whole household traded theories over dinner about the holy_day\nY3C3 — [Holiday] the holiday season brings warmth to the city, with Hanukkah lights twinkling in windows and festive gatherings filling the air.\nY3C5 — [Daily] checked the housing market in Rockridge on their lunch break and realized they could actually afford it\nY3C5 — [Neighborhood] walked the perimeter of the Coliseum District Development and tried to picture what it would look like in five years\nY3C6 — [Neighborhood] walked the perimeter of the Coliseum District Development and tried to picture what it would look like in five years\nY3C6 — [Work] emptied the recycling bins in the Tenth Street Digital office and marveled at what people throw away\nY3C6 — [Civic Perception] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence\nY3C7 — [PrevEvening] sensed the after-effects of a busy night in the city\nY3C7 — [Neighborhood] walked through the alleyways behind Telegraph to avoid the weekend crowd\nY3C7 — [Lifestyle] learned a useless, wonderful fact and told two people\nY3C8 — [Daily-Composure-Up-S] caught a busker's tune on the corner and hummed it the rest of the walk\nY3C8 — [Sports-Fandom-Up-S] framed an old ticket stub that had finally earned its frame near a bench near the water\nY3C8 — [Civic Perception-Openness-Up-S] counted cranes on the skyline from the bus stop and got a different number than yesterday\nY3C9 — [Lifestyle-Openness-Up-S] read about something unfamiliar and kept pulling the thread near a quiet side street\nY3C9 — [Civic Perception-Composure-Up-S] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C10 — [Household] heard neighborhood kids playing outside\nY3C10 — [FirstFriday-Sociability-Up-S] enjoyed the art walk atmosphere\nY3C10 — [Lifestyle-Openness-Up-S] looked up how something works and came away more amazed, not less\nY3C11 — [Civic Perception-Composure-Up-S] braced for the sound of pile drivers and realized they had already started tuning it out\nY3C12 — [Neighborhood-Composure-Up-S] dodged the running groups circling the lake and found a quiet bench near the pergola\nY3C12 — [Daily-Integrity-Up-S] showed up to set up the chairs in the fellowship hall because if they didn't do it, no one would\nY3C12 — [Background-Composure-Up-S] reorganized a closet and found something thought lost\nY3C13 — [Daily-Warmth-Up-S] covered a friend's part of the tab without making it a thing near the lakeside path\nY3C13 — [TrustGuarded] had it out with Wei Thomas, and it did not settle\nY3C14 — [Daily-Warmth-Up-S] smelled something on the stove next door that belonged to childhood\nY3C14 — [Undocked-Audience] made a night of it for UNDOCKED — chairs in the hallway, someone keeping score on a napkin"
+ },
+ "page": [
+  {
+   "createdAt": "2026-07-23T00:55:17.968Z",
+   "type": "reflection",
+   "customId": "cp-POP-00268-c103-evening",
+   "content": "I walk down to the water's edge near the pergola after my shift. The way the lights bounce off the lake at night - that's what settles me. Doesn't matter how many trash cans I emptied today, the water's still there moving the same way it always has. Sometimes I sit on that one bench where the concrete's cracked just right to hold my coffee cup steady. Funny how after 30 years in this city, it's this patch of water that makes me feel both small and part of something big at the same time."
+  },
+  {
+   "createdAt": "2026-11-27T19:17:24.658Z",
+   "type": "reflection",
+   "customId": "cp-POP-00268-c117-PRESS-fri-aiiebg",
+   "content": "Maria, I appreciate you asking. And I’ll be straight with you — I don’t know that I’ve ever seen anybody get thanked for the things I notice out there. It’s the quiet stuff. The old guy who sweeps the same stretch of walkway every morning before the joggers show up. The woman who feeds the ducks even though she knows it’s not allowed, just because they look hungry. The kid who picks up a soda can that missed the bin and drops it in without looking around to see if anyone saw.\n\nNobody thanks them. They don’t expect it. But I see it. And I think that’s the point — the lake’s got its own rhythm, and the people who keep it decent are part of that rhythm. You don’t get a medal for it. You just do it because it needs doing.\n\nMe, I set up those chairs because if I didn’t, the fellowship hall would’ve been empty and the meeting would’ve been standing room only. And I covered the tab because my friend’s been going through a rough stretch and he didn’t need the spotlight on it. That’s not heroic. That’s just being a neighbor. The lake teaches you that — you don’t have to make a fuss. Just show up, do your part, and let the water keep moving."
+  }
+ ],
+ "readError": null
+}

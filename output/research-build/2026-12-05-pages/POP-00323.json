@@ -1,0 +1,35 @@
+{
+ "popid": "POP-00323",
+ "name": "Cooper Erazmo",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Upholstery Shop Owner",
+  "Neighborhood": "Laurel",
+  "OrginCity": "",
+  "BirthYear": "1994",
+  "ageAt2042": 48,
+  "Gender": "male",
+  "MaritalStatus": "single",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "SELF_EMPLOYED",
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 11 entries | ? → ? | Dominant:Holiday,Compressed,Daily | Archetype:Striver | Mods:driven,curious,steady,family-minded | AsOf:c116]\nY3C2 — [Holiday] the holiday season brings warmth to the city, with Hanukkah lights twinkling in windows and festive gatherings filling the air.\nY3C4 — [Personal] caught themselves narrating the day as if telling it to someone gone\nY3C4 — [Personal] wondered if a decision from years back had been the right one\nY3C4 — [Neighborhood] recognized a face from years ago across the street\nY3C6 — [Neighborhood] noticed three new pop-up restaurants on Telegraph and wondered how long any of them would last\nY3C7 — [Education] sought more information due to recent city events\nY3C7 — [Daily] crossed paths with someone familiar at a small park\nY3C7 — [Civic Perception] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C7 — [Civic Perception] counted cranes on the skyline from the bus stop and got a different number than yesterday\nY3C7 — [Civic Perception] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C8 — [Lifestyle-Openness-Up-S] learned a useless, wonderful fact and told two people\nY3C9 — [Daily-Drive-Up-S] handled responsibilities that didn't make the news\nY3C9 — [Civic Perception-Openness-Down-S] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C9 — [Background-Composure-Up-S] unpacked a box that had stayed sealed since the last move\nY3C10 — [FirstFriday-Sociability-Up-S] checked out a First Friday gallery\nY3C10 — [Civic Perception-Composure-Down-S] recognized the OARI van idling outside the corner store and knew better than to ask who they were waiting for\nY3C10 — [Personal-Composure-Up-S] found a quiet minute at the school gate and a sense of anticipation hangs in the air\nY3C11 — [Neighborhood-Sociability-Up-S] a flyer for a seniors lunch program flutters on a community bulletin board\nY3C11 — [Civic Perception-Composure-Down-S] a stack of garbage bags grows at the curb, drawing complaints from passersby\nY3C12 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit\nY3C13 — [Sports-Fandom-Up-S] the city buzzes with energy after the A's third straight win, fans wearing green and gold everywhere.\nY3C14 — [Strain] worked through another weekend and called it fine\nY3C14 — [PrevEvening-Outabout-Down-S] stayed in and watched Bay Area Alert last night"
+ },
+ "page": [
+  {
+   "createdAt": "2026-07-22T12:30:25.362Z",
+   "type": "reflection",
+   "customId": "cp-POP-00323-c103-morning",
+   "content": "I'm hoping the fabric shipment comes in today like they promised. Got that mid-century modern sofa job waiting on that teal tweed, and the client's been patient but I can tell she's itching to get it finished. Dreading another call from my daughter about her car troubles—love her to death, but every time that phone rings lately it's another repair bill I'm helping cover. Maybe today I'll finally get around to cleaning out the back storage room, though knowing me, I'll get distracted by some half-finished project instead. The neighborhood's changing fast with all these fancy renovations—makes me wonder how long a little shop like mine fits in here anymore."
+  }
+ ],
+ "readError": null
+}

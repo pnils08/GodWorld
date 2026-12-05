@@ -1,0 +1,35 @@
+{
+ "popid": "POP-00357",
+ "name": "Andrew Cook",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Neighborhood Watch Captain",
+  "Neighborhood": "West Oakland",
+  "OrginCity": "",
+  "BirthYear": "2002",
+  "ageAt2042": 40,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "1",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00028",
+  "employerName": "West Oakland Community Center",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 7 entries | ? → ? | Dominant:Micro-Event,Compressed,Daily | Archetype:Caretaker | Mods:family-minded | AsOf:c116]\nY2C51 — [Civic Perception] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY2C52 — [Civic Perception] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C1 — [Civic Perception] helped a neighbor navigate the West Oakland Stabilization Fund portal because the interface was confusing\nY3C1 — [Neighborhood] stepped over a puddle reflecting the Tribune Tower neon and thought about taking a picture\nY3C2 — [Personal] watched an old man feed pigeons like a ritual and wondered what theirs was\nY3C2 — [Civic Perception] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C2 — [Civic Perception] a line forms outside a small business newly funded by the stabilization fund, the owner handing out samples with a tired smile\nY3C2 — [Neighborhood] noticed West Oakland's changing landscape\nY3C3 — [Daily] spent the evening sorting a box of things that used to be someone's\nY3C4 — [Sports] stopped to watch the game replay on the bar tv, leaning against the counter near an old warehouse corridor\nY3C4 — [Personal] felt quietly proud of how they handled something small\nY3C6 — [Neighborhood] watched the fog roll over the port cranes from their front window\nY3C7 — [Civic Perception] helped a neighbor navigate the West Oakland Stabilization Fund portal because the interface was confusing\nY3C7 — [Civic Perception] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C8 — [Neighborhood-Outabout-Up-S] stepped over a puddle reflecting the Tribune Tower neon and thought about taking a picture\nY3C8 — [Neighborhood-Outabout-Up-S] watched the morning shuttles roll along the waterfront into the Baylight District and timed their own walk to beat them near an old warehouse corridor\nY3C8 — [Personal-Composure-Down-S] caught themselves narrating the day as if telling it to someone gone\nY3C9 — [Neighborhood-Outabout-Down-S] West Oakland feels quieter than usual, with fewer people on the streets and storefronts less bustling.\nY3C11 — [Civic Perception-Composure-Up-S] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C12 — [Civic Perception-Sociability-Up-S] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C14 — [Neighborhood-Outabout-Up-S] overheard a stranger asking the way to a new shop on the block and pointed them right to it\nY3C14 — [Neighborhood-Composure-Down-S] ran the numbers on staying put another year\nY3C14 — [FirstFriday-Openness-Up-S] discovered new local artists\nY3C14 — [Civic Perception-Warmth-Up-S] helped a neighbor navigate the West Oakland Stabilization Fund portal because the interface was confusing\nY3C14 — [Neighborhood-Sociability-Up-M] met Robert Hayes for coffee at West Side Cafe and lost track of the hour"
+ },
+ "page": [
+  {
+   "createdAt": "2026-11-02T23:00:29.748Z",
+   "type": "reflection",
+   "customId": "cp-POP-00357-c114-CONVO-mon",
+   "content": "Good to see you too, Robert. Yeah, it has been too long. With the neighborhood getting busier and all that's been happening, I feel like I've barely had time to catch my breath, let alone sit down with an old friend.\nThat sounds real good. There's a spot on Market that's been doing okay, and it's quiet enough to actually hear yourself think. How's Thursday morning looking for you?\nLet's say around nine. That way we can beat the lunch rush and have a proper catch-up. I'll bring some stories about the new folks moving into the neighborhood—plenty of chatter to share over coffee."
+  }
+ ],
+ "readError": null
+}

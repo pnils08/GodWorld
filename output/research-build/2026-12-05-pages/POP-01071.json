@@ -1,0 +1,35 @@
+{
+ "popid": "POP-01071",
+ "name": "Claire Ashford",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "author",
+  "Neighborhood": "Piedmont Ave",
+  "OrginCity": "",
+  "BirthYear": "2013",
+  "ageAt2042": 29,
+  "Gender": "female",
+  "MaritalStatus": "single",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00089",
+  "employerName": "Atlas Bay Architects",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 2 entries | ? → ? | Dominant:Sports,Neighborhood | Archetype:Drifter | AsOf:c114]\nY2C52 — [Neighborhood] grabbed coffee from the cart outside Kaiser Permanente Oakland before the morning rush hit\nY2C52 — [Daily] coped with the colder winter evening\nY3C1 — [Civic Perception] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence\nY3C1 — [Civic Perception] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C1 — [Neighborhood] watched the Anthropic shuttles roll into the Baylight District and wondered if the neighborhood was changing too fast\nY3C1 — [Neighborhood] heard the steady thump of a bassline from three cars down at the stoplight and nodded along\nY3C3 — [Neighborhood] haggled for a flat of bruised peaches at the Saturday market just to have a reason to talk to someone\nY3C5 — [Daily] ran the week's numbers again and counted what was going right for once\nY3C5 — [Micro-Event] realized the same seven meals had rotated for a month, and shrugged\nY3C5 — [Reputation] practiced what they would say if the draw ever landed on them\nY3C5 — [Reputation] spent the walk home insisting the DA should have sold instead of holding\nY3C6 — [Civic Perception] attended a community feedback session for the Fruitvale Transit Hub Phase II and actually felt heard\nY3C6 — [Lifestyle] looked up how something works and came away more amazed, not less\nY3C7 — [Daily] stayed thirty minutes after the service just catching up in the parking lot\nY3C8 — [Civic Perception-Composure-Up-S] braced for the sound of pile drivers and realized they had already started tuning it out\nY3C9 — [Sports-Win] checked the Civis Systems Field livestream just to see if the grass had been laid down yet\nY3C9 — [Civic Perception-Composure-Up-S] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C9 — [Civic Perception-Composure-Down-S] recognized the OARI van idling outside the corner store and knew better than to ask who they were waiting for near a tree-lined cafe\nY3C9 — [Sports-Fandom-Up-S] framed an old ticket stub that had finally earned its frame\nY3C10 — [Daily-Warmth-Up-S] retold an old family story and caught a detail they'd never noticed\nY3C11 — [Neighborhood-Composure-Down-S] waited a long time at the medical center before the appointment\nY3C12 — [PrevEvening-Outabout-Up-S] overheard coworkers talking about last night's scene near a calm sidewalk stretch\nY3C12 — [Sports-Fandom-Up-S] told the story of their first A's game again, and nobody minded near a tree-lined cafe\nY3C13 — [Career-Hired] Hired at Atlas Bay Architects (the masters counted)\nY3C13 — [Personal-Openness-Down-S] caught themselves arguing with a new idea before they had heard the end of it\nY3C13 — [Neighborhood-Outabout-Up-S] overheard a stranger asking the way to a new shop on the block and pointed them right to it\nY3C14 — [Personal-Openness-Up-S] re-read an old journal page and didn't recognize the handwriting mood\nY3C14 — [Civic Perception-Openness-Up-S] attended a community feedback session for the Fruitvale Transit Hub Phase II and actually felt heard\nY3C14 — [Neighborhood-Family-Up-S] bought pastries for the Sunday table at Montclair Patisserie\nY3C14 — [Neighborhood-Warmth-Up-M] stopped by Mateo Nguyen's place and stayed longer than planned"
+ },
+ "page": [
+  {
+   "createdAt": "2026-10-30T18:19:01.332Z",
+   "type": "reflection",
+   "customId": "cp-POP-01071-c113-PRESS-fri-fboknb",
+   "content": "To be honest, I haven't really noticed much of a change around here on Piedmont Ave, but I've heard that West Oakland is getting more crowded. I mean, I checked the Civis Systems Field livestream the other day and it looked like they were making some progress, but that's about it. I don't really know what's going on over there."
+  }
+ ],
+ "readError": null
+}

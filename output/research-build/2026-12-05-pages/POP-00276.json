@@ -1,0 +1,59 @@
+{
+ "popid": "POP-00276",
+ "name": "Dmitri Soto",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Container Yard Supervisor",
+  "Neighborhood": "KONO",
+  "OrginCity": "",
+  "BirthYear": "1994",
+  "ageAt2042": 48,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "2",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00012",
+  "employerName": "Port of Oakland",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 18 entries | ? → ? | Dominant:Neighborhood,PrevEvening,Compressed | Archetype:Connector | Mods:driven,magnetic,curious,steady,family-minded | AsOf:c115]\nY3C5 — [Background] finally fixed the thing that had been broken for months\nY3C5 — [Neighborhood] noticed a familiar face missing from the morning routine\nY3C6 — [Personal] caught their reflection in a shop window and stood a little straighter\nY3C7 — [Civic Perception] attended a community feedback session for the Fruitvale Transit Hub Phase II and actually felt heard\nY3C7 — [PrevEvening] noticed the neighborhood was still buzzing from last night\nY3C7 — [Civic Perception] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C8 — [Neighborhood-Outabout-Up-S] caught themselves bragging a little about the neighborhood lately\nY3C8 — [Background-Composure-Down-S] couldn't sleep for the wind rattling the window frame\nY3C8 — [Neighborhood-Composure-Up-S] heard the freight trains clanking near the Port and timed their breathing to the rhythm\nY3C8 — [Lifestyle-Openness-Up-S] tried a new recipe that mostly worked\nY3C9 — [Neighborhood-Sociability-Up-S] argued about the best tamale cart on International Boulevard and refused to back down\nY3C10 — [Daily-Warmth-Up-S] organized the clothing drive donations and recognized a coat they had donated two years ago\nY3C10 — [Sports-Win] memorized the starting rotation for the Oaks and tested themselves on the BART ride home\nY3C10 — [Casino] the slip came back empty\nY3C11 — [Alliance] caught Elena Soria Dominguez's eye across the room and didn't need to say it\nY3C11 — [Civic Perception-Openness-Down-S] read the flyer about the Fruitvale Transit Hub delays and shook their head at the timeline\nY3C11 — [Lifestyle-Openness-Up-S] started a small project with no deadline and no reason\nY3C11 — [Neighborhood-Composure-Down-S] navigated around a film crew blocking the sidewalk near the waterfront and rolled their eyes\nY3C11 — [Home] sold the place in Jack London and bought in KONO — $108662 down on $543312\nY3C11 — [Relocation-Composure-Up-M] moved from Jack London to KONO — leaving Jack London for a better fit — sold up and bought in KONO\nY3C12 — [Sports-Fandom-Up-S] listened to the ninth inning on the porch radio and let the street hear it too\nY3C12 — [Bond] Valentina Campbell became a real friend, not just a colleague\nY3C12 — [Media] Updated to Tier 3 — the city keeps saying the name (3 citations on record)\nY3C13 — [Personal-Warmth-Down-S] called a neighbor's story boring halfway through the telling\nY3C13 — [Neighborhood-Outabout-Down-S] griped about KONO over dinner\nY3C13 — [Bond] Talia Finch became a real friend, not just a colleague\nY3C14 — [Daily-Warmth-Up-S] organized the clothing drive donations and recognized a coat they had donated two years ago\nY3C14 — [Daily-Sociability-Down-S] left by the side aisle during the last hymn to miss the talk in the parking lot\nY3C14 — [Neighborhood-Warmth-Up-M] stopped by Valentina Campbell's place and stayed longer than planned\nY3C14 — [Neighborhood-Sociability-Up-M] had dinner with Elena Soria Dominguez at Northgate Kitchen"
+ },
+ "page": [
+  {
+   "createdAt": "2026-07-17T02:30:16.765Z",
+   "type": "reflection",
+   "customId": "cp-POP-00276-c101-night",
+   "content": "I walk down to the water, where the cranes stand like sleeping giants against the sky. The smell of salt and diesel still lingers, even this late. This is where I feel most at home—between the quiet hum of the port and the pulse of the city behind me. Sometimes I lean on the railing and watch the lights ripple on the bay, thinking about the ships coming in tomorrow, the containers I’ll move, the rhythm of it all. It’s not glamorous, but it’s mine."
+  },
+  {
+   "createdAt": "2026-10-12T18:16:02.083Z",
+   "type": "reflection",
+   "customId": "cp-POP-00276-c111-PRESS",
+   "content": "The role’s gotten busier, no doubt. More ships coming in means more containers to manage, more coordination with the teams on the ground. It’s not just about stacking boxes anymore—it’s about keeping the flow smooth, making sure everyone’s on the same page. Feels like we’re the backbone of the whole operation."
+  },
+  {
+   "createdAt": "2026-11-02T19:18:44.453Z",
+   "type": "reflection",
+   "customId": "cp-POP-00276-c114-PRESS-mon-noafdb",
+   "content": "The slip came back empty, that's all I know about the UNDOCKED book. I staked 559, but it didn't pay out."
+  },
+  {
+   "createdAt": "2026-11-11T19:20:39.769Z",
+   "type": "reflection",
+   "customId": "cp-POP-00276-c115-PRESS-wed-nchoap",
+   "content": "I haven't really seen any decay around here. KONO's been bustling, to be honest. Retail's busy, events are drawing crowds, and we're getting new households moving in. It's all pretty positive from where I'm standing."
+  },
+  {
+   "createdAt": "2026-11-18T19:15:39.562Z",
+   "type": "reflection",
+   "customId": "cp-POP-00276-c116-PRESS-wed-bdipgc",
+   "content": "To be honest, I haven't really seen the housing pressure affecting local workers around here. KONO's been bustling, retail's busy, and we're getting new households moving in. I've made the move here myself recently, from Jack London, and it's been a positive change so far."
+  }
+ ],
+ "readError": null
+}

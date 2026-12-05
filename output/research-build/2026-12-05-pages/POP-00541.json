@@ -1,0 +1,41 @@
+{
+ "popid": "POP-00541",
+ "name": "Theo Burkes",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Rapper",
+  "Neighborhood": "Downtown",
+  "OrginCity": "",
+  "BirthYear": "2007",
+  "ageAt2042": 35,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "2",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "SELF_EMPLOYED",
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 9 entries | ? → ? | Dominant:Personal,PrevEvening,Neighborhood | Archetype:Drifter | AsOf:c116]\nY2C51 — [Money] moved up in the world — the ledger says so\nY2C52 — [Money] the ground gave a little — 3 rungs down in one season\nY3C2 — [Neighborhood] Downtown is thriving, with events drawing crowds and new faces adding to the vibrant mix of the neighborhood. near a bench outside the courthouse\nY3C2 — [Lifestyle] spent too long in a bookstore aisle they'd never stopped at\nY3C3 — [Neighborhood] noticed the new streetlights went in before anyone had to ask\nY3C5 — [Neighborhood] recognized a face from years ago across the street\nY3C6 — [Civic Perception] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence\nY3C6 — [Background] had a quiet moment at home near a late-night diner\nY3C6 — [Neighborhood] overheard a stranger asking about rents on a block nobody used to ask about\nY3C6 — [Neighborhood] noticed another new spot opening up in Downtown\nY3C7 — [PrevEvening] noticed neighbors being more watchful today near City Hall steps\nY3C7 — [Civic Perception] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C8 — [Civic Perception-Composure-Down-S] recognized the OARI van idling outside the corner store and knew better than to ask who they were waiting for\nY3C9 — [Civic Perception-Composure-Down-S] recognized the OARI van idling outside the corner store and knew better than to ask who they were waiting for\nY3C9 — [Civic Perception-Openness-Up-S] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence near a public office lobby\nY3C9 — [Neighborhood-Sociability-Up-S] traded produce over a fence and came out ahead\nY3C10 — [Daily-Warmth-Up-S] carried three boxes of canned goods from the pantry truck and felt it in their lower back\nY3C11 — [PrevEvening-Composure-Down-S] stayed cautious after hearing last night felt tense\nY3C12 — [Friction] the for-rent signs outnumbered the welcome mats this month\nY3C12 — [Civic Perception-Openness-Down-S] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C13 — [Civic Perception-Composure-Up-S] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C13 — [Undocked-Audience] made a night of it for UNDOCKED — chairs in the hallway, someone keeping score on a napkin near a busy plaza\nY3C14 — [Faith-Warmth-Up-S] joined the Easter observance at Telegraph Presbyterian Fellowship\nY3C14 — [Daily-Family-Down-S] went to bed without answering their partner's question about the day\nY3C14 — [Neighborhood-Outabout-Up-S] felt quietly lucky to call Downtown home"
+ },
+ "page": [
+  {
+   "createdAt": "2026-09-23T18:16:07.593Z",
+   "type": "reflection",
+   "customId": "cp-POP-00541-c108-PRESS",
+   "content": "Honestly, I don't know much about what's going on in Fruitvale, I've been focused on my own thing in Downtown. I've heard some people talking about how it's not doing great, but I don't really have any insight into that. I've been busy with my music and taking care of my kids."
+  },
+  {
+   "createdAt": "2026-09-30T18:16:27.853Z",
+   "type": "reflection",
+   "customId": "cp-POP-00541-c109-PRESS",
+   "content": "Honestly, I don't really feel like Downtown is decaying or lacking initiatives. I mean, I've seen new faces around and events that bring people together. It feels like the neighborhood is thriving to me."
+  }
+ ],
+ "readError": null
+}

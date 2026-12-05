@@ -1,0 +1,35 @@
+{
+ "popid": "POP-01068",
+ "name": "Kai Tanaka",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "artist",
+  "Neighborhood": "Fruitvale",
+  "OrginCity": "",
+  "BirthYear": "1995",
+  "ageAt2042": 47,
+  "Gender": "",
+  "MaritalStatus": "single",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00183",
+  "employerName": "Bayline 6",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 7 entries | ? → ? | Dominant:Neighborhood,Holiday,Sports | Archetype:Drifter | AsOf:c116]\nY3C3 — [Neighborhood] double-checked the locks after talk of break-ins nearby near a corner market\nY3C4 — [Civic Perception] recognized the OARI van idling outside the corner store and knew better than to ask who they were waiting for near a vendor by the transit stop\nY3C4 — [Civic Perception] saw an Oakland Alternative Response Initiative team de-escalate a situation quietly on the corner\nY3C4 — [Faith] joined the Epiphany observance at St. Esperanza Parish\nY3C6 — [Neighborhood] the crowd at the transit hub buzzed about the game long after the final play\nY3C6 — [PrevEvening] heard about Temescal Street Vendors Block over in Temescal last night\nY3C6 — [Neighborhood] navigated the stroller traffic on College Avenue and silently judged the parking jobs\nY3C7 — [Career-Hired] Hired at Bayline 6\nY3C7 — [Sports] the chatter at the corner store turns to the A's recent win and the Oaks' pre-season frustrations\nY3C7 — [Civic Perception] attended a community feedback session for the Fruitvale Transit Hub Phase II and actually felt heard near a taqueria patio\nY3C7 — [Daily] put on their good suit for the Sunday service because some traditions still matter\nY3C8 — [PrevEvening-Sociability-Up-S] heard Jack London was packed last night\nY3C8 — [Daily-Warmth-Up-S] retold an old family story and caught a detail they'd never noticed\nY3C8 — [Civic Perception-Composure-Up-S] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C9 — [Personal-Composure-Up-S] found a quiet minute at a corner market and counted what was going right for once\nY3C10 — [PrevEvening-Composure-Down-S] stayed cautious after hearing last night felt tense near a taqueria patio\nY3C10 — [Neighborhood-Outabout-Up-S] felt quietly lucky to call Fruitvale home\nY3C11 — [Daily-Warmth-Up-S] carried three boxes of canned goods from the pantry truck and felt it in their lower back\nY3C12 — [Background-Composure-Down-S] couldn't sleep for the wind rattling the window frame near a taqueria patio\nY3C12 — [Sports-Fandom-Up-S] stopped to watch the game replay on the bar tv, leaning against the counter near a market near the tracks\nY3C13 — [Neighborhood-Outabout-Up-S] watched the morning shuttles roll along the waterfront into the Baylight District and timed their own walk to beat them\nY3C14 — [Personal-Openness-Down-S] caught themselves arguing with a new idea before they had heard the end of it\nY3C14 — [Civic Perception-Openness-Up-S] the Fruitvale Transit Hub Phase II is sparking excitement, with plans for a brighter future taking shape."
+ },
+ "page": [
+  {
+   "createdAt": "2026-11-06T19:19:41.387Z",
+   "type": "reflection",
+   "customId": "cp-POP-01068-c114-PRESS-fri-nlheag",
+   "content": "To be honest, I haven't really thought much about The A's and their community engagement in West Oakland. I live in Fruitvale, and while I'm aware of the team, it's not something that's directly impacted my daily life. I mean, I know they're based in Oakland, but my connection to them is pretty casual. I do notice when there's a lot of activity around the city, and sometimes I hear conversations about the team, but it's not something I engage with regularly."
+  }
+ ],
+ "readError": null
+}

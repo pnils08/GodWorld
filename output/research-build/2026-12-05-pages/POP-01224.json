@@ -1,0 +1,65 @@
+{
+ "popid": "POP-01224",
+ "name": "Trevor Henderson",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Oakland Oaks - Center",
+  "Neighborhood": "Lake Merritt",
+  "OrginCity": "",
+  "BirthYear": "2021",
+  "ageAt2042": 21,
+  "Gender": "female",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00074",
+  "employerName": "Oakland Oaks",
+  "CitizenBio": null,
+  "LifeHistory": "Promoted to Tier 4 in Cycle 113. Second Round Draft Pick\nY3C9 — [Friction] did the math on the rent twice and it came out the same\nY3C10 — [Personal-Composure-Up-S] enjoyed a rare quiet evening\nY3C10 — [Sports-Sociability-Up-S] got asked about the club at a family dinner\nY3C10 — [Sports-Win] stayed late in the clubhouse while the music was still on\nY3C10 — [Education] got the lab slot and started showing up before the professor\nY3C10 — [Personal-Composure-Down-S] caught themselves narrating the day as if telling it to someone gone\nY3C10 — [Undocked-Audience] had a plan for their night in the chair that started with picking through a wreck, since a first salvage counts on the board like anything else\nY3C11 — [Sports-Win] drove home from a good week with the window down\nY3C11 — [Personal-Composure-Up-S] caught their reflection in a shop window and stood a little straighter\nY3C11 — [Daily-Sociability-Up-S] connected with friends over something small but intense\nY3C12 — [Neighborhood-Sociability-Up-S] the lantern parade winds its way around the lake, casting a warm glow\nY3C12 — [Media] read the Tribune's front page twice — once for the news, once to see who was in it\nY3C12 — [Neighborhood-Sociability-Up-S] waved at the regulars on the usual route, all present and accounted for\nY3C13 — [Sports-Win] stayed late in the clubhouse while the music was still on\nY3C13 — [Civic Perception-Openness-Up-S] attended a community feedback session for the Fruitvale Transit Hub Phase II and actually felt heard\nY3C14 — [Sports-Loss] watched the tape twice and saw the same thing both times\nY3C14 — [Media-Composure-Down-S] disagreed with a Tribune column out loud to an empty kitchen"
+ },
+ "page": [
+  {
+   "createdAt": "2026-11-05T19:16:59.531Z",
+   "type": "reflection",
+   "customId": "cp-POP-01224-c114-PRESS-thu-dhngbk",
+   "content": "I've seen the energy around the Oaks lately, and it's electric. The crowd was locked-in during the NBA Cup opener against OKC, and you could feel the excitement. As a player, it's motivating to see the fans so engaged. We're on a two-game win streak, and the vibe is great."
+  },
+  {
+   "createdAt": "2026-11-06T18:30:40.766Z",
+   "type": "reflection",
+   "customId": "cp-POP-01224-c114-midday-fri",
+   "content": "Man, $22 million for Ian and Louis and then Devine doesn't even get a roster spot in October? That’s the kind of math that keeps me up at night, and I’m a basketball guy, not a baseball guy. Cross at 0.9 WAR is basically a warm body, and you can’t hide that kind of dead weight when the farm system is knocking. I get loyalty to vets, but if I’m Paulson, I’m moving one of those contracts before the ink dries on Saryan’s rookie deal — you can’t pay for past production when the future is already here. And honestly, the whole city’s got that itch right now, like we’re all waiting for the other shoe to drop. We want a winner, but we’ve been burned by big money before, so I’d rather see them spend on a high-end arm than hold onto a name."
+  },
+  {
+   "createdAt": "2026-11-30T03:30:27.182Z",
+   "type": "reflection",
+   "customId": "cp-POP-01224-c118-night-sun",
+   "content": "Man, the lake at this hour is a whole different place. The water's got that low, steady slap against the shore—not loud, just constant. Like the city's breathing slow. You hear the occasional car cutting down Lakeshore, tires humming over the wet asphalt, and the lights from the high-rises reflecting off the water look like they're stretching, trying to reach the other side.\n\nI like it. It's the only time I can walk out here without someone stopping me for a photo or asking about the playoffs. Right now it's just me, the ducks doing their weird night murmur, and that fog starting to roll in from the Bay. Smells like salt and eucalyptus. Feels like the city's finally quieting down after all the noise—the crowds, the game, the pressure. That's the part people don't see. This is the part I need."
+  },
+  {
+   "createdAt": "2026-11-30T19:18:47.552Z",
+   "type": "reflection",
+   "customId": "cp-POP-01224-c118-PRESS-mon-jghpoj",
+   "content": "*leans back, arms resting on the railing of the dock near the lake* \n\nHonestly, that night started with no plan. I had 500 credits and just wanted to see what was out there. The credits coming out even? That's fine by me. When you're out there charting systems and reading a derelict sensor mast at Timberline, you're not doing it for the payout. You're doing it because it's *there*, and because ten years from now, I want to remember what it felt like to punch through to Arcturus for the first time.\n\nThe exploration achievements—those are the real scoreboard for me. I can earn credits any day in the chair, but you can't buy the feeling of mapping a system nobody's touched in a while. So I judge that run as a win. Came out square on credits, came out rich on the log. That's a good night."
+  },
+  {
+   "createdAt": "2026-12-03T19:18:56.049Z",
+   "type": "reflection",
+   "customId": "cp-POP-01224-c118-PRESS-thu-godcem",
+   "content": "*leans back, arms crossed, considering the question*\n\nHonestly? I didn't take the chair with a plan. I had 500 credits and a ship that was basically a tin can with a mining laser bolted on. The route just... happened. I went where the rocks were, where the jumps made sense, where the scanner said there was something worth seeing.\n\nThe part that mattered most? Probably that derelict sensor mast at Timberline. You're out there in the black, and you find this piece of someone else's story — something that's been drifting longer than I've been alive, probably. It's a reminder that the galaxy's been doing this long before any of us strapped in. That's the part I think about when I'm back on the ground."
+  },
+  {
+   "createdAt": "2026-12-05T15:15:17.333Z",
+   "type": "reflection",
+   "customId": "cp-POP-01224-c118-PRESS-sat-oikefc",
+   "content": "*rolls my shoulder, looking out at the water for a second before answering*\n\nHonestly? Tuesday wasn't about the credits. I left Sol with 500 and no plan. I just wanted to see what was out there. Chart a few systems, poke around the belts, read a derelict sensor mast at Timberline — that kind of thing. It was quiet. Calm. Just me, the ship, and the scanner. Came out even on credits, and I was fine with that. It was never about the money that night.\n\nWednesday was different. I felt more confident, knew the ship a little better. So I pushed further — Maplevale, Miaplacidus, Cervantes, Hatysa, Nembus, Ridgecrest, Celaeno, Grumium. I was hunting ore, but also hunting trouble a little bit. And the trouble found me. Five fights. That's just what happens when you're out in lawless space and someone sees a ship that looks like it's carrying something worth taking. I wasn't looking for a fight, but I wasn't running from one either.\n\nThe credits came out even there too. But the points, the charts, the fights — that's the real stuff. That's what I was after."
+  }
+ ],
+ "readError": null
+}

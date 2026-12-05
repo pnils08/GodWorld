@@ -1,0 +1,35 @@
+{
+ "popid": "POP-00677",
+ "name": "Tio Rio",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Jade Jewelry Artisan",
+  "Neighborhood": "Chinatown",
+  "OrginCity": "",
+  "BirthYear": "1984",
+  "ageAt2042": 58,
+  "Gender": "male",
+  "MaritalStatus": "divorced",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "SELF_EMPLOYED",
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 7 entries | ? → ? | Dominant:Neighborhood,Compressed,Reputation | Archetype:Anchor | Mods:steady,family-minded | AsOf:c116]\nY3C3 — [Neighborhood] grabbed coffee from the cart outside Kaiser Permanente Oakland before the morning rush hit\nY3C3 — [Neighborhood] argued about the best tamale cart on International Boulevard and refused to back down near a small bakery line\nY3C4 — [Daily] handled responsibilities that didn't make the news\nY3C4 — [Micro-Event] drove the whole way home without remembering a single turn\nY3C4 — [Sports] planned the whole weekend around a day game\nY3C4 — [Personal] remembered a teacher who'd said one thing that stuck\nY3C5 — [Lifestyle] learned a useless, wonderful fact and told two people\nY3C5 — [Faith] pitched in with Bay Pure Land Buddhist Temple's response effort\nY3C5 — [Neighborhood] helped someone carry groceries up the block\nY3C6 — [Neighborhood] grabbed coffee from the cart outside Kaiser Permanente Oakland before the morning rush hit\nY3C6 — [Civic Perception] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C6 — [Background] rearranged the front room and kept walking in to look at it\nY3C6 — [Lifestyle] tried a new recipe that mostly worked\nY3C7 — [Daily] showed up to set up the chairs in the fellowship hall because if they didn't do it, no one would\nY3C9 — [Daily-Warmth-Up-S] organized the clothing drive donations and recognized a coat they had donated two years ago\nY3C10 — [Personal-Composure-Up-S] realized they're becoming more like an older relative — and didn't mind\nY3C10 — [Neighborhood-Outabout-Up-S] overheard a stranger asking the way to a new shop on the block and pointed them right to it\nY3C10 — [Civic Perception-Openness-Up-S] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence\nY3C11 — [Daily-Family-Up-S] cooked an old family recipe from memory, mostly getting it right\nY3C12 — [Media] disagreed with a Tribune column out loud to an empty kitchen\nY3C13 — [Civic Perception-Composure-Down-S] recognized the OARI van idling outside the corner store and knew better than to ask who they were waiting for\nY3C14 — [Personal-Warmth-Up-S] saw someone running for the bus make it, and felt weirdly invested\nY3C14 — [Neighborhood-Openness-Up-S] sat in the folding chairs at Elders in Place Program longer than they meant to, listening\nY3C14 — [Casino-Loss-M] the slip came back empty"
+ },
+ "page": [
+  {
+   "createdAt": "2026-11-04T18:30:21.782Z",
+   "type": "reflection",
+   "customId": "cp-POP-00677-c114-midday-wed",
+   "content": "Baseball talk always gets loud around here, but I see it like I see my jade—you don't rush a good piece just because folks are impatient. That $22 million for Devine and Cross, that's a lot of stone with cracks in it. The kids, Saryan and Valencia, they're like raw nephrite—unpolished, but you can feel the weight. Me, I'd let the veterans go and trust the young hands to learn by working. But I'm just a man with a bench and a hammer, not a general manager. Mostly, I hope the team stays steady, like we do here in Chinatown—win or lose, we show up."
+  }
+ ],
+ "readError": null
+}

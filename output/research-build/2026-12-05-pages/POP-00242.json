@@ -1,0 +1,47 @@
+{
+ "popid": "POP-00242",
+ "name": "Jaden Phillips",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Barista",
+  "Neighborhood": "Uptown",
+  "OrginCity": "",
+  "BirthYear": "1980",
+  "ageAt2042": 62,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "1",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "SELF_EMPLOYED",
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "Y3C4 — [CareerState] industry=service|employer=large|level=1|tenure=2|income=low|careerMod=0.93|lastT=0|skill=general:0.21,operations:0.03|bizId=SELF_EMPLOYED|Updated:c108\n[Compressed: 19 entries | ? → ? | Dominant:Civic Perception,Work,Strain | Archetype:Connector | Mods:relentless,magnetic,warm,curious | AsOf:c115]\nY3C6 — [Strain] worked through another weekend and called it fine\nY3C6 — [Micro-Event] realized the same seven meals had rotated for a month, and shrugged near a gallery opening\nY3C7 — [Strain] could not switch off, even at the table\nY3C7 — [Media] saved the Tribune clipping with their neighborhood in it — the good one\nY3C8 — [Strain] the third late night this week, and the ceiling again at four\nY3C8 — [Education] explored gallery exhibitions for learning\nY3C8 — [Work] left work thinking about a rush-hour counter\nY3C8 — [Personal-Warmth-Up-S] heard a kid explain something to a parent with total authority and grinned\nY3C8 — [Daily-Composure-Down-S] noticed the listing price on a place like theirs and read it twice\nY3C9 — [Strain] worked through another weekend and called it fine\nY3C9 — [Civic Perception-Composure-Up-S] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C9 — [Media] read the Tribune's front page twice — once for the news, once to see who was in it\nY3C9 — [Neighborhood-Openness-Up-S] walked the perimeter of the Coliseum District Development and tried to picture what it would look like in five years\nY3C10 — [Strain] could not switch off, even at the table\nY3C10 — [Neighborhood-Outabout-Up-S] overheard a stranger asking the way to a new shop on the block and pointed them right to it near a bar patio\nY3C10 — [Media] disagreed with a Tribune column out loud to an empty kitchen\nY3C10 — [Neighborhood-Sociability-Up-S] a flyer for a seniors lunch program flutters on a community bulletin board\nY3C11 — [Strain] the third late night this week, and the ceiling again at four\nY3C11 — [Civic Perception-Composure-Up-S] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C11 — [Neighborhood-Composure-Down-S] ran the numbers on staying put another year\nY3C12 — [Strain] worked through another weekend and called it fine\nY3C12 — [Education] engaged lightly with educational or informational content\nY3C12 — [Neighborhood-Outabout-Up-S] felt quietly lucky to call Uptown home near a street mural\nY3C12 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit\nY3C12 — [Daily-Outabout-Up-S] felt energy from seasonal change\nY3C12 — [Personal-Composure-Down-S] caught themselves narrating the day as if telling it to someone gone near Fox Theater frontage\nY3C13 — [Strain] worked through another weekend and called it fine\nY3C13 — [Education-Composure-Down-S] sought more information due to recent city events\nY3C13 — [Personal-Composure-Up-S] found a quiet minute at a late-night counter and felt the season starting to turn\nY3C13 — [Civic Perception-Composure-Down-S] recognized the OARI van idling outside the corner store and knew better than to ask who they were waiting for\nY3C14 — [Strain] worked through another weekend and called it fine\nY3C14 — [Lifestyle-Openness-Down-S] turned down the class a friend invited them to and said they were tired"
+ },
+ "page": [
+  {
+   "createdAt": "2026-07-06T20:30:18.638Z",
+   "type": "reflection",
+   "customId": "cp-POP-00242-c100-afternoon",
+   "content": "That damn espresso machine sputtered again this morning—third time this week. Not the big industrial one, but the little backup I keep for pour-overs. It’s not even the mess that gets me, it’s the sound. Like it’s gasping. Makes my teeth ache. But then Laila came in, usual oat milk cortado, and she laughed when it hiccuped. Said it sounded like her old car trying to start in winter. Funny how a thing that grates on you alone becomes a joke shared. Still. I should really get it fixed."
+  },
+  {
+   "createdAt": "2026-08-06T17:30:17.528Z",
+   "type": "reflection",
+   "customId": "cp-POP-00242-c102-midday",
+   "content": "That new mural by the old record store is almost done—the one with the hummingbirds. Makes me smile every time I pass it, though I can't quite place why. Saw Henry Rivas jogging by the shop this morning looking grim; wonder if he's thinking about that bullpen move. The air's been different this week, not just the chill but something restless underneath it. Kept noticing how many people walk with their heads down now, even in broad daylight."
+  },
+  {
+   "createdAt": "2026-10-22T12:30:21.718Z",
+   "type": "reflection",
+   "customId": "cp-POP-00242-c112-morning",
+   "content": "The espresso machine. That little backup one sputtering like it's got emphysema. It's not the machine, it's the sound — like something is gasping for air first thing in the morning, and I'm already tired before the day's even started. Does it matter? Not really. It's just that everything feels like it's held together with tape these days, and I'm the one holding the tape. I think I'm just worn down, and the machine is an easy thing to blame."
+  }
+ ],
+ "readError": null
+}

@@ -1,0 +1,53 @@
+{
+ "popid": "POP-00205",
+ "name": "Travis Golin",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Construction laborer",
+  "Neighborhood": "Jack London",
+  "OrginCity": "",
+  "BirthYear": "1998",
+  "ageAt2042": 44,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "2",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00057",
+  "employerName": "Anchor Build",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 18 entries | ? → ? | Dominant:Neighborhood,Daily,Lifestyle | Archetype:Connector | Mods:driven,magnetic,warm,curious,steady,family-minded,often out | AsOf:c115]\nY3C5 — [Neighborhood] traded produce over a fence and came out ahead\nY3C6 — [Neighborhood] dodged the running groups circling the lake and found a quiet bench near the pergola\nY3C6 — [Civic Perception] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C7 — [Background] felt a slight shift in background mood\nY3C7 — [Friction] heard the rent talk on the block turn sharp\nY3C7 — [Daily] listened to the gutters work all night and checked them at dawn\nY3C7 — [PrevEvening] avoided Jack London after hearing about last night's crowds\nY3C7 — [Money] an unplanned $6400 week — savings took the hit\nY3C8 — [Background-Composure-Up-S] unpacked a box that had stayed sealed since the last move\nY3C9 — [Background-Composure-Up-S] spent time at a corner store; routine stop\nY3C9 — [Micro-Event-Composure-Down-S] answered 'how's it going' the exact same way for the fifth time this week\nY3C9 — [PrevEvening-Outabout-Up-S] stood by the bar at a late-night counter, nodding along to the DJ’s set\nY3C9 — [Personal-Composure-Up-S] realized they're becoming more like an older relative — and didn't mind\nY3C10 — [Education] explored arts education in Jack London\nY3C10 — [Personal-Integrity-Up-S] kept a small promise to themselves nobody else knew about\nY3C10 — [PrevEvening-Outabout-Up-S] ran into neighbors at Jack London Cozy Nights Film Series\nY3C10 — [Civic Perception-Openness-Down-S] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C11 — [Relationship] had a minor disagreement with someone they know\nY3C11 — [Education] engaged lightly with educational or informational content\nY3C11 — [Daily-Warmth-Up-S] carried three boxes of canned goods from the pantry truck and felt it in their lower back\nY3C12 — [Neighborhood-Outabout-Up-S] caught themselves bragging a little about the neighborhood lately near a bar patio\nY3C12 — [Neighborhood-Outabout-Up-S] caught themselves bragging a little about the neighborhood lately\nY3C12 — [PrevEvening-Sociability-Up-S] avoided Uptown after hearing about last night's crowds\nY3C12 — [PrevEvening-Outabout-Up-S] headed over to Fruitvale Community Bloom Festival in Fruitvale last night\nY3C13 — [Civic Perception-Sociability-Down-S] saw the sign-up sheet for the recreation center clean-up and walked past it a second time\nY3C13 — [Sports-Fandom-Up-S] told the story of their first A's game again, and nobody minded\nY3C14 — [Education-Drive-Up-S] took small steps toward self-development\nY3C14 — [Media-Composure-Down-S] disagreed with a Tribune column out loud to an empty kitchen\nY3C14 — [Media-Warmth-Up-S] saved the Tribune clipping with their neighborhood in it — the good one\nY3C14 — [Daily-Family-Up-M] played catch with Yolanda Beckford until it got too dark to see the ball\nY3C14 — [Bond] Helena Morr became a real friend, not just a colleague"
+ },
+ "page": [
+  {
+   "createdAt": "2026-06-18T00:30:11.802Z",
+   "type": "reflection",
+   "customId": "cp-POP-00205-c97-evening",
+   "content": "The A’s losing streak is getting to me—not just the games, but how quiet the neighborhood feels when the team’s down. Talked to Manfred earlier about his kid’s birthday party this weekend; I should pick up something small but meaningful, maybe a vintage baseball card. Been meaning to call my sister, but every time I sit down, I remember it’s late back east. The air smells like eucalyptus tonight, sharp and clean, but I can’t shake this restless itch to *do* something—like if I don’t move, I’ll miss whatever’s coming next."
+  },
+  {
+   "createdAt": "2026-06-28T20:30:12.924Z",
+   "type": "reflection",
+   "customId": "cp-POP-00205-c100-afternoon",
+   "content": "Sergio and I—we’re solid, but it’s not like it used to be. Work brought us together, and even though we don’t see each other as much these days, there’s still respect there. He’s always been reliable, someone I could count on when things got tight. But lately, it feels like we’re orbiting each other, not really connecting. Maybe it’s just life pulling us in different directions—no hard feelings, just distance."
+  },
+  {
+   "createdAt": "2026-07-05T00:30:14.523Z",
+   "type": "reflection",
+   "customId": "cp-POP-00205-c100-evening",
+   "content": "Sergio and I... it's complicated. We used to be tight, like brothers almost, but now it feels like we're just passing ships. I miss the way we'd talk for hours after work, shooting the breeze about everything and nothing. These days, it's mostly texts—quick hellos, maybe a coffee catch-up here and there. I keep telling myself it's just life getting in the way, but deep down, I wonder if we’ve both changed too much. Still, whenever we do connect, it feels easy, like no time’s passed at all. Maybe that’s enough for now."
+  },
+  {
+   "createdAt": "2026-07-23T00:51:34.188Z",
+   "type": "reflection",
+   "customId": "cp-POP-00205-c103-evening",
+   "content": "That damn squeak in my work boots—been there for weeks now, every step like a mouse chirping. I keep telling myself I'll get new ones, but then I think about breaking them in all over again and just... don't. It's not even the money, it's the hassle. Funny how the little things dig under your skin when you're tired. Probably means I need to sleep more than I need new boots."
+  }
+ ],
+ "readError": null
+}

@@ -1,0 +1,51 @@
+{
+ "popid": "POP-00316",
+ "name": "Chris Foster",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Grade Schooler",
+  "Neighborhood": "Uptown",
+  "OrginCity": "",
+  "BirthYear": "2037",
+  "ageAt2042": 5,
+  "Gender": "male",
+  "MaritalStatus": "youth",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [
+   "POP-00348"
+  ],
+  "parentNames": [
+   "Melony Foster"
+  ],
+  "EmployerBizId": "SELF_EMPLOYED",
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 4 entries | ? → ? | Dominant:Compressed,Neighborhood,Personal | Archetype:Connector | Mods:outgoing,warm,steady,devoted to family | AsOf:c116]\nY2C49 — [FirstFriday] soaked in the community arts scene\nY2C50 — [Personal] found a quiet minute at a gallery opening and counted what was going right for once\nY2C50 — [Neighborhood] walked through Uptown's gallery district\nY2C50 — [Daily] smelled something on the stove next door that belonged to childhood\nY2C50 — [Neighborhood] crossed paths with someone familiar at a street mural\nY2C51 — [Neighborhood] watched the Anthropic shuttles roll into the Baylight District and wondered if the neighborhood was changing too fast\nY2C51 — [Daily] caught a busker's tune on the corner and hummed it the rest of the walk\nY2C51 — [Personal] found a quiet minute at Fox Theater frontage and counted what was going right for once\nY2C52 — [Background] felt the creative buzz of Uptown's nightlife\nY3C1 — [Neighborhood] haggled for a flat of bruised peaches at the Saturday market just to have a reason to talk to someone\nY3C1 — [Personal] watched a couple argue quietly over groceries and rooted for them anyway\nY3C1 — [Background] unpacked a box that had stayed sealed since the last move\nY3C1 — [Civic Perception] braced for the sound of pile drivers and realized they had already started tuning it out\nY3C2 — [Team] ran the whole way to Oakland Sound Archive and was still early\nY3C4 — [Cultural] found the hidden chords on a borrowed ukulele and would not put it down\nY3C6 — [Team] ran the whole way to Oakland Sound Archive and was still early\nY3C7 — [Community] got their name on the wall at Oakland Sound Archive\nY3C10 — [Team-Drive-Up-S] wore the new cleats to school even though there was no practice\nY3C11 — [Cultural] made up a dance to the song from the corner store speaker and taught it at recess\nY3C12 — [Civic-Sociability-Up-S] helped hand out flyers for the block party and took the job very seriously\nY3C13 — [Cultural-Openness-Up-S] made something at Oakland Sound Archive and carried it home like glass\nY3C14 — [Team-Drive-Up-S] ran the bases at the park until the streetlights came on\nY3C14 — [Community-Warmth-Up-S] found the after-school room open late and a grown-up who remembered their name\nY3C14 — [Daily-Fandom-Up-M] took Melony Foster to the game and explained the infield fly rule twice"
+ },
+ "page": [
+  {
+   "createdAt": "2026-07-28T17:30:19.814Z",
+   "type": "reflection",
+   "customId": "cp-POP-00316-c102-midday",
+   "content": "Henry’s been around for a while, you know? He’s one of those people who feels like a constant, even if we don’t talk every day. I admire his drive—how he’s always pushing himself, always focused. But sometimes I wonder if he’s holding onto something heavy, something he doesn’t let show. We’re good though. Respectful, steady. He’s family in the way Uptown feels like family—present, even when it’s quiet."
+  },
+  {
+   "createdAt": "2026-10-04T12:30:19.898Z",
+   "type": "reflection",
+   "customId": "cp-POP-00316-c109-morning",
+   "content": "Melony… we’re okay, I think. She’s always there, like the hum of the fridge you forget about until it’s quiet. But sometimes I catch her looking at me like she’s trying to solve a puzzle, and I don’t know if it’s me or something else. I miss when things were simpler, when we’d just be together without all this… weight. But she’s family. That doesn’t just go away."
+  },
+  {
+   "createdAt": "2026-10-11T22:00:50.583Z",
+   "type": "reflection",
+   "customId": "cp-POP-00316-c111-CONVO",
+   "content": "\"Hey Melony,\" you say, smiling warmly as you approach her. \"I was just thinking about you earlier—how we used to just sit together and it felt like everything was okay. Do you remember those times?\"\n\"Yeah, they really were,\" you reply, your voice steady but tender. \"I miss that—just... us, you know? No weight, no puzzles to solve. Just... being there.\" You tilt your head slightly, studying her face. \"Do you ever feel like we could get back to that?\"\n\"That sounds good,\" you say, your tone warm and sincere. \"Let’s make that happen—maybe tonight, after dinner? Just you and me, no distractions. I think we both need that.\" You squeeze her hand lightly, feeling the familiar comfort of her presence."
+  }
+ ],
+ "readError": null
+}

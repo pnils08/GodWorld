@@ -1,0 +1,71 @@
+{
+ "popid": "POP-00269",
+ "name": "Kevin Nelson",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Line cook",
+  "Neighborhood": "Temescal",
+  "OrginCity": "",
+  "BirthYear": "1986",
+  "ageAt2042": 56,
+  "Gender": "male",
+  "MaritalStatus": "widowed",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "1",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "SELF_EMPLOYED",
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 14 entries | ? → ? | Dominant:PrevEvening,Neighborhood,Daily | Archetype:Connector | Mods:driven,magnetic,warm,curious,steady,family-minded | AsOf:c115]\nY3C4 — [Sports] watched the kids on the corner re-enact the play twice, arguing the call both times\nY3C4 — [Daily] coped with the colder winter evening\nY3C4 — [Neighborhood] walked the perimeter of the Coliseum District Development and tried to picture what it would look like in five years\nY3C5 — [Career-Training] learned a trick from someone who didn't explain it twice\nY3C5 — [Daily] priced out the bigger apartment and decided to wait another year\nY3C5 — [PrevEvening] adjusted today's plans after last night's gridlock\nY3C6 — [Daily] stayed thirty minutes after the service just catching up in the parking lot near a cafe near the clinics\nY3C7 — [Daily] caught the talk going around about the earthquake rumble\nY3C7 — [Civic Perception] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C7 — [Media] saved the Tribune clipping with their neighborhood in it — the good one\nY3C7 — [Daily] cooked the full Sunday dinner out of habit and packed half of it straight into the freezer\nY3C8 — [Neighborhood-Outabout-Up-S] stepped over a puddle reflecting the Tribune Tower neon and thought about taking a picture\nY3C8 — [Personal-Composure-Up-S] found a quiet minute at a cafe near the clinics and the hum of a bassline from a passing car\nY3C9 — [Neighborhood-Sociability-Up-S] attended a small local gathering and stayed later than planned\nY3C9 — [Daily-Family-Up-S] cooked an old family recipe from memory, mostly getting it right\nY3C10 — [Daily-Integrity-Up-S] showed up to set up the chairs in the fellowship hall because if they didn't do it, no one would\nY3C10 — [Background-Composure-Down-S] couldn't sleep for the wind rattling the window frame near Temescal Alley\nY3C10 — [Work] badged into the Baylight office early and tried not to think about the protestors from last month near a cafe near the clinics\nY3C11 — [Neighborhood-Sociability-Up-S] recognized a face from years ago across the street near a cafe near the clinics\nY3C11 — [Neighborhood-Openness-Up-S] noticed three new pop-up restaurants on Telegraph and wondered how long any of them would last\nY3C12 — [Daily-Sociability-Up-S] drove the church van for the senior trip and listened to three hours of unfiltered neighborhood gossip\nY3C12 — [Daily-Composure-Up-S] felt a quiet tradeoff settle into place\nY3C13 — [Daily-Family-Up-S] let the phone ring twice before answering so it wouldn't seem like they'd been waiting\nY3C13 — [Daily-Composure-Down-S] weighed a weekend trip against the water heater and picked the water heater\nY3C13 — [Personal-Warmth-Down-S] called a neighbor's story boring halfway through the telling\nY3C14 — [Civic Perception-Composure-Up-S] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C14 — [Background-Outabout-Down-S] said they had laundry to finish when a neighbor suggested splitting a ride downtown\nY3C14 — [Personal-Composure-Down-S] didn't recognize themselves in an old photograph at first glance"
+ },
+ "page": [
+  {
+   "createdAt": "2026-07-02T12:30:22.148Z",
+   "type": "reflection",
+   "customId": "cp-POP-00269-c100-morning",
+   "content": "Danny and I—it’s complicated. We’ve always clicked, that magnetic energy pulling us together, but lately, there’s this unspoken tension, like a faint hum in the background. Maybe it’s the A’s schedule, or maybe it’s something deeper, but I feel him pulling away, even when he’s right there. I care about him, though, more than I let on, and I wonder if he feels the same or if I’m just holding onto something that’s already slipping through my fingers."
+  },
+  {
+   "createdAt": "2026-07-07T17:30:19.599Z",
+   "type": "reflection",
+   "customId": "cp-POP-00269-c119-midday",
+   "content": "I noticed the way the sunlight hit the chrome on the old parked Buick outside the diner—sharp, almost blinding, but in a way that made the car look alive again, like it was showing off its best self after decades of being just a hunk of metal. Most people would walk right past it, focused on their phones or whatever’s next, but it stopped me. I guess it’s like how people can surprise you when you catch them in the right light, even when you think you know them. Makes me wonder what Danny sees when he looks at me these days."
+  },
+  {
+   "createdAt": "2026-07-27T02:30:17.922Z",
+   "type": "reflection",
+   "customId": "cp-POP-00269-c102-night",
+   "content": "You know what got me? The way the new kid at work—just started last week—remembered how I take my coffee. Black, two sugars, no bullshit. Didn’t ask, just handed it to me mid-rush like it was nothing. Been years since someone noticed something that small about me. Makes me wonder if I’ve been walking around like a ghost, or if he’s just that kind of guy. Either way, it stuck."
+  },
+  {
+   "createdAt": "2026-08-17T18:16:16.110Z",
+   "type": "reflection",
+   "customId": "cp-POP-00269-c103-PRESS",
+   "content": "I keep hearing about this health center coming in, but nobody's talking about how working folks like me are supposed to get there during lunch rush or after a double shift. Ask who it's really built for—people with flexible hours or the ones burning the candle at both ends?"
+  },
+  {
+   "createdAt": "2026-09-02T18:15:35.052Z",
+   "type": "reflection",
+   "customId": "cp-POP-00269-c105-PRESS",
+   "content": "I’ve been hearing about the health center construction, and honestly, it’s a mix of excitement and concern—excited for what it’ll bring to the neighborhood, but worried about how accessible things will be during the build."
+  },
+  {
+   "createdAt": "2026-11-30T19:16:41.474Z",
+   "type": "reflection",
+   "customId": "cp-POP-00269-c118-PRESS-mon-fangne",
+   "content": "Oh, sure. I mean, illness is always floating around a restaurant. You got your seasonal colds, the flu that goes through the kitchen like a bad rumor. I've had a couple of my line cooks call in this past month—one with a nasty sinus thing, another with a stomach bug that kept him down for a couple days. You know how it is, people gotta work, so they push through it, and sometimes that just makes it worse for everyone else.\n\nBut no, I haven't used the health center myself. Not yet. I've walked past it a few times, seen the sign, read the flyers they put up. It looks clean, modern—they did a nice job with the building. But honestly, my schedule doesn't really leave a lot of room for appointments. Lunch rush hits at eleven-thirty and doesn't let up till two, and by the time I'm off, I'm usually too tired to do anything but go home and put my feet up. And my daughter, she's grown now, so I don't have to worry about dragging a kid to a doctor's visit.\n\nNow, my neighbors? I see some of the older folks on my block heading that direction sometimes, carrying those little paper bags from the pharmacy. So I think it's getting used. But for a guy like me, who works the hours I work? It's tough. I'd have to take time off, and that ain't always easy in a kitchen. I hear the people who run it are good—real caring, community-focused. I just wish it was a little easier for working folks to get in there. Maybe they'll figure that"
+  },
+  {
+   "createdAt": "2026-12-05T15:15:20.520Z",
+   "type": "reflection",
+   "customId": "cp-POP-00269-c118-PRESS-sat-kkhnkm",
+   "content": "Yeah, sure. Grab a seat if you want—counter's clean, coffee's hot. I got maybe twenty minutes before I gotta start prepping, but I can talk.\n\nA week at my hours? Let's see. Monday through Friday I'm on the line at the restaurant, and that means I'm walking in the door by nine in the morning, sometimes earlier if the prep order got messed up. I'm on my feet until two or three, then I got a window—not a real break, just a window—before I'm back for the dinner service, which runs me straight through to about ten, sometimes eleven if we got a late rush or a big party. Saturday I'm doing the brunch shift, and that's its own kind of chaos. Sunday I'm off, but \"off\" means I'm catching up on laundry, groceries, fixing stuff around the house, and trying to spend actual time with my kid before the week starts all over again.\n\nSo when do I see a doctor? Honestly? I don't. Not unless something's broken or bleeding, and even then I'm thinking about the shift I'm gonna miss.\n\nMissing a shift costs me more than the paycheck. It costs me the trust of the crew. You miss a Friday night, that's the whole line scrambling, somebody's gotta come in on their day off, and the kitchen gets tight real fast. Me, I'm the guy they call when somebody else calls in sick. I'm not the guy who calls in. So when I say I can't afford to miss a shift, I'm not just talking about the money—though the money matters, sure. I'm talking about the whole rhythm of the place. You lose that, you lose your spot.\n\nNow, the health center. I hear about it. It's all over the neighborhood—flyers, the little paper, people talking at the bar. Sounds good on paper. Real good. But I been looking at it from my side of the counter. They got those hours posted? Nine to five, Monday to Friday, maybe a Saturday morning here and there? That's my whole week. That's when I'm in the weeds. There's no way I'm getting in there without either calling out or showing up in dirty whites and hoping they don't clock me for the smell of fry oil."
+  }
+ ],
+ "readError": null
+}

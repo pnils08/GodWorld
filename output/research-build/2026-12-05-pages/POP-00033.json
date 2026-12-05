@@ -1,0 +1,53 @@
+{
+ "popid": "POP-00033",
+ "name": "John Ellis",
+ "tier": "2",
+ "status": "Active",
+ "row": {
+  "RoleType": "Starting Pitcher, Oakland A's",
+  "Neighborhood": "Laurel",
+  "OrginCity": "New York",
+  "BirthYear": "2016",
+  "ageAt2042": 26,
+  "Gender": "male",
+  "MaritalStatus": "single",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00005",
+  "employerName": "Oakland Athletics",
+  "CitizenBio": "Born 2017. Starting pitcher, Oakland Athletics. Youngest arm on the staff at 24. $780K contract — pre-arbitration. Part of the next-generation rotation alongside Travis Coles. Still developing but on the roster. Lives in Laurel.",
+  "LifeHistory": "[Compressed: 17 entries | ? → ? | Dominant:Neighborhood,PrevEvening,Personal | Archetype:Striver | Mods:driven,curious,a real fan | AsOf:c114]\nY3C4 — [Team] shared a laugh with teammates\nY3C5 — [Daily] checked the housing market in Rockridge on their lunch break and realized they could actually afford it\nY3C5 — [Neighborhood] dodged the running groups circling the lake and found a quiet bench near the pergola\nY3C5 — [Media] Named in a hard light — the coverage was not kind (sports_c108_p-slayer)\nY3C6 — [Sports] got home still wired from the final out and couldn't sit down\nY3C6 — [Personal] caught themselves narrating the day as if telling it to someone gone\nY3C7 — [Neighborhood] grabbed coffee from the cart outside Kaiser Permanente Oakland before the morning rush hit\nY3C7 — [Civic Perception] a stack of garbage bags grows at the curb, drawing complaints from passersby\nY3C7 — [Daily] closed their eyes during the choir solo and actually felt the tension leave their shoulders\nY3C8 — [Neighborhood-Composure-Up-S] dodged the running groups circling the lake and found a quiet bench near the pergola\nY3C8 — [Civic Perception-Composure-Up-S] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C8 — [Neighborhood-Composure-Down-S] navigated around a film crew blocking the sidewalk near the waterfront and rolled their eyes\nY3C8 — [Lifestyle-Openness-Up-S] started a small project with no deadline and no reason\nY3C9 — [Neighborhood-Sociability-Up-S] recognized a face from years ago across the street\nY3C9 — [TrustGuarded] had it out with Gordon Tate, and it did not settle\nY3C10 — [Sports-Sociability-Up-S] saw their name in the sports pages again\nY3C10 — [Lifestyle-Openness-Up-S] learned a useless, wonderful fact and told two people\nY3C10 — [Civic Perception-Sociability-Up-S] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C10 — [Micro-Event-Composure-Down-S] answered 'how's it going' the exact same way for the fifth time this week\nY3C10 — [Bond] Rosalind Young became a real friend, not just a colleague\nY3C11 — [Personal-Composure-Up-S] found a quiet minute at a corner shop and let the week's noise settle\nY3C11 — [Personal-Openness-Up-S] watched an old man feed pigeons like a ritual and wondered what theirs was\nY3C11 — [Civic Perception-Composure-Down-S] a stack of garbage bags grows at the curb, drawing complaints from passersby\nY3C13 — [Civic Perception-Openness-Up-S] attended a community feedback session for the Fruitvale Transit Hub Phase II and actually felt heard\nY3C13 — [Neighborhood-Outabout-Up-S] was glad to see Laurel Pharmacy steadier again\nY3C13 — [Neighborhood-Sociability-Up-S] waved at the regulars on the usual route, all present and accounted for\nY3C13 — [QoL-Composure-Down-S] checked on a neighbor who has been sick a while\nY3C14 — [Neighborhood-Warmth-Up-M] checked in on Rosalind Young at home and left a covered dish\nY3C14 — [Neighborhood-Sociability-Down-M] crossed the street rather than pass Gordon Tate\nY3C14 — [Neighborhood-Openness-Up-M] asked Geneva Zhou how they would handle it, and listened"
+ },
+ "page": [
+  {
+   "createdAt": "2026-08-04T18:17:02.871Z",
+   "type": "reflection",
+   "customId": "cp-POP-00033-c102-PRESS",
+   "content": "Honestly? I don’t get too deep into the council stuff—my head’s mostly in the game or figuring out how to keep my fastball from getting rocked. But I’ll tell you what I’ve noticed walking around Laurel. There’s this stretch near the rec center where the sidewalks are cracked bad enough to trip over if you’re not looking, and the lights flicker like they’re about to quit. Saw an older guy almost eat pavement last week. \n\nThe A’s do clinics there sometimes, and the kids show up in droves—same place where the dugout roof leaks when it rains. You’d think someone would’ve fixed that by now. Darrin says it’s been like that for years. \n\nAnd don’t get me started on the parking near the field. Half the spots are swallowed by potholes, and the other half are always taken by people who don’t even live here. Council"
+  },
+  {
+   "createdAt": "2026-09-14T18:19:14.831Z",
+   "type": "reflection",
+   "customId": "cp-POP-00033-c107-PRESS",
+   "content": "That game was everything I’ve been working for—every pitch, every inning. It’s not just about shutting them out; it’s about setting the tone for what’s next. We’re here to win, and that performance was a statement. The A’s are locked in, and I’m ready to keep pushing."
+  },
+  {
+   "createdAt": "2026-09-23T18:17:23.842Z",
+   "type": "reflection",
+   "customId": "cp-POP-00033-c108-PRESS",
+   "content": "The emotional toll of the game is real, I can feel it myself after a tough loss. It's not just about winning or losing, it's about the pressure to perform and the weight of expectation from the fans. Sometimes it feels like we're carrying the whole city on our shoulders."
+  },
+  {
+   "createdAt": "2026-10-07T18:16:58.710Z",
+   "type": "reflection",
+   "customId": "cp-POP-00033-c110-PRESS",
+   "content": "Honestly, Tanya, it's all about staying locked in. The vibe in here? Electric. We're feeding off each other's energy—every guy in this clubhouse knows what's at stake, and we're not letting up. I'm just trying to keep doing my job, pitch by pitch, and trust these guys behind me to keep making plays. The momentum's building, and we're riding it."
+  }
+ ],
+ "readError": null
+}

@@ -1,0 +1,39 @@
+{
+ "popid": "POP-01009",
+ "name": "Emiliano Fiester",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "student",
+  "Neighborhood": "Lake Merritt",
+  "OrginCity": "",
+  "BirthYear": "2025",
+  "ageAt2042": 17,
+  "Gender": "male",
+  "MaritalStatus": "youth",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [
+   "POP-00669"
+  ],
+  "parentNames": [
+   "Tank Fiester"
+  ],
+  "EmployerBizId": null,
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 11 entries | ? → ? | Dominant:Daily,Personal,Education | Archetype:Watcher | Mods:curious | AsOf:c116]\nY2C52 — [Neighborhood] watched joggers circle the lake\nY3C1 — [Background] brought home a new plant and picked its spot carefully\nY3C1 — [Neighborhood] watched the Anthropic shuttles roll into the Baylight District and wondered if the neighborhood was changing too fast near a bench near the water\nY3C3 — [Education] rewrote the essay at midnight and knew the second draft was the real one\nY3C4 — [Graduation] drove alone for the first time and took the long way home on purpose\nY3C4 — [Team] played pickup at the park with people twice their age and held their own\nY3C5 — [Team] made the cut at tryouts and walked home without touching the ground\nY3C5 — [Cultural] got a solo in the spring concert and told exactly one person\nY3C6 — [Cultural] wrote a song about the block and would not play it for anyone yet\nY3C7 — [Team] took the late bus home from an away game, still in uniform, still buzzing\nY3C8 — [Cultural] joined the drama club for the wrong reasons and stayed for the right ones\nY3C8 — [Education] rewrote the essay at midnight and knew the second draft was the real one\nY3C9 — [Team-Composure-Up-S] played pickup at the park with people twice their age and held their own\nY3C10 — [Cultural] wrote a song about the block and would not play it for anyone yet\nY3C10 — [Cultural] got a solo in the spring concert and told exactly one person\nY3C10 — [ConnectionWithdrawn] had not really talked to Yuna Ramas in a while\nY3C11 — [Education] crammed for finals with the whole group at the library until closing\nY3C11 — [Civic-Drive-Up-S] spoke for two minutes at the council meeting and did not stop shaking until the bus\nY3C12 — [Civic-Drive-Up-S] wrote a letter to the Tribune about the bus route and got a reply\nY3C12 — [ConnectionMaintained] picked things back up with Yuna Ramas\nY3C13 — [Team-Drive-Up-S] made the cut at tryouts and walked home without touching the ground\nY3C13 — [Community-Warmth-Up-S] had a mentor show up to the game when nobody else could\nY3C14 — [Cultural-Drive-Up-S] sold the first print at a street market and framed the five-dollar bill"
+ },
+ "page": [
+  {
+   "createdAt": "2026-11-08T18:30:25.706Z",
+   "type": "reflection",
+   "customId": "cp-POP-01009-c114-midday-sun",
+   "content": "Dad and I don't talk as much as we used to. Not because anything's wrong, exactly — we just live different hours now, and when I do see him, it's usually him asking if I'm eating enough or if I need money. I know he means well, but sometimes it feels like he's checking on a report, not his kid. I've been writing and playing ball and driving around the city on my own, and I haven't told him half of it. Maybe that's on me. But I also wonder if he'd even know what to do with it if I did."
+  }
+ ],
+ "readError": null
+}

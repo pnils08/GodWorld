@@ -1,0 +1,53 @@
+{
+ "popid": "POP-00506",
+ "name": "Terrence Mobley",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "City Council District 9",
+  "Neighborhood": "Uptown",
+  "OrginCity": "Oakland",
+  "BirthYear": "1995",
+  "ageAt2042": 47,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "1",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00017",
+  "employerName": "City of Oakland",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 12 entries | ? → ? | Dominant:Neighborhood,Background,Compressed | Archetype:Connector | Mods:outgoing | AsOf:c116]\nY3C4 — [Neighborhood] walked through the alleyways behind Telegraph to avoid the weekend crowd\nY3C5 — [Reputation] wondered what it would take to sit that chair for one episode near a street mural\nY3C6 — [Daily] weighed a weekend trip against the water heater and picked the water heater\nY3C7 — [Civic] navigated internal caucus dynamics\nY3C7 — [Neighborhood] ran the numbers on staying put another year\nY3C7 — [Civic Perception] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C7 — [Civic Perception] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C7 — [Lifestyle] checked out a new shop that just opened nearby\nY3C7 — [Money] the last debt cleared — the ledger finally reads clean\nY3C8 — [Civic Perception-Composure-Up-S] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C8 — [Civic Perception-Openness-Down-S] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots near Fox Theater frontage\nY3C8 — [Neighborhood-Composure-Down-S] compared rent notes with a neighbor over the fence in Uptown\nY3C8 — [Daily-Family-Up-S] cooked an old family recipe from memory, mostly getting it right\nY3C9 — [CivicRole-Up-S] The mood in Uptown was easy this week; conversations ran long.\nY3C9 — [Neighborhood-Composure-Down-S] navigated around a film crew blocking the sidewalk near the waterfront and rolled their eyes\nY3C10 — [Neighborhood-Outabout-Up-S] felt a lift at Art Walk Cafe after the win\nY3C11 — [CivicRole-Down-L] A Uptown church filled to the back and the pastor asked, in front of everyone, when the block would hear from the city.\nY3C11 — [PrevEvening-Composure-Down-S] stayed cautious after hearing last night felt tense\nY3C12 — [PrevEvening-Sociability-Up-S] heard Jack London was packed last night\nY3C12 — [Neighborhood-Outabout-Down-S] griped about Uptown over dinner\nY3C13 — [Sports-Fandom-Up-S] caught the recap at the counter this morning and stayed for the second retelling\nY3C13 — [Personal-Drive-Down-S] put the paintbrush back in the jar without finishing the canvas\nY3C14 — [Personal-Composure-Up-S] found a quiet moment between obligations\nY3C14 — [CivicRole-Up-S] A resident in Uptown said the block feels like a neighborhood, not an address."
+ },
+ "page": [
+  {
+   "createdAt": "2026-11-13T02:21:35.682Z",
+   "type": "reflection",
+   "customId": "cp-POP-00506-c115-work-thu",
+   "content": "The Grand Lake yes is on the record, and that's done. I said the conditions are real and the public record backs it up—that's the honest part. The quiet after a vote is when I actually feel the weight of it, not during the debate. Laurel's stability, Uptown's pace—I keep telling people I won't blink, but privately I have to check my own pulse too. And that bit about reports not being finish lines—I wrote that because I've seen too many good intentions die in a PDF nobody reads. The agenda comes next week, and I'll be the one asking for the receipts again. That's the job, and I don't need the noise to know I've done it."
+  },
+  {
+   "createdAt": "2026-11-20T02:20:24.901Z",
+   "type": "reflection",
+   "customId": "cp-POP-00506-c116-work-thu",
+   "content": "That's the record, and I'll stand by every line of it. The cleanup isn't a press release—it's a scope, a resident list, and a Clerk entry that holds up to scrutiny. If someone wants to verify, they can pull the file. The four complaints are what they are, and the next date belongs to whoever's responsible, not to a promise about six million dollars.\n\nUptown's rhythm is steady. Laurel's still finding its footing. I'm not going to spin either one—overstating helps nobody. And the metrics tell a mixed story: sentiment ticking up, crime down, but decay momentum doesn't just vanish because we had a good month. Retail vitality at 5.7 is a number I can't wave away, and missing the C116 filing deadline is a miss, full stop.\n\nNow, the Planning Director's directive—I'll answer it with the record, not with rhetoric. That's the honest part. The quiet after a vote is where I feel the weight of it, not during the debate. Laurel's stability, Uptown's pace—I keep telling people I won't blink, but privately I have to ask myself if steady is enough when the clock's still running. That's where I land this week."
+  },
+  {
+   "createdAt": "2026-11-27T02:20:18.324Z",
+   "type": "reflection",
+   "customId": "cp-POP-00506-c117-work-thu",
+   "content": "That's the record, and I'll stand by it. The numbers tell the truth, even when they're not pretty.\n\nLaurel holding flat at zero sentiment isn't a headline — it's a snapshot. When I see crime at 0.66 and trajectory still marked decay, I don't dress that up. The retail climb to 7.13 is real progress, but momentum easing from 3 to 2 tells me we're not out of the woods. The people I represent in Laurel know the difference between a press release and pavement. They see the empty storefronts filling in, but they also see the blocks where the lights still don't come on at night.\n\nUptown at 0.21 sentiment and 16.3 retail — that's the pace we've been building. Momentum at 10 isn't luck; it's the small businesses that stayed open through the hard years and the new ones taking a chance on us. I said Uptown's pace is different from Laurel's stability, and I meant it. They're two neighborhoods in one district, and they need two different kinds of attention.\n\nWhat I won't do is pretend the gap between them doesn't exist. The record shows both. I'll keep pushing for the resources Laurel needs to catch up, and I'll keep protecting what's working in Uptown. That's the job."
+  },
+  {
+   "createdAt": "2026-12-04T02:20:22.730Z",
+   "type": "reflection",
+   "customId": "cp-POP-00506-c118-work-thu",
+   "content": "D9, on the record. Let’s walk it exactly like that.\n\nThat list is the discipline. It’s not a wall of complaints—it’s a sequence of standards. A missed deadline stays announced until it has a scope, an outreach log, and a Clerk entry. That’s not bureaucracy; that’s a resident being able to find their own file.\n\nThe health spike in Laurel—I’ll say it again—is not a footnote. It gets its own briefing, with a named office and a data source a person can check. If the Planning Director’s directive wants a reporting office and a next public update, then that’s what we name. And the Cycle 119 date we keep citing? It has to match the tracker that hasn’t moved. One date. One record. No drift.\n\nAnd the eleven-to-seven? I won’t bless either number as settled until every case has an ID, an owner, a response, and a date. That’s the only way we get to a real number.\n\nSo here’s my answer, plain: I’m not here to make it sound done. I’m here to make it *findable*. If we hold that line, the record speaks for itself."
+  }
+ ],
+ "readError": null
+}

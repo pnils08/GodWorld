@@ -1,0 +1,77 @@
+{
+ "popid": "POP-00759",
+ "name": "Naomi Sterling",
+ "tier": "2",
+ "status": "Active",
+ "row": {
+  "RoleType": "Senior Pastor / Faith Leader",
+  "Neighborhood": "Rockridge",
+  "OrginCity": "Oakland",
+  "BirthYear": "1975",
+  "ageAt2042": 67,
+  "Gender": "female",
+  "MaritalStatus": "single",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00028",
+  "employerName": "West Oakland Community Center",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 11 entries | ? → ? | Dominant:Civic Perception,Neighborhood,Daily | Archetype:Drifter | AsOf:c116]\nY3C3 — [Civic Perception] read the flyer about the Fruitvale Transit Hub delays and shook their head at the timeline\nY3C3 — [Neighborhood] noticed the new streetlights went in before anyone had to ask\nY3C4 — [Personal] watched a couple argue quietly over groceries and rooted for them anyway\nY3C4 — [Background] rearranged the front room and kept walking in to look at it near a bookstore corner\nY3C4 — [Personal] found a quiet minute at a coffee line and $MOOD\nY3C5 — [Sports] checked the Civis Systems Field livestream just to see if the grass had been laid down yet\nY3C5 — [Civic Perception] braced for the sound of pile drivers and realized they had already started tuning it out\nY3C6 — [PrevEvening] heard folks still talking about last night's Arturo Ramos does enough, Danny Horn shows some life, Frank Reyna doesnt make an out. | Travis Coles and the bullpen struggle, Eric Taveras shows up big again but not enough. | Pablo Almanzar gets the call in game 3, and continues to dazzle. Ernesto Quintero and Jose Colon handle the offense. | The Oaks host game 2 of the preason vs the Warriors and are unable to give Oaklands new NBA franchise its first victory, | The Oaks lose yet again even with strong efforts from Austin Reaves,\nY3C7 — [Neighborhood] noticed three new pop-up restaurants on Telegraph and wondered how long any of them would last\nY3C7 — [Lifestyle] learned a useless, wonderful fact and told two people\nY3C8 — [Civic Perception-Openness-Up-S] attended a community feedback session for the Fruitvale Transit Hub Phase II and actually felt heard\nY3C9 — [Personal-Composure-Down-S] caught themselves narrating the day as if telling it to someone gone\nY3C10 — [Daily-Integrity-Up-S] put on their good suit for the Sunday service because some traditions still matter\nY3C10 — [Personal-Openness-Up-S] re-read an old journal page and didn't recognize the handwriting mood\nY3C10 — [Personal-Composure-Down-S] caught themselves narrating the day as if telling it to someone gone\nY3C10 — [Bond] Farah Vasquez became a real friend, not just a colleague\nY3C11 — [Daily-Warmth-Up-S] shared a small piece of history with someone who needed it\nY3C11 — [Daily-Family-Up-S] texted the kid a news article as a way of saying good morning\nY3C11 — [Lifestyle-Outabout-Up-S] browsed a busy weekend market in Rockridge\nY3C11 — [Sports-Fandom-Up-S] caught the recap at the counter this morning and stayed for the second retelling\nY3C13 — [Civic Perception-Sociability-Down-S] saw the sign-up sheet for the recreation center clean-up and walked past it a second time\nY3C13 — [TrustGuarded] had it out with Avery Santana, and it did not settle\nY3C14 — [Lifestyle-Openness-Up-S] looked up how something works and came away more amazed, not less\nY3C14 — [Neighborhood-Warmth-Up-M] split a plate with Farah Vasquez at OakHouse and argued over the bill"
+ },
+ "page": [
+  {
+   "createdAt": "2026-09-10T18:15:27.905Z",
+   "type": "reflection",
+   "customId": "cp-POP-00759-c106-PRESS",
+   "content": "I don't really know much about the Bay Pure Land Buddhist Temple, but I've been focused on our own community's response to the recent crisis, and I've seen how other faith organizations have come together to support each other."
+  },
+  {
+   "createdAt": "2026-09-24T18:15:45.178Z",
+   "type": "reflection",
+   "customId": "cp-POP-00759-c108-PRESS",
+   "content": "To be honest, I haven't had much direct interaction with the Bharat Mandir of the East Bay, but I've seen how different faith organizations in our area have come together to support each other during difficult times, and that's something that resonates with me as a faith leader."
+  },
+  {
+   "createdAt": "2026-10-01T18:15:54.030Z",
+   "type": "reflection",
+   "customId": "cp-POP-00759-c109-PRESS",
+   "content": "I don't really have any personal connection to the Gurdwara Singh Sabha Fruitvale, but as a faith leader, I appreciate the role that different faith organizations play in supporting their communities."
+  },
+  {
+   "createdAt": "2026-10-08T18:15:39.306Z",
+   "type": "reflection",
+   "customId": "cp-POP-00759-c110-PRESS",
+   "content": "To be honest, I don't have much personal connection to the Or Hashalom Renewal Community, but as a faith leader, I appreciate the role that different faith organizations play in supporting their communities."
+  },
+  {
+   "createdAt": "2026-10-28T18:21:19.846Z",
+   "type": "reflection",
+   "customId": "cp-POP-00759-c113-PRESS",
+   "content": "I attended a community feedback session for the Fruitvale Transit Hub Phase II and actually felt heard. That's the kind of initiative work that resonates with me."
+  },
+  {
+   "createdAt": "2026-11-04T19:15:34.088Z",
+   "type": "reflection",
+   "customId": "cp-POP-00759-c114-PRESS-wed-enekbg",
+   "content": "From what I see, Rockridge is still vibrant. The retail strip is bustling, and while BART delays can be frustrating, it doesn't seem to be dampening the atmosphere much. We've also had new residents moving in from Downtown, which is nice to see. As a faith leader, I've been focused on our community's response to challenges, and it's heartening to see different faith organizations coming together to support each other."
+  },
+  {
+   "createdAt": "2026-11-19T19:15:55.553Z",
+   "type": "reflection",
+   "customId": "cp-POP-00759-c116-PRESS-thu-bedemh",
+   "content": "I've seen Adams Point United Methodist play a role in the Interfaith Council's efforts, particularly during their interfaith prayer breakfast in C115, which brought together leaders from various faith backgrounds. As a faith leader myself, I appreciate the work they do in fostering dialogue and cooperation among different communities."
+  },
+  {
+   "createdAt": "2026-11-26T19:15:22.900Z",
+   "type": "reflection",
+   "customId": "cp-POP-00759-c117-PRESS-thu-cllncj",
+   "content": "Oh, that vigil. That was a real moment for us — I remember it clearly. It was a hard season for a lot of people in this city. We had folks from the neighborhood, some of our regular congregants, a few folks from other faith communities who came to stand with us, and I think a couple of city workers who just wanted to be present, not in an official capacity but as neighbors.\n\nI wanted them to leave with the sense that they weren't carrying any of it alone. Whatever weight they brought through those doors — grief, anger, fear, exhaustion — they could set some of it down for an hour, and when they picked it back up, they'd know there were hands that would help them carry it. That's really what a community is for. Not to fix everything, but to be in the room with you while life is heavy."
+  }
+ ],
+ "readError": null
+}

@@ -1,0 +1,35 @@
+{
+ "popid": "POP-00448",
+ "name": "Ray Neal",
+ "tier": "3",
+ "status": "Retired",
+ "row": {
+  "RoleType": "AC Transit Bus Operator",
+  "Neighborhood": "West Oakland",
+  "OrginCity": "",
+  "BirthYear": "1973",
+  "ageAt2042": 69,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "2",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00013",
+  "employerName": "AC Transit",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 14 entries | ? → ? | Dominant:Neighborhood,Daily,Personal | Archetype:Connector | Mods:outgoing | AsOf:c116]\nY3C6 — [FirstFriday] wandered through open studios\nY3C6 — [Daily] priced out the bigger apartment and decided to wait another year\nY3C6 — [FirstFriday] checked out First Friday galleries\nY3C7 — [Personal] found a quiet minute at a campus quad and the hum of a bassline from a passing car\nY3C7 — [Neighborhood] stepped over a puddle reflecting the Tribune Tower neon and thought about taking a picture\nY3C7 — [Neighborhood] caught themselves bragging a little about the neighborhood lately near a student cafe\nY3C7 — [Neighborhood] navigated the stroller traffic on College Avenue and silently judged the parking jobs\nY3C8 — [Personal-Warmth-Up-S] thought about an old friend on the walk home\nY3C8 — [Neighborhood-Composure-Down-S] navigated around a film crew blocking the sidewalk near the waterfront and rolled their eyes\nY3C8 — [Micro-Event-Composure-Up-S] realized the same seven meals had rotated for a month, and shrugged\nY3C9 — [Neighborhood-Outabout-Up-S] felt the neighborhood's evolving energy\nY3C9 — [Undocked-Audience] argued at the bar that Eric Taveras only leads because nobody has flown a real contract yet\nY3C10 — [Sports-Win] checked the Civis Systems Field livestream just to see if the grass had been laid down yet\nY3C10 — [Civic Perception-Openness-Up-S] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence\nY3C11 — [Friction] the for-rent signs outnumbered the welcome mats this month\nY3C11 — [Sports-Win] checked the Civis Systems Field livestream just to see if the grass had been laid down yet\nY3C11 — [Neighborhood-Composure-Down-S] ran the numbers on staying put another year\nY3C11 — [Neighborhood-Outabout-Down-S] grumbled about the neighborhood over coffee near a campus quad\nY3C12 — [Education] explored local history and development topics\nY3C12 — [Personal-Composure-Up-S] found a quiet minute at a student cafe and the muffled thump of a car stereo playing last summer's hit\nY3C13 — [Daily-Sociability-Down-S] took the job at the back of the fellowship hall, the one nobody talks during near a local pop-up\nY3C14 — [Undocked-Audience] folded a slip for Daniela Kapoor and then would not look at the table\nY3C14 — [Sports-Fandom-Up-S] stopped to watch the game replay on the bar tv, leaning against the counter"
+ },
+ "page": [
+  {
+   "createdAt": "2026-10-12T18:17:38.364Z",
+   "type": "reflection",
+   "customId": "cp-POP-00448-c111-PRESS",
+   "content": "You know, it’s quieter now. Fewer folks waiting, fewer folks boarding. Feels like the energy’s shifted somewhere else, but I can’t quite put my finger on where."
+  }
+ ],
+ "readError": null
+}

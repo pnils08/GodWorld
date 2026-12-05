@@ -1,0 +1,35 @@
+{
+ "popid": "POP-00765",
+ "name": "Anand Krishnamurthy",
+ "tier": "2",
+ "status": "Active",
+ "row": {
+  "RoleType": "Senior Pastor / Faith Leader",
+  "Neighborhood": "Rockridge",
+  "OrginCity": "Oakland",
+  "BirthYear": "1998",
+  "ageAt2042": 44,
+  "Gender": "female",
+  "MaritalStatus": "single",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00028",
+  "employerName": "West Oakland Community Center",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 5 entries | 2026-06-20 23:35 → 2026-06-20 23:35 | Dominant:Daily,Personal,Neighborhood | Archetype:Drifter | AsOf:c116]\nY3C3 — [Personal] re-read an old journal page and didn't recognize the handwriting mood\nY3C5 — [Neighborhood] walked the perimeter of the Coliseum District Development and tried to picture what it would look like in five years\nY3C5 — [Sports] the chatter at the corner store turns to the A's recent win and the Oaks' pre-season frustrations near a bookstore corner\nY3C6 — [Neighborhood] walked the perimeter of the Coliseum District Development and tried to picture what it would look like in five years\nY3C6 — [Civic Perception] read the flyer about the Fruitvale Transit Hub delays and shook their head at the timeline\nY3C6 — [Sports] the chatter at the corner store turns to the A's recent win and the Oaks' pre-season frustrations\nY3C6 — [Daily] stopped by a bookstore corner and noticed something small\nY3C7 — [Neighborhood] noticed the office crowd heading home\nY3C8 — [Background-Fandom-Up-S] watched part of a daily sports highlight\nY3C8 — [Micro-Event-Composure-Down-S] answered 'how's it going' the exact same way for the fifth time this week\nY3C8 — [Civic Perception-Composure-Up-S] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C9 — [Daily-Composure-Up-S] closed their eyes during the choir solo and actually felt the tension leave their shoulders\nY3C9 — [Personal-Warmth-Up-S] saw someone running for the bus make it, and felt weirdly invested\nY3C10 — [Neighborhood-Composure-Down-S] noticed a familiar face missing from the morning routine\nY3C10 — [Personal-Drive-Down-S] realized the week had passed without a single thing worth retelling\nY3C11 — [Civic Perception-Composure-Up-S] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C11 — [Civic Perception-Sociability-Up-S] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C12 — [Civic Perception-Outabout-Up-S] the Rockridge streets are bustling with shoppers and diners\nY3C12 — [Sports-Fandom-Up-S] bought a new A's jersey and the quiet satisfaction of finding a favorite song on the jukebox\nY3C12 — [Work] the bartender wiping down counters while discussing the stalled train delays with a regular\nY3C13 — [Civic Perception-Composure-Up-S] heard someone at the cafe complain about the Baylight District noise and bit their tongue\nY3C13 — [Personal-Warmth-Down-S] kept score of every time their brother arrived late to dinner\nY3C13 — [Daily-Family-Up-S] treated the family to takeout on a Friday and called it earned\nY3C14 — [Background-Outabout-Down-S] skipped the Saturday market and stayed in to sort old mail\nY3C14 — [Neighborhood-Composure-Down-S] ran the numbers on staying put another year"
+ },
+ "page": [
+  {
+   "createdAt": "2026-09-24T18:15:20.453Z",
+   "type": "reflection",
+   "customId": "cp-POP-00765-c108-PRESS",
+   "content": "I've seen the impact of faith organizations in our community, and I believe places like Bharat Mandir of the East Bay play a vital role in bringing people together and providing support."
+  }
+ ],
+ "readError": null
+}

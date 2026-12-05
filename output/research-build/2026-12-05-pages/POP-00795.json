@@ -1,0 +1,35 @@
+{
+ "popid": "POP-00795",
+ "name": "Marisol Trujillo",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Drug Dealer",
+  "Neighborhood": "Fruitvale",
+  "OrginCity": "Oakland",
+  "BirthYear": "2001",
+  "ageAt2042": 41,
+  "Gender": "female",
+  "MaritalStatus": "single",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "SELF_EMPLOYED",
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 14 entries | ? → ? | Dominant:Neighborhood,Personal,Civic Perception | Archetype:Drifter | Mods:a real fan | AsOf:c116]\nY3C6 — [Daily] retold an old family story and caught a detail they'd never noticed near a taqueria patio\nY3C6 — [Neighborhood] navigated the stroller traffic on College Avenue and silently judged the parking jobs\nY3C6 — [Strain] paid the minimum and looked away\nY3C7 — [Holiday] noticed Valentine's displays around town\nY3C7 — [Civic Perception] heard someone at the cafe complain about the Baylight District noise and bit their tongue\nY3C7 — [Neighborhood] caught themselves bragging a little about the neighborhood lately\nY3C7 — [Strain] borrowed against next month to close this one\nY3C8 — [Strain] the card statement was the first thing read and the last thing forgotten\nY3C9 — [Personal-Composure-Up-S] felt quietly proud of how they handled something small\nY3C9 — [Sports-Win] priced Oaks season tickets and started a savings jar on the counter\nY3C9 — [Neighborhood-Openness-Up-S] walked the perimeter of the Coliseum District Development and tried to picture what it would look like in five years\nY3C10 — [Civic Perception-Composure-Up-S] heard someone at the cafe complain about the Baylight District noise and bit their tongue\nY3C11 — [Daily-Composure-Up-S] slipped into the back pew at Foothill Baptist Tabernacle just to sit somewhere air-conditioned and quiet\nY3C11 — [Daily-Family-Up-S] cooked an old family recipe from memory, mostly getting it right\nY3C11 — [Civic Perception-Composure-Up-S] braced for the sound of pile drivers and realized they had already started tuning it out\nY3C11 — [Daily-Composure-Down-S] noticed the listing price on a place like theirs and read it twice\nY3C12 — [Maneuver-Hold] settling — a place of their own first\nY3C12 — [Daily-Family-Up-S] spent the evening sorting a box of things that used to be someone's\nY3C12 — [Personal-Composure-Down-S] couldn't shake a strange dream through the morning coffee\nY3C12 — [Sports-Fandom-Up-S] the city buzzes with energy after the A's third straight win, fans wearing green and gold everywhere.\nY3C13 — [Personal-Integrity-Down-S] told the story as if they had been there when they had only heard it\nY3C14 — [Daily-Family-Up-M] played catch with Tevan Walker until it got too dark to see the ball\nY3C14 — [Daily-Composure-Up-S] closed their eyes during the choir solo and actually felt the tension leave their shoulders\nY3C14 — [Daily-Drive-Up-M] ran drills with Erica Faulkner at Fruitvale Summer Speed Series until the coach sent everyone home\nY3C14 — [Personal-Drive-Down-S] quit the practice schedule on the fourth day and stopped looking at the chart\nY3C14 — [Daily-Sociability-Up-M] spent the afternoon with Erica Faulkner at Darrin Davis Youth Community Events — Fruitvale and lost at a game they had just learned"
+ },
+ "page": [
+  {
+   "createdAt": "2026-10-01T22:00:48.798Z",
+   "type": "reflection",
+   "customId": "cp-POP-00795-c109-CONVO",
+   "content": "\"I’ve been managing, Tevan. You know how it is—kids keep me busy, bills keep me stressed. But we’re getting by, one day at a time. How about you? How’s everything on your end?\"\n\"Birds on the power lines, huh? That’s poetic for you, Tevan. Maybe it’s the city air getting to you—or maybe you’re just softer than you let on. Either way, I like it.\"\n\"Yeah, I’ve noticed. It’s like everyone’s keeping their heads down, just trying to make it through. But you know Oakland—it’s always got something simmering. Quiet doesn’t last long around here.\""
+  }
+ ],
+ "readError": null
+}

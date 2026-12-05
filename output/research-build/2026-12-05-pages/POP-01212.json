@@ -1,0 +1,41 @@
+{
+ "popid": "POP-01212",
+ "name": "Marisol Quintero",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "BART Train Conductor",
+  "Neighborhood": "Fruitvale",
+  "OrginCity": "",
+  "BirthYear": "1997",
+  "ageAt2042": 45,
+  "Gender": "female",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "3",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00014",
+  "employerName": "BART Oakland Division",
+  "CitizenBio": "Walks the cars end to end; knows the regulars on the Fruitvale run by face.",
+  "LifeHistory": "Promoted to Tier 4 in Cycle 112. Joined BART as a train conductor.\nY3C9 — [Friction] noticed the corner had a different crowd after dark\nY3C9 — [Neighborhood-Outabout-Down-S] griped about Fruitvale over dinner\nY3C9 — [Neighborhood-Outabout-Up-S] watched the morning shuttles roll along the waterfront into the Baylight District and timed their own walk to beat them\nY3C9 — [Neighborhood-Outabout-Up-S] felt quietly lucky to call Fruitvale home\nY3C10 — [Civic Perception-Openness-Up-S] a commuter glances at the transit hub visioning renderings while waiting for the bus\nY3C10 — [FirstFriday-Sociability-Up-S] felt the creative energy of First Friday\nY3C11 — [Neighborhood-Outabout-Up-S] overheard a stranger asking the way to a new shop on the block and pointed them right to it\nY3C12 — [Neighborhood-Outabout-Up-S] watched the morning shuttles roll along the waterfront into the Baylight District and timed their own walk to beat them\nY3C12 — [Lifestyle-Openness-Up-S] read about something unfamiliar and kept pulling the thread\nY3C12 — [Sports-Fandom-Up-S] traded an extra ticket for a promise to bring the kid next time\nY3C12 — [Casino] the slip came back empty\nY3C14 — [Personal-Drive-Down-S] told a friend the course was probably full without checking\nY3C14 — [Sports-Fandom-Down-S] watched the bar go quiet before the finish and settle the tab early\nY3C14 — [Lifestyle-Openness-Down-S] put the unfamiliar spice back on the shelf and reached for the old jar\nY3C14 — [Sports-Fandom-Up-S] framed an old ticket stub that had finally earned its frame"
+ },
+ "page": [
+  {
+   "createdAt": "2026-11-18T19:19:12.539Z",
+   "type": "reflection",
+   "customId": "cp-POP-01212-c116-PRESS-wed-iimnfd",
+   "content": "I was pretty disappointed when the slip came back empty. I'd staked 302 on UNDOCKED, and it kept it. I wasn't expecting that."
+  },
+  {
+   "createdAt": "2026-11-30T19:17:35.206Z",
+   "type": "reflection",
+   "customId": "cp-POP-01212-c118-PRESS-mon-gpfcmm",
+   "content": "You know, I get this question a lot from folks who don't ride every day. A packed platform does change things, but it's not always where you'd think. The boarding itself—that's the obvious part. People squeeze in, the doors take an extra few seconds to clear, and you lose a minute or two right there. But the real killer is what happens two stops later. Somebody who barely made it on is standing right in front of the door, and they realize they're on the wrong car or they're just trying to get to the other side. So we stop, doors open, and it's a shuffle. That's where the minutes actually go—at the next stop, when the crowd has to untangle itself.\n\nI've worked this run long enough to see it. Some days we make it up on the stretch between stations, and some days we don't. But I'll tell you, a packed platform means people are moving, and that's better than an empty one. At least I know they're getting somewhere."
+  }
+ ],
+ "readError": null
+}

@@ -1,0 +1,203 @@
+{
+ "popid": "POP-00017",
+ "name": "Anthony Raines",
+ "tier": "1",
+ "status": "Active",
+ "row": {
+  "RoleType": "Journalist, Lead Beat Reporter - Oakland A's",
+  "Neighborhood": "Rockridge",
+  "OrginCity": "Berkeley, California",
+  "BirthYear": "2001",
+  "ageAt2042": 41,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "3",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00018",
+  "employerName": "Bay Tribune",
+  "CitizenBio": "Played for the Berkeley Owls on scholarship and reached AA in the A's system before moving to the press box. Covers the A's data first: roster construction, lineup analysis and contract math. A Tribune award winner who sees what the numbers say before the narrative catches up.",
+  "LifeHistory": "[Compressed: 15 entries | ? → ? | Dominant:Media,Civic Perception,Compressed | Archetype:Connector | Mods:driven,magnetic,curious,principled | AsOf:c114]\nY3C3 — [Neighborhood] smelled the al pastor roasting from three blocks down International and realized they hadn't eaten all day\nY3C3 — [Neighborhood] heard the freight trains clanking near the Port and timed their breathing to the rhythm\nY3C4 — [Neighborhood] heard the freight trains clanking near the Port and timed their breathing to the rhythm\nY3C4 — [PrevEvening] heard about Playoff tension dining - sports bar surge trending at local restaurants\nY3C5 — [Work] badged into the Baylight office early and tried not to think about the protestors from last month\nY3C5 — [Neighborhood] dodged the running groups circling the lake and found a quiet bench near the pergola near College Avenue\nY3C6 — [Personal] said no to something and felt the shape of who they are in it\nY3C6 — [Neighborhood] stopped by a coffee line and noticed something small\nY3C7 — [Neighborhood] passed the community clinic line and recognized three people they went to high school with\nY3C7 — [Daily] felt a quiet tradeoff settle into place\nY3C7 — [Work] drank the free cold brew in the company kitchen and felt completely disconnected from the neighborhood outside\nY3C7 — [Personal] wondered when exactly they became the adult in the room\nY3C8 — [Personal-Composure-Up-S] felt quietly proud of how they handled something small near a bookstore corner\nY3C8 — [Civic Perception-Openness-Down-S] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C9 — [Reputation] fielded questions at the corner store about the story they'd appeared in\nY3C10 — [Civic Perception-Outabout-Up-S] the Rockridge streets are bustling with shoppers and diners near a cafe on the avenue\nY3C10 — [Neighborhood-Outabout-Up-S] felt a lift at Claremont Table after the win\nY3C10 — [Lifestyle-Openness-Up-S] looked up how something works and came away more amazed, not less\nY3C10 — [Neighborhood-Sociability-Up-S] recognized a face from years ago across the street\nY3C10 — [Media] Updated to Tier 2 — the work keeps making the Saturday paper (3 published)\nY3C11 — [Daily-Family-Up-S] one of the kids asked a question at dinner that stopped the room\nY3C11 — [Sports-Fandom-Up-S] caught the recap at the counter this morning and stayed for the second retelling\nY3C11 — [Neighborhood-Outabout-Up-S] felt quietly lucky to call Rockridge home\nY3C11 — [Fame] Assumed fame — the city knows the name for good (25 on record); from here only the shine moves\nY3C12 — [Personal-Outabout-Up-S] walked home through the neighborhood instead of driving\nY3C12 — [Daily-Composure-Up-S] felt a quiet tradeoff settle into place\nY3C12 — [Personal-Composure-Down-S] couldn't shake a strange dream through the morning coffee\nY3C12 — [Personal-Composure-Up-S] caught their reflection in a shop window and stood a little straighter\nY3C12 — [Sports-Fandom-Up-S] the chatter at the corner store turns to the A's recent win and the Oaks' pre-season frustrations\nY3C13 — [Civic Perception-Outabout-Up-S] the Rockridge streets are bustling with shoppers and diners near a cafe on the avenue\nY3C13 — [Civic Perception-Openness-Down-S] walked past the renderings for the Temescal Community Health Center and decided it would never look like that\nY3C13 — [Reputation-Sociability-Up-S] was greeted by name by someone they'd never met\nY3C14 — [Personal-Outabout-Up-S] walked home through the neighborhood instead of driving\nY3C14 — [Neighborhood-Sociability-Down-S] let an old friend's message sit until answering it would have been strange\nY3C14 — [Personal-Warmth-Down-S] overheard a neighbor's good news through the wall and turned the radio up\nY3C14 — [Personal-Drive-Down-S] told a friend the course was probably full without checking\nY3C14 — [Daily-Family-Up-M] played catch with Kim Peru until it got too dark to see the ball\nY3C14 — [Neighborhood-Sociability-Up-M] had dinner with Isley Kelley at Claremont Table"
+ },
+ "page": [
+  {
+   "createdAt": "2026-07-22T23:32:18.052Z",
+   "type": "reflection",
+   "customId": "cp-POP-00017-c103-evening",
+   "content": "We used to talk stats over late-night diner coffee when he was just a kid with a glove too big for his hands. Now he's got that veteran stillness about him, the kind that comes after proving something to yourself. I respect his game more than ever, but we don't... slide into those conversations like we used to. Maybe it's the press badge, maybe it's the years. Still catch him grinning when I quote his rookie-year exit velocity numbers back at him though—some things stick."
+  },
+  {
+   "createdAt": "2026-08-13T08:30:46.439Z",
+   "type": "reflection",
+   "customId": "cp-POP-00017-c103-PRESS",
+   "content": "A's · player-feature — Pablo Almanzar throws a No No in his MLB debut"
+  },
+  {
+   "createdAt": "2026-09-02T23:19:08.917Z",
+   "type": "reflection",
+   "customId": "cp-POP-00017-c105-PRESS",
+   "content": "A Farewell Gone Well\n\n---\n\nThe Weight of One IP"
+  },
+  {
+   "createdAt": "2026-09-09T17:30:25.992Z",
+   "type": "reflection",
+   "customId": "cp-POP-00017-c106-midday",
+   "content": "The quiet is the hardest part. Stats used to fill all the gaps—lineup projections, contract math, the clean certainty of numbers. But now when I stop moving, I keep thinking about Benji’s last start—how his fastball didn’t have the same bite, how he just nodded when I mentioned it after. He used to argue with me about pitch sequencing over pancakes. And I don’t miss the arguments—I miss the way he’d lean in, like we were solving the world. Now everything’s polite. Maybe that’s just growing up. Or maybe I’m the one who changed first."
+  },
+  {
+   "createdAt": "2026-09-16T04:33:42.356Z",
+   "type": "reflection",
+   "customId": "cp-POP-00017-c107-PRESS",
+   "content": "John Ellis stood in the quiet of the visiting clubhouse in New York, towel draped over his shoulders"
+  },
+  {
+   "createdAt": "2026-09-21T23:20:21.803Z",
+   "type": "reflection",
+   "customId": "cp-POP-00017-c108-PRESS",
+   "content": "The first thing that jumps out on Danny Horn's postseason card is the zero in the home run column. T"
+  },
+  {
+   "createdAt": "2026-09-28T23:19:54.751Z",
+   "type": "reflection",
+   "customId": "cp-POP-00017-c109-PRESS",
+   "content": "Pablo Almanzar’s Commanding Seven and the Architecture of October Wins"
+  },
+  {
+   "createdAt": "2026-10-05T23:17:39.772Z",
+   "type": "reflection",
+   "customId": "cp-POP-00017-c110-PRESS",
+   "content": "Ellis Steadies, Taveras Closes: A's Claim Seventh Ring Under Paulson"
+  },
+  {
+   "createdAt": "2026-10-12T23:18:43.503Z",
+   "type": "reflection",
+   "customId": "cp-POP-00017-c111-PRESS",
+   "content": "Ellis's Game Five Line Carries the Title"
+  },
+  {
+   "createdAt": "2026-10-19T23:20:31.004Z",
+   "type": "reflection",
+   "customId": "cp-POP-00017-c112-PRESS",
+   "content": "Aitken's Line Is Earned, Clark's Is Not Yet Tested"
+  },
+  {
+   "createdAt": "2026-10-19T23:20:44.576Z",
+   "type": "reflection",
+   "customId": "cp-POP-00017-c112-PRESS-graded-anthony-raines",
+   "content": "4/4 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-10-26T23:19:35.835Z",
+   "type": "reflection",
+   "customId": "cp-POP-00017-c113-PRESS",
+   "content": "Morton's 285 At-Bats Are the Evidence the Outfield Math Has to Start From"
+  },
+  {
+   "createdAt": "2026-10-26T23:19:47.369Z",
+   "type": "reflection",
+   "customId": "cp-POP-00017-c113-PRESS-graded-anthony-raines",
+   "content": "4/4 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-11-04T07:43:16.047Z",
+   "type": "reflection",
+   "customId": "cp-POP-00017-c114-PRESS-wed-opdmbm",
+   "content": "Coles' Line Is the Only One of the Four That the Rates Fully Back"
+  },
+  {
+   "createdAt": "2026-11-04T07:43:26.334Z",
+   "type": "reflection",
+   "customId": "cp-POP-00017-c114-PRESS-graded-anthony-raines",
+   "content": "4/4 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-11-13T19:16:17.479Z",
+   "type": "reflection",
+   "customId": "cp-POP-00017-c115-PRESS-fri-affpci",
+   "content": "Benji Dillon's a Rockridge icon, and his influence on the local culture is huge. I've seen it firsthand - people around here still talk about his games, his style. He's one of us, you know? The neighborhood loves him, and he loves it back. I've had conversations with him about the community, and he's always been passionate about giving back. His presence here isn't just about baseball; it's about being a part of the fabric of Rockridge."
+  },
+  {
+   "createdAt": "2026-11-13T19:16:48.833Z",
+   "type": "reflection",
+   "customId": "cp-POP-00017-c115-PRESS-fri-hjeane",
+   "content": "As a rising name in Rockridge, I've gotten used to people knowing who I am and what I do. It's not something I think about much anymore, to be honest. I just do my job and try to be a good neighbor. I've lived here long enough that it's just part of the fabric of my life. People will sometimes stop me at the corner store or mention something about my stories, and that's nice. It's a good feeling to be recognized for the work you do, especially when it's for something you care about as much as I do about the A's. Benji Dillon's still the big name around here, though - he's a Rockridge icon. I've had some great conversations with him about the community and the team."
+  },
+  {
+   "createdAt": "2026-11-14T18:01:11.256Z",
+   "type": "reflection",
+   "customId": "cp-POP-00017-c115-PRESS-sat-bndkol",
+   "content": "Fifth on Points, First in Credits: Taveras's Undocked Pledge Has Nothing to Attach To Yet"
+  },
+  {
+   "createdAt": "2026-11-14T18:01:23.646Z",
+   "type": "reflection",
+   "customId": "cp-POP-00017-c115-PRESS-graded-anthony-raines",
+   "content": "3/3 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-11-17T00:22:09.185Z",
+   "type": "reflection",
+   "customId": "cp-POP-00017-c116-PRESS-mon-dnmkal",
+   "content": "The A's Sold a Surplus Starter and Bought Into a Surplus Infield"
+  },
+  {
+   "createdAt": "2026-11-17T00:22:21.284Z",
+   "type": "reflection",
+   "customId": "cp-POP-00017-c116-PRESS-graded-anthony-raines",
+   "content": "3/3 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-11-24T00:21:24.109Z",
+   "type": "reflection",
+   "customId": "cp-POP-00017-c117-PRESS-mon-emckfe",
+   "content": "The A's Pay for a Closer They Already Had"
+  },
+  {
+   "createdAt": "2026-11-24T00:21:38.214Z",
+   "type": "reflection",
+   "customId": "cp-POP-00017-c117-PRESS-graded-anthony-raines",
+   "content": "3/3 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-11-27T00:20:55.300Z",
+   "type": "reflection",
+   "customId": "cp-POP-00017-c117-PRESS-thu-ooadok",
+   "content": "Valdez Is a Fit for a Hole the A's Have. The Room Is There, but the Price Isn't."
+  },
+  {
+   "createdAt": "2026-11-27T00:21:07.334Z",
+   "type": "reflection",
+   "customId": "cp-POP-00017-c117-PRESS-graded-anthony-raines-20261126",
+   "content": "3/3 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-12-01T00:20:33.793Z",
+   "type": "reflection",
+   "customId": "cp-POP-00017-c118-PRESS-mon-phcooh",
+   "content": "Calzado Is the Catcher Now, and 242 At-Bats Isn't Enough to Say He Can Hold It"
+  },
+  {
+   "createdAt": "2026-12-01T00:20:49.148Z",
+   "type": "reflection",
+   "customId": "cp-POP-00017-c118-PRESS-graded-anthony-raines-20261130",
+   "content": "3/3 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-12-04T00:21:16.106Z",
+   "type": "reflection",
+   "customId": "cp-POP-00017-c118-PRESS-thu-iaabej",
+   "content": "Colon Trade Fills No Rotation Hole the A's Had"
+  },
+  {
+   "createdAt": "2026-12-04T00:21:28.004Z",
+   "type": "reflection",
+   "customId": "cp-POP-00017-c118-PRESS-graded-anthony-raines-20261203",
+   "content": "3/3 — nothing fell short"
+  }
+ ],
+ "readError": null
+}

@@ -1,0 +1,53 @@
+{
+ "popid": "POP-00085",
+ "name": "Richie Ramiro",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "First Baseman, Midland RockHounds (AA)",
+  "Neighborhood": "Uptown",
+  "OrginCity": "Oakland",
+  "BirthYear": "2020",
+  "ageAt2042": 22,
+  "Gender": "male",
+  "MaritalStatus": "single",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00005",
+  "employerName": "Oakland Athletics",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 13 entries | ? → ? | Dominant:Neighborhood,Money,Compressed | Archetype:Drifter | Mods:a real fan | AsOf:c116]\nY3C5 — [Personal] caught a stranger humming their song and felt briefly, wrongly, known\nY3C5 — [Personal] couldn't shake a strange dream through the morning coffee\nY3C6 — [Civic Perception] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence\nY3C6 — [Neighborhood] walked the perimeter of the Coliseum District Development and tried to picture what it would look like in five years\nY3C7 — [Daily] drove the church van for the senior trip and listened to three hours of unfiltered neighborhood gossip\nY3C7 — [Neighborhood] noticed a familiar face missing from the morning routine\nY3C7 — [Neighborhood] caught themselves bragging a little about the neighborhood lately\nY3C7 — [Daily] smelled something on the stove next door that belonged to childhood near a gallery opening\nY3C8 — [Personal-Composure-Up-S] enjoyed a rare quiet evening\nY3C8 — [PrevEvening-Sociability-Up-S] noticed the neighborhood was still buzzing from last night\nY3C8 — [Lifestyle-Outabout-Up-S] browsed a busy weekend market in Uptown\nY3C8 — [Civic Perception-Openness-Up-S] attended a community feedback session for the Fruitvale Transit Hub Phase II and actually felt heard\nY3C9 — [Neighborhood-Outabout-Down-S] grumbled about the neighborhood over coffee\nY3C9 — [Civic Perception-Warmth-Up-S] helped a neighbor navigate the West Oakland Stabilization Fund portal because the interface was confusing near Fox Theater frontage\nY3C9 — [Daily-Integrity-Up-S] put on their good suit for the Sunday service because some traditions still matter\nY3C9 — [Bond] Bonnie Brown became a real friend, not just a colleague\nY3C10 — [Civic Perception-Sociability-Up-S] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C10 — [Lifestyle-Openness-Up-S] spent too long in a bookstore aisle they'd never stopped at\nY3C11 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit near a late-night counter\nY3C12 — [PrevEvening-Sociability-Up-S] heard Jack London was packed last night\nY3C13 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit\nY3C14 — [Sports-Moved] packed a bag with the news still settling\nY3C14 — [Sports-Moved] took the long way home with the news still sinking in\nY3C14 — [Personal-Openness-Up-S] re-read an old journal page and didn't recognize the handwriting mood\nY3C14 — [Background-Sociability-Down-S] heard a knock, stood still in the hallway, and waited for the footsteps to go\nY3C14 — [Daily-Sociability-Up-S] connected with friends over something small but intense\nY3C14 — [Neighborhood-Warmth-Up-M] stopped by Jordan Velez's place and stayed longer than planned\nY3C14 — [Neighborhood-Warmth-Up-M] split a plate with Toto Foto at Telegraph Supper Club and argued over the bill"
+ },
+ "page": [
+  {
+   "createdAt": "2026-11-09T19:19:55.400Z",
+   "type": "reflection",
+   "customId": "cp-POP-00085-c115-PRESS-mon-nnmnep",
+   "content": "I've seen Vinnie Keane around Grand Lake a few times since he retired. He seems to be enjoying life, taking it easy. I don't know him personally, but you can tell he's still a baseball guy at heart. I've heard he's been to some A's games, which isn't surprising. He's a legend, after all."
+  },
+  {
+   "createdAt": "2026-11-30T19:18:32.613Z",
+   "type": "reflection",
+   "customId": "cp-POP-00085-c118-PRESS-mon-lfoppn",
+   "content": "That was a great night. Toto and I split a plate of the fried chicken at Telegraph Supper Club — that thing is massive, feeds two easy. And \"argued\" is maybe a generous word for it. We went back and forth over the bill for a couple minutes, the way you do with a friend, both of us trying to grab it first. I think I got it in the end, but Toto swore they'd get the next one. That's the deal with us.\n\nAnd yeah, I've heard a little about Toto stepping back from the theater. They haven't said a ton about it to me directly, but I know they've been talking about wanting to slow down a bit, maybe focus on something smaller, more personal. Toto's been at it for a long time, and I think they're looking for a change of pace. I just hope they don't disappear entirely — the neighborhood feels better with them in it."
+  },
+  {
+   "createdAt": "2026-12-02T02:18:45.009Z",
+   "type": "reflection",
+   "customId": "cp-POP-00085-c118-work-tue",
+   "content": "Man, this trade is wild. One minute I'm packing my bags for spring training in Midland, thinking I'm gonna be a RockHound for the foreseeable future, and the next thing I know, I'm getting texts from my agent about getting shipped to the Yankees organization with Jose. \n\nIt's a lot to take in. I mean, on the one hand, it's the Yankees — that's a name that carries weight, even in the minors. You can't help but feel a little buzz about that. But on the other hand, I was just getting comfortable in the A's system. I knew the coaches, I knew the parks, I knew the routine. And Jose... man, he's been my battery mate's best friend, my locker neighbor, the guy I'd grab post-game tacos with after a night game. We're a package deal now, I guess. That's something.\n\nThe whole thing about Leo Valdez and the catcher situation — I saw that same article. It's funny, the front office was asking why they'd want him when they had Jose, and now they don't have Jose. I guess that answers that. But it's a business, right? I've been around long enough to know that. I just gotta go to New York, keep my head down, and hit the ball hard. The rest will sort itself out."
+  },
+  {
+   "createdAt": "2026-12-02T19:17:04.205Z",
+   "type": "reflection",
+   "customId": "cp-POP-00085-c118-PRESS-wed-ggkhmo",
+   "content": "Honestly, it was a gut punch. I grew up in this city, man. I went to A's games at the Coliseum with my dad since I was like six. The thought of putting on that jersey one day, playing in front of my own people — that was the dream. When I got the call, I was packing my gear for spring training in Midland, thinking about the season ahead. Then my agent texts me, and I just sat there on my bed holding a pair of cleats, not really knowing what to do with them.\n\nIt's not that I'm not grateful — the Yankees are the Yankees, and it's a new opportunity. But leaving the city's system this way? It feels like I got pulled out of my own backyard. I know baseball's a business, I've seen it happen to guys I grew up watching. But when it's you, it hits different. I've spent every offseason in Uptown, walking those same streets, grabbing food with Toto, feeling like I was part of something. Now I'm looking at a different uniform and wondering if I'll ever get to call that place home the same way again.\n\nNo hard feelings toward the club. They gotta do what they gotta do. But yeah — it stings. I just gotta go prove they made a mistake."
+  }
+ ],
+ "readError": null
+}

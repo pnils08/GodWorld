@@ -1,0 +1,47 @@
+{
+ "popid": "POP-00211",
+ "name": "Christopher Johnson",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Janitor",
+  "Neighborhood": "Lake Merritt",
+  "OrginCity": "",
+  "BirthYear": "1976",
+  "ageAt2042": 66,
+  "Gender": "male",
+  "MaritalStatus": "widowed",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00015",
+  "employerName": "Oakland Hospital",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 14 entries | ? → ? | Dominant:Neighborhood,Sports,Background | Archetype:Connector | Mods:driven,magnetic,curious,steady,devoted to family | AsOf:c115]\nY3C3 — [Neighborhood] walked the perimeter of the Coliseum District Development and tried to picture what it would look like in five years\nY3C3 — [Daily] paid for the coffee of the person behind them in line without thinking twice\nY3C3 — [Personal] watched someone repair a fence for an hour and wondered when they last finished anything\nY3C4 — [Media] caught the recap of last night's game at the counter and stayed for the second retelling\nY3C4 — [Civic Perception] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C5 — [Civic Perception] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C6 — [PrevEvening] ran into neighbors at Lake Merritt Open-Air Book Market\nY3C7 — [Household] managed small chores and daily responsibilities\nY3C7 — [PrevEvening] noticed neighbors being more watchful today\nY3C8 — [Personal-Composure-Up-S] caught their reflection in a shop window and stood a little straighter\nY3C9 — [Neighborhood-Openness-Up-S] noticed three new pop-up restaurants on Telegraph and wondered how long any of them would last\nY3C9 — [Sports-Win] checked the Civis Systems Field livestream just to see if the grass had been laid down yet\nY3C9 — [TrustGuarded] had it out with Nadine Beckett, and it did not settle\nY3C9 — [Casino] the window paid — the week changed color\nY3C10 — [Civic Perception-Composure-Down-S] recognized the OARI van idling outside the corner store and knew better than to ask who they were waiting for\nY3C10 — [Work] left work thinking about a hallway that felt different tonight\nY3C10 — [Faith] the scent of incense drifts from the temple doors left ajar\nY3C10 — [Faith] joined the congregation at Cathedral of the Living Word\nY3C11 — [Rivalry] avoided someone they've had friction with\nY3C11 — [Personal-Composure-Up-S] wondered when exactly they became the adult in the room\nY3C12 — [Personal-Composure-Up-S] realized they're becoming more like an older relative — and didn't mind\nY3C12 — [Sports-Fandom-Up-S] listened to the ninth inning on the porch radio and let the street hear it too\nY3C12 — [Civic Perception-Openness-Up-S] attended a community feedback session for the Fruitvale Transit Hub Phase II and actually felt heard\nY3C12 — [Sports-Fandom-Up-S] a group of fans huddle under an awning debating last night's game, their voices rising above the sound of rain hitting the pavement\nY3C13 — [Relationship-Warmth-Up-S] shared a moment of support with a neighbor\nY3C13 — [Daily-Sociability-Up-S] drove the church van for the senior trip and listened to three hours of unfiltered neighborhood gossip\nY3C13 — [Personal-Warmth-Down-S] saw a stranger drop a glove and let them get half a block before deciding it wasn't theirs to chase near a front porch\nY3C13 — [Lifestyle-Openness-Down-S] put the unfamiliar spice back on the shelf and reached for the old jar near the pergola\nY3C13 — [Personal-Warmth-Down-S] told their sibling the gift was not what they had asked for\nY3C14 — [Daily-Family-Up-M] played catch with Ramon Vega until it got too dark to see the ball\nY3C14 — [Neighborhood-Sociability-Up-S] traded produce over a fence and came out ahead\nY3C14 — [Neighborhood-Composure-Down-M] saw Nadine Beckett across the room and stayed on their own side of it"
+ },
+ "page": [
+  {
+   "createdAt": "2026-07-26T17:30:15.331Z",
+   "type": "reflection",
+   "customId": "cp-POP-00211-c102-midday",
+   "content": "You know, at first I thought Paulson was crazy trading away Richards—man was a solid hitter. But seeing how these new kids are stepping up? Makes me wonder if the old janitor knew more about cleaning house than I gave him credit for. Still stings a little when I see Busch smashing homers for Detroit, but hell, we’re 107-31. Can’t argue with results. Just hope it ain’t all for nothing when October comes."
+  },
+  {
+   "createdAt": "2026-09-15T02:30:23.087Z",
+   "type": "reflection",
+   "customId": "cp-POP-00211-c107-night",
+   "content": "The water's still tonight, just lapping soft against the shore like it's whispering secrets to itself. Funny how you can hear the city breathing out after dark—a siren way off downtown, some drunk laughing too loud near the pergola, the hum of the 12th Street overpass when a late bus rumbles through. Used to think nights like this were lonely, but now? Now it feels like the whole lake's keeping me company. Still catch myself turning to say something to Helen sometimes. But the quiet's not so bad when you learn how to listen to it."
+  },
+  {
+   "createdAt": "2026-10-27T18:17:35.888Z",
+   "type": "reflection",
+   "customId": "cp-POP-00211-c113-PRESS",
+   "content": "I've seen Orion Kerkering's new place, they're renting in Lake Merritt. I noticed it because I've been keeping an eye on the neighborhood. It's nice to see young folks setting up on their own. I've been around here long enough to know it's not always easy."
+  }
+ ],
+ "readError": null
+}

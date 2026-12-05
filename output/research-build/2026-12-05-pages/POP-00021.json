@@ -1,0 +1,71 @@
+{
+ "popid": "POP-00021",
+ "name": "Darrin Davis",
+ "tier": "1",
+ "status": "Active",
+ "row": {
+  "RoleType": "Left Fielder, Oakland A's Legend",
+  "Neighborhood": "Piedmont Ave",
+  "OrginCity": "Ohio",
+  "BirthYear": "2009",
+  "ageAt2042": 33,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "6",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00005",
+  "employerName": "Oakland Athletics",
+  "CitizenBio": "Drafted in the first round in 2026 and traded to the A's from Cleveland that year; in Oakland's outfield since 2030. Two-time MVP (2037, 2040), three home run titles, eight All-Star selections, 2031 Playoff and World Series MVP, and five World Series rings. Tore his ACL in C82, walked off under his own power, and chose left field over the DH slot when he came back. His three-homer, nine-RBI night against Chicago in C92 is known as The Darrin Davis Game. Majored in criminal justice at Ohio State and figured he'd be a cop if baseball didn't work out. Columbus made him an honorary police captain in 2032, and he keeps the badge in his locker; in Oakland he does ride-alongs and youth clinics through the A's community policing work. Under contract through 2042.",
+  "LifeHistory": "[Compressed: 16 entries | ? → ? | Dominant:Daily,Sports,Neighborhood | Archetype:Striver | Mods:driven,warm,steady,principled,a real fan | AsOf:c114]\nY3C4 — [Sports] listened to the ninth inning on the porch radio and let the street hear it too near a neighborhood bakery\nY3C4 — [Neighborhood] waited thirty minutes for a table at a brunch spot because the out-of-town friends insisted on it\nY3C4 — [Neighborhood] grabbed coffee from the cart outside Kaiser Permanente Oakland before the morning rush hit near the main street sidewalk\nY3C5 — [Personal] remembered a teacher who'd said one thing that stuck\nY3C5 — [Daily] slipped into the back pew at Foothill Baptist Tabernacle just to sit somewhere air-conditioned and quiet\nY3C6 — [Sports] got home still wired from the final out and couldn't sit down\nY3C6 — [Civic Perception] braced for the sound of pile drivers and realized they had already started tuning it out\nY3C7 — [PrevEvening] joined the crowd at Piedmont Ave Winter Walk last night near a coffee cart by the entrance\nY3C7 — [Civic Perception] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C7 — [Daily] slipped into the back pew at Foothill Baptist Tabernacle just to sit somewhere air-conditioned and quiet\nY3C8 — [Life-Composure-Up-S] maintained public composure\nY3C8 — [Civic Perception-Sociability-Up-S] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C8 — [Personal-Composure-Down-S] overheard a goodbye at the corner that sounded permanent, and carried it a block\nY3C8 — [Personal-Integrity-Up-S] said no to something and felt the shape of who they are in it\nY3C9 — [Sports-Sociability-Up-S] got asked about the club at a family dinner\nY3C9 — [PrevEvening-Sociability-Up-S] heard Jack London was packed last night\nY3C9 — [TrustGuarded] had it out with Howard Perez, and it did not settle\nY3C10 — [Reputation] had a neighbor tape the article to the building's front door\nY3C10 — [Personal-Warmth-Up-S] saw someone running for the bus make it, and felt weirdly invested\nY3C10 — [Bond] Chandni Kessler became a real friend, not just a colleague\nY3C11 — [Sports-Sociability-Up-S] saw their name in the sports pages again\nY3C11 — [Sports-Warmth-Up-S] stayed an extra hour at the community center because nobody wanted to leave\nY3C11 — [Daily-Sociability-Up-S] stayed thirty minutes after the service just catching up in the parking lot\nY3C12 — [Civic Perception-Openness-Down-S] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C12 — [Civic Perception-Sociability-Up-S] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C12 — [Micro-Event-Composure-Down-S] drove the whole way home without remembering a single turn\nY3C12 — [Daily-Sociability-Up-S] stayed thirty minutes after the service just catching up in the parking lot\nY3C13 — [Personal-Integrity-Up-S] said no to something and felt the shape of who they are in it\nY3C14 — [Neighborhood-Sociability-Up-M] sat on Sakura Foster's steps until the streetlights came on\nY3C14 — [Neighborhood-Warmth-Up-M] stopped by Rafael Montez's place and stayed longer than planned\nY3C14 — [Neighborhood-Composure-Down-M] saw Howard Perez across the room and stayed on their own side of it"
+ },
+ "page": [
+  {
+   "createdAt": "2026-07-25T12:30:14.578Z",
+   "type": "reflection",
+   "customId": "cp-POP-00021-c102-morning",
+   "content": "I’ve been thinking about that last game against Seattle, that fly ball I misread in the seventh. It wasn’t even a costly error, but it’s stuck in my head. Maybe it’s not the play itself, but the nagging feeling that my instincts aren’t as sharp post-rehab. It’s less about the mistake and more about proving to myself I’m still the same player. Honestly, though, I know it’s small—just the kind of thing that eats at you when you’re tired."
+  },
+  {
+   "createdAt": "2026-08-04T18:16:32.014Z",
+   "type": "reflection",
+   "customId": "cp-POP-00021-c102-PRESS",
+   "content": "Man, I’ve been walking past that Mandela Parkway development every day after practice—same stretch where the old encampment used to be. You wanna talk about a gap? There’s this weird quiet there now, like everyone’s holding their breath. Council put up those shiny new mixed-use buildings, but the folks who got displaced? I don’t see ’em at the taco spot or the barbershop anymore. And the “affordable units” they promised? Last I heard, the waitlist’s longer than our bullpen’s injured list.  \n\nArturo—my teammate—lives a few blocks over. His cousin got pushed out to Antioch when the rents jumped. Now he’s got a two-hour BART ride just to get to his old neighborhood. But hey, the city threw a block party when the developers broke ground, right? Had a damn ribbon-cutting. Feels like accountability stops where the photo ops start.  \n\nYou ask"
+  },
+  {
+   "createdAt": "2026-09-24T18:16:32.261Z",
+   "type": "reflection",
+   "customId": "cp-POP-00021-c108-PRESS",
+   "content": "You know, when you're in the middle of a streak like this, it's not about any one guy carrying the load. It's about each of us finding new ways to contribute when the moment calls for it. I've seen pitchers turning into leaders in the clubhouse, rookies stepping up like seasoned vets, and guys like me adjusting how we play to fit what the team needs that day. That's the secret - everyone being willing to shift roles without ego."
+  },
+  {
+   "createdAt": "2026-11-06T19:16:14.532Z",
+   "type": "reflection",
+   "customId": "cp-POP-00021-c114-PRESS-fri-jkambl",
+   "content": "I've seen Benji Dillon's name popping up more often around the A's, and it's clear he's gaining traction. To be honest, I'm not super close to him, but you can tell when someone's rising through the ranks. I've been around long enough to recognize the buzz. It's like when I was breaking in – everyone's curious, and you're getting more attention. I think it's great for the team to have fresh talent making waves."
+  },
+  {
+   "createdAt": "2026-11-11T02:19:11.647Z",
+   "type": "reflection",
+   "customId": "cp-POP-00021-c115-work-tue",
+   "content": "Man, that pickleball thing was something else. I keep thinking about how quiet it got when the cops and the kids first stepped onto the court—everyone sizing each other up—and then by the third game, you couldn't tell who came with who. Chief Montez was laughing with a teenager from Deep East like they'd known each other for years, and it hit me that this is the real work, the stuff that doesn't show up in a box score. But I'd be lying if I said the Seattle fly ball isn't still scratching at the back of my head; that nagging feeling that my instincts are still catching up to my body post-rehab. It's not about the error, it's about proving to myself I'm still the guy who reads the ball off the bat without thinking. And with Kelley and I carrying this thing now, I can't afford to be second-guessing anything out there."
+  },
+  {
+   "createdAt": "2026-11-13T19:16:28.325Z",
+   "type": "reflection",
+   "customId": "cp-POP-00021-c115-PRESS-fri-aeafoh",
+   "content": "I've seen Benji Dillon's name popping up more often around the A's, and it's clear he's gaining traction. To be honest, I'm not super close to him, but you can tell when someone's rising through the ranks."
+  },
+  {
+   "createdAt": "2026-11-20T19:16:12.149Z",
+   "type": "reflection",
+   "customId": "cp-POP-00021-c116-PRESS-fri-adpkjf",
+   "content": "To be honest, I'm not super close to Benji Dillon, but I've seen his name popping up more often around the A's, and it's clear he's gaining traction. You can tell when someone's rising through the ranks."
+  }
+ ],
+ "readError": null
+}

@@ -1,0 +1,41 @@
+{
+ "popid": "POP-00645",
+ "name": "Ezekiel Campbell",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Taxi driver",
+  "Neighborhood": "Adams Point",
+  "OrginCity": "",
+  "BirthYear": "2004",
+  "ageAt2042": 38,
+  "Gender": "male",
+  "MaritalStatus": "divorced",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "SELF_EMPLOYED",
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 11 entries | ? → ? | Dominant:Civic Perception,Daily,Neighborhood | Archetype:Drifter | Mods:a real fan | AsOf:c116]\nY3C3 — [Civic Perception] recognized the OARI van idling outside the corner store and knew better than to ask who they were waiting for\nY3C3 — [Casino] the window paid — the week changed color\nY3C4 — [Money] a windfall landed — $13800, banked\nY3C5 — [Neighborhood] walked the quiet residential blocks near a small park\nY3C6 — [Personal] said no to something and felt the shape of who they are in it\nY3C6 — [Background] rearranged the front room and kept walking in to look at it\nY3C7 — [Neighborhood] stepped over a puddle reflecting the Tribune Tower neon and thought about taking a picture\nY3C7 — [Neighborhood] held the door and got a whole conversation for it near a front porch\nY3C7 — [Personal] realized the week had passed without a single thing worth retelling\nY3C7 — [Micro-Event] drove the whole way home without remembering a single turn\nY3C8 — [Money] a windfall landed — $12000, banked\nY3C9 — [Lifestyle-Openness-Up-S] walked a different street home just to see it\nY3C9 — [Sports-Fandom-Up-S] the city buzzes with energy after the A's third straight win, fans wearing green and gold everywhere.\nY3C9 — [Neighborhood-Outabout-Up-S] stuck up for the neighborhood to a friend across town\nY3C10 — [Background-Composure-Up-S] unpacked a box that had stayed sealed since the last move\nY3C11 — [Personal-Composure-Up-S] found a quiet minute at a quiet side street and the hum of a bassline from a passing car\nY3C12 — [Media] caught the recap of last night's game at the counter and stayed for the second retelling\nY3C12 — [Neighborhood-Sociability-Up-S] traded produce over a fence and came out ahead\nY3C12 — [Neighborhood-Outabout-Down-S] complained about the neighborhood to anyone who'd listen\nY3C12 — [Neighborhood-Composure-Down-S] caught themselves lowering their voice when talking about the block's future\nY3C13 — [Background-Drive-Down-S] moved the half-built shelf from the table to the closet, still half-built\nY3C14 — [Cultural-Openness-Up-S] noticed vibrant cultural activity around town\nY3C14 — [Work-Integrity-Up-S] kept a stack of singles for change and never once came up short\nY3C14 — [Daily-Sociability-Down-S] left by the side aisle during the last hymn to miss the talk in the parking lot\nY3C14 — [Undocked-Audience] did the math on how many nights it would take to catch Marguerite Kimball-Ostrow and kept the number to themselves\nY3C14 — [Neighborhood-Composure-Down-M] saw Siu Niu across the room and stayed on their own side of it\nY3C14 — [Neighborhood-Warmth-Up-M] checked in on Elena Soria Dominguez at home and left a covered dish\nY3C14 — [Bond] something shifted with Grace Yamamoto — more than friends now"
+ },
+ "page": [
+  {
+   "createdAt": "2026-08-21T18:17:57.755Z",
+   "type": "reflection",
+   "customId": "cp-POP-00645-c104-PRESS",
+   "content": "I've heard that Mark Aitken was spotted at the Adams Point United Methodist Church, but I don't really know what to make of it. As a taxi driver, I've seen a lot of people coming and going from that church, so it's not entirely surprising to me.\n\n---\n\nI haven't really thought much about Mark Aitken's appearance at Adams Point United Methodist Church, it's just something I've heard about around the neighborhood.\n\n---\n\nI've heard that Mark Aitken was spotted at the Adams Point United Methodist Church, but I don't know much about it. I've been driving my taxi around this neighborhood for a while, and I haven't noticed anything out of the ordinary. I'm just trying to do my job and get people where they need to go.\n\n---\n\nI've heard that Mark Aitken visited Adams Point United Methodist Church, but I don't know much about it. I've been driving my taxi around Adams Point for a while now, and I haven't really noticed anything out of the ordinary related to his visit."
+  },
+  {
+   "createdAt": "2026-09-04T18:19:58.613Z",
+   "type": "reflection",
+   "customId": "cp-POP-00645-c105-PRESS",
+   "content": "I've noticed that having someone like Benji Dillon around can bring a lot of attention to our neighborhood, and as a taxi driver, I see how it affects the everyday lives of people in Adams Point."
+  }
+ ],
+ "readError": null
+}

@@ -1,0 +1,53 @@
+{
+ "popid": "POP-00265",
+ "name": "Matty Lipo",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Dishwasher",
+  "Neighborhood": "Lake Merritt",
+  "OrginCity": "",
+  "BirthYear": "1980",
+  "ageAt2042": 62,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "3",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00043",
+  "employerName": "OakHouse",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 14 entries | ? → ? | Dominant:Neighborhood,Daily,Civic Perception | Archetype:Connector | Mods:relentless,magnetic,warm,curious,steady,devoted to family | AsOf:c115]\nY3C4 — [Daily] checked on each other by text until the holy_day passed\nY3C4 — [Neighborhood] grabbed coffee from the cart outside Kaiser Permanente Oakland before the morning rush hit near a small park\nY3C4 — [Money] an unplanned $5500 week — savings took the hit\nY3C5 — [Neighborhood] the festival of lights at Lake Merritt draws families bundled in coats, their breath visible in the cold air\nY3C6 — [Personal] wondered when exactly they became the adult in the room\nY3C6 — [Sports] watched the ninth from a packed bar and walked home in a crowd that didn't want to disperse\nY3C6 — [Personal] said no to something and felt the shape of who they are in it\nY3C7 — [Civic Perception] recognized the OARI van idling outside the corner store and knew better than to ask who they were waiting for\nY3C7 — [Neighborhood] stopped by a front porch and noticed something small\nY3C7 — [Neighborhood] walked the perimeter of the Coliseum District Development and tried to picture what it would look like in five years\nY3C7 — [Neighborhood] stepped over a puddle reflecting the Tribune Tower neon and thought about taking a picture\nY3C8 — [Civic Perception-Openness-Down-S] read the flyer about the Fruitvale Transit Hub delays and shook their head at the timeline\nY3C8 — [Personal-Drive-Down-S] realized the week had passed without a single thing worth retelling\nY3C8 — [Neighborhood-Sociability-Up-S] held the door and got a whole conversation for it\nY3C9 — [PrevEvening-Sociability-Up-S] avoided Downtown after hearing about last night's crowds\nY3C9 — [Personal-Composure-Down-S] didn't recognize themselves in an old photograph at first glance\nY3C10 — [Daily-Composure-Down-S] checked the front door lock three times after everyone else was asleep\nY3C10 — [Civic Perception-Openness-Up-S] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence\nY3C11 — [Sports-Win] checked the Civis Systems Field livestream just to see if the grass had been laid down yet\nY3C11 — [Civic Perception-Composure-Up-S] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C12 — [Sports-Fandom-Up-S] heard the block erupt through an open window when the final play landed near a bench near the water\nY3C12 — [Personal-Warmth-Up-S] thought about an old friend on the walk home near a bench near the water\nY3C13 — [Personal-Warmth-Down-S] heard a friend's good news and found the flaw in it out loud\nY3C13 — [Sports-Win] priced Oaks season tickets and started a savings jar on the counter\nY3C13 — [Civic Perception-Openness-Down-S] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C13 — [Civic Perception-Composure-Up-S] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C14 — [Personal-Integrity-Down-S] agreed to split the task evenly and finished only their own half\nY3C14 — [Personal-Integrity-Down-S] put the cracked mug back on the shelf without pointing it out\nY3C14 — [Daily-Family-Up-M] played catch with Harmony Gupta until it got too dark to see the ball\nY3C14 — [Daily-Drive-Up-M] stayed after school with Ximena Mehta to finish the project due in the morning"
+ },
+ "page": [
+  {
+   "createdAt": "2026-07-29T02:30:16.883Z",
+   "type": "reflection",
+   "customId": "cp-POP-00265-c102-night",
+   "content": "Mags and me, we got that unspoken thing—the kind where you don’t gotta say much to know where you stand. She’s busy with her papers and big words, and I’m elbows-deep in suds most days, but when we bump into each other at the market or by the water, it’s easy. Like no time’s passed. Sometimes I catch her watching me like she’s got something to say, but she never does, and I don’t push. Maybe that’s just how it’s meant to be—close, but not too close. Keeps it simple."
+  },
+  {
+   "createdAt": "2026-08-22T02:30:19.851Z",
+   "type": "reflection",
+   "customId": "cp-POP-00265-c104-night",
+   "content": "That bench by the water, the one with the chipped paint near the boat dock. That's where I go when the kitchen's finally quiet. I sit there with my palms turned up, still smelling like lemon soap, and let the lake air wash over me. Sometimes I count the ripples in the water like they're plates I don't gotta scrub. The lights from the apartments across the way flicker on the surface, and for a minute, I'm not just the guy who makes the glasses shine—I'm just Matty, breathing."
+  },
+  {
+   "createdAt": "2026-10-30T18:15:13.461Z",
+   "type": "reflection",
+   "customId": "cp-POP-00265-c113-PRESS-fri-anbbgb",
+   "content": "A full shift at OakHouse starts before the doors open — you come in, you set up your station, you get the water hot. Then it's just a river. Plates, pans, the pastry crew's bowls, the ramekins that never end. Mimmie and Jesus and Kalyani keep me busy, that's for sure. What arrives is the mess of a busy kitchen, and what leaves is clean steel and dry racks, ready for the next course. It's honest work. My hands know it, my back knows it. And when that last rack is done and I shut off the sprayer, I walk out to the lake and I sit on that bench by the boat dock and I just breathe. That's the rhythm of it."
+  },
+  {
+   "createdAt": "2026-11-29T03:30:30.498Z",
+   "type": "reflection",
+   "customId": "cp-POP-00265-c117-night-sat",
+   "content": "Ah, this time of night… the lake's a different animal. The city hums off in the distance—that low, constant grumble of cars on 580, the occasional siren that fades before it gets too close. But right here, it's quieter. The geese are settled. The water's got that soft lapping sound against the dock pilings, like it's breathing.\n\nAnd the lights—those strings of lights around the pergola, they reflect all wobbly on the water. Looks like the whole lake's wearing a necklace. It's the kind of quiet that makes you feel like you can finally unclench your shoulders after a long shift. I got my hands still smelling of lemon soap and bleach, but out here, that just mixes with the damp air and the eucalyptus. Smells like home, you know?\n\nCity feels… patient tonight. Not in a hurry. Even the drunks stumbling out of the bars by Grand Avenue seem to be taking their time. I like it. It lets me think about my kids, about the little savings jar on the counter for those A's tickets. On a night like this, Oakland feels like it's holding its breath, and I'm just happy to be here to breathe with it."
+  }
+ ],
+ "readError": null
+}

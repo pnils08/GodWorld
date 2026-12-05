@@ -1,0 +1,35 @@
+{
+ "popid": "POP-00969",
+ "name": "Elijah Campbell",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Taxi Driver",
+  "Neighborhood": "Adams Point",
+  "OrginCity": "",
+  "BirthYear": "1985",
+  "ageAt2042": 57,
+  "Gender": "",
+  "MaritalStatus": "single",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "SELF_EMPLOYED",
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 11 entries | 2026-06-20 23:35 → 2026-06-20 23:35 | Dominant:Personal,Civic Perception,Neighborhood | Archetype:Drifter | AsOf:c116]\nY3C2 — [Work] learned a fare's whole week from the back seat in under ten minutes\nY3C2 — [Civic Perception] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C2 — [Sports] bought a new A's jersey and counted what was going right for once\nY3C5 — [Neighborhood] walked the quiet residential blocks\nY3C5 — [Neighborhood] dodged the running groups circling the lake and found a quiet bench near the pergola\nY3C5 — [Daily] split a bill three ways down to the coin and made it work\nY3C6 — [Sports] the chatter at the corner store turns to the A's recent win and the Oaks' pre-season frustrations\nY3C7 — [Civic Perception] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence near a front porch\nY3C7 — [Personal] overheard a goodbye at the corner that sounded permanent, and carried it a block near a quiet side street\nY3C8 — [Sports-Fandom-Up-S] the chatter at the corner store turns to the A's recent win and the Oaks' pre-season frustrations\nY3C8 — [Neighborhood-Composure-Up-S] heard the freight trains clanking near the Port and timed their breathing to the rhythm near a small park\nY3C9 — [Personal-Integrity-Up-S] kept a small promise to themselves nobody else knew about\nY3C9 — [Neighborhood-Composure-Up-S] dodged the running groups circling the lake and found a quiet bench near the pergola\nY3C10 — [Civic Perception-Sociability-Up-S] watched a Baylight shuttle and a city bus pull up side by side at the light and waved at both drivers near a quiet side street\nY3C10 — [Work] learned a fare's whole week from the back seat in under ten minutes\nY3C11 — [Sports-Fandom-Up-S] argued the bullpen order at the barbershop like it was city policy\nY3C11 — [Lifestyle-Openness-Up-S] walked a different street home just to see it\nY3C11 — [Media] read the Tribune's front page twice — once for the news, once to see who was in it\nY3C12 — [Personal-Warmth-Up-S] saw someone running for the bus make it, and felt weirdly invested near a front porch\nY3C12 — [Neighborhood-Warmth-Up-S] stopped on the walk up from the lake to watch the dogs outside Lakeside Paws\nY3C14 — [Lifestyle-Openness-Down-S] heard a song they did not know and changed the station before the chorus\nY3C14 — [Neighborhood-Outabout-Down-S] vented about Adams Point on the walk home\nY3C14 — [Personal-Composure-Up-S] found a quiet minute at Lakeshore Cafe and counted what was going right for once\nY3C14 — [Personal-Sociability-Down-S] heard laughter from the next table and felt it as something that happens to other people"
+ },
+ "page": [
+  {
+   "createdAt": "2026-11-12T19:20:18.461Z",
+   "type": "reflection",
+   "customId": "cp-POP-00969-c115-PRESS-thu-chjjaf",
+   "content": "I've been doing a lot of driving around Oakland lately. This cycle, I decided to mix things up a bit and walked a different street home just to see what it was like. It's funny, I also argued with some guys at the barbershop about the A's bullpen order. I guess that's just part of being a fan, right?"
+  }
+ ],
+ "readError": null
+}

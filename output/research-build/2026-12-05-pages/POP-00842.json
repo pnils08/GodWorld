@@ -1,0 +1,41 @@
+{
+ "popid": "POP-00842",
+ "name": "Wanjiru Liu",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Electrician",
+  "Neighborhood": "Rockridge",
+  "OrginCity": "Oakland",
+  "BirthYear": "2016",
+  "ageAt2042": 26,
+  "Gender": "female",
+  "MaritalStatus": "single",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "UNTRACKED",
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 18 entries | ? → ? | Dominant:Reputation,Neighborhood,PrevEvening | Archetype:Drifter | AsOf:c116]\nY3C6 — [Personal] watched someone repair a fence for an hour and wondered when they last finished anything\nY3C6 — [Background] unpacked a box that had stayed sealed since the last move\nY3C7 — [Daily] found a forgotten photograph tucked in a book and sat with it a while\nY3C8 — [PrevEvening-Outabout-Up-S] heard Jack London was lively last night\nY3C8 — [Media] read the Tribune's front page twice — once for the news, once to see who was in it\nY3C8 — [Neighborhood-Composure-Down-S] navigated around a film crew blocking the sidewalk near the waterfront and rolled their eyes near a bookstore corner\nY3C8 — [Neighborhood-Composure-Up-S] dodged the running groups circling the lake and found a quiet bench near the pergola\nY3C8 — [Personal-Composure-Down-S] caught themselves narrating the day as if telling it to someone gone\nY3C9 — [PrevEvening-Outabout-Up-S] still feeling the energy from last night's city buzz near a bookstore corner\nY3C9 — [Neighborhood-Openness-Up-S] walked the perimeter of the Coliseum District Development and tried to picture what it would look like in five years\nY3C9 — [Lifestyle-Openness-Up-S] spent too long in a bookstore aisle they'd never stopped at\nY3C9 — [Bond] Otis Redd became a real friend, not just a colleague\nC115 — [Graduation] walked across the stage at their commencement ceremony\nY3C11 — [Work] pulled copper wire through a Baylight sub-basement until their shoulders burned\nY3C11 — [Bond] Genevieve Martinez became a real friend, not just a colleague\nY3C12 — [Civic Perception-Warmth-Up-S] helped a neighbor navigate the West Oakland Stabilization Fund portal because the interface was confusing\nY3C12 — [Civic Perception-Composure-Up-S] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C12 — [PrevEvening-Sociability-Up-S] heard Jack London was packed last night\nY3C12 — [Daily-Composure-Up-S] slipped into the back pew at Foothill Baptist Tabernacle just to sit somewhere air-conditioned and quiet\nY3C12 — [ConnectionWithdrawn] had not really talked to Rick Dillon in a while\nY3C13 — [Daily-Integrity-Up-S] put on their good suit for the Sunday service because some traditions still matter near College Avenue\nY3C13 — [Media-Sociability-Down-S] recognized a name in the Tribune and decided against mentioning it to anyone\nY3C13 — [Personal-Integrity-Down-S] said they had read the book their sister kept asking about near a cafe on the avenue\nY3C14 — [Cultural-Openness-Up-S] appreciated the artistic atmosphere\nY3C14 — [Sports-Fandom-Down-S] turned the game off before the end and told nobody\nY3C14 — [Civic Perception-Outabout-Up-S] the Rockridge streets are bustling with shoppers and diners\nY3C14 — [Media-Sociability-Down-S] recognized a name in the Tribune and decided against mentioning it to anyone\nY3C14 — [FirstFriday-Outabout-Up-S] enjoyed the art walk atmosphere\nY3C14 — [Neighborhood-Sociability-Up-M] had dinner with Genevieve Martinez at Claremont Table"
+ },
+ "page": [
+  {
+   "createdAt": "2026-09-23T18:18:10.654Z",
+   "type": "reflection",
+   "customId": "cp-POP-00842-c108-PRESS",
+   "content": "Honestly, I haven't really noticed any reaction to me specifically, I just go about my day, do my job as an electrician, and enjoy the neighborhood. I've been keeping up with the A's, they're doing great this season, and that's been exciting for the city. But as for anything about me, I don't think there's been any reaction that I've noticed."
+  },
+  {
+   "createdAt": "2026-11-17T19:17:00.648Z",
+   "type": "reflection",
+   "customId": "cp-POP-00842-c116-PRESS-tue-lnlabl",
+   "content": "To be honest, I'm still getting used to my new place in Rockridge. As an electrician, it's not directly related to where I live, but having a stable home life helps me focus on my work. I've been keeping busy with jobs around the neighborhood and helping out when I can. The Oakland Alternative Response Initiative making waves locally is a good sign too; it feels like the community is coming together. I'm just taking things one day at a time and looking forward to continuing my work as an electrician here."
+  }
+ ],
+ "readError": null
+}

@@ -1,0 +1,47 @@
+{
+ "popid": "POP-00547",
+ "name": "Jocelyn Santo",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Yoga Instructor",
+  "Neighborhood": "Lake Merritt",
+  "OrginCity": "",
+  "BirthYear": "2007",
+  "ageAt2042": 35,
+  "Gender": "female",
+  "MaritalStatus": "married",
+  "SpouseId": "POP-00222 Travis Paiz",
+  "spouseName": "Travis Paiz",
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "SELF_EMPLOYED",
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 10 entries | 2026-06-20 23:35 → 2026-06-20 23:35 | Dominant:PrevEvening,Money,Civic Perception | Archetype:Drifter | AsOf:c116]\nY3C4 — [Neighborhood] took a moment by the lake\nY3C5 — [Civic Perception] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence\nY3C6 — [Neighborhood] navigated the stroller traffic on College Avenue and silently judged the parking jobs\nY3C6 — [Daily] crossed paths with someone familiar at a quiet side street\nY3C7 — [Personal] said no to something and felt the shape of who they are in it\nY3C7 — [Daily] caught the talk going around about the earthquake rumble near a bench near the water\nY3C8 — [Neighborhood-Sociability-Up-S] talked with a stranger long enough to learn a name\nY3C8 — [Friction] did the math on the rent twice and it came out the same\nY3C9 — [Neighborhood-Composure-Up-S] dodged the running groups circling the lake and found a quiet bench near the pergola\nY3C9 — [Bond] Travis Paiz became a real friend, not just a colleague\nY3C9 — [Strain] the lease renewal letter sat on the table for three days\nY3C10 — [Faith] stopped by a community program run out of Cathedral of the Living Word\nY3C10 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit near the pergola\nY3C10 — [Neighborhood-Sociability-Up-S] traded produce over a fence and came out ahead near a bench near the water\nY3C10 — [Strain] rent took the biggest bite of the month again\nY3C11 — [Civic Perception-Composure-Up-S] saw an Oakland Alternative Response Initiative team de-escalate a situation quietly on the corner near a bench near the water\nY3C11 — [Micro-Event-Composure-Up-S] realized the same seven meals had rotated for a month, and shrugged\nY3C12 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit\nY3C12 — [Civic Perception-Composure-Up-S] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C12 — [Bond] something shifted with Travis Paiz — more than friends now\nY3C13 — [Civic Perception-Sociability-Down-S] saw the sign-up sheet for the recreation center clean-up and walked past it a second time\nY3C13 — [Background-Outabout-Down-S] ordered in for the third night and asked for it to be left at the door\nY3C13 — [Wedding] married Travis Paiz; a household begins in Lake Merritt\nY3C14 — [Daily-Family-Up-M] played catch with Trevor Shimizu until it got too dark to see the ball\nY3C14 — [Neighborhood-Warmth-Up-M] split a plate with Travis Paiz at Lakeside Rowing Club and argued over the bill\nY3C14 — [Background-Outabout-Down-S] shut the curtains when a neighbor called up about the evening stroll\nY3C14 — [Background-Outabout-Down-S] pulled the blanket higher instead of answering the front door\nY3C14 — [Daily-Family-Up-S] spent the evening sorting a box of things that used to be someone's\nY3C14 — [Personal-Drive-Down-S] watched the chance to speak up pass and felt relief\nY3C14 — [Neighborhood-Warmth-Up-M] stopped by Winifred Jordan's place and stayed longer than planned"
+ },
+ "page": [
+  {
+   "createdAt": "2026-11-23T19:18:34.078Z",
+   "type": "reflection",
+   "customId": "cp-POP-00547-c117-PRESS-mon-bdcoco",
+   "content": "Setting up a household with Travis has been a whirlwind, to be honest. We just got married and are still figuring things out. It's been a big adjustment, but I'm excited to start this new chapter with him in Lake Merritt."
+  },
+  {
+   "createdAt": "2026-11-25T19:17:36.149Z",
+   "type": "reflection",
+   "customId": "cp-POP-00547-c117-PRESS-wed-lnbnin",
+   "content": "Oh, that's a good question. Let me think. One thing that's already different—really different—is the coffee situation. Travis is a pour-over guy, like, he has the little scale and the gooseneck kettle and he weighs the beans. I used to just slam a cup from a drip machine and run out the door to teach a 6 a.m. class. Now I actually sit down with him for ten minutes before I go, and it's this slow little ritual I never knew I needed. It's small, but it makes the mornings feel like ours, you know?\n\nAnd something we haven't worked out yet... honestly, it's the laundry. Or more specifically, the folding. I fold everything a certain way—tight, military-ish, because I grew up that way—and Travis just... balls things up and shoves them in drawers. We've had this gentle, silly standoff about it for weeks. We haven't figured it out yet. It's not a big deal, but it's the kind of thing you realize you have to actually negotiate when you merge two lives. We'll get there. Probably after I teach him my folding method one drawer at a time."
+  },
+  {
+   "createdAt": "2026-11-27T19:17:14.316Z",
+   "type": "reflection",
+   "customId": "cp-POP-00547-c117-PRESS-fri-bdgemp",
+   "content": "Maria: (laughs, tucks a strand of hair behind her ear) You know, it's a lot, honestly. Travis and I are still in that honeymoon phase of sorting out whose coffee mug is whose, but the lease is real, right? That number is on the paper and it's not going anywhere. We looked at a place with a yard, a little garden, but the rent out here... it's a trade-off. We chose this little apartment because we can still walk to the lake, and that's worth a lot to me. We're still figuring out the whole \"household\" thing — he folds nothing, I fold everything. It's new, but it's *ours*, you know?\n\n(She pauses, looks down at her hands for a second)\n\nThe rec center sign-up sheet... yeah. I saw it. I meant to add my name. I really did. But I walked past it twice and just... didn't. It's a weird thing. I teach yoga, I'm around people all day, but then when something is in my own neighborhood, in my own time, I hesitate. I think part of me is still adjusting to being a new wife, a new *household*, and I'm hoarding my free time like it's going to run out. I feel a little guilty about it, honestly. I'll get there. I just have to sign my name and commit."
+  }
+ ],
+ "readError": null
+}

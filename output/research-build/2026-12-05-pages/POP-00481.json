@@ -1,0 +1,35 @@
+{
+ "popid": "POP-00481",
+ "name": "Kelvon Ochoa",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "AI Safety Researcher (Anthropic)",
+  "Neighborhood": "Lake Merritt",
+  "OrginCity": "",
+  "BirthYear": "1985",
+  "ageAt2042": 57,
+  "Gender": "male",
+  "MaritalStatus": "widowed",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "3",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00001",
+  "employerName": "Anthropic",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 20 entries | ? → ? | Dominant:Personal,Sports,Neighborhood | Archetype:Drifter | Mods:a real fan | AsOf:c116]\nY3C7 — [Undocked-Audience] argued that one closed contract is worth a season of ore and that the board does not care how the credits got there\nY3C8 — [Neighborhood-Sociability-Up-S] waited thirty minutes for a table at a brunch spot because the out-of-town friends insisted on it\nY3C8 — [Micro-Event-Composure-Down-S] drove the whole way home without remembering a single turn\nY3C8 — [Neighborhood-Sociability-Up-S] traded produce over a fence and came out ahead\nY3C8 — [Personal-Composure-Up-S] caught their reflection in a shop window and stood a little straighter\nY3C9 — [Neighborhood-Outabout-Up-S] felt a lift at Claremont Table after the win\nY3C9 — [Civic Perception-Sociability-Up-S] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C9 — [Bond] Eric Clove became a real friend, not just a colleague\nY3C10 — [Daily-Warmth-Up-S] told a story their late partner used to tell, and told it right\nY3C10 — [Sports-Fandom-Up-S] a group of fans huddle under an awning debating last night's game, their voices rising above the sound of rain hitting the pavement\nY3C10 — [Civic Perception-Openness-Down-S] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C10 — [QoL-Outabout-Up-S] found the corner shops busy on a weeknight\nY3C10 — [Home] bought the place in Rockridge — keys in hand, rent checks done\nY3C11 — [LifeEvent-Promotion-Down-S] The owner at Anthropic is talking about tightening up, and everyone heard it.\nY3C11 — [PrevEvening-Outabout-Up-S] still feeling the energy from last night's city buzz\nY3C11 — [Daily-Family-Down-S] cooked the full Sunday dinner out of habit and packed half of it straight into the freezer near a coffee line\nY3C11 — [Sports-Fandom-Up-S] a group of fans huddle under an awning debating last night's game, their voices rising above the sound of rain hitting the pavement\nY3C11 — [Home] sold the place in Rockridge and bought in Lake Merritt — $245203 down on $1226016\nY3C11 — [Relocation-Drive-Up-M] moved from Rockridge to Lake Merritt — moving up from Rockridge — sold up and bought in Lake Merritt\nY3C12 — [Civic Perception-Openness-Down-S] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C13 — [Daily-Warmth-Up-S] organized the clothing drive donations and recognized a coat they had donated two years ago\nY3C13 — [Daily-Family-Up-S] checked in with a relative\nY3C14 — [Setback] Cop car: ticket.\nY3C14 — [Money] the ticket cost $500\nY3C14 — [Daily-Drive-Up-M] stayed after school with Eric Clove to finish the project due in the morning\nY3C14 — [Civic Perception-Composure-Up-S] saw an Oakland Alternative Response Initiative team de-escalate a situation quietly on the corner\nY3C14 — [Daily-Fandom-Up-M] took Farah Vasquez to the game and explained the infield fly rule twice\nY3C14 — [PrevEvening-Outabout-Down-S] stayed in and watched Oakland Baseball Tonight last night\nY3C14 — [Daily-Family-Up-M] played catch with Farah Vasquez until it got too dark to see the ball\nY3C14 — [Bond] something shifted with Farah Vasquez — more than friends now\nY3C14 — [Money-Composure-Down-S] an unplanned $6200 week — savings took the hit"
+ },
+ "page": [
+  {
+   "createdAt": "2026-09-21T18:16:22.634Z",
+   "type": "reflection",
+   "customId": "cp-POP-00481-c108-PRESS",
+   "content": "Working at Anthropic, I've seen the company grow steadily, but what stands out is how it's become part of the neighborhood's rhythm. You see more familiar faces at the coffee shops in the morning—colleagues grabbing their caffeine before heading in. There's a quiet pride in being part of something that's both local and global in impact. The Construction Authority's work is more visible, of course—you can't miss the scaffolding and new facades—but both businesses feel like they're putting down roots here."
+  }
+ ],
+ "readError": null
+}

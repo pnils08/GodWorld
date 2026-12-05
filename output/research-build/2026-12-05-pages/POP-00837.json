@@ -1,0 +1,35 @@
+{
+ "popid": "POP-00837",
+ "name": "Fang Crawford",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Elevator Mechanic",
+  "Neighborhood": "Laurel",
+  "OrginCity": "Oakland",
+  "BirthYear": "2009",
+  "ageAt2042": 33,
+  "Gender": "female",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00020",
+  "employerName": "Baylight Construction Authority",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 12 entries | 2026-06-20 23:35 → 2026-06-20 23:35 | Dominant:Daily,Neighborhood,Money | Archetype:Drifter | AsOf:c116]\nY3C1 — [Civic Perception] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C1 — [Neighborhood] walked past the old Mandela Parkway encampment site and felt the quiet tension of the new development\nY3C5 — [Neighborhood] watched the Anthropic shuttles roll into the Baylight District and wondered if the neighborhood was changing too fast\nY3C5 — [Reputation] wondered what it would take to sit that chair for one episode\nY3C5 — [Micro-Event] realized the same seven meals had rotated for a month, and shrugged\nY3C5 — [Daily] played a relative's voicemail twice before saving it again\nY3C6 — [Daily] caught the talk going around about the art installation mishap\nY3C7 — [Neighborhood] watched the Anthropic shuttles roll into the Baylight District and wondered if the neighborhood was changing too fast near a neighborhood bakery\nY3C8 — [Personal-Composure-Down-S] overheard a goodbye at the corner that sounded permanent, and carried it a block\nY3C9 — [Undocked-Audience] spent the walk home insisting Iris Pham should have sold instead of holding\nY3C9 — [Neighborhood-Composure-Up-S] dodged the running groups circling the lake and found a quiet bench near the pergola\nY3C9 — [PrevEvening-Outabout-Down-S] adjusted today's plans after last night's gridlock\nY3C9 — [Casino] the slip came back empty\nY3C10 — [Lifestyle-Openness-Up-S] learned a useless, wonderful fact and told two people\nY3C10 — [Personal-Composure-Down-S] didn't recognize themselves in an old photograph at first glance\nY3C11 — [Personal-Composure-Down-S] caught themselves narrating the day as if telling it to someone gone\nY3C12 — [Background-Composure-Up-S] stepped outside briefly; peaceful moment\nY3C12 — [LifeEvent-Promotion-Down-S] A manager at Baylight Construction Authority asked them to redo work that had already been approved.\nY3C12 — [Civic Perception-Openness-Up-S] attended a community feedback session for the Fruitvale Transit Hub Phase II and actually felt heard\nY3C12 — [Money] the last debt cleared — the ledger finally reads clean\nY3C13 — [Neighborhood-Outabout-Up-S] watched the morning shuttles roll along the waterfront into the Baylight District and timed their own walk to beat them\nY3C13 — [Neighborhood-Sociability-Down-S] spread a bag across the next bus seat so nobody would take it\nY3C13 — [Daily-Family-Down-S] told their sibling \"you always do this\" at the table and watched it work\nY3C14 — [Neighborhood-Sociability-Up-M] ran into Milo Lanning at Laurel Pharmacy and ended up staying\nY3C14 — [Neighborhood-Warmth-Up-M] split a plate with Genevieve Wu at MacArthur Kitchen and argued over the bill\nY3C14 — [Daily-Warmth-Down-S] sorted the donation bags and judged, privately, what people had seen fit to give\nY3C14 — [Civic Perception-Warmth-Up-S] helped a neighbor navigate the West Oakland Stabilization Fund portal because the interface was confusing\nY3C14 — [Work-Drive-Up-S] traced a rattling car to a worn cable guide two floors up"
+ },
+ "page": [
+  {
+   "createdAt": "2026-10-29T18:19:03.556Z",
+   "type": "reflection",
+   "customId": "cp-POP-00837-c113-PRESS",
+   "content": "I haven't really seen or heard much about Elijah Roberts, but I did hear about someone having a significant life event recently. It's been on my mind because I overheard a goodbye at the corner that sounded pretty final the other day."
+  }
+ ],
+ "readError": null
+}

@@ -1,0 +1,41 @@
+{
+ "popid": "POP-00656",
+ "name": "Brianna Scott",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Food Truck Operator",
+  "Neighborhood": "Jack London",
+  "OrginCity": "",
+  "BirthYear": "2002",
+  "ageAt2042": 40,
+  "Gender": "female",
+  "MaritalStatus": "divorced",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "SELF_EMPLOYED",
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 10 entries | ? → ? | Dominant:Neighborhood,Daily,Compressed | Archetype:Striver | Mods:relentless,outgoing,steady,family-minded,a real fan | AsOf:c116]\nY3C3 — [Sports] watched the ninth from a packed bar and walked home in a crowd that didn't want to disperse\nY3C3 — [PrevEvening] the holiday market at Jack London Square is bustling, the scent of roasted chestnuts mingling with the sound of carolers\nY3C3 — [Casino] the window paid — the week changed color\nY3C5 — [Personal] caught a stranger humming their song and felt briefly, wrongly, known\nY3C6 — [Maneuver-Climb] playing to climb — the house first\nY3C6 — [Work] drank the free cold brew in the company kitchen and felt completely disconnected from the neighborhood outside\nY3C6 — [Daily] put on their good suit for the Sunday service because some traditions still matter\nY3C6 — [Neighborhood] stepped over a puddle reflecting the Tribune Tower neon and thought about taking a picture\nY3C6 — [Sports] watched the ninth from a packed bar and walked home in a crowd that didn't want to disperse\nY3C7 — [Lifestyle] spent too long in a bookstore aisle they'd never stopped at near a venue doorway\nY3C7 — [Neighborhood] dodged the running groups circling the lake and found a quiet bench near the pergola\nY3C8 — [Neighborhood-Openness-Up-S] noticed three new pop-up restaurants on Telegraph and wondered how long any of them would last\nY3C8 — [Neighborhood-Outabout-Down-S] walked through the alleyways behind Telegraph to avoid the weekend crowd\nY3C9 — [Civic Perception-Composure-Up-S] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C9 — [Neighborhood-Outabout-Up-S] stepped over a puddle reflecting the Tribune Tower neon and thought about taking a picture\nY3C9 — [PrevEvening-Sociability-Up-S] avoided Downtown after hearing about last night's crowds\nY3C10 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit\nY3C11 — [PrevEvening-Outabout-Up-S] the crowd spills out of a waterfront bar after the Oaks game, laughter mixing with the clink of bottles\nY3C11 — [Neighborhood-Outabout-Up-S] noticed the new streetlights went in before anyone had to ask\nY3C12 — [Sports-Fandom-Up-S] bought a new A's jersey and the muffled thump of a car stereo playing last summer's hit\nY3C13 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit\nY3C13 — [Personal-Composure-Down-S] caught themselves narrating the day as if telling it to someone gone\nY3C14 — [Sports-Fandom-Down-S] watched the bar go quiet before the finish and settle the tab early\nY3C14 — [Neighborhood-Composure-Up-S] watched the ferry cut across the bay at sunset and felt lucky to live this close to the water\nY3C14 — [Money] a windfall landed — $7100, banked"
+ },
+ "page": [
+  {
+   "createdAt": "2026-08-28T17:30:25.434Z",
+   "type": "reflection",
+   "customId": "cp-POP-00656-c104-midday",
+   "content": "The way the light hits the new condos by the water—all sharp angles and glass—but then there's that one stubborn brick warehouse still standing between them, holding its ground. I watched some tech guys in vests walk right past a mural of the old shipyard workers without even glancing up. My food truck smells like cumin and lime today, but all I can think about is how that tamale cart down on International still uses my abuela's exact recipe. The freeway hum never stops now, even at 2 PM on a Tuesday. I caught myself wiping down the counter for the tenth time today—can't remember the last time I stood still longer than it takes to pour a cold brew."
+  },
+  {
+   "createdAt": "2026-10-05T17:30:34.689Z",
+   "type": "reflection",
+   "customId": "cp-POP-00656-c110-midday",
+   "content": "The A's winning feels like a shot of adrenaline straight to the heart of this city, you know? Like, we’ve been carrying this weight for so long—rents climbing, corners changing, that uneasy feeling of being pushed out. But tonight, walking through Jack London with everyone spilling out of Harborline Grill, laughing, high-fiving strangers—it’s ours, even if just for a moment. It’s not just baseball; it’s this stubborn, working-class pride that refuses to disappear, no matter how much glass they build around us. And yeah, maybe tomorrow it’s back to the grind, but tonight? Tonight, we’re winning."
+  }
+ ],
+ "readError": null
+}

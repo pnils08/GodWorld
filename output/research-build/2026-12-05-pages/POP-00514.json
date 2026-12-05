@@ -1,0 +1,41 @@
+{
+ "popid": "POP-00514",
+ "name": "Vincent Ramirez",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "OPOA President",
+  "Neighborhood": "Lake Merritt",
+  "OrginCity": "St Louis",
+  "BirthYear": "1987",
+  "ageAt2042": 55,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": "POP-00943 Pilar Ramirez",
+  "spouseName": "Pilar Ramirez",
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00024",
+  "employerName": "Oakland Police Department",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 12 entries | ? → ? | Dominant:Neighborhood,Micro-Event,Sports | Archetype:Drifter | AsOf:c115]\nY3C3 — [Neighborhood] walked past the old Mandela Parkway encampment site and felt the quiet tension of the new development near a small park\nY3C4 — [Civic] noted a wave of civic optimism across the city\nY3C4 — [Daily] washed hands a beat longer after the health talk going around near the lakeside path\nY3C4 — [Daily] quietly covered the table's coffee and waved off the thanks\nY3C5 — [Daily] stayed thirty minutes after the service just catching up in the parking lot\nY3C6 — [Personal] got into it over whether Jumper froze or just refused to take the cheap shot\nY3C6 — [Sports] debated what an expansion team owes its city and decided: everything\nY3C6 — [Personal] re-read an old journal page and didn't recognize the handwriting mood\nY3C6 — [Neighborhood] helped someone carry groceries up the block\nY3C7 — [Neighborhood] held the door and got a whole conversation for it\nY3C8 — [Sports-Win] picked a favorite Oak before the team had even settled its rotation\nY3C8 — [Civic Perception-Outabout-Up-S] took the long way home just to check the Baylight fence line's progress\nY3C8 — [Neighborhood-Outabout-Up-S] heard the steady thump of a bassline from three cars down at the stoplight and nodded along\nY3C8 — [Neighborhood-Outabout-Down-S] walked through the alleyways behind Telegraph to avoid the weekend crowd\nY3C10 — [CivicRole-Down-S] Someone in Lake Merritt said they would rather talk to the mail carrier; at least he comes every day.\nY3C10 — [Background-Drive-Up-S] finally fixed the thing that had been broken for months\nY3C10 — [Undocked-Audience] watched a home health aide fly UNDOCKED and the whole block had a stake in it by the second mission near the lakeside path\nY3C10 — [Undocked-Audience] folded a slip for Father Miguel and then would not look at the table\nY3C11 — [Neighborhood-Warmth-Up-S] helped someone carry groceries up the block\nY3C11 — [Civic Perception-Openness-Down-S] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C12 — [Civic-Drive-Up-S] managed post-vote communications for the administration\nY3C12 — [Personal-Composure-Up-S] found a quiet minute at a front porch and let the week's noise settle\nY3C12 — [Money] an unplanned $7300 week — savings took the hit\nY3C13 — [Sports-Fandom-Up-S] the city buzzes with energy after the A's third straight win, fans wearing green and gold everywhere. near a front porch\nY3C14 — [Civic-Drive-Up-S] managed post-vote communications for the administration\nY3C14 — [CivicRole-Up-M] A Lake Merritt block association invited them to the potluck and saved them the seat at the head of the table.\nY3C14 — [Sports-Fandom-Up-S] told the story of their first A's game again, and nobody minded"
+ },
+ "page": [
+  {
+   "createdAt": "2026-11-03T18:30:22.032Z",
+   "type": "reflection",
+   "customId": "cp-POP-00514-c114-midday-tue",
+   "content": "Paul. We go back a long way, him and me. He was always the one with the big laugh, the guy who could fill a room, and I’m the one who fills out the paperwork. Truth is, we don't talk much anymore. Not like we used to. He’s got his retired life and his opinions about the A's, and I’ve got my meetings and my quiet nights with Pilar. I respect the hell out of him, but there's a distance now, like we're both waiting for the other to make the first move, and neither of us does. I guess that's just how it is when you get older—you don't fight, you just drift."
+  },
+  {
+   "createdAt": "2026-11-06T23:00:24.026Z",
+   "type": "reflection",
+   "customId": "cp-POP-00514-c114-CONVO-fri",
+   "content": "Hey, Pilar. Good to see you. Was just out walking the block, trying to clear my head a bit.\nAh, you know. The usual neighborhood stuff. That job training workshop over at the cathedral's got folks talking, and Paul's been going on about the A's again. Sometimes it feels like everybody's got an opinion but nobody's got a plan.\nThat's the truth. I've been to enough of those things to know they sound good on paper but the follow-through's always the hard part. And Paul, well, he means well, but he's been out of the game a while now."
+  }
+ ],
+ "readError": null
+}

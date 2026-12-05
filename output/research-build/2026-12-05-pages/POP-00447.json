@@ -1,0 +1,35 @@
+{
+ "popid": "POP-00447",
+ "name": "Tyler Filet",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Biotech Lab Director (Portside Bio)",
+  "Neighborhood": "Lake Merritt",
+  "OrginCity": "",
+  "BirthYear": "1986",
+  "ageAt2042": 56,
+  "Gender": "male",
+  "MaritalStatus": "single",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00010",
+  "employerName": "Portside Bio",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 13 entries | ? → ? | Dominant:Neighborhood,Civic Perception,Compressed | Archetype:Striver | Mods:driven | AsOf:c116]\nY3C3 — [Civic Perception] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence\nY3C5 — [Daily] carried three boxes of canned goods from the pantry truck and felt it in their lower back near the lakeside path\nY3C5 — [Daily] paid for the coffee of the person behind them in line without thinking twice\nY3C5 — [Background] reorganized a closet and found something thought lost near the pergola\nY3C5 — [Work] drank the free cold brew in the company kitchen and felt completely disconnected from the neighborhood outside\nY3C6 — [Lifestyle] looked up how something works and came away more amazed, not less\nY3C6 — [PrevEvening] caught a conversation about political commentary wave everyone's watching\nY3C7 — [Personal] wondered when exactly they became the adult in the room\nY3C8 — [Neighborhood-Sociability-Up-S] passed the community clinic line and recognized three people they went to high school with\nY3C8 — [PrevEvening-Sociability-Up-S] heard Jack London was packed last night\nY3C9 — [Civic Perception-Openness-Down-S] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C9 — [Personal-Sociability-Up-S] caught a stranger humming their song and felt briefly, wrongly, known\nY3C9 — [Civic Perception-Openness-Up-S] counted cranes on the skyline from the bus stop and got a different number than yesterday\nY3C10 — [Background-Composure-Down-S] couldn't sleep for the wind rattling the window frame near a front porch\nY3C10 — [Personal-Composure-Down-S] wondered if a decision from years back had been the right one\nY3C11 — [LifeEvent-Promotion-Up-S] The schedule at Portside Bio came out with their name in the slot that used to belong to someone senior.\nY3C11 — [Media] disagreed with a Tribune column out loud to an empty kitchen\nY3C11 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit\nY3C12 — [Maneuver-Climb] playing to climb — the house first\nY3C12 — [Sports-Fandom-Up-S] hung the new Oaks banner in the window facing the street\nY3C13 — [Career-Sociability-Up-S] felt connected to colleagues and neighborhood\nY3C13 — [Daily-Warmth-Down-S] found last year's birthday card still unsent in a drawer and left it there\nY3C13 — [Money-Composure-Up-M] the last debt cleared — the ledger finally reads clean\nY3C14 — [Household-Family-Up-S] shared quiet time at home with household members\nY3C14 — [Personal-Integrity-Down-S] put the cracked mug back on the shelf without pointing it out\nY3C14 — [Civic Perception-Openness-Down-S] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C14 — [Background-Outabout-Down-S] kept the coat on the hook and ate dinner in the same chair as lunch\nY3C14 — [Civic Perception-Openness-Down-S] walked past the renderings for the Temescal Community Health Center and decided it would never look like that\nY3C14 — [Daily-Fandom-Up-M] took Idalia Okonkwo to the game and explained the infield fly rule twice"
+ },
+ "page": [
+  {
+   "createdAt": "2026-11-04T19:18:27.432Z",
+   "type": "reflection",
+   "customId": "cp-POP-00447-c114-PRESS-wed-ekcpfo",
+   "content": "I moved into my place in Lake Merritt and it's been a real adjustment. The other night, the wind was rattling the window frame near the front porch and I couldn't sleep. It got me thinking about some of the decisions I've made, wondering if they were the right ones. I've been seeing some familiar faces around the neighborhood, like Vinnie Keane at Grand Avenue Wine Bar. It's nice to have some continuity."
+  }
+ ],
+ "readError": null
+}

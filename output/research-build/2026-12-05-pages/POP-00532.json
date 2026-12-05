@@ -1,0 +1,69 @@
+{
+ "popid": "POP-00532",
+ "name": "Marcus Whitfield",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Youth Basketball Coach",
+  "Neighborhood": "Fruitvale",
+  "OrginCity": "",
+  "BirthYear": "2008",
+  "ageAt2042": 34,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "1",
+  "ChildrenIds": [
+   "POP-01084"
+  ],
+  "childrenNames": [
+   "Zora Whitfield"
+  ],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00016",
+  "employerName": "Oakland City Schools",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 9 entries | ? → ? | Dominant:Neighborhood,Personal,Civic Perception | Archetype:Drifter | AsOf:c116]\nY3C1 — [Background] rearranged the front room and kept walking in to look at it\nY3C1 — [Daily] retold an old family story and caught a detail they'd never noticed near a taqueria patio\nC106 — [Birth] welcomed a new child into their family\nY3C2 — [Daily] caught their partner humming the song they'd had stuck all day\nY3C2 — [Neighborhood] double-checked the locks after talk of break-ins nearby\nY3C3 — [Personal] heard a kid explain something to a parent with total authority and grinned\nY3C3 — [Neighborhood] held the door and got a whole conversation for it\nY3C3 — [Sports] heard the block erupt through an open window when the final out landed\nY3C5 — [Neighborhood] stopped at a vendor near the transit stop\nY3C6 — [Neighborhood] appreciated the neighborhood's cultural richness\nY3C6 — [PrevEvening] caught a conversation about political commentary wave everyone's watching\nY3C7 — [Daily] the landlord's notice on the door put the whole household around the table with the numbers\nY3C8 — [Personal-Composure-Down-S] couldn't shake a strange dream through the morning coffee\nY3C8 — [Personal-Drive-Down-S] realized the week had passed without a single thing worth retelling\nY3C8 — [Neighborhood-Sociability-Up-S] waved at the regulars on the usual route, all present and accounted for\nY3C9 — [LifeEvent-Promotion-Up-S] Trained the new person at Oakland City Schools and heard afterward it was the best onboarding in years.\nY3C9 — [Neighborhood-Sociability-Up-S] traded produce over a fence and came out ahead\nY3C9 — [Neighborhood-Outabout-Up-S] felt a lift at Masa & Vine after the win\nY3C12 — [Neighborhood-Outabout-Up-S] appreciated the neighborhood's cultural vibrancy\nY3C12 — [Personal-Warmth-Up-S] thought about an old friend on the walk home\nY3C13 — [Neighborhood-Outabout-Up-S] noticed the new streetlights went in before anyone had to ask near a taqueria patio\nY3C13 — [Daily-Family-Up-S] played a relative's voicemail twice before saving it again\nY3C13 — [Daily-Family-Down-S] stayed in the car a few minutes longer than needed after pulling up at home near Fruitvale BART area\nY3C14 — [Daily-Family-Up-S] everyone's week landed on the table over one long dinner\nY3C14 — [Background-Outabout-Down-S] skipped the Saturday market and stayed in to sort old mail\nY3C14 — [PrevEvening-Outabout-Up-S] overheard coworkers talking about last night's scene\nY3C14 — [Neighborhood-Outabout-Up-S] noticed the new streetlights went in before anyone had to ask"
+ },
+ "page": [
+  {
+   "createdAt": "2026-09-18T18:16:50.404Z",
+   "type": "reflection",
+   "customId": "cp-POP-00532-c107-PRESS",
+   "content": "I've seen how community programs can really bring people together and make a difference in their lives. As someone who's founded a program myself, I know how much work and dedication goes into making it happen. It's not just about the program itself, but about the people behind it and the impact it has on the community."
+  },
+  {
+   "createdAt": "2026-10-23T18:18:35.656Z",
+   "type": "reflection",
+   "customId": "cp-POP-00532-c112-PRESS",
+   "content": "I've seen firsthand how community programs like the Eastside Hoopers Coalition can bring people together and make a real difference in their lives. As the founder of the Coalition, I know how much work and dedication goes into making it happen. It's not just about the program itself, but about the people behind it and the impact it has on the community. The Eastside Hoopers Coalition has definitely changed the landscape for youth sports in East Oakland, providing a safe and supportive environment for kids to develop their skills and build relationships."
+  },
+  {
+   "createdAt": "2026-10-29T18:16:05.402Z",
+   "type": "reflection",
+   "customId": "cp-POP-00532-c113-PRESS",
+   "content": "To be honest, I'm not really sure how Eastside Hoopers Coalition interacts with faith organizations in East Oakland. I founded the Coalition, but I haven't really been involved with any faith organizations directly. I've seen some posters for tutoring programs outside St. Esperanza Parish, but that's about it."
+  },
+  {
+   "createdAt": "2026-11-25T13:30:23.396Z",
+   "type": "reflection",
+   "customId": "cp-POP-00532-c117-morning-wed",
+   "content": "The court at Cesar Chavez Park, before anyone else shows up. The one with the chain nets that rattle when the ball goes through clean. I like it when the fog’s still burning off and the only sound is my sneakers squeaking and the ball bouncing. No drills, no kids yelling, no parents on the sideline. Just me and the hoop.\n\nI’ll shoot free throws for a while. Not thinking about the season, or the new baby, or the rent. Just the routine. Bounce, breathe, shoot. The net does that thing where it snaps and then hangs still for a second. That’s the closest I get to quiet these days."
+  },
+  {
+   "createdAt": "2026-12-01T19:17:32.972Z",
+   "type": "reflection",
+   "customId": "cp-POP-00532-c118-PRESS-tue-iobnmg",
+   "content": "I’m not going to lie to you—I know what the Pipeline is. Everybody in East Oakland knows what it is, even if we don’t say it out loud. But do the kids I coach know it exists? Yeah, some of them do. More than I’d like.\n\nI’ve had older siblings of my players—guys who grew up on these same courts, who I watched come up—go through that intake. One of them, a kid named Darnell, he was a hell of a point guard. Quick, smart, could read the floor better than most high school coaches. He went in when he was nineteen, thinking he’d get job training, a fresh start, whatever they promised him at the orientation. He came out six months later a different person. Not in a good way. He stopped coming around the court. His little brother still asks me about him sometimes, and I don’t have the heart to tell him I don’t know where Darnell is.\n\nSo when you ask me if any of my players have gone through it—no. Not yet. And I’m going to do everything I can to make sure that stays true. That’s part of why I started the Eastside Hoopers Coalition. It’s not just about basketball. It’s about giving them a place to belong, a reason to stay on the right side of that line. Because once you go in that building, it’s hard to come back out the same."
+  },
+  {
+   "createdAt": "2026-12-03T19:17:58.602Z",
+   "type": "reflection",
+   "customId": "cp-POP-00532-c118-PRESS-thu-lioplp",
+   "content": "I appreciate you asking, but I gotta be careful here. I'm not a writer, and I'm not trying to put words in these kids' mouths. But since you asked—yeah, some of them talk. Not the little ones, not the ones who still think the world's fair. It's the teenagers, the ones who've seen an older brother or a cousin get swept up. They'll say stuff like, \"Coach, I'm not trying to be another number,\" or \"My mom says I gotta stay out the way.\" Sometimes they joke about it, which breaks my heart more than when they're serious. Like, one kid told me he's got a better chance of getting a scholarship than getting stopped by the cops, and he laughed when he said it. That laugh? That's the sound of a kid who already knows the odds are stacked.\n\nI don't push them to talk about it. I just listen. And I make sure they know the court's a safe spot—no politics, no judgment, just basketball and someone who's gonna show up for them. That's all I can do, really."
+  }
+ ],
+ "readError": null
+}

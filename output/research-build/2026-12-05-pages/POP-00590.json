@@ -1,0 +1,47 @@
+{
+ "popid": "POP-00590",
+ "name": "Reggie Soto",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Auto Body Shop Owner",
+  "Neighborhood": "Fruitvale",
+  "OrginCity": "Oakland",
+  "BirthYear": "1994",
+  "ageAt2042": 48,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "4",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "SELF_EMPLOYED",
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 17 entries | ? → ? | Dominant:Personal,Background,Civic Perception | Archetype:Drifter | AsOf:c116]\nY3C6 — [Neighborhood] navigated the stroller traffic on College Avenue and silently judged the parking jobs\nY3C6 — [Neighborhood] noticed another renovated Victorian on the block and calculated what the property taxes must be\nY3C7 — [Daily] counted more moving trucks on the block than usual\nY3C7 — [Civic Perception] braced for the sound of pile drivers and realized they had already started tuning it out\nY3C8 — [Neighborhood-Outabout-Up-S] appreciated the neighborhood's cultural vibrancy\nY3C8 — [Reputation] got recognized by a stranger who'd read about them in the Tribune\nY3C8 — [Lifestyle-Openness-Up-S] read about something unfamiliar and kept pulling the thread near a corner market\nY3C8 — [Neighborhood-Outabout-Up-S] noticed another new spot opening up in Fruitvale\nY3C8 — [Neighborhood-Openness-Up-S] walked the perimeter of the Coliseum District Development and tried to picture what it would look like in five years\nY3C9 — [Lifestyle-Openness-Up-S] walked a different street home just to see it\nY3C9 — [Casino] the slip came back empty\nY3C10 — [Neighborhood-Outabout-Down-S] griped about Fruitvale over dinner\nY3C10 — [Lifestyle-Openness-Up-S] learned a useless, wonderful fact and told two people\nY3C10 — [Civic Perception-Composure-Up-S] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C10 — [Civic Perception-Composure-Down-S] recognized the OARI van idling outside the corner store and knew better than to ask who they were waiting for\nY3C10 — [Money] the last debt cleared — the ledger finally reads clean\nY3C11 — [PrevEvening-Composure-Down-S] stayed cautious after hearing last night felt tense\nY3C11 — [Civic Perception-Sociability-Up-S] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C11 — [Neighborhood-Outabout-Up-S] smelled the al pastor roasting from three blocks down International and realized they hadn't eaten all day\nY3C12 — [Civic Perception-Openness-Down-S] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots near a market near the tracks\nY3C13 — [Daily-Family-Up-S] played a relative's voicemail twice before saving it again\nY3C13 — [Lifestyle-Openness-Down-S] left the borrowed book on the shelf another week, spine uncracked\nY3C13 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit\nY3C13 — [Neighborhood-Composure-Down-S] ran the numbers on staying put another year\nY3C14 — [Civic Perception-Openness-Up-S] the Fruitvale Transit Hub Phase II is sparking excitement, with plans for a brighter future taking shape.\nY3C14 — [Personal-Drive-Down-S] skipped the evening walk they had promised themselves and did not blame the weather\nY3C14 — [Sports-Fandom-Up-S] argued the bullpen order at the barbershop like it was city policy\nY3C14 — [Daily-Family-Up-M] stood at the fence with Mei Renteria for a Saturday game at Fruitvale Summer Speed Series\nY3C14 — [Neighborhood-Sociability-Up-M] sat on Lucy Ferreira's steps until the streetlights came on"
+ },
+ "page": [
+  {
+   "createdAt": "2026-10-28T18:21:02.497Z",
+   "type": "reflection",
+   "customId": "cp-POP-00590-c113-PRESS",
+   "content": "I wasn't too surprised when the slip came back empty. I'd been thinking about it, and it just didn't feel right. Losing 247 isn't great, but it's not the end of the world either. I've been around here long enough to know that sometimes things just don't go your way."
+  },
+  {
+   "createdAt": "2026-12-02T23:00:31.526Z",
+   "type": "reflection",
+   "customId": "cp-POP-00590-c118-CONVO-wed",
+   "content": "Lucy, good to see you. Yeah, the tacos by the station—those were some good evenings, weren't they? I'm holding up alright, keeping the shop busy and the kids out of trouble, more or less.\nThat's the truth. Between the shop and the family, I don't get half the time I used to just sit on the porch and watch the street. But hey, you know how it is—if you're not moving, you're getting left behind. Even here in Fruitvale.\nAll the time, Lucy. I've got neighbors I've known for twenty years talking about packing up, and it just don't sit right. But what can you do? The work's here, the people are here—I'm not going anywhere yet, but I get why some folks are thinking twice."
+  },
+  {
+   "createdAt": "2026-12-04T19:18:15.468Z",
+   "type": "reflection",
+   "customId": "cp-POP-00590-c118-PRESS-fri-gjkafm",
+   "content": "Ines, good to see you. Yeah, that question’s been sitting with me for a while now. I’m thinking of folks like Lucy Ferreira and Mei Renteria—people who’ve been on this block longer than my youngest kid’s been alive. Lucy’s been here since before the BART station got its second entrance, and Mei’s kids went to the same schools mine did. We’ve shared fences, barbecues, and more than a few Saturdays at the Speed Series.\n\nWhat have I seen? Rent notices. Quiet ones. A few “For Sale” signs that go up and come down fast because nobody’s biting. I see neighbors working double shifts just to keep the same roof over their heads. And I see the new folks—nice people, don’t get me wrong—but they pay twice what we do and they don’t know the corner store owner by name. That’s not a knock on them. It’s just a different Fruitvale.\n\nNow, my shop? That’s the part that keeps me up. My shop runs on relationships. People bring me their cars because their abuela told them I fixed her bumper back in ’03. If my neighbors of twenty years pack up, that whole web loosens. New folks don’t have that trust yet. They’ll go to the chain shop on International because it’s got a coupon. I’m not saying I’d close the doors tomorrow—I’ve got savings and a good name—but it gets harder. The work’s still there, but the soul of it, the part where I know whose kid is about"
+  }
+ ],
+ "readError": null
+}

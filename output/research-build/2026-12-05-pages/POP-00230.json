@@ -1,0 +1,83 @@
+{
+ "popid": "POP-00230",
+ "name": "Jett Walker",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Plumber",
+  "Neighborhood": "Rockridge",
+  "OrginCity": "",
+  "BirthYear": "1988",
+  "ageAt2042": 54,
+  "Gender": "male",
+  "MaritalStatus": "widowed",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00090",
+  "employerName": "Calderon-Nishi",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 20 entries | ? → ? | Dominant:Neighborhood,Personal,PrevEvening | Archetype:Connector | Mods:driven,magnetic,devoted to family | AsOf:c115]\nY3C6 — [Personal] saw someone running for the bus make it, and felt weirdly invested\nY3C7 — [Neighborhood] compared rent notes with a neighbor over the fence in Rockridge\nY3C7 — [Neighborhood] stepped over a puddle reflecting the Tribune Tower neon and thought about taking a picture\nY3C7 — [Neighborhood] walked through the alleyways behind Telegraph to avoid the weekend crowd\nY3C7 — [Work] snaked a drain on the first try and didn't brag about it, much\nY3C8 — [Civic Perception-Composure-Up-S] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C8 — [Lifestyle-Openness-Up-S] tried a new recipe that mostly worked\nY3C8 — [Daily-Composure-Up-S] closed their eyes during the choir solo and actually felt the tension leave their shoulders\nY3C9 — [Relationship-Weather] enjoyed the clear skies\nY3C9 — [Maneuver-Climb] playing to climb — the house first\nY3C9 — [Personal-Openness-Up-S] watched an old man feed pigeons like a ritual and wondered what theirs was\nY3C9 — [Personal-Composure-Up-S] found a quiet minute at a bookstore corner and felt the season starting to turn\nY3C9 — [Bond] Jenna Comer became a real friend, not just a colleague\nY3C10 — [Undocked-Audience] rewound the belt haul on the walk home and smiled at nothing in particular\nY3C10 — [Work] kept a spare trap gasket in every pocket and used one before lunch\nY3C10 — [FirstFriday-Sociability-Up-S] discovered new local artists\nY3C11 — [Work] traced a whistle in the pipes to a loose washer and silenced the whole house\nY3C11 — [Daily-Warmth-Up-S] told a story their late partner used to tell, and told it right\nY3C11 — [Neighborhood-Composure-Down-S] compared rent notes with a neighbor over the fence in Rockridge\nY3C11 — [Daily-Sociability-Up-S] stayed thirty minutes after the service just catching up in the parking lot near College Avenue\nY3C12 — [Work] the bartender wiping down counters while discussing the stalled train delays with a regular\nY3C13 — [Civic Perception-Outabout-Up-S] the Rockridge streets are bustling with shoppers and diners\nY3C13 — [Personal-Drive-Down-S] told a friend the course was probably full without checking\nY3C14 — [Background-Openness-Up-S] noticed seasonal change in the air\nY3C14 — [Friction] heard the rent talk on the block turn sharp\nY3C14 — [Neighborhood-Sociability-Up-M] talked with Victor Han over the fence about nothing in particular\nY3C14 — [Reputation] came back down and the week was still the flight"
+ },
+ "page": [
+  {
+   "createdAt": "2026-07-28T00:30:21.125Z",
+   "type": "reflection",
+   "customId": "cp-POP-00230-c102-evening",
+   "content": "The coffee cart outside Kaiser this morning—that quiet moment before the rush. Always hits different. The way Chad shrugged when I called the bullpen order wrong at the barbershop—he’s been doing this for years, knows the game better than I ever will. Had to laugh at myself for that one. Found a corner at the bookstore later, thumbed through some old paperback, and it felt like Jenna was there somehow, like she’d left a note in the margins. Funny how the little things stick."
+  },
+  {
+   "createdAt": "2026-08-06T22:00:32.516Z",
+   "type": "reflection",
+   "customId": "cp-POP-00230-c102-CONVO",
+   "content": "\"Jenna, hey! It’s been a while. I was just thinking about you the other day—remember that time we fixed that busted pipe at the old Prescott building? You handled that cranky client better than anyone I’ve seen.\"\n\"Still at it, yeah—keeps me busy, which I guess is a good thing. Though lately, I’ve been trying to sneak in a little downtime too. Found this quiet corner at the bookstore near College Avenue the other day—just sat there and let the week settle. You ever do stuff like that?\"\n\"Yeah, exactly! Like the coffee cart before the morning rush—same place, but that quiet moment hits different every time. Speaking of noise—you catch the A’s game last night? Benji’s moving to the bullpen, and the barbershop crew was arguing about it like it was some city council meeting.\""
+  },
+  {
+   "createdAt": "2026-10-26T18:33:25.481Z",
+   "type": "reflection",
+   "customId": "cp-POP-00230-c113-PRESS",
+   "content": "Construction's up, that's for sure. I'm seeing more work at Calderon-Nishi — we've got 34 of us on the crew now, and we're growing. It ain't the same jobs stretched thinner; it's new ones. The health center's been a steady gig, and that's good for the whole neighborhood, but the real shift is these new businesses like Gridiron Analytics bringing in folks who need their spaces built out, wired, plumbed. I'll take it. Busier means the kids eat, and the block's got a little more life in it."
+  },
+  {
+   "createdAt": "2026-11-04T19:18:51.243Z",
+   "type": "reflection",
+   "customId": "cp-POP-00230-c114-PRESS-wed-lhigeh",
+   "content": "To be honest, the BART train disruption was just a minor frustration for me. I've gotten used to it around here. I rewound the belt haul on my walk home and didn't think much of it."
+  },
+  {
+   "createdAt": "2026-11-24T03:30:29.682Z",
+   "type": "reflection",
+   "customId": "cp-POP-00230-c117-night-mon",
+   "content": "*(I let out a long breath, the day's grime still under my nails. I don't even have to think about it—my feet already know the way.)*\n\nThe Temple. Not during a service, not when it's busy. Late, like now, when the weekend market's just packing up and the only light left is the one over the side door. I'll sit on the low wall out back, the one that catches the last bit of warmth from the day. It's quiet enough to hear the ice clinking in a glass from the bar down the street, and the smell of the incense from the evening prayers is still hanging in the air.\n\nThat's where I feel like myself. Not the guy with the pipe wrench or the one who's gotta be the center of the room. Just a guy who's been through some stuff, sitting still for a minute. I can almost hear her voice, telling me to slow down. So I sit there, and I let the quiet do its work."
+  },
+  {
+   "createdAt": "2026-11-26T03:30:26.550Z",
+   "type": "reflection",
+   "customId": "cp-POP-00230-c117-night-wed",
+   "content": "*(I let out a long breath, the day's grime still under my nails. I don't even have to think about it—my feet already know the way.)*\n\nThe Temple. Not during a service, not when it's busy. Late, like now, when the weekend market's just packing up and the only light left is the one over the side door. I'll sit on the low wall out front, the one with the chipped paint, and just watch the street for a while.\n\nThere's something about that spot. The smell of the incense still hanging in the air, the sound of a vendor folding up his tarps, the way the streetlights buzz a little off-key. It's quiet in a way that doesn't ask anything of me. No pipes to fix, no customer waiting, no phone buzzing about a job.\n\nI wasn't always a temple guy. That was my wife's thing—she'd drag me to the evening services, and I'd stand in the back, hands in my pockets, feeling out of place. But after she passed, I found myself coming back. Not for the prayers, exactly. Just to sit. To be around people who weren't in a hurry.\n\n*(I rub my thumb over the callus on my palm"
+  },
+  {
+   "createdAt": "2026-11-27T19:18:52.851Z",
+   "type": "reflection",
+   "customId": "cp-POP-00230-c117-PRESS-fri-obhnhj",
+   "content": "*(I shift my weight on the bench, wipe a hand across my jaw. The question catches me mid-thought, and I look off down the street for a second before answering.)*\n\nThe temple. The one off College Avenue. Not during a service—too many folks, too many hands to shake, too much of me being \"on.\" I go late, when the market's packing up and it's just the side door light and the quiet.\n\nWhat happens when I get there? I sit on the low wall out back. I don't pray, not really. I just... sit. Let the day's grime settle off me. Sometimes I think about my wife. Sometimes I don't think about anything at all, which is the whole point.\n\nAnd yeah, part of it's her—she loved that place, we'd stop by after errands just to sit a minute. But the honest truth? It's the only spot in Rockridge where nobody's asking me for a fix, a quote, a favor, a handshake, a smile. Where I'm not the dad, the plumber, the guy who's got it together.\n\nSo to answer your question—it's both. I go back for her, and I go back because for twenty minutes I don't have to be anybody. That's the trade."
+  },
+  {
+   "createdAt": "2026-11-27T19:19:22.191Z",
+   "type": "reflection",
+   "customId": "cp-POP-00230-c117-PRESS-fri-daljhd",
+   "content": "Ah, the route. Yeah, I had a plan going in—mostly. I wanted to hit the copper and iron belts out past Sol, get a feel for the old trade lanes. But the clock, man, the clock's always ticking on that show. You think you've got all night, then suddenly you're watching the counter and you're like, alright, skip that scenic detour, we're going straight through the core systems.\n\nI ended up doing a mix. Monday I went deep—Sol, Alpha Centauri, all the way out to Revati. Just wanted to see the stars, you know? Thursday I played it smarter, stuck to the cargo lanes and the market hubs. Got more points that way, but less of the wonder, if that makes sense.\n\nThe time limit definitely changed things. When I saw I was running low, I stopped chasing the pretty sights and started hunting for ore. That's when I found the iron. Made a few credits, nothing huge, but it felt good to bring something back. I'm not a gamer by nature—I'm a plumber, I fix pipes—but that show, it gets under your skin. You start thinking, just one more jump. One more system. And before you know it, they're telling you time's up and you're already checking the board for next week."
+  },
+  {
+   "createdAt": "2026-12-02T19:15:28.642Z",
+   "type": "reflection",
+   "customId": "cp-POP-00230-c118-PRESS-wed-ohmkfj",
+   "content": "Ah, that's a good question. Look, I'll be straight with you—I see the housing stuff in the paper, hear the talk on the block. Rent's going up, people are nervous. But my work? Plumbing don't care much about sentiment. A pipe's a pipe, whether the market's up or down. I still get the same calls—leaky faucets, water heaters going out, the occasional nightmare of a clogged main line.\n\nWhat I *do* see is more folks squeezing into older units, trying to make 'em work. Landlords are doing quick flips, cutting corners, and then I get called in to fix what should've been done right the first time. So yeah, the pressure's real, but it just means I'm busier, not different. The jobs look the same—I'm still on my knees under someone's sink, trying to get 'em running again. That part of Rockridge? That hasn't changed."
+  }
+ ],
+ "readError": null
+}

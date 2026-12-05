@@ -1,0 +1,35 @@
+{
+ "popid": "POP-00603",
+ "name": "Amir Delia",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Home Health Aide",
+  "Neighborhood": "Downtown",
+  "OrginCity": "",
+  "BirthYear": "2003",
+  "ageAt2042": 39,
+  "Gender": "male",
+  "MaritalStatus": "single",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00015",
+  "employerName": "Oakland Hospital",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 13 entries | ? → ? | Dominant:Neighborhood,Daily,Personal | Archetype:Drifter | AsOf:c116]\nY3C2 — [Faith] stopped by a community program run out of Telegraph Presbyterian Fellowship\nY3C2 — [Faith] joined the congregation at Telegraph Presbyterian Fellowship\nY3C3 — [Neighborhood] caught themselves bragging a little about the neighborhood lately\nY3C3 — [TrustGuarded] had it out with Bianca Crook, and it did not settle\nY3C5 — [Neighborhood] talked with a stranger long enough to learn a name\nY3C5 — [PrevEvening] heard about Playoff tension dining - sports bar surge trending at local restaurants\nY3C5 — [Neighborhood] walked the perimeter of the Coliseum District Development and tried to picture what it would look like in five years\nY3C7 — [Neighborhood] made a quick stop at a busy plaza\nY3C8 — [Civic Perception-Openness-Down-S] read the flyer about the Fruitvale Transit Hub delays and shook their head at the timeline\nY3C8 — [Personal-Drive-Down-S] watched someone repair a fence for an hour and wondered when they last finished anything\nY3C10 — [Neighborhood-Outabout-Up-S] felt quietly lucky to call Downtown home\nY3C10 — [Micro-Event-Composure-Up-S] realized the same seven meals had rotated for a month, and shrugged\nY3C10 — [Personal-Composure-Up-S] found a quiet minute at a busy plaza and the muffled thump of a car stereo playing last summer's hit\nY3C10 — [TrustGuarded] had it out with Bianca Crook, and it did not settle\nY3C11 — [Friction] noticed the corner had a different crowd after dark\nY3C11 — [Sports-Win] checked the Civis Systems Field livestream just to see if the grass had been laid down yet\nY3C11 — [PrevEvening-Outabout-Up-S] a DJ spins records at a crowded bar near Broadway, the bassline thumping through the foggy night\nY3C11 — [Personal-Composure-Up-S] found a quiet minute at a public office lobby and a sense of anticipation hangs in the air\nY3C12 — [Micro-Event-Composure-Down-S] answered 'how's it going' the exact same way for the fifth time this week\nY3C12 — [Daily-Family-Up-S] cooked an old family recipe from memory, mostly getting it right\nY3C14 — [Civic Perception-Openness-Down-S] read the flyer about the Fruitvale Transit Hub delays and shook their head at the timeline\nY3C14 — [Neighborhood-Sociability-Down-M] crossed the street rather than pass Bianca Crook\nY3C14 — [Neighborhood-Sociability-Up-M] met Wilson Shepard for coffee at Miso Metro and lost track of the hour"
+ },
+ "page": [
+  {
+   "createdAt": "2026-10-22T18:15:36.443Z",
+   "type": "reflection",
+   "customId": "cp-POP-00603-c112-PRESS",
+   "content": "I saw a choir performance at Telegraph Presbyterian Fellowship when I walked by the other day. It was nice to see people gathered like that."
+  }
+ ],
+ "readError": null
+}

@@ -1,0 +1,41 @@
+{
+ "popid": "POP-00766",
+ "name": "Manjit Singh",
+ "tier": "2",
+ "status": "Active",
+ "row": {
+  "RoleType": "Senior Pastor / Faith Leader",
+  "Neighborhood": "Fruitvale",
+  "OrginCity": "Oakland",
+  "BirthYear": "1993",
+  "ageAt2042": 49,
+  "Gender": "male",
+  "MaritalStatus": "single",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00028",
+  "employerName": "West Oakland Community Center",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 9 entries | ? → ? | Dominant:Daily,Compressed,Personal | Archetype:Drifter | AsOf:c116]\nY3C2 — [Civic Perception] attended a community feedback session for the Fruitvale Transit Hub Phase II and actually felt heard near a vendor by the transit stop\nY3C2 — [PrevEvening] caught a conversation about comfort-TV marathon everyone's watching\nY3C3 — [Neighborhood] navigated the stroller traffic on College Avenue and silently judged the parking jobs near the station plaza\nY3C3 — [Neighborhood] saw someone familiar at a corner market, exchanged a few words\nY3C3 — [Civic Perception] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C4 — [Casino] the slip came back empty\nY3C6 — [Personal] loved the A's on principle and still cleared the night for UNDOCKED near a taqueria patio\nY3C6 — [PrevEvening] avoided Downtown after hearing about last night's crowds\nY3C7 — [Neighborhood] a flyer for a seniors lunch program flutters on a community bulletin board near a corner market\nY3C7 — [Daily] slipped into the back pew at Foothill Baptist Tabernacle just to sit somewhere air-conditioned and quiet near a market near the tracks\nY3C7 — [Civic Perception] attended a community feedback session for the Fruitvale Transit Hub Phase II and actually felt heard\nY3C7 — [Neighborhood] traded produce over a fence and came out ahead\nY3C10 — [Civic Perception-Openness-Up-S] attended a community feedback session for the Fruitvale Transit Hub Phase II and actually felt heard\nY3C10 — [Neighborhood-Sociability-Up-S] talked with a stranger long enough to learn a name\nY3C10 — [Neighborhood-Sociability-Up-S] the crowd at the transit hub buzzed about the game long after the final play\nY3C11 — [Sports-Fandom-Up-S] caught the recap at the counter this morning and stayed for the second retelling\nY3C11 — [Neighborhood-Outabout-Up-S] felt quietly lucky to call Fruitvale home\nY3C12 — [Neighborhood-Outabout-Up-S] stopped by a familiar Fruitvale spot\nY3C12 — [Sports-Fandom-Up-S] argued with a stranger about the Oaks bullpen depth and ended up buying them a beer\nY3C12 — [Bond] Tomas Renteria became a real friend, not just a colleague\nY3C13 — [Daily-Composure-Down-S] weighed a weekend trip against the water heater and picked the water heater\nY3C13 — [Civic Perception-Composure-Up-S] braced for the sound of pile drivers and realized they had already started tuning it out\nY3C13 — [Neighborhood-Outabout-Up-S] caught themselves bragging a little about the neighborhood lately\nY3C13 — [Undocked-Audience] went quiet with the rest of the room when a pilot fired on another ship for the first time, because everyone knew the board would count it\nY3C14 — [Daily-Family-Up-M] stood at the fence with Tomas Renteria for a Saturday game at Fruitvale Summer Speed Series\nY3C14 — [Personal-Drive-Down-S] closed the drawer of half-started projects without looking inside"
+ },
+ "page": [
+  {
+   "createdAt": "2026-09-01T18:16:35.617Z",
+   "type": "reflection",
+   "customId": "cp-POP-00766-c105-PRESS",
+   "content": "I heard about the Fruitvale Transit Hub Phase II moving back to active visioning, and it feels like we’re stuck in a loop. I just hope they figure it out soon—it’s been a long wait for something that could really help our community."
+  },
+  {
+   "createdAt": "2026-11-24T19:17:05.380Z",
+   "type": "reflection",
+   "customId": "cp-POP-00766-c117-PRESS-tue-ilnmbe",
+   "content": "The first thing I did in my new place was unpack my grandmother's old tea set; my friends from the community helped me move. I decided to prioritize getting the water heater fixed over a weekend trip because I wanted to settle in comfortably."
+  }
+ ],
+ "readError": null
+}

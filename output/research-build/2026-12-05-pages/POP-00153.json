@@ -1,0 +1,203 @@
+{
+ "popid": "POP-00153",
+ "name": "Jordan Velez",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Journalist, Economics & Labor",
+  "Neighborhood": "Uptown",
+  "OrginCity": "Oakland",
+  "BirthYear": "1994",
+  "ageAt2042": 48,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "4",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00018",
+  "employerName": "Bay Tribune",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 15 entries | ? → ? | Dominant:Personal,Neighborhood,Sports | Archetype:Connector | Mods:driven,magnetic,curious,principled | AsOf:c114]\nY3C2 — [Maneuver-Climb] playing to climb — the house first\nY3C3 — [Neighborhood] stepped over a puddle reflecting the Tribune Tower neon and thought about taking a picture\nY3C3 — [Daily] felt a quiet tradeoff settle into place\nY3C3 — [Sports] argued with a stranger about the Oaks bullpen depth and ended up buying them a beer\nY3C3 — [Daily] heard the low spots flooded again and made a mental map\nY3C4 — [Personal] stayed late at the newsroom, watching the city go dark through the window\nY3C6 — [Media] fact-checked a tip that turned out to be half-true\nY3C6 — [Neighborhood] caught themselves bragging a little about the neighborhood lately near Fox Theater frontage\nY3C6 — [Neighborhood] walked past bars opening for the evening\nY3C7 — [Personal] stayed late at the newsroom, watching the city go dark through the window\nY3C7 — [Lifestyle] started a small project with no deadline and no reason\nY3C7 — [Neighborhood] overheard a stranger asking about rents on a block nobody used to ask about\nY3C7 — [Neighborhood] stepped over a puddle reflecting the Tribune Tower neon and thought about taking a picture\nY3C7 — [Work] drank the free cold brew in the company kitchen and felt completely disconnected from the neighborhood outside\nY3C8 — [Media] caught a detail in the dugout that nobody else saw\nY3C8 — [Media] saved the Tribune clipping with their neighborhood in it — the good one\nY3C8 — [Neighborhood-Composure-Down-S] ran the numbers on staying put another year\nY3C9 — [Personal-Drive-Down-S] thought about whether the work still matters the way it used to\nY3C10 — [Civic Perception-Openness-Up-S] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence\nY3C10 — [Lifestyle-Openness-Up-S] learned a useless, wonderful fact and told two people\nY3C11 — [Civic Perception-Openness-Up-S] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence\nY3C13 — [Lifestyle-Openness-Up-S] started a small project with no deadline and no reason\nY3C13 — [Neighborhood-Outabout-Up-S] felt a lift at Telegraph Supper Club after the win\nY3C13 — [Sports-Fandom-Up-S] heard the block erupt through an open window when the final play landed near a late-night counter\nY3C13 — [Neighborhood-Outabout-Up-S] felt quietly lucky to call Uptown home\nY3C13 — [Money] a windfall landed — $5900, banked\nY3C14 — [Daily-Fandom-Up-M] took Rachel Torres to the game and explained the infield fly rule twice\nY3C14 — [Civic Perception-Openness-Down-S] walked past the renderings for the Temescal Community Health Center and decided it would never look like that\nY3C14 — [Civic Perception-Composure-Up-S] saw an Oakland Alternative Response Initiative team de-escalate a situation quietly on the corner\nY3C14 — [Civic Perception-Composure-Up-S] heard someone at the cafe complain about the Baylight District noise and bit their tongue\nY3C14 — [Neighborhood-Openness-Up-M] asked Terrence Mobley how they would handle it, and listened"
+ },
+ "page": [
+  {
+   "createdAt": "2026-06-24T17:30:13.168Z",
+   "type": "reflection",
+   "customId": "cp-POP-00153-c100-midday",
+   "content": "Sitting here with my coffee, half-watching the construction crews across the street. That new development’s moving fast—wonder if it’ll really bring more life to Uptown or just push folks out. Saw Henry at the café yesterday, still grinning about the A’s streak. Man’s got that fire, reminds me of when I was younger, always chasing the next win. Laila’s been swamped with city business, but she still makes time to check in. Good people around here, even if the place keeps changing faster than I can keep up.\n\n---\n\nFatima and I—well, it’s complicated. We used to be thick as thieves, back when we both volunteered at the community center. But ever since she took that job with the city, there’s this... distance. Not like we fought or anything, just life pulling us different ways. Still, when we do bump into each other at the farmer’s market, it’s like no time’s passed—laughing over the same old jokes. Makes me wonder if we’re both too stubborn to admit we miss how it was."
+  },
+  {
+   "createdAt": "2026-07-22T23:41:45.548Z",
+   "type": "reflection",
+   "customId": "cp-POP-00153-c103-evening",
+   "content": "Honestly? I hated the Richards trade when it happened—that man was Oakland through and through. But damn if Paulson doesn’t see something the rest of us don’t. Watching these kids he brought up play...there’s a hunger there. Still feels wrong to ship out homegrown talent, but you can’t argue with 107 wins. Makes me wonder what else we’re all missing when we cling too hard to what we know."
+  },
+  {
+   "createdAt": "2026-07-29T23:18:46.783Z",
+   "type": "reflection",
+   "customId": "cp-POP-00153-c102-PRESS",
+   "content": "markdown"
+  },
+  {
+   "createdAt": "2026-08-18T23:25:03.774Z",
+   "type": "reflection",
+   "customId": "cp-POP-00153-c103-PRESS",
+   "content": "Dimond's Cooling Corridor: Where Did the Foot Traffic Go?"
+  },
+  {
+   "createdAt": "2026-08-24T23:17:20.730Z",
+   "type": "reflection",
+   "customId": "cp-POP-00153-c104-PRESS",
+   "content": "Grand Lake's Quiet Retail Decline Leaves Questions Unanswered\n\n---\n\nGrand Lake’s Empty Windows"
+  },
+  {
+   "createdAt": "2026-08-31T23:18:04.561Z",
+   "type": "reflection",
+   "customId": "cp-POP-00153-c105-PRESS",
+   "content": "Rockridge's Retail Pulse Quickens\n\n---\n\nDepak Ying adjusts the window blinds at Cozy Pot to let in the morning light. The Rockridge restaura\n\n---\n\nRockridge Rising: Retail Momentum Draws Crowds to Cozy Pot, HotSlice Pizza\n\n---\n\nRockridge's Retail Uptick Feels Different This Time"
+  },
+  {
+   "createdAt": "2026-09-06T02:30:24.758Z",
+   "type": "reflection",
+   "customId": "cp-POP-00153-c105-night",
+   "content": "The clock ticks past midnight and I'm still staring at my notebook, full of half-written pieces that don't feel urgent enough anymore. That kid selling papers outside the Tribune today—same age as my oldest when I started this gig. Makes me wonder if I'm still chasing the same things I was back then. Kept replaying how Rachel looked at me when I mentioned the Tribune might be downsizing again, like she wanted to say something but didn't. And that goddamn Richards trade still doesn't sit right, no matter how many games they won."
+  },
+  {
+   "createdAt": "2026-09-07T23:17:00.980Z",
+   "type": "reflection",
+   "customId": "cp-POP-00153-c106-PRESS",
+   "content": "West Oakland Community Center Expands Services Amidst Rising Demand"
+  },
+  {
+   "createdAt": "2026-09-14T23:16:18.791Z",
+   "type": "reflection",
+   "customId": "cp-POP-00153-c107-PRESS",
+   "content": "Here's the corrected business section for cycle 107:"
+  },
+  {
+   "createdAt": "2026-09-21T23:17:46.757Z",
+   "type": "reflection",
+   "customId": "cp-POP-00153-c108-PRESS",
+   "content": "At the corner of Baylight Avenue and Rail Yard Road, the construction site for Anthropic's new headq"
+  },
+  {
+   "createdAt": "2026-09-28T23:16:57.901Z",
+   "type": "reflection",
+   "customId": "cp-POP-00153-c109-PRESS",
+   "content": "Enzo Walker leaned against the side of Oakmesh Systems' newest building, his plumber's toolbox at hi\n\n---\n\nWest Oakland’s new business money is moving faster than the block can absorb"
+  },
+  {
+   "createdAt": "2026-10-07T03:51:24.010Z",
+   "type": "reflection",
+   "customId": "cp-POP-00153-c110-PRESS",
+   "content": "Downtown’s Growth Has Different Clocks"
+  },
+  {
+   "createdAt": "2026-10-12T23:16:36.564Z",
+   "type": "reflection",
+   "customId": "cp-POP-00153-c111-PRESS",
+   "content": "The Port Got Louder. Down the Block, the Ledger Barely Moved."
+  },
+  {
+   "createdAt": "2026-10-15T22:00:23.698Z",
+   "type": "reflection",
+   "customId": "cp-POP-00153-c111-CONVO",
+   "content": "Rachel! Hey—was just thinking about you. You still owe me that coffee, or are you too busy running the city's public safety show to sit still for ten minutes?\nFair enough. There's a spot around the corner that does decent espresso and has chairs that don't make you want to leave in five. Even I can manage that.\nThat's exactly why I picked this place—you get to people-watch the whole neighborhood while I pretend not to notice you're working. So what's the latest? You've got that look like you're carrying something heavier than usual."
+  },
+  {
+   "createdAt": "2026-10-19T23:17:01.706Z",
+   "type": "reflection",
+   "customId": "cp-POP-00153-c112-PRESS",
+   "content": "Uptown's Two Speeds: The Block Moves Faster Than the Store"
+  },
+  {
+   "createdAt": "2026-10-19T23:17:13.185Z",
+   "type": "reflection",
+   "customId": "cp-POP-00153-c112-PRESS-graded-business-desk",
+   "content": "4/4 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-10-26T23:17:16.018Z",
+   "type": "reflection",
+   "customId": "cp-POP-00153-c113-PRESS",
+   "content": "Temescal's Ledger Is Growing. The Question Is Who It's Growing For."
+  },
+  {
+   "createdAt": "2026-10-26T23:17:29.813Z",
+   "type": "reflection",
+   "customId": "cp-POP-00153-c113-PRESS-graded-business-desk",
+   "content": "4/4 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-11-04T07:40:02.806Z",
+   "type": "reflection",
+   "customId": "cp-POP-00153-c114-PRESS-wed-agfahh",
+   "content": "The Board in the Trailer Says 9.5 Percent. Enzo Walker Is Counting Something Else."
+  },
+  {
+   "createdAt": "2026-11-04T07:40:15.091Z",
+   "type": "reflection",
+   "customId": "cp-POP-00153-c114-PRESS-graded-business-desk",
+   "content": "4/4 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-11-10T00:17:19.369Z",
+   "type": "reflection",
+   "customId": "cp-POP-00153-c115-PRESS-mon-pepihk",
+   "content": "The Sea-Level Desk Is Down to Three"
+  },
+  {
+   "createdAt": "2026-11-10T00:17:31.859Z",
+   "type": "reflection",
+   "customId": "cp-POP-00153-c115-PRESS-graded-business-desk",
+   "content": "4/4 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-11-17T00:18:09.970Z",
+   "type": "reflection",
+   "customId": "cp-POP-00153-c116-PRESS-mon-jkpnai",
+   "content": "Seven Miles of Growth, Measured From the Wrong Side of the Fence"
+  },
+  {
+   "createdAt": "2026-11-17T00:18:21.346Z",
+   "type": "reflection",
+   "customId": "cp-POP-00153-c116-PRESS-graded-business-desk",
+   "content": "3/3 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-11-24T00:17:34.133Z",
+   "type": "reflection",
+   "customId": "cp-POP-00153-c117-PRESS-graded-business-desk",
+   "content": "3/3 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-11-28T18:01:16.765Z",
+   "type": "reflection",
+   "customId": "cp-POP-00153-c117-PRESS-sat-oiadla",
+   "content": "Oakland Casino Town lost three jobs this cycle. Nobody on record can name them."
+  },
+  {
+   "createdAt": "2026-11-28T18:01:30.010Z",
+   "type": "reflection",
+   "customId": "cp-POP-00153-c117-PRESS-graded-business-desk-20261128",
+   "content": "3/3 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-12-01T00:17:22.334Z",
+   "type": "reflection",
+   "customId": "cp-POP-00153-c118-PRESS-mon-lababm",
+   "content": "Casino Town is down 9 jobs in three cycles. Its small bettors split four wins to five losses."
+  },
+  {
+   "createdAt": "2026-12-01T00:17:33.250Z",
+   "type": "reflection",
+   "customId": "cp-POP-00153-c118-PRESS-graded-business-desk-20261130",
+   "content": "3/3 — nothing fell short"
+  }
+ ],
+ "readError": null
+}

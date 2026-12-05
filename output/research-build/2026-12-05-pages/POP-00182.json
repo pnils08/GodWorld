@@ -1,0 +1,47 @@
+{
+ "popid": "POP-00182",
+ "name": "Jorry Cula",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Record Shop Owner",
+  "Neighborhood": "Uptown",
+  "OrginCity": "",
+  "BirthYear": "1996",
+  "ageAt2042": 46,
+  "Gender": "male",
+  "MaritalStatus": "divorced",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "1",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "SELF_EMPLOYED",
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "Y2C52 — [CareerState] industry=service|employer=large|level=1|tenure=1|income=low|careerMod=0.92|lastT=0|skill=general:0.21,operations:0.03|bizId=SELF_EMPLOYED|Updated:c104\n[Compressed: 18 entries | ? → ? | Dominant:Daily,Neighborhood,Holiday | Archetype:Connector | Mods:driven,magnetic,warm,devoted to family | AsOf:c115]\nY3C6 — [Strain] worked through another weekend and called it fine\nY3C6 — [Neighborhood] stepped over a puddle reflecting the Tribune Tower neon and thought about taking a picture\nY3C6 — [Daily] showed up to set up the chairs in the fellowship hall because if they didn't do it, no one would near Fox Theater frontage\nY3C7 — [Strain] could not switch off, even at the table\nY3C7 — [Lifestyle] walked a different street home just to see it\nY3C7 — [Civic Perception] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C7 — [Neighborhood] a flyer for a seniors lunch program flutters on a community bulletin board\nY3C8 — [Strain] the third late night this week, and the ceiling again at four\nY3C8 — [Household] felt positive atmosphere inside the home\nY3C8 — [Neighborhood-Outabout-Up-S] stepped over a puddle reflecting the Tribune Tower neon and thought about taking a picture\nY3C9 — [Strain] worked through another weekend and called it fine\nY3C10 — [Strain] could not switch off, even at the table\nY3C10 — [Civic Perception-Warmth-Up-S] helped a neighbor navigate the West Oakland Stabilization Fund portal because the interface was confusing\nY3C10 — [PrevEvening-Composure-Down-S] noticed neighbors being more watchful today\nY3C10 — [Civic Perception-Openness-Up-S] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence\nY3C11 — [Strain] the third late night this week, and the ceiling again at four\nY3C11 — [Sports-Fandom-Up-S] argued the bullpen order at the barbershop like it was city policy\nY3C11 — [Daily-Sociability-Up-S] drove the church van for the senior trip and listened to three hours of unfiltered neighborhood gossip\nY3C11 — [PrevEvening-Composure-Down-S] stayed cautious after hearing last night felt tense\nY3C11 — [Daily-Composure-Up-S] felt a quiet tradeoff settle into place\nY3C12 — [Strain] worked through another weekend and called it fine\nY3C12 — [Daily-Warmth-Up-S] carried three boxes of canned goods from the pantry truck and felt it in their lower back\nY3C13 — [Friction] heard the rent talk on the block turn sharp\nY3C13 — [Civic Perception-Sociability-Up-S] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C13 — [Micro-Event-Composure-Down-S] drove the whole way home without remembering a single turn near a gallery opening\nY3C13 — [Daily-Warmth-Down-S] found last year's birthday card still unsent in a drawer and left it there\nY3C14 — [Daily-Drive-Up-M] stayed after school with Simone Ellis to finish the project due in the morning\nY3C14 — [Neighborhood-Sociability-Down-S] turned down the neighbor's offer and closed the door before they finished asking\nY3C14 — [Lifestyle-Outabout-Up-S] checked out a new shop that just opened nearby\nY3C14 — [Neighborhood-Sociability-Down-S] spread a bag across the next bus seat so nobody would take it\nY3C14 — [Neighborhood-Sociability-Down-M] crossed the street rather than pass Hitoki Ka\nY3C14 — [Neighborhood-Sociability-Up-M] sat on Teri Mitchell's steps until the streetlights came on\nY3C14 — [TrustGuarded] had it out with Hitoki Ka, and it did not settle"
+ },
+ "page": [
+  {
+   "createdAt": "2026-07-04T12:30:13.685Z",
+   "type": "reflection",
+   "customId": "cp-POP-00182-c100-morning",
+   "content": "Man, Sora and I... it's complicated. We used to be tight, always bouncing ideas off each other, but life just pulled us in different directions. I still see her around Uptown sometimes, and we’ll nod or chat, but it’s not the same. There’s this unspoken thing between us now—like we both know we let something good slip away. Part of me wants to bridge that gap, but another part wonders if it’s even worth stirring up old ghosts."
+  },
+  {
+   "createdAt": "2026-07-09T17:30:14.261Z",
+   "type": "reflection",
+   "customId": "cp-POP-00182-c119-midday",
+   "content": "Lately, I’ve been feeling this itch, like I’m running in place. The shop’s doing fine, but fine isn’t enough—I want to build something bigger, something that lasts. And family... man, I’ve been so focused on keeping everyone together that I’m not sure I’m really *there* with them, you know? Sora’s been on my mind too—that distance between us feels like a reminder of how easy it is to let things drift if you’re not careful. I guess I’m just tired of feeling like I’m missing something, even when I’m right in the middle of it all."
+  },
+  {
+   "createdAt": "2026-10-21T18:21:19.045Z",
+   "type": "reflection",
+   "customId": "cp-POP-00182-c112-PRESS",
+   "content": "To be honest, I've been running on fumes lately, and it's been a strain. But when I'm home with my kid, things feel more grounded. I think that's what made the atmosphere feel positive inside the home. We were just being together, you know? No big drama, just us hanging out. It's those moments that make all the stress worth it."
+  }
+ ],
+ "readError": null
+}

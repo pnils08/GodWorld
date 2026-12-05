@@ -1,0 +1,41 @@
+{
+ "popid": "POP-00757",
+ "name": "Daniel Han",
+ "tier": "2",
+ "status": "Active",
+ "row": {
+  "RoleType": "Senior Pastor / Faith Leader",
+  "Neighborhood": "Lake Merritt",
+  "OrginCity": "Oakland",
+  "BirthYear": "1974",
+  "ageAt2042": 68,
+  "Gender": "male",
+  "MaritalStatus": "single",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00028",
+  "employerName": "West Oakland Community Center",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 19 entries | ? → ? | Dominant:Neighborhood,Daily,Lifestyle | Archetype:Drifter | AsOf:c116]\nY3C7 — [Civic Perception] attended a community feedback session for the Fruitvale Transit Hub Phase II and actually felt heard\nY3C7 — [Lifestyle] spent too long in a bookstore aisle they'd never stopped at\nY3C8 — [Background-Composure-Up-S] had a quiet moment at home\nY3C8 — [PrevEvening-Outabout-Up-S] still feeling the energy from last night's city buzz\nY3C8 — [Daily-Composure-Up-S] closed their eyes during the choir solo and actually felt the tension leave their shoulders\nY3C9 — [Neighborhood-Composure-Up-S] dodged the running groups circling the lake and found a quiet bench near the pergola\nY3C9 — [Background-Warmth-Up-S] brought home a new plant and picked its spot carefully\nY3C9 — [Sports-Fandom-Up-S] the chatter at the corner store turns to the A's recent win and the Oaks' pre-season frustrations near the lakeside path\nY3C9 — [Money] the last debt cleared — the ledger finally reads clean\nY3C10 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit\nY3C10 — [Undocked-Audience] spent the walk home insisting Daphne Stafford should have sold instead of holding\nY3C10 — [Personal-Integrity-Up-S] said no to something and felt the shape of who they are in it\nY3C11 — [Sports-Fandom-Up-S] the chatter at the corner store turns to the A's recent win and the Oaks' pre-season frustrations\nY3C11 — [Media] disagreed with a Tribune column out loud to an empty kitchen\nY3C11 — [Neighborhood-Sociability-Up-S] the lantern parade winds its way around the lake, casting a warm glow\nY3C11 — [Neighborhood-Sociability-Up-S] waved at the regulars on the usual route, all present and accounted for\nY3C12 — [Sports-Fandom-Up-S] bought a new A's jersey and felt the season starting to turn\nY3C12 — [Sports-Fandom-Up-S] heard the block erupt through an open window when the final play landed near a quiet side street\nY3C12 — [Undocked-Audience] checked the board on the walk to work and Luis Taz was still the name at the top\nY3C12 — [Civic Perception-Openness-Up-S] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence\nY3C13 — [Personal-Integrity-Down-S] told the story as if they had been there when they had only heard it\nY3C13 — [Personal-Integrity-Down-S] skipped the last item on the checklist since no one would check\nY3C13 — [Daily-Warmth-Up-S] carried three boxes of canned goods from the pantry truck and felt it in their lower back\nY3C14 — [Media-Warmth-Up-S] saved the Tribune clipping with their neighborhood in it — the good one\nY3C14 — [Personal-Drive-Down-S] noticed they had stopped saying what they meant to do next"
+ },
+ "page": [
+  {
+   "createdAt": "2026-11-19T19:15:20.102Z",
+   "type": "reflection",
+   "customId": "cp-POP-00757-c116-PRESS-thu-ldppke",
+   "content": "I've seen firsthand the impact of job training programs in our community. While Adams Point United Methodist isn't directly running such a program, our involvement in the Interfaith Council has shown me the value of faith organizations coming together to support local initiatives. I recall the interfaith prayer breakfast we had last cycle, where leaders from various faith backgrounds gathered to discuss ways to serve the community. It's this kind of collaboration that can lead to meaningful support for job training and other vital programs."
+  },
+  {
+   "createdAt": "2026-11-26T19:15:14.301Z",
+   "type": "reflection",
+   "customId": "cp-POP-00757-c117-PRESS-thu-bpgbmc",
+   "content": "Ah, Elliot. Good to see you. Come, sit down—there's shade over here by the side of the church.\n\nWell, you've heard right. We did open the fund. It wasn't one single dramatic event that broke the dam, it was more like the ground getting drier and drier. The Interfaith Council has been hearing the same whispers from the food pantry and the shelters: more families doubling up in apartments, more folks skipping meals so the kids can eat.\n\nSo we put the word out to the congregation—this was their decision, not mine, I just helped count the offering. Since we opened it, we've had three families come forward. One was a grandmother raising two grandkids whose car broke down—she needed the repair to get to her shifts at the care home. Another was a young couple, both working, but the rent hike hit them and they needed help with the security deposit on a smaller place. And just yesterday, a veteran we know through the pantry asked for help with his utility bill—the heat's been on more than he'd like.\n\nThe fund has covered the car repair, the deposit, and we've got enough left to cover the utility bill and maybe one more request. It's not a fortune, but it's what we're here for. When the city feels like it's moving too fast, we try to be the place that slows down long enough to catch folks."
+  }
+ ],
+ "readError": null
+}

@@ -1,0 +1,47 @@
+{
+ "popid": "POP-00204",
+ "name": "Orlando Phillips",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Retail worker",
+  "Neighborhood": "Laurel",
+  "OrginCity": "",
+  "BirthYear": "1987",
+  "ageAt2042": 55,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "1",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00160",
+  "employerName": "Laurel Market",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 11 entries | ? → ? | Dominant:Civic Perception,Neighborhood,Compressed | Archetype:Connector | Mods:driven,magnetic,steady,family-minded | AsOf:c115]\nY3C1 — [Personal] heard a kid explain something to a parent with total authority and grinned\nY3C1 — [Personal] found a quiet minute at a quiet main street and let the week's noise settle\nY3C2 — [Maneuver-Climb] playing to climb — a place of their own first\nY3C3 — [Maneuver-Climb] playing to climb — the house first\nY3C4 — [Daily] cooked the full Sunday dinner out of habit and packed half of it straight into the freezer\nY3C5 — [Civic Perception] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C5 — [Neighborhood] stepped over a puddle reflecting the Tribune Tower neon and thought about taking a picture\nY3C6 — [Education] felt encouraged to focus on self-improvement\nY3C6 — [Daily] wrote half a letter to family, then decided to call instead\nY3C6 — [Sports] felt championship energy in the air\nY3C7 — [Household] appreciated the peaceful block\nY3C7 — [Neighborhood] stopped by the school gate and noticed something small\nY3C8 — [Background-Outabout-Down-S] moved quietly through a cold evening\nY3C8 — [Daily-Family-Down-S] cooked the full Sunday dinner out of habit and packed half of it straight into the freezer\nY3C8 — [Daily-Warmth-Up-S] found a forgotten photograph tucked in a book and sat with it a while\nY3C8 — [Sports-Fandom-Up-S] stopped to watch the game replay on the bar tv, leaning against the counter\nY3C9 — [Personal-Composure-Down-S] caught themselves narrating the day as if telling it to someone gone near a neighborhood bakery\nY3C10 — [Media] read the Tribune's front page twice — once for the news, once to see who was in it\nY3C11 — [Personal-Composure-Up-S] found a quiet minute at a corner shop and let the week's noise settle\nY3C11 — [Media] read the Tribune's front page twice — once for the news, once to see who was in it\nY3C12 — [Civic Perception-Composure-Up-S] saw an Oakland Alternative Response Initiative team de-escalate a situation quietly on the corner\nY3C13 — [LifeEvent-Promotion-Down-S] A manager at Laurel Market asked them to redo work that had already been approved.\nY3C13 — [Daily-Family-Up-S] let the phone ring twice before answering so it wouldn't seem like they'd been waiting\nY3C13 — [Daily-Family-Up-S] one of the kids asked a question at dinner that stopped the room\nY3C13 — [Home] bought the place in Laurel — keys in hand, rent checks done\nY3C14 — [Maneuver-Climb] playing to climb — the money next\nY3C14 — [Personal-Composure-Up-S] found a quiet minute at Nino's and the quiet satisfaction of finding a favorite song on the jukebox\nY3C14 — [Neighborhood-Outabout-Up-S] picked up a takeout order from the counter at Nino's"
+ },
+ "page": [
+  {
+   "createdAt": "2026-07-18T17:30:19.474Z",
+   "type": "reflection",
+   "customId": "cp-POP-00204-c101-midday",
+   "content": "What really gets under my skin lately? That damn sink in the break room—leaks just enough to leave a puddle, but not enough for maintenance to hurry up and fix it. It’s not the sink, though, is it? It’s the little things piling up—the way no one bothers to wipe it down after, the sigh I let out every time I see it. Maybe I’m just tired of feeling like the only one who gives a damn about keeping things right. Or maybe it’s that decision I made years ago—staying put instead of chasing something bigger—and now I’m noticing all the cracks."
+  },
+  {
+   "createdAt": "2026-08-28T02:30:23.308Z",
+   "type": "reflection",
+   "customId": "cp-POP-00204-c104-night",
+   "content": "That bench by the creek behind the old CVS on MacArthur—where the streetlight doesn't quite reach. I sit there after my shift sometimes, just to hear the water move slow under all that concrete. The city tried to pretty it up with those sad little shrubs, but the creek don’t care. Neither do I. It's where I remember that I'm more than just sore feet and scanning prices. Just me and the quiet, till some raccoon starts rustling in the trash and ruins the moment."
+  },
+  {
+   "createdAt": "2026-10-10T17:30:24.747Z",
+   "type": "reflection",
+   "customId": "cp-POP-00204-c110-midday",
+   "content": "Lately, I feel like I’m running in place—like I’m trying to climb but the ground keeps shifting beneath me. I’m steady on the outside, sure, but inside there’s this itch, this pull to do more, be more. Maybe it’s seeing the A’s win it all, that championship energy, and wondering why I can’t feel that same fire in my own life. I want to build something solid, something my kid can lean on, but sometimes it feels like I’m just holding the pieces together. That bench by the creek—it’s where I go to remind myself that even slow water cuts through stone."
+  }
+ ],
+ "readError": null
+}

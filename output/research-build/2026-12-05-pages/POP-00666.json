@@ -1,0 +1,51 @@
+{
+ "popid": "POP-00666",
+ "name": "Kaila Raimon",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Sourdough Baker",
+  "Neighborhood": "Brooklyn",
+  "OrginCity": "",
+  "BirthYear": "2002",
+  "ageAt2042": 40,
+  "Gender": "female",
+  "MaritalStatus": "single",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "1",
+  "ChildrenIds": [
+   "POP-01010"
+  ],
+  "childrenNames": [
+   "Minh Raimon"
+  ],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "SELF_EMPLOYED",
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 15 entries | ? → ? | Dominant:Civic Perception,Neighborhood,Personal | Archetype:Striver | Mods:driven,outgoing,warm,curious,steady,family-minded | AsOf:c116]\nY3C5 — [Sports] taught the kid to boo respectfully — an Oakland art form\nY3C6 — [Civic Perception] attended a community feedback session for the Fruitvale Transit Hub Phase II and actually felt heard\nY3C7 — [Background] had a quiet moment at home\nY3C7 — [Background] couldn't sleep for the wind rattling the window frame\nY3C7 — [Neighborhood] noticed three new pop-up restaurants on Telegraph and wondered how long any of them would last\nY3C7 — [Civic Perception] attended a community feedback session for the Fruitvale Transit Hub Phase II and actually felt heard near a front porch\nY3C8 — [Neighborhood-Outabout-Up-S] stepped over a puddle reflecting the Tribune Tower neon and thought about taking a picture\nY3C8 — [Media] saved the Tribune clipping with their neighborhood in it — the good one\nY3C8 — [Neighborhood-Outabout-Up-S] navigated the stroller traffic on College Avenue and silently judged the parking jobs\nY3C9 — [Neighborhood-Openness-Up-S] walked the perimeter of the Coliseum District Development and tried to picture what it would look like in five years\nY3C9 — [Personal-Composure-Up-S] found a quiet minute at a quiet side street and a sense of anticipation hangs in the air\nY3C9 — [Neighborhood-Outabout-Up-S] stepped over a puddle reflecting the Tribune Tower neon and thought about taking a picture near a small park\nY3C9 — [Neighborhood-Outabout-Up-S] walked the Mandela Parkway median under the trees and took the long way home\nY3C10 — [Daily-Composure-Down-S] noticed the listing price on a place like theirs and read it twice\nY3C10 — [Civic Perception-Composure-Up-S] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C10 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit\nY3C11 — [Civic Perception-Openness-Up-S] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence near a front porch\nY3C12 — [Background-Openness-Up-S] noticed seasonal change in the air\nY3C12 — [Neighborhood-Outabout-Down-S] felt the block's quiet settle in\nY3C12 — [Civic Perception-Openness-Down-S] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots near a small park\nY3C13 — [Civic Perception-Openness-Up-S] attended a community feedback session for the Fruitvale Transit Hub Phase II and actually felt heard\nY3C13 — [Sports-Fandom-Up-S] bought a new A's jersey and the hum of a bassline from a passing car\nY3C13 — [Background-Outabout-Down-S] shut the curtains when a neighbor called up about the evening stroll\nY3C13 — [Neighborhood-Warmth-Up-S] helped a new neighbor carry boxes up to a Basin mid-rise\nY3C13 — [ConnectionWithdrawn] had not really talked to Salma Navarro in a while\nY3C14 — [Lifestyle-Openness-Down-S] took the same street home again and never once looked up\nY3C14 — [Neighborhood-Warmth-Up-M] stopped by Nakia Pena's place and stayed longer than planned\nY3C14 — [Daily-Family-Up-M] sat through the school assembly beside Minh Raimon and clapped at the wrong moment\nY3C14 — [Bond] Camila Cook became a real friend, not just a colleague\nY3C14 — [Home-Composure-Down-S] ten weeks in Brooklyn — same problems, new address"
+ },
+ "page": [
+  {
+   "createdAt": "2026-07-24T00:30:15.429Z",
+   "type": "reflection",
+   "customId": "cp-POP-00666-c103-evening",
+   "content": "There’s a bench on Telegraph, tucked between the bakery and that little record store. I don’t even know if it has a name, but I go there when I need to feel grounded. The streetlights flicker on, and the hum of the city slows just enough. I sit there, sometimes with a coffee, sometimes just my thoughts, and let the rhythm of Temescal settle me. It’s not much, but it’s mine—a quiet reminder that even in the chaos, there’s a place where I can just be."
+  },
+  {
+   "createdAt": "2026-08-17T18:16:26.826Z",
+   "type": "reflection",
+   "customId": "cp-POP-00666-c103-PRESS",
+   "content": "I keep hearing about the health center construction, but nobody's talking about whether it'll actually have enough doctors who speak Spanish and Vietnamese—half my customers at the bakery are immigrants who need that."
+  },
+  {
+   "createdAt": "2026-08-26T22:00:38.617Z",
+   "type": "reflection",
+   "customId": "cp-POP-00666-c104-CONVO",
+   "content": "\"Jack! I’ve been good—busy with the bakery, as always, and trying to keep up with Minh’s endless energy. Those BBQs were the best, though. Remember when you accidentally set the grill on fire? Still makes me laugh.\"\n\"Absolutely. Salma’s been bugging me to host something, too. Maybe after the A’s game this weekend—Minh’s obsessed with Pablo Almanzar now, so we’ll all be glued to the TV.\"\n\"Ugh, typical Brody. But yeah, come by—I’ll bake fresh sourdough buns for those burgers. Just don’t let Danny Horn near the food this time. That man eats like he’s still playing center field.\""
+  }
+ ],
+ "readError": null
+}

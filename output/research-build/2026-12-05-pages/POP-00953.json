@@ -1,0 +1,35 @@
+{
+ "popid": "POP-00953",
+ "name": "Carmen Solis",
+ "tier": "2",
+ "status": "Active",
+ "row": {
+  "RoleType": "Community Advocate",
+  "Neighborhood": "Fruitvale",
+  "OrginCity": "Oakland",
+  "BirthYear": "2003",
+  "ageAt2042": 39,
+  "Gender": "female",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "2",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "UNTRACKED",
+  "employerName": null,
+  "CitizenBio": "Succesfully fought and won MAM language in the OARI rollout pamphlets, a local hero to her community",
+  "LifeHistory": "[Compressed: 8 entries | ? → ? | Dominant:Neighborhood,Personal,Compressed | Archetype:Drifter | AsOf:c115]\nY3C2 — [Neighborhood] heard the freight trains clanking near the Port and timed their breathing to the rhythm\nY3C2 — [Personal] wondered if a decision from years back had been the right one\nY3C3 — [Civic Perception] read the flyer about the Fruitvale Transit Hub delays and shook their head at the timeline near a market near the tracks\nY3C3 — [Civic Perception] helped a neighbor navigate the West Oakland Stabilization Fund portal because the interface was confusing\nY3C3 — [Daily] put on their good suit for the Sunday service because some traditions still matter\nY3C3 — [Lifestyle] walked a different street home just to see it\nY3C4 — [Neighborhood] haggled for a flat of bruised peaches at the Saturday market just to have a reason to talk to someone\nY3C4 — [PrevEvening] noticed neighbors being more watchful today near a market near the tracks\nY3C4 — [Personal] found a quiet minute at a corner market and still riding the high from last night's win\nY3C6 — [FirstFriday] discovered new local artists\nY3C6 — [Daily] cooked an old family recipe from memory, mostly getting it right\nY3C6 — [Daily] found a forgotten photograph tucked in a book and sat with it a while\nY3C6 — [Lifestyle] checked out a new shop that just opened nearby\nY3C8 — [Personal-Warmth-Up-S] thought about an old friend on the walk home\nY3C9 — [Civic Perception-Openness-Up-S] attended a community feedback session for the Fruitvale Transit Hub Phase II and actually felt heard\nY3C9 — [Neighborhood-Composure-Down-S] navigated around a film crew blocking the sidewalk near the waterfront and rolled their eyes\nY3C10 — [Daily-Sociability-Up-S] drove the church van for the senior trip and listened to three hours of unfiltered neighborhood gossip\nY3C11 — [Neighborhood-Outabout-Up-S] stopped by a familiar Fruitvale spot\nY3C11 — [Sports-Win] argued with a stranger about the Oaks bullpen depth and ended up buying them a beer\nY3C11 — [Neighborhood-Sociability-Up-S] passed the community clinic line and recognized three people they went to high school with\nY3C12 — [Media] disagreed with a Tribune column out loud to an empty kitchen\nY3C12 — [Lifestyle-Openness-Up-S] looked up how something works and came away more amazed, not less near a vendor by the transit stop\nY3C13 — [Background-Openness-Up-S] noticed seasonal change in the air\nY3C13 — [Neighborhood-Outabout-Up-S] felt a lift at Taquería El Andén after the win\nY3C13 — [Sports-Fandom-Up-S] told the story of their first A's game again, and nobody minded\nY3C13 — [Background-Warmth-Up-S] brought home a new plant and picked its spot carefully\nY3C13 — [Civic Perception-Composure-Up-S] heard someone at the cafe complain about the Baylight District noise and bit their tongue\nY3C14 — [Background-Composure-Up-S] enjoyed a calm, uneventful day\nY3C14 — [Daily-Integrity-Up-S] showed up to set up the chairs in the fellowship hall because if they didn't do it, no one would\nY3C14 — [Neighborhood-Outabout-Up-S] watched the morning shuttles roll along the waterfront into the Baylight District and timed their own walk to beat them"
+ },
+ "page": [
+  {
+   "createdAt": "2026-09-23T18:15:39.262Z",
+   "type": "reflection",
+   "customId": "cp-POP-00953-c108-PRESS",
+   "content": "I've noticed that there are new faces on the block, and that's a good thing, but at the same time, I feel like we're not really doing much to address the issues that have been plaguing our neighborhood. As someone who cares about this community, it's frustrating to see things not moving forward."
+  }
+ ],
+ "readError": null
+}

@@ -1,0 +1,41 @@
+{
+ "popid": "POP-00048",
+ "name": "Carlos Presti",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Corporate Accountant",
+  "Neighborhood": "Downtown",
+  "OrginCity": "Oakland",
+  "BirthYear": "1995",
+  "ageAt2042": 47,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "1",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00102",
+  "employerName": "Presti Accounting",
+  "CitizenBio": null,
+  "LifeHistory": "2026-06-20 23:35 — [CareerState] industry=tech|employer=large|level=1|tenure=0|income=low|careerMod=0.92|lastT=99|skill=general:0.21,operations:0.02|bizId=BIZ-00030|Updated:c99\n[Compressed: 12 entries | ? → ? | Dominant:Neighborhood,Daily,Compressed | Archetype:Drifter | AsOf:c115]\nY3C3 — [PrevEvening] noticed extra caution in the neighborhood today\nY3C3 — [Education] attended a public lecture in the city center\nY3C5 — [Civic Perception] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence\nY3C5 — [Neighborhood] Downtown is thriving, with events drawing crowds and new faces adding to the vibrant mix of the neighborhood.\nY3C5 — [Background] brought home a new plant and picked its spot carefully\nY3C5 — [PrevEvening] a DJ spins records at a crowded bar near Broadway, the bassline thumping through the foggy night\nY3C6 — [Career-FirstFriday] discussed gallery plans with coworkers\nY3C6 — [Neighborhood] compared rent notes with a neighbor over the fence in Downtown\nY3C6 — [PrevEvening] avoided Downtown after hearing about last night's crowds near a late-night diner\nY3C7 — [Education] engaged with neighborhood education programs\nY3C7 — [Neighborhood] noticed another new spot opening up in Downtown\nY3C7 — [Daily] showed up to set up the chairs in the fellowship hall because if they didn't do it, no one would\nY3C7 — [Daily] noticed strangers actually holding doors and making eye contact today\nY3C8 — [Daily-Family-Up-S] one of the kids asked a question at dinner that stopped the room near a bench outside the courthouse\nY3C8 — [Money] the last debt cleared — the ledger finally reads clean\nY3C9 — [Micro-Event-Composure-Down-S] noticed the calendar squares all look alike lately, and couldn't decide if that's peace\nY3C9 — [Undocked-Audience] folded a slip for Rafael Phillips and then would not look at the table\nY3C9 — [Civic Perception-Sociability-Up-S] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C10 — [Neighborhood-Composure-Down-S] noticed a familiar face missing from the morning routine\nY3C11 — [Daily-Family-Up-S] split the last of the coffee and the morning's plans with their partner\nY3C12 — [LifeEvent-Promotion-Up-S] Closed out a problem at Presti Accounting that had been open since before they started.\nY3C12 — [Neighborhood-Outabout-Up-S] overheard a stranger asking the way to a new shop on the block and pointed them right to it near City Hall steps\nY3C13 — [Micro-Event-Composure-Up-S] realized the same seven meals had rotated for a month, and shrugged\nY3C14 — [FirstFriday-Outabout-Up-S] grabbed food from a First Friday vendor\nY3C14 — [Sports-Fandom-Up-S] bought a new A's jersey and felt the season starting to turn\nY3C14 — [Civic Perception-Openness-Up-S] attended a community feedback session for the Fruitvale Transit Hub Phase II and actually felt heard\nY3C14 — [Daily-Drive-Up-M] stayed after school with Iris Baron to finish the project due in the morning\nY3C14 — [Neighborhood-Sociability-Up-M] met Imie Calero for coffee at Miso Metro and lost track of the hour"
+ },
+ "page": [
+  {
+   "createdAt": "2026-10-16T18:17:12.403Z",
+   "type": "reflection",
+   "customId": "cp-POP-00048-c111-PRESS",
+   "content": "I saw another new spot opening up Downtown. I don't know what it is yet, but I'm always curious to see what actually sticks around here. It's just good to see something new moving in."
+  },
+  {
+   "createdAt": "2026-12-03T19:17:10.769Z",
+   "type": "reflection",
+   "customId": "cp-POP-00048-c118-PRESS-thu-kckcnc",
+   "content": "Honestly? No, I didn’t get a written answer, a number, or a date for follow-up. The session was more of a listening thing — they had boards set up, we put sticky notes on them, talked to a few planners. I felt heard in the moment, which was nice, but nobody handed me a timeline. I guess I’m still waiting to see if any of it actually shows up in the next draft. I’m not holding my breath, but I’m curious."
+  }
+ ],
+ "readError": null
+}

@@ -1,0 +1,35 @@
+{
+ "popid": "POP-00897",
+ "name": "Soledad Brown",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Paramedic",
+  "Neighborhood": "Laurel",
+  "OrginCity": "Oakland",
+  "BirthYear": "2010",
+  "ageAt2042": 32,
+  "Gender": "female",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "3",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00015",
+  "employerName": "Oakland Hospital",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 11 entries | ? → ? | Dominant:Personal,PrevEvening,Compressed | Archetype:Drifter | AsOf:c116]\nY3C5 — [Neighborhood] smelled the al pastor roasting from three blocks down International and realized they hadn't eaten all day\nY3C5 — [Personal] felt unexpectedly nostalgic at the smell of rain on warm pavement near a neighborhood bakery\nY3C5 — [Daily] felt the city's pace pulling them forward\nY3C6 — [PrevEvening] heard Jack London was packed last night\nY3C6 — [PrevEvening] caught a conversation about political commentary wave everyone's watching\nY3C6 — [Neighborhood] walked through the alleyways behind Telegraph to avoid the weekend crowd\nY3C6 — [Daily] noticed strangers actually holding doors and making eye contact today\nY3C7 — [LifeEvent-Promotion-Up-M] The lead at Oakland Hospital is leaving and told them privately to go for it.\nY3C7 — [Sports] the crack of a bat echoes from a nearby screen, drawing a small crowd of pedestrians to pause\nY3C7 — [Daily] cooked an old family recipe from memory, mostly getting it right\nY3C8 — [Neighborhood-Outabout-Up-S] smelled the al pastor roasting from three blocks down International and realized they hadn't eaten all day\nY3C9 — [Neighborhood-Outabout-Up-S] navigated the stroller traffic on College Avenue and silently judged the parking jobs\nY3C9 — [Neighborhood-Outabout-Up-S] stepped over a puddle reflecting the Tribune Tower neon and thought about taking a picture\nY3C10 — [Civic Perception-Openness-Up-S] counted cranes on the skyline from the bus stop and got a different number than yesterday\nY3C10 — [QoL] heard another neighbor was between jobs\nY3C10 — [Neighborhood-Sociability-Up-S] waved at the regulars on the usual route, all present and accounted for near the school gate\nY3C11 — [PrevEvening-Composure-Down-S] stayed cautious after hearing last night felt tense\nY3C12 — [Media] read the Tribune's front page twice — once for the news, once to see who was in it\nY3C12 — [Civic Perception-Composure-Down-S] a stack of garbage bags grows at the curb, drawing complaints from passersby\nY3C12 — [Sports-Fandom-Up-S] bought a new A's jersey and counted what was going right for once\nY3C13 — [Civic Perception-Composure-Down-S] stared at the Stabilization Fund application requirements until the numbers blurred together\nY3C13 — [Personal-Warmth-Down-S] overheard a neighbor's good news through the wall and turned the radio up\nY3C13 — [Media-Warmth-Up-S] saved the Tribune clipping with their neighborhood in it — the good one\nY3C14 — [Neighborhood-Outabout-Down-S] stopped by a Laurel District shop\nY3C14 — [Daily-Fandom-Up-M] took Travis Paiz to the game and explained the infield fly rule twice\nY3C14 — [Civic Perception-Openness-Down-S] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C14 — [Daily-Warmth-Down-S] let a relative's long story run out without asking one question back\nY3C14 — [Neighborhood-Sociability-Down-S] looked down at their keys until the familiar face had passed the window\nY3C14 — [Neighborhood-Sociability-Up-M] talked with Marco Johnson over the fence about nothing in particular\nY3C14 — [Home-Composure-Up-S] ten weeks in Laurel — the move worked"
+ },
+ "page": [
+  {
+   "createdAt": "2026-11-22T18:30:19.592Z",
+   "type": "reflection",
+   "customId": "cp-POP-00897-c116-midday-sun",
+   "content": "Arturo and I... we're neighbors, we're friendly, that's the truth of it. He's a good guy, a hell of a pitcher, and he's got a family just like mine. We'll wave when we're both out getting the mail, or I'll see him at the corner store and we'll shoot the breeze for a minute. That's about the extent of it."
+  }
+ ],
+ "readError": null
+}

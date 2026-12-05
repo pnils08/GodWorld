@@ -1,0 +1,41 @@
+{
+ "popid": "POP-01203",
+ "name": "Iris Pham",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Barista",
+  "Neighborhood": "Baylight District",
+  "OrginCity": "",
+  "BirthYear": "2018",
+  "ageAt2042": 24,
+  "Gender": "female",
+  "MaritalStatus": "single",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": null,
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "Arrived in Baylight District with the Cycle 111 migration wave — one of the households that filled the neighborhood's empty streets. Migration wave: settled Baylight District under the citizen floor. Cycle marked by heightened city movement. Positive public sentiment supported emergence. \nY3C8 — [Neighborhood-Outabout-Down-S] heard a neighbor wondering out loud where the block's energy went\nY3C8 — [Neighborhood-Outabout-Down-S] walked past a storefront that never reopened in Baylight District\nY3C8 — [Neighborhood-Outabout-Up-S] watched the morning shuttles roll along the waterfront into the Baylight District and timed their own walk to beat them\nY3C8 — [Neighborhood-Outabout-Down-S] watched the third storefront this year paper over its windows\nY3C9 — [Reputation] did not take the cheap shot and knew the hallway would still have an opinion\nY3C9 — [Undocked-Audience] put UNDOCKED on at work because a nurse aide was in the chair and that felt like a reason\nY3C9 — [Reputation] sat the chair and felt the night get small around the instruments\nY3C9 — [Undocked-Audience] folded a slip for Rafael Phillips and then would not look at the table\nY3C10 — [Neighborhood-Outabout-Down-S] vented about Baylight District on the walk home\nY3C11 — [Neighborhood-Sociability-Up-S] traded produce over a fence and came out ahead\nY3C11 — [Personal-Openness-Up-S] saw a stranger laugh at their phone and invented the joke all the way home near a pregame tailgate\nY3C11 — [Neighborhood-Outabout-Down-S] made the trip out of Baylight District for errands — not much open on the block\nY3C11 — [Daily-Family-Up-S] cooked an old family recipe from memory, mostly getting it right\nC116 — [Graduation] walked across the stage at their commencement ceremony\nY3C12 — [Neighborhood-Outabout-Up-S] watched the morning shuttles roll along the waterfront into the Baylight District and timed their own walk to beat them\nY3C12 — [Undocked-Audience] someone at the bar called a napkin a ledger and nobody laughed\nY3C13 — [Neighborhood-Outabout-Down-S] vented about Baylight District on the walk home\nY3C13 — [Sports-Fandom-Up-S] bought a new A's jersey and a sense of anticipation hangs in the air\nY3C14 — [Neighborhood-Openness-Up-S] noticed increased cultural activity in the area"
+ },
+ "page": [
+  {
+   "createdAt": "2026-10-21T18:16:40.528Z",
+   "type": "reflection",
+   "customId": "cp-POP-01203-c112-PRESS",
+   "content": "I've noticed that the waterfront in Baylight District feels unusually quiet lately. There's a tension in the air that I've never seen before. I think it's related to what's going on in other neighborhoods, like KONO. I've heard people talking about how some areas are struggling, and it makes me wonder if we'll be affected too.\n\n---\n\nI've had one episode this cycle, and it looks like my credits went up by 1. I'm not sure how it impacted them exactly, but I guess it's a positive change."
+  },
+  {
+   "createdAt": "2026-11-13T19:15:43.531Z",
+   "type": "reflection",
+   "customId": "cp-POP-01203-c115-PRESS-fri-cpmlel",
+   "content": "I work at a coffee shop, so I know what it's like to be the person behind the counter that nobody thinks to name. When I see the roster for a place like Oakland Casino Town, it's all managers and the big names. But there's a whole crew in the back—cooks, cleaners, security—who show up every shift and keep the place running. They're the ones I see in the neighborhood, grabbing a quick coffee before their shift or heading home after a long night. The roster doesn't carry them because they're not the ones making the decisions or taking the credit. But without them, the whole thing falls apart."
+  }
+ ],
+ "readError": null
+}

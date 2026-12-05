@@ -1,0 +1,41 @@
+{
+ "popid": "POP-00573",
+ "name": "Calvin Mwangi",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "AC Transit Bus Driver",
+  "Neighborhood": "West Oakland",
+  "OrginCity": "Oakland",
+  "BirthYear": "1996",
+  "ageAt2042": 46,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "1",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00013",
+  "employerName": "AC Transit",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 12 entries | ? → ? | Dominant:Civic Perception,PrevEvening,Sports | Archetype:Drifter | AsOf:c116]\nY3C3 — [Sports] argued with a stranger about the Oaks bullpen depth and ended up buying them a beer\nY3C3 — [Civic Perception] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence\nY3C3 — [Neighborhood] noticed another renovated Victorian on the block and calculated what the property taxes must be\nY3C6 — [FirstFriday] enjoyed the art walk atmosphere near an old warehouse corridor\nY3C6 — [Civic Perception] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C7 — [Daily] coped with the colder winter evening\nY3C7 — [PrevEvening] heard about First Friday arts district dining - gallery crowd trending at local restaurants\nY3C7 — [PrevEvening] avoided Jack London after hearing about last night's crowds\nY3C7 — [Civic Perception] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C9 — [Civic Perception-Outabout-Up-S] took the long way home just to check the Baylight fence line's progress\nY3C9 — [Neighborhood-Sociability-Up-S] a flyer for a seniors lunch program flutters on a community bulletin board\nY3C9 — [Personal-Composure-Up-S] found a quiet minute at a new-construction corner and a sense of anticipation hangs in the air\nY3C10 — [Lifestyle-Openness-Up-S] listened to a style of music they'd always skipped, twice\nY3C11 — [Friction] the for-rent signs outnumbered the welcome mats this month\nY3C11 — [Daily-Warmth-Up-S] smelled something on the stove next door that belonged to childhood\nY3C11 — [Lifestyle-Openness-Up-S] listened to a style of music they'd always skipped, twice\nY3C11 — [Sports-Fandom-Up-S] the chatter at the corner store turns to the A's recent win and the Oaks' pre-season frustrations\nY3C12 — [Neighborhood-Composure-Down-S] ran the numbers on staying put another year\nY3C12 — [Personal-Composure-Up-S] found a quiet minute at a new-construction corner and a sense of anticipation hangs in the air\nY3C12 — [Undocked-Audience] Baylight treated the UNDOCKED board like weather — you checked it whether you meant to or not\nY3C13 — [Daily-Family-Down-S] stayed in the car a few minutes longer than needed after pulling up at home\nY3C13 — [Background-Outabout-Down-S] told a coworker they were already asleep when the plan for the evening came through\nY3C14 — [Lifestyle-Openness-Up-S] listened to a style of music they'd always skipped, twice\nY3C14 — [Neighborhood-Sociability-Up-M] met Habiba Ward for coffee at Parkway Press & Bowl and lost track of the hour"
+ },
+ "page": [
+  {
+   "createdAt": "2026-10-12T18:17:50.570Z",
+   "type": "reflection",
+   "customId": "cp-POP-00573-c111-PRESS",
+   "content": "Nah, can't say I've heard my regulars talk much about avoiding 12th Street specifically. Most folks just grumble about the usual—delays, construction, you know how it is. But no, nothing about the council vote coming up in conversation."
+  },
+  {
+   "createdAt": "2026-11-30T19:18:00.585Z",
+   "type": "reflection",
+   "customId": "cp-POP-00573-c118-PRESS-mon-kllfgi",
+   "content": "Yeah, I’ve seen it. Crowding at the stops has been real this cycle, especially around the 12th Street area and the transfer points near the West Oakland BART. Riders pile up there around 4:30 to 6, you know, the usual rush. We’re running more or less on time most days, but the extra dwell time at those stops—people squeezing on, some waiting for the next bus because they can’t fit—it adds up. A few runs I’ve pulled in five, six minutes late, and it’s mostly because of that. Not much we can do about it unless they add more service, but the operators are doing what they can. That’s what I’ve seen anyway."
+  }
+ ],
+ "readError": null
+}

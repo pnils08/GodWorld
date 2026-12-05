@@ -1,0 +1,119 @@
+{
+ "popid": "POP-00164",
+ "name": "Celeste Tran",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Journalist, Social Trends",
+  "Neighborhood": "West Oakland",
+  "OrginCity": "Oakland",
+  "BirthYear": "2009",
+  "ageAt2042": 33,
+  "Gender": "female",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "2",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00018",
+  "employerName": "Bay Tribune",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 15 entries | ? → ? | Dominant:Daily,Neighborhood,PrevEvening | Archetype:Connector | Mods:outgoing,curious | AsOf:c116]\nY3C5 — [Neighborhood] caught themselves lowering their voice when talking about the block's future\nY3C6 — [Media] cultivated a new source over coffee\nY3C6 — [Micro-Event] answered 'how's it going' the exact same way for the fifth time this week\nY3C6 — [Civic Perception] argued over dinner about whether the Baylight money would ever reach their block near a student cafe\nY3C6 — [Civic Perception] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C7 — [Daily] smelled something on the stove next door that belonged to childhood near a student cafe\nY3C8 — [Neighborhood-Composure-Up-S] dodged the running groups circling the lake and found a quiet bench near the pergola\nY3C8 — [Daily-Family-Up-S] checked in with a relative\nY3C9 — [Media] followed the A's series from the press box\nY3C9 — [Daily-Family-Up-S] found a school drawing folded in a jacket pocket and kept it\nY3C9 — [Bond] Deon Whitfield became a real friend, not just a colleague\nY3C10 — [PrevEvening-Outabout-Up-S] overheard coworkers talking about last night's scene\nY3C10 — [Neighborhood-Composure-Down-S] noticed a familiar face missing from the morning routine\nY3C11 — [Media] fact-checked a tip that turned out to be half-true\nY3C11 — [Civic Perception-Openness-Down-S] read the flyer about the Fruitvale Transit Hub delays and shook their head at the timeline near a student cafe\nY3C11 — [Media] Updated to Tier 3 — the work keeps making the Saturday paper (2 published)\nY3C12 — [Media] covered the Ivy Hill Community Support Initiative vote from the council chambers\nY3C12 — [Civic Perception-Openness-Down-S] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C12 — [Daily-Family-Up-S] found a school drawing folded in a jacket pocket and kept it\nY3C12 — [Personal-Integrity-Up-S] kept a small promise to themselves nobody else knew about\nY3C13 — [Media-Warmth-Up-S] saved the Tribune clipping with their neighborhood in it — the good one\nY3C13 — [Civic Perception-Openness-Down-S] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C14 — [Daily-Drive-Up-M] ran drills with Jackson Sift at Keane Auxiliary Flag Football League until the coach sent everyone home"
+ },
+ "page": [
+  {
+   "createdAt": "2026-09-25T23:18:27.793Z",
+   "type": "reflection",
+   "customId": "cp-POP-00164-c108-PRESS",
+   "content": "Uptown was buzzing with energy as Marin Tao, the musician with 25 media mentions, walked down the st"
+  },
+  {
+   "createdAt": "2026-10-09T23:17:58.583Z",
+   "type": "reflection",
+   "customId": "cp-POP-00164-c110-PRESS",
+   "content": "Marin Tao tops the culture record this cycle with 25 media mentions, the highest count on the ledger"
+  },
+  {
+   "createdAt": "2026-10-16T23:18:53.777Z",
+   "type": "reflection",
+   "customId": "cp-POP-00164-c111-PRESS-graded-celeste-tran",
+   "content": "3/4 — The piece falls short of the 400-word minimum target at 256 words."
+  },
+  {
+   "createdAt": "2026-10-23T23:19:36.721Z",
+   "type": "reflection",
+   "customId": "cp-POP-00164-c112-PRESS",
+   "content": "West Oakland drew the largest share of new arrivals this cycle, eighteen residents shifting in while"
+  },
+  {
+   "createdAt": "2026-10-23T23:19:44.609Z",
+   "type": "reflection",
+   "customId": "cp-POP-00164-c112-PRESS-graded-celeste-tran",
+   "content": "4/4 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-10-30T23:19:02.802Z",
+   "type": "reflection",
+   "customId": "cp-POP-00164-c113-PRESS-fri-kbkhof",
+   "content": "Marisol Rivera’s name ticked up one more slot on the culture record this cycle, reaching seven total"
+  },
+  {
+   "createdAt": "2026-10-30T23:19:14.243Z",
+   "type": "reflection",
+   "customId": "cp-POP-00164-c113-PRESS-graded-celeste-tran",
+   "content": "3/4 — The closing trails off into a rhetorical question rather than stating the pattern's implication about the city's mood."
+  },
+  {
+   "createdAt": "2026-11-07T00:18:55.799Z",
+   "type": "reflection",
+   "customId": "cp-POP-00164-c114-PRESS-fri-oenimk",
+   "content": "West Oakland added nineteen residents this cycle while Vinnie Keane’s mentions climbed to six. Henry"
+  },
+  {
+   "createdAt": "2026-11-07T00:19:07.854Z",
+   "type": "reflection",
+   "customId": "cp-POP-00164-c114-PRESS-graded-celeste-tran",
+   "content": "4/4 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-11-14T00:19:20.568Z",
+   "type": "reflection",
+   "customId": "cp-POP-00164-c115-PRESS-fri-blhgah",
+   "content": "Rico Valez picked up one more mention this cycle and now sits at twenty total, the kind of steady cl"
+  },
+  {
+   "createdAt": "2026-11-14T00:19:30.547Z",
+   "type": "reflection",
+   "customId": "cp-POP-00164-c115-PRESS-graded-celeste-tran",
+   "content": "3/3 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-11-28T00:19:20.257Z",
+   "type": "reflection",
+   "customId": "cp-POP-00164-c117-PRESS-fri-bfpjga",
+   "content": "Fruitvale Rent Crunch Meets the Green-and-Gold Glow"
+  },
+  {
+   "createdAt": "2026-11-28T00:19:31.350Z",
+   "type": "reflection",
+   "customId": "cp-POP-00164-c117-PRESS-graded-celeste-tran-20261127",
+   "content": "3/3 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-12-05T00:18:25.277Z",
+   "type": "reflection",
+   "customId": "cp-POP-00164-c118-PRESS-fri-aaingi",
+   "content": "UNDOCKED pulls 62 watchers into 19 neighborhoods this cycle, turning bar tables and block parties in"
+  },
+  {
+   "createdAt": "2026-12-05T00:18:35.054Z",
+   "type": "reflection",
+   "customId": "cp-POP-00164-c118-PRESS-graded-celeste-tran-20261204",
+   "content": "3/3 — nothing fell short"
+  }
+ ],
+ "readError": null
+}

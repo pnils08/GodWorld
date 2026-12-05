@@ -1,0 +1,35 @@
+{
+ "popid": "POP-00948",
+ "name": "Akua Ortiz",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "HVAC Technician",
+  "Neighborhood": "Temescal",
+  "OrginCity": "Oakland",
+  "BirthYear": "2001",
+  "ageAt2042": 41,
+  "Gender": "female",
+  "MaritalStatus": "divorced",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "2",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00020",
+  "employerName": "Baylight Construction Authority",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 13 entries | ? → ? | Dominant:Daily,Neighborhood,Civic Perception | Archetype:Drifter | AsOf:c117]\nY3C6 — [Civic Perception] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C6 — [Personal] got into it over whether Jumper froze or just refused to take the cheap shot\nY3C6 — [Micro-Event] noticed the calendar squares all look alike lately, and couldn't decide if that's peace\nY3C7 — [Personal] felt unexpectedly nostalgic at the smell of rain on warm pavement\nY3C7 — [Daily] played a relative's voicemail twice before saving it again\nY3C7 — [Neighborhood] grabbed coffee from the cart outside Kaiser Permanente Oakland before the morning rush hit\nY3C7 — [Civic Perception] saw an Oakland Alternative Response Initiative team de-escalate a situation quietly on the corner\nY3C8 — [PrevEvening-Outabout-Up-S] still feeling the energy from last night's city buzz near a clinic waiting room\nY3C9 — [Daily-Composure-Up-S] felt a quiet tradeoff settle into place\nY3C9 — [Neighborhood-Composure-Up-S] felt Temescal riding a genuine good stretch\nY3C9 — [Work] badged into the Baylight office early and tried not to think about the protestors from last month\nY3C9 — [Personal-Drive-Down-S] realized the week had passed without a single thing worth retelling\nY3C10 — [FirstFriday-Openness-Up-S] soaked in the creative energy\nY3C10 — [Civic Perception-Openness-Up-S] attended a community feedback session for the Fruitvale Transit Hub Phase II and actually felt heard\nY3C10 — [PrevEvening-Outabout-Up-S] the health center staff unwind at the bar after their first busy week\nY3C11 — [Civic Perception-Composure-Up-S] heard someone at the cafe complain about the Baylight District noise and bit their tongue\nY3C12 — [Daily-Integrity-Up-S] showed up to set up the chairs in the fellowship hall because if they didn't do it, no one would\nY3C13 — [Civic Perception-Openness-Up-S] attended a community feedback session for the Fruitvale Transit Hub Phase II and actually felt heard\nY3C13 — [Lifestyle-Openness-Down-S] shut the recipe book at the first unfamiliar step and opened the drawer of takeout menus\nY3C13 — [Civic Perception-Openness-Up-S] the Temescal Community Health Center is rising, bringing a sense of pride and anticipation to the neighborhood.\nY3C14 — [LifeEvent-Promotion-Up-S] A coworker at Baylight Construction Authority said the new hires keep getting pointed their way for answers.\nY3C14 — [Background-Composure-Up-S] had a quiet moment at home\nY3C14 — [Neighborhood-Sociability-Up-S] talked with a stranger long enough to learn a name\nY3C14 — [Daily-Composure-Up-S] paid a bill early just because the option existed"
+ },
+ "page": [
+  {
+   "createdAt": "2026-09-25T18:16:09.331Z",
+   "type": "reflection",
+   "customId": "cp-POP-00948-c108-PRESS",
+   "content": "You know, it's the rhythm of it all. The familiar faces, the routine—it’s comforting in a way. It’s not about the glamour; it’s about being part of something steady, something that people rely on. That’s what keeps folks like Vanessa coming back, day after day."
+  }
+ ],
+ "readError": null
+}

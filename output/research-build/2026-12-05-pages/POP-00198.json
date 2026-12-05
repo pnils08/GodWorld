@@ -1,0 +1,137 @@
+{
+ "popid": "POP-00198",
+ "name": "Rick Walker",
+ "tier": "1",
+ "status": "Active",
+ "row": {
+  "RoleType": "K-8 Teacher,Former Line cook",
+  "Neighborhood": "Fruitvale",
+  "OrginCity": "Oakland",
+  "BirthYear": "1983",
+  "ageAt2042": 59,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "2",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00016",
+  "employerName": "Oakland City Schools",
+  "CitizenBio": "Brought a line cook's habit of working fast under pressure into the classroom. First wrote to the Tribune in C78, questioning a Stabilization Fund vote: \"One data point isn't a trend.\" Has since pressed the city on the stalled Fruitvale Transit Hub Phase II and the empty lots near his school (C108, C109), and on rising rent (C113). An A's fan who caught the C107 playoff shutout on the radio, and keeps up with the Oaks between grading papers.",
+  "LifeHistory": "[Compressed: 17 entries | ? → ? | Dominant:Neighborhood,Work,Career | Archetype:Connector | Mods:relentless,magnetic,curious,steady,devoted to family,often out,a real fan | AsOf:c115]\nY3C5 — [Media] Updated to Tier 1 — the city keeps saying the name (9 citations on record)\nY3C6 — [Civic Perception] took the long way home just to check the Baylight fence line's progress near Fruitvale BART area\nY3C6 — [Personal] watched an old man feed pigeons like a ritual and wondered what theirs was\nY3C6 — [Money] the last debt cleared — the ledger finally reads clean\nY3C7 — [Neighborhood] navigated the stroller traffic on College Avenue and silently judged the parking jobs near a taqueria patio\nY3C7 — [Personal] found a quiet minute at a taqueria patio and the hum of a bassline from a passing car\nY3C7 — [Civic Perception] read the flyer about the Fruitvale Transit Hub delays and shook their head at the timeline\nY3C7 — [Neighborhood] attended a small local gathering and stayed later than planned\nY3C8 — [Sports-Win] wore the cap all week\nY3C8 — [Sports-Win] picked a favorite Oak before the team had even settled its rotation\nY3C8 — [Civic Perception-Sociability-Up-S] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C9 — [Background-Outabout-Up-S] took a casual walk through their area\nY3C9 — [Sports-Win] argued the team's case at work and won\nY3C9 — [Neighborhood-Outabout-Down-S] griped about Fruitvale over dinner\nY3C9 — [Daily-Warmth-Up-S] smelled something on the stove next door that belonged to childhood\nY3C9 — [PrevEvening-Outabout-Up-S] headed over to Chinatown Winter Lights in Chinatown last night\nY3C9 — [LifeEvent-Home-Down-S] The rent on the Fruitvale place went up again and the down-payment folder got thinner by the same amount.\nY3C10 — [Sports-Win] argued the team's case at work and won\nY3C11 — [Sports-Win] argued the team's case at work and won\nY3C11 — [Civic Perception-Openness-Down-S] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C12 — [Lifestyle-Outabout-Up-S] browsed a busy weekend market in Fruitvale\nY3C13 — [Sports-Win] argued the team's case at work and won\nY3C13 — [Civic Perception-Composure-Down-S] recognized the OARI van idling outside the corner store and knew better than to ask who they were waiting for\nY3C13 — [PrevEvening-Outabout-Up-S] headed over to The Kelley Family Block Party in Rockridge last night\nY3C13 — [Daily-Sociability-Up-S] drove the church van for the senior trip and listened to three hours of unfiltered neighborhood gossip\nY3C13 — [Neighborhood-Outabout-Up-S] overheard a stranger asking the way to a new shop on the block and pointed them right to it\nY3C14 — [Sports-Loss] turned the game off early and stewed about it\nY3C14 — [Personal-Composure-Up-S] felt quietly proud of how they handled something small\nY3C14 — [Daily-Family-Up-M] played catch with Rico Valez until it got too dark to see the ball"
+ },
+ "page": [
+  {
+   "createdAt": "2026-06-18T12:30:19.684Z",
+   "type": "reflection",
+   "customId": "cp-POP-00198-c97-morning",
+   "content": "The sunlight filters through the blinds, soft and pale, and I’m already thinking about that conversation I had with Lucia yesterday—her quiet energy always sticks with me, makes me want to slow down, but here I am, already itching to get moving. The neighborhood feels alive lately, like something’s blooming in the air, and I wonder if it’s just me or if everyone’s feeling it. I’ve been trying to stick to these small steps Lucia suggested—reading a bit more, taking moments to pause—but my mind’s already racing ahead, planning the day. Maybe today I’ll walk to the park, see if Martin or Allen are around, catch up on the A’s chatter. Still, there’s this nagging thought: am I doing enough for myself, or just spinning in place?"
+  },
+  {
+   "createdAt": "2026-07-22T23:40:51.432Z",
+   "type": "reflection",
+   "customId": "cp-POP-00198-c103-evening",
+   "content": "That moment when the kitchen finally quieted down after the dinner rush—just me wiping down the counter, the smell of garlic still hanging in the air. Kept thinking about how Lucia mentioned the new mural going up near the cultural center, how she said it feels like the neighborhood’s stitching itself together in small ways. Missed the A’s score, but caught Martin’s hit replay on my break—still got that swing, even in pinstripes. And now, sitting here with my feet up, I can hear the kids laughing down the block, the sound carrying like it does on these warm nights. Feels like the world’s moving fast, but right here, it’s good."
+  },
+  {
+   "createdAt": "2026-08-06T12:30:17.827Z",
+   "type": "reflection",
+   "customId": "cp-POP-00198-c102-morning",
+   "content": "Honestly? The energy—it’s not just excitement, it’s something sharper underneath. Like if I stop moving, I’ll feel how fast everything’s changing—the kids growing up, the neighborhood shifting, even the A’s shuffling their roster like it’s nothing. Lucia’s mural talk got me thinking: what am I building that lasts? But then the coffee cart guy waves, the grill needs firing up, and I’m back in motion. Maybe that’s the point—keep stirring the pot so life doesn’t boil over."
+  },
+  {
+   "createdAt": "2026-08-13T23:15:43.046Z",
+   "type": "reflection",
+   "customId": "cp-POP-00198-c103-PRESS",
+   "content": "Winter conditions at the start of Cycle 103 mean I’ll be bundling up more on my way to work and keeping an eye on the roads—especially in the mornings. The Tribune should ask how the city’s preparing for potential icy patches or delays in public transit.\n\n---\n\nHonestly, I don't get over to Dimond much these days—too busy hustling at the diner and keeping up with my own block. But if shops are quieter there while the rest of the city's buzzing, maybe ask what's drawing folks away. Rent hikes? Or just not enough to keep people coming back?\n\n---\n\nThe Oakland Youth Apprenticeship Pipeline’s pilot phase sounds like a step in the right direction—giving young folks a chance to learn skills and get their foot in the door. The Tribune should ask how they’re making sure these apprenticeships lead to real, lasting opportunities, not just temporary gigs.\n\n---\n\nI work long hours in Fruitvale, but I've heard from neighbors that Dimond's not what it used to be. The Tribune should ask why people are choosing to spend their money elsewhere when the rest of Oakland seems to be holding steady.\n\n---\n\nNine cycles with no movement on the transit hub? That don't sit right. Folks been waiting on those upgrades for years. Tribune oughta ask why the planning keeps hitting walls when the need's so clear.\n\n---\n\nI hear folks talking about Dimond slowing down, but I'm over in Fruitvale most days—can't say I've seen it myself. If the Tribune's digging into neighborhoods cooling off, they oughta ask where everybody's going instead.\n\n---\n\nMan, they been talking about that transit hub for years now—everybody at the diner asks when it's actually gonna happen. The Tribune should ask why they keep calling it 'visioning' when all we see is empty lots and delays.\n\n---\n\nI heard they're trying something new with how they handle calls downtown, sending different folks than just cops sometimes. Should ask if regular people like us can call them direct or if it's only through 911.\n\n---\n\nI don't get over to Dimond much these days, but hearing shops are slowing down there makes me worry about the whole area. The Tribune should ask if this is just a summer slump or something deeper, like rents pushing folks out.\n\n---\n\nI feel like something's off about this whole Clarissa Dane thing, it's just a vibe I get when I'm out and about in Fruitvale, and I think the Tribune should ask what's really going on behind the scenes."
+  },
+  {
+   "createdAt": "2026-08-20T18:18:02.948Z",
+   "type": "reflection",
+   "customId": "cp-POP-00198-c104-PRESS",
+   "content": "Man, Vinnie Keane's been carrying the A's all season, but that late-game homer really shows he's got that clutch gene. Tribune should ask if the front office's finally gonna build around him instead of always trading our stars away.\n\n---\n\nMan, that kid Pablo's got lightning in his arm – two starts and already making history. Tribune oughta ask how he stays so locked in when the whole city's watching now.\n\n---\n\nTo me, the TV slate is just what's on TV tonight, I guess it's a bunch of shows and I'm curious what the Tribune will ask about it next, maybe they'll ask about the Late Weather Watch or something.\n\n---\n\nMan, I hear folks talking about Grand Lake storefronts going quiet like it's some mystery—but you don't need a study to see it. When the foot traffic dips, the energy goes with it. Tribune oughta ask who's got skin in the game to turn it around, 'cause empty windows don't fill themselves.\n\n---\n\nMan, Vinnie Keane's been carrying that team all season - when he's hot, the whole neighborhood feels it. Tribune should ask how he keeps that focus when the games don't even matter anymore.\n\n---\n\nMan, that kid Pablo's got something special - two starts and already making history. The Tribune should ask how he's handling the pressure, 'cause Oakland needs this kind of hope right now.\n\n---\n\nTo me, the TV slate is just what's on TV tonight, I guess it's like a lineup of shows, and I think the Tribune should ask what people around here think about the New Year's Eve Special, since it's a big deal for our neighborhood.\n\n---\n\nI've always believed in keeping it real when it comes to education—what you see is what you get, no sugarcoating or making things up. Kids deserve the truth about where they stand so they know what to work on.\n\n---\n\nI don't spend much time over in Grand Lake these days, but when I do pass through, it just feels... quieter, you know? Like the energy's draining out slow but steady. Still got the theater and some spots holding on, but it ain't what it was when my kids were little.\n\n---\n\nHonestly, I'm too busy keeping up with the kitchen to follow council meetings, but I hear folks at the bus stop grumbling about promises not kept. Makes you wonder who's really holding the reins.\n\n---\n\nI don't get up to Grand Lake much these days, but when I do pass through, it's hard not to notice those empty storefronts. Used to be you couldn't find parking near the theater, now half the block's got 'for lease' signs.\n\n---\n\nI’ve heard folks around here talking about the Alternative Response Initiative, and it seems like people are hopeful but still waiting to see how it really plays out in the neighborhood.\n\n---\n\nI don't get up to Grand Lake much since I'm always working the line at the diner, but I hear folks talking about how storefronts sit empty longer these days. Makes you wonder where the energy went - used to be you couldn't walk down those streets without bumping into somebody opening something new.\n\n---\n\nI’ve heard folks talking about how East Oakland’s schools and programs keep getting shuffled around, and it’s hard for families to feel settled. It’s like they’re always starting over, and that’s tough on the kids.\n\n---\n\nI don't get over to Grand Lake much since I'm working doubles at the diner, but when I do pass through, it's hard not to notice more empty storefronts than there used to be. Places that were bustling when my kids were little just seem... tired now.\n\n---\n\nI've seen people in Fruitvale talking about Clarissa Dane's performance, it's like a buzz in the air, I feel like it's bringing some excitement to our community\n\n---\n\nI feel like the TV slate has a big impact on our community, it's always talking about what's going on in the city and it brings us together, I mean I've seen people gathered around the TV at home or at the local spots watching the same shows.\n\n---\n\nI’ve heard folks talking about Grand Lake losing its spark, and it’s sad to think about those empty storefronts just sitting there, waiting for something to happen. It feels like no one’s stepping up to fix it, and that’s hard to watch.\n\n---\n\nHonestly, I hear folks at the diner grumbling about that transit hub mess all the time—how it's been years of talk and zero action. Feels like nobody's steering the ship, just passing the blame between departments.\n\n---\n\nI don't spend much time over in Grand Lake, but I've heard folks at work talking about how stores are struggling to stay open. Makes me worry about the neighborhood losing its character."
+  },
+  {
+   "createdAt": "2026-08-31T18:17:07.242Z",
+   "type": "reflection",
+   "customId": "cp-POP-00198-c105-PRESS",
+   "content": "I've heard folks at the diner talking about how it's good to see someone other than cops showing up for certain calls—makes people feel safer to know there's another option.\n\n---\n\nI haven't seen Benji Dillon around my neighborhood, but I've heard he was spotted at Dimond Pharmacy, which is a bit of a trek from Fruitvale where I live and work as a line cook.\n\n---\n\nMan, I heard folks talking about that transit hub mess at the diner last week. Seems like every time we think they're moving forward, they hit rewind—just another day in Oakland, I guess.\n\n---\n\nI haven't really thought about how Clarissa Dane's episode affected her reputation, to be honest I'm more focused on my work as a line cook and what's going on in Fruitvale.\n\n---\n\nI've heard Benji Dillon was spotted at Dimond Pharmacy, that's all I know about it.\n\n---\n\nHonestly, I'm too busy keeping up with the lunch rush to track council meetings, but folks at the diner say the same thing every week - promises get made, then nothing changes where we live.\n\n---\n\nI've heard The Corliss Family Block Party is happening, it sounds like something fun for the community, I'm curious to check it out.\n\n---\n\nI feel like there's a lot of uncertainty in the air, and it's hard to know what's going to happen next. As a line cook, I'm used to being in the thick of things, but this feels different. I'm just trying to stay focused on my work and my family, and hope that everything works out."
+  },
+  {
+   "createdAt": "2026-09-08T18:15:24.511Z",
+   "type": "reflection",
+   "customId": "cp-POP-00198-c106-PRESS",
+   "content": "Honestly, I don't have much time to follow council meetings between shifts, but when I hear neighbors talking about how nothing changes no matter who's in charge, it makes me wonder if anyone downtown really sees what's happening out here.\n\n---\n\nI've heard some folks talking about Oaks analysis around the neighborhood, seems like people are trying to make sense of what's going on with the team, I'm just trying to keep up with the news like everyone else\n\n---\n\nI feel like the community is still trying to process everything, I've seen people coming together to support each other, and as a line cook, I've noticed that people are looking for comfort in familiar places and routines.\n\n---\n\nI've heard people talking about Clarissa Dane's episode and how it's affected her, but to be honest, I don't really know what to make of it - as a line cook and a resident of Fruitvale, I try to stay focused on my community and my family."
+  },
+  {
+   "createdAt": "2026-09-14T18:19:38.207Z",
+   "type": "reflection",
+   "customId": "cp-POP-00198-c107-PRESS",
+   "content": "Honestly, I caught the highlights on the radio while grading papers last night - Ellis throwing a shutout against the Yankees? That's the kind of gritty performance we need if we're gonna make a real playoff push. Takes me back to my line cook days - sometimes you just gotta dig deep and keep throwing strikes no matter how tired you are.\n\n---\n\nI’ve been hearing folks talk about the civic gap at the school and around the neighborhood, but honestly, I haven’t seen much action from the council that feels like they’re really addressing it head-on.\n\n---\n\nI've seen the city come together in times of need, and I feel like that's what's happening now, people are trying to make sense of things and support each other.\n\n---\n\nI heard about John Ellis' shutout on the radio this morning—what a performance! It’s got me thinking the A’s might just have the pitching depth to make a serious playoff run this year."
+  },
+  {
+   "createdAt": "2026-09-22T18:15:33.413Z",
+   "type": "reflection",
+   "customId": "cp-POP-00198-c108-PRESS",
+   "content": "I’ve heard folks around here talking about the Fruitvale Transit Hub Phase II, but honestly, it feels like the council’s been dragging their feet. People want accountability, but it’s hard to tell who’s really stepping up to make things happen.\n\n---\n\nI've seen some new faces around the neighborhood, which is great, but at the same time, I feel like there's a lack of energy, you know? It's like the community is just going through the motions. I've been living in Fruitvale for a while now, and I've noticed that there aren't as many initiatives or programs to bring people together or improve the area. It's a shame, because I think we have a lot of potential here.\n\n---\n\nThe fog in Oakland wraps everything in a quiet hush, making mornings feel slower and more reflective, especially when I’m walking to school or prepping for the day.\n\n---\n\nI've seen the community programs in Fruitvale really making a difference, and I think it's great that people like Lucia Polito are founding initiatives that help our neighborhood."
+  },
+  {
+   "createdAt": "2026-09-29T18:15:19.243Z",
+   "type": "reflection",
+   "customId": "cp-POP-00198-c109-PRESS",
+   "content": "Honestly, I hear teachers and parents at school talking about how the city keeps promising things for Fruitvale but nothing ever moves forward. We see the same empty lots year after year, and nobody ever explains why.\n\n---\n\nYou know, these gray days just make everything feel heavier - grading papers takes twice as long, and even deciding what to cook for dinner becomes this whole production. It's not bad, exactly, just... everything requires more effort when the sky won't make up its mind."
+  },
+  {
+   "createdAt": "2026-10-06T18:16:20.982Z",
+   "type": "reflection",
+   "customId": "cp-POP-00198-c110-PRESS",
+   "content": "I hear Rockridge schools are top-notch, but honestly, it feels like we're always playing catch-up here in Fruitvale. Those numbers don't tell the whole story - it's about the community behind them.\n\n---\n\nHonestly, I'm still trying to keep up with the news like everyone else, but it's tough when the team's performance is all over the place. I've heard folks talking about Oaks analysis around the neighborhood, and it seems like people are trying to make sense of what's going on with the team. I just wish they could string together some wins, you know? It's hard to get excited when they're losing games like that last one to the Miami Heat.\n\n---\n\nHonestly, I'm still trying to keep up with the news like everyone else, but it's tough when the team's performance is all over the place. I've heard some folks talking about Oaks analysis around the neighborhood, seems like people are trying to make sense of what's going on with the team.\n\n---\n\nHonestly, I still see Dimond as a bit of a trek from Fruitvale, but it's a trip I'm willing to make if it means catching up with some of the old crowd or trying out a new spot. I've got a lot of love for the community programs around here, they really bring people together."
+  },
+  {
+   "createdAt": "2026-10-11T17:30:38.046Z",
+   "type": "reflection",
+   "customId": "cp-POP-00198-c110-midday",
+   "content": "Man, that parade was something else. Standing there on Broadway, watching Ellis cruise by with the trophy, I felt this crazy mix of pride and relief. Relief because after all those close calls and heartbreaks, we finally did it again. But pride? That's deeper. This team, this city — we’ve been through so much, and to see everyone out there, all colors, all ages, celebrating together? That’s Oakland. That’s us. Makes me wonder though — if we can pull this off, why can’t we get the rest of this city moving the same way?"
+  },
+  {
+   "createdAt": "2026-10-15T18:17:48.386Z",
+   "type": "reflection",
+   "customId": "cp-POP-00198-c111-PRESS",
+   "content": "Yeah, that's still where I'm at. Look, I'm a fan, I love the game, but between grading papers and everything else, I don't have the time to be a full-time analyst. I hear the talk around the neighborhood and I follow the news, but honestly, it's just a lot to keep up with. I'm just riding the wave like everyone else."
+  },
+  {
+   "createdAt": "2026-10-27T18:16:48.048Z",
+   "type": "reflection",
+   "customId": "cp-POP-00198-c113-PRESS",
+   "content": "I see it in my own classroom every day. When the district grows, the money and the attention follow the growth. Temescal isn't growing, so it's just... flat. The teachers there are working just as hard as we are in Fruitvale, but they're doing it with less. That gap isn't just numbers on a table — it's the difference between a kid getting a new textbook or a worn-out one from three years ago. I've been in that position, and it wears you down after a while."
+  },
+  {
+   "createdAt": "2026-10-30T18:17:42.206Z",
+   "type": "reflection",
+   "customId": "cp-POP-00198-c113-PRESS-fri-npiikg",
+   "content": "To be honest, it's getting harder to feel that way. Fruitvale's still got its issues, but I've seen some new posters around, like the expanded tutoring program at St. Esperanza Parish. It's something, you know? The mercado's still buzzing, people are still grabbing lunch between train transfers. It's not like nothing's happening. But, yeah, the rent went up again, so it's still a struggle. I don't know if it's enough, though."
+  },
+  {
+   "createdAt": "2026-11-10T19:16:59.533Z",
+   "type": "reflection",
+   "customId": "cp-POP-00198-c115-PRESS-tue-jlldgn",
+   "content": "I see that 6.3 and I think about what it means to teach in a place that isn't growing. When the district puts money and attention where the numbers are moving, a flat school just... sits there. Those 314 kids and their teachers aren't a statistic to me — they're showing up every day doing the work with less, and nobody's knocking on their door asking what they need."
+  },
+  {
+   "createdAt": "2026-12-01T19:17:23.224Z",
+   "type": "reflection",
+   "customId": "cp-POP-00198-c118-PRESS-tue-pfnien",
+   "content": "Angela, I appreciate you coming by, but I gotta be straight with you—I haven't had a single student or family in my classroom community apply to the Pipeline, and I haven't seen anyone placed through it either. Not one. I've got 314 kids in this school, and their parents are working double shifts, cleaning offices, driving buses, cooking in the back of houses. They're not talking about Baylight jobs because they don't know anyone who's gotten one.\n\nI hear them talking in the pickup line, in the church parking lot, at the taqueria. They talk about rent going up. They talk about the same empty lots on International. They don't talk about the Pipeline because it hasn't touched their lives. If it was real for them, I'd know. I've been in this neighborhood thirty years—people tell me things.\n\nNow, my kids? They're smart. They're hungry. I've got a seventh grader who can fix anything with a motor, and a fifth grader who draws buildings like an architect. But they're not hearing about trades from the city, they're hearing about them from their uncles and their neighbors. If the Pipeline was actually reaching Fruitvale, I'd have a kid in my class whose parent got a welding cert or a job at that new stadium. I don't have that story yet.\n\nSo no, I can't tell you it's working here. I can tell you the need is real, and the silence is loud. When you write your piece, maybe ask why the program hasn't found its way to the families who need it most. That's the question I've been sitting with."
+  },
+  {
+   "createdAt": "2026-12-03T19:18:14.274Z",
+   "type": "reflection",
+   "customId": "cp-POP-00198-c118-PRESS-thu-dkgemb",
+   "content": "Ines, thanks for asking. I mean the families right here in Fruitvale — the ones I see every single day, the ones whose kids sit in my classroom with their backpacks half-zipped and their eyes tired because rent went up again and mom’s working two shifts. The families who’ve lived here for years, who keep the neighborhood alive, but who don’t have the time or the bandwidth to chase down a program that’s supposed to help them.\n\nI see it in the little things. A kid who’s hungry at 9 a.m. because breakfast at home was a maybe. A parent who can’t make a school meeting because they’re picking up an extra shift. A family that’s thinking about moving to Stockton or Modesto because the rent here is eating them alive. These are good people, hard workers. They’re not looking for a handout — they’re looking for a door that’s actually open.\n\nThe Pipeline — I don’t know all the details of it, but I know it’s supposed to connect folks to opportunities, whether that’s jobs, training, or services. And my question is: why does it feel like it’s reaching the people who already know how to work the system, and not the ones who need it most? The ones who don’t have a laptop at home, or who don’t speak English as a first language, or who are just too tired to fill out another form.\n\nI’m not saying nobody’s trying. I’m saying I’ve got 314 kids in my school, and I can name you a dozen"
+  }
+ ],
+ "readError": null
+}

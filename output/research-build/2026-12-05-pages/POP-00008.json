@@ -1,0 +1,185 @@
+{
+ "popid": "POP-00008",
+ "name": "P Slayer",
+ "tier": "1",
+ "status": "Active",
+ "row": {
+  "RoleType": "Journalist, Fan Columnist - Sports",
+  "Neighborhood": "West Oakland",
+  "OrginCity": "Oakland",
+  "BirthYear": "2010",
+  "ageAt2042": 32,
+  "Gender": "male",
+  "MaritalStatus": "single",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00018",
+  "employerName": "Bay Tribune",
+  "CitizenBio": "Oakland's fan columnist, Bay Tribune. Grew up in the Coliseum bleachers and on the message boards; a Cal master's in comparative literature, and the rawness is craft. Took the Tribune's freelance access as a dare. Interviews players in the dugout with an orange notebook, every quote time-stamped, and walks the city at night with a camera.",
+  "LifeHistory": "[Compressed: 19 entries | ? → ? | Dominant:Neighborhood,Personal,Daily | Archetype:Connector | Mods:driven,magnetic,curious,lives and dies with them | AsOf:c114]\nY3C5 — [Micro-Event] drove the whole way home without remembering a single turn\nY3C5 — [Sports] listened to the ninth inning on the porch radio and let the street hear it too near an old warehouse corridor\nY3C6 — [Neighborhood] smelled the al pastor roasting from three blocks down International and realized they hadn't eaten all day\nY3C6 — [Neighborhood] navigated the stroller traffic on College Avenue and silently judged the parking jobs\nY3C6 — [Personal] wondered when exactly they became the adult in the room near an old warehouse corridor\nY3C6 — [Neighborhood] felt the neighborhood's young energy\nY3C7 — [Civic Perception] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence\nY3C7 — [Reputation] overheard their own name in a conversation outside the cafe\nY3C7 — [Neighborhood] a flyer for a seniors lunch program flutters on a community bulletin board\nY3C8 — [Neighborhood-Openness-Up-S] walked the perimeter of the Coliseum District Development and tried to picture what it would look like in five years\nY3C8 — [Sports-Fandom-Up-S] the chatter at the corner store turns to the A's recent win and the Oaks' pre-season frustrations\nY3C8 — [Reputation] got recognized by a stranger who'd read about them in the Tribune\nY3C9 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit\nY3C9 — [Neighborhood-Sociability-Up-S] argued about the best tamale cart on International Boulevard and refused to back down\nY3C9 — [Micro-Event-Composure-Down-S] answered 'how's it going' the exact same way for the fifth time this week\nY3C9 — [Civic Perception-Sociability-Up-S] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C10 — [Neighborhood-Composure-Down-S] noticed another renovated Victorian on the block and calculated what the property taxes must be\nY3C10 — [Media] saved the Tribune clipping with their neighborhood in it — the good one\nY3C10 — [FirstFriday-Sociability-Up-S] wandered through open studios\nY3C10 — [Neighborhood-Composure-Up-S] heard the freight trains clanking near the Port and timed their breathing to the rhythm near a new-construction corner\nY3C11 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit\nY3C11 — [PrevEvening-Outabout-Up-S] still feeling the energy from last night's city buzz\nY3C11 — [Reputation] fielded questions at the corner store about the story they'd appeared in near a porch-lit block\nY3C12 — [Undocked-Audience] spent the walk home insisting Brooklyn Nguyen should have sold instead of holding\nY3C12 — [Undocked-Audience] caught themselves planning a better episode than Brooklyn Nguyen flew while the water ran\nY3C12 — [Undocked-Audience] asked Manfred whether Elijah Brown was on the board and then pretended they were asking for a friend\nY3C12 — [Fame] Assumed fame — the city knows the name for good (25 on record); from here only the shine moves\nY3C13 — [Neighborhood-Outabout-Down-S] grumbled about the neighborhood over coffee\nY3C13 — [Background-Composure-Up-S] reorganized a closet and found something thought lost\nY3C13 — [Personal-Drive-Down-S] watched the chance to speak up pass and felt relief\nY3C14 — [Background-Outabout-Down-S] said they had laundry to finish when a neighbor suggested splitting a ride downtown\nY3C14 — [Neighborhood-Composure-Down-S] compared rent notes with a neighbor over the fence in West Oakland\nY3C14 — [Neighborhood-Warmth-Up-M] stopped by Jarko Freako's place and stayed longer than planned"
+ },
+ "page": [
+  {
+   "createdAt": "2026-06-25T00:30:12.800Z",
+   "type": "reflection",
+   "customId": "cp-POP-00008-c100-evening",
+   "content": "Man, I need to get better about sitting still—Elias was right about that. Kept fidgeting through that whole coffee meeting, even though the convo was solid. Brenda’s been on my ass about \"community engagement,\" but Greg’s crew keeps making that messy. And why the hell are the A’s this good? Feels like the whole city’s buzzing except me, stuck in my own head. Maybe I’ll hit up that Cycle 100 thing tomorrow—at least it’s something new."
+  },
+  {
+   "createdAt": "2026-06-30T20:30:11.798Z",
+   "type": "reflection",
+   "customId": "cp-POP-00008-c100-afternoon",
+   "content": "The way the chain-link fence by the old train yard hums when the BART passes—not the new tracks, the rusted ones where kids tag the concrete. Nobody looks up, but I always catch the vibration in my teeth. Feels like the city’s pulse, that low grind under everything. Wonder if Elias hears it too when he’s pitching his “revitalization” bullshit. Or if Brenda just files it under “ambient noise to ignore.”"
+  },
+  {
+   "createdAt": "2026-07-22T23:40:32.697Z",
+   "type": "reflection",
+   "customId": "cp-POP-00008-c103-evening",
+   "content": "The hum of the BART tracks is quieter now, just that occasional metallic groan when a train passes two blocks over. Somewhere down by the port, a truck engine idles too long—probably Greg’s guys moving something they shouldn’t. My window’s cracked, so I catch snippets of laughter from the porch-lit block, someone’s music bleeding through with too much bass. Feels like the whole neighborhood’s holding its breath, waiting for the A’s to finally trip up, but they won’t, and that tension’s thicker than the fog rolling in. I should sleep, but my fingers keep tapping the desk like they’re chasing a lede I can’t quite see yet."
+  },
+  {
+   "createdAt": "2026-08-18T23:20:59.871Z",
+   "type": "reflection",
+   "customId": "cp-POP-00008-c103-PRESS",
+   "content": "A's Fans Left Scratching Heads After Pablo Almanzar's No-Hitter"
+  },
+  {
+   "createdAt": "2026-08-21T23:16:55.945Z",
+   "type": "reflection",
+   "customId": "cp-POP-00008-c104-PRESS",
+   "content": "I'm sitting at the bar in the Baylight District, watching the highlights of last night's game, and I"
+  },
+  {
+   "createdAt": "2026-09-01T23:17:21.642Z",
+   "type": "reflection",
+   "customId": "cp-POP-00008-c105-PRESS",
+   "content": "I still remember the night I met Benji Dillon at the bar near Jack London Square. The A's had just w\n\n---\n\nA Farewell to a Legend: Vinnie Keane's Impact on Oakland"
+  },
+  {
+   "createdAt": "2026-09-08T17:30:28.961Z",
+   "type": "reflection",
+   "customId": "cp-POP-00008-c106-midday",
+   "content": "I slip into that stool at Everett & Jones, the one by the window where the afternoon light slants just right over the rib stains on yesterday’s sports section. The chatter’s all around me—some debate about the Raiders’ latest mess, someone’s auntie arguing with the cook about sauce recipes—but here, with a half-eaten sandwich and my notebook open to nothing in particular, no one’s waiting for a take. The barbecue smell sticks to everything, even my damn pens, and for a second I’m not the guy who has to make sense of Pablo Almanzar’s cursed no-hitter or Deacon’s press conference sidesteps. Just me, the sauce on my fingers, and the way the old laminate counter feels solid under my elbows, like it’ll outlast every front office mistake."
+  },
+  {
+   "createdAt": "2026-09-09T23:18:24.896Z",
+   "type": "reflection",
+   "customId": "cp-POP-00008-c106-PRESS",
+   "content": "I sat at the bar in Jack London, nursing a cold beer and staring at the TV as the news of the recent"
+  },
+  {
+   "createdAt": "2026-09-23T23:19:11.438Z",
+   "type": "reflection",
+   "customId": "cp-POP-00008-c108-PRESS",
+   "content": "The Weight of Expectation"
+  },
+  {
+   "createdAt": "2026-10-07T23:19:41.095Z",
+   "type": "reflection",
+   "customId": "cp-POP-00008-c110-PRESS",
+   "content": "I caught up with Jessie Hess on the sidewalk outside the arena after the final horn, her shoulders s"
+  },
+  {
+   "createdAt": "2026-10-14T23:16:57.935Z",
+   "type": "reflection",
+   "customId": "cp-POP-00008-c111-PRESS",
+   "content": "I stood on the Downtown sidewalk with the parade floats rolling past, the crowd pressing in so close"
+  },
+  {
+   "createdAt": "2026-10-21T23:18:57.523Z",
+   "type": "reflection",
+   "customId": "cp-POP-00008-c112-PRESS",
+   "content": "I stepped into the Blue Lattern Bar just after the lights came up, the kind of Jack London night whe"
+  },
+  {
+   "createdAt": "2026-10-21T23:19:08.918Z",
+   "type": "reflection",
+   "customId": "cp-POP-00008-c112-PRESS-graded-p-slayer",
+   "content": "4/4 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-10-31T17:02:58.875Z",
+   "type": "reflection",
+   "customId": "cp-POP-00008-c113-PRESS-sat-appfpj",
+   "content": "I sat at the counter of The Railcar last night, the one by the old loading docks where the winter wi"
+  },
+  {
+   "createdAt": "2026-10-31T17:03:10.334Z",
+   "type": "reflection",
+   "customId": "cp-POP-00008-c113-PRESS-graded-p-slayer",
+   "content": "3/4 — The closing ends on a flat rhetorical question rather than a dare, confession, or live-friction update."
+  },
+  {
+   "createdAt": "2026-11-05T00:18:46.102Z",
+   "type": "reflection",
+   "customId": "cp-POP-00008-c114-PRESS-wed-fnbkml",
+   "content": "I was still at the counter when the final horn sounded, the TV above the taps going dark on that 104"
+  },
+  {
+   "createdAt": "2026-11-05T00:18:57.144Z",
+   "type": "reflection",
+   "customId": "cp-POP-00008-c114-PRESS-graded-p-slayer",
+   "content": "4/4 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-11-12T00:19:55.661Z",
+   "type": "reflection",
+   "customId": "cp-POP-00008-c115-PRESS-wed-gfcfcc",
+   "content": "Adash Stanley stood in the tunnel after the final horn and said the energy around the Oaks is electr"
+  },
+  {
+   "createdAt": "2026-11-12T00:20:27.775Z",
+   "type": "reflection",
+   "customId": "cp-POP-00008-c115-PRESS-graded-p-slayer",
+   "content": "3/3 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-11-12T03:30:56.508Z",
+   "type": "reflection",
+   "customId": "cp-POP-00008-c115-night-wed",
+   "content": "It's the sandwich board outside the corner store—the one that's been leaning crooked for a week now, advertising \"FRESH COLD DRINKS\" in letters that are peeling. Every time I walk past it, I straighten it. Every time, it's crooked again by the next morning. I know it's not about the board. It's about wanting one thing in this neighborhood to stay where I put it, when half the block is changing hands and nothing feels fixed. But honestly? I'm just tired. I've been running on coffee and adrenaline for three cycles, chasing the next story, the next climb, the next thing that'll make the place feel like mine. That board doesn't matter. The fact that I keep fixing it does."
+  },
+  {
+   "createdAt": "2026-11-12T19:26:24.307Z",
+   "type": "reflection",
+   "customId": "cp-POP-00008-c115-PRESS-thu-fommag",
+   "content": "To be honest, my route choices on UNDOCKED Wednesday night were pretty spontaneous. I was flying, reacting to what was around me. I went through a bunch of systems, Sol, Alpha Centauri, and others, and got into a couple of fights. I mined some iron ore, but didn't really come out ahead or behind on credits. It was a solid night, just trying to stay in the game as long as I could. I didn't have a specific strategy going in, just playing it by ear."
+  },
+  {
+   "createdAt": "2026-11-14T15:15:38.974Z",
+   "type": "reflection",
+   "customId": "cp-POP-00008-c115-PRESS-sat-decind",
+   "content": "To be honest, my route choices on UNDOCKED Wednesday night were pretty spontaneous. I was flying, reacting to what was around me. I got into a couple of fights, but that's just part of the show. I've been playing to climb the ranks, and sometimes that means taking risks."
+  },
+  {
+   "createdAt": "2026-11-19T00:19:13.090Z",
+   "type": "reflection",
+   "customId": "cp-POP-00008-c116-PRESS-wed-dkgdgn",
+   "content": "I sat on the low wall outside the Lake Merritt station, phone still hot in my hand from the notifica"
+  },
+  {
+   "createdAt": "2026-11-19T00:19:25.263Z",
+   "type": "reflection",
+   "customId": "cp-POP-00008-c116-PRESS-graded-p-slayer",
+   "content": "3/3 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-12-03T00:19:22.036Z",
+   "type": "reflection",
+   "customId": "cp-POP-00008-c118-PRESS-wed-gcdnki",
+   "content": "I sat with the news the way you sit with a bad loss that lingers into the next morning. Jose Colon g"
+  },
+  {
+   "createdAt": "2026-12-03T00:19:31.220Z",
+   "type": "reflection",
+   "customId": "cp-POP-00008-c118-PRESS-graded-p-slayer-20261202",
+   "content": "3/3 — nothing fell short"
+  }
+ ],
+ "readError": null
+}

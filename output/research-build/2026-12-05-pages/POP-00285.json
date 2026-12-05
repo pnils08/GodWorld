@@ -1,0 +1,41 @@
+{
+ "popid": "POP-00285",
+ "name": "Ben Clark",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Mover",
+  "Neighborhood": "Piedmont Ave",
+  "OrginCity": "",
+  "BirthYear": "1984",
+  "ageAt2042": 58,
+  "Gender": "male",
+  "MaritalStatus": "single",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "SELF_EMPLOYED",
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 13 entries | ? → ? | Dominant:Neighborhood,Civic Perception,Personal | Archetype:Striver | Mods:driven,outgoing,steady,family-minded | AsOf:c115]\nY3C3 — [Neighborhood] navigated the stroller traffic on College Avenue and silently judged the parking jobs\nY3C3 — [Civic Perception] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C3 — [Sports] watched the ninth from a packed bar and walked home in a crowd that didn't want to disperse\nY3C5 — [Civic Perception] counted cranes on the skyline from the bus stop and got a different number than yesterday\nY3C5 — [Personal] felt unexpectedly nostalgic at the smell of rain on warm pavement\nY3C5 — [Civic Perception] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C5 — [Civic Perception] took the long way home just to check the Baylight fence line's progress\nY3C6 — [Civic Perception] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C7 — [Maneuver-Climb] playing to climb — the house first\nY3C7 — [Neighborhood] grabbed coffee from the cart outside Kaiser Permanente Oakland before the morning rush hit\nY3C7 — [Background] lent a neighbor a tool and got a story back with it\nY3C7 — [Neighborhood] navigated around a film crew blocking the sidewalk near the waterfront and rolled their eyes\nY3C7 — [Casino] the window paid — the week changed color\nY3C8 — [Daily-Family-Up-S] spent the evening sorting a box of things that used to be someone's\nY3C9 — [Civic Perception-Sociability-Up-S] painted over graffiti on the recreation center wall alongside five neighbors they barely knew near the hospital cafeteria\nY3C9 — [Lifestyle-Openness-Up-S] spent too long in a bookstore aisle they'd never stopped at\nY3C9 — [Civic Perception-Composure-Up-S] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever. near the hospital cafeteria\nY3C10 — [Civic Perception-Composure-Up-S] braced for the sound of pile drivers and realized they had already started tuning it out near a boutique corner\nY3C10 — [Civic Perception-Composure-Up-S] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C11 — [Sports-Fandom-Up-S] stopped to watch the game replay on the bar tv, leaning against the counter near a tree-lined cafe\nY3C12 — [Civic Perception-Openness-Up-S] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence\nY3C12 — [Sports-Fandom-Up-S] a group of fans huddle under an awning debating last night's game, their voices rising above the sound of rain hitting the pavement\nY3C13 — [Lifestyle-Openness-Down-S] heard a song they did not know and changed the station before the chorus\nY3C13 — [Daily-Composure-Down-S] weighed a weekend trip against the water heater and picked the water heater\nY3C13 — [Background-Composure-Up-S] had a quiet moment at home"
+ },
+ "page": [
+  {
+   "createdAt": "2026-08-02T02:30:17.101Z",
+   "type": "reflection",
+   "customId": "cp-POP-00285-c102-night",
+   "content": "Freddie and me... it's complicated. We were legends together back in the MUBA days, running the court like we owned it. But time does things, you know? He still calls sometimes, wants to grab a beer, but I always find an excuse—too busy with work, gotta help my sister, whatever. Truth is, seeing him reminds me of who I used to be, and I don’t know if I like that guy as much as I thought I did. Maybe that’s on me."
+  },
+  {
+   "createdAt": "2026-10-14T02:30:20.477Z",
+   "type": "reflection",
+   "customId": "cp-POP-00285-c111-night",
+   "content": "The street’s dead quiet, just the hum of the refrigerator kicking on and the occasional car passing too fast up Piedmont. I can hear my own breathing if I stop moving, which I don't do much of. The city feels like it's holding its breath, waiting for morning rush, but I'm still wound up from the day—my hands are sore from hauling boxes, and my mind won't shut off about the mortgage pre-approval sitting on the kitchen counter. It's a good tired, I think, but it's still tired. Freddie crossed my mind again tonight, and I pushed it away like I always do—some things you just let stay buried in the dark."
+  }
+ ],
+ "readError": null
+}

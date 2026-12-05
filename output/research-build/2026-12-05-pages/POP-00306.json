@@ -1,0 +1,35 @@
+{
+ "popid": "POP-00306",
+ "name": "Mika Loop",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Real Estate Developer",
+  "Neighborhood": "Rockridge",
+  "OrginCity": "",
+  "BirthYear": "1990",
+  "ageAt2042": 52,
+  "Gender": "female",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "2",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "SELF_EMPLOYED",
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 17 entries | ? → ? | Dominant:Civic Perception,Micro-Event,Neighborhood | Archetype:Striver | Mods:driven,outgoing,family-minded | AsOf:c115]\nY3C5 — [Daily] got roped into helping Hector Campbell haul something heavy up a flight of stairs\nY3C5 — [PrevEvening] still feeling the energy from last night's city buzz\nY3C6 — [Neighborhood] recognized a face from years ago across the street\nY3C6 — [Neighborhood] dodged the running groups circling the lake and found a quiet bench near the pergola\nY3C7 — [Daily] spent an hour moving money around to work a little harder near a bookstore corner\nY3C7 — [Civic Perception] read the flyer about the Fruitvale Transit Hub delays and shook their head at the timeline\nY3C8 — [Daily-Warmth-Up-S] retold an old family story and caught a detail they'd never noticed\nY3C8 — [Neighborhood-Composure-Down-S] compared rent notes with a neighbor over the fence in Rockridge\nY3C9 — [Neighborhood-Outabout-Down-S] walked through the alleyways behind Telegraph to avoid the weekend crowd\nY3C9 — [Neighborhood-Outabout-Up-S] smelled the al pastor roasting from three blocks down International and realized they hadn't eaten all day\nY3C9 — [Neighborhood-Composure-Up-S] dodged the running groups circling the lake and found a quiet bench near the pergola\nY3C9 — [Neighborhood-Composure-Down-S] navigated around a film crew blocking the sidewalk near the waterfront and rolled their eyes\nY3C10 — [Neighborhood-Sociability-Up-S] held the door and got a whole conversation for it\nY3C10 — [Media] saved the Tribune clipping with their neighborhood in it — the good one\nY3C10 — [Daily-Integrity-Up-S] put on their good suit for the Sunday service because some traditions still matter\nY3C10 — [Sports-Fandom-Up-S] stopped to watch the game replay on the bar tv, leaning against the counter\nY3C11 — [Sports-Fandom-Up-S] argued the bullpen order at the barbershop like it was city policy\nY3C11 — [Personal-Openness-Up-S] saw a stranger laugh at their phone and invented the joke all the way home near a cafe on the avenue\nY3C11 — [Neighborhood-Composure-Down-S] counted the register twice before closing up, just in case\nY3C11 — [Undocked-Audience] told anyone who would listen Ronald Silk was going to get noticed this time\nY3C12 — [Civic Perception-Outabout-Up-S] the Rockridge streets are bustling with shoppers and diners\nY3C12 — [Personal-Warmth-Up-S] watched a couple argue quietly over groceries and rooted for them anyway\nY3C13 — [Friction] noticed the corner had a different crowd after dark\nY3C13 — [Civic Perception-Outabout-Up-S] the Rockridge streets are bustling with shoppers and diners\nY3C13 — [Neighborhood-Sociability-Down-S] turned down the neighbor's offer and closed the door before they finished asking\nY3C14 — [Lifestyle-Openness-Down-S] found someone in their usual seat and held it against them all evening\nY3C14 — [Civic Perception-Outabout-Up-S] the Rockridge streets are bustling with shoppers and diners\nY3C14 — [Micro-Event-Composure-Down-S] answered 'how's it going' the exact same way for the fifth time this week"
+ },
+ "page": [
+  {
+   "createdAt": "2026-07-19T17:30:15.293Z",
+   "type": "reflection",
+   "customId": "cp-POP-00306-c101-midday",
+   "content": "I noticed the way the sunlight hit the new mixed-use building on College Avenue—just finished last month—and how the glass reflected onto the sidewalk in these sharp, clean rectangles. Nobody else was looking up, just hustling past with their coffees or pushing strollers. Made me think about how much this block has changed since we first bought here in the '90s, but also how it still feels like ours. That building’s got my fingerprints on it, too, not literally, but close enough. Funny how you can miss the old brick facades and still love what’s rising in their place."
+  }
+ ],
+ "readError": null
+}

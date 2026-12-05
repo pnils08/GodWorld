@@ -1,0 +1,35 @@
+{
+ "popid": "POP-00829",
+ "name": "Theodora Donovan",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Immigration Attorney",
+  "Neighborhood": "West Oakland",
+  "OrginCity": "Oakland",
+  "BirthYear": "2000",
+  "ageAt2042": 42,
+  "Gender": "female",
+  "MaritalStatus": "single",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "SELF_EMPLOYED",
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 14 entries | ? → ? | Dominant:Neighborhood,Money,Civic Perception | Archetype:Drifter | AsOf:c116]\nY3C3 — [Civic Perception] recognized the OARI van idling outside the corner store and knew better than to ask who they were waiting for\nY3C3 — [Holiday] the holiday season brings warmth to the city, with Hanukkah lights twinkling in windows and festive gatherings filling the air.\nY3C4 — [Background] reorganized a closet and found something thought lost\nY3C4 — [Personal] saw a stranger laugh at their phone and invented the joke all the way home\nY3C4 — [Civic Perception] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C6 — [Neighborhood] overheard a stranger asking about rents on a block nobody used to ask about\nY3C7 — [Civic Perception] recognized the OARI van idling outside the corner store and knew better than to ask who they were waiting for\nY3C8 — [Neighborhood-Outabout-Up-S] stepped over a puddle reflecting the Tribune Tower neon and thought about taking a picture\nY3C8 — [Neighborhood-Composure-Up-S] dodged the running groups circling the lake and found a quiet bench near the pergola\nY3C9 — [Neighborhood-Sociability-Up-S] held the door and got a whole conversation for it\nY3C9 — [Civic Perception-Openness-Up-S] attended a community feedback session for the Fruitvale Transit Hub Phase II and actually felt heard\nY3C10 — [Neighborhood-Outabout-Up-S] felt the neighborhood's evolving energy\nY3C10 — [Daily-Composure-Up-S] woke up at 5 AM just to have thirty minutes of total silence before the house woke up\nY3C10 — [Background-Drive-Up-S] finally fixed the thing that had been broken for months\nY3C10 — [Daily-Family-Up-S] handed over the car keys and delivered the entire speech in one long breath\nY3C11 — [Neighborhood-Composure-Down-S] compared rent notes with a neighbor over the fence in West Oakland\nY3C11 — [Neighborhood-Outabout-Up-S] noticed the new streetlights went in before anyone had to ask\nY3C12 — [Sports-Fandom-Up-S] heard the block erupt through an open window when the final play landed\nY3C12 — [Work] badged into the Baylight office early and tried not to think about the protestors from last month\nY3C12 — [Neighborhood-Composure-Up-S] watched the fog roll over the port cranes from their front window\nY3C13 — [Micro-Event-Composure-Down-S] noticed the calendar squares all look alike lately, and couldn't decide if that's peace\nY3C13 — [Background-Sociability-Up-S] lent a neighbor a tool and got a story back with it\nY3C13 — [Civic Perception-Openness-Down-S] walked past the renderings for the Temescal Community Health Center and decided it would never look like that\nY3C13 — [Bond] Kaila Nguyen became a real friend, not just a colleague\nY3C14 — [Daily-Family-Up-M] stood at the fence with Kaila Nguyen for a Saturday game at Fruitvale Summer Speed Series\nY3C14 — [Micro-Event-Composure-Up-S] caught the coffee order coming out of their mouth before deciding to order it\nY3C14 — [Sports-Fandom-Down-S] avoided the score all morning and got told anyway, twice\nY3C14 — [PrevEvening-Outabout-Up-S] overheard coworkers talking about last night's scene\nY3C14 — [Sports-Fandom-Up-S] kept score by hand at the kitchen table the way their father taught them"
+ },
+ "page": [
+  {
+   "createdAt": "2026-07-28T22:00:35.999Z",
+   "type": "reflection",
+   "customId": "cp-POP-00829-c102-CONVO",
+   "content": "Oh, Kaila! No, actually I left the bistro a few weeks back - the hours were killing me. Right now I'm just doing some catering gigs while I figure out my next move. That big order we did together was actually what made me realize I might want to focus more on private events.\nThat sounds great - I've been meaning to stop by your place! Your pupusas were the talk of the market last week. And Lucia's got a good head on her shoulders - she helped me sort out that tricky order for the rec center fundraiser. Let's definitely talk soon.\nPerfect timing - I need to drop off some flyers at the festival booth anyway. Let's meet at that corner café at 8? I'll bring the notes I've been working on for some seasonal menu ideas. Maybe we can even convince Allen to do a winter baseball clinic as part of the festival."
+  }
+ ],
+ "readError": null
+}

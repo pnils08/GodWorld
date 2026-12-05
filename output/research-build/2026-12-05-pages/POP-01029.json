@@ -1,0 +1,35 @@
+{
+ "popid": "POP-01029",
+ "name": "Miguel Allen",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Plumber",
+  "Neighborhood": "Fruitvale",
+  "OrginCity": "Oakland",
+  "BirthYear": "1982",
+  "ageAt2042": 60,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": "POP-00004 Lucia Polito",
+  "spouseName": "Lucia Polito",
+  "NumChildren": "",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "UNTRACKED",
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 11 entries | ? → ? | Dominant:Neighborhood,Sports,Civic Perception | Archetype:Drifter | AsOf:c117]\nY3C5 — [Civic Perception] took the long way home just to check the Baylight fence line's progress near Fruitvale BART area\nY3C6 — [Civic Perception] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C6 — [Daily] caught their partner humming the song they'd had stuck all day\nY3C6 — [Civic Perception] stared at the Stabilization Fund application requirements until the numbers blurred together\nY3C7 — [Media] read the Tribune's front page twice — once for the news, once to see who was in it\nY3C7 — [Sports] argued A's loyalty versus Oaks curiosity over dinner and lost to both\nY3C7 — [Daily] slipped into the back pew at Foothill Baptist Tabernacle just to sit somewhere air-conditioned and quiet\nY3C8 — [Neighborhood-Sociability-Up-S] passed the community clinic line and recognized three people they went to high school with\nY3C8 — [Daily-Warmth-Up-S] organized the clothing drive donations and recognized a coat they had donated two years ago\nY3C8 — [Home] bought the place in Fruitvale — keys in hand, rent checks done\nY3C9 — [Neighborhood-Warmth-Up-S] helped someone carry groceries up the block near the station plaza\nY3C9 — [Neighborhood-Outabout-Up-S] stepped over a puddle reflecting the Tribune Tower neon and thought about taking a picture\nY3C10 — [Work] snaked a drain on the first try and didn't brag about it, much\nY3C10 — [Money] the debts crossed a line this week — sleep comes harder now\nY3C11 — [Background-Warmth-Up-S] brought home a new plant and picked its spot carefully\nY3C12 — [Neighborhood-Sociability-Up-S] argued about the best tamale cart on International Boulevard and refused to back down\nY3C13 — [Personal-Openness-Up-S] remembered a teacher who'd said one thing that stuck\nY3C13 — [Civic Perception-Warmth-Up-S] helped a neighbor navigate the West Oakland Stabilization Fund portal because the interface was confusing\nY3C13 — [Neighborhood-Composure-Down-S] ran the numbers on staying put another year\nY3C13 — [Background-Outabout-Down-S] ordered in for the third night and asked for it to be left at the door\nY3C14 — [Daily-Family-Up-M] stood at the fence with Lillian Gebre for a Saturday game at Fruitvale Summer Speed Series\nY3C14 — [Daily-Sociability-Up-M] spent the afternoon with Jia Carmichael at Darrin Davis Youth Community Events — Fruitvale and lost at a game they had just learned\nY3C14 — [Background-Drive-Up-S] finally fixed the thing that had been broken for months\nY3C14 — [Neighborhood-Outabout-Up-S] caught themselves bragging a little about the neighborhood lately"
+ },
+ "page": [
+  {
+   "createdAt": "2026-08-14T22:00:45.463Z",
+   "type": "reflection",
+   "customId": "cp-POP-01029-c103-CONVO",
+   "content": "\"Yeah, it’s really something, isn’t it? I was just thinking about that the other day when I passed the clinic—they’re starting to fix up the storefronts nearby. Feels like Fruitvale’s getting a fresh breath, but I hope it doesn’t lose its roots, you know?\"\n\"That’s a good way to put it. I’ve been trying to slow down myself, especially after that choir performance last week—just closing my eyes and letting it all sink in. It’s easy to get caught up in the noise, but those quiet moments keep me grounded.\"\n\"I love that. Speaking of home, I brought that new plant back a couple weeks ago—I think it’s finally settled into its spot by the window. It’s funny how something so small can make the house feel so alive. You’ll have to come see it sometime.\""
+  }
+ ],
+ "readError": null
+}

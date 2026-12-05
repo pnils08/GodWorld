@@ -1,0 +1,53 @@
+{
+ "popid": "POP-00729",
+ "name": "Patricia Nolan",
+ "tier": "4",
+ "status": "Retired",
+ "row": {
+  "RoleType": "Retired teacher",
+  "Neighborhood": "Temescal",
+  "OrginCity": "",
+  "BirthYear": "1986",
+  "ageAt2042": 56,
+  "Gender": "female",
+  "MaritalStatus": "single",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00015",
+  "employerName": "Oakland Hospital",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 14 entries | ? → ? | Dominant:Neighborhood,Personal,Holiday | Archetype:Drifter | AsOf:c116]\nY3C5 — [PrevEvening] stayed cautious after hearing last night felt tense\nY3C5 — [Daily] cooked an old family recipe from memory, mostly getting it right\nY3C6 — [Civic Perception] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence\nY3C6 — [Sports] bought a new A's jersey and felt the season starting to turn\nY3C6 — [Daily] covered a friend's part of the tab without making it a thing\nY3C6 — [FirstFriday] wandered through open studios\nY3C7 — [Sports] stopped to watch the game replay on the bar tv, leaning against the counter\nY3C8 — [Personal-Composure-Up-S] found a quiet minute at a small gallery and the muffled thump of a car stereo playing last summer's hit\nY3C8 — [Background-Composure-Down-S] couldn't sleep for the wind rattling the window frame near a pharmacy counter\nY3C8 — [Neighborhood-Openness-Up-S] walked the perimeter of the Coliseum District Development and tried to picture what it would look like in five years\nY3C9 — [Background-Outabout-Down-S] moved quietly through a cold evening\nY3C9 — [Background-Drive-Up-S] finally fixed the thing that had been broken for months\nY3C10 — [Daily-Composure-Up-S] closed their eyes during the choir solo and actually felt the tension leave their shoulders\nY3C10 — [Neighborhood-Sociability-Up-S] talked with a stranger long enough to learn a name\nY3C10 — [Daily-Composure-Up-S] quietly covered the table's coffee and waved off the thanks\nY3C11 — [Daily-Warmth-Up-S] retold an old family story and caught a detail they'd never noticed\nY3C11 — [Civic Perception-Composure-Up-S] braced for the sound of pile drivers and realized they had already started tuning it out\nY3C11 — [Background-Drive-Up-S] finally fixed the thing that had been broken for months near a small gallery\nY3C12 — [Personal-Warmth-Up-S] heard a kid explain something to a parent with total authority and grinned near a Temescal cafe\nY3C12 — [Personal-Composure-Up-S] wondered when exactly they became the adult in the room\nY3C13 — [Media-Composure-Down-S] disagreed with a Tribune column out loud to an empty kitchen\nY3C13 — [Personal-Warmth-Down-S] called a neighbor's story boring halfway through the telling\nY3C13 — [Civic Perception-Composure-Up-S] saw an Oakland Alternative Response Initiative team de-escalate a situation quietly on the corner\nY3C14 — [Daily-Family-Up-M] played catch with Lamine Sissoko until it got too dark to see the ball\nY3C14 — [PrevEvening-Outabout-Up-S] still feeling the energy from last night's city buzz\nY3C14 — [Neighborhood-Sociability-Up-S] waited thirty minutes for a table at a brunch spot because the out-of-town friends insisted on it"
+ },
+ "page": [
+  {
+   "createdAt": "2026-08-22T22:00:31.299Z",
+   "type": "reflection",
+   "customId": "cp-POP-00729-c104-INTERVIEW",
+   "content": "\"Oh, it’s the freight trains first—that low rumble and clank near the port, steady as a heartbeat. Then the cafe grinders kick on at Temescal Alley, and you’ll hear someone’s wind chimes down the block if the breeze is right. It’s not silent, but it’s the kind of noise that lets you breathe.\"\n\"The trains, absolutely. Those rhythms haven’t changed—still the same metallic groan and echo. The cafes might’ve swapped owners three times over, but those tracks? They’ve been scoring the neighborhood’s hours since before I retired. Some things just settle into the bones of a place.\""
+  },
+  {
+   "createdAt": "2026-09-29T18:17:27.903Z",
+   "type": "reflection",
+   "customId": "cp-POP-00729-c109-PRESS",
+   "content": "You know, after teaching for so many years, I've seen kids walk across that graduation stage who can barely write a proper paragraph. The numbers might say 85% graduate, but half of them aren't ready for what comes next. It's not just about passing classes—it's about whether these kids can actually think critically when they leave here. We celebrate the diploma, but we're not always honest about what it really means."
+  },
+  {
+   "createdAt": "2026-10-27T18:16:19.863Z",
+   "type": "reflection",
+   "customId": "cp-POP-00729-c113-PRESS",
+   "content": "I've watched that building for thirty years, and the thing that breaks my heart isn't the number on the table — it's that the kids inside feel it. When I was teaching, we had the same struggles, but there was a sense that the neighborhood was pulling for us. Now the district grows everywhere else, and Temescal just... sits. The teachers there are still good people, still trying. But you can't pour from an empty cup, and when the funding and attention go to the neighborhoods that are already climbing, the kids here notice. They're not dumb. They know when they're being left behind."
+  },
+  {
+   "createdAt": "2026-11-10T19:16:28.393Z",
+   "type": "reflection",
+   "customId": "cp-POP-00729-c115-PRESS-tue-ikliai",
+   "content": "When I walk past the school now, I see the same kids I always saw — the ones who show up early to help the janitor, the ones who pass notes in the back, the ones who ask the question that stops the whole lesson because they actually want to know. The index doesn't see any of that. It sees a number. But I've watched those kids for thirty years, and I know the difference between a kid who can't learn and a kid who hasn't been given a reason to yet. That 6.3 — it doesn't tell you about the girl who reads to her little brother every night because their mom works late, or the boy who fixes the classroom door hinge because he notices it's loose. Those kids are there, all 314 of them, and they're not flat numbers. They're just waiting for someone to see them the way I got to see them."
+  }
+ ],
+ "readError": null
+}

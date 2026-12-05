@@ -1,0 +1,45 @@
+{
+ "popid": "POP-00975",
+ "name": "Salma Navarro",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "student",
+  "Neighborhood": "Temescal",
+  "OrginCity": "",
+  "BirthYear": "2029",
+  "ageAt2042": 13,
+  "Gender": "female",
+  "MaritalStatus": "youth",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [
+   "POP-00741"
+  ],
+  "parentNames": [
+   "Hector Navarro"
+  ],
+  "EmployerBizId": null,
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "2026-06-20 23:35 — [Daily] had a quiet moment at home\nY2C48 — [Daily] connected with friends over something small but intense\nY2C49 — [Daily] felt the money talk creep into every third conversation\nY2C50 — [Daily] heard the safety talk and walked a little faster after dark\nY2C51 — [Holiday] the holiday season brings warmth to the city, with Hanukkah lights twinkling in windows and festive gatherings filling the air.\nY2C51 — [Neighborhood] noticed neighbors swapping safety tips on the block\nY2C51 — [Sports] listened to the ninth inning on the porch radio and let the street hear it too\nY2C52 — [Neighborhood] walked through the alleyways behind Telegraph to avoid the weekend crowd\nY3C2 — [Civic] volunteered at the food drive and learned every regular's name\nY3C3 — [Civic] volunteered a shift at Temescal Islamic Center Food Pantry and stayed past it\nY3C5 — [Community] got pulled aside at Temescal Islamic Center Food Pantry and told to keep going\nY3C5 — [Team] ran the hill workout twice because the coach said once\nY3C6 — [Community] ate at a friend's table for a week and nobody made it a thing\nY3C7 — [Cultural] shot a short film on a phone with three friends and one very patient dog\nY3C8 — [Friction] noticed the corner had a different crowd after dark\nY3C9 — [Community] got a ride to practice from a neighbor when the week fell apart\nY3C9 — [Graduation] drove alone for the first time and took the long way home on purpose\nY3C10 — [FirstFriday-Sociability-Up-S] felt the neighborhood's evening energy rise\nY3C12 — [Team-Composure-Down-S] iced a rolled ankle and watched film of a game they were not in\nY3C13 — [ConnectionWithdrawn] had not really talked to Lo Thoop in a while\nY3C14 — [Community-Drive-Up-S] took the first shift at the corner store and came home with sore feet and cash"
+ },
+ "page": [
+  {
+   "createdAt": "2026-09-29T18:17:47.558Z",
+   "type": "reflection",
+   "customId": "cp-POP-00975-c109-PRESS",
+   "content": "I don't really think about the numbers. At school, everyone's just trying to get through the day. Some teachers really push us, but others just let things slide. My brother Hector says high school was like that too—you could graduate easy, but actually being ready for what's next? That's different."
+  },
+  {
+   "createdAt": "2026-10-27T18:16:35.352Z",
+   "type": "reflection",
+   "customId": "cp-POP-00975-c113-PRESS",
+   "content": "I mean, we talk about it, but not in numbers like that. Mostly it's just, like, what are we actually gonna do next year? Some of my friends are looking at jobs, some are trying to get into the community college, and a few are just, you know, figuring it out. Nobody's really bragging about stats or anything. It's more like, are we gonna be okay? That's what comes up when we talk."
+  }
+ ],
+ "readError": null
+}

@@ -1,0 +1,53 @@
+{
+ "popid": "POP-00223",
+ "name": "Rafael Brannie",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Mover",
+  "Neighborhood": "Piedmont Ave",
+  "OrginCity": "",
+  "BirthYear": "1984",
+  "ageAt2042": 58,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "3",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00181",
+  "employerName": "Mayday Movers",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 19 entries | ? → ? | Dominant:Neighborhood,Strain,Sports | Archetype:Connector | Mods:relentless,magnetic,warm,curious,family-minded | AsOf:c115]\nY3C5 — [PrevEvening] heard about Dimond Neighborhood Stabilization Panel over in Dimond last night\nY3C6 — [Strain] the third late night this week, and the ceiling again at four\nY3C7 — [Strain] worked through another weekend and called it fine\nY3C7 — [LifeEvent-Promotion-Down-S] A coworker at Mayday Movers with less time in got the assignment they had asked about.\nY3C7 — [Daily] played a relative's voicemail twice before saving it again\nY3C8 — [Strain] could not switch off, even at the table\nY3C8 — [Civic Perception-Openness-Down-S] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C8 — [Lifestyle-Openness-Up-S] spent too long in a bookstore aisle they'd never stopped at\nY3C8 — [PrevEvening-Composure-Down-S] stayed cautious after hearing last night felt tense\nY3C9 — [Relationship] limited social activity due to winter mood\nY3C9 — [Strain] the third late night this week, and the ceiling again at four\nY3C9 — [Daily-Composure-Up-S] quietly covered the table's coffee and waved off the thanks\nY3C10 — [Strain] worked through another weekend and called it fine\nY3C10 — [Daily-Composure-Up-S] quietly covered the table's coffee and waved off the thanks\nY3C10 — [Civic Perception-Openness-Up-S] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence\nY3C11 — [Strain] could not switch off, even at the table\nY3C11 — [Work] took the stairs with a couch on a dolly and didn't scratch the wall\nY3C11 — [Neighborhood-Sociability-Up-S] a flyer for a seniors lunch program flutters on a community bulletin board\nY3C11 — [PrevEvening-Outabout-Up-S] still feeling the energy from last night's city buzz\nY3C11 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit\nY3C12 — [Strain] the third late night this week, and the ceiling again at four\nY3C13 — [Strain] the third late night this week, and the ceiling again at four\nY3C13 — [Personal-Warmth-Down-S] remembered a kindness never returned and decided it was too late to matter\nY3C14 — [Strain] the third late night this week, and the ceiling again at four\nY3C14 — [Sports-Fandom-Down-S] avoided the score all morning and got told anyway, twice\nY3C14 — [Daily-Warmth-Up-S] covered a friend's part of the tab without making it a thing\nY3C14 — [Personal-Composure-Up-S] realized they're becoming more like an older relative — and didn't mind\nY3C14 — [Home-Composure-Up-S] ten weeks in Piedmont Ave — the move worked"
+ },
+ "page": [
+  {
+   "createdAt": "2026-07-04T00:30:15.305Z",
+   "type": "reflection",
+   "customId": "cp-POP-00223-c100-evening",
+   "content": "Darrin’s got that easy charm, the kind that makes you feel like you’ve known him forever even when you haven’t. We’re friendly, sure—wave at each other at the bodega, swap a few words about the A’s—but it’s surface stuff. I wonder sometimes if he’s just being polite, or if he actually enjoys those little chats as much as I do. Truth is, I’d like to know him better, but I don’t want to push it—guy’s got his own life, his own rhythm. Maybe one of these days I’ll invite him over for a beer, see where that goes."
+  },
+  {
+   "createdAt": "2026-07-11T20:30:13.321Z",
+   "type": "reflection",
+   "customId": "cp-POP-00223-c101-afternoon",
+   "content": "Honestly? I’m tired. Not the kind sleep fixes—the kind where you keep moving because stopping means facing how much you’ve let pile up. The work never ends, and I love that, but sometimes I wonder if I’m just avoiding the quiet. And Darrin... maybe I’m overthinking it, but I miss having someone to share a beer with who isn’t family. Someone who gets the grind without needing me to explain it."
+  },
+  {
+   "createdAt": "2026-08-31T02:30:24.626Z",
+   "type": "reflection",
+   "customId": "cp-POP-00223-c104-night",
+   "content": "I find myself at that bench by the pergola near the lake. Nobody’s out this late, just me and the hum of the streetlights. The water’s dark, but if you sit long enough, you start catching little ripples—something moving under the surface. Been coming here since the kids were small, back when quiet was a luxury. Funny how now that I’ve got all the quiet I could want, it’s the last place I wanna be."
+  },
+  {
+   "createdAt": "2026-10-28T18:17:34.336Z",
+   "type": "reflection",
+   "customId": "cp-POP-00223-c113-PRESS",
+   "content": "Three clear days helps, sure. I noticed the light today walking to the job—it's different, makes you want to linger on the corner a moment longer. But the winter mood, that's a heavier coat than the weather. It kind of stays draped on you even when the sun's out. I haven't gone out of my way to see people yet. I'm still moving, working, that part doesn't stop. But sitting with someone, sharing a beer, that takes a little more than blue sky. The mood outlasts the weather, I think. The sun gets you halfway there, the rest is on you."
+  }
+ ],
+ "readError": null
+}

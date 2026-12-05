@@ -1,0 +1,41 @@
+{
+ "popid": "POP-00957",
+ "name": "David Okonkwo",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Retired Insurance Adjuster",
+  "Neighborhood": "Lake Merritt",
+  "OrginCity": "",
+  "BirthYear": "1979",
+  "ageAt2042": 63,
+  "Gender": "male",
+  "MaritalStatus": "single",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "UNTRACKED",
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 13 entries | ? → ? | Dominant:Daily,Personal,Civic Perception | Archetype:Drifter | AsOf:c116]\nY3C3 — [Neighborhood] walked the perimeter of the Coliseum District Development and tried to picture what it would look like in five years\nY3C3 — [Sports] a group of fans huddle under an awning debating last night's game, their voices rising above the sound of rain hitting the pavement\nY3C4 — [Career-Hired] Hired at Alameda County Courts\nY3C4 — [Personal] said no to something and felt the shape of who they are in it\nY3C4 — [Daily] moved money between two accounts to cover a bill without anyone noticing\nY3C6 — [Daily] carried three boxes of canned goods from the pantry truck and felt it in their lower back\nY3C7 — [Personal] caught themselves narrating the day as if telling it to someone gone\nY3C7 — [PrevEvening] heard about First Friday arts district dining - gallery crowd trending at local restaurants\nY3C8 — [Neighborhood-Sociability-Up-S] waited thirty minutes for a table at a brunch spot because the out-of-town friends insisted on it\nY3C8 — [Daily-Family-Up-S] spent the evening sorting a box of things that used to be someone's\nY3C8 — [PrevEvening-Outabout-Down-S] adjusted today's plans after last night's gridlock\nY3C9 — [Civic Perception-Sociability-Up-S] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C9 — [Personal-Composure-Down-S] caught themselves narrating the day as if telling it to someone gone\nY3C10 — [Lifestyle-Openness-Up-S] listened to a style of music they'd always skipped, twice\nY3C10 — [PrevEvening-Outabout-Up-S] ran into neighbors at Lake Merritt Lantern Parade\nY3C11 — [PrevEvening-Sociability-Up-S] heard Downtown was packed last night near a quiet side street\nY3C11 — [Civic Perception-Outabout-Up-S] took the long way home just to check the Baylight fence line's progress\nY3C11 — [Neighborhood-Sociability-Up-S] held the door and got a whole conversation for it near the lakeside path\nY3C12 — [Lifestyle-Openness-Up-S] read about something unfamiliar and kept pulling the thread\nY3C12 — [Neighborhood-Sociability-Up-S] a flyer for a seniors lunch program flutters on a community bulletin board\nY3C14 — [Undocked-Audience] argued whether a plumber belongs in a cockpit at all and lost the argument to the belt haul\nY3C14 — [Reputation] was already running the next night in their head before they docked\nY3C14 — [Reputation] the belt paid and the chair still felt like a job\nY3C14 — [Reputation] sold the haul and then watched the tank price sit down on them"
+ },
+ "page": [
+  {
+   "createdAt": "2026-11-25T03:30:32.149Z",
+   "type": "reflection",
+   "customId": "cp-POP-00957-c117-night-tue",
+   "content": "The block’s been quiet this week, which is its own kind of news. Tuesday I took the long way home just to check the fence line progress down by Baylight, and I’ll tell you, for a project that’s been argued over for years, it’s finally starting to look like something real. The steel’s going up straight, the welds are clean. I stood there a minute and thought about all those planning meetings Aitken showed up to, and now he’s gone to Colorado. Funny how the city keeps building while the people who fought for it move on.\n\nOtherwise, it’s the usual Lake Merritt rhythm. A small wedding party was taking photos by the water on Sunday, all champagne and nervous laughter. The bride’s train kept catching on the gravel and the photographer kept fixing it. I sat on my bench and watched. You see a lot from a bench if you’re patient. There were moving vans outside one of the older apartment buildings on the east side — new neighbors coming in, probably young tech folks. I held the door for one of them the other day and got a whole conversation out of it. She’s a nurse, actually. Works nights at Highland. So not all tech.\n\nAnd"
+  },
+  {
+   "createdAt": "2026-11-26T19:18:14.095Z",
+   "type": "reflection",
+   "customId": "cp-POP-00957-c117-PRESS-thu-jhghnk",
+   "content": "Ines, I appreciate you asking. I’ll be straight with you—I’m a retired insurance adjuster, not a speechmaker. When I said that, I wasn’t talking about myself holding a picket sign or testifying at city hall. I fought for my corner of things in quieter ways: I raised a daughter here, I paid taxes on a modest house near the lake for thirty years, and I volunteered with the neighborhood watch back when we had to push back against a few bad actors dealing out of the old apartment building. That’s not heroic, but it was mine.\n\nAnd when I say “the people who fought for it,” I mean folks like my neighbor Paul Skenes—retired from the A’s, but he still spends his mornings picking up trash along the fence line by Baylight. I mean Mags Corliss, who’s been writing about this city since before the last big stadium push, and Maria Keen, who still goes to the community meetings most people skip. The ones who stayed through the rent hikes, the construction dust, the years of “just one more study.” They’re the ones I see packing up moving vans lately, or nodding at me from the lake path like they’re already halfway out the door.\n\nThat’s what keeps me up. Not the steel going up—that’s fine, it looks good. It’s that the people who *made* this place worth building for are getting priced out or tired out, and I don’t know who’s left to hold the door for the next wave."
+  }
+ ],
+ "readError": null
+}

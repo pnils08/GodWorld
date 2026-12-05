@@ -1,0 +1,51 @@
+{
+ "popid": "POP-00634",
+ "name": "Dame Reed",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Artist/Muralist",
+  "Neighborhood": "Jack London",
+  "OrginCity": "",
+  "BirthYear": "2008",
+  "ageAt2042": 34,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "2",
+  "ChildrenIds": [
+   "POP-01123"
+  ],
+  "childrenNames": [
+   "Ravi Reed"
+  ],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "SELF_EMPLOYED",
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 11 entries | ? → ? | Dominant:Neighborhood,Compressed,Daily | Archetype:Drifter | Mods:a real fan | AsOf:c116]\nC109 — [Birth] welcomed a new child into their family\nY3C6 — [Neighborhood] caught themselves bragging a little about the neighborhood lately\nY3C6 — [Sports] kept score by hand at the kitchen table the way their father taught them\nY3C6 — [Personal] watched an old man feed pigeons like a ritual and wondered what theirs was\nY3C6 — [Personal] made a night of it for UNDOCKED — chairs in the hallway, someone keeping score on a napkin near the waterfront\nY3C7 — [Neighborhood] ran the numbers on staying put another year\nY3C7 — [Personal] saw someone running for the bus make it, and felt weirdly invested\nY3C7 — [Neighborhood] noticed the new streetlights went in before anyone had to ask\nY3C7 — [Daily] treated the family to takeout on a Friday and called it earned\nY3C7 — [Casino] the window paid — the week changed color\nY3C8 — [Daily-Composure-Up-S] slipped into the back pew at Foothill Baptist Tabernacle just to sit somewhere air-conditioned and quiet\nY3C8 — [PrevEvening-Outabout-Up-S] stood by the bar at a venue doorway, nodding along to the DJ’s set\nY3C8 — [Neighborhood-Composure-Down-S] ran the numbers on staying put another year near a patio by the estuary\nY3C8 — [Civic Perception-Drive-Up-S] argued over dinner about which of the Baylight job postings were worth applying for\nY3C9 — [Neighborhood-Outabout-Up-S] navigated the stroller traffic on College Avenue and silently judged the parking jobs\nY3C10 — [Sports-Win] memorized the starting rotation for the Oaks and tested themselves on the BART ride home\nY3C10 — [Daily-Family-Up-S] helped with math homework they barely understood themselves and faked the confidence perfectly\nY3C10 — [Sports-Fandom-Up-S] taped the A's season schedule inside the hall closet door\nY3C11 — [Neighborhood-Sociability-Up-S] a flyer for a seniors lunch program flutters on a community bulletin board\nY3C11 — [Daily-Integrity-Up-S] showed up to set up the chairs in the fellowship hall because if they didn't do it, no one would\nY3C13 — [Civic Perception-Openness-Down-S] read the flyer about the Fruitvale Transit Hub delays and shook their head at the timeline near the waterfront\nY3C13 — [PrevEvening-Composure-Down-S] stayed cautious after hearing last night felt tense near a ferry-adjacent corner\nY3C13 — [Neighborhood-Outabout-Up-S] overheard a stranger asking the way to a new shop on the block and pointed them right to it\nY3C13 — [Civic Perception-Composure-Down-S] recognized the OARI van idling outside the corner store and knew better than to ask who they were waiting for\nY3C14 — [Neighborhood-Sociability-Up-M] met Lima Fila for coffee at Dockhouse BBQ and lost track of the hour\nY3C14 — [Neighborhood-Sociability-Up-M] had dinner with Ollie Campbell at Dockside Comedy Club"
+ },
+ "page": [
+  {
+   "createdAt": "2026-10-26T22:00:39.484Z",
+   "type": "reflection",
+   "customId": "cp-POP-00634-c113-CONVO",
+   "content": "Ollie! Man, it's good to see you too. Life's been a whirlwind—the new baby's keeping us up at all hours, but honestly, I wouldn't trade it for anything. When I'm not changing diapers, I've been sketching out a mural concept for the waterfront, trying to squeeze in some studio time whenever I can.\nHa, fumes don't even cover it—I'm running on coffee and pure adrenaline. But yeah, holding little Ravi makes it all worth it, even at 3 a.m. And the mural's a beast, but it's a good kind of challenge. Keeps my brain from turning to mush between feedings.\nPlease do—I'll even let you critique my color choices, though I'm warning you, I'll defend them fiercely. And Valentina finding her thing is awesome; you gotta nurture that spark early. I'm already planning on dragging Ravi to every park and gallery I can once he's old enough."
+  },
+  {
+   "createdAt": "2026-10-29T18:20:04.604Z",
+   "type": "reflection",
+   "customId": "cp-POP-00634-c113-PRESS",
+   "content": "Having Ravi has really made me appreciate the neighborhood in a new way. I'm more aware of the people and the vibe around here, especially when I'm out with the stroller. It's made me think about the kind of community we have and how I can contribute to it through my art."
+  },
+  {
+   "createdAt": "2026-10-31T14:15:37.521Z",
+   "type": "reflection",
+   "customId": "cp-POP-00634-c113-PRESS-sat-amalgn",
+   "content": "Having Ravi has really made me appreciate the neighborhood in a new way. I'm more aware of the people and the vibe around here, especially when I'm out with the stroller. It's made me think about the kind of community we have and how I can contribute to it through my art."
+  }
+ ],
+ "readError": null
+}

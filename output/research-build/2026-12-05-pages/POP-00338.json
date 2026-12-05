@@ -1,0 +1,71 @@
+{
+ "popid": "POP-00338",
+ "name": "Coen Cartier",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Transit Operator (AC Transit)",
+  "Neighborhood": "Chinatown",
+  "OrginCity": "",
+  "BirthYear": "1974",
+  "ageAt2042": 68,
+  "Gender": "male",
+  "MaritalStatus": "widowed",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "3",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00013",
+  "employerName": "AC Transit",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 10 entries | ? → ? | Dominant:Civic Perception,Compressed,Holiday | Archetype:Caretaker | Mods:family-minded | AsOf:c116]\nY3C4 — [Micro-Event] drove the whole way home without remembering a single turn near a street mural\nY3C5 — [Civic Perception] counted cranes on the skyline from the bus stop and got a different number than yesterday\nY3C5 — [Neighborhood] dodged the running groups circling the lake and found a quiet bench near the pergola\nY3C5 — [Sports] listened to the ninth inning on the porch radio and let the street hear it too\nY3C6 — [Daily] moved money between two accounts to cover a bill without anyone noticing near Fox Theater frontage\nY3C6 — [Neighborhood] navigated the stroller traffic on College Avenue and silently judged the parking jobs near a bar patio\nY3C6 — [Micro-Event] realized the same seven meals had rotated for a month, and shrugged near a late-night counter\nY3C6 — [Civic Perception] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C7 — [Civic Perception] read the flyer about the Fruitvale Transit Hub delays and shook their head at the timeline\nY3C7 — [Civic Perception] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C7 — [PrevEvening] heard Downtown was packed last night\nY3C8 — [Neighborhood-Outabout-Up-S] stepped over a puddle reflecting the Tribune Tower neon and thought about taking a picture\nY3C9 — [Personal-Drive-Down-S] watched someone repair a fence for an hour and wondered when they last finished anything near a bar patio\nY3C9 — [Neighborhood-Outabout-Up-S] smelled the al pastor roasting from three blocks down International and realized they hadn't eaten all day\nY3C10 — [Personal-Openness-Up-S] re-read an old journal page and didn't recognize the handwriting mood\nY3C11 — [Civic Perception-Openness-Up-S] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence\nY3C11 — [Relocation-Composure-Down-M] moved from Uptown to Chinatown — moving for a better fit between household income and housing costs\nY3C12 — [Sports-Fandom-Up-S] memorized the starting rotation for the Oaks and tested themselves on the BART ride home near the market street\nY3C12 — [Daily-Outabout-Up-S] felt energy from seasonal change\nY3C12 — [Media] Updated to Tier 3 — the city keeps saying the name (3 citations on record)\nC117 — [Health] prioritized their health after a scare\nY3C13 — [Personal-Warmth-Down-S] kept score of every time their brother arrived late to dinner\nY3C13 — [Personal-Composure-Up-S] found a quiet minute at a lantern-lit storefront and the quiet satisfaction of finding a favorite song on the jukebox\nY3C13 — [Undocked-Audience] had a plan for their night in the chair that started with picking through a wreck, since a first salvage counts on the board like anything else\nY3C13 — [Civic Perception-Openness-Down-S] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C14 — [LifeEvent-Promotion-Up-M] A manager at AC Transit said the budget for a senior slot cleared and they are first in line to make the case.\nY3C14 — [Sports-Loss] argued with a stranger about the Oaks bench depth and ended up buying them a beer\nY3C14 — [Lifestyle-Openness-Down-S] read the first paragraph of something that disagreed with them and stopped\nY3C14 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit\nY3C14 — [Daily-Drive-Up-M] stayed after school with Charolette Flores to finish the project due in the morning\nY3C14 — [Neighborhood-Sociability-Up-M] met Charolette Flores for coffee at Telegraph Supper Club and lost track of the hour"
+ },
+ "page": [
+  {
+   "createdAt": "2026-09-07T18:18:32.972Z",
+   "type": "reflection",
+   "customId": "cp-POP-00338-c106-PRESS",
+   "content": "I’ve seen more folks hopping on the buses lately, especially around 12th Street. It’s been busy, but it feels good to know we’re helping people get where they need to go. The team’s been working hard to keep things running smoothly, and it’s paying off."
+  },
+  {
+   "createdAt": "2026-09-14T18:18:31.335Z",
+   "type": "reflection",
+   "customId": "cp-POP-00338-c107-PRESS",
+   "content": "Lately at 12th Street, I've noticed the crowds come and go with what's happening around town. When there's a game or some big vote at City Hall, we get that rush before and after. Other days, especially with the fog rolling in, folks seem to stay put more. It's not just one thing - it's how all these pieces fit together that changes who's waiting at the curb when I pull up."
+  },
+  {
+   "createdAt": "2026-09-28T18:18:40.698Z",
+   "type": "reflection",
+   "customId": "cp-POP-00338-c109-PRESS",
+   "content": "I’ve seen more folks hopping on the buses lately, especially around 12th Street. It’s been busy, but it feels good to know we’re helping people get where they need to go. The team’s been working hard to keep things running smoothly, and it’s paying off."
+  },
+  {
+   "createdAt": "2026-10-19T18:17:03.837Z",
+   "type": "reflection",
+   "customId": "cp-POP-00338-c112-PRESS",
+   "content": "I drive the buses, not the trains, so I can't speak to what's happening on the BART platforms themselves. But I can tell you this: when there's a game or a big event downtown, the crowds at 12th Street come in waves — you get that big push before and after, then it clears out. 19th Street feels different. It's steadier, more constant, because it's not just event folks — it's people going to work, going to school, running errands. So if it's carrying more riders but running late, that makes sense to me. It's a busier, more complicated station, and when everyone's trying to get somewhere at the same time, things just take longer. I see the same thing on my routes when there's construction or a big crowd — you can't rush it, you just have to move people safely."
+  },
+  {
+   "createdAt": "2026-10-26T18:34:50.936Z",
+   "type": "reflection",
+   "customId": "cp-POP-00338-c113-PRESS",
+   "content": "I drive the buses, not the trains, so I can't speak to what's happening on the BART platforms themselves. But I can tell you this: when there's a game or a big event downtown, the crowds at 12th Street come in waves — you get that big push before and after, then it clears out. 19th Street feels different. It's steadier. This past weekend, with the Oaks playing and all the construction around the Baylight vote, 12th was just stop-and-go. The delays stacked up right there at the City Center stop, waiting for folks to squeeze through the barriers. 19th didn't have that same bottleneck — people moved through more predictable.\n\n---\n\nWhen the system runs light on a weekend, the bus feels different — you notice the regulars more. The folks who ride every day, they're still there, but there's no rush. You get a chance to actually say hello, maybe ask how someone's day is going. Riders don't see that part. They just see the bus showing up. But for us, it's the difference between moving a crowd and moving people. And on a quiet day, you see the city itself more — the light on the buildings, the empty sidewalks. It's a slower rhythm, but it's still a rhythm."
+  },
+  {
+   "createdAt": "2026-11-09T19:19:02.711Z",
+   "type": "reflection",
+   "customId": "cp-POP-00338-c115-PRESS-mon-bdacdj",
+   "content": "Wednesday's a normal workday for me, so I can't say I noticed any big jump on my runs. But I did see more folks waiting at 19th than I'd expect on a regular afternoon — that station's been busier lately, and with the council vote and the game downtown, people were moving around more than usual. Most of them got on heading toward the Lake Merritt and downtown stops, not so much out to the edges."
+  },
+  {
+   "createdAt": "2026-11-23T19:15:57.781Z",
+   "type": "reflection",
+   "customId": "cp-POP-00338-c117-PRESS-mon-baphjn",
+   "content": "After the scare, I stopped treating my body like it was somebody else's problem. This week that meant actually taking the doctor's advice and getting my blood pressure checked on my day off — cost me a morning I would've spent helping my daughter move some furniture. And I asked for a later shift start twice so I could walk the ten blocks instead of driving. It's not dramatic, but it's the kind of thing I used to put off. The money part is the co-pay, which is what it is. The time part is the part that stings — but I figure I owe it to my kids to stick around a little longer."
+  }
+ ],
+ "readError": null
+}

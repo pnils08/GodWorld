@@ -1,0 +1,101 @@
+{
+ "popid": "POP-00224",
+ "name": "Dillon Trevor",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Server",
+  "Neighborhood": "Downtown",
+  "OrginCity": "",
+  "BirthYear": "1985",
+  "ageAt2042": 57,
+  "Gender": "male",
+  "MaritalStatus": "divorced",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "3",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "UNTRACKED",
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 14 entries | ? → ? | Dominant:Neighborhood,Faith,Sports | Archetype:Connector | Mods:driven,magnetic,steady,devoted to family,often out,a real fan | AsOf:c115]\nY3C5 — [Personal] couldn't shake a strange dream through the morning coffee\nY3C5 — [Sports] argued with a stranger about the Oaks bullpen depth and ended up buying them a beer\nY3C5 — [Daily] felt a quiet tradeoff settle into place\nY3C6 — [Daily] got roped into helping Vikram Verma haul something heavy up a flight of stairs\nY3C6 — [Media] caught the recap of last night's game at the counter and stayed for the second retelling\nY3C6 — [Neighborhood] argued about the best tamale cart on International Boulevard and refused to back down\nY3C6 — [Civic Perception] recognized the OARI van idling outside the corner store and knew better than to ask who they were waiting for\nY3C7 — [Education] participated in community learning initiatives\nY3C7 — [Work] had a work moment: a table with unusual energy\nY3C7 — [Civic Perception] someone tapes a flyer for the transit hub meeting to a lamppost\nY3C7 — [Civic Perception] heard someone at the cafe complain about the Baylight District noise and bit their tongue\nY3C8 — [Sports-Win] argued the team's case at work and won\nY3C8 — [Maneuver-Climb] playing to climb — a place of their own first\nY3C9 — [Neighborhood-Outabout-Up-S] passed through the civic center area\nY3C9 — [Sports-Win] wore the cap all week\nY3C9 — [Undocked-Audience] practiced what they would say if the draw ever landed on them\nY3C10 — [Sports-Win] wore the cap all week\nY3C11 — [PrevEvening-Outabout-Up-S] heard Downtown was lively last night\nY3C11 — [Sports-Win] checked the scores twice a day all week, happy every time\nY3C11 — [Personal-Drive-Down-S] realized the week had passed without a single thing worth retelling near a public office lobby\nY3C12 — [Friction] heard the rent talk on the block turn sharp\nY3C12 — [Work] split a check six ways in her head faster than the register could\nY3C12 — [Sports-Fandom-Up-S] a group of fans huddle under an awning debating last night's game, their voices rising above the sound of rain hitting the pavement\nY3C13 — [Sports-Win] checked the scores twice a day all week, happy every time\nY3C13 — [Maneuver-Climb] playing to climb — the house first\nY3C13 — [Faith-Warmth-Up-S] stopped by a community program run out of Telegraph Presbyterian Fellowship\nY3C13 — [Daily-Warmth-Down-S] let a relative's long story run out without asking one question back\nY3C14 — [Sports-Loss] turned the game off early and stewed about it\nY3C14 — [Daily-Family-Down-S] left their kid's drawing face down on the counter without a word"
+ },
+ "page": [
+  {
+   "createdAt": "2026-07-23T00:51:03.851Z",
+   "type": "reflection",
+   "customId": "cp-POP-00224-c103-evening",
+   "content": "Honestly, it’s the damn neighbor’s dog. That little yappy thing barks nonstop every evening, just as I’m trying to relax. It’s not even the noise—it’s the predictability of it, like clockwork. I know it’s petty, and it’s just a dog doing dog things, but tonight it’s grating on me more than usual. Maybe I’m just worn thin from this week—feeling off, the bug still lingering, and everything else feeling heavier than it should."
+  },
+  {
+   "createdAt": "2026-08-04T05:33:06.194Z",
+   "type": "reflection",
+   "customId": "cp-POP-00224-c102-PRESS",
+   "content": "Look, I'm not some expert on crime stats, but I'll tell you what I know. Last week, I was walking back from SpeedyBurger after my shift when some kid—couldn't have been older than nineteen—comes barreling around the corner with a cop right behind him. Knocked my dinner right out of my hands. Officer stopped long enough to make sure I wasn't hurt, even offered to replace my burger. That's more consideration than I expected, honestly.  \n\nNow, is Downtown safer? Hard to say. I've lived here thirty years—seen it worse, seen it better. These days? I don't feel like I'm taking my life in my hands walking home, but I still keep my head up. Cops are more visible lately, sure, but half the time they're just parked by the civic center scrolling on their phones.  \n\nThe Tribune can crunch their numbers all day, but ask the folks at The 44th Table, the servers, the bartenders—they'll tell you the real vibe. Things don't feel *worse*, but \"safer\"? That's a stretch. And that damn dog next door"
+  },
+  {
+   "createdAt": "2026-08-13T23:16:48.596Z",
+   "type": "reflection",
+   "customId": "cp-POP-00224-c103-PRESS",
+   "content": "I'm not sure what to make of this Pablo Almanzar guy throwing a no-hitter, it feels like something's off, like we're all just supposed to be excited without questioning it. I think the Tribune should ask what's behind all the hype, what's really going on here.\n\n---\n\nI'm not sure what to make of this Pablo Almanzar guy throwing a no-hitter, it feels like something's off, like it's too good to be true. I think the Tribune should ask if this is really a sign of things to come for our team or just a one-time thing.\n\n---\n\nA no-hitter in a debut? That’s wild. The Tribune should ask how the A’s scouting team found him—seems like they struck gold.\n\n---\n\nI'm not sure what to make of this no-hitter by Pablo Almanzar, it feels like something's off, and I think the Tribune should ask if this is really what we need right now, something that's just going to distract us from what's really going on in our city.\n\n---\n\nMan, a no-hitter in a debut? That's wild—but the A's being 124-34 feels even wilder. Tribune should ask how a team that dominant even has room for debut pitchers.\n\n---\n\nI feel like the A's player-feature trend is getting a bit too much attention, it's like everyone's forgetting about the team as a whole. I think the Tribune should ask what's behind this focus on individual players, is it just a way to fill columns or is there something more to it?"
+  },
+  {
+   "createdAt": "2026-08-28T18:21:37.604Z",
+   "type": "reflection",
+   "customId": "cp-POP-00224-c104-PRESS",
+   "content": "I've seen the city come alive when Merkin Jumper performs, it's like the whole neighborhood is buzzing with energy. As a server, I feel the impact on our local businesses, and it's great to see people out and about, enjoying themselves."
+  },
+  {
+   "createdAt": "2026-08-30T22:00:48.582Z",
+   "type": "reflection",
+   "customId": "cp-POP-00224-c104-INTERVIEW",
+   "content": "\"Honestly, it wasn’t something I planned—it just happened over time. I’ve been here serving folks at the diner for decades, and I guess being around, knowing people’s names, their stories, you just become part of the fabric of the place. Downtown’s my home, and I think folks feel that.\"\n\"The resilience, no question. Buildings come down, new ones go up, but the heart of this place? That never changes. We look out for each other here—whether it’s helping a neighbor after a tough night or just remembering how someone takes their coffee. That’s the Oakland I know.\""
+  },
+  {
+   "createdAt": "2026-08-31T18:16:06.608Z",
+   "type": "reflection",
+   "customId": "cp-POP-00224-c105-PRESS",
+   "content": "You know, working downtown, you hear things—folks talking about Drew Lemon's situation made me realize how we all adjust quietly when seasons change, keeping an eye out for each other without making a fuss.\n\n---\n\nI've noticed that people around Downtown are talking more about the city's issues and opinions since the episode, it feels like everyone's got something to say and it's hard to avoid the conversations."
+  },
+  {
+   "createdAt": "2026-09-03T02:30:31.573Z",
+   "type": "reflection",
+   "customId": "cp-POP-00224-c105-night",
+   "content": "Honestly, I think I’ve been leaning into being the steady one because it’s easier than admitting I’m tired. Not just physically tired, but emotionally—like I’ve been carrying something heavy for too long without putting it down. The kids are grown, the divorce feels like a shadow I can’t shake, and sometimes I wonder if I’m still relevant to anyone outside the diner. I keep showing up because it’s what I know, but lately, I’ve been questioning if it’s enough. Maybe I’m just afraid of what happens if I stop."
+  },
+  {
+   "createdAt": "2026-09-08T18:17:13.891Z",
+   "type": "reflection",
+   "customId": "cp-POP-00224-c106-PRESS",
+   "content": "Look, I see Vanessa out here every day doing her best—hell, she's the only one we got—but downtown's got more action than she can handle alone. Folks notice when things don't get solved, and it wears on everybody.\n\n---\n\nI've felt a shift in the city's mood since Merkin Jumper's episode, it's like people are waiting to see what's next, and as someone who's out in the neighborhood a lot for work, I can sense the uncertainty."
+  },
+  {
+   "createdAt": "2026-09-15T21:59:06.613Z",
+   "type": "reflection",
+   "customId": "cp-POP-00224-c107-PRESS",
+   "content": "Downtown's always buzzing, always something happening—cops show up quick but don't seem to solve much. Meanwhile, my cousin in East Oakland says they're waiting forever just to get someone to show when things go wrong.\n\n---\n\nI've heard The Oaks are looking strong for the upcoming season, and I'm excited to see how they do. As someone who lives and works in Downtown, I feel like the whole neighborhood is buzzing with energy whenever they play.\n\n---\n\nTo be honest, I haven't really thought about the Lake Merritt Mindfulness Sangha much, but I do know that having places like that around can be a good thing for the community. It's nice to see people coming together and supporting each other, you know?\n\n---\n\nI can feel the energy around Downtown, people are really hyped about The Oaks' upcoming season. As someone who's always out in the neighborhood, I've seen how excited the fans are, and it's infectious. I'm looking forward to seeing what the season brings."
+  },
+  {
+   "createdAt": "2026-09-21T18:20:44.540Z",
+   "type": "reflection",
+   "customId": "cp-POP-00224-c108-PRESS",
+   "content": "I've noticed the city's social dynamics have been a bit tense lately, and I think Soo Loo's episode has added to that tension, but as someone who's always out in the neighborhood, I'm trying to stay positive and focus on the good things that bring us together.\n\n---\n\nI feel like the city's dynamics are always shifting, and as someone who's out in the neighborhood a lot for work, I've gotten used to adapting to the energy of the streets. I think that's just part of living in Downtown, you know, it's a vibrant area and there's always something going on."
+  },
+  {
+   "createdAt": "2026-10-19T17:30:27.426Z",
+   "type": "reflection",
+   "customId": "cp-POP-00224-c112-midday",
+   "content": "You know what I noticed? That old stoop on 14th, the one outside the shuttered tailor shop — the paint’s worn down in this perfect little groove, right where somebody’s been sitting for years, waiting. Nobody looks at that. They just see a cracked step. But I see a hundred stories in that dip, folks eating lunch, tying shoes, catching their breath before walking into the day. It’s the kind of thing you only catch when you're between shifts, hands full of bus bins, and you finally stop rushing for a second. That groove's been there longer than I've been in this neighborhood, and it'll be there after I'm gone. Makes me feel small, but in a good way."
+  },
+  {
+   "createdAt": "2026-11-16T19:18:27.887Z",
+   "type": "reflection",
+   "customId": "cp-POP-00224-c116-PRESS-mon-abdjng",
+   "content": "I've seen the neighborhood change a lot lately. Rents are going up, and it's getting harder to make ends meet. I'm not sure how much longer I can stay here, but I love the energy of Downtown. The A's games are always a highlight, and it's great to see fans gathering to talk about the game, even on rainy nights."
+  }
+ ],
+ "readError": null
+}

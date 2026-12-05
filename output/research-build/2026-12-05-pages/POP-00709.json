@@ -1,0 +1,39 @@
+{
+ "popid": "POP-00709",
+ "name": "Jessica Brooks",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Herbalist",
+  "Neighborhood": "Jack London",
+  "OrginCity": "",
+  "BirthYear": "1993",
+  "ageAt2042": 49,
+  "Gender": "female",
+  "MaritalStatus": "widowed",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "1",
+  "ChildrenIds": [
+   "POP-00990"
+  ],
+  "childrenNames": [
+   "Camila Brooks"
+  ],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00015",
+  "employerName": "Oakland Hospital",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 4 entries | 2026-06-20 23:35 → 2026-06-20 23:35 | Dominant:Daily,Neighborhood,Lifestyle | Archetype:Drifter | AsOf:c116]\nY2C50 — [PrevEvening] heard about First Friday arts district dining - gallery crowd trending at local restaurants\nY2C51 — [Sports] taped the A's season schedule inside the hall closet door\nY2C52 — [Home] bought the place in Temescal — keys in hand, rent checks done\nY3C2 — [Daily] put on their good suit for the Sunday service because some traditions still matter\nY3C3 — [Sports] felt the tense momentum of elimination games\nY3C3 — [Neighborhood] stepped over a puddle reflecting the Tribune Tower neon and thought about taking a picture near a Temescal cafe\nY3C3 — [Sports] stopped to watch the game replay on the bar tv, leaning against the counter\nY3C3 — [Background] reorganized a closet and found something thought lost\nY3C4 — [Personal] kept a small promise to themselves nobody else knew about near a late-night counter\nY3C4 — [Daily] moved cautiously due to fog\nY3C6 — [Neighborhood] heard the freight trains clanking near the Port and timed their breathing to the rhythm\nY3C7 — [Neighborhood] caught themselves bragging a little about the neighborhood lately near a ferry-adjacent corner\nY3C7 — [Background] rearranged the front room and kept walking in to look at it\nY3C7 — [Neighborhood] noticed the new streetlights went in before anyone had to ask\nY3C7 — [PrevEvening] the holiday market at Jack London Square is bustling, the scent of roasted chestnuts mingling with the sound of carolers\nY3C8 — [Neighborhood-Sociability-Up-S] a flyer for a seniors lunch program flutters on a community bulletin board\nY3C9 — [Work] measured out a tincture drop by drop against the afternoon light\nY3C11 — [Daily-Family-Up-S] leftovers night turned into everyone cooking their one specialty at once\nY3C11 — [Personal-Drive-Down-S] watched someone repair a fence for an hour and wondered when they last finished anything\nY3C11 — [Lifestyle-Openness-Up-S] looked up how something works and came away more amazed, not less\nY3C13 — [Neighborhood-Outabout-Up-S] enjoyed the district's evening atmosphere\nY3C13 — [Neighborhood-Sociability-Down-S] nodded at a neighbor's hello and kept walking so it couldn't become a conversation\nY3C13 — [Neighborhood-Outabout-Up-S] caught themselves bragging a little about the neighborhood lately near a bar patio\nY3C13 — [Work-Composure-Up-S] measured out a tincture drop by drop against the afternoon light\nY3C13 — [Home-Composure-Up-S] ten weeks in Jack London — the move worked\nY3C14 — [Civic Perception-Openness-Down-S] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C14 — [Lifestyle-Openness-Up-S] listened to a style of music they'd always skipped, twice\nY3C14 — [Neighborhood-Outabout-Up-S] overheard a stranger asking the way to a new shop on the block and pointed them right to it\nY3C14 — [Daily-Family-Up-M] sat through the school assembly beside Camila Brooks and clapped at the wrong moment\nY3C14 — [Neighborhood-Warmth-Up-M] split a plate with Sonia Parikh at Dockhouse BBQ and argued over the bill"
+ },
+ "page": [
+  {
+   "createdAt": "2026-11-13T23:00:37.487Z",
+   "type": "reflection",
+   "customId": "cp-POP-00709-c115-CONVO-fri",
+   "content": "Sonia! It's so good to hear your voice. I've been keeping busy—the shop's been steady, and Camila's doing well. I actually spent this morning just watching someone fix a fence down the street, which sounds boring but was strangely peaceful.\nThat's the best kind of friendship, the kind that sneaks up on you while you're doing something useful. I feel like this neighborhood has a way of pulling people together, even when it's just over a can of paint or a sagging fence. Camila's been asking about you, by the way—says she misses your stories.\nThat sounds perfect, I'll make sure we do that. I swear that kid's got a radar for when I'm planning something fun, but she deserves a good afternoon out. And I bet that coat's got a better story than half the things in my shop at this point."
+  }
+ ],
+ "readError": null
+}

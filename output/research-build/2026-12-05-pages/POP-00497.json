@@ -1,0 +1,35 @@
+{
+ "popid": "POP-00497",
+ "name": "Abraham Wright",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Tea House Owner",
+  "Neighborhood": "Chinatown",
+  "OrginCity": "",
+  "BirthYear": "1987",
+  "ageAt2042": 55,
+  "Gender": "male",
+  "MaritalStatus": "divorced",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "3",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "SELF_EMPLOYED",
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 14 entries | ? → ? | Dominant:Neighborhood,Personal,Daily | Archetype:Drifter | AsOf:c116]\nY3C5 — [Civic Perception] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C6 — [Daily] slipped into the back pew at Foothill Baptist Tabernacle just to sit somewhere air-conditioned and quiet\nY3C6 — [Personal] caught themselves narrating the day as if telling it to someone gone near a small bakery line\nY3C6 — [Daily] cooked an old family recipe from memory, mostly getting it right\nY3C6 — [Neighborhood] heard the steady thump of a bassline from three cars down at the stoplight and nodded along\nY3C7 — [Daily] one of the kids asked a question at dinner that stopped the room\nY3C7 — [Sports] argued the bullpen order at the barbershop like it was city policy\nY3C8 — [Background-Sociability-Up-S] lent a neighbor a tool and got a story back with it\nY3C8 — [Personal-Composure-Up-S] found a quiet minute at a herb shop and felt the season starting to turn\nY3C8 — [Background-Composure-Up-S] had a quiet moment at home\nY3C9 — [Sports-Fandom-Up-S] framed an old ticket stub that had finally earned its frame near a bakery line\nY3C9 — [Neighborhood-Outabout-Up-S] overheard a stranger asking the way to a new shop on the block and pointed them right to it\nY3C9 — [PrevEvening-Outabout-Up-S] ran into neighbors at Chinatown Winter Lights\nY3C10 — [Daily-Family-Up-S] one of the kids asked a question at dinner that stopped the room\nY3C10 — [PrevEvening-Sociability-Up-S] heard Jack London was packed last night\nY3C10 — [PrevEvening-Outabout-Up-S] the bartender wipes down the counter between rounds of A's highlights\nY3C11 — [Civic Perception-Openness-Up-S] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence\nY3C12 — [Personal-Drive-Down-S] realized the week had passed without a single thing worth retelling\nY3C12 — [Civic Perception-Composure-Up-S] saw an Oakland Alternative Response Initiative team de-escalate a situation quietly on the corner\nY3C12 — [ConnectionWithdrawn] had not really talked to Omar Farah in a while\nY3C13 — [Personal-Openness-Up-S] watched an old man feed pigeons like a ritual and wondered what theirs was\nY3C13 — [Daily-Outabout-Up-S] felt energy from seasonal change\nY3C13 — [Civic Perception-Composure-Up-S] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C13 — [Civic Perception-Sociability-Up-S] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C13 — [ConnectionWithdrawn] had not really talked to Sadie Williams in a while\nY3C14 — [Lifestyle-Openness-Down-S] ordered the usual without looking at the board and felt nothing about it"
+ },
+ "page": [
+  {
+   "createdAt": "2026-11-06T13:30:34.133Z",
+   "type": "reflection",
+   "customId": "cp-POP-00497-c114-morning-fri",
+   "content": "The register drawer’s been sticking again. Third time this week. I keep meaning to oil it, but it’s one of those little things you put off until it bites you during the morning rush. It doesn’t really matter — a tap on the side and it slides fine. But I notice it every time, and that little hitch feels heavier than it should these days. Maybe I’m just tired. The kids were over Sunday, and the youngest kept asking why I live so far from their mom’s place. I didn’t have a good answer. That sticks longer than a sticky drawer."
+  }
+ ],
+ "readError": null
+}

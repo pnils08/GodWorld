@@ -1,0 +1,39 @@
+{
+ "popid": "POP-00716",
+ "name": "Omarion Farah",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Cab Driver",
+  "Neighborhood": "Chinatown",
+  "OrginCity": "Oakland",
+  "BirthYear": "1995",
+  "ageAt2042": 47,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "1",
+  "ChildrenIds": [
+   "POP-00986"
+  ],
+  "childrenNames": [
+   "Omar Farah"
+  ],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "SELF_EMPLOYED",
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 13 entries | ? → ? | Dominant:Personal,Lifestyle,Compressed | Archetype:Drifter | AsOf:c117]\nY3C5 — [Neighborhood] dodged the running groups circling the lake and found a quiet bench near the pergola near a lantern-lit storefront\nY3C6 — [Sports] checked the Civis Systems Field livestream just to see if the grass had been laid down yet\nY3C6 — [Neighborhood] walked through the alleyways behind Telegraph to avoid the weekend crowd\nY3C6 — [Daily] cooked an old family recipe from memory, mostly getting it right\nY3C7 — [Neighborhood] noticed generations mixing outside the shops\nY3C7 — [Neighborhood] held the door and got a whole conversation for it\nY3C7 — [PrevEvening] the bartender wipes down the counter between rounds of A's highlights\nY3C8 — [Media] disagreed with a Tribune column out loud to an empty kitchen\nY3C9 — [Neighborhood-Outabout-Up-S] noticed families filling the market street\nY3C10 — [Neighborhood-Outabout-Up-S] noticed the blend of old and new storefronts\nY3C10 — [Civic Perception-Drive-Up-S] argued over dinner about which of the Baylight job postings were worth applying for\nY3C10 — [Civic Perception-Openness-Up-S] counted cranes on the skyline from the bus stop and got a different number than yesterday\nY3C11 — [Civic Perception-Openness-Up-S] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence\nY3C11 — [Daily-Integrity-Up-S] showed up to set up the chairs in the fellowship hall because if they didn't do it, no one would\nY3C12 — [Media] read the Tribune's front page twice — once for the news, once to see who was in it\nY3C12 — [Lifestyle-Openness-Up-S] walked a different street home just to see it near the market street\nY3C12 — [Daily-Family-Up-S] spent the evening sorting a box of things that used to be someone's\nY3C13 — [Personal-Warmth-Up-S] heard a kid explain something to a parent with total authority and grinned\nY3C13 — [Daily-Family-Down-S] agreed their spouse was right only to end the conversation faster\nY3C13 — [Personal-Warmth-Up-S] saw someone running for the bus make it, and felt weirdly invested\nY3C14 — [FirstFriday-Openness-Up-S] soaked in the creative energy\nY3C14 — [Daily-Fandom-Up-M] took Amanda Hall to the game and explained the infield fly rule twice"
+ },
+ "page": [
+  {
+   "createdAt": "2026-10-26T18:34:02.547Z",
+   "type": "reflection",
+   "customId": "cp-POP-00716-c113-PRESS",
+   "content": "I drive through Chinatown every day, and I see folks out on the streets, families filling the market street, generations mixing outside the shops. But this cycle, it's different—there's a heaviness. I've seen more people coughing, more folks looking tired, and I know the numbers are high here. The thing is, when someone gets really sick, you don't see them on the street anymore. They disappear into a hospital somewhere, and the block just carries on. I've had passengers who are sick, and they talk about not wanting to go to the hospital because they don't know anyone there. It's like the care trail ends at the curb, and the rest is a mystery. I can't say I've seen a specific person from Chinatown in the hospital records, but I've seen the worry on people's faces. That's what I carry with me.\n\n---\n\nPeople talk in the cab, but not about hospitals much. They're more worried about who's going to cover a shift or pick up the kids. I see folks staying home, taking care of each other. The ones I hear about going to the hospital are the ones who really can't avoid it. It's a lot of home care, a lot of family stepping in."
+  }
+ ],
+ "readError": null
+}

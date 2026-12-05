@@ -1,0 +1,47 @@
+{
+ "popid": "POP-00545",
+ "name": "Rowan Pierce",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Freelance Writer",
+  "Neighborhood": "Piedmont Ave",
+  "OrginCity": "",
+  "BirthYear": "2006",
+  "ageAt2042": 36,
+  "Gender": "male",
+  "MaritalStatus": "divorced",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "SELF_EMPLOYED",
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 12 entries | ? → ? | Dominant:Personal,Daily,Neighborhood | Archetype:Drifter | AsOf:c116]\nY3C3 — [Reputation] watched UNDOCKED like someone who already knew what a camera does to a week\nY3C3 — [Civic Perception] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C4 — [Neighborhood] enjoyed the boutique charm\nY3C4 — [Personal] re-read an old journal page and didn't recognize the handwriting mood\nY3C4 — [Neighborhood] heard the steady thump of a bassline from three cars down at the stoplight and nodded along\nY3C5 — [Sports] followed postseason updates closely\nY3C5 — [Daily] spent the evening sorting a box of things that used to be someone's\nY3C6 — [Civic Perception] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C7 — [PrevEvening] joined the crowd at Piedmont Ave Winter Walk last night\nY3C8 — [Civic Perception-Composure-Up-S] braced for the sound of pile drivers and realized they had already started tuning it out\nY3C8 — [Background-Sociability-Up-S] lent a neighbor a tool and got a story back with it\nY3C9 — [Daily-Family-Up-S] wrote half a letter to family, then decided to call instead\nY3C9 — [Neighborhood-Composure-Up-S] heard the freight trains clanking near the Port and timed their breathing to the rhythm\nY3C10 — [Lifestyle-Openness-Up-S] read about something unfamiliar and kept pulling the thread\nY3C10 — [Neighborhood-Composure-Down-S] noticed a familiar face missing from the morning routine\nY3C11 — [Sports-Fandom-Up-S] the crack of a bat echoes from a nearby screen, drawing a small crowd of pedestrians to pause\nY3C12 — [Civic Perception-Composure-Up-S] braced for the sound of pile drivers and realized they had already started tuning it out near a bench on the hospital grounds\nY3C12 — [Civic Perception-Openness-Down-S] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C12 — [Media] disagreed with a Tribune column out loud to an empty kitchen\nY3C12 — [Neighborhood-Sociability-Up-S] a flyer for a seniors lunch program flutters on a community bulletin board\nY3C13 — [Neighborhood-Outabout-Up-S] enjoyed the boutique charm\nY3C13 — [Background-Outabout-Down-S] pulled the blanket higher instead of answering the front door\nY3C13 — [Undocked-Audience] explained to the table that the board counts what the galaxy itself writes down — a first jump, ten systems seen, fuel handed to another captain — and credits only break a tie\nY3C13 — [Daily-Family-Down-S] left a cousin's birthday card unsigned on the counter past the day\nY3C14 — [Micro-Event-Composure-Down-S] answered 'how's it going' the exact same way for the fifth time this week\nY3C14 — [Personal-Warmth-Down-S] called a neighbor's story boring halfway through the telling\nY3C14 — [Sports-Fandom-Up-S] bought a new A's jersey and the quiet satisfaction of finding a favorite song on the jukebox"
+ },
+ "page": [
+  {
+   "createdAt": "2026-10-23T18:17:07.794Z",
+   "type": "reflection",
+   "customId": "cp-POP-00545-c112-PRESS",
+   "content": "To be honest, I don't really know Lena Cross or follow her work closely. I see the Oakland Alternative Response Initiative getting a lot of attention around here, and I lent a tool to a neighbor recently, but Lena Cross isn't someone I've noticed around Piedmont Ave lately. I'm not sure how I feel about her fading fame because I'm not really aware of her current status."
+  },
+  {
+   "createdAt": "2026-11-06T19:17:07.879Z",
+   "type": "reflection",
+   "customId": "cp-POP-00545-c114-PRESS-fri-pjcgcd",
+   "content": "To be honest, I don't really know Lena Cross or follow her work closely. I'm not sure how I feel about her fading fame."
+  },
+  {
+   "createdAt": "2026-11-13T19:18:59.924Z",
+   "type": "reflection",
+   "customId": "cp-POP-00545-c115-PRESS-fri-lganka",
+   "content": "I've noticed that West Oakland is getting a lot more attention lately. I see more people around, and it feels like there's a buzz about the area. As someone living in Piedmont Ave, I'm a bit removed from West Oakland, but I can sense the energy. I've heard that the cultural scene in Oakland is really vibrant, and I'm guessing West Oakland is a big part of that. I'm not really sure how it's all connected, but it feels like something is happening."
+  }
+ ],
+ "readError": null
+}

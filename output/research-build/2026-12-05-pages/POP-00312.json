@@ -1,0 +1,47 @@
+{
+ "popid": "POP-00312",
+ "name": "Wiu Wiu",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "High School Science Teacher",
+  "Neighborhood": "Rockridge",
+  "OrginCity": "",
+  "BirthYear": "1972",
+  "ageAt2042": 70,
+  "Gender": "male",
+  "MaritalStatus": "widowed",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00016",
+  "employerName": "Oakland City Schools",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 13 entries | ? → ? | Dominant:Daily,Neighborhood,Maneuver-Climb | Archetype:Anchor | Mods:driven,outgoing,curious,steady,devoted to family | AsOf:c115]\nY3C4 — [PrevEvening] heard folks still talking about last night's The Oaks are a full go for opening night , starting 5 announced. | A's take game 1 vs Yankees, A's 5 vs Yankees 4 | A's take game 3 vs Yankees, A's 8 vs Yankees 4 | A's close out the ALDS in NY , As 4 vs Yankees 0\nY3C4 — [Reputation] spent the walk home insisting the DA should have sold instead of holding\nY3C4 — [Lifestyle] listened to a style of music they'd always skipped, twice\nY3C4 — [PrevEvening] still feeling the energy from last night's city buzz\nY3C5 — [Neighborhood] grabbed something from College Avenue\nY3C5 — [PrevEvening] adjusted today's plans after last night's gridlock\nY3C6 — [Neighborhood] saw someone familiar at a bookstore corner, exchanged a few words\nY3C6 — [PrevEvening] heard about Temescal Street Vendors Block over in Temescal last night\nY3C7 — [Personal] watched someone repair a fence for an hour and wondered when they last finished anything near a bookstore corner\nY3C7 — [Neighborhood] browsed Rockridge's shops briefly\nY3C8 — [Neighborhood-Outabout-Up-S] stepped over a puddle reflecting the Tribune Tower neon and thought about taking a picture\nY3C8 — [Personal-Sociability-Up-S] caught a stranger humming their song and felt briefly, wrongly, known\nY3C9 — [Neighborhood-Outabout-Up-S] stepped over a puddle reflecting the Tribune Tower neon and thought about taking a picture\nY3C9 — [Civic Perception-Openness-Up-S] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence near a tidy sidewalk stretch\nY3C9 — [Lifestyle-Openness-Up-S] listened to a style of music they'd always skipped, twice\nY3C10 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit\nY3C10 — [FirstFriday-Sociability-Up-S] wandered through open studios\nY3C11 — [Daily-Integrity-Up-S] showed up to set up the chairs in the fellowship hall because if they didn't do it, no one would\nY3C11 — [Lifestyle-Openness-Up-S] tried a new recipe that mostly worked near a bookstore corner\nY3C11 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit\nY3C12 — [Background-Composure-Up-S] had a quiet moment at home\nY3C13 — [Personal-Composure-Up-S] felt quietly proud of how they handled something small\nY3C13 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit\nY3C13 — [PrevEvening-Outabout-Up-S] ran into neighbors at The Kelley Family Block Party\nY3C13 — [Personal-Warmth-Down-S] heard a friend's good news and found the flaw in it out loud\nY3C14 — [Daily-Composure-Up-S] picked the nicer cut of meat without checking the second price tag\nY3C14 — [Personal-Warmth-Down-S] smiled when an old friend got the date of their meetup wrong\nY3C14 — [FirstFriday-Sociability-Up-S] soaked in the community arts scene"
+ },
+ "page": [
+  {
+   "createdAt": "2026-07-19T02:30:15.168Z",
+   "type": "reflection",
+   "customId": "cp-POP-00312-c101-night",
+   "content": "If I’m honest, beneath all this drive and steadiness, there’s a quiet ache. Losing my husband left a hole I’ve tried to fill with purpose—teaching, connecting, staying busy. But sometimes, in these late hours, the stillness feels heavy, like I’m carrying more than I let on. I tell myself I’m strong for my family, for my students, but I wonder if I’m also running from the silence. Maybe I’m afraid that if I stop moving, I’ll feel how much I miss him all over again."
+  },
+  {
+   "createdAt": "2026-08-09T02:30:15.463Z",
+   "type": "reflection",
+   "customId": "cp-POP-00312-c102-night",
+   "content": "That damn hummingbird at the feeder this afternoon—hovered right in front of me like it was waiting for something. Felt like Jim used to, standing in the doorway with his keys jingling, asking if I needed anything from the store. Stupid, how something so small can knock the wind out of you. I shooed it away. Then felt guilty before the damn thing even left the yard."
+  },
+  {
+   "createdAt": "2026-09-22T02:30:25.396Z",
+   "type": "reflection",
+   "customId": "cp-POP-00312-c108-night",
+   "content": "I walk the stretch of College Avenue between Alcatraz and Broadway, even if just in my head tonight. Streetlights pooling on pavement, that one bench outside Arizmendi where Jim and I used to split a sourdough roll after parent-teacher nights. The warm yeast smell still hangs there if you time it right. My fingers curl around phantom crumbs, cold metal against my thighs. This is where the city hum stays low enough to hear myself think."
+  }
+ ],
+ "readError": null
+}

@@ -1,0 +1,39 @@
+{
+ "popid": "POP-00991",
+ "name": "Tariq Mitchell",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Line Cook",
+  "Neighborhood": "Uptown",
+  "OrginCity": "",
+  "BirthYear": "2024",
+  "ageAt2042": 18,
+  "Gender": "male",
+  "MaritalStatus": "single",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [
+   "POP-00708"
+  ],
+  "parentNames": [
+   "Dyami Mitchell"
+  ],
+  "EmployerBizId": "BIZ-00068",
+  "employerName": "Marigold Cafe",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 11 entries | ? → ? | Dominant:Neighborhood,Strain,Civic Perception | Archetype:Drifter | AsOf:c116]\nY3C6 — [Daily] closed their eyes during the choir solo and actually felt the tension leave their shoulders\nY3C6 — [Neighborhood] attended a small local gathering and stayed later than planned\nY3C6 — [Personal] found a quiet minute at a gallery opening and counted what was going right for once\nY3C6 — [Strain] the card statement was the first thing read and the last thing forgotten\nY3C7 — [LifeEvent-Promotion-Down-S] A manager at Marigold Cafe asked them to redo work that had already been approved.\nY3C7 — [Neighborhood] stepped over a puddle reflecting the Tribune Tower neon and thought about taking a picture\nY3C7 — [Neighborhood] grabbed coffee from the cart outside Kaiser Permanente Oakland before the morning rush hit\nY3C7 — [Holiday] felt the romantic atmosphere\nY3C7 — [Personal] wondered if a decision from years back had been the right one\nY3C7 — [Strain] paid the minimum and looked away\nY3C8 — [Cultural] put a first show up in a campus hallway and stood near it all afternoon\nY3C8 — [Daily-Warmth-Up-S] organized the clothing drive donations and recognized a coat they had donated two years ago\nY3C8 — [Personal-Composure-Up-S] felt quietly proud of how they handled something small\nY3C8 — [Strain] borrowed against next month to close this one\nY3C9 — [BoundaryKept] returned extra change a cashier handed over by mistake\nY3C10 — [LifeEvent-Promotion-Up-S] A supervisor at Marigold Cafe asked what they want next, and seemed to mean it.\nY3C11 — [Undocked-Audience] argued whether a daycare director belongs in a cockpit at all and lost the argument to the belt haul\nY3C11 — [Civic Perception-Openness-Down-S] read the flyer about the Fruitvale Transit Hub delays and shook their head at the timeline\nY3C12 — [Background-Composure-Up-S] stepped outside briefly; peaceful moment\nY3C12 — [Career] had a routine period at work with no major changes\nY3C13 — [Neighborhood-Outabout-Up-S] noticed the creative scene near the Fox\nY3C13 — [Neighborhood-Outabout-Up-S] felt a lift at Art Walk Cafe after the win\nY3C13 — [Neighborhood-Composure-Down-S] ran the numbers on staying put another year near a gallery opening\nY3C13 — [Civic Perception-Composure-Up-S] saw an Oakland Alternative Response Initiative team de-escalate a situation quietly on the corner\nY3C14 — [Daily-Family-Up-M] sat through the school assembly beside Dyami Mitchell and clapped at the wrong moment\nY3C14 — [Civic Perception-Composure-Up-S] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C14 — [Personal-Composure-Up-S] found a quiet minute at Telegraph Supper Club and counted what was going right for once\nY3C14 — [Civic Perception-Warmth-Up-S] helped a neighbor navigate the West Oakland Stabilization Fund portal because the interface was confusing"
+ },
+ "page": [
+  {
+   "createdAt": "2026-11-29T13:30:24.457Z",
+   "type": "reflection",
+   "customId": "cp-POP-00991-c117-morning-sun",
+   "content": "Honestly? Elliott and I ain't tight like that. We move in the same circles—he's City Council, I'm just a line cook who happens to live in his district. But we've talked a few times, mostly at neighborhood stuff, gallery openings, that kind of thing. He knows my name, remembers my order at the diner, which is more than most politicians do.\n\nTruth is, I respect him. He's one of the few who actually walks through Uptown, not just rolls through in a car. And he's been pushing for more funding for the creative scene, which I mess with. But I ain't naive—he's got his agenda, I got mine. We're not friends, we're just two people who see each other around. I wouldn't call him for help, and I doubt he'd call me unless he wanted a vote. That's just how it is."
+  }
+ ],
+ "readError": null
+}

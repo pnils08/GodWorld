@@ -1,0 +1,41 @@
+{
+ "popid": "POP-00313",
+ "name": "Soria Herrin",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Stone Mason",
+  "Neighborhood": "Piedmont Ave",
+  "OrginCity": "",
+  "BirthYear": "1978",
+  "ageAt2042": 64,
+  "Gender": "female",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "2",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00020",
+  "employerName": "Baylight Construction Authority",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 15 entries | 2026-06-18 16:12 → 2026-06-20 23:35 | Dominant:Daily,Neighborhood,Background | Archetype:Connector | Mods:outgoing,warm,steady,family-minded | AsOf:c115]\nY3C5 — [Sports] wore the green-and-gold cap to the corner store and got three nods for it\nY3C6 — [BoundaryCompromised] let a coworker take the blame for a small mistake\nY3C6 — [Personal] found a quiet minute at the hospital cafeteria and the hum of a bassline from a passing car\nY3C6 — [Daily] caught the talk going around about the wine spill on artwork\nY3C6 — [Personal] said the lottery is the only honest draw in the city and then refused to explain what that meant\nY3C7 — [PrevEvening] caught talk of Lake Merritt Community Circle in Lake Merritt\nY3C7 — [Education] engaged in quiet reading at a local cafe\nY3C7 — [PrevEvening] heard about Downtown First Friday Live Music over in Downtown last night\nY3C7 — [Civic Perception] braced for the sound of pile drivers and realized they had already started tuning it out\nY3C7 — [Neighborhood] dodged the running groups circling the lake and found a quiet bench near the pergola\nY3C8 — [Media] disagreed with a Tribune column out loud to an empty kitchen\nY3C8 — [Personal-Openness-Up-S] remembered a teacher who'd said one thing that stuck\nY3C8 — [Civic Perception-Composure-Down-S] recognized the OARI van idling outside the corner store and knew better than to ask who they were waiting for\nY3C9 — [Civic Perception-Sociability-Up-S] painted over graffiti on the recreation center wall alongside five neighbors they barely knew near a coffee cart by the entrance\nY3C9 — [Lifestyle-Openness-Up-S] spent too long in a bookstore aisle they'd never stopped at\nY3C9 — [Money] the last debt cleared — the ledger finally reads clean\nY3C10 — [Background-Composure-Up-S] enjoyed a calm, uneventful day\nY3C10 — [Sports-Win] memorized the starting rotation for the Oaks and tested themselves on the BART ride home\nY3C11 — [Micro-Event-Composure-Down-S] drove the whole way home without remembering a single turn near a bench on the hospital grounds\nY3C11 — [Civic Perception-Openness-Down-S] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C12 — [Background-Warmth-Up-S] brought home a new plant and picked its spot carefully\nY3C12 — [Background-Composure-Down-S] couldn't sleep for the wind rattling the window frame\nY3C12 — [Civic Perception-Composure-Down-S] recognized the OARI van idling outside the corner store and knew better than to ask who they were waiting for\nY3C13 — [Neighborhood-Composure-Up-S] felt Piedmont Ave riding a genuine good stretch\nY3C13 — [Lifestyle-Openness-Down-S] put the unfamiliar spice back on the shelf and reached for the old jar\nY3C14 — [Sports-Loss] memorized the starting five for the Oaks and tested themselves on the BART ride home\nY3C14 — [Daily-Family-Up-M] played catch with Marin Tao until it got too dark to see the ball\nY3C14 — [Personal-Drive-Down-S] decided the plan could wait until the new year and felt lighter for it"
+ },
+ "page": [
+  {
+   "createdAt": "2026-07-23T00:47:29.328Z",
+   "type": "reflection",
+   "customId": "cp-POP-00313-c103-evening",
+   "content": "Freddie and me, we got history—those MUBA days when he was lighting up the court and I was just starting out laying stone. Now, we nod when we pass each other, maybe trade a few words about the A’s or the weather, but it’s not like it was. I miss the way we used to laugh easy, but time does that, I guess. Still, there’s respect there, unspoken. He’s got his life, I’ve got mine, and that’s alright."
+  },
+  {
+   "createdAt": "2026-09-05T17:30:23.359Z",
+   "type": "reflection",
+   "customId": "cp-POP-00313-c105-midday",
+   "content": "Noticed how the new concrete they poured at the corner of 41st has that same too-smooth look—not like real stone. Makes me want to run my fingers along it just to feel the difference, but I keep walking. Seen it a dozen times and it still gets me. The way light hits it wrong, artificial. My hands remember the weight of a chisel, the give of good limestone. Kids'll scuff it up soon enough, put some life into it."
+  }
+ ],
+ "readError": null
+}

@@ -1,0 +1,41 @@
+{
+ "popid": "POP-00213",
+ "name": "Davey Martinez",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Maintenance tech",
+  "Neighborhood": "Temescal",
+  "OrginCity": "",
+  "BirthYear": "1985",
+  "ageAt2042": 57,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "3",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "SELF_EMPLOYED",
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 15 entries | ? → ? | Dominant:Neighborhood,Personal,Daily | Archetype:Connector | Mods:outgoing,steady,devoted to family,a real fan | AsOf:c115]\nY3C5 — [Civic Perception] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots near a pharmacy counter\nY3C5 — [Neighborhood] walked the perimeter of the Coliseum District Development and tried to picture what it would look like in five years\nY3C5 — [Casino] the window paid — the week changed color\nY3C6 — [Background] stepped outside briefly; peaceful moment\nY3C6 — [Personal] watched a couple argue quietly over groceries and rooted for them anyway\nY3C6 — [Neighborhood] passed the community clinic line and recognized three people they went to high school with\nY3C7 — [PrevEvening] heard Downtown was lively last night\nY3C7 — [PrevEvening] heard about Lake Merritt Community Circle over in Lake Merritt last night\nY3C7 — [Undocked-Audience] got into it over whether Jumper froze or just refused to take the cheap shot near a cafe near the clinics\nY3C7 — [Money] the last debt cleared — the ledger finally reads clean\nY3C8 — [Civic Perception-Composure-Down-S] recognized the OARI van idling outside the corner store and knew better than to ask who they were waiting for\nY3C8 — [Civic Perception-Openness-Up-S] the Temescal Community Health Center is rising, bringing a sense of pride and anticipation to the neighborhood.\nY3C9 — [Micro-Event-Composure-Down-S] noticed the calendar squares all look alike lately, and couldn't decide if that's peace\nY3C9 — [Sports-Win] memorized the starting rotation for the Oaks and tested themselves on the BART ride home near a pharmacy counter\nY3C9 — [Neighborhood-Sociability-Up-S] a flyer for a seniors lunch program flutters on a community bulletin board\nY3C10 — [FirstFriday-Sociability-Up-S] noticed First Friday spillover into Temescal\nY3C10 — [PrevEvening-Outabout-Up-S] overheard coworkers talking about last night's scene\nY3C11 — [Civic Perception-Composure-Up-S] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C11 — [Neighborhood-Composure-Down-S] noticed a familiar face missing from the morning routine\nY3C11 — [Sports-Win] debated what an expansion team owes its city and decided: everything\nY3C12 — [Relationship] built a new casual acquaintance\nY3C12 — [Micro-Event-Composure-Down-S] answered 'how's it going' the exact same way for the fifth time this week\nY3C12 — [Daily-Family-Up-S] let the phone ring twice before answering so it wouldn't seem like they'd been waiting\nY3C13 — [Daily-Warmth-Up-S] carried three boxes of canned goods from the pantry truck and felt it in their lower back\nY3C13 — [Background-Composure-Up-S] unpacked a box that had stayed sealed since the last move\nY3C13 — [Civic Perception-Composure-Up-S] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C14 — [Personal-Warmth-Up-S] thought about an old friend on the walk home\nY3C14 — [Personal-Composure-Up-S] wondered when exactly they became the adult in the room"
+ },
+ "page": [
+  {
+   "createdAt": "2026-07-22T23:42:50.697Z",
+   "type": "reflection",
+   "customId": "cp-POP-00213-c103-evening",
+   "content": "I head over to that little bench near Temescal Alley, the one tucked just out of the main flow of foot traffic. It’s not much, but it’s mine. I sit there and let the hum of the neighborhood wash over me—the clatter of dishes from the café, the chatter of people passing by, the occasional bark of a dog. It’s here, in this quiet corner, where the weight of the day starts to lift. I think about the kids, about the wife, about the small victories of the day, and for a moment, everything feels right."
+  },
+  {
+   "createdAt": "2026-11-20T03:30:27.956Z",
+   "type": "reflection",
+   "customId": "cp-POP-00213-c116-night-thu",
+   "content": "It's Mark Aitken signing with Colorado. I keep telling myself it's just baseball, just business, but it's not sitting right. That man was Oakland — showed up at council meetings, ran the little league, was the guy who made you feel like the A's actually belonged to us. And then he's gone, and the city just... moves on. Does it matter? In the grand scheme, no. My kids are healthy, my wife's asleep in the next room, I got a roof over my head. But it's late, and I'm worn down, and it feels like another thing that slips away while you're not looking."
+  }
+ ],
+ "readError": null
+}

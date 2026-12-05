@@ -1,0 +1,39 @@
+{
+ "popid": "POP-00515",
+ "name": "Ingrid Bautista",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Neighborhood Watch Captain",
+  "Neighborhood": "Chinatown",
+  "OrginCity": "",
+  "BirthYear": "2012",
+  "ageAt2042": 30,
+  "Gender": "female",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "2",
+  "ChildrenIds": [
+   "POP-01216"
+  ],
+  "childrenNames": [
+   "Theo Bautista"
+  ],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00028",
+  "employerName": "West Oakland Community Center",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 13 entries | ? → ? | Dominant:Personal,Background,Daily | Archetype:Striver | Mods:driven | AsOf:c116]\nY3C5 — [Strain] the lease renewal letter sat on the table for three days\nY3C6 — [Daily] caught the talk going around about the art installation mishap\nY3C6 — [Civic Perception] saw an Oakland Alternative Response Initiative team de-escalate a situation quietly on the corner\nY3C6 — [Personal] found a quiet minute at a student cafe and counted what was going right for once\nY3C6 — [Daily] kept running into Ivy Morales this week — the neighborhood kind of coincidence\nY3C6 — [Strain] rent took the biggest bite of the month again\nY3C7 — [LifeEvent-Promotion-Down-M] The owner at West Oakland Community Center said hours are being looked at across the board.\nY3C7 — [Sports] priced Oaks season tickets and started a savings jar on the counter\nY3C8 — [Neighborhood-Composure-Down-S] navigated around a film crew blocking the sidewalk near the waterfront and rolled their eyes near a family-run counter\nY3C8 — [Neighborhood-Outabout-Up-S] stepped over a puddle reflecting the Tribune Tower neon and thought about taking a picture\nY3C9 — [Neighborhood-Outabout-Up-S] noticed the blend of old and new storefronts\nC113 — [Birth] became a parent for the 1st time\nY3C9 — [Neighborhood-Openness-Up-S] noticed three new pop-up restaurants on Telegraph and wondered how long any of them would last\nY3C10 — [Micro-Event-Composure-Down-S] drove the whole way home without remembering a single turn\nY3C10 — [Neighborhood-Outabout-Up-S] watched the morning shuttles roll along the waterfront into the Baylight District and timed their own walk to beat them near a bakery line\nY3C11 — [Daily-Warmth-Up-S] carried three boxes of canned goods from the pantry truck and felt it in their lower back\nY3C11 — [Micro-Event-Composure-Down-S] answered 'how's it going' the exact same way for the fifth time this week\nY3C11 — [Neighborhood-Outabout-Up-S] watched the morning shuttles roll along the waterfront into the Baylight District and timed their own walk to beat them\nY3C11 — [Daily-Family-Up-S] wrote half a letter to family, then decided to call instead\nY3C12 — [Sports-Fandom-Up-S] the crack of a bat echoes from a nearby screen, drawing a small crowd of pedestrians to pause\nY3C13 — [Neighborhood-Family-Up-S] walked the kids past the afternoon crowd letting out of Harrison Street Chinese School\nY3C13 — [Media-Sociability-Down-S] recognized a name in the Tribune and decided against mentioning it to anyone\nY3C13 — [Daily-Sociability-Up-S] stayed thirty minutes after the service just catching up in the parking lot\nY3C14 — [Neighborhood-Openness-Up-S] noticed increased cultural activity in the area\nY3C14 — [Neighborhood-Sociability-Up-M] ran into Mireya Pinckney at Lucky Harbor Herbalist & Tea and ended up staying\nY3C14 — [FirstFriday-Outabout-Up-S] checked out First Friday galleries"
+ },
+ "page": [
+  {
+   "createdAt": "2026-11-26T13:30:26.799Z",
+   "type": "reflection",
+   "customId": "cp-POP-00515-c117-morning-thu",
+   "content": "Honestly? It’s the squeaky hinge on the community center’s side door. I hear it every time I pass by on my morning walk, and it just sets my teeth on edge. I even mentioned it to the manager last week, and he said he’d get to it, but he hasn’t.\n\nDoes it matter? In the grand scheme, no. It’s a hinge. But yeah, I’m worn down. The baby’s been up at night, work hours are shaky, and I feel like every little thing that goes undone just piles on. Sometimes the small stuff is the only stuff you can actually point to when you’re tired."
+  }
+ ],
+ "readError": null
+}

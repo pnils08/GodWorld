@@ -1,0 +1,35 @@
+{
+ "popid": "POP-00351",
+ "name": "Ryan Stark",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Housing Policy Analyst",
+  "Neighborhood": "Downtown",
+  "OrginCity": "",
+  "BirthYear": "1987",
+  "ageAt2042": 55,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "2",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "SELF_EMPLOYED",
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 14 entries | ? → ? | Dominant:Neighborhood,Sports,Media | Archetype:Caretaker | Mods:family-minded | AsOf:c116]\nY3C5 — [Personal] wondered if a decision from years back had been the right one\nY3C6 — [Neighborhood] caught themselves bragging a little about the neighborhood lately near a late-night diner\nY3C6 — [Civic Perception] attended a community feedback session for the Fruitvale Transit Hub Phase II and actually felt heard\nY3C7 — [Neighborhood] noticed another new spot opening up in Downtown\nY3C7 — [PrevEvening] adjusted today's plans after last night's gridlock\nY3C7 — [Sports] checked the Civis Systems Field livestream just to see if the grass had been laid down yet\nY3C7 — [Lifestyle] browsed a busy weekend market in Downtown\nY3C8 — [Daily-Family-Up-S] let the phone ring twice before answering so it wouldn't seem like they'd been waiting\nY3C9 — [Personal-Integrity-Up-S] kept a small promise to themselves nobody else knew about\nY3C9 — [Bond] Austin Reaves became a real friend, not just a colleague\nY3C9 — [Bond] Aisha Toure became a real friend, not just a colleague\nY3C9 — [Bond] Maya Cordova became a real friend, not just a colleague\nY3C10 — [Civic Perception-Outabout-Up-S] took the long way home just to check the Baylight fence line's progress\nY3C10 — [Neighborhood-Warmth-Up-S] helped someone carry groceries up the block\nY3C10 — [PrevEvening-Outabout-Up-S] the clink of glasses and murmur of conversation spills out onto the sidewalk from a packed bar near a bench outside the courthouse\nY3C11 — [Micro-Event-Composure-Down-S] drove the whole way home without remembering a single turn\nY3C11 — [Neighborhood-Outabout-Up-S] felt a lift at Temple Lounge after the win\nY3C12 — [Neighborhood-Sociability-Up-S] a flyer for a seniors lunch program flutters on a community bulletin board\nY3C12 — [Lifestyle-Openness-Up-S] started a small project with no deadline and no reason\nY3C12 — [Neighborhood-Outabout-Up-S] felt quietly lucky to call Downtown home\nY3C13 — [Daily-Composure-Up-S] spent an hour moving money around to work a little harder\nY3C14 — [Daily-Warmth-Up-S] paid for the coffee of the person behind them in line without thinking twice\nY3C14 — [Personal-Drive-Down-S] put the paintbrush back in the jar without finishing the canvas\nY3C14 — [Neighborhood-Sociability-Up-M] sat on Aisha Toure's steps until the streetlights came on\nY3C14 — [Neighborhood-Sociability-Up-M] met Eliza Nguyen for coffee at Miso Metro and lost track of the hour\nY3C14 — [Daily-Family-Up-M] played catch with Austin Reaves until it got too dark to see the ball\nY3C14 — [Money-Composure-Down-S] an unplanned $6500 week — savings took the hit"
+ },
+ "page": [
+  {
+   "createdAt": "2026-10-16T18:16:51.088Z",
+   "type": "reflection",
+   "customId": "cp-POP-00351-c111-PRESS",
+   "content": "I walked by SpeedyBurger on Broadway and saw a new lease sign go up above it. The paper was still crisp in the display case. It's another new spot opening up in Downtown, which is great to see."
+  }
+ ],
+ "readError": null
+}

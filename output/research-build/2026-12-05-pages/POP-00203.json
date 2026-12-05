@@ -1,0 +1,35 @@
+{
+ "popid": "POP-00203",
+ "name": "Jacob Perez",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Mover",
+  "Neighborhood": "Uptown",
+  "OrginCity": "",
+  "BirthYear": "1983",
+  "ageAt2042": 59,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "UNTRACKED",
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 12 entries | 2026-06-18 16:12 → 2026-06-20 23:35 | Dominant:Daily,Personal,Career | Archetype:Connector | Mods:driven,magnetic,steady,devoted to family | AsOf:c115]\nY3C2 — [Daily] closed their eyes during the choir solo and actually felt the tension leave their shoulders\nY3C2 — [Personal] saw a stranger laugh at their phone and invented the joke all the way home\nY3C3 — [Career] felt subtle workplace tension due to city happenings\nY3C3 — [Sports] heard the block erupt through an open window when the final out landed\nY3C3 — [Neighborhood] noticed three new pop-up restaurants on Telegraph and wondered how long any of them would last\nY3C5 — [Neighborhood] walked the perimeter of the Coliseum District Development and tried to picture what it would look like in five years\nY3C5 — [Civic Perception] saw an Oakland Alternative Response Initiative team de-escalate a situation quietly on the corner\nY3C6 — [Daily] coped with the colder winter evening\nY3C7 — [Daily] paid a bill early just because the option existed\nY3C7 — [Daily] quietly covered the table's coffee and waved off the thanks\nY3C7 — [Personal] remembered a teacher who'd said one thing that stuck\nY3C8 — [Career] enjoyed working near galleries and theaters\nY3C8 — [Neighborhood-Openness-Up-S] noticed three new pop-up restaurants on Telegraph and wondered how long any of them would last\nY3C8 — [Neighborhood-Outabout-Up-S] walked the Mandela Parkway median under the trees and took the long way home\nY3C8 — [Personal-Integrity-Up-S] kept a small promise to themselves nobody else knew about\nY3C10 — [Neighborhood-Warmth-Up-S] helped someone carry groceries up the block\nY3C10 — [Daily-Family-Up-S] wrote half a letter to family, then decided to call instead\nY3C10 — [Civic Perception-Openness-Up-S] counted cranes on the skyline from the bus stop and got a different number than yesterday\nY3C11 — [Civic Perception-Openness-Down-S] read the flyer about the Fruitvale Transit Hub delays and shook their head at the timeline\nY3C11 — [ConnectionWithdrawn] had not really talked to Lilac Hint in a while\nY3C12 — [Background-Composure-Up-S] unpacked a box that had stayed sealed since the last move\nY3C12 — [Neighborhood-Sociability-Up-S] watched the late crowd spill out of the lounge doors\nY3C12 — [Neighborhood-Outabout-Up-S] caught themselves bragging a little about the neighborhood lately\nY3C12 — [Personal-Composure-Up-S] found a quiet minute at a late-night counter and the muffled thump of a car stereo playing last summer's hit\nY3C13 — [Personal-Drive-Down-S] put the paintbrush back in the jar without finishing the canvas\nY3C14 — [Personal-Warmth-Down-S] watched a kid try the same trick twenty times and was annoyed, briefly, by the hope in it\nY3C14 — [ConnectionMaintained] picked things back up with Lilac Hint"
+ },
+ "page": [
+  {
+   "createdAt": "2026-07-15T02:30:17.673Z",
+   "type": "reflection",
+   "customId": "cp-POP-00203-c101-night",
+   "content": "That damn coffee this morning—split the last of it with Maria like always, but my hands were shaking when I poured. Not from the caffeine. From the way Henry at the corner store looked right through me yesterday, like I wasn't even there. Same guy who used to shout my name across the parking lot. Oakland's changing, but not the way they say on the news. It's in the silences now, the way people's eyes slide away. Maybe I'm just tired. Maybe it matters more than I want to admit."
+  }
+ ],
+ "readError": null
+}

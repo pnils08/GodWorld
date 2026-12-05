@@ -1,0 +1,39 @@
+{
+ "popid": "POP-01005",
+ "name": "Jun Fisher",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "student",
+  "Neighborhood": "Downtown",
+  "OrginCity": "",
+  "BirthYear": "2035",
+  "ageAt2042": 7,
+  "Gender": "male",
+  "MaritalStatus": "youth",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [
+   "POP-00683"
+  ],
+  "parentNames": [
+   "Mark Fisher"
+  ],
+  "EmployerBizId": null,
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "2026-06-20 23:35 — [PrevEvening] heard about High mobility / civic-tension food trend trending at local restaurants\nY2C48 — [CreationDay] felt connected to Oakland's story\nY2C49 — [Daily] moved a bill to next month and tried not to think about it\nY2C49 — [PrevEvening] heard about KONO Arts District Celebration over in KONO last night\nY2C49 — [Neighborhood] traded produce over a fence and came out ahead\nY2C50 — [Daily] felt the money talk creep into every third conversation\nY2C51 — [Education] youth activity (participated)\nY2C52 — [Education] youth activity (participated)\nY2C52 — [Personal] overheard a goodbye at the corner that sounded permanent, and carried it a block\nY3C2 — [Cultural] made up a dance to the song from the corner store speaker and taught it at recess\nY3C3 — [Community] started a club at recess with two members and a constitution\nY3C4 — [Community] started a club at recess with two members and a constitution\nY3C7 — [Education] got the long-division thing, finally, and explained it to the cat\nY3C8 — [Cultural] made something at NeuroCity Youth Lab and carried it home like glass\nY3C9 — [ConnectionWithdrawn] had not really talked to Travis Coles in a while\nY3C10 — [Civic-Openness-Up-S] asked the librarian how the library decides what to buy and got a real answer\nY3C12 — [Community] got their name on the wall at NeuroCity Youth Lab\nY3C12 — [ConnectionMaintained] picked things back up with Travis Coles\nY3C13 — [Community-Warmth-Up-S] found the after-school room open late and a grown-up who remembered their name\nY3C14 — [Daily-Fandom-Up-M] took Travis Coles to the game and explained the infield fly rule twice"
+ },
+ "page": [
+  {
+   "createdAt": "2026-10-28T12:30:20.464Z",
+   "type": "reflection",
+   "customId": "cp-POP-01005-c113-morning",
+   "content": "Mason's a grown-up, and I'm just a kid, so I don't really know him except that he's the A's guy who sometimes waves when I'm out with my dad. I think he's nice, but we don't talk or anything—he's more like a friendly face in the neighborhood than someone I actually know. The truth is, I don't think about him much unless I see him or hear his name on the radio. It's not sad or weird, just that we're in different worlds, and that's okay."
+  }
+ ],
+ "readError": null
+}

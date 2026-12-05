@@ -1,0 +1,35 @@
+{
+ "popid": "POP-00035",
+ "name": "Laila Cortez",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Chief of Staff",
+  "Neighborhood": "West Oakland",
+  "OrginCity": "Oakland",
+  "BirthYear": "1981",
+  "ageAt2042": 61,
+  "Gender": "female",
+  "MaritalStatus": "married",
+  "SpouseId": "POP-01033 Cedric Nakamura",
+  "spouseName": "Cedric Nakamura",
+  "NumChildren": "3",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00017",
+  "employerName": "City of Oakland",
+  "CitizenBio": "Chief of Staff to Mayor Santana. Operational gatekeeper for the Mayor's office during OARI implementation and Stabilization Fund accountability push. Stepped back from public spotlight briefly. Lives in Uptown.",
+  "LifeHistory": "[Compressed: 12 entries | ? → ? | Dominant:Neighborhood,Civic Perception,Civic | Archetype:Drifter | AsOf:c115]\nY3C3 — [Daily] treated the family to takeout on a Friday and called it earned\nY3C3 — [Personal] said no to something and felt the shape of who they are in it\nY3C3 — [Sports] followed postseason updates closely\nY3C5 — [Civic] handled sensitive constituent inquiries\nY3C5 — [Sports] bought a new A's jersey and felt the season starting to turn\nY3C6 — [Media] saved the Tribune clipping with their neighborhood in it — the good one near a late-night counter\nY3C6 — [Media] disagreed with a Tribune column out loud to an empty kitchen\nY3C6 — [Lifestyle] checked out a new shop that just opened nearby\nY3C6 — [Sports] caught the recap at the counter this morning and stayed for the second retelling\nY3C7 — [Personal] balanced the weight of the office with personal needs\nY3C7 — [PrevEvening] heard about Piedmont Ave Winter Walk over in Piedmont Ave last night\nY3C7 — [Neighborhood] walked past bars opening for the evening\nY3C7 — [Civic Perception] read the flyer about the Fruitvale Transit Hub delays and shook their head at the timeline\nY3C7 — [LifeEvent-Home-Up-S] Walked through an open house in Uptown and did not laugh at the price.\nY3C8 — [CivicRole-Up-S] A nurse coming off shift in Uptown said she sees them around more than she expected to.\nY3C10 — [Personal-Composure-Down-S] couldn't shake a strange dream through the morning coffee\nY3C11 — [CivicRole-Down-M] A line at the Uptown corner store turned into a small crowd of people with the same complaint.\nY3C11 — [Neighborhood-Sociability-Up-S] a flyer for a seniors lunch program flutters on a community bulletin board\nY3C11 — [PrevEvening-Outabout-Up-S] still feeling the energy from last night's city buzz\nY3C11 — [Relocation-Drive-Up-M] moved from Uptown to West Oakland — moving up from Uptown\nY3C12 — [Personal-Integrity-Up-S] said no to something and felt the shape of who they are in it\nY3C12 — [Civic Perception-Openness-Down-S] read the flyer about the Fruitvale Transit Hub delays and shook their head at the timeline\nY3C12 — [Media] read the Tribune's front page twice — once for the news, once to see who was in it\nY3C12 — [Sports-Fandom-Up-S] argued with a stranger about the Oaks bullpen depth and ended up buying them a beer\nY3C13 — [Neighborhood-Composure-Up-S] watched the fog roll over the port cranes from their front window\nY3C13 — [Daily-Family-Up-S] split the last of the coffee and the morning's plans with their partner\nY3C13 — [Sports-Fandom-Up-S] taped the A's season schedule inside the hall closet door\nY3C14 — [Civic Perception-Composure-Up-S] saw an Oakland Alternative Response Initiative team de-escalate a situation quietly on the corner\nY3C14 — [Daily-Warmth-Down-S] sorted the donation bags and judged, privately, what people had seen fit to give\nY3C14 — [Daily-Drive-Up-M] stayed after school with Cedric Nakamura to finish the project due in the morning\nY3C14 — [Daily-Drive-Up-M] ran drills with Jacob King at Vinnie Keane Firehouse 29 West Oakland Baseball Academy until the coach sent everyone home"
+ },
+ "page": [
+  {
+   "createdAt": "2026-07-17T22:00:23.910Z",
+   "type": "reflection",
+   "customId": "cp-POP-00035-c101-INTERVIEW",
+   "content": "\"You know, what really stands out to me is how many more murals and public art pieces have popped up over the years—especially around the Telegraph corridor. It’s lively, but it still has that same unpolished Oakland charm. I do miss some of the old mom-and-pop shops, though—it’s bittersweet seeing how the neighborhood’s changing.\"\n\"Oh, absolutely—Mama Luz’s little panadería on 19th Street. The smell of fresh conchas would fill the whole block in the mornings. She retired about five years ago, and that storefront’s been three different things since. I still catch myself glancing at the window, half-expecting to see her rolling out dough.\""
+  }
+ ],
+ "readError": null
+}

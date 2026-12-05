@@ -1,0 +1,41 @@
+{
+ "popid": "POP-00171",
+ "name": "Sofia Jordan",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Environmental Consultant",
+  "Neighborhood": "Downtown",
+  "OrginCity": "",
+  "BirthYear": "1990",
+  "ageAt2042": 52,
+  "Gender": "female",
+  "MaritalStatus": "single",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "SELF_EMPLOYED",
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 16 entries | ? → ? | Dominant:Daily,Neighborhood,Maneuver-Climb | Archetype:Connector | Mods:driven,magnetic,devoted to family | AsOf:c115]\nY3C6 — [Education] paid closer attention to news and information this cycle\nY3C6 — [Neighborhood] stepped over a puddle reflecting the Tribune Tower neon and thought about taking a picture\nY3C6 — [Neighborhood] ran the numbers on staying put another year\nY3C6 — [PrevEvening] adjusted today's plans after last night's gridlock\nY3C6 — [Neighborhood] navigated Downtown's busy streets\nY3C7 — [Neighborhood] held the door and got a whole conversation for it\nY3C7 — [Daily] caught a busker's tune on the corner and hummed it the rest of the walk near a busy plaza\nY3C7 — [Daily] got roped into helping Valentina Faulkner haul something heavy up a flight of stairs\nY3C8 — [Friction] heard the rent talk on the block turn sharp\nY3C8 — [Neighborhood-Composure-Down-S] ran the numbers on staying put another year\nY3C9 — [Neighborhood-Composure-Down-S] compared rent notes with a neighbor over the fence in Downtown\nY3C9 — [Neighborhood-Sociability-Up-S] waved at the regulars on the usual route, all present and accounted for\nY3C9 — [Neighborhood-Sociability-Up-S] a flyer for a seniors lunch program flutters on a community bulletin board\nY3C10 — [Background-Composure-Up-S] had a quiet moment at home\nY3C10 — [Personal-Composure-Up-S] found a quiet minute at a public office lobby and still riding the high from last night's win\nY3C10 — [Media] read the Tribune's front page twice — once for the news, once to see who was in it\nY3C10 — [Personal-Composure-Up-S] caught their reflection in a shop window and stood a little straighter\nY3C11 — [Daily-Family-Up-S] played a relative's voicemail twice before saving it again\nY3C11 — [Micro-Event-Composure-Down-S] answered 'how's it going' the exact same way for the fifth time this week near City Hall steps\nY3C11 — [Media] read the Tribune's front page twice — once for the news, once to see who was in it\nY3C13 — [Daily-Sociability-Down-S] took the job at the back of the fellowship hall, the one nobody talks during\nY3C13 — [Sports-Fandom-Up-S] heard the block erupt through an open window when the final play landed\nY3C13 — [Neighborhood-Outabout-Up-S] felt a lift at Midnight Bistro after the win\nY3C14 — [Neighborhood-Outabout-Up-S] felt quietly lucky to call Downtown home\nY3C14 — [PrevEvening-Outabout-Up-S] lined up at the night market stall that always runs out of skewers by 10pm"
+ },
+ "page": [
+  {
+   "createdAt": "2026-08-10T02:30:17.394Z",
+   "type": "reflection",
+   "customId": "cp-POP-00171-c102-night",
+   "content": "The hum of the AC unit next door – that persistent urban lullaby. Somewhere down Broadway, a car door slams and I wonder who's still out working this late. Feels like the city's exhaling after holding its breath all day. Still get that little jolt when the BART rumbles underground, even after all these years. Miss the energy of daylight hours, but there's something sacred about these quiet pockets too."
+  },
+  {
+   "createdAt": "2026-08-25T17:30:20.469Z",
+   "type": "reflection",
+   "customId": "cp-POP-00171-c104-midday",
+   "content": "The barista at Roast & Toast remembered my usual order without me saying a word—that extra splash of almond milk, no sweetener. It’s stupid how something that small can make me feel… seen, I guess? Like I’m not just another body shuffling through the grind. But then I caught myself checking my phone while she made it, half-listening to her chat about the A’s game last night. Missed the moment entirely. Always moving, even when I’m standing still."
+  }
+ ],
+ "readError": null
+}

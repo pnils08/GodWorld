@@ -1,0 +1,41 @@
+{
+ "popid": "POP-01143",
+ "name": "Kendra Lyle-Nnamdi",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Police Sergeant",
+  "Neighborhood": "East Oakland",
+  "OrginCity": "",
+  "BirthYear": "2004",
+  "ageAt2042": 38,
+  "Gender": "female",
+  "MaritalStatus": "divorced",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00024",
+  "employerName": "Oakland Police Department",
+  "CitizenBio": "Night-shift sergeant for the East Oakland flats; grew up three blocks from the station she now runs.",
+  "LifeHistory": "Promoted to Tier 4 in Cycle 110. Sergeant, Oakland Police Department.\nY3C7 — [Civic Perception] heard someone at the cafe complain about the Baylight District noise and bit their tongue\nY3C7 — [Daily] noticed a familiar face in an unfamiliar mood at a fenced build site\nY3C7 — [Neighborhood] heard the steady thump of a bassline from three cars down at the stoplight and nodded along\nY3C7 — [Micro-Event] realized the same seven meals had rotated for a month, and shrugged\nY3C8 — [Sports-Fandom-Up-S] wore the green-and-gold cap to the corner store and got three nods for it\nY3C8 — [Civic Perception-Composure-Down-S] recognized the OARI van idling outside the corner store and knew better than to ask who they were waiting for\nY3C8 — [Neighborhood-Composure-Up-S] watched the fog roll over the port cranes from their front window\nY3C9 — [Sports-Fandom-Up-S] wore the green-and-gold cap to the corner store and got three nods for it\nY3C10 — [PrevEvening-Outabout-Up-S] still feeling the energy from last night's city buzz\nY3C11 — [QoL] checked on a neighbor who has been sick a while\nY3C11 — [Personal-Warmth-Up-S] saw someone running for the bus make it, and felt weirdly invested\nY3C12 — [Background-Fandom-Up-S] watched part of a daily sports highlight\nY3C12 — [Undocked-Audience] practiced what they would say if the draw ever landed on them\nY3C13 — [Personal-Integrity-Down-S] promised to cook for the gathering and brought a bought dish in their own bowl\nY3C13 — [Daily-Composure-Up-S] slipped into the back pew at Foothill Baptist Tabernacle just to sit somewhere air-conditioned and quiet\nY3C13 — [Media-Warmth-Up-S] saved the Tribune clipping with their neighborhood in it — the good one\nY3C13 — [Neighborhood-Sociability-Down-S] skipped a friend's birthday lunch and did not bother to make up a reason near a lot mid-frame\nY3C14 — [LifeEvent-Promotion-Up-S] Was handed the keys at Oakland Police Department to open on their own for the first time.\nY3C14 — [Sports-Loss] caught the Oaks chatter at the gym and joined in like a regular"
+ },
+ "page": [
+  {
+   "createdAt": "2026-10-20T18:15:47.300Z",
+   "type": "reflection",
+   "customId": "cp-POP-01143-c112-PRESS",
+   "content": "I work East Oakland, not Dimond, so I can't speak to what those eight incidents look like on the ground there. What I can tell you is that clearance numbers never tell the whole story. A case gets cleared one way or another — sometimes it's an arrest, sometimes it's the victim deciding not to pursue, sometimes it's just not enough to go on. The gap between what gets reported and what gets cleared is usually about resources and follow-through. We've got 39 public-safety staff citywide and 129 incidents across 22 neighborhoods. You do the math. That's not an excuse, it's just the reality of what we're working with."
+  },
+  {
+   "createdAt": "2026-11-14T03:30:33.939Z",
+   "type": "reflection",
+   "customId": "cp-POP-01143-c115-night-fri",
+   "content": "The fog's thick tonight, rolling in off the bay just like it always does. I'm standing at the edge of the old docks, where the cranes look like ghosts in the mist. This is where I come when the calls stop and my head won't. It's the same air I grew up breathing, same salt and diesel and wet concrete. Nobody's around to need anything from me here — just the water and the quiet and the sound of my own boots. That's enough, most nights."
+  }
+ ],
+ "readError": null
+}

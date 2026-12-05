@@ -1,0 +1,47 @@
+{
+ "popid": "POP-00175",
+ "name": "Sara Copper",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Theater Director",
+  "Neighborhood": "Temescal",
+  "OrginCity": "",
+  "BirthYear": "1990",
+  "ageAt2042": 52,
+  "Gender": "female",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "2",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "SELF_EMPLOYED",
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 22 entries | ? → ? | Dominant:Personal,Strain,Civic Perception | Archetype:Connector | Mods:relentless,magnetic,warm,curious,devoted to family | AsOf:c115]\nY3C7 — [Strain] worked through another weekend and called it fine\nY3C7 — [Daily] carried three boxes of canned goods from the pantry truck and felt it in their lower back\nY3C7 — [Daily] swapped stories with Owen Green while the line at the corner store crawled\nY3C7 — [Sports] wore the green-and-gold cap to the corner store and got three nods for it\nY3C7 — [Daily] drove the church van for the senior trip and listened to three hours of unfiltered neighborhood gossip\nY3C8 — [Strain] could not switch off, even at the table\nY3C8 — [Lifestyle-Openness-Up-S] started a small project with no deadline and no reason\nY3C8 — [Neighborhood-Openness-Up-S] walked the perimeter of the Coliseum District Development and tried to picture what it would look like in five years\nY3C9 — [Strain] the third late night this week, and the ceiling again at four\nY3C9 — [Neighborhood-Openness-Up-S] walked the perimeter of the Coliseum District Development and tried to picture what it would look like in five years\nY3C9 — [Daily-Warmth-Up-S] organized the clothing drive donations and recognized a coat they had donated two years ago\nY3C9 — [Neighborhood-Outabout-Up-S] stepped over a puddle reflecting the Tribune Tower neon and thought about taking a picture\nY3C10 — [Relationship] built a new casual acquaintance\nY3C10 — [FirstFriday-Sociability-Up-S] observed art enthusiasts wandering the streets\nY3C10 — [Strain] worked through another weekend and called it fine\nY3C11 — [Strain] could not switch off, even at the table\nY3C11 — [Lifestyle-Openness-Up-S] looked up how something works and came away more amazed, not less\nY3C11 — [PrevEvening-Outabout-Up-S] headed over to The Aitken Line Founding Celebration in Jack London last night\nY3C11 — [Sports-Win] argued A's loyalty versus Oaks curiosity over dinner and lost to both\nY3C11 — [LifeEvent-Home-Up-S] Spent a Sunday at open houses in Temescal and came home talking about one of them.\nY3C12 — [Strain] the third late night this week, and the ceiling again at four\nY3C12 — [Personal-Composure-Up-S] wondered when exactly they became the adult in the room\nY3C12 — [Civic Perception-Outabout-Up-S] took the long way home just to check the Baylight fence line's progress\nY3C12 — [Daily-Family-Up-S] caught their partner humming the song they'd had stuck all day\nY3C12 — [Work] drank the free cold brew in the company kitchen and felt completely disconnected from the neighborhood outside\nY3C13 — [Strain] the third late night this week, and the ceiling again at four\nY3C14 — [Neighborhood-Openness-Up-S] noticed increased cultural activity in the area\nY3C14 — [Career-Outabout-Up-S] grabbed a quick bite near the clinics\nY3C14 — [Personal-Integrity-Down-S] said they had called when the thought alone had been enough\nY3C14 — [Civic Perception-Openness-Up-S] attended a community feedback session for the Fruitvale Transit Hub Phase II and actually felt heard\nY3C14 — [Daily-Family-Down-S] agreed their spouse was right only to end the conversation faster\nY3C14 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit\nY3C14 — [Daily-Drive-Up-M] stayed after school with Marquis Cale to finish the project due in the morning"
+ },
+ "page": [
+  {
+   "createdAt": "2026-06-27T20:30:14.131Z",
+   "type": "reflection",
+   "customId": "cp-POP-00175-c100-afternoon",
+   "content": "I always find myself drawn to Temescal Alley, even if I don’t need anything. There’s something about the narrow passageway, the way the sunlight filters through the buildings, that feels like a quiet hug. I like to wander into the little shops, running my fingers over handmade ceramics or flipping through old records, just letting the day slow down for a moment. Sometimes I’ll grab a coffee from that tiny spot in the corner and just sit on the bench outside, watching people pass. It’s not about buying anything—it’s about feeling connected to the neighborhood, to myself, and remembering why I love it here."
+  },
+  {
+   "createdAt": "2026-07-08T20:30:14.494Z",
+   "type": "reflection",
+   "customId": "cp-POP-00175-c119-afternoon",
+   "content": "Danny’s been popping into my thoughts more lately, and I’m not sure why. Maybe it’s because I’ve been seeing him around the neighborhood more, always in those A’s caps, always smiling like he’s carrying some secret. We haven’t talked much since that awkward moment at the coffee shop last month, but there’s something unresolved between us—something that feels both distant and pressing, like a note held too long. I wonder if he feels it too, or if it’s just me spinning threads out of nothing."
+  },
+  {
+   "createdAt": "2026-09-13T12:30:19.509Z",
+   "type": "reflection",
+   "customId": "cp-POP-00175-c106-morning",
+   "content": "Honestly? Watching Ellis pitch like that—it felt like the whole neighborhood exhaled. Like after all the noise about the team leaving, after all the uncertainty, we still have this. I stood in my kitchen with the radio on, dish towel frozen in my hand when he struck out the last batter. Damn right it matters. This city clings to its team like a bruise it won’t stop pressing."
+  }
+ ],
+ "readError": null
+}

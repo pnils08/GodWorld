@@ -1,0 +1,41 @@
+{
+ "popid": "POP-00246",
+ "name": "Dearie Beacon",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Security guard",
+  "Neighborhood": "Chinatown",
+  "OrginCity": "",
+  "BirthYear": "2000",
+  "ageAt2042": 42,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "1",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00034",
+  "employerName": "Oakland Housing Authority",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 19 entries | ? → ? | Dominant:Civic Perception,Daily,Personal | Archetype:Connector | Mods:driven,outgoing,steady,family-minded | AsOf:c115]\nY3C6 — [Personal] said no to something and felt the shape of who they are in it\nY3C6 — [Sports] wore the green-and-gold cap to the corner store and got three nods for it\nY3C7 — [Media] saved the Tribune clipping with their neighborhood in it — the good one\nY3C7 — [Media] read the Tribune's front page twice — once for the news, once to see who was in it\nY3C7 — [Neighborhood] helped someone carry groceries up the block near a small bakery line\nY3C7 — [LifeEvent-Home-Up-S] Saved more this month than planned and the house talk at dinner got specific.\nY3C8 — [Background-Fandom-Up-S] watched part of a daily sports highlight\nY3C8 — [Relationship] built a new casual acquaintance\nY3C8 — [Household] handled routine household matters\nY3C8 — [Daily-Composure-Up-S] quietly covered the table's coffee and waved off the thanks\nY3C9 — [Daily-Family-Up-S] cooked an old family recipe from memory, mostly getting it right\nY3C9 — [Undocked-Audience] watched a nurse aide fly UNDOCKED and the whole block had a stake in it by the second mission\nY3C9 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit\nY3C10 — [Neighborhood-Outabout-Up-S] felt Chinatown's bustling energy\nY3C10 — [Daily-Composure-Down-S] checked the front door lock three times after everyone else was asleep\nY3C10 — [QoL] checked on a neighbor who has been sick a while\nY3C11 — [Neighborhood-Outabout-Up-S] felt a lift at Eight Treasures Dim Sum House after the win\nY3C11 — [Civic Perception-Outabout-Up-S] took the long way home just to check the Baylight fence line's progress\nY3C11 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit\nY3C11 — [Lifestyle-Openness-Up-S] spent too long in a bookstore aisle they'd never stopped at\nY3C12 — [Sports-Fandom-Up-S] heard the block erupt through an open window when the final play landed\nY3C12 — [LifeEvent-Home-Up-S] Looked at the Chinatown market numbers and the gap had narrowed.\nY3C13 — [Relationship-Sociability-Up-S] reconnected with an old friend\nY3C13 — [Sports-Fandom-Up-S] stopped to watch the game replay on the bar tv, leaning against the counter\nY3C13 — [PrevEvening-Outabout-Down-S] avoided Uptown after hearing about last night's crowds near a lantern-lit storefront\nY3C13 — [Daily-Family-Up-S] handed over the car keys and delivered the entire speech in one long breath near a small bakery line\nY3C14 — [Daily-Outabout-Up-S] felt energy from seasonal change\nY3C14 — [Daily-Family-Down-S] watched their teenager walk into school without looking back and remembered when they used to wave\nY3C14 — [Civic Perception-Composure-Up-S] heard someone at the cafe complain about the Baylight District noise and bit their tongue\nY3C14 — [Daily-Drive-Up-M] stayed after school with Quynh Abebe to finish the project due in the morning"
+ },
+ "page": [
+  {
+   "createdAt": "2026-07-09T02:30:12.006Z",
+   "type": "reflection",
+   "customId": "cp-POP-00246-c119-night",
+   "content": "You know what got me today? That old photo of me at the noodle shop from ‘98. Couldn’t even recognize my own face at first—just some kid grinning like he didn’t have a care. But then I saw the watch my pops gave me, still ticking on my wrist now. Funny how time slips by, but some things stay. Makes me wanna call my sister tomorrow, just to hear her laugh."
+  },
+  {
+   "createdAt": "2026-07-23T00:54:45.517Z",
+   "type": "reflection",
+   "customId": "cp-POP-00246-c103-evening",
+   "content": "You know, at first I thought Paulson was crazy trading away Richards like that—kid was solid. But damn, 107 wins don’t lie. Still, walking past the Coliseum these days, it’s hard not to feel like the game’s changing faster than the neighborhood. My pops would’ve grumbled about loyalty, but hell, maybe you gotta break some eggs. Just hope they don’t forget who’s buying the tickets when all’s said and done."
+  }
+ ],
+ "readError": null
+}

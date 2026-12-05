@@ -1,0 +1,137 @@
+{
+ "popid": "POP-00041",
+ "name": "Keisha Ramos",
+ "tier": "2",
+ "status": "Active",
+ "row": {
+  "RoleType": "Director, Baylight Redevelopment Authority",
+  "Neighborhood": "Lake Merritt",
+  "OrginCity": "Oakland",
+  "BirthYear": "1997",
+  "ageAt2042": 45,
+  "Gender": "female",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "1",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00020",
+  "employerName": "Baylight Construction Authority",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 14 entries | ? → ? | Dominant:Neighborhood,Money,PrevEvening | Archetype:Striver | Mods:relentless,outgoing,curious | AsOf:c114]\nY3C2 — [Personal] re-read an old journal page and didn't recognize the handwriting mood\nY3C3 — [Daily] spent the evening sorting a box of things that used to be someone's\nY3C3 — [Lifestyle] listened to a style of music they'd always skipped, twice\nY3C3 — [Lifestyle] looked up how something works and came away more amazed, not less\nY3C4 — [Civic] prepared status reports for council oversight committee\nY3C4 — [Daily] swapped stories with a neighbor about the cathedral of the living word: food pantry serves neighbors in need near a small park\nY3C5 — [Daily] made a quick stop at a quiet side street\nY3C6 — [Neighborhood] waved at the regulars on the usual route, all present and accounted for\nY3C7 — [Daily] moved money between two accounts to cover a bill without anyone noticing\nY3C7 — [PrevEvening] overheard coworkers talking about last night's scene\nY3C7 — [Faith] stopped by a community program run out of Lakeshore Unitarian Universalist Fellowship\nY3C7 — [Money] a windfall landed — $13900, banked\nY3C8 — [Neighborhood-Outabout-Up-S] walked the Mandela Parkway median under the trees and took the long way home\nY3C9 — [CivicRole-Up-S] A restaurant in Lake Merritt had a wait at lunch on a weekday, and the owner wanted them to notice.\nY3C9 — [Lifestyle-Openness-Up-S] spent too long in a bookstore aisle they'd never stopped at\nY3C9 — [Civic Perception-Openness-Up-S] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence\nY3C9 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit\nY3C10 — [Civic-Drive-Up-S] managed stakeholder expectations on project timelines\nY3C10 — [Civic Perception-Openness-Down-S] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C10 — [Bond] Elias Varek became a real friend, not just a colleague\nY3C11 — [CivicRole-Up-L] A Lake Merritt church filled to the back and the pastor asked them to stand while the congregation applauded.\nY3C11 — [Daily-Family-Up-S] checked in with a relative near a quiet side street\nY3C11 — [Background-Drive-Up-S] finally fixed the thing that had been broken for months\nY3C11 — [Civic Perception-Openness-Up-S] attended a community feedback session for the Fruitvale Transit Hub Phase II and actually felt heard near a front porch\nY3C11 — [Undocked-Audience] made a night of it for UNDOCKED — chairs in the hallway, someone keeping score on a napkin\nY3C12 — [Personal-Composure-Down-S] couldn't shake a strange dream through the morning coffee\nY3C13 — [Question] The A's have been told they open next season at Civis Systems Field in the Baylight District. Civis Systems bought the naming rights in C94, and locals have already dubbed the place The Town. In C97 Mike Paulson described seeing the foundation and pillars in place, with housing, retail and corporate headquarters going up around the stadium. With the off-season under way and the defending champions' Opening Day getting closer: Is Civis Systems Field on track to open on Opening Day as promised? Will the ballpark be fully finished for the first pitch, or will parts of it still be under construction? Will the housing, retail and roads around the stadium be ready for game-day crowds, or will fans be walking through a construction zone? Is there a backup plan if the schedule slips?\nY3C13 — [Background-Outabout-Down-S] skipped the Saturday market and stayed in to sort old mail\nY3C13 — [Personal-Warmth-Down-S] enjoyed watching the neighbor's new plant wilt inside a week near a front porch\nY3C13 — [Neighborhood-Warmth-Down-S] watched someone wrestle a heavy bag up the block and stayed where they were\nY3C14 — [Civic-Composure-Down-S] balanced community demands with institutional constraints\nY3C14 — [CivicRole-Down-S] A resident in Lake Merritt said the recycling pickup skips their block and nobody returns the call.\nY3C14 — [Neighborhood-Sociability-Up-M] ran into Alisha Peña at Lakeshore Market and ended up staying\nY3C14 — [Micro-Event-Composure-Down-S] drove the whole way home without remembering a single turn\nY3C14 — [Daily-Composure-Up-S] closed their eyes during the choir solo and actually felt the tension leave their shoulders\nY3C14 — [Neighborhood-Sociability-Up-M] had dinner with Inez Mendoza at The Pergola Cafe\nY3C14 — [Neighborhood-Warmth-Up-M] stopped by Elias Varek's place and stayed longer than planned\nY3C14 — [Daily-Sociability-Up-M] spent the afternoon with Elias Varek at Darrin Davis Youth Community Events and lost at a game they had just learned"
+ },
+ "page": [
+  {
+   "createdAt": "2026-07-23T00:51:48.992Z",
+   "type": "reflection",
+   "customId": "cp-POP-00041-c103-evening",
+   "content": "Inez and I... we've got that deep history that doesn't fade, even when life gets busy. We don't talk as much as we used to, but when we do, it's like no time has passed—still laughing at the same stupid jokes, still knowing what the other's thinking. Sometimes I worry we're drifting, but then she'll text me something random about the lake or send a meme only I'd get, and I remember: this is solid. I miss our long talks, though. Need to carve out more time for her."
+  },
+  {
+   "createdAt": "2026-07-25T22:00:28.690Z",
+   "type": "reflection",
+   "customId": "cp-POP-00041-c102-CONVO",
+   "content": "\"Hey, Inez! It’s been too long. You look great—still rocking that effortless style. How’ve you been? Life treating you okay?\"\n\"Same here—busy with Baylight stuff, but I’ve been sneaking in those quiet moments too. Actually, just rearranged my front room and keep catching myself staring at it like it’s some kind of revelation.\" *laughs* \"Still got that habit of overthinking small things.\"\n\"Honestly? It’s a mess—but the good kind. Like when you’re deep in a project and everything’s chaotic, but you can *see* the change happening. Speaking of change—you hear the A’s are killing it this season? Deacon’s practically floating around the neighborhood.\""
+  },
+  {
+   "createdAt": "2026-08-04T18:16:19.043Z",
+   "type": "reflection",
+   "customId": "cp-POP-00041-c102-PRESS",
+   "content": "Well, Trevor, I’ll tell you this—I’ve been out in the field, walking the sites, talking to the crews. And what I’ve seen? Hardworking folks putting in long hours, trying to make this city better. But yeah, I’ve got questions too. Like why some projects seem to stall while others move at lightning speed. I’ve seen crews standing around waiting for equipment that’s supposedly “on its way” for days. Doesn’t add up. \n\nI’ve also noticed how some areas of Baylight get more attention than others. Makes me wonder who’s calling the shots behind the scenes. Honestly, it feels like there’s a disconnect between what’s being said at the top and what’s happening on the ground. I’m not one to sit still when something smells off, so I’m digging into it—asking questions, pushing for answers. If there’s something shady going on, I\n\n---\n\n*leans against the railing by the lake, watching a crew work on the pergola*  \n\nCarmen, I’ve been out here nearly every morning this week—same as always. What I see? Crews showing up, putting in work. But you’re right to ask. I’ve clocked the gaps too. Like last Tuesday: equipment staged but no boots on the ground until noon. Or the way some sites get triple shifts while others go quiet for days.  \n\n*glances at the A’s stadium lights in the distance*  \n\nI don’t do press releases—I walk the pavement. And yeah, something’s not lining up. But it’s not the crews’ fault. They’re grinding. Question is who’s moving the pieces behind the scenes.  \n\n*adjusts her jacket, voice dropping*  \n\nYou want eyes-on? Meet me at the 12th Street site tomorrow at 7 AM. Bring your notebook."
+  },
+  {
+   "createdAt": "2026-08-29T02:30:21.544Z",
+   "type": "reflection",
+   "customId": "cp-POP-00041-c104-night",
+   "content": "That damn puddle by the Tribune Tower—why does it stick in my head like that? Maybe because the neon looked alive in it, like the city's pulse right there at my feet.  \n\nKept checking the lock tonight—three times. Old habit, but it's worse when the ledger dips. Funny how money makes the ground feel less solid.  \n\nFront room's all wrong again. I moved the chair but now the light hits strange. Should've left it alone.  \n\nAnd Almanzar—kid throws a no-hitter in New York, then comes home to us. That’s the Oakland I fight for. Not the stalled projects, the backroom bullshit. The moments that flicker."
+  },
+  {
+   "createdAt": "2026-09-16T22:01:07.331Z",
+   "type": "reflection",
+   "customId": "cp-POP-00041-c107-CONVO",
+   "content": "\"Elias! Yeah, between Baylight and everything else, it's been non-stop. Just signed off on the Phase II contracts—finally. Feels like we're moving mountains, but sometimes I forget to come up for air, you know?\" *rubs her temple with a tired chuckle* \"How about you—still with the planning commission?\"\n\"Mike? Oh, he’s relentless. Last time I saw him, he was trying to pitch me some 'innovative' housing model that sounded more like a house of cards. But hey, at least he keeps us on our toes.\" *leans in slightly, lowering her voice* \"Word of advice—keep your guard up. He’s got a way of making things stick when you least expect it.\"\n\"Wouldn’t miss it. After that stunt he pulled last year? I’m bringing popcorn.\" *laughs softly, then glances at her watch* \"Speaking of time, I’ve got a meeting with the Elmhurst community group in 20. Got to make sure they’re looped in on the construction updates—those folks deserve transparency. Catch you at the block party?\""
+  },
+  {
+   "createdAt": "2026-09-25T01:18:42.370Z",
+   "type": "reflection",
+   "customId": "cp-POP-00041-c108-work",
+   "content": "I can’t stop running the numbers in my head — $2.1B is a lot of trust to carry. Elmhurst’s been patient, but patience wears thin when the dust starts flying. The contracts are signed, but it’s not just about the dirt moving anymore — it’s about making sure this thing doesn’t leave scars. I keep thinking about Jack London, how quiet it’s been these past weeks, like the calm before the storm. And still, Phase II feels like it’s looming, unfinished, waiting for us to get it right."
+  },
+  {
+   "createdAt": "2026-10-02T01:19:03.504Z",
+   "type": "reflection",
+   "customId": "cp-POP-00041-c109-work",
+   "content": "Thirty-eight thousand tons of clean fill and we’re still waiting on those test results—should’ve been back by now. If the lab’s dragging, that pushes the entire remediation calendar, and I’m not renegotiating contractor timelines over some lab tech’s backlog. Elmhurst’s hotline went live today; hope they actually call the team and not just flood my office with complaints. Ground’s clean, but try telling that to someone who remembers the old industrial stink. This stadium won’t build itself, and I’d like to pour concrete before the rainy season."
+  },
+  {
+   "createdAt": "2026-10-09T01:19:00.542Z",
+   "type": "reflection",
+   "customId": "cp-POP-00041-c110-work",
+   "content": "Thirty-five thousand seats. That number should feel bigger. Right now it’s just a hole in the ground off 5th, another set of reports on my slab. Council’s happy, but they don’t see how thin the tolerances are—one bad soil sample and we’re back to arguing over delay penalties. The remediation crew’s sharp, at least. Wish I could say the same for the catering contracts. Lake’s gonna smell like backfill for months."
+  },
+  {
+   "createdAt": "2026-10-12T22:00:52.930Z",
+   "type": "reflection",
+   "customId": "cp-POP-00041-c111-CONVO",
+   "content": "*exhaling deeply* \"Honestly Elias, those sessions have been tougher than I expected. We've got elderly residents worried about displacement, young families begging for affordable units—I lose sleep trying to balance it all.\" *straightens up* \"But you know me, I’ve got Mags helping coordinate the community outreach now. How’s the planning commission handling their end?\"\n*smirks, rubbing her temple* \"Benchmarks—now there's a word I haven't heard in a while between budget meetings and public hearings.\" *pulls out phone showing calendar* \"See this? Three school assemblies this week alone to explain why we can't just 'pause' demolition for another mural project.\"\n*laughs sharply* \"Burn out? Please, I’ve got Inez slipping me Cuban coffee and Alisha sending passive-aggressive memes at midnight to keep me sane.\" *softens* \"But you’re right—Mags will tag in for Lakeshore Middle. Those kids always ask why their rec center can’t stay AND get rebuilt.\""
+  },
+  {
+   "createdAt": "2026-10-16T01:18:36.004Z",
+   "type": "reflection",
+   "customId": "cp-POP-00041-c111-work",
+   "content": "Phase II contracts are signed and the crews move in next cycle. That's the part I can hold onto — the paper trail, the mobilization dates, the clean ground we promised.\n\nThe site still looks like a dirt lot from the street, but the remediation schedule is real. I keep running the numbers in my head: thirty-five thousand seats, the oversight board, the review in 115. It's all on the calendar, so it's all true.\n\nI'm tired in a way that has nothing to do with sleep. Tomorrow I'll answer another round of questions about dust and noise and timelines. But tonight, the contracts are signed, and that's enough."
+  },
+  {
+   "createdAt": "2026-10-19T02:30:24.679Z",
+   "type": "reflection",
+   "customId": "cp-POP-00041-c111-night",
+   "content": "Honestly? I think it's the gap between what we're building and who's waiting on it. I sign off on contracts, I move money, I show up to every damn meeting—and still, some nights I lie here and the rec center's kids, the seniors scared of displacement, they're all still just waiting. My brain won't shut up because the work never really ends, it just changes shape. And I keep asking myself if I'm doing enough, or if I'm just good at looking busy while the city's real hurts stay parked."
+  },
+  {
+   "createdAt": "2026-10-23T01:18:44.268Z",
+   "type": "reflection",
+   "customId": "cp-POP-00041-c112-work",
+   "content": "The C115 review is next week, and I keep coming back to the fact that the soil verification is the one thing we can point to that’s truly done. No more debate about whether the ground is clean — that’s settled. The fence hotline is in place, which is good, but it’s a Band-Aid, not a relationship. People are going to be looking at that fence for years, and I need to remind myself that the response time matters less than what happens after the call. We’ve got contractors on site, work gloves in the dirt, and a timeline that doesn’t care if I’m tired. I’m not tired yet, though. Not tonight."
+  },
+  {
+   "createdAt": "2026-10-24T14:16:42.555Z",
+   "type": "reflection",
+   "customId": "cp-POP-00041-c112-PRESS",
+   "content": "To be honest, Omar Amici's perspective on neighborhood change isn't directly something I've been thinking about, but what does resonate with me is the feeling of being accountable to the community. I've been working hard on the Baylight Redevelopment, and it's not just about meeting deadlines or getting the job done; it's about making sure what we build actually works for the people who live here. Like, we're waiting on those soil test results for the C115 review, and that's a big deal because it affects the whole remediation calendar. It's not just about checking boxes; it's about proving that what we've done makes a real difference. I wish I could say that Omar Amici's perspective is something I've been directly grappling with, but the accountability part is something that keeps me up at night."
+  },
+  {
+   "createdAt": "2026-10-30T01:18:35.024Z",
+   "type": "reflection",
+   "customId": "cp-POP-00041-c113-work",
+   "content": "The soil reports came back clean again today. That’s the part nobody sees, but it’s the part I can’t stop checking. Independent oversight is in place, the hotline’s live, and the trucks are running quiet — which means the neighborhood is holding its breath right along with me.\n\nI keep thinking about the Cycle 115 review. It’s not the big vote; it’s the grind that makes the vote mean something. Every dust control log, every workforce meeting, every 48-hour response — that’s the contract I actually signed when I took this seat.\n\nAnd then there’s the fence. It’s got our number on it, and this time it answers. That’s small, but it’s real. People need to know someone’s listening before they’ll ever trust the build.\n\nI’ll go home to Lake Merritt soon. But a part of me stays at that site, waiting for the next report to come in."
+  },
+  {
+   "createdAt": "2026-11-06T02:18:30.546Z",
+   "type": "reflection",
+   "customId": "cp-POP-00041-c114-work-thu",
+   "content": "The evidence file is assembled. That's what I keep coming back to — the dust records, the independent verification, the workforce numbers from Jack London. It's all there, in order, ready for the Cycle 115 review.\n\nBut I've been in this job long enough to know that a clean file doesn't mean a clean build. The soil tests say one thing, the neighborhood feels another. I walked the fence line this morning; the plywood's up, the crews are moving, and it still looks like a hole in the ground.\n\nI keep thinking about the businesses on the other side of that plywood. They're not in the file. They're just there, waiting.\n\nThe review will pass or fail on the evidence. But the district will live or die on what happens after. That's what sits with me tonight."
+  },
+  {
+   "createdAt": "2026-11-09T19:17:06.290Z",
+   "type": "reflection",
+   "customId": "cp-POP-00041-c115-PRESS-mon-hnnloi",
+   "content": "Look, Marine Systems going from five people to three doesn't sound like much on paper, but that's two families in this district who just lost their paycheck. And when a science outfit shrinks like that, it's not just about the jobs — it's about what it says for the work we're trying to build here. I want to know what the contraction means for the sea level monitoring they were doing, because that's the kind of work this block needs. And I want to know who's going to hold them accountable for the folks they let go — are they getting a severance, a path back in? That's the answer I'm looking for."
+  },
+  {
+   "createdAt": "2026-11-13T02:18:30.738Z",
+   "type": "reflection",
+   "customId": "cp-POP-00041-c115-work-thu",
+   "content": "The Cycle 115 review is closed, and the soil reports came back clean — I keep saying that to myself like I need to hear it out loud. Between the trucks running quiet and the hotline being live, the neighborhood is holding its breath, and I feel every one of those exhalations in my own chest. Marine Systems dropping from five to three people still sits wrong with me; that's two families less in this district with a paycheck, no matter how clean the dirt is. I keep checking the independent oversight reports when I should be walking away from the desk, but the habit is the only thing that lets me sleep. This week, the site itself told me the truth: prep work is moving, contracts are signed, and the only thing left is to keep the trust from cracking before the first foundation is poured."
+  },
+  {
+   "createdAt": "2026-11-23T13:30:30.846Z",
+   "type": "reflection",
+   "customId": "cp-POP-00041-c117-morning-mon",
+   "content": "*I set my coffee down on the stack of permits and look at the reporter across the table. The morning light is just starting to hit the lake outside my window.*\n\nThe short answer is yes, it's on track. But let me be straight with you, because that's the only way I know how to talk about this place.\n\nWe're looking at Opening Day with the foundation, the pillars, and the steel all in place—that's the part Mike saw and wrote about, and it's real. The ballpark itself will be fully finished for the first pitch. I'm not going to stand here and tell you there won't be a painter touching up a railing somewhere or a vendor still hanging a sign in a concourse, because that's just construction reality. But the seats will be in, the field will be playable, the lights will work, and the bathrooms will flush. That's my commitment.\n\nThe district around it—that's where I have to be more careful with my words. The housing and retail that line the main streets will be open and operational. The roads will be paved and marked. But there are going to be sections further out where you'll see cranes and fencing. Fans walking from BART will take a clean, well-lit path through the heart of the district. They won't be walking through mud or around dumpsters. But they may see work continuing on some of the mid-rise towers behind the stadium. That's not a failure—that's a five-year master plan happening in real time, and we never promised it all on day one.\n\nAnd yes, we have a backup plan. We've had one since C94"
+  }
+ ],
+ "readError": null
+}

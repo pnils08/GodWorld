@@ -1,0 +1,59 @@
+{
+ "popid": "POP-00227",
+ "name": "Colin Soria",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Security guard",
+  "Neighborhood": "Temescal",
+  "OrginCity": "",
+  "BirthYear": "1983",
+  "ageAt2042": 59,
+  "Gender": "male",
+  "MaritalStatus": "widowed",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "2",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "SELF_EMPLOYED",
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 10 entries | ? → ? | Dominant:Neighborhood,Money,Compressed | Archetype:Connector | Mods:magnetic,warm,steady,devoted to family | AsOf:c115]\nY3C3 — [Neighborhood] noticed three new pop-up restaurants on Telegraph and wondered how long any of them would last\nY3C3 — [Neighborhood] caught themselves bragging a little about the neighborhood lately\nY3C3 — [Neighborhood] overheard a stranger asking about rents on a block nobody used to ask about\nY3C4 — [Reputation] kept the secret that they check the UNDOCKED names every cycle the way some people check scores\nY3C5 — [Health] fought off a head cold that lingered all week\nY3C5 — [Personal] wondered when exactly they became the adult in the room\nY3C6 — [Relationship] felt more comfortable reaching out to others\nY3C6 — [Education] participated in community learning initiatives\nY3C6 — [Work] walked past the health center construction site, noting the steel beams rising faster than expected\nY3C6 — [Sports] stopped to watch the game replay on the bar tv, leaning against the counter\nY3C6 — [Work] badged into the Baylight office early and tried not to think about the protestors from last month\nY3C7 — [Lifestyle] started a small project with no deadline and no reason\nY3C8 — [Neighborhood-Sociability-Up-S] waited thirty minutes for a table at a brunch spot because the out-of-town friends insisted on it\nY3C8 — [Neighborhood-Openness-Up-S] noticed three new pop-up restaurants on Telegraph and wondered how long any of them would last\nY3C8 — [Neighborhood-Outabout-Up-S] stepped over a puddle reflecting the Tribune Tower neon and thought about taking a picture\nY3C9 — [Neighborhood-Sociability-Up-S] attended a small local gathering and stayed later than planned\nY3C10 — [Undocked-Audience] the block put UNDOCKED on and went quiet when the belt haul came up\nY3C11 — [Media] saved the Tribune clipping with their neighborhood in it — the good one\nY3C11 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit\nY3C11 — [Bond] Wendell Carter Jr. became a real friend, not just a colleague\nY3C12 — [QoL] watched a neighbor pack up for somewhere cheaper\nY3C12 — [Work] checked a door that was locked the first time, locked it again anyway\nY3C12 — [Sports-Fandom-Up-S] caught the recap at the counter this morning and stayed for the second retelling\nY3C13 — [Relationship-Sociability-Up-S] reconnected with an old friend\nY3C13 — [Personal-Warmth-Up-S] watched a couple argue quietly over groceries and rooted for them anyway\nY3C13 — [Civic Perception-Openness-Down-S] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots near a pharmacy counter\nY3C14 — [Work-Integrity-Up-S] checked a door that was locked the first time, locked it again anyway\nY3C14 — [Neighborhood-Sociability-Up-M] met Wendell Carter Jr. for coffee at Shafter Street Coffee and lost track of the hour\nY3C14 — [Bond] Leo Leonard became a real friend, not just a colleague"
+ },
+ "page": [
+  {
+   "createdAt": "2026-07-06T17:30:14.482Z",
+   "type": "reflection",
+   "customId": "cp-POP-00227-c100-midday",
+   "content": "Honestly? That little bench outside Temescal Alley, right where the sun hits just right in the late afternoon. I don’t even need to go inside the shops—just sitting there, watching people duck in and out with their coffees or vintage finds, nodding at familiar faces. The hum of the neighborhood wraps around me like a well-worn jacket. Sometimes Danny from the A’s jogs by, or Philly stops to chat about the latest casino drama, and it just... settles me. This city’s got its chaos, but right here, it feels like mine."
+  },
+  {
+   "createdAt": "2026-07-15T12:30:15.151Z",
+   "type": "reflection",
+   "customId": "cp-POP-00227-c101-morning",
+   "content": "That bench by Temescal Alley, always that bench. The way the light slants golden right around 4 PM, like the whole city’s exhaling. Sometimes I’ll grab a coffee from that place with the blue door, but mostly I just sit—let the chatter from the shops and the clatter of dishes from the cafes wash over me. Reminds me of sitting on the porch with Maria, back when the kids were small and the evenings felt long. Now it’s just me, but the neighborhood’s still here, still humming, and that’s enough."
+  },
+  {
+   "createdAt": "2026-07-25T17:30:14.546Z",
+   "type": "reflection",
+   "customId": "cp-POP-00227-c102-midday",
+   "content": "The bench outside Temescal Alley has seen quieter days this week—less chatter, more hurried steps. I noticed fewer people lingering, like they’re carrying something heavy even if their hands are empty. The usual buzz feels muted, like the neighborhood’s holding its breath. I keep thinking about that shift in the air, how it’s not just the weather changing. Sitting there, I wonder if everyone else feels it too, or if it’s just me."
+  },
+  {
+   "createdAt": "2026-08-31T12:30:26.881Z",
+   "type": "reflection",
+   "customId": "cp-POP-00227-c105-morning",
+   "content": "This week, the block’s felt... heavier. Like the air’s thicker with something unspoken. I’ve noticed more people walking with their heads down, fewer hellos exchanged. Even the regulars at the café seem quieter, sipping their coffees like they’re lost in thought. It’s not just me—something’s off, but I can’t quite put my finger on it. Makes me wonder what’s weighing on everyone, or if it’s just the season shifting us all."
+  },
+  {
+   "createdAt": "2026-09-28T18:17:48.883Z",
+   "type": "reflection",
+   "customId": "cp-POP-00227-c109-PRESS",
+   "content": "You know, I don't live in Chinatown, but I've walked through enough to see how tight-knit that community is. When illness hits, you can feel it in the air—less chatter in the markets, fewer elders sitting out on the benches. But what gets me is how they rally. Neighbors checking in, dropping off meals without being asked. It's not about big gestures; it's the quiet way they carry each other. Reminds me of how my wife's family was when she got sick. Sometimes just knowing someone's there makes the weight a little lighter.\n\n---\n\nYou know, it's not the kind of weather that stops you in your tracks—just that dull, gray blanket that makes everything feel a little slower. I've noticed it in the way people move, like we're all carrying an extra weight we can't quite name. Even my usual rounds feel heavier, like the cold's seeped into my bones and decided to stay. It's not bad, exactly, just... there. Makes you want to hunker down, keep to yourself a little more than usual."
+  }
+ ],
+ "readError": null
+}

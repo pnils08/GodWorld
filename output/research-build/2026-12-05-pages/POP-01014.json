@@ -1,0 +1,39 @@
+{
+ "popid": "POP-01014",
+ "name": "Sadie Williams",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "student",
+  "Neighborhood": "Chinatown",
+  "OrginCity": "",
+  "BirthYear": "2034",
+  "ageAt2042": 8,
+  "Gender": "female",
+  "MaritalStatus": "youth",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [
+   "POP-00652"
+  ],
+  "parentNames": [
+   "Brine Williams"
+  ],
+  "EmployerBizId": null,
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 7 entries | ? → ? | Dominant:Micro-Event,Compressed,Daily | Archetype:Drifter | AsOf:c116]\nY2C50 — [Personal] realized they're becoming more like an older relative — and didn't mind\nY2C50 — [Personal] found a quiet minute at a lantern-lit storefront and let the week's noise settle\nY2C51 — [Daily] smelled something on the stove next door that belonged to childhood\nY2C52 — [Holiday] the holiday season brings warmth to the city, with Hanukkah lights twinkling in windows and festive gatherings filling the air. near a lantern-lit storefront\nY2C52 — [Neighborhood] haggled for a flat of bruised peaches at the Saturday market just to have a reason to talk to someone\nY2C52 — [Holiday] prepared for celebration\nY2C52 — [Neighborhood] held the door and got a whole conversation for it\nY3C2 — [Community] ate dinner at the family upstairs and came home with a second dessert\nY3C2 — [Team] wore the new cleats to school even though there was no practice\nY3C3 — [Education] read ahead in the chapter book and had to sit on the ending all week\nY3C4 — [Community] got walked to school by a neighbor when the morning went sideways\nY3C5 — [Education] asked the teacher a question nobody in the room could answer and liked that\nY3C6 — [Education] brought home a spelling list and taped it to the fridge like a treaty\nY3C7 — [Cultural] took the library's craft hour seriously enough to bring their own scissors\nY3C8 — [Team-Drive-Up-S] learned to ride without training wheels on the flat stretch by the lake\nY3C8 — [Community] built something out of nothing on the living-room floor and defended it fiercely\nY3C9 — [Education] got the long-division thing, finally, and explained it to the cat\nY3C10 — [Community] built something out of nothing on the living-room floor and defended it fiercely\nY3C11 — [ConnectionWithdrawn] had not really talked to Gregory Cho in a while\nY3C12 — [Stabilized] had a rough week and still showed up to the spelling bee\nY3C13 — [Team-Composure-Down-S] lost the pickup game on the blacktop and argued the last call all the way home\nY3C13 — [Community-Sociability-Up-S] organized the block's kids into a parade nobody had scheduled\nY3C13 — [ConnectionWithdrawn] had not really talked to Abraham Wright in a while\nY3C14 — [Daily-Family-Up-M] sat through the school assembly beside Brine Williams and clapped at the wrong moment\nY3C14 — [ConnectionMaintained] picked things back up with Gregory Cho\nY3C14 — [ConnectionWithdrawn] had not really talked to Akua Adeyemi in a while"
+ },
+ "page": [
+  {
+   "createdAt": "2026-11-25T18:30:27.495Z",
+   "type": "reflection",
+   "customId": "cp-POP-01014-c117-midday-wed",
+   "content": "Today, during lunch recess, I saw a little red balloon get loose from some kid's hand and float all the way up past the school roof. Everybody stopped to watch it, even the teachers. And for a second, the whole blacktop got real quiet—like we were all holding our breath together.\n\nThen it popped somewhere up in the sky, just a tiny speck, and everyone went back to yelling and playing. But I kept thinking about it. That balloon didn't have a plan. It just went up and then it was gone. It made me feel happy and weird at the same time. Like maybe it's okay to not know where you're going. Or maybe it's not okay. I'm still figuring out which one it is."
+  }
+ ],
+ "readError": null
+}

@@ -1,0 +1,41 @@
+{
+ "popid": "POP-00339",
+ "name": "Kaila Nguyen",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Pupuseria Owner",
+  "Neighborhood": "Fruitvale",
+  "OrginCity": "",
+  "BirthYear": "1974",
+  "ageAt2042": 68,
+  "Gender": "female",
+  "MaritalStatus": "divorced",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "1",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "SELF_EMPLOYED",
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 12 entries | ? → ? | Dominant:Civic Perception,Neighborhood,Sports | Archetype:Striver | Mods:driven,steady,family-minded | AsOf:c116]\nY3C3 — [Holiday] reflected on legacy and justice\nY3C4 — [Sports] hoped for a deep run\nY3C5 — [Neighborhood] overheard a stranger asking about rents on a block nobody used to ask about\nY3C5 — [Civic Perception] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C5 — [Civic Perception] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C6 — [Neighborhood] smelled the al pastor roasting from three blocks down International and realized they hadn't eaten all day\nY3C7 — [Daily] counted more moving trucks on the block than usual\nY3C7 — [Neighborhood] stepped over a puddle reflecting the Tribune Tower neon and thought about taking a picture\nY3C7 — [Neighborhood] grabbed coffee from the cart outside Kaiser Permanente Oakland before the morning rush hit\nY3C8 — [Sports-Fandom-Up-S] bought a new A's jersey and still riding the high from last night's win\nY3C8 — [Personal-Composure-Down-S] didn't recognize themselves in an old photograph at first glance\nY3C8 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit\nY3C9 — [Neighborhood-Outabout-Up-S] stopped by a familiar Fruitvale spot\nY3C9 — [Daily-Family-Up-S] let the phone ring twice before answering so it wouldn't seem like they'd been waiting\nY3C9 — [Neighborhood-Composure-Up-S] dodged the running groups circling the lake and found a quiet bench near the pergola\nY3C10 — [Background-Outabout-Up-S] took a casual walk through their area\nY3C10 — [Daily-Composure-Up-S] woke up at 5 AM just to have thirty minutes of total silence before the house woke up\nY3C11 — [Daily-Composure-Up-S] noticed patterns repeating—and chose not to comment\nY3C11 — [Neighborhood-Outabout-Up-S] felt a lift at Masa & Vine after the win\nY3C12 — [Neighborhood-Sociability-Up-S] a flyer for a seniors lunch program flutters on a community bulletin board\nY3C13 — [Neighborhood-Composure-Up-S] felt Fruitvale riding a genuine good stretch\nY3C13 — [Personal-Openness-Up-S] re-read an old journal page and didn't recognize the handwriting mood near Fruitvale BART area\nY3C13 — [Bond] Theodora Donovan became a real friend, not just a colleague\nY3C14 — [Neighborhood-Sociability-Up-M] met Calvin Turner for coffee at Fruitvale Diner and lost track of the hour\nY3C14 — [Daily-Family-Down-S] went to bed without mentioning the small thing that bothered them\nY3C14 — [Sports-Fandom-Up-S] traded an extra ticket for a promise to bring the kid next time\nY3C14 — [Daily-Family-Up-M] stood at the fence with Theodora Donovan for a Saturday game at Fruitvale Summer Speed Series"
+ },
+ "page": [
+  {
+   "createdAt": "2026-07-23T00:54:16.216Z",
+   "type": "reflection",
+   "customId": "cp-POP-00339-c103-evening",
+   "content": "Calvin... that man still owes me twenty bucks from our poker game last month, but I'd never hold it against him. We've been through too much - he was there when I opened the pupuseria, helped me paint the damn walls. These days we don't see each other much, both too busy, but when we do it's like no time passed. Theodora? Hmph. Still bitter about how she undercut me on that catering job back in '19. I'll be civil when our paths cross at the mercado, but I don't forget."
+  },
+  {
+   "createdAt": "2026-07-28T22:00:31.066Z",
+   "type": "reflection",
+   "customId": "cp-POP-00339-c102-CONVO",
+   "content": "Theodora! Haven't seen you since that big catering order last month. How's business treating you these days? You still working over at that new bistro on International?\n(laughing while wiping hands on apron) Girl, I know all about those restaurant hours - that's why I opened my own place! You should come by the pupuseria sometime, we could talk about catering partnerships. My niece Lucia's been begging me to expand our offerings.\n(patting pocket where school drawing is) Yeah, that girl's got more business sense than I did at her age. Listen, I'm heading to the Winter Festival setup tomorrow - you free to meet for coffee first? We can brainstorm some ideas before I get roped into hanging lights again.\n\n---\n\n\"Calvin, don't even start—you know I've been swamped at the pupuseria! Between the lunch rush and evening crowds, I barely have time to breathe. The new spot’s doing alright though, folks seem to love the view by the lake. You should swing by sometime—I’ll even let you skip the line.\"\n\"Booming’s an understatement—I’m running out of masa dough by 3 PM! And you know Lucia wouldn’t care; she’s too busy with her aura sessions. Yeah, the spicy salsa special’s still on Sundays—people come from all over for it. You better get here early though, or it’s gone by noon.\"\n\"Secret? Ha! It’s all about the family recipes—my abuela taught me every trick in the book. That and I don’t skimp on the cheese or the chicharrón. People can taste the love, Calvin. Plus, you know me—I can’t sit still, so I’m always tweaking the menu. You’ll see when you come.\""
+  }
+ ],
+ "readError": null
+}

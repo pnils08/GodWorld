@@ -1,0 +1,35 @@
+{
+ "popid": "POP-01083",
+ "name": "Antone Bautista",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Relief Pitcher / Oakland A's",
+  "Neighborhood": "West Oakland",
+  "OrginCity": "Dominican Republic",
+  "BirthYear": "2016",
+  "ageAt2042": 26,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "6",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00005",
+  "employerName": "Oakland Athletics",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 5 entries | ? → ? | Dominant:Neighborhood,Micro-Event,PrevEvening | Archetype:Drifter | Mods:a real fan | AsOf:c115]\nY3C2 — [Sports] hoped for a deep run near a busy plaza\nY3C4 — [Neighborhood] felt the pulse of the city center\nY3C4 — [QoL] found the corner shops busy on a weeknight\nY3C4 — [Neighborhood] noticed another new spot opening up in Downtown\nY3C4 — [Daily] caught a busker's tune on the corner and hummed it the rest of the walk\nY3C5 — [Daily] spent the evening sorting a box of things that used to be someone's\nY3C5 — [Neighborhood] heard the freight trains clanking near the Port and timed their breathing to the rhythm\nY3C5 — [Personal] saw someone running for the bus make it, and felt weirdly invested\nY3C7 — [Civic Perception] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C7 — [Personal] caught a stranger humming their song and felt briefly, wrongly, known near a new-construction corner\nY3C7 — [Civic Perception] braced for the sound of pile drivers and realized they had already started tuning it out\nY3C7 — [Daily] spent the evening sorting a box of things that used to be someone's\nY3C8 — [Neighborhood-Composure-Up-S] felt West Oakland riding a genuine good stretch near a porch-lit block\nY3C8 — [Personal-Composure-Up-S] found a quiet minute at a campus quad and let the week's noise settle\nY3C8 — [Civic Perception-Outabout-Up-S] took the long way home just to check the Baylight fence line's progress\nY3C9 — [QoL] noticed neighbors looking out for each other\nY3C10 — [Neighborhood-Outabout-Up-S] overheard a stranger asking the way to a new shop on the block and pointed them right to it\nY3C10 — [Lifestyle-Openness-Up-S] spent too long in a bookstore aisle they'd never stopped at\nY3C11 — [Daily-Warmth-Up-S] carried three boxes of canned goods from the pantry truck and felt it in their lower back\nY3C11 — [Lifestyle-Openness-Up-S] walked a different street home just to see it\nY3C12 — [Undocked-Audience] watched a journalist fly UNDOCKED and the whole block had a stake in it by the second mission\nY3C14 — [Civic Perception-Composure-Up-S] the West Oakland Stabilization Fund brings a sense of cautious optimism to the streets"
+ },
+ "page": [
+  {
+   "createdAt": "2026-11-12T18:30:29.364Z",
+   "type": "reflection",
+   "customId": "cp-POP-01083-c115-midday-thu",
+   "content": "New faces on the block this week, and that's good, but it's got me watching. The Stabilization Fund checks went out and now there's a moving truck on 24th that wasn't there before, and I caught myself counting the kids' bikes on the porch like I'm making a roster. I'm not stupid — I know what it means when a city starts paying people to move somewhere, and I've been in enough clubhouses to recognize a change in the lineup. But I also saw old Mrs. Delgado on the corner with a new neighbor, pointing at the bus stop and laughing about something, and that's the part that makes me feel okay. I just want the block to stay the block, you know, the kind of place where I can still walk to the BART in my flip-flops and nobody makes a big deal out of it."
+  }
+ ],
+ "readError": null
+}

@@ -1,0 +1,47 @@
+{
+ "popid": "POP-00078",
+ "name": "Sergio Aybar",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Catcher, Las Vegas Aviators (AAA)",
+  "Neighborhood": "Jack London",
+  "OrginCity": "Wisconsin",
+  "BirthYear": "2019",
+  "ageAt2042": 23,
+  "Gender": "male",
+  "MaritalStatus": "single",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00005",
+  "employerName": "Oakland Athletics",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 9 entries | ? → ? | Dominant:Personal,Neighborhood,Compressed | Archetype:Drifter | Mods:a real fan | AsOf:c117]\nY3C6 — [Personal] overheard a goodbye at the corner that sounded permanent, and carried it a block\nY3C6 — [PrevEvening] the holiday market at Jack London Square is bustling, the scent of roasted chestnuts mingling with the sound of carolers\nY3C6 — [Daily] weighed a weekend trip against the water heater and picked the water heater\nY3C7 — [Daily] slipped into the back pew at Foothill Baptist Tabernacle just to sit somewhere air-conditioned and quiet\nY3C7 — [Daily] felt the pressure of being watched—even when no one was watching\nY3C7 — [Neighborhood] walked the perimeter of the Coliseum District Development and tried to picture what it would look like in five years near a ferry-adjacent corner\nY3C7 — [Daily] coped with the colder winter evening near a ferry-adjacent corner\nY3C8 — [Public] posed for photos with young fans\nY3C8 — [Media] read the Tribune's front page twice — once for the news, once to see who was in it\nY3C8 — [Neighborhood-Sociability-Up-S] a flyer for a seniors lunch program flutters on a community bulletin board\nY3C8 — [Daily-Integrity-Up-S] showed up to set up the chairs in the fellowship hall because if they didn't do it, no one would\nY3C8 — [Personal-Composure-Up-S] found a quiet minute at a venue doorway and let the week's noise settle\nY3C9 — [Graduation] signed the first lease with a co-signer and a deep breath\nY3C9 — [Daily-Composure-Up-S] woke up at 5 AM just to have thirty minutes of total silence before the house woke up\nY3C9 — [Undocked-Audience] the kids could say Iris Pham before they could say the mayor's name\nY3C10 — [Lifestyle-Openness-Up-S] walked a different street home just to see it\nY3C10 — [Neighborhood-Sociability-Up-S] traded produce over a fence and came out ahead\nY3C11 — [Sports-Sociability-Up-S] saw their name in the sports pages again\nY3C12 — [Undocked-Audience] spent the walk home insisting Elijah Brown should have sold instead of holding\nY3C13 — [Daily-Family-Up-S] played a relative's voicemail twice before saving it again near a patio by the estuary\nY3C14 — [Daily-Drive-Up-M] stayed after school with Ty Yule to finish the project due in the morning\nY3C14 — [Daily-Fandom-Up-M] took Noor Ng to the game and explained the infield fly rule twice\nY3C14 — [Neighborhood-Warmth-Up-M] checked in on Maya Brooks at home and left a covered dish\nY3C14 — [Neighborhood-Sociability-Up-M] ran into Noor Ng at Twentieth Street Gallery and ended up staying"
+ },
+ "page": [
+  {
+   "createdAt": "2026-10-30T02:30:24.682Z",
+   "type": "reflection",
+   "customId": "cp-POP-00078-c113-night",
+   "content": "Honestly? It's the kid. Graduation's done, lease is signed, I got the room set up with a nightlight and a bookshelf I built myself. But I still wake up at 5 AM just to hear the quiet and make sure none of it's a dream. I'm not scared of the work—I'm scared of blinking and missing a single catch, on the field or off it. That's what keeps me moving: if I stop, I'll think too hard about how much is riding on me showing up every damn day."
+  },
+  {
+   "createdAt": "2026-11-11T02:19:25.307Z",
+   "type": "reflection",
+   "customId": "cp-POP-00078-c115-work-tue",
+   "content": "Saw my name in the same sentence as Colon and Calzado. Nobody asked about catcher, but they're asking. Calzado outhit the starter and played gold glove behind the dish — that's real pressure, and it changes what every bullpen I catch in Vegas means. I'm not blind: 77 overall with a 90 block and an 86 arm sounds nice on paper, but so does a backup with a .492 slugging. I keep checking the clock, waiting for the call that hasn't come."
+  },
+  {
+   "createdAt": "2026-11-14T15:15:42.577Z",
+   "type": "reflection",
+   "customId": "cp-POP-00078-c115-PRESS-sat-ckchab",
+   "content": "Saw my name in the same sentence as Colon and Calzado. Nobody asked about catcher, but they're asking. Calzado outhit the starter and played gold glove behind the dish — that's real pressure, and it changes what every bullpen I catch in Vegas means. I'm not blind: 77 overall with a 90 block and an 86 arm sounds nice on paper, but it's the games that matter."
+  }
+ ],
+ "readError": null
+}

@@ -1,0 +1,35 @@
+{
+ "popid": "POP-00145",
+ "name": "Janelle Rourke",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "ASSISTANT DISTRICT ATTORNEY (Community Safety)",
+  "Neighborhood": "Uptown",
+  "OrginCity": "Oakland",
+  "BirthYear": "2010",
+  "ageAt2042": 32,
+  "Gender": "female",
+  "MaritalStatus": "single",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00022",
+  "employerName": "Alameda County Courts",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 11 entries | ? → ? | Dominant:Civic Perception,Personal,Compressed | Archetype:Connector | Mods:outgoing | AsOf:c117]\nY3C6 — [Neighborhood] noticed another new spot opening up in Uptown\nY3C6 — [Civic Perception] attended a community feedback session for the Fruitvale Transit Hub Phase II and actually felt heard\nY3C6 — [Neighborhood] walked past bars opening for the evening\nY3C7 — [Civic] reviewed scheduling conflicts for senior leadership\nY3C7 — [CivicRole-Up-M] Shop owners in Uptown pooled money for corridor lights and asked them to be there when they went on.\nY3C7 — [Personal] saw someone running for the bus make it, and felt weirdly invested\nY3C7 — [Personal] watched someone repair a fence for an hour and wondered when they last finished anything\nY3C7 — [Sports] bought a new A's jersey and a sense of anticipation hangs in the air\nY3C7 — [Neighborhood] attended a small local gathering and stayed later than planned\nY3C8 — [Personal-Composure-Up-S] balanced the weight of the office with personal needs\nY3C9 — [Daily-Family-Up-S] cooked an old family recipe from memory, mostly getting it right\nY3C9 — [PrevEvening-Sociability-Up-S] avoided Downtown after hearing about last night's crowds near a street mural\nY3C9 — [Civic Perception-Composure-Up-S] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C10 — [CivicRole-Up-S] A corner market in Uptown added a second register and the owner joked about a third.\nY3C10 — [Micro-Event-Composure-Up-S] realized the same seven meals had rotated for a month, and shrugged\nY3C11 — [Neighborhood-Outabout-Up-S] caught themselves bragging a little about the neighborhood lately\nY3C12 — [Background-Sociability-Up-S] lent a neighbor a tool and got a story back with it\nY3C12 — [Personal-Warmth-Up-S] heard a kid explain something to a parent with total authority and grinned\nY3C13 — [Civic Perception-Openness-Down-S] walked past the renderings for the Temescal Community Health Center and decided it would never look like that\nY3C13 — [Personal-Integrity-Down-S] said the previous meeting ran late to cover arriving after it started\nY3C14 — [Media-Sociability-Down-S] heard the recap of last night's game start up at the counter and took the coffee to go\nY3C14 — [Daily-Warmth-Up-S] carried three boxes of canned goods from the pantry truck and felt it in their lower back"
+ },
+ "page": [
+  {
+   "createdAt": "2026-10-14T18:16:12.923Z",
+   "type": "reflection",
+   "customId": "cp-POP-00145-c111-PRESS",
+   "content": "I bought a new A's jersey and, honestly, it's been really exciting to put it on. There's this sense of anticipation hanging in the air that I just can't shake. I'm looking forward to the next season, maybe even catching a game or two."
+  }
+ ],
+ "readError": null
+}

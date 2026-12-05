@@ -1,0 +1,39 @@
+{
+ "popid": "POP-00993",
+ "name": "Tomas Ochoa",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "student",
+  "Neighborhood": "Laurel",
+  "OrginCity": "",
+  "BirthYear": "2030",
+  "ageAt2042": 12,
+  "Gender": "male",
+  "MaritalStatus": "youth",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [
+   "POP-00706"
+  ],
+  "parentNames": [
+   "Rosa Ochoa"
+  ],
+  "EmployerBizId": null,
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 5 entries | ? → ? | Dominant:Neighborhood,Compressed,Sports | Archetype:Drifter | AsOf:c116]\nY2C51 — [Sports] taped the A's season schedule inside the hall closet door near a neighborhood bakery\nY2C52 — [Holiday] the holiday season brings warmth to the city, with Hanukkah lights twinkling in windows and festive gatherings filling the air.\nY2C52 — [Sports] picked a favorite Oak before the team had even settled its rotation\nY2C52 — [Neighborhood] stepped over a puddle reflecting the Tribune Tower neon and thought about taking a picture\nY2C52 — [Neighborhood] walked through the alleyways behind Telegraph to avoid the weekend crowd\nY3C1 — [Sports] the chatter at the corner store turns to the A's recent win and the Oaks' pre-season frustrations\nY3C1 — [Media] disagreed with a Tribune column out loud to an empty kitchen\nY3C1 — [Neighborhood] walked past another papered-over storefront in Laurel\nY3C1 — [Weather] watched fog settle over Laurel while the rest of the city stayed clear\nY3C2 — [Community] got walked to school by a neighbor when the morning went sideways\nY3C2 — [Cultural] sang the school-concert song in the shower until the house knew it too\nY3C3 — [Community] kept a secret code with a best friend that lasted three whole days\nY3C4 — [Cultural] painted a mural on butcher paper across the kitchen floor\nY3C5 — [Community] started a club at recess with two members and a constitution\nY3C6 — [Civic] helped hand out flyers for the block party and took the job very seriously\nY3C7 — [Education] asked the teacher a question nobody in the room could answer and liked that\nY3C9 — [Education] got the long-division thing, finally, and explained it to the cat\nY3C10 — [Education] got the long-division thing, finally, and explained it to the cat\nY3C11 — [Team-Drive-Up-S] wore the new cleats to school even though there was no practice\nY3C12 — [Community] joined the chess table at lunch and lost to the same kid four times, gladly\nY3C13 — [Civic-Warmth-Up-S] made a sign for the neighborhood garden and spelled everything right\nY3C14 — [Team-Drive-Up-S] ran the bases at the park until the streetlights came on\nY3C14 — [Community-Warmth-Up-S] kept a secret code with a best friend that lasted three whole days"
+ },
+ "page": [
+  {
+   "createdAt": "2026-10-16T22:00:27.055Z",
+   "type": "reflection",
+   "customId": "cp-POP-00993-c111-CONVO",
+   "content": "Oh man, don't remind me! My dad still brings that up every time he sees a toolbox. But at least we figured out which end of the hammer to use by the end of it.\nYeah, we did pretty good for a couple of kids with zero clue what we were doing. My mom said she could hear us arguing from inside the house, but she was proud we finished it anyway.\nSame here, honestly. I think about how we'd just sit there staring at the problem until one of us got a wild idea. We didn't always fix it right, but we never gave up either."
+  }
+ ],
+ "readError": null
+}

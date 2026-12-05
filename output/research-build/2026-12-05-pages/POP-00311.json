@@ -1,0 +1,47 @@
+{
+ "popid": "POP-00311",
+ "name": "Andre Lee",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Electrician",
+  "Neighborhood": "Jack London",
+  "OrginCity": "",
+  "BirthYear": "1986",
+  "ageAt2042": 56,
+  "Gender": "",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "3",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "SELF_EMPLOYED",
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 13 entries | ? → ? | Dominant:Neighborhood,Civic Perception,Sports | Archetype:Connector | Mods:magnetic,steady,devoted to family | AsOf:c115]\nY3C3 — [Neighborhood] noticed the creative energy around Temescal\nY3C4 — [Sports] watched the kids on the corner re-enact the play twice, arguing the call both times\nY3C4 — [Neighborhood] dodged the running groups circling the lake and found a quiet bench near the pergola\nY3C4 — [Daily] woke up at 5 AM just to have thirty minutes of total silence before the house woke up\nY3C5 — [PrevEvening] left the playoff watch party with hoarse vocals and sticky shoes\nY3C5 — [PrevEvening] the holiday market at Jack London Square is bustling, the scent of roasted chestnuts mingling with the sound of carolers\nY3C5 — [Personal] watched an old man feed pigeons like a ritual and wondered what theirs was\nY3C6 — [Neighborhood] argued about the best tamale cart on International Boulevard and refused to back down\nY3C7 — [Background] a mover's truck idles outside a newly renovated building\nY3C7 — [Personal] realized they're becoming more like an older relative — and didn't mind\nY3C8 — [Daily-Integrity-Up-S] put on their good suit for the Sunday service because some traditions still matter\nY3C8 — [Neighborhood-Composure-Down-S] noticed a familiar face missing from the morning routine\nY3C9 — [Household] discussed light city news with household members\nY3C9 — [Daily-Composure-Up-S] slipped into the back pew at Foothill Baptist Tabernacle just to sit somewhere air-conditioned and quiet\nY3C9 — [TrustGuarded] had it out with Noor Ng, and it did not settle\nY3C10 — [Personal-Openness-Up-S] saw a stranger laugh at their phone and invented the joke all the way home\nY3C10 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit\nY3C11 — [Neighborhood-Warmth-Up-S] helped someone carry groceries up the block\nY3C11 — [Daily-Family-Up-S] let the phone ring twice before answering so it wouldn't seem like they'd been waiting near a bar patio\nY3C11 — [Media] read the Tribune's front page twice — once for the news, once to see who was in it\nY3C12 — [PrevEvening-Outabout-Up-S] stood by the bar at a patio by the estuary, nodding along to the DJ’s set\nY3C12 — [Lifestyle-Outabout-Up-S] browsed a busy weekend market in Jack London near a ferry-adjacent corner\nY3C12 — [Civic Perception-Openness-Down-S] read the flyer about the Fruitvale Transit Hub delays and shook their head at the timeline near the waterfront\nY3C13 — [Household-Family-Up-S] wrangled the kids through the bedtime routine\nY3C13 — [Neighborhood-Composure-Down-S] navigated around a film crew blocking the sidewalk near the waterfront and rolled their eyes\nY3C13 — [Personal-Integrity-Down-S] agreed to keep the secret and mentioned it before the day ended\nY3C13 — [Daily-Composure-Up-S] paid a bill early just because the option existed\nY3C13 — [Media-Warmth-Down-S] found their neighborhood in the Tribune again and resented, a little, who got quoted\nY3C13 — [Home-Composure-Up-S] ten weeks in Jack London — the move worked\nY3C14 — [Daily-Sociability-Up-S] stayed thirty minutes after the service just catching up in the parking lot\nY3C14 — [Neighborhood-Outabout-Up-S] caught themselves bragging a little about the neighborhood lately\nY3C14 — [Neighborhood-Sociability-Down-M] crossed the street rather than pass Noor Ng\nY3C14 — [LifeEvent-Home-Up-S] Saved more this month than planned and the house talk at dinner got specific."
+ },
+ "page": [
+  {
+   "createdAt": "2026-07-13T17:30:19.204Z",
+   "type": "reflection",
+   "customId": "cp-POP-00311-c101-midday",
+   "content": "Walking past that old lamppost on 49th again—the one with the gnarly scar where the wiring shorted last winter. Still haven’t gotten around to fixing it myself, even though I know exactly what’s wrong. Funny how folks lean against it like it’s just another post, not noticing the hum’s off. Makes me wonder what else we touch every day without really seeing. But hey, city’ll get to it when they get to it."
+  },
+  {
+   "createdAt": "2026-08-04T05:33:39.405Z",
+   "type": "reflection",
+   "customId": "cp-POP-00311-c102-PRESS",
+   "content": "Honest take? I’ll tell you—I double-checked my locks twice this week after hearing about break-ins two streets over. That’s not me being paranoid; that’s me knowing Mrs. Liang’s nephew had his tools stolen out of his van last month. \n\nBut here’s the thing: Temescal’s always been a mix. You got the A’s players living in those nice condos near the BART, and you got folks like me who’ve been here long enough to remember when that artisanal donut shop was a hardware store. The stats might say crime’s down, but my neighbor Noor—who I’ve butted heads with more times than I can count—she’s right when she says it’s about *where* you’re looking. \n\nI walked past the Islamic Center yesterday, saw the line for counseling services. People don’t queue up like that if they’re feeling safe. But then again, last weekend at that block gathering over on 45th? We stayed past dark, laughing like old times. So is it safer? Depends on the block, the"
+  },
+  {
+   "createdAt": "2026-12-04T23:00:32.270Z",
+   "type": "reflection",
+   "customId": "cp-POP-00311-c118-CONVO-fri",
+   "content": "Priya, good to see you. That radio's been sitting there long enough it's probably part of the decor now. Yeah, I got a minute—my truck's not going anywhere.\nYeah, I know the guy—he's a decent fella, pays his bills on time. Why, you thinking about moving the shop there? That spot's got good bones, but the plumbing's older than my first truck.\nThat landlord's always looking for somebody steady, not just some fly-by-night. I can put in a good word for you, but you know how he is—he's gonna want to see that you're not gonna turn the place into a flea market. You got a solid plan for the layout?"
+  }
+ ],
+ "readError": null
+}

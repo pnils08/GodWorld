@@ -1,0 +1,41 @@
+{
+ "popid": "POP-00635",
+ "name": "Mei Chen",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Gallery Owner/Curator",
+  "Neighborhood": "Chinatown",
+  "OrginCity": "",
+  "BirthYear": "1994",
+  "ageAt2042": 48,
+  "Gender": "female",
+  "MaritalStatus": "single",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "SELF_EMPLOYED",
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 8 entries | ? → ? | Dominant:Personal,Daily,Compressed | Archetype:Drifter | Mods:a real fan | AsOf:c116]\nY2C52 — [Reputation] told the table Walker got robbed by the fuel price and would not hear otherwise near a small bakery line\nY2C52 — [Daily] made a quick stop at a herb shop\nY3C1 — [Background] had a quiet moment at home\nY3C1 — [Civic Perception] saw an Oakland Alternative Response Initiative team de-escalate a situation quietly on the corner\nY3C2 — [Civic Perception] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots near the market street\nY3C2 — [Neighborhood] grabbed coffee from the cart outside Kaiser Permanente Oakland before the morning rush hit near a herb shop\nY3C4 — [Casino] the slip came back empty\nY3C5 — [Education] engaged lightly with educational or informational content\nY3C5 — [Civic Perception] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C6 — [Neighborhood] helped someone carry groceries up the block\nY3C7 — [Civic Perception] read the flyer about the Fruitvale Transit Hub delays and shook their head at the timeline near a family-run counter\nY3C7 — [Undocked-Audience] explained to the table that the board is only credits brought home, added up over every night a pilot has flown, and nothing else on the screen counts\nY3C7 — [Neighborhood] stopped by a herb shop and noticed something small\nY3C8 — [Sports-Win] hung the new Oaks banner in the window facing the street\nY3C9 — [Civic Perception-Composure-Up-S] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C10 — [Civic Perception-Sociability-Up-S] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C10 — [Civic Perception-Composure-Down-S] recognized the OARI van idling outside the corner store and knew better than to ask who they were waiting for\nY3C11 — [Daily-Warmth-Up-S] organized the clothing drive donations and recognized a coat they had donated two years ago\nY3C12 — [Civic Perception-Sociability-Up-S] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C12 — [Media] read the Tribune's front page twice — once for the news, once to see who was in it\nY3C13 — [Personal-Openness-Up-S] saw a stranger laugh at their phone and invented the joke all the way home\nY3C13 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit\nY3C14 — [Neighborhood-Openness-Up-S] noticed increased cultural activity in the area\nY3C14 — [Daily-Family-Up-S] treated the family to takeout on a Friday and called it earned\nY3C14 — [Personal-Warmth-Down-S] smiled when an old friend got the date of their meetup wrong"
+ },
+ "page": [
+  {
+   "createdAt": "2026-10-28T18:15:57.289Z",
+   "type": "reflection",
+   "customId": "cp-POP-00635-c113-PRESS",
+   "content": "To be honest, it's a bit worrying to see some of our local businesses struggling. I stopped by my usual lunch spot just now and it's closed with a notice on the door. I've been going there for years. The medical emergency on the sidewalk doesn't help the vibe either. I'm hoping the Oakland Alternative Response Initiative continues to make a positive impact, it's been great to see residents feeling safer."
+  },
+  {
+   "createdAt": "2026-11-27T19:16:09.372Z",
+   "type": "reflection",
+   "customId": "cp-POP-00635-c117-PRESS-fri-hommpe",
+   "content": "Kai — good to see you. Come in, come in. Let me close this door, it's loud out there.\n\nTo be straight with you: yes, it's happened. More than once. And I can tell you exactly what I see when that name starts pulling.\n\nFirst, I see hope. The artist gets their moment. Maybe they've been grinding for ten years, and now the room is full and people are whispering their name like it's a secret. That part — I love that part. It's real, and it's earned.\n\nBut I also see the edges of the room. The folks who came for the name and leave before they've seen the whole show. They walk past the quieter pieces, the ones that don't announce themselves. And I see the other artists — the ones who are just as good, who are in the same building, who watch the crowd form a line at one door and skip theirs entirely.\n\nWho gets left out? The ones who aren't famous yet. The ones who haven't had their name pulled through a stranger's mouth. And the people in the neighborhood who can't afford the ticket, or who feel like a gallery isn't for them. That's the part that keeps me up.\n\nSo my job — my real job — is to catch some of that pull and redirect it. Get the stranger to stay five more minutes. Walk them past the piece they didn't come for. Make sure the door stays open to the street, not just to the name.\n\nYou asked, so I'll say it: the pull is a tide. It lifts some boats, and it leaves others beached. I'm just trying to"
+  }
+ ],
+ "readError": null
+}

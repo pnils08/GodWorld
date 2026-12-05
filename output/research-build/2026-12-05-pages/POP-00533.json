@@ -1,0 +1,101 @@
+{
+ "popid": "POP-00533",
+ "name": "Travis Coles",
+ "tier": "1",
+ "status": "Active",
+ "row": {
+  "RoleType": "Starting Pitcher, Oakland A's",
+  "Neighborhood": "Downtown",
+  "OrginCity": "South Carolina",
+  "BirthYear": "2020",
+  "ageAt2042": 22,
+  "Gender": "male",
+  "MaritalStatus": "single",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00005",
+  "employerName": "Oakland Athletics",
+  "CitizenBio": "An only child raised in the Lowcountry by a greenskeeper father and a labor-and-delivery nurse mother, he was a scratch golfer by 15 and pitched the final of the 2031 Little League World Series at 12, which his team won. Finished high school a year early, spent one season at Spartanburg Methodist and went to Washington in the first round of the 2037 draft. Lost fifteen games as a rookie for a bad Nationals team, then made the 2040 All-Star team with a 2.05 ERA before the A's traded for him that November. Oakland fans first mourned the prospects he cost, until he threw a one-hit, 14-strikeout complete game in his A's debut. In 2041 he started the All-Star Game, led the majors with 254 strikeouts, won the Cy Young, finished second in MVP voting and won a World Series. Throws a 98 mph four-seamer with a curve, slider, splitter and cutter, works fast and says almost nothing. Still plays golf on off days, alone and early, and says \"Golf taught me the target never moves. Baseball taught me it does. I wanted the one that moves.\"",
+  "LifeHistory": "[Compressed: 11 entries | ? → ? | Dominant:Sports,Civic Perception,Neighborhood | Archetype:Drifter | Mods:a real fan | AsOf:c116]\nY3C4 — [PrevEvening] a DJ spins records at a crowded bar near Broadway, the bassline thumping through the foggy night\nY3C4 — [PrevEvening] lined up at the night market stall that always runs out of skewers by 10pm near a late-night diner\nY3C5 — [Neighborhood] dodged the running groups circling the lake and found a quiet bench near the pergola\nY3C5 — [PrevEvening] noticed neighbors being more watchful today\nY3C5 — [PrevEvening] overheard someone saw Eric Taveras at East Bay Meditation Center in Downtown last night\nY3C6 — [FirstFriday] soaked in the community arts scene near a public office lobby\nY3C6 — [Civic Perception] saw an Oakland Alternative Response Initiative team de-escalate a situation quietly on the corner\nY3C6 — [Personal] kept a small promise to themselves nobody else knew about near City Hall steps\nY3C6 — [PrevEvening] stayed cautious after hearing last night felt tense\nY3C7 — [Daily] checked the housing market in Rockridge on their lunch break and realized they could actually afford it\nY3C8 — [Lifestyle-Openness-Up-S] looked up how something works and came away more amazed, not less near a bench outside the courthouse\nY3C8 — [Work] badged into the Baylight office early and tried not to think about the protestors from last month\nY3C9 — [Civic Perception-Openness-Down-S] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C9 — [Neighborhood-Sociability-Up-S] passed the community clinic line and recognized three people they went to high school with\nY3C9 — [ConnectionWithdrawn] had not really talked to Jun Fisher in a while\nY3C10 — [Sports-Sociability-Up-S] got asked about the club at a family dinner\nY3C11 — [PrevEvening-Composure-Down-S] stayed cautious after hearing last night felt tense\nY3C11 — [Daily-Integrity-Up-S] put on their good suit for the Sunday service because some traditions still matter\nY3C12 — [Background-Composure-Up-S] unpacked a box that had stayed sealed since the last move\nY3C12 — [ConnectionMaintained] picked things back up with Jun Fisher\nY3C13 — [Daily-Warmth-Down-S] sorted the donation bags and judged, privately, what people had seen fit to give\nY3C14 — [Civic Perception-Openness-Down-S] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C14 — [Daily-Fandom-Up-M] took Jun Fisher to the game and explained the infield fly rule twice"
+ },
+ "page": [
+  {
+   "createdAt": "2026-09-18T01:10:51.094Z",
+   "type": "reflection",
+   "customId": "cp-POP-00533-c107-PRESS",
+   "content": "The energy in the clubhouse is electric right now. Everyone’s locked in, focused, and you can feel the confidence building after that first win. It’s like we’ve all got this shared understanding—we’re here to compete, and we’re not backing down.\n\n---\n\nI've felt the city's energy shift with our recent wins, it's like the whole community is coming together and feeding off our momentum. As a player, it's an incredible feeling to know that our performance is having a direct impact on the people around us."
+  },
+  {
+   "createdAt": "2026-09-19T05:44:47.157Z",
+   "type": "reflection",
+   "customId": "cp-POP-00533-c107-work",
+   "content": "Six innings, nine hits, two runs—not my sharpest, but I kept us in it. That’s the job. Feels good to know I did my part, even if it wasn’t perfect. The boys pulled it out in the end, and that’s what matters. Tonight, I’ll let the adrenaline fade, but tomorrow, I’ll be back at it. Always another pitch to throw."
+  },
+  {
+   "createdAt": "2026-09-23T01:19:31.941Z",
+   "type": "reflection",
+   "customId": "cp-POP-00533-c108-work",
+   "content": "Twelve and a third innings down, more to go. That ERA’s still higher than I want—gotta tighten up the command, especially with Philly coming. But the boys are rolling, and that’s what matters. Feels like every pitch carries more weight now, like the city’s leaning in. We’ve been here before, but this one… this one’s got a different edge. Just gotta keep doing my job. One inning at a time.\n\n---\n\nTwelve and a third innings down, more to go. That ERA’s still higher than I want—gotta tighten up the command, especially with Philly coming. But the boys are rolling, and that’s what matters. Feels like every pitch carries more weight now, like the city’s leaning in. We’ve been here before, but this one… this one’s gonna hit different."
+  },
+  {
+   "createdAt": "2026-09-30T01:20:35.072Z",
+   "type": "reflection",
+   "customId": "cp-POP-00533-c109-work",
+   "content": "Gotta be better. Four runs is too many, especially now. Fastball was flat, couldn’t locate the slider where I wanted—Phillies don’t miss those mistakes. But we’re even, and that’s the thing. Tomorrow’s a new day, another chance to tighten it up. Ball’s back in my hand soon enough.\n\n---\n\nFour earned. That’s the number that sticks. Not the six strikeouts, not the innings—four. Phillies don’t let you get away with mistakes, and today, I made too many. Fastball didn’t have the late life, slider hung a couple times. Gotta be sharper. But we’re even, and that’s baseball. Tomorrow’s another day to make it right."
+  },
+  {
+   "createdAt": "2026-10-07T01:22:09.210Z",
+   "type": "reflection",
+   "customId": "cp-POP-00533-c110-work",
+   "content": "Four earned. That’s the number that sticks. Fastball didn’t have the life, slider didn’t bite—Phillies don’t let those slide. Six innings, but it’s the four that haunt. Gotta be sharper next time. Can’t let the moment get too big, can’t let the city down. Ball’s back in my hand soon enough."
+  },
+  {
+   "createdAt": "2026-10-14T01:18:54.520Z",
+   "type": "reflection",
+   "customId": "cp-POP-00533-c111-work",
+   "content": "Four earned. That’s the number that stays with me no matter how many times I replay the slider that didn’t bite or the fastball that sat flat. Six innings is six innings, but against a lineup like that, you can’t gift them anything. The boys battled back, but my job is to keep us ahead, not tied. I already know what the film’s gonna say, and I’ll own it—then I’ll get back to work.\n\n---\n\nFour earned. That’s the line. I can’t dress that up. Fastball was flat, slider didn’t have its bite — and Philly, they don’t let you breathe when you’re off. Six innings is six, but I left the bullpen too much to do. I keep telling myself it’s one start, but the next one can’t come soon enough. I know what I gotta fix; now it’s just about doing it."
+  },
+  {
+   "createdAt": "2026-10-21T01:19:09.998Z",
+   "type": "reflection",
+   "customId": "cp-POP-00533-c112-work",
+   "content": "Four runs. That’s what’s sitting with me. Six innings is a start, but the ball was flat, and the slider just didn’t bite when I needed it. The Phillies don’t miss mistakes like that. I keep replaying the ones I left over the plate, and I can’t shake the feeling that I let the team down in a big spot. But the clubhouse is tight, nobody’s pointing fingers, and I’ve already got the next one in my head. I’ll be better.\n\n---\n\nFour runs in six innings. That’s the line, and I can’t pretend it’s something else. The fastball sat up, the slider didn’t bite, and the Phillies made me pay for every inch of it. I know I left the pen with the game even, but that’s not the point—the point is I got outpitched when the city needed me to be the anchor. I’ll be back on the horse in a couple days, and I’ll be sharper. That’s the only way I know how to answer this."
+  },
+  {
+   "createdAt": "2026-10-28T01:19:16.871Z",
+   "type": "reflection",
+   "customId": "cp-POP-00533-c113-work",
+   "content": "Four runs is too many. I know the line says six innings, but I gave up four earned and that’s what I’m chewing on. The fastball was flat, slider didn’t bite where I wanted—Phillies don’t miss those mistakes. I keep seeing the ones I left over the plate, and it’s not about the scoreboard, it’s about letting the guys down in a big spot. Ball’s back in my hand soon enough. That’s the only thing that matters.\n\n---\n\nFour runs. That’s the number I keep coming back to, not the six innings or the six punchouts. The fastball was flat, my slider didn’t bite when I needed it, and that lineup doesn’t miss mistakes like that. I know I kept us in it, but I left too many over the plate and let the moment get bigger than it should’ve been. Tomorrow I’ll watch the video, find the spin, and make sure that ball comes out of my hand different next time."
+  },
+  {
+   "createdAt": "2026-11-04T02:19:06.359Z",
+   "type": "reflection",
+   "customId": "cp-POP-00533-c114-work-tue",
+   "content": "Sitting with the six innings, the four runs. That line’s what they see, but I see the two sliders I left belt-high to Schwarber and Harper's first-pitch fastball I didn't get inside enough on. The ERA’s still okay, the arm feels fine, but I keep coming back to that I didn't give the bullpen a clean game. We won, so the boys pick me up, but I don't like needing that. Tomorrow I throw my pen, work the grip on the slider, and make sure that pitch doesn't hang like that again."
+  },
+  {
+   "createdAt": "2026-11-06T02:19:17.906Z",
+   "type": "reflection",
+   "customId": "cp-POP-00533-c114-work-thu",
+   "content": "Eighteen outs. That’s what I keep coming back to. Eighteen outs and I gave them eleven clean ones. The rest was sliders that didn't slide and a fastball that didn't get in. The line says 6 IP, 4 ER — fine enough on a Tuesday, but we're not playing Tuesdays right now. I know the arm's got more, and that's what sits with me. Not the box score. The two, three pitches I left where they could hurt me."
+  },
+  {
+   "createdAt": "2026-11-06T19:16:37.135Z",
+   "type": "reflection",
+   "customId": "cp-POP-00533-c114-PRESS-fri-ijhfhi",
+   "content": "To be honest, I haven't really thought much about Benji Dillon's rising fame. I'm focused on my own game and the A's season. I know he's a teammate, but I don't really know him personally. I've seen his name in the papers, though."
+  },
+  {
+   "createdAt": "2026-11-20T19:16:31.137Z",
+   "type": "reflection",
+   "customId": "cp-POP-00533-c116-PRESS-fri-pklpah",
+   "content": "I've seen Benji Dillon around Rockridge a few times, and it's clear he's getting more attention. As a player, you're used to being recognized, but it's different when it's outside the ballpark. I've had fans come up to me and mention his name, talk about his game. It's like the whole city is buzzing about the A's right now, and Benji's part of that. I don't know him personally that well, but it's cool to see him being recognized like that."
+  }
+ ],
+ "readError": null
+}

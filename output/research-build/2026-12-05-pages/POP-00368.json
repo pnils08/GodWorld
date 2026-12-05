@@ -1,0 +1,35 @@
+{
+ "popid": "POP-00368",
+ "name": "Dom Will",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Machine Learning Engineer (Oakmesh Systems)",
+  "Neighborhood": "West Oakland",
+  "OrginCity": "",
+  "BirthYear": "1991",
+  "ageAt2042": 51,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "4",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00009",
+  "employerName": "Oakmesh Systems",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 15 entries | ? → ? | Dominant:Civic Perception,Neighborhood,Compressed | Archetype:Striver | Mods:driven | AsOf:c117]\nY3C7 — [Neighborhood] dodged the running groups circling the lake and found a quiet bench near the pergola\nY3C8 — [Neighborhood-Outabout-Up-S] noticed the campus crowd spilling onto the sidewalks\nY3C8 — [Work] drank the free cold brew in the company kitchen and felt completely disconnected from the neighborhood outside\nY3C8 — [Civic Perception-Openness-Up-S] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence\nY3C8 — [Neighborhood-Composure-Up-S] watched the fog roll over the port cranes from their front window\nY3C8 — [Lifestyle-Openness-Up-S] listened to a style of music they'd always skipped, twice\nY3C9 — [Sports-Fandom-Up-S] the chatter at the corner store turns to the A's recent win and the Oaks' pre-season frustrations\nY3C9 — [Sports-Win] caught the Oaks chatter at the gym and joined in like a regular\nY3C10 — [Sports-Win] hung the new Oaks banner in the window facing the street\nY3C10 — [Neighborhood-Sociability-Up-S] attended a small local gathering and stayed later than planned\nY3C11 — [Sports-Fandom-Up-S] the crack of a bat echoes from a nearby screen, drawing a small crowd of pedestrians to pause\nY3C11 — [Background-Openness-Up-S] rearranged the front room and kept walking in to look at it\nY3C11 — [Micro-Event-Composure-Up-S] caught the coffee order coming out of their mouth before deciding to order it\nY3C11 — [Sports-Fandom-Up-S] listened to the ninth inning on the porch radio and let the street hear it too\nY3C12 — [Maneuver-Climb] playing to climb — the money next\nY3C12 — [PrevEvening-Sociability-Up-S] avoided Uptown after hearing about last night's crowds\nY3C12 — [Neighborhood-Outabout-Down-S] griped about West Oakland over dinner near an old warehouse corridor\nY3C12 — [Work] badged into the Baylight office early and tried not to think about the protestors from last month\nY3C13 — [Daily-Family-Up-S] cooked an old family recipe from memory, mostly getting it right\nY3C13 — [PrevEvening-Outabout-Up-S] overheard coworkers talking about last night's scene\nY3C14 — [Neighborhood-Sociability-Up-M] ran into Lila Patty at Vance's Vintage and ended up staying\nY3C14 — [Lifestyle-Openness-Down-S] put the unfamiliar spice back on the shelf and reached for the old jar"
+ },
+ "page": [
+  {
+   "createdAt": "2026-09-28T18:16:54.208Z",
+   "type": "reflection",
+   "customId": "cp-POP-00368-c109-PRESS",
+   "content": "Oakmesh feels like we're building something real here - not just another tech bubble. Marcus keeps us focused on civic impact, not just profit. Civis down the street? Elias runs a tight ship, all that urban intelligence work. You see their drone fleet buzzing around sometimes. Coastline's got cranes up everywhere - hard to miss them. But it's the small crews, like our construction guys, that make the neighborhood hum."
+  }
+ ],
+ "readError": null
+}

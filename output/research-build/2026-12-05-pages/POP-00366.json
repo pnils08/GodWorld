@@ -1,0 +1,47 @@
+{
+ "popid": "POP-00366",
+ "name": "Alicia Hernandez",
+ "tier": "4",
+ "status": "Retired",
+ "row": {
+  "RoleType": "Coffee Roaster",
+  "Neighborhood": "Uptown",
+  "OrginCity": "",
+  "BirthYear": "1967",
+  "ageAt2042": 75,
+  "Gender": "female",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "3",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "SELF_EMPLOYED",
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 10 entries | ? → ? | Dominant:Neighborhood,Compressed,Daily | Archetype:Connector | Mods:outgoing,warm,family-minded | AsOf:c116]\nY3C2 — [Sports] traded an extra ticket for a promise to bring the kid next time\nY3C2 — [Personal] noticed younger people asking them for advice now\nY3C3 — [Neighborhood] walked past the old Mandela Parkway encampment site and felt the quiet tension of the new development\nY3C3 — [Daily] caught a busker's tune on the corner and hummed it the rest of the walk near a late-night counter\nY3C3 — [Daily] carried three boxes of canned goods from the pantry truck and felt it in their lower back\nY3C5 — [Background] reorganized a closet and found something thought lost\nY3C5 — [Daily] checked the front door lock three times after everyone else was asleep\nY3C6 — [Civic Perception] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C6 — [Sports] wore the green-and-gold cap to the corner store and got three nods for it\nY3C6 — [Lifestyle] tried a new recipe that mostly worked\nY3C7 — [Personal] overheard a goodbye at the corner that sounded permanent, and carried it a block\nC113 — [Retirement] transitioned into retirement\nY3C9 — [PrevEvening-Composure-Down-S] noticed neighbors being more watchful today\nY3C10 — [Daily-Family-Up-S] walked a grandchild the slow way around the block, naming every dog they passed\nY3C11 — [Civic Perception-Openness-Up-S] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence near a street mural\nY3C11 — [Daily-Family-Up-S] walked a grandchild the slow way around the block, naming every dog they passed\nY3C12 — [Neighborhood-Outabout-Up-S] walked through Uptown's gallery district\nY3C12 — [Neighborhood-Outabout-Up-S] overheard a stranger asking the way to a new shop on the block and pointed them right to it\nY3C12 — [Undocked-Audience] explained to the table that the board counts what the galaxy itself writes down — a first jump, ten systems seen, fuel handed to another captain — and credits only break a tie\nY3C12 — [Background-Composure-Down-S] couldn't sleep for the wind rattling the window frame\nY3C13 — [Neighborhood-Composure-Down-S] waited a long while for a table at the supper club\nY3C13 — [Neighborhood-Sociability-Down-S] chose the self-checkout to skip the usual few words with the cashier\nY3C13 — [Civic Perception-Openness-Down-S] walked past the renderings for the Temescal Community Health Center and decided it would never look like that\nY3C13 — [Daily-Family-Up-S] wrote half a letter to family, then decided to call instead\nY3C14 — [Background-Fandom-Up-S] watched part of a daily sports highlight\nY3C14 — [Personal-Integrity-Down-S] said they had read the book their sister kept asking about"
+ },
+ "page": [
+  {
+   "createdAt": "2026-10-26T18:40:53.611Z",
+   "type": "reflection",
+   "customId": "cp-POP-00366-c113-PRESS",
+   "content": "I've seen Maren Johns get promoted, and I heard they work as a Psychotherapist in Rockridge. I don't know them personally, but it's nice to see people getting recognized for their work, especially after 49 years. It's a big deal."
+  },
+  {
+   "createdAt": "2026-11-07T13:30:21.151Z",
+   "type": "reflection",
+   "customId": "cp-POP-00366-c114-morning-sat",
+   "content": "The alarm didn't go off, and for a second I forgot and reached for it anyway. Then I just lay there, listening to the house. It's strange, the quiet. Forty-some years of waking to the smell of beans before I even had my coffee, and now I wake to the smell of my own sleep. I keep expecting to feel lost, but mostly I feel the weight of my own hours, and that's not bad. I made myself a proper breakfast this morning, eggs and the good bread, and I ate it slow. I think that's the change—I'm learning to be a person instead of a schedule."
+  },
+  {
+   "createdAt": "2026-11-08T15:15:17.270Z",
+   "type": "reflection",
+   "customId": "cp-POP-00366-c114-PRESS-sun-ndjmap",
+   "content": "To be honest, the A's haven't really affected my business or daily life that much. I mean, I'm happy when they're doing well, but I'm not really connected to the team. I've been too busy with my own transition into retirement to pay much attention."
+  }
+ ],
+ "readError": null
+}

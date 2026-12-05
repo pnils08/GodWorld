@@ -1,0 +1,143 @@
+{
+ "popid": "POP-00159",
+ "name": "Sharon Okafor",
+ "tier": "2",
+ "status": "Active",
+ "row": {
+  "RoleType": "Journalist, Lifestyle",
+  "Neighborhood": "Rockridge",
+  "OrginCity": "Oakland",
+  "BirthYear": "1999",
+  "ageAt2042": 43,
+  "Gender": "female",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "1",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00018",
+  "employerName": "Bay Tribune",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 18 entries | ? → ? | Dominant:Neighborhood,Civic Perception,Media | Archetype:Connector | Mods:driven,outgoing,curious | AsOf:c116]\nY3C6 — [Neighborhood] caught themselves bragging a little about the neighborhood lately\nY3C6 — [Money] a windfall landed — $13900, banked\nY3C7 — [Personal] saw a stranger laugh at their phone and invented the joke all the way home\nY3C8 — [Media] cultivated a new source over coffee\nY3C8 — [Sports-Win] picked a favorite Oak before the team had even settled its rotation\nY3C9 — [Neighborhood-Outabout-Up-S] walked the Mandela Parkway median under the trees and took the long way home near a coffee line\nY3C9 — [Micro-Event-Composure-Down-S] noticed the calendar squares all look alike lately, and couldn't decide if that's peace\nY3C9 — [Civic Perception-Sociability-Up-S] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C9 — [Personal-Composure-Down-S] couldn't shake a strange dream through the morning coffee\nY3C10 — [Daily-Composure-Up-S] closed their eyes during the choir solo and actually felt the tension leave their shoulders\nY3C10 — [Background-Composure-Up-S] had a quiet moment at home\nY3C10 — [Sports-Fandom-Up-S] the chatter at the corner store turns to the A's recent win and the Oaks' pre-season frustrations\nY3C10 — [Media] saved the Tribune clipping with their neighborhood in it — the good one\nY3C11 — [Personal-Composure-Down-S] skipped lunch and didn't notice until 4 PM\nY3C11 — [Civic Perception-Sociability-Up-S] painted over graffiti on the recreation center wall alongside five neighbors they barely knew near a cafe on the avenue\nY3C11 — [Personal-Composure-Up-S] found a quiet minute at a cafe on the avenue and a sense of anticipation hangs in the air\nY3C12 — [Media] fact-checked a tip that turned out to be half-true\nY3C12 — [Civic Perception-Composure-Up-S] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C12 — [Neighborhood-Openness-Up-S] walked north across the Temescal line and watched the storefronts change\nY3C12 — [Civic Perception-Composure-Up-S] braced for the sound of pile drivers and realized they had already started tuning it out\nY3C13 — [Daily-Sociability-Up-S] stayed thirty minutes after the service just catching up in the parking lot\nY3C13 — [Personal-Drive-Down-S] put the paintbrush back in the jar without finishing the canvas\nY3C13 — [Civic Perception-Outabout-Up-S] the Rockridge streets are bustling with shoppers and diners\nY3C14 — [Personal-Composure-Up-S] felt quietly proud of how they handled something small\nY3C14 — [Lifestyle-Openness-Up-S] listened to a style of music they'd always skipped, twice\nY3C14 — [Daily-Family-Down-S] kept their brother's secret mostly to have something to hold over them"
+ },
+ "page": [
+  {
+   "createdAt": "2026-08-26T23:16:51.083Z",
+   "type": "reflection",
+   "customId": "cp-POP-00159-c104-PRESS",
+   "content": "The Quiet Sighting at Adams Point United Methodist"
+  },
+  {
+   "createdAt": "2026-09-02T23:19:55.697Z",
+   "type": "reflection",
+   "customId": "cp-POP-00159-c105-PRESS",
+   "content": "Benji Dillon’s Dimond Pharmacy Sighting Sparks Curiosity"
+  },
+  {
+   "createdAt": "2026-09-11T23:17:09.164Z",
+   "type": "reflection",
+   "customId": "cp-POP-00159-c106-PRESS",
+   "content": "Here's the corrected draft with only approved quotes:"
+  },
+  {
+   "createdAt": "2026-10-16T23:17:07.201Z",
+   "type": "reflection",
+   "customId": "cp-POP-00159-c111-PRESS",
+   "content": "When a Name Stops Arriving"
+  },
+  {
+   "createdAt": "2026-10-16T23:17:19.027Z",
+   "type": "reflection",
+   "customId": "cp-POP-00159-c111-PRESS-graded-sharon-okafor",
+   "content": "2/4 — The piece focuses on celebrity media trajectories rather than opening with and framing a Packet-supplied venue condition."
+  },
+  {
+   "createdAt": "2026-10-23T23:17:52.695Z",
+   "type": "reflection",
+   "customId": "cp-POP-00159-c112-PRESS",
+   "content": "Lena Cross says she is still doing the work that does not fit neatly into a headline: working on her"
+  },
+  {
+   "createdAt": "2026-10-23T23:18:07.857Z",
+   "type": "reflection",
+   "customId": "cp-POP-00159-c112-PRESS-graded-sharon-okafor",
+   "content": "2/4 — The piece focuses on Lena Cross's fading fame rather than introducing and framing a Packet-named venue, location, and condition."
+  },
+  {
+   "createdAt": "2026-10-30T23:17:19.669Z",
+   "type": "reflection",
+   "customId": "cp-POP-00159-c113-PRESS-fri-pjgekb",
+   "content": "The Names That Stay on the Wall"
+  },
+  {
+   "createdAt": "2026-10-30T23:17:30.100Z",
+   "type": "reflection",
+   "customId": "cp-POP-00159-c113-PRESS-graded-sharon-okafor",
+   "content": "2/4 — The opening fails to name a specific venue and its condition, focusing instead on personal reputations."
+  },
+  {
+   "createdAt": "2026-11-07T00:17:16.711Z",
+   "type": "reflection",
+   "customId": "cp-POP-00159-c114-PRESS-fri-ihabpg",
+   "content": "When a Name Fades, Who Still Says Hello?"
+  },
+  {
+   "createdAt": "2026-11-07T00:17:29.942Z",
+   "type": "reflection",
+   "customId": "cp-POP-00159-c114-PRESS-graded-sharon-okafor",
+   "content": "1/4 — The piece addresses a person's fading fame rather than opening with and framing a Packet-supplied venue condition."
+  },
+  {
+   "createdAt": "2026-11-14T00:17:29.932Z",
+   "type": "reflection",
+   "customId": "cp-POP-00159-c115-PRESS-fri-gajhdp",
+   "content": "The Names We Keep Saying"
+  },
+  {
+   "createdAt": "2026-11-14T00:17:42.427Z",
+   "type": "reflection",
+   "customId": "cp-POP-00159-c115-PRESS-graded-sharon-okafor",
+   "content": "1/3 — The piece does not open with a venue, location, and condition, nor does it frame a venue condition as a behavior question."
+  },
+  {
+   "createdAt": "2026-11-21T00:17:38.620Z",
+   "type": "reflection",
+   "customId": "cp-POP-00159-c116-PRESS-fri-kobhah",
+   "content": "The Hello That Outlasts the Headline"
+  },
+  {
+   "createdAt": "2026-11-21T00:17:48.881Z",
+   "type": "reflection",
+   "customId": "cp-POP-00159-c116-PRESS-graded-sharon-okafor",
+   "content": "1/3 — The piece fails to open with a venue, location, and condition, and profiles Vinnie Keane's retirement instead of framing a venue condition as a behavior question."
+  },
+  {
+   "createdAt": "2026-11-28T00:17:26.700Z",
+   "type": "reflection",
+   "customId": "cp-POP-00159-c117-PRESS-fri-egmafj",
+   "content": "The Game Ends. Oakland Keeps Talking."
+  },
+  {
+   "createdAt": "2026-11-28T00:17:38.991Z",
+   "type": "reflection",
+   "customId": "cp-POP-00159-c117-PRESS-graded-sharon-okafor-20261127",
+   "content": "3/3 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-12-05T00:16:31.436Z",
+   "type": "reflection",
+   "customId": "cp-POP-00159-c118-PRESS-fri-fnbjgl",
+   "content": "After the Game: Oakland’s Shared High, and the Quiet That Followed"
+  },
+  {
+   "createdAt": "2026-12-05T00:16:42.954Z",
+   "type": "reflection",
+   "customId": "cp-POP-00159-c118-PRESS-graded-sharon-okafor-20261204",
+   "content": "3/3 — nothing fell short"
+  }
+ ],
+ "readError": null
+}

@@ -1,0 +1,35 @@
+{
+ "popid": "POP-01109",
+ "name": "Marcus Tan",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Founder, Oakmesh Systems",
+  "Neighborhood": "Fruitvale",
+  "OrginCity": "",
+  "BirthYear": "1994",
+  "ageAt2042": 48,
+  "Gender": "male",
+  "MaritalStatus": "divorced",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00009",
+  "employerName": "Oakmesh Systems",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 17 entries | ? → ? | Dominant:Civic Perception,Lifestyle,Sports | Archetype:Drifter | AsOf:c118]\nY3C9 — [Personal-Warmth-Up-S] heard a kid explain something to a parent with total authority and grinned\nY3C9 — [Undocked-Audience] explained to the table that the board is only credits brought home, added up over every night a pilot has flown, and nothing else on the screen counts\nY3C9 — [Daily-Warmth-Up-S] organized the clothing drive donations and recognized a coat they had donated two years ago\nY3C10 — [Neighborhood-Sociability-Up-S] the crowd at the transit hub buzzed about the game long after the final play\nY3C10 — [Background-Composure-Up-S] had a quiet moment at home\nY3C10 — [LifeEvent-Home-Down-S] The landlord in Fruitvale mentioned a renovation and what rent looks like after one.\nY3C11 — [Neighborhood-Outabout-Up-S] enjoyed Fruitvale's community atmosphere\nY3C11 — [PrevEvening-Outabout-Up-S] overheard coworkers talking about last night's scene near a market near the tracks\nY3C11 — [Civic Perception-Composure-Down-S] recognized the OARI van idling outside the corner store and knew better than to ask who they were waiting for\nY3C11 — [Sports-Fandom-Up-S] watched the finish from a packed bar and walked home in a crowd that didn't want to disperse\nY3C11 — [Civic Perception-Openness-Up-S] counted cranes on the skyline from the bus stop and got a different number than yesterday near Fruitvale BART area\nY3C12 — [LifeEvent-Promotion-Down-S] A supervisor at Oakmesh Systems corrected them in front of a customer.\nY3C12 — [Neighborhood-Sociability-Up-S] waved at the regulars on the usual route, all present and accounted for\nY3C13 — [Daily-Family-Down-S] let their sister's call ring out and felt lighter afterward\nY3C14 — [Neighborhood-Sociability-Up-M] ran into Brenda Okoro at Montclair Patisserie and ended up staying\nY3C14 — [Sports-Fandom-Up-S] stopped to watch the game replay on the bar tv, leaning against the counter\nY3C14 — [Media-Sociability-Up-S] caught the recap of last night's game at the counter and stayed for the second retelling\nY3C14 — [Civic Perception-Composure-Up-S] saw an Oakland Alternative Response Initiative team de-escalate a situation quietly on the corner\nY3C14 — [PrevEvening-Fandom-Up-S] had Oakland Sports Tonight on last night\nY3C14 — [Home-Composure-Up-S] ten weeks in Fruitvale — the move worked"
+ },
+ "page": [
+  {
+   "createdAt": "2026-11-02T19:15:50.412Z",
+   "type": "reflection",
+   "customId": "cp-POP-01109-c114-PRESS-mon-jcnimo",
+   "content": "I can't speak for the whole neighborhood, but I can tell you what I see from my own door. Oakmesh is growing, and that growth means we hire more people, we pay more taxes, we take up more space. That's real. But the neighborhood isn't a ledger. It's the people who've been here through the ups and downs. What do we owe? We owe it to not forget that. We owe it to hire locally when we can, to be a good neighbor, to not let our success push anyone out. And what does the neighborhood owe us? I think it owes us a fair shake — the same chance to grow that it gives everyone else. It's a two-way street, and we're all still figuring out how to walk it together."
+  }
+ ],
+ "readError": null
+}

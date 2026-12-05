@@ -1,0 +1,83 @@
+{
+ "popid": "POP-00200",
+ "name": "Evan Lewis",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Bus driver",
+  "Neighborhood": "Laurel",
+  "OrginCity": "",
+  "BirthYear": "1987",
+  "ageAt2042": 55,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00013",
+  "employerName": "AC Transit",
+  "CitizenBio": null,
+  "LifeHistory": "Y3C8 — [CareerState] industry=service|employer=small|level=1|tenure=1|income=low|careerMod=0.92|lastT=0|skill=general:0.21,operations:0.03|bizId=BIZ-00013|Updated:c112\n[Compressed: 17 entries | ? → ? | Dominant:Neighborhood,Personal,PrevEvening | Archetype:Connector | Mods:relentless,magnetic,curious,steady,family-minded | AsOf:c115]\nY3C6 — [Relationship] felt more comfortable reaching out to others\nY3C6 — [Education] reviewed news to understand developing situations\nY3C6 — [Sports] followed the late-stage run closely\nY3C6 — [Neighborhood] navigated the stroller traffic on College Avenue and silently judged the parking jobs near a small park\nY3C7 — [Civic Perception] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence near the school gate\nY3C7 — [Neighborhood] waved at the regulars on the usual route, all present and accounted for\nY3C7 — [Civic Perception] saw an Oakland Alternative Response Initiative team de-escalate a situation quietly on the corner\nY3C8 — [Career] felt improved workplace morale\nY3C8 — [Education] visited the neighborhood school library\nY3C9 — [Neighborhood-Openness-Up-S] walked the perimeter of the Coliseum District Development and tried to picture what it would look like in five years\nY3C9 — [Neighborhood-Outabout-Up-S] heard the steady thump of a bassline from three cars down at the stoplight and nodded along\nY3C9 — [Sports-Fandom-Up-S] bought a new A's jersey and let the week's noise settle\nY3C9 — [Personal-Warmth-Up-S] saw someone running for the bus make it, and felt weirdly invested\nY3C10 — [Background-Drive-Up-S] finally fixed the thing that had been broken for months\nY3C10 — [Neighborhood-Outabout-Down-S] complained about the neighborhood to anyone who'd listen\nY3C10 — [Neighborhood-Composure-Down-S] caught themselves lowering their voice when talking about the block's future\nY3C10 — [Personal-Warmth-Up-S] saw someone running for the bus make it, and felt weirdly invested\nY3C11 — [QoL-Composure-Down-S] noticed more people keeping to themselves lately\nY3C11 — [Personal-Composure-Up-S] found a quiet minute at a neighborhood bakery and still riding the high from last night's win\nY3C11 — [Media] Updated to Tier 3 — the city keeps saying the name (3 citations on record)\nY3C12 — [Sports-Fandom-Up-S] memorized the starting rotation for the Oaks and tested themselves on the BART ride home\nY3C13 — [Personal-Composure-Up-S] found a quiet minute at a neighborhood bakery and felt the season starting to turn\nY3C13 — [Neighborhood-Outabout-Up-S] picked up a takeout order from the counter at Nino's\nY3C13 — [Micro-Event-Composure-Down-S] answered 'how's it going' the exact same way for the fifth time this week\nY3C14 — [Civic Perception-Composure-Up-S] saw an Oakland Alternative Response Initiative team de-escalate a situation quietly on the corner\nY3C14 — [Neighborhood-Composure-Down-S] caught themselves lowering their voice when talking about the block's future\nY3C14 — [Background-Outabout-Down-S] cancelled on the neighbor by blaming a sudden load of dishes"
+ },
+ "page": [
+  {
+   "createdAt": "2026-07-04T02:30:12.890Z",
+   "type": "reflection",
+   "customId": "cp-POP-00200-c100-night",
+   "content": "Laurel after dark feels like a deep breath—finally, some stillness after the constant hum of the day. The faint echo of a train whistle cuts through the quiet now and then, and the rustle of leaves in the breeze reminds me how alive even the silence is. It’s comforting, but there’s always this undercurrent, like the city’s holding its breath, waiting for something. Nights like this make me think about how much has shifted here, subtly but surely, over the years. I can’t help but wonder what else will change by the time the sun comes up."
+  },
+  {
+   "createdAt": "2026-10-12T18:18:00.799Z",
+   "type": "reflection",
+   "customId": "cp-POP-00200-c111-PRESS",
+   "content": "You know, it's funny—on paper, the numbers look good, right? Better on-time stats should mean happier riders. But driving the route, I see it different. When they start tearing up streets for these big projects, people just... find another way. Doesn't matter if the bus shows up on time if the sidewalks are blocked and the air's full of dust. Folks in my neighborhood talk about it at the stop—they're tired of detours and noise, so they walk, bike, or just stay home. The stats don't show that frustration."
+  },
+  {
+   "createdAt": "2026-10-19T18:17:35.457Z",
+   "type": "reflection",
+   "customId": "cp-POP-00200-c112-PRESS",
+   "content": "I drive the 18 through downtown most evenings, and 19th St has always been the heartbeat stop — folks transferring, heading to work, catching a game. It doesn't surprise me it carries the most people. But I'll tell you, when I pull up alongside that station, I see the crowds waiting and the trains crawling in late, and I think: that's the price of being the busiest. The folks running it, they're doing their best with what they've got — construction everywhere, big events pulling people in. You can't move that many bodies and keep a perfect clock. It's like my route on a game day — you're packed, you're slow, but you're moving people where they need to go. That's the job."
+  },
+  {
+   "createdAt": "2026-10-26T18:40:29.225Z",
+   "type": "reflection",
+   "customId": "cp-POP-00200-c113-PRESS",
+   "content": "When the system runs light on a weekend, you feel it in your bones before you ever see the numbers. 12th Street is the heart of downtown — that's where people transfer, where they catch the game or head to an event. When it's quiet there, it's not just empty platforms. It's the whole city catching its breath. I see it on my route too — fewer folks waiting, more empty seats, and a kind of stillness that tells you everyone's home or somewhere else entirely. The construction around the Baylight District doesn't help either; when streets get torn up, people just find another way, even if the bus still runs on time."
+  },
+  {
+   "createdAt": "2026-11-02T19:17:28.821Z",
+   "type": "reflection",
+   "customId": "cp-POP-00200-c114-PRESS-mon-eapnmh",
+   "content": "Look, I drive that line past the Coliseum plenty, and you can feel it when something's off before you ever see it in a report. On a weekend, yeah, the whole city thins out a bit — that's just how it goes. But when you pull up to that station and it's quieter than it ought to be, even for a Saturday, you start wondering. It's not about the numbers on a page. It's about the folks who used to be standing there who aren't anymore — the ones who found another way, or who just stopped going where they used to go. The platform records don't tell you about them. They don't tell you about the family that used to catch that train to a game and decided it wasn't worth the hassle this month. That's what I see. That's what stays with me after I clock out.\n\nI've been doing this long enough to know that when a stop drops like that, it's never just one reason. But nobody's asking the folks who aren't there anymore why they stopped. That's the part the numbers can't say."
+  },
+  {
+   "createdAt": "2026-11-06T19:19:53.769Z",
+   "type": "reflection",
+   "customId": "cp-POP-00200-c114-PRESS-fri-fcjohn",
+   "content": "To be honest, I haven't really seen much of The A's around West Oakland lately. I drive past the Coliseum all the time, and you can tell when there's a game or event going on, but it's not like they're out in the community that much. I mean, I've seen Arturo Ramos and John Ellis around Laurel, they're nice guys, but that's about it. I'm not sure how much they're really engaging with the community in West Oakland."
+  },
+  {
+   "createdAt": "2026-11-13T19:19:33.039Z",
+   "type": "reflection",
+   "customId": "cp-POP-00200-c115-PRESS-fri-bfcaac",
+   "content": "To be honest, I haven't really seen much of the A's around West Oakland lately. I drive past the Coliseum all the time, and you can tell when there's a game or event going on, but it's not like they're out in the community that much. I mean, I've seen Arturo Ramos and John Ellis around Laurel, they're nice guys, but that's about it."
+  },
+  {
+   "createdAt": "2026-11-13T19:20:55.289Z",
+   "type": "reflection",
+   "customId": "cp-POP-00200-c115-PRESS-fri-cpmpda",
+   "content": "To be honest, I've not heard much about Lena Marchetti around here. The A's trade news is what's been on my mind lately, and how it's affecting the community. I've seen some of the players around Laurel, like Arturo Ramos and John Ellis, they're nice guys. But I haven't really connected the name Lena Marchetti to anything specific in our neighborhood or the A's. I've noticed people keeping to themselves more, and that's been on my mind."
+  },
+  {
+   "createdAt": "2026-11-23T19:17:42.019Z",
+   "type": "reflection",
+   "customId": "cp-POP-00200-c117-PRESS-mon-ibmfej",
+   "content": "I drive that corridor every day, and you can feel it. The platforms are packed, especially on game days and when something's happening at Lake Merritt or down in Jack London. But the trains aren't always there when they should be. We see it from the platform — the crowd's growing, but the schedule's slipping. It's not one thing; it's the construction, the events, the whole city moving at once. We're doing what we can, but the riders feel it, and so do we."
+  }
+ ],
+ "readError": null
+}

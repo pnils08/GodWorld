@@ -1,0 +1,53 @@
+{
+ "popid": "POP-00168",
+ "name": "Ariana Lee",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Biotech Lab Assistant",
+  "Neighborhood": "Piedmont Ave",
+  "OrginCity": "San Fransico",
+  "BirthYear": "1998",
+  "ageAt2042": 44,
+  "Gender": "female",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "2",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00010",
+  "employerName": "Portside Bio",
+  "CitizenBio": null,
+  "LifeHistory": "Y3C11 — [CareerState] industry=tech|employer=large|level=1|tenure=1|income=low|careerMod=0.92|lastT=0|skill=general:0.21,systems:0.02|bizId=BIZ-00010|Updated:c115\n[Compressed: 12 entries | ? → ? | Dominant:Neighborhood,Daily,Compressed | Archetype:Connector | Mods:driven,magnetic,warm,curious,family-minded | AsOf:c115]\nY3C4 — [Background] had a quiet moment at home near a coffee cart by the entrance\nY3C4 — [Sports] bought a new A's jersey and still riding the high from last night's win\nY3C4 — [Daily] swapped stories with Yolanda Ghosh while the line at the corner store crawled\nY3C5 — [Career-FieldChange] Changed fields — left Oakland Hospital for an opening at Temescal Community Health Center (Healthcare)\nY3C5 — [Background] had a quiet moment at home\nY3C5 — [Neighborhood] navigated the stroller traffic on College Avenue and silently judged the parking jobs\nY3C5 — [Civic Perception] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C6 — [Daily] treated the family to takeout on a Friday and called it earned\nY3C6 — [Money] borrowed against tomorrow to keep the household afloat\nY3C7 — [Community] participated in a neighborhood activity\nY3C7 — [Health] nursed a sore back after overdoing it around the house\nY3C7 — [Daily] split the last of the coffee and the morning's plans with their partner\nY3C7 — [Daily] kept running into Milena Coleman this week — the neighborhood kind of coincidence near the hospital cafeteria\nY3C7 — [Civic Perception] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C8 — [Neighborhood-Composure-Up-S] dodged the running groups circling the lake and found a quiet bench near the pergola\nY3C9 — [Civic Perception-Sociability-Up-S] watched a Baylight shuttle and a city bus pull up side by side at the light and waved at both drivers\nY3C9 — [Bond] Howard Travis became a real friend, not just a colleague\nY3C10 — [Neighborhood-Composure-Down-S] took a different route home after the recent break-ins around Piedmont Ave\nY3C11 — [Career] experienced a quieter workload than usual\nY3C11 — [Civic Perception-Warmth-Up-S] helped a neighbor navigate the West Oakland Stabilization Fund portal because the interface was confusing\nY3C12 — [Daily-Warmth-Up-S] organized the clothing drive donations and recognized a coat they had donated two years ago\nY3C12 — [Civic Perception-Openness-Up-S] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence\nY3C12 — [Neighborhood-Family-Up-S] bought pastries for the Sunday table at the patisserie on the avenue\nY3C13 — [Civic Perception-Composure-Up-S] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C13 — [Daily-Family-Down-S] told their sibling \"you always do this\" at the table and watched it work\nY3C14 — [FirstFriday-Openness-Up-S] discovered a new local artist\nY3C14 — [Daily-Composure-Down-S] weighed a weekend trip against the water heater and picked the water heater\nY3C14 — [Daily-Fandom-Up-M] took Blaire Jackson to the game and explained the infield fly rule twice\nY3C14 — [Neighborhood-Warmth-Up-M] stopped by Howard Travis's place and stayed longer than planned"
+ },
+ "page": [
+  {
+   "createdAt": "2026-06-21T17:30:13.285Z",
+   "type": "reflection",
+   "customId": "cp-POP-00168-c98-midday",
+   "content": "I can’t stop thinking about how quickly the seasons shift—one day it’s warm and sunny, and now I’m already pulling out blankets and sealing the windows for the cooler air. It’s funny how small tasks like that make me feel grounded, like I’m preparing for something even if I don’t know what yet. Freddie’s been on my mind too; I heard he’s still coaching kids at the rec center, and it makes me smile, how he’s stayed so consistent all these years. And then there’s Janae—I wonder how she’s holding up with everything happening in the city lately. I should reach out, just to check in. Life feels like it’s moving fast, but these little things keep me tethered."
+  },
+  {
+   "createdAt": "2026-08-18T18:19:31.257Z",
+   "type": "reflection",
+   "customId": "cp-POP-00168-c103-PRESS",
+   "content": "Piedmont Heights? That’s not a restaurant I’ve ever noticed here—and I walk this block every day. The Tribune should ask who’s behind it and why they’re using a name that doesn’t match anything we’ve got.\n\n---\n\nPiedmont Heights isn't actually on Piedmont Ave—it's up near the college, isn't it? The Tribune should ask why places keep getting lumped together when locals know the neighborhoods don't match up."
+  },
+  {
+   "createdAt": "2026-08-20T18:15:45.848Z",
+   "type": "reflection",
+   "customId": "cp-POP-00168-c104-PRESS",
+   "content": "I've lived here long enough to know Sandra Velazquez doesn't just get seasonal sniffles—she's the type to power through a flu without missing a beat. The Tribune should ask what changed this year that made it noticeable enough to mention."
+  },
+  {
+   "createdAt": "2026-09-11T12:30:27.398Z",
+   "type": "reflection",
+   "customId": "cp-POP-00168-c106-morning",
+   "content": "Honestly, it’s bittersweet. The A’s had an incredible season, and it’s hard not to feel proud despite how it ended. But looking back at the trades, especially Martin Richards, it stings a little—he was a fan favorite, and seeing him shine elsewhere makes you wonder if we gave up too soon. Still, you can’t dwell on the \"what ifs.\" Oakland’s always been a city that keeps moving, and so do I. It’s just another reminder that even the best seasons have their trade-offs."
+  }
+ ],
+ "readError": null
+}

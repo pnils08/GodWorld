@@ -1,0 +1,59 @@
+{
+ "popid": "POP-00186",
+ "name": "Ray Samson",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Appliance Repair Technician",
+  "Neighborhood": "Laurel",
+  "OrginCity": "",
+  "BirthYear": "1999",
+  "ageAt2042": 43,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00020",
+  "employerName": "Baylight Construction Authority",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 12 entries | ? → ? | Dominant:Neighborhood,Compressed,Personal | Archetype:Connector | Mods:driven,magnetic,warm,steady,devoted to family | AsOf:c115]\nY3C4 — [Household] cooked dinner with their spouse and talked through the week\nY3C4 — [Civic Perception] counted cranes on the skyline from the bus stop and got a different number than yesterday\nY3C4 — [Neighborhood] dodged the running groups circling the lake and found a quiet bench near the pergola\nY3C5 — [Career-Training] noticed how competence attracts new expectations\nY3C5 — [Personal] couldn't shake a strange dream through the morning coffee\nY3C5 — [Daily] coped with the colder winter evening\nY3C6 — [Career] noticed slower workplace activity during winter months\nY3C6 — [Education] felt encouraged to focus on self-improvement\nY3C6 — [Civic Perception] saw an Oakland Alternative Response Initiative team de-escalate a situation quietly on the corner\nY3C7 — [Maneuver-Climb] playing to climb — the house first\nY3C7 — [Daily] slipped into the back pew at Foothill Baptist Tabernacle just to sit somewhere air-conditioned and quiet\nY3C8 — [Personal-Composure-Up-S] found a quiet minute at a quiet main street and a sense of anticipation hangs in the air\nY3C8 — [Sports-Fandom-Up-S] Laurel feels alive with sports energy, the streets busier as fans gather to celebrate the season.\nY3C9 — [Daily-Composure-Up-S] felt a quiet tradeoff settle into place\nY3C10 — [QoL] noticed more neighbors home on a weekday afternoon\nY3C10 — [Personal-Composure-Up-S] felt quietly proud of how they handled something small\nY3C10 — [Civic Perception-Sociability-Up-S] painted over graffiti on the recreation center wall alongside five neighbors they barely knew near a small park\nY3C10 — [Civic Perception-Warmth-Up-S] helped a neighbor navigate the West Oakland Stabilization Fund portal because the interface was confusing near a quiet main street\nY3C10 — [Bond] Gerald Hoffman became a real friend, not just a colleague\nY3C11 — [Civic Perception-Outabout-Up-S] took the long way home just to check the Baylight fence line's progress near a quiet main street\nY3C12 — [Personal-Warmth-Up-S] felt unexpectedly nostalgic at the smell of rain on warm pavement\nY3C12 — [Neighborhood-Sociability-Up-S] recognized a face from years ago across the street\nY3C12 — [Sports-Fandom-Up-S] Laurel feels alive with sports energy, the streets busier as fans gather to celebrate the season.\nY3C13 — [Sports-Fandom-Up-S] told the story of their first A's game again, and nobody minded\nY3C13 — [Personal-Composure-Up-S] found a quiet minute at the school gate and felt the season starting to turn\nY3C13 — [Daily-Family-Down-S] stayed in the car a few minutes longer than needed after pulling up at home\nY3C13 — [Personal-Openness-Down-S] realized they had told the same three stories all year and wanted no fourth\nY3C14 — [Daily-Family-Up-M] played catch with Bali Cruz until it got too dark to see the ball"
+ },
+ "page": [
+  {
+   "createdAt": "2026-07-09T00:30:13.412Z",
+   "type": "reflection",
+   "customId": "cp-POP-00186-c119-evening",
+   "content": "Man, nothing beats pulling into the driveway after a long day of crawling under stoves and wrestling with busted fridge compressors. The garage door groans open, and there’s my old recliner waiting—third-hand, patched up with duct tape, but it’s mine. I crack open a cold one, lean back, and just stare at the tools on the pegboard, still dusty from today’s jobs. The neighborhood kids are laughing somewhere down the street, and the smell of someone’s grill drifts in—probably Darrin next door, always cooking something. It’s not much, but it’s where I don’t have to be anything but me."
+  },
+  {
+   "createdAt": "2026-07-24T12:30:14.856Z",
+   "type": "reflection",
+   "customId": "cp-POP-00186-c102-morning",
+   "content": "Man, Darrin... we used to be tight, back when he was just another kid from the neighborhood swinging a bat at the rec league fields. Now he’s out there in the Coliseum under the lights, and I’m still fixing dryers in people’s basements. Proud of him, sure, but there’s this distance now—like we’re living in different worlds. He still nods when he sees me, but it’s not the same. Maybe it’s just how things go."
+  },
+  {
+   "createdAt": "2026-08-22T17:30:26.401Z",
+   "type": "reflection",
+   "customId": "cp-POP-00186-c104-midday",
+   "content": "That damn squeak in Mrs. Chen's dryer finally stopped after I replaced the idler pulley. Been putting it off for weeks 'cause it's such a pain to get to, but hearing that thing run smooth as butter today... man, that's the good stuff. Makes me feel like I actually know what I'm doing, even if it's just fixing other people's broken junk. Funny how something so small can make the whole day feel worth it. Wish Darrin could see this—he'd get it, or at least he used to."
+  },
+  {
+   "createdAt": "2026-10-12T02:30:23.059Z",
+   "type": "reflection",
+   "customId": "cp-POP-00186-c111-night",
+   "content": "That damn belt on the Maytag today. Not the repair itself—that was standard—but how the homeowner watched me like I was performing brain surgery. When it fired up smooth, she lit up like I’d handed her a winning lottery ticket. Kept saying \"miracle worker,\" but hell, it’s just a belt. Still... her relief stuck with me. Funny how fixing something so small can feel that big to somebody. Makes me wonder if Darrin ever gets that, out there under the stadium lights."
+  },
+  {
+   "createdAt": "2026-11-27T19:19:04.428Z",
+   "type": "reflection",
+   "customId": "cp-POP-00186-c117-PRESS-fri-dopnjf",
+   "content": "I appreciate you reaching out, but I’m not sure what you’re referring to with “Jett’s story.” I don’t have any connection to that, and nothing in my life lines up with what you’re asking about. I’m just an appliance repair guy—I fix washers, dryers, ovens, the occasional fridge that’s making a weird noise. If you’ve got a lead on something, you might have the wrong Ray Samson. I’d love to help if it’s about a faulty belt or a clogged drain line, but I can’t speak to anything else."
+  }
+ ],
+ "readError": null
+}

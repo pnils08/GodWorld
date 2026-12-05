@@ -1,0 +1,47 @@
+{
+ "popid": "POP-00028",
+ "name": "Manfred Owens",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Booky",
+  "Neighborhood": "Jack London",
+  "OrginCity": "Oakland",
+  "BirthYear": "2012",
+  "ageAt2042": 30,
+  "Gender": "male",
+  "MaritalStatus": "single",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00100",
+  "employerName": "Oakland Casino Town",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 12 entries | ? → ? | Dominant:Neighborhood,Civic Perception,Personal | Archetype:Drifter | AsOf:c115]\nY3C4 — [Neighborhood] grabbed coffee from the cart outside Kaiser Permanente Oakland before the morning rush hit\nY3C4 — [Neighborhood] heard the freight trains clanking near the Port and timed their breathing to the rhythm\nY3C4 — [Sports] argued with a stranger about the Oaks bullpen depth and ended up buying them a beer\nY3C5 — [PrevEvening] still feeling the energy from last night's city buzz\nY3C5 — [Civic Perception] argued over dinner about whether the Baylight money would ever reach their block\nY3C6 — [Background] spent time at a corner store; routine stop\nY3C6 — [Civic Perception] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence\nY3C6 — [Neighborhood] walked through the alleyways behind Telegraph to avoid the weekend crowd\nY3C6 — [Neighborhood] stepped over a puddle reflecting the Tribune Tower neon and thought about taking a picture\nY3C7 — [Background] had a quiet moment at home near a venue doorway\nY3C7 — [PrevEvening] the holiday market at Jack London Square is bustling, the scent of roasted chestnuts mingling with the sound of carolers\nY3C7 — [Neighborhood] recognized a face from years ago across the street near a venue doorway\nY3C8 — [Neighborhood-Sociability-Up-S] passed the community clinic line and recognized three people they went to high school with\nY3C9 — [Friction] heard the rent talk on the block turn sharp\nY3C9 — [Personal-Composure-Up-S] found a quiet minute at a bar patio and the hum of a bassline from a passing car\nY3C9 — [Neighborhood-Outabout-Up-S] walked the Mandela Parkway median under the trees and took the long way home\nY3C9 — [PrevEvening-Composure-Down-S] noticed neighbors being more watchful today\nY3C10 — [Sports-Win] priced Oaks season tickets and started a savings jar on the counter\nY3C11 — [Daily-Drive-Up-S] felt the city's pace pulling them forward\nY3C11 — [Civic Perception-Openness-Down-S] read the flyer about the Fruitvale Transit Hub delays and shook their head at the timeline\nY3C12 — [Personal-Drive-Up-S] noticed younger people asking them for advice now\nY3C12 — [Neighborhood-Outabout-Up-S] caught themselves bragging a little about the neighborhood lately\nY3C13 — [Daily-Family-Down-S] left a cousin's birthday card unsigned on the counter past the day\nY3C14 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit\nY3C14 — [Civic Perception-Openness-Down-S] walked past the renderings for the Temescal Community Health Center and decided it would never look like that\nY3C14 — [Neighborhood-Composure-Down-S] ran the numbers on staying put another year\nY3C14 — [Daily-Family-Down-S] felt relieved when their brother cancelled the visit first"
+ },
+ "page": [
+  {
+   "createdAt": "2026-10-26T18:41:02.350Z",
+   "type": "reflection",
+   "customId": "cp-POP-00028-c113-PRESS",
+   "content": "I've noticed that people around here are being more watchful lately, and there's been some sharp talk about rent on the block. It's making me a bit more aware of my surroundings."
+  },
+  {
+   "createdAt": "2026-11-13T19:15:32.413Z",
+   "type": "reflection",
+   "customId": "cp-POP-00028-c115-PRESS-fri-pgchfg",
+   "content": "The book at Oakland Casino Town is mostly the same faces every night, and I'm the one who keeps track of who's in and who's out. Philly runs the floor, Gregory handles the stuff nobody talks about, and I sit near the back with the ledger. The regulars are the ones who've been coming for years — dealers, pit bosses, a few old-timers who just want a seat and a coffee. My shift starts when the evening crowd picks up and ends when the last table closes. It's steady work, but the rhythm is quieter than people think. Most nights it's just the hum of the machines and the clink of chips, and me making sure the numbers line up before I hand the sheet to Philly."
+  },
+  {
+   "createdAt": "2026-11-23T19:15:33.892Z",
+   "type": "reflection",
+   "customId": "cp-POP-00028-c117-PRESS-mon-klkalp",
+   "content": "Yeah, I saw the numbers on the board — three people gone from the casino this cycle. I can't tell you exactly who they were, not by name, because I don't have that list in front of me. But I can tell you what it feels like from my seat near the back. The floor's a little thinner at the tables on weeknights, and the shifts have been stretched. Philly's been covering more of the floor himself, and Gregory's been doing double duty on the stuff nobody talks about. I've picked up a couple extra hours myself, just to keep the ledger straight. The firms around us in Baylight and Jack London each added a spot, but that doesn't put food on the table for the folks who got let go here. It's a strange thing — the neighborhood feels like it's moving forward, and we're just holding the line."
+  }
+ ],
+ "readError": null
+}

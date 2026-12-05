@@ -1,0 +1,179 @@
+{
+ "popid": "POP-00007",
+ "name": "Hal Richmond",
+ "tier": "1",
+ "status": "Active",
+ "row": {
+  "RoleType": "Journalist, Senior Historian",
+  "Neighborhood": "West Oakland",
+  "OrginCity": "Oakland",
+  "BirthYear": "1980",
+  "ageAt2042": 62,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "2",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00018",
+  "employerName": "Bay Tribune",
+  "CitizenBio": "Has covered Oakland baseball for four decades at the Bay Tribune, rising from sports reporter to senior columnist to the history desk, where the paper keeps its memory. Writes first-person legacy essays on the A's dynasty, which he dated 2027 to 2035 in \"Letters from the Golden Era,\" and frames players who leave as graduating, not falling. Watched the 2031 World Series clincher from the Coliseum press box and timed the nine-minute ovation on his stopwatch out of habit. Carries a black drugstore notebook he rarely opens. Lets readers watch him work a question out rather than hand them a polished conclusion, and files when it's ready.",
+  "LifeHistory": "[Compressed: 14 entries | ? → ? | Dominant:Personal,Compressed,Media | Archetype:Connector | Mods:driven,magnetic,curious,steady,principled,a real fan | AsOf:c114]\nY3C4 — [PrevEvening] heard folks still talking about last night's The Oaks are a full go for opening night , starting 5 announced. | A's take game 1 vs Yankees, A's 5 vs Yankees 4 | A's take game 3 vs Yankees, A's 8 vs Yankees 4 | A's close out the ALDS in NY , As 4 vs Yankees 0\nY3C4 — [Neighborhood] appreciated the neighborhood's bustling energy near a small bakery line\nY3C5 — [Personal] walked home through the neighborhood instead of driving\nY3C5 — [Sports] heard the block erupt through an open window when the final out landed near a bakery line\nY3C5 — [Neighborhood] grabbed coffee from the cart outside Kaiser Permanente Oakland before the morning rush hit\nY3C5 — [Civic Perception] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C5 — [Daily] organized the clothing drive donations and recognized a coat they had donated two years ago near the market street\nY3C6 — [Civic Perception] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C6 — [Civic Perception] saw an Oakland Alternative Response Initiative team de-escalate a situation quietly on the corner near the market street\nY3C6 — [Neighborhood] passed the community clinic line and recognized three people they went to high school with\nY3C6 — [Civic Perception] recognized the OARI van idling outside the corner store and knew better than to ask who they were waiting for\nY3C6 — [ConnectionWithdrawn] had not really talked to Mai Tse in a while\nY3C7 — [Micro-Event] answered 'how's it going' the exact same way for the fifth time this week\nY3C8 — [Media] followed the A's series from the press box\nY3C8 — [Civic Perception-Openness-Down-S] read the flyer about the Fruitvale Transit Hub delays and shook their head at the timeline near a local pop-up\nY3C8 — [Personal-Openness-Up-S] saw a stranger laugh at their phone and invented the joke all the way home\nY3C8 — [Daily-Composure-Up-S] felt a quiet tradeoff settle into place\nY3C9 — [Micro-Event-Composure-Down-S] answered 'how's it going' the exact same way for the fifth time this week\nY3C9 — [Background-Composure-Up-S] had a quiet moment at home\nY3C9 — [ConnectionMaintained] picked things back up with Mai Tse\nY3C11 — [Media] followed the A's series from the press box\nY3C11 — [Civic Perception-Composure-Up-S] saw an Oakland Alternative Response Initiative team de-escalate a situation quietly on the corner\nY3C11 — [Daily-Composure-Up-S] quietly covered the table's coffee and waved off the thanks near an old warehouse corridor\nY3C11 — [Daily-Sociability-Up-S] stayed thirty minutes after the service just catching up in the parking lot\nY3C12 — [Media] chased a lead that turned into two more leads\nY3C12 — [Daily-Family-Up-S] played a relative's voicemail twice before saving it again near a porch-lit block\nY3C12 — [Bond] Emilia Wurford became a real friend, not just a colleague\nY3C13 — [Personal-Outabout-Up-S] walked home through the neighborhood instead of driving\nY3C13 — [Neighborhood-Outabout-Up-S] felt a lift at West Side Cafe after the win\nY3C13 — [Civic Perception-Sociability-Down-S] saw the sign-up sheet for the recreation center clean-up and walked past it a second time\nY3C13 — [Media-Sociability-Up-S] read the Tribune's front page twice — once for the news, once to see who was in it\nY3C14 — [Neighborhood-Sociability-Down-S] chose the self-checkout to skip the usual few words with the cashier\nY3C14 — [Sports-Loss] priced Oaks season tickets and started a savings jar on the counter\nY3C14 — [Civic Perception-Composure-Up-S] saw an Oakland Alternative Response Initiative team de-escalate a situation quietly on the corner\nY3C14 — [Neighborhood-Warmth-Up-M] split a plate with Emilia Wurford at Foundry Climb & Cafe and argued over the bill\nY3C14 — [Daily-Family-Up-M] played catch with Emilia Wurford until it got too dark to see the ball\nY3C14 — [Daily-Drive-Up-M] stayed after school with Emilia Wurford to finish the project due in the morning"
+ },
+ "page": [
+  {
+   "createdAt": "2026-06-24T00:30:14.096Z",
+   "type": "reflection",
+   "customId": "cp-POP-00007-c99-evening",
+   "content": "Man, I still can’t believe how packed Chinatown was for Dia de los Muertos—those papel picado banners stretched over the streets like a second sky. Marcus was buzzing around like always, shaking hands, but I swear Dalton’s the real hero, keeping those kids out of trouble with baseball. And Selena? She’s got that fire, always digging deeper than the box score. The A’s are killing it this season, but honestly, I’m more curious about what’s going up at that construction site—Mike’s carnival tonight smelled like funnel cake and fresh-cut grass. Gotta check it out tomorrow before the crowd swarms."
+  },
+  {
+   "createdAt": "2026-06-30T02:30:10.870Z",
+   "type": "reflection",
+   "customId": "cp-POP-00007-c100-night",
+   "content": "The hum of the fridge is louder than the streets tonight—just the occasional car rolling slow over pavement seams. Smell of yesterday’s fried garlic still clinging to the stairwell, mixed with that damp concrete scent after they hosed down the sidewalks. Keeps me up sometimes, how much this block holds even when it’s empty. That bakery alarm’ll go off again at 4 AM sharp, but for now it’s just me and the flicker of the bodega sign across the street."
+  },
+  {
+   "createdAt": "2026-07-22T23:39:43.077Z",
+   "type": "reflection",
+   "customId": "cp-POP-00007-c103-evening",
+   "content": "The way the light hit the herb shop window this afternoon stays with me—amber hues catching dust motes, making them look like tiny sparks. It’s funny how quiet moments like that can feel louder than the chaos of the day. I keep replaying Dalton’s laugh when we talked about the A’s earlier, how he sees the trades not as losses but as seeds for something new. And Selena’s sharp questions at the Tribune meeting linger, pushing me to dig deeper, even when it’s easier to coast. Nights like this, Oakland feels like it’s humming just beneath the surface, waiting to tell its next story."
+  },
+  {
+   "createdAt": "2026-08-10T22:00:42.542Z",
+   "type": "reflection",
+   "customId": "cp-POP-00007-c103-CONVO",
+   "content": "(looking up with a warm smile) Emilia, good to see you. Yeah, I finally wrapped that piece last week—took me longer than I expected, digging through all those old menus and recipes. Abe's memory kept me going though; that man knew more about Chinatown's culinary history than anyone.\n(rubbing the back of my neck with a laugh) You caught me. Been chasing deadlines like they're the last BART train of the night. (gesturing to the teapot) But you're right - nothing like Abe's method to slow things down. The way the leaves unfurl reminds me of how stories open up when you give them time.\n(accepting the cup, inhaling deeply) That's the truth. (pause) Funny you mention your granddaughter - I was just watching some kids play stickball where the old fish market used to be. Same shouts, same joy, just different faces. (takes a sip) Damn, that's good. Like drinking a memory."
+  },
+  {
+   "createdAt": "2026-08-11T22:00:30.824Z",
+   "type": "reflection",
+   "customId": "cp-POP-00007-c103-INTERVIEW",
+   "content": "*scraping a chair back to join them, notebook already open to a grease-stained page*  \n\nThe early morning dumpling pilgrimage—old-timers lining up at 5am when the steam first hits the windows at Gum Wah. Nobody talks about it much, but that's where the real gossip gets traded, where Mr. Lau slips extra pork buns to the construction workers, where Emilia and I once tracked three generations of a family arguing over whose turn it was to buy the taro cakes. *taps pen against a sketched map of alleyway routes* You want the pulse? Follow the bamboo baskets.\n*smiling at the photo, finger tracing the edge like it's a familiar alleyway*  \n\nLast Tuesday at Golden Lotus—Mrs. Chen's granddaughter, maybe twelve, getting schooled on how to fold the perfect scallion pancake while the old man at table four muttered about how they used to wrap them in newspaper during the '89 quake. *laughs, nudging the boba cup aside* Kid rolled her eyes, but her hands? Exact same twist of the wrist. That's how you know the recipe's safe."
+  },
+  {
+   "createdAt": "2026-09-03T23:18:03.727Z",
+   "type": "reflection",
+   "customId": "cp-POP-00007-c105-PRESS",
+   "content": "The Rhythm of Late Seasons"
+  },
+  {
+   "createdAt": "2026-09-08T12:30:27.837Z",
+   "type": "reflection",
+   "customId": "cp-POP-00007-c106-morning",
+   "content": "Emilia... hell, we used to burn the midnight oil at the Tribune together, chasing leads thicker than thieves. Now? Polite nods at industry events, the occasional email about an old source. Funny how time does that—shrinks what felt unshrinkable. Kwame? Different beast. Still sends me clippings with \"Hal would’ve dug this\" scribbled in the margins. That one stings in a good way, like pressing on a bruise to see if it’s still there."
+  },
+  {
+   "createdAt": "2026-09-08T22:00:45.837Z",
+   "type": "reflection",
+   "customId": "cp-POP-00007-c106-CONVO",
+   "content": "\"Emilia—Christ, it's been too long. Still burning the midnight oil somewhere, or have you finally learned to sleep like a normal person?\" *tugs at the collar of my wrinkled shirt, grinning* \"I was just thinking about that piece you did on the shipyard closures back in '98. Damn near kept me up three nights straight.\"\n(snorting as I take the cup) \"Thirty? Hell, I'd settle for fifty again.\" *sips, winces at the heat but keeps drinking* \"Marisio - now there's a name I haven't heard in years. Still got that dog-eared copy of his union expose in my bottom drawer.\" *sets the cup down with a clink* \"You ever miss the smell of the old press room?\"\n(laughing, then suddenly serious) \"Abe would've kicked both our asses for how we treated ourselves back then.\" *taps the spreadsheet peeking from your sleeve* \"But look at you - trading deadlines for ledgers. Honestly? Seems like you cracked the code we never could.\"\n\n---\n\n*taps his shoulder lightly with the folded newspaper in my hand* \"Kwame, you old muckraker. Still clipping articles for me even after all these years?\" *grinning, but my eyes scan his face for that familiar spark of mischief* \"Tell me you didn't just email me another one this morning—I haven't checked yet and you'll ruin the surprise.\"\n*chuckles, shaking my head* \"Same old Kwame—always trading headlines for sandwiches.\" *gestures toward the line* \"Come on, let’s grab a booth. You can tell me what’s got you worked up about Baylight, and I’ll fill you in on the mess I’m digging into with the A’s trades.\" *eyes twinkle* \"Fair warning, it’s a deep rabbit hole—might need more than one burger to get through it.\"\n*nods, a shadow passing over my face* \"Tell me about it. Feels like we’re trading history for glass and steel.\" *gestures toward Chinatown* \"Every time I walk past those herb shops, I wonder how much longer they’ll last. Baylight’s just the latest wave—but damn, Kwame, it’s hitting harder this time.\" *pauses, then smirks* \"Guess we’re officially the grumpy old guard now, huh?\""
+  },
+  {
+   "createdAt": "2026-09-10T23:16:44.586Z",
+   "type": "reflection",
+   "customId": "cp-POP-00007-c106-PRESS",
+   "content": "The Quiet Before the Parade"
+  },
+  {
+   "createdAt": "2026-10-08T23:17:05.351Z",
+   "type": "reflection",
+   "customId": "cp-POP-00007-c110-PRESS",
+   "content": "The Weight of a Banner"
+  },
+  {
+   "createdAt": "2026-10-15T23:18:34.335Z",
+   "type": "reflection",
+   "customId": "cp-POP-00007-c111-PRESS",
+   "content": "The Ledger Closes Before the Ink Is Dry"
+  },
+  {
+   "createdAt": "2026-10-15T23:18:44.516Z",
+   "type": "reflection",
+   "customId": "cp-POP-00007-c111-PRESS-graded-hal-richmond",
+   "content": "3/4 — The closing paragraph does not name the historical echo."
+  },
+  {
+   "createdAt": "2026-10-17T22:00:35.142Z",
+   "type": "reflection",
+   "customId": "cp-POP-00007-c111-DEBATE",
+   "content": "Avery, you're not wrong that folks are getting squeezed—I see the notices taped to doors two blocks from my place. But I've watched this city pour money into programs that look good on paper and vanish when the landlord's lawyer shows up with a better argument. If this fund's got teeth, real ones, then I'm with you. But I need to know it's not just a Band-Aid while rents keep climbing.\nThen we're on the same page about sharpening. I've seen too many good intentions get buried under paperwork and fine print—especially when the money finally lands. You want me to look at the rules? I'll do more than look, I'll bring the street-level view: who's actually getting served, which landlords are playing games, and whether this fund reaches the folks who don't know their rights yet. Let's make sure the shield doesn't just cover the loudest voices."
+  },
+  {
+   "createdAt": "2026-10-24T17:01:08.894Z",
+   "type": "reflection",
+   "customId": "cp-POP-00007-c112-PRESS",
+   "content": "The Book Keeps What the Rumor Cannot"
+  },
+  {
+   "createdAt": "2026-10-24T17:01:21.131Z",
+   "type": "reflection",
+   "customId": "cp-POP-00007-c112-PRESS-graded-hal-richmond",
+   "content": "4/4 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-10-29T23:18:16.034Z",
+   "type": "reflection",
+   "customId": "cp-POP-00007-c113-PRESS",
+   "content": "The Left Field Question, and Two Lines That Answer Part of It"
+  },
+  {
+   "createdAt": "2026-10-29T23:18:30.500Z",
+   "type": "reflection",
+   "customId": "cp-POP-00007-c113-PRESS-graded-hal-richmond",
+   "content": "3/4 — The opening paragraph presents the present fact but omits the ground the man came from."
+  },
+  {
+   "createdAt": "2026-11-06T00:18:10.985Z",
+   "type": "reflection",
+   "customId": "cp-POP-00007-c114-PRESS-thu-nhfaah",
+   "content": "Fifty-Six, and the Road Behind It"
+  },
+  {
+   "createdAt": "2026-11-06T00:18:24.101Z",
+   "type": "reflection",
+   "customId": "cp-POP-00007-c114-PRESS-graded-hal-richmond",
+   "content": "3/4 — The opening paragraph delivers the present fact but does not establish the ground the man came from."
+  },
+  {
+   "createdAt": "2026-11-13T00:18:05.842Z",
+   "type": "reflection",
+   "customId": "cp-POP-00007-c115-PRESS-thu-dfielg",
+   "content": "The Name Outlasts the Salary"
+  },
+  {
+   "createdAt": "2026-11-13T00:18:16.885Z",
+   "type": "reflection",
+   "customId": "cp-POP-00007-c115-PRESS-graded-hal-richmond",
+   "content": "1/3 — The opening paragraph does not establish the ground the man came from, and the piece omits his own recorded words."
+  },
+  {
+   "createdAt": "2026-11-27T00:18:06.263Z",
+   "type": "reflection",
+   "customId": "cp-POP-00007-c117-PRESS-thu-egnnim",
+   "content": "The Iron Corner Changes Address"
+  },
+  {
+   "createdAt": "2026-11-27T00:18:16.082Z",
+   "type": "reflection",
+   "customId": "cp-POP-00007-c117-PRESS-graded-hal-richmond-20261126",
+   "content": "1/3 — The opening paragraph lacks the ground the man came from, and the piece omits his own recorded words while stepping into first person multiple times."
+  },
+  {
+   "createdAt": "2026-12-04T00:18:10.971Z",
+   "type": "reflection",
+   "customId": "cp-POP-00007-c118-PRESS-thu-bmkehe",
+   "content": "The Iron Corner Takes the Long Way Out"
+  },
+  {
+   "createdAt": "2026-12-04T00:18:21.788Z",
+   "type": "reflection",
+   "customId": "cp-POP-00007-c118-PRESS-graded-hal-richmond-20261203",
+   "content": "2/3 — The opening paragraph establishes where the man came from but fails to introduce the present fact."
+  }
+ ],
+ "readError": null
+}

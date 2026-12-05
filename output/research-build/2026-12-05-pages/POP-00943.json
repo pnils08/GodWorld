@@ -1,0 +1,41 @@
+{
+ "popid": "POP-00943",
+ "name": "Pilar Ramirez",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Paramedic",
+  "Neighborhood": "Lake Merritt",
+  "OrginCity": "Oakland",
+  "BirthYear": "2000",
+  "ageAt2042": 42,
+  "Gender": "female",
+  "MaritalStatus": "married",
+  "SpouseId": "POP-00514 Vincent Ramirez",
+  "spouseName": "Vincent Ramirez",
+  "NumChildren": "3",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00015",
+  "employerName": "Oakland Hospital",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 9 entries | ? → ? | Dominant:Daily,Money,Compressed | Archetype:Drifter | AsOf:c116]\nY3C3 — [Neighborhood] heard the steady thump of a bassline from three cars down at the stoplight and nodded along\nY3C3 — [Neighborhood] walked past another papered-over storefront in Lake Merritt\nY3C3 — [Daily] saw someone familiar at the lakeside path, exchanged a few words\nY3C3 — [Neighborhood] noticed another renovated Victorian on the block and calculated what the property taxes must be\nY3C5 — [Neighborhood] navigated around a film crew blocking the sidewalk near the waterfront and rolled their eyes near a small park\nY3C5 — [Reputation] heard two strangers on the 12 arguing the dishwasher's sell like it was civic business\nY3C5 — [Daily] wrote half a letter to family, then decided to call instead near a small park\nY3C5 — [Daily] smelled something on the stove next door that belonged to childhood\nY3C7 — [Undocked-Audience] the block put UNDOCKED on and went quiet when the belt haul came up\nY3C7 — [Personal] realized the week had passed without a single thing worth retelling\nY3C7 — [Neighborhood] grabbed coffee from the cart outside Kaiser Permanente Oakland before the morning rush hit near the pergola\nY3C7 — [Holiday] noticed Valentine's displays around town\nY3C9 — [Neighborhood-Sociability-Up-S] argued about the best tamale cart on International Boulevard and refused to back down\nY3C9 — [Sports-Win] argued A's loyalty versus Oaks curiosity over dinner and lost to both\nY3C9 — [Civic Perception-Openness-Down-S] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C10 — [Personal-Openness-Up-S] watched an old man feed pigeons like a ritual and wondered what theirs was\nY3C11 — [Work] caught a few hours of sleep on a cot between calls and called it a good night\nY3C12 — [Neighborhood-Sociability-Up-S] talked with a stranger long enough to learn a name\nY3C12 — [Daily-Family-Up-S] checked in with a relative\nY3C12 — [Lifestyle-Openness-Up-S] learned a useless, wonderful fact and told two people\nY3C13 — [Work-Integrity-Up-S] restocked the rig at shift change and counted the gauze twice near a small park\nY3C13 — [Undocked-Audience] asked Manfred whether Marguerite Kimball-Ostrow was on the board and then pretended they were asking for a friend\nY3C13 — [Civic Perception-Openness-Up-S] counted cranes on the skyline from the bus stop and got a different number than yesterday\nY3C14 — [Neighborhood-Warmth-Up-S] helped someone carry groceries up the block\nY3C14 — [Personal-Integrity-Down-S] skipped the last item on the checklist since no one would check\nY3C14 — [Bond] Yuki Tanaka became a real friend, not just a colleague"
+ },
+ "page": [
+  {
+   "createdAt": "2026-11-06T23:00:29.270Z",
+   "type": "reflection",
+   "customId": "cp-POP-00943-c114-CONVO-fri",
+   "content": "Hey Vin. Good to see you too. It's a nice day for a walk, even if the sky's got that gray Oakland look to it. What's got your head all tangled up?\nTell me about it. I saw the flyer for that workshop myself, and I'll be honest, it got me wondering who's really gonna get out of it. It's easy to put up a sign, harder to actually change things.\n\nAnd Paul's got his A's opinions, sure. But you know how that goes—everyone's a manager until opening day comes.\nHa! Yeah, Paul's got that way about him. But you can't blame a guy for caring about the team, even if his suggestions sound like they're from a different era. He's still got that old-school loyalty, even if the game's changed on him.\n\nAnyway, I hear you on those workshops. Seen too many of them come and go over the years. It's always the same folks at the podium and the same folks in the chairs, and nothing really moves."
+  },
+  {
+   "createdAt": "2026-11-08T15:15:38.250Z",
+   "type": "reflection",
+   "customId": "cp-POP-00943-c114-PRESS-sun-gpfibm",
+   "content": "To be honest, I'm not really sure how the community can benefit from the A's success. I mean, I love the team, but I've never really thought about it directly. I know my husband Vincent and I have argued about the A's and the Oaks, but that's more about our loyalty and curiosity than how it affects the community."
+  }
+ ],
+ "readError": null
+}

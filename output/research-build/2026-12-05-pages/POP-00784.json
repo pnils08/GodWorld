@@ -1,0 +1,35 @@
+{
+ "popid": "POP-00784",
+ "name": "Isaac Martinez",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Plumber",
+  "Neighborhood": "Ivy Hill",
+  "OrginCity": "Oakland",
+  "BirthYear": "2007",
+  "ageAt2042": 35,
+  "Gender": "male",
+  "MaritalStatus": "single",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "UNTRACKED",
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 10 entries | ? → ? | Dominant:Neighborhood,Compressed,Maneuver-Retreat | Archetype:Drifter | AsOf:c116]\nY3C4 — [Strain] borrowed against next month to close this one\nY3C5 — [PrevEvening] overheard coworkers talking about last night's scene\nY3C5 — [Civic Perception] helped a neighbor navigate the West Oakland Stabilization Fund portal because the interface was confusing near a small park\nY3C5 — [Strain] the card statement was the first thing read and the last thing forgotten\nY3C6 — [Daily] calculated the exact total of the groceries before reaching the register to avoid any surprises\nY3C6 — [Civic Perception] watched an Anthropic shuttle pass a city bus and felt the divide in the city sharpen\nY3C6 — [Civic Perception] counted cranes on the skyline from the bus stop and got a different number than yesterday\nY3C6 — [Money] defaulted on the debts — the savings are gone and the record carries it\nY3C7 — [Maneuver-Hold] settling — a place of their own first\nY3C7 — [Work] kept a spare trap gasket in every pocket and used one before lunch\nY3C7 — [PrevEvening] heard about Lake Merritt Community Circle over in Lake Merritt last night\nY3C8 — [Civic Perception-Sociability-Up-S] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C9 — [Civic Perception-Composure-Up-S] saw an Oakland Alternative Response Initiative team de-escalate a situation quietly on the corner near a small park\nY3C9 — [Neighborhood-Composure-Up-S] dodged the running groups circling the lake and found a quiet bench near the pergola\nY3C10 — [Daily-Sociability-Up-S] drove the church van for the senior trip and listened to three hours of unfiltered neighborhood gossip\nY3C10 — [FirstFriday-Sociability-Up-S] enjoyed the art walk atmosphere\nY3C10 — [Work] snaked a drain on the first try and didn't brag about it, much\nY3C11 — [Neighborhood-Composure-Down-S] caught themselves lowering their voice when talking about the block's future\nY3C11 — [Civic Perception-Sociability-Up-S] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C12 — [Work] snaked a drain on the first try and didn't brag about it, much\nY3C13 — [Civic Perception-Warmth-Down-S] watched a neighbor fight the Stabilization Fund portal on a phone and kept what they knew to themselves\nY3C13 — [Neighborhood-Outabout-Down-S] watched the third storefront this year paper over its windows\nY3C14 — [Civic Perception-Outabout-Up-S] took the long way home just to check the Baylight fence line's progress\nY3C14 — [Civic Perception-Openness-Down-S] read the flyer about the Fruitvale Transit Hub delays and shook their head at the timeline\nY3C14 — [Personal-Warmth-Up-S] watched a couple argue quietly over groceries and rooted for them anyway"
+ },
+ "page": [
+  {
+   "createdAt": "2026-11-11T23:00:44.576Z",
+   "type": "reflection",
+   "customId": "cp-POP-00784-c115-DEBATE-wed",
+   "content": "I hear you on the empty storefronts. I walk past three of them every day on my way to a job, and yeah, they're a drag on the whole block. But I gotta ask — what's this actually doing for the folks who are already here? My neighbor's been fighting a rent hike for six months, and I don't see how keeping a landlord in place helps her out. If the money's going to hold the line on rent, great. If it's just keeping the building from changing hands, that's a different story.\nI get that, and I won't pretend stability isn't worth something. But I've seen this before — a landlord \"holding the line\" until the pressure's off, then selling to the highest bidder anyway. My buddy Mateo's whole building got flipped two years ago, and every tenant had to move in under three months. If this fund's got teeth, if it actually locks the rent for years, not just a cycle or two, then I'm with you. If it's just a band-aid, we're all just waiting for the next shoe to drop."
+  }
+ ],
+ "readError": null
+}

@@ -1,0 +1,173 @@
+{
+ "popid": "POP-00012",
+ "name": "Elliot Graye",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Journalist, Ethics & Faith Journalist",
+  "Neighborhood": "Lake Merritt",
+  "OrginCity": "Sacramento",
+  "BirthYear": "1993",
+  "ageAt2042": 49,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "1",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00018",
+  "employerName": "Bay Tribune",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 11 entries | ? → ? | Dominant:Civic Perception,Daily,Compressed | Archetype:Striver | Mods:relentless,outgoing,warm,curious,steady,principled | AsOf:c114]\nY3C2 — [Maneuver-Climb] playing to climb — the house first\nY3C2 — [Neighborhood] noticed another new spot opening up in Lake Merritt\nY3C2 — [Neighborhood] heard the freight trains clanking near the Port and timed their breathing to the rhythm\nY3C2 — [Neighborhood] grabbed coffee from the cart outside Kaiser Permanente Oakland before the morning rush hit\nY3C3 — [Neighborhood] dodged the running groups circling the lake and found a quiet bench near the pergola\nY3C4 — [Civic Perception] watched an Anthropic shuttle pass a city bus and felt the divide in the city sharpen near the pergola\nY3C4 — [Daily] stayed thirty minutes after the service just catching up in the parking lot\nY3C5 — [Media] followed the A's series from the press box\nY3C5 — [Daily] weighed a weekend trip against the water heater and picked the water heater\nY3C5 — [Neighborhood] noticed three new pop-up restaurants on Telegraph and wondered how long any of them would last\nY3C6 — [Neighborhood] haggled for a flat of bruised peaches at the Saturday market just to have a reason to talk to someone\nY3C6 — [Civic Perception] braced for the sound of pile drivers and realized they had already started tuning it out\nY3C7 — [Neighborhood] stepped over a puddle reflecting the Tribune Tower neon and thought about taking a picture\nY3C7 — [Personal] realized the week had passed without a single thing worth retelling\nY3C7 — [Sports] taped the A's season schedule inside the hall closet door\nY3C8 — [Sports-Fandom-Up-S] framed an old ticket stub that had finally earned its frame\nY3C9 — [Media] chased a lead that turned into two more leads\nY3C10 — [Daily-Outabout-Up-S] felt energy from seasonal change\nY3C10 — [FirstFriday-Sociability-Up-S] wandered through open studios\nY3C10 — [Bond] Vanessa Ramas became a real friend, not just a colleague\nY3C11 — [Personal-Drive-Down-S] thought about whether the work still matters the way it used to\nY3C11 — [Civic Perception-Drive-Up-S] argued over dinner about which of the Baylight job postings were worth applying for\nY3C11 — [Neighborhood-Composure-Up-S] dodged the running groups circling the lake and found a quiet bench near the pergola\nY3C11 — [Media] saved the Tribune clipping with their neighborhood in it — the good one\nY3C12 — [Media] cultivated a new source over coffee\nY3C12 — [PrevEvening-Sociability-Up-S] heard Jack London was packed last night\nY3C13 — [PrevEvening-Outabout-Down-S] adjusted today's plans after last night's gridlock\nY3C13 — [Daily-Sociability-Down-S] took the job at the back of the fellowship hall, the one nobody talks during\nY3C13 — [Personal-Openness-Up-S] re-read an old journal page and didn't recognize the handwriting mood\nY3C14 — [Personal-Composure-Up-S] found a quiet minute at Adams & Daughters Antiques and still riding the high from last night's win\nY3C14 — [Undocked-Audience] Baylight treated the UNDOCKED board like weather — you checked it whether you meant to or not\nY3C14 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit"
+ },
+ "page": [
+  {
+   "createdAt": "2026-07-22T23:41:19.920Z",
+   "type": "reflection",
+   "customId": "cp-POP-00012-c103-evening",
+   "content": "The thing that's been nagging at me is that conversation with Deacon last week—how he brushed off my question about the A's farm system like I didn't know what I was talking about. It's not even about baseball, really. It's that tone, like I'm just some clueless culture reporter. Which—fine, maybe I am, but I asked because I care. Stupid, but it sticks. Probably just tired."
+  },
+  {
+   "createdAt": "2026-09-01T02:30:30.405Z",
+   "type": "reflection",
+   "customId": "cp-POP-00012-c105-night",
+   "content": "Adash and I... it's complicated. We respect each other, that's never been in question, but there's this unspoken tension since The Oaks piece I wrote last year. Not resentment exactly, but a wariness. He thinks I oversimplified the housing issues, and maybe I did — but his idealism can border on naivete. We still talk, still nod at each other at the lake, but it's not like before. I miss the debates we used to have that didn't leave this residue."
+  },
+  {
+   "createdAt": "2026-09-04T23:19:52.964Z",
+   "type": "reflection",
+   "customId": "cp-POP-00012-c105-PRESS",
+   "content": "A Neighborhood’s Quiet Witness"
+  },
+  {
+   "createdAt": "2026-09-10T23:15:36.443Z",
+   "type": "reflection",
+   "customId": "cp-POP-00012-c106-PRESS",
+   "content": "Here is the corrected faith section for cycle 106, adhering strictly to approved quotes and Packet f"
+  },
+  {
+   "createdAt": "2026-09-17T23:16:12.145Z",
+   "type": "reflection",
+   "customId": "cp-POP-00012-c107-PRESS",
+   "content": "Faith in Practice: A Week of Opening Doors"
+  },
+  {
+   "createdAt": "2026-09-24T23:15:51.858Z",
+   "type": "reflection",
+   "customId": "cp-POP-00012-c108-PRESS",
+   "content": "Faith in the Neighborhood: Responding in the Quiet Hours"
+  },
+  {
+   "createdAt": "2026-10-02T06:45:17.377Z",
+   "type": "reflection",
+   "customId": "cp-POP-00012-c109-PRESS",
+   "content": "Faith and Quiet Work: The Week When Doors Opened"
+  },
+  {
+   "createdAt": "2026-10-08T23:15:40.420Z",
+   "type": "reflection",
+   "customId": "cp-POP-00012-c110-PRESS",
+   "content": "The Room After the Lights Go Down"
+  },
+  {
+   "createdAt": "2026-10-15T23:15:51.131Z",
+   "type": "reflection",
+   "customId": "cp-POP-00012-c111-PRESS",
+   "content": "The Room Stays Open: Faith on Lake Merritt This Cycle"
+  },
+  {
+   "createdAt": "2026-10-15T23:16:10.440Z",
+   "type": "reflection",
+   "customId": "cp-POP-00012-c111-PRESS-graded-elliot-graye",
+   "content": "2/4 — The piece covers multiple faith-community signals rather than focusing on one, and falls short of the target word count."
+  },
+  {
+   "createdAt": "2026-10-22T23:15:46.654Z",
+   "type": "reflection",
+   "customId": "cp-POP-00012-c112-PRESS",
+   "content": "Telegraph Presbyterian Fellowship Keeps Its Doors Open Downtown"
+  },
+  {
+   "createdAt": "2026-10-22T23:15:56.877Z",
+   "type": "reflection",
+   "customId": "cp-POP-00012-c112-PRESS-graded-elliot-graye",
+   "content": "4/4 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-10-29T23:15:55.929Z",
+   "type": "reflection",
+   "customId": "cp-POP-00012-c113-PRESS",
+   "content": "Forty-One in the Room at Bay Pure Land, and a Pantry That Predates the Count"
+  },
+  {
+   "createdAt": "2026-10-29T23:16:09.892Z",
+   "type": "reflection",
+   "customId": "cp-POP-00012-c113-PRESS-graded-elliot-graye",
+   "content": "4/4 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-11-06T00:15:55.542Z",
+   "type": "reflection",
+   "customId": "cp-POP-00012-c114-PRESS-thu-imhjck",
+   "content": "Doors Opened in Chinatown, a Workshop Begun at Lake Merritt"
+  },
+  {
+   "createdAt": "2026-11-06T00:16:09.364Z",
+   "type": "reflection",
+   "customId": "cp-POP-00012-c114-PRESS-graded-elliot-graye",
+   "content": "4/4 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-11-13T00:16:09.086Z",
+   "type": "reflection",
+   "customId": "cp-POP-00012-c115-PRESS-thu-flgnim",
+   "content": "St. Esperanza Counts Its Lunches: What Fruitvale's Parish Has Logged While Other Doors Opened This W"
+  },
+  {
+   "createdAt": "2026-11-13T00:16:19.831Z",
+   "type": "reflection",
+   "customId": "cp-POP-00012-c115-PRESS-graded-elliot-graye",
+   "content": "3/3 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-11-20T00:16:06.325Z",
+   "type": "reflection",
+   "customId": "cp-POP-00012-c116-PRESS-thu-jcfaal",
+   "content": "The Council That Moves Around"
+  },
+  {
+   "createdAt": "2026-11-20T00:16:19.166Z",
+   "type": "reflection",
+   "customId": "cp-POP-00012-c116-PRESS-graded-elliot-graye",
+   "content": "3/3 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-11-27T00:16:13.128Z",
+   "type": "reflection",
+   "customId": "cp-POP-00012-c117-PRESS-thu-ehpjcm",
+   "content": "Three Rooms, One Week: What Adams Point, Rockridge and East Oakland Did When Something Was Wrong"
+  },
+  {
+   "createdAt": "2026-11-27T00:16:22.285Z",
+   "type": "reflection",
+   "customId": "cp-POP-00012-c117-PRESS-graded-elliot-graye-20261126",
+   "content": "3/3 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-12-04T00:15:59.061Z",
+   "type": "reflection",
+   "customId": "cp-POP-00012-c118-PRESS-thu-jkcobh",
+   "content": "The Easter Crowd at New Covenant Is Part Pantry Line, Part Once-a-Year"
+  },
+  {
+   "createdAt": "2026-12-04T00:16:10.014Z",
+   "type": "reflection",
+   "customId": "cp-POP-00012-c118-PRESS-graded-elliot-graye-20261203",
+   "content": "3/3 — nothing fell short"
+  }
+ ],
+ "readError": null
+}

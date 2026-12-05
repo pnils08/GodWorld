@@ -1,0 +1,35 @@
+{
+ "popid": "POP-00730",
+ "name": "Clarence Moody",
+ "tier": "4",
+ "status": "Retired",
+ "row": {
+  "RoleType": "Retired Machinist",
+  "Neighborhood": "Dimond",
+  "OrginCity": "",
+  "BirthYear": "1969",
+  "ageAt2042": 73,
+  "Gender": "male",
+  "MaritalStatus": "single",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": null,
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 12 entries | ? → ? | Dominant:Personal,Daily,Lifestyle | Archetype:Drifter | AsOf:c116]\nY3C2 — [Sports] argued A's loyalty versus Oaks curiosity over dinner and lost to both\nY3C3 — [Neighborhood] stepped over a puddle reflecting the Tribune Tower neon and thought about taking a picture\nY3C6 — [Civic Perception] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C6 — [Daily] heard the block was turning over faster than it used to\nY3C6 — [Neighborhood] navigated the stroller traffic on College Avenue and silently judged the parking jobs\nY3C6 — [Daily] showed up to set up the chairs in the fellowship hall because if they didn't do it, no one would\nY3C7 — [Sports] taped the A's season schedule inside the hall closet door\nY3C7 — [Lifestyle] looked up how something works and came away more amazed, not less\nY3C7 — [Neighborhood] walked the perimeter of the Coliseum District Development and tried to picture what it would look like in five years\nY3C9 — [Daily-Warmth-Up-S] shared a small piece of history with someone who needed it\nY3C9 — [PrevEvening-Sociability-Up-S] heard Jack London was packed last night\nY3C9 — [PostCareer] called an old coworker just to catch up and talked for an hour\nY3C10 — [Daily-Integrity-Up-S] showed up to set up the chairs in the fellowship hall because if they didn't do it, no one would\nY3C10 — [PostCareer] swapped seed packets with a neighbor over the fence\nY3C10 — [Daily-Composure-Up-S] closed their eyes during the choir solo and actually felt the tension leave their shoulders\nY3C11 — [Personal-Drive-Up-S] noticed younger people asking them for advice now\nY3C11 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit near a small-town cafe\nY3C11 — [Civic Perception-Openness-Up-S] counted cranes on the skyline from the bus stop and got a different number than yesterday\nY3C11 — [Civic Perception-Openness-Down-S] read the flyer about the Fruitvale Transit Hub delays and shook their head at the timeline\nY3C12 — [Sports-Fandom-Up-S] watched the finish from a packed bar and walked home in a crowd that didn't want to disperse\nY3C13 — [Sports-Fandom-Up-S] the city buzzes with energy after the A's third straight win, fans wearing green and gold everywhere. near the village main street\nY3C14 — [Media-Composure-Down-S] disagreed with a Tribune column out loud to an empty kitchen"
+ },
+ "page": [
+  {
+   "createdAt": "2026-08-13T23:18:56.217Z",
+   "type": "reflection",
+   "customId": "cp-POP-00730-c103-PRESS",
+   "content": "I’ve been here for years, and Dimond’s always been steady—quiet but reliable. If it’s cooling off compared to the rest of the city, I’d ask if they’re counting the smaller, family-run spots that don’t always get noticed.\n\n---\n\nWell, I don't know about all that 'cooling' talk. The Dimond's always been steady—not too hot, not too cold. Maybe the Tribune should ask why we're always comparing neighborhoods instead of just letting them be what they are."
+  }
+ ],
+ "readError": null
+}

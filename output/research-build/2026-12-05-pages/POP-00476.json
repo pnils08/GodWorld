@@ -1,0 +1,35 @@
+{
+ "popid": "POP-00476",
+ "name": "Jenna Comer",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Real Estate Developer",
+  "Neighborhood": "Rockridge",
+  "OrginCity": "",
+  "BirthYear": "1998",
+  "ageAt2042": 44,
+  "Gender": "female",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "1",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "SELF_EMPLOYED",
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 14 entries | ? → ? | Dominant:Daily,Civic Perception,Neighborhood | Archetype:Drifter | Mods:a real fan | AsOf:c116]\nY3C6 — [Civic Perception] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C6 — [Neighborhood] dodged the running groups circling the lake and found a quiet bench near the pergola\nY3C6 — [Personal] caught a stranger humming their song and felt briefly, wrongly, known\nY3C7 — [Daily] wrote half a letter to family, then decided to call instead\nY3C7 — [Media] saved the Tribune clipping with their neighborhood in it — the good one\nY3C7 — [Lifestyle] checked out a new shop that just opened nearby\nY3C7 — [Daily] checked the front door lock three times after everyone else was asleep\nY3C8 — [Friction] heard the rent talk on the block turn sharp\nY3C8 — [Sports-Fandom-Up-S] the city buzzes with energy after the A's third straight win, fans wearing green and gold everywhere.\nY3C8 — [Neighborhood-Sociability-Up-S] waited thirty minutes for a table at a brunch spot because the out-of-town friends insisted on it\nY3C8 — [Personal-Openness-Up-S] remembered a teacher who'd said one thing that stuck\nY3C8 — [Personal-Drive-Up-S] noticed younger people asking them for advice now\nY3C9 — [Neighborhood-Outabout-Up-S] smelled the al pastor roasting from three blocks down International and realized they hadn't eaten all day\nY3C9 — [Bond] Jett Walker became a real friend, not just a colleague\nY3C10 — [Daily-Warmth-Up-S] retold an old family story and caught a detail they'd never noticed\nY3C10 — [Civic Perception-Openness-Down-S] read the flyer about the Fruitvale Transit Hub delays and shook their head at the timeline\nY3C11 — [Sports-Fandom-Up-S] caught the recap at the counter this morning and stayed for the second retelling\nY3C11 — [Undocked-Audience] folded a slip for Ronald Silk and then would not look at the table\nY3C12 — [Civic Perception-Openness-Down-S] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C12 — [Background-Composure-Up-S] reorganized a closet and found something thought lost\nY3C13 — [Daily-Warmth-Down-S] let a relative's long story run out without asking one question back\nY3C13 — [Sports-Win] memorized the starting rotation for the Oaks and tested themselves on the BART ride home\nY3C13 — [Civic Perception-Openness-Down-S] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C13 — [Personal-Drive-Down-S] heard about the opening, thought about applying, and made dinner instead"
+ },
+ "page": [
+  {
+   "createdAt": "2026-08-06T22:00:35.590Z",
+   "type": "reflection",
+   "customId": "cp-POP-00476-c102-CONVO",
+   "content": "\"Jett! Yeah, that was quite the day—I still laugh thinking about how that guy kept insisting we were overcharging him for the ‘easy fix.’ Honestly, I think he just needed someone to listen to him vent for a while. How’ve you been? Still working on those big projects?\"\n\"Oh, absolutely. That bookstore corner by College is my little hideout. Funny, I was just there the other day when the wind was howling like crazy—couldn’t sleep, so I grabbed a book and let the noise fade. It’s funny how the same spot can feel different depending on the day.\"\n\"Oh, I heard about that! Honestly, I think Benji’s solid—he’s had a rough patch, but he’s still got it. Moving to the bullpen might be just what he needs to reset. Did you see Vinnie Keane weighing in? That guy’s always got an opinion, especially when it comes to pitching.\""
+  }
+ ],
+ "readError": null
+}

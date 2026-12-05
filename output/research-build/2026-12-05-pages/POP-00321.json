@@ -1,0 +1,47 @@
+{
+ "popid": "POP-00321",
+ "name": "Jee Lei",
+ "tier": "4",
+ "status": "Retired",
+ "row": {
+  "RoleType": "After-School Program Director",
+  "Neighborhood": "Uptown",
+  "OrginCity": "",
+  "BirthYear": "1968",
+  "ageAt2042": 74,
+  "Gender": "female",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "3",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00016",
+  "employerName": "Oakland City Schools",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 11 entries | ? → ? | Dominant:Civic Perception,Compressed,Maneuver-Climb | Archetype:Striver | Mods:driven,curious,steady,family-minded | AsOf:c116]\nY3C5 — [PrevEvening] heard someone spotted a celebrity in town last night\nY3C5 — [Personal] realized they're becoming more like an older relative — and didn't mind\nY3C6 — [Neighborhood] walked the perimeter of the Coliseum District Development and tried to picture what it would look like in five years\nY3C6 — [Daily] split the last of the coffee and the morning's plans with their partner\nY3C6 — [Neighborhood] walked through the alleyways behind Telegraph to avoid the weekend crowd\nY3C6 — [Lifestyle] learned a useless, wonderful fact and told two people\nY3C7 — [PrevEvening] avoided Jack London after hearing about last night's crowds near a gallery opening\nY3C7 — [Neighborhood] passed the community clinic line and recognized three people they went to high school with\nY3C7 — [Daily] saw someone familiar at Fox Theater frontage, exchanged a few words\nY3C7 — [PrevEvening] overheard coworkers talking about last night's scene near a street mural\nY3C8 — [Civic Perception-Openness-Down-S] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C8 — [Neighborhood-Outabout-Up-S] caught themselves bragging a little about the neighborhood lately\nY3C8 — [Background-Drive-Up-S] finally fixed the thing that had been broken for months\nY3C9 — [Personal-Composure-Down-S] overheard a goodbye at the corner that sounded permanent, and carried it a block\nY3C9 — [PrevEvening-Composure-Down-S] stayed cautious after hearing last night felt tense\nY3C9 — [Civic Perception-Sociability-Up-S] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C10 — [FirstFriday-Openness-Up-S] discovered a new local artist\nY3C10 — [PostCareer] gave a whole afternoon to a hobby without once checking the clock\nY3C11 — [Personal-Outabout-Up-S] sat on the front porch with a mug of coffee and cataloged everyone walking to the BART near a late-night counter\nY3C12 — [Neighborhood-Composure-Down-S] ran the numbers on staying put another year\nY3C13 — [Civic Perception-Openness-Down-S] read the flyer about the Fruitvale Transit Hub delays and shook their head at the timeline\nY3C13 — [Undocked-Audience] the kids could say Soo Loo before they could say the mayor's name\nY3C13 — [Civic Perception-Openness-Down-S] walked past the renderings for the Temescal Community Health Center and decided it would never look like that\nY3C13 — [Sports-Win] argued A's loyalty versus Oaks curiosity over dinner and lost to both near a street mural\nY3C14 — [Neighborhood-Sociability-Up-M] met Tiu Xiong for coffee at Art Walk Cafe and lost track of the hour\nY3C14 — [Daily-Warmth-Down-S] read a relative's good news and felt the small mean pinch before the gladness\nY3C14 — [Civic Perception-Openness-Down-S] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C14 — [Civic Perception-Sociability-Down-S] saw the sign-up sheet for the recreation center clean-up and walked past it a second time"
+ },
+ "page": [
+  {
+   "createdAt": "2026-07-20T12:30:19.411Z",
+   "type": "reflection",
+   "customId": "cp-POP-00321-c101-morning",
+   "content": "Jorge and I used to be tight—ran the after-school program like a well-oiled machine back in the day. But ever since he took that consulting gig in Sacramento, it’s been… distant. We still text here and there, mostly work stuff or the occasional A’s update, but it’s not the same. Salma? She’s still around, sharp as ever, but we’ve settled into that polite coworker rhythm—friendly, but no real depth. Sometimes I miss how it used to be, but life keeps moving, you know?"
+  },
+  {
+   "createdAt": "2026-07-20T22:00:43.335Z",
+   "type": "reflection",
+   "customId": "cp-POP-00321-c101-CONVO",
+   "content": "\"Jorge! Been too long since I've seen your face around here. How's that consulting gig treating you?\" (I give him a quick once-over, noticing he's lost some weight.) \"Still keeping up with the A's? That Kelley signing's got the whole neighborhood talking.\"\n\"Still at it - though these old knees don't stand for hours like they used to.\" (I chuckle, rubbing my right knee absently.) \"You should swing by this Saturday, bring that new girlfriend of yours I keep hearing about. I'll save you some pork and chive.\" (Glancing at his watch) \"Go on, don't let me make you late - but text me next time you're in town proper.\"\n\"Ha! I'll take her critique if she can handle the heat in my chili oil!\" (I call after him, laughing.) \"And don't you worry about these knees - they've got more miles left than Kelley's contract!\" (Shaking my head as he disappears down the street) \"Always in a rush, that one...\""
+  },
+  {
+   "createdAt": "2026-10-06T18:15:46.057Z",
+   "type": "reflection",
+   "customId": "cp-POP-00321-c110-PRESS",
+   "content": "Honestly, as someone who's worked with kids in after-school programs for years, seeing Rockridge's numbers makes me think about the kids in neighborhoods like Temescal who aren't getting the same resources. That funding gap between $15,000 and $11,500? That's real lives. I want to see more of Rockridge's success shared across the city - maybe through teacher exchanges or joint programs. Strong schools lift everyone up."
+  }
+ ],
+ "readError": null
+}

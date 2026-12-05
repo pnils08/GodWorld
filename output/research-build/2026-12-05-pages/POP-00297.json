@@ -1,0 +1,35 @@
+{
+ "popid": "POP-00297",
+ "name": "Jorge Wusther",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Nurse aide",
+  "Neighborhood": "Uptown",
+  "OrginCity": "",
+  "BirthYear": "1977",
+  "ageAt2042": 65,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "3",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "SELF_EMPLOYED",
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 10 entries | ? → ? | Dominant:Personal,Compressed,Neighborhood | Archetype:Connector | Mods:driven,outgoing,steady | AsOf:c117]\nY3C2 — [Neighborhood] grabbed coffee from the cart outside Kaiser Permanente Oakland before the morning rush hit\nY3C2 — [Civic Perception] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C2 — [Neighborhood] walked past the old Mandela Parkway encampment site and felt the quiet tension of the new development\nY3C4 — [Neighborhood] noticed three new pop-up restaurants on Telegraph and wondered how long any of them would last\nY3C4 — [Lifestyle] looked up how something works and came away more amazed, not less\nY3C4 — [Background] lent a neighbor a tool and got a story back with it\nY3C4 — [Work] drank the free cold brew in the company kitchen and felt completely disconnected from the neighborhood outside\nY3C6 — [Daily] moved cautiously due to fog\nY3C6 — [Personal] practiced what they would say if the draw ever landed on them\nY3C7 — [Personal] kept a small promise to themselves nobody else knew about\nY3C8 — [Neighborhood-Composure-Up-S] watched the ferry cut across the bay at sunset and felt lucky to live this close to the water\nY3C9 — [Sports-Fandom-Up-S] the crack of a bat echoes from a nearby screen, drawing a small crowd of pedestrians to pause\nY3C9 — [Civic Perception-Composure-Up-S] heard someone at the cafe complain about the Baylight District noise and bit their tongue\nY3C10 — [Civic Perception-Composure-Up-S] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C10 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit\nY3C11 — [Media] read the Tribune's front page twice — once for the news, once to see who was in it near a street mural\nY3C11 — [PrevEvening-Sociability-Up-S] noticed the neighborhood was still buzzing from last night\nY3C12 — [Household] split the weekend errands with their spouse\nY3C13 — [Education-Drive-Up-S] spent time learning new skills informally\nY3C13 — [Personal-Openness-Up-S] watched an old man feed pigeons like a ritual and wondered what theirs was\nY3C14 — [Neighborhood-Composure-Down-S] ran the numbers on staying put another year\nY3C14 — [Micro-Event-Composure-Up-S] caught the coffee order coming out of their mouth before deciding to order it\nY3C14 — [Daily-Composure-Down-S] moved money between two accounts to cover a bill without anyone noticing"
+ },
+ "page": [
+  {
+   "createdAt": "2026-07-20T22:00:49.338Z",
+   "type": "reflection",
+   "customId": "cp-POP-00297-c101-CONVO",
+   "content": "(Leaning against the counter, shaking my head) \"Ay, Jee, you know me - always running between shifts at the clinic and checking scores on my breaks. That Kelley deal? Crazy money, but the man can hit. Saw him launch one clear into the bleachers last week.\" (Taps my watch impatiently) \"Gotta get to work, but tell me - you still doing those dumpling pop-ups on weekends?\"\n(Already halfway out the door, turning back with a grin) \"You know I'll never turn down your dumplings, Jee. And don't worry, I'll introduce you to Maria soon - though I warn you, she's got strong opinions about your soy sauce blend.\" (Waves quickly) \"Take care of those knees - ice 'em after service, you stubborn old mule!\"\n(From down the block, shouting over my shoulder) \"That's because Oakland won't wait for slowpokes like you, Lei! See you Saturday - save me the crispy-bottomed ones!\" (Jogging away while digging for my keys) \"And ice those damn knees!\""
+  }
+ ],
+ "readError": null
+}

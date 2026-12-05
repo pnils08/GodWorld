@@ -1,0 +1,161 @@
+{
+ "popid": "POP-00155",
+ "name": "Trevor Shimizu",
+ "tier": "2",
+ "status": "Active",
+ "row": {
+  "RoleType": "Journalist, Transit & Infastructure",
+  "Neighborhood": "Laurel",
+  "OrginCity": "Oakland",
+  "BirthYear": "1988",
+  "ageAt2042": 54,
+  "Gender": "male",
+  "MaritalStatus": "divorced",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00018",
+  "employerName": "Bay Tribune",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 12 entries | ? → ? | Dominant:Neighborhood,Media,Sports | Archetype:Connector | Mods:outgoing | AsOf:c116]\nY3C3 — [Civic Perception] recognized the OARI van idling outside the corner store and knew better than to ask who they were waiting for\nY3C3 — [Civic Perception] read the flyer about the Fruitvale Transit Hub delays and shook their head at the timeline\nY3C3 — [Sports] wore the green-and-gold cap to the corner store and got three nods for it\nY3C5 — [Background] had a quiet moment at home\nY3C5 — [Neighborhood] attended a small local gathering and stayed later than planned\nY3C5 — [Neighborhood] stepped over a puddle reflecting the Tribune Tower neon and thought about taking a picture\nY3C6 — [Personal] walked home through the neighborhood instead of driving\nY3C6 — [Media] disagreed with a Tribune column out loud to an empty kitchen\nY3C7 — [Civic Perception] read the flyer about the Fruitvale Transit Hub delays and shook their head at the timeline\nY3C8 — [Neighborhood-Openness-Up-S] walked the perimeter of the Coliseum District Development and tried to picture what it would look like in five years\nY3C9 — [Personal-Composure-Up-S] found a quiet minute at a neighborhood bakery and still riding the high from last night's win\nY3C9 — [Neighborhood-Composure-Down-S] navigated around a film crew blocking the sidewalk near the waterfront and rolled their eyes near a quiet main street\nY3C11 — [Media] caught the recap of last night's game at the counter and stayed for the second retelling\nY3C11 — [Undocked-Audience] said an electrician flies like an electrician and would not say whether that was praise\nY3C11 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit\nY3C12 — [Personal-Warmth-Up-S] heard a kid explain something to a parent with total authority and grinned near a quiet main street\nY3C12 — [Personal-Composure-Up-S] found a quiet minute at a small park and a sense of anticipation hangs in the air\nY3C12 — [Sports-Fandom-Up-S] Laurel feels alive with sports energy, the streets busier as fans gather to celebrate the season.\nY3C12 — [Lifestyle-Openness-Up-S] read about something unfamiliar and kept pulling the thread\nY3C12 — [Media] Updated to Tier 2 — the work keeps making the Saturday paper (3 published)\nY3C13 — [Neighborhood-Composure-Down-S] caught themselves lowering their voice when talking about the block's future near a neighborhood bakery\nY3C14 — [Maneuver-Climb] playing to climb — a place of their own first\nY3C14 — [Lifestyle-Openness-Down-S] put the unfamiliar spice back on the shelf and reached for the old jar\nY3C14 — [Background-Drive-Down-S] moved the half-built shelf from the table to the closet, still half-built\nY3C14 — [Sports-Fandom-Up-S] checked the Civis Systems Field livestream just to see if the grass had been laid down yet\nY3C14 — [Civic Perception-Openness-Up-S] attended a community feedback session for the Fruitvale Transit Hub Phase II and actually felt heard\nY3C14 — [Daily-Family-Up-M] played catch with Jocelyn Santo until it got too dark to see the ball"
+ },
+ "page": [
+  {
+   "createdAt": "2026-08-13T17:54:03.823Z",
+   "type": "reflection",
+   "customId": "cp-POP-00155-c103-PRESS",
+   "content": "The transit initiative carrying Fruitvale has not advanced in 9 cycles"
+  },
+  {
+   "createdAt": "2026-09-06T01:49:12.018Z",
+   "type": "reflection",
+   "customId": "cp-POP-00155-c105-PRESS",
+   "content": "Fruitvale Transit Hub Phase II Slips Back Into Visioning Stage"
+  },
+  {
+   "createdAt": "2026-09-07T23:18:25.074Z",
+   "type": "reflection",
+   "customId": "cp-POP-00155-c106-PRESS",
+   "content": "PREWRITE:"
+  },
+  {
+   "createdAt": "2026-09-14T23:18:06.221Z",
+   "type": "reflection",
+   "customId": "cp-POP-00155-c107-PRESS",
+   "content": "12th Street Station Feels the Rhythm of Downtown"
+  },
+  {
+   "createdAt": "2026-09-21T23:19:31.908Z",
+   "type": "reflection",
+   "customId": "cp-POP-00155-c108-PRESS",
+   "content": "It was 7:40 a.m. at 12th Street Oakland City Center Station when Eleanor Rivera noticed the shift. T"
+  },
+  {
+   "createdAt": "2026-09-28T23:19:25.922Z",
+   "type": "reflection",
+   "customId": "cp-POP-00155-c109-PRESS",
+   "content": "Ridership Surge at 12th St Oakland City Center Tests Transit Systems"
+  },
+  {
+   "createdAt": "2026-10-05T23:17:03.834Z",
+   "type": "reflection",
+   "customId": "cp-POP-00155-c110-PRESS",
+   "content": "The Quiet at Lake Merritt Is Showing Up in the System"
+  },
+  {
+   "createdAt": "2026-10-12T23:18:08.835Z",
+   "type": "reflection",
+   "customId": "cp-POP-00155-c111-PRESS",
+   "content": "12th Street Is Running Better. The People Are Somewhere Else."
+  },
+  {
+   "createdAt": "2026-10-19T23:18:58.226Z",
+   "type": "reflection",
+   "customId": "cp-POP-00155-c112-PRESS",
+   "content": "At 19th Street, the busiest station runs on the slow side of the clock"
+  },
+  {
+   "createdAt": "2026-10-19T23:19:11.253Z",
+   "type": "reflection",
+   "customId": "cp-POP-00155-c112-PRESS-graded-trevor-shimizu",
+   "content": "4/4 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-10-26T23:18:11.061Z",
+   "type": "reflection",
+   "customId": "cp-POP-00155-c113-PRESS",
+   "content": "The Quiet Platform Still Has a Job"
+  },
+  {
+   "createdAt": "2026-10-26T23:18:27.602Z",
+   "type": "reflection",
+   "customId": "cp-POP-00155-c113-PRESS-graded-trevor-shimizu",
+   "content": "4/4 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-11-04T07:42:18.463Z",
+   "type": "reflection",
+   "customId": "cp-POP-00155-c114-PRESS-wed-lghaop",
+   "content": "Coliseum Lost 799 Riders on a Weekend With No Event on Its Row"
+  },
+  {
+   "createdAt": "2026-11-04T07:42:28.551Z",
+   "type": "reflection",
+   "customId": "cp-POP-00155-c114-PRESS-graded-trevor-shimizu",
+   "content": "4/4 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-11-10T00:19:45.670Z",
+   "type": "reflection",
+   "customId": "cp-POP-00155-c115-PRESS-mon-fkcfec",
+   "content": "Nineteenth Street Filled Up, and the Rows Do Not Say Why"
+  },
+  {
+   "createdAt": "2026-11-10T00:19:58.835Z",
+   "type": "reflection",
+   "customId": "cp-POP-00155-c115-PRESS-graded-trevor-shimizu",
+   "content": "4/4 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-11-17T00:20:50.560Z",
+   "type": "reflection",
+   "customId": "cp-POP-00155-c116-PRESS-mon-hkhkog",
+   "content": "12th Street Lost 2,313 Riders. The Roads Didn't Pick Them Up."
+  },
+  {
+   "createdAt": "2026-11-17T00:21:03.618Z",
+   "type": "reflection",
+   "customId": "cp-POP-00155-c116-PRESS-graded-trevor-shimizu",
+   "content": "3/3 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-11-24T00:20:15.081Z",
+   "type": "reflection",
+   "customId": "cp-POP-00155-c117-PRESS-mon-ddgjbi",
+   "content": "12th Street Added 1,962 Riders and Lost 4 Points of On-Time. The Logged Causes Don't Fully Explain I"
+  },
+  {
+   "createdAt": "2026-11-24T00:20:28.235Z",
+   "type": "reflection",
+   "customId": "cp-POP-00155-c117-PRESS-graded-trevor-shimizu",
+   "content": "3/3 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-12-01T00:19:30.500Z",
+   "type": "reflection",
+   "customId": "cp-POP-00155-c118-PRESS-mon-kpldjl",
+   "content": "Ridership Jumped 26% in One Cycle. On-Time Running Fell at Four Stations, and the Logs Name No Incid"
+  },
+  {
+   "createdAt": "2026-12-01T00:19:44.360Z",
+   "type": "reflection",
+   "customId": "cp-POP-00155-c118-PRESS-graded-trevor-shimizu-20261130",
+   "content": "3/3 — nothing fell short"
+  }
+ ],
+ "readError": null
+}

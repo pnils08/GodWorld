@@ -1,0 +1,35 @@
+{
+ "popid": "POP-01184",
+ "name": "Dominic Okeke-Brandt",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Deputy Superintendent",
+  "Neighborhood": "Laurel",
+  "OrginCity": "",
+  "BirthYear": "1997",
+  "ageAt2042": 45,
+  "Gender": "male",
+  "MaritalStatus": "divorced",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00016",
+  "employerName": "Oakland City Schools",
+  "CitizenBio": "Runs the district budget and bus routes; a former math teacher who reads the transportation report first.",
+  "LifeHistory": "Promoted to Tier 3 in Cycle 110. Deputy Superintendent, Oakland Unified School District.\nY3C7 — [Sports] argued with a stranger about the Oaks bullpen depth and ended up buying them a beer near the main street sidewalk\nY3C7 — [Neighborhood] walked the perimeter of the Coliseum District Development and tried to picture what it would look like in five years\nY3C7 — [Neighborhood] helped someone carry groceries up the block near the school gate\nY3C7 — [Daily] priced out the bigger apartment and decided to wait another year\nY3C8 — [Personal-Integrity-Up-S] kept a small promise to themselves nobody else knew about\nY3C8 — [Sports-Fandom-Up-S] stopped to watch the game replay on the bar tv, leaning against the counter\nY3C9 — [LifeEvent-Promotion-Up-S] Got pulled into a bigger conversation at Oakland City Schools than the job description covers.\nY3C9 — [Neighborhood-Openness-Up-S] noticed three new pop-up restaurants on Telegraph and wondered how long any of them would last\nY3C10 — [Lifestyle-Openness-Up-S] started a small project with no deadline and no reason\nY3C10 — [Sports-Fandom-Up-S] Laurel feels alive with sports energy, the streets busier as fans gather to celebrate the season.\nY3C10 — [Undocked-Audience] kept the secret that they check the UNDOCKED names every cycle the way some people check scores\nY3C10 — [FirstFriday-Sociability-Up-S] checked out First Friday galleries\nY3C11 — [Daily-Warmth-Up-S] organized the clothing drive donations and recognized a coat they had donated two years ago near the main street sidewalk\nY3C11 — [Civic Perception-Openness-Up-S] attended a community feedback session for the Fruitvale Transit Hub Phase II and actually felt heard\nY3C11 — [Personal-Drive-Up-S] noticed younger people asking them for advice now\nY3C11 — [Civic Perception-Openness-Up-S] counted cranes on the skyline from the bus stop and got a different number than yesterday\nY3C12 — [Neighborhood-Outabout-Down-S] has watched Laurel Pharmacy go quiet lately\nY3C12 — [Civic Perception-Composure-Up-S] saw an Oakland Alternative Response Initiative team de-escalate a situation quietly on the corner near the school gate\nY3C13 — [Daily-Composure-Up-S] handled a logistics call with an ex — civil, brief, done\nY3C13 — [Daily-Composure-Down-S] weighed a weekend trip against the water heater and picked the water heater\nY3C13 — [Personal-Openness-Up-S] re-read an old journal page and didn't recognize the handwriting mood\nY3C14 — [Background-Outabout-Down-S] kept the coat on the hook and ate dinner in the same chair as lunch\nY3C14 — [Sports-Fandom-Up-S] wore the green-and-gold cap to the corner store and got three nods for it"
+ },
+ "page": [
+  {
+   "createdAt": "2026-11-13T19:19:50.285Z",
+   "type": "reflection",
+   "customId": "cp-POP-01184-c115-PRESS-fri-lkhghn",
+   "content": "I've seen Lena Marchetti's name come up a few times in conversations around town. To be honest, I don't know much about them, but they seem to be someone people are talking about. I've heard they're from East Oakland, but that's about it."
+  }
+ ],
+ "readError": null
+}

@@ -1,0 +1,161 @@
+{
+ "popid": "POP-00528",
+ "name": "Deacon Seymour",
+ "tier": "2",
+ "status": "Active",
+ "row": {
+  "RoleType": "Manager, Oakland A's",
+  "Neighborhood": "Lake Merritt",
+  "OrginCity": "Oakland",
+  "BirthYear": "1996",
+  "ageAt2042": 46,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": "POP-01039 Ximena Mehta",
+  "spouseName": "Ximena Mehta",
+  "NumChildren": "2",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00005",
+  "employerName": "Oakland Athletics",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 9 entries | ? → ? | Dominant:Sports,Neighborhood,Compressed | Archetype:Striver | Mods:relentless,outgoing,warm,curious,steady,principled,a real fan | AsOf:c114]\nY2C52 — [Neighborhood] waited thirty minutes for a table at a brunch spot because the out-of-town friends insisted on it\nY3C1 — [Hospitalized] Ambulance: workplace accident.\nC105 — [Recovering] Deacon Seymour is now recovering and expected to be released soon\nY3C1 — [Personal] realized they're becoming more like an older relative — and didn't mind\nY3C1 — [Reputation] got recognized by a stranger who'd read about them in the Tribune\nY3C2 — [Personal] caught a stranger humming their song and felt briefly, wrongly, known\nC107 — [Recovery] Deacon Seymour has made a full recovery and returned to their duties\nY3C3 — [Daily] crossed paths with someone familiar at a quiet side street\nY3C3 — [Neighborhood] dodged the running groups circling the lake and found a quiet bench near the pergola near a quiet side street\nY3C3 — [Neighborhood] overheard something at a quiet side street that didn't feel accidental\nY3C3 — [Daily] swapped stories with a neighbor about the cathedral of the living word observes epiphany\nY3C4 — [Neighborhood] heard the freight trains clanking near the Port and timed their breathing to the rhythm\nY3C7 — [Micro-Event] realized the same seven meals had rotated for a month, and shrugged\nY3C7 — [Daily] heard the block was turning over faster than it used to\nY3C8 — [Neighborhood-Sociability-Up-S] the lantern parade winds its way around the lake, casting a warm glow\nY3C9 — [Neighborhood-Openness-Up-S] walked the perimeter of the Coliseum District Development and tried to picture what it would look like in five years\nY3C9 — [Neighborhood-Sociability-Up-S] waited thirty minutes for a table at a brunch spot because the out-of-town friends insisted on it\nY3C9 — [Bond] Mike Paulson became a real friend, not just a colleague\nY3C10 — [Daily-Family-Up-S] everyone's week landed on the table over one long dinner\nY3C10 — [Civic Perception-Openness-Up-S] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence\nY3C11 — [Civic Perception-Composure-Up-S] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever. near the lakeside path\nY3C12 — [Reputation] got recognized twice at the grocery store after the story ran\nY3C12 — [Sports-Drive-Up-S] felt the calendar turn and went to bed earlier than usual\nY3C12 — [Sports-Sociability-Up-S] got asked about the club at a family dinner\nY3C12 — [Daily-Family-Up-S] caught their partner humming the song they'd had stuck all day\nY3C12 — [Civic Perception-Sociability-Up-S] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C13 — [Personal-Integrity-Down-S] rounded the story up in their own favor and watched it land\nY3C13 — [Lifestyle-Openness-Down-S] skipped past the song they didn't know to get to the one they did near a quiet side street\nY3C13 — [Media-Sociability-Down-S] heard the recap of last night's game start up at the counter and took the coffee to go\nY3C13 — [Background-Outabout-Down-S] told a coworker they were already asleep when the plan for the evening came through\nY3C14 — [Work-Drive-Up-M] stayed late to finish the count with Fernando Lima\nY3C14 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit\nY3C14 — [Daily-Family-Up-M] walked Ximena Mehta to school and waited at the gate until the bell"
+ },
+ "page": [
+  {
+   "createdAt": "2026-07-12T00:30:21.283Z",
+   "type": "reflection",
+   "customId": "cp-POP-00528-c101-evening",
+   "content": "Honestly? The Richards trade's sitting heavy tonight. Not that I don't believe in the move long-term—those kids are electric—but you don't just replace a clubhouse heartbeat like Martin. The wind last night rattled more than the pergola, rattled right through me. Lake Merritt's buzzing with this Creation Day dining thing, folks connecting over food, and here I am chewing on the cold reality that baseball's a business, even when it aches. Principle says trust the process, but the gut still twists watching a guy like that pack his locker.\n\n---\n\nThe Richards trade was the right call—you build with young arms—but I keep catching myself listening for Martin’s laugh in the dugout. That’s the weight: knowing every decision reshapes more than the roster. The city’s restless too, shifting underfoot like Lake Merritt’s tides. Maybe that’s why Creation Day’s got people talking—something to root in when the ground moves. I don’t lose sleep over moves, but I do watch the long game. Always watching.\n\n---\n\nThe drive comes from knowing I asked for this—asked to lead through the shift. But Martin’s absence lingers. You can’t program a leader like him, and I’m not sure I’ve got the words to fill that space yet. I’m steady because I have to be, but some nights, like this one, I wonder if steady’s enough. The kids are electric, sure, but electricity needs grounding, and I’m still figuring out where to hammer that stake.\n\n---\n\nBeneath the drive, there's a quiet unease—the kind that comes with stepping into a role that’s bigger than you. I’ve always been steady, but lately, it feels like I’m holding the weight of something fragile, something that could shatter if I’m not careful. I keep asking myself if I’m doing enough to anchor this team, to rebuild what’s been lost. The truth? I’m not sure. But I’ll keep showing up, keep trying, because that’s all I know how to do.\n\n---\n\nThe quiet’s where it gets me. That space between the game and home, when the adrenaline fades and all that’s left is the weight of the decisions. I trust the process—always have—but some nights I wonder if I’m just steady because I don’t know how to be anything else. The kids we brought in, they’ve got fire, but fire needs direction. And Christ, do I miss Martin’s laugh in the dugout."
+  },
+  {
+   "createdAt": "2026-07-22T17:30:16.776Z",
+   "type": "reflection",
+   "customId": "cp-POP-00528-c103-midday",
+   "content": "I walk down to the water's edge near the pergola, where the wind comes off the lake sharp and clean. Stand there with my hands in my pockets, watching the way the light moves on the surface—never the same, never not the same. The trades make sense when I stand here. The kids will be alright. The game's always changing; that's the one thing that doesn't.\n\n---\n\nI walk down to the water where the path curves near the pergola. Doesn’t matter if it’s five minutes or fifty—just need to see the way the light hits the lake, same as it always has, same as it never does. The trades, the lineup cards, the questions about whether I’m the right man for this—they settle here, or at least they stop shouting. The kids will be alright. The game’s always changing, but the water doesn’t care.\n\n---\n\nI find myself drawn to that stretch of path by the pergola where the breeze cuts just right off the water. Doesn’t matter if it’s ten minutes between calls or a stolen half-hour—standing there, watching the light shift on the surface, settles something in me. The game’s all angles and adjustments, but the lake... it just is. Lets me remember that not everything needs solving. Some days, I swear the rhythm of the waves matches the cadence of a well-turned double play—both perfect in their own way.\n\n---\n\nI find myself at the pergola by the lake again, hands in my pockets, watching the water. The wind here has a way of cutting through the noise—the lineup cards, the bullpen decisions, the weight of a clubhouse that’s still learning my voice. The light dances different every time, but the water’s the same. That’s the thing about this game: the rules don’t change, just how you play them. Stand here long enough, and the moves make sense.\n\n---\n\nThe bench by the pergola—that’s where I land. Not the fancy side with the view everyone wants, but the one where the concrete’s cracked just enough to feel real. The lake’s got this way of putting things in perspective—ripples moving whether you’re ready or not. Sometimes I count the seagulls like they’re pitches, steady, predictable in their chaos. It’s quiet here, but never silent—same as a dugout between innings."
+  },
+  {
+   "createdAt": "2026-08-11T02:30:18.984Z",
+   "type": "reflection",
+   "customId": "cp-POP-00528-c103-night",
+   "content": "That kid at the park today—couldn’t have been more than eight—trying to field grounders with his mitt turned backward. Didn’t correct him. Just watched. Hell, he scooped one clean that way. Laughed so hard I choked on my coffee.  \n\nIt’s the little things—the game teaching itself when nobody’s looking. Makes me wonder how much of what we call \"right\" is just habit.\n\n---\n\nThe boathouse dock. Always the boathouse dock. Concrete still warm from the day under my palms when I lean back, feet dangling just above the water. No stats out here, no lineup cards—just the slap of waves against the pilings and those damn geese arguing in the reeds. Ximena thinks I’m nuts for liking the smell of low tide, but that’s when the lake feels most true. Lets me remember I knew how to be still before I knew how to win."
+  },
+  {
+   "createdAt": "2026-08-13T22:00:54.355Z",
+   "type": "reflection",
+   "customId": "cp-POP-00528-c103-CONVO",
+   "content": "\"Hey, Ximena—good to see you. Been thinking about how you used to say Lake Merritt feels alive, like it’s got its own rhythm. I get that more these days, especially when I’m down by the pergola. The wind off the water—it’s got a way of clearing your head.\"\n\"Yeah, it’s like the game—same field, same rules, but every day’s a new story. I’ve been watching the kids play pickup games near the park, and it reminds me of when we first met. You always had this way of seeing the beauty in the little things, even when I was too caught up in the score.\"\n\"Herons, huh? I saw one last week too, right as the sun was setting. It’s funny—those quiet moments seem to find you when you least expect them. Maybe the lake’s trying to tell us something, or maybe it’s just reminding us to slow down a little.\""
+  },
+  {
+   "createdAt": "2026-09-08T02:30:33.147Z",
+   "type": "reflection",
+   "customId": "cp-POP-00528-c106-night",
+   "content": "The lake at night hums low, like the ballpark after the crowd's left. Wind works its fingers through the reeds, steady and patient. I can hear the occasional car out on Grand, tires kissing wet pavement—Oakland doesn't ever fully sleep, just rests its eyes. The water's dark but awake, catching bits of streetlight, holding them like secrets. Standing here, I feel the city breathing—slow, deep, alive in its own rhythm.\n\n---\n\nThe lake at night hums low, like the ballpark after the crowd's left. Wind works its fingers through the reeds, steady and patient. I can hear the occasional car out on Grand, tires kissing wet pavement—Oakland doesn't ever fully sleep, just rests its eyes. The water's dark but awake, catching bits of streetlight, holding secrets just beneath the surface. It’s the kind of quiet that makes you think, not just about the game, but about the long stretch ahead and the small shifts that matter most."
+  },
+  {
+   "createdAt": "2026-09-18T12:30:32.490Z",
+   "type": "reflection",
+   "customId": "cp-POP-00528-c107-morning",
+   "content": "Mags... she's got that way of seeing right through, doesn't she? We've never been close, not like that, but there's a respect there, hard-earned. She pushes, I push back—it's how we keep each other honest. Still, I wonder if she sees the cracks I’m papering over, the ones I can’t quite fix. Maybe she does. Maybe that’s why she keeps asking."
+  },
+  {
+   "createdAt": "2026-09-21T18:19:02.091Z",
+   "type": "reflection",
+   "customId": "cp-POP-00528-c108-PRESS",
+   "content": "Danny Horn’s been grinding, and I respect that. The numbers don’t tell the whole story—he’s a guy who shows up every day, puts in the work, and keeps his head in the game. Right now, he’s not finding the gaps, but I’ve seen him turn it around before. He’s got the discipline, and when he locks in, he can change the momentum of a game. We’re counting on him to step up when it matters most."
+  },
+  {
+   "createdAt": "2026-09-22T17:30:31.617Z",
+   "type": "reflection",
+   "customId": "cp-POP-00528-c108-midday",
+   "content": "Mike and I—it’s steady, but not simple. We’ve got this rhythm from years of working together, and there’s a trust there, built on a pile of losses and wins. But lately, I catch him watching me like he’s trying to read the next play before I call it. Maybe he’s wondering if I’ve got the same fire, or if I’m just holding the line. That’s the thing with Mike—he doesn’t ask, but he doesn’t have to.\n\n---\n\nThe quiet’s different this year. Used to be I could feel the game in my bones—now I catch myself overthinking every decision, double-checking like I’m waiting for someone to tap me out. Mike’s glances don’t help. Neither does the way Ximena leaves my coffee on the counter without asking how the lineup’s looking. Maybe the fire doesn’t burn the same when you’re the one calling the shots instead of living them. Or maybe I just miss knowing—really knowing—what comes next."
+  },
+  {
+   "createdAt": "2026-09-24T22:00:54.391Z",
+   "type": "reflection",
+   "customId": "cp-POP-00528-c108-CONVO",
+   "content": "\"Mike, good to see you. Been thinking about how you always said winning’s more than just numbers—it’s about heart. How’s the team feeling heading into the Series?\"\nI nod, leaning against the railing by the lake. \"That’s what I love to hear. You remember ‘18? Same energy—when the young guys played like they didn’t know any better. Just hope they’re soaking it in, you know? Moments like this don’t come around often.\"\n\"Speaking of stuff that sticks...\" I pause as a gust comes off the water, tugging at my jacket. \"You ever miss those late nights in the office, running numbers ‘til our eyes crossed? Crazy how we used to live for that grind. Now I catch myself watching the sunset over the lake more often.\"\n\n---\n\n\"Hey, Ximena—good to see you. Been thinking about how you used to say Lake Merritt feels alive, like it’s got its own rhythm. I get that more these days, especially when I’m down by the pergola. The wind off the water—it’s got a way of clearing your head.\"\n\"Exactly—it’s like the game. Same field, same rules, but every day’s a new story. I’ve been trying to slow down a bit since the accident, really notice the small things, you know? The way the light hits the water at dusk—it’s like the lake’s got its own kind of magic.\"\n*Rubbing my knee absently* \"You’re right. Some moments stick without a picture—like that crazy seventh inning two seasons ago when the fog rolled in. Everyone in the stands knew they were seeing something special. The lake’s got those moments too, if you’re looking.\""
+  },
+  {
+   "createdAt": "2026-09-30T17:30:33.315Z",
+   "type": "reflection",
+   "customId": "cp-POP-00528-c109-midday",
+   "content": "The weight of the job’s expectations is always there, pressing. I’m trying to balance it—the decisions, the people, the long view—but sometimes it feels like I’m holding too much air in my chest. I wonder if they see the cracks, the moments when I doubt myself, or if they’re just waiting for me to slip. I keep going because that’s what you do, but the quiet moments by the lake are the only time I feel like I can breathe. I just hope I’m steady enough for what’s coming."
+  },
+  {
+   "createdAt": "2026-10-02T22:00:37.633Z",
+   "type": "reflection",
+   "customId": "cp-POP-00528-c109-CONVO",
+   "content": "*adjusting my cap and offering a firm handshake* Hey Mike, good to see you. Just caught the freight train rhythm coming in today—always makes me think of that extra innings marathon we had against Seattle last season. How's the family?\n*wincing in sympathy* Tell me about it—I was up till 2AM last night breaking down Phillies footage. Ximena left my coffee mug out as protest. *glances toward the lake* You ever time your breaths to those train sounds though? Weirdly keeps the stress from boiling over.\n*leaning against the railing with a dry laugh* Right? At least extra innings have rulebooks. *pauses as a heron skims the water* Speaking of chaos—you check on Danny after that Philly homer? Kid was vibrating in the dugout. Reminded me of you after your first walk-off."
+  },
+  {
+   "createdAt": "2026-10-12T12:30:29.548Z",
+   "type": "reflection",
+   "customId": "cp-POP-00528-c111-morning",
+   "content": "The cracks are there—I feel them, small but deep. I’m steady because I have to be, but sometimes I wonder if I’m holding too much air in my chest, like I’m one wrong move from exhaling it all. The job’s weight is constant, the expectations heavy, and I’m not sure if I’m managing it or just pretending I am. The game’s changing, and I’m changing with it, but I can’t shake the doubt—am I enough for this, or am I just holding the line until someone better comes along?\n\n---\n\nThe block's turning over faster than it used to — that moving truck idling outside the Craftsman yesterday, the new tenant barking directions like he owns the sidewalk already. I watched him for a minute from the window, and I thought about how we all land somewhere expecting it to hold us. The Unitarian church lunch wrapped up quiet, the volunteers stacking chairs while a few seniors lingered over coffee, not ready to leave each other yet. That's the thing about this neighborhood, and about the clubhouse too: people come and go, but the ones who stay are the ones who learn to sit with the silence together. I'm still learning that part, I think."
+  },
+  {
+   "createdAt": "2026-10-19T18:16:39.004Z",
+   "type": "reflection",
+   "customId": "cp-POP-00528-c112-PRESS",
+   "content": "I spent my own stretch in a hospital bed not long ago, and I know what it's like to have your name on the door, to have people checking on you. But I also know that bed I was in—that was one bed, and there are a lot more filled by folks nobody's naming. Chinatown's carrying more sickness than anywhere else in this city right now, and I can't help but think about all those people who are just a number on a chart, not a face anyone's asking about. That gap, it's not about who's sicker—it's about who gets seen. And that weighs on me."
+  },
+  {
+   "createdAt": "2026-10-26T18:34:30.174Z",
+   "type": "reflection",
+   "customId": "cp-POP-00528-c113-PRESS",
+   "content": "I spent my own stretch in a hospital bed not long ago, and I know what it's like to have your name on the door, to have people checking on you. But I also know that bed I was in—that was one bed, and there are a lot more filled by folks nobody's naming. Chinatown's carrying more sickness than anywhere else in this city, and if the records don't show who's actually in those beds, then we're not really seeing the people who need us. That gap—that's the part that keeps me up."
+  },
+  {
+   "createdAt": "2026-10-29T22:00:46.073Z",
+   "type": "reflection",
+   "customId": "cp-POP-00528-c113-CONVO",
+   "content": "*glancing at my watch and nodding* Yeah, just wrapped up. I could use a coffee—my head's still spinning from the left field decision we've been chewing on. Let's walk.\n*shaking my head slowly as we walk* That's the thing—there's no safe answer. Morton's the future, Reyna's the now, and Rosado's the steady hand. But I've seen too many prospects light it up in September and vanish by April.\n\n*stopping to look at you* What matters isn't just who's got the tools. It's who can handle the pressure of playing in front of this city when every pitch feels like it matters. That's what Paulson's really weighing.\n*nodding as we reach the coffee shop, holding the door open for you* Yeah, Morton's got that spark. Reminds me a bit of how Vladimir carries himself—that quiet confidence that says \"I belong here.\" But fire needs direction, and that's what worries me.\n\n*ordering my black coffee, turning back to you* Rosado's calm is a gift, but Morton's fire could be exactly what this lineup needs. Sometimes you gotta let the young bull run wild before he learns to pace himself."
+  },
+  {
+   "createdAt": "2026-10-30T18:19:22.453Z",
+   "type": "reflection",
+   "customId": "cp-POP-00528-c113-PRESS-fri-kpfnla",
+   "content": "I've seen a lot of new faces around West Oakland lately. As a manager for the A's and living near Lake Merritt, I notice the changes in the neighborhood. It's not just the numbers that are moving in; it's the vibe. People are excited, and there's a buzz. I've had to wait longer for tables at brunch spots because out-of-town friends want to try them out. It's a different feel, but I'm not sure if it's entirely comfortable yet."
+  },
+  {
+   "createdAt": "2026-10-30T18:20:22.507Z",
+   "type": "reflection",
+   "customId": "cp-POP-00528-c113-PRESS-fri-ipccko",
+   "content": "I'm still thinking about the left field decision. We've got three capable players, but each brings something different to the table. Desmond Morton's our future star with five tools, Frank Reyna's a power hitter who can make an immediate impact, and JR Rosado's a steady hand with good contact numbers. It's not an easy call."
+  },
+  {
+   "createdAt": "2026-11-09T19:18:14.536Z",
+   "type": "reflection",
+   "customId": "cp-POP-00528-c115-PRESS-mon-eobapl",
+   "content": "I spent my own stretch in a hospital bed not long ago, and I know what it's like to have your name on the door, to have people checking on you. But I also know that bed I was in—that was one bed, and there are a lot more filled by folks nobody's naming. Chinatown's carrying more sickness than anywhere else in this city, and if the ledger doesn't show them, that doesn't mean they're not there. It means nobody's counting. And when nobody's counting, people get missed. That's the part that keeps me up at night."
+  },
+  {
+   "createdAt": "2026-11-16T19:16:40.732Z",
+   "type": "reflection",
+   "customId": "cp-POP-00528-c116-PRESS-mon-hepgdo",
+   "content": "I'll tell you what my chain looked like, because it's the only one I can speak to from the inside. I got hurt at work, somebody called it in, the ambulance came, and I was admitted. Simple as that. I didn't have to think about whether the ambulance would come, or whether the hospital would take me, or whether I could afford the bed. I just had to lie there and let it happen. That's the part I can't stop thinking about when I look at the numbers out of Chinatown. My accident didn't make me tougher or smarter than anybody else. It made me lucky. And luck isn't a system. If I'd lived a few blocks over, if my job didn't carry the insurance it does, if I didn't have people who knew my name and could make a call — that chain looks different. It looks like waiting. It looks like hoping. It looks like a neighborhood carrying its sick the way Chinatown is carrying its sick, with no name on a ledger to show for it. I don't know who's in those six beds. But I know what it feels like to be in a bed and have people check on you. And I know what it would feel like to be in a bed and have nobody even know you're there."
+  },
+  {
+   "createdAt": "2026-11-18T02:19:34.619Z",
+   "type": "reflection",
+   "customId": "cp-POP-00528-c116-work-tue",
+   "content": "*leans back in the chair, letting the coffee steam rise before speaking*\n\nYeah. I was there for both.\n\nOn Clark and Hernandez — I'll say this: Kevin's got the right head on him. \"Just here to help\" — that's not a line he rehearsed. That's who he is. But he's not naive. He knows what a potential Gold Glove third baseman in the system means. Giancarlo's not here to replace anyone either. He's here to make us better. And if that means Kevin moves to a utility role or we find a way to get both bats in the lineup, that's a conversation Mike and I are having every day.\n\n*stirs coffee slowly*\n\nOn Benji — *pauses* — that one's heavier. He's earned the right to take his time. Five Cy Youngs. Three no-hitters. Seven rings. When a man says \"you realize you don't have to do it again,\" he's not being dramatic. He's being honest. The door being open isn't indecision. It's him figuring out if he can still give us what we need — and if he can, whether that's worth what it costs him.\n\nI've watched Benji pitch through things most guys would've shut down for. If he comes back, it won't be for the money or the legacy. It'll be because he still believes he can help.\n\n*quietly* That's the job. We watch. And we're ready either way."
+  },
+  {
+   "createdAt": "2026-11-18T19:18:05.377Z",
+   "type": "reflection",
+   "customId": "cp-POP-00528-c116-PRESS-wed-ceiopd",
+   "content": "Look, I'm not going to sit here and pretend I've got the rotation mapped out like it's a done deal. Benji hasn't told us he's done, and until he does, I'm not closing that door for him. That's his call, not mine. We've got young arms coming up, and we've got guys who can step into the bullpen, but you don't replace a five-time Cy Young winner by just plugging in a name. You leave the light on. That's what we're doing. We're planning like he's not here, because we have to, but I've got a spot in my heart—and in that bullpen—that's his if he wants it. Vinnie's gone, Mark's gone, and that hurts. But Benji's still here in the city, still here in the community, and if he decides he's got one more run in him, I want him to know the door's open. That's not strategy. That's just respect."
+  },
+  {
+   "createdAt": "2026-11-23T19:16:39.948Z",
+   "type": "reflection",
+   "customId": "cp-POP-00528-c117-PRESS-mon-fknmji",
+   "content": "I spent my own stretch in a hospital bed not long ago, and I know what it's like to have your name on the door, to have people checking on you. But I also know that bed I was in—that was one bed, and there are a lot more filled by folks nobody's naming. Chinatown's carrying more sickness than anywhere else in this city, and if only a handful of those folks are getting named out loud, that's not a care trail, that's a gap. And gaps like that don't close by themselves."
+  }
+ ],
+ "readError": null
+}

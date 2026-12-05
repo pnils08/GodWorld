@@ -1,0 +1,39 @@
+{
+ "popid": "POP-00669",
+ "name": "Tank Fiester",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Biotech Lab Director (Portside Bio)",
+  "Neighborhood": "Lake Merritt",
+  "OrginCity": "",
+  "BirthYear": "1994",
+  "ageAt2042": 48,
+  "Gender": "male",
+  "MaritalStatus": "divorced",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "1",
+  "ChildrenIds": [
+   "POP-01009"
+  ],
+  "childrenNames": [
+   "Emiliano Fiester"
+  ],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00010",
+  "employerName": "Portside Bio",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 8 entries | 2026-06-20 23:35 → 2026-06-20 23:35 | Dominant:Daily,Background,Lifestyle | Archetype:Striver | Mods:driven,family-minded | AsOf:c116]\nY3C2 — [Maneuver-Climb] playing to climb — the house first\nY3C2 — [Neighborhood] enjoyed Lake Merritt's evening calm\nY3C3 — [Lifestyle] tried a new recipe that mostly worked\nY3C3 — [Media] saved the Tribune clipping with their neighborhood in it — the good one\nY3C7 — [Civic Perception] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C7 — [Lifestyle] read about something unfamiliar and kept pulling the thread\nY3C7 — [Background] lent a neighbor a tool and got a story back with it near the pergola\nY3C7 — [Neighborhood] the festival of lights at Lake Merritt draws families bundled in coats, their breath visible in the cold air\nY3C8 — [Neighborhood-Outabout-Up-S] stepped over a puddle reflecting the Tribune Tower neon and thought about taking a picture\nY3C8 — [Civic Perception-Sociability-Up-S] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C8 — [Personal-Drive-Down-S] realized the week had passed without a single thing worth retelling\nY3C8 — [Micro-Event-Composure-Up-S] caught the coffee order coming out of their mouth before deciding to order it\nY3C9 — [Undocked-Audience] argued that one closed contract is worth a season of ore and that the board does not care how the credits got there\nY3C10 — [Civic Perception-Outabout-Up-S] took the long way home just to check the Baylight fence line's progress\nY3C10 — [Civic Perception-Composure-Up-S] heard someone at the cafe complain about the Baylight District noise and bit their tongue\nY3C11 — [Personal-Openness-Up-S] remembered a teacher who'd said one thing that stuck\nY3C11 — [Personal-Composure-Up-S] found a quiet minute at a quiet side street and felt the season starting to turn\nY3C11 — [Personal-Composure-Up-S] caught their reflection in a shop window and stood a little straighter\nY3C12 — [Sports-Fandom-Up-S] memorized the starting rotation for the Oaks and tested themselves on the BART ride home\nY3C12 — [PrevEvening-Composure-Down-S] noticed neighbors being more watchful today\nY3C13 — [LifeEvent-Promotion-Up-S] A colleague at Portside Bio said the team runs smoother on their days.\nY3C13 — [Personal-Drive-Down-S] let the question go unasked for the third meeting in a row\nY3C13 — [Daily-Family-Up-S] treated the family to takeout on a Friday and called it earned\nY3C13 — [Daily-Family-Up-S] one of the kids asked a question at dinner that stopped the room\nY3C14 — [FirstFriday-Sociability-Up-S] enjoyed the art walk atmosphere\nY3C14 — [PrevEvening-Composure-Down-S] stayed cautious after hearing last night felt tense\nY3C14 — [Media-Sociability-Down-S] heard the recap of last night's game start up at the counter and took the coffee to go\nY3C14 — [Neighborhood-Sociability-Up-M] sat on Miriam Shelton's steps until the streetlights came on\nY3C14 — [Daily-Family-Up-M] walked Emiliano Fiester to school and waited at the gate until the bell"
+ },
+ "page": [
+  {
+   "createdAt": "2026-11-21T23:00:28.858Z",
+   "type": "reflection",
+   "customId": "cp-POP-00669-c116-CONVO-sat",
+   "content": "Jade. Good to see you too. Yeah, that news hit different—feels like we lost a piece of the city itself, not just a first baseman. Remember when we'd argue about whether he'd ever actually leave? I think we both got that one wrong.\nThat's the part that gets me. He did everything right—showed up at every meeting, built that league for the kids, made himself part of the block. And still, the math didn't work out. Feels like a warning sometimes, you know? Like nothing's safe just because it's been there a long time.\nThat's true. The lake's got a way of grounding you, reminding you what's actually real. But I still catch myself watching my neighbors a little closer these days, wondering who's going to be here next year and who's already looking at moving on. It's a strange time to be from a place."
+  }
+ ],
+ "readError": null
+}

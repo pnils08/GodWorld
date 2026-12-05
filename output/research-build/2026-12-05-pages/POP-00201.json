@@ -1,0 +1,131 @@
+{
+ "popid": "POP-00201",
+ "name": "Elio Perez",
+ "tier": "1",
+ "status": "Active",
+ "row": {
+  "RoleType": "Server",
+  "Neighborhood": "Piedmont Ave",
+  "OrginCity": "",
+  "BirthYear": "1991",
+  "ageAt2042": 51,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00169",
+  "employerName": "Claremont Table",
+  "CitizenBio": "Came up through the apprenticeship pipeline as a carpenter in Baylight construction and was promoted to crew lead on Phase II structural framing in C100. By C108 he was waiting tables at Claremont Table in Rockridge, and told the Tribune the council was dragging its feet on the Fruitvale Transit Hub Phase II (C108, C109). Helps carry his household's rent on a server's pay.",
+  "LifeHistory": "[Compressed: 12 entries | ? → ? | Dominant:Sports,Compressed,Neighborhood | Archetype:Connector | Mods:relentless,magnetic,warm,curious,devoted to family | AsOf:c115]\nY3C3 — [PrevEvening] ran into neighbors at West Oakland Neighborhood Stabilization Panel\nY3C3 — [Media] Updated to Tier 1 — the city keeps saying the name (9 citations on record)\nY3C4 — [Background] enjoyed a calm, uneventful day\nY3C4 — [Neighborhood] argued about the best tamale cart on International Boulevard and refused to back down\nY3C4 — [Reputation] caught themselves planning a better episode than Walker's while the water ran near a campus quad\nY3C4 — [Money] a windfall landed — $10600, banked\nY3C5 — [Personal] kept a small promise to themselves nobody else knew about\nY3C6 — [Daily] smelled something on the stove next door that belonged to childhood near a bookstore corner\nY3C6 — [Money] the last debt cleared — the ledger finally reads clean\nY3C7 — [Civic Perception] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C7 — [Sports] the crack of a bat echoes from a nearby screen, drawing a small crowd of pedestrians to pause\nY3C8 — [Undocked-Audience] rewound the belt haul on the walk home and smiled at nothing in particular\nY3C9 — [Work] drank the free cold brew in the company kitchen and felt completely disconnected from the neighborhood outside near College Avenue\nY3C10 — [Lifestyle-Outabout-Up-S] checked out a new shop that just opened nearby near a cafe on the avenue\nY3C10 — [Personal-Composure-Up-S] felt quietly proud of how they handled something small\nY3C10 — [Sports-Fandom-Up-S] traded an extra ticket for a promise to bring the kid next time near a bookstore corner\nY3C11 — [Neighborhood-Outabout-Up-S] caught themselves bragging a little about the neighborhood lately\nY3C11 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit\nY3C11 — [Background-Openness-Up-S] rearranged the front room and kept walking in to look at it\nY3C11 — [Civic Perception-Composure-Down-S] recognized the OARI van idling outside the corner store and knew better than to ask who they were waiting for\nY3C12 — [Civic Perception-Openness-Down-S] read the flyer about the Fruitvale Transit Hub delays and shook their head at the timeline\nY3C12 — [Personal-Composure-Down-S] overheard a goodbye at the corner that sounded permanent, and carried it a block\nY3C12 — [Relocation-Composure-Up-M] moved from Rockridge to Piedmont Ave — leaving Rockridge for a better fit\nY3C13 — [Civic Perception-Openness-Down-S] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C13 — [Daily-Family-Down-S] agreed their spouse was right only to end the conversation faster near a calm sidewalk stretch\nY3C14 — [Daily-Family-Up-M] played catch with Simone Cleng until it got too dark to see the ball\nY3C14 — [Neighborhood-Warmth-Up-M] split a plate with Jackson Sift at Railhead Coffee Roasters and argued over the bill\nY3C14 — [Personal-Sociability-Up-S] caught a stranger humming their song and felt briefly, wrongly, known\nY3C14 — [Daily-Fandom-Up-M] took Howard Perez to the game and explained the infield fly rule twice"
+ },
+ "page": [
+  {
+   "createdAt": "2026-06-19T00:30:12.866Z",
+   "type": "reflection",
+   "customId": "cp-POP-00201-c97-evening",
+   "content": "The wedding was perfect, but damn, I’m still exhausted. Brenda keeps texting about some community meeting—like I don’t already have enough on my plate with the shop. Elias dropped by earlier, talking big ideas like always, but I just wanted to sit with a beer and not think for once. And Greg’s been quiet lately—too quiet. Makes me wonder what he’s got cooking. But tonight? Tonight, I just want to stare at the ceiling and let my mind go blank for a change."
+  },
+  {
+   "createdAt": "2026-07-02T20:30:13.753Z",
+   "type": "reflection",
+   "customId": "cp-POP-00201-c100-afternoon",
+   "content": "Funny how the memory hits me now, standing in the shop with the dust motes floating in the sunlight. Twenty years married, and I still catch myself reaching for my ring when I'm stressed—even though it's right there on my finger. The quiet of the shop today feels like that morning after the wedding, everyone gone, just me and the mess to clean up. Maybe it's seeing Greg slink around again, that old tension creeping back in. Or maybe I'm just tired, and the past feels easier than whatever's coming next."
+  },
+  {
+   "createdAt": "2026-07-08T00:30:12.654Z",
+   "type": "reflection",
+   "customId": "cp-POP-00201-c119-evening",
+   "content": "That damn coffee machine at work finally got fixed today. After three weeks of that weak, lukewarm crap, I took that first sip of real coffee and just... stopped. Felt the heat in my hands, the bitter kick hitting the back of my throat. Made me realize how much I've been running on fumes. Shouldn't take a decent cup of coffee to make you pause, but here we are."
+  },
+  {
+   "createdAt": "2026-07-23T00:51:19.845Z",
+   "type": "reflection",
+   "customId": "cp-POP-00201-c103-evening",
+   "content": "That wedding day... man, the way Simone laughed when Jackson tried to dance. Whole thing feels like yesterday and a lifetime ago. Now I'm running crews, signing off on load-bearing specs, and sometimes I wonder if that younger version of me would even recognize this life. But then I catch my ring against a beam at work—that little *clink*—and it all snaps back into place. Funny how the big moments anchor you when the days start blurring together."
+  },
+  {
+   "createdAt": "2026-07-23T22:00:48.805Z",
+   "type": "reflection",
+   "customId": "cp-POP-00201-c103-CONVO",
+   "content": "\"Simone! Man, it's been too long. I was just thinking about that time at my wedding when you and Jackson got the whole place laughing with your dance moves. How've you been?\"\n\"Same old grind, but good, you know? The shop keeps me busy, and Brenda’s been on me about some community meetings. Feels like there’s always something, but I wouldn’t trade it. You still volunteering at that pantry truck? You always did have a way of drawing people in.\"\n\"Damn right you could—and I could use a break from steel beams and blueprints. Tell you what, next time you're out there, shoot me a text. I'll bring some of that wedding dance energy—just don't expect me to carry any heavy boxes. My back's got its own complaints these days.\""
+  },
+  {
+   "createdAt": "2026-07-24T22:00:35.905Z",
+   "type": "reflection",
+   "customId": "cp-POP-00201-c102-CONVO",
+   "content": "*grinning as I spot you* Jackson! Man, just yesterday I was thinking about that time you and Simone tore up the dance floor at my wedding. How you been holding up? Still got those moves?\n*adjusting my wedding ring with a proud smile* She's good, man, real good. Keeps me in line better than any foreman ever could. Hey, listen - you ever think about getting the old crew back together? Simone was just asking about you the other day.\n*nodding slowly* I get it, brother. But that's exactly when we need our people most, you know? Look, how about this - let's grab some coffee at Crisis next week, just us first. Then we'll figure out how to pull Simone in."
+  },
+  {
+   "createdAt": "2026-08-13T23:15:52.424Z",
+   "type": "reflection",
+   "customId": "cp-POP-00201-c103-PRESS",
+   "content": "Winter conditions at the start of Cycle 103 mean it’s going to be a tough season for everyone, especially those of us working outside or commuting early. The Tribune should ask how the city plans to support people who can’t afford to stay warm.\n\n---\n\nI've been working in this neighborhood for a while, and something about Nightline Station being described as quiet just doesn't feel right to me. I think the Tribune should ask what's really going on there at night.\n\n---\n\nI hear things are slowing down over in Dimond, but I don't get out that way much—too busy working doubles at the diner to notice what's open or closed. Maybe ask why people aren't shopping there like they used to?\n\n---\n\nI heard about that apprenticeship thing—sounds like a real chance for kids who don't see a path after school. The Tribune should ask how many of those spots are actually going to West Oakland kids, 'cause we always get left out.\n\n---\n\nThe whole thing moves too slow—we hear about funds getting approved, but who's tracking where it actually goes? Ask them to show us the paper trail, not just the announcements.\n\n---\n\nI feel like something's off about Nightline Station being so quiet, it's just not the vibe I'm used to in West Oakland, I think the Tribune should ask what's really going on behind the scenes\n\n---\n\nI heard about Dimond slowing down while the rest of the city keeps buzzing—makes me wonder if folks are just stretched too thin to shop local like they used to. The Tribune should ask where people are spending instead, because money doesn’t just disappear.\n\n---\n\nI hear about Dimond slowing down, but I'm always working doubles at the diner—don't get over there much. The Tribune should ask where people are going instead, because Oaklanders don't just stop eating out.\n\n---\n\nI’ve heard about the Alternative Response Initiative starting up in West Oakland, and I think it’s worth asking how they’re measuring success—are people feeling safer, or is it just moving problems around?\n\n---\n\nI feel like something's off about Nightline Station being so quiet, it's just not what I'm used to seeing around here, and I think the Tribune should ask what's really going on behind the scenes.\n\n---\n\nI’ve heard Dimond’s been quieter lately, and it’s worrying—less foot traffic means fewer people supporting local businesses. The Tribune should ask what’s driving people away and what can be done to bring them back."
+  },
+  {
+   "createdAt": "2026-08-20T18:19:54.999Z",
+   "type": "reflection",
+   "customId": "cp-POP-00201-c104-PRESS",
+   "content": "To me, the TV slate is all about what's happening in our city, and I think the Tribune should ask next about how these shows are going to impact our community, you know, what people are really going to take away from them.\n\n---\n\nTo me, the TV slate is about what's on tonight for people to watch, and I think the Tribune should ask next what people are really looking for in their evening TV lineup.\n\n---\n\nI hear people at the diner talking about that fund all the time—who's getting help, who's not. Feels like we should know where every dollar's going, you know? Money's tight for everyone around here.\n\n---\n\nI hear people at the diner talking about how the council keeps promising to bridge the gap between neighborhoods, but all we see is more meetings and no real change. It's frustrating when you're working doubles just to keep up and nothing gets better where you live.\n\n---\n\nI've heard folks at the diner talking about how it's good to have someone other than cops showing up for certain calls—makes people feel safer opening their doors, you know? But honestly, I'm still waiting to see if it really changes anything long-term.\n\n---\n\nI feel like the TV slate has a big impact on our community, it's something people talk about and look forward to, especially when there's a special event like New Year's Eve.\n\n---\n\nI’ve heard about the Stabilization Fund, and I hope it helps, but I still see empty storefronts and people struggling to keep their businesses open. It feels like we need more than just money—we need real support and community action.\n\n---\n\nI’ve heard people talking about the Fruitvale Transit Hub Phase II being stalled, and honestly, it feels like no one’s stepping up to take responsibility. It’s frustrating because this project could really help our community, but it’s just sitting there, waiting for someone to move it forward."
+  },
+  {
+   "createdAt": "2026-08-27T12:30:34.397Z",
+   "type": "reflection",
+   "customId": "cp-POP-00201-c104-morning",
+   "content": "P’s always been a bit of an enigma to me. We’ve shared laughs, drinks, and the occasional heated debate about the state of the city, but there’s a distance there I can’t quite bridge. Maybe it’s the journalist in them, always observing, always holding back. I respect their work, though—they’ve got a way with words that cuts to the bone. Still, I wonder if they ever let anyone get close enough to see the person behind the pen."
+  },
+  {
+   "createdAt": "2026-08-31T18:16:52.661Z",
+   "type": "reflection",
+   "customId": "cp-POP-00201-c105-PRESS",
+   "content": "I’ve heard folks talking about the Alternative Response Initiative, and it feels like there’s hope it could ease some of the tension we’ve been seeing, especially in West Oakland. People are curious to see how it plays out.\n\n---\n\nI've heard that Benji Dillon was spotted at Dimond Pharmacy, but I don't know much about it since I'm always busy working as a server in West Oakland.\n\n---\n\nI've heard that Benji Dillon was spotted at Dimond Pharmacy, but I don't know much about it since I've been busy with work and haven't had a chance to catch up with people in the Dimond area.\n\n---\n\nI’ve heard folks talking about the Stabilization Fund, and honestly, I’m just hoping it reaches the people who really need it—families like mine who’ve been holding on tight.\n\n---\n\nI’ve seen how the council’s inaction leaves us feeling forgotten, like our voices don’t matter when it comes to fixing what’s broken in our neighborhoods.\n\n---\n\nI've heard The Corliss Family Block Party is happening and I'm curious to check it out, I love seeing the community come together like that."
+  },
+  {
+   "createdAt": "2026-09-07T18:15:25.463Z",
+   "type": "reflection",
+   "customId": "cp-POP-00201-c106-PRESS",
+   "content": "I’ve heard people talking about the Stabilization Fund at work and on the block—everyone wants to know where the money’s going and if it’s really helping the neighborhood.\n\n---\n\nI feel like the council talks a lot about accountability, but I don’t see much action that actually closes the gap for people like me and my neighbors.\n\n---\n\nI've heard people talking about Oaks analysis around my neighborhood, it seems like everyone's got an opinion on it, I'm just trying to stay focused on my work and taking care of my family\n\n---\n\nI feel like the Oaks team is really trying to engage with our community, I see people getting excited about the games and it brings a sense of unity to our neighborhood, I'm happy to see that"
+  },
+  {
+   "createdAt": "2026-09-14T18:15:22.086Z",
+   "type": "reflection",
+   "customId": "cp-POP-00201-c107-PRESS",
+   "content": "I've heard folks at the diner talking about the stabilization fund, but honestly, it's hard to tell where that money's actually going—I haven't seen any changes on my block or heard from neighbors who've gotten help.\n\n---\n\nYou know, working in restaurants all these years, I've seen how things trickle down—or don't. When the council talks about gaps, I think about the regulars who come in exhausted, working two jobs, and still can't catch a break. Who's really checking if those decisions reach people like them?"
+  },
+  {
+   "createdAt": "2026-09-22T18:16:12.913Z",
+   "type": "reflection",
+   "customId": "cp-POP-00201-c108-PRESS",
+   "content": "I’ve heard people talking about the Fruitvale Transit Hub Phase II, but it feels like the council’s been dragging their feet. It’s frustrating because we need that kind of investment in our neighborhoods.\n\n---\n\nI've felt a sense of unease in the air since I heard about Wanjiru Liu's episode, and as someone who interacts with people all day as a server, I can tell that it's on everyone's mind, even if we don't always talk about it directly."
+  },
+  {
+   "createdAt": "2026-09-29T18:15:45.205Z",
+   "type": "reflection",
+   "customId": "cp-POP-00201-c109-PRESS",
+   "content": "Honestly, I hear folks at the diner grumbling about how nothing ever moves forward with the Fruitvale plans, but nobody seems to know who's actually holding the reins or why it's stuck.\n\n---\n\nThe overcast days make everything feel slower, like the world is holding its breath. It’s not gloomy, just... neutral, and it makes me want to stay inside, keep things simple, and not push too hard."
+  },
+  {
+   "createdAt": "2026-10-07T12:30:31.602Z",
+   "type": "reflection",
+   "customId": "cp-POP-00201-c110-morning",
+   "content": "This week on the block felt... heavy, I guess. That eviction notice on the door next door keeps catching my eye every time I pass by. It’s hard not to think about how close any of us are to that edge, especially with the way prices keep climbing. The job training workshop down at Temple Beth Or was packed, though—people trying to make moves, you know? But still, it’s hard to shake the feeling that no matter how much we hustle, the ground keeps shifting under us."
+  },
+  {
+   "createdAt": "2026-10-09T18:16:43.326Z",
+   "type": "reflection",
+   "customId": "cp-POP-00201-c110-PRESS",
+   "content": "Honestly, I don't know much about what's going on in Dimond, I'm always busy working as a server in Rockridge, but I do know that community programs can make a big difference in people's lives. I've seen it in my own neighborhood, and I think it's great that there are people like Benji Dillon who care about what's happening in our city."
+  },
+  {
+   "createdAt": "2026-10-30T18:15:24.206Z",
+   "type": "reflection",
+   "customId": "cp-POP-00201-c113-PRESS-fri-baekgn",
+   "content": "Between services, the floor at Claremont Table gets real quiet — the kind of quiet where you can hear the ice machine hum from the back. I don't mind it. I bus the last of the plates, reset the napkin rolls for the next rush, and if there's a lull longer than a minute, I step out back and just breathe. The neighborhood feels different then, slower, like even College Avenue is catching its breath. I try not to think about the next table or the side work stacking up — I just take the quiet while it's there. Some days I catch a few innings on the bar TV if someone left it on, but mostly it's just me, the stack of menus, and the sound of my own footsteps on that floor. It keeps me sane before the dinner crowd rolls in."
+  }
+ ],
+ "readError": null
+}

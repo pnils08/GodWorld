@@ -1,0 +1,53 @@
+{
+ "popid": "POP-00546",
+ "name": "Tara Ellison",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Journalist",
+  "Neighborhood": "Rockridge",
+  "OrginCity": "",
+  "BirthYear": "2001",
+  "ageAt2042": 41,
+  "Gender": "female",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "2",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00018",
+  "employerName": "Bay Tribune",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 13 entries | ? → ? | Dominant:Sports,Neighborhood,Money | Archetype:Drifter | AsOf:c116]\nY3C5 — [Neighborhood] noticed another new spot opening up in Rockridge\nY3C5 — [Neighborhood] ran the numbers on staying put another year near a bookstore corner\nY3C5 — [Neighborhood] ran the numbers on staying put another year\nY3C6 — [Neighborhood] navigated the stroller traffic on College Avenue and silently judged the parking jobs\nY3C7 — [PrevEvening] heard about Lake Merritt Community Circle over in Lake Merritt last night\nY3C7 — [Neighborhood] navigated around a film crew blocking the sidewalk near the waterfront and rolled their eyes near a coffee line\nY3C7 — [PrevEvening] heard Downtown was packed last night\nY3C7 — [Neighborhood] stopped by a bookstore corner and noticed something small\nY3C8 — [LifeEvent-Promotion-Down-S] A manager at Bay Tribune asked them to redo work that had already been approved.\nY3C8 — [Work] drank the free cold brew in the company kitchen and felt completely disconnected from the neighborhood outside near a tidy sidewalk stretch\nY3C9 — [Media] Updated to Tier 3 — the city keeps saying the name (3 citations on record)\nY3C10 — [Daily-Warmth-Up-S] carried three boxes of canned goods from the pantry truck and felt it in their lower back\nY3C10 — [Undocked-Audience] the kids could say Father Miguel before they could say the mayor's name\nY3C10 — [Daily-Family-Up-S] split the last of the coffee and the morning's plans with their partner\nY3C11 — [Career] had a routine period at work with no major changes\nY3C11 — [LifeEvent-Promotion-Down-S] Was left off the invite at Bay Tribune for the meeting about their own account.\nY3C11 — [Personal-Composure-Down-S] caught themselves narrating the day as if telling it to someone gone\nY3C12 — [Civic Perception-Composure-Up-S] saw an Oakland Alternative Response Initiative team de-escalate a situation quietly on the corner\nY3C12 — [Background-Composure-Up-S] unpacked a box that had stayed sealed since the last move\nY3C12 — [Personal-Drive-Up-S] noticed younger people asking them for advice now\nY3C13 — [LifeEvent-Promotion-Up-S] A quiet nod from the owner at Bay Tribune on the way out, the kind that means something.\nY3C13 — [Daily-Family-Up-S] checked in with a relative\nY3C13 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit\nY3C14 — [Neighborhood-Composure-Down-S] compared rent notes with a neighbor over the fence in Rockridge\nY3C14 — [Bond] Eric Clove became a real friend, not just a colleague"
+ },
+ "page": [
+  {
+   "createdAt": "2026-09-25T18:16:29.632Z",
+   "type": "reflection",
+   "customId": "cp-POP-00546-c108-PRESS",
+   "content": "I've just been going about my daily life, noticing the usual things in Rockridge like the busy aisles at Canopy Market and the 'For Rent' sign at Denise Simmons' house. As a journalist, I'm used to observing the world around me, but I don't feel like I've seen or felt anything particularly remarkable about myself lately."
+  },
+  {
+   "createdAt": "2026-10-16T18:15:53.234Z",
+   "type": "reflection",
+   "customId": "cp-POP-00546-c111-PRESS",
+   "content": "I'm not sure what you mean. I'm just here in Rockridge, and I'm not in a room with anyone right now."
+  },
+  {
+   "createdAt": "2026-10-23T18:19:50.276Z",
+   "type": "reflection",
+   "customId": "cp-POP-00546-c112-PRESS",
+   "content": "To be honest, I'm not sure my work is reflecting or influencing any trends in Oakland. I've just been doing my job as a journalist, covering local news and events. I did notice that a manager at Bay Tribune asked me to redo some work recently, which was a bit frustrating. I've also seen a lot of activity in Rockridge, like the film crew near the waterfront and people moving around the neighborhood. I'm not sure if that's related to any larger trends, though."
+  },
+  {
+   "createdAt": "2026-10-30T18:16:00.184Z",
+   "type": "reflection",
+   "customId": "cp-POP-00546-c113-PRESS-fri-ajabkg",
+   "content": "To be honest, I've just been doing my job as a journalist, covering local news and events. Recently, a manager at Bay Tribune asked me to redo some work that had already been approved, which was a bit frustrating. I've been noticing the usual things in Rockridge, like the busy aisles at Canopy Market. I don't feel like I've been working on anything particularly remarkable or influential lately."
+  }
+ ],
+ "readError": null
+}

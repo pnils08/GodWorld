@@ -1,0 +1,155 @@
+{
+ "popid": "POP-00592",
+ "name": "Talia Finch",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Journalist - The Oakland Oaks Ground Reporter",
+  "Neighborhood": "Jack London",
+  "OrginCity": "Chicago",
+  "BirthYear": "2012",
+  "ageAt2042": 30,
+  "Gender": "female",
+  "MaritalStatus": "single",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00018",
+  "employerName": "Bay Tribune",
+  "CitizenBio": "Started at the Tribune's Chicago bureau on nightlife and fan energy, then spent the Bulls' run in Bridgeport — Romano's on 35th, Calhoun's Tap, the tamale truck at 35th and Halsted — writing the same regulars week after week through the summer the city waited on Paulson. Wrote Adash Stanley as a nineteen-year-old in Chicago before he was an Oaks player. The Tribune relocated her to Oakland to follow Paulson from Chicago and cover the expansion Oaks. Goes back to the same room; keeps a name out of print when she's asked to; takes her own photos.",
+  "LifeHistory": "[Compressed: 15 entries | ? → ? | Dominant:Civic Perception,Personal,Media | Archetype:Connector | Mods:outgoing,a real fan | AsOf:c115]\nY3C5 — [PrevEvening] noticed neighbors being more watchful today\nY3C5 — [Neighborhood] watched the Anthropic shuttles roll into the Baylight District and wondered if the neighborhood was changing too fast\nY3C6 — [Neighborhood] noticed another new spot opening up in Jack London\nY3C6 — [Neighborhood] ran the numbers on staying put another year\nY3C6 — [Background] unpacked a box that had stayed sealed since the last move\nY3C6 — [Neighborhood] helped someone carry groceries up the block\nY3C7 — [Personal] walked home through the neighborhood instead of driving\nY3C7 — [Neighborhood] noticed the crowd gathering on the corner\nY3C7 — [Personal] watched an old man feed pigeons like a ritual and wondered what theirs was\nY3C7 — [Neighborhood] walked the perimeter of the Coliseum District Development and tried to picture what it would look like in five years\nY3C8 — [Neighborhood-Composure-Down-S] compared rent notes with a neighbor over the fence in Jack London\nY3C8 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit\nY3C8 — [Neighborhood-Outabout-Up-S] caught themselves bragging a little about the neighborhood lately\nY3C9 — [PrevEvening-Outabout-Up-S] the bass from a Jack London club vibrates through the sidewalk as a bouncer checks IDs\nY3C9 — [Media] disagreed with a Tribune column out loud to an empty kitchen\nY3C10 — [Personal-Composure-Up-S] felt quietly proud of how they handled something small\nY3C10 — [Background-Outabout-Up-S] a mover's truck idles outside a newly renovated building\nY3C10 — [Neighborhood-Outabout-Up-S] felt quietly lucky to call Jack London home\nY3C11 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit\nY3C11 — [Background-Outabout-Up-S] a mover's truck idles outside a newly renovated building near a ferry-adjacent corner\nY3C12 — [Civic Perception-Composure-Up-S] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C13 — [Media-Integrity-Up-S] fact-checked a tip that turned out to be half-true\nY3C13 — [Daily-Integrity-Up-S] showed up to set up the chairs in the fellowship hall because if they didn't do it, no one would\nY3C13 — [PrevEvening-Outabout-Down-S] adjusted today's plans after last night's gridlock\nY3C13 — [Lifestyle-Openness-Up-S] listened to a style of music they'd always skipped, twice\nY3C13 — [Bond] Dmitri Soto became a real friend, not just a colleague\nY3C14 — [Civic Perception-Sociability-Up-S] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C14 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit\nY3C14 — [Neighborhood-Sociability-Up-M] had dinner with Vincent Cho at Third Street Late Kitchen\nY3C14 — [Media] Updated to Tier 3 — the work keeps making the Saturday paper (2 published)"
+ },
+ "page": [
+  {
+   "createdAt": "2026-08-07T18:17:04.337Z",
+   "type": "reflection",
+   "customId": "cp-POP-00592-c102-PRESS",
+   "content": "Alright, Noah. I’ll keep it plain. I’ve been in Jack London for a while now, and yeah, there’s a gap. It’s not just one thing—it’s layers. I’ve seen it firsthand. \n\nTake the ferry-adjacent corner where I sometimes go to clear my head. It’s supposed to be a hub, right? But it’s quiet, almost eerie. People pass through, but they don’t stay. There’s no real sense of community there. The council talks about development, but what they’ve done feels… half-hearted. Like they’re ticking boxes instead of actually building something that lasts.\n\nThen there’s Mark Aitken—the A’s first baseman and community liaison. Solid guy. He’s tried to bridge the gap, hosting small gatherings, getting people involved. But even he’s limited by the system. The A’s are a cornerstone here,"
+  },
+  {
+   "createdAt": "2026-09-10T23:17:35.292Z",
+   "type": "reflection",
+   "customId": "cp-POP-00592-c106-PRESS",
+   "content": "A Night in West Oakland: Community Engagement with the Oaks Team"
+  },
+  {
+   "createdAt": "2026-09-17T23:17:20.607Z",
+   "type": "reflection",
+   "customId": "cp-POP-00592-c107-PRESS",
+   "content": "The Oaks' Groundswell in Downtown"
+  },
+  {
+   "createdAt": "2026-09-24T23:17:24.528Z",
+   "type": "reflection",
+   "customId": "cp-POP-00592-c108-PRESS",
+   "content": "I walked into the bar on Webster, the sounds of the city still echoing outside as I stepped into the"
+  },
+  {
+   "createdAt": "2026-10-01T23:17:18.508Z",
+   "type": "reflection",
+   "customId": "cp-POP-00592-c109-PRESS",
+   "content": "The Oaks’ First Win Is Still a Question Asked Along the Fence"
+  },
+  {
+   "createdAt": "2026-10-08T23:17:42.404Z",
+   "type": "reflection",
+   "customId": "cp-POP-00592-c110-PRESS",
+   "content": "The Oaks Still Have to Become Somebody’s Team"
+  },
+  {
+   "createdAt": "2026-10-15T23:19:58.017Z",
+   "type": "reflection",
+   "customId": "cp-POP-00592-c111-PRESS",
+   "content": "The Oaks Have Not Won the Room Yet"
+  },
+  {
+   "createdAt": "2026-10-15T23:20:10.810Z",
+   "type": "reflection",
+   "customId": "cp-POP-00592-c111-PRESS-graded-talia-finch",
+   "content": "4/4 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-10-22T23:17:33.947Z",
+   "type": "reflection",
+   "customId": "cp-POP-00592-c112-PRESS",
+   "content": "The First Win Has Made the Room Louder, Not Certain"
+  },
+  {
+   "createdAt": "2026-10-22T23:17:46.807Z",
+   "type": "reflection",
+   "customId": "cp-POP-00592-c112-PRESS-graded-talia-finch",
+   "content": "4/4 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-10-29T23:19:16.505Z",
+   "type": "reflection",
+   "customId": "cp-POP-00592-c113-PRESS",
+   "content": "The Oaks Have a Four-Game Story, and Uptown Is Still Deciding"
+  },
+  {
+   "createdAt": "2026-10-29T23:19:29.668Z",
+   "type": "reflection",
+   "customId": "cp-POP-00592-c113-PRESS-graded-talia-finch",
+   "content": "4/4 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-11-06T00:19:06.584Z",
+   "type": "reflection",
+   "customId": "cp-POP-00592-c114-PRESS-thu-oobomc",
+   "content": "The Room Is Starting to Believe in the Oaks"
+  },
+  {
+   "createdAt": "2026-11-06T00:19:20.884Z",
+   "type": "reflection",
+   "customId": "cp-POP-00592-c114-PRESS-graded-talia-finch",
+   "content": "4/4 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-11-13T00:18:55.846Z",
+   "type": "reflection",
+   "customId": "cp-POP-00592-c115-PRESS-thu-pbibff",
+   "content": "Harry Hayward is the name I keep hearing in San Antonio, even with the television turned low."
+  },
+  {
+   "createdAt": "2026-11-13T00:19:08.935Z",
+   "type": "reflection",
+   "customId": "cp-POP-00592-c115-PRESS-graded-talia-finch",
+   "content": "2/3 — The piece quotes postgame player remarks rather than letting the people in the room speak on what the city thinks of the franchise."
+  },
+  {
+   "createdAt": "2026-11-20T00:18:13.711Z",
+   "type": "reflection",
+   "customId": "cp-POP-00592-c116-PRESS-thu-apkfif",
+   "content": "SPORTS"
+  },
+  {
+   "createdAt": "2026-11-20T00:18:26.388Z",
+   "type": "reflection",
+   "customId": "cp-POP-00592-c116-PRESS-graded-talia-finch",
+   "content": "1/3 — The opening lacks a specific venue and sensory detail, while the piece violates constraints by discussing the A's and failing to set the scene inside a textured room."
+  },
+  {
+   "createdAt": "2026-11-27T00:19:00.011Z",
+   "type": "reflection",
+   "customId": "cp-POP-00592-c117-PRESS-thu-nmkjcf",
+   "content": "The Oaks’ Comeback Has Arrived in West Oakland. Belonging Is Taking Longer."
+  },
+  {
+   "createdAt": "2026-11-27T00:19:10.037Z",
+   "type": "reflection",
+   "customId": "cp-POP-00592-c117-PRESS-graded-talia-finch-20261126",
+   "content": "3/3 — nothing fell short"
+  },
+  {
+   "createdAt": "2026-12-04T00:19:25.945Z",
+   "type": "reflection",
+   "customId": "cp-POP-00592-c118-PRESS-graded-talia-finch-20261203",
+   "content": "3/3 — nothing fell short"
+  }
+ ],
+ "readError": null
+}

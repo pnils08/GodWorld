@@ -1,0 +1,35 @@
+{
+ "popid": "POP-00711",
+ "name": "Xavier Robinson",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Sea Level Monitoring Technician",
+  "Neighborhood": "Fruitvale",
+  "OrginCity": "",
+  "BirthYear": "1972",
+  "ageAt2042": 70,
+  "Gender": "male",
+  "MaritalStatus": "divorced",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "3",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "UNTRACKED",
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 14 entries | ? → ? | Dominant:Neighborhood,Personal,Daily | Archetype:Caretaker | Mods:family-minded | AsOf:c116]\nY3C6 — [Neighborhood] argued about the best tamale cart on International Boulevard and refused to back down\nY3C6 — [Daily] walked past the bedroom that stays clean now and closed the door without going in\nY3C6 — [Friction] the lease renewal letter sat on the table for three days\nY3C7 — [Neighborhood] walked the perimeter of the Coliseum District Development and tried to picture what it would look like in five years\nY3C7 — [Work] badged into the Baylight office early and tried not to think about the protestors from last month\nY3C7 — [Personal] kept a small promise to themselves nobody else knew about\nY3C7 — [Civic Perception] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C8 — [Sports-Win] picked a favorite Oak before the team had even settled its rotation\nY3C8 — [Daily-Warmth-Up-S] organized the clothing drive donations and recognized a coat they had donated two years ago\nY3C9 — [Neighborhood-Sociability-Up-S] held the door and got a whole conversation for it near a corner market\nY3C9 — [Personal-Drive-Down-S] watched someone repair a fence for an hour and wondered when they last finished anything\nY3C9 — [Civic Perception-Composure-Up-S] saw an Oakland Alternative Response Initiative team de-escalate a situation quietly on the corner\nY3C10 — [Lifestyle-Openness-Up-S] walked a different street home just to see it\nY3C11 — [Background-Composure-Up-S] spent time at a corner store; routine stop\nY3C11 — [Personal-Composure-Up-S] found a quiet minute at a taqueria patio and the hum of a bassline from a passing car\nY3C11 — [Casino] the window paid — the week changed color\nY3C12 — [Civic Perception-Openness-Up-S] counted cranes on the skyline from the bus stop and got a different number than yesterday\nY3C12 — [Civic Perception-Outabout-Up-S] took the long way home just to check the Baylight fence line's progress\nY3C12 — [Neighborhood-Composure-Down-S] compared rent notes with a neighbor over the fence in Fruitvale\nY3C12 — [TrustGuarded] had it out with Bianca Crook, and it did not settle\nY3C14 — [Background-Warmth-Up-S] felt warmth from Fruitvale's community connections\nY3C14 — [Daily-Fandom-Up-M] took Jodi Foil to the game and explained the infield fly rule twice\nY3C14 — [Personal-Sociability-Up-S] caught a stranger humming their song and felt briefly, wrongly, known\nY3C14 — [Daily-Warmth-Up-S] smelled something on the stove next door that belonged to childhood\nY3C14 — [Lifestyle-Openness-Down-S] kept describing how the storefront used to look while the neighbor pointed at what it was now\nY3C14 — [Neighborhood-Outabout-Up-S] overheard a stranger asking the way to a new shop on the block and pointed them right to it"
+ },
+ "page": [
+  {
+   "createdAt": "2026-11-10T19:17:36.630Z",
+   "type": "reflection",
+   "customId": "cp-POP-00711-c115-PRESS-tue-appcna",
+   "content": "The win at the window changed the week. I staked 365 and it paid 668. It's a nice boost, you know? I was just glad to have some good fortune. My kids are always on my mind, and it's nice to be able to treat them a little something extra."
+  }
+ ],
+ "readError": null
+}

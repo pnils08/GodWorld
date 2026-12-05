@@ -1,0 +1,41 @@
+{
+ "popid": "POP-01031",
+ "name": "Aaliyah Yamamoto",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Electrician",
+  "Neighborhood": "West Oakland",
+  "OrginCity": "Oakland",
+  "BirthYear": "2020",
+  "ageAt2042": 22,
+  "Gender": "female",
+  "MaritalStatus": "married",
+  "SpouseId": "POP-00024 Henry Rivas",
+  "spouseName": "Henry Rivas",
+  "NumChildren": "",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "UNTRACKED",
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 19 entries | ? → ? | Dominant:Daily,Strain,Neighborhood | Archetype:Drifter | Mods:a real fan | AsOf:c117]\nY3C8 — [Sports-Fandom-Up-S] listened to the ninth inning on the porch radio and let the street hear it too\nY3C8 — [Money] defaulted on the debts — the savings are gone and the record carries it\nY3C9 — [Neighborhood-Outabout-Up-S] found the warehouse-campus lot full on a weekday\nY3C9 — [Maneuver-Hold] settling — the house first\nY3C9 — [Civic Perception-Composure-Up-S] saw an Oakland Alternative Response Initiative team de-escalate a situation quietly on the corner\nY3C9 — [Undocked-Audience] explained to the table that the board is only credits brought home, added up over every night a pilot has flown, and nothing else on the screen counts near a student cafe\nY3C9 — [Civic Perception-Openness-Up-S] stopped by the stabilization fund office to check on the latest disbursement notices\nY3C10 — [Community] joined three clubs at the fair and kept one\nY3C10 — [Daily-Outabout-Up-S] felt energy from seasonal change\nY3C10 — [Neighborhood-Composure-Up-S] watched the fog roll over the port cranes from their front window\nY3C11 — [PrevEvening-Outabout-Up-S] still feeling the energy from last night's city buzz\nY3C11 — [Civic Perception-Outabout-Up-S] took the long way home just to check the Baylight fence line's progress near an old warehouse corridor\nY3C12 — [Cultural] played an open mic to eleven people and one of them clapped early\nY3C12 — [Sports-Fandom-Up-S] checked the Civis Systems Field livestream just to see if the grass had been laid down yet\nY3C12 — [Daily-Outabout-Up-S] felt energy from seasonal change\nY3C12 — [Neighborhood-Outabout-Up-S] watched the morning shuttles roll along the waterfront into the Baylight District and timed their own walk to beat them\nY3C12 — [Media] caught the recap of last night's game at the counter and stayed for the second retelling\nY3C13 — [Personal-Composure-Up-S] found a quiet minute at an old warehouse corridor and counted what was going right for once\nY3C13 — [Neighborhood-Sociability-Up-S] traded produce over a fence and came out ahead\nY3C13 — [Neighborhood-Composure-Down-S] compared rent notes with a neighbor over the fence in West Oakland\nY3C14 — [FirstFriday-Openness-Down-S] stood at the back of a crowded gallery, decided none of it was for them, and went home\nY3C14 — [Neighborhood-Warmth-Up-M] split a plate with Cedric Nakamura at Yard Shift Noodles and argued over the bill"
+ },
+ "page": [
+  {
+   "createdAt": "2026-11-28T18:30:28.280Z",
+   "type": "reflection",
+   "customId": "cp-POP-01031-c117-midday-sat",
+   "content": "*(I’m standing at the chain-link fence at the edge of the old rail yard, where the weeds have taken over the gravel. My work boots are still dusty from the job site, and I’ve got a half-eaten apple in one hand. The afternoon sun’s cutting through the haze, and I can just hear the distant hum of the BART tracks. This is my spot — not the fancy new waterfront, not the crowded corners. Just this forgotten strip where the city hasn’t caught up yet.)*\n\nYeah, right here. It’s quiet enough that I can hear myself think. Henry knows I come here when I need to untangle the day — the wiring, the permits, the landlord emails. You stand in a place like this and it’s easy to remember what you’re actually working for. Not the paycheck. The house. The one we’re gonna own someday, not rent.\n\n*(I take a bite of the apple, watching a freight train crawl by in the distance.)*\n\nFunny thing — the A’s are getting this shiny new park down in the Baylight, all glass and steel. And here I am, ten minutes from it, leaning on a fence that’s older than my grandma. But that’"
+  },
+  {
+   "createdAt": "2026-11-28T23:00:30.613Z",
+   "type": "reflection",
+   "customId": "cp-POP-01031-c117-CONVO-sat",
+   "content": "Hey. Good timing—I was just thinking about getting dinner going. You hungry?\nSomething light then. I could do a quick stir-fry with whatever's in the fridge—there's some chicken and veggies from the market. Won't take ten minutes if you want to get cleaned up first.\nSounds good. I'll get the chicken going and have the rice cooker on. And hey—the way you've been throwing lately, you'll be fine tomorrow no matter what we eat."
+  }
+ ],
+ "readError": null
+}

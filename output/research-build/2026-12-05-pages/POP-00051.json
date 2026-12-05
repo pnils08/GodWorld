@@ -1,0 +1,41 @@
+{
+ "popid": "POP-00051",
+ "name": "Desmond Morton",
+ "tier": "2",
+ "status": "Active",
+ "row": {
+  "RoleType": "Left Fielder, Oakland A's",
+  "Neighborhood": "Chinatown",
+  "OrginCity": "Netherlands",
+  "BirthYear": "2017",
+  "ageAt2042": 25,
+  "Gender": "male",
+  "MaritalStatus": "single",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00005",
+  "employerName": "Oakland Athletics",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 11 entries | ? → ? | Dominant:Neighborhood,Daily,Personal | Archetype:Drifter | Mods:a real fan | AsOf:c117]\nY3C2 — [PrevEvening] the holiday market at Jack London Square is bustling, the scent of roasted chestnuts mingling with the sound of carolers\nY3C2 — [Neighborhood] overheard a stranger asking about rents on a block nobody used to ask about\nY3C2 — [Civic Perception] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence\nY3C3 — [Micro-Event] caught the coffee order coming out of their mouth before deciding to order it\nY3C3 — [PrevEvening] stood by the bar at the waterfront, nodding along to the DJ’s set\nY3C6 — [Personal] caught themselves narrating the day as if telling it to someone gone\nY3C6 — [FirstFriday] enjoyed the art walk atmosphere near a venue doorway\nY3C6 — [Daily] caught the talk going around about the wine spill on artwork\nY3C7 — [Sports] heard their name come up on the radio on the drive in\nY3C7 — [Neighborhood] caught themselves bragging a little about the neighborhood lately near a late-night counter\nY3C9 — [Sports-Sociability-Up-S] saw their name in the sports pages again\nY3C9 — [Neighborhood-Sociability-Up-S] traded produce over a fence and came out ahead\nY3C9 — [Neighborhood-Composure-Up-S] watched the fog roll over the port cranes from their front window\nY3C9 — [Relocation-Composure-Up-M] moved from Jack London to Chinatown — leaving Jack London for a better fit\nY3C10 — [Media] saved the Tribune clipping with their neighborhood in it — the good one\nY3C10 — [Media] read the Tribune's front page twice — once for the news, once to see who was in it\nY3C10 — [PrevEvening-Sociability-Up-S] avoided Uptown after hearing about last night's crowds\nY3C10 — [Neighborhood-Sociability-Up-S] talked with a stranger long enough to learn a name\nY3C13 — [Personal-Composure-Down-S] caught themselves narrating the day as if telling it to someone gone\nY3C13 — [Civic Perception-Openness-Down-S] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C14 — [Neighborhood-Outabout-Up-S] squeezed past three-generation tables at Eight Treasures Dim Sum House"
+ },
+ "page": [
+  {
+   "createdAt": "2026-09-17T18:16:07.924Z",
+   "type": "reflection",
+   "customId": "cp-POP-00051-c107-PRESS",
+   "content": "You know, when the team's rolling like this, it's less about any one guy and more about how we all fit together. I've been around long enough to see how roles shift—some days you're the spark, some days you're just keeping the line moving. It's not always flashy, but it's how you sustain something. Feels like the whole city's leaning into that right now.\n\n---\n\nWhen you're in a groove like this, it's less about individual moments and more about how everyone fits together. The atmosphere in the clubhouse is steady—no highs, no lows, just a quiet confidence that we’re all pulling in the same direction. It’s not flashy, but it’s how you sustain momentum.\n\n---\n\nI've seen the community come together, feeling a sense of pride and excitement about the team's win. It's like a spark has been lit, and people are talking about it everywhere. I feel it too, it's a great feeling to be a part of something that brings people joy."
+  },
+  {
+   "createdAt": "2026-10-28T18:18:26.351Z",
+   "type": "reflection",
+   "customId": "cp-POP-00051-c113-PRESS",
+   "content": "To be honest, I'm not sure if my 5-tool potential makes me a lock for one of the outfield spots. The A's have some talented guys vying for the same positions, and it's up to Paulson to decide. I've seen Danny Horn is starting in center field, and Vladimir's coming off a great season, so it's looking like a tough competition. I think it's more about how we all fit together as a team rather than just individual talent.\n\n---\n\nHonestly, the coaches haven't given me a clear answer yet. They know I've shown I can play at this level, but with Danny locked in center and Vladimir coming off the year he had, it's a real squeeze for left. I'm just trying to control what I can—show up, work, and let my play make the case. I know Frank and J.R. are pushing too, so it's not something I lose sleep over. The team's got a good problem, and whoever gets the spot, we're all pulling the same direction."
+  }
+ ],
+ "readError": null
+}

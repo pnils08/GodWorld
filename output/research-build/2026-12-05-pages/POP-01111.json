@@ -1,0 +1,41 @@
+{
+ "popid": "POP-01111",
+ "name": "Jasmine Torres",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Founder, Tenth Street Digital",
+  "Neighborhood": "KONO",
+  "OrginCity": "",
+  "BirthYear": "2010",
+  "ageAt2042": 32,
+  "Gender": "female",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00011",
+  "employerName": "Tenth Street Digital",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 7 entries | ? → ? | Dominant:Neighborhood,Intake,Business | Archetype:Drifter | Mods:a real fan | AsOf:c117]\nY3C6 — [Sports] heard the block erupt through an open window when the final out landed\nY3C6 — [Neighborhood] Downtown is thriving, with events drawing crowds and new faces adding to the vibrant mix of the neighborhood.\nY3C6 — [Daily] juggled plans that didn't quite fit together\nY3C7 — [Daily] heard the block was turning over faster than it used to\nY3C7 — [Background] reorganized a closet and found something thought lost\nY3C8 — [Background-Sociability-Up-S] lent a neighbor a tool and got a story back with it\nY3C8 — [QoL-Outabout-Up-S] found the corner shops busy on a weeknight\nY3C8 — [Relocation-Composure-Up-M] moved from Downtown to Chinatown — leaving Downtown for a better fit\nY3C9 — [Media] saved the Tribune clipping with their neighborhood in it — the good one\nY3C9 — [Civic Perception-Composure-Up-S] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C9 — [PrevEvening-Sociability-Up-S] heard Jack London was packed last night\nY3C9 — [Lifestyle-Openness-Up-S] read about something unfamiliar and kept pulling the thread\nY3C10 — [Background-Composure-Up-S] enjoyed a calm, uneventful day\nY3C10 — [Lifestyle-Openness-Up-S] listened to a style of music they'd always skipped, twice\nY3C10 — [Media] disagreed with a Tribune column out loud to an empty kitchen\nY3C11 — [PrevEvening-Outabout-Up-S] the bartender wipes down the counter between rounds of A's highlights\nY3C11 — [Lifestyle-Openness-Up-S] tried a new recipe that mostly worked\nY3C11 — [Personal-Warmth-Up-S] heard a kid explain something to a parent with total authority and grinned\nY3C11 — [Relocation-Composure-Up-M] moved from Chinatown to KONO — leaving Chinatown for a better fit\nY3C13 — [Daily-Family-Down-S] went to bed without mentioning the small thing that bothered them"
+ },
+ "page": [
+  {
+   "createdAt": "2026-11-18T19:15:26.618Z",
+   "type": "reflection",
+   "customId": "cp-POP-01111-c116-PRESS-wed-gjbjad",
+   "content": "KONO's got a bit of a mixed bag going on right now. On one hand, life on the block seems pretty normal despite the lingering smell of smoke from the recent blaze. We've even got a newcomer from Jack London settling in, which is always nice to see. On the other hand, I've noticed that the neighborhood's vibe feels a bit off, and I'm not sure if it's just me being a fan of the A's and still feeling a little down about Mark Aitken leaving. I mean, he was a big part of Oakland, not just the team. As for the city's support, I'm not really sure what to say. I moved here from Chinatown a little while back because KONO felt like a better fit for me and my wife, but it's clear there's some tension around housing and retail vitality. I hope the city can figure out a way to balance things out."
+  },
+  {
+   "createdAt": "2026-11-28T15:16:05.441Z",
+   "type": "reflection",
+   "customId": "cp-POP-01111-c117-PRESS-sat-ogmomc",
+   "content": "Ines, I appreciate you pulling that thread. Honestly, it’s both. It’s real and it’s Mark.\n\nWhen I walk the block now — early, before the coffee spots open — I see the skeleton of what we’re building. The new facades on Telegraph, the bike racks that actually get used, the kid from the corner store sweeping the same patch of sidewalk he’s swept for years. It’s not dead. It’s just… holding its breath. There’s still that faint smoke smell after the fire, and there’s a quietness that wasn’t there before. Some of that is construction lulls. Some of it is people staying inside more. Some of it is just the neighborhood figuring out what it is now.\n\nAnd yeah, some of it is Mark. He had a way of filling a room without raising his voice, and he believed in this block when it was easier not to. He’d have had a plan for the empty retail spot by the BART entrance by now. He’d have known whose door to knock on.\n\nIf he were standing here? I’d tell him the block’s still got his fingerprints on it. I’d tell him I’m trying to keep the faith he had. And I’d ask him if he thinks we’re doing it right — because I still don’t know if the off vibe is the neighborhood changing, or me just not wanting to admit it changed without him in it."
+  }
+ ],
+ "readError": null
+}

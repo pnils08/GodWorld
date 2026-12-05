@@ -1,0 +1,47 @@
+{
+ "popid": "POP-00283",
+ "name": "Owen Low",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Mechanic",
+  "Neighborhood": "Uptown",
+  "OrginCity": "",
+  "BirthYear": "1978",
+  "ageAt2042": 64,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "2",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "UNTRACKED",
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 16 entries | ? → ? | Dominant:Neighborhood,Daily,Sports | Archetype:Connector | Mods:driven,magnetic,curious,steady,devoted to family | AsOf:c115]\nY3C5 — [Civic Perception] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C6 — [Neighborhood] compared rent notes with a neighbor over the fence in Uptown\nY3C6 — [FirstFriday] checked out First Friday galleries\nY3C6 — [Daily] carried three boxes of canned goods from the pantry truck and felt it in their lower back\nY3C6 — [PrevEvening] overheard someone saw Henry Rivas at Coastline Construction in West Oakland last night\nY3C7 — [Neighborhood] walked past bars opening for the evening\nY3C7 — [PrevEvening] noticed neighbors being more watchful today\nY3C7 — [Neighborhood] navigated the stroller traffic on College Avenue and silently judged the parking jobs\nY3C8 — [Civic Perception-Openness-Down-S] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C8 — [Neighborhood-Sociability-Up-S] recognized a face from years ago across the street\nY3C9 — [Lifestyle-Openness-Up-S] walked a different street home just to see it\nY3C9 — [Neighborhood-Composure-Down-S] compared rent notes with a neighbor over the fence in Uptown\nY3C9 — [Daily-Family-Up-S] one of the kids asked a question at dinner that stopped the room\nY3C10 — [Sports-Fandom-Up-S] the chatter at the corner store turns to the A's recent win and the Oaks' pre-season frustrations near Fox Theater frontage\nY3C10 — [Civic Perception-Sociability-Up-S] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C10 — [Lifestyle-Openness-Up-S] walked a different street home just to see it\nY3C10 — [TrustGuarded] had it out with Keisha Mensah, and it did not settle\nY3C11 — [Sports-Fandom-Up-S] watched the finish from a packed bar and walked home in a crowd that didn't want to disperse\nY3C11 — [Civic Perception-Openness-Up-S] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence\nY3C11 — [Civic Perception-Openness-Down-S] read the flyer about the Fruitvale Transit Hub delays and shook their head at the timeline near a street mural\nY3C12 — [Lifestyle-Openness-Up-S] learned a useless, wonderful fact and told two people\nY3C13 — [Civic Perception-Openness-Up-S] counted cranes on the skyline from the bus stop and got a different number than yesterday\nY3C14 — [Background-Outabout-Down-S] stayed on the couch while the street fair started outside\nY3C14 — [Neighborhood-Sociability-Down-M] crossed the street rather than pass Keisha Mensah"
+ },
+ "page": [
+  {
+   "createdAt": "2026-07-23T00:30:21.560Z",
+   "type": "reflection",
+   "customId": "cp-POP-00283-c103-evening",
+   "content": "You know what got me today? That damn coffee pot. Split the last cup with Maria this morning like always, but the machine made that weird gurgling noise again—the one that means the heating element’s on its last legs. Been fixing things my whole life, but some mornings I just wanna drink my coffee without diagnosing another problem. Still, there’s something about the ritual of it, her rolling her eyes when I start muttering about replacement parts. Guess I’ll take it apart tomorrow. Always tomorrow."
+  },
+  {
+   "createdAt": "2026-08-22T12:30:25.796Z",
+   "type": "reflection",
+   "customId": "cp-POP-00283-c104-morning",
+   "content": "I head down to that little stretch of Broadway near the old auto shop—not to work, just to be near the smell of grease and metal. Something about the way the light hits those old brick buildings in the late afternoon, same as it did when I was a kid watching my old man tinker under hoods. I don’t even go in most days, just lean against the chain-link, listen to the clang of tools, and let the rhythm of it steady me. Maria says it’s nostalgia, but it’s not that simple—it’s like checking your pulse. Out here, nobody’s asking me to be anything but the guy who knows which wrench to grab before the job’s even said out loud."
+  },
+  {
+   "createdAt": "2026-09-29T12:30:23.571Z",
+   "type": "reflection",
+   "customId": "cp-POP-00283-c109-morning",
+   "content": "Man, Pablo stepping up like that—seven innings, only two runs? Kid’s got nerves of steel. I remember when he first came up, shaky as hell, but now he’s carrying us in Game 3. Makes me wonder if this is the year we finally break through. But you know Oakland—we’ve been here before, heartbreak’s just part of the deal. Still, I’ll be glued to the TV tonight, hoping."
+  }
+ ],
+ "readError": null
+}

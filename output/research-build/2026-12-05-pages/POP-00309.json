@@ -1,0 +1,53 @@
+{
+ "popid": "POP-00309",
+ "name": "Amy Cook",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "Radiologic Technician",
+  "Neighborhood": "Lake Merritt",
+  "OrginCity": "",
+  "BirthYear": "1993",
+  "ageAt2042": 49,
+  "Gender": "female",
+  "MaritalStatus": "single",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [],
+  "parentNames": [],
+  "EmployerBizId": "BIZ-00015",
+  "employerName": "Oakland Hospital",
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 12 entries | ? → ? | Dominant:Daily,Neighborhood,Civic Perception | Archetype:Striver | Mods:relentless,magnetic,warm,adventurous,steady,devoted to family | AsOf:c115]\nY3C3 — [Sports] priced Oaks season tickets and started a savings jar on the counter\nY3C3 — [Personal] found a quiet minute at a front porch and let the week's noise settle\nY3C5 — [Daily] slipped into the back pew at Foothill Baptist Tabernacle just to sit somewhere air-conditioned and quiet\nY3C5 — [Personal] found a quiet minute at the pergola and still riding the high from last night's win\nY3C5 — [Faith] epiphany celebrations bring a sense of community across the city\nY3C5 — [Civic Perception] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C6 — [PrevEvening] joined the crowd at Lake Merritt Open-Air Book Market last night\nY3C6 — [Neighborhood] haggled for a flat of bruised peaches at the Saturday market just to have a reason to talk to someone\nY3C6 — [Civic Perception] attended a community feedback session for the Fruitvale Transit Hub Phase II and actually felt heard\nY3C7 — [Maneuver-Climb] playing to climb — the house first\nY3C7 — [Civic Perception] attended a community feedback session for the Fruitvale Transit Hub Phase II and actually felt heard\nY3C8 — [Daily-Drive-Up-S] handled responsibilities that didn't make the news\nY3C9 — [Sports-Win] memorized the starting rotation for the Oaks and tested themselves on the BART ride home near a small park\nY3C9 — [Background-Warmth-Up-S] brought home a new plant and picked its spot carefully\nY3C9 — [Civic Perception-Sociability-Up-S] watched a Baylight shuttle and a city bus pull up side by side at the light and waved at both drivers\nY3C10 — [Civic Perception-Sociability-Up-S] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C10 — [Undocked-Audience] explained to the table that the board counts what the galaxy itself writes down — a first jump, ten systems seen, fuel handed to another captain — and credits only break a tie\nY3C11 — [Career] took a lunchtime walk by the lake\nY3C11 — [Civic Perception-Openness-Up-S] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence\nY3C11 — [Daily-Family-Down-S] watched their teenager walk into school without looking back and remembered when they used to wave\nY3C12 — [Civic Perception-Openness-Down-S] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C13 — [Civic Perception-Openness-Down-S] read the flyer about the Fruitvale Transit Hub delays and shook their head at the timeline\nY3C13 — [Micro-Event-Composure-Up-S] caught the coffee order coming out of their mouth before deciding to order it\nY3C13 — [Sports-Fandom-Up-S] traded an extra ticket for a promise to bring the kid next time\nY3C13 — [Background-Outabout-Down-S] kept the coat on the hook and ate dinner in the same chair as lunch\nY3C14 — [Neighborhood-Sociability-Down-S] spread a bag across the next bus seat so nobody would take it\nY3C14 — [Money] a windfall landed — $7800, banked"
+ },
+ "page": [
+  {
+   "createdAt": "2026-06-26T12:30:12.822Z",
+   "type": "reflection",
+   "customId": "cp-POP-00309-c100-morning",
+   "content": "The alarm went off too early again—I swear I keep setting it earlier, thinking I’ll get ahead, but I just end up staring at the ceiling longer. Mags texted last night about some new Día de los Muertos pop-up dinner, and I keep meaning to reply, but then I get distracted by the damn A’s stats. Deacon’s kid made the Little League finals, and I should really go, but I’ve got that festival downtown this weekend. And Robert—God, he’s been quiet since retirement. Maybe I’ll swing by with coffee later, see if he’s actually fixing that fence or just staring at it like last time."
+  },
+  {
+   "createdAt": "2026-07-01T17:30:13.469Z",
+   "type": "reflection",
+   "customId": "cp-POP-00309-c100-midday",
+   "content": "Honestly, I love how this city comes alive when the A’s are winning—it’s like the whole place hums with this shared energy. But that Cycle 100 thing? Feels a little too polished, like they’re trying to force some kind of “vibe” into the Baylight District instead of just letting it grow organically. And that construction site carnival—I get it, they’re trying to make the mess feel temporary and fun, but part of me just wants them to finish already so we can have our sidewalks back. Still, I’ll probably drag Robert to check it out this weekend—he’ll grumble, but he’ll love the funnel cake."
+  },
+  {
+   "createdAt": "2026-07-23T00:50:26.851Z",
+   "type": "reflection",
+   "customId": "cp-POP-00309-c103-evening",
+   "content": "Mags and I... it’s complicated. We’ve known each other forever, and there’s this unspoken understanding, but lately, it feels like we’re orbiting each other without really connecting. I keep meaning to reply to her texts, but then I get caught up in work or life, and the moment slips away. I miss the ease we used to have, but I also wonder if we’ve changed too much to get that back. Still, when she pops into my mind, it’s always with a pang of warmth and guilt—like I should’ve done more to keep us close."
+  },
+  {
+   "createdAt": "2026-10-18T02:30:19.378Z",
+   "type": "reflection",
+   "customId": "cp-POP-00309-c111-night",
+   "content": "Honestly? I’m tired in a way that sleep doesn’t fix. I keep moving—work, the kid, the house—because if I stop, I’ll have to look at the fact that I’ve been alone in this apartment longer than I planned, and the silence gets loud. Mags texts and I don’t answer, not because I don’t care, but because I’m afraid if I reach out, she’ll see how thin I’m stretched. And underneath it all, there’s this stubborn little fire: I want more for us—for me and Deacon—and buying that house feels like the only promise I can actually keep. So I push, even when my hands shake."
+  }
+ ],
+ "readError": null
+}

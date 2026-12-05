@@ -1,0 +1,51 @@
+{
+ "popid": "POP-01001",
+ "name": "Mateo Jilner",
+ "tier": "4",
+ "status": "Active",
+ "row": {
+  "RoleType": "student",
+  "Neighborhood": "Rockridge",
+  "OrginCity": "",
+  "BirthYear": "2028",
+  "ageAt2042": 14,
+  "Gender": "male",
+  "MaritalStatus": "youth",
+  "SpouseId": null,
+  "spouseName": null,
+  "NumChildren": "0",
+  "ChildrenIds": [],
+  "childrenNames": [],
+  "ParentIds": [
+   "POP-00691"
+  ],
+  "parentNames": [
+   "Tom Jilner"
+  ],
+  "EmployerBizId": null,
+  "employerName": null,
+  "CitizenBio": null,
+  "LifeHistory": "[Compressed: 7 entries | ? → ? | Dominant:Daily,Neighborhood,Lifestyle | Archetype:Drifter | AsOf:c116]\nY2C50 — [Sports] checked the Civis Systems Field livestream just to see if the grass had been laid down yet near College Avenue\nY2C50 — [Sports] taped the A's season schedule inside the hall closet door\nY2C51 — [Neighborhood] waved at the regulars on the usual route, all present and accounted for\nY2C51 — [Personal] watched someone repair a fence for an hour and wondered when they last finished anything\nY3C2 — [Community] had a mentor show up to the game when nobody else could\nY3C2 — [Team] played pickup at the park with people twice their age and held their own\nY3C3 — [Community] stayed out until the exact minute of curfew, not one minute past\nY3C4 — [Community] got a ride to practice from a neighbor when the week fell apart\nY3C4 — [Education] got the letter about the honors section and read it twice in the hallway\nY3C5 — [Civic] wrote a letter to the Tribune about the bus route and got a reply\nY3C6 — [Civic] registered classmates for the youth advisory board with a clipboard and a grin\nY3C7 — [Education] started the college list and crossed off half of it by dinner\nY3C8 — [Education] studied for the chemistry test on the bus and again at the kitchen table\nY3C9 — [Background-Outabout-Down-S] moved quietly through a cold evening\nY3C9 — [Graduation] stayed up past everyone talking about what comes after this\nY3C9 — [Graduation] got the acceptance email at lunch and let the table read it first\nY3C10 — [Team-Drive-Up-S] made the cut at tryouts and walked home without touching the ground\nY3C11 — [Cultural] sold the first print at a street market and framed the five-dollar bill\nY3C12 — [Cultural] joined the drama club for the wrong reasons and stayed for the right ones\nY3C12 — [ConnectionWithdrawn] had not really talked to Simon Leary in a while\nY3C13 — [Cultural-Drive-Up-S] sold the first print at a street market and framed the five-dollar bill\nY3C14 — [Team-Composure-Down-S] iced a rolled ankle and watched film of a game they were not in\nY3C14 — [Education-Composure-Up-S] got the letter about the honors section and read it twice in the hallway\nY3C14 — [ConnectionWithdrawn] had not really talked to Darius Cike in a while\nY3C14 — [ConnectionMaintained] picked things back up with Simon Leary"
+ },
+ "page": [
+  {
+   "createdAt": "2026-07-26T22:00:27.508Z",
+   "type": "reflection",
+   "customId": "cp-POP-01001-c102-CONVO",
+   "content": "Hey Darius! Yeah, I'm doing alright. Actually just taped up the A's schedule in our closet—can you believe they're 107-31? Wild season. How've you been?\nYeah, whenever I can scrape together the cash for tickets. Been watching a lot from home though—that Civis Systems Field livestream is weirdly soothing. You see the new grass they put in near College Ave? Looks nice.\n(laughs awkwardly) Uh, pretty sure I'm still a few years away from legal beers, man. But yeah, we should hang. Maybe hit up a game together before the season's over?"
+  },
+  {
+   "createdAt": "2026-11-28T03:30:29.341Z",
+   "type": "reflection",
+   "customId": "cp-POP-01001-c117-night-fri",
+   "content": "Honestly? I don't even know how to answer that without sounding like a kid who doesn't know what he wants. Which, I guess, is kind of the truth.\n\nAnthony's been around. He's a good guy, you know? He covers the A's, he's got that journalist thing where he's always asking questions, always digging. I respect that. But it's not like we hang out or anything. It's more like... he's a presence. Somebody I know is there if I need something, but I don't really reach out.\n\nI think part of it is I'm not sure what he sees in me. I'm just a kid who likes baseball and sells prints at the market. He's out there covering the World Series champs, talking to legends like Isley Kelley. Why would he waste time on a 14-year-old?\n\nAnd maybe I'm scared of that. Like if I actually tried to be real friends with him, I'd just mess it up. Better to keep it casual, wave when I see him, ask about the team, move on.\n\nIt's late and I'm overthinking it. That's the truth."
+  },
+  {
+   "createdAt": "2026-12-02T19:15:15.573Z",
+   "type": "reflection",
+   "customId": "cp-POP-01001-c118-PRESS-wed-bemili",
+   "content": "Huh, slide? You mean like the market slide everyone’s been talking about? I mean, I’m just a kid, so I don’t really feel it the way my dad does. He’s the one stressing about rent and groceries. I just know we’re not eating out as much and he’s been muttering about bills more than usual. Rockridge still feels busy to me — the block party was awesome, people are moving in, the shops are hopping. But I guess if there’s a slide, it’s not hitting me directly yet. I’m more worried about my algebra homework and whether I can catch the A’s game this weekend."
+  }
+ ],
+ "readError": null
+}

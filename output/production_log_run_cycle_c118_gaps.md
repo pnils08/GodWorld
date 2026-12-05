@@ -313,3 +313,6 @@ INIT-008, INIT-013: Status proposed, ImplementationPhase `stalled` (C117 Sunday 
 
 ### G-EC-p125a — the weekly UNDOCKED digest's usage label prints the desk key [mechanical] [open]
 `phase07-evening-media/mediaRoomIntake.js:577-584` `describeUsageContext_` labels only desk `undocked` as "an UNDOCKED show segment"; the weekly digest's `undocked-digest` prints "a Bay Tribune undocked-digest desk piece" in a pilot's life record. Found by pipeline.125's review (F25); left out of its engine cut (agy B6). One-string fix in the next engine cut that touches phase07.
+
+### G-EC100 — the reporter-morning cap check counts reasoning as reply, 2026-12-04 [mechanical] [open]
+`scripts/cron-desk-run.js:1564-1567` `angleCapHit` flags CAP HIT when `completion >= maxTokens`; OpenRouter's `completion_tokens` include reasoning tokens, so a reasoning seat model on the 4 no-seat-file mornings (`citizenVoice --seat-file`, `REPORTER_WAKE`) whose reply stopped on its own (`finish: stop`) reads as cut. The `finish === 'length'` half is right. Found by agy's infrastructure.21 Task 2 review (F3); not in that row's scope (W3). The 4 seats move to seat files in pipeline.126.

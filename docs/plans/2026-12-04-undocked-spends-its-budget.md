@@ -26,15 +26,23 @@ pointers:
 | # | Task | Owner | Status |
 |---|------|-------|--------|
 | 1 | Read: what a night spends and where (pilot model, tokens in/out, thinking, night length, pilots a night, Nia's model), real prices for each option off the live price list | es | not started — after C119 (Sun 2026-12-06) |
-| 2 | Options put to the builder, each with its price a night and what a night would look like | builder | waits on 1 |
+| 2 | Options put to the builder, each with its price a night and what a night would look like | builder | done 2026-12-04 (§Builder rulings on the deep review) |
 | 3 | Carried from pipeline.113's open calls: which number the board ranks by; a longer night or more nights in the chair; points in a pilot's life lines and the bets | builder | board and night shape ruled 2026-12-04 (below); life lines and bets wait on the deep review |
 | 1a | Deep review (builder 2026-12-04) — done: `output/engine-sheet/2026-12-04-p125-review/review.md`, agy folded.: the show end to end — draw, flight, board, sidecars, Nia, and where a night lands in the sim (life lines, bets, dials, usage) — so the sim knows how to absorb it. Opus agent's read, then one agy review | es | done |
-| 4 | Build his pick; one agy review; read the first nights against the budget | es | waits on 2 |
+| 4 | Build his pick; one agy review; read the first nights against the budget | es | next — build plan from the review's faults + rulings |
 
 ## Builder rulings (2026-12-04, verbatim)
 
 - Board: "We can move to game points but this needs a deeper review to get this game show locked down so the sim knows how to absorb it"
 - The spend: "A mix of longer nights , more pilots a night and the lottery being open to new and repeat guests ."
+
+## Builder rulings on the deep review (2026-12-04, picked from options)
+
+- Pilot life: **lines follow the night** — a pilot's life lines come from what the night really did (points, credits, a contract, nothing); money and standing untouched.
+- The draw: **bigger cast, chance repeats** — about 6 a week (engine change, sandbox first); a past pilot returns only by the uniform draw (~11% a week today).
+- Night shape: **2 × 20 min now, then grow** — fix the meter (cached tokens, tokens on abort), read a week against the bill, then longer or a third pilot.
+- Board switch: **keep weeks already awarded; ties broken by credits, then first to reach the score.**
+- Carried by es from his 10-30 ruling ("being on undocked should also guarantee a wake"): the show's wake reserve follows the cast (3 → 6), not a new question.
 
 ## Acceptance
 
@@ -53,6 +61,7 @@ pointers:
 
 ## Changelog
 
+- 2026-12-04 (engine-sheet) — Builder ruled the four: lines follow the night; bigger cast (~6), chance repeats; 2 × 20 min then grow; keep led weeks, credits break ties. Task 2 done; build plan next.
 - 2026-12-04 (engine-sheet) — Deep review done (26 faults; cost 2.6–11.8¢ a pilot-night; Mix A 2 × 20 min fits even at the ceiling); agy 7 of 7 confirmed and folded; builder questions trimmed to seven.
 - 2026-12-04 (engine-sheet) — Builder ruled the board (game points, after a deep review) and the spend (longer nights, more pilots a night, the draw open to new and repeat guests). Task 1a, the deep review, out to an Opus agent; Task 1 folds into it. Started before C119 on his answers.
 - 2026-12-04 (engine-sheet) — Opened on the builder's budget ruling; pipeline.113 closed (its owed read done). Plan after C119.

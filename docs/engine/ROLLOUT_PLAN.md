@@ -100,7 +100,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | engine.350 | Lines move a dial by what they say: Task 15 LIVE (stage 63). Task 16 (faith like school) unbuilt, held by the builder | in-progress | research-build | [[../plans/2026-11-16-every-saved-word-reaches-the-dials]] |
 | pipeline.114 | Flagged piece back to its writer: built, reverted 11-20 before live — the gate calls a real page quote fabricated. Next: the gate reads the citizen's page | in-progress | research-build | [[../plans/2026-11-20-flagged-piece-back-to-its-writer]] |
 | pipeline.129 | UNDOCKED two-a-night fixes (builder 12-05): August fallback, stale returning brief, standings vs engine leader first; then handoff, mid-run fire | in-progress | engine-sheet | [[../plans/2026-12-05-undocked-two-a-night-fixes]] |
-| pipeline.130 | UNDOCKED board recounts within 5 min of a fire (builder 12-05). Built; cron after the 12-05 board read; live read at the C119 fire | in-progress | engine-sheet | [[../plans/2026-12-05-undocked-board-recount-after-fire]] |
+| pipeline.130 | UNDOCKED board recounts within 5 min of a fire (builder 12-05). Cron live 12-05 17:33; live read at the C119 fire Sun 2026-12-06 | in-progress | engine-sheet | [[../plans/2026-12-05-undocked-board-recount-after-fire]] |
 
 ## 4. Queue — ruled, not started (ready)
 

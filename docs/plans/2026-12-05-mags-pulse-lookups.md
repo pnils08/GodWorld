@@ -52,8 +52,8 @@ pointers:
 | # | Task | Status |
 |---|---|---|
 | 1 | Plan; agy review (SHIP-WITH-FIXES, folded); builder's calls | done 12-05 |
-| 2 | Built 12-05 (`8a27f89a3`): look phase, the two searches, the dial (World_Config row 329 = 6, seeded in place, read back), the record, `--pulse-out`. Stubbed checks 15/15 (scratchpad `lookstub.js`); real store reads, 10 queries, 0 leak terms, coverage before C118 only (`lookreal.js`). Suite owed at the test unlock | done 12-05 |
-| 3 | Proof at the spend unlock, before 16:00: `--step narrate --cycle 117 --pulse-out <scratch>` on C117's nine beside the published C117 Pulse; read the record | waits on the spend unlock |
+| 2 | Built 12-05 (`8a27f89a3`): look phase, the two searches, the dial (World_Config row 329 = 6, seeded in place, read back), the record, `--pulse-out`. Stubbed checks 15/15 (scratchpad `lookstub.js`); real store reads, 10 queries, 0 leak terms, coverage before C118 only (`lookreal.js`). Suite at the test unlock 12-05: `cronSaturdayRun.test.js` 215 passed, 0 failed (9 new: dial, memory fence, coverage Cycle and Rule 3, loop, dial cap, two failure paths, the write's stop guard); `discordReflectionHeader`, `citizenArcSeed`, `orKey` green | done 12-05 |
+| 3 | Proof 12-05 (spend unlock): `--step narrate --cycle 117 --pulse-out <scratch>`. Run 1: 3 memory searches, look round 2 cut at 2,000 tokens, write 3,444 of 3,600 → look rounds 4,000, write 5,000 when she found something. Run 2: 4 searches (memory ×3, coverage ×1), stopped on her own in 24 s, write 18,427 in / 3,560 out, 1,127 words. Both posted to the builder's Discord as TEST files | done 12-05 |
 | 4 | Live from **C118, Sat 2026-12-05 16:00** (builder 12-05: "I want it to change before 4pm"); the run log's `[lookups]` and `[narrator]` lines are the read | dial on |
 
 ## Acceptance
@@ -83,3 +83,4 @@ agy, `output/antigravity/2026-12-05-review-pulse-lookups-plan.md` (SHIP-WITH-FIX
 - 2026-12-05 (research-build, S809) — Plan written on the builder's "what are we waiting on": nothing blocks it; built to land with or without pipeline.100 Task 3. Four free reads (memory and Rule 3, past coverage's Cycle field, engine-sheet's seam, time). engine-sheet told through its review inbox.
 - 2026-12-05 (research-build, S809) — Builder's two calls: her reflections "are her reflections and who she is" (no use-rule); dial starts at 6.
 - 2026-12-05 (research-build, S809) — Builder: "I want it to change before 4pm". Built and live for C118 (dial 6 on World_Config). agy plan review folded.
+- 2026-12-05 (research-build, S809) — Proof run twice on C117 (caps raised after run 1); suites green at the test unlock, 9 assertions added. Live C118 16:00.

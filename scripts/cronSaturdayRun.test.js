@@ -656,6 +656,52 @@ console.log('Test 6: mergeStorylineLedger');
     const m = S.narrationMaterial(['a', 'zz'], { a: { sidecar: { byline: 'Hal Richmond', desk: 'sports' }, text: long } });
     assert('narration: the whole piece, no INTAKE, a missing stem skipped', m.includes('x'.repeat(5000)) && !/INTAKE/.test(m) && /^--- Hal Richmond \(sports\) — a ---/.test(m));
   })();
+  // pipeline.128 — Mags looks things up before she writes the Pulse (injected client and searches; no network)
+  await (async function () {
+    const L = require('./cron-saturday-run.js');
+    const tu = (id, name, query) => ({ type: 'tool_use', id, name, input: { query } });
+    const client = (script) => ({ messages: { create: async (o, ro) => { const x = script.shift(); if (x instanceof Error) throw x; x.__ro = ro; return x; } } });
+    const mem = { search: async () => [
+      { metadata: { title: 'Talk with Mike', type: 'conversation', source: 'discord-talk' }, chunks: [{ isRelevant: true, content: 'Asked about the build.' }] },
+      { metadata: { title: 'Nightly Discord Reflection' }, chunks: [{ isRelevant: true, content: 'I watched the Fruitvale vote. The AI helped me write. Paulson called at nine. The fund moved slower than promised.' }] },
+      { metadata: { title: 'Cycle Pulse C117' }, chunks: [{ isRelevant: true, content: 'Fruitvale waited on the fund all week.' }] },
+      { metadata: { title: 'Nightly Discord Reflection' }, chunks: [{ isRelevant: true, content: 'Moltbook was loud tonight.' }] } ] };
+    let askedCycle = null;
+    const recall = async (input, c) => { askedCycle = c; return '[C111 · daily · Jax Caldera] The fund vote in Fruitvale.\n[C112 · daily] a line naming openrouter'; };
+    const quiet = console.log, loud = console.error; console.log = () => {}; console.error = () => {};
+    let d6, d0, dBad, m, c, r1, r2, r3, r4;
+    try {
+      d6 = await L.pulseLookupDial({ rows: [{ Key: 'pulseLookupSearches', Value: 6 }] });
+      d0 = await L.pulseLookupDial({ rows: [] });
+      dBad = await L.pulseLookupDial({ rows: [{ Key: 'pulseLookupSearches', Value: 'six' }] });
+      m = await L.searchMyMemoryForPulse('Fruitvale', mem);
+      c = await L.searchPastCoverageForPulse('Fruitvale fund', 118, { recall });
+      r1 = await L.pulseLookups(118, 'SYS', 'USER', 6, { search: mem.search, recall, client: client([
+        { stop_reason: 'tool_use', content: [tu('a', 'search_my_memory', 'Fruitvale'), tu('b', 'search_past_coverage', 'Fruitvale fund')] },
+        { stop_reason: 'end_turn', content: [{ type: 'text', text: 'ready' }] }]) });
+      r2 = await L.pulseLookups(118, 'SYS', 'USER', 2, { search: mem.search, recall, client: client([
+        { stop_reason: 'tool_use', content: [tu('a', 'search_my_memory', 'x'), tu('b', 'search_my_memory', 'y'), tu('c', 'search_my_memory', 'z')] }]) });
+      r3 = await L.pulseLookups(118, 'SYS', 'USER', 6, { search: mem.search, recall, client: client([
+        { stop_reason: 'tool_use', content: [tu('a', 'search_past_coverage', 'Fruitvale fund')] }, new Error('timeout')]) });
+      r4 = await L.pulseLookups(118, 'SYS', 'USER', 6, { search: mem.search, recall, client: client([new Error('down')]) });
+    } finally { console.log = quiet; console.error = loud; }
+    assert('lookups dial: 6 read; absent and malformed are off, never a throw', d6 === 6 && d0 === 0 && dBad === 0);
+    assert('lookups memory: no conversation, no AI / Paulson / Moltbook sentence, no title; clean sentences labeled',
+      !/Mike|Asked about|AI helped|Paulson|Moltbook|Discord/.test(m.text) && /fund moved slower/.test(m.text) && /\[your Pulse\] Fruitvale waited/.test(m.text) && m.dropped === 2);
+    assert('lookups coverage: asked before the fired Cycle; a Rule 3 line dropped', askedCycle === 118 && /C111/.test(c.text) && !/openrouter/.test(c.text) && c.dropped === 1);
+    assert('lookups loop: both searches run, she stops on her own, findings carry both', r1.searches.length === 2 && !r1.capHit && /your memory/.test(r1.findings) && /past coverage/.test(r1.findings));
+    assert('lookups dial caps the searches', r2.searches.length === 2 && r2.capHit);
+    assert('lookups failure: soft, what she found is kept', /look failed: timeout/.test(r3.note) && /C111/.test(r3.findings));
+    assert('lookups failure at once: no findings, no throw (the write runs as before)', r4.findings === '' && /look failed/.test(r4.note));
+    // the write: refused, paused, empty and cut-twice replies never become a Pulse
+    const w = (stop, text) => ({ stop_reason: stop, content: text ? [{ type: 'text', text }] : [], usage: {} });
+    const res = async (script) => { console.log = () => {}; try { return await L.anthropicChat('m', 's', 'u', 3600, { client: client(script) }); } catch (e) { return 'THROW'; } finally { console.log = quiet; } };
+    assert('write: a whole reply is the Pulse; a cut one is asked again with more room',
+      (await res([w('end_turn', 'Pulse')])) === 'Pulse' && (await res([w('max_tokens', 'half'), w('end_turn', 'Pulse')])) === 'Pulse');
+    assert('write: refusal, pause, empty and cut twice are never a Pulse',
+      (await res([w('refusal', 'I cannot')])) === 'THROW' && (await res([w('pause_turn', 'half')])) === 'THROW' &&
+      (await res([w('end_turn', '')])) === 'THROW' && (await res([w('max_tokens', 'a'), w('max_tokens', 'b')])) === 'THROW');
+  })();
   console.log(`\n${passed} passed, ${failed} failed`);
   process.exit(failed ? 1 : 0);
 })();

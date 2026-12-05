@@ -29,7 +29,7 @@ pointers:
 | 2 | Options put to the builder, each with its price a night and what a night would look like | builder | done 2026-12-04 (§Builder rulings on the deep review) |
 | 3 | Carried from pipeline.113's open calls: which number the board ranks by; a longer night or more nights in the chair; points in a pilot's life lines and the bets | builder | board and night shape ruled 2026-12-04 (below); life lines and bets wait on the deep review |
 | 1a | Deep review (builder 2026-12-04) — done: `output/engine-sheet/2026-12-04-p125-review/review.md`, agy folded.: the show end to end — draw, flight, board, sidecars, Nia, and where a night lands in the sim (life lines, bets, dials, usage) — so the sim knows how to absorb it. Opus agent's read, then one agy review | es | done |
-| 4 | Build his pick; one agy review; read the first nights against the budget | es | next — build plan from the review's faults + rulings |
+| 4 | Build his pick; one agy review; read the first nights against the budget | es | build plan written (`output/engine-sheet/2026-12-04-p125-review/build-plan.md`: C1–C5, E1, S1–S3); agy review out |
 
 ## Builder rulings (2026-12-04, verbatim)
 
@@ -63,6 +63,7 @@ pointers:
 
 ## Changelog
 
+- 2026-12-04 (engine-sheet) — Build plan (Opus Plan agent, advisor points folded): 5 node cuts, 1 engine cut, 3 switches; F-scope 14 IN / 12 OUT; no builder question, two touchpoints (pilot-line texts + ECL write; back-score dry diff). agy review out.
 - 2026-12-04 (engine-sheet) — Correction put to the builder: no slip-free week exists at the switch; builder: settle the straddling slips on the old scale. Two a night waits for cast 6.
 - 2026-12-04 (engine-sheet) — Builder ruled the four: lines follow the night; bigger cast (~6), chance repeats; 2 × 20 min then grow; keep led weeks, credits break ties. Task 2 done; build plan next.
 - 2026-12-04 (engine-sheet) — Deep review done (26 faults; cost 2.6–11.8¢ a pilot-night; Mix A 2 × 20 min fits even at the ceiling); agy 7 of 7 confirmed and folded; builder questions trimmed to seven.

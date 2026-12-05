@@ -1,0 +1,416 @@
+diff --git a/scripts/cron-undocked-run.js b/scripts/cron-undocked-run.js
+index 8e8f8f175..026c6700d 100644
+--- a/scripts/cron-undocked-run.js
++++ b/scripts/cron-undocked-run.js
+@@ -12,7 +12,7 @@
+  *   2. pilot     — Undocked_Draw tab rows at TargetCycle = cycle+1 (contract
+  *                  (a′); cast-* in Slot order, alt-* bench), rotation =
+  *                  fewest flights this cycle, Slot order breaks ties; missing
+- *                  tab/rows -> latest local draw manifest. Preflight per
++ *                  tab/rows or an unreadable tab -> no flight (pipeline.129). Preflight per
+  *                  candidate: credentials (minted on demand via
+  *                  scripts/undockedMintAccount.js — the runner never
+  *                  self-registers), mission brief (generated on demand via
+@@ -21,7 +21,9 @@
+  *   4. adapter   — scripts/undockedEpisodeAdapter.js (deterministic facts)
+  *   5. gate      — enqueue -> autoDecide (auto-approve on contract validation;
+  *                  invalid parks Applied=no for human review, §2.5 decision 2)
+- *   6. push      — approved events -> Undocked_Feed tab, TargetCycle=cycle+1
++ *   6. push      — approved events -> Undocked_Feed tab, TargetCycle = cycleCount
++ *                  re-read after the flight + 1 (pipeline.129 Task 5: a fire that
++ *                  landed mid-run moves the night to the next unread Cycle)
+  *   7. standings — scripts/undockedStandings.js recompute (if present)
+  *   8. pages     — pipeline.95: every applied night with no receipt goes to its
+  *                  pilot's citizen page as a show record (undockedShowRecord);
+@@ -56,16 +58,6 @@ function log(msg) {
+   console.log('[undocked-run ' + new Date().toISOString() + '] ' + msg);
+ }
+ 
+-function latestDraw() {
+-  const dir = path.join(SHOW, 'draws');
+-  const files = fs.readdirSync(dir)
+-    .map(f => /^draw-(\d+)\.json$/.exec(f))
+-    .filter(Boolean)
+-    .sort((a, b) => Number(a[1]) - Number(b[1]));
+-  if (!files.length) throw new Error('no draw manifest in ' + dir);
+-  return JSON.parse(fs.readFileSync(path.join(dir, files[files.length - 1][0]), 'utf8'));
+-}
+-
+ function sessionName(popid) {
+   return 'undocked-' + String(popid).toLowerCase().replace(/-/g, '');
+ }
+@@ -73,8 +65,7 @@ function sessionName(popid) {
+ // ---- Cast loading (contract a′, S438): Undocked_Draw tab first --------------
+ // Rows where TargetCycle === cycleCount+1; cast-* slots in Slot order, alt-*
+ // as the succession bench. Missing tab / no rows for the target / unreadable
+-// => latest local draw manifest, so this is safe before the engine cut lands
+-// and before the live tab exists.
++// => no flight tonight (pipeline.129 Task 1; the August manifest fallback is gone).
+ 
+ function bySlot(a, b) {
+   const n = s => Number(String(s.Slot || s.slot || '').replace(/\D/g, '')) || 0;
+@@ -94,8 +85,7 @@ function tabPilot(r) {
+ }
+ 
+ // Pure row filter, exported for tests: Undocked_Draw rows at TargetCycle ->
+-// {cast, alternates} in Slot order. Empty cast = caller falls back to the
+-// local manifest.
++// {cast, alternates} in Slot order. Empty cast = loadCast throws (no flight).
+ function drawRowsToRoster(rows, targetCycle) {
+   const mine = (rows || []).filter(r => Number(r.TargetCycle) === Number(targetCycle));
+   return {
+@@ -104,26 +94,35 @@ function drawRowsToRoster(rows, targetCycle) {
+   };
+ }
+ 
+-async function loadCast(cycle) {
++// pipeline.129 Task 1 (G-EC-p125d; builder 2026-12-05: "No flight, flagged"): the cast comes from the tab or
++// nobody flies. The August manifest fallback is gone from both doors: a read that fails after CAST_READ_TRIES
++// attempts throws, and a read with no cast rows for the target throws by name (the fire draws every Cycle,
++// undockedDrawCast_, so an empty target is a failed draw). Either throw lands before the lock and the night
++// receipt; no sidecar is written, so the 21:47 canary reads the night as stale and says so.
++const CAST_READ_TRIES = 3;
++const CAST_READ_WAIT_S = [20, 40]; // between tries 1→2 and 2→3
++
++async function loadCast(cycle, io) {
+   const target = cycle + 1;
+-  try {
+-    const sheets = require('../lib/sheets');
+-    const rows = await sheets.getSheetAsObjects('Undocked_Draw');
+-    const { cast, alternates } = drawRowsToRoster(rows, target);
+-    if (cast.length) {
+-      return {
+-        source: 'Undocked_Draw tab (TargetCycle=' + target + ', ' + cast.length + ' cast, ' + alternates.length + ' alt)',
+-        cast, alternates,
+-      };
++  const read = (io && io.read) || (() => require('../lib/sheets').getSheetAsObjects('Undocked_Draw'));
++  const wait = (io && io.wait) || (s => execFileSync('sleep', [String(s)]));
++  let rows, lastErr;
++  for (let t = 1; t <= CAST_READ_TRIES; t++) {
++    try { rows = await read(); lastErr = null; break; } catch (e) {
++      lastErr = e;
++      log('Undocked_Draw read ' + t + '/' + CAST_READ_TRIES + ' failed (' + (e && e.message || e) + ')' +
++        (t < CAST_READ_TRIES ? ' — retrying in ' + CAST_READ_WAIT_S[t - 1] + ' s' : ''));
++      if (t < CAST_READ_TRIES) wait(CAST_READ_WAIT_S[t - 1]);
+     }
+-    log('Undocked_Draw has no rows for TargetCycle=' + target + ' — falling back to latest local draw manifest');
+-  } catch (e) {
+-    log('Undocked_Draw unreadable (' + (e && e.message || e) + ') — falling back to latest local draw manifest');
+   }
+-  const draw = latestDraw();
++  if (lastErr) throw new Error('Undocked_Draw unreadable after ' + CAST_READ_TRIES + ' tries (' +
++    (lastErr && lastErr.message || lastErr) + ') — no flight tonight');
++  const { cast, alternates } = drawRowsToRoster(rows, target);
++  if (!cast.length) throw new Error('Undocked_Draw has no cast rows for TargetCycle=' + target +
++    ' — the fire drew no cast; no flight tonight');
+   return {
+-    source: 'local manifest draw #' + draw.draw + ' (cycle ' + draw.cycle + ')',
+-    cast: draw.cast, alternates: draw.alternates || [],
++    source: 'Undocked_Draw tab (TargetCycle=' + target + ', ' + cast.length + ' cast, ' + alternates.length + ' alt)',
++    cast, alternates,
+   };
+ }
+ 
+@@ -195,25 +194,28 @@ function ensureCredentials(pilot) {
+ }
+ 
+ // briefOpts: {minutes, nights, board} — the dials the brief is written under.
+-function ensureBrief(pilot, briefOpts) {
++// briefPath: optional override of where the brief lives (tests); default the missions dir.
++function ensureBrief(pilot, briefOpts, briefPath) {
+   const B = require('./undockedMissionBrief');
+-  const p = B.briefPathFor(pilot.popid);
+-  const marker = B.briefMarker(briefOpts);
+-  // A brief on disk is kept unless its first line differs from the current
+-  // marker (template version + the dials, pipeline.125 C4) — then it is
+-  // regenerated so a rules or dial change reaches the next flight without a
+-  // hand --force per pilot.
+-  if (fs.existsSync(p)) {
+-    const firstLine = String(fs.readFileSync(p, 'utf8')).split('\n')[0].trim();
+-    if (firstLine === marker) return p;
+-    log('preflight: brief ' + path.relative(ROOT, p) + ' is ' + (firstLine || 'unversioned') + ', regenerating as ' + marker);
+-  }
++  const p = briefPath || B.briefPathFor(pilot.popid);
++  // pipeline.129 Task 2 (G-EC-p125e): the brief is built from tonight's draw row every flight and the file is
++  // rewritten only when the text differs — a template or dial change (the marker, pipeline.125 C4), and now a
++  // returning pilot's new job, hood, employer name or age, all reach the next flight. Before, a brief whose first
++  // line matched the marker was kept, so a re-drawn citizen flew under their first draw's facts. The brief's words
++  // are the generator's own; nothing here adds to them (pilot briefs are hands-off, builder 2026-10-29).
+   const brief = B.briefForPilot({
+     popid: pilot.popid, name: pilot.name,
+     birthYear: pilot.birthYear, age: pilot.age,
+     neighborhood: pilot.neighborhood, role: pilot.role,
+     employerName: employerNameFor(pilot.employerBizId),
+   }, briefOpts);
++  if (fs.existsSync(p)) {
++    const onDisk = String(fs.readFileSync(p, 'utf8'));
++    if (onDisk === brief) return p;
++    const firstLine = onDisk.split('\n')[0].trim();
++    log('preflight: brief ' + path.relative(ROOT, p) + ' (' + (firstLine || 'unversioned') + ') differs from tonight\'s ' +
++      (firstLine === B.briefMarker(briefOpts) ? 'draw (the pilot\'s facts changed)' : 'marker ' + B.briefMarker(briefOpts)) + ' — regenerating');
++  }
+   fs.mkdirSync(path.dirname(p), { recursive: true });
+   fs.writeFileSync(p, brief);
+   log('preflight: generated mission brief ' + path.relative(ROOT, p));
+@@ -495,9 +497,12 @@ async function flyOne(o) {
+   // wake class. An already-set value in the environment wins.
+   const flightStart = Date.now();
+   log('flight: launching ' + session);
++  // pipeline.129 Task 4: the runner's handoff grace (SIGINT -> SIGKILL) rides on top
++  // of the window, so a shutdown that uses all of it is never cut here (a runner
++  // killed by this timeout writes no sidecar and the pilot fails).
+   execFileSync('node', [path.join(ROOT, 'scripts', 'undockedEpisode.js'),
+     '--session', session, '--mission-file', missionFile, '--minutes', String(minutes)],
+-    { cwd: ROOT, stdio: 'inherit', timeout: (Number(minutes) * 60 + 120) * 1000,
++    { cwd: ROOT, stdio: 'inherit', timeout: (Number(minutes) * 60 + 120) * 1000 + require('./undockedStop').GRACE_MS,
+       env: { ...process.env, UNDOCKED_REQUEST_TAG: process.env.UNDOCKED_REQUEST_TAG || requestTag() } });
+ 
+   const sidecar = newestEpisodeSidecar(session, flightStart);
+@@ -513,27 +518,62 @@ async function flyOne(o) {
+     '--episode', sidecar].concat(pilot.name ? ['--holder', pilot.name] : [], o.gameNight ? ['--game-points'] : []),
+     { cwd: ROOT, stdio: 'inherit', timeout: 300000 });
+ 
++  // 5–6. gate + push, airing at the next unread Cycle (pipeline.129 Task 5).
++  await gateAndPush({ cycle, target });
++}
++
++// pipeline.129 Task 5 (G-EC-p125f, review F23): the cycle read at the run's start can go stale — a fire that lands
++// during a ~25 min flight has already read Undocked_Feed for `target`, so a night pushed there never airs (on the
++// board, never in S.undockedFeedEntries). World_Config.cycleCount is read once more per pilot, here, after the flight
++// and before the gate, and the night's TargetCycle becomes that read + 1 — the gate's own doctrine: a night that
++// missed its airing airs at the next unfired Cycle. Only the airing moves: `cycle` stays the run's flown Cycle
++// everywhere else (intake Cycle, Seq and EpisodeId, the feed pack c{cycle}, autoDecide's filter, pickPilot's rotation,
++// the page's "Cycle N"), so tonight's rotation and records stay one week's. A counter behind the run's start (a sheet
++// rolled back) keeps the start target. A failed read throws before the gate: the night stays in staged/ and the next
++// run sweeps it at its own cycle and target.
++// Residual, not closed here: the engine reads the tab in Phase 2 and writes cycleCount in Phase 10 — ~2–4 min later in
++// one execution; a checkpointed fire (engine.95) lands the counter in its resume (trigger +60 s, no re-read of the tab),
++// and a failed resume leaves it unwritten until a human reconciles. A read inside that span still returns the old
++// Cycle, and that night still misses its airing.
++// io (tests/repro): { readCycle, gate, root, log } — defaults are the live sheet read, the gate, the repo root.
++async function gateAndPush(o, io) {
++  const { cycle, target } = o;
++  const say = (io && io.log) || log;
++  const readCycle = (io && io.readCycle) || currentCycle;
++  const G = (io && io.gate) || require('./undockedShowGate');
++  const root = io && io.root;
++
++  const now = await readCycle();
++  const airTarget = Math.max(Number(target), Number(now) + 1);
++  if (Number(now) !== Number(cycle)) {
++    say('cycle: World_Config.cycleCount reads ' + now + ' (the run started at ' + cycle + ')' +
++      (airTarget !== Number(target) ? ' — a fire landed during the run; tonight\'s night airs at c' + airTarget +
++        ' instead of c' + target + ' (flown Cycle stays ' + cycle + ')' : ' — behind the run\'s start; the night airs at c' + target));
++  }
++
+   // 5. gate — sweep staged/ into intake at the flown cycle, then auto-decide.
+-  const G = require('./undockedShowGate');
+-  const enq = G.enqueueStagedDir(cycle);
+-  enq.forEach(r => log(r.skipped
++  const enq = G.enqueueStagedDir(cycle, root);
++  enq.forEach(r => say(r.skipped
+     ? 'gate: SKIP ' + r.row.EpisodeId + ' — ' + r.reason
+     : 'gate: intake ' + r.row.EpisodeId + ' seq=' + r.row.Seq + ' mag=' + r.row.Magnitude));
+-  const auto = G.autoDecide(cycle);
+-  auto.approved.forEach(id => log('gate: AUTO-APPROVED ' + id));
+-  auto.parked.forEach(p => log('gate: PARKED ' + p.episodeId + ' — ' + p.reason + ' (needs human review)'));
++  const auto = G.autoDecide(cycle, root);
++  auto.approved.forEach(id => say('gate: AUTO-APPROVED ' + id));
++  auto.parked.forEach(p => say('gate: PARKED ' + p.episodeId + ' — ' + p.reason + ' (needs human review)'));
+ 
+-  // 6. push — only decided-yes events leave disk; TargetCycle = next fire.
++  // 6. push — only decided-yes events leave disk; TargetCycle = the next unread fire.
++  let res = null;
+   if (auto.approved.length) {
+-    const res = await G.pushFeed(cycle, target);
+-    log('push: ' + res.pushed + ' row(s) -> Undocked_Feed TargetCycle=' + res.targetCycle +
++    res = await G.pushFeed(cycle, airTarget, root);
++    say('push: ' + res.pushed + ' row(s) -> Undocked_Feed TargetCycle=' + res.targetCycle +
+       (res.skipped ? ' (' + res.skipped + ' already present)' : ''));
+   } else {
+-    log('push: nothing approved this run');
++    say('push: nothing approved this run');
+   }
++  return { now: Number(now), airTarget, enq, auto, res };
+ }
+ 
+-module.exports = { drawRowsToRoster, tabPilot, sessionName, employerNameFor, windowMinutes, nightsToPage, pageNights };
++module.exports = { drawRowsToRoster, tabPilot, sessionName, employerNameFor, windowMinutes, nightsToPage, pageNights,
++  loadCast, ensureBrief, CAST_READ_TRIES, gateAndPush };
+ 
+ if (require.main === module) {
+   main().catch(e => {
+diff --git a/scripts/undockedEpisode.js b/scripts/undockedEpisode.js
+index 818c35de2..a6d389678 100644
+--- a/scripts/undockedEpisode.js
++++ b/scripts/undockedEpisode.js
+@@ -44,7 +44,9 @@ const ROOT = path.join(__dirname, '..');
+ const COMMANDER = path.join(ROOT, 'output', 'kimi', 'spacemolt-phase0', 'commander');
+ const EP_DIR = path.join(ROOT, 'output', 'spacemolt-show', 'episodes');
+ const LOCK = path.join(EP_DIR, '.runner.lock');
+-const GRACE_MS = 15000;
++// pipeline.129 Task 4 (G-EC-p125b): one SIGINT, SIGKILL GRACE_MS (100 s, was
++// 15 s) later, so the pilot's handoff saves — why and the numbers: undockedStop.js.
++const { GRACE_MS, createStopper, HANDOFF_SAVED_LINE } = require('./undockedStop');
+ 
+ function parseArgs(argv) {
+   // codex research.31 F5: the default window is the brief's, so a direct run
+@@ -123,11 +125,14 @@ function preflight(a) {
+ // shapes; `turns` stays the last turn_end's tick (usage events bump the client's
+ // tick too, so a new-client night shows a higher count than an old one).
+ // tokensCacheRead / llmCalls are null on an old-client log: unmeasured, not 0.
++// pipeline.129 Task 4: handoffSaved = the client logged the pilot's handoff into
++// the captain's log (commander.ts:502) before it stopped.
+ function parseLog(logText) {
+   let tokensIn = 0, tokensOut = 0, toolErrors = 0, turns = 0;
+-  let tokensCacheRead = null, llmCalls = null, usageEvents = 0;
++  let tokensCacheRead = null, llmCalls = null, usageEvents = 0, handoffSaved = false;
+   for (const line of logText.split('\n')) {
+     if (line.includes('"event":"tool_error"')) toolErrors++;
++    if (line.includes(HANDOFF_SAVED_LINE)) handoffSaved = true;
+     const isTurn = line.includes('"event":"turn_end"');
+     const isUsage = line.includes('"event":"usage"');
+     if (!isTurn && !isUsage) continue;
+@@ -140,7 +145,7 @@ function parseLog(logText) {
+     if (typeof e.totalTokensCacheRead === 'number') tokensCacheRead = Math.max(tokensCacheRead || 0, e.totalTokensCacheRead);
+     if (typeof e.calls === 'number') llmCalls = Math.max(llmCalls || 0, e.calls);
+   }
+-  return { turns, tokensIn, tokensOut, tokensCacheRead, llmCalls, usageEvents, toolErrors };
++  return { turns, tokensIn, tokensOut, tokensCacheRead, llmCalls, usageEvents, toolErrors, handoffSaved };
+ }
+ 
+ // pipeline.125 C2 (review U3): price by model from scripts/undockedPrices.json,
+@@ -268,6 +273,7 @@ async function main() {
+   // per line amid ANSI-colored chatter; buffer to line boundaries and strip
+   // color codes before matching.
+   const tracker = createCompletionTracker();
++  const stopper = createStopper(sig => child.kill(sig), GRACE_MS);
+   let completed = false;
+   let timedOut = false;
+   let lineBuf = '';
+@@ -278,24 +284,27 @@ async function main() {
+       const line = lineBuf.slice(0, idx).trim();
+       lineBuf = lineBuf.slice(idx + 1);
+       if (!line.startsWith('{"event"')) continue;
+-      if (!completed && tracker.push(line)) {
++      // A stop already sent (the window) keeps its reason: an idle count that
++      // trips during the shutdown sends no second SIGINT.
++      if (!completed && tracker.push(line) && !stopper.stopping) {
+         completed = true;
+         console.log('[episode] pilot stopped — ' + tracker.idleTurns + ' turns with no console call after ' +
+-          tracker.toolCalls + ' call(s); graceful stop now');
+-        try { child.kill('SIGINT'); } catch (_) {}
++          tracker.toolCalls + ' call(s); graceful stop now (handoff grace ' + GRACE_MS / 1000 + ' s)');
++        stopper.stop('pilot-stopped');
+       }
+     }
+   });
+ 
+   const killer = setTimeout(() => {
+-    timedOut = true;
+-    child.kill('SIGINT');
+-    setTimeout(() => { try { child.kill('SIGKILL'); } catch (_) {} }, GRACE_MS).unref();
++    timedOut = stopper.stop('window');
++    if (timedOut) console.log('[episode] window closed — graceful stop now (handoff grace ' + GRACE_MS / 1000 + ' s)');
+   }, a.minutes * 60 * 1000);
+ 
+   const code = await new Promise(res => child.on('close', res));
++  stopper.closed();
+   clearTimeout(killer);
+   out.end();
++  if (stopper.killed) console.error('[episode] client still running ' + GRACE_MS / 1000 + ' s after SIGINT — SIGKILL (the pilot\'s handoff is lost)');
+ 
+   const stats = parseLog(fs.readFileSync(logPath, 'utf8'));
+   let prices = null;
+@@ -315,7 +324,12 @@ async function main() {
+     capped: timedOut,              // wall-clock cap fired (was: any non-clean exit)
+     // research.31: how the night ended — 'pilot-stopped' (IDLE_TURNS with no
+     // console call), 'window' (the cap), or 'exit' (the client ended on its own).
+-    stopReason: completed ? 'pilot-stopped' : (timedOut ? 'window' : 'exit'),
++    stopReason: stopper.reason || 'exit',
++    // pipeline.129 Task 4: SIGINT -> client exit, and whether the grace ran out
++    // (SIGKILL). handoffSaved (from the log) says whether the pilot's plan was kept.
++    shutdownMs: stopper.shutdownMs,
++    graceMs: GRACE_MS,
++    killedAfterGrace: stopper.killed,
+     toolCalls: tracker.toolCalls,
+     ...stats,
+     // pipeline.125 C2: priced by model from undockedPrices.json. estCostUsd keeps
+@@ -334,7 +348,7 @@ async function main() {
+   console.log('[episode] sidecar: ' + path.relative(ROOT, sidePath));
+ }
+ 
+-module.exports = { createCompletionTracker, parseLog, parseArgs, lockHeld, IDLE_TURNS, priceNight, loadPrices };
++module.exports = { createCompletionTracker, parseLog, parseArgs, lockHeld, IDLE_TURNS, GRACE_MS, priceNight, loadPrices };
+ 
+ if (require.main === module) {
+   main().catch(e => { console.error('[episode] FATAL: ' + (e && e.message || e)); process.exit(1); });
+diff --git a/scripts/undockedStop.js b/scripts/undockedStop.js
+new file mode 100644
+index 000000000..95b4cf048
+--- /dev/null
++++ b/scripts/undockedStop.js
+@@ -0,0 +1,63 @@
++/**
++ * undockedStop.js — how the UNDOCKED runner (scripts/undockedEpisode.js) ends
++ * the client: one SIGINT, then SIGKILL after GRACE_MS. Pure: no key, no
++ * network, no sheet, so it loads without the runner's OpenRouter env.
++ *
++ * pipeline.129 Task 4 (G-EC-p125b, review F4,
++ * output/engine-sheet/2026-12-04-p125-review/review.md §6).
++ */
++
++// Time from the one SIGINT to the SIGKILL. The client writes the pilot's
++// handoff (captain's log + TODO.md) only after the game command in flight
++// returns: abort is checked between tool calls, and the game request carries no
++// signal (commander src/loop.ts:105, tools.ts:88, api.ts:159). At 15 s the
++// handoff was lost on 22 of 35 Haiku nights (11-01..12-05), every one with a
++// command in flight at SIGINT (jump 18, travel 3, mine 1); a jump runs 68 s
++// (p50) to 79 s (max of 540 jumps in the logs). The handoff model call takes
++// 2-4 s; its own timeout is 20 s (loop.ts:439). 100 s = the longest jump + that
++// timeout + 1 s; a travel still running ~95 s after SIGINT loses it (travel p90
++// 76 s, max 167 s). The client exits as soon as the handoff is written, so a
++// night runs only as long as it needs; after SIGINT no pilot turn and no model
++// call happens but the handoff's own. cron-undocked-run.js adds this to its
++// flight timeout.
++const GRACE_MS = 100000;
++
++// The client gets ONE SIGINT: a second is its force quit (commander.ts:405-409,
++// exit 1, no handoff). Before pipeline.129 an idle stop sent SIGINT and the
++// window timer sent another if the client was still shutting down. stop() sends
++// SIGINT the first time only and arms the SIGKILL graceMs later; closed()
++// disarms it. The first reason sticks ('pilot-stopped' or 'window').
++// timers: { setTimeout, clearTimeout, now } (injectable for tests).
++function createStopper(send, graceMs, timers) {
++  const T = timers || { setTimeout, clearTimeout, now: Date.now };
++  let reason = null, sentAt = null, killed = false, killTimer = null, closedAt = null;
++  return {
++    stop(why) {
++      if (reason !== null || closedAt !== null) return false;
++      reason = why;
++      sentAt = T.now();
++      try { send('SIGINT'); } catch (_) {}
++      killTimer = T.setTimeout(() => {
++        if (closedAt !== null) return;
++        killed = true;
++        try { send('SIGKILL'); } catch (_) {}
++      }, graceMs);
++      if (killTimer && typeof killTimer.unref === 'function') killTimer.unref();
++      return true;
++    },
++    closed() {
++      if (closedAt === null) closedAt = T.now();
++      if (killTimer) T.clearTimeout(killTimer);
++    },
++    get reason() { return reason; },
++    get stopping() { return reason !== null; },
++    get killed() { return killed; },
++    // SIGINT -> the child's close, in ms; null when no stop was sent.
++    get shutdownMs() { return sentAt === null || closedAt === null ? null : closedAt - sentAt; },
++  };
++}
++
++// The client's own line when the handoff reached the captain's log (commander.ts:502).
++const HANDOFF_SAVED_LINE = "Handoff saved to captain's log";
++
++module.exports = { GRACE_MS, createStopper, HANDOFF_SAVED_LINE };

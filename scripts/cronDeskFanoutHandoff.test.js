@@ -39,15 +39,15 @@ assert.deepStrictEqual(
     '--state-file', 'output/cron-compare/civic.state.md',
     '--artifact-tag', 'dr-lila-mezran',
     '--provider', 'openrouter',
-    '--model', 'deepseek/deepseek-v4-flash-0731',
+    '--model', 'deepseek/deepseek-v4.1-flash-1017',
   ]
 );
 
 const expectedRosterDraft =
-  stageStem(102, 'civic', rosterTag) + 'deepseek-deepseek-v4-flash-0731.md';
+  stageStem(102, 'civic', rosterTag) + 'deepseek-deepseek-v4-1-flash-1017.md';
 const emittedRosterDraft =
   'civic_c102_' +
-  buildOutputSlug(null, rosterTag, 'deepseek-deepseek-v4-flash-0731') +
+  buildOutputSlug(null, rosterTag, 'deepseek-deepseek-v4-1-flash-1017') +
   '.md';
 assert.strictEqual(emittedRosterDraft, expectedRosterDraft);
 
@@ -187,7 +187,7 @@ for (const file of ['IDENTITY.md', 'LENS.md', 'RULES.md']) {
 assert.equal(stageRoute('business', jordanAssignment.persona, 'angle').model,
   'anthropic/claude-sonnet-5.5');   // pipeline.111 (builder 2026-11-22)
 assert.equal(stageRoute('business', jordanAssignment.persona, 'report').model,
-  'deepseek/deepseek-v4-flash-0731');
+  'deepseek/deepseek-v4.1-flash-1017');
 assert.equal(stageRoute('business', jordanAssignment.persona, 'write').model,
   'anthropic/claude-sonnet-5.5');
 
@@ -218,7 +218,7 @@ assert.equal(lilaContext.wakePackage.version, 'LILA-LEP2-3');
 assert.equal(stageRoute('civic', lilaAssignment.persona, 'angle').model,
   'anthropic/claude-sonnet-5.5');   // pipeline.111 (builder 2026-11-23)
 assert.equal(stageRoute('civic', lilaAssignment.persona, 'report').model,
-  'deepseek/deepseek-v4-flash-0731');
+  'deepseek/deepseek-v4.1-flash-1017');
 assert.equal(stageRoute('civic', lilaAssignment.persona, 'write').model,
   'anthropic/claude-sonnet-5.5');
 
@@ -241,7 +241,7 @@ for (const file of [
 assert.equal(stageRoute('civic', angelaAssignment.persona, 'angle').model,
   'anthropic/claude-sonnet-5.5');   // pipeline.111 (builder 2026-11-23)
 assert.equal(stageRoute('civic', angelaAssignment.persona, 'report').model,
-  'deepseek/deepseek-v4-flash-0731');
+  'deepseek/deepseek-v4.1-flash-1017');
 assert.equal(stageRoute('civic', angelaAssignment.persona, 'write').model,
   'anthropic/claude-sonnet-5.5');
 

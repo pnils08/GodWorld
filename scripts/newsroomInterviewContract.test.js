@@ -124,3 +124,36 @@ console.log('newsroomInterviewContract.test.js: PASS');
   assert.ok(!/your life is above/.test(contract.citizenEvidenceGuard(false, false)));
   console.log('newsroomInterviewContract own-life tests: PASS');
 }
+
+// infrastructure.21 (builder 2026-12-04: "the option that saves the most") — the envelope's shape is repaired, never
+// its words; the 80-word bound is the no-evidence mode only (ADR-0017); agy 2026-12-04 B1 cases.
+{
+  const said = 'I see the trucks every morning on Fruitvale and nobody tells us when the work is done.';
+  // words in `answer`, no quote, no abstain reason → a quote, word for word (C115–C118: 23 rejections)
+  const r1 = interview.validateInterviewOutput({ answer: said, fact_ids: ['F-TEST'], basis: 'direct-reaction', unverifiedLead: [], abstain_reason: null }, packet);
+  assert.equal(r1.publishableQuote, said);
+  // an empty-string quote does not block the repair
+  assert.equal(interview.validateInterviewOutput({ answer: said, quote: '', fact_ids: ['F-TEST'], basis: 'direct-reaction', unverifiedLead: [], abstain_reason: null }, packet).publishableQuote, said);
+  // the enum in another case, or with spaces
+  assert.equal(interview.validateInterviewOutput({ answer: ' QUOTE ', quote: said, fact_ids: ['F-TEST'], basis: 'direct-reaction', unverifiedLead: [], abstain_reason: null }, packet).publishableQuote, said);
+  // a refusal in `answer` is an abstention, never a printed quote
+  const refused = interview.validateInterviewOutput({ answer: "I'd rather not say anything about that.", fact_ids: ['F-TEST'], basis: 'direct-reaction', unverifiedLead: [], abstain_reason: null }, packet);
+  assert.ok(!refused.publishableQuote, 'a refusal never prints');
+  assert.equal(interview.extractSpoken(JSON.stringify({ answer: 'No comment.', quote: null })).abstain, true);
+  // JSON-looking text in `answer` is not promoted
+  assert.throws(() => interview.validateInterviewOutput({ answer: '{"quote":"x"}', fact_ids: ['F-TEST'], basis: 'direct-reaction', unverifiedLead: [], abstain_reason: null }, packet), /answer must be quote\|abstain/);
+  // a lead as one string becomes a list; a sentinel string is no lead
+  assert.deepEqual(interview.validateInterviewOutput({ answer: 'quote', quote: said, fact_ids: ['F-TEST'], basis: 'direct-reaction', unverifiedLead: 'ask the depot foreman', abstain_reason: null }, packet).unverifiedLead, ['ask the depot foreman']);
+  assert.deepEqual(interview.validateInterviewOutput({ answer: 'quote', quote: said, fact_ids: ['F-TEST'], basis: 'direct-reaction', unverifiedLead: 'none', abstain_reason: null }, packet).unverifiedLead, []);
+  // extractSpoken repairs the same shape, so the words reach the citizen's page
+  assert.equal(interview.extractSpoken(JSON.stringify({ answer: said, fact_ids: ['F-TEST'] })).spoken, said);
+
+  // Fix B: with story-linked evidence a long direct-reaction answer stands; without it the bound holds
+  const long = Array.from({ length: 95 }, (_, i) => (i === 0 ? 'I' : 'walk')).join(' ') + ' past the yard every day.';
+  const lived = interview.prepareInterviewPacket(Object.assign({}, base, { exposure: { evidence: [{ id: 'E-1', src: 'TEST-SOURCE' }] } }));
+  assert.ok(interview.validateInterviewOutput({ answer: 'quote', quote: long, fact_ids: ['F-TEST'], basis: 'direct-reaction', unverifiedLead: [], abstain_reason: null }, lived).publishableQuote);
+  assert.throws(() => interview.validateInterviewOutput({ answer: 'quote', quote: long, fact_ids: ['F-TEST'], basis: 'direct-reaction', unverifiedLead: [], abstain_reason: null }, packet), /exceeds 80 words/);
+  // Fix C: the no-evidence prompt states the limit the validator holds
+  assert.match(interview.citizenEvidenceGuard(false), /80 words at most/);
+  console.log('newsroomInterviewContract infrastructure.21 tests: PASS');
+}

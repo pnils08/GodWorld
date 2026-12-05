@@ -1,0 +1,62 @@
+[01:35:30 +0m] == engine.95 G-EC101 bench start: PROD stage 100 + 48e8b4ff3 (one file: phase10-persistence/cycleCheckpoint.js)
+[01:35:36 +0m] preflight: scripts parse; dry run: PROD pull = stage 100 (e1-prod.sha256) staged phase10-persistence/cycleCheckpoint.js = git show 48e8b4ff3 (27fd43e0247c), G-EC101 payload + resume lines present 1 file(s) changed vs stage 100: ./phase10-persistence/cycleCheckpoint.js 
+[01:35:57 +0m] aim: AIM = BENCH (script read the bench marker)
+[01:35:57 +0m] push fix (48e8b4ff3)
+[01:36:32 +1m]   PROD pull = stage 100 (e1-prod.sha256);staged phase10-persistence/cycleCheckpoint.js = git show 48e8b4ff3 (27fd43e0247c), G-EC101 payload + resume lines present;1 file(s) changed vs stage 100: ./phase10-persistence/cycleCheckpoint.js;bench pull-back byte-identical to /root/GodWorld/output/engine-sheet/2026-12-05-gec101-bench/gec101-tree.sha256;
+[01:36:32 +1m] == FORCED arm: checkpointForce 1, the fire must checkpoint at the commit boundary and resume
+[01:36:32 +1m] sync from live (forced)
+[01:37:01 +1m]   SYNCED 91 tabs. Bench is live-equivalent. Read-back verified. PropertiesService unchanged; verify the copied carry ring and any ghost recovery on the first fire. 
+[01:37:04 +1m]   guard0 {"fireGuardMinutes":"0","cycleCountFormatted":"118","cycleCountIsNumber":true}
+[01:37:14 +1m]   clearfire 119: {"ok":true,"cleared":{"cycle":119,"state":"done"}}
+[01:37:20 +1m]   clearcheckpoint: {"ok":true,"cleared":null,"triggersDeleted":0}
+[01:37:23 +1m]   checkpointForce: World_Config!B219 = 1 (read back; was 0); cycleCount 118
+[01:37:23 +1m]   propagation wait 249s
+[01:41:36 +6m]   snap forced-0: cycle 118, checkpointForce 1, LifeHistory_Log 29832 rows, Casino_Ledger 293, Undocked_Draw 72, Engine_Errors 10, ledger 1084 POPIDs (hash 63b101eccd5c256d)
+  seed: appended 5 to Edition_Coverage_Ratings; marked rows on the tab now 5
+  seed: appended 14 to Citizen_Media_Usage; marked rows on the tab now 14
+[01:41:48 +6m] fire forced: bench cycleCount 118 → C119
+[01:44:04 +8m]   fire forced rc=2 "verdict": "HALT" "wallS": 124 "lifecycle": "checkpointed" "forced": true "saveMs": 2589 "why": "bench advanced 0 (want exactly 1)" 
+[01:44:04 +8m]   fire forced checkpointed (gen c119-1796456633595); waiting for the resume trigger (up to 8 min)
+[01:47:12 +11m]   RESUMED C119 after 187 s of waiting: engine.95: Cycle 119 resumed from gen c119-1796456633595 — 132 logical phases, resume 77 s
+[01:47:27 +11m]   snap forced-1: cycle 119, checkpointForce 1, LifeHistory_Log 31316 rows (1484 new since forced-0), Casino_Ledger 310, Undocked_Draw 78, Engine_Errors 12, ledger 1085 POPIDs (hash 58072bac84a77e6c)
+[01:47:27 +11m] == CLEAN arm (clean): checkpointForce 0, the fire must run unbroken
+[01:47:27 +11m] sync from live (clean)
+[01:48:04 +12m]   SYNCED 91 tabs. Bench is live-equivalent. Read-back verified. PropertiesService unchanged; verify the copied carry ring and any ghost recovery on the first fire. 
+[01:48:07 +12m]   guard0 {"fireGuardMinutes":"0","cycleCountFormatted":"118","cycleCountIsNumber":true}
+[01:48:18 +12m]   clearfire 119: {"ok":true,"cleared":{"cycle":119,"state":"done"}}
+[01:48:26 +12m]   clearcheckpoint: {"ok":true,"cleared":null,"triggersDeleted":0}
+[01:48:28 +12m]   checkpointForce: World_Config!B219 = 0 (read back; was 0); cycleCount 118
+[01:48:33 +13m]   snap clean-0: cycle 118, checkpointForce 0, LifeHistory_Log 29832 rows, Casino_Ledger 293, Undocked_Draw 72, Engine_Errors 10, ledger 1084 POPIDs (hash 63b101eccd5c256d)
+  seed: appended 5 to Edition_Coverage_Ratings; marked rows on the tab now 5
+  seed: appended 14 to Citizen_Media_Usage; marked rows on the tab now 14
+[01:48:40 +13m] fire clean: bench cycleCount 118 → C119
+[01:51:56 +16m]   fire clean rc=0 "verdict": "PASS" "wallS": 177     
+[01:52:15 +16m]   snap clean-1: cycle 119, checkpointForce 0, LifeHistory_Log 31316 rows (1484 new since clean-0), Casino_Ledger 310, Undocked_Draw 78, Engine_Errors 10, ledger 1085 POPIDs (hash 918fda334f400d5c)
+[01:52:15 +16m] == COMPARE (LifeHistory_Log row for row; blank on-ledger Name/Neighborhood; Relocation hoods; Casino_Ledger, Undocked_Draw identical; World_Config only checkpointForce/lastRun; Engine_Errors)
+  SETUP: cycles [118,119,118,119]; checkpointForce pre-fire forced=1 clean=0; new LifeHistory_Log rows forced 1484, clean 1484
+  FORCED ARM (checkpointForce 1 → checkpoint at the commit boundary → resume trigger):
+    fire: checkpointed=true forced=true saveMs=2589 gen=c119-1796456633595 chunks=141 chars=5638207 wall=124 s
+    Engine_Errors new: 2 — Phase10-Checkpoint: engine.95: Cycle 119 checkpointed at the commit boundary — gen c119-1796456633595, 116 s elapsed, save 3 s, 141 chunk(s), 5638207 chars, forced; resume trigger 3063572974 || Phase11-CheckpointResumed: engine.95: Cycle 119 resumed from gen c119-1796456633595 — 132 logical phases, resume 77 s
+    blank on-ledger rows: forced Name 0 / Neighborhood 0; clean Name 0 / Neighborhood 0  (all rows incl. off-ledger POPIDs: forced 0/0 of 1484, 0 off-ledger; clean 0/0 of 1484, 0 off-ledger)
+    Relocation rows: PASS — forced 10 (10 carry the destination hood), clean 10 (10 carry it); forced vs clean same POPID+hood 10/10
+      #1051 POP-00053 to KONO → forced "KONO" / clean "KONO"
+      #1052 POP-00325 to West Oakland → forced "West Oakland" / clean "West Oakland"
+      #1053 POP-00746 to West Oakland → forced "West Oakland" / clean "West Oakland"
+      #1054 POP-00815 to Downtown → forced "Downtown" / clean "Downtown"
+    FORCED: PASS
+  ARM VS ARM (forced = checkpoint + resume; clean = unbroken):
+    LifeHistory_Log: 1484 vs 1484 new rows; 0 differ on POPID,Name,EventTag,EventText,Neighborhood,Cycle,PlaceId,WithPopId (ignored: Timestamp — 0 rows differ there)
+    Casino_Ledger: 310 vs 310 rows, 0 differ; Undocked_Draw: 78 vs 78 rows, 0 differ
+    World_Config value diffs: lastRun 46361.07087207176 vs 46361.07568238426, checkpointForce 1 vs 0 (allowed: checkpointForce, lastRun = the fire's wall clock)
+    Engine_Errors new: forced 2 (Phase10-Checkpoint, Phase11-CheckpointResumed), clean 0
+    clean fire: checkpointed=false verdict=PASS wall=177 s
+  INPUT DRIFT between the forced and clean syncs: none
+  GEC101: PASS — LifeHistory_Log 1484/1484 rows, 0 differing; blank on-ledger Name/Neighborhood forced 0/0, clean 0/0; Relocation PASS (10/10); Casino 0 / Draw 0 differing; Engine_Errors forced 2 (Phase10-Checkpoint, Phase11-CheckpointResumed), clean 0; saveMs 2589 (< 6000)
+[01:52:17 +16m]   verdict line: GEC101: PASS — LifeHistory_Log 1484/1484 rows, 0 differing; blank on-ledger Name/Neighborhood forced 0/0, clean 0/0; Relocation PASS (10/10); Casino 0 / Draw 0 differing; Engine_Errors forced 2 (Phase10-Checkpoint, Phase11-CheckpointResumed), clean 0; saveMs 2589 (< 6000)
+[01:52:17 +16m] == CLOSE: sync the bench back from live
+[01:52:17 +16m] sync from live (final)
+[01:52:40 +17m]   SYNCED 91 tabs. Bench is live-equivalent. Read-back verified. PropertiesService unchanged; verify the copied carry ring and any ghost recovery on the first fire. 
+[01:52:43 +17m]   checkpointForce bench 0, live 0 — equal
+[01:52:45 +17m] DONE in 17 min: bench values = live at C118; bench code = PROD stage 100 + 48e8b4ff3 (gec101-tree.sha256)
+[01:52:45 +17m] saveMs (forced fire's checkpoint) = 2589 ms (must stay under 6000)
+[01:52:45 +17m] GEC101: PASS — LifeHistory_Log 1484/1484 rows, 0 differing; blank on-ledger Name/Neighborhood forced 0/0, clean 0/0; Relocation PASS (10/10); Casino 0 / Draw 0 differing; Engine_Errors forced 2 (Phase10-Checkpoint, Phase11-CheckpointResumed), clean 0; saveMs 2589 (< 6000)

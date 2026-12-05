@@ -65,9 +65,10 @@ pointers:
 
 ## Open questions
 
-- **Builder:** what she finds in her own memory (reflections, past Pulses) — may it be printed as fact, or only as her own recollection ("I wrote in the spring that…")? Past Pulses are canon already; reflections are not gated. Past coverage is gate-passed canon either way.
-- **Builder:** the dial's start value (6 searches proposed).
+- ~~What she finds in her own memory: fact or recollection?~~ **Ruled 12-05:** "They are her reflections and who she is." No rule on how she uses them; the findings block carries them as hers, with no instruction on how to write from them.
+- ~~The dial's start value~~ **Ruled 12-05:** 6 searches (`pulseLookupSearches` seeded 6 with the build).
 
 ## Changelog
 
 - 2026-12-05 (research-build, S809) — Plan written on the builder's "what are we waiting on": nothing blocks it; built to land with or without pipeline.100 Task 3. Four free reads (memory and Rule 3, past coverage's Cycle field, engine-sheet's seam, time). engine-sheet told through its review inbox.
+- 2026-12-05 (research-build, S809) — Builder's two calls: her reflections "are her reflections and who she is" (no use-rule); dial starts at 6.

@@ -2053,7 +2053,8 @@ async function stepNarrate(cycle) {
   const user = crossoverBlock(crossovers) + 'THE WEEK\'S REPORTING (your staff, already cleared and published):\n\n' + material;
   // pipeline.128: she looks things up first (her memory, past coverage); a look that fails or finds nothing leaves
   // the write exactly as before. The look never throws.
-  const searches = await pulseLookupDial();
+  // --lookups N overrides the dial for one hand run (a proof's control arm); the cron passes none
+  const searches = arg('--lookups', null) != null ? Number(arg('--lookups', null)) : await pulseLookupDial();
   const look = searches > 0 ? await pulseLookups(cycle, system, user, searches) : { findings: '', note: 'off (pulseLookupSearches 0)' };
   const lookPath = path.join(ROOT, 'output', 'pulse_lookups_c' + cycle + '.json');
   try { fs.writeFileSync(PULSE_OUT ? PULSE_OUT.replace(/\.md$/, '') + '.lookups.json' : lookPath, JSON.stringify(Object.assign({ cycle: Number(cycle), dial: searches }, look), null, 2) + '\n'); }

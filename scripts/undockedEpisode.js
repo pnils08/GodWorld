@@ -303,7 +303,11 @@ async function main() {
   const code = await new Promise(res => child.on('close', res));
   stopper.closed();
   clearTimeout(killer);
-  out.end();
+  // pipeline.129 (agy F1): the log is read back below, and its last line is often the client's "Handoff saved" —
+  // wait for the stream to flush (the pipe may already have ended it) before reading.
+  if (!out.writableFinished) {
+    await new Promise(res => { out.once('finish', res); out.once('error', res); if (!out.writableEnded) out.end(); });
+  }
   if (stopper.killed) console.error('[episode] client still running ' + GRACE_MS / 1000 + ' s after SIGINT — SIGKILL (the pilot\'s handoff is lost)');
 
   const stats = parseLog(fs.readFileSync(logPath, 'utf8'));

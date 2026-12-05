@@ -57,10 +57,13 @@ pointers:
 
 ## Sequencing (es, 2026-12-04)
 
-- The board moves to game points only after the C119 points over/under slips settle at C120 (F15) — no slip crosses the switch.
+- ~~The board moves after C120 settles, so no slip crosses the switch~~ — wrong (advisor, read at `casinoLedgerEngine.js:1236-1240`, `:621-659`): every fire settles last week's `points_ou` slips and places next week's, so a week of slips always straddles the switch. Builder 2026-12-04: **settle them on the old scale** (that week's slips decided as placed; the next week's line on the new scale).
+- Two pilots a night switches on with the first week drawn at six, behind a dial defaulting to 1 — at cast 3 it is 4.7 nights each (F14 on the first slips, the brief's "about two nights" false).
+- Keep led weeks: reuse the last board change's gate (`undockedStandings.js` `POINTS_FROM_CYCLE` — Cycles before the switch rank by the old rule). Tiebreak "first to reach the score": the night's episode id carries its flight time.
 
 ## Changelog
 
+- 2026-12-04 (engine-sheet) — Correction put to the builder: no slip-free week exists at the switch; builder: settle the straddling slips on the old scale. Two a night waits for cast 6.
 - 2026-12-04 (engine-sheet) — Builder ruled the four: lines follow the night; bigger cast (~6), chance repeats; 2 × 20 min then grow; keep led weeks, credits break ties. Task 2 done; build plan next.
 - 2026-12-04 (engine-sheet) — Deep review done (26 faults; cost 2.6–11.8¢ a pilot-night; Mix A 2 × 20 min fits even at the ceiling); agy 7 of 7 confirmed and folded; builder questions trimmed to seven.
 - 2026-12-04 (engine-sheet) — Builder ruled the board (game points, after a deep review) and the spend (longer nights, more pilots a night, the draw open to new and repeat guests). Task 1a, the deep review, out to an Opus agent; Task 1 folds into it. Started before C119 on his answers.

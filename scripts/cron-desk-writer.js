@@ -196,7 +196,7 @@ const DESK_ROUTE = (!PROVIDER_FLAG || !MODEL_FLAG) ? loadDeskRoute(DESK, PERSONA
 // and in that case the safe landing is the rail everything else is on, not a
 // silent drop onto the Anthropic key. The --provider flag still overrides.
 const PROVIDER = PROVIDER_FLAG || (DESK_ROUTE && DESK_ROUTE.provider) || 'openrouter';   // 'anthropic' | 'openrouter'
-const MODEL = MODEL_FLAG || (DESK_ROUTE && DESK_ROUTE.model) || (PROVIDER === 'openrouter' ? 'deepseek/deepseek-v4-flash-0731' : 'claude-sonnet-5-5');
+const MODEL = MODEL_FLAG || (DESK_ROUTE && DESK_ROUTE.model) || (PROVIDER === 'openrouter' ? 'deepseek/deepseek-v4.1-flash-1017' : 'claude-sonnet-5-5');
 const MODEL_SLUG = MODEL.replace(/[^a-z0-9]+/gi, '-').toLowerCase();
 const MAX_TURNS = parseInt(arg('--max-turns', '15'), 10);
 const MAX_TOKENS = parseInt(arg('--max-tokens', '16000'), 10);   // a full multi-article section > 8k (S325: 8k truncated Sonnet mid-Article-2)
@@ -281,6 +281,7 @@ const RATES = {
   'openai/gpt-6.1-sol': [2, 10],   // civic.47 M1 — Mara's directive (OpenRouter list 2026-11-02)   // pipeline.83 2026-10-28 — Nia's two seats (OpenRouter list 2026-10-28)
   'x-ai/grok-4.3': [1.25, 2.50],
   'deepseek/deepseek-v4-flash-0731': [0.016, 0.64],
+  'deepseek/deepseek-v4.1-flash-1017': [0.02, 0.20],   // infrastructure.21 (price list 2026-12-02)
   'meta-llama/llama-4-maverick': [0.188, 0.652],
   _default: [0.5, 1.5]
 };

@@ -323,7 +323,7 @@ async function loadMoltbookContext() {
 // a silent fallback to Anthropic would be silent billing.
 // ---------------------------------------------------------------------------
 const PROVIDER = process.env.MOLTBOOK_PROVIDER || 'openrouter';
-const OR_MODEL = process.env.MOLTBOOK_MODEL || 'deepseek/deepseek-v4-flash-0731';
+const OR_MODEL = process.env.MOLTBOOK_MODEL || 'deepseek/deepseek-v4.1-flash-1017';
 const claude = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
 
 function callOpenRouterRaw(payloadObj) {

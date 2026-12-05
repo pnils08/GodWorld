@@ -958,7 +958,9 @@ function planPointsRescore(accounts, nightsIn, opts) {
       const checkShare = K > 0 && !!share;
       const shareValue = share ? (share.value == null ? null : share.value) : undefined;
       const stale = [];
-      if (!samePoints(before, f.value)) stale.push('archive');
+      // A converting night always rewrites its archive points_delta, even when the game score equals the share
+      // (agy built-diff F2): otherwise it keeps basis progress and converts again on every run.
+      if (!samePoints(before, f.value) || convert) stale.push('archive');
       if (convert && !haveShare) stale.push('archive-share');
       if (ik && (!samePoints(ik.row.PointsDelta, f.value) ||
           (ik.row.FeedEvent && !samePoints(ik.row.FeedEvent.PointsDelta, f.value)) ||

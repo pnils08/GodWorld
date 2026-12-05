@@ -1,0 +1,73 @@
+---
+title: Mags looks things up while she writes the Pulse
+created: 2026-12-05
+updated: 2026-12-05
+type: plan
+tags: [pipeline, mags, saturday, active]
+sources:
+  - scripts/cron-saturday-run.js (stepNarrate, anthropicChat, NARRATOR_CHARGE, main)
+  - scripts/discord-reflection.js (the two-phase explore → compose loop, S252)
+  - lib/personaProvider.js storeHits_ / pageRecallText_; lib/supermemory.js; lib/magsIdentity.js rule3Re / dropPaulson
+  - scripts/mags-discord-bot.js searchSupermemory :337, searchDashboard :440 (read, not changed)
+pointers:
+  - "[[../engine/ROLLOUT_PLAN]] — pipeline.128"
+  - "[[2026-12-03-model-map]] — §Mags (her wakes; the builder's 12-05 calls)"
+  - "[[2026-11-03-mags-memory-one-home]] — pipeline.100 Task 3, engine-sheet's narrator-as-herself cut on the same step"
+  - "[[2026-11-30-mags-picks-and-grades-that-teach]] — pipeline.122, the nine she reads"
+---
+
+# Mags looks things up while she writes the Pulse
+
+**Builder's words (2026-12-05):** asked "should she search her own memory and past coverage while she writes?" — "Yes, give her look-ups" · "es isn't working on a mags job so what are we waiting on is my question".
+
+**Goal:** before she writes the Pulse, Mags can search her own memory and the paper's past coverage, a bounded number of times, and write from the nine plus what she found; a failed look falls back to today's one-pass write.
+
+**Rows:** pipeline.128 · **Owner:** research-build
+
+## Today (code, 12-05)
+
+`stepNarrate` sends one call (`anthropicChat`, Sonnet 5.5, OpenRouter `/v1/messages`, no tools): system = `NARRATOR_CHARGE`, user = the crossing block + the nine in full. C117: curate 16:02, Pulse written 16:03, delivery cron 16:30.
+
+## Reads before design (12-05, free, no model call)
+
+1. **Her memory and Rule 3.** Her store (`mags`, Supermemory) on 12 queries: 49 text hits — 25 Cycle Pulses, 18 nightly reflections, 6 "Talk with Mike". The Rule 3 scan (`lib/memoryFence` LEAK patterns + claude / godworld / simulation / discord / moltbook) flags 6 hit texts (Moltbook ×3, Mike ×3); 7 name Paulson. Titles carry "Discord" and "Mike". The talks are her conversations with the builder. Probe: scratchpad `rule3probe2.js`.
+2. **Past coverage.** The canon container (`bay-tribune`) carries `cycle` on every swept article (`saturday-sweep`, e.g. `cycle: "111"`); the migrated editions (`edition-ingest`) carry none and are all before C87. Narrate runs before the sweep, so this Cycle's weekday-ingested pieces are in the store at narrate time — they are the nine's own week, not past.
+3. **engine-sheet's seam (pipeline.100 Task 3).** Its cut changes the system turn only (persona blocks before the charge; test: the system turn ends with `NARRATOR_CHARGE` byte for byte; the charge is sliced by line in `cronSaturdayRun.test.js:473`). It keeps the user turn as today and leaves model, cap and `anthropicChat` alone. This plan leaves the system turn and the charge alone and adds to the user side only, so either can land first.
+4. **Time.** Narrate runs ~16:02–16:03; the run has ~25 minutes before delivery.
+
+## Design
+
+| # | Decision | Why |
+|---|---|---|
+| D1 | Two phases, as the reflection (S252): **look** — the system turn as today, the user turn = today's user turn + one line asking her to look up what she wants before she writes, tools on, bounded; **write** — one call, no tools, today's system turn, user turn = today's user turn + a block "What you looked up" (her findings, capped at 9,000 chars), through `anthropicChat` (yesterday's stop guard) | the single agentic loop returned empty on the reflection; a clean write call keeps every Pulse guard |
+| D2 | Two tools. `search_my_memory`: her store, **Pulses and reflections only** — "Talk with Mike" documents excluded by title, every hit through `rule3Re` (a hit with a term is dropped whole) and `dropPaulson`, titles stripped of "Discord". `search_past_coverage`: the canon container `bay-tribune` only (not `world-data`), hits with `cycle` ≥ the fired Cycle dropped, plus the published-article index | Rule 3 on a published surface: the talks are the builder's conversations; fail closed |
+| D3 | Tools composed from libs (`lib/supermemory`, `lib/personaProvider.storeHits_`, `lib/magsIdentity`); the article-index call moves to a small lib function the narrator uses. The bot is not edited or required | the bot cannot be required without starting it |
+| D4 | Bounds: searches from a World_Config dial `pulseLookupSearches` (0 = off = today's one pass), read through `lib/sheets` as the run already reads the ledger; one row seeded at the builder's start value with the build; a missing or malformed key = off, logged loud (a look is never worth holding the Pulse). A 4-minute wall-clock budget for the look; look-round cap 2,000 tokens (she thinks before a tool call). Read 12-05: pipeline.122 has no dials file (`PULSE_FORMAT` is a constant) | dials on World_Config, never in code (builder 11-21) |
+| D5 | Fail-soft: any error, timeout or empty look → the write runs with no findings block (today's call, logged `[lookups] none: <reason>`). The look never reaches the new hold-the-edition path; only the write call can | a look failure costs depth, never the edition |
+| D6 | Record: `output/pulse_lookups_c<N>.json` — each search (tool, query, chars back, dropped-by-Rule-3 count), rounds, whether the cap ended it; the run log line `[lookups] n searches, r rounds, cap hit y/n`. The Pulse read can then show whether a look-up reached the page | the read needs it |
+| D7 | Same model and route as the write (Sonnet 5.5; the credit move flips both together) | one switch |
+
+## Tasks
+
+| # | Task | Status |
+|---|---|---|
+| 1 | Plan; agy review; builder's open call below | in progress |
+| 2 | Build D1–D7 in `cron-saturday-run.js` + the lib function; tests (injected tools and client, no network): fail-soft paths, Rule 3 drops, Cycle filter, dial 0 = byte-identical call to today | not started |
+| 3 | Proof at the spend unlock: `--step narrate` on C118's nine with the Pulse written to a scratch path (a `--pulse-out` flag; the step overwrites the published Pulse's source otherwise), beside the live C118 Pulse; read the record | not started |
+| 4 | Live from C119 (Sat 2026-12-12); the run log names which of persona / look-ups / route were on | not started |
+
+## Acceptance
+
+1. Dial 0: the narrator's request is byte-identical to today's.
+2. Dial on: a C118 proof run records its searches, no hit with a Rule 3 term or a "Talk with Mike" title reaches the model, no past-coverage hit from C118 on.
+3. Any look failure writes the Pulse anyway, logged.
+4. The C119 Pulse read by the builder: did what she looked up reach the page.
+
+## Open questions
+
+- **Builder:** what she finds in her own memory (reflections, past Pulses) — may it be printed as fact, or only as her own recollection ("I wrote in the spring that…")? Past Pulses are canon already; reflections are not gated. Past coverage is gate-passed canon either way.
+- **Builder:** the dial's start value (6 searches proposed).
+
+## Changelog
+
+- 2026-12-05 (research-build, S809) — Plan written on the builder's "what are we waiting on": nothing blocks it; built to land with or without pipeline.100 Task 3. Four free reads (memory and Rule 3, past coverage's Cycle field, engine-sheet's seam, time). engine-sheet told through its review inbox.

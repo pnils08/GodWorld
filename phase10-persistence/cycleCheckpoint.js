@@ -201,7 +201,11 @@ function buildCheckpointPayload_(ctx, fire, diags, gen) {
     persist: { replaceOps: ctx.persist.replaceOps || [], updates: ctx.persist.updates || [], logs: ctx.persist.logs || [] },
     cache: ctx.cache.exportQueues(),
     draws: ctx.rng && typeof ctx.rng.draws === 'number' ? ctx.rng.draws : null,
-    diags: diags || {}
+    diags: diags || {},
+    // engine.95 G-EC101: the LifeHistory_Log name / hood fill (persistenceExecutor.js lifeHistoryWhoMap_) reads the
+    // in-memory ledger, which a resume does not have when its executor runs. Built here from the same post-Phase-9
+    // ledger the unbroken executor would read (the gate sits right before it), so a resumed fire fills the same rows.
+    lhWho: lifeHistoryWhoMap_(ctx)
   };
 }
 
@@ -488,6 +492,9 @@ function resumeCore_(ss, fire) {
     summary: { cycleId: cycle, intakeProcessed: 0, citizensUpdated: 0, eventsGenerated: 0, auditIssues: [] },
     persist: payload.persist, rng: null, resumed: { gen: manifest.gen, draws: payload.draws }
   };
+  // engine.95 G-EC101: the name / hood map the checkpoint carried (absent on an older payload: the executor builds
+  // its own from ctx.ledger, which a resume does not have — the old behaviour, blanks kept)
+  if (payload.lhWho) ctx._lhWho = payload.lhWho;
   for (var k in payload.summary) if (Object.prototype.hasOwnProperty.call(payload.summary, k)) ctx.summary[k] = payload.summary[k];
   if (!ctx.summary.phaseTimings) ctx.summary.phaseTimings = [];
   initializeModeFlags_(ctx);

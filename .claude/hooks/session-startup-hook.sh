@@ -84,7 +84,7 @@ fi
 # the kimi / codex / antigravity lanes in front of every terminal, which is the
 # point of a shared handoff document.
 #
-# Graceful: empty if absent (boot still works off ROLLOUT + claude-mem).
+# Graceful: empty if absent (boot still works off ROLLOUT).
 PIN_LINE=$(grep -m1 '^\*\*PIN:\*\*' "$GODWORLD_ROOT/SESSION_CONTEXT.md" 2>/dev/null || echo "")
 ALL_NEXT=$(grep '^\*\*NEXT\[' "$GODWORLD_ROOT/SESSION_CONTEXT.md" 2>/dev/null || echo "")
 

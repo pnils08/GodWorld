@@ -409,7 +409,8 @@ function subPlanTouched(args) {
 
 function buildSteps(args) {
   const steps = [];
-  steps.push({ name: 'session summary → Supermemory (best-effort)', fn: subSessionSummaryBridge });
+  // session summary → Supermemory: retired 2026-12-04 with claude-mem's capture (infrastructure.21 Task 10) — no new
+  // summaries are written to mirror; Supermemory saves the conversation itself. subSessionSummaryBridge kept, not run.
   steps.push({ name: 'auditPlanTagDrift (informational)', fn: subAuditPlanTagDrift });
   steps.push({ name: 'ROLLOUT conformance lint (informational)', fn: subRolloutLint });
   steps.push({ name: 'worked rows have their plan updated', fn: subPlanTouched });

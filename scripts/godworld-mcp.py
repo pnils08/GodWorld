@@ -565,8 +565,9 @@ def search_world(query: str) -> str:
 
 @mcp.tool()
 def search_build(query: str) -> str:
-    """Search the building brain (session-logs container) — auto-mirrored
-    claude-mem session summaries from every Claude terminal close: what shipped,
+    """Search the building brain (session-logs container) — claude-mem session
+    summaries mirrored at each Claude terminal close until 2026-12-04 (claude-mem
+    retired then; an archive, nothing new lands): what shipped,
     why, debugging history, decisions. Engineering memory, NOT sim canon.
     Newest first; narrow by terminal via the metadata.terminal field in hits.
     Use for: 'how does the canon door work', 'why was the journal retired',

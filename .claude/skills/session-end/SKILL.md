@@ -80,11 +80,11 @@ node scripts/sessionEndMechanical.js --terminal=<name> > output/session_end_run.
 
 Redirect it — the run prints ~45 lines; read the file for the lint and stack-check lines only. A ROLLOUT lint row is fixed in this close, not carried (a touched row ≤ 160 chars).
 
-Wraps: **session summary → Supermemory (best-effort S283 — mirrors claude-mem's session summary to `session-logs` ONLY (S341 — `sl-*` is hand-write; the shared hand-write container is `sl-godworld` as of S372); zero LLM calls, idempotent, never blocks a close)** → `auditPlanTagDrift` (informational — drift never fails close) → ROLLOUT conformance lint (informational) → **worked rows have their plan updated** (FAILS the close: every row named in this terminal's commit subjects since the session-start stamp needs its plan touched in the same window) → cross-terminal git stack check (read-only report) → `pm2 restart`.
+Wraps: `auditPlanTagDrift` (informational — drift never fails close) → ROLLOUT conformance lint (informational) → **worked rows have their plan updated** (FAILS the close: every row named in this terminal's commit subjects since the session-start stamp needs its plan touched in the same window) → cross-terminal git stack check (read-only report) → `pm2 restart`.
 
-Retired sub-steps, so nobody goes looking for them: `minimalHandoffGuard` (S298; shape is now gated at pre-commit instead, 2026-10-28), `rotateJournalRecent` + JOURNAL content-quality (S300 journal freeze), `writeShippedBlock` (ADR-0009 §loop-tightening — the carried set is hand-written in Step 2), `rolloutTriage` (S235).
+Retired sub-steps, so nobody goes looking for them: the session summary → Supermemory bridge (2026-12-04, claude-mem stopped capturing — infrastructure.21 Task 10), `minimalHandoffGuard` (S298; shape is now gated at pre-commit instead, 2026-10-28), `rotateJournalRecent` + JOURNAL content-quality (S300 journal freeze), `writeShippedBlock` (ADR-0009 §loop-tightening — the carried set is hand-written in Step 2), `rolloutTriage` (S235).
 
-**Order invariant:** run Step 2 (SESSION_CONTEXT PIN + NEXT + ROLLOUT) before this script, so the summary bridge and the stack check see the session's real final state.
+**Order invariant:** run Step 2 (SESSION_CONTEXT PIN + NEXT + ROLLOUT) before this script, so the stack check sees the session's real final state.
 
 **`--rotate-history` is vestigial — don't reach for it.** It parses `STATUS` paragraphs out of SESSION_CONTEXT, and the loop-tightening rewrite deleted STATUS blocks from that file. `subRotateHistory` now finds zero every time and prints `no STATUS paragraphs found — skipping`. Harmless, but it cannot do anything. If SESSION_HISTORY ever needs a real rotation again, that's a rewrite, not a flag.
 
@@ -92,7 +92,7 @@ Retired sub-steps, so nobody goes looking for them: `minimalHandoffGuard` (S298;
 - Fatal (exit 1, aborts session close): SESSION_HISTORY rotation failure.
 - Fails the close (exit 1, steps still run): a row worked this session with no plan update; a git error in that check.
 - Informational (prints under `does not fail close` header, continues): `auditPlanTagDrift` drift, ROLLOUT conformance lint.
-- Tolerant (prints warning, continues): `pm2 restart` failure, cross-terminal stack check error, session-summary bridge error.
+- Tolerant (prints warning, continues): `pm2 restart` failure, cross-terminal stack check error.
 
 Plan: `docs/archive/plans/2026-05-23-session-end-collapse.md`.
 

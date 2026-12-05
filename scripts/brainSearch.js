@@ -2,13 +2,15 @@
 /**
  * brainSearch.js — one query, both memories (governance.51 T7).
  *
- *   node scripts/brainSearch.js "<query>" [--limit 8] [--days 0] [--json] [--no-brain] [--no-mem] [--no-rules] [--no-world] [--no-open]
+ *   node scripts/brainSearch.js "<query>" [--limit 8] [--days 0] [--json] [--no-brain] [--mem] [--no-rules] [--no-world] [--no-open]
  *   node scripts/brainSearch.js --sync      # mirror rule files into sl-rules
  *
  * Sources, each labelled on every hit:
- *   mem   — claude-mem observations (FTS5 over title/subtitle/narrative/text/facts/concepts,
- *           project=GodWorld, bm25 rank). Read direct from ~/.claude-mem/claude-mem.db with the
- *           sqlite3 CLI — no worker, no MCP. Details: get_observations([ids]).
+ *   mem   — claude-mem's archived observations, only with --mem (claude-mem stopped capturing
+ *           2026-12-04, infrastructure.21 Task 10; builder: "id rather you get the recent facts then
+ *           something said 6 months ago"). FTS5 over title/subtitle/narrative/text/facts/concepts,
+ *           project=GodWorld, bm25 rank, read direct from ~/.claude-mem/claude-mem.db with the sqlite3
+ *           CLI — no worker, no MCP. The file is kept; nothing new lands in it.
  *   brain — the shared all-lane Supermemory container `sl-godworld` via `npx supermemory search`.
  *   rule  — Supermemory `sl-rules`: a MIRROR of the current rules (memory/*.md, SIM_DOCTRINE
  *           sections, docs/adr/*.md), one doc per file/section keyed by path. Kept current by
@@ -100,7 +102,7 @@ function syncRules() {
   if (failed) process.exitCode = 1;
 }
 const query = argv.filter((a, i) => !a.startsWith('--') && !(i > 0 && ['--limit', '--days'].includes(argv[i - 1]))).join(' ').trim();
-if (!query) { console.error('usage: brainSearch.js "<query>" [--limit N] [--days D] [--json] [--no-brain] [--no-mem] [--no-rules] | --sync'); process.exit(2); }
+if (!query) { console.error('usage: brainSearch.js "<query>" [--limit N] [--days D] [--json] [--no-brain] [--mem] [--no-rules] | --sync'); process.exit(2); }
 const LIMIT = parseInt(opt('--limit', '8'), 10);
 const DAYS = parseInt(opt('--days', '0'), 10);
 const asJson = flag('--json');
@@ -235,7 +237,7 @@ function searchOpen() {
   const world = flag('--no-world') ? [] : await searchWorld();
   const open = flag('--no-open') ? [] : searchOpen();
   const hits = []
-    .concat(flag('--no-mem') ? [] : searchMem())
+    .concat(flag('--mem') ? searchMem() : [])   // the claude-mem archive, on request only (Task 10)
     .concat(flag('--no-brain') ? [] : searchBrain())
     .concat(flag('--no-rules') ? [] : searchBrain(RULES_TAG, 'rule'))
     .sort((a, b) => (b.date || '').localeCompare(a.date || ''));

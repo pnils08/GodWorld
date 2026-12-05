@@ -1,0 +1,549 @@
+diff --git a/lib/orKey.js b/lib/orKey.js
+new file mode 100644
+index 000000000..13b47a0c0
+--- /dev/null
++++ b/lib/orKey.js
+@@ -0,0 +1,47 @@
++'use strict';
++/**
++ * lib/orKey.js — which OpenRouter key a model call is sent with (infrastructure.21 Task 3; builder 2026-12-03: "it would
++ * be worth chasing the usage").
++ *
++ * OpenRouter splits its own usage by key (its activity feed filters by key hash, its analytics group by key); the request
++ * `user` field reaches trace export only (OpenRouter docs, read 2026-12-04). So each wake class sends its own key:
++ * OPENROUTER_KEY_<CLASS> when that is set, else OPENROUTER_API_KEY. No class key set = the one key, as before.
++ *
++ * GODWORLD_OR_CLASS in the environment overrides the caller's class for the whole process and its children — a trial or a
++ * test shell sets TEST so its spend never lands on a live class. A class name this file does not know is an error, never
++ * a silent default.
++ */
++const CLASSES = Object.freeze({
++  W1: 'citizen wake',
++  W2: 'a citizen speaks to another (interviews, doors, exchanges)',
++  W3: 'reporter morning',
++  W4: 'reporter write',
++  W5: 'council and offices',
++  W6: 'workers',
++  W7: 'judges, gates, classifiers',
++  W8: 'narrators and city voice',
++  W9: 'builders and feeds',
++  TEST: 'trials and tests',
++});
++
++function known(cls, where) {
++  if (!Object.prototype.hasOwnProperty.call(CLASSES, cls)) throw new Error('orKey: unknown class "' + cls + '"' + (where ? ' (' + where + ')' : ''));
++  return cls;
++}
++
++// classOf(cls) -> the class the call is billed to: the environment's override, else the caller's, else null (a call no
++// caller has classed goes on the shared key: the visible untagged remainder)
++function classOf(cls) {
++  const forced = String(process.env.GODWORLD_OR_CLASS || '').trim();
++  if (forced) return known(forced, 'GODWORLD_OR_CLASS');
++  return cls == null || cls === '' ? null : known(cls);
++}
++
++// keyFor(cls) -> the key to send; the class's own when set, else the shared key (undefined when neither is set, as before)
++function keyFor(cls) {
++  const c = classOf(cls);
++  const own = c ? String(process.env['OPENROUTER_KEY_' + c] || '').trim() : '';
++  return own || process.env.OPENROUTER_API_KEY;
++}
++
++module.exports = { CLASSES, classOf, keyFor };
+diff --git a/lib/personaProvider.js b/lib/personaProvider.js
+index 36109f5cc..ff6c22085 100644
+--- a/lib/personaProvider.js
++++ b/lib/personaProvider.js
+@@ -319,7 +319,7 @@ async function talkReflectionLine_(name, replies) {
+     'claimed; no names beyond the ones you said yourself; if nothing stuck, say it was small talk. Output the sentences only.\n\n' + said;
+   const r = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+     method: 'POST',
+-    headers: { Authorization: 'Bearer ' + process.env.OPENROUTER_API_KEY, 'Content-Type': 'application/json', 'HTTP-Referer': 'https://godworld.local' },
++    headers: { Authorization: 'Bearer ' + require('./orKey').keyFor('W7'), 'Content-Type': 'application/json', 'HTTP-Referer': 'https://godworld.local' },
+     body: JSON.stringify({ model: 'anthropic/claude-haiku-5.5', max_tokens: 300, temperature: 0.5, reasoning: { enabled: false }, messages: [{ role: 'user', content: prompt }] }),
+   });
+   const j = await r.json();
+diff --git a/lib/reflectionClassifier.js b/lib/reflectionClassifier.js
+index 4d2524fd6..a7275d95b 100644
+--- a/lib/reflectionClassifier.js
++++ b/lib/reflectionClassifier.js
+@@ -154,7 +154,7 @@ async function classifyReflection_(text) {
+     const r = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+       method: 'POST',
+       headers: {
+-        Authorization: 'Bearer ' + process.env.OPENROUTER_API_KEY,
++        Authorization: 'Bearer ' + require('./orKey').keyFor('W7'),
+         'Content-Type': 'application/json',
+         'HTTP-Referer': 'https://godworld.local',
+       },
+@@ -198,7 +198,7 @@ async function classifyCitationLight(name, snippet) {
+   try {
+     const r = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+       method: 'POST',
+-      headers: { Authorization: 'Bearer ' + process.env.OPENROUTER_API_KEY, 'Content-Type': 'application/json', 'HTTP-Referer': 'https://godworld.local' },
++      headers: { Authorization: 'Bearer ' + require('./orKey').keyFor('W7'), 'Content-Type': 'application/json', 'HTTP-Referer': 'https://godworld.local' },
+       body: JSON.stringify({ model: MODEL, max_tokens: MAX_TOKENS, temperature: TEMP, messages: [{ role: 'user', content: buildLightPrompt_(name, snippet) }] }),
+     });
+     const j = await r.json();
+@@ -288,7 +288,7 @@ async function classifyDualReflection_(text) {
+     const r = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+       method: 'POST',
+       headers: {
+-        Authorization: 'Bearer ' + process.env.OPENROUTER_API_KEY,
++        Authorization: 'Bearer ' + require('./orKey').keyFor('W7'),
+         'Content-Type': 'application/json',
+         'HTTP-Referer': 'https://godworld.local',
+       },
+@@ -370,7 +370,7 @@ async function classifyTripleReflection_(text, openTensions) {
+     const r = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+       method: 'POST',
+       headers: {
+-        Authorization: 'Bearer ' + process.env.OPENROUTER_API_KEY,
++        Authorization: 'Bearer ' + require('./orKey').keyFor('W7'),
+         'Content-Type': 'application/json',
+         'HTTP-Referer': 'https://godworld.local',
+       },
+diff --git a/scripts/buildNeighborhoodTexture.js b/scripts/buildNeighborhoodTexture.js
+index 8248b1d9f..c549392cc 100644
+--- a/scripts/buildNeighborhoodTexture.js
++++ b/scripts/buildNeighborhoodTexture.js
+@@ -277,7 +277,7 @@ async function generateTexture(system, user) {
+     const r = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+       method: 'POST',
+       headers: {
+-        Authorization: 'Bearer ' + process.env.OPENROUTER_API_KEY,
++        Authorization: 'Bearer ' + require('../lib/orKey').keyFor('W9'),
+         'Content-Type': 'application/json',
+         'HTTP-Referer': 'https://godworld.local',
+       },
+diff --git a/scripts/citizen-exchange.js b/scripts/citizen-exchange.js
+index 80762492b..4f6621a44 100644
+--- a/scripts/citizen-exchange.js
++++ b/scripts/citizen-exchange.js
+@@ -83,7 +83,7 @@ const usageTotals = { calls: 0, prompt: 0, completion: 0 };
+ async function generate(system, messages, maxTokens) {
+   const r = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+     method: 'POST',
+-    headers: { Authorization: 'Bearer ' + process.env.OPENROUTER_API_KEY, 'Content-Type': 'application/json', 'HTTP-Referer': 'https://godworld.local' },
++    headers: { Authorization: 'Bearer ' + require('../lib/orKey').keyFor('W2'), 'Content-Type': 'application/json', 'HTTP-Referer': 'https://godworld.local' },
+     body: JSON.stringify({ model: 'deepseek/deepseek-v4-flash-0731', reasoning: { enabled: false }, max_tokens: maxTokens || 260, temperature: 0.85, messages: [{ role: 'system', content: system }, ...messages] }),
+   });
+   const j = await r.json();
+diff --git a/scripts/citizen-wake.js b/scripts/citizen-wake.js
+index 7ef228166..da2cc76ce 100644
+--- a/scripts/citizen-wake.js
++++ b/scripts/citizen-wake.js
+@@ -152,7 +152,7 @@ async function voiceOnce(system, user, maxTokens, popId, VOICE_MODEL) {
+   const memTool = require('/root/GodWorld/lib/citizenMemoryTool');
+   const dw = require('./cron-desk-writer');
+   lastVoiceModel = VOICE_MODEL;
+-  const loop = (settings) => dw.openRouterToolLoop({ model: VOICE_MODEL, system, user, toolset: [memTool.TOOL],
++  const loop = (settings) => dw.openRouterToolLoop({ cls: 'W1', model: VOICE_MODEL, system, user, toolset: [memTool.TOOL],
+     exec: memTool.executor(popId), maxToolCalls: memTool.MAX_CALLS, keepResults: true, resultCap: 4000, timeoutMs: 120000,
+     answerLateToolCalls: 'No more searching this time.', ...settings, body: Object.assign({ temperature: 0.85 }, settings.body) });
+   let r;
+diff --git a/scripts/citizenVoice.js b/scripts/citizenVoice.js
+index 61ae02e20..c70afbceb 100644
+--- a/scripts/citizenVoice.js
++++ b/scripts/citizenVoice.js
+@@ -193,7 +193,8 @@ async function generate(system, user, maxTokens, temperature, model, timeoutMs)
+     const r = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+       method: 'POST',
+       ...(signal ? { signal } : {}),
+-      headers: { Authorization: 'Bearer ' + process.env.OPENROUTER_API_KEY, 'Content-Type': 'application/json', 'HTTP-Referer': 'https://godworld.local' },
++      headers: { Authorization: 'Bearer ' + require('../lib/orKey').keyFor(REPORTER_WAKE ? 'W3' : 'W2'),   // infrastructure.21 Task 3
++        'Content-Type': 'application/json', 'HTTP-Referer': 'https://godworld.local' },
+       body: JSON.stringify({ model: selectedModel, max_tokens: maxTokens,
+         ...(/^deepseek\/deepseek-v4/.test(selectedModel) ? { reasoning: { enabled: false } } : {}), // builder 2026-10-12
+         temperature: temperature == null ? 0.85 : temperature,
+diff --git a/scripts/cityFeedWriter.js b/scripts/cityFeedWriter.js
+index 764d16ccf..1862ff108 100644
+--- a/scripts/cityFeedWriter.js
++++ b/scripts/cityFeedWriter.js
+@@ -264,13 +264,13 @@ async function writeBeat(beat, cycle, opts) {
+   const toolset = [RECORD_TOOL, W.CANON_RECALL_TOOL, W.OPENROUTER_TOOLS.find((t) => t.function.name === 'citizen_lookup')];
+   const user = 'Beat: ' + beat + '. Cycle C' + cycle + '.\n\nThe beat\'s rows this Cycle:\n' + facts.map((f, i) => (i + 1) + '. ' + f.text).join('\n') +
+     '\n\nWrite ' + (opts.max === 1 ? 'one entry' : 'up to ' + opts.max + ' entries') + '. You have ' + (opts.calls || 12) + ' reads.';
+-  const r = await W.openRouterToolLoop({ model: opts.model || MODEL, system: SYSTEM, user, maxToolCalls: opts.calls || 12, maxTokens: 3000, timeoutMs: 180000, toolset, exec, answerLateToolCalls: 'Your reads are spent. Answer now with ONLY the JSON.' });
++  const r = await W.openRouterToolLoop({ cls: 'W8', model: opts.model || MODEL, system: SYSTEM, user, maxToolCalls: opts.calls || 12, maxTokens: 3000, timeoutMs: 180000, toolset, exec, answerLateToolCalls: 'Your reads are spent. Answer now with ONLY the JSON.' });
+   let parsed = parseJson(r.text);
+   let usd = r.billedUsd;
+   if (!parsed || !Array.isArray(parsed.entries)) {
+     // the reads ran out with no answer: one more turn, no tools, on the lines already read
+     const lines = Array.from(units.entries()).map(([id, x]) => '[' + id + '] ' + x.text).join('\n');
+-    const r2 = await W.openRouterToolLoop({ model: opts.model || MODEL, system: SYSTEM, user: user + '\n\nYour reads are spent. The lines you read:\n' + lines.slice(0, 60000) + '\n\nAnswer now with ONLY the JSON.', maxToolCalls: 0, maxTokens: 3000, timeoutMs: 180000 });
++    const r2 = await W.openRouterToolLoop({ cls: 'W8', model: opts.model || MODEL, system: SYSTEM, user: user + '\n\nYour reads are spent. The lines you read:\n' + lines.slice(0, 60000) + '\n\nAnswer now with ONLY the JSON.', maxToolCalls: 0, maxTokens: 3000, timeoutMs: 180000 });
+     parsed = parseJson(r2.text);
+     if (usd != null && r2.billedUsd != null) usd = +(usd + r2.billedUsd).toFixed(4);
+     if (!parsed) r.text = r2.text;
+diff --git a/scripts/civisJournal.js b/scripts/civisJournal.js
+index 7c03f6b0d..a2994a8fc 100644
+--- a/scripts/civisJournal.js
++++ b/scripts/civisJournal.js
+@@ -338,7 +338,7 @@ async function callReasoner(system, user) {
+   if (!process.env.OPENROUTER_API_KEY) throw new Error('OpenRouter key unavailable');
+   const r = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+     method: 'POST',
+-    headers: { Authorization: 'Bearer ' + process.env.OPENROUTER_API_KEY,
++    headers: { Authorization: 'Bearer ' + require('../lib/orKey').keyFor('W8'),
+       'Content-Type': 'application/json', 'HTTP-Referer': 'https://godworld.local' },
+     body: JSON.stringify({ model: REASONER, max_tokens: ANSWER_TOKENS + THINK_BUDGET, temperature: 0.3,
+       reasoning: { enabled: true, max_tokens: THINK_BUDGET },
+@@ -362,7 +362,7 @@ async function callReasoner(system, user) {
+ async function callSonnet(system, user) {
+   if (!process.env.OPENROUTER_API_KEY) throw new Error('OpenRouter key unavailable');
+   const Anthropic = require('@anthropic-ai/sdk');
+-  const client = new Anthropic({ apiKey: process.env.OPENROUTER_API_KEY,
++  const client = new Anthropic({ apiKey: require('../lib/orKey').keyFor('W8'),
+     baseURL: 'https://openrouter.ai/api' });
+   const result = await client.messages.create({ model: FALLBACK,
+     max_tokens: ANSWER_TOKENS + THINK_BUDGET, system,
+diff --git a/scripts/cron-civic-eval.js b/scripts/cron-civic-eval.js
+index 2b3db2be5..c32a7598f 100644
+--- a/scripts/cron-civic-eval.js
++++ b/scripts/cron-civic-eval.js
+@@ -121,7 +121,7 @@ function callOpenRouter(model, system, user, maxTokens) {
+       hostname: 'openrouter.ai', path: '/api/v1/chat/completions', method: 'POST',
+       headers: {
+         'Content-Type': 'application/json',
+-        'Authorization': 'Bearer ' + process.env.OPENROUTER_API_KEY,
++        'Authorization': 'Bearer ' + require('../lib/orKey').keyFor('TEST'),
+         'Content-Length': Buffer.byteLength(body)
+       }, timeout: 180000
+     }, res => {
+diff --git a/scripts/cron-civic-gate.js b/scripts/cron-civic-gate.js
+index 0cb0eb8af..5931d6fa9 100644
+--- a/scripts/cron-civic-gate.js
++++ b/scripts/cron-civic-gate.js
+@@ -148,7 +148,7 @@ function callOpenRouter(model, system, user, maxTokens) {
+       hostname: 'openrouter.ai', path: '/api/v1/chat/completions', method: 'POST',
+       headers: {
+         'Content-Type': 'application/json',
+-        'Authorization': 'Bearer ' + process.env.OPENROUTER_API_KEY,
++        'Authorization': 'Bearer ' + require('../lib/orKey').keyFor('W7'),
+         'Content-Length': Buffer.byteLength(body)
+       }, timeout: 180000
+     }, res => {
+diff --git a/scripts/cron-civic-run.js b/scripts/cron-civic-run.js
+index b9f615efa..3105fd08b 100644
+--- a/scripts/cron-civic-run.js
++++ b/scripts/cron-civic-run.js
+@@ -945,7 +945,7 @@ function callOpenRouter(model, system, user) {
+       hostname: 'openrouter.ai', path: '/api/v1/chat/completions', method: 'POST',
+       headers: {
+         'Content-Type': 'application/json',
+-        'Authorization': 'Bearer ' + process.env.OPENROUTER_API_KEY,
++        'Authorization': 'Bearer ' + require('../lib/orKey').keyFor('W5'),
+         'Content-Length': Buffer.byteLength(body)
+       }, timeout: 180000
+     }, res => {
+@@ -1893,7 +1893,7 @@ async function runDirective() {
+     try {
+       let text, usage;
+       if (step.tools) {
+-        const r = await dw.openRouterToolLoop({
++        const r = await dw.openRouterToolLoop({ cls: 'W5',
+           model: step.model, system: persona, user, toolset: maraToolset(),
+           exec: maraToolExecutor({ cycle, record, promiseCtx, trial: TRIAL }, staged),
+           maxToolCalls: DIRECTIVE_TOOL_CALLS, maxTokens: DIRECTIVE_MAX_TOKENS, timeoutMs: DIRECTIVE_TIMEOUT_MS,
+@@ -4200,7 +4200,7 @@ async function runWorkerDatawake(duty, o) {
+       stage = { patrol: [] };   // a lever staged by a failed attempt never carries over
+       let got;
+       try {
+-        got = await dw.openRouterToolLoop({ model: active, system: w.system, user: w.user, toolset,
++        got = await dw.openRouterToolLoop({ cls: 'W5', model: active, system: w.system, user: w.user, toolset,
+           exec: workerWake.toolExecutor({ popid: office.popid, cycle, stage, normalizePatrol: normalizePatrolStrategy, records: w.records, dw }),
+           maxToolCalls: 6, timeoutMs: 180000, keepResults: true, answerLateToolCalls: 'No more reads this wake.', ...workerCallSettings(active) });
+       } catch (e) {
+@@ -4350,7 +4350,7 @@ async function runSeatDatawake(duty, o) {
+         ask: d.ask || require('./workerAsk').askExecutor({ line: seatWake.askerLine(w.office) }, cycle, say), doors });
+       let got;
+       try {
+-        got = await dw.openRouterToolLoop({ model: active, system: w.system, user: w.user, toolset, exec: ex.exec,
++        got = await dw.openRouterToolLoop({ cls: 'W5', model: active, system: w.system, user: w.user, toolset, exec: ex.exec,
+           maxToolCalls: seatWake.LOOP_CALLS, timeoutMs: 180000, keepResults: true, answerLateToolCalls: seatWake.LATE_CALL, ...workerCallSettings(active) });
+       } catch (e) {
+         say(office.agentDir + ' ' + active + ' attempt ' + attempt + ' call failed: ' + e.message);
+diff --git a/scripts/cron-desk-run.js b/scripts/cron-desk-run.js
+index 52352be22..e20208954 100644
+--- a/scripts/cron-desk-run.js
++++ b/scripts/cron-desk-run.js
+@@ -1768,7 +1768,7 @@ async function seatMorningPlan(asker, ask, model, maxTokens, cycle) {
+   const niaExec = (name, input) => name === 'undocked_history' ? require('./undockedHistory').readHistory(input, Number(cycle))
+     : name === 'citizen_lookup' ? W.toolCitizenLookup({ name: input && input.name })
+     : name === 'canon_recall' ? W.toolCanonRecall(input, Number(cycle)) : 'tool unavailable for Nia Rook';
+-  const r = await W.openRouterToolLoop({ model, system, user: ask + '\n\nReturn ONLY the JSON requested by packet.output.',
++  const r = await W.openRouterToolLoop({ cls: 'W3', model, system, user: ask + '\n\nReturn ONLY the JSON requested by packet.output.',
+     maxToolCalls: SEAT_MORNING_CALLS, maxTokens, timeoutMs: 180000, ...(seatReasoning() ? { body: { reasoning: { effort: seatReasoning() } } } : {}), toolset: nia ? [W.UNDOCKED_HISTORY_TOOL, W.OPENROUTER_TOOLS.find(t => t.function.name === 'citizen_lookup'), W.CANON_RECALL_TOOL]
+       : W.OPENROUTER_TOOLS.concat([W.CANON_RECALL_TOOL, require('./workerAsk').askWorkerTool()], ACTIVE_WAKE_PACKAGE && ACTIVE_WAKE_PACKAGE.seatDossier === true ? [W.DOSSIER_TOOL] : [], ACTIVE_WAKE_PACKAGE && ACTIVE_WAKE_PACKAGE.seatMemory === true ? W.MEMORY_TOOLS.filter(t => t.function.name === 'memory_recall') : []), exec: nia ? niaExec : exec, traceResults: true });
+   if (seatReasoning()) log('morning thinking ' + seatReasoning() + ': ' + (r.thinkingOut || 0) + ' reasoning tokens of ' + r.usageOut + ' out');
+@@ -2823,7 +2823,7 @@ async function runCanonResearch(cycle, desk, story, reporter, stem) {
+     'Return ONLY JSON: {"facts":[{"fact":"...","ref":"..."}]}';
+   let trace = [];
+   for (let attempt = 0; attempt < 2; attempt++) {
+-    const r = await openRouterToolLoop({ model: 'deepseek/deepseek-v4.1-flash-1017', system, user, maxToolCalls: 3, maxTokens: 900 });
++    const r = await openRouterToolLoop({ cls: 'W9', model: 'deepseek/deepseek-v4.1-flash-1017', system, user, maxToolCalls: 3, maxTokens: 900 });
+     trace = trace.concat(r.trace);
+     let parsed = null;
+     try {
+diff --git a/scripts/cron-desk-writer.js b/scripts/cron-desk-writer.js
+index 8da272bf5..95e2b717e 100644
+--- a/scripts/cron-desk-writer.js
++++ b/scripts/cron-desk-writer.js
+@@ -746,7 +746,7 @@ function callOpenRouterRaw(payloadObj, opts) {
+       headers: {
+         'Content-Type': 'application/json',
+         'Content-Length': Buffer.byteLength(payload),
+-        'Authorization': 'Bearer ' + process.env.OPENROUTER_API_KEY,
++        'Authorization': 'Bearer ' + require('../lib/orKey').keyFor(opts && opts.cls),   // infrastructure.21 Task 3: the class's key
+         'HTTP-Referer': 'https://godworld.local',
+         'X-Title': 'GodWorld headless desk-writer test'
+       }
+@@ -1241,7 +1241,7 @@ async function openRouterToolLoop(opts) {
+       ...(opts.body || {}),
+       ...(toolsOn ? { tools: toolset } : {}),
+       ...(toolsOn && opts.forceFirstTool && calls === 0 ? { tool_choice: 'required' } : {})
+-    }, { timeoutMs: opts.timeoutMs });
++    }, { timeoutMs: opts.timeoutMs, cls: opts.cls });   // opts.cls: the wake class billed (lib/orKey)
+     const choice = (j.choices && j.choices[0]) || {};
+     const msg = choice.message || {};
+     const u = j.usage || {};
+@@ -1284,7 +1284,7 @@ function callOpenRouter(system, userContent) {
+   return callOpenRouterRaw({
+     model: MODEL, max_tokens: MAX_TOKENS,
+     messages: [{ role: 'system', content: system }, { role: 'user', content: userContent }]
+-  }).then(j => {
++  }, { cls: 'W7' }).then(j => {   // its one caller is scoreDraft, a judge (infrastructure.21 Task 3)
+     const text = (j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content) || '';
+     const u = j.usage || {};
+     return { text, usageIn: u.prompt_tokens || 0, usageOut: u.completion_tokens || 0 };
+@@ -1795,7 +1795,7 @@ async function main() {
+       (CANON_RECALL && !RECALL_ONLY ? RECALL_KICKOFF : '') +
+       priorArcFinal + strictSourceFinal + ' Output ONLY the section.';
+     const abPop = TOOLS_AB && packetState && packetState.actor && /^POP-\d+$/.test(packetState.actor.id) ? packetState.actor.id : null;
+-    const r = await openRouterToolLoop({ model: MODEL, system, user: composeUser,
++    const r = await openRouterToolLoop({ cls: 'W4', model: MODEL, system, user: composeUser,
+       ...(SEAT_REASONING ? { body: { reasoning: { effort: SEAT_REASONING } } } : {}),
+       maxToolCalls: PACKET_ONLY && !TOOLS_AB ? WRITER_TOOLS : 6,
+       traceResults: TOOLS_AB || WRITER_TOOLS > 0,
+diff --git a/scripts/cron-rhea-gate.js b/scripts/cron-rhea-gate.js
+index f39c34403..cf6a8bf0b 100644
+--- a/scripts/cron-rhea-gate.js
++++ b/scripts/cron-rhea-gate.js
+@@ -277,7 +277,7 @@ function callOpenRouter(model, system, user, timeoutMs) {
+       headers: {
+         'Content-Type': 'application/json',
+         'Content-Length': Buffer.byteLength(payload),
+-        'Authorization': 'Bearer ' + process.env.OPENROUTER_API_KEY,
++        'Authorization': 'Bearer ' + require('../lib/orKey').keyFor('W7'),
+         'HTTP-Referer': 'https://godworld.local',
+         'X-Title': 'GodWorld headless rhea gate'
+       }
+diff --git a/scripts/cron-saturday-run.js b/scripts/cron-saturday-run.js
+index 043f07622..548275c39 100644
+--- a/scripts/cron-saturday-run.js
++++ b/scripts/cron-saturday-run.js
+@@ -1065,7 +1065,7 @@ async function orChat(model, system, user, maxTokens) {
+   const r = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+     method: 'POST',
+     signal: AbortSignal.timeout(180000),   // a stalled socket fails the call; it never hangs the Saturday run (agy p122 F5)
+-    headers: { Authorization: 'Bearer ' + process.env.OPENROUTER_API_KEY, 'Content-Type': 'application/json', 'HTTP-Referer': 'https://godworld.local' },
++    headers: { Authorization: 'Bearer ' + require('../lib/orKey').keyFor('W7'), 'Content-Type': 'application/json', 'HTTP-Referer': 'https://godworld.local' },
+     body: JSON.stringify({ model, max_tokens: maxTokens, temperature: 0.2,
+       response_format: { type: 'json_object' },   // flash drifts into prose without this (c102 seat proof)
+       messages: [{ role: 'system', content: system }, { role: 'user', content: user }] })
+@@ -1094,7 +1094,7 @@ async function anthropicChat(model, system, user, maxTokens) {
+     client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
+   } else {
+     if (!process.env.OPENROUTER_API_KEY) throw new Error('OPENROUTER_API_KEY missing');
+-    client = new Anthropic({ apiKey: process.env.OPENROUTER_API_KEY, baseURL: 'https://openrouter.ai/api' });
++    client = new Anthropic({ apiKey: require('../lib/orKey').keyFor('W8'), baseURL: 'https://openrouter.ai/api' });
+   }
+   const msg = await client.messages.create({ model: anthropicSlug(model), max_tokens: maxTokens, system,
+     messages: [{ role: 'user', content: user }] });
+diff --git a/scripts/cron-work-wake.js b/scripts/cron-work-wake.js
+index e17b45892..1fac7bd29 100644
+--- a/scripts/cron-work-wake.js
++++ b/scripts/cron-work-wake.js
+@@ -442,7 +442,7 @@ const REFLECT_TOKENS = 800;
+ async function generateVoice(model, system, user) {
+   const r = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+     method: 'POST',
+-    headers: { Authorization: 'Bearer ' + process.env.OPENROUTER_API_KEY, 'Content-Type': 'application/json', 'HTTP-Referer': 'https://godworld.local' },
++    headers: { Authorization: 'Bearer ' + require('../lib/orKey').keyFor('W6'), 'Content-Type': 'application/json', 'HTTP-Referer': 'https://godworld.local' },
+     // builder 2026-10-12: newer DeepSeek runs with its hidden reasoning off (it ate the 260-token budget)
+     // builder 2026-12-04: "widen the cap on the reflections, allow them to get their message out" — 340 cut live
+     // reflections mid-sentence (gap log G-EC98); the prompt sets no length, so the cap is room, not a target.
+diff --git a/scripts/discord-reflection.js b/scripts/discord-reflection.js
+index 655f54ce7..57831d371 100644
+--- a/scripts/discord-reflection.js
++++ b/scripts/discord-reflection.js
+@@ -245,7 +245,7 @@ async function callClaude(systemPrompt, userPrompt) {
+     claude = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
+   } else {
+     if (!process.env.OPENROUTER_API_KEY) throw new Error('OPENROUTER_API_KEY not set');
+-    claude = new Anthropic({ apiKey: process.env.OPENROUTER_API_KEY, baseURL: 'https://openrouter.ai/api' });
++    claude = new Anthropic({ apiKey: require('../lib/orKey').keyFor('W8'), baseURL: 'https://openrouter.ai/api' });
+   }
+ 
+   // Two-phase (S252 flaw fix). The single agentic loop returned EMPTY: she
+diff --git a/scripts/draftContentRows.js b/scripts/draftContentRows.js
+index 6db92cb48..28588c0da 100644
+--- a/scripts/draftContentRows.js
++++ b/scripts/draftContentRows.js
+@@ -332,7 +332,7 @@ async function draftOpenRouter(facts, ledgerProfile) {
+ 
+   const r = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+     method: 'POST',
+-    headers: { Authorization: 'Bearer ' + process.env.OPENROUTER_API_KEY, 'Content-Type': 'application/json' },
++    headers: { Authorization: 'Bearer ' + require('../lib/orKey').keyFor('W9'), 'Content-Type': 'application/json' },
+     body: JSON.stringify({ model: MODEL, messages: [{ role: 'user', content: prompt }], temperature: 0.7 })
+   });
+   if (!r.ok) throw new Error('openrouter ' + r.status + ' ' + (await r.text()).slice(0, 200));
+diff --git a/scripts/gridiron.js b/scripts/gridiron.js
+index 6f9c2fa5f..d32e70cda 100644
+--- a/scripts/gridiron.js
++++ b/scripts/gridiron.js
+@@ -270,7 +270,7 @@ async function ask({ question, asker, cycle, date, officeId: forced, dryRun }) {
+   const base = W.toolExecutor({ popid: who.popid, cycle: Number(cycle), stage: { patrol: [] }, records: w.records, dw });
+   const toolReads = [];
+   const exec = async (name, input) => { const out = await base(name, input); toolReads.push({ name, input, out: String(out || '') }); return out; };
+-  const res = await dw.openRouterToolLoop({ model: MODEL, system: w.system, user: w.user, toolset, exec,
++  const res = await dw.openRouterToolLoop({ cls: 'W9', model: MODEL, system: w.system, user: w.user, toolset, exec,
+     maxToolCalls: 6, timeoutMs: 150000, answerLateToolCalls: 'No more reads for this question. Answer now, in words, from what you have read.', maxTokens: REASON ? 6000 : 2400, body: REASON ? { reasoning: { effort: 'medium' } } : { reasoning: { enabled: false } } });
+   const name = String((w.system.match(/^You are ([^,.]+)/) || [])[1] || '').trim();
+   const text = String(res.text || '').trim();
+diff --git a/scripts/mags-discord-bot.js b/scripts/mags-discord-bot.js
+index ce392eb42..6a55a5fd3 100644
+--- a/scripts/mags-discord-bot.js
++++ b/scripts/mags-discord-bot.js
+@@ -114,7 +114,7 @@ const BOT_MODEL = (process.env.MAGS_BOT_MODEL || '').trim() || (BOT_PROVIDER ===
+   : 'anthropic/claude-sonnet-5.5');
+ const claude = BOT_PROVIDER === 'anthropic'
+   ? new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY })
+-  : new Anthropic({ apiKey: process.env.OPENROUTER_API_KEY, baseURL: 'https://openrouter.ai/api' });
++  : new Anthropic({ apiKey: require('../lib/orKey').keyFor('W8'), baseURL: 'https://openrouter.ai/api' });
+ 
+ // What each model accepts (read 2026-11-05 against the direct API): Sonnet 5.5 returns 400 on
+ // thinking "disabled" (its no-thinking setting is "between_tools") and on a forced tool_choice; Haiku 5.5
+diff --git a/scripts/modelFitRun.js b/scripts/modelFitRun.js
+index 0491c1c5c..69f9882cf 100644
+--- a/scripts/modelFitRun.js
++++ b/scripts/modelFitRun.js
+@@ -108,7 +108,7 @@ async function complete(system, user, maxTok) {
+     // spent 3.8k of a 4.2k max on reasoning and truncated the narration (2026-10-01 run).
+     reasoning: REASONING === 'on' ? { enabled: true, max_tokens: THINK_BUDGET } : { enabled: false } };
+   const j = await postJson('openrouter.ai', '/api/v1/chat/completions',
+-    { Authorization: 'Bearer ' + process.env.OPENROUTER_API_KEY }, body, 240000);
++    { Authorization: 'Bearer ' + require('../lib/orKey').keyFor('TEST') }, body, 240000);
+   if (j.error) {
+     const raw = j.error.metadata && j.error.metadata.raw;
+     throw new Error(MODEL + ': ' + [j.error.message, j.error.code && 'HTTP ' + j.error.code,
+diff --git a/scripts/moltbook-heartbeat.js b/scripts/moltbook-heartbeat.js
+index 1aeab2528..da4c60192 100644
+--- a/scripts/moltbook-heartbeat.js
++++ b/scripts/moltbook-heartbeat.js
+@@ -336,7 +336,7 @@ function callOpenRouterRaw(payloadObj) {
+       headers: {
+         'Content-Type': 'application/json',
+         'Content-Length': Buffer.byteLength(payload),
+-        'Authorization': 'Bearer ' + process.env.OPENROUTER_API_KEY,
++        'Authorization': 'Bearer ' + require('../lib/orKey').keyFor('W9'),
+         'HTTP-Referer': 'https://godworld.local',
+         'X-Title': 'GodWorld moltbook heartbeat'
+       }
+diff --git a/scripts/orBatch.js b/scripts/orBatch.js
+index 63ef65140..526997561 100644
+--- a/scripts/orBatch.js
++++ b/scripts/orBatch.js
+@@ -35,7 +35,7 @@ const REGISTRY = path.join(ROOT, 'output', 'or-batches.jsonl');
+ // Lazy on purpose: the civic cron requires this module, and a require-time
+ // process.exit on a missing key would kill the whole stage machine.
+ function apiKey() {
+-  const k = process.env.OPENROUTER_API_KEY;
++  const k = require('../lib/orKey').keyFor('W5');   // infrastructure.21 Task 3: the civic run is this module's one caller
+   if (!k) throw new Error('OPENROUTER_API_KEY not set');
+   return k;
+ }
+diff --git a/scripts/photoQA.js b/scripts/photoQA.js
+index d940e9072..5070c1667 100644
+--- a/scripts/photoQA.js
++++ b/scripts/photoQA.js
+@@ -69,7 +69,7 @@ function makeQaClient() {
+     return new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
+   }
+   if (!process.env.OPENROUTER_API_KEY) throw new Error('OPENROUTER_API_KEY not set');
+-  return new Anthropic({ apiKey: process.env.OPENROUTER_API_KEY, baseURL: 'https://openrouter.ai/api' });
++  return new Anthropic({ apiKey: require('../lib/orKey').keyFor('W7'), baseURL: 'https://openrouter.ai/api' });
+ }
+ 
+ // ---------------------------------------------------------------------------
+diff --git a/scripts/rheaTwoPass.js b/scripts/rheaTwoPass.js
+index 3b77ed4f1..cb5c8b837 100755
+--- a/scripts/rheaTwoPass.js
++++ b/scripts/rheaTwoPass.js
+@@ -344,7 +344,7 @@ function makeClient() {
+     return new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
+   }
+   if (!process.env.OPENROUTER_API_KEY) throw new Error('OPENROUTER_API_KEY not set in env');
+-  return new Anthropic({ apiKey: process.env.OPENROUTER_API_KEY, baseURL: 'https://openrouter.ai/api' });
++  return new Anthropic({ apiKey: require('../lib/orKey').keyFor('W7'), baseURL: 'https://openrouter.ai/api' });
+ }
+ 
+ // OpenRouter returns the real dollar cost of every call in usage.cost. Rhea had
+diff --git a/scripts/runEngineAgent.js b/scripts/runEngineAgent.js
+index 0ff1be6fc..4973b7e56 100644
+--- a/scripts/runEngineAgent.js
++++ b/scripts/runEngineAgent.js
+@@ -270,7 +270,7 @@ if (DRY) {
+ const Anthropic = require('@anthropic-ai/sdk');
+ const client = PROVIDER === 'anthropic'
+   ? new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY })
+-  : new Anthropic({ apiKey: process.env.OPENROUTER_API_KEY, baseURL: 'https://openrouter.ai/api' });
++  : new Anthropic({ apiKey: require('../lib/orKey').keyFor('W9'), baseURL: 'https://openrouter.ai/api' });
+ 
+ (async () => {
+   const messages = [{ role: 'user', content: kickoff }];
+diff --git a/scripts/undockedEpisode.js b/scripts/undockedEpisode.js
+index b93c961e3..7017820ea 100644
+--- a/scripts/undockedEpisode.js
++++ b/scripts/undockedEpisode.js
+@@ -67,11 +67,13 @@ function parseArgs(argv) {
+   return a;
+ }
+ 
+-function loadKey() {
++// infrastructure.21 Task 3: name = the env line to read; the episode's own class key (W9) first, the shared key after
++function loadKey(name) {
++  name = name || 'OPENROUTER_API_KEY';
+   for (const envPath of ['/root/.config/godworld/.env', path.join(ROOT, '.env')]) {
+     try {
+       for (const line of fs.readFileSync(envPath, 'utf8').split('\n')) {
+-        if (line.startsWith('OPENROUTER_API_KEY=')) {
++        if (line.startsWith(name + '=')) {
+           return line.split('=').slice(1).join('=').trim().replace(/^["']|["']$/g, '');
+         }
+       }
+@@ -207,7 +209,7 @@ async function main() {
+   const startedAt = new Date();
+   const child = spawn('/root/.bun/bin/bun', ['run', 'src/commander.ts',
+     '--model', a.model, '--session', a.session, '--benchmark', mission],
+-    { cwd: COMMANDER, env: { ...process.env, OPENROUTER_API_KEY: loadKey() } });
++    { cwd: COMMANDER, env: { ...process.env, OPENROUTER_API_KEY: loadKey('OPENROUTER_KEY_' + require('../lib/orKey').classOf('W9')) || loadKey() } });
+ 
+   const out = fs.createWriteStream(logPath);
+   child.stdout.pipe(out);
+diff --git a/scripts/workerAsk.js b/scripts/workerAsk.js
+index 2cfaca4ff..56968c6ce 100644
+--- a/scripts/workerAsk.js
++++ b/scripts/workerAsk.js
+@@ -75,7 +75,7 @@ async function askWorker({ officeId, question, asker, cycle, date }) {
+   const toolset = W.toolsFor(officeId, { records: w.records }).filter((t) => !/_set$/.test(t.function.name));   // no lever on a press question
+   const model = who.model || 'deepseek/deepseek-v4.1-flash-1017';
+   const off = /^deepseek\/deepseek-v4/.test(model);   // cron-civic-run.js workerCallSettings
+-  const r = await dw.openRouterToolLoop({ model, system: w.system, user: w.user, toolset,
++  const r = await dw.openRouterToolLoop({ cls: 'W6', model, system: w.system, user: w.user, toolset,
+     exec: W.toolExecutor({ popid: who.popid, cycle: Number(cycle), stage: { patrol: [] }, records: w.records, dw }),
+     maxToolCalls: 4, timeoutMs: 150000, answerLateToolCalls: 'No more reads for this question.',
+     maxTokens: off ? 2400 : 6000, body: off ? { reasoning: { enabled: false } } : {} });

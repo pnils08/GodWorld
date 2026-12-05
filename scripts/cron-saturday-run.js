@@ -1096,9 +1096,17 @@ async function anthropicChat(model, system, user, maxTokens) {
     if (!process.env.OPENROUTER_API_KEY) throw new Error('OPENROUTER_API_KEY missing');
     client = require('../lib/orKey').tagClient(new Anthropic({ apiKey: require('../lib/orKey').keyFor('W8'), baseURL: 'https://openrouter.ai/api' }), 'W8');
   }
-  const msg = await client.messages.create({ model: anthropicSlug(model), max_tokens: maxTokens, system,
-    messages: [{ role: 'user', content: user }] });
-  return msg.content.filter(b => b.type === 'text').map(b => b.text).join('\n').trim();
+  // infrastructure.21 (2026-12-04): a reply cut at the cap published silently (only a word count was logged).
+  // Log why it stopped and the tokens; a cut reply is asked once more with twice the room, then throws by name.
+  for (let cap = maxTokens, tries = 0; ; cap *= 2, tries++) {
+    const msg = await client.messages.create({ model: anthropicSlug(model), max_tokens: cap, system,
+      messages: [{ role: 'user', content: user }] });
+    const u = msg.usage || {};
+    console.log('  [narrator] ' + anthropicSlug(model) + ' via ' + NARRATOR_PROVIDER + ': stop ' + msg.stop_reason +
+      ', ' + (u.input_tokens || '?') + ' in / ' + (u.output_tokens || '?') + ' out (cap ' + cap + ')');
+    if (msg.stop_reason !== 'max_tokens') return msg.content.filter(b => b.type === 'text').map(b => b.text).join('\n').trim();
+    if (tries >= 1) throw new Error('narrator reply cut at max_tokens twice (cap ' + cap + ') — not publishing a clipped Pulse');
+  }
 }
 
 async function loadLedgerProfiles() {

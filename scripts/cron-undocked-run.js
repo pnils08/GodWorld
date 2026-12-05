@@ -50,6 +50,7 @@ const ROOT = path.resolve(__dirname, '..');
 const SHOW = path.join(ROOT, 'output', 'spacemolt-show');
 const LOCK = path.join(SHOW, '.orchestrator.lock');
 const PAGED = path.join(SHOW, 'paged.json'); // pipeline.95 — episode -> page customId, one receipt per night written
+const NIGHT_RECEIPT = require('./undockedHealthcheck').NIGHT_RECEIPT; // pipeline.125 — tonight's flights, for the canary
 
 function log(msg) {
   console.log('[undocked-run ' + new Date().toISOString() + '] ' + msg);
@@ -410,6 +411,13 @@ async function main() {
   }
   fs.writeFileSync(LOCK, String(process.pid));
   process.on('exit', () => { try { fs.unlinkSync(LOCK); } catch (_) {} });
+
+  // pipeline.125 (agy built-diff F3): tonight's receipt for the 21:47 canary — when this run started and how many
+  // flights it means to land, so a night that lands 1 of 2 reads unhealthy. A failed write never stops the flight;
+  // the canary then checks recency only, as before.
+  try {
+    writeReceipts(NIGHT_RECEIPT, { startedAt: new Date().toISOString(), expected: pilotsN, cycle, target });
+  } catch (e) { log('night receipt not written (the canary checks recency only): ' + (e && e.message || e)); }
 
   // 2b. points settle (research.31) — an arrival unlock lands ~2 min after the
   // jump that earned it, often after last night's adapter ran. Re-read the

@@ -63,6 +63,7 @@ pointers:
 
 ## Changelog
 
+- 2026-12-04 (engine-sheet) — F10 pulled IN (es): Nia's history tool has no points and Rhea's gate reads it (`cron-rhea-gate.js:459-461`), so a board on game points is not reportable or checkable without it — `undockedHistory.js:37-46` adds PointsDelta, in C5. Nia's coverage itself opened as pipeline.127 (builder).
 - 2026-12-04 (engine-sheet) — agy's build-plan read: 7 of 7 real, folded (build plan §agy review folded). Builder: "Approve the fix" — sold-the-haul on trading credits only, belt line reworded to "the night paid", held-when-selling retired. Next: build C1 (dials), then C2, C3, C4, C5; E1 to the sandbox when it is free.
 - 2026-12-04 (engine-sheet) — Builder: "Approve the set" — the pilot life lines (four new, three kept on conditions, four neutral, one retired; texts in the build plan §Switches). Board preview on game points shown; the back-score go waits on C5's dry diff.
 - 2026-12-04 (engine-sheet) — Build plan (Opus Plan agent, advisor points folded): 5 node cuts, 1 engine cut, 3 switches; F-scope 14 IN / 12 OUT; no builder question, two touchpoints (pilot-line texts + ECL write; back-score dry diff). agy review out.

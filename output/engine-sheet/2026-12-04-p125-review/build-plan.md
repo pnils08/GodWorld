@@ -54,7 +54,7 @@ Rule: a fault is IN only if a ruling cannot land without it. Copy the rulings ma
 | F7 standings.json vs engine board row sets | OUT → gap log | pre-existing; the new tiebreak is made identical in both readers |
 | F8 weekly digest W1 crash | OUT | pipeline.121 fix proves at Sat 12-05 08:15 |
 | F9 "earned" said of partial progress | IN — R4 | closes as nights move to the game basis (`undockedShowRecord.js:124-127` takes `earned`); verified, no new code |
-| F10 `undocked_history` has no points (Nia + Rhea) | OUT → new row on his word | not needed to switch the board |
+| F10 `undocked_history` has no points (Nia + Rhea) | IN — R4 (es 2026-12-04) | a game-points board Nia cannot recall and Rhea cannot check is not absorbed; C5 adds PointsDelta to `undockedHistory.js:37-46` |
 | F11 August manifest fallback | OUT → gap log | — |
 | F12 a returning pilot's brief is from their first draw | OUT → gap log | chance of ≥1 past pilot rises to ≈21% at cast 6 (1 − Π(959−i)/(997−i), i=0..5); the C4 brief marker is where a later fix would go |
 | F13 window change without a brief bump | IN — R3 | the window becomes a dial |

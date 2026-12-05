@@ -105,6 +105,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 
 | # | Item | State | Terminal | Pointer |
 |---|------|-------|----------|---------|
+| pipeline.127 | Nia covers UNDOCKED whole: the pilot's log as record (builder 12-04), 14 nights vs her pieces. Read the Sat 2026-12-05 digest first | ready | engine-sheet | [[../plans/2026-12-04-nia-covers-undocked-whole]] |
 | pipeline.126 | Stat seats get the morning research step: Selena, Marbury, Tanya, Simon get seat files (builder 12-04). Plan not written | ready | research-build | [[../plans/2026-12-03-model-map]] |
 | pipeline.119 | Wake 1 on Haiku for Mason, Celeste, Noah (11-28, his word). Waits on his read of the Mason and Celeste test pieces; Jax and Noah's scratch day open | ready | research-build | [[../plans/2026-11-28-wake-1-model-test]] |
 | engine.367 | Who joins a congregation (builder 11-24): joining is a flat 8% on a drawn faith line; no dial says who has faith. Design the dial first | ready | engine-sheet | `docs/plans/2026-11-21-a-moment-has-a-place.md` changelog 11-24 |

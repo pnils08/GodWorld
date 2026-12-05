@@ -28,7 +28,7 @@ pointers:
 | 2 | G-EC-p125e — a returning pilot is briefed fresh. Changed from N4 (marker carries facts): `ensureBrief` builds the brief in memory and rewrites the file only when it differs, so no brief text changes (pilot briefs are hands-off) and age / employer-name drift is caught too | es | in progress |
 | 3 | G-EC-p125c — the board counts only aired rows (TargetCycle <= World_Config cycleCount), the engine's rule (`undockedStandings.js` `compute`). The gap entry understated it: the led-weeks replay also counts unaired cycles (live 12-05: CyclesLed sums to 16 over 16 TargetCycles incl. unaired 119; Kimball-Ostrow streak 3 includes C119). Ruled 12-05: aired board + this week so far beside it (sidecar fields per pilot: unaired nights / points / credits), read by the Nia slice, the show record and the Saturday audit (`undockedGroundTruth`, `undockedBoardCandidates`) | es | built, offline-proven (repro3 all pass on the live feed at C118; parity C110/114/117/118/119); agy folded; live read after the 20:30 run |
 | 4 | G-EC-p125b — a pilot's handoff saves before the runner cuts the night (`undockedEpisode.js` SIGINT → SIGKILL window) | es | not started |
-| 5 | G-EC-p125f — a fire that lands mid-run does not orphan that run's nights (`cron-undocked-run.js` cycle read once) | es | not started |
+| 5 | G-EC-p125f — a fire that lands mid-run does not orphan that run's nights (`cron-undocked-run.js` cycle read once). Opus agent, worktree branch `worktree-agent-ae2a008a64bd99acb` (`a0f19c169`, `0f8cf6964` on base `dd73df960` = Tasks 1–3): `gateAndPush` re-reads cycleCount once per pilot before the gate and pushes at max(start target, read + 1); flown Cycle unchanged everywhere else. Repro `output/engine-sheet/2026-12-05-p129/task5/repro.{js,out}` (fire between pilots: old orphans pilot 2, new airs it at c120, no duplicate row). Residual: a re-read inside the fire (Phase 2 tab read → Phase 10 counter write) still misses — recorded, left (builder) | es | built in worktree; review + merge with Task 4 |
 | 6 | One agy review of the diffs; merge outside 20:15–21:45 and outside Nia's packet → gate window | es | not started |
 
 ## Acceptance
@@ -40,6 +40,7 @@ pointers:
 
 - 2026-12-05 — Mid-week board: "Aired + week so far" (the board ranks aired weeks only, one leader everywhere; each pilot carries the week's unaired points beside it).
 - 2026-12-05 — The board's Sunday lag (agy F3): "Recount after the fire" (pipeline.130).
+- 2026-12-05 — Task 5, a night that airs late (fire landed mid-run): counts in the week it airs for bets ("Yes, it's that week's"); keeps the week it was flown on its record ("Week it was flown"); the rest of the night: "Which ever fits a 'reality game show' … lottery chosen citizens to compete in a space exploration reality show" → the week's cast finishes the night (the episode was cast and begun under that lineup; today's behaviour, no change); the in-fire residual: "I'll go with what you recommended" → recorded, left (fires run by day; bites only on a fire during 20:30–~21:22).
 - 2026-12-05 — A night with no readable cast (tab unreadable after retries, or no cast drawn for the target): "No flight, flagged".
 
 ## Reviews reconciled

@@ -136,4 +136,5 @@ Weekday correction: the Timberline-mast night (archive `…11-30T02-30-22`) is *
 
 ## Changelog
 
+- 2026-12-06 (engine-sheet, S815) — Builder rulings: Q1+Q2 "Whole log, long ones trimmed" (the whole night in written order; over ~1,500 chars keeps first and last entries; past nights read whole from the change on; written pages stay as written); Q3 "Battles only, with outcome" (a customs stop said as one; sensor sweeps are not fights). Tasks 1–3 unblocked.
 - 2026-12-05 (engine-sheet) — Created from G-EC103 and a read of the 106 nights on disk: 21 of 56 logs cut at 300; 10 nights read their first entry as the last; 5 of 7 "fight" nights are sensor sweeps; `deriveCombat` never counts a kill. Five tasks; Q1–Q3 for the builder.

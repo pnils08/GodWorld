@@ -127,4 +127,5 @@ All for the builder. Each has a recommended answer; the build takes the recommen
 
 ## Changelog
 
+- 2026-12-06 (engine-sheet, S815) — Builder rulings: covered = any article on the ledger; the slice says 'not yet covered' after one Saturday close ("Say it; any article counts"); seats: "Carmen + Maria Keen" (the civic ledger seat and the neighborhood seat). Remaining plan questions take the plan's recommendations unless he says otherwise.
 - 2026-12-05 (engine-sheet, opus agent) — Created. Trace: INIT-011/012/015 were in the civic seats' slices every week and not picked. Ledger 0 = attach needs the full name. engine.20d not the cause. Tasks 1–5; Q1–Q7 to the builder.

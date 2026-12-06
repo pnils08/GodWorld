@@ -367,3 +367,9 @@ Scratch scripts (not project files) are in `/tmp/claude-0/-root-GodWorld/9e51276
 - `outsim.js`: outbreak trajectories.
 - `hl.js`: death odds.
 - `lhl2.js`, `lhl3.js`: layoff and health counts from LifeHistory_Log.
+
+## Builder rulings (2026-12-06)
+
+- Illness outbreak: "Flu every winter + rare epidemic" — a seasonal flu each winter and the epidemic as the rare big one; deaths through the hospital path like any illness.
+- Citywide bad stretch: "3: bad luck stacking" — no new dice; a citywide bad stretch is what the city calls it when the engine's own bad luck lines up; the dead shock alarm (employment < 0.85 under a 0.85 floor) gets fixed. (Shapes: `cat-layer-shapes.md`.)
+- Still open: budget squeeze — which employers count as public (no column marks it) and the size.

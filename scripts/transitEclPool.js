@@ -31,8 +31,8 @@ const CREW_TITLES = ['BART Train Conductor', 'BART Train Operator', 'BART Rail D
 
 // engine.350 Task 7: an occupation row is written only under the dial its line moves and which way
 // (generateCitizensEvents.js GRADED_ONLY_KIND_). The sign of each commute line is read in one place,
-// scripts/occupationDialTags.js, the list the live tab's Tags cells are written from. The crew rows
-// below are on no sheet (the builder's title ruling) and carry no sign yet: unsigned they would not be written.
+// scripts/occupationDialTags.js, the list the live tab's Tags cells are written from. The crew rows read their
+// signs from the same list (builder 2026-12-06: seven marks approved; the lunchbox line reworded to carry one).
 const SIGN_BY_TEXT = {};
 require('./occupationDialTags').SIGNS.forEach(function (s) { SIGN_BY_TEXT[s[1]] = s[2]; });
 
@@ -44,7 +44,8 @@ function commute(texts) {
 }
 function crew(title, texts) {
   return texts.map(function (t) {
-    return { Kind: 'line', PoolKey: CREW, Slot: '', Text: t, Weight: '1', Conditions: 'occupation=' + title, Tags: 'source:occupation,transit:crew', Grain: 'citizen', Active: 'yes' };
+    const sign = SIGN_BY_TEXT[t] ? ',dial:' + SIGN_BY_TEXT[t] : '';
+    return { Kind: 'line', PoolKey: CREW, Slot: '', Text: t, Weight: '1', Conditions: 'occupation=' + title, Tags: 'source:occupation,transit:crew' + sign, Grain: 'citizen', Active: 'yes' };
   });
 }
 
@@ -67,7 +68,7 @@ const ROWS = [].concat(
   ]),
   crew('BART Train Conductor', [
     'made the same calm announcement six times on a run that would not stay on schedule',
-    'walked the cars at the end of the line and found a lost lunchbox with a name on it'
+    'walked the cars at the end of the line and found a lost lunchbox with a name on it and set it aside for its owner'
   ]),
   crew('BART Train Operator', [
     'brought the first train of the morning out of the yard right on the minute',

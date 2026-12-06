@@ -128,6 +128,15 @@ const SIGNS = [
   ['occupation.transit', 'shared a rideshare with two strangers from the same stalled platform', 'sociability:up'],
   ['occupation.transit', 'walked the last stretch to work after the train held between stations', 'drive:up'],
   ['occupation.transit', 'learned the name of the regular who always stands by the same pillar, waiting out the same delay', 'sociability:up'],
+  // engine.290 (builder 2026-12-06): the BART crew's own week — seven marks as drafted, the lunchbox line reworded
+  ['occupation.bartCrew', 'made the same calm announcement six times on a run that would not stay on schedule', 'composure:up'],
+  ['occupation.bartCrew', 'walked the cars at the end of the line and found a lost lunchbox with a name on it and set it aside for its owner', 'warmth:up'],
+  ['occupation.bartCrew', 'brought the first train of the morning out of the yard right on the minute', 'drive:up'],
+  ['occupation.bartCrew', 'held the train at the platform an extra beat so a running commuter could make it', 'warmth:up'],
+  ['occupation.bartCrew', 'spent the rush rerouting trains around a signal fault before most riders noticed', 'drive:up'],
+  ['occupation.bartCrew', 'watched the whole line on one board and kept it moving through the evening crush', 'drive:up'],
+  ['occupation.bartCrew', 'worked the overnight window on a stretch of track the morning trains would run on in hours', 'drive:up'],
+  ['occupation.bartCrew', 'traced a switch fault down to one worn part and had it replaced before the first train', 'drive:up'],
   // not a line about the citizen ("<name> the bartender wiping down counters …"): no sign, not written
   ['civic.rockridge', 'the bartender wiping down counters while discussing the stalled train delays with a regular', null]
 ];

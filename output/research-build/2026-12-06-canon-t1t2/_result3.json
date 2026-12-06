@@ -1,0 +1,112 @@
+{
+ "chunk": 3,
+ "citizens": 26,
+ "withIdentityConflict": 5,
+ "identityConflicts": [
+  {
+   "popid": "POP-00011",
+   "name": "Carmen Delaine",
+   "tier": 1,
+   "kind": "children",
+   "canon": "Carmen Delaine has five children.",
+   "cycle": 108,
+   "title": "Cycle Pulse Lore 108 (Full)",
+   "row": "NumChildren 3 (childrenNames empty)",
+   "class": "children-count-differs"
+  },
+  {
+   "popid": "POP-00019",
+   "name": "Isley Kelley",
+   "tier": 1,
+   "kind": "age",
+   "canon": "Isley Kelley, a 37-year-old shortstop, is playing in his final season with the Oakland A's.",
+   "cycle": 84,
+   "title": "Cycle Pulse Edition 84 (Part 2)",
+   "row": "BirthYear 2008, ageAt2042 34 (expected about 34.6 at C84 -> 37 is ~3 off; same set's C83 says 34, C99 says 34, C110 says 33 and fit)",
+   "class": "age-off"
+  },
+  {
+   "popid": "POP-00528",
+   "name": "Deacon Seymour",
+   "tier": 2,
+   "kind": "origin",
+   "canon": "Deacon Seymour was born in 1997 in Biloxi, Mississippi.",
+   "cycle": 100,
+   "title": "Cycle Pulse Edition 100 (Full)",
+   "row": "OrginCity Oakland (BirthYear 1996, age fits within 1)",
+   "class": "origin-differs"
+  },
+  {
+   "popid": "POP-00636",
+   "name": "Luis Navarro",
+   "tier": 2,
+   "kind": "origin",
+   "canon": "Luis Navarro was born in Guadalajara, Mexico.",
+   "cycle": null,
+   "title": "Luis Navarro — Bay Tribune International Desk (also Bay_Tribune_Oakland_Media_Canon profile: 'born in Guadalajara, Mexico, began his career covering local politics...')",
+   "row": "OrginCity Oakland; bio 'Grew up in Fruitvale'",
+   "class": "origin-differs"
+  },
+  {
+   "popid": "POP-00754",
+   "name": "Ophelia Brenner",
+   "tier": 2,
+   "kind": "title",
+   "canon": "POP-00754 | Ophelia Brenner | Dr., Foothill Baptist Tabernacle",
+   "cycle": 100,
+   "title": "c100_notebooklm_corliss_faith (names index)",
+   "row": "RoleType 'Senior Pastor / Faith Leader' (no Dr.)",
+   "class": "title-absent-from-row"
+  }
+ ],
+ "unexplainable": [
+  {
+   "popid": "POP-00789",
+   "name": "Elias Varek",
+   "what": "C102 canon says Varek himself 'previously worked as a longshoreman and as a nurse's aide' while the same edition and the row bio give those as his father's and mother's jobs; reads as a garbled extraction that attributes parents' jobs to him (while he is a 38-year-old billionaire founder).",
+   "evidence": [
+    "(C102, Cycle Pulse Edition 102) Elias Varek previously worked as a longshoreman and as a nurse's aide before founding Civis Systems.",
+    "(C102 continuity note) Elias Varek (POP-00789) is a 38-year-old billionaire ($10B net worth) born in Oakland to a Port dockworker father and nurse's aide mother."
+   ]
+  },
+  {
+   "popid": "POP-00019",
+   "name": "Isley Kelley",
+   "what": "Published age jumps 34 (Edition 83) to 37 (Edition 84), one cycle apart, and 'final season / free agent after this season' is stated at C83, C84, C99 and C100; the C84 age is the outlier against the row and his other articles.",
+   "evidence": [
+    "(C83) Isley Kelley is a 34-year-old shortstop for the Oakland A's and is a free agent after this season.",
+    "(C84) Isley Kelley, a 37-year-old shortstop, is playing in his final season with the Oakland A's.",
+    "(C99) Isley Kelley is a 34-year-old shortstop ... and a free agent after the current season."
+   ]
+  }
+ ],
+ "unexplainedStoryState": [
+  {
+   "popid": "POP-00036",
+   "name": "Marcus Osei",
+   "canon": "Marcus Osei (Deputy Mayor, former)  [Names Index, Edition 91]; Okoro listed as Deputy Mayor over Community Development + Economic Development + Stabilization Fund (C99)",
+   "cycle": 91,
+   "row": "RoleType 'Deputy Mayor (Econ Dev)', Active; bio says absent for weeks with serious health condition; canon C107 says he recovered from the hospitalization"
+  },
+  {
+   "popid": "POP-00768",
+   "name": "Eleanor Bishop",
+   "canon": "Eleanor Bishop is the current leader of Lakeshore Unitarian Universalist Fellowship.",
+   "cycle": 111,
+   "row": "CareerStage 'retired', RoleType Senior Pastor"
+  },
+  {
+   "popid": "POP-00759",
+   "name": "Naomi Sterling",
+   "canon": "Naomi Sterling, senior pastor in Rockridge, caught herself this cycle narrating the day...",
+   "cycle": 113,
+   "row": "CareerStage 'retired', RoleType Senior Pastor"
+  }
+ ],
+ "classCounts": {
+  "children-count-differs": 1,
+  "age-off": 1,
+  "origin-differs": 2,
+  "title-absent-from-row": 1
+ }
+}

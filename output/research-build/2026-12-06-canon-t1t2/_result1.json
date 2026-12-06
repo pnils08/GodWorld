@@ -1,0 +1,160 @@
+{
+ "chunk": 1,
+ "citizens": 25,
+ "withIdentityConflict": 4,
+ "identityConflicts": [
+  {
+   "popid": "POP-00021",
+   "name": "Darrin Davis",
+   "tier": "1",
+   "kind": "age",
+   "canon": "Darrin Davis was born in 2005 in Columbus, Ohio.",
+   "cycle": 100,
+   "title": "Cycle Pulse Edition 100 (Full)",
+   "row": "BirthYear 2009, ageAt2042 33 (the same archive's C89 canon block says Born 2009, age 32 in 2041)",
+   "class": "birthyear-differs"
+  },
+  {
+   "popid": "POP-00021",
+   "name": "Darrin Davis",
+   "tier": "1",
+   "kind": "age",
+   "canon": "Darrin Davis is a 31-year-old Oakland A's left fielder from Ohio who currently lives in Laurel and earns $28.4 million annually.",
+   "cycle": 92,
+   "title": "Cycle Pulse Edition 92 (Part 2)",
+   "row": "ageAt2042 33; 31 at C92 = about 31.5 now, 1.5 years under (borderline)",
+   "class": "age-printed-off"
+  },
+  {
+   "popid": "POP-01023",
+   "name": "Adash Stanley",
+   "tier": "1",
+   "kind": "age",
+   "canon": "Adash Stanley is 19 years old, 6-ft-2, and weighs 180 lbs.",
+   "cycle": 100,
+   "title": "Cycle Pulse Edition 100 (Full)",
+   "row": "BirthYear 2020, ageAt2042 22; 19 at C100 = about 19.3 now, 2.7 years under",
+   "class": "age-printed-off"
+  },
+  {
+   "popid": "POP-01023",
+   "name": "Adash Stanley",
+   "tier": "1",
+   "kind": "age",
+   "canon": "Adash Stanley is a 19-year-old guard from Poland now for the Chicago Bulls.",
+   "cycle": 45,
+   "title": "Cycle Pulse Edition 45 (Full)",
+   "row": "ageAt2042 22; 19 at C45 = about 20.4 now, 1.6 years under",
+   "class": "age-printed-off"
+  },
+  {
+   "popid": "POP-00050",
+   "name": "Ernesto Quintero",
+   "tier": "1",
+   "kind": "origin",
+   "canon": "Ernesto Quintero (POP-00050) is established as a 24-year-old designated hitter from West Oakland, raised there and a graduate of McClymonds High School, reconciling prior discrepancies between position/age/origin.",
+   "cycle": null,
+   "title": "Mara_Audit___Cycle_95",
+   "row": "OrginCity Pennsylvania (other canon: born/grew up in Allentown, PA)",
+   "class": "origin-raised-elsewhere"
+  },
+  {
+   "popid": "POP-00050",
+   "name": "Ernesto Quintero",
+   "tier": "1",
+   "kind": "origin",
+   "canon": "Ernesto Quintero is a 24-year-old designated hitter for the Oakland A's from West Oakland.",
+   "cycle": null,
+   "title": "Cycle Pulse Edition 83 (Part 1)",
+   "row": "OrginCity Pennsylvania (other canon: born/grew up in Allentown, PA)",
+   "class": "origin-raised-elsewhere"
+  },
+  {
+   "popid": "POP-00050",
+   "name": "Ernesto Quintero",
+   "tier": "1",
+   "kind": "origin",
+   "canon": "Somewhere in the middle of all that, Ernesto Quintero is figuring out what it means to be a West Oakland kid on a team that's about to say goodbye to everything it was.",
+   "cycle": 89,
+   "title": "Cycle Pulse Supplemental 89 (Full)",
+   "row": "OrginCity Pennsylvania (other canon: born/grew up in Allentown, PA)",
+   "class": "origin-raised-elsewhere"
+  },
+  {
+   "popid": "POP-00050",
+   "name": "Ernesto Quintero",
+   "tier": "1",
+   "kind": "origin",
+   "canon": "Ernesto Quintero says Mark Aitken raised him in Oakland and he hopes Aitken remembers that when offers come in.",
+   "cycle": 116,
+   "title": "culture_c116_ines-sorensen_packet-v2_anthropic-claude-sonnet-5-5-0020",
+   "row": "OrginCity Pennsylvania (other canon: born/grew up in Allentown, PA)",
+   "class": "origin-raised-elsewhere"
+  },
+  {
+   "popid": "POP-01056",
+   "name": "Theo Banks",
+   "tier": "2",
+   "kind": "children",
+   "canon": "Jerome Banks, 14, a ninth-grader at OUASA whose father is Theo Banks, was in the Thursday session.",
+   "cycle": null,
+   "title": "Cycle Pulse Edition 88 (Part 1)",
+   "row": "NumChildren 0, childrenNames empty, MaritalStatus single",
+   "class": "children-canon-row-zero"
+  }
+ ],
+ "unexplainable": [
+  {
+   "popid": "POP-00050",
+   "name": "Ernesto Quintero",
+   "what": "Two different upbringings in canon: born and grew up in Allentown, PA to Dominican parents vs raised in West Oakland, McClymonds graduate. The C95 Mara audit says 'reconciling' yet itself says both 'from West Oakland, raised there' and 'born in Pennsylvania'.",
+   "evidence": [
+    "Mags_Corliss_Tomorrows_Triad: 'Ernesto Quintero was born in Allentown, Pennsylvania.'",
+    "Bay_Tribune_Oakland_Media_Cannon_Text_Mirror (cycle null): 'grew up in Allentown, Pennsylvania, between the hum of factories and the songs of his Dominican parents.'",
+    "Mara_Audit___Cycle_95 (cycle null): 'from West Oakland, raised there and a graduate of McClymonds High School'",
+    "Cycle Pulse Supplemental 89 (C89): 'a West Oakland kid'",
+    "culture_c116 (C116): 'Mark Aitken raised him in Oakland'"
+   ]
+  },
+  {
+   "popid": "POP-00021",
+   "name": "Darrin Davis",
+   "what": "Birth year and trade history disagree inside canon: born 2005 vs 2009 (C100 article vs C89 canon block, 'age 32 in 2041'); C92 age 31 vs C89 32-in-2041; traded from the Mets in 2026 vs row bio traded from Cleveland.",
+   "evidence": [
+    "C100: 'Darrin Davis was born in 2005 in Columbus, Ohio.'",
+    "C100 (quoting C89 block): 'Born 2009, Columbus, Ohio (age 32 in 2041)'",
+    "C92: 'a 31-year-old Oakland A's left fielder'",
+    "C100: 'Darrin Davis was traded from the Mets to the Oakland Athletics in 2026.' (row bio: traded from Cleveland)"
+   ]
+  }
+ ],
+ "unexplainedStoryState": [
+  {
+   "popid": "POP-00753",
+   "name": "Eunice Marston",
+   "canon": "Eunice Marston is 56 years old, a senior pastor of the Telegraph Presbyterian Fellowship, and a neighbor of Lorenzo Jordan.",
+   "cycle": 103,
+   "row": "employer West Oakland Community Center (RoleType Senior Pastor; title agrees, employer differs; C106 canon also places her at Telegraph Presbyterian)"
+  },
+  {
+   "popid": "POP-00756",
+   "name": "Ramon Solano",
+   "canon": "Father Ramon Solano was asked what the parish is, since the ledger can only say what it counted.",
+   "cycle": 115,
+   "row": "CareerStage retired, employer West Oakland Community Center; canon has him an active parish priest at C115 (St. ... pastor at C97)"
+  },
+  {
+   "popid": "POP-00794",
+   "name": "Irene Fay",
+   "canon": "Irene Fay, a West Oakland coffee-shop owner, says the Oaks are visible but not yet present to her",
+   "cycle": 117,
+   "row": "RoleType Barista, employer Sunrise Cafe, CareerStage student, age 19 (owner vs employee)"
+  }
+ ],
+ "classCounts": {
+  "birthyear-differs": 1,
+  "age-printed-off": 3,
+  "origin-raised-elsewhere": 4,
+  "children-canon-row-zero": 1
+ }
+}

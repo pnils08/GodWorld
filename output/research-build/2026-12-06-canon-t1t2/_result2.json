@@ -1,0 +1,155 @@
+{
+ "chunk": 2,
+ "citizens": 23,
+ "withIdentityConflict": 7,
+ "identityConflicts": [
+  {
+   "popid": "POP-00034",
+   "name": "Avery Santana",
+   "tier": 1,
+   "kind": "gender",
+   "canon": "Reporter: Maria Keen Desk: Culture & Community Type: Profile Cycle: 89 (Supplemental) Canon Established: — Mayor Avery Santana: Male, age 49 in 2041 (born ~1992) — Born and raised East Oakland, 82nd Avenue, apartment above a laundromat — Father: dockworker at Port of Oakland, 31 years — Mother: ninth-grade English teacher at Fre",
+   "cycle": 100,
+   "title": "Cycle Pulse Edition 100 (Full)",
+   "row": "Gender=female",
+   "class": "gender-flip"
+  },
+  {
+   "popid": "POP-00034",
+   "name": "Avery Santana",
+   "tier": 1,
+   "kind": "children",
+   "canon": "Avery Santana and Adrienne have two children: Marcus, 27, in renewable energy in Portland, and Elise, 24, who completed residency at Highland Hospital.",
+   "cycle": 100,
+   "title": "Cycle Pulse Edition 100 (Full)",
+   "row": "NumChildren=0, childrenNames empty",
+   "class": "children-zero-vs-canon"
+  },
+  {
+   "popid": "POP-00034",
+   "name": "Avery Santana",
+   "tier": 1,
+   "kind": "age",
+   "canon": "Reporter: Maria Keen Desk: Culture & Community Type: Profile Cycle: 89 (Supplemental) Canon Established: — Mayor Avery Santana: Male, age 49 in 2041 (born ~1992) — Born and raised East Oakland, 82nd Avenue, apartment above a laundromat — Father: dockworker at Port of Oakland, 31 years — Mother: ninth-grade English teacher at Fre",
+   "cycle": 100,
+   "title": "Cycle Pulse Edition 100 (Full)",
+   "row": "BirthYear 1986, ageAt2042 56 (canon 49 in 2041 -> ~50 now)",
+   "class": "age-off"
+  },
+  {
+   "popid": "POP-00527",
+   "name": "Mike Paulson",
+   "tier": 1,
+   "kind": "age",
+   "canon": "Mike Paulson was born in 1987 to Lars Erik Paulson and Maureen Shannon-Paulson.",
+   "cycle": null,
+   "title": "Cycle Pulse Edition 89 (Full)",
+   "row": "BirthYear 1994, ageAt2042 48 (canon implies 55)",
+   "class": "age-off"
+  },
+  {
+   "popid": "POP-00231",
+   "name": "Calvin Turner",
+   "tier": 2,
+   "kind": "age",
+   "canon": "Calvin Turner, a 38-year-old mechanic from Fruitvale, volunteers at St.",
+   "cycle": null,
+   "title": "Cycle Pulse Edition 84 (Part 2)",
+   "row": "BirthYear 1983, ageAt2042 59 (canon 38 at C83-86 -> ~39 now)",
+   "class": "age-off"
+  },
+  {
+   "popid": "POP-00755",
+   "name": "Antoine Vermeer",
+   "tier": 2,
+   "kind": "title",
+   "canon": "Antoine Vermeer is the Bishop of the Cathedral of the Living Word in Lake Merritt.",
+   "cycle": 99,
+   "title": "Cycle Pulse Edition 99 (Part 2)",
+   "row": "RoleType \"Senior Pastor / Faith Leader\", CareerStage retired (no Bishop)",
+   "class": "title-not-in-role"
+  },
+  {
+   "popid": "POP-00760",
+   "name": "Yael Bauer",
+   "tier": 2,
+   "kind": "title",
+   "canon": "Yael Bauer is a rabbi at the B'nai Tikvah Synagogue on Piedmont Avenue and expanded its pantry and grief circles.",
+   "cycle": 101,
+   "title": "Cycle Pulse Edition 101 (Part 2)",
+   "row": "RoleType \"Senior Pastor / Faith Leader\" (no Rabbi)",
+   "class": "title-not-in-role"
+  },
+  {
+   "popid": "POP-00154",
+   "name": "Lila Mezran",
+   "tier": 2,
+   "kind": "title",
+   "canon": "Article title \"Name: Dr. Lila Mezran\": \"Lila Mezran Role: Medical & Public Health Reporter Background: Former ER nurse who transitioned to journalism\"",
+   "cycle": null,
+   "title": "Name: Dr. Lila Mezran",
+   "row": "RoleType \"Journalist, Health Desk\" (no Dr.)",
+   "class": "title-not-in-role"
+  },
+  {
+   "popid": "POP-00018",
+   "name": "Benji Dillon",
+   "tier": 1,
+   "kind": "age",
+   "canon": "# The Steady Hand in Slot Two: Henry Rivas and the Heavy Center of Oakland Dillon (POP-00018), thirty-seven years old, five Cy Young Awards behind him, navigating his farewell season from a house in Rockridge with the composed elegance of an institution closing its doors. [sentence sits in POP-00024 canon; names Dillon POP-00018]",
+   "cycle": 112,
+   "title": "Cycle Pulse Lore 112 (Full)",
+   "row": "BirthYear 2003, ageAt2042 39 (canon 37 at C112 -> ~37.1 now)",
+   "class": "age-off"
+  }
+ ],
+ "unexplainable": [
+  {
+   "popid": "POP-00034",
+   "name": "Avery Santana",
+   "what": "Two incompatible people under one name: C89 profile (printed in the C100 edition) is a man, 49, born ~1992, with wife Adrienne and two adult children; C114 Lore is a woman, 56, living with her spouse. Row is female, 56, 0 children.",
+   "evidence": [
+    "Reporter: Maria Keen Desk: Culture & Community Type: Profile Cycle: 89 (Supplemental) Canon Established: — Mayor Avery Santana: Male, age 49 in 2041 (born ~1992) — Born and raised East Oakland, 82nd Avenue, apartment above a laundromat — Father: dockworker at Port of Oakland, 31 years — Mother: ninth-grade English teacher at Fre (cycle 100, C89 profile)",
+    "Avery Santana proposed to his wife Adrienne at Lake Merritt; she said yes before he finished his speech. (cycle 100)",
+    "Avery Santana lives in Rockridge with her spouse in household HH-0102-F007. (cycle 114)",
+    "Avery Santana is 56 years old. (cycle 114)"
+   ]
+  },
+  {
+   "popid": "POP-00527",
+   "name": "Mike Paulson",
+   "what": "Two different families in canon: carpenter father Lars Erik Paulson and Irish-Italian mother (C89, C100 Richmond Origins) vs father a dockworker at the Port of Oakland and mother a nurse's aide (C100); the dockworker line matches the Santana profile in the same edition. Also birth year 1987 vs row 1994.",
+   "evidence": [
+    "Mike Paulson was born in 1987 to Lars Erik Paulson and Maureen Shannon-Paulson. (cycle 89)",
+    "Mike Paulson's father was a dockworker at the Port of Oakland. (cycle 100)",
+    "Mike Paulson's mother was a nurse's aide. (cycle 100)",
+    "Mike Paulson — Part I: “The Carpenter’s Line” (Finalized Version) Author: Hal Richmond, for The Richmond Archive Collection Mike Paulson was born to Lars Paulson and Maureen Shannon-Paulson, a pairing that read like a Chicago fairy tale: a stoic Swed (cycle 100)"
+   ]
+  },
+  {
+   "popid": "POP-00755",
+   "name": "Antoine Vermeer",
+   "what": "Retired from his post at C112, yet C114 canon has him leading the 2,000-member cathedral as Bishop; row is retired, employer West Oakland Community Center.",
+   "evidence": [
+    "Antoine Vermeer retired from his position as Senior Pastor at Lake Merritt and is still figuring out his future plans. (cycle 112)",
+    "Cathedral of the Living Word is a Catholic church at Lake Merritt with a congregation of 2,000 led by Bishop Antoine Vermeer. (cycle 114)",
+    "Antoine Vermeer is the Bishop of the Cathedral of the Living Word in Lake Merritt. (cycle 99)"
+   ]
+  }
+ ],
+ "unexplainedStoryState": [
+  {
+   "popid": "POP-01057",
+   "name": "Nina Reyes",
+   "canon": "Names Index: Nina Reyes (Manager, Crisis Coffee Co.); Christopher Carter (Barista, San Antonio); Tyrone Brown (Painter, Eastlake); Kenji Yamamoto (Behavioral Psychologist, UC Berkeley); Devon Nguyen (",
+   "cycle": null,
+   "row": "RoleType actress, employer Bay Tribune, entry-level; C70 canon calls her an actress (rising). No reason on the row for a coffee-shop manager role; undated Media Cannon text."
+  }
+ ],
+ "classCounts": {
+  "gender-flip": 1,
+  "children-zero-vs-canon": 1,
+  "age-off": 4,
+  "title-not-in-role": 3
+ }
+}

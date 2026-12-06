@@ -1,0 +1,21 @@
+◇ injected env (33) from ../../../../.config/godworld/.env // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+--- tab present ---
+candidates: [{"name":"Dimond Corner Bakery","sector":"Food","neighborhood":"Fruitvale"}]
+mismatches: [{"bizId":"NEW","name":"Fruitvale Summer Speed Series","reason":"a Community_Programs program — not a business"},{"bizId":"NEW","name":"FRUITVALE summer speed series ","reason":"a Community_Programs program — not a business"},{"bizId":"NEW","name":"Fruitvale Summer Speed Series","reason":"a Community_Programs program — not a business"}]
+matched:    [{"bizId":"BIZ-00098","name":"Oakland Youth Apprenticeship Pipeline","driftWarning":null},{"bizId":"BIZ-00098","name":"Oakland Youth Apprenticeship Pipeline","resolvedByName":true},{"bizId":"BIZ-00097","name":"Rico's Auto","resolvedByName":true}]
+PASS A program name as NEW -> mismatch with program reason
+PASS B casing/space variant -> mismatch
+PASS C BIZ-00098 by id -> matched
+PASS D PRG-008 name as NEW -> matched by name as BIZ-00098
+PASS E genuine new business -> candidate in tracked hood
+PASS F program with untracked hood -> program reason, not hood reason
+PASS G existing business by name -> matched
+PASS only one candidate (the bakery)
+[programs] Community_Programs read failed (Unable to parse range: Community_Programs) — program guard off this run
+--- Community_Programs tab missing ---
+candidates: [{"name":"Fruitvale Summer Speed Series","sector":"Recreation","neighborhood":"Fruitvale"},{"name":"FRUITVALE summer speed series ","sector":"Recreation","neighborhood":"Fruitvale"},{"name":"Dimond Corner Bakery","sector":"Food","neighborhood":"Fruitvale"}]
+mismatches: [{"bizId":"NEW","name":"Fruitvale Summer Speed Series","reason":"hood \"Nowhere Flats\" is not a tracked hood — not added"}]
+PASS missing tab -> no throw, program name is a candidate as before Cut 4
+PASS missing tab -> untracked-hood case falls back to the hood reason
+PASS missing tab -> BIZ-00098 still matched (id + name)
+ALL PASS

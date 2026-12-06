@@ -789,6 +789,27 @@ async function resolveBusinesses(parsed, sheetsClient, sheetId) {
     if (name) byName.set(name.toLowerCase(), { id, row });
   }
 
+  // pipeline.131 Cut 4 — a program is not a business. Community_Programs names, read live through the
+  // same client; a name that is neither a BIZ-id nor a Business_Ledger name but IS a program never
+  // queues as a new business row. Read fails / tab missing / no Name column → no list, path as before.
+  const programByName = new Map();
+  try {
+    const progRes = await sheetsClient.spreadsheets.values.get({ spreadsheetId: sheetId, range: 'Community_Programs' });
+    const progVals = (progRes && progRes.data && progRes.data.values) || [];
+    const progHead = (progVals[0] || []).map(h => String(h).trim());
+    const iProgName = progHead.indexOf('Name'), iProgId = progHead.indexOf('Program_ID');
+    if (iProgName < 0) {
+      console.warn('[programs] Community_Programs has no Name column — program guard off this run');
+    } else {
+      for (const r of progVals.slice(1)) {
+        const pn = String(r[iProgName] || '').trim();
+        if (pn) programByName.set(pn.toLowerCase(), iProgId >= 0 ? String(r[iProgId] || '').trim() : '');
+      }
+    }
+  } catch (e) {
+    console.warn('[programs] Community_Programs read failed (' + (e && e.message) + ') — program guard off this run');
+  }
+
   const matched = [];
   const candidates = [];
   const mismatches = [];
@@ -811,6 +832,12 @@ async function resolveBusinesses(parsed, sheetsClient, sheetId) {
       if (nameHit) {
         matched.push({ bizId: nameHit.id, name: entry.name, resolvedByName: true });
       } else {
+        // Cut 4: only here — an explicit BIZ-id or a Business_Ledger name hit already matched above
+        // (BIZ-00098 "Oakland Youth Apprenticeship Pipeline" is also PRG-008 and stays a business).
+        if (programByName.has(entry.name.trim().toLowerCase())) {
+          mismatches.push({ bizId: id || 'NEW', name: entry.name, reason: 'a Community_Programs program — not a business' });
+          continue;
+        }
         const hood = resolveHood(entry.neighborhood);
         if (!hood) {
           mismatches.push({ bizId: id || 'NEW', name: entry.name, reason: 'hood "' + (entry.neighborhood || '') + '" is not a tracked hood — not added' });
@@ -1541,6 +1568,7 @@ module.exports = {
   isAbsenceSentinel: isAbsenceSentinel,
   // S257 G-P-C97-1 — honorific + last-name-anchored matcher (duplicate-mint guard)
   resolveCitizens: resolveCitizens,
+  resolveBusinesses: resolveBusinesses,   // pipeline.131 Cut 4 — program guard proof
   // S336 Task 8 — sector-median economic seed (mint businesses born alive)
   economicSeedForSector: economicSeedForSector,
   // S259 ENGINE_REPAIR Row 30 — malformed-name append backstop

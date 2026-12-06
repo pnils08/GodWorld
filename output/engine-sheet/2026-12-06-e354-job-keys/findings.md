@@ -64,3 +64,8 @@ Not found: the writer of the old unrelated tags (e.g. POP-00199 Nurse aide → G
 - The tag's lived effects come only from having one or not: 3 children will be passed over at 18; the untagged never take the hospital cut.
 - Code options for future events (not built, no sheet write): one rule for every writer (catalog key, else blank) in the settlement, hire, civic turnover and intake edit; the settlement skip could check the child's own history instead of the tag.
 - Question for the builder: did "331 job tags are wrong" mean the tag's words don't match the job title (true for 331, read by no pay), or that someone is paid or treated wrong because of the tag (today: three children skipped for a first job at 18)?
+
+## Builder ruling (2026-12-06)
+
+Asked what "wrong" meant; answered "The kids; fix future paths": the 18th-birthday settlement checks the child's own record, not the tag, so POP-00316, -00743, -00744 get a first job; every tag writer (settlement, field-change hire, civic turnover, intake edit) follows one rule from now on (catalog key, else blank). No sheet edits. Engine substrate: plan, one codex/agy review, sandbox proof on the exact candidate, then PROD.
+

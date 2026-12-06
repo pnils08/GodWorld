@@ -74,3 +74,7 @@ Only soft point (not a bug): the log label at `buildCyclePacket.js:1094` says "a
 1. T5: For job titles no pay field places (Urban garden worker, Youth mentor, QA tester so far), should each be mapped into an existing field's pay band so the arrival is paid by the job and its years, or should they stay at the flat 60,000 until you name a band for each?
 
 No other item needs the owner. T1 and T4 are code edits (T1 worth doing, T4 optional); T2 and T3 close with no change.
+
+## Builder ruling (2026-12-06)
+
+T5, unplaced job titles (flat 60,000): "Map them" — each into an existing field's pay band; the proposed band per title goes to the builder before any change.

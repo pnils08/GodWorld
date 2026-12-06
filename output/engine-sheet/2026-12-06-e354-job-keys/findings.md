@@ -76,3 +76,11 @@ Asked what "wrong" meant; answered "The kids; fix future paths": the 18th-birthd
 3. **"Catalog key, else blank" changes lives; it is not a tidy-up.** The non-blank fallback is a stated contract (`educationCareerEngine.js:757-760`): a tag marks an adult whose pay is managed. 14 of the settlement's 43 first jobs have no catalog row (Office Assistant, IT Support Technician, Data Entry Clerk, Station Attendant, Teaching Assistant, Youth Program Aide, Parks Maintenance Aide, Outreach Assistant, Food Bank Helper, Studio Assistant, Gallery Attendant, Mailroom Clerk, Assistant Store Manager, Sales Associate). Blank for those = no hospital pay cut ever (`runCareerEngine.js:1488`), the legacy band fill if Income reaches 0 (`generationalWealthEngine.js:653-662`), and no key follow on a later field change (`runCareerEngine.js:1984`).
 
 **Standing for the plan:** the 12-06 ruling was given on a brief that said three children and "else blank" as neutral. Both re-put to the builder before any code.
+
+## Builder rulings on the re-put (2026-12-06, after the three corrections)
+
+Asked: (1) Tomas Renteria's 50,000 goes to zero at the C119 fire as a 16-year-old — right for a working teen? (2) the 18th-birthday settlement skips only a row that already holds a real job; an off-catalog job keeps the job's own name as its tag (one rule for every writer). Answered: "1. Ok 2. Both".
+
+- A minor earns nothing, a working one included (the existing rule stands; no exception). Put with it and not objected to: at 18 the settlement gives a row that already holds a job its pay for that job (keeps job and employer).
+- Settlement skip = already holds a real job (not the tag; the `[Adulthood]` line does not survive). POP-00316, -00743 get the draw at 18; the nine born 2024 are left alone.
+- Tag rule, every writer: catalog key, else the job's own title. Never blank on a settled or hired adult. Supersedes "else blank" (the first 12-06 ruling).

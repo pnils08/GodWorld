@@ -17,7 +17,7 @@ const DAY_NAMES = { sun: 'Sunday', mon: 'Monday', tue: 'Tuesday', wed: 'Wednesda
 const LOG_CAP = 300;
 // A captain's log entry shaped as a working note (54 of 104 on 2026-10-30) is the runner's handoff, not the pilot talking;
 // one that carries an id, a date or a model name is not quoted either (codex F6). Whole entries drop — nothing is scrubbed.
-const { LEAK_DATE_PAT, LEAK_MODEL_PAT } = require('../lib/memoryFence');
+const { LEAK_DATE_PAT, LEAK_MODEL_PAT, sanitize } = require('../lib/memoryFence');
 const HANDOFF_RE = /session handoff|\bhandoff\b|next step|active goal/i;
 const NOT_QUOTED = [HANDOFF_RE, /POP-\d|undocked-pop|\bepisode\b/i, new RegExp(LEAK_DATE_PAT), new RegExp(LEAK_MODEL_PAT, 'i'), /\b20\d\d-\d\d-\d\d/];
 const DETAIL_NIGHTS = 3; // the latest nights told one by one, whatever their Cycle; the rest as one line
@@ -160,6 +160,41 @@ function captainsLog(night) {
   return t;
 }
 
+// pipeline.127 (builder 2026-12-04, "Give her the log as record"): the night's whole log for a reporter — every
+// windowed entry the NOT_QUOTED filter keeps, in the order written (by created_at), in typed facts of at most FACT_CAP chars each (the packet
+// cuts a fact at 500, livedExperiencePacket.js:449), cut on sentence bounds. The lead-in says what it is: the record
+// of the night, never a quote (her quotes come from the interview; the gate holds a quote to that record). Model-
+// written text: fence tags stripped. [] when the night has no log of its own. Pure.
+const FACT_CAP = 500;
+function nightLogRecord(night, name) {
+  const L = (night && night.archive && night.archive.captains_log) || {};
+  // the archive lists entries newest first (index 0 = the latest); read them in the order they were written
+  const rows = (Array.isArray(L.entries) ? L.entries : []).filter((e) => e && String(e.text || '').trim())
+    .map((e, i) => ({ at: String(e.created_at || ''), i, text: String(e.text) }));
+  rows.sort((a, b) => (a.at && b.at && a.at !== b.at) ? (a.at < b.at ? -1 : 1) : b.i - a.i);
+  const own = rows.map((r) => r.text).filter((t) => !NOT_QUOTED.some((re) => re.test(t)));
+  if (!own.length) return [];
+  const who = name || night.holder || 'The pilot';
+  const lead = (more) => `${who}'s own log, ${dayName(night)} night${more ? ', continued' : ''} (the record of the night as they logged it; ` +
+    `paint the scene from it, quote ${who} only from the interview): `;
+  const text = sanitize(own.join(' ').replace(/\\n/g, '\n')).replace(/[*`#>]/g, '').replace(/^\s*[-•]\s*/gm, '').replace(/\s+/g, ' ').trim();
+  const sentences = text.split(/(?<=[.!?…])\s+/).filter(Boolean);
+  const out = [];
+  let cur = '';
+  const room = () => FACT_CAP - lead(out.length > 0).length;
+  for (let s of sentences) {
+    if (cur && (cur + ' ' + s).length > room()) { out.push(lead(out.length > 0) + cur); cur = ''; }
+    while (s.length > room()) { // one sentence longer than a fact: cut on a word bound
+      const cut = s.slice(0, room() - 1).replace(/\s+\S*$/, '');
+      out.push(lead(out.length > 0) + cut + '…');
+      s = s.slice(cut.length).trim();
+    }
+    cur = cur ? cur + ' ' + s : s;
+  }
+  if (cur) out.push(lead(out.length > 0) + cur);
+  return out;
+}
+
 function cap(s) { return s ? s[0].toUpperCase() + s.slice(1) : s; }
 function dayName(night) { return DAY_NAMES[night.day] || 'One'; }
 
@@ -242,4 +277,4 @@ function showBlockFor(nights, popId, cycle, opts) {
   return showBlock(mine, standing, cycle);
 }
 
-module.exports = { ON, showBlockFor, nightFact, nightForFeedEvent, dayName, loadNights, nightsFor, loadStanding, nightDay, placeName, nightClauses, captainsLog, pageText, nightLine, showBlock, DETAIL_NIGHTS };
+module.exports = { ON, showBlockFor, nightFact, nightLogRecord, nightForFeedEvent, dayName, loadNights, nightsFor, loadStanding, nightDay, placeName, nightClauses, captainsLog, pageText, nightLine, showBlock, DETAIL_NIGHTS };

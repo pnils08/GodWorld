@@ -18,7 +18,9 @@
  * wake-2 citizen-quote pass interviews the pilot themselves — the pilot's
  * words come from the same citizenVoice machinery as every other quoted
  * citizen in the paper. That IS the sanctioned source-of-speech (§2.5
- * decision 4): no captains_log ever rides into prose.
+ * decision 4). pipeline.127 (builder 2026-12-04, "Give her the log as record"):
+ * the night's own log reaches her as the record of the night to paint from;
+ * the pilot is quoted only from the interview.
  *
  * Recap ledger (output/spacemolt-show/recaps.json) records which EpisodeIds
  * have a filed draft — marked at write time by cron-desk-run's nia branch —
@@ -31,8 +33,8 @@
  * it ended — from the gate-approved night itself (undockedShowRecord, the
  * record the pilot carries), in place of the feed's summary fields; the
  * show's own magnitude score no longer reaches her. A night with no record on
- * disk keeps the feed fields, said on the entry (nightSource). The captain's
- * log still never rides into her copy.
+ * disk keeps the feed fields, said on the entry (nightSource). The daily
+ * lane adds the night's log as record (pipeline.127); the weekly does not.
  */
 
 const fs = require('fs');
@@ -224,6 +226,23 @@ function creditsPhrase(delta) {
   return 'dead even on the night';
 }
 
+// pipeline.127: the packet cuts a fact at 500 chars (livedExperiencePacket.js:449); a long night (C118: 5 of 7 over,
+// up to 665) lost how it ended. Split on the night's own clause bounds ('; '), the later parts naming the night. Pure.
+const FACT_CAP = 500;
+function splitNightFact(fact, name, night) {
+  if (!fact || fact.length <= FACT_CAP) return fact ? [fact] : [];
+  const head = (name || 'The pilot') + "'s " + SR.dayName(night) + ' night on UNDOCKED, continued: ';
+  const out = [];
+  let cur = '';
+  for (const part of fact.split('; ')) {
+    const lead = out.length ? head : '';
+    if (cur && (lead + cur + '; ' + part).length > FACT_CAP) { out.push(lead + cur + ';'); cur = part; }
+    else cur = cur ? cur + '; ' + part : part;
+  }
+  if (cur) out.push((out.length ? head : '') + cur);
+  return out.map((f) => f.length > FACT_CAP ? f.slice(0, FACT_CAP - 1).replace(/\s+\S*$/, '') + '…' : f);
+}
+
 function laneEntryFor(e, info, leader, cycle, night, week) {
   const hood = info && info.hood;
   const name = e.Holder || (info && info.name) || e.POPID;
@@ -254,7 +273,8 @@ function laneEntryFor(e, info, leader, cycle, night, week) {
     handle: {
       angle,
       citizens: [name + ' — ' + ((info && info.roleType) ? info.roleType + ', ' : '') + 'UNDOCKED cast pilot'],
-      facts: (night ? [SR.nightFact(night, name)] : []).concat(whoFacts(name, info, career), week ? [week] : []),
+      // pipeline.127: the night's own log rides as record beside the night fact (builder 2026-12-04)
+      facts: (night ? splitNightFact(SR.nightFact(night, name), name, night).concat(SR.nightLogRecord(night, name)) : []).concat(whoFacts(name, info, career), week ? [week] : []),
     },
     // research.29: the ledger record + career the writer sees (daily and weekly)
     who: { name, roleType: (info && info.roleType) || null, employerBizId: (info && info.employerBizId) || null,
@@ -432,5 +452,5 @@ module.exports = {
   V, buildNiaSlice, writeNiaSlice, loadNiaSlice, markRecapped, slicePath, standingsLeader, standingsNote, weekFact,
   weeklyKey, buildNiaWeeklySlice, writeNiaWeeklySlice, loadNiaWeeklySlice, weeklySlicePath,
   citizenInfoFor, careerLinesFor, whoLine, whoFacts, sanitizeCareerText,
-  laneEntryFor, // pipeline.95 — the night as flown on the lane entry
+  laneEntryFor, splitNightFact, // pipeline.95 — the night as flown on the lane entry
 };

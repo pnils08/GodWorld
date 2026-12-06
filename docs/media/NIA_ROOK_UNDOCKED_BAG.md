@@ -47,7 +47,8 @@ pointers:
 - **The board:** who leads, by how many points, for how many weeks.
 - **Earlier nights:** the show's history, by pilot or by cycle.
 - **People:** a named person is on the city's ledger; look them up before you characterize them.
-- **Quotes:** only words the record marks as the pilot's own.
+- **The pilot's log:** what they wrote in the chair that night, in the order they wrote it. It is the record of the night as they saw it: paint the scene from it.
+- **Quotes:** only what the pilot said to you in the interview. Their log is never quoted.
 
 ## Naming people
 

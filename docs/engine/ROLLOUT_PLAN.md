@@ -100,7 +100,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | engine.350 | Lines move a dial by what they say: Task 15 LIVE (stage 63). Task 16 (faith like school) unbuilt, held by the builder | in-progress | research-build | [[../plans/2026-11-16-every-saved-word-reaches-the-dials]] |
 | pipeline.114 | Flagged piece back to its writer: built, reverted 11-20 before live — the gate calls a real page quote fabricated. Next: the gate reads the citizen's page | in-progress | research-build | [[../plans/2026-11-20-flagged-piece-back-to-its-writer]] |
 | pipeline.129 | UNDOCKED two-a-night fixes (builder 12-05): first live flight 12-05 read clean. Next: Sun 12-06 night, the first two-a-night (Acceptance 2) | in-progress | engine-sheet | [[../plans/2026-12-05-undocked-two-a-night-fixes]] |
-| pipeline.127 | Nia covers UNDOCKED whole: the night's own log reaches her as record; owns her bag. Building Task 2, then agy | in-progress | engine-sheet | [[../plans/2026-12-04-nia-covers-undocked-whole]] |
+| pipeline.127 | Nia covers UNDOCKED whole: the night's log reaches her as record, built + agy folded (owns her bag, RULES). Read her Mon 2026-12-07 daily | in-progress | engine-sheet | [[../plans/2026-12-04-nia-covers-undocked-whole]] |
 
 ## 4. Queue — ruled, not started (ready)
 

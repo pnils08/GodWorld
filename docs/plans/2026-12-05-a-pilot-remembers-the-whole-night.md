@@ -102,6 +102,7 @@ Weekday correction: the Timberline-mast night (archive `…11-30T02-30-22`) is *
 |---|---|---|---|
 | pipeline.127 Task 3 read (R3, R4, R5) | es | [[2026-12-04-nia-covers-undocked-whole]] §Task 3 read | read-only; the source of G-EC103 |
 | G-EC103 | es | `output/production_log_run_cycle_c118_gaps.md` G-EC103 | read-only |
+| Tasks 1–3 diff (`5a59b0fd1`) | agy | `output/antigravity/2026-12-06-review-p132-show-reader.md` (brief `docs/for-claude-review/2026-12-06-es-brief-agy-p132-show-reader-diff.md`) | SHIP-WITH-FIXES, each read at the line. Folded: F1 the customs clause is person-invariant ("got stopped…"), so the pilot's own line reads right; F2 past 1,500 the night keeps first and last entry, each cut on a word to its share (the last up to half), a spaceless run cut hard — never over the bound; F3 kills stay with the battles that made them, an unnamed outcome said as named; F4 a list dash needs a space after it ("-50 credits" keeps its sign) and the handoff filter also reads the cleaned entry. F5 (no suite cases) held for the test unlock. F4 D (mixed time zones in one night) left: every real entry carries the same bare format |
 
 ### Agreed
 
@@ -136,6 +137,7 @@ Weekday correction: the Timberline-mast night (archive `…11-30T02-30-22`) is *
 
 ## Changelog
 
+- 2026-12-06 (engine-sheet, S815) — agy SHIP-WITH-FIXES folded (F1–F4); the 106-night proof re-run unchanged; agy's failing inputs now read right. Next: the first night paged after this (Sun 12-06 20:30) carries the whole log (Task 5 read).
 - 2026-12-06 (engine-sheet, S815) — Tasks 1–3 built and proven offline on all 106 nights (Task table). Review: agy (no codex lane running).
 - 2026-12-06 (engine-sheet, S815) — Builder rulings: Q1+Q2 "Whole log, long ones trimmed" (the whole night in written order; over ~1,500 chars keeps first and last entries; past nights read whole from the change on; written pages stay as written); Q3 "Battles only, with outcome" (a customs stop said as one; sensor sweeps are not fights). Tasks 1–3 unblocked.
 - 2026-12-05 (engine-sheet) — Created from G-EC103 and a read of the 106 nights on disk: 21 of 56 logs cut at 300; 10 nights read their first entry as the last; 5 of 7 "fight" nights are sensor sweeps; `deriveCombat` never counts a kill. Five tasks; Q1–Q3 for the builder.

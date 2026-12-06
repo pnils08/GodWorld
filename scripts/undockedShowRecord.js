@@ -93,27 +93,33 @@ function combatClauses(list) {
   if (battles.length) {
     const n = battles.length;
     const where = listOf([...new Set(battles.map((b) => placeName(b.system_id)).filter(Boolean))]);
-    const won = battles.filter((b) => b.outcome === 'won').length, lost = battles.filter((b) => b.outcome === 'lost').length;
-    const drew = battles.filter((b) => b.outcome === 'draw').length, other = n - won - lost - drew;
-    const kills = battles.reduce((t, b) => t + (Number(b.kills) || 0), 0);
-    const killNote = kills ? ' (' + num(kills) + (kills === 1 ? ' kill' : ' kills') + ')' : '';
+    // agy 12-06 F3: kills stay with the battles that made them; an outcome the game names otherwise is said as named
+    const by = new Map();
+    for (const b of battles) {
+      const o = ['won', 'lost', 'draw'].includes(b.outcome) ? b.outcome : String(b.outcome || 'unsettled').replace(/_/g, ' ');
+      const g = by.get(o) || { n: 0, kills: 0 }; g.n++; g.kills += Number(b.kills) || 0; by.set(o, g);
+    }
+    const kn = (k) => (k ? ' (' + num(k) + (k === 1 ? ' kill' : ' kills') + ')' : '');
     let said = 'fought ' + (n === 1 ? 'a battle' : num(n) + ' battles') + (where ? ' at ' + where : '');
-    if (won === n) said += (n === 1 ? ' and won it' : n === 2 ? ' and won both' : ' and won all ' + num(n)) + (kills ? killNote : ', with no kills');
-    else if (lost === n) said += (n === 1 ? ' and lost it' : n === 2 ? ' and lost both' : ' and lost all ' + num(n));
-    else if (drew === n) said += (n === 1 ? ', a standoff' : ', all standoffs');
+    const only = by.size === 1 ? [...by.entries()][0] : null;
+    if (only && only[0] === 'won') said += (n === 1 ? ' and won it' : n === 2 ? ' and won both' : ' and won all ' + num(n)) + (only[1].kills ? kn(only[1].kills) : ', with no kills');
+    else if (only && only[0] === 'lost') said += (n === 1 ? ' and lost it' : n === 2 ? ' and lost both' : ' and lost all ' + num(n)) + kn(only[1].kills);
+    else if (only && only[0] === 'draw') said += (n === 1 ? ', a standoff' : ', all standoffs') + kn(only[1].kills);
     else {
       const parts = [];
-      if (won) parts.push('won ' + num(won) + killNote);
-      if (lost) parts.push('lost ' + num(lost));
-      if (drew) parts.push(drew === 1 ? 'one a standoff' : num(drew) + ' standoffs');
-      if (other) parts.push(num(other) + ' unsettled');
+      for (const [o, g] of by) {
+        if (o === 'won') parts.push('won ' + num(g.n) + kn(g.kills));
+        else if (o === 'lost') parts.push('lost ' + num(g.n) + kn(g.kills));
+        else if (o === 'draw') parts.push((g.n === 1 ? 'one a standoff' : num(g.n) + ' standoffs') + kn(g.kills));
+        else parts.push(num(g.n) + ' ended ' + o + kn(g.kills));
+      }
       said += ': ' + parts.join(', ');
     }
     out.push(said);
   }
   for (const c of list.filter((e) => e && e.event_type === 'combat.customs_inspection').map((e) => e.data || {})) {
     const at = placeName(c.system_id);
-    out.push('was stopped for a customs inspection' + (at ? ' at ' + at : '') + (c.outcome === 'clear' ? ' and cleared' : c.outcome ? ' (' + String(c.outcome).replace(/_/g, ' ') + ')' : ''));
+    out.push('got stopped for a customs inspection' + (at ? ' at ' + at : '') + (c.outcome === 'clear' ? ' and cleared' : c.outcome ? ' (' + String(c.outcome).replace(/_/g, ' ') + ')' : ''));
   }
   return out;
 }
@@ -194,7 +200,7 @@ function cleanLog(t) {
   // dashes drop; a '>' mid-line is the pilot's route arrow (Sol > Alpha Centauri), kept (agy F6); fence tags and the
   // packet's own frame words never ride along
   return sanitize(String(t).replace(/\\n/g, '\n')).replace(/END_PACKET|PACKET_JSON/g, '').replace(/[*`#]/g, '')
-    .replace(/^\s*>+\s*/gm, '').replace(/^\s*[-•]\s*/gm, '').replace(/\s+/g, ' ').trim();
+    .replace(/^\s*>+\s*/gm, '').replace(/^\s*[-•]\s+/gm, '').replace(/\s+/g, ' ').trim(); // agy F4: '-50 credits' keeps its sign
 }
 function nightOwnLog(night) {
   const L = (night && night.archive && night.archive.captains_log) || {};
@@ -205,8 +211,9 @@ function nightOwnLog(night) {
   const dated = rows.length && rows.every((r) => Number.isFinite(ms(r)));
   rows.sort((a, b) => (dated && ms(a) !== ms(b)) ? ms(a) - ms(b) : b.i - a.i);
   const seen = new Set();
+  // agy F4: the filter reads the raw entry and the cleaned one (an escaped line break can hide "next step")
   return rows.map((r) => r.text).filter((t) => !NOT_QUOTED.some((re) => re.test(t)))
-    .map(cleanLog).filter((t) => t && !seen.has(t) && seen.add(t));
+    .map(cleanLog).filter((t) => t && !NOT_QUOTED.some((re) => re.test(t)) && !seen.has(t) && seen.add(t));
 }
 
 // The night as the pilot logged it (pipeline.132, builder 2026-12-06 "Whole log, long ones trimmed"): the whole log in
@@ -218,11 +225,18 @@ function captainsLog(night, opts) {
   if (!own.length) return '';
   const all = own.join(' ');
   if ((opts && opts.whole) || all.length <= LOG_KEEP) return all;
-  if (own.length > 1) {
-    const ends = own[0] + ' … ' + own[own.length - 1];
-    if (ends.length <= LOG_KEEP) return ends;
-  }
-  return all.slice(0, LOG_KEEP).replace(/\s+\S*$/, '') + '…';
+  // agy F2: past the bound the night keeps its first and its last entry; when the two alone run long, each is cut on a
+  // word to its share (the last keeps up to half), so the sign-off is never the part that goes. A run with no space cuts hard.
+  const cut = (t, room) => {
+    if (t.length <= room) return t;
+    const w = t.slice(0, room - 1).replace(/\s+\S*$/, '');
+    return (w.length ? w : t.slice(0, room - 1)) + '…';
+  };
+  if (own.length === 1) return cut(all, LOG_KEEP);
+  const sep = ' … ';
+  const last = cut(own[own.length - 1], Math.floor(LOG_KEEP / 2));
+  const first = cut(own[0], LOG_KEEP - sep.length - last.length);
+  return first.endsWith('…') ? first + ' ' + last : first + sep + last;
 }
 
 // pipeline.127 (builder 2026-12-04, "Give her the log as record"): the night's whole log for a reporter — every

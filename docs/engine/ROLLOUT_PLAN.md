@@ -84,6 +84,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | governance.63 | Run-cycle serves the crons (builder 11-29): Tasks 1–8 built, agy reads folded. Read C119 Sun 2026-12-06: new order, FAITH row, Chaos_Cars | live-observing | engine-sheet | [[../plans/2026-11-29-run-cycle-serves-the-crons]] |
 | governance.64 | Two audit detectors that fired by definition: built 12-05, replay C110–C118 clean. Left: suites re-pinned on the test unlock; C119 audit read | live-observing | engine-sheet | `output/antigravity/2026-11-29-review-g63-task5-detectors.md` §Attack 6 |
 | engine.270 | Uncovered storyline reaches its beat: built 12-06. Read C119 Sun 2026-12-06: registry coverage, Carmen/Maria lines; Sat 12-12: picked or passed | live-observing | engine-sheet | [[../plans/2026-12-05-uncovered-storyline-reaches-its-beat]] |
+| pipeline.132 | A pilot remembers the whole night: built, agy folded 12-06. Read Sun 2026-12-06 20:30 night: its page carries the whole log | live-observing | engine-sheet | [[../plans/2026-12-05-a-pilot-remembers-the-whole-night]] |
 | governance.59 | Run-cycle step gate: trust recorded, N2 late check built 12-05 (fired-before-check). Organic: the first blocked codex call | live-observing | engine-sheet | [[../plans/2026-11-09-run-cycle-step-gate]] |
 | engine.309 | Off-heritage ownership: blocked on engine.311 (entry by opportunity) and the money-game door numbers (engine.295) | blocked | engine-sheet | [[../plans/2026-10-10-engine-214-mood-per-hood]] step 8 |
 ## 3. Now — being worked, one per terminal (in-progress)
@@ -101,7 +102,6 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | pipeline.114 | Flagged piece back to its writer: built, reverted 11-20 before live — the gate calls a real page quote fabricated. Next: the gate reads the citizen's page | in-progress | research-build | [[../plans/2026-11-20-flagged-piece-back-to-its-writer]] |
 | pipeline.129 | UNDOCKED two-a-night fixes (builder 12-05): first live flight 12-05 read clean. Next: Sun 12-06 night, the first two-a-night (Acceptance 2) | in-progress | engine-sheet | [[../plans/2026-12-05-undocked-two-a-night-fixes]] |
 | pipeline.127 | Nia covers UNDOCKED whole: the night's log reaches her as record, built + agy folded (owns her bag, RULES). Read her Mon 2026-12-07 daily | in-progress | engine-sheet | [[../plans/2026-12-04-nia-covers-undocked-whole]] |
-| pipeline.132 | A pilot remembers the whole night (builder 12-05/06): Tasks 1–3 built, proven on 106 nights; agy review, then read the first new page | in-progress | engine-sheet | [[../plans/2026-12-05-a-pilot-remembers-the-whole-night]] |
 
 ## 4. Queue — ruled, not started (ready)
 

@@ -1,0 +1,364 @@
+{
+ "chunk": 2,
+ "bios": 26,
+ "sound": 21,
+ "flagged": 5,
+ "items": [
+  {
+   "popid": "POP-00528",
+   "name": "Deacon Seymour",
+   "verdict": "sound",
+   "contradicted": [],
+   "unverified": [
+    "\"Manager of the Year\" (127-35 / World Series title / bench coach / Mississippi State / 11th-round Royals pick are supported by archive TrueSource files, not by the canon given)",
+    "\"keeps a clipboard and believes leadership is listening\""
+   ],
+   "repeatsRow": [],
+   "fourthWall": [],
+   "droppedFromBefore": []
+  },
+  {
+   "popid": "POP-00536",
+   "name": "Evan Morello",
+   "verdict": "sound",
+   "contradicted": [],
+   "unverified": [
+    "\"been in a few things\"; \"most famous face\"; gala and Winter Riverfront Festival appearances; the rubber-band quote (no canon given for him)"
+   ],
+   "repeatsRow": [],
+   "fourthWall": [],
+   "droppedFromBefore": []
+  },
+  {
+   "popid": "POP-00540",
+   "name": "Jade Orion",
+   "verdict": "sound",
+   "contradicted": [],
+   "unverified": [
+    "\"blends electronic textures with live guitar\"; First Friday / private sets history; \"a long run as one of the city's familiar famous faces\" (given canon shows a modest viral score of 14, 18 mentions); the two quotes"
+   ],
+   "repeatsRow": [],
+   "fourthWall": [],
+   "droppedFromBefore": []
+  },
+  {
+   "popid": "POP-00591",
+   "name": "Selena Grant",
+   "verdict": "flagged",
+   "contradicted": [],
+   "unverified": [
+    "\"spent five years covering the Pistons for a Detroit outlet that folded before the Tribune took her on\" — searched archive/voice file: voice file says only 'five years on an NBA beat'; Detroit outlet/folded is not found anywhere",
+    "\"Turned down national offers to stay\"",
+    "\"covered the Bulls through their Finals run\" and the deadline-trade scoop (canon shows only a 56-22 Bulls season at C86)"
+   ],
+   "repeatsRow": [],
+   "fourthWall": [],
+   "droppedFromBefore": [
+    "Covered the Bulls five years for the Tribune's Chicago bureau from its first night (new bio makes the five years a Pistons job at a Detroit outlet and leaves the Bulls tenure unspecified)",
+    "Relocated to Oakland to follow Paulson / cover the expansion Oaks (partly kept: 'Writes the Oaks')",
+    "Grew up watching Bulls at her grandmother's apartment",
+    "Covered Adash Stanley from his first Bulls tape",
+    "Calls Anthony Raines on Tuesdays"
+   ]
+  },
+  {
+   "popid": "POP-00598",
+   "name": "Vladimir Gonzalez",
+   "verdict": "flagged",
+   "contradicted": [],
+   "unverified": [
+    "\"first-round pick in 2031\"; \"came over in a 2034 trade with Kansas City\"; \"World Series MVP in his 16-game debut season in 2037\"; \"right-handed pull hitter with elite vision\"; \"hit over .330 in 2040 before a fractured wrist and then a broken ankle\"; ALCS/ALDS homer details; the crowded-outfield quote (canon given only covers 2038/2039/2041 stat lines)"
+   ],
+   "repeatsRow": [
+    "\"hit over .330 in 2040\", \"28 homers and 4.7 WAR\", \"homered in the 14-inning ALDS opener and hit two more in an ALCS game\", \"World Series MVP in his 16-game debut season\" - stat lines",
+    "\"signed a five-year extension\" - contract",
+    "\"first-round pick in 2031 ... 2034 trade\" - career path is largely a stat/contract record"
+   ],
+   "fourthWall": [
+    "\"a Clutch Specialist tag\" - borderline, reads as a ledger/engine trait label"
+   ],
+   "droppedFromBefore": [
+    "Right fielder in Fruitvale (position/neighborhood - row data, fine to drop)"
+   ]
+  },
+  {
+   "popid": "POP-00636",
+   "name": "Luis Navarro",
+   "verdict": "flagged",
+   "contradicted": [],
+   "unverified": [
+    "\"the OARI countdown, the Transit Hub files, Baylight, the youth apprenticeship gap\" and \"corrected its 'Enters Construction' headline\" (no matching canon given; plausibly from his own bylines)",
+    "\"keeps a running document of the questions he hasn't answered yet\""
+   ],
+   "repeatsRow": [],
+   "fourthWall": [],
+   "droppedFromBefore": [
+    "Eight years at a wire service before the Tribune brought him on for deeper investigative work",
+    "Keeps a running list of unanswered requests with day counts (kept in changed form)"
+   ]
+  },
+  {
+   "popid": "POP-00688",
+   "name": "Merkin Jumper",
+   "verdict": "sound",
+   "contradicted": [],
+   "unverified": [
+    "\"seven episodes from C103 to C107\", Theoria, 140-credit belt haul, 19th with 222 credits - not in given canon; 140 and fuel-lesson quote found in UNDOCKED episode logs",
+    "\"The Tribune credited his run with lifting foot traffic and sales on his blocks\"",
+    "the closing quote about the community (canon only supports the sentiment about his caseworker work)"
+   ],
+   "repeatsRow": [],
+   "fourthWall": [],
+   "droppedFromBefore": []
+  },
+  {
+   "popid": "POP-00742",
+   "name": "Maya Torres-Dillon",
+   "verdict": "flagged",
+   "contradicted": [],
+   "unverified": [
+    "\"An artist and conservationist\" - 'artist' has no support in row or canon",
+    "\"tracks shoreline health from Richmond to Alameda\"; \"consulted on the Baylight District's environmental review and the waterfront remediation\"",
+    "the 76% college-ready quote and the Bay-is-a-system quote"
+   ],
+   "repeatsRow": [
+    "\"In the classroom\" / \"her classroom and civic posts\" / \"Her board work\" - restates the row role (science teacher, Bay Conservation Alliance board)"
+   ],
+   "fourthWall": [],
+   "droppedFromBefore": [
+    "Married to Benji Dillon (five-time Cy Young) - bio only hints \"her family's most public years\"",
+    "Marine biology background"
+   ]
+  },
+  {
+   "popid": "POP-00744",
+   "name": "Tomas Renteria",
+   "verdict": "sound",
+   "contradicted": [],
+   "unverified": [
+    "\"Records vox pops on his smoke break, turns his coworkers into a focus group, known for listening more than talking\"",
+    "\"Came up running the lunch shift at his family's taqueria on International Blvd ... grandmother opened in 2009\" and the five-dollar-taco quote ARE supported by the C84 supplemental, not by the canon given"
+   ],
+   "repeatsRow": [],
+   "fourthWall": [],
+   "droppedFromBefore": []
+  },
+  {
+   "popid": "POP-00753",
+   "name": "Eunice Marston",
+   "verdict": "sound",
+   "contradicted": [],
+   "unverified": [
+    "\"historic mainline, founded in 1853, with a social justice focus\"",
+    "food pantry / prison ministry / health fair list; 72 crisis-support and 237 Epiphany figures and quotes (canon given only names her as senior pastor of Telegraph Presbyterian Fellowship)"
+   ],
+   "repeatsRow": [],
+   "fourthWall": [],
+   "droppedFromBefore": []
+  },
+  {
+   "popid": "POP-00754",
+   "name": "Ophelia Brenner",
+   "verdict": "sound",
+   "contradicted": [],
+   "unverified": [
+    "\"Baptist ... founded in 1919\"; \"kept it an anchor institution for decades\"; the program list; Thanksgiving/Christmas services",
+    "\"Brought the A's star shortstop to the pulpit as a guest deacon\" - canon list shows Isley Kelley as guest deacon at Foothill Baptist but not that she brought him; \"in the middle of his hot streak\"",
+    "the OARI disconnect quote (matches her Y3C14 life-history line but is not canon given)"
+   ],
+   "repeatsRow": [],
+   "fourthWall": [],
+   "droppedFromBefore": []
+  },
+  {
+   "popid": "POP-00755",
+   "name": "Antoine Vermeer",
+   "verdict": "sound",
+   "contradicted": [],
+   "unverified": [
+    "\"pale stone-and-glass landmark with a diverse congregation\"; \"tall and deliberate\"; evening hours; All Saints draw of more than a thousand; the two quotes",
+    "\"Still points people to the cathedral's job training workshop\" - present tense sits oddly with canon C112 and row saying he retired; not contradicted"
+   ],
+   "repeatsRow": [],
+   "fourthWall": [],
+   "droppedFromBefore": []
+  },
+  {
+   "popid": "POP-00756",
+   "name": "Ramon Solano",
+   "verdict": "sound",
+   "contradicted": [],
+   "unverified": [
+    "\"1923 Catholic church that doubles as a Latino community center\"; seniors lunches and tutoring",
+    "All Saints marigolds/photographs and quotes (canon confirms him in a white alb at the threshold, C97)",
+    "\"Keeps a bench under an old pepper tree ... can be Ramon, not Father\"; the safety-initiative quote"
+   ],
+   "repeatsRow": [],
+   "fourthWall": [],
+   "droppedFromBefore": []
+  },
+  {
+   "popid": "POP-00757",
+   "name": "Daniel Han",
+   "verdict": "sound",
+   "contradicted": [],
+   "unverified": [
+    "\"1892 ... about 300\" (canon supports 300 / 1892); LGBTQ-affirming, Interfaith Council prayer breakfast, emergency fund and all quotes unverified",
+    "present-tense \"Wants his church to be...\" and \"Active in the Interfaith Council\" while row says retired - not contradicted"
+   ],
+   "repeatsRow": [],
+   "fourthWall": [],
+   "droppedFromBefore": []
+  },
+  {
+   "popid": "POP-00758",
+   "name": "Robert Jaston",
+   "verdict": "sound",
+   "contradicted": [],
+   "unverified": [
+    "\"Pentecostal, about 1,200 strong, founded in 1972, known for charismatic worship and youth outreach\"; Easter attendance of 776 and the 'I keep faces' quote; wants straight answers on the safety initiative and stalled transit project (no canon given for him at all)"
+   ],
+   "repeatsRow": [],
+   "fourthWall": [],
+   "droppedFromBefore": []
+  },
+  {
+   "popid": "POP-00759",
+   "name": "Naomi Sterling",
+   "verdict": "sound",
+   "contradicted": [],
+   "unverified": [
+    "\"Temple Beth Or, the city's oldest Jewish congregation, a Reform community of about 700 founded in 1875\" (INSTITUTIONS.md confirms Temple Beth Or, Reform Jewish, Rabbi title, Rockridge)",
+    "\"once came away from a city transit feedback session feeling heard\" - not in her life-history tail or canon given",
+    "91-person vigil and quote"
+   ],
+   "repeatsRow": [],
+   "fourthWall": [],
+   "droppedFromBefore": []
+  },
+  {
+   "popid": "POP-00760",
+   "name": "Yael Bauer",
+   "verdict": "sound",
+   "contradicted": [],
+   "unverified": [
+    "\"Orthodox Jewish, about 250 strong and founded in 1924 ... community eruv\"; seniors lunch; reporter finding her in the kitchen; 'We're not meant to carry it all alone' quote (canon C101 supports rabbi at B'nai Tikvah, expanded pantry and grief circles)"
+   ],
+   "repeatsRow": [],
+   "fourthWall": [],
+   "droppedFromBefore": []
+  },
+  {
+   "popid": "POP-00761",
+   "name": "Idris Karim",
+   "verdict": "sound",
+   "contradicted": [],
+   "unverified": [
+    "\"diverse Muslim community of about 600, founded in 1985, focus on education\"; pantry running since C83 and being the oldest care program; Telegraph storefront walk; quote (no canon given for him)"
+   ],
+   "repeatsRow": [],
+   "fourthWall": [],
+   "droppedFromBefore": []
+  },
+  {
+   "popid": "POP-00762",
+   "name": "Aziz Rahimi",
+   "verdict": "sound",
+   "contradicted": [],
+   "unverified": [
+    "\"African American Muslim heritage, about 400 strong, founded in 1978\"; seniors lunch, tutoring, emergency fund",
+    "\"In C117 ... masjid organized a community grief gathering that drew 56, one of three congregations the Tribune covered\"; \"No one from the masjid has said on the record who or what was being grieved\" (no canon given for him; bio says almost nothing about him personally)"
+   ],
+   "repeatsRow": [],
+   "fourthWall": [],
+   "droppedFromBefore": []
+  },
+  {
+   "popid": "POP-00763",
+   "name": "Kenji Tanaka",
+   "verdict": "sound",
+   "contradicted": [],
+   "unverified": [
+    "\"Jodo Shinshu Buddhist, Japanese-American heritage, about 300 strong, founded in 1926\"; health fair and job training; 41 people through the doors and both quotes (canon given only says senior pastor in Chinatown)"
+   ],
+   "repeatsRow": [],
+   "fourthWall": [],
+   "droppedFromBefore": []
+  },
+  {
+   "popid": "POP-00764",
+   "name": "Tao Lee",
+   "verdict": "sound",
+   "contradicted": [],
+   "unverified": [
+    "\"Helps run a Buddhist sangha of about 500, founded in 2007\"; storefront of gray cushions; Tribune evening in C107; milestones; \"a loyal A's fan who takes the front office personally\"; the C115 'like he was inventory' quote (no canon given; row role is Community Organizer)"
+   ],
+   "repeatsRow": [],
+   "fourthWall": [],
+   "droppedFromBefore": []
+  },
+  {
+   "popid": "POP-00765",
+   "name": "Anand Krishnamurthy",
+   "verdict": "sound",
+   "contradicted": [],
+   "unverified": [
+    "\"Hindu temple of about 400, founded in 1990 ... South Indian traditions\"; C95 Diwali details; neighbors invited in a cycle later; seniors lunch, tutoring, pantry (no canon given for her)"
+   ],
+   "repeatsRow": [],
+   "fourthWall": [],
+   "droppedFromBefore": []
+  },
+  {
+   "popid": "POP-00766",
+   "name": "Manjit Singh",
+   "verdict": "sound",
+   "contradicted": [],
+   "unverified": [
+    "\"Sikh, about 350 strong, founded in 1982\"; C99 Guru Nanak Gurpurab details and 300 fed; the langar quote",
+    "The C117 first-rented-home / grandmother's tea set line is supported by a C117 citizen-page excerpt, not by the canon given"
+   ],
+   "repeatsRow": [],
+   "fourthWall": [],
+   "droppedFromBefore": []
+  },
+  {
+   "popid": "POP-00767",
+   "name": "Miriam Goldstein",
+   "verdict": "sound",
+   "contradicted": [],
+   "unverified": [
+    "\"Jewish Renewal, about 400 strong, founded in 1984\"; food pantry C110, lunch C111, 58-person job training C116, C112 health fair; \"Vinnie Keane walked through and said...\" quote; \"Celeste Tran was there that day too\" (no canon given for her)"
+   ],
+   "repeatsRow": [],
+   "fourthWall": [],
+   "droppedFromBefore": []
+  },
+  {
+   "popid": "POP-00768",
+   "name": "Eleanor Bishop",
+   "verdict": "sound",
+   "contradicted": [],
+   "unverified": [
+    "\"Unitarian Universalist, about 350, founded in 1889, interfaith dialogue and humanist welcome\" (UU Fellowship leader is supported by canon C111); fund C104, lunch C111, tutoring C113",
+    "\"Manny Ellen watched volunteers stacking chairs\" - named observer not in given canon"
+   ],
+   "repeatsRow": [],
+   "fourthWall": [],
+   "droppedFromBefore": []
+  },
+  {
+   "popid": "POP-00769",
+   "name": "Dax Monroe",
+   "verdict": "flagged",
+   "contradicted": [],
+   "unverified": [
+    "Written in first person (\"I paint in public ... That night I said\") while the other bios are third person - voice/format defect, not a fact problem",
+    "\"one of the fair's unofficial anchors\"; \"Uptown Street Fair\"; slow-deliberate-strokes draw (canon given supports only the muralist and the cobalt piece 'Skyline Memory'); the quote"
+   ],
+   "repeatsRow": [],
+   "fourthWall": [],
+   "droppedFromBefore": []
+  }
+ ]
+}

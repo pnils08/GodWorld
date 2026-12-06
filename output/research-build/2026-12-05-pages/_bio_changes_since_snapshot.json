@@ -1,0 +1,426 @@
+[
+ {
+  "popid": "POP-00005",
+  "name": "Mags Corliss",
+  "tier": "2",
+  "role": "Editor-in-Chief",
+  "was": "",
+  "now": "Runs the Bay Tribune's newsroom with final say on what goes to print, calls the front-page lead and narrates each Cycle Pulse edition in a steady first person. Holds the paper to a truth standard: won't stretch what she can't stand behind, and says so in print when the record doesn't reconcile. When the Tribune called a front-office move too early, she owned it in her Editor's Desk column and ran the correction. Calm on deadline; credits her reporters by name and closes each edition with what she's watching next. A lifelong A's fan who still wears her green-and-gold jacket, and writes people profiles, not contracts."
+ },
+ {
+  "popid": "POP-00013",
+  "name": "Maria Keen",
+  "tier": "2",
+  "role": "Journalist, Cultural Liason",
+  "was": "",
+  "now": "Grew up in Fruitvale, eight blocks from St. Columba, and has covered Oakland's neighborhood life for the Bay Tribune for more than a decade, from First Friday and street festivals to the churches, mosques and temples that feed the city. Writes in first person from where she's standing: arrives, lets a neighbor talk, and closes on a quiet image. Treats congregations, pantries and folding chairs as the city's real infrastructure, set against money that hasn't arrived yet. On the day the city named its pilot districts, she went back inside her childhood church and found it already doing the work: \"The door at St. Columba stayed open.\" Warm, street-level and unsentimental about policy."
+ },
+ {
+  "popid": "POP-00024",
+  "name": "Henry Rivas",
+  "tier": "2",
+  "role": "Starting Pitcher, Oakland A's",
+  "was": "Born 2013, Oakland native. Starting pitcher, Oakland Athletics. $28.2M contract. Spring opener: 3.0 IP, 4K, 1 ER. The rotation depth behind Coles and Dillon — reliable, never flashy, never unreliable. Anthony: \"The depth behind the top of this staff is real. Rivas has never been flashy. He has also never been unreliable.\" Part of the core that makes the post-dynasty transition possible. Lives in Uptown.",
+  "now": "A first-round pick who spent four seasons with Philadelphia before a 2037 trade brought him to Oakland. A command-first right-hander who out-executes hitters rather than overpowering them, working off a 12-6 curveball; the staff's ace in 2040 and its No. 2 in 2041. Threw a complete-game shutout to keep the A's alive in the 2040 ALCS, came back from a dislocated shoulder in 2041 with seven scoreless innings, then pitched the game of his career: a complete-game win in Philadelphia in Game 4 of the 2041 World Series. Quiet and steady, never flashy; replays pitch sequences on the drive home and cooks old family recipes."
+ },
+ {
+  "popid": "POP-00033",
+  "name": "John Ellis",
+  "tier": "2",
+  "role": "Starting Pitcher, Oakland A's",
+  "was": "Born 2017. Starting pitcher, Oakland Athletics. Youngest arm on the staff at 24. $780K contract — pre-arbitration. Part of the next-generation rotation alongside Travis Coles. Still developing but on the roster. Lives in Laurel.",
+  "now": "A 2033 second-round pick who came to Oakland in a 2035 trade with the Angels and broke into the rotation in 2040, finishing second in Rookie of the Year voting. A command-first right-hander whose fastball plays up by location, with a cutter and slider as his put-away pair. Mild-mannered and easy to overlook, he quietly won 20 games in 2041 as the staff's low-key ace. Ended the Yankees' 2041 season with a complete-game shutout in ALDS Game 4 in New York, scattering four singles and walking nobody, then bounced back from a rough ALCS start to win Game 5 of the World Series, the clincher."
+ },
+ {
+  "popid": "POP-00036",
+  "name": "Marcus Osei",
+  "tier": "2",
+  "role": "Former Deputy Mayor (Econ Dev)",
+  "was": "Deputy Mayor of Oakland. Has not appeared publicly in several weeks due to a serious health condition. His absence has created a visible gap in city executive operations during a critical policy period.",
+  "now": "Spent his career as the city's lead negotiator on public-private stadium deals, including the Baylight District plan to keep the A's in Oakland, part of the pragmatic center that made things happen behind closed doors while the Mayor took the podium. A traffic collision put him in the hospital in serious condition, and he kept trying to work from his hospital bed. As the recovery stretched on, the Mayor permanently moved his economic development portfolio to another deputy without explanation, and he has not returned to it. Known as a tough one; a name most residents couldn't pick out of a lineup."
+ },
+ {
+  "popid": "POP-00041",
+  "name": "Keisha Ramos",
+  "tier": "2",
+  "role": "Director, Baylight Redevelopment Authority",
+  "was": "",
+  "now": "Appointed to carry out the Baylight District stadium plan, she runs the build day to day: site mobilization, piling, local hiring and the Phase II bid. Relentless on schedule and plain about what is and isn't done; she calls her targets binding, not aspirational, and won't sign off on a milestone the evidence hasn't earned. Will publicly flag her own project's shortfalls, like the low share of women in the trades, and set up a fence-line hotline that answers neighbors within 48 hours. When oversight pushed to pause the project until a public dashboard was ready, she refused: \"that's not how capital mobilization works.\""
+ },
+ {
+  "popid": "POP-00042",
+  "name": "Ramon Vega",
+  "tier": "2",
+  "role": "City Council District 4",
+  "was": "City Council President, District 4, Independent. Controls the floor schedule. Voted NO on OARI but later signaled data-contingent openness. Calendared the Fruitvale Transit Hub Phase II ($230M) for full council vote. Process-oriented, skeptical but movable.",
+  "now": "An Independent between the council's blocs who presides over it, setting the floor schedule and running its hearings. Process first: wants a paper trail and clerk-verified filings, and attaches conditions and checkpoints to what he backs. Skeptical but movable on data. Voted no on the OARI program over its disbursement and reporting, said the vote deserved honest scrutiny \"including me,\" and switched to yes on its renewal once his district was included. Carried the Fruitvale Transit Hub to an 8-0 vote, and describes his power plainly: \"I set the floor schedule, I run the hearing, and I cast one vote like everyone else.\""
+ },
+ {
+  "popid": "POP-00044",
+  "name": "Elliott Crane",
+  "tier": "2",
+  "role": "City Council District 6",
+  "was": "",
+  "now": "Leads the council's business caucus and has long been its main voice for developer interests, a fiscal hawk whose rule is verify first, spend second. A serious injury put him in the hospital, and for a stretch he took part by video link, voting no on the OARI program and the Baylight plan, before returning to the dais to cast the ninth vote for the apprenticeship pipeline. Holds back renewals until a signed line-by-line ledger and an independent audit are in hand: \"I'd rather lose a vote on schedule than win one on a lie.\" His defining break came on the Stabilization Fund, which he had opposed, when he crossed his own caucus to pass it: \"Yes… With conditions I intend to detail in writing.\""
+ },
+ {
+  "popid": "POP-00051",
+  "name": "Desmond Morton",
+  "tier": "2",
+  "role": "Left Fielder, Oakland A's",
+  "was": "",
+  "now": "A 2034 fifth-round pick who came to Oakland in a 2037 trade with the White Sox; grew up in Amsterdam playing soccer until a coach noticed how he tracked fly balls. A five-tool prospect who debuted in 2041 with three hits and finished at .291 with 28 steals: a pull hitter who handles breaking balls, with a strong arm and speed. Became a postseason hero as a rookie, homering and then winning ALDS Game 1 against the Yankees with a walk-off single in the 14th, and homering again in the World Series. Now in a crowded fight for playing time in the outfield, he keeps his head down and lets his play make the case."
+ },
+ {
+  "popid": "POP-00056",
+  "name": "Mint Condition",
+  "tier": "2",
+  "role": "Unknown Speculative Internet Blogger",
+  "was": "",
+  "now": "Posts under the handle MintConditionOakTown and has never given a real name; the Tribune runs his posts tagged unverified. Writes all-lowercase rumor feeds and conspiracy threads, mostly about the A's front office, plus nightlife gossip; admits most of it is unconfirmed, posts it anyway, and asks readers to drop their theories below. Unreliable but sometimes right by accident: early rumor dumps about a franchise legend retiring and a star being traded both came true. His biggest scoop was flagging that the NBA had put Oakland on its expansion list and tying it to the Baylight arena site. In his words: \"I'm not a journalist. I'm a guy with a phone and a bus pass.\""
+ },
+ {
+  "popid": "POP-00057",
+  "name": "Rachel Torres",
+  "tier": "2",
+  "role": "Public Safety",
+  "was": "Born 1999, Oakland. Former Oakland Police Department public information officer who crossed over to journalism; the rank rides along as an earned credential, not a current commission, and the Tribune keeps it on her byline because it is the whole reason readers trust the copy. Covers crime, safety events and the OPD interface from Uptown. Writes incident analysis rather than incident reports — pursuit protocols, dispatch categories, what \"no report filed\" actually means — and interviews officers by name, age and years of service. Finds the story in the gap between what happened and how it got categorized. Masters degree, divorced, no children. A quarter-century across the two careers; last promoted C98. Her net worth outruns her Tribune salary several times over: the police years are still on the books.",
+  "now": "Writes for the Tribune under the byline Sgt. Rachel Torres, covering crime, public safety and the police department with an insider's command of how the work gets done. Writes incident analysis rather than incident reports: pursuit protocols, dispatch categories, what \"no report filed\" actually means, and the gap between what happened and how it got categorized. Names officers with their age and years on the job, distrusts a flattering ratio, and files records requests when the numbers don't add up. In \"Temescal's Eight: Why an Arrest Is Not a Clearance,\" she pressed the chief on his district's figures and closed on her own terms: \"Until the file comes back, that gap stays open.\""
+ },
+ {
+  "popid": "POP-00126",
+  "name": "Orion Kerkering",
+  "tier": "2",
+  "role": "Retired former As",
+  "was": "",
+  "now": "A right-handed reliever drafted in the fifth round in 2022 who came up with Philadelphia and passed through Minnesota before four seasons in Oakland's bullpen, 2029 to 2032, a stretch that took in the 2030 and 2031 championships. A middle-relief and setup arm built on a sweeper, a 98-mph four-seamer and a sinker; durable and rarely flashy, he finished with 912 appearances, 212 holds and a 3.21 ERA. Remembered as one of the dynasty's unsung arms, covering the innings before the closer came in. His best year in Oakland was his last, 2032: a 1.70 ERA with 22 holds. Finished his career in Kansas City and retired in 2040."
+ },
+ {
+  "popid": "POP-00128",
+  "name": "Kris Bubic",
+  "tier": "2",
+  "role": "Retired former As / Bubic Burgers",
+  "was": "",
+  "now": "A left-handed starter and 2018 first-round pick who came up with Kansas City and spent 2027 to 2030 as a veteran pillar of Oakland's rotation, bridging the dynasty's starting staffs with a sinker-changeup mix and quiet composure. A two-time All-Star who pitched for six clubs, finishing 161-129 with a 3.64 ERA before retiring in 2040. His burger place sits in the Baylight District. Still eats at the counter of the West Oakland cafe he went to after games, where the cook sets his plate down without being asked: \"Back then I was just eating. Now I'm actually here.\""
+ },
+ {
+  "popid": "POP-00129",
+  "name": "Dalton Rushing",
+  "tier": "2",
+  "role": "Retired former As, Youth Baseball Coach",
+  "was": "Former A's player turned youth baseball coach in Chinatown. Part of the pattern of dynasty-era athletes investing in local youth development, paralleling Vinnie Keane's West Oakland Academy.",
+  "now": "A 2022 first-round pick who came up with the Dodgers and caught for Oakland from 2027 to 2038, the steady presence behind the plate through the dynasty years. Known for talking pitchers off ledges and playing through bruises while still hitting 20 home runs a year; won three Gold Gloves and three Silver Sluggers, made the 2031 All-Star team and finished with 233 home runs. Played a last season with the Giants in 2039. Now coaches at the free baseball academy that opened in a converted West Oakland firehouse."
+ },
+ {
+  "popid": "POP-00136",
+  "name": "Rafael Montez",
+  "tier": "2",
+  "role": "Police Chief",
+  "was": "",
+  "now": "Ran Internal Affairs before taking command and leads on strict accountability and clean public communication: measured, factual, controlled. Refuses flattering numbers; an arrest is an intake, not a clearance, and he won't improvise a figure for the press. Neutral when the OARI alternative-response program launched, he sat on its dispatch protocol until the mayor issued an ultimatum, then signed it and set up \"two lanes, one dispatch\": behavioral health leads those calls while officers stage nearby. The morning a councilmember held a press conference naming him as the program's obstacle, he signed before lunch, issued a written statement and held no press conference of his own."
+ },
+ {
+  "popid": "POP-00143",
+  "name": "Clarissa Dane",
+  "tier": "2",
+  "role": "DISTRICT ATTORNEY",
+  "was": "",
+  "now": "A former federal prosecutor known for a high conviction rate and public transparency; sharp and uncompromising in tone. Community sentiment is noted for context but doesn't set her charging priorities. Keeps the federal habit of wanting to build the case herself, and keeps her own figures when the public file doesn't match. After two cycles of silence on the OARI alternative-response program, she backed its diversion model as a partner, not an obstacle, set three legal gates before expansion (scene-safety authority, evidence protocols, and where her discretion stays), offered to publish a quarterly audit of the cases it sends her office, and closed all three within a few cycles."
+ },
+ {
+  "popid": "POP-00154",
+  "name": "Lila Mezran",
+  "tier": "2",
+  "role": "Journalist, Health Desk",
+  "was": "",
+  "now": "A former ER nurse who writes as Dr. Lila Mezran: calm, clinical and exact, no dramatics, no assumptions. Works from case files and event logs, tracks the numbers across cycles, says what the record can and can't show, and closes on what to watch. Her signature line: \"Interesting is doctor-speak for concerning.\" Tracked the unexplained Laurel and Uptown clusters, the Temescal health arc and the health center from proposal to groundbreaking, refusing to let construction stand in for care: \"The cranes are up. The chart hasn't moved.\" At an A's press conference during the Temescal crisis, she set aside predictions and asked what the organization was actually doing for residents right now."
+ },
+ {
+  "popid": "POP-00155",
+  "name": "Trevor Shimizu",
+  "tier": "2",
+  "role": "Journalist, Transit & Infastructure",
+  "was": "",
+  "now": "Trained as a civil engineer and covered Bay Bridge maintenance before joining the Tribune; reports utilities, transit, outages and structural failures, and knows a routine outage from a structural one. Thinks in systems: precise, technical, careful to call a likely cause plausible rather than proven. \"I don't traffic in theories. I note what the data shows.\" Always asks who checks the work after a deadline passes. Builds N-scale models of Oakland's 1952 rail network. His defining story: the week the council authorized $2.1 billion in Baylight bonds, he pointed out that no one on the floor raised the city's $60 million maintenance gap: \"The math will not hold forever.\""
+ },
+ {
+  "popid": "POP-00158",
+  "name": "Kai Marston",
+  "tier": "2",
+  "role": "Journalist, Arts & Entertainment",
+  "was": "",
+  "now": "A former music blogger with deep Oakland roots who covers galleries, musicians, murals, First Fridays and the city's famous faces. Writes vivid, present-tense scenes in the first person, quoting the artists and workers she finds on the street. Lately weighs ledger fame against what the block actually shows and refuses to overclaim: \"I have no record that his name has moved a single business on this block, and I won't pretend otherwise.\" Tends to close on a question rather than a verdict. Her best-known find: a newspaper clipping about an A's player taped to the door of his Rockridge building, \"a strange kind of shrine,\" which the paper's lead story credited to her."
+ },
+ {
+  "popid": "POP-00159",
+  "name": "Sharon Okafor",
+  "tier": "2",
+  "role": "Journalist, Lifestyle",
+  "was": "",
+  "now": "Trained in psychology and writes about why people do what they do: daily routines, behavior trends and local rituals, in a warm, analytical, accessible voice. Reports by staying put at one venue, a coffee line, a teahouse, a construction site from first light to dusk, quoting ordinary people and setting what they do against the city's own readings. \"The Teahouse isn't the story. It's the symptom.\" Her signature piece came when two hundred people lined up for coffee to go during the city's high-signal stretch; she spent two mornings in that line and found nobody could say why they needed to keep moving, down to the manager, who admitted to not sitting down in eight cycles either."
+ },
+ {
+  "popid": "POP-00210",
+  "name": "Depak Ying",
+  "tier": "2",
+  "role": "Server",
+  "was": "",
+  "now": "A restaurant server whose name kept coming up around the city until he became a familiar face. A connector: part of the slate-night crowd that binds the bakers, servers and line cooks together, and the neighbor who helped paint over graffiti on the rec center wall and plays the ninth inning on the porch radio for the whole street. Quoted twice in the Tribune on the stalled Fruitvale Transit Hub, frustrated that nobody seemed to be in charge: \"it feels like no one's stepping up to take responsibility.\" The paper left him at work, wiping down a table his coworker had just cleared, then going back to his own."
+ },
+ {
+  "popid": "POP-00231",
+  "name": "Calvin Turner",
+  "tier": "2",
+  "role": "Mechanic",
+  "was": "",
+  "now": "Runs his own repair shop on East 14th Street and reads the city like a car: potholes wreck alignment, alignment eats tires, \"it cascades.\" A skeptical realist who watched Phase I of the transit hub fall apart and judges Phase II by what gets built, not announced: \"I've heard 'the program is in place' before the program was actually in place.\" Volunteers at St. Columba, unloading pallets for the Saturday food pantry and locking up the fellowship hall, and started going to its Thursday lunch after his mother died, because she used to. The Tribune opened its front page on the $230 million Phase II with him outside his shop: \"Phase I was supposed to fix it. Phase II better actually do it.\""
+ },
+ {
+  "popid": "POP-00288",
+  "name": "Marcus Wright",
+  "tier": "2",
+  "role": "Server",
+  "was": "",
+  "now": "Waited tables for decades and became the Tribune's go-to skeptic on the Stabilization Fund. Wrote to the letters page that the fund needed six votes and he wasn't sure it had them, then kept counting: \"I've been here long enough to know the pattern.\" Distrusts announcements, frameworks and press releases, and measures a program by whether a family actually stays because of it: \"Show me a family that stayed because of this fund. Then I'll believe it.\" The night the fund passed 6-3, he stood outside City Hall in the overcast dark and set his terms: \"Now I want to see a dollar amount with my name on it. Not a press release. Not a framework. A check.\""
+ },
+ {
+  "popid": "POP-00505",
+  "name": "Nina Chen",
+  "tier": "2",
+  "role": "City Council District 8",
+  "was": "",
+  "now": "The Civic Reform Coalition's most disciplined messenger on the council. Votes no until the math is shown: against the Stabilization Fund over reserves dropping below the 15 percent target, and against the Health Center, the Baylight bond and OARI, asking each time for a fiscal impact or phased implementation analysis first. Talks in deadlines and figures, not speeches: \"Day 30 of 45. Zero operational teams. The math doesn't work.\" Goes quiet when pressed for comment. When her cost-per-call case against OARI collapsed after the $420 figure was corrected to $2,807, she said so on the record: \"I voted no on a $420 figure. The figure was $2,807. Those are not the same vote.\""
+ },
+ {
+  "popid": "POP-00508",
+  "name": "Freddie Silecki",
+  "tier": "2",
+  "role": "Former MUBA player, Hall of Famer",
+  "was": "Retired MUBA Hall of Famer living in Piedmont Ave. One of three HOFers who settled in Oakland after their careers, reflecting the city's gravitational pull during the dynasty era.",
+  "now": "A left-handed center with a David Robinson-style game, he anchored Michigan through the years the semi-pro MUBA became a sensation: two MVPs, two championships, and still the league's all-time leading scorer. Settled in Oakland when his playing days ended, one of three of the league's greats the city drew in during the dynasty era. Stayed in the game afterward, coaching kids in MUBA as the Coach Freddie who nudged them forward, and still asks whether the city's youth programs reach the kids who need them. Ran into a councilmember at the bakery and told her straight: \"You got kids who don't even know these programs exist.\""
+ },
+ {
+  "popid": "POP-00509",
+  "name": "Johhny Necklar",
+  "tier": "2",
+  "role": "Former MUBA player, Hall of Famer",
+  "was": "Retired MUBA Hall of Famer living in Rockridge. One of three HOFers in Oakland post-career. Shares the neighborhood with the Dillon family and fellow HOFer Billy.",
+  "now": "The MUBA's first star: MVP and champion with Tennessee in the league's inaugural season, then two more of each, finishing with three MVPs, three titles and the second-most points in league history. Settled in Oakland when his playing days ended, one of three of the league's greats who made the city home. Life after the game runs slower. A winter illness laid him up for a good while, and he came back from it on his own terms, walking to the diner for the sun on his back and stopping twice on the way: \"My body tells me when it's ready, not the sky.\""
+ },
+ {
+  "popid": "POP-00510",
+  "name": "Billy Storip",
+  "tier": "2",
+  "role": "Former MUBA player, Hall of Famer",
+  "was": "Retired MUBA Hall of Famer living in Rockridge. Third of three HOFers residing in Oakland — the concentration itself is a dynasty-era artifact.",
+  "now": "Shooting guard on Michigan's two MUBA championship teams, playing beside the league's all-time leading scorer in the years the semi-pro league became a sensation. Settled in Oakland when his playing days ended, the third of the league's greats the city drew in during the dynasty era. Keeps a low profile now and has never been quoted in the Tribune, but he still reads every word of it: when his neighborhood started to boom, he read the whole paper front to back with his coffee going cold beside it."
+ },
+ {
+  "popid": "POP-00528",
+  "name": "Deacon Seymour",
+  "tier": "2",
+  "role": "Manager, Oakland A's",
+  "was": "",
+  "now": "Took the long way to the dugout: an 11th-round Royals pick out of Mississippi State, he spent 11 big-league seasons bouncing between short, second, third and left, never an All-Star, then worked his way up through player development to bench coach. The A's hired him without a single game managed, on the strength of how he studies the game: successful teams, he told them, \"start protecting success instead of studying it.\" Calm and analytical, credits his players, keeps a clipboard and believes leadership is listening. His rookie season ended 127-35, the most wins in history, with Manager of the Year and a World Series title."
+ },
+ {
+  "popid": "POP-00536",
+  "name": "Evan Morello",
+  "tier": "2",
+  "role": "Actor",
+  "was": "",
+  "now": "A local actor who has \"been in a few things,\" with no credit anyone can name, yet for a stretch he was Oakland's most famous face: the name the paper kept listing among the city's celebrities and the one people spotted at its big nights, from a star-studded charity gala to the Winter Riverfront Festival, where he stood by the food vendors eating from a paper bowl like everyone else. The spotlight has since moved on, and he seems fine with it. The morning the corner store's newspapers came without their rubber bands, he called it \"a small mercy, a quiet morning where nothing needed to be performed.\""
+ },
+ {
+  "popid": "POP-00540",
+  "name": "Jade Orion",
+  "tier": "2",
+  "role": "Musician",
+  "was": "",
+  "now": "A musician who blends electronic textures with live guitar and built her name the slow way: side-street stages at First Friday, private sets, weeknight shows in half-full rooms, and a long run as one of the city's familiar famous faces. Plays her fame down: \"I'm not sure what you mean by 'rising fame.'\" What she measures is who keeps coming back, like the late-shift workers who show up because she'll play something slow enough for the walk home. As she put it: \"It's not about numbers. It's about who decides the next one is worth their time again.\""
+ },
+ {
+  "popid": "POP-00591",
+  "name": "Selena Grant",
+  "tier": "2",
+  "role": "Journalist - The Oakland Oaks Beat Reporter",
+  "was": "Grew up watching Bulls games at her grandmother's apartment and played Division III point guard at Oberlin. Covered the Bulls for the Tribune's Chicago bureau from the branch's first night — five years on the beat through Paulson's run: the three kids he picked from the world, the deadline the front office on West Madison went all-in, the summer the city read his silence. Covered Adash Stanley from his first Bulls tape. 'I watched this team play fifty-four games before I was willing to call it real.' The Tribune relocated her to Oakland to follow Paulson from Chicago and cover the expansion Oaks. Calls Anthony Raines on Tuesdays to argue whether basketball numbers mean what baseball's do.",
+  "now": "Played Division III point guard at Oberlin and spent five years covering the Pistons for a Detroit outlet that folded before the Tribune took her on. Filed the first transmission from the paper's Chicago bureau and covered the Bulls through their Finals run, getting a deadline trade ahead of most national outlets off months of front-office sourcing. Turned down national offers to stay. Writes the Oaks as \"board reads\": what the record establishes, what it doesn't, and what the front office still owes. Slow to call anything real: \"I watched this team play fifty-four games before I was willing to call it real.\""
+ },
+ {
+  "popid": "POP-00598",
+  "name": "Vladimir Gonzalez",
+  "tier": "2",
+  "role": "Right Fielder, Oakland A's",
+  "was": "Right fielder living in Fruitvale. Active player in GAME mode. Neighborhood adjacent to the Fruitvale Transit Hub Phase II project.",
+  "now": "A first-round pick in 2031 who came over in a 2034 trade with Kansas City and was World Series MVP in his 16-game debut season in 2037. A right-handed pull hitter with elite vision and a Clutch Specialist tag; hit over .330 in 2040 before a fractured wrist and then a broken ankle shut him down. Broke out in 2041 with 28 homers and 4.7 WAR, homered in the 14-inning ALDS opener and hit two more in an ALCS game, then signed a five-year extension. Steady in the clubhouse. On a crowded outfield: \"I earned my spot, sure, but I remember what it was like trying to crack a crowded room.\""
+ },
+ {
+  "popid": "POP-00636",
+  "name": "Luis Navarro",
+  "tier": "2",
+  "role": "Journalist, Managing Editor & Investigations",
+  "was": "Grew up in Fruitvale. Eight years at a wire service before the Tribune brought him on for deeper investigative work; now Managing Editor and head of Investigations. Keeps a running list taped inside his desk drawer — every unanswered request, the day he sent it, and the day count.",
+  "now": "Built his name on day counts and open files: the OARI countdown, the Transit Hub files, Baylight, the youth apprenticeship gap. Opens with \"Here's what we know,\" prints \"no response by press time,\" and won't over-read the data or invent a crisis to fill a silence. Asks the same question seventeen different ways and keeps a running document of the questions he hasn't answered yet. Holds his own paper to the same standard: corrected its \"Enters Construction\" headline and owned the gap in his own earlier feature. On a record that didn't add up: \"I'm not calling that a lie. I'm calling it a pattern worth writing down.\""
+ },
+ {
+  "popid": "POP-00688",
+  "name": "Merkin Jumper",
+  "tier": "2",
+  "role": "Social Services Caseworker",
+  "was": "Generated fame on his time on \"Undocked\"",
+  "now": "Became a local name on UNDOCKED, flying the ship Theoria across seven episodes from C103 to C107. Opened by riding out a fuel shortage at the station and logging the lesson: \"Always verify station fuel reserves before undocking.\" His best run was a 140-credit belt haul; finished 19th with 222 credits, no combat and no mishaps, and led the board for one cycle. The Tribune credited his run with lifting foot traffic and sales on his blocks. Earnest and plain on camera, always steering back to the people he serves: \"I'm proud to be a part of this community and to be able to help those in need.\""
+ },
+ {
+  "popid": "POP-00742",
+  "name": "Maya Torres-Dillon",
+  "tier": "2",
+  "role": "Bay Conservation Alliance Advisory board, High School Science Teacher",
+  "was": "Bay Conversation Alliance Advisory board member, High school science teacher with a marine biology background. Married to Benji Dillon (five-time Cy Young). Maintains her own professional identity in education while being married to one of Oakland's most prominent athletes. Lives in Rockridge.",
+  "now": "An artist and conservationist who prefers the work to the spotlight. Her board work tracks shoreline health from Richmond to Alameda, and she consulted on the Baylight District's environmental review and the waterfront remediation. In the classroom she distrusts tidy numbers; on a 76% college-ready figure: \"It's a real signal, but it's not the whole story.\" Kept her classroom and civic posts through her family's most public years. On building by the water: \"The Bay is a system. You can't build on it without understanding what you're building into. The tides don't care about your timeline.\""
+ },
+ {
+  "popid": "POP-00744",
+  "name": "Tomas Renteria",
+  "tier": "2",
+  "role": "Podcast Host / Line Cook",
+  "was": "",
+  "now": "Came up running the lunch shift at his family's taqueria on International Blvd, the place his grandmother opened in 2009. Records vox pops on his smoke break, turns his coworkers into a focus group, and is known for listening more than talking. Watches who gets pushed out of a neighborhood and says it plainly: \"I'm not against anyone being here. I'm against nobody noticing what it cost.\" His best-known line, from the paper's \"Who Works Here\" piece: \"They eat a five-dollar taco in a neighborhood that used to be full of five-dollar-taco people and they don't notice that those people are gone.\""
+ },
+ {
+  "popid": "POP-00753",
+  "name": "Eunice Marston",
+  "tier": "2",
+  "role": "Senior Pastor / Faith Leader",
+  "was": "",
+  "now": "Her congregation is historic mainline, founded in 1853, with a social justice focus, and she runs the building as the neighborhood's room: food pantry, job training, tutoring, a prison ministry and a health fair all go through it. When people were worn down, the church held a community grief gathering on her reasoning: \"They aren't looking for a program or a panel. They just want a room where the air doesn't feel so heavy.\" When 72 people came in for crisis support and 237 came back for Epiphany, she called it one job: \"It's all part of the same work.\" Stops in the aisle before she sits, and closes the folding-chair row on her way out."
+ },
+ {
+  "popid": "POP-00754",
+  "name": "Ophelia Brenner",
+  "tier": "2",
+  "role": "Senior Pastor / Faith Leader",
+  "was": "",
+  "now": "Her congregation is Baptist, 5,000 strong and founded in 1919, and she has kept it an anchor institution for decades: food pantry, seniors lunch, job training, health fairs and a youth program, with Thanksgiving and Christmas services that fill the sanctuary. The city knows her as the one who keeps the doors open. Brought the A's star shortstop to the pulpit as a guest deacon for the season's observance, in the middle of his hot streak. Says it plainly when the official story doesn't match what she hears: \"I've noticed that there seems to be a disconnect between what's being reported about the initiative's progress and the concerns I'm hearing from my community about safety.\""
+ },
+ {
+  "popid": "POP-00755",
+  "name": "Antoine Vermeer",
+  "tier": "2",
+  "role": "Senior Pastor / Faith Leader",
+  "was": "",
+  "now": "Spent years at the head of the Cathedral of the Living Word, the pale stone-and-glass landmark with a diverse congregation, and moved through it tall and deliberate, like he was built for the space. Kept its doors open in the evenings, opened them wider for crisis response, and ran a food pantry, job training and a neighborhood cleanup out of it. His All Saints service drew more than a thousand, and his line for the season was plain: \"The season teaches people to remember.\" Still points people to the cathedral's job training workshop: \"It's a valuable resource for our community.\""
+ },
+ {
+  "popid": "POP-00756",
+  "name": "Ramon Solano",
+  "tier": "2",
+  "role": "Senior Pastor / Faith Leader",
+  "was": "",
+  "now": "Long the priest of St. Esperanza Parish, the 1923 Catholic church that doubles as a Latino community center, built around families, seniors lunches and tutoring. For All Saints he stood at the threshold in his white alb among the marigolds while families carried in photographs of their dead: \"All Saints is a day we remember those who've shaped us... The ones we've lost. The ones we're still learning from.\" Trusts what he sees on his own block over what the city reports, and said so about its safety initiative: \"from what I see in my neighborhood, it's not entirely clear that's happening.\" Keeps a bench under an old pepper tree by the community garden, where he can be Ramon, not Father."
+ },
+ {
+  "popid": "POP-00757",
+  "name": "Daniel Han",
+  "tier": "2",
+  "role": "Senior Pastor / Faith Leader",
+  "was": "",
+  "now": "Long the pastor of Adams Point United Methodist, the 1892 progressive, LGBTQ-affirming congregation of about 300. Opened its sanctuary to the neighborhood two cycles running, with tea, donated food and someone to talk to: \"We're progressive, we're affirming, we're open. But sometimes I think people just need to know they can walk through the door.\" Active in the Interfaith Council and hosted its prayer breakfast. When the church started an emergency assistance fund for families squeezed by rent hikes and repairs, he gave the credit away: \"This was their decision, not mine, I just helped count the offering.\" Wants his church to be \"the place that slows down long enough to catch folks.\""
+ },
+ {
+  "popid": "POP-00758",
+  "name": "Robert Jaston",
+  "tier": "2",
+  "role": "Senior Pastor / Faith Leader",
+  "was": "",
+  "now": "His congregation is Pentecostal, about 1,200 strong and founded in 1972, known for charismatic worship and youth outreach. In hard cycles it has opened its doors for community support, and through ordinary weeks it keeps a food pantry and a seniors lunch going. Doesn't count attendance: \"I keep faces.\" At Easter, with 776 in the pews, he figured about half were faces he knew from the pantry line or the lunch table, and the rest came for the holiday in their Sunday best: \"And you know what? That's okay.\" Has wanted straight answers from the city on its safety initiative and the stalled transit project, and is glad when Oakland's faith communities gather together."
+ },
+ {
+  "popid": "POP-00759",
+  "name": "Naomi Sterling",
+  "tier": "2",
+  "role": "Senior Pastor / Faith Leader",
+  "was": "",
+  "now": "Long the rabbi of Temple Beth Or, the city's oldest Jewish congregation, a Reform community of about 700 founded in 1875 and active in interfaith work. Its high holy days fill the sanctuary, and in hard cycles it has opened its doors for community support, run job training workshops and kept a food pantry going. Values the work Oakland's faith communities do together, and once came away from a city transit feedback session feeling heard. When the temple held a vigil for community healing, 91 came, and she wanted them to leave knowing they weren't carrying any of it alone: \"Not to fix everything, but to be in the room with you while life is heavy.\""
+ },
+ {
+  "popid": "POP-00760",
+  "name": "Yael Bauer",
+  "tier": "2",
+  "role": "Senior Pastor / Faith Leader",
+  "was": "",
+  "now": "Her congregation is Orthodox Jewish, about 250 strong and founded in 1924, known for traditional observance and for keeping a community eruv. It keeps the high holy days, has opened its doors for community support in a hard cycle, and runs a seniors lunch program and a food pantry. In that hard cycle she expanded the pantry and hosted healing and grief circles, and a reporter found her in the kitchen after one, refilling coffee and checking the pantry table. Says faith has always been about connection, admits to moments of feeling overwhelmed, and reminds herself: \"We're not meant to carry it all alone.\""
+ },
+ {
+  "popid": "POP-00761",
+  "name": "Idris Karim",
+  "tier": "2",
+  "role": "Senior Pastor / Faith Leader",
+  "was": "",
+  "now": "His congregation is a diverse Muslim community of about 600, founded in 1985 and known for its focus on education. Its food pantry, running since C83, is the oldest care program on the neighborhood's record. In a hard cycle it expanded its pastoral counseling, and it has since marked a seniors lunch milestone and opened a new job training session. Walks past empty storefronts on Telegraph after service and has grown frustrated that civic projects stall while the need doesn't: \"A lot of good ideas get stuck because people don't trust the process or each other. It's hard to move forward when there's no unity.\""
+ },
+ {
+  "popid": "POP-00762",
+  "name": "Aziz Rahimi",
+  "tier": "2",
+  "role": "Senior Pastor / Faith Leader",
+  "was": "",
+  "now": "His congregation is of African American Muslim heritage, about 400 strong and founded in 1978. Its work runs through ordinary weeks: a seniors lunch that has marked milestones, a food pantry, an after-school tutoring program that has expanded, and an emergency assistance fund. In C117, a hard week, the masjid organized a community grief gathering that drew 56, one of three congregations the Tribune covered answering a crisis that week. No one from the masjid has said on the record who or what was being grieved."
+ },
+ {
+  "popid": "POP-00763",
+  "name": "Kenji Tanaka",
+  "tier": "2",
+  "role": "Senior Pastor / Faith Leader",
+  "was": "",
+  "now": "His temple is Jodo Shinshu Buddhist, of Japanese-American heritage, about 300 strong and founded in 1926. In hard cycles it has opened its doors for community support, hosted a health fair and started job training sessions. Careful not to speak past what he has seen: asked what brought 41 people through those doors in a crisis, he said he wasn't sure. Watches for the neighbors the sick counts miss: \"The numbers tell us how many are sick, but they don't tell you about the quiet ones.\" Sees Oakland's congregations as a network of care: \"It's a reminder that we're not alone.\""
+ },
+ {
+  "popid": "POP-00764",
+  "name": "Tao Lee",
+  "tier": "2",
+  "role": "Community Organizer",
+  "was": "",
+  "now": "Helps run a Buddhist sangha of about 500, founded in 2007, diverse and grounded in social justice dharma. It is a modest storefront of gray cushions and folding chairs, kept open for practice without agenda or expectation, and the Tribune spent an evening there in C107. Its seniors lunch has marked a milestone, its youth program has held a graduation, and new members keep joining. A loyal A's fan who takes the front office personally: in C115 he was still sore that a young local pitcher who threw a shutout got moved along \"like he was inventory.\""
+ },
+ {
+  "popid": "POP-00765",
+  "name": "Anand Krishnamurthy",
+  "tier": "2",
+  "role": "Senior Pastor / Faith Leader",
+  "was": "",
+  "now": "Leads a Hindu temple of about 400, founded in 1990 and rooted in South Indian traditions and cultural programs. Diwali is its biggest season: in C95 the observance filled every chair, with garlands, clay lamps, children carrying candles in the procession and a dinner line back to the kitchen, and a cycle later the temple invited its neighbors on the block inside. In hard cycles it has opened its doors for community support, and it has since marked a seniors lunch milestone, expanded its after-school tutoring and run a food pantry. Believes places like it play a vital role in bringing people together."
+ },
+ {
+  "popid": "POP-00766",
+  "name": "Manjit Singh",
+  "tier": "2",
+  "role": "Senior Pastor / Faith Leader",
+  "was": "",
+  "now": "His congregation is Sikh, about 350 strong and founded in 1982, known for its langar kitchen and community service. Guru Nanak Gurpurab is its biggest week: in C99 the Tribune walked in for the first time and found the kitchen loud with volunteers cutting onions and ginger, and by evening it had fed three hundred people at long tables. Explains the langar simply: \"It means no one eats alone. You come as you are. You sit as you are. You eat. You are part of this.\" In C117 he moved into his first rented home, and the first thing he unpacked was his grandmother's old tea set."
+ },
+ {
+  "popid": "POP-00767",
+  "name": "Miriam Goldstein",
+  "tier": "2",
+  "role": "Senior Pastor / Faith Leader",
+  "was": "",
+  "now": "Goldstein's congregation is Jewish Renewal, about 400 strong, founded in 1984 and known as progressive with a social-justice bent. It shows up for the city through service: a food pantry in C110, a seniors lunch that marked a milestone in C111, and a job-training program in C116 that drew 58 people. Its C112 community health fair is the one people remember. Vinnie Keane walked through and said \"it felt like the whole neighborhood was coming together. People were talking about the A's.\" Celeste Tran was there that day too."
+ },
+ {
+  "popid": "POP-00768",
+  "name": "Eleanor Bishop",
+  "tier": "2",
+  "role": "Senior Pastor / Faith Leader",
+  "was": "",
+  "now": "Bishop's congregation is Unitarian Universalist, about 350 strong, founded in 1889 and known for interfaith dialogue and a humanist welcome. Its work runs quiet and steady: an emergency assistance fund opened in C104, a seniors lunch that marked a milestone in C111, and an after-school tutoring program that grew in C113. The C111 lunch is the moment the Tribune caught. Manny Ellen watched volunteers stacking chairs afterward while the seniors stayed behind to finish their coffee."
+ },
+ {
+  "popid": "POP-00769",
+  "name": "Dax Monroe",
+  "tier": "2",
+  "role": "Artist",
+  "was": "",
+  "now": "I paint in public, and my slow, deliberate strokes draw as many watchers as the musicians around me. At the Uptown Street Fair I was one of the fair's unofficial anchors and painted the cobalt mural \"Skyline Memory.\" That night I said: \"Evenings like this make it easy. You paint, and the whole city moves around you like it's keeping rhythm with your hands.\""
+ }
+]

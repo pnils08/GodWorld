@@ -1,0 +1,1114 @@
+[
+ {
+  "popid": "POP-00005",
+  "name": "Mags Corliss",
+  "tier": "2",
+  "bioNow": "Runs the Bay Tribune's newsroom with final say on what goes to print, calls the front-page lead and narrates each Cycle Pulse edition in a steady first person. Holds the paper to a truth standard: won't stretch what she can't stand behind, and says so in print when the record doesn't reconcile. When the Tribune called a front-office move too early, she owned it in her Editor's Desk column and ran the correction. Calm on deadline; credits her reporters by name and closes each edition with what she's watching next. A lifelong A's fan who still wears her green-and-gold jacket, and writes people profiles, not contracts.",
+  "bioBefore": "",
+  "row": {
+   "RoleType": "Editor-in-Chief",
+   "Neighborhood": "Lake Merritt",
+   "OrginCity": "Oakland",
+   "BirthYear": "1986",
+   "ageAt2042": 56,
+   "Gender": "female",
+   "MaritalStatus": "married",
+   "NumChildren": "2",
+   "Status": "Active",
+   "CareerStage": "senior",
+   "employer": "Bay Tribune",
+   "Income": "220000",
+   "LifeHistoryTail": "Y3C12 — [Personal-Warmth-Up-S] saw someone running for the bus make it, and felt weirdly invested\nY3C13 — [Media-Fandom-Up-S] followed the A's series from the press box\nY3C13 — [Civic Perception-Openness-Up-S] attended a community feedback session for the Fruitvale Transit Hub Phase II and actually felt heard near a bench near the water\nY3C13 — [Sports-Fandom-Up-S] watched the finish from a packed bar and walked home in a crowd that didn't want to disperse\nY3C13 — [Personal-Openness-Down-S] realized they had told the same three stories all year and wanted no fourth\nY3C13 — [Undocked-Audience] practiced what they would say if the draw ever landed on them\nY3C14 — [Daily-Warmth-Up-S] carried three boxes of canned goods from the pantry truck and felt it in their lower back\nY3C14 — [Civic Perception-Composure-Up-S] braced for the sound of pile drivers and realized they had already started tuning it out\nY3C14 — [Civic Perception-Openness-Up-S] attended a community feedback session for the Fruitvale Transit Hub Phase II and actually felt heard\nY3C14 — [Daily-Drive-Up-M] stayed after school with Robert Corliss to finish the project due in the morning\nY3C14 — [Daily-Family-Up-M] played catch with Mike Paulson until it got too dark to see the ball\nY3C14 — [Daily-Fandom-Up-M] took Saniya Washington to the game and explained the infield fly rule twice"
+  },
+  "canon": [
+   {
+    "cycle": 105,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Lore 105 (Full)",
+    "text": "Mags Corliss is 55 years old."
+   },
+   {
+    "cycle": null,
+    "source": "drive-canon",
+    "title": "Bay_Tribune_Oakland_Media_Cannon_Text_Mirror_Full_2026-01-07.txt (Part 2)",
+    "text": "Mags Corliss has been married for thirty years and has two grown children."
+   },
+   {
+    "cycle": 100,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 100 (Full)",
+    "text": "Mags Corliss lives a few blocks from Lake Merritt and walks there in the mornings."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00013",
+  "name": "Maria Keen",
+  "tier": "2",
+  "bioNow": "Grew up in Fruitvale, eight blocks from St. Columba, and has covered Oakland's neighborhood life for the Bay Tribune for more than a decade, from First Friday and street festivals to the churches, mosques and temples that feed the city. Writes in first person from where she's standing: arrives, lets a neighbor talk, and closes on a quiet image. Treats congregations, pantries and folding chairs as the city's real infrastructure, set against money that hasn't arrived yet. On the day the city named its pilot districts, she went back inside her childhood church and found it already doing the work: \"The door at St. Columba stayed open.\" Warm, street-level and unsentimental about policy.",
+  "bioBefore": "",
+  "row": {
+   "RoleType": "Journalist, Cultural Liason",
+   "Neighborhood": "Lake Merritt",
+   "OrginCity": "Oakland",
+   "BirthYear": "2007",
+   "ageAt2042": 35,
+   "Gender": "female",
+   "MaritalStatus": "single",
+   "NumChildren": "0",
+   "Status": "Active",
+   "CareerStage": "mid-career",
+   "employer": "Bay Tribune",
+   "Income": "80000",
+   "LifeHistoryTail": "Y3C12 — [PrevEvening-Outabout-Up-S] joined the crowd at Lake Merritt Blossom Walk last night\nY3C13 — [Civic Perception-Composure-Up-S] braced for the sound of pile drivers and realized they had already started tuning it out\nY3C13 — [Sports-Win] checked the Civis Systems Field livestream just to see if the grass had been laid down yet\nY3C13 — [PrevEvening-Outabout-Up-S] headed over to The Kelley Family Block Party in Rockridge last night\nY3C13 — [Bond] Latasha Owusu became a real friend, not just a colleague\nY3C13 — [Casino-Win-L] the window paid — the week changed color\nY3C14 — [Personal-Composure-Down-S] skipped lunch and didn't notice until 4 PM\nY3C14 — [Micro-Event-Composure-Up-S] caught the coffee order coming out of their mouth before deciding to order it\nY3C14 — [Micro-Event-Composure-Down-S] answered 'how's it going' the exact same way for the fifth time this week\nY3C14 — [Neighborhood-Warmth-Up-M] split a plate with Latasha Owusu at The Pergola Cafe and argued over the bill\nY3C14 — [Neighborhood-Warmth-Up-M] checked in on Ronald Wough at home and left a covered dish\nY3C14 — [Daily-Drive-Up-M] stayed after school with Latasha Owusu to finish the project due in the morning"
+  },
+  "canon": [
+   {
+    "cycle": null,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 83 (Full)",
+    "text": "Maria Keen reported on the rendering of Fruitvale Transit Hub Phase II, featuring reactions from residents and community partners."
+   },
+   {
+    "cycle": null,
+    "source": "drive-canon",
+    "title": "c100_notebooklm_keen_oari.txt",
+    "text": "Title: The $2,807 Price of Doing the Job By Maria Keen Inside Dr."
+   },
+   {
+    "cycle": 109,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 109 (Frame)",
+    "text": "Maria Keen reports that Temescal has 311 kids, 2,106 adults, and 294 seniors, showing growth."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00024",
+  "name": "Henry Rivas",
+  "tier": "2",
+  "bioNow": "A first-round pick who spent four seasons with Philadelphia before a 2037 trade brought him to Oakland. A command-first right-hander who out-executes hitters rather than overpowering them, working off a 12-6 curveball; the staff's ace in 2040 and its No. 2 in 2041. Threw a complete-game shutout to keep the A's alive in the 2040 ALCS, came back from a dislocated shoulder in 2041 with seven scoreless innings, then pitched the game of his career: a complete-game win in Philadelphia in Game 4 of the 2041 World Series. Quiet and steady, never flashy; replays pitch sequences on the drive home and cooks old family recipes.",
+  "bioBefore": "Born 2013, Oakland native. Starting pitcher, Oakland Athletics. $28.2M contract. Spring opener: 3.0 IP, 4K, 1 ER. The rotation depth behind Coles and Dillon — reliable, never flashy, never unreliable. Anthony: \"The depth behind the top of this staff is real. Rivas has never been flashy. He has also never been unreliable.\" Part of the core that makes the post-dynasty transition possible. Lives in Uptown.",
+  "row": {
+   "RoleType": "Starting Pitcher, Oakland A's",
+   "Neighborhood": "West Oakland",
+   "OrginCity": "Puerto Rico",
+   "BirthYear": "2012",
+   "ageAt2042": 30,
+   "Gender": "male",
+   "MaritalStatus": "married",
+   "NumChildren": "2",
+   "Status": "Active",
+   "CareerStage": "mid-career",
+   "employer": "Oakland Athletics",
+   "Income": "28200000",
+   "LifeHistoryTail": "Y3C10 — [Civic Perception-Composure-Up-S] heard someone at the cafe complain about the Baylight District noise and bit their tongue near a student cafe\nY3C10 — [Personal-Openness-Up-S] saw a stranger laugh at their phone and invented the joke all the way home\nY3C11 — [Undocked-Audience] explained to the table that the board counts what the galaxy itself writes down — a first jump, ten systems seen, fuel handed to another captain — and credits only break a tie\nY3C12 — [Friction] Cop car: pulled over warning.\nY3C13 — [Personal-Drive-Down-S] looked at the list of things to fix around the house and added to it\nY3C13 — [Civic Perception-Openness-Down-S] walked past the renderings for the Temescal Community Health Center and decided it would never look like that\nY3C13 — [Daily-Composure-Up-S] woke up at 5 AM just to have thirty minutes of total silence before the house woke up\nY3C13 — [TrustGuarded] had it out with Keenan Kim, and it did not settle\nY3C14 — [Micro-Event-Composure-Up-S] realized the same seven meals had rotated for a month, and shrugged\nY3C14 — [Neighborhood-Composure-Up-S] watched the fog roll over the port cranes from their front window\nY3C14 — [Neighborhood-Composure-Down-M] saw Keenan Kim across the room and stayed on their own side of it\nY3C14 — [Neighborhood-Warmth-Up-M] checked in on Aaliyah Yamamoto at home and left a covered dish"
+  },
+  "canon": [
+   {
+    "cycle": 112,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Lore 112 (Full)",
+    "text": "Henry Rivas is 29 years old."
+   },
+   {
+    "cycle": null,
+    "source": "drive-archive",
+    "title": "Mara_Audit_95_final",
+    "text": "Henry Rivas (POP-00024) canon age: 28 years old (TrueSource governs over 2040 card)."
+   },
+   {
+    "cycle": 112,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Lore 112 (Full)",
+    "text": "# The Steady Hand in Slot Two: Henry Rivas and the Heavy Center of Oakland Dillon (POP-00018), thirty-seven years old, five Cy Young Awards behind him, navigating his farewell season from a house in Rockridge with the composed elegance of an institution closing its doors."
+   },
+   {
+    "cycle": 112,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Lore 112 (Full)",
+    "text": "Henry Rivas is married to Aaliyah Yamamoto, an entry-level union electrician earning $86,100 a year."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00033",
+  "name": "John Ellis",
+  "tier": "2",
+  "bioNow": "A 2033 second-round pick who came to Oakland in a 2035 trade with the Angels and broke into the rotation in 2040, finishing second in Rookie of the Year voting. A command-first right-hander whose fastball plays up by location, with a cutter and slider as his put-away pair. Mild-mannered and easy to overlook, he quietly won 20 games in 2041 as the staff's low-key ace. Ended the Yankees' 2041 season with a complete-game shutout in ALDS Game 4 in New York, scattering four singles and walking nobody, then bounced back from a rough ALCS start to win Game 5 of the World Series, the clincher.",
+  "bioBefore": "Born 2017. Starting pitcher, Oakland Athletics. Youngest arm on the staff at 24. $780K contract — pre-arbitration. Part of the next-generation rotation alongside Travis Coles. Still developing but on the roster. Lives in Laurel.",
+  "row": {
+   "RoleType": "Starting Pitcher, Oakland A's",
+   "Neighborhood": "Laurel",
+   "OrginCity": "New York",
+   "BirthYear": "2016",
+   "ageAt2042": 26,
+   "Gender": "male",
+   "MaritalStatus": "single",
+   "NumChildren": "0",
+   "Status": "Active",
+   "CareerStage": "early-career",
+   "employer": "Oakland Athletics",
+   "Income": "780000",
+   "LifeHistoryTail": "Y3C10 — [Micro-Event-Composure-Down-S] answered 'how's it going' the exact same way for the fifth time this week\nY3C10 — [Bond] Rosalind Young became a real friend, not just a colleague\nY3C11 — [Personal-Composure-Up-S] found a quiet minute at a corner shop and let the week's noise settle\nY3C11 — [Personal-Openness-Up-S] watched an old man feed pigeons like a ritual and wondered what theirs was\nY3C11 — [Civic Perception-Composure-Down-S] a stack of garbage bags grows at the curb, drawing complaints from passersby\nY3C13 — [Civic Perception-Openness-Up-S] attended a community feedback session for the Fruitvale Transit Hub Phase II and actually felt heard\nY3C13 — [Neighborhood-Outabout-Up-S] was glad to see Laurel Pharmacy steadier again\nY3C13 — [Neighborhood-Sociability-Up-S] waved at the regulars on the usual route, all present and accounted for\nY3C13 — [QoL-Composure-Down-S] checked on a neighbor who has been sick a while\nY3C14 — [Neighborhood-Warmth-Up-M] checked in on Rosalind Young at home and left a covered dish\nY3C14 — [Neighborhood-Sociability-Down-M] crossed the street rather than pass Gordon Tate\nY3C14 — [Neighborhood-Openness-Up-M] asked Geneva Zhou how they would handle it, and listened"
+  },
+  "canon": [
+   {
+    "cycle": null,
+    "source": "drive-archive",
+    "title": "John_Ellis_2040",
+    "text": "John Ellis is a 25-year-old starting pitcher (SP) for the Oakland A's with an 83 overall rating, throwing right-handed."
+   },
+   {
+    "cycle": null,
+    "source": "drive-archive",
+    "title": "A_S_UNIVERSE_STATCAST_PLAYER_CARD_v1.0_JOHN_ELLIS",
+    "text": "John Ellis possesses elite command (CTRL 70) and is projected to become a reliable innings-eater (175+ IP/season by age 26), though his defensive skills are currently weak."
+   },
+   {
+    "cycle": 114,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Lore 114 (Full)",
+    "text": "John Ellis is 25 years old, 5 foot 10 inches tall, and weighs 209 pounds."
+   },
+   {
+    "cycle": 100,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 100 (Full)",
+    "text": "Management has mandated that John Ellis will be given time to breathe, preventing him from exceeding his comfortable workload."
+   },
+   {
+    "cycle": "107",
+    "source": "saturday-sweep",
+    "title": "sports_c107_anthony-raines_packet-v2_deepseek-deepseek-chat",
+    "text": "John Ellis delivered a 4‑0 shutout against the Yankees, striking out nine, allowing four hits, and recording no earned runs."
+   },
+   {
+    "cycle": null,
+    "source": "drive-archive",
+    "title": "John_Ellis_2040",
+    "text": "PLAYER INTAKE (Pitcher) — 2040 SEASON Name: John Ellis Team: ATH Position: SP Age: 25 Overall: 83 Bats/Throws: S/R Height/Weight: 5'10\" / 209 lbs MLB Service: 1.001 Drafted: RND 2 (2033) Secondary Position: None Hitter Tendency: Opposite Born: New York -------------------------------------------------- 2040 REGULAR SEASON G: 32 GS: 32 W: 16 L: 6 SV: 0 BS: 0 HLD: 0 IP: 185.0 H: 193 R: 84 ER: 80 HR: 19 BB: 63 SO: 124 ERA: 3.89 WHIP: 1.38 W-L%: .727 QS: 14 CG: 0 SHO: 0 HBP: 5 WP: 4 TBF: 789 WAR: 2."
+   },
+   {
+    "cycle": 114,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Lore 114 (Full)",
+    "text": "General Manager Mike Paulson is currently evaluating long-term contract extensions for the young championship core—Travis Coles, Vladimir Gonzalez, Ernesto Quintero, and John Ellis."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00036",
+  "name": "Marcus Osei",
+  "tier": "2",
+  "bioNow": "Spent his career as the city's lead negotiator on public-private stadium deals, including the Baylight District plan to keep the A's in Oakland, part of the pragmatic center that made things happen behind closed doors while the Mayor took the podium. A traffic collision put him in the hospital in serious condition, and he kept trying to work from his hospital bed. As the recovery stretched on, the Mayor permanently moved his economic development portfolio to another deputy without explanation, and he has not returned to it. Known as a tough one; a name most residents couldn't pick out of a lineup.",
+  "bioBefore": "Deputy Mayor of Oakland. Has not appeared publicly in several weeks due to a serious health condition. His absence has created a visible gap in city executive operations during a critical policy period.",
+  "row": {
+   "RoleType": "Deputy Mayor (Econ Dev)",
+   "Neighborhood": "Chinatown",
+   "OrginCity": "Oakland",
+   "BirthYear": "1983",
+   "ageAt2042": 59,
+   "Gender": "male",
+   "MaritalStatus": "widowed",
+   "NumChildren": "2",
+   "Status": "Active",
+   "CareerStage": "senior",
+   "employer": "City of Oakland",
+   "Income": "109000",
+   "LifeHistoryTail": "Y3C10 — [Daily-Integrity-Up-S] put on their good suit for the Sunday service because some traditions still matter\nY3C10 — [FirstFriday-Sociability-Up-S] enjoyed the art walk atmosphere\nY3C11 — [Personal-Composure-Up-S] balanced the weight of the office with personal needs\nY3C11 — [Neighborhood-Sociability-Up-S] squeezed past three-generation tables at Eight Treasures Dim Sum House\nY3C11 — [Personal-Composure-Down-S] didn't recognize themselves in an old photograph at first glance\nY3C11 — [Neighborhood-Openness-Up-S] spent the afternoon at the Oakland Asian Cultural Center before dinner\nY3C12 — [Personal-Composure-Up-S] wondered when exactly they became the adult in the room\nY3C12 — [Civic Perception-Openness-Down-S] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C13 — [Background-Outabout-Down-S] stayed on the couch while the street fair started outside\nY3C14 — [Background-Outabout-Down-S] ignored the knock and kept the lights off until the footsteps faded\nY3C14 — [Work-Drive-Up-M] stayed late to finish the count with Jillian Tort\nY3C14 — [Daily-Family-Up-M] played catch with Miguel Joson until it got too dark to see the ball"
+  },
+  "canon": [
+   {
+    "cycle": "107",
+    "source": "saturday-sweep",
+    "title": "civic_c107_lila-mezran_packet-v2_deepseek-deepseek-chat",
+    "text": "Marcus Osei has recovered from hospitalization after a traffic collision."
+   },
+   {
+    "cycle": 75,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 75 (Full)",
+    "text": "Deputy Mayor Marcus Osei is recovering from a traffic collision and is expected to return soon."
+   },
+   {
+    "cycle": 75,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 75 (Full)",
+    "text": "Deputy Mayor’s recovery continues; Cortez handling interim duties By Carmen Delaine | Bay Tribune Civic Affairs Deputy Mayor Marcus Osei continues to recover from the traffic collision that hospitalized him several cycles ago, with Chief of Staff Laila Cortez now describing his condition as showing “significant progress.”"
+   },
+   {
+    "cycle": null,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 91 (Part 1)",
+    "text": "I'm waiting. -- Jax Caldera | tipline: JAX-TIPS Names Index: Brenda Okoro (POP-00037, Deputy Mayor, West Oakland), Marcus Osei (Deputy Mayor, former), Marcus Webb (Stab Fund Program Director), Avery Santana (Mayor) ------------------------------------------------------------"
+   },
+   {
+    "cycle": 115,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Lore 115 (Full)",
+    "text": "Jacquez Tearn is a 54-year-old widower living in Chinatown and a dishwasher at Heritage Bakehouse; he and Marcus Osei became friends after driving together for Chinatown senior fellowships."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00041",
+  "name": "Keisha Ramos",
+  "tier": "2",
+  "bioNow": "Appointed to carry out the Baylight District stadium plan, she runs the build day to day: site mobilization, piling, local hiring and the Phase II bid. Relentless on schedule and plain about what is and isn't done; she calls her targets binding, not aspirational, and won't sign off on a milestone the evidence hasn't earned. Will publicly flag her own project's shortfalls, like the low share of women in the trades, and set up a fence-line hotline that answers neighbors within 48 hours. When oversight pushed to pause the project until a public dashboard was ready, she refused: \"that's not how capital mobilization works.\"",
+  "bioBefore": "",
+  "row": {
+   "RoleType": "Director, Baylight Redevelopment Authority",
+   "Neighborhood": "Lake Merritt",
+   "OrginCity": "Oakland",
+   "BirthYear": "1997",
+   "ageAt2042": 45,
+   "Gender": "female",
+   "MaritalStatus": "married",
+   "NumChildren": "1",
+   "Status": "Active",
+   "CareerStage": "mid-career",
+   "employer": "Baylight Construction Authority",
+   "Income": "164685",
+   "LifeHistoryTail": "Y3C13 — [Question] The A's have been told they open next season at Civis Systems Field in the Baylight District. Civis Systems bought the naming rights in C94, and locals have already dubbed the place The Town. In C97 Mike Paulson described seeing the foundation and pillars in place, with housing, retail and corporate headquarters going up around the stadium. With the off-season under way and the defending champions' Opening Day getting closer: Is Civis Systems Field on track to open on Opening Day as promised? Will the ballpark be fully finished for the first pitch, or will parts of it still be under construction? Will the housing, retail and roads around the stadium be ready for game-day crowds, or will fans be walking through a construction zone? Is there a backup plan if the schedule slips?\nY3C13 — [Background-Outabout-Down-S] skipped the Saturday market and stayed in to sort old mail\nY3C13 — [Personal-Warmth-Down-S] enjoyed watching the neighbor's new plant wilt inside a week near a front porch\nY3C13 — [Neighborhood-Warmth-Down-S] watched someone wrestle a heavy bag up the block and stayed where they were\nY3C14 — [Civic-Composure-Down-S] balanced community demands with institutional constraints\nY3C14 — [CivicRole-Down-S] A resident in Lake Merritt said the recycling pickup skips their block and nobody returns the call.\nY3C14 — [Neighborhood-Sociability-Up-M] ran into Alisha Peña at Lakeshore Market and ended up staying\nY3C14 — [Micro-Event-Composure-Down-S] drove the whole way home without remembering a single turn\nY3C14 — [Daily-Composure-Up-S] closed their eyes during the choir solo and actually felt the tension leave their shoulders\nY3C14 — [Neighborhood-Sociability-Up-M] had dinner with Inez Mendoza at The Pergola Cafe\nY3C14 — [Neighborhood-Warmth-Up-M] stopped by Elias Varek's place and stayed longer than planned\nY3C14 — [Daily-Sociability-Up-M] spent the afternoon with Elias Varek at Darrin Davis Youth Community Events and lost at a game they had just learned"
+  },
+  "canon": [
+   {
+    "cycle": null,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 86 (Part 1)",
+    "text": "Keisha Ramos is the Director of the Baylight Redevelopment Authority."
+   },
+   {
+    "cycle": null,
+    "source": null,
+    "title": "",
+    "text": "Keisha Ramos (44, Lake Merritt, Director Baylight Redevelopment Authority) appeared in Edition 92 in 2 section(s): FRONT PAGE, BUSINESS."
+   },
+   {
+    "cycle": null,
+    "source": null,
+    "title": "",
+    "text": "Keisha Ramos (Baylight Authority Director) appeared in Edition 90 in 1 section(s): BUSINESS."
+   },
+   {
+    "cycle": 102,
+    "source": null,
+    "title": "",
+    "text": "[TYPE: edition | C102] Keisha Ramos (Director, Baylight Redevelopment Authority) appeared in Edition 102 in 1 section(s): Edition."
+   },
+   {
+    "cycle": null,
+    "source": null,
+    "title": "",
+    "text": "[TYPE: edition | C99] Keisha Ramos (Baylight Authority Director; published Phase II gate schedule + Civis recusal protocol (B1)) appeared in Edition 99 in 1 section(s): Edition."
+   },
+   {
+    "cycle": null,
+    "source": null,
+    "title": "",
+    "text": "Keisha Ramos (Baylight Authority Director) appeared in Edition 91 in 1 section(s): FRONT PAGE."
+   },
+   {
+    "cycle": null,
+    "source": "drive-archive",
+    "title": "mara_directive_c99",
+    "text": "Keisha Ramos (Baylight Authority Director) has reached the anomaly threshold after three cycles of silence regarding Phase II evaluation gate dates and Civis Systems conflict-of-interest recusal protocols."
+   },
+   {
+    "cycle": null,
+    "source": "drive-archive",
+    "title": "mara_directive_c99",
+    "text": "## Keisha Ramos — Baylight Authority Director ⚑ ESCALATION — THIRD CYCLE — ANOMALY THRESHOLD ---"
+   },
+   {
+    "cycle": null,
+    "source": null,
+    "title": "",
+    "text": "[TYPE: edition | C99] Edition 99 returning citizen: Keisha Ramos (POP-00041) — Baylight Authority Director; published Phase II gate schedule + Civis recusal protocol (B1)"
+   },
+   {
+    "cycle": 117,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Lore 117 (Full)",
+    "text": "### Baylight Director Keisha Ramos on 35,000 Seats, the Plywood Hotline, and the Defending Champions’ Countdown to First Pitch Mike Paulson will watch from the general manager's box."
+   },
+   {
+    "cycle": 117,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Lore 117 (Full)",
+    "text": "### Baylight Director Keisha Ramos on 35,000 Seats, the Plywood Hotline, and the Defending Champions’ Countdown to First Pitch She skipped the Grand Lake Saturday farmers' market today, choosing instead to stay inside and work through stacks of old utility bills and archived correspondence."
+   },
+   {
+    "cycle": null,
+    "source": "drive-archive",
+    "title": "mara_directive_c99",
+    "text": "## Keisha Ramos — Baylight Authority Director ⚑ ESCALATION — THIRD CYCLE — ANOMALY THRESHOLD - **Agent:** `civic-office-baylight-authority` - **Address:** Publish the Phase II evaluation gate dates and the Civis Systems recusal protocol now — the procurement has been narrowing for three cycles without a public timeline or a documented conflict-of-interest framework, and Elias Varek is now quoted on the front page of a civic story about apprenticeship pipelines while his firm's planning role in t"
+   },
+   {
+    "cycle": null,
+    "source": "drive-archive",
+    "title": "mara_directive_c99",
+    "text": "## Keisha Ramos — Baylight Authority Director ⚑ ESCALATION — THIRD CYCLE — ANOMALY THRESHOLD - **Why:** Three cycles."
+   },
+   {
+    "cycle": null,
+    "source": "drive-archive",
+    "title": "mara_directive_c99",
+    "text": "## Keisha Ramos — Baylight Authority Director ⚑ ESCALATION — THIRD CYCLE — ANOMALY THRESHOLD - **Acceptance:** Gate dates published — shortlist date, award recommendation date, council authorization date; written recusal statement covering Civis Systems' planning involvement, ownership role, naming-rights position, and corporate tenancy relative to the bidder evaluation. - **Silence consequence:** A third consecutive cycle of silence from the Authority Director becomes an audit anomaly in the C9"
+   },
+   {
+    "cycle": 117,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Lore 117 (Full)",
+    "text": "### Baylight Director Keisha Ramos on 35,000 Seats, the Plywood Hotline, and the Defending Champions’ Countdown to First Pitch in Elmhurst and West Oakland listening to seniors articulate displacement fears and young parents plea for apprentice quotas, Varek became one of Ramos’s closest confidants in city leadership."
+   },
+   {
+    "cycle": 117,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Lore 117 (Full)",
+    "text": "### Baylight Director Keisha Ramos on 35,000 Seats, the Plywood Hotline, and the Defending Champions’ Countdown to First Pitch other."
+   },
+   {
+    "cycle": 117,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Lore 117 (Full)",
+    "text": "### Baylight Director Keisha Ramos on 35,000 Seats, the Plywood Hotline, and the Defending Champions’ Countdown to First Pitch soil samples, structural steel welding inspections from Local 378, and the revised transit dispersal projections for the 0.4-mile pedestrian bridge connecting the waterfront to Lake Merritt BART."
+   },
+   {
+    "cycle": null,
+    "source": null,
+    "title": "",
+    "text": "[TYPE: edition | C95] Edition 95 returning citizen: Keisha Ramos — Baylight Authority Director (QT2)"
+   }
+  ]
+ },
+ {
+  "popid": "POP-00042",
+  "name": "Ramon Vega",
+  "tier": "2",
+  "bioNow": "An Independent between the council's blocs who presides over it, setting the floor schedule and running its hearings. Process first: wants a paper trail and clerk-verified filings, and attaches conditions and checkpoints to what he backs. Skeptical but movable on data. Voted no on the OARI program over its disbursement and reporting, said the vote deserved honest scrutiny \"including me,\" and switched to yes on its renewal once his district was included. Carried the Fruitvale Transit Hub to an 8-0 vote, and describes his power plainly: \"I set the floor schedule, I run the hearing, and I cast one vote like everyone else.\"",
+  "bioBefore": "City Council President, District 4, Independent. Controls the floor schedule. Voted NO on OARI but later signaled data-contingent openness. Calendared the Fruitvale Transit Hub Phase II ($230M) for full council vote. Process-oriented, skeptical but movable.",
+  "row": {
+   "RoleType": "City Council District 4",
+   "Neighborhood": "Lake Merritt",
+   "OrginCity": "Oakland",
+   "BirthYear": "1978",
+   "ageAt2042": 64,
+   "Gender": "male",
+   "MaritalStatus": "widowed",
+   "NumChildren": "0",
+   "Status": "Active",
+   "CareerStage": "senior",
+   "employer": "City of Oakland",
+   "Income": "123000",
+   "LifeHistoryTail": "Y3C9 — [Personal-Composure-Up-S] balanced the weight of the office with personal needs\nY3C9 — [CivicRole-Up-M] A church in Lake Merritt asked them to stand so the congregation could say thank you.\nY3C9 — [Personal-Warmth-Up-S] watched a couple argue quietly over groceries and rooted for them anyway\nY3C9 — [Money] the last debt cleared — the ledger finally reads clean\nY3C10 — [CivicRole-Up-S] A librarian in Lake Merritt said the evening programs keep filling and credited the attention.\nY3C11 — [Media] read the Tribune's front page twice — once for the news, once to see who was in it\nY3C13 — [CivicRole-Down-S] Someone in Lake Merritt said the last official promised the same thing, in the same spot.\nY3C13 — [Civic Perception-Openness-Down-S] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C13 — [Personal-Warmth-Down-S] said the sharp thing to their sister and let it stand\nY3C14 — [Personal-Composure-Up-S] found a quiet minute at Lakeside Rowing Club and the quiet satisfaction of finding a favorite song on the jukebox\nY3C14 — [Civic Perception-Composure-Up-S] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C14 — [Daily-Family-Up-M] played catch with Christopher Johnson until it got too dark to see the ball"
+  },
+  "canon": []
+ },
+ {
+  "popid": "POP-00044",
+  "name": "Elliott Crane",
+  "tier": "2",
+  "bioNow": "Leads the council's business caucus and has long been its main voice for developer interests, a fiscal hawk whose rule is verify first, spend second. A serious injury put him in the hospital, and for a stretch he took part by video link, voting no on the OARI program and the Baylight plan, before returning to the dais to cast the ninth vote for the apprenticeship pipeline. Holds back renewals until a signed line-by-line ledger and an independent audit are in hand: \"I'd rather lose a vote on schedule than win one on a lie.\" His defining break came on the Stabilization Fund, which he had opposed, when he crossed his own caucus to pass it: \"Yes… With conditions I intend to detail in writing.\"",
+  "bioBefore": "",
+  "row": {
+   "RoleType": "City Council District 6",
+   "Neighborhood": "Uptown",
+   "OrginCity": "Oakland",
+   "BirthYear": "1981",
+   "ageAt2042": 61,
+   "Gender": "male",
+   "MaritalStatus": "married",
+   "NumChildren": "0",
+   "Status": "Active",
+   "CareerStage": "senior",
+   "employer": "City of Oakland",
+   "Income": "110000",
+   "LifeHistoryTail": "Y3C11 — [Work] drank the free cold brew in the company kitchen and felt completely disconnected from the neighborhood outside\nY3C12 — [Daily-Family-Up-S] spent the evening sorting a box of things that used to be someone's\nY3C12 — [Personal-Drive-Down-S] realized the week had passed without a single thing worth retelling\nY3C13 — [Civic Perception-Sociability-Up-S] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C13 — [Media-Composure-Down-S] disagreed with a Tribune column out loud to an empty kitchen\nY3C14 — [Neighborhood-Warmth-Up-M] split a plate with Janae Rivers at Montclair Patisserie and argued over the bill\nY3C14 — [Civic Perception-Sociability-Down-S] saw the sign-up sheet for the recreation center clean-up and walked past it a second time\nY3C14 — [Personal-Composure-Down-S] didn't recognize themselves in an old photograph at first glance\nY3C14 — [Sports-Fandom-Up-S] kept score by hand at the kitchen table the way their father taught them\nY3C14 — [Civic Perception-Openness-Down-S] walked past the renderings for the Temescal Community Health Center and decided it would never look like that\nY3C14 — [Daily-Fandom-Up-M] took Lilac Hint to the game and explained the infield fly rule twice\nY3C14 — [Media-Composure-Down-M] Named in a hard light — the coverage was not kind (a Bay Tribune civic desk piece, C117)"
+  },
+  "canon": [
+   {
+    "cycle": null,
+    "source": "drive-archive",
+    "title": "mara_directive_c99",
+    "text": "## Elliott Crane — D6 Councilmember, CRC - **Agent:** `civic-office-crc-faction` (Crane individual) - **Address:** You're back, you voted ninth, and District 6 has been quiet in the record across consecutive cycles — name the district's priorities entering the next arc: what D6 is watching in the INIT-007 implementation, whether the OARI coverage in the district is operating as your constituents expect, and what the health-related absence taught you about what your district needs from a council "
+   },
+   {
+    "cycle": null,
+    "source": null,
+    "title": "",
+    "text": "[TYPE: civic-statement | C99] Elliott Crane (crc_faction) C99 statement on D6 priorities / return from absence / apprenticeship pipeline / OARI D6 coverage: \"D6 went cycles without a council voice."
+   },
+   {
+    "cycle": null,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 83 (Part 1)",
+    "text": "Elliott Crane participated remotely in the Baylight District bond vote due to recovery from an injury."
+   },
+   {
+    "cycle": null,
+    "source": null,
+    "title": "",
+    "text": "[TYPE: edition | C100] Edition 100 returning citizen: Elliott Crane — City Council, D6, CRC; strain working group partner, back from absence (Q1)"
+   }
+  ]
+ },
+ {
+  "popid": "POP-00051",
+  "name": "Desmond Morton",
+  "tier": "2",
+  "bioNow": "A 2034 fifth-round pick who came to Oakland in a 2037 trade with the White Sox; grew up in Amsterdam playing soccer until a coach noticed how he tracked fly balls. A five-tool prospect who debuted in 2041 with three hits and finished at .291 with 28 steals: a pull hitter who handles breaking balls, with a strong arm and speed. Became a postseason hero as a rookie, homering and then winning ALDS Game 1 against the Yankees with a walk-off single in the 14th, and homering again in the World Series. Now in a crowded fight for playing time in the outfield, he keeps his head down and lets his play make the case.",
+  "bioBefore": "",
+  "row": {
+   "RoleType": "Left Fielder, Oakland A's",
+   "Neighborhood": "Chinatown",
+   "OrginCity": "Netherlands",
+   "BirthYear": "2017",
+   "ageAt2042": 25,
+   "Gender": "male",
+   "MaritalStatus": "single",
+   "NumChildren": "0",
+   "Status": "Active",
+   "CareerStage": "early-career",
+   "employer": "Oakland Athletics",
+   "Income": "780000",
+   "LifeHistoryTail": "Y3C7 — [Neighborhood] caught themselves bragging a little about the neighborhood lately near a late-night counter\nY3C9 — [Sports-Sociability-Up-S] saw their name in the sports pages again\nY3C9 — [Neighborhood-Sociability-Up-S] traded produce over a fence and came out ahead\nY3C9 — [Neighborhood-Composure-Up-S] watched the fog roll over the port cranes from their front window\nY3C9 — [Relocation-Composure-Up-M] moved from Jack London to Chinatown — leaving Jack London for a better fit\nY3C10 — [Media] saved the Tribune clipping with their neighborhood in it — the good one\nY3C10 — [Media] read the Tribune's front page twice — once for the news, once to see who was in it\nY3C10 — [PrevEvening-Sociability-Up-S] avoided Uptown after hearing about last night's crowds\nY3C10 — [Neighborhood-Sociability-Up-S] talked with a stranger long enough to learn a name\nY3C13 — [Personal-Composure-Down-S] caught themselves narrating the day as if telling it to someone gone\nY3C13 — [Civic Perception-Openness-Down-S] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C14 — [Neighborhood-Outabout-Up-S] squeezed past three-generation tables at Eight Treasures Dim Sum House"
+  },
+  "canon": [
+   {
+    "cycle": null,
+    "source": "drive-canon",
+    "title": "Mags_Corliss_Tomorrows_Triad_The_Next_Three_Who_Could_Carry_Oakland_Final.txt",
+    "text": "Desmond Morton was raised in Amsterdam's Bijlmermeer district."
+   },
+   {
+    "cycle": "113",
+    "source": "saturday-sweep",
+    "title": "culture_c113_tamsin-pruitt_packet-v2_anthropic-claude-sonnet-5-5",
+    "text": "Desmond Morton moved from Jack London to Chinatown this cycle."
+   },
+   {
+    "cycle": "113",
+    "source": "saturday-sweep",
+    "title": "sports_c113_anthony-raines_packet-v2_anthropic-claude-sonnet-5-5",
+    "text": "Desmond Morton currently has 285 at‑bats, a batting average of .291, 7 home runs, and 44 RBIs."
+   },
+   {
+    "cycle": "113",
+    "source": "saturday-sweep",
+    "title": "culture_c113_tamsin-pruitt_packet-v2_anthropic-claude-sonnet-5-5",
+    "text": "The record doesn't say when her husband died or how long she looked for the place. **Desmond Morton**, the A's left fielder, moved from Jack London to Chinatown."
+   },
+   {
+    "cycle": "114",
+    "source": "saturday-sweep",
+    "title": "culture_c114_ines-sorensen_packet-v2_anthropic-claude-sonnet-5-5-1815",
+    "text": "Mariana Kapoor is a Chinatown student who knows player Desmond Morton through her friend Eshe; Eshe's mom is a fan of Morton."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00056",
+  "name": "Mint Condition",
+  "tier": "2",
+  "bioNow": "Posts under the handle MintConditionOakTown and has never given a real name; the Tribune runs his posts tagged unverified. Writes all-lowercase rumor feeds and conspiracy threads, mostly about the A's front office, plus nightlife gossip; admits most of it is unconfirmed, posts it anyway, and asks readers to drop their theories below. Unreliable but sometimes right by accident: early rumor dumps about a franchise legend retiring and a star being traded both came true. His biggest scoop was flagging that the NBA had put Oakland on its expansion list and tying it to the Baylight arena site. In his words: \"I'm not a journalist. I'm a guy with a phone and a bus pass.\"",
+  "bioBefore": "",
+  "row": {
+   "RoleType": "Unknown Speculative Internet Blogger",
+   "Neighborhood": "Downtown",
+   "OrginCity": "Oakland",
+   "BirthYear": "2020",
+   "ageAt2042": 22,
+   "Gender": "male",
+   "MaritalStatus": "single",
+   "NumChildren": "0",
+   "Status": "Active",
+   "CareerStage": "early-career",
+   "employer": "SELF_EMPLOYED",
+   "Income": "65000",
+   "LifeHistoryTail": "Y3C11 — [Media] handled reader corrections and letters\nY3C11 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit\nY3C11 — [Neighborhood-Sociability-Up-S] a flyer for a seniors lunch program flutters on a community bulletin board\nY3C11 — [Neighborhood-Outabout-Up-S] felt a lift at Miso Metro after the win\nY3C12 — [Lifestyle-Openness-Up-S] started a small project with no deadline and no reason\nY3C13 — [Education-Drive-Down-S] read the syllabus twice and the assigned reading once\nY3C13 — [Neighborhood-Outabout-Up-S] felt a lift at Miso Metro after the win\nY3C13 — [Daily-Family-Up-S] cooked an old family recipe from memory, mostly getting it right\nY3C14 — [Personal-Outabout-Down-S] stayed late at the newsroom, watching the city go dark through the window\nY3C14 — [Media-Sociability-Up-S] read the Tribune's front page twice — once for the news, once to see who was in it\nY3C14 — [Daily-Family-Up-S] checked in with a relative\nY3C14 — [Media-Sociability-Up-S] caught the recap of last night's game at the counter and stayed for the second retelling"
+  },
+  "canon": []
+ },
+ {
+  "popid": "POP-00057",
+  "name": "Rachel Torres",
+  "tier": "2",
+  "bioNow": "Writes for the Tribune under the byline Sgt. Rachel Torres, covering crime, public safety and the police department with an insider's command of how the work gets done. Writes incident analysis rather than incident reports: pursuit protocols, dispatch categories, what \"no report filed\" actually means, and the gap between what happened and how it got categorized. Names officers with their age and years on the job, distrusts a flattering ratio, and files records requests when the numbers don't add up. In \"Temescal's Eight: Why an Arrest Is Not a Clearance,\" she pressed the chief on his district's figures and closed on her own terms: \"Until the file comes back, that gap stays open.\"",
+  "bioBefore": "Born 1999, Oakland. Former Oakland Police Department public information officer who crossed over to journalism; the rank rides along as an earned credential, not a current commission, and the Tribune keeps it on her byline because it is the whole reason readers trust the copy. Covers crime, safety events and the OPD interface from Uptown. Writes incident analysis rather than incident reports — pursuit protocols, dispatch categories, what \"no report filed\" actually means — and interviews officers by name, age and years of service. Finds the story in the gap between what happened and how it got categorized. Masters degree, divorced, no children. A quarter-century across the two careers; last promoted C98. Her net worth outruns her Tribune salary several times over: the police years are still on the books.",
+  "row": {
+   "RoleType": "Public Safety",
+   "Neighborhood": "Uptown",
+   "OrginCity": "Oakland",
+   "BirthYear": "1999",
+   "ageAt2042": 43,
+   "Gender": "female",
+   "MaritalStatus": "divorced",
+   "NumChildren": "0",
+   "Status": "Active",
+   "CareerStage": "mid-career",
+   "employer": "Bay Tribune",
+   "Income": "109000",
+   "LifeHistoryTail": "Y3C11 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit\nY3C11 — [Lifestyle-Openness-Up-S] started a small project with no deadline and no reason\nY3C11 — [Lifestyle-Openness-Up-S] tried a new recipe that mostly worked\nY3C12 — [Daily-Sociability-Up-S] stayed thirty minutes after the service just catching up in the parking lot\nY3C12 — [Civic Perception-Openness-Up-S] attended a community feedback session for the Fruitvale Transit Hub Phase II and actually felt heard\nY3C13 — [Personal-Drive-Down-S] started the application and closed the tab after the first page\nY3C13 — [Undocked-Audience] Casino Town put the belt haul next to the A's and the window did not pretend they were different nights\nY3C14 — [Media-Sociability-Up-S] caught the recap of last night's game at the counter and stayed for the second retelling\nY3C14 — [Civic Perception-Composure-Up-S] braced for the sound of pile drivers and realized they had already started tuning it out\nY3C14 — [Sports-Fandom-Up-S] framed an old ticket stub that had finally earned its frame\nY3C14 — [Background-Warmth-Down-S] watered every plant in the place but the one that had been a gift\nY3C14 — [Daily-Fandom-Up-M] took Jordan Velez to the game and explained the infield fly rule twice"
+  },
+  "canon": []
+ },
+ {
+  "popid": "POP-00126",
+  "name": "Orion Kerkering",
+  "tier": "2",
+  "bioNow": "A right-handed reliever drafted in the fifth round in 2022 who came up with Philadelphia and passed through Minnesota before four seasons in Oakland's bullpen, 2029 to 2032, a stretch that took in the 2030 and 2031 championships. A middle-relief and setup arm built on a sweeper, a 98-mph four-seamer and a sinker; durable and rarely flashy, he finished with 912 appearances, 212 holds and a 3.21 ERA. Remembered as one of the dynasty's unsung arms, covering the innings before the closer came in. His best year in Oakland was his last, 2032: a 1.70 ERA with 22 holds. Finished his career in Kansas City and retired in 2040.",
+  "bioBefore": "",
+  "row": {
+   "RoleType": "Retired former As",
+   "Neighborhood": "Lake Merritt",
+   "OrginCity": "Oakland",
+   "BirthYear": "2003",
+   "ageAt2042": 39,
+   "Gender": "male",
+   "MaritalStatus": "single",
+   "NumChildren": "0",
+   "Status": "Retired",
+   "CareerStage": "retired",
+   "employer": "Oakland Athletics",
+   "Income": "225264",
+   "LifeHistoryTail": "Y3C10 — [Daily-Family-Up-S] sat in the bleachers at the recreation center and watched their kid strike out looking\nY3C11 — [PrevEvening-Composure-Down-S] stayed cautious after hearing last night felt tense\nY3C11 — [Personal-Warmth-Up-S] watched a couple argue quietly over groceries and rooted for them anyway\nY3C12 — [Neighborhood-Sociability-Up-S] attended a small local gathering and stayed later than planned\nY3C13 — [Personal-Openness-Down-S] listened to someone explain a new way of doing a thing and decided the old way was fine before they finished\nY3C13 — [Personal-Openness-Up-S] re-read an old journal page and didn't recognize the handwriting mood\nY3C13 — [Civic Perception-Openness-Up-S] counted cranes on the skyline from the bus stop and got a different number than yesterday\nY3C13 — [Sports-Fandom-Up-S] traded an extra ticket for a promise to bring the kid next time\nY3C14 — [Personal-Composure-Up-S] caught their reflection in a shop window and stood a little straighter\nY3C14 — [Background-Openness-Down-S] put the new lamp back in its box and set the old one where it had always been\nY3C14 — [Background-Outabout-Down-S] decided on a clear day that the walk around the lake could wait for better weather\nY3C14 — [Sports-Fandom-Down-S] turned the game off before the end and told nobody"
+  },
+  "canon": []
+ },
+ {
+  "popid": "POP-00128",
+  "name": "Kris Bubic",
+  "tier": "2",
+  "bioNow": "A left-handed starter and 2018 first-round pick who came up with Kansas City and spent 2027 to 2030 as a veteran pillar of Oakland's rotation, bridging the dynasty's starting staffs with a sinker-changeup mix and quiet composure. A two-time All-Star who pitched for six clubs, finishing 161-129 with a 3.64 ERA before retiring in 2040. His burger place sits in the Baylight District. Still eats at the counter of the West Oakland cafe he went to after games, where the cook sets his plate down without being asked: \"Back then I was just eating. Now I'm actually here.\"",
+  "bioBefore": "",
+  "row": {
+   "RoleType": "Retired former As / Bubic Burgers",
+   "Neighborhood": "Lake Merritt",
+   "OrginCity": "Oakland",
+   "BirthYear": "1999",
+   "ageAt2042": 43,
+   "Gender": "male",
+   "MaritalStatus": "married",
+   "NumChildren": "4",
+   "Status": "Retired",
+   "CareerStage": "retired",
+   "employer": "Bubic Burgers",
+   "Income": "243121",
+   "LifeHistoryTail": "Y3C8 — [Media] read the Tribune's front page twice — once for the news, once to see who was in it\nY3C9 — [Neighborhood-Outabout-Up-S] navigated the stroller traffic on College Avenue and silently judged the parking jobs\nY3C10 — [Civic Perception-Composure-Up-S] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C11 — [Neighborhood-Sociability-Up-S] a flyer for a seniors lunch program flutters on a community bulletin board\nY3C12 — [Neighborhood-Sociability-Up-S] talked with a stranger long enough to learn a name near a campus quad\nY3C12 — [Sports-Fandom-Up-S] bought a new A's jersey and let the week's noise settle\nY3C12 — [Neighborhood-Outabout-Up-S] felt quietly lucky to call West Oakland home\nY3C13 — [Personal-Composure-Down-S] overheard a goodbye at the corner that sounded permanent, and carried it a block\nY3C13 — [Relocation-Drive-Up-M] moved from West Oakland to Lake Merritt — moving up from West Oakland\nY3C14 — [Neighborhood-Composure-Up-S] dodged the running groups circling the lake and found a quiet bench near the pergola\nY3C14 — [Sports-Loss] argued with a stranger about the Oaks bench depth and ended up buying them a beer\nY3C14 — [Daily-Composure-Up-S] closed their eyes during the choir solo and actually felt the tension leave their shoulders"
+  },
+  "canon": [
+   {
+    "cycle": "117",
+    "source": "saturday-sweep",
+    "title": "culture_c117_tamsin-pruitt_packet-v2_anthropic-claude-sonnet-5-5-0018",
+    "text": "Kris Bubic, a retired A's player, moved from West Oakland to Lake Merritt for a change of scenery and more space."
+   },
+   {
+    "cycle": null,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 87 (Part 1)",
+    "text": "Kris Bubic, 42, retired, orders the same meal at West Side Cafe as he did when he was pitching."
+   },
+   {
+    "cycle": "117",
+    "source": "saturday-sweep",
+    "title": "culture_c117_ines-sorensen_packet-v2_anthropic-claude-sonnet-5-5-0023",
+    "text": "## Kris Bubic, retired, Lake Merritt > \"I'm carrying the sound of the BART at night, rumbling through the platform when the crowd's gone."
+   },
+   {
+    "cycle": "117",
+    "source": "saturday-sweep",
+    "title": "culture_c117_ines-sorensen_packet-v2_anthropic-claude-sonnet-5-5-0023",
+    "text": "## Kris Bubic, retired, Lake Merritt Kris is one of the people David might be talking about, though he's too stubborn to be counted among the lost."
+   },
+   {
+    "cycle": "117",
+    "source": "saturday-sweep",
+    "title": "culture_c117_maria-keen_packet-v2_anthropic-claude-sonnet-5-5",
+    "text": "Kris Bubic, the retired former A's pitcher behind Bubic Burgers, moved to the lake from West Oakland."
+   },
+   {
+    "cycle": null,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 87 (Part 1)",
+    "text": "**What They Order on Tuesdays** *At West Side Cafe, West Oakland shows what summer looks like at the counter* By Mason Ortega | Bay Tribune Food & Hospitality Kris Bubic, 42, retired, lives a few blocks from West Side Cafe in West Oakland."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00129",
+  "name": "Dalton Rushing",
+  "tier": "2",
+  "bioNow": "A 2022 first-round pick who came up with the Dodgers and caught for Oakland from 2027 to 2038, the steady presence behind the plate through the dynasty years. Known for talking pitchers off ledges and playing through bruises while still hitting 20 home runs a year; won three Gold Gloves and three Silver Sluggers, made the 2031 All-Star team and finished with 233 home runs. Played a last season with the Giants in 2039. Now coaches at the free baseball academy that opened in a converted West Oakland firehouse.",
+  "bioBefore": "Former A's player turned youth baseball coach in Chinatown. Part of the pattern of dynasty-era athletes investing in local youth development, paralleling Vinnie Keane's West Oakland Academy.",
+  "row": {
+   "RoleType": "Retired former As, Youth Baseball Coach",
+   "Neighborhood": "Chinatown",
+   "OrginCity": "Oakland",
+   "BirthYear": "2003",
+   "ageAt2042": 39,
+   "Gender": "male",
+   "MaritalStatus": "divorced",
+   "NumChildren": "1",
+   "Status": "Retired",
+   "CareerStage": "retired",
+   "employer": "Firehouse 29 West Oakland Baseball Academy",
+   "Income": "118019",
+   "LifeHistoryTail": "Y3C11 — [PostCareer-Influence] took a call about a future partnership opportunity\nY3C11 — [Undocked-Audience] loved the A's on principle and still cleared the night for UNDOCKED\nY3C12 — [Friction] Mail truck: vital document delivered.\nY3C12 — [Neighborhood-Sociability-Up-S] recognized a face from years ago across the street\nY3C12 — [Personal-Composure-Up-S] felt quietly proud of how they handled something small\nY3C12 — [Media] disagreed with a Tribune column out loud to an empty kitchen\nY3C13 — [Personal-Warmth-Down-S] felt glad when the kid across the hall got scolded on the landing\nY3C13 — [Civic Perception-Openness-Up-S] counted cranes on the skyline from the bus stop and got a different number than yesterday\nY3C13 — [Sports-Fandom-Up-S] caught the recap at the counter this morning and stayed for the second retelling\nY3C14 — [FirstFriday-Outabout-Up-S] enjoyed the art walk atmosphere\nY3C14 — [Neighborhood-Sociability-Down-S] let the conversation with an old friend die after two replies\nY3C14 — [Daily-Sociability-Up-S] stayed thirty minutes after the service just catching up in the parking lot"
+  },
+  "canon": [
+   {
+    "cycle": 100,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 100 (Full)",
+    "text": "Dalton Rushing is a catcher who never stopped talking pitchers off and hit 20 home runs a year for the Oakland Athletics."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00136",
+  "name": "Rafael Montez",
+  "tier": "2",
+  "bioNow": "Ran Internal Affairs before taking command and leads on strict accountability and clean public communication: measured, factual, controlled. Refuses flattering numbers; an arrest is an intake, not a clearance, and he won't improvise a figure for the press. Neutral when the OARI alternative-response program launched, he sat on its dispatch protocol until the mayor issued an ultimatum, then signed it and set up \"two lanes, one dispatch\": behavioral health leads those calls while officers stage nearby. The morning a councilmember held a press conference naming him as the program's obstacle, he signed before lunch, issued a written statement and held no press conference of his own.",
+  "bioBefore": "",
+  "row": {
+   "RoleType": "Police Chief",
+   "Neighborhood": "Piedmont Ave",
+   "OrginCity": "Oakland",
+   "BirthYear": "1997",
+   "ageAt2042": 45,
+   "Gender": "male",
+   "MaritalStatus": "married",
+   "NumChildren": "3",
+   "Status": "Active",
+   "CareerStage": "mid-career",
+   "employer": "Oakland Police Department",
+   "Income": "150000",
+   "LifeHistoryTail": "Y3C10 — [FirstFriday-Sociability-Up-S] discovered new local artists\nY3C10 — [Neighborhood-Composure-Down-S] counted the register twice before closing up, just in case\nY3C10 — [Micro-Event-Composure-Up-S] caught the coffee order coming out of their mouth before deciding to order it\nY3C11 — [Sports-Sociability-Up-S] heard their name come up on the radio on the drive in\nY3C11 — [Sports-Warmth-Up-S] came home from the event with a bag of thank-you cards from kids who'd never seen a game\nY3C11 — [CivicRole-Down-S] A dad in Piedmont Ave said the kids' field is still locked on weekends and asked who holds the key.\nY3C11 — [Sports-Fandom-Up-S] watched the finish from a packed bar and walked home in a crowd that didn't want to disperse\nY3C11 — [Personal-Composure-Down-S] wondered if a decision from years back had been the right one near the hospital cafeteria\nY3C11 — [Personal-Composure-Up-S] found a quiet minute at a bench on the hospital grounds and the quiet satisfaction of finding a favorite song on the jukebox\nY3C12 — [Civic Perception-Sociability-Up-S] painted over graffiti on the recreation center wall alongside five neighbors they barely knew near a bench on the hospital grounds\nY3C13 — [Personal-Composure-Up-S] balanced the weight of the office with personal needs\nY3C13 — [Sports-Fandom-Up-S] the city buzzes with energy after the A's third straight win, fans wearing green and gold everywhere."
+  },
+  "canon": [
+   {
+    "cycle": null,
+    "source": null,
+    "title": "",
+    "text": "[TYPE: civic-statement | C96] Rafael Montez (police_chief) C96 statement on Downtown violent crime monitoring and operational posture — position: cautious-monitoring: \"Downtown violent crime moved from 55 to 57 this cycle."
+   },
+   {
+    "cycle": 100,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 100 (Full)",
+    "text": "— Nickname: “The Ohio Outlaw of Oakland” — Contract: $28.4M/year through 2042, free agent 2043 — Keeps police badge in locker — visible, not hidden — Friends with Chief Rafael Montez — met through A’s community policing initiatives — Watching OARI, advocates for alternative response models — Calls wife before every night game — same as in high school Quotes Preserved (from interview): On the badge: — “Baseball’s what I do."
+   },
+   {
+    "cycle": "117",
+    "source": "saturday-sweep",
+    "title": "culture_c117_tamsin-pruitt_packet-v2_anthropic-claude-sonnet-5-5-0020",
+    "text": "Chief Rafael Montez says a bigger job is opening but won't confirm the role; his wife said she must decide on longer hours and shifts before applying."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00143",
+  "name": "Clarissa Dane",
+  "tier": "2",
+  "bioNow": "A former federal prosecutor known for a high conviction rate and public transparency; sharp and uncompromising in tone. Community sentiment is noted for context but doesn't set her charging priorities. Keeps the federal habit of wanting to build the case herself, and keeps her own figures when the public file doesn't match. After two cycles of silence on the OARI alternative-response program, she backed its diversion model as a partner, not an obstacle, set three legal gates before expansion (scene-safety authority, evidence protocols, and where her discretion stays), offered to publish a quarterly audit of the cases it sends her office, and closed all three within a few cycles.",
+  "bioBefore": "",
+  "row": {
+   "RoleType": "DISTRICT ATTORNEY",
+   "Neighborhood": "West Oakland",
+   "OrginCity": "Oakland",
+   "BirthYear": "1995",
+   "ageAt2042": 47,
+   "Gender": "female",
+   "MaritalStatus": "married",
+   "NumChildren": "0",
+   "Status": "Active",
+   "CareerStage": "mid-career",
+   "employer": "Alameda County Courts",
+   "Income": "200000",
+   "LifeHistoryTail": "Y3C13 — [CivicRole-Up-S] A resident in West Oakland said the project foreman waved them over and walked them through the week.\nY3C13 — [Personal-Composure-Up-S] caught their reflection in a shop window and stood a little straighter\nY3C13 — [Faith-Warmth-Up-S] stopped by a community program run out of New Covenant Pentecostal Assembly\nY3C13 — [Lifestyle-Openness-Up-S] learned a useless, wonderful fact and told two people\nY3C13 — [Lifestyle-Openness-Down-S] told the table that things were better the old way and did not take questions\nY3C13 — [TrustGuarded] had it out with Marcus Walker, and it did not settle\nY3C14 — [Background-Warmth-Up-S] brought home a new plant and picked its spot carefully\nY3C14 — [Lifestyle-Openness-Down-S] found someone in their usual seat and held it against them all evening\nY3C14 — [Neighborhood-Outabout-Up-S] caught themselves bragging a little about the neighborhood lately\nY3C14 — [Neighborhood-Sociability-Down-M] crossed the street rather than pass Marcus Walker\nY3C14 — [Neighborhood-Sociability-Up-M] sat on Mimmie Carlisle's steps until the streetlights came on\nY3C14 — [Neighborhood-Warmth-Up-M] split a plate with Aziz Rahimi at Parkway Press & Bowl and argued over the bill"
+  },
+  "canon": [
+   {
+    "cycle": 94,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 94 (Part 2)",
+    "text": "OARI expansion funding (Phase 1) is now gated by District Attorney Clarissa Dane's escalation trigger framework, and administration has adopted Dr."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00154",
+  "name": "Lila Mezran",
+  "tier": "2",
+  "bioNow": "A former ER nurse who writes as Dr. Lila Mezran: calm, clinical and exact, no dramatics, no assumptions. Works from case files and event logs, tracks the numbers across cycles, says what the record can and can't show, and closes on what to watch. Her signature line: \"Interesting is doctor-speak for concerning.\" Tracked the unexplained Laurel and Uptown clusters, the Temescal health arc and the health center from proposal to groundbreaking, refusing to let construction stand in for care: \"The cranes are up. The chart hasn't moved.\" At an A's press conference during the Temescal crisis, she set aside predictions and asked what the organization was actually doing for residents right now.",
+  "bioBefore": "",
+  "row": {
+   "RoleType": "Journalist, Health Desk",
+   "Neighborhood": "Piedmont Ave",
+   "OrginCity": "Oakland",
+   "BirthYear": "1991",
+   "ageAt2042": 51,
+   "Gender": "female",
+   "MaritalStatus": "married",
+   "NumChildren": "2",
+   "Status": "Active",
+   "CareerStage": "senior",
+   "employer": "Bay Tribune",
+   "Income": "280000",
+   "LifeHistoryTail": "Y3C11 — [Sports-Win] memorized the starting rotation for the Oaks and tested themselves on the BART ride home near a bench on the hospital grounds\nY3C12 — [Media] fact-checked a tip that turned out to be half-true\nY3C12 — [Maneuver-Hold] settling — the house first\nY3C12 — [Civic Perception-Openness-Down-S] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C12 — [Daily-Composure-Up-S] slipped into the back pew at Foothill Baptist Tabernacle just to sit somewhere air-conditioned and quiet\nY3C12 — [Daily-Sociability-Up-S] drove the church van for the senior trip and listened to three hours of unfiltered neighborhood gossip\nY3C13 — [Personal-Warmth-Down-S] kept score of every time their brother arrived late to dinner\nY3C13 — [Lifestyle-Openness-Up-S] tried a new recipe that mostly worked\nY3C13 — [Personal-Openness-Up-S] remembered a teacher who'd said one thing that stuck\nY3C13 — [Civic Perception-Openness-Down-S] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C14 — [Media-Fandom-Up-S] followed the Oaks from press row\nY3C14 — [Civic Perception-Outabout-Up-S] took the long way home just to check the Baylight fence line's progress"
+  },
+  "canon": [
+   {
+    "cycle": null,
+    "source": "drive-canon",
+    "title": "Name: Dr. Lila Mezran",
+    "text": "Lila Mezran Role: Medical & Public Health Reporter Background: Former ER nurse who transitioned to journalism; highly accurate, ethics-driven; no dramatics, no assumptions."
+   },
+   {
+    "cycle": 44,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 44 (Full)",
+    "text": "Lila Mezran is requesting full case distribution data from county health to determine if the Temescal spike is connected to the Downtown respiratory wave."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00155",
+  "name": "Trevor Shimizu",
+  "tier": "2",
+  "bioNow": "Trained as a civil engineer and covered Bay Bridge maintenance before joining the Tribune; reports utilities, transit, outages and structural failures, and knows a routine outage from a structural one. Thinks in systems: precise, technical, careful to call a likely cause plausible rather than proven. \"I don't traffic in theories. I note what the data shows.\" Always asks who checks the work after a deadline passes. Builds N-scale models of Oakland's 1952 rail network. His defining story: the week the council authorized $2.1 billion in Baylight bonds, he pointed out that no one on the floor raised the city's $60 million maintenance gap: \"The math will not hold forever.\"",
+  "bioBefore": "",
+  "row": {
+   "RoleType": "Journalist, Transit & Infastructure",
+   "Neighborhood": "Laurel",
+   "OrginCity": "Oakland",
+   "BirthYear": "1988",
+   "ageAt2042": 54,
+   "Gender": "male",
+   "MaritalStatus": "divorced",
+   "NumChildren": "0",
+   "Status": "Active",
+   "CareerStage": "senior",
+   "employer": "Bay Tribune",
+   "Income": "110000",
+   "LifeHistoryTail": "Y3C12 — [Personal-Warmth-Up-S] heard a kid explain something to a parent with total authority and grinned near a quiet main street\nY3C12 — [Personal-Composure-Up-S] found a quiet minute at a small park and a sense of anticipation hangs in the air\nY3C12 — [Sports-Fandom-Up-S] Laurel feels alive with sports energy, the streets busier as fans gather to celebrate the season.\nY3C12 — [Lifestyle-Openness-Up-S] read about something unfamiliar and kept pulling the thread\nY3C12 — [Media] Updated to Tier 2 — the work keeps making the Saturday paper (3 published)\nY3C13 — [Neighborhood-Composure-Down-S] caught themselves lowering their voice when talking about the block's future near a neighborhood bakery\nY3C14 — [Maneuver-Climb] playing to climb — a place of their own first\nY3C14 — [Lifestyle-Openness-Down-S] put the unfamiliar spice back on the shelf and reached for the old jar\nY3C14 — [Background-Drive-Down-S] moved the half-built shelf from the table to the closet, still half-built\nY3C14 — [Sports-Fandom-Up-S] checked the Civis Systems Field livestream just to see if the grass had been laid down yet\nY3C14 — [Civic Perception-Openness-Up-S] attended a community feedback session for the Fruitvale Transit Hub Phase II and actually felt heard\nY3C14 — [Daily-Family-Up-M] played catch with Jocelyn Santo until it got too dark to see the ball"
+  },
+  "canon": []
+ },
+ {
+  "popid": "POP-00158",
+  "name": "Kai Marston",
+  "tier": "2",
+  "bioNow": "A former music blogger with deep Oakland roots who covers galleries, musicians, murals, First Fridays and the city's famous faces. Writes vivid, present-tense scenes in the first person, quoting the artists and workers she finds on the street. Lately weighs ledger fame against what the block actually shows and refuses to overclaim: \"I have no record that his name has moved a single business on this block, and I won't pretend otherwise.\" Tends to close on a question rather than a verdict. Her best-known find: a newspaper clipping about an A's player taped to the door of his Rockridge building, \"a strange kind of shrine,\" which the paper's lead story credited to her.",
+  "bioBefore": "",
+  "row": {
+   "RoleType": "Journalist, Arts & Entertainment",
+   "Neighborhood": "Rockridge",
+   "OrginCity": "Oakland",
+   "BirthYear": "2010",
+   "ageAt2042": 32,
+   "Gender": "female",
+   "MaritalStatus": "single",
+   "NumChildren": "0",
+   "Status": "Active",
+   "CareerStage": "early-career",
+   "employer": "Bay Tribune",
+   "Income": "83000",
+   "LifeHistoryTail": "Y3C10 — [Personal-Composure-Up-S] found a quiet minute at College Avenue and still riding the high from last night's win\nY3C10 — [Reputation] got recognized by a stranger who'd read about them in the Tribune\nY3C10 — [Background-Composure-Up-S] had a quiet moment at home\nY3C10 — [Civic Perception-Openness-Down-S] read the flyer about the Fruitvale Transit Hub delays and shook their head at the timeline\nY3C11 — [Civic Perception-Outabout-Up-S] took the long way home just to check the Baylight fence line's progress near a bookstore corner\nY3C11 — [Media] Updated to Tier 3 — the work keeps making the Saturday paper (2 published)\nY3C12 — [Neighborhood-Warmth-Up-S] held the door for the crowd coming out of Temple Beth Or\nY3C12 — [Civic Perception-Warmth-Up-S] helped a neighbor navigate the West Oakland Stabilization Fund portal because the interface was confusing\nY3C12 — [PrevEvening-Sociability-Up-S] avoided Uptown after hearing about last night's crowds\nY3C12 — [Media] Updated to Tier 2 — the work keeps making the Saturday paper (3 published)\nY3C14 — [Civic Perception-Openness-Down-S] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots\nY3C14 — [Daily-Family-Down-S] felt relieved when their brother cancelled the visit first"
+  },
+  "canon": [
+   {
+    "cycle": 88,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 88 (Part 1)",
+    "text": "CULTURE / SEASONAL — OAKLAND ------------------------------------------------------------ **Where September Comes In Through the Front Door** By Kai Marston | Bay Tribune Arts & Entertainment By nine o'clock Friday night, the stretch of Telegraph between 19th and 23rd was doing what it does the first Friday of every month — filling in from the edges."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00159",
+  "name": "Sharon Okafor",
+  "tier": "2",
+  "bioNow": "Trained in psychology and writes about why people do what they do: daily routines, behavior trends and local rituals, in a warm, analytical, accessible voice. Reports by staying put at one venue, a coffee line, a teahouse, a construction site from first light to dusk, quoting ordinary people and setting what they do against the city's own readings. \"The Teahouse isn't the story. It's the symptom.\" Her signature piece came when two hundred people lined up for coffee to go during the city's high-signal stretch; she spent two mornings in that line and found nobody could say why they needed to keep moving, down to the manager, who admitted to not sitting down in eight cycles either.",
+  "bioBefore": "",
+  "row": {
+   "RoleType": "Journalist, Lifestyle",
+   "Neighborhood": "Rockridge",
+   "OrginCity": "Oakland",
+   "BirthYear": "1999",
+   "ageAt2042": 43,
+   "Gender": "female",
+   "MaritalStatus": "married",
+   "NumChildren": "1",
+   "Status": "Active",
+   "CareerStage": "mid-career",
+   "employer": "Bay Tribune",
+   "Income": "100000",
+   "LifeHistoryTail": "Y3C11 — [Civic Perception-Sociability-Up-S] painted over graffiti on the recreation center wall alongside five neighbors they barely knew near a cafe on the avenue\nY3C11 — [Personal-Composure-Up-S] found a quiet minute at a cafe on the avenue and a sense of anticipation hangs in the air\nY3C12 — [Media] fact-checked a tip that turned out to be half-true\nY3C12 — [Civic Perception-Composure-Up-S] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C12 — [Neighborhood-Openness-Up-S] walked north across the Temescal line and watched the storefronts change\nY3C12 — [Civic Perception-Composure-Up-S] braced for the sound of pile drivers and realized they had already started tuning it out\nY3C13 — [Daily-Sociability-Up-S] stayed thirty minutes after the service just catching up in the parking lot\nY3C13 — [Personal-Drive-Down-S] put the paintbrush back in the jar without finishing the canvas\nY3C13 — [Civic Perception-Outabout-Up-S] the Rockridge streets are bustling with shoppers and diners\nY3C14 — [Personal-Composure-Up-S] felt quietly proud of how they handled something small\nY3C14 — [Lifestyle-Openness-Up-S] listened to a style of music they'd always skipped, twice\nY3C14 — [Daily-Family-Down-S] kept their brother's secret mostly to have something to hold over them"
+  },
+  "canon": []
+ },
+ {
+  "popid": "POP-00210",
+  "name": "Depak Ying",
+  "tier": "2",
+  "bioNow": "A restaurant server whose name kept coming up around the city until he became a familiar face. A connector: part of the slate-night crowd that binds the bakers, servers and line cooks together, and the neighbor who helped paint over graffiti on the rec center wall and plays the ninth inning on the porch radio for the whole street. Quoted twice in the Tribune on the stalled Fruitvale Transit Hub, frustrated that nobody seemed to be in charge: \"it feels like no one's stepping up to take responsibility.\" The paper left him at work, wiping down a table his coworker had just cleared, then going back to his own.",
+  "bioBefore": "",
+  "row": {
+   "RoleType": "Server",
+   "Neighborhood": "Rockridge",
+   "OrginCity": "",
+   "BirthYear": "1991",
+   "ageAt2042": 51,
+   "Gender": "male",
+   "MaritalStatus": "married",
+   "NumChildren": "3",
+   "Status": "Active",
+   "CareerStage": "senior",
+   "employer": "UNTRACKED",
+   "Income": "116400",
+   "LifeHistoryTail": "Y3C9 — [Background-Openness-Up-S] rearranged the front room and kept walking in to look at it\nY3C9 — [Bond] Pamela Amelia became a real friend, not just a colleague\nY3C10 — [FirstFriday-Sociability-Up-S] felt the creative energy of First Friday\nY3C10 — [Undocked-Audience] knew the rules cold — two nights in the chair, the galaxy keeps the score, the board adds it up — and had never been drawn\nY3C11 — [Background-Composure-Up-S] spent time at a corner store; routine stop\nY3C11 — [Personal-Warmth-Up-S] saw someone running for the bus make it, and felt weirdly invested\nY3C12 — [Neighborhood-Openness-Up-S] walked north across the Temescal line and watched the storefronts change\nY3C12 — [Reputation] overheard their own name in a conversation outside the cafe\nY3C13 — [Civic Perception-Sociability-Up-S] painted over graffiti on the recreation center wall alongside five neighbors they barely knew near a bookstore corner\nY3C13 — [Neighborhood-Outabout-Up-S] had a long lunch at Claremont Table with friends from the block\nY3C13 — [Daily-Sociability-Down-S] took the job at the back of the fellowship hall, the one nobody talks during\nY3C14 — [Neighborhood-Composure-Down-S] waited in the lobby at College Avenue Medical Group until the specialist came out"
+  },
+  "canon": [
+   {
+    "cycle": "105",
+    "source": "saturday-sweep",
+    "title": "culture_c105_sharon-okafor_packet-v2_deepseek-deepseek-chat",
+    "text": "## INTAKE NAMES: Melton Neilon | mentioned NAMES: Rick Walker | mentioned NAMES: Elio Perez | mentioned NAMES: Depak Ying | mentioned STORYLINE: city-depak-ying-story-signal | advanced HOOD: Dimond CLAIM: I haven't seen Benji Dillon around my neighborhood, but I've heard he was spotted at Dimond Pharmacy, which isn't too far from where I live in Temescal, and I'm curious what brought him to that part of town. | citizenVoice PRESS Melton Neilon <!-- SELF-SCORE: question-answered=no; affected-citi"
+   },
+   {
+    "cycle": "105",
+    "source": "saturday-sweep",
+    "title": "culture_c105_kai-marston_packet-v2_meta-llama-llama-3-3-70b-instruct",
+    "text": "The Corliss Family Block Party was indeed a fun event for the community, with Depak Ying, a server from Rockridge, noting that \"it sounds like a fun event for the community, I'm curious to see how it all comes together.\""
+   },
+   {
+    "cycle": "104",
+    "source": "saturday-sweep",
+    "title": "culture_c104_kai-marston_packet-v2_meta-llama-llama-3-3-70b-instruct",
+    "text": "I spotted Depak Ying, a server from Rockridge, taking a break to watch the show with his colleagues."
+   },
+   {
+    "cycle": "105",
+    "source": "saturday-sweep",
+    "title": "business_c105_business-desk_packet-v2_deepseek-deepseek-chat",
+    "text": "For now, the momentum favors those already rooted—Cozy Pot repainted its facade last month, Festive Fireside added outdoor heaters—but whether this uptick spreads beyond the core block remains the open question. ## INTAKE NAMES: Depak Ying | quoted-source STORYLINE: rockridge-depak-ying-story-signal | opened HOOD: Rockridge CLAIM: I’ve noticed more people walking around, especially in the evenings—places like Cozy Pot and HotSlice Pizza seem busier than usual."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00231",
+  "name": "Calvin Turner",
+  "tier": "2",
+  "bioNow": "Runs his own repair shop on East 14th Street and reads the city like a car: potholes wreck alignment, alignment eats tires, \"it cascades.\" A skeptical realist who watched Phase I of the transit hub fall apart and judges Phase II by what gets built, not announced: \"I've heard 'the program is in place' before the program was actually in place.\" Volunteers at St. Columba, unloading pallets for the Saturday food pantry and locking up the fellowship hall, and started going to its Thursday lunch after his mother died, because she used to. The Tribune opened its front page on the $230 million Phase II with him outside his shop: \"Phase I was supposed to fix it. Phase II better actually do it.\"",
+  "bioBefore": "",
+  "row": {
+   "RoleType": "Mechanic",
+   "Neighborhood": "Fruitvale",
+   "OrginCity": "",
+   "BirthYear": "1983",
+   "ageAt2042": 59,
+   "Gender": "male",
+   "MaritalStatus": "married",
+   "NumChildren": "0",
+   "Status": "Active",
+   "CareerStage": "senior",
+   "employer": "SELF_EMPLOYED",
+   "Income": "68281",
+   "LifeHistoryTail": "Y3C10 — [Bond] Jason Flower became a real friend, not just a colleague\nY3C11 — [Neighborhood-Outabout-Up-S] grabbed coffee from the cart outside the hospital before the morning rush hit\nY3C11 — [Lifestyle-Outabout-Up-S] browsed a busy weekend market in Fruitvale\nY3C12 — [Neighborhood-Outabout-Up-S] caught themselves bragging a little about the neighborhood lately\nY3C12 — [Civic Perception-Openness-Up-S] attended a community feedback session for the Fruitvale Transit Hub Phase II and actually felt heard\nY3C12 — [Money] the last debt cleared — the ledger finally reads clean\nY3C13 — [Civic Perception-Composure-Up-S] saw an Oakland Alternative Response Initiative team de-escalate a situation quietly on the corner\nY3C13 — [Civic Perception-Openness-Down-S] read the flyer about the Fruitvale Transit Hub delays and shook their head at the timeline\nY3C14 — [Background-Family-Up-M] cooked at home with Ivy Tran and left the dishes for morning\nY3C14 — [Neighborhood-Warmth-Up-M] checked in on Ivy Tran at home and left a covered dish\nY3C14 — [Neighborhood-Sociability-Up-M] met Kaila Nguyen for coffee at Fruitvale Diner and lost track of the hour\nY3C14 — [Daily-Drive-Up-M] stayed after school with Jason Flower to finish the project due in the morning"
+  },
+  "canon": [
+   {
+    "cycle": null,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 86 (Part 1)",
+    "text": "Calvin Turner is a 38-year-old mechanic from Fruitvale."
+   },
+   {
+    "cycle": null,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 85 (Part 2)",
+    "text": "Calvin Turner is a 38-year-old mechanic from Fruitvale who volunteers at a food pantry."
+   },
+   {
+    "cycle": null,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 86 (Part 3)",
+    "text": "Calvin Turner, a 38-year-old mechanic from Fruitvale, is frustrated by the five-year delay for the Fruitvale Transit Hub groundbreaking."
+   },
+   {
+    "cycle": null,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 84 (Part 2)",
+    "text": "Calvin Turner, a 38-year-old mechanic from Fruitvale, volunteers at St."
+   },
+   {
+    "cycle": null,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 83 (Full)",
+    "text": "Calvin Turner, a mechanic from Fruitvale, expressed concern about the gap between plans and actual construction for the Fruitvale Transit Hub Phase II."
+   },
+   {
+    "cycle": null,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 85 (Part 1)",
+    "text": "Calvin Turner, a mechanic from Fruitvale, volunteers at St."
+   },
+   {
+    "cycle": null,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 84 (Part 2)",
+    "text": "Calvin Turner, 38, a mechanic from Fruitvale, stopped to drop off a bag of groceries before his shift."
+   },
+   {
+    "cycle": 86,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 86 (Part 1)",
+    "text": "Columba, Calvin Turner, 38, a mechanic from Fruitvale who volunteers at the parish's Saturday food pantry, was helping set up extra folding chairs along the side aisle before Mass."
+   },
+   {
+    "cycle": null,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 86 (Part 1)",
+    "text": "Names Index: Maria Keen (Reporter), Calvin Turner (38, Fruitvale, Mechanic), Father Manuel Avila (St."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00288",
+  "name": "Marcus Wright",
+  "tier": "2",
+  "bioNow": "Waited tables for decades and became the Tribune's go-to skeptic on the Stabilization Fund. Wrote to the letters page that the fund needed six votes and he wasn't sure it had them, then kept counting: \"I've been here long enough to know the pattern.\" Distrusts announcements, frameworks and press releases, and measures a program by whether a family actually stays because of it: \"Show me a family that stayed because of this fund. Then I'll believe it.\" The night the fund passed 6-3, he stood outside City Hall in the overcast dark and set his terms: \"Now I want to see a dollar amount with my name on it. Not a press release. Not a framework. A check.\"",
+  "bioBefore": "",
+  "row": {
+   "RoleType": "Server",
+   "Neighborhood": "West Oakland",
+   "OrginCity": "",
+   "BirthYear": "1967",
+   "ageAt2042": 75,
+   "Gender": "male",
+   "MaritalStatus": "widowed",
+   "NumChildren": "0",
+   "Status": "Retired",
+   "CareerStage": "retired",
+   "employer": "West Side Cafe",
+   "Income": "38788",
+   "LifeHistoryTail": "Y3C10 — [FirstFriday-Openness-Up-S] soaked in the creative energy\nY3C10 — [Civic Perception-Openness-Up-S] stopped to read the architectural renderings for the Temescal Community Health Center posted on the chain-link fence\nY3C10 — [FirstFriday-Sociability-Up-S] discovered new local artists\nY3C11 — [PrevEvening-Outabout-Down-S] sensed the after-effects of a busy night in the city\nY3C11 — [Civic Perception-Sociability-Up-S] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C12 — [Media] read the Tribune's front page twice — once for the news, once to see who was in it\nY3C12 — [Daily-Warmth-Up-S] set two cups out by habit and let the second one stay\nY3C13 — [Personal-Drive-Down-S] put the paintbrush back in the jar without finishing the canvas\nY3C13 — [Sports-Win] debated what an expansion team owes its city and decided: everything near a porch-lit block\nY3C13 — [Civic Perception-Sociability-Up-S] painted over graffiti on the recreation center wall alongside five neighbors they barely knew\nY3C13 — [Undocked-Audience] argued that the first jump out of home space is the only mark that matters and everything after it is just distance\nY3C14 — [Neighborhood-Outabout-Down-S] West Oakland feels quieter than usual, with fewer people on the streets and storefronts less bustling."
+  },
+  "canon": []
+ },
+ {
+  "popid": "POP-00505",
+  "name": "Nina Chen",
+  "tier": "2",
+  "bioNow": "The Civic Reform Coalition's most disciplined messenger on the council. Votes no until the math is shown: against the Stabilization Fund over reserves dropping below the 15 percent target, and against the Health Center, the Baylight bond and OARI, asking each time for a fiscal impact or phased implementation analysis first. Talks in deadlines and figures, not speeches: \"Day 30 of 45. Zero operational teams. The math doesn't work.\" Goes quiet when pressed for comment. When her cost-per-call case against OARI collapsed after the $420 figure was corrected to $2,807, she said so on the record: \"I voted no on a $420 figure. The figure was $2,807. Those are not the same vote.\"",
+  "bioBefore": "",
+  "row": {
+   "RoleType": "City Council District 8",
+   "Neighborhood": "Lake Merritt",
+   "OrginCity": "Oakland",
+   "BirthYear": "1989",
+   "ageAt2042": 53,
+   "Gender": "female",
+   "MaritalStatus": "divorced",
+   "NumChildren": "1",
+   "Status": "Active",
+   "CareerStage": "senior",
+   "employer": "City of Oakland",
+   "Income": "129000",
+   "LifeHistoryTail": "Y3C9 — [Neighborhood-Sociability-Up-S] the festival of lights at Lake Merritt draws families bundled in coats, their breath visible in the cold air\nY3C10 — [Civic-Drive-Up-S] prepared for upcoming council session\nY3C10 — [Civic Perception-Openness-Up-S] counted cranes on the skyline from the bus stop and got a different number than yesterday\nY3C12 — [Civic-Drive-Up-S] prepared for upcoming council session\nY3C12 — [Neighborhood-Sociability-Up-S] attended a small local gathering and stayed later than planned\nY3C12 — [Civic Perception-Openness-Up-S] attended a community feedback session for the Fruitvale Transit Hub Phase II and actually felt heard\nY3C13 — [Civic Perception-Composure-Up-S] braced for the sound of pile drivers and realized they had already started tuning it out\nY3C13 — [Civic Perception-Openness-Down-S] read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots near a front porch\nY3C13 — [Civic Perception-Composure-Down-S] recognized the OARI van idling outside the corner store and knew better than to ask who they were waiting for\nY3C14 — [Lifestyle-Openness-Down-S] took the same street home again and never once looked up\nY3C14 — [Personal-Drive-Down-S] realized the week had passed without a single thing worth retelling\nY3C14 — [Daily-Family-Down-S] felt relieved when their brother cancelled the visit first"
+  },
+  "canon": [
+   {
+    "cycle": null,
+    "source": "drive-archive",
+    "title": "cycle_pulse_edition_95",
+    "text": "Nina Chen, D8 Councilmember, formally speaks as a member of the Civic Reform Coalition (CRC) after a roster reconciliation closed the faction-attribution gap from cycle 94."
+   },
+   {
+    "cycle": null,
+    "source": "drive-archive",
+    "title": "mara_directive_c99",
+    "text": "## Nina Chen — D8 Councilmember, CRC - **Acceptance:** Public statement naming what D8's six-minute performance result means for the CRC's position; explicit response to the cost correction ($420→$2,807→$900 amortized) and whether the corrected figure changes the fiscal objection. - **Silence consequence:** D8 runs the program's best expansion numbers with no voice from D8's council member interpreting them."
+   },
+   {
+    "cycle": 85,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 85 (Part 1)",
+    "text": "CRC member Nina Chen was skeptical of the program's design from the beginning."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00508",
+  "name": "Freddie Silecki",
+  "tier": "2",
+  "bioNow": "A left-handed center with a David Robinson-style game, he anchored Michigan through the years the semi-pro MUBA became a sensation: two MVPs, two championships, and still the league's all-time leading scorer. Settled in Oakland when his playing days ended, one of three of the league's greats the city drew in during the dynasty era. Stayed in the game afterward, coaching kids in MUBA as the Coach Freddie who nudged them forward, and still asks whether the city's youth programs reach the kids who need them. Ran into a councilmember at the bakery and told her straight: \"You got kids who don't even know these programs exist.\"",
+  "bioBefore": "Retired MUBA Hall of Famer living in Piedmont Ave. One of three HOFers who settled in Oakland after their careers, reflecting the city's gravitational pull during the dynasty era.",
+  "row": {
+   "RoleType": "Former MUBA player, Hall of Famer",
+   "Neighborhood": "Piedmont Ave",
+   "OrginCity": "",
+   "BirthYear": "1985",
+   "ageAt2042": 57,
+   "Gender": "male",
+   "MaritalStatus": "single",
+   "NumChildren": "0",
+   "Status": "Active",
+   "CareerStage": "retired",
+   "employer": "",
+   "Income": "70000",
+   "LifeHistoryTail": "Y3C10 — [Sports-Fandom-Up-S] a group of fans huddle under an awning debating last night's game, their voices rising above the sound of rain hitting the pavement\nY3C10 — [Daily-Warmth-Up-S] found a forgotten photograph tucked in a book and sat with it a while\nY3C10 — [Personal-Warmth-Up-S] felt unexpectedly nostalgic at the smell of rain on warm pavement\nY3C11 — [Personal-Composure-Up-S] found a quiet minute at a boutique corner and the muffled thump of a car stereo playing last summer's hit\nY3C11 — [Background-Composure-Up-S] unpacked a box that had stayed sealed since the last move\nY3C11 — [Neighborhood-Sociability-Up-S] a flyer for a seniors lunch program flutters on a community bulletin board\nY3C11 — [PrevEvening-Composure-Down-S] noticed neighbors being more watchful today\nY3C12 — [Media] saved the Tribune clipping with their neighborhood in it — the good one\nY3C12 — [Lifestyle-Openness-Up-S] spent too long in a bookstore aisle they'd never stopped at\nY3C12 — [Media] read the Tribune's front page twice — once for the news, once to see who was in it\nY3C13 — [Personal-Warmth-Down-S] saw a stranger drop a glove and let them get half a block before deciding it wasn't theirs to chase\nY3C14 — [PrevEvening-Composure-Down-S] noticed neighbors being more watchful today"
+  },
+  "canon": []
+ },
+ {
+  "popid": "POP-00509",
+  "name": "Johhny Necklar",
+  "tier": "2",
+  "bioNow": "The MUBA's first star: MVP and champion with Tennessee in the league's inaugural season, then two more of each, finishing with three MVPs, three titles and the second-most points in league history. Settled in Oakland when his playing days ended, one of three of the league's greats who made the city home. Life after the game runs slower. A winter illness laid him up for a good while, and he came back from it on his own terms, walking to the diner for the sun on his back and stopping twice on the way: \"My body tells me when it's ready, not the sky.\"",
+  "bioBefore": "Retired MUBA Hall of Famer living in Rockridge. One of three HOFers in Oakland post-career. Shares the neighborhood with the Dillon family and fellow HOFer Billy.",
+  "row": {
+   "RoleType": "Former MUBA player, Hall of Famer",
+   "Neighborhood": "Rockridge",
+   "OrginCity": "",
+   "BirthYear": "1982",
+   "ageAt2042": 60,
+   "Gender": "male",
+   "MaritalStatus": "married",
+   "NumChildren": "5",
+   "Status": "Active",
+   "CareerStage": "retired",
+   "employer": "",
+   "Income": "145000",
+   "LifeHistoryTail": "Y3C11 — [PrevEvening-Sociability-Up-S] avoided Jack London after hearing about last night's crowds\nY3C12 — [Personal-Openness-Up-S] remembered a teacher who'd said one thing that stuck\nY3C13 — [Civic Perception-Composure-Up-S] the Oakland Alternative Response Initiative is making waves, with residents feeling safer and more connected than ever.\nY3C13 — [Personal-Integrity-Down-S] told the version of events that left out their own small mistake\nY3C13 — [Neighborhood-Outabout-Up-S] navigated the stroller traffic on College Avenue and silently judged the parking jobs\nY3C14 — [Daily-Family-Down-S] told their kid the story they wanted was too long for tonight\nY3C14 — [Personal-Composure-Up-S] found a quiet minute at Kelley Mercantile and the hum of a bassline from a passing car\nY3C14 — [Neighborhood-Composure-Down-S] waited in the lobby at College Avenue Medical Group until the specialist came out\nY3C14 — [Neighborhood-Sociability-Up-M] had dinner with Darius Cike at Claremont Table\nY3C14 — [Daily-Fandom-Up-M] took Camila Cook to the game and explained the infield fly rule twice\nY3C14 — [Neighborhood-Openness-Up-M] asked Ronald Wough how they would handle it, and listened\nY3C14 — [Bond] Ronald Wough became a real friend, not just a colleague"
+  },
+  "canon": []
+ },
+ {
+  "popid": "POP-00510",
+  "name": "Billy Storip",
+  "tier": "2",
+  "bioNow": "Shooting guard on Michigan's two MUBA championship teams, playing beside the league's all-time leading scorer in the years the semi-pro league became a sensation. Settled in Oakland when his playing days ended, the third of the league's greats the city drew in during the dynasty era. Keeps a low profile now and has never been quoted in the Tribune, but he still reads every word of it: when his neighborhood started to boom, he read the whole paper front to back with his coffee going cold beside it.",
+  "bioBefore": "Retired MUBA Hall of Famer living in Rockridge. Third of three HOFers residing in Oakland — the concentration itself is a dynasty-era artifact.",
+  "row": {
+   "RoleType": "Former MUBA player, Hall of Famer",
+   "Neighborhood": "Rockridge",
+   "OrginCity": "",
+   "BirthYear": "1989",
+   "ageAt2042": 53,
+   "Gender": "male",
+   "MaritalStatus": "divorced",
+   "NumChildren": "2",
+   "Status": "Active",
+   "CareerStage": "retired",
+   "employer": "",
+   "Income": "70000",
+   "LifeHistoryTail": "Y3C9 — [PrevEvening-Outabout-Up-S] overheard coworkers talking about last night's scene\nY3C10 — [PostCareer] called an old coworker just to catch up and talked for an hour\nY3C10 — [Personal-Composure-Up-S] found a quiet minute at a bookstore corner and the quiet satisfaction of finding a favorite song on the jukebox\nY3C10 — [Civic Perception-Openness-Up-S] attended a community feedback session for the Fruitvale Transit Hub Phase II and actually felt heard\nY3C11 — [Background-Composure-Up-S] reorganized a closet and found something thought lost\nY3C12 — [Personal-Composure-Down-S] wondered if a decision from years back had been the right one\nY3C12 — [Faith] stopped by a community program run out of Temple Beth Or\nY3C12 — [Lifestyle-Openness-Up-S] read about something unfamiliar and kept pulling the thread\nY3C12 — [Faith] joined the congregation at Temple Beth Or\nY3C14 — [Personal-Warmth-Down-S] went back over an old slight on the walk home and found it had kept every edge\nY3C14 — [Personal-Drive-Down-S] promised themselves an early start and turned the alarm off twice\nY3C14 — [Personal-Composure-Down-S] wondered if a decision from years back had been the right one"
+  },
+  "canon": []
+ }
+]

@@ -1,0 +1,380 @@
+{
+ "chunk": 1,
+ "bios": 27,
+ "sound": 11,
+ "flagged": 16,
+ "items": [
+  {
+   "popid": "POP-00005",
+   "name": "Mags Corliss",
+   "verdict": "sound",
+   "contradicted": [],
+   "unverified": [],
+   "repeatsRow": [],
+   "fourthWall": [],
+   "droppedFromBefore": [],
+   "note": "Checked: Editor's Desk correction (ed. 95 'calling that move too early ... correction we filed'), 'people profiles, not contracts' and green-and-gold jacket (her profile piece), canon marriage/children not repeated."
+  },
+  {
+   "popid": "POP-00013",
+   "name": "Maria Keen",
+   "verdict": "sound",
+   "contradicted": [],
+   "unverified": [],
+   "repeatsRow": [],
+   "fourthWall": [],
+   "droppedFromBefore": [],
+   "note": "Quote and 'eight blocks from St. Columba' match Edition 84. Not sourced: 'more than a decade' of Tribune coverage (minor tenure phrase)."
+  },
+  {
+   "popid": "POP-00024",
+   "name": "Henry Rivas",
+   "verdict": "flagged",
+   "contradicted": [],
+   "unverified": [
+    "'then pitched the game of his career: a complete-game win in Philadelphia in Game 4 of the 2041 World Series' — his own page says only 'threw a complete game in the World Series'; game number, venue and 'game of his career' not in any source found",
+    "'the staff's ace in 2040' — only 'No. 2 in 2041' (Ed. 87) and a 91-overall 'ace' tag (C70 piece) found; 2040 slot unverified",
+    "'a 2037 trade brought him to Oakland' — TrueSource card shows PHI through 2037 and ATH from 2038, so the trade date is plausible but not stated anywhere",
+    "'replays pitch sequences on the drive home and cooks old family recipes' — no source found"
+   ],
+   "repeatsRow": [],
+   "fourthWall": [],
+   "droppedFromBefore": [],
+   "note": "Supported: first-round pick, four Philadelphia seasons, 12-6 curve, 'out-executes hitters' (Statcast card), 2040 ALCS shutout (P Slayer column), 2041 dislocated shoulder + seven scoreless innings (Ed. 91/98). bioBefore's wrong facts (born 2013, Oakland native, Uptown, $28.2M) correctly gone; wife Aaliyah Yamamoto (canon C112) not carried, not required."
+  },
+  {
+   "popid": "POP-00033",
+   "name": "John Ellis",
+   "verdict": "flagged",
+   "contradicted": [],
+   "unverified": [
+    "'came to Oakland in a 2035 trade with the Angels' — no trade or Angels link in the card (drafted Rd 2 2033, 2039 team blank) or any edition",
+    "'he quietly won 20 games in 2041' — no source found (2040 card line is 16 wins)",
+    "'scattering four singles and walking nobody' — C107 gives nine innings, four hits, 0 ER, nine K; 'singles' and 'no walks' not stated",
+    "'bounced back from a rough ALCS start' — no source found",
+    "'fastball plays up by location, with a cutter and slider as his put-away pair' — card lists the pitches but not this role"
+   ],
+   "repeatsRow": [],
+   "fourthWall": [],
+   "droppedFromBefore": [],
+   "note": "Supported: 2033 round-2 pick, ROY runner-up (2040), ALDS Game 4 shutout at New York (C107), Game 5 WS clincher (C111 intake)."
+  },
+  {
+   "popid": "POP-00036",
+   "name": "Marcus Osei",
+   "verdict": "flagged",
+   "contradicted": [
+    "'the Mayor permanently moved his economic development portfolio to another deputy without explanation, and he has not returned to it' — row still has RoleType 'Deputy Mayor (Econ Dev)', Status Active, employer City of Oakland (rule 3: follow the row, leave the split out); canon C107 also says he 'has recovered from hospitalization'. The reassignment itself is in Ed. 91."
+   ],
+   "unverified": [
+    "'Spent his career as the city's lead negotiator on public-private stadium deals' — canon (C70, C73) calls him the current lead stadium negotiator; 'spent his career' not stated",
+    "'a name most residents couldn't pick out of a lineup' — no source found"
+   ],
+   "repeatsRow": [],
+   "fourthWall": [],
+   "droppedFromBefore": [
+    "bioBefore's title 'Deputy Mayor of Oakland' — new bio never names the office"
+   ],
+   "note": "Hospital-bed and 'a tough one' lines are from the C73 presser; Baylight plan from C70."
+  },
+  {
+   "popid": "POP-00041",
+   "name": "Keisha Ramos",
+   "verdict": "sound",
+   "contradicted": [],
+   "unverified": [],
+   "repeatsRow": [],
+   "fourthWall": [],
+   "droppedFromBefore": [],
+   "note": "Quote (Ed. 90), 48-hour fence-line hotline (C113 tracker line), women-in-trades shortfall (18% vs 20% target, Baylight authority agent memory) all found. Role title not named, but nothing wrong."
+  },
+  {
+   "popid": "POP-00042",
+   "name": "Ramon Vega",
+   "verdict": "sound",
+   "contradicted": [],
+   "unverified": [],
+   "repeatsRow": [],
+   "fourthWall": [],
+   "droppedFromBefore": [],
+   "note": "'including me' (Ed. 85), 'I set the floor schedule' (Ed. 85), no-on-OARI then yes-on-renewal (Ed. 95), 8-0 Hub vote (Ed. 94) found. 'Carried ... to an 8-0 vote' is generous (before-bio said he calendared it)."
+  },
+  {
+   "popid": "POP-00044",
+   "name": "Elliott Crane",
+   "verdict": "sound",
+   "contradicted": [],
+   "unverified": [],
+   "repeatsRow": [],
+   "fourthWall": [],
+   "droppedFromBefore": [],
+   "note": "Business caucus leader and developer voice (C70), remote vote and Baylight/OARI no votes (Ed. 78/85), 'Yes ... With conditions' (Ed. 78), ninth vote (canon), 'I'd rather lose a vote on schedule' is on his own C117 citizen page (not in an edition)."
+  },
+  {
+   "popid": "POP-00051",
+   "name": "Desmond Morton",
+   "verdict": "flagged",
+   "contradicted": [],
+   "unverified": [
+    "'came to Oakland in a 2037 trade with the White Sox' — TrueSource card has him on Las Vegas Aviators (AAA), no trade stated",
+    "'debuted in 2041 with three hits' — canon says only 'major-league debut' (Ed. 97)",
+    "'homering and then winning ALDS Game 1 against the Yankees with a walk-off single in the 14th, and homering again in the World Series' — no source found"
+   ],
+   "repeatsRow": [
+    "'finished at .291 with 28 steals' — stat line (the .291 is also in canon C113; 28 steals unverified)",
+    "'grew up in Amsterdam' — restates row origin (Netherlands); the Bijlmermeer soccer/coach story itself is canon"
+   ],
+   "fourthWall": [],
+   "droppedFromBefore": [],
+   "note": "Supported: 2034 fifth-round pick, breaking-ball hitter, speed/arm, crowded outfield, soccer-coach anecdote (Mags feature)."
+  },
+  {
+   "popid": "POP-00056",
+   "name": "Mint Condition",
+   "verdict": "flagged",
+   "contradicted": [],
+   "unverified": [
+    "'early rumor dumps about a franchise legend retiring and a star being traded both came true' — no source found"
+   ],
+   "repeatsRow": [],
+   "fourthWall": [],
+   "droppedFromBefore": [],
+   "note": "Supported: handle, never gave a real name, unverified tag, all-lowercase style, 'drop your theories below', NBA expansion scoop tied to Baylight (C87 supplemental), quote (same piece)."
+  },
+  {
+   "popid": "POP-00057",
+   "name": "Rachel Torres",
+   "verdict": "flagged",
+   "contradicted": [],
+   "unverified": [],
+   "repeatsRow": [],
+   "fourthWall": [],
+   "droppedFromBefore": [
+    "'Former Oakland Police Department public information officer who crossed over to journalism; the rank rides along as an earned credential, not a current commission' — the new bio only says 'under the byline Sgt. Rachel Torres ... with an insider's command' and never says she is a former officer, so a reader could take it as a current rank",
+    "masters degree, divorced, no children, last promoted C98, net worth outrunning her salary (the last is a row-type fact; the first is a life fact)"
+   ],
+   "note": "Quote and article title match C117; 'names officers with age and years' carried from before. 'files records requests' not separately verified."
+  },
+  {
+   "popid": "POP-00126",
+   "name": "Orion Kerkering",
+   "verdict": "flagged",
+   "contradicted": [],
+   "unverified": [
+    "'the 2030 and 2031 championships' — no source found for those title years"
+   ],
+   "repeatsRow": [
+    "'912 appearances, 212 holds and a 3.21 ERA' — career stat line",
+    "'a 1.70 ERA with 22 holds' — stat line"
+   ],
+   "fourthWall": [],
+   "droppedFromBefore": [],
+   "note": "Supported by TrueSource card: Rd 5 2022, PHI/MIN, ATH 2029-32, KC, retired 2040; pitch mix; 'Unsung Architects of a Dynasty' (C113)."
+  },
+  {
+   "popid": "POP-00128",
+   "name": "Kris Bubic",
+   "verdict": "flagged",
+   "contradicted": [],
+   "unverified": [
+    "'His burger place sits in the Baylight District' — canon names Bubic Burgers but no district"
+   ],
+   "repeatsRow": [
+    "'finishing 161-129 with a 3.64 ERA' — career stat line"
+   ],
+   "fourthWall": [],
+   "droppedFromBefore": [],
+   "note": "Supported: 2018 Rd 1, KC then ATH 2027-30, two All-Stars, six clubs, retired 2040 (TrueSource card); West Side Cafe quote (Ed. 87). He moved to Lake Merritt in C117; 'still eats at ... the West Oakland cafe' is not contradicted but is not confirmed after the move."
+  },
+  {
+   "popid": "POP-00129",
+   "name": "Dalton Rushing",
+   "verdict": "flagged",
+   "contradicted": [],
+   "unverified": [
+    "'the free baseball academy that opened in a converted West Oakland firehouse' — Keane's academy is the converted firehouse on Mandela Parkway (Ed. 86/100) and bioBefore treated Rushing's as a separate one; row only gives employer 'Firehouse 29 West Oakland Baseball Academy'. 'Free' unsourced and the identity of the two is unclear"
+   ],
+   "repeatsRow": [
+    "'finished with 233 home runs' — career stat line"
+   ],
+   "fourthWall": [],
+   "droppedFromBefore": [],
+   "note": "Supported: Rd 1 2022 Dodgers, ATH 2027-38, three Gold Gloves/Silver Sluggers, 2031 All-Star, SF 2039, talking pitchers off (canon C100)."
+  },
+  {
+   "popid": "POP-00136",
+   "name": "Rafael Montez",
+   "verdict": "flagged",
+   "contradicted": [],
+   "unverified": [
+    "'Ran Internal Affairs before taking command' — no source; docs list Samantha Viteri (POP-00139) as Internal Affairs Division Lead",
+    "'an arrest is an intake, not a clearance' — that is the title/thesis of Rachel Torres's C117 piece, not found as Montez's line",
+    "'he won't improvise a figure for the press' — no source found",
+    "'two lanes, one dispatch' in quote marks — Ed. 97 narrator wording ('Two lanes. One dispatch.'), not shown as his phrase"
+   ],
+   "repeatsRow": [],
+   "fourthWall": [],
+   "droppedFromBefore": [],
+   "note": "Supported: signed after mayor's end-of-business order, written statement and no press conference the morning a councilmember named him (Ed. 89/90), responder/officer staging split (Ed. 97)."
+  },
+  {
+   "popid": "POP-00143",
+   "name": "Clarissa Dane",
+   "verdict": "flagged",
+   "contradicted": [],
+   "unverified": [
+    "'A former federal prosecutor known for a high conviction rate and public transparency' — no source found",
+    "'keeps her own figures when the public file doesn't match'; 'Community sentiment is noted for context but doesn't set her charging priorities' — no source found",
+    "'After two cycles of silence ... closed all three within a few cycles' — no source found"
+   ],
+   "repeatsRow": [],
+   "fourthWall": [],
+   "droppedFromBefore": [],
+   "note": "Supported (DA agent memory): quarterly published audit of OARI cases, gating of OARI expansion (canon C94)."
+  },
+  {
+   "popid": "POP-00154",
+   "name": "Lila Mezran",
+   "verdict": "sound",
+   "contradicted": [],
+   "unverified": [],
+   "repeatsRow": [],
+   "fourthWall": [],
+   "droppedFromBefore": [],
+   "note": "Profile (former ER nurse, calm/clinical), 'Interesting is doctor-speak', Laurel/Uptown clusters, 'The cranes are up. The chart hasn't moved.' (Ed. 102) and the C73 presser question all found."
+  },
+  {
+   "popid": "POP-00155",
+   "name": "Trevor Shimizu",
+   "verdict": "flagged",
+   "contradicted": [],
+   "unverified": [
+    "'Builds N-scale models of Oakland's 1952 rail network' — no source found anywhere in canon/pages",
+    "'Always asks who checks the work after a deadline passes' — no source found for him (the phrase appears in C116 copy, not tied to him)"
+   ],
+   "repeatsRow": [],
+   "fourthWall": [],
+   "droppedFromBefore": [],
+   "note": "Supported: civil engineer/Bay Bridge background (profile), '$60 million' gap and 'The math will not hold forever' (Ed. 83), 'I don't traffic in theories' (C69)."
+  },
+  {
+   "popid": "POP-00158",
+   "name": "Kai Marston",
+   "verdict": "sound",
+   "contradicted": [],
+   "unverified": [],
+   "repeatsRow": [],
+   "fourthWall": [],
+   "droppedFromBefore": [],
+   "note": "Profile, 'a strange kind of shrine' and Benji Dillon clipping (C115 lead), 'no record that his name has moved a single business' (C114) all found. 'ledger fame' echoes in-world Tribune ledger talk, not a fourth-wall break."
+  },
+  {
+   "popid": "POP-00159",
+   "name": "Sharon Okafor",
+   "verdict": "sound",
+   "contradicted": [],
+   "unverified": [],
+   "repeatsRow": [],
+   "fourthWall": [],
+   "droppedFromBefore": [],
+   "note": "Profile (psychology), two mornings in line, 'haven't sat in eight cycles', two hundred people (C30 piece) and Teahouse quote found."
+  },
+  {
+   "popid": "POP-00210",
+   "name": "Depak Ying",
+   "verdict": "flagged",
+   "contradicted": [],
+   "unverified": [
+    "'part of the slate-night crowd that binds the bakers, servers and line cooks together' — canon only has him at the Neon Harbor TV-slate night with colleagues",
+    "'plays the ninth inning on the porch radio for the whole street' — no source found",
+    "'The paper left him at work, wiping down a table his coworker had just cleared, then going back to his own' — no source found",
+    "'Quoted twice in the Tribune on the stalled Fruitvale Transit Hub' — one quote found (C109)"
+   ],
+   "repeatsRow": [],
+   "fourthWall": [],
+   "droppedFromBefore": [],
+   "note": "Graffiti-painting is on his own life history (C13). Bio is built on a Tribune reference to him as 'a server from Rockridge', consistent with row."
+  },
+  {
+   "popid": "POP-00231",
+   "name": "Calvin Turner",
+   "verdict": "sound",
+   "contradicted": [],
+   "unverified": [],
+   "repeatsRow": [],
+   "fourthWall": [],
+   "droppedFromBefore": [],
+   "note": "Shop on East 14th (Ed. 88), St. Columba pallets (Ed. 85), Thursday lunch after mother died (Ed. 82), three quotes (Ed. 82/86/88) found. 'locking up the fellowship hall' not sourced (minor). Canon age 38 vs row 59 correctly left out."
+  },
+  {
+   "popid": "POP-00288",
+   "name": "Marcus Wright",
+   "verdict": "sound",
+   "contradicted": [],
+   "unverified": [],
+   "repeatsRow": [],
+   "fourthWall": [],
+   "droppedFromBefore": [],
+   "note": "Six-votes letter (C75 supplemental), 'overcast dark' outside City Hall and the check quote (Ed. 78), 'Show me a family that stayed' (C76 supplemental) found. Canon age 29 vs row 75 correctly left out; 'waited tables for decades' follows the row."
+  },
+  {
+   "popid": "POP-00505",
+   "name": "Nina Chen",
+   "verdict": "sound",
+   "contradicted": [],
+   "unverified": [],
+   "repeatsRow": [],
+   "fourthWall": [],
+   "droppedFromBefore": [],
+   "note": "CRC member, 15-percent reserves objection (Ed. 78), 'Day 30 of 45' (Ed. 86), 'Those are not the same vote' (Ed. 99), declined comment (Ed. 79) found."
+  },
+  {
+   "popid": "POP-00508",
+   "name": "Freddie Silecki",
+   "verdict": "flagged",
+   "contradicted": [],
+   "unverified": [
+    "'A left-handed center with a David Robinson-style game, he anchored Michigan' — no MUBA source found",
+    "'two MVPs, two championships, and still the league's all-time leading scorer' — no source found",
+    "'Settled in Oakland ... one of three of the league's greats' — only bioBefore's own 'one of three HOFers'"
+   ],
+   "repeatsRow": [],
+   "fourthWall": [],
+   "droppedFromBefore": [
+    "'Hall of Famer' label (row RoleType keeps it)"
+   ],
+   "note": "Supported: bakery encounter with a councilmember and 'you got kids who don't even know these programs exist' and Coach Freddie (Ed. 101; the quote is Janae Rivers relaying him); coaching kids in MUBA."
+  },
+  {
+   "popid": "POP-00509",
+   "name": "Johhny Necklar",
+   "verdict": "flagged",
+   "contradicted": [],
+   "unverified": [
+    "'The MUBA's first star: MVP and champion with Tennessee in the league's inaugural season, then two more of each, finishing with three MVPs, three titles and the second-most points in league history' — no MUBA source found",
+    "'one of three of the league's greats who made the city home' — only bioBefore"
+   ],
+   "repeatsRow": [],
+   "fourthWall": [],
+   "droppedFromBefore": [
+    "Lives in the same neighborhood as the Dillon family and fellow Hall of Famer Billy (neighbor tie)"
+   ],
+   "note": "Supported: winter illness and 'My body tells me when it's ready, not the sky' / stopping twice on the way to the diner (C113)."
+  },
+  {
+   "popid": "POP-00510",
+   "name": "Billy Storip",
+   "verdict": "flagged",
+   "contradicted": [],
+   "unverified": [
+    "'Shooting guard on Michigan's two MUBA championship teams, playing beside the league's all-time leading scorer' — no source found",
+    "'has never been quoted in the Tribune' — he is only a name in the article index; no quote found either way",
+    "'when his neighborhood started to boom, he read the whole paper front to back with his coffee going cold beside it' — no source found"
+   ],
+   "repeatsRow": [],
+   "fourthWall": [],
+   "droppedFromBefore": [],
+   "note": "Supported only by bioBefore: third of three Hall of Famers who settled in Oakland."
+  }
+ ]
+}

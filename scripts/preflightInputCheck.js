@@ -421,9 +421,10 @@ async function main() {
       notReady = true;
     }
     if (held.length) {
-      lines.push(`[!] Mint queue: ${held.length} new-citizen row(s) will NOT mint at this fire — the door holds an incomplete row (engine.351):`);
+      // A citizen who will not mint fails pre-flight; a step never passes over a failure (builder 2026-12-06).
+      lines.push(`[ ] Mint queue: ${held.length} new-citizen row(s) will NOT mint at this fire — the door holds an incomplete row (NOT READY):`);
       for (const h of [...new Set(held)]) lines.push(`      - ${h}`);
-      warnings.push(`mint queue: ${held.length} row(s) will be held`);
+      notReady = true;
     }
     if (ambiguous.length) {
       lines.push(`[!] Mint queue: ${ambiguous.length} row(s) match more than one citizen:`);

@@ -31,7 +31,7 @@ pointers:
 | 3 | Read grok's C118 scene research against the code | es | done 12-05 — §Task 3 read |
 | 4 | Volume: 14 nights a week against 5 daily pieces + the digest — what reaches the paper (his call once the read is in) | builder | open |
 | 2b | Found on the build: `nightFact` itself runs past the packet's 500-char cut on 5 of 7 C118 nights (up to 665), so the night's ending never reached her. `splitNightFact` in `buildNiaSlice.js` splits the daily night fact on its own clause bounds, later parts naming the night; `nightFact` unchanged (the world-view check compares it) | es | built 12-05, same proof |
-| 5 | Build Task 2; one agy review; land outside her daily write (18:15–18:25) and the Saturday digest; read her first piece with a log fact | es | waits on agy |
+| 5 | Build Task 2; one agy review (done, folded); land outside her daily write (18:15–18:25) and the Saturday digest; read her first piece with a log fact | es | waits on agy |
 
 ## Task 3 read (2026-12-05, engine-sheet, S815; every claim opened at the line)
 
@@ -51,8 +51,15 @@ pointers:
 1. A Nia daily piece names what the pilot did on the night it covers, drawn from that night's log, and quotes the pilot only from the interview — read on her first piece after Task 2.
 2. The Saturday digest runs whole (Task 1).
 
+## Reviews reconciled
+
+| Review | Lane | Pointer | Result |
+|---|---|---|---|
+| Task 2 diff (`5ee1d1b62`) | agy | `output/antigravity/2026-12-05-review-p127-log-as-record.md` (brief `docs/for-claude-review/2026-12-05-es-brief-agy-p127-log-as-record-diff.md`) | SHIP-WITH-FIXES, each finding read at the line. Folded: F1 one sort rule (all dated -> by parsed time, else index); F2+F3 `fitFact` cuts any long lane fact (night, career, the week line — 868 chars at nine pilots) at its last clause / comma / word bound, parts rejoin to the fact; F5 Nia's RULES.md line 5 (quote only the interview; the log is never quoted); F6 a mid-line `>` kept (route arrows), the packet frame words stripped. Left: F4 — the advisory lexical audit (`livedExperiencePacketV2.js` auditArticle, shared by every desk) counts approved facts as record, so it does not observe a quoted log line once anyone is quoted; the gate (Rhea) still catches it and the audit blocks nothing |
+
 ## Changelog
 
+- 2026-12-05 (engine-sheet, S815) — agy SHIP-WITH-FIXES folded (F1, F2, F3, F5, F6; F4 left with reason). Offline: the seven C118 nights fit and rejoin whole; one 80-system clause continues into a second fact; a nine-pilot week line splits 433/479. Left: the first Nia daily with a log fact (Task 5 read).
 - 2026-12-05 (engine-sheet, S815) — Task 2 built: `nightLogRecord` (every windowed entry in the order written — the archive lists them newest first — the handoff filter kept, sentence-cut into facts <= 500 with a lead-in naming it the record, fence tags stripped), wired into the daily lane after the night fact; Task 2b `splitNightFact`. Nia's bag: the pilot's log is the record of the night, quotes only from the interview. Offline on the seven C118 nights: all pass. Suite cases drafted but held: the test guard covers test-file writes (builder's unlock).
 - 2026-12-05 (engine-sheet, S815) — Task 3 read against the code (R1–R8); Task 2 designed: the log as its own fact, sentence-cut at the 500-char packet cut, the gate unchanged (it already holds quotes to the interview), Nia's bag line 50 trued. Shared-reader faults (300-char log, fights wording, packet files rewritten daily) to gap log G-EC103.
 - 2026-12-05 (engine-sheet, S815) — Task 1 read: the digest ran whole, staged; Acceptance 2 met. Tasks 2–3 next; Task 4 (volume) is the builder's once two-a-night flies.

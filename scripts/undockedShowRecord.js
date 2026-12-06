@@ -171,13 +171,19 @@ function nightLogRecord(night, name) {
   // the archive lists entries newest first (index 0 = the latest); read them in the order they were written
   const rows = (Array.isArray(L.entries) ? L.entries : []).filter((e) => e && String(e.text || '').trim())
     .map((e, i) => ({ at: String(e.created_at || ''), i, text: String(e.text) }));
-  rows.sort((a, b) => (a.at && b.at && a.at !== b.at) ? (a.at < b.at ? -1 : 1) : b.i - a.i);
+  // agy F1 (12-05): one rule for the whole list — every entry dated -> by time (index breaks a tie), else by index alone
+  const ms = (r) => Date.parse(r.at.replace(' ', 'T'));
+  const dated = rows.length && rows.every((r) => Number.isFinite(ms(r)));
+  rows.sort((a, b) => (dated && ms(a) !== ms(b)) ? ms(a) - ms(b) : b.i - a.i);
   const own = rows.map((r) => r.text).filter((t) => !NOT_QUOTED.some((re) => re.test(t)));
   if (!own.length) return [];
   const who = name || night.holder || 'The pilot';
   const lead = (more) => `${who}'s own log, ${dayName(night)} night${more ? ', continued' : ''} (the record of the night as they logged it; ` +
     `paint the scene from it, quote ${who} only from the interview): `;
-  const text = sanitize(own.join(' ').replace(/\\n/g, '\n')).replace(/[*`#>]/g, '').replace(/^\s*[-•]\s*/gm, '').replace(/\s+/g, ' ').trim();
+  // agy F6: a '>' mid-line is the pilot's route arrow (Sol > Alpha Centauri), kept; only a line-start quote mark drops.
+  // The packet's own frame words never ride inside a fact.
+  const text = sanitize(own.join(' ').replace(/\\n/g, '\n')).replace(/END_PACKET|PACKET_JSON/g, '').replace(/[*`#]/g, '')
+    .replace(/^\s*>+\s*/gm, '').replace(/^\s*[-•]\s*/gm, '').replace(/\s+/g, ' ').trim();
   const sentences = text.split(/(?<=[.!?…])\s+/).filter(Boolean);
   const out = [];
   let cur = '';

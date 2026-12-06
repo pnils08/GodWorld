@@ -227,20 +227,28 @@ function creditsPhrase(delta) {
 }
 
 // pipeline.127: the packet cuts a fact at 500 chars (livedExperiencePacket.js:449); a long night (C118: 5 of 7 over,
-// up to 665) lost how it ended. Split on the night's own clause bounds ('; '), the later parts naming the night. Pure.
+// up to 665) lost how it ended, and the week line grows with the cast (agy F3). fitFact cuts a long fact at its
+// own last clause bound ('; '), else a comma, else a word, in the window that fits; later parts carry the head so the
+// writer knows whose fact it is. Rejoined with spaces, the parts are the fact (agy F2: no clause is truncated). Pure.
 const FACT_CAP = 500;
-function splitNightFact(fact, name, night) {
-  if (!fact || fact.length <= FACT_CAP) return fact ? [fact] : [];
-  const head = (name || 'The pilot') + "'s " + SR.dayName(night) + ' night on UNDOCKED, continued: ';
+function fitFact(fact, head) {
+  if (!fact) return [];
   const out = [];
-  let cur = '';
-  for (const part of fact.split('; ')) {
-    const lead = out.length ? head : '';
-    if (cur && (lead + cur + '; ' + part).length > FACT_CAP) { out.push(lead + cur + ';'); cur = part; }
-    else cur = cur ? cur + '; ' + part : part;
+  let rest = String(fact);
+  const room = () => FACT_CAP - (out.length ? head.length : 0);
+  while (rest.length > room()) {
+    const w = rest.slice(0, room());
+    const at = (sep) => { const i = w.lastIndexOf(sep); return i > room() * 0.3 ? i + sep.length - 1 : -1; };
+    let cut = [at('; '), at(', '), w.lastIndexOf(' ')].find((i) => i > 0);
+    if (!cut) cut = room();
+    out.push((out.length ? head : '') + rest.slice(0, cut).trimEnd());
+    rest = rest.slice(cut).trimStart();
   }
-  if (cur) out.push((out.length ? head : '') + cur);
-  return out.map((f) => f.length > FACT_CAP ? f.slice(0, FACT_CAP - 1).replace(/\s+\S*$/, '') + '…' : f);
+  out.push((out.length ? head : '') + rest);
+  return out;
+}
+function splitNightFact(fact, name, night) {
+  return fitFact(fact, (name || 'The pilot') + "'s " + SR.dayName(night) + ' night on UNDOCKED, continued: ');
 }
 
 function laneEntryFor(e, info, leader, cycle, night, week) {
@@ -274,7 +282,9 @@ function laneEntryFor(e, info, leader, cycle, night, week) {
       angle,
       citizens: [name + ' — ' + ((info && info.roleType) ? info.roleType + ', ' : '') + 'UNDOCKED cast pilot'],
       // pipeline.127: the night's own log rides as record beside the night fact (builder 2026-12-04)
-      facts: (night ? splitNightFact(SR.nightFact(night, name), name, night).concat(SR.nightLogRecord(night, name)) : []).concat(whoFacts(name, info, career), week ? [week] : []),
+      facts: (night ? splitNightFact(SR.nightFact(night, name), name, night).concat(SR.nightLogRecord(night, name)) : [])
+        .concat(...whoFacts(name, info, career).map((f) => fitFact(f, name + ', continued: ')),
+          week ? fitFact(week, 'UNDOCKED board, this week so far, continued: ') : []),
     },
     // research.29: the ledger record + career the writer sees (daily and weekly)
     who: { name, roleType: (info && info.roleType) || null, employerBizId: (info && info.employerBizId) || null,
@@ -452,5 +462,5 @@ module.exports = {
   V, buildNiaSlice, writeNiaSlice, loadNiaSlice, markRecapped, slicePath, standingsLeader, standingsNote, weekFact,
   weeklyKey, buildNiaWeeklySlice, writeNiaWeeklySlice, loadNiaWeeklySlice, weeklySlicePath,
   citizenInfoFor, careerLinesFor, whoLine, whoFacts, sanitizeCareerText,
-  laneEntryFor, splitNightFact, // pipeline.95 — the night as flown on the lane entry
+  laneEntryFor, splitNightFact, fitFact, // pipeline.95 — the night as flown on the lane entry
 };

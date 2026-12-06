@@ -368,8 +368,8 @@ try {
   ok('court: defendants are people on the record', r.citizens.some(c => c.popid === 'POP-90040' && c.role === 'Line Cook' && /court record/.test(c.why)) && r.citizens.some(c => c.popid === 'POP-90041' && /in custody/.test(c.why)));
   ok('court: COURT_FINE hook deduped against the case it names', !r.facts.some(f => /^COURT: Test Defendant — fined/.test(f.text)));
   ok('custody trail: city line', r.facts.some(f => f.text === 'Citywide custody this cycle: 4 arrests (2 tracked, 2 other residents); 5 in custody at the close; 1 left'));
-  ok('custody trail: charges → arrests → in custody with the tracked name', r.facts.some(f => f.text === 'Fruitvale: 9 charges → 2 arrests (1 tracked) → 3 in custody at the close (1 tracked, 2 other residents); tracked: Test Held Resident'));
-  ok('custody trail: explicit none tracked', r.facts.some(f => f.text === 'Rockridge: 3 charges → 1 arrest → 1 in custody at the close (0 tracked, 1 other residents); tracked: none tracked'));
+  ok('custody trail: incidents → arrests → in custody with the tracked name', r.facts.some(f => f.text === 'Fruitvale: 9 incidents → 2 arrests (1 tracked) → 3 in custody at the close (1 tracked, 2 other residents); tracked: Test Held Resident'));
+  ok('custody trail: explicit none tracked', r.facts.some(f => f.text === 'Rockridge: 3 incidents → 1 arrest → 1 in custody at the close (0 tracked, 1 other residents); tracked: none tracked'));
   ok('custody trail: incomplete scope withholds its numbers', r.facts.some(f => f.text === 'Chinatown: census incomplete this cycle — numbers withheld'));
   ok('custody trail: never the unallocated or prior-cycle rows', !JSON.stringify(r.facts).includes('99'));
   ok('no hooks (pipeline.111)', r.prewrite.hooks.length === 0);

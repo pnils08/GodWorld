@@ -55,7 +55,7 @@ try {
 }
 
 // pipeline.106: model, thinking, and every canon source on the tool list.
-if (!process.env.LOREWRITER_MODEL) assert.strictEqual(GEMINI_MODEL, 'gemini-3.8-flash');
+if (!process.env.LOREWRITER_MODEL) assert.strictEqual(GEMINI_MODEL, 'google/gemini-3.8-flash');   // infrastructure.21 Task 13: the OpenRouter id
 if (!process.env.LOREWRITER_THINKING) assert.strictEqual(THINKING_LEVEL, 'high');
 const toolNames = TOOLS.map((t) => t.name);
 ['query_ledger', 'read_canon', 'search_articles', 'canon_recall', 'read_source', 'notebook_search', 'write_file']

@@ -28,8 +28,8 @@ const K = require('./beatSliceKit');
 const SEAT = {
   slug: 'angela-reyes', name: 'Angela Reyes', popid: 'POP-00156', desk: 'civic',
   kind: 'beat-schools', domain: 'schools', artifact: 'schools', builder: 'buildSchoolsSlice.js',
-  version: 'SCHOOLS-SLICE-3', nameRe: /angela\s*reyes/i,
-  tabs: ['Neighborhood_Demographics', 'Business_Ledger', 'Employment_Roster', 'Community_Programs', 'LifeHistory_Log'],
+  version: 'SCHOOLS-SLICE-4', nameRe: /angela\s*reyes/i,
+  tabs: ['Neighborhood_Demographics', 'Business_Ledger', 'Employment_Roster', 'Community_Programs', 'LifeHistory_Log'],   // Initiative_Tracker read fail-soft (pipeline.131 Cut 3)
   approach: '',
   roomIsYours: '',
   build
@@ -113,6 +113,20 @@ function build(cycle, { root, beats, profiles }) {
     facts.push({ text: String(pr.Name).trim() + ' (' + String(pr.Type || '') + ')' + (pr.Neighborhood ? ', ' + pr.Neighborhood : '') +
       (founder && founder.Name ? ' — founded by ' + String(founder.Name).trim() : '') + (pr.Founded_Cycle ? ', since C' + pr.Founded_Cycle : ''),
       src: 'output/beats/Community_Programs.jsonl ' + (pr.Program_ID || pr.Name) + ' @C' + cycle });
+  }
+
+  // pipeline.131 Cut 3 (S10): the city's initiatives for the young as the tracker holds them — status, then the record
+  // through Carmen's reader (vote, roll call, proposer, mayor, phase, money left, next action and when, dated milestones).
+  // Picked by the row's own PolicyDomain or name, never by ID.
+  const YOUTH_INIT = /\b(education|school|schools|student|youth|apprentice\w*|workforce|childcare|early learning)\b/i;
+  let tracker = beats.Initiative_Tracker;   // read on its own, fail-soft: a dump without the tab costs only these lines
+  if (!tracker) { try { tracker = K.loadBeatTabs(root, cycle, ['Initiative_Tracker']).Initiative_Tracker; } catch (e) { tracker = []; } }
+  for (const r of (tracker || []).filter(r => String(r.InitiativeID || '').trim() && String(r.Name || '').trim() &&
+    YOUTH_INIT.test(String(r.PolicyDomain || '') + ' ' + String(r.Name || '')))
+    .sort((a, b) => String(a.InitiativeID).localeCompare(String(b.InitiativeID), 'en', { numeric: true }))) {
+    const isrc = 'output/beats/Initiative_Tracker.jsonl ' + r.InitiativeID + ' @C' + cycle;
+    facts.push({ text: String(r.Name).trim() + ' — status ' + (String(r.Status || '').trim() || 'listed'), src: isrc });
+    for (const t of K.initiativeRecordLines(r, { dropBudget: 'if-funds' })) facts.push({ text: t, src: isrc });   // the money rides the 'budget total; remaining' line
   }
 
   // People: the staff on the schools' roster, and the citizens whose week was about school, learning or a graduation.

@@ -41,7 +41,7 @@ const fs = require('fs');
 const path = require('path');
 
 const ROOT = path.join(__dirname, '..');
-const VERSION = 'ECONOMIC-SLICE-4';
+const VERSION = 'ECONOMIC-SLICE-5';   // pipeline.131 Cut 3: the employer's average pay on the business line
 
 const FACTS_TAIL =
   'Facts on this slice: the names, places, roles and numbers listed. Those are real; do not invent ' +
@@ -366,6 +366,9 @@ function businessFactLine(b, maxStaff) {
     bits.push(b.employeeCount + ' employees' +
       (b.delta && b.delta.employees ? ' (' + (b.delta.employees > 0 ? '+' : '') + b.delta.employees + ' vs C' + b.delta.vsCycle + ')' : ''));
   }
+  // pipeline.131 Cut 3 (S5): Avg_Salary, the employer's yearly average — the kit's avgPayText wording (the kit requires
+  // this file, so the words are kept here rather than required back).
+  if (b.avgSalary != null && b.avgSalary > 0) bits.push('the employer\'s average pay $' + Math.round(b.avgSalary).toLocaleString('en-US') + ' a year');
   if (b.growthRate != null) bits.push('growth ' + pct(b.growthRate));
   if (b.annualRevenue != null && b.delta && b.delta.revenue) {
     bits.push('revenue ' + fmtMoney(b.annualRevenue) + ' (' + fmtDelta(b.delta.revenue) + ' vs C' + b.delta.vsCycle + ')');

@@ -18,7 +18,7 @@ const K = require('./beatSliceKit');
 const SEAT = {
   slug: 'rachel-torres', name: 'Sgt. Rachel Torres', popid: 'POP-00057', desk: 'civic',
   kind: 'beat-safety', domain: 'public-safety', artifact: 'safety', builder: 'buildSafetySlice.js',
-  version: 'SAFETY-SLICE-5', nameRe: /rachel\s*torres/i,
+  version: 'SAFETY-SLICE-6', nameRe: /rachel\s*torres/i,
   tabs: ['Crime_Metrics', 'Employment_Roster', 'Business_Ledger', 'Story_Hook_Deck', 'Judicial_Ledger', 'City_Treasury', 'Care_Justice_Census', 'LifeHistory_Log'],
   approach: '',
   roomIsYours: '',
@@ -61,7 +61,11 @@ function build(cycle, { root, beats, profiles }) {
   // OARI team leads with fire command. Her own beat's leaders (police, OARI, internal affairs) come first, then the rest;
   // the cap is the leadership's own size (16 at C117), not ten.
   const OWN_BEAT = /police|officer|sergeant|detective|oari|crisis|internal affairs|\bia\b/i;
-  const leads = K.rosterAtSectors(beats, /\bpublic safety\b|crisis response/i).filter(w => LEAD_ROLE.test(String(w.role || '')));
+  const safetyRoster = K.rosterAtSectors(beats, /\bpublic safety\b|crisis response/i);
+  // pipeline.131 Cut 3 (S5): the departments themselves, one line each off every sector-matched employer on the roster
+  // (not only the leads' below) — headcount, the employer's average pay, growth.
+  for (const f of K.employerFacts(safetyRoster, cycle)) facts.push(f);
+  const leads = safetyRoster.filter(w => LEAD_ROLE.test(String(w.role || '')));
   const people = leads.filter(w => OWN_BEAT.test(String(w.role || '') + ' ' + String(w.business || '')))
     .concat(leads.filter(w => !OWN_BEAT.test(String(w.role || '') + ' ' + String(w.business || ''))))
     .slice(0, 20)
@@ -92,8 +96,15 @@ function build(cycle, { root, beats, profiles }) {
 
   // The chaos events that touched policing and response (patrol-car tickets, OARI calls, crises), from the world summary.
   const summary = K.loadText(path.join(root, 'output', 'world_summary_c' + cycle + '.md'));
+  // pipeline.131 Cut 3 (S9): the chaos table's rows through the kit's one parser (police, OARI, fire, any ticket or theft),
+  // the citizen or business by name; a seed line the row already carries is not printed twice.
+  const chaosParsed = K.chaosTable(summary);
+  const chaosRows = K.chaosFacts(chaosParsed, K.CHAOS_SAFETY, { profiles, businesses: beats.Business_Ledger, src: 'output/world_summary_c' + cycle + '.md' });
+  for (const f of chaosRows) facts.push(f);
   const chaosSec = K.extractSection(summary, 'Chaos Events');
   for (const line of String(chaosSec || '').split('\n')) {
+    const seedText = (line.match(/^- \S+ → .+?: (.+)$/) || [])[1];
+    if (seedText && chaosRows.some(f => f.text.endsWith(' — ' + seedText.trim()))) continue;
     if (/^- /.test(line) && /cop_car|police|patrol|oari|ticket|arrest|crisis|fire|ems|ambulance/i.test(line)) facts.push({ text: line.slice(2).trim(), src: 'output/world_summary_c' + cycle + '.md ## Chaos Events' });
   }
   for (const line of String(summary || '').split('\n')) {

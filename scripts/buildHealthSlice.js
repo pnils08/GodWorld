@@ -26,8 +26,8 @@ const { loadHealthEntries } = require('./buildCivicDomainSlice');
 const SEAT = {
   slug: 'lila-mezran', name: 'Dr. Lila Mezran', popid: 'POP-00154', desk: 'civic',
   kind: 'beat-health', domain: 'health', artifact: 'health', builder: 'buildHealthSlice.js',
-  version: 'HEALTH-SLICE-7', nameRe: /lila\s*mezran/i,
-  tabs: ['Neighborhood_Demographics', 'Hospital_Ledger', 'Health_Cause_Queue', 'Care_Justice_Census'],
+  version: 'HEALTH-SLICE-8', nameRe: /lila\s*mezran/i,
+  tabs: ['Neighborhood_Demographics', 'Hospital_Ledger', 'Health_Cause_Queue', 'Care_Justice_Census'],   // Business_Ledger + Employment_Roster read fail-soft (pipeline.131 Cut 3)
   approach: '',
   roomIsYours: '',
   build
@@ -183,8 +183,40 @@ function build(cycle, { root, beats, profiles }) {
     for (const p of neighbours) people.push(p);
   }
 
-  // The engine's health events this cycle (the health center, a hospital strain, a clinic) from the world summary.
+  // pipeline.131 Cut 3 (S5, agy F3 #1): the city's hospitals and clinics as employers — headcount, the employer's average
+  // pay, growth (Business_Ledger) — and who on the roster works each one: every name when the roster is CLINIC_STAFF or
+  // fewer, else the roster's count only (naming the first few of the hospital's 80 would be a code-picked source).
+  // Veterinary clinics are not the beat; pharmacies sit under Retail on the ledger and are not matched.
+  const CLINIC_SECTOR = /health\s*care|healthcare|clinic|medical|hospital|home health/i;
+  const CLINIC_STAFF = 4;
+  // Read on their own, fail-soft: a dump without the two tabs costs only these lines, never the health record.
+  let work = {};
+  try { work = (beats.Business_Ledger && beats.Employment_Roster) ? beats : K.loadBeatTabs(root, cycle, ['Business_Ledger', 'Employment_Roster']); }
+  catch (e) { work = {}; }
+  const rosterBy = new Map();
+  for (const w of work.Employment_Roster || []) {
+    if (String(w.Status || '').toUpperCase() !== 'ACTIVE' || !w.POP_ID || !w.CitizenName) continue;
+    if (K.isMediaStaff(profiles, w.POP_ID) || String(w.POP_ID).toUpperCase() === SEAT.popid) continue;
+    if (!rosterBy.has(w.BIZ_ID)) rosterBy.set(w.BIZ_ID, []);
+    rosterBy.get(w.BIZ_ID).push(String(w.CitizenName).trim() + (w.RoleType ? ' (' + String(w.RoleType).trim() + ')' : ''));
+  }
+  const clinics = (work.Business_Ledger || []).filter(b => b.BIZ_ID && b.Name && CLINIC_SECTOR.test(String(b.Sector || '')) && !/veterinar/i.test(String(b.Sector || '')))
+    .sort((a, b) => String(a.BIZ_ID).localeCompare(String(b.BIZ_ID), 'en', { numeric: true }));
+  for (const b of clinics) {
+    const staff = rosterBy.get(b.BIZ_ID) || [];
+    facts.push({
+      text: K.employerLine(b) + (!staff.length ? '' : staff.length <= CLINIC_STAFF ? '; on the roster: ' + staff.join('; ')
+        : '; ' + staff.length + ' of its workers are on the tracked roster (Employment_Roster)'),
+      src: 'output/beats/Business_Ledger.jsonl ' + b.BIZ_ID + ' + Employment_Roster.jsonl @C' + cycle
+    });
+  }
+
+  // pipeline.131 Cut 3 (S9): the chaos table's ambulance and injury rows through the kit's one parser (a Hospitalized
+  // row is already a named patient above, via loadHealthEntries).
   const ws = K.loadText(path.join(root, 'output', 'world_summary_c' + cycle + '.md'));
+  for (const f of K.chaosFacts(K.chaosTable(ws), K.CHAOS_HEALTH, { profiles, businesses: work.Business_Ledger, src: 'output/world_summary_c' + cycle + '.md' })) facts.push(f);
+
+  // The engine's health events this cycle (the health center, a hospital strain, a clinic) from the world summary.
   for (const line of String(ws || '').split('\n')) {
     if (/^- [a-z][A-Za-z_\/:-]* \| /.test(line) && !/^- approval\//.test(line) && /health|clinic|hospital|illness|medical|\bEMS\b/i.test(line) && !facts.some(f => f.text === line.slice(2).trim())) {   // approval tallies are the civic beat's
       facts.push({ text: line.slice(2).trim(), src: 'output/world_summary_c' + cycle + '.md ## What Moved (Ripple_Ledger)' });

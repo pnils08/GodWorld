@@ -21,7 +21,7 @@ const K = require('./beatSliceKit');
 const SEAT = {
   slug: 'trevor-shimizu', name: 'Trevor Shimizu', popid: 'POP-00155', desk: 'civic',
   kind: 'beat-transit', domain: 'transit', artifact: 'transit', builder: 'buildTransitSlice.js',
-  version: 'TRANSIT-SLICE-3', nameRe: /trevor\s*shimizu/i,
+  version: 'TRANSIT-SLICE-4', nameRe: /trevor\s*shimizu/i,
   tabs: ['Transit_Metrics', 'Employment_Roster', 'Business_Ledger', 'Cycle_Weather', 'LifeHistory_Log'],
   approach: '',
   roomIsYours: '',
@@ -111,22 +111,19 @@ function build(cycle, { root, beats, profiles }) {
   // --- the chaos car on the line: world_summary ## Chaos Events (Chaos_Cars is not a beats tab)
   const summaryPath = 'output/world_summary_c' + cycle + '.md';
   const summary = K.loadText(path.join(root, summaryPath));
-  const chaosSec = K.extractSection(summary, 'Chaos Events');
+  // pipeline.131 Cut 3: the section is read by the kit's one chaos-table parser (moved from here); the transit filter
+  // and the seed-to-row attach are unchanged.
+  const chaosParsed = K.chaosTable(summary);
+  const chaosSec = chaosParsed.found;
   const chaos = [];
   if (chaosSec) {
-    const transitHit = cells => /^bart_train$/i.test(cells[0]) || /BIZ-00013|BIZ-00014/.test(cells[2] || '');
-    for (const line of chaosSec.split('\n')) {
-      const t = line.trim();
-      if (t.startsWith('|')) {
-        const cells = t.split('|').slice(1, -1).map(c => c.trim());
-        if (cells.length < 5 || /^Vehicle$/i.test(cells[0]) || /^-+$/.test(cells[0])) continue;
-        if (transitHit(cells)) chaos.push({ vehicle: cells[0], outcome: cells[1], target: cells[2], metric: cells[3], magnitude: cells[4], seed: null });
-      } else if (t.startsWith('- ')) {
-        const m = t.match(/^- (\S+) → (.+?): (.+)$/);
-        if (m && (/^bart_train$/i.test(m[1]) || /BIZ-00013|BIZ-00014/.test(m[2]))) {
-          const row = chaos.find(c => c.vehicle === m[1] && !c.seed && (c.target || '').indexOf(m[2]) >= 0) || chaos.find(c => c.vehicle === m[1] && !c.seed);
-          if (row) row.seed = m[3]; else chaos.push({ vehicle: m[1], outcome: null, target: m[2], metric: null, magnitude: null, seed: m[3] });
-        }
+    const transitHit = (vehicle, target) => /^bart_train$/i.test(vehicle) || /BIZ-00013|BIZ-00014/.test(target || '');
+    for (const e of chaosParsed.entries) {
+      if (e.kind === 'row') {
+        if (transitHit(e.vehicle, e.target)) chaos.push({ vehicle: e.vehicle, outcome: e.outcome, target: e.target, metric: e.metric, magnitude: e.magnitude, seed: null });
+      } else if (transitHit(e.vehicle, e.target)) {
+        const row = chaos.find(c => c.vehicle === e.vehicle && !c.seed && (c.target || '').indexOf(e.target) >= 0) || chaos.find(c => c.vehicle === e.vehicle && !c.seed);
+        if (row) row.seed = e.text; else chaos.push({ vehicle: e.vehicle, outcome: null, target: e.target, metric: null, magnitude: null, seed: e.text });
       }
     }
     if (chaos.length) {
@@ -165,7 +162,10 @@ function build(cycle, { root, beats, profiles }) {
       src
     });
   }
-  const people = K.rosterAtSectors(beats, /\bpublic transit\b|\btransit & infrastructure\b/i)
+  const roster = K.rosterAtSectors(beats, /\bpublic transit\b|\btransit & infrastructure\b/i);
+  // pipeline.131 Cut 3 (S5): the agencies the workers below work for, one line each — headcount, the employer's average pay, growth.
+  for (const f of K.employerFacts(roster, cycle)) facts.push(f);
+  const people = roster
     .map(w => K.person(w.popid, w.name, w.role, null, 'works at ' + w.business + ' (Employment_Roster)', w.business));
   const byPop = new Map(people.map(p => [p.popid, p]));
   const addPerson = (popid, why, hood, fallbackName) => {

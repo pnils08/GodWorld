@@ -946,11 +946,12 @@ function roleTagFor_(roleText) {
   return t ? (catalogRoleKey_(t) || t) : '';
 }
 
-// engine.354: a child's title — what a mint writes ('student'), the two hand-written 'Grade Schooler' rows, or none.
+// engine.354: a child's title — what a mint writes ('student') or the two hand-written 'Grade Schooler' rows.
 // The settlement reads this off the child's own record; a stray tag on a child no longer hides them at 18.
+// A blank title is NOT a child's (agy F4): a tagged row with no title stays skipped, as before.
 function isChildRole_(roleText) {
   var t = String(roleText || '').trim();
-  return !t || /^student$/i.test(t) || /schooler$/i.test(t);
+  return /^student$/i.test(t) || /schooler$/i.test(t);
 }
 
 // Youth dial tags (runYouthEngine_ YOUTH_DIAL_TAG) → the field they point to.
@@ -1197,8 +1198,12 @@ function settleAdulthood_(ctx, cycle, rng) {
     // the draw; a tagged row holding a real job is left alone. One of those that reaches 18 holding a job and a
     // tracked employer with no pay (a working minor earns nothing: POP-00744) is paid for that job from here,
     // job and employer kept — entry-level, since jobReferencePay_ prices no student stage.
+    // agy F2: only in week 1 of the sim year, the one week a working minor's zero is still the minor's zero (the
+    // age flips with the year; the minor zeroing stops that same fire). Any later zero on an 18-year-old with a
+    // tracked employer is an adult's own (an owner's draw cut to $0) and is left to its own path.
     if (iEcon >= 0 && String(row[iEcon] || '').trim() !== '' && !isChildRole_(row[iRole])) {
-      if ((Number(row[iInc]) || 0) === 0 && iEmployer >= 0 && /^BIZ-/.test(String(row[iEmployer] || '').trim()) &&
+      if (((Number(cycle) - 1) % 52) === 0 &&
+          (Number(row[iInc]) || 0) === 0 && iEmployer >= 0 && /^BIZ-/.test(String(row[iEmployer] || '').trim()) &&
           typeof jobReferencePay_ === 'function') {
         var keptPay = jobReferencePay_(row[iRole], idx('SkillTags') >= 0 ? row[idx('SkillTags')] : '', CAREER_STAGES.ENTRY,
           iPop >= 0 ? row[iPop] : '', (typeof payProfileFromRow_ === 'function') ? payProfileFromRow_(header, row, null) : null);

@@ -1,0 +1,93 @@
+{
+ "chunk": 1,
+ "citizens": 38,
+ "withIdentityConflict": 3,
+ "identityConflicts": [
+  {
+   "popid": "POP-00002",
+   "name": "Amara Keane",
+   "kind": "origin",
+   "canon": "[Image Caption]: “Amara Olsen, pianist and violinist from San Sequoia, captured in soft studio light — the heart and melody behind the Keane family legacy.”",
+   "cycle": 100,
+   "title": "Cycle Pulse Edition 100 (Full)",
+   "row": "OrginCity Oakland (bio: 'Oakland native'); canon also names her Amara Olsen, married Vinnie Keane 2032 (maiden/prior name, fits)",
+   "class": "origin-differs"
+  },
+  {
+   "popid": "POP-00311",
+   "name": "Andre Lee",
+   "kind": "gender",
+   "canon": "Andre Lee, 55, an electrician from Temescal, drove over from his usual Saturday post at St.",
+   "cycle": 85,
+   "title": "Cycle Pulse Edition 85 (Part 1)",
+   "row": "Gender blank (age 55@c85 fits BirthYear 1986; OrginCity blank)",
+   "class": "gender-blank-in-row"
+  },
+  {
+   "popid": "POP-01068",
+   "name": "Kai Tanaka",
+   "kind": "gender",
+   "canon": "The mentions for Kai Tanaka, the Fruitvale artist, ticked up by one as well, though he kept his distance from the conversation.",
+   "cycle": 114,
+   "title": "wire_c114_celeste-tran_packet-v2_x-ai-grok",
+   "row": "Gender blank",
+   "class": "gender-blank-in-row"
+  }
+ ],
+ "unexplainable": [
+  {
+   "popid": "POP-00153",
+   "name": "Jordan Velez",
+   "what": "Same name is a Bay Tribune Economics & Labor reporter (row) and, in a c114 frame, the person who runs Northgate Construction; at c114 the managing partner of Northgate is Helena Voss-Adeyemi (POP-01095).",
+   "evidence": [
+    "c114 Frame: 'Jordan Velez runs Northgate Construction, one of three West Oakland building outfits.'",
+    "c117 business desk: 'By Jordan Velez, Economics & Labor'",
+    "c114 business desk: 'Helena Voss-Adeyemi is the managing partner of Northgate Construction.'"
+   ]
+  },
+  {
+   "popid": "POP-00002",
+   "name": "Amara Keane",
+   "what": "Two occupations in the same stretch: senior veterinarian running a Rockridge clinic vs pianist/violinist and philanthropist (row RoleType = Pianist, Philanthropist; row bio says veterinarian).",
+   "evidence": [
+    "c99 (c99_kai_marston_cookoff): 'Amara Keane, wife of Vinnie Keane, is a senior veterinarian who runs a clinic in Rockridge.'",
+    "c100: 'Amara Olsen, pianist and violinist from San Sequoia'",
+    "c104 Lore: 'Amara Keane (POP-00002)—a pianist and philanthropist whose own days begin with rehearsal schedules and foundation calls'",
+    "undated farewell docs: 'a respected veterinarian'"
+   ]
+  },
+  {
+   "popid": "POP-01110",
+   "name": "Amara Osei",
+   "what": "Row is Founder, Portside Bio (c84, 14 employees); c100 canon has an Amara Osei who owns Twilight Teahouse and has run it since 2019. Two jobs, likely two people.",
+   "evidence": [
+    "c84: 'Amara Osei founded Portside Bio.'",
+    "c100: 'The owner, Amara Osei, has run the Teahouse since 2019.'",
+    "c113: 'Amara Osei moved from Jack London to West Oakland'"
+   ]
+  },
+  {
+   "popid": "POP-00743",
+   "name": "Rick Dillon",
+   "what": "Row is Benji Dillon's 12-year-old son (active). Canon with the same name says Rick Dillon (Sr.) is a professional surfer who died in a shark accident; name search attaches a death to an active child. Parents Benji/Maya and age 12@c109 agree with the row.",
+   "evidence": [
+    "c100: 'Benji Dillon’s father, Rick Dillon, died in a shark accident during Benji’s junior year.'",
+    "c100: 'His father, Rick Dillon, was a professional surfer'",
+    "c109: 'Rick Dillon, twelve years old and wearing new baseball cleats'"
+   ]
+  },
+  {
+   "popid": "POP-00027",
+   "name": "Philly Rodriguez",
+   "what": "One c92 letter has a 29-year-old Casino Manager who 'has been on construction sites for twenty-two years' (age 7 start); two careers at one cycle.",
+   "evidence": [
+    "c92: 'Philly Rodriguez is a 29-year-old casino manager living in Temescal who has resided there for 23 years.'",
+    "c92: '— Philly Rodriguez, 29, Casino Manager, Temescal --- Dear Editor, I've been on construction sites for twenty-two years.'"
+   ]
+  }
+ ],
+ "classCounts": {
+  "origin-differs": 1,
+  "gender-blank-in-row": 2
+ }
+}

@@ -1,0 +1,1727 @@
+[
+ {
+  "popid": "POP-00002",
+  "name": "Amara Keane",
+  "tier": "3",
+  "status": "Active",
+  "row": {
+   "RoleType": "Pianist, Philanthropist",
+   "Neighborhood": "Piedmont Ave",
+   "OrginCity": "Oakland",
+   "BirthYear": "2010",
+   "ageAt2042": 32,
+   "Gender": "female",
+   "MaritalStatus": "married",
+   "spouseName": "Vinnie Keane",
+   "NumChildren": "0",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "SELF_EMPLOYED",
+   "CareerStage": "mid-career",
+   "CitizenBio": "Born 2010, Oakland native. Veterinarian in Rockridge. Married to Vinnie Keane (POP-00001) — six-time World Series champion, now in his farewell season. Lives with Vinnie in Rockridge (HH-KEANE). Appeared in E80 alongside Vinnie. Ambitious and reflective — building her own career while married to the most recognizable athlete in Oakland. Senior veterinarian, advancing in her field. The kind of person who pays attention to the news, appreciates local community, and handles the particular pressure of being married to a public figure with quiet independence."
+  },
+  "canon": [
+   {
+    "cycle": 101,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 101 (Part 2)",
+    "text": "Amara is the partner of Vinnie Keane and co-host of the youth gala."
+   },
+   {
+    "cycle": null,
+    "source": "drive-archive",
+    "title": "c99_kai_marston_cookoff",
+    "text": "Amara Keane, wife of Vinnie Keane, is a senior veterinarian who runs a clinic in Rockridge."
+   },
+   {
+    "cycle": 104,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Lore 104 (Full)",
+    "text": "Vinnie Keane lives in household HH-KEANE with his wife Amara Keane."
+   },
+   {
+    "cycle": null,
+    "source": "drive-canon",
+    "title": "vinnie_keane_farewell.md",
+    "text": "Vinnie Keane is married to Amara Keane, a veterinarian."
+   },
+   {
+    "cycle": 100,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 100 (Full)",
+    "text": "Amara Olsen married Vinnie Keane in 2032."
+   },
+   {
+    "cycle": null,
+    "source": "drive-canon",
+    "title": "vinnie_keane_farewell_long.md",
+    "text": "# The Last At-Bat: Vinnie Keane's Enduring Oakland Legacy Beyond the bright lights of the stadium, Vinnie Keane's life in Rockridge with his wife, Amara Keane, POP-00002, grounds him."
+   },
+   {
+    "cycle": 100,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 100 (Full)",
+    "text": "[Image Caption]: “Amara Olsen, pianist and violinist from San Sequoia, captured in soft studio light — the heart and melody behind the Keane family legacy.” [Photographer / Generator]: P Slayer Visual Engine v1.2 [Metadata Generation Record]: { \"prompt\": \"portrait of Amara Olsen, mid-30s woman with light tan skin and olive undertones, brown eyes, long wavy brown hair, elegant black dress, seated at piano with violin resting beside her, warm natural light\", \"engine\": \"AI Visual Engine v1.2\", \"see"
+   },
+   {
+    "cycle": 100,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 100 (Full)",
+    "text": "[Manifest Version]: 1.0 [Archive Collection]: The Richmond Archive [File Type]: Companion Image Manifest [Status]: ACTIVE [POPID]: POP-00002 [Author]: Hal Richmond [Created]: 2025-11-08 [Purpose]: Registers companion imagery and reconstruction metadata for subject Amara Olsen, linking her artistic and personal narrative to continuity canon. === ENTRY === [Subject Name]: Amara Olsen [Tags]: Pianist, Violinist, Musician, San Sequoia, California, Family Heritage, Marriage Canon [Birthplace]: San Se"
+   },
+   {
+    "cycle": 104,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Lore 104 (Full)",
+    "text": "When his wife, Amara Keane (POP-00002)—a pianist and philanthropist whose own days begin with rehearsal schedules and foundation calls—steps down the hallway, there is no high-voltage athletic drama in the room."
+   },
+   {
+    "cycle": null,
+    "source": "drive-archive",
+    "title": "c99_kai_marston_cookoff",
+    "text": "His wife, Amara Keane, a senior veterinarian who runs a clinic up in Rockridge, was working a much more stressful zone defense."
+   },
+   {
+    "cycle": null,
+    "source": "drive-canon",
+    "title": "vinnie_keane_farewell.md",
+    "text": "At home in Rockridge, Vinnie shares his life with his wife, Amara Keane (POP-00002), a respected veterinarian."
+   },
+   {
+    "cycle": 70,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 70 (Part 1)",
+    "text": "Keane's wife Amara, who co-founded the organization, announced expansion plans: three new community centers to open by Year 3, targeting neighborhoods with the highest youth unemployment."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00027",
+  "name": "Philly Rodriguez",
+  "tier": "3",
+  "status": "Active",
+  "row": {
+   "RoleType": "Casino Manager",
+   "Neighborhood": "West Oakland",
+   "OrginCity": "Oakland",
+   "BirthYear": "2012",
+   "ageAt2042": 30,
+   "Gender": "male",
+   "MaritalStatus": "married",
+   "spouseName": null,
+   "NumChildren": "4",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "Oakland Casino Town",
+   "CareerStage": "mid-career",
+   "CitizenBio": null
+  },
+  "canon": [
+   {
+    "cycle": 92,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 92 (Part 2)",
+    "text": "Philly Rodriguez is a 29-year-old casino manager living in Temescal who has resided there for 23 years."
+   },
+   {
+    "cycle": 92,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 92 (Part 2)",
+    "text": "We're not invisible anymore. — Philly Rodriguez, 29, Casino Manager, Temescal --- Dear Editor, I've been on construction sites for twenty-two years."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00035",
+  "name": "Laila Cortez",
+  "tier": "3",
+  "status": "Active",
+  "row": {
+   "RoleType": "Chief of Staff",
+   "Neighborhood": "West Oakland",
+   "OrginCity": "Oakland",
+   "BirthYear": "1981",
+   "ageAt2042": 61,
+   "Gender": "female",
+   "MaritalStatus": "married",
+   "spouseName": "Cedric Nakamura",
+   "NumChildren": "3",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "City of Oakland",
+   "CareerStage": "senior",
+   "CitizenBio": "Chief of Staff to Mayor Santana. Operational gatekeeper for the Mayor's office during OARI implementation and Stabilization Fund accountability push. Stepped back from public spotlight briefly. Lives in Uptown."
+  },
+  "canon": [
+   {
+    "cycle": null,
+    "source": null,
+    "title": "",
+    "text": "[TYPE: edition | C100] Laila Cortez (Mayor's chief of staff; interim apprenticeship budget owner) appeared in Edition 100 in 1 section(s): Edition."
+   },
+   {
+    "cycle": 100,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 100 (Full)",
+    "text": "Laila Cortez is the interim budget owner for the Oakland Apprenticeship Initiative (INIT-007) and has a directive to resolve staffing chokepoints in the youth apprenticeship pipeline."
+   },
+   {
+    "cycle": null,
+    "source": null,
+    "title": "",
+    "text": "[TYPE: edition | C100] Edition 100 returning citizen: Laila Cortez (POP-00035) — Mayor's chief of staff; interim apprenticeship budget owner (Q1, B1)"
+   },
+   {
+    "cycle": 100,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 100 (Full)",
+    "text": "This cycle, Mayor Avery Santana named Laila Cortez, her chief of staff, interim budget owner on the portfolio and gave her a two-week deadline to untangle it."
+   },
+   {
+    "cycle": null,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 86 (Part 2)",
+    "text": "— Laila Cortez (Chief of Staff, Mayor's Office) SPORTS — A'S: — Mark Aitken (1B — civic crossover, Little League year 6) — Isley Kelley (SS — final season, farewell essay) — Vinnie Keane (OF — final season, academy opening) — Benji Dillon (SP/LHP — final season, farewell essay) — Darrin Davis (LF — ACL rehab cleared, outfield move) — Ernesto Quintero (DH — referenced) — Martin Richards (3B — final contract year) — Travis Coles (SP — entrenched starter) — Deacon Seymour (Manager — preseason 10-3)"
+   },
+   {
+    "cycle": 100,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 100 (Full)",
+    "text": "Okoro met it — naming the Mayor's chief of staff Laila Cortez interim budget owner before the cycle closed."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00054",
+  "name": "JR Rosado",
+  "tier": "3",
+  "status": "Active",
+  "row": {
+   "RoleType": "Left Fielder, Oakland A's",
+   "Neighborhood": "Piedmont Ave",
+   "OrginCity": "Dominican Republic",
+   "BirthYear": "2015",
+   "ageAt2042": 27,
+   "Gender": "male",
+   "MaritalStatus": "married",
+   "spouseName": null,
+   "NumChildren": "1",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "Oakland Athletics",
+   "CareerStage": "early-career",
+   "CitizenBio": null
+  },
+  "canon": [
+   {
+    "cycle": "113",
+    "source": "saturday-sweep",
+    "title": "sports_c113_anthony-raines_packet-v2_anthropic-claude-sonnet-5-5",
+    "text": "JR Rosado has 184 at‑bats, a batting average of .298, 7 home runs, and 27 RBIs."
+   },
+   {
+    "cycle": "113",
+    "source": "saturday-sweep",
+    "title": "sports_c113_anthony-raines_packet-v2_anthropic-claude-sonnet-5-5",
+    "text": "## Rosado is the redundancy JR Rosado's line is 184 at-bats, .298, 7 home runs and 27 RBI, with 57 hits, 12 walks and 23 strikeouts."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00058",
+  "name": "Sidney Tumolo",
+  "tier": "3",
+  "status": "Active",
+  "row": {
+   "RoleType": "Second Baseman, Oakland A's",
+   "Neighborhood": "West Oakland",
+   "OrginCity": "Germany",
+   "BirthYear": "2016",
+   "ageAt2042": 26,
+   "Gender": "male",
+   "MaritalStatus": "married",
+   "spouseName": null,
+   "NumChildren": "0",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "Oakland Athletics",
+   "CareerStage": "early-career",
+   "CitizenBio": null
+  },
+  "canon": [
+   {
+    "cycle": null,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 86 (Part 2)",
+    "text": "Sidney Tumolo is a prospect for the Oakland A's, hitting .261 with two home runs."
+   },
+   {
+    "cycle": 86,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 86 (Part 2)",
+    "text": "Sidney Tumolo, the second baseman, is hitting .261 with two home runs and six hits through his preseason appearances, solid numbers that don't fully convey the crispness of his footwork at second base or the way he's handled left-handed pitching."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00153",
+  "name": "Jordan Velez",
+  "tier": "3",
+  "status": "Active",
+  "row": {
+   "RoleType": "Journalist, Economics & Labor",
+   "Neighborhood": "Uptown",
+   "OrginCity": "Oakland",
+   "BirthYear": "1994",
+   "ageAt2042": 48,
+   "Gender": "male",
+   "MaritalStatus": "married",
+   "spouseName": null,
+   "NumChildren": "4",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "Bay Tribune",
+   "CareerStage": "senior",
+   "CitizenBio": null
+  },
+  "canon": [
+   {
+    "cycle": 114,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 114 (Frame)",
+    "text": "Jordan Velez runs Northgate Construction, one of three West Oakland building outfits."
+   },
+   {
+    "cycle": null,
+    "source": "drive-canon",
+    "title": "Name: Jordan Velez",
+    "text": "Name: Jordan Velez Role: Economics & Labor Correspondent Background: Oakland native; formerly covered port logistics; specializes in wage trends and workforce patterns; reads charts the way some people read street signs."
+   },
+   {
+    "cycle": 84,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Supplemental 84 (Part 2)",
+    "text": "|Reporter|StoryType|SignalSource|Headline|ArticleText|CulturalMentions| |--------|---------|-----------|--------|-----------|----------------| |Jordan Velez|feature|civic-initiative|The Footprint|Tech companies in Oakland generate $6.1M in annual business taxes and employ 700 workers directly, but hiring patterns (34% local) and geographic concentration in Jack London/Temescal corridor suggest benefits aren't distributed evenly."
+   },
+   {
+    "cycle": "117",
+    "source": "saturday-sweep",
+    "title": "business_c117_business-desk_packet-v2_anthropic-claude-sonnet-5-5",
+    "text": "Nobody on record can name them. **By Jordan Velez, Economics & Labor** The ledger says Oakland Casino Town in the Baylight District now has 94 employees."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00157",
+  "name": "Noah Tan",
+  "tier": "3",
+  "status": "Active",
+  "row": {
+   "RoleType": "Journalist, Weather & Environment",
+   "Neighborhood": "Rockridge",
+   "OrginCity": "Oakland",
+   "BirthYear": "2009",
+   "ageAt2042": 33,
+   "Gender": "male",
+   "MaritalStatus": "married",
+   "spouseName": null,
+   "NumChildren": "2",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "Bay Tribune",
+   "CareerStage": "mid-career",
+   "CitizenBio": null
+  },
+  "canon": [
+   {
+    "cycle": null,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 83 (Part 1)",
+    "text": "Names Index: Noah Tan (Reporter) ############################################################ OPINION ############################################################ ### HE DIDN'T HAVE TO DO THIS **A two-time MVP moves to left field so a 24-year-old kid from West Oakland can hit — and I still don't know how to feel**"
+   }
+  ]
+ },
+ {
+  "popid": "POP-00160",
+  "name": "Mason Ortega",
+  "tier": "3",
+  "status": "Active",
+  "row": {
+   "RoleType": "Journalist, Food & Hospitality",
+   "Neighborhood": "Uptown",
+   "OrginCity": "Oakland",
+   "BirthYear": "1998",
+   "ageAt2042": 44,
+   "Gender": "male",
+   "MaritalStatus": "married",
+   "spouseName": null,
+   "NumChildren": "1",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "Bay Tribune",
+   "CareerStage": "mid-career",
+   "CitizenBio": null
+  },
+  "canon": [
+   {
+    "cycle": null,
+    "source": "drive-canon",
+    "title": "Bay_Tribune_Oakland_Media_Cannon_Text_Mirror_Full_2026-01-07.txt (Part 3)",
+    "text": "Names Index: Bruce Wright (Line Cook, Downtown); Jalen Hill (Line Cook, Jack London); Owen Davis (Line Cook, Eastlake); Patrick Hill (Line Cook, Laurel); Rick Nelson (Line Cook, Eastlake); Marcus Walker (Dishwasher, Jack London); Christopher Hill (Nurse Aide, Highland Hospital); Damien Roberts (Line Cook, Fruitvale) ────────────────────────────── Name: Mason Ortega ────────────────────────────── Name: Mason Ortega Role: Food, Restaurants & Small Business Reporter Background: Former sous chef; co"
+   },
+   {
+    "cycle": null,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 87 (Part 1)",
+    "text": "**What They Order on Tuesdays** *At West Side Cafe, West Oakland shows what summer looks like at the counter* By Mason Ortega | Bay Tribune Food & Hospitality Kris Bubic, 42, retired, lives a few blocks from West Side Cafe in West Oakland."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00164",
+  "name": "Celeste Tran",
+  "tier": "3",
+  "status": "Active",
+  "row": {
+   "RoleType": "Journalist, Social Trends",
+   "Neighborhood": "West Oakland",
+   "OrginCity": "Oakland",
+   "BirthYear": "2009",
+   "ageAt2042": 33,
+   "Gender": "female",
+   "MaritalStatus": "married",
+   "spouseName": null,
+   "NumChildren": "2",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "Bay Tribune",
+   "CareerStage": "early-career",
+   "CitizenBio": null
+  },
+  "canon": [
+   {
+    "cycle": null,
+    "source": "drive-canon",
+    "title": "Name: Celeste Tran",
+    "text": "Name: Celeste Tran Role: Social Feed & Trend Reporter Background: Former social media analyst; tracks hashtags, viral moments, and fanbase temperature."
+   },
+   {
+    "cycle": null,
+    "source": "drive-canon",
+    "title": "Bay_Tribune_Oakland_Media_Cannon_Text_Mirror_Full_2026-01-07.txt (Part 3)",
+    "text": "Names Index: None ────────────────────────────── Name: Celeste Tran ────────────────────────────── Name: Celeste Tran Role: Social Feed & Trend Reporter Background: Former social media analyst; tracks hashtags, viral moments, and fanbase temperature."
+   },
+   {
+    "cycle": 84,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Supplemental 84 (Part 2)",
+    "text": "|Reporter|StoryType|SignalSource|Headline|ArticleText|CulturalMentions| |--------|---------|-----------|--------|-----------|----------------| |Celeste Tran|feature|civic-initiative|The Oakland Stack|Maps Oakland's nine-company tech ecosystem across six neighborhoods — four national anchors (Anthropic, DigitalOcean, Discord, Moltbook) and five Oakland-native firms (Ridgeline Ventures, Gridiron Analytics, Oakmesh Systems, Portside Bio, Tenth Street Digital) — tracing how civic mega-projects creat"
+   }
+  ]
+ },
+ {
+  "popid": "POP-00206",
+  "name": "Omar Lingio",
+  "tier": "3",
+  "status": "Active",
+  "row": {
+   "RoleType": "Vintage Clothing Store Owner",
+   "Neighborhood": "Temescal",
+   "OrginCity": "",
+   "BirthYear": "1975",
+   "ageAt2042": 67,
+   "Gender": "male",
+   "MaritalStatus": "widowed",
+   "spouseName": null,
+   "NumChildren": "4",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "SELF_EMPLOYED",
+   "CareerStage": "retired",
+   "CitizenBio": null
+  },
+  "canon": [
+   {
+    "cycle": "113",
+    "source": "saturday-sweep",
+    "title": "culture_c113_ines-sorensen_packet-v2_x-ai-grok-4-3-2321",
+    "text": "Omar Lingio is a Vintage Clothing Store Owner in Temescal."
+   },
+   {
+    "cycle": "113",
+    "source": "saturday-sweep",
+    "title": "culture_c113_ines-sorensen_packet-v2_x-ai-grok-4-3-2321",
+    "text": "Omar Lingio, Vintage Clothing Store Owner in Temescal, answering to the feeling in the neighborhood when the team is hot."
+   },
+   {
+    "cycle": "109",
+    "source": "saturday-sweep",
+    "title": "culture_c109_maria-keen_packet-v2_anthropic-claude-sonnet-5",
+    "text": "## INTAKE NAMES: Jackson Sift | quoted-source NAMES: Omar Lingio | mentioned NAMES: Marc Allie | quoted-source NAMES: Yammie Perez | quoted-source HOOD: Temescal CLAIM: You know, it's moments like those that remind me why I love Temescal so much."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00238",
+  "name": "Clearence Leighton",
+  "tier": "3",
+  "status": "Active",
+  "row": {
+   "RoleType": "Physical Therapist",
+   "Neighborhood": "Piedmont Ave",
+   "OrginCity": "",
+   "BirthYear": "1990",
+   "ageAt2042": 52,
+   "Gender": "male",
+   "MaritalStatus": "divorced",
+   "spouseName": null,
+   "NumChildren": "1",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "Temescal Community Health Center",
+   "CareerStage": "senior",
+   "CitizenBio": null
+  },
+  "canon": [
+   {
+    "cycle": "113",
+    "source": "saturday-sweep",
+    "title": "business_c113_business-desk_packet-v2_anthropic-claude-opus-5-5",
+    "text": "Clearence Leighton works at Temescal Community Health Center as a physical therapist."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00273",
+  "name": "Trenton Nawan",
+  "tier": "3",
+  "status": "Active",
+  "row": {
+   "RoleType": "Server",
+   "Neighborhood": "Jack London",
+   "OrginCity": "",
+   "BirthYear": "1990",
+   "ageAt2042": 52,
+   "Gender": "male",
+   "MaritalStatus": "married",
+   "spouseName": null,
+   "NumChildren": "2",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "Green & Gold Tavern",
+   "CareerStage": "senior",
+   "CitizenBio": null
+  },
+  "canon": [
+   {
+    "cycle": "112",
+    "source": "saturday-sweep",
+    "title": "sports_c112_talia-finch_packet-v2_openai-gpt-5-6-luna",
+    "text": "# The First Win Has Made the Room Louder, Not Certain **Talia Finch | Bay Tribune Sports** Trenton Nawan is carrying a glass from the counter in Jack London when the room jumps again—not for a new play, but for the replay of the old one."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00298",
+  "name": "Luis Taz",
+  "tier": "3",
+  "status": "Active",
+  "row": {
+   "RoleType": "Janitor",
+   "Neighborhood": "Fruitvale",
+   "OrginCity": "",
+   "BirthYear": "1983",
+   "ageAt2042": 59,
+   "Gender": "male",
+   "MaritalStatus": "single",
+   "spouseName": null,
+   "NumChildren": "0",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "SELF_EMPLOYED",
+   "CareerStage": "senior",
+   "CitizenBio": null
+  },
+  "canon": [
+   {
+    "cycle": "117",
+    "source": "saturday-sweep",
+    "title": "culture_c117_ines-sorensen_packet-v2_anthropic-claude-sonnet-5-5-1815",
+    "text": "Luis Taz works for the Coliseum in Fruitvale with a Tier 4 household debt load and, according to his own account, $1.23M saved."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00311",
+  "name": "Andre Lee",
+  "tier": "3",
+  "status": "Active",
+  "row": {
+   "RoleType": "Electrician",
+   "Neighborhood": "Jack London",
+   "OrginCity": "",
+   "BirthYear": "1986",
+   "ageAt2042": 56,
+   "Gender": "",
+   "MaritalStatus": "married",
+   "spouseName": null,
+   "NumChildren": "3",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "SELF_EMPLOYED",
+   "CareerStage": "senior",
+   "CitizenBio": null
+  },
+  "canon": [
+   {
+    "cycle": null,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 83 (Part 3)",
+    "text": "Andre Lee is a 55-year-old electrician from Temescal."
+   },
+   {
+    "cycle": null,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 86 (Part 1)",
+    "text": "Andre Lee, 55, is an electrician from Temescal who volunteers at faith institutions."
+   },
+   {
+    "cycle": null,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 85 (Part 2)",
+    "text": "Andre Lee is a 55-year-old electrician from Temescal who volunteers at St."
+   },
+   {
+    "cycle": null,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 83 (Part 1)",
+    "text": "Andre Lee is a 55-year-old electrician from Temescal who volunteers at community health events."
+   },
+   {
+    "cycle": null,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 85 (Part 1)",
+    "text": "Andre Lee, an electrician from Temescal, volunteers at faith institutions."
+   },
+   {
+    "cycle": null,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 84 (Part 2)",
+    "text": "Andre Lee, a 55-year-old electrician from Temescal, volunteers at St."
+   },
+   {
+    "cycle": 86,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 86 (Part 1)",
+    "text": "Andre Lee, 55, an electrician from Temescal, drove to East Oakland on Saturday morning and got in the volunteer line at Allen Temple Baptist Church before six-thirty."
+   },
+   {
+    "cycle": 85,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 85 (Part 1)",
+    "text": "Andre Lee, 55, an electrician from Temescal, drove over from his usual Saturday post at St."
+   },
+   {
+    "cycle": 85,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 85 (Part 2)",
+    "text": "— Andre Lee, 55, Temescal, Electrician (Keen faith feature — returning, health fair) — Paulette Okafor, Bridgeport, School office administrator (Finch scene — returning from E84) — Raymond Polk, Bridgeport, Contractor (Finch scene — returning from E84) CITIZENS QUOTED IN ARTICLES (NEW): — Brian Williams, 60, Chinatown, Mechanic, Baylight Construction Authority (Shimizu infrastructure article) — Mateo Walker, 25, Chinatown, Electrician, Port of Oakland, Trade union rep (Navarro OARI article) — Ca"
+   }
+  ]
+ },
+ {
+  "popid": "POP-00470",
+  "name": "Maren Johns",
+  "tier": "3",
+  "status": "Active",
+  "row": {
+   "RoleType": "Psychotherapist",
+   "Neighborhood": "Rockridge",
+   "OrginCity": "",
+   "BirthYear": "1968",
+   "ageAt2042": 74,
+   "Gender": "male",
+   "MaritalStatus": "married",
+   "spouseName": null,
+   "NumChildren": "2",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "Oakland Hospital",
+   "CareerStage": "retired",
+   "CitizenBio": null
+  },
+  "canon": [
+   {
+    "cycle": "113",
+    "source": "saturday-sweep",
+    "title": "culture_c113_tamsin-pruitt_packet-v2_x-ai-grok-4-3",
+    "text": "\"I've seen Maren Johns get promoted, and I heard they work as a Psychotherapist in Rockridge."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00481",
+  "name": "Kelvon Ochoa",
+  "tier": "3",
+  "status": "Active",
+  "row": {
+   "RoleType": "AI Safety Researcher (Anthropic)",
+   "Neighborhood": "Lake Merritt",
+   "OrginCity": "",
+   "BirthYear": "1985",
+   "ageAt2042": 57,
+   "Gender": "male",
+   "MaritalStatus": "widowed",
+   "spouseName": null,
+   "NumChildren": "3",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "Anthropic",
+   "CareerStage": "senior",
+   "CitizenBio": null
+  },
+  "canon": [
+   {
+    "cycle": "115",
+    "source": "saturday-sweep",
+    "title": "culture_c115_tamsin-pruitt_packet-v2_anthropic-claude-sonnet-5-5-0023",
+    "text": "Kelvon Ochoa moved from Rockridge to Lake Merritt in cycle 115, selling and buying property."
+   },
+   {
+    "cycle": "115",
+    "source": "saturday-sweep",
+    "title": "culture_c115_tamsin-pruitt_packet-v2_anthropic-claude-sonnet-5-5-0023",
+    "text": "**Kelvon Ochoa** moved from Rockridge to Lake Merritt."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00502",
+  "name": "Leonard Tran",
+  "tier": "3",
+  "status": "Active",
+  "row": {
+   "RoleType": "City Council District 2",
+   "Neighborhood": "Downtown",
+   "OrginCity": "Oakland",
+   "BirthYear": "1988",
+   "ageAt2042": 54,
+   "Gender": "male",
+   "MaritalStatus": "divorced",
+   "spouseName": null,
+   "NumChildren": "1",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "City of Oakland",
+   "CareerStage": "senior",
+   "CitizenBio": null
+  },
+  "canon": [
+   {
+    "cycle": null,
+    "source": null,
+    "title": "",
+    "text": "[TYPE: civic-statement | C98] Leonard Tran (ind_swing) C98 statement on Youth Apprenticeship Pipeline — INIT-007 floor vote: \"Downtown families send their kids to these schools."
+   },
+   {
+    "cycle": null,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 90 (Part 1)",
+    "text": "Names Index: Luis Navarro (Reporter), Leonard Tran (D2, IND), Janae Rivers (D5, OPP), Avery Santana (Mayor), Dr."
+   },
+   {
+    "cycle": 100,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 100 (Full)",
+    "text": "### Built for Children We Don't Know Yet - Leonard Tran (POP-00502) — City Council, D2, IND; public on the Piedmont Avenue spike, flagged an OARI data gap (Q2) SPORTS - Arturo Ramos (POP-00025) — A's starting pitcher; 14-1, 2.32 ERA (FP1) - John Ellis (POP-00033) — A's starting pitcher; 12-2 (FP1) - Darrin Davis (POP-00021) — A's designated hitter; back from injury and hot (FP1) - Danny Horn (POP-00022) — A's center fielder; AL MVP leader, .336/32 HR/50 SB (FP1, S1) - Isley Kelley (POP-00019) — "
+   }
+  ]
+ },
+ {
+  "popid": "POP-00546",
+  "name": "Tara Ellison",
+  "tier": "3",
+  "status": "Active",
+  "row": {
+   "RoleType": "Journalist",
+   "Neighborhood": "Rockridge",
+   "OrginCity": "",
+   "BirthYear": "2001",
+   "ageAt2042": 41,
+   "Gender": "female",
+   "MaritalStatus": "married",
+   "spouseName": null,
+   "NumChildren": "2",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "Bay Tribune",
+   "CareerStage": "mid-career",
+   "CitizenBio": null
+  },
+  "canon": [
+   {
+    "cycle": "113",
+    "source": "saturday-sweep",
+    "title": "culture_c113_kai-marston_packet-v2_anthropic-claude-haiku-5-5",
+    "text": "A manager at Bay Tribune asked Tara Ellison to redo previously approved work, causing frustration."
+   },
+   {
+    "cycle": 69,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 69 (Full)",
+    "text": "— Tara Ellison, journalist, FameScore 30 CIVIC/MEDIA: — Dr."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00592",
+  "name": "Talia Finch",
+  "tier": "3",
+  "status": "Active",
+  "row": {
+   "RoleType": "Journalist - The Oakland Oaks Ground Reporter",
+   "Neighborhood": "Jack London",
+   "OrginCity": "Chicago",
+   "BirthYear": "2012",
+   "ageAt2042": 30,
+   "Gender": "female",
+   "MaritalStatus": "single",
+   "spouseName": null,
+   "NumChildren": "0",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "Bay Tribune",
+   "CareerStage": "mid-career",
+   "CitizenBio": "Started at the Tribune's Chicago bureau on nightlife and fan energy, then spent the Bulls' run in Bridgeport — Romano's on 35th, Calhoun's Tap, the tamale truck at 35th and Halsted — writing the same regulars week after week through the summer the city waited on Paulson. Wrote Adash Stanley as a nineteen-year-old in Chicago before he was an Oaks player. The Tribune relocated her to Oakland to follow Paulson from Chicago and cover the expansion Oaks. Goes back to the same room; keeps a name out of print when she's asked to; takes her own photos."
+  },
+  "canon": [
+   {
+    "cycle": 80,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 80 (Part 2)",
+    "text": "Columba emergency fund; wiffleball tournament) -- Andre Lee, 55, Temescal, Electrician (Islamic Center grief gathering) -- Marco Johnson, 33, Adams Point, Nurse Aide (Cathedral food pantry volunteer) -- Jalen Hill, 35, Jack London, Line Cook (summer restaurant surge) -- Marcus Walker, 48, Jack London, Dishwasher (seasonal skepticism) -- Mateo Walker, 47, Jack London, Delivery Driver (Lake Merritt scene) -- Omar Clark, 27, Pilsen, Line Cook (Talia Finch scene -- processing Giddey highlights and P"
+   }
+  ]
+ },
+ {
+  "popid": "POP-00599",
+  "name": "Jose Colon",
+  "tier": "3",
+  "status": "Active",
+  "row": {
+   "RoleType": "Catcher, Oakland A's",
+   "Neighborhood": "Chinatown",
+   "OrginCity": "Dominican Republic",
+   "BirthYear": "2015",
+   "ageAt2042": 27,
+   "Gender": "male",
+   "MaritalStatus": "married",
+   "spouseName": null,
+   "NumChildren": "1",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "Oakland Athletics",
+   "CareerStage": "mid-career",
+   "CitizenBio": "Catcher living in Chinatown. Active player in GAME mode. Shares the neighborhood with youth baseball coach Dalton."
+  },
+  "canon": [
+   {
+    "cycle": 118,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 118 (Frame)",
+    "text": "Jose Colon heard from his agent in the middle of an afternoon in Chinatown."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00635",
+  "name": "Mei Chen",
+  "tier": "3",
+  "status": "Active",
+  "row": {
+   "RoleType": "Gallery Owner/Curator",
+   "Neighborhood": "Chinatown",
+   "OrginCity": "",
+   "BirthYear": "1994",
+   "ageAt2042": 48,
+   "Gender": "female",
+   "MaritalStatus": "single",
+   "spouseName": null,
+   "NumChildren": "0",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "SELF_EMPLOYED",
+   "CareerStage": "senior",
+   "CitizenBio": null
+  },
+  "canon": [
+   {
+    "cycle": "117",
+    "source": "saturday-sweep",
+    "title": "culture_c117_kai-marston_packet-v2_anthropic-claude-haiku-5-5",
+    "text": "Mei Chen, a gallery curator in Chinatown with a surging profile and five media mentions, has watched the same tide from the door."
+   },
+   {
+    "cycle": 80,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 80 (Part 1)",
+    "text": "Gallery Owner Mei Chen, who operates out of Laurel, has been documenting faith community work across Oakland -- photographing food pantry lines, choir rehearsals, volunteer shifts."
+   },
+   {
+    "cycle": "113",
+    "source": "saturday-sweep",
+    "title": "civic_c113_freelance-firebrand_packet-v2_anthropic-claude-sonnet-5-5",
+    "text": "Two doors down I found Mei Chen, who runs a gallery in the neighborhood."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00743",
+  "name": "Rick Dillon",
+  "tier": "3",
+  "status": "Active",
+  "row": {
+   "RoleType": "Grade Schooler",
+   "Neighborhood": "Piedmont Ave",
+   "OrginCity": "Oakland",
+   "BirthYear": "2030",
+   "ageAt2042": 12,
+   "Gender": "male",
+   "MaritalStatus": "youth",
+   "spouseName": null,
+   "NumChildren": "0",
+   "childrenNames": [],
+   "parentNames": [
+    "Benji Dillon",
+    "Maya Torres-Dillon"
+   ],
+   "employer": null,
+   "CareerStage": "student",
+   "CitizenBio": null
+  },
+  "canon": [
+   {
+    "cycle": 100,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 100 (Full)",
+    "text": "— Son: Rick Dillon Jr. — Married barefoot on father’s beach — Went undrafted, signed out of independent ball after one start (8 shutout innings) — Scout Ray Maldonado found him — Met Vinnie Keane spring training 2025 — “The Calm and the Storm” — 5 Cy Young Awards, 200 wins, 3,219 career K — 6 championship rings (2027, 2028, 2030, 2031, 2034, 2037) — “The Golden Arm” — 2× Science Monthly cover (water filtration, data-driven pitching) — One-year $24.07M contract, final season — Tuesday mornings be"
+   },
+   {
+    "cycle": 100,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 100 (Full)",
+    "text": "Benji Dillon’s father, Rick Dillon, died in a shark accident during Benji’s junior year."
+   },
+   {
+    "cycle": 100,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 100 (Full)",
+    "text": "Benji Dillon and Maya have a son named Rick Dillon Jr."
+   },
+   {
+    "cycle": 100,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 100 (Full)",
+    "text": "Days later, Maya gave birth to their son, Rick Dillon Jr., named for the father who had once taught Benji that patience was a power."
+   },
+   {
+    "cycle": 100,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 100 (Full)",
+    "text": "Benji Dillon takes his son Rick Jr. to the Aquarium of the Bay at Pier 39 each Tuesday morning before games."
+   },
+   {
+    "cycle": 109,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Lore 109 (Full)",
+    "text": "Across the counter, Rick Dillon, twelve years old and wearing new baseball cleats on hardwood despite three explicit warnings, is staring down a page of pre-algebra with the sullen concentration of a boy trying to will numbers into changing their values."
+   },
+   {
+    "cycle": 100,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 100 (Full)",
+    "text": "Benji Dillon’s father, Rick Dillon, is a professional surfer."
+   },
+   {
+    "cycle": "114",
+    "source": "saturday-sweep",
+    "title": "culture_c114_kai-marston_packet-v2_anthropic-claude-haiku-5-5",
+    "text": "Benji Dillon said he is not sure what’s behind his growing presence in Rockridge; he is living there, part of the community, and wants to be a good neighbor and a good dad to Rick."
+   },
+   {
+    "cycle": 100,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 100 (Full)",
+    "text": "Benji Dillon and Maya Torres married barefoot two years after first meeting, and they have a son named Rick Jr."
+   },
+   {
+    "cycle": 100,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 100 (Full)",
+    "text": "His father, Rick Dillon Sr., was a professional surfer."
+   },
+   {
+    "cycle": 100,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 100 (Full)",
+    "text": "His father, Rick Dillon, was a professional surfer, a man so intertwined with the ocean that people joked he could breathe saltwater."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00790",
+  "name": "Marcus Webb",
+  "tier": "3",
+  "status": "Active",
+  "row": {
+   "RoleType": "OEWD Program Director",
+   "Neighborhood": "Downtown",
+   "OrginCity": "Oakland",
+   "BirthYear": "2000",
+   "ageAt2042": 42,
+   "Gender": "male",
+   "MaritalStatus": "single",
+   "spouseName": null,
+   "NumChildren": "0",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "West Oakland Stabilization Fund",
+   "CareerStage": "mid-career",
+   "CitizenBio": null
+  },
+  "canon": [
+   {
+    "cycle": null,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 86 (Part 1)",
+    "text": "Marcus Webb is the program director for the West Oakland Stabilization Fund."
+   },
+   {
+    "cycle": null,
+    "source": "drive-archive",
+    "title": "mara_directive_c99",
+    "text": "## Marcus Webb — OEWD Director, West Oakland Stabilization Fund ⚑ ESCALATION ---"
+   },
+   {
+    "cycle": null,
+    "source": null,
+    "title": "",
+    "text": "Marcus Webb (OEWD Director) appeared in Edition 90 in 1 section(s): FRONT PAGE."
+   },
+   {
+    "cycle": null,
+    "source": null,
+    "title": "",
+    "text": "Marcus Webb (Stab Fund Program Director) appeared in Edition 91 in 1 section(s): ACCOUNTABILITY."
+   },
+   {
+    "cycle": null,
+    "source": "drive-archive",
+    "title": "mara_directive_c99",
+    "text": "## Marcus Webb — OEWD Director, West Oakland Stabilization Fund ⚑ ESCALATION - **Silence consequence:** The get-well plan's first accountability cycle passes without a result."
+   },
+   {
+    "cycle": null,
+    "source": "drive-archive",
+    "title": "mara_directive_c99",
+    "text": "## Marcus Webb — OEWD Director, West Oakland Stabilization Fund ⚑ ESCALATION - **Agent:** `civic-project-stabilization-fund` - **Address:** Brenda Okoro's get-well plan put your name and a number on the record — six disbursements per month, full fund by C106 — and this is the first cycle it runs; publish month-one results: how many checks moved, to whom by category, what the running pace means for the woman on Wood Street who has been waiting eighteen months."
+   },
+   {
+    "cycle": null,
+    "source": null,
+    "title": "",
+    "text": "OEWD Director Marcus Webb appeared in Edition 90 in 1 section(s): BUSINESS."
+   },
+   {
+    "cycle": null,
+    "source": "drive-archive",
+    "title": "mara_directive_c99",
+    "text": "## Marcus Webb — OEWD Director, West Oakland Stabilization Fund ⚑ ESCALATION - **Why:** Eighteen disbursements out of two hundred and eighty."
+   },
+   {
+    "cycle": null,
+    "source": null,
+    "title": "",
+    "text": "[TYPE: edition | C98] Edition 98 returning citizen: Marcus Webb — Director, West Oakland Stabilization Fund; accountable operator on the disbursement schedule (C1)"
+   },
+   {
+    "cycle": null,
+    "source": null,
+    "title": "",
+    "text": "[TYPE: edition | C93] Edition 93 returning citizen: Marcus Webb — Stabilization Fund Director"
+   },
+   {
+    "cycle": null,
+    "source": null,
+    "title": "",
+    "text": "[TYPE: edition | C95] Edition 95 returning citizen: Marcus Webb — OEWD Program Director, throughput confirmation (C1)"
+   },
+   {
+    "cycle": null,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 90 (Part 1)",
+    "text": "The West Oakland Emergency Stabilization Fund moved disbursement authority from OEWD Director Marcus Webb to Deputy Mayor Brenda Okoro in September 2041."
+   },
+   {
+    "cycle": null,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 90 (Full)",
+    "text": "The West Oakland Stabilization Fund disbursement authority was moved from OEWD Director Marcus Webb to Deputy Mayor Brenda Okoro in September 2041 due to processing delays."
+   },
+   {
+    "cycle": "112",
+    "source": "saturday-sweep",
+    "title": "culture_c112_ines-sorensen_packet-v2_x-ai-grok-4-3-1814",
+    "text": "Marcus Webb, OEWD Program Director, Downtown, after work on his own page in cycle 112."
+   },
+   {
+    "cycle": 113,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 113 (Frame)",
+    "text": "Marcus Webb, who runs a program at OEWD and lives Downtown, feels the stall in the applications on his desk."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00801",
+  "name": "Maurice Franklin",
+  "tier": "3",
+  "status": "Active",
+  "row": {
+   "RoleType": "Drone Fleet Coordinator",
+   "Neighborhood": "Rockridge",
+   "OrginCity": "Oakland",
+   "BirthYear": "1978",
+   "ageAt2042": 64,
+   "Gender": "male",
+   "MaritalStatus": "single",
+   "spouseName": null,
+   "NumChildren": "0",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "Civis Systems",
+   "CareerStage": "mid-career",
+   "CitizenBio": null
+  },
+  "canon": [
+   {
+    "cycle": null,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 91 (Part 1)",
+    "text": "Maurice Franklin is a 63-year-old retired transit supervisor from Rockridge and an Oakland A's fan."
+   },
+   {
+    "cycle": "115",
+    "source": "saturday-sweep",
+    "title": "culture_c115_tamsin-pruitt_packet-v2_anthropic-claude-sonnet-5-5-0023",
+    "text": "Maurice Franklin, born 1978, works as a drone fleet coordinator and has rented a place in Rockridge in cycle 115."
+   },
+   {
+    "cycle": "115",
+    "source": "saturday-sweep",
+    "title": "culture_c115_tamsin-pruitt_packet-v2_anthropic-claude-sonnet-5-5-0023",
+    "text": "Letters in C91 carried a Maurice Franklin of Rockridge as a retired transit supervisor writing about the A's streak."
+   },
+   {
+    "cycle": null,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 91 (Part 1)",
+    "text": "| Maurice Franklin | — | Rockridge | Retired transit supervisor | Letters | NEW — needs ledger entry | New citizens introduced: 7 (Varek, Aguilar, Peterson, Turner, Brown, Harris, Franklin) Arcs closed: 1 (Darius Clark — Stabilization Fund) ------------------------------------------------------------ STORYLINES UPDATED ------------------------------------------------------------"
+   }
+  ]
+ },
+ {
+  "popid": "POP-01036",
+  "name": "Mei Wong",
+  "tier": "3",
+  "status": "Active",
+  "row": {
+   "RoleType": "After-school program aide",
+   "Neighborhood": "Rockridge",
+   "OrginCity": "Oakland",
+   "BirthYear": "2000",
+   "ageAt2042": 42,
+   "Gender": "female",
+   "MaritalStatus": "married",
+   "spouseName": "Aaron Whitfield",
+   "NumChildren": "",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "Oakland City Schools",
+   "CareerStage": "mid-career",
+   "CitizenBio": null
+  },
+  "canon": [
+   {
+    "cycle": "107",
+    "source": "saturday-sweep",
+    "title": "civic_c107_angela-reyes_packet-v2_deepseek-deepseek-chat",
+    "text": "Mei Wong works as an after‑school program aide in Rockridge."
+   },
+   {
+    "cycle": "106",
+    "source": "saturday-sweep",
+    "title": "civic_c106_angela-reyes_packet-v2_deepseek-deepseek-chat",
+    "text": "## INTAKE NAMES: Mei Wong | mentioned NAMES: Rick Dillon | mentioned NAMES: Simone Adesanya | quoted-source STORYLINE: rockridge-mei-wong-beat-schools | opened HOOD: Rockridge CLAIM: As someone who works with kids in Rockridge, I’ve seen firsthand how much the community invests in education."
+   }
+  ]
+ },
+ {
+  "popid": "POP-01046",
+  "name": "Elliot Abraham",
+  "tier": "3",
+  "status": "Active",
+  "row": {
+   "RoleType": "General Manager, Oakland Oaks",
+   "Neighborhood": "Jack London",
+   "OrginCity": "Port-au-Prince, Haiti",
+   "BirthYear": "2003",
+   "ageAt2042": 39,
+   "Gender": "male",
+   "MaritalStatus": "single",
+   "spouseName": null,
+   "NumChildren": "0",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "Oakland Oaks",
+   "CareerStage": "early-career",
+   "CitizenBio": "Born in Port-au-Prince, Haiti; adopted young by an American family — novelist father, educator mother. MIT (Business minor). Built the first successful professional pickleball league, rose to senior operations leadership at Civis Systems under Elias Varek, ran day-to-day operations for Mike Paulson's one-season Chicago Bulls stint, and was hired General Manager of the Oakland Oaks in Cycle 101."
+  },
+  "canon": [
+   {
+    "cycle": null,
+    "source": "drive-canon",
+    "title": "elliot_abraham_origins.md",
+    "text": "Elliot Abraham's father was a novelist."
+   },
+   {
+    "cycle": null,
+    "source": "drive-canon",
+    "title": "elliot_abraham_origins.md",
+    "text": "Elliot Abraham’s father was a novelist and his mother was an educator."
+   },
+   {
+    "cycle": null,
+    "source": "drive-canon",
+    "title": "elliot_abraham_origins.md",
+    "text": "Elliot Abraham was born in Port-au-Prince, Haiti."
+   },
+   {
+    "cycle": 102,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Supplemental 102 (Full)",
+    "text": "Elliot Abraham founded the first successful professional pickleball league and engineered its revenue model, venue logistics, and player contracts."
+   },
+   {
+    "cycle": 100,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 100 (Full)",
+    "text": "Elliot Abraham was born in Port-au‑Prince, Haiti and adopted by an American family, son of a novelist father and educator mother."
+   },
+   {
+    "cycle": null,
+    "source": "drive-canon",
+    "title": "elliot_abraham_origins.md",
+    "text": "Elliot Abraham's mother was an educator who worked in impoverished Haitian communities."
+   },
+   {
+    "cycle": 102,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 102 (Full)",
+    "text": "In Edition One Hundred One, when Head of Basketball Operations Mike Paulson announced the hiring of Elliot Abraham as the General Manager of the Oakland Oaks, most of the chatter focused on Paulson's two-city high-wire act."
+   },
+   {
+    "cycle": 102,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 102 (Full)",
+    "text": "### Elliot Abraham: The Architecture of Quiet Leadership building an NBA expansion franchise from scratch."
+   }
+  ]
+ },
+ {
+  "popid": "POP-01049",
+  "name": "Sarah Huang",
+  "tier": "3",
+  "status": "Active",
+  "row": {
+   "RoleType": "Healthcare Director, Atlas Bay Architects",
+   "Neighborhood": "Grand Lake",
+   "OrginCity": "Oakland",
+   "BirthYear": "1996",
+   "ageAt2042": 46,
+   "Gender": "female",
+   "MaritalStatus": "single",
+   "spouseName": null,
+   "NumChildren": "",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "Atlas Bay Architects",
+   "CareerStage": "entry-level",
+   "CitizenBio": "Healthcare director at Atlas Bay Architects. Entered canon via C93-C95 Cycle Pulse coverage on seismic engineering standards."
+  },
+  "canon": [
+   {
+    "cycle": null,
+    "source": null,
+    "title": "",
+    "text": "[TYPE: edition | C93] Edition 93 returning citizen: Sarah Huang — healthcare director, OSHPD-3 seismic team lead"
+   },
+   {
+    "cycle": 95,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 95 (Part 2)",
+    "text": "Atlas Bay Architects is an Oakland architecture firm; Sarah Huang is its healthcare director."
+   },
+   {
+    "cycle": null,
+    "source": null,
+    "title": "",
+    "text": "[TYPE: edition | C95] Edition 95 returning citizen: Sarah Huang — citizen, healthcare director at Atlas Bay Architects, Oakland, POP-pending"
+   },
+   {
+    "cycle": null,
+    "source": null,
+    "title": "",
+    "text": "[TYPE: edition | C95] Edition 95 returning citizen: Atlas Bay Architects — BIZ-pending, architecture firm, Oakland, healthcare director Sarah Huang"
+   },
+   {
+    "cycle": 93,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 93 (Part 1)",
+    "text": "Sarah Huang, Atlas Bay's healthcare director and the on-site lead for this project, runs the firm's OSHPD-3 seismic team."
+   }
+  ]
+ },
+ {
+  "popid": "POP-01058",
+  "name": "Jordan Steele",
+  "tier": "3",
+  "status": "Active",
+  "row": {
+   "RoleType": "basketball player",
+   "Neighborhood": "Lake Merritt",
+   "OrginCity": "",
+   "BirthYear": "1987",
+   "ageAt2042": 55,
+   "Gender": "",
+   "MaritalStatus": "single",
+   "spouseName": null,
+   "NumChildren": "0",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": null,
+   "CareerStage": "entry-level",
+   "CitizenBio": null
+  },
+  "canon": [
+   {
+    "cycle": 70,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 70 (Part 2)",
+    "text": "— Kessler Trade Speculation: Morant name floated — Lake Merritt Allergy Spike: Seasonal, separate from Wave 4 — Jordan Steele: New cultural entry, basketball player QUESTIONS FOR MAKER: — Osei/Crane: What happened?"
+   },
+   {
+    "cycle": 70,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 70 (Part 2)",
+    "text": "--- ############################################################ STORYLINES CARRIED FORWARD ############################################################ RESOLVED: — (none this batch) PHASE CHANGES: — Bulls Cup Run: Quarterfinal WIN → Semifinal WIN → FINALS (C73 vs Minnesota) — Paulson Location: CONFIRMED in Chicago for semifinal STILL ACTIVE: — Wave 4 Health (Temescal): 9% illness, arc 3.62, EARLY phase — Downtown Shock Event: Arc 3.46, ongoing, unexplained — Migration Drift: -35 (holding) — Kea"
+   },
+   {
+    "cycle": 70,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 70 (Part 2)",
+    "text": "— Nina Reyes (actress, 10, rising) — Derek Obi (reporter, 10, rising) — Jordan Steele (basketball, 10, rising, NEW) — Rowan Pierce (journalist, 55) — Tara Ellison (journalist, 35) JOURNALISTS: — Selena Grant (6 articles) — Anthony (6 articles) — Luis Navarro (4 articles) — Dr."
+   }
+  ]
+ },
+ {
+  "popid": "POP-01066",
+  "name": "Dante Reyes",
+  "tier": "3",
+  "status": "Active",
+  "row": {
+   "RoleType": "artist",
+   "Neighborhood": "Jack London",
+   "OrginCity": "",
+   "BirthYear": "2003",
+   "ageAt2042": 39,
+   "Gender": "",
+   "MaritalStatus": "single",
+   "spouseName": null,
+   "NumChildren": "0",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "The Northgate Bar",
+   "CareerStage": "entry-level",
+   "CitizenBio": null
+  },
+  "canon": [
+   {
+    "cycle": null,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 86 (Part 1)",
+    "text": "Muralist Dante Reyes grew up in Jack London."
+   },
+   {
+    "cycle": null,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 84 (Part 2)",
+    "text": "Dante Reyes, a muralist who grew up in Jack London, accepts the eventual development of the waterfront."
+   },
+   {
+    "cycle": null,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 85 (Part 1)",
+    "text": "Dante Reyes, a muralist who grew up in Jack London, is documenting the neighborhood's changes, particularly pre-demolition textures."
+   }
+  ]
+ },
+ {
+  "popid": "POP-01068",
+  "name": "Kai Tanaka",
+  "tier": "3",
+  "status": "Active",
+  "row": {
+   "RoleType": "artist",
+   "Neighborhood": "Fruitvale",
+   "OrginCity": "",
+   "BirthYear": "1995",
+   "ageAt2042": 47,
+   "Gender": "",
+   "MaritalStatus": "single",
+   "spouseName": null,
+   "NumChildren": "0",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "Bayline 6",
+   "CareerStage": "entry-level",
+   "CitizenBio": null
+  },
+  "canon": [
+   {
+    "cycle": "114",
+    "source": "saturday-sweep",
+    "title": "wire_c114_celeste-tran_packet-v2_x-ai-grok-4-3",
+    "text": "The mentions for Kai Tanaka, the Fruitvale artist, ticked up by one as well, though he kept his distance from the conversation."
+   }
+  ]
+ },
+ {
+  "popid": "POP-01078",
+  "name": "Pablo Almanzar",
+  "tier": "3",
+  "status": "Active",
+  "row": {
+   "RoleType": "SP / Oakland A's",
+   "Neighborhood": "Chinatown",
+   "OrginCity": "Dominican Republic",
+   "BirthYear": "2019",
+   "ageAt2042": 23,
+   "Gender": "male",
+   "MaritalStatus": "single",
+   "spouseName": null,
+   "NumChildren": "0",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "Oakland Athletics",
+   "CareerStage": "early-career",
+   "CitizenBio": "Late-season roster-expansion call-up, Oakland Athletics. Threw a no-hitter in his MLB debut start in C103 (9 IP, 0 H, 1 BB, 10 K) and followed it with a second no-hit start in C104."
+  },
+  "canon": [
+   {
+    "cycle": "109",
+    "source": "saturday-sweep",
+    "title": "sports_c109_anthony-raines_packet-v2_deepseek-deepseek-chat",
+    "text": "Pablo Almanzar pitched seven innings, striking out seven, allowing two earned runs and no walks, with a fastball speed of 92‑94 mph in the Oakland Athletics’ Game 3 of the postseason."
+   },
+   {
+    "cycle": "103",
+    "source": "saturday-sweep",
+    "title": "sports_c103_anthony-raines_packet-v2_deepseek-deepseek-chat",
+    "text": "Pablo Almanzar pitched 9 innings with 0 home runs, 1 walk, and 10 strikeouts in his MLB debut."
+   },
+   {
+    "cycle": 104,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 104 (Full)",
+    "text": "Melton Neilon, a fan sitting across from us, chimes in, \"I feel like Pablo Almanzar's performance is electric, it's like the whole city comes alive when he's on, and the crowd's reaction is just infectious - you can't help but get caught up in the excitement.\""
+   },
+   {
+    "cycle": "109",
+    "source": "saturday-sweep",
+    "title": "sports_c109_anthony-raines_packet-v2_deepseek-deepseek-chat",
+    "text": "**Pablo Almanzar’s Commanding Seven and the Architecture of October Wins** *By Anthony Raines* The first thing that jumps out when you look at Pablo Almanzar’s Game 3 line is the seven strikeouts against just two earned runs over seven innings."
+   }
+  ]
+ },
+ {
+  "popid": "POP-01092",
+  "name": "Desmond Achebe",
+  "tier": "3",
+  "status": "Active",
+  "row": {
+   "RoleType": "Managing Partner, Coastline Construction",
+   "Neighborhood": "West Oakland",
+   "OrginCity": "",
+   "BirthYear": "1984",
+   "ageAt2042": 58,
+   "Gender": "male",
+   "MaritalStatus": "married",
+   "spouseName": null,
+   "NumChildren": "2",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "Coastline Construction",
+   "CareerStage": "senior",
+   "CitizenBio": "Runs the Oakland office of the largest contractor in the city. Came up through site management on the first West Oakland campuses and has had a hand in most of the skyline since."
+  },
+  "canon": [
+   {
+    "cycle": "114",
+    "source": "saturday-sweep",
+    "title": "business_c114_business-desk_packet-v2_anthropic-claude-opus-5-5",
+    "text": "Desmond Achebe is the managing partner of Coastline Construction."
+   },
+   {
+    "cycle": "109",
+    "source": "saturday-sweep",
+    "title": "business_c109_business-desk_packet-v2_openai-gpt-5-6-luna",
+    "text": "Coastline Construction’s managing partner is Desmond Achebe."
+   }
+  ]
+ },
+ {
+  "popid": "POP-01094",
+  "name": "Ignacio Zavala",
+  "tier": "3",
+  "status": "Active",
+  "row": {
+   "RoleType": "Managing Partner, Foothill Builders",
+   "Neighborhood": "West Oakland",
+   "OrginCity": "",
+   "BirthYear": "1981",
+   "ageAt2042": 61,
+   "Gender": "male",
+   "MaritalStatus": "married",
+   "spouseName": null,
+   "NumChildren": "3",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "Foothill Builders",
+   "CareerStage": "senior",
+   "CitizenBio": "Thirty years with Foothill, the last twelve running it. His crews built the Fruitvale transit hub platform housing. Lake Merritt by marriage, and it shows."
+  },
+  "canon": [
+   {
+    "cycle": "114",
+    "source": "saturday-sweep",
+    "title": "culture_c114_elliot-graye_packet-v2_anthropic-claude-sonnet-5-5",
+    "text": "Ignacio Zavala is a managing partner at Foothill Builders in West Oakland."
+   }
+  ]
+ },
+ {
+  "popid": "POP-01106",
+  "name": "Priya Chandrasekaran",
+  "tier": "3",
+  "status": "Active",
+  "row": {
+   "RoleType": "Founder, Ridgeline Ventures",
+   "Neighborhood": "Lake Merritt",
+   "OrginCity": "",
+   "BirthYear": "1999",
+   "ageAt2042": 43,
+   "Gender": "female",
+   "MaritalStatus": "divorced",
+   "spouseName": null,
+   "NumChildren": "0",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "Ridgeline Ventures",
+   "CareerStage": "mid-career",
+   "CitizenBio": null
+  },
+  "canon": [
+   {
+    "cycle": 84,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Supplemental 84 (Part 2)",
+    "text": "Priya Chandrasekaran founded Ridgeline Ventures."
+   },
+   {
+    "cycle": "117",
+    "source": "saturday-sweep",
+    "title": "culture_c117_ines-sorensen_packet-v2_anthropic-claude-sonnet-5-5-1815",
+    "text": "Priya Chandrasekaran founded Ridgeline Ventures and lives in Lake Merritt."
+   },
+   {
+    "cycle": 84,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Supplemental 84 (Part 1)",
+    "text": "Ridgeline Ventures, founded in 2036 by former Kleiner Perkins partner Priya Chandrasekaran, runs a $220 million fund focused entirely on Oakland infrastructure and holds early-stage positions in at least two Oakland tech companies listed here."
+   },
+   {
+    "cycle": 84,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Supplemental 84 (Part 1)",
+    "text": "Founded in 2036 by Priya Chandrasekaran, a former Kleiner Perkins associate who left Sand Hill Road because she got tired of funding companies that treated the East Bay as a commute."
+   }
+  ]
+ },
+ {
+  "popid": "POP-01108",
+  "name": "Christine Nakamura",
+  "tier": "3",
+  "status": "Active",
+  "row": {
+   "RoleType": "Co-Founder, Gridiron Analytics",
+   "Neighborhood": "Jack London",
+   "OrginCity": "",
+   "BirthYear": "2008",
+   "ageAt2042": 34,
+   "Gender": "female",
+   "MaritalStatus": "single",
+   "spouseName": null,
+   "NumChildren": "0",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "Gridiron Analytics",
+   "CareerStage": "mid-career",
+   "CitizenBio": null
+  },
+  "canon": [
+   {
+    "cycle": 84,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Supplemental 84 (Part 2)",
+    "text": "Christine Nakamura co‑founded Gridiron Analytics."
+   },
+   {
+    "cycle": 84,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Supplemental 84 (Part 1)",
+    "text": "Gridiron Analytics, founded 2038 by Daniel Yoon and Christine Nakamura, has eleven employees and provides sports analytics consulting to three MLB organizations, including the Oakland Athletics."
+   }
+  ]
+ },
+ {
+  "popid": "POP-01110",
+  "name": "Amara Osei",
+  "tier": "3",
+  "status": "Active",
+  "row": {
+   "RoleType": "Founder, Portside Bio",
+   "Neighborhood": "West Oakland",
+   "OrginCity": "",
+   "BirthYear": "1990",
+   "ageAt2042": 52,
+   "Gender": "male",
+   "MaritalStatus": "married",
+   "spouseName": null,
+   "NumChildren": "3",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "Portside Bio",
+   "CareerStage": "senior",
+   "CitizenBio": null
+  },
+  "canon": [
+   {
+    "cycle": 100,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 100 (Full)",
+    "text": "Amara Osei is the owner of Twilight Teahouse."
+   },
+   {
+    "cycle": 84,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Supplemental 84 (Part 2)",
+    "text": "Amara Osei founded Portside Bio."
+   },
+   {
+    "cycle": "113",
+    "source": "saturday-sweep",
+    "title": "culture_c113_tamsin-pruitt_packet-v2_anthropic-claude-sonnet-5-5-2320",
+    "text": "Amara Osei moved from Jack London to West Oakland in Cycle 113."
+   },
+   {
+    "cycle": "113",
+    "source": "saturday-sweep",
+    "title": "culture_c113_tamsin-pruitt_packet-v2_anthropic-claude-sonnet-5-5-2320",
+    "text": "\"The Weight of One,\" and \"The First Win Has Made the Room Louder, Not Certain.\" **Amara Osei** moved from Jack London to West Oakland this cycle."
+   },
+   {
+    "cycle": 84,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Supplemental 84 (Part 1)",
+    "text": "Amara Osei, comprises fourteen employees; the biotech firm develops biological filtration systems for high-density coastal developments and is located in the Brooklyn Basin waterfront."
+   },
+   {
+    "cycle": 100,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 100 (Full)",
+    "text": "The owner, Amara Osei, has run the Teahouse since 2019."
+   }
+  ]
+ },
+ {
+  "popid": "POP-01141",
+  "name": "Dolores Nwachukwu",
+  "tier": "3",
+  "status": "Active",
+  "row": {
+   "RoleType": "Police Captain",
+   "Neighborhood": "West Oakland",
+   "OrginCity": "",
+   "BirthYear": "1994",
+   "ageAt2042": 48,
+   "Gender": "female",
+   "MaritalStatus": "single",
+   "spouseName": null,
+   "NumChildren": "0",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "Oakland Police Department",
+   "CareerStage": "senior",
+   "CitizenBio": "Twenty-two years on the force, runs patrol out of the West Oakland station and still walks a beat on First Fridays."
+  },
+  "canon": [
+   {
+    "cycle": "118",
+    "source": "saturday-sweep",
+    "title": "civic_c118_rachel-torres_packet-v2_anthropic-claude-sonnet-5-5",
+    "text": "Police Captain Dolores Nwachukwu, 48, has 22 years on the job."
+   }
+  ]
+ },
+ {
+  "popid": "POP-01183",
+  "name": "Rosalind Achterberg",
+  "tier": "3",
+  "status": "Active",
+  "row": {
+   "RoleType": "Superintendent of Schools",
+   "Neighborhood": "Rockridge",
+   "OrginCity": "",
+   "BirthYear": "1992",
+   "ageAt2042": 50,
+   "Gender": "female",
+   "MaritalStatus": "married",
+   "spouseName": null,
+   "NumChildren": "1",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "Oakland City Schools",
+   "CareerStage": "senior",
+   "CitizenBio": "Superintendent; a former elementary principal who still visits a classroom every week unannounced."
+  },
+  "canon": [
+   {
+    "cycle": "117",
+    "source": "saturday-sweep",
+    "title": "civic_c117_angela-reyes_packet-v2_anthropic-claude-sonnet-5-5",
+    "text": "Oakland City Schools’ six-neighborhood dip slipped 0.08–0.10 index points; superintendent Rosalind Achterberg offered no classroom explanation, citing a missing prior-cycle baseline despite stable funding and teacher quality."
+   }
+  ]
+ }
+]

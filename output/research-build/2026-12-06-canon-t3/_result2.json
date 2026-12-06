@@ -1,0 +1,93 @@
+{
+ "chunk": 2,
+ "citizens": 40,
+ "withIdentityConflict": 5,
+ "identityConflicts": [
+  {
+   "popid": "POP-00004",
+   "name": "Lucia Polito",
+   "kind": "age",
+   "canon": "Lucia Polito, 64, who I've known from her years of volunteering at St.",
+   "cycle": 88,
+   "title": "Cycle Pulse Edition 88 (Part 1)",
+   "row": "BirthYear 1987, ageAt2042 55 (row's own CitizenBio says 'Born 1977' = 65)",
+   "class": "age: decade off"
+  },
+  {
+   "popid": "POP-01067",
+   "name": "Sienna Vale",
+   "kind": "age",
+   "canon": "Sienna Vale is a 28-year-old influencer from Laurel with 40,000 followers.",
+   "cycle": 86,
+   "title": "Cycle Pulse Supplemental 86 (Part 2)",
+   "row": "BirthYear 1989, ageAt2042 53 (canon implies ~29 now)",
+   "class": "age: decade off"
+  },
+  {
+   "popid": "POP-01047",
+   "name": "Maria Conteras",
+   "kind": "age",
+   "canon": "Maria Conteras (NEW, 41, East Oakland, high-school teacher)",
+   "cycle": 100,
+   "title": "Cycle Pulse Edition 100 (Full)",
+   "row": "BirthYear 2003, ageAt2042 39 (canon implies ~41-42 now)",
+   "class": "age: 2-3 years off"
+  },
+  {
+   "popid": "POP-01111",
+   "name": "Jasmine Torres",
+   "kind": "age",
+   "canon": "— Jasmine Torres (28, Tenth Street Digital) — Fruitvale native, self-taught developer, fixed the city's permitting bottleneck.",
+   "cycle": 84,
+   "title": "Cycle Pulse Supplemental 84 (Part 2)",
+   "row": "BirthYear 2010, ageAt2042 32 (canon implies ~29 now; also c88 'Jasmine Torres, 28, grew up in Fruitvale')",
+   "class": "age: 2-3 years off"
+  },
+  {
+   "popid": "POP-00194",
+   "name": "Yu Zen",
+   "kind": "gender",
+   "canon": "Yu Zen wrote out the problem from a hospital bed in Rockridge, where he works as a commercial insurance broker.",
+   "cycle": 112,
+   "title": "civic_c112_lila-mezran_packet-v2_anthropic-claude",
+   "row": "Gender female",
+   "class": "gender: canon he vs row female"
+  },
+  {
+   "popid": "POP-00194",
+   "name": "Yu Zen",
+   "kind": "gender",
+   "canon": "...the ledger marks Yu Zen active despite office discharge dates and his continued inpatient account.",
+   "cycle": 117,
+   "title": "civic_c117_lila-mezran_packet-v2_anthropic-claude",
+   "row": "Gender female",
+   "class": "gender: canon he vs row female"
+  }
+ ],
+ "unexplainable": [
+  {
+   "popid": "POP-00194",
+   "name": "Yu Zen",
+   "what": "Canon flips pronoun on the same hospital stay: her at c107, he/his at c112 and c117; row is female. Older canon agrees with the row, newer canon contradicts it.",
+   "evidence": [
+    "c107: 'From her hospital bed in Rockridge, Yu Zen listens to the nurses' hushed exchanges'",
+    "c112: 'Yu Zen wrote out the problem from a hospital bed in Rockridge, where he works as a commercial insurance broker.'",
+    "c117: 'the ledger marks Yu Zen active despite office discharge dates and his continued inpatient account'"
+   ]
+  }
+ ],
+ "classCounts": {
+  "age: decade off": 2,
+  "age: 2-3 years off": 2,
+  "gender: canon he vs row female": 2
+ },
+ "notes": [
+  "POP-00004 Lucia Polito: row is internally split (BirthYear 1987 vs CitizenBio 'Born 1977'); canon age 64 at c88 agrees with the bio, not BirthYear.",
+  "POP-00772 Beverly Hayes: c86-c90 canon calls her a 58-year-old home health aide ($38,000 income); row and c94 tag say Community Director. Different cycles, so story state (newest wins), not flagged; not the same cycle so not unexplainable.",
+  "POP-00053 Kevin Clark: c112 'born in 2021' vs row 2020 - 1 year, within tolerance.",
+  "POP-01062 Marisol Rivera: row Gender blank; canon uses 'her' (adds, not conflict).",
+  "POP-00594 Robert Corliss: canon says 'retired PG&E engineer' vs row employer Estuary Power & Gas - story-state naming, not identity.",
+  "Age checks that passed: Eleanor Rivera, Sarah Corliss, Robert Corliss, Thomas Reeves, Sonia Parikh, Beverly Hayes, Mariano Rosales, Kevin Clark.",
+  "No spouse, children, parents, origin or title conflicts found in this chunk."
+ ]
+}

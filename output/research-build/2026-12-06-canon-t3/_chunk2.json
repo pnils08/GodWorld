@@ -1,0 +1,1710 @@
+[
+ {
+  "popid": "POP-00004",
+  "name": "Lucia Polito",
+  "tier": "3",
+  "status": "Active",
+  "row": {
+   "RoleType": "Aura Wellness Practitioner",
+   "Neighborhood": "Fruitvale",
+   "OrginCity": "Oakland",
+   "BirthYear": "1987",
+   "ageAt2042": 55,
+   "Gender": "female",
+   "MaritalStatus": "married",
+   "spouseName": "Miguel Allen",
+   "NumChildren": "4",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "SELF_EMPLOYED",
+   "CareerStage": "retired",
+   "CitizenBio": "Saint Lucia in human form. Alias: The Gentle State of Balance. Born 1977, Fruitvale, Oakland. Appears as a kind, older woman with a gentle expression and soft eyes — her presence radiates calmness and quiet optimism. Her attire is casual and contemporary, reflecting the ordinary grace of a benevolent human being living among others. This is her earthly manifestation. Tier 1, Codex-Linked entity. She lives quietly in Fruitvale among the neighborhood's families and small businesses, part of the texture of the district without drawing attention to herself. The city does not know what she is. The newsroom has never written about her. She is simply present — in the way that balance is present when a place is working the way it should."
+  },
+  "canon": [
+   {
+    "cycle": "113",
+    "source": "saturday-sweep",
+    "title": "culture_c113_maria-keen_packet-v2_anthropic-claude-sonnet-5-5",
+    "text": "Lucia Polito founded it, and it is one of three programs the block now has on the books."
+   },
+   {
+    "cycle": 88,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 88 (Part 2)",
+    "text": "Lucia Polito Self-Employed, Fruitvale ------------------------------------------------------------ WHAT'S AHEAD ------------------------------------------------------------ -- OARI's 45-day window closes Friday."
+   },
+   {
+    "cycle": 88,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 88 (Part 1)",
+    "text": "Lucia Polito, 64, who I've known from her years of volunteering at St."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00012",
+  "name": "Elliot Graye",
+  "tier": "3",
+  "status": "Active",
+  "row": {
+   "RoleType": "Journalist, Ethics & Faith Journalist",
+   "Neighborhood": "Lake Merritt",
+   "OrginCity": "Sacramento",
+   "BirthYear": "1993",
+   "ageAt2042": 49,
+   "Gender": "male",
+   "MaritalStatus": "married",
+   "spouseName": null,
+   "NumChildren": "1",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "Bay Tribune",
+   "CareerStage": "mid-career",
+   "CitizenBio": null
+  },
+  "canon": [
+   {
+    "cycle": null,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 89 (Part 1)",
+    "text": "ALLEN TEMPLE OPENS ITS DOORS: EAST OAKLAND ANCHORS A CONVERSATION By Elliot Graye Allen Temple Baptist Church on 85th Avenue in East Oakland has been doing quiet work for longer than most people downtown can name."
+   },
+   {
+    "cycle": null,
+    "source": "drive-canon",
+    "title": "Bay_Tribune_Oakland_Media_Cannon_Text_Mirror_Full_2026-01-07.txt (Part 5)",
+    "text": "Primary Journalist: Elliot Graye — Theologian Turned Journalist Tone: Reflective, pluralistic, moral commentary Coverage Scope: • Profiles of local pastors, imams, and spiritual leaders • Ethical dimensions of civic decisions • Faith in crisis: humanitarian, moral, and cultural intersections Publishing Rhythm: Weekly essays + long-form Sunday reflections Vault Integration: /Universe/Media/Faith_and_Frame_Journal Checksum Path: REL-2040A-GW4-002 🧭 Integration Notes Feeds into: • Riley_System_Log"
+   },
+   {
+    "cycle": null,
+    "source": "drive-canon",
+    "title": "Faith_and_Frame_Journal_Master.txt",
+    "text": "Lead Steward: Riley (Faith Council Integration) Primary Journalist: Elliot Graye — Theologian Turned Journalist Tone: Reflective, pluralistic, moral commentary Coverage Scope: • Profiles of local pastors, imams, and spiritual leaders • Ethical dimensions of civic decisions • Faith in crisis: humanitarian, moral, and cultural intersections Publishing Rhythm: Weekly essays + long-form Sunday reflections Vault Integration: /Universe/Media/Faith_and_Frame_Journal Checksum Path: REL-2040A-GW4-002 🧭 "
+   },
+   {
+    "cycle": 89,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 89 (Part 1)",
+    "text": "By Elliot Graye Allen Temple Baptist Church on 85th Avenue in East Oakland has been doing quiet work for longer than most people downtown can name."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00023",
+  "name": "Gregory Mims",
+  "tier": "3",
+  "status": "Active",
+  "row": {
+   "RoleType": "Organized Crime",
+   "Neighborhood": "West Oakland",
+   "OrginCity": "Brooklyn",
+   "BirthYear": "1990",
+   "ageAt2042": 52,
+   "Gender": "male",
+   "MaritalStatus": "married",
+   "spouseName": "Elena Patel",
+   "NumChildren": "1",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "Oakland Casino Town",
+   "CareerStage": "senior",
+   "CitizenBio": null
+  },
+  "canon": [
+   {
+    "cycle": null,
+    "source": "drive-canon",
+    "title": "c103_the_west_oakland_vacuum.md",
+    "text": "Gregory Mims leans against the chain-link fence on International Boulevard, watching a kid toss rocks at a dented stop sign."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00030",
+  "name": "Derek Simmons",
+  "tier": "3",
+  "status": "Active",
+  "row": {
+   "RoleType": "A's Marketing Director",
+   "Neighborhood": "Jack London",
+   "OrginCity": "Oakland",
+   "BirthYear": "2003",
+   "ageAt2042": 39,
+   "Gender": "male",
+   "MaritalStatus": "married",
+   "spouseName": null,
+   "NumChildren": "1",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "Oakland Athletics",
+   "CareerStage": "mid-career",
+   "CitizenBio": null
+  },
+  "canon": [
+   {
+    "cycle": "116",
+    "source": "saturday-sweep",
+    "title": "culture_c116_tamsin-pruitt_packet-v2_anthropic-claude-sonnet-5-5-0019",
+    "text": "Derek Simmons is the Oakland A's marketing director and lives in Jack London."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00043",
+  "name": "Janae Rivers",
+  "tier": "3",
+  "status": "Active",
+  "row": {
+   "RoleType": "City Council District 5",
+   "Neighborhood": "Piedmont Ave",
+   "OrginCity": "Oakland",
+   "BirthYear": "1985",
+   "ageAt2042": 57,
+   "Gender": "female",
+   "MaritalStatus": "married",
+   "spouseName": null,
+   "NumChildren": "2",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "City of Oakland",
+   "CareerStage": "senior",
+   "CitizenBio": null
+  },
+  "canon": [
+   {
+    "cycle": null,
+    "source": null,
+    "title": "",
+    "text": "[TYPE: edition | C100] Janae Rivers (City Council, D5, OPP; strain working group partner) appeared in Edition 100 in 1 section(s): Edition."
+   },
+   {
+    "cycle": null,
+    "source": "drive-archive",
+    "title": "mara_directive_c99",
+    "text": "## Janae Rivers — OPP Spokesperson, D5 - **Silence consequence:** The most unanimous vote this council has taken becomes what every prior local-hire program became: a ribbon-cutting with good language and a construction crew from out of zip code."
+   },
+   {
+    "cycle": null,
+    "source": null,
+    "title": "",
+    "text": "[TYPE: edition | C100] Edition 100 returning citizen: Janae Rivers (POP-00043) — City Council, D5, OPP; strain working group partner (Q1)"
+   }
+  ]
+ },
+ {
+  "popid": "POP-00053",
+  "name": "Kevin Clark",
+  "tier": "3",
+  "status": "Active",
+  "row": {
+   "RoleType": "Third Baseman, Oakland A's",
+   "Neighborhood": "Jack London",
+   "OrginCity": "Connecticut",
+   "BirthYear": "2020",
+   "ageAt2042": 22,
+   "Gender": "male",
+   "MaritalStatus": "single",
+   "spouseName": null,
+   "NumChildren": "0",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "Oakland Athletics",
+   "CareerStage": "early-career",
+   "CitizenBio": null
+  },
+  "canon": [
+   {
+    "cycle": "112",
+    "source": "saturday-sweep",
+    "title": "sports_c112_hal-richmond_packet-v2_anthropic-claude-sonnet-5-5",
+    "text": "Kevin Clark was born in 2021."
+   },
+   {
+    "cycle": 101,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 101 (Part 1)",
+    "text": "Kevin Clark, 21, was called up from Triple‑A to the Oakland A's in response to the loss of Martin Richards, with a 78 overall grade and coverage at third base, second base, and right field."
+   },
+   {
+    "cycle": "112",
+    "source": "saturday-sweep",
+    "title": "sports_c112_hal-richmond_packet-v2_anthropic-claude-sonnet-5-5",
+    "text": "## The Kid Kevin Clark's book is one page long."
+   },
+   {
+    "cycle": 101,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 101 (Part 1)",
+    "text": "### Kevin Clark Called Up as Infield Crunches Under Trade Fallout By Anthony Raines | Bay Tribune Sports --- Kevin Clark Called Up as Infield Crunches Under Trade Fallout By Anthony Raines | Bay Tribune Sports The Oakland A's have summoned Kevin Clark, their No. 16 organizational prospect, from Triple-A, with Frank Reyna optioned back down to clear the roster spot — a corner-turned-utility move that has as much to do with the club's infield math as it does with Clark's own readiness."
+   },
+   {
+    "cycle": 117,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Supplemental 117 (Full)",
+    "text": "Kevin Clark is the kid Aitken reached out to the day he got called up."
+   },
+   {
+    "cycle": 100,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 100 (Full)",
+    "text": "Kevin Clark — The Skill Set That Forces the Issue Clark’s profile is different from the others."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00079",
+  "name": "Frank Reyna",
+  "tier": "3",
+  "status": "Active",
+  "row": {
+   "RoleType": "Right Fielder, Oakland A's",
+   "Neighborhood": "Lake Merritt",
+   "OrginCity": "Pennsylvania",
+   "BirthYear": "2020",
+   "ageAt2042": 22,
+   "Gender": "male",
+   "MaritalStatus": "single",
+   "spouseName": null,
+   "NumChildren": "0",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "Oakland Athletics",
+   "CareerStage": "early-career",
+   "CitizenBio": null
+  },
+  "canon": [
+   {
+    "cycle": "111",
+    "source": "saturday-sweep",
+    "title": "sports_c111_p-slayer_packet-v2_x-ai-grok-4-3",
+    "text": "Frank Reyna played 46 games in 2041, hitting 317 times, 14 home runs, and 34 RBIs."
+   },
+   {
+    "cycle": null,
+    "source": null,
+    "title": "",
+    "text": "[TYPE: edition | C94] Frank Reyna (RF, Oakland A's (call-up from Midland)) appeared in Edition 94 in 1 section(s): Edition."
+   },
+   {
+    "cycle": "113",
+    "source": "saturday-sweep",
+    "title": "sports_c113_anthony-raines_packet-v2_anthropic-claude-sonnet-5-5",
+    "text": "Frank Reyna has 164 at‑bats, a batting average of .317, 14 home runs, and 34 RBIs."
+   },
+   {
+    "cycle": 97,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 97 (Part 2)",
+    "text": "Frank Reyna (Oakland A's) hit two home runs in a separate game during the current series."
+   },
+   {
+    "cycle": "113",
+    "source": "saturday-sweep",
+    "title": "sports_c113_elliot-marbury_packet-v2_anthropic-claude-sonnet-5-5",
+    "text": "## The peer band Frank Reyna, Athletics, also a right fielder, has a 2041 dossier line of 46 games, 164 at-bats, 52 hits and 14 home runs."
+   },
+   {
+    "cycle": 94,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 94 (Part 1)",
+    "text": "# Reyna's Two-Homer Night POP-00001 | Vinnie Keane | DH/OF, Oakland A's POP-00003 | Mark Aitken | 1B, Oakland A's POP-00019 | Isley Kelley | SS, Oakland A's POP-00022 | Danny Horn | CF, Oakland A's POP-00037 | Brenda Okoro | Deputy Mayor (Community Affairs) POP-00054 | JR Rosado | LF, Las Vegas Aviators (AAA call-up to A's) POP-00079 | Frank Reyna | RF, Oakland A's (call-up from Midland) POP-00081 | Carmen Mesa | SP, Oakland A's POP-00527 | Mike Paulson | General Manager, Oakland A's POP-00533 |"
+   }
+  ]
+ },
+ {
+  "popid": "POP-00156",
+  "name": "Angela Reyes",
+  "tier": "3",
+  "status": "Active",
+  "row": {
+   "RoleType": "Journalist, Education",
+   "Neighborhood": "Jack London",
+   "OrginCity": "Oakland",
+   "BirthYear": "1985",
+   "ageAt2042": 57,
+   "Gender": "female",
+   "MaritalStatus": "married",
+   "spouseName": null,
+   "NumChildren": "0",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "Bay Tribune",
+   "CareerStage": "senior",
+   "CitizenBio": null
+  },
+  "canon": [
+   {
+    "cycle": null,
+    "source": "drive-canon",
+    "title": "Name: Angela Reyes",
+    "text": "Name: Angela Reyes Role: Oakland Schools & Youth Programs Reporter Background: Former teacher; covers OUSD, charter schools, youth athletics, after-school programs; strong community relationships."
+   },
+   {
+    "cycle": null,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 88 (Part 1)",
+    "text": "|Reporter |StoryType|SignalSource|Headline |ArticleText |CulturalMentions | |--------------|---------|------------|--------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------| |Angela Reyes |feature |education |The First Week: Four Oakland Schools, Four Neighborhoods|First week of school at Fruitvale Bi"
+   },
+   {
+    "cycle": null,
+    "source": "drive-canon",
+    "title": "Bay_Tribune_Oakland_Media_Cannon_Text_Mirror_Full_2026-01-07.txt (Part 3)",
+    "text": "Tone: clear, science-first, never sensational. ────────────────────────────── EDUCATION DESK — Angela Reyes2_11 ────────────────────────────── EDUCATION DESK — Angela Reyes SCHOOL RHYTHMS RETURN TO MID-SEASON NORMALS Across multiple cycles, Oakland schools reported stable attendance, no closures, no substitute-teacher surges, and standard after-school program participation."
+   },
+   {
+    "cycle": null,
+    "source": "drive-canon",
+    "title": "EDUCATION DESK — Angela Reyes2_11",
+    "text": "EDUCATION DESK — Angela Reyes SCHOOL RHYTHMS RETURN TO MID-SEASON NORMALS Across multiple cycles, Oakland schools reported stable attendance, no closures, no substitute-teacher surges, and standard after-school program participation."
+   },
+   {
+    "cycle": "107",
+    "source": "saturday-sweep",
+    "title": "civic_c107_angela-reyes_packet-v2_deepseek-deepseek-chat",
+    "text": "Angela Reyes In Rockridge, Mei Wong watches the afternoon pick-up line from the steps of the after-school program where she works."
+   },
+   {
+    "cycle": "118",
+    "source": "saturday-sweep",
+    "title": "civic_c118_angela-reyes_packet-v2_anthropic-claude-sonnet-5-5",
+    "text": "In Classrooms and Gyms, Nobody Has Seen It Start. *By Angela Reyes, Schools & Youth* When I taught, I learned to watch what kids talked about at the door before the bell."
+   },
+   {
+    "cycle": 88,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Supplemental 88 (Part 2)",
+    "text": "## INTAKE NEW_CITIZEN: Angela Reyes | — | new | journalist, culture desk, first published byline in education supplemental CITIZEN: Brianna Nguyen | — | quoted | Fruitvale parent, 2 children at Fruitvale Bilingual CITIZEN: Tomás Aguilar | — | quoted | Fruitvale parent, daughter transferred from Hayward CITIZEN: Jamal Thompson | — | quoted | East Oakland parent, son in Ellison's 5th grade CITIZEN: Priya Marchetti | — | quoted | Temescal parent, 4th-grader and 1st-grader at Claremont Hills CITIZEN"
+   },
+   {
+    "cycle": null,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 88 (Part 1)",
+    "text": "|Angela Reyes |feature |education |The First Week: Four Oakland Schools, Four Neighborhoods|First week of school at Fruitvale Bilingual, Allen Temple Academy, Claremont Hills Elementary, and OUASA — teachers, classrooms, parents, and the tech in the walls|Fruitvale,East Oakland,Rockridge,KONO,OUSD,bilingual| |Angela Reyes |feature |education |After the Bell: Youth Life in 2041 Oakland |Where Oakland kids go when school ends at 3:15 — Fruitvale Rec Center, Allen Temple tutoring, Gridiron Analytic"
+   }
+  ]
+ },
+ {
+  "popid": "POP-00194",
+  "name": "Yu Zen",
+  "tier": "3",
+  "status": "Active",
+  "row": {
+   "RoleType": "Commercial Insurance Broker",
+   "Neighborhood": "Rockridge",
+   "OrginCity": "",
+   "BirthYear": "1990",
+   "ageAt2042": 52,
+   "Gender": "female",
+   "MaritalStatus": "married",
+   "spouseName": null,
+   "NumChildren": "5",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "SELF_EMPLOYED",
+   "CareerStage": "senior",
+   "CitizenBio": null
+  },
+  "canon": [
+   {
+    "cycle": "117",
+    "source": "saturday-sweep",
+    "title": "civic_c117_lila-mezran_packet-v2_anthropic-claude-sonnet-5-5",
+    "text": "Priya Narang owns the citywide gap of no named patients in hospital care; the ledger marks Yu Zen active despite office discharge dates and his continued inpatient account."
+   },
+   {
+    "cycle": "107",
+    "source": "saturday-sweep",
+    "title": "civic_c107_noah-tan_packet-v2_deepseek-deepseek-chat",
+    "text": "Yu Zen reports a concentrated illness surge in Chinatown and East Oakland from a hospital bed in Rockridge."
+   },
+   {
+    "cycle": "107",
+    "source": "saturday-sweep",
+    "title": "civic_c107_lila-mezran_packet-v2_deepseek-deepseek-chat",
+    "text": "## INTAKE NAMES: Yu Zen | quoted-source NAMES: Teri Mitchell | mentioned STORYLINE: chinatown-yu-zen-beat-health | advanced HOOD: Chinatown CLAIM: From this hospital bed, all I hear are the nurses talking about how Chinatown's been hit hard."
+   },
+   {
+    "cycle": 112,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 112 (Frame)",
+    "text": "\"Yu Zen's file is still open on my desk,\" the EMS director wrote."
+   },
+   {
+    "cycle": "112",
+    "source": "saturday-sweep",
+    "title": "civic_c112_lila-mezran_packet-v2_anthropic-claude-haiku-5-5",
+    "text": "Yu Zen wrote out the problem from a hospital bed in Rockridge, where he works as a commercial insurance broker."
+   },
+   {
+    "cycle": "107",
+    "source": "saturday-sweep",
+    "title": "civic_c107_lila-mezran_packet-v2_deepseek-deepseek-chat",
+    "text": "# Chinatown's Illness Toll Ripples Through Tight-Knit Community From her hospital bed in Rockridge, Yu Zen listens to the nurses' hushed exchanges about neighborhood impacts."
+   },
+   {
+    "cycle": "112",
+    "source": "saturday-sweep",
+    "title": "civic_c112_lila-mezran_packet-v2_anthropic-claude-haiku-5-5",
+    "text": "He was admitted in the same cycle as Yu Zen and speaks from his own hospital stretch."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00263",
+  "name": "Omar Amici",
+  "tier": "3",
+  "status": "Active",
+  "row": {
+   "RoleType": "Construction laborer",
+   "Neighborhood": "Uptown",
+   "OrginCity": "",
+   "BirthYear": "1980",
+   "ageAt2042": 62,
+   "Gender": "male",
+   "MaritalStatus": "married",
+   "spouseName": null,
+   "NumChildren": "2",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "SELF_EMPLOYED",
+   "CareerStage": "senior",
+   "CitizenBio": null
+  },
+  "canon": [
+   {
+    "cycle": "112",
+    "source": "saturday-sweep",
+    "title": "culture_c112_ines-sorensen_packet-v2_x-ai-grok-4-3-1615",
+    "text": "I'm not sure what Omar Amici thinks, but I know I've got to keep my eyes on the prize - making sure our community benefits from all this development."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00291",
+  "name": "Enzo Walker",
+  "tier": "3",
+  "status": "Active",
+  "row": {
+   "RoleType": "Plumber",
+   "Neighborhood": "Lake Merritt",
+   "OrginCity": "",
+   "BirthYear": "1987",
+   "ageAt2042": 55,
+   "Gender": "male",
+   "MaritalStatus": "married",
+   "spouseName": null,
+   "NumChildren": "2",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "Coastline Construction",
+   "CareerStage": "senior",
+   "CitizenBio": null
+  },
+  "canon": [
+   {
+    "cycle": "114",
+    "source": "saturday-sweep",
+    "title": "business_c114_business-desk_packet-v2_anthropic-claude-opus-5-5",
+    "text": "Enzo Walker works as a plumber at Coastline Construction in West Oakland."
+   },
+   {
+    "cycle": "115",
+    "source": "saturday-sweep",
+    "title": "culture_c115_tamsin-pruitt_packet-v2_anthropic-claude-sonnet-5-5-0019",
+    "text": "Which game, or which night, the stub is from, the record does not say. **Enzo Walker, a plumber in Lake Merritt, unpacked a box that had stayed sealed since the last move (C115).** In the same cycle he got the kids through the bedtime routine."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00367",
+  "name": "Ron Arenson",
+  "tier": "3",
+  "status": "Active",
+  "row": {
+   "RoleType": "Maintenance Tech",
+   "Neighborhood": "Baylight District",
+   "OrginCity": "",
+   "BirthYear": "1985",
+   "ageAt2042": 57,
+   "Gender": "male",
+   "MaritalStatus": "single",
+   "spouseName": null,
+   "NumChildren": "0",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "Baylight Construction Authority",
+   "CareerStage": "senior",
+   "CitizenBio": null
+  },
+  "canon": [
+   {
+    "cycle": "115",
+    "source": "saturday-sweep",
+    "title": "business_c115_business-desk_packet-v2_anthropic-claude-opus-5-5",
+    "text": "Ron Arenson drank the free cold brew in a company kitchen and felt completely disconnected from the neighborhood outside."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00440",
+  "name": "Xing Patel",
+  "tier": "3",
+  "status": "Retired",
+  "row": {
+   "RoleType": "Ship Repair Foreman",
+   "Neighborhood": "Jack London",
+   "OrginCity": "",
+   "BirthYear": "1968",
+   "ageAt2042": 74,
+   "Gender": "male",
+   "MaritalStatus": "married",
+   "spouseName": null,
+   "NumChildren": "3",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "Port of Oakland",
+   "CareerStage": "retired",
+   "CitizenBio": null
+  },
+  "canon": [
+   {
+    "cycle": "116",
+    "source": "saturday-sweep",
+    "title": "undocked_c116_nia-rook_packet-v2_openai-gpt-6-luna",
+    "text": "Xing Patel retired as a ship repair foreman in Cycle 116."
+   },
+   {
+    "cycle": "116",
+    "source": "saturday-sweep",
+    "title": "undocked_c116_nia-rook_packet-v2_openai-gpt-6-luna",
+    "text": "Xing Patel traded an extra ticket for a promise to bring the kid next time in Cycle 116."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00442",
+  "name": "Daire Green",
+  "tier": "3",
+  "status": "Retired",
+  "row": {
+   "RoleType": "Transit Operator (AC Transit)",
+   "Neighborhood": "Fruitvale",
+   "OrginCity": "",
+   "BirthYear": "1970",
+   "ageAt2042": 72,
+   "Gender": "male",
+   "MaritalStatus": "married",
+   "spouseName": null,
+   "NumChildren": "2",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "AC Transit",
+   "CareerStage": "retired",
+   "CitizenBio": null
+  },
+  "canon": [
+   {
+    "cycle": "116",
+    "source": "saturday-sweep",
+    "title": "undocked_c116_nia-rook_packet-v2_openai-gpt-6-luna",
+    "text": "Daire Green cooked a recipe from memory in Fruitvale in Cycle 116."
+   },
+   {
+    "cycle": "116",
+    "source": "saturday-sweep",
+    "title": "undocked_c116_nia-rook_packet-v2_openai-gpt-6-luna",
+    "text": "Daire Green grabbed coffee from the cart outside the hospital before the morning rush in Cycle 116."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00449",
+  "name": "Teri Mitchell",
+  "tier": "3",
+  "status": "Active",
+  "row": {
+   "RoleType": "Graphic Designer",
+   "Neighborhood": "Uptown",
+   "OrginCity": "",
+   "BirthYear": "2000",
+   "ageAt2042": 42,
+   "Gender": "female",
+   "MaritalStatus": "single",
+   "spouseName": null,
+   "NumChildren": "0",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "SELF_EMPLOYED",
+   "CareerStage": "mid-career",
+   "CitizenBio": null
+  },
+  "canon": [
+   {
+    "cycle": "107",
+    "source": "saturday-sweep",
+    "title": "civic_c107_noah-tan_packet-v2_deepseek-deepseek-chat",
+    "text": "Teri Mitchell from Uptown observes that fog slows daily traffic and softens edges, seeing details she usually rushes past."
+   },
+   {
+    "cycle": "107",
+    "source": "saturday-sweep",
+    "title": "civic_c107_noah-tan_packet-v2_deepseek-deepseek-chat",
+    "text": "## INTAKE NAMES: Teri Mitchell | mentioned NAMES: Lonzo Jailon | quoted-source NAMES: Melton Neilon | mentioned STORYLINE: temescal-sonia-parikh-anomaly | advanced CLAIM: The fog this winter has been heavy, especially after recovering from being sick."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00501",
+  "name": "Denise Carter",
+  "tier": "3",
+  "status": "Active",
+  "row": {
+   "RoleType": "City Council District 1",
+   "Neighborhood": "West Oakland",
+   "OrginCity": "Oakland",
+   "BirthYear": "1991",
+   "ageAt2042": 51,
+   "Gender": "female",
+   "MaritalStatus": "married",
+   "spouseName": null,
+   "NumChildren": "0",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "City of Oakland",
+   "CareerStage": "senior",
+   "CitizenBio": null
+  },
+  "canon": [
+   {
+    "cycle": 75,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 75 (Full)",
+    "text": "Here’s what I need from Denise Carter: I need her to remember that West Oakland has been bleeding."
+   },
+   {
+    "cycle": null,
+    "source": "canon-reference-ingest",
+    "title": "Oakland Neighborhoods — Canon Reference",
+    "text": "## District 1 — Denise Carter (Oakland Progressive Party) **West Oakland** — the industrial flats where the tech boom was *born*, and where Civis Systems was founded."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00506",
+  "name": "Terrence Mobley",
+  "tier": "3",
+  "status": "Active",
+  "row": {
+   "RoleType": "City Council District 9",
+   "Neighborhood": "Uptown",
+   "OrginCity": "Oakland",
+   "BirthYear": "1995",
+   "ageAt2042": 47,
+   "Gender": "male",
+   "MaritalStatus": "married",
+   "spouseName": null,
+   "NumChildren": "1",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "City of Oakland",
+   "CareerStage": "mid-career",
+   "CitizenBio": null
+  },
+  "canon": [
+   {
+    "cycle": 78,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 78 (Full)",
+    "text": "— Terrence Mobley (D9) — Marcus Osei (Deputy Mayor, serious condition — referenced) — Avery Santana (Mayor — referenced) SPORTS — A'S: — Deacon Seymour (Manager — quoted) — Vinnie Keane (OF, Final Season — quoted) — Mark Aitken (3B, MLBPA Rep — quoted) — Darrin Davis (CF, MVP — referenced) — Benji Dillon (SP — referenced) — Mike Paulson (GM — referenced) — Henry Rivas (SP — referenced) — Arturo Ramos (SP — referenced) — Travis Coles (SP — referenced) — John Ellis (SP — referenced) — Mike Kindler"
+   }
+  ]
+ },
+ {
+  "popid": "POP-00523",
+  "name": "Serg Cerrano",
+  "tier": "3",
+  "status": "Active",
+  "row": {
+   "RoleType": "Mover",
+   "Neighborhood": "Fruitvale",
+   "OrginCity": "",
+   "BirthYear": "2008",
+   "ageAt2042": 34,
+   "Gender": "male",
+   "MaritalStatus": "married",
+   "spouseName": null,
+   "NumChildren": "2",
+   "childrenNames": [
+    "Ravi Cerrano"
+   ],
+   "parentNames": [],
+   "employer": "UNTRACKED",
+   "CareerStage": "mid-career",
+   "CitizenBio": null
+  },
+  "canon": [
+   {
+    "cycle": "117",
+    "source": "saturday-sweep",
+    "title": "culture_c117_tamsin-pruitt_packet-v2_anthropic-claude-sonnet-5-5",
+    "text": "## Serg Cerrano, Fruitvale Serg Cerrano welcomed a new child into the family this cycle."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00555",
+  "name": "Mariano Rosales",
+  "tier": "3",
+  "status": "Active",
+  "row": {
+   "RoleType": "Closing Pitcher, Oakland As",
+   "Neighborhood": "Jack London",
+   "OrginCity": "Utah",
+   "BirthYear": "2015",
+   "ageAt2042": 27,
+   "Gender": "male",
+   "MaritalStatus": "single",
+   "spouseName": null,
+   "NumChildren": "0",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "Oakland Athletics",
+   "CareerStage": "early-career",
+   "CitizenBio": " A's closer."
+  },
+  "canon": [
+   {
+    "cycle": null,
+    "source": "drive-archive",
+    "title": "TrueSource_TransactionPage__2041_v1.0",
+    "text": "The Oakland A's acquired relief pitcher (CP) Mariano Rosales (26, 89 OVR) from the Orioles in exchange for Ross Cabral, Edmundo Peña, and Reggie McGregor."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00594",
+  "name": "Robert Corliss",
+  "tier": "3",
+  "status": "Retired",
+  "row": {
+   "RoleType": "Retired Estuary Power & Gas Engineer",
+   "Neighborhood": "Lake Merritt",
+   "OrginCity": "Oakland",
+   "BirthYear": "1984",
+   "ageAt2042": 58,
+   "Gender": "male",
+   "MaritalStatus": "married",
+   "spouseName": "Mags Corliss",
+   "NumChildren": "2",
+   "childrenNames": [
+    "Sarah Corliss",
+    "Michael Corliss"
+   ],
+   "parentNames": [],
+   "employer": "Estuary Power & Gas",
+   "CareerStage": "retired",
+   "CitizenBio": "Middle name: James."
+  },
+  "canon": [
+   {
+    "cycle": 105,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Lore 105 (Full)",
+    "text": "Robert Corliss is 57, retired PG&E engineer, net worth over $2 million, zero debt."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00595",
+  "name": "Sarah Corliss",
+  "tier": "3",
+  "status": "Active",
+  "row": {
+   "RoleType": "Capacity Analyst, DigitalOcean",
+   "Neighborhood": "Jack London",
+   "OrginCity": "Oakland",
+   "BirthYear": "2016",
+   "ageAt2042": 26,
+   "Gender": "female",
+   "MaritalStatus": "single",
+   "spouseName": null,
+   "NumChildren": "0",
+   "childrenNames": [],
+   "parentNames": [
+    "Mags Corliss",
+    "Robert Corliss"
+   ],
+   "employer": "DigitalOcean",
+   "CareerStage": "entry-level",
+   "CitizenBio": "Middle name: Marie."
+  },
+  "canon": [
+   {
+    "cycle": 105,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Lore 105 (Full)",
+    "text": "Sarah Corliss is 25, works as a Capacity Analyst at DigitalOcean, earns $153,677, lives in HH-0105-F013."
+   },
+   {
+    "cycle": 105,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Lore 105 (Full)",
+    "text": "Her daughter, Sarah Corliss (POP-00595), twenty-five, had moved out to Temescal (HH-0105-F013)."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00617",
+  "name": "Eleanor Rivera",
+  "tier": "3",
+  "status": "Active",
+  "row": {
+   "RoleType": "BART Station Manager",
+   "Neighborhood": "West Oakland",
+   "OrginCity": "",
+   "BirthYear": "1996",
+   "ageAt2042": 46,
+   "Gender": "female",
+   "MaritalStatus": "married",
+   "spouseName": null,
+   "NumChildren": "1",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "BART Oakland Division",
+   "CareerStage": "senior",
+   "CitizenBio": null
+  },
+  "canon": [
+   {
+    "cycle": null,
+    "source": null,
+    "title": "",
+    "text": "[TYPE: edition | C97] Eleanor Rivera (BART Station Manager, West Oakland) appeared in Edition 97 in 1 section(s): Edition."
+   },
+   {
+    "cycle": "107",
+    "source": "saturday-sweep",
+    "title": "civic_c107_trevor-shimizu_packet-v2_deepseek-deepseek-chat",
+    "text": "Inside the station, Eleanor Rivera watches it all unfold from her post near the fare gates."
+   },
+   {
+    "cycle": null,
+    "source": null,
+    "title": "",
+    "text": "[TYPE: edition | C97] Edition 97 returning citizen: Eleanor Rivera (POP-00617, 45, West Oakland, BART station manager) — L2 on a safer West Oakland + the apprenticeship bill"
+   },
+   {
+    "cycle": "116",
+    "source": "saturday-sweep",
+    "title": "civic_c116_trevor-shimizu_packet-v2_anthropic-claude-sonnet-5-5",
+    "text": "Eleanor Rivera, the BART station manager at 12th St Oakland City Center, works from the booth beside the fare gates."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00706",
+  "name": "Rosa Ochoa",
+  "tier": "3",
+  "status": "Active",
+  "row": {
+   "RoleType": "Library Worker",
+   "Neighborhood": "Laurel",
+   "OrginCity": "",
+   "BirthYear": "1985",
+   "ageAt2042": 57,
+   "Gender": "female",
+   "MaritalStatus": "divorced",
+   "spouseName": null,
+   "NumChildren": "1",
+   "childrenNames": [
+    "Tomas Ochoa"
+   ],
+   "parentNames": [],
+   "employer": "Oakland Public Library System",
+   "CareerStage": "senior",
+   "CitizenBio": null
+  },
+  "canon": [
+   {
+    "cycle": "116",
+    "source": "saturday-sweep",
+    "title": "culture_c116_tamsin-pruitt_packet-v2_anthropic-claude-sonnet-5-5-0022",
+    "text": "Whatever Grand Lake knew of Marquee before, this page is where the new owner first appears. **Rosa Ochoa**, a library worker in Laurel, checked her front door lock three times this cycle, after everyone else in the house was asleep."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00745",
+  "name": "Sonia Parikh",
+  "tier": "3",
+  "status": "Active",
+  "row": {
+   "RoleType": "Podcast Host / Software Engineer",
+   "Neighborhood": "Fruitvale",
+   "OrginCity": "San Jose",
+   "BirthYear": "2013",
+   "ageAt2042": 29,
+   "Gender": "female",
+   "MaritalStatus": "single",
+   "spouseName": null,
+   "NumChildren": "0",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "SELF_EMPLOYED",
+   "CareerStage": "early-career",
+   "CitizenBio": null
+  },
+  "canon": [
+   {
+    "cycle": 84,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Supplemental 84 (Part 2)",
+    "text": "— Sonia Parikh, 28, Temescal, Software Engineer (NEW) — Anthropic Oakland employee, moved from San Jose 2039, joined neighborhood association FICTIONAL COMPANY FOUNDERS (NEW CITIZENS): — Priya Chandrasekaran, Ridgeline Ventures founder, Lake Merritt (NEW — needs POP-ID) — Daniel Yoon, Gridiron Analytics co-founder, Temescal (NEW — needs POP-ID) — Christine Nakamura, Gridiron Analytics co-founder, Temescal (NEW — needs POP-ID) — Marcus Tan, Oakmesh Systems founder, West Oakland (NEW — needs POP-I"
+   },
+   {
+    "cycle": 84,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Supplemental 84 (Part 1)",
+    "text": "SONIA PARIKH, 28, TEMESCAL — SOFTWARE ENGINEER Sonia Parikh moved to Oakland from San Jose in 2039 specifically for a job at Anthropic's Oakland office."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00772",
+  "name": "Beverly Hayes",
+  "tier": "3",
+  "status": "Active",
+  "row": {
+   "RoleType": "Community Director, West Oakland Community Center",
+   "Neighborhood": "West Oakland",
+   "OrginCity": "Oakland",
+   "BirthYear": "1983",
+   "ageAt2042": 59,
+   "Gender": "female",
+   "MaritalStatus": "single",
+   "spouseName": null,
+   "NumChildren": "0",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "West Oakland Community Center",
+   "CareerStage": "mid-career",
+   "CitizenBio": null
+  },
+  "canon": [
+   {
+    "cycle": null,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 90 (Part 1)",
+    "text": "Beverly Hayes received an $18,500 disbursement from the West Oakland Emergency Stabilization Fund in October 2041."
+   },
+   {
+    "cycle": null,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 86 (Part 1)",
+    "text": "Beverly Hayes is a 58-year-old home health aide from West Oakland who qualified for $18,500 in relocation assistance from the West Oakland Stabilization Fund."
+   },
+   {
+    "cycle": null,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 87 (Part 1)",
+    "text": "Beverly Hayes received $18,500 in relocation assistance from the West Oakland Emergency Stabilization Fund."
+   },
+   {
+    "cycle": null,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 86 (Part 2)",
+    "text": "Beverly Hayes is a 58-year-old home health aide from West Oakland who was approved for $18,500 in relocation assistance."
+   },
+   {
+    "cycle": null,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 90 (Part 2)",
+    "text": "Beverly Hayes is a 58-year-old home health aide from West Oakland who received an $18,500 Stabilization Fund check in October 2041 after an eight-month wait."
+   },
+   {
+    "cycle": null,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 86 (Part 3)",
+    "text": "Beverly Hayes is a 58-year-old home health aide from West Oakland with a $38,000 income who has been approved for $18,500 from the West Oakland Stabilization Fund."
+   },
+   {
+    "cycle": 86,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 86 (Part 1)",
+    "text": "Marcus Webb, the program director for the West Oakland Stabilization Fund, drafted Beverly Hayes's determination letter the same week his office completed its first review of 18 applications."
+   },
+   {
+    "cycle": null,
+    "source": null,
+    "title": "",
+    "text": "[TYPE: edition | C94] Beverly Hayes (Community Director, West Oakland Community Center) appeared in Edition 94 in 1 section(s): Edition."
+   },
+   {
+    "cycle": 90,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 90 (Part 1)",
+    "text": "Beverly Hayes, a 58‑year‑old home health aide from West Oakland, will receive an $18,500 check for the fund in the upcoming week."
+   },
+   {
+    "cycle": null,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 90 (Full)",
+    "text": "Beverly Hayes, a 58-year-old home health aide from West Oakland, received an $18,500 Stabilization Fund check in October 2041 after an eight-month wait."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00791",
+  "name": "Elena Soria Dominguez",
+  "tier": "3",
+  "status": "Active",
+  "row": {
+   "RoleType": "Transit Hub Planning Lead",
+   "Neighborhood": "Fruitvale",
+   "OrginCity": "Oakland",
+   "BirthYear": "1999",
+   "ageAt2042": 43,
+   "Gender": "female",
+   "MaritalStatus": "married",
+   "spouseName": null,
+   "NumChildren": "1",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "Fruitvale Transit Hub Authority",
+   "CareerStage": "mid-career",
+   "CitizenBio": null
+  },
+  "canon": [
+   {
+    "cycle": null,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 86 (Part 1)",
+    "text": "Elena Soria Dominguez grew up near the Fruitvale station."
+   },
+   {
+    "cycle": null,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 86 (Part 3)",
+    "text": "Elena Soria Dominguez is the Planning Lead for the Fruitvale planning portfolio and grew up near the Fruitvale BART station."
+   },
+   {
+    "cycle": null,
+    "source": null,
+    "title": "",
+    "text": "[TYPE: civic-statement | C100] Elena Soria Dominguez (transit_hub) C100 statement on 34 CBA slots — handoff to D3/D5 workforce offices with Mayor deadline and Laila Cortez as budget owner: \"Laila Cortez is the INIT-007 disbursement budget owner as of this cycle."
+   },
+   {
+    "cycle": null,
+    "source": null,
+    "title": "",
+    "text": "[TYPE: civic-statement | C98] Elena Soria Dominguez (transit_hub) C98 statement on Phase II execution status — CBA as apprenticeship pipeline mechanism: \"Delgado's vote connected this project to every Fruitvale kid who wants a career in the trades."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00792",
+  "name": "Bobby Chen-Ramirez",
+  "tier": "3",
+  "status": "Active",
+  "row": {
+   "RoleType": "Health Center Project Director",
+   "Neighborhood": "Jack London",
+   "OrginCity": "Oakland",
+   "BirthYear": "1989",
+   "ageAt2042": 53,
+   "Gender": "male",
+   "MaritalStatus": "married",
+   "spouseName": null,
+   "NumChildren": "2",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "Temescal Community Health Center",
+   "CareerStage": "mid-career",
+   "CitizenBio": null
+  },
+  "canon": [
+   {
+    "cycle": null,
+    "source": null,
+    "title": "",
+    "text": "Bobby Chen-Ramirez (Director, Temescal Community Health Center project) appeared in Edition 92 in 1 section(s): FRONT PAGE."
+   },
+   {
+    "cycle": 102,
+    "source": null,
+    "title": "",
+    "text": "[TYPE: edition | C102] Bobby Chen-Ramirez (Project Director, Temescal Community Health Center) appeared in Edition 102 in 1 section(s): Edition."
+   },
+   {
+    "cycle": null,
+    "source": null,
+    "title": "",
+    "text": "[TYPE: edition | C93] Edition 93 returning citizen: Bobby Chen-Ramirez — Health Center Project Director"
+   },
+   {
+    "cycle": null,
+    "source": "drive-archive",
+    "title": "mara_directive_c99",
+    "text": "## Bobby Chen-Ramirez — Temescal Health Center Project Director ⚑ ESCALATION ---"
+   },
+   {
+    "cycle": null,
+    "source": null,
+    "title": "",
+    "text": "[TYPE: edition | C95] Edition 95 returning citizen: Bobby Chen-Ramirez — Health Center Project Director, HCAI submission (C2)"
+   },
+   {
+    "cycle": "113",
+    "source": "saturday-sweep",
+    "title": "business_c113_business-desk_packet-v2_anthropic-claude-opus-5-5",
+    "text": "Bobby Chen-Ramirez is the project director."
+   },
+   {
+    "cycle": null,
+    "source": "drive-archive",
+    "title": "mara_directive_c99",
+    "text": "## Bobby Chen-Ramirez — Temescal Health Center Project Director ⚑ ESCALATION - **Agent:** `civic-project-health-center` - **Address:** Name the groundbreaking-authorization target cycle — this ask has now gone unanswered two consecutive cycles since the parcel closed, the HCAI review is running, and Temescal's milestone-by-milestone trust in this project is running out of milestones to track."
+   },
+   {
+    "cycle": null,
+    "source": "drive-archive",
+    "title": "mara_directive_c99",
+    "text": "## Bobby Chen-Ramirez — Temescal Health Center Project Director ⚑ ESCALATION - **Acceptance:** Groundbreaking-authorization target cycle named; HCAI window sequencing stated; the critical-path item between now and the authorization request identified or confirmed clear. - **Silence consequence:** The fifth consecutive cycle passes without a forward marker."
+   },
+   {
+    "cycle": null,
+    "source": "drive-archive",
+    "title": "mara_directive_c99",
+    "text": "## Bobby Chen-Ramirez — Temescal Health Center Project Director ⚑ ESCALATION - **Why:** Four straight deadlines held."
+   },
+   {
+    "cycle": "107",
+    "source": "saturday-sweep",
+    "title": "business_c107_business-desk_packet-v2_deepseek-deepseek-chat",
+    "text": "Director Bobby Chen-Ramirez moves between departments where staff process patient intake forms, their workflow uninterrupted by the numbers games playing out up the street."
+   },
+   {
+    "cycle": "107",
+    "source": "saturday-sweep",
+    "title": "business_c107_business-desk_packet-v2_deepseek-deepseek-chat",
+    "text": "When Gridiron's analysts leave their spreadsheets for coffee breaks, when health center staff nod to familiar faces on the sidewalk—these are the moments that reveal how economic activity becomes neighborhood texture, one exchange at a time. ## INTAKE NAMES: Ariana Reyes | quoted-source NAMES: Dawson Nguyen | mentioned NAMES: Vanessa Treary | quoted-source NAMES: Bobby Chen-Ramirez | subject STORYLINE: temescal-ariana-reyes-story-signal | opened HOOD: Temescal CLAIM: Working at Gridiron Analytic"
+   },
+   {
+    "cycle": "112",
+    "source": "saturday-sweep",
+    "title": "culture_c112_ines-sorensen_packet-v2_x-ai-grok-4-3-1615",
+    "text": "Bobby Chen-Ramirez, Health Center Project Director in Jack London, on what the changes mean for the health center project."
+   }
+  ]
+ },
+ {
+  "popid": "POP-01047",
+  "name": "Maria Conteras",
+  "tier": "3",
+  "status": "Active",
+  "row": {
+   "RoleType": "High School Teacher",
+   "Neighborhood": "East Oakland",
+   "OrginCity": "Oakland",
+   "BirthYear": "2003",
+   "ageAt2042": 39,
+   "Gender": "female",
+   "MaritalStatus": "single",
+   "spouseName": null,
+   "NumChildren": "",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "Oakland City Schools",
+   "CareerStage": "entry-level",
+   "CitizenBio": "East Oakland high-school teacher. Entered canon via the C100 Cycle Pulse, quoted on what she wants her students to hold onto."
+  },
+  "canon": [
+   {
+    "cycle": null,
+    "source": null,
+    "title": "",
+    "text": "[TYPE: edition | C100] Edition 100 returning citizen: Maria Conteras — citizen, East Oakland high-school teacher (POP-pending)"
+   },
+   {
+    "cycle": null,
+    "source": null,
+    "title": "",
+    "text": "[TYPE: edition | C100] Edition 100 returning citizen: Maria Conteras (NEW, 41, East Oakland, high-school teacher) — L3 (the next hundred cycles)"
+   },
+   {
+    "cycle": 100,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 100 (Full)",
+    "text": "### Built for Children We Don't Know Yet Arnie Carter (POP-00310) — Fruitvale, 70, retired immigrant legal-aid worker; L2 (a life that stayed put) - Maria Conteras (NEW, 41, East Oakland, high-school teacher) — L3 (the next hundred cycles) (NEW CANON THIS CYCLE) - Maya Cordova — citizen, Downtown job-training workshop coordinator at Telegraph Presbyterian (POP-pending) - Maria Conteras — citizen, East Oakland high-school teacher (POP-pending) - Calderon-Nishi — Health Center general contractor, "
+   }
+  ]
+ },
+ {
+  "popid": "POP-01048",
+  "name": "Maya Cordova",
+  "tier": "3",
+  "status": "Active",
+  "row": {
+   "RoleType": "Job-Training Workshop Coordinator",
+   "Neighborhood": "Downtown",
+   "OrginCity": "Oakland",
+   "BirthYear": "2005",
+   "ageAt2042": 37,
+   "Gender": "female",
+   "MaritalStatus": "single",
+   "spouseName": null,
+   "NumChildren": "",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "Telegraph Presbyterian Fellowship",
+   "CareerStage": "entry-level",
+   "CitizenBio": "Runs the job-training workshop at Telegraph Presbyterian Fellowship downtown. Entered canon via C100-C101 Cycle Pulse coverage."
+  },
+  "canon": [
+   {
+    "cycle": 100,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 100 (Full)",
+    "text": "Maya Cordova, who runs the job-training workshop, was moving them one at a time into the fellowship hall, setting them in a half-circle under the tall windows that face downtown."
+   },
+   {
+    "cycle": 100,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 100 (Full)",
+    "text": "### Built for Children We Don't Know Yet Arnie Carter (POP-00310) — Fruitvale, 70, retired immigrant legal-aid worker; L2 (a life that stayed put) - Maria Conteras (NEW, 41, East Oakland, high-school teacher) — L3 (the next hundred cycles) (NEW CANON THIS CYCLE) - Maya Cordova — citizen, Downtown job-training workshop coordinator at Telegraph Presbyterian (POP-pending) - Maria Conteras — citizen, East Oakland high-school teacher (POP-pending) - Calderon-Nishi — Health Center general contractor, "
+   },
+   {
+    "cycle": 101,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 101 (Part 1)",
+    "text": "### Two Doors Open: Faith Communities Answer a Hard Cycle By Maria Keen | Bay Tribune Culture --- Two people from Maya Cordova's job-training workshop came back to Telegraph Presbyterian this cycle."
+   }
+  ]
+ },
+ {
+  "popid": "POP-01051",
+  "name": "Thomas Reeves",
+  "tier": "3",
+  "status": "Active",
+  "row": {
+   "RoleType": "Construction Foreman",
+   "Neighborhood": "Fruitvale",
+   "OrginCity": "Oakland",
+   "BirthYear": "1999",
+   "ageAt2042": 43,
+   "Gender": "male",
+   "MaritalStatus": "single",
+   "spouseName": null,
+   "NumChildren": "",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "UNTRACKED",
+   "CareerStage": "entry-level",
+   "CitizenBio": "General foreman, 42, who managed phase work on Fruitvale infrastructure. Entered canon via C96 Cycle Pulse coverage."
+  },
+  "canon": [
+   {
+    "cycle": 96,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 96 (Full)",
+    "text": "\"We're looking at who can deliver on the commitment to local hiring while meeting the infrastructure timeline,\" said Thomas Reeves, 42, a general foreman who managed Phase I excavation work at the waterfront."
+   }
+  ]
+ },
+ {
+  "popid": "POP-01062",
+  "name": "Marisol Rivera",
+  "tier": "3",
+  "status": "Active",
+  "row": {
+   "RoleType": "Community Advocate",
+   "Neighborhood": "Rockridge",
+   "OrginCity": "",
+   "BirthYear": "1990",
+   "ageAt2042": 52,
+   "Gender": "",
+   "MaritalStatus": "single",
+   "spouseName": null,
+   "NumChildren": "0",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "West Oakland Stabilization Fund",
+   "CareerStage": "entry-level",
+   "CitizenBio": null
+  },
+  "canon": [
+   {
+    "cycle": "113",
+    "source": "saturday-sweep",
+    "title": "culture_c113_sharon-okafor_packet-v2_openai-gpt-5-6-luna",
+    "text": "The harder account is still needed from the people who live with that gap: how does Marisol Rivera’s fading visibility affect the way her community understands, recalls or continues her advocacy?"
+   }
+  ]
+ },
+ {
+  "popid": "POP-01063",
+  "name": "Alma Vasquez",
+  "tier": "3",
+  "status": "Active",
+  "row": {
+   "RoleType": "sculptor",
+   "Neighborhood": "Laurel",
+   "OrginCity": "",
+   "BirthYear": "1988",
+   "ageAt2042": 54,
+   "Gender": "",
+   "MaritalStatus": "single",
+   "spouseName": null,
+   "NumChildren": "0",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "SELF_EMPLOYED",
+   "CareerStage": "entry-level",
+   "CitizenBio": null
+  },
+  "canon": [
+   {
+    "cycle": 80,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 80 (Part 1)",
+    "text": "Sculptor Alma Vasquez has a new piece installed in KONO -- I saw it from the sidewalk, visible through a storefront window, a welded steel figure about four feet tall with its arms raised."
+   }
+  ]
+ },
+ {
+  "popid": "POP-01067",
+  "name": "Sienna Vale",
+  "tier": "3",
+  "status": "Active",
+  "row": {
+   "RoleType": "influencer",
+   "Neighborhood": "Laurel",
+   "OrginCity": "",
+   "BirthYear": "1989",
+   "ageAt2042": 53,
+   "Gender": "",
+   "MaritalStatus": "single",
+   "spouseName": null,
+   "NumChildren": "0",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "Pacific Standard Architecture",
+   "CareerStage": "entry-level",
+   "CitizenBio": null
+  },
+  "canon": [
+   {
+    "cycle": 86,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Supplemental 86 (Part 2)",
+    "text": "Sienna Vale is a 28-year-old influencer from Laurel with 40,000 followers."
+   },
+   {
+    "cycle": 86,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 86 (Part 1)",
+    "text": "-- Sienna Vale's first canon appearance: 28, Laurel, influencer, 40K followers, food/neighborhoods/nightlife content -- Dr."
+   },
+   {
+    "cycle": 86,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 86 (Part 1)",
+    "text": "-- Midnight Bistro established as post-shift destination for healthcare workers and service industry — fills suddenly around midnight, jazz on the speaker, chalkboard menu -- Jack London Square Markets Saturday morning routine: stone fruit, tamales, dumplings, smoked fish, hot sauce, sourdough, coffee, griddle cart -- Ray Muñoz: 54, Jack London, longshoreman at Port of Oakland, veteran Saturday market regular -- Baylight construction crews established as regular customer base at Jack London rest"
+   },
+   {
+    "cycle": 86,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 86 (Part 1)",
+    "text": "At the bar, I found Sienna Vale, 28, an influencer from Laurel, sitting with a cocktail and a small plate of something I couldn't identify from my angle."
+   }
+  ]
+ },
+ {
+  "popid": "POP-01079",
+  "name": "Dillon Brooks",
+  "tier": "3",
+  "status": "Active",
+  "row": {
+   "RoleType": "SF / The Oaks",
+   "Neighborhood": "West Oakland",
+   "OrginCity": "",
+   "BirthYear": "2013",
+   "ageAt2042": 29,
+   "Gender": "male",
+   "MaritalStatus": "married",
+   "spouseName": null,
+   "NumChildren": "0",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "Oakland Oaks",
+   "CareerStage": "mid-career",
+   "CitizenBio": "Newly added wing for the Oakland Oaks. Outspoken veteran presence; answered Draymond Green publicly during the C104 preseason while the front office took the high road."
+  },
+  "canon": [
+   {
+    "cycle": 99,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 99 (Full)",
+    "text": "## OAKLAND OAKS INAUGURAL OFFSEASON: THE VILLAIN BLUEPRINT - Dillon Brooks — Forward, Oakland Oaks ############################################################ CITIZEN USAGE LOG ############################################################ [SECTION] OAKLAND OAKS INAUGURAL OFFSEASON: THE VILLAIN BLUEPRINT - Mike Paulson (POP-00527) - mentioned as architect of the defense and trades - Wilson Shepard (POP-01022) - mentioned as head coach implementing the 99-hustle system - Adash Stanley (POP-01023) "
+   },
+   {
+    "cycle": 99,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 99 (Full)",
+    "text": "## OAKLAND OAKS INAUGURAL OFFSEASON: THE VILLAIN BLUEPRINT The dogs are loose in Oakland. *** ############################################################ NAMES INDEX ############################################################ - POP-00527 | Mike Paulson | General Manager, Oakland A's & Oaks - POP-01022 | Wilson Shepard | Head Coach, Oakland Oaks - POP-01023 | Adash Stanley | Point Guard, Oakland Oaks - AJ Dybantsa — Forward, Oakland Oaks - Dame Sarr — Guard, Oakland Oaks - Coen Carr — Forward, "
+   },
+   {
+    "cycle": 99,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Supplemental 99 (Full)",
+    "text": "This entire roster—from the defensive torture chamber off the bench featuring Jose Alvarado and Dillon Brooks, to the scoring brilliance of Dybantsa—is designed to overwhelm."
+   }
+  ]
+ },
+ {
+  "popid": "POP-01093",
+  "name": "Marguerite Salcedo",
+  "tier": "3",
+  "status": "Active",
+  "row": {
+   "RoleType": "Managing Partner, Anchor Build",
+   "Neighborhood": "Piedmont Ave",
+   "OrginCity": "",
+   "BirthYear": "1988",
+   "ageAt2042": 54,
+   "Gender": "female",
+   "MaritalStatus": "married",
+   "spouseName": null,
+   "NumChildren": "1",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "Anchor Build",
+   "CareerStage": "mid-career",
+   "CitizenBio": "Structural engineer who runs Anchor Build's Bay Area practice from Jack London. Known for delivering waterfront work on schedule and for not suffering change orders."
+  },
+  "canon": [
+   {
+    "cycle": "116",
+    "source": "saturday-sweep",
+    "title": "culture_c116_ines-sorensen_packet-v2_anthropic-claude-sonnet-5-5-0021",
+    "text": "Marguerite Salcedo is managing partner at Anchor Build and lives on Piedmont Ave."
+   }
+  ]
+ },
+ {
+  "popid": "POP-01095",
+  "name": "Helena Voss-Adeyemi",
+  "tier": "3",
+  "status": "Active",
+  "row": {
+   "RoleType": "Managing Partner, Northgate Construction",
+   "Neighborhood": "Rockridge",
+   "OrginCity": "",
+   "BirthYear": "1993",
+   "ageAt2042": 49,
+   "Gender": "female",
+   "MaritalStatus": "married",
+   "spouseName": null,
+   "NumChildren": "2",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "Northgate Construction",
+   "CareerStage": "mid-career",
+   "CitizenBio": "Took over Northgate's Oakland division at 44, the youngest managing partner the firm has named. Bids hard, builds clean, and keeps the West Oakland yard humming."
+  },
+  "canon": [
+   {
+    "cycle": "114",
+    "source": "saturday-sweep",
+    "title": "business_c114_business-desk_packet-v2_anthropic-claude-opus-5-5",
+    "text": "Helena Voss-Adeyemi is the managing partner of Northgate Construction."
+   },
+   {
+    "cycle": 114,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 114 (Frame)",
+    "text": "Helena Voss-Adeyemi crosses us from the other side of the same growth."
+   },
+   {
+    "cycle": "114",
+    "source": "saturday-sweep",
+    "title": "business_c114_business-desk_packet-v2_anthropic-claude-opus-5-5",
+    "text": "Northgate Construction, run by managing partner Helena Voss-Adeyemi, is listed at 95 employees, 8.8 percent growth and $78.8 million in revenue, up $133,000."
+   }
+  ]
+ },
+ {
+  "popid": "POP-01107",
+  "name": "Daniel Yoon",
+  "tier": "3",
+  "status": "Active",
+  "row": {
+   "RoleType": "Co-Founder, Gridiron Analytics",
+   "Neighborhood": "West Oakland",
+   "OrginCity": "",
+   "BirthYear": "2006",
+   "ageAt2042": 36,
+   "Gender": "male",
+   "MaritalStatus": "married",
+   "spouseName": null,
+   "NumChildren": "1",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "Gridiron Analytics",
+   "CareerStage": "mid-career",
+   "CitizenBio": null
+  },
+  "canon": [
+   {
+    "cycle": 84,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Supplemental 84 (Part 2)",
+    "text": "Daniel Yoon co‑founded Gridiron Analytics."
+   },
+   {
+    "cycle": 84,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Supplemental 84 (Part 1)",
+    "text": "Gridiron Analytics, founded 2038 by Daniel Yoon and Christine Nakamura, has eleven employees and provides sports analytics consulting to three MLB organizations, including the Oakland Athletics."
+   },
+   {
+    "cycle": 84,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Supplemental 84 (Part 1)",
+    "text": "Founded in 2038 by two former Stanford statistics PhDs — Daniel Yoon and Christine Nakamura — who built predictive models for player development and in-game strategy."
+   }
+  ]
+ },
+ {
+  "popid": "POP-01109",
+  "name": "Marcus Tan",
+  "tier": "3",
+  "status": "Active",
+  "row": {
+   "RoleType": "Founder, Oakmesh Systems",
+   "Neighborhood": "Fruitvale",
+   "OrginCity": "",
+   "BirthYear": "1994",
+   "ageAt2042": 48,
+   "Gender": "male",
+   "MaritalStatus": "divorced",
+   "spouseName": null,
+   "NumChildren": "0",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "Oakmesh Systems",
+   "CareerStage": "senior",
+   "CitizenBio": null
+  },
+  "canon": [
+   {
+    "cycle": 84,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Supplemental 84 (Part 2)",
+    "text": "Marcus Tan founded Oakmesh Systems."
+   },
+   {
+    "cycle": 84,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Supplemental 84 (Part 1)",
+    "text": "Oakmesh Systems, founded 2037 by former Caltrans engineer Marcus Tan, employs thirty-five staff; its sensor mesh covers twelve square miles of Oakland and is currently evaluated by the Baylight Authority for smart infrastructure integration."
+   }
+  ]
+ },
+ {
+  "popid": "POP-01111",
+  "name": "Jasmine Torres",
+  "tier": "3",
+  "status": "Active",
+  "row": {
+   "RoleType": "Founder, Tenth Street Digital",
+   "Neighborhood": "KONO",
+   "OrginCity": "",
+   "BirthYear": "2010",
+   "ageAt2042": 32,
+   "Gender": "female",
+   "MaritalStatus": "married",
+   "spouseName": null,
+   "NumChildren": "0",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "Tenth Street Digital",
+   "CareerStage": "mid-career",
+   "CitizenBio": null
+  },
+  "canon": [
+   {
+    "cycle": 84,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Supplemental 84 (Part 2)",
+    "text": "Jasmine Torres founded Tenth Street Digital."
+   },
+   {
+    "cycle": "115",
+    "source": "saturday-sweep",
+    "title": "culture_c115_tamsin-pruitt_packet-v2_anthropic-claude-sonnet-5-5-0023",
+    "text": "Jasmine Torres moved from Chinatown to KONO in cycle 115."
+   },
+   {
+    "cycle": 84,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Supplemental 84 (Part 1)",
+    "text": "Tenth Street Digital, founded 2040 by Jasmine Torres, employs five staff; the startup builds open‑source civic tools and holds a $180,000‑per‑year municipal consulting contract with the City of Oakland."
+   },
+   {
+    "cycle": "117",
+    "source": "saturday-sweep",
+    "title": "culture_c117_ines-sorensen_packet-v2_anthropic-claude-sonnet-5-5-1715",
+    "text": "\"I hope he stays\" can mean more than one thing, and I think he meant it as more than one. --- **Jasmine Torres** founded Tenth Street Digital in KONO."
+   },
+   {
+    "cycle": 84,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Supplemental 84 (Part 2)",
+    "text": "— Jasmine Torres (28, Tenth Street Digital) — Fruitvale native, self-taught developer, fixed the city's permitting bottleneck."
+   },
+   {
+    "cycle": null,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 88 (Part 1)",
+    "text": "Jasmine Torres, 28, grew up in Fruitvale and learned to code during a late-night conversation with a stranger at a coffee shop who worked in tech."
+   },
+   {
+    "cycle": "115",
+    "source": "saturday-sweep",
+    "title": "culture_c115_tamsin-pruitt_packet-v2_anthropic-claude-sonnet-5-5-0023",
+    "text": "In C114 Jorden felt a lift after the win. **Jasmine Torres** moved from Chinatown to KONO, for a better fit in the ledger's words."
+   }
+  ]
+ },
+ {
+  "popid": "POP-01239",
+  "name": "Giancarlo Hernandez",
+  "tier": "3",
+  "status": "Active",
+  "row": {
+   "RoleType": "Third Baseman, Oakland A's",
+   "Neighborhood": "West Oakland",
+   "OrginCity": "Dominican Republic",
+   "BirthYear": "2019",
+   "ageAt2042": 23,
+   "Gender": "male",
+   "MaritalStatus": "single",
+   "spouseName": null,
+   "NumChildren": "0",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "Oakland Athletics",
+   "CareerStage": "early-career",
+   "CitizenBio": "Came up in the Philadelphia Phillies system as a first round pick and was traded to Oakland in C116. A glove-first third baseman, new to the city."
+  },
+  "canon": [
+   {
+    "cycle": "116",
+    "source": "saturday-sweep",
+    "title": "sports_c116_p-slayer_packet-v2_x-ai-grok-4-3",
+    "text": "Some folks are still reeling from Mark Aitken leaving for Colorado, and now with Giancarlo Hernandez coming in, people are wondering what that means for Kevin Clark's chances."
+   }
+  ]
+ }
+]

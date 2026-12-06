@@ -141,3 +141,9 @@ One caveat: if one of them later gets `UNTRACKED` or `SELF_EMPLOYED`, `applyUntr
 - `/tmp/claude-0/-root-GodWorld/9e512763-9b26-4092-bbb9-ff5ec1d91874/scratchpad/ep_live.json` (a copy of the live catalog)
 
 All are read-only against live; no hook blocked anything.
+
+## Builder rulings (2026-12-06)
+
+- BART marks: "Approve the seven" (composure up ×1, warmth up ×1, drive up ×5 as drafted). Lunchbox line: "Add 'and set it aside for its owner'" → warmth up. Not yet written to the content tab; the staffing governor not yet armed.
+- Pay bands for the three unplaced titles: answered "Keep in mind it's 2042" — NOT an approval. The proposed bands are the catalog's own rows; whether the catalog's figures fit 2042 is his point and is open. Nothing changed.
+- The eleven field-priced arrival titles: "Yes, propose all eleven" — not yet drafted.

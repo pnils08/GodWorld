@@ -168,3 +168,11 @@ The agent's group lists 12 titles (it said 11). Calibration found: the catalog s
 | Transit operator | Transit Operator (AC Transit) | 68–105k |
 
 Today these price at their whole field's band (data entry / IT ≈ 150k at entry; nurse, pharmacy tech ≈ 89k; EV, solar, building maintenance ≈ 89k). Future arrivals only; route = catalog rows appended (data file + append-only sync), same as the three.
+
+## Builder rulings, second round (2026-12-06) and what landed
+
+- "Keep in mind it's 2042" → "No full-time job under the minimum": Urban garden worker = the Landscaper band floored at a full-time $22/hr (45,800–70,000, median 54,000); Youth mentor = Youth Counselor (52–85k); QA tester = IT Support Specialist (65–100k).
+- The twelve field-priced titles: "Approve all twelve", as tabled above.
+- LANDED 2026-12-06: 15 rows appended to `data/economic_parameters.json` and to the live Economic_Parameters tab (append-only sync; read-back 330 = 330, 0 drift). Before the append the sync refused on 111 Notes cells that differed (tab text vs a "(working-jobs fill …)" suffix in the JSON; every other field equal) — the JSON took the tab's wording, no tab cell rewritten.
+- Effect: future arrivals with these titles are priced by their exact catalog row; nobody on the ledger is re-priced (the 7 on the three titles keep 60,000 unless their job changes). The intake's canonical-role draw widens by these 15 titles.
+- Owed at the test unlock: two suites pin QA tester / Youth mentor as unplaced at 60,000 with no field (the mint employer-pick suite, the hood-blind doors suite) — they move to a still-unplaced fixture.

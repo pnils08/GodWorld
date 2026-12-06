@@ -7,5 +7,9 @@
     "z-ai/glm-5.3-flash",
     "thinkingmachines/inkling-2-small",
     "minimax/minimax-m3.1-flash"
-  ]
+  ],
+  "own": {
+    "POP-00005": "anthropic/claude-sonnet-5.5"
+  },
+  "_ownNote": "infrastructure.21 Task 12 (builder 2026-12-05: Mags 'Stay in, on her own model'): a citizen named here speaks on their own model whenever they are drawn; their pool pick is the fallback."
 }

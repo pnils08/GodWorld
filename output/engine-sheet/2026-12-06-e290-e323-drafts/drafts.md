@@ -147,3 +147,24 @@ All are read-only against live; no hook blocked anything.
 - BART marks: "Approve the seven" (composure up ×1, warmth up ×1, drive up ×5 as drafted). Lunchbox line: "Add 'and set it aside for its owner'" → warmth up. Not yet written to the content tab; the staffing governor not yet armed.
 - Pay bands for the three unplaced titles: answered "Keep in mind it's 2042" — NOT an approval. The proposed bands are the catalog's own rows; whether the catalog's figures fit 2042 is his point and is open. Nothing changed.
 - The eleven field-priced arrival titles: "Yes, propose all eleven" — not yet drafted.
+
+## The field-priced arrival titles — proposed catalog matches (session draft, 2026-12-06; for the builder)
+
+The agent's group lists 12 titles (it said 11). Calibration found: the catalog states its figures in 2041 dollars (`docs/engine/LEDGER_AUDIT.md` §12: "2026 baseline + ~30% inflation + 15-20% Oakland dynasty-era prosperity premium"; Line Cook note "CA $22/hr minimum by 2041"); the 108 engine.168 working-jobs rows were calibrated to that catalog's own low bands (commit 27f9c6626). The catalog also carries a "2041-Specific" category.
+
+| Pool title | Nearest catalog row | Band |
+|---|---|---|
+| EV mechanic | Auto Mechanic | 62–105k |
+| Solar panel installer | Solar Installer | 72–115k |
+| Fleet dispatcher | Transit Dispatcher | 68–98k |
+| Drone logistics coordinator | Drone Fleet Operator (2041-Specific) | 82–140k |
+| Port automation monitor | Port Worker | 62–105k |
+| Last-mile delivery driver | Delivery driver | 38–66k |
+| Nurse | Registered Nurse | 115–175k |
+| Pharmacy tech | Pharmacy Technician | 55–82k |
+| Data entry specialist | Municipal Court Clerk (clerical) | 62–95k |
+| IT support technician | IT Support Specialist | 65–100k |
+| Building maintenance tech | Maintenance tech | 52–85k |
+| Transit operator | Transit Operator (AC Transit) | 68–105k |
+
+Today these price at their whole field's band (data entry / IT ≈ 150k at entry; nurse, pharmacy tech ≈ 89k; EV, solar, building maintenance ≈ 89k). Future arrivals only; route = catalog rows appended (data file + append-only sync), same as the three.

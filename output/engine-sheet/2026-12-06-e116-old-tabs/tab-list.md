@@ -103,3 +103,17 @@ Sonnet agent, read-only, 2026-12-06. NOT yet re-read at the line by the session;
   - Citizen_Usage_Intake: 912 rows used of 1,013.
 
   Trimming blank rows on live tabs frees cells without removing any tab. This is a separate option from deleting.
+
+## Session re-check (2026-12-06, after the builder: "I don't believe you that nothing reads some of these") — the agent's list was wrong in places
+
+Searched the whole repo (all dirs incl. `maintenance/`, `riley/`, `.claude/agents`, crontab; copies, snapshots and old editions excluded) and scanned every live formula (142 formulas, 0 named ranges) for each name.
+
+- **Dashboard is NOT empty**: 35 live formulas reading World_Population (58 refs), Sports_Feed (18), Relationship_Bonds (11), Initiative_Tracker (6), Chicago_Feed (6). A human-facing view; the menu's Create/Refresh rebuilds it. Keep.
+- **Chicago_Feed** is read by those 6 Dashboard formulas, plus two hand scripts (`checkCycle81Data.js`, `auditSheetHeaders.js`).
+- **Story_Seed_Deck_Archive** has a writer: `maintenance/archiveStorySeeds.js` (hand tool, moves old rows out of the live Story_Seed_Deck; re-creates the tab if missing).
+- **Media_Briefing** holds 31 formulas of its own; writer off since S328; no reader.
+- **Arc_Ledger, NBA_Game_Intake, MLB_Game_Intake, Sports_Calendar**: named in the Apps Script menu export list (`cycleExportAutomation.js:57`, skips a missing tab); Arc_Ledger also in two hand column scripts.
+- **Chicago_Sports_Feed**: hand scripts `canon_check.js:57`, `post-cycle-review.js:120` (neither on cron or in a skill; the second throws on a missing tab); `sportsSubstrate.js` reads only a dumped copy, soft.
+- **Press_Drafts**: only comments in live code; the `riley/*.gs` readers are excluded from the Apps Script push (`.claspignore` riley/**).
+- Nothing at all: **Relationship_Bond_Archive**, **Story_Seed_Deck_v3_legacy** (one rename step that cannot fire on the v4.2 deck), **Event_Wiring_Ledger** (one printed string).
+- Not visible from here: what the builder opens by hand, Apps Script triggers set in the sheet UI, and any other workbook pulling FROM this one.

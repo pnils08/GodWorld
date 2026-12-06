@@ -1,0 +1,66 @@
+# engine.354 — what the job tag (EconomicProfileKey, column AR) is, and what the 331 measure
+
+2026-12-06, engine-sheet S815, read-only (no sheet write, no test, no model call). Measured by an Opus agent on the builder's word to close open work; its two load-bearing claims re-read at the line by the session (`educationCareerEngine.js:1179` settlement skips a tagged row; `generationalWealthEngine.js:1031` reads the tag's words only when RoleType is blank).
+
+**Sources.** Live reads 2026-12-06: Simulation_Ledger (1,084 rows), Economic_Parameters (315), LifeHistory_Log (29,832). The 32 committed copies of `output/simulation_ledger_snapshot.jsonl` (2026-08-12 → 11-26). The 11-20 before-copies (`2912d6ae4:output/engine-sheet/2026-11-20-e354/keys-before.json`, `7cf5f1494:.../civic-keylist-before.json`). The C75 ledger export (2026-01-19). The March map and catalog (`b4a8b9c6b:data/role_mapping.json`, `:data/economic_parameters.json`).
+
+## 1. What the tag is
+
+**Key space.** Economic_Parameters: 315 job rows, the engine's only catalog (`utilities/citizenDerivation.js:30-71`). `data/role_mapping.json`: 297 entries mapping a job to its nearest catalog row or `SPORTS_OVERRIDE` (Node scripts only). `catalogRoleKey_` (`phase05-citizens/educationCareerEngine.js:928-939`): a trainee title gives its profile (:761, :909); else a job that is exactly a tab row gives that row; else `''`.
+
+**Writers — the rules disagree.**
+
+| Writer | What it writes | Where |
+|---|---|---|
+| March seeder (hand-run) | the map's entry for the job; an unmapped job skipped | `scripts/applyEconomicProfiles.js:177` |
+| Adulthood settlement | `catalogRoleKey_(job) \|\| job` | `educationCareerEngine.js:1267` |
+| Field-change hire (stage 62) | keyed row: `catalogRoleKey_(new) \|\| new`; unkeyed stays blank | `runCareerEngine.js:1984`, `:2052` |
+| Intake existing-row door | `catalogRoleKey_(new)` or blank | `processAdvancementIntake.js:1026-1037` |
+| Sports retirement | clears `SPORTS_OVERRIDE` | `applyGameNightMoments.js:335` |
+| One-off hand scripts | civic tags; athlete blanks and re-keys | `applyCitizenBios.js:92-99`, `prepAthleteIntegration.js`, `integrateAthletes.js:281` |
+
+RoleType changes that leave the tag: named-citizen intake edit (`godWorldEngine2.js:1738-1759`), civic seat turnover (`updateCivicApprovalRatings.js:1531-1548`), sports retirement "Former <role>" (`applyGameNightMoments.js:337`).
+
+**Readers.**
+- Tag present or blank (three gates): money-loop fill — an untagged adult with Income 0 gets a job price, a tagged one is skipped (`generationalWealthEngine.js:653`); settlement — a tagged 18-year-old is skipped (`educationCareerEngine.js:1179`); hospital pay cut — tagged rows only (`runCareerEngine.js:1488-1490`).
+- `SPORTS_OVERRIDE` sentinel: `isSportsLayerRow_`, `runCareerEngine.js:348/446/1808/1841`, and nine Node readers.
+- The tag's words: only `generationalWealthEngine.js:1031`, only when RoleType is blank — 0 living rows. Pay is computed from RoleType (`jobReferencePay_`).
+- Stale doc: `docs/SIMULATION_LEDGER.md:277` points at lines that no longer read the tag.
+
+## 2. Live counts (living 1,084: Active 1,044, Retired 40)
+
+| Class | Count | By clock |
+|---|---|---|
+| (a) blank | 292 | ENGINE 275, CIVIC 9, MEDIA 3, GAME 5 |
+| `SPORTS_OVERRIDE` (guardrail) | 57 | GAME 57 |
+| (b) not a tab row | 56 | CIVIC 43, ENGINE 13 |
+| (c) job has its own catalog key; the tag is a different one | 100 | ENGINE 98, MEDIA 2 |
+| (c′) a tab row no rule gives this job | 60 | ENGINE 26, MEDIA 34 |
+| (d) matches the map entry or the catalog key | 520 | — |
+
+(b): 41 hold the job's own text (settlement/hire fallback + the 38 civic cells of 11-20); 15 are off-list words (Casino ×3, Model, Mayor, Deputy Mayor, City Council President, Manager, Retired ×4, Community_Programs, Software / Data Analyst, student).
+
+**The 11-21 "331" re-run today = 331 (ENGINE 283, MEDIA 44, CIVIC 4).** It compares tag text to job title: 256 hold exactly what their writer (the March map) set; 60 are (c′); 15 are off-list words.
+
+Examples of (c) — job / tag now (band) / engine rule's tag (band) / Income: POP-00315 Hair Stylist / Barbershop Owner (52–120k) / Hair Stylist (42–80k) / 82,875 · POP-00543 IT Support Specialist / Software Engineer (General) (155–285k) / IT Support Specialist (65–100k) / 199,525 · POP-00556 Pharmacist / Pharmacy Technician (55–82k) / Pharmacist (135–185k) / 98,000 · POP-00630 Bookkeeper / Accountant / CPA / Bookkeeper / 164,634 · POP-00753 Senior Pastor / Faith Leader / Nonprofit Executive Director / itself / 132,824 · POP-00174, -00181, -00633, -00015, -00490 likewise.
+
+Examples of (c′): POP-00002 Pianist, Philanthropist → Veterinarian · POP-00364 Retired → Corner Store / Bodega Owner · POP-00520 Grocery Store Owner → Electrician · POP-00538 Athlete → Graphic Designer (Freelance) · POP-00554 Deputy Health Officer → Municipal Court Clerk · POP-00589 Writer → Sports Analytics Engineer (Gridiron) · POP-00634 Artist/Muralist → Freight Broker · POP-00748 Software engineer → Parks & Recreation Director · POP-00316 Grade Schooler (born 2037) → Ceramicist / Studio Artist · POP-00008 → Journalist / Reporter (33 of 34 MEDIA rows).
+
+## 3. Does a mismatch change a life?
+
+- Engine-computed pay: identical under the current tag and the rule's tag for all 160 rows in (c) and (c′).
+- Current Income of 93 Active paid (c) rows: 20 inside the tag's band but outside the job's; 55 inside both; 16 above the job's band (mostly a tracked employer's floor). No March Income copy exists to show whether the seeding priced them from the map profile.
+- Tag present vs blank: 3 tagged minors will be skipped at the 18th-birthday settlement — POP-00316 (born 2037), POP-00743 (born 2030, tag `student`), POP-00744 (born 2026). One tagged Active adult at Income 0 (POP-00239) is the owner's draw, which runs after the fill — the tag does not decide it. Hospital cut: 0 of the 160 hospitalized; the 292 untagged can never take it.
+
+## 4. Cause
+
+Shown: (c) 100 rows are two code rules disagreeing, no event — 99 hold the March map's entry; 85 of those jobs joined the catalog 09-07 (`27f9c6626`, engine.168); the 15 pastors' map choice (`8290bfe94`); job and tag unchanged on every snapshot since 08-12. (c′) 60 rows are retitles after tagging — 14 carry the March map's entry for their C75 job; dated retitles that left the tag: POP-00317 (`31c5cc4d6`), POP-00636 (`6494d155f`) on the builder's word; unattributed POP-00127, -00737, -00591/-00592, -00198. Engine instances: civic demotion "Former Deputy Mayor (Econ Dev)" on POP-00036 left the tag; field-change hire left the old tag on POP-00168, -00184 (stage 62 now covers that path).
+
+Not found: the writer of the old unrelated tags (e.g. POP-00199 Nurse aide → Glazier, POP-00200 Bus driver → HVAC Technician; no row shift on the 08-12, 11-19, 11-26 snapshots); the 08-22 MEDIA fills; the 09-20/09-26 tags on 9 rows. Snapshot `f270182a0` (11-21) is a git revert of the snapshot file only; the live sheet holds the 11-20 values.
+
+## 5. Open
+
+- The tag's words decide no one's pay. The 331 is 256 tags their writer intended, 60 that mostly predate any record, 15 off-list words.
+- The tag's lived effects come only from having one or not: 3 children will be passed over at 18; the untagged never take the hospital cut.
+- Code options for future events (not built, no sheet write): one rule for every writer (catalog key, else blank) in the settlement, hire, civic turnover and intake edit; the settlement skip could check the child's own history instead of the tag.
+- Question for the builder: did "331 job tags are wrong" mean the tag's words don't match the job title (true for 331, read by no pay), or that someone is paid or treated wrong because of the tag (today: three children skipped for a first job at 18)?

@@ -85,7 +85,9 @@ function build(cycle, { root, beats, profiles }) {
   }
   const evenings = eveningLines(beats, cycle)
     .sort((a, b) => (EVENING_RANK.indexOf(a.kind) + 1 || 99) - (EVENING_RANK.indexOf(b.kind) + 1 || 99));
-  for (const e of evenings) add(e.popid, 'C' + cycle + ' evening: ' + e.text);
+  // pipeline.131 Cut 1 (G17): a source:prevEvening line is the night before this Cycle (the prior Cycle's evening the
+  // engine carried in, PREV_EVENING_JSON), not a C<N> evening.
+  for (const e of evenings) add(e.popid, 'the night before C' + cycle + ': ' + e.text);
 
   if (!facts.length && !people.length) return K.emptySlice(SEAT, cycle, 'nothing on the evening record this cycle');
   return K.makeSlice(SEAT, cycle, beats, {

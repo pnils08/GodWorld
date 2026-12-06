@@ -1,0 +1,30 @@
+{
+ "popid": "POP-00540",
+ "name": "Jade Orion",
+ "tier": "2",
+ "status": "Active",
+ "row": {
+  "RoleType": "Musician",
+  "Neighborhood": "Lake Merritt",
+  "OrginCity": "",
+  "BirthYear": "2010",
+  "ageAt2042": 32,
+  "Gender": "female",
+  "MaritalStatus": "single",
+  "spouseName": null,
+  "NumChildren": "0",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "SELF_EMPLOYED",
+  "CareerStage": "mid-career",
+  "CitizenBio": null
+ },
+ "canon": [
+  {
+   "cycle": "117",
+   "source": "saturday-sweep",
+   "title": "culture_c117_kai-marston_packet-v2_anthropic-claude-haiku-5-5",
+   "text": "Across the lake, Jade Orion, a musician from Lake Merritt with a viral score of 14 and 18 media mentions, is working the same problem from the other side of the crowd."
+  }
+ ]
+}

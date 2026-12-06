@@ -1,0 +1,38 @@
+{
+ "popid": "POP-00742",
+ "name": "Maya Torres-Dillon",
+ "tier": "2",
+ "status": "Active",
+ "row": {
+  "RoleType": "Bay Conservation Alliance Advisory board, High School Science Teacher",
+  "Neighborhood": "Piedmont Ave",
+  "OrginCity": "Oakland",
+  "BirthYear": "2010",
+  "ageAt2042": 32,
+  "Gender": "female",
+  "MaritalStatus": "married",
+  "spouseName": "Benji Dillon",
+  "NumChildren": "1",
+  "childrenNames": [
+   "Rick Dillon"
+  ],
+  "parentNames": [],
+  "employer": "Oakland City Schools",
+  "CareerStage": "mid-career",
+  "CitizenBio": "Bay Conversation Alliance Advisory board member, High school science teacher with a marine biology background. Married to Benji Dillon (five-time Cy Young). Maintains her own professional identity in education while being married to one of Oakland's most prominent athletes. Lives in Rockridge."
+ },
+ "canon": [
+  {
+   "cycle": 100,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 100 (Full)",
+   "text": "— Son: Rick Dillon Jr. — Married barefoot on father’s beach — Went undrafted, signed out of independent ball after one start (8 shutout innings) — Scout Ray Maldonado found him — Met Vinnie Keane spring training 2025 — “The Calm and the Storm” — 5 Cy Young Awards, 200 wins, 3,219 career K — 6 championship rings (2027, 2028, 2030, 2031, 2034, 2037) — “The Golden Arm” — 2× Science Monthly cover (water filtration, data-driven pitching) — One-year $24.07M contract, final season — Tuesday mornings be"
+  },
+  {
+   "cycle": 100,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 100 (Full)",
+   "text": "And Benji Dillon keeps riding. [Photo: Dillon in the dugout with Science Monthly cover, P Slayer mid-interview | Bay Tribune Archive] ----- ############################################################ ARTICLE METADATA ############################################################ Reporter: Maria Keen Desk: Culture & Community Type: Profile Cycle: 89 (Supplemental) Canon Established: — Benji Dillon: Born ~2003, Santa Cruz (age 38 in 2041) — Father: Rick Dillon Sr., professional surfer, killed in sh"
+  }
+ ]
+}

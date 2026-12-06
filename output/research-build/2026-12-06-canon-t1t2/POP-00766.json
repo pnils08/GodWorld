@@ -1,0 +1,23 @@
+{
+ "popid": "POP-00766",
+ "name": "Manjit Singh",
+ "tier": "2",
+ "status": "Active",
+ "row": {
+  "RoleType": "Senior Pastor / Faith Leader",
+  "Neighborhood": "Fruitvale",
+  "OrginCity": "Oakland",
+  "BirthYear": "1993",
+  "ageAt2042": 49,
+  "Gender": "male",
+  "MaritalStatus": "single",
+  "spouseName": null,
+  "NumChildren": "0",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "West Oakland Community Center",
+  "CareerStage": "mid-career",
+  "CitizenBio": null
+ },
+ "canon": []
+}

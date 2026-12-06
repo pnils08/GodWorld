@@ -1,0 +1,54 @@
+{
+ "popid": "POP-01023",
+ "name": "Adash Stanley",
+ "tier": "1",
+ "status": "Active",
+ "row": {
+  "RoleType": "PG / The Oaks ",
+  "Neighborhood": "Piedmont Ave",
+  "OrginCity": "Kraków, Poland",
+  "BirthYear": "2020",
+  "ageAt2042": 22,
+  "Gender": "male",
+  "MaritalStatus": "single",
+  "spouseName": null,
+  "NumChildren": "0",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Oakland Oaks",
+  "CareerStage": "early-career",
+  "CitizenBio": "Undrafted. Reached the Chicago Bulls from the G League at 19 on a minimum deal, speaking little English. Says he had to fight for everything, growing up where basketball wasn't the first sport. Hustle player with a fearless edge; Bulls' spark plug off the bench and Sixth Man of the Year as a rookie. Signed with the expansion Oaks as starting point guard and led the franchise's first win. Laid back off the court; reads Polish literature and seeks out Eastern European diners."
+ },
+ "canon": [
+  {
+   "cycle": 100,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 100 (Full)",
+   "text": "Adash Stanley is 19 years old, 6‑ft‑2, and weighs 180 lbs."
+  },
+  {
+   "cycle": 45,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 45 (Full)",
+   "text": "Adash Stanley is a 19‑year‑old guard from Poland now for the Chicago Bulls."
+  },
+  {
+   "cycle": 99,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Supplemental 99 (Full)",
+   "text": "When you strip away the scouting biases, ignore the fact that basketball is the third most popular sport in his home country, and look strictly at the advanced telemetry from his 82 games in Chicago, Adash Stanley isn't an overpay."
+  },
+  {
+   "cycle": null,
+   "source": "drive-canon",
+   "title": "oaks_adash_stanley_analytics.md",
+   "text": "STORYLINES UPDATED ############################################################ NEW INFORMATION: — Adash Stanley signed a 3-year, $75 Million contract to run point for the Oakland Oaks. — Advanced scouting models grade Stanley in the 99th percentile for hustle, 91st for stamina, 86th for perimeter shooting, and 85th for speed with the ball. — The Oaks are running a motion offense under Coach Wilson Shepard. ############################################################ CITIZEN USAGE LOG ##########"
+  },
+  {
+   "cycle": 100,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 100 (Full)",
+   "text": "If Paulson pulls the trigger and makes Adash Stanley the face of this draft, this city will reject the kid."
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+{
+ "popid": "POP-00154",
+ "name": "Lila Mezran",
+ "tier": "2",
+ "status": "Active",
+ "row": {
+  "RoleType": "Journalist, Health Desk",
+  "Neighborhood": "Piedmont Ave",
+  "OrginCity": "Oakland",
+  "BirthYear": "1991",
+  "ageAt2042": 51,
+  "Gender": "female",
+  "MaritalStatus": "married",
+  "spouseName": null,
+  "NumChildren": "2",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Bay Tribune",
+  "CareerStage": "senior",
+  "CitizenBio": null
+ },
+ "canon": [
+  {
+   "cycle": null,
+   "source": "drive-canon",
+   "title": "Name: Dr. Lila Mezran",
+   "text": "Lila Mezran Role: Medical & Public Health Reporter Background: Former ER nurse who transitioned to journalism; highly accurate, ethics-driven; no dramatics, no assumptions."
+  },
+  {
+   "cycle": 44,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 44 (Full)",
+   "text": "Lila Mezran is requesting full case distribution data from county health to determine if the Temescal spike is connected to the Downtown respiratory wave."
+  }
+ ]
+}

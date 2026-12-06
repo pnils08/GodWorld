@@ -1,0 +1,78 @@
+{
+ "popid": "POP-00231",
+ "name": "Calvin Turner",
+ "tier": "2",
+ "status": "Active",
+ "row": {
+  "RoleType": "Mechanic",
+  "Neighborhood": "Fruitvale",
+  "OrginCity": "",
+  "BirthYear": "1983",
+  "ageAt2042": 59,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "spouseName": "Ivy Tran",
+  "NumChildren": "0",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "SELF_EMPLOYED",
+  "CareerStage": "senior",
+  "CitizenBio": null
+ },
+ "canon": [
+  {
+   "cycle": null,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 86 (Part 1)",
+   "text": "Calvin Turner is a 38-year-old mechanic from Fruitvale."
+  },
+  {
+   "cycle": null,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 85 (Part 2)",
+   "text": "Calvin Turner is a 38-year-old mechanic from Fruitvale who volunteers at a food pantry."
+  },
+  {
+   "cycle": null,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 86 (Part 3)",
+   "text": "Calvin Turner, a 38-year-old mechanic from Fruitvale, is frustrated by the five-year delay for the Fruitvale Transit Hub groundbreaking."
+  },
+  {
+   "cycle": null,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 84 (Part 2)",
+   "text": "Calvin Turner, a 38-year-old mechanic from Fruitvale, volunteers at St."
+  },
+  {
+   "cycle": null,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 83 (Full)",
+   "text": "Calvin Turner, a mechanic from Fruitvale, expressed concern about the gap between plans and actual construction for the Fruitvale Transit Hub Phase II."
+  },
+  {
+   "cycle": null,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 85 (Part 1)",
+   "text": "Calvin Turner, a mechanic from Fruitvale, volunteers at St."
+  },
+  {
+   "cycle": null,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 84 (Part 2)",
+   "text": "Calvin Turner, 38, a mechanic from Fruitvale, stopped to drop off a bag of groceries before his shift."
+  },
+  {
+   "cycle": 86,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 86 (Part 1)",
+   "text": "Columba, Calvin Turner, 38, a mechanic from Fruitvale who volunteers at the parish's Saturday food pantry, was helping set up extra folding chairs along the side aisle before Mass."
+  },
+  {
+   "cycle": null,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 86 (Part 1)",
+   "text": "Names Index: Maria Keen (Reporter), Calvin Turner (38, Fruitvale, Mechanic), Father Manuel Avila (St."
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "popid": "POP-00769",
+ "name": "Dax Monroe",
+ "tier": "2",
+ "status": "Active",
+ "row": {
+  "RoleType": "Artist",
+  "Neighborhood": "Rockridge",
+  "OrginCity": "Oakland",
+  "BirthYear": "2001",
+  "ageAt2042": 41,
+  "Gender": "male",
+  "MaritalStatus": "single",
+  "spouseName": null,
+  "NumChildren": "0",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "SELF_EMPLOYED",
+  "CareerStage": "mid-career",
+  "CitizenBio": null
+ },
+ "canon": [
+  {
+   "cycle": null,
+   "source": "drive-canon",
+   "title": "Bay_Tribune_Oakland_Media_Cannon_Text_Mirror_Full_2026-01-07.txt (Part 3)",
+   "text": "A few blocks north, muralist Dax Monroe stepped back from a fresh layer of cobalt paint on his new piece, “Skyline Memory.”"
+  }
+ ]
+}

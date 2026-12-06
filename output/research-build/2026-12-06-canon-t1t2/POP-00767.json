@@ -1,0 +1,23 @@
+{
+ "popid": "POP-00767",
+ "name": "Miriam Goldstein",
+ "tier": "2",
+ "status": "Active",
+ "row": {
+  "RoleType": "Senior Pastor / Faith Leader",
+  "Neighborhood": "Lake Merritt",
+  "OrginCity": "Oakland",
+  "BirthYear": "1975",
+  "ageAt2042": 67,
+  "Gender": "female",
+  "MaritalStatus": "single",
+  "spouseName": null,
+  "NumChildren": "0",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "West Oakland Community Center",
+  "CareerStage": "retired",
+  "CitizenBio": null
+ },
+ "canon": []
+}

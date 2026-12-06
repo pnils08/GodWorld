@@ -1,0 +1,36 @@
+{
+ "popid": "POP-00953",
+ "name": "Carmen Solis",
+ "tier": "2",
+ "status": "Active",
+ "row": {
+  "RoleType": "Community Advocate",
+  "Neighborhood": "Fruitvale",
+  "OrginCity": "Oakland",
+  "BirthYear": "2003",
+  "ageAt2042": 39,
+  "Gender": "female",
+  "MaritalStatus": "married",
+  "spouseName": null,
+  "NumChildren": "2",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "UNTRACKED",
+  "CareerStage": "mid-career",
+  "CitizenBio": "Succesfully fought and won MAM language in the OARI rollout pamphlets, a local hero to her community"
+ },
+ "canon": [
+  {
+   "cycle": null,
+   "source": null,
+   "title": "",
+   "text": "[TYPE: edition | C94] Edition 94 returning citizen: Carmen Solis — referenced in C1 + L2 (Mam-language thread, returning from previous cycle)"
+  },
+  {
+   "cycle": 94,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 94 (Part 1)",
+   "text": "# Reyna's Two-Homer Night - Carmen Solis — referenced in C1 + L2 (Mam-language thread, returning from previous cycle) - Rev."
+  }
+ ]
+}

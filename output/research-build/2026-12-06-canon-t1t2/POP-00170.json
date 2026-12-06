@@ -1,0 +1,60 @@
+{
+ "popid": "POP-00170",
+ "name": "Melton Neilon",
+ "tier": "1",
+ "status": "Active",
+ "row": {
+  "RoleType": "Sourdough Baker",
+  "Neighborhood": "Temescal",
+  "OrginCity": "Oakland",
+  "BirthYear": "1997",
+  "ageAt2042": 45,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "spouseName": null,
+  "NumChildren": "1",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Da Dough",
+  "CareerStage": "senior",
+  "CitizenBio": "A regular voice in the Tribune from C107 to C114, usually quoted with flour on his forearms. Sells sourdough at a farmers market table and talks most about keeping his starter alive and his regulars' favorite loaves. Pressed for answers on who is accountable for the Fruitvale Transit Hub Phase II in C108 and C109. Follows the Oaks closely but leaves the stats to others."
+ },
+ "canon": [
+  {
+   "cycle": "105",
+   "source": "saturday-sweep",
+   "title": "culture_c105_sharon-okafor_packet-v2_deepseek-deepseek-chat",
+   "text": "## INTAKE NAMES: Melton Neilon | mentioned NAMES: Rick Walker | mentioned NAMES: Elio Perez | mentioned NAMES: Depak Ying | mentioned STORYLINE: city-depak-ying-story-signal | advanced HOOD: Dimond CLAIM: I haven't seen Benji Dillon around my neighborhood, but I've heard he was spotted at Dimond Pharmacy, which isn't too far from where I live in Temescal, and I'm curious what brought him to that part of town. | citizenVoice PRESS Melton Neilon <!-- SELF-SCORE: question-answered=no; affected-citi"
+  },
+  {
+   "cycle": "105",
+   "source": "saturday-sweep",
+   "title": "culture_c105_kai-marston_packet-v2_meta-llama-llama-3-3-70b-instruct",
+   "text": "I had the opportunity to speak with Melton Neilon, a sourdough baker from Temescal, who was excited to be a part of the event."
+  },
+  {
+   "cycle": "105",
+   "source": "saturday-sweep",
+   "title": "civic_c105_lila-mezran_packet-v2_deepseek-deepseek-chat",
+   "text": "## INTAKE NAMES: Melton Neilon | quoted-source NAMES: Kevin Nelson | quoted-source NAMES: Omar Cleo | quoted-source STORYLINE: temescal-sonia-parikh-anomaly | advanced HOOD: Temescal CLAIM: I’ve heard folks talking about the construction timeline, and while it’s a bit noisy, I think it’s worth it for the health center we’ll get in the end. | citizenVoice PRESS Melton Neilon <!-- SELF-SCORE: question-answered=no; affected-citizen-shown=yes; sim-state-cited=yes -->"
+  },
+  {
+   "cycle": "109",
+   "source": "saturday-sweep",
+   "title": "civic_c109_luis-navarro_packet-v2_anthropic-claude-sonnet-5",
+   "text": "## INTAKE NAMES: Melton Neilon | mentioned NAMES: Rick Walker | quoted-source NAMES: Elio Perez | quoted-source NAMES: Depak Ying | mentioned CLAIM: Honestly, I hear teachers and parents at school talking about how the city keeps promising things for Fruitvale but nothing ever moves forward."
+  },
+  {
+   "cycle": 104,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 104 (Full)",
+   "text": "I noticed Melton Neilon, a sourdough baker from Temescal, chatting with a group of friends about the upcoming shows."
+  },
+  {
+   "cycle": "107",
+   "source": "saturday-sweep",
+   "title": "civic_c107_noah-tan_packet-v2_deepseek-deepseek-chat",
+   "text": "## INTAKE NAMES: Teri Mitchell | mentioned NAMES: Lonzo Jailon | quoted-source NAMES: Melton Neilon | mentioned STORYLINE: temescal-sonia-parikh-anomaly | advanced CLAIM: The fog this winter has been heavy, especially after recovering from being sick."
+  }
+ ]
+}

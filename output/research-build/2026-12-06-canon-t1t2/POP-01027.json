@@ -1,0 +1,66 @@
+{
+ "popid": "POP-01027",
+ "name": "Austin Reaves",
+ "tier": "2",
+ "status": "Active",
+ "row": {
+  "RoleType": "SG / The Oaks",
+  "Neighborhood": "West Oakland",
+  "OrginCity": "Los Angeles, CA",
+  "BirthYear": "2017",
+  "ageAt2042": 25,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "spouseName": null,
+  "NumChildren": "1",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Oakland Oaks",
+  "CareerStage": "mid-career",
+  "CitizenBio": null
+ },
+ "canon": [
+  {
+   "cycle": "113",
+   "source": "saturday-sweep",
+   "title": "culture_c113_tamsin-pruitt_packet-v2_anthropic-claude-sonnet-5-5-2320",
+   "text": "Austin Reaves moved from Downtown to West Oakland in Cycle 113."
+  },
+  {
+   "cycle": "109",
+   "source": "saturday-sweep",
+   "title": "sports_c109_talia-finch_packet-v2_openai-gpt-5-6-luna",
+   "text": "They lost again after strong efforts from Austin Reaves, leaving the team at 0-3 with a seven-game losing streak in the feed’s running context."
+  },
+  {
+   "cycle": "117",
+   "source": "saturday-sweep",
+   "title": "sports_c117_selena-grant_packet-v2_openai-gpt-5-6-luna",
+   "text": "Austin Reaves produced 23 points, six rebounds, five assists and three steals in 33 minutes, shooting 9-for-17 from the field and 3-for-6 from three-point range."
+  },
+  {
+   "cycle": "112",
+   "source": "saturday-sweep",
+   "title": "sports_c112_talia-finch_packet-v2_openai-gpt-5-6-luna",
+   "text": "Austin Reaves has felt that swing from the inside."
+  },
+  {
+   "cycle": 117,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Supplemental 117 (Full)",
+   "text": "Austin Reaves lives in West Oakland, thirty million a year, the highest-paid Oak, and after wins he stays late by the player lot signing for kids."
+  },
+  {
+   "cycle": 117,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Supplemental 117 (Full)",
+   "text": "Daniel Cloak, a bakery worker, says he felt the Oakland Oaks listening at a Fruitvale Transit Hub meeting; Anthony Raines distinguishes that organizational effort from Austin Reaves’s local kid signings."
+  },
+  {
+   "cycle": 100,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 100 (Full)",
+   "text": "Let him haunt the league. ############################################################ NAMES INDEX ############################################################ - Mike Paulson — General Manager, Oakland Oaks - Adash Stanley — Point Guard, Oakland Oaks - Travis Coles — Former Player, Acquired via Trade - Eric Tavares — Former Player, Free Agent Signee - Wilson Shepard — Head Coach, Oakland Oaks - AJ Dybantsa — Forward, Oakland Oaks - Austin Reaves — Guard, Oakland Oaks - Jerami Grant — Forward, Oa"
+  }
+ ]
+}

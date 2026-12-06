@@ -1,0 +1,66 @@
+{
+ "popid": "POP-00034",
+ "name": "Avery Santana",
+ "tier": "1",
+ "status": "Active",
+ "row": {
+  "RoleType": "Mayor of Oakland",
+  "Neighborhood": "Rockridge",
+  "OrginCity": "Oakland",
+  "BirthYear": "1986",
+  "ageAt2042": 56,
+  "Gender": "female",
+  "MaritalStatus": "married",
+  "spouseName": null,
+  "NumChildren": "0",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "City of Oakland",
+  "CareerStage": "mid-career",
+  "CitizenBio": "Grew up in a dockworker's family on 82nd Avenue in East Oakland. Studied law at Berkeley and built a career as a civil rights attorney on housing, police misconduct and employment cases, including a landmark tenant-protection win in 2011. Ran for mayor in 2036 after the incumbent was indicted and won with 62% of the vote. Signed the OARI ordinance, pushed Stabilization Fund accountability and made the Temescal Health Center a priority. Pressed to bring the A's back to Oakland and backed the Baylight ballpark deal, with the motto \"Oakland without the A's is like a bay without tide.\" Welcomes tech firms only if they commit to Oakland neighborhoods."
+ },
+ "canon": [
+  {
+   "cycle": 114,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Lore 114 (Full)",
+   "text": "Avery Santana is 56 years old."
+  },
+  {
+   "cycle": 114,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Lore 114 (Full)",
+   "text": "Avery Santana works at City Hall."
+  },
+  {
+   "cycle": 114,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Lore 114 (Full)",
+   "text": "Avery Santana lives in Rockridge with her spouse in household HH-0102-F007."
+  },
+  {
+   "cycle": 100,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 100 (Full)",
+   "text": "Avery Santana and Adrienne have two children: Marcus, 27, in renewable energy in Portland, and Elise, 24, who completed residency at Highland Hospital."
+  },
+  {
+   "cycle": 100,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 100 (Full)",
+   "text": "Avery Santana proposed to his wife Adrienne at Lake Merritt; she said yes before he finished his speech."
+  },
+  {
+   "cycle": 100,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 100 (Full)",
+   "text": "Reporter: Maria Keen Desk: Culture & Community Type: Profile Cycle: 89 (Supplemental) Canon Established: — Mayor Avery Santana: Male, age 49 in 2041 (born ~1992) — Born and raised East Oakland, 82nd Avenue, apartment above a laundromat — Father: dockworker at Port of Oakland, 31 years — Mother: ninth-grade English teacher at Fremont High, 28 years — Berkeley Law, class of 2000 — Civil rights attorney — housing discrimination, police misconduct, employment retaliation — Landmark housing case 2011"
+  },
+  {
+   "cycle": 100,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 100 (Full)",
+   "text": "# ============================================================ THE CYCLE PULSE 89 — SUPPLEMENTAL — CULTURE & COMMUNITY_Mayor Avery Santana The Dockworker’s Son By Maria Keen | Bay Tribune OAKLAND — On Saturday mornings, before the city wakes up and the phone starts ringing, Avery Santana walks the Lake Merritt loop."
+  }
+ ]
+}

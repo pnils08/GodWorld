@@ -1,0 +1,66 @@
+{
+ "popid": "POP-01056",
+ "name": "Theo Banks",
+ "tier": "2",
+ "status": "Active",
+ "row": {
+  "RoleType": "rapper",
+  "Neighborhood": "Uptown",
+  "OrginCity": "",
+  "BirthYear": "1996",
+  "ageAt2042": 46,
+  "Gender": "",
+  "MaritalStatus": "single",
+  "spouseName": null,
+  "NumChildren": "0",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "SELF_EMPLOYED",
+  "CareerStage": "entry-level",
+  "CitizenBio": null
+ },
+ "canon": [
+  {
+   "cycle": 70,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 70 (Part 1)",
+   "text": "CULTURE & COMMUNITY ============================================================ THEO BANKS PERFORMS AT KEANE GALA — TRAJECTORY CONTINUES By Kai Marston | Bay Tribune Arts Theo Banks, the Fruitvale rapper who first appeared in the Cultural Ledger at Cycle 69, performed an acoustic set at the Keane for Kids Gala."
+  },
+  {
+   "cycle": null,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 88 (Part 1)",
+   "text": "Jerome Banks, 14, a ninth-grader at OUASA whose father is Theo Banks, was in the Thursday session."
+  },
+  {
+   "cycle": "116",
+   "source": "saturday-sweep",
+   "title": "culture_c116_sharon-okafor_packet-v2_openai-gpt-5-6-luna",
+   "text": "Theo Banks, the rapper from Uptown, hears the change as something larger than one player stepping away."
+  },
+  {
+   "cycle": 69,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 69 (Full)",
+   "text": "— Vinnie Keane, veteran — confirmed return, final season — Mark Aitken, 3B — named MLBPA association representative — Jeremy McCracken, SP — critical of Paulson's handling — Travis Coles, SP, 21 — projected 2041 rotation — Benji Dillon, SP, 38 — projected 2041 rotation — Eric Tavares, 2B, 25 — locked up long-term BULLS UNIVERSE: — Josh Giddey, PG — Matas Buzelis, SF, 21 — Hank Trepagnier, C, 21 — Adash Stanley, PG, 19 CULTURAL LEDGER: — Theo Banks, rapper, Downtown — NEW ENTRY, rising trajectory"
+  },
+  {
+   "cycle": 70,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 70 (Part 1)",
+   "text": "From Oakland's Cultural Ledger: Evan Morello (actor), Marin Tao (musician), Nila James (athlete), Lena Cross (actor), Jade Orion (musician), and rising rapper Theo Banks, who performed a short acoustic set that had the room's attention."
+  },
+  {
+   "cycle": "109",
+   "source": "saturday-sweep",
+   "title": "culture_c109_kai-marston_packet-v2_anthropic-claude-haiku-4-5",
+   "text": "When she writes about Theo Banks, the rapper who has moved from Uptown into something larger, she is documenting a shift."
+  },
+  {
+   "cycle": 80,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 80 (Part 2)",
+   "text": "## Three Days a Week -- Adash Stanley (Rookie -- Rising Stars 6th man) -- Ayo Dosunmu (G -- re-signed 3yr/$16.88M) -- Billy Donovan (Head Coach -- publicly critiqued Trepagnier) CULTURAL: -- Gallery Owner Mei Chen (Gallery Curator, Laurel) -- Sculptor Alma Vasquez (Sculptor, KONO) -- Muralist Dante Reyes (Artist, KONO) -- Jade Orion (Musician, Temescal) -- Theo Banks (Rapper, Piedmont Ave) -- Lena Cross (Celebrity/Arts, Uptown) -- Rico Valez (Celebrity/Arts, Uptown) -- Marin Tao (Celebrity/Arts,"
+  }
+ ]
+}

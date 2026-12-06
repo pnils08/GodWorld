@@ -1,0 +1,66 @@
+{
+ "popid": "POP-00033",
+ "name": "John Ellis",
+ "tier": "2",
+ "status": "Active",
+ "row": {
+  "RoleType": "Starting Pitcher, Oakland A's",
+  "Neighborhood": "Laurel",
+  "OrginCity": "New York",
+  "BirthYear": "2016",
+  "ageAt2042": 26,
+  "Gender": "male",
+  "MaritalStatus": "single",
+  "spouseName": null,
+  "NumChildren": "0",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Oakland Athletics",
+  "CareerStage": "early-career",
+  "CitizenBio": "Born 2017. Starting pitcher, Oakland Athletics. Youngest arm on the staff at 24. $780K contract — pre-arbitration. Part of the next-generation rotation alongside Travis Coles. Still developing but on the roster. Lives in Laurel."
+ },
+ "canon": [
+  {
+   "cycle": null,
+   "source": "drive-archive",
+   "title": "John_Ellis_2040",
+   "text": "John Ellis is a 25-year-old starting pitcher (SP) for the Oakland A's with an 83 overall rating, throwing right-handed."
+  },
+  {
+   "cycle": null,
+   "source": "drive-archive",
+   "title": "A_S_UNIVERSE_STATCAST_PLAYER_CARD_v1.0_JOHN_ELLIS",
+   "text": "John Ellis possesses elite command (CTRL 70) and is projected to become a reliable innings-eater (175+ IP/season by age 26), though his defensive skills are currently weak."
+  },
+  {
+   "cycle": 114,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Lore 114 (Full)",
+   "text": "John Ellis is 25 years old, 5 foot 10 inches tall, and weighs 209 pounds."
+  },
+  {
+   "cycle": 100,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 100 (Full)",
+   "text": "Management has mandated that John Ellis will be given time to breathe, preventing him from exceeding his comfortable workload."
+  },
+  {
+   "cycle": "107",
+   "source": "saturday-sweep",
+   "title": "sports_c107_anthony-raines_packet-v2_deepseek-deepseek-chat",
+   "text": "John Ellis delivered a 4‑0 shutout against the Yankees, striking out nine, allowing four hits, and recording no earned runs."
+  },
+  {
+   "cycle": null,
+   "source": "drive-archive",
+   "title": "John_Ellis_2040",
+   "text": "PLAYER INTAKE (Pitcher) — 2040 SEASON Name: John Ellis Team: ATH Position: SP Age: 25 Overall: 83 Bats/Throws: S/R Height/Weight: 5'10\" / 209 lbs MLB Service: 1.001 Drafted: RND 2 (2033) Secondary Position: None Hitter Tendency: Opposite Born: New York -------------------------------------------------- 2040 REGULAR SEASON G: 32 GS: 32 W: 16 L: 6 SV: 0 BS: 0 HLD: 0 IP: 185.0 H: 193 R: 84 ER: 80 HR: 19 BB: 63 SO: 124 ERA: 3.89 WHIP: 1.38 W-L%: .727 QS: 14 CG: 0 SHO: 0 HBP: 5 WP: 4 TBF: 789 WAR: 2."
+  },
+  {
+   "cycle": 114,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Lore 114 (Full)",
+   "text": "General Manager Mike Paulson is currently evaluating long-term contract extensions for the young championship core—Travis Coles, Vladimir Gonzalez, Ernesto Quintero, and John Ellis."
+  }
+ ]
+}

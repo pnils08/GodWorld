@@ -1,0 +1,30 @@
+{
+ "popid": "POP-00143",
+ "name": "Clarissa Dane",
+ "tier": "2",
+ "status": "Active",
+ "row": {
+  "RoleType": "DISTRICT ATTORNEY",
+  "Neighborhood": "West Oakland",
+  "OrginCity": "Oakland",
+  "BirthYear": "1995",
+  "ageAt2042": 47,
+  "Gender": "female",
+  "MaritalStatus": "married",
+  "spouseName": null,
+  "NumChildren": "0",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Alameda County Courts",
+  "CareerStage": "mid-career",
+  "CitizenBio": null
+ },
+ "canon": [
+  {
+   "cycle": 94,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 94 (Part 2)",
+   "text": "OARI expansion funding (Phase 1) is now gated by District Attorney Clarissa Dane's escalation trigger framework, and administration has adopted Dr."
+  }
+ ]
+}

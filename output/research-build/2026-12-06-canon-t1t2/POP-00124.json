@@ -1,0 +1,23 @@
+{
+ "popid": "POP-00124",
+ "name": "Steve Conrad",
+ "tier": "1",
+ "status": "Retired",
+ "row": {
+  "RoleType": "Ex-As Star - RF ",
+  "Neighborhood": "Rockridge",
+  "OrginCity": "Illinois",
+  "BirthYear": "2005",
+  "ageAt2042": 37,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "spouseName": null,
+  "NumChildren": "1",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Oakland Athletics",
+  "CareerStage": "retired",
+  "CitizenBio": "Drafted in the first round in 2028 and became a switch-hitting star with the White Sox: Hank Aaron Award in 2034 and 2035, the 2035 batting title and three straight Silver Sluggers (2034 to 2036). Came to the A's in 2036, hit .306 with 36 home runs that season and won a World Series ring with them in 2037. Played for the Phillies in 2038 and 2039. Seven-time All-Star with a career .286 average, 310 home runs and 1,043 RBI."
+ },
+ "canon": []
+}

@@ -1,0 +1,72 @@
+{
+ "popid": "POP-00598",
+ "name": "Vladimir Gonzalez",
+ "tier": "2",
+ "status": "Active",
+ "row": {
+  "RoleType": "Right Fielder, Oakland A's",
+  "Neighborhood": "Fruitvale",
+  "OrginCity": "Dominican Republic",
+  "BirthYear": "2014",
+  "ageAt2042": 28,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "spouseName": null,
+  "NumChildren": "2",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Oakland Athletics",
+  "CareerStage": "early-career",
+  "CitizenBio": "Right fielder living in Fruitvale. Active player in GAME mode. Neighborhood adjacent to the Fruitvale Transit Hub Phase II project."
+ },
+ "canon": [
+  {
+   "cycle": "114",
+   "source": "saturday-sweep",
+   "title": "sports_c114_elliot-marbury_packet-v2_anthropic-claude-sonnet-5-5",
+   "text": "Vladimir Gonzalez finished the 2041 season batting .306 with 28 home runs, 4.7 WAR, and earned $2.7M."
+  },
+  {
+   "cycle": "113",
+   "source": "saturday-sweep",
+   "title": "sports_c113_elliot-marbury_packet-v2_anthropic-claude-sonnet-5-5",
+   "text": "Vladimir Gonzalez played 127 games, 506 at-bats, 137 hits, 14 home runs, and 78 strikeouts in the 2039 season."
+  },
+  {
+   "cycle": "118",
+   "source": "saturday-sweep",
+   "title": "sports_c118_elliot-marbury_packet-v2_anthropic-claude-sonnet-5-5",
+   "text": "In 2038, Vladimir Gonzalez had 120 at‑bats, 2 home runs, and 25 strikeouts."
+  },
+  {
+   "cycle": "114",
+   "source": "saturday-sweep",
+   "title": "sports_c114_anthony-raines_packet-v2_anthropic-claude-sonnet-5-5",
+   "text": "Vladimir Gonzalez’s 2039 season line is .271 batting average, 14 home runs, 506 at‑bats, 1 home run every 36.1 at‑bats."
+  },
+  {
+   "cycle": "118",
+   "source": "saturday-sweep",
+   "title": "sports_c118_elliot-marbury_packet-v2_anthropic-claude-sonnet-5-5",
+   "text": "In 2039, Vladimir Gonzalez played 127 games, had 506 at‑bats, 137 hits, 14 home runs, 60 RBI, 49 walks, 78 strikeouts, and 15 stolen bases."
+  },
+  {
+   "cycle": "118",
+   "source": "saturday-sweep",
+   "title": "sports_c118_elliot-marbury_packet-v2_anthropic-claude-sonnet-5-5",
+   "text": "# Vladimir Gonzalez, 2039: One Home Run Every 36.1 At-Bats Is the Only Rate on His Dossier With a Sample Behind It **Data Desk | Elliot Marbury** Vladimir Gonzalez's 2039 line for the Athletics is 127 games, 506 at-bats, 137 hits, 14 home runs, 60 RBI, 49 walks, 78 strikeouts and 15 stolen bases."
+  },
+  {
+   "cycle": "114",
+   "source": "saturday-sweep",
+   "title": "sports_c114_elliot-marbury_packet-v2_anthropic-claude-sonnet-5-5",
+   "text": "# Vladimir Gonzalez, 527 At-Bats: One Home Run Every 18.8 Vladimir Gonzalez's 2039 season for the Athletics runs 127 games and 506 at-bats."
+  },
+  {
+   "cycle": "114",
+   "source": "saturday-sweep",
+   "title": "sports_c114_anthony-raines_packet-v2_anthropic-claude-sonnet-5-5",
+   "text": "Vladimir Gonzalez’s 2041 season line is .306 batting average, 28 home runs, 4.7 WAR, 527 at‑bats, 161 hits, 76 RBI, 17 stolen bases, 1 home run every 18.8 at‑bats."
+  }
+ ]
+}

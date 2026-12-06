@@ -1,0 +1,66 @@
+{
+ "popid": "POP-00636",
+ "name": "Luis Navarro",
+ "tier": "2",
+ "status": "Active",
+ "row": {
+  "RoleType": "Journalist, Managing Editor & Investigations",
+  "Neighborhood": "Fruitvale",
+  "OrginCity": "Oakland",
+  "BirthYear": "2003",
+  "ageAt2042": 39,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "spouseName": null,
+  "NumChildren": "1",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Bay Tribune",
+  "CareerStage": "mid-career",
+  "CitizenBio": "Grew up in Fruitvale. Eight years at a wire service before the Tribune brought him on for deeper investigative work; now Managing Editor and head of Investigations. Keeps a running list taped inside his desk drawer — every unanswered request, the day he sent it, and the day count."
+ },
+ "canon": [
+  {
+   "cycle": null,
+   "source": "drive-canon",
+   "title": "Luis Navarro — Bay Tribune International Desk.txt",
+   "text": "Luis Navarro was born in Guadalajara, Mexico."
+  },
+  {
+   "cycle": null,
+   "source": "drive-canon",
+   "title": "Bay_Tribune_Oakland_Media_Cannon_Text_Mirror_Full_2026-01-07.txt (Part 1)",
+   "text": "Profile Summary Luis Navarro, born in Guadalajara, Mexico, began his career covering local politics and social movements before shifting to sports journalism."
+  },
+  {
+   "cycle": null,
+   "source": "drive-canon",
+   "title": "Luis Navarro — Bay Tribune International Desk.txt",
+   "text": "Character Integration: Luis Navarro — Bay Tribune International Desk Profile Summary Luis Navarro, born in Guadalajara, Mexico, began his career covering local politics and social movements before shifting to sports journalism."
+  },
+  {
+   "cycle": null,
+   "source": "drive-canon",
+   "title": "Luis Navarro Voces del Diamante (Voices of the Diamond).txt",
+   "text": "Bay Tribune — International & Cultural Desk By Luis Navarro Voces del Diamante (Voices of the Diamond) Oakland, California — 2040 They come from different coordinates, but when they walk through the tunnel toward the diamond, they all sound the same — a chorus of Spanish syllables echoing in the concrete, rhythm and laughter chasing translation."
+  },
+  {
+   "cycle": null,
+   "source": "drive-canon",
+   "title": "Bay_Tribune_Oakland_Media_Cannon_Text_Mirror_Full_2026-01-07.txt (Part 1)",
+   "text": "And maybe the city will finally realize that what it’s hearing isn’t victory — it’s heritage. — End of Column — #EOF ────────────────────────────── Luis Navarro — Bay Tribune International Desk.txt ────────────────────────────── Character Integration: Luis Navarro — Bay Tribune International Desk Profile Summary Luis Navarro, born in Guadalajara, Mexico, began his career covering local politics and social movements before shifting to sports journalism."
+  },
+  {
+   "cycle": null,
+   "source": "drive-canon",
+   "title": "Bay_Tribune_Oakland_Media_Cannon_Text_Mirror_Full_2026-01-07.txt (Part 1)",
+   "text": "Names Index: Luis Navarro (Editor) ────────────────────────────── Luis Navarro Voces del Diamante (Voices of the Diamond).txt ────────────────────────────── Bay Tribune — International & Cultural Desk By Luis Navarro Voces del Diamante (Voices of the Diamond) Oakland, California — 2040 They come from different coordinates, but when they walk through the tunnel toward the diamond, they all sound the same — a chorus of Spanish syllables echoing in the concrete, rhythm and laughter chasing translat"
+  },
+  {
+   "cycle": 84,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Supplemental 84 (Part 2)",
+   "text": "|Reporter|StoryType|SignalSource|Headline|ArticleText|CulturalMentions| |--------|---------|-----------|--------|-----------|----------------| |Luis Navarro|feature|civic-initiative|Who Works Here|Five Oakland residents — tech worker Linda Chow (51), electrician Marcus Williams (45), electrician Andre Lee (55), line cook Tomas Renteria (34), software engineer Sonia Parikh (28) — on what the tech boom looks like from kitchen tables and job sites."
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+{
+ "popid": "POP-00042",
+ "name": "Ramon Vega",
+ "tier": "2",
+ "status": "Active",
+ "row": {
+  "RoleType": "City Council District 4",
+  "Neighborhood": "Lake Merritt",
+  "OrginCity": "Oakland",
+  "BirthYear": "1978",
+  "ageAt2042": 64,
+  "Gender": "male",
+  "MaritalStatus": "widowed",
+  "spouseName": null,
+  "NumChildren": "0",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "City of Oakland",
+  "CareerStage": "senior",
+  "CitizenBio": "City Council President, District 4, Independent. Controls the floor schedule. Voted NO on OARI but later signaled data-contingent openness. Calendared the Fruitvale Transit Hub Phase II ($230M) for full council vote. Process-oriented, skeptical but movable."
+ },
+ "canon": []
+}

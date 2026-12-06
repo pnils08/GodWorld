@@ -1,0 +1,72 @@
+{
+ "popid": "POP-00597",
+ "name": "Eric Taveras",
+ "tier": "1",
+ "status": "Active",
+ "row": {
+  "RoleType": "Second Baseman, Oakland A's",
+  "Neighborhood": "Piedmont Ave",
+  "OrginCity": "Dominican Republic",
+  "BirthYear": "2016",
+  "ageAt2042": 26,
+  "Gender": "male",
+  "MaritalStatus": "single",
+  "spouseName": null,
+  "NumChildren": "0",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Oakland Athletics",
+  "CareerStage": "early-career",
+  "CitizenBio": "A first-round pick in 2033 who passed through Baltimore, Cleveland and Tampa Bay and hit .244 before Oakland, though he won the 2039 Home Run Derby. Signed with the A's as a free agent in November 2040 for seven years at $32.1 million a season, a deal fans and columnists tore apart after his .237 season in Tampa Bay. Took extra ground balls after spring sessions, opened 2041 hitting under .180, then led the majors in home runs by his 19th game. A left-handed fastball hunter with quick hands, he finished 2041 with 54 home runs, 124 RBI and a Silver Slugger, started the All-Star Game and won a second Home Run Derby. Named postseason MVP and World Series MVP as the A's won the 2041 title, then danced with fans at the parade. Pledged any winnings from the Undocked reality show to the Firehouse 29 West Oakland Baseball Academy, though nothing has been paid out yet. Seen as the next face of the franchise as the dynasty's veterans retire."
+ },
+ "canon": [
+  {
+   "cycle": null,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 86 (Part 1)",
+   "text": "Eric Taveras is 25 years old and plays second base."
+  },
+  {
+   "cycle": 84,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 84 (Part 2)",
+   "text": "Eric Taveras is a 25-year-old second baseman with a career batting average of .244."
+  },
+  {
+   "cycle": 92,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 92 (Part 2)",
+   "text": "Eric Taveras is a 25-year-old second baseman for the Oakland A's from the Dominican Republic, signed to a 7-year, $225 million contract."
+  },
+  {
+   "cycle": "116",
+   "source": "saturday-sweep",
+   "title": "undocked_c116_nia-rook_packet-v2_openai-gpt-6-luna",
+   "text": "Eric Taveras moved up from Downtown to Piedmont Ave in Cycle 116."
+  },
+  {
+   "cycle": "111",
+   "source": "saturday-sweep",
+   "title": "undocked_c111_nia-rook_packet-v2_x-ai-grok-4-3-2319",
+   "text": "Eric Taveras sits in the chair as Second Baseman for the Oakland A’s, and the city knows the rest of the line from the season that just closed."
+  },
+  {
+   "cycle": null,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 84 (Part 2)",
+   "text": "I'm built to sit in the upper deck on a Tuesday night in April with people who work for a living and watch Eric Taveras take a called third strike with a runner on second, and when the person next to me says \"two hundred and twenty-five million dollars,\""
+  },
+  {
+   "cycle": null,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 83 (Part 2)",
+   "text": "Eric Taveras arrives from Tampa Bay as the everyday second baseman on a seven-year contract worth thirty-two point one million dollars annually — two hundred twenty-five million dollars total for a career two-forty-four hitter."
+  },
+  {
+   "cycle": "115",
+   "source": "saturday-sweep",
+   "title": "sports_c115_anthony-raines_packet-v2_anthropic-claude-sonnet-5-5",
+   "text": "Eric Taveras pledged that any winnings from Undocked would be donated to Vinnie Keane Firehouse 29 West Oakland Baseball Academy."
+  }
+ ]
+}

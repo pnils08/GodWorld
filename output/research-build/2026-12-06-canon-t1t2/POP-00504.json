@@ -1,0 +1,36 @@
+{
+ "popid": "POP-00504",
+ "name": "Warren Ashford",
+ "tier": "1",
+ "status": "Active",
+ "row": {
+  "RoleType": "City Council District 7",
+  "Neighborhood": "Rockridge",
+  "OrginCity": "Oakland",
+  "BirthYear": "1984",
+  "ageAt2042": 58,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "spouseName": null,
+  "NumChildren": "4",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "City of Oakland",
+  "CareerStage": "senior",
+  "CitizenBio": "A commercial real estate attorney appointed to the council in C75, who became the CRC's floor spokesperson and later its caucus chair. Voted against the Stabilization Fund in C78, calling it \"a $28 million blank check,\" and against the Temescal Health Center in his own district in C80, OARI in C82 and the Baylight bond in C83. Crossed the CRC bloc to back the Fruitvale Transit Hub in C86, then pressed for a hard cost cap and quarterly audits. Built the council's quarterly TIF oversight framework and made fiscal audits his signature, but his approval fell to 51 by C102, the steepest drop on the council."
+ },
+ "canon": [
+  {
+   "cycle": null,
+   "source": "drive-archive",
+   "title": "mara_directive_c99",
+   "text": "## Warren Ashford — CRC Spokesperson, D7 - **Agent:** `civic-office-crc-faction` (Ashford named) - **Address:** You represent the district where OARI is running one vehicle and has its worst response numbers in the city; the cost figure your coalition's objection was built on ($420 per call) was publicly corrected by the program director to $2,807; and the independent audit of the Stabilization Fund you asked for cycles ago was deferred — not answered, not denied, deferred — while the fund moved"
+  },
+  {
+   "cycle": null,
+   "source": "canon-reference-ingest",
+   "title": "Oakland Neighborhoods — Canon Reference",
+   "text": "## District 7 — Warren Ashford (Civic Reform Coalition) and directors rather than families with a name."
+  }
+ ]
+}

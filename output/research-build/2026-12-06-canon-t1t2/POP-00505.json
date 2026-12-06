@@ -1,0 +1,42 @@
+{
+ "popid": "POP-00505",
+ "name": "Nina Chen",
+ "tier": "2",
+ "status": "Active",
+ "row": {
+  "RoleType": "City Council District 8",
+  "Neighborhood": "Lake Merritt",
+  "OrginCity": "Oakland",
+  "BirthYear": "1989",
+  "ageAt2042": 53,
+  "Gender": "female",
+  "MaritalStatus": "divorced",
+  "spouseName": null,
+  "NumChildren": "1",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "City of Oakland",
+  "CareerStage": "senior",
+  "CitizenBio": null
+ },
+ "canon": [
+  {
+   "cycle": null,
+   "source": "drive-archive",
+   "title": "cycle_pulse_edition_95",
+   "text": "Nina Chen, D8 Councilmember, formally speaks as a member of the Civic Reform Coalition (CRC) after a roster reconciliation closed the faction-attribution gap from cycle 94."
+  },
+  {
+   "cycle": null,
+   "source": "drive-archive",
+   "title": "mara_directive_c99",
+   "text": "## Nina Chen — D8 Councilmember, CRC - **Acceptance:** Public statement naming what D8's six-minute performance result means for the CRC's position; explicit response to the cost correction ($420→$2,807→$900 amortized) and whether the corrected figure changes the fiscal objection. - **Silence consequence:** D8 runs the program's best expansion numbers with no voice from D8's council member interpreting them."
+  },
+  {
+   "cycle": 85,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 85 (Part 1)",
+   "text": "CRC member Nina Chen was skeptical of the program's design from the beginning."
+  }
+ ]
+}

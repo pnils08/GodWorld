@@ -1,0 +1,90 @@
+{
+ "popid": "POP-00019",
+ "name": "Isley Kelley",
+ "tier": "1",
+ "status": "Active",
+ "row": {
+  "RoleType": "Shortstop, Oakland A's Legend",
+  "Neighborhood": "Rockridge",
+  "OrginCity": "Mississippi",
+  "BirthYear": "2008",
+  "ageAt2042": 34,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "spouseName": null,
+  "NumChildren": "4",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Oakland Athletics",
+  "CareerStage": "senior",
+  "CitizenBio": "Drafted in the first round in 2025, came up with Cincinnati and was traded to the A's in 2028. Rookie of the Year in 2026, three-time MVP (2032, 2034, 2035), 2032 World Series MVP and batting champion, three home run titles and six World Series rings with Oakland. Sits at 499 career home runs and is under contract through 2043. Studied theology and serves as an honorary deacon at Foothill Baptist Tabernacle."
+ },
+ "canon": [
+  {
+   "cycle": 100,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 100 (Full)",
+   "text": "Isley Kelley was born in Mississippi."
+  },
+  {
+   "cycle": 110,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Lore 110 (Full)",
+   "text": "Isley Kelley is a 33-year-old shortstop for the Oakland Athletics."
+  },
+  {
+   "cycle": null,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 83 (Part 2)",
+   "text": "Isley Kelley is a 34-year-old shortstop for the Oakland A's and is a free agent after this season."
+  },
+  {
+   "cycle": 99,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 99 (Part 1)",
+   "text": "Isley Kelley is a 34-year-old shortstop for the Oakland A's and a free agent after the current season."
+  },
+  {
+   "cycle": 100,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 100 (Full)",
+   "text": "Isley Kelley's father worked those fields, distilling whiskey the way his father did before him."
+  },
+  {
+   "cycle": null,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 84 (Part 2)",
+   "text": "It came from a ballpark at half-capacity in the February sun, and it came at the exact moment that Isley Kelley stepped into the left-hand batter's box for his first spring training at-bat of what everyone in Oakland already knows will be his final season."
+  },
+  {
+   "cycle": 100,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 100 (Full)",
+   "text": "Isley Kelley has career totals of 447 home runs and 2,398 hits, with a lifetime batting average of .284."
+  },
+  {
+   "cycle": 100,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 100 (Full)",
+   "text": "Isley Kelley attends Allen Temple Baptist Church every Sunday morning, sitting in the fourth pew left side, reading his mother’s Bible near an oak tree."
+  },
+  {
+   "cycle": 100,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 100 (Full)",
+   "text": "This is the final year of Isley Kelley’s contract — the last guaranteed season of a career that has produced three MVP trophies, 447 home runs, and 2,398 hits."
+  },
+  {
+   "cycle": 100,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 100 (Full)",
+   "text": "And on Sunday mornings, before the games and the cameras and the questions about what comes next, he sits in a pew at Allen Temple and reads from a book that’s older than his career. ----- THE RIVER AND THE GLOVE To understand Isley Kelley, you have to understand where he came from."
+  },
+  {
+   "cycle": null,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 84 (Part 2)",
+   "text": "Isley Kelley, a 37-year-old shortstop, is playing in his final season with the Oakland A's."
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+{
+ "popid": "POP-00014",
+ "name": "Tanya Cruz",
+ "tier": "1",
+ "status": "Active",
+ "row": {
+  "RoleType": "Sideline Reporter",
+  "Neighborhood": "Laurel",
+  "OrginCity": "Oakland",
+  "BirthYear": "2003",
+  "ageAt2042": 39,
+  "Gender": "female",
+  "MaritalStatus": "married",
+  "spouseName": null,
+  "NumChildren": "4",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Bay Tribune",
+  "CareerStage": "mid-career",
+  "CitizenBio": null
+ },
+ "canon": []
+}

@@ -1,0 +1,23 @@
+{
+ "popid": "POP-00508",
+ "name": "Freddie Silecki",
+ "tier": "2",
+ "status": "Active",
+ "row": {
+  "RoleType": "Former MUBA player, Hall of Famer",
+  "Neighborhood": "Piedmont Ave",
+  "OrginCity": "",
+  "BirthYear": "1985",
+  "ageAt2042": 57,
+  "Gender": "male",
+  "MaritalStatus": "single",
+  "spouseName": null,
+  "NumChildren": "0",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": null,
+  "CareerStage": "retired",
+  "CitizenBio": "Retired MUBA Hall of Famer living in Piedmont Ave. One of three HOFers who settled in Oakland after their careers, reflecting the city's gravitational pull during the dynasty era."
+ },
+ "canon": []
+}

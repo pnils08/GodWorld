@@ -1,0 +1,23 @@
+{
+ "popid": "POP-00536",
+ "name": "Evan Morello",
+ "tier": "2",
+ "status": "Active",
+ "row": {
+  "RoleType": "Actor",
+  "Neighborhood": "Uptown",
+  "OrginCity": "",
+  "BirthYear": "2005",
+  "ageAt2042": 37,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "spouseName": "Aaliyah Santos",
+  "NumChildren": "2",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "SELF_EMPLOYED",
+  "CareerStage": "mid-career",
+  "CitizenBio": null
+ },
+ "canon": []
+}

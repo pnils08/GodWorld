@@ -1,0 +1,30 @@
+{
+ "popid": "POP-00158",
+ "name": "Kai Marston",
+ "tier": "2",
+ "status": "Active",
+ "row": {
+  "RoleType": "Journalist, Arts & Entertainment",
+  "Neighborhood": "Rockridge",
+  "OrginCity": "Oakland",
+  "BirthYear": "2010",
+  "ageAt2042": 32,
+  "Gender": "female",
+  "MaritalStatus": "single",
+  "spouseName": null,
+  "NumChildren": "0",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Bay Tribune",
+  "CareerStage": "early-career",
+  "CitizenBio": null
+ },
+ "canon": [
+  {
+   "cycle": 88,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 88 (Part 1)",
+   "text": "CULTURE / SEASONAL — OAKLAND ------------------------------------------------------------ **Where September Comes In Through the Front Door** By Kai Marston | Bay Tribune Arts & Entertainment By nine o'clock Friday night, the stretch of Telegraph between 19th and 23rd was doing what it does the first Friday of every month — filling in from the edges."
+  }
+ ]
+}

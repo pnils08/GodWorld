@@ -1,0 +1,36 @@
+{
+ "popid": "POP-00760",
+ "name": "Yael Bauer",
+ "tier": "2",
+ "status": "Active",
+ "row": {
+  "RoleType": "Senior Pastor / Faith Leader",
+  "Neighborhood": "Piedmont Ave",
+  "OrginCity": "Oakland",
+  "BirthYear": "1992",
+  "ageAt2042": 50,
+  "Gender": "female",
+  "MaritalStatus": "single",
+  "spouseName": null,
+  "NumChildren": "0",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "West Oakland Community Center",
+  "CareerStage": "mid-career",
+  "CitizenBio": null
+ },
+ "canon": [
+  {
+   "cycle": 101,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 101 (Part 2)",
+   "text": "Yael Bauer is a rabbi at the B'nai Tikvah Synagogue on Piedmont Avenue and expanded its pantry and grief circles."
+  },
+  {
+   "cycle": 101,
+   "source": null,
+   "title": "",
+   "text": "[TYPE: edition | C101] Yael Bauer (Rabbi, B'nai Tikvah Synagogue; expanded pantry and grief circles) appeared in Edition 101 in 1 section(s): Edition."
+  }
+ ]
+}

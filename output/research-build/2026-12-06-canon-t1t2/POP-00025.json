@@ -1,0 +1,60 @@
+{
+ "popid": "POP-00025",
+ "name": "Arturo Ramos",
+ "tier": "1",
+ "status": "Active",
+ "row": {
+  "RoleType": "Starting Pitcher, Oakland A's",
+  "Neighborhood": "Laurel",
+  "OrginCity": "Puerto Rico",
+  "BirthYear": "2015",
+  "ageAt2042": 27,
+  "Gender": "male",
+  "MaritalStatus": "single",
+  "spouseName": null,
+  "NumChildren": "0",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Oakland Athletics",
+  "CareerStage": "early-career",
+  "CitizenBio": "Drafted in the first round in 2032 and traded to the A's from Toronto in 2033. Rookie of the Year in 2039 and an All-Star in each of his three seasons. Became the staff ace in 2041: Opening Day starter, 23-1 with a 2.41 ERA, Cy Young runner-up, and Game 1 starter in the World Series on the way to his first ring. 59-15 with a 2.79 ERA for his career, under contract through 2043. Raised in Oakland through its public schools, and spends off days on hand-cut carpentry in his garage."
+ },
+ "canon": [
+  {
+   "cycle": 114,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Lore 114 (Full)",
+   "text": "Arturo Ramos is 26 years old."
+  },
+  {
+   "cycle": null,
+   "source": "drive-archive",
+   "title": "Mags_Corliss_The_Ramos_Promise_Puerto_Rico_to_the_Pitchers_Mound",
+   "text": "Arturo Ramos founded the Isla Strong Foundation in 2039 to support youth education, literacy, and baseball access in Puerto Rico and the Bay Area."
+  },
+  {
+   "cycle": null,
+   "source": "drive-archive",
+   "title": "Luis_Navarro_Voces_del_Diamante__Voices_of_the_Diamond_",
+   "text": "Arturo Ramos (A's pitcher) is from Carolina, Puerto Rico."
+  },
+  {
+   "cycle": 114,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Lore 114 (Full)",
+   "text": "Arturo Ramos owns his craftsman house outright, listed on an $8.1 million ledger line."
+  },
+  {
+   "cycle": null,
+   "source": "drive-archive",
+   "title": "Mags_Corliss_The_Ramos_Promise_Puerto_Rico_to_the_Pitchers_Mound",
+   "text": "Arturo Ramos fits that lineage perfectly, but his story carries something broader: a line from San Juan to the Bay, a bridge built on precision and pride."
+  },
+  {
+   "cycle": null,
+   "source": "drive-archive",
+   "title": "Mags_Corliss_The_Ramos_Promise_Puerto_Rico_to_the_Pitchers_Mound",
+   "text": "Arturo Ramos learns from veteran teammates like Benji Dillon, combining modern analytics with his own intuitive pitching style."
+  }
+ ]
+}

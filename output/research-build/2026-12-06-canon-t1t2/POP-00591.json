@@ -1,0 +1,42 @@
+{
+ "popid": "POP-00591",
+ "name": "Selena Grant",
+ "tier": "2",
+ "status": "Active",
+ "row": {
+  "RoleType": "Journalist - The Oakland Oaks Beat Reporter",
+  "Neighborhood": "West Oakland",
+  "OrginCity": "Chicago",
+  "BirthYear": "2006",
+  "ageAt2042": 36,
+  "Gender": "female",
+  "MaritalStatus": "married",
+  "spouseName": "Ronald Williams",
+  "NumChildren": "1",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Bay Tribune",
+  "CareerStage": "mid-career",
+  "CitizenBio": "Grew up watching Bulls games at her grandmother's apartment and played Division III point guard at Oberlin. Covered the Bulls for the Tribune's Chicago bureau from the branch's first night — five years on the beat through Paulson's run: the three kids he picked from the world, the deadline the front office on West Madison went all-in, the summer the city read his silence. Covered Adash Stanley from his first Bulls tape. 'I watched this team play fifty-four games before I was willing to call it real.' The Tribune relocated her to Oakland to follow Paulson from Chicago and cover the expansion Oaks. Calls Anthony Raines on Tuesdays to argue whether basketball numbers mean what baseball's do."
+ },
+ "canon": [
+  {
+   "cycle": null,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 86 (Part 2)",
+   "text": "By Selena Grant | Bay Tribune Chicago Bureau Let's be precise about what the Bulls ownership group said this week: \"Long term commitments were not made.\""
+  },
+  {
+   "cycle": 86,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 86 (Part 2)",
+   "text": "At 56-22, that silence is its own statement.* By Selena Grant | Bay Tribune Chicago Bureau Let's be precise about what the Bulls ownership group said this week: \"Long term commitments were not made.\""
+  },
+  {
+   "cycle": 107,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Lore 107 (Full)",
+   "text": "Selena Grant (POP-00591), the thirty-six-year-old beat reporter who had arrived from Chicago to cover the Oakland Oaks for the *Bay Tribune*, lived only a few blocks away."
+  }
+ ]
+}

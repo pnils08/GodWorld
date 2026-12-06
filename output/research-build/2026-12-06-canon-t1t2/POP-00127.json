@@ -1,0 +1,30 @@
+{
+ "popid": "POP-00127",
+ "name": "Mason Miller",
+ "tier": "1",
+ "status": "Active",
+ "row": {
+  "RoleType": "Sports Analyst A's / Retired HOF A's Closer",
+  "Neighborhood": "Downtown",
+  "OrginCity": "Oakland",
+  "BirthYear": "2000",
+  "ageAt2042": 42,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "spouseName": null,
+  "NumChildren": "4",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Oakland Athletics",
+  "CareerStage": "mid-career",
+  "CitizenBio": "Drafted in the third round in 2021 and debuted with the A's in 2023. Closed for Oakland from 2023 to 2030 and from 2032 to 2034, with a season in San Diego in 2031, and won four World Series rings (2027, 2028, 2030, 2034). Thirteen-time All-Star (2024 to 2036) and four-time Reliever of the Year (2028, 2032, 2033, 2034), including 54 saves and a 0.53 ERA in 2032. Finished with San Diego in 2036 and 2037 and retired in 2040 with 600 saves, a 2.25 ERA and 1,004 strikeouts."
+ },
+ "canon": [
+  {
+   "cycle": "118",
+   "source": "saturday-sweep",
+   "title": "undocked_c118_nia-rook_packet-v2_openai-gpt-6-luna-0023",
+   "text": "Mason Miller is a sports analyst in Downtown, a retired Hall of Fame A’s closer."
+  }
+ ]
+}

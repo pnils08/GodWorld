@@ -1,0 +1,23 @@
+{
+ "popid": "POP-00057",
+ "name": "Rachel Torres",
+ "tier": "2",
+ "status": "Active",
+ "row": {
+  "RoleType": "Public Safety",
+  "Neighborhood": "Uptown",
+  "OrginCity": "Oakland",
+  "BirthYear": "1999",
+  "ageAt2042": 43,
+  "Gender": "female",
+  "MaritalStatus": "divorced",
+  "spouseName": null,
+  "NumChildren": "0",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Bay Tribune",
+  "CareerStage": "mid-career",
+  "CitizenBio": "Born 1999, Oakland. Former Oakland Police Department public information officer who crossed over to journalism; the rank rides along as an earned credential, not a current commission, and the Tribune keeps it on her byline because it is the whole reason readers trust the copy. Covers crime, safety events and the OPD interface from Uptown. Writes incident analysis rather than incident reports — pursuit protocols, dispatch categories, what \"no report filed\" actually means — and interviews officers by name, age and years of service. Finds the story in the gap between what happened and how it got categorized. Masters degree, divorced, no children. A quarter-century across the two careers; last promoted C98. Her net worth outruns her Tribune salary several times over: the police years are still on the books."
+ },
+ "canon": []
+}

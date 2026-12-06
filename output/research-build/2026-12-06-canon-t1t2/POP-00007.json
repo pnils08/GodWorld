@@ -1,0 +1,90 @@
+{
+ "popid": "POP-00007",
+ "name": "Hal Richmond",
+ "tier": "1",
+ "status": "Active",
+ "row": {
+  "RoleType": "Journalist, Senior Historian",
+  "Neighborhood": "West Oakland",
+  "OrginCity": "Oakland",
+  "BirthYear": "1980",
+  "ageAt2042": 62,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "spouseName": null,
+  "NumChildren": "2",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Bay Tribune",
+  "CareerStage": "senior",
+  "CitizenBio": "Has covered Oakland baseball for four decades at the Bay Tribune, rising from sports reporter to senior columnist to the history desk, where the paper keeps its memory. Writes first-person legacy essays on the A's dynasty, which he dated 2027 to 2035 in \"Letters from the Golden Era,\" and frames players who leave as graduating, not falling. Watched the 2031 World Series clincher from the Coliseum press box and timed the nine-minute ovation on his stopwatch out of habit. Carries a black drugstore notebook he rarely opens. Lets readers watch him work a question out rather than hand them a polished conclusion, and files when it's ready."
+ },
+ "canon": [
+  {
+   "cycle": 107,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Lore 107 (Full)",
+   "text": "Hal Richmond is a 62-year-old senior historian at the Bay Tribune."
+  },
+  {
+   "cycle": 100,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 100 (Full)",
+   "text": "Hal Richmond, a mid‑twenties cub reporter, learned from a Seals veteran that his job was to uncover the true reasons behind scores, not just report them"
+  },
+  {
+   "cycle": 107,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Lore 107 (Full)",
+   "text": "# The Long View from Ninth Street: Hal Richmond and the Weight of the Ledger In the early mornings before the trucks from the produce terminal finished backing into the narrow alleys off Webster, Hal Richmond would stand by the window of his third-floor apartment in Chinatown, waiting for the water in his kettle to come to a boil."
+  },
+  {
+   "cycle": 107,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Lore 107 (Full)",
+   "text": "# The Long View from Ninth Street: Hal Richmond and the Weight of the Ledger a Tribune column out loud to an empty kitchen; in Y3C1, looking across the kitchen table at the gray light, he had found himself quietly wondering whether the work still mattered the way it used to."
+  },
+  {
+   "cycle": 100,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 100 (Full)",
+   "text": "Hal Richmond will retire from the Bay Tribune following the award in 2040 (retiring in 2041)."
+  },
+  {
+   "cycle": 107,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Lore 107 (Full)",
+   "text": "# The Long View from Ninth Street: Hal Richmond and the Weight of the Ledger security gates of the herb shops and bakeries were already rattling upward on their oiled tracks."
+  },
+  {
+   "cycle": 107,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Lore 107 (Full)",
+   "text": "His byline had introduced him as a sports reporter, then a senior columnist, and eventually as the Senior Historian—a title that conferred neither extra administrative authority nor relief from filing on deadline, but simply acknowledged what the newsroom had long known: Hal Richmond was where the paper kept its memory."
+  },
+  {
+   "cycle": 107,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Lore 107 (Full)",
+   "text": "# The Long View from Ninth Street: Hal Richmond and the Weight of the Ledger that conferred neither extra administrative authority nor relief from filing on deadline, but simply acknowledged what the newsroom had long known: Hal Richmond was where the paper kept its memory."
+  },
+  {
+   "cycle": null,
+   "source": "drive-canon",
+   "title": "elliot_abraham_origins.md",
+   "text": "-- Hal Richmond ############################################################ NAMES INDEX ############################################################ POP-00799 | Jax Caldera | Freelance Accountability Columnist POP-00019 | Isley Kelley | A's Shortstop Legend POP-00158 | Kai Marston | Arts & Entertainment Reporter OFFICIAL | Elliot Abraham | General Manager, Oakland Oaks OFFICIAL | Mike Paulson | Head of Basketball Ops (Oaks) / GM (A's) OFFICIAL | Elias Varek | Owner, Oakland Oaks / Founder, Civi"
+  },
+  {
+   "cycle": 100,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 100 (Full)",
+   "text": "Mike Paulson — Part I: “The Carpenter’s Line” (Finalized Version) Author: Hal Richmond, for The Richmond Archive Collection Mike Paulson was born to Lars Paulson and Maureen Shannon-Paulson, a pairing that read like a Chicago fairy tale: a stoic Swedish carpenter and a fiery Irish-Italian soul from Bridgeport."
+  },
+  {
+   "cycle": 100,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 100 (Full)",
+   "text": "Origins - Vinnie Keane Vinnie Keane - The Complete Origins (Parts I through IV) Written by Hal Richmond Part I - The Dock and the Dream He came from the water."
+  }
+ ]
+}

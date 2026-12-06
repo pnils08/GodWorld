@@ -1,0 +1,36 @@
+{
+ "popid": "POP-00763",
+ "name": "Kenji Tanaka",
+ "tier": "2",
+ "status": "Active",
+ "row": {
+  "RoleType": "Senior Pastor / Faith Leader",
+  "Neighborhood": "Chinatown",
+  "OrginCity": "Oakland",
+  "BirthYear": "1997",
+  "ageAt2042": 45,
+  "Gender": "male",
+  "MaritalStatus": "single",
+  "spouseName": null,
+  "NumChildren": "0",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "West Oakland Community Center",
+  "CareerStage": "mid-career",
+  "CitizenBio": null
+ },
+ "canon": [
+  {
+   "cycle": "113",
+   "source": "saturday-sweep",
+   "title": "culture_c113_elliot-graye_packet-v2_anthropic-claude-sonnet-5-5",
+   "text": "Kenji Tanaka is a senior pastor and faith leader in Chinatown."
+  },
+  {
+   "cycle": "112",
+   "source": "saturday-sweep",
+   "title": "civic_c112_lila-mezran_packet-v2_anthropic-claude-haiku-5-5",
+   "text": "Kenji Tanaka, senior pastor in Chinatown, sees the people the census does not."
+  }
+ ]
+}

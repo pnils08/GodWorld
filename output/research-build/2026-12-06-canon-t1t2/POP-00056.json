@@ -1,0 +1,23 @@
+{
+ "popid": "POP-00056",
+ "name": "Mint Condition",
+ "tier": "2",
+ "status": "Active",
+ "row": {
+  "RoleType": "Unknown Speculative Internet Blogger",
+  "Neighborhood": "Downtown",
+  "OrginCity": "Oakland",
+  "BirthYear": "2020",
+  "ageAt2042": 22,
+  "Gender": "male",
+  "MaritalStatus": "single",
+  "spouseName": null,
+  "NumChildren": "0",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "SELF_EMPLOYED",
+  "CareerStage": "early-career",
+  "CitizenBio": null
+ },
+ "canon": []
+}

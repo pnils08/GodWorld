@@ -1,0 +1,36 @@
+{
+ "popid": "POP-00031",
+ "name": "Martin Richards",
+ "tier": "1",
+ "status": "Active",
+ "row": {
+  "RoleType": "Third Baseman, Kansas City Royals",
+  "Neighborhood": "Piedmont Ave",
+  "OrginCity": "Maryland",
+  "BirthYear": "2012",
+  "ageAt2042": 30,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "spouseName": "Sakura Foster",
+  "NumChildren": "2",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "UNTRACKED",
+  "CareerStage": "mid-career",
+  "CitizenBio": "Drafted by the A's in the first round in 2028 and debuted in 2033. Spent nine seasons at third base in Oakland: three-time All-Star (2034, 2037, 2038), two Gold Gloves (2034, 2037) and two World Series rings. Broke out in 2036 with a .311 average and 30 home runs, and in 2040 posted 6.8 WAR without an error at third. Lost his everyday job to a rookie in C99 and was traded to the Mets at the C101 deadline. Signed with the Royals as a free agent after the 2041 season. Career .283 hitter with 179 home runs and 35.9 WAR. Still keeps his home in Oakland and flies back on off days."
+ },
+ "canon": [
+  {
+   "cycle": 114,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Lore 114 (Full)",
+   "text": "Martin Richards is 30 years old."
+  },
+  {
+   "cycle": 88,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 88 (Part 1)",
+   "text": "And then Martin Richards hit two home runs."
+  }
+ ]
+}

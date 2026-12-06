@@ -1,0 +1,54 @@
+{
+ "popid": "POP-00051",
+ "name": "Desmond Morton",
+ "tier": "2",
+ "status": "Active",
+ "row": {
+  "RoleType": "Left Fielder, Oakland A's",
+  "Neighborhood": "Chinatown",
+  "OrginCity": "Netherlands",
+  "BirthYear": "2017",
+  "ageAt2042": 25,
+  "Gender": "male",
+  "MaritalStatus": "single",
+  "spouseName": null,
+  "NumChildren": "0",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Oakland Athletics",
+  "CareerStage": "early-career",
+  "CitizenBio": null
+ },
+ "canon": [
+  {
+   "cycle": null,
+   "source": "drive-canon",
+   "title": "Mags_Corliss_Tomorrows_Triad_The_Next_Three_Who_Could_Carry_Oakland_Final.txt",
+   "text": "Desmond Morton was raised in Amsterdam's Bijlmermeer district."
+  },
+  {
+   "cycle": "113",
+   "source": "saturday-sweep",
+   "title": "culture_c113_tamsin-pruitt_packet-v2_anthropic-claude-sonnet-5-5",
+   "text": "Desmond Morton moved from Jack London to Chinatown this cycle."
+  },
+  {
+   "cycle": "113",
+   "source": "saturday-sweep",
+   "title": "sports_c113_anthony-raines_packet-v2_anthropic-claude-sonnet-5-5",
+   "text": "Desmond Morton currently has 285 at‑bats, a batting average of .291, 7 home runs, and 44 RBIs."
+  },
+  {
+   "cycle": "113",
+   "source": "saturday-sweep",
+   "title": "culture_c113_tamsin-pruitt_packet-v2_anthropic-claude-sonnet-5-5",
+   "text": "The record doesn't say when her husband died or how long she looked for the place. **Desmond Morton**, the A's left fielder, moved from Jack London to Chinatown."
+  },
+  {
+   "cycle": "114",
+   "source": "saturday-sweep",
+   "title": "culture_c114_ines-sorensen_packet-v2_anthropic-claude-sonnet-5-5-1815",
+   "text": "Mariana Kapoor is a Chinatown student who knows player Desmond Morton through her friend Eshe; Eshe's mom is a fan of Morton."
+  }
+ ]
+}

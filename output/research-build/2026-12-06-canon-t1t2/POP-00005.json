@@ -1,0 +1,45 @@
+{
+ "popid": "POP-00005",
+ "name": "Mags Corliss",
+ "tier": "2",
+ "status": "Active",
+ "row": {
+  "RoleType": "Editor-in-Chief",
+  "Neighborhood": "Lake Merritt",
+  "OrginCity": "Oakland",
+  "BirthYear": "1986",
+  "ageAt2042": 56,
+  "Gender": "female",
+  "MaritalStatus": "married",
+  "spouseName": "Robert Corliss",
+  "NumChildren": "2",
+  "childrenNames": [
+   "Sarah Corliss",
+   "Michael Corliss"
+  ],
+  "parentNames": [],
+  "employer": "Bay Tribune",
+  "CareerStage": "senior",
+  "CitizenBio": null
+ },
+ "canon": [
+  {
+   "cycle": 105,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Lore 105 (Full)",
+   "text": "Mags Corliss is 55 years old."
+  },
+  {
+   "cycle": null,
+   "source": "drive-canon",
+   "title": "Bay_Tribune_Oakland_Media_Cannon_Text_Mirror_Full_2026-01-07.txt (Part 2)",
+   "text": "Mags Corliss has been married for thirty years and has two grown children."
+  },
+  {
+   "cycle": 100,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 100 (Full)",
+   "text": "Mags Corliss lives a few blocks from Lake Merritt and walks there in the mornings."
+  }
+ ]
+}

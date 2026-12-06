@@ -1,0 +1,30 @@
+{
+ "popid": "POP-01059",
+ "name": "Brody Kale",
+ "tier": "2",
+ "status": "Active",
+ "row": {
+  "RoleType": "influencer",
+  "Neighborhood": "Laurel",
+  "OrginCity": "",
+  "BirthYear": "2010",
+  "ageAt2042": 32,
+  "Gender": "",
+  "MaritalStatus": "single",
+  "spouseName": null,
+  "NumChildren": "0",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Pacific Standard Architecture",
+  "CareerStage": "entry-level",
+  "CitizenBio": null
+ },
+ "canon": [
+  {
+   "cycle": 92,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Dispatch 92 (Full)",
+   "text": "Brody Kale is a media influencer who livestreams gallery hops and recognizes high-quality musical moments."
+  }
+ ]
+}

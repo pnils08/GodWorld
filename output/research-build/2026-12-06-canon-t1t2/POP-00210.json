@@ -1,0 +1,48 @@
+{
+ "popid": "POP-00210",
+ "name": "Depak Ying",
+ "tier": "2",
+ "status": "Active",
+ "row": {
+  "RoleType": "Server",
+  "Neighborhood": "Rockridge",
+  "OrginCity": "",
+  "BirthYear": "1991",
+  "ageAt2042": 51,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "spouseName": null,
+  "NumChildren": "3",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "UNTRACKED",
+  "CareerStage": "senior",
+  "CitizenBio": null
+ },
+ "canon": [
+  {
+   "cycle": "105",
+   "source": "saturday-sweep",
+   "title": "culture_c105_sharon-okafor_packet-v2_deepseek-deepseek-chat",
+   "text": "## INTAKE NAMES: Melton Neilon | mentioned NAMES: Rick Walker | mentioned NAMES: Elio Perez | mentioned NAMES: Depak Ying | mentioned STORYLINE: city-depak-ying-story-signal | advanced HOOD: Dimond CLAIM: I haven't seen Benji Dillon around my neighborhood, but I've heard he was spotted at Dimond Pharmacy, which isn't too far from where I live in Temescal, and I'm curious what brought him to that part of town. | citizenVoice PRESS Melton Neilon <!-- SELF-SCORE: question-answered=no; affected-citi"
+  },
+  {
+   "cycle": "105",
+   "source": "saturday-sweep",
+   "title": "culture_c105_kai-marston_packet-v2_meta-llama-llama-3-3-70b-instruct",
+   "text": "The Corliss Family Block Party was indeed a fun event for the community, with Depak Ying, a server from Rockridge, noting that \"it sounds like a fun event for the community, I'm curious to see how it all comes together.\""
+  },
+  {
+   "cycle": "104",
+   "source": "saturday-sweep",
+   "title": "culture_c104_kai-marston_packet-v2_meta-llama-llama-3-3-70b-instruct",
+   "text": "I spotted Depak Ying, a server from Rockridge, taking a break to watch the show with his colleagues."
+  },
+  {
+   "cycle": "105",
+   "source": "saturday-sweep",
+   "title": "business_c105_business-desk_packet-v2_deepseek-deepseek-chat",
+   "text": "For now, the momentum favors those already rooted—Cozy Pot repainted its facade last month, Festive Fireside added outdoor heaters—but whether this uptick spreads beyond the core block remains the open question. ## INTAKE NAMES: Depak Ying | quoted-source STORYLINE: rockridge-depak-ying-story-signal | opened HOOD: Rockridge CLAIM: I’ve noticed more people walking around, especially in the evenings—places like Cozy Pot and HotSlice Pizza seem busier than usual."
+  }
+ ]
+}

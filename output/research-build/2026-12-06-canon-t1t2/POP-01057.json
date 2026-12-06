@@ -1,0 +1,36 @@
+{
+ "popid": "POP-01057",
+ "name": "Nina Reyes",
+ "tier": "2",
+ "status": "Active",
+ "row": {
+  "RoleType": "actress",
+  "Neighborhood": "Fruitvale",
+  "OrginCity": "",
+  "BirthYear": "1986",
+  "ageAt2042": 56,
+  "Gender": "",
+  "MaritalStatus": "single",
+  "spouseName": null,
+  "NumChildren": "0",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Bay Tribune",
+  "CareerStage": "entry-level",
+  "CitizenBio": null
+ },
+ "canon": [
+  {
+   "cycle": 70,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 70 (Part 2)",
+   "text": "— Nina Reyes (actress, 10, rising) — Derek Obi (reporter, 10, rising) — Jordan Steele (basketball, 10, rising, NEW) — Rowan Pierce (journalist, 55) — Tara Ellison (journalist, 35) JOURNALISTS: — Selena Grant (6 articles) — Anthony (6 articles) — Luis Navarro (4 articles) — Dr."
+  },
+  {
+   "cycle": null,
+   "source": "drive-canon",
+   "title": "Bay_Tribune_Oakland_Media_Cannon_Text_Mirror_Full_2026-01-07.txt (Part 3)",
+   "text": "Names Index: Nina Reyes (Manager, Crisis Coffee Co.); Christopher Carter (Barista, San Antonio); Tyrone Brown (Painter, Eastlake); Kenji Yamamoto (Behavioral Psychologist, UC Berkeley); Devon Nguyen (Janitor, Rockridge); Marcus Nelson (Warehouse Worker, Temescal) ────────────────────────────── Name: Sharon Okafor ────────────────────────────── Name: Sharon Okafor Role: Lifestyle & Social Dynamics Reporter Background: Psychology degree; writes about daily life, routines, behavior trends, local ri"
+  }
+ ]
+}

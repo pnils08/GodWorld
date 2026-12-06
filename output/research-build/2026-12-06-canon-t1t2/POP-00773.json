@@ -1,0 +1,23 @@
+{
+ "popid": "POP-00773",
+ "name": "Jada Rayes",
+ "tier": "2",
+ "status": "Active",
+ "row": {
+  "RoleType": "Editor-in-Chief, OakTown Echo",
+  "Neighborhood": "West Oakland",
+  "OrginCity": "Oakland",
+  "BirthYear": "1989",
+  "ageAt2042": 53,
+  "Gender": "female",
+  "MaritalStatus": "single",
+  "spouseName": null,
+  "NumChildren": "0",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "OakTown Echo",
+  "CareerStage": "mid-career",
+  "CitizenBio": null
+ },
+ "canon": []
+}

@@ -1,0 +1,36 @@
+{
+ "popid": "POP-00768",
+ "name": "Eleanor Bishop",
+ "tier": "2",
+ "status": "Active",
+ "row": {
+  "RoleType": "Senior Pastor / Faith Leader",
+  "Neighborhood": "Lake Merritt",
+  "OrginCity": "Oakland",
+  "BirthYear": "1974",
+  "ageAt2042": 68,
+  "Gender": "female",
+  "MaritalStatus": "single",
+  "spouseName": null,
+  "NumChildren": "0",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "West Oakland Community Center",
+  "CareerStage": "retired",
+  "CitizenBio": null
+ },
+ "canon": [
+  {
+   "cycle": "111",
+   "source": "saturday-sweep",
+   "title": "culture_c111_elliot-graye_packet-v2_anthropic-claude-haiku-5-5",
+   "text": "Eleanor Bishop is the current leader of Lakeshore Unitarian Universalist Fellowship."
+  },
+  {
+   "cycle": "111",
+   "source": "saturday-sweep",
+   "title": "culture_c111_elliot-graye_packet-v2_anthropic-claude-haiku-5-5",
+   "text": "Eleanor Bishop."
+  }
+ ]
+}

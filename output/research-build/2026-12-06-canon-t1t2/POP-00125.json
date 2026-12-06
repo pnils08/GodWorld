@@ -1,0 +1,25 @@
+{
+ "popid": "POP-00125",
+ "name": "Paul Skenes",
+ "tier": "1",
+ "status": "Retired",
+ "row": {
+  "RoleType": "Retired former As",
+  "Neighborhood": "Lake Merritt",
+  "OrginCity": "Oakland",
+  "BirthYear": "2004",
+  "ageAt2042": 38,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "spouseName": null,
+  "NumChildren": "4",
+  "childrenNames": [
+   "Marcus Skenes"
+  ],
+  "parentNames": [],
+  "employer": "Oakland Athletics",
+  "CareerStage": "retired",
+  "CitizenBio": "Drafted in the first round in 2023 and won Rookie of the Year with the Pirates in 2024. Added a Gold Glove in 2027, the Cy Young in 2029 and three All-Star selections (2024, 2028, 2029). Pitched for San Diego in 2030, then spent 2031 to 2033 in the A's rotation and won a World Series ring in 2031. Retired in 2040 with 141 wins, 1,549 strikeouts and a 3.14 ERA."
+ },
+ "canon": []
+}

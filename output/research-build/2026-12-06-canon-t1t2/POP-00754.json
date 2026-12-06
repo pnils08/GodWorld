@@ -1,0 +1,48 @@
+{
+ "popid": "POP-00754",
+ "name": "Ophelia Brenner",
+ "tier": "2",
+ "status": "Active",
+ "row": {
+  "RoleType": "Senior Pastor / Faith Leader",
+  "Neighborhood": "Fruitvale",
+  "OrginCity": "Oakland",
+  "BirthYear": "1979",
+  "ageAt2042": 63,
+  "Gender": "female",
+  "MaritalStatus": "single",
+  "spouseName": null,
+  "NumChildren": "0",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "West Oakland Community Center",
+  "CareerStage": "mid-career",
+  "CitizenBio": null
+ },
+ "canon": [
+  {
+   "cycle": 99,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 99 (Part 2)",
+   "text": "Ophelia Brenner is the Pastor of Foothill Baptist Tabernacle in East Oakland."
+  },
+  {
+   "cycle": null,
+   "source": null,
+   "title": "",
+   "text": "[TYPE: edition | C99] Ophelia Brenner (Pastor, Foothill Baptist Tabernacle, East Oakland; 5,000-member congregation (N1)) appeared in Edition 99 in 1 section(s): Edition."
+  },
+  {
+   "cycle": null,
+   "source": null,
+   "title": "",
+   "text": "[TYPE: edition | C99] Edition 99 returning citizen: Ophelia Brenner (POP-00754) — Pastor, Foothill Baptist Tabernacle, East Oakland (N1)"
+  },
+  {
+   "cycle": null,
+   "source": "drive-canon",
+   "title": "c100_notebooklm_corliss_faith.txt",
+   "text": "POP-00754 | Ophelia Brenner | Dr., Foothill Baptist Tabernacle POP-00789 | Elias Varek | Tech Sector Anchor, Varek POP-00019 | Isley Kelley | Shortstop, Oakland Athletics ############################################################ CITIZEN USAGE LOG ############################################################ - **POP-00754 (Ophelia Brenner)**: Mentioned implicitly as the leader keeping the doors open at Foothill Baptist Tabernacle during community hardship. - **POP-00789 (Elias Varek)**: Cited a"
+  }
+ ]
+}

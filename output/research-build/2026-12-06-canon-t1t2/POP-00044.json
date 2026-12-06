@@ -1,0 +1,48 @@
+{
+ "popid": "POP-00044",
+ "name": "Elliott Crane",
+ "tier": "2",
+ "status": "Active",
+ "row": {
+  "RoleType": "City Council District 6",
+  "Neighborhood": "Uptown",
+  "OrginCity": "Oakland",
+  "BirthYear": "1981",
+  "ageAt2042": 61,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "spouseName": null,
+  "NumChildren": "0",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "City of Oakland",
+  "CareerStage": "senior",
+  "CitizenBio": null
+ },
+ "canon": [
+  {
+   "cycle": null,
+   "source": "drive-archive",
+   "title": "mara_directive_c99",
+   "text": "## Elliott Crane — D6 Councilmember, CRC - **Agent:** `civic-office-crc-faction` (Crane individual) - **Address:** You're back, you voted ninth, and District 6 has been quiet in the record across consecutive cycles — name the district's priorities entering the next arc: what D6 is watching in the INIT-007 implementation, whether the OARI coverage in the district is operating as your constituents expect, and what the health-related absence taught you about what your district needs from a council "
+  },
+  {
+   "cycle": null,
+   "source": null,
+   "title": "",
+   "text": "[TYPE: civic-statement | C99] Elliott Crane (crc_faction) C99 statement on D6 priorities / return from absence / apprenticeship pipeline / OARI D6 coverage: \"D6 went cycles without a council voice."
+  },
+  {
+   "cycle": null,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 83 (Part 1)",
+   "text": "Elliott Crane participated remotely in the Baylight District bond vote due to recovery from an injury."
+  },
+  {
+   "cycle": null,
+   "source": null,
+   "title": "",
+   "text": "[TYPE: edition | C100] Edition 100 returning citizen: Elliott Crane — City Council, D6, CRC; strain working group partner, back from absence (Q1)"
+  }
+ ]
+}

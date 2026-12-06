@@ -1,0 +1,1420 @@
+[
+ {
+  "popid": "POP-00001",
+  "name": "Vinnie Keane",
+  "tier": "1",
+  "status": "Active",
+  "row": {
+   "RoleType": "Former Designated Hitter, Oakland A's Legend",
+   "Neighborhood": "Piedmont Ave",
+   "OrginCity": "Boston, MA",
+   "BirthYear": "2005",
+   "ageAt2042": 37,
+   "Gender": "male",
+   "MaritalStatus": "married",
+   "spouseName": "Amara Keane",
+   "NumChildren": "0",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "Oakland Athletics",
+   "CareerStage": "mid-career",
+   "CitizenBio": "The youngest of five children of a dock fisherman and a high school English teacher, who grew up loud, loyal and broke. Broke his foot as a freshman at UMass, went undrafted and signed with the A's in 2025 as a no-bonus invite, then finished second in Rookie of the Year voting. Spent all seventeen seasons in Oakland, through 2041, with 436 home runs, seven World Series rings, the 2031 MVP and the home run that ended the 2031 World Series. Hit a three-run homer in his last regular-season at bat and played third base in the Game 5 clincher, his final game. Plays with joy and patience, uses the whole field, keeps his rituals and remembers every rookie's name, and says \"I'm not interested in being adored. I'm interested in being useful.\" Founded the free Vinnie Keane Firehouse 29 West Oakland Baseball Academy in a rehabbed firehouse on Mandela Parkway, still drops in unannounced, and hosts the annual Keane for Kids Gala."
+  },
+  "canon": [
+   {
+    "cycle": null,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 83 (Part 2)",
+    "text": "Vinnie Keane is a 37-year-old player for the Oakland A's who is in a bench role."
+   },
+   {
+    "cycle": null,
+    "source": "drive-canon",
+    "title": "vinnie_keane_farewell.md",
+    "text": "Vinnie Keane was born in Boston, Massachusetts."
+   },
+   {
+    "cycle": 93,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 93 (Part 2)",
+    "text": "Vinnie Keane is a 37-year-old Oakland A's designated hitter in his final professional season."
+   },
+   {
+    "cycle": 112,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 112 (Frame)",
+    "text": "Vinnie Keane has retired from playing for the Oakland Athletics and is adjusting to life off the field."
+   },
+   {
+    "cycle": 100,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 100 (Full)",
+    "text": "Vinnie Keane was born in Massachusetts, youngest of five children."
+   },
+   {
+    "cycle": 100,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 100 (Full)",
+    "text": "Vinnie Keane grew up in a two‑bedroom house with a harbor dock."
+   },
+   {
+    "cycle": 104,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Lore 104 (Full)",
+    "text": "Vinnie Keane lives in household HH-KEANE with his wife Amara Keane."
+   },
+   {
+    "cycle": 100,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 100 (Full)",
+    "text": "Vinnie Keane’s mother taught English at a local high school."
+   },
+   {
+    "cycle": 100,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 100 (Full)",
+    "text": "Vinnie Keane, the undrafted grinder from UMass, was invited to spring training."
+   },
+   {
+    "cycle": 100,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 100 (Full)",
+    "text": "Origins - Vinnie Keane Vinnie Keane - The Complete Origins (Parts I through IV) Written by Hal Richmond Part I - The Dock and the Dream He came from the water."
+   },
+   {
+    "cycle": 100,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 100 (Full)",
+    "text": "Vinnie Keane grew up the youngest of five children in a two-bedroom house where dinner smelled of diesel, salt, and hope."
+   },
+   {
+    "cycle": null,
+    "source": "drive-canon",
+    "title": "vinnie_keane_farewell.md",
+    "text": "Vinnie Keane is married to Amara Keane, a veterinarian."
+   },
+   {
+    "cycle": null,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 85 (Part 2)",
+    "text": "Vinnie Keane has 436 career home runs and six World Series rings."
+   },
+   {
+    "cycle": 100,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 100 (Full)",
+    "text": "Vinnie Keane’s father worked as a dock fisherman at the harbor."
+   },
+   {
+    "cycle": null,
+    "source": "drive-canon",
+    "title": "vinnie_keane_farewell.md",
+    "text": "At home in Rockridge, Vinnie shares his life with his wife, Amara Keane (POP-00002), a respected veterinarian."
+   },
+   {
+    "cycle": null,
+    "source": "drive-canon",
+    "title": "vinnie_keane_farewell_long.md",
+    "text": "# The Last At-Bat: Vinnie Keane's Enduring Oakland Legacy Beyond the bright lights of the stadium, Vinnie Keane's life in Rockridge with his wife, Amara Keane, POP-00002, grounds him."
+   },
+   {
+    "cycle": null,
+    "source": "drive-canon",
+    "title": "vinnie_keane_farewell_long.md",
+    "text": "# The Last At-Bat: Vinnie Keane's Enduring Oakland Legacy Their home, a spacious Craftsman tucked away amidst mature oak trees, is a sanctuary from the constant public gaze."
+   },
+   {
+    "cycle": null,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 87 (Part 1)",
+    "text": "Vinnie Keane is playing his final season as designated hitter for the Oakland A's, with 436 career home runs and six World Series championships."
+   },
+   {
+    "cycle": null,
+    "source": "drive-canon",
+    "title": "vinnie_keane_farewell_long.md",
+    "text": "# The Last At-Bat: Vinnie Keane's Enduring Oakland Legacy From his origins in Boston, MA, Vinnie Keane arrived in Oakland as a raw talent, a prodigious hitter with an infectious love for the game."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00017",
+  "name": "Anthony Raines",
+  "tier": "1",
+  "status": "Active",
+  "row": {
+   "RoleType": "Journalist, Lead Beat Reporter - Oakland A's",
+   "Neighborhood": "Rockridge",
+   "OrginCity": "Berkeley, California",
+   "BirthYear": "2001",
+   "ageAt2042": 41,
+   "Gender": "male",
+   "MaritalStatus": "married",
+   "spouseName": null,
+   "NumChildren": "3",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "Bay Tribune",
+   "CareerStage": "mid-career",
+   "CitizenBio": "Played for the Berkeley Owls on scholarship and reached AA in the A's system before moving to the press box. Covers the A's data first: roster construction, lineup analysis and contract math. A Tribune award winner who sees what the numbers say before the narrative catches up."
+  },
+  "canon": [
+   {
+    "cycle": 117,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Supplemental 117 (Full)",
+    "text": "Daniel Cloak, a bakery worker, says he felt the Oakland Oaks listening at a Fruitvale Transit Hub meeting; Anthony Raines distinguishes that organizational effort from Austin Reaves’s local kid signings."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00021",
+  "name": "Darrin Davis",
+  "tier": "1",
+  "status": "Active",
+  "row": {
+   "RoleType": "Left Fielder, Oakland A's Legend",
+   "Neighborhood": "Piedmont Ave",
+   "OrginCity": "Ohio",
+   "BirthYear": "2009",
+   "ageAt2042": 33,
+   "Gender": "male",
+   "MaritalStatus": "married",
+   "spouseName": null,
+   "NumChildren": "6",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "Oakland Athletics",
+   "CareerStage": "senior",
+   "CitizenBio": "Drafted in the first round in 2026 and traded to the A's from Cleveland that year; in Oakland's outfield since 2030. Two-time MVP (2037, 2040), three home run titles, eight All-Star selections, 2031 Playoff and World Series MVP, and five World Series rings. Tore his ACL in C82, walked off under his own power, and chose left field over the DH slot when he came back. His three-homer, nine-RBI night against Chicago in C92 is known as The Darrin Davis Game. Majored in criminal justice at Ohio State and figured he'd be a cop if baseball didn't work out. Columbus made him an honorary police captain in 2032, and he keeps the badge in his locker; in Oakland he does ride-alongs and youth clinics through the A's community policing work. Under contract through 2042."
+  },
+  "canon": [
+   {
+    "cycle": 100,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 100 (Full)",
+    "text": "Darrin Davis was born in 2005 in Columbus, Ohio."
+   },
+   {
+    "cycle": 100,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 100 (Full)",
+    "text": "Darrin Davis is a left‑handed outfielder for the Oakland Athletics; 247 career home runs, 269 stolen bases, and 2× World Series MVP."
+   },
+   {
+    "cycle": 100,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 100 (Full)",
+    "text": "Darrin Davis had a daughter in his teens."
+   },
+   {
+    "cycle": 100,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 100 (Full)",
+    "text": "Darrin Davis married his high school sweetheart before graduating from high school."
+   },
+   {
+    "cycle": 92,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 92 (Part 2)",
+    "text": "Darrin Davis is a 31-year-old Oakland A's left fielder from Ohio who currently lives in Laurel and earns $28.4 million annually."
+   },
+   {
+    "cycle": 100,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 100 (Full)",
+    "text": "Darrin Davis’s father worked as a steelworker in Columbus."
+   },
+   {
+    "cycle": null,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 83 (Part 2)",
+    "text": "Darrin Davis, a two-time MVP, has moved from designated hitter to left field for the Oakland A's."
+   },
+   {
+    "cycle": 100,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 100 (Full)",
+    "text": "Darrin Davis was traded from the Mets to the Oakland Athletics in 2026."
+   },
+   {
+    "cycle": 100,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 100 (Full)",
+    "text": "Darrin Davis weaponizes momentum."
+   },
+   {
+    "cycle": 100,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 100 (Full)",
+    "text": "Darrin Davis’s mother worked long shifts at a local clinic."
+   },
+   {
+    "cycle": 100,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 100 (Full)",
+    "text": "They used to say the only lights in Darrin Davis's Ohio hometown came from the Friday night games and the Fourth of July fair."
+   },
+   {
+    "cycle": 111,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Lore 111 (Full)",
+    "text": "# The Architecture of Intensity: Darrin Davis and the Geometry of the Outfield Only a few cycles ago, back in Y3C5, the ledger recorded Davis’s address changing from Laurel to Piedmont Avenue."
+   },
+   {
+    "cycle": 100,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 100 (Full)",
+    "text": "In 2032, Darrin Davis was named honorary police captain by his hometown."
+   },
+   {
+    "cycle": 100,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 100 (Full)",
+    "text": "Desk: Culture & Community Type: Profile Cycle: 89 (Supplemental) Citizens Used: — John Ellis (A’s Rookie, returning — “heartbeat in spikes” quote from Anthony’s deep dive) Canon Established: — Darrin Davis: Born 2009, Columbus, Ohio (age 32 in 2041) — 5’9” / 186 lbs — Father: steelworker; Mother: clinic worker — Youngest of three brothers — Married high school sweetheart before graduation — Father as a teenager — five daughters total — Ohio State, criminal justice major — Drafted 2026 Round 1 by"
+   }
+  ]
+ },
+ {
+  "popid": "POP-00031",
+  "name": "Martin Richards",
+  "tier": "1",
+  "status": "Active",
+  "row": {
+   "RoleType": "Third Baseman, Kansas City Royals",
+   "Neighborhood": "Piedmont Ave",
+   "OrginCity": "Maryland",
+   "BirthYear": "2012",
+   "ageAt2042": 30,
+   "Gender": "male",
+   "MaritalStatus": "married",
+   "spouseName": "Sakura Foster",
+   "NumChildren": "2",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "UNTRACKED",
+   "CareerStage": "mid-career",
+   "CitizenBio": "Drafted by the A's in the first round in 2028 and debuted in 2033. Spent nine seasons at third base in Oakland: three-time All-Star (2034, 2037, 2038), two Gold Gloves (2034, 2037) and two World Series rings. Broke out in 2036 with a .311 average and 30 home runs, and in 2040 posted 6.8 WAR without an error at third. Lost his everyday job to a rookie in C99 and was traded to the Mets at the C101 deadline. Signed with the Royals as a free agent after the 2041 season. Career .283 hitter with 179 home runs and 35.9 WAR. Still keeps his home in Oakland and flies back on off days."
+  },
+  "canon": [
+   {
+    "cycle": 114,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Lore 114 (Full)",
+    "text": "Martin Richards is 30 years old."
+   },
+   {
+    "cycle": 88,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 88 (Part 1)",
+    "text": "And then Martin Richards hit two home runs."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00050",
+  "name": "Ernesto Quintero",
+  "tier": "1",
+  "status": "Active",
+  "row": {
+   "RoleType": "3B/1B , Oakland A's",
+   "Neighborhood": "Baylight District",
+   "OrginCity": "Pennsylvania",
+   "BirthYear": "2017",
+   "ageAt2042": 25,
+   "Gender": "male",
+   "MaritalStatus": "single",
+   "spouseName": null,
+   "NumChildren": "0",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "Oakland Athletics",
+   "CareerStage": "early-career",
+   "CitizenBio": "Drafted in the second round in 2034 and traded to the A's from Kansas City in 2037. Rose to No. 1 on MLB's top prospect list in C31, then played two games in 2040 after a late-season call-up. Made the Opening Day roster at DH in 2041 and took over third base in C99. Rookie of the Year and an All-Star in 2041 with 46 home runs, 92 RBI and 5.8 WAR, and homered in Game 3 of the World Series on the way to his first ring. Under contract through 2043."
+  },
+  "canon": [
+   {
+    "cycle": null,
+    "source": "drive-canon",
+    "title": "Mags_Corliss_Tomorrows_Triad_The_Next_Three_Who_Could_Carry_Oakland_Final.txt",
+    "text": "Ernesto Quintero was born in Allentown, Pennsylvania."
+   },
+   {
+    "cycle": null,
+    "source": "drive-canon",
+    "title": "Mags_Corliss_Tomorrows_Triad_The_Next_Three_Who_Could_Carry_Oakland_Final.txt",
+    "text": "Ernesto Quintero calls his father after every game."
+   },
+   {
+    "cycle": null,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 83 (Part 1)",
+    "text": "Ernesto Quintero is a 24-year-old designated hitter for the Oakland A's from West Oakland."
+   },
+   {
+    "cycle": "114",
+    "source": "saturday-sweep",
+    "title": "sports_c114_anthony-raines_packet-v2_anthropic-claude-sonnet-5-5",
+    "text": "Ernesto Quintero recorded 46 home runs in 2041."
+   },
+   {
+    "cycle": null,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 83 (Part 2)",
+    "text": "Ernesto Quintero is a 24-year-old designated hitter for the Oakland A's promoted from Las Vegas."
+   },
+   {
+    "cycle": null,
+    "source": "drive-archive",
+    "title": "Mara_Audit___Cycle_95",
+    "text": "Ernesto Quintero (POP-00050) is established as a 24-year-old designated hitter from West Oakland, raised there and a graduate of McClymonds High School, reconciling prior discrepancies between position/age/origin."
+   },
+   {
+    "cycle": "114",
+    "source": "saturday-sweep",
+    "title": "sports_c114_elliot-marbury_packet-v2_anthropic-claude-sonnet-5-5",
+    "text": "Ernesto Quintero finished the 2041 season batting .282 with 46 home runs, 92 RBIs and 5.8 WAR, and earned $980K."
+   },
+   {
+    "cycle": null,
+    "source": "drive-archive",
+    "title": "Luis_Navarro_Voces_del_Diamante__Voices_of_the_Diamond_",
+    "text": "Ernesto Quintero (A's designated hitter) was born in Allentown, Pennsylvania, to Dominican parents."
+   },
+   {
+    "cycle": null,
+    "source": "drive-archive",
+    "title": "Mara_Audit_95_final",
+    "text": "Ernesto Quintero (POP-00050) canon profile: 24-year-old designated hitter for the Oakland A's from West Oakland, also capable of playing 3B/1B; born in Pennsylvania."
+   },
+   {
+    "cycle": "116",
+    "source": "saturday-sweep",
+    "title": "culture_c116_ines-sorensen_packet-v2_anthropic-claude-sonnet-5-5-0020",
+    "text": "Ernesto Quintero says Mark Aitken raised him in Oakland and he hopes Aitken remembers that when offers come in."
+   },
+   {
+    "cycle": null,
+    "source": "drive-canon",
+    "title": "Bay_Tribune_Oakland_Media_Cannon_Text_Mirror_Full_2026-01-07.txt (Part 1)",
+    "text": "Ernesto Quintero grew up in Allentown, Pennsylvania, between the hum of factories and the songs of his Dominican parents."
+   },
+   {
+    "cycle": 89,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Supplemental 89 (Full)",
+    "text": "Ernesto Quintero grew up watching all three of them."
+   },
+   {
+    "cycle": 89,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Supplemental 89 (Full)",
+    "text": "Somewhere in the middle of all that, Ernesto Quintero is figuring out what it means to be a West Oakland kid on a team that’s about to say goodbye to everything it was."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00201",
+  "name": "Elio Perez",
+  "tier": "1",
+  "status": "Active",
+  "row": {
+   "RoleType": "Server",
+   "Neighborhood": "Piedmont Ave",
+   "OrginCity": "",
+   "BirthYear": "1991",
+   "ageAt2042": 51,
+   "Gender": "male",
+   "MaritalStatus": "married",
+   "spouseName": null,
+   "NumChildren": "0",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "Claremont Table",
+   "CareerStage": "senior",
+   "CitizenBio": "Came up through the apprenticeship pipeline as a carpenter in Baylight construction and was promoted to crew lead on Phase II structural framing in C100. By C108 he was waiting tables at Claremont Table in Rockridge, and told the Tribune the council was dragging its feet on the Fruitvale Transit Hub Phase II (C108, C109). Helps carry his household's rent on a server's pay."
+  },
+  "canon": [
+   {
+    "cycle": "116",
+    "source": "saturday-sweep",
+    "title": "undocked_c116_nia-rook_packet-v2_openai-gpt-6-luna",
+    "text": "Elio Perez moved from Rockridge to Piedmont Ave in Cycle 116."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00504",
+  "name": "Warren Ashford",
+  "tier": "1",
+  "status": "Active",
+  "row": {
+   "RoleType": "City Council District 7",
+   "Neighborhood": "Rockridge",
+   "OrginCity": "Oakland",
+   "BirthYear": "1984",
+   "ageAt2042": 58,
+   "Gender": "male",
+   "MaritalStatus": "married",
+   "spouseName": null,
+   "NumChildren": "4",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "City of Oakland",
+   "CareerStage": "senior",
+   "CitizenBio": "A commercial real estate attorney appointed to the council in C75, who became the CRC's floor spokesperson and later its caucus chair. Voted against the Stabilization Fund in C78, calling it \"a $28 million blank check,\" and against the Temescal Health Center in his own district in C80, OARI in C82 and the Baylight bond in C83. Crossed the CRC bloc to back the Fruitvale Transit Hub in C86, then pressed for a hard cost cap and quarterly audits. Built the council's quarterly TIF oversight framework and made fiscal audits his signature, but his approval fell to 51 by C102, the steepest drop on the council."
+  },
+  "canon": [
+   {
+    "cycle": null,
+    "source": "drive-archive",
+    "title": "mara_directive_c99",
+    "text": "## Warren Ashford — CRC Spokesperson, D7 - **Agent:** `civic-office-crc-faction` (Ashford named) - **Address:** You represent the district where OARI is running one vehicle and has its worst response numbers in the city; the cost figure your coalition's objection was built on ($420 per call) was publicly corrected by the program director to $2,807; and the independent audit of the Stabilization Fund you asked for cycles ago was deferred — not answered, not denied, deferred — while the fund moved"
+   },
+   {
+    "cycle": null,
+    "source": "canon-reference-ingest",
+    "title": "Oakland Neighborhoods — Canon Reference",
+    "text": "## District 7 — Warren Ashford (Civic Reform Coalition) and directors rather than families with a name."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00597",
+  "name": "Eric Taveras",
+  "tier": "1",
+  "status": "Active",
+  "row": {
+   "RoleType": "Second Baseman, Oakland A's",
+   "Neighborhood": "Piedmont Ave",
+   "OrginCity": "Dominican Republic",
+   "BirthYear": "2016",
+   "ageAt2042": 26,
+   "Gender": "male",
+   "MaritalStatus": "single",
+   "spouseName": null,
+   "NumChildren": "0",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "Oakland Athletics",
+   "CareerStage": "early-career",
+   "CitizenBio": "A first-round pick in 2033 who passed through Baltimore, Cleveland and Tampa Bay and hit .244 before Oakland, though he won the 2039 Home Run Derby. Signed with the A's as a free agent in November 2040 for seven years at $32.1 million a season, a deal fans and columnists tore apart after his .237 season in Tampa Bay. Took extra ground balls after spring sessions, opened 2041 hitting under .180, then led the majors in home runs by his 19th game. A left-handed fastball hunter with quick hands, he finished 2041 with 54 home runs, 124 RBI and a Silver Slugger, started the All-Star Game and won a second Home Run Derby. Named postseason MVP and World Series MVP as the A's won the 2041 title, then danced with fans at the parade. Pledged any winnings from the Undocked reality show to the Firehouse 29 West Oakland Baseball Academy, though nothing has been paid out yet. Seen as the next face of the franchise as the dynasty's veterans retire."
+  },
+  "canon": [
+   {
+    "cycle": null,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 86 (Part 1)",
+    "text": "Eric Taveras is 25 years old and plays second base."
+   },
+   {
+    "cycle": 84,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 84 (Part 2)",
+    "text": "Eric Taveras is a 25-year-old second baseman with a career batting average of .244."
+   },
+   {
+    "cycle": 92,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 92 (Part 2)",
+    "text": "Eric Taveras is a 25-year-old second baseman for the Oakland A's from the Dominican Republic, signed to a 7-year, $225 million contract."
+   },
+   {
+    "cycle": "116",
+    "source": "saturday-sweep",
+    "title": "undocked_c116_nia-rook_packet-v2_openai-gpt-6-luna",
+    "text": "Eric Taveras moved up from Downtown to Piedmont Ave in Cycle 116."
+   },
+   {
+    "cycle": "111",
+    "source": "saturday-sweep",
+    "title": "undocked_c111_nia-rook_packet-v2_x-ai-grok-4-3-2319",
+    "text": "Eric Taveras sits in the chair as Second Baseman for the Oakland A’s, and the city knows the rest of the line from the season that just closed."
+   },
+   {
+    "cycle": null,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 84 (Part 2)",
+    "text": "I'm built to sit in the upper deck on a Tuesday night in April with people who work for a living and watch Eric Taveras take a called third strike with a runner on second, and when the person next to me says \"two hundred and twenty-five million dollars,\""
+   },
+   {
+    "cycle": null,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 83 (Part 2)",
+    "text": "Eric Taveras arrives from Tampa Bay as the everyday second baseman on a seven-year contract worth thirty-two point one million dollars annually — two hundred twenty-five million dollars total for a career two-forty-four hitter."
+   },
+   {
+    "cycle": "115",
+    "source": "saturday-sweep",
+    "title": "sports_c115_anthony-raines_packet-v2_anthropic-claude-sonnet-5-5",
+    "text": "Eric Taveras pledged that any winnings from Undocked would be donated to Vinnie Keane Firehouse 29 West Oakland Baseball Academy."
+   }
+  ]
+ },
+ {
+  "popid": "POP-01023",
+  "name": "Adash Stanley",
+  "tier": "1",
+  "status": "Active",
+  "row": {
+   "RoleType": "PG / The Oaks ",
+   "Neighborhood": "Piedmont Ave",
+   "OrginCity": "Kraków, Poland",
+   "BirthYear": "2020",
+   "ageAt2042": 22,
+   "Gender": "male",
+   "MaritalStatus": "single",
+   "spouseName": null,
+   "NumChildren": "0",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "Oakland Oaks",
+   "CareerStage": "early-career",
+   "CitizenBio": "Undrafted. Reached the Chicago Bulls from the G League at 19 on a minimum deal, speaking little English. Says he had to fight for everything, growing up where basketball wasn't the first sport. Hustle player with a fearless edge; Bulls' spark plug off the bench and Sixth Man of the Year as a rookie. Signed with the expansion Oaks as starting point guard and led the franchise's first win. Laid back off the court; reads Polish literature and seeks out Eastern European diners."
+  },
+  "canon": [
+   {
+    "cycle": 100,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 100 (Full)",
+    "text": "Adash Stanley is 19 years old, 6‑ft‑2, and weighs 180 lbs."
+   },
+   {
+    "cycle": 45,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 45 (Full)",
+    "text": "Adash Stanley is a 19‑year‑old guard from Poland now for the Chicago Bulls."
+   },
+   {
+    "cycle": 99,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Supplemental 99 (Full)",
+    "text": "When you strip away the scouting biases, ignore the fact that basketball is the third most popular sport in his home country, and look strictly at the advanced telemetry from his 82 games in Chicago, Adash Stanley isn't an overpay."
+   },
+   {
+    "cycle": null,
+    "source": "drive-canon",
+    "title": "oaks_adash_stanley_analytics.md",
+    "text": "STORYLINES UPDATED ############################################################ NEW INFORMATION: — Adash Stanley signed a 3-year, $75 Million contract to run point for the Oakland Oaks. — Advanced scouting models grade Stanley in the 99th percentile for hustle, 91st for stamina, 86th for perimeter shooting, and 85th for speed with the ball. — The Oaks are running a motion offense under Coach Wilson Shepard. ############################################################ CITIZEN USAGE LOG ##########"
+   },
+   {
+    "cycle": 100,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 100 (Full)",
+    "text": "If Paulson pulls the trigger and makes Adash Stanley the face of this draft, this city will reject the kid."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00013",
+  "name": "Maria Keen",
+  "tier": "2",
+  "status": "Active",
+  "row": {
+   "RoleType": "Journalist, Cultural Liason",
+   "Neighborhood": "Lake Merritt",
+   "OrginCity": "Oakland",
+   "BirthYear": "2007",
+   "ageAt2042": 35,
+   "Gender": "female",
+   "MaritalStatus": "single",
+   "spouseName": null,
+   "NumChildren": "0",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "Bay Tribune",
+   "CareerStage": "mid-career",
+   "CitizenBio": null
+  },
+  "canon": [
+   {
+    "cycle": null,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 83 (Full)",
+    "text": "Maria Keen reported on the rendering of Fruitvale Transit Hub Phase II, featuring reactions from residents and community partners."
+   },
+   {
+    "cycle": null,
+    "source": "drive-canon",
+    "title": "c100_notebooklm_keen_oari.txt",
+    "text": "Title: The $2,807 Price of Doing the Job By Maria Keen Inside Dr."
+   },
+   {
+    "cycle": 109,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 109 (Frame)",
+    "text": "Maria Keen reports that Temescal has 311 kids, 2,106 adults, and 294 seniors, showing growth."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00033",
+  "name": "John Ellis",
+  "tier": "2",
+  "status": "Active",
+  "row": {
+   "RoleType": "Starting Pitcher, Oakland A's",
+   "Neighborhood": "Laurel",
+   "OrginCity": "New York",
+   "BirthYear": "2016",
+   "ageAt2042": 26,
+   "Gender": "male",
+   "MaritalStatus": "single",
+   "spouseName": null,
+   "NumChildren": "0",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "Oakland Athletics",
+   "CareerStage": "early-career",
+   "CitizenBio": "Born 2017. Starting pitcher, Oakland Athletics. Youngest arm on the staff at 24. $780K contract — pre-arbitration. Part of the next-generation rotation alongside Travis Coles. Still developing but on the roster. Lives in Laurel."
+  },
+  "canon": [
+   {
+    "cycle": null,
+    "source": "drive-archive",
+    "title": "John_Ellis_2040",
+    "text": "John Ellis is a 25-year-old starting pitcher (SP) for the Oakland A's with an 83 overall rating, throwing right-handed."
+   },
+   {
+    "cycle": null,
+    "source": "drive-archive",
+    "title": "A_S_UNIVERSE_STATCAST_PLAYER_CARD_v1.0_JOHN_ELLIS",
+    "text": "John Ellis possesses elite command (CTRL 70) and is projected to become a reliable innings-eater (175+ IP/season by age 26), though his defensive skills are currently weak."
+   },
+   {
+    "cycle": 114,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Lore 114 (Full)",
+    "text": "John Ellis is 25 years old, 5 foot 10 inches tall, and weighs 209 pounds."
+   },
+   {
+    "cycle": 100,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 100 (Full)",
+    "text": "Management has mandated that John Ellis will be given time to breathe, preventing him from exceeding his comfortable workload."
+   },
+   {
+    "cycle": "107",
+    "source": "saturday-sweep",
+    "title": "sports_c107_anthony-raines_packet-v2_deepseek-deepseek-chat",
+    "text": "John Ellis delivered a 4‑0 shutout against the Yankees, striking out nine, allowing four hits, and recording no earned runs."
+   },
+   {
+    "cycle": null,
+    "source": "drive-archive",
+    "title": "John_Ellis_2040",
+    "text": "PLAYER INTAKE (Pitcher) — 2040 SEASON Name: John Ellis Team: ATH Position: SP Age: 25 Overall: 83 Bats/Throws: S/R Height/Weight: 5'10\" / 209 lbs MLB Service: 1.001 Drafted: RND 2 (2033) Secondary Position: None Hitter Tendency: Opposite Born: New York -------------------------------------------------- 2040 REGULAR SEASON G: 32 GS: 32 W: 16 L: 6 SV: 0 BS: 0 HLD: 0 IP: 185.0 H: 193 R: 84 ER: 80 HR: 19 BB: 63 SO: 124 ERA: 3.89 WHIP: 1.38 W-L%: .727 QS: 14 CG: 0 SHO: 0 HBP: 5 WP: 4 TBF: 789 WAR: 2."
+   },
+   {
+    "cycle": 114,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Lore 114 (Full)",
+    "text": "General Manager Mike Paulson is currently evaluating long-term contract extensions for the young championship core—Travis Coles, Vladimir Gonzalez, Ernesto Quintero, and John Ellis."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00044",
+  "name": "Elliott Crane",
+  "tier": "2",
+  "status": "Active",
+  "row": {
+   "RoleType": "City Council District 6",
+   "Neighborhood": "Uptown",
+   "OrginCity": "Oakland",
+   "BirthYear": "1981",
+   "ageAt2042": 61,
+   "Gender": "male",
+   "MaritalStatus": "married",
+   "spouseName": null,
+   "NumChildren": "0",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "City of Oakland",
+   "CareerStage": "senior",
+   "CitizenBio": null
+  },
+  "canon": [
+   {
+    "cycle": null,
+    "source": "drive-archive",
+    "title": "mara_directive_c99",
+    "text": "## Elliott Crane — D6 Councilmember, CRC - **Agent:** `civic-office-crc-faction` (Crane individual) - **Address:** You're back, you voted ninth, and District 6 has been quiet in the record across consecutive cycles — name the district's priorities entering the next arc: what D6 is watching in the INIT-007 implementation, whether the OARI coverage in the district is operating as your constituents expect, and what the health-related absence taught you about what your district needs from a council "
+   },
+   {
+    "cycle": null,
+    "source": null,
+    "title": "",
+    "text": "[TYPE: civic-statement | C99] Elliott Crane (crc_faction) C99 statement on D6 priorities / return from absence / apprenticeship pipeline / OARI D6 coverage: \"D6 went cycles without a council voice."
+   },
+   {
+    "cycle": null,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 83 (Part 1)",
+    "text": "Elliott Crane participated remotely in the Baylight District bond vote due to recovery from an injury."
+   },
+   {
+    "cycle": null,
+    "source": null,
+    "title": "",
+    "text": "[TYPE: edition | C100] Edition 100 returning citizen: Elliott Crane — City Council, D6, CRC; strain working group partner, back from absence (Q1)"
+   }
+  ]
+ },
+ {
+  "popid": "POP-00128",
+  "name": "Kris Bubic",
+  "tier": "2",
+  "status": "Retired",
+  "row": {
+   "RoleType": "Retired former As / Bubic Burgers",
+   "Neighborhood": "Lake Merritt",
+   "OrginCity": "Oakland",
+   "BirthYear": "1999",
+   "ageAt2042": 43,
+   "Gender": "male",
+   "MaritalStatus": "married",
+   "spouseName": null,
+   "NumChildren": "4",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "Bubic Burgers",
+   "CareerStage": "retired",
+   "CitizenBio": null
+  },
+  "canon": [
+   {
+    "cycle": "117",
+    "source": "saturday-sweep",
+    "title": "culture_c117_tamsin-pruitt_packet-v2_anthropic-claude-sonnet-5-5-0018",
+    "text": "Kris Bubic, a retired A's player, moved from West Oakland to Lake Merritt for a change of scenery and more space."
+   },
+   {
+    "cycle": null,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 87 (Part 1)",
+    "text": "Kris Bubic, 42, retired, orders the same meal at West Side Cafe as he did when he was pitching."
+   },
+   {
+    "cycle": "117",
+    "source": "saturday-sweep",
+    "title": "culture_c117_ines-sorensen_packet-v2_anthropic-claude-sonnet-5-5-0023",
+    "text": "## Kris Bubic, retired, Lake Merritt > \"I'm carrying the sound of the BART at night, rumbling through the platform when the crowd's gone."
+   },
+   {
+    "cycle": "117",
+    "source": "saturday-sweep",
+    "title": "culture_c117_ines-sorensen_packet-v2_anthropic-claude-sonnet-5-5-0023",
+    "text": "## Kris Bubic, retired, Lake Merritt Kris is one of the people David might be talking about, though he's too stubborn to be counted among the lost."
+   },
+   {
+    "cycle": "117",
+    "source": "saturday-sweep",
+    "title": "culture_c117_maria-keen_packet-v2_anthropic-claude-sonnet-5-5",
+    "text": "Kris Bubic, the retired former A's pitcher behind Bubic Burgers, moved to the lake from West Oakland."
+   },
+   {
+    "cycle": null,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 87 (Part 1)",
+    "text": "**What They Order on Tuesdays** *At West Side Cafe, West Oakland shows what summer looks like at the counter* By Mason Ortega | Bay Tribune Food & Hospitality Kris Bubic, 42, retired, lives a few blocks from West Side Cafe in West Oakland."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00143",
+  "name": "Clarissa Dane",
+  "tier": "2",
+  "status": "Active",
+  "row": {
+   "RoleType": "DISTRICT ATTORNEY",
+   "Neighborhood": "West Oakland",
+   "OrginCity": "Oakland",
+   "BirthYear": "1995",
+   "ageAt2042": 47,
+   "Gender": "female",
+   "MaritalStatus": "married",
+   "spouseName": null,
+   "NumChildren": "0",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "Alameda County Courts",
+   "CareerStage": "mid-career",
+   "CitizenBio": null
+  },
+  "canon": [
+   {
+    "cycle": 94,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 94 (Part 2)",
+    "text": "OARI expansion funding (Phase 1) is now gated by District Attorney Clarissa Dane's escalation trigger framework, and administration has adopted Dr."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00210",
+  "name": "Depak Ying",
+  "tier": "2",
+  "status": "Active",
+  "row": {
+   "RoleType": "Server",
+   "Neighborhood": "Rockridge",
+   "OrginCity": "",
+   "BirthYear": "1991",
+   "ageAt2042": 51,
+   "Gender": "male",
+   "MaritalStatus": "married",
+   "spouseName": null,
+   "NumChildren": "3",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "UNTRACKED",
+   "CareerStage": "senior",
+   "CitizenBio": null
+  },
+  "canon": [
+   {
+    "cycle": "105",
+    "source": "saturday-sweep",
+    "title": "culture_c105_sharon-okafor_packet-v2_deepseek-deepseek-chat",
+    "text": "## INTAKE NAMES: Melton Neilon | mentioned NAMES: Rick Walker | mentioned NAMES: Elio Perez | mentioned NAMES: Depak Ying | mentioned STORYLINE: city-depak-ying-story-signal | advanced HOOD: Dimond CLAIM: I haven't seen Benji Dillon around my neighborhood, but I've heard he was spotted at Dimond Pharmacy, which isn't too far from where I live in Temescal, and I'm curious what brought him to that part of town. | citizenVoice PRESS Melton Neilon <!-- SELF-SCORE: question-answered=no; affected-citi"
+   },
+   {
+    "cycle": "105",
+    "source": "saturday-sweep",
+    "title": "culture_c105_kai-marston_packet-v2_meta-llama-llama-3-3-70b-instruct",
+    "text": "The Corliss Family Block Party was indeed a fun event for the community, with Depak Ying, a server from Rockridge, noting that \"it sounds like a fun event for the community, I'm curious to see how it all comes together.\""
+   },
+   {
+    "cycle": "104",
+    "source": "saturday-sweep",
+    "title": "culture_c104_kai-marston_packet-v2_meta-llama-llama-3-3-70b-instruct",
+    "text": "I spotted Depak Ying, a server from Rockridge, taking a break to watch the show with his colleagues."
+   },
+   {
+    "cycle": "105",
+    "source": "saturday-sweep",
+    "title": "business_c105_business-desk_packet-v2_deepseek-deepseek-chat",
+    "text": "For now, the momentum favors those already rooted—Cozy Pot repainted its facade last month, Festive Fireside added outdoor heaters—but whether this uptick spreads beyond the core block remains the open question. ## INTAKE NAMES: Depak Ying | quoted-source STORYLINE: rockridge-depak-ying-story-signal | opened HOOD: Rockridge CLAIM: I’ve noticed more people walking around, especially in the evenings—places like Cozy Pot and HotSlice Pizza seem busier than usual."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00540",
+  "name": "Jade Orion",
+  "tier": "2",
+  "status": "Active",
+  "row": {
+   "RoleType": "Musician",
+   "Neighborhood": "Lake Merritt",
+   "OrginCity": "",
+   "BirthYear": "2010",
+   "ageAt2042": 32,
+   "Gender": "female",
+   "MaritalStatus": "single",
+   "spouseName": null,
+   "NumChildren": "0",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "SELF_EMPLOYED",
+   "CareerStage": "mid-career",
+   "CitizenBio": null
+  },
+  "canon": [
+   {
+    "cycle": "117",
+    "source": "saturday-sweep",
+    "title": "culture_c117_kai-marston_packet-v2_anthropic-claude-haiku-5-5",
+    "text": "Across the lake, Jade Orion, a musician from Lake Merritt with a viral score of 14 and 18 media mentions, is working the same problem from the other side of the crowd."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00598",
+  "name": "Vladimir Gonzalez",
+  "tier": "2",
+  "status": "Active",
+  "row": {
+   "RoleType": "Right Fielder, Oakland A's",
+   "Neighborhood": "Fruitvale",
+   "OrginCity": "Dominican Republic",
+   "BirthYear": "2014",
+   "ageAt2042": 28,
+   "Gender": "male",
+   "MaritalStatus": "married",
+   "spouseName": null,
+   "NumChildren": "2",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "Oakland Athletics",
+   "CareerStage": "early-career",
+   "CitizenBio": "Right fielder living in Fruitvale. Active player in GAME mode. Neighborhood adjacent to the Fruitvale Transit Hub Phase II project."
+  },
+  "canon": [
+   {
+    "cycle": "114",
+    "source": "saturday-sweep",
+    "title": "sports_c114_elliot-marbury_packet-v2_anthropic-claude-sonnet-5-5",
+    "text": "Vladimir Gonzalez finished the 2041 season batting .306 with 28 home runs, 4.7 WAR, and earned $2.7M."
+   },
+   {
+    "cycle": "113",
+    "source": "saturday-sweep",
+    "title": "sports_c113_elliot-marbury_packet-v2_anthropic-claude-sonnet-5-5",
+    "text": "Vladimir Gonzalez played 127 games, 506 at-bats, 137 hits, 14 home runs, and 78 strikeouts in the 2039 season."
+   },
+   {
+    "cycle": "118",
+    "source": "saturday-sweep",
+    "title": "sports_c118_elliot-marbury_packet-v2_anthropic-claude-sonnet-5-5",
+    "text": "In 2038, Vladimir Gonzalez had 120 at‑bats, 2 home runs, and 25 strikeouts."
+   },
+   {
+    "cycle": "114",
+    "source": "saturday-sweep",
+    "title": "sports_c114_anthony-raines_packet-v2_anthropic-claude-sonnet-5-5",
+    "text": "Vladimir Gonzalez’s 2039 season line is .271 batting average, 14 home runs, 506 at‑bats, 1 home run every 36.1 at‑bats."
+   },
+   {
+    "cycle": "118",
+    "source": "saturday-sweep",
+    "title": "sports_c118_elliot-marbury_packet-v2_anthropic-claude-sonnet-5-5",
+    "text": "In 2039, Vladimir Gonzalez played 127 games, had 506 at‑bats, 137 hits, 14 home runs, 60 RBI, 49 walks, 78 strikeouts, and 15 stolen bases."
+   },
+   {
+    "cycle": "118",
+    "source": "saturday-sweep",
+    "title": "sports_c118_elliot-marbury_packet-v2_anthropic-claude-sonnet-5-5",
+    "text": "# Vladimir Gonzalez, 2039: One Home Run Every 36.1 At-Bats Is the Only Rate on His Dossier With a Sample Behind It **Data Desk | Elliot Marbury** Vladimir Gonzalez's 2039 line for the Athletics is 127 games, 506 at-bats, 137 hits, 14 home runs, 60 RBI, 49 walks, 78 strikeouts and 15 stolen bases."
+   },
+   {
+    "cycle": "114",
+    "source": "saturday-sweep",
+    "title": "sports_c114_elliot-marbury_packet-v2_anthropic-claude-sonnet-5-5",
+    "text": "# Vladimir Gonzalez, 527 At-Bats: One Home Run Every 18.8 Vladimir Gonzalez's 2039 season for the Athletics runs 127 games and 506 at-bats."
+   },
+   {
+    "cycle": "114",
+    "source": "saturday-sweep",
+    "title": "sports_c114_anthony-raines_packet-v2_anthropic-claude-sonnet-5-5",
+    "text": "Vladimir Gonzalez’s 2041 season line is .306 batting average, 28 home runs, 4.7 WAR, 527 at‑bats, 161 hits, 76 RBI, 17 stolen bases, 1 home run every 18.8 at‑bats."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00742",
+  "name": "Maya Torres-Dillon",
+  "tier": "2",
+  "status": "Active",
+  "row": {
+   "RoleType": "Bay Conservation Alliance Advisory board, High School Science Teacher",
+   "Neighborhood": "Piedmont Ave",
+   "OrginCity": "Oakland",
+   "BirthYear": "2010",
+   "ageAt2042": 32,
+   "Gender": "female",
+   "MaritalStatus": "married",
+   "spouseName": "Benji Dillon",
+   "NumChildren": "1",
+   "childrenNames": [
+    "Rick Dillon"
+   ],
+   "parentNames": [],
+   "employer": "Oakland City Schools",
+   "CareerStage": "mid-career",
+   "CitizenBio": "Bay Conversation Alliance Advisory board member, High school science teacher with a marine biology background. Married to Benji Dillon (five-time Cy Young). Maintains her own professional identity in education while being married to one of Oakland's most prominent athletes. Lives in Rockridge."
+  },
+  "canon": [
+   {
+    "cycle": 100,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 100 (Full)",
+    "text": "— Son: Rick Dillon Jr. — Married barefoot on father’s beach — Went undrafted, signed out of independent ball after one start (8 shutout innings) — Scout Ray Maldonado found him — Met Vinnie Keane spring training 2025 — “The Calm and the Storm” — 5 Cy Young Awards, 200 wins, 3,219 career K — 6 championship rings (2027, 2028, 2030, 2031, 2034, 2037) — “The Golden Arm” — 2× Science Monthly cover (water filtration, data-driven pitching) — One-year $24.07M contract, final season — Tuesday mornings be"
+   },
+   {
+    "cycle": 100,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 100 (Full)",
+    "text": "And Benji Dillon keeps riding. [Photo: Dillon in the dugout with Science Monthly cover, P Slayer mid-interview | Bay Tribune Archive] ----- ############################################################ ARTICLE METADATA ############################################################ Reporter: Maria Keen Desk: Culture & Community Type: Profile Cycle: 89 (Supplemental) Canon Established: — Benji Dillon: Born ~2003, Santa Cruz (age 38 in 2041) — Father: Rick Dillon Sr., professional surfer, killed in sh"
+   }
+  ]
+ },
+ {
+  "popid": "POP-00753",
+  "name": "Eunice Marston",
+  "tier": "2",
+  "status": "Active",
+  "row": {
+   "RoleType": "Senior Pastor / Faith Leader",
+   "Neighborhood": "Downtown",
+   "OrginCity": "Oakland",
+   "BirthYear": "1985",
+   "ageAt2042": 57,
+   "Gender": "female",
+   "MaritalStatus": "single",
+   "spouseName": null,
+   "NumChildren": "0",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "West Oakland Community Center",
+   "CareerStage": "mid-career",
+   "CitizenBio": null
+  },
+  "canon": [
+   {
+    "cycle": 103,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Lore 103 (Full)",
+    "text": "Eunice Marston is 56 years old, a senior pastor of the Telegraph Presbyterian Fellowship, and a neighbor of Lorenzo Jordan."
+   },
+   {
+    "cycle": "106",
+    "source": "saturday-sweep",
+    "title": "civic_c106_freelance-firebrand_packet-v2_anthropic-claude-sonnet-5",
+    "text": "## INTAKE NAMES: Celeste Moon | mentioned NAMES: Merkin Jumper | quoted-source NAMES: Eunice Marston | quoted-source STORYLINE: downtown-merkin-jumper-undocked | advanced HOOD: Downtown CLAIM: I haven't really seen any significant changes or initiatives that address the concerns about Downtown decay, but I do see people from my community, like those coming out of Telegraph Presbyterian, going about their daily lives."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00756",
+  "name": "Ramon Solano",
+  "tier": "2",
+  "status": "Active",
+  "row": {
+   "RoleType": "Senior Pastor / Faith Leader",
+   "Neighborhood": "Fruitvale",
+   "OrginCity": "Oakland",
+   "BirthYear": "1976",
+   "ageAt2042": 66,
+   "Gender": "male",
+   "MaritalStatus": "single",
+   "spouseName": null,
+   "NumChildren": "0",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "West Oakland Community Center",
+   "CareerStage": "retired",
+   "CitizenBio": null
+  },
+  "canon": [
+   {
+    "cycle": null,
+    "source": null,
+    "title": "",
+    "text": "[TYPE: edition | C97] Father Ramon Solano (Pastor, St."
+   },
+   {
+    "cycle": 97,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 97 (Part 1)",
+    "text": "Father Ramon Solano stood at the threshold in his white alb, greeting people as they came in with the kind of slowness that says he had nowhere else to be."
+   },
+   {
+    "cycle": null,
+    "source": null,
+    "title": "",
+    "text": "[TYPE: edition | C97] Edition 97 returning citizen: Father Ramon Solano (St."
+   },
+   {
+    "cycle": "115",
+    "source": "saturday-sweep",
+    "title": "culture_c115_elliot-graye_packet-v2_anthropic-claude-sonnet-5-5",
+    "text": "Father Ramon Solano was asked what the parish is, since the ledger can only say what it counted."
+   },
+   {
+    "cycle": 97,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 97 (Part 2)",
+    "text": "### Re: The Festival City Ramon Vega — City Council President, District 4 Leonard Tran — City Council, District 2 Terrence Mobley — City Council, District 9 Elliott Crane — City Council, District 6 Isley Kelley — Oakland A's shortstop; guest deacon, Foothill Baptist Tabernacle Mark Aitken — Oakland A's first baseman Darrin Davis — Oakland A's left fielder Desmond Morton — Oakland A's left fielder (major-league debut) Martin Richards — Oakland A's third baseman Bryan Franco — Oakland A's shortsto"
+   }
+  ]
+ },
+ {
+  "popid": "POP-00763",
+  "name": "Kenji Tanaka",
+  "tier": "2",
+  "status": "Active",
+  "row": {
+   "RoleType": "Senior Pastor / Faith Leader",
+   "Neighborhood": "Chinatown",
+   "OrginCity": "Oakland",
+   "BirthYear": "1997",
+   "ageAt2042": 45,
+   "Gender": "male",
+   "MaritalStatus": "single",
+   "spouseName": null,
+   "NumChildren": "0",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "West Oakland Community Center",
+   "CareerStage": "mid-career",
+   "CitizenBio": null
+  },
+  "canon": [
+   {
+    "cycle": "113",
+    "source": "saturday-sweep",
+    "title": "culture_c113_elliot-graye_packet-v2_anthropic-claude-sonnet-5-5",
+    "text": "Kenji Tanaka is a senior pastor and faith leader in Chinatown."
+   },
+   {
+    "cycle": "112",
+    "source": "saturday-sweep",
+    "title": "civic_c112_lila-mezran_packet-v2_anthropic-claude-haiku-5-5",
+    "text": "Kenji Tanaka, senior pastor in Chinatown, sees the people the census does not."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00794",
+  "name": "Irene Fay",
+  "tier": "2",
+  "status": "Active",
+  "row": {
+   "RoleType": "Barista",
+   "Neighborhood": "West Oakland",
+   "OrginCity": "Oakland",
+   "BirthYear": "2023",
+   "ageAt2042": 19,
+   "Gender": "female",
+   "MaritalStatus": "single",
+   "spouseName": null,
+   "NumChildren": "0",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "Sunrise Cafe",
+   "CareerStage": "student",
+   "CitizenBio": null
+  },
+  "canon": [
+   {
+    "cycle": "117",
+    "source": "saturday-sweep",
+    "title": "sports_c117_talia-finch_packet-v2_openai-gpt-5-6-luna",
+    "text": "Irene Fay, a West Oakland coffee-shop owner, says the Oaks are visible but not yet present to her; she wants block-party and pantry engagement before she feels the team belongs to her block."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00961",
+  "name": "Darius Clark",
+  "tier": "2",
+  "status": "Active",
+  "row": {
+   "RoleType": "Bakery Worker",
+   "Neighborhood": "West Oakland",
+   "OrginCity": "",
+   "BirthYear": "2001",
+   "ageAt2042": 41,
+   "Gender": "",
+   "MaritalStatus": "single",
+   "spouseName": null,
+   "NumChildren": "",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "UNTRACKED",
+   "CareerStage": "mid-career",
+   "CitizenBio": null
+  },
+  "canon": [
+   {
+    "cycle": null,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 86 (Part 1)",
+    "text": "Darius Clark is a 40-year-old bakery worker from West Oakland."
+   },
+   {
+    "cycle": null,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 83 (Part 2)",
+    "text": "Darius Clark is a 40-year-old bakery worker from West Oakland with season tickets."
+   },
+   {
+    "cycle": null,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 84 (Part 3)",
+    "text": "Darius Clark is a 40-year-old bakery worker in West Oakland who is waiting for Stabilization Fund approval."
+   },
+   {
+    "cycle": 109,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 109 (Frame)",
+    "text": "Darius Clark notes he hasn't seen a change yet from the Stabilization Fund on his block."
+   },
+   {
+    "cycle": 80,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 80 (Part 2)",
+    "text": "## Three Days a Week **NEW CANON FIGURES:** -- Jose Johnson, 62, Temescal, Warehouse Worker -- Darius Clark, 40, West Oakland, Bakery Worker -- Dante Nelson, 41, Downtown, Security Guard -- Ronald Wright, 35, Downtown, Taxi Driver -- Devon Green, 60, Downtown, Delivery Driver -- Marco Lopez, 40, Laurel, Mechanic -- Hector Campbell, 32, Rockridge, Taxi Driver -- Owen Campbell, 40, Jack London, Bakery Worker -- Guadalupe Lee, Uptown, Bartender -- Calvin Turner, 38, Fruitvale, Mechanic -- Rafael Ph"
+   }
+  ]
+ },
+ {
+  "popid": "POP-01022",
+  "name": "Wilson Shepard",
+  "tier": "2",
+  "status": "Active",
+  "row": {
+   "RoleType": "Head Coach, Oakland Oaks",
+   "Neighborhood": "West Oakland",
+   "OrginCity": "Los Angeles",
+   "BirthYear": "2008",
+   "ageAt2042": 34,
+   "Gender": "male",
+   "MaritalStatus": "single",
+   "spouseName": null,
+   "NumChildren": "0",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "Oakland Oaks",
+   "CareerStage": "early-career",
+   "CitizenBio": "Head coach of the Oakland Oaks, the city’s NBA expansion franchise — first-year head coach, an offensive specialist who spent the prior season as an offensive assistant."
+  },
+  "canon": [
+   {
+    "cycle": null,
+    "source": "drive-canon",
+    "title": "elliot_abraham_origins.md",
+    "text": "Wilson Shepard is the head coach of the Oakland Oaks."
+   },
+   {
+    "cycle": null,
+    "source": null,
+    "title": "",
+    "text": "[TYPE: edition | C98] Wilson Shepard (Head Coach) appeared in Edition 98 in 1 section(s): Edition."
+   },
+   {
+    "cycle": null,
+    "source": null,
+    "title": "",
+    "text": "[TYPE: supplemental | C99] Wilson Shepard (Head Coach, Oakland Oaks) appeared in Supplemental 99 in 1 section(s): Supplemental."
+   },
+   {
+    "cycle": null,
+    "source": null,
+    "title": "",
+    "text": "[TYPE: edition | C99] Wilson Shepard (Head Coach, Oakland Oaks) appeared in Edition 99 in 1 section(s): Edition."
+   },
+   {
+    "cycle": 101,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 101 (Part 2)",
+    "text": "Wilson Shepard is the head coach of the Oakland Oaks and is in his first year."
+   },
+   {
+    "cycle": 100,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 100 (Full)",
+    "text": "Head coach Wilson Shepard is building his very first bench."
+   },
+   {
+    "cycle": null,
+    "source": null,
+    "title": "",
+    "text": "[TYPE: edition | C99] Edition 99 returning citizen: Wilson Shepard (POP-01022) - mentioned as head coach implementing the 99-hustle system"
+   },
+   {
+    "cycle": 102,
+    "source": null,
+    "title": "",
+    "text": "[TYPE: edition | C102] Wilson Shepard (Head Coach, Oakland Oaks) appeared in Edition 102 in 1 section(s): Edition."
+   },
+   {
+    "cycle": 102,
+    "source": null,
+    "title": "",
+    "text": "[TYPE: supplemental | C102] Wilson Shepard (Head Coach, Oakland Oaks) appeared in Supplemental 102 in 1 section(s): Supplemental."
+   },
+   {
+    "cycle": null,
+    "source": null,
+    "title": "",
+    "text": "[TYPE: edition | C98] Edition 98 returning citizen: Wilson Shepard — Oaks head coach; first-year, offensive specialist (S1, Q3)"
+   },
+   {
+    "cycle": "107",
+    "source": "saturday-sweep",
+    "title": "sports_c107_talia-finch_packet-v2_meta-llama-llama-3-3-70b-instruct",
+    "text": "As the Head Coach of the Oakland Oaks, I'm eager to show the city what we're capable of, and I feel like we're going to catch people off guard this year. | citizenVoice PRESS Wilson Shepard <!-- SELF-SCORE: question-answered=no; affected-citizen-shown=yes; sim-state-cited=yes --> ---"
+   },
+   {
+    "cycle": "108",
+    "source": "saturday-sweep",
+    "title": "sports_c108_talia-finch_packet-v2_meta-llama-llama-3-3-70b-instruct",
+    "text": "It's hard not to worry when you're not seeing the wins, but I trust Coach Wilson Shepard to get us ready.\""
+   },
+   {
+    "cycle": "108",
+    "source": "saturday-sweep",
+    "title": "sports_c108_talia-finch_packet-v2_meta-llama-llama-3-3-70b-instruct",
+    "text": "Coach Wilson Shepard's words echoed in my mind, \"I've been feeling like we're still finding our rhythm, you know?"
+   }
+  ]
+ },
+ {
+  "popid": "POP-01056",
+  "name": "Theo Banks",
+  "tier": "2",
+  "status": "Active",
+  "row": {
+   "RoleType": "rapper",
+   "Neighborhood": "Uptown",
+   "OrginCity": "",
+   "BirthYear": "1996",
+   "ageAt2042": 46,
+   "Gender": "",
+   "MaritalStatus": "single",
+   "spouseName": null,
+   "NumChildren": "0",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "SELF_EMPLOYED",
+   "CareerStage": "entry-level",
+   "CitizenBio": null
+  },
+  "canon": [
+   {
+    "cycle": 70,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 70 (Part 1)",
+    "text": "CULTURE & COMMUNITY ============================================================ THEO BANKS PERFORMS AT KEANE GALA — TRAJECTORY CONTINUES By Kai Marston | Bay Tribune Arts Theo Banks, the Fruitvale rapper who first appeared in the Cultural Ledger at Cycle 69, performed an acoustic set at the Keane for Kids Gala."
+   },
+   {
+    "cycle": null,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 88 (Part 1)",
+    "text": "Jerome Banks, 14, a ninth-grader at OUASA whose father is Theo Banks, was in the Thursday session."
+   },
+   {
+    "cycle": "116",
+    "source": "saturday-sweep",
+    "title": "culture_c116_sharon-okafor_packet-v2_openai-gpt-5-6-luna",
+    "text": "Theo Banks, the rapper from Uptown, hears the change as something larger than one player stepping away."
+   },
+   {
+    "cycle": 69,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 69 (Full)",
+    "text": "— Vinnie Keane, veteran — confirmed return, final season — Mark Aitken, 3B — named MLBPA association representative — Jeremy McCracken, SP — critical of Paulson's handling — Travis Coles, SP, 21 — projected 2041 rotation — Benji Dillon, SP, 38 — projected 2041 rotation — Eric Tavares, 2B, 25 — locked up long-term BULLS UNIVERSE: — Josh Giddey, PG — Matas Buzelis, SF, 21 — Hank Trepagnier, C, 21 — Adash Stanley, PG, 19 CULTURAL LEDGER: — Theo Banks, rapper, Downtown — NEW ENTRY, rising trajectory"
+   },
+   {
+    "cycle": 70,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 70 (Part 1)",
+    "text": "From Oakland's Cultural Ledger: Evan Morello (actor), Marin Tao (musician), Nila James (athlete), Lena Cross (actor), Jade Orion (musician), and rising rapper Theo Banks, who performed a short acoustic set that had the room's attention."
+   },
+   {
+    "cycle": "109",
+    "source": "saturday-sweep",
+    "title": "culture_c109_kai-marston_packet-v2_anthropic-claude-haiku-4-5",
+    "text": "When she writes about Theo Banks, the rapper who has moved from Uptown into something larger, she is documenting a shift."
+   },
+   {
+    "cycle": 80,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 80 (Part 2)",
+    "text": "## Three Days a Week -- Adash Stanley (Rookie -- Rising Stars 6th man) -- Ayo Dosunmu (G -- re-signed 3yr/$16.88M) -- Billy Donovan (Head Coach -- publicly critiqued Trepagnier) CULTURAL: -- Gallery Owner Mei Chen (Gallery Curator, Laurel) -- Sculptor Alma Vasquez (Sculptor, KONO) -- Muralist Dante Reyes (Artist, KONO) -- Jade Orion (Musician, Temescal) -- Theo Banks (Rapper, Piedmont Ave) -- Lena Cross (Celebrity/Arts, Uptown) -- Rico Valez (Celebrity/Arts, Uptown) -- Marin Tao (Celebrity/Arts,"
+   }
+  ]
+ }
+]

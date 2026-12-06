@@ -1,0 +1,36 @@
+{
+ "popid": "POP-00753",
+ "name": "Eunice Marston",
+ "tier": "2",
+ "status": "Active",
+ "row": {
+  "RoleType": "Senior Pastor / Faith Leader",
+  "Neighborhood": "Downtown",
+  "OrginCity": "Oakland",
+  "BirthYear": "1985",
+  "ageAt2042": 57,
+  "Gender": "female",
+  "MaritalStatus": "single",
+  "spouseName": null,
+  "NumChildren": "0",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "West Oakland Community Center",
+  "CareerStage": "mid-career",
+  "CitizenBio": null
+ },
+ "canon": [
+  {
+   "cycle": 103,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Lore 103 (Full)",
+   "text": "Eunice Marston is 56 years old, a senior pastor of the Telegraph Presbyterian Fellowship, and a neighbor of Lorenzo Jordan."
+  },
+  {
+   "cycle": "106",
+   "source": "saturday-sweep",
+   "title": "civic_c106_freelance-firebrand_packet-v2_anthropic-claude-sonnet-5",
+   "text": "## INTAKE NAMES: Celeste Moon | mentioned NAMES: Merkin Jumper | quoted-source NAMES: Eunice Marston | quoted-source STORYLINE: downtown-merkin-jumper-undocked | advanced HOOD: Downtown CLAIM: I haven't really seen any significant changes or initiatives that address the concerns about Downtown decay, but I do see people from my community, like those coming out of Telegraph Presbyterian, going about their daily lives."
+  }
+ ]
+}

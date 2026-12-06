@@ -1,0 +1,54 @@
+{
+ "popid": "POP-00036",
+ "name": "Marcus Osei",
+ "tier": "2",
+ "status": "Active",
+ "row": {
+  "RoleType": "Deputy Mayor (Econ Dev)",
+  "Neighborhood": "Chinatown",
+  "OrginCity": "Oakland",
+  "BirthYear": "1983",
+  "ageAt2042": 59,
+  "Gender": "male",
+  "MaritalStatus": "widowed",
+  "spouseName": null,
+  "NumChildren": "2",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "City of Oakland",
+  "CareerStage": "senior",
+  "CitizenBio": "Deputy Mayor of Oakland. Has not appeared publicly in several weeks due to a serious health condition. His absence has created a visible gap in city executive operations during a critical policy period."
+ },
+ "canon": [
+  {
+   "cycle": "107",
+   "source": "saturday-sweep",
+   "title": "civic_c107_lila-mezran_packet-v2_deepseek-deepseek-chat",
+   "text": "Marcus Osei has recovered from hospitalization after a traffic collision."
+  },
+  {
+   "cycle": 75,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 75 (Full)",
+   "text": "Deputy Mayor Marcus Osei is recovering from a traffic collision and is expected to return soon."
+  },
+  {
+   "cycle": 75,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 75 (Full)",
+   "text": "Deputy Mayor’s recovery continues; Cortez handling interim duties By Carmen Delaine | Bay Tribune Civic Affairs Deputy Mayor Marcus Osei continues to recover from the traffic collision that hospitalized him several cycles ago, with Chief of Staff Laila Cortez now describing his condition as showing “significant progress.”"
+  },
+  {
+   "cycle": null,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 91 (Part 1)",
+   "text": "I'm waiting. -- Jax Caldera | tipline: JAX-TIPS Names Index: Brenda Okoro (POP-00037, Deputy Mayor, West Oakland), Marcus Osei (Deputy Mayor, former), Marcus Webb (Stab Fund Program Director), Avery Santana (Mayor) ------------------------------------------------------------"
+  },
+  {
+   "cycle": 115,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Lore 115 (Full)",
+   "text": "Jacquez Tearn is a 54-year-old widower living in Chinatown and a dishwasher at Heritage Bakehouse; he and Marcus Osei became friends after driving together for Chinatown senior fellowships."
+  }
+ ]
+}

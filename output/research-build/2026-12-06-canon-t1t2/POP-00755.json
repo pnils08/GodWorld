@@ -1,0 +1,60 @@
+{
+ "popid": "POP-00755",
+ "name": "Antoine Vermeer",
+ "tier": "2",
+ "status": "Active",
+ "row": {
+  "RoleType": "Senior Pastor / Faith Leader",
+  "Neighborhood": "Lake Merritt",
+  "OrginCity": "Oakland",
+  "BirthYear": "1971",
+  "ageAt2042": 71,
+  "Gender": "male",
+  "MaritalStatus": "single",
+  "spouseName": null,
+  "NumChildren": "0",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "West Oakland Community Center",
+  "CareerStage": "retired",
+  "CitizenBio": null
+ },
+ "canon": [
+  {
+   "cycle": 99,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 99 (Part 2)",
+   "text": "Antoine Vermeer is the Bishop of the Cathedral of the Living Word in Lake Merritt."
+  },
+  {
+   "cycle": "112",
+   "source": "saturday-sweep",
+   "title": "culture_c112_tamsin-pruitt_packet-v2_x-ai-grok-4-3",
+   "text": "Antoine Vermeer retired from his position as Senior Pastor at Lake Merritt and is still figuring out his future plans."
+  },
+  {
+   "cycle": null,
+   "source": null,
+   "title": "",
+   "text": "[TYPE: edition | C99] Antoine Vermeer (Bishop, Cathedral of the Living Word, Lake Merritt (N1)) appeared in Edition 99 in 1 section(s): Edition."
+  },
+  {
+   "cycle": null,
+   "source": null,
+   "title": "",
+   "text": "[TYPE: edition | C97] Bishop Antoine Vermeer (Bishop, Cathedral of the Living Word, Lake Merritt) appeared in Edition 97 in 1 section(s): Edition."
+  },
+  {
+   "cycle": null,
+   "source": null,
+   "title": "",
+   "text": "[TYPE: edition | C99] Edition 99 returning citizen: Antoine Vermeer (POP-00755) — Bishop, Cathedral of the Living Word, Lake Merritt (N1)"
+  },
+  {
+   "cycle": "114",
+   "source": "saturday-sweep",
+   "title": "culture_c114_elliot-graye_packet-v2_anthropic-claude-sonnet-5-5",
+   "text": "Cathedral of the Living Word is a Catholic church at Lake Merritt with a congregation of 2,000 led by Bishop Antoine Vermeer."
+  }
+ ]
+}

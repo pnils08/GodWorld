@@ -1,0 +1,54 @@
+{
+ "popid": "POP-00008",
+ "name": "P Slayer",
+ "tier": "1",
+ "status": "Active",
+ "row": {
+  "RoleType": "Journalist, Fan Columnist - Sports",
+  "Neighborhood": "West Oakland",
+  "OrginCity": "Oakland",
+  "BirthYear": "2010",
+  "ageAt2042": 32,
+  "Gender": "male",
+  "MaritalStatus": "single",
+  "spouseName": null,
+  "NumChildren": "0",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Bay Tribune",
+  "CareerStage": "mid-career",
+  "CitizenBio": "Oakland's fan columnist, Bay Tribune. Grew up in the Coliseum bleachers and on the message boards; a Cal master's in comparative literature, and the rawness is craft. Took the Tribune's freelance access as a dare. Interviews players in the dugout with an orange notebook, every quote time-stamped, and walks the city at night with a camera."
+ },
+ "canon": [
+  {
+   "cycle": null,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 84 (Part 2)",
+   "text": "P Slayer admires manager Deacon Seymour's direct approach to team issues."
+  },
+  {
+   "cycle": null,
+   "source": null,
+   "title": "",
+   "text": "And They Just Called Up the Kid to Prove It.\" by P Slayer."
+  },
+  {
+   "cycle": null,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 84 (Part 2)",
+   "text": "P Slayer believes Eric Taveras, a 25-year-old second baseman, has potential despite his .244 career batting average and $225 million commitment."
+  },
+  {
+   "cycle": 100,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 100 (Full)",
+   "text": "P Slayer: One line to the kid in the back who thinks talent skipped him."
+  },
+  {
+   "cycle": 100,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 100 (Full)",
+   "text": "[Image Caption]: “Amara Olsen, pianist and violinist from San Sequoia, captured in soft studio light — the heart and melody behind the Keane family legacy.” [Photographer / Generator]: P Slayer Visual Engine v1.2 [Metadata Generation Record]: { \"prompt\": \"portrait of Amara Olsen, mid-30s woman with light tan skin and olive undertones, brown eyes, long wavy brown hair, elegant black dress, seated at piano with violin resting beside her, warm natural light\", \"engine\": \"AI Visual Engine v1.2\", \"see"
+  }
+ ]
+}

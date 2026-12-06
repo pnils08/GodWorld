@@ -1,0 +1,60 @@
+{
+ "popid": "POP-00128",
+ "name": "Kris Bubic",
+ "tier": "2",
+ "status": "Retired",
+ "row": {
+  "RoleType": "Retired former As / Bubic Burgers",
+  "Neighborhood": "Lake Merritt",
+  "OrginCity": "Oakland",
+  "BirthYear": "1999",
+  "ageAt2042": 43,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "spouseName": null,
+  "NumChildren": "4",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Bubic Burgers",
+  "CareerStage": "retired",
+  "CitizenBio": null
+ },
+ "canon": [
+  {
+   "cycle": "117",
+   "source": "saturday-sweep",
+   "title": "culture_c117_tamsin-pruitt_packet-v2_anthropic-claude-sonnet-5-5-0018",
+   "text": "Kris Bubic, a retired A's player, moved from West Oakland to Lake Merritt for a change of scenery and more space."
+  },
+  {
+   "cycle": null,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 87 (Part 1)",
+   "text": "Kris Bubic, 42, retired, orders the same meal at West Side Cafe as he did when he was pitching."
+  },
+  {
+   "cycle": "117",
+   "source": "saturday-sweep",
+   "title": "culture_c117_ines-sorensen_packet-v2_anthropic-claude-sonnet-5-5-0023",
+   "text": "## Kris Bubic, retired, Lake Merritt > \"I'm carrying the sound of the BART at night, rumbling through the platform when the crowd's gone."
+  },
+  {
+   "cycle": "117",
+   "source": "saturday-sweep",
+   "title": "culture_c117_ines-sorensen_packet-v2_anthropic-claude-sonnet-5-5-0023",
+   "text": "## Kris Bubic, retired, Lake Merritt Kris is one of the people David might be talking about, though he's too stubborn to be counted among the lost."
+  },
+  {
+   "cycle": "117",
+   "source": "saturday-sweep",
+   "title": "culture_c117_maria-keen_packet-v2_anthropic-claude-sonnet-5-5",
+   "text": "Kris Bubic, the retired former A's pitcher behind Bubic Burgers, moved to the lake from West Oakland."
+  },
+  {
+   "cycle": null,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 87 (Part 1)",
+   "text": "**What They Order on Tuesdays** *At West Side Cafe, West Oakland shows what summer looks like at the counter* By Mason Ortega | Bay Tribune Food & Hospitality Kris Bubic, 42, retired, lives a few blocks from West Side Cafe in West Oakland."
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "popid": "POP-00136",
+ "name": "Rafael Montez",
+ "tier": "2",
+ "status": "Active",
+ "row": {
+  "RoleType": "Police Chief",
+  "Neighborhood": "Piedmont Ave",
+  "OrginCity": "Oakland",
+  "BirthYear": "1997",
+  "ageAt2042": 45,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "spouseName": null,
+  "NumChildren": "3",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Oakland Police Department",
+  "CareerStage": "mid-career",
+  "CitizenBio": null
+ },
+ "canon": [
+  {
+   "cycle": null,
+   "source": null,
+   "title": "",
+   "text": "[TYPE: civic-statement | C96] Rafael Montez (police_chief) C96 statement on Downtown violent crime monitoring and operational posture — position: cautious-monitoring: \"Downtown violent crime moved from 55 to 57 this cycle."
+  },
+  {
+   "cycle": 100,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 100 (Full)",
+   "text": "— Nickname: “The Ohio Outlaw of Oakland” — Contract: $28.4M/year through 2042, free agent 2043 — Keeps police badge in locker — visible, not hidden — Friends with Chief Rafael Montez — met through A’s community policing initiatives — Watching OARI, advocates for alternative response models — Calls wife before every night game — same as in high school Quotes Preserved (from interview): On the badge: — “Baseball’s what I do."
+  },
+  {
+   "cycle": "117",
+   "source": "saturday-sweep",
+   "title": "culture_c117_tamsin-pruitt_packet-v2_anthropic-claude-sonnet-5-5-0020",
+   "text": "Chief Rafael Montez says a bigger job is opening but won't confirm the role; his wife said she must decide on longer hours and shifts before applying."
+  }
+ ]
+}

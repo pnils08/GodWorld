@@ -1,0 +1,23 @@
+{
+ "popid": "POP-00510",
+ "name": "Billy Storip",
+ "tier": "2",
+ "status": "Active",
+ "row": {
+  "RoleType": "Former MUBA player, Hall of Famer",
+  "Neighborhood": "Rockridge",
+  "OrginCity": "",
+  "BirthYear": "1989",
+  "ageAt2042": 53,
+  "Gender": "male",
+  "MaritalStatus": "divorced",
+  "spouseName": null,
+  "NumChildren": "2",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": null,
+  "CareerStage": "retired",
+  "CitizenBio": "Retired MUBA Hall of Famer living in Rockridge. Third of three HOFers residing in Oakland — the concentration itself is a dynasty-era artifact."
+ },
+ "canon": []
+}

@@ -1,0 +1,1384 @@
+[
+ {
+  "popid": "POP-00007",
+  "name": "Hal Richmond",
+  "tier": "1",
+  "status": "Active",
+  "row": {
+   "RoleType": "Journalist, Senior Historian",
+   "Neighborhood": "West Oakland",
+   "OrginCity": "Oakland",
+   "BirthYear": "1980",
+   "ageAt2042": 62,
+   "Gender": "male",
+   "MaritalStatus": "married",
+   "spouseName": null,
+   "NumChildren": "2",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "Bay Tribune",
+   "CareerStage": "senior",
+   "CitizenBio": "Has covered Oakland baseball for four decades at the Bay Tribune, rising from sports reporter to senior columnist to the history desk, where the paper keeps its memory. Writes first-person legacy essays on the A's dynasty, which he dated 2027 to 2035 in \"Letters from the Golden Era,\" and frames players who leave as graduating, not falling. Watched the 2031 World Series clincher from the Coliseum press box and timed the nine-minute ovation on his stopwatch out of habit. Carries a black drugstore notebook he rarely opens. Lets readers watch him work a question out rather than hand them a polished conclusion, and files when it's ready."
+  },
+  "canon": [
+   {
+    "cycle": 107,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Lore 107 (Full)",
+    "text": "Hal Richmond is a 62-year-old senior historian at the Bay Tribune."
+   },
+   {
+    "cycle": 100,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 100 (Full)",
+    "text": "Hal Richmond, a mid‑twenties cub reporter, learned from a Seals veteran that his job was to uncover the true reasons behind scores, not just report them"
+   },
+   {
+    "cycle": 107,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Lore 107 (Full)",
+    "text": "# The Long View from Ninth Street: Hal Richmond and the Weight of the Ledger In the early mornings before the trucks from the produce terminal finished backing into the narrow alleys off Webster, Hal Richmond would stand by the window of his third-floor apartment in Chinatown, waiting for the water in his kettle to come to a boil."
+   },
+   {
+    "cycle": 107,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Lore 107 (Full)",
+    "text": "# The Long View from Ninth Street: Hal Richmond and the Weight of the Ledger a Tribune column out loud to an empty kitchen; in Y3C1, looking across the kitchen table at the gray light, he had found himself quietly wondering whether the work still mattered the way it used to."
+   },
+   {
+    "cycle": 100,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 100 (Full)",
+    "text": "Hal Richmond will retire from the Bay Tribune following the award in 2040 (retiring in 2041)."
+   },
+   {
+    "cycle": 107,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Lore 107 (Full)",
+    "text": "# The Long View from Ninth Street: Hal Richmond and the Weight of the Ledger security gates of the herb shops and bakeries were already rattling upward on their oiled tracks."
+   },
+   {
+    "cycle": 107,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Lore 107 (Full)",
+    "text": "His byline had introduced him as a sports reporter, then a senior columnist, and eventually as the Senior Historian—a title that conferred neither extra administrative authority nor relief from filing on deadline, but simply acknowledged what the newsroom had long known: Hal Richmond was where the paper kept its memory."
+   },
+   {
+    "cycle": 107,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Lore 107 (Full)",
+    "text": "# The Long View from Ninth Street: Hal Richmond and the Weight of the Ledger that conferred neither extra administrative authority nor relief from filing on deadline, but simply acknowledged what the newsroom had long known: Hal Richmond was where the paper kept its memory."
+   },
+   {
+    "cycle": null,
+    "source": "drive-canon",
+    "title": "elliot_abraham_origins.md",
+    "text": "-- Hal Richmond ############################################################ NAMES INDEX ############################################################ POP-00799 | Jax Caldera | Freelance Accountability Columnist POP-00019 | Isley Kelley | A's Shortstop Legend POP-00158 | Kai Marston | Arts & Entertainment Reporter OFFICIAL | Elliot Abraham | General Manager, Oakland Oaks OFFICIAL | Mike Paulson | Head of Basketball Ops (Oaks) / GM (A's) OFFICIAL | Elias Varek | Owner, Oakland Oaks / Founder, Civi"
+   },
+   {
+    "cycle": 100,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 100 (Full)",
+    "text": "Mike Paulson — Part I: “The Carpenter’s Line” (Finalized Version) Author: Hal Richmond, for The Richmond Archive Collection Mike Paulson was born to Lars Paulson and Maureen Shannon-Paulson, a pairing that read like a Chicago fairy tale: a stoic Swedish carpenter and a fiery Irish-Italian soul from Bridgeport."
+   },
+   {
+    "cycle": 100,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 100 (Full)",
+    "text": "Origins - Vinnie Keane Vinnie Keane - The Complete Origins (Parts I through IV) Written by Hal Richmond Part I - The Dock and the Dream He came from the water."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00011",
+  "name": "Carmen Delaine",
+  "tier": "1",
+  "status": "Active",
+  "row": {
+   "RoleType": "Journalist, Civic Affairs Reporter",
+   "Neighborhood": "West Oakland",
+   "OrginCity": "Oakland",
+   "BirthYear": "1999",
+   "ageAt2042": 43,
+   "Gender": "female",
+   "MaritalStatus": "married",
+   "spouseName": null,
+   "NumChildren": "3",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "Bay Tribune",
+   "CareerStage": "mid-career",
+   "CitizenBio": null
+  },
+  "canon": [
+   {
+    "cycle": 108,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Lore 108 (Full)",
+    "text": "Carmen Delaine is 43 years old."
+   },
+   {
+    "cycle": 108,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Lore 108 (Full)",
+    "text": "Carmen Delaine has five children."
+   },
+   {
+    "cycle": 108,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Lore 108 (Full)",
+    "text": "Carmen Delaine earns a $150,000 salary from the Bay Tribune."
+   },
+   {
+    "cycle": 108,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Lore 108 (Full)",
+    "text": "Carmen Delaine moved from Chinatown to West Oakland during Y3C3."
+   },
+   {
+    "cycle": 105,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Lore 105 (Full)",
+    "text": "Carmen Delaine (POP-00011), the paper’s veteran civic affairs reporter, looked up from a dual-monitor setup cluttered with draft ordinances and zoning dockets."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00019",
+  "name": "Isley Kelley",
+  "tier": "1",
+  "status": "Active",
+  "row": {
+   "RoleType": "Shortstop, Oakland A's Legend",
+   "Neighborhood": "Rockridge",
+   "OrginCity": "Mississippi",
+   "BirthYear": "2008",
+   "ageAt2042": 34,
+   "Gender": "male",
+   "MaritalStatus": "married",
+   "spouseName": null,
+   "NumChildren": "4",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "Oakland Athletics",
+   "CareerStage": "senior",
+   "CitizenBio": "Drafted in the first round in 2025, came up with Cincinnati and was traded to the A's in 2028. Rookie of the Year in 2026, three-time MVP (2032, 2034, 2035), 2032 World Series MVP and batting champion, three home run titles and six World Series rings with Oakland. Sits at 499 career home runs and is under contract through 2043. Studied theology and serves as an honorary deacon at Foothill Baptist Tabernacle."
+  },
+  "canon": [
+   {
+    "cycle": 100,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 100 (Full)",
+    "text": "Isley Kelley was born in Mississippi."
+   },
+   {
+    "cycle": 110,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Lore 110 (Full)",
+    "text": "Isley Kelley is a 33-year-old shortstop for the Oakland Athletics."
+   },
+   {
+    "cycle": null,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 83 (Part 2)",
+    "text": "Isley Kelley is a 34-year-old shortstop for the Oakland A's and is a free agent after this season."
+   },
+   {
+    "cycle": 99,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 99 (Part 1)",
+    "text": "Isley Kelley is a 34-year-old shortstop for the Oakland A's and a free agent after the current season."
+   },
+   {
+    "cycle": 100,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 100 (Full)",
+    "text": "Isley Kelley's father worked those fields, distilling whiskey the way his father did before him."
+   },
+   {
+    "cycle": null,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 84 (Part 2)",
+    "text": "It came from a ballpark at half-capacity in the February sun, and it came at the exact moment that Isley Kelley stepped into the left-hand batter's box for his first spring training at-bat of what everyone in Oakland already knows will be his final season."
+   },
+   {
+    "cycle": 100,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 100 (Full)",
+    "text": "Isley Kelley has career totals of 447 home runs and 2,398 hits, with a lifetime batting average of .284."
+   },
+   {
+    "cycle": 100,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 100 (Full)",
+    "text": "Isley Kelley attends Allen Temple Baptist Church every Sunday morning, sitting in the fourth pew left side, reading his mother’s Bible near an oak tree."
+   },
+   {
+    "cycle": 100,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 100 (Full)",
+    "text": "This is the final year of Isley Kelley’s contract — the last guaranteed season of a career that has produced three MVP trophies, 447 home runs, and 2,398 hits."
+   },
+   {
+    "cycle": 100,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 100 (Full)",
+    "text": "And on Sunday mornings, before the games and the cameras and the questions about what comes next, he sits in a pew at Allen Temple and reads from a book that’s older than his career. ----- THE RIVER AND THE GLOVE To understand Isley Kelley, you have to understand where he came from."
+   },
+   {
+    "cycle": null,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 84 (Part 2)",
+    "text": "Isley Kelley, a 37-year-old shortstop, is playing in his final season with the Oakland A's."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00025",
+  "name": "Arturo Ramos",
+  "tier": "1",
+  "status": "Active",
+  "row": {
+   "RoleType": "Starting Pitcher, Oakland A's",
+   "Neighborhood": "Laurel",
+   "OrginCity": "Puerto Rico",
+   "BirthYear": "2015",
+   "ageAt2042": 27,
+   "Gender": "male",
+   "MaritalStatus": "single",
+   "spouseName": null,
+   "NumChildren": "0",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "Oakland Athletics",
+   "CareerStage": "early-career",
+   "CitizenBio": "Drafted in the first round in 2032 and traded to the A's from Toronto in 2033. Rookie of the Year in 2039 and an All-Star in each of his three seasons. Became the staff ace in 2041: Opening Day starter, 23-1 with a 2.41 ERA, Cy Young runner-up, and Game 1 starter in the World Series on the way to his first ring. 59-15 with a 2.79 ERA for his career, under contract through 2043. Raised in Oakland through its public schools, and spends off days on hand-cut carpentry in his garage."
+  },
+  "canon": [
+   {
+    "cycle": 114,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Lore 114 (Full)",
+    "text": "Arturo Ramos is 26 years old."
+   },
+   {
+    "cycle": null,
+    "source": "drive-archive",
+    "title": "Mags_Corliss_The_Ramos_Promise_Puerto_Rico_to_the_Pitchers_Mound",
+    "text": "Arturo Ramos founded the Isla Strong Foundation in 2039 to support youth education, literacy, and baseball access in Puerto Rico and the Bay Area."
+   },
+   {
+    "cycle": null,
+    "source": "drive-archive",
+    "title": "Luis_Navarro_Voces_del_Diamante__Voices_of_the_Diamond_",
+    "text": "Arturo Ramos (A's pitcher) is from Carolina, Puerto Rico."
+   },
+   {
+    "cycle": 114,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Lore 114 (Full)",
+    "text": "Arturo Ramos owns his craftsman house outright, listed on an $8.1 million ledger line."
+   },
+   {
+    "cycle": null,
+    "source": "drive-archive",
+    "title": "Mags_Corliss_The_Ramos_Promise_Puerto_Rico_to_the_Pitchers_Mound",
+    "text": "Arturo Ramos fits that lineage perfectly, but his story carries something broader: a line from San Juan to the Bay, a bridge built on precision and pride."
+   },
+   {
+    "cycle": null,
+    "source": "drive-archive",
+    "title": "Mags_Corliss_The_Ramos_Promise_Puerto_Rico_to_the_Pitchers_Mound",
+    "text": "Arturo Ramos learns from veteran teammates like Benji Dillon, combining modern analytics with his own intuitive pitching style."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00037",
+  "name": "Brenda Okoro",
+  "tier": "1",
+  "status": "Active",
+  "row": {
+   "RoleType": "Deputy Mayor (Community Affairs)",
+   "Neighborhood": "Piedmont Ave",
+   "OrginCity": "Oakland",
+   "BirthYear": "1987",
+   "ageAt2042": 55,
+   "Gender": "female",
+   "MaritalStatus": "married",
+   "spouseName": "Howard Perez",
+   "NumChildren": "4",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "City of Oakland",
+   "CareerStage": "senior",
+   "CitizenBio": null
+  },
+  "canon": [
+   {
+    "cycle": "116",
+    "source": "saturday-sweep",
+    "title": "undocked_c116_nia-rook_packet-v2_openai-gpt-6-luna",
+    "text": "Brenda Okoro moved from Rockridge to Piedmont Ave in Cycle 116."
+   },
+   {
+    "cycle": null,
+    "source": null,
+    "title": "",
+    "text": "[TYPE: civic-statement | C99] Brenda Okoro (okoro) C99 statement on Stabilization Fund oversight mechanism: \"The Mayor named me the owner of this pace."
+   },
+   {
+    "cycle": null,
+    "source": "drive-archive",
+    "title": "mara_directive_c99",
+    "text": "## Brenda Okoro — Deputy Mayor (Community Development + Economic Development + Stabilization Fund) - **Agent:** `civic-office-okoro` - **Address:** The get-well plan has your signature — named dates, named operator, six per month, full disbursement by C106 — confirm the oversight framework behind it: how you are monitoring Webb's monthly pace, what triggers an escalation if the pace slips, and when the deputy mayor's office confirms INIT-007 staffing so disbursement authority transfers from pend"
+   },
+   {
+    "cycle": null,
+    "source": null,
+    "title": "",
+    "text": "[TYPE: civic-statement | C94] Brenda Okoro (okoro) C94 statement on Stabilization Fund — 191 Applications Clearance Complete from Deputy Mayor Authority — position: clearance-confirmed: \"All 191 applications are cleared from my office."
+   },
+   {
+    "cycle": null,
+    "source": null,
+    "title": "",
+    "text": "[TYPE: edition | C100] Brenda Okoro (Deputy Mayor; met the Mayor's deadline, named Laila Cortez interim budget owner) appeared in Edition 100 in 1 section(s): Edition."
+   },
+   {
+    "cycle": 116,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Lore 116 (Full)",
+    "text": "Brenda Okoro says she keeps a skeptical distance from Civis Systems founder Elias Varek because he sees the city through metrics; she sees the people behind them."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00114",
+  "name": "Mike Kinder",
+  "tier": "1",
+  "status": "Retired",
+  "row": {
+   "RoleType": "Former Manager, Oakland A's",
+   "Neighborhood": "Temescal",
+   "OrginCity": "Oakland",
+   "BirthYear": "1978",
+   "ageAt2042": 64,
+   "Gender": "male",
+   "MaritalStatus": "married",
+   "spouseName": null,
+   "NumChildren": "1",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "Oakland Athletics",
+   "CareerStage": "retired",
+   "CitizenBio": "Managed the A's from 2035 through 2040, a stretch that included the 2037 World Series title. Known for calm discipline and for postseason frustration. His contract ran out after the 2040 season and the club hired his successor that November."
+  },
+  "canon": [
+   {
+    "cycle": 100,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 100 (Full)",
+    "text": "Mike Kinder’s contract as manager of the Oakland Athletics expires in 2040, marking his final contract year."
+   },
+   {
+    "cycle": 83,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 83 (Part 3)",
+    "text": "Deacon Seymour currently serves as Manager of the Oakland A's, succeeding Mike Kinder."
+   },
+   {
+    "cycle": 100,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 100 (Full)",
+    "text": "Manager Mike Kinder enters the final year of his contract (expires 2040)."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00170",
+  "name": "Melton Neilon",
+  "tier": "1",
+  "status": "Active",
+  "row": {
+   "RoleType": "Sourdough Baker",
+   "Neighborhood": "Temescal",
+   "OrginCity": "Oakland",
+   "BirthYear": "1997",
+   "ageAt2042": 45,
+   "Gender": "male",
+   "MaritalStatus": "married",
+   "spouseName": null,
+   "NumChildren": "1",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "Da Dough",
+   "CareerStage": "senior",
+   "CitizenBio": "A regular voice in the Tribune from C107 to C114, usually quoted with flour on his forearms. Sells sourdough at a farmers market table and talks most about keeping his starter alive and his regulars' favorite loaves. Pressed for answers on who is accountable for the Fruitvale Transit Hub Phase II in C108 and C109. Follows the Oaks closely but leaves the stats to others."
+  },
+  "canon": [
+   {
+    "cycle": "105",
+    "source": "saturday-sweep",
+    "title": "culture_c105_sharon-okafor_packet-v2_deepseek-deepseek-chat",
+    "text": "## INTAKE NAMES: Melton Neilon | mentioned NAMES: Rick Walker | mentioned NAMES: Elio Perez | mentioned NAMES: Depak Ying | mentioned STORYLINE: city-depak-ying-story-signal | advanced HOOD: Dimond CLAIM: I haven't seen Benji Dillon around my neighborhood, but I've heard he was spotted at Dimond Pharmacy, which isn't too far from where I live in Temescal, and I'm curious what brought him to that part of town. | citizenVoice PRESS Melton Neilon <!-- SELF-SCORE: question-answered=no; affected-citi"
+   },
+   {
+    "cycle": "105",
+    "source": "saturday-sweep",
+    "title": "culture_c105_kai-marston_packet-v2_meta-llama-llama-3-3-70b-instruct",
+    "text": "I had the opportunity to speak with Melton Neilon, a sourdough baker from Temescal, who was excited to be a part of the event."
+   },
+   {
+    "cycle": "105",
+    "source": "saturday-sweep",
+    "title": "civic_c105_lila-mezran_packet-v2_deepseek-deepseek-chat",
+    "text": "## INTAKE NAMES: Melton Neilon | quoted-source NAMES: Kevin Nelson | quoted-source NAMES: Omar Cleo | quoted-source STORYLINE: temescal-sonia-parikh-anomaly | advanced HOOD: Temescal CLAIM: I’ve heard folks talking about the construction timeline, and while it’s a bit noisy, I think it’s worth it for the health center we’ll get in the end. | citizenVoice PRESS Melton Neilon <!-- SELF-SCORE: question-answered=no; affected-citizen-shown=yes; sim-state-cited=yes -->"
+   },
+   {
+    "cycle": "109",
+    "source": "saturday-sweep",
+    "title": "civic_c109_luis-navarro_packet-v2_anthropic-claude-sonnet-5",
+    "text": "## INTAKE NAMES: Melton Neilon | mentioned NAMES: Rick Walker | quoted-source NAMES: Elio Perez | quoted-source NAMES: Depak Ying | mentioned CLAIM: Honestly, I hear teachers and parents at school talking about how the city keeps promising things for Fruitvale but nothing ever moves forward."
+   },
+   {
+    "cycle": 104,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 104 (Full)",
+    "text": "I noticed Melton Neilon, a sourdough baker from Temescal, chatting with a group of friends about the upcoming shows."
+   },
+   {
+    "cycle": "107",
+    "source": "saturday-sweep",
+    "title": "civic_c107_noah-tan_packet-v2_deepseek-deepseek-chat",
+    "text": "## INTAKE NAMES: Teri Mitchell | mentioned NAMES: Lonzo Jailon | quoted-source NAMES: Melton Neilon | mentioned STORYLINE: temescal-sonia-parikh-anomaly | advanced CLAIM: The fog this winter has been heavy, especially after recovering from being sick."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00722",
+  "name": "Daniel Cloak",
+  "tier": "1",
+  "status": "Active",
+  "row": {
+   "RoleType": "Bakery Worker",
+   "Neighborhood": "West Oakland",
+   "OrginCity": "",
+   "BirthYear": "1986",
+   "ageAt2042": 56,
+   "Gender": "male",
+   "MaritalStatus": "married",
+   "spouseName": null,
+   "NumChildren": "1",
+   "childrenNames": [
+    "Jaylen Cloak"
+   ],
+   "parentNames": [],
+   "employer": "Port Grind",
+   "CareerStage": "mid-career",
+   "CitizenBio": "Works the counter and register at Community Bakery with flour on his apron, and the Tribune keeps coming back to him for the neighborhood's read on the news. Measured and patiently skeptical, he said of the Stabilization Fund that \"everyone's watching to see where it lands,\" and later that he was \"not sure yet how it's touching the ground here.\" A real Oaks fan, he watches games from the counter and was outside the arena after a preseason loss. He believes the Oaks are \"really making an effort to be part of the community,\" but keeps that apart from the scoreboard: \"Winning always makes things feel better, no question. But for me, that's a separate thing.\" What he wants to know is whether the Oaks \"will still be there after the season, when the cameras leave.\""
+  },
+  "canon": [
+   {
+    "cycle": 117,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Supplemental 117 (Full)",
+    "text": "Daniel Cloak, a bakery worker, says he felt the Oakland Oaks listening at a Fruitvale Transit Hub meeting; Anthony Raines distinguishes that organizational effort from Austin Reaves’s local kid signings."
+   },
+   {
+    "cycle": "109",
+    "source": "saturday-sweep",
+    "title": "civic_c109_carmen-delaine_packet-v2_anthropic-claude-haiku-4-5",
+    "text": "# West Oakland Stabilization Fund Enters Ground Phase—But the Money's Visibility Remains Unclear Daniel Cloak stood behind the counter at the bakery in West Oakland, wiping flour dust from his apron."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00789",
+  "name": "Elias Varek",
+  "tier": "1",
+  "status": "Active",
+  "row": {
+   "RoleType": "Founder of Civis Systems",
+   "Neighborhood": "West Oakland",
+   "OrginCity": "Oakland",
+   "BirthYear": "2003",
+   "ageAt2042": 39,
+   "Gender": "male",
+   "MaritalStatus": "single",
+   "spouseName": null,
+   "NumChildren": "0",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "Civis Systems",
+   "CareerStage": "mid-career",
+   "CitizenBio": "The son of a longshoreman who worked thirty years on the Port of Oakland docks and a nurse's aide who worked double shifts at Highland Hospital, he grew up watching the Port from his father's schedule. At nineteen he was writing routing scripts as a junior freight dispatcher near the Estuary, then built a logistics intelligence company and sold it to a Tokyo-based freight conglomerate before his twenty-sixth birthday. Instead of leaving for Silicon Valley he stayed home and founded Civis Systems, an urban intelligence firm of about 40 people and $60 million a year that models how the city moves, from transit and construction logistics to emergency response and utilities, out of a converted warehouse on 3rd Street. Its Civis 4D Urban Overlay Engine modeled the Fruitvale Transit Hub Phase II, and the firm is embedded in the Baylight District's infrastructure planning. His creed is that cities \"fail because systems don't talk to each other.\" He became the public face of Oakland's NBA expansion bid, leads the Oaks' ownership group, named the team after the ABA champions and promised a competitive first season: \"my answer is easy, I came to win.\" Civis also holds the naming rights to the A's new ballpark, Civis Systems Field, and his stakes in Civis, the Oaks and Baylight sit behind a four-part recusal protocol that columnists keep testing. He answers critics bluntly: \"I build for people who want the traffic lights to work and the water turned on.\" Lately he has been pressing the city to name one owner for each of three neighborhoods his model flagged as decaying, writing that \"nobody in this city is aimed at any of them.\""
+  },
+  "canon": [
+   {
+    "cycle": 102,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 102 (Full)",
+    "text": "Elias Varek was born in Oakland."
+   },
+   {
+    "cycle": null,
+    "source": null,
+    "title": "",
+    "text": "[TYPE: supplemental | C98] Elias Varek (Oaks Owner) appeared in Supplemental 98 in 1 section(s): Supplemental."
+   },
+   {
+    "cycle": null,
+    "source": null,
+    "title": "",
+    "text": "[TYPE: edition | C98] Elias Varek (Owner) appeared in Edition 98 in 1 section(s): Edition."
+   },
+   {
+    "cycle": null,
+    "source": null,
+    "title": "",
+    "text": "[TYPE: supplemental | C94] Elias Varek (Founder, Civis Systems / Oaks ownership lead) appeared in Supplemental 94 in 1 section(s): Supplemental."
+   },
+   {
+    "cycle": 91,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 91 (Part 1)",
+    "text": "Elias Varek’s Civis Systems has 40 employees and 60 million in annual revenue."
+   },
+   {
+    "cycle": null,
+    "source": null,
+    "title": "",
+    "text": "[TYPE: edition | C99] Elias Varek (Civis Systems founder; Oaks owner; Baylight equity holder; stadium naming rights (S2, B1)) appeared in Edition 99 in 1 section(s): Edition."
+   },
+   {
+    "cycle": 103,
+    "source": null,
+    "title": "",
+    "text": "[TYPE: dispatch | C103] Elias Varek (Founder of Civis Systems, Oakland Oaks Owner) appeared in Dispatch 103 in 1 section(s): Dispatch."
+   },
+   {
+    "cycle": null,
+    "source": null,
+    "title": "",
+    "text": "[TYPE: edition | C97] Elias Varek (Founder, Civis Systems; owner, Oakland Oaks) appeared in Edition 97 in 1 section(s): Edition."
+   },
+   {
+    "cycle": null,
+    "source": null,
+    "title": "",
+    "text": "[TYPE: edition | C96] Elias Varek (Owner, Oakland Oaks / founder, Civis Systems) appeared in Edition 96 in 1 section(s): Edition."
+   },
+   {
+    "cycle": 93,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 93 (Part 2)",
+    "text": "Elias Varek is the founder of Civis Systems and head of the ownership group for the new Oakland Oaks NBA expansion franchise."
+   },
+   {
+    "cycle": 102,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 102 (Full)",
+    "text": "POP-00789_Elias_Varek_profile_c102 Elias Varek is a 38-year-old billionaire and the founder of the urban intelligence firm Civis Systems."
+   },
+   {
+    "cycle": 102,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 102 (Full)",
+    "text": "The only remaining question is whether the city will ever be able to log off. -- Jordan Velez ############################################################ NAMES INDEX ############################################################ POP-00789 | Elias Varek | Founder, Civis Systems / Owner, Oakland Oaks POP-00527 | Mike Paulson | Head of Basketball Operations, Oakland Oaks / GM, A's POP-01046 | Elliot Abraham | General Manager, Oakland Oaks (former Civis Operations VP) POP-00799 | Jax Caldera | Freela"
+   },
+   {
+    "cycle": 102,
+    "source": null,
+    "title": "",
+    "text": "[TYPE: supplemental | C102] Supplemental 102 continuity note: Elias Varek (POP-00789) is a 38-year-old billionaire ($10B net worth) born in Oakland to a Port dockworker father and nurse's aide mother."
+   },
+   {
+    "cycle": 102,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 102 (Full)",
+    "text": "Elias Varek previously worked as a longshoreman and as a nurse's aide before founding Civis Systems."
+   },
+   {
+    "cycle": "116",
+    "source": "saturday-sweep",
+    "title": "culture_c116_maria-keen_packet-v2_anthropic-claude-sonnet-5-5",
+    "text": "Elias Varek is thinking about the same thing from the other side of the ledger."
+   },
+   {
+    "cycle": null,
+    "source": null,
+    "title": "",
+    "text": "[TYPE: edition | C98] Elias Varek (Civis Systems founder; Oaks owner; connector voice on the CBA accountability trail) appeared in Edition 98 in 1 section(s): Edition."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00036",
+  "name": "Marcus Osei",
+  "tier": "2",
+  "status": "Active",
+  "row": {
+   "RoleType": "Deputy Mayor (Econ Dev)",
+   "Neighborhood": "Chinatown",
+   "OrginCity": "Oakland",
+   "BirthYear": "1983",
+   "ageAt2042": 59,
+   "Gender": "male",
+   "MaritalStatus": "widowed",
+   "spouseName": null,
+   "NumChildren": "2",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "City of Oakland",
+   "CareerStage": "senior",
+   "CitizenBio": "Deputy Mayor of Oakland. Has not appeared publicly in several weeks due to a serious health condition. His absence has created a visible gap in city executive operations during a critical policy period."
+  },
+  "canon": [
+   {
+    "cycle": "107",
+    "source": "saturday-sweep",
+    "title": "civic_c107_lila-mezran_packet-v2_deepseek-deepseek-chat",
+    "text": "Marcus Osei has recovered from hospitalization after a traffic collision."
+   },
+   {
+    "cycle": 75,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 75 (Full)",
+    "text": "Deputy Mayor Marcus Osei is recovering from a traffic collision and is expected to return soon."
+   },
+   {
+    "cycle": 75,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 75 (Full)",
+    "text": "Deputy Mayor’s recovery continues; Cortez handling interim duties By Carmen Delaine | Bay Tribune Civic Affairs Deputy Mayor Marcus Osei continues to recover from the traffic collision that hospitalized him several cycles ago, with Chief of Staff Laila Cortez now describing his condition as showing “significant progress.”"
+   },
+   {
+    "cycle": null,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 91 (Part 1)",
+    "text": "I'm waiting. -- Jax Caldera | tipline: JAX-TIPS Names Index: Brenda Okoro (POP-00037, Deputy Mayor, West Oakland), Marcus Osei (Deputy Mayor, former), Marcus Webb (Stab Fund Program Director), Avery Santana (Mayor) ------------------------------------------------------------"
+   },
+   {
+    "cycle": 115,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Lore 115 (Full)",
+    "text": "Jacquez Tearn is a 54-year-old widower living in Chinatown and a dishwasher at Heritage Bakehouse; he and Marcus Osei became friends after driving together for Chinatown senior fellowships."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00051",
+  "name": "Desmond Morton",
+  "tier": "2",
+  "status": "Active",
+  "row": {
+   "RoleType": "Left Fielder, Oakland A's",
+   "Neighborhood": "Chinatown",
+   "OrginCity": "Netherlands",
+   "BirthYear": "2017",
+   "ageAt2042": 25,
+   "Gender": "male",
+   "MaritalStatus": "single",
+   "spouseName": null,
+   "NumChildren": "0",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "Oakland Athletics",
+   "CareerStage": "early-career",
+   "CitizenBio": null
+  },
+  "canon": [
+   {
+    "cycle": null,
+    "source": "drive-canon",
+    "title": "Mags_Corliss_Tomorrows_Triad_The_Next_Three_Who_Could_Carry_Oakland_Final.txt",
+    "text": "Desmond Morton was raised in Amsterdam's Bijlmermeer district."
+   },
+   {
+    "cycle": "113",
+    "source": "saturday-sweep",
+    "title": "culture_c113_tamsin-pruitt_packet-v2_anthropic-claude-sonnet-5-5",
+    "text": "Desmond Morton moved from Jack London to Chinatown this cycle."
+   },
+   {
+    "cycle": "113",
+    "source": "saturday-sweep",
+    "title": "sports_c113_anthony-raines_packet-v2_anthropic-claude-sonnet-5-5",
+    "text": "Desmond Morton currently has 285 at‑bats, a batting average of .291, 7 home runs, and 44 RBIs."
+   },
+   {
+    "cycle": "113",
+    "source": "saturday-sweep",
+    "title": "culture_c113_tamsin-pruitt_packet-v2_anthropic-claude-sonnet-5-5",
+    "text": "The record doesn't say when her husband died or how long she looked for the place. **Desmond Morton**, the A's left fielder, moved from Jack London to Chinatown."
+   },
+   {
+    "cycle": "114",
+    "source": "saturday-sweep",
+    "title": "culture_c114_ines-sorensen_packet-v2_anthropic-claude-sonnet-5-5-1815",
+    "text": "Mariana Kapoor is a Chinatown student who knows player Desmond Morton through her friend Eshe; Eshe's mom is a fan of Morton."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00129",
+  "name": "Dalton Rushing",
+  "tier": "2",
+  "status": "Retired",
+  "row": {
+   "RoleType": "Retired former As, Youth Baseball Coach",
+   "Neighborhood": "Chinatown",
+   "OrginCity": "Oakland",
+   "BirthYear": "2003",
+   "ageAt2042": 39,
+   "Gender": "male",
+   "MaritalStatus": "divorced",
+   "spouseName": null,
+   "NumChildren": "1",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "Firehouse 29 West Oakland Baseball Academy",
+   "CareerStage": "retired",
+   "CitizenBio": "Former A's player turned youth baseball coach in Chinatown. Part of the pattern of dynasty-era athletes investing in local youth development, paralleling Vinnie Keane's West Oakland Academy."
+  },
+  "canon": [
+   {
+    "cycle": 100,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 100 (Full)",
+    "text": "Dalton Rushing is a catcher who never stopped talking pitchers off and hit 20 home runs a year for the Oakland Athletics."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00136",
+  "name": "Rafael Montez",
+  "tier": "2",
+  "status": "Active",
+  "row": {
+   "RoleType": "Police Chief",
+   "Neighborhood": "Piedmont Ave",
+   "OrginCity": "Oakland",
+   "BirthYear": "1997",
+   "ageAt2042": 45,
+   "Gender": "male",
+   "MaritalStatus": "married",
+   "spouseName": null,
+   "NumChildren": "3",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "Oakland Police Department",
+   "CareerStage": "mid-career",
+   "CitizenBio": null
+  },
+  "canon": [
+   {
+    "cycle": null,
+    "source": null,
+    "title": "",
+    "text": "[TYPE: civic-statement | C96] Rafael Montez (police_chief) C96 statement on Downtown violent crime monitoring and operational posture — position: cautious-monitoring: \"Downtown violent crime moved from 55 to 57 this cycle."
+   },
+   {
+    "cycle": 100,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 100 (Full)",
+    "text": "— Nickname: “The Ohio Outlaw of Oakland” — Contract: $28.4M/year through 2042, free agent 2043 — Keeps police badge in locker — visible, not hidden — Friends with Chief Rafael Montez — met through A’s community policing initiatives — Watching OARI, advocates for alternative response models — Calls wife before every night game — same as in high school Quotes Preserved (from interview): On the badge: — “Baseball’s what I do."
+   },
+   {
+    "cycle": "117",
+    "source": "saturday-sweep",
+    "title": "culture_c117_tamsin-pruitt_packet-v2_anthropic-claude-sonnet-5-5-0020",
+    "text": "Chief Rafael Montez says a bigger job is opening but won't confirm the role; his wife said she must decide on longer hours and shifts before applying."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00158",
+  "name": "Kai Marston",
+  "tier": "2",
+  "status": "Active",
+  "row": {
+   "RoleType": "Journalist, Arts & Entertainment",
+   "Neighborhood": "Rockridge",
+   "OrginCity": "Oakland",
+   "BirthYear": "2010",
+   "ageAt2042": 32,
+   "Gender": "female",
+   "MaritalStatus": "single",
+   "spouseName": null,
+   "NumChildren": "0",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "Bay Tribune",
+   "CareerStage": "early-career",
+   "CitizenBio": null
+  },
+  "canon": [
+   {
+    "cycle": 88,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 88 (Part 1)",
+    "text": "CULTURE / SEASONAL — OAKLAND ------------------------------------------------------------ **Where September Comes In Through the Front Door** By Kai Marston | Bay Tribune Arts & Entertainment By nine o'clock Friday night, the stretch of Telegraph between 19th and 23rd was doing what it does the first Friday of every month — filling in from the edges."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00505",
+  "name": "Nina Chen",
+  "tier": "2",
+  "status": "Active",
+  "row": {
+   "RoleType": "City Council District 8",
+   "Neighborhood": "Lake Merritt",
+   "OrginCity": "Oakland",
+   "BirthYear": "1989",
+   "ageAt2042": 53,
+   "Gender": "female",
+   "MaritalStatus": "divorced",
+   "spouseName": null,
+   "NumChildren": "1",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "City of Oakland",
+   "CareerStage": "senior",
+   "CitizenBio": null
+  },
+  "canon": [
+   {
+    "cycle": null,
+    "source": "drive-archive",
+    "title": "cycle_pulse_edition_95",
+    "text": "Nina Chen, D8 Councilmember, formally speaks as a member of the Civic Reform Coalition (CRC) after a roster reconciliation closed the faction-attribution gap from cycle 94."
+   },
+   {
+    "cycle": null,
+    "source": "drive-archive",
+    "title": "mara_directive_c99",
+    "text": "## Nina Chen — D8 Councilmember, CRC - **Acceptance:** Public statement naming what D8's six-minute performance result means for the CRC's position; explicit response to the cost correction ($420→$2,807→$900 amortized) and whether the corrected figure changes the fiscal objection. - **Silence consequence:** D8 runs the program's best expansion numbers with no voice from D8's council member interpreting them."
+   },
+   {
+    "cycle": 85,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 85 (Part 1)",
+    "text": "CRC member Nina Chen was skeptical of the program's design from the beginning."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00528",
+  "name": "Deacon Seymour",
+  "tier": "2",
+  "status": "Active",
+  "row": {
+   "RoleType": "Manager, Oakland A's",
+   "Neighborhood": "Lake Merritt",
+   "OrginCity": "Oakland",
+   "BirthYear": "1996",
+   "ageAt2042": 46,
+   "Gender": "male",
+   "MaritalStatus": "married",
+   "spouseName": "Ximena Mehta",
+   "NumChildren": "2",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "Oakland Athletics",
+   "CareerStage": "early-career",
+   "CitizenBio": null
+  },
+  "canon": [
+   {
+    "cycle": null,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 86 (Part 2)",
+    "text": "Deacon Seymour is the manager for the Oakland A's."
+   },
+   {
+    "cycle": null,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 83 (Part 2)",
+    "text": "Deacon Seymour is the first-year manager for the Oakland A's."
+   },
+   {
+    "cycle": 83,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 83 (Part 3)",
+    "text": "Deacon Seymour currently serves as Manager of the Oakland A's, succeeding Mike Kinder."
+   },
+   {
+    "cycle": 100,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 100 (Full)",
+    "text": "Deacon Seymour was born in 1997 in Biloxi, Mississippi."
+   },
+   {
+    "cycle": 70,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Supplemental 70 (Full)",
+    "text": "Paulson praised Deacon Seymour from Chicago but made no statement about his physical presence in Arizona."
+   },
+   {
+    "cycle": 100,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 100 (Full)",
+    "text": "Deacon Seymour — The Long Way Around Childhood Deacon Seymour was born in 1997 in Biloxi, Mississippi."
+   },
+   {
+    "cycle": 116,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 116 (Frame)",
+    "text": "Deacon Seymour says hospital-bed time brings him to think of those who kept his home and work going; his family and colleagues helped him recover from his fall."
+   },
+   {
+    "cycle": null,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 84 (Part 2)",
+    "text": "P Slayer admires manager Deacon Seymour's direct approach to team issues."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00636",
+  "name": "Luis Navarro",
+  "tier": "2",
+  "status": "Active",
+  "row": {
+   "RoleType": "Journalist, Managing Editor & Investigations",
+   "Neighborhood": "Fruitvale",
+   "OrginCity": "Oakland",
+   "BirthYear": "2003",
+   "ageAt2042": 39,
+   "Gender": "male",
+   "MaritalStatus": "married",
+   "spouseName": null,
+   "NumChildren": "1",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "Bay Tribune",
+   "CareerStage": "mid-career",
+   "CitizenBio": "Grew up in Fruitvale. Eight years at a wire service before the Tribune brought him on for deeper investigative work; now Managing Editor and head of Investigations. Keeps a running list taped inside his desk drawer — every unanswered request, the day he sent it, and the day count."
+  },
+  "canon": [
+   {
+    "cycle": null,
+    "source": "drive-canon",
+    "title": "Luis Navarro — Bay Tribune International Desk.txt",
+    "text": "Luis Navarro was born in Guadalajara, Mexico."
+   },
+   {
+    "cycle": null,
+    "source": "drive-canon",
+    "title": "Bay_Tribune_Oakland_Media_Cannon_Text_Mirror_Full_2026-01-07.txt (Part 1)",
+    "text": "Profile Summary Luis Navarro, born in Guadalajara, Mexico, began his career covering local politics and social movements before shifting to sports journalism."
+   },
+   {
+    "cycle": null,
+    "source": "drive-canon",
+    "title": "Luis Navarro — Bay Tribune International Desk.txt",
+    "text": "Character Integration: Luis Navarro — Bay Tribune International Desk Profile Summary Luis Navarro, born in Guadalajara, Mexico, began his career covering local politics and social movements before shifting to sports journalism."
+   },
+   {
+    "cycle": null,
+    "source": "drive-canon",
+    "title": "Luis Navarro Voces del Diamante (Voices of the Diamond).txt",
+    "text": "Bay Tribune — International & Cultural Desk By Luis Navarro Voces del Diamante (Voices of the Diamond) Oakland, California — 2040 They come from different coordinates, but when they walk through the tunnel toward the diamond, they all sound the same — a chorus of Spanish syllables echoing in the concrete, rhythm and laughter chasing translation."
+   },
+   {
+    "cycle": null,
+    "source": "drive-canon",
+    "title": "Bay_Tribune_Oakland_Media_Cannon_Text_Mirror_Full_2026-01-07.txt (Part 1)",
+    "text": "And maybe the city will finally realize that what it’s hearing isn’t victory — it’s heritage. — End of Column — #EOF ────────────────────────────── Luis Navarro — Bay Tribune International Desk.txt ────────────────────────────── Character Integration: Luis Navarro — Bay Tribune International Desk Profile Summary Luis Navarro, born in Guadalajara, Mexico, began his career covering local politics and social movements before shifting to sports journalism."
+   },
+   {
+    "cycle": null,
+    "source": "drive-canon",
+    "title": "Bay_Tribune_Oakland_Media_Cannon_Text_Mirror_Full_2026-01-07.txt (Part 1)",
+    "text": "Names Index: Luis Navarro (Editor) ────────────────────────────── Luis Navarro Voces del Diamante (Voices of the Diamond).txt ────────────────────────────── Bay Tribune — International & Cultural Desk By Luis Navarro Voces del Diamante (Voices of the Diamond) Oakland, California — 2040 They come from different coordinates, but when they walk through the tunnel toward the diamond, they all sound the same — a chorus of Spanish syllables echoing in the concrete, rhythm and laughter chasing translat"
+   },
+   {
+    "cycle": 84,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Supplemental 84 (Part 2)",
+    "text": "|Reporter|StoryType|SignalSource|Headline|ArticleText|CulturalMentions| |--------|---------|-----------|--------|-----------|----------------| |Luis Navarro|feature|civic-initiative|Who Works Here|Five Oakland residents — tech worker Linda Chow (51), electrician Marcus Williams (45), electrician Andre Lee (55), line cook Tomas Renteria (34), software engineer Sonia Parikh (28) — on what the tech boom looks like from kitchen tables and job sites."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00754",
+  "name": "Ophelia Brenner",
+  "tier": "2",
+  "status": "Active",
+  "row": {
+   "RoleType": "Senior Pastor / Faith Leader",
+   "Neighborhood": "Fruitvale",
+   "OrginCity": "Oakland",
+   "BirthYear": "1979",
+   "ageAt2042": 63,
+   "Gender": "female",
+   "MaritalStatus": "single",
+   "spouseName": null,
+   "NumChildren": "0",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "West Oakland Community Center",
+   "CareerStage": "mid-career",
+   "CitizenBio": null
+  },
+  "canon": [
+   {
+    "cycle": 99,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 99 (Part 2)",
+    "text": "Ophelia Brenner is the Pastor of Foothill Baptist Tabernacle in East Oakland."
+   },
+   {
+    "cycle": null,
+    "source": null,
+    "title": "",
+    "text": "[TYPE: edition | C99] Ophelia Brenner (Pastor, Foothill Baptist Tabernacle, East Oakland; 5,000-member congregation (N1)) appeared in Edition 99 in 1 section(s): Edition."
+   },
+   {
+    "cycle": null,
+    "source": null,
+    "title": "",
+    "text": "[TYPE: edition | C99] Edition 99 returning citizen: Ophelia Brenner (POP-00754) — Pastor, Foothill Baptist Tabernacle, East Oakland (N1)"
+   },
+   {
+    "cycle": null,
+    "source": "drive-canon",
+    "title": "c100_notebooklm_corliss_faith.txt",
+    "text": "POP-00754 | Ophelia Brenner | Dr., Foothill Baptist Tabernacle POP-00789 | Elias Varek | Tech Sector Anchor, Varek POP-00019 | Isley Kelley | Shortstop, Oakland Athletics ############################################################ CITIZEN USAGE LOG ############################################################ - **POP-00754 (Ophelia Brenner)**: Mentioned implicitly as the leader keeping the doors open at Foothill Baptist Tabernacle during community hardship. - **POP-00789 (Elias Varek)**: Cited a"
+   }
+  ]
+ },
+ {
+  "popid": "POP-00757",
+  "name": "Daniel Han",
+  "tier": "2",
+  "status": "Active",
+  "row": {
+   "RoleType": "Senior Pastor / Faith Leader",
+   "Neighborhood": "Lake Merritt",
+   "OrginCity": "Oakland",
+   "BirthYear": "1974",
+   "ageAt2042": 68,
+   "Gender": "male",
+   "MaritalStatus": "single",
+   "spouseName": null,
+   "NumChildren": "0",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "West Oakland Community Center",
+   "CareerStage": "retired",
+   "CitizenBio": null
+  },
+  "canon": [
+   {
+    "cycle": null,
+    "source": null,
+    "title": "",
+    "text": "Daniel Han, congregation 300, founded 1892"
+   }
+  ]
+ },
+ {
+  "popid": "POP-00759",
+  "name": "Naomi Sterling",
+  "tier": "2",
+  "status": "Active",
+  "row": {
+   "RoleType": "Senior Pastor / Faith Leader",
+   "Neighborhood": "Rockridge",
+   "OrginCity": "Oakland",
+   "BirthYear": "1975",
+   "ageAt2042": 67,
+   "Gender": "female",
+   "MaritalStatus": "single",
+   "spouseName": null,
+   "NumChildren": "0",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "West Oakland Community Center",
+   "CareerStage": "retired",
+   "CitizenBio": null
+  },
+  "canon": [
+   {
+    "cycle": "113",
+    "source": "saturday-sweep",
+    "title": "culture_c113_tamsin-pruitt_packet-v2_anthropic-claude-sonnet-5-5-2320",
+    "text": "**Naomi Sterling**, senior pastor in Rockridge, caught herself this cycle narrating the day as if telling it to someone gone."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00768",
+  "name": "Eleanor Bishop",
+  "tier": "2",
+  "status": "Active",
+  "row": {
+   "RoleType": "Senior Pastor / Faith Leader",
+   "Neighborhood": "Lake Merritt",
+   "OrginCity": "Oakland",
+   "BirthYear": "1974",
+   "ageAt2042": 68,
+   "Gender": "female",
+   "MaritalStatus": "single",
+   "spouseName": null,
+   "NumChildren": "0",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "West Oakland Community Center",
+   "CareerStage": "retired",
+   "CitizenBio": null
+  },
+  "canon": [
+   {
+    "cycle": "111",
+    "source": "saturday-sweep",
+    "title": "culture_c111_elliot-graye_packet-v2_anthropic-claude-haiku-5-5",
+    "text": "Eleanor Bishop is the current leader of Lakeshore Unitarian Universalist Fellowship."
+   },
+   {
+    "cycle": "111",
+    "source": "saturday-sweep",
+    "title": "culture_c111_elliot-graye_packet-v2_anthropic-claude-haiku-5-5",
+    "text": "Eleanor Bishop."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00799",
+  "name": "Jax Caldera",
+  "tier": "2",
+  "status": "Active",
+  "row": {
+   "RoleType": "Journalist, freelance accountability writer",
+   "Neighborhood": "Chinatown",
+   "OrginCity": "Oakland",
+   "BirthYear": "2018",
+   "ageAt2042": 24,
+   "Gender": "male",
+   "MaritalStatus": "single",
+   "spouseName": null,
+   "NumChildren": "0",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "Bay Tribune",
+   "CareerStage": "entry-level",
+   "CitizenBio": "Jax Caldera is technically homeless. He's been couch-surfing across the city for two years. He got blacklisted from every alt-weekly in the Bay for being, in his words, \"too mean to sacred cows.\" Now he only writes when he smells blood in the water.\n\nHe has no desk at the Tribune. Mags calls him when she needs someone to ask the question nobody else will ask. He shows up, files one piece, and disappears. His pieces are short, hot, and uncomfortable. He doesn't do follow-ups. He lights the match and walks away.\n\nHe has a master's degree in urban planning from Berkeley. He doesn't mention it. He'd rather you think he's just some loudmouth at a bar. The precision in his questions gives him away if you're paying attention."
+  },
+  "canon": [
+   {
+    "cycle": "116",
+    "source": "saturday-sweep",
+    "title": "civic_c116_freelance-firebrand_packet-v2_anthropic-claude-sonnet-5-5",
+    "text": "Which office owns that, and what's the first thing it does? -- Jax Caldera | tipline: JAX-TIPS"
+   },
+   {
+    "cycle": null,
+    "source": "drive-canon",
+    "title": "jax_varek_column.md",
+    "text": "When the expansion honeymoon wears off and the city realizes it handed its waterfront to a tech CEO who already owns its emergency response data, who do you think pays the tab? *-- Jax Caldera | tipline: JAX-TIPS*"
+   },
+   {
+    "cycle": 93,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 93 (Part 1)",
+    "text": "# Three Pre-Positions, One Audit, and Eighty-Three Households Still Waiting By Jax Caldera | Bay Tribune Accountability --- I was sitting in a West Oakland coffee shop on Adeline — the kind of place that's survived three rounds of rent-shock because the owner bought the building fifteen years ago — when a woman two tables over took a call."
+   },
+   {
+    "cycle": null,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 91 (Part 1)",
+    "text": "-- Jax Caldera | tipline: JAX-TIPS Names Index: Brenda Okoro (POP-00037, Deputy Mayor, West Oakland), Marcus Osei (Deputy Mayor, former), Marcus Webb (Stab Fund Program Director), Avery Santana (Mayor) ------------------------------------------------------------ CITY LIFE ------------------------------------------------------------ Fifty Years at the Counter By Maria Keen | Bay Tribune Culture & Community The Westside Cafe in West Oakland doesn't advertise \"Feed the Families Friday,\" but on this"
+   }
+  ]
+ },
+ {
+  "popid": "POP-01024",
+  "name": "AJ Dybantsa",
+  "tier": "2",
+  "status": "Active",
+  "row": {
+   "RoleType": "SF / The Oaks",
+   "Neighborhood": "KONO",
+   "OrginCity": "Memphis",
+   "BirthYear": "2024",
+   "ageAt2042": 18,
+   "Gender": "male",
+   "MaritalStatus": "single",
+   "spouseName": null,
+   "NumChildren": "0",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "Oakland Oaks",
+   "CareerStage": "early-career",
+   "CitizenBio": "Drafter #1 by The Oakland Oaks"
+  },
+  "canon": [
+   {
+    "cycle": null,
+    "source": null,
+    "title": "",
+    "text": "[TYPE: edition | C99] Edition 99 returning citizen: AJ Dybantsa (POP-01024) - mentioned as benefiting from the floor spacing"
+   },
+   {
+    "cycle": "112",
+    "source": "saturday-sweep",
+    "title": "sports_c112_tanya-cruz_packet-v2_x-ai-grok-4-3",
+    "text": "AJ Dybantsa delivered in his rookie debut, the tension from the 0-9 camp and preseason stretch finally broken."
+   }
+  ]
+ },
+ {
+  "popid": "POP-01027",
+  "name": "Austin Reaves",
+  "tier": "2",
+  "status": "Active",
+  "row": {
+   "RoleType": "SG / The Oaks",
+   "Neighborhood": "West Oakland",
+   "OrginCity": "Los Angeles, CA",
+   "BirthYear": "2017",
+   "ageAt2042": 25,
+   "Gender": "male",
+   "MaritalStatus": "married",
+   "spouseName": null,
+   "NumChildren": "1",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "Oakland Oaks",
+   "CareerStage": "mid-career",
+   "CitizenBio": null
+  },
+  "canon": [
+   {
+    "cycle": "113",
+    "source": "saturday-sweep",
+    "title": "culture_c113_tamsin-pruitt_packet-v2_anthropic-claude-sonnet-5-5-2320",
+    "text": "Austin Reaves moved from Downtown to West Oakland in Cycle 113."
+   },
+   {
+    "cycle": "109",
+    "source": "saturday-sweep",
+    "title": "sports_c109_talia-finch_packet-v2_openai-gpt-5-6-luna",
+    "text": "They lost again after strong efforts from Austin Reaves, leaving the team at 0-3 with a seven-game losing streak in the feed’s running context."
+   },
+   {
+    "cycle": "117",
+    "source": "saturday-sweep",
+    "title": "sports_c117_selena-grant_packet-v2_openai-gpt-5-6-luna",
+    "text": "Austin Reaves produced 23 points, six rebounds, five assists and three steals in 33 minutes, shooting 9-for-17 from the field and 3-for-6 from three-point range."
+   },
+   {
+    "cycle": "112",
+    "source": "saturday-sweep",
+    "title": "sports_c112_talia-finch_packet-v2_openai-gpt-5-6-luna",
+    "text": "Austin Reaves has felt that swing from the inside."
+   },
+   {
+    "cycle": 117,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Supplemental 117 (Full)",
+    "text": "Austin Reaves lives in West Oakland, thirty million a year, the highest-paid Oak, and after wins he stays late by the player lot signing for kids."
+   },
+   {
+    "cycle": 117,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Supplemental 117 (Full)",
+    "text": "Daniel Cloak, a bakery worker, says he felt the Oakland Oaks listening at a Fruitvale Transit Hub meeting; Anthony Raines distinguishes that organizational effort from Austin Reaves’s local kid signings."
+   },
+   {
+    "cycle": 100,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 100 (Full)",
+    "text": "Let him haunt the league. ############################################################ NAMES INDEX ############################################################ - Mike Paulson — General Manager, Oakland Oaks - Adash Stanley — Point Guard, Oakland Oaks - Travis Coles — Former Player, Acquired via Trade - Eric Tavares — Former Player, Free Agent Signee - Wilson Shepard — Head Coach, Oakland Oaks - AJ Dybantsa — Forward, Oakland Oaks - Austin Reaves — Guard, Oakland Oaks - Jerami Grant — Forward, Oa"
+   }
+  ]
+ },
+ {
+  "popid": "POP-01059",
+  "name": "Brody Kale",
+  "tier": "2",
+  "status": "Active",
+  "row": {
+   "RoleType": "influencer",
+   "Neighborhood": "Laurel",
+   "OrginCity": "",
+   "BirthYear": "2010",
+   "ageAt2042": 32,
+   "Gender": "",
+   "MaritalStatus": "single",
+   "spouseName": null,
+   "NumChildren": "0",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "Pacific Standard Architecture",
+   "CareerStage": "entry-level",
+   "CitizenBio": null
+  },
+  "canon": [
+   {
+    "cycle": 92,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Dispatch 92 (Full)",
+    "text": "Brody Kale is a media influencer who livestreams gallery hops and recognizes high-quality musical moments."
+   }
+  ]
+ },
+ {
+  "popid": "POP-01211",
+  "name": "Ines Sorensen",
+  "tier": "2",
+  "status": "Active",
+  "row": {
+   "RoleType": "Journalist, Voices",
+   "Neighborhood": "Uptown",
+   "OrginCity": "",
+   "BirthYear": "2004",
+   "ageAt2042": 38,
+   "Gender": "female",
+   "MaritalStatus": "married",
+   "spouseName": null,
+   "NumChildren": "3",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "Bay Tribune",
+   "CareerStage": "mid-career",
+   "CitizenBio": "Ex-radio call-in host and street reporter; goes to the person the day it happens and carries their own words into the Tribune's Voices page."
+  },
+  "canon": [
+   {
+    "cycle": "117",
+    "source": "saturday-sweep",
+    "title": "culture_c117_ines-sorensen_packet-v2_anthropic-claude-sonnet-5-5-1815",
+    "text": "# A sound that doesn't need anything from me *Voices · Ines Sorensen · C117* Isla Sike directs a domestic violence shelter in West Oakland."
+   },
+   {
+    "cycle": "118",
+    "source": "saturday-sweep",
+    "title": "culture_c118_ines-sorensen_packet-v2_anthropic-claude-sonnet-5-5",
+    "text": "The Adults Closest to the Kids Say It Never Reached Them. **By Ines Sorensen | Bay Tribune, Voices** I went to four people this cycle."
+   },
+   {
+    "cycle": "118",
+    "source": "saturday-sweep",
+    "title": "culture_c118_ines-sorensen_packet-v2_anthropic-claude-sonnet-5-5-0020",
+    "text": "# \"The Soul of It\": Reggie Soto on a Fruitvale That Might Pack Up *Voices | Ines Sorensen | Fruitvale* Reggie Soto fixes bumpers for a living, and he runs his answers like he runs the shop, slowly and with the whole job in view."
+   },
+   {
+    "cycle": "117",
+    "source": "saturday-sweep",
+    "title": "culture_c117_ines-sorensen_packet-v2_anthropic-claude-sonnet-5-5-1715",
+    "text": "Celo Patel says Aitken, who had a ring, often visited Jack London's oyster bar with his father and talked shop with dockworkers, according to Ines Sorensen's portrait."
+   },
+   {
+    "cycle": "117",
+    "source": "saturday-sweep",
+    "title": "culture_c117_ines-sorensen_packet-v2_anthropic-claude-sonnet-5-5-1715",
+    "text": "# \"That door doesn't lock from my side\" **Voices | Jack London, KONO and the Oakland A's clubhouse | C117** By Ines Sorensen Mark Aitken is the Rockies' first baseman now."
+   }
+  ]
+ }
+]

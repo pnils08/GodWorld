@@ -1,0 +1,30 @@
+{
+ "popid": "POP-00129",
+ "name": "Dalton Rushing",
+ "tier": "2",
+ "status": "Retired",
+ "row": {
+  "RoleType": "Retired former As, Youth Baseball Coach",
+  "Neighborhood": "Chinatown",
+  "OrginCity": "Oakland",
+  "BirthYear": "2003",
+  "ageAt2042": 39,
+  "Gender": "male",
+  "MaritalStatus": "divorced",
+  "spouseName": null,
+  "NumChildren": "1",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Firehouse 29 West Oakland Baseball Academy",
+  "CareerStage": "retired",
+  "CitizenBio": "Former A's player turned youth baseball coach in Chinatown. Part of the pattern of dynasty-era athletes investing in local youth development, paralleling Vinnie Keane's West Oakland Academy."
+ },
+ "canon": [
+  {
+   "cycle": 100,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 100 (Full)",
+   "text": "Dalton Rushing is a catcher who never stopped talking pitchers off and hit 20 home runs a year for the Oakland Athletics."
+  }
+ ]
+}

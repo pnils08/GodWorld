@@ -1,0 +1,30 @@
+{
+ "popid": "POP-00759",
+ "name": "Naomi Sterling",
+ "tier": "2",
+ "status": "Active",
+ "row": {
+  "RoleType": "Senior Pastor / Faith Leader",
+  "Neighborhood": "Rockridge",
+  "OrginCity": "Oakland",
+  "BirthYear": "1975",
+  "ageAt2042": 67,
+  "Gender": "female",
+  "MaritalStatus": "single",
+  "spouseName": null,
+  "NumChildren": "0",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "West Oakland Community Center",
+  "CareerStage": "retired",
+  "CitizenBio": null
+ },
+ "canon": [
+  {
+   "cycle": "113",
+   "source": "saturday-sweep",
+   "title": "culture_c113_tamsin-pruitt_packet-v2_anthropic-claude-sonnet-5-5-2320",
+   "text": "**Naomi Sterling**, senior pastor in Rockridge, caught herself this cycle narrating the day as if telling it to someone gone."
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+{
+ "popid": "POP-01024",
+ "name": "AJ Dybantsa",
+ "tier": "2",
+ "status": "Active",
+ "row": {
+  "RoleType": "SF / The Oaks",
+  "Neighborhood": "KONO",
+  "OrginCity": "Memphis",
+  "BirthYear": "2024",
+  "ageAt2042": 18,
+  "Gender": "male",
+  "MaritalStatus": "single",
+  "spouseName": null,
+  "NumChildren": "0",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Oakland Oaks",
+  "CareerStage": "early-career",
+  "CitizenBio": "Drafter #1 by The Oakland Oaks"
+ },
+ "canon": [
+  {
+   "cycle": null,
+   "source": null,
+   "title": "",
+   "text": "[TYPE: edition | C99] Edition 99 returning citizen: AJ Dybantsa (POP-01024) - mentioned as benefiting from the floor spacing"
+  },
+  {
+   "cycle": "112",
+   "source": "saturday-sweep",
+   "title": "sports_c112_tanya-cruz_packet-v2_x-ai-grok-4-3",
+   "text": "AJ Dybantsa delivered in his rookie debut, the tension from the 0-9 camp and preseason stretch finally broken."
+  }
+ ]
+}

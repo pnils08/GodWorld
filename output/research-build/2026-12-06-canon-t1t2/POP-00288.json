@@ -1,0 +1,23 @@
+{
+ "popid": "POP-00288",
+ "name": "Marcus Wright",
+ "tier": "2",
+ "status": "Retired",
+ "row": {
+  "RoleType": "Server",
+  "Neighborhood": "West Oakland",
+  "OrginCity": "",
+  "BirthYear": "1967",
+  "ageAt2042": 75,
+  "Gender": "male",
+  "MaritalStatus": "widowed",
+  "spouseName": null,
+  "NumChildren": "0",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "West Side Cafe",
+  "CareerStage": "retired",
+  "CitizenBio": null
+ },
+ "canon": []
+}

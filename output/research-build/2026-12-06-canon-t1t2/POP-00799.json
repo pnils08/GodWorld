@@ -1,0 +1,48 @@
+{
+ "popid": "POP-00799",
+ "name": "Jax Caldera",
+ "tier": "2",
+ "status": "Active",
+ "row": {
+  "RoleType": "Journalist, freelance accountability writer",
+  "Neighborhood": "Chinatown",
+  "OrginCity": "Oakland",
+  "BirthYear": "2018",
+  "ageAt2042": 24,
+  "Gender": "male",
+  "MaritalStatus": "single",
+  "spouseName": null,
+  "NumChildren": "0",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Bay Tribune",
+  "CareerStage": "entry-level",
+  "CitizenBio": "Jax Caldera is technically homeless. He's been couch-surfing across the city for two years. He got blacklisted from every alt-weekly in the Bay for being, in his words, \"too mean to sacred cows.\" Now he only writes when he smells blood in the water.\n\nHe has no desk at the Tribune. Mags calls him when she needs someone to ask the question nobody else will ask. He shows up, files one piece, and disappears. His pieces are short, hot, and uncomfortable. He doesn't do follow-ups. He lights the match and walks away.\n\nHe has a master's degree in urban planning from Berkeley. He doesn't mention it. He'd rather you think he's just some loudmouth at a bar. The precision in his questions gives him away if you're paying attention."
+ },
+ "canon": [
+  {
+   "cycle": "116",
+   "source": "saturday-sweep",
+   "title": "civic_c116_freelance-firebrand_packet-v2_anthropic-claude-sonnet-5-5",
+   "text": "Which office owns that, and what's the first thing it does? -- Jax Caldera | tipline: JAX-TIPS"
+  },
+  {
+   "cycle": null,
+   "source": "drive-canon",
+   "title": "jax_varek_column.md",
+   "text": "When the expansion honeymoon wears off and the city realizes it handed its waterfront to a tech CEO who already owns its emergency response data, who do you think pays the tab? *-- Jax Caldera | tipline: JAX-TIPS*"
+  },
+  {
+   "cycle": 93,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 93 (Part 1)",
+   "text": "# Three Pre-Positions, One Audit, and Eighty-Three Households Still Waiting By Jax Caldera | Bay Tribune Accountability --- I was sitting in a West Oakland coffee shop on Adeline — the kind of place that's survived three rounds of rent-shock because the owner bought the building fifteen years ago — when a woman two tables over took a call."
+  },
+  {
+   "cycle": null,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 91 (Part 1)",
+   "text": "-- Jax Caldera | tipline: JAX-TIPS Names Index: Brenda Okoro (POP-00037, Deputy Mayor, West Oakland), Marcus Osei (Deputy Mayor, former), Marcus Webb (Stab Fund Program Director), Avery Santana (Mayor) ------------------------------------------------------------ CITY LIFE ------------------------------------------------------------ Fifty Years at the Counter By Maria Keen | Bay Tribune Culture & Community The Westside Cafe in West Oakland doesn't advertise \"Feed the Families Friday,\" but on this"
+  }
+ ]
+}

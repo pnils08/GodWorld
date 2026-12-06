@@ -1,0 +1,23 @@
+{
+ "popid": "POP-00764",
+ "name": "Tao Lee",
+ "tier": "2",
+ "status": "Active",
+ "row": {
+  "RoleType": "Community Organizer",
+  "Neighborhood": "Downtown",
+  "OrginCity": "Oakland",
+  "BirthYear": "1986",
+  "ageAt2042": 56,
+  "Gender": "male",
+  "MaritalStatus": "single",
+  "spouseName": null,
+  "NumChildren": "0",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "West Oakland Community Center",
+  "CareerStage": "mid-career",
+  "CitizenBio": null
+ },
+ "canon": []
+}

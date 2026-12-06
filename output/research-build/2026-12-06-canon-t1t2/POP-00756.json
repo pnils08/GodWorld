@@ -1,0 +1,54 @@
+{
+ "popid": "POP-00756",
+ "name": "Ramon Solano",
+ "tier": "2",
+ "status": "Active",
+ "row": {
+  "RoleType": "Senior Pastor / Faith Leader",
+  "Neighborhood": "Fruitvale",
+  "OrginCity": "Oakland",
+  "BirthYear": "1976",
+  "ageAt2042": 66,
+  "Gender": "male",
+  "MaritalStatus": "single",
+  "spouseName": null,
+  "NumChildren": "0",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "West Oakland Community Center",
+  "CareerStage": "retired",
+  "CitizenBio": null
+ },
+ "canon": [
+  {
+   "cycle": null,
+   "source": null,
+   "title": "",
+   "text": "[TYPE: edition | C97] Father Ramon Solano (Pastor, St."
+  },
+  {
+   "cycle": 97,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 97 (Part 1)",
+   "text": "Father Ramon Solano stood at the threshold in his white alb, greeting people as they came in with the kind of slowness that says he had nowhere else to be."
+  },
+  {
+   "cycle": null,
+   "source": null,
+   "title": "",
+   "text": "[TYPE: edition | C97] Edition 97 returning citizen: Father Ramon Solano (St."
+  },
+  {
+   "cycle": "115",
+   "source": "saturday-sweep",
+   "title": "culture_c115_elliot-graye_packet-v2_anthropic-claude-sonnet-5-5",
+   "text": "Father Ramon Solano was asked what the parish is, since the ledger can only say what it counted."
+  },
+  {
+   "cycle": 97,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 97 (Part 2)",
+   "text": "### Re: The Festival City Ramon Vega — City Council President, District 4 Leonard Tran — City Council, District 2 Terrence Mobley — City Council, District 9 Elliott Crane — City Council, District 6 Isley Kelley — Oakland A's shortstop; guest deacon, Foothill Baptist Tabernacle Mark Aitken — Oakland A's first baseman Darrin Davis — Oakland A's left fielder Desmond Morton — Oakland A's left fielder (major-league debut) Martin Richards — Oakland A's third baseman Bryan Franco — Oakland A's shortsto"
+  }
+ ]
+}

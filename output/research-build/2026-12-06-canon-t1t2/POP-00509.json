@@ -1,0 +1,23 @@
+{
+ "popid": "POP-00509",
+ "name": "Johhny Necklar",
+ "tier": "2",
+ "status": "Active",
+ "row": {
+  "RoleType": "Former MUBA player, Hall of Famer",
+  "Neighborhood": "Rockridge",
+  "OrginCity": "",
+  "BirthYear": "1982",
+  "ageAt2042": 60,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "spouseName": "Camila Cook",
+  "NumChildren": "5",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": null,
+  "CareerStage": "retired",
+  "CitizenBio": "Retired MUBA Hall of Famer living in Rockridge. One of three HOFers in Oakland post-career. Shares the neighborhood with the Dillon family and fellow HOFer Billy."
+ },
+ "canon": []
+}

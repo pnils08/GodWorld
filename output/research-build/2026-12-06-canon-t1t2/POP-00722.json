@@ -1,0 +1,38 @@
+{
+ "popid": "POP-00722",
+ "name": "Daniel Cloak",
+ "tier": "1",
+ "status": "Active",
+ "row": {
+  "RoleType": "Bakery Worker",
+  "Neighborhood": "West Oakland",
+  "OrginCity": "",
+  "BirthYear": "1986",
+  "ageAt2042": 56,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "spouseName": null,
+  "NumChildren": "1",
+  "childrenNames": [
+   "Jaylen Cloak"
+  ],
+  "parentNames": [],
+  "employer": "Port Grind",
+  "CareerStage": "mid-career",
+  "CitizenBio": "Works the counter and register at Community Bakery with flour on his apron, and the Tribune keeps coming back to him for the neighborhood's read on the news. Measured and patiently skeptical, he said of the Stabilization Fund that \"everyone's watching to see where it lands,\" and later that he was \"not sure yet how it's touching the ground here.\" A real Oaks fan, he watches games from the counter and was outside the arena after a preseason loss. He believes the Oaks are \"really making an effort to be part of the community,\" but keeps that apart from the scoreboard: \"Winning always makes things feel better, no question. But for me, that's a separate thing.\" What he wants to know is whether the Oaks \"will still be there after the season, when the cameras leave.\""
+ },
+ "canon": [
+  {
+   "cycle": 117,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Supplemental 117 (Full)",
+   "text": "Daniel Cloak, a bakery worker, says he felt the Oakland Oaks listening at a Fruitvale Transit Hub meeting; Anthony Raines distinguishes that organizational effort from Austin Reaves’s local kid signings."
+  },
+  {
+   "cycle": "109",
+   "source": "saturday-sweep",
+   "title": "civic_c109_carmen-delaine_packet-v2_anthropic-claude-haiku-4-5",
+   "text": "# West Oakland Stabilization Fund Enters Ground Phase—But the Money's Visibility Remains Unclear Daniel Cloak stood behind the counter at the bakery in West Oakland, wiping flour dust from his apron."
+  }
+ ]
+}

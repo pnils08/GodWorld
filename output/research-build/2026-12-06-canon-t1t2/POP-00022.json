@@ -1,0 +1,60 @@
+{
+ "popid": "POP-00022",
+ "name": "Danny Horn",
+ "tier": "1",
+ "status": "Active",
+ "row": {
+  "RoleType": "Center Fielder, Oakland A's - Best player in the MLB",
+  "Neighborhood": "Temescal",
+  "OrginCity": "New Jersey",
+  "BirthYear": "2011",
+  "ageAt2042": 31,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "spouseName": null,
+  "NumChildren": "2",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Oakland Athletics",
+  "CareerStage": "mid-career",
+  "CitizenBio": "Drafted in the fourth round in 2029, broke in with Minnesota in 2033 and has played center field for the A's since 2035. Broke out in 2039 with 43 home runs, 13 triples and a .322 average. Said in C73 that he was the best player in baseball, then backed it up in 2041: MVP, batting title, home run crown and Hank Aaron Award on a 56-homer, 80-steal season. Four-time All-Star with two World Series rings, under contract through 2044. Started a wiffle ball tournament in West Oakland in C79 to celebrate the Stabilization Fund, moved it to Temescal in C80, and is bringing it back in Dimond for its second year."
+ },
+ "canon": [
+  {
+   "cycle": 111,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Lore 111 (Full)",
+   "text": "Danny Horn owns a classic craftsman home on Telegraph Avenue in Temescal, with his spouse and two children."
+  },
+  {
+   "cycle": 100,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 100 (Full)",
+   "text": "Danny Horn is a center‑fielder for the Oakland Athletics; .322 batting average (2039), 111 career home runs, 127 stolen bases, and 2× All‑Star."
+  },
+  {
+   "cycle": 100,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 100 (Full)",
+   "text": "Danny Horn 2037 season: 159 games, 36 doubles, 8 triples, 31 home runs, 83 RBI, 28 stolen bases, .246 batting average."
+  },
+  {
+   "cycle": 98,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Supplemental 98 (Full)",
+   "text": "the Center | A historical reflection on Danny Horn inheriting the Athletics franchise from Vinnie Keane and a prediction that he will lead the next generation to a championship. | Temescal, Broadway ============================================================ END SUPPLEMENTAL EDITION — CYCLE 98 HORN DEEP DIVE"
+  },
+  {
+   "cycle": 98,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Supplemental 98 (Full)",
+   "text": "Danny Horn was not born into Oakland’s loud, brassy mythology."
+  },
+  {
+   "cycle": 111,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Lore 111 (Full)",
+   "text": "At thirty years old, Danny Horn lives inside that pocket of sound."
+  }
+ ]
+}

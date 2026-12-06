@@ -1,0 +1,72 @@
+{
+ "popid": "POP-00528",
+ "name": "Deacon Seymour",
+ "tier": "2",
+ "status": "Active",
+ "row": {
+  "RoleType": "Manager, Oakland A's",
+  "Neighborhood": "Lake Merritt",
+  "OrginCity": "Oakland",
+  "BirthYear": "1996",
+  "ageAt2042": 46,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "spouseName": "Ximena Mehta",
+  "NumChildren": "2",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Oakland Athletics",
+  "CareerStage": "early-career",
+  "CitizenBio": null
+ },
+ "canon": [
+  {
+   "cycle": null,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 86 (Part 2)",
+   "text": "Deacon Seymour is the manager for the Oakland A's."
+  },
+  {
+   "cycle": null,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 83 (Part 2)",
+   "text": "Deacon Seymour is the first-year manager for the Oakland A's."
+  },
+  {
+   "cycle": 83,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 83 (Part 3)",
+   "text": "Deacon Seymour currently serves as Manager of the Oakland A's, succeeding Mike Kinder."
+  },
+  {
+   "cycle": 100,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 100 (Full)",
+   "text": "Deacon Seymour was born in 1997 in Biloxi, Mississippi."
+  },
+  {
+   "cycle": 70,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Supplemental 70 (Full)",
+   "text": "Paulson praised Deacon Seymour from Chicago but made no statement about his physical presence in Arizona."
+  },
+  {
+   "cycle": 100,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 100 (Full)",
+   "text": "Deacon Seymour — The Long Way Around Childhood Deacon Seymour was born in 1997 in Biloxi, Mississippi."
+  },
+  {
+   "cycle": 116,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 116 (Frame)",
+   "text": "Deacon Seymour says hospital-bed time brings him to think of those who kept his home and work going; his family and colleagues helped him recover from his fall."
+  },
+  {
+   "cycle": null,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 84 (Part 2)",
+   "text": "P Slayer admires manager Deacon Seymour's direct approach to team issues."
+  }
+ ]
+}

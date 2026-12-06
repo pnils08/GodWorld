@@ -1,0 +1,23 @@
+{
+ "popid": "POP-00155",
+ "name": "Trevor Shimizu",
+ "tier": "2",
+ "status": "Active",
+ "row": {
+  "RoleType": "Journalist, Transit & Infastructure",
+  "Neighborhood": "Laurel",
+  "OrginCity": "Oakland",
+  "BirthYear": "1988",
+  "ageAt2042": 54,
+  "Gender": "male",
+  "MaritalStatus": "divorced",
+  "spouseName": null,
+  "NumChildren": "0",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Bay Tribune",
+  "CareerStage": "senior",
+  "CitizenBio": null
+ },
+ "canon": []
+}

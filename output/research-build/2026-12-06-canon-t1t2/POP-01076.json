@@ -1,0 +1,23 @@
+{
+ "popid": "POP-01076",
+ "name": "Nia Rook",
+ "tier": "1",
+ "status": "Active",
+ "row": {
+  "RoleType": "Journalist, UNDOCKED Recap",
+  "Neighborhood": "West Oakland",
+  "OrginCity": "Oakland",
+  "BirthYear": "2008",
+  "ageAt2042": 34,
+  "Gender": "female",
+  "MaritalStatus": "single",
+  "spouseName": null,
+  "NumChildren": "0",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Bay Tribune",
+  "CareerStage": "mid-career",
+  "CitizenBio": "Runs the Bay Tribune's UNDOCKED desk, covering the city's most popular reality TV show and writing its weekly episode recaps and leaderboard digest since C104. Reports from where people watch, at watch parties, bars and break rooms across the city, and frames each episode around the argument it starts. Sets each pilot's day job beside their result and says plainly what the record can and can't show."
+ },
+ "canon": []
+}

@@ -1,0 +1,42 @@
+{
+ "popid": "POP-00114",
+ "name": "Mike Kinder",
+ "tier": "1",
+ "status": "Retired",
+ "row": {
+  "RoleType": "Former Manager, Oakland A's",
+  "Neighborhood": "Temescal",
+  "OrginCity": "Oakland",
+  "BirthYear": "1978",
+  "ageAt2042": 64,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "spouseName": null,
+  "NumChildren": "1",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Oakland Athletics",
+  "CareerStage": "retired",
+  "CitizenBio": "Managed the A's from 2035 through 2040, a stretch that included the 2037 World Series title. Known for calm discipline and for postseason frustration. His contract ran out after the 2040 season and the club hired his successor that November."
+ },
+ "canon": [
+  {
+   "cycle": 100,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 100 (Full)",
+   "text": "Mike Kinder’s contract as manager of the Oakland Athletics expires in 2040, marking his final contract year."
+  },
+  {
+   "cycle": 83,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 83 (Part 3)",
+   "text": "Deacon Seymour currently serves as Manager of the Oakland A's, succeeding Mike Kinder."
+  },
+  {
+   "cycle": 100,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 100 (Full)",
+   "text": "Manager Mike Kinder enters the final year of his contract (expires 2040)."
+  }
+ ]
+}

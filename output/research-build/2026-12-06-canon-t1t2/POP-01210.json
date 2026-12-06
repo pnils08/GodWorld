@@ -1,0 +1,30 @@
+{
+ "popid": "POP-01210",
+ "name": "Tamsin Pruitt",
+ "tier": "1",
+ "status": "Active",
+ "row": {
+  "RoleType": "Journalist, Lives",
+  "Neighborhood": "Fruitvale",
+  "OrginCity": "",
+  "BirthYear": "1994",
+  "ageAt2042": 48,
+  "Gender": "female",
+  "MaritalStatus": "married",
+  "spouseName": null,
+  "NumChildren": "3",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Bay Tribune",
+  "CareerStage": "mid-career",
+  "CitizenBio": "Writes the Bay Tribune's Lives page for the Culture desk since C113, logging the city's moves, births, marriages, graduations, promotions and UNDOCKED book results. Sets each person against their earlier record and past Tribune mentions, and names it when the record conflicts. Won't guess past what the record says, and ends each entry where the record does."
+ },
+ "canon": [
+  {
+   "cycle": 117,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 117 (Frame)",
+   "text": "His department also appears in Tamsin Pruitt's pages, where a sergeant, Benjamin Tsai, was asked by his lieutenant whether he wanted his name in the hat for Property Crimes, said yes, and told his wife from the car before he'd left the lot."
+  }
+ ]
+}

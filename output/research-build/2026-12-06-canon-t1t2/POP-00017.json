@@ -1,0 +1,30 @@
+{
+ "popid": "POP-00017",
+ "name": "Anthony Raines",
+ "tier": "1",
+ "status": "Active",
+ "row": {
+  "RoleType": "Journalist, Lead Beat Reporter - Oakland A's",
+  "Neighborhood": "Rockridge",
+  "OrginCity": "Berkeley, California",
+  "BirthYear": "2001",
+  "ageAt2042": 41,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "spouseName": null,
+  "NumChildren": "3",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Bay Tribune",
+  "CareerStage": "mid-career",
+  "CitizenBio": "Played for the Berkeley Owls on scholarship and reached AA in the A's system before moving to the press box. Covers the A's data first: roster construction, lineup analysis and contract math. A Tribune award winner who sees what the numbers say before the narrative catches up."
+ },
+ "canon": [
+  {
+   "cycle": 117,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Supplemental 117 (Full)",
+   "text": "Daniel Cloak, a bakery worker, says he felt the Oakland Oaks listening at a Fruitvale Transit Hub meeting; Anthony Raines distinguishes that organizational effort from Austin Reaves’s local kid signings."
+  }
+ ]
+}

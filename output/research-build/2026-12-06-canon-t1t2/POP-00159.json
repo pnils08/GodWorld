@@ -1,0 +1,23 @@
+{
+ "popid": "POP-00159",
+ "name": "Sharon Okafor",
+ "tier": "2",
+ "status": "Active",
+ "row": {
+  "RoleType": "Journalist, Lifestyle",
+  "Neighborhood": "Rockridge",
+  "OrginCity": "Oakland",
+  "BirthYear": "1999",
+  "ageAt2042": 43,
+  "Gender": "female",
+  "MaritalStatus": "married",
+  "spouseName": null,
+  "NumChildren": "1",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Bay Tribune",
+  "CareerStage": "mid-career",
+  "CitizenBio": null
+ },
+ "canon": []
+}

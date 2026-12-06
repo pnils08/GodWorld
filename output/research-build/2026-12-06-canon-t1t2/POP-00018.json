@@ -1,0 +1,92 @@
+{
+ "popid": "POP-00018",
+ "name": "Benji Dillon",
+ "tier": "1",
+ "status": "Active",
+ "row": {
+  "RoleType": "Pitcher, Oakland A's Legend",
+  "Neighborhood": "Piedmont Ave",
+  "OrginCity": "California",
+  "BirthYear": "2003",
+  "ageAt2042": 39,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "spouseName": "Maya Torres-Dillon",
+  "NumChildren": "1",
+  "childrenNames": [
+   "Rick Dillon"
+  ],
+  "parentNames": [],
+  "employer": "Oakland Athletics",
+  "CareerStage": "senior",
+  "CitizenBio": "Majored in marine biology at UC San Diego, then signed as an undrafted free agent and pitched his whole career for the A's, 2025 to 2041: Rookie of the Year in 2025, five Cy Young Awards, 227 wins, 3,545 strikeouts and seven World Series rings. Came back on a one-year deal for a farewell run in 2041, and after the title left the door open on pitching in 2042. A free agent heading into the season."
+ },
+ "canon": [
+  {
+   "cycle": 100,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 100 (Full)",
+   "text": "Benji Dillon grew up in Santa Cruz, California."
+  },
+  {
+   "cycle": 100,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 100 (Full)",
+   "text": "Benji Dillon’s father, Rick Dillon, is a professional surfer."
+  },
+  {
+   "cycle": 100,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 100 (Full)",
+   "text": "Benji Dillon married artist Maya Torres two years after his father’s death."
+  },
+  {
+   "cycle": "116",
+   "source": "saturday-sweep",
+   "title": "sports_c116_tanya-cruz_packet-v2_x-ai-grok-4-3",
+   "text": "Benji Dillon has not retired yet and is open to future roles, and told Deacon Seymour he will keep the door open."
+  },
+  {
+   "cycle": 100,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 100 (Full)",
+   "text": "Origins - Benji Dillon Benji Dillon: The Complete Origins (Parts I-IV) By Hal Richmond - The Richmond Archive Collection Part I - The Making of a Mind Before the world called him The Golden Arm, Benji Dillon was just a lanky kid from Santa Cruz with sea salt in his hair and science in his eyes."
+  },
+  {
+   "cycle": 100,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 100 (Full)",
+   "text": "Benji Dillon and Maya have a son named Rick Dillon Jr."
+  },
+  {
+   "cycle": 100,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 100 (Full)",
+   "text": "Benji Dillon and Maya Torres married barefoot two years after first meeting, and they have a son named Rick Jr."
+  },
+  {
+   "cycle": 100,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 100 (Full)",
+   "text": "Benji Dillon’s mother, Marla Kent, was an actress who appeared on Charles in Charge."
+  },
+  {
+   "cycle": "114",
+   "source": "saturday-sweep",
+   "title": "culture_c114_kai-marston_packet-v2_anthropic-claude-haiku-5-5",
+   "text": "Benji Dillon said that his growing presence in Rockridge is driven by a desire to be a good neighbor and a good dad to his son, rather than by fame."
+  },
+  {
+   "cycle": 100,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 100 (Full)",
+   "text": "And Benji Dillon keeps riding. [Photo: Dillon in the dugout with Science Monthly cover, P Slayer mid-interview | Bay Tribune Archive] ----- ############################################################ ARTICLE METADATA ############################################################ Reporter: Maria Keen Desk: Culture & Community Type: Profile Cycle: 89 (Supplemental) Canon Established: — Benji Dillon: Born ~2003, Santa Cruz (age 38 in 2041) — Father: Rick Dillon Sr., professional surfer, killed in sh"
+  },
+  {
+   "cycle": 100,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 100 (Full)",
+   "text": "Days later, Maya gave birth to their son, Rick Dillon Jr., named for the father who had once taught Benji that patience was a power."
+  }
+ ]
+}

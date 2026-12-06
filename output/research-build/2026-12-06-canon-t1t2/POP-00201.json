@@ -1,0 +1,30 @@
+{
+ "popid": "POP-00201",
+ "name": "Elio Perez",
+ "tier": "1",
+ "status": "Active",
+ "row": {
+  "RoleType": "Server",
+  "Neighborhood": "Piedmont Ave",
+  "OrginCity": "",
+  "BirthYear": "1991",
+  "ageAt2042": 51,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "spouseName": null,
+  "NumChildren": "0",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Claremont Table",
+  "CareerStage": "senior",
+  "CitizenBio": "Came up through the apprenticeship pipeline as a carpenter in Baylight construction and was promoted to crew lead on Phase II structural framing in C100. By C108 he was waiting tables at Claremont Table in Rockridge, and told the Tribune the council was dragging its feet on the Fruitvale Transit Hub Phase II (C108, C109). Helps carry his household's rent on a server's pay."
+ },
+ "canon": [
+  {
+   "cycle": "116",
+   "source": "saturday-sweep",
+   "title": "undocked_c116_nia-rook_packet-v2_openai-gpt-6-luna",
+   "text": "Elio Perez moved from Rockridge to Piedmont Ave in Cycle 116."
+  }
+ ]
+}

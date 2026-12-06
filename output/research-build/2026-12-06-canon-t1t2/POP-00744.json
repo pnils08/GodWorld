@@ -1,0 +1,42 @@
+{
+ "popid": "POP-00744",
+ "name": "Tomas Renteria",
+ "tier": "2",
+ "status": "Active",
+ "row": {
+  "RoleType": "Podcast Host / Line Cook",
+  "Neighborhood": "Fruitvale",
+  "OrginCity": "Oakland",
+  "BirthYear": "2007",
+  "ageAt2042": 35,
+  "Gender": "male",
+  "MaritalStatus": "single",
+  "spouseName": null,
+  "NumChildren": "0",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Harborline Grill",
+  "CareerStage": "mid-career",
+  "CitizenBio": null
+ },
+ "canon": [
+  {
+   "cycle": "106",
+   "source": "saturday-sweep",
+   "title": "culture_c106_mason-ortega_packet-v2_deepseek-deepseek-chat",
+   "text": "Tomas Renteria works as both line cook at Harborline Grill and as a podcast host, balancing timing and storytelling."
+  },
+  {
+   "cycle": "108",
+   "source": "saturday-sweep",
+   "title": "culture_c108_maria-keen_packet-v2_deepseek-deepseek-chat",
+   "text": "Tomas Renteria watches from the sidelines, nodding toward the energy."
+  },
+  {
+   "cycle": "108",
+   "source": "saturday-sweep",
+   "title": "culture_c108_maria-keen_packet-v2_deepseek-deepseek-chat",
+   "text": "What does it take to keep these threads from fraying? ## INTAKE NAMES: Lucia Polito | mentioned NAMES: Tomas Renteria | mentioned STORYLINE: jack-london-tomas-renteria-story-signal | advanced HOOD: Fruitvale CLAIM: I've seen the impact that community programs can have on people's lives, and I feel grateful to be a part of it."
+  }
+ ]
+}

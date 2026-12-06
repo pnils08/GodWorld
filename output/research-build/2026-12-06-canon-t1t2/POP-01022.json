@@ -1,0 +1,102 @@
+{
+ "popid": "POP-01022",
+ "name": "Wilson Shepard",
+ "tier": "2",
+ "status": "Active",
+ "row": {
+  "RoleType": "Head Coach, Oakland Oaks",
+  "Neighborhood": "West Oakland",
+  "OrginCity": "Los Angeles",
+  "BirthYear": "2008",
+  "ageAt2042": 34,
+  "Gender": "male",
+  "MaritalStatus": "single",
+  "spouseName": null,
+  "NumChildren": "0",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Oakland Oaks",
+  "CareerStage": "early-career",
+  "CitizenBio": "Head coach of the Oakland Oaks, the city’s NBA expansion franchise — first-year head coach, an offensive specialist who spent the prior season as an offensive assistant."
+ },
+ "canon": [
+  {
+   "cycle": null,
+   "source": "drive-canon",
+   "title": "elliot_abraham_origins.md",
+   "text": "Wilson Shepard is the head coach of the Oakland Oaks."
+  },
+  {
+   "cycle": null,
+   "source": null,
+   "title": "",
+   "text": "[TYPE: edition | C98] Wilson Shepard (Head Coach) appeared in Edition 98 in 1 section(s): Edition."
+  },
+  {
+   "cycle": null,
+   "source": null,
+   "title": "",
+   "text": "[TYPE: supplemental | C99] Wilson Shepard (Head Coach, Oakland Oaks) appeared in Supplemental 99 in 1 section(s): Supplemental."
+  },
+  {
+   "cycle": null,
+   "source": null,
+   "title": "",
+   "text": "[TYPE: edition | C99] Wilson Shepard (Head Coach, Oakland Oaks) appeared in Edition 99 in 1 section(s): Edition."
+  },
+  {
+   "cycle": 101,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 101 (Part 2)",
+   "text": "Wilson Shepard is the head coach of the Oakland Oaks and is in his first year."
+  },
+  {
+   "cycle": 100,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 100 (Full)",
+   "text": "Head coach Wilson Shepard is building his very first bench."
+  },
+  {
+   "cycle": null,
+   "source": null,
+   "title": "",
+   "text": "[TYPE: edition | C99] Edition 99 returning citizen: Wilson Shepard (POP-01022) - mentioned as head coach implementing the 99-hustle system"
+  },
+  {
+   "cycle": 102,
+   "source": null,
+   "title": "",
+   "text": "[TYPE: edition | C102] Wilson Shepard (Head Coach, Oakland Oaks) appeared in Edition 102 in 1 section(s): Edition."
+  },
+  {
+   "cycle": 102,
+   "source": null,
+   "title": "",
+   "text": "[TYPE: supplemental | C102] Wilson Shepard (Head Coach, Oakland Oaks) appeared in Supplemental 102 in 1 section(s): Supplemental."
+  },
+  {
+   "cycle": null,
+   "source": null,
+   "title": "",
+   "text": "[TYPE: edition | C98] Edition 98 returning citizen: Wilson Shepard — Oaks head coach; first-year, offensive specialist (S1, Q3)"
+  },
+  {
+   "cycle": "107",
+   "source": "saturday-sweep",
+   "title": "sports_c107_talia-finch_packet-v2_meta-llama-llama-3-3-70b-instruct",
+   "text": "As the Head Coach of the Oakland Oaks, I'm eager to show the city what we're capable of, and I feel like we're going to catch people off guard this year. | citizenVoice PRESS Wilson Shepard <!-- SELF-SCORE: question-answered=no; affected-citizen-shown=yes; sim-state-cited=yes --> ---"
+  },
+  {
+   "cycle": "108",
+   "source": "saturday-sweep",
+   "title": "sports_c108_talia-finch_packet-v2_meta-llama-llama-3-3-70b-instruct",
+   "text": "It's hard not to worry when you're not seeing the wins, but I trust Coach Wilson Shepard to get us ready.\""
+  },
+  {
+   "cycle": "108",
+   "source": "saturday-sweep",
+   "title": "sports_c108_talia-finch_packet-v2_meta-llama-llama-3-3-70b-instruct",
+   "text": "Coach Wilson Shepard's words echoed in my mind, \"I've been feeling like we're still finding our rhythm, you know?"
+  }
+ ]
+}

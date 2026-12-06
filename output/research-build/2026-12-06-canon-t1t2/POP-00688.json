@@ -1,0 +1,50 @@
+{
+ "popid": "POP-00688",
+ "name": "Merkin Jumper",
+ "tier": "2",
+ "status": "Active",
+ "row": {
+  "RoleType": "Social Services Caseworker",
+  "Neighborhood": "Downtown",
+  "OrginCity": "Oakland",
+  "BirthYear": "1995",
+  "ageAt2042": 47,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "spouseName": null,
+  "NumChildren": "1",
+  "childrenNames": [
+   "Kwame Jumper"
+  ],
+  "parentNames": [],
+  "employer": "City of Oakland",
+  "CareerStage": "senior",
+  "CitizenBio": "Generated fame on his time on \"Undocked\""
+ },
+ "canon": [
+  {
+   "cycle": "104",
+   "source": "saturday-sweep",
+   "title": "undocked_c104_nia-rook_packet-v2_meta-llama-llama-3-3-70b-instruct",
+   "text": "Merkin Jumper feels his work as a Social Services Caseworker positively impacts the community in Downtown Oakland and makes him feel a sense of accomplishment."
+  },
+  {
+   "cycle": 104,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 104 (Full)",
+   "text": "## INTAKE NAMES: Merkin Jumper | quoted-source NAMES: Jessie Hess | quoted-source NAMES: Dillon Trevor | quoted-source NAMES: Andre Turner | quoted-source STORYLINE: downtown-merkin-jumper-undocked | opened HOOD: Downtown CLAIM: I've seen that my work as a Social Services Caseworker has a positive impact on the people in my community, and I feel like I'm making a difference in Downtown Oakland."
+  },
+  {
+   "cycle": "104",
+   "source": "saturday-sweep",
+   "title": "undocked_c104_nia-rook_packet-v2_meta-llama-llama-3-3-70b-instruct",
+   "text": "As the city continues to buzz with excitement, the question on everyone's mind is: what will be the lasting impact of Merkin Jumper's episode on the competition and the city? ## INTAKE NAMES: Merkin Jumper | quoted-source NAMES: Jessie Hess | quoted-source NAMES: Dillon Trevor | quoted-source NAMES: Andre Turner | quoted-source STORYLINE: downtown-merkin-jumper-undocked | opened HOOD: Downtown CLAIM: I've seen that my work as a Social Services Caseworker has a positive impact on the people in my"
+  },
+  {
+   "cycle": "106",
+   "source": "saturday-sweep",
+   "title": "civic_c106_freelance-firebrand_packet-v2_anthropic-claude-sonnet-5",
+   "text": "## INTAKE NAMES: Celeste Moon | mentioned NAMES: Merkin Jumper | quoted-source NAMES: Eunice Marston | quoted-source STORYLINE: downtown-merkin-jumper-undocked | advanced HOOD: Downtown CLAIM: I haven't really seen any significant changes or initiatives that address the concerns about Downtown decay, but I do see people from my community, like those coming out of Telegraph Presbyterian, going about their daily lives."
+  }
+ ]
+}

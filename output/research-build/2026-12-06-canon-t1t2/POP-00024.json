@@ -1,0 +1,48 @@
+{
+ "popid": "POP-00024",
+ "name": "Henry Rivas",
+ "tier": "2",
+ "status": "Active",
+ "row": {
+  "RoleType": "Starting Pitcher, Oakland A's",
+  "Neighborhood": "West Oakland",
+  "OrginCity": "Puerto Rico",
+  "BirthYear": "2012",
+  "ageAt2042": 30,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "spouseName": "Aaliyah Yamamoto",
+  "NumChildren": "2",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Oakland Athletics",
+  "CareerStage": "mid-career",
+  "CitizenBio": "Born 2013, Oakland native. Starting pitcher, Oakland Athletics. $28.2M contract. Spring opener: 3.0 IP, 4K, 1 ER. The rotation depth behind Coles and Dillon — reliable, never flashy, never unreliable. Anthony: \"The depth behind the top of this staff is real. Rivas has never been flashy. He has also never been unreliable.\" Part of the core that makes the post-dynasty transition possible. Lives in Uptown."
+ },
+ "canon": [
+  {
+   "cycle": 112,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Lore 112 (Full)",
+   "text": "Henry Rivas is 29 years old."
+  },
+  {
+   "cycle": null,
+   "source": "drive-archive",
+   "title": "Mara_Audit_95_final",
+   "text": "Henry Rivas (POP-00024) canon age: 28 years old (TrueSource governs over 2040 card)."
+  },
+  {
+   "cycle": 112,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Lore 112 (Full)",
+   "text": "# The Steady Hand in Slot Two: Henry Rivas and the Heavy Center of Oakland Dillon (POP-00018), thirty-seven years old, five Cy Young Awards behind him, navigating his farewell season from a house in Rockridge with the composed elegance of an institution closing its doors."
+  },
+  {
+   "cycle": 112,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Lore 112 (Full)",
+   "text": "Henry Rivas is married to Aaliyah Yamamoto, an entry-level union electrician earning $86,100 a year."
+  }
+ ]
+}

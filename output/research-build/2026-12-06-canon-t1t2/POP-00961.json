@@ -1,0 +1,54 @@
+{
+ "popid": "POP-00961",
+ "name": "Darius Clark",
+ "tier": "2",
+ "status": "Active",
+ "row": {
+  "RoleType": "Bakery Worker",
+  "Neighborhood": "West Oakland",
+  "OrginCity": "",
+  "BirthYear": "2001",
+  "ageAt2042": 41,
+  "Gender": "",
+  "MaritalStatus": "single",
+  "spouseName": null,
+  "NumChildren": "",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "UNTRACKED",
+  "CareerStage": "mid-career",
+  "CitizenBio": null
+ },
+ "canon": [
+  {
+   "cycle": null,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 86 (Part 1)",
+   "text": "Darius Clark is a 40-year-old bakery worker from West Oakland."
+  },
+  {
+   "cycle": null,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 83 (Part 2)",
+   "text": "Darius Clark is a 40-year-old bakery worker from West Oakland with season tickets."
+  },
+  {
+   "cycle": null,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 84 (Part 3)",
+   "text": "Darius Clark is a 40-year-old bakery worker in West Oakland who is waiting for Stabilization Fund approval."
+  },
+  {
+   "cycle": 109,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 109 (Frame)",
+   "text": "Darius Clark notes he hasn't seen a change yet from the Stabilization Fund on his block."
+  },
+  {
+   "cycle": 80,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 80 (Part 2)",
+   "text": "## Three Days a Week **NEW CANON FIGURES:** -- Jose Johnson, 62, Temescal, Warehouse Worker -- Darius Clark, 40, West Oakland, Bakery Worker -- Dante Nelson, 41, Downtown, Security Guard -- Ronald Wright, 35, Downtown, Taxi Driver -- Devon Green, 60, Downtown, Delivery Driver -- Marco Lopez, 40, Laurel, Mechanic -- Hector Campbell, 32, Rockridge, Taxi Driver -- Owen Campbell, 40, Jack London, Bakery Worker -- Guadalupe Lee, Uptown, Bartender -- Calvin Turner, 38, Fruitvale, Mechanic -- Rafael Ph"
+  }
+ ]
+}

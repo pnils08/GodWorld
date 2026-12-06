@@ -1,0 +1,42 @@
+{
+ "popid": "POP-00013",
+ "name": "Maria Keen",
+ "tier": "2",
+ "status": "Active",
+ "row": {
+  "RoleType": "Journalist, Cultural Liason",
+  "Neighborhood": "Lake Merritt",
+  "OrginCity": "Oakland",
+  "BirthYear": "2007",
+  "ageAt2042": 35,
+  "Gender": "female",
+  "MaritalStatus": "single",
+  "spouseName": null,
+  "NumChildren": "0",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Bay Tribune",
+  "CareerStage": "mid-career",
+  "CitizenBio": null
+ },
+ "canon": [
+  {
+   "cycle": null,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 83 (Full)",
+   "text": "Maria Keen reported on the rendering of Fruitvale Transit Hub Phase II, featuring reactions from residents and community partners."
+  },
+  {
+   "cycle": null,
+   "source": "drive-canon",
+   "title": "c100_notebooklm_keen_oari.txt",
+   "text": "Title: The $2,807 Price of Doing the Job By Maria Keen Inside Dr."
+  },
+  {
+   "cycle": 109,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 109 (Frame)",
+   "text": "Maria Keen reports that Temescal has 311 kids, 2,106 adults, and 294 seniors, showing growth."
+  }
+ ]
+}

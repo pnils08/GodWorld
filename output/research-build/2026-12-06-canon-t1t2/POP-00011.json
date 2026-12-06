@@ -1,0 +1,54 @@
+{
+ "popid": "POP-00011",
+ "name": "Carmen Delaine",
+ "tier": "1",
+ "status": "Active",
+ "row": {
+  "RoleType": "Journalist, Civic Affairs Reporter",
+  "Neighborhood": "West Oakland",
+  "OrginCity": "Oakland",
+  "BirthYear": "1999",
+  "ageAt2042": 43,
+  "Gender": "female",
+  "MaritalStatus": "married",
+  "spouseName": null,
+  "NumChildren": "3",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Bay Tribune",
+  "CareerStage": "mid-career",
+  "CitizenBio": null
+ },
+ "canon": [
+  {
+   "cycle": 108,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Lore 108 (Full)",
+   "text": "Carmen Delaine is 43 years old."
+  },
+  {
+   "cycle": 108,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Lore 108 (Full)",
+   "text": "Carmen Delaine has five children."
+  },
+  {
+   "cycle": 108,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Lore 108 (Full)",
+   "text": "Carmen Delaine earns a $150,000 salary from the Bay Tribune."
+  },
+  {
+   "cycle": 108,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Lore 108 (Full)",
+   "text": "Carmen Delaine moved from Chinatown to West Oakland during Y3C3."
+  },
+  {
+   "cycle": 105,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Lore 105 (Full)",
+   "text": "Carmen Delaine (POP-00011), the paper’s veteran civic affairs reporter, looked up from a dual-monitor setup cluttered with draft ordinances and zoning dockets."
+  }
+ ]
+}

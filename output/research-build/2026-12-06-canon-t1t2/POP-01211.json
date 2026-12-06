@@ -1,0 +1,54 @@
+{
+ "popid": "POP-01211",
+ "name": "Ines Sorensen",
+ "tier": "2",
+ "status": "Active",
+ "row": {
+  "RoleType": "Journalist, Voices",
+  "Neighborhood": "Uptown",
+  "OrginCity": "",
+  "BirthYear": "2004",
+  "ageAt2042": 38,
+  "Gender": "female",
+  "MaritalStatus": "married",
+  "spouseName": null,
+  "NumChildren": "3",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Bay Tribune",
+  "CareerStage": "mid-career",
+  "CitizenBio": "Ex-radio call-in host and street reporter; goes to the person the day it happens and carries their own words into the Tribune's Voices page."
+ },
+ "canon": [
+  {
+   "cycle": "117",
+   "source": "saturday-sweep",
+   "title": "culture_c117_ines-sorensen_packet-v2_anthropic-claude-sonnet-5-5-1815",
+   "text": "# A sound that doesn't need anything from me *Voices · Ines Sorensen · C117* Isla Sike directs a domestic violence shelter in West Oakland."
+  },
+  {
+   "cycle": "118",
+   "source": "saturday-sweep",
+   "title": "culture_c118_ines-sorensen_packet-v2_anthropic-claude-sonnet-5-5",
+   "text": "The Adults Closest to the Kids Say It Never Reached Them. **By Ines Sorensen | Bay Tribune, Voices** I went to four people this cycle."
+  },
+  {
+   "cycle": "118",
+   "source": "saturday-sweep",
+   "title": "culture_c118_ines-sorensen_packet-v2_anthropic-claude-sonnet-5-5-0020",
+   "text": "# \"The Soul of It\": Reggie Soto on a Fruitvale That Might Pack Up *Voices | Ines Sorensen | Fruitvale* Reggie Soto fixes bumpers for a living, and he runs his answers like he runs the shop, slowly and with the whole job in view."
+  },
+  {
+   "cycle": "117",
+   "source": "saturday-sweep",
+   "title": "culture_c117_ines-sorensen_packet-v2_anthropic-claude-sonnet-5-5-1715",
+   "text": "Celo Patel says Aitken, who had a ring, often visited Jack London's oyster bar with his father and talked shop with dockworkers, according to Ines Sorensen's portrait."
+  },
+  {
+   "cycle": "117",
+   "source": "saturday-sweep",
+   "title": "culture_c117_ines-sorensen_packet-v2_anthropic-claude-sonnet-5-5-1715",
+   "text": "# \"That door doesn't lock from my side\" **Voices | Jack London, KONO and the Oakland A's clubhouse | C117** By Ines Sorensen Mark Aitken is the Rockies' first baseman now."
+  }
+ ]
+}

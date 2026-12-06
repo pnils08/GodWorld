@@ -1,0 +1,23 @@
+{
+ "popid": "POP-00771",
+ "name": "Sage Vienta",
+ "tier": "2",
+ "status": "Active",
+ "row": {
+  "RoleType": "Actor",
+  "Neighborhood": "West Oakland",
+  "OrginCity": "Oakland",
+  "BirthYear": "2003",
+  "ageAt2042": 39,
+  "Gender": "female",
+  "MaritalStatus": "single",
+  "spouseName": null,
+  "NumChildren": "0",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "SELF_EMPLOYED",
+  "CareerStage": "mid-career",
+  "CitizenBio": null
+ },
+ "canon": []
+}

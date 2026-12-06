@@ -1,0 +1,60 @@
+{
+ "popid": "POP-00037",
+ "name": "Brenda Okoro",
+ "tier": "1",
+ "status": "Active",
+ "row": {
+  "RoleType": "Deputy Mayor (Community Affairs)",
+  "Neighborhood": "Piedmont Ave",
+  "OrginCity": "Oakland",
+  "BirthYear": "1987",
+  "ageAt2042": 55,
+  "Gender": "female",
+  "MaritalStatus": "married",
+  "spouseName": "Howard Perez",
+  "NumChildren": "4",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "City of Oakland",
+  "CareerStage": "senior",
+  "CitizenBio": null
+ },
+ "canon": [
+  {
+   "cycle": "116",
+   "source": "saturday-sweep",
+   "title": "undocked_c116_nia-rook_packet-v2_openai-gpt-6-luna",
+   "text": "Brenda Okoro moved from Rockridge to Piedmont Ave in Cycle 116."
+  },
+  {
+   "cycle": null,
+   "source": null,
+   "title": "",
+   "text": "[TYPE: civic-statement | C99] Brenda Okoro (okoro) C99 statement on Stabilization Fund oversight mechanism: \"The Mayor named me the owner of this pace."
+  },
+  {
+   "cycle": null,
+   "source": "drive-archive",
+   "title": "mara_directive_c99",
+   "text": "## Brenda Okoro — Deputy Mayor (Community Development + Economic Development + Stabilization Fund) - **Agent:** `civic-office-okoro` - **Address:** The get-well plan has your signature — named dates, named operator, six per month, full disbursement by C106 — confirm the oversight framework behind it: how you are monitoring Webb's monthly pace, what triggers an escalation if the pace slips, and when the deputy mayor's office confirms INIT-007 staffing so disbursement authority transfers from pend"
+  },
+  {
+   "cycle": null,
+   "source": null,
+   "title": "",
+   "text": "[TYPE: civic-statement | C94] Brenda Okoro (okoro) C94 statement on Stabilization Fund — 191 Applications Clearance Complete from Deputy Mayor Authority — position: clearance-confirmed: \"All 191 applications are cleared from my office."
+  },
+  {
+   "cycle": null,
+   "source": null,
+   "title": "",
+   "text": "[TYPE: edition | C100] Brenda Okoro (Deputy Mayor; met the Mayor's deadline, named Laila Cortez interim budget owner) appeared in Edition 100 in 1 section(s): Edition."
+  },
+  {
+   "cycle": 116,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Lore 116 (Full)",
+   "text": "Brenda Okoro says she keeps a skeptical distance from Civis Systems founder Elias Varek because he sees the city through metrics; she sees the people behind them."
+  }
+ ]
+}

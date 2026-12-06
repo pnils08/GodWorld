@@ -1,0 +1,78 @@
+{
+ "popid": "POP-00003",
+ "name": "Mark Aitken",
+ "tier": "1",
+ "status": "Active",
+ "row": {
+  "RoleType": "First Baseman, Colorado Rockies",
+  "Neighborhood": "Piedmont Ave",
+  "OrginCity": "California",
+  "BirthYear": "2008",
+  "ageAt2042": 34,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "spouseName": null,
+  "NumChildren": "3",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Oakland Athletics",
+  "CareerStage": "senior",
+  "CitizenBio": "Son of a former mayor; won a national spelling bee and studied mechanical engineering at Cal Poly before the A's took him in the fourth round in 2026. Played eleven seasons in Oakland, coming up at third base before settling at first: Rookie of the Year, three Gold Gloves and the 2037 Playoff MVP. Homered in the Game 5 clincher of the 2041 World Series. Quiet, exact and systems-minded; talks in ledgers and receipts and takes young players under his wing. Sits in on council and planning hearings with a notebook but never testifies. Runs Aitken Little Leaguers, free baseball for East Oakland kids. Left for Colorado on a one-year deal in C117 and kept the family home in Oakland."
+ },
+ "canon": [
+  {
+   "cycle": "112",
+   "source": "saturday-sweep",
+   "title": "sports_c112_hal-richmond_packet-v2_anthropic-claude-sonnet-5-5",
+   "text": "Mark Aitken was born in 2009."
+  },
+  {
+   "cycle": 89,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Supplemental 89 (Full)",
+   "text": "Mark Aitken is the son of Mayor Richard Aitken."
+  },
+  {
+   "cycle": 89,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Supplemental 89 (Full)",
+   "text": "Mark Aitken's mother is Carol Kent‑Aitken, heir to the Chuck E."
+  },
+  {
+   "cycle": 100,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 100 (Full)",
+   "text": "Origins - Mark Aitken Mark Aitken: The Complete Origins (Parts I-IV) By Hal Richmond, Senior Historian - The Richmond Archive Collection Part I The Corner and the Kid San Luis Obispo sits quiet between the hills and the Pacific — a place where ambition grows slower, steadier."
+  },
+  {
+   "cycle": 100,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 100 (Full)",
+   "text": "Mark Aitken grew up there, the son of Mayor Richard Aitken and Carol Kent-Aitken, heir to the Chuck E."
+  },
+  {
+   "cycle": 105,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Lore 105 (Full)",
+   "text": "Mark Aitken resides in household HH-0102-F001 with his wife and three young children."
+  },
+  {
+   "cycle": 100,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 100 (Full)",
+   "text": "Mark Aitken’s mother, Carol Kent‑Aitken, taught English at a local high school."
+  },
+  {
+   "cycle": 100,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 100 (Full)",
+   "text": "Mark Aitken’s father, Richard Aitken, served as the mayor of San Luis Obispo."
+  },
+  {
+   "cycle": 89,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Supplemental 89 (Full)",
+   "text": "Desk: Culture & Community Type: Profile Cycle: 89 (Supplemental) Citizens Used: — Howard Young, 71, Volunteer (returning — observed Keane Academy, now Aitken’s Little League) Canon Established: — Mark Aitken: 33 years old, 1B, contract through 2043 — San Luis Obispo native, son of Mayor Richard Aitken — Mother: Carol Kent-Aitken (Chuck E."
+  }
+ ]
+}

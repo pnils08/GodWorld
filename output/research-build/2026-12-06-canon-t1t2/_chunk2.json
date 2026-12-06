@@ -1,0 +1,1365 @@
+[
+ {
+  "popid": "POP-00003",
+  "name": "Mark Aitken",
+  "tier": "1",
+  "status": "Active",
+  "row": {
+   "RoleType": "First Baseman, Colorado Rockies",
+   "Neighborhood": "Piedmont Ave",
+   "OrginCity": "California",
+   "BirthYear": "2008",
+   "ageAt2042": 34,
+   "Gender": "male",
+   "MaritalStatus": "married",
+   "spouseName": null,
+   "NumChildren": "3",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "Oakland Athletics",
+   "CareerStage": "senior",
+   "CitizenBio": "Son of a former mayor; won a national spelling bee and studied mechanical engineering at Cal Poly before the A's took him in the fourth round in 2026. Played eleven seasons in Oakland, coming up at third base before settling at first: Rookie of the Year, three Gold Gloves and the 2037 Playoff MVP. Homered in the Game 5 clincher of the 2041 World Series. Quiet, exact and systems-minded; talks in ledgers and receipts and takes young players under his wing. Sits in on council and planning hearings with a notebook but never testifies. Runs Aitken Little Leaguers, free baseball for East Oakland kids. Left for Colorado on a one-year deal in C117 and kept the family home in Oakland."
+  },
+  "canon": [
+   {
+    "cycle": "112",
+    "source": "saturday-sweep",
+    "title": "sports_c112_hal-richmond_packet-v2_anthropic-claude-sonnet-5-5",
+    "text": "Mark Aitken was born in 2009."
+   },
+   {
+    "cycle": 89,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Supplemental 89 (Full)",
+    "text": "Mark Aitken is the son of Mayor Richard Aitken."
+   },
+   {
+    "cycle": 89,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Supplemental 89 (Full)",
+    "text": "Mark Aitken's mother is Carol Kent‑Aitken, heir to the Chuck E."
+   },
+   {
+    "cycle": 100,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 100 (Full)",
+    "text": "Origins - Mark Aitken Mark Aitken: The Complete Origins (Parts I-IV) By Hal Richmond, Senior Historian - The Richmond Archive Collection Part I The Corner and the Kid San Luis Obispo sits quiet between the hills and the Pacific — a place where ambition grows slower, steadier."
+   },
+   {
+    "cycle": 100,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 100 (Full)",
+    "text": "Mark Aitken grew up there, the son of Mayor Richard Aitken and Carol Kent-Aitken, heir to the Chuck E."
+   },
+   {
+    "cycle": 105,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Lore 105 (Full)",
+    "text": "Mark Aitken resides in household HH-0102-F001 with his wife and three young children."
+   },
+   {
+    "cycle": 100,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 100 (Full)",
+    "text": "Mark Aitken’s mother, Carol Kent‑Aitken, taught English at a local high school."
+   },
+   {
+    "cycle": 100,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 100 (Full)",
+    "text": "Mark Aitken’s father, Richard Aitken, served as the mayor of San Luis Obispo."
+   },
+   {
+    "cycle": 89,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Supplemental 89 (Full)",
+    "text": "Desk: Culture & Community Type: Profile Cycle: 89 (Supplemental) Citizens Used: — Howard Young, 71, Volunteer (returning — observed Keane Academy, now Aitken’s Little League) Canon Established: — Mark Aitken: 33 years old, 1B, contract through 2043 — San Luis Obispo native, son of Mayor Richard Aitken — Mother: Carol Kent-Aitken (Chuck E."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00008",
+  "name": "P Slayer",
+  "tier": "1",
+  "status": "Active",
+  "row": {
+   "RoleType": "Journalist, Fan Columnist - Sports",
+   "Neighborhood": "West Oakland",
+   "OrginCity": "Oakland",
+   "BirthYear": "2010",
+   "ageAt2042": 32,
+   "Gender": "male",
+   "MaritalStatus": "single",
+   "spouseName": null,
+   "NumChildren": "0",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "Bay Tribune",
+   "CareerStage": "mid-career",
+   "CitizenBio": "Oakland's fan columnist, Bay Tribune. Grew up in the Coliseum bleachers and on the message boards; a Cal master's in comparative literature, and the rawness is craft. Took the Tribune's freelance access as a dare. Interviews players in the dugout with an orange notebook, every quote time-stamped, and walks the city at night with a camera."
+  },
+  "canon": [
+   {
+    "cycle": null,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 84 (Part 2)",
+    "text": "P Slayer admires manager Deacon Seymour's direct approach to team issues."
+   },
+   {
+    "cycle": null,
+    "source": null,
+    "title": "",
+    "text": "And They Just Called Up the Kid to Prove It.\" by P Slayer."
+   },
+   {
+    "cycle": null,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 84 (Part 2)",
+    "text": "P Slayer believes Eric Taveras, a 25-year-old second baseman, has potential despite his .244 career batting average and $225 million commitment."
+   },
+   {
+    "cycle": 100,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 100 (Full)",
+    "text": "P Slayer: One line to the kid in the back who thinks talent skipped him."
+   },
+   {
+    "cycle": 100,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 100 (Full)",
+    "text": "[Image Caption]: “Amara Olsen, pianist and violinist from San Sequoia, captured in soft studio light — the heart and melody behind the Keane family legacy.” [Photographer / Generator]: P Slayer Visual Engine v1.2 [Metadata Generation Record]: { \"prompt\": \"portrait of Amara Olsen, mid-30s woman with light tan skin and olive undertones, brown eyes, long wavy brown hair, elegant black dress, seated at piano with violin resting beside her, warm natural light\", \"engine\": \"AI Visual Engine v1.2\", \"see"
+   }
+  ]
+ },
+ {
+  "popid": "POP-00018",
+  "name": "Benji Dillon",
+  "tier": "1",
+  "status": "Active",
+  "row": {
+   "RoleType": "Pitcher, Oakland A's Legend",
+   "Neighborhood": "Piedmont Ave",
+   "OrginCity": "California",
+   "BirthYear": "2003",
+   "ageAt2042": 39,
+   "Gender": "male",
+   "MaritalStatus": "married",
+   "spouseName": "Maya Torres-Dillon",
+   "NumChildren": "1",
+   "childrenNames": [
+    "Rick Dillon"
+   ],
+   "parentNames": [],
+   "employer": "Oakland Athletics",
+   "CareerStage": "senior",
+   "CitizenBio": "Majored in marine biology at UC San Diego, then signed as an undrafted free agent and pitched his whole career for the A's, 2025 to 2041: Rookie of the Year in 2025, five Cy Young Awards, 227 wins, 3,545 strikeouts and seven World Series rings. Came back on a one-year deal for a farewell run in 2041, and after the title left the door open on pitching in 2042. A free agent heading into the season."
+  },
+  "canon": [
+   {
+    "cycle": 100,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 100 (Full)",
+    "text": "Benji Dillon grew up in Santa Cruz, California."
+   },
+   {
+    "cycle": 100,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 100 (Full)",
+    "text": "Benji Dillon’s father, Rick Dillon, is a professional surfer."
+   },
+   {
+    "cycle": 100,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 100 (Full)",
+    "text": "Benji Dillon married artist Maya Torres two years after his father’s death."
+   },
+   {
+    "cycle": "116",
+    "source": "saturday-sweep",
+    "title": "sports_c116_tanya-cruz_packet-v2_x-ai-grok-4-3",
+    "text": "Benji Dillon has not retired yet and is open to future roles, and told Deacon Seymour he will keep the door open."
+   },
+   {
+    "cycle": 100,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 100 (Full)",
+    "text": "Origins - Benji Dillon Benji Dillon: The Complete Origins (Parts I-IV) By Hal Richmond - The Richmond Archive Collection Part I - The Making of a Mind Before the world called him The Golden Arm, Benji Dillon was just a lanky kid from Santa Cruz with sea salt in his hair and science in his eyes."
+   },
+   {
+    "cycle": 100,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 100 (Full)",
+    "text": "Benji Dillon and Maya have a son named Rick Dillon Jr."
+   },
+   {
+    "cycle": 100,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 100 (Full)",
+    "text": "Benji Dillon and Maya Torres married barefoot two years after first meeting, and they have a son named Rick Jr."
+   },
+   {
+    "cycle": 100,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 100 (Full)",
+    "text": "Benji Dillon’s mother, Marla Kent, was an actress who appeared on Charles in Charge."
+   },
+   {
+    "cycle": "114",
+    "source": "saturday-sweep",
+    "title": "culture_c114_kai-marston_packet-v2_anthropic-claude-haiku-5-5",
+    "text": "Benji Dillon said that his growing presence in Rockridge is driven by a desire to be a good neighbor and a good dad to his son, rather than by fame."
+   },
+   {
+    "cycle": 100,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 100 (Full)",
+    "text": "And Benji Dillon keeps riding. [Photo: Dillon in the dugout with Science Monthly cover, P Slayer mid-interview | Bay Tribune Archive] ----- ############################################################ ARTICLE METADATA ############################################################ Reporter: Maria Keen Desk: Culture & Community Type: Profile Cycle: 89 (Supplemental) Canon Established: — Benji Dillon: Born ~2003, Santa Cruz (age 38 in 2041) — Father: Rick Dillon Sr., professional surfer, killed in sh"
+   },
+   {
+    "cycle": 100,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 100 (Full)",
+    "text": "Days later, Maya gave birth to their son, Rick Dillon Jr., named for the father who had once taught Benji that patience was a power."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00022",
+  "name": "Danny Horn",
+  "tier": "1",
+  "status": "Active",
+  "row": {
+   "RoleType": "Center Fielder, Oakland A's - Best player in the MLB",
+   "Neighborhood": "Temescal",
+   "OrginCity": "New Jersey",
+   "BirthYear": "2011",
+   "ageAt2042": 31,
+   "Gender": "male",
+   "MaritalStatus": "married",
+   "spouseName": null,
+   "NumChildren": "2",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "Oakland Athletics",
+   "CareerStage": "mid-career",
+   "CitizenBio": "Drafted in the fourth round in 2029, broke in with Minnesota in 2033 and has played center field for the A's since 2035. Broke out in 2039 with 43 home runs, 13 triples and a .322 average. Said in C73 that he was the best player in baseball, then backed it up in 2041: MVP, batting title, home run crown and Hank Aaron Award on a 56-homer, 80-steal season. Four-time All-Star with two World Series rings, under contract through 2044. Started a wiffle ball tournament in West Oakland in C79 to celebrate the Stabilization Fund, moved it to Temescal in C80, and is bringing it back in Dimond for its second year."
+  },
+  "canon": [
+   {
+    "cycle": 111,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Lore 111 (Full)",
+    "text": "Danny Horn owns a classic craftsman home on Telegraph Avenue in Temescal, with his spouse and two children."
+   },
+   {
+    "cycle": 100,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 100 (Full)",
+    "text": "Danny Horn is a center‑fielder for the Oakland Athletics; .322 batting average (2039), 111 career home runs, 127 stolen bases, and 2× All‑Star."
+   },
+   {
+    "cycle": 100,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 100 (Full)",
+    "text": "Danny Horn 2037 season: 159 games, 36 doubles, 8 triples, 31 home runs, 83 RBI, 28 stolen bases, .246 batting average."
+   },
+   {
+    "cycle": 98,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Supplemental 98 (Full)",
+    "text": "the Center | A historical reflection on Danny Horn inheriting the Athletics franchise from Vinnie Keane and a prediction that he will lead the next generation to a championship. | Temescal, Broadway ============================================================ END SUPPLEMENTAL EDITION — CYCLE 98 HORN DEEP DIVE"
+   },
+   {
+    "cycle": 98,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Supplemental 98 (Full)",
+    "text": "Danny Horn was not born into Oakland’s loud, brassy mythology."
+   },
+   {
+    "cycle": 111,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Lore 111 (Full)",
+    "text": "At thirty years old, Danny Horn lives inside that pocket of sound."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00034",
+  "name": "Avery Santana",
+  "tier": "1",
+  "status": "Active",
+  "row": {
+   "RoleType": "Mayor of Oakland",
+   "Neighborhood": "Rockridge",
+   "OrginCity": "Oakland",
+   "BirthYear": "1986",
+   "ageAt2042": 56,
+   "Gender": "female",
+   "MaritalStatus": "married",
+   "spouseName": null,
+   "NumChildren": "0",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "City of Oakland",
+   "CareerStage": "mid-career",
+   "CitizenBio": "Grew up in a dockworker's family on 82nd Avenue in East Oakland. Studied law at Berkeley and built a career as a civil rights attorney on housing, police misconduct and employment cases, including a landmark tenant-protection win in 2011. Ran for mayor in 2036 after the incumbent was indicted and won with 62% of the vote. Signed the OARI ordinance, pushed Stabilization Fund accountability and made the Temescal Health Center a priority. Pressed to bring the A's back to Oakland and backed the Baylight ballpark deal, with the motto \"Oakland without the A's is like a bay without tide.\" Welcomes tech firms only if they commit to Oakland neighborhoods."
+  },
+  "canon": [
+   {
+    "cycle": 114,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Lore 114 (Full)",
+    "text": "Avery Santana is 56 years old."
+   },
+   {
+    "cycle": 114,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Lore 114 (Full)",
+    "text": "Avery Santana works at City Hall."
+   },
+   {
+    "cycle": 114,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Lore 114 (Full)",
+    "text": "Avery Santana lives in Rockridge with her spouse in household HH-0102-F007."
+   },
+   {
+    "cycle": 100,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 100 (Full)",
+    "text": "Avery Santana and Adrienne have two children: Marcus, 27, in renewable energy in Portland, and Elise, 24, who completed residency at Highland Hospital."
+   },
+   {
+    "cycle": 100,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 100 (Full)",
+    "text": "Avery Santana proposed to his wife Adrienne at Lake Merritt; she said yes before he finished his speech."
+   },
+   {
+    "cycle": 100,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 100 (Full)",
+    "text": "Reporter: Maria Keen Desk: Culture & Community Type: Profile Cycle: 89 (Supplemental) Canon Established: — Mayor Avery Santana: Male, age 49 in 2041 (born ~1992) — Born and raised East Oakland, 82nd Avenue, apartment above a laundromat — Father: dockworker at Port of Oakland, 31 years — Mother: ninth-grade English teacher at Fremont High, 28 years — Berkeley Law, class of 2000 — Civil rights attorney — housing discrimination, police misconduct, employment retaliation — Landmark housing case 2011"
+   },
+   {
+    "cycle": 100,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 100 (Full)",
+    "text": "# ============================================================ THE CYCLE PULSE 89 — SUPPLEMENTAL — CULTURE & COMMUNITY_Mayor Avery Santana The Dockworker’s Son By Maria Keen | Bay Tribune OAKLAND — On Saturday mornings, before the city wakes up and the phone starts ringing, Avery Santana walks the Lake Merritt loop."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00127",
+  "name": "Mason Miller",
+  "tier": "1",
+  "status": "Active",
+  "row": {
+   "RoleType": "Sports Analyst A's / Retired HOF A's Closer",
+   "Neighborhood": "Downtown",
+   "OrginCity": "Oakland",
+   "BirthYear": "2000",
+   "ageAt2042": 42,
+   "Gender": "male",
+   "MaritalStatus": "married",
+   "spouseName": null,
+   "NumChildren": "4",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "Oakland Athletics",
+   "CareerStage": "mid-career",
+   "CitizenBio": "Drafted in the third round in 2021 and debuted with the A's in 2023. Closed for Oakland from 2023 to 2030 and from 2032 to 2034, with a season in San Diego in 2031, and won four World Series rings (2027, 2028, 2030, 2034). Thirteen-time All-Star (2024 to 2036) and four-time Reliever of the Year (2028, 2032, 2033, 2034), including 54 saves and a 0.53 ERA in 2032. Finished with San Diego in 2036 and 2037 and retired in 2040 with 600 saves, a 2.25 ERA and 1,004 strikeouts."
+  },
+  "canon": [
+   {
+    "cycle": "118",
+    "source": "saturday-sweep",
+    "title": "undocked_c118_nia-rook_packet-v2_openai-gpt-6-luna-0023",
+    "text": "Mason Miller is a sports analyst in Downtown, a retired Hall of Fame A’s closer."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00198",
+  "name": "Rick Walker",
+  "tier": "1",
+  "status": "Active",
+  "row": {
+   "RoleType": "K-8 Teacher,Former Line cook",
+   "Neighborhood": "Fruitvale",
+   "OrginCity": "Oakland",
+   "BirthYear": "1983",
+   "ageAt2042": 59,
+   "Gender": "male",
+   "MaritalStatus": "married",
+   "spouseName": null,
+   "NumChildren": "2",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "Oakland City Schools",
+   "CareerStage": "senior",
+   "CitizenBio": "Brought a line cook's habit of working fast under pressure into the classroom. First wrote to the Tribune in C78, questioning a Stabilization Fund vote: \"One data point isn't a trend.\" Has since pressed the city on the stalled Fruitvale Transit Hub Phase II and the empty lots near his school (C108, C109), and on rising rent (C113). An A's fan who caught the C107 playoff shutout on the radio, and keeps up with the Oaks between grading papers."
+  },
+  "canon": [
+   {
+    "cycle": "118",
+    "source": "saturday-sweep",
+    "title": "culture_c118_ines-sorensen_packet-v2_anthropic-claude-sonnet-5-5",
+    "text": "## Rick Walker, K-8 teacher, Fruitvale Rick Walker used to work the line."
+   },
+   {
+    "cycle": "107",
+    "source": "saturday-sweep",
+    "title": "civic_c107_luis-navarro_packet-v2_anthropic-claude-sonnet-5",
+    "text": "## Fruitvale, After the Bell Rick Walker keeps a coffee can of red pens on his desk, the kind that runs out by November."
+   },
+   {
+    "cycle": "109",
+    "source": "saturday-sweep",
+    "title": "civic_c109_luis-navarro_packet-v2_anthropic-claude-sonnet-5",
+    "text": "## INTAKE NAMES: Melton Neilon | mentioned NAMES: Rick Walker | quoted-source NAMES: Elio Perez | quoted-source NAMES: Depak Ying | mentioned CLAIM: Honestly, I hear teachers and parents at school talking about how the city keeps promising things for Fruitvale but nothing ever moves forward."
+   },
+   {
+    "cycle": "118",
+    "source": "saturday-sweep",
+    "title": "culture_c118_ines-sorensen_packet-v2_anthropic-claude-sonnet-5-5",
+    "text": "## Rick Walker, K-8 teacher, Fruitvale > \"I haven't had a single student or family in my classroom community apply to the Pipeline, and I haven't seen anyone placed through it either."
+   },
+   {
+    "cycle": "118",
+    "source": "saturday-sweep",
+    "title": "culture_c118_ines-sorensen_packet-v2_anthropic-claude-sonnet-5-5",
+    "text": "## Rick Walker, K-8 teacher, Fruitvale But they're not hearing about trades from the city, they're hearing about them from their uncles and their neighbors."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00527",
+  "name": "Mike Paulson",
+  "tier": "1",
+  "status": "Active",
+  "row": {
+   "RoleType": "General Manager, Oakland A's & The Oaks",
+   "Neighborhood": "West Oakland",
+   "OrginCity": "Chicago,IL",
+   "BirthYear": "1994",
+   "ageAt2042": 48,
+   "Gender": "male",
+   "MaritalStatus": "married",
+   "spouseName": null,
+   "NumChildren": "0",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "Oakland Athletics",
+   "CareerStage": "mid-career",
+   "CitizenBio": "Grew up in Bridgeport, Chicago, the youngest son of a Swedish carpenter and an Irish-Italian mother, and played high school ball at De La Salle. Keeps a carpenter's hammer on his desk as a symbol and says \"the build never becomes the built.\" Took over an A's team with a bloated payroll and an aging core in 2025 and, after two lean seasons, built a dynasty of seven World Series titles and two GM of the Year awards. Ran the Chicago Bulls for one season on top of the A's, flying between the two cities, and was named NBA Executive of the Year on the way to the Finals. Led the push to keep the A's in Oakland without taxpayer money and ran the Baylight stadium build, then took on the expansion Oaks in C98. Moves fast, explains little and gives the press as few words as he can, which has cost him: he walked out of an Oakland press conference and had to apologize for an out-of-line health crisis prediction, and half the city is still deciding whether to forgive him. Says respect is earned each day, and hopes to be remembered for bringing people together."
+  },
+  "canon": [
+   {
+    "cycle": null,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 89 (Full)",
+    "text": "Mike Paulson was born in 1987 to Lars Erik Paulson and Maureen Shannon-Paulson."
+   },
+   {
+    "cycle": null,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 86 (Part 2)",
+    "text": "Mike Paulson is the General Manager for the Chicago Bulls."
+   },
+   {
+    "cycle": null,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 86 (Part 1)",
+    "text": "Mike Paulson is the A's general manager."
+   },
+   {
+    "cycle": 100,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 100 (Full)",
+    "text": "Mike Paulson's father was a dockworker at the Port of Oakland."
+   },
+   {
+    "cycle": null,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 83 (Part 2)",
+    "text": "Mike Paulson is the current General Manager for the Chicago Bulls."
+   },
+   {
+    "cycle": 100,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 100 (Full)",
+    "text": "Mike Paulson's mother was a nurse's aide."
+   },
+   {
+    "cycle": 100,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 100 (Full)",
+    "text": "Mike Paulson is the general manager of the Oakland Oaks basketball franchise."
+   },
+   {
+    "cycle": 89,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Supplemental 89 (Full)",
+    "text": "THE CARPENTER’S THREAD Mike Paulson was born in 1987 to Lars Erik Paulson and Maureen Shannon-Paulson."
+   },
+   {
+    "cycle": 100,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 100 (Full)",
+    "text": "Mike Paulson — Part I: “The Carpenter’s Line” (Finalized Version) Author: Hal Richmond, for The Richmond Archive Collection Mike Paulson was born to Lars Paulson and Maureen Shannon-Paulson, a pairing that read like a Chicago fairy tale: a stoic Swedish carpenter and a fiery Irish-Italian soul from Bridgeport."
+   },
+   {
+    "cycle": 70,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 70 (Part 1)",
+    "text": "Mike Paulson did not attend the Keane for Kids Gala in Cycle 71."
+   },
+   {
+    "cycle": null,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 85 (Part 2)",
+    "text": "Raymond Polk believes Mike Paulson is from Bridgeport and doesn't owe the city anything beyond his job."
+   },
+   {
+    "cycle": 89,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Supplemental 89 (Full)",
+    "text": "# ============================================================ THE CYCLE PULSE 89 — SUPPLEMENTAL — CULTURE & COMMUNITY_Paulson The Carpenter’s Son By Maria Keen | Bay Tribune OAKLAND — There is a hammer on Mike Paulson’s desk."
+   },
+   {
+    "cycle": 89,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Supplemental 89 (Full)",
+    "text": "Just a conversation about the man behind the franchises — the carpenter’s son who builds dynasties the way his father built houses. ----- THE CARPENTER’S THREAD Mike Paulson was born in 1987 to Lars Erik Paulson and Maureen Shannon-Paulson."
+   },
+   {
+    "cycle": 89,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Supplemental 89 (Full)",
+    "text": "For a man who grew up watching his father work with lumber and nails, Mike Paulson has spent his life proving that the same principles apply to people."
+   },
+   {
+    "cycle": 86,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 86 (Part 2)",
+    "text": "Plumbers, electricians, firemen, teachers, and then Mike Paulson."
+   }
+  ]
+ },
+ {
+  "popid": "POP-01210",
+  "name": "Tamsin Pruitt",
+  "tier": "1",
+  "status": "Active",
+  "row": {
+   "RoleType": "Journalist, Lives",
+   "Neighborhood": "Fruitvale",
+   "OrginCity": "",
+   "BirthYear": "1994",
+   "ageAt2042": 48,
+   "Gender": "female",
+   "MaritalStatus": "married",
+   "spouseName": null,
+   "NumChildren": "3",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "Bay Tribune",
+   "CareerStage": "mid-career",
+   "CitizenBio": "Writes the Bay Tribune's Lives page for the Culture desk since C113, logging the city's moves, births, marriages, graduations, promotions and UNDOCKED book results. Sets each person against their earlier record and past Tribune mentions, and names it when the record conflicts. Won't guess past what the record says, and ends each entry where the record does."
+  },
+  "canon": [
+   {
+    "cycle": 117,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 117 (Frame)",
+    "text": "His department also appears in Tamsin Pruitt's pages, where a sergeant, Benjamin Tsai, was asked by his lieutenant whether he wanted his name in the hat for Property Crimes, said yes, and told his wife from the car before he'd left the lot."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00005",
+  "name": "Mags Corliss",
+  "tier": "2",
+  "status": "Active",
+  "row": {
+   "RoleType": "Editor-in-Chief",
+   "Neighborhood": "Lake Merritt",
+   "OrginCity": "Oakland",
+   "BirthYear": "1986",
+   "ageAt2042": 56,
+   "Gender": "female",
+   "MaritalStatus": "married",
+   "spouseName": "Robert Corliss",
+   "NumChildren": "2",
+   "childrenNames": [
+    "Sarah Corliss",
+    "Michael Corliss"
+   ],
+   "parentNames": [],
+   "employer": "Bay Tribune",
+   "CareerStage": "senior",
+   "CitizenBio": null
+  },
+  "canon": [
+   {
+    "cycle": 105,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Lore 105 (Full)",
+    "text": "Mags Corliss is 55 years old."
+   },
+   {
+    "cycle": null,
+    "source": "drive-canon",
+    "title": "Bay_Tribune_Oakland_Media_Cannon_Text_Mirror_Full_2026-01-07.txt (Part 2)",
+    "text": "Mags Corliss has been married for thirty years and has two grown children."
+   },
+   {
+    "cycle": 100,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 100 (Full)",
+    "text": "Mags Corliss lives a few blocks from Lake Merritt and walks there in the mornings."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00024",
+  "name": "Henry Rivas",
+  "tier": "2",
+  "status": "Active",
+  "row": {
+   "RoleType": "Starting Pitcher, Oakland A's",
+   "Neighborhood": "West Oakland",
+   "OrginCity": "Puerto Rico",
+   "BirthYear": "2012",
+   "ageAt2042": 30,
+   "Gender": "male",
+   "MaritalStatus": "married",
+   "spouseName": "Aaliyah Yamamoto",
+   "NumChildren": "2",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "Oakland Athletics",
+   "CareerStage": "mid-career",
+   "CitizenBio": "Born 2013, Oakland native. Starting pitcher, Oakland Athletics. $28.2M contract. Spring opener: 3.0 IP, 4K, 1 ER. The rotation depth behind Coles and Dillon — reliable, never flashy, never unreliable. Anthony: \"The depth behind the top of this staff is real. Rivas has never been flashy. He has also never been unreliable.\" Part of the core that makes the post-dynasty transition possible. Lives in Uptown."
+  },
+  "canon": [
+   {
+    "cycle": 112,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Lore 112 (Full)",
+    "text": "Henry Rivas is 29 years old."
+   },
+   {
+    "cycle": null,
+    "source": "drive-archive",
+    "title": "Mara_Audit_95_final",
+    "text": "Henry Rivas (POP-00024) canon age: 28 years old (TrueSource governs over 2040 card)."
+   },
+   {
+    "cycle": 112,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Lore 112 (Full)",
+    "text": "# The Steady Hand in Slot Two: Henry Rivas and the Heavy Center of Oakland Dillon (POP-00018), thirty-seven years old, five Cy Young Awards behind him, navigating his farewell season from a house in Rockridge with the composed elegance of an institution closing its doors."
+   },
+   {
+    "cycle": 112,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Lore 112 (Full)",
+    "text": "Henry Rivas is married to Aaliyah Yamamoto, an entry-level union electrician earning $86,100 a year."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00041",
+  "name": "Keisha Ramos",
+  "tier": "2",
+  "status": "Active",
+  "row": {
+   "RoleType": "Director, Baylight Redevelopment Authority",
+   "Neighborhood": "Lake Merritt",
+   "OrginCity": "Oakland",
+   "BirthYear": "1997",
+   "ageAt2042": 45,
+   "Gender": "female",
+   "MaritalStatus": "married",
+   "spouseName": null,
+   "NumChildren": "1",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "Baylight Construction Authority",
+   "CareerStage": "mid-career",
+   "CitizenBio": null
+  },
+  "canon": [
+   {
+    "cycle": null,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 86 (Part 1)",
+    "text": "Keisha Ramos is the Director of the Baylight Redevelopment Authority."
+   },
+   {
+    "cycle": null,
+    "source": null,
+    "title": "",
+    "text": "Keisha Ramos (44, Lake Merritt, Director Baylight Redevelopment Authority) appeared in Edition 92 in 2 section(s): FRONT PAGE, BUSINESS."
+   },
+   {
+    "cycle": null,
+    "source": null,
+    "title": "",
+    "text": "Keisha Ramos (Baylight Authority Director) appeared in Edition 90 in 1 section(s): BUSINESS."
+   },
+   {
+    "cycle": 102,
+    "source": null,
+    "title": "",
+    "text": "[TYPE: edition | C102] Keisha Ramos (Director, Baylight Redevelopment Authority) appeared in Edition 102 in 1 section(s): Edition."
+   },
+   {
+    "cycle": null,
+    "source": null,
+    "title": "",
+    "text": "[TYPE: edition | C99] Keisha Ramos (Baylight Authority Director; published Phase II gate schedule + Civis recusal protocol (B1)) appeared in Edition 99 in 1 section(s): Edition."
+   },
+   {
+    "cycle": null,
+    "source": null,
+    "title": "",
+    "text": "Keisha Ramos (Baylight Authority Director) appeared in Edition 91 in 1 section(s): FRONT PAGE."
+   },
+   {
+    "cycle": null,
+    "source": "drive-archive",
+    "title": "mara_directive_c99",
+    "text": "Keisha Ramos (Baylight Authority Director) has reached the anomaly threshold after three cycles of silence regarding Phase II evaluation gate dates and Civis Systems conflict-of-interest recusal protocols."
+   },
+   {
+    "cycle": null,
+    "source": "drive-archive",
+    "title": "mara_directive_c99",
+    "text": "## Keisha Ramos — Baylight Authority Director ⚑ ESCALATION — THIRD CYCLE — ANOMALY THRESHOLD ---"
+   },
+   {
+    "cycle": null,
+    "source": null,
+    "title": "",
+    "text": "[TYPE: edition | C99] Edition 99 returning citizen: Keisha Ramos (POP-00041) — Baylight Authority Director; published Phase II gate schedule + Civis recusal protocol (B1)"
+   },
+   {
+    "cycle": 117,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Lore 117 (Full)",
+    "text": "### Baylight Director Keisha Ramos on 35,000 Seats, the Plywood Hotline, and the Defending Champions’ Countdown to First Pitch Mike Paulson will watch from the general manager's box."
+   },
+   {
+    "cycle": 117,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Lore 117 (Full)",
+    "text": "### Baylight Director Keisha Ramos on 35,000 Seats, the Plywood Hotline, and the Defending Champions’ Countdown to First Pitch She skipped the Grand Lake Saturday farmers' market today, choosing instead to stay inside and work through stacks of old utility bills and archived correspondence."
+   },
+   {
+    "cycle": null,
+    "source": "drive-archive",
+    "title": "mara_directive_c99",
+    "text": "## Keisha Ramos — Baylight Authority Director ⚑ ESCALATION — THIRD CYCLE — ANOMALY THRESHOLD - **Agent:** `civic-office-baylight-authority` - **Address:** Publish the Phase II evaluation gate dates and the Civis Systems recusal protocol now — the procurement has been narrowing for three cycles without a public timeline or a documented conflict-of-interest framework, and Elias Varek is now quoted on the front page of a civic story about apprenticeship pipelines while his firm's planning role in t"
+   },
+   {
+    "cycle": null,
+    "source": "drive-archive",
+    "title": "mara_directive_c99",
+    "text": "## Keisha Ramos — Baylight Authority Director ⚑ ESCALATION — THIRD CYCLE — ANOMALY THRESHOLD - **Why:** Three cycles."
+   },
+   {
+    "cycle": null,
+    "source": "drive-archive",
+    "title": "mara_directive_c99",
+    "text": "## Keisha Ramos — Baylight Authority Director ⚑ ESCALATION — THIRD CYCLE — ANOMALY THRESHOLD - **Acceptance:** Gate dates published — shortlist date, award recommendation date, council authorization date; written recusal statement covering Civis Systems' planning involvement, ownership role, naming-rights position, and corporate tenancy relative to the bidder evaluation. - **Silence consequence:** A third consecutive cycle of silence from the Authority Director becomes an audit anomaly in the C9"
+   },
+   {
+    "cycle": 117,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Lore 117 (Full)",
+    "text": "### Baylight Director Keisha Ramos on 35,000 Seats, the Plywood Hotline, and the Defending Champions’ Countdown to First Pitch in Elmhurst and West Oakland listening to seniors articulate displacement fears and young parents plea for apprentice quotas, Varek became one of Ramos’s closest confidants in city leadership."
+   },
+   {
+    "cycle": 117,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Lore 117 (Full)",
+    "text": "### Baylight Director Keisha Ramos on 35,000 Seats, the Plywood Hotline, and the Defending Champions’ Countdown to First Pitch other."
+   },
+   {
+    "cycle": 117,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Lore 117 (Full)",
+    "text": "### Baylight Director Keisha Ramos on 35,000 Seats, the Plywood Hotline, and the Defending Champions’ Countdown to First Pitch soil samples, structural steel welding inspections from Local 378, and the revised transit dispersal projections for the 0.4-mile pedestrian bridge connecting the waterfront to Lake Merritt BART."
+   },
+   {
+    "cycle": null,
+    "source": null,
+    "title": "",
+    "text": "[TYPE: edition | C95] Edition 95 returning citizen: Keisha Ramos — Baylight Authority Director (QT2)"
+   }
+  ]
+ },
+ {
+  "popid": "POP-00154",
+  "name": "Lila Mezran",
+  "tier": "2",
+  "status": "Active",
+  "row": {
+   "RoleType": "Journalist, Health Desk",
+   "Neighborhood": "Piedmont Ave",
+   "OrginCity": "Oakland",
+   "BirthYear": "1991",
+   "ageAt2042": 51,
+   "Gender": "female",
+   "MaritalStatus": "married",
+   "spouseName": null,
+   "NumChildren": "2",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "Bay Tribune",
+   "CareerStage": "senior",
+   "CitizenBio": null
+  },
+  "canon": [
+   {
+    "cycle": null,
+    "source": "drive-canon",
+    "title": "Name: Dr. Lila Mezran",
+    "text": "Lila Mezran Role: Medical & Public Health Reporter Background: Former ER nurse who transitioned to journalism; highly accurate, ethics-driven; no dramatics, no assumptions."
+   },
+   {
+    "cycle": 44,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 44 (Full)",
+    "text": "Lila Mezran is requesting full case distribution data from county health to determine if the Temescal spike is connected to the Downtown respiratory wave."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00231",
+  "name": "Calvin Turner",
+  "tier": "2",
+  "status": "Active",
+  "row": {
+   "RoleType": "Mechanic",
+   "Neighborhood": "Fruitvale",
+   "OrginCity": "",
+   "BirthYear": "1983",
+   "ageAt2042": 59,
+   "Gender": "male",
+   "MaritalStatus": "married",
+   "spouseName": "Ivy Tran",
+   "NumChildren": "0",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "SELF_EMPLOYED",
+   "CareerStage": "senior",
+   "CitizenBio": null
+  },
+  "canon": [
+   {
+    "cycle": null,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 86 (Part 1)",
+    "text": "Calvin Turner is a 38-year-old mechanic from Fruitvale."
+   },
+   {
+    "cycle": null,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 85 (Part 2)",
+    "text": "Calvin Turner is a 38-year-old mechanic from Fruitvale who volunteers at a food pantry."
+   },
+   {
+    "cycle": null,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 86 (Part 3)",
+    "text": "Calvin Turner, a 38-year-old mechanic from Fruitvale, is frustrated by the five-year delay for the Fruitvale Transit Hub groundbreaking."
+   },
+   {
+    "cycle": null,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 84 (Part 2)",
+    "text": "Calvin Turner, a 38-year-old mechanic from Fruitvale, volunteers at St."
+   },
+   {
+    "cycle": null,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 83 (Full)",
+    "text": "Calvin Turner, a mechanic from Fruitvale, expressed concern about the gap between plans and actual construction for the Fruitvale Transit Hub Phase II."
+   },
+   {
+    "cycle": null,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 85 (Part 1)",
+    "text": "Calvin Turner, a mechanic from Fruitvale, volunteers at St."
+   },
+   {
+    "cycle": null,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 84 (Part 2)",
+    "text": "Calvin Turner, 38, a mechanic from Fruitvale, stopped to drop off a bag of groceries before his shift."
+   },
+   {
+    "cycle": 86,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 86 (Part 1)",
+    "text": "Columba, Calvin Turner, 38, a mechanic from Fruitvale who volunteers at the parish's Saturday food pantry, was helping set up extra folding chairs along the side aisle before Mass."
+   },
+   {
+    "cycle": null,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 86 (Part 1)",
+    "text": "Names Index: Maria Keen (Reporter), Calvin Turner (38, Fruitvale, Mechanic), Father Manuel Avila (St."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00591",
+  "name": "Selena Grant",
+  "tier": "2",
+  "status": "Active",
+  "row": {
+   "RoleType": "Journalist - The Oakland Oaks Beat Reporter",
+   "Neighborhood": "West Oakland",
+   "OrginCity": "Chicago",
+   "BirthYear": "2006",
+   "ageAt2042": 36,
+   "Gender": "female",
+   "MaritalStatus": "married",
+   "spouseName": "Ronald Williams",
+   "NumChildren": "1",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "Bay Tribune",
+   "CareerStage": "mid-career",
+   "CitizenBio": "Grew up watching Bulls games at her grandmother's apartment and played Division III point guard at Oberlin. Covered the Bulls for the Tribune's Chicago bureau from the branch's first night — five years on the beat through Paulson's run: the three kids he picked from the world, the deadline the front office on West Madison went all-in, the summer the city read his silence. Covered Adash Stanley from his first Bulls tape. 'I watched this team play fifty-four games before I was willing to call it real.' The Tribune relocated her to Oakland to follow Paulson from Chicago and cover the expansion Oaks. Calls Anthony Raines on Tuesdays to argue whether basketball numbers mean what baseball's do."
+  },
+  "canon": [
+   {
+    "cycle": null,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 86 (Part 2)",
+    "text": "By Selena Grant | Bay Tribune Chicago Bureau Let's be precise about what the Bulls ownership group said this week: \"Long term commitments were not made.\""
+   },
+   {
+    "cycle": 86,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 86 (Part 2)",
+    "text": "At 56-22, that silence is its own statement.* By Selena Grant | Bay Tribune Chicago Bureau Let's be precise about what the Bulls ownership group said this week: \"Long term commitments were not made.\""
+   },
+   {
+    "cycle": 107,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Lore 107 (Full)",
+    "text": "Selena Grant (POP-00591), the thirty-six-year-old beat reporter who had arrived from Chicago to cover the Oakland Oaks for the *Bay Tribune*, lived only a few blocks away."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00688",
+  "name": "Merkin Jumper",
+  "tier": "2",
+  "status": "Active",
+  "row": {
+   "RoleType": "Social Services Caseworker",
+   "Neighborhood": "Downtown",
+   "OrginCity": "Oakland",
+   "BirthYear": "1995",
+   "ageAt2042": 47,
+   "Gender": "male",
+   "MaritalStatus": "married",
+   "spouseName": null,
+   "NumChildren": "1",
+   "childrenNames": [
+    "Kwame Jumper"
+   ],
+   "parentNames": [],
+   "employer": "City of Oakland",
+   "CareerStage": "senior",
+   "CitizenBio": "Generated fame on his time on \"Undocked\""
+  },
+  "canon": [
+   {
+    "cycle": "104",
+    "source": "saturday-sweep",
+    "title": "undocked_c104_nia-rook_packet-v2_meta-llama-llama-3-3-70b-instruct",
+    "text": "Merkin Jumper feels his work as a Social Services Caseworker positively impacts the community in Downtown Oakland and makes him feel a sense of accomplishment."
+   },
+   {
+    "cycle": 104,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 104 (Full)",
+    "text": "## INTAKE NAMES: Merkin Jumper | quoted-source NAMES: Jessie Hess | quoted-source NAMES: Dillon Trevor | quoted-source NAMES: Andre Turner | quoted-source STORYLINE: downtown-merkin-jumper-undocked | opened HOOD: Downtown CLAIM: I've seen that my work as a Social Services Caseworker has a positive impact on the people in my community, and I feel like I'm making a difference in Downtown Oakland."
+   },
+   {
+    "cycle": "104",
+    "source": "saturday-sweep",
+    "title": "undocked_c104_nia-rook_packet-v2_meta-llama-llama-3-3-70b-instruct",
+    "text": "As the city continues to buzz with excitement, the question on everyone's mind is: what will be the lasting impact of Merkin Jumper's episode on the competition and the city? ## INTAKE NAMES: Merkin Jumper | quoted-source NAMES: Jessie Hess | quoted-source NAMES: Dillon Trevor | quoted-source NAMES: Andre Turner | quoted-source STORYLINE: downtown-merkin-jumper-undocked | opened HOOD: Downtown CLAIM: I've seen that my work as a Social Services Caseworker has a positive impact on the people in my"
+   },
+   {
+    "cycle": "106",
+    "source": "saturday-sweep",
+    "title": "civic_c106_freelance-firebrand_packet-v2_anthropic-claude-sonnet-5",
+    "text": "## INTAKE NAMES: Celeste Moon | mentioned NAMES: Merkin Jumper | quoted-source NAMES: Eunice Marston | quoted-source STORYLINE: downtown-merkin-jumper-undocked | advanced HOOD: Downtown CLAIM: I haven't really seen any significant changes or initiatives that address the concerns about Downtown decay, but I do see people from my community, like those coming out of Telegraph Presbyterian, going about their daily lives."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00744",
+  "name": "Tomas Renteria",
+  "tier": "2",
+  "status": "Active",
+  "row": {
+   "RoleType": "Podcast Host / Line Cook",
+   "Neighborhood": "Fruitvale",
+   "OrginCity": "Oakland",
+   "BirthYear": "2007",
+   "ageAt2042": 35,
+   "Gender": "male",
+   "MaritalStatus": "single",
+   "spouseName": null,
+   "NumChildren": "0",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "Harborline Grill",
+   "CareerStage": "mid-career",
+   "CitizenBio": null
+  },
+  "canon": [
+   {
+    "cycle": "106",
+    "source": "saturday-sweep",
+    "title": "culture_c106_mason-ortega_packet-v2_deepseek-deepseek-chat",
+    "text": "Tomas Renteria works as both line cook at Harborline Grill and as a podcast host, balancing timing and storytelling."
+   },
+   {
+    "cycle": "108",
+    "source": "saturday-sweep",
+    "title": "culture_c108_maria-keen_packet-v2_deepseek-deepseek-chat",
+    "text": "Tomas Renteria watches from the sidelines, nodding toward the energy."
+   },
+   {
+    "cycle": "108",
+    "source": "saturday-sweep",
+    "title": "culture_c108_maria-keen_packet-v2_deepseek-deepseek-chat",
+    "text": "What does it take to keep these threads from fraying? ## INTAKE NAMES: Lucia Polito | mentioned NAMES: Tomas Renteria | mentioned STORYLINE: jack-london-tomas-renteria-story-signal | advanced HOOD: Fruitvale CLAIM: I've seen the impact that community programs can have on people's lives, and I feel grateful to be a part of it."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00755",
+  "name": "Antoine Vermeer",
+  "tier": "2",
+  "status": "Active",
+  "row": {
+   "RoleType": "Senior Pastor / Faith Leader",
+   "Neighborhood": "Lake Merritt",
+   "OrginCity": "Oakland",
+   "BirthYear": "1971",
+   "ageAt2042": 71,
+   "Gender": "male",
+   "MaritalStatus": "single",
+   "spouseName": null,
+   "NumChildren": "0",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "West Oakland Community Center",
+   "CareerStage": "retired",
+   "CitizenBio": null
+  },
+  "canon": [
+   {
+    "cycle": 99,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 99 (Part 2)",
+    "text": "Antoine Vermeer is the Bishop of the Cathedral of the Living Word in Lake Merritt."
+   },
+   {
+    "cycle": "112",
+    "source": "saturday-sweep",
+    "title": "culture_c112_tamsin-pruitt_packet-v2_x-ai-grok-4-3",
+    "text": "Antoine Vermeer retired from his position as Senior Pastor at Lake Merritt and is still figuring out his future plans."
+   },
+   {
+    "cycle": null,
+    "source": null,
+    "title": "",
+    "text": "[TYPE: edition | C99] Antoine Vermeer (Bishop, Cathedral of the Living Word, Lake Merritt (N1)) appeared in Edition 99 in 1 section(s): Edition."
+   },
+   {
+    "cycle": null,
+    "source": null,
+    "title": "",
+    "text": "[TYPE: edition | C97] Bishop Antoine Vermeer (Bishop, Cathedral of the Living Word, Lake Merritt) appeared in Edition 97 in 1 section(s): Edition."
+   },
+   {
+    "cycle": null,
+    "source": null,
+    "title": "",
+    "text": "[TYPE: edition | C99] Edition 99 returning citizen: Antoine Vermeer (POP-00755) — Bishop, Cathedral of the Living Word, Lake Merritt (N1)"
+   },
+   {
+    "cycle": "114",
+    "source": "saturday-sweep",
+    "title": "culture_c114_elliot-graye_packet-v2_anthropic-claude-sonnet-5-5",
+    "text": "Cathedral of the Living Word is a Catholic church at Lake Merritt with a congregation of 2,000 led by Bishop Antoine Vermeer."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00760",
+  "name": "Yael Bauer",
+  "tier": "2",
+  "status": "Active",
+  "row": {
+   "RoleType": "Senior Pastor / Faith Leader",
+   "Neighborhood": "Piedmont Ave",
+   "OrginCity": "Oakland",
+   "BirthYear": "1992",
+   "ageAt2042": 50,
+   "Gender": "female",
+   "MaritalStatus": "single",
+   "spouseName": null,
+   "NumChildren": "0",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "West Oakland Community Center",
+   "CareerStage": "mid-career",
+   "CitizenBio": null
+  },
+  "canon": [
+   {
+    "cycle": 101,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 101 (Part 2)",
+    "text": "Yael Bauer is a rabbi at the B'nai Tikvah Synagogue on Piedmont Avenue and expanded its pantry and grief circles."
+   },
+   {
+    "cycle": 101,
+    "source": null,
+    "title": "",
+    "text": "[TYPE: edition | C101] Yael Bauer (Rabbi, B'nai Tikvah Synagogue; expanded pantry and grief circles) appeared in Edition 101 in 1 section(s): Edition."
+   }
+  ]
+ },
+ {
+  "popid": "POP-00769",
+  "name": "Dax Monroe",
+  "tier": "2",
+  "status": "Active",
+  "row": {
+   "RoleType": "Artist",
+   "Neighborhood": "Rockridge",
+   "OrginCity": "Oakland",
+   "BirthYear": "2001",
+   "ageAt2042": 41,
+   "Gender": "male",
+   "MaritalStatus": "single",
+   "spouseName": null,
+   "NumChildren": "0",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "SELF_EMPLOYED",
+   "CareerStage": "mid-career",
+   "CitizenBio": null
+  },
+  "canon": [
+   {
+    "cycle": null,
+    "source": "drive-canon",
+    "title": "Bay_Tribune_Oakland_Media_Cannon_Text_Mirror_Full_2026-01-07.txt (Part 3)",
+    "text": "A few blocks north, muralist Dax Monroe stepped back from a fresh layer of cobalt paint on his new piece, “Skyline Memory.”"
+   }
+  ]
+ },
+ {
+  "popid": "POP-00953",
+  "name": "Carmen Solis",
+  "tier": "2",
+  "status": "Active",
+  "row": {
+   "RoleType": "Community Advocate",
+   "Neighborhood": "Fruitvale",
+   "OrginCity": "Oakland",
+   "BirthYear": "2003",
+   "ageAt2042": 39,
+   "Gender": "female",
+   "MaritalStatus": "married",
+   "spouseName": null,
+   "NumChildren": "2",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "UNTRACKED",
+   "CareerStage": "mid-career",
+   "CitizenBio": "Succesfully fought and won MAM language in the OARI rollout pamphlets, a local hero to her community"
+  },
+  "canon": [
+   {
+    "cycle": null,
+    "source": null,
+    "title": "",
+    "text": "[TYPE: edition | C94] Edition 94 returning citizen: Carmen Solis — referenced in C1 + L2 (Mam-language thread, returning from previous cycle)"
+   },
+   {
+    "cycle": 94,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 94 (Part 1)",
+    "text": "# Reyna's Two-Homer Night - Carmen Solis — referenced in C1 + L2 (Mam-language thread, returning from previous cycle) - Rev."
+   }
+  ]
+ },
+ {
+  "popid": "POP-01021",
+  "name": "Vanessa Tran-Muñoz",
+  "tier": "2",
+  "status": "Active",
+  "row": {
+   "RoleType": "OARI Program Director",
+   "Neighborhood": "Rockridge",
+   "OrginCity": "San Jose",
+   "BirthYear": "2002",
+   "ageAt2042": 40,
+   "Gender": "female",
+   "MaritalStatus": "single",
+   "spouseName": null,
+   "NumChildren": "0",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "Oakland Alternative Response Initiative",
+   "CareerStage": "mid-career",
+   "CitizenBio": "Program Director of the Oakland Alternative Response Initiative (OARI), the $12.5M civilian crisis-response program. DrPH (UCLA), MSW (Berkeley). Vietnamese-Mexican, born in San Jose; ran a mobile crisis pilot in San Francisco before Oakland recruited her in 2038. Lives in Rockridge."
+  },
+  "canon": [
+   {
+    "cycle": null,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 86 (Part 1)",
+    "text": "Vanessa Tran-Muñoz is the Program Director for OARI."
+   },
+   {
+    "cycle": null,
+    "source": null,
+    "title": "",
+    "text": "Vanessa Tran-Muñoz (OARI Director) appeared in Edition 91 in 1 section(s): CIVIC AFFAIRS."
+   },
+   {
+    "cycle": null,
+    "source": null,
+    "title": "",
+    "text": "Vanessa Tran-Muñoz (Program Director, OARI) appeared in Edition 92 in 1 section(s): FRONT PAGE."
+   },
+   {
+    "cycle": null,
+    "source": null,
+    "title": "",
+    "text": "Vanessa Tran-Muñoz (OARI Director) appeared in Edition 90 in 2 section(s): FRONT PAGE, CIVIC AFFAIRS."
+   },
+   {
+    "cycle": null,
+    "source": null,
+    "title": "",
+    "text": "[TYPE: edition | C93] Edition 93 returning citizen: Vanessa Tran-Muñoz — OARI Director"
+   },
+   {
+    "cycle": null,
+    "source": null,
+    "title": "",
+    "text": "[TYPE: edition | C98] Edition 98 returning citizen: Vanessa Tran-Muñoz — Director, Oakland Alternative Response Initiative; put the $420 benchmark on record as wrong (Q1)"
+   },
+   {
+    "cycle": null,
+    "source": null,
+    "title": "",
+    "text": "[TYPE: edition | C95] Edition 95 returning citizen: Vanessa Tran-Muñoz — OARI Program Director (FP1)"
+   },
+   {
+    "cycle": null,
+    "source": null,
+    "title": "",
+    "text": "[TYPE: civic-statement | C100] Vanessa Tran-Muñoz (oari) C100 statement on D6 single-vehicle deploy readiness — Crane condition met; cycle-by-cycle reporting committed: \"Councilmember Crane conditioned his support on D6 response data appearing in cycle-by-cycle OARI reporting from first dispatch."
+   },
+   {
+    "cycle": null,
+    "source": "drive-archive",
+    "title": "mara_directive_c99",
+    "text": "Vanessa Tran-Muñoz — OARI Program Director - **Agent:** `civic-project-oari` - **Address:** Put the D7 second vehicle on a timeline — when it arrives, who authorized the request, and what the district's performance looks like when it is operating at full capacity — and publish the cost-avoidance accounting ($2.4M–$4.1M estimated) broken out by district and by type of diversion, so the corrected cost figure ($2,807 per call, amortizing to $900 by C106) is readable against actual system savings ra"
+   },
+   {
+    "cycle": null,
+    "source": "drive-archive",
+    "title": "mara_directive_c99",
+    "text": "Vanessa Tran-Muñoz — OARI Program Director - **Acceptance:** D7 second vehicle: request confirmed, timeline for arrival named; cost-avoidance breakdown by district and diversion type published alongside the corrected $2,807 per-call figure. - **Silence consequence:** The cost correction stands isolated — a number without a case."
+   },
+   {
+    "cycle": 95,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 95 (Part 2)",
+    "text": "- Vanessa Tran-Muñoz — OARI Program Director (FP1) - Brenda Okoro — Deputy Mayor, three-portfolio load (C1) - Marcus Webb — OEWD Program Director, throughput confirmation (C1) - Marcus Osei — Deputy Mayor recovering (C1)"
+   },
+   {
+    "cycle": null,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 90 (Part 1)",
+    "text": "Vanessa Tran-Muñoz (OARI Director), Rafael Montez (Police Chief) ------------------------------------------------------------ BUSINESS ------------------------------------------------------------"
+   },
+   {
+    "cycle": "112",
+    "source": "saturday-sweep",
+    "title": "culture_c112_ines-sorensen_packet-v2_x-ai-grok-4-3-1814",
+    "text": "Vanessa Tran-Muñoz, OARI Program Director, Rockridge, after work on her own page in cycle 112."
+   },
+   {
+    "cycle": 86,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 86 (Part 2)",
+    "text": "Vanessa Tran-Muñoz (Program Director, OARI) — Marcus Webb (Program Director, OEWD / Stabilization Fund) — Laila Cortez (Chief of Staff, Mayor's Office) SPORTS — A'S: — Mark Aitken (1B — civic crossover, Little League year 6) — Isley Kelley (SS — final season, farewell essay) — Vinnie Keane (OF — final season, academy opening) — Benji Dillon (SP/LHP — final season, farewell essay) — Darrin Davis (LF — ACL rehab cleared, outfield move) — Ernesto Quintero (DH — referenced) — Martin Richards (3B — f"
+   },
+   {
+    "cycle": null,
+    "source": null,
+    "title": "",
+    "text": "Vanessa Tran-Muñoz (OARI Director) — reported the first citywide cycle + public-reporting standard (C1)"
+   }
+  ]
+ },
+ {
+  "popid": "POP-01057",
+  "name": "Nina Reyes",
+  "tier": "2",
+  "status": "Active",
+  "row": {
+   "RoleType": "actress",
+   "Neighborhood": "Fruitvale",
+   "OrginCity": "",
+   "BirthYear": "1986",
+   "ageAt2042": 56,
+   "Gender": "",
+   "MaritalStatus": "single",
+   "spouseName": null,
+   "NumChildren": "0",
+   "childrenNames": [],
+   "parentNames": [],
+   "employer": "Bay Tribune",
+   "CareerStage": "entry-level",
+   "CitizenBio": null
+  },
+  "canon": [
+   {
+    "cycle": 70,
+    "source": "edition-ingest",
+    "title": "Cycle Pulse Edition 70 (Part 2)",
+    "text": "— Nina Reyes (actress, 10, rising) — Derek Obi (reporter, 10, rising) — Jordan Steele (basketball, 10, rising, NEW) — Rowan Pierce (journalist, 55) — Tara Ellison (journalist, 35) JOURNALISTS: — Selena Grant (6 articles) — Anthony (6 articles) — Luis Navarro (4 articles) — Dr."
+   },
+   {
+    "cycle": null,
+    "source": "drive-canon",
+    "title": "Bay_Tribune_Oakland_Media_Cannon_Text_Mirror_Full_2026-01-07.txt (Part 3)",
+    "text": "Names Index: Nina Reyes (Manager, Crisis Coffee Co.); Christopher Carter (Barista, San Antonio); Tyrone Brown (Painter, Eastlake); Kenji Yamamoto (Behavioral Psychologist, UC Berkeley); Devon Nguyen (Janitor, Rockridge); Marcus Nelson (Warehouse Worker, Temescal) ────────────────────────────── Name: Sharon Okafor ────────────────────────────── Name: Sharon Okafor Role: Lifestyle & Social Dynamics Reporter Background: Psychology degree; writes about daily life, routines, behavior trends, local ri"
+   }
+  ]
+ }
+]

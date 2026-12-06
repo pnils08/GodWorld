@@ -1,0 +1,114 @@
+{
+ "popid": "POP-01021",
+ "name": "Vanessa Tran-Muñoz",
+ "tier": "2",
+ "status": "Active",
+ "row": {
+  "RoleType": "OARI Program Director",
+  "Neighborhood": "Rockridge",
+  "OrginCity": "San Jose",
+  "BirthYear": "2002",
+  "ageAt2042": 40,
+  "Gender": "female",
+  "MaritalStatus": "single",
+  "spouseName": null,
+  "NumChildren": "0",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Oakland Alternative Response Initiative",
+  "CareerStage": "mid-career",
+  "CitizenBio": "Program Director of the Oakland Alternative Response Initiative (OARI), the $12.5M civilian crisis-response program. DrPH (UCLA), MSW (Berkeley). Vietnamese-Mexican, born in San Jose; ran a mobile crisis pilot in San Francisco before Oakland recruited her in 2038. Lives in Rockridge."
+ },
+ "canon": [
+  {
+   "cycle": null,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 86 (Part 1)",
+   "text": "Vanessa Tran-Muñoz is the Program Director for OARI."
+  },
+  {
+   "cycle": null,
+   "source": null,
+   "title": "",
+   "text": "Vanessa Tran-Muñoz (OARI Director) appeared in Edition 91 in 1 section(s): CIVIC AFFAIRS."
+  },
+  {
+   "cycle": null,
+   "source": null,
+   "title": "",
+   "text": "Vanessa Tran-Muñoz (Program Director, OARI) appeared in Edition 92 in 1 section(s): FRONT PAGE."
+  },
+  {
+   "cycle": null,
+   "source": null,
+   "title": "",
+   "text": "Vanessa Tran-Muñoz (OARI Director) appeared in Edition 90 in 2 section(s): FRONT PAGE, CIVIC AFFAIRS."
+  },
+  {
+   "cycle": null,
+   "source": null,
+   "title": "",
+   "text": "[TYPE: edition | C93] Edition 93 returning citizen: Vanessa Tran-Muñoz — OARI Director"
+  },
+  {
+   "cycle": null,
+   "source": null,
+   "title": "",
+   "text": "[TYPE: edition | C98] Edition 98 returning citizen: Vanessa Tran-Muñoz — Director, Oakland Alternative Response Initiative; put the $420 benchmark on record as wrong (Q1)"
+  },
+  {
+   "cycle": null,
+   "source": null,
+   "title": "",
+   "text": "[TYPE: edition | C95] Edition 95 returning citizen: Vanessa Tran-Muñoz — OARI Program Director (FP1)"
+  },
+  {
+   "cycle": null,
+   "source": null,
+   "title": "",
+   "text": "[TYPE: civic-statement | C100] Vanessa Tran-Muñoz (oari) C100 statement on D6 single-vehicle deploy readiness — Crane condition met; cycle-by-cycle reporting committed: \"Councilmember Crane conditioned his support on D6 response data appearing in cycle-by-cycle OARI reporting from first dispatch."
+  },
+  {
+   "cycle": null,
+   "source": "drive-archive",
+   "title": "mara_directive_c99",
+   "text": "Vanessa Tran-Muñoz — OARI Program Director - **Agent:** `civic-project-oari` - **Address:** Put the D7 second vehicle on a timeline — when it arrives, who authorized the request, and what the district's performance looks like when it is operating at full capacity — and publish the cost-avoidance accounting ($2.4M–$4.1M estimated) broken out by district and by type of diversion, so the corrected cost figure ($2,807 per call, amortizing to $900 by C106) is readable against actual system savings ra"
+  },
+  {
+   "cycle": null,
+   "source": "drive-archive",
+   "title": "mara_directive_c99",
+   "text": "Vanessa Tran-Muñoz — OARI Program Director - **Acceptance:** D7 second vehicle: request confirmed, timeline for arrival named; cost-avoidance breakdown by district and diversion type published alongside the corrected $2,807 per-call figure. - **Silence consequence:** The cost correction stands isolated — a number without a case."
+  },
+  {
+   "cycle": 95,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 95 (Part 2)",
+   "text": "- Vanessa Tran-Muñoz — OARI Program Director (FP1) - Brenda Okoro — Deputy Mayor, three-portfolio load (C1) - Marcus Webb — OEWD Program Director, throughput confirmation (C1) - Marcus Osei — Deputy Mayor recovering (C1)"
+  },
+  {
+   "cycle": null,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 90 (Part 1)",
+   "text": "Vanessa Tran-Muñoz (OARI Director), Rafael Montez (Police Chief) ------------------------------------------------------------ BUSINESS ------------------------------------------------------------"
+  },
+  {
+   "cycle": "112",
+   "source": "saturday-sweep",
+   "title": "culture_c112_ines-sorensen_packet-v2_x-ai-grok-4-3-1814",
+   "text": "Vanessa Tran-Muñoz, OARI Program Director, Rockridge, after work on her own page in cycle 112."
+  },
+  {
+   "cycle": 86,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 86 (Part 2)",
+   "text": "Vanessa Tran-Muñoz (Program Director, OARI) — Marcus Webb (Program Director, OEWD / Stabilization Fund) — Laila Cortez (Chief of Staff, Mayor's Office) SPORTS — A'S: — Mark Aitken (1B — civic crossover, Little League year 6) — Isley Kelley (SS — final season, farewell essay) — Vinnie Keane (OF — final season, academy opening) — Benji Dillon (SP/LHP — final season, farewell essay) — Darrin Davis (LF — ACL rehab cleared, outfield move) — Ernesto Quintero (DH — referenced) — Martin Richards (3B — f"
+  },
+  {
+   "cycle": null,
+   "source": null,
+   "title": "",
+   "text": "Vanessa Tran-Muñoz (OARI Director) — reported the first citywide cycle + public-reporting standard (C1)"
+  }
+ ]
+}

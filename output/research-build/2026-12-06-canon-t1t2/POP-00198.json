@@ -1,0 +1,54 @@
+{
+ "popid": "POP-00198",
+ "name": "Rick Walker",
+ "tier": "1",
+ "status": "Active",
+ "row": {
+  "RoleType": "K-8 Teacher,Former Line cook",
+  "Neighborhood": "Fruitvale",
+  "OrginCity": "Oakland",
+  "BirthYear": "1983",
+  "ageAt2042": 59,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "spouseName": null,
+  "NumChildren": "2",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Oakland City Schools",
+  "CareerStage": "senior",
+  "CitizenBio": "Brought a line cook's habit of working fast under pressure into the classroom. First wrote to the Tribune in C78, questioning a Stabilization Fund vote: \"One data point isn't a trend.\" Has since pressed the city on the stalled Fruitvale Transit Hub Phase II and the empty lots near his school (C108, C109), and on rising rent (C113). An A's fan who caught the C107 playoff shutout on the radio, and keeps up with the Oaks between grading papers."
+ },
+ "canon": [
+  {
+   "cycle": "118",
+   "source": "saturday-sweep",
+   "title": "culture_c118_ines-sorensen_packet-v2_anthropic-claude-sonnet-5-5",
+   "text": "## Rick Walker, K-8 teacher, Fruitvale Rick Walker used to work the line."
+  },
+  {
+   "cycle": "107",
+   "source": "saturday-sweep",
+   "title": "civic_c107_luis-navarro_packet-v2_anthropic-claude-sonnet-5",
+   "text": "## Fruitvale, After the Bell Rick Walker keeps a coffee can of red pens on his desk, the kind that runs out by November."
+  },
+  {
+   "cycle": "109",
+   "source": "saturday-sweep",
+   "title": "civic_c109_luis-navarro_packet-v2_anthropic-claude-sonnet-5",
+   "text": "## INTAKE NAMES: Melton Neilon | mentioned NAMES: Rick Walker | quoted-source NAMES: Elio Perez | quoted-source NAMES: Depak Ying | mentioned CLAIM: Honestly, I hear teachers and parents at school talking about how the city keeps promising things for Fruitvale but nothing ever moves forward."
+  },
+  {
+   "cycle": "118",
+   "source": "saturday-sweep",
+   "title": "culture_c118_ines-sorensen_packet-v2_anthropic-claude-sonnet-5-5",
+   "text": "## Rick Walker, K-8 teacher, Fruitvale > \"I haven't had a single student or family in my classroom community apply to the Pipeline, and I haven't seen anyone placed through it either."
+  },
+  {
+   "cycle": "118",
+   "source": "saturday-sweep",
+   "title": "culture_c118_ines-sorensen_packet-v2_anthropic-claude-sonnet-5-5",
+   "text": "## Rick Walker, K-8 teacher, Fruitvale But they're not hearing about trades from the city, they're hearing about them from their uncles and their neighbors."
+  }
+ ]
+}

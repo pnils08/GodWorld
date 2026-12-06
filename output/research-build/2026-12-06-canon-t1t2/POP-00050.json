@@ -1,0 +1,102 @@
+{
+ "popid": "POP-00050",
+ "name": "Ernesto Quintero",
+ "tier": "1",
+ "status": "Active",
+ "row": {
+  "RoleType": "3B/1B , Oakland A's",
+  "Neighborhood": "Baylight District",
+  "OrginCity": "Pennsylvania",
+  "BirthYear": "2017",
+  "ageAt2042": 25,
+  "Gender": "male",
+  "MaritalStatus": "single",
+  "spouseName": null,
+  "NumChildren": "0",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Oakland Athletics",
+  "CareerStage": "early-career",
+  "CitizenBio": "Drafted in the second round in 2034 and traded to the A's from Kansas City in 2037. Rose to No. 1 on MLB's top prospect list in C31, then played two games in 2040 after a late-season call-up. Made the Opening Day roster at DH in 2041 and took over third base in C99. Rookie of the Year and an All-Star in 2041 with 46 home runs, 92 RBI and 5.8 WAR, and homered in Game 3 of the World Series on the way to his first ring. Under contract through 2043."
+ },
+ "canon": [
+  {
+   "cycle": null,
+   "source": "drive-canon",
+   "title": "Mags_Corliss_Tomorrows_Triad_The_Next_Three_Who_Could_Carry_Oakland_Final.txt",
+   "text": "Ernesto Quintero was born in Allentown, Pennsylvania."
+  },
+  {
+   "cycle": null,
+   "source": "drive-canon",
+   "title": "Mags_Corliss_Tomorrows_Triad_The_Next_Three_Who_Could_Carry_Oakland_Final.txt",
+   "text": "Ernesto Quintero calls his father after every game."
+  },
+  {
+   "cycle": null,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 83 (Part 1)",
+   "text": "Ernesto Quintero is a 24-year-old designated hitter for the Oakland A's from West Oakland."
+  },
+  {
+   "cycle": "114",
+   "source": "saturday-sweep",
+   "title": "sports_c114_anthony-raines_packet-v2_anthropic-claude-sonnet-5-5",
+   "text": "Ernesto Quintero recorded 46 home runs in 2041."
+  },
+  {
+   "cycle": null,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 83 (Part 2)",
+   "text": "Ernesto Quintero is a 24-year-old designated hitter for the Oakland A's promoted from Las Vegas."
+  },
+  {
+   "cycle": null,
+   "source": "drive-archive",
+   "title": "Mara_Audit___Cycle_95",
+   "text": "Ernesto Quintero (POP-00050) is established as a 24-year-old designated hitter from West Oakland, raised there and a graduate of McClymonds High School, reconciling prior discrepancies between position/age/origin."
+  },
+  {
+   "cycle": "114",
+   "source": "saturday-sweep",
+   "title": "sports_c114_elliot-marbury_packet-v2_anthropic-claude-sonnet-5-5",
+   "text": "Ernesto Quintero finished the 2041 season batting .282 with 46 home runs, 92 RBIs and 5.8 WAR, and earned $980K."
+  },
+  {
+   "cycle": null,
+   "source": "drive-archive",
+   "title": "Luis_Navarro_Voces_del_Diamante__Voices_of_the_Diamond_",
+   "text": "Ernesto Quintero (A's designated hitter) was born in Allentown, Pennsylvania, to Dominican parents."
+  },
+  {
+   "cycle": null,
+   "source": "drive-archive",
+   "title": "Mara_Audit_95_final",
+   "text": "Ernesto Quintero (POP-00050) canon profile: 24-year-old designated hitter for the Oakland A's from West Oakland, also capable of playing 3B/1B; born in Pennsylvania."
+  },
+  {
+   "cycle": "116",
+   "source": "saturday-sweep",
+   "title": "culture_c116_ines-sorensen_packet-v2_anthropic-claude-sonnet-5-5-0020",
+   "text": "Ernesto Quintero says Mark Aitken raised him in Oakland and he hopes Aitken remembers that when offers come in."
+  },
+  {
+   "cycle": null,
+   "source": "drive-canon",
+   "title": "Bay_Tribune_Oakland_Media_Cannon_Text_Mirror_Full_2026-01-07.txt (Part 1)",
+   "text": "Ernesto Quintero grew up in Allentown, Pennsylvania, between the hum of factories and the songs of his Dominican parents."
+  },
+  {
+   "cycle": 89,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Supplemental 89 (Full)",
+   "text": "Ernesto Quintero grew up watching all three of them."
+  },
+  {
+   "cycle": 89,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Supplemental 89 (Full)",
+   "text": "Somewhere in the middle of all that, Ernesto Quintero is figuring out what it means to be a West Oakland kid on a team that’s about to say goodbye to everything it was."
+  }
+ ]
+}

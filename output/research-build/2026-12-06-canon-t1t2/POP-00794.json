@@ -1,0 +1,30 @@
+{
+ "popid": "POP-00794",
+ "name": "Irene Fay",
+ "tier": "2",
+ "status": "Active",
+ "row": {
+  "RoleType": "Barista",
+  "Neighborhood": "West Oakland",
+  "OrginCity": "Oakland",
+  "BirthYear": "2023",
+  "ageAt2042": 19,
+  "Gender": "female",
+  "MaritalStatus": "single",
+  "spouseName": null,
+  "NumChildren": "0",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Sunrise Cafe",
+  "CareerStage": "student",
+  "CitizenBio": null
+ },
+ "canon": [
+  {
+   "cycle": "117",
+   "source": "saturday-sweep",
+   "title": "sports_c117_talia-finch_packet-v2_openai-gpt-5-6-luna",
+   "text": "Irene Fay, a West Oakland coffee-shop owner, says the Oaks are visible but not yet present to her; she wants block-party and pantry engagement before she feels the team belongs to her block."
+  }
+ ]
+}

@@ -27,10 +27,23 @@ pointers:
 | # | Task | Owner | Status |
 |---|------|-------|--------|
 | 1 | Read Sat 2026-12-05 08:15–10:15: the weekly digest runs whole (F8, the C117 crash fix) | es | done 12-05: angle 08:15 (11 tool calls, $0.0017), report 09:15 (quotes 3/3: Henderson, Miller, Han), write 10:15 staged (gpt-6-luna, Rhea pass, grade 2/3 — "a narrative profile of three pilots rather than a standings-forward leaderboard digest"); no crash (`logs/undocked-weekly.log`) |
-| 2 | The night as record: the pilot's log reaches Nia's night fact as record, not quote (`undockedShowRecord.js` `nightFact` :171-176; `buildNiaSlice.js` `laneEntryFor`); the gate (Rhea) holds a log line as record, a quote only from the interview | es | not started — ruled 2026-12-04 |
-| 3 | Read grok's C118 scene research against the code; what else in her pack points her at the wrong night | es | not started |
+| 2 | The night as record: the night's own windowed log reaches Nia's daily lane as its own typed fact, beside `nightFact` (which stays: `worldViewCheck.js:224` compares against it). New pure `nightLogRecord(night)` in `undockedShowRecord.js`: every windowed entry the `NOT_QUOTED` filter keeps, oldest first, the client's markdown dropped, cut on sentence bounds into facts of at most 500 chars with their lead-in (`livedExperiencePacket.js:449` cuts at 500, no count cap). Lead-in: "<Name>'s own log, <Day> night — the night as they logged it; the scene is yours to paint, their words are quoted only from the interview:". `laneEntryFor` adds it after the night fact. Weekly digest unchanged (seven-plus nights). The gate needs no change: Rhea sees only the interview record (`cron-rhea-gate.js:537-551`) and flags words in a named citizen's mouth that it lacks (`:564-566`), so a quoted log line already fails. Seat files this row owns: Nia's bag line 50 ("Quotes: only words the record marks as the pilot's own" — the archive marks the log as the pilot's own, so it now reads: quotes only from the interview; the log is the record of the night) and a "What you have" line for the log; the slice's header comment ("no captains_log ever rides into prose") trued | es | planned 12-05 |
+| 3 | Read grok's C118 scene research against the code | es | done 12-05 — §Task 3 read |
 | 4 | Volume: 14 nights a week against 5 daily pieces + the digest — what reaches the paper (his call once the read is in) | builder | open |
-| 5 | Build; one agy review; read her first pieces | es | waits on 2–4 |
+| 5 | Build Task 2; one agy review; land outside her daily write (18:15–18:25) and the Saturday digest; read her first piece with a log fact | es | waits on agy |
+
+## Task 3 read (2026-12-05, engine-sheet, S815; every claim opened at the line)
+
+| # | grok's claim | At the line | Disposition |
+|---|---|---|---|
+| R1 | The reporter fact leaves the night's log out on purpose | True: `nightFact` (`undockedShowRecord.js:176-180`) carries clauses only | Task 2 |
+| R2 | Wednesday's windowed log is the grazers and the drone; the Timberline mast is Monday's, on Wednesday's archive under `unwindowed` | True (archive `undocked-pop01224-2026-12-03T02-30-32`); `captainsLog` reads `entries` only | Task 2 reads `entries` only too |
+| R3 | — (found on the read) The pilot's own memory of a night cuts its log at 300 chars: Wednesday's ends at "my pulse laser only reaches…", before the drone (offset 342 of 482). Monday's mast sits early in its log. The interview question is the angle model's own words and never names the night (`cron-desk-run.js:557-560`, `citizenVoice.js:282-284`); the pilot reads up to three recent nights (`DETAIL_NIGHTS` 3) | The likely cause of the quote from the other night; not provable — the packet file is rewritten each day | Gap log G-EC103 (shared reader: pilot pages, wakes) |
+| R4 | "five fights" never says won or lost | True: the parenthesis drops when kills and deaths are both 0 (`:121-122`) | Gap log G-EC103 (same shared reader) |
+| R5 | One draft slot holds the cycle | Half: staged copies keep a numbered suffix (`…staged-0021` … `-0024`), so no staged piece is lost; the working packet, angle and story files are rewritten each day, so a past piece's interview cannot be re-read from them (its quote is on the pilot's page) | Gap log G-EC103 |
+| R6 | No week-in-review key for C118 | Stale: `weekly-c118` written 12-05 10:15 | None |
+| R7 | The board line names only the leader | True (`standingsNote`, `buildNiaSlice.js:95-104`); pipeline.129 added the week-so-far fact, not the pilot's own aired row | The builder's call (asked 12-05) |
+| R8 | His week off the show is not in the facts | True | pipeline.131 (reporters get what the sheets hold); pointer only |
 
 ## Acceptance
 
@@ -39,5 +52,6 @@ pointers:
 
 ## Changelog
 
+- 2026-12-05 (engine-sheet, S815) — Task 3 read against the code (R1–R8); Task 2 designed: the log as its own fact, sentence-cut at the 500-char packet cut, the gate unchanged (it already holds quotes to the interview), Nia's bag line 50 trued. Shared-reader faults (300-char log, fights wording, packet files rewritten daily) to gap log G-EC103.
 - 2026-12-05 (engine-sheet, S815) — Task 1 read: the digest ran whole, staged; Acceptance 2 met. Tasks 2–3 next; Task 4 (volume) is the builder's once two-a-night flies.
 - 2026-12-04 (engine-sheet) — Opened on the builder's word: Nia's coverage its own job after Sat 12-05's digest; the pilot's log goes to her as record. pipeline.125 keeps the copy fixes and pulls F10 (her history has no points — Rhea's check is points-blind too).

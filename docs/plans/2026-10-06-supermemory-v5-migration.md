@@ -17,7 +17,7 @@ pointers:
 
 **Scheduled:** Sunday 2026-11-01 (builder 2026-10-07) — held until then; v5's default hybrid search tested worse (§Search quality).
 
-**Re-scheduled (builder 2026-12-05):** "Start Monday" — Mon 2026-12-07, after the C119 reads; the caller recount (read-only) first. Probed 2026-12-05 21:xx: `/v3/search` and `/v4/search` **200**, each with a `deprecation` header dated 2026-10-05, no `sunset` header; 48 files across lib / scripts / phase* / utilities / dashboard / hooks name Supermemory endpoints or container tags (plain grep, a lower bound for the recount).
+**Re-scheduled (builder 2026-12-05):** "Start Monday" — Mon 2026-12-07, after the C119 reads; the caller recount (read-only) first. Probed 2026-12-05 21:xx: `/v3/search` and `/v4/search` **200**, each with a `deprecation` header dated 2026-10-06 00:00 UTC, no `sunset` header; 48 files across lib / scripts / phase* / utilities / dashboard / hooks name Supermemory endpoints or container tags (plain grep, a lower bound for the recount).
 
 **Deadline:** vendor email 2026-10-06 gives 3 months → cut over before **2027-01-06**. The guide itself names no sunset. Probed 2026-10-06 with the lib's key: `/v3/search`, `/v4/search`, `/ns/sl-godworld/search`, `/v3/documents/list` all **200**. Nothing is broken today.
 

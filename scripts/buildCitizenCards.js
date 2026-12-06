@@ -245,12 +245,27 @@ async function writeMemory(content, citizen, popidIdMap) {
   // popidIdMap built once at run-start by buildPopidIdMap; keeps oldest doc
   // id when collisions exist for stability across rebuilds.
   var existing = popidIdMap && popidIdMap.get(citizen.popId);
-  var method = existing ? 'PATCH' : 'POST';
-  var apiPath = existing ? '/v3/documents/' + existing.id : '/v3/documents';
+  // engine.377 (2026-12-05): replace, never PATCH in place. A v3 PATCH reprocesses the card but keeps every fact
+  // extracted from earlier versions current — Anand Krishnamurthy's card read "single | no children", employer his
+  // temple, while its stored facts still said "has 1 child", "employer is West Oakland Community Center" and
+  // "24-year-old" (all isLatest). Supermemory soft-forgets a document's facts when the document is deleted. A POST of
+  // the same card returns the SAME document id (read 12-06: POST -> 200 id=<existing id>), so the old card is deleted
+  // first and the new one written after; a wake in that gap gets no card ('' — loadCardAnchor is fail-soft).
+  var replaced = null;
+  if (existing && existing.id) {
+    var d = await smRequest('DELETE', '/v3/documents/' + existing.id, null);
+    if (d.status >= 200 && d.status < 300) replaced = existing.id;
+    else console.log('  [warn] ' + citizen.popId + ': old card ' + existing.id + ' not deleted (HTTP ' + d.status +
+      ') — writing the new card anyway; the old facts stay until the next rebuild');
+  }
+  var method = 'POST';
+  var apiPath = '/v3/documents';
   for (var attempt = 0; attempt <= WRITE_MAX_RETRIES; attempt++) {
     var r = await smRequest(method, apiPath, body);
     if (r.status >= 200 && r.status < 300) {
-      return { status: r.status, id: r.body && r.body.id, op: method };
+      var newId = r.body && r.body.id;
+      if (existing) popidIdMap.set(citizen.popId, { id: newId });
+      return { status: r.status, id: newId, op: existing ? 'REPLACE' : 'POST', replaced: replaced };
     }
     // S247: 401 is ambiguous (real auth vs rate-limit-as-401). Probe the key,
     // then classify (implements the authProbe retest the S197 comment deferred).
@@ -1133,7 +1148,7 @@ async function main() {
       try {
         var wr = await writeMemory(card, cit, popidIdMap);
         written++;
-        if (wr.op === 'PATCH') patched++; else posted++;
+        if (wr.op === 'REPLACE' || wr.op === 'PATCH') patched++; else posted++;
         if ((ci + 1) % 25 === 0) {
           console.log('  ... ' + (ci + 1) + '/' + citizens.length +
             ' (' + withAppearances + ' with appearances, ' + patched + ' patched / ' + posted + ' posted)');

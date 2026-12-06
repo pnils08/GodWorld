@@ -137,3 +137,14 @@ Readers that surface the stale pair: buildDeskPackets.js:269,639; buildOpinionSl
 Smallest fix inside `applyCivicStageStep_` (describe only): add `nextAction: idx('NextScheduledAction')` and `nextCycle: idx('NextActionCycle')` to the `stageIx` object (:519-527); in `applyCivicStageStep_`, when `applyCivicStageMove_` returns true (a Proposed->Funded or Funded->Standing move, including an override at :961 and the two other call sites :621, :886), blank `row[ix.nextAction]` and `row[ix.nextCycle]` (guarded `>= 0`). The step is idempotent per Cycle, so the three call sites are safe. Blank both, not only the text, or buildInitiativeCards/buildWorldSummary still print a due cycle with no action. Cost: the cells stay empty until the next Sunday statement writes a real one (the seat's word, as today). Needs an engine-wiring card, sandbox bench on a staged row, codex review.
 Owner's question: only if the engine should write a replacement line in the world's words (e.g. "funded; awaits work") instead of blanking — that is wording the sim speaks, his. Blanking invents nothing. Also whether MilestoneNotes should get a stage-change line like the build-open line (:4530).
 Substrate: yes (phase05-citizens/civicInitiativeEngine.js).
+
+## Builder rulings (2026-12-06, asked from this chase and chase-A)
+
+- civic.24 Task 10 (City_Hall_Ledger tab), infrastructure.6 Track A (sim-health panel), engine.27 Phase B (card marker): "Close all three".
+- governance.51 T8 memory index: "Keep as is, close the row".
+- pipeline.69 T3 per-hood seed floor: "No floor" — task dropped.
+- engine.204 FranchiseStability / CommunityInvestment: "Leave unread for now". HomeNeighborhood / EconomicFootprint columns: "Leave them" (no deletion).
+- engine.116 old tabs: "List first, then I decide".
+- engine.290 the 8 BART crew lines: "Yes, draft and show me" (marks drafted, shown before any write).
+- infrastructure.10 citizen-pages namespace: builder: "Idk know that this means" — decided as a technical call by the session: write each page to the citizen's own space AND the shared `citizen-pages` space (no reader loses anything).
+- engine.193 hard times: "Send out opus agents" (measure, bring options).

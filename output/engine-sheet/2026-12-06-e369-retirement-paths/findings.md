@@ -314,3 +314,16 @@ The 11-25 remark stays open: "employer key would have to switch to something els
 Not traced: what desks did with stagnation hooks naming retirees; the live Employment_Roster tab; the owner of the 08-16 hand flips per row (only the commit note); `cascadeAudit.js` and `buildJaxSlice.js` beyond the 11-25 map.
 
 Filed by the session from the Opus agent's returned text (the agent could not write files); read-only map, 2026-12-06.
+
+## Builder rulings (2026-12-06, asked one by one from §5B)
+
+1. Employer at retirement: "Moved to a 'former employer' field" — a new ledger column; EmployerBizId released.
+2. Ordinary (Tier 3–4) retiree's income: "A pension from last pay" — the share a World_Config dial.
+3. Star (Tier 1–2) retiree's income: "This is wrong", then "There is code for this to read". Read: engine.338 (builder 2026-11-07), `applyGameNightMoments.js:300-316, 331-341` — a GAME-clock Tier 1–2 player's playing salary ends at the feed's retirement flip and Income becomes World_Config `postCareerIncomeTier1` / `postCareerIncomeTier2` (250,000 / 120,000; `engine94SheetContract.js:510-511`). So a retiring star player IS re-priced; the question's "nothing re-prices it" was wrong. Not covered by that code: Tier 1–2 rows retired before it or off the GAME clock (live: 00124, 00125, 00126, 00128, 00129, 00288, 00755). No new ruling taken; the S398 exemption stands for them.
+4. Title: "Retired <old title>".
+5. Bonds: "Yes, like any adult" — retirees enter the bond index (friendship, courtship, marriage).
+6. Coming back: "Yes, through the normal doors" — hire, business, seat; Status back to Active when it happens.
+7. Who retires: "Odds from their life, as dials" — age plus job, savings, health; numbers on World_Config.
+8. The 32 Retired rows with no retirement line: "One engine line at the next fire" (engine-written, no hand edit).
+9. Money week to week: "Yes, the same money life" — pension in, costs out, savings/debt/shocks/windfalls.
+10. Health: "All three admit them" — heat wave and ambulance treat a retiree like the generic health roll.

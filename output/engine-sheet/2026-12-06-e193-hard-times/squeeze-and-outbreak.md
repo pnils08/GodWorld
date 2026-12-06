@@ -372,4 +372,4 @@ Scratch scripts (not project files) are in `/tmp/claude-0/-root-GodWorld/9e51276
 
 - Illness outbreak: "Flu every winter + rare epidemic" — a seasonal flu each winter and the epidemic as the rare big one; deaths through the hospital path like any illness.
 - Citywide bad stretch: "3: bad luck stacking" — no new dice; a citywide bad stretch is what the city calls it when the engine's own bad luck lines up; the dead shock alarm (employment < 0.85 under a 0.85 floor) gets fixed. (Shapes: `cat-layer-shapes.md`.)
-- Still open: budget squeeze — which employers count as public (no column marks it) and the size.
+- Budget squeeze: "Tight year + budget cut, by chance" — each tax day rolls; a tight year (city hall's 7 employers, 8 weeks) or, rarer, a cut (city hall + schools, 13 weeks); no fiscal-crisis tier (bad-luck stacking covers the worst). Which rows are public: the agent's grouping (section 2) is the build's starting set, shown to him in the plan.

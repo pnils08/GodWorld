@@ -1,0 +1,129 @@
+
+(a) retirement fires as a retired citizen — runGenerationalEngine_, dice forced
+  BEFORE plain retire: Status=Active | line="C? — [Retirement] transitioned into retirement" | RoleType=Harbor Tugboat Captain | Employer=BIZ-00012 | CareerStage=senior | log=["Retirement: transitioned into retirement"]
+  AFTER plain retire: Status=Retired | line="C? — [Retirement] transitioned into retirement" | RoleType=Harbor Tugboat Captain | Employer=BIZ-00012 | CareerStage=senior | log=["Retirement: transitioned into retirement"]
+  ok   plain retire writes Status "Retired" (capital R, the live form)
+  ok   …and the [Retirement] life line + LifeHistory_Log row
+  ok   …RoleType, EmployerBizId, CareerStage, Income untouched by the event
+  ok   …event payload carries newStatus Retired
+  ok   BEFORE: the same roll left Status Active (the bug)
+  ok   a blank Status (reads as active) retires to "Retired"
+  ok   retire + severe admission same Cycle: Status hospitalized, carried PriorStatus "Retired" (discharge returns them Retired)
+  BEFORE retire+admission PriorStatus=Active / AFTER=Retired
+  ok   retire + death same Cycle: deceased wins
+  ok   detained citizen: life line written, Status stays "detained" (judicial restore owns it)
+  ok   already Retired with no line (32 live rows): line written, Status stays "Retired"
+  ok   D5 (calculateCitizenIncomes_) zeroes a Tier-3 retiree the same fire (existing retired rule)
+  ok   D5 leaves a Tier-2 retiree's Income (exempt)
+  ok   citizenContextBuilder.deriveLifeState_: working = "retired"
+
+(b) faith titles — classifiers before / after
+  snapshot: 1077 rows, 508 distinct RoleType, 35 distinct SkillTags; file mtime 2026-12-06T08:13:36.670Z
+  old title "Senior Pastor / Faith Leader": roleSectorCategory_="Faith & Community" roleFieldOf_="Faith & Community" isCivicAdjacentText_=true bondJobFamily_=""
+  the 15 settled titles (BEFORE -> AFTER):
+    POP-00753 Reverend, Telegraph Presbyterian Fellowship | roleSectorCategory_ null->"Faith & Community" | roleFieldOf_ null->"Faith & Community" | isCivicAdjacentText_ false->true | bondJobFamily_ ""->""
+  ok   POP-00753 roleSectorCategory_ after == old title before
+  ok   POP-00753 roleFieldOf_ after == old title before
+  ok   POP-00753 isCivicAdjacentText_ after == old title before
+  ok   POP-00753 bondJobFamily_ after == old title before
+    POP-00754 Senior Pastor, Foothill Baptist Tabernacle | roleSectorCategory_ "Faith & Community"->"Faith & Community" | roleFieldOf_ "Faith & Community"->"Faith & Community" | isCivicAdjacentText_ true->true | bondJobFamily_ ""->""
+  ok   POP-00754 roleSectorCategory_ after == old title before
+  ok   POP-00754 roleFieldOf_ after == old title before
+  ok   POP-00754 isCivicAdjacentText_ after == old title before
+  ok   POP-00754 bondJobFamily_ after == old title before
+    POP-00755 Bishop, Cathedral of the Living Word | roleSectorCategory_ "Small Business"->"Faith & Community" | roleFieldOf_ "Small Business"->"Faith & Community" | isCivicAdjacentText_ false->true | bondJobFamily_ "retail"->""
+  ok   POP-00755 roleSectorCategory_ after == old title before
+  ok   POP-00755 roleFieldOf_ after == old title before
+  ok   POP-00755 isCivicAdjacentText_ after == old title before
+  ok   POP-00755 bondJobFamily_ after == old title before
+    POP-00756 Father, St. Esperanza Parish | roleSectorCategory_ null->"Faith & Community" | roleFieldOf_ null->"Faith & Community" | isCivicAdjacentText_ false->true | bondJobFamily_ ""->""
+  ok   POP-00756 roleSectorCategory_ after == old title before
+  ok   POP-00756 roleFieldOf_ after == old title before
+  ok   POP-00756 isCivicAdjacentText_ after == old title before
+  ok   POP-00756 bondJobFamily_ after == old title before
+    POP-00757 Reverend, Adams Point United Methodist | roleSectorCategory_ null->"Faith & Community" | roleFieldOf_ null->"Faith & Community" | isCivicAdjacentText_ false->true | bondJobFamily_ ""->""
+  ok   POP-00757 roleSectorCategory_ after == old title before
+  ok   POP-00757 roleFieldOf_ after == old title before
+  ok   POP-00757 isCivicAdjacentText_ after == old title before
+  ok   POP-00757 bondJobFamily_ after == old title before
+    POP-00758 Bishop, New Covenant Pentecostal Assembly | roleSectorCategory_ "Small Business"->"Faith & Community" | roleFieldOf_ "Small Business"->"Faith & Community" | isCivicAdjacentText_ false->true | bondJobFamily_ "retail"->""
+  ok   POP-00758 roleSectorCategory_ after == old title before
+  ok   POP-00758 roleFieldOf_ after == old title before
+  ok   POP-00758 isCivicAdjacentText_ after == old title before
+  ok   POP-00758 bondJobFamily_ after == old title before
+    POP-00759 Rabbi, Temple Beth Or | roleSectorCategory_ "Faith & Community"->"Faith & Community" | roleFieldOf_ "Faith & Community"->"Faith & Community" | isCivicAdjacentText_ false->true | bondJobFamily_ ""->""
+  ok   POP-00759 roleSectorCategory_ after == old title before
+  ok   POP-00759 roleFieldOf_ after == old title before
+  ok   POP-00759 isCivicAdjacentText_ after == old title before
+  ok   POP-00759 bondJobFamily_ after == old title before
+    POP-00760 Rabbi, B'nai Tikvah Synagogue | roleSectorCategory_ "Faith & Community"->"Faith & Community" | roleFieldOf_ "Faith & Community"->"Faith & Community" | isCivicAdjacentText_ false->true | bondJobFamily_ ""->""
+  ok   POP-00760 roleSectorCategory_ after == old title before
+  ok   POP-00760 roleFieldOf_ after == old title before
+  ok   POP-00760 isCivicAdjacentText_ after == old title before
+  ok   POP-00760 bondJobFamily_ after == old title before
+    POP-00761 Imam, Temescal Islamic Center | roleSectorCategory_ null->"Faith & Community" | roleFieldOf_ null->"Faith & Community" | isCivicAdjacentText_ false->true | bondJobFamily_ ""->""
+  ok   POP-00761 roleSectorCategory_ after == old title before
+  ok   POP-00761 roleFieldOf_ after == old title before
+  ok   POP-00761 isCivicAdjacentText_ after == old title before
+  ok   POP-00761 bondJobFamily_ after == old title before
+    POP-00762 Imam, Masjid An-Nur Oakland | roleSectorCategory_ "Faith & Community"->"Faith & Community" | roleFieldOf_ "Faith & Community"->"Faith & Community" | isCivicAdjacentText_ false->true | bondJobFamily_ ""->""
+  ok   POP-00762 roleSectorCategory_ after == old title before
+  ok   POP-00762 roleFieldOf_ after == old title before
+  ok   POP-00762 isCivicAdjacentText_ after == old title before
+  ok   POP-00762 bondJobFamily_ after == old title before
+    POP-00763 Reverend, Bay Pure Land Buddhist Temple | roleSectorCategory_ "Faith & Community"->"Faith & Community" | roleFieldOf_ "Faith & Community"->"Faith & Community" | isCivicAdjacentText_ false->true | bondJobFamily_ ""->""
+  ok   POP-00763 roleSectorCategory_ after == old title before
+  ok   POP-00763 roleFieldOf_ after == old title before
+  ok   POP-00763 isCivicAdjacentText_ after == old title before
+  ok   POP-00763 bondJobFamily_ after == old title before
+    POP-00765 Pandit, Bharat Mandir of the East Bay | roleSectorCategory_ null->"Faith & Community" | roleFieldOf_ null->"Faith & Community" | isCivicAdjacentText_ false->true | bondJobFamily_ ""->""
+  ok   POP-00765 roleSectorCategory_ after == old title before
+  ok   POP-00765 roleFieldOf_ after == old title before
+  ok   POP-00765 isCivicAdjacentText_ after == old title before
+  ok   POP-00765 bondJobFamily_ after == old title before
+    POP-00766 Bhai, Gurdwara Singh Sabha Fruitvale | roleSectorCategory_ null->"Faith & Community" | roleFieldOf_ null->"Faith & Community" | isCivicAdjacentText_ false->true | bondJobFamily_ ""->""
+  ok   POP-00766 roleSectorCategory_ after == old title before
+  ok   POP-00766 roleFieldOf_ after == old title before
+  ok   POP-00766 isCivicAdjacentText_ after == old title before
+  ok   POP-00766 bondJobFamily_ after == old title before
+    POP-00767 Rabbi, Or Hashalom Renewal Community | roleSectorCategory_ "Faith & Community"->"Faith & Community" | roleFieldOf_ "Faith & Community"->"Faith & Community" | isCivicAdjacentText_ true->true | bondJobFamily_ ""->""
+  ok   POP-00767 roleSectorCategory_ after == old title before
+  ok   POP-00767 roleFieldOf_ after == old title before
+  ok   POP-00767 isCivicAdjacentText_ after == old title before
+  ok   POP-00767 bondJobFamily_ after == old title before
+    POP-00768 Reverend, Lakeshore Unitarian Universalist Fellowship | roleSectorCategory_ null->"Faith & Community" | roleFieldOf_ null->"Faith & Community" | isCivicAdjacentText_ false->true | bondJobFamily_ ""->""
+  ok   POP-00768 roleSectorCategory_ after == old title before
+  ok   POP-00768 roleFieldOf_ after == old title before
+  ok   POP-00768 isCivicAdjacentText_ after == old title before
+  ok   POP-00768 bondJobFamily_ after == old title before
+  ok   superset 8 titles x 15 houses (121): roleSectorCategory_ equals the old title's answer on all
+  ok   superset 8 titles x 15 houses (121): roleFieldOf_ equals the old title's answer on all
+  ok   superset 8 titles x 15 houses (121): isCivicAdjacentText_ equals the old title's answer on all
+  ok   superset 8 titles x 15 houses (121): bondJobFamily_ equals the old title's answer on all
+  every snapshot RoleType / SkillTags value whose answer moved (BEFORE -> AFTER):
+    roleSectorCategory_: none
+  ok   roleSectorCategory_: no snapshot value moves except faith leaders'
+    roleFieldOf_: none
+  ok   roleFieldOf_: no snapshot value moves except faith leaders'
+    isCivicAdjacentText_: none
+  ok   isCivicAdjacentText_: no snapshot value moves except faith leaders'
+    bondJobFamily_: none
+  ok   bondJobFamily_: no snapshot value moves except faith leaders'
+  added words (bishop|reverend|father|pandit|bhai|rabbi|imam) on snapshot RoleType: [] ; SkillTags: []
+  new leading-title rule on snapshot RoleType: ["Senior Pastor / Faith Leader"]
+  ok   "father" (and the other added words) newly match no non-clergy snapshot RoleType or SkillTags
+
+  pay on a leader fixture (EconomicProfileKey Nonprofit Executive Director, BIZ-00080 "Faith Organization" Avg 52000):
+    tier 2 mid-career econKey="Nonprofit Executive Director": {"BEFORE/old title":40000,"AFTER/new title":40000}
+  ok   live shape (Tier 2, econ key set, mid-career): Income equal old vs new title
+    tier 2 mid-career econKey="": {"BEFORE/old title":40000,"AFTER/new title":40000}
+    tier 2 senior econKey="Nonprofit Executive Director": {"BEFORE/old title":40000,"AFTER/new title":40000}
+  ok   live shape (Tier 2, econ key set, senior): Income equal old vs new title
+    tier 2 senior econKey="": {"BEFORE/old title":40000,"AFTER/new title":40000}
+    tier 3 mid-career econKey="Nonprofit Executive Director": {"BEFORE/old title":52000,"AFTER/new title":52000}
+    tier 3 mid-career econKey="": {"BEFORE/old title":52000,"AFTER/new title":52000}
+    tier 3 senior econKey="Nonprofit Executive Director": {"BEFORE/old title":67600,"AFTER/new title":67600}
+    tier 3 senior econKey="": {"BEFORE/old title":67600,"AFTER/new title":67600}
+    jobReferencePay_ (only reached by an unpriced / out-of-sector / career-transition path): old title 96300 (catalog role) vs "Imam, Temescal Islamic Center" 68800 (Faith & Community band)
+
+84 passed, 0 failed

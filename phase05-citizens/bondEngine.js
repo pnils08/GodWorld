@@ -1048,7 +1048,8 @@ var BOND_JOB_FAMILIES = [
   { key: 'civic',     re: /(city|civic|council|inspect|program|organiz|union|nonprofit|advocat|teacher|librar|public)/i },
   { key: 'arts',      re: /(artist|theater|music|writer|design|photo|gallery|poet|danc|creativ|bookstore)/i },
   { key: 'sports',    re: /(coach|athlet|player|pitcher|catcher|infield|outfield|\/ the oaks|\/ oaks)/i },
-  { key: 'retail',    re: /(retail|clerk|shop|store|cashier|merchan)/i },
+  // engine.377: (^|[^i])shop — a shop, a barbershop, a workshop; never "Bishop, Cathedral of the Living Word"
+  { key: 'retail',    re: /(retail|clerk|(^|[^i])shop|store|cashier|merchan)/i },
   { key: 'transport', re: /(driver|taxi|transit|bart|mover|courier|deliver)/i }
 ];
 

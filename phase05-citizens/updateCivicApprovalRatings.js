@@ -1621,7 +1621,9 @@ function formatCampaignNote_(campaign, rest) {
   return tail ? mark + ' ' + tail : mark;
 }
 
-var CIVIC_ROLE_RE_ = /community|advocate|organizer|attorney|educator|teacher|planner|counsel|union|pastor|deacon|principal/;
+// engine.377 (builder 2026-12-06): the fifteen faith leaders' RoleTypes read "<Title>, <house>" — the titles a
+// house's leader carries join 'pastor' so none drops out (input is lowercased; word-bound so "grandfather" stays out).
+var CIVIC_ROLE_RE_ = /community|advocate|organizer|attorney|educator|teacher|planner|counsel|union|pastor|deacon|principal|\b(?:rabbi|imam|bishop|reverend|father|pandit|bhai)\b/;
 var OUT_OF_TOWN_FIRST_ = ['Anjali', 'Cormac', 'Dina', 'Everett', 'Farah', 'Gideon', 'Hester', 'Ivo', 'Karim', 'Leda', 'Niall', 'Oona'];
 var OUT_OF_TOWN_LAST_ = ['Beltran', 'Crowley', 'Duvall', 'Eskridge', 'Farrow', 'Gupta', 'Holtz', 'Ingram', 'Jelinek', 'Keita', 'Langford', 'Moreau'];
 

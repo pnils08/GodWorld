@@ -860,6 +860,9 @@ var ROLE_SECTOR_HINTS_ = [
   // trades (a ship-repair foreman works the port), then tech before the arts
   // (a biotech lab director is not a theater director). Bare 'director',
   // 'planner', 'counselor' and 'data' are gone from the broad rules.
+  // engine.377 (builder 2026-12-06): a faith leader's RoleType leads with the house's title ("Imam, Temescal Islamic
+  // Center") — read before the sports rule, whose bare 'center' would take the house name and price the leader nowhere.
+  [/^(?:senior pastor|pastor|reverend|bishop|father|rabbi|imam|pandit|bhai|priest|minister|chaplain)\b/i, 'Faith & Community'],
   [/\b(athlete|coach|scout|closer|pitcher|catcher|infielder|outfielder|point guard|forward|center|sports analyst|sports analytics|sideline reporter|fan columnist)\b/i, null],
   [/journalist|reporter|columnist|editor|correspondent|anchor|broadcast|blogger|streamer|influencer|podcast|photograph|copy chief|data desk/i, 'Creative & Arts'],
   [/mayor|council|city manager|chief of staff|commission|elections office|ombudsman|district attorney|public defender|police|fire chief|\bems\b|public safety|emergency management|internal affairs|medical examiner|probation|reentry|case ?worker|social services|housing authority|housing policy|inspector|permit|urban planner|city planner|city planning|communications director|civic|municipal|program director|redevelopment/i, 'Government & Civic'],
@@ -872,7 +875,7 @@ var ROLE_SECTOR_HINTS_ = [
   [/artist|musician|pianist|singer|rapper|muralist|writer|author|poet|dancer|actor|actress|model\b|choreograph|ceramic|glassblow|printmak|sculpt|filmmaker|\bdj\b|designer|sound design|gallery|curator|theater director|film director|creative director|art director|music director|music venue/i, 'Creative & Arts'],
   [/teacher|professor|tutor|instructor|educator|librar|school psycholog|program aide|program coordinator|stem program/i, 'Education'],
   [/driver|taxi|cab\b|courier|dispatcher|mover|transit|delivery|bus\b|parking/i, 'Transit & Infrastructure'],
-  [/pastor|priest|imam|rabbi|minister|chaplain|organizer|advocate|community|neighborhood watch|mutual aid|volunteer|outreach|activist|cultural (leader|figure)|philanthrop/i, 'Faith & Community'],
+  [/pastor|priest|imam|rabbi|minister|chaplain|\b(?:bishop|reverend|father|pandit|bhai)\b|organizer|advocate|community|neighborhood watch|mutual aid|volunteer|outreach|activist|cultural (leader|figure)|philanthrop/i, 'Faith & Community'],
   [/janitor|custodi|cleaner|housekeep|groundskeep|cashier|clerk|receptionist|security guard|owner|shop\b|store\b|boutique|salon|barber|stylist|tailor|seamstress|florist|casino|proprietor|small business/i, 'Small Business'],
 ];
 function roleSectorCategory_(roleText) {

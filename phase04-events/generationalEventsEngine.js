@@ -642,9 +642,21 @@ function runGenerationalEngine_(ctx) {
     if (counts.retirements < limits.retirements && birthYear && civFlag.charAt(0) !== "y") {
       var retireResult = checkRetirement_(ctx, popId, age, lifeHistory, tier, calendarContext);
       if (retireResult) {
+        // engine.377 (builder 2026-12-05: "if they retire their events should fire as a retired citizen"):
+        // the event sets Status the way the death branch below sets 'deceased' — the form the live Retired
+        // rows carry ("Retired"; RoleType, employer and CareerStage kept). Only from blank / Active: a
+        // detained citizen keeps 'detained' (judicialLifecycle restores its own PriorStatus at release), and
+        // health statuses never reach here. The locals refresh so a same-Cycle admission below carries
+        // Retired as its PriorStatus (discharge then returns them to Retired, not Active).
+        retireResult.newStatus = (status === "active") ? "Retired" : null;
         ctx.summary.generationalEvents.push(applyMilestone_(
           ctx, row, iLife, iLastU, retireResult, name, popId, neighborhood, cycle, calendarContext
         ));
+        if (retireResult.newStatus && iStatus >= 0) {
+          row[iStatus] = "Retired";
+          ledgerStatus = "Retired";
+          status = "retired";
+        }
         triggerRetirementCascade_(ctx, popId, name, tierRole, neighborhood, cycle, calendarContext);
         updatedRows[r] = true;
         counts.retirements++;

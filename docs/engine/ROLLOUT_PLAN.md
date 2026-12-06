@@ -106,8 +106,8 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | # | Item | State | Terminal | Pointer |
 |---|------|-------|----------|---------|
 | engine.377 | A citizen wakes into one life (builder 12-05, high priority): each of the 572 memory pages against its row on who they are. Plan next | ready | research-build | `output/research-build/2026-12-05-grok-scene/fix-map.md` §8 |
-| engine.378 | Leadership succession (builder 12-05): a faith house whose leader retires or dies gets a new one; nothing in the engine does it. Plan at pickup | ready | research-build | `output/research-build/2026-12-05-grok-scene/fix-map.md` §8 |
-| pipeline.131 | Reporters get what the sheets hold (builder 12-05): ten slice seams, then the citizen's wake names their workplace. After the credit move | ready | research-build | `output/research-build/2026-12-05-grok-scene/fix-map.md` |
+| engine.378 | Leadership succession (builder 12-05): a faith house whose leader retires or dies gets a new one; nothing in the engine does it. Plan at pickup | ready | research-build | [[../plans/2026-12-06-leadership-succession]] |
+| pipeline.131 | Reporters get what the sheets hold (builder 12-05): ten slice seams, then the citizen's wake names their workplace. After the credit move | ready | research-build | [[../plans/2026-12-06-reporters-get-what-the-sheets-hold]] |
 | engine.374 | Weather by neighborhood (builder 12-05): each zone its own sky and range; the climate ranges are his numbers. Plan at pickup | ready | research-build | `docs/for-claude-review/2026-12-04-grok-weather-desk-climate.md` |
 | engine.375 | A business's week is kept (builder 12-05): why it grew or shrank and its spot card, computed in applyBusinessDynamics and dropped. Plan at pickup | ready | research-build | `output/research-build/2026-12-05-grok-scene/fix-map.md` §4 |
 | engine.270 | Uncovered storyline reaches its beat (builder 12-05): plan written; his calls first (what counts as covered, which seat) | ready | engine-sheet | [[../plans/2026-12-05-uncovered-storyline-reaches-its-beat]] |

@@ -1,0 +1,336 @@
+[
+  {
+    "popid": "POP-00024",
+    "name": "Henry Rivas",
+    "before": "Born 2013, Oakland native. Starting pitcher, Oakland Athletics. $28.2M contract. Spring opener: 3.0 IP, 4K, 1 ER. The rotation depth behind Coles and Dillon — reliable, never flashy, never unreliable. Anthony: \"The depth behind the top of this staff is real. Rivas has never been flashy. He has also never been unreliable.\" Part of the core that makes the post-dynasty transition possible. Lives in Uptown.",
+    "now": "A first-round pick who spent four seasons with Philadelphia before a 2037 trade brought him to Oakland. A command-first right-hander who out-executes hitters rather than overpowering them, working off a 12-6 curveball; the staff's ace in 2040 and its No. 2 in 2041. Threw a complete-game shutout to keep the A's alive in the 2040 ALCS, came back from a dislocated shoulder in 2041 with seven scoreless innings, then pitched the game of his career: a complete-game win in Philadelphia in Game 4 of the 2041 World Series. Quiet and steady, never flashy; replays pitch sequences on the drive home and cooks old family recipes.",
+    "fixed": "A first-round pick who spent four seasons with Philadelphia. A command-first right-hander who out-executes hitters rather than overpowering them, working off a 12-6 curveball; the staff's No. 2 in 2041. Threw a complete-game shutout to keep the A's alive in the 2040 ALCS, came back from a dislocated shoulder in 2041 with seven scoreless innings, then pitched a complete game in the 2041 World Series. Quiet and steady, never flashy.",
+    "removed": [
+      "before a 2037 trade brought him to Oakland",
+      "the staff's ace in 2040",
+      "the game of his career",
+      "a ... win in Philadelphia in Game 4 (game number, venue, 'win')",
+      "replays pitch sequences on the drive home and cooks old family recipes"
+    ],
+    "restored": [],
+    "newText": []
+  },
+  {
+    "popid": "POP-00033",
+    "name": "John Ellis",
+    "before": "Born 2017. Starting pitcher, Oakland Athletics. Youngest arm on the staff at 24. $780K contract — pre-arbitration. Part of the next-generation rotation alongside Travis Coles. Still developing but on the roster. Lives in Laurel.",
+    "now": "A 2033 second-round pick who came to Oakland in a 2035 trade with the Angels and broke into the rotation in 2040, finishing second in Rookie of the Year voting. A command-first right-hander whose fastball plays up by location, with a cutter and slider as his put-away pair. Mild-mannered and easy to overlook, he quietly won 20 games in 2041 as the staff's low-key ace. Ended the Yankees' 2041 season with a complete-game shutout in ALDS Game 4 in New York, scattering four singles and walking nobody, then bounced back from a rough ALCS start to win Game 5 of the World Series, the clincher.",
+    "fixed": "A 2033 second-round pick who broke into the rotation in 2040, finishing second in Rookie of the Year voting. A command-first right-hander. Mild-mannered and easy to overlook. Ended the Yankees' 2041 season with a complete-game shutout in ALDS Game 4 in New York, then won Game 5 of the World Series, the clincher.",
+    "removed": [
+      "came to Oakland in a 2035 trade with the Angels",
+      "whose fastball plays up by location, with a cutter and slider as his put-away pair",
+      "he quietly won 20 games in 2041",
+      "as the staff's low-key ace (rested only on the 20-win claim)",
+      "scattering four singles and walking nobody",
+      "bounced back from a rough ALCS start"
+    ],
+    "restored": [],
+    "newText": []
+  },
+  {
+    "popid": "POP-00036",
+    "name": "Marcus Osei",
+    "before": "Deputy Mayor of Oakland. Has not appeared publicly in several weeks due to a serious health condition. His absence has created a visible gap in city executive operations during a critical policy period.",
+    "now": "Spent his career as the city's lead negotiator on public-private stadium deals, including the Baylight District plan to keep the A's in Oakland, part of the pragmatic center that made things happen behind closed doors while the Mayor took the podium. A traffic collision put him in the hospital in serious condition, and he kept trying to work from his hospital bed. As the recovery stretched on, the Mayor permanently moved his economic development portfolio to another deputy without explanation, and he has not returned to it. Known as a tough one; a name most residents couldn't pick out of a lineup.",
+    "fixed": "Deputy Mayor of Oakland. The city's lead negotiator on public-private stadium deals, including the Baylight District plan to keep the A's in Oakland, part of the pragmatic center that made things happen behind closed doors while the Mayor took the podium. A traffic collision put him in the hospital in serious condition, and he kept trying to work from his hospital bed. Known as a tough one.",
+    "removed": [
+      "Spent his career as",
+      "As the recovery stretched on, the Mayor permanently moved his economic development portfolio to another deputy without explanation, and he has not returned to it.",
+      "a name most residents couldn't pick out of a lineup"
+    ],
+    "restored": [
+      "Deputy Mayor of Oakland"
+    ],
+    "newText": []
+  },
+  {
+    "popid": "POP-00051",
+    "name": "Desmond Morton",
+    "before": "",
+    "now": "A 2034 fifth-round pick who came to Oakland in a 2037 trade with the White Sox; grew up in Amsterdam playing soccer until a coach noticed how he tracked fly balls. A five-tool prospect who debuted in 2041 with three hits and finished at .291 with 28 steals: a pull hitter who handles breaking balls, with a strong arm and speed. Became a postseason hero as a rookie, homering and then winning ALDS Game 1 against the Yankees with a walk-off single in the 14th, and homering again in the World Series. Now in a crowded fight for playing time in the outfield, he keeps his head down and lets his play make the case.",
+    "fixed": "A 2034 fifth-round pick who grew up playing soccer until a coach noticed how he tracked fly balls. A five-tool prospect: a pull hitter who handles breaking balls, with a strong arm and speed. Now in a crowded fight for playing time in the outfield, he keeps his head down and lets his play make the case.",
+    "removed": [
+      "came to Oakland in a 2037 trade with the White Sox",
+      "in Amsterdam (row origin)",
+      "who debuted in 2041 with three hits",
+      "finished at .291 with 28 steals",
+      "Became a postseason hero as a rookie, homering and then winning ALDS Game 1 against the Yankees with a walk-off single in the 14th, and homering again in the World Series. (whole sentence; 'postseason hero' rested only on the cut details)"
+    ],
+    "restored": [],
+    "newText": []
+  },
+  {
+    "popid": "POP-00056",
+    "name": "Mint Condition",
+    "before": "",
+    "now": "Posts under the handle MintConditionOakTown and has never given a real name; the Tribune runs his posts tagged unverified. Writes all-lowercase rumor feeds and conspiracy threads, mostly about the A's front office, plus nightlife gossip; admits most of it is unconfirmed, posts it anyway, and asks readers to drop their theories below. Unreliable but sometimes right by accident: early rumor dumps about a franchise legend retiring and a star being traded both came true. His biggest scoop was flagging that the NBA had put Oakland on its expansion list and tying it to the Baylight arena site. In his words: \"I'm not a journalist. I'm a guy with a phone and a bus pass.\"",
+    "fixed": "Posts under the handle MintConditionOakTown and has never given a real name; the Tribune runs his posts tagged unverified. Writes all-lowercase rumor feeds and conspiracy threads, mostly about the A's front office, plus nightlife gossip; admits most of it is unconfirmed, posts it anyway, and asks readers to drop their theories below. Unreliable but sometimes right by accident. His biggest scoop was flagging that the NBA had put Oakland on its expansion list and tying it to the Baylight arena site. In his words: \"I'm not a journalist. I'm a guy with a phone and a bus pass.\"",
+    "removed": [
+      "early rumor dumps about a franchise legend retiring and a star being traded both came true"
+    ],
+    "restored": [],
+    "newText": []
+  },
+  {
+    "popid": "POP-00057",
+    "name": "Rachel Torres",
+    "before": "Born 1999, Oakland. Former Oakland Police Department public information officer who crossed over to journalism; the rank rides along as an earned credential, not a current commission, and the Tribune keeps it on her byline because it is the whole reason readers trust the copy. Covers crime, safety events and the OPD interface from Uptown. Writes incident analysis rather than incident reports — pursuit protocols, dispatch categories, what \"no report filed\" actually means — and interviews officers by name, age and years of service. Finds the story in the gap between what happened and how it got categorized. Masters degree, divorced, no children. A quarter-century across the two careers; last promoted C98. Her net worth outruns her Tribune salary several times over: the police years are still on the books.",
+    "now": "Writes for the Tribune under the byline Sgt. Rachel Torres, covering crime, public safety and the police department with an insider's command of how the work gets done. Writes incident analysis rather than incident reports: pursuit protocols, dispatch categories, what \"no report filed\" actually means, and the gap between what happened and how it got categorized. Names officers with their age and years on the job, distrusts a flattering ratio, and files records requests when the numbers don't add up. In \"Temescal's Eight: Why an Arrest Is Not a Clearance,\" she pressed the chief on his district's figures and closed on her own terms: \"Until the file comes back, that gap stays open.\"",
+    "fixed": "Former Oakland Police Department public information officer who crossed over to journalism; the rank rides along as an earned credential, not a current commission. Writes for the Tribune under the byline Sgt. Rachel Torres, covering crime, public safety and the police department with an insider's command of how the work gets done. Writes incident analysis rather than incident reports: pursuit protocols, dispatch categories, what \"no report filed\" actually means, and the gap between what happened and how it got categorized. Names officers with their age and years on the job, distrusts a flattering ratio, and files records requests when the numbers don't add up. In \"Temescal's Eight: Why an Arrest Is Not a Clearance,\" she pressed the chief on his district's figures and closed on her own terms: \"Until the file comes back, that gap stays open.\" Masters degree; last promoted C98.",
+    "removed": [],
+    "restored": [
+      "Former Oakland Police Department public information officer who crossed over to journalism; the rank rides along as an earned credential, not a current commission",
+      "Masters degree",
+      "last promoted C98"
+    ],
+    "newText": []
+  },
+  {
+    "popid": "POP-00126",
+    "name": "Orion Kerkering",
+    "before": "",
+    "now": "A right-handed reliever drafted in the fifth round in 2022 who came up with Philadelphia and passed through Minnesota before four seasons in Oakland's bullpen, 2029 to 2032, a stretch that took in the 2030 and 2031 championships. A middle-relief and setup arm built on a sweeper, a 98-mph four-seamer and a sinker; durable and rarely flashy, he finished with 912 appearances, 212 holds and a 3.21 ERA. Remembered as one of the dynasty's unsung arms, covering the innings before the closer came in. His best year in Oakland was his last, 2032: a 1.70 ERA with 22 holds. Finished his career in Kansas City and retired in 2040.",
+    "fixed": "A right-handed reliever drafted in the fifth round in 2022 who came up with Philadelphia and passed through Minnesota before four seasons in Oakland's bullpen, 2029 to 2032. A middle-relief and setup arm built on a sweeper, a 98-mph four-seamer and a sinker; durable and rarely flashy. Remembered as one of the dynasty's unsung arms, covering the innings before the closer came in. His best year in Oakland was his last, 2032. Finished his career in Kansas City and retired in 2040.",
+    "removed": [
+      "a stretch that took in the 2030 and 2031 championships",
+      "he finished with 912 appearances, 212 holds and a 3.21 ERA",
+      "a 1.70 ERA with 22 holds"
+    ],
+    "restored": [],
+    "newText": []
+  },
+  {
+    "popid": "POP-00128",
+    "name": "Kris Bubic",
+    "before": "",
+    "now": "A left-handed starter and 2018 first-round pick who came up with Kansas City and spent 2027 to 2030 as a veteran pillar of Oakland's rotation, bridging the dynasty's starting staffs with a sinker-changeup mix and quiet composure. A two-time All-Star who pitched for six clubs, finishing 161-129 with a 3.64 ERA before retiring in 2040. His burger place sits in the Baylight District. Still eats at the counter of the West Oakland cafe he went to after games, where the cook sets his plate down without being asked: \"Back then I was just eating. Now I'm actually here.\"",
+    "fixed": "A left-handed starter and 2018 first-round pick who came up with Kansas City and spent 2027 to 2030 as a veteran pillar of Oakland's rotation, bridging the dynasty's starting staffs with a sinker-changeup mix and quiet composure. A two-time All-Star who pitched for six clubs before retiring in 2040. Still eats at the counter of the West Oakland cafe he went to after games, where the cook sets his plate down without being asked: \"Back then I was just eating. Now I'm actually here.\"",
+    "removed": [
+      "finishing 161-129 with a 3.64 ERA",
+      "His burger place sits in the Baylight District."
+    ],
+    "restored": [],
+    "newText": []
+  },
+  {
+    "popid": "POP-00129",
+    "name": "Dalton Rushing",
+    "before": "Former A's player turned youth baseball coach in Chinatown. Part of the pattern of dynasty-era athletes investing in local youth development, paralleling Vinnie Keane's West Oakland Academy.",
+    "now": "A 2022 first-round pick who came up with the Dodgers and caught for Oakland from 2027 to 2038, the steady presence behind the plate through the dynasty years. Known for talking pitchers off ledges and playing through bruises while still hitting 20 home runs a year; won three Gold Gloves and three Silver Sluggers, made the 2031 All-Star team and finished with 233 home runs. Played a last season with the Giants in 2039. Now coaches at the free baseball academy that opened in a converted West Oakland firehouse.",
+    "fixed": "A 2022 first-round pick who came up with the Dodgers and caught for Oakland from 2027 to 2038, the steady presence behind the plate through the dynasty years. Known for talking pitchers off ledges and playing through bruises while still hitting 20 home runs a year; won three Gold Gloves and three Silver Sluggers and made the 2031 All-Star team. Played a last season with the Giants in 2039. Now a youth baseball coach.",
+    "removed": [
+      "finished with 233 home runs",
+      "coaches at the free baseball academy that opened in a converted West Oakland firehouse"
+    ],
+    "restored": [
+      "youth baseball coach"
+    ],
+    "newText": []
+  },
+  {
+    "popid": "POP-00136",
+    "name": "Rafael Montez",
+    "before": "",
+    "now": "Ran Internal Affairs before taking command and leads on strict accountability and clean public communication: measured, factual, controlled. Refuses flattering numbers; an arrest is an intake, not a clearance, and he won't improvise a figure for the press. Neutral when the OARI alternative-response program launched, he sat on its dispatch protocol until the mayor issued an ultimatum, then signed it and set up \"two lanes, one dispatch\": behavioral health leads those calls while officers stage nearby. The morning a councilmember held a press conference naming him as the program's obstacle, he signed before lunch, issued a written statement and held no press conference of his own.",
+    "fixed": "Leads on strict accountability and clean public communication: measured, factual, controlled. Refuses flattering numbers. Neutral when the OARI alternative-response program launched, he sat on its dispatch protocol until the mayor issued an ultimatum, then signed it: behavioral health leads those calls while officers stage nearby. The morning a councilmember held a press conference naming him as the program's obstacle, he signed before lunch, issued a written statement and held no press conference of his own.",
+    "removed": [
+      "Ran Internal Affairs before taking command",
+      "an arrest is an intake, not a clearance",
+      "he won't improvise a figure for the press",
+      "and set up \"two lanes, one dispatch\""
+    ],
+    "restored": [],
+    "newText": []
+  },
+  {
+    "popid": "POP-00143",
+    "name": "Clarissa Dane",
+    "before": "",
+    "now": "A former federal prosecutor known for a high conviction rate and public transparency; sharp and uncompromising in tone. Community sentiment is noted for context but doesn't set her charging priorities. Keeps the federal habit of wanting to build the case herself, and keeps her own figures when the public file doesn't match. After two cycles of silence on the OARI alternative-response program, she backed its diversion model as a partner, not an obstacle, set three legal gates before expansion (scene-safety authority, evidence protocols, and where her discretion stays), offered to publish a quarterly audit of the cases it sends her office, and closed all three within a few cycles.",
+    "fixed": "Sharp and uncompromising in tone. On the OARI alternative-response program, she backed its diversion model as a partner, not an obstacle, set three legal gates before expansion (scene-safety authority, evidence protocols, and where her discretion stays), and offered to publish a quarterly audit of the cases it sends her office.",
+    "removed": [
+      "A former federal prosecutor known for a high conviction rate and public transparency",
+      "Community sentiment is noted for context but doesn't set her charging priorities.",
+      "Keeps the federal habit of wanting to build the case herself (rested on the cut federal-prosecutor claim)",
+      "keeps her own figures when the public file doesn't match",
+      "After two cycles of silence",
+      "and closed all three within a few cycles"
+    ],
+    "restored": [],
+    "newText": []
+  },
+  {
+    "popid": "POP-00155",
+    "name": "Trevor Shimizu",
+    "before": "",
+    "now": "Trained as a civil engineer and covered Bay Bridge maintenance before joining the Tribune; reports utilities, transit, outages and structural failures, and knows a routine outage from a structural one. Thinks in systems: precise, technical, careful to call a likely cause plausible rather than proven. \"I don't traffic in theories. I note what the data shows.\" Always asks who checks the work after a deadline passes. Builds N-scale models of Oakland's 1952 rail network. His defining story: the week the council authorized $2.1 billion in Baylight bonds, he pointed out that no one on the floor raised the city's $60 million maintenance gap: \"The math will not hold forever.\"",
+    "fixed": "Trained as a civil engineer and covered Bay Bridge maintenance before joining the Tribune; reports utilities, transit, outages and structural failures, and knows a routine outage from a structural one. Thinks in systems: precise, technical, careful to call a likely cause plausible rather than proven. \"I don't traffic in theories. I note what the data shows.\" His defining story: the week the council authorized $2.1 billion in Baylight bonds, he pointed out that no one on the floor raised the city's $60 million maintenance gap: \"The math will not hold forever.\"",
+    "removed": [
+      "Always asks who checks the work after a deadline passes.",
+      "Builds N-scale models of Oakland's 1952 rail network."
+    ],
+    "restored": [],
+    "newText": []
+  },
+  {
+    "popid": "POP-00210",
+    "name": "Depak Ying",
+    "before": "",
+    "now": "A restaurant server whose name kept coming up around the city until he became a familiar face. A connector: part of the slate-night crowd that binds the bakers, servers and line cooks together, and the neighbor who helped paint over graffiti on the rec center wall and plays the ninth inning on the porch radio for the whole street. Quoted twice in the Tribune on the stalled Fruitvale Transit Hub, frustrated that nobody seemed to be in charge: \"it feels like no one's stepping up to take responsibility.\" The paper left him at work, wiping down a table his coworker had just cleared, then going back to his own.",
+    "fixed": "A restaurant server whose name kept coming up around the city until he became a familiar face. The neighbor who helped paint over graffiti on the rec center wall. Quoted in the Tribune on the stalled Fruitvale Transit Hub, frustrated that nobody seemed to be in charge: \"it feels like no one's stepping up to take responsibility.\"",
+    "removed": [
+      "A connector: (rested on the cut slate-night claim)",
+      "part of the slate-night crowd that binds the bakers, servers and line cooks together",
+      "plays the ninth inning on the porch radio for the whole street",
+      "twice",
+      "The paper left him at work, wiping down a table his coworker had just cleared, then going back to his own."
+    ],
+    "restored": [],
+    "newText": []
+  },
+  {
+    "popid": "POP-00508",
+    "name": "Freddie Silecki",
+    "before": "Retired MUBA Hall of Famer living in Piedmont Ave. One of three HOFers who settled in Oakland after their careers, reflecting the city's gravitational pull during the dynasty era.",
+    "now": "A left-handed center with a David Robinson-style game, he anchored Michigan through the years the semi-pro MUBA became a sensation: two MVPs, two championships, and still the league's all-time leading scorer. Settled in Oakland when his playing days ended, one of three of the league's greats the city drew in during the dynasty era. Stayed in the game afterward, coaching kids in MUBA as the Coach Freddie who nudged them forward, and still asks whether the city's youth programs reach the kids who need them. Ran into a councilmember at the bakery and told her straight: \"You got kids who don't even know these programs exist.\"",
+    "fixed": "Retired MUBA Hall of Famer. Stayed in the game afterward, coaching kids in MUBA as the Coach Freddie who nudged them forward, and still asks whether the city's youth programs reach the kids who need them. Ran into a councilmember at the bakery and told her straight: \"You got kids who don't even know these programs exist.\"",
+    "removed": [
+      "A left-handed center with a David Robinson-style game, he anchored Michigan through the years the semi-pro MUBA became a sensation: two MVPs, two championships, and still the league's all-time leading scorer.",
+      "Settled in Oakland when his playing days ended, one of three of the league's greats the city drew in during the dynasty era."
+    ],
+    "restored": [
+      "Retired MUBA Hall of Famer"
+    ],
+    "newText": []
+  },
+  {
+    "popid": "POP-00509",
+    "name": "Johhny Necklar",
+    "before": "Retired MUBA Hall of Famer living in Rockridge. One of three HOFers in Oakland post-career. Shares the neighborhood with the Dillon family and fellow HOFer Billy.",
+    "now": "The MUBA's first star: MVP and champion with Tennessee in the league's inaugural season, then two more of each, finishing with three MVPs, three titles and the second-most points in league history. Settled in Oakland when his playing days ended, one of three of the league's greats who made the city home. Life after the game runs slower. A winter illness laid him up for a good while, and he came back from it on his own terms, walking to the diner for the sun on his back and stopping twice on the way: \"My body tells me when it's ready, not the sky.\"",
+    "fixed": "Settled in Oakland when his playing days ended. Shares the neighborhood with the Dillon family and fellow HOFer Billy. Life after the game runs slower. A winter illness laid him up for a good while, and he came back from it on his own terms, walking to the diner for the sun on his back and stopping twice on the way: \"My body tells me when it's ready, not the sky.\"",
+    "removed": [
+      "The MUBA's first star: MVP and champion with Tennessee in the league's inaugural season, then two more of each, finishing with three MVPs, three titles and the second-most points in league history.",
+      "one of three of the league's greats who made the city home"
+    ],
+    "restored": [
+      "Shares the neighborhood with the Dillon family and fellow HOFer Billy"
+    ],
+    "newText": []
+  },
+  {
+    "popid": "POP-00510",
+    "name": "Billy Storip",
+    "before": "Retired MUBA Hall of Famer living in Rockridge. Third of three HOFers residing in Oakland — the concentration itself is a dynasty-era artifact.",
+    "now": "Shooting guard on Michigan's two MUBA championship teams, playing beside the league's all-time leading scorer in the years the semi-pro league became a sensation. Settled in Oakland when his playing days ended, the third of the league's greats the city drew in during the dynasty era. Keeps a low profile now and has never been quoted in the Tribune, but he still reads every word of it: when his neighborhood started to boom, he read the whole paper front to back with his coffee going cold beside it.",
+    "fixed": "Settled in Oakland when his playing days ended, the third of the league's greats the city drew in during the dynasty era. Keeps a low profile now.",
+    "removed": [
+      "Shooting guard on Michigan's two MUBA championship teams, playing beside the league's all-time leading scorer in the years the semi-pro league became a sensation.",
+      "and has never been quoted in the Tribune",
+      "but he still reads every word of it (its referent was the cut Tribune clause)",
+      "when his neighborhood started to boom, he read the whole paper front to back with his coffee going cold beside it"
+    ],
+    "restored": [],
+    "newText": []
+  },
+  {
+    "popid": "POP-00591",
+    "name": "Selena Grant",
+    "before": "Grew up watching Bulls games at her grandmother's apartment and played Division III point guard at Oberlin. Covered the Bulls for the Tribune's Chicago bureau from the branch's first night — five years on the beat through Paulson's run: the three kids he picked from the world, the deadline the front office on West Madison went all-in, the summer the city read his silence. Covered Adash Stanley from his first Bulls tape. 'I watched this team play fifty-four games before I was willing to call it real.' The Tribune relocated her to Oakland to follow Paulson from Chicago and cover the expansion Oaks. Calls Anthony Raines on Tuesdays to argue whether basketball numbers mean what baseball's do.",
+    "now": "Played Division III point guard at Oberlin and spent five years covering the Pistons for a Detroit outlet that folded before the Tribune took her on. Filed the first transmission from the paper's Chicago bureau and covered the Bulls through their Finals run, getting a deadline trade ahead of most national outlets off months of front-office sourcing. Turned down national offers to stay. Writes the Oaks as \"board reads\": what the record establishes, what it doesn't, and what the front office still owes. Slow to call anything real: \"I watched this team play fifty-four games before I was willing to call it real.\"",
+    "fixed": "Grew up watching Bulls games at her grandmother's apartment and played Division III point guard at Oberlin. Filed the first transmission from the paper's Chicago bureau and covered the Bulls — five years on the beat. Covered Adash Stanley from his first Bulls tape. The Tribune relocated her to Oakland to follow Paulson from Chicago and cover the expansion Oaks. Writes the Oaks as \"board reads\": what the record establishes, what it doesn't, and what the front office still owes. Slow to call anything real: \"I watched this team play fifty-four games before I was willing to call it real.\" Calls Anthony Raines on Tuesdays to argue whether basketball numbers mean what baseball's do.",
+    "removed": [
+      "spent five years covering the Pistons for a Detroit outlet that folded before the Tribune took her on",
+      "through their Finals run",
+      "getting a deadline trade ahead of most national outlets off months of front-office sourcing",
+      "Turned down national offers to stay."
+    ],
+    "restored": [
+      "Grew up watching Bulls games at her grandmother's apartment",
+      "five years on the beat",
+      "Covered Adash Stanley from his first Bulls tape",
+      "The Tribune relocated her to Oakland to follow Paulson from Chicago and cover the expansion Oaks",
+      "Calls Anthony Raines on Tuesdays to argue whether basketball numbers mean what baseball's do"
+    ],
+    "newText": []
+  },
+  {
+    "popid": "POP-00598",
+    "name": "Vladimir Gonzalez",
+    "before": "Right fielder living in Fruitvale. Active player in GAME mode. Neighborhood adjacent to the Fruitvale Transit Hub Phase II project.",
+    "now": "A first-round pick in 2031 who came over in a 2034 trade with Kansas City and was World Series MVP in his 16-game debut season in 2037. A right-handed pull hitter with elite vision and a Clutch Specialist tag; hit over .330 in 2040 before a fractured wrist and then a broken ankle shut him down. Broke out in 2041 with 28 homers and 4.7 WAR, homered in the 14-inning ALDS opener and hit two more in an ALCS game, then signed a five-year extension. Steady in the clubhouse. On a crowded outfield: \"I earned my spot, sure, but I remember what it was like trying to crack a crowded room.\"",
+    "fixed": "Right fielder living in Fruitvale. Active player in GAME mode. Neighborhood adjacent to the Fruitvale Transit Hub Phase II project.",
+    "removed": [
+      "first-round pick in 2031",
+      "came over in a 2034 trade with Kansas City",
+      "World Series MVP in his 16-game debut season in 2037",
+      "right-handed pull hitter with elite vision",
+      "a Clutch Specialist tag",
+      "hit over .330 in 2040 before a fractured wrist and then a broken ankle shut him down",
+      "28 homers and 4.7 WAR",
+      "homered in the 14-inning ALDS opener and hit two more in an ALCS game",
+      "signed a five-year extension",
+      "On a crowded outfield: \"I earned my spot, sure, but I remember what it was like trying to crack a crowded room.\""
+    ],
+    "restored": [
+      "(whole bioBefore — rule 7 fallback)"
+    ],
+    "newText": []
+  },
+  {
+    "popid": "POP-00636",
+    "name": "Luis Navarro",
+    "before": "Grew up in Fruitvale. Eight years at a wire service before the Tribune brought him on for deeper investigative work; now Managing Editor and head of Investigations. Keeps a running list taped inside his desk drawer — every unanswered request, the day he sent it, and the day count.",
+    "now": "Built his name on day counts and open files: the OARI countdown, the Transit Hub files, Baylight, the youth apprenticeship gap. Opens with \"Here's what we know,\" prints \"no response by press time,\" and won't over-read the data or invent a crisis to fill a silence. Asks the same question seventeen different ways and keeps a running document of the questions he hasn't answered yet. Holds his own paper to the same standard: corrected its \"Enters Construction\" headline and owned the gap in his own earlier feature. On a record that didn't add up: \"I'm not calling that a lie. I'm calling it a pattern worth writing down.\"",
+    "fixed": "Eight years at a wire service before the Tribune brought him on for deeper investigative work. Built his name on day counts and open files. Opens with \"Here's what we know,\" prints \"no response by press time,\" and won't over-read the data or invent a crisis to fill a silence. Asks the same question seventeen different ways. Keeps a running list taped inside his desk drawer — every unanswered request, the day he sent it, and the day count. Holds his own paper to the same standard: owned the gap in his own earlier feature. On a record that didn't add up: \"I'm not calling that a lie. I'm calling it a pattern worth writing down.\"",
+    "removed": [
+      "the OARI countdown, the Transit Hub files, Baylight, the youth apprenticeship gap",
+      "keeps a running document of the questions he hasn't answered yet",
+      "corrected its \"Enters Construction\" headline"
+    ],
+    "restored": [
+      "Eight years at a wire service before the Tribune brought him on for deeper investigative work",
+      "Keeps a running list taped inside his desk drawer — every unanswered request, the day he sent it, and the day count"
+    ],
+    "newText": []
+  },
+  {
+    "popid": "POP-00742",
+    "name": "Maya Torres-Dillon",
+    "before": "Bay Conversation Alliance Advisory board member, High school science teacher with a marine biology background. Married to Benji Dillon (five-time Cy Young). Maintains her own professional identity in education while being married to one of Oakland's most prominent athletes. Lives in Rockridge.",
+    "now": "An artist and conservationist who prefers the work to the spotlight. Her board work tracks shoreline health from Richmond to Alameda, and she consulted on the Baylight District's environmental review and the waterfront remediation. In the classroom she distrusts tidy numbers; on a 76% college-ready figure: \"It's a real signal, but it's not the whole story.\" Kept her classroom and civic posts through her family's most public years. On building by the water: \"The Bay is a system. You can't build on it without understanding what you're building into. The tides don't care about your timeline.\"",
+    "fixed": "A conservationist who prefers the work to the spotlight, with a marine biology background. Married to Benji Dillon (five-time Cy Young).",
+    "removed": [
+      "An artist and",
+      "Her board work tracks shoreline health from Richmond to Alameda, and she consulted on the Baylight District's environmental review and the waterfront remediation.",
+      "In the classroom she distrusts tidy numbers; on a 76% college-ready figure: \"It's a real signal, but it's not the whole story.\"",
+      "Kept her classroom and civic posts through her family's most public years.",
+      "On building by the water: \"The Bay is a system. You can't build on it without understanding what you're building into. The tides don't care about your timeline.\""
+    ],
+    "restored": [
+      "with a marine biology background",
+      "Married to Benji Dillon (five-time Cy Young)"
+    ],
+    "newText": []
+  },
+  {
+    "popid": "POP-00769",
+    "name": "Dax Monroe",
+    "before": "",
+    "now": "I paint in public, and my slow, deliberate strokes draw as many watchers as the musicians around me. At the Uptown Street Fair I was one of the fair's unofficial anchors and painted the cobalt mural \"Skyline Memory.\" That night I said: \"Evenings like this make it easy. You paint, and the whole city moves around you like it's keeping rhythm with your hands.\"",
+    "fixed": "Paints in public. Painted the cobalt mural \"Skyline Memory.\"",
+    "removed": [
+      "my slow, deliberate strokes draw as many watchers as the musicians around me",
+      "At the Uptown Street Fair",
+      "I was one of the fair's unofficial anchors",
+      "That night I said: \"Evenings like this make it easy. You paint, and the whole city moves around you like it's keeping rhythm with your hands.\""
+    ],
+    "restored": [],
+    "newText": []
+  }
+]

@@ -158,7 +158,7 @@ function detect(ctx) {
 
     if (stuck.length === 0) continue; // 1.3.0: no stuck initiative behind it -> not this detector's pattern
 
-    const severity = stuck.length > 0 ? 'high' : 'medium';
+    const severity = 'high'; // 1.3.0: a pattern only fires with a stuck initiative behind it
     const cyclesRecurring = tokenCycles.get(primary).size;
     out.push({
       type: 'repeating-event',

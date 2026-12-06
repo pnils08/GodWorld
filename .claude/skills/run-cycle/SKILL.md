@@ -70,7 +70,7 @@ node scripts/runCycle.js step 2.5 {XX} --rebase --why "<what wrote them, builder
 
 Diffs `output/engine_audit_c{XX-1}.json` `snapshots.*` against the live tabs (Neighborhood_Map, Crime_Metrics, Civic_Office_Ledger by key). Initiative_Tracker moves are the civic apply — a world event, counted and never rebased. `--rebase` folds the live values into the snapshot and appends a `snapshotNotes` entry; every cell it lists must be explained by a DEPLOY_HISTORY / ROLLOUT "written to live" line first. C108: 143 cells (engine.241 Civis recalibration). C109: 0.
 
-**Gate:** exit 0; a rebase is committed before the fire.
+**Gate:** exit 0; a rebase is committed before the fire. A fire before this step ran passes it as `fired-before-check` (engineAuditor exit 2, live already at C{XX}); the record says the C{XX−1} close was not checked (builder 2026-12-05).
 
 ### Step 3: Run Cycle
 The builder fires `runWorldCycle()` on the live sheet. The engine runs in Google's cloud — nothing here triggers it, and the builder runs nothing else for this chain. Confirm the fire from the sheet, never from a message: `Neighborhood_Map` max Cycle = {XX}, `Engine_Errors` row count.

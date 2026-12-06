@@ -383,7 +383,8 @@ function ailmentPerception(p) {
     case 'stuck-initiative':
       return (inits.join(', ') || 'an initiative') + ' has sat in the same stage for ' + (p.cyclesInState || 'several') + ' cycles (' + where + ').';
     case 'repeating-event':
-      return where + ': the same strain keeps recurring cycle after cycle and the city still has no program for it.';
+      // governance.64 (agy B2): a repeating-event fires only with a stuck program behind it (detectRepeatingEvents 1.3.0)
+      return where + ': the same strain keeps recurring cycle after cycle while ' + (inits.join(', ') || 'the program meant for it') + ' sits stuck.';
     case 'coverage-gap':
       return where + ': something real happened here and nobody in public life has spoken to it.';
     case 'cascade-failure':

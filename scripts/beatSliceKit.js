@@ -317,6 +317,7 @@ function uncoveredStorylineFacts(registry, cycle, slug, signalRef) {
         text: head + hoods + (e.stage ? ' \u2014 ' + e.stage : '') + '. The paper has filed no article on it since it came onto the storyline record at C' +
           e.coverage.onRecordSince + ' (as of the C' + (c - 1) + ' Saturday close).',
         src: (signalRef || 'desk_signal storylineRegistry') + ' ' + e.id + ' \u00b7 Storyline_Ledger',
+        id: e.id,
       };
     });
 }
@@ -325,12 +326,15 @@ function uncoveredStorylineFacts(registry, cycle, slug, signalRef) {
 function withUncoveredStorylines(slice, seat, signal, signalRef) {
   if (!slice || slice.empty || !storylineRouted(seat.slug)) return slice;
   slice.storylinesVersion = STORYLINES_VERSION;
-  const lines = uncoveredStorylineFacts(signal && signal.storylineRegistry, slice.cycle, seat.slug, signalRef);
-  slice.uncoveredStorylines = lines.map((l) => l.src.split(' ').slice(-3, -2)[0]);
+  // agy 12-06 A1: a signal from another Cycle is not this week's coverage
+  if (!signal || !signal.meta || Number(signal.meta.cycle) !== Number(slice.cycle)) throw new Error('desk signal is C' + (signal && signal.meta && signal.meta.cycle) + ', not C' + slice.cycle);
+  const lines = uncoveredStorylineFacts(signal.storylineRegistry, slice.cycle, seat.slug, signalRef);
+  slice.uncoveredStorylines = lines.map((l) => l.id); // agy A2: the id itself, never parsed back out of src
   if (!lines.length) return slice;
+  if (!slice.prewrite) slice.prewrite = {}; // agy A4
   const at = Array.isArray(slice.seeds) ? slice.seeds.length : 0;
   const facts = (slice.facts || []).slice();
-  facts.splice(at, 0, ...lines);
+  facts.splice(at, 0, ...lines.map(({ text, src }) => ({ text, src })));
   slice.facts = facts;
   slice.prewrite.anchorFacts = facts.map((f) => f.text);
   slice.prewrite.evidence = facts;

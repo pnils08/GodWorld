@@ -61,6 +61,7 @@ function detect(ctx) {
       if (!n) { silent.push(name); continue; }
       const eventCount = thisCycleEventsByNbhd.get(name) || 0;
       const p = priorByName.get(name);
+      if (!p) continue; // agy 12-06 B1: a hood with no prior reading has no baseline — unknown, not silent
       const up = (field) => p != null && num(n[field]) != null && num(p[field]) != null && num(n[field]) > num(p[field]);
       if (eventCount === 0 && !up('Sentiment') && !up('RetailVitality')) {
         silent.push(name);

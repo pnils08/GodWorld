@@ -981,6 +981,18 @@ This pass: 4 closed (pipeline.3, engine.3, infrastructure.1, infrastructure.2) �
 
 This pass: 1 rows — engine.353. (Prior passes are the dated `## S<N> Archive Pass` headers above — no hand-maintained recap.)
 
+## S815 Archive Pass (2026-12-06, engine-sheet) — post-S814 closures sweep
+
+5 `done-pending-archive` rows swept at session-end per the archive-sweep cadence ([[rollout-rules]] §6) (move the closed bulk off Open Work; verbose detail is correct here). Each entry preserves the original ROLLOUT description + close-note verbatim. Cluster: 2 civic.* + 2 engine.* + 1 governance.*.
+
+- **civic.24** [engine-sheet] — Nine-seat table: Tasks 1–9 live; T10 sheet tab closed 12-06 on his word (nothing would read it) **State at archive:** done-pending-archive. Pointer: [[../plans/2026-08-16-city-hall-nine-seat-table]]
+- **engine.27** [engine-sheet] — Card auto-invalidation: Phase A live and healthy; Phase B closed 12-06 on his word (not worth Phase-10 code) **State at archive:** done-pending-archive. Pointer: [[../plans/2026-05-26-engine-27-wd-card-auto-invalidation]]
+- **governance.51** [engine-sheet] — Boot docs: T8 rotation live as the nightly sl-rules mirror; memory index stays whole (ruled 12-06). Closed **State at archive:** done-pending-archive. Pointer: [[../plans/2026-08-29-boot-doc-consolidation]]
+- **engine.331** [engine-sheet] — Sports triggers: P3 ruled 12-05, ~140 signed fan lines a week stays **State at archive:** done-pending-archive. Pointer: [[../plans/2026-11-05-sports-feed-triggers]]
+- **civic.49** [engine-sheet] — City workers answer the seats: closed 12-05, overtaken by pipeline.110; the worker table carried there **State at archive:** done-pending-archive. Pointer: [[../plans/2026-11-14-city-workers-answer-the-seats]]
+
+This pass: 5 rows — civic.24 + engine.27 + governance.51 + engine.331 + civic.49. (Prior passes are the dated `## S<N> Archive Pass` headers above — no hand-maintained recap.)
+
 ## S811 Archive Pass (2026-12-05, research-build) — post-S810 closures sweep
 
 2 `done-pending-archive` rows swept at session-end per the archive-sweep cadence ([[rollout-rules]] §6) (move the closed bulk off Open Work; verbose detail is correct here). Each entry preserves the original ROLLOUT description + close-note verbatim. Cluster: 1 pipeline.* + 1 engine.*.

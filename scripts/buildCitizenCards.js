@@ -668,6 +668,11 @@ async function buildCard(citizen, appearances, refs) {
     // Guard: a row with parents but no ChildrenIds can carry an inherited
     // sibling count (live: POP-00595) — never claim children for a child.
     lifeParts.push(numChildren + (numChildren === 1 ? ' child' : ' children'));
+  } else if (numChildren === 0 && parentIds.length === 0) {
+    // engine.377 (2026-12-05): say the zero. Supermemory supersedes a stored fact only when a new card states a
+    // different one; a card that drops the line left "has 1 child" (Anand Krishnamurthy, stored 08-10) current
+    // after his row went to 0 and his card was rebuilt (12-05 22:13). A row with parents (a child) stays silent.
+    lifeParts.push('no children');
   }
   if (parentIds.length > 0) lifeParts.push('parents: ' + parentIds.join(', '));
   if (lifeParts.length > 0) lines.push('Life: ' + lifeParts.join(' | '));

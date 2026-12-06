@@ -61,7 +61,7 @@ console.log('\nTest 2: recurring issue with active initiative in matching domain
   assert('active matching initiative suppresses (no stuck) → no pattern', !health);
 }
 
-console.log('\nTest 3: recurring issue with no matching policy domain → medium severity');
+console.log('\nTest 3 (1.3.0, governance.64): recurring issue with no initiative behind it → no pattern');
 {
   const ctx = {
     cycle: 93,
@@ -75,10 +75,12 @@ console.log('\nTest 3: recurring issue with no matching policy domain → medium
     },
   };
   const found = detector.detect(ctx);
-  const noise = found.find(f => f.evidence.fields.recurringIssue === 'noise');
-  assert('no-initiative recurrence emitted', !!noise);
-  assert('severity = medium (no matching/stuck initiatives)', noise && noise.severity === 'medium');
-  assert('matchedPolicyDomain = null', noise && noise.evidence.fields.matchedPolicyDomain === null);
+  // builder 2026-11-30: a recurring digest word with no initiative behind it fired as a crisis by definition
+  assert('no stuck initiative → nothing (the header\'s own rule)', found.length === 0, JSON.stringify(found.map(f => f.evidence.fields.recurringIssue)));
+  const flag = detector.detect({ cycle: 111, snapshot: { Riley_Digest: [
+    { Cycle: 109, Issues: '', PatternFlag: 'strain-trend' }, { Cycle: 110, Issues: '', PatternFlag: 'none' }, { Cycle: 111, Issues: '', PatternFlag: 'strain-trend' },
+    { Cycle: 108, Issues: '', PatternFlag: 'strain-trend' }], Initiative_Tracker: [] } });
+  assert('C110-C111 live shape: PatternFlag "strain-trend" with no initiative → nothing', flag.length === 0);
 }
 
 console.log('\nTest 4: only 2-cycle recurrence (below RECUR_WINDOW=3) → no pattern');
@@ -122,7 +124,8 @@ console.log('\nTest 6b: G-RC8 — multi-word error template emits ONE coalesced 
         { Cycle: 92, Issues: errText, PatternFlag: '' },
         { Cycle: 93, Issues: errText, PatternFlag: '' },
       ],
-      Initiative_Tracker: [],
+      // 1.3.0: a pattern needs a stuck initiative behind it; the coalescing under test is unchanged
+      Initiative_Tracker: [{ InitiativeID: 'INIT-I', PolicyDomain: 'infrastructure', ImplementationPhase: 'planning' }],
     },
   };
   const found = require('./detectRepeatingEvents').detect(ctx);
@@ -157,7 +160,10 @@ console.log('\nTest 6c: G-RC8 — disjoint tokens NOT coalesced (different prove
         { Cycle: 92, Issues: 'flooding alert', PatternFlag: 'flood' },
         { Cycle: 93, Issues: 'flooding alert', PatternFlag: 'flood' },
       ],
-      Initiative_Tracker: [],
+      Initiative_Tracker: [
+        { InitiativeID: 'INIT-T', PolicyDomain: 'transit', ImplementationPhase: 'planning' },
+        { InitiativeID: 'INIT-F', PolicyDomain: 'flood', ImplementationPhase: 'stalled' },
+      ],
     },
   };
   const found = require('./detectRepeatingEvents').detect(ctx);
@@ -199,7 +205,7 @@ console.log('\nTest 7: G-EC35 — error-clause strip (crash tokens out, civic st
         { Cycle: 95, Issues: glued, PatternFlag: '' },
         { Cycle: 96, Issues: glued, PatternFlag: '' },
       ],
-      Initiative_Tracker: [],
+      Initiative_Tracker: [{ InitiativeID: 'INIT-C', PolicyDomain: 'civic', ImplementationPhase: 'stalled' }],
     },
   };
   const found = detector.detect(ctx);

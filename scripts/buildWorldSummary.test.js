@@ -938,6 +938,13 @@ console.log('\nTest 11g: storyline registry (engine.270)');
     { StorylineId: 'INIT-005:construction-planning', FirstCycle: '106', Status: 'closed' }] })
     .some(e => e.id === 'INIT-005:construction-planning'));
   assert('stage hoods split on commas', byId('INIT-002:dispatch-live').hoods.length === 3);
+  // engine.270 (builder 2026-12-05): each entry with a ledger row carries the ledger's coverage; no row, no key
+  const cov = helper.buildStorylineRegistry({ initiatives, cycle: 109, ledgerRows: [
+    { StorylineId: 'INIT-002:dispatch-live', FirstCycle: '104', Status: 'open', Articles: '0' },
+    { StorylineId: 'INIT-005:construction-planning', FirstCycle: '106', Status: 'open', Articles: '7' }] });
+  assert('engine.270: coverage from the ledger row', JSON.stringify(cov.find(e => e.id === 'INIT-002:dispatch-live').coverage) === '{"onRecordSince":104,"articles":0}');
+  assert('engine.270: a closed-this-week stage carries its coverage too', cov.find(e => e.id === 'INIT-005:construction-planning').coverage.articles === 7);
+  assert('engine.270: no ledger row -> no coverage key', !('coverage' in cov.find(e => e.id === 'INIT-005:construction-active')));
 
   // The resolver works on the ref string alone — the one field every path carries.
   const R = helper.buildStorylineRegistry({ arcRows, initiatives, cycle: 106 });

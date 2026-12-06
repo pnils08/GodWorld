@@ -104,6 +104,21 @@ t('cycle mismatch → fail', !o.ok);
 o = civ('{"path":"/x.md","record":"/x.json"}', '');
 t('journal claimed but no files → fail', !o.ok);
 
+// governance.59 N2 (builder 2026-12-05 "Allow, recorded"): a fire before Step 2.5 passes it as fired-before-check —
+// the step reads passed, so the chain moves on and the record keeps the outcome
+{
+  const CF = 989;
+  fs.writeFileSync(path.join(TMP, `c${CF}.json`), JSON.stringify({ cycle: CF, steps: {
+    '1': { ok: true, outcome: 'pass', at: 'x' }, '2': { ok: true, outcome: 'pass', at: 'x' },
+    '2.5': { ok: true, outcome: 'fired-before-check', detail: 'C989 fired before this check ran', at: 'x' } } }));
+  const st = rc.loadState(CF);
+  t('N2: fired-before-check does not block Step 3', rc.blocker(st, '3') === null);
+  t('N2: the chain moves on to Step 3', rc.nextStep(st) === '3');
+  t('N2: the outcome stays on the record', st.steps['2.5'].outcome === 'fired-before-check');
+  const step = rc.STEPS.find(s => s.id === '2.5');
+  t('N2: the step names the late arm in its code', /fired-before-check/.test(step.run.toString()));
+}
+
 fs.rmSync(TMP, { recursive: true, force: true });
 console.log(`runCycle.test: ${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

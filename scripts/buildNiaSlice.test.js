@@ -104,7 +104,10 @@ console.log('pipeline.95: the night as flown in her assignment');
   check('daily: the angle names the night, not the feed numbers or the magnitude', rec.handle.angle.startsWith('UNDOCKED episode: Marcus Walker, Monday night, open escrow position.') &&
     !/magnitude|Credits 40|systems/i.test(rec.handle.angle) && rec.handle.angle.length <= 500, rec.handle.angle);
   check('daily: the label is the night', rec.label === 'UNDOCKED: Marcus Walker, Monday night');
+  check('pipeline.127 daily: the night\'s own log rides as record right after the night fact', /^Marcus Walker's own log, Monday night \(the record of the night as they logged it; paint the scene from it, quote Marcus Walker only from the interview\): Quiet night, sold the iron\.$/.test(rec.handle.facts[1]), rec.handle.facts[1]);
+  check('pipeline.127 daily: every fact fits the packet\'s 500-char cut', rec.handle.facts.every(f => f.length <= 500), JSON.stringify(rec.handle.facts.map(f => f.length)));
   const feedOnly = NW.laneEntryFor(ev, { name: 'Marcus Walker' }, null, 999, null);
+  check('pipeline.127 daily: no night on disk -> no log fact', !feedOnly.handle.facts.some(f => /own log/.test(f)));
   check('daily: no night on disk -> the feed fields, said', feedOnly.nightSource === 'feed' && /Credits 40, systems Sol, combat 0, mishaps 0, magnitude 3\/5, open escrow position\./.test(feedOnly.handle.angle));
 }
 check('weekly slice not empty when feed has events', weekly.empty === false, JSON.stringify(weekly));

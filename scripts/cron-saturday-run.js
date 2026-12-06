@@ -1081,7 +1081,12 @@ async function orChat(model, system, user, maxTokens) {
 // exact pass-through. NARRATOR_PROVIDER=anthropic reverts to the direct key.
 // A bare slug passed via --narrator-model is normalised to the OpenRouter form
 // so the old flag value keeps working.
-const NARRATOR_PROVIDER = process.env.NARRATOR_PROVIDER || 'openrouter';
+// infrastructure.21 credit move (builder 2026-12-05: "Move both, after this Sat"): the Pulse — look-ups and the
+// write — bills the builder's Anthropic credit directly. Her own key (MAGS_ANTHROPIC_API_KEY, the builder's to
+// make) keeps her usage apart in the Console; until it exists the shared ANTHROPIC_API_KEY carries it.
+// NARRATOR_PROVIDER=openrouter reverts.
+const NARRATOR_PROVIDER = process.env.NARRATOR_PROVIDER || 'anthropic';
+const magsAnthropicKey = () => process.env.MAGS_ANTHROPIC_API_KEY || process.env.ANTHROPIC_API_KEY || '';
 function anthropicSlug(model) {
   if (NARRATOR_PROVIDER === 'anthropic') return String(model).replace(/^anthropic\//, '').replace(/(\d)\.(\d)/, '$1-$2');
   return String(model).includes('/') ? model : 'anthropic/' + String(model).replace(/-(\d)-(\d)$/, '-$1.$2');
@@ -1090,8 +1095,8 @@ const NOT_A_PULSE = new Set(['refusal', 'pause_turn', 'tool_use']);
 function narratorClient() {
   const Anthropic = require('@anthropic-ai/sdk');
   if (NARRATOR_PROVIDER === 'anthropic') {
-    if (!process.env.ANTHROPIC_API_KEY) throw new Error('ANTHROPIC_API_KEY missing');
-    return new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
+    if (!magsAnthropicKey()) throw new Error('MAGS_ANTHROPIC_API_KEY / ANTHROPIC_API_KEY missing');
+    return new Anthropic({ apiKey: magsAnthropicKey() });
   }
   if (!process.env.OPENROUTER_API_KEY) throw new Error('OPENROUTER_API_KEY missing');
   return require('../lib/orKey').tagClient(new Anthropic({ apiKey: require('../lib/orKey').keyFor('W8'), baseURL: 'https://openrouter.ai/api' }), 'W8');

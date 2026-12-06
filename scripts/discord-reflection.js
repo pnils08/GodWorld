@@ -233,7 +233,10 @@ var SEARCH_TOOL = {
 // infrastructure.7 (2026-08-20): OpenRouter's Anthropic-compatible /v1/messages
 // endpoint. Same Sonnet, same tool loop — the SDK appends /v1/messages to
 // baseURL, so it points at /api. REFLECTION_PROVIDER=anthropic reverts.
-var REFLECTION_PROVIDER = process.env.REFLECTION_PROVIDER || 'openrouter';
+// infrastructure.21 credit move (builder 2026-12-05: "Move both, after this Sat"): her reflections bill the
+// builder's Anthropic credit directly, on her own key when it exists. REFLECTION_PROVIDER=openrouter reverts.
+var REFLECTION_PROVIDER = process.env.REFLECTION_PROVIDER || 'anthropic';
+function magsAnthropicKey() { return process.env.MAGS_ANTHROPIC_API_KEY || process.env.ANTHROPIC_API_KEY || ''; }
 var REFLECTION_MODEL = REFLECTION_PROVIDER === 'anthropic'
   ? 'claude-sonnet-5-5'
   : 'anthropic/claude-sonnet-5.5'; // builder 2026-10-12: newer + cheaper ($3/$15 -> $2/$10)
@@ -241,8 +244,8 @@ var REFLECTION_MODEL = REFLECTION_PROVIDER === 'anthropic'
 async function callClaude(systemPrompt, userPrompt) {
   var claude;
   if (REFLECTION_PROVIDER === 'anthropic') {
-    if (!process.env.ANTHROPIC_API_KEY) throw new Error('ANTHROPIC_API_KEY not set');
-    claude = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
+    if (!magsAnthropicKey()) throw new Error('MAGS_ANTHROPIC_API_KEY / ANTHROPIC_API_KEY not set');
+    claude = new Anthropic({ apiKey: magsAnthropicKey() });
   } else {
     if (!process.env.OPENROUTER_API_KEY) throw new Error('OPENROUTER_API_KEY not set');
     claude = require('../lib/orKey').tagClient(new Anthropic({ apiKey: require('../lib/orKey').keyFor('W8'), baseURL: 'https://openrouter.ai/api' }), 'W8');

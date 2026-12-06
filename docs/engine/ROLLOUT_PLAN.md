@@ -24,7 +24,6 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | pipeline.73 | Tamsin + Ines unattended writes: read done (Ines 10-31 Sonnet 2/4, not printed). Left: plan tasks 2–3, his: citizens' slices, minted journalists | needs-info | research-build | docs/plans/2026-10-11-media-extension.md |
 | governance.59 | Run-cycle step gate (builder 11-09): C116 and C117 closed through the runner, every step recorded. Left: his trust on the codex hook | needs-info | engine-sheet | [[../plans/2026-11-09-run-cycle-step-gate]] |
 | engine.286 | Life-event dice LIVE (forced sale, own-record wake, scoreboard). His call open since 10-28: which game does the citizen's wake become a turn in (N31)? | needs-info | research-build | [[../plans/2026-10-08-engine-286-game-of-life-events]] |
-| engine.270 | Storylines keyed to engine events: C118 attach 28; three open storylines never covered. His call: does a reporter chase one (Task 7 step 2) | needs-info | engine-sheet | [[../plans/2026-09-28-storylines-keyed-to-engine-events]] §Changelog |
 
 ## 2. Waiting on a fire — dated or organic (live-observing, blocked)
 
@@ -41,7 +40,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | engine.254 | C119: Phase10-CareJusticeCensus timing, point 2 of 2 (1,243 ms at C110); Task 9 review with it | live-observing | engine-sheet | [[../plans/2026-09-21-care-and-justice-system]] §Task 10 handoff |
 | engine.271 | C120: first property-tax day. Fines, court and tickets proven at C110 | live-observing | engine-sheet | [[../plans/2026-09-21-care-and-justice-system]] §engine.271 read-before and design |
 | engine.272 | ~C139: first citizen worn down far enough to reach the conduct-crime gate. Wear proven at C110 (35 of 35) | live-observing | engine-sheet | [[../plans/2026-09-21-care-and-justice-system]] §engine.272 cut |
-| infrastructure.10 | Sun 2026-11-01: Supermemory v5 migration session, not before (builder 2026-10-07). Vendor cutoff ~2027-01-06 | blocked | engine-sheet | [[../plans/2026-10-06-supermemory-v5-migration]] |
+| infrastructure.10 | Supermemory v5 migration: starts Mon 2026-12-07 (builder 12-05), recount the callers first. Vendor cutoff ~2027-01-06; v3/v4 answer, marked deprecated | blocked | engine-sheet | [[../plans/2026-10-06-supermemory-v5-migration]] |
 | engine.273 | Holidays LIVE; first Second Dawn C131. Open Court Week LIVE PROD `ae9278aa` (position 6, citywide, First Friday week; first live C162; unit-proven). Meaning sentences approved as working lines (desk carrier = pipeline.86); running-on-its-own week held until it happens | live-observing | engine-sheet | [[../plans/2026-09-29-sim-holiday-calendar]] §Builder's words (2026-10-07) |
 | engine.11 | Organic: the first real Tier-1 chaos-car hit runs the civic cascade on live (T5.3). Synthetic shape proven | live-observing | engine-sheet | [[../plans/2026-05-07-chaos-cars-engine]] |
 | engine.108 | Organic: the first generic citizen reaching EmergenceCount 3 gets promoted (max is 2) | live-observing | engine-sheet | [[../plans/2026-08-16-new-life-intake]] §2-3.1 |
@@ -100,7 +99,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | pipeline.89 | Every journalist picks (builder 10-25: "All journalists should pick, they are AI"): every wake package gets the live tools the 3 tool seats have, the slice is a tip sheet not the assignment, Rhea is off every path; Ines first, same cut on all 28. First run 2026-10-28 | in-progress | research-build | [[../plans/2026-10-11-media-extension]] §pipeline.89 |
 | engine.350 | Lines move a dial by what they say: Task 15 LIVE (stage 63). Task 16 (faith like school) unbuilt, held by the builder | in-progress | research-build | [[../plans/2026-11-16-every-saved-word-reaches-the-dials]] |
 | pipeline.114 | Flagged piece back to its writer: built, reverted 11-20 before live — the gate calls a real page quote fabricated. Next: the gate reads the citizen's page | in-progress | research-build | [[../plans/2026-11-20-flagged-piece-back-to-its-writer]] |
-| pipeline.129 | UNDOCKED two-a-night fixes (builder 12-05): August fallback, stale returning brief, standings vs engine leader first; then handoff, mid-run fire | in-progress | engine-sheet | [[../plans/2026-12-05-undocked-two-a-night-fixes]] |
+| pipeline.129 | UNDOCKED two-a-night fixes (builder 12-05): first live flight 12-05 read clean. Next: Sun 12-06 night, the first two-a-night (Acceptance 2) | in-progress | engine-sheet | [[../plans/2026-12-05-undocked-two-a-night-fixes]] |
 
 ## 4. Queue — ruled, not started (ready)
 
@@ -110,6 +109,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | pipeline.131 | Reporters get what the sheets hold (builder 12-05): ten slice seams, then the citizen's wake names their workplace. After the credit move | ready | research-build | `output/research-build/2026-12-05-grok-scene/fix-map.md` |
 | engine.374 | Weather by neighborhood (builder 12-05): each zone its own sky and range; the climate ranges are his numbers. Plan at pickup | ready | research-build | `docs/for-claude-review/2026-12-04-grok-weather-desk-climate.md` |
 | engine.375 | A business's week is kept (builder 12-05): why it grew or shrank and its spot card, computed in applyBusinessDynamics and dropped. Plan at pickup | ready | research-build | `output/research-build/2026-12-05-grok-scene/fix-map.md` §4 |
+| engine.270 | Storylines keyed to engine events: an open storyline no story has covered goes in that beat's slice (builder 12-05). Plan at pickup | ready | engine-sheet | [[../plans/2026-09-28-storylines-keyed-to-engine-events]] §Changelog |
 | engine.376 | Crime and hospital detail kept (builder 12-05): cleared-case count behind the clearance rate; why every hospital intake draws illness. Plan at pickup | ready | research-build | `output/research-build/2026-12-05-grok-scene/fix-map.md` §7 |
 | pipeline.127 | Nia covers UNDOCKED whole: the pilot's log as record (builder 12-04). Digest read done 12-05. Next: Tasks 2–3; his volume call (Task 4) | ready | engine-sheet | [[../plans/2026-12-04-nia-covers-undocked-whole]] |
 | pipeline.126 | Stat seats get the morning research step: Selena, Marbury, Tanya, Simon get seat files (builder 12-04). Plan not written | ready | research-build | [[../plans/2026-12-03-model-map]] |

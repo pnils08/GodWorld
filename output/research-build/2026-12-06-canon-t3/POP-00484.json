@@ -1,0 +1,23 @@
+{
+ "popid": "POP-00484",
+ "name": "Tim Allenson",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Yoga Studio Owner",
+  "Neighborhood": "Temescal",
+  "OrginCity": "",
+  "BirthYear": "1964",
+  "ageAt2042": 78,
+  "Gender": "male",
+  "MaritalStatus": "divorced",
+  "spouseName": null,
+  "NumChildren": "4",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "SELF_EMPLOYED",
+  "CareerStage": "retired",
+  "CitizenBio": null
+ },
+ "canon": []
+}

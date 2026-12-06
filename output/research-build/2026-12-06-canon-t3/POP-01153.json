@@ -1,0 +1,23 @@
+{
+ "popid": "POP-01153",
+ "name": "Omar Haddad",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Fire Captain",
+  "Neighborhood": "West Oakland",
+  "OrginCity": "",
+  "BirthYear": "2000",
+  "ageAt2042": 42,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "spouseName": null,
+  "NumChildren": "3",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Oakland Fire Department",
+  "CareerStage": "mid-career",
+  "CitizenBio": "Captain of the West Oakland engine company; his crew eats together every shift and he reads that as the real safety record."
+ },
+ "canon": []
+}

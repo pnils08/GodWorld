@@ -1,0 +1,48 @@
+{
+ "popid": "POP-00801",
+ "name": "Maurice Franklin",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Drone Fleet Coordinator",
+  "Neighborhood": "Rockridge",
+  "OrginCity": "Oakland",
+  "BirthYear": "1978",
+  "ageAt2042": 64,
+  "Gender": "male",
+  "MaritalStatus": "single",
+  "spouseName": null,
+  "NumChildren": "0",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Civis Systems",
+  "CareerStage": "mid-career",
+  "CitizenBio": null
+ },
+ "canon": [
+  {
+   "cycle": null,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 91 (Part 1)",
+   "text": "Maurice Franklin is a 63-year-old retired transit supervisor from Rockridge and an Oakland A's fan."
+  },
+  {
+   "cycle": "115",
+   "source": "saturday-sweep",
+   "title": "culture_c115_tamsin-pruitt_packet-v2_anthropic-claude-sonnet-5-5-0023",
+   "text": "Maurice Franklin, born 1978, works as a drone fleet coordinator and has rented a place in Rockridge in cycle 115."
+  },
+  {
+   "cycle": "115",
+   "source": "saturday-sweep",
+   "title": "culture_c115_tamsin-pruitt_packet-v2_anthropic-claude-sonnet-5-5-0023",
+   "text": "Letters in C91 carried a Maurice Franklin of Rockridge as a retired transit supervisor writing about the A's streak."
+  },
+  {
+   "cycle": null,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 91 (Part 1)",
+   "text": "| Maurice Franklin | — | Rockridge | Retired transit supervisor | Letters | NEW — needs ledger entry | New citizens introduced: 7 (Varek, Aguilar, Peterson, Turner, Brown, Harris, Franklin) Arcs closed: 1 (Darius Clark — Stabilization Fund) ------------------------------------------------------------ STORYLINES UPDATED ------------------------------------------------------------"
+  }
+ ]
+}

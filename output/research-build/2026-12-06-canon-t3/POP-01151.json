@@ -1,0 +1,23 @@
+{
+ "popid": "POP-01151",
+ "name": "Luis Ferreira-Nash",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Deputy Fire Chief",
+  "Neighborhood": "Glenview",
+  "OrginCity": "",
+  "BirthYear": "1992",
+  "ageAt2042": 50,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "spouseName": null,
+  "NumChildren": "1",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Oakland Fire Department",
+  "CareerStage": "senior",
+  "CitizenBio": "Deputy Chief of Operations; came up through the Fruitvale engine company and still smells smoke before the alarm does."
+ },
+ "canon": []
+}

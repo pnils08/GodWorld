@@ -1,0 +1,23 @@
+{
+ "popid": "POP-00588",
+ "name": "Darren Briggs",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "City Building Inspector",
+  "Neighborhood": "Fruitvale",
+  "OrginCity": "",
+  "BirthYear": "2001",
+  "ageAt2042": 41,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "spouseName": null,
+  "NumChildren": "4",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "City of Oakland",
+  "CareerStage": "mid-career",
+  "CitizenBio": null
+ },
+ "canon": []
+}

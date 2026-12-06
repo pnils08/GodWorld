@@ -1,0 +1,36 @@
+{
+ "popid": "POP-01092",
+ "name": "Desmond Achebe",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Managing Partner, Coastline Construction",
+  "Neighborhood": "West Oakland",
+  "OrginCity": "",
+  "BirthYear": "1984",
+  "ageAt2042": 58,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "spouseName": null,
+  "NumChildren": "2",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Coastline Construction",
+  "CareerStage": "senior",
+  "CitizenBio": "Runs the Oakland office of the largest contractor in the city. Came up through site management on the first West Oakland campuses and has had a hand in most of the skyline since."
+ },
+ "canon": [
+  {
+   "cycle": "114",
+   "source": "saturday-sweep",
+   "title": "business_c114_business-desk_packet-v2_anthropic-claude-opus-5-5",
+   "text": "Desmond Achebe is the managing partner of Coastline Construction."
+  },
+  {
+   "cycle": "109",
+   "source": "saturday-sweep",
+   "title": "business_c109_business-desk_packet-v2_openai-gpt-5-6-luna",
+   "text": "Coastline Construction’s managing partner is Desmond Achebe."
+  }
+ ]
+}

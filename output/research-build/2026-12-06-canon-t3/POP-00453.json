@@ -1,0 +1,23 @@
+{
+ "popid": "POP-00453",
+ "name": "Thomas Farrot",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Autonomous Systems Engineer",
+  "Neighborhood": "Lake Merritt",
+  "OrginCity": "",
+  "BirthYear": "1993",
+  "ageAt2042": 49,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "spouseName": null,
+  "NumChildren": "3",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "UNTRACKED",
+  "CareerStage": "senior",
+  "CitizenBio": null
+ },
+ "canon": []
+}

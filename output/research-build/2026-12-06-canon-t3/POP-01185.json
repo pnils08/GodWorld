@@ -1,0 +1,23 @@
+{
+ "popid": "POP-01185",
+ "name": "Lourdes Quiroga",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "School Principal",
+  "Neighborhood": "Fruitvale",
+  "OrginCity": "",
+  "BirthYear": "1996",
+  "ageAt2042": 46,
+  "Gender": "female",
+  "MaritalStatus": "divorced",
+  "spouseName": null,
+  "NumChildren": "1",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Oakland City Schools",
+  "CareerStage": "senior",
+  "CitizenBio": "Principal of a Fruitvale elementary school; greets every family at the gate in Spanish and English."
+ },
+ "canon": []
+}

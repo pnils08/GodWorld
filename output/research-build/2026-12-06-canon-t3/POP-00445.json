@@ -1,0 +1,23 @@
+{
+ "popid": "POP-00445",
+ "name": "Sam Fazio",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Digital Twin Architect",
+  "Neighborhood": "Lake Merritt",
+  "OrginCity": "",
+  "BirthYear": "1986",
+  "ageAt2042": 56,
+  "Gender": "female",
+  "MaritalStatus": "married",
+  "spouseName": null,
+  "NumChildren": "2",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Civis Systems",
+  "CareerStage": "senior",
+  "CitizenBio": null
+ },
+ "canon": []
+}

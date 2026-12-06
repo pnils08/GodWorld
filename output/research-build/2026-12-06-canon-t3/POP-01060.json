@@ -1,0 +1,23 @@
+{
+ "popid": "POP-01060",
+ "name": "Yvonne Hayes",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "community leader",
+  "Neighborhood": "West Oakland",
+  "OrginCity": "",
+  "BirthYear": "2013",
+  "ageAt2042": 29,
+  "Gender": "",
+  "MaritalStatus": "single",
+  "spouseName": null,
+  "NumChildren": "0",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "West Oakland Community Center",
+  "CareerStage": "entry-level",
+  "CitizenBio": null
+ },
+ "canon": []
+}

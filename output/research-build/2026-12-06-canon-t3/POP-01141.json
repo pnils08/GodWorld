@@ -1,0 +1,30 @@
+{
+ "popid": "POP-01141",
+ "name": "Dolores Nwachukwu",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Police Captain",
+  "Neighborhood": "West Oakland",
+  "OrginCity": "",
+  "BirthYear": "1994",
+  "ageAt2042": 48,
+  "Gender": "female",
+  "MaritalStatus": "single",
+  "spouseName": null,
+  "NumChildren": "0",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Oakland Police Department",
+  "CareerStage": "senior",
+  "CitizenBio": "Twenty-two years on the force, runs patrol out of the West Oakland station and still walks a beat on First Fridays."
+ },
+ "canon": [
+  {
+   "cycle": "118",
+   "source": "saturday-sweep",
+   "title": "civic_c118_rachel-torres_packet-v2_anthropic-claude-sonnet-5-5",
+   "text": "Police Captain Dolores Nwachukwu, 48, has 22 years on the job."
+  }
+ ]
+}

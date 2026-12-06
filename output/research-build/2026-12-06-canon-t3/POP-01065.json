@@ -1,0 +1,23 @@
+{
+ "popid": "POP-01065",
+ "name": "GameGirl Gia",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "streamer",
+  "Neighborhood": "Jack London",
+  "OrginCity": "",
+  "BirthYear": "1993",
+  "ageAt2042": 49,
+  "Gender": "",
+  "MaritalStatus": "single",
+  "spouseName": null,
+  "NumChildren": "0",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Blue Lantern Bar",
+  "CareerStage": "entry-level",
+  "CitizenBio": null
+ },
+ "canon": []
+}

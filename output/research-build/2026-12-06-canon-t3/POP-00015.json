@@ -1,0 +1,23 @@
+{
+ "popid": "POP-00015",
+ "name": "DeShawn Hartley",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Photographer",
+  "Neighborhood": "Jack London",
+  "OrginCity": "Oakland",
+  "BirthYear": "2010",
+  "ageAt2042": 32,
+  "Gender": "male",
+  "MaritalStatus": "single",
+  "spouseName": null,
+  "NumChildren": "0",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Bay Tribune",
+  "CareerStage": "early-career",
+  "CitizenBio": null
+ },
+ "canon": []
+}

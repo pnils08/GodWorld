@@ -1,0 +1,48 @@
+{
+ "popid": "POP-01067",
+ "name": "Sienna Vale",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "influencer",
+  "Neighborhood": "Laurel",
+  "OrginCity": "",
+  "BirthYear": "1989",
+  "ageAt2042": 53,
+  "Gender": "",
+  "MaritalStatus": "single",
+  "spouseName": null,
+  "NumChildren": "0",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Pacific Standard Architecture",
+  "CareerStage": "entry-level",
+  "CitizenBio": null
+ },
+ "canon": [
+  {
+   "cycle": 86,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Supplemental 86 (Part 2)",
+   "text": "Sienna Vale is a 28-year-old influencer from Laurel with 40,000 followers."
+  },
+  {
+   "cycle": 86,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 86 (Part 1)",
+   "text": "-- Sienna Vale's first canon appearance: 28, Laurel, influencer, 40K followers, food/neighborhoods/nightlife content -- Dr."
+  },
+  {
+   "cycle": 86,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 86 (Part 1)",
+   "text": "-- Midnight Bistro established as post-shift destination for healthcare workers and service industry — fills suddenly around midnight, jazz on the speaker, chalkboard menu -- Jack London Square Markets Saturday morning routine: stone fruit, tamales, dumplings, smoked fish, hot sauce, sourdough, coffee, griddle cart -- Ray Muñoz: 54, Jack London, longshoreman at Port of Oakland, veteran Saturday market regular -- Baylight construction crews established as regular customer base at Jack London rest"
+  },
+  {
+   "cycle": 86,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 86 (Part 1)",
+   "text": "At the bar, I found Sienna Vale, 28, an influencer from Laurel, sitting with a cocktail and a small plate of something I couldn't identify from my angle."
+  }
+ ]
+}

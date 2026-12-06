@@ -1,0 +1,42 @@
+{
+ "popid": "POP-00043",
+ "name": "Janae Rivers",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "City Council District 5",
+  "Neighborhood": "Piedmont Ave",
+  "OrginCity": "Oakland",
+  "BirthYear": "1985",
+  "ageAt2042": 57,
+  "Gender": "female",
+  "MaritalStatus": "married",
+  "spouseName": null,
+  "NumChildren": "2",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "City of Oakland",
+  "CareerStage": "senior",
+  "CitizenBio": null
+ },
+ "canon": [
+  {
+   "cycle": null,
+   "source": null,
+   "title": "",
+   "text": "[TYPE: edition | C100] Janae Rivers (City Council, D5, OPP; strain working group partner) appeared in Edition 100 in 1 section(s): Edition."
+  },
+  {
+   "cycle": null,
+   "source": "drive-archive",
+   "title": "mara_directive_c99",
+   "text": "## Janae Rivers — OPP Spokesperson, D5 - **Silence consequence:** The most unanimous vote this council has taken becomes what every prior local-hire program became: a ribbon-cutting with good language and a construction crew from out of zip code."
+  },
+  {
+   "cycle": null,
+   "source": null,
+   "title": "",
+   "text": "[TYPE: edition | C100] Edition 100 returning citizen: Janae Rivers (POP-00043) — City Council, D5, OPP; strain working group partner (Q1)"
+  }
+ ]
+}

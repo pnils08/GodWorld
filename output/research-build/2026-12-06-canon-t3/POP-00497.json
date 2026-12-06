@@ -1,0 +1,23 @@
+{
+ "popid": "POP-00497",
+ "name": "Abraham Wright",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Tea House Owner",
+  "Neighborhood": "Chinatown",
+  "OrginCity": "",
+  "BirthYear": "1987",
+  "ageAt2042": 55,
+  "Gender": "male",
+  "MaritalStatus": "divorced",
+  "spouseName": null,
+  "NumChildren": "3",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "SELF_EMPLOYED",
+  "CareerStage": "senior",
+  "CitizenBio": null
+ },
+ "canon": []
+}

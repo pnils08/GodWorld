@@ -1,0 +1,23 @@
+{
+ "popid": "POP-00521",
+ "name": "Jude Hess",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Electrician",
+  "Neighborhood": "West Oakland",
+  "OrginCity": "",
+  "BirthYear": "1999",
+  "ageAt2042": 43,
+  "Gender": "male",
+  "MaritalStatus": "single",
+  "spouseName": null,
+  "NumChildren": "0",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Northgate Construction",
+  "CareerStage": "mid-career",
+  "CitizenBio": null
+ },
+ "canon": []
+}

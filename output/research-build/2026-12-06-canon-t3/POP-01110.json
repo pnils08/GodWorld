@@ -1,0 +1,60 @@
+{
+ "popid": "POP-01110",
+ "name": "Amara Osei",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Founder, Portside Bio",
+  "Neighborhood": "West Oakland",
+  "OrginCity": "",
+  "BirthYear": "1990",
+  "ageAt2042": 52,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "spouseName": null,
+  "NumChildren": "3",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Portside Bio",
+  "CareerStage": "senior",
+  "CitizenBio": null
+ },
+ "canon": [
+  {
+   "cycle": 100,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 100 (Full)",
+   "text": "Amara Osei is the owner of Twilight Teahouse."
+  },
+  {
+   "cycle": 84,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Supplemental 84 (Part 2)",
+   "text": "Amara Osei founded Portside Bio."
+  },
+  {
+   "cycle": "113",
+   "source": "saturday-sweep",
+   "title": "culture_c113_tamsin-pruitt_packet-v2_anthropic-claude-sonnet-5-5-2320",
+   "text": "Amara Osei moved from Jack London to West Oakland in Cycle 113."
+  },
+  {
+   "cycle": "113",
+   "source": "saturday-sweep",
+   "title": "culture_c113_tamsin-pruitt_packet-v2_anthropic-claude-sonnet-5-5-2320",
+   "text": "\"The Weight of One,\" and \"The First Win Has Made the Room Louder, Not Certain.\" **Amara Osei** moved from Jack London to West Oakland this cycle."
+  },
+  {
+   "cycle": 84,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Supplemental 84 (Part 1)",
+   "text": "Amara Osei, comprises fourteen employees; the biotech firm develops biological filtration systems for high-density coastal developments and is located in the Brooklyn Basin waterfront."
+  },
+  {
+   "cycle": 100,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 100 (Full)",
+   "text": "The owner, Amara Osei, has run the Teahouse since 2019."
+  }
+ ]
+}

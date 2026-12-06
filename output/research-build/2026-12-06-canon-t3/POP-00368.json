@@ -1,0 +1,23 @@
+{
+ "popid": "POP-00368",
+ "name": "Dom Will",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Machine Learning Engineer (Oakmesh Systems)",
+  "Neighborhood": "West Oakland",
+  "OrginCity": "",
+  "BirthYear": "1991",
+  "ageAt2042": 51,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "spouseName": null,
+  "NumChildren": "4",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Oakmesh Systems",
+  "CareerStage": "senior",
+  "CitizenBio": null
+ },
+ "canon": []
+}

@@ -1,0 +1,54 @@
+{
+ "popid": "POP-01049",
+ "name": "Sarah Huang",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Healthcare Director, Atlas Bay Architects",
+  "Neighborhood": "Grand Lake",
+  "OrginCity": "Oakland",
+  "BirthYear": "1996",
+  "ageAt2042": 46,
+  "Gender": "female",
+  "MaritalStatus": "single",
+  "spouseName": null,
+  "NumChildren": "",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Atlas Bay Architects",
+  "CareerStage": "entry-level",
+  "CitizenBio": "Healthcare director at Atlas Bay Architects. Entered canon via C93-C95 Cycle Pulse coverage on seismic engineering standards."
+ },
+ "canon": [
+  {
+   "cycle": null,
+   "source": null,
+   "title": "",
+   "text": "[TYPE: edition | C93] Edition 93 returning citizen: Sarah Huang — healthcare director, OSHPD-3 seismic team lead"
+  },
+  {
+   "cycle": 95,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 95 (Part 2)",
+   "text": "Atlas Bay Architects is an Oakland architecture firm; Sarah Huang is its healthcare director."
+  },
+  {
+   "cycle": null,
+   "source": null,
+   "title": "",
+   "text": "[TYPE: edition | C95] Edition 95 returning citizen: Sarah Huang — citizen, healthcare director at Atlas Bay Architects, Oakland, POP-pending"
+  },
+  {
+   "cycle": null,
+   "source": null,
+   "title": "",
+   "text": "[TYPE: edition | C95] Edition 95 returning citizen: Atlas Bay Architects — BIZ-pending, architecture firm, Oakland, healthcare director Sarah Huang"
+  },
+  {
+   "cycle": 93,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 93 (Part 1)",
+   "text": "Sarah Huang, Atlas Bay's healthcare director and the on-site lead for this project, runs the firm's OSHPD-3 seismic team."
+  }
+ ]
+}

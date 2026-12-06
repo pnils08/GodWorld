@@ -1,0 +1,42 @@
+{
+ "popid": "POP-00164",
+ "name": "Celeste Tran",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Journalist, Social Trends",
+  "Neighborhood": "West Oakland",
+  "OrginCity": "Oakland",
+  "BirthYear": "2009",
+  "ageAt2042": 33,
+  "Gender": "female",
+  "MaritalStatus": "married",
+  "spouseName": null,
+  "NumChildren": "2",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Bay Tribune",
+  "CareerStage": "early-career",
+  "CitizenBio": null
+ },
+ "canon": [
+  {
+   "cycle": null,
+   "source": "drive-canon",
+   "title": "Name: Celeste Tran",
+   "text": "Name: Celeste Tran Role: Social Feed & Trend Reporter Background: Former social media analyst; tracks hashtags, viral moments, and fanbase temperature."
+  },
+  {
+   "cycle": null,
+   "source": "drive-canon",
+   "title": "Bay_Tribune_Oakland_Media_Cannon_Text_Mirror_Full_2026-01-07.txt (Part 3)",
+   "text": "Names Index: None ────────────────────────────── Name: Celeste Tran ────────────────────────────── Name: Celeste Tran Role: Social Feed & Trend Reporter Background: Former social media analyst; tracks hashtags, viral moments, and fanbase temperature."
+  },
+  {
+   "cycle": 84,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Supplemental 84 (Part 2)",
+   "text": "|Reporter|StoryType|SignalSource|Headline|ArticleText|CulturalMentions| |--------|---------|-----------|--------|-----------|----------------| |Celeste Tran|feature|civic-initiative|The Oakland Stack|Maps Oakland's nine-company tech ecosystem across six neighborhoods — four national anchors (Anthropic, DigitalOcean, Discord, Moltbook) and five Oakland-native firms (Ridgeline Ventures, Gridiron Analytics, Oakmesh Systems, Portside Bio, Tenth Street Digital) — tracing how civic mega-projects creat"
+  }
+ ]
+}

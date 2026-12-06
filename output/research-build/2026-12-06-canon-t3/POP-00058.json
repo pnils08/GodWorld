@@ -1,0 +1,36 @@
+{
+ "popid": "POP-00058",
+ "name": "Sidney Tumolo",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Second Baseman, Oakland A's",
+  "Neighborhood": "West Oakland",
+  "OrginCity": "Germany",
+  "BirthYear": "2016",
+  "ageAt2042": 26,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "spouseName": null,
+  "NumChildren": "0",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Oakland Athletics",
+  "CareerStage": "early-career",
+  "CitizenBio": null
+ },
+ "canon": [
+  {
+   "cycle": null,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 86 (Part 2)",
+   "text": "Sidney Tumolo is a prospect for the Oakland A's, hitting .261 with two home runs."
+  },
+  {
+   "cycle": 86,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 86 (Part 2)",
+   "text": "Sidney Tumolo, the second baseman, is hitting .261 with two home runs and six hits through his preseason appearances, solid numbers that don't fully convey the crispness of his footwork at second base or the way he's handled left-handed pitching."
+  }
+ ]
+}

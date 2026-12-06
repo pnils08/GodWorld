@@ -1,0 +1,23 @@
+{
+ "popid": "POP-00485",
+ "name": "Jillian Tort",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "City Permit Coordinator",
+  "Neighborhood": "Downtown",
+  "OrginCity": "",
+  "BirthYear": "1998",
+  "ageAt2042": 44,
+  "Gender": "female",
+  "MaritalStatus": "married",
+  "spouseName": null,
+  "NumChildren": "2",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "City of Oakland",
+  "CareerStage": "mid-career",
+  "CitizenBio": null
+ },
+ "canon": []
+}

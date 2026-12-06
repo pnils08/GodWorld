@@ -1,0 +1,23 @@
+{
+ "popid": "POP-00520",
+ "name": "Derwin Train",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Grocery Store Owner",
+  "Neighborhood": "Chinatown",
+  "OrginCity": "",
+  "BirthYear": "1993",
+  "ageAt2042": 49,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "spouseName": null,
+  "NumChildren": "2",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "SELF_EMPLOYED",
+  "CareerStage": "senior",
+  "CitizenBio": null
+ },
+ "canon": []
+}

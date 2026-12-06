@@ -1,0 +1,23 @@
+{
+ "popid": "POP-00225",
+ "name": "Andre Turner",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Line cook",
+  "Neighborhood": "Downtown",
+  "OrginCity": "",
+  "BirthYear": "1986",
+  "ageAt2042": 56,
+  "Gender": "male",
+  "MaritalStatus": "divorced",
+  "spouseName": null,
+  "NumChildren": "1",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Miso Metro",
+  "CareerStage": "senior",
+  "CitizenBio": null
+ },
+ "canon": []
+}

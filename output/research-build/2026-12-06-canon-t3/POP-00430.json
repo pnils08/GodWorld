@@ -1,0 +1,23 @@
+{
+ "popid": "POP-00430",
+ "name": "Juniper Walken",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Flower Shop Owner",
+  "Neighborhood": "Temescal",
+  "OrginCity": "",
+  "BirthYear": "1991",
+  "ageAt2042": 51,
+  "Gender": "female",
+  "MaritalStatus": "married",
+  "spouseName": null,
+  "NumChildren": "0",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "SELF_EMPLOYED",
+  "CareerStage": "senior",
+  "CitizenBio": null
+ },
+ "canon": []
+}

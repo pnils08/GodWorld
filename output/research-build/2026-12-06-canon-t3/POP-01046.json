@@ -1,0 +1,72 @@
+{
+ "popid": "POP-01046",
+ "name": "Elliot Abraham",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "General Manager, Oakland Oaks",
+  "Neighborhood": "Jack London",
+  "OrginCity": "Port-au-Prince, Haiti",
+  "BirthYear": "2003",
+  "ageAt2042": 39,
+  "Gender": "male",
+  "MaritalStatus": "single",
+  "spouseName": null,
+  "NumChildren": "0",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Oakland Oaks",
+  "CareerStage": "early-career",
+  "CitizenBio": "Born in Port-au-Prince, Haiti; adopted young by an American family — novelist father, educator mother. MIT (Business minor). Built the first successful professional pickleball league, rose to senior operations leadership at Civis Systems under Elias Varek, ran day-to-day operations for Mike Paulson's one-season Chicago Bulls stint, and was hired General Manager of the Oakland Oaks in Cycle 101."
+ },
+ "canon": [
+  {
+   "cycle": null,
+   "source": "drive-canon",
+   "title": "elliot_abraham_origins.md",
+   "text": "Elliot Abraham's father was a novelist."
+  },
+  {
+   "cycle": null,
+   "source": "drive-canon",
+   "title": "elliot_abraham_origins.md",
+   "text": "Elliot Abraham’s father was a novelist and his mother was an educator."
+  },
+  {
+   "cycle": null,
+   "source": "drive-canon",
+   "title": "elliot_abraham_origins.md",
+   "text": "Elliot Abraham was born in Port-au-Prince, Haiti."
+  },
+  {
+   "cycle": 102,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Supplemental 102 (Full)",
+   "text": "Elliot Abraham founded the first successful professional pickleball league and engineered its revenue model, venue logistics, and player contracts."
+  },
+  {
+   "cycle": 100,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 100 (Full)",
+   "text": "Elliot Abraham was born in Port-au‑Prince, Haiti and adopted by an American family, son of a novelist father and educator mother."
+  },
+  {
+   "cycle": null,
+   "source": "drive-canon",
+   "title": "elliot_abraham_origins.md",
+   "text": "Elliot Abraham's mother was an educator who worked in impoverished Haitian communities."
+  },
+  {
+   "cycle": 102,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 102 (Full)",
+   "text": "In Edition One Hundred One, when Head of Basketball Operations Mike Paulson announced the hiring of Elliot Abraham as the General Manager of the Oakland Oaks, most of the chatter focused on Paulson's two-city high-wire act."
+  },
+  {
+   "cycle": 102,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 102 (Full)",
+   "text": "### Elliot Abraham: The Architecture of Quiet Leadership building an NBA expansion franchise from scratch."
+  }
+ ]
+}

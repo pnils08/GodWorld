@@ -1,0 +1,93 @@
+{
+ "popid": "POP-00743",
+ "name": "Rick Dillon",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Grade Schooler",
+  "Neighborhood": "Piedmont Ave",
+  "OrginCity": "Oakland",
+  "BirthYear": "2030",
+  "ageAt2042": 12,
+  "Gender": "male",
+  "MaritalStatus": "youth",
+  "spouseName": null,
+  "NumChildren": "0",
+  "childrenNames": [],
+  "parentNames": [
+   "Benji Dillon",
+   "Maya Torres-Dillon"
+  ],
+  "employer": null,
+  "CareerStage": "student",
+  "CitizenBio": null
+ },
+ "canon": [
+  {
+   "cycle": 100,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 100 (Full)",
+   "text": "— Son: Rick Dillon Jr. — Married barefoot on father’s beach — Went undrafted, signed out of independent ball after one start (8 shutout innings) — Scout Ray Maldonado found him — Met Vinnie Keane spring training 2025 — “The Calm and the Storm” — 5 Cy Young Awards, 200 wins, 3,219 career K — 6 championship rings (2027, 2028, 2030, 2031, 2034, 2037) — “The Golden Arm” — 2× Science Monthly cover (water filtration, data-driven pitching) — One-year $24.07M contract, final season — Tuesday mornings be"
+  },
+  {
+   "cycle": 100,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 100 (Full)",
+   "text": "Benji Dillon’s father, Rick Dillon, died in a shark accident during Benji’s junior year."
+  },
+  {
+   "cycle": 100,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 100 (Full)",
+   "text": "Benji Dillon and Maya have a son named Rick Dillon Jr."
+  },
+  {
+   "cycle": 100,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 100 (Full)",
+   "text": "Days later, Maya gave birth to their son, Rick Dillon Jr., named for the father who had once taught Benji that patience was a power."
+  },
+  {
+   "cycle": 100,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 100 (Full)",
+   "text": "Benji Dillon takes his son Rick Jr. to the Aquarium of the Bay at Pier 39 each Tuesday morning before games."
+  },
+  {
+   "cycle": 109,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Lore 109 (Full)",
+   "text": "Across the counter, Rick Dillon, twelve years old and wearing new baseball cleats on hardwood despite three explicit warnings, is staring down a page of pre-algebra with the sullen concentration of a boy trying to will numbers into changing their values."
+  },
+  {
+   "cycle": 100,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 100 (Full)",
+   "text": "Benji Dillon’s father, Rick Dillon, is a professional surfer."
+  },
+  {
+   "cycle": "114",
+   "source": "saturday-sweep",
+   "title": "culture_c114_kai-marston_packet-v2_anthropic-claude-haiku-5-5",
+   "text": "Benji Dillon said he is not sure what’s behind his growing presence in Rockridge; he is living there, part of the community, and wants to be a good neighbor and a good dad to Rick."
+  },
+  {
+   "cycle": 100,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 100 (Full)",
+   "text": "Benji Dillon and Maya Torres married barefoot two years after first meeting, and they have a son named Rick Jr."
+  },
+  {
+   "cycle": 100,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 100 (Full)",
+   "text": "His father, Rick Dillon Sr., was a professional surfer."
+  },
+  {
+   "cycle": 100,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 100 (Full)",
+   "text": "His father, Rick Dillon, was a professional surfer, a man so intertwined with the ocean that people joked he could breathe saltwater."
+  }
+ ]
+}

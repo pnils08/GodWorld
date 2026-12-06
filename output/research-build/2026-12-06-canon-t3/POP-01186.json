@@ -1,0 +1,23 @@
+{
+ "popid": "POP-01186",
+ "name": "Everett Maddox",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "School Principal",
+  "Neighborhood": "West Oakland",
+  "OrginCity": "",
+  "BirthYear": "1994",
+  "ageAt2042": 48,
+  "Gender": "male",
+  "MaritalStatus": "single",
+  "spouseName": null,
+  "NumChildren": "0",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Oakland City Schools",
+  "CareerStage": "senior",
+  "CitizenBio": "Principal of a West Oakland middle school; coaches the after-school robotics team himself."
+ },
+ "canon": []
+}

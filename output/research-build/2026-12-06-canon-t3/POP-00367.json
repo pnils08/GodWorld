@@ -1,0 +1,30 @@
+{
+ "popid": "POP-00367",
+ "name": "Ron Arenson",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Maintenance Tech",
+  "Neighborhood": "Baylight District",
+  "OrginCity": "",
+  "BirthYear": "1985",
+  "ageAt2042": 57,
+  "Gender": "male",
+  "MaritalStatus": "single",
+  "spouseName": null,
+  "NumChildren": "0",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Baylight Construction Authority",
+  "CareerStage": "senior",
+  "CitizenBio": null
+ },
+ "canon": [
+  {
+   "cycle": "115",
+   "source": "saturday-sweep",
+   "title": "business_c115_business-desk_packet-v2_anthropic-claude-opus-5-5",
+   "text": "Ron Arenson drank the free cold brew in a company kitchen and felt completely disconnected from the neighborhood outside."
+  }
+ ]
+}

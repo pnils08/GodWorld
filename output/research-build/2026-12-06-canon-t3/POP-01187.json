@@ -1,0 +1,23 @@
+{
+ "popid": "POP-01187",
+ "name": "Thuy Pham-Larsen",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Special Education Director",
+  "Neighborhood": "Brooklyn",
+  "OrginCity": "",
+  "BirthYear": "1999",
+  "ageAt2042": 43,
+  "Gender": "female",
+  "MaritalStatus": "married",
+  "spouseName": null,
+  "NumChildren": "0",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Oakland City Schools",
+  "CareerStage": "mid-career",
+  "CitizenBio": "Directs special education for the district; first in her family to finish college."
+ },
+ "canon": []
+}

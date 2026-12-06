@@ -1,0 +1,23 @@
+{
+ "popid": "POP-01019",
+ "name": "Patrick Hill",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Line cook",
+  "Neighborhood": "Laurel",
+  "OrginCity": "",
+  "BirthYear": "1983",
+  "ageAt2042": 59,
+  "Gender": "",
+  "MaritalStatus": "single",
+  "spouseName": null,
+  "NumChildren": "",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "UNTRACKED",
+  "CareerStage": "mid-career",
+  "CitizenBio": null
+ },
+ "canon": []
+}

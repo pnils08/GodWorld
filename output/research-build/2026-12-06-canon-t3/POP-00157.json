@@ -1,0 +1,30 @@
+{
+ "popid": "POP-00157",
+ "name": "Noah Tan",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Journalist, Weather & Environment",
+  "Neighborhood": "Rockridge",
+  "OrginCity": "Oakland",
+  "BirthYear": "2009",
+  "ageAt2042": 33,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "spouseName": null,
+  "NumChildren": "2",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Bay Tribune",
+  "CareerStage": "mid-career",
+  "CitizenBio": null
+ },
+ "canon": [
+  {
+   "cycle": null,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 83 (Part 1)",
+   "text": "Names Index: Noah Tan (Reporter) ############################################################ OPINION ############################################################ ### HE DIDN'T HAVE TO DO THIS **A two-time MVP moves to left field so a 24-year-old kid from West Oakland can hit — and I still don't know how to feel**"
+  }
+ ]
+}

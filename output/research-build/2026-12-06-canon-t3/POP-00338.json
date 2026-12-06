@@ -1,0 +1,23 @@
+{
+ "popid": "POP-00338",
+ "name": "Coen Cartier",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Transit Operator (AC Transit)",
+  "Neighborhood": "Chinatown",
+  "OrginCity": "",
+  "BirthYear": "1974",
+  "ageAt2042": 68,
+  "Gender": "male",
+  "MaritalStatus": "widowed",
+  "spouseName": null,
+  "NumChildren": "3",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "AC Transit",
+  "CareerStage": "retired",
+  "CitizenBio": null
+ },
+ "canon": []
+}

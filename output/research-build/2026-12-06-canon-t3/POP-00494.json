@@ -1,0 +1,23 @@
+{
+ "popid": "POP-00494",
+ "name": "Weston Herrin",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Refugee Resettlement Case Worker",
+  "Neighborhood": "Chinatown",
+  "OrginCity": "",
+  "BirthYear": "2001",
+  "ageAt2042": 41,
+  "Gender": "male",
+  "MaritalStatus": "divorced",
+  "spouseName": null,
+  "NumChildren": "0",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "West Oakland Community Center",
+  "CareerStage": "mid-career",
+  "CitizenBio": null
+ },
+ "canon": []
+}

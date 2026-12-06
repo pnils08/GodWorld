@@ -1,0 +1,78 @@
+{
+ "popid": "POP-00311",
+ "name": "Andre Lee",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Electrician",
+  "Neighborhood": "Jack London",
+  "OrginCity": "",
+  "BirthYear": "1986",
+  "ageAt2042": 56,
+  "Gender": "",
+  "MaritalStatus": "married",
+  "spouseName": null,
+  "NumChildren": "3",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "SELF_EMPLOYED",
+  "CareerStage": "senior",
+  "CitizenBio": null
+ },
+ "canon": [
+  {
+   "cycle": null,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 83 (Part 3)",
+   "text": "Andre Lee is a 55-year-old electrician from Temescal."
+  },
+  {
+   "cycle": null,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 86 (Part 1)",
+   "text": "Andre Lee, 55, is an electrician from Temescal who volunteers at faith institutions."
+  },
+  {
+   "cycle": null,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 85 (Part 2)",
+   "text": "Andre Lee is a 55-year-old electrician from Temescal who volunteers at St."
+  },
+  {
+   "cycle": null,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 83 (Part 1)",
+   "text": "Andre Lee is a 55-year-old electrician from Temescal who volunteers at community health events."
+  },
+  {
+   "cycle": null,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 85 (Part 1)",
+   "text": "Andre Lee, an electrician from Temescal, volunteers at faith institutions."
+  },
+  {
+   "cycle": null,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 84 (Part 2)",
+   "text": "Andre Lee, a 55-year-old electrician from Temescal, volunteers at St."
+  },
+  {
+   "cycle": 86,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 86 (Part 1)",
+   "text": "Andre Lee, 55, an electrician from Temescal, drove to East Oakland on Saturday morning and got in the volunteer line at Allen Temple Baptist Church before six-thirty."
+  },
+  {
+   "cycle": 85,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 85 (Part 1)",
+   "text": "Andre Lee, 55, an electrician from Temescal, drove over from his usual Saturday post at St."
+  },
+  {
+   "cycle": 85,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 85 (Part 2)",
+   "text": "— Andre Lee, 55, Temescal, Electrician (Keen faith feature — returning, health fair) — Paulette Okafor, Bridgeport, School office administrator (Finch scene — returning from E84) — Raymond Polk, Bridgeport, Contractor (Finch scene — returning from E84) CITIZENS QUOTED IN ARTICLES (NEW): — Brian Williams, 60, Chinatown, Mechanic, Baylight Construction Authority (Shimizu infrastructure article) — Mateo Walker, 25, Chinatown, Electrician, Port of Oakland, Trade union rep (Navarro OARI article) — Ca"
+  }
+ ]
+}

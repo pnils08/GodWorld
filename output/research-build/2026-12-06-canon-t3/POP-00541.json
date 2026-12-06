@@ -1,0 +1,23 @@
+{
+ "popid": "POP-00541",
+ "name": "Theo Burkes",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Rapper",
+  "Neighborhood": "Downtown",
+  "OrginCity": "",
+  "BirthYear": "2007",
+  "ageAt2042": 35,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "spouseName": null,
+  "NumChildren": "2",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "SELF_EMPLOYED",
+  "CareerStage": "mid-career",
+  "CitizenBio": null
+ },
+ "canon": []
+}

@@ -1,0 +1,36 @@
+{
+ "popid": "POP-00501",
+ "name": "Denise Carter",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "City Council District 1",
+  "Neighborhood": "West Oakland",
+  "OrginCity": "Oakland",
+  "BirthYear": "1991",
+  "ageAt2042": 51,
+  "Gender": "female",
+  "MaritalStatus": "married",
+  "spouseName": null,
+  "NumChildren": "0",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "City of Oakland",
+  "CareerStage": "senior",
+  "CitizenBio": null
+ },
+ "canon": [
+  {
+   "cycle": 75,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 75 (Full)",
+   "text": "Here’s what I need from Denise Carter: I need her to remember that West Oakland has been bleeding."
+  },
+  {
+   "cycle": null,
+   "source": "canon-reference-ingest",
+   "title": "Oakland Neighborhoods — Canon Reference",
+   "text": "## District 1 — Denise Carter (Oakland Progressive Party) **West Oakland** — the industrial flats where the tech boom was *born*, and where Civis Systems was founded."
+  }
+ ]
+}

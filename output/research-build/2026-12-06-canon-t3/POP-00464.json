@@ -1,0 +1,23 @@
+{
+ "popid": "POP-00464",
+ "name": "Celeste Park",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Psychotherapist",
+  "Neighborhood": "Rockridge",
+  "OrginCity": "",
+  "BirthYear": "2001",
+  "ageAt2042": 41,
+  "Gender": "female",
+  "MaritalStatus": "married",
+  "spouseName": null,
+  "NumChildren": "3",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Oakland Hospital",
+  "CareerStage": "mid-career",
+  "CitizenBio": null
+ },
+ "canon": []
+}

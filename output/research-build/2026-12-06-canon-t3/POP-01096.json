@@ -1,0 +1,23 @@
+{
+ "popid": "POP-01096",
+ "name": "Priyanka Raman",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Principal, Oakland Tech Collective",
+  "Neighborhood": "West Oakland",
+  "OrginCity": "",
+  "BirthYear": "1998",
+  "ageAt2042": 44,
+  "Gender": "female",
+  "MaritalStatus": "single",
+  "spouseName": null,
+  "NumChildren": "0",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Oakland Tech Collective",
+  "CareerStage": "mid-career",
+  "CitizenBio": "Sold a logistics software company and put the money into the Uptown hub. Sixty-two people work for her now and several hundred rent desks. Believes the next Civis is already in the building."
+ },
+ "canon": []
+}

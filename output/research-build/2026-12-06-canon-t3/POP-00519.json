@@ -1,0 +1,23 @@
+{
+ "popid": "POP-00519",
+ "name": "Wei Thomas",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Acupuncturist",
+  "Neighborhood": "Chinatown",
+  "OrginCity": "",
+  "BirthYear": "2001",
+  "ageAt2042": 41,
+  "Gender": "female",
+  "MaritalStatus": "married",
+  "spouseName": null,
+  "NumChildren": "0",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "SELF_EMPLOYED",
+  "CareerStage": "mid-career",
+  "CitizenBio": null
+ },
+ "canon": []
+}

@@ -1,0 +1,23 @@
+{
+ "popid": "POP-01097",
+ "name": "Theodore Lindqvist",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Principal, Pacific Standard Architecture",
+  "Neighborhood": "West Oakland",
+  "OrginCity": "",
+  "BirthYear": "1979",
+  "ageAt2042": 63,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "spouseName": null,
+  "NumChildren": "2",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Pacific Standard Architecture",
+  "CareerStage": "mid-career",
+  "CitizenBio": "Principal of the downtown practice for two decades. Half the towers on the corporate spine carry his firm's name in the lobby. Sits on more boards than he attends."
+ },
+ "canon": []
+}

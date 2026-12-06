@@ -1,0 +1,23 @@
+{
+ "popid": "POP-00280",
+ "name": "Jerald Jensen",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Janitor",
+  "Neighborhood": "West Oakland",
+  "OrginCity": "",
+  "BirthYear": "1998",
+  "ageAt2042": 44,
+  "Gender": "male",
+  "MaritalStatus": "divorced",
+  "spouseName": null,
+  "NumChildren": "1",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "AC Transit",
+  "CareerStage": "mid-career",
+  "CitizenBio": null
+ },
+ "canon": []
+}

@@ -1,0 +1,23 @@
+{
+ "popid": "POP-00441",
+ "name": "Soriya Rodriguez",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Ex-Offender Reentry Counselor",
+  "Neighborhood": "West Oakland",
+  "OrginCity": "",
+  "BirthYear": "1981",
+  "ageAt2042": 61,
+  "Gender": "female",
+  "MaritalStatus": "divorced",
+  "spouseName": null,
+  "NumChildren": "0",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Oakland Housing Authority",
+  "CareerStage": "senior",
+  "CitizenBio": null
+ },
+ "canon": []
+}

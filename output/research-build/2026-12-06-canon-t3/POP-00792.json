@@ -1,0 +1,96 @@
+{
+ "popid": "POP-00792",
+ "name": "Bobby Chen-Ramirez",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Health Center Project Director",
+  "Neighborhood": "Jack London",
+  "OrginCity": "Oakland",
+  "BirthYear": "1989",
+  "ageAt2042": 53,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "spouseName": null,
+  "NumChildren": "2",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Temescal Community Health Center",
+  "CareerStage": "mid-career",
+  "CitizenBio": null
+ },
+ "canon": [
+  {
+   "cycle": null,
+   "source": null,
+   "title": "",
+   "text": "Bobby Chen-Ramirez (Director, Temescal Community Health Center project) appeared in Edition 92 in 1 section(s): FRONT PAGE."
+  },
+  {
+   "cycle": 102,
+   "source": null,
+   "title": "",
+   "text": "[TYPE: edition | C102] Bobby Chen-Ramirez (Project Director, Temescal Community Health Center) appeared in Edition 102 in 1 section(s): Edition."
+  },
+  {
+   "cycle": null,
+   "source": null,
+   "title": "",
+   "text": "[TYPE: edition | C93] Edition 93 returning citizen: Bobby Chen-Ramirez — Health Center Project Director"
+  },
+  {
+   "cycle": null,
+   "source": "drive-archive",
+   "title": "mara_directive_c99",
+   "text": "## Bobby Chen-Ramirez — Temescal Health Center Project Director ⚑ ESCALATION ---"
+  },
+  {
+   "cycle": null,
+   "source": null,
+   "title": "",
+   "text": "[TYPE: edition | C95] Edition 95 returning citizen: Bobby Chen-Ramirez — Health Center Project Director, HCAI submission (C2)"
+  },
+  {
+   "cycle": "113",
+   "source": "saturday-sweep",
+   "title": "business_c113_business-desk_packet-v2_anthropic-claude-opus-5-5",
+   "text": "Bobby Chen-Ramirez is the project director."
+  },
+  {
+   "cycle": null,
+   "source": "drive-archive",
+   "title": "mara_directive_c99",
+   "text": "## Bobby Chen-Ramirez — Temescal Health Center Project Director ⚑ ESCALATION - **Agent:** `civic-project-health-center` - **Address:** Name the groundbreaking-authorization target cycle — this ask has now gone unanswered two consecutive cycles since the parcel closed, the HCAI review is running, and Temescal's milestone-by-milestone trust in this project is running out of milestones to track."
+  },
+  {
+   "cycle": null,
+   "source": "drive-archive",
+   "title": "mara_directive_c99",
+   "text": "## Bobby Chen-Ramirez — Temescal Health Center Project Director ⚑ ESCALATION - **Acceptance:** Groundbreaking-authorization target cycle named; HCAI window sequencing stated; the critical-path item between now and the authorization request identified or confirmed clear. - **Silence consequence:** The fifth consecutive cycle passes without a forward marker."
+  },
+  {
+   "cycle": null,
+   "source": "drive-archive",
+   "title": "mara_directive_c99",
+   "text": "## Bobby Chen-Ramirez — Temescal Health Center Project Director ⚑ ESCALATION - **Why:** Four straight deadlines held."
+  },
+  {
+   "cycle": "107",
+   "source": "saturday-sweep",
+   "title": "business_c107_business-desk_packet-v2_deepseek-deepseek-chat",
+   "text": "Director Bobby Chen-Ramirez moves between departments where staff process patient intake forms, their workflow uninterrupted by the numbers games playing out up the street."
+  },
+  {
+   "cycle": "107",
+   "source": "saturday-sweep",
+   "title": "business_c107_business-desk_packet-v2_deepseek-deepseek-chat",
+   "text": "When Gridiron's analysts leave their spreadsheets for coffee breaks, when health center staff nod to familiar faces on the sidewalk—these are the moments that reveal how economic activity becomes neighborhood texture, one exchange at a time. ## INTAKE NAMES: Ariana Reyes | quoted-source NAMES: Dawson Nguyen | mentioned NAMES: Vanessa Treary | quoted-source NAMES: Bobby Chen-Ramirez | subject STORYLINE: temescal-ariana-reyes-story-signal | opened HOOD: Temescal CLAIM: Working at Gridiron Analytic"
+  },
+  {
+   "cycle": "112",
+   "source": "saturday-sweep",
+   "title": "culture_c112_ines-sorensen_packet-v2_x-ai-grok-4-3-1615",
+   "text": "Bobby Chen-Ramirez, Health Center Project Director in Jack London, on what the changes mean for the health center project."
+  }
+ ]
+}

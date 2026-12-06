@@ -1,0 +1,36 @@
+{
+ "popid": "POP-01036",
+ "name": "Mei Wong",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "After-school program aide",
+  "Neighborhood": "Rockridge",
+  "OrginCity": "Oakland",
+  "BirthYear": "2000",
+  "ageAt2042": 42,
+  "Gender": "female",
+  "MaritalStatus": "married",
+  "spouseName": "Aaron Whitfield",
+  "NumChildren": "",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Oakland City Schools",
+  "CareerStage": "mid-career",
+  "CitizenBio": null
+ },
+ "canon": [
+  {
+   "cycle": "107",
+   "source": "saturday-sweep",
+   "title": "civic_c107_angela-reyes_packet-v2_deepseek-deepseek-chat",
+   "text": "Mei Wong works as an after‑school program aide in Rockridge."
+  },
+  {
+   "cycle": "106",
+   "source": "saturday-sweep",
+   "title": "civic_c106_angela-reyes_packet-v2_deepseek-deepseek-chat",
+   "text": "## INTAKE NAMES: Mei Wong | mentioned NAMES: Rick Dillon | mentioned NAMES: Simone Adesanya | quoted-source STORYLINE: rockridge-mei-wong-beat-schools | opened HOOD: Rockridge CLAIM: As someone who works with kids in Rockridge, I’ve seen firsthand how much the community invests in education."
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+{
+ "popid": "POP-00027",
+ "name": "Philly Rodriguez",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Casino Manager",
+  "Neighborhood": "West Oakland",
+  "OrginCity": "Oakland",
+  "BirthYear": "2012",
+  "ageAt2042": 30,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "spouseName": null,
+  "NumChildren": "4",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Oakland Casino Town",
+  "CareerStage": "mid-career",
+  "CitizenBio": null
+ },
+ "canon": [
+  {
+   "cycle": 92,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 92 (Part 2)",
+   "text": "Philly Rodriguez is a 29-year-old casino manager living in Temescal who has resided there for 23 years."
+  },
+  {
+   "cycle": 92,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 92 (Part 2)",
+   "text": "We're not invisible anymore. — Philly Rodriguez, 29, Casino Manager, Temescal --- Dear Editor, I've been on construction sites for twenty-two years."
+  }
+ ]
+}

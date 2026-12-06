@@ -1,0 +1,48 @@
+{
+ "popid": "POP-00012",
+ "name": "Elliot Graye",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Journalist, Ethics & Faith Journalist",
+  "Neighborhood": "Lake Merritt",
+  "OrginCity": "Sacramento",
+  "BirthYear": "1993",
+  "ageAt2042": 49,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "spouseName": null,
+  "NumChildren": "1",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Bay Tribune",
+  "CareerStage": "mid-career",
+  "CitizenBio": null
+ },
+ "canon": [
+  {
+   "cycle": null,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 89 (Part 1)",
+   "text": "ALLEN TEMPLE OPENS ITS DOORS: EAST OAKLAND ANCHORS A CONVERSATION By Elliot Graye Allen Temple Baptist Church on 85th Avenue in East Oakland has been doing quiet work for longer than most people downtown can name."
+  },
+  {
+   "cycle": null,
+   "source": "drive-canon",
+   "title": "Bay_Tribune_Oakland_Media_Cannon_Text_Mirror_Full_2026-01-07.txt (Part 5)",
+   "text": "Primary Journalist: Elliot Graye — Theologian Turned Journalist Tone: Reflective, pluralistic, moral commentary Coverage Scope: • Profiles of local pastors, imams, and spiritual leaders • Ethical dimensions of civic decisions • Faith in crisis: humanitarian, moral, and cultural intersections Publishing Rhythm: Weekly essays + long-form Sunday reflections Vault Integration: /Universe/Media/Faith_and_Frame_Journal Checksum Path: REL-2040A-GW4-002 🧭 Integration Notes Feeds into: • Riley_System_Log"
+  },
+  {
+   "cycle": null,
+   "source": "drive-canon",
+   "title": "Faith_and_Frame_Journal_Master.txt",
+   "text": "Lead Steward: Riley (Faith Council Integration) Primary Journalist: Elliot Graye — Theologian Turned Journalist Tone: Reflective, pluralistic, moral commentary Coverage Scope: • Profiles of local pastors, imams, and spiritual leaders • Ethical dimensions of civic decisions • Faith in crisis: humanitarian, moral, and cultural intersections Publishing Rhythm: Weekly essays + long-form Sunday reflections Vault Integration: /Universe/Media/Faith_and_Frame_Journal Checksum Path: REL-2040A-GW4-002 🧭 "
+  },
+  {
+   "cycle": 89,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 89 (Part 1)",
+   "text": "By Elliot Graye Allen Temple Baptist Church on 85th Avenue in East Oakland has been doing quiet work for longer than most people downtown can name."
+  }
+ ]
+}

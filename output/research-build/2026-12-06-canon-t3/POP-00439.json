@@ -1,0 +1,23 @@
+{
+ "popid": "POP-00439",
+ "name": "Timmie Hall",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Refugee Resettlement Case Worker",
+  "Neighborhood": "Chinatown",
+  "OrginCity": "",
+  "BirthYear": "1995",
+  "ageAt2042": 47,
+  "Gender": "male",
+  "MaritalStatus": "divorced",
+  "spouseName": null,
+  "NumChildren": "2",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "West Oakland Community Center",
+  "CareerStage": "senior",
+  "CitizenBio": null
+ },
+ "canon": []
+}

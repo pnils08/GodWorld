@@ -1,0 +1,23 @@
+{
+ "popid": "POP-00166",
+ "name": "Elliot Marbury",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Journalist, Data Desk",
+  "Neighborhood": "Piedmont Ave",
+  "OrginCity": "Oakland",
+  "BirthYear": "1994",
+  "ageAt2042": 48,
+  "Gender": "male",
+  "MaritalStatus": "single",
+  "spouseName": null,
+  "NumChildren": "0",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Bay Tribune",
+  "CareerStage": "mid-career",
+  "CitizenBio": "Born 1984, Oakland. Sabermetrics man who used to run a minor-league data blog, then spent years as Anthony Raines' statistical support — the name in the footnote of somebody else's column. Promoted C102 to the Tribune's citywide Data Desk, the paper's retrieval and verification seat across every beat: forty years of cleaning other people's numbers and, until that cycle, never once a byline of his own. Registered tone is factual and monotone, which he does not apologise for; accuracy is the contribution. Lives alone on Piedmont Ave, no children, walks home through the neighborhood instead of driving. A connector by temperament — talks with strangers long enough to learn a name. Carries more net worth than his Tribune salary explains, from the years before the paper."
+ },
+ "canon": []
+}

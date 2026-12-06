@@ -1,0 +1,23 @@
+{
+ "popid": "POP-00650",
+ "name": "Mesi Westin",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Dishwasher",
+  "Neighborhood": "KONO",
+  "OrginCity": "",
+  "BirthYear": "2011",
+  "ageAt2042": 31,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "spouseName": null,
+  "NumChildren": "0",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Dockhouse BBQ",
+  "CareerStage": "mid-career",
+  "CitizenBio": null
+ },
+ "canon": []
+}

@@ -1,0 +1,36 @@
+{
+ "popid": "POP-01109",
+ "name": "Marcus Tan",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Founder, Oakmesh Systems",
+  "Neighborhood": "Fruitvale",
+  "OrginCity": "",
+  "BirthYear": "1994",
+  "ageAt2042": 48,
+  "Gender": "male",
+  "MaritalStatus": "divorced",
+  "spouseName": null,
+  "NumChildren": "0",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Oakmesh Systems",
+  "CareerStage": "senior",
+  "CitizenBio": null
+ },
+ "canon": [
+  {
+   "cycle": 84,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Supplemental 84 (Part 2)",
+   "text": "Marcus Tan founded Oakmesh Systems."
+  },
+  {
+   "cycle": 84,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Supplemental 84 (Part 1)",
+   "text": "Oakmesh Systems, founded 2037 by former Caltrans engineer Marcus Tan, employs thirty-five staff; its sensor mesh covers twelve square miles of Oakland and is currently evaluated by the Baylight Authority for smart infrastructure integration."
+  }
+ ]
+}

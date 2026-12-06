@@ -1,0 +1,23 @@
+{
+ "popid": "POP-00487",
+ "name": "Jimar Garcia",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Fish Market Owner",
+  "Neighborhood": "Chinatown",
+  "OrginCity": "",
+  "BirthYear": "1984",
+  "ageAt2042": 58,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "spouseName": null,
+  "NumChildren": "0",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "SELF_EMPLOYED",
+  "CareerStage": "senior",
+  "CitizenBio": null
+ },
+ "canon": []
+}

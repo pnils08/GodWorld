@@ -1,0 +1,23 @@
+{
+ "popid": "POP-00290",
+ "name": "Omar Cleo",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Line Cook",
+  "Neighborhood": "Temescal",
+  "OrginCity": "",
+  "BirthYear": "1992",
+  "ageAt2042": 50,
+  "Gender": "male",
+  "MaritalStatus": "single",
+  "spouseName": null,
+  "NumChildren": "0",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "SELF_EMPLOYED",
+  "CareerStage": "senior",
+  "CitizenBio": null
+ },
+ "canon": []
+}

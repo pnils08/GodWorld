@@ -1,0 +1,25 @@
+{
+ "popid": "POP-00709",
+ "name": "Jessica Brooks",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Herbalist",
+  "Neighborhood": "Jack London",
+  "OrginCity": "",
+  "BirthYear": "1993",
+  "ageAt2042": 49,
+  "Gender": "female",
+  "MaritalStatus": "widowed",
+  "spouseName": null,
+  "NumChildren": "1",
+  "childrenNames": [
+   "Camila Brooks"
+  ],
+  "parentNames": [],
+  "employer": "Oakland Hospital",
+  "CareerStage": "senior",
+  "CitizenBio": null
+ },
+ "canon": []
+}

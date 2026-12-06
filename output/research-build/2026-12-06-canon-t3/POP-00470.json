@@ -1,0 +1,30 @@
+{
+ "popid": "POP-00470",
+ "name": "Maren Johns",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Psychotherapist",
+  "Neighborhood": "Rockridge",
+  "OrginCity": "",
+  "BirthYear": "1968",
+  "ageAt2042": 74,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "spouseName": null,
+  "NumChildren": "2",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Oakland Hospital",
+  "CareerStage": "retired",
+  "CitizenBio": null
+ },
+ "canon": [
+  {
+   "cycle": "113",
+   "source": "saturday-sweep",
+   "title": "culture_c113_tamsin-pruitt_packet-v2_x-ai-grok-4-3",
+   "text": "\"I've seen Maren Johns get promoted, and I heard they work as a Psychotherapist in Rockridge."
+  }
+ ]
+}

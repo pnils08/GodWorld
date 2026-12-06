@@ -1,0 +1,30 @@
+{
+ "popid": "POP-00023",
+ "name": "Gregory Mims",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Organized Crime",
+  "Neighborhood": "West Oakland",
+  "OrginCity": "Brooklyn",
+  "BirthYear": "1990",
+  "ageAt2042": 52,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "spouseName": "Elena Patel",
+  "NumChildren": "1",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Oakland Casino Town",
+  "CareerStage": "senior",
+  "CitizenBio": null
+ },
+ "canon": [
+  {
+   "cycle": null,
+   "source": "drive-canon",
+   "title": "c103_the_west_oakland_vacuum.md",
+   "text": "Gregory Mims leans against the chain-link fence on International Boulevard, watching a kid toss rocks at a dented stop sign."
+  }
+ ]
+}

@@ -1,0 +1,39 @@
+{
+ "popid": "POP-00595",
+ "name": "Sarah Corliss",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Capacity Analyst, DigitalOcean",
+  "Neighborhood": "Jack London",
+  "OrginCity": "Oakland",
+  "BirthYear": "2016",
+  "ageAt2042": 26,
+  "Gender": "female",
+  "MaritalStatus": "single",
+  "spouseName": null,
+  "NumChildren": "0",
+  "childrenNames": [],
+  "parentNames": [
+   "Mags Corliss",
+   "Robert Corliss"
+  ],
+  "employer": "DigitalOcean",
+  "CareerStage": "entry-level",
+  "CitizenBio": "Middle name: Marie."
+ },
+ "canon": [
+  {
+   "cycle": 105,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Lore 105 (Full)",
+   "text": "Sarah Corliss is 25, works as a Capacity Analyst at DigitalOcean, earns $153,677, lives in HH-0105-F013."
+  },
+  {
+   "cycle": 105,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Lore 105 (Full)",
+   "text": "Her daughter, Sarah Corliss (POP-00595), twenty-five, had moved out to Temescal (HH-0105-F013)."
+  }
+ ]
+}

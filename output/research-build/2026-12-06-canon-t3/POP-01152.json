@@ -1,0 +1,23 @@
+{
+ "popid": "POP-01152",
+ "name": "Ingrid Solberg",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Battalion Chief",
+  "Neighborhood": "Rockridge",
+  "OrginCity": "",
+  "BirthYear": "1996",
+  "ageAt2042": 46,
+  "Gender": "female",
+  "MaritalStatus": "married",
+  "spouseName": null,
+  "NumChildren": "3",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Oakland Fire Department",
+  "CareerStage": "senior",
+  "CitizenBio": "Battalion Chief for the hills and the north end; the one who calls the evacuation order when the wind turns."
+ },
+ "canon": []
+}

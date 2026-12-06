@@ -1,0 +1,23 @@
+{
+ "popid": "POP-01164",
+ "name": "Hector Quintanilla",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "OARI Team Lead",
+  "Neighborhood": "East Oakland",
+  "OrginCity": "",
+  "BirthYear": "1999",
+  "ageAt2042": 43,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "spouseName": null,
+  "NumChildren": "1",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Oakland Alternative Response Initiative",
+  "CareerStage": "mid-career",
+  "CitizenBio": "Leads the East Oakland crisis response team as it deploys; twenty years in street outreach before OARI existed."
+ },
+ "canon": []
+}

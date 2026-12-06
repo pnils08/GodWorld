@@ -1,0 +1,30 @@
+{
+ "popid": "POP-01094",
+ "name": "Ignacio Zavala",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Managing Partner, Foothill Builders",
+  "Neighborhood": "West Oakland",
+  "OrginCity": "",
+  "BirthYear": "1981",
+  "ageAt2042": 61,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "spouseName": null,
+  "NumChildren": "3",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Foothill Builders",
+  "CareerStage": "senior",
+  "CitizenBio": "Thirty years with Foothill, the last twelve running it. His crews built the Fruitvale transit hub platform housing. Lake Merritt by marriage, and it shows."
+ },
+ "canon": [
+  {
+   "cycle": "114",
+   "source": "saturday-sweep",
+   "title": "culture_c114_elliot-graye_packet-v2_anthropic-claude-sonnet-5-5",
+   "text": "Ignacio Zavala is a managing partner at Foothill Builders in West Oakland."
+  }
+ ]
+}

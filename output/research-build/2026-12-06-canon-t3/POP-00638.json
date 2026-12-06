@@ -1,0 +1,23 @@
+{
+ "popid": "POP-00638",
+ "name": "Dean Nelson",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Security Guard",
+  "Neighborhood": "Downtown",
+  "OrginCity": "",
+  "BirthYear": "1997",
+  "ageAt2042": 45,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "spouseName": null,
+  "NumChildren": "0",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "West Oakland Community Center",
+  "CareerStage": "senior",
+  "CitizenBio": null
+ },
+ "canon": []
+}

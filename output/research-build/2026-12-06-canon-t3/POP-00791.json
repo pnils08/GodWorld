@@ -1,0 +1,48 @@
+{
+ "popid": "POP-00791",
+ "name": "Elena Soria Dominguez",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Transit Hub Planning Lead",
+  "Neighborhood": "Fruitvale",
+  "OrginCity": "Oakland",
+  "BirthYear": "1999",
+  "ageAt2042": 43,
+  "Gender": "female",
+  "MaritalStatus": "married",
+  "spouseName": null,
+  "NumChildren": "1",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Fruitvale Transit Hub Authority",
+  "CareerStage": "mid-career",
+  "CitizenBio": null
+ },
+ "canon": [
+  {
+   "cycle": null,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 86 (Part 1)",
+   "text": "Elena Soria Dominguez grew up near the Fruitvale station."
+  },
+  {
+   "cycle": null,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 86 (Part 3)",
+   "text": "Elena Soria Dominguez is the Planning Lead for the Fruitvale planning portfolio and grew up near the Fruitvale BART station."
+  },
+  {
+   "cycle": null,
+   "source": null,
+   "title": "",
+   "text": "[TYPE: civic-statement | C100] Elena Soria Dominguez (transit_hub) C100 statement on 34 CBA slots — handoff to D3/D5 workforce offices with Mayor deadline and Laila Cortez as budget owner: \"Laila Cortez is the INIT-007 disbursement budget owner as of this cycle."
+  },
+  {
+   "cycle": null,
+   "source": null,
+   "title": "",
+   "text": "[TYPE: civic-statement | C98] Elena Soria Dominguez (transit_hub) C98 statement on Phase II execution status — CBA as apprenticeship pipeline mechanism: \"Delgado's vote connected this project to every Fruitvale kid who wants a career in the trades."
+  }
+ ]
+}

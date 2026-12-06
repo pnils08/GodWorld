@@ -1,0 +1,42 @@
+{
+ "popid": "POP-00502",
+ "name": "Leonard Tran",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "City Council District 2",
+  "Neighborhood": "Downtown",
+  "OrginCity": "Oakland",
+  "BirthYear": "1988",
+  "ageAt2042": 54,
+  "Gender": "male",
+  "MaritalStatus": "divorced",
+  "spouseName": null,
+  "NumChildren": "1",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "City of Oakland",
+  "CareerStage": "senior",
+  "CitizenBio": null
+ },
+ "canon": [
+  {
+   "cycle": null,
+   "source": null,
+   "title": "",
+   "text": "[TYPE: civic-statement | C98] Leonard Tran (ind_swing) C98 statement on Youth Apprenticeship Pipeline — INIT-007 floor vote: \"Downtown families send their kids to these schools."
+  },
+  {
+   "cycle": null,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 90 (Part 1)",
+   "text": "Names Index: Luis Navarro (Reporter), Leonard Tran (D2, IND), Janae Rivers (D5, OPP), Avery Santana (Mayor), Dr."
+  },
+  {
+   "cycle": 100,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 100 (Full)",
+   "text": "### Built for Children We Don't Know Yet - Leonard Tran (POP-00502) — City Council, D2, IND; public on the Piedmont Avenue spike, flagged an OARI data gap (Q2) SPORTS - Arturo Ramos (POP-00025) — A's starting pitcher; 14-1, 2.32 ERA (FP1) - John Ellis (POP-00033) — A's starting pitcher; 12-2 (FP1) - Darrin Davis (POP-00021) — A's designated hitter; back from injury and hot (FP1) - Danny Horn (POP-00022) — A's center fielder; AL MVP leader, .336/32 HR/50 SB (FP1, S1) - Isley Kelley (POP-00019) — "
+  }
+ ]
+}

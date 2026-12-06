@@ -1,0 +1,23 @@
+{
+ "popid": "POP-00276",
+ "name": "Dmitri Soto",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Container Yard Supervisor",
+  "Neighborhood": "KONO",
+  "OrginCity": "",
+  "BirthYear": "1994",
+  "ageAt2042": 48,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "spouseName": null,
+  "NumChildren": "2",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Port of Oakland",
+  "CareerStage": "senior",
+  "CitizenBio": null
+ },
+ "canon": []
+}

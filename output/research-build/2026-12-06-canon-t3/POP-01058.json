@@ -1,0 +1,42 @@
+{
+ "popid": "POP-01058",
+ "name": "Jordan Steele",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "basketball player",
+  "Neighborhood": "Lake Merritt",
+  "OrginCity": "",
+  "BirthYear": "1987",
+  "ageAt2042": 55,
+  "Gender": "",
+  "MaritalStatus": "single",
+  "spouseName": null,
+  "NumChildren": "0",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": null,
+  "CareerStage": "entry-level",
+  "CitizenBio": null
+ },
+ "canon": [
+  {
+   "cycle": 70,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 70 (Part 2)",
+   "text": "— Kessler Trade Speculation: Morant name floated — Lake Merritt Allergy Spike: Seasonal, separate from Wave 4 — Jordan Steele: New cultural entry, basketball player QUESTIONS FOR MAKER: — Osei/Crane: What happened?"
+  },
+  {
+   "cycle": 70,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 70 (Part 2)",
+   "text": "--- ############################################################ STORYLINES CARRIED FORWARD ############################################################ RESOLVED: — (none this batch) PHASE CHANGES: — Bulls Cup Run: Quarterfinal WIN → Semifinal WIN → FINALS (C73 vs Minnesota) — Paulson Location: CONFIRMED in Chicago for semifinal STILL ACTIVE: — Wave 4 Health (Temescal): 9% illness, arc 3.62, EARLY phase — Downtown Shock Event: Arc 3.46, ongoing, unexplained — Migration Drift: -35 (holding) — Kea"
+  },
+  {
+   "cycle": 70,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 70 (Part 2)",
+   "text": "— Nina Reyes (actress, 10, rising) — Derek Obi (reporter, 10, rising) — Jordan Steele (basketball, 10, rising, NEW) — Rowan Pierce (journalist, 55) — Tara Ellison (journalist, 35) JOURNALISTS: — Selena Grant (6 articles) — Anthony (6 articles) — Luis Navarro (4 articles) — Dr."
+  }
+ ]
+}

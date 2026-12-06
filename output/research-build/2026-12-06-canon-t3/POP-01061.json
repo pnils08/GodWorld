@@ -1,0 +1,23 @@
+{
+ "popid": "POP-01061",
+ "name": "Celeste Moon",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "singer",
+  "Neighborhood": "KONO",
+  "OrginCity": "",
+  "BirthYear": "1988",
+  "ageAt2042": 54,
+  "Gender": "",
+  "MaritalStatus": "single",
+  "spouseName": null,
+  "NumChildren": "0",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "SELF_EMPLOYED",
+  "CareerStage": "entry-level",
+  "CitizenBio": null
+ },
+ "canon": []
+}

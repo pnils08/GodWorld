@@ -1,0 +1,23 @@
+{
+ "popid": "POP-00495",
+ "name": "Rosalind Young",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Smoke Shop Owner",
+  "Neighborhood": "Laurel",
+  "OrginCity": "",
+  "BirthYear": "1996",
+  "ageAt2042": 46,
+  "Gender": "female",
+  "MaritalStatus": "married",
+  "spouseName": null,
+  "NumChildren": "3",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "SELF_EMPLOYED",
+  "CareerStage": "senior",
+  "CitizenBio": null
+ },
+ "canon": []
+}

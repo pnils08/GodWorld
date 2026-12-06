@@ -1,0 +1,23 @@
+{
+ "popid": "POP-00480",
+ "name": "Terrance Robinson",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Printmaker",
+  "Neighborhood": "Uptown",
+  "OrginCity": "",
+  "BirthYear": "1980",
+  "ageAt2042": 62,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "spouseName": null,
+  "NumChildren": "2",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "SELF_EMPLOYED",
+  "CareerStage": "senior",
+  "CitizenBio": null
+ },
+ "canon": []
+}

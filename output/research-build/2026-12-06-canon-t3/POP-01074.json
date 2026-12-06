@@ -1,0 +1,23 @@
+{
+ "popid": "POP-01074",
+ "name": "Denise Simmons",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "activist",
+  "Neighborhood": "Fruitvale",
+  "OrginCity": "",
+  "BirthYear": "2004",
+  "ageAt2042": 38,
+  "Gender": "",
+  "MaritalStatus": "single",
+  "spouseName": null,
+  "NumChildren": "0",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "West Oakland Stabilization Fund",
+  "CareerStage": "entry-level",
+  "CitizenBio": null
+ },
+ "canon": []
+}

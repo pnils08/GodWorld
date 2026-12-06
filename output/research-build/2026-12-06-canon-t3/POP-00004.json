@@ -1,0 +1,42 @@
+{
+ "popid": "POP-00004",
+ "name": "Lucia Polito",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Aura Wellness Practitioner",
+  "Neighborhood": "Fruitvale",
+  "OrginCity": "Oakland",
+  "BirthYear": "1987",
+  "ageAt2042": 55,
+  "Gender": "female",
+  "MaritalStatus": "married",
+  "spouseName": "Miguel Allen",
+  "NumChildren": "4",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "SELF_EMPLOYED",
+  "CareerStage": "retired",
+  "CitizenBio": "Saint Lucia in human form. Alias: The Gentle State of Balance. Born 1977, Fruitvale, Oakland. Appears as a kind, older woman with a gentle expression and soft eyes — her presence radiates calmness and quiet optimism. Her attire is casual and contemporary, reflecting the ordinary grace of a benevolent human being living among others. This is her earthly manifestation. Tier 1, Codex-Linked entity. She lives quietly in Fruitvale among the neighborhood's families and small businesses, part of the texture of the district without drawing attention to herself. The city does not know what she is. The newsroom has never written about her. She is simply present — in the way that balance is present when a place is working the way it should."
+ },
+ "canon": [
+  {
+   "cycle": "113",
+   "source": "saturday-sweep",
+   "title": "culture_c113_maria-keen_packet-v2_anthropic-claude-sonnet-5-5",
+   "text": "Lucia Polito founded it, and it is one of three programs the block now has on the books."
+  },
+  {
+   "cycle": 88,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 88 (Part 2)",
+   "text": "Lucia Polito Self-Employed, Fruitvale ------------------------------------------------------------ WHAT'S AHEAD ------------------------------------------------------------ -- OARI's 45-day window closes Friday."
+  },
+  {
+   "cycle": 88,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 88 (Part 1)",
+   "text": "Lucia Polito, 64, who I've known from her years of volunteering at St."
+  }
+ ]
+}

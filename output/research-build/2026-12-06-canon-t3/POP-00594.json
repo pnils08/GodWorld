@@ -1,0 +1,33 @@
+{
+ "popid": "POP-00594",
+ "name": "Robert Corliss",
+ "tier": "3",
+ "status": "Retired",
+ "row": {
+  "RoleType": "Retired Estuary Power & Gas Engineer",
+  "Neighborhood": "Lake Merritt",
+  "OrginCity": "Oakland",
+  "BirthYear": "1984",
+  "ageAt2042": 58,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "spouseName": "Mags Corliss",
+  "NumChildren": "2",
+  "childrenNames": [
+   "Sarah Corliss",
+   "Michael Corliss"
+  ],
+  "parentNames": [],
+  "employer": "Estuary Power & Gas",
+  "CareerStage": "retired",
+  "CitizenBio": "Middle name: James."
+ },
+ "canon": [
+  {
+   "cycle": 105,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Lore 105 (Full)",
+   "text": "Robert Corliss is 57, retired PG&E engineer, net worth over $2 million, zero debt."
+  }
+ ]
+}

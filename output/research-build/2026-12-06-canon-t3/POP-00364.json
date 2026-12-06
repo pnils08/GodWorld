@@ -1,0 +1,23 @@
+{
+ "popid": "POP-00364",
+ "name": "Kim Peru",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Retired",
+  "Neighborhood": "Rockridge",
+  "OrginCity": "",
+  "BirthYear": "1989",
+  "ageAt2042": 53,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "spouseName": null,
+  "NumChildren": "2",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "SELF_EMPLOYED",
+  "CareerStage": "senior",
+  "CitizenBio": null
+ },
+ "canon": []
+}

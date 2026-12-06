@@ -1,0 +1,30 @@
+{
+ "popid": "POP-00030",
+ "name": "Derek Simmons",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "A's Marketing Director",
+  "Neighborhood": "Jack London",
+  "OrginCity": "Oakland",
+  "BirthYear": "2003",
+  "ageAt2042": 39,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "spouseName": null,
+  "NumChildren": "1",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Oakland Athletics",
+  "CareerStage": "mid-career",
+  "CitizenBio": null
+ },
+ "canon": [
+  {
+   "cycle": "116",
+   "source": "saturday-sweep",
+   "title": "culture_c116_tamsin-pruitt_packet-v2_anthropic-claude-sonnet-5-5-0019",
+   "text": "Derek Simmons is the Oakland A's marketing director and lives in Jack London."
+  }
+ ]
+}

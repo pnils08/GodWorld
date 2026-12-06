@@ -1,0 +1,32 @@
+{
+ "popid": "POP-00706",
+ "name": "Rosa Ochoa",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Library Worker",
+  "Neighborhood": "Laurel",
+  "OrginCity": "",
+  "BirthYear": "1985",
+  "ageAt2042": 57,
+  "Gender": "female",
+  "MaritalStatus": "divorced",
+  "spouseName": null,
+  "NumChildren": "1",
+  "childrenNames": [
+   "Tomas Ochoa"
+  ],
+  "parentNames": [],
+  "employer": "Oakland Public Library System",
+  "CareerStage": "senior",
+  "CitizenBio": null
+ },
+ "canon": [
+  {
+   "cycle": "116",
+   "source": "saturday-sweep",
+   "title": "culture_c116_tamsin-pruitt_packet-v2_anthropic-claude-sonnet-5-5-0022",
+   "text": "Whatever Grand Lake knew of Marquee before, this page is where the new owner first appears. **Rosa Ochoa**, a library worker in Laurel, checked her front door lock three times this cycle, after everyone else in the house was asleep."
+  }
+ ]
+}

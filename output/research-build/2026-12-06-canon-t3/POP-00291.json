@@ -1,0 +1,36 @@
+{
+ "popid": "POP-00291",
+ "name": "Enzo Walker",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Plumber",
+  "Neighborhood": "Lake Merritt",
+  "OrginCity": "",
+  "BirthYear": "1987",
+  "ageAt2042": 55,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "spouseName": null,
+  "NumChildren": "2",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Coastline Construction",
+  "CareerStage": "senior",
+  "CitizenBio": null
+ },
+ "canon": [
+  {
+   "cycle": "114",
+   "source": "saturday-sweep",
+   "title": "business_c114_business-desk_packet-v2_anthropic-claude-opus-5-5",
+   "text": "Enzo Walker works as a plumber at Coastline Construction in West Oakland."
+  },
+  {
+   "cycle": "115",
+   "source": "saturday-sweep",
+   "title": "culture_c115_tamsin-pruitt_packet-v2_anthropic-claude-sonnet-5-5-0019",
+   "text": "Which game, or which night, the stub is from, the record does not say. **Enzo Walker, a plumber in Lake Merritt, unpacked a box that had stayed sealed since the last move (C115).** In the same cycle he got the kids through the bedtime routine."
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+{
+ "popid": "POP-01073",
+ "name": "Li Wei",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Studio Assistant",
+  "Neighborhood": "Fruitvale",
+  "OrginCity": "",
+  "BirthYear": "2016",
+  "ageAt2042": 26,
+  "Gender": "",
+  "MaritalStatus": "single",
+  "spouseName": null,
+  "NumChildren": "0",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Ridgeline Studio",
+  "CareerStage": "entry-level",
+  "CitizenBio": null
+ },
+ "canon": []
+}

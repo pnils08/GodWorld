@@ -1,0 +1,23 @@
+{
+ "popid": "POP-01163",
+ "name": "Rashida Coleman-Ortiz",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "OARI Team Lead",
+  "Neighborhood": "Fruitvale",
+  "OrginCity": "",
+  "BirthYear": "2004",
+  "ageAt2042": 38,
+  "Gender": "female",
+  "MaritalStatus": "single",
+  "spouseName": null,
+  "NumChildren": "0",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Oakland Alternative Response Initiative",
+  "CareerStage": "mid-career",
+  "CitizenBio": "Leads the Fruitvale crisis response team; bilingual, and insists every call gets answered in the language it came in."
+ },
+ "canon": []
+}

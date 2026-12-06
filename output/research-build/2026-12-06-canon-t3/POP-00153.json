@@ -1,0 +1,48 @@
+{
+ "popid": "POP-00153",
+ "name": "Jordan Velez",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Journalist, Economics & Labor",
+  "Neighborhood": "Uptown",
+  "OrginCity": "Oakland",
+  "BirthYear": "1994",
+  "ageAt2042": 48,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "spouseName": null,
+  "NumChildren": "4",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Bay Tribune",
+  "CareerStage": "senior",
+  "CitizenBio": null
+ },
+ "canon": [
+  {
+   "cycle": 114,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 114 (Frame)",
+   "text": "Jordan Velez runs Northgate Construction, one of three West Oakland building outfits."
+  },
+  {
+   "cycle": null,
+   "source": "drive-canon",
+   "title": "Name: Jordan Velez",
+   "text": "Name: Jordan Velez Role: Economics & Labor Correspondent Background: Oakland native; formerly covered port logistics; specializes in wage trends and workforce patterns; reads charts the way some people read street signs."
+  },
+  {
+   "cycle": 84,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Supplemental 84 (Part 2)",
+   "text": "|Reporter|StoryType|SignalSource|Headline|ArticleText|CulturalMentions| |--------|---------|-----------|--------|-----------|----------------| |Jordan Velez|feature|civic-initiative|The Footprint|Tech companies in Oakland generate $6.1M in annual business taxes and employ 700 workers directly, but hiring patterns (34% local) and geographic concentration in Jack London/Temescal corridor suggest benefits aren't distributed evenly."
+  },
+  {
+   "cycle": "117",
+   "source": "saturday-sweep",
+   "title": "business_c117_business-desk_packet-v2_anthropic-claude-sonnet-5-5",
+   "text": "Nobody on record can name them. **By Jordan Velez, Economics & Labor** The ledger says Oakland Casino Town in the Baylight District now has 94 employees."
+  }
+ ]
+}

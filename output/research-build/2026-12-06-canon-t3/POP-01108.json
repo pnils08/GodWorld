@@ -1,0 +1,36 @@
+{
+ "popid": "POP-01108",
+ "name": "Christine Nakamura",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Co-Founder, Gridiron Analytics",
+  "Neighborhood": "Jack London",
+  "OrginCity": "",
+  "BirthYear": "2008",
+  "ageAt2042": 34,
+  "Gender": "female",
+  "MaritalStatus": "single",
+  "spouseName": null,
+  "NumChildren": "0",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Gridiron Analytics",
+  "CareerStage": "mid-career",
+  "CitizenBio": null
+ },
+ "canon": [
+  {
+   "cycle": 84,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Supplemental 84 (Part 2)",
+   "text": "Christine Nakamura co‑founded Gridiron Analytics."
+  },
+  {
+   "cycle": 84,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Supplemental 84 (Part 1)",
+   "text": "Gridiron Analytics, founded 2038 by Daniel Yoon and Christine Nakamura, has eleven employees and provides sports analytics consulting to three MLB organizations, including the Oakland Athletics."
+  }
+ ]
+}

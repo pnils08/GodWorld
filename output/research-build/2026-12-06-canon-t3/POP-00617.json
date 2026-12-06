@@ -1,0 +1,48 @@
+{
+ "popid": "POP-00617",
+ "name": "Eleanor Rivera",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "BART Station Manager",
+  "Neighborhood": "West Oakland",
+  "OrginCity": "",
+  "BirthYear": "1996",
+  "ageAt2042": 46,
+  "Gender": "female",
+  "MaritalStatus": "married",
+  "spouseName": null,
+  "NumChildren": "1",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "BART Oakland Division",
+  "CareerStage": "senior",
+  "CitizenBio": null
+ },
+ "canon": [
+  {
+   "cycle": null,
+   "source": null,
+   "title": "",
+   "text": "[TYPE: edition | C97] Eleanor Rivera (BART Station Manager, West Oakland) appeared in Edition 97 in 1 section(s): Edition."
+  },
+  {
+   "cycle": "107",
+   "source": "saturday-sweep",
+   "title": "civic_c107_trevor-shimizu_packet-v2_deepseek-deepseek-chat",
+   "text": "Inside the station, Eleanor Rivera watches it all unfold from her post near the fare gates."
+  },
+  {
+   "cycle": null,
+   "source": null,
+   "title": "",
+   "text": "[TYPE: edition | C97] Edition 97 returning citizen: Eleanor Rivera (POP-00617, 45, West Oakland, BART station manager) — L2 on a safer West Oakland + the apprenticeship bill"
+  },
+  {
+   "cycle": "116",
+   "source": "saturday-sweep",
+   "title": "civic_c116_trevor-shimizu_packet-v2_anthropic-claude-sonnet-5-5",
+   "text": "Eleanor Rivera, the BART station manager at 12th St Oakland City Center, works from the booth beside the fare gates."
+  }
+ ]
+}

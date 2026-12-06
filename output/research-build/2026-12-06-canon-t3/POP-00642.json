@@ -1,0 +1,23 @@
+{
+ "popid": "POP-00642",
+ "name": "Ollie Campbell",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Bakery Worker",
+  "Neighborhood": "Jack London",
+  "OrginCity": "",
+  "BirthYear": "2010",
+  "ageAt2042": 32,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "spouseName": null,
+  "NumChildren": "1",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "SELF_EMPLOYED",
+  "CareerStage": "mid-career",
+  "CitizenBio": null
+ },
+ "canon": []
+}

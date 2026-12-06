@@ -1,0 +1,23 @@
+{
+ "popid": "POP-00212",
+ "name": "Jessie Hess",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Barista",
+  "Neighborhood": "Downtown",
+  "OrginCity": "",
+  "BirthYear": "1977",
+  "ageAt2042": 65,
+  "Gender": "male",
+  "MaritalStatus": "divorced",
+  "spouseName": null,
+  "NumChildren": "1",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Park Boulevard Cafe",
+  "CareerStage": "retired",
+  "CitizenBio": null
+ },
+ "canon": []
+}

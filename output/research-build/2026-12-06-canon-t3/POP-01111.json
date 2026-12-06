@@ -1,0 +1,66 @@
+{
+ "popid": "POP-01111",
+ "name": "Jasmine Torres",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Founder, Tenth Street Digital",
+  "Neighborhood": "KONO",
+  "OrginCity": "",
+  "BirthYear": "2010",
+  "ageAt2042": 32,
+  "Gender": "female",
+  "MaritalStatus": "married",
+  "spouseName": null,
+  "NumChildren": "0",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Tenth Street Digital",
+  "CareerStage": "mid-career",
+  "CitizenBio": null
+ },
+ "canon": [
+  {
+   "cycle": 84,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Supplemental 84 (Part 2)",
+   "text": "Jasmine Torres founded Tenth Street Digital."
+  },
+  {
+   "cycle": "115",
+   "source": "saturday-sweep",
+   "title": "culture_c115_tamsin-pruitt_packet-v2_anthropic-claude-sonnet-5-5-0023",
+   "text": "Jasmine Torres moved from Chinatown to KONO in cycle 115."
+  },
+  {
+   "cycle": 84,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Supplemental 84 (Part 1)",
+   "text": "Tenth Street Digital, founded 2040 by Jasmine Torres, employs five staff; the startup builds open‑source civic tools and holds a $180,000‑per‑year municipal consulting contract with the City of Oakland."
+  },
+  {
+   "cycle": "117",
+   "source": "saturday-sweep",
+   "title": "culture_c117_ines-sorensen_packet-v2_anthropic-claude-sonnet-5-5-1715",
+   "text": "\"I hope he stays\" can mean more than one thing, and I think he meant it as more than one. --- **Jasmine Torres** founded Tenth Street Digital in KONO."
+  },
+  {
+   "cycle": 84,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Supplemental 84 (Part 2)",
+   "text": "— Jasmine Torres (28, Tenth Street Digital) — Fruitvale native, self-taught developer, fixed the city's permitting bottleneck."
+  },
+  {
+   "cycle": null,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 88 (Part 1)",
+   "text": "Jasmine Torres, 28, grew up in Fruitvale and learned to code during a late-night conversation with a stranger at a coffee shop who worked in tech."
+  },
+  {
+   "cycle": "115",
+   "source": "saturday-sweep",
+   "title": "culture_c115_tamsin-pruitt_packet-v2_anthropic-claude-sonnet-5-5-0023",
+   "text": "In C114 Jorden felt a lift after the win. **Jasmine Torres** moved from Chinatown to KONO, for a better fit in the ledger's words."
+  }
+ ]
+}

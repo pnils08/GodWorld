@@ -1,0 +1,23 @@
+{
+ "popid": "POP-00770",
+ "name": "Kato Rivers",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Fitness Trainer",
+  "Neighborhood": "Laurel",
+  "OrginCity": "Oakland",
+  "BirthYear": "1998",
+  "ageAt2042": 44,
+  "Gender": "male",
+  "MaritalStatus": "single",
+  "spouseName": null,
+  "NumChildren": "0",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "SELF_EMPLOYED",
+  "CareerStage": "mid-career",
+  "CitizenBio": null
+ },
+ "canon": []
+}

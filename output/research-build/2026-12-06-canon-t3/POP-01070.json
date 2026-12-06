@@ -1,0 +1,23 @@
+{
+ "popid": "POP-01070",
+ "name": "Rosa Martinez",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Studio Assistant",
+  "Neighborhood": "Downtown",
+  "OrginCity": "",
+  "BirthYear": "2014",
+  "ageAt2042": 28,
+  "Gender": "",
+  "MaritalStatus": "single",
+  "spouseName": null,
+  "NumChildren": "0",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Bayline 6",
+  "CareerStage": "entry-level",
+  "CitizenBio": null
+ },
+ "canon": []
+}

@@ -1,0 +1,23 @@
+{
+ "popid": "POP-01172",
+ "name": "Arjun Venkataraman",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Chief of Emergency Medicine",
+  "Neighborhood": "Jack London",
+  "OrginCity": "",
+  "BirthYear": "1996",
+  "ageAt2042": 46,
+  "Gender": "male",
+  "MaritalStatus": "single",
+  "spouseName": null,
+  "NumChildren": "0",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Oakland Hospital",
+  "CareerStage": "senior",
+  "CitizenBio": "Heads the emergency department; keeps a whiteboard of every ambulance diversion and who made the call."
+ },
+ "canon": []
+}

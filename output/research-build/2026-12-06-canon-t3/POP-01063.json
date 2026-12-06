@@ -1,0 +1,30 @@
+{
+ "popid": "POP-01063",
+ "name": "Alma Vasquez",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "sculptor",
+  "Neighborhood": "Laurel",
+  "OrginCity": "",
+  "BirthYear": "1988",
+  "ageAt2042": 54,
+  "Gender": "",
+  "MaritalStatus": "single",
+  "spouseName": null,
+  "NumChildren": "0",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "SELF_EMPLOYED",
+  "CareerStage": "entry-level",
+  "CitizenBio": null
+ },
+ "canon": [
+  {
+   "cycle": 80,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 80 (Part 1)",
+   "text": "Sculptor Alma Vasquez has a new piece installed in KONO -- I saw it from the sidewalk, visible through a storefront window, a welded steel figure about four feet tall with its arms raised."
+  }
+ ]
+}

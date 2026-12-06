@@ -1,0 +1,23 @@
+{
+ "popid": "POP-01173",
+ "name": "Lucille Obuya",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Chief of Surgery",
+  "Neighborhood": "Piedmont Ave",
+  "OrginCity": "",
+  "BirthYear": "1991",
+  "ageAt2042": 51,
+  "Gender": "female",
+  "MaritalStatus": "married",
+  "spouseName": null,
+  "NumChildren": "0",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Oakland Hospital",
+  "CareerStage": "senior",
+  "CitizenBio": "Chief of surgery; trained two generations of residents in the same operating room."
+ },
+ "canon": []
+}

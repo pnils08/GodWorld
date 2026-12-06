@@ -1,0 +1,36 @@
+{
+ "popid": "POP-00449",
+ "name": "Teri Mitchell",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Graphic Designer",
+  "Neighborhood": "Uptown",
+  "OrginCity": "",
+  "BirthYear": "2000",
+  "ageAt2042": 42,
+  "Gender": "female",
+  "MaritalStatus": "single",
+  "spouseName": null,
+  "NumChildren": "0",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "SELF_EMPLOYED",
+  "CareerStage": "mid-career",
+  "CitizenBio": null
+ },
+ "canon": [
+  {
+   "cycle": "107",
+   "source": "saturday-sweep",
+   "title": "civic_c107_noah-tan_packet-v2_deepseek-deepseek-chat",
+   "text": "Teri Mitchell from Uptown observes that fog slows daily traffic and softens edges, seeing details she usually rushes past."
+  },
+  {
+   "cycle": "107",
+   "source": "saturday-sweep",
+   "title": "civic_c107_noah-tan_packet-v2_deepseek-deepseek-chat",
+   "text": "## INTAKE NAMES: Teri Mitchell | mentioned NAMES: Lonzo Jailon | quoted-source NAMES: Melton Neilon | mentioned STORYLINE: temescal-sonia-parikh-anomaly | advanced CLAIM: The fog this winter has been heavy, especially after recovering from being sick."
+  }
+ ]
+}

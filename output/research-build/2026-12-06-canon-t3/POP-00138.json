@@ -1,0 +1,23 @@
+{
+ "popid": "POP-00138",
+ "name": "Leonard Briggs",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "DEPUTY CHIEF OF COMMUNITY ENGAGEMENT",
+  "Neighborhood": "Lake Merritt",
+  "OrginCity": "Oakland",
+  "BirthYear": "1990",
+  "ageAt2042": 52,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "spouseName": null,
+  "NumChildren": "4",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Oakland Police Department",
+  "CareerStage": "mid-career",
+  "CitizenBio": null
+ },
+ "canon": []
+}

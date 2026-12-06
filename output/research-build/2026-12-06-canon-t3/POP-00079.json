@@ -1,0 +1,60 @@
+{
+ "popid": "POP-00079",
+ "name": "Frank Reyna",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Right Fielder, Oakland A's",
+  "Neighborhood": "Lake Merritt",
+  "OrginCity": "Pennsylvania",
+  "BirthYear": "2020",
+  "ageAt2042": 22,
+  "Gender": "male",
+  "MaritalStatus": "single",
+  "spouseName": null,
+  "NumChildren": "0",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Oakland Athletics",
+  "CareerStage": "early-career",
+  "CitizenBio": null
+ },
+ "canon": [
+  {
+   "cycle": "111",
+   "source": "saturday-sweep",
+   "title": "sports_c111_p-slayer_packet-v2_x-ai-grok-4-3",
+   "text": "Frank Reyna played 46 games in 2041, hitting 317 times, 14 home runs, and 34 RBIs."
+  },
+  {
+   "cycle": null,
+   "source": null,
+   "title": "",
+   "text": "[TYPE: edition | C94] Frank Reyna (RF, Oakland A's (call-up from Midland)) appeared in Edition 94 in 1 section(s): Edition."
+  },
+  {
+   "cycle": "113",
+   "source": "saturday-sweep",
+   "title": "sports_c113_anthony-raines_packet-v2_anthropic-claude-sonnet-5-5",
+   "text": "Frank Reyna has 164 at‑bats, a batting average of .317, 14 home runs, and 34 RBIs."
+  },
+  {
+   "cycle": 97,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 97 (Part 2)",
+   "text": "Frank Reyna (Oakland A's) hit two home runs in a separate game during the current series."
+  },
+  {
+   "cycle": "113",
+   "source": "saturday-sweep",
+   "title": "sports_c113_elliot-marbury_packet-v2_anthropic-claude-sonnet-5-5",
+   "text": "## The peer band Frank Reyna, Athletics, also a right fielder, has a 2041 dossier line of 46 games, 164 at-bats, 52 hits and 14 home runs."
+  },
+  {
+   "cycle": 94,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 94 (Part 1)",
+   "text": "# Reyna's Two-Homer Night POP-00001 | Vinnie Keane | DH/OF, Oakland A's POP-00003 | Mark Aitken | 1B, Oakland A's POP-00019 | Isley Kelley | SS, Oakland A's POP-00022 | Danny Horn | CF, Oakland A's POP-00037 | Brenda Okoro | Deputy Mayor (Community Affairs) POP-00054 | JR Rosado | LF, Las Vegas Aviators (AAA call-up to A's) POP-00079 | Frank Reyna | RF, Oakland A's (call-up from Midland) POP-00081 | Carmen Mesa | SP, Oakland A's POP-00527 | Mike Paulson | General Manager, Oakland A's POP-00533 |"
+  }
+ ]
+}

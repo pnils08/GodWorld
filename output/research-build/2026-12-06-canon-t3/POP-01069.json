@@ -1,0 +1,23 @@
+{
+ "popid": "POP-01069",
+ "name": "James Williams",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "community organizer",
+  "Neighborhood": "West Oakland",
+  "OrginCity": "",
+  "BirthYear": "2005",
+  "ageAt2042": 37,
+  "Gender": "",
+  "MaritalStatus": "single",
+  "spouseName": null,
+  "NumChildren": "0",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "West Oakland Stabilization Fund",
+  "CareerStage": "entry-level",
+  "CitizenBio": null
+ },
+ "canon": []
+}

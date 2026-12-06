@@ -1,0 +1,23 @@
+{
+ "popid": "POP-00488",
+ "name": "Rupert Ochoa",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Mutual Aid Network Organizer",
+  "Neighborhood": "Fruitvale",
+  "OrginCity": "",
+  "BirthYear": "1972",
+  "ageAt2042": 70,
+  "Gender": "male",
+  "MaritalStatus": "divorced",
+  "spouseName": null,
+  "NumChildren": "2",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "West Oakland Community Center",
+  "CareerStage": "retired",
+  "CitizenBio": null
+ },
+ "canon": []
+}

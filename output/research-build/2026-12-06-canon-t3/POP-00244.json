@@ -1,0 +1,23 @@
+{
+ "popid": "POP-00244",
+ "name": "Derlik Green",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Delivery Driver",
+  "Neighborhood": "Downtown",
+  "OrginCity": "",
+  "BirthYear": "2000",
+  "ageAt2042": 42,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "spouseName": null,
+  "NumChildren": "5",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "UNTRACKED",
+  "CareerStage": "mid-career",
+  "CitizenBio": null
+ },
+ "canon": []
+}

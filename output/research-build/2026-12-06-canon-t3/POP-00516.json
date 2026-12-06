@@ -1,0 +1,23 @@
+{
+ "popid": "POP-00516",
+ "name": "Luis Mitchell",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Barista",
+  "Neighborhood": "Temescal",
+  "OrginCity": "",
+  "BirthYear": "2012",
+  "ageAt2042": 30,
+  "Gender": "male",
+  "MaritalStatus": "single",
+  "spouseName": null,
+  "NumChildren": "0",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "SELF_EMPLOYED",
+  "CareerStage": "mid-career",
+  "CitizenBio": null
+ },
+ "canon": []
+}

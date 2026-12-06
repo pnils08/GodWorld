@@ -1,0 +1,23 @@
+{
+ "popid": "POP-00218",
+ "name": "Joel Wren",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Mechanic",
+  "Neighborhood": "West Oakland",
+  "OrginCity": "",
+  "BirthYear": "1987",
+  "ageAt2042": 55,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "spouseName": null,
+  "NumChildren": "1",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "AC Transit",
+  "CareerStage": "senior",
+  "CitizenBio": null
+ },
+ "canon": []
+}

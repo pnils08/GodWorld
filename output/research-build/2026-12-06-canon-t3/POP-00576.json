@@ -1,0 +1,23 @@
+{
+ "popid": "POP-00576",
+ "name": "Beth Hayes",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Landscaper",
+  "Neighborhood": "West Oakland",
+  "OrginCity": "",
+  "BirthYear": "1976",
+  "ageAt2042": 66,
+  "Gender": "female",
+  "MaritalStatus": "widowed",
+  "spouseName": null,
+  "NumChildren": "1",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Oakland Parks & Recreation",
+  "CareerStage": "retired",
+  "CitizenBio": null
+ },
+ "canon": []
+}

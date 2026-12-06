@@ -1,0 +1,114 @@
+{
+ "popid": "POP-00790",
+ "name": "Marcus Webb",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "OEWD Program Director",
+  "Neighborhood": "Downtown",
+  "OrginCity": "Oakland",
+  "BirthYear": "2000",
+  "ageAt2042": 42,
+  "Gender": "male",
+  "MaritalStatus": "single",
+  "spouseName": null,
+  "NumChildren": "0",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "West Oakland Stabilization Fund",
+  "CareerStage": "mid-career",
+  "CitizenBio": null
+ },
+ "canon": [
+  {
+   "cycle": null,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 86 (Part 1)",
+   "text": "Marcus Webb is the program director for the West Oakland Stabilization Fund."
+  },
+  {
+   "cycle": null,
+   "source": "drive-archive",
+   "title": "mara_directive_c99",
+   "text": "## Marcus Webb — OEWD Director, West Oakland Stabilization Fund ⚑ ESCALATION ---"
+  },
+  {
+   "cycle": null,
+   "source": null,
+   "title": "",
+   "text": "Marcus Webb (OEWD Director) appeared in Edition 90 in 1 section(s): FRONT PAGE."
+  },
+  {
+   "cycle": null,
+   "source": null,
+   "title": "",
+   "text": "Marcus Webb (Stab Fund Program Director) appeared in Edition 91 in 1 section(s): ACCOUNTABILITY."
+  },
+  {
+   "cycle": null,
+   "source": "drive-archive",
+   "title": "mara_directive_c99",
+   "text": "## Marcus Webb — OEWD Director, West Oakland Stabilization Fund ⚑ ESCALATION - **Silence consequence:** The get-well plan's first accountability cycle passes without a result."
+  },
+  {
+   "cycle": null,
+   "source": "drive-archive",
+   "title": "mara_directive_c99",
+   "text": "## Marcus Webb — OEWD Director, West Oakland Stabilization Fund ⚑ ESCALATION - **Agent:** `civic-project-stabilization-fund` - **Address:** Brenda Okoro's get-well plan put your name and a number on the record — six disbursements per month, full fund by C106 — and this is the first cycle it runs; publish month-one results: how many checks moved, to whom by category, what the running pace means for the woman on Wood Street who has been waiting eighteen months."
+  },
+  {
+   "cycle": null,
+   "source": null,
+   "title": "",
+   "text": "OEWD Director Marcus Webb appeared in Edition 90 in 1 section(s): BUSINESS."
+  },
+  {
+   "cycle": null,
+   "source": "drive-archive",
+   "title": "mara_directive_c99",
+   "text": "## Marcus Webb — OEWD Director, West Oakland Stabilization Fund ⚑ ESCALATION - **Why:** Eighteen disbursements out of two hundred and eighty."
+  },
+  {
+   "cycle": null,
+   "source": null,
+   "title": "",
+   "text": "[TYPE: edition | C98] Edition 98 returning citizen: Marcus Webb — Director, West Oakland Stabilization Fund; accountable operator on the disbursement schedule (C1)"
+  },
+  {
+   "cycle": null,
+   "source": null,
+   "title": "",
+   "text": "[TYPE: edition | C93] Edition 93 returning citizen: Marcus Webb — Stabilization Fund Director"
+  },
+  {
+   "cycle": null,
+   "source": null,
+   "title": "",
+   "text": "[TYPE: edition | C95] Edition 95 returning citizen: Marcus Webb — OEWD Program Director, throughput confirmation (C1)"
+  },
+  {
+   "cycle": null,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 90 (Part 1)",
+   "text": "The West Oakland Emergency Stabilization Fund moved disbursement authority from OEWD Director Marcus Webb to Deputy Mayor Brenda Okoro in September 2041."
+  },
+  {
+   "cycle": null,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 90 (Full)",
+   "text": "The West Oakland Stabilization Fund disbursement authority was moved from OEWD Director Marcus Webb to Deputy Mayor Brenda Okoro in September 2041 due to processing delays."
+  },
+  {
+   "cycle": "112",
+   "source": "saturday-sweep",
+   "title": "culture_c112_ines-sorensen_packet-v2_x-ai-grok-4-3-1814",
+   "text": "Marcus Webb, OEWD Program Director, Downtown, after work on his own page in cycle 112."
+  },
+  {
+   "cycle": 113,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 113 (Frame)",
+   "text": "Marcus Webb, who runs a program at OEWD and lives Downtown, feels the stall in the applications on his desk."
+  }
+ ]
+}

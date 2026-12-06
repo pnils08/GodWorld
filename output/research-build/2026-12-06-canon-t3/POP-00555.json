@@ -1,0 +1,30 @@
+{
+ "popid": "POP-00555",
+ "name": "Mariano Rosales",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Closing Pitcher, Oakland As",
+  "Neighborhood": "Jack London",
+  "OrginCity": "Utah",
+  "BirthYear": "2015",
+  "ageAt2042": 27,
+  "Gender": "male",
+  "MaritalStatus": "single",
+  "spouseName": null,
+  "NumChildren": "0",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Oakland Athletics",
+  "CareerStage": "early-career",
+  "CitizenBio": " A's closer."
+ },
+ "canon": [
+  {
+   "cycle": null,
+   "source": "drive-archive",
+   "title": "TrueSource_TransactionPage__2041_v1.0",
+   "text": "The Oakland A's acquired relief pitcher (CP) Mariano Rosales (26, 89 OVR) from the Orioles in exchange for Ross Cabral, Edmundo Peña, and Reggie McGregor."
+  }
+ ]
+}

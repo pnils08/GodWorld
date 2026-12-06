@@ -1,0 +1,72 @@
+{
+ "popid": "POP-00156",
+ "name": "Angela Reyes",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Journalist, Education",
+  "Neighborhood": "Jack London",
+  "OrginCity": "Oakland",
+  "BirthYear": "1985",
+  "ageAt2042": 57,
+  "Gender": "female",
+  "MaritalStatus": "married",
+  "spouseName": null,
+  "NumChildren": "0",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Bay Tribune",
+  "CareerStage": "senior",
+  "CitizenBio": null
+ },
+ "canon": [
+  {
+   "cycle": null,
+   "source": "drive-canon",
+   "title": "Name: Angela Reyes",
+   "text": "Name: Angela Reyes Role: Oakland Schools & Youth Programs Reporter Background: Former teacher; covers OUSD, charter schools, youth athletics, after-school programs; strong community relationships."
+  },
+  {
+   "cycle": null,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 88 (Part 1)",
+   "text": "|Reporter |StoryType|SignalSource|Headline |ArticleText |CulturalMentions | |--------------|---------|------------|--------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------| |Angela Reyes |feature |education |The First Week: Four Oakland Schools, Four Neighborhoods|First week of school at Fruitvale Bi"
+  },
+  {
+   "cycle": null,
+   "source": "drive-canon",
+   "title": "Bay_Tribune_Oakland_Media_Cannon_Text_Mirror_Full_2026-01-07.txt (Part 3)",
+   "text": "Tone: clear, science-first, never sensational. ────────────────────────────── EDUCATION DESK — Angela Reyes2_11 ────────────────────────────── EDUCATION DESK — Angela Reyes SCHOOL RHYTHMS RETURN TO MID-SEASON NORMALS Across multiple cycles, Oakland schools reported stable attendance, no closures, no substitute-teacher surges, and standard after-school program participation."
+  },
+  {
+   "cycle": null,
+   "source": "drive-canon",
+   "title": "EDUCATION DESK — Angela Reyes2_11",
+   "text": "EDUCATION DESK — Angela Reyes SCHOOL RHYTHMS RETURN TO MID-SEASON NORMALS Across multiple cycles, Oakland schools reported stable attendance, no closures, no substitute-teacher surges, and standard after-school program participation."
+  },
+  {
+   "cycle": "107",
+   "source": "saturday-sweep",
+   "title": "civic_c107_angela-reyes_packet-v2_deepseek-deepseek-chat",
+   "text": "Angela Reyes In Rockridge, Mei Wong watches the afternoon pick-up line from the steps of the after-school program where she works."
+  },
+  {
+   "cycle": "118",
+   "source": "saturday-sweep",
+   "title": "civic_c118_angela-reyes_packet-v2_anthropic-claude-sonnet-5-5",
+   "text": "In Classrooms and Gyms, Nobody Has Seen It Start. *By Angela Reyes, Schools & Youth* When I taught, I learned to watch what kids talked about at the door before the bell."
+  },
+  {
+   "cycle": 88,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Supplemental 88 (Part 2)",
+   "text": "## INTAKE NEW_CITIZEN: Angela Reyes | — | new | journalist, culture desk, first published byline in education supplemental CITIZEN: Brianna Nguyen | — | quoted | Fruitvale parent, 2 children at Fruitvale Bilingual CITIZEN: Tomás Aguilar | — | quoted | Fruitvale parent, daughter transferred from Hayward CITIZEN: Jamal Thompson | — | quoted | East Oakland parent, son in Ellison's 5th grade CITIZEN: Priya Marchetti | — | quoted | Temescal parent, 4th-grader and 1st-grader at Claremont Hills CITIZEN"
+  },
+  {
+   "cycle": null,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 88 (Part 1)",
+   "text": "|Angela Reyes |feature |education |The First Week: Four Oakland Schools, Four Neighborhoods|First week of school at Fruitvale Bilingual, Allen Temple Academy, Claremont Hills Elementary, and OUASA — teachers, classrooms, parents, and the tech in the walls|Fruitvale,East Oakland,Rockridge,KONO,OUSD,bilingual| |Angela Reyes |feature |education |After the Bell: Youth Life in 2041 Oakland |Where Oakland kids go when school ends at 3:15 — Fruitvale Rec Center, Allen Temple tutoring, Gridiron Analytic"
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "popid": "POP-01079",
+ "name": "Dillon Brooks",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "SF / The Oaks",
+  "Neighborhood": "West Oakland",
+  "OrginCity": "",
+  "BirthYear": "2013",
+  "ageAt2042": 29,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "spouseName": null,
+  "NumChildren": "0",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Oakland Oaks",
+  "CareerStage": "mid-career",
+  "CitizenBio": "Newly added wing for the Oakland Oaks. Outspoken veteran presence; answered Draymond Green publicly during the C104 preseason while the front office took the high road."
+ },
+ "canon": [
+  {
+   "cycle": 99,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 99 (Full)",
+   "text": "## OAKLAND OAKS INAUGURAL OFFSEASON: THE VILLAIN BLUEPRINT - Dillon Brooks — Forward, Oakland Oaks ############################################################ CITIZEN USAGE LOG ############################################################ [SECTION] OAKLAND OAKS INAUGURAL OFFSEASON: THE VILLAIN BLUEPRINT - Mike Paulson (POP-00527) - mentioned as architect of the defense and trades - Wilson Shepard (POP-01022) - mentioned as head coach implementing the 99-hustle system - Adash Stanley (POP-01023) "
+  },
+  {
+   "cycle": 99,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 99 (Full)",
+   "text": "## OAKLAND OAKS INAUGURAL OFFSEASON: THE VILLAIN BLUEPRINT The dogs are loose in Oakland. *** ############################################################ NAMES INDEX ############################################################ - POP-00527 | Mike Paulson | General Manager, Oakland A's & Oaks - POP-01022 | Wilson Shepard | Head Coach, Oakland Oaks - POP-01023 | Adash Stanley | Point Guard, Oakland Oaks - AJ Dybantsa — Forward, Oakland Oaks - Dame Sarr — Guard, Oakland Oaks - Coen Carr — Forward, "
+  },
+  {
+   "cycle": 99,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Supplemental 99 (Full)",
+   "text": "This entire roster—from the defensive torture chamber off the bench featuring Jose Alvarado and Dillon Brooks, to the scoring brilliance of Dybantsa—is designed to overwhelm."
+  }
+ ]
+}

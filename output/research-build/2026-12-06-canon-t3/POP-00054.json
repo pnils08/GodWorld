@@ -1,0 +1,36 @@
+{
+ "popid": "POP-00054",
+ "name": "JR Rosado",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Left Fielder, Oakland A's",
+  "Neighborhood": "Piedmont Ave",
+  "OrginCity": "Dominican Republic",
+  "BirthYear": "2015",
+  "ageAt2042": 27,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "spouseName": null,
+  "NumChildren": "1",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Oakland Athletics",
+  "CareerStage": "early-career",
+  "CitizenBio": null
+ },
+ "canon": [
+  {
+   "cycle": "113",
+   "source": "saturday-sweep",
+   "title": "sports_c113_anthony-raines_packet-v2_anthropic-claude-sonnet-5-5",
+   "text": "JR Rosado has 184 at‑bats, a batting average of .298, 7 home runs, and 27 RBIs."
+  },
+  {
+   "cycle": "113",
+   "source": "saturday-sweep",
+   "title": "sports_c113_anthony-raines_packet-v2_anthropic-claude-sonnet-5-5",
+   "text": "## Rosado is the redundancy JR Rosado's line is 184 at-bats, .298, 7 home runs and 27 RBI, with 57 hits, 12 walks and 23 strikeouts."
+  }
+ ]
+}

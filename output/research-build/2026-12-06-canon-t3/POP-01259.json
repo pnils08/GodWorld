@@ -1,0 +1,23 @@
+{
+ "popid": "POP-01259",
+ "name": "Ellis Shaw",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Founder, SpeedyBurger",
+  "Neighborhood": "Lake Merritt",
+  "OrginCity": "",
+  "BirthYear": "1994",
+  "ageAt2042": 48,
+  "Gender": "male",
+  "MaritalStatus": "single",
+  "spouseName": null,
+  "NumChildren": "0",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "SpeedyBurger",
+  "CareerStage": "senior",
+  "CitizenBio": "Founder of SpeedyBurger. His parents ran a small diner while he was in high school; when his father retired he reimagined it as SpeedyBurger, and he is expanding it location by location."
+ },
+ "canon": []
+}

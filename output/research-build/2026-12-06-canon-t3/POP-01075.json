@@ -1,0 +1,23 @@
+{
+ "popid": "POP-01075",
+ "name": "Marcus Duval",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "actor",
+  "Neighborhood": "Laurel",
+  "OrginCity": "",
+  "BirthYear": "1986",
+  "ageAt2042": 56,
+  "Gender": "",
+  "MaritalStatus": "single",
+  "spouseName": null,
+  "NumChildren": "0",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Bayline 6",
+  "CareerStage": "entry-level",
+  "CitizenBio": null
+ },
+ "canon": []
+}

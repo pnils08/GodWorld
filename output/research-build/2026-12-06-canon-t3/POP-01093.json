@@ -1,0 +1,30 @@
+{
+ "popid": "POP-01093",
+ "name": "Marguerite Salcedo",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Managing Partner, Anchor Build",
+  "Neighborhood": "Piedmont Ave",
+  "OrginCity": "",
+  "BirthYear": "1988",
+  "ageAt2042": 54,
+  "Gender": "female",
+  "MaritalStatus": "married",
+  "spouseName": null,
+  "NumChildren": "1",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Anchor Build",
+  "CareerStage": "mid-career",
+  "CitizenBio": "Structural engineer who runs Anchor Build's Bay Area practice from Jack London. Known for delivering waterfront work on schedule and for not suffering change orders."
+ },
+ "canon": [
+  {
+   "cycle": "116",
+   "source": "saturday-sweep",
+   "title": "culture_c116_ines-sorensen_packet-v2_anthropic-claude-sonnet-5-5-0021",
+   "text": "Marguerite Salcedo is managing partner at Anchor Build and lives on Piedmont Ave."
+  }
+ ]
+}

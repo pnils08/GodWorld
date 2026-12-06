@@ -1,0 +1,66 @@
+{
+ "popid": "POP-00194",
+ "name": "Yu Zen",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Commercial Insurance Broker",
+  "Neighborhood": "Rockridge",
+  "OrginCity": "",
+  "BirthYear": "1990",
+  "ageAt2042": 52,
+  "Gender": "female",
+  "MaritalStatus": "married",
+  "spouseName": null,
+  "NumChildren": "5",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "SELF_EMPLOYED",
+  "CareerStage": "senior",
+  "CitizenBio": null
+ },
+ "canon": [
+  {
+   "cycle": "117",
+   "source": "saturday-sweep",
+   "title": "civic_c117_lila-mezran_packet-v2_anthropic-claude-sonnet-5-5",
+   "text": "Priya Narang owns the citywide gap of no named patients in hospital care; the ledger marks Yu Zen active despite office discharge dates and his continued inpatient account."
+  },
+  {
+   "cycle": "107",
+   "source": "saturday-sweep",
+   "title": "civic_c107_noah-tan_packet-v2_deepseek-deepseek-chat",
+   "text": "Yu Zen reports a concentrated illness surge in Chinatown and East Oakland from a hospital bed in Rockridge."
+  },
+  {
+   "cycle": "107",
+   "source": "saturday-sweep",
+   "title": "civic_c107_lila-mezran_packet-v2_deepseek-deepseek-chat",
+   "text": "## INTAKE NAMES: Yu Zen | quoted-source NAMES: Teri Mitchell | mentioned STORYLINE: chinatown-yu-zen-beat-health | advanced HOOD: Chinatown CLAIM: From this hospital bed, all I hear are the nurses talking about how Chinatown's been hit hard."
+  },
+  {
+   "cycle": 112,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 112 (Frame)",
+   "text": "\"Yu Zen's file is still open on my desk,\" the EMS director wrote."
+  },
+  {
+   "cycle": "112",
+   "source": "saturday-sweep",
+   "title": "civic_c112_lila-mezran_packet-v2_anthropic-claude-haiku-5-5",
+   "text": "Yu Zen wrote out the problem from a hospital bed in Rockridge, where he works as a commercial insurance broker."
+  },
+  {
+   "cycle": "107",
+   "source": "saturday-sweep",
+   "title": "civic_c107_lila-mezran_packet-v2_deepseek-deepseek-chat",
+   "text": "# Chinatown's Illness Toll Ripples Through Tight-Knit Community From her hospital bed in Rockridge, Yu Zen listens to the nurses' hushed exchanges about neighborhood impacts."
+  },
+  {
+   "cycle": "112",
+   "source": "saturday-sweep",
+   "title": "civic_c112_lila-mezran_packet-v2_anthropic-claude-haiku-5-5",
+   "text": "He was admitted in the same cycle as Yu Zen and speaks from his own hospital stretch."
+  }
+ ]
+}

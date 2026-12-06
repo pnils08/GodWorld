@@ -1,0 +1,23 @@
+{
+ "popid": "POP-00443",
+ "name": "Ace Hill",
+ "tier": "3",
+ "status": "Retired",
+ "row": {
+  "RoleType": "ESL Teacher",
+  "Neighborhood": "Fruitvale",
+  "OrginCity": "",
+  "BirthYear": "1969",
+  "ageAt2042": 73,
+  "Gender": "female",
+  "MaritalStatus": "married",
+  "spouseName": null,
+  "NumChildren": "4",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Oakland City Schools",
+  "CareerStage": "retired",
+  "CitizenBio": null
+ },
+ "canon": []
+}

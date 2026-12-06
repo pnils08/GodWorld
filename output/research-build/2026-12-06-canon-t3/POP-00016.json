@@ -1,0 +1,23 @@
+{
+ "popid": "POP-00016",
+ "name": "Simon Leary",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Journalist, The Long View Columnist",
+  "Neighborhood": "Rockridge",
+  "OrginCity": "Oakland",
+  "BirthYear": "2005",
+  "ageAt2042": 37,
+  "Gender": "male",
+  "MaritalStatus": "single",
+  "spouseName": null,
+  "NumChildren": "0",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Bay Tribune",
+  "CareerStage": "mid-career",
+  "CitizenBio": null
+ },
+ "canon": []
+}

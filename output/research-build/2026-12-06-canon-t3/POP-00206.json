@@ -1,0 +1,42 @@
+{
+ "popid": "POP-00206",
+ "name": "Omar Lingio",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Vintage Clothing Store Owner",
+  "Neighborhood": "Temescal",
+  "OrginCity": "",
+  "BirthYear": "1975",
+  "ageAt2042": 67,
+  "Gender": "male",
+  "MaritalStatus": "widowed",
+  "spouseName": null,
+  "NumChildren": "4",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "SELF_EMPLOYED",
+  "CareerStage": "retired",
+  "CitizenBio": null
+ },
+ "canon": [
+  {
+   "cycle": "113",
+   "source": "saturday-sweep",
+   "title": "culture_c113_ines-sorensen_packet-v2_x-ai-grok-4-3-2321",
+   "text": "Omar Lingio is a Vintage Clothing Store Owner in Temescal."
+  },
+  {
+   "cycle": "113",
+   "source": "saturday-sweep",
+   "title": "culture_c113_ines-sorensen_packet-v2_x-ai-grok-4-3-2321",
+   "text": "Omar Lingio, Vintage Clothing Store Owner in Temescal, answering to the feeling in the neighborhood when the team is hot."
+  },
+  {
+   "cycle": "109",
+   "source": "saturday-sweep",
+   "title": "culture_c109_maria-keen_packet-v2_anthropic-claude-sonnet-5",
+   "text": "## INTAKE NAMES: Jackson Sift | quoted-source NAMES: Omar Lingio | mentioned NAMES: Marc Allie | quoted-source NAMES: Yammie Perez | quoted-source HOOD: Temescal CLAIM: You know, it's moments like those that remind me why I love Temescal so much."
+  }
+ ]
+}

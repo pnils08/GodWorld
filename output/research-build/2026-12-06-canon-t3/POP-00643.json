@@ -1,0 +1,23 @@
+{
+ "popid": "POP-00643",
+ "name": "Guadalupe Lupe",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Bartender",
+  "Neighborhood": "Jack London",
+  "OrginCity": "",
+  "BirthYear": "2005",
+  "ageAt2042": 37,
+  "Gender": "female",
+  "MaritalStatus": "divorced",
+  "spouseName": null,
+  "NumChildren": "0",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Green & Gold Tavern",
+  "CareerStage": "mid-career",
+  "CitizenBio": null
+ },
+ "canon": []
+}

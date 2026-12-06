@@ -1,0 +1,23 @@
+{
+ "popid": "POP-00437",
+ "name": "Amelia Kim",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Fashion Designer",
+  "Neighborhood": "Uptown",
+  "OrginCity": "",
+  "BirthYear": "1969",
+  "ageAt2042": 73,
+  "Gender": "female",
+  "MaritalStatus": "married",
+  "spouseName": null,
+  "NumChildren": "2",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "SELF_EMPLOYED",
+  "CareerStage": "retired",
+  "CitizenBio": null
+ },
+ "canon": []
+}

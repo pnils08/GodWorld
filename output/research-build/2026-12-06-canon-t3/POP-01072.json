@@ -1,0 +1,23 @@
+{
+ "popid": "POP-01072",
+ "name": "Lumi Crest",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "influencer",
+  "Neighborhood": "Rockridge",
+  "OrginCity": "",
+  "BirthYear": "2004",
+  "ageAt2042": 38,
+  "Gender": "",
+  "MaritalStatus": "single",
+  "spouseName": null,
+  "NumChildren": "0",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "OakTown Echo",
+  "CareerStage": "entry-level",
+  "CitizenBio": null
+ },
+ "canon": []
+}

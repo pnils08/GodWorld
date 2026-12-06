@@ -1,0 +1,25 @@
+{
+ "popid": "POP-00641",
+ "name": "Hector Campbell",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Taxi Driver",
+  "Neighborhood": "Rockridge",
+  "OrginCity": "",
+  "BirthYear": "1995",
+  "ageAt2042": 47,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "spouseName": null,
+  "NumChildren": "1",
+  "childrenNames": [
+   "Salma Campbell"
+  ],
+  "parentNames": [],
+  "employer": "UNTRACKED",
+  "CareerStage": "senior",
+  "CitizenBio": null
+ },
+ "canon": []
+}

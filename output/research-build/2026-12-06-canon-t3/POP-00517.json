@@ -1,0 +1,23 @@
+{
+ "popid": "POP-00517",
+ "name": "Shai Diaz",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Mover",
+  "Neighborhood": "Fruitvale",
+  "OrginCity": "",
+  "BirthYear": "2006",
+  "ageAt2042": 36,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "spouseName": null,
+  "NumChildren": "0",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Mayday Movers",
+  "CareerStage": "mid-career",
+  "CitizenBio": null
+ },
+ "canon": []
+}

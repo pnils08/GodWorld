@@ -1,0 +1,23 @@
+{
+ "popid": "POP-00200",
+ "name": "Evan Lewis",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Bus driver",
+  "Neighborhood": "Laurel",
+  "OrginCity": "",
+  "BirthYear": "1987",
+  "ageAt2042": 55,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "spouseName": null,
+  "NumChildren": "0",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "AC Transit",
+  "CareerStage": "senior",
+  "CitizenBio": null
+ },
+ "canon": []
+}

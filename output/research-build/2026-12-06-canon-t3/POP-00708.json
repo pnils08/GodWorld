@@ -1,0 +1,25 @@
+{
+ "popid": "POP-00708",
+ "name": "Dyami Mitchell",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Graffiti Restoration Artist",
+  "Neighborhood": "Uptown",
+  "OrginCity": "",
+  "BirthYear": "1991",
+  "ageAt2042": 51,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "spouseName": null,
+  "NumChildren": "1",
+  "childrenNames": [
+   "Tariq Mitchell"
+  ],
+  "parentNames": [],
+  "employer": "SELF_EMPLOYED",
+  "CareerStage": "senior",
+  "CitizenBio": null
+ },
+ "canon": []
+}

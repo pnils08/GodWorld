@@ -1,0 +1,23 @@
+{
+ "popid": "POP-01142",
+ "name": "Tomas Reinholt",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Police Lieutenant",
+  "Neighborhood": "Laurel",
+  "OrginCity": "",
+  "BirthYear": "1998",
+  "ageAt2042": 44,
+  "Gender": "male",
+  "MaritalStatus": "single",
+  "spouseName": null,
+  "NumChildren": "0",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Oakland Police Department",
+  "CareerStage": "mid-career",
+  "CitizenBio": "Heads the investigations unit; a careful file-builder who distrusts a case that closes too quickly."
+ },
+ "canon": []
+}

@@ -1,0 +1,84 @@
+{
+ "popid": "POP-00772",
+ "name": "Beverly Hayes",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Community Director, West Oakland Community Center",
+  "Neighborhood": "West Oakland",
+  "OrginCity": "Oakland",
+  "BirthYear": "1983",
+  "ageAt2042": 59,
+  "Gender": "female",
+  "MaritalStatus": "single",
+  "spouseName": null,
+  "NumChildren": "0",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "West Oakland Community Center",
+  "CareerStage": "mid-career",
+  "CitizenBio": null
+ },
+ "canon": [
+  {
+   "cycle": null,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 90 (Part 1)",
+   "text": "Beverly Hayes received an $18,500 disbursement from the West Oakland Emergency Stabilization Fund in October 2041."
+  },
+  {
+   "cycle": null,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 86 (Part 1)",
+   "text": "Beverly Hayes is a 58-year-old home health aide from West Oakland who qualified for $18,500 in relocation assistance from the West Oakland Stabilization Fund."
+  },
+  {
+   "cycle": null,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 87 (Part 1)",
+   "text": "Beverly Hayes received $18,500 in relocation assistance from the West Oakland Emergency Stabilization Fund."
+  },
+  {
+   "cycle": null,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 86 (Part 2)",
+   "text": "Beverly Hayes is a 58-year-old home health aide from West Oakland who was approved for $18,500 in relocation assistance."
+  },
+  {
+   "cycle": null,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 90 (Part 2)",
+   "text": "Beverly Hayes is a 58-year-old home health aide from West Oakland who received an $18,500 Stabilization Fund check in October 2041 after an eight-month wait."
+  },
+  {
+   "cycle": null,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 86 (Part 3)",
+   "text": "Beverly Hayes is a 58-year-old home health aide from West Oakland with a $38,000 income who has been approved for $18,500 from the West Oakland Stabilization Fund."
+  },
+  {
+   "cycle": 86,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 86 (Part 1)",
+   "text": "Marcus Webb, the program director for the West Oakland Stabilization Fund, drafted Beverly Hayes's determination letter the same week his office completed its first review of 18 applications."
+  },
+  {
+   "cycle": null,
+   "source": null,
+   "title": "",
+   "text": "[TYPE: edition | C94] Beverly Hayes (Community Director, West Oakland Community Center) appeared in Edition 94 in 1 section(s): Edition."
+  },
+  {
+   "cycle": 90,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 90 (Part 1)",
+   "text": "Beverly Hayes, a 58‑year‑old home health aide from West Oakland, will receive an $18,500 check for the fund in the upcoming week."
+  },
+  {
+   "cycle": null,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 90 (Full)",
+   "text": "Beverly Hayes, a 58-year-old home health aide from West Oakland, received an $18,500 Stabilization Fund check in October 2041 after an eight-month wait."
+  }
+ ]
+}

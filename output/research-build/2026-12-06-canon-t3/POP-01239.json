@@ -1,0 +1,30 @@
+{
+ "popid": "POP-01239",
+ "name": "Giancarlo Hernandez",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Third Baseman, Oakland A's",
+  "Neighborhood": "West Oakland",
+  "OrginCity": "Dominican Republic",
+  "BirthYear": "2019",
+  "ageAt2042": 23,
+  "Gender": "male",
+  "MaritalStatus": "single",
+  "spouseName": null,
+  "NumChildren": "0",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Oakland Athletics",
+  "CareerStage": "early-career",
+  "CitizenBio": "Came up in the Philadelphia Phillies system as a first round pick and was traded to Oakland in C116. A glove-first third baseman, new to the city."
+ },
+ "canon": [
+  {
+   "cycle": "116",
+   "source": "saturday-sweep",
+   "title": "sports_c116_p-slayer_packet-v2_x-ai-grok-4-3",
+   "text": "Some folks are still reeling from Mark Aitken leaving for Colorado, and now with Giancarlo Hernandez coming in, people are wondering what that means for Kevin Clark's chances."
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+{
+ "popid": "POP-00498",
+ "name": "Beatrix Santos",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Herbalist",
+  "Neighborhood": "Temescal",
+  "OrginCity": "",
+  "BirthYear": "1976",
+  "ageAt2042": 66,
+  "Gender": "female",
+  "MaritalStatus": "married",
+  "spouseName": null,
+  "NumChildren": "3",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Oakland Hospital",
+  "CareerStage": "retired",
+  "CitizenBio": null
+ },
+ "canon": []
+}

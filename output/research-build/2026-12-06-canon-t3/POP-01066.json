@@ -1,0 +1,42 @@
+{
+ "popid": "POP-01066",
+ "name": "Dante Reyes",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "artist",
+  "Neighborhood": "Jack London",
+  "OrginCity": "",
+  "BirthYear": "2003",
+  "ageAt2042": 39,
+  "Gender": "",
+  "MaritalStatus": "single",
+  "spouseName": null,
+  "NumChildren": "0",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "The Northgate Bar",
+  "CareerStage": "entry-level",
+  "CitizenBio": null
+ },
+ "canon": [
+  {
+   "cycle": null,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 86 (Part 1)",
+   "text": "Muralist Dante Reyes grew up in Jack London."
+  },
+  {
+   "cycle": null,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 84 (Part 2)",
+   "text": "Dante Reyes, a muralist who grew up in Jack London, accepts the eventual development of the waterfront."
+  },
+  {
+   "cycle": null,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 85 (Part 1)",
+   "text": "Dante Reyes, a muralist who grew up in Jack London, is documenting the neighborhood's changes, particularly pre-demolition textures."
+  }
+ ]
+}

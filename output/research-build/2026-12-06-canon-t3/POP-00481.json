@@ -1,0 +1,36 @@
+{
+ "popid": "POP-00481",
+ "name": "Kelvon Ochoa",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "AI Safety Researcher (Anthropic)",
+  "Neighborhood": "Lake Merritt",
+  "OrginCity": "",
+  "BirthYear": "1985",
+  "ageAt2042": 57,
+  "Gender": "male",
+  "MaritalStatus": "widowed",
+  "spouseName": null,
+  "NumChildren": "3",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Anthropic",
+  "CareerStage": "senior",
+  "CitizenBio": null
+ },
+ "canon": [
+  {
+   "cycle": "115",
+   "source": "saturday-sweep",
+   "title": "culture_c115_tamsin-pruitt_packet-v2_anthropic-claude-sonnet-5-5-0023",
+   "text": "Kelvon Ochoa moved from Rockridge to Lake Merritt in cycle 115, selling and buying property."
+  },
+  {
+   "cycle": "115",
+   "source": "saturday-sweep",
+   "title": "culture_c115_tamsin-pruitt_packet-v2_anthropic-claude-sonnet-5-5-0023",
+   "text": "**Kelvon Ochoa** moved from Rockridge to Lake Merritt."
+  }
+ ]
+}

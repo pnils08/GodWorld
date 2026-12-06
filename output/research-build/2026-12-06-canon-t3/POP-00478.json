@@ -1,0 +1,23 @@
+{
+ "popid": "POP-00478",
+ "name": "Maya Brooks",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Concrete Specialist",
+  "Neighborhood": "Laurel",
+  "OrginCity": "",
+  "BirthYear": "1992",
+  "ageAt2042": 50,
+  "Gender": "female",
+  "MaritalStatus": "divorced",
+  "spouseName": null,
+  "NumChildren": "0",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Baylight Construction Authority",
+  "CareerStage": "senior",
+  "CitizenBio": null
+ },
+ "canon": []
+}

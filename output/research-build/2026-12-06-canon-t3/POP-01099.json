@@ -1,0 +1,23 @@
+{
+ "popid": "POP-01099",
+ "name": "Wendell Price",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Principal, Coliseum District Development",
+  "Neighborhood": "West Oakland",
+  "OrginCity": "",
+  "BirthYear": "1983",
+  "ageAt2042": 59,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "spouseName": null,
+  "NumChildren": "2",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Coliseum District Development",
+  "CareerStage": "senior",
+  "CitizenBio": "Developer who bought Coliseum-area ground before Baylight made it worth anything, and is now the man the East Oakland frontier has to deal with. Old lake money betting on the flatlands."
+ },
+ "canon": []
+}

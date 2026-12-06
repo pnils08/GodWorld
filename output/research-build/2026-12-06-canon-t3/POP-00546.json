@@ -1,0 +1,36 @@
+{
+ "popid": "POP-00546",
+ "name": "Tara Ellison",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Journalist",
+  "Neighborhood": "Rockridge",
+  "OrginCity": "",
+  "BirthYear": "2001",
+  "ageAt2042": 41,
+  "Gender": "female",
+  "MaritalStatus": "married",
+  "spouseName": null,
+  "NumChildren": "2",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Bay Tribune",
+  "CareerStage": "mid-career",
+  "CitizenBio": null
+ },
+ "canon": [
+  {
+   "cycle": "113",
+   "source": "saturday-sweep",
+   "title": "culture_c113_kai-marston_packet-v2_anthropic-claude-haiku-5-5",
+   "text": "A manager at Bay Tribune asked Tara Ellison to redo previously approved work, causing frustration."
+  },
+  {
+   "cycle": 69,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 69 (Full)",
+   "text": "— Tara Ellison, journalist, FameScore 30 CIVIC/MEDIA: — Dr."
+  }
+ ]
+}

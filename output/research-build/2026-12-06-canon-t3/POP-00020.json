@@ -1,0 +1,23 @@
+{
+ "popid": "POP-00020",
+ "name": "Elena Vásquez",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Waterfront Urban Planner",
+  "Neighborhood": "Jack London",
+  "OrginCity": "Oakland",
+  "BirthYear": "1999",
+  "ageAt2042": 43,
+  "Gender": "female",
+  "MaritalStatus": "married",
+  "spouseName": null,
+  "NumChildren": "2",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "City of Oakland",
+  "CareerStage": "mid-career",
+  "CitizenBio": null
+ },
+ "canon": []
+}

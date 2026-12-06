@@ -1,0 +1,60 @@
+{
+ "popid": "POP-00053",
+ "name": "Kevin Clark",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Third Baseman, Oakland A's",
+  "Neighborhood": "Jack London",
+  "OrginCity": "Connecticut",
+  "BirthYear": "2020",
+  "ageAt2042": 22,
+  "Gender": "male",
+  "MaritalStatus": "single",
+  "spouseName": null,
+  "NumChildren": "0",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Oakland Athletics",
+  "CareerStage": "early-career",
+  "CitizenBio": null
+ },
+ "canon": [
+  {
+   "cycle": "112",
+   "source": "saturday-sweep",
+   "title": "sports_c112_hal-richmond_packet-v2_anthropic-claude-sonnet-5-5",
+   "text": "Kevin Clark was born in 2021."
+  },
+  {
+   "cycle": 101,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 101 (Part 1)",
+   "text": "Kevin Clark, 21, was called up from Triple‑A to the Oakland A's in response to the loss of Martin Richards, with a 78 overall grade and coverage at third base, second base, and right field."
+  },
+  {
+   "cycle": "112",
+   "source": "saturday-sweep",
+   "title": "sports_c112_hal-richmond_packet-v2_anthropic-claude-sonnet-5-5",
+   "text": "## The Kid Kevin Clark's book is one page long."
+  },
+  {
+   "cycle": 101,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 101 (Part 1)",
+   "text": "### Kevin Clark Called Up as Infield Crunches Under Trade Fallout By Anthony Raines | Bay Tribune Sports --- Kevin Clark Called Up as Infield Crunches Under Trade Fallout By Anthony Raines | Bay Tribune Sports The Oakland A's have summoned Kevin Clark, their No. 16 organizational prospect, from Triple-A, with Frank Reyna optioned back down to clear the roster spot — a corner-turned-utility move that has as much to do with the club's infield math as it does with Clark's own readiness."
+  },
+  {
+   "cycle": 117,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Supplemental 117 (Full)",
+   "text": "Kevin Clark is the kid Aitken reached out to the day he got called up."
+  },
+  {
+   "cycle": 100,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 100 (Full)",
+   "text": "Kevin Clark — The Skill Set That Forces the Issue Clark’s profile is different from the others."
+  }
+ ]
+}

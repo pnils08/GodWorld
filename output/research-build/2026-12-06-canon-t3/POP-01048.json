@@ -1,0 +1,42 @@
+{
+ "popid": "POP-01048",
+ "name": "Maya Cordova",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Job-Training Workshop Coordinator",
+  "Neighborhood": "Downtown",
+  "OrginCity": "Oakland",
+  "BirthYear": "2005",
+  "ageAt2042": 37,
+  "Gender": "female",
+  "MaritalStatus": "single",
+  "spouseName": null,
+  "NumChildren": "",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Telegraph Presbyterian Fellowship",
+  "CareerStage": "entry-level",
+  "CitizenBio": "Runs the job-training workshop at Telegraph Presbyterian Fellowship downtown. Entered canon via C100-C101 Cycle Pulse coverage."
+ },
+ "canon": [
+  {
+   "cycle": 100,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 100 (Full)",
+   "text": "Maya Cordova, who runs the job-training workshop, was moving them one at a time into the fellowship hall, setting them in a half-circle under the tall windows that face downtown."
+  },
+  {
+   "cycle": 100,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 100 (Full)",
+   "text": "### Built for Children We Don't Know Yet Arnie Carter (POP-00310) — Fruitvale, 70, retired immigrant legal-aid worker; L2 (a life that stayed put) - Maria Conteras (NEW, 41, East Oakland, high-school teacher) — L3 (the next hundred cycles) (NEW CANON THIS CYCLE) - Maya Cordova — citizen, Downtown job-training workshop coordinator at Telegraph Presbyterian (POP-pending) - Maria Conteras — citizen, East Oakland high-school teacher (POP-pending) - Calderon-Nishi — Health Center general contractor, "
+  },
+  {
+   "cycle": 101,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 101 (Part 1)",
+   "text": "### Two Doors Open: Faith Communities Answer a Hard Cycle By Maria Keen | Bay Tribune Culture --- Two people from Maya Cordova's job-training workshop came back to Telegraph Presbyterian this cycle."
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "popid": "POP-00298",
+ "name": "Luis Taz",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Janitor",
+  "Neighborhood": "Fruitvale",
+  "OrginCity": "",
+  "BirthYear": "1983",
+  "ageAt2042": 59,
+  "Gender": "male",
+  "MaritalStatus": "single",
+  "spouseName": null,
+  "NumChildren": "0",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "SELF_EMPLOYED",
+  "CareerStage": "senior",
+  "CitizenBio": null
+ },
+ "canon": [
+  {
+   "cycle": "117",
+   "source": "saturday-sweep",
+   "title": "culture_c117_ines-sorensen_packet-v2_anthropic-claude-sonnet-5-5-1815",
+   "text": "Luis Taz works for the Coliseum in Fruitvale with a Tier 4 household debt load and, according to his own account, $1.23M saved."
+  }
+ ]
+}

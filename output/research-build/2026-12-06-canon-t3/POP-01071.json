@@ -1,0 +1,23 @@
+{
+ "popid": "POP-01071",
+ "name": "Claire Ashford",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "author",
+  "Neighborhood": "Piedmont Ave",
+  "OrginCity": "",
+  "BirthYear": "2013",
+  "ageAt2042": 29,
+  "Gender": "female",
+  "MaritalStatus": "single",
+  "spouseName": null,
+  "NumChildren": "0",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Atlas Bay Architects",
+  "CareerStage": "entry-level",
+  "CitizenBio": null
+ },
+ "canon": []
+}

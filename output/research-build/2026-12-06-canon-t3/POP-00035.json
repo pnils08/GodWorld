@@ -1,0 +1,60 @@
+{
+ "popid": "POP-00035",
+ "name": "Laila Cortez",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Chief of Staff",
+  "Neighborhood": "West Oakland",
+  "OrginCity": "Oakland",
+  "BirthYear": "1981",
+  "ageAt2042": 61,
+  "Gender": "female",
+  "MaritalStatus": "married",
+  "spouseName": "Cedric Nakamura",
+  "NumChildren": "3",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "City of Oakland",
+  "CareerStage": "senior",
+  "CitizenBio": "Chief of Staff to Mayor Santana. Operational gatekeeper for the Mayor's office during OARI implementation and Stabilization Fund accountability push. Stepped back from public spotlight briefly. Lives in Uptown."
+ },
+ "canon": [
+  {
+   "cycle": null,
+   "source": null,
+   "title": "",
+   "text": "[TYPE: edition | C100] Laila Cortez (Mayor's chief of staff; interim apprenticeship budget owner) appeared in Edition 100 in 1 section(s): Edition."
+  },
+  {
+   "cycle": 100,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 100 (Full)",
+   "text": "Laila Cortez is the interim budget owner for the Oakland Apprenticeship Initiative (INIT-007) and has a directive to resolve staffing chokepoints in the youth apprenticeship pipeline."
+  },
+  {
+   "cycle": null,
+   "source": null,
+   "title": "",
+   "text": "[TYPE: edition | C100] Edition 100 returning citizen: Laila Cortez (POP-00035) — Mayor's chief of staff; interim apprenticeship budget owner (Q1, B1)"
+  },
+  {
+   "cycle": 100,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 100 (Full)",
+   "text": "This cycle, Mayor Avery Santana named Laila Cortez, her chief of staff, interim budget owner on the portfolio and gave her a two-week deadline to untangle it."
+  },
+  {
+   "cycle": null,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 86 (Part 2)",
+   "text": "— Laila Cortez (Chief of Staff, Mayor's Office) SPORTS — A'S: — Mark Aitken (1B — civic crossover, Little League year 6) — Isley Kelley (SS — final season, farewell essay) — Vinnie Keane (OF — final season, academy opening) — Benji Dillon (SP/LHP — final season, farewell essay) — Darrin Davis (LF — ACL rehab cleared, outfield move) — Ernesto Quintero (DH — referenced) — Martin Richards (3B — final contract year) — Travis Coles (SP — entrenched starter) — Deacon Seymour (Manager — preseason 10-3)"
+  },
+  {
+   "cycle": 100,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 100 (Full)",
+   "text": "Okoro met it — naming the Mayor's chief of staff Laila Cortez interim budget owner before the cycle closed."
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "popid": "POP-00238",
+ "name": "Clearence Leighton",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Physical Therapist",
+  "Neighborhood": "Piedmont Ave",
+  "OrginCity": "",
+  "BirthYear": "1990",
+  "ageAt2042": 52,
+  "Gender": "male",
+  "MaritalStatus": "divorced",
+  "spouseName": null,
+  "NumChildren": "1",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Temescal Community Health Center",
+  "CareerStage": "senior",
+  "CitizenBio": null
+ },
+ "canon": [
+  {
+   "cycle": "113",
+   "source": "saturday-sweep",
+   "title": "business_c113_business-desk_packet-v2_anthropic-claude-opus-5-5",
+   "text": "Clearence Leighton works at Temescal Community Health Center as a physical therapist."
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+{
+ "popid": "POP-00648",
+ "name": "Mart Johns",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Nurse Aide",
+  "Neighborhood": "KONO",
+  "OrginCity": "",
+  "BirthYear": "2004",
+  "ageAt2042": 38,
+  "Gender": "male",
+  "MaritalStatus": "single",
+  "spouseName": null,
+  "NumChildren": "0",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Oakland Hospital",
+  "CareerStage": "mid-career",
+  "CitizenBio": null
+ },
+ "canon": []
+}

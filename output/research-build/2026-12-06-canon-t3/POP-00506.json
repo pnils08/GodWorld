@@ -1,0 +1,30 @@
+{
+ "popid": "POP-00506",
+ "name": "Terrence Mobley",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "City Council District 9",
+  "Neighborhood": "Uptown",
+  "OrginCity": "Oakland",
+  "BirthYear": "1995",
+  "ageAt2042": 47,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "spouseName": null,
+  "NumChildren": "1",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "City of Oakland",
+  "CareerStage": "mid-career",
+  "CitizenBio": null
+ },
+ "canon": [
+  {
+   "cycle": 78,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 78 (Full)",
+   "text": "— Terrence Mobley (D9) — Marcus Osei (Deputy Mayor, serious condition — referenced) — Avery Santana (Mayor — referenced) SPORTS — A'S: — Deacon Seymour (Manager — quoted) — Vinnie Keane (OF, Final Season — quoted) — Mark Aitken (3B, MLBPA Rep — quoted) — Darrin Davis (CF, MVP — referenced) — Benji Dillon (SP — referenced) — Mike Paulson (GM — referenced) — Henry Rivas (SP — referenced) — Arturo Ramos (SP — referenced) — Travis Coles (SP — referenced) — John Ellis (SP — referenced) — Mike Kindler"
+  }
+ ]
+}

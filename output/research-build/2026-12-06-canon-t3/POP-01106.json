@@ -1,0 +1,48 @@
+{
+ "popid": "POP-01106",
+ "name": "Priya Chandrasekaran",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Founder, Ridgeline Ventures",
+  "Neighborhood": "Lake Merritt",
+  "OrginCity": "",
+  "BirthYear": "1999",
+  "ageAt2042": 43,
+  "Gender": "female",
+  "MaritalStatus": "divorced",
+  "spouseName": null,
+  "NumChildren": "0",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Ridgeline Ventures",
+  "CareerStage": "mid-career",
+  "CitizenBio": null
+ },
+ "canon": [
+  {
+   "cycle": 84,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Supplemental 84 (Part 2)",
+   "text": "Priya Chandrasekaran founded Ridgeline Ventures."
+  },
+  {
+   "cycle": "117",
+   "source": "saturday-sweep",
+   "title": "culture_c117_ines-sorensen_packet-v2_anthropic-claude-sonnet-5-5-1815",
+   "text": "Priya Chandrasekaran founded Ridgeline Ventures and lives in Lake Merritt."
+  },
+  {
+   "cycle": 84,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Supplemental 84 (Part 1)",
+   "text": "Ridgeline Ventures, founded in 2036 by former Kleiner Perkins partner Priya Chandrasekaran, runs a $220 million fund focused entirely on Oakland infrastructure and holds early-stage positions in at least two Oakland tech companies listed here."
+  },
+  {
+   "cycle": 84,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Supplemental 84 (Part 1)",
+   "text": "Founded in 2036 by Priya Chandrasekaran, a former Kleiner Perkins associate who left Sand Hill Road because she got tired of funding companies that treated the East Bay as a commute."
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+{
+ "popid": "POP-01064",
+ "name": "Pixel Pete",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "streamer",
+  "Neighborhood": "Rockridge",
+  "OrginCity": "",
+  "BirthYear": "2007",
+  "ageAt2042": 35,
+  "Gender": "",
+  "MaritalStatus": "single",
+  "spouseName": null,
+  "NumChildren": "0",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Bay Tribune",
+  "CareerStage": "entry-level",
+  "CitizenBio": null
+ },
+ "canon": []
+}

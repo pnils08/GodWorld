@@ -1,0 +1,30 @@
+{
+ "popid": "POP-00263",
+ "name": "Omar Amici",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Construction laborer",
+  "Neighborhood": "Uptown",
+  "OrginCity": "",
+  "BirthYear": "1980",
+  "ageAt2042": 62,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "spouseName": null,
+  "NumChildren": "2",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "SELF_EMPLOYED",
+  "CareerStage": "senior",
+  "CitizenBio": null
+ },
+ "canon": [
+  {
+   "cycle": "112",
+   "source": "saturday-sweep",
+   "title": "culture_c112_ines-sorensen_packet-v2_x-ai-grok-4-3-1615",
+   "text": "I'm not sure what Omar Amici thinks, but I know I've got to keep my eyes on the prize - making sure our community benefits from all this development."
+  }
+ ]
+}

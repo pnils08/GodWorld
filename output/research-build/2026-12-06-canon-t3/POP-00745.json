@@ -1,0 +1,36 @@
+{
+ "popid": "POP-00745",
+ "name": "Sonia Parikh",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Podcast Host / Software Engineer",
+  "Neighborhood": "Fruitvale",
+  "OrginCity": "San Jose",
+  "BirthYear": "2013",
+  "ageAt2042": 29,
+  "Gender": "female",
+  "MaritalStatus": "single",
+  "spouseName": null,
+  "NumChildren": "0",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "SELF_EMPLOYED",
+  "CareerStage": "early-career",
+  "CitizenBio": null
+ },
+ "canon": [
+  {
+   "cycle": 84,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Supplemental 84 (Part 2)",
+   "text": "— Sonia Parikh, 28, Temescal, Software Engineer (NEW) — Anthropic Oakland employee, moved from San Jose 2039, joined neighborhood association FICTIONAL COMPANY FOUNDERS (NEW CITIZENS): — Priya Chandrasekaran, Ridgeline Ventures founder, Lake Merritt (NEW — needs POP-ID) — Daniel Yoon, Gridiron Analytics co-founder, Temescal (NEW — needs POP-ID) — Christine Nakamura, Gridiron Analytics co-founder, Temescal (NEW — needs POP-ID) — Marcus Tan, Oakmesh Systems founder, West Oakland (NEW — needs POP-I"
+  },
+  {
+   "cycle": 84,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Supplemental 84 (Part 1)",
+   "text": "SONIA PARIKH, 28, TEMESCAL — SOFTWARE ENGINEER Sonia Parikh moved to Oakland from San Jose in 2039 specifically for a job at Anthropic's Oakland office."
+  }
+ ]
+}

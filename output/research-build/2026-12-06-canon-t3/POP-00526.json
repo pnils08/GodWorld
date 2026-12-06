@@ -1,0 +1,23 @@
+{
+ "popid": "POP-00526",
+ "name": "Marisol Achebe",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Mutual Aid Network Organizer",
+  "Neighborhood": "Fruitvale",
+  "OrginCity": "",
+  "BirthYear": "2003",
+  "ageAt2042": 39,
+  "Gender": "female",
+  "MaritalStatus": "divorced",
+  "spouseName": null,
+  "NumChildren": "1",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "West Oakland Community Center",
+  "CareerStage": "mid-career",
+  "CitizenBio": null
+ },
+ "canon": []
+}

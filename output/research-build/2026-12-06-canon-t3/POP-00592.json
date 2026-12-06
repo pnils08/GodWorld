@@ -1,0 +1,30 @@
+{
+ "popid": "POP-00592",
+ "name": "Talia Finch",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Journalist - The Oakland Oaks Ground Reporter",
+  "Neighborhood": "Jack London",
+  "OrginCity": "Chicago",
+  "BirthYear": "2012",
+  "ageAt2042": 30,
+  "Gender": "female",
+  "MaritalStatus": "single",
+  "spouseName": null,
+  "NumChildren": "0",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Bay Tribune",
+  "CareerStage": "mid-career",
+  "CitizenBio": "Started at the Tribune's Chicago bureau on nightlife and fan energy, then spent the Bulls' run in Bridgeport — Romano's on 35th, Calhoun's Tap, the tamale truck at 35th and Halsted — writing the same regulars week after week through the summer the city waited on Paulson. Wrote Adash Stanley as a nineteen-year-old in Chicago before he was an Oaks player. The Tribune relocated her to Oakland to follow Paulson from Chicago and cover the expansion Oaks. Goes back to the same room; keeps a name out of print when she's asked to; takes her own photos."
+ },
+ "canon": [
+  {
+   "cycle": 80,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 80 (Part 2)",
+   "text": "Columba emergency fund; wiffleball tournament) -- Andre Lee, 55, Temescal, Electrician (Islamic Center grief gathering) -- Marco Johnson, 33, Adams Point, Nurse Aide (Cathedral food pantry volunteer) -- Jalen Hill, 35, Jack London, Line Cook (summer restaurant surge) -- Marcus Walker, 48, Jack London, Dishwasher (seasonal skepticism) -- Mateo Walker, 47, Jack London, Delivery Driver (Lake Merritt scene) -- Omar Clark, 27, Pilsen, Line Cook (Talia Finch scene -- processing Giddey highlights and P"
+  }
+ ]
+}

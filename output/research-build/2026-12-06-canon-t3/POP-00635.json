@@ -1,0 +1,42 @@
+{
+ "popid": "POP-00635",
+ "name": "Mei Chen",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Gallery Owner/Curator",
+  "Neighborhood": "Chinatown",
+  "OrginCity": "",
+  "BirthYear": "1994",
+  "ageAt2042": 48,
+  "Gender": "female",
+  "MaritalStatus": "single",
+  "spouseName": null,
+  "NumChildren": "0",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "SELF_EMPLOYED",
+  "CareerStage": "senior",
+  "CitizenBio": null
+ },
+ "canon": [
+  {
+   "cycle": "117",
+   "source": "saturday-sweep",
+   "title": "culture_c117_kai-marston_packet-v2_anthropic-claude-haiku-5-5",
+   "text": "Mei Chen, a gallery curator in Chinatown with a surging profile and five media mentions, has watched the same tide from the door."
+  },
+  {
+   "cycle": 80,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 80 (Part 1)",
+   "text": "Gallery Owner Mei Chen, who operates out of Laurel, has been documenting faith community work across Oakland -- photographing food pantry lines, choir rehearsals, volunteer shifts."
+  },
+  {
+   "cycle": "113",
+   "source": "saturday-sweep",
+   "title": "civic_c113_freelance-firebrand_packet-v2_anthropic-claude-sonnet-5-5",
+   "text": "Two doors down I found Mei Chen, who runs a gallery in the neighborhood."
+  }
+ ]
+}

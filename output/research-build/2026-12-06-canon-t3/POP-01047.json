@@ -1,0 +1,42 @@
+{
+ "popid": "POP-01047",
+ "name": "Maria Conteras",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "High School Teacher",
+  "Neighborhood": "East Oakland",
+  "OrginCity": "Oakland",
+  "BirthYear": "2003",
+  "ageAt2042": 39,
+  "Gender": "female",
+  "MaritalStatus": "single",
+  "spouseName": null,
+  "NumChildren": "",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Oakland City Schools",
+  "CareerStage": "entry-level",
+  "CitizenBio": "East Oakland high-school teacher. Entered canon via the C100 Cycle Pulse, quoted on what she wants her students to hold onto."
+ },
+ "canon": [
+  {
+   "cycle": null,
+   "source": null,
+   "title": "",
+   "text": "[TYPE: edition | C100] Edition 100 returning citizen: Maria Conteras — citizen, East Oakland high-school teacher (POP-pending)"
+  },
+  {
+   "cycle": null,
+   "source": null,
+   "title": "",
+   "text": "[TYPE: edition | C100] Edition 100 returning citizen: Maria Conteras (NEW, 41, East Oakland, high-school teacher) — L3 (the next hundred cycles)"
+  },
+  {
+   "cycle": 100,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 100 (Full)",
+   "text": "### Built for Children We Don't Know Yet Arnie Carter (POP-00310) — Fruitvale, 70, retired immigrant legal-aid worker; L2 (a life that stayed put) - Maria Conteras (NEW, 41, East Oakland, high-school teacher) — L3 (the next hundred cycles) (NEW CANON THIS CYCLE) - Maya Cordova — citizen, Downtown job-training workshop coordinator at Telegraph Presbyterian (POP-pending) - Maria Conteras — citizen, East Oakland high-school teacher (POP-pending) - Calderon-Nishi — Health Center general contractor, "
+  }
+ ]
+}

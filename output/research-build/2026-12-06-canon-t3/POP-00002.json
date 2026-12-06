@@ -1,0 +1,96 @@
+{
+ "popid": "POP-00002",
+ "name": "Amara Keane",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Pianist, Philanthropist",
+  "Neighborhood": "Piedmont Ave",
+  "OrginCity": "Oakland",
+  "BirthYear": "2010",
+  "ageAt2042": 32,
+  "Gender": "female",
+  "MaritalStatus": "married",
+  "spouseName": "Vinnie Keane",
+  "NumChildren": "0",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "SELF_EMPLOYED",
+  "CareerStage": "mid-career",
+  "CitizenBio": "Born 2010, Oakland native. Veterinarian in Rockridge. Married to Vinnie Keane (POP-00001) — six-time World Series champion, now in his farewell season. Lives with Vinnie in Rockridge (HH-KEANE). Appeared in E80 alongside Vinnie. Ambitious and reflective — building her own career while married to the most recognizable athlete in Oakland. Senior veterinarian, advancing in her field. The kind of person who pays attention to the news, appreciates local community, and handles the particular pressure of being married to a public figure with quiet independence."
+ },
+ "canon": [
+  {
+   "cycle": 101,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 101 (Part 2)",
+   "text": "Amara is the partner of Vinnie Keane and co-host of the youth gala."
+  },
+  {
+   "cycle": null,
+   "source": "drive-archive",
+   "title": "c99_kai_marston_cookoff",
+   "text": "Amara Keane, wife of Vinnie Keane, is a senior veterinarian who runs a clinic in Rockridge."
+  },
+  {
+   "cycle": 104,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Lore 104 (Full)",
+   "text": "Vinnie Keane lives in household HH-KEANE with his wife Amara Keane."
+  },
+  {
+   "cycle": null,
+   "source": "drive-canon",
+   "title": "vinnie_keane_farewell.md",
+   "text": "Vinnie Keane is married to Amara Keane, a veterinarian."
+  },
+  {
+   "cycle": 100,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 100 (Full)",
+   "text": "Amara Olsen married Vinnie Keane in 2032."
+  },
+  {
+   "cycle": null,
+   "source": "drive-canon",
+   "title": "vinnie_keane_farewell_long.md",
+   "text": "# The Last At-Bat: Vinnie Keane's Enduring Oakland Legacy Beyond the bright lights of the stadium, Vinnie Keane's life in Rockridge with his wife, Amara Keane, POP-00002, grounds him."
+  },
+  {
+   "cycle": 100,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 100 (Full)",
+   "text": "[Image Caption]: “Amara Olsen, pianist and violinist from San Sequoia, captured in soft studio light — the heart and melody behind the Keane family legacy.” [Photographer / Generator]: P Slayer Visual Engine v1.2 [Metadata Generation Record]: { \"prompt\": \"portrait of Amara Olsen, mid-30s woman with light tan skin and olive undertones, brown eyes, long wavy brown hair, elegant black dress, seated at piano with violin resting beside her, warm natural light\", \"engine\": \"AI Visual Engine v1.2\", \"see"
+  },
+  {
+   "cycle": 100,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 100 (Full)",
+   "text": "[Manifest Version]: 1.0 [Archive Collection]: The Richmond Archive [File Type]: Companion Image Manifest [Status]: ACTIVE [POPID]: POP-00002 [Author]: Hal Richmond [Created]: 2025-11-08 [Purpose]: Registers companion imagery and reconstruction metadata for subject Amara Olsen, linking her artistic and personal narrative to continuity canon. === ENTRY === [Subject Name]: Amara Olsen [Tags]: Pianist, Violinist, Musician, San Sequoia, California, Family Heritage, Marriage Canon [Birthplace]: San Se"
+  },
+  {
+   "cycle": 104,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Lore 104 (Full)",
+   "text": "When his wife, Amara Keane (POP-00002)—a pianist and philanthropist whose own days begin with rehearsal schedules and foundation calls—steps down the hallway, there is no high-voltage athletic drama in the room."
+  },
+  {
+   "cycle": null,
+   "source": "drive-archive",
+   "title": "c99_kai_marston_cookoff",
+   "text": "His wife, Amara Keane, a senior veterinarian who runs a clinic up in Rockridge, was working a much more stressful zone defense."
+  },
+  {
+   "cycle": null,
+   "source": "drive-canon",
+   "title": "vinnie_keane_farewell.md",
+   "text": "At home in Rockridge, Vinnie shares his life with his wife, Amara Keane (POP-00002), a respected veterinarian."
+  },
+  {
+   "cycle": 70,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 70 (Part 1)",
+   "text": "Keane's wife Amara, who co-founded the organization, announced expansion plans: three new community centers to open by Year 3, targeting neighborhoods with the highest youth unemployment."
+  }
+ ]
+}

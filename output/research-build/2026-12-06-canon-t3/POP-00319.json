@@ -1,0 +1,23 @@
+{
+ "popid": "POP-00319",
+ "name": "Marquis Cale",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Hair Stylist",
+  "Neighborhood": "Temescal",
+  "OrginCity": "",
+  "BirthYear": "2000",
+  "ageAt2042": 42,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "spouseName": null,
+  "NumChildren": "2",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "SELF_EMPLOYED",
+  "CareerStage": "mid-career",
+  "CitizenBio": null
+ },
+ "canon": []
+}

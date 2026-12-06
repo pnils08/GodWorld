@@ -1,0 +1,30 @@
+{
+ "popid": "POP-01068",
+ "name": "Kai Tanaka",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "artist",
+  "Neighborhood": "Fruitvale",
+  "OrginCity": "",
+  "BirthYear": "1995",
+  "ageAt2042": 47,
+  "Gender": "",
+  "MaritalStatus": "single",
+  "spouseName": null,
+  "NumChildren": "0",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Bayline 6",
+  "CareerStage": "entry-level",
+  "CitizenBio": null
+ },
+ "canon": [
+  {
+   "cycle": "114",
+   "source": "saturday-sweep",
+   "title": "wire_c114_celeste-tran_packet-v2_x-ai-grok-4-3",
+   "text": "The mentions for Kai Tanaka, the Fruitvale artist, ticked up by one as well, though he kept his distance from the conversation."
+  }
+ ]
+}

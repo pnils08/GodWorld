@@ -1,0 +1,23 @@
+{
+ "popid": "POP-00524",
+ "name": "Maston Burke",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Nurse Aide",
+  "Neighborhood": "West Oakland",
+  "OrginCity": "",
+  "BirthYear": "2004",
+  "ageAt2042": 38,
+  "Gender": "male",
+  "MaritalStatus": "divorced",
+  "spouseName": null,
+  "NumChildren": "0",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "SELF_EMPLOYED",
+  "CareerStage": "mid-career",
+  "CitizenBio": null
+ },
+ "canon": []
+}

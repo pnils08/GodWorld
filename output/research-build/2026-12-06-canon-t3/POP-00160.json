@@ -1,0 +1,36 @@
+{
+ "popid": "POP-00160",
+ "name": "Mason Ortega",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Journalist, Food & Hospitality",
+  "Neighborhood": "Uptown",
+  "OrginCity": "Oakland",
+  "BirthYear": "1998",
+  "ageAt2042": 44,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "spouseName": null,
+  "NumChildren": "1",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Bay Tribune",
+  "CareerStage": "mid-career",
+  "CitizenBio": null
+ },
+ "canon": [
+  {
+   "cycle": null,
+   "source": "drive-canon",
+   "title": "Bay_Tribune_Oakland_Media_Cannon_Text_Mirror_Full_2026-01-07.txt (Part 3)",
+   "text": "Names Index: Bruce Wright (Line Cook, Downtown); Jalen Hill (Line Cook, Jack London); Owen Davis (Line Cook, Eastlake); Patrick Hill (Line Cook, Laurel); Rick Nelson (Line Cook, Eastlake); Marcus Walker (Dishwasher, Jack London); Christopher Hill (Nurse Aide, Highland Hospital); Damien Roberts (Line Cook, Fruitvale) ────────────────────────────── Name: Mason Ortega ────────────────────────────── Name: Mason Ortega Role: Food, Restaurants & Small Business Reporter Background: Former sous chef; co"
+  },
+  {
+   "cycle": null,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 87 (Part 1)",
+   "text": "**What They Order on Tuesdays** *At West Side Cafe, West Oakland shows what summer looks like at the counter* By Mason Ortega | Bay Tribune Food & Hospitality Kris Bubic, 42, retired, lives a few blocks from West Side Cafe in West Oakland."
+  }
+ ]
+}

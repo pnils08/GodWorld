@@ -1,0 +1,26 @@
+{
+ "popid": "POP-00596",
+ "name": "Michael Corliss",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Photographer",
+  "Neighborhood": "KONO",
+  "OrginCity": "Oakland",
+  "BirthYear": "2019",
+  "ageAt2042": 23,
+  "Gender": "male",
+  "MaritalStatus": "single",
+  "spouseName": null,
+  "NumChildren": "0",
+  "childrenNames": [],
+  "parentNames": [
+   "Mags Corliss",
+   "Robert Corliss"
+  ],
+  "employer": "Bay Tribune",
+  "CareerStage": "entry-level",
+  "CitizenBio": "Middle name: Thomas."
+ },
+ "canon": []
+}

@@ -1,0 +1,23 @@
+{
+ "popid": "POP-00177",
+ "name": "Elle Lilo",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Harbor Tugboat Captain",
+  "Neighborhood": "Lake Merritt",
+  "OrginCity": "",
+  "BirthYear": "1973",
+  "ageAt2042": 69,
+  "Gender": "female",
+  "MaritalStatus": "divorced",
+  "spouseName": null,
+  "NumChildren": "0",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Port of Oakland",
+  "CareerStage": "retired",
+  "CitizenBio": null
+ },
+ "canon": []
+}

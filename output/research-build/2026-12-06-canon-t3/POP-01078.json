@@ -1,0 +1,48 @@
+{
+ "popid": "POP-01078",
+ "name": "Pablo Almanzar",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "SP / Oakland A's",
+  "Neighborhood": "Chinatown",
+  "OrginCity": "Dominican Republic",
+  "BirthYear": "2019",
+  "ageAt2042": 23,
+  "Gender": "male",
+  "MaritalStatus": "single",
+  "spouseName": null,
+  "NumChildren": "0",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Oakland Athletics",
+  "CareerStage": "early-career",
+  "CitizenBio": "Late-season roster-expansion call-up, Oakland Athletics. Threw a no-hitter in his MLB debut start in C103 (9 IP, 0 H, 1 BB, 10 K) and followed it with a second no-hit start in C104."
+ },
+ "canon": [
+  {
+   "cycle": "109",
+   "source": "saturday-sweep",
+   "title": "sports_c109_anthony-raines_packet-v2_deepseek-deepseek-chat",
+   "text": "Pablo Almanzar pitched seven innings, striking out seven, allowing two earned runs and no walks, with a fastball speed of 92‑94 mph in the Oakland Athletics’ Game 3 of the postseason."
+  },
+  {
+   "cycle": "103",
+   "source": "saturday-sweep",
+   "title": "sports_c103_anthony-raines_packet-v2_deepseek-deepseek-chat",
+   "text": "Pablo Almanzar pitched 9 innings with 0 home runs, 1 walk, and 10 strikeouts in his MLB debut."
+  },
+  {
+   "cycle": 104,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 104 (Full)",
+   "text": "Melton Neilon, a fan sitting across from us, chimes in, \"I feel like Pablo Almanzar's performance is electric, it's like the whole city comes alive when he's on, and the crowd's reaction is just infectious - you can't help but get caught up in the excitement.\""
+  },
+  {
+   "cycle": "109",
+   "source": "saturday-sweep",
+   "title": "sports_c109_anthony-raines_packet-v2_deepseek-deepseek-chat",
+   "text": "**Pablo Almanzar’s Commanding Seven and the Architecture of October Wins** *By Anthony Raines* The first thing that jumps out when you look at Pablo Almanzar’s Game 3 line is the seven strikeouts against just two earned runs over seven innings."
+  }
+ ]
+}

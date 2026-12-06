@@ -1,0 +1,25 @@
+{
+ "popid": "POP-00707",
+ "name": "Markenie Tian",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Algae Biofuel Technician",
+  "Neighborhood": "Lake Merritt",
+  "OrginCity": "",
+  "BirthYear": "1988",
+  "ageAt2042": 54,
+  "Gender": "male",
+  "MaritalStatus": "divorced",
+  "spouseName": null,
+  "NumChildren": "1",
+  "childrenNames": [
+   "Sefu Tian"
+  ],
+  "parentNames": [],
+  "employer": "UNTRACKED",
+  "CareerStage": "senior",
+  "CitizenBio": null
+ },
+ "canon": []
+}

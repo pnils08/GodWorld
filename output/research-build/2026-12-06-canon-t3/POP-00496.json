@@ -1,0 +1,23 @@
+{
+ "popid": "POP-00496",
+ "name": "Rosa Simon",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Auto Body Shop Owner",
+  "Neighborhood": "Laurel",
+  "OrginCity": "",
+  "BirthYear": "1974",
+  "ageAt2042": 68,
+  "Gender": "female",
+  "MaritalStatus": "married",
+  "spouseName": null,
+  "NumChildren": "2",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "SELF_EMPLOYED",
+  "CareerStage": "retired",
+  "CitizenBio": null
+ },
+ "canon": []
+}

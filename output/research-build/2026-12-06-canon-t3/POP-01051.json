@@ -1,0 +1,30 @@
+{
+ "popid": "POP-01051",
+ "name": "Thomas Reeves",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Construction Foreman",
+  "Neighborhood": "Fruitvale",
+  "OrginCity": "Oakland",
+  "BirthYear": "1999",
+  "ageAt2042": 43,
+  "Gender": "male",
+  "MaritalStatus": "single",
+  "spouseName": null,
+  "NumChildren": "",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "UNTRACKED",
+  "CareerStage": "entry-level",
+  "CitizenBio": "General foreman, 42, who managed phase work on Fruitvale infrastructure. Entered canon via C96 Cycle Pulse coverage."
+ },
+ "canon": [
+  {
+   "cycle": 96,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 96 (Full)",
+   "text": "\"We're looking at who can deliver on the commitment to local hiring while meeting the infrastructure timeline,\" said Thomas Reeves, 42, a general foreman who managed Phase I excavation work at the waterfront."
+  }
+ ]
+}

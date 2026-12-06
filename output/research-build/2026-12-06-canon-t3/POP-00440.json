@@ -1,0 +1,36 @@
+{
+ "popid": "POP-00440",
+ "name": "Xing Patel",
+ "tier": "3",
+ "status": "Retired",
+ "row": {
+  "RoleType": "Ship Repair Foreman",
+  "Neighborhood": "Jack London",
+  "OrginCity": "",
+  "BirthYear": "1968",
+  "ageAt2042": 74,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "spouseName": null,
+  "NumChildren": "3",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Port of Oakland",
+  "CareerStage": "retired",
+  "CitizenBio": null
+ },
+ "canon": [
+  {
+   "cycle": "116",
+   "source": "saturday-sweep",
+   "title": "undocked_c116_nia-rook_packet-v2_openai-gpt-6-luna",
+   "text": "Xing Patel retired as a ship repair foreman in Cycle 116."
+  },
+  {
+   "cycle": "116",
+   "source": "saturday-sweep",
+   "title": "undocked_c116_nia-rook_packet-v2_openai-gpt-6-luna",
+   "text": "Xing Patel traded an extra ticket for a promise to bring the kid next time in Cycle 116."
+  }
+ ]
+}

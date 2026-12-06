@@ -1,0 +1,23 @@
+{
+ "popid": "POP-01171",
+ "name": "Naomi Fairweather",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Chief Medical Officer",
+  "Neighborhood": "Adams Point",
+  "OrginCity": "",
+  "BirthYear": "1993",
+  "ageAt2042": 49,
+  "Gender": "female",
+  "MaritalStatus": "married",
+  "spouseName": null,
+  "NumChildren": "0",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Oakland Hospital",
+  "CareerStage": "senior",
+  "CitizenBio": "Runs medical staffing for the hospital; came up through the emergency department and still takes a night shift each quarter."
+ },
+ "canon": []
+}

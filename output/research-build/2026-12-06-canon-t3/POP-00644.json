@@ -1,0 +1,25 @@
+{
+ "popid": "POP-00644",
+ "name": "Rafael Pilgrim",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Server",
+  "Neighborhood": "Fruitvale",
+  "OrginCity": "",
+  "BirthYear": "2007",
+  "ageAt2042": 35,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "spouseName": null,
+  "NumChildren": "1",
+  "childrenNames": [
+   "Amina Pilgrim"
+  ],
+  "parentNames": [],
+  "employer": "SELF_EMPLOYED",
+  "CareerStage": "mid-career",
+  "CitizenBio": null
+ },
+ "canon": []
+}

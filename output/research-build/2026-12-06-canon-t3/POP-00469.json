@@ -1,0 +1,23 @@
+{
+ "popid": "POP-00469",
+ "name": "Yusuf Carmichael",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Pediatric Nurse Practitioner",
+  "Neighborhood": "Rockridge",
+  "OrginCity": "",
+  "BirthYear": "1990",
+  "ageAt2042": 52,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "spouseName": null,
+  "NumChildren": "4",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Oakland Hospital",
+  "CareerStage": "senior",
+  "CitizenBio": null
+ },
+ "canon": []
+}

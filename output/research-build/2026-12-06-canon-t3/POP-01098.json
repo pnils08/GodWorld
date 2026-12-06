@@ -1,0 +1,23 @@
+{
+ "popid": "POP-01098",
+ "name": "Naomi Castellanos",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Principal, Ridgeline Studio",
+  "Neighborhood": "Piedmont Ave",
+  "OrginCity": "",
+  "BirthYear": "1995",
+  "ageAt2042": 47,
+  "Gender": "female",
+  "MaritalStatus": "married",
+  "spouseName": null,
+  "NumChildren": "1",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Ridgeline Studio",
+  "CareerStage": "mid-career",
+  "CitizenBio": "Principal of the Uptown studio, the younger rival to Pacific Standard. Made her name on the Baylight residential blocks and has been winning the civic competitions since."
+ },
+ "canon": []
+}

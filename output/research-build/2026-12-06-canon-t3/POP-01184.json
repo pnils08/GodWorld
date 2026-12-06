@@ -1,0 +1,23 @@
+{
+ "popid": "POP-01184",
+ "name": "Dominic Okeke-Brandt",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Deputy Superintendent",
+  "Neighborhood": "Laurel",
+  "OrginCity": "",
+  "BirthYear": "1997",
+  "ageAt2042": 45,
+  "Gender": "male",
+  "MaritalStatus": "divorced",
+  "spouseName": null,
+  "NumChildren": "0",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Oakland City Schools",
+  "CareerStage": "senior",
+  "CitizenBio": "Runs the district budget and bus routes; a former math teacher who reads the transportation report first."
+ },
+ "canon": []
+}

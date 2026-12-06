@@ -1,0 +1,36 @@
+{
+ "popid": "POP-00442",
+ "name": "Daire Green",
+ "tier": "3",
+ "status": "Retired",
+ "row": {
+  "RoleType": "Transit Operator (AC Transit)",
+  "Neighborhood": "Fruitvale",
+  "OrginCity": "",
+  "BirthYear": "1970",
+  "ageAt2042": 72,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "spouseName": null,
+  "NumChildren": "2",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "AC Transit",
+  "CareerStage": "retired",
+  "CitizenBio": null
+ },
+ "canon": [
+  {
+   "cycle": "116",
+   "source": "saturday-sweep",
+   "title": "undocked_c116_nia-rook_packet-v2_openai-gpt-6-luna",
+   "text": "Daire Green cooked a recipe from memory in Fruitvale in Cycle 116."
+  },
+  {
+   "cycle": "116",
+   "source": "saturday-sweep",
+   "title": "undocked_c116_nia-rook_packet-v2_openai-gpt-6-luna",
+   "text": "Daire Green grabbed coffee from the cart outside the hospital before the morning rush in Cycle 116."
+  }
+ ]
+}

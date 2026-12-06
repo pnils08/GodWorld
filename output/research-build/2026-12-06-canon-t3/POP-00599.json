@@ -1,0 +1,30 @@
+{
+ "popid": "POP-00599",
+ "name": "Jose Colon",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Catcher, Oakland A's",
+  "Neighborhood": "Chinatown",
+  "OrginCity": "Dominican Republic",
+  "BirthYear": "2015",
+  "ageAt2042": 27,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "spouseName": null,
+  "NumChildren": "1",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Oakland Athletics",
+  "CareerStage": "mid-career",
+  "CitizenBio": "Catcher living in Chinatown. Active player in GAME mode. Shares the neighborhood with youth baseball coach Dalton."
+ },
+ "canon": [
+  {
+   "cycle": 118,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 118 (Frame)",
+   "text": "Jose Colon heard from his agent in the middle of an afternoon in Chinatown."
+  }
+ ]
+}

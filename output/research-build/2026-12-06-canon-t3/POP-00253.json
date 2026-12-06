@@ -1,0 +1,23 @@
+{
+ "popid": "POP-00253",
+ "name": "Jango Lango",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Hardware Store Owner",
+  "Neighborhood": "Piedmont Ave",
+  "OrginCity": "",
+  "BirthYear": "1990",
+  "ageAt2042": 52,
+  "Gender": "female",
+  "MaritalStatus": "single",
+  "spouseName": null,
+  "NumChildren": "0",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "SELF_EMPLOYED",
+  "CareerStage": "senior",
+  "CitizenBio": null
+ },
+ "canon": []
+}

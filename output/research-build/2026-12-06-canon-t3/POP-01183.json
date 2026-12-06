@@ -1,0 +1,30 @@
+{
+ "popid": "POP-01183",
+ "name": "Rosalind Achterberg",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Superintendent of Schools",
+  "Neighborhood": "Rockridge",
+  "OrginCity": "",
+  "BirthYear": "1992",
+  "ageAt2042": 50,
+  "Gender": "female",
+  "MaritalStatus": "married",
+  "spouseName": null,
+  "NumChildren": "1",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Oakland City Schools",
+  "CareerStage": "senior",
+  "CitizenBio": "Superintendent; a former elementary principal who still visits a classroom every week unannounced."
+ },
+ "canon": [
+  {
+   "cycle": "117",
+   "source": "saturday-sweep",
+   "title": "civic_c117_angela-reyes_packet-v2_anthropic-claude-sonnet-5-5",
+   "text": "Oakland City Schools’ six-neighborhood dip slipped 0.08–0.10 index points; superintendent Rosalind Achterberg offered no classroom explanation, citing a missing prior-cycle baseline despite stable funding and teacher quality."
+  }
+ ]
+}

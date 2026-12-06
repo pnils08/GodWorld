@@ -1,0 +1,32 @@
+{
+ "popid": "POP-00523",
+ "name": "Serg Cerrano",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Mover",
+  "Neighborhood": "Fruitvale",
+  "OrginCity": "",
+  "BirthYear": "2008",
+  "ageAt2042": 34,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "spouseName": null,
+  "NumChildren": "2",
+  "childrenNames": [
+   "Ravi Cerrano"
+  ],
+  "parentNames": [],
+  "employer": "UNTRACKED",
+  "CareerStage": "mid-career",
+  "CitizenBio": null
+ },
+ "canon": [
+  {
+   "cycle": "117",
+   "source": "saturday-sweep",
+   "title": "culture_c117_tamsin-pruitt_packet-v2_anthropic-claude-sonnet-5-5",
+   "text": "## Serg Cerrano, Fruitvale Serg Cerrano welcomed a new child into the family this cycle."
+  }
+ ]
+}

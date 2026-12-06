@@ -1,0 +1,42 @@
+{
+ "popid": "POP-01107",
+ "name": "Daniel Yoon",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Co-Founder, Gridiron Analytics",
+  "Neighborhood": "West Oakland",
+  "OrginCity": "",
+  "BirthYear": "2006",
+  "ageAt2042": 36,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "spouseName": null,
+  "NumChildren": "1",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Gridiron Analytics",
+  "CareerStage": "mid-career",
+  "CitizenBio": null
+ },
+ "canon": [
+  {
+   "cycle": 84,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Supplemental 84 (Part 2)",
+   "text": "Daniel Yoon co‑founded Gridiron Analytics."
+  },
+  {
+   "cycle": 84,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Supplemental 84 (Part 1)",
+   "text": "Gridiron Analytics, founded 2038 by Daniel Yoon and Christine Nakamura, has eleven employees and provides sports analytics consulting to three MLB organizations, including the Oakland Athletics."
+  },
+  {
+   "cycle": 84,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Supplemental 84 (Part 1)",
+   "text": "Founded in 2038 by two former Stanford statistics PhDs — Daniel Yoon and Christine Nakamura — who built predictive models for player development and in-game strategy."
+  }
+ ]
+}

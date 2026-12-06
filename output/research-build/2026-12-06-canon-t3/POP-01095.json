@@ -1,0 +1,42 @@
+{
+ "popid": "POP-01095",
+ "name": "Helena Voss-Adeyemi",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "Managing Partner, Northgate Construction",
+  "Neighborhood": "Rockridge",
+  "OrginCity": "",
+  "BirthYear": "1993",
+  "ageAt2042": 49,
+  "Gender": "female",
+  "MaritalStatus": "married",
+  "spouseName": null,
+  "NumChildren": "2",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Northgate Construction",
+  "CareerStage": "mid-career",
+  "CitizenBio": "Took over Northgate's Oakland division at 44, the youngest managing partner the firm has named. Bids hard, builds clean, and keeps the West Oakland yard humming."
+ },
+ "canon": [
+  {
+   "cycle": "114",
+   "source": "saturday-sweep",
+   "title": "business_c114_business-desk_packet-v2_anthropic-claude-opus-5-5",
+   "text": "Helena Voss-Adeyemi is the managing partner of Northgate Construction."
+  },
+  {
+   "cycle": 114,
+   "source": "edition-ingest",
+   "title": "Cycle Pulse Edition 114 (Frame)",
+   "text": "Helena Voss-Adeyemi crosses us from the other side of the same growth."
+  },
+  {
+   "cycle": "114",
+   "source": "saturday-sweep",
+   "title": "business_c114_business-desk_packet-v2_anthropic-claude-opus-5-5",
+   "text": "Northgate Construction, run by managing partner Helena Voss-Adeyemi, is listed at 95 employees, 8.8 percent growth and $78.8 million in revenue, up $133,000."
+  }
+ ]
+}

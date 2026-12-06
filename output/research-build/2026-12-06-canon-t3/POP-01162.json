@@ -1,0 +1,23 @@
+{
+ "popid": "POP-01162",
+ "name": "Grace Oyelaran",
+ "tier": "3",
+ "status": "Active",
+ "row": {
+  "RoleType": "OARI Team Lead",
+  "Neighborhood": "West Oakland",
+  "OrginCity": "",
+  "BirthYear": "2001",
+  "ageAt2042": 41,
+  "Gender": "female",
+  "MaritalStatus": "married",
+  "spouseName": null,
+  "NumChildren": "2",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "Oakland Alternative Response Initiative",
+  "CareerStage": "mid-career",
+  "CitizenBio": "Leads the West Oakland crisis response team, the first one live; a former hospital social worker who wanted to meet people before the emergency room did."
+ },
+ "canon": []
+}

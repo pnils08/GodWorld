@@ -1,0 +1,23 @@
+{
+ "popid": "POP-00448",
+ "name": "Ray Neal",
+ "tier": "3",
+ "status": "Retired",
+ "row": {
+  "RoleType": "AC Transit Bus Operator",
+  "Neighborhood": "West Oakland",
+  "OrginCity": "",
+  "BirthYear": "1973",
+  "ageAt2042": 69,
+  "Gender": "male",
+  "MaritalStatus": "married",
+  "spouseName": null,
+  "NumChildren": "2",
+  "childrenNames": [],
+  "parentNames": [],
+  "employer": "AC Transit",
+  "CareerStage": "retired",
+  "CitizenBio": null
+ },
+ "canon": []
+}

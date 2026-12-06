@@ -1,6 +1,6 @@
 # SESSION_CONTEXT — one PIN (world state outside the repo) + one NEXT line per Claude terminal: the job, its next step, any standing hold from Mike. Never what was done — that is git and the plan's changelog.
 
-**PIN:** S815 | Day 247 | Canon C118 | PROD @236 (stage 101; history: DEPLOY_HISTORY §PROD) | next live fire C119 Sun 2026-12-06
+**PIN:** S815 | Day 247 | Canon C118 | PROD @237 (stage 102; history: DEPLOY_HISTORY §PROD) | next live fire C119 Sun 2026-12-06
 
 **NEXT[research-build]:** engine.377 → bio audit (`output/research-build/2026-12-06-bio-audit/_audit1-3.json`; missing/partial → relaunch on _set1-3); no bio edits until builder rules. Post-C119: sandbox d1d571925 (Retired status, faith titles) → PROD → 15 titles. Then pipeline.128 Pulse read, infrastructure.21. Hold: engine.350; IA worker.
 

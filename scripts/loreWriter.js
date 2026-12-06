@@ -11,21 +11,30 @@
 const fs = require('fs');
 const path = require('path');
 const { execFileSync } = require('child_process');
-require('../lib/env'); // loads /root/.config/godworld/.env — every other GodWorld script does this; this one didn't, so GEMINI_API_KEY in the central .env was invisible to it
+require('../lib/env'); // loads /root/.config/godworld/.env — every other GodWorld script does this; this one didn't, so its model key in the central .env was invisible to it
+const orKey = require('../lib/orKey'); // infrastructure.21 Task 3: the wake class's key and analytics tag
 
 // -----------------------------------------------------------------------------
 // CONFIGURATION
 // -----------------------------------------------------------------------------
 const GODWORLD_ROOT = '/root/GodWorld';
-const QUARANTINE_DIR = path.join(GODWORLD_ROOT, 'output', 'lore-quarantine');
+const DEFAULT_QUARANTINE_DIR = path.join(GODWORLD_ROOT, 'output', 'lore-quarantine');
+// infrastructure.21 Task 13: LOREWRITER_QUARANTINE_DIR points a dry proof at a scratch folder, so its piece never
+// reaches /lore-ingest. Set by whoever runs the writer, never by the model; the clamp below holds inside it.
+const QUARANTINE_DIR = process.env.LOREWRITER_QUARANTINE_DIR ? path.resolve(process.env.LOREWRITER_QUARANTINE_DIR) : DEFAULT_QUARANTINE_DIR;
 const MAX_ITERATIONS = 50;
 const WRITE_WARNING_TURNS = 10;
-const GEMINI_CALL_TIMEOUT_MS = 5 * 60 * 1000;
-// pipeline.106 (builder 2026-11-08): gemini-3.8-flash (id confirmed from the API's model
-// list 2026-11-08) with thinking at high — the upstream gemini-writer runs thinking_level
-// HIGH; this port never set it. Both configurable.
-const GEMINI_MODEL = process.env.LOREWRITER_MODEL || 'gemini-3.8-flash';
+const LORE_CALL_TIMEOUT_MS = 5 * 60 * 1000;
+// pipeline.106 (builder 2026-11-08): gemini-3.8-flash with thinking at high — the upstream
+// gemini-writer runs thinking_level HIGH; this port never set it. Both configurable.
+// infrastructure.21 Task 13 (builder 2026-12-05: "I'd ultimately want to see it openrouter would be the same
+// thing"): the same model through OpenRouter, after the direct Gemini key's billing 403 failed the Fri 12-04 run.
+// Thinking high is OpenRouter's reasoning effort high (the shape Mara's directive sends, cron-civic-run.js).
+const LORE_MODEL = process.env.LOREWRITER_MODEL || 'google/gemini-3.8-flash';
 const THINKING_LEVEL = process.env.LOREWRITER_THINKING || 'high';
+const LORE_CLASS = 'W8';   // the model map's W8, narrators and city voice: the lore writer's row (lib/orKey)
+const OPENROUTER_URL = 'https://openrouter.ai/api/v1/chat/completions';
+const MAX_OUTPUT_TOKENS = 32768;
 // The notebook search is 30-40 s and NotebookLM quota per call; a run can take 50 turns.
 const NOTEBOOK_CALLS_PER_RUN = 3;
 
@@ -146,6 +155,23 @@ const TOOLS = [
   }
 ];
 
+// The tools in OpenAI function format for OpenRouter: the declarations above, schema types lower-cased
+// (Gemini's OBJECT / STRING / NUMBER are JSON Schema's object / string / number). Same names, fields, required.
+function lowerSchema(schema) {
+  if (Array.isArray(schema)) return schema.map(lowerSchema);
+  if (!schema || typeof schema !== 'object') return schema;
+  const out = {};
+  for (const [k, v] of Object.entries(schema)) {
+    if (k === 'type' && typeof v === 'string') out[k] = v.toLowerCase();
+    else if (k === 'properties') out[k] = Object.fromEntries(Object.entries(v).map(([n, d]) => [n, lowerSchema(d)]));
+    else out[k] = lowerSchema(v);
+  }
+  return out;
+}
+function openAITools() {
+  return TOOLS.map((t) => ({ type: 'function', function: { name: t.name, description: t.description, parameters: lowerSchema(t.parameters) } }));
+}
+
 // -----------------------------------------------------------------------------
 // PATH CLAMP — shared by create_project and write_file. Not by convention: this
 // throws. QUARANTINE_DIR + path.sep in the comparison so a sibling directory
@@ -172,9 +198,12 @@ function writeQuarantineFile(filename, content) {
   return fullPath;
 }
 
-// The model's visible reply text. With thinking on, a part flagged `thought` is reasoning,
-// never the piece, so it is neither printed as the reply nor rescued as an AUTOSAVE.
+// The model's visible reply text. With thinking on, reasoning is never the piece, so it is neither
+// printed as the reply nor rescued as an AUTOSAVE. On OpenRouter the reply is message.content (a string,
+// or an array of text parts); the reasoning rides in message.reasoning / reasoning_details, never read here.
+// A Gemini-native part flagged `thought` is skipped the same way.
 function visibleText(parts) {
+  if (typeof parts === 'string') return parts || null;
   return (parts || []).filter((p) => p && typeof p.text === 'string' && !p.thought).map((p) => p.text).join('') || null;
 }
 
@@ -420,35 +449,44 @@ async function runDryRun() {
   console.log("System Prompt Rules:", SYSTEM_PROMPT.split('\n').length, "lines");
   console.log("Tools Registered:", TOOLS.map(t => t.name).join(', '));
   console.log("Quarantine Dir:", QUARANTINE_DIR);
-  console.log("API Keys configured (simulated).");
-  console.log("\nDry run successful: Loop configured and API ready.");
+  // no model call: the route, class and whether a key resolves (never the key itself)
+  console.log("Model: " + LORE_MODEL + " via OpenRouter, reasoning effort " + THINKING_LEVEL +
+    ", class " + (orKey.classOf(LORE_CLASS) || 'untagged') + " (user " + orKey.tagFor(LORE_CLASS) + ")");
+  console.log("OpenRouter key resolved: " + (orKey.keyFor(LORE_CLASS) ? 'yes' : 'NO -- a live run will fail'));
+  console.log("\nDry run successful: loop configured; no model call made.");
   process.exit(0);
 }
 
-async function callGemini(messages) {
-  const apiKey = process.env.GEMINI_API_KEY;
-  if (!apiKey) {
-    throw new Error("GEMINI_API_KEY environment variable not set.");
-  }
-
-  const payload = {
-    systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
-    contents: messages,
-    tools: [{ functionDeclarations: TOOLS }],
+// One chat-completions request body: the conversation so far, the tools, reasoning high, and the class
+// as the request's user (OpenRouter analytics group by it; infrastructure.21 Task 3).
+function loreRequest(messages) {
+  return {
+    model: LORE_MODEL,
+    messages,
+    tools: openAITools(),
+    reasoning: { effort: THINKING_LEVEL },
     // S426: unset before this, so a long-form 1200-1500 word piece plus the
     // NAMES INDEX/CITIZEN USAGE LOG blocks plus a write_file call could hit the
     // model's default output cap mid-generation -- the 2026-09-18 Hal Richmond
-    // run cut off mid-sentence with no write_file call as a result. ~3-4k tokens
-    // is what the mandated length needs; 8192 is deliberate headroom.
+    // run cut off mid-sentence with no write_file call as a result.
     // pipeline.106: thinking tokens ride alongside the piece; 32768 leaves room for both.
-    generationConfig: { maxOutputTokens: 32768, thinkingConfig: { thinkingLevel: THINKING_LEVEL } }
+    max_tokens: MAX_OUTPUT_TOKENS,
+    usage: { include: true },
+    user: orKey.tagFor(LORE_CLASS),
   };
+}
 
-  // Transient-capacity retry. The tool loop runs many turns and every turn
-  // carries the whole grounded conversation, so a single 429/503 used to throw
-  // away an entire run's ledger reads. 503 UNAVAILABLE is routine on the Flash
-  // models at peak.
-  const RETRYABLE = [429, 500, 502, 503, 504];
+// Transient-capacity retry. The tool loop runs many turns and every turn
+// carries the whole grounded conversation, so a single 429/503 used to throw
+// away an entire run's ledger reads. 503 is routine on the Flash models at
+// peak; 408 is OpenRouter's own upstream timeout.
+const RETRYABLE = [408, 429, 500, 502, 503, 504];
+async function callOpenRouter(messages) {
+  const apiKey = orKey.keyFor(LORE_CLASS);
+  if (!apiKey) {
+    throw new Error("OPENROUTER_API_KEY environment variable not set (nor OPENROUTER_KEY_" + (orKey.classOf(LORE_CLASS) || LORE_CLASS) + ").");
+  }
+  const body = JSON.stringify(loreRequest(messages));
   let lastErr = null;
   for (let attempt = 0; attempt < 8; attempt++) {
     if (attempt > 0) {
@@ -458,28 +496,46 @@ async function callGemini(messages) {
     }
     // S426: fetch() itself can throw (ECONNRESET, DNS blip, TLS reset -- Node
     // reports all of these as a bare "fetch failed") before a response ever
-    // exists. That used to escape this loop entirely and kill the run --
-    // only HTTP-status errors (429/500/502/503/504 returned WITH a response)
-    // were retried, so a transient connection failure was treated as fatal
-    // even though it's the same "try again" case as a 503.
+    // exists. That is the same "try again" case as a 503, never fatal.
     let response;
     try {
-      response = await fetch("https://generativelanguage.googleapis.com/v1beta/models/" + GEMINI_MODEL + ":generateContent?key=" + apiKey, {
+      response = await fetch(OPENROUTER_URL, {
         method: 'POST',
-        signal: AbortSignal.timeout(GEMINI_CALL_TIMEOUT_MS), // a stalled call retries, never hangs the cron
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
+        signal: AbortSignal.timeout(LORE_CALL_TIMEOUT_MS), // a stalled call retries, never hangs the cron
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': 'Bearer ' + apiKey,   // the class's key (lib/orKey), else the shared key
+          'HTTP-Referer': 'https://godworld.local',
+          'X-Title': 'GodWorld lore writer'
+        },
+        body
       });
     } catch (networkErr) {
-      lastErr = "Gemini fetch error: " + networkErr.message;
+      lastErr = "OpenRouter fetch error: " + networkErr.message;
       continue;
     }
-    if (response.ok) return response.json();
-    const errorText = await response.text();
-    lastErr = "Gemini API Error: " + response.status;
-    if (!RETRYABLE.includes(response.status)) {
-      throw new Error(lastErr + " " + errorText);
+    if (!response.ok) {
+      const errorText = await response.text();
+      lastErr = "OpenRouter API Error: " + response.status;
+      if (!RETRYABLE.includes(response.status)) throw new Error(lastErr + " " + errorText);
+      continue;
     }
+    let j;
+    try {
+      j = await response.json();   // the timeout covers the body too: a stall mid-body retries
+    } catch (parseErr) {
+      lastErr = "OpenRouter read error: " + parseErr.message;
+      continue;
+    }
+    // OpenRouter can answer 200 with an error body (an upstream provider failed, on the request or on the
+    // choice): the same rule as a status error -- a busy code retries, anything else fails the run.
+    const err = (j && j.error) || (j && j.choices && j.choices[0] && j.choices[0].error);
+    if (err) {
+      lastErr = "OpenRouter API Error: " + (err.code != null ? err.code : '?') + " " + String(err.message || '').slice(0, 300);
+      if (!RETRYABLE.includes(Number(err.code))) throw new Error(lastErr);
+      continue;
+    }
+    return j;
   }
   throw new Error(lastErr + " — still failing after 8 attempts");
 }
@@ -501,43 +557,50 @@ async function main() {
     process.exit(1);
   }
 
+  try {
+    await runLore(prompt);
+  } catch (e) {
+    console.error(e.message);   // a failed model call or an empty response fails the run, as before
+    process.exit(1);
+  }
+}
+
+// The tool loop. Returns what it wrote: { iterations, wroteFile, written: [paths], autosavePath }.
+// A failed model call or a response with no message throws (main exits 1, the cron marks the run failed).
+async function runLore(prompt) {
   if (!fs.existsSync(QUARANTINE_DIR)) {
     fs.mkdirSync(QUARANTINE_DIR, { recursive: true });
   }
 
   const seenPaths = new Set(); // read_source opens only what search_articles (or the dossier) returned
-  const messages = [{ role: 'user', parts: [{ text: prompt + worldNowBlock() + await subjectDossier(prompt, seenPaths) }] }];
+  const messages = [
+    { role: 'system', content: SYSTEM_PROMPT },
+    { role: 'user', content: prompt + worldNowBlock() + await subjectDossier(prompt, seenPaths) }
+  ];
   let iterations = 0;
   let notebookCalls = 0;
   let wroteFile = false;
   let lastText = null;
+  const written = [];
+  let autosavePath = null;
 
   while (iterations < MAX_ITERATIONS) {
     iterations++;
     console.log("\n--- Iteration " + iterations + " ---");
 
-    let response;
-    try {
-      response = await callGemini(messages);
-    } catch (e) {
-      console.error(e.message);
-      process.exit(1);
+    const response = await callOpenRouter(messages);
+
+    const choice = response && response.choices && response.choices[0];
+    const msg = choice && choice.message;
+    if (!msg) {
+      throw new Error("No message in response: " + JSON.stringify(response, null, 2));
     }
 
-    const content = response.candidates?.[0]?.content;
-    if (!content) {
-      console.error("No content in response:", JSON.stringify(response, null, 2));
-      process.exit(1);
-    }
+    // The assistant message goes back whole: its reasoning fields ride with it (Gemini's thought signatures on a
+    // tool call need them on the next turn), as the shared tool loop does (cron-desk-writer.js openRouterToolLoop).
+    messages.push(msg);
 
-    const modelMessage = {
-      role: 'model',
-      parts: content.parts || []
-    };
-    messages.push(modelMessage);
-
-    const parts = content.parts || [];
-    const visible = visibleText(parts);
+    const visible = visibleText(msg.content);
     if (visible) {
       console.log("\nModel says:\n" + visible + "\n");
       lastText = visible;
@@ -548,12 +611,18 @@ async function main() {
     // "No more tool calls" line, so a truncated turn (e.g. MAX_TOKENS) looked
     // identical to a clean finish. Logged every iteration so the next failure
     // is diagnosable from the log instead of inferred from where the text stops.
-    const finishReason = response.candidates?.[0]?.finishReason;
-    console.log("[finishReason] " + finishReason);
+    // OpenRouter's finish_reason is normalized ('length' = the output cap); the provider's own rides beside it.
+    const finishReason = choice.finish_reason;
+    const nativeFinish = choice.native_finish_reason;
+    console.log("[finishReason] " + finishReason + (nativeFinish && nativeFinish !== finishReason ? " (native " + nativeFinish + ")" : ""));
+    const u = response.usage || {};
+    console.log("[usage] in " + (u.prompt_tokens || 0) + " / out " + (u.completion_tokens || 0) +
+      " (reasoning " + ((u.completion_tokens_details && u.completion_tokens_details.reasoning_tokens) || 0) + ")" +
+      (typeof u.cost === 'number' ? " / $" + u.cost.toFixed(4) : ""));
 
-    const functionCalls = parts.filter(p => p.functionCall);
-    if (functionCalls.length === 0) {
-      if (finishReason === 'MAX_TOKENS') {
+    const toolCalls = Array.isArray(msg.tool_calls) ? msg.tool_calls : [];
+    if (toolCalls.length === 0) {
+      if (finishReason === 'length' || nativeFinish === 'MAX_TOKENS') {
         console.log("Response truncated by the output-length limit before a write_file call. Not a clean finish -- leaving the AUTOSAVE fallback below to catch it.");
       } else {
         console.log("No more tool calls. Exiting loop.");
@@ -561,14 +630,18 @@ async function main() {
       break;
     }
 
-    const functionResponses = [];
-
-    for (const fc of functionCalls) {
-      const call = fc.functionCall;
-      console.log("[Tool Call] " + call.name + "(" + JSON.stringify(call.args) + ")");
+    for (const tc of toolCalls) {
+      const name = tc.function && tc.function.name;
+      const rawArgs = (tc.function && tc.function.arguments) || '{}';
+      let callArgs = null;
+      try { callArgs = typeof rawArgs === 'string' ? JSON.parse(rawArgs) : rawArgs; } catch (_) { callArgs = null; }
+      const call = { name, args: callArgs };
+      console.log("[Tool Call] " + name + "(" + (callArgs ? JSON.stringify(callArgs) : String(rawArgs).slice(0, 300)) + ")");
       let resultData;
 
       try {
+        // a call cut off mid-arguments (an output-cap stop inside a write_file) is answered, never executed
+        if (!callArgs || typeof callArgs !== 'object') throw new Error('the arguments were not complete JSON -- call it again with the whole arguments');
         switch (call.name) {
           case 'query_ledger': {
             const { entity_type, query } = call.args;
@@ -629,6 +702,7 @@ async function main() {
             const fullPath = writeQuarantineFile(filename, content);
             resultData = "Wrote file: " + fullPath;
             wroteFile = true;
+            written.push(fullPath);
             break;
           }
           default:
@@ -645,18 +719,9 @@ async function main() {
       if (!wroteFile && turnsLeft <= WRITE_WARNING_TURNS) {
         resultData = String(resultData) + '\n\n[TURN BUDGET: ' + turnsLeft + ' turn(s) left. Stop researching and call write_file with the complete piece now.]';
       }
-      functionResponses.push({
-        functionResponse: {
-          name: call.name,
-          response: { result: resultData }
-        }
-      });
+      // one tool message per call, answered by its id (the result whole, as before)
+      messages.push({ role: 'tool', tool_call_id: tc.id, content: String(resultData) });
     }
-
-    messages.push({
-      role: 'user',
-      parts: functionResponses
-    });
   }
 
   if (!wroteFile && lastText && lastText.trim().length >= FALLBACK_MIN_CHARS) {
@@ -667,10 +732,12 @@ async function main() {
       'silently discarded. Unverified provenance: review before /lore-ingest treats this like ' +
       'a normally-filed candidate. -->\n\n';
     fs.writeFileSync(fullPath, banner + lastText, 'utf-8');
+    autosavePath = fullPath;
     console.log('\nFALLBACK SAVE: model produced text but never called write_file. Persisted to ' + fullPath);
   } else if (!wroteFile) {
     console.log('\nNo file written and no substantial final text to rescue.');
   }
+  return { iterations, wroteFile, written, autosavePath };
 }
 
 if (require.main === module) {
@@ -680,4 +747,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { slugify, FALLBACK_MIN_CHARS, clampToQuarantine, writeQuarantineFile, canonRecall, notebookSearch, readSource, pathsInSearchResult, searchTerm, isReadableCanonPath, visibleText, worldNowBlock, subjectDossier, citizenPageBlock, SYSTEM_PROMPT, QUARANTINE_DIR, GEMINI_MODEL, THINKING_LEVEL, TOOLS };
+module.exports = { slugify, FALLBACK_MIN_CHARS, clampToQuarantine, writeQuarantineFile, canonRecall, notebookSearch, readSource, pathsInSearchResult, searchTerm, isReadableCanonPath, visibleText, worldNowBlock, subjectDossier, citizenPageBlock, SYSTEM_PROMPT, QUARANTINE_DIR, DEFAULT_QUARANTINE_DIR, LORE_MODEL, GEMINI_MODEL: LORE_MODEL, THINKING_LEVEL, LORE_CLASS, OPENROUTER_URL, TOOLS, openAITools, loreRequest, callOpenRouter, runLore };

@@ -5,7 +5,8 @@
  * the week as it stands on her day, with nothing picked for her:
  *   output/cron-compare/staged/*_c{N}_*.staged.md — what the Tribune has published this cycle: headline, byline, opening
  *   output/civic-voice/*_c{N}.json — every decision city hall's offices took this cycle, by speaker and initiative
- *   Initiative_Tracker — every initiative's standing in one line (status, phase, budget, next action and when due)
+ *   Initiative_Tracker — every initiative's standing in one line (status, phase, budget, next action and when due), then
+ *     its vote record (pipeline.131 Cut 3: when voted, outcome, the roll call, proposer, the mayor's action)
  *   LifeHistory_Log — citizens whose own line this cycle was about the city's civic life (their words, their hood)
  * People: those citizens (never herself or Tribune staff).
  * Artifacts: output/slices/c{N}/farrah-del-rio.md · output/cron-compare/opinion_slice_c{N}.json
@@ -19,7 +20,7 @@ const { cycleStatements } = require('./buildCivicSlice');
 const SEAT = {
   slug: 'farrah-del-rio', name: 'Farrah Del Rio', popid: 'POP-00161', desk: 'civic',
   kind: 'beat-opinion', domain: 'opinion', artifact: 'opinion', builder: 'buildOpinionSlice.js',
-  version: 'OPINION-SLICE-1', nameRe: /farrah\s*del\s*rio/i,
+  version: 'OPINION-SLICE-2', nameRe: /farrah\s*del\s*rio/i,
   tabs: ['Initiative_Tracker', 'Civic_Office_Ledger', 'LifeHistory_Log', 'Story_Hook_Deck'],
   approach: '',
   roomIsYours: '',
@@ -71,6 +72,11 @@ function build(cycle, { root, beats, profiles }) {
       (v('Budget') ? ', budget ' + v('Budget') : '') + (v('AffectedNeighborhoods') ? ', ' + v('AffectedNeighborhoods') : '') +
       (v('NextScheduledAction') ? '; next: ' + v('NextScheduledAction').slice(0, 160) + (v('NextActionCycle') ? ' (due Cycle ' + v('NextActionCycle') + ')' : '') : ''),
       src: 'output/beats/Initiative_Tracker.jsonl ' + r.InitiativeID + ' @C' + cycle });
+    // pipeline.131 Cut 3 (S10): the vote as the tracker holds it — when, the outcome, the roll call (who voted no), who
+    // proposed it, the mayor's action — through Carmen's reader; status, phase, budget and next stay on the line above.
+    for (const t of K.initiativeRecordLines(r, { kinds: ['vote', 'roll', 'proposer', 'mayoral'], dropBudget: true })) {
+      facts.push({ text: t, src: 'output/beats/Initiative_Tracker.jsonl ' + r.InitiativeID + ' @C' + cycle });
+    }
   }
 
   const offices = (beats.Civic_Office_Ledger || []).filter(r => String(r.Holder || '').trim());

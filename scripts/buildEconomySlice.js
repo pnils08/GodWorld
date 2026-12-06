@@ -26,7 +26,7 @@ const CASINO = require('../phase05-citizens/casinoLedgerEngine.js');
 const SEAT = {
   slug: 'business-desk', name: 'Jordan Velez', popid: 'POP-00153', desk: 'business',
   kind: 'beat-economy', domain: 'economy', artifact: 'economy', builder: 'buildEconomySlice.js',
-  version: 'ECONOMY-SLICE-4', nameRe: /jordan\s*velez/i,
+  version: 'ECONOMY-SLICE-5', nameRe: /jordan\s*velez/i,
   tabs: ['Business_Ledger', 'Employment_Roster', 'Casino_Ledger', 'Neighborhood_Map', 'City_Treasury', 'LifeHistory_Log'],
   approach: '',
   roomIsYours: '',
@@ -92,6 +92,8 @@ function build(cycle, { root, beats, profiles }) {
     const bits = [String(x.b.Name).trim() + ' (' + String(x.b.Sector || '').trim() + ')' + (x.b.Neighborhood ? ', ' + x.b.Neighborhood : '')];
     const now = [];
     if (x.emp != null) now.push(x.emp + ' employees');
+    const pay = K.avgPayText(x.b);   // pipeline.131 Cut 3 (S5): Avg_Salary, the employer's yearly average — never a worker's own pay
+    if (pay) now.push(pay);
     if (x.rev != null) now.push('revenue ' + money(x.rev));
     if (x.grow != null) now.push('growing ' + x.grow.toFixed(1) + '% a year');
     if (now.length) bits.push(now.join(', '));

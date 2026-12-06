@@ -25,7 +25,7 @@ const { simYearFromCycle } = require('../lib/citizenDerivation');
 const SEAT = {
   slug: 'mason-ortega', name: 'Mason Ortega', popid: 'POP-00160', desk: 'culture',
   kind: 'beat-food', domain: 'food', artifact: 'food', builder: 'buildFoodSlice.js',
-  version: 'FOOD-SLICE-4', nameRe: /mason\s*ortega/i,
+  version: 'FOOD-SLICE-5', nameRe: /mason\s*ortega/i,
   tabs: ['Business_Ledger', 'Employment_Roster', 'LifeHistory_Log'],
   approach: '',
   roomIsYours: '',
@@ -58,6 +58,8 @@ function build(cycle, { root, beats, profiles }) {
     const bits = [String(b.Name).trim() + ' (' + String(b.Sector).trim() + ')' + (b.Neighborhood ? ', ' + b.Neighborhood : '')];
     const now = [];
     if (emp != null) now.push(emp + ' employees');
+    const pay = K.avgPayText(b);   // pipeline.131 Cut 3 (S5): Avg_Salary, the employer's yearly average — never a worker's own pay
+    if (pay) now.push(pay);
     if (rev != null) now.push('revenue ' + money(rev));
     // Growth_Rate is a yearly rate (revenue moves about rate/52 a Cycle); C117 test day read "growth 13.6%" as a jump since last cycle.
     if (grow != null) now.push('growing ' + grow.toFixed(1) + '% a year');

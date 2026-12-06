@@ -64,6 +64,117 @@ function extractSection(md, heading) {
   const next = rest.search(/^##\s+/m);
   return (next < 0 ? rest : rest.slice(0, next)).trim();
 }
+/**
+ * pipeline.131 Cut 3 (S9): the world summary's `## Chaos Events` section read once, for every seat — the table rows
+ * (Vehicle | Outcome | Target | Metric | Magnitude | Floor fired) and the `- vehicle → target: seed` lines under it, in
+ * document order (`entries`), so a reader can attach a seed to its row the way transit always did. Moved here from
+ * buildTransitSlice.js's inline reader; no section → no entries.
+ */
+function chaosTable(md) {
+  const sec = extractSection(md, 'Chaos Events');
+  const entries = [];
+  if (!sec) return { found: false, entries, rows: [], seeds: [] };
+  for (const line of sec.split('\n')) {
+    const t = line.trim();
+    if (t.startsWith('|')) {
+      const cells = t.split('|').slice(1, -1).map(c => c.trim());
+      if (cells.length < 5 || /^Vehicle$/i.test(cells[0]) || /^-+$/.test(cells[0])) continue;
+      entries.push({ kind: 'row', vehicle: cells[0], outcome: cells[1], target: cells[2], metric: cells[3], magnitude: cells[4], floor: cells[5] || null });
+    } else if (t.startsWith('- ')) {
+      const m = t.match(/^- (\S+) → (.+?): (.+)$/);
+      if (m) entries.push({ kind: 'seed', vehicle: m[1], target: m[2], text: m[3] });
+    }
+  }
+  return { found: true, entries, rows: entries.filter(e => e.kind === 'row'), seeds: entries.filter(e => e.kind === 'seed') };
+}
+/** Which chaos rows a beat reads: safety takes police, OARI, fire and any ticket or theft; health takes the ambulance and
+ *  any medical or injury outcome — a row whose Metric already reads Hospitalized rides health's named-patient line instead. */
+const CHAOS_SAFETY = r => /^(cop_car|oari_van|fire_engine)$/i.test(r.vehicle) || /ticket|theft|arrest|break_?in/i.test(String(r.outcome || ''));
+const CHAOS_HEALTH = r => !/^hospitalized$/i.test(String(r.metric || '')) &&
+  (/^ambulance$/i.test(r.vehicle) || /medical|injur|accident|overdose|heat_?stroke/i.test(String(r.outcome || '')));
+const CHAOS_METRIC_WORDS = { Sentiment: 'sentiment', Growth_Rate: 'yearly growth rate, in points', Setback: 'setback' };
+/** A chaos Target in words: the citizen or business by name off the ledger (the ID rides in `src`), never a tier tag. */
+function chaosTargetWords(target, { profiles, businesses } = {}) {
+  const t = String(target || '').trim();
+  let m = t.match(/^citizen\s+(POP-\d+)/i);
+  if (m) {
+    const p = profiles && profiles.get && profiles.get(m[1].toUpperCase());
+    return { words: p && p.Name ? String(p.Name).trim() + (p.Neighborhood ? ' (' + String(p.Neighborhood).trim() + ')' : '') : 'a citizen on the ledger', kind: 'citizen', id: m[1].toUpperCase() };
+  }
+  m = t.match(/^business\s+(BIZ-\d+)/i);
+  if (m) {
+    const b = (businesses || []).find(x => String(x.BIZ_ID).toUpperCase() === m[1].toUpperCase());
+    return { words: b && b.Name ? String(b.Name).trim() + (b.Neighborhood ? ' (' + String(b.Neighborhood).trim() + ')' : '') : 'a business on the ledger', kind: 'business', id: m[1].toUpperCase() };
+  }
+  m = t.match(/^(neighborhood|port|district|corridor|station)\s+(.+)$/i);
+  if (m) return { words: m[2].trim(), kind: m[1].toLowerCase(), id: null };
+  return { words: t.replace(/\b(?:POP|BIZ)-\d+\b\s*/g, '').replace(/\(T\d\)/g, '').trim() || 'unnamed', kind: 'target', id: null };
+}
+/** Facts off a chaosTable for one beat's selector: the car, what happened, to whom or where, the dial it moved
+ *  (labelled; a zero move prints nothing), and the narrative seed when the summary wrote one for that row. */
+function chaosFacts(table, select, { profiles, businesses, src } = {}) {
+  // A seed attaches over EVERY row first (its own target, else the first same-vehicle row still without one — transit's
+  // rule), then the beat's rows are picked: a seed never lands on a picked row because its own row was not picked.
+  const all = [];
+  for (const e of (table && table.entries) || []) {
+    if (e.kind === 'row') { all.push(Object.assign({ seed: null }, e)); continue; }
+    const row = all.find(r => r.vehicle === e.vehicle && !r.seed && String(r.target || '').indexOf(e.target) >= 0) || all.find(r => r.vehicle === e.vehicle && !r.seed);
+    if (row) row.seed = e.text;
+  }
+  const rows = all.filter(r => select(r));
+  return rows.map(r => {
+    const tw = chaosTargetWords(r.target, { profiles, businesses });
+    const mag = num(r.magnitude);
+    const metric = CHAOS_METRIC_WORDS[r.metric] || String(r.metric || '').replace(/_/g, ' ').replace(/([a-z])([A-Z])/g, '$1 $2').toLowerCase();
+    return {
+      text: 'Chaos car this cycle: ' + String(r.vehicle).replace(/_/g, ' ') + (r.outcome ? ' — ' + String(r.outcome).replace(/_/g, ' ') : '') + ' → ' + tw.words +
+        (mag ? ' (moved the ' + tw.kind + '\'s ' + metric + ' by ' + (mag > 0 ? '+' : '') + mag + ')' : '') + (r.seed ? ' — ' + r.seed : ''),
+      src: (src || 'world_summary') + ' ## Chaos Events (Chaos_Cars ' + r.vehicle + (tw.id ? ' ' + tw.id : '') + ')'
+    };
+  });
+}
+
+/**
+ * pipeline.131 Cut 3 (S10): an Initiative_Tracker row's record lines through Carmen's own reader
+ * (buildCivicDomainSlice.initiativeRecordFacts, required lazily — that file requires this kit), sorted by kind so a
+ * seat keeps only what its own line does not already say. The Notes cell prints as a "vote record" only when it holds
+ * a roll call (who voted yes/no, Passed/Failed N-M); the engine's clock stamp ([ENGINE-CLOCK …]) never prints.
+ * kinds: vote, roll, proposer, mayoral, phase, funds, next, milestone. `dropBudget` takes the budget off the vote line.
+ */
+const ROLL_CALL = /\bvoted (?:yes|no)\b|\b(?:passed|failed)\s+\d+\s*-\s*\d+/i;
+function initiativeRecordLines(row, { kinds, dropBudget } = {}) {
+  const C = require('./buildCivicDomainSlice');
+  const name = String((row && (row.Name || row.InitiativeID)) || '').trim();
+  const out = [];
+  for (const raw of C.initiativeRecordFacts(row)) {
+    let t = raw.replace(/ \[Initiative_Tracker\]$/, '');
+    const rest = t.slice(name.length);
+    let kind;
+    if (/^ vote record — /.test(rest)) kind = 'roll';
+    else if (/^ milestone — /.test(rest)) kind = 'milestone';
+    else if (/^ — proposed by /.test(rest)) kind = 'proposer';
+    else if (/^ — mayoral action: /.test(rest)) kind = 'mayoral';
+    else if (/^ — implementation phase |^ — neighborhoods |^ — policy domain /.test(rest)) kind = 'phase';
+    else if (/^ — budget total |^ — remaining |^ — last disbursement /.test(rest)) kind = 'funds';
+    else if (/^ — next scheduled action: /.test(rest)) kind = 'next';
+    else kind = 'vote';
+    if (kinds && kinds.indexOf(kind) < 0) continue;
+    if (kind === 'roll') {
+      t = t.replace(/\[ENGINE-CLOCK[^\]]*\]\s*/g, '').replace(/\s*\n\s*/g, ' ').trim();
+      if (!ROLL_CALL.test(t)) continue;
+    }
+    if (kind === 'mayoral' && /mayoral action: none\b/i.test(t)) continue;
+    // dropBudget: true — the seat's own line already prints the budget; 'if-funds' — drop it only when the row's
+    // 'budget total; remaining' line (BudgetTotal) will print the money
+    if (kind === 'vote' && (dropBudget === true || (dropBudget === 'if-funds' && Number.isFinite(Number(row.BudgetTotal)) && String(row.BudgetTotal).trim() !== ''))) {
+      t = t.replace(/ — budget [^;]+(?:; |$)/, ' — ');
+      if (!/vote requirement|voted Cycle|outcome/.test(t)) continue;
+    }
+    out.push(t);
+  }
+  return out;
+}
+
 function arg(flag, def) {
   const i = process.argv.indexOf(flag);
   if (i !== -1 && process.argv[i + 1]) return process.argv[i + 1];
@@ -106,16 +217,44 @@ function prevTabRows(root, tab) {
   }
 }
 
-/** Active roster rows at businesses whose ledger Sector matches — a BIZ_ID join, never a RoleType regex. */
+/** Active roster rows at businesses whose ledger Sector matches — a BIZ_ID join, never a RoleType regex.
+ *  pipeline.131 Cut 3: each row carries its Business_Ledger row as `biz` (additive; `business` stays the name). */
 function rosterAtSectors(beats, sectorRe) {
   const ids = new Set((beats.Business_Ledger || []).filter(b => sectorRe.test(String(b.Sector || ''))).map(b => b.BIZ_ID));
-  const byBiz = new Map((beats.Business_Ledger || []).map(b => [b.BIZ_ID, b.Name]));
+  const rowOf = new Map((beats.Business_Ledger || []).map(b => [b.BIZ_ID, b]));
   return (beats.Employment_Roster || [])
     .filter(r => ids.has(r.BIZ_ID) && String(r.Status || '').toUpperCase() === 'ACTIVE' && r.POP_ID && r.CitizenName)
     .map(r => ({
       popid: r.POP_ID, name: String(r.CitizenName).trim(), role: String(r.RoleType || '').trim() || null,
-      business: byBiz.get(r.BIZ_ID) || r.BIZ_ID
+      business: (rowOf.get(r.BIZ_ID) || {}).Name || r.BIZ_ID, biz: rowOf.get(r.BIZ_ID) || null
     }));
+}
+
+/** pipeline.131 Cut 3 (S5): the employer's pay in one wording on every seat — Business_Ledger Avg_Salary is the
+ *  business's yearly average (generationalWealthEngine floors Income on it), never the person's own pay. */
+function avgPayText(b) {
+  const n = num(b && b.Avg_Salary);
+  return n != null && n > 0 ? 'the employer\'s average pay $' + fmtInt(Math.round(n)) + ' a year' : null;
+}
+
+/** One fact line per employer: name, sector, hood, headcount, average pay, yearly growth — the ledger row as stored. */
+function employerLine(b) {
+  const bits = [];
+  const emp = num(b.Employee_Count), grow = num(b.Growth_Rate);
+  if (emp != null) bits.push(fmtInt(emp) + ' employees');
+  const pay = avgPayText(b);
+  if (pay) bits.push(pay);
+  if (grow != null) bits.push('growing ' + (Math.abs(grow) < 0.05 ? 0 : grow).toFixed(1) + '% a year');
+  return String(b.Name).trim() + ' (' + String(b.Sector || '').trim() + (b.Neighborhood ? ', ' + String(b.Neighborhood).trim() : '') + ')' +
+    (bits.length ? ' — ' + bits.join(', ') : '') + ' (Business_Ledger)';
+}
+
+/** Distinct employers off rosterAtSectors rows, as facts, in ledger-ID order. */
+function employerFacts(rosterRows, cycle) {
+  const seen = new Map();
+  for (const r of rosterRows || []) if (r && r.biz && r.biz.BIZ_ID && !seen.has(r.biz.BIZ_ID)) seen.set(r.biz.BIZ_ID, r.biz);
+  return [...seen.values()].sort((a, b) => String(a.BIZ_ID).localeCompare(String(b.BIZ_ID), 'en', { numeric: true }))
+    .map(b => ({ text: employerLine(b), src: 'output/beats/Business_Ledger.jsonl ' + b.BIZ_ID + ' @C' + cycle }));
 }
 
 /** Story_Hook_Deck rows for this cycle addressed to a journalist — colour and pointers, never facts. */
@@ -581,8 +720,18 @@ function courtCases(judicialRows, treasuryRows, cycle, profiles, src) {
  * ledger for that system, so every hood line ends in names or "none tracked".
  */
 function censusTrail(censusRows, cycle, system, { demandByHood, namesByHood } = {}) {
-  const rows = (censusRows || []).filter(r => Number(r.Cycle) === Number(cycle) && String(r.System || '') === system && String(r.IntakeType || '') === 'all');
+  const mine = (censusRows || []).filter(r => Number(r.Cycle) === Number(cycle) && String(r.System || '') === system);
+  const rows = mine.filter(r => String(r.IntakeType || '') === 'all');
   const out = { state: rows.length ? 'ON_RECORD' : ((censusRows || []).length ? 'NO_ROWS_THIS_CYCLE' : 'NO_ROWS'), city: null, unallocated: null, hoods: [] };
+  // pipeline.131 Cut 3 (S6): the typed rows (IntakeType ≠ 'all') give the intake kind per scope; read, never summed onto 'all'.
+  const kindsOf = new Map();
+  for (const r of mine) {
+    const kind = String(r.IntakeType || '').trim();
+    if (!kind || kind === 'all' || String(r.Completeness || '') !== 'complete') continue;
+    const k = String(r.GeographicScope || '') + '|' + hoodKey(r.Neighborhood);
+    if (!kindsOf.has(k)) kindsOf.set(k, []);
+    kindsOf.get(k).push({ kind, intakes: num(r.TotalIntakes) });
+  }
   const read = r => {
     const complete = String(r.Completeness || '') === 'complete';
     const key = hoodKey(r.Neighborhood);
@@ -590,8 +739,10 @@ function censusTrail(censusRows, cycle, system, { demandByHood, namesByHood } = 
       scope: r.GeographicScope, hood: String(r.Neighborhood || '').trim() || null, complete, completeness: String(r.Completeness || '') || 'unrecorded',
       demand: demandByHood && demandByHood.has(key) ? demandByHood.get(key) : null,
       intakes: complete ? num(r.TotalIntakes) : null, tracked: complete ? num(r.TrackedIntakes) : null, other: complete ? num(r.OtherResidentIntakes) : null,
+      opening: complete ? num(r.OpeningOccupancy) : null,
       closing: complete ? num(r.ClosingOccupancy) : null, trackedOcc: complete ? num(r.TrackedOccupancy) : null, otherOcc: complete ? num(r.OtherResidentOccupancy) : null,
       beds: complete && system === 'hospital' ? num(r.BedsOccupied) : null, exits: complete ? num(r.Exits) : null,
+      kinds: complete ? (kindsOf.get(String(r.GeographicScope || '') + '|' + key) || []) : [],
       names: (namesByHood && namesByHood.get(key)) || []
     };
   };
@@ -608,21 +759,34 @@ function censusTrail(censusRows, cycle, system, { demandByHood, namesByHood } = 
 // pipeline.131 Cut 1: the judicial demand number is the hood's Crime_Metrics IncidentCount (buildSafetySlice.js
 // demandByHood), so it reads "incidents", not "charges"; one of either reads singular.
 const TRAIL_WORDS = {
-  judicial: { demand: 'incidents', demandOne: 'incident', intake: 'arrest', occ: 'in custody', beds: null },
-  hospital: { demand: 'sick residents', demandOne: 'sick resident', intake: 'admission', occ: 'in care', beds: 'beds' }
+  judicial: { demand: 'incidents', demandOne: 'incident', intake: 'arrest', occ: 'in custody', exit: 'left custody', beds: null },
+  hospital: { demand: 'sick residents', demandOne: 'sick resident', intake: 'admission', occ: 'in care', exit: 'left care', beds: 'beds' }
 };
+// pipeline.131 Cut 3 (S6): the hood line opens with who was already there (OpeningOccupancy) and carries the hood's
+// exits (Exits), each labelled; the citywide line the same, plus one line of intakes by kind off the typed rows.
 function trailLine(t, system) {
   const w = TRAIL_WORDS[system];
   if (!t.complete) return t.hood + ': census ' + t.completeness + ' this cycle — numbers withheld' + (t.names.length ? '; on the ledger: ' + t.names.join(', ') : '');
   const bits = [];
   if (t.demand != null) bits.push(fmtInt(t.demand) + ' ' + (Number(t.demand) === 1 ? w.demandOne : w.demand));
   bits.push(fmtInt(t.intakes) + ' ' + w.intake + ((t.intakes || 0) === 1 ? '' : 's') + (t.tracked ? ' (' + t.tracked + ' tracked)' : ''));
+  if (t.exits != null) bits.push(fmtInt(t.exits) + ' ' + w.exit);
   bits.push(fmtInt(t.closing) + ' ' + w.occ + ' at the close' + (t.otherOcc != null && t.trackedOcc != null ? ' (' + t.trackedOcc + ' tracked, ' + t.otherOcc + ' other residents)' : ''));
   if (w.beds && t.beds != null) bits.push(t.beds + ' ' + w.beds + ' occupied');
   // Names come off the ledger; a tracked count with no name is a sports-clock citizen (the sports desks') or a lost write.
-  return t.hood + ': ' + bits.join(' → ') + '; tracked: ' + (t.names.length ? t.names.join(', ') : (t.trackedOcc > 0 ? 'tracked residents not named on this beat' : 'none tracked'));
+  return t.hood + ': ' + (t.opening != null ? fmtInt(t.opening) + ' ' + w.occ + ' at the open; ' : '') + bits.join(' → ') +
+    '; tracked: ' + (t.names.length ? t.names.join(', ') : (t.trackedOcc > 0 ? 'tracked residents not named on this beat' : 'none tracked'));
 }
-/** Facts off a censusTrail: one city line, then up to `maxHoods` hood lines (one scope each). */
+/** The intakes by kind at one scope, from the typed rows — only when the system records more than one kind. */
+function kindLine(t, system) {
+  const w = TRAIL_WORDS[system];
+  if (!t || !t.complete || !t.kinds || t.kinds.length < 2) return null;
+  const sum = t.kinds.reduce((a, k) => a + (k.intakes || 0), 0);
+  return w.intake.charAt(0).toUpperCase() + w.intake.slice(1) + 's by kind this cycle' + (t.scope === 'city' ? ', citywide' : ' in ' + t.hood) + ': ' +
+    t.kinds.map(k => fmtInt(k.intakes) + ' ' + String(k.kind).replace(/-/g, ' ')).join(', ') +
+    (t.intakes != null && sum === t.intakes ? ' — together the ' + fmtInt(t.intakes) + ' ' + w.intake + (t.intakes === 1 ? '' : 's') + ' above' : '');
+}
+/** Facts off a censusTrail: one city line, the city's intakes by kind, then up to `maxHoods` hood lines (one scope each). */
 function censusFacts(trail, system, src, maxHoods = 4) {
   const facts = [];
   if (trail.state !== 'ON_RECORD') return facts;
@@ -632,11 +796,14 @@ function censusFacts(trail, system, src, maxHoods = 4) {
     facts.push({
       text: c.complete
         ? 'Citywide ' + (system === 'judicial' ? 'custody' : 'hospital') + ' this cycle: ' + fmtInt(c.intakes) + ' ' + w.intake + ((c.intakes || 0) === 1 ? '' : 's') +
-          (c.tracked != null ? ' (' + c.tracked + ' tracked, ' + c.other + ' other residents)' : '') + '; ' + fmtInt(c.closing) + ' ' + w.occ + ' at the close' +
-          (w.beds && c.beds != null ? ', ' + c.beds + ' ' + w.beds + ' occupied' : '') + (c.exits ? '; ' + c.exits + ' left' : '')
+          (c.tracked != null ? ' (' + c.tracked + ' tracked, ' + c.other + ' other residents)' : '') + '; ' +
+          (c.opening != null ? fmtInt(c.opening) + ' ' + w.occ + ' at the open, ' + fmtInt(c.closing) + ' at the close' : fmtInt(c.closing) + ' ' + w.occ + ' at the close') +
+          (w.beds && c.beds != null ? ', ' + c.beds + ' ' + w.beds + ' occupied' : '') + (c.exits ? '; ' + c.exits + ' ' + w.exit : '')
         : 'Citywide ' + (system === 'judicial' ? 'custody' : 'hospital') + ' census is ' + c.completeness + ' this cycle — the city number is withheld',
       src: src + ' city'
     });
+    const kl = kindLine(c, system);
+    if (kl) facts.push({ text: kl, src: src + ' city (typed IntakeType rows)' });
   }
   for (const t of trail.hoods.slice(0, maxHoods)) facts.push({ text: trailLine(t, system), src: src + ' ' + t.hood });
   return facts;
@@ -808,6 +975,8 @@ module.exports = {
   ROOT, SCHEMA, FACTS_TAIL, FORBIDDEN, recordRef, // pipeline.115
   HOLIDAY_MEANING, holidayMeaning, calendarContext, // pipeline.86
   num, hoodKey, fmtInt, loadJson, loadText, extractSection, arg,
+  chaosTable, chaosFacts, chaosTargetWords, CHAOS_SAFETY, CHAOS_HEALTH, // pipeline.131 Cut 3
+  avgPayText, employerLine, employerFacts, initiativeRecordLines, // pipeline.131 Cut 3
   loadBeatTabs, loadProfiles, isMediaStaff, prevTabRows, rosterAtSectors, hooksFor, domainHooks, seedsFor,
   person, personFromProfile, figureHood, citizenTags, makeSlice, emptySlice, formatMarkdown, wire,
   // engine.254 Task 10

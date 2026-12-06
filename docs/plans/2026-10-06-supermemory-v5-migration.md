@@ -91,3 +91,16 @@ Three queries against `world-data` and `sl-godworld`, v3 `/search` vs v5 `/ns/{n
 
 - Every live surface above makes at least one successful v5 call in an unattended run (cron log line or bot reply), not a hand demo.
 - `grep -rn "/v3/\|/v4/" lib scripts .claude .agents` returns only the vendor-guide URL in this doc and the historical note in `migrateSupermemory.js` (or nothing, after step 6).
+
+## Caller recount 2026-12-06 (engine-sheet, ahead of the Mon 12-07 start)
+
+Full table, diff and order: `output/engine-sheet/2026-12-06-i10-caller-recount/findings.md` (Sonnet agent, read-only; four claims re-read at the line). The caller list above is October's; the recount supersedes it.
+
+- Live callers 22 files; hand/skill 15; dead 3. `lib/supermemory.js` is search-only and swallows errors (15 files through it); 22 files hand-roll their own calls; every add / delete / list / get / profile is hand-rolled.
+- Missed above: `lib/personaProvider.js`, `scripts/maraMemory.js`, `scripts/cron-work-wake.js`, `scripts/runCycle.js:340`, `lib/discordLookups.js`, `scripts/loreWriter.js`, pm2 `wd-cards-daemon`, `lib/citizenPage.js` (~18 consumers).
+- Already on v5: `scripts/scanCitizenPages.js:357` (`/ns/<container>/search`); its list/get still v3.
+- v5 drops `isRelevant`: 8 files read it (`lib/supermemory.js`, `personaProvider`, `citizenPage`, `discordLookups`, `maraMemory`, `loreWriter`, `cron-saturday-run`, `cron-desk-writer`).
+- `scripts/guard/nowrite.js:69` allows only `/v3/search`, `/v4/search`, `/v3/documents/list` — a dry run refuses v5 `/ns/` paths until the list is extended.
+- v5 search defaults differ (threshold 0.6 → 0.3, rerank off); `/v4/memories` add (the two wiki ingests) has no row in the vendor map.
+- Builder's call before the namespace cut: `scanCitizenPages --query` searches the parent `citizen-pages` namespace; per-citizen-only writes would stop new pages reaching it.
+- Each cut needs a visible status check (the wrapper returns empty on any error) and restarts of mags-bot and the dashboard; avoid Sat 16:00 and weekday 18:50.

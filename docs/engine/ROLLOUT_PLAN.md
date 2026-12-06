@@ -84,8 +84,8 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | governance.64 | Two audit detectors that fired by definition: built + agy folded, suites 15/15 + 17/17 (12-06). Read the C119 audit Sun 2026-12-06 | live-observing | engine-sheet | `output/antigravity/2026-11-29-review-g63-task5-detectors.md` §Attack 6 |
 | engine.270 | Uncovered storyline reaches its beat: built 12-06. Read C119 Sun 2026-12-06: registry coverage, Carmen/Maria lines; Sat 12-12: picked or passed | live-observing | engine-sheet | [[../plans/2026-12-05-uncovered-storyline-reaches-its-beat]] |
 | pipeline.132 | A pilot remembers the whole night: built, agy folded 12-06. Read Sun 2026-12-06 20:30 night: its page carries the whole log | live-observing | engine-sheet | [[../plans/2026-12-05-a-pilot-remembers-the-whole-night]] |
-| governance.59 | Run-cycle step gate: trust recorded, N2 late check built 12-05 (fired-before-check). Organic: the first blocked codex call | live-observing | engine-sheet | [[../plans/2026-11-09-run-cycle-step-gate]] |
-| engine.309 | Off-heritage ownership: blocked on engine.311 (entry by opportunity) and the money-game door numbers (engine.295) | blocked | engine-sheet | [[../plans/2026-10-10-engine-214-mood-per-hood]] step 8 |
+| governance.59 | Organic: the first blocked codex call. Run-cycle step gate: trust recorded, N2 late check built 12-05 (fired-before-check) | live-observing | engine-sheet | [[../plans/2026-11-09-run-cycle-step-gate]] |
+| engine.309 | Organic: off-heritage ownership waits on engine.311 (entry by opportunity) and the money-game door numbers (engine.295) | blocked | engine-sheet | [[../plans/2026-10-10-engine-214-mood-per-hood]] step 8 |
 ## 3. Now — being worked, one per terminal (in-progress)
 
 | # | Item | State | Terminal | Pointer |

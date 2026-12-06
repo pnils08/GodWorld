@@ -296,6 +296,48 @@ function formatMarkdown(slice) {
   return L.join('\n') + '\n';
 }
 
+// engine.270 (builder 2026-12-05/06): an open engine storyline no article has covered goes in its beat's slice —
+// "Say it; any article counts", seats "Carmen + Maria Keen". Covered = any article on Storyline_Ledger (Articles > 0);
+// shown once at least one Saturday close has passed with it on the record. Reporters still pick.
+const STORYLINE_BEAT_SEATS = { civic: ['carmen-delaine', 'maria-keen'] };
+const STORYLINES_VERSION = 'UNCOVERED/1';
+function storylineRouted(slug) { return Object.values(STORYLINE_BEAT_SEATS).some((s) => s.includes(slug)); }
+
+// Pure: registry entries (desk_signal storylineRegistry, carrying `coverage`) -> the seat's uncovered lines.
+function uncoveredStorylineFacts(registry, cycle, slug, signalRef) {
+  const c = Number(cycle);
+  return (Array.isArray(registry) ? registry : []).filter((e) => e && e.status === 'open' && e.coverage &&
+      Number(e.coverage.articles) === 0 && Number(e.coverage.onRecordSince) > 0 && Number(e.coverage.onRecordSince) < c &&
+      (e.desks || []).some((d) => (STORYLINE_BEAT_SEATS[d] || []).includes(slug)))
+    .map((e) => {
+      const name = String(e.name || e.id);
+      const head = e.stage && name.endsWith(' \u2014 ' + e.stage) ? name.slice(0, -(' \u2014 ' + e.stage).length) : name;
+      const hoods = (e.hoods || []).length ? ' (' + e.hoods.join(', ') + ')' : '';
+      return {
+        text: head + hoods + (e.stage ? ' \u2014 ' + e.stage : '') + '. The paper has filed no article on it since it came onto the storyline record at C' +
+          e.coverage.onRecordSince + ' (as of the C' + (c - 1) + ' Saturday close).',
+        src: (signalRef || 'desk_signal storylineRegistry') + ' ' + e.id + ' \u00b7 Storyline_Ledger',
+      };
+    });
+}
+
+// The seat's uncovered lines after its seeds, before the record; factCap rises by the count (as seeds do). Pure on the slice.
+function withUncoveredStorylines(slice, seat, signal, signalRef) {
+  if (!slice || slice.empty || !storylineRouted(seat.slug)) return slice;
+  slice.storylinesVersion = STORYLINES_VERSION;
+  const lines = uncoveredStorylineFacts(signal && signal.storylineRegistry, slice.cycle, seat.slug, signalRef);
+  slice.uncoveredStorylines = lines.map((l) => l.src.split(' ').slice(-3, -2)[0]);
+  if (!lines.length) return slice;
+  const at = Array.isArray(slice.seeds) ? slice.seeds.length : 0;
+  const facts = (slice.facts || []).slice();
+  facts.splice(at, 0, ...lines);
+  slice.facts = facts;
+  slice.prewrite.anchorFacts = facts.map((f) => f.text);
+  slice.prewrite.evidence = facts;
+  if (slice.prewrite.factCap) slice.prewrite.factCap = Number(slice.prewrite.factCap) + lines.length;
+  return slice;
+}
+
 /**
  * Wire a builder: returns { paths, write, load, assignmentFromSlice, enrichAssignment, isSeat, main }.
  * `seat.build(cycle, { root, beats, profiles })` is the per-beat function.
@@ -320,6 +362,12 @@ function wire(seat) {
       try { slice = SEEDS.leadWithSeeds(slice, seat, loadBeatTabs(root, cycle, ['Story_Seed_Deck']).Story_Seed_Deck, profiles, module.exports); }
       catch (e) { console.error('[seeds] ' + seat.slug + ': ' + e.message + ' — record left as built'); }
     }
+    // engine.270: an uncovered storyline on the seat's beat follows its seeds. A missing or bad signal never costs the record.
+    if (slice && !slice.empty && storylineRouted(seat.slug)) {
+      const sig = path.join(root, 'output', 'desk_signal_c' + cycle + '.json');
+      try { slice = withUncoveredStorylines(slice, seat, JSON.parse(fs.readFileSync(sig, 'utf8')), 'output/desk_signal_c' + cycle + '.json storylineRegistry'); }
+      catch (e) { console.error('[storylines] ' + seat.slug + ': ' + e.message + ' — record left as built'); }
+    }
     return slice;
   }
   function write(cycle, slice, root = ROOT) {
@@ -334,7 +382,8 @@ function wire(seat) {
     const cached = loadJson(paths(cycle, root).json);
     // pipeline.111: a seat read live (seat.live — the sports feed's morning copy) is rebuilt on every load; its source moves mid-Cycle
     // a copy saved before the seeds led the record is rebuilt (pipeline.118)
-    if (!seat.live && cached && cached.version === seat.version && !cached.empty && (!SEEDS.ROUTES[seat.slug] || cached.seedsVersion === SEEDS.VERSION)) return cached;
+    if (!seat.live && cached && cached.version === seat.version && !cached.empty && (!SEEDS.ROUTES[seat.slug] || cached.seedsVersion === SEEDS.VERSION) &&
+      (!storylineRouted(seat.slug) || cached.storylinesVersion === STORYLINES_VERSION)) return cached;
     const slice = build(cycle, { root });
     // a live seat's saved copy is only a copy (it is rebuilt on every load): a refused save (a test day's no-write guard) never stops the day
     if (seat.live) { try { write(cycle, slice, root); } catch (e) { /* the copy is not the record */ } } else write(cycle, slice, root);
@@ -742,6 +791,7 @@ function recordRef(ref) {
 }
 
 module.exports = {
+  STORYLINE_BEAT_SEATS, uncoveredStorylineFacts, withUncoveredStorylines, // engine.270
   ROOT, SCHEMA, FACTS_TAIL, FORBIDDEN, recordRef, // pipeline.115
   HOLIDAY_MEANING, holidayMeaning, calendarContext, // pipeline.86
   num, hoodKey, fmtInt, loadJson, loadText, extractSection, arg,

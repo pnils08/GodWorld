@@ -999,6 +999,13 @@ function buildStorylineRegistry(input) {
       hasLedgerRow: true
     });
   }
+  // engine.270 (builder 2026-12-05, "It's should be in that's beats slice"): each entry with a ledger row carries the
+  // ledger's coverage as the last Saturday close left it — when it came onto the record and how many articles attached.
+  // No new read (ledgerById above); no row, no key.
+  for (const e of out) {
+    const row = ledgerById.get(e.id);
+    if (row) e.coverage = { onRecordSince: num(row.FirstCycle), articles: num(row.Articles) };
+  }
   return out;
 }
 

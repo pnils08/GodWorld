@@ -100,6 +100,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | pipeline.114 | Flagged piece back to its writer: built, reverted 11-20 before live — the gate calls a real page quote fabricated. Next: the gate reads the citizen's page | in-progress | research-build | [[../plans/2026-11-20-flagged-piece-back-to-its-writer]] |
 | pipeline.129 | UNDOCKED two-a-night fixes (builder 12-05): first live flight 12-05 read clean. Next: Sun 12-06 night, the first two-a-night (Acceptance 2) | in-progress | engine-sheet | [[../plans/2026-12-05-undocked-two-a-night-fixes]] |
 | pipeline.127 | Nia covers UNDOCKED whole: the night's log reaches her as record, built + agy folded (owns her bag, RULES). Read her Mon 2026-12-07 daily | in-progress | engine-sheet | [[../plans/2026-12-04-nia-covers-undocked-whole]] |
+| pipeline.132 | A pilot remembers the whole night (builder 12-05/06): Tasks 1–3 built, proven on 106 nights; agy review, then read the first new page | in-progress | engine-sheet | [[../plans/2026-12-05-a-pilot-remembers-the-whole-night]] |
 
 ## 4. Queue — ruled, not started (ready)
 
@@ -111,7 +112,6 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | engine.374 | Weather by neighborhood (builder 12-05): each zone its own sky and range; the climate ranges are his numbers. Plan at pickup | ready | research-build | `docs/for-claude-review/2026-12-04-grok-weather-desk-climate.md` |
 | engine.375 | A business's week is kept (builder 12-05): why it grew or shrank and its spot card, computed in applyBusinessDynamics and dropped. Plan at pickup | ready | research-build | `output/research-build/2026-12-05-grok-scene/fix-map.md` §4 |
 | engine.270 | Uncovered storyline reaches its beat (builder 12-05): plan written; his calls first (what counts as covered, which seat) | ready | engine-sheet | [[../plans/2026-12-05-uncovered-storyline-reaches-its-beat]] |
-| pipeline.132 | A pilot remembers the whole night (builder 12-05): plan written; three calls of his (how much a wake holds, past nights, fights wording) | ready | engine-sheet | [[../plans/2026-12-05-a-pilot-remembers-the-whole-night]] |
 | engine.376 | Crime and hospital detail kept (builder 12-05): cleared-case count behind the clearance rate; why every hospital intake draws illness. Plan at pickup | ready | research-build | `output/research-build/2026-12-05-grok-scene/fix-map.md` §7 |
 | pipeline.126 | Stat seats get the morning research step: Selena, Marbury, Tanya, Simon get seat files (builder 12-04). Plan not written | ready | research-build | [[../plans/2026-12-03-model-map]] |
 | pipeline.119 | Wake 1 on Haiku for Mason, Celeste, Noah (11-28, his word). Waits on his read of the Mason and Celeste test pieces; Jax and Noah's scratch day open | ready | research-build | [[../plans/2026-11-28-wake-1-model-test]] |

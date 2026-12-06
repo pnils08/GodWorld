@@ -14,7 +14,6 @@ const path = require('path');
 const ON = true;
 const SHOW = path.join(path.resolve(__dirname, '..'), 'output', 'spacemolt-show');
 const DAY_NAMES = { sun: 'Sunday', mon: 'Monday', tue: 'Tuesday', wed: 'Wednesday', thu: 'Thursday', fri: 'Friday', sat: 'Saturday' };
-const LOG_CAP = 300;
 // A captain's log entry shaped as a working note (54 of 104 on 2026-10-30) is the runner's handoff, not the pilot talking;
 // one that carries an id, a date or a model name is not quoted either (codex F6). Whole entries drop — nothing is scrubbed.
 const { LEAK_DATE_PAT, LEAK_MODEL_PAT, sanitize } = require('../lib/memoryFence');
@@ -87,6 +86,38 @@ function listOf(xs) {
 function num(n) { return Number(n).toLocaleString('en-US'); }
 function qty(obj) { return listOf(Object.entries(obj || {}).filter(([, n]) => Number(n) > 0).map(([k, n]) => num(n) + ' ' + itemName(k))); }
 
+// pipeline.132: battles and customs stops from the night's combat entries, as subjectless clauses. Pure.
+function combatClauses(list) {
+  const out = [];
+  const battles = list.filter((e) => e && e.event_type === 'combat.battle_ended').map((e) => e.data || {});
+  if (battles.length) {
+    const n = battles.length;
+    const where = listOf([...new Set(battles.map((b) => placeName(b.system_id)).filter(Boolean))]);
+    const won = battles.filter((b) => b.outcome === 'won').length, lost = battles.filter((b) => b.outcome === 'lost').length;
+    const drew = battles.filter((b) => b.outcome === 'draw').length, other = n - won - lost - drew;
+    const kills = battles.reduce((t, b) => t + (Number(b.kills) || 0), 0);
+    const killNote = kills ? ' (' + num(kills) + (kills === 1 ? ' kill' : ' kills') + ')' : '';
+    let said = 'fought ' + (n === 1 ? 'a battle' : num(n) + ' battles') + (where ? ' at ' + where : '');
+    if (won === n) said += (n === 1 ? ' and won it' : n === 2 ? ' and won both' : ' and won all ' + num(n)) + (kills ? killNote : ', with no kills');
+    else if (lost === n) said += (n === 1 ? ' and lost it' : n === 2 ? ' and lost both' : ' and lost all ' + num(n));
+    else if (drew === n) said += (n === 1 ? ', a standoff' : ', all standoffs');
+    else {
+      const parts = [];
+      if (won) parts.push('won ' + num(won) + killNote);
+      if (lost) parts.push('lost ' + num(lost));
+      if (drew) parts.push(drew === 1 ? 'one a standoff' : num(drew) + ' standoffs');
+      if (other) parts.push(num(other) + ' unsettled');
+      said += ': ' + parts.join(', ');
+    }
+    out.push(said);
+  }
+  for (const c of list.filter((e) => e && e.event_type === 'combat.customs_inspection').map((e) => e.data || {})) {
+    const at = placeName(c.system_id);
+    out.push('was stopped for a customs inspection' + (at ? ' at ' + at : '') + (c.outcome === 'clear' ? ' and cleared' : c.outcome ? ' (' + String(c.outcome).replace(/_/g, ' ') + ')' : ''));
+  }
+  return out;
+}
+
 // The night's facts as subjectless clauses ("went through Sirius and Sol", "earned Maiden Jump (5 points)") plus how
 // it ended. Pure. The archive's own FACT values only; an unknown is said as unknown, never as zero.
 function nightClauses(night) {
@@ -117,9 +148,16 @@ function nightClauses(night) {
   if (mined) out.push('mined ' + mined);
   if (sold) out.push('sold ' + sold);
 
-  const combat = val('combat_results') || {};
-  if (Number(combat.events) > 0) out.push('got into ' + num(combat.events) + (Number(combat.events) === 1 ? ' fight' : ' fights') +
-    (Number(combat.kills) || Number(combat.deaths) ? ' (' + num(combat.kills || 0) + ' won, ' + num(combat.deaths || 0) + ' lost)' : ''));
+  // pipeline.132 (builder 2026-12-06, "Battles only, with outcome"): fights as the game recorded them — each
+  // combat.battle_ended with its outcome and kills, a customs stop as one; a sensor sweep is a scan, not a fight.
+  // combat_results (the adapter's count, which reads sweeps as fights and never a battle's kills) only when a night
+  // carries no combat entries list.
+  if (Array.isArray(entries.combat)) out.push(...combatClauses(entries.combat));
+  else {
+    const combat = val('combat_results') || {};
+    if (Number(combat.events) > 0) out.push('got into ' + num(combat.events) + (Number(combat.events) === 1 ? ' fight' : ' fights') +
+      (Number(combat.kills) || Number(combat.deaths) ? ' (' + num(combat.kills || 0) + ' won, ' + num(combat.deaths || 0) + ' lost)' : ''));
+  }
   const mishaps = Array.isArray(val('mishaps')) ? val('mishaps') : [];
   if (mishaps.length) out.push('had ' + (mishaps.length === 1 ? 'a mishap' : num(mishaps.length) + ' mishaps'));
 
@@ -149,15 +187,42 @@ function nightClauses(night) {
   return { clauses: out, ended, moved };
 }
 
-// The pilot's own sign-off for the night: the last windowed log entry that is not a working note, cleaned and capped.
-function captainsLog(night) {
-  const L = (night.archive && night.archive.captains_log) || {};
-  const own = (Array.isArray(L.entries) ? L.entries : []).map((e) => String((e && e.text) || '')).filter((t) => t.trim() && !NOT_QUOTED.some((re) => re.test(t)));
+// pipeline.132: the night's own log — every windowed entry the NOT_QUOTED filter keeps, in the order written (the
+// archive lists newest first), an exact repeat said once, each through one cleaner. Model-written text. Pure.
+function cleanLog(t) {
+  // a log written with escaped line breaks (backslash-n) reads as one; markdown marks, line-start quote marks and list
+  // dashes drop; a '>' mid-line is the pilot's route arrow (Sol > Alpha Centauri), kept (agy F6); fence tags and the
+  // packet's own frame words never ride along
+  return sanitize(String(t).replace(/\\n/g, '\n')).replace(/END_PACKET|PACKET_JSON/g, '').replace(/[*`#]/g, '')
+    .replace(/^\s*>+\s*/gm, '').replace(/^\s*[-•]\s*/gm, '').replace(/\s+/g, ' ').trim();
+}
+function nightOwnLog(night) {
+  const L = (night && night.archive && night.archive.captains_log) || {};
+  const rows = (Array.isArray(L.entries) ? L.entries : []).filter((e) => e && String(e.text || '').trim())
+    .map((e, i) => ({ at: String(e.created_at || ''), i, text: String(e.text) }));
+  // agy F1 (12-05): one rule for the whole list — every entry dated -> by time (index breaks a tie), else by index alone
+  const ms = (r) => Date.parse(r.at.replace(' ', 'T'));
+  const dated = rows.length && rows.every((r) => Number.isFinite(ms(r)));
+  rows.sort((a, b) => (dated && ms(a) !== ms(b)) ? ms(a) - ms(b) : b.i - a.i);
+  const seen = new Set();
+  return rows.map((r) => r.text).filter((t) => !NOT_QUOTED.some((re) => re.test(t)))
+    .map(cleanLog).filter((t) => t && !seen.has(t) && seen.add(t));
+}
+
+// The night as the pilot logged it (pipeline.132, builder 2026-12-06 "Whole log, long ones trimmed"): the whole log in
+// written order. opts.whole (the page — the record) never trims; otherwise (a wake, an interview) a log over LOG_KEEP
+// keeps its first and last entries whole with '…' between, and one entry longer than that is cut on a word.
+const LOG_KEEP = 1500;
+function captainsLog(night, opts) {
+  const own = nightOwnLog(night);
   if (!own.length) return '';
-  // a log written with escaped line breaks (backslash-n) reads as one; list dashes and markdown marks drop
-  let t = own[own.length - 1].replace(/\\n/g, '\n').replace(/[*`#>]/g, '').replace(/^\s*[-•]\s*/gm, '').replace(/\s+/g, ' ').trim();
-  if (t.length > LOG_CAP) t = t.slice(0, LOG_CAP).replace(/\s+\S*$/, '') + '…';
-  return t;
+  const all = own.join(' ');
+  if ((opts && opts.whole) || all.length <= LOG_KEEP) return all;
+  if (own.length > 1) {
+    const ends = own[0] + ' … ' + own[own.length - 1];
+    if (ends.length <= LOG_KEEP) return ends;
+  }
+  return all.slice(0, LOG_KEEP).replace(/\s+\S*$/, '') + '…';
 }
 
 // pipeline.127 (builder 2026-12-04, "Give her the log as record"): the night's whole log for a reporter — every
@@ -167,23 +232,12 @@ function captainsLog(night) {
 // written text: fence tags stripped. [] when the night has no log of its own. Pure.
 const FACT_CAP = 500;
 function nightLogRecord(night, name) {
-  const L = (night && night.archive && night.archive.captains_log) || {};
-  // the archive lists entries newest first (index 0 = the latest); read them in the order they were written
-  const rows = (Array.isArray(L.entries) ? L.entries : []).filter((e) => e && String(e.text || '').trim())
-    .map((e, i) => ({ at: String(e.created_at || ''), i, text: String(e.text) }));
-  // agy F1 (12-05): one rule for the whole list — every entry dated -> by time (index breaks a tie), else by index alone
-  const ms = (r) => Date.parse(r.at.replace(' ', 'T'));
-  const dated = rows.length && rows.every((r) => Number.isFinite(ms(r)));
-  rows.sort((a, b) => (dated && ms(a) !== ms(b)) ? ms(a) - ms(b) : b.i - a.i);
-  const own = rows.map((r) => r.text).filter((t) => !NOT_QUOTED.some((re) => re.test(t)));
+  const own = nightOwnLog(night); // pipeline.132: the one reader of a night's own log
   if (!own.length) return [];
   const who = name || night.holder || 'The pilot';
   const lead = (more) => `${who}'s own log, ${dayName(night)} night${more ? ', continued' : ''} (the record of the night as they logged it; ` +
     `paint the scene from it, quote ${who} only from the interview): `;
-  // agy F6: a '>' mid-line is the pilot's route arrow (Sol > Alpha Centauri), kept; only a line-start quote mark drops.
-  // The packet's own frame words never ride inside a fact.
-  const text = sanitize(own.join(' ').replace(/\\n/g, '\n')).replace(/END_PACKET|PACKET_JSON/g, '').replace(/[*`#]/g, '')
-    .replace(/^\s*>+\s*/gm, '').replace(/^\s*[-•]\s*/gm, '').replace(/\s+/g, ' ').trim();
+  const text = own.join(' ');
   const sentences = text.split(/(?<=[.!?…])\s+/).filter(Boolean);
   const out = [];
   let cur = '';
@@ -208,7 +262,7 @@ function dayName(night) { return DAY_NAMES[night.day] || 'One'; }
 function pageText(night) {
   const { clauses, ended } = nightClauses(night);
   const body = [clauses.length ? cap(clauses.join('; ')) + '.' : '', ended ? cap(ended) + '.' : ''].filter(Boolean).join(' ');
-  const log = captainsLog(night);
+  const log = captainsLog(night, { whole: true }); // the page is the record: the whole night
   return `UNDOCKED, ${dayName(night)} night, Cycle ${night.cycle}. ${body}${log ? ` Captain's log: "${log}"` : ''}`.trim();
 }
 
@@ -283,4 +337,4 @@ function showBlockFor(nights, popId, cycle, opts) {
   return showBlock(mine, standing, cycle);
 }
 
-module.exports = { ON, showBlockFor, nightFact, nightLogRecord, nightForFeedEvent, dayName, loadNights, nightsFor, loadStanding, nightDay, placeName, nightClauses, captainsLog, pageText, nightLine, showBlock, DETAIL_NIGHTS };
+module.exports = { ON, showBlockFor, nightFact, nightLogRecord, nightOwnLog, combatClauses, LOG_KEEP, nightForFeedEvent, dayName, loadNights, nightsFor, loadStanding, nightDay, placeName, nightClauses, captainsLog, pageText, nightLine, showBlock, DETAIL_NIGHTS };

@@ -8,7 +8,7 @@
  * signal's incident rows as pointers only; Story_Hook_Deck hooks.
  * engine.254 Task 10: the court (Judicial_Ledger joined to the fines on
  * City_Treasury) and the custody trail (Care_Justice_Census, judicial system:
- * charges → arrests → in custody, per hood, tracked names or "none tracked").
+ * incidents → arrests → in custody, per hood, tracked names or "none tracked").
  * Artifacts: output/slices/c{N}/rachel-torres.md · output/cron-compare/safety_slice_c{N}.json
  */
 'use strict';
@@ -82,8 +82,9 @@ function build(cycle, { root, beats, profiles }) {
   const fineFacts = K.receiptHookFacts(beats.Story_Hook_Deck, cycle, /^COURT_FINE$/, 'output/beats/Story_Hook_Deck.jsonl');
   for (const f of fineFacts) if (!court.cases.some(c => f.text.startsWith(c.name))) facts.push({ text: 'COURT: ' + f.text, src: f.src });
 
-  // The custody trail, one scope per line: charges (Crime_Metrics IncidentCount,
-  // what the engine counts as charges) → arrests → in custody at the close, with
+  // The custody trail, one scope per line: incidents (Crime_Metrics IncidentCount — careJusticeService.js
+  // draws arrests from it, calling it charges inside the engine; pipeline.131 Cut 1 prints the sheet's word)
+  // → arrests → in custody at the close, with
   // the tracked names from the court record or an explicit "none tracked".
   const demandByHood = new Map(rows.map(r => [K.hoodKey(r.hood), r.incidents]));
   const trail = K.censusTrail(beats.Care_Justice_Census, cycle, 'judicial', { demandByHood, namesByHood: K.custodyNamesByHood(beats.Judicial_Ledger, profiles) });

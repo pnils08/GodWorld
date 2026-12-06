@@ -363,7 +363,12 @@ function wire(seat) {
     // pipeline.118 (builder 2026-11-27: "They go to their slice"): the engine's story seeds for the seat lead its record.
     // A failure here never costs the seat its record.
     if (slice && !slice.empty && SEEDS.ROUTES[seat.slug]) {
-      try { slice = SEEDS.leadWithSeeds(slice, seat, loadBeatTabs(root, cycle, ['Story_Seed_Deck']).Story_Seed_Deck, profiles, module.exports); }
+      // pipeline.131 Cut 1: Business_Ledger names a sighting's place for the routes that read it; read on its own so a
+      // missing tab costs only that (the place's own name then decides), never the seeds.
+      let businesses = null;
+      try { businesses = (beats && beats.Business_Ledger) || loadBeatTabs(root, cycle, ['Business_Ledger']).Business_Ledger; }
+      catch (e) { businesses = null; }
+      try { slice = SEEDS.leadWithSeeds(slice, seat, loadBeatTabs(root, cycle, ['Story_Seed_Deck']).Story_Seed_Deck, profiles, module.exports, { businesses }); }
       catch (e) { console.error('[seeds] ' + seat.slug + ': ' + e.message + ' — record left as built'); }
     }
     // engine.270: an uncovered storyline on the seat's beat follows its seeds. A missing or bad signal never costs the record.
@@ -571,8 +576,8 @@ function courtCases(judicialRows, treasuryRows, cycle, profiles, src) {
  * one scope at a time off the IntakeType `all` rows — the typed rows are never
  * summed on top of them, and `city` is never added to the hoods. A row whose
  * Completeness is not `complete` keeps its numbers off the facts and says so.
- * `demandByHood` (hoodKey → number) is the demand side (charges or sick
- * residents); `namesByHood` (hoodKey → [names]) is the tracked people on the
+ * `demandByHood` (hoodKey → number) is the demand side (incidents — Crime_Metrics
+ * IncidentCount — or sick residents); `namesByHood` (hoodKey → [names]) is the tracked people on the
  * ledger for that system, so every hood line ends in names or "none tracked".
  */
 function censusTrail(censusRows, cycle, system, { demandByHood, namesByHood } = {}) {
@@ -600,15 +605,17 @@ function censusTrail(censusRows, cycle, system, { demandByHood, namesByHood } = 
   return out;
 }
 
+// pipeline.131 Cut 1: the judicial demand number is the hood's Crime_Metrics IncidentCount (buildSafetySlice.js
+// demandByHood), so it reads "incidents", not "charges"; one of either reads singular.
 const TRAIL_WORDS = {
-  judicial: { demand: 'charges', intake: 'arrest', occ: 'in custody', beds: null },
-  hospital: { demand: 'sick residents', intake: 'admission', occ: 'in care', beds: 'beds' }
+  judicial: { demand: 'incidents', demandOne: 'incident', intake: 'arrest', occ: 'in custody', beds: null },
+  hospital: { demand: 'sick residents', demandOne: 'sick resident', intake: 'admission', occ: 'in care', beds: 'beds' }
 };
 function trailLine(t, system) {
   const w = TRAIL_WORDS[system];
   if (!t.complete) return t.hood + ': census ' + t.completeness + ' this cycle — numbers withheld' + (t.names.length ? '; on the ledger: ' + t.names.join(', ') : '');
   const bits = [];
-  if (t.demand != null) bits.push(fmtInt(t.demand) + ' ' + w.demand);
+  if (t.demand != null) bits.push(fmtInt(t.demand) + ' ' + (Number(t.demand) === 1 ? w.demandOne : w.demand));
   bits.push(fmtInt(t.intakes) + ' ' + w.intake + ((t.intakes || 0) === 1 ? '' : 's') + (t.tracked ? ' (' + t.tracked + ' tracked)' : ''));
   bits.push(fmtInt(t.closing) + ' ' + w.occ + ' at the close' + (t.otherOcc != null && t.trackedOcc != null ? ' (' + t.trackedOcc + ' tracked, ' + t.otherOcc + ' other residents)' : ''));
   if (w.beds && t.beds != null) bits.push(t.beds + ' ' + w.beds + ' occupied');
@@ -767,7 +774,9 @@ function calendarContext(cycle, root = ROOT) {
   if (!md) return null;
   const m = md.match(/^\*\*Calendar context:\*\*\s*(.+?)\s*(?:\|\s*Sports season:.*)?$/m);
   if (!m || !m[1]) return null;
-  return { text: 'Calendar: ' + m[1].trim(), src: rel + ' Calendar context (Simulation_Calendar)' };
+  // pipeline.131 Cut 1: the sports season stays off (pipeline.86); a First Friday week says so. False prints nothing.
+  const firstFriday = /\|\s*First Friday:\s*true\b/i.test(m[0]);
+  return { text: 'Calendar: ' + m[1].trim() + (firstFriday ? ', First Friday' : ''), src: rel + ' Calendar context (Simulation_Calendar)' };
 }
 
 // pipeline.115 (builder 2026-11-22, narrow cut): a reporter's source is the city

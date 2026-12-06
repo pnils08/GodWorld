@@ -21,8 +21,9 @@
  *   by them (fame bonus, summary) — never by a role word from another linked row.
  *
  * v2.8 — engine.315 / 314: on any existing row an authored FameCategory decides
- * (never rewritten; a blank / 'unknown' one is filled); a same-Cycle repeat of a
- * new entity writes LastSeenHoliday / CalendarContext by header name.
+ * (never rewritten; a blank / 'unknown' one is filled). engine.362: the v2.2 names
+ * LastSeenHoliday / CalendarContext are on no live header and are no longer written; a
+ * later sighting refreshes Holiday / HolidayPriority / SportsSeason by name.
  *
  * v2.6 — engine.44 Class 3 (UniverseLinks was written '' since landing):
  * - UniverseLinks (col H) now carries the entity's Simulation_Ledger POPID —
@@ -610,7 +611,7 @@ function registerCulturalEntity_(ctx, name, roleType, journalistName, neighborho
     // the season is always the sighting's.
     if (holiday !== "none") {
       put('holiday', iHoliday, holiday, 'Holiday');
-      put('holidayPriority', iHolidayPriority, String(holidayPriority || ""), 'HolidayPriority');
+      put('holidayPriority', iHolidayPriority, holidayPriority !== "none" ? String(holidayPriority || "") : "", 'HolidayPriority');
     }
     put('sportsSeason', iSportsSeason, sportsSeason || "", 'SportsSeason');
   }
@@ -776,7 +777,7 @@ function registerCulturalEntity_(ctx, name, roleType, journalistName, neighborho
   // "SummerFestival, mid-season" (39 of 53 live rows). Written by header name now.
   var calCells = {
     Holiday: initialLastHoliday,
-    HolidayPriority: holiday !== "none" ? String(holidayPriority || "") : "",
+    HolidayPriority: (holiday !== "none" && holidayPriority !== "none") ? String(holidayPriority || "") : "",   // agy 12-06 1.1: never the word "none"
     SportsSeason: sportsSeason || ""
   };
   for (var cc in calCells) {

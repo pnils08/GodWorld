@@ -166,7 +166,10 @@ const STEPS = [
       if (r.status === 0 && m && Number(m[1]) === c.cycle - 1) return { ok: true, outcome: 'pass', detail: `C${c.cycle - 1} close CLEAN` };
       const fired = r.stderr.match(/missing — live reads C(\d+)/);
       if (fired && Number(fired[1]) === c.cycle) {
-        return { ok: false, detail: `C${c.cycle} already fired — this check had to run before the fire. The prior closing state cannot be read now; tell the builder.` };
+        // governance.59 N2 (builder 2026-12-05: "Allow, recorded"): a fire before this check no longer holds the week open.
+        // The step passes with its own outcome so the record says the C(N-1) close was never checked; hand writes made
+        // between the fires, if any, are not known.
+        return { ok: true, outcome: 'fired-before-check', detail: `C${c.cycle} fired before this check ran — the C${c.cycle - 1} close was not checked; any hand writes between the fires are unknown` };
       }
       return { ok: false, detail: `hand-write check exit ${r.status} — explain each cell, then: node scripts/runCycle.js step 2.5 ${c.cycle} --rebase --why "<what wrote them>"` };
     } },

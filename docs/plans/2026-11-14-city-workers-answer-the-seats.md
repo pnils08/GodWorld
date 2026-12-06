@@ -127,6 +127,7 @@ pointers:
 
 ## Changelog
 
+- 2026-12-05 (engine-sheet, S815) — Closed on the builder's word ("Close, carry the table"): overtaken by pipeline.110/111 (workers wake as themselves; the seat-asks-a-worker tool is built, off). The one open builder call — which kind of event goes to which city worker — carried to pipeline.110's plan.
 - 2026-11-14 (engine-sheet) — Task 1 done: the builder approved the worker template on the police chief. This plan stays not approved to build; the worker wake it needs (Task 6) is built first for the chief's own weekday wake under pipeline.110 Task 10. A worker asking another worker: builder 2026-11-14 "that's how a city works so it makes sense" — agreed in principle, not designed here.
 - 2026-11-14 (engine-sheet) — Task 1 status brought current: review folded, one director run (Run 5); P1 and P3 carry the run's result; P2 (the memory loader) is what is left before the builder's approval.
 - 2026-11-14 (engine-sheet) — Task 2 done: the test guard is in `scripts/guard/`.

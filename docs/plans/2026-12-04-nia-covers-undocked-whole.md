@@ -26,7 +26,7 @@ pointers:
 
 | # | Task | Owner | Status |
 |---|------|-------|--------|
-| 1 | Read Sat 2026-12-05 08:15–10:15: the weekly digest runs whole (F8, the C117 crash fix) | es | not started |
+| 1 | Read Sat 2026-12-05 08:15–10:15: the weekly digest runs whole (F8, the C117 crash fix) | es | done 12-05: angle 08:15 (11 tool calls, $0.0017), report 09:15 (quotes 3/3: Henderson, Miller, Han), write 10:15 staged (gpt-6-luna, Rhea pass, grade 2/3 — "a narrative profile of three pilots rather than a standings-forward leaderboard digest"); no crash (`logs/undocked-weekly.log`) |
 | 2 | The night as record: the pilot's log reaches Nia's night fact as record, not quote (`undockedShowRecord.js` `nightFact` :171-176; `buildNiaSlice.js` `laneEntryFor`); the gate (Rhea) holds a log line as record, a quote only from the interview | es | not started — ruled 2026-12-04 |
 | 3 | Read grok's C118 scene research against the code; what else in her pack points her at the wrong night | es | not started |
 | 4 | Volume: 14 nights a week against 5 daily pieces + the digest — what reaches the paper (his call once the read is in) | builder | open |
@@ -39,4 +39,5 @@ pointers:
 
 ## Changelog
 
+- 2026-12-05 (engine-sheet, S815) — Task 1 read: the digest ran whole, staged; Acceptance 2 met. Tasks 2–3 next; Task 4 (volume) is the builder's once two-a-night flies.
 - 2026-12-04 (engine-sheet) — Opened on the builder's word: Nia's coverage its own job after Sat 12-05's digest; the pilot's log goes to her as record. pipeline.125 keeps the copy fixes and pulls F10 (her history has no points — Rhea's check is points-blind too).

@@ -87,6 +87,10 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | governance.59 | Organic: the first blocked codex call. Run-cycle step gate: trust recorded, N2 late check built 12-05 (fired-before-check) | live-observing | engine-sheet | [[../plans/2026-11-09-run-cycle-step-gate]] |
 | engine.309 | Organic: off-heritage ownership waits on engine.311 (entry by opportunity) and the money-game door numbers (engine.295) | blocked | engine-sheet | [[../plans/2026-10-10-engine-214-mood-per-hood]] step 8 |
 | engine.290 | BART crew lines written 12-06 (8, signed on his word) + staffing switch armed. Read C119 Sun 2026-12-06: a crew line lands; no "no crew" line | live-observing | engine-sheet | [[../plans/2026-10-15-engine-290-transit-rides-the-sim]]; `output/engine_review_c113.md` §C113 re-reads |
+| engine.354 | Job tags LIVE stage 102 (12-06, no sandbox, his word). Read C119 Sun 2026-12-06: 0 Engine_Errors, tag writes; 3 suites owed | live-observing | engine-sheet | `output/engine-sheet/2026-12-06-e354-job-keys/findings.md` |
+| engine.362 | Sports-week columns by name LIVE stage 102 (12-06). Read C119 Sun 2026-12-06: Holiday/SportsSeason cells on a sighted row | live-observing | engine-sheet | `output/engine-sheet/2026-12-06-e362-header-drift/findings.md` |
+| engine.322 | Stage move clears the stale next action LIVE stage 102 (12-06). Read C119 Sun 2026-12-06: INIT-009 next action blank on its move | live-observing | engine-sheet | [[../plans/2026-10-28-code-review-dirty-tree-findings]] T8 |
+| engine.214 | Shut spots skipped LIVE stage 102 (12-06). Read C119 Sun 2026-12-06: no venue line at a closed spot | live-observing | engine-sheet | [[../plans/2026-10-10-engine-214-mood-per-hood]] |
 ## 3. Now — being worked, one per terminal (in-progress)
 
 | # | Item | State | Terminal | Pointer |
@@ -102,17 +106,16 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | pipeline.114 | Flagged piece back to its writer: built, reverted 11-20 before live — the gate calls a real page quote fabricated. Next: the gate reads the citizen's page | in-progress | research-build | [[../plans/2026-11-20-flagged-piece-back-to-its-writer]] |
 | pipeline.129 | UNDOCKED two-a-night fixes (builder 12-05): first live flight 12-05 read clean. Next: Sun 12-06 night, the first two-a-night (Acceptance 2) | in-progress | engine-sheet | [[../plans/2026-12-05-undocked-two-a-night-fixes]] |
 | pipeline.127 | Nia covers UNDOCKED whole: the night's log reaches her as record, built + agy folded (owns her bag, RULES). Read her Mon 2026-12-07 daily | in-progress | engine-sheet | [[../plans/2026-12-04-nia-covers-undocked-whole]] |
+| engine.377 | A citizen wakes into one life (builder 12-05, high priority): each of the 572 memory pages against its row on who they are. Plan next | in-progress | research-build | `output/research-build/2026-12-05-grok-scene/fix-map.md` §8 |
 
 ## 4. Queue — ruled, not started (ready)
 
 | # | Item | State | Terminal | Pointer |
 |---|------|-------|----------|---------|
-| engine.377 | A citizen wakes into one life (builder 12-05, high priority): each of the 572 memory pages against its row on who they are. Plan next | ready | research-build | `output/research-build/2026-12-05-grok-scene/fix-map.md` §8 |
 | engine.378 | Leadership succession (builder 12-05): a faith house whose leader retires or dies gets a new one; nothing in the engine does it. Plan at pickup | ready | research-build | [[../plans/2026-12-06-leadership-succession]] |
 | pipeline.131 | Reporters get what the sheets hold (builder 12-05): ten slice seams, then the citizen's wake names their workplace. After the credit move | ready | research-build | [[../plans/2026-12-06-reporters-get-what-the-sheets-hold]] |
 | engine.374 | Weather by neighborhood (builder 12-05): each zone its own sky and range; the climate ranges are his numbers. Plan at pickup | ready | research-build | `docs/for-claude-review/2026-12-04-grok-weather-desk-climate.md` |
 | engine.375 | A business's week is kept (builder 12-05): why it grew or shrank and its spot card, computed in applyBusinessDynamics and dropped. Plan at pickup | ready | research-build | `output/research-build/2026-12-05-grok-scene/fix-map.md` §4 |
-| engine.354 | Job tags built + agy folded 12-06 (candidate, not live). Owed at the test unlock: intake-door suite to the new rule, sandbox, PROD | ready | engine-sheet | `output/engine-sheet/2026-12-06-e354-job-keys/findings.md` |
 | engine.369 | Retirement path: all 10 calls ruled 12-06 (former-employer field, pension, bonds, return, odds as dials, same money life). Plan next; engine substrate | ready | engine-sheet | `output/engine-sheet/2026-12-06-e369-retirement-paths/findings.md` §5B |
 | engine.376 | Crime and hospital detail kept (builder 12-05): cleared-case count behind the clearance rate; why every hospital intake draws illness. Plan at pickup | ready | research-build | `output/research-build/2026-12-05-grok-scene/fix-map.md` §7 |
 | pipeline.126 | Stat seats get the morning research step: Selena, Marbury, Tanya, Simon get seat files (builder 12-04). Plan not written | ready | research-build | [[../plans/2026-12-03-model-map]] |
@@ -121,7 +124,6 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | infrastructure.20 | Shared sheet append starts at column A: plan written 12-06 (44 callers; 0 shifted rows live). Next: the sandbox proof matrix | ready | engine-sheet | [[../plans/2026-12-06-sheet-append-lands-at-column-a]] |
 | infrastructure.22 | The 10 direct sheet appends in 7 scripts (own sheet id) get the column-A fix after infrastructure.20 lands | ready | engine-sheet | [[../plans/2026-12-06-sheet-append-lands-at-column-a]] §Not this row |
 | engine.368 | World_Config centralization (builder 11-25): tuning numbers out of code onto the sheet, cut by cut. Inventory drafted; no cut approved | ready | engine-sheet | [[../plans/2026-11-24-world-config-centralization]] |
-| engine.362 | Field-name flags triaged 12-06: 22 of 24 checker noise, 1 real miss (fame rows never refresh holiday/season). Next: that fix on the sandbox | ready | engine-sheet | `output/engine-sheet/2026-12-06-e362-header-drift/findings.md` |
 | engine.363 | The gap log's four runtime checks (phase-skip, phase-ordering, cohort-collision, silent-fail) built on Engine_Run_Log, now the run-log ingest path | ready | engine-sheet | `output/production_log_run_cycle_c117_gaps.md` G-EC32–36 · [[../plans/2026-11-23-engine-writes-its-run-record]] |
 | engine.352 | Authored citizens' sheet rows and June essence entries read against what he wrote of them (builder 11-17): 43. Read first; each row changes on his word | ready | research-build | `output/production_log_run_cycle_c116_gaps.md` G-EC56 |
 | engine.348 | Workers' records the engine does not yet produce (builder 11-16), e.g. the fire chief's one record. Own session after the worker template | ready | engine-sheet | [[../research/2026-11-15-worker-records-all-tabs]] |
@@ -136,7 +138,6 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | engine.325 | Casino overview (builder 10-30, own session): bet types safe→risky, how bets settle without credits or failure, house odds; mishap bet never pays | ready | engine-sheet | [[../plans/2026-08-07-spacemolt-game-show]] §Changelog 2026-10-30 |
 | governance.57 | Session-end pass (builder 11-03): plan-touched gate checks nothing; close text still on the old boot; stale remember handoff | ready | engine-sheet | [[../plans/2026-11-03-session-end-pass]] |
 | governance.53 | Trim every row to what it is + what it waits on or next step; history into each plan's changelog first, then drop the 280 cap | ready | engine-sheet | [[rollout-rules]] §3 Row contract |
-| engine.214 | Mood per hood: all built and live (venue draw = engine.356). Left: the venue draw skips a spot shut that week; sandbox, then close | ready | engine-sheet | [[../plans/2026-10-10-engine-214-mood-per-hood]] |
 | engine.204 | Game-economy columns: all four stay, unread (ruled 12-06). Left: the dashboard form gets WeekRecord + the 11 missing event types | ready | engine-sheet | [[../research/2026-10-03-engine-204-205-game-day-economy-read-before]] §4 Builder ruling 2026-10-22, §5 |
 | engine.193 | Ruled 12-06: winter flu + rare epidemic; bad luck stacking (fix the dead shock alarm); squeeze = tight year or budget cut, by chance at tax day. Plan next | ready | engine-sheet | [[../plans/2026-09-10-inactivity-is-regression]] §engine.193 — the downturn generators |
 | pipeline.69 | Run-cycle packages the world: T2 closed, T3 dropped (no seed floor, ruled 12-06). Left: T1 texture reads life events per hood; T5 readback | ready | engine-sheet | [[../plans/2026-09-13-run-cycle-packages-the-world]] |
@@ -145,7 +146,6 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | engine.116 | Spreadsheet weight: old-tab move HELD 12-06 (list wrong in 3 places; he lost trust). Nothing moves without his word. Then Engine_Errors book, history archive | ready | engine-sheet | [[../plans/2026-08-17-sheet-weight-reduction]] |
 | pipeline.92 | One clock: wall-clock dates reach civic agents (move date/moveId, 54/64 packs) and writers (tracker `LastUpdated`, 2 MilestoneNotes, slice pointers); blast radius read 2026-10-28, each surface to Y/C. | ready | research-build | — |
 | pipeline.98 | 29 project papers and templates sit on the published shelves (search shuts them by name). Move them, then drop BUILD_PAPER_RE; check the indexes first | ready | research-build | `lib/mags.js` BUILD_PAPER_RE |
-| engine.322 | Stage step leaves next-action text and cycle stale on fund/stand-up (live now: INIT-009). Fix: blank both on a move; wiring card, sandbox | ready | engine-sheet | [[../plans/2026-10-28-code-review-dirty-tree-findings]] T8 |
 | infrastructure.15 | Claude-duet C113 handoff, verified: Riley installer inventory (nothing on the droplet reads a Feed tab), canon-glitch proposals (sports feed row 250, seed row 466), name/ContentLedger classification, C114 readback | ready | research-build | [[../plans/2026-10-29-claude-duet-c113-handoff-verified]] T6-T10 |
 | engine.323 | C113 oddities: comment fix rides the engine batch (unlock). Pay for 15 arrival titles landed 12-06 on his word; 2 suites owed at the unlock | ready | engine-sheet | `output/engine-sheet/2026-12-06-e323-triage/findings.md` |
 | engine.104 | Mint economy: arrivals born right. Mint paths take job titles from lists outside the Economic_Parameters job table; revision owes legacy mutating-path disposition + D2 proof (agy 2026-10-17) | ready | research-build | [[../plans/2026-08-10-economy-native-rebuild]] §Read 2026-10-16 |

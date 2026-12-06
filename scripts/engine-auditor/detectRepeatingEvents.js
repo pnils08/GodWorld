@@ -25,9 +25,14 @@
  *          (where it drove the actual fix), not the civic-ailment corpus.
  *          Errors-are-stories is upheld: we strip the code string masquerading
  *          as a civic crisis, not the crisis itself.
+ *   1.3.0  governance.64 (builder 2026-11-30): a recurring digest word with no
+ *          initiative behind it fired as a crisis (PatternFlag "strain-trend",
+ *          C110-C111: 0 initiatives, read by Luis's slice, the stink scanner,
+ *          the civic run and the Civis journal). Now the header's own rule: a
+ *          pattern fires only when a matching initiative exists and is stuck.
  */
 
-const VERSION = '1.2.0';
+const VERSION = '1.3.0';
 const RECUR_WINDOW = 3;
 
 // A clause carrying engine/JS-exception grammar — a stack trace leaked into a
@@ -151,7 +156,7 @@ function detect(ctx) {
       return !phase || /plan|propos|stall|pending/.test(phase);
     });
 
-    if (stuck.length === 0 && inits.length > 0) continue;
+    if (stuck.length === 0) continue; // 1.3.0: no stuck initiative behind it -> not this detector's pattern
 
     const severity = stuck.length > 0 ? 'high' : 'medium';
     const cyclesRecurring = tokenCycles.get(primary).size;

@@ -86,6 +86,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | engine.373 | A bet is a life event: LIVE stage 99. Read C119 Sun 2026-12-06: bet, refund lines, no denial; C120: first Oaks and points settles | live-observing | research-build | [[../plans/2026-12-01-a-bet-is-a-life-event]] |
 | infrastructure.19 | Oakland week flight: C118 page published (check trued for movers, PASS). Read C119 Sun 2026-12-06: First Friday on the page. Then work list I7 | live-observing | engine-sheet | [[../../world-view/README]] |
 | governance.63 | Run-cycle serves the crons (builder 11-29): Tasks 1–8 built, agy reads folded. Read C119 Sun 2026-12-06: new order, FAITH row, Chaos_Cars | live-observing | engine-sheet | [[../plans/2026-11-29-run-cycle-serves-the-crons]] |
+| governance.64 | Two audit detectors that fired by definition: built 12-05, replay C110–C118 clean. Left: suites re-pinned on the test unlock; C119 audit read | live-observing | engine-sheet | `output/antigravity/2026-11-29-review-g63-task5-detectors.md` §Attack 6 |
 ## 3. Now — being worked, one per terminal (in-progress)
 
 | # | Item | State | Terminal | Pointer |
@@ -118,7 +119,6 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | pipeline.119 | Wake 1 on Haiku for Mason, Celeste, Noah (11-28, his word). Waits on his read of the Mason and Celeste test pieces; Jax and Noah's scratch day open | ready | research-build | [[../plans/2026-11-28-wake-1-model-test]] |
 | engine.367 | Who joins a congregation (builder 11-24): joining is a flat 8% on a drawn faith line; no dial says who has faith. Design the dial first | ready | engine-sheet | `docs/plans/2026-11-21-a-moment-has-a-place.md` changelog 11-24 |
 | infrastructure.20 | Shared sheet append starts at column A (builder 11-24): rows land shifted on sparse tabs, twice on the intake tab. Read the ~45 callers first | ready | engine-sheet | `output/production_log_run_cycle_c116_gaps.md` G-EC70 |
-| governance.64 | Two audit detectors that fire by definition (builder 11-30): citywide initiative read 'silent'; any recurring digest word read as a crisis | ready | engine-sheet | `output/antigravity/2026-11-29-review-g63-task5-detectors.md` §Attack 6 |
 | engine.369 | Retirement path (builder 11-25: "complete or recode the retirement path"): read every path first; 22 Retired rows keep an employer | ready | engine-sheet | `docs/for-claude-review/2026-11-25-es-map-retired-employer-key.md` + gap log G-EC75 |
 | engine.368 | World_Config centralization (builder 11-25): tuning numbers out of code onto the sheet, cut by cut. Inventory drafted; no cut approved | ready | engine-sheet | [[../plans/2026-11-24-world-config-centralization]] |
 | engine.362 | Header-drift backlog: 24 standing field-name flags in the run-cycle gap log (since ≤C110, none new) — triage real misses vs detector noise | ready | engine-sheet | `output/production_log_run_cycle_c117_gaps.md` G-EC3–16, G-EC22–31 |

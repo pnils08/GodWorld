@@ -2,9 +2,17 @@
  * detectCascadeFailures — an initiative is Active with AffectedNeighborhoods
  * listed, but those neighborhoods show no corresponding metric signal this
  * cycle (Sentiment/RetailVitality flat or negative, no matching events).
+ *
+ * Version history:
+ *   1.0.0  initial — "silent" = no events this cycle AND Sentiment < 0.55.
+ *   1.1.0  governance.64 (builder 2026-11-30: "two audit detectors that fire by definition"): every hood sits below
+ *          0.55 (C118: max 0.42, median 0.11), so any active initiative whose hoods had a quiet week read "silent"
+ *          (INIT-007, C112-C115). Now what the header always said: silent = no events this cycle AND Sentiment and
+ *          RetailVitality flat or down against the prior audit's snapshot. No prior snapshot -> the check skips (no
+ *          absolute-threshold fallback, as detectMathImbalances 1.1). A hood missing from the map still reads silent.
  */
 
-const VERSION = '1.0.0';
+const VERSION = '1.1.0';
 
 function num(v) {
   if (v == null || v === '') return null;
@@ -13,7 +21,7 @@ function num(v) {
 }
 
 function detect(ctx) {
-  const { cycle, snapshot } = ctx;
+  const { cycle, snapshot, prior = [] } = ctx;
   const inits = snapshot.Initiative_Tracker || [];
   const nbhd = snapshot.Neighborhood_Map || [];
   const events = snapshot.WorldEvents_V3_Ledger || [];
@@ -21,6 +29,12 @@ function detect(ctx) {
 
   const nbhdByName = new Map();
   for (const n of nbhd) if (n.Neighborhood) nbhdByName.set(n.Neighborhood, n);
+
+  // 1.1.0: movement against the prior audit, never an absolute bar
+  const priorAudit = prior.find(p => p.cycle === cycle - 1) || (prior.length > 0 ? prior[0] : null);
+  const priorNbhd = (priorAudit && priorAudit.snapshots && priorAudit.snapshots.Neighborhood_Map) || [];
+  if (!priorNbhd.length) return out;
+  const priorByName = new Map(priorNbhd.map(r => [r.Neighborhood, r]));
 
   const thisCycleEventsByNbhd = new Map();
   for (const e of events) {
@@ -45,9 +59,10 @@ function detect(ctx) {
     for (const name of affected) {
       const n = nbhdByName.get(name);
       if (!n) { silent.push(name); continue; }
-      const sentiment = num(n.Sentiment);
       const eventCount = thisCycleEventsByNbhd.get(name) || 0;
-      if (eventCount === 0 && (sentiment == null || sentiment < 0.55)) {
+      const p = priorByName.get(name);
+      const up = (field) => p != null && num(n[field]) != null && num(p[field]) != null && num(n[field]) > num(p[field]);
+      if (eventCount === 0 && !up('Sentiment') && !up('RetailVitality')) {
         silent.push(name);
       }
     }

@@ -87,11 +87,12 @@ function chaosTable(md) {
   }
   return { found: true, entries, rows: entries.filter(e => e.kind === 'row'), seeds: entries.filter(e => e.kind === 'seed') };
 }
-/** Which chaos rows a beat reads: safety takes police, OARI, fire and any ticket or theft; health takes the ambulance and
- *  any medical or injury outcome — a row whose Metric already reads Hospitalized rides health's named-patient line instead. */
+/** Which chaos rows a beat reads: safety takes police, OARI, fire and any ticket or theft; health takes the ambulance only —
+ *  its outcomes are the ones whose citizen is the victim (utilities/chaosCarsConfig.js role 'victim'); bart_train's
+ *  medical_hold_on_board names a delayed rider (role 'subject', Friction), never the patient, so it stays transit's.
+ *  A row whose Metric already reads Hospitalized rides health's named-patient line instead. */
 const CHAOS_SAFETY = r => /^(cop_car|oari_van|fire_engine)$/i.test(r.vehicle) || /ticket|theft|arrest|break_?in/i.test(String(r.outcome || ''));
-const CHAOS_HEALTH = r => !/^hospitalized$/i.test(String(r.metric || '')) &&
-  (/^ambulance$/i.test(r.vehicle) || /medical|injur|accident|overdose|heat_?stroke/i.test(String(r.outcome || '')));
+const CHAOS_HEALTH = r => !/^hospitalized$/i.test(String(r.metric || '')) && /^ambulance$/i.test(r.vehicle);
 const CHAOS_METRIC_WORDS = { Sentiment: 'sentiment', Growth_Rate: 'yearly growth rate, in points', Setback: 'setback' };
 /** A chaos Target in words: the citizen or business by name off the ledger (the ID rides in `src`), never a tier tag. */
 function chaosTargetWords(target, { profiles, businesses } = {}) {

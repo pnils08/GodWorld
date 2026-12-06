@@ -533,7 +533,6 @@ Built by `K.wire(SEAT).build(118, { root: <scratch copy of output/ at the C118 d
   - safety: Chaos car this cycle: street sweeper — parking ticket → Rockridge (moved the neighborhood's retail vitality by +2.74)
   - safety: Chaos car this cycle: oari van — welfare check → East Oakland (moved the neighborhood's sentiment by +0.1)
   - safety: Chaos car this cycle: street sweeper — parking ticket → Weston Herrin (Chinatown)
-  - health: Chaos car this cycle: bart train — medical hold on board → Chase West (Fruitvale) (moved the citizen's transit delay by +0.05)
   - health: Chaos car this cycle: ambulance — medical emergency → Chinatown (moved the neighborhood's sentiment by -0.07) — Lights and sirens at the curb — a medical emergency the neighbors will retell.
 - C114: 12 rows, 4 seed lines
   - safety: Chaos car this cycle: oari van — deescalated → West Oakland (moved the neighborhood's sentiment by +0.07) — OARI talks it down — a crisis ended without cuffs, and the data point everyone cites.

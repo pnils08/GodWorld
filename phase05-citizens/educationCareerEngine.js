@@ -922,9 +922,8 @@ var SETTLE_FIELD_ECON_KEYS = {
 // engine.338: the one lookup for the key a job title carries — a trainee title maps through the two tables above FIRST
 // (codex F6: `Junior Accountant` and `Nurse Aide` are both a trainee title and a catalog title; the settlement always
 // priced them as the profile they train into, and still does), then an exact catalog title (case-insensitive) is its
-// own key in the catalog's casing; anything else carries no key (''). The settlement keeps its own non-empty fallback
-// (the RoleType itself — the gate that stops the money loop re-deriving a settled citizen); the intake's existing-row
-// door (processAdvancementIntake.js) writes exactly this.
+// own key in the catalog's casing; anything else has no catalog key (''). Writers do not call this directly:
+// roleTagFor_ below is the one rule (catalog key, else the title itself), engine.354.
 function catalogRoleKey_(roleText) {
   var t = String(roleText || '').trim();
   if (!t) return '';
@@ -936,6 +935,22 @@ function catalogRoleKey_(roleText) {
     if (String(E[i].role || '').toLowerCase() === lc) return String(E[i].role);
   }
   return '';
+}
+
+// engine.354 (builder 2026-12-06): the ONE rule every writer of EconomicProfileKey follows on a non-sports row —
+// the job's catalog key, else the job's own title. Never blank for a named job: the tag's presence is what marks
+// an adult's pay as managed (generationalWealthEngine fill, the hospital pay cut, the key follow on a field change),
+// and 14 of the settlement's 43 first jobs have no catalog row. A blank title carries no tag.
+function roleTagFor_(roleText) {
+  var t = String(roleText || '').trim();
+  return t ? (catalogRoleKey_(t) || t) : '';
+}
+
+// engine.354: a child's title — what a mint writes ('student'), the two hand-written 'Grade Schooler' rows, or none.
+// The settlement reads this off the child's own record; a stray tag on a child no longer hides them at 18.
+function isChildRole_(roleText) {
+  var t = String(roleText || '').trim();
+  return !t || /^student$/i.test(t) || /schooler$/i.test(t);
 }
 
 // Youth dial tags (runYouthEngine_ YOUTH_DIAL_TAG) → the field they point to.
@@ -1176,7 +1191,27 @@ function settleAdulthood_(ctx, cycle, rng) {
     // and this function wrote "Nurse Aide" / $44,600 over "SF / The Oaks" /
     // $17,000,000. ClockMode is checked first because it is always present.
     if (isSportsLayerRow_(row, idx('ClockMode'), iEcon)) continue;
-    if (iEcon >= 0 && String(row[iEcon] || '').trim() !== '') continue;
+    // engine.354 (builder 2026-12-06: "The kids", then "Both"): the tag still marks a settled or seeded ADULT —
+    // it is the only once-only mark that survives (the [Adulthood] line is compressed out of every record) — but
+    // it is read against the row's own title. A tagged row whose title is a child's (POP-00316, POP-00743) takes
+    // the draw; a tagged row holding a real job is left alone. One of those that reaches 18 holding a job and a
+    // tracked employer with no pay (a working minor earns nothing: POP-00744) is paid for that job from here,
+    // job and employer kept — entry-level, since jobReferencePay_ prices no student stage.
+    if (iEcon >= 0 && String(row[iEcon] || '').trim() !== '' && !isChildRole_(row[iRole])) {
+      if ((Number(row[iInc]) || 0) === 0 && iEmployer >= 0 && /^BIZ-/.test(String(row[iEmployer] || '').trim()) &&
+          typeof jobReferencePay_ === 'function') {
+        var keptPay = jobReferencePay_(row[iRole], idx('SkillTags') >= 0 ? row[idx('SkillTags')] : '', CAREER_STAGES.ENTRY,
+          iPop >= 0 ? row[iPop] : '', (typeof payProfileFromRow_ === 'function') ? payProfileFromRow_(header, row, null) : null);
+        if (keptPay !== null && keptPay > 0) {
+          row[iInc] = keptPay;
+          results.keptJobPaid = (results.keptJobPaid || 0) + 1;
+          ctx.ledger.dirty = true;
+          Logger.log('settleAdulthood_ engine.354: ' + (iPop >= 0 ? row[iPop] : 'row' + r) + ' is 18 holding ' + row[iRole] +
+            ' — paid ' + keptPay + ' for the job already held');
+        }
+      }
+      continue;
+    }
 
     // The draw: household income band + school quality + best parent edu,
     // plus upward-only jitter. Bands per plan §T4: rich ≥140k HH / rough <60k.
@@ -1264,7 +1299,7 @@ function settleAdulthood_(ctx, cycle, rng) {
     // already made this cycle) are candidates. Blank-count rows can't prove
     // room, so they never take hires. No opening anywhere → the citizen is
     // explicitly recorded as seeking work; silence is not an outcome.
-    if (iEcon >= 0) row[iEcon] = catalogRoleKey_(row[iRole]) || row[iRole]; // engine.338: the shared lookup, same fallback
+    if (iEcon >= 0) row[iEcon] = roleTagFor_(row[iRole]); // engine.354: the one tag rule (catalog key, else the title)
     var settledBiz = '';
     if (iEmployer >= 0) {
       if (bizPool === undefined) bizPool = buildSettleBizPool_(ctx); // (field pick above normally built it)

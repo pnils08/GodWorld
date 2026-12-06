@@ -84,3 +84,10 @@ Asked: (1) Tomas Renteria's 50,000 goes to zero at the C119 fire as a 16-year-ol
 - A minor earns nothing, a working one included (the existing rule stands; no exception). Put with it and not objected to: at 18 the settlement gives a row that already holds a job its pay for that job (keeps job and employer).
 - Settlement skip = already holds a real job (not the tag; the `[Adulthood]` line does not survive). POP-00316, -00743 get the draw at 18; the nine born 2024 are left alone.
 - Tag rule, every writer: catalog key, else the job's own title. Never blank on a settled or hired adult. Supersedes "else blank" (the first 12-06 ruling).
+
+## Build (2026-12-06, candidate — not on PROD; review, suites and sandbox next)
+
+- `educationCareerEngine.js`: `roleTagFor_` (catalog key, else the title; blank title → blank) and `isChildRole_` (blank, `student`, `…schooler`); `settleAdulthood_` skips a tagged row only when its title is not a child's; a tagged 18-year-old holding a job and a BIZ- employer with Income 0 is paid `jobReferencePay_` at entry-level, job and employer kept (`results.keptJobPaid`, one log line); the settlement writes its tag through `roleTagFor_`.
+- `runCareerEngine.js` (both field-change hires), `processAdvancementIntake.js` (existing-row door: was catalog key or blank), `updateCivicApprovalRatings.js` (`civicRetag_`: successor's title, a demotion's `Former <Title>`), `godWorldEngine2.js` (named-citizen intake edit): the tag follows the title by `roleTagFor_`. A row with no tag keeps none (the field-change convention, builder 11-20); `SPORTS_OVERRIDE` is never touched.
+- Offline replay on the live ledger (read-only, the real `roleTagFor_` / `isChildRole_` in a vm): the 9 born 2024 → 8 left alone, 1 sports; minors born 2025–2042 at their 18th year → 51 take the draw (POP-00316, -00743 among them), 1 paid for the job held (POP-00744), 1 sports. Tag rule: Office Assistant → itself; Junior Software Developer → Software Engineer (General); blank → blank.
+- Not changed: no sheet write; sports retirement still clears the sentinel to blank (R2, by ruling); the 331 existing tags stand.

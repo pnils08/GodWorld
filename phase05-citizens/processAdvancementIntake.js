@@ -1029,7 +1029,7 @@ function processAdvancementRowsBody_(ctx, now, cycle, log) {
       if ((roleChanged || leftGame) && lEconKey >= 0 && clockNow !== 'GAME') {
         var keyBefore = String(ledgerRows[existingRow][lEconKey] || '').trim();
         var keyRole = roleChanged ? roleType : (lRoleType >= 0 ? String(ledgerRows[existingRow][lRoleType] || '').trim() : '');
-        var keyNow = (typeof catalogRoleKey_ === 'function') ? catalogRoleKey_(keyRole) : '';
+        var keyNow = (typeof roleTagFor_ === 'function') ? roleTagFor_(keyRole) : ''; // engine.354: the one tag rule (was catalog key or blank)
         if (keyBefore !== keyNow) {
           ledgerRows[existingRow][lEconKey] = keyNow;
           keyChanged = true;

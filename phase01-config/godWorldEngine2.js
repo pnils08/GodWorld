@@ -1738,6 +1738,13 @@ function processIntake_(ctx) {
       if (givenRole && idxL('RoleType') >= 0 && String(lRow[idxL('RoleType')]).trim() !== givenRole) {
         edits.push('RoleType: ' + String(lRow[idxL('RoleType')]).trim() + ' -> ' + givenRole);
         lRow[idxL('RoleType')] = givenRole;
+        // engine.354 (builder 2026-12-06): the tag follows the title by the one rule — a row that carries a tag
+        // takes the new title's; a row with none keeps none; the sports sentinel is never touched.
+        if (idxL('EconomicProfileKey') >= 0 && typeof roleTagFor_ === 'function') {
+          var oldKey354 = String(lRow[idxL('EconomicProfileKey')] || '').trim();
+          var newKey354 = (oldKey354 && oldKey354 !== 'SPORTS_OVERRIDE') ? roleTagFor_(givenRole) : oldKey354;
+          if (newKey354 !== oldKey354) { edits.push('EconomicProfileKey: ' + oldKey354 + ' -> ' + newKey354); lRow[idxL('EconomicProfileKey')] = newKey354; }
+        }
         // engine.146 (S411): the new role's field becomes the CURRENT truth on
         // SkillTags; the field they trained in stays as the second token.
         if (idxL('SkillTags') >= 0 && typeof setCurrentField_ === 'function' && typeof roleFieldOf_ === 'function') {

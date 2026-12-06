@@ -1515,7 +1515,7 @@ function ledgerRowByPop_(ctx, pop) {
     var row = ctx.ledger.rows[r];
     if (String(row[iPop] || '').trim().toUpperCase() === p) {
       return { row: row, index: r, iStatus: h.indexOf('Status'), iCiv: h.indexOf('CIV (y/n)'),
-        iRole: h.indexOf('RoleType'), iHood: h.indexOf('Neighborhood') };
+        iRole: h.indexOf('RoleType'), iHood: h.indexOf('Neighborhood'), iEcon: h.indexOf('EconomicProfileKey') };
     }
   }
   return null;
@@ -1528,6 +1528,15 @@ function ledgerRowByPop_(ctx, pop) {
  * CIV `no` with RoleType untouched. (`yes`/`no` is the ledger's own spelling.) In-memory on ctx.ledger, committed by
  * commitSimulationLedger_ at Phase 10 through the dirty flag.
  */
+// engine.354 (builder 2026-12-06): the tag follows the title a seat change writes, by the one rule (roleTagFor_).
+// Same convention as the field-change hire: a row that carries a tag takes the new title's; a row with none keeps
+// none; the sports sentinel is never touched.
+function civicRetag_(hit, newTitle) {
+  if (!hit || !(hit.iEcon >= 0) || typeof roleTagFor_ !== 'function') return;
+  var cur = String(hit.row[hit.iEcon] || '').trim();
+  if (!cur || cur === 'SPORTS_OVERRIDE') return;
+  hit.row[hit.iEcon] = roleTagFor_(newTitle);
+}
 function turnoverLedger_(ctx, successorPop, title, departedPop, kind) {
   var out = { successor: false, departed: false };
   var s = ledgerRowByPop_(ctx, successorPop);
@@ -1535,12 +1544,12 @@ function turnoverLedger_(ctx, successorPop, title, departedPop, kind) {
   var touched = false;
   if (s) {
     if (s.iCiv >= 0) { s.row[s.iCiv] = 'yes'; touched = true; } // the ledger spells it yes/no (live: 882 no / 58 yes)
-    if (s.iRole >= 0 && title) { s.row[s.iRole] = title; touched = true; }
+    if (s.iRole >= 0 && title) { s.row[s.iRole] = title; touched = true; civicRetag_(s, title); }
     out.successor = true;
   }
   if (d) {
     if (d.iCiv >= 0) { d.row[d.iCiv] = 'no'; touched = true; }
-    if (kind === 'demotion' && d.iRole >= 0 && title) { d.row[d.iRole] = 'Former ' + title; touched = true; }
+    if (kind === 'demotion' && d.iRole >= 0 && title) { d.row[d.iRole] = 'Former ' + title; touched = true; civicRetag_(d, 'Former ' + title); }
     out.departed = true;
   }
   if (touched) ctx.ledger.dirty = true;

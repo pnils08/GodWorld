@@ -1066,15 +1066,16 @@ function applyInitiativeImplementationEffects_(ctx) {
   // per-initiative Ripple_Ledger rows written above. Local `triggers` feeds the
   // count in the summary stats + log line only.
   // The dead `S.sentiment +=` write is gone too (same class S294 deleted in
-  // applySportsSeason/applyEditionCoverageEffects): sentimentBoost now reaches
-  // finalCity.sentiment via the applyCityDynamics T3e fold.
+  // applySportsSeason/applyEditionCoverageEffects). sentimentBoost reaches no city
+  // number: applyCityDynamics keeps it as a diagnostic only (engine.214, no readers;
+  // see this file's header and applyCityDynamics.js). engine.323 trued this note.
   // S.initiativeNeighborhoodEffects (merged above) lives the whole Cycle (engine.250):
   // Phase 2 applyCityDynamics_ folds the six metric fields into hood state, Phase 3
   // driftNeighborhoodEducation_ reads schoolQuality, Phase 5 applyBusinessDynamics_
   // reads `advanced` (event) and the sign of `sentiment` (condition).
 
   Logger.log('applyInitiativeImplementationEffects_ v1.0: ' + processed + ' initiatives → ' +
-    'sentiment ' + totalSentiment.toFixed(4) + ', ' +
+    'sentiment ' + totalSentiment.toFixed(4) + ' (diagnostic, not applied), ' +
     Object.keys(neighborhoodEffects).length + ' neighborhoods, ' +
     triggers.length + ' triggers');
 

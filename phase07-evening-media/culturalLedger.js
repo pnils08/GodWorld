@@ -457,8 +457,12 @@ function registerCulturalEntity_(ctx, name, roleType, journalistName, neighborho
   var iLastSeen = col('LastSeenCycle');
   var iMediaCount = col('MediaCount');
   var iFameScore = col('FameScore');
-  var iLastHoliday = col('LastSeenHoliday');
-  var iCalendarContext = col('CalendarContext');
+  // engine.362 (G-EC11/12): the live tab's calendar columns are Holiday / HolidayPriority /
+  // SportsSeason (engine.266). The v2.2 names LastSeenHoliday / CalendarContext exist on no live
+  // header, so a sighting of an existing row never refreshed them.
+  var iHoliday = col('Holiday');
+  var iHolidayPriority = col('HolidayPriority');
+  var iSportsSeason = col('SportsSeason');
   var iUniverse = col('UniverseLinks');
   var iRoleType = col('RoleType');
 
@@ -601,8 +605,14 @@ function registerCulturalEntity_(ctx, name, roleType, journalistName, neighborho
     };
     put('lastSeen', iLastSeen, a.lastSeenCycle, 'LastSeenCycle');
     put('mediaCount', mcCol, a.mediaCount, 'MediaCount');
-    if (a.lastHoliday) put('lastHoliday', iLastHoliday, a.lastHoliday, 'LastSeenHoliday');
-    put('calendarContext', iCalendarContext, a.calendarContext, 'CalendarContext');
+    // The row's calendar cells say the latest sighting, as the CREATE row says its first:
+    // a holiday week overwrites the holiday pair (an ordinary week leaves the last one standing);
+    // the season is always the sighting's.
+    if (holiday !== "none") {
+      put('holiday', iHoliday, holiday, 'Holiday');
+      put('holidayPriority', iHolidayPriority, String(holidayPriority || ""), 'HolidayPriority');
+    }
+    put('sportsSeason', iSportsSeason, sportsSeason || "", 'SportsSeason');
   }
 
   // Helper updates (B4 batch pending — still caller-passed-sheet direct writes)
@@ -634,8 +644,7 @@ function registerCulturalEntity_(ctx, name, roleType, journalistName, neighborho
   // ───── REPEAT CALL: pending-create branch ─────
   // Entity was NEW this cycle; the first call queued an append intent. A
   // sighting mutates the pending row's LastSeenCycle, MediaCount, provisional
-  // FameScore, LastSeenHoliday, CalendarContext (positional columns of the
-  // CREATE row below); a roster call adds nothing.
+  // FameScore (positional columns of the CREATE row below); a roster call adds nothing.
   if (reg && reg.kind === 'pending-create') {
     if (!sighted) return reg.culId;
     reg.fame.sightings += 1;
@@ -648,12 +657,8 @@ function registerCulturalEntity_(ctx, name, roleType, journalistName, neighborho
     pendingRow[9] = reg.accum.lastSeenCycle;          // LastSeenCycle
     pendingRow[10] = reg.accum.mediaCount;            // MediaCount
     pendingRow[11] = culturalFamePendingFinal_(fameAcc, paperByPop, reg.fame);   // FameScore, provisional until the flush
-    // engine.314: LastSeenHoliday / CalendarContext by header name, as UPDATE
-    // writes them — positions 18 / 19 are HolidayPriority / SportsSeason on the
-    // live header (engine.266). Absent there, so the CREATE row's Holiday /
-    // HolidayPriority / SportsSeason stand (same Cycle, same values).
-    if (reg.accum.lastHoliday && iLastHoliday >= 0) pendingRow[iLastHoliday] = reg.accum.lastHoliday;
-    if (iCalendarContext >= 0) pendingRow[iCalendarContext] = reg.accum.calendarContext;
+    // The CREATE row's Holiday / HolidayPriority / SportsSeason stand: a repeat is the
+    // same Cycle, so the same values (engine.314 / engine.362).
 
     return reg.culId;
   }
@@ -899,8 +904,9 @@ function resolveLedgerPopId_(ctx, name) {
  *  4 FameCategory     5 CulturalDomain   6 Status           7 UniverseLinks
  *  8 FirstSeenCycle   9 LastSeenCycle*  10 MediaCount*     11 FameScore*
  * 12 TrendTrajectory 13 FirstRefSource  14 MediaSpread     15 CityTier
- * 16 Neighborhood    17 FirstSeenHoliday 18 LastSeenHoliday* 19 CalendarContext*
- * (* = mutable on same-cycle repeat-call via ctx.summary.culturalRegistry.)
+ * 16 Neighborhood    then, by header name: Holiday, HolidayPriority, SportsSeason
+ * (* = mutable on same-cycle repeat-call via ctx.summary.culturalRegistry; the three
+ *  calendar columns are refreshed by a later Cycle's sighting, engine.362.)
  *
  * SUMMARY TRACKING:
  * - culturalEntityUpdates: Array of updated entities (first-call snapshot)

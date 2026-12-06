@@ -1789,6 +1789,16 @@ function generateCitizensEvents_(ctx) {
     lastPlace_ = null;
     var hk = (neighborhood && S.canonHoods) ? (resolveHoodOrChild_(ctx, neighborhood) || '') : '';
     var spots = (hk && S.hoodSpots) ? S.hoodSpots[hk] : null;
+    // engine.214 8b: a spot shut this Cycle (forced_temporary_closure) takes no visit. The list is
+    // copied only when one is shut, so a week with none draws exactly as before.
+    if (spots && spots.length) {
+      var openSpots = null;
+      for (var soi = 0; soi < spots.length; soi++) {
+        if (spotShut_(spots[soi])) { if (!openSpots) openSpots = spots.slice(0, soi); }
+        else if (openSpots) openSpots.push(spots[soi]);
+      }
+      if (openSpots) spots = openSpots;
+    }
     if (spots && spots.length && (act === 'meal' || act === 'drink' || act === 'errand')) {
       var fit = [];
       for (var sfi = 0; sfi < spots.length; sfi++) if (spotFitsAct_(spots[sfi], act)) fit.push(spots[sfi]);
@@ -1803,6 +1813,11 @@ function generateCitizensEvents_(ctx) {
     var list = hoodTexturePool_(ctx, neighborhood, CITIZEN_VENUES_BY_CHARACTER_, CITIZEN_VENUES_BESPOKE_, 'generateCitizensEvents_.pickVenue_');
     if (!list.length) return "";
     return list[Math.floor(roll() * list.length)];
+  }
+  function spotShut_(sp) {
+    var ch = (sp && sp.chaos) || [];
+    for (var ci = 0; ci < ch.length; ci++) if (ch[ci] === 'forced_temporary_closure') return true;
+    return false;
   }
   function spotFitsAct_(sp, act) {
     var sec = String(sp.sector || '');
@@ -1821,7 +1836,7 @@ function generateCitizensEvents_(ctx) {
     if (act !== 'meal' && act !== 'drink' && act !== 'errand') return true;
     var hk = (neighborhood && S.canonHoods) ? (resolveHoodOrChild_(ctx, neighborhood) || '') : '';
     var spots = (hk && S.hoodSpots) ? S.hoodSpots[hk] : null;
-    for (var hi = 0; spots && hi < spots.length; hi++) if (spotFitsAct_(spots[hi], act)) return true;
+    for (var hi = 0; spots && hi < spots.length; hi++) if (!spotShut_(spots[hi]) && spotFitsAct_(spots[hi], act)) return true;
     return false;
   }
   function actFromTags_(tags) {

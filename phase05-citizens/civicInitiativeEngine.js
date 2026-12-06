@@ -523,7 +523,8 @@ function runCivicInitiativeEngine_(ctx) {
     baseline: idx('StageBaseline'), hold: idx('StageHold'), hoods: iAffectedNeighborhoods,
     priorPhase: idx('PriorPhase'),
     opens: idx('OpensCycle'), voteCycle: iVoteCycle,  // Job 3 — the build clock
-    milestone: idx('MilestoneNotes')                  // Job 3 — the open is written, not silent
+    milestone: idx('MilestoneNotes'),                 // Job 3 — the open is written, not silent
+    nextAction: idx('NextScheduledAction'), nextActionCycle: iNextActionCycle  // engine.322 — a move retires the pre-move line
   };
 
   // v1.2: Required header validation to prevent silent write failures
@@ -4580,6 +4581,12 @@ function applyCivicStageMove_(ctx, row, ix, cycle) {
       S.initiativeEnginePhaseMoves[initKey] = left || 'announced';
     }
   }
+  // engine.322: the next-action line and its Cycle were written for the stage the row just left
+  // (INIT-009, Funded at C118, still read "Hold and Clerk-certify the full-council roll call").
+  // Blank both — the seats write the next one; a staged row never reads silence off the Cycle
+  // (updateCivicApprovalRatings.js), and every reader takes a blank as "none set".
+  if (ix.nextAction >= 0) row[ix.nextAction] = '';
+  if (ix.nextActionCycle >= 0) row[ix.nextActionCycle] = '';
   if (ix.lastUpdated >= 0) row[ix.lastUpdated] = ctx.now;
   Logger.log('civicInitiativeEngine: ' + initKey + ' stage ' + step.from + ' -> ' + step.stage +
              (step.phase ? ' (phase -> ' + step.phase + ')' : '') + (step.opensCycle ? ', opens at C' + step.opensCycle : '') + ' at C' + cycle);

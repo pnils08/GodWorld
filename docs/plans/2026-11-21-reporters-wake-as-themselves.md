@@ -166,6 +166,7 @@ Keep: the ten methods as his own craft (he picks), rate arithmetic, sourcing (ev
 
 | Review | Lane | Pointer | Result |
 |---|---|---|---|
+| Clerk + Culture director wiring | agy | [[../../output/antigravity/2026-12-07-review-p111-clerk-culture-wiring]] | SHIP-WITH-FIXES — F1 verified (the Clerk's office list read only Civic_Office_Ledger, none of the 7 map-only offices on it; asked who the Clerk is she found none), folded: kit block `appointed` lists map offices + projects not on the ledger; offline on the 12-07 snapshot = those 7. F2 verified (audit persona is the Deputy Clerk, a different person), no collision, no change. Worker suite owed at the test unlock |
 | Six reporters, live | agy | [[../../output/antigravity/2026-11-23-review-pipeline111-reporters]] | HOLD — #1–#5 verified and fixed `36f0eec26`; #6–#8 held (low) |
 | Morning tools, ask_worker, Graye, trims | agy | [[../../output/antigravity/2026-11-23-review-pipeline111-pass2]] | HOLD — #1–#5 verified and fixed `69f6adf70`; #1 proven through the live gate (PASS) |
 | Anthony step 1, the seat file | agy | [[../../output/antigravity/2026-11-24-review-anthony-step1-seat]] | HOLD — #1-3 tools: true, wired in steps 3-4; #4 OrginCity: stale snapshot (sheet written N17); #5, #7-12 verified and folded into SEAT.md + voices/anthony.md Essence; #6 held (newsroom rule: Paulson family is out of canon); #13 'and the rest' removed |
@@ -200,6 +201,7 @@ Keep: the ten methods as his own craft (he picks), rate arithmetic, sourcing (ev
 
 ## Changelog
 
+- 2026-12-07 (engine-sheet) — agy review of the Clerk + Culture wiring folded: the Clerk's record lists the appointed offices the ledger lacks (§Reviews reconciled).
 - 2026-12-07 (engine-sheet) — Tasks 25–26 wired: the Clerk and the Culture director put on the office map, the five seat files name them. Cause of the miss: the after-mint step was carried on the row as a read owed to the C118 fire; the C118 read re-dated it to C119 instead of doing it, and the C119 read failed on it. A build step is a task, never a read.
 
 - 2026-11-29 — Builder: "Delete what you built for the new 4, sounds like you made up your own work". The overnight hand-written seat drafts for Selena, Marbury, Tanya and Simon and their notes are removed (they were not built from the molds). The four wait to be built from the molds.

@@ -294,6 +294,18 @@ function recordKit(cycle, ctx) {
       return m.length ? table(m, ['Neighborhood'].concat(cols)) : '';
     }),
     // opts.allCycles: the pick names its own Cycles (this one and the one before), so the window does not apply
+    // the offices the city's office map wires that Civic_Office_Ledger does not carry (that tab feeds the engine and holds the
+    // elected and ledger-tracked offices; appointed workers and program directors live only on the map). Without it the
+    // Clerk, asked who the City Clerk is, read her office list and found no City Clerk (agy p111 review F1, 2026-12-07).
+    appointed: (title) => add(title, async () => {
+      const onLedger = new Set((await all('Civic_Office_Ledger')).map((r) => String(r.OfficeId || '').trim()));
+      const m = JSON.parse(fs.readFileSync(path.join(defaults(ctx.deps).root, 'scripts', 'civic-office-map.json'), 'utf8'));
+      const t = [].concat(
+        (m.offices || []).map((o) => ({ Office: o.officeId, Title: o.title, Holder: o.holder, POPID: o.popid })),
+        (m.projects || []).map((p) => ({ Office: p.projectId, Title: p.title + (p.initiative ? ' (' + p.initiative + ')' : ''), Holder: p.holder, POPID: p.popid })))
+        .filter((r) => r.Office && !onLedger.has(String(r.Office).trim()));
+      return t.length ? table(t, ['Office', 'Title', 'Holder', 'POPID']) : 'none';
+    }),
     whole: (title, tab, cols, pick, opts) => add(title, async () => {
       const t = (await rows(tab, opts)).filter((r) => !pick || pick(r));
       return t.length ? table(t, (cols || Object.keys(t[0])).filter((c) => c in t[0])) : 'none';
@@ -540,6 +552,7 @@ Object.assign(FILLS, {
     await k.whole('Every initiative on the city\'s tracker, every column', 'Initiative_Tracker', null, null, { allCycles: true });
     await k.whole('Every office and who holds it', 'Civic_Office_Ledger', ['OfficeId', 'Title', 'Type', 'District', 'Holder', 'Status', 'Faction', 'VotingPower', 'Approval', 'TermStart', 'TermEnd', 'NextElection', 'Notes'],
       (r) => String(r.Holder || r.OfficeId || '').trim());
+    await k.appointed('Appointed offices and program directors (the city\'s office map; not on the office ledger)');
     // output/civic-voice is tracked in git, so it exists in every checkout: a folder that cannot be listed, or a statement file
     // that cannot be read or parsed, is said as unreadable — never "nothing on the record"
     const dir = path.join(defaults(ctx.deps).root, 'output', 'civic-voice');

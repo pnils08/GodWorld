@@ -4796,7 +4796,7 @@ async function runChain() {
   if (process.argv.includes('--apply')) {
     takeChainLock(cycle);
     const ws = loadWeekState(cycle);
-    if (!ws.chainStartedAt) { ws.chainStartedAt = new Date().toISOString(); ws._dirty = true; saveWeekState(ws); }
+    ws.chainStartedAt = new Date().toISOString(); ws._dirty = true; saveWeekState(ws);   // each run restarts the clock (agy re-review F2)
   }
   // Stage order in the chain (civic.39 Task 4): the directive moved LAST — it
   // is a post-close artifact built from close_c{XX}.json, naming only seats
@@ -4868,7 +4868,7 @@ function civicStatusLine(cycle) {
   // civic.52: a hall from the cutover runs at the end of its week. Right after its own fire it is not late.
   if (Number(cycle) >= require('./civicHallCycle').CUTOVER && !prep) {
     const notYet = preFireRefusal(cycle, { liveCycle: Number(cycle) });
-    if (notYet && /fired today/.test(notYet)) return 'ℹ️ **City-hall C' + cycle + '** runs at the end of this week, before the C' + (Number(cycle) + 1) + ' fire.';
+    if (notYet && /fired under 72h ago/.test(notYet)) return 'ℹ️ **City-hall C' + cycle + '** runs at the end of this week, before the C' + (Number(cycle) + 1) + ' fire.';
     return '❌ **City-hall C' + cycle + ' has not run** — run-cycle Step 1 starts it before the C' + (Number(cycle) + 1) + ' fire (or the 21:00 slot). Do not fire the cycle yet.';
   }
   return '❌ **City-hall C' + cycle + ' has not closed** — inputs are on disk but no close record' + (prep ? ' (prep ran; a later stage failed)' : ' (chain never started)') + '. Read logs/civic-cron.log; the 21:00 retry will try again. Do not fire the cycle yet.';
@@ -5009,17 +5009,19 @@ function hallBeforeFireStatus(K, opts) {
   // The hold has one deadline: the verdict cutoff plus an hour from the hall's first start. Past it the fire goes —
   // written means done (with what is still open), unwritten means the week has no hall. A late write cannot land
   // after the fire: applyTrackerUpdates refuses once the sheet has moved.
+  const lock = chainLockHeld(K, root);
+  if (lock) return { done: false, outcome: 'running', detail: 'hall c' + K + ' is running (pid ' + lock.pid + ', since ' + lock.startedAt + ') — re-run this step in a few minutes' };
   const clock0 = cutoffClock(state);
-  const deadline = state.chainStartedAt ? new Date(state.chainStartedAt).getTime() + clock0.ms + 60 * 60 * 1000 : null;
+  const prepStat = (() => { try { return fs.statSync(path.join(civicDir, 'prep_c' + K + '.json')).mtime.toISOString(); } catch (_) { return null; } })();
+  const startedAt = state.chainStartedAt || (close && close.ranAt) || prepStat;
+  const deadline = startedAt ? new Date(startedAt).getTime() + clock0.ms + 60 * 60 * 1000 : null;
   const overdue = deadline !== null && ((opts && opts.now) || Date.now()) > deadline;
   const dir0 = readJson(path.join(civicDir, 'directive_c' + K + '.json'));
   if (overdue && !(close && close.applied === true && !(dir0 && dir0.commit === 'partial'))) {
     return close && close.applied === true
       ? { done: true, outcome: 'hall-done-late', detail: 'hall c' + K + ' wrote the tracker; its directive was not finished by ' + new Date(deadline).toISOString() + ' — the fire goes' }
-      : { done: true, outcome: 'no-hall', detail: 'hall c' + K + ' did not write the tracker by ' + new Date(deadline).toISOString() + ' (started ' + state.chainStartedAt + ') — the week has no hall; the fire goes' };
+      : { done: true, outcome: 'no-hall', detail: 'hall c' + K + ' did not write the tracker by ' + new Date(deadline).toISOString() + ' (started ' + startedAt + ') — the week has no hall; the fire goes' };
   }
-  const lock = chainLockHeld(K, root);
-  if (lock) return { done: false, outcome: 'running', detail: 'hall c' + K + ' is running (pid ' + lock.pid + ', since ' + lock.startedAt + ') — re-run this step in a few minutes' };
   if (close && close.applied === true) {
     const dir = readJson(path.join(civicDir, 'directive_c' + K + '.json'));
     if (dir && dir.commit === 'partial') return { done: false, outcome: 'directive-partial', detail: 'hall c' + K + ' wrote the tracker; its directive commit is partial — the hourly tick (:17) finishes it, then re-run this step' };
@@ -5034,7 +5036,7 @@ function hallBeforeFireStatus(K, opts) {
   if (close || state.stages.prep.status === 'done' || state.chainStartedAt) {
     if (ap.status === 'ready') return { done: false, outcome: 'apply-ready', detail: 'hall c' + K + ' is ready to write — the hourly tick (:17) applies it, then re-run this step' };
     const clock = cutoffClock(state);
-    if (close) return { done: false, outcome: 'waiting-verdicts', detail: 'hall c' + K + ' waits on its checks' + (clock.at ? ' until ' + new Date(new Date(clock.at).getTime() + clock.ms).toISOString() : '') + ' — the hourly tick applies it' };
+    if (close && fs.existsSync(path.join(civicDir, 'gate_c' + K + '.json'))) return { done: false, outcome: 'waiting-verdicts', detail: 'hall c' + K + ' waits on its checks' + (clock.at ? ' until ' + new Date(new Date(clock.at).getTime() + clock.ms).toISOString() : '') + ' — the hourly tick applies it' };
   }
   const launches = state.chainLaunches || 0;
   if (launches >= CHAIN_LAUNCH_MAX) return { done: true, outcome: 'no-hall', detail: 'hall c' + K + ' did not finish after ' + launches + ' launches — the week has no hall' };
@@ -5070,7 +5072,7 @@ function engineInputsMissing(cycle, root) {
 //  - fire K+1 has happened (live cycleCount > K, or the C{K+1} summary on disk): the hall would land after the fire
 //    it should feed — the order civic.52 removed. Its week has no hall; nothing runs after a fire.
 //  - cycleCount unreadable: a hall that cannot confirm it is before the fire does not run (the slot or run-cycle retries).
-//  - fire K happened today (Central) and the launch is not run-cycle's pre-fire step: a Sunday slot right after an
+//  - fire K is under 72h old and the launch is not run-cycle's pre-fire step: a Sunday slot right after an
 //    early fire must not run next week's hall before the week has happened. run-cycle passes --pre-fire.
 function preFireRefusal(cycle, opts) {
   const K = Number(cycle);
@@ -5084,8 +5086,9 @@ function preFireRefusal(cycle, opts) {
   const rec = readJson(path.join(root, 'output', 'run-cycle', 'c' + K + '.json'));
   const firedAt = (rec && rec.steps && rec.steps['3'] && rec.steps['3'].at) || engineFireInfo(K, root).firedAt;
   if (!firedAt) return null;
-  const day = (t) => new Date(t).toLocaleDateString('en-CA', { timeZone: 'America/Chicago' });
-  if (day(firedAt) === day((opts && opts.now) || Date.now())) return 'C' + K + ' fired today — its hall runs at the end of its week, before the C' + (K + 1) + ' fire';
+  // the office week (Mon–Thu datawakes) has not happened inside 72h of the fire; run-cycle's --pre-fire overrides
+  const ageMs = ((opts && opts.now) || Date.now()) - new Date(firedAt).getTime();
+  if (ageMs < 72 * 3600 * 1000) return 'C' + K + ' fired under 72h ago — its hall runs at the end of its week, before the C' + (K + 1) + ' fire';
   return null;
 }
 

@@ -92,7 +92,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | civic.52 | City hall runs before the fire (builder 12-07): built, agy folded, flips at C120. Reads: Sun 12-13 no c120 after fire; 12-20 c120 before C121; then the count | in-progress | engine-sheet | [[../plans/2026-12-07-city-hall-before-the-fire]] |
 | pipeline.129 | UNDOCKED two-a-night fixes (builder 12-05): two-a-night night 1 (12-06) read clean. Next: Acceptance 2, the week through Sat 12-12 | in-progress | engine-sheet | [[../plans/2026-12-05-undocked-two-a-night-fixes]] |
 | pipeline.127 | Nia covers UNDOCKED whole: the night's log reaches her as record, built + agy folded (owns her bag, RULES). Read her Mon 2026-12-07 daily | in-progress | engine-sheet | [[../plans/2026-12-04-nia-covers-undocked-whole]] |
-| engine.377 | A citizen wakes into one life (builder 12-05, high priority): each of the 572 memory pages against its row on who they are. Plan next | in-progress | research-build | `output/research-build/2026-12-05-grok-scene/fix-map.md` §8 |
+| engine.377 | A citizen wakes into one life: Status Retired + faith titles LIVE @239. Read C120; 15 titles to live ledger on builder word | in-progress | research-build | `output/research-build/2026-12-05-grok-scene/fix-map.md` §8 |
 
 ## 4. Queue — ruled, not started (ready)
 

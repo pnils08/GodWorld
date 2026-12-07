@@ -593,6 +593,13 @@ function runJudicialLifecycle_(ctx) {
     if (receipt.kind !== 'intake' || receipt.system !== 'judicial') continue;
     if (intakes[receipt.popId]) throw new Error('judicialLifecycle: duplicate intake for ' + receipt.popId);
     intakes[receipt.popId] = true;
+    // engine.377 agy fold: an arrest receipt is cut in Phase 4 and records the Status of that moment;
+    // Phase5-Generational runs before this and can retire the citizen the same Cycle. Phase 10 builds the
+    // case row from this receipt, so the receipt is what release restores from — hand back Retired, not Active.
+    if (citizen[receipt.popId] && String(citizen[receipt.popId][iStatus] || '').trim().toLowerCase() === 'retired' &&
+        String(receipt.priorStatus || '').trim().toLowerCase() !== 'retired') {
+      receipt.priorStatus = 'Retired';
+    }
     if (Number(receipt.cycle) === cycle && receipt.neighborhood) {
       trackedIntakesByHood[receipt.neighborhood] = (trackedIntakesByHood[receipt.neighborhood] || 0) + 1;
     }
@@ -672,9 +679,6 @@ function runJudicialLifecycle_(ctx) {
                  !judicialHealthStatus_(lower) && lower !== 'detained' &&
                  lower !== 'traded' && lower !== 'inactive' && lower !== 'pending' &&
                  String(row[iClock] || '').trim().toUpperCase() !== 'GAME') {
-        // engine.377 agy fold: the arrest receipt was cut in Phase 4, before Phase5-Generational could retire
-        // this citizen; release must hand back Retired, not the Active the receipt recorded.
-        if (lower === 'retired') c.PriorStatus = 'Retired';
         judicialSetStatus_(ctx, row, 'detained', cycle, iStatus, iStart);
       }
     }

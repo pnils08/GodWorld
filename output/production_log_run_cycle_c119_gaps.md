@@ -254,6 +254,7 @@
 
 ### G-EC42 [judgment] Ellis Shaw paid by one SpeedyBurger, not both — MED
 - engine.370's read (builder 2026-11-27: "He will own them both"). `applyOwnerDraw_` (`phase05-citizens/generationalWealthEngine.js`) sets `Income = draw` once per business, so an owner of two businesses ends the fire with the last row's draw. C119: SpeedyBurger (BIZ-00051) raised Shaw POP-01259 to $939,921, then SpeedyBurger West Oakland (BIZ-00294) cut him to $95,896; his row ends at $95,896 and carries both lines, `Business-Drive-Up-L` and `Business-Composure-Down-L`, the same week (two dial moves that cancel nothing). The engine.370 commit's "each location pays him" was not what the code does. Only other two-business owner: Elias Varek (Tier 1, skipped by the tier gate). Fix is engine.370's: one draw per owner summed over their businesses, one life line on the sum; engine substrate, sandbox before PROD. Not hand-touched.
+- 2026-12-07 FIXED, LIVE PROD stage 103 @238 (builder: "Push to live"): each owner's draw summed over their businesses, set once, one line. No sandbox, no suites. Read C120.
 
 ### G-EC43 [judgment] Census write timing moved — LOW
 - engine.254 point 2 of 2: `Phase10-CareJusticeCensus` 5,220 ms at C119 (Care_Justice_Census 2,160 rows, 216 written) vs 1,243 ms at C110. The plan's ruled trigger ("bound it only if that number moves", care-and-justice plan §follow-up (b)) is met. 2.2% of a 233.8 s fire.

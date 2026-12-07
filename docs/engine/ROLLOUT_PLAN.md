@@ -80,7 +80,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 
 | # | Item | State | Terminal | Pointer |
 |---|------|-------|----------|---------|
-| infrastructure.10 | Supermemory v5 migration: Tasks 1–7 planned 12-07 from the recount; agy plan review, then Task 1 probe. Vendor cutoff ~2027-01-06 | in-progress | engine-sheet | [[../plans/2026-10-06-supermemory-v5-migration]] |
+| infrastructure.10 | Supermemory v5 migration: review folded, Task 1 probe done. Next: Task 2, the search wrapper (self-test needs the test unlock). Cutoff ~2027-01-06 | in-progress | engine-sheet | [[../plans/2026-10-06-supermemory-v5-migration]] |
 | pipeline.128 | Mags looks things up before she writes the Pulse: built, dial 6, live C118 Sat 16:00. Proof run at the spend unlock | in-progress | research-build | [[../plans/2026-12-05-mags-pulse-lookups]] |
 | civic.51 | Organic: floor switch ON 12-07; city hall crons stay off (builder on restoring them: "Who cares"), so nothing votes until they run | in-progress | engine-sheet | [[../plans/2026-11-27-initiatives-propose-vote-pass-fail]] |
 | pipeline.100 | Mags memory: talk and reflections done; store is her brain (11-09). Left: Pulse narrator as herself (Task 3), Rule 3 read first | in-progress | engine-sheet | [[../plans/2026-11-03-mags-memory-one-home]] |

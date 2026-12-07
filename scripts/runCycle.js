@@ -398,11 +398,13 @@ function closeOutcome(c) {
     const rollout = fs.readFileSync(path.join(ROOT, 'docs', 'engine', 'ROLLOUT_PLAN.md'), 'utf8');
     if (!rollout.includes(`RUN-CYCLE C${c.cycle} GAP LOG`)) return { ok: false, detail: `${high} HIGH finding(s): add the ROLLOUT pointer "RUN-CYCLE C${c.cycle} GAP LOG — …"` };
   }
-  const due = spawnSync('node', ['scripts/docLoopStatus.js', '--due'], { cwd: ROOT, encoding: 'utf8' }).stdout || '';
-  const m = due.match(/DUE AT C(\d+)[^:]*: (\d+) read/);
-  if (!m) return { ok: false, detail: 'docLoopStatus --due printed no count — the PIN names no next fire' };
-  if (Number(m[1]) !== c.cycle) return { ok: false, detail: `the PIN names C${m[1]} as the next fire, not C${c.cycle} — the owed reads for C${c.cycle} cannot be checked` };
-  if (Number(m[2]) > 0) return { ok: false, detail: `${m[2]} ROLLOUT read(s) still name C${c.cycle} — read each on live, then flip or re-date its row:\n${due.trim()}` };
+  // The reads this chain's own Cycle owes, matched on C{XX} and the fire's local date (Step 3's confirm). Not the PIN's
+  // next fire: a session-end that moves the PIN on (C119: PIN to C120 before 6.1 ran) left the step unpassable.
+  const fired = (loadState(c.cycle).steps['3'] || {}).at;
+  const date = fired ? new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Chicago' }).format(new Date(fired)) : null;
+  const owed = require('./docLoopStatus').dueRows(fs.readFileSync(path.join(ROOT, 'docs', 'engine', 'ROLLOUT_PLAN.md'), 'utf8'), { cycle: c.cycle, date });
+  if (owed.length) return { ok: false, detail: `${owed.length} ROLLOUT read(s) still owed at C${c.cycle}${date ? ' (' + date + ')' : ''} — read each on live, then flip or re-date its row:\n` +
+    owed.map((r) => `  ${r.id} [${r.terminal}] ${r.item}`).join('\n') };
   return { ok: true, outcome: 'pass', detail: `judgment entries in; ${high} HIGH; 0 reads owed at C${c.cycle}` };
 }
 

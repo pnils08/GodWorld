@@ -452,6 +452,7 @@ Tasks 2–7 below are superseded by M1–M10 where they overlap (3, 5, 6 wholly;
 ### New concepts
 
 ## Changelog
+- 2026-12-07 (engine-sheet) — Builder "Flip council vote now": civicMotionsOn 0 → 1 (18:04Z, read back). The tick and Sunday chain crons are off since 10:24 ("Yes delete it all"); nothing votes until he rules.
 
 - 2026-12-04 (engine-sheet) — Builder (verbatim): "add that we turn the new vote on after the cycle, if council is closed we can close it out". The floor (`civicMotionsOn` 0 → 1) is switched on after the C119 fire seeds its rows — at a fire, never mid-week (Task 11 reads row 4.1). This row's last open step, one seat's wake, is pipeline.110 Task 11's; once the floor is on and its first week read, civic.51 closes.
 - 2026-11-29 (engine-sheet) — **LIVE PROD stage 96, @231** (on top of research-build's engine.372, stage 95): agy's pre-C118 read F2 (a RenewalVoteCycle the engine cannot read is named on Engine_Errors) and F3 (a pass without yes/no counts is not recorded, nothing throws). Three bench fires; the third PASS. The fund's weekly tranche still pays on a row this phase skips — the household engine's write.

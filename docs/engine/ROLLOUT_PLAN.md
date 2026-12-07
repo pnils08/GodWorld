@@ -82,7 +82,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | # | Item | State | Terminal | Pointer |
 |---|------|-------|----------|---------|
 | pipeline.128 | Mags looks things up before she writes the Pulse: built, dial 6, live C118 Sat 16:00. Proof run at the spend unlock | in-progress | research-build | [[../plans/2026-12-05-mags-pulse-lookups]] |
-| civic.51 | Council connected to the sim: LIVE stage 98, all off. Floor on after the C119 fire (builder 12-04); first floor week read, then close | in-progress | engine-sheet | [[../plans/2026-11-27-initiatives-propose-vote-pass-fail]] |
+| civic.51 | Floor switch ON 12-07 (builder). City hall crons off since 12-07, so nothing proposes or votes; his call. Read C120 Sun 2026-12-13 | in-progress | engine-sheet | [[../plans/2026-11-27-initiatives-propose-vote-pass-fail]] |
 | pipeline.100 | Mags memory: talk and reflections done; store is her brain (11-09). Left: Pulse narrator as herself (Task 3), Rule 3 read first | in-progress | engine-sheet | [[../plans/2026-11-03-mags-memory-one-home]] |
 | pipeline.110 | Role citizens wake as themselves. T11: D5 seat, door-knock on main, off. Sun 12-06: C119 directive, then D5 trial 2 + no-write door-knock trial | in-progress | engine-sheet | [[../plans/2026-11-10-role-citizens-wake-as-themselves]] |
 | pipeline.118 | City feed (builder 11-26): seeds lead 14 seat records (11-27). Open, his: the note a sports row carries — no engine row has one | in-progress | research-build | [[../plans/2026-11-26-city-feed]] |

@@ -135,7 +135,17 @@ const STEPS = [
   // sports folder and writes <Team>_Player_Data. A failed pull never holds the fire: last week's record stands, and the
   // step's detail says so.
   { id: '1', title: 'Pre-flight', scripts: ['gridironCards', 'preflightInputCheck'],
-    run: (c) => {
+    run: async (c, prior) => {
+      // C119 (2026-12-06): the check was re-run two minutes after the fire, failed on the now-fired world, and wrote that
+      // over the pre-fire pass — the chain stuck at Step 1 with no way to pass (cycleCount is no longer C(N-1)). Once the
+      // fire has happened the inputs cannot be checked: the step does not re-run, it records that, with what it held before.
+      require('../lib/env');
+      const cfgRows = await require('../lib/sheets').getSheetData('World_Config');
+      const cc = Number((cfgRows.find(r => String(r[0]).trim() === 'cycleCount') || [])[1]);
+      if (cc === c.cycle) {
+        const was = prior ? `${prior.outcome} at ${prior.at}: ${prior.detail}` : 'never run';
+        return { ok: true, outcome: 'fired-before-check', detail: `C${c.cycle} already fired — inputs not re-checked; last result before this: ${was}` };
+      }
       const g = run(['scripts/gridironCards.js', '--write-tabs'], { timeoutSec: 300 });
       // every team's line, the one that wrote nothing included (C118: "Oaks: no players in the folder" never showed), and the count of cards the reader skipped
       const skippedCards = ((g.stdout || '').split(/^skipped:\n/m)[1] || '').split('\n').filter(l => /^\s{2}\S/.test(l)).length;

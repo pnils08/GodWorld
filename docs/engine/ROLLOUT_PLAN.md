@@ -8,6 +8,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 
 | # | Item | State | Terminal | Pointer |
 |---|------|-------|----------|---------|
+| engine.379 | Carmen Mesa's 2 mention rows held at the intake door (G-EC41). Clear-the-row fix rejected by the builder 12-07, reverted; his call next | needs-info | engine-sheet | `output/production_log_run_cycle_c119_gaps.md` |
 | engine.94 | Memory that fires: the 24 memory rows applied 12-05. Left: his challenger call (how liking the challenger pulls approval) | needs-info | engine-sheet | [[../plans/2026-07-31-citizen-memory-perception]] §Changelog |
 | civic.47 | Civic autonomy, the one plan (builder 11-01). A1 landed; F7 transit reader live (@173); M1 Mara live 11-03; the rest of the plan is open; A2 waits on his go | needs-info | research-build | [[../plans/2026-10-31-civic-autonomy]] |
 | civic.43 | School board: T1 + T3 LIVE. T2 seating HELD (builder 2026-10-07): schools half built (hood school data, no schools in hoods); deep review first, then the canon-name fix | needs-info | research-build | [[../plans/2026-10-04-school-board]] §Builder's words (2026-10-07) |
@@ -105,7 +106,6 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | engine.350 | Lines move a dial by what they say: Task 15 LIVE (stage 63). Task 16 (faith like school) unbuilt, held by the builder | in-progress | research-build | [[../plans/2026-11-16-every-saved-word-reaches-the-dials]] |
 | pipeline.114 | Flagged piece back to its writer: built, reverted 11-20 before live — the gate calls a real page quote fabricated. Next: the gate reads the citizen's page | in-progress | research-build | [[../plans/2026-11-20-flagged-piece-back-to-its-writer]] |
 | civic.52 | City hall runs before the fire (builder 12-07): built, agy folded, flips at C120. Reads: Sun 12-13 no c120 after fire; 12-20 c120 before C121; then the count | in-progress | engine-sheet | [[../plans/2026-12-07-city-hall-before-the-fire]] |
-| engine.379 | A mention of a citizen who left the city clears at the intake door (G-EC41, builder 12-07): built. Sandbox → PROD before the C120 fire | in-progress | engine-sheet | `output/production_log_run_cycle_c119_gaps.md` |
 | pipeline.129 | UNDOCKED two-a-night fixes (builder 12-05): two-a-night night 1 (12-06) read clean. Next: Acceptance 2, the week through Sat 12-12 | in-progress | engine-sheet | [[../plans/2026-12-05-undocked-two-a-night-fixes]] |
 | pipeline.127 | Nia covers UNDOCKED whole: the night's log reaches her as record, built + agy folded (owns her bag, RULES). Read her Mon 2026-12-07 daily | in-progress | engine-sheet | [[../plans/2026-12-04-nia-covers-undocked-whole]] |
 | engine.377 | A citizen wakes into one life (builder 12-05, high priority): each of the 572 memory pages against its row on who they are. Plan next | in-progress | research-build | `output/research-build/2026-12-05-grok-scene/fix-map.md` §8 |

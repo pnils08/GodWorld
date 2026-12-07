@@ -832,20 +832,6 @@ function processAdvancementRowsBody_(ctx, now, cycle, log) {
   // duplicates); salary pools loaded once for role-change income re-derive.
   var advNameIndex = buildNameIndex_(ledgerRows, lFirst, lLast, null, 0);
   var advSalaryPools = (typeof buildIntakeSalaryPools_ === 'function') ? buildIntakeSalaryPools_(ctx) : null;
-  // engine.379: names of citizens who have left the city (Citizen_Archive, newest exit per POPID), read once on first need.
-  var advArchiveNames;
-  function advArchivedByName_(key) {
-    if (advArchiveNames === undefined) {
-      advArchiveNames = {};
-      var byPop = (typeof citizenArchiveLatestByPop_ === 'function') ? citizenArchiveLatestByPop_(ctx, ledgerHeaders) : {};
-      for (var ap in byPop) {
-        var aRow = byPop[ap].row;
-        var aKey = normalizeCitizenName_(lFirst >= 0 ? aRow[lFirst] : '') + ' ' + normalizeCitizenName_(lLast >= 0 ? aRow[lLast] : '');
-        if (aKey.trim()) advArchiveNames[aKey] = { pop: ap, reason: byPop[ap].reason, exitCycle: byPop[ap].exitCycle };
-      }
-    }
-    return advArchiveNames[key] || null;
-  }
   var householdMints = {}; // engine.109: HouseholdKey -> { head, members[] } minted this pass
   var ownerMints = []; // engine.96 Task 12: rows queued with OwnerOfBizId minted this pass
 
@@ -1084,23 +1070,6 @@ function processAdvancementRowsBody_(ctx, now, cycle, log) {
       if (!(holdBY > 1900)) holdNeeds.push('BirthYear');
       if (!(iNeighborhood >= 0 && String(row[iNeighborhood] || '').trim())) holdNeeds.push('Neighborhood');
       if (!rawRole && !(holdBY > 1900 && simYearOf_(ctx, cycle) - holdBY < 18)) holdNeeds.push('RoleType');
-      // engine.379 (G-EC41): a media-usage row (mediaRoomIntake.js writes Notes 'Media usage C<n> …' on its existing-citizen
-      // route) with no BirthYear, no Neighborhood and no family / household / owner link, for a name no longer on the ledger
-      // but in Citizen_Archive, is a mention of someone who has left the city: routed as an existing citizen, read here after
-      // the exit. Carmen Mesa: mentioned C116, routed at the C117 fire, traded-away C117, held C118–C119. It is cleared, not
-      // held and not minted. Any other row (an authored return) keeps the hold.
-      if (holdNeeds.length && !(holdBY > 1900) && holdNeeds.indexOf('Neighborhood') >= 0 &&
-          /^Media usage C\d/.test(String(notes).trim()) &&
-          !matchPop && !matchName && !householdKey && !ownerBiz) {
-        var advGone = advArchivedByName_(advKey);
-        if (advGone) {
-          Logger.log('processAdvancementRows_: ' + first + ' ' + last + ' left the city (' + advGone.pop + ', ' +
-            (advGone.reason || 'archived') + ' C' + advGone.exitCycle + ') — row cleared, not minted');
-          results.archivedCleared = (results.archivedCleared || 0) + 1;
-          rowsToClear.push(i + 1);
-          continue;
-        }
-      }
       if (holdNeeds.length) {
         var holdText = 'waiting — needs ' + holdNeeds.join(', ') + ' (C' + cycle + ')';
         if (String(row[iIntakeStat] || '').trim() !== holdText) {

@@ -142,7 +142,10 @@ function storyTopic(story, beats) {
     ? { id: initiative.InitiativeID, topic: clean(initiative.Name) }
     : { id: id || null, topic: clean(story && story.topic) || null };
 }
+// civic.52: an office record is a statement from the hall this week's fire ran (hall C-1 from the cutover). The
+// record carries the hall's Cycle; `cycle` stays the desk's week at every caller.
 function officeSources(story, cycle, root, beats) {
+  cycle = require('./civicHallCycle').hallFedInto(cycle);
   const topic = storyTopic(story, beats);
   if (!topic.id && !topic.topic) return [];
   const officeRows = beats.Civic_Office_Ledger || [];
@@ -173,6 +176,7 @@ function officeSources(story, cycle, root, beats) {
   return Object.freeze(out);
 }
 function verifyOfficeRecord(source, cycle, root = ROOT) {
+  cycle = require('./civicHallCycle').hallFedInto(cycle);
   if (!source || source.sourceKind !== 'office-record' || Number(source.cycle) !== Number(cycle) ||
       !/^output\/civic-voice\/[a-z0-9_]+_c\d+\.json$/.test(clean(source.filePath))) return false;
   const doc = readJson(path.join(root, source.filePath));

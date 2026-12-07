@@ -1373,7 +1373,8 @@ function loadLane(cycle, desk, beatDomain) {
     // Sunday chain decisions (S344): desk_signal is built BEFORE city hall
     // runs, so the close stage exports the cycle's decisions as lane entries.
     const civicFirst = [];
-    const dl = readJson(path.join(ROOT, 'output', 'cron-civic', 'decisions_lane_c' + cycle + '.json'));
+    // civic.52: the hall this week's fire ran (hall C-1 from the cutover; before it, hall C ran after the fire)
+    const dl = readJson(path.join(ROOT, 'output', 'cron-civic', 'decisions_lane_c' + require('./civicHallCycle').hallFedInto(cycle) + '.json'));
     // popids deliberately dropped: the official ALREADY spoke this cycle (their
     // words are in the label + ref file). Leaving their POPIDs in would spend the
     // 4-citizen quote pre-pass re-interviewing officials and crowd out the

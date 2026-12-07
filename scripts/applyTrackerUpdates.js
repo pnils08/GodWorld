@@ -549,6 +549,18 @@ function summarizeSchemaAudit(audit) {
 async function main() {
   console.log(`\n=== applyTrackerUpdates.js — Cycle ${CYCLE} ${APPLY ? '(LIVE WRITE)' : '(DRY RUN)'} ===\n`);
 
+  // civic.52: hall C writes only while the live sheet reads C — after fire C, before fire C+1. Every stamp below
+  // (NextActionCycle / VoteCycle > C) is reckoned for fire C+1; written after it, they land already past
+  // (agy civic.52 plan review F1). One read, on the write path only.
+  if (APPLY) {
+    const cfg = await sheets.getSheetData('World_Config');
+    const live = Number((cfg.find(r => String(r[0]).trim() === 'cycleCount') || [])[1]);
+    if (live !== Number(CYCLE)) {
+      console.error(`NOT WRITTEN — cycle mismatch: the live sheet reads C${live}, this hall is C${CYCLE}. A hall writes only between its own fire and the next one.`);
+      process.exit(1);
+    }
+  }
+
   // S304 G-INIT1 — structural pre-write validation. The S265 validator was
   // never wired into any run path, so C100's stabilization-fund schema drift
   // (nested trackerUpdates.fields{}) sailed through and INIT-001 went dark on

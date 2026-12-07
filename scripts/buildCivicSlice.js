@@ -27,7 +27,10 @@ const SEAT = {
 };
 const PEOPLE_CAP = 30;
 
+// civic.52: the statements of the hall this week's fire ran (hall C-1 from the cutover; before it, hall C, which ran
+// right after the fire). `cycle` is the reader's week.
 function cycleStatements(root, cycle) {
+  cycle = require('./civicHallCycle').hallFedInto(cycle);
   const dir = path.join(root, 'output', 'civic-voice');
   let files = [];
   try { files = fs.readdirSync(dir).filter(f => f.endsWith('_c' + cycle + '.json')).sort(); } catch (_) { return []; }

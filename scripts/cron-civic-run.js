@@ -1471,7 +1471,6 @@ function maraToolset() {
 // The week Mara reads, in full.
 function directiveMaterial(cycle, opts) {
   const root = opts.root;
-  const prevN = Number(cycle) - 1;
   const out = {};
   const voiceDir = path.join(root, 'output', 'civic-voice');
   out.sunday = [];
@@ -1486,7 +1485,10 @@ function directiveMaterial(cycle, opts) {
   // pipeline.110 Task 11: the week's weekday statements, each named by its week and number (no calendar date reaches
   // her); an unreadable record keeps its slot and is shown unreadable; the same snapshot resolves what she cites
   const promises = require('./maraPromises');
-  out.weekdayIndex = promises.weekdayIndex(root, prevN);
+  // civic.52: the office week this directive answers — the week before the hall (old order) or the week just filed
+  const officeWeek = require('./civicHallCycle').closeWeek(cycle);
+  out.officeWeek = officeWeek;
+  out.weekdayIndex = promises.weekdayIndex(root, officeWeek);
   out.weekdayFault = out.weekdayIndex.fault;
   out.weekday = [...out.weekdayIndex.byOffice.keys()].filter(d => opts.roster.has(d)).sort()
     .reduce((list, d) => list.concat(out.weekdayIndex.byOffice.get(d)), []);
@@ -1500,7 +1502,7 @@ function directiveMaterial(cycle, opts) {
   // Answers to her questions: weekday answer moves of the week, and
   // directors' maraAnswer on Sunday.
   out.answers = [];
-  const folded = loadMoveLedgerFolded(root, prevN);
+  const folded = loadMoveLedgerFolded(root, officeWeek);
   if (folded) {
     for (const m of folded.values()) {
       if (m.type === 'answer' && ['pending', 'applied', 'failed'].includes(m.status) && m.payload && m.payload.confrontationId) {
@@ -1601,7 +1603,7 @@ function directiveUserText({ cycle, roster, openPromises, root, material, eviden
     '=== SUNDAY C' + cycle + ' — WHAT THE OFFICES SAID ===',
     ...(material.sunday.length ? material.sunday.map(renderSunday) : ['(no Sunday statements on file)']),
     '',
-    '=== THE WEEK BEFORE — WEEKDAY STATEMENTS (C' + (Number(cycle) - 1) + ' week) ===',
+    '=== THE OFFICE WEEK — WEEKDAY STATEMENTS (C' + (material.officeWeek != null ? material.officeWeek : Number(cycle) - 1) + ' week) ===',
     ...(material.weekdayFault ? ['(the weekday records could not be read: ' + material.weekdayFault + ')']
       : material.weekday.length ? material.weekday.map(w => renderWeekday(w, holderOf(w.agentDir))) : ['(none on file)']),
     '',
@@ -3050,7 +3052,7 @@ async function runClose() {
   const decision = decideApply({
     dryOk: det.dryOk, deterministicPass: gate.deterministicPass,
     clerkStatus: clerk.overall || 'unknown', sanityStatus: gate.sanityStatus,
-    blockedInitiatives: gate.blockedInitiatives, firedAt: state.engineFiredAt,
+    blockedInitiatives: gate.blockedInitiatives, firedAt: cutoffClock(state).at, cutoffMs: cutoffClock(state).ms,
   });
   let applied = false;
   if (decision.apply && APPLY) {
@@ -3670,9 +3672,14 @@ function moveLedgerLines(office, cycle, date, mv, opts) {
 // Every close-side reader (fold, clerk candidates, call-vote + renew sweeps,
 // the post-close directive, the apply's status lines) goes through this.
 // Weekday readers (datawake, seat packs) keep reading the week being filed.
+// civic.52: from the cutover the close for K runs at the END of week K, before
+// fire K+1, and folds the week just filed (K). The C119 office week (filed after
+// the old-order c119 close) has no close — those moves were made against a hall
+// the engine had not run, and are left for the builder's contamination ruling.
 function moveWeekForClose(closingCycle) {
-  return Number(closingCycle) - 1;
+  return require('./civicHallCycle').closeWeek(closingCycle);
 }
+// civic.51's floor keeps its own week (civicFloor.js floorWeek) — civic.52 does not move it.
 
 // civic.51: is this propose move a motion (filed as a mold, floor open)? The floor owns those;
 // the fold, the clerk's candidate list and the directive's pending list each leave them out.
@@ -4775,7 +4782,22 @@ async function runChain() {
     console.log('[chain] a chain for c' + cycle + ' is already running (pid ' + held.pid + ', since ' + held.startedAt + '). Exiting clean.');
     return;
   }
-  if (process.argv.includes('--apply')) takeChainLock(cycle);
+  // civic.52: a hall from the cutover runs before the next fire, never after it, and not on the day of its own fire.
+  if (Number(cycle) >= require('./civicHallCycle').CUTOVER) {
+    let liveCycle = null;
+    try {
+      require('../lib/env');
+      const cfg = await require('../lib/sheets').getSheetData('World_Config');
+      liveCycle = Number((cfg.find(r => String(r[0]).trim() === 'cycleCount') || [])[1]);
+    } catch (e) { liveCycle = null; console.log('[chain] could not read World_Config cycleCount: ' + e.message); }
+    const refusal = preFireRefusal(cycle, { liveCycle, preFire: process.argv.includes('--pre-fire') });
+    if (refusal) { console.log('[chain] c' + cycle + ' not run — ' + refusal + '. Exiting clean.'); return; }
+  }
+  if (process.argv.includes('--apply')) {
+    takeChainLock(cycle);
+    const ws = loadWeekState(cycle);
+    if (!ws.chainStartedAt) { ws.chainStartedAt = new Date().toISOString(); ws._dirty = true; saveWeekState(ws); }
+  }
   // Stage order in the chain (civic.39 Task 4): the directive moved LAST — it
   // is a post-close artifact built from close_c{XX}.json, naming only seats
   // the close left passed-over or unanswered. Prep consumes the PRIOR cycle's
@@ -4843,6 +4865,12 @@ function civicStatusLine(cycle) {
     return 'ℹ️ **City-hall C' + cycle + ': nothing to do** — engine outputs missing (' + missing.join(', ') + '), so the chain exited clean. Run /engine-review + /build-world-summary + dumpBeatTabs for C' + cycle + ' first.';
   }
   const prep = readJson(path.join(CIVIC, 'prep_c' + cycle + '.json'));
+  // civic.52: a hall from the cutover runs at the end of its week. Right after its own fire it is not late.
+  if (Number(cycle) >= require('./civicHallCycle').CUTOVER && !prep) {
+    const notYet = preFireRefusal(cycle, { liveCycle: Number(cycle) });
+    if (notYet && /fired today/.test(notYet)) return 'ℹ️ **City-hall C' + cycle + '** runs at the end of this week, before the C' + (Number(cycle) + 1) + ' fire.';
+    return '❌ **City-hall C' + cycle + ' has not run** — run-cycle Step 1 starts it before the C' + (Number(cycle) + 1) + ' fire (or the 21:00 slot). Do not fire the cycle yet.';
+  }
   return '❌ **City-hall C' + cycle + ' has not closed** — inputs are on disk but no close record' + (prep ? ' (prep ran; a later stage failed)' : ' (chain never started)') + '. Read logs/civic-cron.log; the 21:00 retry will try again. Do not fire the cycle yet.';
 }
 
@@ -4950,15 +4978,63 @@ function shouldLaunchChain(state, opts) {
   return { launch: true };
 }
 
-function launchChainDetached(cycle) {
+function launchChainDetached(cycle, extraArgs) {
   const { spawn } = require('child_process');
   const logPath = path.join(ROOT, 'logs', 'civic-cron.log');
   fs.mkdirSync(path.dirname(logPath), { recursive: true });
   const out = fs.openSync(logPath, 'a');
-  const child = spawn(process.execPath, [path.join(__dirname, 'cron-civic-run.js'), '--stage=chain', '--apply', '--cycle=' + cycle],
+  const child = spawn(process.execPath, [path.join(__dirname, 'cron-civic-run.js'), '--stage=chain', '--apply', '--cycle=' + cycle].concat(extraArgs || []),
     { cwd: ROOT, detached: true, stdio: ['ignore', out, out] });
   child.unref();
   return child.pid;
+}
+
+// civic.52 — run-cycle Step 1's question before fire K+1: is hall K done? Reads disk only (the caller reads the live
+// cycleCount). Returns { done, outcome, detail, launch } — done=true lets the fire go; launch=true asks the caller to
+// start the hall (launchChainDetached(K, ['--pre-fire'])). Builder 2026-12-07 (settled as engineering calls in the
+// civic.52 plan): the fire waits while the hall is running or can still finish; a hall that is stopped by its own
+// checks, or cannot start after three launches, leaves its week with no hall and the fire goes (nothing may break a
+// cycle run, builder 2026-11-29); nothing runs after a fire.
+function hallBeforeFireStatus(K, opts) {
+  K = Number(K);
+  const root = (opts && opts.root) || ROOT;
+  const civicDir = path.join(root, 'output', 'cron-civic');
+  const close = readJson(path.join(civicDir, 'close_c' + K + '.json'));
+  if (K < require('./civicHallCycle').CUTOVER) {
+    return close && close.applied === true
+      ? { done: true, outcome: 'old-order', detail: 'hall c' + K + ' ran after the C' + K + ' fire (before civic.52) and wrote the tracker' }
+      : { done: true, outcome: 'old-order', detail: 'hall c' + K + ' (before civic.52) did not write the tracker — no hall is started now' };
+  }
+  const lock = chainLockHeld(K, root);
+  if (lock) return { done: false, outcome: 'running', detail: 'hall c' + K + ' is running (pid ' + lock.pid + ', since ' + lock.startedAt + ') — re-run this step in a few minutes' };
+  const state = refreshWeekState(loadWeekState(K, root), root);
+  if (close && close.applied === true) {
+    const dir = readJson(path.join(civicDir, 'directive_c' + K + '.json'));
+    if (dir && dir.commit === 'partial') return { done: false, outcome: 'directive-partial', detail: 'hall c' + K + ' wrote the tracker; its directive commit is partial — the hourly tick (:17) finishes it, then re-run this step' };
+    return { done: true, outcome: dir ? 'hall-done' : 'hall-done-no-directive',
+      detail: 'hall c' + K + ' wrote the tracker' + (close.ranAt ? ' at ' + close.ranAt : '') + (dir ? '' : '; no directive was written — next week\'s office wakes read the last one') };
+  }
+  const ap = state.stages.apply;
+  if (ap.status === 'failed') {
+    const why = ap.inputs && ap.inputs.decision && ap.inputs.decision.reason;
+    return { done: true, outcome: 'no-hall', detail: 'hall c' + K + ' was stopped by its own checks (' + (why || 'apply blocked') + ') — the week has no hall; its decisions stay staged, unwritten' };
+  }
+  if (close || state.stages.prep.status === 'done' || state.chainStartedAt) {
+    if (ap.status === 'ready') return { done: false, outcome: 'apply-ready', detail: 'hall c' + K + ' is ready to write — the hourly tick (:17) applies it, then re-run this step' };
+    const clock = cutoffClock(state);
+    if (close) return { done: false, outcome: 'waiting-verdicts', detail: 'hall c' + K + ' waits on its checks' + (clock.at ? ' until ' + new Date(new Date(clock.at).getTime() + clock.ms).toISOString() : '') + ' — the hourly tick applies it' };
+  }
+  const launches = state.chainLaunches || 0;
+  if (launches >= CHAIN_LAUNCH_MAX) return { done: true, outcome: 'no-hall', detail: 'hall c' + K + ' did not finish after ' + launches + ' launches — the week has no hall' };
+  return { done: false, outcome: 'launch', launch: true, detail: 'hall c' + K + ' has not run — starting it now (launch ' + (launches + 1) + ' of ' + CHAIN_LAUNCH_MAX + '); re-run this step in about 10 minutes' };
+}
+
+// Records a launch on the week state (the cap above) and starts the hall with --pre-fire.
+function launchHallBeforeFire(K) {
+  const state = loadWeekState(K);
+  state.chainLaunches = (state.chainLaunches || 0) + 1; state._dirty = true;
+  saveWeekState(state);
+  return launchChainDetached(K, ['--pre-fire']);
 }
 
 // The chain's third input (C113, gap log G-EC44): the Step-5.56 beat dump.
@@ -4976,6 +5052,29 @@ function engineInputsMissing(cycle, root) {
   const missing = need.filter(f => !fs.existsSync(path.join(root, 'output', f)));
   if (!beatsDumpReady(cycle, root)) missing.push('beats/meta.json at c' + cycle);
   return missing;
+}
+
+// civic.52 — when a hall from the cutover may run. Pure: returns the refusal, or null.
+//  - fire K+1 has happened (live cycleCount > K, or the C{K+1} summary on disk): the hall would land after the fire
+//    it should feed — the order civic.52 removed. Its week has no hall; nothing runs after a fire.
+//  - cycleCount unreadable: a hall that cannot confirm it is before the fire does not run (the slot or run-cycle retries).
+//  - fire K happened today (Central) and the launch is not run-cycle's pre-fire step: a Sunday slot right after an
+//    early fire must not run next week's hall before the week has happened. run-cycle passes --pre-fire.
+function preFireRefusal(cycle, opts) {
+  const K = Number(cycle);
+  const root = (opts && opts.root) || ROOT;
+  const live = opts ? opts.liveCycle : null;
+  if (fs.existsSync(path.join(root, 'output', 'world_summary_c' + (K + 1) + '.md'))) return 'fire C' + (K + 1) + ' has happened (its world summary is on disk)';
+  if (!(Number(live) > 0)) return 'the live cycleCount could not be read';
+  if (Number(live) > K) return 'fire C' + live + ' has happened (live cycleCount ' + live + ')';
+  if (Number(live) < K) return 'the live sheet reads C' + live + ', behind this hall';
+  if (opts && opts.preFire) return null;
+  const rec = readJson(path.join(root, 'output', 'run-cycle', 'c' + K + '.json'));
+  const firedAt = (rec && rec.steps && rec.steps['3'] && rec.steps['3'].at) || engineFireInfo(K, root).firedAt;
+  if (!firedAt) return null;
+  const day = (t) => new Date(t).toLocaleDateString('en-CA', { timeZone: 'America/Chicago' });
+  if (day(firedAt) === day((opts && opts.now) || Date.now())) return 'C' + K + ' fired today — its hall runs at the end of its week, before the C' + (K + 1) + ' fire';
+  return null;
 }
 
 // The engine fire is a manual event; its on-disk witness is the pair of
@@ -4998,6 +5097,17 @@ function engineFireInfo(cycle, root) {
 // verdict stages' "no verdict yet — apply holds until the cutoff"). Every
 // status is DERIVED from on-disk artifacts on each pass — the state file is a
 // cache of the derivation, never the source of truth.
+// civic.52: the verdict cutoff clock. Old order (halls before the cutover): 6h from fire K, the hall ran right after
+// it. From the cutover the hall runs at the end of week K, a week after fire K — a clock from the fire would expire
+// before the hall starts and let the tick close an un-heard week. The clock starts when the chain first starts
+// (week_state chainStartedAt, written by runChain before prep) and runs 1h: the fire waits on this hall (run-cycle
+// Step 1), and C115–C119 verdicts landed inside 15 minutes. No chain started → no clock → nothing advances.
+const VERDICT_CUTOFF_PRE_FIRE_MS = 60 * 60 * 1000;
+function cutoffClock(state) {
+  if (Number(state.cycle) < require('./civicHallCycle').CUTOVER) return { at: state.engineFiredAt || null, ms: VERDICT_CUTOFF_MS };
+  return { at: state.chainStartedAt || null, ms: VERDICT_CUTOFF_PRE_FIRE_MS };
+}
+
 function refreshWeekState(state, root) {
   root = root || ROOT;
   const cycle = state.cycle;
@@ -5013,7 +5123,8 @@ function refreshWeekState(state, root) {
 
   const fire = engineFireInfo(cycle, root);
   if (state.engineFiredAt !== fire.firedAt) { state.engineFiredAt = fire.firedAt; state._dirty = true; }
-  const cutoffExpired = !!(fire.fired && (Date.now() - new Date(fire.firedAt).getTime() > VERDICT_CUTOFF_MS));
+  const clock = cutoffClock(state);
+  const cutoffExpired = !!(clock.at && (Date.now() - new Date(clock.at).getTime() > clock.ms));
 
   const prepDone = fs.existsSync(path.join(civic, 'prep_c' + cycle + '.json'));
   set('prep', prepDone ? 'done' : (fire.fired ? 'ready' : 'waiting'));
@@ -5073,7 +5184,7 @@ function refreshWeekState(state, root) {
   const closeRec = readJson(path.join(civic, 'close_c' + cycle + '.json'));
   const applied = !!(closeRec && closeRec.applied === true);
   const decision = detPass === null ? null : decideApply({
-    dryOk: true, deterministicPass: detPass, clerkStatus, sanityStatus, firedAt: fire.firedAt,
+    dryOk: true, deterministicPass: detPass, clerkStatus, sanityStatus, firedAt: clock.at, cutoffMs: clock.ms,
     blockedInitiatives: (gateRec && gateRec.sanity && gateRec.sanity.blockedInitiatives) || [],
   });
   set('apply', applied ? 'done'
@@ -5107,7 +5218,8 @@ function decideApply(opts) {
   const waitingOn = [];
   if (!clerkSettled) waitingOn.push('clerk:' + clerkStatus);
   if (!sanitySettled) waitingOn.push('sanity-read:' + sanityStatus);
-  if (isFinite(t) && now - t > VERDICT_CUTOFF_MS) {
+  const cutoffMs = opts.cutoffMs || VERDICT_CUTOFF_MS;
+  if (isFinite(t) && now - t > cutoffMs) {
     return { apply: true, via: 'cutoff', missingVerdicts: waitingOn };
   }
   return { apply: false, blocked: false, reason: 'model verdicts not in yet — the apply holds until they pass or the 6h cutoff', waitingOn };
@@ -5276,23 +5388,49 @@ async function runTick() {
     saveWeekState(state);
     return;
   }
-  // civic.42: the fire's inputs are on disk and no chain has started — start it
-  // now rather than waiting for a Sunday slot the fire may already have missed.
-  const launch = shouldLaunchChain(state, {
-    applied: false, prepDone: state.stages.prep.status === 'done', lockHeld: false,
-  });
-  if (launch.launch) {
-    if (APPLY) {
-      state.chainLaunches = (state.chainLaunches || 0) + 1; state._dirty = true;
-      const pid = launchChainDetached(cycle);
-      console.log('[tick] no chain has started for c' + cycle + ' — launched the chain (pid ' + pid + ', launch ' + state.chainLaunches + '/' + CHAIN_LAUNCH_MAX + '); tick yields this hour.');
-    } else {
-      console.log('[tick] no chain has started for c' + cycle + ' — an --apply tick would launch it now.');
+  const preCutover = Number(cycle) < require('./civicHallCycle').CUTOVER;
+  // civic.52: from the cutover the tick never starts a hall — the hall runs at the end of its week, from the Sunday
+  // slot or run-cycle's pre-fire check (Step 1) — and never touches a week once the next fire has happened: between
+  // fire K+1 and its Step 5, detectCycle still reads K while the sheet reads K+1 (agy civic.52 plan review F1).
+  if (!preCutover) {
+    if (!state.chainStartedAt) {
+      console.log('[tick] c' + cycle + ': the hall has not started — it runs at the end of the week, before the C' + (Number(cycle) + 1) + ' fire. Nothing to advance.');
+      saveWeekState(state);
+      return;
     }
-    saveWeekState(state);
-    return;
-  } else if (state.stages.prep.status !== 'done') {
-    console.log('[tick] chain not launched: ' + launch.reason);
+    let live = null;
+    try {
+      require('../lib/env');
+      const cfg = await require('../lib/sheets').getSheetData('World_Config');
+      live = Number((cfg.find(r => String(r[0]).trim() === 'cycleCount') || [])[1]);
+    } catch (e) { console.log('[tick] could not read cycleCount (' + e.message + ') — nothing advanced this hour.'); saveWeekState(state); return; }
+    if (live !== Number(cycle)) {
+      console.log('[tick] the sheet reads C' + live + ' — hall c' + cycle + ' is not advanced after the fire it should have fed.');
+      saveWeekState(state);
+      return;
+    }
+  }
+  // civic.42 (halls before the civic.52 cutover only): the fire's inputs are on disk and no chain has started — start
+  // it now rather than waiting for a Sunday slot the fire may already have missed.
+  if (preCutover) {
+    // civic.42: the fire's inputs are on disk and no chain has started — start it
+    // now rather than waiting for a Sunday slot the fire may already have missed.
+    const launch = shouldLaunchChain(state, {
+      applied: false, prepDone: state.stages.prep.status === 'done', lockHeld: false,
+    });
+    if (launch.launch) {
+      if (APPLY) {
+        state.chainLaunches = (state.chainLaunches || 0) + 1; state._dirty = true;
+        const pid = launchChainDetached(cycle);
+        console.log('[tick] no chain has started for c' + cycle + ' — launched the chain (pid ' + pid + ', launch ' + state.chainLaunches + '/' + CHAIN_LAUNCH_MAX + '); tick yields this hour.');
+      } else {
+        console.log('[tick] no chain has started for c' + cycle + ' — an --apply tick would launch it now.');
+      }
+      saveWeekState(state);
+      return;
+    } else if (state.stages.prep.status !== 'done') {
+      console.log('[tick] chain not launched: ' + launch.reason);
+    }
   }
 
   // 0. Batch collect — polling a submitted batch is an HTTP GET, not a model
@@ -5428,7 +5566,7 @@ module.exports = { callOpenRouter, readPersonaDir,   // civic.51 — the floor a
   // civic.39 — week-boundary stage machine (exported for scripts/cron-civic-tick.test.js)
   WEEK_STAGES, VERDICT_CUTOFF_MS, weekStatePath, blankWeekState, loadWeekState, saveWeekState,
   chainLockPath, chainLockHeld, takeChainLock, shouldLaunchChain, CHAIN_LOCK_STALE_MS, CHAIN_LAUNCH_MAX,
-  engineFireInfo, refreshWeekState, decideApply, closeDeterministic, runGate, maybeApply, runTick,
+  engineFireInfo, preFireRefusal, cutoffClock, hallBeforeFireStatus, launchHallBeforeFire, launchChainDetached, VERDICT_CUTOFF_PRE_FIRE_MS, civicStatusLine, refreshWeekState, decideApply, closeDeterministic, runGate, maybeApply, runTick,
   // civic.39 Task 3 — batch transport (hearing seats on :batch-eligible models)
   BATCH_PROFILES, batchEligible, batchManifestPath, loadBatchManifest, batchInFlightSlugs,
   hearingSeatPrompt, batchSubmitHearing, batchCollectHearing,

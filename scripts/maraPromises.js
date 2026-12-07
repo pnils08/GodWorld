@@ -129,8 +129,8 @@ function readJsonl(file) {
 
 // ctx: { root, cycle (the directive Cycle), roster: Set<agentDir>, trackerRows, officeIds: Map<agentDir, officeId> (motion evidence) }
 // Sources Mara may cite this run: the Cycle's Sunday statements, and the
-// weekday statements of the week before it (datawake records carry the
-// previous Cycle number).
+// weekday statements of its office week (civicHallCycle.closeWeek: the week before
+// it in the old order, the week just filed from civic.52's cutover).
 function resolveSource(src, ctx) {
   if (!src || typeof src !== 'object') return { error: 'source missing' };
   const agentDir = String(src.office || '');
@@ -157,7 +157,9 @@ function resolveSource(src, ctx) {
     // pipeline.110 Task 11: cited by week and number, as each weekday statement is headed; a date input lands here and is not repeated back
     const week = cycleCell(src.week), n = cycleCell(src.n);
     if (week === null || n === null || n < 1) return { error: 'weekday source needs week (the Cycle number of the week) and n (its statement number in that week)' };
-    if (week !== Number(ctx.cycle) - 1) return { error: 'weekday source must be from the week before C' + ctx.cycle };
+    // civic.52: the office week this directive answers — the week before C<N> (old order) or the C<N> week just filed
+    const officeWeek = require('./civicHallCycle').closeWeek(ctx.cycle);
+    if (week !== officeWeek) return { error: 'weekday source must be from the C' + officeWeek + ' week' };
     const idx = ctx.weekdayIndex && ctx.weekdayIndex.week === week ? ctx.weekdayIndex : weekdayIndex(ctx.root, week);
     if (idx.fault) return { error: 'the weekday records could not be read: ' + idx.fault };
     const list = idx.byOffice.get(agentDir) || [];

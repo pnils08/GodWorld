@@ -146,12 +146,20 @@ const STEPS = [
         const was = prior ? `${prior.outcome} at ${prior.at}: ${prior.detail}` : 'never run';
         return { ok: true, outcome: 'fired-before-check', detail: `C${c.cycle} already fired — inputs not re-checked; last result before this: ${was}` };
       }
+      // civic.52 (builder 2026-12-07: "City hall runs before the cycle"): the hall that read C(N-1) writes the tracker
+      // before this fire. The check comes first — the pre-flight below reads the tracker the hall writes. Disk-only
+      // status; a hall not yet run is started here (--pre-fire) and the step is re-run when it has written.
+      const civic = require('./cron-civic-run');
+      const hall = civic.hallBeforeFireStatus(c.cycle - 1);
+      if (hall.launch) hall.detail += ` (pid ${civic.launchHallBeforeFire(c.cycle - 1)}; logs/civic-cron.log)`;
+      if (!hall.done) return { ok: false, outcome: 'city-hall-' + hall.outcome, detail: `NOT READY — city hall: ${hall.detail}` };
+      const hallLine = `city hall: ${hall.outcome} — ${hall.detail}`;
       const g = run(['scripts/gridironCards.js', '--write-tabs'], { timeoutSec: 300 });
       // every team's line, the one that wrote nothing included (C118: "Oaks: no players in the folder" never showed), and the count of cards the reader skipped
       const skippedCards = ((g.stdout || '').split(/^skipped:\n/m)[1] || '').split('\n').filter(l => /^\s{2}\S/.test(l)).length;
       const pulled = g.status === 0 ? ((g.stdout || '').match(/^[^\s:][^:\n]*: (?:\d+ players written|no players).*$/gm) || []).join('; ') + (skippedCards ? `; ${skippedCards} card(s) skipped by the reader` : '') : `card pull exit ${g.status} — Gridiron keeps last week's record`;
       const r = run(['scripts/preflightInputCheck.js', `--cycle=${c.cycle}`]);
-      return r.status === 0 ? { ok: true, outcome: 'pass', detail: 'READY · ' + pulled } : { ok: false, detail: `pre-flight exit ${r.status} (NOT READY) · ` + pulled }; } },
+      return r.status === 0 ? { ok: true, outcome: 'pass', detail: 'READY · ' + hallLine + ' · ' + pulled } : { ok: false, detail: `pre-flight exit ${r.status} (NOT READY) · ` + hallLine + ' · ' + pulled }; } },
 
   { id: '2', title: 'Pre-mortem', scripts: ['preMortemScan'],
     // C117 gap log G-EC42a: the scan's "engine changes since last cycle" date is the moment the

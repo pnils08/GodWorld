@@ -122,11 +122,16 @@ function districtNumberLines(hoods, mapRows) {
 }
 
 // The floor is closed and the week's record holds pending mold proposals from district seats: each is told once.
+// civic.52: the floor keeps the week it was built on — the office week before the last fire. The close of that
+// week leaves motion proposals out and the floor puts them up the week after; civic.52 moved the close's own week
+// (cron-civic-run.js moveWeekForClose) and leaves this one where it was (builder 2026-12-07: floor untouched).
+function floorWeek(lastFiredCycle) { return Number(lastFiredCycle) - 1; }
+
 function tellClosedFloor(root, cycle, civic, seats) {
   if (!civic.appendMoveLedger || !civic.loadMoveLedgerFolded) return 0;
   const cfg = require('../lib/civicMolds').loadMoldsFromBeats(root);
   if (!cfg) return 0;
-  const week = civic.moveWeekForClose(cycle);
+  const week = floorWeek(cycle);
   const ledger = civic.loadMoveLedgerFolded(root, week);
   if (!ledger) return 0;
   const dirs = new Set(seats.map(x => x.agentDir));
@@ -168,8 +173,8 @@ async function run(opts) {
   let head = raw[0].map(s);
   const asObjs = () => raw.slice(1).map(r => { const o = {}; head.forEach((h, i) => { o[h] = r[i] == null ? '' : r[i]; }); return o; });
   const trackerRows = asObjs().map((o, i) => Object.assign(o, { _sheetRow: i + 2 })).filter(r => s(r.InitiativeID) || s(r.Name));
-  const ledger = civic.loadMoveLedgerFolded(root, civic.moveWeekForClose(cycle));
-  const moves = ledger ? [...ledger.values()].map(m => Object.assign({ cycle: civic.moveWeekForClose(cycle) }, m)) : [];
+  const ledger = civic.loadMoveLedgerFolded(root, floorWeek(cycle));
+  const moves = ledger ? [...ledger.values()].map(m => Object.assign({ cycle: floorWeek(cycle) }, m)) : [];
   const mapRows = await sheets.getSheetAsObjects('Neighborhood_Map');
   const maxC = Math.max(0, ...mapRows.map(r => Number(r.Cycle) || 0));
   const curMap = mapRows.filter(r => Number(r.Cycle) === maxC);
@@ -255,7 +260,7 @@ async function run(opts) {
   // a row the fire has already decided is never rewritten.
   const nowCycle = Number(((await sheets.getSheetData('World_Config')).find(r => r[0] === 'cycleCount') || [])[1]);
   if (nowCycle !== cycle) { fs.writeFileSync(file, JSON.stringify(state, null, 1) + '\n'); log('the sheet moved to C' + nowCycle + ' while the seats were asked — nothing written.'); return { on: true, closed: true }; }
-  const moveWeek = civic.moveWeekForClose(cycle);
+  const moveWeek = floorWeek(cycle);
   if (civic.appendMoveLedger) {
     state.refused = state.refused || {};
     const lines = plan.rejected.filter(r => r.moveId && !state.refused[r.moveId]).map(r => { state.refused[r.moveId] = r.reason; return { moveId: r.moveId, status: 'rejected', detail: 'not put to the council floor — ' + r.reason, at: new Date().toISOString() }; });

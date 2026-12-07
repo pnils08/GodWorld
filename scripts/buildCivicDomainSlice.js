@@ -528,7 +528,8 @@ function loadCycleCivicEntries(cycle, root = ROOT, profiles = null) {
     if (entry) entries.push(entry);
   });
 
-  const decisionsPath = path.join(root, 'output', 'cron-civic', 'decisions_lane_c' + cycle + '.json');
+  // civic.52: the hall this week's fire ran (hall C-1 from the cutover)
+  const decisionsPath = path.join(root, 'output', 'cron-civic', 'decisions_lane_c' + require('./civicHallCycle').hallFedInto(cycle) + '.json');
   const decisions = loadJson(decisionsPath);
   for (const [index, row] of ((decisions && decisions.entries) || []).entries()) {
     const entry = normalizeEntry(row, 'civic-decision', civicLane.length + index);
@@ -1012,7 +1013,7 @@ function buildCivicDomainSlice(cycle, { root = ROOT } = {}) {
     empty: nonempty.length === 0,
     source: {
       deskSignal: 'output/desk_signal_c' + cycle + '.json',
-      decisions: 'output/cron-civic/decisions_lane_c' + cycle + '.json',
+      decisions: 'output/cron-civic/decisions_lane_c' + require('./civicHallCycle').hallFedInto(cycle) + '.json',
       datawakes: 'output/cron-civic/datawake/* (cycle-matched only)',
       actionOutcomes: 'output/cron-civic/outcome_feed_c' + cycle + '.json (committed receipts only)'
     },

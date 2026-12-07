@@ -17,7 +17,7 @@ Script: `probe.js` (this folder; no write, no delete). 20 calls, all **200**. v3
 | who owns Dillon Clinic | Dillon Clinic 0.701, then 4 World Summary docs 0.619 | Dillon Clinic 0.702, World Summary C116 0.621, Dimond Pharmacy 0.614, Rick Dillon 0.601 — 4 hits, threshold 0.6 cuts the rest |
 | Baylight District location | Baylight Mgmt 0.711, Construction Auth 0.704, Development 0.699, DigitalOcean, Discord | Baylight Mgmt 0.708, Final Council 0.704, Construction Auth 0.704, DigitalOcean, Discord |
 
-Same top documents; v3's floor sits near 0.6 too. **Scores are one scale:** the same document scores 0.701 (v3) / 0.702 (v5); "Vinnie Keane" tops at 0.694 in world-data and 0.718 in bay-tribune — cosine similarity in both, so a score merge across namespaces is sound.
+Same top documents; tails differ by a document or two. **Scores are one scale:** the same document scores 0.701 (v3) / 0.702 (v5); "Vinnie Keane" tops at 0.694 in world-data and 0.718 in bay-tribune — cosine similarity in both, so a score merge across namespaces is sound.
 
 ## Other endpoints
 
@@ -29,7 +29,13 @@ Same top documents; v3's floor sits near 0.6 too. **Scores are one scale:** the 
 ## What this settles for Task 2
 
 1. Every search call sends `include:{documents:true}`.
-2. The adapter groups hits by `included.document.id` into one v3 result: `documentId` = that id, `title` = `included.document.title`, `metadata` = the hit's, `updatedAt` = document `system.updatedAt`, `score` = best hit, `chunks[]` = each hit's `{content: chunk, isRelevant: true, score}`. It asks for 3× `limit` and keeps the first `limit` documents, so one long edition no longer fills every slot.
+2. The adapter groups hits by `included.document.id` into one v3 result: `documentId` = that id, `title` = `included.document.title`, `metadata` = the hit's, `updatedAt` = document `system.updatedAt`, `score` = best hit, `chunks[]` = each hit's `{content: chunk, isRelevant: true, score}`. **No over-fetch:** v3's `limit` already counts chunks (limit 5 → 5 docs/5 chunks; limit 20 → 16 docs/20 chunks; limit 10 → 9 docs/10 chunks), so `limit` chunks grouped by document is today's behaviour.
+2a. **Threshold 0, not 0.6.** Today's calls send none and the legacy search has no floor: v3 returns hits at 0.591 (limit 20), 0.533 / 0.501 (wd-business), and 5 hits at 0.61 for a nonsense query; the limit is the only cut. v5 accepts `threshold: 0` and then binds on `limit` the same way (nonsense query: v4 0.614–0.603, v5 @0 0.614–0.597). The October "0.6" was the v3 default as the doc stated it, never sent.
+2b. **What "same" means for acceptance:** the top documents match (Dillon, Baylight, Vinnie top 5 above); the tail drifts — world-data "Dillon Clinic" at limit 20: v3 16 docs, v5 15, 13 shared. A tail swap is not a failure; a top-document miss or an empty result is.
 3. Hybrid hits keep `memory` / `chunk` as v4 gave them, `id` = the hit id (unchanged from v4: `ingestEditionWiki`'s cleanup deletes by that id today, a memory id — a pre-existing oddity noted, not changed here, since pointing it at the document id would start deleting whole canon documents).
 4. Fan-out merges by score (one scale).
 5. Field map row "search result" corrected: v5 has no grouped `chunks[]`, and the hit `id` is a chunk/memory id; the document comes only through `include.documents`.
+
+## Namespaces under `world-data` (blocks Task 6 as written)
+
+`world-data` lists 1,631 documents; `wd-business` 297, `wd-citizens` 1,145, `wd-cultural` 62, `wd-faith` 16. The Dillon Clinic card (source `buildBusinessCards.js`) is found in `world-data` (0.702) and **not** in `wd-business` — a `wd-business` search returns two faith organisations at 0.53 / 0.50, in v3 and v5 alike (pre-existing). So the domain namespaces are not a copy of what `world-data` holds, and Task 6's "the bot follows the cards to `wd-*`, the same documents" is not yet true. Task 6 starts with a per-document recount of where each `world-data` document also lists. Task 2 is untouched: it reads only the namespaces read today.

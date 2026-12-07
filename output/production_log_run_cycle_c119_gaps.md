@@ -262,6 +262,9 @@
 ### G-EC44 [judgment] An engine row id in a desk note — LOW
 - pipeline.115 read: 0 of 3,399 C119 life lines carry build words (the regex hits are in-world: Mike Paulson x3, Foothill Builders x2). The C119 desk signal carries one desk note ending "(engine.76 W5h2 locked rule)". Not traced to its writer or reader this session.
 
+### G-EC45 [build] The wiki ingest's old-record cleanup deletes by a memory id — LOW
+- infrastructure.10 Task 1 probe (2026-12-07, `output/engine-sheet/2026-12-07-i10/probe.md`). `findPriorCitizenRecords` (`scripts/ingestEditionWiki.js:666`) takes `r.id` off a v4 hybrid hit; on a memory hit that id is a memory id (Emq6tVvY…), and `deleteSupermemoryDoc` sends it to `DELETE /v3/documents/{id}`, a document route. No log in `logs/` shows a `[DELETED]` or `[FAIL] DELETE` line; the script runs only from the hand-run post-publish skill. Task 2 keeps the hit id as v4 gives it (pointing it at the document id would start deleting whole canon documents). Not traced further.
+
 ### C119 reads (engine-sheet, 2026-12-07)
 - engine.254: Phase10-CareJusticeCensus 5,220 ms at C119 (tab 2,160 rows, 216 written) vs 1,243 ms at C110 — moved ~4x; plan line 1125 "bound it only if that number moves" -> condition met.
 - engine.95: C119 unbroken 233.8 s, no Phase10-Checkpoint; resume path not exercised live.

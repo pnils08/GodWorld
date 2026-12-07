@@ -53,6 +53,8 @@ pointers:
 
 ## Changelog
 
+
+- 2026-12-07 (engine-sheet) — Closed on the C119 read (`output/production_log_run_cycle_c119_gaps.md` §C119 reads): one recount at 21:52Z after the 21:46Z fire, sidecar airedThrough 119, the log silent since (Acceptance 1 and 2). Row done-pending-archive.
 - 2026-12-05 (engine-sheet) — Cron live 17:33; first recount 17:37 on live, then silent. Left: the C119 fire read.
 - 2026-12-05 (engine-sheet) — agy SHIP-WITH-FIXES reconciled: F1, F2a, F2b folded; cron offset to 2-59/5 (F3a); F3b left with reason. Suite 14/14 after the fold.
 - 2026-12-05 (engine-sheet) — Opened on the builder's go; Task 1 built and checked offline; cron install after tonight's board read.

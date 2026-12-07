@@ -88,6 +88,8 @@ pointers:
 
 ## Changelog
 
+
+- 2026-12-07 (engine-sheet) — Closed on the C119 read (`output/production_log_run_cycle_c119_gaps.md` §C119 reads): live C119: arrest carry for 22 hoods read from C118; 30 arrests = 30 judicial intakes on the census city row. Row done-pending-archive.
 - 2026-11-24 (engine-sheet) — Plan written: rulings 1–3 and the diversion order quoted; Dimond read against §17 and the levels.
 - 2026-11-24 (engine-sheet) — Dry run on C117 (constant inputs, six weeks): small hoods 9–10 crimes per 1,000 now → 1.8–3.3 scaled; big hoods +1 each; city 133 → 136; Dimond 3.66 per 1,000, third; big hoods still alternate 1 and 2 arrests. Carry + diversion built ahead of the scaling (advisor: the fully ruled part first).
 - 2026-11-24 (engine-sheet) — Builder "go" on the scaling as designed (rate from the crime system's causes; per-event additions whole, so a small busy hood runs higher per resident). Built Task 1; no feed marking (builder: "i dont want to puppet crons").

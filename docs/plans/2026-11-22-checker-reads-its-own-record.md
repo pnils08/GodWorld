@@ -63,6 +63,8 @@ pointers:
 
 ## Changelog
 
+
+- 2026-12-07 (engine-sheet) — Closed on the C119 read (`output/production_log_run_cycle_c119_gaps.md` §C119 reads): C119 audit has no "none" repeating-event, the INIT-003 fall-back filed as setback, the two improvements differ in observed value (no measurement listed twice). Row done-pending-archive.
 - 2026-11-23 (engine-sheet) — agy SHIP-WITH-FIXES folded (§Reviews reconciled): deeper falls are setbacks, setbacks skip the remedy loop, the measurement key carries the remedy type. A/B unchanged; suites pass.
 - 2026-11-23 (engine-sheet) — Tests pass at the builder's unlock (detectors, auditor integration, civisJournal; full suite).
 - 2026-11-22 (engine-sheet) — Created and built on the builder's "go on 5"; A/B on live C117 sheets.

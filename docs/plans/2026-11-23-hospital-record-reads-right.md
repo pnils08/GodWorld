@@ -87,6 +87,8 @@ Earlier the same day, on pipeline.111: "only tracked citizens show up in beds an
 
 ## Changelog
 
+
+- 2026-12-07 (engine-sheet) — Closed on the C119 read (`output/production_log_run_cycle_c119_gaps.md` §C119 reads): live C119: admission carry for 22 hoods read from C118; illness demand 34 = 34 admissions on the census city row; 2 tracked injury admissions named. Row done-pending-archive.
 - 2026-11-23 (engine-sheet) — Plan written on the builder's go; carried fraction chosen by him over the dice.
 - 2026-11-23 (engine-sheet) — Tasks 1, 2, 4, 5 built. Nine-week dry run on C117 sick counts: week 1 equals rounding hood for hood (city 34); small hoods admit 1 about one week in three; city 32–37 around 34.3. Bench waits on the test unlock.
 - 2026-11-23 (engine-sheet) — Builder: out of care comes off the beat (health slice carries open stays only; C117 renders none of the three); arrests next. Tests around the change pass after the unlock.

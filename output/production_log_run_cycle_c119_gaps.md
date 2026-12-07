@@ -275,10 +275,10 @@
 - engine.362 PASS: 3 sighted Cultural_Ledger rows at C119 (Dax Monroe, Nia Rook, Desmond Morton) carry Holiday Easter / major / early-season.
 - engine.322 not exercised: INIT-009 no stage move at C119 (Funded since C118; hall: no phase moves, INIT-009 excluded by sanity-read). NextActionCycle 119 still set.
 - engine.214 not exercised: C119 one business chaos hit, BIZ-00224 missed_pickup — no forced_temporary_closure, no spot shut.
-- engine.354 PASS: Engine_Errors 0 for C119; Tomas Renteria POP-00744 (born 2026) Income 0 as ruled. 3 suites still owed.
-- engine.290 not yet: crew POP-01212..01215 drew 5 C119 lines (01212 x2, 01213 x3), 0 from the crew pool; no "no crew" log line. Re-read C120.
+- engine.354 PASS (errors), tag writes not exercised: Engine_Errors 0 for C119; Tomas Renteria POP-00744 (born 2026) Income 0 as ruled, tag Podcast Producer kept. No tag writer had a trigger at C119 (0 hires, not week 1, no retag). The two owner mints (Kowalski, Shaw) carry a blank tag — the mint is not one of the ruled writers. 3 suites still owed.
+- engine.290 not yet: crew POP-01212..01215 drew 5 C119 lines (01212 x2, 01213 x3), 0 from the crew set. The 8 crew rows key the four ledger titles exactly ("BART Train Conductor" etc.), so the path is live, chance only; C119 Transit_Metrics Factors carry no crew or staffing text, no "no crew". Re-read C120.
 - pipeline.130 PASS: one recount 2026-12-06T21:52:04Z (fire 21:46Z, ~234 s), "aired through C119"; sidecar airedThrough 119; silent since.
-- pipeline.132 PASS: Sun 12-06 nights (Rivera POP-00818, Diop POP-00929) paged, receipts landed; page text rebuilt offline with the same code: whole log (2 and 1 entries), route arrows kept, 785 / 525 chars.
+- pipeline.132 PASS: Sun 12-06 nights (Rivera POP-00818, Diop POP-00929) paged, receipts landed; the stored doc cp-POP-00929-c119-UNDOCKED-sun-cgbkoa read back from the store = 525 chars, whole log, route arrows kept, identical to the offline rebuild.
 - pipeline.74 PASS: Tanya, Noah, P Slayer each wrote the C118 week (story + model draft + Rhea). Resolve count still not logged.
 - pipeline.125: back-score (S3, builder "3 yes" 12-05) owed between C119 and C120 fires; not run yet. F19 copy (SEAT.md:7 share sentence) not done.
 - engine.357 PASS: C119 audit has no "none" repeating-event; INIT-003 fall-back filed as setback; the two improvements share field + expected but not observed (2.01 from stuck-initiative, 0.29 from production-imbalance) — no measurement listed twice.
@@ -290,6 +290,7 @@
 - infrastructure.19 PASS: C119 week page built 12-06 19:49 (cycle 119 in it, Tara Kowalski's arrival), First Friday on it (Art Walk, Live Music lines); published artifact updated 2026-12-07 UTC. Next: work list I7.
 - governance.63 PASS: C119 chain ran the new order (4.1 -> 5.56 -> 5 -> 5.57 -> 5.5 ...); the audit asks faith as its own domain (C119-9: 5 faith events, no coverage); Chaos_Cars in the beat dump (202 rows, 10 at C119) and read by the week page.
 - engine.270: Carmen's C119 slice carries INIT-011, -012, -015 as uncovered; Maria's C119 slice not built yet (her C118 slice 12-04).
+- governance.63 (corrected after the first commit): FAITH row NOT proven — Edition_Coverage_Ratings holds 0 faith rows; C118 ratings are EDUCATION/COMMUNITY/SPORTS/GENERAL/CULTURE/SAFETY. The faith seat (Elliot Graye) filed a C118 piece but it was held at the gate (canon-violation), so no FAITH row could be written. Row back to live-observing, read C120.
 
 ## LEG: /city-hall (G-R)
 

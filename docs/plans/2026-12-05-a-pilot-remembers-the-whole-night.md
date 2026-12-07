@@ -137,6 +137,8 @@ Weekday correction: the Timberline-mast night (archive `…11-30T02-30-22`) is *
 
 ## Changelog
 
+
+- 2026-12-07 (engine-sheet) — Closed on the C119 read (`output/production_log_run_cycle_c119_gaps.md` §C119 reads): the first new landed doc read back from the store (cp-POP-00929-c119-UNDOCKED-sun-cgbkoa, 525 chars) carries the whole log in written order, no ids or dates, identical to the offline rebuild (Acceptance 1). Row done-pending-archive.
 - 2026-12-06 (engine-sheet, S815) — agy SHIP-WITH-FIXES folded (F1–F4); the 106-night proof re-run unchanged; agy's failing inputs now read right. Next: the first night paged after this (Sun 12-06 20:30) carries the whole log (Task 5 read).
 - 2026-12-06 (engine-sheet, S815) — Tasks 1–3 built and proven offline on all 106 nights (Task table). Review: agy (no codex lane running).
 - 2026-12-06 (engine-sheet, S815) — Builder rulings: Q1+Q2 "Whole log, long ones trimmed" (the whole night in written order; over ~1,500 chars keeps first and last entries; past nights read whole from the change on; written pages stay as written); Q3 "Battles only, with outcome" (a customs stop said as one; sensor sweeps are not fights). Tasks 1–3 unblocked.

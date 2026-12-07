@@ -53,3 +53,7 @@ Counts: REAL MISS 2, DETECTOR NOISE 22, cannot tell 0.
 3. Missing tab (G-EC24-25): regenerate `schemas/SCHEMA_HEADERS.md` (`node scripts/regenSchemaHeaders.js`; 72 tab sections vs 91 live tabs; `Citizen_Media_Usage` absent) and have `auditHeaderDrift` emit one INFO line "tab X referenced but not in schema" in place of per-field flags (the code already has this at :517-523 but only for single-sheet writers).
 
 Recommended order: (1) and the SCHEMA regen silence 9 flags with no loss of real-miss visibility; (2) silences the rest. Fixing the 2 real ones removes the only true signal in the 24.
+
+## Closed 2026-12-07 (engine-sheet)
+
+C119: the three sighted Cultural_Ledger rows (Dax Monroe, Nia Rook, Desmond Morton) carry Holiday Easter / HolidayPriority major / SportsSeason early-season. Row engine.362 done-pending-archive.

@@ -53,6 +53,8 @@ pointers:
 
 ## Changelog
 
+- 2026-12-06 (engine-sheet, S818) — C119 fired 21:46Z clean; cast of six drawn for C120. Sun 20:30 two-a-night not yet read at close.
+
 - 2026-12-05 (engine-sheet, S815) — First live flight read (20:30, Trevor Henderson, airs c119): cast from the Undocked_Draw tab (3 cast, 3 alt; 1 pilot at cast 3); the brief regenerated on the new marker (BRIEF/6 → /7); sidecar stopReason window, exit 0, shutdownMs 3,246, graceMs 100,000, killedAfterGrace false, handoffSaved true; gate auto-approved, 1 row pushed (7 for c119); 21:47 canary healthy, 1 of 1 landed. Board after it: aired through C118 (leader Kimball-Ostrow), the week beside it (Henderson 3 nights 44.62, Miller 2 30.05, Han 2 39.67); the recount cron silent since 17:42 (cycleCount = airedThrough). World_Config undockedCastN 6, so the C119 draw sets up Sunday's two a night. Left: Sun 12-06 night (Acceptance 2).
 - 2026-12-05 (engine-sheet) — Tasks 1/2/4/5 merged to main 16:56 on the builder's spend unlock: smoke A + B pass, runner --dry-run exit 0 from the branch and from main (cast from the draw tab, 1 pilot at cast 3). Branch suites left unrun (test guard); run 17:29 on the builder's test unlock, all pass.
 - 2026-12-05 (engine-sheet, S813) — Task 3 + readers built and proven offline; agy SHIP-WITH-FIXES, F1/F2/F4 folded, F3 to the builder. Tasks 4–5 handed to two Opus agents in worktrees (builder: "Use opus agents when helpful"). Tasks 1–2 built in the runner, offline proof held on the builder's spend/test unlock.

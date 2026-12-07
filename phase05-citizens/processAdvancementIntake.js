@@ -1084,11 +1084,13 @@ function processAdvancementRowsBody_(ctx, now, cycle, log) {
       if (!(holdBY > 1900)) holdNeeds.push('BirthYear');
       if (!(iNeighborhood >= 0 && String(row[iNeighborhood] || '').trim())) holdNeeds.push('Neighborhood');
       if (!rawRole && !(holdBY > 1900 && simYearOf_(ctx, cycle) - holdBY < 18)) holdNeeds.push('RoleType');
-      // engine.379 (G-EC41): a row that carries no identity at all (no BirthYear, no Neighborhood, no family / household /
-      // owner link) for a name that is not on the ledger but is in Citizen_Archive is a mention of someone who has left the
-      // city — a press mention routed while they were still here (Phase 11), read after their exit. Carmen Mesa: traded
-      // C117, mentioned C117, held three Cycles. It is cleared, not held and not minted. An authored return carries its facts.
+      // engine.379 (G-EC41): a media-usage row (mediaRoomIntake.js writes Notes 'Media usage C<n> …' on its existing-citizen
+      // route) with no BirthYear, no Neighborhood and no family / household / owner link, for a name no longer on the ledger
+      // but in Citizen_Archive, is a mention of someone who has left the city: routed as an existing citizen, read here after
+      // the exit. Carmen Mesa: mentioned C116, routed at the C117 fire, traded-away C117, held C118–C119. It is cleared, not
+      // held and not minted. Any other row (an authored return) keeps the hold.
       if (holdNeeds.length && !(holdBY > 1900) && holdNeeds.indexOf('Neighborhood') >= 0 &&
+          /^Media usage C\d/.test(String(notes).trim()) &&
           !matchPop && !matchName && !householdKey && !ownerBiz) {
         var advGone = advArchivedByName_(advKey);
         if (advGone) {

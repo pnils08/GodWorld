@@ -415,8 +415,8 @@ async function main() {
       if (!(by > 1900)) needs.push('BirthYear');
       if (!String(r.Neighborhood || '').trim()) needs.push('Neighborhood');
       if (!String(r.RoleType || '').trim() && !(by > 1900 && simYear - by < 18)) needs.push('RoleType');
-      // engine.379: no BirthYear, no Neighborhood, no link, and the name is in Citizen_Archive → the door clears the row
-      if (needs.length && !(by > 1900) && needs.includes('Neighborhood') && !carried && goneNames.has(k)) { gone.push(name); continue; }
+      // engine.379: a media-usage row (Notes 'Media usage C…'), no BirthYear, no Neighborhood, no link, name in Citizen_Archive → the door clears it
+      if (needs.length && !(by > 1900) && needs.includes('Neighborhood') && /^Media usage C\d/.test(String(r.Notes || '').trim()) && !carried && goneNames.has(k)) { gone.push(name); continue; }
       if (needs.length) held.push(`${name} — needs ${needs.join(', ')}`); else { mints++; seenNew.add(k); }
     }
     lines.push(`[x] Mint queue: ${queued.length} row(s) — ${mints} new citizen(s) complete, ${updates} for a citizen already on the ledger, ${held.length} the door will hold, ${gone.length} for a citizen who has left the city (cleared, not minted), ${ambiguous.length} ambiguous, ${collided} family/owner row(s) colliding with a citizen (skipped, cleared)`);

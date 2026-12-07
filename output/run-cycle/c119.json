@@ -1,0 +1,113 @@
+{
+  "cycle": 119,
+  "steps": {
+    "1": {
+      "ok": true,
+      "outcome": "fired-before-check",
+      "detail": "C119 already fired — inputs not re-checked; last result before this: fail at 2026-12-06T21:48:07.436Z: pre-flight exit 1 (NOT READY) · As_Player_Data: 57 players written and read back; Oaks: no players in the folder, tab not written; 11 card(s) skipped by the reader",
+      "at": "2026-12-07T01:46:15.579Z"
+    },
+    "2": {
+      "ok": true,
+      "outcome": "pass",
+      "detail": "no CRITICAL",
+      "at": "2026-12-06T21:41:31.289Z"
+    },
+    "3": {
+      "ok": true,
+      "outcome": "pass",
+      "detail": "Neighborhood_Map max Cycle 119; Engine_Errors 10 rows",
+      "at": "2026-12-07T01:46:26.827Z"
+    },
+    "4": {
+      "ok": true,
+      "outcome": "pass",
+      "detail": "13 patterns; review drafted",
+      "at": "2026-12-07T01:46:39.998Z"
+    },
+    "5": {
+      "ok": true,
+      "outcome": "pass",
+      "detail": "ingested wd-summary bS6SaKFbcVzGBrXWAt4pTq, wd-snapshot RqoqWCzdjTcHDr9CUNhe2C",
+      "at": "2026-12-07T01:49:44.288Z"
+    },
+    "6": {
+      "ok": true,
+      "outcome": "pass",
+      "detail": "33 mechanical entries (0 HIGH / 19 MED / 13 LOW)",
+      "at": "2026-12-07T01:51:18.636Z"
+    },
+    "2.5": {
+      "ok": true,
+      "outcome": "pass",
+      "detail": "C118 close CLEAN",
+      "at": "2026-12-06T21:41:39.428Z"
+    },
+    "3.5": {
+      "ok": true,
+      "outcome": "pass",
+      "detail": "Cycle completed, 0 failed phases",
+      "at": "2026-12-07T01:46:29.159Z"
+    },
+    "4.1": {
+      "ok": true,
+      "outcome": "pass",
+      "detail": "engine_review_c119.md",
+      "at": "2026-12-07T01:49:13.287Z"
+    },
+    "5.56": {
+      "ok": true,
+      "outcome": "pass",
+      "detail": "snapshot C119; beats C119, prev C118; roster 630 workers at 97 businesses; after the fire: 1 arrival(s) through intake, 0 birth(s), 0 emerged · next action dated before C119 (city hall behind): INIT-012 C117, INIT-014 C117, INIT-015 C118 · held at the mint door: Carmen Mesa (waiting — needs BirthYear, Neighborhood, RoleType (C119))",
+      "at": "2026-12-07T01:49:35.421Z"
+    },
+    "5.57": {
+      "ok": true,
+      "outcome": "pass",
+      "detail": "built + PASS C119 — publish it",
+      "at": "2026-12-07T01:49:48.175Z"
+    },
+    "5.5": {
+      "ok": true,
+      "outcome": "pass",
+      "detail": "neighborhood_texture_c119.md",
+      "at": "2026-12-07T01:50:13.385Z"
+    },
+    "5.55": {
+      "ok": true,
+      "outcome": "pass",
+      "detail": "4 files at c119",
+      "at": "2026-12-07T01:50:19.365Z"
+    },
+    "5.58": {
+      "ok": true,
+      "outcome": "journal",
+      "detail": "journal written, keys match",
+      "at": "2026-12-07T01:50:45.675Z"
+    },
+    "5.6": {
+      "ok": true,
+      "outcome": "pass",
+      "detail": "9 rows written + verified",
+      "at": "2026-12-07T01:51:09.794Z"
+    },
+    "5.7": {
+      "ok": true,
+      "outcome": "pass",
+      "detail": "initiative_tracker.json regenerated",
+      "at": "2026-12-07T01:51:12.718Z"
+    },
+    "5.8": {
+      "ok": true,
+      "outcome": "pass",
+      "detail": "baseContext.cycle 119",
+      "at": "2026-12-07T01:51:15.690Z"
+    },
+    "5.85": {
+      "ok": true,
+      "outcome": "pass",
+      "detail": "canon current",
+      "at": "2026-12-07T01:51:18.023Z"
+    }
+  }
+}

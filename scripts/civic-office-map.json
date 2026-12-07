@@ -617,6 +617,30 @@
       "dataDomain": "schools",
       "answersOnly": true,
       "model": "deepseek/deepseek-v4.1-flash-1017"
+    },
+    {
+      "officeId": "CLERK-01",
+      "title": "City Clerk",
+      "holder": "Odessa Arceneaux",
+      "popid": "POP-01253",
+      "district": "citywide",
+      "faction": "STAFF",
+      "agentDir": null,
+      "dataDomain": "civic-record",
+      "answersOnly": true,
+      "model": "deepseek/deepseek-v4.1-flash-1017"
+    },
+    {
+      "officeId": "CULTURE-DIR",
+      "title": "Director of Cultural Affairs",
+      "holder": "Kiran Tavakoli",
+      "popid": "POP-01254",
+      "district": "citywide",
+      "faction": "STAFF",
+      "agentDir": null,
+      "dataDomain": "culture",
+      "answersOnly": true,
+      "model": "deepseek/deepseek-v4.1-flash-1017"
     }
   ],
   "projects": [

@@ -76,6 +76,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | engine.214 | Shut spots skipped LIVE stage 102. C119: no forced closure. Organic: the first spot shut by chaos | live-observing | engine-sheet | [[../plans/2026-10-10-engine-214-mood-per-hood]] · `output/production_log_run_cycle_c119_gaps.md` §C119 reads |
 | governance.63 | Run-cycle serves the crons: C119 new order and Chaos_Cars read clean; FAITH row not yet (the faith seat's C118 piece held at the gate). Read C120 Sun 2026-12-13 | live-observing | engine-sheet | [[../plans/2026-11-29-run-cycle-serves-the-crons]] · `output/production_log_run_cycle_c119_gaps.md` §C119 reads |
 | engine.370 | More places: owner pay summed over every business LIVE stage 103 @238 (G-EC42). Read C120 Sun 2026-12-13: Shaw about $1.04M, one line naming both stores | live-observing | engine-sheet | — · `output/production_log_run_cycle_c119_gaps.md` §C119 reads |
+| pipeline.111 | Reporters wake as themselves: 23 of 28 LIVE. Clerk + Culture director wired 12-07. Read: their first ask (or a test ask at the spend unlock) | live-observing | engine-sheet | [[../plans/2026-11-21-reporters-wake-as-themselves]] |
 ## 3. Now — being worked, one per terminal (in-progress)
 
 | # | Item | State | Terminal | Pointer |
@@ -99,7 +100,6 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | # | Item | State | Terminal | Pointer |
 |---|------|-------|----------|---------|
 | engine.372 | Sports lines say a result only when it happened: C119 0 A's result lines in the off-season | done-pending-archive | engine-sheet | output/production_log_run_cycle_c118_gaps.md G-EC82 · `output/production_log_run_cycle_c119_gaps.md` §C119 reads |
-| pipeline.111 | Reporters wake as themselves: 23 of 28 LIVE. C119 read FAILED: Clerk and Culture director minted but their workers are off (no office map entry). Tasks 25–26 | ready | engine-sheet | [[../plans/2026-11-21-reporters-wake-as-themselves]] · `output/production_log_run_cycle_c119_gaps.md` §C119 reads |
 | engine.347 | Saved words reach the dials: C119 applied Varek's C118 rows and 226 of 229 | done-pending-archive | engine-sheet | [[../plans/2026-11-16-every-saved-word-reaches-the-dials]] · `output/production_log_run_cycle_c119_gaps.md` §C119 reads |
 | engine.289 | Evening culture and nightlife land on their hood: C119 carry read, four hood bars reached | done-pending-archive | engine-sheet | [[../plans/2026-11-16-evening-reaches-the-hoods]] · `output/production_log_run_cycle_c119_gaps.md` §C119 reads |
 | engine.338 | Former player next chapter: Varek and Ramos woke to their question 11-23, words only, nothing filed | done-pending-archive | engine-sheet | [[../plans/2026-11-07-former-player-next-chapter]] · `output/production_log_run_cycle_c119_gaps.md` §C119 reads |

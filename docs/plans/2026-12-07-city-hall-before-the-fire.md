@@ -56,6 +56,8 @@ Must be live before the C120 fire (Sun 2026-12-13), or the tick launches the aft
 - 2026-12-07 — City hall runs before the fire. The run-cycle hold and the removal of the after-fire start were proposed to him in that session, answered 2026-12-07 "Idk I’m lost" — settled as engineering calls (§Engineering calls).
 - 2026-12-07 — Contamination: "No keeping contamination is an awful idea"; "No copy no replication"; scope "back to c103" — the count comes first, the delete ruling after.
 
+- 2026-12-07 — "To me it's / Propose / Vote / Pass/fail / I don't pay any attention to city hall"; "you built an over complicated system that has not ran with my sim yet". Nothing more is built on city hall.
+
 ## Engineering calls (builder 2026-12-07 on Q1–Q4: "Idk I’m lost" ×3; on the floor: "Idk city hall been garbage the whole time, it’s a separate sim that has nothing to do with my world")
 
 Per CLAUDE.md ("Technical decisions Mike can't evaluate are figured out and shown as results"):

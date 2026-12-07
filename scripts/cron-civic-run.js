@@ -5005,9 +5005,21 @@ function hallBeforeFireStatus(K, opts) {
       ? { done: true, outcome: 'old-order', detail: 'hall c' + K + ' ran after the C' + K + ' fire (before civic.52) and wrote the tracker' }
       : { done: true, outcome: 'old-order', detail: 'hall c' + K + ' (before civic.52) did not write the tracker — no hall is started now' };
   }
+  const state = refreshWeekState(loadWeekState(K, root), root);
+  // The hold has one deadline: the verdict cutoff plus an hour from the hall's first start. Past it the fire goes —
+  // written means done (with what is still open), unwritten means the week has no hall. A late write cannot land
+  // after the fire: applyTrackerUpdates refuses once the sheet has moved.
+  const clock0 = cutoffClock(state);
+  const deadline = state.chainStartedAt ? new Date(state.chainStartedAt).getTime() + clock0.ms + 60 * 60 * 1000 : null;
+  const overdue = deadline !== null && ((opts && opts.now) || Date.now()) > deadline;
+  const dir0 = readJson(path.join(civicDir, 'directive_c' + K + '.json'));
+  if (overdue && !(close && close.applied === true && !(dir0 && dir0.commit === 'partial'))) {
+    return close && close.applied === true
+      ? { done: true, outcome: 'hall-done-late', detail: 'hall c' + K + ' wrote the tracker; its directive was not finished by ' + new Date(deadline).toISOString() + ' — the fire goes' }
+      : { done: true, outcome: 'no-hall', detail: 'hall c' + K + ' did not write the tracker by ' + new Date(deadline).toISOString() + ' (started ' + state.chainStartedAt + ') — the week has no hall; the fire goes' };
+  }
   const lock = chainLockHeld(K, root);
   if (lock) return { done: false, outcome: 'running', detail: 'hall c' + K + ' is running (pid ' + lock.pid + ', since ' + lock.startedAt + ') — re-run this step in a few minutes' };
-  const state = refreshWeekState(loadWeekState(K, root), root);
   if (close && close.applied === true) {
     const dir = readJson(path.join(civicDir, 'directive_c' + K + '.json'));
     if (dir && dir.commit === 'partial') return { done: false, outcome: 'directive-partial', detail: 'hall c' + K + ' wrote the tracker; its directive commit is partial — the hourly tick (:17) finishes it, then re-run this step' };

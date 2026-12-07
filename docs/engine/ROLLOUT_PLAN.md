@@ -70,6 +70,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | engine.270 | Uncovered storyline reaches its beat: C119 Carmen's slice carries INIT-011/012/015. Read Fri 2026-12-11: Maria's slice; Sat 2026-12-12: picked or passed | live-observing | engine-sheet | [[../plans/2026-12-05-uncovered-storyline-reaches-its-beat]] · `output/production_log_run_cycle_c119_gaps.md` §C119 reads |
 | governance.59 | Organic: the first blocked codex call. Run-cycle step gate: trust recorded, N2 late check built 12-05 (fired-before-check) | live-observing | engine-sheet | [[../plans/2026-11-09-run-cycle-step-gate]] |
 | engine.309 | Organic: off-heritage ownership waits on engine.311 (entry by opportunity) and the money-game door numbers (engine.295) | blocked | engine-sheet | [[../plans/2026-10-10-engine-214-mood-per-hood]] step 8 |
+| infrastructure.10 | Supermemory v5 migration: stopped, builder 12-07 "Touching supermemory is a huge mistake". No code changed; reads only. Restart on his word | blocked | engine-sheet | [[../plans/2026-10-06-supermemory-v5-migration]] |
 | engine.290 | BART crew lines + staffing switch armed. C119: crew drew 5 lines, none from the crew set; no "no crew" line. Read C120 Sun 2026-12-13: a crew line lands | live-observing | engine-sheet | [[../plans/2026-10-15-engine-290-transit-rides-the-sim]]; `output/engine_review_c113.md` §C113 re-reads · `output/production_log_run_cycle_c119_gaps.md` §C119 reads |
 | engine.322 | Stage move clears the stale next action LIVE stage 102. C119: INIT-009 did not move. Organic: its next stage move | live-observing | engine-sheet | [[../plans/2026-10-28-code-review-dirty-tree-findings]] T8 · `output/production_log_run_cycle_c119_gaps.md` §C119 reads |
 | engine.214 | Shut spots skipped LIVE stage 102. C119: no forced closure. Organic: the first spot shut by chaos | live-observing | engine-sheet | [[../plans/2026-10-10-engine-214-mood-per-hood]] · `output/production_log_run_cycle_c119_gaps.md` §C119 reads |
@@ -80,7 +81,6 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 
 | # | Item | State | Terminal | Pointer |
 |---|------|-------|----------|---------|
-| infrastructure.10 | Supermemory v5 migration: review folded, Task 1 probe done. Next: Task 2, the search wrapper (self-test needs the test unlock). Cutoff ~2027-01-06 | in-progress | engine-sheet | [[../plans/2026-10-06-supermemory-v5-migration]] |
 | pipeline.128 | Mags looks things up before she writes the Pulse: built, dial 6, live C118 Sat 16:00. Proof run at the spend unlock | in-progress | research-build | [[../plans/2026-12-05-mags-pulse-lookups]] |
 | civic.51 | Organic: floor switch ON 12-07; city hall crons stay off (builder on restoring them: "Who cares"), so nothing votes until they run | in-progress | engine-sheet | [[../plans/2026-11-27-initiatives-propose-vote-pass-fail]] |
 | pipeline.100 | Mags memory: talk and reflections done; store is her brain (11-09). Left: Pulse narrator as herself (Task 3), Rule 3 read first | in-progress | engine-sheet | [[../plans/2026-11-03-mags-memory-one-home]] |

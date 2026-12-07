@@ -66,7 +66,10 @@ Per CLAUDE.md ("Technical decisions Mike can't evaluate are figured out and show
 
 | Review | Lane | Pointer | Result |
 |---|---|---|---|
+| Plan | agy | `output/antigravity/2026-12-07-review-civic52-plan.md` (brief `docs/for-claude-review/2026-12-07-es-brief-agy-civic52-plan.md`) | HOLD, 6 HIGH + 2 MEDIUM (tick can apply cK after fire K+1 before Step 5; maraPromises rejects week-K citations; verifyOfficeRecord + desk W2/W3 missed; carry vs applyTrackerUpdates moveCycle and the floor; 72 h guard vs the run-cycle gate; gate misclassifies a post-apply directive failure; cityFeedWriter; post-midnight cascade rows as working-day credit). **Not yet verified against the code, not folded** — builder 2026-12-07 stopped the job here. |
 
 ## Changelog
+
+- 2026-12-07 (engine-sheet, S819) — agy HOLD filed unverified. Builder stepped away ("Do what you want you already lost my interest in this all"); build not started, nothing live changed.
 
 - 2026-12-07 (engine-sheet, S819) — Plan drafted from the code map: the hall keeps its K label and its stamps; it moves to the end of week K. No engine change.

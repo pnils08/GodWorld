@@ -248,3 +248,8 @@
 
 ### G-EC41 [judgment] Carmen Mesa held at the mint door since C117 — MED
 - Two Advancement_Intake1 rows (media usage C117, C116 sports piece) waiting on BirthYear / Neighborhood / RoleType for 3 cycles. Nothing fills a media-usage row's identity facts; under f3de557aa her rows fail C120 pre-flight. Identity facts need the builder's word.
+- 2026-12-07 engine-sheet → engine.379: Carmen Mesa is POP-00081 in Citizen_Archive (traded-away, ExitCycle 117); the C117 mention routed while she was on the ledger (Phase 11), read at C118 after her exit. Fix: the door clears a no-identity, unlinked row whose name is archived and not on the ledger; pre-flight mirrors it. Live replay 2026-12-07: 81 queue rows, 2 cleared (both Mesa), 0 held. No identity fact written.
+
+## LEG: /city-hall (G-R)
+
+- G-R (AUTO): sanity-read FAIL-SCOPED — INIT-009, INIT-012 excluded from the write, rest applied — see output/cron-civic/gate_c119.json

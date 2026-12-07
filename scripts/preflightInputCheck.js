@@ -360,7 +360,8 @@ async function main() {
   const ledgerQ = advQ.__error ? null : queueEmpty ? [] : await loadSheet('Simulation_Ledger');
   const mapQ = advQ.__error ? null : queueEmpty ? [] : await loadSheet('Neighborhood_Map');
   const bizQ = advQ.__error ? null : queueEmpty ? [] : await loadSheet('Business_Ledger');
-  const qErr = [['Advancement_Intake1', advQ], ['Simulation_Ledger', ledgerQ], ['Neighborhood_Map', mapQ], ['Business_Ledger', bizQ]].find(x => x[1] && x[1].__error);
+  const archQ = advQ.__error ? null : queueEmpty ? [] : await loadSheet('Citizen_Archive');
+  const qErr = [['Advancement_Intake1', advQ], ['Simulation_Ledger', ledgerQ], ['Neighborhood_Map', mapQ], ['Business_Ledger', bizQ], ['Citizen_Archive', archQ]].find(x => x[1] && x[1].__error);
   if (qErr) {
     lines.push(`[!] Mint queue: READ FAILED — ${qErr[0]}: ${qErr[1].__error}`);
     readFailed.push(qErr[0]);
@@ -377,9 +378,11 @@ async function main() {
     const norm = (x) => String(x || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9\s]/g, '').replace(/\s+/g, ' ').trim();
     const nameCount = new Map();
     for (const r of ledgerQ) { const k = norm(r.First) + ' ' + norm(r.Last); nameCount.set(k, (nameCount.get(k) || 0) + 1); }
+    // engine.379: names in Citizen_Archive (advArchivedByName_, processAdvancementIntake.js) — citizens who have left the city
+    const goneNames = new Set(archQ.map(r => norm(r.First) + ' ' + norm(r.Last)).filter(k => k.trim()));
     const simYear = 2040 + (Math.ceil(target / 52) - 1); // simYearFromCycle_ (phase01-config/advanceSimulationCalendar.js:331)
     const queued = advQ.filter(r => String(r.First || '').trim() || String(r.Last || '').trim());
-    const held = [], ambiguous = [], buildNotes = []; let mints = 0, updates = 0;
+    const held = [], ambiguous = [], buildNotes = [], gone = []; let mints = 0, updates = 0;
     const seenNew = new Set();
     for (const r of queued) {
       const name = `${String(r.First || '').trim()} ${String(r.Last || '').trim()}`.trim();
@@ -412,9 +415,11 @@ async function main() {
       if (!(by > 1900)) needs.push('BirthYear');
       if (!String(r.Neighborhood || '').trim()) needs.push('Neighborhood');
       if (!String(r.RoleType || '').trim() && !(by > 1900 && simYear - by < 18)) needs.push('RoleType');
+      // engine.379: no BirthYear, no Neighborhood, no link, and the name is in Citizen_Archive → the door clears the row
+      if (needs.length && !(by > 1900) && needs.includes('Neighborhood') && !carried && goneNames.has(k)) { gone.push(name); continue; }
       if (needs.length) held.push(`${name} — needs ${needs.join(', ')}`); else { mints++; seenNew.add(k); }
     }
-    lines.push(`[x] Mint queue: ${queued.length} row(s) — ${mints} new citizen(s) complete, ${updates} for a citizen already on the ledger, ${held.length} the door will hold, ${ambiguous.length} ambiguous, ${collided} family/owner row(s) colliding with a citizen (skipped, cleared)`);
+    lines.push(`[x] Mint queue: ${queued.length} row(s) — ${mints} new citizen(s) complete, ${updates} for a citizen already on the ledger, ${held.length} the door will hold, ${gone.length} for a citizen who has left the city (cleared, not minted), ${ambiguous.length} ambiguous, ${collided} family/owner row(s) colliding with a citizen (skipped, cleared)`);
     if (refusals.length) {
       lines.push(`[ ] Mint queue: ${refusals.length} cell(s) the door refuses the WHOLE queue for — no row minted, updated or cleared (NOT READY; fix the cell):`);
       for (const x of refusals) lines.push(`      - ${x}`);

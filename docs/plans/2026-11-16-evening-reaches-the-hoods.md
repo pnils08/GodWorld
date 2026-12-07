@@ -72,6 +72,7 @@ pointers:
 
 ## Changelog
 
+- 2026-12-07 (engine-sheet) — Closed on the C119 read (`output/production_log_run_cycle_c119_gaps.md` §C119 reads): engine.289 — C118 evening read at the C119 fire; four hood bars reached. Row done-pending-archive.
 - 2026-11-16 (research-build) — Plan written; Tasks 1–3 built and unit-proven (11/11; illnessEnvelope 34, activityObservationsCarry 61, perHoodDynamics 92 unchanged). Sandbox blocked on the version cap.
 - 2026-11-16 (research-build) — Task 6: the bars' reach is logged per fire (Acceptance 2 reads it). STUB_MAP regenerated. Bench order once the versions are cleared: stage 48 first (live, unbenched), this job on top.
 - 2026-11-16 (research-build) — Versions cleared by the builder. Bench @201 stage 49: C117 192 s, C118 174 s, PASS, 0 errors; hooded seeds as designed; to C119 Uptown CULTURE 8, KONO 4, Lake Merritt 4. PROD stage 49 @184. First live read C117 Sun 2026-11-22.

@@ -291,6 +291,16 @@
 - governance.63 PASS: C119 chain ran the new order (4.1 -> 5.56 -> 5 -> 5.57 -> 5.5 ...); the audit asks faith as its own domain (C119-9: 5 faith events, no coverage); Chaos_Cars in the beat dump (202 rows, 10 at C119) and read by the week page.
 - engine.270: Carmen's C119 slice carries INIT-011, -012, -015 as uncovered; Maria's C119 slice not built yet (her C118 slice 12-04).
 - governance.63 (corrected after the first commit): FAITH row NOT proven — Edition_Coverage_Ratings holds 0 faith rows; C118 ratings are EDUCATION/COMMUNITY/SPORTS/GENERAL/CULTURE/SAFETY. The faith seat (Elliot Graye) filed a C118 piece but it was held at the gate (canon-violation), so no FAITH row could be written. Row back to live-observing, read C120.
+- engine.338 PASS: Varek POP-00789 and Ramos POP-00041 woke to their C117 question on 2026-11-23 (owed spent milestone:question:<pop>:c117); words only, nothing filed (citizen-wake.log).
+- engine.289 PASS: loadPreviousEvening_ read C118's evening; evening bars reached Rockridge CULTURE 4.80, KONO CULTURE 3.22, Uptown CULTURE 12.46, Uptown NIGHTLIFE 5.60; C119 evening saved for C120.
+- engine.349 open: the same four still sit at base sociability 100 (POP-00170, -00198, -00210, -00231), streak still up on POP-00170. The bench's ten Cycles ended with one. Re-read C120.
+- engine.347 PASS: Varek's four C118 rows (journal, two work, PRESS) Applied yes at the C119 fire; 226 of 229 C118 rows applied, the 3 left were written after the fire (two CONVO, one nightly).
+- engine.351: the hold still logs twice in one fire — Carmen Mesa's two queue rows (mentioned, quoted), one identical line each. Open with G-EC41.
+- engine.339 not exercised: 0 births; the fire's one family grab was a spouse (POP-00244 Green → Devonia Nguyen), refused on distance.
+- pipeline.111 FAIL: City Clerk Odessa Arceneaux POP-01253 and Director of Cultural Affairs Kiran Tavakoli POP-01254 minted at C118 (CIVIC) but their workers are not on — no entry in scripts/civic-office-map.json (only SUPT-SCHOOLS is answersOnly), no Civic_Office_Ledger row. Plan Tasks 25–26 owed.
+- engine.372 PASS: 0 A's result lines at C119 (A's off-season, 0 games).
+- engine.373: lines land on the citizens' cells — Casino-Bet 14 = placed 14, Casino-Void 53 = voided 53, Win/Loss 11 = settled 11. They are cell lines only, not LifeHistory_Log rows (as built). Acceptance 4 (no interview denies a bet) is read on this week's interviews. C120: first Oaks and points settles.
+- pipeline.125 back-score reconciled: 12-04 dry run (K=121) 35 nights; today 38 = the same 35 with identical values + Henderson's 12-05 night (10.14 → 0) + Rivera and Diop's 12-06 nights (already on game points, no tab cell). 36 PointsDelta + 35 PointsShare. Five nights drop to 0 (Miller, Taz, Okafor, Soo Loo, Henderson). Apply refused at the permission check.
 
 ## LEG: /city-hall (G-R)
 

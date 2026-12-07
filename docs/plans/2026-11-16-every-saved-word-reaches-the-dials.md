@@ -876,6 +876,7 @@ agy, `output/antigravity/2026-11-16-review-dials-plan.md` (HOLD on the first cut
 
 ## Changelog
 
+- 2026-12-07 (engine-sheet) — Closed on the C119 read (`output/production_log_run_cycle_c119_gaps.md` §C119 reads): engine.347 — Varek C118 rows applied at the C119 fire (226 of 229 C118 rows; 3 written after it). Row done-pending-archive.
 - 2026-11-16 (research-build) — Row filed on the builder's word; the read above is what the deep dive starts from.
 - 2026-11-16 (research-build) — Deep-dive read added (state, movement, eight causes, 52-week projection, upkeep); agy adversarial review requested.
 - 2026-11-16 (research-build) — agy review folded: 13 findings checked, 12 taken, 1 recorded as its claim; row in-progress.

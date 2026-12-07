@@ -1,9 +1,9 @@
 ---
 title: Supermemory API v5 Migration
 created: 2026-10-06
-updated: 2026-10-07
+updated: 2026-12-07
 type: plan
-tags: [infrastructure, supermemory, ready]
+tags: [infrastructure, supermemory, active]
 sources:
   - docs/engine/ROLLOUT_PLAN.md infrastructure.10
   - https://supermemory.ai/docs/migration/api-v5 (vendor guide; fetched 2026-10-06)
@@ -87,6 +87,20 @@ Three queries against `world-data` and `sl-godworld`, v3 `/search` vs v5 `/ns/{n
 5. SKILL.md curl blocks, contract tests, `godworld-mcp.py`, `session-eval.js`.
 6. Delete `scripts/migrateSupermemory.js` (one-off, references ignored `containerTag` filter behaviour that v5 removes) — builder's word first per rails.
 
+## Tasks (2026-12-07; supersedes §Cut order, built from the 12-06 recount)
+
+Rules for every cut: built on a branch, merged outside 13:15 / 18:15 / 18:50 / 20:30–21:50 weekdays and Sat 16:00–17:30 (the crons run node straight from the tree); one cut live at a time; rollback = revert that cut's commit; each cut's acceptance is an unattended run's log line, not a hand demo. No namespace is read that the code does not read today (Rule 3: no reader gains the old `mara` or `mags` container, `sl-*`, or any builder namespace).
+
+| # | Task | Owner | Status |
+|---|------|-------|--------|
+| 1 | **Probe v5, read-only** (no write, no delete): one `/ns/{ns}/search` each in `chunks` and `hybrid` on `bay-tribune`, `wd-business`, `citizen-pages`, `cp-POP-00005`; `/ns/{ns}/list/documents` page 1; one `GET /ns/{ns}/document/{id}`; `/ns/mags/profile`. Record every response's shape (does a chunk hit carry `documentId`, `title`, `metadata`, a score; one result per chunk or per document; does `threshold` 0.6 return what v3 returns for the same three queries as §Search quality). Output `output/engine-sheet/2026-12-07-i10/probe.md`. The October field map is a claim until this lands | es | not started |
+| 2 | **Cut 1 — the search wrapper** (`lib/supermemory.js` only; 15 callers unchanged). `search()` calls `/ns/{ns}/search`, `searchMode` pinned (`chunks` for the v3 lineage, `hybrid` where the caller asks for it today), `threshold` pinned to today's 0.6, rerank and query rewrite off. An array of tags = one call per namespace, merged by score, cut to `limit`. An adapter returns today's v3 shape (`documentId`, `title`, `metadata`, `chunks[].{content, isRelevant:true}`; hybrid hits keep `memory`), so the 7 files that read `isRelevant` need no edit. Still fail-soft (callers depend on `[]`), but every non-2xx, bad JSON, timeout or missing key writes one stderr line naming the namespace and status, so a broken call no longer reads as "nothing found". Same cut: the dry-run guard's network allowlist (`netOk` in the guard's `nowrite` module) allows the v5 **read** POSTs (`/ns/<ns>/search`, `/ns/<ns>/list/documents|memories`, `/ns/<ns>/profile`) beside the v3 ones — without it every dry run's search is refused (`scanCitizenPages`' v5 search already is). Verified: the three §Search-quality queries, v3 vs cut 1, same documents; the guard's self-test; then an unattended 18:15 write wake's canon_recall line and one Discord reply | es | not started |
+| 3 | **One document helper** in `lib/supermemory.js`: `addDoc(ns, {id, content, metadata})`, `getDoc`, `listDocs` (paged), `deleteDocs`, `profile`; same status line, the 401/429 retry the card builders carry today. Nothing moves onto it in this task; offline test with a stubbed transport | es | not started |
+| 4 | **Cut 2 — the stores the wakes read**: `lib/citizenPage.js`, `lib/wakePerception.js`, `scripts/maraMemory.js`, `lib/personaProvider.js`, the bot's profile call; then `pm2 restart mags-bot` and the dashboard. Design point closed by Task 1's probe, not a builder call: a citizen page is written today under the parent `citizen-pages` and `cp-<POPID>`; v5 holds one namespace per document, and `scanCitizenPages --query` (newsroom, Rhea gate, lore, Lives, Pulse) searches the parent. The cut writes where every current reader still finds the page (parent + metadata `popid` filter for the one-citizen reads if the probe shows the filter works; otherwise both, as two ids) | es | not started |
+| 5 | **Cut 3 — cron writers**: `cron-saturday-run.js` + `ingestEdition.js` (shared add/delete), `sweepCanonIngest.js`, `cron-work-wake.js`, `scanCitizenPages.js` list/get. Before a Saturday 16:00; the weekday 18:50 daily step is the first unattended read | es | not started |
+| 6 | **Cut 4 — card builders + the Sunday chain**: the six builders (4 live through pm2 `wd-cards-daemon`) and `runCycle.js` step 5 write one namespace per document (the domain one: `wd-business`, `wd-summary`, …); `id` replaces `customId` | es | not started |
+| 7 | **Cut 5 — the rest**: `post-write-check.sh` matches `namespace`; the two wiki ingests' `/v4/memories` adds; rhea-morgan `--tag` prose → `--namespace`; post-publish / save-to-bay-tribune curl blocks; contract tests; hand-run scripts (table 2b). Dead files (2c) left until the builder's word | es | not started |
+
 ## Acceptance
 
 - Every live surface above makes at least one successful v5 call in an unattended run (cron log line or bot reply), not a hand demo.
@@ -104,3 +118,7 @@ Full table, diff and order: `output/engine-sheet/2026-12-06-i10-caller-recount/f
 - v5 search defaults differ (threshold 0.6 → 0.3, rerank off); `/v4/memories` add (the two wiki ingests) has no row in the vendor map.
 - Builder's call before the namespace cut: `scanCitizenPages --query` searches the parent `citizen-pages` namespace; per-citizen-only writes would stop new pages reaching it.
 - Each cut needs a visible status check (the wrapper returns empty on any error) and restarts of mags-bot and the dashboard; avoid Sat 16:00 and weekday 18:50.
+
+## Changelog
+
+- 2026-12-07 (engine-sheet) — Opened (builder 12-05 "Start Monday"): §Tasks 1–7 from the recount replace §Cut order; the citizen-pages parent question is an engineering call inside Task 4. agy plan review next.

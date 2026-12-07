@@ -34,7 +34,6 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | engine.208 | Fandom: Oaks weight 0.42/0.44/0.43 at C114–C116, fan lines 4/4/0. Fan-line volume is engine.331's call. Next read C120 | live-observing | engine-sheet | [[../research/2026-10-02-engine-208-fandom-dial-read-before]] §Changelog 2026-10-08; `output/engine_review_c113.md` §C113 re-reads · `output/production_log_run_cycle_c116_gaps.md` §C114–C116 watch re-reads |
 | engine.271 | C120: first property-tax day. Fines, court and tickets proven at C110 | live-observing | engine-sheet | [[../plans/2026-09-21-care-and-justice-system]] §engine.271 read-before and design |
 | engine.272 | ~C139: first citizen worn down far enough to reach the conduct-crime gate. Wear proven at C110 (35 of 35) | live-observing | engine-sheet | [[../plans/2026-09-21-care-and-justice-system]] §engine.272 cut |
-| infrastructure.10 | Supermemory v5 migration: starts Mon 2026-12-07 (builder 12-05), recount the callers first. Vendor cutoff ~2027-01-06; v3/v4 answer, marked deprecated | blocked | engine-sheet | [[../plans/2026-10-06-supermemory-v5-migration]] |
 | engine.273 | Holidays LIVE; first Second Dawn C131. Open Court Week LIVE PROD `ae9278aa` (position 6, citywide, First Friday week; first live C162; unit-proven). Meaning sentences approved as working lines (desk carrier = pipeline.86); running-on-its-own week held until it happens | live-observing | engine-sheet | [[../plans/2026-09-29-sim-holiday-calendar]] §Builder's words (2026-10-07) |
 | engine.11 | Organic: the first real Tier-1 chaos-car hit runs the civic cascade on live (T5.3). Synthetic shape proven | live-observing | engine-sheet | [[../plans/2026-05-07-chaos-cars-engine]] |
 | engine.108 | Organic: the first generic citizen reaching EmergenceCount 3 gets promoted (max is 2) | live-observing | engine-sheet | [[../plans/2026-08-16-new-life-intake]] §2-3.1 |
@@ -81,6 +80,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 
 | # | Item | State | Terminal | Pointer |
 |---|------|-------|----------|---------|
+| infrastructure.10 | Supermemory v5 migration: Tasks 1–7 planned 12-07 from the recount; agy plan review, then Task 1 probe. Vendor cutoff ~2027-01-06 | in-progress | engine-sheet | [[../plans/2026-10-06-supermemory-v5-migration]] |
 | pipeline.128 | Mags looks things up before she writes the Pulse: built, dial 6, live C118 Sat 16:00. Proof run at the spend unlock | in-progress | research-build | [[../plans/2026-12-05-mags-pulse-lookups]] |
 | civic.51 | Organic: floor switch ON 12-07; city hall crons stay off (builder on restoring them: "Who cares"), so nothing votes until they run | in-progress | engine-sheet | [[../plans/2026-11-27-initiatives-propose-vote-pass-fail]] |
 | pipeline.100 | Mags memory: talk and reflections done; store is her brain (11-09). Left: Pulse narrator as herself (Task 3), Rule 3 read first | in-progress | engine-sheet | [[../plans/2026-11-03-mags-memory-one-home]] |

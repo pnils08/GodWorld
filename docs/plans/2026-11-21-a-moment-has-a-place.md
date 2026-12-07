@@ -283,6 +283,7 @@ Builder (verbatim, 2026-11-26): "Let's build it and see how it looks" · "We are
 - **ON since 2026-11-26.** Builder (verbatim), on "turn the ask on as built, or change the trigger?" and "does a place you own or work at count as your spot?": "1. Turn it on 2. If that's what they choose , having some more choices may help". The live `Spot_Picks` tab exists (header only, read back); `logs/citizen-spot-ask-state.json` is `{}`; `prepare` returns the hood's list for a live citizen. A workplace is a pick like any other. More places to choose from is a new job on his word (West Oakland: 130 tracked people, 2 spots).
 
 ## Changelog
+- 2026-12-07 (engine-sheet) — Closed: the 3 reserved asks ran (Cycle 118), 2 picks appended to Spot_Picks and read back, 1 picked none; 0 owed since the fire = no wake named a spot yet.
 
 - 2026-12-04 (engine-sheet) — Builder: "Amend to Spot_Picks" — Acceptance 3 is the citizen's own pick on `Spot_Picks`; the dump cut (Task 5) dropped. Left on the row: read the 3 owed asks at C119.
 - 2026-12-04 (engine-sheet) — The spot ask's reserved wake LIVE (3 a Cycle; agy SHIP-WITH-FIXES folded: key case, no re-draw loop, id per places named). Read: the three owed asked within C119.

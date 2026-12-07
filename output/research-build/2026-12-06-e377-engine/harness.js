@@ -109,11 +109,11 @@ for (const [label, sb] of [['BEFORE', BEFORE], ['AFTER', AFTER]]) {
 }
 {
   const det = runOne(AFTER, Object.assign({}, base, { Status: 'detained' }));
-  ok('detained citizen: life line written, Status stays "detained" (judicial restore owns it)', col(det.row, 'Status') === 'detained' && /\[Retirement\]/.test(col(det.row, 'LifeHistory')));
+  ok('detained citizen (agy fold 2026-12-07): no retirement rolls — no line, Status stays "detained"', col(det.row, 'Status') === 'detained' && !/\[Retirement\]/.test(col(det.row, 'LifeHistory')));
 }
 {
   const already = runOne(AFTER, Object.assign({}, base, { Status: 'Retired' }));
-  ok('already Retired with no line (32 live rows): line written, Status stays "Retired"', col(already.row, 'Status') === 'Retired' && /\[Retirement\]/.test(col(already.row, 'LifeHistory')));
+  ok('already Retired with no line (agy fold 2026-12-07; 23 eligible live): no second retirement — no line, Status stays "Retired"', col(already.row, 'Status') === 'Retired' && !/\[Retirement\]/.test(col(already.row, 'LifeHistory')));
 }
 {
   // the retired row through the Phase-5 readers that run after Phase5-Generational

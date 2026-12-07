@@ -672,6 +672,9 @@ function runJudicialLifecycle_(ctx) {
                  !judicialHealthStatus_(lower) && lower !== 'detained' &&
                  lower !== 'traded' && lower !== 'inactive' && lower !== 'pending' &&
                  String(row[iClock] || '').trim().toUpperCase() !== 'GAME') {
+        // engine.377 agy fold: the arrest receipt was cut in Phase 4, before Phase5-Generational could retire
+        // this citizen; release must hand back Retired, not the Active the receipt recorded.
+        if (lower === 'retired') c.PriorStatus = 'Retired';
         judicialSetStatus_(ctx, row, 'detained', cycle, iStatus, iStart);
       }
     }

@@ -639,7 +639,10 @@ function runGenerationalEngine_(ctx) {
     //   }
     // }
 
-    if (counts.retirements < limits.retirements && birthYear && civFlag.charAt(0) !== "y") {
+    // engine.377 agy fold (2026-12-07): only an Active citizen retires. A Retired row with no [Retirement]
+    // line (23 eligible on the C118 snapshot) rolled again, burned the one-a-Cycle slot and could open a
+    // power-vacuum arc; a detained one got the line without the status and custody release put Active back.
+    if (status === "active" && counts.retirements < limits.retirements && birthYear && civFlag.charAt(0) !== "y") {
       var retireResult = checkRetirement_(ctx, popId, age, lifeHistory, tier, calendarContext);
       if (retireResult) {
         // engine.377 (builder 2026-12-05: "if they retire their events should fire as a retired citizen"):

@@ -1,0 +1,91 @@
+diff --git a/docs/SIMULATION_LEDGER.md b/docs/SIMULATION_LEDGER.md
+index 5a175a45c..036c5ade4 100644
+--- a/docs/SIMULATION_LEDGER.md
++++ b/docs/SIMULATION_LEDGER.md
+@@ -201,7 +201,7 @@ Every column is a data point in someone's life. This maps who writes each column
+ | Col | # | Header | Valid Values | Writers | Readers | S321 Verdict |
+ |-----|---|--------|-------------|---------|---------|--------------|
+ | K | 11 | RoleType | Text. ENGINE: "Carpenter". GAME: "Shortstop, Oakland A's" | runCareerEngine (transitions), integration scripts | buildDeskPackets, civic engines, economicLookup, linkCitizensToEmployers | **CAUSAL** — `generateGameModeMicroEvents.js:364` pitcher-role event routing; media-role routing |
+-| L | 12 | Status | `Active` (canonical case — engine.283: the health-discharge and judicial-release writers write `Active`; exact-match readers `runCareerEngine`, `undockedEligible_` skip a lowercase cell) / Retired / health states lowercase (hospitalized, critical, recovering, injured, serious-condition) / detained / deceased | runCareerEngine, generationalEventsEngine (health), judicialLifecycle (custody), chaosCarsEngine, civic engines, integration scripts | All event generators (skip non-Active), buildDeskPackets | **CAUSAL** — universal skip gate (inactive/deceased/retired); `generationalWealthEngine.js:286` |
++| L | 12 | Status | `Active` (canonical case — engine.283: the health-discharge and judicial-release writers write `Active`; exact-match readers `runCareerEngine`, `undockedEligible_` skip a lowercase cell) / Retired / health states lowercase (hospitalized, critical, recovering, injured, serious-condition) / detained / deceased | runCareerEngine, generationalEventsEngine (health; death → `deceased`; engine.377: the retirement event → `Retired` from blank/Active only — a detained or health status keeps its own), judicialLifecycle (custody), chaosCarsEngine, civic engines, integration scripts | All event generators (skip non-Active), buildDeskPackets | **CAUSAL** — universal skip gate (inactive/deceased/retired); `generationalWealthEngine.js:286` |
+ | M | 13 | BirthYear | 4-digit year. Age = sim year − BirthYear (`simYearOf_`). | Integration scripts, cleanup | educationCareerEngine, householdFormation, youthEngine (age gates), buildDeskPackets | **CAUSAL** — age linchpin: `educationCareerEngine.js:229` (settlement), `runYouthEngine.js:372` (youth gate), `generationalWealthEngine.js:318` (money-loop minor gate) |
+ | N | 14 | OrginCity | Text (legacy misspelled column name) | — | — | RECORD-by-design |
+ 
+diff --git a/phase04-events/generationalEventsEngine.js b/phase04-events/generationalEventsEngine.js
+index dbabd69a0..3f1b420f0 100644
+--- a/phase04-events/generationalEventsEngine.js
++++ b/phase04-events/generationalEventsEngine.js
+@@ -642,9 +642,21 @@ function runGenerationalEngine_(ctx) {
+     if (counts.retirements < limits.retirements && birthYear && civFlag.charAt(0) !== "y") {
+       var retireResult = checkRetirement_(ctx, popId, age, lifeHistory, tier, calendarContext);
+       if (retireResult) {
++        // engine.377 (builder 2026-12-05: "if they retire their events should fire as a retired citizen"):
++        // the event sets Status the way the death branch below sets 'deceased' — the form the live Retired
++        // rows carry ("Retired"; RoleType, employer and CareerStage kept). Only from blank / Active: a
++        // detained citizen keeps 'detained' (judicialLifecycle restores its own PriorStatus at release), and
++        // health statuses never reach here. The locals refresh so a same-Cycle admission below carries
++        // Retired as its PriorStatus (discharge then returns them to Retired, not Active).
++        retireResult.newStatus = (status === "active") ? "Retired" : null;
+         ctx.summary.generationalEvents.push(applyMilestone_(
+           ctx, row, iLife, iLastU, retireResult, name, popId, neighborhood, cycle, calendarContext
+         ));
++        if (retireResult.newStatus && iStatus >= 0) {
++          row[iStatus] = "Retired";
++          ledgerStatus = "Retired";
++          status = "retired";
++        }
+         triggerRetirementCascade_(ctx, popId, name, tierRole, neighborhood, cycle, calendarContext);
+         updatedRows[r] = true;
+         counts.retirements++;
+diff --git a/phase05-citizens/bondEngine.js b/phase05-citizens/bondEngine.js
+index edec6af3c..a96a786ac 100644
+--- a/phase05-citizens/bondEngine.js
++++ b/phase05-citizens/bondEngine.js
+@@ -1048,7 +1048,8 @@ var BOND_JOB_FAMILIES = [
+   { key: 'civic',     re: /(city|civic|council|inspect|program|organiz|union|nonprofit|advocat|teacher|librar|public)/i },
+   { key: 'arts',      re: /(artist|theater|music|writer|design|photo|gallery|poet|danc|creativ|bookstore)/i },
+   { key: 'sports',    re: /(coach|athlet|player|pitcher|catcher|infield|outfield|\/ the oaks|\/ oaks)/i },
+-  { key: 'retail',    re: /(retail|clerk|shop|store|cashier|merchan)/i },
++  // engine.377: (^|[^i])shop — a shop, a barbershop, a workshop; never "Bishop, Cathedral of the Living Word"
++  { key: 'retail',    re: /(retail|clerk|(^|[^i])shop|store|cashier|merchan)/i },
+   { key: 'transport', re: /(driver|taxi|transit|bart|mover|courier|deliver)/i }
+ ];
+ 
+diff --git a/phase05-citizens/generationalWealthEngine.js b/phase05-citizens/generationalWealthEngine.js
+index 7c12fcdcc..6e920248b 100644
+--- a/phase05-citizens/generationalWealthEngine.js
++++ b/phase05-citizens/generationalWealthEngine.js
+@@ -860,6 +860,9 @@ var ROLE_SECTOR_HINTS_ = [
+   // trades (a ship-repair foreman works the port), then tech before the arts
+   // (a biotech lab director is not a theater director). Bare 'director',
+   // 'planner', 'counselor' and 'data' are gone from the broad rules.
++  // engine.377 (builder 2026-12-06): a faith leader's RoleType leads with the house's title ("Imam, Temescal Islamic
++  // Center") — read before the sports rule, whose bare 'center' would take the house name and price the leader nowhere.
++  [/^(?:senior pastor|pastor|reverend|bishop|father|rabbi|imam|pandit|bhai|priest|minister|chaplain)\b/i, 'Faith & Community'],
+   [/\b(athlete|coach|scout|closer|pitcher|catcher|infielder|outfielder|point guard|forward|center|sports analyst|sports analytics|sideline reporter|fan columnist)\b/i, null],
+   [/journalist|reporter|columnist|editor|correspondent|anchor|broadcast|blogger|streamer|influencer|podcast|photograph|copy chief|data desk/i, 'Creative & Arts'],
+   [/mayor|council|city manager|chief of staff|commission|elections office|ombudsman|district attorney|public defender|police|fire chief|\bems\b|public safety|emergency management|internal affairs|medical examiner|probation|reentry|case ?worker|social services|housing authority|housing policy|inspector|permit|urban planner|city planner|city planning|communications director|civic|municipal|program director|redevelopment/i, 'Government & Civic'],
+@@ -872,7 +875,7 @@ var ROLE_SECTOR_HINTS_ = [
+   [/artist|musician|pianist|singer|rapper|muralist|writer|author|poet|dancer|actor|actress|model\b|choreograph|ceramic|glassblow|printmak|sculpt|filmmaker|\bdj\b|designer|sound design|gallery|curator|theater director|film director|creative director|art director|music director|music venue/i, 'Creative & Arts'],
+   [/teacher|professor|tutor|instructor|educator|librar|school psycholog|program aide|program coordinator|stem program/i, 'Education'],
+   [/driver|taxi|cab\b|courier|dispatcher|mover|transit|delivery|bus\b|parking/i, 'Transit & Infrastructure'],
+-  [/pastor|priest|imam|rabbi|minister|chaplain|organizer|advocate|community|neighborhood watch|mutual aid|volunteer|outreach|activist|cultural (leader|figure)|philanthrop/i, 'Faith & Community'],
++  [/pastor|priest|imam|rabbi|minister|chaplain|\b(?:bishop|reverend|father|pandit|bhai)\b|organizer|advocate|community|neighborhood watch|mutual aid|volunteer|outreach|activist|cultural (leader|figure)|philanthrop/i, 'Faith & Community'],
+   [/janitor|custodi|cleaner|housekeep|groundskeep|cashier|clerk|receptionist|security guard|owner|shop\b|store\b|boutique|salon|barber|stylist|tailor|seamstress|florist|casino|proprietor|small business/i, 'Small Business'],
+ ];
+ function roleSectorCategory_(roleText) {
+diff --git a/phase05-citizens/updateCivicApprovalRatings.js b/phase05-citizens/updateCivicApprovalRatings.js
+index 2883be7fc..1a7bfca6f 100644
+--- a/phase05-citizens/updateCivicApprovalRatings.js
++++ b/phase05-citizens/updateCivicApprovalRatings.js
+@@ -1612,7 +1612,9 @@ function formatCampaignNote_(campaign, rest) {
+   return tail ? mark + ' ' + tail : mark;
+ }
+ 
+-var CIVIC_ROLE_RE_ = /community|advocate|organizer|attorney|educator|teacher|planner|counsel|union|pastor|deacon|principal/;
++// engine.377 (builder 2026-12-06): the fifteen faith leaders' RoleTypes read "<Title>, <house>" — the titles a
++// house's leader carries join 'pastor' so none drops out (input is lowercased; word-bound so "grandfather" stays out).
++var CIVIC_ROLE_RE_ = /community|advocate|organizer|attorney|educator|teacher|planner|counsel|union|pastor|deacon|principal|\b(?:rabbi|imam|bishop|reverend|father|pandit|bhai)\b/;
+ var OUT_OF_TOWN_FIRST_ = ['Anjali', 'Cormac', 'Dina', 'Everett', 'Farah', 'Gideon', 'Hester', 'Ivo', 'Karim', 'Leda', 'Niall', 'Oona'];
+ var OUT_OF_TOWN_LAST_ = ['Beltran', 'Crowley', 'Duvall', 'Eskridge', 'Farrow', 'Gupta', 'Holtz', 'Ingram', 'Jelinek', 'Keita', 'Langford', 'Moreau'];
+ 

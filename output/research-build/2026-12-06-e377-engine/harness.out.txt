@@ -11,14 +11,14 @@
   ok   retire + severe admission same Cycle: Status hospitalized, carried PriorStatus "Retired" (discharge returns them Retired)
   BEFORE retire+admission PriorStatus=Active / AFTER=Retired
   ok   retire + death same Cycle: deceased wins
-  ok   detained citizen: life line written, Status stays "detained" (judicial restore owns it)
-  ok   already Retired with no line (32 live rows): line written, Status stays "Retired"
+  ok   detained citizen (agy fold 2026-12-07): no retirement rolls — no line, Status stays "detained"
+  ok   already Retired with no line (agy fold 2026-12-07; 23 eligible live): no second retirement — no line, Status stays "Retired"
   ok   D5 (calculateCitizenIncomes_) zeroes a Tier-3 retiree the same fire (existing retired rule)
   ok   D5 leaves a Tier-2 retiree's Income (exempt)
   ok   citizenContextBuilder.deriveLifeState_: working = "retired"
 
 (b) faith titles — classifiers before / after
-  snapshot: 1077 rows, 508 distinct RoleType, 35 distinct SkillTags; file mtime 2026-12-06T08:13:36.670Z
+  snapshot: 1085 rows, 516 distinct RoleType, 35 distinct SkillTags; file mtime 2026-12-07T01:49:16.660Z
   old title "Senior Pastor / Faith Leader": roleSectorCategory_="Faith & Community" roleFieldOf_="Faith & Community" isCivicAdjacentText_=true bondJobFamily_=""
   the 15 settled titles (BEFORE -> AFTER):
     POP-00753 Reverend, Telegraph Presbyterian Fellowship | roleSectorCategory_ null->"Faith & Community" | roleFieldOf_ null->"Faith & Community" | isCivicAdjacentText_ false->true | bondJobFamily_ ""->""

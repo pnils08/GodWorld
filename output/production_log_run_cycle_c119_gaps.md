@@ -251,6 +251,46 @@
 - 2026-12-07 engine-sheet → engine.379: Carmen Mesa is POP-00081 in Citizen_Archive (traded-away, ExitCycle 117, Gender male); his C116 mention was routed to the existing-citizen queue at the C117 fire and read by the door at C118 after the exit. Fix: the door clears a media-usage row (Notes 'Media usage C…') with no BirthYear, no Neighborhood and no link whose name is archived and not on the ledger; pre-flight mirrors it. Routing end: Citizen_Media_Usage holds 5 archived-name rows, all logged before the exit; Intake and Generic_Citizens hold 0 archived names — no post-exit mention has routed. Live replay 2026-12-07: 81 queue rows, 2 cleared (both Mesa), 0 held. No identity fact written.
 - 2026-12-07 builder rejected the clear-the-row fix ("So your idea is to never have my as player on the ledger / Terrible idea"); reverted, not live. Open: what he wants for a traded player the press names.
 
+
+### G-EC42 [judgment] Ellis Shaw paid by one SpeedyBurger, not both — MED
+- engine.370's read (builder 2026-11-27: "He will own them both"). `applyOwnerDraw_` (`phase05-citizens/generationalWealthEngine.js`) sets `Income = draw` once per business, so an owner of two businesses ends the fire with the last row's draw. C119: SpeedyBurger (BIZ-00051) raised Shaw POP-01259 to $939,921, then SpeedyBurger West Oakland (BIZ-00294) cut him to $95,896; his row ends at $95,896 and carries both lines, `Business-Drive-Up-L` and `Business-Composure-Down-L`, the same week (two dial moves that cancel nothing). The engine.370 commit's "each location pays him" was not what the code does. Only other two-business owner: Elias Varek (Tier 1, skipped by the tier gate). Fix is engine.370's: one draw per owner summed over their businesses, one life line on the sum; engine substrate, sandbox before PROD. Not hand-touched.
+
+### G-EC43 [judgment] Census write timing moved — LOW
+- engine.254 point 2 of 2: `Phase10-CareJusticeCensus` 5,220 ms at C119 (Care_Justice_Census 2,160 rows, 216 written) vs 1,243 ms at C110. The plan's ruled trigger ("bound it only if that number moves", care-and-justice plan §follow-up (b)) is met. 2.2% of a 233.8 s fire.
+
+### G-EC44 [judgment] An engine row id in a desk note — LOW
+- pipeline.115 read: 0 of 3,399 C119 life lines carry build words (the regex hits are in-world: Mike Paulson x3, Foothill Builders x2). The C119 desk signal carries one desk note ending "(engine.76 W5h2 locked rule)". Not traced to its writer or reader this session.
+
+### C119 reads (engine-sheet, 2026-12-07)
+- engine.254: Phase10-CareJusticeCensus 5,220 ms at C119 (tab 2,160 rows, 216 written) vs 1,243 ms at C110 — moved ~4x; plan line 1125 "bound it only if that number moves" -> condition met.
+- engine.95: C119 unbroken 233.8 s, no Phase10-Checkpoint; resume path not exercised live.
+- engine.206: A's off-season (0 games); Oaks W4, "bar 5 -> no headline". No run of 5.
+- engine.301: 2 spikes carried, no compactCrimeWaveHoods_ line -> no wave.
+- engine.319: one arrival, Tara Kowalski POP-01260 owner mint (ENGINE, Rockridge, BIZ-00043). No MEDIA mint yet.
+- engine.320: no refusal; the one mint's hood on the map.
+- engine.370 FAIL: Shaw POP-01259 raised to 939,921 by BIZ-00051 then cut to 95,896 by BIZ-00294 same Cycle; applyOwnerDraw_ sets Income per business (overwrite), two contradicting life lines (Drive-Up + Composure-Down) each Cycle.
+- engine.364 PASS: illness demand 34 -> 34 other-resident admissions (census city illness row), 2 tracked injury (ambulance named POP-01051, POP-01108); admission carry 22 hoods from C118 used.
+- engine.365 PASS: arrest carry 22 hoods from C118 used; 30 charges-to-arrest = 30 judicial intakes.
+- Multi-business owners: Shaw (Tier 3, hit) and Varek (Tier 1, skipped by tier gate) only.
+- engine.362 PASS: 3 sighted Cultural_Ledger rows at C119 (Dax Monroe, Nia Rook, Desmond Morton) carry Holiday Easter / major / early-season.
+- engine.322 not exercised: INIT-009 no stage move at C119 (Funded since C118; hall: no phase moves, INIT-009 excluded by sanity-read). NextActionCycle 119 still set.
+- engine.214 not exercised: C119 one business chaos hit, BIZ-00224 missed_pickup — no forced_temporary_closure, no spot shut.
+- engine.354 PASS: Engine_Errors 0 for C119; Tomas Renteria POP-00744 (born 2026) Income 0 as ruled. 3 suites still owed.
+- engine.290 not yet: crew POP-01212..01215 drew 5 C119 lines (01212 x2, 01213 x3), 0 from the crew pool; no "no crew" log line. Re-read C120.
+- pipeline.130 PASS: one recount 2026-12-06T21:52:04Z (fire 21:46Z, ~234 s), "aired through C119"; sidecar airedThrough 119; silent since.
+- pipeline.132 PASS: Sun 12-06 nights (Rivera POP-00818, Diop POP-00929) paged, receipts landed; page text rebuilt offline with the same code: whole log (2 and 1 entries), route arrows kept, 785 / 525 chars.
+- pipeline.74 PASS: Tanya, Noah, P Slayer each wrote the C118 week (story + model draft + Rhea). Resolve count still not logged.
+- pipeline.125: back-score (S3, builder "3 yes" 12-05) owed between C119 and C120 fires; not run yet. F19 copy (SEAT.md:7 share sentence) not done.
+- engine.357 PASS: C119 audit has no "none" repeating-event; INIT-003 fall-back filed as setback; the two improvements share field + expected but not observed (2.01 from stuck-initiative, 0.29 from production-imbalance) — no measurement listed twice.
+- governance.64 PASS: C119 audit ran detectCascadeFailures 1.1.0 + detectRepeatingEvents 1.3.0; 0 cascade, 0 repeating-event patterns.
+- pipeline.115 PASS (lines): 0 C119 life lines carry build words (5 regex hits are in-world: Mike Paulson x3, Foothill Builders x2). Desk signal C119 carries one 'engine.76 W5h2 locked rule' in a desk note.
+- engine.359 not exercised: 0 births C119 (scoreboard born 0).
+- engine.360 PASS: owner draws at share 0.5 (Paloma Vasquez 360,927 vs (rev-staff*sal)/2 = 361,114 at the post-fire books).
+- engine.371 holds, unproven: 0 of 3,399 C119 lines carry the old college strings; 0 carry any of the new campus lines (fallbacks, not drawn).
+- infrastructure.19 PASS: C119 week page built 12-06 19:49 (cycle 119 in it, Tara Kowalski's arrival), First Friday on it (Art Walk, Live Music lines); published artifact updated 2026-12-07 UTC. Next: work list I7.
+- governance.63 PASS: C119 chain ran the new order (4.1 -> 5.56 -> 5 -> 5.57 -> 5.5 ...); the audit asks faith as its own domain (C119-9: 5 faith events, no coverage); Chaos_Cars in the beat dump (202 rows, 10 at C119) and read by the week page.
+- engine.270: Carmen's C119 slice carries INIT-011, -012, -015 as uncovered; Maria's C119 slice not built yet (her C118 slice 12-04).
+
 ## LEG: /city-hall (G-R)
 
 - G-R (AUTO): sanity-read FAIL-SCOPED — INIT-009, INIT-012 excluded from the write, rest applied — see output/cron-civic/gate_c119.json

@@ -12,8 +12,11 @@ Four-plus-one engine files on main, commits 3d002a4cf (cherry-pick of the origin
 - `phase05-citizens/generationalWealthEngine.js`, `updateCivicApprovalRatings.js`, `bondEngine.js` — the 15 faith titles ("<Title>, <house>") keep every role rule.
 Proof so far: `output/research-build/2026-12-06-e377-engine/harness.js` 84/84, `judicialHarness.js` 4/4 (run `JL=<older file>` to see it fail on the pre-fold file). Manifest `e377-touched.sha256` (five files). agy review: `output/antigravity/2026-12-07-review-e377-engine-diff.md`; its one re-review was requested (brief `docs/for-claude-review/2026-12-07-rb-brief-agy-e377-fold-rereview.md`), file expected at `output/antigravity/2026-12-07-rereview-e377-fold.md`.
 
+## agy re-review arrived: SHIP (`output/antigravity/2026-12-07-rereview-e377-fold.md`) — claims not yet verified by Claude
+Notes it raised: (a) live patrol arrests set Status detained in Phase 4, so the judicial receipt fix is defensive-only today (reached only by a non-custody intake receipt); (b) the `status === "active"` gate starves 0 rows on the C118 snapshot; (c) 28 Retired rows will never get a [Retirement] line and nothing reads that line as a gate; (d) `harness.js` needs `E377_BASE=3d002a4cf~1` now that commits landed on main (default base fails its one intentional pre-fix assertion).
+
 ## Owed, in order
-1. Read the re-review; verify every claim against the code (agy has substituted goals before).
+1. Verify the re-review's claims against the code (agy has substituted goals before).
 2. Sandbox proof on the exact candidate: adapt `output/research-build/2026-12-01-e373/run.sh` + `bench-push.sh` (base = PROD stage 102, manifest `output/engine-sheet/2026-12-06-prod-push/stage102.sha256`; five changed files). Plant the 15 titles on the BENCH sheet only (none are on live); show one of the 23 already-Retired rows not re-rolling; fire until one retirement lands. DEPLOY.md §Verified bench run lists the traps (the shell-prefixed sheet id silently reads PRODUCTION).
 3. PROD push only on the builder's word on the retirement half: a newly Retired Tier 3–4 citizen drops to Income 0 the same fire; no pension exists (engine.369's ten calls are ruled but unbuilt). The faith-title files can ship alone.
 4. After PROD: write the 15 faith titles to the live ledger (list in fix-map §8, "Canon question 6"), read back.

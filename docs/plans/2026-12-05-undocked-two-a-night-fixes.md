@@ -36,6 +36,15 @@ pointers:
 1. Each gap entry's failure is reproduced offline before its fix and gone after (named per task at build).
 2. A two-a-night week runs with no August pilot, no stale brief, and one leader named by standings and the engine on every day.
 
+### Acceptance 2 reads (the week airing c120)
+
+| Night (CST) | Pilots (slot) | Cast source | Brief | Board | Handoff | Canary |
+|---|---|---|---|---|---|---|
+| Sun 12-06 | Rivera POP-00818 (cast-1), Diop POP-00929 (cast-2), both new | Undocked_Draw tab, TC 120 | new, BRIEF/7 | aired thru C119, leader Kimball-Ostrow; week: Rivera 10, Diop 5 | saved / saved | healthy 2/2 |
+| Mon 12-07 | Osei POP-01110 (cast-3), Samson POP-00186 (cast-4), both new | Undocked_Draw tab, TC 120 | new, BRIEF/7 | same leader; week 4 pilots (Osei 10 + 990 credits, Samson 10) | saved / **lost** — travel in flight, SIGKILL at 100 s (G-EC46) | healthy 2/2 |
+
+Rotation (`pickPilot`: fewest flights this Cycle, then slot): Tue cast-5/6 (new), Wed Rivera + Diop return (first returning-pilot brief), Thu Osei + Samson (Samson with no TODO.md).
+
 ## Builder rulings
 
 - 2026-12-05 — Mid-week board: "Aired + week so far" (the board ranks aired weeks only, one leader everywhere; each pilot carries the week's unaired points beside it).
@@ -52,6 +61,8 @@ pointers:
 | Tasks 1–3 diff | agy | `output/antigravity/2026-12-05-review-p129-tasks1-3.md` (brief `docs/for-claude-review/2026-12-05-es-brief-agy-p129-tasks1-3-diff.md`) | SHIP-WITH-FIXES. F1 (Saturday crossover candidates miss the week) verified, folded; F2 ("more points" for a newcomer) verified, folded; F4 (week Holder not backfilled) verified, folded; F3 (board lags a Sunday fire until the 20:30 recompute; the 07:30 / 12:30 Sunday wakes read the old cut) verified — builder 12-05: "Recount after the fire" → its own row, pipeline.130 (the run-cycle chain is not this row's file) |
 
 ## Changelog
+
+- 2026-12-08 (engine-sheet, S820) — Night 2 of 7 read (Mon 12-07): clean bar Samson's handoff lost to a long travel (G-EC46); table in §Acceptance 2 reads.
 
 - 2026-12-06 (engine-sheet, S818) — C119 fired 21:46Z clean; cast of six drawn for C120. Sun 20:30 two-a-night not yet read at close.
 - 2026-12-07 (engine-sheet, S819) — First two-a-night read (Sun 12-06 20:30 run, airs c120), night 1 of 7 for Acceptance 2: cast from the Undocked_Draw tab (TargetCycle 120, 6 cast, 3 alt), no August fallback; `undockedPilotsPerNight 2, cast 6 allows 2`; both pilots new (Latasha Rivera POP-00818, Zaniya Diop POP-00929), minted, briefs generated on BRIEF/7 (the returning-pilot brief path not exercised yet); both sidecars stopReason window, exit 0, killedAfterGrace false, handoffSaved true (shutdown 21.8 s / 9.0 s); gate auto-approved 2, Undocked_Feed TargetCycle 120 (second push `1 already present`, no duplicate); standings aired through C119, leader Kimball-Ostrow (led 3, streak 3), the week beside it (Rivera 1 night 10 pts, Diop 1 night 5 pts); the engine reads the same Undocked_Standings tab (`generateCitizensEvents.js`), so one leader; 21:47 canary healthy, 2 of 2 landed. Left: the rest of the week (a returning pilot, through Sat 12-12), then close.

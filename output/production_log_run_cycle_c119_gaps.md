@@ -265,6 +265,9 @@
 ### G-EC45 [build] The wiki ingest's old-record cleanup deletes by a memory id — LOW
 - infrastructure.10 Task 1 probe (2026-12-07, `output/engine-sheet/2026-12-07-i10/probe.md`). `findPriorCitizenRecords` (`scripts/ingestEditionWiki.js:666`) takes `r.id` off a v4 hybrid hit; on a memory hit that id is a memory id (Emq6tVvY…), and `deleteSupermemoryDoc` sends it to `DELETE /v3/documents/{id}`, a document route. No log in `logs/` shows a `[DELETED]` or `[FAIL] DELETE` line; the script runs only from the hand-run post-publish skill. Task 2 keeps the hit id as v4 gives it (pointing it at the document id would start deleting whole canon documents). Not traced further.
 
+### G-EC46 [build] An UNDOCKED pilot's handoff lost to a long travel — LOW
+- pipeline.129 night 2 (Mon 12-07 20:30 CST, airs c120). Ray Samson (POP-00186, cast-4): `spacemolt/travel` sent 21:14:59, window SIGINT 21:15:42 (43 s in), no return by 21:17:22 → SIGKILL after the 100 s grace; sidecar `killedAfterGrace true`, `handoffSaved false`. His captain's log entries written mid-flight stand (captains=2); his session dir holds no TODO.md, so his next night (Thu 12-10 by rotation) starts without his own plan. The residual `scripts/undockedStop.js` names (travel max 167 s) — not a regression. 1 of 5 two-a-night-era flights lost (12-05..12-07) vs 22 of 35 before Task 4. The fix not built is the client dropping its in-flight game command on SIGINT (Task 4 follow-up, live client tree) — a new row only on the builder's word.
+
 ### C119 reads (engine-sheet, 2026-12-07)
 - engine.254: Phase10-CareJusticeCensus 5,220 ms at C119 (tab 2,160 rows, 216 written) vs 1,243 ms at C110 — moved ~4x; plan line 1125 "bound it only if that number moves" -> condition met.
 - engine.95: C119 unbroken 233.8 s, no Phase10-Checkpoint; resume path not exercised live.

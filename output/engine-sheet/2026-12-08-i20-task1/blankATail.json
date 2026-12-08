@@ -1,0 +1,26 @@
+{
+  "AA": {
+    "order": [
+      "POP-B10",
+      "POP-B11",
+      "POP-B12",
+      "POP-B20",
+      "POP-B21",
+      "POP-B22",
+      "POP-NORM"
+    ],
+    "ok": true
+  },
+  "AB": {
+    "order": [
+      "POP-B10",
+      "POP-B11",
+      "POP-B12",
+      "POP-B20",
+      "POP-B21",
+      "POP-B22",
+      "POP-NORM"
+    ],
+    "ok": true
+  }
+}

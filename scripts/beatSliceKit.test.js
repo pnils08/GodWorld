@@ -43,5 +43,35 @@ t('an unrouted seat is untouched', unrouted.facts.length === 3 && !unrouted.stor
 const bare = K.withUncoveredStorylines({ empty: false, cycle: 119, facts: [] }, { slug: 'carmen-delaine' }, { meta: { cycle: 119 }, storylineRegistry: reg });
 t('agy A4: a slice with no prewrite or seeds still takes the line', bare.facts.length === 1 && bare.prewrite.anchorFacts.length === 1);
 
+// pipeline.131 Cut 2 — the person's workplace card, off their own ledger row.
+const biz = K.bizIndex([
+  { BIZ_ID: 'BIZ-90001', Name: 'Test Bakery', Sector: 'Food', Neighborhood: 'Temescal', Employee_Count: '1200', Avg_Salary: '48000' },
+  { BIZ_ID: 'BIZ-90002', Name: 'No Numbers Shop', Sector: '', Neighborhood: '' },
+]);
+const prof = new Map([
+  ['POP-90001', { POPID: 'POP-90001', Status: 'Active', EmployerBizId: 'BIZ-90001' }],
+  ['POP-90002', { POPID: 'POP-90002', Status: 'Retired', EmployerBizId: 'BIZ-90001' }],
+  ['POP-90003', { POPID: 'POP-90003', Status: 'Active', EmployerBizId: 'SELF_EMPLOYED' }],
+  ['POP-90004', { POPID: 'POP-90004', Status: 'Active', EmployerBizId: 'BIZ-99999' }],
+  ['POP-90005', { POPID: 'POP-90005', Status: 'active', EmployerBizId: ' BIZ-90002 ' }],
+  ['POP-90006', { POPID: 'POP-90006', Status: 'Active', EmployerBizId: '' }],
+]);
+t('work: Active + resolving id = the card, the employer\'s average pay in Cut 3\'s wording', K.workFor(prof, 'POP-90001', biz) ===
+  'works at Test Bakery (Food, Temescal) — 1,200 on staff; the employer\'s average pay $48,000 a year', K.workFor(prof, 'POP-90001', biz));
+t('work: a Retired row keeps no card even on a resolving employer', K.workFor(prof, 'POP-90002', biz) === null);
+t('work: SELF_EMPLOYED / unresolved / blank get nothing (design)', [90003, 90004, 90006].every(n => K.workFor(prof, 'POP-' + n, biz) === null));
+t('work: status case and id padding are read as the row means them; no numbers, no tail', K.workFor(prof, 'POP-90005', biz) === 'works at No Numbers Shop', K.workFor(prof, 'POP-90005', biz));
+t('work: an unknown POPID or an empty index is null, never a throw', K.workFor(prof, 'POP-00000', biz) === null && K.workFor(prof, 'POP-90001', new Map()) === null);
+const people = () => ({ empty: false, prewrite: { peopleCap: 2 }, citizens: [{ popid: 'POP-90001', profile: 'A' }, { popid: 'POP-90002', profile: 'B' }, { popid: 'POP-90005', profile: 'C' }] });
+const carded = K.withWorkCards(people(), { slug: 'x' }, prof, biz);
+t('withWorkCards: only the first peopleCap people, never profile', carded.citizens[0].work && !carded.citizens[1].work && !carded.citizens[2].work && carded.citizens[0].profile === 'A');
+t('withWorkCards: kitVersion stamped (busts the cached copy)', carded.kitVersion === K.KIT_VERSION);
+const roster = K.withWorkCards(people(), { slug: 'ines-sorensen', workCard: false, writerSubjects: 'quoted' }, prof, biz);
+t('withWorkCards: a workCard:false seat carries no card and is stamped', !roster.citizens.some(c => c.work) && roster.workCard === false && roster.writerSubjects === 'quoted');
+t('withWorkCards: an empty slice is left alone', K.withWorkCards({ empty: true }, {}, prof, biz).kitVersion === undefined);
+const md = K.formatMarkdown(Object.assign(carded, { seat: { name: 'S', domain: 'd' }, cycle: 119, kind: 'k', story: { angle: 'a', hookLine: 'h' }, facts: [],
+  prewrite: { peopleCap: 2, forbidden: [], hooks: [], pageVoices: [] }, approach: '', pointers: [] }));
+t('formatMarkdown prints the card under the person', /- A — undefined\n  - works at Test Bakery/.test(md), md.slice(0, 400));
+
 console.log(`beatSliceKit.test: ${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

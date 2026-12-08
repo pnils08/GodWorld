@@ -34,6 +34,29 @@ assert.deepEqual(named.candidates.map(c => c.pop), ['POP-90005', 'POP-90006']);
 assert.deepEqual(source.buildPool({ mode: 'named', story: {}, slice: { ...namedSlice, story: { ref: 'assignment' } }, cycle: 999, beats })
   .candidates.map(c => c.pop), ['POP-90005', 'POP-90006'], 'an assignment-ref slice still hands its names over');
 assert.ok(Object.isFrozen(named.candidates) && Object.isFrozen(named.candidates[0].evidence));
+// pipeline.131 Cut 2: a pool candidate gets its work card off its own ledger row; the slice's own card wins; Voices
+// (workCard false) gets none; a root with no snapshot attaches nothing and never throws.
+{
+  const wroot = fs.mkdtempSync(path.join(os.tmpdir(), 'test-only-newsroom-work-'));
+  fs.mkdirSync(path.join(wroot, 'output', 'beats'), { recursive: true });
+  assert.deepEqual(source.buildPool({ mode: 'named', story: {}, slice: namedSlice, cycle: 999, beats, root: wroot })
+    .candidates.filter(c => c.work), [], 'no snapshot: no card, no throw');
+  fs.writeFileSync(path.join(wroot, 'output', 'simulation_ledger_snapshot.jsonl'), [
+    { POPID: 'POP-90005', Status: 'Active', EmployerBizId: 'BIZ-90001' },
+    { POPID: 'POP-90006', Status: 'Retired', EmployerBizId: 'BIZ-90001' }].map(JSON.stringify).join('\n') + '\n');
+  fs.writeFileSync(path.join(wroot, 'output', 'beats', 'Business_Ledger.jsonl'),
+    JSON.stringify({ BIZ_ID: 'BIZ-90001', Name: 'Test Workplace', Sector: 'Food', Neighborhood: 'Test Hood', Employee_Count: '12' }) + '\n');
+  const pool = source.buildPool({ mode: 'named', story: {}, slice: namedSlice, cycle: 999, beats, root: wroot }).candidates;
+  assert.equal(pool.find(c => c.pop === 'POP-90005').work, 'works at Test Workplace (Food, Test Hood) — 12 on staff');
+  assert.ok(!('work' in pool.find(c => c.pop === 'POP-90006')), 'a Retired row gets no card');
+  assert.ok(Object.isFrozen(pool) && pool.every(c => Object.isFrozen(c) && Object.isFrozen(c.evidence)), 'still frozen');
+  const own = { ...namedSlice, citizens: [{ ...namedSlice.citizens[0], work: 'works at The Slice Card' }] };
+  assert.equal(source.buildPool({ mode: 'named', story: {}, slice: own, cycle: 999, beats, root: wroot }).candidates[0].work,
+    'works at The Slice Card', 'the slice row\'s card is carried, not re-derived');
+  assert.deepEqual(source.buildPool({ mode: 'named', story: {}, slice: { ...namedSlice, workCard: false }, cycle: 999, beats, root: wroot })
+    .candidates.filter(c => c.work), [], 'a workCard:false slice gets no card');
+  fs.rmSync(wroot, { recursive: true, force: true });
+}
 const feedDir = path.join(root, 'output', 'spacemolt-show', 'feed');
 fs.mkdirSync(feedDir, { recursive: true });
 fs.writeFileSync(path.join(feedDir, 'c999.json'), JSON.stringify({ events: [

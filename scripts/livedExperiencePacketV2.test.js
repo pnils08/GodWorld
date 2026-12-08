@@ -950,4 +950,14 @@ console.log('livedExperiencePacketV2.test.js: PASS');
   const src = require('fs').readFileSync(require.resolve('./livedExperiencePacketV2'), 'utf8');
   assert.ok(/delete reviewProfile\.articleContract\.closing/.test(src));
 }
+// pipeline.131 Cut 2: a subject's work card is on the record — its staff count and pay raise no UNAPPROVED_NUMBER.
+{
+  const carded = JSON.parse(JSON.stringify(w3));
+  const subj = carded.manifest.approvedSubjects[0];
+  assert.ok(subj, 'fixture W3 has a subject');
+  const draft = '## TEST-ONLY\n\n' + subj.name + ' works at Test Bakery, which has 1,217 on staff and pays $48,301 on average.\n';
+  assert.ok(p.auditArticle(draft, carded).observations.some(e => e.code === 'UNAPPROVED_NUMBER'), 'no card: the numbers are unsourced');
+  subj.work = 'works at Test Bakery (Food, Temescal) — 1,217 on staff; the employer\'s average pay $48,301 a year';
+  assert.ok(!p.auditArticle(draft, carded).observations.some(e => e.code === 'UNAPPROVED_NUMBER'), 'the card sources them');
+}
 console.log('livedExperiencePacketV2 canon_recall manifest tests: PASS');

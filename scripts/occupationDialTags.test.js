@@ -21,8 +21,8 @@ const cap = (d) => d.charAt(0).toUpperCase() + d.slice(1);
 // 1. the list's own rules
 const v = P.validate();
 ok(v.valid, 'validate: ' + v.errors.join('; '));
-// The list grew past 101 when engine.290 (b9cb216a1) added the 8 BART crew rows (109); the case cares that no row was lost, not the catalog size.
-ok(P.SIGNS.length >= 101, 'row count ' + P.SIGNS.length);
+// 101 until engine.290 (b9cb216a1) added the 8 BART crew rows. Pinned exact so a lost or stray row fails here; a deliberate add updates this number.
+ok(P.SIGNS.length === 109, 'row count ' + P.SIGNS.length);
 const c = P.counts();
 ok(c.up + c.down + c.plain === P.SIGNS.length && c.down >= 10, 'counts ' + JSON.stringify(c));
 

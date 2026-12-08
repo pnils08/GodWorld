@@ -3,11 +3,10 @@
  * buildSchoolsSlice.js — Angela Reyes's schools slice (pipeline.68 Task 4).
  * Sources:
  *   Neighborhood_Demographics (Students, SchoolQualityIndex, GraduationRate,
- *     CollegeReadinessRate, TeacherQuality, Funding) ranked per hood. The
- *     quality table is static backfill — no engine drifts it (drift-engine
- *     proposal filed with engine-sheet, 2026-09-10); enrollment (Students) DOES
- *     drift every cycle, so the slice leads with enrollment movement vs
- *     output/beats/prev/ and says plainly when the quality table is unchanged.
+ *     CollegeReadinessRate, TeacherQuality, Funding) per hood, in name order. The
+ *     quality columns drift now (C118 -> C119: quality index, college readiness and
+ *     teacher quality moved in all 22 hoods, graduation in 20), so each prints its
+ *     change vs output/beats/prev/ (pipeline.131 Cut 6); enrollment leads.
  *   Business_Ledger — the district card (BIZ-00016 by ID, not name: canon.5
  *     holds the OUSD rename).
  *   Story_Hook_Deck — hooks addressed to her by name, plus this cycle's
@@ -28,7 +27,7 @@ const K = require('./beatSliceKit');
 const SEAT = {
   slug: 'angela-reyes', name: 'Angela Reyes', popid: 'POP-00156', desk: 'civic',
   kind: 'beat-schools', domain: 'schools', artifact: 'schools', builder: 'buildSchoolsSlice.js',
-  version: 'SCHOOLS-SLICE-4', nameRe: /angela\s*reyes/i,
+  version: 'SCHOOLS-SLICE-5', nameRe: /angela\s*reyes/i,
   allowPrograms: true,   // pipeline.131 Cut 5
   tabs: ['Neighborhood_Demographics', 'Business_Ledger', 'Employment_Roster', 'Community_Programs', 'LifeHistory_Log'],   // Initiative_Tracker read fail-soft (pipeline.131 Cut 3)
   approach: '',
@@ -42,21 +41,6 @@ const DISTRICT_BIZ_ID = 'BIZ-00016';
 const PEOPLE_CAP = 30;
 const STAFF_CAP = 15;
 
-/** Name-matched hooks plus this cycle's EDUCATION / DROPOUT_WAVE rows (misrouted or unrouted engine-side). */
-function schoolHooks(beats, cycle) {
-  const named = K.hooksFor(beats, cycle, SEAT.name);
-  const seen = new Set(named.map(h => h.text));
-  const domain = (beats.Story_Hook_Deck || [])
-    .filter(r => Number(r.Cycle) === Number(cycle) &&
-      /^(EDUCATION|DROPOUT_WAVE|SCHOOL_QUALITY_CRISIS)$/.test(String(r.Domain || r.HookType || '').toUpperCase()))
-    .map(r => ({
-      text: String(r.HookText || r.Description || '').trim(), angle: String(r.SuggestedAngle || '').trim() || null,
-      domain: r.Domain || r.HookType || null, hood: r.Neighborhood || null, priority: K.num(r.Priority)
-    }))
-    .filter(h => h.text && !seen.has(h.text));
-  return named.concat(domain);
-}
-
 function personOf(p, hood, why) {
   return K.person(String(p.POPID).toUpperCase(), String(p.Name).trim(), String(p.RoleType || '').trim() || null, hood, why);
 }
@@ -69,7 +53,10 @@ function build(cycle, { root, beats, profiles }) {
     .sort((a, b) => b.sqi - a.sqi || (b.students || 0) - (a.students || 0) || String(a.hood).localeCompare(String(b.hood)));
   if (!rows.length) return K.emptySlice(SEAT, cycle, 'no Neighborhood_Demographics school columns');
   const prevDemo = K.prevTabRows(root, 'Neighborhood_Demographics');
-  const prevBy = new Map(prevDemo.rows.map(r => [K.hoodKey(r.Neighborhood), { sqi: K.num(r.SchoolQualityIndex), students: K.num(r.Students) }]));
+  const prevBy = new Map(prevDemo.rows.map(r => [K.hoodKey(r.Neighborhood), { sqi: K.num(r.SchoolQualityIndex), students: K.num(r.Students),
+    grad: K.num(r.GraduationRate), college: K.num(r.CollegeReadinessRate), teacher: K.num(r.TeacherQuality) }]));
+  // pipeline.131 Cut 6: every quality column says where it was last cycle when it moved (only the index did before)
+  const was = (r, k) => { const p = prevBy.get(K.hoodKey(r.hood)); return p && p[k] != null && r[k] != null && p[k] !== r[k] ? ' (was ' + p[k] + ' at C' + prevDemo.vs + ')' : ''; };
   const src = 'output/beats/Neighborhood_Demographics.jsonl @C' + cycle;
 
   // Enrollment is the live number on this table — it drifts every cycle.
@@ -86,8 +73,8 @@ function build(cycle, { root, beats, profiles }) {
   const fmt = r => r.hood + ': school quality index ' + r.sqi +
     (prevBy.get(K.hoodKey(r.hood)) && prevBy.get(K.hoodKey(r.hood)).sqi != null && prevBy.get(K.hoodKey(r.hood)).sqi !== r.sqi
       ? ' (was ' + prevBy.get(K.hoodKey(r.hood)).sqi + ' at C' + prevDemo.vs + ')' : '') +
-    (r.grad != null ? ', graduation ' + r.grad + '%' : '') + (r.college != null ? ', college-ready ' + r.college + '%' : '') +
-    (r.teacher != null ? ', teacher quality ' + r.teacher : '') + (r.funding != null ? ', funding ' + K.fmtInt(r.funding) : '') +
+    (r.grad != null ? ', graduation ' + r.grad + '%' + was(r, 'grad') : '') + (r.college != null ? ', college-ready ' + r.college + '%' + was(r, 'college') : '') +
+    (r.teacher != null ? ', teacher quality ' + r.teacher + was(r, 'teacher') : '') + (r.funding != null ? ', funding ' + K.fmtInt(r.funding) : '') +
     (r.students != null ? ', ' + K.fmtInt(r.students) + ' students' : '');
 
   // pipeline.111 (builder 2026-11-23: "This looks good"): every hood's row in name order; no strongest/weakest pick.
@@ -106,7 +93,9 @@ function build(cycle, { root, beats, profiles }) {
   const schools = (beats.Business_Ledger || []).filter(b => b.BIZ_ID && b.Name && SCHOOL_BIZ.test(String(b.Sector || '') + ' ' + String(b.Name)) && !/dental|medical|cafe/i.test(String(b.Name)));
   for (const b of schools) {
     facts.push({ text: String(b.Name).trim() + ' (' + String(b.Sector || '').trim() + ')' + (b.Neighborhood ? ', ' + b.Neighborhood : '') +
-      (K.num(b.Employee_Count) != null ? ' — ' + K.fmtInt(K.num(b.Employee_Count)) + ' employees' : '') + (K.num(b.Growth_Rate) != null ? ', growing ' + K.num(b.Growth_Rate).toFixed(1) + '% a year' : ''),
+      (K.num(b.Employee_Count) != null ? ' — ' + K.fmtInt(K.num(b.Employee_Count)) + ' employees' : '') +
+      (K.avgPayText(b) ? ', ' + K.avgPayText(b) : '') +   // pipeline.131 Cut 6: the district's (and each school's) pay, Cut 3's wording
+      (K.num(b.Growth_Rate) != null ? ', growing ' + K.num(b.Growth_Rate).toFixed(1) + '% a year' : ''),
       src: 'output/beats/Business_Ledger.jsonl ' + b.BIZ_ID + ' @C' + cycle });
   }
   for (const pr of (beats.Community_Programs || []).filter(p => p.Name && /active/i.test(String(p.Status || '')) && /youth|tech-education|school|academy|apprentice|league|tutor/i.test(String(p.Type || '') + ' ' + String(p.Name)))) {

@@ -45,7 +45,6 @@ const nextChapter = require('/root/GodWorld/lib/nextChapter'); // engine.338: th
 const showRecord = require('./undockedShowRecord'); // pipeline.95 — a pilot's UNDOCKED nights, read from the show's files
 const { selectProvocation } = require('/root/GodWorld/lib/provocationBank'); // T5 varied-provocation bank
 const { matchBondTargets_ } = require('./bondTargetMatch'); // engine.101 — intake BondTarget (col I) + T4 ripple share one match
-const { moveWakeFact } = require('./moveWakeFact');
 
 const ARGV = process.argv.slice(2);
 const DRY = ARGV.includes('--dry-run');
@@ -388,14 +387,6 @@ async function fileNextChapter(c, cycle, question, parsed, dry) {
   const week = cycle ? await loadWeek(c.popId, cycle, c.lifeLines || []) : { lines: [] };
   if (week.error) logLine('life log read failed (non-fatal, the week is the ledger cell\'s lines only): ' + week.error);
   c.life = shownLifeOf(c.life, c.lifeLines || [], week.lines);
-  // Where they were, where they are, why — only from a relocation line already in the week.
-  // Logged on a dry run. Saved once, after the reflection page lands, and not rewritten later.
-  const moveFact = moveWakeFact(c.life);
-  if (moveFact) {
-    c.moveFact = moveFact;
-    logLine('move fact: ' + moveFact);
-    if (!String(c.life || '').includes(moveFact)) c.life = moveFact + (c.life ? '\n' + c.life : '');
-  }
   logLine(`week: ${week.lines.length} line(s) of C${cycle} for ${c.popId}`);
   const owedAdmit = mineOwed.find((e) => e.kind === 'hospital');
   const lived = cycle ? livedFor(c.popId, livedList, state, owedAdmit ? owedLivedPrefer(owedAdmit) : undefined) : null;
@@ -580,21 +571,6 @@ async function fileNextChapter(c, cycle, question, parsed, dry) {
   if (step.outcome === 'shown' && receipted.length) logLine(`owed spent: ${receipted.map((e) => e.id).join(',')} (slot=${picked.slot})`);
   if (step.outcome === 'shown-not-saved') logLine('owed: shown line not saved — the pending line already counts this wake as spent');
   logLine(`page ${ptr.tag} (${ptr.created ? 'created' : 'existing'}) <- reflection doc ${appended.id || '?'}`);
-  if (c.moveFact && cycle && ptr.tag) {
-    const moveId = page.pageCustomId_(ptr.tag, { cycle, daypart: 'record', key: 'move' });
-    const has = await page.pageHasDoc_(c.popId, moveId);
-    if (has === false) {
-      const saved = await page.appendReflection_(c.popId, c.moveFact, {
-        cycle, daypart: 'record', key: 'move', extra: { type: 'move-fact' }
-      });
-      if (saved && saved.error) logLine('move fact not saved: ' + saved.error);
-      else logLine('move fact on page ' + ((saved && saved.customId) || moveId));
-    } else if (has === null) {
-      logLine('move fact: page read failed, not written');
-    } else {
-      logLine('move fact already on the page');
-    }
-  }
 
   // 3) B2 tension register (seams Task 3) — voice-memory only: page lines + local index, NEVER
   //    Reflection_Intake (tensions don't drain into dials). Resolution first, then new capture —

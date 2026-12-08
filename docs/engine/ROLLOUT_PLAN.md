@@ -92,6 +92,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | civic.52 | City hall runs before the fire (builder 12-07): built, agy folded, flips at C120. Reads: Sun 12-13 no c120 after fire; 12-20 c120 before C121; then the count | in-progress | engine-sheet | [[../plans/2026-12-07-city-hall-before-the-fire]] |
 | pipeline.129 | UNDOCKED two-a-night fixes (builder 12-05): nights 1–2 read (one lost handoff, G-EC46). Next: Wed 12-09 first returning pilot; Acceptance 2 thru Sat 12-12 | in-progress | engine-sheet | [[../plans/2026-12-05-undocked-two-a-night-fixes]] |
 | pipeline.127 | Nia covers UNDOCKED whole: the night's log reaches her as record, built + agy folded (owns her bag, RULES). Read her Mon 2026-12-07 daily | in-progress | engine-sheet | [[../plans/2026-12-04-nia-covers-undocked-whole]] |
+| pipeline.131 | Reporters get what the sheets hold (builder 12-05): Cuts 1, 3, 4 merged. Now Cut 2: the person's workplace + W3 widened (builder 12-06) | in-progress | research-build | [[../plans/2026-12-06-reporters-get-what-the-sheets-hold]] |
 
 ## 4. Queue — ruled, not started (ready)
 
@@ -115,7 +116,6 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | engine.354 | Job tags LIVE stage 102: C119 0 Engine_Errors, Renteria to 0 as ruled. Left: 3 suites owed at the test unlock | ready | engine-sheet | `output/engine-sheet/2026-12-06-e354-job-keys/findings.md` · `output/production_log_run_cycle_c119_gaps.md` §C119 reads |
 | engine.362 | Sports-week columns by name: C119 sighted rows carry Holiday / HolidayPriority / SportsSeason | done-pending-archive | engine-sheet | `output/engine-sheet/2026-12-06-e362-header-drift/findings.md` · `output/production_log_run_cycle_c119_gaps.md` §C119 reads |
 | engine.378 | Leadership succession (builder 12-05): a faith house whose leader retires or dies gets a new one; nothing in the engine does it. Plan at pickup | ready | research-build | [[../plans/2026-12-06-leadership-succession]] |
-| pipeline.131 | Reporters get what the sheets hold (builder 12-05): ten slice seams, then the citizen's wake names their workplace. After the credit move | ready | research-build | [[../plans/2026-12-06-reporters-get-what-the-sheets-hold]] |
 | engine.374 | Weather by neighborhood (builder 12-05): each zone its own sky and range; the climate ranges are his numbers. Plan at pickup | ready | research-build | `docs/for-claude-review/2026-12-04-grok-weather-desk-climate.md` |
 | engine.375 | A business's week is kept (builder 12-05): why it grew or shrank and its spot card, computed in applyBusinessDynamics and dropped. Plan at pickup | ready | research-build | `output/research-build/2026-12-05-grok-scene/fix-map.md` §4 |
 | engine.369 | Retirement path: all 10 calls ruled 12-06 (former-employer field, pension, bonds, return, odds as dials, same money life). Plan next; engine substrate | ready | engine-sheet | `output/engine-sheet/2026-12-06-e369-retirement-paths/findings.md` §5B |

@@ -1904,7 +1904,7 @@ async function main() {
       }
     }
     if (SEAT_ASK && SEAT_ASK.answers.length && packet.v === 'LEP/2') {
-      const amended = require('./livedExperiencePacketV2').appendWorkerQuotes(packet, SEAT_ASK.answers);
+      const amended = require('./livedExperiencePacketV2').appendWorkerQuotes(packet, SEAT_ASK.answers, cycle);   // pipeline.131 Cut 5 (agy re-review): the packet's Cycle
       packet = amended.packet;
       fs.writeFileSync(resolveInRepo(STATE_FILE), JSON.stringify(packet, null, 2));
       log.info('worker answers → manifest: ' + amended.added.length + ' quote(s) (' + SEAT_ASK.answers.map(a => a.name).join(', ') + ')');

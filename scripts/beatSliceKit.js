@@ -313,6 +313,9 @@ const PART_ORDER = { morning: 0, afternoon: 1, evening: 2, night: 3 };
 // The record's own bookkeeping (tier moves, intake, ledger adds, career-state key=value rows) is not a life line — the
 // Lives page has always left it out; the week does the same (agy 2026-12-08 Cut 5 F2: 77 such rows at C119).
 const BOOKKEEPING = /Emerged into Tier|Added to Simulation_Ledger|Updated to Tier|Promoted to Tier|Intake at Tier|Media usage C\d|^[a-z]+=[^|]*\|[a-z]+=/i;
+// The week also leaves out the media desk's own ledger lines (agy Cut 5 re-review: 7 at C119) — the usage count, the fame
+// floor, a tier fading. Lives keeps its own rule (BOOKKEEPING) unchanged; whether Tamsin's page drops these is its own call.
+const WEEK_BOOKKEEPING = /UsageCount now|media usage — permanent|Tier \d+ -> \d+/i;
 const IDS_IN_TEXT = /\s*\((?:POP|BIZ|PRG|HH)-\d+\)/gi;   // a bare id in parentheses, as V2 strips them from profiles
 function tagValue(tag, key) {
   const m = String(tag || '').match(new RegExp('(?:^|\\|)' + key + ':([^|]+)'));
@@ -339,7 +342,7 @@ function sharedText(c) {
 /** One Cycle's life lines indexed for the week: by POPID in record order, the shared counts, program names. */
 function lifeIndex(rows, cycle, programs) {
   const life = (rows || []).filter(r => r && String(r.Cycle) === String(cycle) && String(r.EventText || '').trim() && r.POPID &&
-    !BOOKKEEPING.test(String(r.EventText)));
+    !BOOKKEEPING.test(String(r.EventText)) && !WEEK_BOOKKEEPING.test(String(r.EventText)));
   const byPop = new Map();
   for (const r of life) {
     const p = String(r.POPID).trim().toUpperCase();

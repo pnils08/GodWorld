@@ -117,6 +117,10 @@ t('formatMarkdown prints the card under the person', /- A — undefined\n  - wor
   t('fold: bookkeeping rows are not in the week', wk2.length === 2, JSON.stringify(wk2));
   t('fold: a bare (POP-…) id leaves the text', wk2[0].text === 'the marriage to Test Spouse ended', wk2[0].text);
   t('fold: spot:lift is a line about the spot', wk2[1].lineAbout === 'the spot');
+  const lx3 = K.lifeIndex([L('POP-90010', 'Named in a hard light — UsageCount now 1 (a Bay Tribune culture desk piece, C118)'),
+    L('POP-90010', 'The spotlight moved on — Tier 3 -> 4 (attention faded)'), L('POP-90010', 'Assumed fame at 25 media usage — permanent; Tier 1 floor'),
+    L('POP-90010', 'sat on the porch all evening')], 119, []);
+  t('re-review: the media desk\'s ledger lines are not in the week', K.lifeLines(lx3, 'POP-90010', {}).map(w => w.text).join('|') === 'sat on the porch all evening');
 }
 
 console.log(`beatSliceKit.test: ${pass} passed, ${fail} failed`);

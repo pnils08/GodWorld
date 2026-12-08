@@ -195,9 +195,28 @@ Verified: bench fire with a forced retirement of (a) a tracked Tier 4 renter liv
 | N8 | `.trim()` on Status in the commute and career-mobility reads | agy diff §1.1 | a Status cell with stray whitespace would dodge the skip | declined for Cut 1: live has 0 such cells of 1,085 (read 2026-12-08: Active 1,045, Retired 39, injured 1), and the engine files stay the bytes the sandbox proved. Rides Task 2's edit of the same lines |
 | N6 | Positional column reads in the card builder (`buildCitizenCards.js:984`) | agy §3.3 | — | `:984` is a comment listing positions; an appended column moves none. The card's new read is by header name |
 
+## Builder rulings (2026-12-08, his answers to §Open questions, numbered as asked)
+
+| # | Asked | His words | Read as |
+|---|---|---|---|
+| 1 | The 39 already retired get the same change at one fire | "Yes -" | Task 3 does the former-employer move, the title and the pension |
+| 2 | Their pension base (last pay is gone) | "Pension" | priced from the old title's going rate; an unpriceable title stays 0 |
+| 3 | An owner who retires | "keeps drawing from the business" | no owner rule; the owner draw stands (Task 2 as written) |
+| 4 | `pensionShare` | "40% - sports already have a money system, media and civic 60%?" | 0.40 for ENGINE-clock citizens; 0.60 for MEDIA and CIVIC clock (put back to him as a read, his "?" stands until he confirms); GAME clock untouched (engine.338) |
+| 5 | How often a retiree comes back | "If retired and under 65 ," | a Retired citizen under 65 can come back; 65 and over does not. No new odds: under 65 they stand in the normal doors like any adult without a job (the hire pool's own 18–64 gate, `runCareerEngine.js:1810`) |
+| 6 | Casino and UNDOCKED | "Yes" | Retired rows are eligible at both draws (`casinoLedgerEngine.js:456, 709`) — Task 4 |
+| 7 | The line for the 31 | "Fix quietly" | written under a quiet tag: no owed wake, an explicit no-move dial entry |
+| 8 | The new column on the live sheet | "Yes," | `FormerEmployerBizId` added to the live ledger and Citizen_Archive now |
+| 9 | Bubic and Rushing left as they are | "Yes ," "These are unique cases where they retire from sports but would still be young enough" | Task 3 skips a Retired row that holds a current job by its own title (these two); their employer key stays |
+| 10 | Marriage age | "Let's raise marriage to 65" | `AGE_RANGES.WEDDING.max` 58 → 65 (`generationalEventsEngine.js:80`), every wedding path — Task 5 |
+
+He also asked the retirement and death ages; answered from `generationalEventsEngine.js:83-84, 1393-1429`: retirement rolls from 68 (2% a week, 5% from 70, half for Tier 4, doubled in December, ×1.5 in January; one a week, two in Dec/Jan; Active, not an office holder); death has no floor — 0.01% a week under 65, 0.1% from 65, 0.5% from 75, 1% from 80, 2% from 85, 5% from 90, raised by a health line, winter and a stress holiday.
+
+**What the ages do to rulings 5 and 10** (put to him 12-08): the engine retires nobody before 68, so "comes back if under 65" reaches only the seven Retired rows under 65 today (four former players 38–43, POP-00729 56, POP-00594 58, POP-00114 64) until ruling 7's dials let someone retire earlier; and marriage to 65 still leaves every engine-retired citizen (68+) outside courtship.
+
 ## Open questions
 
-For the builder.
+Answered 2026-12-08 — see §Builder rulings above. The questions stay below as asked.
 
 1. **Do the people already retired get the same change at one fire** — employer moved to the former-employer field, title "Retired …", a pension — written by the engine? Ruling 8 covers their missing line only. Blocks the larger half of Task 3.
 2. **Their last pay is gone** (32 sit at 0). The only source in the code is the going rate for their old job title at a senior level; a few titles cannot be priced at all (one is just "Retired"). Use the going rate and leave the unpriceable ones at 0, or leave all at 0? Blocks Task 3's pension.
@@ -217,6 +236,7 @@ For his eye, not a question: the moment a retiree has a pension, their household
 - 2026-12-08 (engine-sheet) — Created from the 12-06 map and the ten rulings; code re-read at stage 104; live counts at C119; seven cuts, defects first.
 - 2026-12-08 (engine-sheet) — agy plan review HOLD folded: every claim checked (19 agreed, 6 to prove at their cut, 2 wrong, 1 unreachable). Task 2 rewritten in detail; Cut 3 unstacked; Open questions 8–10 added.
 - 2026-12-08 (engine-sheet) — agy re-review folded (7 findings, all confirmed in code; my community-fund ruling was wrong). Cut 1 built on branch `e369-cut1`, commute suite 16/16, 38 engine-loading suites green on the branch.
+- 2026-12-08 (engine-sheet) — Builder answered all ten asks (table §Builder rulings 2026-12-08): pension 40% (60% media/civic, to confirm), owners keep the draw, return under 65, retirees bet, quiet line, column yes, marriage to 65.
 - 2026-12-08 (engine-sheet) — Cut 1 LIVE: PROD stage 105 @240 at 08:18, staged tree = the bench manifest, pull-back identical; suites green on main (employerSuccess 88/88).
 - 2026-12-08 (engine-sheet) — agy Cut 1 diff review SHIP-WITH-FIXES: test fixes made on the branch; the trim declined (0 live cells need it; candidate bytes unchanged); rows A20–A22, N7, N8.
 - 2026-12-08 (engine-sheet) — Cut 1 on the sandbox @299: commute proven by exact prediction (367 cross-hood, not 380); stagnation skip and coworker line by offline tests only. Detail in §Cut 1 proof.

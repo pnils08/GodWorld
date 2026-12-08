@@ -149,15 +149,7 @@ function build(cycle, { root, beats, profiles }) {
   }
 
   // pipeline.111: what Oakland is watching and doing together this week.
-  const add = (popid, why) => {
-    const id = String(popid || '').toUpperCase();
-    if (!/^POP-\d+$/.test(id) || id === SEAT.popid || K.isMediaStaff(profiles, id) || people.some(p => p.popid === id) || people.length >= PEOPLE_CAP) return false;
-    const p = K.personFromProfile(profiles, id, why);
-    if (!p) return false;
-    p.profile = p.profile + ' — ' + why;   // the reason rides where every packet prints the person
-    people.push(p);
-    return true;   // agy Cut 6b F1: the caller can try the next citizen when one is refused
-  };
+  const add = K.personAdder(SEAT, profiles, people, PEOPLE_CAP);   // pipeline.131 Cut 6: one kit rule (was copied here)
   const wsFile = path.join(root, 'output', 'world_summary_c' + cycle + '.md');
   const ws = fs.existsSync(wsFile) ? fs.readFileSync(wsFile, 'utf8').split('\n') : [];
   const evI = ws.findIndex(l => l.startsWith('## Evening Texture'));

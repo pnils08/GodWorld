@@ -123,5 +123,18 @@ t('formatMarkdown prints the card under the person', /- A — undefined\n  - wor
   t('re-review: the media desk\'s ledger lines are not in the week', K.lifeLines(lx3, 'POP-90010', {}).map(w => w.text).join('|') === 'sat on the porch all evening');
 }
 
+// pipeline.131 Cut 6: personAdder — the one rule arts, lifestyle and trends had each copied.
+{
+  const prof = new Map([['POP-95001', { Name: 'Add One', RoleType: 'Clerk', Neighborhood: 'Downtown' }], ['POP-95002', { Name: 'Add Two', Neighborhood: 'Uptown' }],
+    ['POP-95003', { Name: 'Add Staff', 'MED (y/n)': 'y' }], ['POP-95009', { Name: 'The Reporter' }], ['POP-95004', { Name: 'Add Four' }]]);
+  const people = [];
+  const add = K.personAdder({ popid: 'POP-95009' }, prof, people, 2);
+  t('personAdder: a lowercase ledger id is taken, the reason on the profile', add('pop-95001', 'why one') === true && people[0].popid === 'POP-95001' && / — why one$/.test(people[0].profile));
+  t('personAdder: once each', add('POP-95001', 'again') === false && people.length === 1);
+  t('personAdder: not the seat\'s own reporter, not Tribune staff, not a non-ledger id, not an unknown id',
+    [add('POP-95009', 'x'), add('POP-95003', 'x'), add('BIZ-00001', 'x'), add('POP-99999', 'x'), add('', 'x')].every(r => r === false) && people.length === 1);
+  t('personAdder: to the cap', add('POP-95002', 'two') === true && add('POP-95004', 'four') === false && people.length === 2);
+}
+
 console.log(`beatSliceKit.test: ${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

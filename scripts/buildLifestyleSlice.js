@@ -98,14 +98,7 @@ function build(cycle, { root, beats, profiles }) {
   const byName = new Map();
   for (const [popid, p] of profiles) if (p && p.Name) byName.set(String(p.Name).trim(), popid);
   const people = [];
-  const has = popid => people.some(p => p.popid === popid);
-  const add = (popid, why) => {
-    if (popid === SEAT.popid || K.isMediaStaff(profiles, popid) || has(popid) || people.length >= PEOPLE_CAP) return;   // never her own source, never the paper's staff
-    const p = K.personFromProfile(profiles, popid, why);
-    if (!p) return;
-    p.profile = p.profile + ' — ' + why;   // the reason rides where every packet prints the person
-    people.push(p);
-  };
+  const add = K.personAdder(SEAT, profiles, people, PEOPLE_CAP);   // pipeline.131 Cut 6: one kit rule (was copied here)
   for (const t of sectionRows(ws, '### lifestyle-sighting')) {
     const m = t.match(/^sighting \| (.+?) spotted at (.+?) \| ([^|]+)/);
     if (m && byName.has(m[1].trim())) add(byName.get(m[1].trim()), 'C' + cycle + ': spotted at ' + m[2].trim() + ' (' + m[3].trim() + ')');

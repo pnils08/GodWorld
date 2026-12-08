@@ -75,11 +75,11 @@ Rejected: `range: 'Tab!A:A'` / `'Tab!A1'` — still table detection and still IN
 
 | # | Task | Owner | Status |
 |---|------|-------|--------|
-| 1 | Proof matrix on SANDBOX 1004, throwaway tab copied from the live Advancement_Intake1 shape (blank header cols, blank rows 2–221, sparse bottom block) and one from World_Config (blank rows 19–20, B-column number formats): one append each by bare-name `values.append`, `A:A`, `A1`, `appendCells`; record `tableRange` / `updatedRange`, landing row and column, and `FORMATTED_VALUE` of the `lastRun` / `cycleCount` cells before and after. Also: a row wider than the grid's column count; two concurrent `appendCells` of 5 rows each. Control: the bare-name leg must reproduce a shift on the intake duplicate (first value not in A); if it lands clean, the duplicate is not the failing shape and P1 stays open. Needs the test-guard unlock. Tabs removed after. | es | not started |
+| 1 | Proof matrix on SANDBOX 1004, throwaway tab copied from the live Advancement_Intake1 shape (blank header cols, blank rows 2–221, sparse bottom block) and one from World_Config (blank rows 19–20, B-column number formats): one append each by bare-name `values.append`, `A:A`, `A1`, `appendCells`; record `tableRange` / `updatedRange`, landing row and column, and `FORMATTED_VALUE` of the `lastRun` / `cycleCount` cells before and after. Also: a row wider than the grid's column count; two concurrent `appendCells` of 5 rows each. Control: the bare-name leg must reproduce a shift on the intake duplicate (first value not in A); if it lands clean, the duplicate is not the failing shape and P1 stays open. Needs the test-guard unlock. Tabs removed after. | es | done 12-08 (`output/engine-sheet/2026-12-08-i20-task1/RESULTS.md`): bare name lands at J on the 12-06 intake layout (G-EC70 reproduced); `A1` lands inside blank rows and pushes 73 / 341 rows down (trap 8); appendCells lands at A of last+1 on all shapes, 0 rows or formats moved; wider than the grid refused unless `appendDimension` first |
 | 2 | Pure helpers in `lib/sheets.js`: `toCellData_(v)` (the typing above) and `locateAppended_(values, rows)` (bottom-up block match); offline tests in `lib/sheets.test.js` — every type, trailing empties, a later writer's rows below, an identical earlier row, not-found. | es | not started |
-| 3 | `appendRowsDetailed` → `appendCells` + read-back via the helpers; sheetId cache; same signature and return shape. `appendRows` unchanged. | es | not started |
+| 3 | `appendRowsDetailed` → `appendCells` + read-back via the helpers; sheetId + columnCount cache (one `spreadsheets.get`); a row wider than the grid sends `appendDimension` COLUMNS first in the same batchUpdate (P2); same signature and return shape. `appendRows` unchanged. Built in a worktree: crons run from the main tree, so an edit there is live at the next tick. | es | not started |
 | 4 | Offline: run every existing test that mocks or wraps `appendRows` (`diagnosticLedger.test`, `civicFloor.test`, `civisJournal.test`, `jobStatementRows.test`, `citizenPage.test`, `citizenVoice.readMemo.test`, `engine299ModeWriters.test`, `sheets.test`) — all unchanged and passing. | es | not started |
-| 5 | Sandbox proof on the exact candidate: with `GODWORLD_SHEET_ID` set to SANDBOX 1004 after requiring env, call the real `sheets.appendRows` on the Task-1 intake-shaped tab, on a World_Config duplicate (duplicateSheet keeps formats), and two concurrent calls on Reflection_Intake-shaped scratch rows; read back: column A, last+1, no format moved, all 10 concurrent rows present. | es | not started |
+| 5 | Sandbox proof on the exact candidate: with `GODWORLD_SHEET_ID` set to SANDBOX 1004 after requiring env, call the real `sheets.appendRows` on the Task-1 intake-shaped tab, on a World_Config duplicate (duplicateSheet keeps formats), and two concurrent calls on Reflection_Intake-shaped scratch rows; read back: column A, last+1, no format moved, all 10 concurrent rows present. Then the false-miss check on real rows: the last ~50 live rows of each appended tab (Reflection_Intake's wide rows included) appended through the candidate to scratch copies — every read-back matches, 0 throws. The script asserts the sandbox id before every write and prints the `sheets` module path it loaded (the worktree's, not main's). | es | not started |
 | 6 | Shift scan as a read-only one-off in `output/engine-sheet/` (no new `scripts/` file): per appended tab, a row counts as shifted only when its first value sits right of column A **and** fails the alignment test (its key column per header — POPID pattern in a POPID column, a number in Cycle — is blank while the value that belongs there sits in another column); aligned blank-key rows are listed apart. Baseline run before Task 7 must give 0 shifted and the 991 aligned rows listed. | es | not started |
 | 7 | Live: commit (Node only, no clasp push; crons load it on their next run); after the first cron appends, re-run the Task 6 scan: new Reflection_Intake / Citizen_Media_Usage rows at A, shifted 0; DEPLOY_HISTORY note. The `docs/index.md` entry and the ROLLOUT row's plan pointer land in the same commit as this plan. | es | not started |
 
@@ -111,8 +111,8 @@ Callers needing no code change: all 44. One behaviour change: the lib now throws
 
 | # | Claim | Held by | Proof that settles it | Sources |
 |---|---|---|---|---|
-| P1 | `appendCells` lands at A of last-data-row + 1 on the intake shape and moves no format | es | Task 1 | `sportsFeedWriter.js:351`; live Oakland_Sports_Feed scan |
-| P2 | `appendCells` with a row wider than the grid columns: grows or fails | es | Task 1 | — |
+| P1 | `appendCells` lands at A of last-data-row + 1 on the intake shape and moves no format — **held** (Task 1) | es | Task 1 | `sportsFeedWriter.js:351`; live Oakland_Sports_Feed scan |
+| P2 | `appendCells` with a row wider than the grid columns: grows or fails — **fails**; `appendDimension` COLUMNS first in the same batchUpdate lands it whole (Task 1) → Task 3 reads columnCount with the sheetId and widens when needed | es | Task 1 | — |
 | P3 | UNFORMATTED read-back compares equal for every RAW type callers send | es | Task 2 | — |
 
 ### New concepts
@@ -123,9 +123,11 @@ Callers needing no code change: all 44. One behaviour change: the lib now throws
 
 ## Open questions
 
-- Task 1 and Task 5 write throwaway tabs on SANDBOX 1004, and the test-guard hook blocks sandbox runs. Recommended: unlock for those two runs (`! touch /root/GodWorld/.claude/.test-unlock`). — blocks Tasks 1, 5; for the builder.
+- ~~Task 1 and Task 5 need the test unlock~~ — test guard on hold (builder 2026-12-08); Task 1 ran.
 - The 10 direct `values.append` sites in 7 scripts (N1) carry the same defect, three on World_Config. Recommended: a new ROLLOUT row, not this one. — blocks nothing; for the builder.
 
 ## Changelog
+
+- 2026-12-08 (engine-sheet, S820) — Task 1 done on SANDBOX 1004: G-EC70 reproduced (bare name → column J on the 12-06 layout), `A1` pushes rows down, appendCells clean; P2 needs appendDimension. Live intake tab is dense today (82 rows).
 
 - 2026-12-06 (engine-sheet) — Created: append mapped (`lib/sheets.js:196-241`), 44 callers ranked, live scan 0 shifted rows; lead candidate `appendCells` + read-back, proof first.

@@ -1,0 +1,308 @@
+{
+  "startedAt": "2026-12-08T08:34:06.065Z",
+  "runs": [
+    {
+      "shape": "intake",
+      "method": "bare",
+      "tab": "zz_i20_intake_bare",
+      "grid": {
+        "rowCount": 1178,
+        "columnCount": 38
+      },
+      "before": {
+        "lastDataRow": 82,
+        "rows": 82
+      },
+      "tableRange": "zz_i20_intake_bare!A1:U82",
+      "updatedRange": "zz_i20_intake_bare!A83:J83",
+      "after": {
+        "lastDataRow": 83,
+        "rows": 83
+      },
+      "landingRow": 83,
+      "landingCol": 1,
+      "atColumnA": true,
+      "atLastPlusOne": true,
+      "rowsChangedValue": 0,
+      "rowsChangedFormatted": 0,
+      "firstChangedRows": []
+    },
+    {
+      "shape": "intake",
+      "method": "AA",
+      "tab": "zz_i20_intake_AA",
+      "grid": {
+        "rowCount": 1178,
+        "columnCount": 38
+      },
+      "before": {
+        "lastDataRow": 82,
+        "rows": 82
+      },
+      "tableRange": "zz_i20_intake_AA!A1:U82",
+      "updatedRange": "zz_i20_intake_AA!A83:J83",
+      "after": {
+        "lastDataRow": 83,
+        "rows": 83
+      },
+      "landingRow": 83,
+      "landingCol": 1,
+      "atColumnA": true,
+      "atLastPlusOne": true,
+      "rowsChangedValue": 0,
+      "rowsChangedFormatted": 0,
+      "firstChangedRows": []
+    },
+    {
+      "shape": "intake",
+      "method": "A1",
+      "tab": "zz_i20_intake_A1",
+      "grid": {
+        "rowCount": 1178,
+        "columnCount": 38
+      },
+      "before": {
+        "lastDataRow": 82,
+        "rows": 82
+      },
+      "tableRange": "zz_i20_intake_A1!A1:U82",
+      "updatedRange": "zz_i20_intake_A1!A83:J83",
+      "after": {
+        "lastDataRow": 83,
+        "rows": 83
+      },
+      "landingRow": 83,
+      "landingCol": 1,
+      "atColumnA": true,
+      "atLastPlusOne": true,
+      "rowsChangedValue": 0,
+      "rowsChangedFormatted": 0,
+      "firstChangedRows": []
+    },
+    {
+      "shape": "intake",
+      "method": "appendCells",
+      "tab": "zz_i20_intake_appendCells",
+      "grid": {
+        "rowCount": 1178,
+        "columnCount": 38
+      },
+      "before": {
+        "lastDataRow": 82,
+        "rows": 82
+      },
+      "after": {
+        "lastDataRow": 83,
+        "rows": 83
+      },
+      "landingRow": 83,
+      "landingCol": 1,
+      "atColumnA": true,
+      "atLastPlusOne": true,
+      "rowsChangedValue": 0,
+      "rowsChangedFormatted": 0,
+      "firstChangedRows": [],
+      "p2": {
+        "result": "error",
+        "message": "Invalid requests[0].appendCells: Attempting to write column: 38, beyond the last requested column of: 37"
+      }
+    },
+    {
+      "shape": "wc",
+      "method": "bare",
+      "tab": "zz_i20_wc_bare",
+      "grid": {
+        "rowCount": 391,
+        "columnCount": 26,
+        "frozenRowCount": 1
+      },
+      "before": {
+        "lastDataRow": 361,
+        "rows": 361
+      },
+      "tableRange": "zz_i20_wc_bare!A21:C361",
+      "updatedRange": "zz_i20_wc_bare!A362:C362",
+      "after": {
+        "lastDataRow": 362,
+        "rows": 362
+      },
+      "landingRow": 362,
+      "landingCol": 1,
+      "atColumnA": true,
+      "atLastPlusOne": true,
+      "rowsChangedValue": 0,
+      "rowsChangedFormatted": 0,
+      "firstChangedRows": [],
+      "wcFormats": [
+        {
+          "key": "lastRun",
+          "before": "12/6/2026",
+          "after": "12/6/2026",
+          "rowBefore": 24,
+          "rowAfter": 24
+        },
+        {
+          "key": "cycleCount",
+          "before": "119",
+          "after": "119",
+          "rowBefore": 25,
+          "rowAfter": 25
+        }
+      ]
+    },
+    {
+      "shape": "wc",
+      "method": "AA",
+      "tab": "zz_i20_wc_AA",
+      "grid": {
+        "rowCount": 391,
+        "columnCount": 26,
+        "frozenRowCount": 1
+      },
+      "before": {
+        "lastDataRow": 361,
+        "rows": 361
+      },
+      "tableRange": "zz_i20_wc_AA!A21:C361",
+      "updatedRange": "zz_i20_wc_AA!A362:C362",
+      "after": {
+        "lastDataRow": 362,
+        "rows": 362
+      },
+      "landingRow": 362,
+      "landingCol": 1,
+      "atColumnA": true,
+      "atLastPlusOne": true,
+      "rowsChangedValue": 0,
+      "rowsChangedFormatted": 0,
+      "firstChangedRows": [],
+      "wcFormats": [
+        {
+          "key": "lastRun",
+          "before": "12/6/2026",
+          "after": "12/6/2026",
+          "rowBefore": 24,
+          "rowAfter": 24
+        },
+        {
+          "key": "cycleCount",
+          "before": "119",
+          "after": "119",
+          "rowBefore": 25,
+          "rowAfter": 25
+        }
+      ]
+    },
+    {
+      "shape": "wc",
+      "method": "A1",
+      "tab": "zz_i20_wc_A1",
+      "grid": {
+        "rowCount": 391,
+        "columnCount": 26,
+        "frozenRowCount": 1
+      },
+      "before": {
+        "lastDataRow": 361,
+        "rows": 361
+      },
+      "tableRange": "zz_i20_wc_A1!A1:C18",
+      "updatedRange": "zz_i20_wc_A1!A19:C19",
+      "after": {
+        "lastDataRow": 362,
+        "rows": 362
+      },
+      "landingRow": 19,
+      "landingCol": 1,
+      "atColumnA": true,
+      "atLastPlusOne": false,
+      "rowsChangedValue": 341,
+      "rowsChangedFormatted": 341,
+      "firstChangedRows": [
+        21,
+        22,
+        23
+      ],
+      "wcFormats": [
+        {
+          "key": "lastRun",
+          "before": "12/6/2026",
+          "after": "12/6/2026",
+          "rowBefore": 24,
+          "rowAfter": 25
+        },
+        {
+          "key": "cycleCount",
+          "before": "119",
+          "after": "119",
+          "rowBefore": 25,
+          "rowAfter": 26
+        }
+      ]
+    },
+    {
+      "shape": "wc",
+      "method": "appendCells",
+      "tab": "zz_i20_wc_appendCells",
+      "grid": {
+        "rowCount": 391,
+        "columnCount": 26,
+        "frozenRowCount": 1
+      },
+      "before": {
+        "lastDataRow": 361,
+        "rows": 361
+      },
+      "after": {
+        "lastDataRow": 362,
+        "rows": 362
+      },
+      "landingRow": 362,
+      "landingCol": 1,
+      "atColumnA": true,
+      "atLastPlusOne": true,
+      "rowsChangedValue": 0,
+      "rowsChangedFormatted": 0,
+      "firstChangedRows": [],
+      "wcFormats": [
+        {
+          "key": "lastRun",
+          "before": "12/6/2026",
+          "after": "12/6/2026",
+          "rowBefore": 24,
+          "rowAfter": 24
+        },
+        {
+          "key": "cycleCount",
+          "before": "119",
+          "after": "119",
+          "rowBefore": 25,
+          "rowAfter": 25
+        }
+      ]
+    }
+  ],
+  "tabsBefore": 92,
+  "tabsAfter": 92,
+  "benchTitle": "Sandox_104_c109-live_Simulation_Narrative",
+  "intakeSource": {
+    "tab": "Advancement_Intake1",
+    "lastDataRow": 82,
+    "rows": 82
+  },
+  "wcSource": {
+    "tab": "World_Config",
+    "lastDataRow": 361,
+    "rows": 361
+  },
+  "deleted": [
+    "zz_i20_wc_appendCells",
+    "zz_i20_wc_A1",
+    "zz_i20_wc_AA",
+    "zz_i20_wc_bare",
+    "zz_i20_intake_appendCells",
+    "zz_i20_intake_A1",
+    "zz_i20_intake_AA",
+    "zz_i20_intake_bare"
+  ]
+}

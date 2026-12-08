@@ -1,0 +1,112 @@
+{
+  "startedAt": "2026-12-08T08:35:43.584Z",
+  "runs": [
+    {
+      "shape": "intake-12-06-layout",
+      "method": "bare",
+      "before": {
+        "lastDataRow": 294,
+        "rows": 294
+      },
+      "grid": {
+        "rowCount": 344,
+        "columnCount": 31
+      },
+      "tableRange": "zz_i20_live_bare!J222:J294",
+      "updatedRange": "zz_i20_live_bare!J295:S295",
+      "landingRow": 295,
+      "landingCol": 10,
+      "atColumnA": false,
+      "atLastPlusOne": true,
+      "rowsChanged": 0,
+      "firstChangedRows": []
+    },
+    {
+      "shape": "intake-12-06-layout",
+      "method": "AA",
+      "before": {
+        "lastDataRow": 294,
+        "rows": 294
+      },
+      "grid": {
+        "rowCount": 344,
+        "columnCount": 31
+      },
+      "tableRange": "zz_i20_live_AA!A222:A294",
+      "updatedRange": "zz_i20_live_AA!A295:J295",
+      "landingRow": 295,
+      "landingCol": 1,
+      "atColumnA": true,
+      "atLastPlusOne": true,
+      "rowsChanged": 0,
+      "firstChangedRows": []
+    },
+    {
+      "shape": "intake-12-06-layout",
+      "method": "A1",
+      "before": {
+        "lastDataRow": 294,
+        "rows": 294
+      },
+      "grid": {
+        "rowCount": 344,
+        "columnCount": 31
+      },
+      "tableRange": "zz_i20_live_A1!A1:U1",
+      "updatedRange": "zz_i20_live_A1!A2:J2",
+      "landingRow": 2,
+      "landingCol": 1,
+      "atColumnA": true,
+      "atLastPlusOne": false,
+      "rowsChanged": 73,
+      "firstChangedRows": [
+        222,
+        223,
+        224
+      ]
+    },
+    {
+      "shape": "intake-12-06-layout",
+      "method": "appendCells",
+      "before": {
+        "lastDataRow": 294,
+        "rows": 294
+      },
+      "grid": {
+        "rowCount": 344,
+        "columnCount": 31
+      },
+      "p2": {
+        "wideRow": 296,
+        "lastCellLanded": true,
+        "rightAfterProbe": true
+      },
+      "landingRow": 295,
+      "landingCol": 1,
+      "atColumnA": true,
+      "atLastPlusOne": true,
+      "rowsChanged": 0,
+      "firstChangedRows": []
+    }
+  ],
+  "tabsBefore": 92,
+  "liveShape": {
+    "lastDataRow": 82,
+    "rows": 82
+  },
+  "liveBlankRows": 0,
+  "layout": "synthetic 12-06: header + 220 blank rows + 73 rows A/C/J",
+  "baseShape": {
+    "lastDataRow": 294,
+    "rows": 294
+  },
+  "baseMatchesLayout": true,
+  "deleted": [
+    "zz_i20_live_appendCells",
+    "zz_i20_live_A1",
+    "zz_i20_live_AA",
+    "zz_i20_live_bare",
+    "zz_i20_base"
+  ],
+  "tabsAfter": 92
+}

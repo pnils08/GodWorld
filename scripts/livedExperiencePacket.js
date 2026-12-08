@@ -1120,9 +1120,11 @@ function buildWritePacket({ cycle, desk, reporter, story, approach, angleInput, 
           .filter(c => wide || wanted.has(c.pop))
           .map(c => ({ pop: c.pop, name: c.name, profile: c.profile,
             quotationEligible: usable.some(q => q.pop === c.pop), src: c.src || 'packet.W1.exposure',
-            ...personCard(c) }));   // pipeline.131 Cut 2
+            // a roster seat (Voices) prints no card — no staff count — whatever path brought the subject (agy Cut 5 F1)
+            ...(wide ? personCard(c) : {}) }));   // pipeline.131 Cut 2
       })(),
       sources: usable,
+      ...(angleInput && angleInput.exposure && angleInput.exposure.writerSubjects === 'quoted' ? { writerSubjects: 'quoted' } : {}),
       excludedLeads: leads.concat((anglePlan && anglePlan.unverifiedLead || [])
         .map(text => ({ from: reporter && reporter.name || 'reporter-plan', text, usable: false }))),
     },

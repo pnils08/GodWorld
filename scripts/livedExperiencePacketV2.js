@@ -329,7 +329,8 @@ function buildWritePacket(args) {
     if (present) present.quotationEligible = true;
     else packet.exposure.subjects.push({ pop: source.holderPopid, name: source.speakerName,
       profile: source.speakerName + ' — civic office holder',
-      quotationEligible: true, src: source.filePath, ...v1.personCard({ work: v1.workForPop(source.holderPopid) }) });
+      quotationEligible: true, src: source.filePath,
+      ...(packet.exposure.writerSubjects === 'quoted' ? {} : v1.personCard({ work: v1.workForPop(source.holderPopid) })) });
   }
   const factMap = new Map(packet.known.map(claim => [claim.id, claim]));
   for (const row of interviews) {
@@ -773,7 +774,8 @@ function appendWorkerQuotes(packet, answers) {
     next.manifest.approvedQuotes.push({ id, speakerId: pop, speakerName: a.name, text, factIds: [], sourceKind: 'worker-answer', src });
     next.exposure.sources.push({ id, pop, name: a.name, quote: text, factIds: [], src, sourceKind: 'worker-answer' });
     const profile = clean(a.name + ' — ' + (a.title || 'city worker'), 300);
-    const card = v1.personCard({ work: v1.workForPop(pop) });   // pipeline.131 Cut 2 (agy 2026-12-08 F4)
+    // pipeline.131 Cut 2 (agy F4); none on a roster seat's writer list (agy Cut 5 F1 — Voices: "never a count")
+    const card = next.exposure.writerSubjects === 'quoted' ? {} : v1.personCard({ work: v1.workForPop(pop) });
     if (!next.exposure.subjects.some(x => x.pop === pop)) next.exposure.subjects.push({ pop, name: a.name, profile, quotationEligible: true, src, ...card });
     const subj = next.manifest.approvedSubjects.find(x => x.id === pop);
     if (subj) subj.quotationEligible = true;

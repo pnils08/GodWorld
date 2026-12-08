@@ -21,7 +21,7 @@
  *       sociability scales it; an already-bonded pair spends the meeting
  *   P1  deepening: a neighbor at 6+ in a shared week → friendship with one Bond line each side; one side absent
  *       → no flip; FAMILY never flips; a just-deepened bond does not turn romantic the same week
- *   A1  the wedding window 24–58: a romance at 57 marries, at 59 waits
+ *   A1  the wedding window 24–68 (engine.369: builder 2026-12-08 "68"): a romance at 67 marries, at 69 waits
  *   G1  GC courtship: the matured wedding marries the one Courting row of that name (not a same-name active
  *       row), writes UNI/MED/CIV no; two Courting rows of one name → no wedding; out of the window → waits;
  *       the start draws an aligned GC, near hood first, else the city; none aligned → nothing
@@ -267,10 +267,12 @@ function weddingCtx(byA, byB) {
     rng: () => 0.5, ss: { getSheetByName: () => null }, _bondNameLookup: {} }, bond, rows, m: LH.indexOf('MaritalStatus') };
 }
 {
-  const w57 = weddingCtx(2042 - 57, 2042 - 50); B.processRomanceAndMarriage_(w57.ctx);
-  assert('A1 a grown romance at 57 marries (a divorced partner can)', w57.rows[0][w57.m] === 'married' && w57.rows[1][w57.m] === 'married');
-  const w59 = weddingCtx(2042 - 59, 2042 - 50); B.processRomanceAndMarriage_(w59.ctx);
-  assert('A1 at 59 the romance waits', w59.rows[0][w59.m] === 'single' && w59.bond.bondType === 'romantic');
+  const w57 = weddingCtx(2042 - 67, 2042 - 50); B.processRomanceAndMarriage_(w57.ctx);
+  assert('A1 a grown romance at 67 marries (a divorced partner can)', w57.rows[0][w57.m] === 'married' && w57.rows[1][w57.m] === 'married');
+  const w59 = weddingCtx(2042 - 69, 2042 - 50); B.processRomanceAndMarriage_(w59.ctx);
+  const w68 = weddingCtx(2042 - 68, 2042 - 50); B.processRomanceAndMarriage_(w68.ctx);
+  assert('A1 at 68, the top of the window, the romance marries', w68.rows[0][w68.m] === 'married');
+  assert('A1 at 69 the romance waits', w59.rows[0][w59.m] === 'single' && w59.bond.bondType === 'romantic');
 }
 
 // ── G1 GC courtship (cut 2, ruling 12; codex H4/H5) ────────────────────────────
@@ -307,9 +309,9 @@ global.deriveDebtLevel_ = () => 0; global.deriveNetWorth_ = () => 1000; global.e
   const unst = gcWorld({ bond: 'Rui Moss', stamp: false, gcs: [['Rui', 'Moss', 41, '', 'Laurel', 'Baker', 'Courting', 'male']] });
   B.processGCCourtship_(unst.ctx);
   assert('G1 an unstamped courtship bond fails closed — no wedding, it waits (codex A2)', unst.rows.length === 1 && unst.bonds[0].bondType === 'romantic');
-  const old = gcWorld({ ageA: 60, bond: 'Rui Moss', gcs: [['Rui', 'Moss', 55, '', 'Uptown', 'Chef', 'Courting', 'male']] });
+  const old = gcWorld({ ageA: 70, bond: 'Rui Moss', gcs: [['Rui', 'Moss', 55, '', 'Uptown', 'Chef', 'Courting', 'male']] });
   B.processGCCourtship_(old.ctx);
-  assert('G1 a matured courtship outside 24–58 waits', old.rows.length === 1);
+  assert('G1 a matured courtship outside 24–68 waits', old.rows.length === 1);
   // start: 20% gate (0.1), single pick (0), GC pick (0)
   const near = gcWorld({ rng: seq([0.1, 0, 0]), gcs: [['Far', 'One', 42, '', 'Laurel', 'Chef', 'active', 'male'], ['Near', 'Two', 44, '', 'Uptown', 'Chef', 'active', 'male'], ['Young', 'Three', 22, '', 'Downtown', 'Chef', 'active', 'male']] });
   B.processGCCourtship_(near.ctx);
@@ -353,13 +355,13 @@ global.deriveDebtLevel_ = () => 0; global.deriveNetWorth_ = () => 1000; global.e
   const noAge = gcWorld({ bond: 'Rui Moss', gcs: [['Rui', 'Moss', '', '', 'Laurel', 'Baker', 'Courting', 'male']] });
   B.processGCCourtship_(noAge.ctx);
   assert('G2 a GC with no age on record never marries (no 35 default)', noAge.rows.length === 1);
-  const at58 = gcWorld({ ageA: 58, bond: 'Rui Moss', gcs: [['Rui', 'Moss', 50, '', 'Laurel', 'Baker', 'Courting', 'male']] });
+  const at58 = gcWorld({ ageA: 68, bond: 'Rui Moss', gcs: [['Rui', 'Moss', 50, '', 'Laurel', 'Baker', 'Courting', 'male']] });
   B.processGCCourtship_(at58.ctx);
-  const at59 = gcWorld({ ageA: 59, bond: 'Rui Moss', gcs: [['Rui', 'Moss', 50, '', 'Laurel', 'Baker', 'Courting', 'male']] });
+  const at59 = gcWorld({ ageA: 69, bond: 'Rui Moss', gcs: [['Rui', 'Moss', 50, '', 'Laurel', 'Baker', 'Courting', 'male']] });
   B.processGCCourtship_(at59.ctx);
-  const gc59 = gcWorld({ ageA: 50, bond: 'Rui Moss', gcs: [['Rui', 'Moss', 59, '', 'Laurel', 'Baker', 'Courting', 'male']] });
+  const gc59 = gcWorld({ ageA: 50, bond: 'Rui Moss', gcs: [['Rui', 'Moss', 69, '', 'Laurel', 'Baker', 'Courting', 'male']] });
   B.processGCCourtship_(gc59.ctx);
-  assert('G2 the GC wedding window: 58 marries, 59 waits (either side)', at58.rows.length === 2 && at59.rows.length === 1 && gc59.rows.length === 1);
+  assert('G2 the GC wedding window: 68 marries, 69 waits (either side)', at58.rows.length === 2 && at59.rows.length === 1 && gc59.rows.length === 1);
   const st = gcWorld({ rng: seq([0.1, 0, 0]), gcs: [['Near', 'Two', 44, '', 'Uptown', 'Chef', 'active', 'male']] });
   B.processGCCourtship_(st.ctx);
   const sb = st.ctx.summary.relationshipBonds[0];

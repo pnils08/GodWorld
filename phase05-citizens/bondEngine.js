@@ -491,7 +491,8 @@ function ensureBondEngineData_(ctx) {
             for (var lr = 0; lr < ledgerRows.length; lr++) {
               var lrow = ledgerRows[lr];
               var status = lStatus >= 0 ? String(lrow[lStatus] || '').toLowerCase() : 'active';
-              if (status === 'deceased' || status === 'retired' || status === 'inactive' ||
+              // engine.369 Cut 3 (builder 2026-12-06: bonds "Yes, like any adult"): a Retired citizen is in the lookup.
+              if (status === 'deceased' || status === 'inactive' ||
                   status === 'traded' || status === 'pending') continue; // engine.64c: traded/pending form no bonds
 
               var first = lFirst >= 0 ? (lrow[lFirst] || '').toString().trim() : '';
@@ -2353,8 +2354,8 @@ function buildBondLedgerIndex_(ctx) {
   var map = {};
   for (var r = 0; r < rows.length; r++) {
     var row = rows[r];
-    var status = (row[iStatus] || 'active').toString().toLowerCase();
-    if (status !== 'active') continue;
+    var status = (String(row[iStatus] == null ? '' : row[iStatus]).trim() || 'active').toLowerCase();
+    if (status !== 'active' && status !== 'retired') continue; // engine.369 Cut 3: a retiree bonds, courts and marries like any adult
     map[row[iPop]] = {
       idx: r,
       name: ((row[iFirst] || '') + ' ' + (row[iLast] || '')).trim(),

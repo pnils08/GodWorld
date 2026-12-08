@@ -612,8 +612,8 @@ function calculateCitizenIncomes_(ctx) {
     // engine.135 D5 (S398, builder direction point 16): retired or deceased →
     // Income 0. The sports layer is exempt outright (a retired athlete's
     // number is the game engine's, S319) — isSportsLayerRow_ from
-    // educationCareerEngine.js. Status 'retired' or CareerStage 'retired'
-    // both count; 'inactive' keeps its old skip.
+    // educationCareerEngine.js. Status 'retired' is the test (the stored
+    // CareerStage is not read here); 'inactive' keeps its old skip.
     var sportsRow = isSportsLayerRow_(row, iClockMode, iEconKey);
     if (sportsRow) continue; // engine.162: GAME only (Direction pt 12); CIVIC/MEDIA rejoined 2026-09-04
     // Retirement is an EVENT — Status=Retired — never an age and never the

@@ -154,14 +154,18 @@ function buildCommuteFlows_(ctx) {
     if (!home) continue;
 
     // Only people currently living a life in Oakland commute.
+    var st = '';
     if (iStatus >= 0) {
-      var st = String(row[iStatus] || '').toLowerCase();
+      st = String(row[iStatus] || '').toLowerCase();
       if (st === 'deceased' || st === 'inactive' || st === 'departed' || st === 'traded') continue;
     }
     stats.citizens++;
 
     var work = null;
     var emp = iEmp >= 0 ? String(row[iEmp] || '').trim() : '';
+    // engine.369 Cut 1: a Retired citizen's employer key is the job they left — it sends nobody across town.
+    // They spend the day where they live, like anyone without a workplace.
+    if (st === 'retired') emp = '';
 
     if (!emp || emp === 'SELF_EMPLOYED') {
       // Works from or near home. The diagonal is a real pattern here — a

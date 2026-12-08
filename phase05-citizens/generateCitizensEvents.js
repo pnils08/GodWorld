@@ -2091,7 +2091,7 @@ function generateCitizensEvents_(ctx) {
   // =========================================================================
   // PREVIOUS EVENING POOL (carry-forward from last cycle)
   // =========================================================================
-  function previousEveningPool_(neighborhood, outaboutMult, selfName, homeHood) {
+  function previousEveningPool_(neighborhood, outaboutMult, selfName, homeHood, noCoworkers) {
     var pool = [];
     var prev = S.previousEvening;
     if (!prev) return pool;
@@ -2169,7 +2169,8 @@ function generateCitizensEvents_(ctx) {
     if (vol >= 7) {
       pool.push(makeEntry("still feeling the energy from last night's city buzz",
         ["source:prevEvening", "evening:nightlife"], 1.1, false));
-      pool.push(makeEntry("overheard coworkers talking about last night's scene",
+      // engine.369 Cut 1: a Retired citizen has no coworkers to overhear (the work-texture gate's rule, S277).
+      if (!noCoworkers) pool.push(makeEntry("overheard coworkers talking about last night's scene",
         ["source:prevEvening", "evening:nightlife"], 1.0, false));
     } else if (vol <= 2) {
       pool.push(makeEntry("noticed the city was quieter than usual last night",
@@ -3688,7 +3689,7 @@ function generateCitizensEvents_(ctx) {
     // engine.356: the citizen's own name (nobody spots themselves) and their folded parent hood (a
     // child-area resident lives in the hood the evening's places are filed under).
     var prevEveSelf = (((iFirst >= 0 ? row[iFirst] : "") || "") + " " + ((iLast >= 0 ? row[iLast] : "") || "")).trim();
-    var prevEvePool = previousEveningPool_(neighborhood, dialBands ? dialBands.mult.outabout : 1.0, prevEveSelf, citizenHood);
+    var prevEvePool = previousEveningPool_(neighborhood, dialBands ? dialBands.mult.outabout : 1.0, prevEveSelf, citizenHood, status === "retired");
     for (var pei = 0; pei < prevEvePool.length; pei++) {
       pool.push(makeEntry(prevEvePool[pei].text, mergeTags(prevEvePool[pei].tags, calendarTags), prevEvePool[pei].weight, false));
     }

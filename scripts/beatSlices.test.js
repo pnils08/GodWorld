@@ -256,7 +256,7 @@ try {
   ok('bartender at "BART Bar" never attaches', !JSON.stringify(t.citizens).includes('Bartender'));
   ok('profile shape', t.citizens[0].profile === 'Test Operator — Transit Operator (AC Transit) — Test Transit Agency');
   // TRANSIT-SLICE-2 — the week header, the chaos car on the line, the citizens who lived a transit line
-  ok('version bumped (cache refuses the old slice)', t.version === 'TRANSIT-SLICE-4');
+  ok('version bumped (cache refuses the old slice)', t.version === 'TRANSIT-SLICE-5');
   ok('week header unions the engine causes once', (() => { const w = t.facts.find(f => /^The week on the line — every cause on the record this cycle, once: /.test(f.text)); return !!w && /game day: Test Park; storm front/.test(w.text) && (w.text.match(/storm front/g) || []).length === 1; })());
   ok('day type: no frame = ordinary weekday', t.facts.some(f => /^Day type this cycle: ordinary weekday — no citywide cut\./.test(f.text)));
   ok('weather on the record', t.facts.some(f => f.text === 'Weather this cycle: overcast, 52°F' && /Cycle_Weather/.test(f.src)));

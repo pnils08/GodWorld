@@ -21,7 +21,7 @@ const K = require('./beatSliceKit');
 const SEAT = {
   slug: 'trevor-shimizu', name: 'Trevor Shimizu', popid: 'POP-00155', desk: 'civic',
   kind: 'beat-transit', domain: 'transit', artifact: 'transit', builder: 'buildTransitSlice.js',
-  version: 'TRANSIT-SLICE-4', nameRe: /trevor\s*shimizu/i,
+  version: 'TRANSIT-SLICE-5', nameRe: /trevor\s*shimizu/i,
   tabs: ['Transit_Metrics', 'Employment_Roster', 'Business_Ledger', 'Cycle_Weather', 'LifeHistory_Log'],
   approach: '',
   roomIsYours: '',
@@ -47,9 +47,10 @@ function build(cycle, { root, beats, profiles }) {
   const prevBy = new Map(prev.map(r => [keyOf(r), r]));
   const src = 'output/beats/Transit_Metrics.jsonl Cycle ' + cycle;
   const isStation = r => (r.Station || '') !== '';
-  // Cause: the engine's Factors column (post-causal-frame cycles) names why a
-  // row moved; older rows fall back to the Notes texture column.
-  const causeOf = r => r.Factors || r.Notes || null;
+  // Cause: the engine's Factors column names why a row moved; the Notes column is what the platform looked like
+  // (pipeline.131 Cut 6: all 8 C119 stations carry both, and Factors used to hide the note — now both print; a row with
+  // one of them prints it as before. "noted", not "on the platform": corridor rows are roads).
+  const causeOf = r => (r.Factors && r.Notes ? r.Factors + '; noted: ' + r.Notes : (r.Factors || r.Notes || null));
   const stations = rows.filter(isStation).map(r => {
     const p = prevBy.get(keyOf(r));
     const rid = K.num(r.RidershipVolume), otp = K.num(r.OnTimePerformance);

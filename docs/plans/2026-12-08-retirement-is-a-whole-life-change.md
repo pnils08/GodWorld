@@ -212,6 +212,8 @@ Verified: bench fire with a forced retirement of (a) a tracked Tier 4 renter liv
 
 He also asked the retirement and death ages; answered from `generationalEventsEngine.js:83-84, 1393-1429`: retirement rolls from 68 (2% a week, 5% from 70, half for Tier 4, doubled in December, ×1.5 in January; one a week, two in Dec/Jan; Active, not an office holder); death has no floor — 0.01% a week under 65, 0.1% from 65, 0.5% from 75, 1% from 80, 2% from 85, 5% from 90, raised by a health line, winter and a stress holiday.
 
+Confirmed by him the same morning: #4 "confirmed" (0.40 ENGINE clock, 0.60 MEDIA and CIVIC, GAME untouched); #5 "ok" and "ok on coming back under 65"; marriage: "marriage a little higher" than 65 — the number is his, asked.
+
 **What the ages do to rulings 5 and 10** (put to him 12-08): the engine retires nobody before 68, so "comes back if under 65" reaches only the seven Retired rows under 65 today (four former players 38–43, POP-00729 56, POP-00594 58, POP-00114 64) until ruling 7's dials let someone retire earlier; and marriage to 65 still leaves every engine-retired citizen (68+) outside courtship.
 
 ## Open questions
@@ -236,6 +238,7 @@ For his eye, not a question: the moment a retiree has a pension, their household
 - 2026-12-08 (engine-sheet) — Created from the 12-06 map and the ten rulings; code re-read at stage 104; live counts at C119; seven cuts, defects first.
 - 2026-12-08 (engine-sheet) — agy plan review HOLD folded: every claim checked (19 agreed, 6 to prove at their cut, 2 wrong, 1 unreachable). Task 2 rewritten in detail; Cut 3 unstacked; Open questions 8–10 added.
 - 2026-12-08 (engine-sheet) — agy re-review folded (7 findings, all confirmed in code; my community-fund ruling was wrong). Cut 1 built on branch `e369-cut1`, commute suite 16/16, 38 engine-loading suites green on the branch.
+- 2026-12-08 (engine-sheet) — `FormerEmployerBizId` added empty, 08:33 CST: live + bench ledger col BD (56), Citizen_Archive col BD before ArchiveReason (63); archive contract holds, 0 data cells written, 60 archive rows keep their reason. Script + rollback `output/engine-sheet/2026-12-08-e369-plan/addFormerEmployerColumn.js`.
 - 2026-12-08 (engine-sheet) — Builder answered all ten asks (table §Builder rulings 2026-12-08): pension 40% (60% media/civic, to confirm), owners keep the draw, return under 65, retirees bet, quiet line, column yes, marriage to 65.
 - 2026-12-08 (engine-sheet) — Cut 1 LIVE: PROD stage 105 @240 at 08:18, staged tree = the bench manifest, pull-back identical; suites green on main (employerSuccess 88/88).
 - 2026-12-08 (engine-sheet) — agy Cut 1 diff review SHIP-WITH-FIXES: test fixes made on the branch; the trim declined (0 live cells need it; candidate bytes unchanged); rows A20–A22, N7, N8.

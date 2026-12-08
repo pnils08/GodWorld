@@ -98,5 +98,23 @@ check('Temescal inbound counts only the worker', ctxR.summary.commuteInbound.Tem
 check('Retired UNTRACKED / city-wide keys are not unresolved', stR.unresolved === 0 && stR.offLedger === 0 && stR.nonHoodWorkplace === 0, JSON.stringify(stR));
 check('all four still counted as citizens; three on the diagonal', stR.citizens === 4 && stR.sameHood === 3 && stR.crossHood === 1, JSON.stringify(stR));
 
+console.log('\nretirees in hospital or custody (Cut 2):');
+const ctxH = {
+  summary: { canonHoods: CANON_HOODS },
+  ss: { getSheetByName(n) { return n === 'Business_Ledger' ? sheetOf(biz) : null; } },
+  ledger: { headers: headers.concat(['CareerStage']), rows: [
+    ['POP-30', 'Fruitvale', 'BIZ-1', 'hospitalized', 'retired'],  // a retiree in hospital: home
+    ['POP-31', 'Fruitvale', 'BIZ-1', 'detained', 'retired'],      // a retiree in custody: home
+    ['POP-32', 'Fruitvale', 'BIZ-1', 'Active', 'retired'],        // Active with a stale stage: still commutes
+    ['POP-33', 'Fruitvale', 'BIZ-1', 'hospitalized', 'senior'],   // a worker in hospital: as before
+    ['POP-34', 'Fruitvale', 'BIZ-1', ' Retired ', 'senior'],      // stray whitespace
+    ['POP-35', 'Fruitvale', 'BIZ-1', '', 'retired'],              // blank Status reads Active, as before
+  ] },
+};
+E.buildCommuteFlows_(ctxH);
+const fH = ctxH.summary.commuteFlows;
+check('three stay home (hospital, custody, whitespace), three cross (stale-stage Active, hospitalized worker, blank Status)',
+  fH.Fruitvale.Fruitvale === 3 && fH.Fruitvale.Temescal === 3, JSON.stringify(fH));
+
 console.log('\n' + pass + '/' + (pass + fail) + ' passed');
 process.exit(fail ? 1 : 0);

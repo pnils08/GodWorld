@@ -142,6 +142,7 @@ function buildCommuteFlows_(ctx) {
   var iHood = headers.indexOf('Neighborhood');
   var iEmp = headers.indexOf('EmployerBizId');
   var iStatus = headers.indexOf('Status');
+  var iStageRet = headers.indexOf('CareerStage'); // engine.369 Cut 2
   if (iHood < 0) {
     Logger.log('buildCommuteFlows_: Simulation_Ledger has no Neighborhood — skipped');
     return S.commuteFlows;
@@ -156,7 +157,7 @@ function buildCommuteFlows_(ctx) {
     // Only people currently living a life in Oakland commute.
     var st = '';
     if (iStatus >= 0) {
-      st = String(row[iStatus] || '').toLowerCase();
+      st = String(row[iStatus] || '').trim().toLowerCase();
       if (st === 'deceased' || st === 'inactive' || st === 'departed' || st === 'traded') continue;
     }
     stats.citizens++;
@@ -165,7 +166,10 @@ function buildCommuteFlows_(ctx) {
     var emp = iEmp >= 0 ? String(row[iEmp] || '').trim() : '';
     // engine.369 Cut 1: a Retired citizen's employer key is the job they left — it sends nobody across town.
     // They spend the day where they live, like anyone without a workplace.
-    if (st === 'retired') emp = '';
+    // Cut 2: a retiree in hospital or custody carries the hospital's or the court's Status; the stage the event
+    // set marks them (stage AND not Active: an Active row with a stale 'retired' stage still commutes).
+    if (st === 'retired' || (st !== '' && st !== 'active' && iStageRet >= 0 &&
+        String(row[iStageRet] || '').trim().toLowerCase() === 'retired')) emp = '';
 
     if (!emp || emp === 'SELF_EMPLOYED') {
       // Works from or near home. The diagonal is a real pattern here — a

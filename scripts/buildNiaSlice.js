@@ -130,6 +130,7 @@ function citizenInfoFor(popids) {
       // "District Attorney"); the career lines come from the sports feed below.
       roleType: String(r.RoleType || '').trim() || null,
       employerBizId: String(r.EmployerBizId || '').trim() || null,
+      formerEmployerBizId: String(r.FormerEmployerBizId || '').trim() || null,
       tier: String(r.Tier || '').trim() || null,
     };
     if (Object.keys(out).length === want.size) break;

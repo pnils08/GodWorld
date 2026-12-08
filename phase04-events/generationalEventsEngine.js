@@ -212,6 +212,10 @@ function runGenerationalEngine_(ctx) {
   // Validate at engine entry so a missing key fails before a death can emit an
   // unpersistable/defaulted cascade. getGriefConfig_ caches on ctx.
   getGriefConfig_(ctx);
+  // engine.369 Cut 2: both pension dials are read before any row moves. A throw inside the loop would leave a
+  // citizen Retired at full pay (the phase wrapper logs the error and the Cycle goes on to commit).
+  pensionShareFor_(ctx, 'ENGINE');
+  pensionShareFor_(ctx, 'CIVIC');
   var header = ctx.ledger.headers;
   var rows = ctx.ledger.rows;
   if (!rows.length) return;
@@ -246,6 +250,9 @@ function runGenerationalEngine_(ctx) {
   var iSchoolQuality = idx("SchoolQuality");   // education loop (S409) — four-year vs associate's
   var iSkillTags = idx("SkillTags");           // engine.149 (S412) — the graduation follows the citizen's current field
   var iGenderCol = idx("Gender"); // engine.57 P6 — births need parent sex + child sex
+  // engine.369 Cut 2 — the cells a retirement moves.
+  var iIncomeRet = idx("Income"), iEmpRet = idx("EmployerBizId"), iFormerEmp = idx("FormerEmployerBizId");
+  var iRoleRet = idx("RoleType"), iStageRet = idx("CareerStage");
   var iSpouseG = idx("SpouseId");   // engine.339 — a spouse on the ledger is a parent too; both inside the window
 
   // LifeHistory_Log handle removed S204 B2 — appends route through queueAppendIntent_.
@@ -659,6 +666,9 @@ function runGenerationalEngine_(ctx) {
           row[iStatus] = "Retired";
           ledgerStatus = "Retired";
           status = "retired";
+          applyRetirementLife_(ctx, row, tier, {
+            income: iIncomeRet, employer: iEmpRet, former: iFormerEmp, role: iRoleRet, stage: iStageRet, clock: iClock, econ: idx("EconomicProfileKey")
+          });
         }
         triggerRetirementCascade_(ctx, popId, name, tierRole, neighborhood, cycle, calendarContext);
         updatedRows[r] = true;
@@ -1410,6 +1420,52 @@ function checkRetirement_(ctx, popId, age, lifeHistory, tier, cal) {
   ];
 
   return { type: MILESTONE_TYPES.RETIREMENT, description: pick_(ctx, descriptions), tag: "Retirement", season: cal.season };
+}
+
+/**
+ * engine.369 Cut 2 (builder rulings 2026-12-06 and 2026-12-08) — what a retirement changes on the row, at the
+ * event, for a citizen going Active -> Retired:
+ *   pension   Tier 3-4: Income <- round(last pay x share). Share is World_Config pensionShare ("40%"), or
+ *             pensionShareMediaCivic for a MEDIA / CIVIC clock ("media and civic 60%"). GAME is the sports
+ *             money system's ("sports already have a money system") and Tier 1-2 moves by story: both untouched.
+ *             An owner's Income is re-set by applyOwnerDraw_ later this Cycle ("keeps drawing from the business").
+ *   employer  FormerEmployerBizId <- the key as it stands; EmployerBizId <- blank.
+ *   title     RoleType <- "Retired <title>" unless it already begins retired / former / ex-.
+ *   stage     CareerStage <- retired (keeps a hospitalized retiree out of the extended-stay pay cut).
+ * A missing dial throws (ADR-0015: ensureEngine369Config_ self-arms at open). Pure on the row; returns what moved.
+ */
+function pensionShareFor_(ctx, clockMode) {
+  var mode = String(clockMode || '').trim().toUpperCase();
+  var key = (mode === 'MEDIA' || mode === 'CIVIC') ? 'pensionShareMediaCivic' : 'pensionShare';
+  var raw = ctx && ctx.config ? ctx.config[key] : null;
+  var v = (raw == null || String(raw).trim() === '') ? NaN : Number(raw); // a blank or spaces-only cell is missing, not 0
+  if (isNaN(v) || v < 0 || v > 1) throw new Error('engine.369: World_Config ' + key + ' missing or out of 0-1 — ensureEngine369Config_ did not run (ADR-0015)');
+  return v;
+}
+
+function applyRetirementLife_(ctx, row, tier, ix) {
+  var out = { pension: null, former: null, title: null };
+  var mode = ix.clock >= 0 ? String(row[ix.clock] || '').trim().toUpperCase() : '';
+  var t = Number(tier);
+  // the sports layer by the same test the wealth engine uses (GAME clock or the SPORTS_OVERRIDE key)
+  var sports = mode === 'GAME' || (ix.econ >= 0 && String(row[ix.econ] || '').trim() === 'SPORTS_OVERRIDE');
+  if (ix.income >= 0 && !sports && t !== 1 && t !== 2) {
+    var lastPay = Number(row[ix.income]) || 0;
+    out.pension = lastPay > 0 ? Math.round(lastPay * pensionShareFor_(ctx, mode)) : 0;
+    row[ix.income] = out.pension;
+  }
+  if (ix.employer >= 0 && ix.former >= 0) {
+    var key = String(row[ix.employer] == null ? '' : row[ix.employer]).trim();
+    if (key) row[ix.former] = key;
+    row[ix.employer] = '';
+    out.former = key;
+  }
+  if (ix.role >= 0) {
+    var title = String(row[ix.role] == null ? '' : row[ix.role]).trim();
+    if (title && !/^(retired|former|ex-)/i.test(title)) { row[ix.role] = 'Retired ' + title; out.title = row[ix.role]; }
+  }
+  if (ix.stage >= 0) row[ix.stage] = 'retired';
+  return out;
 }
 
 function checkDeath_(ctx, popId, age, lifeHistory, tier, cal) {

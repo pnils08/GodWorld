@@ -22,6 +22,9 @@ const mk = () => [
   ['POP-D', 'Dee', 'Dead', 'deceased', 'senior', 10, 'kept', 'BIZ-00001'],
   ['POP-S', 'Sam', 'Stale', 'Active', 'retired', 10, '', 'BIZ-00001'],        // Active with the old age-65 stage stamp: still read
   ['POP-Q', 'Quy', 'Quit', 'Retired', 'senior', 10, 'kept', 'BIZ-00001'],     // Retired by Status, stage never changed: skipped
+  ['POP-W', 'Wyn', 'Ward', 'hospitalized', 'retired', 10, 'kept', 'BIZ-00001'], // Cut 2: a retiree in hospital
+  ['POP-C', 'Cal', 'Cell', 'detained', 'retired', 10, 'kept', 'BIZ-00001'],     // Cut 2: a retiree in custody
+  ['POP-T', 'Tess', 'Trim', ' Retired ', 'senior', 10, 'kept', 'BIZ-00001'],    // Cut 2: stray whitespace in Status
 ];
 let draws = 0;
 const rows = mk();
@@ -37,7 +40,9 @@ check('a hospitalized worker is still read (not a retirement)', cell('POP-H') ==
 check('the deceased row is untouched, as before', cell('POP-D') === 'kept');
 check('the test is Status, not the stored stage: an Active row staged retired is still read', cell('POP-S') === 'stagnant' && hooks.some(d => /^Sam Stale /.test(d)), JSON.stringify([cell('POP-S'), hooks]));
 check('a Retired row with a working stage is skipped', cell('POP-Q') === 'kept' && !hooks.some(d => /Quy Quit/.test(d)), JSON.stringify([cell('POP-Q'), hooks]));
-check('three rolls drawn: neither Retired row draws one', draws === 3 && res.events === 3, 'draws ' + draws + ' events ' + res.events);
+check('a retiree in hospital or custody is skipped (stage retired, Status not Active)', cell('POP-W') === 'kept' && cell('POP-C') === 'kept' && !hooks.some(d => /Wyn Ward|Cal Cell/.test(d)), JSON.stringify([cell('POP-W'), cell('POP-C'), hooks]));
+check('a Status cell with stray whitespace still reads as Retired', cell('POP-T') === 'kept' && !hooks.some(d => /Tess Trim/.test(d)), JSON.stringify([cell('POP-T'), hooks]));
+check('three rolls drawn: no retiree draws one', draws === 3 && res.events === 3, 'draws ' + draws + ' events ' + res.events);
 
 console.log('\n' + pass + '/' + (pass + fail) + ' passed');
 process.exit(fail ? 1 : 0);

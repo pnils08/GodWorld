@@ -41,7 +41,7 @@ const couple = (ageA, ageB) => [
 
 function rollsFor(rows) {
   const ctx = { config: { cycleCount: CYC, griefDurationCycles: 3, griefHolidayDurationCycles: 5, griefParticipationMultiplier: 0.8,
-      griefPublicActivityMultiplier: 0.75, griefSupportMultiplier: 1.25, griefResponseChance: 0.35 },
+      griefPublicActivityMultiplier: 0.75, griefSupportMultiplier: 1.25, griefResponseChance: 0.35, pensionShare: 0.40, pensionShareMediaCivic: 0.60 }, // engine.369: read at the top of the phase
     summary: { cycleId: CYC, season: 'fall', month: 11 }, rng: () => 0.999,
     ledger: { headers: H.slice(), rows, dirty: false }, ss: null };
   const rolled = [];

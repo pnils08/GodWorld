@@ -327,7 +327,8 @@ Bench C122 (SANDBOX 1004 @301, engine.369 Cut 2, 2026-12-08): POP-00863, Status 
 
 - **What:** commit `d27ce7c38` (12:37 CST 12-08, message prefix `grok:`) changed code on main: the daily citizen-wake cron script (+24: a "move fact" computed from the citizen's week, prepended to what the wake reads and written to the citizen's page as a `move-fact` record), new `scripts/moveWakeFact.js` + test, `scripts/buildCivicDomainSlice.js` (+81) + test, `scripts/buildEconomySlice.js` (+12) + test, `scripts/engine-auditor/detectMathImbalances.js` (+16) + test. `bacfd4b85` and `f3203226b` are review files only.
 - **Live already:** the citizen-wake script is what the four citizen-wake crons run — every wake since 12:37 runs the change (reads it, and writes a page record when a relocation line is in the week). The two slice builders feed reporter packets; the auditor runs in `/engine-review`.
-- **Not done:** nothing reverted, nothing reviewed. research-build's `p131-cut6` edits `buildEconomySlice.js` and `p131-cut7` edits code the wake script loads — told 12:40.
+- **Taken out 13:02 on the builder's word ("Take it out now and we can review it, although the additions don't read as bad concepts we just need to review"):** revert `54eb10566`; the code files are back at their pre-12:37 bytes, tests green; the commit is kept on branch `grok-d27ce7c38-for-review`. No wake ran between 12:37 and 13:02 (wake log last written 12:30; 0 "move fact" lines in any log) — no citizen page was written by it.
+- **Not done:** nothing reviewed. research-build's `p131-cut6` edits `buildEconomySlice.js` and `p131-cut7` edits code the wake script loads — told 12:40.
 - **Owed:** the builder's review of `git show d27ce7c38`; keep, fix or `git revert d27ce7c38` is his call. Lane scope is `AGENTS.md`.
 
 ## LEG: /city-hall (G-R)

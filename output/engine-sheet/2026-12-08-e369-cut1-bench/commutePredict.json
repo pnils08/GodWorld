@@ -1,0 +1,34 @@
+{
+ "stage104": {
+  "stats": {
+   "citizens": 1085,
+   "resolved": 830,
+   "unresolved": 255,
+   "sameHood": 450,
+   "crossHood": 380,
+   "pairs": 115,
+   "nonHoodWorkplace": 181,
+   "noEmployer": 355,
+   "offLedger": 74,
+   "unknownBiz": 0,
+   "unknownHood": 0
+  },
+  "line": "buildCommuteFlows_ v1.1: 830/1085 commuters resolved (380 cross-hood, 450 local), 115 origin-destination pairs, 255 unresolved (181 city-wide/non-hood, 74 off-ledger, 0 dangling biz-id, 0 biz without hood)"
+ },
+ "candidate": {
+  "stats": {
+   "citizens": 1085,
+   "resolved": 843,
+   "unresolved": 242,
+   "sameHood": 476,
+   "crossHood": 367,
+   "pairs": 115,
+   "nonHoodWorkplace": 172,
+   "noEmployer": 384,
+   "offLedger": 70,
+   "unknownBiz": 0,
+   "unknownHood": 0
+  },
+  "line": "buildCommuteFlows_ v1.1: 843/1085 commuters resolved (367 cross-hood, 476 local), 115 origin-destination pairs, 242 unresolved (172 city-wide/non-hood, 70 off-ledger, 0 dangling biz-id, 0 biz without hood)"
+ }
+}

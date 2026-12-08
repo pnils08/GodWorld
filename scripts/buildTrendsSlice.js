@@ -19,8 +19,9 @@
  *     game-night watchers (the game-night-texture row's citizens, their own sports lines), and the moments the
  *     most citizens shared this week, counted
  *   the city's mood across the last three Cycles (world summary)
- * The engine ties a watcher to UNDOCKED and the A's only; no row says who watched which show (a trending page is
- * a future build). No code-written angle or hook.
+ * Who watched which show: the evening lines carried in from the night before (evening:watched / watchedSports) name
+ * the show ("stayed in and watched Art of the City last night") — counted per title, one watcher each on her list
+ * (pipeline.131 Cut 6; the old "no row says who watched which show" was stale). No code-written angle or hook.
  *   The pulse (pipeline.70 seam 3) — output/cron-compare/pulse_c{N}.json from buildPulseSlice.js:
  *     what the citizens' own pages are talking about (THE PAGES SAY) and the loudest voice on each
  *     of the top themes as a person on the record. Absent pulse = no section, a note, nothing else.
@@ -35,7 +36,7 @@ const pulseSlice = require('./buildPulseSlice');
 const SEAT = {
   slug: 'celeste-tran', name: 'Celeste Tran', popid: 'POP-00164', desk: 'wire',
   kind: 'beat-trends', domain: 'trends', artifact: 'trends', builder: 'buildTrendsSlice.js',
-  version: 'TRENDS-SLICE-7', nameRe: /celeste\s*tran/i,
+  version: 'TRENDS-SLICE-8', nameRe: /celeste\s*tran/i,
   tabs: ['Cultural_Ledger', 'Neighborhood_Demographics', 'LifeHistory_Log'],
   // + output/cron-compare/pulse_c{N}.json (pipeline.70), read soft
   approach: '',
@@ -126,7 +127,8 @@ function build(cycle, { root, beats, profiles }) {
   }
 
   // Where people are moving (the drift that is live).
-  const prev = K.prevTabRows(root, 'Neighborhood_Demographics');
+  const prevRaw = K.prevTabRows(root, 'Neighborhood_Demographics');
+  const prev = Number(prevRaw.vs) === Number(cycle) - 1 ? prevRaw : { state: 'NO_PRIOR_CYCLE', vs: null, rows: [] };   // pipeline.131 Cut 6: last cycle only
   const prevBy = new Map(prev.rows.map(r => [K.hoodKey(r.Neighborhood), r]));
   const moves = [];
   for (const r of demoRows) {
@@ -134,7 +136,8 @@ function build(cycle, { root, beats, profiles }) {
     if (!p) continue;
     const dA = K.num(r.Adults) != null && K.num(p.Adults) != null ? K.num(r.Adults) - K.num(p.Adults) : 0;
     const dS = K.num(r.Students) != null && K.num(p.Students) != null ? K.num(r.Students) - K.num(p.Students) : 0;
-    if (dA || dS) moves.push({ hood: r.Neighborhood, dA, dS, total: Math.abs(dA) + Math.abs(dS) });
+    const dE = K.num(r.Seniors) != null && K.num(p.Seniors) != null ? K.num(r.Seniors) - K.num(p.Seniors) : 0;   // Cut 6: seniors move too
+    if (dA || dS || dE) moves.push({ hood: r.Neighborhood, dA: dA + dE, dS, total: Math.abs(dA) + Math.abs(dS) + Math.abs(dE) });
   }
   moves.sort((a, b) => b.total - a.total);
   if (moves.length) {
@@ -165,6 +168,23 @@ function build(cycle, { root, beats, profiles }) {
   if (mood) facts.push({ text: 'City mood ' + mood.replace(/^- \*\*City sentiment:\*\*\s*/, ''), src: 'output/world_summary_c' + cycle + '.md (Riley_Digest CitySentiment)' });
 
   const life = (beats.LifeHistory_Log || []).filter(r => String(r.Cycle) === String(cycle) && String(r.EventText || '').trim());
+  // pipeline.131 Cut 6: who watched which show, the night before this Cycle — the citizens' own evening lines name it
+  {
+    const byTitle = new Map();
+    for (const r of life.filter(r => /(^|\|)evening:(watched|watchedSports)(\||$)/.test(String(r.EventTag || '')))) {
+      const m = String(r.EventText).match(/watched (.+?) last night|had (.+?) on last night/);
+      const title = m && (m[1] || m[2]) && (m[1] || m[2]).trim();
+      if (!title) continue;
+      if (!byTitle.has(title)) byTitle.set(title, []);
+      byTitle.get(title).push(r);
+    }
+    const titles = [...byTitle.entries()].sort((a, b) => new Set(b[1].map(r => r.POPID)).size - new Set(a[1].map(r => r.POPID)).size || a[0].localeCompare(b[0]));
+    if (titles.length) {
+      facts.push({ text: 'Who watched what, the night before C' + cycle + ': ' + titles.map(([t, rs]) => t + ' ' + new Set(rs.map(r => r.POPID)).size).join(', ') + ' (citizens\' own evening lines)',
+        src: 'output/beats/LifeHistory_Log.jsonl @C' + cycle + ' evening:watched / watchedSports' });
+      for (const [t, rs] of titles) add(rs[0].POPID, 'the night before C' + cycle + ': ' + String(rs[0].EventText).trim());
+    }
+  }
   const undocked = life.filter(r => /(^|\|)Undocked-Audience(\||$)/.test(String(r.EventTag || '')));
   if (undocked.length) {
     const kinds = {};

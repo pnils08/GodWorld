@@ -82,7 +82,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 
 | # | Item | State | Terminal | Pointer |
 |---|------|-------|----------|---------|
-| infrastructure.20 | Shared sheet append at column A: fix = 'Tab'!A:A, built + sandbox-proven (branch i20-aa). Next: agy re-review, live after rb's 06:15 read | in-progress | engine-sheet | [[../plans/2026-12-06-sheet-append-lands-at-column-a]] |
+| infrastructure.20 | Shared sheet append at column A: fix 'Tab'!A:A built, proven, agy folded (i20-aa). Live after rb's Cut 2 first live run reads clean | in-progress | engine-sheet | [[../plans/2026-12-06-sheet-append-lands-at-column-a]] |
 | civic.51 | Organic: floor switch ON 12-07; city hall crons stay off (builder on restoring them: "Who cares"), so nothing votes until they run | in-progress | engine-sheet | [[../plans/2026-11-27-initiatives-propose-vote-pass-fail]] |
 | pipeline.100 | Mags memory: talk and reflections done; store is her brain (11-09). Left: Pulse narrator as herself (Task 3), Rule 3 read first | in-progress | engine-sheet | [[../plans/2026-11-03-mags-memory-one-home]] |
 | pipeline.110 | Role citizens wake as themselves. T11: door-knock suites green 12-08; C119 directive committed. Next: D5 trial 2 + no-write door-knock, his spend unlock + word | in-progress | engine-sheet | [[../plans/2026-11-10-role-citizens-wake-as-themselves]] |

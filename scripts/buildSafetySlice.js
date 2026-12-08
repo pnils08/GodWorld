@@ -18,7 +18,7 @@ const K = require('./beatSliceKit');
 const SEAT = {
   slug: 'rachel-torres', name: 'Sgt. Rachel Torres', popid: 'POP-00057', desk: 'civic',
   kind: 'beat-safety', domain: 'public-safety', artifact: 'safety', builder: 'buildSafetySlice.js',
-  version: 'SAFETY-SLICE-6', nameRe: /rachel\s*torres/i,
+  version: 'SAFETY-SLICE-7', nameRe: /rachel\s*torres/i,
   tabs: ['Crime_Metrics', 'Employment_Roster', 'Business_Ledger', 'Story_Hook_Deck', 'Judicial_Ledger', 'City_Treasury', 'Care_Justice_Census', 'LifeHistory_Log'],
   approach: '',
   roomIsYours: '',
@@ -35,7 +35,8 @@ function build(cycle, { root, beats, profiles }) {
     .sort((a, b) => b.incidents - a.incidents || (b.violent || 0) - (a.violent || 0) || String(a.hood).localeCompare(String(b.hood)));
   if (!rows.length) return K.emptySlice(SEAT, cycle, 'no Crime_Metrics rows');
   const prev = K.prevTabRows(root, 'Crime_Metrics');
-  const prevBy = new Map(prev.rows.map(r => [K.hoodKey(r.Neighborhood), { incidents: K.num(r.IncidentCount), response: K.num(r.ResponseTimeAvg) }]));
+  const prevBy = new Map(prev.rows.map(r => [K.hoodKey(r.Neighborhood), { incidents: K.num(r.IncidentCount), response: K.num(r.ResponseTimeAvg),
+    clearance: K.num(r.ClearanceRate), violent: K.num(r.ViolentCrimeIndex) }]));
   const src = 'output/beats/Crime_Metrics.jsonl @C' + cycle;
   const total = rows.reduce((a, r) => a + r.incidents, 0);
   const lead = rows[0];
@@ -43,8 +44,13 @@ function build(cycle, { root, beats, profiles }) {
   const fmt = r => {
     const pv = prevBy.get(K.hoodKey(r.hood));
     return r.hood + ': ' + r.incidents + ' incidents' + (pv && pv.incidents != null ? ' (' + (r.incidents - pv.incidents >= 0 ? '+' : '') + (r.incidents - pv.incidents) + ' vs C' + prev.vs + ')' : '') +
-      (r.response != null ? ', response ' + r.response + ' min' : '') + (r.clearance != null ? ', clearance ' + Math.round(r.clearance * 100) + '%' : '') +
-      (r.property != null ? ', property index ' + r.property : '') + (r.violent != null ? ', violent index ' + r.violent : '');
+      // pipeline.131 Cut 6: response, clearance and the violent index say where they were last cycle when they moved, and
+      // every hood carries its pressure against the city median (the engine keeps it for all 22; only the hotspot showed it)
+      (r.response != null ? ', response ' + r.response + ' min' + (pv && pv.response != null && pv.response !== r.response ? ' (was ' + pv.response + ')' : '') : '') +
+      (r.clearance != null ? ', clearance ' + Math.round(r.clearance * 100) + '%' + (pv && pv.clearance != null && pv.clearance !== r.clearance ? ' (was ' + Math.round(pv.clearance * 100) + '%)' : '') : '') +
+      (r.property != null ? ', property index ' + r.property : '') +
+      (r.violent != null ? ', violent index ' + r.violent + (pv && pv.violent != null && pv.violent !== r.violent ? ' (was ' + pv.violent + ')' : '') : '') +
+      (r.pressure != null ? ', pressure ' + r.pressure + '× the city median' : '');
   };
   // pipeline.111 (builder 2026-11-23: "looks good"): every hood's row, in name order — no lead hood or slowest hood picked.
   const facts = [{ text: K.fmtInt(total) + ' incidents across ' + rows.length + ' neighborhoods this cycle', src }];
@@ -111,7 +117,8 @@ function build(cycle, { root, beats, profiles }) {
     if (/^- (deescalated|escalated|incident|crime|chaos)[^|]* \| /i.test(line)) facts.push({ text: line.slice(2).trim(), src: 'output/world_summary_c' + cycle + '.md ## What Moved › chaos-event (Ripple_Ledger)' });
   }
   // Residents whose own line this cycle is about safety, each with the line.
-  const SAFETY_LINE = /\b(OARI|police|officer|patrol|arrest|arrested|crime|theft|stolen|break-in|burglar|robbed|cop car|siren|ticket|court|custody|safer|unsafe|de-escalate)\b/i;
+  // pipeline.131 Cut 6: a bare "ticket" took game tickets (C119: 18 of 19 — a ticket stub, an extra ticket); a citation stays
+  const SAFETY_LINE = /\b(OARI|police|officer|patrol|arrest|arrested|crime|theft|stolen|break-in|burglar|robbed|cop car|siren|(?:parking|traffic|speeding) ticket|court|custody|safer|unsafe|de-escalate)\b/i;
   let lived = 0;
   for (const r of (beats.LifeHistory_Log || []).filter(r => String(r.Cycle) === String(cycle) && SAFETY_LINE.test(String(r.EventText || '')))) {
     if (lived >= 12) break;

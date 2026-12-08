@@ -2793,6 +2793,9 @@ function processGCCourtship_(ctx) {
     // outside it, or with an age the record does not hold, the courtship waits, unresolved.
     var pAgeM = P.birthYear > 0 ? simYear - P.birthYear : 0;
     if (!(gAgeM > 0) || pAgeM < wedMin || pAgeM > wedMax || gAgeM < wedMin || gAgeM > wedMax) continue;
+    // engine.369 Cut 3: a 65+ mint needs the pension dial — read it before the POPID is drawn, so a missing dial
+    // throws with nothing of this wedding written (earlier weddings in the pass are each whole).
+    if (gAgeM >= 65) pensionShareFor_(ctx, 'ENGINE');
 
     var spId = nextPopIdLocked_(ctx); // engine.90 shared allocator
     // engine.339 (builder 2026-11-20): "No one cane ever change their name on GC unless it's a female becoming a males
@@ -3011,6 +3014,7 @@ function processGCMarriageLottery_(ctx) {
 
     // Full SL row — Tier 4 entry (Mike: "2 paths to becoming tier 4"),
     // spouse takes the citizen's surname (S319/S320 drip convention).
+    if (pick.age >= 65) pensionShareFor_(ctx, 'ENGINE'); // engine.369 Cut 3: before the POPID is drawn (as processGCCourtship_)
     var spId = nextPopIdLocked_(ctx); // engine.90 shared allocator
     var last = P.name.split(' ').slice(-1)[0] || '';
     var spName = pick.first + ' ' + last;

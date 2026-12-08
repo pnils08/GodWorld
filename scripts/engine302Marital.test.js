@@ -374,6 +374,9 @@ global.deriveDebtLevel_ = () => 0; global.deriveNetWorth_ = () => 1000; global.e
   { const keep = global.jobReferencePay_; global.jobReferencePay_ = () => null;
     const gcU = gcWorld({ ageA: 60, bond: 'Rui Moss', gcs: [['Rui', 'Moss', 67, '', 'Laurel', 'Baker', 'Courting', 'male']] });
     dial(gcU); B.processGCCourtship_(gcU.ctx); global.jobReferencePay_ = keep;
+    const gcN = gcWorld({ ageA: 60, bond: 'Rui Moss', gcs: [['Rui', 'Moss', 67, '', 'Laurel', 'Baker', 'Courting', 'male']] });
+    let threw = ''; try { B.processGCCourtship_(gcN.ctx); } catch (e) { threw = String(e.message); }
+    assert('G2 a 65+ mint with the pension dial missing throws before anything is written', /pensionShare/.test(threw) && gcN.rows.length === 1 && gcN.GC[1][6] === 'Courting', threw + ' rows ' + gcN.rows.length);
     assert('G2 an unpriceable title gives a retired new spouse a pension of 0, not $48k', gcU.rows.length === 2 && gcU.rows[1][gcU.LH.indexOf('Income')] === 0, gcU.rows[1] && gcU.rows[1][gcU.LH.indexOf('Income')]); }
   const gc59 = gcWorld({ ageA: 50, bond: 'Rui Moss', gcs: [['Rui', 'Moss', 69, '', 'Laurel', 'Baker', 'Courting', 'male']] });
   B.processGCCourtship_(gc59.ctx);

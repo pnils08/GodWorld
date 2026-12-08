@@ -26,7 +26,7 @@ const CASINO = require('../phase05-citizens/casinoLedgerEngine.js');
 const SEAT = {
   slug: 'business-desk', name: 'Jordan Velez', popid: 'POP-00153', desk: 'business',
   kind: 'beat-economy', domain: 'economy', artifact: 'economy', builder: 'buildEconomySlice.js',
-  version: 'ECONOMY-SLICE-5', nameRe: /jordan\s*velez/i,
+  version: 'ECONOMY-SLICE-6', nameRe: /jordan\s*velez/i,
   tabs: ['Business_Ledger', 'Employment_Roster', 'Casino_Ledger', 'Neighborhood_Map', 'City_Treasury', 'LifeHistory_Log'],
   approach: '',
   roomIsYours: '',
@@ -80,12 +80,15 @@ function build(cycle, { root, beats, profiles }) {
   const sectors = new Map();
   for (const x of rows) {
     const k = String(x.b.Sector || 'Other').trim();
-    const t = sectors.get(k) || { n: 0, emp: 0, up: 0, down: 0 };
-    t.n++; t.emp += x.emp || 0; if (x.dg > 0) t.up++; if (x.dg < 0) t.down++;
+    const t = sectors.get(k) || { n: 0, emp: 0, up: 0, down: 0, hired: 0, cut: 0 };
+    t.n++; t.emp += x.emp || 0; if (x.dg > 0) t.up++; if (x.dg < 0) t.down++; if (x.de > 0) t.hired++; if (x.de < 0) t.cut++;
     sectors.set(k, t);
   }
+  // pipeline.131 Cut 6: "up / down" counted a change in the growth RATE (C119: 272 "down", 6 "up" while 6 headcounts fell
+  // and none rose), and read as businesses shrinking. Said as what it is, with the headcount moves beside it.
   const sectorLine = [...sectors.entries()].sort((a, b) => b[1].emp - a[1].emp)
-    .map(([k, t]) => k + ' ' + t.n + ' (' + t.emp + ' jobs, ' + t.up + ' up, ' + t.down + ' down)').join('; ');
+    .map(([k, t]) => k + ' ' + t.n + ' (' + t.emp + ' jobs; growth rate quickened at ' + t.up + ', slowed at ' + t.down +
+      '; headcount up at ' + t.hired + ', down at ' + t.cut + ')').join('; ');
   if (rows.length) facts.push({ text: 'All ' + rows.length + ' businesses by sector, C' + cycle + ': ' + sectorLine + ' — the rest of the ledger is on Business_Ledger',
     src: 'output/beats/Business_Ledger.jsonl @C' + cycle + ' vs prev/' });   // agy 2026-11-23 #3: an empty ledger adds no line, so an empty record still sits him out
   for (const x of rows.filter(x => keep.has(x.b.BIZ_ID))) {

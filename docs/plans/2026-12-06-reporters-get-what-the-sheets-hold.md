@@ -231,7 +231,7 @@ Re-review (`output/antigravity/2026-12-08-rereview-p131-cut2-fold.md`): **SHIP**
 
 ## Open questions
 
-- **Voices under the widened writer list (builder's, 2026-12-08).** "Widen it" by the letter hands Ines's writer all 500+ page-owners to name. Held to today's list (the officials and the quoted) until he rules: her desk prints citizens' own page words, so the morning roster is not "who was affected".
+- ~~**Voices under the widened writer list.**~~ **Ruled 2026-12-08:** "Idk if giving her 532 pages will get read , she has search tools for that so the second as you said seems more appropriate" — Voices keeps the narrow writer list (the officials and the quoted); as built.
 - **Tao Lee's workplace card.** His row's employer is West Oakland Community Center (his sangha has no business row), so his card says so. The row decides; a change is a row change on his word.
 - None for the builder that blocks Cut 1. N11 and N12 are held for his word; the plan builds without them.
 - **W3's subjects (agy B1).** The writer is handed only the interviewed and the officials (livedExperiencePacket.js:1068, :1086), so a W1 person's workplace and week reach the page only if the reporter interviews them. Widening W3 to every W1 person (as a non-quotable subject) changes who a writer may name in print — the builder's call. The plan builds without it.

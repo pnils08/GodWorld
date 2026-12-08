@@ -1,0 +1,136 @@
+diff --git a/src/api.ts b/src/api.ts
+index 50fbca3..77bbd4e 100644
+--- a/src/api.ts
++++ b/src/api.ts
+@@ -38,7 +38,12 @@ export class SpaceMoltAPI {
+     return this.session;
+   }
+ 
+-  async execute(command: string, payload?: Record<string, unknown>): Promise<ApiResponse> {
++  // signal (GodWorld pipeline.129 Task 7): the turn's stop. When it fires the request in flight is abandoned —
++  // the client stops waiting; the server may still finish the command — and an "interrupted" error comes back,
++  // never a reconnect-and-retry, so the turn ends and the session handoff is written. Calls without a signal
++  // (the handoff's own captain's-log write) are unchanged.
++  async execute(command: string, payload?: Record<string, unknown>, signal?: AbortSignal): Promise<ApiResponse> {
++    if (signal?.aborted) return interrupted(command);
+     try {
+       await this.ensureSession();
+     } catch {
+@@ -47,15 +52,17 @@ export class SpaceMoltAPI {
+ 
+     let resp: ApiResponse;
+     try {
+-      resp = await this.doRequest(command, payload);
++      resp = await this.doRequest(command, payload, signal);
+     } catch {
++      if (signal?.aborted) return interrupted(command);
+       // Network error — server may have restarted mid-request
+       log("system", "Connection lost, reconnecting...");
+       this.session = null;
+       try {
+         await this.ensureSession();
+-        resp = await this.doRequest(command, payload);
++        resp = await this.doRequest(command, payload, signal);
+       } catch {
++        if (signal?.aborted) return interrupted(command);
+         return { error: { code: "connection_failed", message: "Could not reconnect to server" } };
+       }
+     }
+@@ -67,15 +74,20 @@ export class SpaceMoltAPI {
+       if (code === "rate_limited") {
+         const secs = resp.error.wait_seconds || 10;
+         log("wait", `Rate limited — sleeping ${secs}s...`);
+-        await sleep(Math.ceil(secs * 1000));
+-        return this.execute(command, payload);
++        await sleep(Math.ceil(secs * 1000), signal);
++        return this.execute(command, payload, signal);
+       }
+ 
+       if (code === "session_invalid" || code === "session_expired" || code === "not_authenticated") {
+         log("system", "Session expired, refreshing...");
+         this.session = null;
+         await this.ensureSession();
+-        return this.doRequest(command, payload);
++        try {
++          return await this.doRequest(command, payload, signal);
++        } catch (err) {
++          if (signal?.aborted) return interrupted(command);
++          throw err;
++        }
+       }
+     }
+ 
+@@ -144,7 +156,7 @@ export class SpaceMoltAPI {
+     return expiresAt - now < 60_000; // Less than 60s remaining
+   }
+ 
+-  private async doRequest(command: string, payload?: Record<string, unknown>): Promise<ApiResponse> {
++  private async doRequest(command: string, payload?: Record<string, unknown>, signal?: AbortSignal): Promise<ApiResponse> {
+     const url = `${this.baseUrl}/${command}`;
+     const headers: Record<string, string> = {
+       "Content-Type": "application/json",
+@@ -160,6 +172,7 @@ export class SpaceMoltAPI {
+       method: "POST",
+       headers,
+       body: payload ? JSON.stringify(payload) : undefined,
++      signal,
+     });
+ 
+     // 401 = session gone (server restarted, etc.) — return as session error
+@@ -182,6 +195,20 @@ export class SpaceMoltAPI {
+   }
+ }
+ 
+-function sleep(ms: number): Promise<void> {
+-  return new Promise((resolve) => setTimeout(resolve, ms));
++// signal: resolves early when the turn is stopped (pipeline.129 Task 7); the caller re-checks it.
++function sleep(ms: number, signal?: AbortSignal): Promise<void> {
++  return new Promise((resolve) => {
++    if (signal?.aborted) return resolve();
++    const t = setTimeout(resolve, ms);
++    signal?.addEventListener("abort", () => { clearTimeout(t); resolve(); }, { once: true });
++  });
++}
++
++export function interrupted(command: string): ApiResponse {
++  return {
++    error: {
++      code: "interrupted",
++      message: `Stopped waiting for ${command}: the session is ending. The game may still complete it.`,
++    },
++  };
+ }
+diff --git a/src/loop.ts b/src/loop.ts
+index 9235887..0a5ea88 100644
+--- a/src/loop.ts
++++ b/src/loop.ts
+@@ -109,7 +109,7 @@ export async function runAgentTurn(
+ 
+       const callReason = !showedReason ? reason : undefined;
+       showedReason = true;
+-      const result = await executeTool(toolCall.name, toolCall.arguments, api, session, callReason);
++      const result = await executeTool(toolCall.name, toolCall.arguments, api, session, callReason, options?.signal);
+       const isError = result.startsWith("Error");
+ 
+       emitEvent(isError ? "tool_error" : "tool_call", {
+diff --git a/src/tools.ts b/src/tools.ts
+index 7f413f7..afd5ae9 100644
+--- a/src/tools.ts
++++ b/src/tools.ts
+@@ -61,6 +61,7 @@ export async function executeTool(
+   api: SpaceMoltAPI,
+   session: SessionManager,
+   reason?: string,
++  signal?: AbortSignal,
+ ): Promise<string> {
+   // Handle local tools
+   if (LOCAL_TOOLS.has(name)) {
+@@ -85,7 +86,7 @@ export async function executeTool(
+ 
+   // Execute API command
+   try {
+-    const resp = await api.execute(command, commandArgs && Object.keys(commandArgs).length > 0 ? commandArgs : undefined);
++    const resp = await api.execute(command, commandArgs && Object.keys(commandArgs).length > 0 ? commandArgs : undefined, signal);
+ 
+     // Log chat/system notifications to stdout for the human watching
+     if (resp.notifications && Array.isArray(resp.notifications) && resp.notifications.length > 0) {

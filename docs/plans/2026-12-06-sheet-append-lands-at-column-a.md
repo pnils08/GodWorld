@@ -56,7 +56,7 @@ Live scan (2026-12-06, read-only): "sparse" = header blank columns, interior bla
 
 ## The fix
 
-> **2026-12-08: the fix is `'Tab'!A:A`, built on branch `i20-aa` `24b87312b` (not on main).** The appendCells candidate below is HELD and never merges (branch `i20-append`): concurrent appendCells calls on one tab overwrite each other (5 of 15 rows kept, three trials). The decision table on SANDBOX 1004 (`output/engine-sheet/2026-12-08-i20-task1/decide.json`): `values.append` by tab name and by `A:A` both pass the 12 cron-appended tabs (12 tabs: 50 real rows, three writers at once, a blank-A row then a normal one — nothing moved, nothing lost); only `A:A` passes the 12-06 intake layout, where the bare name landed at J. So the change is one range string (`appendRange_`): same request, same INSERT_ROWS, no read-back, no new throw (agy F3's duplicate-on-throw cannot arise). Proof on the exact file: `proveAA.json` 6/6. What the appendCells text below says stays as the record of the rejected design.
+> **2026-12-08: the fix is `'Tab'!A:A`, built on branch `i20-aa` `24b87312b` (not on main).** The appendCells candidate below is HELD and never merges (branch `i20-append`): concurrent appendCells calls on one tab overwrite each other (5 of 15 rows kept, three trials). The decision table on SANDBOX 1004 (`output/engine-sheet/2026-12-08-i20-task1/decide.json`): `values.append` by tab name and by `A:A` both pass all 17 lib-appended tabs (12 + the five seed-script tabs in `decide-extra.json`: 50 real rows, three writers at once, a blank-A row then a normal one — nothing moved, nothing lost); only `A:A` passes the 12-06 intake layout, where the bare name landed at J. So the change is one range string (`appendRange_`): same request, same INSERT_ROWS, no read-back, no new throw (agy F3's duplicate-on-throw cannot arise). Proof on the exact file: `proveAA.json` 6/6. What the appendCells text below says stays as the record of the rejected design.
 
 Lead candidate: `appendRowsDetailed` sends one `spreadsheets.batchUpdate` with an `appendCells` request (`sheetId` from `getSheetIds`, cached per process; `fields: 'userEnteredValue'`). `appendCells` appends after the last row with data, from column A, adding grid rows only at the bottom — no table detection, no mid-tab insert, one server-side request so two writers cannot overwrite each other. `scripts/sportsFeedWriter.js:351` already writes Oakland_Sports_Feed this way since 2026-08-02; live scan: 316 rows, 5 interior blank rows, 0 shifted.
 
@@ -133,6 +133,8 @@ Callers needing no code change: all 44. One behaviour change: the lib now throws
 - The 10 direct `values.append` sites in 7 scripts (N1) carry the same defect, three on World_Config. Recommended: a new ROLLOUT row, not this one. — blocks nothing; for the builder.
 
 ## Changelog
+
+- 2026-12-08 (engine-sheet, S820) — Decision table completed: Simulation_Ledger, Household_Ledger, Family_Relationships, Economic_Parameters, Neighborhood_Map pass under both ranges (`decide-extra.json`); 17 of 17 lib-appended tabs.
 
 - 2026-12-08 (engine-sheet, S820) — agy re-review SHIP-WITH-FIXES folded (`d90d09ada`; blank-A batches proven in order); ready for Task 7 after research-build's 06:15 read.
 

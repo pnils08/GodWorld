@@ -15,7 +15,7 @@ const { google } = require('googleapis');
 const auth = new google.auth.GoogleAuth({ keyFile: '/root/.config/godworld/credentials/service-account.json', scopes: ['https://www.googleapis.com/auth/spreadsheets'] });
 const api = google.sheets({ version: 'v4', auth });
 const PREFIX = 'zz_i20_';
-const TABS = ['Reflection_Intake', 'World_Config', 'Citizen_Media_Usage', 'Initiative_Tracker', 'Storyline_Ledger', 'Spot_Picks',
+const TABS = process.env.I20_TABS ? process.env.I20_TABS.split(',') : ['Reflection_Intake', 'World_Config', 'Citizen_Media_Usage', 'Initiative_Tracker', 'Storyline_Ledger', 'Spot_Picks',
   'Undocked_Feed', 'Event_Content_Ledger', 'Business_Ledger', 'Relationship_Bonds', 'Engine_Errors', 'LifeHistory_Archive'];
 const bench = p => { if (p.spreadsheetId !== BENCH) throw new Error('write aimed off the bench'); return p; };
 const read = async (id, tab) => (await api.spreadsheets.values.get({ spreadsheetId: id, range: `'${tab}'`, valueRenderOption: 'UNFORMATTED_VALUE' })).data.values || [];
@@ -103,6 +103,6 @@ async function cleanup() {
 main().catch(e => { out.fatal = String(e.stack || e); console.error(out.fatal); })
   .finally(async () => {
     try { await cleanup(); } catch (e) { out.cleanupError = String(e.message || e); }
-    fs.writeFileSync(__dirname + '/decide' + (FROM ? '-from-' + FROM : '') + '.json', JSON.stringify(out, null, 2));
+    fs.writeFileSync(__dirname + '/decide' + (process.env.I20_TABS ? '-extra' : FROM ? '-from-' + FROM : '') + '.json', JSON.stringify(out, null, 2));
     console.log(`tabs before ${out.tabsBefore} after ${out.tabsAfter}, leftovers ${out.leftoversDeleted}${out.cleanupError ? ' CLEANUP ' + out.cleanupError : ''}${out.fatal ? ' FATAL' : ''}`);
   });

@@ -73,5 +73,39 @@ const md = K.formatMarkdown(Object.assign(carded, { seat: { name: 'S', domain: '
   prewrite: { peopleCap: 2, forbidden: [], hooks: [], pageVoices: [] }, approach: '', pointers: [] }));
 t('formatMarkdown prints the card under the person', /- A — undefined\n  - works at Test Bakery/.test(md), md.slice(0, 400));
 
+// pipeline.131 Cut 5 — the week: every line this Cycle, morning to night, room and company named, shared counts by citizen.
+{
+  const L = (pop, text, tag, o) => Object.assign({ POPID: pop, EventText: text, EventTag: 'X' + (tag || ''), Neighborhood: 'Temescal', Cycle: '119', PlaceId: '', WithPopId: '' }, o);
+  const rows = [
+    L('POP-90001', 'walked the dog near the lake', '|when:evening'),
+    L('POP-90001', 'opened the bakery early', '|when:morning', { PlaceId: 'BIZ-90001' }),
+    L('POP-90001', 'played catch with a friend', '|when:afternoon|contactPopId:POP-90002'),
+    L('POP-90001', 'helped at the youth league', '', { PlaceId: 'PRG-001' }),
+    L('POP-90001', 'walked the dog near the park', '|when:night'),          // same sentence as line 1 (the near tail is stripped) — still one citizen
+    L('POP-90002', 'walked the dog near the hills', '', { Neighborhood: 'Rockridge' }),
+    L('POP-90003', 'the block was quieter than usual', '|grain:city'),
+    L('POP-90001', 'last cycle line', '', { Cycle: '118' }),
+  ];
+  const counts = K.sharedCounts(rows.filter(r => r.Cycle === '119'));
+  t('sharedCounts: DISTINCT citizens and hoods (G12), the near tail stripped', counts.get('walked the dog').citizens === 2 && counts.get('walked the dog').hoods === 2, JSON.stringify([...counts]));
+  const lx = K.lifeIndex(rows, 119, [{ Program_ID: 'PRG-001', Name: 'Test Youth League' }]);
+  const profW = new Map([['POP-90002', { POPID: 'POP-90002', Name: 'Test Friend' }]]);
+  const wk = K.lifeLines(lx, 'POP-90001', { idx: biz, profiles: profW, allowPrograms: false });
+  t('lifeLines: this Cycle only, morning to night, untimed last in record order', wk.map(w => w.text).join('|') ===
+    'opened the bakery early|played catch with a friend|walked the dog near the lake|walked the dog near the park|helped at the youth league', wk.map(w => w.text).join('|'));
+  t('lifeLines: the room by name, the company by name', wk[0].place === 'Test Bakery' && wk[1].with === 'Test Friend');
+  t('lifeLines: a program is not named where the seat may not name programs', !wk.some(w => w.place === 'Test Youth League'));
+  t('lifeLines: a program is named where allowed', K.lifeLines(lx, 'POP-90001', { idx: biz, allowPrograms: true }).some(w => w.place === 'Test Youth League'));
+  t('lifeLines: the shared count in the scoped wording, only at 2+', wk[2].sharedBy === 'one of 2 citizens on the record who drew this line this cycle, in 2 neighborhoods' && !wk[0].sharedBy, wk[2].sharedBy);
+  t('lifeLines: a field sentence says what it is about; no raw tag token in any value', K.lifeLines(lx, 'POP-90003', {})[0].lineAbout === 'the city' &&
+    !JSON.stringify(wk).match(/grain:|when:|contactPopId|simulation/i));
+  t('lifeLines: an unknown POPID or an empty index is [], never a throw', K.lifeLines(lx, 'POP-00000', {}).length === 0 && K.lifeLines(null, 'POP-90001', {}).length === 0);
+  const sl = { empty: false, prewrite: { peopleCap: 1 }, citizens: [{ popid: 'POP-90001' }, { popid: 'POP-90002' }] };
+  const weekly = K.withWeekCards(sl, { slug: 'x' }, profW, biz, lx);
+  t('withWeekCards: the first peopleCap people only', weekly.citizens[0].week.length === 5 && !weekly.citizens[1].week);
+  const v = K.withWeekCards({ empty: false, citizens: [{ popid: 'POP-90001' }] }, { slug: 'ines-sorensen', weekCard: false }, profW, biz, lx);
+  t('withWeekCards: Voices (weekCard false) gets none and is stamped', !v.citizens[0].week && v.weekCard === false);
+}
+
 console.log(`beatSliceKit.test: ${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

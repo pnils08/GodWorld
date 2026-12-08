@@ -82,6 +82,23 @@ function personCard(c) {
     ...(c && Array.isArray(c.week) && c.week.length ? { week: c.week.slice() } : {}),
   };
 }
+// pipeline.131 Cut 5: the whole card for a POPID off the dump — `work` and this Cycle's `week` (the dump's own Cycle when
+// none is given). Fail-soft: no snapshot, no Business_Ledger, no LifeHistory_Log — no line, never a throw.
+let _cardProfiles = null;
+function cardForPop(pop, cycle) {
+  const work = workForPop(pop);
+  let week = [];
+  try {
+    const K = require('./beatSliceKit');
+    const root = require('path').join(__dirname, '..');
+    const cyc = cycle != null ? cycle : (K.loadJson(require('path').join(root, 'output', 'beats', 'meta.json')) || {}).cycle;
+    if (cyc != null) {
+      if (!_cardProfiles || !_cardProfiles.size) _cardProfiles = K.loadProfiles(root);
+      week = K.lifeLines(K.loadLifeIndex(root, cyc), pop, { idx: K.loadBizIndex(root), profiles: _cardProfiles, allowPrograms: false });
+    }
+  } catch (_) { week = []; }
+  return personCard({ work, week });
+}
 // The work line for a POPID straight off the snapshot (reporterPickCandidate, the W3 ledger fallback). Fail-soft: no
 // snapshot or no Business_Ledger, no line.
 function workForPop(pop) {
@@ -126,7 +143,7 @@ function candidateRows(story, slice) {
     }
   }
   // pipeline.131 Cut 2 (agy 2026-12-08 F4): the no-pool fallbacks carry the card off the snapshot like every other path
-  const carded = rows => rows.map(c => (c.work ? c : Object.assign({}, c, personCard({ work: workForPop(c.pop) }))));
+  const carded = rows => rows.map(c => (c.work || c.week ? c : Object.assign({}, c, cardForPop(c.pop, story && story.cycle))));
   if (fromStory.length) return carded(fromStory);
   return carded(neighborsFromLedger(story && story.hood, { cap: 4, story: story }));
 }
@@ -749,7 +766,7 @@ function reporterPickCandidate(target) {
     profile: [name, row.RoleType, row.Neighborhood].filter(Boolean).join(' — '),
     why: 'reporter-pick', mode: 'reporter-pick', sourceKind: 'reporter-pick',
     evidence: { source: 'the reporter\'s plan', basis: clean(target.basis, 300) },
-    ...personCard({ work: workForPop(pop) }) };   // pipeline.131 Cut 2
+    ...cardForPop(pop) };   // pipeline.131 Cut 2 + 5
 }
 
 let _ledgerByPop = null;
@@ -1111,7 +1128,7 @@ function buildWritePacket({ cycle, desk, reporter, story, approach, angleInput, 
               pop: q.pop, name: q.name,
               profile: [name, row && row.RoleType, row && row.Neighborhood].filter(Boolean).join(' — '),
               src: 'packet.W2.interview',
-              ...personCard({ work: workForPop(q.pop) }),   // pipeline.131 Cut 2
+              ...cardForPop(q.pop, cycle),   // pipeline.131 Cut 2 + 5
             });
           }
           wanted.add(q.pop);
@@ -1165,5 +1182,5 @@ module.exports = {
   quoteIneligibility, isAthleteRow, ledgerRowForPop, neighborsFromLedger, isProximityCandidate, isLedgerFillCandidate,
   AMBIENT_FACT,
   buildWritePacket, parseJsonObject, prompt,
-  personCard, workForPop,   // pipeline.131 Cut 2
+  personCard, workForPop, cardForPop,   // pipeline.131 Cut 2 + 5
 };

@@ -35,6 +35,7 @@ const SEAT = {
   slug: 'tamsin-pruitt', name: 'Tamsin Pruitt', popid: 'POP-01210', desk: 'culture',
   kind: 'beat-lives', domain: 'lives', artifact: 'lives', builder: 'buildLivesSlice.js',
   version: 'LIVES-SLICE-3', nameRe: /tamsin\s*pruitt/i,
+  allowPrograms: true,   // pipeline.131 Cut 5: a program may be named as the room of a line (no ruling withholds it here)
   tabs: ['Lived_Events', 'LifeHistory_Log', 'Hospital_Ledger', 'Household_Ledger', 'Casino_Ledger', 'Story_Seed_Deck', 'Story_Hook_Deck'],
   approach: '',   // pipeline.111 (builder 2026-11-24): no structure or lead handed to her
   roomIsYours: '',

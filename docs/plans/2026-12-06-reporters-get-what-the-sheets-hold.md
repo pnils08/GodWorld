@@ -91,6 +91,15 @@ Each cut ships alone, scripts only, deploys by commit (crons run from the repo).
 6. A woken citizen with an Active BIZ employer reads their workplace in their first sentence; every other identity line is byte-identical — offline + one dry-run wake.
 7. W3 widened: every W1 candidate reaches W3 `exposure.subjects` / `approvedSubjects` with `work`; quotationEligible only on a usable quote; the W1 packet with `work` stripped and the W3 packet with widening off are byte-identical to before (harness).
 
+## Live pass criteria (written 2026-12-08 before the reads; a cut lands only when its read passes)
+
+Each read compares today's run with Monday 12-07's, from the run records, not from offline proofs (no offline proof called a model).
+
+1. **Morning (06:15 angle):** every seat's plan parses and names its targets; a seat whose plan breaks form, or names no one where Monday named people, is a fail (the packet's own comment records planners breaking form when the packet grew — non-Sonnet seats first). Every slice rebuilt with the cut's kitVersion; W1 candidates carry the card only on Active-BIZ people; Voices none.
+2. **Tokens in per piece** vs Monday, from the wake records. If the records hold no token counts, the size figures stay an estimate and are said so.
+3. **Evening (18:15 write):** the write fan-out's closing line (ok / tools / cap-hits / thin / graded) printed and compared with Monday's; any gate flag whose sentence traces to a card's number or to a subject who was not interviewed is a fail — the same can't-source risk the opinion quote is held for.
+4. **Landing:** one cut per live day. Cut 5 merges only on a pass of 1–3 for Cut 2; Cut 6 waits for Cut 5's own morning and evening reads.
+
 ## Pre-mortem — the weakest assumptions
 
 1. **"EmployerBizId is where the person works."** engine.377 exists because rows, cards and canon split; 22 Retired rows keep a BIZ employer (G7); the C118 snapshot predates today's 15 faith-leader fixes. Attack: Active-only rule (G8); prove on the post-C119 dump; the line says "works at", never a tenure or role there; any split engine.377 finds is fixed on the row, never in the card code.

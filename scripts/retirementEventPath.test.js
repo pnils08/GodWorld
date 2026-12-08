@@ -118,4 +118,14 @@ check('(e) retirement and death in one pass: both lines, deceased, Income 0', ()
   assert.strictEqual(String(c.status).toLowerCase(), 'deceased'); assert.strictEqual(c.income, 0);
   assert.strictEqual(c.former, 'BIZ-999999'); assert.strictEqual(c.stage, 'retired');
 });
+check('Cut 3: a heat wave admits a Retired 75-year-old; the intake carries PriorStatus Retired', () => {
+  const ctx = make({ Status: 'Retired', CareerStage: 'retired', RoleType: 'Retired Plumber', EmployerBizId: '', FormerEmployerBizId: 'BIZ-999999', Income: 24494,
+    BirthYear: sb.simYearOf_({ config: { cycleCount: CYCLE }, summary: { cycleId: CYCLE } }, CYCLE) - 75 });
+  ctx.summary.weatherEvents = [{ type: 'heat_wave', salient: true, hoods: ['SYNTHETIC_TEST_HOOD'] }];
+  ctx.rng = () => 0.6; sb.runGenerationalEngine_(ctx); const c = cells(ctx);
+  assert.strictEqual(c.status, 'hospitalized'); assert(/heat exhaustion/.test(c.life), c.life);
+  const intake = (ctx.summary.hospitalEvents || []).find(e => e.kind === 'intake');
+  assert(intake && intake.priorStatus === 'Retired' && intake.intakeType === 'heat', JSON.stringify(intake));
+  ctx.rng = () => 0.6; delete ctx._rng; wealth(ctx); assert.strictEqual(cells(ctx).income, 24494, 'the pension is untouched in hospital');
+});
 console.log('\n' + pass + '/' + (pass + fail) + ' passed'); process.exit(fail ? 1 : 0);

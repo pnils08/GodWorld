@@ -77,7 +77,7 @@ var MILESTONE_TYPES = {
 
 var AGE_RANGES = {
   GRADUATION: { min: 22, max: 28 },
-  WEDDING: { min: 24, max: 58 }, // engine.302 (builder 2026-10-19): "Expand to 58" — every wedding path reads this
+  WEDDING: { min: 24, max: 68 }, // engine.302 (builder 2026-10-19): "Expand to 58"; engine.369 Cut 3 (builder 2026-12-08): "68" — every wedding path reads this
   BIRTH: { min: 26, max: 40 }, // engine.339 (builder 2026-11-20): "no one over 40 would have a newborn" (was 42)
   PROMOTION: { min: 28, max: 58 },
   RETIREMENT: { min: 68, max: 72 },
@@ -305,9 +305,8 @@ function runGenerationalEngine_(ctx) {
   // real story. Chaos-igniter class (chaosCarsEngine engine.67 step 8): the
   // crisis enters the REAL health lifecycle — Status flips here, and this same
   // engine's processHealthLifecycle_ takes over from next cycle. Guards match
-  // the chaos block: only ''/active/recovering flip (a retiree keeps 'retired'
-  // — overwriting it would resurrect their career at discharge; retirees live
-  // the heat through the texture pools instead). Victims: seniors 70+, hottest
+  // the chaos block: ''/active/recovering/retired flip (engine.369 Cut 3: a retiree
+  // is admitted too — PriorStatus carries Retired back at discharge). Victims: seniors 70+, hottest
   // hoods preferred, drawn via engine rng (deterministic).
   var heatEv = null;
   var wEvts = (ctx.summary && ctx.summary.weatherEvents) || [];
@@ -321,7 +320,10 @@ function runGenerationalEngine_(ctx) {
     for (var hr = 0; hr < rows.length; hr++) {
       var hRow = rows[hr];
       var hStatus = String(hRow[iStatus] || '').trim().toLowerCase();
-      if (hStatus !== '' && hStatus !== 'active' && hStatus !== 'recovering') continue;
+      // engine.369 Cut 3 (builder 2026-12-06: "like any adult"): a retiree is hit by the heat like anyone 70+. The
+      // admission carries PriorStatus Retired, and discharge returns them to it (engine.283) — the old worry
+      // ("overwriting it would resurrect their career") is gone.
+      if (hStatus !== '' && hStatus !== 'active' && hStatus !== 'recovering' && hStatus !== 'retired') continue;
       var hBirth = Number(hRow[iBirthYear]);
       if (!hBirth || (simYear - hBirth) < 70) continue;
       heatCands.push(hr);

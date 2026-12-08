@@ -25,6 +25,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 
 | # | Item | State | Terminal | Pointer |
 |---|------|-------|----------|---------|
+| engine.254 | Census timing: growth was the tail read filling its 10-block cap (C118 3.7 s, C119 5.2 s, bench C120 4.3 s); no build. Read C120 Sun 2026-12-13: flat → close | live-observing | engine-sheet | [[../plans/2026-09-21-care-and-justice-system]] §Task 10 handoff · `output/production_log_run_cycle_c119_gaps.md` §C119 reads |
 | infrastructure.21 | Model map by class; Mags on the credit (reflections since 12-06). Read Sat 2026-12-12 16:00: first Pulse on the credit; Task 2 after Sun | live-observing | research-build | [[../plans/2026-12-03-model-map]] |
 | engine.377 | A citizen wakes into one life: Status Retired LIVE @239; 15 faith titles on the ledger 12-08. Read C120 Sun 2026-12-13 | live-observing | research-build | `output/research-build/2026-12-05-grok-scene/fix-map.md` §8 |
 | pipeline.122 | Pulse paper order, world read, reporter line, seat board (builder 11-30): built. Read Sat 2026-12-05: the C118 nine, seat board; Mon 12-07: the line told | live-observing | research-build | [[../plans/2026-11-30-mags-picks-and-grades-that-teach]] |
@@ -104,7 +105,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | engine.347 | Saved words reach the dials: C119 applied Varek's C118 rows and 226 of 229 | done-pending-archive | engine-sheet | [[../plans/2026-11-16-every-saved-word-reaches-the-dials]] · `output/production_log_run_cycle_c119_gaps.md` §C119 reads |
 | engine.289 | Evening culture and nightlife land on their hood: C119 carry read, four hood bars reached | done-pending-archive | engine-sheet | [[../plans/2026-11-16-evening-reaches-the-hoods]] · `output/production_log_run_cycle_c119_gaps.md` §C119 reads |
 | engine.338 | Former player next chapter: Varek and Ramos woke to their question 11-23, words only, nothing filed | done-pending-archive | engine-sheet | [[../plans/2026-11-07-former-player-next-chapter]] · `output/production_log_run_cycle_c119_gaps.md` §C119 reads |
-| engine.254 | Census timing point 2 read: 5,220 ms at C119 vs 1,243 at C110 (G-EC43) — moved, so bound the column-A scan; Task 9 review with it | ready | engine-sheet | [[../plans/2026-09-21-care-and-justice-system]] §Task 10 handoff · `output/production_log_run_cycle_c119_gaps.md` §C119 reads |
+
 | pipeline.130 | UNDOCKED board recounts after a fire: C119 read clean (one recount 21:52Z, sidecar aired through 119) | done-pending-archive | engine-sheet | [[../plans/2026-12-05-undocked-board-recount-after-fire]] · `output/production_log_run_cycle_c119_gaps.md` §C119 reads |
 | engine.357 | Checker reads its own record: C119 audit clean (no "none" event, stall filed as setback, no measurement listed twice) | done-pending-archive | engine-sheet | [[../plans/2026-11-22-checker-reads-its-own-record]] · `output/production_log_run_cycle_c119_gaps.md` §C119 reads |
 | engine.360 | Owner pay share on World_Config: C119 draws at 0.5, owner pay unchanged | done-pending-archive | engine-sheet | `output/production_log_run_cycle_c117_gaps.md` G-EC49 · `output/production_log_run_cycle_c119_gaps.md` §C119 reads |

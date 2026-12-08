@@ -126,7 +126,7 @@ function preflight(a) {
 // tick too, so a new-client night shows a higher count than an old one).
 // tokensCacheRead / llmCalls are null on an old-client log: unmeasured, not 0.
 // pipeline.129 Task 4: handoffSaved = the client logged the pilot's handoff into
-// the captain's log (commander.ts:502) before it stopped.
+// the captain's log (commander.ts:512) before it stopped.
 function parseLog(logText) {
   let tokensIn = 0, tokensOut = 0, toolErrors = 0, turns = 0;
   let tokensCacheRead = null, llmCalls = null, usageEvents = 0, handoffSaved = false;

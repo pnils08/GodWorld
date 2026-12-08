@@ -57,7 +57,7 @@ function createStopper(send, graceMs, timers) {
   };
 }
 
-// The client's own line when the handoff reached the captain's log (commander.ts:502).
+// The client's own line when the handoff reached the captain's log (commander.ts:512).
 const HANDOFF_SAVED_LINE = "Handoff saved to captain's log";
 
 module.exports = { GRACE_MS, createStopper, HANDOFF_SAVED_LINE };

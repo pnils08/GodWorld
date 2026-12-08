@@ -1,0 +1,52 @@
+== general: LifeHistory_Log C120 rows 3416 (pre-fire C120 rows 0); ledger rows pre 1085 post 1087; stamp Y3C16
+   Status counts pre {"Active":1045,"Retired":39,"injured":1} post {"Active":1045,"Retired":40,"hospitalized":1,"injured":1}
+   Engine_Errors pre 10 post 10; new 0
+
+== stage 104 / engine.377 retirement
+   C120 life rows whose tag or text says retire, by tag: {"Civic Perception-Composure-Up-S":2,"PostCareer-Warmth-Up-S":3,"PostCareer-Sociability-Up-S":1,"Neighborhood-Composure-Up-S":1,"Background-Drive-Down-S":1,"Neighborhood-Outabout-Up-S":3,"Daily-Family-Up-S":3,"Daily-Composure-Up-S":2,"Daily-Warmth-Up-S":2,"Civic Perception-Openness-Down-S":2,"Personal-Sociability-Down-S":1,"Civic Perception-Outabout-Up-S":1,"Neighborhood-Warmth-Up-M":1,"PostCareer-Composure-Up-S":2,"PrevEvening-Outabout-Up-S":1,"Background-Outabout-Down-S":1,"Neighborhood-Outabout-Down-S":2,"Neighborhood-Sociability-Up-M":1,"Media-Sociability-Down-S":1,"Sports-Fandom-Down-S":1,"Neighborhood-Sociability-Up-S":1,"Sports-Fandom-Up-S":3,"Personal-Drive-Down-S":1,"Civic Perception-Openness-Up-S":1,"Daily-Integrity-Up-S":1,"PostCareer-Openness-Up-S":1,"Retirement":1}
+   generational [Retirement] rows (EventTag === "Retirement"): 1
+   POP-01200 Mina Kapoor | pre Status "Active" Tier 4 Income 60000 | post Status "Retired" Income 0 RoleType "Hair stylist" Employer  | OK Retired | T3-4 Income 0 (known gap)
+      text: announced their retirement after a long career
+   ledger LifeHistory cells with a Y3C16 [Retirement] line: 1 POP-01200:Retired
+   pre-fire Retired rows 39; C120 retirement-tagged rows on any of them: 0
+   rows flipped to Retired this fire: 1 POP-01200 (pre Active, Tier 4, Income 60000 -> 0, line yes)
+   newly Retired Tier 3-4 whose Income went to 0: 1 POP-01200
+   all Status changes: 2 POP-00174 Active->hospitalized; POP-01200 Active->Retired
+   Judicial_Ledger header: ["CaseId","POPID","Name","Neighborhood","ChargeCause","ChargeGravity","EntryType","OpenCycle","ArrestCycle","DecisionCycle","StatusNow","LastTransitionCycle","HeldUntilCycle","ResolveCycle","Outcome","CyclesHeld","PriorStatus","SourceSystem","SourceEventId","TransferToId","Counterparty"]
+   Judicial_Ledger rows touching C120: 0; rows for a citizen retired this fire: 0 
+   Judicial_Ledger rows with PriorStatus Retired (any cycle): 0
+
+== stage 103 / engine.370 owner pay
+   POP-01259 Ellis Shaw: Income 95896 -> 1036968; Status Active; Tier 3
+   POP-01259 Y3C16 lines: 4
+      Y3C16 — [Daily-Outabout-Up-S] felt energy from seasonal change
+      Y3C16 — [Personal-Composure-Down-S] didn't recognize themselves in an old photograph at first glance
+      Y3C16 — [Neighborhood-Sociability-Up-S] attended a small local gathering and stayed later than planned
+      Y3C16 — [Business-Drive-Up-L] SpeedyBurger and SpeedyBurger West Oakland paid their owner $1036968 this year — the books raised the draw
+   BIZ-00051 SpeedyBurger: Annual_Revenue 3683289 Employee_Count 31 Avg_Salary 58000 Key_Personnel "POP-01259 Ellis Shaw (founder)"
+   BIZ-00294 SpeedyBurger West Oakland: Annual_Revenue 718823 Employee_Count 11 Avg_Salary 48000 Key_Personnel "Ellis Shaw (Founder)"
+   owner-pay lines Y3C16 across the ledger: 3; owners with a multi-business line: 1; owners with more than one owner-pay line: 0 
+
+== stage 102 / engine.362 Cultural_Ledger
+   header has LastSeenHoliday: false, CalendarContext: false; rows pre 57 post 57
+   rows with LastSeenCycle 120: 3 (new 0, refreshed 3)
+   CUL-B92FD72A Vladimir Gonzalez | pre H/HP/SS ""/""/"early-season" LastSeen 118 -> post ""/""/"early-season"
+   CUL-85DD5B45 Darrin Davis | pre H/HP/SS "IndigenousPeoplesDay"/"cultural"/"early-season" LastSeen 117 -> post "IndigenousPeoplesDay"/"cultural"/"early-season"
+   CUL-187CFCE7 Danny Horn | pre H/HP/SS "Thanksgiving"/"major"/"mid-season" LastSeen 117 -> post "Thanksgiving"/"major"/"early-season"
+   SportsSeason values written this fire: ["early-season"]; any row anywhere with HolidayPriority "none": 0
+   World_Config sportsSeason-like keys: [["griefHolidayDurationCycles",5],["transitMajorHolidayMult",0.4],["transitHolidayHoodLift",0.25]]
+
+== stage 102 / engine.322 Initiative_Tracker stage moves
+   rows whose Stage changed: 0
+   rows whose NextScheduledAction/NextActionCycle changed: 1 INIT-006
+
+== stage 102 / engine.214 8b venue shut by chaos
+   C120 "temporarily shut pending an inspection" lines: 0
+   shut spots []; other C120 life rows placed at a shut spot: 0
+   C120 life rows with a BIZ- PlaceId: 389
+
+== stage 102 / engine.354 role tags
+   C120 is week 16 of the sim year — the kept-job pay at 18 runs only in week 1: NOT EXERCISED by construction
+   EconomicProfileKey changes: 0
+   new ledger rows: 2 POP-01261 "Owner, Two Tables Kitchen" key ""; POP-01262 "Owner, Calderon-Nishi" key ""
+   rows that lost a tag while holding a BIZ- job: 0

@@ -1,0 +1,35 @@
+since push: 279s
+Tue Dec  8 02:11:49 CST 2026
+rc=0
+Tue Dec  8 02:15:42 CST 2026
+{
+ "label": "s104-c120",
+ "expect": 119,
+ "at": "2026-12-08T08:11:59.847Z",
+ "pre": {
+  "bench": 119,
+  "live": 119,
+  "ee": 10,
+  "rileyLast": 119,
+  "checkpoint": null
+ },
+ "wallS": 218,
+ "http": 200,
+ "resp": {
+  "ok": true,
+  "state": "done",
+  "ranMs": 214842,
+  "persistErrors": []
+ },
+ "post": {
+  "bench": 120,
+  "live": 119,
+  "ee": 10,
+  "rileyLast": 120,
+  "checkpoint": null
+ },
+ "newEE": [],
+ "verdict": "PASS"
+}
+
+[exited with code 0]

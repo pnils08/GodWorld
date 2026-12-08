@@ -30,6 +30,8 @@ const sandbox = {
   getCoreSimNeighborhoods_: () => ['Temescal'],
   resolveHoodOrChild_: (ctx, name) => ({ temescal: 'Temescal', downtown: 'Downtown', rockridge: 'Rockridge' }[String(name).trim().toLowerCase()] || null),
   setCurrentField_: FIELD.setCurrentField_, roleFieldOf_: FIELD.roleFieldOf_, skillTagField_: FIELD.skillTagField_, sectorCategory_: FIELD.sectorCategory_, catalogRoleKey_: FIELD.catalogRoleKey_,
+  // engine.354: the one tag rule, mirrored from phase05-citizens/educationCareerEngine.js roleTagFor_ (catalog key, else the title)
+  roleTagFor_: (t) => { t = String(t || '').trim(); return t ? (FIELD.catalogRoleKey_(t) || t) : ''; },
   requireTab_: (ss, name) => ss.getSheetByName(name),
   nextPopIdLocked_: require('../utilities/popIdAllocator').nextPopIdLocked_,
 };
@@ -143,9 +145,9 @@ function run(w) { intents.length = 0; cellIntents.length = 0; logs.length = 0; r
   const w = world([advRow({ First: 'Rosa', Last: 'Nguyen', RoleType: 'Neighborhood Historian', Notes: '' })]);
   run(w);
   const r = rowOf(w, 'POP-00900');
-  check('an off-catalog title leaves the key blank', r[col('EconomicProfileKey')] === '', r[col('EconomicProfileKey')]);
+  check('an off-catalog title becomes the key (engine.354 roleTagFor_: catalog key, else the title)', r[col('EconomicProfileKey')] === 'Neighborhood Historian', r[col('EconomicProfileKey')]);
   check('Income untouched when nothing can price the title', r[col('Income')] === 75000, String(r[col('Income')]));
-  check('the line says the key cleared', /EconomicProfileKey Accountant \/ CPA -> \(blank\)/.test(lineFor(w, 'POP-00900')[0]), lineFor(w, 'POP-00900')[0]);
+  check('the line names the key move', /EconomicProfileKey Accountant \/ CPA -> Neighborhood Historian/.test(lineFor(w, 'POP-00900')[0]), lineFor(w, 'POP-00900')[0]);
 }
 
 // ── 4. a blank clock keeps GAME (agy F4.2: rawClockMode, never the mint's ENGINE default)
@@ -162,8 +164,8 @@ function run(w) { intents.length = 0; cellIntents.length = 0; logs.length = 0; r
   const w = world([advRow({ First: 'Mike', Last: 'Paulson', ClockMode: 'ENGINE', Notes: 'stepping back from the clubs' })]);
   run(w);
   const m = rowOf(w, 'POP-00527');
-  check('GAME -> ENGINE with the role unchanged clears SPORTS_OVERRIDE (no catalog key for the GM title)', m[col('ClockMode')] === 'ENGINE' && m[col('EconomicProfileKey')] === '', JSON.stringify([m[col('ClockMode')], m[col('EconomicProfileKey')]]));
-  check('…the line names both', /ClockMode GAME -> ENGINE; EconomicProfileKey SPORTS_OVERRIDE -> \(blank\)/.test(lineFor(w, 'POP-00527')[0]), lineFor(w, 'POP-00527')[0]);
+  check('GAME -> ENGINE with the role unchanged replaces SPORTS_OVERRIDE with the title (engine.354: no catalog key, so the title)', m[col('ClockMode')] === 'ENGINE' && m[col('EconomicProfileKey')] === "General Manager, Oakland A's & The Oaks", JSON.stringify([m[col('ClockMode')], m[col('EconomicProfileKey')]]));
+  check('…the line names both', /ClockMode GAME -> ENGINE; EconomicProfileKey SPORTS_OVERRIDE -> General Manager/.test(lineFor(w, 'POP-00527')[0]), lineFor(w, 'POP-00527')[0]);
   const w2 = world([advRow({ First: 'Vinnie', Last: 'Keane', ClockMode: 'MEDIA' })]);
   run(w2);
   check('ENGINE -> MEDIA (not a GAME exit) leaves the key alone', rowOf(w2, 'POP-00001')[col('EconomicProfileKey')] === '' && !/EconomicProfileKey/.test(lineFor(w2, 'POP-00001')[0]));
@@ -262,8 +264,10 @@ function run(w) { intents.length = 0; cellIntents.length = 0; logs.length = 0; r
   const E9 = JSON.parse(R('data/economic_parameters.json'));
   const POOL = { 'Sports Broadcaster / Color Analyst': 'Creative & Arts', 'Sports Analyst (Front Office)': 'Professional', 'Club Coach / Instructor': 'Education', 'Scout': 'Professional', 'College Coach': 'Education', 'Youth Academy Director': 'Education' };
   const FIELDS9 = ['role', 'category', 'incomeRange', 'medianIncome', 'effectiveTaxRate', 'economicOutputCategory', 'housingBurdenPct', 'consumerProfile', 'notes'];
-  const tail = E9.slice(-6).map(x => x.role);
-  check('the six pool titles sit at the catalog tail, in the plan\'s order', JSON.stringify(tail) === JSON.stringify(Object.keys(POOL)), JSON.stringify(tail));
+  // engine.323 T5 appended rows after them, so the six sit together in the plan's order, no longer at the tail
+  const at = E9.findIndex(x => x.role === Object.keys(POOL)[0]);
+  const tail = at < 0 ? [] : E9.slice(at, at + 6).map(x => x.role);
+  check('the six pool titles sit together in the catalog, in the plan\'s order', JSON.stringify(tail) === JSON.stringify(Object.keys(POOL)), JSON.stringify(tail));
   Object.keys(POOL).forEach(title => {
     const e = E9.find(x => x.role === title);
     check('catalog entry: ' + title, !!e && e.category === POOL[title] && JSON.stringify(Object.keys(e)) === JSON.stringify(FIELDS9) && e.incomeRange[0] < e.medianIncome && e.medianIncome < e.incomeRange[1] && FIELD.skillTagField_(e.category) === e.category, e && JSON.stringify(e));

@@ -748,23 +748,8 @@ console.log('engine.313 — synthetic, non-canon: one citizen, one fame row (rea
     e1.appends.length === 1 && ap1[C('MediaCount') - 1] === 2 && ap1[C('Holiday') - 1] === 'Thanksgiving' &&
     ap1[C('HolidayPriority') - 1] === 'major' && ap1[C('SportsSeason') - 1] === 'mid-season',
     JSON.stringify({ n: e1.appends.length, cal: ap1.slice(17) }));
-  {
-    // a v2.2 header (FirstSeenHoliday / LastSeenHoliday / CalendarContext): the repeat writes those two by name
-    const H22 = CH.slice(0, 17).concat(['FirstSeenHoliday', 'LastSeenHoliday', 'CalendarContext']);
-    const v22 = [H22.slice()];
-    const sheet22 = { getDataRange: () => ({ getValues: () => v22.map(r => r.slice()) }), getLastRow: () => v22.length, getLastColumn: () => H22.length,
-      getRange: () => ({ getValues: () => [H22.slice()], getValue: () => '', setValue: () => {} }) };
-    rsb.ensureCulturalLedger_ = () => sheet22;
-    const ctx22 = { summary: Object.assign({ cycleId: 113, economicMood: 50 }, cal), config: {}, ss: { getSheetByName: () => sheet22 },
-      ledger: { headers: ['POPID', 'First', 'Last'], rows: LEDGER } };
-    rsb.registerCulturalEntity_(ctx22, 'Synthetic Newcomer', 'artist', 'SystemEngine', '');
-    rsb.registerCulturalEntity_(ctx22, 'Synthetic Newcomer', 'artist', 'SystemEngine', '');
-    const ap22 = ctx22.persist.updates.filter(u => u.kind === 'append');
-    const r22 = ap22.length === 1 ? ap22[0].values[0] : [];
-    check('engine.314: on a v2.2 header the repeat writes LastSeenHoliday / CalendarContext by name',
-      ap22.length === 1 && r22[H22.indexOf('LastSeenHoliday')] === 'Thanksgiving' && r22[H22.indexOf('CalendarContext')] === 'Thanksgiving, mid-season',
-      JSON.stringify(r22.slice(17)));
-  }
+  // engine.362 retired the v2.2 header (FirstSeenHoliday / LastSeenHoliday / CalendarContext); the live tab carries
+  // Holiday / HolidayPriority / SportsSeason, which the case above checks. The v2.2 repeat-write case is gone with it.
 }
 
 console.log('engine.312 — synthetic, non-canon: fame from the paper (real citation pass, ladder floor, fade, sightings, one flush)');

@@ -87,6 +87,22 @@ check('a deceased retiree goes to 0', inc('P6') === 0, inc('P6'));
 check('a detained retiree at pension 0 is not re-priced', inc('P7') === 0, inc('P7'));
 check('a hospitalized worker at 0 still gets the fill (the guard is the stage)', inc('P8') > 0, inc('P8'));
 
+// whitespace in Status
+const rowsW = [row({ POPID: 'W1', Tier: 4, Status: ' Retired ', CareerStage: 'senior', Income: 0, BirthYear: 1972, RoleType: 'Line Cook' }),
+  row({ POPID: 'W2', Tier: 4, Status: ' deceased ', CareerStage: 'senior', Income: 5000, BirthYear: 1972 }),
+  row({ POPID: 'W3', Tier: 4, Status: ' Active ', CareerStage: 'retired', Income: 0, BirthYear: 1980, RoleType: 'Line Cook' })];
+sb.calculateCitizenIncomes_({ config: { cycleCount: 120 }, summary: { cycleId: 120 }, rng: () => 0.5, ledger: { headers: H.slice(), rows: rowsW, dirty: false } });
+check('Status is read trimmed: " Retired " is not wage-filled, " deceased " goes to 0, " Active " with a stale stage is filled',
+  rowsW[0][I('Income')] === 0 && rowsW[1][I('Income')] === 0 && Number(rowsW[2][I('Income')]) > 0, rowsW.map(r => r[I('Income')]));
+
+// ── the role field and the life state under a "Retired …" title ──
+check('a retired faith leader still reads as Faith & Community', sb.roleSectorCategory_('Retired Imam, Temescal Islamic Center') === 'Faith & Community' && sb.roleSectorCategory_('Imam, Temescal Islamic Center') === 'Faith & Community');
+check('the sports rule still reads a sports title as no field, retired or not', sb.roleSectorCategory_('Point Guard') === null && sb.roleSectorCategory_('Retired Point Guard') === null && sb.roleSectorCategory_('Retired Center, Oakland Oaks') === null);
+vm.runInContext(fs.readFileSync(path.join(ROOT, 'phase05-citizens/citizenContextBuilder.js'), 'utf8'), sb);
+const ls = (status, occ) => sb.deriveLifeState_({ birthYear: 1972, simYear: 2042, status, occupation: occ, roleType: occ, maritalStatus: '', wealthLevel: 3 }).working;
+check('a retiree in hospital, recovering or in custody is not "working"', ['hospitalized', 'recovering', 'detained', 'serious-condition'].every(s => ls(s, 'Retired Plumber') === 'retired'), ['hospitalized', 'recovering', 'detained'].map(s => ls(s, 'Retired Plumber')));
+check('a worker in hospital still is; an Active citizen whose title says Retired is read as before', ls('hospitalized', 'Plumber') === 'working' && ls('Active', 'Retired Plumber') === 'working' && ls('Retired', 'Plumber') === 'retired', [ls('hospitalized', 'Plumber'), ls('Active', 'Retired Plumber')]);
+
 // ── the exit check ──
 const defects = o => sb.citizenExitDefects_(H, row(Object.assign({ SchoolQuality: 3, NetWorth: 1, Income: 1, BirthYear: 1972 }, o)), 2042);
 check('a retiree with a title and no employer is not a defect', !defects({ RoleType: 'Retired Line Cook', EmployerBizId: '', CareerStage: 'retired' }).includes('employerBlankWithRole'));

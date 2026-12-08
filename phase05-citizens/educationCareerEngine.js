@@ -604,7 +604,7 @@ function detectCareerMobility_(ctx, cycle, rng) {
   for (var r = 0; r < rows.length; r++) {
     var row = rows[r];
     if (!row || !Array.isArray(row)) continue; // Skip undefined or invalid rows
-    var status = (row[iStatus] || 'active').toString().trim().toLowerCase();
+    var status = (String(row[iStatus] == null ? '' : row[iStatus]).trim() || 'active').toLowerCase();
     if (status === 'deceased') continue;
     // engine.369 Cut 1: a Retired citizen has no career to stall. Before it they were stamped 'stagnant' every Cycle and,
     // holding a BIZ- key, rolled the stagnation hook ("has not advanced in N years") against the job they had left.

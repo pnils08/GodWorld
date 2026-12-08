@@ -90,10 +90,27 @@ check('a missing pension dial stops the fire loudly rather than writing a wrong 
 check('(d) retirement and a hospital admission in one pass: PriorStatus Retired, pension kept, not re-priced', () => {
   const ctx = make(); fire(ctx, Number(process.env.E369_DIE_D || 0.001)); const c = cells(ctx);
   assert(/\[Retirement\]/.test(c.life), 'no retirement: ' + JSON.stringify(c));
-  if (!/hospital|serious|injured/i.test(String(c.status))) { console.log('   (no admission at this die: Status ' + c.status + ')'); return; }
+  assert(/hospital|serious|injured/i.test(String(c.status)), 'no admission at this die: Status ' + c.status);
+  const intake = (ctx.summary.hospitalEvents || []).find(e => e.kind === 'intake');
+  assert(intake && intake.priorStatus === 'Retired', 'intake PriorStatus: ' + JSON.stringify(intake));
   assert.strictEqual(c.stage, 'retired'); assert.strictEqual(c.emp, ''); assert(c.income > 0 && c.income < 61234, 'pension ' + c.income);
-  const p = c.income; next(ctx, CYCLE + 1); sb.runCareerEngine_(ctx); wealth(ctx);
-  assert.strictEqual(cells(ctx).income, p, 'no extended-stay pay cut and no re-price on a pension');
+  const p = c.income;
+  for (const n of [CYCLE + 1, CYCLE + 2, CYCLE + 3]) { // the extended-stay cut needs two Cycles in care (runCareerEngine)
+    next(ctx, n); sb.runCareerEngine_(ctx); wealth(ctx);
+    assert(/hospital|serious|injured|critical/i.test(String(cells(ctx).status)), 'still in care at C' + n);
+    assert.strictEqual(cells(ctx).income, p, 'C' + n + ': no extended-stay pay cut and no re-price on a pension'); }
+});
+check('(d0) a retiree at pension 0 with no priced key, three Cycles in hospital: never re-priced as a wage', () => {
+  const ctx = make({ Income: 0, EmployerBizId: '', EconomicProfileKey: '' }); ctx.rng = () => Number(process.env.E369_DIE_D || 0.001);
+  sb.runGenerationalEngine_(ctx); ctx.rng = () => 0.6; delete ctx._rng; wealth(ctx);
+  let c = cells(ctx); assert(/\[Retirement\]/.test(c.life) && /hospital|serious|injured/i.test(String(c.status)), JSON.stringify(c)); assert.strictEqual(c.income, 0);
+  for (const n of [CYCLE + 1, CYCLE + 2, CYCLE + 3]) { next(ctx, n); sb.runCareerEngine_(ctx); wealth(ctx); assert.strictEqual(cells(ctx).income, 0, 'C' + n); }
+});
+check('a missing or spaces-only dial stops the phase before any row moves (the live wrapper would log and commit)', () => {
+  for (const bad of [undefined, '', '   ']) for (const key of ['pensionShare', 'pensionShareMediaCivic']) {
+    const ctx = make({}, { [key]: bad }); sb.runCareerEngine_(ctx); ctx.rng = () => DIE; delete ctx._rng;
+    assert.throws(() => sb.runGenerationalEngine_(ctx), /engine\.369/); const c = cells(ctx);
+    assert.strictEqual(c.status, 'Active', key + '=' + JSON.stringify(bad)); assert(!/\[Retirement\]/.test(c.life)); assert.strictEqual(c.emp, 'BIZ-999999'); }
 });
 check('(e) retirement and death in one pass: both lines, deceased, Income 0', () => {
   const ctx = make(); fire(ctx, 0.0005); const c = cells(ctx);

@@ -607,7 +607,7 @@ function calculateCitizenIncomes_(ctx) {
 
   for (var r = 0; r < rows.length; r++) {
     var row = rows[r];
-    var status = (row[iStatus] || 'active').toString().toLowerCase();
+    var status = (String(row[iStatus] == null ? '' : row[iStatus]).trim() || 'active').toLowerCase(); // engine.369 Cut 2: trimmed
 
     // engine.135 D5 (S398, builder direction point 16): retired or deceased →
     // Income 0. The sports layer is exempt outright (a retired athlete's
@@ -870,7 +870,8 @@ var ROLE_SECTOR_HINTS_ = [
   // 'planner', 'counselor' and 'data' are gone from the broad rules.
   // engine.377 (builder 2026-12-06): a faith leader's RoleType leads with the house's title ("Imam, Temescal Islamic
   // Center") — read before the sports rule, whose bare 'center' would take the house name and price the leader nowhere.
-  [/^(?:senior pastor|pastor|reverend|bishop|father|rabbi|imam|pandit|bhai|priest|minister|chaplain)\b/i, 'Faith & Community'],
+  // engine.369 Cut 2: the retirement event writes "Retired <title>" — a retired Imam is still read here, not by 'center'.
+  [/^(?:retired\s+)?(?:senior pastor|pastor|reverend|bishop|father|rabbi|imam|pandit|bhai|priest|minister|chaplain)\b/i, 'Faith & Community'],
   [/\b(athlete|coach|scout|closer|pitcher|catcher|infielder|outfielder|point guard|forward|center|sports analyst|sports analytics|sideline reporter|fan columnist)\b/i, null],
   [/journalist|reporter|columnist|editor|correspondent|anchor|broadcast|blogger|streamer|influencer|podcast|photograph|copy chief|data desk/i, 'Creative & Arts'],
   [/mayor|council|city manager|chief of staff|commission|elections office|ombudsman|district attorney|public defender|police|fire chief|\bems\b|public safety|emergency management|internal affairs|medical examiner|probation|reentry|case ?worker|social services|housing authority|housing policy|inspector|permit|urban planner|city planner|city planning|communications director|civic|municipal|program director|redevelopment/i, 'Government & Civic'],

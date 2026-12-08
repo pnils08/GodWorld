@@ -212,6 +212,10 @@ function runGenerationalEngine_(ctx) {
   // Validate at engine entry so a missing key fails before a death can emit an
   // unpersistable/defaulted cascade. getGriefConfig_ caches on ctx.
   getGriefConfig_(ctx);
+  // engine.369 Cut 2: both pension dials are read before any row moves. A throw inside the loop would leave a
+  // citizen Retired at full pay (the phase wrapper logs the error and the Cycle goes on to commit).
+  pensionShareFor_(ctx, 'ENGINE');
+  pensionShareFor_(ctx, 'CIVIC');
   var header = ctx.ledger.headers;
   var rows = ctx.ledger.rows;
   if (!rows.length) return;
@@ -1433,8 +1437,8 @@ function checkRetirement_(ctx, popId, age, lifeHistory, tier, cal) {
 function pensionShareFor_(ctx, clockMode) {
   var mode = String(clockMode || '').trim().toUpperCase();
   var key = (mode === 'MEDIA' || mode === 'CIVIC') ? 'pensionShareMediaCivic' : 'pensionShare';
-  var v = ctx && ctx.config ? Number(ctx.config[key]) : NaN;
-  if (ctx && ctx.config && (ctx.config[key] === '' || ctx.config[key] == null)) v = NaN;
+  var raw = ctx && ctx.config ? ctx.config[key] : null;
+  var v = (raw == null || String(raw).trim() === '') ? NaN : Number(raw); // a blank or spaces-only cell is missing, not 0
   if (isNaN(v) || v < 0 || v > 1) throw new Error('engine.369: World_Config ' + key + ' missing or out of 0-1 — ensureEngine369Config_ did not run (ADR-0015)');
   return v;
 }

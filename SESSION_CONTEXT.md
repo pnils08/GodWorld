@@ -4,4 +4,4 @@
 
 **NEXT[research-build]:** engine.377 LIVE @239 → read C120 (Retirement line + Status Retired, no re-roll); 15 faith titles to the live ledger on builder word (fix-map §8 Q6). Then pipeline.128 Pulse read, infrastructure.21. Hold: engine.350; IA worker; engine.369; ~65 CareerStage "retired" rows.
 
-**NEXT[engine-sheet]:** pipeline.129 → read the first two-a-night (12-06 20:30 + 21:47 canary), close Acceptance 2. C119 chain at 6.1: 35 reads owed. Gap log G-EC39 player Income writer unknown; G-EC41 archived-citizen mentions stuck in intake (row on builder word). Hold: engine.116 tab move (his word).
+**NEXT[engine-sheet]:** pipeline.129 → read Tue 12-08 (client fix live) + Wed 12-09 (returning pilot), thru Sat 12-12. Then infrastructure.20: sandbox Task 1 → agy → worktree build; live after rb's 06:15. Mike: D5 trial 2 = spend unlock + word; pipeline.127 volume call; guards on hold; my loop slipped the spend scan. Hold: engine.116.

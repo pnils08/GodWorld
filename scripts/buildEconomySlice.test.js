@@ -37,7 +37,11 @@ jsonl(path.join(beats, 'Casino_Ledger.jsonl'), [
   { WagerId: 'W2', CyclePlaced: '116', CycleSettled: String(CYCLE), POPID: 'POP-00005', MarketFamily: 'undocked', Side: 'neg', Stake: '428', Payout: '0', Status: 'settled-loss' },
   { WagerId: 'W3', CyclePlaced: String(CYCLE), CycleSettled: '', POPID: 'POP-90004', MarketFamily: 'sports', MarketId: 'sports:oaks', EventId: 'next-oaks', Side: 'win', Stake: '200', Payout: '0', Status: 'open' }
 ]);
-jsonl(path.join(beats, 'Neighborhood_Map.jsonl'), [{ Neighborhood: 'Downtown', MedianIncome: '123000', MedianRent: '3100', HousingPressure: '10', Trajectory: 'growth' }]);
+jsonl(path.join(beats, 'Neighborhood_Map.jsonl'), [
+  { Neighborhood: 'Downtown', MedianIncome: '123000', MedianRent: '3100', HousingPressure: '10', Trajectory: 'growth' },
+  { Neighborhood: 'Fruitvale', MedianIncome: '100000', MedianRent: '2000', HousingPressure: '10', NeighborhoodTrajectory: 'growth' },
+  { Neighborhood: 'Baylight District', MedianIncome: '138000', MedianRent: '4000', HousingPressure: '0', NeighborhoodTrajectory: 'decay' }
+]);
 jsonl(path.join(beats, 'City_Treasury.jsonl'), [
   { Cycle: String(CYCLE), Entry: 'REVENUE', Amount: '5000000', Counterparty: 'WEEKLY-ALLOCATION', BalanceAfter: '136753831', Note: 'weekly budget allocation' },
   { Cycle: '116', Entry: 'REVENUE', Amount: '481', BalanceAfter: '1', Note: 'last week' }
@@ -63,7 +67,9 @@ ok('a business carries its move since last cycle', s.facts[1].text === 'Shedding
 ok('the engine\'s business event rides', s.facts.some(f => /^business-closure \| closure: Test Dental/.test(f.text)));
 ok('the casino: a winner and a loser by name, the house float, the count', s.facts.some(f => f.text === 'Test Winner won a bet on Test Winner to get through UNDOCKED without a mishap — staked $385, paid $705') &&
   s.facts.some(f => /^Test Editor lost a bet — staked \$428, the house kept it$/.test(f.text)) && s.facts.some(f => f.text === 'Casino house float: $246k') && s.facts.some(f => /^Casino C117: 1 sports wagers placed; 2 settled, 0 voided/.test(f.text)));
-ok('each hood\'s income, rent and pressure', s.facts.some(f => f.text === 'Downtown: median income $123k, median rent $3k, housing pressure 10, trajectory growth'));
+ok('each hood\'s income, rent and pressure', s.facts.some(f => f.text === 'Downtown: median income $123k, median rent $3k, housing pressure 10 (this number rises because the block is growing), trajectory growth'));
+ok('a growing block says the pressure number rises because the block is growing', s.facts.some(f => f.text === 'Fruitvale: median income $100k, median rent $2k, housing pressure 10 (this number rises because the block is growing), trajectory growth'));
+ok('a cooling block does not get the growth clause', s.facts.some(f => f.text === 'Baylight District: median income $138k, median rent $4k, housing pressure 0, trajectory decay'));
 ok('this cycle\'s treasury only', s.facts.some(f => /^City treasury C117: revenue \$5\.0M \(weekly budget allocation\)/.test(f.text)) && !s.facts.some(f => /last week/.test(f.text)));
 const pops = s.citizens.map(c => c.popid);
 ok('people: the worker at the shedding business, the winner, the bettor, the citizen with a money line', ['POP-90001', 'POP-90003', 'POP-90004', 'POP-90005'].every(p => pops.includes(p)));

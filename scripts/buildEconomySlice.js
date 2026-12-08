@@ -154,13 +154,19 @@ function build(cycle, { root, beats, profiles }) {
       (x.de ? ' (' + (x.de > 0 ? '+' : '') + x.de + ' employees this cycle)' : ' (negative growth)') + (own.length ? '; C' + cycle + ': ' + own[0] : ''));
   }
 
-  // Each hood's money: income, rent, pressure.
+  // Each hood's money: income, rent, pressure. On a growing block the pressure
+  // number is the strain of that growth, stated beside the number.
   for (const h of (beats.Neighborhood_Map || []).filter(h => h.Neighborhood)) {
     const bits = [];
+    const traj = String(h.NeighborhoodTrajectory || h.Trajectory || '').trim();
     if (K.num(h.MedianIncome) != null) bits.push('median income ' + money(K.num(h.MedianIncome)));
     if (K.num(h.MedianRent) != null) bits.push('median rent ' + money(K.num(h.MedianRent)));
-    if (h.HousingPressure !== '' && h.HousingPressure != null) bits.push('housing pressure ' + h.HousingPressure);
-    if (h.Trajectory || h.NeighborhoodTrajectory) bits.push('trajectory ' + (h.Trajectory || h.NeighborhoodTrajectory));
+    if (h.HousingPressure !== '' && h.HousingPressure != null) {
+      let pressureBit = 'housing pressure ' + h.HousingPressure;
+      if (traj.toLowerCase() === 'growth') pressureBit += ' (this number rises because the block is growing)';
+      bits.push(pressureBit);
+    }
+    if (traj) bits.push('trajectory ' + traj);
     if (bits.length) facts.push({ text: String(h.Neighborhood).trim() + ': ' + bits.join(', '), src: 'output/beats/Neighborhood_Map.jsonl @C' + cycle });
   }
 

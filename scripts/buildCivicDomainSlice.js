@@ -257,6 +257,24 @@ function readJsonl(file) {
   } catch (_) { return []; }
 }
 
+// null when the file is missing or unreadable. [] only when the file is there
+// and empty. A missing household dump must not be read as "nobody was paid."
+function readJsonlPresent(file) {
+  let text;
+  try {
+    if (!fs.existsSync(file)) return null;
+    text = fs.readFileSync(file, 'utf8');
+  } catch (_) { return null; }
+  const lines = String(text).split(/\r?\n/).filter(line => line.trim());
+  if (!lines.length) return [];
+  const rows = [];
+  for (const line of lines) {
+    try { rows.push(JSON.parse(line)); }
+    catch (_) { return null; }
+  }
+  return rows;
+}
+
 // engine.254 Task 10: City_Treasury (the city's money) and Judicial_Ledger (the
 // court) ride Carmen's packet — cumulative tabs, empty until their first fire.
 const CIVIC_DUMP_TABS = ['Initiative_Tracker', 'Civic_Office_Ledger', 'Election_Log', 'Civic_Ledger', 'Story_Hook_Deck', 'City_Treasury', 'Judicial_Ledger'];
@@ -269,6 +287,7 @@ function loadBeatDump(cycle, root = ROOT) {
   }
   const tabs = {};
   for (const tab of CIVIC_DUMP_TABS) tabs[tab] = readJsonl(path.join(dir, tab + '.jsonl'));
+  const households = readJsonlPresent(path.join(dir, 'Household_Ledger.jsonl'));
   // prev/ holds exactly one prior dump (rotatePrev), staged with its own
   // meta.json. Any strictly-earlier stamp is a usable baseline for diffs.
   const prevMeta = loadJson(path.join(dir, 'prev', 'meta.json'));
@@ -279,7 +298,7 @@ function loadBeatDump(cycle, root = ROOT) {
       prevTabs[tab] = readJsonl(path.join(dir, 'prev', tab + '.jsonl'));
     }
   }
-  return { ok: true, cycle: Number(cycle), tabs, prevTabs, prevCycle };
+  return { ok: true, cycle: Number(cycle), tabs, prevTabs, prevCycle, households };
 }
 
 // This cycle's CIVIC-domain Story_Hook_Deck rows naming a journalist —
@@ -943,7 +962,64 @@ function cityMoneyFacts(deck, profiles) {
   for (const f of K.receiptHookFacts(deck.tabs.Story_Hook_Deck, cycle, /^(TAX_DAY|ALLOCATION_ENDED)$/, 'output/beats/Story_Hook_Deck.jsonl', '')) facts.push(f.text + ' [Story_Hook_Deck]');
   const court = K.courtCases(deck.tabs.Judicial_Ledger, deck.tabs.City_Treasury, cycle, profiles || new Map(), 'output/beats/Judicial_Ledger.jsonl @C' + cycle);
   for (const c of court.cases.filter(c => c.resolvedThisCycle && c.fine != null).slice(0, 3)) facts.push('Court: ' + c.text + ' [Judicial_Ledger + City_Treasury]');
-  return facts.slice(0, 6);
+  // The off-ledger line is the trace of money that left a fund. It is appended
+  // after the six-fact cap so a full treasury week cannot drop it.
+  const capped = facts.slice(0, 6);
+  for (const line of offLedgerFundFacts(deck)) capped.push(line);
+  return capped;
+}
+
+function finiteMoney(v) {
+  if (v == null || v === '') return null;
+  if (typeof v === 'number') return Number.isFinite(v) ? v : null;
+  const n = Number(String(v).replace(/[$,\s]/g, ''));
+  return Number.isFinite(n) ? n : null;
+}
+
+// How much of this cycle's disbursement reached a tracked household, and how
+// much left the fund without one. Only a disbursement-active row whose
+// LastDisburseCycle is this cycle, with last cycle's remaining on disk and
+// the household dump actually loaded. Operational upkeep is not this figure.
+// A missing household file prints nothing. Named grants above the drop print nothing.
+function offLedgerFundFacts(deck) {
+  if (!deck || !deck.ok || deck.households == null) return [];
+  const rows = (deck.tabs && deck.tabs.Initiative_Tracker) || [];
+  const prevRows = (deck.prevTabs && deck.prevTabs.Initiative_Tracker) || [];
+  if (!prevRows.length) return [];
+  const prevById = new Map(prevRows.map(row => [String(row.InitiativeID || '').trim(), row]));
+  const cycle = Number(deck.cycle);
+  const out = [];
+  for (const row of rows) {
+    if (String(row.ImplementationPhase || '').trim() !== 'disbursement-active') continue;
+    if (Number(row.LastDisburseCycle) !== cycle) continue;
+    const id = String(row.InitiativeID || '').trim();
+    const prev = id && prevById.get(id);
+    if (!prev) continue;
+    const curRem = finiteMoney(row.BudgetRemaining);
+    const prevRem = finiteMoney(prev.BudgetRemaining);
+    if (curRem == null || prevRem == null) continue;
+    const left = Math.round(prevRem - curRem);
+    if (!(left > 0)) continue;
+    let named = 0;
+    let homes = 0;
+    for (const h of deck.households) {
+      if (String(h.LastGrantInitiativeID || '').trim() !== id) continue;
+      if (Number(h.LastGrantCycle) !== cycle) continue;
+      const amt = finiteMoney(h.LastGrantAmount);
+      if (amt == null || !(amt > 0)) continue;
+      named += Math.round(amt);
+      homes += 1;
+    }
+    if (named > left) continue;
+    const off = left - named;
+    const name = String(row.Name || id || 'fund').trim();
+    const usd = (n) => '$' + n.toLocaleString('en-US');
+    const reached = homes === 1 ? '1 tracked household' : homes + ' tracked households';
+    out.push(name + ' — Cycle ' + cycle + ': ' + usd(left) + ' left the fund; ' +
+      usd(named) + ' reached ' + reached + '; ' + usd(off) +
+      ' moved off the tracked ledger [Initiative_Tracker + Household_Ledger]');
+  }
+  return out;
 }
 
 // Beat-dump attachments for the two live civic seats. Carmen gets record
@@ -1168,6 +1244,7 @@ module.exports = {
   officeFact,
   loadFactionStandings,
   cityMoneyFacts,
+  offLedgerFundFacts,
   buildCivicDomainSlice,
   formatCivicDomainSliceMarkdown,
   slicePaths,

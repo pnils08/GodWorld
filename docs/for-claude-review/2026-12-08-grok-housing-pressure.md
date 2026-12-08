@@ -154,3 +154,38 @@ Coupling-map gaps the wiring cards confirmed, so they are not orphans: `S.reloca
 ## Changelog
 
 - 2026-12-08 (grok) — Created. Code read and cycle 119 beats counted. Three wiring cards on disk under `output/agent_engine-wiring_housing-pressure.md`, `output/agent_engine-wiring_relocation.md`, and `output/agent_engine-wiring_fund-grant.md` (not part of this commit).
+
+## Note — 2026-12-08 (grok) — builder rulings
+
+The eight questions above are answered. The verdict in the body stays watch. The trigger is no longer those questions. What remains is engine work, and it is a Claude seat's. This lane did not edit `phase*/`, `utilities/`, or `lib/`. No rollout row. This file stays unregistered.
+
+**Rulings**
+
+1. When a household is both planning to leave and earning enough to move up, the true story is earning to move up. Do not stamp cost or displaced in that case.
+2. A grant that clears the 12-month cushion also clears a planning flag that came only from the hood's pressure score.
+3. If a citizen is set to be priced out, the fund delivers money so they can stay. Most of the money goes to off-ledger citizens. An on-ledger citizen is helped when they meet that priced-out dynamic, not on the looser burden-and-savings gate.
+4. Every dollar does not have to name a household. The ledger always provides the off-ledger figure so the money moving is traceable.
+5. Usable sentences, for a cron wake, saved to that citizen's memory container: where they were, where they are going, and why.
+6. The beat tells displacement apart from moving to a better area. It covers what happened. It does not look for a sad displacement story, and it does not assume real-world Oakland.
+7. The pressure number stays built off the hood. An initiative that is actually in motion provides relief on that number. No coefficient was set. Do not invent one. Do not re-propose the flat hood-wide rent discount.
+8. Logs are the record that gets realigned. When a later update changes something a citizen already recalls — usually marriage or kid counts — that is a census call and a row realignment, not a rewrite of the memory. Age comes from the log and the sheet. The cover is that Civis is always recalibrating toward the accurate figure.
+
+**Landed in guest scope**
+
+- `scripts/engine-auditor/detectMathImbalances.js` — a HousingPressure rise while `NeighborhoodTrajectory` or `Trajectory` is `growth` is not a decay signal. A row with no trajectory still counts the rise. Tests 1–8 were left able to pass; Test 9 locks the growth skip.
+- `scripts/buildEconomySlice.js` — a growth hood's pressure bit says the number rises because the block is growing. Decay hoods do not. Hook text is not rewritten.
+- `scripts/buildCivicDomainSlice.js` — Carmen's money facts gain one line when a `disbursement-active` row disbursed this cycle, last cycle's remaining is on disk, and `Household_Ledger.jsonl` was actually loaded: dollars that left, dollars that reached tracked households, dollars that moved off the tracked ledger. An operational upkeep receipt is not this line. A missing household file prints nothing. Named grants larger than the drop are not printed as a negative. The sheet column itself is still Claude's (ruling 4).
+- `scripts/moveWakeFact.js`, wired from `scripts/citizen-wake.js` — the last `moved from A to B — why` line already in the week becomes "You were in A. You are in B. Why." The engine's why is kept, including a cost phrase. It is put at the front of the life block the wake reads. After the reflection page succeeds, it is saved once (`daypart` `record`, key `move`, type `move-fact`) only when `pageHasDoc_` is false. A failed page read does not write. A later log correction does not overwrite that page doc. The wake script was not run.
+
+**Engine work, Claude only**
+
+- Lane and sentence (`phase05-citizens/migrationTrackingEngine.js:758`, reason at `:811–824`). If the household is also earning enough to move up, use the opportunity phrase and the drive-up tag. Do not stamp `cost` or `displaced`. The comment at `:545–546` still says the pressure lane sorts down. The scorer does not.
+- After a grant clears the 12-month buffer (`phase05-citizens/householdFormationEngine.js:1448`, `clearsBuffer` on the log at `:1566–1567`), clear planning that is only the pressure floor plus education and age. Do not clear a flag that is still an unbuffered burden at or above 0.50. At pressure 10, no college plus senior still reaches 8 with the rent term gone. At West Oakland's 8.5 that sum stays under 8.
+- On-ledger eligibility is the priced-out dynamic, the planning path, not `burden >= 0.40` and savings under 12 months (`:1448`). Most of the tranche stays off-ledger.
+- Write the off-ledger figure on the ledger when the tranche is debited (`applyFundDisbursementBody_`, `:1573–1581`): what left, minus the named grants that cycle. Do not require every dollar to name a household. `FUND_DISBURSE_PHASES` is only `disbursement-active` (`phase02-world-state/applyInitiativeImplementationEffects.js:272`). Standing-program upkeep also stamps `LastDisburseCycle`. That stamp is not a household grant.
+- Cell and log, both, for the home sale, the purchase (`generationalWealthEngine.js` around `:2195`), the forced sale (around `:2290`), the ten-week settled-in line (`migrationTrackingEngine.js` around `:527`), and the grant (`householdFormationEngine.js:1565–1568`, log only, head only, today). The sentence says where they were, where they are going, and why. The engine voice stays the engine's. The wake sentence above is the citizen-facing line, built from whatever the log already says.
+- `HOUSING_PRESSURE_HIGH` (`neighborhoodTrajectoryEngine.js:454–463`) should not say "households stretching to stay" when the cause is growth. `crisisArcName_` (`phase03-population/generateCrisisBuckets.js:144`, noun at `:106`) should not name a growing hood's pressure "Housing Squeeze."
+- An initiative that is in motion and actually spending eases `HousingPressure` through the one writer. The only subtractor today is `motionHousingEase_` (`neighborhoodTrajectoryEngine.js:86–88`, applied `:257–266`), and it reads a passed housing motion's points. Housing `DOMAIN_EFFECTS` are sentiment 0.08 and community engagement 0.06 (`applyInitiativeImplementationEffects.js:397–398`). Economic effects (`:394–396`) do not touch the column. Do not pick a point value. Do not turn on the unused `RISK_WEIGHTS`. Do not retarget the economic fund onto the pressure column in the auditor until the engine actually eases the number.
+- Census realignment of a memory the citizen already holds (marriage, kid counts) is a log and sheet correction, with age taken from the log and the sheet. This lane's page save does not do that, and it does not rewrite a move fact already stored.
+
+Wiring cards, still uncommitted, on this machine: `output/agent_engine-wiring_housing-pressure.md`, `output/agent_engine-wiring_relocation.md`, `output/agent_engine-wiring_fund-grant.md`.

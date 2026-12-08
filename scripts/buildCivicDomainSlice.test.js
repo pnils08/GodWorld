@@ -468,6 +468,84 @@ try {
     Name: 'TEST-ONLY Fund', MilestoneNotes: 'C109: manual backfill of prior tracker rows.' })
     .some(f => /milestone/.test(f)), 'a backfill note is tab upkeep');
 
+  // The off-ledger figure is the drop in remaining minus grants stamped on
+  // tracked households this cycle. A missing household dump prints nothing.
+  const fundRow = {
+    InitiativeID: 'INIT-001', Name: 'West Oakland Stabilization Fund',
+    ImplementationPhase: 'disbursement-active', LastDisburseCycle: 119, BudgetRemaining: 19400000
+  };
+  const upkeepRow = {
+    InitiativeID: 'INIT-010', Name: 'West Oakland Tenant Defense Fund',
+    ImplementationPhase: 'operational', LastDisburseCycle: 119, BudgetRemaining: 3957692
+  };
+  const prevFund = [
+    { InitiativeID: 'INIT-001', BudgetRemaining: '19,800,000' },
+    { InitiativeID: 'INIT-010', BudgetRemaining: 4000000 }
+  ];
+  const baseDeck = {
+    ok: true, cycle: 119,
+    tabs: { Initiative_Tracker: [fundRow, upkeepRow], City_Treasury: [], Story_Hook_Deck: [], Judicial_Ledger: [] },
+    prevTabs: { Initiative_Tracker: prevFund }
+  };
+  const traced = civic.offLedgerFundFacts(Object.assign({}, baseDeck, {
+    households: [
+      { LastGrantInitiativeID: 'INIT-001', LastGrantCycle: '109', LastGrantAmount: 34595 },
+      { LastGrantInitiativeID: 'INIT-001', LastGrantCycle: 119, LastGrantAmount: '34595' },
+      { LastGrantInitiativeID: 'INIT-001', LastGrantCycle: 119, LastGrantAmount: 10000 }
+    ]
+  }));
+  assert.deepStrictEqual(traced, [
+    'West Oakland Stabilization Fund — Cycle 119: $400,000 left the fund; $44,595 reached 2 tracked households; $355,405 moved off the tracked ledger [Initiative_Tracker + Household_Ledger]'
+  ]);
+  assert.deepStrictEqual(civic.offLedgerFundFacts(Object.assign({}, baseDeck, { households: null })), [],
+    'a missing household dump does not invent the off-ledger figure');
+  assert.deepStrictEqual(civic.offLedgerFundFacts(Object.assign({}, baseDeck, { households: [] })), [
+    'West Oakland Stabilization Fund — Cycle 119: $400,000 left the fund; $0 reached 0 tracked households; $400,000 moved off the tracked ledger [Initiative_Tracker + Household_Ledger]'
+  ]);
+  assert.deepStrictEqual(civic.offLedgerFundFacts(Object.assign({}, baseDeck, {
+    households: [{ LastGrantInitiativeID: 'INIT-001', LastGrantCycle: 119, LastGrantAmount: 500000 }]
+  })), [], 'named grants above the drop are not printed as a negative');
+  assert.deepStrictEqual(civic.cityMoneyFacts(Object.assign({}, baseDeck, {
+    households: [{ LastGrantInitiativeID: 'INIT-001', LastGrantCycle: 119, LastGrantAmount: 34595 }]
+  })), [
+    'West Oakland Stabilization Fund — Cycle 119: $400,000 left the fund; $34,595 reached 1 tracked household; $365,405 moved off the tracked ledger [Initiative_Tracker + Household_Ledger]'
+  ], 'the trace rides Carmen\'s money facts and an operational receipt does not');
+
+  // Disk: a missing Household_Ledger.jsonl is not an empty ledger. The line
+  // appears only when that file was loaded.
+  function fundRoot(withHouseholds) {
+    const r = fs.mkdtempSync(path.join(os.tmpdir(), 'godworld-off-ledger-'));
+    const beats = path.join(r, 'output', 'beats');
+    fs.mkdirSync(path.join(beats, 'prev'), { recursive: true });
+    fs.writeFileSync(path.join(r, 'output', 'desk_signal_c119.json'), JSON.stringify({
+      lanes: { civic: [{ kind: 'initiative', ref: 'INIT-001', label: 'West Oakland Stabilization Fund | disbursement-active', hood: 'West Oakland' }] }
+    }));
+    fs.writeFileSync(path.join(beats, 'meta.json'), JSON.stringify({ cycle: 119 }));
+    fs.writeFileSync(path.join(beats, 'prev', 'meta.json'), JSON.stringify({ cycle: 118 }));
+    const cur = [{ InitiativeID: 'INIT-001', Name: 'West Oakland Stabilization Fund', ImplementationPhase: 'disbursement-active', LastDisburseCycle: 119, BudgetRemaining: 19400000, Status: 'passed' }];
+    const prev = [{ InitiativeID: 'INIT-001', Name: 'West Oakland Stabilization Fund', ImplementationPhase: 'disbursement-active', BudgetRemaining: 19800000, Status: 'passed' }];
+    fs.writeFileSync(path.join(beats, 'Initiative_Tracker.jsonl'), cur.map(row => JSON.stringify(row)).join('\n') + '\n');
+    fs.writeFileSync(path.join(beats, 'prev', 'Initiative_Tracker.jsonl'), prev.map(row => JSON.stringify(row)).join('\n') + '\n');
+    if (withHouseholds) {
+      fs.writeFileSync(path.join(beats, 'Household_Ledger.jsonl'), JSON.stringify({
+        LastGrantInitiativeID: 'INIT-001', LastGrantCycle: 119, LastGrantAmount: 34595
+      }) + '\n');
+    }
+    return r;
+  }
+  const missingHh = fundRoot(false);
+  const presentHh = fundRoot(true);
+  try {
+    const missingFacts = civic.buildCivicDomainSlice(119, { root: missingHh }).packets['carmen-delaine'].cityMoneyFacts;
+    assert.ok(!missingFacts.some(f => /moved off the tracked ledger/.test(f)), 'missing household file adds no off-ledger line');
+    const presentFacts = civic.buildCivicDomainSlice(119, { root: presentHh }).packets['carmen-delaine'].cityMoneyFacts;
+    assert.ok(presentFacts.some(f => f === 'West Oakland Stabilization Fund — Cycle 119: $400,000 left the fund; $34,595 reached 1 tracked household; $365,405 moved off the tracked ledger [Initiative_Tracker + Household_Ledger]'),
+      'a loaded household dump names the off-ledger remainder');
+  } finally {
+    fs.rmSync(missingHh, { recursive: true, force: true });
+    fs.rmSync(presentHh, { recursive: true, force: true });
+  }
+
   console.log('buildCivicDomainSlice.test.js PASS');
 } finally {
   fs.rmSync(root, { recursive: true, force: true });

@@ -90,6 +90,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | civic.52 | City hall runs before the fire (builder 12-07): built, agy folded, flips at C120. Reads: Sun 12-13 no c120 after fire; 12-20 c120 before C121; then the count | in-progress | engine-sheet | [[../plans/2026-12-07-city-hall-before-the-fire]] |
 | pipeline.129 | UNDOCKED two-a-night fixes (builder 12-05): Task 7 merged 12-08. Read nightly: Tue 12-08 Task 7 live, Wed 12-09 first returning pilot; thru Sat 12-12 | in-progress | engine-sheet | [[../plans/2026-12-05-undocked-two-a-night-fixes]] |
 | pipeline.127 | Nia covers UNDOCKED whole: Acceptance 1 + 2 met (Mon 12-07 piece read 12-08). Open: Task 4, the volume call — builder's | in-progress | engine-sheet | [[../plans/2026-12-04-nia-covers-undocked-whole]] |
+| engine.369 | Retirement is a whole life change: plan drafted 12-08, 7 cuts, defects first. Next: agy review, Cut 1 on the sandbox; 7 builder asks in the plan | in-progress | engine-sheet | [[../plans/2026-12-08-retirement-is-a-whole-life-change]] |
 | pipeline.131 | Reporters get what the sheets hold: Cuts 1-4 merged (Cut 2 12-08). Read Tue 2026-12-08 06:15 + 18:15 (cards, wider writer list). Next Cut 5 | in-progress | research-build | [[../plans/2026-12-06-reporters-get-what-the-sheets-hold]] |
 
 ## 4. Queue — ruled, not started (ready)
@@ -120,7 +121,6 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | engine.378 | Leadership succession (builder 12-05): a faith house whose leader retires or dies gets a new one; nothing in the engine does it. Plan at pickup | ready | research-build | [[../plans/2026-12-06-leadership-succession]] |
 | engine.374 | Weather by neighborhood (builder 12-05): each zone its own sky and range; the climate ranges are his numbers. Plan at pickup | ready | research-build | `docs/for-claude-review/2026-12-04-grok-weather-desk-climate.md` |
 | engine.375 | A business's week is kept (builder 12-05): why it grew or shrank and its spot card, computed in applyBusinessDynamics and dropped. Plan at pickup | ready | research-build | `output/research-build/2026-12-05-grok-scene/fix-map.md` §4 |
-| engine.369 | Retirement path: all 10 calls ruled 12-06 (former-employer field, pension, bonds, return, odds as dials, same money life). Plan next; engine substrate | ready | engine-sheet | `output/engine-sheet/2026-12-06-e369-retirement-paths/findings.md` §5B |
 | engine.376 | Crime and hospital detail kept (builder 12-05): cleared-case count behind the clearance rate; why every hospital intake draws illness. Plan at pickup | ready | research-build | `output/research-build/2026-12-05-grok-scene/fix-map.md` §7 |
 | pipeline.126 | Stat seats get the morning research step: Selena, Marbury, Tanya, Simon get seat files (builder 12-04). Plan not written | ready | research-build | [[../plans/2026-12-03-model-map]] |
 | pipeline.119 | Wake 1 on Haiku for Mason, Celeste, Noah (11-28, his word). Waits on his read of the Mason and Celeste test pieces; Jax and Noah's scratch day open | ready | research-build | [[../plans/2026-11-28-wake-1-model-test]] |

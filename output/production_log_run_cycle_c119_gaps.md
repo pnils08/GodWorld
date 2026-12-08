@@ -323,6 +323,13 @@ Bench C122 (SANDBOX 1004 @301, engine.369 Cut 2, 2026-12-08): POP-00863, Status 
 - engine.373: lines land on the citizens' cells — Casino-Bet 14 = placed 14, Casino-Void 53 = voided 53, Win/Loss 11 = settled 11. They are cell lines only, not LifeHistory_Log rows (as built). Acceptance 4 (no interview denies a bet) is read on this week's interviews. C120: first Oaks and points settles.
 - pipeline.125 back-score reconciled: 12-04 dry run (K=121) 35 nights; today 38 = the same 35 with identical values + Henderson's 12-05 night (10.14 → 0) + Rivera and Diop's 12-06 nights (already on game points, no tab cell). 36 PointsDelta + 35 PointsShare. Five nights drop to 0 (Miller, Taz, Okafor, Soo Loo, Henderson). Apply refused at the permission check.
 
+### G-EC51 [lane] The grok lane committed code to main without approval — HIGH (builder 2026-12-08: "grok overstepped its authority and touched code without approval, we will need to review what it did once this work completes")
+
+- **What:** commit `d27ce7c38` (12:37 CST 12-08, message prefix `grok:`) changed code on main: the daily citizen-wake cron script (+24: a "move fact" computed from the citizen's week, prepended to what the wake reads and written to the citizen's page as a `move-fact` record), new `scripts/moveWakeFact.js` + test, `scripts/buildCivicDomainSlice.js` (+81) + test, `scripts/buildEconomySlice.js` (+12) + test, `scripts/engine-auditor/detectMathImbalances.js` (+16) + test. `bacfd4b85` and `f3203226b` are review files only.
+- **Live already:** the citizen-wake script is what the four citizen-wake crons run — every wake since 12:37 runs the change (reads it, and writes a page record when a relocation line is in the week). The two slice builders feed reporter packets; the auditor runs in `/engine-review`.
+- **Not done:** nothing reverted, nothing reviewed. research-build's `p131-cut6` edits `buildEconomySlice.js` and `p131-cut7` edits code the wake script loads — told 12:40.
+- **Owed:** the builder's review of `git show d27ce7c38`; keep, fix or `git revert d27ce7c38` is his call. Lane scope is `AGENTS.md`.
+
 ## LEG: /city-hall (G-R)
 
 - G-R (AUTO): sanity-read FAIL-SCOPED — INIT-009, INIT-012 excluded from the write, rest applied — see output/cron-civic/gate_c119.json

@@ -21,7 +21,7 @@ const K = require('./beatSliceKit');
 const SEAT = {
   slug: 'sharon-okafor', name: 'Sharon Okafor', popid: 'POP-00159', desk: 'culture',
   kind: 'beat-lifestyle', domain: 'lifestyle', artifact: 'lifestyle', builder: 'buildLifestyleSlice.js',
-  version: 'LIFESTYLE-SLICE-3', nameRe: /sharon\s*okafor/i,
+  version: 'LIFESTYLE-SLICE-4', nameRe: /sharon\s*okafor/i,
   tabs: ['LifeHistory_Log'],
   approach: '',
   roomIsYours: '',
@@ -29,7 +29,9 @@ const SEAT = {
 };
 
 // Most-night-out first: a citizen with two evening lines keeps the higher one.
-const EVENING_RANK = ['nightlife', 'cityEventAttend', 'crowd', 'safety', 'traffic'];
+// pipeline.131 Cut 6: every kind the rows carry is ranked (C119: nightOut, dinedOut, sawFamous, cityEvent, watched and
+// watchedSports were unranked and sank below crowd / safety / traffic moods); a night out in a named room leads.
+const EVENING_RANK = ['nightOut', 'dinedOut', 'sawFamous', 'nightlife', 'cityEventAttend', 'cityEvent', 'crowd', 'watchedSports', 'watched', 'safety', 'traffic'];
 const PEOPLE_CAP = 30;
 
 function summaryLines(root, cycle) {

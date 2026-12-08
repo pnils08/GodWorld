@@ -91,7 +91,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | pipeline.114 | Flagged piece back to its writer: built, reverted 11-20 before live — the gate calls a real page quote fabricated. Next: the gate reads the citizen's page | in-progress | research-build | [[../plans/2026-11-20-flagged-piece-back-to-its-writer]] |
 | civic.52 | City hall runs before the fire (builder 12-07): built, agy folded, flips at C120. Reads: Sun 12-13 no c120 after fire; 12-20 c120 before C121; then the count | in-progress | engine-sheet | [[../plans/2026-12-07-city-hall-before-the-fire]] |
 | pipeline.129 | UNDOCKED two-a-night fixes (builder 12-05): nights 1–2 read (one lost handoff, G-EC46). Next: Wed 12-09 first returning pilot; Acceptance 2 thru Sat 12-12 | in-progress | engine-sheet | [[../plans/2026-12-05-undocked-two-a-night-fixes]] |
-| pipeline.127 | Nia covers UNDOCKED whole: the night's log reaches her as record, built + agy folded (owns her bag, RULES). Read her Mon 2026-12-07 daily | in-progress | engine-sheet | [[../plans/2026-12-04-nia-covers-undocked-whole]] |
+| pipeline.127 | Nia covers UNDOCKED whole: Acceptance 1 + 2 met (Mon 12-07 piece read 12-08). Open: Task 4, the volume call — builder's | in-progress | engine-sheet | [[../plans/2026-12-04-nia-covers-undocked-whole]] |
 | pipeline.131 | Reporters get what the sheets hold (builder 12-05): Cuts 1, 3, 4 merged. Now Cut 2: the person's workplace + W3 widened (builder 12-06) | in-progress | research-build | [[../plans/2026-12-06-reporters-get-what-the-sheets-hold]] |
 
 ## 4. Queue — ruled, not started (ready)

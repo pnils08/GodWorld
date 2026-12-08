@@ -79,7 +79,6 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 
 | # | Item | State | Terminal | Pointer |
 |---|------|-------|----------|---------|
-| infrastructure.20 | Shared sheet append at column A: 'Tab'!A:A merged to main 12-08 08:15. Left: rescan after the 12:00 crons append (shifted 0), then close | in-progress | engine-sheet | [[../plans/2026-12-06-sheet-append-lands-at-column-a]] |
 | civic.51 | Organic: floor switch ON 12-07; city hall crons stay off (builder on restoring them: "Who cares"), so nothing votes until they run | in-progress | engine-sheet | [[../plans/2026-11-27-initiatives-propose-vote-pass-fail]] |
 | pipeline.100 | Mags memory: talk and reflections done; store is her brain (11-09). Left: Pulse narrator as herself (Task 3), Rule 3 read first | in-progress | engine-sheet | [[../plans/2026-11-03-mags-memory-one-home]] |
 | pipeline.110 | Role citizens wake as themselves. T11: door-knock suites green 12-08; C119 directive committed. Next: D5 trial 2 + no-write door-knock, his spend unlock + word | in-progress | engine-sheet | [[../plans/2026-11-10-role-citizens-wake-as-themselves]] |
@@ -141,3 +140,4 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | pipeline.120 | Reporters need to see the new cards (builder 11-28): stat readers read the one-file TrueSource card, then --team-folders --apply. Plan at pickup | ready | engine-sheet | [[../../world-view/README]] §The locker room |
 | research.29 | UNDOCKED crossover: 4 Saturdays read, digest prints; 2 crossings staged, 0 printed on a 2nd desk. Move 5's desk board line (ruled 10-16) was never built | ready | research-build | [[../plans/2026-10-16-undocked-crossover-the-city-knows-its-pilots]]  |
 | run-cycle.c118 | RUN-CYCLE C118 GAP LOG — S798 (engine-sheet), 36 entries, 2 HIGH. G-EC86 cleaned on live 11-29; the gaps are governance.63 | done-pending-archive | engine-sheet | `output/production_log_run_cycle_c118_gaps.md` |
+| infrastructure.20 | Shared sheet append at column A: 'Tab'!A:A on main since 12-08 08:15; post-merge rescan 12:47 shifted 0, first live append at column A, 0 range errors | done-pending-archive | engine-sheet | [[../plans/2026-12-06-sheet-append-lands-at-column-a]] |

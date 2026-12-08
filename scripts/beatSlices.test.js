@@ -766,5 +766,30 @@ try {
   fsx3.rmSync(r7, { recursive: true, force: true });
 }
 
+// pipeline.131 Cut 6 (N9): the mayor's two passes are told apart; an office holder on the list carries their decisions.
+{
+  const fsx4 = require('fs');
+  const r8 = fsx4.mkdtempSync(path.join(os.tmpdir(), 'godworld-cut6-n9-'));
+  const cv = path.join(r8, 'output', 'civic-voice'); fsx4.mkdirSync(cv, { recursive: true });
+  const stmt = (speaker, office, decisions) => fsx4.writeFileSync(path.join(cv, office + '_c' + CYCLE + '.json'),
+    JSON.stringify({ office, cycle: CYCLE, speaker, statements: decisions.map((d, i) => ({ statementId: 'S-' + office + '-' + i, topic: d[0], initiative: null, decision: d[1] })) }));
+  stmt('Pin Mayor', 'mayor_open', [['the pin agenda', 'Hold the pin item for a hearing.']]);
+  stmt('Pin Mayor', 'mayor_gavel', [['the pin agenda', 'Approve the pin item.']]);
+  stmt('Pin Member', 'council_d1', [['pin repairs', 'Ask for a report.'], ['pin parks', 'Fund the cleanup.'], ['pin repairs', 'Second ask.']]);
+  const offices = [{ OfficeId: 'MAYOR-01', Title: 'Mayor', Holder: 'Pin Mayor', PopId: 'POP-93001' }, { OfficeId: 'D1', Title: 'Council D1', Holder: 'Pin Member', PopId: 'POP-93002' }];
+  const prof9 = new Map([['POP-93002', { POPID: 'POP-93002', Name: 'Pin Member', RoleType: 'Councilmember', Neighborhood: 'Downtown', Status: 'Active' }],
+    ['POP-93003', { POPID: 'POP-93003', Name: 'Pin Resident', RoleType: 'Clerk', Neighborhood: 'Downtown', Status: 'Active' }]]);
+  const civ = pop => ({ POPID: pop, Cycle: String(CYCLE), EventTag: 'Civic', EventText: 'saw the sign-up sheet', Neighborhood: 'Downtown' });
+  const ob = require('./buildOpinionSlice').SEAT.build(CYCLE, { root: r8, profiles: prof9,
+    beats: { Initiative_Tracker: [], Civic_Office_Ledger: offices, LifeHistory_Log: [civ('POP-93002'), civ('POP-93003')], Story_Hook_Deck: [] } });
+  ok('opinion: the opening agenda says so', ob.facts.some(f => f.text === 'Pin Mayor (Mayor), on the opening agenda before the hearings, decided on the pin agenda: Hold the pin item for a hearing.'));
+  ok('opinion: the gavel says so', ob.facts.some(f => f.text === 'Pin Mayor (Mayor), at the gavel after the hearings, decided on the pin agenda: Approve the pin item.'));
+  ok('opinion: a council decision carries no stage', ob.facts.some(f => f.text === 'Pin Member (Council D1) decided on pin parks: Fund the cleanup.'));
+  const mem = ob.citizens.find(c => c.popid === 'POP-93002'), res = ob.citizens.find(c => c.popid === 'POP-93003');
+  ok('opinion: an office holder carries their decisions (count, distinct matters)', mem && /— in office this cycle: 3 decisions \(on pin repairs; pin parks\)$/.test(mem.profile));
+  ok('opinion: a resident carries none', res && !/in office this cycle/.test(res.profile));
+  fsx4.rmSync(r8, { recursive: true, force: true });
+}
+
 if (failures) { console.error('\nbeatSlices tests: ' + failures + ' FAILURE(S)'); process.exit(1); }
 console.log('\nbeatSlices tests: PASS');

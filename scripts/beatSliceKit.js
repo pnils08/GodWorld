@@ -294,6 +294,7 @@ function workLine(w) {
 function withWorkCards(slice, seat, profiles, idx) {
   if (!slice || slice.empty) return slice;
   slice.kitVersion = KIT_VERSION;
+  if (seat && seat.writerSubjects) slice.writerSubjects = seat.writerSubjects;   // pipeline.131 Cut 2b: a roster seat's writer list stays narrow
   if (seat && seat.workCard === false) { slice.workCard = false; return slice; }
   const cap = (slice.prewrite && Number(slice.prewrite.peopleCap)) || 12;
   for (const c of (slice.citizens || []).slice(0, cap)) {

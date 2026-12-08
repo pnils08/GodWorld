@@ -422,7 +422,8 @@ function buildFreeAnglePacket({ cycle, desk, reporter, story, slice, candidates:
     exposure: { basis: ['own-pick'],
       candidates: candidates.map(c => ({ pop: c.pop, name: c.name, profile: clean(c.profile, 300),
         why: c.why, role: c.role, hood: c.hood,
-        mode: c.mode, sourceKind: c.sourceKind, evidence: c.evidence, ...personCard(c) })) },
+        mode: c.mode, sourceKind: c.sourceKind, evidence: c.evidence, ...personCard(c) })),
+      ...(slice && slice.writerSubjects ? { writerSubjects: slice.writerSubjects } : {}) },   // pipeline.131 Cut 2b
     known,
     limits: {
       assert: ['FACT'],
@@ -536,7 +537,8 @@ function buildAnglePacket({ cycle, desk, reporter, story, approach, slice, lane,
     exposure: { basis: ['editor-assignment', 'desk-signal'],
       candidates: candidates.map(c => ({ pop: c.pop, name: c.name, profile: clean(c.profile, 300),
         why: c.why, role: c.role, hood: c.hood,
-        mode: c.mode, sourceKind: c.sourceKind, evidence: c.evidence, ...personCard(c) })) },
+        mode: c.mode, sourceKind: c.sourceKind, evidence: c.evidence, ...personCard(c) })),
+      ...(slice && slice.writerSubjects ? { writerSubjects: slice.writerSubjects } : {}) },   // pipeline.131 Cut 2b
     known: uniqueClaims(known),
     limits: {
       assert: ['FACT'],
@@ -1090,6 +1092,11 @@ function buildWritePacket({ cycle, desk, reporter, story, approach, angleInput, 
             return /council|mayor|official|director|chief/i.test(candidate && candidate.profile || '');
           }));
         const wanted = new Set([...officialTargets, ...usable.map(q => q.pop)]);
+        // pipeline.131 Cut 2b (builder 2026-12-06: "Widen it , usage is currency so who gets choosen matters , hard coding the
+        // same breaks the system , rhey see who was effected but shouldn't default on who to interview"): every W1 person
+        // reaches the writer, each with their card; who may be quoted stays the interviews. A roster seat (Voices: 500+
+        // page-owners, writerSubjects 'quoted') keeps the narrow list — the officials and the quoted.
+        const wide = !(angleInput && angleInput.exposure && angleInput.exposure.writerSubjects === 'quoted');
         const byPop = new Map(candidates.map(c => [c.pop, c]));
         for (const q of usable) {
           if (!byPop.has(q.pop)) {
@@ -1108,7 +1115,7 @@ function buildWritePacket({ cycle, desk, reporter, story, approach, angleInput, 
           wanted.add(q.pop);
         }
         return [...byPop.values()]
-          .filter(c => wanted.has(c.pop))
+          .filter(c => wide || wanted.has(c.pop))
           .map(c => ({ pop: c.pop, name: c.name, profile: c.profile,
             quotationEligible: usable.some(q => q.pop === c.pop), src: c.src || 'packet.W1.exposure',
             ...personCard(c) }));   // pipeline.131 Cut 2

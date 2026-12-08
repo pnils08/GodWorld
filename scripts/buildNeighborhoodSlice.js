@@ -86,7 +86,7 @@ function build(cycle, { root, beats, profiles }) {
   const prev = Number(prevRaw.vs) === Number(cycle) - 1 ? prevRaw : { state: 'NO_PRIOR_CYCLE', vs: null, rows: [] };
   for (const demo of (beats.Neighborhood_Demographics || []).filter(r => r.Neighborhood)) {
     const prevDemo = prev.rows.find(r => K.hoodKey(r.Neighborhood) === K.hoodKey(demo.Neighborhood));
-    // pipeline.131 Cut 6: a hood whose head-count held but whose unemployed or sick moved is no longer skipped (Rockridge, C119)
+    // pipeline.131 Cut 6: a hood whose head-count held but whose unemployed or sick moved is no longer skipped (the suite's Rockridge pin)
     const moved = prevDemo && ['Students', 'Adults', 'Seniors', 'Unemployed', 'Sick'].some(c => K.num(demo[c]) != null && K.num(prevDemo[c]) != null && K.num(demo[c]) !== K.num(prevDemo[c]));
     if (prevDemo && !moved) continue;   // a hood whose population held is on Neighborhood_Demographics
     facts.push({ text: populationLine(String(demo.Neighborhood).trim(), demo, prevDemo, prev.vs),
@@ -107,7 +107,8 @@ function build(cycle, { root, beats, profiles }) {
     try { hoodMap = fs.readFileSync(path.join(root, 'output', 'beats', 'Neighborhood_Map.jsonl'), 'utf8').split(/\r?\n/).filter(Boolean).map(l => JSON.parse(l)); }
     catch (_) { hoodMap = []; }
   }
-  for (const m of hoodMap.filter(r => r.Neighborhood && String(r.Cycle) === String(cycle))
+  const mapRows = hoodMap.filter(r => r.Neighborhood && String(r.Cycle) === String(cycle));   // agy re-review: an empty map says so in the note
+  for (const m of mapRows
       .sort((a, b) => String(a.Neighborhood).localeCompare(String(b.Neighborhood)))) {
     const v = k => String(m[k] == null ? '' : m[k]).trim();
     const bits = [];
@@ -153,7 +154,8 @@ function build(cycle, { root, beats, profiles }) {
     ref: 'the neighborhood record of C' + cycle, hood: null, label: 'the neighborhood record of C' + cycle,
     angle: 'the neighborhood record of C' + cycle, hookLine: '',
     facts, people, peopleCap: PEOPLE_CAP, factCap: Math.max(12, facts.length),
-    deltas: { state: prev.state, vs: prev.vs }, hooks: [], note: null,
+    deltas: { state: prev.state, vs: prev.vs }, hooks: [],
+    note: mapRows.length ? null : 'no Neighborhood_Map rows for C' + cycle + ' on the dump — rent, income, migration and pressure are missing this morning',
     extra: { hoodLines: lines.length }
   });
 }

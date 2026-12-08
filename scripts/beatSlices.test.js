@@ -453,7 +453,7 @@ try {
     fs.rmSync(pd, { recursive: true, force: true });
     return x.facts.some(f => /Downtown this cycle: 300 students, 5,000 adults, 600 seniors, 80 unemployed — moved vs C102: \+10 students, \+50 adults/.test(f.text));
   })());
-  // pipeline.131 Cut 6: a hood whose head-count held but whose sick count moved is printed, not skipped (Rockridge, C119)
+  // pipeline.131 Cut 6: a hood whose head-count held but whose sick count moved is printed, not skipped (Rockridge fixture)
   ok('maria: unemployed / sick movement alone puts a hood on the record', (() => {
     const pd = path.join(output, 'beats', 'prev');
     fs.mkdirSync(pd, { recursive: true });

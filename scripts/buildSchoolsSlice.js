@@ -10,8 +10,8 @@
  *   Business_Ledger — the district card (BIZ-00016 by ID, not name: canon.5
  *     holds the OUSD rename).
  *   (No Story_Hook_Deck: the hooks reader was never called; retired pipeline.131 Cut 6.)
- * Students and educators come from the Simulation_Ledger snapshot — the lead
- *   hood first, then educators citywide when the lead hood has none
+ * Educators come from the schools' own rosters (round-robin across each school and role, those with a line this
+ *   Cycle first, up to STAFF_CAP); students and families from their own lines
  *   (Youth_Events is dead by ruling, last row C102, and is not read).
  * Every hood's row prints in name order (builder 2026-11-23); no lead hood is picked.
  * Artifacts: output/slices/c{N}/angela-reyes.md · output/cron-compare/schools_slice_c{N}.json

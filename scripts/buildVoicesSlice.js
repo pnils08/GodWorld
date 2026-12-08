@@ -36,6 +36,7 @@ const SEAT = {
   kind: 'beat-voices', domain: 'voices', artifact: 'voices', builder: 'buildVoicesSlice.js',
   version: 'VOICES-SLICE-3', nameRe: /ines\s*sorensen/i,
   tabs: [],
+  workCard: false,   // pipeline.131 Cut 2: 500+ page-owners; "never a count, never a statistic" (media-extension.md:166)
   approach: approachFor(lives.EVERY_PAGE),
   roomIsYours: '',
   build

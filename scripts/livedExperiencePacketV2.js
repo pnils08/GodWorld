@@ -354,6 +354,9 @@ function buildWritePacket(args) {
       .replace(/\s*\(POP-\d+\)/ig, '')
       .replace(/\s+—\s+POP-\d+\s*$/i, ''), src: s.src,
     quotationEligible: approvedQuotes.some(q => q.speakerId === s.pop),
+    // pipeline.131 Cut 2: the person card, whole (the 300 clip is the profile's only)
+    ...(s.work ? { work: clean(s.work, 400) } : {}),
+    ...(Array.isArray(s.week) && s.week.length ? { week: s.week.slice() } : {}),
   }));
   packet.manifest = {
     id: null,
@@ -811,6 +814,9 @@ function auditArticle(draftText, packet) {
     ...packet.manifest.approvedFacts.map(row => row.text),
     ...packet.manifest.approvedQuotes.map(row => row.text),
     ...packet.manifest.approvedSubjects.map(row => row.profile),
+    // pipeline.131 Cut 2: a subject's card is on the record — its staff count and pay raise no UNAPPROVED_NUMBER
+    ...packet.manifest.approvedSubjects.map(row => row.work).filter(Boolean),
+    ...packet.manifest.approvedSubjects.flatMap(row => (row.week || []).map(w => (w && w.text) || String(w || ''))).filter(Boolean),
   ].join('\n');
   // pipeline.86 (agy #1): the calendar line's Y<n>C<m> digits approve no article number; the
   // Cycle claim's own number stays approved ("this cycle, C112" is the record's number).

@@ -992,7 +992,7 @@ function buildLaneState(desk, cycle, lane, byline, quotes, persona, angleRead, a
           for (const f of bs.prewrite.anchorFacts.slice(0, bs.prewrite.factCap || 12)) L.push('  - ' + f);
           if (bs.citizens.length) {
             L.push('PEOPLE ON THE RECORD (your sources — never invent another):');
-            for (const c of bs.citizens.slice(0, bs.prewrite.peopleCap || 10)) L.push('  - ' + c.profile);
+            for (const c of bs.citizens.slice(0, bs.prewrite.peopleCap || 10)) L.push('  - ' + c.profile + (c.work ? ' — ' + c.work : ''));   // pipeline.131 Cut 2
           }
           if (bs.prewrite.note) L.push('NOTE: ' + bs.prewrite.note);
           if ((bs.prewrite.hooks || []).length) {

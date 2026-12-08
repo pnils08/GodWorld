@@ -622,7 +622,10 @@ function calculateCitizenIncomes_(ctx) {
     // D3 floor: their money moves by story, not by plan (a retired star's
     // $220k is Paulson's call).
     var tierD5 = iTier >= 0 ? Number(row[iTier]) : 4;
-    if (status === 'deceased' || (status === 'retired' && tierD5 !== 1 && tierD5 !== 2)) {
+    // engine.369 Cut 2 (builder 2026-12-06: "a retiree draws a pension"): a Retired row keeps the Income the
+    // retirement event gave it; only the deceased go to 0. The skip just below still holds a pension of 0
+    // out of the wage fallback.
+    if (status === 'deceased') {
       if ((Number(row[iIncome]) || 0) !== 0) {
         row[iIncome] = 0;
         updated++;
@@ -675,6 +678,11 @@ function calculateCitizenIncomes_(ctx) {
     var income = jobReferencePay_(iRoleType >= 0 ? row[iRoleType] : '',
       iSkillTags >= 0 ? row[iSkillTags] : '', iCareerStage >= 0 ? row[iCareerStage] : '', iPopId >= 0 ? row[iPopId] : r,
       payProfileFromRow_(ctx.ledger.headers, row, null)); // engine.172: the life places them in the band
+    // engine.369 Cut 2: a retiree in hospital or custody (Status is the hospital's or the court's) with a
+    // pension of 0 is not re-priced as a wage. Stage AND not Active: the Active rows carrying a stale
+    // 'retired' stage keep today's fill.
+    if (income === null && status !== 'active' && iCareerStage >= 0 &&
+        String(row[iCareerStage] || '').trim().toLowerCase() === 'retired') continue;
     if (income === null) income = calculateIncomeFromBand_(incomeBand, tier, rng); // legacy band, deterministic RNG
 
     row[iIncome] = income;

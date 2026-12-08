@@ -21,8 +21,8 @@ const K = require('./beatSliceKit');
 const SEAT = {
   slug: 'maria-keen', name: 'Maria Keen', popid: 'POP-00013', desk: 'culture',
   kind: 'beat-neighborhood', domain: 'neighborhood', artifact: 'neighborhood', builder: 'buildNeighborhoodSlice.js',
-  version: 'HOOD-SLICE-8', nameRe: /maria\s*keen/i,
-  tabs: ['Community_Programs', 'Neighborhood_Demographics', 'LifeHistory_Log'],
+  version: 'HOOD-SLICE-9', nameRe: /maria\s*keen/i,
+  tabs: ['Community_Programs', 'Neighborhood_Demographics', 'LifeHistory_Log'],   // Neighborhood_Map read fail-soft below (an addition never stops her morning)
   approach: '',
   roomIsYours: '',
   build
@@ -50,10 +50,13 @@ function textureBlocks(root, cycle) {
 
 function populationLine(hood, demo, prevDemo, vs) {
   const bits = [hood + ' this cycle: ' + K.fmtInt(K.num(demo.Students)) + ' students, ' +
-    K.fmtInt(K.num(demo.Adults)) + ' adults, ' + K.fmtInt(K.num(demo.Seniors)) + ' seniors'];
+    K.fmtInt(K.num(demo.Adults)) + ' adults, ' + K.fmtInt(K.num(demo.Seniors)) + ' seniors' +
+    // pipeline.131 Cut 6 (N7): the unemployed and the sick, which the table carries and the line never said
+    (K.num(demo.Unemployed) != null ? ', ' + K.fmtInt(K.num(demo.Unemployed)) + ' unemployed' : '') +
+    (K.num(demo.Sick) != null ? ', ' + K.fmtInt(K.num(demo.Sick)) + ' sick' : '')];
   if (prevDemo) {
     const moves = [];
-    for (const [col, label] of [['Students', 'students'], ['Adults', 'adults'], ['Seniors', 'seniors']]) {
+    for (const [col, label] of [['Students', 'students'], ['Adults', 'adults'], ['Seniors', 'seniors'], ['Unemployed', 'unemployed'], ['Sick', 'sick']]) {
       const d = K.num(demo[col]) != null && K.num(prevDemo[col]) != null ? K.num(demo[col]) - K.num(prevDemo[col]) : null;
       if (d) moves.push((d > 0 ? '+' : '') + d + ' ' + label);
     }
@@ -81,10 +84,39 @@ function build(cycle, { root, beats, profiles }) {
   const prev = Number(prevRaw.vs) === Number(cycle) - 1 ? prevRaw : { state: 'NO_PRIOR_CYCLE', vs: null, rows: [] };
   for (const demo of (beats.Neighborhood_Demographics || []).filter(r => r.Neighborhood)) {
     const prevDemo = prev.rows.find(r => K.hoodKey(r.Neighborhood) === K.hoodKey(demo.Neighborhood));
-    const moved = prevDemo && ['Students', 'Adults', 'Seniors'].some(c => K.num(demo[c]) != null && K.num(prevDemo[c]) != null && K.num(demo[c]) !== K.num(prevDemo[c]));
+    // pipeline.131 Cut 6: a hood whose head-count held but whose unemployed or sick moved is no longer skipped (Rockridge, C119)
+    const moved = prevDemo && ['Students', 'Adults', 'Seniors', 'Unemployed', 'Sick'].some(c => K.num(demo[c]) != null && K.num(prevDemo[c]) != null && K.num(demo[c]) !== K.num(prevDemo[c]));
     if (prevDemo && !moved) continue;   // a hood whose population held is on Neighborhood_Demographics
     facts.push({ text: populationLine(String(demo.Neighborhood).trim(), demo, prevDemo, prev.vs),
       src: 'output/beats/Neighborhood_Demographics.jsonl @C' + cycle + (prevDemo ? ' vs prev/' : '') });
+  }
+
+  // pipeline.131 Cut 6 (N7): each hood's Neighborhood_Map row — rent, income, migration, pressure, where it is heading — and
+  // the residents the ledger marks as planning to leave, by name (MigrationIntent; 22 at the C119 snapshot).
+  const leaving = new Map();
+  for (const [, r] of profiles) {
+    if (!r || !/planning-to-leave/i.test(String(r.MigrationIntent || '')) || /deceased/i.test(String(r.Status || ''))) continue;
+    const h = String(r.Neighborhood || '').trim(); if (!h || !String(r.Name || '').trim()) continue;
+    if (!leaving.has(h)) leaving.set(h, []); leaving.get(h).push(String(r.Name).trim());
+  }
+  let hoodMap = beats.Neighborhood_Map;
+  if (!Array.isArray(hoodMap)) {
+    try { hoodMap = fs.readFileSync(path.join(root, 'output', 'beats', 'Neighborhood_Map.jsonl'), 'utf8').split(/\r?\n/).filter(Boolean).map(l => JSON.parse(l)); }
+    catch (_) { hoodMap = []; }
+  }
+  for (const m of hoodMap.filter(r => r.Neighborhood && String(r.Cycle) === String(cycle))
+      .sort((a, b) => String(a.Neighborhood).localeCompare(String(b.Neighborhood)))) {
+    const v = k => String(m[k] == null ? '' : m[k]).trim();
+    const bits = [];
+    if (K.num(m.MedianRent) != null) bits.push('median rent $' + K.fmtInt(K.num(m.MedianRent)));
+    if (K.num(m.MedianIncome) != null) bits.push('median income $' + K.fmtInt(K.num(m.MedianIncome)));
+    if (K.num(m.MigrationFlow) != null) bits.push('migration flow ' + (K.num(m.MigrationFlow) > 0 ? '+' : '') + K.num(m.MigrationFlow));
+    if (K.num(m.HousingPressure) != null) bits.push('housing pressure ' + K.num(m.HousingPressure));
+    if (v('NeighborhoodTrajectory')) bits.push('heading: ' + v('NeighborhoodTrajectory') + (K.num(m.TrajectoryMomentum) != null ? ' (momentum ' + K.num(m.TrajectoryMomentum) + ')' : ''));
+    if (v('DemographicMarker')) bits.push(v('DemographicMarker'));
+    const gone = (leaving.get(String(m.Neighborhood).trim()) || []).sort();
+    if (gone.length) bits.push('planning to leave: ' + gone.join(', '));
+    if (bits.length) facts.push({ text: String(m.Neighborhood).trim() + ' — ' + bits.join('; '), src: 'output/beats/Neighborhood_Map.jsonl @C' + cycle + (gone.length ? ' + simulation_ledger_snapshot MigrationIntent' : '') });
   }
 
   // Residents' own lines about their block — one a hood (PER_HOOD), so no hood is chosen for her.

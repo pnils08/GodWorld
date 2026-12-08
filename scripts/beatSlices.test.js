@@ -451,7 +451,19 @@ try {
     fs.writeFileSync(path.join(pd, 'meta.json'), JSON.stringify({ cycle: CYCLE - 1, rows: { Neighborhood_Demographics: 1 } }));
     const x = neighborhood.buildNeighborhoodSlice(CYCLE, { root });
     fs.rmSync(pd, { recursive: true, force: true });
-    return x.facts.some(f => /Downtown this cycle: 300 students, 5,000 adults, 600 seniors — moved vs C102: \+10 students, \+50 adults/.test(f.text));
+    return x.facts.some(f => /Downtown this cycle: 300 students, 5,000 adults, 600 seniors, 80 unemployed — moved vs C102: \+10 students, \+50 adults/.test(f.text));
+  })());
+  // pipeline.131 Cut 6: a hood whose head-count held but whose sick count moved is printed, not skipped (Rockridge, C119)
+  ok('maria: unemployed / sick movement alone puts a hood on the record', (() => {
+    const pd = path.join(output, 'beats', 'prev');
+    fs.mkdirSync(pd, { recursive: true });
+    writeJsonl(path.join(pd, 'Neighborhood_Demographics.jsonl'), [
+      { Neighborhood: 'Rockridge', Students: '223', Adults: '2000', Seniors: '300', Unemployed: '50', Sick: '63' }
+    ]);
+    fs.writeFileSync(path.join(pd, 'meta.json'), JSON.stringify({ cycle: CYCLE - 1, rows: { Neighborhood_Demographics: 1 } }));
+    const x = neighborhood.buildNeighborhoodSlice(CYCLE, { root });
+    fs.rmSync(pd, { recursive: true, force: true });
+    return x.facts.some(f => /Rockridge this cycle: 223 students, 2,000 adults, 300 seniors, 50 unemployed, 60 sick — moved vs C102: -3 sick$/.test(f.text));
   })());
   ok('maria: deltas typed', m.prewrite.deltas && (m.prewrite.deltas.state === 'NO_PRIOR_CYCLE' || m.prewrite.deltas.state === 'PRIOR_CYCLE_ON_DISK'));
   ok('maria: an empty neighborhood record sits her out', neighborhood.sitsOutWhenEmpty === true);

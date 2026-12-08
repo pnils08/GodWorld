@@ -960,4 +960,19 @@ console.log('livedExperiencePacketV2.test.js: PASS');
   subj.work = 'works at Test Bakery (Food, Temescal) — 1,217 on staff; the employer\'s average pay $48,301 a year';
   assert.ok(!p.auditArticle(draft, carded).observations.some(e => e.code === 'UNAPPROVED_NUMBER'), 'the card sources them');
 }
+// pipeline.131 Cut 2 (agy 2026-12-08 F3/F4): an office record never doubles a listed subject; a worker answer adds one, once.
+{
+  const listed = w3.exposure.subjects[0];
+  const rec = { sourceKind: 'office-record', statementId: 'STMT-T1', holderPopid: listed.pop, speakerName: listed.name,
+    quote: 'Test-only office quote.', filePath: 'output/civic-voice/test_c999.json' };
+  const w3o = p.buildWritePacket({ cycle: 999, desk: 'civic', reporter, story, approach: 'Test the mismatch', angleInput: w1, anglePlan: plan,
+    interviews: [{ pop: 'TEST-POP-02', name: 'Test Resident', claims, inputPacket: resident }], lane: [], officeRecords: [rec] });
+  const same = w3o.manifest.approvedSubjects.filter(x => x.id === listed.pop);
+  assert.equal(same.length, 1, 'office record: one subject per person');
+  assert.equal(same[0].quotationEligible, true, 'office record: the listed subject becomes quotable');
+  const outsider = 'POP-99998';
+  const added = p.appendWorkerQuotes(w3, [{ popid: outsider, name: 'Test Worker', title: 'Test Office', officeId: 'T-1', question: 'Q?', text: 'Test worker answer.' }]).packet;
+  const twice = p.appendWorkerQuotes(added, [{ popid: outsider, name: 'Test Worker', title: 'Test Office', officeId: 'T-1', question: 'Q2?', text: 'Second answer.' }]).packet;
+  assert.equal(twice.manifest.approvedSubjects.filter(x => x.id === outsider).length, 1, 'worker answer: one subject per person');
+}
 console.log('livedExperiencePacketV2 canon_recall manifest tests: PASS');

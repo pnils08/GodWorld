@@ -90,7 +90,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | civic.52 | City hall runs before the fire (builder 12-07): built, agy folded, flips at C120. Reads: Sun 12-13 no c120 after fire; 12-20 c120 before C121; then the count | in-progress | engine-sheet | [[../plans/2026-12-07-city-hall-before-the-fire]] |
 | pipeline.129 | UNDOCKED two-a-night fixes (builder 12-05): Task 7 merged 12-08. Read nightly: Tue 12-08 Task 7 live, Wed 12-09 first returning pilot; thru Sat 12-12 | in-progress | engine-sheet | [[../plans/2026-12-05-undocked-two-a-night-fixes]] |
 | pipeline.127 | Nia covers UNDOCKED whole: Acceptance 1 + 2 met (Mon 12-07 piece read 12-08). Open: Task 4, the volume call — builder's | in-progress | engine-sheet | [[../plans/2026-12-04-nia-covers-undocked-whole]] |
-| engine.369 | Retirement is a whole life change: Cuts 1–2 LIVE @241 12-08 (read C120 Sun 2026-12-13: dials seeded, a retirement moves five cells). Next: Task 3, the 39 | in-progress | engine-sheet | [[../plans/2026-12-08-retirement-is-a-whole-life-change]] |
+| engine.369 | Retirement, a whole life change: Cuts 1–2 LIVE @241. Read C120 Sun 2026-12-13: commute = cut2 predictor; a retirement's 5 cells + household. Next: Task 3 | in-progress | engine-sheet | [[../plans/2026-12-08-retirement-is-a-whole-life-change]] |
 | pipeline.131 | Reporters get what the sheets hold: Cuts 1-4 merged (Cut 2 12-08). Read Tue 2026-12-08 06:15 + 18:15 (cards, wider writer list). Next Cut 5 | in-progress | research-build | [[../plans/2026-12-06-reporters-get-what-the-sheets-hold]] |
 
 ## 4. Queue — ruled, not started (ready)

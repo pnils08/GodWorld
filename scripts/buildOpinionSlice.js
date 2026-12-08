@@ -20,7 +20,7 @@ const { cycleStatements } = require('./buildCivicSlice');
 const SEAT = {
   slug: 'farrah-del-rio', name: 'Farrah Del Rio', popid: 'POP-00161', desk: 'civic',
   kind: 'beat-opinion', domain: 'opinion', artifact: 'opinion', builder: 'buildOpinionSlice.js',
-  version: 'OPINION-SLICE-2', nameRe: /farrah\s*del\s*rio/i,
+  version: 'OPINION-SLICE-3', nameRe: /farrah\s*del\s*rio/i,
   tabs: ['Initiative_Tracker', 'Civic_Office_Ledger', 'LifeHistory_Log', 'Story_Hook_Deck'],
   approach: '',
   roomIsYours: '',
@@ -84,7 +84,13 @@ function build(cycle, { root, beats, profiles }) {
   for (const { file, speaker, s } of cycleStatements(root, cycle).filter(x => String(x.s.decision || '').trim())) {
     const o = officeOf.get(speaker.toLowerCase());
     const on = nameOf.get(String(s.initiative || '').trim()) || String(s.topic || '').trim();
-    facts.push({ text: speaker + (o && o.Title ? ' (' + String(o.Title).trim() + ')' : '') + ' decided' + (on ? ' on ' + on : '') + ': ' + String(s.decision).trim().slice(0, 200),
+    // pipeline.131 Cut 6: the decision whole (C119: 23 of 76 ran past the old 200 cut, max 342) and what the statement asked
+    // for. The statement's quote is held: printed from a FACT it reads as speech the gate cannot source (its ground truth
+    // knows page and journal lines, not office statements — the pipeline.111 Jax / Varek case); fullStatement (53 KB at C119)
+    // is left on the file.
+    const asked = String(s.actionAsked || '').trim();
+    facts.push({ text: speaker + (o && o.Title ? ' (' + String(o.Title).trim() + ')' : '') + ' decided' + (on ? ' on ' + on : '') + ': ' + String(s.decision).trim() +
+      (asked ? ' — and asked: ' + asked : ''),
       src: 'output/civic-voice/' + file + ' ' + (s.statementId || '') });
   }
 

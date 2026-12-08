@@ -359,11 +359,22 @@ global.deriveDebtLevel_ = () => 0; global.deriveNetWorth_ = () => 1000; global.e
   B.processGCCourtship_(at58.ctx);
   const at59 = gcWorld({ ageA: 69, bond: 'Rui Moss', gcs: [['Rui', 'Moss', 50, '', 'Laurel', 'Baker', 'Courting', 'male']] });
   B.processGCCourtship_(at59.ctx);
-  // engine.369 Cut 3 (agy F1): a GC partner of 66 is reachable at the 68 window — never Active with a 'retired' stage
+  // engine.369 Cut 3 (agy F1; builder 2026-12-08 "I'd have them be retired, unless the citizen is on ledger already and working")
+  const dial = w => { w.ctx.config = Object.assign({}, w.ctx.config, { pensionShare: 0.4, pensionShareMediaCivic: 0.6 }); return w; };
   const gc66 = gcWorld({ ageA: 60, bond: 'Rui Moss', gcs: [['Rui', 'Moss', 66, '', 'Laurel', 'Baker', 'Courting', 'male']] });
-  B.processGCCourtship_(gc66.ctx);
-  assert('G2 a GC spouse of 66 is minted Active and not stage retired', gc66.rows.length === 2 && gc66.rows[1][gc66.LH.indexOf('Status')] === 'Active' &&
-    String(gc66.rows[1][gc66.LH.indexOf('CareerStage')]) !== 'retired', JSON.stringify(gc66.rows[1] && [gc66.rows[1][gc66.LH.indexOf('Status')], gc66.rows[1][gc66.LH.indexOf('CareerStage')]]));
+  dial(gc66); B.processGCCourtship_(gc66.ctx);
+  const c66 = k => gc66.rows[1] && gc66.rows[1][gc66.LH.indexOf(k)];
+  assert('G2 a new spouse of 66 arrives Retired whole: Status, title, stage, pension 40% of the going rate',
+    gc66.rows.length === 2 && c66('Status') === 'Retired' && c66('RoleType') === 'Retired Baker' && c66('CareerStage') === 'retired' && c66('Income') === 24000,
+    JSON.stringify([c66('Status'), c66('RoleType'), c66('CareerStage'), c66('Income')]));
+  assert('G2 the on-ledger partner who married them is untouched (still Active)', String(gc66.rows[0][gc66.LH.indexOf('Status')] || 'Active').toLowerCase() === 'active' || gc66.LH.indexOf('Status') < 0);
+  const gc64 = gcWorld({ ageA: 60, bond: 'Rui Moss', gcs: [['Rui', 'Moss', 64, '', 'Laurel', 'Baker', 'Courting', 'male']] });
+  B.processGCCourtship_(gc64.ctx);
+  assert('G2 a new spouse of 64 arrives working', gc64.rows.length === 2 && gc64.rows[1][gc64.LH.indexOf('Status')] === 'Active' && gc64.rows[1][gc64.LH.indexOf('RoleType')] === 'Baker' && gc64.rows[1][gc64.LH.indexOf('Income')] === 60000);
+  { const keep = global.jobReferencePay_; global.jobReferencePay_ = () => null;
+    const gcU = gcWorld({ ageA: 60, bond: 'Rui Moss', gcs: [['Rui', 'Moss', 67, '', 'Laurel', 'Baker', 'Courting', 'male']] });
+    dial(gcU); B.processGCCourtship_(gcU.ctx); global.jobReferencePay_ = keep;
+    assert('G2 an unpriceable title gives a retired new spouse a pension of 0, not $48k', gcU.rows.length === 2 && gcU.rows[1][gcU.LH.indexOf('Income')] === 0, gcU.rows[1] && gcU.rows[1][gcU.LH.indexOf('Income')]); }
   const gc59 = gcWorld({ ageA: 50, bond: 'Rui Moss', gcs: [['Rui', 'Moss', 69, '', 'Laurel', 'Baker', 'Courting', 'male']] });
   B.processGCCourtship_(gc59.ctx);
   assert('G2 the GC wedding window: 68 marries, 69 waits (either side)', at58.rows.length === 2 && at59.rows.length === 1 && gc59.rows.length === 1);

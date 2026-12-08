@@ -600,6 +600,24 @@ function ensureBondEngineData_(ctx) {
 
 
 /**
+ * engine.369 Cut 3 (builder 2026-12-08: "I'd have them be retired, unless the citizen is on ledger already and
+ * working"): a brand-new spouse minted at 65+ arrives Retired — Status, a "Retired " title, stage retired, and a
+ * pension priced from the old title's going rate at the ENGINE share (unpriceable -> 0, ruling 2). No employer,
+ * no former employer on record. An on-ledger citizen is never touched here: this is the mint only.
+ * Returns the Income to write. Throws on a missing dial (pensionShareFor_), never a silent default.
+ */
+function mintedRetireeIncome_(ctx, occupation, seed) {
+  var last = (typeof jobReferencePay_ === 'function') ? jobReferencePay_(occupation || '', '', 'senior', seed) : null;
+  if (!(last > 0)) return 0;
+  return Math.round(last * pensionShareFor_(ctx, 'ENGINE'));
+}
+function mintedRetireeTitle_(occupation) {
+  var t = String(occupation || '').trim();
+  if (!t) return 'Retired';
+  return /^(retired|former|ex-)/i.test(t) ? t : 'Retired ' + t;
+}
+
+/**
  * Helper: Find column index from possible header names
  */
 function findColIndex_(headers, possibleNames) {
@@ -2801,17 +2819,23 @@ function processGCCourtship_(ctx) {
       setC(flagCols[fcI], 'no');
     }
     var dSeed = spFirst + '|' + last + '|' + spId;
-    // engine.369 Cut 3 (agy F1): with the window at 68 a spouse of 65–68 is reachable; Active with a 'retired' stage is
-    // the split state engine.377 removed, so the mint is a working row. OPEN with the builder: working, or minted Retired.
-    var dRetired = false;
+    // engine.369 Cut 3 (agy F1; builder 2026-12-08 "I'd have them be retired"): a new spouse of 65+ arrives Retired whole.
+    var dRetired = gAgeM >= 65;
     var dYears = deriveYearsInCareer_(dSeed, gAgeM, dRetired ? 'retired' : '');
     if (dYears > Math.max(0, gAgeM - 18)) dYears = Math.max(0, gAgeM - 18);
     setC('YearsInCareer', dYears);
     var dStage = dRetired ? 'retired' : (dYears >= 5 ? 'mid-career' : 'entry-level');
     setC('CareerStage', dStage);
     // engine.135 D2 (S399): the spouse is priced by the household's neighborhood, not a flat $48k.
-    var spInc = (typeof jobReferencePay_ === 'function') ? jobReferencePay_((gOcc >= 0 && gRowM[gOcc]) || '', '', dStage, spId) : null;
-    if (spInc === null) spInc = GC_SPOUSE_INCOME;
+    var spInc;
+    if (dRetired) {
+      var gOccM = (gOcc >= 0 && gRowM[gOcc]) || '';
+      spInc = mintedRetireeIncome_(ctx, gOccM, spId);
+      setC('Status', 'Retired'); setC('RoleType', mintedRetireeTitle_(gOccM));
+    } else {
+      spInc = (typeof jobReferencePay_ === 'function') ? jobReferencePay_((gOcc >= 0 && gRowM[gOcc]) || '', '', dStage, spId) : null;
+      if (spInc === null) spInc = GC_SPOUSE_INCOME;
+    }
     setC('Income', spInc);
     // engine.154 (S413): the spouse is priced by who they married and where —
     // education from the hood's own adult distribution, net worth in the
@@ -3014,15 +3038,21 @@ function processGCMarriageLottery_(ctx) {
     // (per-fire truing drift). Same utilities/citizenDerivation.js algorithms
     // the intake promotion path uses; seed convention First|Last|POPID.
     var dSeed = pick.first + '|' + last + '|' + spId;
-    var dRetired = false; // engine.369 Cut 3: as in processGCCourtship_ (open with the builder)
+    var dRetired = pick.age >= 65; // engine.369 Cut 3: arrives Retired whole, as in processGCCourtship_
     var dYears = deriveYearsInCareer_(dSeed, pick.age, dRetired ? 'retired' : '');
     if (dYears > Math.max(0, pick.age - 18)) dYears = Math.max(0, pick.age - 18);
     setC('YearsInCareer', dYears);
     var dStage = dRetired ? 'retired' : (dYears >= 5 ? 'mid-career' : 'entry-level');
     setC('CareerStage', dStage);
     // engine.135 D2 (S399): priced by the household's neighborhood, not a flat $48k.
-    var spInc = (typeof jobReferencePay_ === 'function') ? jobReferencePay_(pick.occ || '', '', dStage, spId) : null;
-    if (spInc === null) spInc = GC_SPOUSE_INCOME;
+    var spInc;
+    if (dRetired) {
+      spInc = mintedRetireeIncome_(ctx, pick.occ || '', spId);
+      setC('Status', 'Retired'); setC('RoleType', mintedRetireeTitle_(pick.occ || ''));
+    } else {
+      spInc = (typeof jobReferencePay_ === 'function') ? jobReferencePay_(pick.occ || '', '', dStage, spId) : null;
+      if (spInc === null) spInc = GC_SPOUSE_INCOME;
+    }
     setC('Income', spInc);
     setC('EducationLevel', deriveEducationLevel_(dSeed, P.hood, pick.age, null));
     setC('DebtLevel', deriveDebtLevel_(dSeed, pick.age, spInc));

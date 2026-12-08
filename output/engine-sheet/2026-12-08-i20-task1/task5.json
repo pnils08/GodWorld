@@ -1,0 +1,45 @@
+{
+  "at": "2026-12-08T08:41:10.587Z",
+  "checks": [
+    {
+      "name": "intake 12-06 layout: column A, last+1",
+      "ok": true,
+      "detail": {
+        "at": 295,
+        "last": 294,
+        "updatedRange": "zz_i20_intake!A295:J295"
+      }
+    },
+    {
+      "name": "intake: no existing row changed",
+      "ok": true
+    },
+    {
+      "name": "World_Config: lastRun / cycleCount rows and text unchanged",
+      "ok": true,
+      "detail": [
+        [
+          24,
+          "12/6/2026"
+        ],
+        [
+          25,
+          "119"
+        ]
+      ]
+    },
+    {
+      "name": "World_Config: probe at A of last+1",
+      "ok": true,
+      "detail": [
+        362,
+        "t5Value"
+      ]
+    }
+  ],
+  "module": "/tmp/claude-0/-root-GodWorld/b66077d7-54ac-417b-99f9-018a74605b06/scratchpad/gw-i20/lib/sheets.js",
+  "tabsBefore": 92,
+  "fatal": "Error: appendRows: append not found on read-back: zz_i20_refl (5 row(s))\n    at Object.appendRowsDetailed (/tmp/claude-0/-root-GodWorld/b66077d7-54ac-417b-99f9-018a74605b06/scratchpad/gw-i20/lib/sheets.js:290:21)\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async Promise.all (index 0)\n    at async main (/root/GodWorld/output/engine-sheet/2026-12-08-i20-task1/task5.js:75:18)",
+  "deleted": 3,
+  "tabsAfter": 92
+}

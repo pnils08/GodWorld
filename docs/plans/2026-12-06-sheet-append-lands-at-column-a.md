@@ -111,7 +111,7 @@ Callers needing no code change: all 44. One behaviour change: the lib now throws
 
 | # | Claim | Held by | Proof that settles it | Sources |
 |---|---|---|---|---|
-| P1 | `appendCells` lands at A of last-data-row + 1 on the intake shape and moves no format — **held** (Task 1) | es | Task 1 | `sportsFeedWriter.js:351`; live Oakland_Sports_Feed scan |
+| P1 | `appendCells` lands at A of last-data-row + 1 on the intake shape and moves no format — **held** (Task 1), **but concurrent appendCells overwrite each other: 5 of 15 rows kept in three trials; values.append bare / A:A kept 15 of 15** (`output/engine-sheet/2026-12-08-i20-task1/concurrent*.json`) | es | Task 1 | `sportsFeedWriter.js:351`; live Oakland_Sports_Feed scan |
 | P2 | `appendCells` with a row wider than the grid columns: grows or fails — **fails**; `appendDimension` COLUMNS first in the same batchUpdate lands it whole (Task 1) → Task 3 reads columnCount with the sheetId and widens when needed | es | Task 1 | — |
 | P3 | UNFORMATTED read-back compares equal for every RAW type callers send | es | Task 2 | — |
 
@@ -127,6 +127,8 @@ Callers needing no code change: all 44. One behaviour change: the lib now throws
 - The 10 direct `values.append` sites in 7 scripts (N1) carry the same defect, three on World_Config. Recommended: a new ROLLOUT row, not this one. — blocks nothing; for the builder.
 
 ## Changelog
+
+- 2026-12-08 (engine-sheet, S820) — **HOLD on the lead design:** concurrent appendCells overwrite each other (3 writers × 5 rows: 5 of 15 kept, three trials); values.append bare and A:A keep 15 of 15. Branch `i20-append` not to be merged as built. Evidence `concurrent*.js/json`.
 
 - 2026-12-08 (engine-sheet, S820) — Tasks 2–3 built on branch `i20-append`; Task 4 partial (4 suites spend-guarded); Task 6 baseline 0 shifted, 991 aligned. Main untouched until go-live.
 

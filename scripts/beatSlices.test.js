@@ -256,7 +256,7 @@ try {
   ok('bartender at "BART Bar" never attaches', !JSON.stringify(t.citizens).includes('Bartender'));
   ok('profile shape', t.citizens[0].profile === 'Test Operator — Transit Operator (AC Transit) — Test Transit Agency');
   // TRANSIT-SLICE-2 — the week header, the chaos car on the line, the citizens who lived a transit line
-  ok('version bumped (cache refuses the old slice)', t.version === 'TRANSIT-SLICE-3');
+  ok('version bumped (cache refuses the old slice)', t.version === 'TRANSIT-SLICE-4');
   ok('week header unions the engine causes once', (() => { const w = t.facts.find(f => /^The week on the line — every cause on the record this cycle, once: /.test(f.text)); return !!w && /game day: Test Park; storm front/.test(w.text) && (w.text.match(/storm front/g) || []).length === 1; })());
   ok('day type: no frame = ordinary weekday', t.facts.some(f => /^Day type this cycle: ordinary weekday — no citywide cut\./.test(f.text)));
   ok('weather on the record', t.facts.some(f => f.text === 'Weather this cycle: overcast, 52°F' && /Cycle_Weather/.test(f.src)));
@@ -305,11 +305,11 @@ try {
   ok('world-summary Health resident joins the slice', h.citizens.some(c => c.popid === 'POP-90004' && c.role === 'Bus Operator') &&
     h.facts.some(f => /Test Seasonal Resident dealt with a seasonal health concern/.test(f.text) && /world_summary_c103\.md/.test(f.src)));
   ok('no hooks (pipeline.111)', h.prewrite.hooks.length === 0);
-  ok('care trail: city line off the city scope only', h.facts.some(f => f.text === 'Citywide hospital this cycle: 6 admissions (3 tracked, 3 other residents); 8 in care at the close, 6 beds occupied' && /Care_Justice_Census.*city$/.test(f.src)));
-  ok('care trail: hood line = sick → admissions → in care → beds, typed row never added to the all row', h.facts.some(f => f.text === 'Chinatown: 125 sick residents → 4 admissions (1 tracked) → 6 in care at the close (0 tracked, 6 other residents) → 5 beds occupied; tracked: none tracked'));
+  ok('care trail: city line off the city scope only', h.facts.some(f => f.text === 'Citywide hospital this cycle: 6 admissions (3 tracked, 3 other residents); 0 in care at the open, 8 at the close, 6 beds occupied' && /Care_Justice_Census.*city$/.test(f.src)));
+  ok('care trail: hood line = sick → admissions → in care → beds, typed row never added to the all row', h.facts.some(f => f.text === 'Chinatown: 0 in care at the open; 125 sick residents → 4 admissions (1 tracked) → 0 left care → 6 in care at the close (0 tracked, 6 other residents) → 5 beds occupied; tracked: none tracked'));
   // Temescal has no Neighborhood_Demographics row in this fixture → no demand clause; the trail still reads.
-  ok('care trail: tracked patient named off the hospital record', h.facts.some(f => f.text === 'Temescal: 1 admission (1 tracked) → 1 in care at the close (1 tracked, 0 other residents) → 1 beds occupied; tracked: Test Clinic Patient'));
-  ok('care trail: the athlete in care is named on the block line', h.facts.some(f => f.text === 'Downtown: 1 admission (1 tracked) → 1 in care at the close (1 tracked, 0 other residents) → 0 beds occupied; tracked: Test Pro Athlete'));
+  ok('care trail: tracked patient named off the hospital record', h.facts.some(f => f.text === 'Temescal: 0 in care at the open; 1 admission (1 tracked) → 0 left care → 1 in care at the close (1 tracked, 0 other residents) → 1 beds occupied; tracked: Test Clinic Patient'));
+  ok('care trail: the athlete in care is named on the block line', h.facts.some(f => f.text === 'Downtown: 0 in care at the open; 1 admission (1 tracked) → 0 left care → 1 in care at the close (1 tracked, 0 other residents) → 0 beds occupied; tracked: Test Pro Athlete'));
   ok('no hook line (pipeline.111)', h.story.hookLine === '');
 
   console.log('schools:');
@@ -367,9 +367,9 @@ try {
   ok('court: old case never rides; the athlete\'s case is named like anyone\'s, no sports-desk aside', !JSON.stringify(r).includes('Test Old Case') && r.facts.some(f => f.text === 'COURT: Test Pro Athlete (Downtown) — misdemeanor charge, arrested this cycle, in custody (pending)') && !r.facts.some(f => /sports desks/.test(f.text)) && !('sportsCases' in r.court));
   ok('court: defendants are people on the record', r.citizens.some(c => c.popid === 'POP-90040' && c.role === 'Line Cook' && /court record/.test(c.why)) && r.citizens.some(c => c.popid === 'POP-90041' && /in custody/.test(c.why)));
   ok('court: COURT_FINE hook deduped against the case it names', !r.facts.some(f => /^COURT: Test Defendant — fined/.test(f.text)));
-  ok('custody trail: city line', r.facts.some(f => f.text === 'Citywide custody this cycle: 4 arrests (2 tracked, 2 other residents); 5 in custody at the close; 1 left'));
-  ok('custody trail: incidents → arrests → in custody with the tracked name', r.facts.some(f => f.text === 'Fruitvale: 9 incidents → 2 arrests (1 tracked) → 3 in custody at the close (1 tracked, 2 other residents); tracked: Test Held Resident'));
-  ok('custody trail: explicit none tracked', r.facts.some(f => f.text === 'Rockridge: 3 incidents → 1 arrest → 1 in custody at the close (0 tracked, 1 other residents); tracked: none tracked'));
+  ok('custody trail: city line', r.facts.some(f => f.text === 'Citywide custody this cycle: 4 arrests (2 tracked, 2 other residents); 0 in custody at the open, 5 at the close; 1 left custody'));
+  ok('custody trail: incidents → arrests → in custody with the tracked name', r.facts.some(f => f.text === 'Fruitvale: 0 in custody at the open; 9 incidents → 2 arrests (1 tracked) → 0 left custody → 3 in custody at the close (1 tracked, 2 other residents); tracked: Test Held Resident'));
+  ok('custody trail: explicit none tracked', r.facts.some(f => f.text === 'Rockridge: 0 in custody at the open; 3 incidents → 1 arrest → 0 left custody → 1 in custody at the close (0 tracked, 1 other residents); tracked: none tracked'));
   ok('custody trail: incomplete scope withholds its numbers', r.facts.some(f => f.text === 'Chinatown: census incomplete this cycle — numbers withheld'));
   ok('custody trail: never the unallocated or prior-cycle rows', !JSON.stringify(r.facts).includes('99'));
   ok('no hooks (pipeline.111)', r.prewrite.hooks.length === 0);

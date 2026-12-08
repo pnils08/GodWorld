@@ -1,0 +1,226 @@
+diff --git a/src/api.abort.test.ts b/src/api.abort.test.ts
+new file mode 100644
+index 0000000..6d5be55
+--- /dev/null
++++ b/src/api.abort.test.ts
+@@ -0,0 +1,98 @@
++// GodWorld pipeline.129 Task 7: a stopped turn never waits on the game. Each case runs the real SpaceMoltAPI /
++// executeTool against a local server; "hang" routes never answer.
++import { test, expect, beforeAll, afterAll } from "bun:test";
++import { SpaceMoltAPI } from "./api.js";
++import { executeTool } from "./tools.js";
++
++const hits: Record<string, number> = {};
++let sessionDown = false;
++let srv: ReturnType<typeof Bun.serve>;
++let base = "";
++
++const session = () => ({
++  session: { id: "s1234567890", createdAt: new Date().toISOString(), expiresAt: new Date(Date.now() + 3600e3).toISOString() },
++});
++
++beforeAll(() => {
++  srv = Bun.serve({
++    port: 0,
++    async fetch(req) {
++      const p = new URL(req.url).pathname.replace("/api/v2/", "");
++      hits[p] = (hits[p] || 0) + 1;
++      if (p === "session") return sessionDown ? new Response("down", { status: 503 }) : Response.json(session());
++      if (p === "spacemolt/travel") {
++        await new Promise((r) => { const t = setTimeout(r, 600000); req.signal.addEventListener("abort", () => { clearTimeout(t); r(null); }); });
++        return Response.json({ result: "arrived" });
++      }
++      if (p === "spacemolt/rate") return Response.json({ error: { code: "rate_limited", message: "slow", wait_seconds: 300 } });
++      if (p === "spacemolt/expired") return Response.json({ error: { code: "session_expired", message: "gone" } });
++      if (p === "spacemolt_social/captains_log_add") return Response.json({ result: "logged" });
++      return Response.json({ result: "ok" });
++    },
++  });
++  base = "http://localhost:" + srv.port + "/api/v2";
++});
++afterAll(() => { srv.stop(true); });
++
++const stopAfter = (ms: number) => { const ac = new AbortController(); setTimeout(() => ac.abort(), ms); return ac.signal; };
++
++test("a travel in flight is dropped at the stop, and the handoff write after it goes through", async () => {
++  const api = new SpaceMoltAPI(base);
++  const t0 = Date.now();
++  const r = await executeTool("game", { command: "spacemolt/travel", args: { target_poi: "x" } }, api, {} as any, undefined, stopAfter(300));
++  expect(Date.now() - t0).toBeLessThan(2000);
++  expect(r).toStartWith("Error: [interrupted]");
++  const h = await api.execute("spacemolt_social/captains_log_add", { content: "[Session Handoff] t" });
++  expect(h.error).toBeUndefined();
++  expect(h.result).toBe("logged");
++});
++
++test("a rate-limit wait is cut at the stop", async () => {
++  const api = new SpaceMoltAPI(base);
++  const t0 = Date.now();
++  const r = await api.execute("spacemolt/rate", undefined, stopAfter(200));
++  expect(Date.now() - t0).toBeLessThan(2000);
++  expect(r.error?.code).toBe("interrupted");
++});
++
++test("a stop already fired never reaches the server", async () => {
++  const api = new SpaceMoltAPI(base);
++  const ac = new AbortController(); ac.abort();
++  const before = hits["spacemolt/get_status"] || 0;
++  const r = await api.execute("spacemolt/get_status", undefined, ac.signal);
++  expect(r.error?.code).toBe("interrupted");
++  expect(hits["spacemolt/get_status"] || 0).toBe(before);
++});
++
++test("agy F1: a stop during the session backoff returns at once, not after 5-160 s retries", async () => {
++  const api = new SpaceMoltAPI(base);
++  sessionDown = true;
++  try {
++    const t0 = Date.now();
++    const r = await api.execute("spacemolt/get_status", undefined, stopAfter(300));
++    expect(Date.now() - t0).toBeLessThan(2000);
++    expect(r.error?.code).toBe("interrupted");
++  } finally { sessionDown = false; }
++});
++
++test("agy F1: a session-expired reply after the stop does not renew; a failed renewal returns an error, never throws", async () => {
++  const api = new SpaceMoltAPI(base);
++  await api.execute("spacemolt/get_status");
++  const ac = new AbortController();
++  // stop lands while the expired reply is on its way back
++  const p = api.execute("spacemolt/expired", undefined, ac.signal); ac.abort();
++  expect((await p).error?.code).toBe("interrupted");
++  sessionDown = true;
++  try {
++    const t0 = Date.now();
++    const r = await api.execute("spacemolt/expired", undefined, stopAfter(300));
++    expect(Date.now() - t0).toBeLessThan(2000);
++    expect(r.error?.code).toBe("interrupted");
++  } finally { sessionDown = false; }
++});
++
++test("with no stop, calls behave as before", async () => {
++  const api = new SpaceMoltAPI(base);
++  const r = await executeTool("game", { command: "spacemolt/get_status" }, api, {} as any);
++  expect(r).toBe("ok");
++});
+diff --git a/src/api.ts b/src/api.ts
+index 77bbd4e..30d1914 100644
+--- a/src/api.ts
++++ b/src/api.ts
+@@ -45,8 +45,9 @@ export class SpaceMoltAPI {
+   async execute(command: string, payload?: Record<string, unknown>, signal?: AbortSignal): Promise<ApiResponse> {
+     if (signal?.aborted) return interrupted(command);
+     try {
+-      await this.ensureSession();
++      await this.ensureSession(signal);
+     } catch {
++      if (signal?.aborted) return interrupted(command);
+       return { error: { code: "connection_failed", message: "Could not connect to server" } };
+     }
+ 
+@@ -59,7 +60,7 @@ export class SpaceMoltAPI {
+       log("system", "Connection lost, reconnecting...");
+       this.session = null;
+       try {
+-        await this.ensureSession();
++        await this.ensureSession(signal);
+         resp = await this.doRequest(command, payload, signal);
+       } catch {
+         if (signal?.aborted) return interrupted(command);
+@@ -79,14 +80,15 @@ export class SpaceMoltAPI {
+       }
+ 
+       if (code === "session_invalid" || code === "session_expired" || code === "not_authenticated") {
++        if (signal?.aborted) return interrupted(command);
+         log("system", "Session expired, refreshing...");
+         this.session = null;
+-        await this.ensureSession();
+         try {
++          await this.ensureSession(signal);
+           return await this.doRequest(command, payload, signal);
+-        } catch (err) {
++        } catch {
+           if (signal?.aborted) return interrupted(command);
+-          throw err;
++          return { error: { code: "connection_failed", message: "Could not reconnect to server" } };
+         }
+       }
+     }
+@@ -99,7 +101,9 @@ export class SpaceMoltAPI {
+     return resp;
+   }
+ 
+-  private async ensureSession(): Promise<void> {
++  // signal (pipeline.129 Task 7, agy F1): a stopped turn does not sit in the 5-160 s reconnect backoff; it throws
++  // and execute() returns "interrupted". Without a signal (the handoff's own write) the backoff is unchanged.
++  private async ensureSession(signal?: AbortSignal): Promise<void> {
+     if (this.session && !this.isSessionExpiring()) return;
+ 
+     log("system", this.session ? "Renewing session..." : "Creating new session...");
+@@ -107,8 +111,10 @@ export class SpaceMoltAPI {
+     // Retry with backoff — server may be restarting
+     let lastError: Error | null = null;
+     for (let attempt = 0; attempt < MAX_RECONNECT_ATTEMPTS; attempt++) {
++      if (signal?.aborted) throw new Error("interrupted");
+       try {
+         const resp = await fetch(`${this.baseUrl}/session`, {
++          signal,
+           method: "POST",
+           headers: { "Content-Type": "application/json", "User-Agent": USER_AGENT },
+         });
+@@ -131,7 +137,7 @@ export class SpaceMoltAPI {
+           const loginResp = await this.doRequest("spacemolt_auth/login", {
+             username: this.credentials.username,
+             password: this.credentials.password,
+-          });
++          }, signal);
+           if (loginResp.error) {
+             logError(`Login failed: ${loginResp.error.message}`);
+           } else {
+@@ -143,7 +149,8 @@ export class SpaceMoltAPI {
+         lastError = err instanceof Error ? err : new Error(String(err));
+         const delay = RECONNECT_BASE_DELAY * Math.pow(2, attempt);
+         log("system", `Server unreachable (attempt ${attempt + 1}/${MAX_RECONNECT_ATTEMPTS}), retrying in ${delay / 1000}s...`);
+-        await sleep(delay);
++        if (signal?.aborted) throw lastError;
++        await sleep(delay, signal);
+       }
+     }
+     throw lastError || new Error("Failed to connect to server");
+diff --git a/src/commander.ts b/src/commander.ts
+index 2510d14..931cb57 100644
+--- a/src/commander.ts
++++ b/src/commander.ts
+@@ -494,21 +494,25 @@ async function main(): Promise<void> {
+     if (handoff) {
+       log("info", `Handoff note:\n${handoff}`);
+ 
++      // GodWorld pipeline.129 Task 7 (agy F3): the local TODO is written first, so a captain's-log write held by the
++      // server (behind a command the stop abandoned) cannot lose it to the runner's kill; "saved to captain's log" is
++      // logged only when the server took it (the runner's handoffSaved reads that line).
++      // Prepend to TODO (local, read at next startup)
++      const existingTodo = sessionMgr.loadTodo();
++      const todoHandoff = `## Session Handoff (${new Date().toISOString()})\n${handoff}\n\n---\n${existingTodo}`;
++      sessionMgr.saveTodo(todoHandoff);
++      log("system", "Handoff prepended to TODO");
++
+       // Persist to captain's log (server-side, survives across sessions)
+       try {
+-        await api.execute("spacemolt_social/captains_log_add", {
++        const resp = await api.execute("spacemolt_social/captains_log_add", {
+           content: `[Session Handoff] ${handoff}`,
+         });
+-        log("system", "Handoff saved to captain's log");
++        if (resp.error) logError(`Failed to save handoff to captain's log: [${resp.error.code}] ${resp.error.message}`);
++        else log("system", "Handoff saved to captain's log");
+       } catch {
+         logError("Failed to save handoff to captain's log");
+       }
+-
+-      // Prepend to TODO (local, read at next startup)
+-      const existingTodo = sessionMgr.loadTodo();
+-      const todoHandoff = `## Session Handoff (${new Date().toISOString()})\n${handoff}\n\n---\n${existingTodo}`;
+-      sessionMgr.saveTodo(todoHandoff);
+-      log("system", "Handoff prepended to TODO");
+     } else {
+       log("system", "No handoff generated (session too short)");
+     }

@@ -1,0 +1,9 @@
+# agy brief — re-review of the pipeline.129 Task 7 fold (engine-sheet, 2026-12-08)
+
+**Read-only. Write only `output/antigravity/2026-12-08-rereview-p129-task7-fold.md`.** No runs of any kind (no tests, clients, scripts, network).
+
+Your review: `output/antigravity/2026-12-08-review-p129-task7.md` (HOLD, F1–F3). The fold: client branch `p129-abort` commit `11e5534` (on `d14e7b8`), worktree `/tmp/claude-0/-root-GodWorld/b66077d7-54ac-417b-99f9-018a74605b06/scratchpad/commander-p129`. Fold-only diff: `output/engine-sheet/2026-12-08-p129-t7/task7-fold.diff`; whole branch vs client main: `output/engine-sheet/2026-12-08-p129-t7/task7.diff`.
+
+Author's claims: F1 — `ensureSession(signal)` passes the signal to the `/session` fetch and the login request, checks it at each retry and cuts the backoff sleep; `execute` returns `interrupted` when a stopped renewal throws; the session-expired branch checks the stop first and returns `connection_failed`/`interrupted` instead of throwing. F3 — `commander.ts` writes the local TODO handoff before the captain's-log write and logs "Handoff saved to captain's log" only when the reply has no error (the runner's `handoffSaved` reads that line, `scripts/undockedEpisode.js:135`). F2 — `src/api.abort.test.ts`, 6 cases on the real `api.ts`/`tools.ts` against a local server (author ran: 26 pass across the client's tests; the two F1 cases fail against `d14e7b8`'s api.ts). Not covered offline and left to the first live night: a real SIGINT through `commander.ts`, the live server's handling of a dropped connection.
+
+Check: each of F1–F3 closed or not, at the line; anything the fold broke (the no-signal paths the handoff and startup use; `ensureSession` callers; the login call's error handling under abort; the `handoffSaved` line now that the TODO is written first). Do the tests prove what their names say? Verdict: SHIP / SHIP-WITH-FIXES / HOLD. This is the one re-review; nothing new outside the fold.

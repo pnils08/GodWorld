@@ -691,5 +691,39 @@ try {
   fsx.rmSync(root, { recursive: true, force: true });
 }
 
+// pipeline.131 Cut 6 owed pins (agy reviews 2026-12-08): each desk's builder called directly on its own temp root.
+{
+  const fsx2 = require('fs');
+  const r6 = fsx2.mkdtempSync(path.join(os.tmpdir(), 'godworld-cut6-pins-'));
+  const b6 = path.join(r6, 'output', 'beats'); const p6 = path.join(b6, 'prev');
+  fsx2.mkdirSync(p6, { recursive: true });
+  const prof6 = new Map([['POP-91001', { POPID: 'POP-91001', Name: 'Pin Diner', RoleType: 'Cook', Neighborhood: 'Downtown', Status: 'Active' }],
+    ['POP-91002', { POPID: 'POP-91002', Name: 'Pin Crowd', RoleType: 'Clerk', Neighborhood: 'Downtown', Status: 'Active' }]]);
+  // safety: only last cycle's dump is a baseline; clearance compared on the rounded percent
+  const crime = (inc, resp, clr) => ({ Neighborhood: 'Fruitvale', IncidentCount: String(inc), ResponseTimeAvg: String(resp), ClearanceRate: String(clr), PropertyCrimeIndex: '40', ViolentCrimeIndex: '30', PressureRatio: '1.1' });
+  const sbeats = { Crime_Metrics: [crime(6, 9.7, 0.224)] };
+  writeJsonl(path.join(p6, 'Crime_Metrics.jsonl'), [crime(7, 10.5, 0.221)]);
+  fsx2.writeFileSync(path.join(p6, 'meta.json'), JSON.stringify({ cycle: CYCLE - 1 }));
+  const sa = safety.SEAT.build(CYCLE, { root: r6, beats: sbeats, profiles: prof6 });
+  const fr = (sa.facts.find(f => /^Fruitvale:/.test(f.text)) || {}).text || '';
+  ok('safety: response says where it was last cycle', /response 9\.7 min \(was 10\.5\)/.test(fr));
+  ok('safety: clearance 22% vs 22% prints no "was" (rounded compare)', /clearance 22%/.test(fr) && !/clearance 22% \(was/.test(fr));
+  ok('safety: every hood carries its pressure', /pressure 1\.1× the city median/.test(fr));
+  fsx2.writeFileSync(path.join(p6, 'meta.json'), JSON.stringify({ cycle: CYCLE - 3 }));
+  const sn = safety.SEAT.build(CYCLE, { root: r6, beats: sbeats, profiles: prof6 });
+  ok('safety: a dump from another Cycle is no baseline (no "was", no delta)', !sn.facts.some(f => /\(was |vs C/.test(f.text)));
+  // lifestyle: a night out in a named room outranks a crowd mood
+  fsx2.writeFileSync(path.join(r6, 'output', 'world_summary_c' + CYCLE + '.md'), '# World Summary\n');
+  const ev = (pop, kind, text) => ({ POPID: pop, Cycle: String(CYCLE), EventTag: 'X|source:prevEvening|evening:' + kind, EventText: text, Neighborhood: 'Downtown' });
+  const la = lifestyle.SEAT.build(CYCLE, { root: r6, beats: { LifeHistory_Log: [ev('POP-91002', 'crowd', 'joined the crowd downtown'), ev('POP-91001', 'nightOut', 'spent last night at Pin Tavern')] }, profiles: prof6 });
+  ok('lifestyle: nightOut ranks ahead of crowd', la.citizens.length === 2 && la.citizens[0].popid === 'POP-91001');
+  // liaison: residents planning to leave print even with no Neighborhood_Map row
+  const prof7 = new Map([['POP-91003', { POPID: 'POP-91003', Name: 'Pin Leaver', Neighborhood: 'Downtown', Status: 'Active', MigrationIntent: 'planning-to-leave' }]]);
+  const na = neighborhood.SEAT.build(CYCLE, { root: r6, beats: { Community_Programs: [], Neighborhood_Demographics: [], LifeHistory_Log: [], Neighborhood_Map: [] }, profiles: prof7 });
+  ok('liaison: leaving names print without a map row', na.facts.some(f => f.text === 'Downtown — planning to leave: Pin Leaver'));
+  ok('liaison: an empty map says so in the note', /no Neighborhood_Map rows/.test(na.prewrite.note || ''));
+  fsx2.rmSync(r6, { recursive: true, force: true });
+}
+
 if (failures) { console.error('\nbeatSlices tests: ' + failures + ' FAILURE(S)'); process.exit(1); }
 console.log('\nbeatSlices tests: PASS');

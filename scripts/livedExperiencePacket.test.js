@@ -250,6 +250,36 @@ assert.equal(w3.exposure.subjects.some(s => s.name === 'Test Person One' && s.qu
 assert.equal(w3.exposure.subjects.some(s => s.name === 'Test Person Two' && s.quotationEligible === true), true);
 assert.doesNotThrow(() => p.assertBase(JSON.parse(JSON.stringify(w3)), 'W3'));
 assert.throws(() => p.assertBase({ ...w3, known: [{ t: 'FACT', text: 'missing ref' }] }, 'W3'), /text\+src/);
+// pipeline.131 Cut 2b (builder 2026-12-06: "Widen it"): every W1 person reaches the writer; quotable stays the interviews.
+{
+  const w1pops = w1.exposure.candidates.map(c => c.pop);
+  assert.ok(w1pops.length >= 2, 'fixture W1 shows people');
+  assert.deepStrictEqual(w1pops.filter(pop => !w3.exposure.subjects.some(s => s.pop === pop)), [], 'every W1 person is a W3 subject');
+  assert.ok(w3.exposure.subjects.every(s => s.quotationEligible === (s.pop === 'TEST-POP-02')), 'quotable only the interviewed');
+  // nobody quoted: wide = both W1 people; a roster seat (writerSubjects 'quoted') = only the asked official, as before
+  const args = (angleInput) => ({ cycle: 999, desk: 'civic', reporter: { popid: 'TEST-REPORTER', name: 'Test Reporter' },
+    story, approach: 'Test the mismatch', angleInput, anglePlan: plan, interviews: [], lane: [] });
+  const narrowIn = JSON.parse(JSON.stringify(w1)); narrowIn.exposure.writerSubjects = 'quoted';
+  assert.deepStrictEqual(p.buildWritePacket(args(w1)).exposure.subjects.map(s => s.pop).sort(), ['TEST-POP-01', 'TEST-POP-02']);
+  assert.deepStrictEqual(p.buildWritePacket(args(narrowIn)).exposure.subjects.map(s => s.pop), ['TEST-POP-01'],
+    'a roster seat keeps the narrow list');
+}
+// pipeline.131 Cut 2: the work card rides W1 -> W2 (a FACT beside the profile) -> W3 subjects.
+{
+  const carded = Object.assign({}, candidates[1], { work: 'works at Test Bakery (Food, Temescal) — 1,200 on staff' });
+  const w2c = p.buildReportPacket({ cycle: 999, desk: 'civic', reporter: { name: 'Test Reporter' },
+    angleInput: w1, anglePlan: plan, story, candidate: carded });
+  assert.ok(w2c.known.some(k => k.t === 'FACT' && /works at Test Bakery/.test(k.text) && /EmployerBizId/.test(k.src)), 'W2 carries the work fact');
+  const w2plain = p.buildReportPacket({ cycle: 999, desk: 'civic', reporter: { name: 'Test Reporter' },
+    angleInput: w1, anglePlan: plan, story, candidate: candidates[1] });
+  assert.ok(!w2plain.known.some(k => /works at/.test(k.text)), 'no card, no work fact');
+  const w1c = JSON.parse(JSON.stringify(w1));
+  w1c.exposure.candidates = w1c.exposure.candidates.map(c => c.pop === carded.pop ? Object.assign(c, { work: carded.work }) : c);
+  const w3c = p.buildWritePacket({ cycle: 999, desk: 'civic', reporter: { popid: 'TEST-REPORTER', name: 'Test Reporter' },
+    story, approach: 'x', angleInput: w1c, anglePlan: plan, interviews: [], lane: [] });
+  assert.equal(w3c.exposure.subjects.find(s => s.pop === carded.pop).work, carded.work, 'W3 subject carries the card');
+  assert.ok(w3c.exposure.subjects.filter(s => s.pop !== carded.pop).every(s => !('work' in s)), 'no card, no work key');
+}
 
 const roundTrip = p.parseJsonObject('```json\n{"answer":"abstain","observation":[],"interpretation":[],"intention":[],"unverifiedLead":[],"quoteParts":[],"limits":["unknown"]}\n```');
 assert.equal(p.validateReportOutput(roundTrip, resident).answer, 'abstain');

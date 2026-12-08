@@ -36,6 +36,8 @@ const SEAT = {
   kind: 'beat-voices', domain: 'voices', artifact: 'voices', builder: 'buildVoicesSlice.js',
   version: 'VOICES-SLICE-3', nameRe: /ines\s*sorensen/i,
   tabs: [],
+  workCard: false,
+  writerSubjects: 'quoted',   // pipeline.131 Cut 2b: her writer names the officials and the quoted, not all 500+ page-owners   // pipeline.131 Cut 2: 500+ page-owners; "never a count, never a statistic" (media-extension.md:166)
   approach: approachFor(lives.EVERY_PAGE),
   roomIsYours: '',
   build
@@ -198,11 +200,14 @@ function buildSlice(cycle, opts = {}) {
   const profiles = opts.profiles || K.loadProfiles(root);
   const slice = SEAT.build(Number(cycle), { root, profiles, now: opts.now, everyPage: opts.everyPage });
   if (slice && !slice.empty) slice.seat.builder = SEAT.builder;
-  return slice;
+  // pipeline.131 Cut 2 (agy 2026-12-08 F1): this seat builds outside wire().build, so its roster stamps are set here —
+  // workCard false (no cards on 500+ page-owners) and writerSubjects 'quoted' (her writer's list stays narrow)
+  return K.withWorkCards(slice, SEAT, profiles, K.loadBizIndex(root));   // agy re-review N3: a real index, so dropping workCard:false would card, not silently skip
 }
 function loadSlice(cycle, root = K.ROOT) {
   const cached = K.loadJson(W.paths(cycle, root).json);
-  if (cached && cached.version === SEAT.version && !cached.empty && cached.day === lives.localDay()) return cached;
+  if (cached && cached.version === SEAT.version && !cached.empty && cached.day === lives.localDay() &&
+    cached.kitVersion === K.KIT_VERSION) return cached;   // pipeline.131 Cut 2: a copy saved before the roster stamps is rebuilt
   const slice = buildSlice(cycle, { root });
   W.write(cycle, slice, root);
   return slice.empty ? null : slice;

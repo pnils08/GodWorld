@@ -70,7 +70,27 @@ function rowFromPerson(c, story, why) {
     why: c.why || why || 'assignment',
     role: c.role || null,
     hood: c.neighborhood || c.hood || (story && story.hood) || null,
+    ...personCard(c),
   };
+}
+
+// pipeline.131 Cut 2: the person card — `work` (where they work, Business_Ledger by their own EmployerBizId) and `week`
+// (Cut 5) — carried whole at every drop point, only when present, so a person without one is byte-identical to before.
+function personCard(c) {
+  return {
+    ...(c && c.work ? { work: String(c.work) } : {}),
+    ...(c && Array.isArray(c.week) && c.week.length ? { week: c.week.slice() } : {}),
+  };
+}
+// The work line for a POPID straight off the snapshot (reporterPickCandidate, the W3 ledger fallback). Fail-soft: no
+// snapshot or no Business_Ledger, no line.
+function workForPop(pop) {
+  try {
+    const row = ledgerRowForPop(pop);
+    if (!row) return null;
+    const K = require('./beatSliceKit');
+    return K.workLine(K.workOf(row, K.loadBizIndex(require('path').join(__dirname, '..'))));
+  } catch (_) { return null; }
 }
 
 function candidateRows(story, slice) {
@@ -105,8 +125,10 @@ function candidateRows(story, slice) {
       });
     }
   }
-  if (fromStory.length) return fromStory;
-  return neighborsFromLedger(story && story.hood, { cap: 4, story: story });
+  // pipeline.131 Cut 2 (agy 2026-12-08 F4): the no-pool fallbacks carry the card off the snapshot like every other path
+  const carded = rows => rows.map(c => (c.work ? c : Object.assign({}, c, personCard({ work: workForPop(c.pop) }))));
+  if (fromStory.length) return carded(fromStory);
+  return carded(neighborsFromLedger(story && story.hood, { cap: 4, story: story }));
 }
 
 function creativeBriefFromSlice(slice) {
@@ -402,7 +424,8 @@ function buildFreeAnglePacket({ cycle, desk, reporter, story, slice, candidates:
     exposure: { basis: ['own-pick'],
       candidates: candidates.map(c => ({ pop: c.pop, name: c.name, profile: clean(c.profile, 300),
         why: c.why, role: c.role, hood: c.hood,
-        mode: c.mode, sourceKind: c.sourceKind, evidence: c.evidence })) },
+        mode: c.mode, sourceKind: c.sourceKind, evidence: c.evidence, ...personCard(c) })),
+      ...(slice && slice.writerSubjects ? { writerSubjects: slice.writerSubjects } : {}) },   // pipeline.131 Cut 2b
     known,
     limits: {
       assert: ['FACT'],
@@ -516,7 +539,8 @@ function buildAnglePacket({ cycle, desk, reporter, story, approach, slice, lane,
     exposure: { basis: ['editor-assignment', 'desk-signal'],
       candidates: candidates.map(c => ({ pop: c.pop, name: c.name, profile: clean(c.profile, 300),
         why: c.why, role: c.role, hood: c.hood,
-        mode: c.mode, sourceKind: c.sourceKind, evidence: c.evidence })) },
+        mode: c.mode, sourceKind: c.sourceKind, evidence: c.evidence, ...personCard(c) })),
+      ...(slice && slice.writerSubjects ? { writerSubjects: slice.writerSubjects } : {}) },   // pipeline.131 Cut 2b
     known: uniqueClaims(known),
     limits: {
       assert: ['FACT'],
@@ -724,7 +748,8 @@ function reporterPickCandidate(target) {
   return { pop, name, role: row.RoleType || 'citizen', hood: row.Neighborhood || null,
     profile: [name, row.RoleType, row.Neighborhood].filter(Boolean).join(' — '),
     why: 'reporter-pick', mode: 'reporter-pick', sourceKind: 'reporter-pick',
-    evidence: { source: 'the reporter\'s plan', basis: clean(target.basis, 300) } };
+    evidence: { source: 'the reporter\'s plan', basis: clean(target.basis, 300) },
+    ...personCard({ work: workForPop(pop) }) };   // pipeline.131 Cut 2
 }
 
 let _ledgerByPop = null;
@@ -930,6 +955,9 @@ function buildReportPacket({ cycle, desk, reporter, angleInput, anglePlan, story
       return mine.concat(facts.filter(c => !mine.includes(c))).slice(0, Math.max(8, mine.length));
     })();
   if (candidate.profile && !streetLife) known.push(refClaim('FACT', candidate.profile, 'Simulation_Ledger profile for ' + candidate.pop));
+  // pipeline.131 Cut 2 (agy F1): where they work rides beside the profile, so a non-seat desk's interviewee sees it too
+  if (candidate.work && !streetLife) known.push(refClaim('FACT', (candidate.name ? candidate.name + ' ' : '') + candidate.work,
+    'Simulation_Ledger EmployerBizId + Business_Ledger for ' + candidate.pop));
   const calFact = calendarFact(cycle);
   if (calFact) known.push(calFact);
   const isOfficial = /council|mayor|official|director|chief/i.test(candidate.role || '');
@@ -1066,6 +1094,11 @@ function buildWritePacket({ cycle, desk, reporter, story, approach, angleInput, 
             return /council|mayor|official|director|chief/i.test(candidate && candidate.profile || '');
           }));
         const wanted = new Set([...officialTargets, ...usable.map(q => q.pop)]);
+        // pipeline.131 Cut 2b (builder 2026-12-06: "Widen it , usage is currency so who gets choosen matters , hard coding the
+        // same breaks the system , rhey see who was effected but shouldn't default on who to interview"): every W1 person
+        // reaches the writer, each with their card; who may be quoted stays the interviews. A roster seat (Voices: 500+
+        // page-owners, writerSubjects 'quoted') keeps the narrow list — the officials and the quoted.
+        const wide = !(angleInput && angleInput.exposure && angleInput.exposure.writerSubjects === 'quoted');
         const byPop = new Map(candidates.map(c => [c.pop, c]));
         for (const q of usable) {
           if (!byPop.has(q.pop)) {
@@ -1077,15 +1110,17 @@ function buildWritePacket({ cycle, desk, reporter, story, approach, angleInput, 
             byPop.set(q.pop, {
               pop: q.pop, name: q.name,
               profile: [name, row && row.RoleType, row && row.Neighborhood].filter(Boolean).join(' — '),
-              src: 'packet.W2.interview'
+              src: 'packet.W2.interview',
+              ...personCard({ work: workForPop(q.pop) }),   // pipeline.131 Cut 2
             });
           }
           wanted.add(q.pop);
         }
         return [...byPop.values()]
-          .filter(c => wanted.has(c.pop))
+          .filter(c => wide || wanted.has(c.pop))
           .map(c => ({ pop: c.pop, name: c.name, profile: c.profile,
-            quotationEligible: usable.some(q => q.pop === c.pop), src: c.src || 'packet.W1.exposure' }));
+            quotationEligible: usable.some(q => q.pop === c.pop), src: c.src || 'packet.W1.exposure',
+            ...personCard(c) }));   // pipeline.131 Cut 2
       })(),
       sources: usable,
       excludedLeads: leads.concat((anglePlan && anglePlan.unverifiedLead || [])
@@ -1130,4 +1165,5 @@ module.exports = {
   quoteIneligibility, isAthleteRow, ledgerRowForPop, neighborsFromLedger, isProximityCandidate, isLedgerFillCandidate,
   AMBIENT_FACT,
   buildWritePacket, parseJsonObject, prompt,
+  personCard, workForPop,   // pipeline.131 Cut 2
 };

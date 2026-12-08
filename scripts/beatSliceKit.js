@@ -250,6 +250,66 @@ function employerLine(b) {
     (bits.length ? ' — ' + bits.join(', ') : '') + ' (Business_Ledger)';
 }
 
+/** pipeline.131 Cut 2 (S1): where a person works, from their own ledger row. The employer is Simulation_Ledger.EmployerBizId
+ *  (ADR-0007; builder 2026-12-06: the Employment_Roster tab is a stale copy no code reads); the card exists only for an
+ *  Active row whose id resolves on Business_Ledger — SELF_EMPLOYED / UNTRACKED / blank / unresolved / Retired get nothing
+ *  (design, not a gap). The pay is always the employer's average (avgPayText), never the person's. Bumping KIT_VERSION
+ *  rebuilds every cached slice. */
+const KIT_VERSION = 'KIT-1';
+function bizIndex(rows) {
+  return new Map((rows || []).filter(b => b && b.BIZ_ID).map(b => [String(b.BIZ_ID).trim(), b]));
+}
+const _bizIndexByRoot = new Map();
+/** Business_Ledger from the beat dump, keyed by BIZ_ID — fail-soft: no file, an empty index (no card, never a throw). */
+function loadBizIndex(root = ROOT) {
+  if (_bizIndexByRoot.has(root)) return _bizIndexByRoot.get(root);
+  let rows = [];
+  try {
+    rows = fs.readFileSync(path.join(root, 'output', 'beats', 'Business_Ledger.jsonl'), 'utf8')
+      .split(/\r?\n/).filter(Boolean).map(line => JSON.parse(line));
+  } catch (_) { rows = []; }
+  const idx = bizIndex(rows);
+  if (idx.size) _bizIndexByRoot.set(root, idx);   // a failed or empty read is never cached: the next call reads again
+  return idx;
+}
+function workOf(profileRow, idx) {
+  if (!profileRow || !idx || String(profileRow.Status || '').trim().toUpperCase() !== 'ACTIVE') return null;
+  const b = idx.get(String(profileRow.EmployerBizId || '').trim());
+  if (!b || !String(b.Name || '').trim()) return null;
+  return { bizId: String(b.BIZ_ID).trim(), name: String(b.Name).trim(), sector: String(b.Sector || '').trim() || null,
+    hood: String(b.Neighborhood || '').trim() || null, staff: num(b.Employee_Count), avgPay: num(b.Avg_Salary), row: b };
+}
+function workLine(w) {
+  if (!w) return null;
+  const where = [w.sector, w.hood].filter(Boolean).join(', ');
+  const bits = [];
+  if (w.staff != null && w.staff > 0) bits.push(fmtInt(w.staff) + ' on staff');
+  const pay = avgPayText(w.row);
+  if (pay) bits.push(pay);
+  return 'works at ' + w.name + (where ? ' (' + where + ')' : '') + (bits.length ? ' — ' + bits.join('; ') : '');
+}
+/** The slice post-pass: `work` on the first prewrite.peopleCap (else 12) people — the people W1 shows (livedExperiencePacket
+ *  caps its candidates the same way). Never touches `profile` (the 300-char clip, G6) or `facts`. A seat with
+ *  `workCard: false` (Voices, 500+ page-owners) is stamped so the sourcing pool adds none either. */
+function withWorkCards(slice, seat, profiles, idx) {
+  if (!slice || slice.empty) return slice;
+  slice.kitVersion = KIT_VERSION;
+  if (seat && seat.writerSubjects) slice.writerSubjects = seat.writerSubjects;   // pipeline.131 Cut 2b: a roster seat's writer list stays narrow
+  if (seat && seat.workCard === false) { slice.workCard = false; return slice; }
+  const cap = (slice.prewrite && Number(slice.prewrite.peopleCap)) || 12;
+  for (const c of (slice.citizens || []).slice(0, cap)) {
+    if (!c || c.work) continue;
+    const line = workFor(profiles, c.popid || c.pop, idx);
+    if (line) c.work = line;
+  }
+  return slice;
+}
+/** The work line for one POPID off a snapshot map (loadProfiles) and a Business_Ledger index, or null. */
+function workFor(profiles, popid, idx) {
+  const row = profiles && profiles.get && profiles.get(String(popid || '').trim().toUpperCase());
+  return workLine(workOf(row, idx));
+}
+
 /** Distinct employers off rosterAtSectors rows, as facts, in ledger-ID order. */
 function employerFacts(rosterRows, cycle) {
   const seen = new Map();
@@ -408,7 +468,10 @@ function formatMarkdown(slice) {
   L.push('');
   L.push('## PEOPLE ON THE RECORD (your sources — real; never invent another)');
   if (!slice.citizens.length) L.push('_none named on this beat this cycle — the people in the room are yours to paint, unnamed_');
-  for (const c of slice.citizens) L.push('- ' + c.profile + ' — ' + c.why);
+  for (const c of slice.citizens) {
+    L.push('- ' + c.profile + ' — ' + c.why);
+    if (c.work) L.push('  - ' + c.work);   // pipeline.131 Cut 2
+  }
   L.push('');
   if ((slice.prewrite.hooks || []).length) {
     L.push('## CITY HOOKS FOR YOU (colour, not fact)');
@@ -517,6 +580,13 @@ function wire(seat) {
       try { slice = withUncoveredStorylines(slice, seat, JSON.parse(fs.readFileSync(sig, 'utf8')), 'output/desk_signal_c' + cycle + '.json storylineRegistry'); }
       catch (e) { console.error('[storylines] ' + seat.slug + ': ' + e.message + ' — record left as built'); }
     }
+    // pipeline.131 Cut 2: where each shown person works. A missing Business_Ledger costs only the cards.
+    if (slice && !slice.empty) {
+      try {
+        const idx = (beats && Array.isArray(beats.Business_Ledger)) ? bizIndex(beats.Business_Ledger) : loadBizIndex(root);
+        slice = withWorkCards(slice, seat, profiles, idx);
+      } catch (e) { console.error('[work] ' + seat.slug + ': ' + e.message + ' — record left as built'); }
+    }
     return slice;
   }
   function write(cycle, slice, root = ROOT) {
@@ -532,7 +602,8 @@ function wire(seat) {
     // pipeline.111: a seat read live (seat.live — the sports feed's morning copy) is rebuilt on every load; its source moves mid-Cycle
     // a copy saved before the seeds led the record is rebuilt (pipeline.118)
     if (!seat.live && cached && cached.version === seat.version && !cached.empty && (!SEEDS.ROUTES[seat.slug] || cached.seedsVersion === SEEDS.VERSION) &&
-      (!storylineRouted(seat.slug) || cached.storylinesVersion === STORYLINES_VERSION)) return cached;
+      (!storylineRouted(seat.slug) || cached.storylinesVersion === STORYLINES_VERSION) &&
+      cached.kitVersion === KIT_VERSION) return cached;   // pipeline.131 Cut 2: a copy saved before the work cards is rebuilt
     const slice = build(cycle, { root });
     // a live seat's saved copy is only a copy (it is rebuilt on every load): a refused save (a test day's no-write guard) never stops the day
     if (seat.live) { try { write(cycle, slice, root); } catch (e) { /* the copy is not the record */ } } else write(cycle, slice, root);
@@ -978,6 +1049,7 @@ module.exports = {
   num, hoodKey, fmtInt, loadJson, loadText, extractSection, arg,
   chaosTable, chaosFacts, chaosTargetWords, CHAOS_SAFETY, CHAOS_HEALTH, // pipeline.131 Cut 3
   avgPayText, employerLine, employerFacts, initiativeRecordLines, // pipeline.131 Cut 3
+  KIT_VERSION, bizIndex, loadBizIndex, workOf, workLine, workFor, withWorkCards, // pipeline.131 Cut 2
   loadBeatTabs, loadProfiles, isMediaStaff, prevTabRows, rosterAtSectors, hooksFor, domainHooks, seedsFor,
   person, personFromProfile, figureHood, citizenTags, makeSlice, emptySlice, formatMarkdown, wire,
   // engine.254 Task 10

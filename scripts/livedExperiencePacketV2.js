@@ -323,9 +323,13 @@ function buildWritePacket(args) {
       speakerName: source.speakerName, text: source.quote, factIds: [],
       sourceKind: 'office-record', officeRecord: clone(source),
       src: source.filePath + '#' + source.statementId });
-    packet.exposure.subjects.push({ pop: source.holderPopid, name: source.speakerName,
+    // pipeline.131 Cut 2 (agy 2026-12-08 F3): widened W3 already lists most office holders — mark them quotable, never a
+    // second card-less copy; one not yet listed is added with their card
+    const present = packet.exposure.subjects.find(s => s.pop === source.holderPopid);
+    if (present) present.quotationEligible = true;
+    else packet.exposure.subjects.push({ pop: source.holderPopid, name: source.speakerName,
       profile: source.speakerName + ' — civic office holder',
-      quotationEligible: true, src: source.filePath });
+      quotationEligible: true, src: source.filePath, ...v1.personCard({ work: v1.workForPop(source.holderPopid) }) });
   }
   const factMap = new Map(packet.known.map(claim => [claim.id, claim]));
   for (const row of interviews) {
@@ -354,6 +358,9 @@ function buildWritePacket(args) {
       .replace(/\s*\(POP-\d+\)/ig, '')
       .replace(/\s+—\s+POP-\d+\s*$/i, ''), src: s.src,
     quotationEligible: approvedQuotes.some(q => q.speakerId === s.pop),
+    // pipeline.131 Cut 2: the person card, whole (the 300 clip is the profile's only)
+    ...(s.work ? { work: clean(s.work, 400) } : {}),
+    ...(Array.isArray(s.week) && s.week.length ? { week: s.week.slice() } : {}),
   }));
   packet.manifest = {
     id: null,
@@ -766,10 +773,11 @@ function appendWorkerQuotes(packet, answers) {
     next.manifest.approvedQuotes.push({ id, speakerId: pop, speakerName: a.name, text, factIds: [], sourceKind: 'worker-answer', src });
     next.exposure.sources.push({ id, pop, name: a.name, quote: text, factIds: [], src, sourceKind: 'worker-answer' });
     const profile = clean(a.name + ' — ' + (a.title || 'city worker'), 300);
-    if (!next.exposure.subjects.some(x => x.pop === pop)) next.exposure.subjects.push({ pop, name: a.name, profile, quotationEligible: true, src });
+    const card = v1.personCard({ work: v1.workForPop(pop) });   // pipeline.131 Cut 2 (agy 2026-12-08 F4)
+    if (!next.exposure.subjects.some(x => x.pop === pop)) next.exposure.subjects.push({ pop, name: a.name, profile, quotationEligible: true, src, ...card });
     const subj = next.manifest.approvedSubjects.find(x => x.id === pop);
     if (subj) subj.quotationEligible = true;
-    else next.manifest.approvedSubjects.push({ id: pop, name: a.name, profile, src, quotationEligible: true });
+    else next.manifest.approvedSubjects.push({ id: pop, name: a.name, profile, src, quotationEligible: true, ...card });
     added.push(id);
   }
   next.manifest.id = manifestId(next);
@@ -811,6 +819,9 @@ function auditArticle(draftText, packet) {
     ...packet.manifest.approvedFacts.map(row => row.text),
     ...packet.manifest.approvedQuotes.map(row => row.text),
     ...packet.manifest.approvedSubjects.map(row => row.profile),
+    // pipeline.131 Cut 2: a subject's card is on the record — its staff count and pay raise no UNAPPROVED_NUMBER
+    ...packet.manifest.approvedSubjects.map(row => row.work).filter(Boolean),
+    ...packet.manifest.approvedSubjects.flatMap(row => (row.week || []).map(w => (w && w.text) || String(w || ''))).filter(Boolean),
   ].join('\n');
   // pipeline.86 (agy #1): the calendar line's Y<n>C<m> digits approve no article number; the
   // Cycle claim's own number stays approved ("this cycle, C112" is the record's number).

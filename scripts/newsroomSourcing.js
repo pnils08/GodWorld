@@ -72,8 +72,35 @@ function frozen(mode, sourceKind, person, evidence, extra) {
     profile: clean(person.profile) || [person.name || person.CitizenName || person.Holder || person.Name,
       person.role || person.RoleType || person.Title].filter(Boolean).join(' — '),
     mode, sourceKind, evidence: Object.freeze(evidence),
+    // pipeline.131 Cut 2: the person card rides the row — `work` (where they work), `week` (Cut 5) — only when present
+    ...(clean(person.work) ? { work: clean(person.work) } : {}),
+    ...(Array.isArray(person.week) && person.week.length ? { week: Object.freeze(person.week.slice()) } : {}),
     ...(extra || {}),
   });
+}
+// pipeline.131 Cut 2: a pool candidate the slice row did not carry (a roster, office or street add; Tanya's and Simon's
+// `players`) gets its work card from the ledger snapshot. Every read is fail-soft and runs after the mode's own reads, so
+// the dump/ledger throws (ledgerRows, dumpRows) keep their order; a slice stamped `workCard: false` (Voices) gets none.
+const _profilesByRoot = new Map();
+function withWork(candidates, slice, root) {
+  if (slice && slice.workCard === false) return candidates;
+  if (!candidates.some(c => !c.work)) return candidates;
+  let K, profiles, idx;
+  try {
+    K = require('./beatSliceKit');
+    profiles = _profilesByRoot.get(root);
+    if (!profiles) {
+      profiles = K.loadProfiles(root);
+      if (profiles.size) _profilesByRoot.set(root, profiles);   // a missing snapshot is never cached
+    }
+    idx = K.loadBizIndex(root);
+  } catch (_) { return candidates; }
+  if (!profiles.size || !idx.size) return candidates;
+  return Object.freeze(candidates.map(c => {
+    if (c.work) return c;
+    const work = K.workFor(profiles, c.pop, idx);
+    return work ? Object.freeze(Object.assign({}, c, { work })) : c;
+  }));
 }
 function unique(candidates) {
   const seen = new Set();
@@ -437,6 +464,7 @@ function buildPool({ mode, story, slice, cycle, seat, root = ROOT, beats, street
     candidates = unique(sliceNamed.concat(result.candidates)); officeRecords = result.records;
   } else if (mode === 'street') candidates = unique(sliceNamed.concat(street(story, slice, cycle, root, seat, streetOptions)));
   else throw new Error('unknown sourcing mode: ' + mode);
+  candidates = withWork(candidates, slice, root);   // pipeline.131 Cut 2
   return Object.freeze({ mode, candidates, officeRecords });
 }
 

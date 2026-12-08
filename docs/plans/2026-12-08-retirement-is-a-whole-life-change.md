@@ -142,6 +142,8 @@ Verified: bench fire with a forced retirement of (a) a tracked Tier 4 renter liv
 | Plan review | agy | [[../../output/antigravity/2026-12-08-review-e369-plan]] · brief `docs/for-claude-review/2026-12-08-es-brief-agy-e369-plan.md` | HOLD — every claim checked against the code 12-08; folded below |
 | Re-review of the fold | agy | [[../../output/antigravity/2026-12-08-rereview-e369-plan]] | HOLD on Tasks 2 and 6, Task 1 clean — all seven findings checked and folded (fund, owner rule, exit check, death cascade, band fallback, office door, Former/Ex- titles); N4, N6 conceded by agy. No third round |
 
+| Cut 1 diff review | agy | [[../../output/antigravity/2026-12-08-review-e369-cut1-diff]] | SHIP-WITH-FIXES — checked claim by claim 12-08: tests fixed on the branch; the `.trim()` declined with evidence; the rest recorded (A20–A22, N7, N8) |
+
 ### Agreed
 
 | # | Item | Held by | Sources |
@@ -165,6 +167,9 @@ Verified: bench fire with a forced retirement of (a) a tracked Tier 4 renter liv
 | A17 | A return must reset CareerStage and the profile key, and price a wage as a wage. Confirmed `jobReferencePay_` null on stage `retired` (`:972`) and the cross-field branch (`runCareerEngine.js:1986`) | agy · es | agy §6.4 → Task 6 |
 | A18 | Cut 3 does not stack with Cuts 1–2 | agy · es | agy §7 → Tasks preamble |
 | A19 | The money loop's new rows shift the shared stream for the passes after it; compare rates, not rows | agy · es | agy §6.1 → Task 4 |
+| A20 | Cut 1's tests could pass on a stage-keyed skip, and the lifted pool was unpinned. Fixed on the branch: an Active row staged `retired` is still read, a Retired row staged `senior` is skipped (8/8); the lift is pinned at both ends (5/5) | agy · es | agy diff §3 |
+| A21 | A retiree at home now counts as a daytime presence in their own hood: `S.commuteInbound` includes the diagonal and `applyCityDynamics.js:1565-1571` reads it for the daytime retail / traffic lift. On the bench ledger: 13 fewer in the old employers' hoods, 26 more in home hoods (13 moved, 13 that were unresolved). The same holds for anyone with no workplace today, and is what a blank key gives after Task 2 | agy · es | agy diff §1.4; `commuteFlowEngine.js:199-208` |
+| A22 | The skipped hook rolls shift every later draw that Cycle (settlement, migration, textures, evening, media). No suite asserts on them; none measured on the bench | agy · es | agy diff §2 |
 
 ### Needs proof
 
@@ -186,7 +191,8 @@ Verified: bench fire with a forced retirement of (a) a tracked Tier 4 renter liv
 | N3 | A hand-set Retired row keeps its full pay once the zeroing stops | agy §1.6 | a stray-row hazard | noted in Task 2 "Not changed"; hand ledger edits are retired by rule |
 | N4 | A sitting Mayor titled "Retired Mayor" would still read as Mayor (`civicInitiativeEngine.js:1432`) | agy §2 | — | not reachable: the die skips office holders (`generationalEventsEngine.js:645`, CIV); no change |
 | N5 | The community fund admits low-pension households from Task 2 (`householdFormationEngine.js:1437`) | agy §1.4, re-review §2 | relief reaches retiree households with the pension | adopted into Task 2. The first fold ruled this wrong; agy contested and the code agrees with agy — `:1433` tests the household's Status, and the rows are Household_Ledger's (`:1495-1530`) |
-| N7 | A hospitalized retiree is still stamped `stagnant` (Cut 1 skips Status `retired` only) | agy re-review §3.5 | — | held to Task 2: once the event sets the stage, the skip can read stage-and-not-Active without touching the ~65 Active rows |
+| N7 | A hospitalized or detained retiree falls through all three Cut 1 skips (their Status is the hospital's or the court's, not `retired`): stamped `stagnant`, commutes to the old job, can overhear coworkers | agy re-review §3.5, diff §1.2 | — | held to Task 2: once the event sets the stage, the three skips read stage-`retired`-and-not-Active without touching the ~65 Active rows |
+| N8 | `.trim()` on Status in the commute and career-mobility reads | agy diff §1.1 | a Status cell with stray whitespace would dodge the skip | declined for Cut 1: live has 0 such cells of 1,085 (read 2026-12-08: Active 1,045, Retired 39, injured 1), and the engine files stay the bytes the sandbox proved. Rides Task 2's edit of the same lines |
 | N6 | Positional column reads in the card builder (`buildCitizenCards.js:984`) | agy §3.3 | — | `:984` is a comment listing positions; an appended column moves none. The card's new read is by header name |
 
 ## Open questions
@@ -211,4 +217,5 @@ For his eye, not a question: the moment a retiree has a pension, their household
 - 2026-12-08 (engine-sheet) — Created from the 12-06 map and the ten rulings; code re-read at stage 104; live counts at C119; seven cuts, defects first.
 - 2026-12-08 (engine-sheet) — agy plan review HOLD folded: every claim checked (19 agreed, 6 to prove at their cut, 2 wrong, 1 unreachable). Task 2 rewritten in detail; Cut 3 unstacked; Open questions 8–10 added.
 - 2026-12-08 (engine-sheet) — agy re-review folded (7 findings, all confirmed in code; my community-fund ruling was wrong). Cut 1 built on branch `e369-cut1`, commute suite 16/16, 38 engine-loading suites green on the branch.
+- 2026-12-08 (engine-sheet) — agy Cut 1 diff review SHIP-WITH-FIXES: test fixes made on the branch; the trim declined (0 live cells need it; candidate bytes unchanged); rows A20–A22, N7, N8.
 - 2026-12-08 (engine-sheet) — Cut 1 on the sandbox @299: commute proven by exact prediction (367 cross-hood, not 380); stagnation skip and coworker line by offline tests only. Detail in §Cut 1 proof.

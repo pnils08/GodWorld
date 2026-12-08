@@ -103,6 +103,8 @@ Not measured: how many settlement or other outcomes differ from stage 104 on the
 
 ### Task 2 in detail
 
+**As built (branch `e369-cut2`, 2026-12-08), where it differs from the text below:** the share is by clock — `pensionShare` 0.40, `pensionShareMediaCivic` 0.60 for a MEDIA / CIVIC row (ruling 4, confirmed); the sports exemption is `GAME` clock or `SPORTS_OVERRIDE` (live: all 58 SPORTS_OVERRIDE rows are GAME, 0 off it); N7 and N8 are in this cut (the three Cut 1 skips read stage-`retired`-and-not-Active and trim Status). **The event loop admits ENGINE and CIVIC clocks only** (`generationalEventsEngine.js:513`): a MEDIA citizen never reaches the retirement roll, so the 60% share reaches a CIVIC non-office-holder and no one else; live today the 39 Active citizens aged 68+ are all ENGINE (32 Tier 4, 5 Tier 3, 2 Tier 2). Put to the builder 12-08. The forced-retirement cases (a)–(e) run offline through `runGenerationalEngine_` with a rigged die (`scripts/retirementEventPath.test.js` 10/10); the bench reads whoever the die retires.
+
 At the event (`generationalEventsEngine.js:645-661`), for a row going Active → Retired, in this order:
 
 1. **Pension.** Tier 3–4: Income ← round(last pay × World_Config `pensionShare`), to the dollar. Last pay 0 or blank → 0. Tier 1–2 untouched. No owner rule is added: an owner whose business pays a draw has Income set by `applyOwnerDraw_` later that Cycle, exactly as it re-sets a retired owner's Income today (0 live rows); a heritage owner (gain goes to NetWorth, `generationalWealthEngine.js:1182-1198`) or an owner of a business with no revenue on the books (`:1169`) gets no draw and so keeps the pension. Open question 3 decides whether that changes.
@@ -238,6 +240,7 @@ For his eye, not a question: the moment a retiree has a pension, their household
 - 2026-12-08 (engine-sheet) — Created from the 12-06 map and the ten rulings; code re-read at stage 104; live counts at C119; seven cuts, defects first.
 - 2026-12-08 (engine-sheet) — agy plan review HOLD folded: every claim checked (19 agreed, 6 to prove at their cut, 2 wrong, 1 unreachable). Task 2 rewritten in detail; Cut 3 unstacked; Open questions 8–10 added.
 - 2026-12-08 (engine-sheet) — agy re-review folded (7 findings, all confirmed in code; my community-fund ruling was wrong). Cut 1 built on branch `e369-cut1`, commute suite 16/16, 38 engine-loading suites green on the branch.
+- 2026-12-08 (engine-sheet) — Cut 2 built on `e369-cut2` (`c30fff6dd`), advisor fold in (N7, N8, sports test, event-path test 10/10, unit 36/36); found: MEDIA clock never reaches the retirement roll. Bench + agy diff review running.
 - 2026-12-08 (engine-sheet) — `FormerEmployerBizId` added empty, 08:33 CST: live + bench ledger col BD (56), Citizen_Archive col BD before ArchiveReason (63); archive contract holds, 0 data cells written, 60 archive rows keep their reason. Script + rollback `output/engine-sheet/2026-12-08-e369-plan/addFormerEmployerColumn.js`.
 - 2026-12-08 (engine-sheet) — Builder answered all ten asks (table §Builder rulings 2026-12-08): pension 40% (60% media/civic, to confirm), owners keep the draw, return under 65, retirees bet, quiet line, column yes, marriage to 65.
 - 2026-12-08 (engine-sheet) — Cut 1 LIVE: PROD stage 105 @240 at 08:18, staged tree = the bench manifest, pull-back identical; suites green on main (employerSuccess 88/88).

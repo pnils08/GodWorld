@@ -310,6 +310,10 @@ function withWorkCards(slice, seat, profiles, idx) {
  *  2026-11-23; a household is no room to name), its company (WithPopId by name) and, when two or more citizens drew the
  *  same sentence, how many — counted by DISTINCT citizen (G12), worded so it never reads as attendance or admissions. */
 const PART_ORDER = { morning: 0, afternoon: 1, evening: 2, night: 3 };
+// The record's own bookkeeping (tier moves, intake, ledger adds, career-state key=value rows) is not a life line — the
+// Lives page has always left it out; the week does the same (agy 2026-12-08 Cut 5 F2: 77 such rows at C119).
+const BOOKKEEPING = /Emerged into Tier|Added to Simulation_Ledger|Updated to Tier|Promoted to Tier|Intake at Tier|Media usage C\d|^[a-z]+=[^|]*\|[a-z]+=/i;
+const IDS_IN_TEXT = /\s*\((?:POP|BIZ|PRG|HH)-\d+\)/gi;   // a bare id in parentheses, as V2 strips them from profiles
 function tagValue(tag, key) {
   const m = String(tag || '').match(new RegExp('(?:^|\\|)' + key + ':([^|]+)'));
   return m ? m[1].trim() : null;
@@ -334,7 +338,8 @@ function sharedText(c) {
 }
 /** One Cycle's life lines indexed for the week: by POPID in record order, the shared counts, program names. */
 function lifeIndex(rows, cycle, programs) {
-  const life = (rows || []).filter(r => r && String(r.Cycle) === String(cycle) && String(r.EventText || '').trim() && r.POPID);
+  const life = (rows || []).filter(r => r && String(r.Cycle) === String(cycle) && String(r.EventText || '').trim() && r.POPID &&
+    !BOOKKEEPING.test(String(r.EventText)));
   const byPop = new Map();
   for (const r of life) {
     const p = String(r.POPID).trim().toUpperCase();
@@ -357,9 +362,9 @@ function lifeLines(lx, popid, opts = {}) {
     const withRow = withPop && profiles && profiles.get(withPop.toUpperCase());
     const part = tagValue(tag, 'when');
     const sh = lx.shared.get(lifeLineKey(r.EventText));
-    const field = tagValue(tag, 'grain') === 'city' ? 'the city' : tagValue(tag, 'spot') === 'quiet' ? 'the spot' : null;
+    const field = tagValue(tag, 'grain') === 'city' ? 'the city' : tagValue(tag, 'spot') ? 'the spot' : null;
     return { i, line: {
-      text: String(r.EventText).trim(),
+      text: String(r.EventText).replace(IDS_IN_TEXT, '').trim(),
       ...(part ? { part } : {}),
       ...(place ? { place } : {}),
       ...(withRow && String(withRow.Name || '').trim() ? { with: String(withRow.Name).trim() } : {}),
@@ -1155,7 +1160,7 @@ module.exports = {
   chaosTable, chaosFacts, chaosTargetWords, CHAOS_SAFETY, CHAOS_HEALTH, // pipeline.131 Cut 3
   avgPayText, employerLine, employerFacts, initiativeRecordLines, // pipeline.131 Cut 3
   KIT_VERSION, bizIndex, loadBizIndex, workOf, workLine, workFor, withWorkCards, // pipeline.131 Cut 2
-  lifeLineKey, sharedCounts, sharedText, lifeIndex, lifeLines, loadLifeIndex, withWeekCards, // pipeline.131 Cut 5
+  lifeLineKey, sharedCounts, sharedText, lifeIndex, lifeLines, loadLifeIndex, withWeekCards, BOOKKEEPING, // pipeline.131 Cut 5
   loadBeatTabs, loadProfiles, isMediaStaff, prevTabRows, rosterAtSectors, hooksFor, domainHooks, seedsFor,
   person, personFromProfile, figureHood, citizenTags, makeSlice, emptySlice, formatMarkdown, wire,
   // engine.254 Task 10

@@ -190,7 +190,7 @@ function build(cycle, { root, beats, profiles }) {
   }
   // pipeline.131 Cut 5 (G12): a shared line counts DISTINCT citizens — a citizen who drew it twice is one citizen, not two
   const counts = K.sharedCounts(life);
-  const sharers = rs => counts.get(K.lifeLineKey(rs[0].EventText)).citizens;
+  const sharers = rs => { const c = counts.get(K.lifeLineKey(rs[0].EventText)); return c ? c.citizens : 0; };   // agy Cut 5 F7: an all-'near' line has no key
   const top = [...shared.entries()].filter(([, rs]) => sharers(rs) >= SHARED_MIN).sort((a, b) => sharers(b[1]) - sharers(a[1])).slice(0, SHARED_TOP);
   for (const [t, rs] of top) {
     const hoods = new Set(rs.map(r => r.Neighborhood).filter(Boolean));

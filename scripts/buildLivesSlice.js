@@ -70,7 +70,7 @@ function plainLife(tag, text) {
   return t;
 }
 const lifeRank = tag => { for (const [re, r] of LIFE_TAGS) if (re.test(tag)) return r; return null; };
-const BOOKKEEPING = /Emerged into Tier|Added to Simulation_Ledger|Updated to Tier|Promoted to Tier|Intake at Tier|Media usage C\d|^[a-z]+=[^|]*\|[a-z]+=/i;
+const BOOKKEEPING = K.BOOKKEEPING;   // pipeline.131 Cut 5: one rule, in the kit, shared with the week
 // The words a covered kind reads as on the page — the Voices seat and the thread say them, never the key.
 const KIND_WORD = { death: 'the death in the house', hospital: 'the hospital stay', stay: 'the hospital stay', birth: 'the new child', retirement: 'the retirement', promotion: 'the promotion', household: 'the new household', casino: 'the wager', seed: 'what the Cycle\'s turn reached them with', moment: 'a moment the record kept' };
 const kindWord = k => KIND_WORD[String(k || '').toLowerCase()] || String(k || 'an event');

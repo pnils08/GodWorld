@@ -105,6 +105,18 @@ t('formatMarkdown prints the card under the person', /- A — undefined\n  - wor
   t('withWeekCards: the first peopleCap people only', weekly.citizens[0].week.length === 5 && !weekly.citizens[1].week);
   const v = K.withWeekCards({ empty: false, citizens: [{ popid: 'POP-90001' }] }, { slug: 'ines-sorensen', weekCard: false }, profW, biz, lx);
   t('withWeekCards: Voices (weekCard false) gets none and is stamped', !v.citizens[0].week && v.weekCard === false);
+  // agy Cut 5 fold: bookkeeping is no life line; bare ids leave the printed text; every spot: tag is a line about the spot
+  const lx2 = K.lifeIndex([
+    L('POP-90009', 'Added to Simulation_Ledger as Tier 4. Owner door — Test (BIZ-90001), C119'),
+    L('POP-90009', 'industry=tech|employer=small|level=1|careerMod=0.92'),
+    L('POP-90009', 'Updated to Tier 2 — earned on 6 citations (was Tier 3)'),
+    L('POP-90009', 'the marriage to Test Spouse (POP-91031) ended'),
+    L('POP-90009', 'felt a lift at the bar after the win', '|spot:lift'),
+  ], 119, []);
+  const wk2 = K.lifeLines(lx2, 'POP-90009', {});
+  t('fold: bookkeeping rows are not in the week', wk2.length === 2, JSON.stringify(wk2));
+  t('fold: a bare (POP-…) id leaves the text', wk2[0].text === 'the marriage to Test Spouse ended', wk2[0].text);
+  t('fold: spot:lift is a line about the spot', wk2[1].lineAbout === 'the spot');
 }
 
 console.log(`beatSliceKit.test: ${pass} passed, ${fail} failed`);

@@ -203,7 +203,7 @@ function buildSlice(cycle, opts = {}) {
   if (slice && !slice.empty) slice.seat.builder = SEAT.builder;
   // pipeline.131 Cut 2 (agy 2026-12-08 F1): this seat builds outside wire().build, so its roster stamps are set here —
   // workCard false (no cards on 500+ page-owners) and writerSubjects 'quoted' (her writer's list stays narrow)
-  return K.withWeekCards(K.withWorkCards(slice, SEAT, profiles, K.loadBizIndex(root)), SEAT, profiles, null, null);   // agy re-review N3: a real index, so dropping workCard:false would card, not silently skip
+  return K.withWeekCards(K.withWorkCards(slice, SEAT, profiles, K.loadBizIndex(root)), SEAT, profiles, K.loadBizIndex(root), K.loadLifeIndex(root, cycle));   // real indexes: dropping weekCard:false would then carry weeks, not skip silently   // agy re-review N3: a real index, so dropping workCard:false would card, not silently skip
 }
 function loadSlice(cycle, root = K.ROOT) {
   const cached = K.loadJson(W.paths(cycle, root).json);

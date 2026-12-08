@@ -975,4 +975,17 @@ console.log('livedExperiencePacketV2.test.js: PASS');
   const twice = p.appendWorkerQuotes(added, [{ popid: outsider, name: 'Test Worker', title: 'Test Office', officeId: 'T-1', question: 'Q2?', text: 'Second answer.' }]).packet;
   assert.equal(twice.manifest.approvedSubjects.filter(x => x.id === outsider).length, 1, 'worker answer: one subject per person');
 }
+// pipeline.131 Cut 5 (agy fold): the audit approves every printed part of a week line; the card rides the manifest only;
+// a roster seat's writer list (writerSubjects 'quoted') takes no card from a worker answer.
+{
+  const wk = JSON.parse(JSON.stringify(w3));
+  const s0 = wk.manifest.approvedSubjects[0];
+  s0.week = [{ text: 'walked the dog', place: 'Firehouse 29', sharedBy: 'one of 17 citizens on the record who drew this line this cycle, in 6 neighborhoods' }];
+  const d = '## TEST-ONLY\n\n' + s0.name + ' walked the dog at Firehouse 29, one of 17 citizens on the record who drew this line this cycle, in 6 neighborhoods.\n';
+  assert.ok(!p.auditArticle(d, wk).observations.some(e => e.code === 'UNAPPROVED_NUMBER'), 'a week line\'s numbers are on the record');
+  assert.ok(!w3.exposure.subjects.some(s => 'week' in s || 'work' in s), 'exposure.subjects carries no card (the manifest does)');
+  const q = JSON.parse(JSON.stringify(w3)); q.exposure.writerSubjects = 'quoted';
+  const qa = p.appendWorkerQuotes(q, [{ popid: 'POP-00001', name: 'Test Worker', title: 'T', officeId: 'T-1', question: 'Q?', text: 'Answer.' }], 999).packet;
+  assert.ok(!qa.manifest.approvedSubjects.some(s => s.work || s.week), 'a quoted writer list takes no card');
+}
 console.log('livedExperiencePacketV2 canon_recall manifest tests: PASS');

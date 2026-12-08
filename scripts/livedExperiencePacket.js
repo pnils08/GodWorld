@@ -757,7 +757,7 @@ function reporterPickRefusal(pop, input) {
 
 // pipeline.111: a seat's own pick outside the record's people, as an interview candidate. No evidence row: the record
 // does not show them in the story; they answer from their own life (ownLifeInterviewPacket) and the reporter's question.
-function reporterPickCandidate(target) {
+function reporterPickCandidate(target, cycle) {
   const row = ledgerRowForPop(target && target.pop);
   if (!row || reporterPickRefusal(target.pop, null)) return null;   // agy 2026-11-25 #5.4: the W2 re-check is the whole check
   const pop = String(row.POPID).trim().toUpperCase();
@@ -766,7 +766,7 @@ function reporterPickCandidate(target) {
     profile: [name, row.RoleType, row.Neighborhood].filter(Boolean).join(' — '),
     why: 'reporter-pick', mode: 'reporter-pick', sourceKind: 'reporter-pick',
     evidence: { source: 'the reporter\'s plan', basis: clean(target.basis, 300) },
-    ...cardForPop(pop) };   // pipeline.131 Cut 2 + 5
+    ...cardForPop(pop, cycle) };   // pipeline.131 Cut 2 + 5 (agy Cut 5 F4: the packet's Cycle, not the dump's)
 }
 
 let _ledgerByPop = null;
@@ -1137,9 +1137,11 @@ function buildWritePacket({ cycle, desk, reporter, story, approach, angleInput, 
           .filter(c => wide || wanted.has(c.pop))
           .map(c => ({ pop: c.pop, name: c.name, profile: c.profile,
             quotationEligible: usable.some(q => q.pop === c.pop), src: c.src || 'packet.W1.exposure',
-            ...personCard(c) }));   // pipeline.131 Cut 2
+            // agy Cut 5 F1: a roster seat (Voices) prints no card — no staff count, no week, no shared count — whoever the subject
+            ...(wide ? personCard(c) : {}) }));   // pipeline.131 Cut 2
       })(),
       sources: usable,
+      ...(angleInput && angleInput.exposure && angleInput.exposure.writerSubjects === 'quoted' ? { writerSubjects: 'quoted' } : {}),
       excludedLeads: leads.concat((anglePlan && anglePlan.unverifiedLead || [])
         .map(text => ({ from: reporter && reporter.name || 'reporter-plan', text, usable: false }))),
     },

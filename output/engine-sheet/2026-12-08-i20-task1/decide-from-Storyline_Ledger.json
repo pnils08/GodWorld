@@ -1,0 +1,536 @@
+{
+  "at": "2026-12-08T08:51:31.389Z",
+  "table": [
+    {
+      "tab": "Storyline_Ledger",
+      "method": "bare",
+      "steps": [
+        {
+          "label": "S1 real 50",
+          "moved": 0,
+          "firstMoved": [],
+          "lost": 0,
+          "landedAboveLast": 0,
+          "ok": true
+        },
+        {
+          "label": "S2 concurrent 3x5",
+          "moved": 0,
+          "firstMoved": [],
+          "lost": 0,
+          "landedAboveLast": 0,
+          "ok": true
+        },
+        {
+          "label": "S3 blank-A then normal",
+          "moved": 0,
+          "firstMoved": [],
+          "lost": 0,
+          "landedAboveLast": 0,
+          "ok": true,
+          "normalRightAfterBlankA": true
+        }
+      ],
+      "tailBlankA": 0,
+      "ok": true
+    },
+    {
+      "tab": "Storyline_Ledger",
+      "method": "AA",
+      "steps": [
+        {
+          "label": "S1 real 50",
+          "moved": 0,
+          "firstMoved": [],
+          "lost": 0,
+          "landedAboveLast": 0,
+          "ok": true
+        },
+        {
+          "label": "S2 concurrent 3x5",
+          "moved": 0,
+          "firstMoved": [],
+          "lost": 0,
+          "landedAboveLast": 0,
+          "ok": true
+        },
+        {
+          "label": "S3 blank-A then normal",
+          "moved": 0,
+          "firstMoved": [],
+          "lost": 0,
+          "landedAboveLast": 0,
+          "ok": true,
+          "normalRightAfterBlankA": true
+        }
+      ],
+      "tailBlankA": 0,
+      "ok": true
+    },
+    {
+      "tab": "Spot_Picks",
+      "method": "bare",
+      "steps": [
+        {
+          "label": "S1 real 2",
+          "moved": 0,
+          "firstMoved": [],
+          "lost": 0,
+          "landedAboveLast": 0,
+          "ok": true
+        },
+        {
+          "label": "S2 concurrent 3x5",
+          "moved": 0,
+          "firstMoved": [],
+          "lost": 0,
+          "landedAboveLast": 0,
+          "ok": true
+        },
+        {
+          "label": "S3 blank-A then normal",
+          "moved": 0,
+          "firstMoved": [],
+          "lost": 0,
+          "landedAboveLast": 0,
+          "ok": true,
+          "normalRightAfterBlankA": true
+        }
+      ],
+      "tailBlankA": 0,
+      "ok": true
+    },
+    {
+      "tab": "Spot_Picks",
+      "method": "AA",
+      "steps": [
+        {
+          "label": "S1 real 2",
+          "moved": 0,
+          "firstMoved": [],
+          "lost": 0,
+          "landedAboveLast": 0,
+          "ok": true
+        },
+        {
+          "label": "S2 concurrent 3x5",
+          "moved": 0,
+          "firstMoved": [],
+          "lost": 0,
+          "landedAboveLast": 0,
+          "ok": true
+        },
+        {
+          "label": "S3 blank-A then normal",
+          "moved": 0,
+          "firstMoved": [],
+          "lost": 0,
+          "landedAboveLast": 0,
+          "ok": true,
+          "normalRightAfterBlankA": true
+        }
+      ],
+      "tailBlankA": 0,
+      "ok": true
+    },
+    {
+      "tab": "Undocked_Feed",
+      "method": "bare",
+      "steps": [
+        {
+          "label": "S1 real 50",
+          "moved": 0,
+          "firstMoved": [],
+          "lost": 0,
+          "landedAboveLast": 0,
+          "ok": true
+        },
+        {
+          "label": "S2 concurrent 3x5",
+          "moved": 0,
+          "firstMoved": [],
+          "lost": 0,
+          "landedAboveLast": 0,
+          "ok": true
+        },
+        {
+          "label": "S3 blank-A then normal",
+          "moved": 0,
+          "firstMoved": [],
+          "lost": 0,
+          "landedAboveLast": 0,
+          "ok": true,
+          "normalRightAfterBlankA": true
+        }
+      ],
+      "tailBlankA": 0,
+      "ok": true
+    },
+    {
+      "tab": "Undocked_Feed",
+      "method": "AA",
+      "steps": [
+        {
+          "label": "S1 real 50",
+          "moved": 0,
+          "firstMoved": [],
+          "lost": 0,
+          "landedAboveLast": 0,
+          "ok": true
+        },
+        {
+          "label": "S2 concurrent 3x5",
+          "moved": 0,
+          "firstMoved": [],
+          "lost": 0,
+          "landedAboveLast": 0,
+          "ok": true
+        },
+        {
+          "label": "S3 blank-A then normal",
+          "moved": 0,
+          "firstMoved": [],
+          "lost": 0,
+          "landedAboveLast": 0,
+          "ok": true,
+          "normalRightAfterBlankA": true
+        }
+      ],
+      "tailBlankA": 0,
+      "ok": true
+    },
+    {
+      "tab": "Event_Content_Ledger",
+      "method": "bare",
+      "steps": [
+        {
+          "label": "S1 real 50",
+          "moved": 0,
+          "firstMoved": [],
+          "lost": 0,
+          "landedAboveLast": 0,
+          "ok": true
+        },
+        {
+          "label": "S2 concurrent 3x5",
+          "moved": 0,
+          "firstMoved": [],
+          "lost": 0,
+          "landedAboveLast": 0,
+          "ok": true
+        },
+        {
+          "label": "S3 blank-A then normal",
+          "moved": 0,
+          "firstMoved": [],
+          "lost": 0,
+          "landedAboveLast": 0,
+          "ok": true,
+          "normalRightAfterBlankA": true
+        }
+      ],
+      "tailBlankA": 0,
+      "ok": true
+    },
+    {
+      "tab": "Event_Content_Ledger",
+      "method": "AA",
+      "steps": [
+        {
+          "label": "S1 real 50",
+          "moved": 0,
+          "firstMoved": [],
+          "lost": 0,
+          "landedAboveLast": 0,
+          "ok": true
+        },
+        {
+          "label": "S2 concurrent 3x5",
+          "moved": 0,
+          "firstMoved": [],
+          "lost": 0,
+          "landedAboveLast": 0,
+          "ok": true
+        },
+        {
+          "label": "S3 blank-A then normal",
+          "moved": 0,
+          "firstMoved": [],
+          "lost": 0,
+          "landedAboveLast": 0,
+          "ok": true,
+          "normalRightAfterBlankA": true
+        }
+      ],
+      "tailBlankA": 0,
+      "ok": true
+    },
+    {
+      "tab": "Business_Ledger",
+      "method": "bare",
+      "steps": [
+        {
+          "label": "S1 real 50",
+          "moved": 0,
+          "firstMoved": [],
+          "lost": 0,
+          "landedAboveLast": 0,
+          "ok": true
+        },
+        {
+          "label": "S2 concurrent 3x5",
+          "moved": 0,
+          "firstMoved": [],
+          "lost": 0,
+          "landedAboveLast": 0,
+          "ok": true
+        },
+        {
+          "label": "S3 blank-A then normal",
+          "moved": 0,
+          "firstMoved": [],
+          "lost": 0,
+          "landedAboveLast": 0,
+          "ok": true,
+          "normalRightAfterBlankA": true
+        }
+      ],
+      "tailBlankA": 0,
+      "ok": true
+    },
+    {
+      "tab": "Business_Ledger",
+      "method": "AA",
+      "steps": [
+        {
+          "label": "S1 real 50",
+          "moved": 0,
+          "firstMoved": [],
+          "lost": 0,
+          "landedAboveLast": 0,
+          "ok": true
+        },
+        {
+          "label": "S2 concurrent 3x5",
+          "moved": 0,
+          "firstMoved": [],
+          "lost": 0,
+          "landedAboveLast": 0,
+          "ok": true
+        },
+        {
+          "label": "S3 blank-A then normal",
+          "moved": 0,
+          "firstMoved": [],
+          "lost": 0,
+          "landedAboveLast": 0,
+          "ok": true,
+          "normalRightAfterBlankA": true
+        }
+      ],
+      "tailBlankA": 0,
+      "ok": true
+    },
+    {
+      "tab": "Relationship_Bonds",
+      "method": "bare",
+      "steps": [
+        {
+          "label": "S1 real 50",
+          "moved": 0,
+          "firstMoved": [],
+          "lost": 0,
+          "landedAboveLast": 0,
+          "ok": true
+        },
+        {
+          "label": "S2 concurrent 3x5",
+          "moved": 0,
+          "firstMoved": [],
+          "lost": 0,
+          "landedAboveLast": 0,
+          "ok": true
+        },
+        {
+          "label": "S3 blank-A then normal",
+          "moved": 0,
+          "firstMoved": [],
+          "lost": 0,
+          "landedAboveLast": 0,
+          "ok": true,
+          "normalRightAfterBlankA": true
+        }
+      ],
+      "tailBlankA": 0,
+      "ok": true
+    },
+    {
+      "tab": "Relationship_Bonds",
+      "method": "AA",
+      "steps": [
+        {
+          "label": "S1 real 50",
+          "moved": 0,
+          "firstMoved": [],
+          "lost": 0,
+          "landedAboveLast": 0,
+          "ok": true
+        },
+        {
+          "label": "S2 concurrent 3x5",
+          "moved": 0,
+          "firstMoved": [],
+          "lost": 0,
+          "landedAboveLast": 0,
+          "ok": true
+        },
+        {
+          "label": "S3 blank-A then normal",
+          "moved": 0,
+          "firstMoved": [],
+          "lost": 0,
+          "landedAboveLast": 0,
+          "ok": true,
+          "normalRightAfterBlankA": true
+        }
+      ],
+      "tailBlankA": 0,
+      "ok": true
+    },
+    {
+      "tab": "Engine_Errors",
+      "method": "bare",
+      "steps": [
+        {
+          "label": "S1 real 10",
+          "moved": 0,
+          "firstMoved": [],
+          "lost": 0,
+          "landedAboveLast": 0,
+          "ok": true
+        },
+        {
+          "label": "S2 concurrent 3x5",
+          "moved": 0,
+          "firstMoved": [],
+          "lost": 0,
+          "landedAboveLast": 0,
+          "ok": true
+        },
+        {
+          "label": "S3 blank-A then normal",
+          "moved": 0,
+          "firstMoved": [],
+          "lost": 0,
+          "landedAboveLast": 0,
+          "ok": true,
+          "normalRightAfterBlankA": true
+        }
+      ],
+      "tailBlankA": 0,
+      "ok": true
+    },
+    {
+      "tab": "Engine_Errors",
+      "method": "AA",
+      "steps": [
+        {
+          "label": "S1 real 10",
+          "moved": 0,
+          "firstMoved": [],
+          "lost": 0,
+          "landedAboveLast": 0,
+          "ok": true
+        },
+        {
+          "label": "S2 concurrent 3x5",
+          "moved": 0,
+          "firstMoved": [],
+          "lost": 0,
+          "landedAboveLast": 0,
+          "ok": true
+        },
+        {
+          "label": "S3 blank-A then normal",
+          "moved": 0,
+          "firstMoved": [],
+          "lost": 0,
+          "landedAboveLast": 0,
+          "ok": true,
+          "normalRightAfterBlankA": true
+        }
+      ],
+      "tailBlankA": 0,
+      "ok": true
+    },
+    {
+      "tab": "LifeHistory_Archive",
+      "method": "bare",
+      "steps": [
+        {
+          "label": "S1 real 50",
+          "moved": 0,
+          "firstMoved": [],
+          "lost": 0,
+          "landedAboveLast": 0,
+          "ok": true
+        },
+        {
+          "label": "S2 concurrent 3x5",
+          "moved": 0,
+          "firstMoved": [],
+          "lost": 0,
+          "landedAboveLast": 0,
+          "ok": true
+        },
+        {
+          "label": "S3 blank-A then normal",
+          "moved": 0,
+          "firstMoved": [],
+          "lost": 0,
+          "landedAboveLast": 0,
+          "ok": true,
+          "normalRightAfterBlankA": true
+        }
+      ],
+      "tailBlankA": 0,
+      "ok": true
+    },
+    {
+      "tab": "LifeHistory_Archive",
+      "method": "AA",
+      "steps": [
+        {
+          "label": "S1 real 50",
+          "moved": 0,
+          "firstMoved": [],
+          "lost": 0,
+          "landedAboveLast": 0,
+          "ok": true
+        },
+        {
+          "label": "S2 concurrent 3x5",
+          "moved": 0,
+          "firstMoved": [],
+          "lost": 0,
+          "landedAboveLast": 0,
+          "ok": true
+        },
+        {
+          "label": "S3 blank-A then normal",
+          "moved": 0,
+          "firstMoved": [],
+          "lost": 0,
+          "landedAboveLast": 0,
+          "ok": true,
+          "normalRightAfterBlankA": true
+        }
+      ],
+      "tailBlankA": 0,
+      "ok": true
+    }
+  ],
+  "tabsBefore": 92,
+  "leftoversDeleted": 0,
+  "tabsAfter": 92
+}

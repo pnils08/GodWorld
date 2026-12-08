@@ -1,0 +1,314 @@
+{
+  "at": "2026-12-08T08:46:58.914Z",
+  "table": [
+    {
+      "tab": "Reflection_Intake",
+      "method": "bare",
+      "steps": [
+        {
+          "label": "S1 real 50",
+          "moved": 0,
+          "firstMoved": [],
+          "lost": 0,
+          "landedAboveLast": 0,
+          "ok": true
+        },
+        {
+          "label": "S2 concurrent 3x5",
+          "moved": 0,
+          "firstMoved": [],
+          "lost": 0,
+          "landedAboveLast": 0,
+          "ok": true
+        },
+        {
+          "label": "S3 blank-A then normal",
+          "moved": 0,
+          "firstMoved": [],
+          "lost": 0,
+          "landedAboveLast": 0,
+          "ok": true,
+          "normalRightAfterBlankA": true
+        }
+      ],
+      "tailBlankA": 0,
+      "ok": true
+    },
+    {
+      "tab": "Reflection_Intake",
+      "method": "AA",
+      "steps": [
+        {
+          "label": "S1 real 50",
+          "moved": 0,
+          "firstMoved": [],
+          "lost": 0,
+          "landedAboveLast": 0,
+          "ok": true
+        },
+        {
+          "label": "S2 concurrent 3x5",
+          "moved": 0,
+          "firstMoved": [],
+          "lost": 0,
+          "landedAboveLast": 0,
+          "ok": true
+        },
+        {
+          "label": "S3 blank-A then normal",
+          "moved": 0,
+          "firstMoved": [],
+          "lost": 0,
+          "landedAboveLast": 0,
+          "ok": true,
+          "normalRightAfterBlankA": true
+        }
+      ],
+      "tailBlankA": 0,
+      "ok": true
+    },
+    {
+      "tab": "World_Config",
+      "method": "bare",
+      "steps": [
+        {
+          "label": "S1 real 50",
+          "moved": 0,
+          "firstMoved": [],
+          "lost": 0,
+          "landedAboveLast": 0,
+          "ok": true
+        },
+        {
+          "label": "S2 concurrent 3x5",
+          "moved": 0,
+          "firstMoved": [],
+          "lost": 0,
+          "landedAboveLast": 0,
+          "ok": true
+        },
+        {
+          "label": "S3 blank-A then normal",
+          "moved": 0,
+          "firstMoved": [],
+          "lost": 0,
+          "landedAboveLast": 0,
+          "ok": true,
+          "normalRightAfterBlankA": true
+        }
+      ],
+      "tailBlankA": 0,
+      "ok": true
+    },
+    {
+      "tab": "World_Config",
+      "method": "AA",
+      "steps": [
+        {
+          "label": "S1 real 50",
+          "moved": 0,
+          "firstMoved": [],
+          "lost": 0,
+          "landedAboveLast": 0,
+          "ok": true
+        },
+        {
+          "label": "S2 concurrent 3x5",
+          "moved": 0,
+          "firstMoved": [],
+          "lost": 0,
+          "landedAboveLast": 0,
+          "ok": true
+        },
+        {
+          "label": "S3 blank-A then normal",
+          "moved": 0,
+          "firstMoved": [],
+          "lost": 0,
+          "landedAboveLast": 0,
+          "ok": true,
+          "normalRightAfterBlankA": true
+        }
+      ],
+      "tailBlankA": 0,
+      "ok": true
+    },
+    {
+      "tab": "Citizen_Media_Usage",
+      "method": "bare",
+      "steps": [
+        {
+          "label": "S1 real 50",
+          "moved": 0,
+          "firstMoved": [],
+          "lost": 0,
+          "landedAboveLast": 0,
+          "ok": true
+        },
+        {
+          "label": "S2 concurrent 3x5",
+          "moved": 0,
+          "firstMoved": [],
+          "lost": 0,
+          "landedAboveLast": 0,
+          "ok": true
+        },
+        {
+          "label": "S3 blank-A then normal",
+          "moved": 0,
+          "firstMoved": [],
+          "lost": 0,
+          "landedAboveLast": 0,
+          "ok": true,
+          "normalRightAfterBlankA": true
+        }
+      ],
+      "tailBlankA": 0,
+      "ok": true
+    },
+    {
+      "tab": "Citizen_Media_Usage",
+      "method": "AA",
+      "steps": [
+        {
+          "label": "S1 real 50",
+          "moved": 0,
+          "firstMoved": [],
+          "lost": 0,
+          "landedAboveLast": 0,
+          "ok": true
+        },
+        {
+          "label": "S2 concurrent 3x5",
+          "moved": 0,
+          "firstMoved": [],
+          "lost": 0,
+          "landedAboveLast": 0,
+          "ok": true
+        },
+        {
+          "label": "S3 blank-A then normal",
+          "moved": 0,
+          "firstMoved": [],
+          "lost": 0,
+          "landedAboveLast": 0,
+          "ok": true,
+          "normalRightAfterBlankA": true
+        }
+      ],
+      "tailBlankA": 0,
+      "ok": true
+    },
+    {
+      "tab": "Initiative_Tracker",
+      "method": "bare",
+      "steps": [
+        {
+          "label": "S1 real 14",
+          "moved": 0,
+          "firstMoved": [],
+          "lost": 0,
+          "landedAboveLast": 0,
+          "ok": true
+        },
+        {
+          "label": "S2 concurrent 3x5",
+          "moved": 0,
+          "firstMoved": [],
+          "lost": 0,
+          "landedAboveLast": 0,
+          "ok": true
+        },
+        {
+          "label": "S3 blank-A then normal",
+          "moved": 0,
+          "firstMoved": [],
+          "lost": 0,
+          "landedAboveLast": 0,
+          "ok": true,
+          "normalRightAfterBlankA": true
+        }
+      ],
+      "tailBlankA": 0,
+      "ok": true
+    },
+    {
+      "tab": "Initiative_Tracker",
+      "method": "AA",
+      "steps": [
+        {
+          "label": "S1 real 14",
+          "moved": 0,
+          "firstMoved": [],
+          "lost": 0,
+          "landedAboveLast": 0,
+          "ok": true
+        },
+        {
+          "label": "S2 concurrent 3x5",
+          "moved": 0,
+          "firstMoved": [],
+          "lost": 0,
+          "landedAboveLast": 0,
+          "ok": true
+        },
+        {
+          "label": "S3 blank-A then normal",
+          "moved": 0,
+          "firstMoved": [],
+          "lost": 0,
+          "landedAboveLast": 0,
+          "ok": true,
+          "normalRightAfterBlankA": true
+        }
+      ],
+      "tailBlankA": 0,
+      "ok": true
+    },
+    {
+      "tab": "Storyline_Ledger",
+      "method": "bare",
+      "steps": [
+        {
+          "label": "S1 real 50",
+          "moved": 0,
+          "firstMoved": [],
+          "lost": 0,
+          "landedAboveLast": 0,
+          "ok": true
+        },
+        {
+          "label": "S2 concurrent 3x5",
+          "moved": 0,
+          "firstMoved": [],
+          "lost": 0,
+          "landedAboveLast": 0,
+          "ok": true
+        },
+        {
+          "label": "S3 blank-A then normal",
+          "moved": 0,
+          "firstMoved": [],
+          "lost": 0,
+          "landedAboveLast": 0,
+          "ok": true,
+          "normalRightAfterBlankA": true
+        }
+      ],
+      "tailBlankA": 0,
+      "ok": true
+    },
+    {
+      "tab": "Storyline_Ledger",
+      "method": "AA",
+      "steps": [],
+      "tailBlankA": 0,
+      "error": "Quota exceeded for quota metric 'Write requests' and limit 'Write requests per minute per user' of service 'sheets.googleapis.com' for consumer 'project_number:559534329568'.",
+      "ok": false
+    }
+  ],
+  "tabsBefore": 92,
+  "fatal": "Error: Quota exceeded for quota metric 'Write requests' and limit 'Write requests per minute per user' of service 'sheets.googleapis.com' for consumer 'project_number:559534329568'.\n    at Gaxios._request (/root/GodWorld/node_modules/googleapis/node_modules/googleapis-common/node_modules/gaxios/build/cjs/src/gaxios.js:155:23)\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async JWT.requestAsync (/root/GodWorld/node_modules/googleapis/node_modules/googleapis-common/node_modules/google-auth-library/build/src/auth/oauth2client.js:463:20)\n    at async createAPIRequestAsync (/root/GodWorld/node_modules/googleapis/node_modules/googleapis-common/build/src/apirequest.js:308:25)\n    at async main (/root/GodWorld/output/engine-sheet/2026-12-08-i20-task1/decide.js:59:7)",
+  "leftoversDeleted": 0,
+  "tabsAfter": 92
+}

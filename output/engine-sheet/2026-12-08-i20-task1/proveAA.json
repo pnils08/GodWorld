@@ -1,0 +1,42 @@
+{
+  "at": "2026-12-08T08:59:39.338Z",
+  "checks": [
+    {
+      "n": "12-06 intake layout: column A of last+1 (the shape that landed at J before)",
+      "ok": true,
+      "d": {
+        "at": 295,
+        "last": 294,
+        "n1": 1
+      }
+    },
+    {
+      "n": "12-06 intake layout: no row moved",
+      "ok": true
+    },
+    {
+      "n": "World_Config: every earlier row and its text unchanged (lastRun / cycleCount included)",
+      "ok": true
+    },
+    {
+      "n": "World_Config: probe at A of last+1",
+      "ok": true
+    },
+    {
+      "n": "Reflection_Intake: 50 real rows land after the last row, earlier rows unchanged",
+      "ok": true,
+      "d": "zz_i20_refl!A3522:J3571"
+    },
+    {
+      "n": "Reflection_Intake: three writers at once keep 15 of 15, earlier rows unchanged",
+      "ok": true,
+      "d": {
+        "got": 15
+      }
+    }
+  ],
+  "module": "/tmp/claude-0/-root-GodWorld/b66077d7-54ac-417b-99f9-018a74605b06/scratchpad/gw-i20aa/lib/sheets.js",
+  "tabsBefore": 92,
+  "deleted": 3,
+  "tabsAfter": 92
+}

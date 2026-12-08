@@ -663,7 +663,7 @@ function runGenerationalEngine_(ctx) {
           ledgerStatus = "Retired";
           status = "retired";
           applyRetirementLife_(ctx, row, tier, {
-            income: iIncomeRet, employer: iEmpRet, former: iFormerEmp, role: iRoleRet, stage: iStageRet, clock: iClock
+            income: iIncomeRet, employer: iEmpRet, former: iFormerEmp, role: iRoleRet, stage: iStageRet, clock: iClock, econ: idx("EconomicProfileKey")
           });
         }
         triggerRetirementCascade_(ctx, popId, name, tierRole, neighborhood, cycle, calendarContext);
@@ -1443,7 +1443,9 @@ function applyRetirementLife_(ctx, row, tier, ix) {
   var out = { pension: null, former: null, title: null };
   var mode = ix.clock >= 0 ? String(row[ix.clock] || '').trim().toUpperCase() : '';
   var t = Number(tier);
-  if (ix.income >= 0 && mode !== 'GAME' && t !== 1 && t !== 2) {
+  // the sports layer by the same test the wealth engine uses (GAME clock or the SPORTS_OVERRIDE key)
+  var sports = mode === 'GAME' || (ix.econ >= 0 && String(row[ix.econ] || '').trim() === 'SPORTS_OVERRIDE');
+  if (ix.income >= 0 && !sports && t !== 1 && t !== 2) {
     var lastPay = Number(row[ix.income]) || 0;
     out.pension = lastPay > 0 ? Math.round(lastPay * pensionShareFor_(ctx, mode)) : 0;
     row[ix.income] = out.pension;

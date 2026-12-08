@@ -568,6 +568,7 @@ function generateCitizensEvents_(ctx) {
   var iTierRole = idx("TierRole");
   var iType = idx("Type");
   var iUsage = idx("UsageCount"); // engine.32 T3 — fame seam (SL appearance counter)
+  var iStageRet369 = idx("CareerStage"); // engine.369 Cut 2: a retiree in hospital or custody
   var iStatus = idx("Status"); // engine.38 A1-cont (S277) — deceased-exclusion guard
   // S280 column-conditioned depth (Mike-direct): the ledger's family/household/
   // means columns ARE the levers — texture conditions on the citizen's actual
@@ -3689,7 +3690,8 @@ function generateCitizensEvents_(ctx) {
     // engine.356: the citizen's own name (nobody spots themselves) and their folded parent hood (a
     // child-area resident lives in the hood the evening's places are filed under).
     var prevEveSelf = (((iFirst >= 0 ? row[iFirst] : "") || "") + " " + ((iLast >= 0 ? row[iLast] : "") || "")).trim();
-    var prevEvePool = previousEveningPool_(neighborhood, dialBands ? dialBands.mult.outabout : 1.0, prevEveSelf, citizenHood, status === "retired");
+    var prevEvePool = previousEveningPool_(neighborhood, dialBands ? dialBands.mult.outabout : 1.0, prevEveSelf, citizenHood,
+      status === "retired" || (status !== "" && status !== "active" && iStageRet369 >= 0 && String(row[iStageRet369] || "").trim().toLowerCase() === "retired"));
     for (var pei = 0; pei < prevEvePool.length; pei++) {
       pool.push(makeEntry(prevEvePool[pei].text, mergeTags(prevEvePool[pei].tags, calendarTags), prevEvePool[pei].weight, false));
     }

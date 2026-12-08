@@ -604,12 +604,15 @@ function detectCareerMobility_(ctx, cycle, rng) {
   for (var r = 0; r < rows.length; r++) {
     var row = rows[r];
     if (!row || !Array.isArray(row)) continue; // Skip undefined or invalid rows
-    var status = (row[iStatus] || 'active').toString().toLowerCase();
+    var status = (row[iStatus] || 'active').toString().trim().toLowerCase();
     if (status === 'deceased') continue;
     // engine.369 Cut 1: a Retired citizen has no career to stall. Before it they were stamped 'stagnant' every Cycle and,
     // holding a BIZ- key, rolled the stagnation hook ("has not advanced in N years") against the job they had left.
     // Their CareerMobility cell keeps the value it holds. The hook roll they no longer draw shifts this pass's stream.
+    // Cut 2: so does a retiree in hospital or custody (stage retired AND Status not Active — an Active row with a
+    // stale 'retired' stage is still read).
     if (status === 'retired') continue;
+    if (status !== 'active' && iCareerStage >= 0 && String(row[iCareerStage] || '').trim().toLowerCase() === 'retired') continue;
 
     var lastPromotion = iLastPromotion >= 0 ? (Number(row[iLastPromotion]) || 0) : 0;
     var careerStage = iCareerStage >= 0 ? (row[iCareerStage] || 'mid-career') : 'mid-career';

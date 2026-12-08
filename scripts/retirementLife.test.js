@@ -17,7 +17,7 @@ const H = ['POPID', 'Tier', 'ClockMode', 'Status', 'Income', 'EmployerBizId', 'F
   'LifeHistory', 'EconomicProfileKey', 'BirthYear', 'SkillTags', 'Neighborhood', 'SchoolQuality', 'NetWorth', 'MigrationIntent'];
 const I = n => H.indexOf(n);
 const row = o => H.map(h => o[h] === undefined ? '' : o[h]);
-const IX = { income: I('Income'), employer: I('EmployerBizId'), former: I('FormerEmployerBizId'), role: I('RoleType'), stage: I('CareerStage'), clock: I('ClockMode') };
+const IX = { income: I('Income'), employer: I('EmployerBizId'), former: I('FormerEmployerBizId'), role: I('RoleType'), stage: I('CareerStage'), clock: I('ClockMode'), econ: I('EconomicProfileKey') };
 const CFG = { pensionShare: 0.40, pensionShareMediaCivic: 0.60 };
 const retire = (o, cfg) => { const r = row(o); const out = sb.applyRetirementLife_({ config: cfg || CFG }, r, o.Tier, IX); return { r, out, g: n => r[I(n)] }; };
 
@@ -39,6 +39,8 @@ t = retire({ Tier: 1, ClockMode: 'ENGINE', Income: 900000, EmployerBizId: 'BIZ-0
 check('Tier 1: Income untouched', t.g('Income') === 900000, t.g('Income'));
 t = retire({ Tier: 4, ClockMode: 'GAME', Income: 2000000, EmployerBizId: 'BIZ-00005', RoleType: 'Pitcher' });
 check('GAME: Income is the sports system\'s, untouched', t.g('Income') === 2000000, t.g('Income'));
+t = retire({ Tier: 4, ClockMode: 'ENGINE', EconomicProfileKey: 'SPORTS_OVERRIDE', Income: 500000, EmployerBizId: 'BIZ-00005', RoleType: 'Coach' });
+check('SPORTS_OVERRIDE off the game clock: Income untouched (the wealth engine\'s own test)', t.g('Income') === 500000, t.g('Income'));
 t = retire({ Tier: 4, ClockMode: 'ENGINE', Income: 0, EmployerBizId: 'SELF_EMPLOYED', RoleType: 'Former Dockworker' });
 check('last pay 0 → pension 0; SELF_EMPLOYED carried; a "Former …" title is kept', t.g('Income') === 0 && t.g('FormerEmployerBizId') === 'SELF_EMPLOYED' && t.g('RoleType') === 'Former Dockworker', t.r);
 t = retire({ Tier: 4, ClockMode: 'ENGINE', Income: '', EmployerBizId: '', RoleType: 'retired teacher' });

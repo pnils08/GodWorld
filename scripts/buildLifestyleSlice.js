@@ -7,6 +7,8 @@
  * The record as the engine wrote it this Cycle, no line made the story:
  *   output/world_summary_c{N}.md  ## Evening Texture (Riley_Digest): venues, nightlife, city events, sightings, media
  *   output/world_summary_c{N}.md  ## What Moved › city-event, lifestyle-sighting, game-night-texture rows
+ *   output/carry_forward_c{N}.json PREV_EVENING_JSON — the engine's evening snapshot: crowd score by hood, evening
+ *     safety and traffic, where the famous were seen (pipeline.131 Cut 6, N3)
  *   LifeHistory_Log (this Cycle, source:prevEvening) — each citizen's own line about the night before:
  *     every evening:<kind> the rows carry, a night out in a named room first (EVENING_RANK, pipeline.131 Cut 6).
  *     These are the people her beat touched.
@@ -22,7 +24,7 @@ const K = require('./beatSliceKit');
 const SEAT = {
   slug: 'sharon-okafor', name: 'Sharon Okafor', popid: 'POP-00159', desk: 'culture',
   kind: 'beat-lifestyle', domain: 'lifestyle', artifact: 'lifestyle', builder: 'buildLifestyleSlice.js',
-  version: 'LIFESTYLE-SLICE-4', nameRe: /sharon\s*okafor/i,
+  version: 'LIFESTYLE-SLICE-5', nameRe: /sharon\s*okafor/i,
   tabs: ['LifeHistory_Log'],
   approach: '',
   roomIsYours: '',
@@ -63,6 +65,22 @@ function eveningLines(beats, cycle) {
     .filter(e => /^POP-\d+$/.test(e.popid) && e.text);
 }
 
+function eveningSnapshotFacts(root, cycle) {
+  const rel = 'output/carry_forward_c' + cycle + '.json';
+  let ev;
+  try { ev = JSON.parse(JSON.parse(fs.readFileSync(path.join(root, rel), 'utf8')).PREV_EVENING_JSON.json); } catch (_) { return []; }
+  if (!ev || Number(ev.cycle) !== Number(cycle)) return [];
+  const src = rel + ' PREV_EVENING_JSON (the engine\'s evening snapshot, C' + cycle + ')';
+  const out = [];
+  const crowds = Object.entries(ev.topCrowds || {}).filter(([h, n]) => h && Number(n) > 0);
+  if (crowds.length) out.push({ text: 'Evening crowds C' + cycle + ' (crowd score by neighborhood): ' + crowds.map(([h, n]) => h + ' ' + n).join(', '), src });
+  const st = [ev.eveningSafety && 'evening safety ' + ev.eveningSafety, ev.eveningTraffic && 'evening traffic ' + ev.eveningTraffic].filter(Boolean);
+  if (st.length) out.push({ text: 'The evening C' + cycle + ': ' + st.join('; '), src });
+  const seen = (ev.famousSeen || []).filter(x => x && x.name && x.venue);
+  if (seen.length) out.push({ text: 'Where the famous were seen C' + cycle + ': ' + seen.map(x => x.name + ' at ' + x.venue + (x.neighborhood ? ' (' + x.neighborhood + ')' : '')).join(', '), src });
+  return out;
+}
+
 function build(cycle, { root, beats, profiles }) {
   const ws = summaryLines(root, cycle);
   const facts = [];
@@ -70,6 +88,12 @@ function build(cycle, { root, beats, profiles }) {
   for (const t of sectionRows(ws, '### city-event')) facts.push({ text: t, src: 'output/world_summary_c' + cycle + '.md ## What Moved › city-event (Ripple_Ledger)' });
   for (const t of sectionRows(ws, '### lifestyle-sighting')) facts.push({ text: t, src: 'output/world_summary_c' + cycle + '.md ## What Moved › lifestyle-sighting (Ripple_Ledger)' });
   for (const t of ws.filter(l => /^- game-night-texture\b/.test(l))) facts.push({ text: t.slice(2), src: 'output/world_summary_c' + cycle + '.md ## What Moved › game-night-texture (Ripple_Ledger)' });
+  // pipeline.131 Cut 6 (N3): the engine's own snapshot of this Cycle's evening (finalizeCycleState.js
+  // snapshotEveningForCarryForward_, saved as PREV_EVENING_JSON) holds what the summary's Evening Texture does not:
+  // the crowd score by hood, the evening's safety and traffic, and where each famous face was seen. Only those —
+  // the food trend repeats the summary, and its nightlife volume / streaming trend are other fields of the same
+  // name. Read fail-soft: no file, or a snapshot of another Cycle, adds nothing.
+  for (const f of eveningSnapshotFacts(root, cycle)) facts.push(f);
 
   const byName = new Map();
   for (const [popid, p] of profiles) if (p && p.Name) byName.set(String(p.Name).trim(), popid);

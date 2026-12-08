@@ -791,5 +791,27 @@ try {
   fsx4.rmSync(r8, { recursive: true, force: true });
 }
 
+// pipeline.131 Cut 6 (N3): lifestyle reads the engine's evening snapshot of this Cycle — and only this Cycle's.
+{
+  const fsx5 = require('fs');
+  const r9 = fsx5.mkdtempSync(path.join(os.tmpdir(), 'godworld-cut6-n3-'));
+  fsx5.mkdirSync(path.join(r9, 'output'), { recursive: true });
+  fsx5.writeFileSync(path.join(r9, 'output', 'world_summary_c' + CYCLE + '.md'), '# World Summary\n');
+  const snap = c => fsx5.writeFileSync(path.join(r9, 'output', 'carry_forward_c' + CYCLE + '.json'), JSON.stringify({ PREV_EVENING_JSON: { cycle: String(c), json: JSON.stringify({
+    cycle: c, topCrowds: { 'Pin Square': 9, 'Pin Row': 0 }, eveningSafety: 'tense', eveningTraffic: 'gridlock', foodTrend: 'pin trend',
+    famousSeen: [{ name: 'Pin Star', neighborhood: 'Downtown', venue: 'Pin Hall' }, { name: 'No Venue', neighborhood: 'Downtown', venue: '' }] }) } }));
+  const lb = () => lifestyle.SEAT.build(CYCLE, { root: r9, beats: { LifeHistory_Log: [{ POPID: 'POP-94001', Cycle: String(CYCLE), EventTag: 'X|source:prevEvening|evening:nightOut', EventText: 'out at Pin Hall', Neighborhood: 'Downtown' }] },
+    profiles: new Map([['POP-94001', { POPID: 'POP-94001', Name: 'Pin Out', RoleType: 'Clerk', Neighborhood: 'Downtown', Status: 'Active' }]]) });
+  snap(CYCLE);
+  const t = lb().facts.map(f => f.text);
+  ok('lifestyle: crowd score by hood, zero dropped', t.includes('Evening crowds C' + CYCLE + ' (crowd score by neighborhood): Pin Square 9'));
+  ok('lifestyle: evening safety and traffic', t.includes('The evening C' + CYCLE + ': evening safety tense; evening traffic gridlock'));
+  ok('lifestyle: the famous with a venue, not without', t.includes('Where the famous were seen C' + CYCLE + ': Pin Star at Pin Hall (Downtown)'));
+  ok('lifestyle: the food trend is not repeated from the snapshot', !t.some(x => /pin trend/.test(x)));
+  snap(CYCLE - 1);
+  ok('lifestyle: another Cycle\'s snapshot adds nothing', !lb().facts.some(f => /PREV_EVENING_JSON/.test(f.src)));
+  fsx5.rmSync(r9, { recursive: true, force: true });
+}
+
 if (failures) { console.error('\nbeatSlices tests: ' + failures + ' FAILURE(S)'); process.exit(1); }
 console.log('\nbeatSlices tests: PASS');

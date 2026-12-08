@@ -332,6 +332,12 @@ Bench C122 (SANDBOX 1004 @301, engine.369 Cut 2, 2026-12-08): POP-00863, Status 
 - **Not done:** nothing reviewed. research-build's `p131-cut6` edits `buildEconomySlice.js` and `p131-cut7` edits code the wake script loads — told 12:40.
 - **Owed:** the builder's review of `git show d27ce7c38`; keep, fix or `git revert d27ce7c38` is his call. Lane scope is `AGENTS.md`.
 
+### G-EC52 [engine] A household formed this Cycle can carry its member's income from before the owner-draw change — LOW (research-build, pipeline.131 Cut 6, agy 6c F1)
+
+- **What:** `Phase5-HouseholdFormation` writes a new row's `HouseholdIncome` from the member's Income, then `Phase5-GenerationalWealth` (`applyOwnerDraw_`) moves an owner's Income the same fire; `updateHouseholdIncomes_` ran before both, so the new row keeps the old figure for one Cycle. C119: HH-0119-F003 (POP-01096) $27,536,280 vs ledger $27,628,950; HH-0119-F006 (POP-01259) $96,000 vs $95,896 — the owner's own log line names $95,896.
+- **Effect:** one Cycle only (next fire's refresh sums the members again); 17 of the 19 rows formed C118–C119 already equal the members' sum.
+- **Done in the slice:** Lives sums the members' current ledger incomes (`44fe8a905`, branch p131-cut6). The engine order is not changed — engine-sheet's call if wanted.
+
 ## LEG: /city-hall (G-R)
 
 - G-R (AUTO): sanity-read FAIL-SCOPED — INIT-009, INIT-012 excluded from the write, rest applied — see output/cron-civic/gate_c119.json

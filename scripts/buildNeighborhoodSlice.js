@@ -8,7 +8,9 @@
  *   LifeHistory_Log (this Cycle, source:neighborhood | nbhdState | communityLife) — residents' own lines about
  *     their block; one resident a hood (PER_HOOD, builder 2026-11-23), so every hood with a line is on her list
  *   Community_Programs (active) — each hood's programs and founders
- *   Neighborhood_Demographics vs output/beats/prev/ — each hood's population and its movement
+ *   Neighborhood_Demographics vs output/beats/prev/ — each hood's population (with the unemployed and the sick) and its movement
+ *   Neighborhood_Map (this Cycle, read fail-soft) — rent, income, migration, pressure, where the hood is heading
+ *   Simulation_Ledger snapshot MigrationIntent — the residents planning to leave, by name (pipeline.131 Cut 6)
  * She picks the hood and the people. Care, custody, tax and debt lines are the health, safety and business
  * seats' records; her sheet tool reads those tabs. A Cycle with nothing on the record sits her out.
  * Artifacts: output/slices/c{N}/maria-keen.md · output/cron-compare/neighborhood_slice_c{N}.json
@@ -97,7 +99,8 @@ function build(cycle, { root, beats, profiles }) {
   for (const [, r] of profiles) {
     if (!r || !/planning-to-leave/i.test(String(r.MigrationIntent || '')) || /deceased/i.test(String(r.Status || ''))) continue;
     const h = String(r.Neighborhood || '').trim(); if (!h || !String(r.Name || '').trim()) continue;
-    if (!leaving.has(h)) leaving.set(h, []); leaving.get(h).push(String(r.Name).trim());
+    const key = K.hoodKey(h);   // agy Cut 6b F3: joined like every other hood lookup here
+    if (!leaving.has(key)) leaving.set(key, { hood: h, names: [] }); leaving.get(key).names.push(String(r.Name).trim());
   }
   let hoodMap = beats.Neighborhood_Map;
   if (!Array.isArray(hoodMap)) {
@@ -114,9 +117,15 @@ function build(cycle, { root, beats, profiles }) {
     if (K.num(m.HousingPressure) != null) bits.push('housing pressure ' + K.num(m.HousingPressure));
     if (v('NeighborhoodTrajectory')) bits.push('heading: ' + v('NeighborhoodTrajectory') + (K.num(m.TrajectoryMomentum) != null ? ' (momentum ' + K.num(m.TrajectoryMomentum) + ')' : ''));
     if (v('DemographicMarker')) bits.push(v('DemographicMarker'));
-    const gone = (leaving.get(String(m.Neighborhood).trim()) || []).sort();
+    const lv = leaving.get(K.hoodKey(m.Neighborhood)); if (lv) lv.printed = true;
+    const gone = lv ? lv.names.slice().sort() : [];
     if (gone.length) bits.push('planning to leave: ' + gone.join(', '));
     if (bits.length) facts.push({ text: String(m.Neighborhood).trim() + ' — ' + bits.join('; '), src: 'output/beats/Neighborhood_Map.jsonl @C' + cycle + (gone.length ? ' + simulation_ledger_snapshot MigrationIntent' : '') });
+  }
+
+  // a hood with residents planning to leave but no map row this Cycle (a missing or stale map file) still names them
+  for (const lv of [...leaving.values()].filter(v => !v.printed).sort((a, b) => a.hood.localeCompare(b.hood))) {
+    facts.push({ text: lv.hood + ' — planning to leave: ' + lv.names.slice().sort().join(', '), src: 'output/simulation_ledger_snapshot.jsonl MigrationIntent' });
   }
 
   // Residents' own lines about their block — one a hood (PER_HOOD), so no hood is chosen for her.

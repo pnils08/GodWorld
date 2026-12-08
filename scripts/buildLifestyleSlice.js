@@ -8,7 +8,8 @@
  *   output/world_summary_c{N}.md  ## Evening Texture (Riley_Digest): venues, nightlife, city events, sightings, media
  *   output/world_summary_c{N}.md  ## What Moved › city-event, lifestyle-sighting, game-night-texture rows
  *   LifeHistory_Log (this Cycle, source:prevEvening) — each citizen's own line about the night before:
- *     evening:nightlife, cityEventAttend, crowd, safety, traffic. These are the people her beat touched.
+ *     every evening:<kind> the rows carry, a night out in a named room first (EVENING_RANK, pipeline.131 Cut 6).
+ *     These are the people her beat touched.
  * Sighted names resolve to their ledger rows. Fame (Cultural_Ledger) is no longer on the slice; her sheet tool
  * reads it. A Cycle with nothing on the evening record leaves her slice empty, and she sits the day out.
  * Artifacts: output/slices/c{N}/sharon-okafor.md · output/cron-compare/lifestyle_slice_c{N}.json

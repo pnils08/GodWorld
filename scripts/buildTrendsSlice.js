@@ -8,10 +8,8 @@
  *   Cultural_Ledger — who the city is talking about THIS cycle (MediaCount gained vs
  *     output/beats/prev/, pipeline.81), and who just appeared. Only figures linked to a
  *     ledger citizen ride (no-POPID rows are engine template names Rhea cannot verify).
- *   Neighborhood_Demographics vs output/beats/prev/ — where people are moving
- *     (adults/students deltas per hood; the drift that IS live).
- *   Story_Hook_Deck — name-matched, plus NEIGHBORHOOD_BOOM / RISING / COOLING /
- *     CITIZEN_RELOCATED / RENT_BURDEN_CRISIS by domain.
+ *   Neighborhood_Demographics vs output/beats/prev/ (last cycle only) — where people are moving (the net of
+ *     adults, students and seniors per hood).
  * pipeline.111 (builder 2026-11-22: "celeste seems to be more about what shows are trending and who is watching it and
  * where … undocked watch parties"): what Oakland is watching and doing together —
  *   output/world_summary_c{N}.md ## Evening Texture — the show slate (TV, movies, broadcast, the streaming trend)
@@ -137,7 +135,9 @@ function build(cycle, { root, beats, profiles }) {
     const dA = K.num(r.Adults) != null && K.num(p.Adults) != null ? K.num(r.Adults) - K.num(p.Adults) : 0;
     const dS = K.num(r.Students) != null && K.num(p.Students) != null ? K.num(r.Students) - K.num(p.Students) : 0;
     const dE = K.num(r.Seniors) != null && K.num(p.Seniors) != null ? K.num(r.Seniors) - K.num(p.Seniors) : 0;   // Cut 6: seniors move too
-    if (dA || dS || dE) moves.push({ hood: r.Neighborhood, dA: dA + dE, dS, total: Math.abs(dA) + Math.abs(dS) + Math.abs(dE) });
+    // agy Cut 6b F2: ranked and kept on the NET change it prints — offsetting shifts never read as a top mover at "0 people"
+    const net = dA + dS + dE;
+    if (net) moves.push({ hood: r.Neighborhood, dA: dA + dE, dS, total: Math.abs(net) });
   }
   moves.sort((a, b) => b.total - a.total);
   if (moves.length) {
@@ -151,11 +151,12 @@ function build(cycle, { root, beats, profiles }) {
   // pipeline.111: what Oakland is watching and doing together this week.
   const add = (popid, why) => {
     const id = String(popid || '').toUpperCase();
-    if (!/^POP-\d+$/.test(id) || id === SEAT.popid || K.isMediaStaff(profiles, id) || people.some(p => p.popid === id) || people.length >= PEOPLE_CAP) return;
+    if (!/^POP-\d+$/.test(id) || id === SEAT.popid || K.isMediaStaff(profiles, id) || people.some(p => p.popid === id) || people.length >= PEOPLE_CAP) return false;
     const p = K.personFromProfile(profiles, id, why);
-    if (!p) return;
+    if (!p) return false;
     p.profile = p.profile + ' — ' + why;   // the reason rides where every packet prints the person
     people.push(p);
+    return true;   // agy Cut 6b F1: the caller can try the next citizen when one is refused
   };
   const wsFile = path.join(root, 'output', 'world_summary_c' + cycle + '.md');
   const ws = fs.existsSync(wsFile) ? fs.readFileSync(wsFile, 'utf8').split('\n') : [];
@@ -171,18 +172,20 @@ function build(cycle, { root, beats, profiles }) {
   // pipeline.131 Cut 6: who watched which show, the night before this Cycle — the citizens' own evening lines name it
   {
     const byTitle = new Map();
-    for (const r of life.filter(r => /(^|\|)evening:(watched|watchedSports)(\||$)/.test(String(r.EventTag || '')))) {
+    for (const r of life.filter(r => /^POP-\d+$/i.test(String(r.POPID || '').trim()) && /(^|\|)evening:(watched|watchedSports)(\||$)/.test(String(r.EventTag || '')))) {
       const m = String(r.EventText).match(/watched (.+?) last night|had (.+?) on last night/);
       const title = m && (m[1] || m[2]) && (m[1] || m[2]).trim();
       if (!title) continue;
       if (!byTitle.has(title)) byTitle.set(title, []);
       byTitle.get(title).push(r);
     }
-    const titles = [...byTitle.entries()].sort((a, b) => new Set(b[1].map(r => r.POPID)).size - new Set(a[1].map(r => r.POPID)).size || a[0].localeCompare(b[0]));
+    const who = rs => new Set(rs.map(r => String(r.POPID).trim().toUpperCase())).size;   // distinct citizens (agy Cut 6b F4)
+    const titles = [...byTitle.entries()].sort((a, b) => who(b[1]) - who(a[1]) || a[0].localeCompare(b[0]));
     if (titles.length) {
-      facts.push({ text: 'Who watched what, the night before C' + cycle + ': ' + titles.map(([t, rs]) => t + ' ' + new Set(rs.map(r => r.POPID)).size).join(', ') + ' (citizens\' own evening lines)',
+      facts.push({ text: 'Who watched what, the night before C' + cycle + ': ' + titles.map(([t, rs]) => t + ' ' + who(rs)).join(', ') + ' (citizens\' own evening lines)',
         src: 'output/beats/LifeHistory_Log.jsonl @C' + cycle + ' evening:watched / watchedSports' });
-      for (const [t, rs] of titles) add(rs[0].POPID, 'the night before C' + cycle + ': ' + String(rs[0].EventText).trim());
+      // one watcher per title — the first the list will take (C119: Oakland Sports Tonight's first watcher is Tribune staff)
+      for (const [, rs] of titles) for (const r of rs) if (add(r.POPID, 'the night before C' + cycle + ': ' + String(r.EventText).trim())) break;
     }
   }
   const undocked = life.filter(r => /(^|\|)Undocked-Audience(\||$)/.test(String(r.EventTag || '')));

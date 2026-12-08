@@ -18,7 +18,9 @@ const build = prev => new Function('S', 'makeEntry', fnSrc + '\nreturn previousE
 const LINE = "overheard coworkers talking about last night's scene";
 const texts = p => p.map(e => e.text);
 
-check('the pool was found in the source', start > 0 && end > start && /noCoworkers/.test(fnSrc));
+// the lift is by brace count; a brace inside a string or comment would cut it short or run it on — so pin both ends
+check('the pool was found in the source, whole and alone', start > 0 && end > start && /noCoworkers/.test(fnSrc) &&
+  (fnSrc.match(/\bfunction [A-Za-z_]+\(/g) || []).length === 1 && /return pool;\s*}$/.test(fnSrc), fnSrc.slice(-80));
 const loud = build({ nightlifeVolume: 8 });
 const worker = texts(loud('Temescal', 1.0, 'Ada Active', 'Temescal', false));
 const retiree = texts(loud('Temescal', 1.0, 'Rae Retired', 'Temescal', true));

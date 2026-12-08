@@ -20,6 +20,8 @@ const mk = () => [
   ['POP-R', 'Rae', 'Retired', 'Retired', 'retired', 10, 'kept', 'BIZ-00001'], // the job she left
   ['POP-H', 'Hal', 'Hospital', 'hospitalized', 'senior', 10, '', 'BIZ-00001'],
   ['POP-D', 'Dee', 'Dead', 'deceased', 'senior', 10, 'kept', 'BIZ-00001'],
+  ['POP-S', 'Sam', 'Stale', 'Active', 'retired', 10, '', 'BIZ-00001'],        // Active with the old age-65 stage stamp: still read
+  ['POP-Q', 'Quy', 'Quit', 'Retired', 'senior', 10, 'kept', 'BIZ-00001'],     // Retired by Status, stage never changed: skipped
 ];
 let draws = 0;
 const rows = mk();
@@ -33,7 +35,9 @@ check('the Retired row keeps its CareerMobility cell', cell('POP-R') === 'kept',
 check('no stagnation hook names the Retired row', !hooks.some(d => /Rae Retired/.test(d)), JSON.stringify(hooks));
 check('a hospitalized worker is still read (not a retirement)', cell('POP-H') === 'stagnant' && hooks.some(d => /^Hal Hospital /.test(d)), JSON.stringify(hooks));
 check('the deceased row is untouched, as before', cell('POP-D') === 'kept');
-check('two rolls drawn: the Retired row draws none', draws === 2 && res.events === 2, 'draws ' + draws + ' events ' + res.events);
+check('the test is Status, not the stored stage: an Active row staged retired is still read', cell('POP-S') === 'stagnant' && hooks.some(d => /^Sam Stale /.test(d)), JSON.stringify([cell('POP-S'), hooks]));
+check('a Retired row with a working stage is skipped', cell('POP-Q') === 'kept' && !hooks.some(d => /Quy Quit/.test(d)), JSON.stringify([cell('POP-Q'), hooks]));
+check('three rolls drawn: neither Retired row draws one', draws === 3 && res.events === 3, 'draws ' + draws + ' events ' + res.events);
 
 console.log('\n' + pass + '/' + (pass + fail) + ' passed');
 process.exit(fail ? 1 : 0);

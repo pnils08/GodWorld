@@ -775,7 +775,7 @@ try {
     JSON.stringify({ office, cycle: CYCLE, speaker, statements: decisions.map((d, i) => ({ statementId: 'S-' + office + '-' + i, topic: d[0], initiative: null, decision: d[1] })) }));
   stmt('Pin Mayor', 'mayor_open', [['the pin agenda', 'Hold the pin item for a hearing.']]);
   stmt('Pin Mayor', 'mayor_gavel', [['the pin agenda', 'Approve the pin item.']]);
-  stmt('Pin Member', 'council_d1', [['pin repairs', 'Ask for a report.'], ['pin parks', 'Fund the cleanup.'], ['pin repairs', 'Second ask.']]);
+  stmt('Dr. Pin Member', 'council_d1', [['pin repairs', 'Ask for a report.'], ['pin parks', 'Fund the cleanup.'], ['pin repairs', 'Second ask.']]);   // agy 6c F3: an honorific the ledger's Holder lacks
   const offices = [{ OfficeId: 'MAYOR-01', Title: 'Mayor', Holder: 'Pin Mayor', PopId: 'POP-93001' }, { OfficeId: 'D1', Title: 'Council D1', Holder: 'Pin Member', PopId: 'POP-93002' }];
   const prof9 = new Map([['POP-93002', { POPID: 'POP-93002', Name: 'Pin Member', RoleType: 'Councilmember', Neighborhood: 'Downtown', Status: 'Active' }],
     ['POP-93003', { POPID: 'POP-93003', Name: 'Pin Resident', RoleType: 'Clerk', Neighborhood: 'Downtown', Status: 'Active' }]]);
@@ -784,9 +784,9 @@ try {
     beats: { Initiative_Tracker: [], Civic_Office_Ledger: offices, LifeHistory_Log: [civ('POP-93002'), civ('POP-93003')], Story_Hook_Deck: [] } });
   ok('opinion: the opening agenda says so', ob.facts.some(f => f.text === 'Pin Mayor (Mayor), on the opening agenda before the hearings, decided on the pin agenda: Hold the pin item for a hearing.'));
   ok('opinion: the gavel says so', ob.facts.some(f => f.text === 'Pin Mayor (Mayor), at the gavel after the hearings, decided on the pin agenda: Approve the pin item.'));
-  ok('opinion: a council decision carries no stage', ob.facts.some(f => f.text === 'Pin Member (Council D1) decided on pin parks: Fund the cleanup.'));
+  ok('opinion: a council decision carries no stage; the honorific still finds the office', ob.facts.some(f => f.text === 'Dr. Pin Member (Council D1) decided on pin parks: Fund the cleanup.'));
   const mem = ob.citizens.find(c => c.popid === 'POP-93002'), res = ob.citizens.find(c => c.popid === 'POP-93003');
-  ok('opinion: an office holder carries their decisions (count, distinct matters)', mem && /— in office this cycle: 3 decisions \(on pin repairs; pin parks\)$/.test(mem.profile));
+  ok('opinion: an office holder carries their decision count before their life line (packets clip at 300)', mem && / — in office this cycle: 3 decisions, each on the record under their name — C\d+ in Downtown: saw the sign-up sheet$/.test(mem.profile) && mem.profile.indexOf('in office') < 120);
   ok('opinion: a resident carries none', res && !/in office this cycle/.test(res.profile));
   fsx4.rmSync(r8, { recursive: true, force: true });
 }

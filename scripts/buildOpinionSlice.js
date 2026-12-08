@@ -80,16 +80,19 @@ function build(cycle, { root, beats, profiles }) {
   }
 
   const offices = (beats.Civic_Office_Ledger || []).filter(r => String(r.Holder || '').trim());
-  const officeOf = new Map(offices.map(r => [String(r.Holder).trim().toLowerCase(), r]));
+  // agy 6c F3: the civic run's model writes the speaker free-form ("Dr. Vanessa Tran-Muñoz" at C115; a curly or straight
+  // apostrophe) — one key for both sides: lower case, straight apostrophe, no leading honorific.
+  const nameKey = n => String(n || '').trim().toLowerCase().replace(/[\u2018\u2019]/g, "'").replace(/^(?:dr|rev|hon|mr|mrs|ms|mx)\.?\s+/, '').replace(/\s+/g, ' ');
+  const officeOf = new Map(offices.map(r => [nameKey(r.Holder), r]));
   // pipeline.131 Cut 6 (N9): the mayor speaks twice a cycle — the opening agenda before the hearings, the gavel after
   // (scripts/assembleDecisions.js: the gavel is the only political stamp). Each decision says which.
   const STAGE = { mayor_open: ', on the opening agenda before the hearings,', mayor_gavel: ', at the gavel after the hearings,' };
   const decidedBy = new Map();   // speaker (lowercase) → the matters they decided, for the official's own line below
   for (const { file, speaker, s } of cycleStatements(root, cycle).filter(x => String(x.s.decision || '').trim())) {
-    const o = officeOf.get(speaker.toLowerCase());
+    const o = officeOf.get(nameKey(speaker));
     const on = nameOf.get(String(s.initiative || '').trim()) || String(s.topic || '').trim();
     const stage = STAGE[String(file).replace(/_c\d+\.json$/, '')] || '';
-    const k = speaker.toLowerCase();
+    const k = nameKey(speaker);
     if (!decidedBy.has(k)) decidedBy.set(k, []);
     decidedBy.get(k).push(on);
     // pipeline.131 Cut 6: the decision whole (C119: 23 of 76 ran past the old 200 cut, max 342) and what the statement asked
@@ -102,6 +105,14 @@ function build(cycle, { root, beats, profiles }) {
       src: 'output/civic-voice/' + file + ' ' + (s.statementId || '') });
   }
 
+  // pipeline.131 Cut 6 (N9): an office holder on the list carries how many decisions they took this cycle (the decisions
+  // themselves are facts above, under their name). It sits before their life line: W1 / W3 clip the profile at 300 chars
+  // (agy 6c F2 — the matters named inline cut two of C119's three holders mid-matter).
+  const holderOf = new Map(offices.filter(r => /^POP-\d+$/i.test(String(r.PopId || '').trim())).map(r => [String(r.PopId).trim().toUpperCase(), nameKey(r.Holder)]));
+  const officeLine = id => {
+    const n = (decidedBy.get(holderOf.get(id)) || []).length;
+    return n ? ' — in office this cycle: ' + n + (n === 1 ? ' decision' : ' decisions') + ', each on the record under their name' : '';
+  };
   // Citizens whose own line this cycle was about the city's civic life — one line each, in POPID order.
   const people = [];
   const seen = new Set();
@@ -112,17 +123,7 @@ function build(cycle, { root, beats, profiles }) {
     if (!/^POP-\d+$/.test(id) || seen.has(id) || id === SEAT.popid || K.isMediaStaff(profiles, id) || people.length >= PEOPLE_CAP) continue;
     seen.add(id);
     const p = K.personFromProfile(profiles, id, 'C' + cycle + (r.Neighborhood ? ' in ' + r.Neighborhood : '') + ': ' + String(r.EventText).trim());
-    if (p) { p.profile = p.profile + ' — ' + p.why; people.push(p); }
-  }
-  // pipeline.131 Cut 6 (N9): an office holder on the list carries their own decisions this cycle beside their life line —
-  // their week in office is what they decided (the decisions themselves are facts above, by name).
-  const holderOf = new Map(offices.filter(r => /^POP-\d+$/i.test(String(r.PopId || '').trim())).map(r => [String(r.PopId).trim().toUpperCase(), String(r.Holder).trim().toLowerCase()]));
-  for (const p of people) {
-    const mats = [...new Set((decidedBy.get(holderOf.get(p.popid)) || []).filter(Boolean))];
-    const n = (decidedBy.get(holderOf.get(p.popid)) || []).length;
-    if (!n) continue;
-    p.profile = p.profile + ' — in office this cycle: ' + n + (n === 1 ? ' decision' : ' decisions') +
-      (mats.length ? ' (on ' + mats.slice(0, 3).join('; ') + (mats.length > 3 ? '; and ' + (mats.length - 3) + ' more' : '') + ')' : '');
+    if (p) { p.profile = p.profile + officeLine(id) + ' — ' + p.why; people.push(p); }
   }
   if (!facts.length && !people.length) return K.emptySlice(SEAT, cycle, 'nothing published or decided this cycle');
 

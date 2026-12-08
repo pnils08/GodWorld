@@ -303,5 +303,10 @@ assert.strictEqual(L.lifeRank('Relocation-Drive-Up-M'), 0);
   const t = hs.facts.filter(f => f.kind === 'household').map(f => f.text);
   assert.ok(t.includes('Test PairA and Test PairB set up a household together in Temescal, renting at $2,509 a month, on a household income of $168,700 a year (C' + cycle + ')'), t.join(' | '));
   assert.ok(t.some(x => /^Test Solo moved into a place of their own in Temescal, a home they own, on an income of \$93,600 a year/.test(x)), 'an owned home prints no rent, only the income: ' + t.join(' | '));
+  // agy 6c F1: a row formed this Cycle can predate the owner-draw change — the members' current ledger incomes win
+  const prof2 = new Map([...profiles].map(([k, v]) => [k, k === 'POP-90010' ? { ...v, Income: '100000' } : k === 'POP-90011' ? { ...v, Income: '68000' } : v]));
+  const r4 = fs.mkdtempSync(path.join(os.tmpdir(), 'lives-slice4-'));
+  const hs2 = L.buildLivesSlice(cycle, { root: r4, profiles: prof2, beats: { ...empty, Household_Ledger: [hhRow('couple', ['POP-90010', 'POP-90011'], 'rented', '2509', '168700')].map(r => ({ ...r, HouseholdIncome: '160000' })) } });
+  assert.ok(hs2.facts.some(f => f.kind === 'household' && /on a household income of \$168,000 a year/.test(f.text)), hs2.facts.map(f => f.text).join(' | '));
 }
 console.log('buildLivesSlice.test.js OK');

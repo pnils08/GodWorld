@@ -104,6 +104,16 @@ function slotWord(slot) {
   return (SLOT_WORD[base] || 'the ' + base + ' page') + tail;
 }
 
+// pipeline.131 Cut 6 (agy 6c F1): the engine's HouseholdIncome is the sum of its members' Income, refreshed each Cycle —
+// but a row formed this Cycle is written before Phase5-GenerationalWealth moves an owner's draw (C119: HH-0119-F003
+// $27,536,280 vs the ledger's $27,628,950; HH-0119-F006 $96,000 vs $95,896, the line the owner's own log names). The
+// members' current ledger incomes, summed, when every member has one; else the row.
+function householdIncome(h, members, profiles) {
+  const incs = members.map(m => K.num((profiles.get(m) || {}).Income));
+  if (members.length && incs.every(n => n != null)) return incs.reduce((a, n) => a + n, 0);
+  return K.num(h.HouseholdIncome);
+}
+
 function coveredPath(root) { return path.join(root, 'output', 'cron-compare', 'lives_covered.json'); }
 function readCovered(root) { return K.loadJson(coveredPath(root)) || {}; }
 function writeCovered(root, covered, cycle) {
@@ -312,7 +322,7 @@ function build(cycle, { root, beats, profiles }) {
     for (const m of free) seenPop.add(m);
     households.push({ id, pop, members, free, named: members.map(m => nameOf(m)).filter(Boolean), unnamed: members.filter(m => !nameOf(m)).length,
       housing: String(h.HousingType || '').trim().toLowerCase(), hood: String(h.Neighborhood || '').trim() || null,
-      rent: K.num(h.MonthlyRent), income: K.num(h.HouseholdIncome) });   // pipeline.131 Cut 6 (N8): the ledger's own money on the move
+      rent: K.num(h.MonthlyRent), income: householdIncome(h, members, profiles) });   // pipeline.131 Cut 6 (N8): the ledger's own money on the move
     if (households.length >= PER_DAY.households) break;
   }
 

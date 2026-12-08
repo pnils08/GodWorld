@@ -725,5 +725,46 @@ try {
   fsx2.rmSync(r6, { recursive: true, force: true });
 }
 
+// pipeline.131 Cut 6 owed pins, second batch: trends (watched parse, net movement) and the weather lookbehind —
+// both builders read the world summary, so each gets its own temp root with an empty one.
+{
+  const fsx3 = require('fs');
+  const r7 = fsx3.mkdtempSync(path.join(os.tmpdir(), 'godworld-cut6-pins2-'));
+  const p7 = path.join(r7, 'output', 'beats', 'prev');
+  fsx3.mkdirSync(p7, { recursive: true });
+  fsx3.writeFileSync(path.join(r7, 'output', 'world_summary_c' + CYCLE + '.md'), '# World Summary\n');
+  const prof8 = new Map(['POP-92001', 'POP-92002', 'POP-92003'].map((id, i) => [id, { POPID: id, Name: 'Pin Viewer ' + (i + 1), RoleType: 'Clerk', Neighborhood: 'Downtown', Status: 'Active' }]));
+  const lh = (pop, tag, text) => ({ POPID: pop, Cycle: String(CYCLE), EventTag: 'X|source:prevEvening|' + tag, EventText: text, Neighborhood: 'Downtown' });
+  // trends: who watched what — distinct citizens per title; a line with no POPID is not counted
+  const demo = (hood, a, s, e) => ({ Neighborhood: hood, Adults: String(a), Students: String(s), Seniors: String(e) });
+  writeJsonl(path.join(p7, 'Neighborhood_Demographics.jsonl'), [demo('Pin Heights', 100, 10, 15), demo('Pin Flats', 50, 20, 5)]);
+  fsx3.writeFileSync(path.join(p7, 'meta.json'), JSON.stringify({ cycle: CYCLE - 1 }));
+  const tb = trends.SEAT.build(CYCLE, { root: r7, profiles: prof8, beats: {
+    Cultural_Ledger: [],
+    Neighborhood_Demographics: [demo('Pin Heights', 100, 10, 20), demo('Pin Flats', 53, 17, 5)],
+    LifeHistory_Log: [
+      lh('POP-92001', 'evening:watched', 'stayed in and watched Pin Show last night'),
+      lh('POP-92001', 'evening:watched', 'watched Pin Show last night again'),
+      lh('POP-92002', 'evening:watched', 'watched Pin Show last night'),
+      lh('POP-92003', 'evening:watchedSports', 'had Pin Game on last night'),
+      lh('', 'evening:watched', 'watched Pin Show last night')] } });
+  const wf = (tb.facts.find(f => /^Who watched what/.test(f.text)) || {}).text || '';
+  ok('trends: watched parse counts distinct citizens per title, both phrasings', wf === 'Who watched what, the night before C' + CYCLE + ': Pin Show 2, Pin Game 1 (citizens\' own evening lines)');
+  ok('trends: one watcher per title on her list', tb.citizens.some(c => c.popid === 'POP-92001') && tb.citizens.some(c => c.popid === 'POP-92003') && !tb.citizens.some(c => c.popid === 'POP-92002'));
+  const mv = (tb.facts.find(f => /^Movement vs C/.test(f.text)) || {}).text || '';
+  ok('trends: seniors count in movement', mv === 'Movement vs C' + (CYCLE - 1) + ': Pin Heights +5 people');
+  ok('trends: offsetting shifts (net 0) are not a mover', !/Pin Flats/.test(mv));
+  // environment: "like weather" is a simile, not weather; "the evening cool" and "looked cold" are weather
+  const eb = environment.SEAT.build(CYCLE, { root: r7, profiles: prof8, beats: {
+    Cycle_Weather: [{ CycleID: String(CYCLE), Type: 'clear', Temp: '64' }],
+    LifeHistory_Log: [
+      lh('POP-92001', 'x', 'took a walk in the evening cool along the lake'),
+      lh('POP-92002', 'x', 'felt the mood shift like weather at the office'),
+      lh('POP-92003', 'x', 'the street looked cold under the lamps')] } });
+  ok('environment: "the evening cool" and "looked cold" are weather lines', eb.citizens.some(c => c.popid === 'POP-92001') && eb.citizens.some(c => c.popid === 'POP-92003'));
+  ok('environment: a "like weather" simile is not', !eb.citizens.some(c => c.popid === 'POP-92002'));
+  fsx3.rmSync(r7, { recursive: true, force: true });
+}
+
 if (failures) { console.error('\nbeatSlices tests: ' + failures + ' FAILURE(S)'); process.exit(1); }
 console.log('\nbeatSlices tests: PASS');

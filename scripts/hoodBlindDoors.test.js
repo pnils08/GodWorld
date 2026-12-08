@@ -247,8 +247,9 @@ console.log('T7 engine.293: the promotion door prices by the job');
   const LH = ['POPID', 'First', 'Middle', 'Last', 'OriginGame', 'UNI (y/n)', 'MED (y/n)', 'CIV (y/n)', 'ClockMode', 'Tier', 'RoleType', 'Status', 'BirthYear', 'Neighborhood', 'LifeHistory', 'CreatedAt', 'LastUpdated', 'Income', 'YearsInCareer', 'CareerStage', 'EducationLevel', 'DebtLevel', 'NetWorth', 'MaritalStatus', 'Gender'];
   const col = n => LH.indexOf(n);
   const GH = ['First', 'Last', 'Age', 'Neighborhood', 'Occupation', 'EmergenceCount', 'Status', 'Sex', 'BirthYear', 'EmergedCycle'];
-  const PEOPLE = [['Lina', 'Cook', 34, 'Line cook'], ['Bea', 'Rista', 29, 'Barista'], ['Tad', 'Driver', 45, 'Taxi driver'], ['Quin', 'Tester', 31, 'QA tester'],
-    ['Yuri', 'Mentor', 27, 'Youth mentor'], ['Kit', 'Young', 15, 'Barista']];
+  // QA tester / Youth mentor were the unplaced titles here until engine.323 T5 (01aec9dd7) gave them catalog rows; Lamplighter / Astrologer stand in as titles no catalog row or field places.
+  const PEOPLE = [['Lina', 'Cook', 34, 'Line cook'], ['Bea', 'Rista', 29, 'Barista'], ['Tad', 'Driver', 45, 'Taxi driver'], ['Quin', 'Tester', 31, 'Lamplighter'],
+    ['Yuri', 'Mentor', 27, 'Astrologer'], ['Kit', 'Young', 15, 'Barista']];
   const run = () => {
     const rows = []; let n = 1;
     HOODS.forEach(h => { for (let i = 0; i < 20; i++) { const r = LH.map(() => ''); r[0] = 'POP-' + String(n++).padStart(5, '0'); r[1] = 'A'; r[3] = 'B'; r[col('Neighborhood')] = h; r[col('Status')] = 'Active'; rows.push(r); } });
@@ -278,9 +279,9 @@ console.log('T7 engine.293: the promotion door prices by the job');
       assert.strictEqual(b[k].income, want, k);
     }
   });
-  t('a title no field places keeps today\'s value and is named in the log (QA tester, Youth mentor)', () => {
+  t('a title no field places keeps today\'s value and is named in the log (Lamplighter, Astrologer)', () => {
     assert.strictEqual(b.Tester.income, 60000); assert.strictEqual(b.Mentor.income, 60000);
-    assert.ok(logs.some(l => /"QA tester"/.test(l)) && logs.some(l => /"Youth mentor"/.test(l)), JSON.stringify(logs));
+    assert.ok(logs.some(l => /"Lamplighter"/.test(l)) && logs.some(l => /"Astrologer"/.test(l)), JSON.stringify(logs));
     assert.strictEqual(logs.length, 2, JSON.stringify(logs));
   });
   t('a minor still arrives a student at 0', () => { assert.strictEqual(b.Young.income, 0); assert.strictEqual(b.Young.role, 'student'); });

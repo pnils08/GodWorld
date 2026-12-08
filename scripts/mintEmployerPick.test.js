@@ -131,8 +131,9 @@ check('6.2 a retiree holds no employer', blank(pick('Retired', 'Temescal')) && b
 check('6.3 engine.319: a GAME-clock title that names no Oakland team is UNTRACKED, never a field draw', pick('Plumber', 'Temescal', 'GAME').sentinel === 'UNTRACKED' && !pick('Plumber', 'Temescal', 'GAME').bizId && pick('Athlete', 'Jack London', 'GAME').sentinel === 'UNTRACKED');
 check('6.4 a blank role holds no employer', blank(pick('', 'Temescal')));
 check('6.4b a Vice President is not a resident — the roster rule skipped every title ending in "President" as jobless', !blank(pick('Vice President', 'Downtown')) && !blank(pick('Bank President', 'Downtown')) && blank(pick('Longtime resident', 'Downtown')), JSON.stringify(pick('Vice President', 'Downtown')));
-const odd = pick('QA tester', 'Temescal');
-check('6.5 a role with no field and no named organisation is UNTRACKED, never the service catch-all', E.mintNamedEmployer_('QA tester') === '' && E.roleFieldOf_('QA tester') === null && odd.sentinel === 'UNTRACKED' && !odd.bizId, JSON.stringify(odd));
+// 'QA tester' was the no-field title here until engine.323 T5 (01aec9dd7) gave it a catalog row (IT support); 'Lamplighter' stands in as a title no catalog row places.
+const odd = pick('Lamplighter', 'Temescal');
+check('6.5 a role with no field and no named organisation is UNTRACKED, never the service catch-all', E.mintNamedEmployer_('Lamplighter') === '' && E.roleFieldOf_('Lamplighter') === null && odd.sentinel === 'UNTRACKED' && !odd.bizId, JSON.stringify(odd));
 const dead = pick('Plumber', 'Temescal', 'ENGINE', 's', null);
 check('6.6 an unreadable Business_Ledger leaves a fielded role seeking (the caller writes the line)', dead.seeking === true && !dead.bizId && !dead.sentinel, JSON.stringify(dead));
 check('6.7 Trades reads as its field through the alias', E.roleFieldOf_('Plumber') !== null && E.skillTagField_(E.roleFieldOf_('Plumber')) === 'Construction & Baylight', String(E.roleFieldOf_('Plumber')));

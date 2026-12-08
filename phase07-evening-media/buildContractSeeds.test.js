@@ -92,7 +92,8 @@ var LH_HEADER = ['Timestamp', 'POPID', 'Name', 'EventTag', 'EventText', 'Neighbo
   var s = ctx.summary.contractSeeds[0];
   assert('2a hood draw fills citizens when engine named none', s.citizens.indexOf('POP-00100 Amina Pilgrim') >= 0 && s.citizens.indexOf('POP-00101 Tunde Silk') >= 0);
   assert('2b drawn citizens carry their own event lines', s.citizenEvents.indexOf('stoop sale') >= 0 && s.citizenEvents.indexOf('kid to school') >= 0);
-  assert('2c texture below thresholds', s.seedClass === 'texture');
+  // engine.340 (c0ddaa0cd): the 'initiative' kind is rule 'birth' — a vote lands once, so any non-carryover ripple is major whatever its magnitude. Was 'texture below thresholds' under the pre-340 0.05 bar.
+  assert('2c an initiative vote is major at birth, whatever its magnitude', s.seedClass === 'major');
   assert('2d domain civic', s.domain === 'CIVIC');
 })();
 
@@ -154,7 +155,8 @@ var LH_HEADER = ['Timestamp', 'POPID', 'Name', 'EventTag', 'EventText', 'Neighbo
   b.buildContractSeeds_(ctx);
   var seeds = ctx.summary.contractSeeds;
   assert('3a merged to one seed', seeds.length === 1);
-  assert('3b cluster promoted major', seeds[0].seedClass === 'major');
+  // engine.340 (c0ddaa0cd): the cluster-count arm is gone — economic-event is one unit (1.2 here) against its own bar of 10, so three effects no longer promote on count.
+  assert('3b cluster size is no bar: three small economic effects stay texture', seeds[0].seedClass === 'texture');
   assert('3c what counts related effects', seeds[0].what.indexOf('3 related effects') >= 0);
   assert('3d why concatenates causes', seeds[0].why.indexOf('Vendor surge') >= 0 && seeds[0].why.indexOf('Hotel bookings up') >= 0);
 })();
@@ -460,7 +462,7 @@ var LH_HEADER = ['Timestamp', 'POPID', 'Name', 'EventTag', 'EventText', 'Neighbo
   var moves = [];
   for (var i = 0; i < 15; i++) moves.push(rp(110, 'migration', 'CITIZEN_RELOCATED', 'West Oakland', 5, { causeId: 'POP-' + i, targetScope: 'citizen' }));
   var mv = one(moves)[0];
-  assert('13c a level seen 15 times is a count', mv.what === 'CITIZEN_RELOCATED ×15 (15 related effects this cycle)' && mv.magnitude === 5 && mv.seedClass === 'major');
+  assert('13c a level seen 15 times is a count', mv.what === 'CITIZEN_RELOCATED ×15 (15 related effects this cycle)' && mv.magnitude === 5 && mv.seedClass === 'texture');   // engine.340 (c0ddaa0cd): migration's bar is 7 (hook severity); a tag of 5 seen 15 times is a count, not a promotion
 
   // C114 edition-coverage: a traffic delta and a mood delta reached the 0.05 bar only together
   var ec = one([rp(114, 'edition-coverage', 'traffic/retail/nightlife', '', 0.03), rp(114, 'edition-coverage', 'sentiment', '', 0.02)])[0];

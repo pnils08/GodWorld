@@ -21,9 +21,10 @@ const cap = (d) => d.charAt(0).toUpperCase() + d.slice(1);
 // 1. the list's own rules
 const v = P.validate();
 ok(v.valid, 'validate: ' + v.errors.join('; '));
-ok(P.SIGNS.length === 101, 'row count ' + P.SIGNS.length);
+// The list grew past 101 when engine.290 (b9cb216a1) added the 8 BART crew rows (109); the case cares that no row was lost, not the catalog size.
+ok(P.SIGNS.length >= 101, 'row count ' + P.SIGNS.length);
 const c = P.counts();
-ok(c.up + c.down + c.plain === 101 && c.down >= 10, 'counts ' + JSON.stringify(c));
+ok(c.up + c.down + c.plain === P.SIGNS.length && c.down >= 10, 'counts ' + JSON.stringify(c));
 
 // 2. tagsFor: appended once, the source stays first, a foreign dial tag is a conflict, a plain row is left alone
 let t = P.tagsFor('source:occupation,auth:library-s325', 'composure:down');
@@ -53,17 +54,17 @@ ok(pl.todo[0].row === 2 && pl.tagsCol === 6, 'sheet row and Tags column');
 const tagged = tab.map(function (r, i) { const o = r.slice(); const td = pl.todo.filter(function (x) { return x.row === i + 1; })[0]; if (td) o[6] = td.to; return o; });
 pl = P.plan(tagged);
 ok(pl.todo.length === 0 && pl.tagged === c.up + c.down, 'after the write nothing is left to tag');
-ok(P.plan([HDR, ['line', 'work.x', '', P.SIGNS[0][1], '1', '', 'source:occupation', '', 'yes']]).notOnTab.length === 100 + P.MEDIA_SIGNS.length, 'a listed row missing from the tab is reported');
+ok(P.plan([HDR, ['line', 'work.x', '', P.SIGNS[0][1], '1', '', 'source:occupation', '', 'yes']]).notOnTab.length === P.SIGNS.length - 1 + P.MEDIA_SIGNS.length, 'a listed row missing from the tab is reported');
 
 // 4. the tab loader takes every tagged row
 global.Logger = { log() {} };
 eval(R('phase02-world-state/loadEventContentLedger.js'));
 const ctx = { summary: {}, ss: { getSheetByName(name) {
-  return name === 'Event_Content_Ledger' ? { getDataRange: () => ({ getValues: () => tagged.slice(0, 102) }) } : null;
+  return name === 'Event_Content_Ledger' ? { getDataRange: () => ({ getValues: () => tagged.slice(0, P.SIGNS.length + 1) }) } : null;
 } } };
 loadEventContentLedger_(ctx);
 const CL = ctx.summary.contentLedger;
-ok(CL && CL.skipped === 0 && CL.lineCount === 101, 'loader: skipped ' + (CL && CL.skipped) + ', lines ' + (CL && CL.lineCount));
+ok(CL && CL.skipped === 0 && CL.lineCount === P.SIGNS.length, 'loader: skipped ' + (CL && CL.skipped) + ', lines ' + (CL && CL.lineCount));
 
 // 5. the generator's own sign rule writes each row Work-<Dial>-<Up|Down>-S, one step; an untagged row writes nothing
 const gce = R('phase05-citizens/generateCitizensEvents.js');

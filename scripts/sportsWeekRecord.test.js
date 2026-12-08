@@ -203,7 +203,8 @@ function settleWeek(weekRecord, streak) {
   const ctx = { ledger: { headers: ledgerHeaders, rows: [['POP-TEST-1', 'Active', 2000, 52000, 1000, 0, '']], dirty: false },
     ss: { getSheetByName: name => name === 'Casino_Ledger' ? { getDataRange: () => ({ getValues: () => values }) } : null },
     summary: { sportsFeedEntries: read([row({ WeekRecord: weekRecord, Streak: streak })]) },
-    cells: [], rng: () => 0.99 };
+    cells: [], rng: () => 0.99,
+    config: { undockedGamePointsFrom: 0 } };   // pipeline.125 (c9a476ad5): the settle throws by name on a missing key; 0 = game-points board off
   const result = box.processCasinoLedger_(ctx, 404);
   const written = name => ctx.cells.find(c => c.tab === 'Casino_Ledger' && c.r === 2 && c.c === headers.indexOf(name) + 1)?.value;
   return { ctx, result, written };

@@ -79,7 +79,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 
 | # | Item | State | Terminal | Pointer |
 |---|------|-------|----------|---------|
-| infrastructure.20 | Shared sheet append at column A: fix 'Tab'!A:A built, proven, agy folded (i20-aa). Live after rb's Cut 2 first live run reads clean | in-progress | engine-sheet | [[../plans/2026-12-06-sheet-append-lands-at-column-a]] |
+| infrastructure.20 | Shared sheet append at column A: 'Tab'!A:A merged to main 12-08 08:15. Left: rescan after the 12:00 crons append (shifted 0), then close | in-progress | engine-sheet | [[../plans/2026-12-06-sheet-append-lands-at-column-a]] |
 | civic.51 | Organic: floor switch ON 12-07; city hall crons stay off (builder on restoring them: "Who cares"), so nothing votes until they run | in-progress | engine-sheet | [[../plans/2026-11-27-initiatives-propose-vote-pass-fail]] |
 | pipeline.100 | Mags memory: talk and reflections done; store is her brain (11-09). Left: Pulse narrator as herself (Task 3), Rule 3 read first | in-progress | engine-sheet | [[../plans/2026-11-03-mags-memory-one-home]] |
 | pipeline.110 | Role citizens wake as themselves. T11: door-knock suites green 12-08; C119 directive committed. Next: D5 trial 2 + no-write door-knock, his spend unlock + word | in-progress | engine-sheet | [[../plans/2026-11-10-role-citizens-wake-as-themselves]] |
@@ -90,7 +90,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | civic.52 | City hall runs before the fire (builder 12-07): built, agy folded, flips at C120. Reads: Sun 12-13 no c120 after fire; 12-20 c120 before C121; then the count | in-progress | engine-sheet | [[../plans/2026-12-07-city-hall-before-the-fire]] |
 | pipeline.129 | UNDOCKED two-a-night fixes (builder 12-05): Task 7 merged 12-08. Read nightly: Tue 12-08 Task 7 live, Wed 12-09 first returning pilot; thru Sat 12-12 | in-progress | engine-sheet | [[../plans/2026-12-05-undocked-two-a-night-fixes]] |
 | pipeline.127 | Nia covers UNDOCKED whole: Acceptance 1 + 2 met (Mon 12-07 piece read 12-08). Open: Task 4, the volume call — builder's | in-progress | engine-sheet | [[../plans/2026-12-04-nia-covers-undocked-whole]] |
-| engine.369 | Retirement is a whole life change: plan drafted 12-08, 7 cuts, defects first. Next: agy review, Cut 1 on the sandbox; 7 builder asks in the plan | in-progress | engine-sheet | [[../plans/2026-12-08-retirement-is-a-whole-life-change]] |
+| engine.369 | Retirement is a whole life change: Cut 1 LIVE @240 12-08 (read C120 Sun 2026-12-13: commute line = prediction). Cut 2 waits on builder asks 3, 4, 8 | in-progress | engine-sheet | [[../plans/2026-12-08-retirement-is-a-whole-life-change]] |
 | pipeline.131 | Reporters get what the sheets hold: Cuts 1-4 merged (Cut 2 12-08). Read Tue 2026-12-08 06:15 + 18:15 (cards, wider writer list). Next Cut 5 | in-progress | research-build | [[../plans/2026-12-06-reporters-get-what-the-sheets-hold]] |
 
 ## 4. Queue — ruled, not started (ready)

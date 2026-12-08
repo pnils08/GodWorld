@@ -490,7 +490,7 @@ function ensureBondEngineData_(ctx) {
 
             for (var lr = 0; lr < ledgerRows.length; lr++) {
               var lrow = ledgerRows[lr];
-              var status = lStatus >= 0 ? String(lrow[lStatus] || '').toLowerCase() : 'active';
+              var status = lStatus >= 0 ? String(lrow[lStatus] || '').trim().toLowerCase() : 'active';
               // engine.369 Cut 3 (builder 2026-12-06: bonds "Yes, like any adult"): a Retired citizen is in the lookup.
               if (status === 'deceased' || status === 'inactive' ||
                   status === 'traded' || status === 'pending') continue; // engine.64c: traded/pending form no bonds
@@ -2433,7 +2433,7 @@ function processRomanceAndMarriage_(ctx) {
   var cycle = ctx.summary.cycleId || ctx.config.cycleCount || 0;
   var simYear = simYearOf_(ctx, cycle);
   var ageMin = (typeof AGE_RANGES !== 'undefined' && AGE_RANGES.WEDDING) ? AGE_RANGES.WEDDING.min : 20;
-  var ageMax = (typeof AGE_RANGES !== 'undefined' && AGE_RANGES.WEDDING) ? AGE_RANGES.WEDDING.max : 65;
+  var ageMax = (typeof AGE_RANGES !== 'undefined' && AGE_RANGES.WEDDING) ? AGE_RANGES.WEDDING.max : 68;
   var people = buildBondLedgerIndex_(ctx);
   if (!people) return;
   var bonds = ctx.summary.relationshipBonds || [];
@@ -2801,7 +2801,9 @@ function processGCCourtship_(ctx) {
       setC(flagCols[fcI], 'no');
     }
     var dSeed = spFirst + '|' + last + '|' + spId;
-    var dRetired = gAgeM >= 65;
+    // engine.369 Cut 3 (agy F1): with the window at 68 a spouse of 65–68 is reachable; Active with a 'retired' stage is
+    // the split state engine.377 removed, so the mint is a working row. OPEN with the builder: working, or minted Retired.
+    var dRetired = false;
     var dYears = deriveYearsInCareer_(dSeed, gAgeM, dRetired ? 'retired' : '');
     if (dYears > Math.max(0, gAgeM - 18)) dYears = Math.max(0, gAgeM - 18);
     setC('YearsInCareer', dYears);
@@ -2914,7 +2916,7 @@ function processGCMarriageLottery_(ctx) {
   var cycle = ctx.summary.cycleId || ctx.config.cycleCount || 0;
   var simYear = simYearOf_(ctx, cycle);
   var ageMin = (typeof AGE_RANGES !== 'undefined' && AGE_RANGES.WEDDING) ? AGE_RANGES.WEDDING.min : 20;
-  var ageMax = (typeof AGE_RANGES !== 'undefined' && AGE_RANGES.WEDDING) ? AGE_RANGES.WEDDING.max : 65;
+  var ageMax = (typeof AGE_RANGES !== 'undefined' && AGE_RANGES.WEDDING) ? AGE_RANGES.WEDDING.max : 68;
   var people = buildBondLedgerIndex_(ctx);
   if (!people) return;
   var bonds = ctx.summary.relationshipBonds || [];
@@ -3012,7 +3014,7 @@ function processGCMarriageLottery_(ctx) {
     // (per-fire truing drift). Same utilities/citizenDerivation.js algorithms
     // the intake promotion path uses; seed convention First|Last|POPID.
     var dSeed = pick.first + '|' + last + '|' + spId;
-    var dRetired = pick.age >= 65;
+    var dRetired = false; // engine.369 Cut 3: as in processGCCourtship_ (open with the builder)
     var dYears = deriveYearsInCareer_(dSeed, pick.age, dRetired ? 'retired' : '');
     if (dYears > Math.max(0, pick.age - 18)) dYears = Math.max(0, pick.age - 18);
     setC('YearsInCareer', dYears);

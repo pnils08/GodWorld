@@ -47,4 +47,15 @@ const check = (n, ok, d) => { if (ok) { pass++; console.log('ok ' + n); } else {
   check('an Active citizen is admitted as before', a.status === 'critical' && a.ev && a.ev.from === 'Active', a);
   check('a detained citizen is still not admitted', d.status === 'detained' && !d.ev, d);
 }
+// ── the life state of a retiree in care (agy F2) ──
+{
+  const sb = {}; vm.createContext(sb);
+  vm.runInContext(fs.readFileSync(path.join(ROOT, 'phase05-citizens/citizenContextBuilder.js'), 'utf8'), sb);
+  const ls = (status, role, stage) => sb.deriveLifeState_({ birthYear: 1970, simYear: 2042, status, occupation: role, roleType: role, careerStage: stage }).working;
+  check('a recovering retiree titled "Former …" reads retired by the stage', ls('recovering', 'Former Port Supervisor', 'retired') === 'retired', ls('recovering', 'Former Port Supervisor', 'retired'));
+  check('a recovering worker still reads working', ls('recovering', 'Port Supervisor', 'senior') === 'working', ls('recovering', 'Port Supervisor', 'senior'));
+  check('an Active row with a stale retired stage still reads working', ls('Active', 'Port Supervisor', 'retired') === 'working', ls('Active', 'Port Supervisor', 'retired'));
+  const src = fs.readFileSync(path.join(ROOT, 'phase05-citizens/bondEngine.js'), 'utf8');
+  check('no wedding-window fallback still says 65', !/WEDDING\.max : 65/.test(src) && (src.match(/WEDDING\.max : 68/g) || []).length === 2);
+}
 console.log('\n' + pass + '/' + (pass + fail) + ' passed'); process.exit(fail ? 1 : 0);

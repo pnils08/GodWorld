@@ -359,6 +359,11 @@ global.deriveDebtLevel_ = () => 0; global.deriveNetWorth_ = () => 1000; global.e
   B.processGCCourtship_(at58.ctx);
   const at59 = gcWorld({ ageA: 69, bond: 'Rui Moss', gcs: [['Rui', 'Moss', 50, '', 'Laurel', 'Baker', 'Courting', 'male']] });
   B.processGCCourtship_(at59.ctx);
+  // engine.369 Cut 3 (agy F1): a GC partner of 66 is reachable at the 68 window — never Active with a 'retired' stage
+  const gc66 = gcWorld({ ageA: 60, bond: 'Rui Moss', gcs: [['Rui', 'Moss', 66, '', 'Laurel', 'Baker', 'Courting', 'male']] });
+  B.processGCCourtship_(gc66.ctx);
+  assert('G2 a GC spouse of 66 is minted Active and not stage retired', gc66.rows.length === 2 && gc66.rows[1][gc66.LH.indexOf('Status')] === 'Active' &&
+    String(gc66.rows[1][gc66.LH.indexOf('CareerStage')]) !== 'retired', JSON.stringify(gc66.rows[1] && [gc66.rows[1][gc66.LH.indexOf('Status')], gc66.rows[1][gc66.LH.indexOf('CareerStage')]]));
   const gc59 = gcWorld({ ageA: 50, bond: 'Rui Moss', gcs: [['Rui', 'Moss', 69, '', 'Laurel', 'Baker', 'Courting', 'male']] });
   B.processGCCourtship_(gc59.ctx);
   assert('G2 the GC wedding window: 68 marries, 69 waits (either side)', at58.rows.length === 2 && at59.rows.length === 1 && gc59.rows.length === 1);

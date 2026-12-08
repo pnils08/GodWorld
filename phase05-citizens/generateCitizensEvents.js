@@ -3026,6 +3026,7 @@ function generateCitizensEvents_(ctx) {
     return deriveLifeState_({
       birthYear: iBirthYear >= 0 ? Number(lr[iBirthYear]) || 0 : 0, simYear: simYear, status: iStatus >= 0 ? lr[iStatus] : "",
       occupation: iOccupation >= 0 ? String(lr[iOccupation] || "").trim() : "",
+      careerStage: (iStageRet369 >= 0 ? lr[iStageRet369] : ""), // engine.369 Cut 3
       roleType: (iTierRole >= 0 ? String(lr[iTierRole] || "") : ""),
       maritalStatus: (iMarital >= 0 ? String(lr[iMarital] || "") : ""),
       numChildren: (iNumChildren >= 0 ? lr[iNumChildren] : 0),
@@ -3492,6 +3493,7 @@ function generateCitizensEvents_(ctx) {
       simYear: simYear,
       status: status,
       occupation: occupation,
+      careerStage: (iStageRet369 >= 0 ? row[iStageRet369] : ""), // engine.369 Cut 3
       roleType: (iTierRole >= 0 ? String(row[iTierRole] || "") : ""),
       maritalStatus: (iMarital >= 0 ? String(row[iMarital] || "") : ""),
       numChildren: (iNumChildren >= 0 ? row[iNumChildren] : 0),

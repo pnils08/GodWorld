@@ -272,7 +272,8 @@ function pickCitizenTarget_(rng, ctx, vehicle) {
       var ls = deriveLifeState_({
         birthYear: iBY >= 0 ? rows[ei][iBY] : 0, simYear: simYearOf_(ctx),
         status: iStatus >= 0 ? rows[ei][iStatus] : '',
-        occupation: iRT >= 0 ? rows[ei][iRT] : '', roleType: iRT >= 0 ? rows[ei][iRT] : ''
+        occupation: iRT >= 0 ? rows[ei][iRT] : '', roleType: iRT >= 0 ? rows[ei][iRT] : '',
+        careerStage: header.indexOf('CareerStage') >= 0 ? rows[ei][header.indexOf('CareerStage')] : '' // engine.369 Cut 3
       });
       if (!ls || ls.working !== 'working') continue;
     }
@@ -301,7 +302,8 @@ function chaosCitizenTargetAt_(ctx, r) {
       simYear: simYearOf_(ctx), // engine.164
       status: iStatus >= 0 ? row[iStatus] : '',
       occupation: iRT8 >= 0 ? row[iRT8] : '',
-      roleType: iRT8 >= 0 ? row[iRT8] : ''
+      roleType: iRT8 >= 0 ? row[iRT8] : '',
+      careerStage: header.indexOf('CareerStage') >= 0 ? row[header.indexOf('CareerStage')] : '' // engine.369 Cut 3
     });
   }
   var tierRaw = iTier >= 0 ? row[iTier] : null;

@@ -19,14 +19,16 @@ const seasonFeel = require('./buildSeasonFeelSlice');
 const SEAT = {
   slug: 'noah-tan', name: 'Noah Tan', popid: 'POP-00157', desk: 'civic',
   kind: 'beat-weather', domain: 'environment', artifact: 'environment', builder: 'buildEnvironmentSlice.js',
-  version: 'ENVIRONMENT-SLICE-3', nameRe: /noah\s*tan/i,
+  version: 'ENVIRONMENT-SLICE-4', nameRe: /noah\s*tan/i,
   tabs: ['Cycle_Weather', 'LifeHistory_Log'],
   approach: '',
   roomIsYours: '',
   build
 };
 
-const WEATHER_WORDS = /\b(fog|foggy|rain|rained|raining|drizzle|wind|windy|breeze|breezy|heat|hot|humid|cold|chill|chilly|frost|smoke|smoky|haze|hazy|storm|sunset|sunrise|sunshine|sunny|overcast|cloud|clouds|tide|mist|misty|weather|air)\b/i;
+// pipeline.131 Cut 6: bare "cold", "hot" and "air" pulled a drink on the porch, a cup of hot tea and "anticipation hangs in the
+// air" (C119: 3 + 1 + 7 of 8 hits not weather). Those words now count only in a weather phrase; "seasonal change" counts (bare "seasonal" pulled 11 "enjoyed the seasonal atmosphere" holiday lines).
+const WEATHER_WORDS = /\b(fog|foggy|rain|rained|raining|drizzle|wind|windy|breeze|breezy|heat|humid|chill|chilly|frost|smoke|smoky|haze|hazy|storm|sunset|sunrise|sunshine|sunny|overcast|cloud|clouds|tide|mist|misty|weather|seasonal change|the cold|cold (?:snap|front|morning|night|wind|rain|air|spell)|air quality|in the (?:cold|heat))\b/i;
 const RECENT = 7;
 const PEOPLE_CAP = 25;
 
@@ -54,6 +56,16 @@ function build(cycle, { root, beats, profiles }) {
   };
   let md = '';
   try { md = fs.readFileSync(path.join(root, 'output', 'world_summary_c' + cycle + '.md'), 'utf8'); } catch (_) { md = ''; }
+  // pipeline.131 Cut 6 (agy F4 of the map): the summary's weather line carries what Cycle_Weather does not — wind,
+  // humidity, visibility — said as the record says them (no units it does not give).
+  {
+    const wl = (md.match(/\*\*Weather:\*\*\s*([^|\n]+)/) || [])[1] || '';
+    const bits = [];
+    const wind = wl.match(/\b([NSEW]{1,3} \d+(?:\.\d+)? mph)\b/); if (wind) bits.push('wind ' + wind[1]);
+    const hum = wl.match(/\bhumidity (\d+(?:\.\d+)?)/); if (hum) bits.push('humidity ' + hum[1]);
+    const vis = wl.match(/\bvisibility (\d+(?:\.\d+)?)/); if (vis) bits.push('visibility ' + vis[1]);
+    if (bits.length) facts.push({ text: 'Also on the weather line this cycle: ' + bits.join(', '), src: 'output/world_summary_c' + cycle + '.md **Weather:**' });
+  }
   if (md) {
     const lines = md.split('\n');
     const ci = lines.findIndex(l => l.startsWith('### chaos-event'));

@@ -1,0 +1,38 @@
+buildAnthonyRecord.js: empty
+buildArtsSlice.js            people  29 shown  29 Active-BIZ  16 carded  16 +2059 B
+buildCivicSlice.js           people  56 shown  30 Active-BIZ  12 carded  12 +1574 B
+buildEconomySlice.js         people  28 shown  25 Active-BIZ  17 carded  17 +2278 B
+buildEnvironmentSlice.js     people  25 shown  25 Active-BIZ  19 carded  19 +2473 B
+buildFaithSlice.js           people  29 shown  29 Active-BIZ  26 carded  26 +3506 B
+buildFoodSlice.js            people  40 shown  40 Active-BIZ  40 carded  40 +5004 B
+buildHalRecord.js: empty
+buildHealthSlice.js          people   6 shown   6 Active-BIZ   0 carded   0 +21 B
+buildInvestigationsSlice.js  people  32 shown  30 Active-BIZ  22 carded  22 +2899 B
+buildJaxRecordSlice.js       people  40 shown  40 Active-BIZ  28 carded  28 +3695 B
+buildLifestyleSlice.js       people  38 shown  30 Active-BIZ  15 carded  15 +1918 B
+buildLivesSlice.js           people   4 shown   4 Active-BIZ   3 carded   3 +2188 B  DIFF
+buildMarburySlice.js         people   1 shown   1 Active-BIZ   1 carded   1 +156 B
+buildNeighborhoodSlice.js    people  52 shown  30 Active-BIZ  10 carded  10 +1260 B
+buildOaksBeatSlice.js        people   6 shown   6 Active-BIZ   5 carded   5 +626 B
+buildOaksGroundSlice.js      people   6 shown   6 Active-BIZ   5 carded   5 +626 B
+buildOpinionSlice.js         people  25 shown  25 Active-BIZ  24 carded  24 +3162 B
+buildPSlayerRecord.js: empty
+buildSafetySlice.js          people  35 shown  27 Active-BIZ  24 carded  24 +3269 B
+buildSchoolsSlice.js         people  34 shown  30 Active-BIZ  19 carded  19 +2345 B
+buildTaliaRecord.js: empty
+buildTransitSlice.js         people  30 shown  23 Active-BIZ  21 carded  21 +2707 B
+buildTrendsSlice.js          people  45 shown  40 Active-BIZ  29 carded  29 +3791 B
+buildVoicesSlice.js          people 534 shown 534 Active-BIZ 323 carded   0 +64 B
+pool+packets trevor-shimizu   pool 30 carded 27 | W1 23 carded 21 | W2 fact yes | W3 subjects 1 -> 23 carded 21 (+13778 B) audit: staff 94 BEFORE flagged ["94"] / AFTER clean
+pool+packets carmen-delaine   pool 56 carded 33 | W1 30 carded 12 | W2 fact yes | W3 subjects 1 -> 30 carded 12 (+17425 B) audit: staff 2,399 BEFORE flagged ["399","98"] / AFTER clean
+office record    POP-00511 subjects 1 card true quotable true
+worker answer    POP-00001 card true
+pool+packets lila-mezran      pool 6 carded 0 | W1 6 carded 0 | W2 fact — | W3 subjects 0 -> 6 carded 0 (+2464 B)
+pool+packets celeste-tran     pool 45 carded 32 | W1 40 carded 29 | W2 fact yes | W3 subjects 1 -> 40 carded 29 (+28377 B) audit: staff 46 BEFORE flagged ["46","135","000"] / AFTER clean
+voices          W1 534 writerSubjects=quoted | W3 subjects 1
+pick activeBiz    POP-00001 works at Oakland Athletics (Sports Franchise, Baylight District) — 520 on staff; the employer's average pay $3,342,924 a year
+pick retiredBiz   POP-00114 (refused)
+pick selfEmployed POP-00002 (no card)
+
+FAILS 0
+

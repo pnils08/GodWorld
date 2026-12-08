@@ -1,0 +1,124 @@
+'use strict';
+// pipeline.131 Cut 2 offline proof. BEFORE = main's code, AFTER = the worktree's, same data root (live C119 dump).
+// Usage: node harness.js <beforeDir> <afterDir> <dataRoot> <cycle> <outDir>
+const fs = require('fs');
+const path = require('path');
+const [BEFORE, AFTER, ROOT, CYC, OUT] = process.argv.slice(2);
+const cycle = Number(CYC);
+fs.mkdirSync(OUT, { recursive: true });
+const BUILDERS = fs.readdirSync(path.join(AFTER, 'scripts')).filter(f => /^build\w+Slice\.js$/.test(f))
+  .filter(f => /\.wire\(/.test(fs.readFileSync(path.join(AFTER, 'scripts', f), 'utf8')));
+const load = (dir, m) => require(path.join(dir, 'scripts', m));
+const profiles = load(AFTER, 'beatSliceKit.js').loadProfiles(ROOT);
+const Kafter = load(AFTER, 'beatSliceKit.js');
+const idx = Kafter.loadBizIndex(ROOT);
+const fails = [];
+const check = (ok, msg) => { if (!ok) fails.push(msg); };
+function strip(o) {   // remove the Cut 2 additions so BEFORE and AFTER compare whole
+  return JSON.parse(JSON.stringify(o, (k, v) => (k === 'work' || k === 'kitVersion' || (k === 'workCard' && v === false)) ? undefined : v));
+}
+function quiet(fn) { const e = console.error; console.error = () => {}; try { return fn(); } finally { console.error = e; } }
+const rep = [];
+const slices = {};
+for (const f of BUILDERS) {
+  const mb = load(BEFORE, f), ma = load(AFTER, f);
+  if (!mb.SEAT || !ma.SEAT) { rep.push(f + ': no SEAT export, skipped'); continue; }
+  let sb, sa;
+  try { sb = quiet(() => load(BEFORE, 'beatSliceKit.js').wire(mb.SEAT).build(cycle, { root: ROOT })); }
+  catch (e) { rep.push(f + ': BEFORE threw ' + e.message.slice(0, 120)); continue; }
+  try { sa = quiet(() => Kafter.wire(ma.SEAT).build(cycle, { root: ROOT })); }
+  catch (e) { fails.push(f + ': AFTER threw ' + e.message); continue; }
+  if (!sb || sb.empty) { rep.push(f + ': empty'); continue; }
+  const same = JSON.stringify(strip(sa)) === JSON.stringify(sb);
+  // buildLivesSlice picks a different set on every build, even BEFORE vs BEFORE in one process (pre-existing) — the card rule is still checked
+  if (f !== 'buildLivesSlice.js') check(same, f + ': AFTER minus work != BEFORE');
+  check(sa.kitVersion === Kafter.KIT_VERSION, f + ': no kitVersion');
+  const cap = (sa.prewrite && Number(sa.prewrite.peopleCap)) || 12;
+  let withW = 0, shown = 0, eligible = 0, bad = 0;
+  (sa.citizens || []).forEach((c, i) => {
+    const row = profiles.get(String(c.popid || '').toUpperCase());
+    const active = row && String(row.Status || '').toUpperCase() === 'ACTIVE' && idx.has(String(row.EmployerBizId || '').trim());
+    if (i < cap) { shown++; if (active) eligible++; }
+    if (c.work) { withW++; if (!active || i >= cap) bad++; }
+    if (i < cap && active && !c.work && ma.SEAT.workCard !== false) bad++;
+  });
+  check(bad === 0, f + ': ' + bad + ' person(s) with a card they should not have, or missing one');
+  if (ma.SEAT.workCard === false) check(withW === 0 && sa.workCard === false, f + ': workCard:false seat carries cards');
+  const grow = JSON.stringify(sa).length - JSON.stringify(sb).length;
+  rep.push(f.padEnd(28) + ' people ' + String((sa.citizens || []).length).padStart(3) + ' shown ' + String(shown).padStart(3) +
+    ' Active-BIZ ' + String(eligible).padStart(3) + ' carded ' + String(withW).padStart(3) + ' +' + grow + ' B' + (same ? '' : '  DIFF'));
+  slices[ma.SEAT.slug] = { sb, sa, seat: ma.SEAT };
+}
+// The pool and the packets on four seats of different shapes.
+const Sb = load(BEFORE, 'newsroomSourcing.js'), Sa = load(AFTER, 'newsroomSourcing.js');
+const Pb = load(BEFORE, 'livedExperiencePacketV2.js'), Pa = load(AFTER, 'livedExperiencePacketV2.js');
+const P1a = load(AFTER, 'livedExperiencePacket.js');
+const CASES = [['trevor-shimizu', 'workplace'], ['carmen-delaine', 'offices'], ['lila-mezran', 'named'], ['celeste-tran', 'street']];
+for (const [slug, mode] of CASES) {
+  const s = slices[slug];
+  if (!s) { rep.push('pool ' + slug + ': no slice'); continue; }
+  let pb, pa;
+  try { pb = Sb.buildPool({ mode, story: s.sb.story, slice: s.sb, cycle, root: ROOT }); }
+  catch (e) { rep.push('pool ' + slug + ' BEFORE threw ' + e.message.slice(0, 100)); continue; }
+  pa = Sa.buildPool({ mode, story: s.sa.story, slice: s.sa, cycle, root: ROOT });
+  check(JSON.stringify(strip(pa)) === JSON.stringify(pb), 'pool ' + slug + ': AFTER minus work != BEFORE');
+  const pc = pa.candidates;
+  const carded = pc.filter(c => c.work).length;
+  const shouldCard = pc.filter(c => { const r = profiles.get(c.pop); return r && String(r.Status).toUpperCase() === 'ACTIVE' && idx.has(String(r.EmployerBizId).trim()); }).length;
+  check(carded === shouldCard, 'pool ' + slug + ': carded ' + carded + ' vs Active-BIZ ' + shouldCard);
+  // W1
+  const reporter = { popid: s.seat.popid, name: s.seat.name };
+  const w1b = Pb.buildAnglePacket({ cycle, desk: s.seat.desk, reporter, story: s.sb.story, slice: s.sb, candidates: pb.candidates, free: { rows: true } });
+  const w1a = Pa.buildAnglePacket({ cycle, desk: s.seat.desk, reporter, story: s.sa.story, slice: s.sa, candidates: pa.candidates, free: { rows: true } });
+  check(JSON.stringify(strip(w1a)) === JSON.stringify(w1b), 'W1 ' + slug + ': AFTER minus work != BEFORE');
+  const w1c = w1a.exposure.candidates;
+  // W2 on the first carded candidate
+  const cand = w1c.find(c => c.work);
+  let w2fact = null;
+  if (cand) {
+    const w2 = Pa.buildReportPacket({ cycle, desk: s.seat.desk, reporter, angleInput: w1a, anglePlan: { targets: [] }, story: s.sa.story, candidate: pa.candidates.find(c => c.pop === cand.pop) });
+    w2fact = (w2.known || []).find(k => /works at/.test(k.text));
+    check(!!w2fact, 'W2 ' + slug + ': no work fact for ' + cand.pop);
+  }
+  // W3: one usable quote from the first carded candidate; the rest are W1 people
+  const interviews = cand ? [{ pop: cand.pop, name: cand.name, claims: { publishableQuote: 'It has been a long week down here.' } }] : [];
+  const w3args = (P, w1) => ({ cycle, desk: s.seat.desk, reporter, story: s.sa.story, approach: s.sa.approach, angleInput: w1, anglePlan: { targets: [], focus: 'x' }, interviews });
+  const w3b = Pb.buildWritePacket(w3args(Pb, w1b));
+  const w3a = Pa.buildWritePacket(w3args(Pa, w1a));
+  check(JSON.stringify(strip(w3a)) === JSON.stringify(w3b), 'W3 ' + slug + ': AFTER minus work != BEFORE');
+  const subj = w3a.manifest.approvedSubjects;
+  // the audit: a draft printing the subject's staff count raises no UNAPPROVED_NUMBER
+  let auditNote = '';
+  const sw = subj.find(x => x.work);
+  if (sw) {
+    const staff = (sw.work.match(/— ([\d,]+) on staff/) || [])[1];
+    const draft = sw.name + ' ' + sw.work + '. "It has been a long week down here."\n';
+    const errA = (Pa.auditArticle(draft, w3a).observations || []).filter(e => e.code === 'UNAPPROVED_NUMBER');
+    const errB = (Pb.auditArticle(draft, w3b).observations || []).filter(e => e.code === 'UNAPPROVED_NUMBER');
+    check(!errA.length, 'audit ' + slug + ': AFTER flags ' + JSON.stringify(errA));
+    auditNote = ' audit: staff ' + staff + ' BEFORE ' + (errB.length ? 'flagged ' + JSON.stringify(errB[0].values) : 'clean') + ' / AFTER clean';
+  }
+  rep.push('pool+packets ' + slug.padEnd(16) + ' pool ' + pc.length + ' carded ' + carded + ' | W1 ' + w1c.length + ' carded ' + w1c.filter(c => c.work).length +
+    ' | W2 fact ' + (w2fact ? 'yes' : '—') + ' | W3 subjects ' + subj.length + ' carded ' + subj.filter(x => x.work).length + auditNote);
+  if (slug === 'carmen-delaine') fs.writeFileSync(path.join(OUT, 'sample-w1-candidates.json'), JSON.stringify(w1c.slice(0, 5), null, 2));
+}
+// reporterPickCandidate: an Active BIZ citizen, a retired one, a self-employed one
+const rows = [...profiles.values()];
+const pick = (pred) => rows.find(pred);
+const samples = {
+  activeBiz: pick(r => String(r.Status).toUpperCase() === 'ACTIVE' && idx.has(String(r.EmployerBizId).trim()) && !/^y/i.test(String(r['MED (y/n)'] || ''))),
+  retiredBiz: pick(r => String(r.Status).toUpperCase() === 'RETIRED' && idx.has(String(r.EmployerBizId).trim())),
+  selfEmployed: pick(r => String(r.Status).toUpperCase() === 'ACTIVE' && String(r.EmployerBizId).trim() === 'SELF_EMPLOYED'),
+};
+for (const [k, r] of Object.entries(samples)) {
+  if (!r) { rep.push('pick ' + k + ': no row'); continue; }
+  const c = P1a.reporterPickCandidate({ pop: r.POPID, basis: 'harness' });
+  const want = k === 'activeBiz';
+  if (k === 'retiredBiz') check(!c || !c.work, 'pick retired: carded'); else check(c && (!!c.work === want), 'pick ' + k + ': work ' + (c && c.work));
+  rep.push('pick ' + k.padEnd(12) + ' ' + r.POPID + ' ' + (c ? (c.work || '(no card)') : '(refused)'));
+}
+fs.writeFileSync(path.join(OUT, 'report.txt'), rep.join('\n') + '\n\nFAILS ' + fails.length + '\n' + fails.join('\n') + '\n');
+console.log(rep.join('\n'));
+console.log('\nFAILS ' + fails.length);
+for (const f of fails) console.log('  ' + f);
+process.exit(fails.length ? 1 : 0);

@@ -28,7 +28,6 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | engine.254 | Census timing: growth was the tail read filling its 10-block cap (C118 3.7 s, C119 5.2 s, bench C120 4.3 s); no build. Read C120 Sun 2026-12-13: flat → close | live-observing | engine-sheet | [[../plans/2026-09-21-care-and-justice-system]] §Task 10 handoff · `output/production_log_run_cycle_c119_gaps.md` §C119 reads |
 | infrastructure.21 | Model map by class; Mags on the credit (reflections since 12-06). Read Sat 2026-12-12 16:00: first Pulse on the credit; Task 2 after Sun | live-observing | research-build | [[../plans/2026-12-03-model-map]] |
 | engine.377 | A citizen wakes into one life: Status Retired LIVE @239; 15 faith titles on the ledger 12-08. Read C120 Sun 2026-12-13 | live-observing | research-build | `output/research-build/2026-12-05-grok-scene/fix-map.md` §8 |
-| pipeline.122 | Pulse paper order, world read, reporter line, seat board (builder 11-30): built. Read Sat 2026-12-05: the C118 nine, seat board; Mon 12-07: the line told | live-observing | research-build | [[../plans/2026-11-30-mags-picks-and-grades-that-teach]] |
 | pipeline.121 | Reporter tools + filing records (builder 11-29): 11 fixes live. Read Sun 2026-11-29 Ines logs; Sat 2026-12-05 C118 edition, no INTAKE | live-observing | research-build | [[../plans/2026-11-29-reporter-tools-and-filing-records]] |
 | research.32 | Organic: the builder's next talk with Mags and Vinnie reads the log. Four record lookups, Sonnet 5.5 on the direct key (builder 11-05); restarted 11-05 01:33 | live-observing | research-build | [[../plans/2026-11-05-discord-voices-lookups]] |
 | pipeline.84 | Organic: next unattended Jax assignment naming a covered citizen carries the earlier-coverage section. Built and live 2026-10-20 (index, landing, canon fix); detail in the plan | live-observing | research-build | [[../plans/2026-10-19-bay-tribune-master-index]] |
@@ -93,7 +92,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | civic.52 | City hall runs before the fire (builder 12-07): built, agy folded, flips at C120. Reads: Sun 12-13 no c120 after fire; 12-20 c120 before C121; then the count | in-progress | engine-sheet | [[../plans/2026-12-07-city-hall-before-the-fire]] |
 | pipeline.129 | UNDOCKED two-a-night fixes (builder 12-05): Task 7 merged 12-08. Read nightly: Tue 12-08 Task 7 live, Wed 12-09 first returning pilot; thru Sat 12-12 | in-progress | engine-sheet | [[../plans/2026-12-05-undocked-two-a-night-fixes]] |
 | pipeline.127 | Nia covers UNDOCKED whole: Acceptance 1 + 2 met (Mon 12-07 piece read 12-08). Open: Task 4, the volume call — builder's | in-progress | engine-sheet | [[../plans/2026-12-04-nia-covers-undocked-whole]] |
-| pipeline.131 | Reporters get what the sheets hold (builder 12-05): Cuts 1, 3, 4 merged. Now Cut 2: the person's workplace + W3 widened (builder 12-06) | in-progress | research-build | [[../plans/2026-12-06-reporters-get-what-the-sheets-hold]] |
+| pipeline.131 | Reporters get what the sheets hold: Cuts 1-4 merged (Cut 2 12-08). Read Tue 2026-12-08 06:15 + 18:15 (cards, wider writer list). Next Cut 5 | in-progress | research-build | [[../plans/2026-12-06-reporters-get-what-the-sheets-hold]] |
 
 ## 4. Queue — ruled, not started (ready)
 
@@ -101,6 +100,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 |---|------|-------|----------|---------|
 | pipeline.128 | Mags looks things up before she writes the Pulse: live C118, read 12-08, a look-up reached the page. Builder: "Done, close it" | done-pending-archive | research-build | [[../plans/2026-12-05-mags-pulse-lookups]] |
 | pipeline.124 | Citizens wake with their whole week, a memory search, six models: LIVE 12-04; read 12-08, 18 wakes whole, 0 retry | done-pending-archive | research-build | [[../plans/2026-12-03-citizen-wakes-whole-week-and-memory]] |
+| pipeline.122 | Pulse paper order, world read, reporter line, seat board (builder 11-30): read 12-08, all met | done-pending-archive | research-build | [[../plans/2026-11-30-mags-picks-and-grades-that-teach]] |
 | engine.356 | A moment has a place: the 3 spot asks ran, 2 picks on Spot_Picks read back (Acceptance 3) | done-pending-archive | engine-sheet | [[../plans/2026-11-21-a-moment-has-a-place]] |
 | engine.372 | Sports lines say a result only when it happened: C119 0 A's result lines in the off-season | done-pending-archive | engine-sheet | output/production_log_run_cycle_c118_gaps.md G-EC82 · `output/production_log_run_cycle_c119_gaps.md` §C119 reads |
 | engine.347 | Saved words reach the dials: C119 applied Varek's C118 rows and 226 of 229 | done-pending-archive | engine-sheet | [[../plans/2026-11-16-every-saved-word-reaches-the-dials]] · `output/production_log_run_cycle_c119_gaps.md` §C119 reads |

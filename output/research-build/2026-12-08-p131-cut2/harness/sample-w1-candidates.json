@@ -1,0 +1,80 @@
+[
+  {
+    "pop": "POP-01182",
+    "name": "Tariq Mansouri",
+    "profile": "Tariq Mansouri — Cardiologist — West Oakland — Tariq Mansouri — read the Tribune's front page twice — once for the news, once to see who was in it",
+    "role": "Cardiologist",
+    "hood": "West Oakland",
+    "mode": "named",
+    "sourceKind": "slice-row",
+    "evidence": {
+      "source": "output/beats/Initiative_Tracker.jsonl @C119",
+      "pop": "POP-01182",
+      "rowName": "Tariq Mansouri",
+      "kind": "slice-row"
+    },
+    "work": "works at Oakland Hospital (Healthcare, City-wide) — 2,399 on staff; the employer's average pay $98,000 a year"
+  },
+  {
+    "pop": "POP-01121",
+    "name": "Guadalupe Holloway",
+    "profile": "Guadalupe Holloway — Bartender — Glenview — Guadalupe Holloway — spent the evening sorting a box of things that used to be someone's",
+    "role": "Bartender",
+    "hood": "Glenview",
+    "mode": "named",
+    "sourceKind": "slice-row",
+    "evidence": {
+      "source": "output/beats/Initiative_Tracker.jsonl @C119",
+      "pop": "POP-01121",
+      "rowName": "Guadalupe Holloway",
+      "kind": "slice-row"
+    }
+  },
+  {
+    "pop": "POP-00512",
+    "name": "Raymond Torres",
+    "profile": "Raymond Torres — Bay Area Tenants Union Rep — Lake Merritt — Raymond Torres — caught the recap of last night's game at the counter and stayed for the second retelling",
+    "role": "Bay Area Tenants Union Rep",
+    "hood": "Lake Merritt",
+    "mode": "named",
+    "sourceKind": "slice-row",
+    "evidence": {
+      "source": "output/beats/Initiative_Tracker.jsonl @C119",
+      "pop": "POP-00512",
+      "rowName": "Raymond Torres",
+      "kind": "slice-row"
+    }
+  },
+  {
+    "pop": "POP-00356",
+    "name": "Bethany Foster",
+    "profile": "Bethany Foster — Ship Repair Foreman — Lake Merritt — Bethany Foster — dodged the running groups circling the lake and found a quiet bench near the pergola",
+    "role": "Ship Repair Foreman",
+    "hood": "Lake Merritt",
+    "mode": "named",
+    "sourceKind": "slice-row",
+    "evidence": {
+      "source": "output/beats/Initiative_Tracker.jsonl @C119",
+      "pop": "POP-00356",
+      "rowName": "Bethany Foster",
+      "kind": "slice-row"
+    },
+    "work": "works at Port of Oakland (Port & Logistics, Jack London) — 1,501 on staff; the employer's average pay $95,000 a year"
+  },
+  {
+    "pop": "POP-00851",
+    "name": "Maeve Pillai",
+    "profile": "Maeve Pillai — Plumber — Chinatown — Maeve Pillai — read the flyer for the Oakland Youth Apprenticeship Pipeline and wondered who was actually going to get those spots",
+    "role": "Plumber",
+    "hood": "Chinatown",
+    "mode": "named",
+    "sourceKind": "slice-row",
+    "evidence": {
+      "source": "output/beats/Initiative_Tracker.jsonl @C119",
+      "pop": "POP-00851",
+      "rowName": "Maeve Pillai",
+      "kind": "slice-row"
+    },
+    "work": "works at Mariner Construction (Construction, West Oakland) — 165 on staff; the employer's average pay $90,000 a year"
+  }
+]

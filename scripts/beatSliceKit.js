@@ -269,7 +269,7 @@ function loadBizIndex(root = ROOT) {
       .split(/\r?\n/).filter(Boolean).map(line => JSON.parse(line));
   } catch (_) { rows = []; }
   const idx = bizIndex(rows);
-  _bizIndexByRoot.set(root, idx);
+  if (idx.size) _bizIndexByRoot.set(root, idx);   // a failed or empty read is never cached: the next call reads again
   return idx;
 }
 function workOf(profileRow, idx) {

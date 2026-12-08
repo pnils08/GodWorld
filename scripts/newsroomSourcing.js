@@ -88,8 +88,11 @@ function withWork(candidates, slice, root) {
   let K, profiles, idx;
   try {
     K = require('./beatSliceKit');
-    if (!_profilesByRoot.has(root)) _profilesByRoot.set(root, K.loadProfiles(root));
     profiles = _profilesByRoot.get(root);
+    if (!profiles) {
+      profiles = K.loadProfiles(root);
+      if (profiles.size) _profilesByRoot.set(root, profiles);   // a missing snapshot is never cached
+    }
     idx = K.loadBizIndex(root);
   } catch (_) { return candidates; }
   if (!profiles.size || !idx.size) return candidates;

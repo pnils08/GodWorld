@@ -514,7 +514,8 @@ const W = K.wire(SEAT);
 // Day-aware cache: the same day reads one slice across angle → report → write; a new day rebuilds.
 function loadSlice(cycle, root = K.ROOT) {
   const cached = K.loadJson(W.paths(cycle, root).json);
-  if (cached && cached.version === SEAT.version && !cached.empty && cached.day === localDay()) return cached;
+  if (cached && cached.version === SEAT.version && !cached.empty && cached.day === localDay() &&
+    cached.kitVersion === K.KIT_VERSION) return cached;   // pipeline.131 Cut 2: a copy saved before the work cards is rebuilt
   const slice = W.build(cycle, { root });
   W.write(cycle, slice, root);
   return slice.empty ? null : slice;

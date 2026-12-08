@@ -125,8 +125,10 @@ function candidateRows(story, slice) {
       });
     }
   }
-  if (fromStory.length) return fromStory;
-  return neighborsFromLedger(story && story.hood, { cap: 4, story: story });
+  // pipeline.131 Cut 2 (agy 2026-12-08 F4): the no-pool fallbacks carry the card off the snapshot like every other path
+  const carded = rows => rows.map(c => (c.work ? c : Object.assign({}, c, personCard({ work: workForPop(c.pop) }))));
+  if (fromStory.length) return carded(fromStory);
+  return carded(neighborsFromLedger(story && story.hood, { cap: 4, story: story }));
 }
 
 function creativeBriefFromSlice(slice) {
@@ -1163,4 +1165,5 @@ module.exports = {
   quoteIneligibility, isAthleteRow, ledgerRowForPop, neighborsFromLedger, isProximityCandidate, isLedgerFillCandidate,
   AMBIENT_FACT,
   buildWritePacket, parseJsonObject, prompt,
+  personCard, workForPop,   // pipeline.131 Cut 2
 };

@@ -6,7 +6,7 @@
  * The record as the engine wrote it this Cycle, every hood, no hood or line made the story:
  *   output/neighborhood_texture_c{N}.md — the engine's texture paragraph for each hood
  *   LifeHistory_Log (this Cycle, source:neighborhood | nbhdState | communityLife) — residents' own lines about
- *     their block; two residents a hood (POPID order), so every hood with a line is on her list
+ *     their block; one resident a hood (PER_HOOD, builder 2026-11-23), so every hood with a line is on her list
  *   Community_Programs (active) — each hood's programs and founders
  *   Neighborhood_Demographics vs output/beats/prev/ — each hood's population and its movement
  * She picks the hood and the people. Care, custody, tax and debt lines are the health, safety and business
@@ -87,7 +87,7 @@ function build(cycle, { root, beats, profiles }) {
       src: 'output/beats/Neighborhood_Demographics.jsonl @C' + cycle + (prevDemo ? ' vs prev/' : '') });
   }
 
-  // Residents' own lines about their block — two a hood, so no hood is chosen for her.
+  // Residents' own lines about their block — one a hood (PER_HOOD), so no hood is chosen for her.
   const lines = (beats.LifeHistory_Log || [])
     .filter(r => String(r.Cycle) === String(cycle) && HOOD_LINE.test(String(r.EventTag || '')) &&
       /^POP-\d+$/i.test(String(r.POPID || '')) && String(r.EventText || '').trim())

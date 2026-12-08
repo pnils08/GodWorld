@@ -9,16 +9,11 @@
  *     change vs output/beats/prev/ (pipeline.131 Cut 6); enrollment leads.
  *   Business_Ledger — the district card (BIZ-00016 by ID, not name: canon.5
  *     holds the OUSD rename).
- *   Story_Hook_Deck — hooks addressed to her by name, plus this cycle's
- *     EDUCATION / DROPOUT_WAVE rows by domain: the engine's deskMap sends
- *     EDUCATION to an "Education Desk" no roster carries, demographic hooks
- *     pre-match a culture generalist, and DROPOUT_WAVE rows carry no desk at
- *     all (engine cuts filed); the domain match is what reaches her until then.
+ *   (No Story_Hook_Deck: the hooks reader was never called; retired pipeline.131 Cut 6.)
  * Students and educators come from the Simulation_Ledger snapshot — the lead
  *   hood first, then educators citywide when the lead hood has none
  *   (Youth_Events is dead by ruling, last row C102, and is not read).
- * Lead hood alternates top/bottom of the table by cycle parity so the seat is
- * not the same school story every cycle.
+ * Every hood's row prints in name order (builder 2026-11-23); no lead hood is picked.
  * Artifacts: output/slices/c{N}/angela-reyes.md · output/cron-compare/schools_slice_c{N}.json
  */
 'use strict';
@@ -52,7 +47,9 @@ function build(cycle, { root, beats, profiles }) {
   })).filter(r => r.hood && r.sqi != null)
     .sort((a, b) => b.sqi - a.sqi || (b.students || 0) - (a.students || 0) || String(a.hood).localeCompare(String(b.hood)));
   if (!rows.length) return K.emptySlice(SEAT, cycle, 'no Neighborhood_Demographics school columns');
-  const prevDemo = K.prevTabRows(root, 'Neighborhood_Demographics');
+  const prevDemoRaw = K.prevTabRows(root, 'Neighborhood_Demographics');
+  // agy Cut 6 F1: only last cycle's dump is a baseline
+  const prevDemo = Number(prevDemoRaw.vs) === Number(cycle) - 1 ? prevDemoRaw : { state: 'NO_PRIOR_CYCLE', vs: null, rows: [] };
   const prevBy = new Map(prevDemo.rows.map(r => [K.hoodKey(r.Neighborhood), { sqi: K.num(r.SchoolQualityIndex), students: K.num(r.Students),
     grad: K.num(r.GraduationRate), college: K.num(r.CollegeReadinessRate), teacher: K.num(r.TeacherQuality) }]));
   // pipeline.131 Cut 6: every quality column says where it was last cycle when it moved (only the index did before)

@@ -84,8 +84,8 @@ function build(cycle, { root, beats, profiles }) {
     t.n++; t.emp += x.emp || 0; if (x.dg > 0) t.up++; if (x.dg < 0) t.down++; if (x.de > 0) t.hired++; if (x.de < 0) t.cut++;
     sectors.set(k, t);
   }
-  // pipeline.131 Cut 6: "up / down" counted a change in the growth RATE (C119: 272 "down", 6 "up" while 6 headcounts fell
-  // and none rose), and read as businesses shrinking. Said as what it is, with the headcount moves beside it.
+  // pipeline.131 Cut 6: "up / down" counted a change in the growth RATE (C119 sums: 261 "down", 30 "up" while 6 headcounts
+  // fell and none rose), and read as businesses shrinking. Said as what it is, with the headcount moves beside it.
   const sectorLine = [...sectors.entries()].sort((a, b) => b[1].emp - a[1].emp)
     .map(([k, t]) => k + ' ' + t.n + ' (' + t.emp + ' jobs; growth rate quickened at ' + t.up + ', slowed at ' + t.down +
       '; headcount up at ' + t.hired + ', down at ' + t.cut + ')').join('; ');

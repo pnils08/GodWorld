@@ -11,12 +11,8 @@
  *   Faith_Organizations — every active congregation (tradition, hood, size, founding, leader, members on the ledger,
  *     character), and every leader as a person on his list (pipeline.111: no congregation in focus).
  *   LifeHistory_Log (source:faith) — the citizens who went to a congregation this cycle, with their own line.
- *   Community_Programs (Name, Founder_POPID, Type, Status) — the quiet work
- *     around the focus congregation.
- *   Story_Hook_Deck — hooks addressed to him by name, plus this cycle's
- *     FAITH-domain rows: the engine's deskMap has no FAITH key, so they land
- *     on "City Desk" with no journalist (engine-side fix filed with
- *     engine-sheet); the domain match is what reaches him until then.
+ *   (No Community_Programs and no Story_Hook_Deck: programs left his morning by the 2026-11-23 ruling — they are his
+ *   sheet tool — and the hooks reader was never called; retired pipeline.131 Cut 6.)
  *
  * Artifacts: output/slices/c{N}/elliot-graye.md · output/cron-compare/faith_slice_c{N}.json
  */

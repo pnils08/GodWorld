@@ -34,7 +34,10 @@ function build(cycle, { root, beats, profiles }) {
   })).filter(r => r.hood && r.incidents != null)
     .sort((a, b) => b.incidents - a.incidents || (b.violent || 0) - (a.violent || 0) || String(a.hood).localeCompare(String(b.hood)));
   if (!rows.length) return K.emptySlice(SEAT, cycle, 'no Crime_Metrics rows');
-  const prev = K.prevTabRows(root, 'Crime_Metrics');
+  // agy Cut 6 F1: only last cycle's dump is a baseline (economy and liaison's rule) — another Cycle's would print an
+  // unlabelled "(was …)" as if it were last week's
+  const prevRaw = K.prevTabRows(root, 'Crime_Metrics');
+  const prev = Number(prevRaw.vs) === Number(cycle) - 1 ? prevRaw : { state: 'NO_PRIOR_CYCLE', vs: null, rows: [] };
   const prevBy = new Map(prev.rows.map(r => [K.hoodKey(r.Neighborhood), { incidents: K.num(r.IncidentCount), response: K.num(r.ResponseTimeAvg),
     clearance: K.num(r.ClearanceRate), violent: K.num(r.ViolentCrimeIndex) }]));
   const src = 'output/beats/Crime_Metrics.jsonl @C' + cycle;
@@ -47,7 +50,7 @@ function build(cycle, { root, beats, profiles }) {
       // pipeline.131 Cut 6: response, clearance and the violent index say where they were last cycle when they moved, and
       // every hood carries its pressure against the city median (the engine keeps it for all 22; only the hotspot showed it)
       (r.response != null ? ', response ' + r.response + ' min' + (pv && pv.response != null && pv.response !== r.response ? ' (was ' + pv.response + ')' : '') : '') +
-      (r.clearance != null ? ', clearance ' + Math.round(r.clearance * 100) + '%' + (pv && pv.clearance != null && pv.clearance !== r.clearance ? ' (was ' + Math.round(pv.clearance * 100) + '%)' : '') : '') +
+      (r.clearance != null ? ', clearance ' + Math.round(r.clearance * 100) + '%' + (pv && pv.clearance != null && Math.round(pv.clearance * 100) !== Math.round(r.clearance * 100) ? ' (was ' + Math.round(pv.clearance * 100) + '%)' : '') : '') +
       (r.property != null ? ', property index ' + r.property : '') +
       (r.violent != null ? ', violent index ' + r.violent + (pv && pv.violent != null && pv.violent !== r.violent ? ' (was ' + pv.violent + ')' : '') : '') +
       (r.pressure != null ? ', pressure ' + r.pressure + '× the city median' : '');

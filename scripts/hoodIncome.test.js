@@ -288,7 +288,8 @@ const P = (o) => Object.assign({ years: NaN, eduRank: null, drive: null, tier: 4
     'Digital Twin Architect': '2041-Specific', 'Algae Biofuel Technician': '2041-Specific', 'Drone Fleet Coordinator': '2041-Specific',
     'Construction Engineering Trainee': 'Construction & Baylight', 'Smart Grid Trainee': 'Transit & Infrastructure', 'Station Attendant': 'Transit & Infrastructure', 'Teaching Assistant': 'Education',
     'Records Clerk': 'Government & Civic', 'Parks Maintenance Aide': 'Government & Civic', 'Food Bank Helper': 'Faith & Community', 'Mailroom Clerk': 'Professional', 'Sales Associate': 'Small Business',
-    'Hospital Orderly': 'Healthcare', 'Studio Assistant': 'Creative & Arts' };
+    'Hospital Orderly': 'Healthcare', 'Studio Assistant': 'Creative & Arts',
+    'Upholstery Shop Owner': 'Small Business', 'Affordable Childcare Advocate': 'Small Business', 'Community College Student': 'Education', 'Job-Training Workshop Coordinator': 'Faith & Community', 'Firefighter-Paramedic': 'Government & Civic' }; // R5
   const wrong = Object.entries(ruled).filter(([t, f]) => sandbox.roleFieldOf_(t) !== f).map(([t, f]) => t + '=' + sandbox.roleFieldOf_(t) + '≠' + f);
   assert('T12 every ruled title lands in its ruled field (' + Object.keys(ruled).length + ')', wrong.length === 0, wrong.join('; '));
   const prefixed = { 'Retired Records Clerk': 'Government & Civic', 'Former Records Clerk': 'Government & Civic', 'Ex-Mailroom Clerk': 'Professional', 'Retired Public Safety': 'Creative & Arts',
@@ -296,9 +297,9 @@ const P = (o) => Object.assign({ years: NaN, eduRank: null, drive: null, tier: 4
     'Retired Food Bank Helper': 'Faith & Community', 'Retired K-8 Teacher,Former Line cook': 'Education', 'Retired Fire Engineer': 'Government & Civic' };
   const wrongP = Object.entries(prefixed).filter(([t, f]) => sandbox.roleFieldOf_(t) !== f).map(([t, f]) => t + '=' + sandbox.roleFieldOf_(t) + '≠' + f);
   assert('T12 a ruled title keeps its field under the Retired / Former / Ex- prefix the engine writes (grok review)', wrongP.length === 0, wrongP.join('; '));
-  const unruled = { 'Software engineer': 'Tech & Innovation', 'Biotech Lab Director (Portside Bio)': 'Tech & Innovation', 'Firefighter-Paramedic': 'Healthcare', 'Registered Nurse': 'Healthcare' };
+  const unruled = { 'Software engineer': 'Tech & Innovation', 'Biotech Lab Director (Portside Bio)': 'Tech & Innovation', 'Landscape Architect': 'Construction & Baylight', 'Immigrant Legal Aid Worker': 'Professional', 'Maritime Safety Inspector': 'Government & Civic', 'Registered Nurse': 'Healthcare' };
   const moved = Object.entries(unruled).filter(([t, f]) => sandbox.roleFieldOf_(t) !== f).map(([t]) => t);
-  assert('T12 titles not ruled keep their field (software engineer, the lab director, the firefighter-paramedic)', moved.length === 0, moved.join('; '));
+  assert('T12 titles not moved keep their field (software engineer, the lab director, the R5 keeps)', moved.length === 0, moved.join('; '));
   const b41 = sandbox.jobPayTable_().byCat['2041-Specific'];
   const p41 = sandbox.jobReferencePay_('Sea Level Monitoring Technician', '2041-Specific', 'senior', 'POP-00711');
   assert('T12 a 2041 job prices in the 2041 band (R2), not Tech', p41 !== null && p41 <= b41.max * 1.05 && p41 >= b41.min * 0.95, p41 + ' vs ' + JSON.stringify(b41));

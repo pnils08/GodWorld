@@ -918,6 +918,11 @@ var ROLE_SECTOR_HINTS_ = [
   [/^(?:(?:retired|former)\s+|ex-\s*)?k-8 teacher\b|^(?:(?:retired|former)\s+|ex-\s*)?teaching assistant$/i, 'Education'],
   [/\banchor build\b|^(?:(?:retired|former)\s+|ex-\s*)?construction engineering trainee$/i, 'Construction & Baylight'],
   [/^(?:(?:retired|former)\s+|ex-\s*)?food bank helper$/i, 'Faith & Community'],
+  // R5 (builder 2026-12-09 morning, "Approve all as suggested"): the five two-way titles that move
+  [/\bupholstery shop owner\b|\baffordable childcare advocate\b/i, 'Small Business'],
+  [/\bcommunity college student\b/i, 'Education'],
+  [/\bjob-training workshop coordinator\b/i, 'Faith & Community'],
+  [/\bfirefighter-paramedic\b/i, 'Government & Civic'],
   [/^(?:(?:retired|former)\s+|ex-\s*)?sales associate$/i, 'Small Business'],
   [/^(?:retired\s+)?(?:senior pastor|pastor|reverend|bishop|father|rabbi|imam|pandit|bhai|priest|minister|chaplain)\b/i, 'Faith & Community'],
   [/\b(athlete|coach|scout|closer|pitcher|catcher|infielder|outfielder|point guard|forward|center|sports analyst|sports analytics|sideline reporter|fan columnist)\b/i, null],

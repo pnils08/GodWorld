@@ -192,13 +192,15 @@ assert.deepEqual(source.loadExchanges(path.join(exRoot, 'nowhere'), 999), [], 'a
 const officeStory = { angle: 'Test Initiative status', ref: 'TEST-ONLY-office-assignment' };
 let offices = source.buildPool({ mode: 'offices', story: officeStory, cycle: 999, beats, root });
 assert.deepEqual(offices.officeRecords, [], 'missing cycle file is silence');
-const officeFile = path.join(voiceDir, 'test_office_c999.json');
-fs.writeFileSync(officeFile, JSON.stringify({ office: 'test_office', cycle: 999, speaker: 'Test Holder',
+// civic.52: the week after fire 999 reads the hall that fire ran (hallFedInto) — the record is filed and stamped under that hall's Cycle.
+const HALL = require('./civicHallCycle').hallFedInto(999);
+const officeFile = path.join(voiceDir, 'test_office_c' + HALL + '.json');
+fs.writeFileSync(officeFile, JSON.stringify({ office: 'test_office', cycle: HALL, speaker: 'Test Holder',
   statements: [{ statementId: 'STMT-999-test-001', topic: 'Other Topic', initiative: null,
     quote: 'Test-only unrelated quote.' }] }));
 offices = source.buildPool({ mode: 'offices', story: officeStory, cycle: 999, beats, root });
 assert.deepEqual(offices.officeRecords, [], 'unmatched topic is silence');
-fs.writeFileSync(officeFile, JSON.stringify({ office: 'test_office', cycle: 999, speaker: 'Test Holder',
+fs.writeFileSync(officeFile, JSON.stringify({ office: 'test_office', cycle: HALL, speaker: 'Test Holder',
   statements: [{ statementId: 'STMT-999-test-001', topic: 'Test Initiative', initiative: 'INIT-900',
     quote: 'Test-only exact office quote.', fullStatement: 'Not the quote.' }] }));
 offices = source.buildPool({ mode: 'offices', story: officeStory, cycle: 999, beats, root });

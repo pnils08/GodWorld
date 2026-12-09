@@ -39,7 +39,7 @@ sources:
 
 **Verdict:** watch — the night already uses the ledger and last night already reaches citizens. The seams below are real. A plan starts when the builder names which seam. Re-opening `sportsAtmosphereEnabled` so the city invents championship parades is set aside: that flag is forced off on every feed cycle on purpose.
 
-**Ignited plans:** none. Desk-side leftovers from the 2026-12-04 scene notes are already indexed in `output/research-build/2026-12-05-grok-scene/fix-map.md` and sit under pipeline.131. This note is the producer those desks read. It does not reopen the desk cards.
+**Ignited plans:** [[../plans/2026-12-09-the-night-tells-the-week]] (engine.387). Desk-side leftovers from the 2026-12-04 scene notes are already indexed in `output/research-build/2026-12-05-grok-scene/fix-map.md` and sit under pipeline.131. This note is the producer those desks read. It does not reopen the desk cards.
 
 ## How the night is built
 

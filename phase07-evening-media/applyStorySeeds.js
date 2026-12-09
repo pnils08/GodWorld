@@ -1431,8 +1431,9 @@ function applyStorySeeds_(ctx) {
     if (!cityEvents[cei]) continue;
     seeds.push(makeSeed('[CITY EVENT] ' + cityEvents[cei], 'CULTURE', cityEventHood[cityEvents[cei]] || '', 2, 'city-event'));
   }
+  // engine.387: the stream is S.streamingTrend, whose producer writes '(none)' for no stream; '(none)' prints no seed.
   var streamingTrend = (S.eveningMedia && S.eveningMedia.streaming) || '';
-  if (streamingTrend) {
+  if (streamingTrend && streamingTrend !== '(none)') {
     seeds.push(makeSeed('[TREND] City is streaming: ' + streamingTrend, 'CULTURE', '', 2, 'culture-trend'));
   }
   // famous sightings: one seed per hood they were seen in; a sighting with no hood stays on the citywide line

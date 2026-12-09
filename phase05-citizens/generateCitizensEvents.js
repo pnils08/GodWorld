@@ -2220,8 +2220,8 @@ function generateCitizensEvents_(ctx) {
         ["source:prevEvening", "evening:famous"], 1.1, false));
     }
 
-    // Streaming trend
-    if (prev.streamingTrend) {
+    // Streaming trend (engine.387: '(none)' is sportsStreaming.js's word for no stream; it prints no line)
+    if (prev.streamingTrend && prev.streamingTrend !== "(none)") {
       pool.push(makeEntry("caught a conversation about " + prev.streamingTrend + " everyone's watching",
         ["source:prevEvening", "evening:streaming"], 1.0, false));
     }

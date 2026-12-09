@@ -139,5 +139,39 @@ console.log('4. the vibe line tests only vibes the night sets');
   check('the reference comment lists exactly the vibes the function sets', set.length === 13 && JSON.stringify(ref) === JSON.stringify(set), JSON.stringify({ set, ref }));
 }
 
+console.log('5. "(none)" is no stream at every reader that prints it');
+{
+  // the story seed (applyStorySeeds_ reads a dozen optional helpers; unknown globals answer undefined)
+  function seeds(streaming) {
+    const real = { console, Logger: { log() {} }, Math, JSON, Object, Array, String, Number, Date, RegExp, Error, isFinite, isNaN, parseFloat, parseInt,
+      Utilities: { getUuid: (() => { let u = 0; return () => 'uuid-' + (++u); })() }, safeRand_: ctx => ctx.rng };
+    const sb = new Proxy(real, { has: () => true, get: (t, k) => (k in t) ? t[k] : (typeof k === 'symbol' ? undefined : function () { return undefined; }) });
+    vm.createContext(sb);
+    for (const rel of ['utilities/sportsWeekRecord.js', 'phase07-evening-media/applyStorySeeds.js']) vm.runInContext(src(rel), sb, { filename: rel });
+    const ctx = { ss: null, config: {}, rng: () => 0.6, ledger: null, summary: { cycleId: 120, season: 'Fall', holiday: 'none', weather: { type: 'clear' },
+      worldEvents: [], citizenEvents: [], storySeeds: [], eventArcs: [], cityDynamics: {}, eveningMedia: { streaming } } };
+    real.applyStorySeeds_(ctx);
+    return (ctx.summary.storySeeds || []).map(x => x.text).filter(t => /^\[TREND\] City is streaming/.test(t));
+  }
+  check('story seed: a real stream gives the [TREND] seed', seeds('documentary run').length === 1 && /documentary run$/.test(seeds('documentary run')[0]));
+  check('story seed: "(none)" gives no "City is streaming: (none)" seed', seeds('(none)').length === 0, JSON.stringify(seeds('(none)')));
+  // the carried stream, next Cycle's last-night line
+  const g = src('phase05-citizens/generateCitizensEvents.js');
+  const start = g.indexOf('function previousEveningPool_(');
+  let i = g.indexOf('{', start), depth = 0, end = -1;
+  for (; i < g.length; i++) { if (g[i] === '{') depth++; else if (g[i] === '}') { depth--; if (depth === 0) { end = i + 1; break; } } }
+  const fnSrc = g.slice(start, end);
+  const lines = trend => new Function('S', 'makeEntry', fnSrc + '\nreturn previousEveningPool_;')({ previousEvening: { streamingTrend: trend } },
+    (text, tags) => ({ text, tags }))('Temescal', 1.0, 'Ada', 'Temescal', false).filter(e => e.tags.indexOf('evening:streaming') >= 0).map(e => e.text);
+  check('last-night line: a carried stream is talked about', lines('documentary run').length === 1);
+  check('last-night line: a carried "(none)" gives no "conversation about (none)" line', lines('(none)').length === 0, JSON.stringify(lines('(none)')));
+  // the world summary's line (Celeste and the evening slice read it)
+  const { emitEveningTexture } = require('./buildWorldSummary');
+  const wsLine = streaming => emitEveningTexture({ Cycle: 120, EveningMedia: JSON.stringify({ tv: [], movies: [], streaming }), EveningFood: '{}', NightLife: '{}' })
+    .filter(l => /^- \*\*Streaming trend:\*\*/.test(l))[0];
+  check('world summary: a real stream prints', wsLine('documentary run') === '- **Streaming trend:** documentary run', wsLine('documentary run'));
+  check('world summary: "(none)" prints as no value', wsLine('(none)') === '- **Streaming trend:** —', wsLine('(none)'));
+}
+
 console.log('\n' + passed + '/' + (passed + failed) + ' passed');
 process.exit(failed ? 1 : 0);

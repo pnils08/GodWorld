@@ -40,6 +40,23 @@ ok(evalC(parseContentConditions_('wealth>=7'), at('')) === true, 'the old cell (
 // the scope carries the ledger's own column
 ok(gce.indexOf('var iEmployerBizCond = idx("EmployerBizId");') > 0 && gce.indexOf('employer: (iEmployerBizCond >= 0 ? String(row[iEmployerBizCond] || "").trim() : ""),') > 0, 'the scope reads EmployerBizId off the citizen row');
 
+// ── engine.380: the employer class and the $EMPLOYER slot ────────────────────
+ok(CONTENT_LEDGER_DSL_FIELDS.employerclass && CONTENT_LEDGER_DSL_FIELDS.employerclass.kind === 'enum', 'employerclass is a condition field');
+ok(parseContentConditions_('employerclass=salaried') === null, 'an unknown employer class fails the row');
+const fa = gce.indexOf('function employerClassOf_('), fb = gce.indexOf('function folkMemoryScopes_(');
+const ecl = eval('(function(){' + gce.slice(fa, fb) + '; return employerClassOf_; })()');
+ok(ecl('BIZ-00015') === 'biz' && ecl('SELF_EMPLOYED') === 'self' && ecl('UNTRACKED') === 'untracked' && ecl('') === 'none' && ecl(null) === 'none', 'the class reads the ledger cell');
+const atc = (biz) => ({ employer: biz, employerclass: ecl(biz), lifestate: 'working' });
+const bizOnly = parseContentConditions_('lifestate=working; employerclass=biz');
+ok(evalC(bizOnly, atc('BIZ-00015')) === true && evalC(bizOnly, atc('SELF_EMPLOYED')) === false && evalC(bizOnly, atc('UNTRACKED')) === false && evalC(bizOnly, atc('')) === false, 'employerclass=biz draws only for an employer of record');
+ok(evalC(parseContentConditions_('employerclass!=none'), atc('UNTRACKED')) === true && evalC(parseContentConditions_('employerclass!=none'), atc('')) === false, 'employerclass!=none takes any job, never a blank');
+ok(/CONGREGATION: 1, EMPLOYER: 1 \}/.test(gce) && /if \(slot === "EMPLOYER" && !employerNameOf_\(scopes\.employer\)\) return false;/.test(gce) && /EMPLOYER: employerNameOf_\(entry\.ledgerScopes && entry\.ledgerScopes\.employer\)/.test(gce), '$EMPLOYER is an entity slot, offered only with a named employer, filled from the scope');
+const nEnd = '  return bizNameById_[id] || "";\n  }';
+const na = gce.indexOf('  var bizNameById_ = null;'), nb = gce.indexOf(nEnd) + nEnd.length;
+const mk = (S) => eval('(function(S){' + gce.slice(na, nb) + '; return employerNameOf_; })')(S);
+const nameOf = mk({ bizIdByName: { 'Oakland Hospital': 'BIZ-00015', 'Mayday Movers': 'BIZ-00181' } });
+ok(nameOf('BIZ-00015') === 'Oakland Hospital' && nameOf('SELF_EMPLOYED') === '' && nameOf('') === '' && nameOf('BIZ-09999') === '', 'the name is the Business_Ledger name; a sentinel, blank or unnamed id gives none');
+
 // ── a coming-of-age line is not a graduation ─────────────────────────────────
 const gen = R('phase04-events/generationalEventsEngine.js');
 const ga = gen.indexOf('var COMING_OF_AGE_NOT_GRADUATION_ = ['), gb = gen.indexOf('function checkGraduation_(');

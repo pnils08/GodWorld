@@ -449,6 +449,16 @@ function folkMemorySince_(stamp, cycle) {
   return isFinite(last) && Math.floor(last) === last && last >= 0 && last <= cycle ? cycle - last : null;
 }
 
+// engine.380: the kind of employer a ledger row carries, for the ECL `employerclass` term — biz (a Business_Ledger
+// employer of record), self (SELF_EMPLOYED), untracked (UNTRACKED), none (blank or anything else).
+function employerClassOf_(employerBizId) {
+  var e = String(employerBizId == null ? "" : employerBizId).trim();
+  if (/^BIZ-/i.test(e)) return "biz";
+  if (/^SELF_EMPLOYED$/i.test(e)) return "self";
+  if (/^UNTRACKED$/i.test(e)) return "untracked";
+  return "none";
+}
+
 function folkMemoryScopes_(memory, pop, hood, cycle, dialCell, bonds) {
   var dial = null;
   try { dial = dialCell ? JSON.parse(String(dialCell)) : null; } catch (e) {}
@@ -1529,7 +1539,16 @@ function generateCitizensEvents_(ctx) {
   // blank on whole pushes). An entity slot with no value this cycle is marked
   // unavailable in eclEntityAvail_ so its rows never enter a pool (a $PILOT row
   // with no `undocked` flag would otherwise compose-null on every citizen).
-  var CONTENT_ENTITY_SLOTS = { VENUE: 1, INSTITUTION: 1, CONTACT: 1, PILOT: 1, PILOTROLE: 1, LEADER: 1, PROGRAM: 1, CONGREGATION: 1 }; // resolved code-side, not from fragments
+  var CONTENT_ENTITY_SLOTS = { VENUE: 1, INSTITUTION: 1, CONTACT: 1, PILOT: 1, PILOTROLE: 1, LEADER: 1, PROGRAM: 1, CONGREGATION: 1, EMPLOYER: 1 };
+  // engine.380: $EMPLOYER — the citizen's employer of record by its Business_Ledger name (open businesses, S.bizIdByName
+  // inverted once). Blank, SELF_EMPLOYED, UNTRACKED or an id with no name → no value: the row is not offered to them.
+  var bizNameById_ = null;
+  function employerNameOf_(bizId) {
+    var id = String(bizId || "").trim();
+    if (!/^BIZ-/.test(id)) return "";
+    if (!bizNameById_) { bizNameById_ = {}; var bn = S.bizIdByName || {}; for (var nm in bn) if (bn[nm]) bizNameById_[String(bn[nm]).trim()] = nm; }
+    return bizNameById_[id] || "";
+  } // resolved code-side, not from fragments
 
   // engine.79 item 7 (S357): proving-ground exclusive pools. When a pool named
   // in World_Config eclExclusivePools has enough eligible ledger lines for
@@ -1609,6 +1628,7 @@ function generateCitizensEvents_(ctx) {
       if (CONTENT_ENTITY_SLOTS[slot]) {
         if (eclEntityAvail_[slot] === false) return false; // engine.291: no pilot / no leader this cycle
         if (slot === "LEADER" && selfPop && selfPop === undockedLeaderPop) return false; // never about the leader themselves
+        if (slot === "EMPLOYER" && !employerNameOf_(scopes.employer)) return false; // engine.380: no named employer of record
         continue;
       }
       var frags = ledger.fragments[slot];
@@ -4131,6 +4151,7 @@ function generateCitizensEvents_(ctx) {
         band: lifeState ? lifeState.band : ageGroup,
         occupation: occupation,
         employer: (iEmployerBizCond >= 0 ? String(row[iEmployerBizCond] || "").trim() : ""),   // engine.350: blank fails an employer term
+        employerclass: employerClassOf_(iEmployerBizCond >= 0 ? row[iEmployerBizCond] : ""),   // engine.380: biz / self / untracked / none
         tier: tier,
         heritage: (ctx._heritageTierByPop && ctx._heritageTierByPop[String(popId).trim().toUpperCase()]) || "none",
         // engine.68: fame joins the authoring surface (0 below the 25 bar)
@@ -4542,7 +4563,8 @@ function generateCitizensEvents_(ctx) {
         PILOTROLE: clPilotRole,
         LEADER: undockedLeaderName,
         PROGRAM: clProgram ? clProgram.name : "",
-        CONGREGATION: clCongregation ? clCongregation.name : ""
+        CONGREGATION: clCongregation ? clCongregation.name : "",
+        EMPLOYER: employerNameOf_(entry.ledgerScopes && entry.ledgerScopes.employer) // engine.380
       }, entry.ledgerScopes);
       if (composedText === null) {
         if (entry.eclKey) eclTelemetry.composeNull[entry.eclKey] = (eclTelemetry.composeNull[entry.eclKey] || 0) + 1;

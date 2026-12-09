@@ -31,8 +31,8 @@ pointers:
 
 | # | Task | Owner | Status |
 |---|------|-------|--------|
-| 1 | `generationalWealthEngine.js:897` — `roleSectorCategory_` returns null where it called `sectorCategory_(t, true)`; comment names G-EC54 and this row. Re-pin any suite line that asserted the old tail. Build in a worktree (`git worktree add -B e388 /root/GodWorld-e388 main`). | es | not started |
-| 2 | Suites that load these files on the branch (hoodIncome, retirementLife, mintEmployerPick, intakeExistingRowDoor, educationLoop, careerStage, applyBusinessDynamics, retireeCatchUp …); the findings' `testlits.js` shows 0 quoted-title flips. | es | not started |
+| 1 | `generationalWealthEngine.js:897` — `roleSectorCategory_` returns null where it called `sectorCategory_(t, true)`; comment names G-EC54 and this row. Re-pin any suite line that asserted the old tail. Build in a worktree (`git worktree add -B e388 /root/GodWorld-e388 main`). | es | done 2026-12-09 on branch `e388` (worktree /root/GodWorld-e388) — the tail returns null; hoodIncome T11 |
+| 2 | Suites that load these files on the branch (hoodIncome, retirementLife, mintEmployerPick, intakeExistingRowDoor, educationLoop, careerStage, applyBusinessDynamics, retireeCatchUp …); the findings' `testlits.js` shows 0 quoted-title flips. | es | done 2026-12-09 — 32 suites identical main vs branch, all green; T11's three change asserts fail on main |
 | 3 | Re-predict on the live state after the C121 fire: Income moves at the next fire vs the engine as is (C119 read: POP-00354 76,900 → 111,200, POP-00683 130,600 → 150,700, 0 lowered, 0 businesses). State it before the bench. | es | not started |
 | 4 | Sandbox fire from a live sync taken after C121; read back the prediction, Engine_Errors, 0 Business_Ledger field changes. agy on the diff. | es | not started |
 | 5 | PROD only after the engine.369 Task 3 catch-up has fired on live C121 (else POP-00308's pension prices 28,360, against ruling 16); DEPLOY_HISTORY entry and smoke note. | es | not started |
@@ -70,5 +70,7 @@ pointers:
 None — the builder ruled the shape and the raises 2026-12-09.
 
 ## Changelog
+
+- 2026-12-09 (engine-sheet, S824, overnight) — Tasks 1–2 on branch `e388`. Rebase note: engine.386 (research-build) goes PROD before C120 and edits this file's `collectPropertyTax_`; engine.389's hold (stage 108) is on main. This row's bench (Task 4) is stage 108 + engine.386 + this file, from a post-C121 live sync.
 
 - 2026-12-09 (engine-sheet) — Created from the G-EC54 investigation and the builder's word (open it; keep the two raises).

@@ -239,6 +239,20 @@ if (process.argv.includes('--capture-one-club')) {
   const idle = clubNight(generateCitizensEvents_, SEEDS.slice(0, 10), [game("A's", 'W2')], notPlayed, { ecl: [LEDGER_HDR, BAR_ROW.slice(0, 5).concat(['', BAR_ROW[6], '', 'yes'])], hoods: HOODS, summary: barSummary() });
   check9('23 a club that did not play names no bar, even on a row with no Conditions', !idle.lines.some(l => /from a stool at/.test(l.text)));
   global.getCitizenDialBands_ = prevBands;
+
+  // the real Ripple_Ledger writer keeps both clubs' rows (no merge on the shared causeId / effectType)
+  const stubRipple = global.recordRipple_, hadQ = global.queueAppendIntent_, hadE = global.queueEnsureTabIntent_;
+  const queued = [];
+  global.queueEnsureTabIntent_ = () => {};
+  global.queueAppendIntent_ = (ctx, tab, row) => { if (tab === 'Ripple_Ledger') queued.push(row); };
+  global.recordRipple_ = require('../utilities/rippleLedger.js').recordRipple_;
+  clubNight(generateCitizensEvents_, SEEDS.slice(0, 1), bothFeed, bothWeeks);
+  global.recordRipple_ = stubRipple;
+  if (hadQ === undefined) delete global.queueAppendIntent_; else global.queueAppendIntent_ = hadQ;
+  if (hadE === undefined) delete global.queueEnsureTabIntent_; else global.queueEnsureTabIntent_ = hadE;
+  const gnRows = queued.filter(r => r[4] === 'game-night-texture');
+  check9('24 through the real recordRipple_: a week both clubs played queues two game-night-texture rows, one per club',
+    gnRows.length === 2 && gnRows.some(r => /watched the A's —/.test(r[3])) && gnRows.some(r => /watched the Oaks —/.test(r[3])), JSON.stringify(gnRows.map(r => r[3])));
 }
 function check9(label, cond, detail) { assert(label, cond, detail); }
 

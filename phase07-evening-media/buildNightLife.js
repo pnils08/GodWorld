@@ -72,8 +72,8 @@ function buildNightlife_(ctx) {
   var sportsSeason = S.sportsSeason || "off-season";
   // engine.387: the sports branches read the phase of the games the feed marked (playedClubPhase_, sportsWeekRecord.js)
   var playedPhase = playedClubPhase_(S);
-  // engine.281 (a): the numbers (volume, spot count) follow the week's band; the pools and
-  // labels stay on the phase word (prose)
+  // engine.281 (a): the numbers (volume, spot count) follow the week's band; the vibe and
+  // movement labels follow the played phase above (engine.387)
   var sportsBand = (S.sportsCity && S.sportsCity.band) || "quiet";
 
   // ═══════════════════════════════════════════════════════════════════════════

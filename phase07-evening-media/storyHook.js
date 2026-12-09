@@ -90,7 +90,6 @@ function storyHookEngine_(ctx) {
   var isFirstFriday = S.isFirstFriday || false;
   var isCreationDay = S.isCreationDay || false;
   var creationDayAnniversary = S.creationDayAnniversary;
-  var sportsSeason = S.sportsSeason || "off-season";
   // engine.387: the sports branches read the phase of the games the feed marked (playedClubPhase_, sportsWeekRecord.js)
   var playedPhase = playedClubPhase_(S);
   var season = S.season || "Spring";

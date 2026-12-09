@@ -21,7 +21,7 @@ pointers:
 
 **Rows:** engine.380 · **Owner:** engine-sheet
 
-**Status: plan, not ready to build — Task 2 (the builder's answers) gates the gates.** Tasks 1 and 3 are engineering and can go first.
+**Status: Task 2 ruled (R1–R8, 2026-12-09); Task 4 builds next, the 73 blank-employer rows wait on engine.390.**
 
 ## Where it stands (C119; `output/engine-sheet/2026-12-09-e380/findings.md`)
 
@@ -45,7 +45,7 @@ pointers:
 | # | Task | Owner | Status |
 |---|------|-------|--------|
 | 1 | **Live ECL read** (read-only pull of Event_Content_Ledger): every active row with work words — conditions, source, tags; the es-1124 shift rows' live Conditions; the `lifestate=working` down-lines. Count against C119 recipients by employer class. Output beside the findings. | es | done 2026-12-09 — `eclread.js` / `.json`, `eclshift.js` / `.out` |
-| 2 | **Builder answers** to the open questions (sim judgment): who counts as employed for work-life lines; the 73 titled blank-employer adults; self-employed "colleague" bonds; the teen first paycheck; athletes on shift lines; the `[Adulthood]` line. | builder | not started |
+| 2 | **Builder answers** to the open questions (sim judgment): who counts as employed for work-life lines; the 73 titled blank-employer adults; self-employed "colleague" bonds; the teen first paycheck; athletes on shift lines; the `[Adulthood]` line. | builder | done 2026-12-09 — R1–R8 |
 | 3 | **Engine, no sim judgment:** (a) an `employerclass` ECL field — `biz` / `self` / `untracked` / `none` from EmployerBizId (Status read separately) — in `CONTENT_LEDGER_DSL_FIELDS` + the scope (`generateCitizensEvents.js:4107-4195`), so a row can carry whichever answer Q1 lands (it does not decide who counts as employed); (b) an `EMPLOYER` entity slot fed from EmployerBizId and a Business_Ledger id→name map (open businesses; blank / sentinel compose-nulls, dropping the row, `:1667`); (c) — moved to Task 4: CareerState `employer=` from the record changes what a citizen's log row says; it goes with the builder's answer to Q8. Suites; nothing draws differently until rows use (a)/(b). Worktree branch. | es | (a)(b) built 2026-12-09 on branch `e380` (worktree /root/GodWorld-e380); bench and PROD with Tasks 4–6 |
 | 4 | **Gates per Task 2:** `previousEveningPool_` coworkers (`:2174`), `occupationPoolFor_` (`:3810`), career texture workplace / colleague / shift strings (`runCareerEngine.js:~1415-1700`), conduct coworker lines (`runConductEngine.js:125-135`), game-night "at work" (`applyGameNightMoments.js:169`), youth first-job lines (`runYouthEngine.js:253,:263`), the `[Adulthood]` line (`educationCareerEngine.js:1371`), the bond wording (`bondEngine.js:2422`). Before/after on live data: who loses which line. | es | not started |
 | 5 | **Live ECL rows** (a sheet write — the builder's go): `employed` on the es-1124 shift rows and the `lifestate=working` down-lines; `$EMPLOYER` in rows the builder picks; the fellowship-hall wording. Dry-run, apply, read back. | es + builder | not started |
@@ -69,6 +69,19 @@ pointers:
 7. The fellowship-hall row: reword the volunteer chore ("took the job at the back…") so it does not read as employment?
 8. The CareerState log line says `employer=small|large|public` (a dice draw, not the citizen's employer): write the employer of record there instead (your "name the employer" reading), or drop the field from the log line?
 
+## Builder rulings (2026-12-09 morning, option labels verbatim)
+
+| # | Question | Ruling | Means |
+|---|---|---|---|
+| R1 | Who draws boss / coworker / shift / paycheck lines (Q1) | "Ledger + off-ledger jobs" | `employerclass` biz or untracked; self-employed get own-work lines without a boss or coworkers |
+| R2 | The 73 titled adults with a blank employer (Q2) | "Working, workplace unknown" — then, asked how hiring treats them: superseded by **engine.390** ("Open engine.390, plan first"): the 12 with a layoff on record become Unemployed, the 61 never placed take the off-ledger marker | work lines follow R1 once engine.390 sorts the 73 |
+| R3 | "Not just a colleague" between self-employed (Q3) | "Keep as is" | no change |
+| R4 | Teen first-job lines (Q4) | "Only with a job" | youth "first paycheck" / "first shift" gate on an employer of record |
+| R5 | Athletes on the es-1124 shift lines (Q5) | "Working trades only" | the two coworker shift rows exclude the sports layer |
+| R6 | The `[Adulthood]` line (Q6) | "Name employer; fix wording" | name the employer when placed; no "first paycheck in hand" with "seeking work" |
+| R7 | The fellowship-hall row (Q7) | "Reword as volunteering" | one live ECL row edit (Task 5), e.g. "took the spot at the back of the fellowship hall…" |
+| R8 | CareerState log `employer=` (Q8) | "The real employer" | the employer of record on the log line |
+
 ## Reviews reconciled
 
 | Review | Lane | Pointer | Result |
@@ -78,6 +91,7 @@ pointers:
 
 ## Changelog
 
+- 2026-12-09 (engine-sheet, S824, morning) — Builder rulings R1–R8 (table). Q2 opened engine.390 (Unemployed as a status). The external review (one, after Task 2 per the advisor) goes on the Task 4 build.
 - 2026-12-09 (engine-sheet, S824, 11:0x) — Overlap (research-build's word): engine.387 (branch `e387-night`) edits the same ECL code — `generateCitizensEvents.js` (slot binding, `previousEveningPool_`) and `loadEventContentLedger.js` (night condition terms). Whichever lands on main second rebases and re-benches; engine.387 holds SANDBOX 1004 now.
 - 2026-12-09 (engine-sheet, S824, overnight, later) — agy on the Task 3 diff SHIP-WITH-FIXES, checked and folded (1e71ac064): $EMPLOYER names from the cached Business_Ledger by BIZ_ID (a duplicate name no longer drops one; 0 live duplicates), ids upper-cased, no EmployerBizId column = blank class failing every term. Its Task 1 gap checked: 0 live rows carry employerclass, an EMPLOYER fragment or $EMPLOYER (`eclslot.js`). Noted: `employerclass!=self` is true for a blank employer (the class is `none`, never blank) — the enum's meaning, as `lifestate` has.
 - 2026-12-09 (engine-sheet, S824, overnight, later) — Task 3 (a)(b) on branch `e380`: `employerclass` term (biz / self / untracked / none) and the `$EMPLOYER` slot (Business_Ledger name of the employer of record; a row carrying it is offered only to a citizen with a named employer). No live row uses either, so no draw changes; employerCondition +7.

@@ -248,6 +248,7 @@ Verified: bench fire with a forced retirement of (a) a tracked Tier 4 renter liv
 | 15 | Bishop Vermeer, Retired and still the cathedral's LeaderPOPID | "Leave him like Bubic and Rushing (Recommended)" (2026-12-09) | `retireeKeepsJob` with POP-00128, POP-00129; who follows him is engine.378 |
 
 | 16 | Cathy Skeet (POP-00308): the engine prices "Elder Tech Liaison" as a tech job (the word "tech", `sectorCategory_`) — 74,360, not the 28,360 from her skills shown for ruling 14 (the read that priced it left `runCareerEngine.js` out) | "$74,360, how the engine prices her title (Recommended)" (2026-12-09) | no change to the build; the tech rule is G-EC54 |
+| 17 | POP-00594 Robert Corliss and POP-00310 Arnie Carter: the people-title table prices "Engineer" and "Legal" — catch-up pensions 80,800 and 46,120 (skills: 36,800, 29,040) | "Keep the engine's numbers (Recommended)" (2026-12-09) | no change to the build; the table's loose words are engine.389; the business-list fall-through is engine.388, after C121 |
 
 He also asked the retirement and death ages; answered from `generationalEventsEngine.js:83-84, 1393-1429`: retirement rolls from 68 (2% a week, 5% from 70, half for Tier 4, doubled in December, ×1.5 in January; one a week, two in Dec/Jan; Active, not an office holder); death has no floor — 0.01% a week under 65, 0.1% from 65, 0.5% from 75, 1% from 80, 2% from 85, 5% from 90, raised by a health line, winter and a stress holiday.
 

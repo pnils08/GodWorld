@@ -3,8 +3,10 @@
  *   (a) decay-without-offset: a neighborhood metric WORSENING cycle-over-cycle
  *       (Sentiment dropping, RetailVitality dropping, CrimeIndex rising,
  *       HousingPressure rising) with no matching initiative active in
- *       that neighborhood. Severity scales with whether any policy mitigator
- *       is active per-neighborhood.
+ *       that neighborhood. A HousingPressure rise while that hood's
+ *       trajectory is growth is the strain of a growing block, not a decay
+ *       signal. No trajectory on the row is not growth. Severity scales
+ *       with whether any policy mitigator is active per-neighborhood.
  *   (b) production-without-consumption: WorldEvents_V3_Ledger events in a
  *       domain with zero Edition_Coverage_Ratings rows for that domain. Emits
  *       type='coverage-gap' (NOT math-imbalance — this is an editorial
@@ -44,9 +46,12 @@
  *          description so it reaches the writer. `decaySignals` keeps its
  *          existing delta-only string format — parsers downstream are
  *          unchanged. Severity and pattern type are untouched.
+ *   1.4.0  A HousingPressure rise on a hood whose trajectory is growth is
+ *          not pushed into decaySignals. Missing trajectory still counts
+ *          the rise. Other decay metrics are unchanged.
  */
 
-const VERSION = '1.3.0';
+const VERSION = '1.4.0';
 
 // Decay-direction thresholds. Calibrated from observed C92→C93 deltas:
 // typical Sentiment movement ±0.01-0.02, CrimeIndex ±0/+1, RetailVitality
@@ -179,7 +184,10 @@ function detect(ctx) {
         decaySignals.push(`CrimeIndex +${dCrime}`);
         decayedMetrics.push('CrimeIndex');
       }
-      if (dDisp >= HOUSING_PRESSURE_RISE) {
+      // Growth raises this number. Calling that rise decay hands the paper a
+      // shrinking block. No trajectory on the row is not treated as growth.
+      const traj = String(n.NeighborhoodTrajectory || n.Trajectory || '').trim().toLowerCase();
+      if (dDisp >= HOUSING_PRESSURE_RISE && traj !== 'growth') {
         decaySignals.push(`HousingPressure +${dDisp.toFixed(3)}`);
         decayedMetrics.push('HousingPressure');
       }

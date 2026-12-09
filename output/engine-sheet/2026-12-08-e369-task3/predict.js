@@ -10,7 +10,7 @@ const { getSheetData } = require('/root/GodWorld/lib/sheets');
   const tab = T => ({ getLastRow: () => T.length, getLastColumn: () => T[0].length, getRange: (r, c, nr, nc) => ({ getValues: () => T.slice(r - 1, r - 1 + nr).map(x => x.slice(c - 1, c - 1 + nc)) }) });
   const sb = { Logger: { log() {} }, console, openSimSpreadsheet_: () => ({ getSheetByName: n => n === 'Economic_Parameters' ? { getDataRange: () => ({ getValues: () => econ }) } : null }) };
   vm.createContext(sb);
-  for (const f of ['utilities/citizenDerivation.js', 'phase05-citizens/educationCareerEngine.js', 'phase05-citizens/generationalWealthEngine.js', 'phase04-events/generationalEventsEngine.js'])
+  for (const f of ['utilities/citizenDerivation.js', 'phase05-citizens/runCareerEngine.js', 'phase05-citizens/educationCareerEngine.js', 'phase05-citizens/generationalWealthEngine.js', 'phase04-events/generationalEventsEngine.js'])
     vm.runInContext(fs.readFileSync(path.join(W, f), 'utf8'), sb, { filename: f });
   const H = L[0], i = n => H.indexOf(n);
   const rows = L.slice(1).map(r => r.slice());

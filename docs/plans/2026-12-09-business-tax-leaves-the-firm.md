@@ -1,0 +1,86 @@
+---
+title: Business Tax Leaves The Firm Plan
+created: 2026-12-09
+updated: 2026-12-09
+type: plan
+tags: [engine, economy, active]
+sources:
+  - docs/research/2026-12-08-grok-city-economy.md §6 and its 2026-12-09 changelog lines
+  - docs/research/2026-12-09-grok-adversarial-economy-evening.md §1-2
+  - phase05-citizens/applyBusinessDynamics.js, phase05-citizens/generationalWealthEngine.js (collectPropertyTax_, applyOwnerDraw_), phase02-world-state/applyInitiativeImplementationEffects.js (cityRevenueConfig_, postTreasuryRevenue_)
+pointers:
+  - "[[../engine/ROLLOUT_PLAN]] — engine.386"
+---
+
+# Business Tax Leaves The Firm Plan
+
+**Builder's words (2026-12-09):** the business levy → "Cut firm revenue"; "groks idea on the business revenue is clever cause it does hit the owners pocket ultimately and it can cause a business to shrink". On the order (2026-12-09): "on the tax we have time to build this before sunday and it doesnt need to be assigned to es, you can take it here. but one this at a time , we can work the evening-phase in this session and the economy work if es doesnt free up". research-build's reading: the tax is built here, ahead of the evening job, because C120 is its only tax day until C172; engine-sheet was mid-job when the order was given.
+
+**Goal:** on tax day the business tax the city books is money that left each firm's Annual_Revenue the same Cycle — one transfer, both sides equal to the dollar — live before the C120 fire, Sun 2026-12-13.
+
+**Rows:** engine.386 · **Owner:** research-build
+
+## What the code does today (read 2026-12-09)
+
+- `collectPropertyTax_` (generationalWealthEngine.js:1982-1990) reads Business_Ledger, sums `max(0, Annual_Revenue)`, posts `round(sum × businessTaxRate)` as one BUSINESS-TAX treasury row. No firm is debited: the money comes from nowhere.
+- `applyBusinessDynamics_` is the only Annual_Revenue writer (applyBusinessDynamics.js:17-19): one range intent, priority 90 (:870), revenue from `bizDriftOne_` :520. It runs at Phase5-BusinessDynamics, before Phase5-GenerationalWealth (godWorldEngine2.js:742 / :771, and :2470 / :2499).
+- `applyOwnerDraw_` (:144) and `collectPropertyTax_` (:183) read the sheet, which holds last Cycle's committed revenue until Phase 10. So a debit this Cycle reaches the owner's draw next Cycle.
+- Tax day: position `taxDayCyclePosition` (16 → C120, then C172), gap guard `TAX_DAY_MIN_GAP` 26 on `S.treasury.lastTaxCycle`. `S.treasury` is set in Phase 2 (applyInitiativeImplementationEffects.js:1014), so the business step can read it.
+- C119 dump: 292 rows, 0 blank BIZ_ID, 0 winding down, 285 with revenue above 0. City sum today: round(9,598,729,300 × 0.01) = 95,987,293; sum of each firm's own rounded 1% = 95,987,296.
+
+## Design (engineering call)
+
+The business step owns both sides of the business tax; `collectPropertyTax_` stops inventing it.
+
+1. **One test for "is it tax day"** — `taxDayDue_(ctx, cycle, cfg)` beside `cityRevenueConfig_` (phase02): position matches and the gap guard passes. `collectPropertyTax_` calls it in place of its two inline lines (its throws for a missing treasury / hood table / Household_Ledger stay where they are). `businessTaxRateToday_(ctx, cycle)` (same file) returns `businessTaxRate` when the rate is above 0, the position matches, the treasury balance is finite and no BUSINESS-TAX row sits inside the gap; a tax-day position with no treasury logs an engine error and returns 0 (no firm is charged for a tax the city cannot book). The business side keeps its **own** last-tax Cycle: `readTreasuryLedger_` (:1304-1327) sets `lastTaxCycle` from PROPERTY-TAX rows only, and the business tax no longer rides inside the property-tax call — if property tax throws on tax day (no hood table, no Household_Ledger) the firms have still paid, and a dial moved to retry the households must not bill the firms again. `lastBusinessTaxCycle` is read off BUSINESS-TAX rows the same way and carried on `S.treasury`.
+2. **The debit** — in `applyBusinessDynamics_`, a row with a BIZ_ID and stored revenue above 0 owes `levy = round(stored revenue × rate)` — the same base, row for row, the city sums today. Open firm: `bizDriftOne_` takes `inputs.taxLevy` and returns `round(revenue × (1 + growth/100/52)) − levy` at the one assignment (:520), so the closure floor test (:789-790), the hood tallies and the spot card all read the taxed number; the levy rides `parts.tax` for engine.375. Firm closing this Cycle: same (it went through the drift). Firm already winding down: `stored − levy` (the city taxes its row today; it still does). A row with no BIZ_ID stays untouched and pays nothing (0 such rows live).
+3. **The credit** — after the loop, beside the range intent: `postTreasuryRevenue_(ctx, 'BUSINESS-TAX', Σ levy, '<n> firms paid <rate as a percent> of revenue')` (the rate printed from the dial), `S.treasury.lastBusinessTaxCycle = cycle`, and `S.businessTax = { total, firms, rate }`. Both intents are queued together or not at all, and land in one executor pass (persistenceExecutor.js:112-115 sorts updates by priority: the treasury append at 5, the revenue range at 90); a fire that dies between them is engine.95's case, the same as every treasury row against its source write.
+4. **`collectPropertyTax_`** — the business branch becomes `results.businessTax = S.businessTax ? S.businessTax.total : 0`: no sheet read, no post. The city TAX_DAY hook line keeps "and $X in business tax" from that number. If the business step failed, no firm paid and the line says nothing of business tax.
+5. No new dial, no new tab, no new column. `businessTaxRate` and `taxDayCyclePosition` stay the dials. No new citizen line: the owner's draw moves next Cycle through the code that already exists (a life line only when the draw moves 10% or more — none on the C119 books).
+
+**What does not change:** which rows the city taxes; the rate; Growth_Rate (the levy is off the drift's growth path — a taxed firm's growth number and decline streak are what they would have been); the PROPERTY-TAX side; the treasury tab's shape. BUSINESS-TAX now lands before the Cycle's court rows and PROPERTY-TAX (judicialLifecycle.js:696, :704 post between the two steps), so those rows' BalanceAfter read about $96M higher than before; the closing balance moves only by the rounding ($3 on the C119 books).
+
+**Readers (checked 2026-12-09):** on the C120 dump every paying firm's revenue is down about its 1% against the prior dump. Jordan's desk gets the cause (the city TAX_DAY line names the business tax). The food desk (`buildFoodSlice.js:55-72`), the economy and economic slices' per-firm revenue moves (`buildEconomySlice.js:62-70`, `buildEconomicSlice.js:405-416`) and an owner's work wake ("revenue was $X last cycle", `cron-work-wake.js:160-171`) show the drop with nothing naming the tax — Task 6.
+
+## Tasks
+
+| # | Task | Owner | Status |
+|---|------|-------|--------|
+| 1 | Build in a worktree (branch `e386-business-tax`): `taxDayDue_` + `businessTaxRateToday_` (applyInitiativeImplementationEffects.js); `bizDriftOne_` levy + `applyBusinessDynamics_` loop, post, `S.businessTax` (applyBusinessDynamics.js); `collectPropertyTax_` reads it (generationalWealthEngine.js). Tests: applyBusinessDynamics.test.js (levy on open / closing / winding-down / blank revenue / non-positive revenue / no-id row; off tax day byte-identical; Growth_Rate and streak unchanged by the levy; a firm at the floor with a full streak closes on the taxed number), cityRevenue.test.js (predicate: position, gap, rate 0, no treasury; end to end with the real business step — Σ debits = the BUSINESS-TAX row = the hook's number; business step failed → no row, no clause). The three suites that run the business step get the predicate as a global. Each new pin fails with the change removed | rb | not started |
+| 2 | One external review, agy (no codex window is up 2026-12-09; the builder named agy this session's adversarial reviewer): this plan before the build is final, then the one re-review on the diff — trick code, silent fallbacks, a path where one side posts without the other. Findings checked at the line and folded | rb / codex | not started |
+| 3 | Sandbox proof on the exact candidate, live-synced state, shared sandbox (tell engine-sheet first; one unproven change in flight). Fire C120 twice from the same synced state — baseline (PROD code) and candidate: for every firm `candidate revenue = baseline revenue − levy`, Growth_Rate identical, closures and streak state identical, BUSINESS-TAX row = Σ levy (95,987,296 if the sync still holds the C119 books), every other treasury row's Amount identical, the closing balance differs by exactly that row's change (+3; per-row BalanceAfter is expected to differ), TAX_DAY city hook carries the number, 0 new Engine_Errors. Then C121 from each C120 end state (baseline and candidate): the owner Incomes of the 28 owner firms differ by the draw share of the levy and nothing else does; no draw line of 10%+. The candidate is PROD's files plus this diff only — engine-sheet's engine.369 Task 3 (on the sandbox now, held for after C120) is not in it | rb | not started |
+| 4 | PROD `clasp push` with the smoke-test note before the C120 fire (Sun 2026-12-13); DEPLOY_HISTORY | rb | not started |
+| 5 | Read C120 live: Business_Ledger revenue against the prediction script, the BUSINESS-TAX row, the hook; C121: the owners' draws. engine.271 (engine-sheet's C120 tax-day read) is told the new number, row order and note before the push | rb | not started |
+| 6 | Readers name the tax: on a Cycle whose deck carries the city TAX_DAY line with a business-tax amount, the food, economy and economic slices and the owner's work wake carry one fact — business tax was collected this Cycle, each firm's revenue is down by its levy. Node side (no engine deploy); on main before Mon 2026-12-14 06:15, landed outside the newsroom windows | rb | not started |
+
+## Acceptance
+
+1. On tax day every Business_Ledger row with a BIZ_ID and revenue above 0 ends the Cycle at its drifted revenue minus round(1% of its stored revenue); every other Cycle the step's output is byte-identical to today's — proven by the suites and the bench A/B.
+2. The BUSINESS-TAX treasury row equals the sum of the firms' debits to the dollar — proven by the bench and the C120 live read.
+3. No path posts the credit without the debit or the debit without the credit — proven by the tests named in Task 1.
+4. The owner's draw the next Cycle is computed from the taxed revenue — proven by the bench C121 fire and the C121 live read.
+
+## Reviews reconciled
+
+| Review | Lane | Pointer | Result |
+|---|---|---|---|
+| City economy §6 (the idea) | grok | [[../research/2026-12-08-grok-city-economy]] | read-only |
+| Adversarial check of the reading | grok | [[../research/2026-12-09-grok-adversarial-economy-evening]] | read-only |
+
+### Agreed
+
+- The debit sits on the business step's one revenue assignment; a write from `collectPropertyTax_` would be a second writer queued after the draw has read the sheet (adversarial §2).
+- Revenue is never re-derived, so each tax day's cut stays in the base (adversarial §1; applyBusinessDynamics.js:520).
+- The owner's pocket moves the Cycle after (adversarial §1; generationalWealthEngine.js:144 vs :183, the Phase-10 intent).
+
+### Needs proof
+
+- "It can cause a business to shrink": on the C119 books a 1% cut moves 0 firms across the closure floor and adds to no decline streak (adversarial §1). The bench A/B shows whether any closure or shed differs.
+
+### New concepts
+
+- A levy that adds to the decline streak or lowers Growth_Rate (so tax day could start a shed) — held; not what the builder ruled, and the rate is his dial.
+
+## Changelog
+
+- 2026-12-09 (research-build, S823) — Created on the builder's word; design from the code read and grok's two notes.

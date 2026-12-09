@@ -1,0 +1,1173 @@
+{
+ "playoffs": {
+  "texture": [
+   {
+    "domain": "SPORTS",
+    "neighborhood": "Jack London",
+    "textureKey": "playoff_energy",
+    "reason": "Playoff energy at sports bars and venues",
+    "intensity": "high",
+    "signalChain": [
+     {
+      "agent": "Story Editor",
+      "engine": "textureTriggerEngine_",
+      "detected": "playoff_energy",
+      "value": "high",
+      "context": "Playoff energy at sports bars and venues",
+      "timestamp": "Phase7"
+     }
+    ]
+   },
+   {
+    "domain": "SPORTS",
+    "neighborhood": "Downtown",
+    "textureKey": "watch_party_crowds",
+    "reason": "Watch party crowds gathering",
+    "intensity": "moderate",
+    "signalChain": [
+     {
+      "agent": "Story Editor",
+      "engine": "textureTriggerEngine_",
+      "detected": "watch_party_crowds",
+      "value": "moderate",
+      "context": "Watch party crowds gathering",
+      "timestamp": "Phase7"
+     }
+    ]
+   },
+   {
+    "domain": "SPORTS",
+    "neighborhood": "",
+    "textureKey": "playoff_buzz",
+    "reason": "Playoff buzz in conversations citywide",
+    "intensity": "moderate",
+    "signalChain": [
+     {
+      "agent": "Story Editor",
+      "engine": "textureTriggerEngine_",
+      "detected": "playoff_buzz",
+      "value": "moderate",
+      "context": "Playoff buzz in conversations citywide",
+      "timestamp": "Phase7"
+     }
+    ]
+   },
+   {
+    "domain": "GENERAL",
+    "neighborhood": "",
+    "textureKey": "quiet_cycle",
+    "reason": "Unusually quiet cycle",
+    "intensity": "low",
+    "signalChain": [
+     {
+      "agent": "Story Editor",
+      "engine": "textureTriggerEngine_",
+      "detected": "quiet_cycle",
+      "value": "low",
+      "context": "Unusually quiet cycle",
+      "timestamp": "Phase7"
+     }
+    ]
+   }
+  ],
+  "hooks": [
+   {
+    "hookId": "uuid-1-x",
+    "domain": "SPORTS",
+    "neighborhood": "",
+    "priority": 3,
+    "text": "PLAYOFFS: Championship stakes. Fan fever, watch parties, team coverage. All-hands sports desk.",
+    "linkedArcId": null,
+    "hookType": "sports",
+    "suggestedDesks": "Sports Desk",
+    "cycle": 120,
+    "cycleOfYear": 16,
+    "themes": [
+     "rhythm",
+     "legacy",
+     "pulse",
+     "fight"
+    ],
+    "suggestedJournalist": "P Slayer",
+    "suggestedAngle": "conflict/tension coverage",
+    "voiceGuidance": "Voice: Raw, passionate, unapologetically fan-voiced\nOpening: Confrontational or sensory - city sounds, smells, fan experiences\nThemes: Heartbeat, Pulse, Fight, Loyalty, This city, Noise\nSample: \"Oakland's got a pulse, even when the franchise forgets to feel it\"\nMode: Allow more narrative depth.",
+    "matchConfidence": "high",
+    "signalChain": [
+     {
+      "agent": "Story Editor",
+      "engine": "storyHookEngine_",
+      "detected": "sports",
+      "value": 3,
+      "context": "PLAYOFFS: Championship stakes. Fan fever, watch pa",
+      "timestamp": "Phase7"
+     }
+    ]
+   }
+  ],
+  "seeds": [
+   {
+    "seedId": "uuid-1",
+    "text": "Playoff tension ripples through neighborhoods. Hope and anxiety.",
+    "domain": "SPORTS",
+    "neighborhood": "Jack London",
+    "priority": 2,
+    "seedType": "sports",
+    "cycle": 120,
+    "calendarContext": {
+     "holiday": "none",
+     "isFirstFriday": false,
+     "isCreationDay": false,
+     "sportsSeason": "playoffs"
+    },
+    "suggestedCitizens": [],
+    "linkedStorylineId": null,
+    "suggestedJournalist": null,
+    "suggestedAngle": null,
+    "voiceGuidance": null,
+    "matchConfidence": "none",
+    "priorityScore": null,
+    "priorityComponents": null,
+    "bylineCandidate": null,
+    "bylineConfidence": null,
+    "bylineRationale": null
+   },
+   {
+    "seedId": "uuid-2",
+    "text": "Sports bars and watch parties gather the faithful. Community viewing.",
+    "domain": "NIGHTLIFE",
+    "neighborhood": "Jack London",
+    "priority": 2,
+    "seedType": "sports",
+    "cycle": 120,
+    "calendarContext": {
+     "holiday": "none",
+     "isFirstFriday": false,
+     "isCreationDay": false,
+     "sportsSeason": "playoffs"
+    },
+    "suggestedCitizens": [],
+    "linkedStorylineId": null,
+    "suggestedJournalist": null,
+    "suggestedAngle": null,
+    "voiceGuidance": null,
+    "matchConfidence": "none",
+    "priorityScore": null,
+    "priorityComponents": null,
+    "bylineCandidate": null,
+    "bylineConfidence": null,
+    "bylineRationale": null
+   }
+  ],
+  "nightlife": {
+   "spots": [
+    "Harbor Tap"
+   ],
+   "spotDetails": [
+    {
+     "bizId": "BIZ-1",
+     "name": "Harbor Tap",
+     "neighborhood": "Jack London",
+     "sector": "Bar / nightlife"
+    }
+   ],
+   "volume": 4,
+   "vibe": "game-night",
+   "movement": "normal",
+   "weatherImpact": 1,
+   "trafficLoad": 1,
+   "economicInfluence": "normal",
+   "calendarContext": {
+    "holiday": "none",
+    "holidayPriority": "none",
+    "isFirstFriday": false,
+    "isCreationDay": false,
+    "sportsSeason": "playoffs"
+   }
+  },
+  "food": {
+   "restaurants": [
+    "Grand Supper",
+    "Lake Table"
+   ],
+   "restaurantDetails": [
+    {
+     "bizId": "BIZ-3",
+     "name": "Grand Supper",
+     "neighborhood": "Temescal",
+     "sector": "Restaurant"
+    },
+    {
+     "bizId": "BIZ-4",
+     "name": "Lake Table",
+     "neighborhood": "Lake Merritt",
+     "sector": "Restaurant"
+    }
+   ],
+   "fast": [
+    "Slice Stop",
+    "Corner Fry"
+   ],
+   "fastDetails": [
+    {
+     "bizId": "BIZ-7",
+     "name": "Slice Stop",
+     "neighborhood": "Uptown",
+     "sector": "Fast Food"
+    },
+    {
+     "bizId": "BIZ-5",
+     "name": "Corner Fry",
+     "neighborhood": "Downtown",
+     "sector": "Fast Food"
+    }
+   ],
+   "trend": "Playoff tension dining - sports bar surge",
+   "economicInfluence": "normal",
+   "calendarContext": {
+    "holiday": "none",
+    "holidayPriority": "none",
+    "isFirstFriday": false,
+    "isCreationDay": false,
+    "sportsSeason": "playoffs"
+   }
+  },
+  "media": {
+   "tv": [
+    "Fall Premieres"
+   ],
+   "movies": [
+    "Autumn Roads"
+   ],
+   "streaming": "documentary run",
+   "sportsBroadcast": "Oakland Sports Tonight - Playoff Special",
+   "mediaInfluence": "standard",
+   "specialProgramming": "",
+   "calendarContext": {
+    "holiday": "none",
+    "holidayPriority": "none",
+    "isFirstFriday": false,
+    "isCreationDay": false,
+    "sportsSeason": "playoffs"
+   }
+  },
+  "packet": "═══════════════════════════════════════════════════════\nCYCLE 120 — MEDIA PACKET\n═══════════════════════════════════════════════════════\n\n1. CITYPULSE SNAPSHOT\n───────────────────────────────────────────────────────\nPopulation: stable\nEmployment: steady\nEconomy: stable\nEconomic Mood: 50/100\nHealth baseline: normal\n\n── Calendar ──\nSeason: Fall\nHoliday: none\nFirst Friday: no\nCreation Day: no\nSports Season: playoffs\n\n── Weather ──\nConditions: clear (impact 1)\nWeather Mood: neutral (comfort: ?)\n\nChaos Events: 0\n\n2. DEMOGRAPHIC NOTES\n───────────────────────────────────────────────────────\nIntake: 0\nAged: 0\nMigration Drift: 0\nNew Citizens: 0\nPromotions: 0\n\n3. COMMUNITY BEHAVIOR NOTES\n───────────────────────────────────────────────────────\nEvents Generated: 0\nIssues: (none)\nPattern: none\nShockFlag: none\n\nWorld Events:\n  - (none)\n\n4. PUBLIC SAFETY & HEALTH WATCH\n───────────────────────────────────────────────────────\nCivic Load: stable (score: 0)\nEvening Safety: calm\nCity Sentiment: 0\n\n5. ECONOMIC SIGNALS\n───────────────────────────────────────────────────────\nEconomic Mood: 50/100\n\n6. MEDIA LANDSCAPE\n───────────────────────────────────────────────────────\nCoverage Intensity: minimal\nCrisis Saturation: 0%\nPublic Attention: normal\n\n7. STORY SEEDS & HOOKS\n───────────────────────────────────────────────────────\n  (no seeds)\n\n8. EVENT ARCS\n───────────────────────────────────────────────────────\n  (no active arcs)\n\n9. NAMED SPOTLIGHTS\n───────────────────────────────────────────────────────\n  (no spotlights)\n\n10. BONDS & RELATIONSHIPS\n───────────────────────────────────────────────────────\n  (no new bonds)\n\n11. EVENING CYCLE SIGNALS\n───────────────────────────────────────────────────────\nStreaming Trend: (none)\nSports: Oakland Sports Tonight\nFamous Sightings: (none)\nRestaurants: (none)\nFood Trend: normal\nCity Events: (none)\nNightlife: (none)\nNightlife Volume: 0/10 (steady)\nEvening Traffic: light\n\n12. CROWD MAP\n───────────────────────────────────────────────────────\n\n13. EDITOR'S NOTES\n───────────────────────────────────────────────────────\nCycleWeight: low-signal (score: 0)\nWeightReason: (none)\nSummaryLine: (none)\nPLAYOFF SEASON - heightened sports attention\n\n14. CULTURAL INDEX\n───────────────────────────────────────────────────────\n  (none)\n\n═══════════════════════════════════════════════════════\nEND OF CYCLE 120 MEDIA PACKET\n═══════════════════════════════════════════════════════",
+  "cityEvents": [
+   {
+    "name": "Jack London Playoff Tailgate",
+    "neighborhood": "Jack London",
+    "tags": [
+     "sportsSeason:playoffs",
+     "source:sports",
+     "pool:Playoffs"
+    ],
+    "weight": 1
+   },
+   {
+    "name": "Downtown Playoff Watch Zone",
+    "neighborhood": "Downtown",
+    "tags": [
+     "sportsSeason:playoffs",
+     "source:sports",
+     "pool:Playoffs"
+    ],
+    "weight": 1
+   },
+   {
+    "name": "Lake Merritt Fan Gathering",
+    "neighborhood": "Lake Merritt",
+    "tags": [
+     "sportsSeason:playoffs",
+     "source:sports",
+     "pool:Playoffs"
+    ],
+    "weight": 1
+   },
+   {
+    "name": "Jack London Pre-Game Block Party",
+    "neighborhood": "Jack London",
+    "tags": [
+     "sportsSeason:playoffs",
+     "source:sports",
+     "pool:SportsBase"
+    ],
+    "weight": 1
+   }
+  ],
+  "cityEventsContext": {
+   "holiday": "none",
+   "holidayPriority": "none",
+   "isFirstFriday": false,
+   "isCreationDay": false,
+   "sportsSeason": "playoffs",
+   "eventCount": 4
+  }
+ },
+ "championship": {
+  "texture": [
+   {
+    "domain": "SPORTS",
+    "neighborhood": "Jack London",
+    "textureKey": "championship_fever",
+    "reason": "Championship fever gripping the waterfront",
+    "intensity": "high",
+    "signalChain": [
+     {
+      "agent": "Story Editor",
+      "engine": "textureTriggerEngine_",
+      "detected": "championship_fever",
+      "value": "high",
+      "context": "Championship fever gripping the waterfront",
+      "timestamp": "Phase7"
+     }
+    ]
+   },
+   {
+    "domain": "SPORTS",
+    "neighborhood": "Downtown",
+    "textureKey": "championship_anticipation",
+    "reason": "City-wide championship anticipation",
+    "intensity": "high",
+    "signalChain": [
+     {
+      "agent": "Story Editor",
+      "engine": "textureTriggerEngine_",
+      "detected": "championship_anticipation",
+      "value": "high",
+      "context": "City-wide championship anticipation",
+      "timestamp": "Phase7"
+     }
+    ]
+   },
+   {
+    "domain": "SPORTS",
+    "neighborhood": "",
+    "textureKey": "team_colors_everywhere",
+    "reason": "Team colors visible on every block",
+    "intensity": "high",
+    "signalChain": [
+     {
+      "agent": "Story Editor",
+      "engine": "textureTriggerEngine_",
+      "detected": "team_colors_everywhere",
+      "value": "high",
+      "context": "Team colors visible on every block",
+      "timestamp": "Phase7"
+     }
+    ]
+   },
+   {
+    "domain": "COMMUNITY",
+    "neighborhood": "",
+    "textureKey": "united_fanbase",
+    "reason": "City united behind the team",
+    "intensity": "high",
+    "signalChain": [
+     {
+      "agent": "Story Editor",
+      "engine": "textureTriggerEngine_",
+      "detected": "united_fanbase",
+      "value": "high",
+      "context": "City united behind the team",
+      "timestamp": "Phase7"
+     }
+    ]
+   },
+   {
+    "domain": "GENERAL",
+    "neighborhood": "",
+    "textureKey": "quiet_cycle",
+    "reason": "Unusually quiet cycle",
+    "intensity": "low",
+    "signalChain": [
+     {
+      "agent": "Story Editor",
+      "engine": "textureTriggerEngine_",
+      "detected": "quiet_cycle",
+      "value": "low",
+      "context": "Unusually quiet cycle",
+      "timestamp": "Phase7"
+     }
+    ]
+   }
+  ],
+  "hooks": [
+   {
+    "hookId": "uuid-1-x",
+    "domain": "SPORTS",
+    "neighborhood": "",
+    "priority": 3,
+    "text": "CHAMPIONSHIP: Historic moment potential. City-wide coverage, celebration preparation, legacy angles.",
+    "linkedArcId": null,
+    "hookType": "sports",
+    "suggestedDesks": "Sports Desk",
+    "cycle": 120,
+    "cycleOfYear": 16,
+    "themes": [
+     "rhythm",
+     "legacy",
+     "pulse",
+     "fight"
+    ],
+    "suggestedJournalist": "P Slayer",
+    "suggestedAngle": "conflict/tension coverage",
+    "voiceGuidance": "Voice: Raw, passionate, unapologetically fan-voiced\nOpening: Confrontational or sensory - city sounds, smells, fan experiences\nThemes: Heartbeat, Pulse, Fight, Loyalty, This city, Noise\nSample: \"Oakland's got a pulse, even when the franchise forgets to feel it\"\nMode: Allow more narrative depth.",
+    "matchConfidence": "high",
+    "signalChain": [
+     {
+      "agent": "Story Editor",
+      "engine": "storyHookEngine_",
+      "detected": "sports",
+      "value": 3,
+      "context": "CHAMPIONSHIP: Historic moment potential. City-wide",
+      "timestamp": "Phase7"
+     }
+    ]
+   }
+  ],
+  "seeds": [
+   {
+    "seedId": "uuid-1",
+    "text": "Championship fever grips the city. Community united behind the team.",
+    "domain": "SPORTS",
+    "neighborhood": "Jack London",
+    "priority": 3,
+    "seedType": "sports",
+    "cycle": 120,
+    "calendarContext": {
+     "holiday": "none",
+     "isFirstFriday": false,
+     "isCreationDay": false,
+     "sportsSeason": "championship"
+    },
+    "suggestedCitizens": [],
+    "linkedStorylineId": null,
+    "suggestedJournalist": null,
+    "suggestedAngle": null,
+    "voiceGuidance": null,
+    "matchConfidence": "none",
+    "priorityScore": null,
+    "priorityComponents": null,
+    "bylineCandidate": null,
+    "bylineConfidence": null,
+    "bylineRationale": null
+   },
+   {
+    "seedId": "uuid-2",
+    "text": "Business booming in sports district. Economic championship story.",
+    "domain": "BUSINESS",
+    "neighborhood": "Jack London",
+    "priority": 2,
+    "seedType": "sports",
+    "cycle": 120,
+    "calendarContext": {
+     "holiday": "none",
+     "isFirstFriday": false,
+     "isCreationDay": false,
+     "sportsSeason": "championship"
+    },
+    "suggestedCitizens": [],
+    "linkedStorylineId": null,
+    "suggestedJournalist": null,
+    "suggestedAngle": null,
+    "voiceGuidance": null,
+    "matchConfidence": "none",
+    "priorityScore": null,
+    "priorityComponents": null,
+    "bylineCandidate": null,
+    "bylineConfidence": null,
+    "bylineRationale": null
+   },
+   {
+    "seedId": "uuid-3",
+    "text": "Fan stories capture the championship moment. Personal stakes.",
+    "domain": "COMMUNITY",
+    "neighborhood": "",
+    "priority": 2,
+    "seedType": "sports",
+    "cycle": 120,
+    "calendarContext": {
+     "holiday": "none",
+     "isFirstFriday": false,
+     "isCreationDay": false,
+     "sportsSeason": "championship"
+    },
+    "suggestedCitizens": [],
+    "linkedStorylineId": null,
+    "suggestedJournalist": null,
+    "suggestedAngle": null,
+    "voiceGuidance": null,
+    "matchConfidence": "none",
+    "priorityScore": null,
+    "priorityComponents": null,
+    "bylineCandidate": null,
+    "bylineConfidence": null,
+    "bylineRationale": null
+   }
+  ],
+  "nightlife": {
+   "spots": [
+    "Harbor Tap"
+   ],
+   "spotDetails": [
+    {
+     "bizId": "BIZ-1",
+     "name": "Harbor Tap",
+     "neighborhood": "Jack London",
+     "sector": "Bar / nightlife"
+    }
+   ],
+   "volume": 4,
+   "vibe": "sports-fever",
+   "movement": "fan-surge",
+   "weatherImpact": 1,
+   "trafficLoad": 1,
+   "economicInfluence": "normal",
+   "calendarContext": {
+    "holiday": "none",
+    "holidayPriority": "none",
+    "isFirstFriday": false,
+    "isCreationDay": false,
+    "sportsSeason": "championship"
+   }
+  },
+  "food": {
+   "restaurants": [
+    "Grand Supper",
+    "Lake Table"
+   ],
+   "restaurantDetails": [
+    {
+     "bizId": "BIZ-3",
+     "name": "Grand Supper",
+     "neighborhood": "Temescal",
+     "sector": "Restaurant"
+    },
+    {
+     "bizId": "BIZ-4",
+     "name": "Lake Table",
+     "neighborhood": "Lake Merritt",
+     "sector": "Restaurant"
+    }
+   ],
+   "fast": [
+    "Slice Stop",
+    "Corner Fry"
+   ],
+   "fastDetails": [
+    {
+     "bizId": "BIZ-7",
+     "name": "Slice Stop",
+     "neighborhood": "Uptown",
+     "sector": "Fast Food"
+    },
+    {
+     "bizId": "BIZ-5",
+     "name": "Corner Fry",
+     "neighborhood": "Downtown",
+     "sector": "Fast Food"
+    }
+   ],
+   "trend": "Championship fever dining - game day crowds",
+   "economicInfluence": "normal",
+   "calendarContext": {
+    "holiday": "none",
+    "holidayPriority": "none",
+    "isFirstFriday": false,
+    "isCreationDay": false,
+    "sportsSeason": "championship"
+   }
+  },
+  "media": {
+   "tv": [
+    "Fall Premieres"
+   ],
+   "movies": [
+    "Autumn Roads"
+   ],
+   "streaming": "documentary run",
+   "sportsBroadcast": "Oakland Sports Tonight - Championship Edition",
+   "mediaInfluence": "standard",
+   "specialProgramming": "",
+   "calendarContext": {
+    "holiday": "none",
+    "holidayPriority": "none",
+    "isFirstFriday": false,
+    "isCreationDay": false,
+    "sportsSeason": "championship"
+   }
+  },
+  "packet": "═══════════════════════════════════════════════════════\nCYCLE 120 — MEDIA PACKET\n═══════════════════════════════════════════════════════\n\n1. CITYPULSE SNAPSHOT\n───────────────────────────────────────────────────────\nPopulation: stable\nEmployment: steady\nEconomy: stable\nEconomic Mood: 50/100\nHealth baseline: normal\n\n── Calendar ──\nSeason: Fall\nHoliday: none\nFirst Friday: no\nCreation Day: no\nSports Season: championship\n\n── Weather ──\nConditions: clear (impact 1)\nWeather Mood: neutral (comfort: ?)\n\nChaos Events: 0\n\n2. DEMOGRAPHIC NOTES\n───────────────────────────────────────────────────────\nIntake: 0\nAged: 0\nMigration Drift: 0\nNew Citizens: 0\nPromotions: 0\n\n3. COMMUNITY BEHAVIOR NOTES\n───────────────────────────────────────────────────────\nEvents Generated: 0\nIssues: (none)\nPattern: none\nShockFlag: none\n\nWorld Events:\n  - (none)\n\n4. PUBLIC SAFETY & HEALTH WATCH\n───────────────────────────────────────────────────────\nCivic Load: stable (score: 0)\nEvening Safety: calm\nCity Sentiment: 0\n\n5. ECONOMIC SIGNALS\n───────────────────────────────────────────────────────\nEconomic Mood: 50/100\n\n6. MEDIA LANDSCAPE\n───────────────────────────────────────────────────────\nCoverage Intensity: minimal\nCrisis Saturation: 0%\nPublic Attention: normal\n\n7. STORY SEEDS & HOOKS\n───────────────────────────────────────────────────────\n  (no seeds)\n\n8. EVENT ARCS\n───────────────────────────────────────────────────────\n  (no active arcs)\n\n9. NAMED SPOTLIGHTS\n───────────────────────────────────────────────────────\n  (no spotlights)\n\n10. BONDS & RELATIONSHIPS\n───────────────────────────────────────────────────────\n  (no new bonds)\n\n11. EVENING CYCLE SIGNALS\n───────────────────────────────────────────────────────\nStreaming Trend: (none)\nSports: Oakland Sports Tonight\nFamous Sightings: (none)\nRestaurants: (none)\nFood Trend: normal\nCity Events: (none)\nNightlife: (none)\nNightlife Volume: 0/10 (steady)\nEvening Traffic: light\n\n12. CROWD MAP\n───────────────────────────────────────────────────────\n\n13. EDITOR'S NOTES\n───────────────────────────────────────────────────────\nCycleWeight: low-signal (score: 0)\nWeightReason: (none)\nSummaryLine: (none)\nCHAMPIONSHIP SEASON - sports fever citywide\n\n14. CULTURAL INDEX\n───────────────────────────────────────────────────────\n  (none)\n\n═══════════════════════════════════════════════════════\nEND OF CYCLE 120 MEDIA PACKET\n═══════════════════════════════════════════════════════",
+  "cityEvents": [
+   {
+    "name": "Downtown Championship Watch Party",
+    "neighborhood": "Downtown",
+    "tags": [
+     "sportsSeason:championship",
+     "source:sports",
+     "pool:Championship"
+    ],
+    "weight": 2
+   },
+   {
+    "name": "Jack London Championship Rally",
+    "neighborhood": "Jack London",
+    "tags": [
+     "sportsSeason:championship",
+     "source:sports",
+     "pool:Championship"
+    ],
+    "weight": 2
+   },
+   {
+    "name": "Lake Merritt Title Celebration",
+    "neighborhood": "Lake Merritt",
+    "tags": [
+     "sportsSeason:championship",
+     "source:sports",
+     "pool:Championship"
+    ],
+    "weight": 2
+   },
+   {
+    "name": "Uptown Championship Fever",
+    "neighborhood": "Uptown",
+    "tags": [
+     "sportsSeason:championship",
+     "source:sports",
+     "pool:Championship"
+    ],
+    "weight": 2
+   },
+   {
+    "name": "Jack London Pre-Game Block Party",
+    "neighborhood": "Jack London",
+    "tags": [
+     "sportsSeason:championship",
+     "source:sports",
+     "pool:SportsBase"
+    ],
+    "weight": 1
+   }
+  ],
+  "cityEventsContext": {
+   "holiday": "none",
+   "holidayPriority": "none",
+   "isFirstFriday": false,
+   "isCreationDay": false,
+   "sportsSeason": "championship",
+   "eventCount": 5
+  }
+ },
+ "late-season": {
+  "texture": [
+   {
+    "domain": "SPORTS",
+    "neighborhood": "Jack London",
+    "textureKey": "pennant_race",
+    "reason": "Pennant race tension building",
+    "intensity": "moderate",
+    "signalChain": [
+     {
+      "agent": "Story Editor",
+      "engine": "textureTriggerEngine_",
+      "detected": "pennant_race",
+      "value": "moderate",
+      "context": "Pennant race tension building",
+      "timestamp": "Phase7"
+     }
+    ]
+   },
+   {
+    "domain": "SPORTS",
+    "neighborhood": "",
+    "textureKey": "sports_chatter",
+    "reason": "Elevated sports chatter in the city",
+    "intensity": "low",
+    "signalChain": [
+     {
+      "agent": "Story Editor",
+      "engine": "textureTriggerEngine_",
+      "detected": "sports_chatter",
+      "value": "low",
+      "context": "Elevated sports chatter in the city",
+      "timestamp": "Phase7"
+     }
+    ]
+   },
+   {
+    "domain": "GENERAL",
+    "neighborhood": "",
+    "textureKey": "quiet_cycle",
+    "reason": "Unusually quiet cycle",
+    "intensity": "low",
+    "signalChain": [
+     {
+      "agent": "Story Editor",
+      "engine": "textureTriggerEngine_",
+      "detected": "quiet_cycle",
+      "value": "low",
+      "context": "Unusually quiet cycle",
+      "timestamp": "Phase7"
+     }
+    ]
+   }
+  ],
+  "hooks": [
+   {
+    "hookId": "uuid-1-x",
+    "domain": "SPORTS",
+    "neighborhood": "",
+    "priority": 2,
+    "text": "Late season intensity: Pennant race heating up. Fan tension, playoff scenarios, player profiles.",
+    "linkedArcId": null,
+    "hookType": "sports",
+    "suggestedDesks": "Sports Desk",
+    "cycle": 120,
+    "cycleOfYear": 16,
+    "themes": [
+     "rhythm",
+     "legacy",
+     "pulse",
+     "fight"
+    ],
+    "suggestedJournalist": "P Slayer",
+    "suggestedAngle": "conflict/tension coverage",
+    "voiceGuidance": "Voice: Raw, passionate, unapologetically fan-voiced\nOpening: Confrontational or sensory - city sounds, smells, fan experiences\nThemes: Heartbeat, Pulse, Fight, Loyalty, This city, Noise\nSample: \"Oakland's got a pulse, even when the franchise forgets to feel it\"\nMode: Allow more narrative depth.",
+    "matchConfidence": "high",
+    "signalChain": [
+     {
+      "agent": "Story Editor",
+      "engine": "storyHookEngine_",
+      "detected": "sports",
+      "value": 2,
+      "context": "Late season intensity: Pennant race heating up. Fa",
+      "timestamp": "Phase7"
+     }
+    ]
+   }
+  ],
+  "seeds": [
+   {
+    "seedId": "uuid-1",
+    "text": "Late-season push intensifies. Every game matters now.",
+    "domain": "SPORTS",
+    "neighborhood": "",
+    "priority": 2,
+    "seedType": "sports",
+    "cycle": 120,
+    "calendarContext": {
+     "holiday": "none",
+     "isFirstFriday": false,
+     "isCreationDay": false,
+     "sportsSeason": "late-season"
+    },
+    "suggestedCitizens": [],
+    "linkedStorylineId": null,
+    "suggestedJournalist": null,
+    "suggestedAngle": null,
+    "voiceGuidance": null,
+    "matchConfidence": "none",
+    "priorityScore": null,
+    "priorityComponents": null,
+    "bylineCandidate": null,
+    "bylineConfidence": null,
+    "bylineRationale": null
+   }
+  ],
+  "nightlife": {
+   "spots": [
+    "Harbor Tap"
+   ],
+   "spotDetails": [
+    {
+     "bizId": "BIZ-1",
+     "name": "Harbor Tap",
+     "neighborhood": "Jack London",
+     "sector": "Bar / nightlife"
+    }
+   ],
+   "volume": 4,
+   "vibe": "steady",
+   "movement": "normal",
+   "weatherImpact": 1,
+   "trafficLoad": 1,
+   "economicInfluence": "normal",
+   "calendarContext": {
+    "holiday": "none",
+    "holidayPriority": "none",
+    "isFirstFriday": false,
+    "isCreationDay": false,
+    "sportsSeason": "late-season"
+   }
+  },
+  "food": {
+   "restaurants": [
+    "Grand Supper",
+    "Lake Table"
+   ],
+   "restaurantDetails": [
+    {
+     "bizId": "BIZ-3",
+     "name": "Grand Supper",
+     "neighborhood": "Temescal",
+     "sector": "Restaurant"
+    },
+    {
+     "bizId": "BIZ-4",
+     "name": "Lake Table",
+     "neighborhood": "Lake Merritt",
+     "sector": "Restaurant"
+    }
+   ],
+   "fast": [
+    "Slice Stop",
+    "Corner Fry"
+   ],
+   "fastDetails": [
+    {
+     "bizId": "BIZ-7",
+     "name": "Slice Stop",
+     "neighborhood": "Uptown",
+     "sector": "Fast Food"
+    },
+    {
+     "bizId": "BIZ-5",
+     "name": "Corner Fry",
+     "neighborhood": "Downtown",
+     "sector": "Fast Food"
+    }
+   ],
+   "trend": "Standard evening dining rhythm",
+   "economicInfluence": "normal",
+   "calendarContext": {
+    "holiday": "none",
+    "holidayPriority": "none",
+    "isFirstFriday": false,
+    "isCreationDay": false,
+    "sportsSeason": "late-season"
+   }
+  },
+  "media": {
+   "tv": [
+    "Fall Premieres"
+   ],
+   "movies": [
+    "Autumn Roads"
+   ],
+   "streaming": "documentary run",
+   "sportsBroadcast": "Oakland Sports Tonight",
+   "mediaInfluence": "standard",
+   "specialProgramming": "",
+   "calendarContext": {
+    "holiday": "none",
+    "holidayPriority": "none",
+    "isFirstFriday": false,
+    "isCreationDay": false,
+    "sportsSeason": "late-season"
+   }
+  },
+  "packet": "═══════════════════════════════════════════════════════\nCYCLE 120 — MEDIA PACKET\n═══════════════════════════════════════════════════════\n\n1. CITYPULSE SNAPSHOT\n───────────────────────────────────────────────────────\nPopulation: stable\nEmployment: steady\nEconomy: stable\nEconomic Mood: 50/100\nHealth baseline: normal\n\n── Calendar ──\nSeason: Fall\nHoliday: none\nFirst Friday: no\nCreation Day: no\nSports Season: late-season\n\n── Weather ──\nConditions: clear (impact 1)\nWeather Mood: neutral (comfort: ?)\n\nChaos Events: 0\n\n2. DEMOGRAPHIC NOTES\n───────────────────────────────────────────────────────\nIntake: 0\nAged: 0\nMigration Drift: 0\nNew Citizens: 0\nPromotions: 0\n\n3. COMMUNITY BEHAVIOR NOTES\n───────────────────────────────────────────────────────\nEvents Generated: 0\nIssues: (none)\nPattern: none\nShockFlag: none\n\nWorld Events:\n  - (none)\n\n4. PUBLIC SAFETY & HEALTH WATCH\n───────────────────────────────────────────────────────\nCivic Load: stable (score: 0)\nEvening Safety: calm\nCity Sentiment: 0\n\n5. ECONOMIC SIGNALS\n───────────────────────────────────────────────────────\nEconomic Mood: 50/100\n\n6. MEDIA LANDSCAPE\n───────────────────────────────────────────────────────\nCoverage Intensity: minimal\nCrisis Saturation: 0%\nPublic Attention: normal\n\n7. STORY SEEDS & HOOKS\n───────────────────────────────────────────────────────\n  (no seeds)\n\n8. EVENT ARCS\n───────────────────────────────────────────────────────\n  (no active arcs)\n\n9. NAMED SPOTLIGHTS\n───────────────────────────────────────────────────────\n  (no spotlights)\n\n10. BONDS & RELATIONSHIPS\n───────────────────────────────────────────────────────\n  (no new bonds)\n\n11. EVENING CYCLE SIGNALS\n───────────────────────────────────────────────────────\nStreaming Trend: (none)\nSports: Oakland Sports Tonight\nFamous Sightings: (none)\nRestaurants: (none)\nFood Trend: normal\nCity Events: (none)\nNightlife: (none)\nNightlife Volume: 0/10 (steady)\nEvening Traffic: light\n\n12. CROWD MAP\n───────────────────────────────────────────────────────\n\n13. EDITOR'S NOTES\n───────────────────────────────────────────────────────\nCycleWeight: low-signal (score: 0)\nWeightReason: (none)\nSummaryLine: (none)\n\n14. CULTURAL INDEX\n───────────────────────────────────────────────────────\n  (none)\n\n═══════════════════════════════════════════════════════\nEND OF CYCLE 120 MEDIA PACKET\n═══════════════════════════════════════════════════════",
+  "cityEvents": [
+   {
+    "name": "Jack London Pre-Game Block Party",
+    "neighborhood": "Jack London",
+    "tags": [
+     "sportsSeason:late-season",
+     "source:sports",
+     "pool:SportsBase"
+    ],
+    "weight": 1
+   },
+   {
+    "name": "Downtown Sports Bar Crawl",
+    "neighborhood": "Downtown",
+    "tags": [
+     "sportsSeason:late-season",
+     "source:sports",
+     "pool:SportsBase"
+    ],
+    "weight": 1
+   },
+   {
+    "name": "Lake Merritt Tailgate Gathering",
+    "neighborhood": "Lake Merritt",
+    "tags": [
+     "sportsSeason:late-season",
+     "source:sports",
+     "pool:SportsBase"
+    ],
+    "weight": 1
+   },
+   {
+    "name": "Temescal Harvest Fair",
+    "neighborhood": "Temescal",
+    "tags": [
+     "sportsSeason:late-season",
+     "source:season",
+     "season:Fall"
+    ],
+    "weight": 1
+   }
+  ],
+  "cityEventsContext": {
+   "holiday": "none",
+   "holidayPriority": "none",
+   "isFirstFriday": false,
+   "isCreationDay": false,
+   "sportsSeason": "late-season",
+   "eventCount": 4
+  }
+ },
+ "post-season": {
+  "texture": [
+   {
+    "domain": "GENERAL",
+    "neighborhood": "",
+    "textureKey": "quiet_cycle",
+    "reason": "Unusually quiet cycle",
+    "intensity": "low",
+    "signalChain": [
+     {
+      "agent": "Story Editor",
+      "engine": "textureTriggerEngine_",
+      "detected": "quiet_cycle",
+      "value": "low",
+      "context": "Unusually quiet cycle",
+      "timestamp": "Phase7"
+     }
+    ]
+   }
+  ],
+  "hooks": [
+   {
+    "hookId": "uuid-1-x",
+    "domain": "SPORTS",
+    "neighborhood": "",
+    "priority": 3,
+    "text": "PLAYOFFS: Championship stakes. Fan fever, watch parties, team coverage. All-hands sports desk.",
+    "linkedArcId": null,
+    "hookType": "sports",
+    "suggestedDesks": "Sports Desk",
+    "cycle": 120,
+    "cycleOfYear": 16,
+    "themes": [
+     "rhythm",
+     "legacy",
+     "pulse",
+     "fight"
+    ],
+    "suggestedJournalist": "P Slayer",
+    "suggestedAngle": "conflict/tension coverage",
+    "voiceGuidance": "Voice: Raw, passionate, unapologetically fan-voiced\nOpening: Confrontational or sensory - city sounds, smells, fan experiences\nThemes: Heartbeat, Pulse, Fight, Loyalty, This city, Noise\nSample: \"Oakland's got a pulse, even when the franchise forgets to feel it\"\nMode: Allow more narrative depth.",
+    "matchConfidence": "high",
+    "signalChain": [
+     {
+      "agent": "Story Editor",
+      "engine": "storyHookEngine_",
+      "detected": "sports",
+      "value": 3,
+      "context": "PLAYOFFS: Championship stakes. Fan fever, watch pa",
+      "timestamp": "Phase7"
+     }
+    ]
+   }
+  ],
+  "seeds": [
+   {
+    "seedId": "uuid-1",
+    "text": "Playoff tension ripples through neighborhoods. Hope and anxiety.",
+    "domain": "SPORTS",
+    "neighborhood": "Jack London",
+    "priority": 2,
+    "seedType": "sports",
+    "cycle": 120,
+    "calendarContext": {
+     "holiday": "none",
+     "isFirstFriday": false,
+     "isCreationDay": false,
+     "sportsSeason": "post-season"
+    },
+    "suggestedCitizens": [],
+    "linkedStorylineId": null,
+    "suggestedJournalist": null,
+    "suggestedAngle": null,
+    "voiceGuidance": null,
+    "matchConfidence": "none",
+    "priorityScore": null,
+    "priorityComponents": null,
+    "bylineCandidate": null,
+    "bylineConfidence": null,
+    "bylineRationale": null
+   },
+   {
+    "seedId": "uuid-2",
+    "text": "Sports bars and watch parties gather the faithful. Community viewing.",
+    "domain": "NIGHTLIFE",
+    "neighborhood": "Jack London",
+    "priority": 2,
+    "seedType": "sports",
+    "cycle": 120,
+    "calendarContext": {
+     "holiday": "none",
+     "isFirstFriday": false,
+     "isCreationDay": false,
+     "sportsSeason": "post-season"
+    },
+    "suggestedCitizens": [],
+    "linkedStorylineId": null,
+    "suggestedJournalist": null,
+    "suggestedAngle": null,
+    "voiceGuidance": null,
+    "matchConfidence": "none",
+    "priorityScore": null,
+    "priorityComponents": null,
+    "bylineCandidate": null,
+    "bylineConfidence": null,
+    "bylineRationale": null
+   }
+  ],
+  "nightlife": {
+   "spots": [
+    "Harbor Tap"
+   ],
+   "spotDetails": [
+    {
+     "bizId": "BIZ-1",
+     "name": "Harbor Tap",
+     "neighborhood": "Jack London",
+     "sector": "Bar / nightlife"
+    }
+   ],
+   "volume": 4,
+   "vibe": "steady",
+   "movement": "normal",
+   "weatherImpact": 1,
+   "trafficLoad": 1,
+   "economicInfluence": "normal",
+   "calendarContext": {
+    "holiday": "none",
+    "holidayPriority": "none",
+    "isFirstFriday": false,
+    "isCreationDay": false,
+    "sportsSeason": "post-season"
+   }
+  },
+  "food": {
+   "restaurants": [
+    "Grand Supper",
+    "Lake Table"
+   ],
+   "restaurantDetails": [
+    {
+     "bizId": "BIZ-3",
+     "name": "Grand Supper",
+     "neighborhood": "Temescal",
+     "sector": "Restaurant"
+    },
+    {
+     "bizId": "BIZ-4",
+     "name": "Lake Table",
+     "neighborhood": "Lake Merritt",
+     "sector": "Restaurant"
+    }
+   ],
+   "fast": [
+    "Slice Stop",
+    "Corner Fry"
+   ],
+   "fastDetails": [
+    {
+     "bizId": "BIZ-7",
+     "name": "Slice Stop",
+     "neighborhood": "Uptown",
+     "sector": "Fast Food"
+    },
+    {
+     "bizId": "BIZ-5",
+     "name": "Corner Fry",
+     "neighborhood": "Downtown",
+     "sector": "Fast Food"
+    }
+   ],
+   "trend": "Standard evening dining rhythm",
+   "economicInfluence": "normal",
+   "calendarContext": {
+    "holiday": "none",
+    "holidayPriority": "none",
+    "isFirstFriday": false,
+    "isCreationDay": false,
+    "sportsSeason": "post-season"
+   }
+  },
+  "media": {
+   "tv": [
+    "Fall Premieres"
+   ],
+   "movies": [
+    "Autumn Roads"
+   ],
+   "streaming": "documentary run",
+   "sportsBroadcast": "Oakland Sports Tonight - Playoff Special",
+   "mediaInfluence": "standard",
+   "specialProgramming": "",
+   "calendarContext": {
+    "holiday": "none",
+    "holidayPriority": "none",
+    "isFirstFriday": false,
+    "isCreationDay": false,
+    "sportsSeason": "post-season"
+   }
+  },
+  "packet": "═══════════════════════════════════════════════════════\nCYCLE 120 — MEDIA PACKET\n═══════════════════════════════════════════════════════\n\n1. CITYPULSE SNAPSHOT\n───────────────────────────────────────────────────────\nPopulation: stable\nEmployment: steady\nEconomy: stable\nEconomic Mood: 50/100\nHealth baseline: normal\n\n── Calendar ──\nSeason: Fall\nHoliday: none\nFirst Friday: no\nCreation Day: no\nSports Season: post-season\n\n── Weather ──\nConditions: clear (impact 1)\nWeather Mood: neutral (comfort: ?)\n\nChaos Events: 0\n\n2. DEMOGRAPHIC NOTES\n───────────────────────────────────────────────────────\nIntake: 0\nAged: 0\nMigration Drift: 0\nNew Citizens: 0\nPromotions: 0\n\n3. COMMUNITY BEHAVIOR NOTES\n───────────────────────────────────────────────────────\nEvents Generated: 0\nIssues: (none)\nPattern: none\nShockFlag: none\n\nWorld Events:\n  - (none)\n\n4. PUBLIC SAFETY & HEALTH WATCH\n───────────────────────────────────────────────────────\nCivic Load: stable (score: 0)\nEvening Safety: calm\nCity Sentiment: 0\n\n5. ECONOMIC SIGNALS\n───────────────────────────────────────────────────────\nEconomic Mood: 50/100\n\n6. MEDIA LANDSCAPE\n───────────────────────────────────────────────────────\nCoverage Intensity: minimal\nCrisis Saturation: 0%\nPublic Attention: normal\n\n7. STORY SEEDS & HOOKS\n───────────────────────────────────────────────────────\n  (no seeds)\n\n8. EVENT ARCS\n───────────────────────────────────────────────────────\n  (no active arcs)\n\n9. NAMED SPOTLIGHTS\n───────────────────────────────────────────────────────\n  (no spotlights)\n\n10. BONDS & RELATIONSHIPS\n───────────────────────────────────────────────────────\n  (no new bonds)\n\n11. EVENING CYCLE SIGNALS\n───────────────────────────────────────────────────────\nStreaming Trend: (none)\nSports: Oakland Sports Tonight\nFamous Sightings: (none)\nRestaurants: (none)\nFood Trend: normal\nCity Events: (none)\nNightlife: (none)\nNightlife Volume: 0/10 (steady)\nEvening Traffic: light\n\n12. CROWD MAP\n───────────────────────────────────────────────────────\n\n13. EDITOR'S NOTES\n───────────────────────────────────────────────────────\nCycleWeight: low-signal (score: 0)\nWeightReason: (none)\nSummaryLine: (none)\n\n14. CULTURAL INDEX\n───────────────────────────────────────────────────────\n  (none)\n\n═══════════════════════════════════════════════════════\nEND OF CYCLE 120 MEDIA PACKET\n═══════════════════════════════════════════════════════",
+  "cityEvents": [
+   {
+    "name": "Jack London Playoff Tailgate",
+    "neighborhood": "Jack London",
+    "tags": [
+     "sportsSeason:post-season",
+     "source:sports",
+     "pool:Playoffs"
+    ],
+    "weight": 1
+   },
+   {
+    "name": "Downtown Playoff Watch Zone",
+    "neighborhood": "Downtown",
+    "tags": [
+     "sportsSeason:post-season",
+     "source:sports",
+     "pool:Playoffs"
+    ],
+    "weight": 1
+   },
+   {
+    "name": "Lake Merritt Fan Gathering",
+    "neighborhood": "Lake Merritt",
+    "tags": [
+     "sportsSeason:post-season",
+     "source:sports",
+     "pool:Playoffs"
+    ],
+    "weight": 1
+   },
+   {
+    "name": "Jack London Pre-Game Block Party",
+    "neighborhood": "Jack London",
+    "tags": [
+     "sportsSeason:post-season",
+     "source:sports",
+     "pool:SportsBase"
+    ],
+    "weight": 1
+   }
+  ],
+  "cityEventsContext": {
+   "holiday": "none",
+   "holidayPriority": "none",
+   "isFirstFriday": false,
+   "isCreationDay": false,
+   "sportsSeason": "post-season",
+   "eventCount": 4
+  }
+ }
+}

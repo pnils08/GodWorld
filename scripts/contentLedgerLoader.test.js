@@ -220,5 +220,44 @@ function check(name, cond) {
     empty.hooddeaths === 0 && empty.hoodcharged === 0 && empty.hoodhospital === 0 && empty.hoodclosed === 0);
 }
 
+// 11. engine.387 — last night's fields and the outabout dial; an enum value may list alternatives with |
+{
+  const ctx = mockCtx([
+    HDR,
+    ['line', 'evening.mood.celebratory', '', 'clinked glasses outside $NIGHTSPOT', '1.1', 'nightvibe=celebratory;outabout>=55', 'source:prevEvening,evening:nightOut', '', 'yes'],
+    ['line', 'evening.mood.sports-fever', '', 'lost half a voice inside $NIGHTSPOT', '1', 'nightvibe=sports-fever;nightclubplayed;nightoaksplayed;fandom>=60', 'source:prevEvening,evening:nightOut', '', 'yes'],
+    ['line', 'evening.jackLondon', '', 'left the playoff watch party', '1', 'hood=Jack London;nightclubplayed;nightclubphase=playoffs', 'source:prevEvening,evening:nightlife', '', 'yes'],
+    ['line', 'evening.night', '', 'a loud night', '1', 'nightvolume>=7;nightsafety=festive-crowded;nightasplayed', 'source:prevEvening,evening:nightlife', '', 'yes'],
+    ['line', 'alt.ok', '', 'an adult or a senior', '1', 'band=adult|senior', 'source:age', '', ''],
+    ['line', 'alt.spaced', '', 'alternatives with spaces', '1', 'nightvibe=quiet | cozy', 'source:prevEvening,evening:vibe', '', ''],
+    ['line', 'alt.typo', '', 'one alternative is a typo', '1', 'band=adult|senoir', 'source:age', '', ''],
+    ['line', 'alt.trailing', '', 'empty trailing alternative', '1', 'band=adult|', 'source:age', '', ''],
+    ['line', 'alt.leading', '', 'empty leading alternative', '1', 'band=|adult', 'source:age', '', ''],
+    ['line', 'vibe.normal', '', 'normal is no vibe the night sets', '1', 'nightvibe=normal', 'source:prevEvening,evening:vibe', '', ''],
+    ['line', 'vibe.case', '', 'enum values are checked as written', '1', 'nightvibe=Quiet', 'source:prevEvening,evening:vibe', '', ''],
+    ['line', 'phase.bad', '', 'not a phase', '1', 'nightclubphase=finals', 'source:prevEvening,evening:vibe', '', ''],
+    ['line', 'flag.op', '', 'a night flag takes no operator', '1', 'nightclubplayed=1', 'source:prevEvening,evening:vibe', '', '']
+  ]);
+  loadEventContentLedger_(ctx);
+  const L = ctx.summary.contentLedger;
+  const t = (k) => (L.lines[k] || [])[0];
+  check('nightvibe enum + outabout dial term load; outabout>=55 is a soft share',
+    t('evening.mood.celebratory') && t('evening.mood.celebratory').conditions[0].f === 'nightvibe' &&
+    t('evening.mood.celebratory').conditions[1].f === 'outabout' && t('evening.mood.celebratory').conditions[1].soft === true);
+  check('nightclubplayed / nightoaksplayed are bare flags',
+    t('evening.mood.sports-fever') && t('evening.mood.sports-fever').conditions[1].op === 'flag' && t('evening.mood.sports-fever').conditions[2].op === 'flag');
+  check('nightclubphase=playoffs loads (rows 335 / 1166 shape)', !!t('evening.jackLondon'));
+  check('nightvolume num, nightsafety enum, nightasplayed flag load', t('evening.night') && t('evening.night').conditions.length === 3 && t('evening.night').conditions[0].v === 7);
+  check('band=adult|senior loads', !!t('alt.ok') && t('alt.ok').conditions[0].v === 'adult|senior');
+  check('alternatives are trimmed before the check (nightvibe=quiet | cozy)', !!t('alt.spaced'));
+  check('a typo in one alternative fails the row closed', !L.lines['alt.typo']);
+  check('an empty trailing or leading alternative fails the row closed', !L.lines['alt.trailing'] && !L.lines['alt.leading']);
+  check('nightvibe=normal fails closed (no night sets it)', !L.lines['vibe.normal']);
+  check('enum values are case as written (nightvibe=Quiet fails closed)', !L.lines['vibe.case']);
+  check('nightclubphase=finals fails closed (an alias, not a canonical phase)', !L.lines['phase.bad']);
+  check('a night flag with an operator fails closed', !L.lines['flag.op']);
+  check('skipped counts the seven bad rows, nothing else', L.skipped === 7);
+}
+
 console.log('\n' + pass + '/' + (pass + fail) + ' passed');
 process.exit(fail ? 1 : 0);

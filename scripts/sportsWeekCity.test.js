@@ -501,6 +501,7 @@ console.log('engine.297 — synthetic, non-canon Cultural_Ledger buckets');
   sb.decayCulturalFame_ = () => {};
   sb.culturalStatusByPop_ = () => ({});
   sb.registerCulturalEntity_ = (ctx, n) => registered.push(n);
+  load(sb, 'phase07-evening-media/buildEveningFood.js');   // engine.387: the sighting venue reads the evening index (buildEveningFoodIndex_ / eveningMovedIds_)
   load(sb, 'phase07-evening-media/buildEveningFamous.js');
   const make = data => ({ rng: () => 0.5, config: {}, summary: { cycleId: 112, season: 'Summer',
     sportsCity: { band: 'top' }, sportsSeason: 'championship', isCreationDay: true, isFirstFriday: true,
@@ -697,7 +698,9 @@ console.log('engine.313 — synthetic, non-canon: one citizen, one fame row (rea
       sportsRung_: () => '', recordRipple_: () => {}, shortId_: () => 'syn' + (++ids), inWorldStamp_: () => 'C113',
       pickRandomSet_: (pool, n) => { picked = pool.filter(p => p.name === 'Synthia Arden'); return picked.slice(0, 1); } });
     ['utilities/writeIntents.js', 'phase07-evening-media/updateMediaSpread.js', 'phase07-evening-media/updateTrendTrajectory.js',
-      'phase03-population/updateCityTier.js', 'phase07-evening-media/culturalLedger.js', 'phase07-evening-media/buildEveningFamous.js'].forEach(f => load(bsb, f));
+      'phase03-population/updateCityTier.js', 'phase07-evening-media/culturalLedger.js',
+      'phase07-evening-media/buildEveningFood.js',   // engine.387: the sighting venue reads the evening index
+      'phase07-evening-media/buildEveningFamous.js'].forEach(f => load(bsb, f));
     bsb.decayCulturalFame_ = () => {};
     bsb.ensureCulturalLedger_ = () => sheet;
     const ctx = { rng: () => 0.5, config: {}, summary: { cycleId: 113, economicMood: 50, isFirstFriday: true },

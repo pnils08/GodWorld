@@ -23,7 +23,8 @@
  * ends the Cycle at its revenue less round(stored revenue x businessTaxRate), and the
  * sum of those levies is the BUSINESS-TAX treasury row this function posts beside the
  * range intent. One transfer: the city is credited what the firms were debited, to the
- * dollar, or neither happens. Growth_Rate and the decline streak never see the levy.
+ * dollar, or neither happens. Growth_Rate, the decline streak and the hood momentum never
+ * see the levy; the closure floor and the written cell do.
  *
  * State: the distress streak and the success window ride the carry-forward
  * (S.businessDynamicsState → PREV_CYCLE_STATE_JSON.businessDynamics, engine.122
@@ -337,10 +338,11 @@ function bizMayorApproval_(ctx) {
 
 function bizClamp_(n, lo, hi) { return Math.max(lo, Math.min(hi, n)); }
 // engine.386 — what one firm owes on tax day: the rate x its stored revenue (the sheet's number,
-// before this Cycle's growth), whole dollars. Blank or non-positive revenue owes nothing.
+// before this Cycle's growth), whole dollars. Blank, non-positive or unreadable revenue owes
+// nothing, and no firm owes more than it has on the row.
 function bizTaxLevy_(storedRevenue, rate) {
-  if (!(rate > 0) || storedRevenue === null || !(storedRevenue > 0)) return 0;
-  return Math.round(storedRevenue * rate);
+  if (!(rate > 0) || storedRevenue === null || !isFinite(storedRevenue) || !(storedRevenue > 0)) return 0;
+  return Math.min(Math.round(storedRevenue * rate), Math.floor(storedRevenue));
 }
 
 // Pure: one business, one cycle. Returns { growth, revenue, drift, streak, win, disrupted, parts }.
@@ -531,8 +533,11 @@ function bizDriftOne_(cfg, biz, prevState, inputs, cycle) {
   var shipApplied = Math.round((growth - Math.round(g0 * 100) / 100) * 100) / 100;
   // engine.386: the tax-day levy comes off after the week's growth, on this one assignment — the
   // closure floor, the hood tallies and the written cell all read the taxed number. 0 off tax day.
-  var taxLevy = Number(inputs.taxLevy) || 0;
-  var revenue = biz.revenue === null ? null : Math.round(biz.revenue * (1 + growth / 100 / 52)) - taxLevy;
+  // The levy never takes a firm below zero (a rate dial near 1 in a falling week): what is taken
+  // is what parts.tax reports, so the city is credited exactly that.
+  var revenue = biz.revenue === null ? null : Math.round(biz.revenue * (1 + growth / 100 / 52));
+  var taxLevy = revenue === null ? 0 : Math.min(Number(inputs.taxLevy) || 0, Math.max(0, revenue));
+  if (taxLevy) revenue -= taxLevy;
   var streak = growth < 0 ? (Number(prevState.streak) || 0) + 1 : 0;
   return { growth: growth, revenue: revenue, drift: drift, streak: streak, win: win, disrupted: disrupted, cls: cls, ship: shipApplied,
     parts: { ev: ev, vit: vitMod, pressure: pressure, shock: shock, noise: noise, ship: shipApplied - shipPrev, sports: sportsPp, settle: settle, tax: taxLevy } };
@@ -867,7 +872,10 @@ function applyBusinessDynamics_(ctx) {
     if (d.parts.ship) out.shipMoved = (out.shipMoved || 0) + 1;
     revCol.push([d.revenue === null ? row[iRev] : d.revenue]);
     growCol.push([d.growth]);
-    tallyBiz(hood, d.revenue, d.growth, false);
+    // engine.386: the hood's business momentum is the week's trade, before tax — the levy is not a
+    // uniform scale (it is taken after each firm's own growth), so tallying the taxed number would
+    // nudge the hood's weighted growth, and with it this Cycle's civic-role thirds and the street factor.
+    tallyBiz(hood, d.revenue === null ? null : d.revenue + d.parts.tax, d.growth, false);
   }
   var momentum = {};
   for (var hk in hoodBiz) {

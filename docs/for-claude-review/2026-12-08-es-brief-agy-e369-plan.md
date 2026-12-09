@@ -1,0 +1,17 @@
+# agy brief — attack the plan: retirement is a whole life change (engine.369; engine-sheet, 2026-12-08)
+
+**Read-only. Write only `output/antigravity/2026-12-08-review-e369-plan.md`.** No scripts, no sheet reads, no tests, no network.
+
+Plan: `docs/plans/2026-12-08-retirement-is-a-whole-life-change.md` (read whole). Behind it: `output/engine-sheet/2026-12-06-e369-retirement-paths/findings.md` (the map + the builder's ten rulings, verbatim at the end), `output/engine-sheet/2026-12-08-e369-plan/employer-key-readers.md`, `counts.json`. The plan is a plan only; no code is written. The ten rulings are the builder's and are not up for review — the question is whether the plan carries them out without stretching them, and whether its cuts hold against the code.
+
+Attack, each against the code at today's lines:
+1. **Task 2, the event.** `phase04-events/generationalEventsEngine.js:642-668`, `applyMilestone_`, `triggerRetirementCascade_`. Setting the pension on Income at the event and having `phase05-citizens/generationalWealthEngine.js:625` stop zeroing Retired rows: what else reads a Retired row's Income being 0, or reads Income later the same Cycle between Generational and GenerationalWealth (`phase01-config/godWorldEngine2.js:744-770`: Bonds, HouseholdFormation) and would now see a pension? What of a same-Cycle retirement + hospital admission or detention (the row's Status is then not Retired)? An already-Retired row hand-set later? Rounding / a 0 or blank last pay / SELF_EMPLOYED and UNTRACKED keys going into the former-employer field.
+2. **The title.** "Retired <old title>": every reader that matches RoleType exactly or by regex (pay table `generationalWealthEngine.js:974`, `roleFieldOf_`, `roleTagFor_`, `MINT_NO_EMPLOYMENT_ROLE` `processAdvancementIntake.js:1933`, `lib/economicLookup.js:137`, civic title rules, occupation texture, content gating). Which break, which already expect it.
+3. **The new column.** Citizen_Archive's header contract (`utilities/archiveCitizenExits.js:19-20, 186-192`), anything reading Simulation_Ledger by position, snapshot / card / world-view builders, the sandbox resync. What the plan misses about adding a column live.
+4. **The reader table.** Find an EmployerBizId reader the sweep mis-read or missed (grep all of phase* utilities lib scripts world-view dashboard). Find a "retiree looks unemployed" path it does not list.
+5. **Task 3, the 39 already retired.** Once-only marker; the dial fold and the owed wake a new `[Retirement]` line triggers (`utilities/citizenDialMap.js:108, 444-448`, `lib/wakePerception.js:1195`); pricing a pension from a title whose pay the table cannot find.
+6. **Tasks 4–6.** Retired rows entering `processMoneyLoop_` (`:415`) with a small Income: default rolls, rent stress, the debt line; the random stream shifting for every Active row. Bond index admission (`bondEngine.js:494, 2356`): any path that assumes an indexed row is working-age. Heat wave / ambulance PriorStatus round trip. The return doors: what else must change when Status goes back to Active.
+7. **Cut order and proof.** Is defects-first right? Can cuts 1–3 stack on one live fire? What each cut's acceptance would still leave unproven.
+8. **Anything the plan dresses as technical that is a sim call, and any Open question the code already answers.**
+
+Each finding: file:line, the input, what breaks. Verdict on the plan: SHIP / SHIP-WITH-FIXES / HOLD.

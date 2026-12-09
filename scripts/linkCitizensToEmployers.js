@@ -151,7 +151,7 @@ async function main() {
   for (var r = 0; r < rows.length; r++) {
     var row = rows[r];
     var status = (row[iStatus] || '').toString().toLowerCase().trim();
-    if (status === 'deceased' || status === 'inactive' || status === 'departed') {
+    if (status === 'deceased' || status === 'inactive' || status === 'departed' || status === 'retired') { // engine.369: a retiree has no employer to link
       skippedInactive++;
       continue;
     }

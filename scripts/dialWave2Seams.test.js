@@ -14,6 +14,8 @@ function assert(label, condition, detail) {
 }
 const writes = [];
 const w = {
+  // engine.386: the business step asks whether this Cycle is a business tax day (applyInitiativeImplementationEffects.js) — never, here
+  businessTaxRateToday_: () => 0,
   console, Math, JSON, Object, Array, String, Number, Date, RegExp, isNaN, isFinite, parseInt, parseFloat,
   Logger: { log() {} }, safeRand_: ctx => ctx.rng,
   inWorldStamp_: ctx => 'C' + ctx.summary.cycleId,

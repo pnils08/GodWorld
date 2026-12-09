@@ -130,13 +130,17 @@ function processGenerationalWealth_(ctx) {
   // Step 1.5 (engine.135 D3, S398): the tracked-employer floor — a citizen
   // working a Business_Ledger employer earns at least that employer's
   // stage-scaled minimum. Raise-only, Tier 3–4 only, sports layer exempt.
-  var floorResults = applyTrackedEmployerFloor_(ctx);
+  // engine.389 (builder 2026-12-09, "Hold until the title rulings"): the citizens World_Config payFloorHold names
+  // are not raised by either floor below until the cell reads none.
+  var floorHold = payFloorHold_(ctx);
+  var floorResults = applyTrackedEmployerFloor_(ctx, floorHold);
   results.employerFloorRaised = floorResults.raised;
 
   // Step 1.6 (engine.135 D4, S399): untracked / self-employed residents earn
   // at least what their job pays. Raise-only.
-  var hoodRefResults = applyUntrackedJobReference_(ctx);
+  var hoodRefResults = applyUntrackedJobReference_(ctx, floorHold);
   results.hoodReferenceRaised = hoodRefResults.raised;
+  results.floorHeld = (floorResults.held || 0) + (hoodRefResults.held || 0);
 
   // Step 1.7 (engine.96 Task 10, S413, builder-direct 2026-09-03): the owner's draw —
   // Key_Personnel is the ownership link. An off-heritage owner is paid by the
@@ -607,13 +611,13 @@ function calculateCitizenIncomes_(ctx) {
 
   for (var r = 0; r < rows.length; r++) {
     var row = rows[r];
-    var status = (row[iStatus] || 'active').toString().toLowerCase();
+    var status = (String(row[iStatus] == null ? '' : row[iStatus]).trim() || 'active').toLowerCase(); // engine.369 Cut 2: trimmed
 
     // engine.135 D5 (S398, builder direction point 16): retired or deceased →
     // Income 0. The sports layer is exempt outright (a retired athlete's
     // number is the game engine's, S319) — isSportsLayerRow_ from
-    // educationCareerEngine.js. Status 'retired' or CareerStage 'retired'
-    // both count; 'inactive' keeps its old skip.
+    // educationCareerEngine.js. Status 'retired' is the test (the stored
+    // CareerStage is not read here); 'inactive' keeps its old skip.
     var sportsRow = isSportsLayerRow_(row, iClockMode, iEconKey);
     if (sportsRow) continue; // engine.162: GAME only (Direction pt 12); CIVIC/MEDIA rejoined 2026-09-04
     // Retirement is an EVENT — Status=Retired — never an age and never the
@@ -622,7 +626,10 @@ function calculateCitizenIncomes_(ctx) {
     // D3 floor: their money moves by story, not by plan (a retired star's
     // $220k is Paulson's call).
     var tierD5 = iTier >= 0 ? Number(row[iTier]) : 4;
-    if (status === 'deceased' || (status === 'retired' && tierD5 !== 1 && tierD5 !== 2)) {
+    // engine.369 Cut 2 (builder 2026-12-06: "a retiree draws a pension"): a Retired row keeps the Income the
+    // retirement event gave it; only the deceased go to 0. The skip just below still holds a pension of 0
+    // out of the wage fallback.
+    if (status === 'deceased') {
       if ((Number(row[iIncome]) || 0) !== 0) {
         row[iIncome] = 0;
         updated++;
@@ -675,6 +682,11 @@ function calculateCitizenIncomes_(ctx) {
     var income = jobReferencePay_(iRoleType >= 0 ? row[iRoleType] : '',
       iSkillTags >= 0 ? row[iSkillTags] : '', iCareerStage >= 0 ? row[iCareerStage] : '', iPopId >= 0 ? row[iPopId] : r,
       payProfileFromRow_(ctx.ledger.headers, row, null)); // engine.172: the life places them in the band
+    // engine.369 Cut 2: a retiree in hospital or custody (Status is the hospital's or the court's) with a
+    // pension of 0 is not re-priced as a wage. Stage AND not Active: the Active rows carrying a stale
+    // 'retired' stage keep today's fill.
+    if (income === null && status !== 'active' && iCareerStage >= 0 &&
+        String(row[iCareerStage] || '').trim().toLowerCase() === 'retired') continue;
     if (income === null) income = calculateIncomeFromBand_(incomeBand, tier, rng); // legacy band, deterministic RNG
 
     row[iIncome] = income;
@@ -748,8 +760,30 @@ function setHospitalIncomeState_(lifeHistory, statusStart, hit) {
   return out.join('\n');
 }
 
-function applyTrackedEmployerFloor_(ctx) {
-  var out = { checked: 0, raised: 0 };
+/**
+ * engine.389 (builder 2026-12-09): World_Config payFloorHold — POPIDs, comma-separated, or none. A named citizen is
+ * not raised by D3 or D4 while named; nothing else about their pay changes (hires, cuts, role changes still price).
+ * Set for the 37 whose CareerStage went retired → senior on 12-08 (G-EC56): held at their pay until the job-title
+ * fields are ruled; engine.389's deploy sets it to none. Missing, blank or a non-POPID token throws (ADR-0015).
+ * Returns { POPID: true } (empty for none).
+ */
+function payFloorHold_(ctx) {
+  var raw = ctx && ctx.config ? ctx.config.payFloorHold : null;
+  if (raw == null || String(raw).trim() === '') throw new Error('engine.389: World_Config payFloorHold missing — set it to a POPID list or none');
+  var s = String(raw).trim(), hold = {};
+  if (s.toLowerCase() === 'none') return hold;
+  s.split(',').forEach(function (p) {
+    p = p.trim();
+    if (!p) return;
+    if (!/^POP-\d{5}$/.test(p)) throw new Error('engine.389: World_Config payFloorHold token "' + p + '" is not a POPID');
+    hold[p] = true;
+  });
+  if (!Object.keys(hold).length) throw new Error('engine.389: World_Config payFloorHold names no POPID — write none to hold nobody');
+  return hold;
+}
+
+function applyTrackedEmployerFloor_(ctx, hold) {
+  var out = { checked: 0, raised: 0, held: 0 };
   var header = ctx.ledger && ctx.ledger.headers, rows = ctx.ledger && ctx.ledger.rows;
   if (!header || !rows || !rows.length) return out;
   var idx = function(n) { return header.indexOf(n); };
@@ -813,6 +847,7 @@ function applyTrackedEmployerFloor_(ctx) {
       floor = Math.round(avg * factor);
     }
     var income = Number(row[iIncome]) || 0;
+    if (income < floor && hold && iPop >= 0 && hold[String(row[iPop]).trim()]) { out.held++; continue; } // engine.389
     if (income < floor) {
       row[iIncome] = floor;
       out.raised++;
@@ -862,7 +897,8 @@ var ROLE_SECTOR_HINTS_ = [
   // 'planner', 'counselor' and 'data' are gone from the broad rules.
   // engine.377 (builder 2026-12-06): a faith leader's RoleType leads with the house's title ("Imam, Temescal Islamic
   // Center") — read before the sports rule, whose bare 'center' would take the house name and price the leader nowhere.
-  [/^(?:senior pastor|pastor|reverend|bishop|father|rabbi|imam|pandit|bhai|priest|minister|chaplain)\b/i, 'Faith & Community'],
+  // engine.369 Cut 2: the retirement event writes "Retired <title>" — a retired Imam is still read here, not by 'center'.
+  [/^(?:retired\s+)?(?:senior pastor|pastor|reverend|bishop|father|rabbi|imam|pandit|bhai|priest|minister|chaplain)\b/i, 'Faith & Community'],
   [/\b(athlete|coach|scout|closer|pitcher|catcher|infielder|outfielder|point guard|forward|center|sports analyst|sports analytics|sideline reporter|fan columnist)\b/i, null],
   [/journalist|reporter|columnist|editor|correspondent|anchor|broadcast|blogger|streamer|influencer|podcast|photograph|copy chief|data desk/i, 'Creative & Arts'],
   [/mayor|council|city manager|chief of staff|commission|elections office|ombudsman|district attorney|public defender|police|fire chief|\bems\b|public safety|emergency management|internal affairs|medical examiner|probation|reentry|case ?worker|social services|housing authority|housing policy|inspector|permit|urban planner|city planner|city planning|communications director|civic|municipal|program director|redevelopment/i, 'Government & Civic'],
@@ -1010,8 +1046,8 @@ function jobReferencePay_(roleText, skillTags, careerStage, seed, profile) {
  * once at or above the reference a row never moves again here — money moves
  * by events after this. Silent, like D3: a description catching up.
  */
-function applyUntrackedJobReference_(ctx) {
-  var out = { checked: 0, raised: 0 };
+function applyUntrackedJobReference_(ctx, hold) {
+  var out = { checked: 0, raised: 0, held: 0 };
   var header = ctx.ledger && ctx.ledger.headers, rows = ctx.ledger && ctx.ledger.rows;
   if (!header || !rows || !rows.length) return out;
   var idx = function(n) { return header.indexOf(n); };
@@ -1036,6 +1072,7 @@ function applyUntrackedJobReference_(ctx) {
     if (ref === null) continue;
     out.checked++;
     var income = Number(row[iIncome]) || 0;
+    if (income < ref && hold && iPop >= 0 && hold[String(row[iPop]).trim()]) { out.held++; continue; } // engine.389
     if (income < ref) { row[iIncome] = ref; out.raised++; }
   }
   if (out.raised > 0) ctx.ledger.dirty = true;
@@ -1861,22 +1898,23 @@ function homeAnnualTax_(ctx, price) {
 // own price), split among its adults by net-worth share as the down payment was;
 // an adult who cannot cover a share goes to zero and up one debt level. The
 // tracked collections scale to the city hood by hood (cityHoodMultipliers_, thin
-// hoods pooled) into one PROPERTY-TAX row; business tax, when its rate is set,
-// is one BUSINESS-TAX row. Nothing is charged unless the treasury and the hood
+// hoods pooled) into one PROPERTY-TAX row. The business tax is not collected
+// here (engine.386): the business step takes it out of each firm's revenue and
+// posts its own BUSINESS-TAX row. Nothing is charged unless the treasury and the hood
 // table are both there to receive it, and never twice inside half a year.
 // No rng.
 // ════════════════════════════════════════════════════════════════════════════
-var TAX_DAY_MIN_GAP = 26; // Cycles — a moved dial or a repeated position cannot bill a household twice in a year
 function collectPropertyTax_(ss, ctx, cycle) {
   var results = { taxDay: false, households: 0, payers: 0, collected: 0, borrowed: 0, cityTotal: 0, businessTax: 0 };
   var S = ctx.summary || {};
   var cfg = cityRevenueConfig_(ctx);
-  var position = Number(S.cycleOfYear) || (((cycle - 1) % 52) + 1);
-  if (!(cfg.taxDayCyclePosition > 0) || position !== cfg.taxDayCyclePosition) return results;
+  // engine.386: position and gap are taxDayDue_ (applyInitiativeImplementationEffects.js), asked
+  // here in the order this function always asked them — position, then the treasury, then the gap.
+  if (!taxDayDue_(ctx, cycle, cfg, 0)) return results;
   var treasury = S.treasury;
   if (!treasury || !isFinite(Number(treasury.balance))) throw new Error('engine.271 tax day: no treasury this fire — nothing collected');
   var lastTax = Number(treasury.lastTaxCycle) || 0;
-  if (lastTax > 0 && cycle - lastTax < TAX_DAY_MIN_GAP) return results;
+  if (!taxDayDue_(ctx, cycle, cfg, lastTax)) return results;
   var demand = S.careJusticeDemand;
   if (!demand || !demand.hoods) throw new Error('engine.271 tax day: S.careJusticeDemand missing — no hood scale, nothing collected');
   var hhSheet = ss.getSheetByName('Household_Ledger');
@@ -1970,16 +2008,12 @@ function collectPropertyTax_(ss, ctx, cycle) {
     treasury.lastTaxCycle = cycle;
   }
 
-  if (cfg.businessTaxRate > 0) {
-    var bizSheet = ss.getSheetByName('Business_Ledger');
-    if (bizSheet) {
-      var bv = bizSheet.getDataRange().getValues();
-      var bRev = bv[0].indexOf('Annual_Revenue'), revenue = 0;
-      for (var b = 1; bRev >= 0 && b < bv.length; b++) revenue += Math.max(0, Number(bv[b][bRev]) || 0);
-      results.businessTax = Math.round(revenue * cfg.businessTaxRate);
-      postTreasuryRevenue_(ctx, 'BUSINESS-TAX', results.businessTax, 'business tax on ledger revenue');
-    }
-  }
+  // engine.386 (builder 2026-12-09: "Cut firm revenue"): the business tax is collected by the
+  // business step — applyBusinessDynamics_ takes each firm's levy out of its Annual_Revenue and
+  // posts the BUSINESS-TAX row itself (S.businessTax). This function no longer sums the ledger
+  // or posts: it carries the number for the city's tax-day line. No S.businessTax (not a
+  // business tax day, rate 0, or the business step failed) = no firm paid, nothing to say.
+  results.businessTax = S.businessTax ? (Number(S.businessTax.total) || 0) : 0;
   // The desks hear about tax day through the hook deck: one hook for the city, one
   // per hood that paid (never one per household), and — the first time only — the
   // end of the weekly allocation. A ticket raises no hook: its line is on the row.

@@ -900,7 +900,7 @@ async function appendIntakeRows(intakeRows, sheetsClient, sheetId) {
 
   await sheetsClient.spreadsheets.values.append({
     spreadsheetId: sheetId,
-    range: 'Intake!A1',
+    range: "'Intake'!A:A", // infrastructure.22: anchor on column A (G-EC70 class)
     valueInputOption: 'RAW',
     insertDataOption: 'INSERT_ROWS',
     requestBody: { values: values },
@@ -979,7 +979,7 @@ async function appendBusinesses(candidates, maxBizNum, sheetsClient, sheetId) {
 
   await sheetsClient.spreadsheets.values.append({
     spreadsheetId: sheetId,
-    range: 'Business_Ledger!A1',
+    range: "'Business_Ledger'!A:A", // infrastructure.22
     valueInputOption: 'RAW',
     insertDataOption: 'INSERT_ROWS',
     requestBody: { values: rowsToAppend },
@@ -1119,7 +1119,7 @@ async function processBylinePublished(fullPath, type, cycle, sheetsClient, sheet
   if (apply && plannedRows.length) {
     await sheetsClient.spreadsheets.values.append({
       spreadsheetId: sheetId,
-      range: 'Citizen_Media_Usage!A1',
+      range: "'Citizen_Media_Usage'!A:A", // infrastructure.22
       valueInputOption: 'RAW',
       insertDataOption: 'INSERT_ROWS',
       requestBody: { values: plannedRows },

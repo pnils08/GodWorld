@@ -1,0 +1,486 @@
+{
+ "at": "2026-12-08T14:33:08.522Z",
+ "total": 1085,
+ "retired": 39,
+ "headersHaveFormer": [
+  "FormerEmployerBizId"
+ ],
+ "byEmp": {
+  "biz": 25,
+  "self": 9,
+  "untracked": 4,
+  "blank": 1
+ },
+ "incomePos": [
+  [
+   "POP-00125",
+   "1",
+   223635
+  ],
+  [
+   "POP-00126",
+   "2",
+   225264
+  ],
+  [
+   "POP-00128",
+   "2",
+   243121
+  ],
+  [
+   "POP-00129",
+   "2",
+   118019
+  ],
+  [
+   "POP-00288",
+   "2",
+   38788
+  ],
+  [
+   "POP-00755",
+   "2",
+   141777
+  ]
+ ],
+ "tier34zero": 32,
+ "tier34": 32,
+ "withLine": 8,
+ "roleNamesRetirement": 11,
+ "nwZero": 0,
+ "activeWithLine": [
+  "POP-00188",
+  "POP-00510"
+ ],
+ "rows": [
+  [
+   "POP-00114",
+   "1",
+   "Former Manager, Oakland A's",
+   "BIZ-00005",
+   0,
+   18000000,
+   "retired",
+   "ENGINE",
+   false
+  ],
+  [
+   "POP-00125",
+   "1",
+   "Retired former As",
+   "BIZ-00005",
+   223635,
+   245000000,
+   "retired",
+   "ENGINE",
+   false
+  ],
+  [
+   "POP-00126",
+   "2",
+   "Retired former As",
+   "BIZ-00005",
+   225264,
+   100000000,
+   "retired",
+   "ENGINE",
+   false
+  ],
+  [
+   "POP-00128",
+   "2",
+   "Retired former As / Bubic Burgers",
+   "BIZ-00104",
+   243121,
+   180000000,
+   "retired",
+   "ENGINE",
+   false
+  ],
+  [
+   "POP-00129",
+   "2",
+   "Retired former As, Youth Baseball Coach",
+   "BIZ-00103",
+   118019,
+   89895667,
+   "retired",
+   "ENGINE",
+   false
+  ],
+  [
+   "POP-00177",
+   "3",
+   "Harbor Tugboat Captain",
+   "BIZ-00012",
+   0,
+   1166788,
+   "retired",
+   "ENGINE",
+   true
+  ],
+  [
+   "POP-00288",
+   "2",
+   "Server",
+   "BIZ-00048",
+   38788,
+   1714025,
+   "retired",
+   "ENGINE",
+   false
+  ],
+  [
+   "POP-00302",
+   "4",
+   "Theater Director",
+   "SELF_EMPLOYED",
+   0,
+   1277617,
+   "retired",
+   "ENGINE",
+   true
+  ],
+  [
+   "POP-00308",
+   "4",
+   "Elder Tech Liaison",
+   "BIZ-00034",
+   0,
+   939341,
+   "retired",
+   "ENGINE",
+   false
+  ],
+  [
+   "POP-00310",
+   "4",
+   "Immigrant Legal Aid Worker",
+   "BIZ-00022",
+   0,
+   1000939,
+   "retired",
+   "ENGINE",
+   false
+  ],
+  [
+   "POP-00321",
+   "4",
+   "After-School Program Director",
+   "BIZ-00016",
+   0,
+   1491608,
+   "retired",
+   "ENGINE",
+   false
+  ],
+  [
+   "POP-00336",
+   "4",
+   "Graffiti Restoration Artist",
+   "SELF_EMPLOYED",
+   0,
+   1851086,
+   "retired",
+   "ENGINE",
+   false
+  ],
+  [
+   "POP-00349",
+   "4",
+   "Carpet Installer",
+   "BIZ-00020",
+   0,
+   2084177,
+   "retired",
+   "ENGINE",
+   false
+  ],
+  [
+   "POP-00360",
+   "4",
+   "Hair Stylist",
+   "SELF_EMPLOYED",
+   0,
+   1575229,
+   "retired",
+   "ENGINE",
+   true
+  ],
+  [
+   "POP-00366",
+   "4",
+   "Coffee Roaster",
+   "SELF_EMPLOYED",
+   0,
+   1236088,
+   "retired",
+   "ENGINE",
+   true
+  ],
+  [
+   "POP-00440",
+   "3",
+   "Ship Repair Foreman",
+   "BIZ-00012",
+   0,
+   1189294,
+   "retired",
+   "ENGINE",
+   true
+  ],
+  [
+   "POP-00442",
+   "3",
+   "Transit Operator (AC Transit)",
+   "BIZ-00013",
+   0,
+   1458448,
+   "retired",
+   "ENGINE",
+   false
+  ],
+  [
+   "POP-00443",
+   "3",
+   "ESL Teacher",
+   "BIZ-00016",
+   0,
+   1109331,
+   "retired",
+   "ENGINE",
+   false
+  ],
+  [
+   "POP-00448",
+   "3",
+   "AC Transit Bus Operator",
+   "BIZ-00013",
+   0,
+   973976,
+   "retired",
+   "ENGINE",
+   false
+  ],
+  [
+   "POP-00465",
+   "4",
+   "Printmaker",
+   "SELF_EMPLOYED",
+   0,
+   2036276,
+   "retired",
+   "ENGINE",
+   false
+  ],
+  [
+   "POP-00470",
+   "3",
+   "Psychotherapist",
+   "BIZ-00015",
+   0,
+   2001682,
+   "retired",
+   "ENGINE",
+   true
+  ],
+  [
+   "POP-00472",
+   "4",
+   "Commercial Painter",
+   "BIZ-00020",
+   0,
+   2032357,
+   "retired",
+   "ENGINE",
+   false
+  ],
+  [
+   "POP-00473",
+   "4",
+   "Disability Rights Advocate",
+   "BIZ-00034",
+   0,
+   618064,
+   "retired",
+   "ENGINE",
+   false
+  ],
+  [
+   "POP-00594",
+   "3",
+   "Retired Estuary Power & Gas Engineer",
+   "BIZ-00032",
+   0,
+   2006833,
+   "retired",
+   "ENGINE",
+   false
+  ],
+  [
+   "POP-00668",
+   "4",
+   "Muralist",
+   "SELF_EMPLOYED",
+   0,
+   490365,
+   "retired",
+   "ENGINE",
+   false
+  ],
+  [
+   "POP-00672",
+   "4",
+   "Theater Director",
+   "SELF_EMPLOYED",
+   0,
+   1273740,
+   "retired",
+   "ENGINE",
+   false
+  ],
+  [
+   "POP-00705",
+   "4",
+   "Harbor Tugboat Captain",
+   "BIZ-00012",
+   0,
+   1031457,
+   "retired",
+   "ENGINE",
+   true
+  ],
+  [
+   "POP-00727",
+   "4",
+   "Retired School Bus Driver",
+   "UNTRACKED",
+   0,
+   1183882,
+   "retired",
+   "ENGINE",
+   false
+  ],
+  [
+   "POP-00729",
+   "4",
+   "Retired teacher",
+   "BIZ-00015",
+   0,
+   1413193,
+   "retired",
+   "ENGINE",
+   false
+  ],
+  [
+   "POP-00730",
+   "4",
+   "Retired Machinist",
+   "",
+   0,
+   1444647,
+   "retired",
+   "ENGINE",
+   false
+  ],
+  [
+   "POP-00733",
+   "4",
+   "Retired",
+   "BIZ-00016",
+   0,
+   1675166,
+   "retired",
+   "ENGINE",
+   false
+  ],
+  [
+   "POP-00735",
+   "4",
+   "retired teacher",
+   "UNTRACKED",
+   0,
+   975008,
+   "retired",
+   "ENGINE",
+   false
+  ],
+  [
+   "POP-00755",
+   "2",
+   "Bishop, Cathedral of the Living Word",
+   "BIZ-00088",
+   141777,
+   900124,
+   "retired",
+   "ENGINE",
+   true
+  ],
+  [
+   "POP-00819",
+   "4",
+   "Electrician",
+   "UNTRACKED",
+   0,
+   1913980,
+   "retired",
+   "ENGINE",
+   false
+  ],
+  [
+   "POP-00824",
+   "4",
+   "Security Guard",
+   "UNTRACKED",
+   0,
+   669107,
+   "retired",
+   "ENGINE",
+   false
+  ],
+  [
+   "POP-00827",
+   "4",
+   "School Principal",
+   "BIZ-00016",
+   0,
+   1643990,
+   "retired",
+   "ENGINE",
+   false
+  ],
+  [
+   "POP-00831",
+   "4",
+   "Coffee Roaster",
+   "SELF_EMPLOYED",
+   0,
+   2095160,
+   "retired",
+   "ENGINE",
+   false
+  ],
+  [
+   "POP-00846",
+   "4",
+   "Immigration Attorney",
+   "SELF_EMPLOYED",
+   0,
+   854119,
+   "retired",
+   "ENGINE",
+   false
+  ],
+  [
+   "POP-00863",
+   "4",
+   "Dental Hygienist",
+   "BIZ-00025",
+   0,
+   1450987,
+   "retired",
+   "ENGINE",
+   false
+  ]
+ ]
+}

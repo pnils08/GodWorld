@@ -16,7 +16,10 @@
  *   Friday) and still name the trend.
  * - Arts hoods are the ledger's `employerCharacter` in {arts, nightlife}
  *   (Neighborhood_Map B1, via S.neighborhoodState); the sports zone is
- *   S.sportsZones when set (engine.131 T7), Jack London until it lights.
+ *   S.sportsZones when set (engine.131 T7); no zone on record, no lean
+ *   (engine.387, as buildNightLife.js).
+ * - engine.387 same house: the first eveningSameHouseSlots picks come from the
+ *   bars and rooms the game week moved (eveningSameHouseDraw_).
  * - A hood with no food rows is skipped, never invented. Output shape is
  *   unchanged (restaurants / restaurantDetails / fast / fastDetails / trend /
  *   economicInfluence / calendarContext); details now carry bizId.
@@ -60,6 +63,8 @@ function buildEveningFood_(ctx) {
   var isFirstFriday = S.isFirstFriday || false;
   var isCreationDay = S.isCreationDay || false;
   var sportsSeason = S.sportsSeason || "off-season";
+  // engine.387: the sports branches read the phase of the games the feed marked (playedClubPhase_, sportsWeekRecord.js)
+  var playedPhase = playedClubPhase_(S);
   var sportsBand = (S.sportsCity && S.sportsCity.band) || "quiet";   // engine.281 (a)
 
   // ═══════════════════════════════════════════════════════════════════════════
@@ -70,7 +75,7 @@ function buildEveningFood_(ctx) {
 
   // Hood sets the biases lean on — read from the ledger, never listed here.
   var artsHoods = eveningFoodHoodsByCharacter_(S, { arts: true, nightlife: true });
-  var sportsHoods = (S.sportsZones && S.sportsZones.length) ? S.sportsZones.slice() : ["Jack London"]; // engine.131 T7 dark → Jack London
+  var sportsHoods = (S.sportsZones && S.sportsZones.length) ? S.sportsZones.slice() : [];   // engine.387: no zone on record, no lean (as buildNightLife.js)
 
   // ═══════════════════════════════════════════════════════════════════════════
   // WEIGHT THE DRAW — every ledger row starts at weight 1; each bias that names
@@ -126,8 +131,8 @@ function buildEveningFood_(ctx) {
   if (isFirstFriday) restaurantCount = 3;
   if (sportsBand === "top") restaurantCount = 4;
 
-  var selectedRestaurants = weightedDrawWithoutReplacement_(candidates, weight, restaurantCount, rng);
-  var selectedFast = weightedDrawWithoutReplacement_(fastCandidates, {}, sportsSeason !== "off-season" ? 2 : 1, rng);
+  var selectedRestaurants = eveningSameHouseDraw_(ctx, candidates, weight, restaurantCount, rng, eveningMovedIds_(S));   // engine.387 same house
+  var selectedFast = weightedDrawWithoutReplacement_(fastCandidates, {}, playedPhase && playedPhase !== "off-season" ? 2 : 1, rng);
 
   // ═══════════════════════════════════════════════════════════════════════════
   // BUILD TREND DESCRIPTION (v2.2 - calendar-aware)
@@ -142,9 +147,9 @@ function buildEveningFood_(ctx) {
     trend = "First Friday arts district dining - gallery crowd";
   } else if (isCreationDay) {
     trend = "Creation Day community dining - local roots";
-  } else if (sportsSeason === "championship") {
+  } else if (playedPhase === "championship") {
     trend = "Championship fever dining - game day crowds";
-  } else if (sportsSeason === "playoffs") {
+  } else if (playedPhase === "playoffs") {
     trend = "Playoff tension dining - sports bar surge";
   } else if (chaos.length > 0) {
     trend = "High mobility / civic-tension food trend";
@@ -265,6 +270,75 @@ function weightedDrawWithoutReplacement_(items, weight, count, rng) {
     }
     out.push(pool[idx]);
     pool.splice(idx, 1);
+  }
+  return out;
+}
+
+/**
+ * engine.387 (builder 2026-12-09: "Same house"): the bars and rooms the game week moved, as { bizId: 1 }, or
+ * null when there are none. Moved = S.sportsWeekBars.ids (every business whose sports part moved,
+ * applyBusinessDynamics.js) and the hoodSpots lift ids (open food spots with a positive bar term), less any id
+ * not in S.bizOpenIds when the business phase set it (a business closing this week is in sportsWeekBars.ids).
+ * Matched by BIZ_ID against the evening index rows, never by hood key.
+ */
+function eveningMovedIds_(S) {
+  var ids = {}, any = false;
+  var add = function(id) {
+    var k = String(id || '').trim();
+    if (!k || (S.bizOpenIds && !S.bizOpenIds[k])) return;
+    ids[k] = 1; any = true;
+  };
+  var bars = S.sportsWeekBars;
+  if (bars && bars.ids) for (var b = 0; b < bars.ids.length; b++) add(bars.ids[b]);
+  var spots = S.hoodSpots || {};
+  for (var h in spots) {
+    if (!spots.hasOwnProperty(h) || !spots[h]) continue;
+    for (var sp = 0; sp < spots[h].length; sp++) if (spots[h][sp] && spots[h][sp].lift) add(spots[h][sp].id);
+  }
+  return any ? ids : null;
+}
+
+/**
+ * engine.387: World_Config eveningSameHouseSlots — how many of the night's picks are reserved for the moved bars
+ * (0 = off), seeded at 1 by ensureEngine387Config_. Read only on a night with moved ids; absent or not a whole
+ * number 0–4 stops by name (ADR-0015 §4), never a default.
+ */
+function eveningSameHouseSlots_(ctx) {
+  var raw = ctx && ctx.config ? ctx.config.eveningSameHouseSlots : undefined;
+  var n = Number(raw);
+  // a whitespace-only cell is blank, not 0 (Number('   ') is 0; loadConfig_ keeps it as text) — engine.387 review fold, agy F4
+  if (raw == null || typeof raw === 'boolean' || String(raw).trim() === '' || !isFinite(n) || n < 0 || n > 4 || Math.floor(n) !== n) {
+    throw new Error('engine.387: World_Config eveningSameHouseSlots missing or not a whole number 0–4 — ensureEngine387Config_ did not run (ADR-0015)');
+  }
+  return n;
+}
+
+/**
+ * engine.387 same house: when moved ids meet the candidates, the first eveningSameHouseSlots picks are drawn from
+ * those candidates, at the same hood weights; the rest are drawn from what is left, as before. No moved candidate,
+ * or the dial at 0 (off), is the plain draw, unmarked. Otherwise every picked place the game week moved (a reserved
+ * pick, or a moved place the rest of the draw took) is returned as a copy with gameWeek: true (the index rows are
+ * shared), which the snapshot and Riley_Digest carry.
+ */
+function eveningSameHouseDraw_(ctx, candidates, weight, count, rng, moved) {
+  var reserved = [];
+  if (moved) for (var c = 0; c < candidates.length; c++) if (candidates[c].bizId && moved[candidates[c].bizId]) reserved.push(candidates[c]);
+  var slots = reserved.length ? eveningSameHouseSlots_(ctx) : 0;
+  if (!slots) return weightedDrawWithoutReplacement_(candidates, weight, count, rng);
+  var picks = weightedDrawWithoutReplacement_(reserved, weight, Math.min(slots, count), rng);
+  var taken = {};
+  for (var t = 0; t < picks.length; t++) taken[picks[t].name] = true;
+  var rest = [];
+  for (var r = 0; r < candidates.length; r++) if (!taken[candidates[r].name]) rest.push(candidates[r]);
+  picks = picks.concat(weightedDrawWithoutReplacement_(rest, weight, count - picks.length, rng));
+  var out = [];
+  for (var p = 0; p < picks.length; p++) {
+    var pk = picks[p];
+    if (pk.bizId && moved[pk.bizId]) {
+      out.push({ bizId: pk.bizId, name: pk.name, neighborhood: pk.neighborhood, sector: pk.sector, gameWeek: true });
+    } else {
+      out.push(pk);
+    }
   }
   return out;
 }

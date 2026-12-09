@@ -1,0 +1,34 @@
+buildAnthonyRecord.js: empty
+buildArtsSlice.js            carded  25 lines   77 shared  55 programs 1 +12335 B
+buildCivicSlice.js           carded  30 lines  104 shared  69 programs 0 +17174 B
+buildEconomySlice.js         carded  20 lines   59 shared  34 programs 0 +9203 B
+buildEnvironmentSlice.js     carded  25 lines  120 shared  70 programs 0 +18994 B
+buildFaithSlice.js           carded  29 lines   93 shared  68 programs 0 +15860 B
+buildFoodSlice.js            carded  36 lines  115 shared  69 programs 0 +18311 B
+buildHalRecord.js: empty
+buildHealthSlice.js          carded   6 lines   31 shared  19 programs 0 +4557 B
+buildInvestigationsSlice.js  carded  30 lines  111 shared  68 programs 0 +17853 B
+buildJaxRecordSlice.js       carded  40 lines  172 shared 100 programs 0 +26973 B
+buildLifestyleSlice.js       carded  30 lines  115 shared  75 programs 0 +18014 B
+buildLivesSlice.js           carded   4 lines   15 shared   9 programs 1 +2048 B DIFF
+buildMarburySlice.js         carded   1 lines    1 shared   1 programs 0 +148 B
+buildNeighborhoodSlice.js    carded  30 lines   96 shared  53 programs 0 +14707 B
+buildOaksBeatSlice.js        carded   6 lines   45 shared  30 programs 0 +7028 B
+buildOaksGroundSlice.js      carded   6 lines   45 shared  30 programs 0 +7028 B
+buildOpinionSlice.js         carded  25 lines  107 shared  54 programs 0 +17193 B
+buildPSlayerRecord.js: empty
+buildSafetySlice.js          carded  27 lines   80 shared  56 programs 0 +13143 B
+buildSchoolsSlice.js         carded  30 lines  114 shared  53 programs 9 +17307 B
+buildTaliaRecord.js: empty
+buildTransitSlice.js         carded  21 lines   75 shared  46 programs 0 +11999 B
+buildTrendsSlice.js          carded  40 lines  147 shared  92 programs 0 +24159 B
+buildVoicesSlice.js          carded   0 lines    0 shared   0 programs 0 +17 B
+trends shared facts before 12 after 12; changed/new: 0
+packets carmen-delaine pool 56 with week 56 | W1 30 week 30 | W3 subjects 30 week 30 | W3 bytes 189253
+packets celeste-tran   pool 45 with week 45 | W1 40 week 40 | W3 subjects 40 week 40 | W3 bytes 70401
+packets elliot-graye   pool 29 with week 29 | W1 29 week 29 | W3 subjects 29 week 29 | W3 bytes 60329
+audit week line: clean | exposure.subjects with card: 0
+voices side paths (POP-00020): carded subjects 0 | writerSubjects quoted
+pick by cycle: C118 lines 3, C119 lines 5
+FAILS 0
+

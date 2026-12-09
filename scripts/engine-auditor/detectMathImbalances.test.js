@@ -267,6 +267,51 @@ console.log('\nTest 8: G-EC22/G-EC23 — mitigatorState semantic field on decay 
     tm && tm.evidence.fields.mitigatorState);
 }
 
+console.log('\nTest 9: a pressure rise on a growing block is not a decay signal');
+{
+  const ctx = {
+    cycle: 119,
+    snapshot: {
+      Neighborhood_Map: [
+        { Neighborhood: 'West Oakland', Sentiment: 0.2, RetailVitality: 2.0, CrimeIndex: 2, HousingPressure: 8.5, NeighborhoodTrajectory: 'growth' },
+        { Neighborhood: 'Downtown', Sentiment: 0.2, RetailVitality: 2.0, CrimeIndex: 2, HousingPressure: 10, Trajectory: 'growth' },
+        { Neighborhood: 'Fruitvale', Sentiment: 0.5, RetailVitality: 5, CrimeIndex: 2, HousingPressure: 10, NeighborhoodTrajectory: 'growth' },
+        { Neighborhood: 'Temescal', Sentiment: 0.2, RetailVitality: 5, CrimeIndex: 2, HousingPressure: 3 },
+        { Neighborhood: 'Baylight District', Sentiment: 0.2, RetailVitality: 5, CrimeIndex: 2, HousingPressure: 1, NeighborhoodTrajectory: 'decay' },
+      ],
+      Initiative_Tracker: [],
+      WorldEvents_V3_Ledger: [],
+      Edition_Coverage_Ratings: [],
+    },
+    prior: [makeAudit(118, {
+      Neighborhood_Map: [
+        { Neighborhood: 'West Oakland', Sentiment: 0.4, RetailVitality: 4.5, CrimeIndex: 2, HousingPressure: 8.0 },
+        { Neighborhood: 'Downtown', Sentiment: 0.4, RetailVitality: 4.5, CrimeIndex: 2, HousingPressure: 9.0 },
+        { Neighborhood: 'Fruitvale', Sentiment: 0.5, RetailVitality: 5, CrimeIndex: 2, HousingPressure: 9.0 },
+        { Neighborhood: 'Temescal', Sentiment: 0.4, RetailVitality: 5, CrimeIndex: 2, HousingPressure: 2.5 },
+        { Neighborhood: 'Baylight District', Sentiment: 0.4, RetailVitality: 5, CrimeIndex: 2, HousingPressure: 0.5 },
+      ],
+    })],
+  };
+  const found = detector.detect(ctx);
+  const byHood = (name) => found.find(p => p.evidence && p.evidence.fields && p.evidence.fields.Neighborhood === name);
+  const signals = (p) => (p && p.evidence.fields.decaySignals) || [];
+  const wo = byHood('West Oakland');
+  const dt = byHood('Downtown');
+  assert('West Oakland still emits on the other worsening metrics', !!wo);
+  assert('West Oakland growth does not push HousingPressure into decay',
+    wo && !signals(wo).some(s => s.startsWith('HousingPressure')), signals(wo).join(' | '));
+  assert('Downtown (Trajectory growth) does not push HousingPressure into decay',
+    dt && !signals(dt).some(s => s.startsWith('HousingPressure')), signals(dt).join(' | '));
+  assert('Fruitvale pressure-only growth emits no decay pattern', !byHood('Fruitvale'));
+  const tm = byHood('Temescal');
+  const bl = byHood('Baylight District');
+  assert('no trajectory still counts a pressure rise',
+    tm && signals(tm).some(s => s.startsWith('HousingPressure')), signals(tm).join(' | '));
+  assert('a decay trajectory still counts a pressure rise',
+    bl && signals(bl).some(s => s.startsWith('HousingPressure')), signals(bl).join(' | '));
+}
+
 console.log(`\n${passed} passed, ${failed} failed`);
 if (failed > 0) process.exit(1);
 process.exit(0);

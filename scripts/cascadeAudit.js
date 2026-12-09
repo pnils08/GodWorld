@@ -268,7 +268,10 @@ async function computeCascadeAudit() {
       if (isSickStatus || healthCause) sl.sick++;
 
       const employer = employerCol.found ? String(row[employerCol.index] || '').trim() : '';
-      if (employer === '') {
+      if (employer === '' && /^retired$/i.test(String(status).trim())) {
+        // engine.369: a retiree's blank key is by design (FormerEmployerBizId holds the job they left)
+        sl.employment.retired = (sl.employment.retired || 0) + 1;
+      } else if (employer === '') {
         sl.employment.empty = (sl.employment.empty || 0) + 1;
       } else if (employer.toUpperCase() === 'UNTRACKED') {
         sl.employment.untracked = (sl.employment.untracked || 0) + 1;

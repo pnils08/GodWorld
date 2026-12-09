@@ -174,6 +174,7 @@ function profilesForPopids(popids) {
       row.WealthLevel && 'wealth: ' + row.WealthLevel,
       row.CareerStage && 'careerStage: ' + row.CareerStage,
       row.EmployerBizId && 'employerBiz: ' + row.EmployerBizId,
+      row.FormerEmployerBizId && 'formerEmployerBiz: ' + row.FormerEmployerBizId,
       row.SkillTags && ('skills: ' + String(row.SkillTags).slice(0, 80)),
       'popid: ' + pop,
       leftLedger(row)
@@ -196,6 +197,7 @@ function profilesFor(names) {
       row.WealthLevel && 'wealth: ' + row.WealthLevel,
       row.CareerStage && 'careerStage: ' + row.CareerStage,
       row.EmployerBizId && 'employerBiz: ' + row.EmployerBizId,
+      row.FormerEmployerBizId && 'formerEmployerBiz: ' + row.FormerEmployerBizId,
       row.SkillTags && ('skills: ' + String(row.SkillTags).slice(0, 80)),
       row.POPID && ('popid: ' + row.POPID),
       leftLedger(row)

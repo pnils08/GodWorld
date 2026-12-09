@@ -78,5 +78,43 @@ console.log('\nlog line:');
 const line = logs.find(l => /buildCommuteFlows_ v1\.1/.test(l)) || '';
 check('log names v1.1 and the breakdown', /5 unresolved \(1 city-wide\/non-hood, 2 off-ledger, 1 dangling biz-id, 1 biz without hood\)/.test(line), line);
 
+// engine.369 Cut 1: a Retired citizen's employer key is the job they left — nobody crosses town for it.
+console.log('\nretired rows:');
+const ctxR = {
+  summary: { canonHoods: CANON_HOODS },
+  ss: { getSheetByName(n) { return n === 'Business_Ledger' ? sheetOf(biz) : null; } },
+  ledger: { headers, rows: [
+    ['POP-20', 'Fruitvale', 'BIZ-1', 'Active'],     // the control: Fruitvale -> Temescal
+    ['POP-21', 'Fruitvale', 'BIZ-1', 'Retired'],    // tracked key kept from the job they left
+    ['POP-22', 'Laurel', 'UNTRACKED', 'Retired'],   // off-ledger key kept
+    ['POP-23', 'Rockridge', 'BIZ-2', 'Retired'],    // city-wide employer kept
+  ] },
+};
+E.buildCommuteFlows_(ctxR);
+const stR = ctxR.summary.commuteFlowStats, fR = ctxR.summary.commuteFlows;
+check('the Active control still crosses to Temescal (1)', fR.Fruitvale && fR.Fruitvale.Temescal === 1, JSON.stringify(fR));
+check('a Retired row with a tracked key stays home', fR.Fruitvale && fR.Fruitvale.Fruitvale === 1, JSON.stringify(fR));
+check('Temescal inbound counts only the worker', ctxR.summary.commuteInbound.Temescal === 1, JSON.stringify(ctxR.summary.commuteInbound));
+check('Retired UNTRACKED / city-wide keys are not unresolved', stR.unresolved === 0 && stR.offLedger === 0 && stR.nonHoodWorkplace === 0, JSON.stringify(stR));
+check('all four still counted as citizens; three on the diagonal', stR.citizens === 4 && stR.sameHood === 3 && stR.crossHood === 1, JSON.stringify(stR));
+
+console.log('\nretirees in hospital or custody (Cut 2):');
+const ctxH = {
+  summary: { canonHoods: CANON_HOODS },
+  ss: { getSheetByName(n) { return n === 'Business_Ledger' ? sheetOf(biz) : null; } },
+  ledger: { headers: headers.concat(['CareerStage']), rows: [
+    ['POP-30', 'Fruitvale', 'BIZ-1', 'hospitalized', 'retired'],  // a retiree in hospital: home
+    ['POP-31', 'Fruitvale', 'BIZ-1', 'detained', 'retired'],      // a retiree in custody: home
+    ['POP-32', 'Fruitvale', 'BIZ-1', 'Active', 'retired'],        // Active with a stale stage: still commutes
+    ['POP-33', 'Fruitvale', 'BIZ-1', 'hospitalized', 'senior'],   // a worker in hospital: as before
+    ['POP-34', 'Fruitvale', 'BIZ-1', ' Retired ', 'senior'],      // stray whitespace
+    ['POP-35', 'Fruitvale', 'BIZ-1', '', 'retired'],              // blank Status reads Active, as before
+  ] },
+};
+E.buildCommuteFlows_(ctxH);
+const fH = ctxH.summary.commuteFlows;
+check('three stay home (hospital, custody, whitespace), three cross (stale-stage Active, hospitalized worker, blank Status)',
+  fH.Fruitvale.Fruitvale === 3 && fH.Fruitvale.Temescal === 3, JSON.stringify(fH));
+
 console.log('\n' + pass + '/' + (pass + fail) + ' passed');
 process.exit(fail ? 1 : 0);

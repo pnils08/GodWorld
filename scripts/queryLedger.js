@@ -156,6 +156,7 @@ function buildCitizenProfile(citizen, aux) {
       inheritanceReceived: citizen.InheritanceReceived || null,
       economicProfileKey: citizen.EconomicProfileKey || null,
       employerBizId: citizen.EmployerBizId || null,
+      formerEmployerBizId: citizen.FormerEmployerBizId || null,
     },
     career: {
       yearsInCareer: citizen.YearsInCareer || null,

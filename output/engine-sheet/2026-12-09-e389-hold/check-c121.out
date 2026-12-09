@@ -1,0 +1,51 @@
+held 37: Income moved 0
+all Income moves 40 | predicted floor moves seen 4 of 15
+  other POP-00048 | 185607 | 186100 | Active→Active | Corporate Accountant
+  other POP-00169 | 94098 | 94161 | Active→Active | Flower Shop Owner
+  other POP-00236 | 85100 | 85200 | Active→Active | Independent Bookstore Owner
+  other POP-00311 | 129600 | 129700 | Active→Active | Electrician
+  other POP-00324 | 64900 | 65000 | Active→Active | Ceramicist
+  other POP-00328 | 65800 | 65900 | Active→Active | Affordable Childcare Advocate
+  other POP-00358 | 91300 | 91400 | Active→Active | Laundromat Owner
+  other POP-00519 | 81700 | 81800 | Active→Active | Acupuncturist
+  other POP-00680 | 164400 | 164500 | Active→Active | Immigration Attorney
+  other POP-00716 | 47600 | 47700 | Active→Active | Cab Driver
+  other POP-00728 | 59200 | 59300 | Active→Active | Community College Student
+  other POP-00787 | 59600 | 59700 | Active→Active | Community Director
+  other POP-00798 | 53500 | 53600 | Active→Active | Independent Bookstore Owner
+  other POP-00829 | 179200 | 179300 | Active→Active | Immigration Attorney
+  other POP-00842 | 107500 | 107600 | Active→Active | Electrician
+  other POP-00889 | 121300 | 121500 | Active→Active | Environmental Consultant
+  other POP-00910 | 85000 | 85100 | Active→Active | BBQ Pitmaster
+  other POP-01092 | 84999845 | 85096779 | Active→Active | Managing Partner, Coastline Co
+  other POP-01095 | 36140344 | 36180095 | Active→Active | Managing Partner, Northgate Co
+  other POP-01096 | 27712812 | 27796008 | Active→Active | Principal, Oakland Tech Collec
+  other POP-01097 | 19067458 | 19111611 | Active→Active | Principal, Pacific Standard Ar
+  other POP-01098 | 13289591 | 13328657 | Active→Active | Principal, Ridgeline Studio
+  other POP-01099 | 8253780 | 8265391 | Active→Active | Principal, Coliseum District D
+  other POP-01106 | 1041263 | 1046914 | Active→Active | Founder, Ridgeline Ventures
+  other POP-01107 | 202287 | 205426 | Active→Active | Co-Founder, Gridiron Analytics
+  other POP-01108 | 202287 | 205426 | Active→Active | Co-Founder, Gridiron Analytics
+  other POP-01109 | 1806997 | 1836620 | Active→Active | Founder, Oakmesh Systems
+  other POP-01110 | 2446999 | 2456889 | Active→Active | Founder, Portside Bio
+  other POP-01111 | 341615 | 345204 | Active→Active | Founder, Tenth Street Digital
+  other POP-01117 | 60000 | 24000 | Active→Retired | IT support technician → Retired IT support technician
+  other POP-01134 | 644018 | 645423 | Active→Active | Owner, Claremont Table
+  other POP-01248 | 116442 | 116702 | Active→Active | Owner, Seventh Street Rail Sup
+  other POP-01249 | 361114 | 361267 | Active→Active | Owner, Marquee Grocer
+  other POP-01258 | 996111 | 1000361 | Active→Active | Owner, Blue Lantern Bar
+  other POP-01259 | 1036968 | 1038124 | Active→Active | Founder, SpeedyBurger
+  other POP-01260 | 951571 | 953923 | Active→Active | Owner, OakHouse
+  predicted, not moved: POP-00132
+  predicted, not moved: POP-00234
+  predicted, not moved: POP-00239
+  predicted, not moved: POP-00292
+  predicted, not moved: POP-00350
+  predicted, not moved: POP-00522
+  predicted, not moved: POP-00535
+  predicted, not moved: POP-00676
+  predicted, not moved: POP-00868
+  predicted, not moved: POP-00872
+  predicted, not moved: POP-00899
+run log ~121 no wealth line
+Engine_Errors rows 10

@@ -490,8 +490,9 @@ function ensureBondEngineData_(ctx) {
 
             for (var lr = 0; lr < ledgerRows.length; lr++) {
               var lrow = ledgerRows[lr];
-              var status = lStatus >= 0 ? String(lrow[lStatus] || '').toLowerCase() : 'active';
-              if (status === 'deceased' || status === 'retired' || status === 'inactive' ||
+              var status = lStatus >= 0 ? String(lrow[lStatus] || '').trim().toLowerCase() : 'active';
+              // engine.369 Cut 3 (builder 2026-12-06: bonds "Yes, like any adult"): a Retired citizen is in the lookup.
+              if (status === 'deceased' || status === 'inactive' ||
                   status === 'traded' || status === 'pending') continue; // engine.64c: traded/pending form no bonds
 
               var first = lFirst >= 0 ? (lrow[lFirst] || '').toString().trim() : '';
@@ -597,6 +598,24 @@ function ensureBondEngineData_(ctx) {
   return diagnostics.bondPool >= 2;
 }
 
+
+/**
+ * engine.369 Cut 3 (builder 2026-12-08: "I'd have them be retired, unless the citizen is on ledger already and
+ * working"): a brand-new spouse minted at 65+ arrives Retired — Status, a "Retired " title, stage retired, and a
+ * pension priced from the old title's going rate at the ENGINE share (unpriceable -> 0, ruling 2). No employer,
+ * no former employer on record. An on-ledger citizen is never touched here: this is the mint only.
+ * Returns the Income to write. Throws on a missing dial (pensionShareFor_), never a silent default.
+ */
+function mintedRetireeIncome_(ctx, occupation, seed) {
+  var last = (typeof jobReferencePay_ === 'function') ? jobReferencePay_(occupation || '', '', 'senior', seed) : null;
+  if (!(last > 0)) return 0;
+  return Math.round(last * pensionShareFor_(ctx, 'ENGINE'));
+}
+function mintedRetireeTitle_(occupation) {
+  var t = String(occupation || '').trim();
+  if (!t) return 'Retired';
+  return /^(retired|former|ex-)/i.test(t) ? t : 'Retired ' + t;
+}
 
 /**
  * Helper: Find column index from possible header names
@@ -2353,8 +2372,8 @@ function buildBondLedgerIndex_(ctx) {
   var map = {};
   for (var r = 0; r < rows.length; r++) {
     var row = rows[r];
-    var status = (row[iStatus] || 'active').toString().toLowerCase();
-    if (status !== 'active') continue;
+    var status = (String(row[iStatus] == null ? '' : row[iStatus]).trim() || 'active').toLowerCase();
+    if (status !== 'active' && status !== 'retired') continue; // engine.369 Cut 3: a retiree bonds, courts and marries like any adult
     map[row[iPop]] = {
       idx: r,
       name: ((row[iFirst] || '') + ' ' + (row[iLast] || '')).trim(),
@@ -2432,7 +2451,7 @@ function processRomanceAndMarriage_(ctx) {
   var cycle = ctx.summary.cycleId || ctx.config.cycleCount || 0;
   var simYear = simYearOf_(ctx, cycle);
   var ageMin = (typeof AGE_RANGES !== 'undefined' && AGE_RANGES.WEDDING) ? AGE_RANGES.WEDDING.min : 20;
-  var ageMax = (typeof AGE_RANGES !== 'undefined' && AGE_RANGES.WEDDING) ? AGE_RANGES.WEDDING.max : 65;
+  var ageMax = (typeof AGE_RANGES !== 'undefined' && AGE_RANGES.WEDDING) ? AGE_RANGES.WEDDING.max : 68;
   var people = buildBondLedgerIndex_(ctx);
   if (!people) return;
   var bonds = ctx.summary.relationshipBonds || [];
@@ -2774,6 +2793,9 @@ function processGCCourtship_(ctx) {
     // outside it, or with an age the record does not hold, the courtship waits, unresolved.
     var pAgeM = P.birthYear > 0 ? simYear - P.birthYear : 0;
     if (!(gAgeM > 0) || pAgeM < wedMin || pAgeM > wedMax || gAgeM < wedMin || gAgeM > wedMax) continue;
+    // engine.369 Cut 3: a 65+ mint needs the pension dial — read it before the POPID is drawn, so a missing dial
+    // throws with nothing of this wedding written (earlier weddings in the pass are each whole).
+    if (gAgeM >= 65) pensionShareFor_(ctx, 'ENGINE');
 
     var spId = nextPopIdLocked_(ctx); // engine.90 shared allocator
     // engine.339 (builder 2026-11-20): "No one cane ever change their name on GC unless it's a female becoming a males
@@ -2800,6 +2822,7 @@ function processGCCourtship_(ctx) {
       setC(flagCols[fcI], 'no');
     }
     var dSeed = spFirst + '|' + last + '|' + spId;
+    // engine.369 Cut 3 (agy F1; builder 2026-12-08 "I'd have them be retired"): a new spouse of 65+ arrives Retired whole.
     var dRetired = gAgeM >= 65;
     var dYears = deriveYearsInCareer_(dSeed, gAgeM, dRetired ? 'retired' : '');
     if (dYears > Math.max(0, gAgeM - 18)) dYears = Math.max(0, gAgeM - 18);
@@ -2807,8 +2830,15 @@ function processGCCourtship_(ctx) {
     var dStage = dRetired ? 'retired' : (dYears >= 5 ? 'mid-career' : 'entry-level');
     setC('CareerStage', dStage);
     // engine.135 D2 (S399): the spouse is priced by the household's neighborhood, not a flat $48k.
-    var spInc = (typeof jobReferencePay_ === 'function') ? jobReferencePay_((gOcc >= 0 && gRowM[gOcc]) || '', '', dStage, spId) : null;
-    if (spInc === null) spInc = GC_SPOUSE_INCOME;
+    var spInc;
+    if (dRetired) {
+      var gOccM = (gOcc >= 0 && gRowM[gOcc]) || '';
+      spInc = mintedRetireeIncome_(ctx, gOccM, spId);
+      setC('Status', 'Retired'); setC('RoleType', mintedRetireeTitle_(gOccM));
+    } else {
+      spInc = (typeof jobReferencePay_ === 'function') ? jobReferencePay_((gOcc >= 0 && gRowM[gOcc]) || '', '', dStage, spId) : null;
+      if (spInc === null) spInc = GC_SPOUSE_INCOME;
+    }
     setC('Income', spInc);
     // engine.154 (S413): the spouse is priced by who they married and where —
     // education from the hood's own adult distribution, net worth in the
@@ -2913,7 +2943,7 @@ function processGCMarriageLottery_(ctx) {
   var cycle = ctx.summary.cycleId || ctx.config.cycleCount || 0;
   var simYear = simYearOf_(ctx, cycle);
   var ageMin = (typeof AGE_RANGES !== 'undefined' && AGE_RANGES.WEDDING) ? AGE_RANGES.WEDDING.min : 20;
-  var ageMax = (typeof AGE_RANGES !== 'undefined' && AGE_RANGES.WEDDING) ? AGE_RANGES.WEDDING.max : 65;
+  var ageMax = (typeof AGE_RANGES !== 'undefined' && AGE_RANGES.WEDDING) ? AGE_RANGES.WEDDING.max : 68;
   var people = buildBondLedgerIndex_(ctx);
   if (!people) return;
   var bonds = ctx.summary.relationshipBonds || [];
@@ -2984,6 +3014,7 @@ function processGCMarriageLottery_(ctx) {
 
     // Full SL row — Tier 4 entry (Mike: "2 paths to becoming tier 4"),
     // spouse takes the citizen's surname (S319/S320 drip convention).
+    if (pick.age >= 65) pensionShareFor_(ctx, 'ENGINE'); // engine.369 Cut 3: before the POPID is drawn (as processGCCourtship_)
     var spId = nextPopIdLocked_(ctx); // engine.90 shared allocator
     var last = P.name.split(' ').slice(-1)[0] || '';
     var spName = pick.first + ' ' + last;
@@ -3011,15 +3042,21 @@ function processGCMarriageLottery_(ctx) {
     // (per-fire truing drift). Same utilities/citizenDerivation.js algorithms
     // the intake promotion path uses; seed convention First|Last|POPID.
     var dSeed = pick.first + '|' + last + '|' + spId;
-    var dRetired = pick.age >= 65;
+    var dRetired = pick.age >= 65; // engine.369 Cut 3: arrives Retired whole, as in processGCCourtship_
     var dYears = deriveYearsInCareer_(dSeed, pick.age, dRetired ? 'retired' : '');
     if (dYears > Math.max(0, pick.age - 18)) dYears = Math.max(0, pick.age - 18);
     setC('YearsInCareer', dYears);
     var dStage = dRetired ? 'retired' : (dYears >= 5 ? 'mid-career' : 'entry-level');
     setC('CareerStage', dStage);
     // engine.135 D2 (S399): priced by the household's neighborhood, not a flat $48k.
-    var spInc = (typeof jobReferencePay_ === 'function') ? jobReferencePay_(pick.occ || '', '', dStage, spId) : null;
-    if (spInc === null) spInc = GC_SPOUSE_INCOME;
+    var spInc;
+    if (dRetired) {
+      spInc = mintedRetireeIncome_(ctx, pick.occ || '', spId);
+      setC('Status', 'Retired'); setC('RoleType', mintedRetireeTitle_(pick.occ || ''));
+    } else {
+      spInc = (typeof jobReferencePay_ === 'function') ? jobReferencePay_(pick.occ || '', '', dStage, spId) : null;
+      if (spInc === null) spInc = GC_SPOUSE_INCOME;
+    }
     setC('Income', spInc);
     setC('EducationLevel', deriveEducationLevel_(dSeed, P.hood, pick.age, null));
     setC('DebtLevel', deriveDebtLevel_(dSeed, pick.age, spInc));

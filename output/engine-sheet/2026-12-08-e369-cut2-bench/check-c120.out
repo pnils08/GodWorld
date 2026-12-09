@@ -1,0 +1,35 @@
+##### C120: pre120 -> post120
+fire: ok true state checkpointed ranMs 220428 lifecycle checkpointed checkpoint {"forced":false,"saveMs":3461,"gen":"c120-1796743052975"} persistErrors n/a citizenArchive null
+   phases timed 127, not ok: []; Phase11 entries []
+Engine_Errors 10 -> 12; new 2
+   NEW EE: ["2026-12-08T15:17:38.920Z",120,"Phase10-Checkpoint","engine.95: Cycle 120 checkpointed at the commit boundary — gen c120-1796743052975, 211 s elapsed, save 3 s, 142 chunk(s), 5679668 chars; resume trigger 3125444618586423296 armed"]
+   NEW EE: ["2026-12-08T15:21:56.748Z",120,"Phase11-CheckpointResumed","engine.95: Cycle 120 resumed from gen c120-1796743052975 — 132 logical phases, resume 144 s"]
+   new Engine_Errors rows mentioning engine.369: 0
+World_Config cycleCount 120; pensionShare ["pensionShare",0.4,"engine.369 share of last pay a Tier 3-4 citizen keeps as a pension at the retirement event (builder 2026-12-08: 40%)"]; pensionShareMediaCivic ["pensionShareMediaCivic",0.6,"engine.369 the same share for a MEDIA or CIVIC clock citizen (builder 2026-12-08: media and civic 60%)"]
+Engine_Run_Log ~2026-12-08T15:14:00.635Z|~checkpointed|~checkpointed: state checkpointed lifecycle checkpointed wallMs 219767 engineErrors 1 logLines 288
+   LOG Tue Dec 08 09:14:13 CST 2026 INFO: engine.369 config ready: seeded 2 row(s)
+Engine_Run_Log ~2026-12-08T15:19:30.583Z|~done|~resumed: state done lifecycle resumed wallMs 148042 engineErrors 1 logLines 25
+   LOG Tue Dec 08 09:20:51 CST 2026 INFO: archiveCitizenExits_ engine.90 C120: no eligible rows
+   LOG Tue Dec 08 09:21:05 CST 2026 INFO: archiveLifeHistory: maxCycle=120, retainCycles=12, cutoff=108, totalRows=34651
+   LOG Tue Dec 08 09:21:05 CST 2026 INFO: archiveLifeHistory: 1831 rows to archive, 32820 rows to keep
+   LOG Tue Dec 08 09:21:06 CST 2026 INFO: archiveLifeHistory: Appended 1831 rows to LifeHistory_Archive (now 27513 rows)
+   LOG Tue Dec 08 09:21:50 CST 2026 INFO: archiveLifeHistory: LifeHistory_Log now has 32820 data rows
+   LOG Tue Dec 08 09:21:50 CST 2026 INFO: Archived: 1831 rows across 1 cycles (C108-C108)
+   LOG Tue Dec 08 09:21:50 CST 2026 INFO: archiveLifeHistory v1.0: COMPLETE — 1831 archived, 32820 retained
+COMMUTE (fire)      Tue Dec 08 09:14:29 CST 2026 INFO: buildCommuteFlows_ v1.1: 843/1085 commuters resolved (367 cross-hood, 476 local), 115 origin-destination pairs, 242 unresolved (172 city-wide/non-hood, 70 off-ledger, 0 dangling biz-id, 0 biz without hood)
+COMMUTE (candidate) buildCommuteFlows_ v1.1: 843/1085 commuters resolved (367 cross-hood, 476 local), 115 origin-destination pairs, 242 unresolved (172 city-wide/non-hood, 70 off-ledger, 0 dangling biz-id, 0 biz without hood)
+COMMUTE (stage105)  buildCommuteFlows_ v1.1: 843/1085 commuters resolved (367 cross-hood, 476 local), 115 origin-destination pairs, 242 unresolved (172 city-wide/non-hood, 70 off-ledger, 0 dangling biz-id, 0 biz without hood)
+   fire line == candidate prediction: true; rule-home rows {"rows":39,"withEmployerKey":38,"notStatusRetired":[]}
+Citizen_Archive rows 60 -> 60; header cols 63, FormerEmployerBizId at 55, before ArchiveReason: FormerEmployerBizId
+LifeHistory_Log C120 lines 3434; Story_Hook_Deck C120 56, CAREER_STAGNATION 2: ["Curtis Boone has not advanced in 60 years","Mireya Pinckney has not advanced in 60 years"]
+
+RETIREMENTS C120: [Retirement] lines 0 (); Status -> Retired 0 ()
+
+BASELINE RETIRED (39, Retired before C120): changes this fire 0
+   Tier 3-4 at Income 0 in pre120: 32; still 0 now: 32; Tier 1-2 Income kept: true
+   cumulative changes since pre120: 0 []
+   coworkers lines on baseline Retired this fire: 0; on anyone: 8
+   CAREER_STAGNATION naming baseline Retired: 0
+   baseline Retired LifeHistory_Log C120 lines naming work/coworkers/workplace: 0
+   baseline Retired LifeHistory cells: 101 lines stamped Y3C16 added this fire, naming work/coworkers/workplace: 0
+Status changes this fire: 0 []; ledger rows 1085 -> 1085

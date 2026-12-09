@@ -211,6 +211,7 @@ function profileLine(row) {
     row.CareerStage && ('careerStage: ' + row.CareerStage),
     row.WealthLevel != null && row.WealthLevel !== '' && ('wealth: ' + row.WealthLevel),
     row.EmployerBizId && ('employerBiz: ' + row.EmployerBizId),
+    row.FormerEmployerBizId && ('formerEmployerBiz: ' + row.FormerEmployerBizId),
     row.SkillTags && ('skills: ' + String(row.SkillTags).slice(0, 80)),
     row.Tier && ('tier: ' + row.Tier)
   ].filter(Boolean);

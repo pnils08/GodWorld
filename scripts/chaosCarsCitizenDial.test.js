@@ -153,7 +153,8 @@ const accident = { outcome: 'workplace_accident', severity: 'high', lifeHistoryT
 {
   const ctx = medicalCtx('retired');
   const receipt = eng.writeCitizenEvent_(ctx, medicalTarget, ambulance, emergency, 100, 'synthetic retiree hit');
-  assert('T4-6 retiree retains Status and has no receipt', receipt === null && ctx.ledger.rows[0][7] === 'retired');
+  // engine.369 Cut 3 (builder 2026-12-06 "like any adult"): a retiree is admitted; the receipt carries where they came from
+  assert('T4-6 a retiree is admitted with an intake receipt from retired', receipt && receipt.kind === 'intake' && receipt.from === 'retired' && ctx.ledger.rows[0][7] === 'critical', JSON.stringify(receipt));
 }
 {
   const ctx = medicalCtx('active');

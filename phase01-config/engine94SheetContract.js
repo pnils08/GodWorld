@@ -407,6 +407,25 @@ function ensureEngine275Config_(ss) {
   return { configSeeded: plan.additions.length };
 }
 
+var ENGINE369_CONFIG_SEEDS = [
+  ['pensionShare', 0.40, 'engine.369 share of last pay a Tier 3-4 citizen keeps as a pension at the retirement event (builder 2026-12-08: 40%)', 0, 1, false],
+  ['pensionShareMediaCivic', 0.60, 'engine.369 the same share for a MEDIA or CIVIC clock citizen (builder 2026-12-08: media and civic 60%)', 0, 1, false]
+];
+
+function ensureEngine369Config_(ss) {
+  if (!ss) throw new Error('engine.369 config: spreadsheet required');
+  var configSheet = ss.getSheetByName('World_Config');
+  if (!configSheet) throw new Error('engine.369 config: World_Config not found');
+  var plan = inspectEngine94Config_(configSheet.getDataRange().getValues(), ENGINE369_CONFIG_SEEDS);
+  if (plan.additions.length > 0) {
+    configSheet.getRange(configSheet.getLastRow() + 1, 1, plan.additions.length, 3).setValues(plan.additions);
+    var verified = inspectEngine94Config_(configSheet.getDataRange().getValues(), ENGINE369_CONFIG_SEEDS);
+    if (verified.additions.length > 0) throw new Error('engine.369 config: post-write verification failed');
+  }
+  Logger.log('engine.369 config ready: seeded ' + plan.additions.length + ' row(s)');
+  return { configSeeded: plan.additions.length };
+}
+
 var ENGINE95_CONFIG_SEEDS = [
   ['wallBudgetMs', 330000, 'engine.95 the Cycle budget in ms (Apps Script wall 360 s less the platform\'s own slack). The commit-boundary gate runs only when this, tailReserveMs and checkpointSaveMs are all nonzero', 0, 360000, true],
   ['tailReserveMs', 60000, 'engine.95 ms reserved for the commit tail (executor + Phase 11 + flush + close); elapsed + this within wallBudgetMs = run the tail', 0, 360000, true],
@@ -548,6 +567,30 @@ function ensurePipeline125Config_(ss) {
     if (verified.additions.length > 0) throw new Error('pipeline.125 config: post-write verification failed');
   }
   Logger.log('pipeline.125 config ready: seeded ' + plan.additions.length + ' row(s)');
+  return { configSeeded: plan.additions.length };
+}
+
+// engine.387 (builder 2026-12-09: "Same house", "UNDOCKED on TV"). eveningSameHouseSlots = how many of the night's
+// spots and of its dinners come first from the bars and rooms the game week moved (0 = off; readers
+// eveningSameHouseDraw_ in buildEveningFood.js, for buildNightLife.js and buildEveningFood.js); eveningUndockedOnTv =
+// 1 puts UNDOCKED first on the night's TV slate in a Cycle the show airs (0 = off; reader buildEveningMedia_). Each
+// reader throws by name on a missing or out-of-range value (ADR-0015 §4).
+var ENGINE387_CONFIG_SEEDS = [
+  ['eveningSameHouseSlots', 1, 'engine.387 how many night spots and how many dinners are drawn first from the bars and rooms the game week moved (sportsWeekBars + hoodSpots lift, open only), at the same hood weights; the rest are drawn as before. 0 = off', 0, 4, true],
+  ['eveningUndockedOnTv', 1, 'engine.387 1 = in a Cycle UNDOCKED airs (an Undocked_Feed row at TargetCycle), the title UNDOCKED leads the night\'s TV slate, inside the three titles the snapshot carries; 0 = off', 0, 1, true]
+];
+
+function ensureEngine387Config_(ss) {
+  if (!ss) throw new Error('engine.387 config: spreadsheet required');
+  var configSheet = ss.getSheetByName('World_Config');
+  if (!configSheet) throw new Error('engine.387 config: World_Config not found');
+  var plan = inspectEngine94Config_(configSheet.getDataRange().getValues(), ENGINE387_CONFIG_SEEDS);
+  if (plan.additions.length > 0) {
+    configSheet.getRange(configSheet.getLastRow() + 1, 1, plan.additions.length, 3).setValues(plan.additions);
+    var verified = inspectEngine94Config_(configSheet.getDataRange().getValues(), ENGINE387_CONFIG_SEEDS);
+    if (verified.additions.length > 0) throw new Error('engine.387 config: post-write verification failed');
+  }
+  Logger.log('engine.387 config ready: seeded ' + plan.additions.length + ' row(s)');
   return { configSeeded: plan.additions.length };
 }
 

@@ -1,0 +1,37 @@
+##### C120: pre120 -> post120 (simYear 2042)
+fire: ok true state done ranMs 279017 lifecycle run checkpoint none persistErrors [] timing.totalMs 265057
+   phases 132, not ok []; Phase4-ChaosCars {"phase":"Phase4-ChaosCars","ms":823,"ok":true} Phase5-Bonds {"phase":"Phase5-Bonds","ms":5035,"ok":true} Phase5-Generational {"phase":"Phase5-Generational","ms":1332,"ok":true}
+a. Engine_Errors 10 -> 10; new 0; naming engine.369/bondEngine/processGCCourtship_/chaos/generational: 0
+   World_Config cycleCount 120; pensionShare 0.4; pensionShareMediaCivic 0.6
+b. Relationship_Bonds rows 848 -> 876; ACTIVE with a Retired side: 30 -> 33
+   new bonds this fire 28; involving a Retired POPID 0
+   existing retiree bonds that changed type/status: 3
+   CHANGED BOND-1DAFBAEF POP-00863 x POP-00228: friendship/dormant -> friendship/active notes "seeded"
+   CHANGED BOND-9A37196C POP-00336 x POP-00299: professional/dormant -> professional/active notes "seeded"
+   CHANGED BOND-9EDA25BB POP-00473 x POP-00636: friendship/dormant -> friendship/active notes "seeded"
+   existing retiree bonds whose Intensity moved: 38
+c. wedding lines 6; on-ledger rows newly married 6; new ledger rows (mints) 0
+   LINE POP-00927 Wedding :: married Kelvon Ochoa; a household begins in Rockridge
+   LINE POP-00481 Wedding :: married Farah Vasquez; a household begins in Rockridge
+   LINE POP-00121 Wedding :: married Wanjiru Liu; a household begins in Rockridge
+   LINE POP-00842 Wedding :: married Otis Redd; a household begins in Rockridge
+   LINE POP-00264 Wedding :: married Lila Bennington; a household begins in Fruitvale
+   LINE POP-00317 Wedding :: married Bodhi Davis; a household begins in Fruitvale
+   MARRIED POP-00121 Otis Redd age 44 (Active) spouse POP-00842 Wanjiru Liu age 26 on-ledger
+     on-ledger watched cells changed: none
+   MARRIED POP-00264 Bodhi Davis age 54 (Active) spouse POP-00317 Lila Bennington age 53 on-ledger
+     on-ledger watched cells changed: none
+   MARRIED POP-00317 Lila Bennington age 53 (Active) spouse POP-00264 Bodhi Davis age 54 on-ledger
+     on-ledger watched cells changed: none
+   MARRIED POP-00481 Kelvon Ochoa age 57 (Active) spouse POP-00927 Farah Vasquez age 54 on-ledger
+     on-ledger watched cells changed: none
+   MARRIED POP-00842 Wanjiru Liu age 26 (Active) spouse POP-00121 Otis Redd age 44 on-ledger
+     on-ledger watched cells changed: none
+   MARRIED POP-00927 Farah Vasquez age 54 (Active) spouse POP-00481 Kelvon Ochoa age 57 on-ledger
+     on-ledger watched cells changed: none
+   Generic_Citizens rows 446 -> 456; Status moved: []
+d. Hospital_Ledger rows 5 -> 5; new intakes 0
+e. Retired rows watched 39 (baseline 39); Retired pre 39 post 39; watched-cell changes 0
+   Status changes ledger-wide: 0 []; ledger rows 1085 -> 1085
+f. C120 lines on a Retired citizen naming a workplace accident / coworkers / a shift / a commute: 0
+   (same lines on anyone: 56)

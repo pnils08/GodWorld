@@ -1,0 +1,41 @@
+{
+ "label": "c120",
+ "cycleCount": "119",
+ "stage105": {
+  "stats": {
+   "citizens": 1085,
+   "resolved": 843,
+   "unresolved": 242,
+   "sameHood": 476,
+   "crossHood": 367,
+   "pairs": 115,
+   "nonHoodWorkplace": 172,
+   "noEmployer": 384,
+   "offLedger": 70,
+   "unknownBiz": 0,
+   "unknownHood": 0
+  },
+  "line": "buildCommuteFlows_ v1.1: 843/1085 commuters resolved (367 cross-hood, 476 local), 115 origin-destination pairs, 242 unresolved (172 city-wide/non-hood, 70 off-ledger, 0 dangling biz-id, 0 biz without hood)"
+ },
+ "candidate": {
+  "stats": {
+   "citizens": 1085,
+   "resolved": 843,
+   "unresolved": 242,
+   "sameHood": 476,
+   "crossHood": 367,
+   "pairs": 115,
+   "nonHoodWorkplace": 172,
+   "noEmployer": 384,
+   "offLedger": 70,
+   "unknownBiz": 0,
+   "unknownHood": 0
+  },
+  "line": "buildCommuteFlows_ v1.1: 843/1085 commuters resolved (367 cross-hood, 476 local), 115 origin-destination pairs, 242 unresolved (172 city-wide/non-hood, 70 off-ledger, 0 dangling biz-id, 0 biz without hood)"
+ },
+ "ruleHome": {
+  "rows": 39,
+  "withEmployerKey": 38,
+  "notStatusRetired": []
+ }
+}

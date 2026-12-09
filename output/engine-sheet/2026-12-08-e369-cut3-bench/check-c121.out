@@ -1,0 +1,30 @@
+##### C121: post120 -> post121 (simYear 2042)
+fire: ok true state done ranMs 231034 lifecycle run checkpoint none persistErrors [] timing.totalMs 218356
+   phases 132, not ok []; Phase4-ChaosCars {"phase":"Phase4-ChaosCars","ms":454,"ok":true} Phase5-Bonds {"phase":"Phase5-Bonds","ms":2917,"ok":true} Phase5-Generational {"phase":"Phase5-Generational","ms":1679,"ok":true}
+a. Engine_Errors 10 -> 10; new 0; naming engine.369/bondEngine/processGCCourtship_/chaos/generational: 0
+   World_Config cycleCount 121; pensionShare 0.4; pensionShareMediaCivic 0.6
+b. Relationship_Bonds rows 876 -> 907; ACTIVE with a Retired side: 33 -> 34
+   new bonds this fire 31; involving a Retired POPID 0
+   existing retiree bonds that changed type/status: 2
+   CHANGED BOND-9A37196C POP-00336 x POP-00299: professional/active -> friendship/active notes "seeded [Deepened into friendship C121]"
+   CHANGED BOND-BFEC34C4 POP-00336 x POP-00263: professional/active -> friendship/active notes "seeded [Deepened into friendship C121]"
+   existing retiree bonds whose Intensity moved: 35
+c. wedding lines 0; on-ledger rows newly married 0; new ledger rows (mints) 1
+   NEW ROW POP-01261 Terrell Ortiz age 35: Status="Active" RoleType="Owner, Foothill Kitchen" CareerStage="mid-career" Income=64100 EmployerBizId="BIZ-00132" FormerEmployerBizId="" MaritalStatus="single" SpouseId="" HouseholdId="" StatusStartCycle="" Tier=4 ClockMode="ENGINE" BirthYear=2007
+     is someone's spouse: false; EconomicProfileKey "" Neighborhood "East Oakland"
+   Generic_Citizens rows 456 -> 456; Status moved: ["Dante Martinez age 42 occ Painter: Courting"]
+d. Hospital_Ledger rows 5 -> 5; new intakes 0
+   MOVED H-C119-POP-01223 POP-01223 injured -> discharged outcome recovered PriorStatus "Active"; ledger Status now Active
+e. Retired rows watched 40 (baseline 39); Retired pre 39 post 40; watched-cell changes 5
+   POP-00484 Tim Allenson Status "Active" -> "Retired"
+   POP-00484 Tim Allenson RoleType "Yoga Studio Owner" -> "Retired Yoga Studio Owner"
+   POP-00484 Tim Allenson Income 67112 -> 26845
+   POP-00484 Tim Allenson EmployerBizId "SELF_EMPLOYED" -> ""
+   POP-00484 Tim Allenson FormerEmployerBizId "" -> "SELF_EMPLOYED"
+     POP-00484 C121 lines: ["Neighborhood-Sociability-Up-M :: met Lo Thoop for coffee at Shafter Street Coffee and lost track of the hour","Neighborhood-Sociability-Up-S :: felt neighbors more engaged with each other","Retirement :: stepped back from professional life"]
+   Status changes ledger-wide: 2 ["POP-00484:Active->Retired","POP-01223:injured->Active"]; ledger rows 1085 -> 1086
+f. C121 lines on a Retired citizen naming a workplace accident / coworkers / a shift / a commute: 3
+   POP-00846 Personal-Integrity-Down-S :: signed up for the shift and sent word the night before that they could not come
+   POP-00336 Bond :: Joel Henry became a real friend, not just a colleague
+   POP-00336 Bond :: Omar Amici became a real friend, not just a colleague
+   (same lines on anyone: 53)

@@ -1,0 +1,46 @@
+== 1. Engine_Errors pre 10 post 12; new 2
+   NEW EE: ["2026-12-08T11:25:37.185Z",120,"Phase10-Checkpoint","engine.95: Cycle 120 checkpointed at the commit boundary — gen c120-1796729132222, 184 s elapsed, save 3 s, 142 chunk(s), 5675809 chars; resume trigger 5072769164809076736 armed","Error: engine.95: Cycle 120 checkpointed at the commit boundary — gen c120-1796729132222, 184 s elapsed, save 3 s, 142 chunk(s), 5675809 chars; resume trigger 5072769164809076736 armed\n    at checkpointGate_ (phase10-persistence/cycleCheckpoint:341:48)\n    at runWorldCycleLocked_ (phase01-config/godWorldEngine2:965:19)\n    at runWorldCycle (phase01-config/godWorldEngine2:553:25)\n    at doGet (utilities/webTrigger:102:17)\n    at __GS_INTERNAL_top_function_call__.gs:1:8","engine-error","Phase10-Checkpoint","medium","","db105a689ca3"]
+   NEW EE: ["2026-12-08T11:29:24.797Z",120,"Phase11-CheckpointResumed","engine.95: Cycle 120 resumed from gen c120-1796729132222 — 132 logical phases, resume 110 s","Error: engine.95: Cycle 120 resumed from gen c120-1796729132222 — 132 logical phases, resume 110 s\n    at resumeCore_ (phase10-persistence/cycleCheckpoint:548:53)\n    at runWorldCycle (phase01-config/godWorldEngine2:551:7)\n    at resumeWorldCycle (phase10-persistence/cycleCheckpoint:555:10)\n    at __GS_INTERNAL_top_function_call__.gs:1:8","engine-error","Phase11-CheckpointResumed","medium","","d98c73caa748"]
+   cycleCount 119 -> 120; ledger rows pre 1085 post 1085
+
+== 2. pre-Retired rows 39; CareerMobility pre {"stagnant":39} post {"stagnant":39}; differing 0
+   of them still Retired post: 39; BIZ- EmployerBizId holders among them: 25
+   newly Retired this fire: 0
+   CareerMobility changes ledger-wide: 0 {}
+
+== 3. Story_Hook_Deck rows pre 2370 post 2426; C120 rows 56 {"cluster":1,"event":2,"demographic":2,"signal":2,"archetype":1,"FAME_WATCH":1,"CITIZEN_MARRIED":3,"DEBT_DEFAULT":1,"DEBT_CRISIS":1,"TAX_DAY":15,"ALLOCATION_ENDED":1,"HOME_SALE":1,"CAREER_STAGNATION":2,"NEIGHBORHOOD_BOOM":8,"HOUSING_PRESSURE_HIGH":5,"NEIGHBORHOOD_RISING":2,"CITIZEN_RELOCATED":6,"MASS_EXODUS":2}
+   CAREER_STAGNATION at C120: 2; naming a pre-Retired citizen: 0
+   HOOK "Curtis Boone has not advanced in 60 years" -> POP-00797 Active BIZ-00012
+   HOOK "Mireya Pinckney has not advanced in 60 years" -> POP-00890 Active BIZ-00028
+
+== 4. LifeHistory_Log C120 lines 3434; on pre-Retired 96; on pre-Active 3337
+   "overheard coworkers": pre-Retired 0; pre-Active 8; any row 8
+   C120 prevEvening lines 113 by evening tag {"evening:nightlife":24,"evening:watched":21,"evening:crowd":24,"evening:watchedSports":2,"evening:traffic":10,"evening:safety":15,"evening:sawFamous":3,"evening:cityEventAttend":6,"evening:nightOut":2,"evening:cityEvent":6}
+   prevEvening lines on pre-Retired 4: ["avoided Uptown after hearing about last night's crowds","adjusted today's plans after last night's gridlock","stayed cautious after hearing last night felt tense","noticed neighbors being more watchful today"]
+   last night (stage 104): C120 lines 3416; on pre-Retired 102; coworkers pre-Retired 0 pre-Active 7
+   last night C120 prevEvening lines 131 by evening tag {"evening:crowd":24,"evening:cityEvent":10,"evening:sawFamous":2,"evening:traffic":11,"evening:watchedSports":8,"evening:nightlife":24,"evening:safety":18,"evening:watched":19,"evening:dinedOut":9,"evening:cityEventAttend":6}
+   same pre-Retired set both nights: true
+
+== 5. Transit_Metrics C120 rows 18
+   ["12th St Oakland City Center",8054,0.77,"","","weekend; base: ledger; game day (Downtown, Jack London); events in Lake Merritt "]
+   ["19th St Oakland",7801,0.81,"","","weekend; base: ledger; game day (Downtown); events in Lake Merritt ×2; Baylight "]
+   ["Lake Merritt",4075,0.8,"","","weekend; base: ledger; events in Lake Merritt ×2; crowded platforms (city transi"]
+   ["Fruitvale",4705,0.77,"","","weekend; base: ledger; events in Fruitvale ×2, East Oakland; Fruitvale Transit H"]
+   ["Coliseum",4810,0.86,"","","weekend; base: ledger; events in East Oakland; crowded platforms (city transit c"]
+   ["West Oakland",5481,0.8,"","","weekend; base: ledger; game day (Jack London); events in West Oakland ×2, Jack L"]
+   ["MacArthur",2515,0.83,"","","weekend; base: ledger; crowded platforms (city transit congestion 0.13)"]
+   ["Rockridge",3260,0.82,"","","weekend; base: ledger; crowded platforms (city transit congestion 0.13)"]
+   ["","","",50,"I-880 North","weekend; base: ledger; game day (Jack London, Downtown); Baylight District — Fin"]
+   ["","","",55,"I-880 South","weekend; base: ledger"]
+   ["","","",43,"I-580 East","weekend; base: ledger"]
+   ["","","",41,"I-580 West","weekend; base: ledger"]
+   ["","","",64,"I-980","weekend; base: ledger; game day (Downtown); Baylight District — Final Council Vo"]
+   ["","","",47,"Broadway","weekend; base: ledger; game day (Downtown)"]
+   ["","","",33,"International Blvd","weekend; base: ledger"]
+   ["","","",33,"MacArthur Blvd","weekend; base: ledger"]
+   ["","","",39,"Telegraph Ave","weekend; base: ledger; game day (Downtown)"]
+   ["","","",41,"Grand Ave","weekend; base: ledger"]
+
+== 6. NOT A CONTROLLED COMPARISON
+   this fire (stage 104 + Cut 1): {"statusChanges":0,"statusDetail":"","retirement":0,"promotion":0,"lifeEventPromotionTags":23,"layoffLines":[],"layoff":0,"settlement":0,"lines":3434,"newRows":0}
+   last night (stage 104):        {"statusChanges":2,"statusDetail":"POP-00174:Active->hospitalized POP-01200:Active->Retired","retirement":1,"promotion":2,"lifeEventPromotionTags":19,"layoffLines":[],"layoff":0,"settlement":0,"lines":3416,"newRows":2}

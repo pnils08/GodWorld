@@ -1,0 +1,61 @@
+{
+  "timestamp": "2026-12-08T20:50:15.055Z",
+  "source": "p131_cut4_live_probe.txt",
+  "type": "supplemental",
+  "cycle": 999,
+  "slug": "supplemental_c999",
+  "mode": "dry-run",
+  "citizens": {
+    "parsed": 0,
+    "matched": [],
+    "candidates": [],
+    "canonDrift": [],
+    "malformed": [],
+    "ambiguous": [],
+    "phantom": [],
+    "culturalOnly": [],
+    "appended": [],
+    "intakeRows": [],
+    "intakeVerified": [],
+    "intakeSummary": {
+      "mint": 0
+    }
+  },
+  "businesses": {
+    "parsed": 3,
+    "matched": [
+      {
+        "bizId": "BIZ-00098",
+        "name": "Oakland Youth Apprenticeship Pipeline",
+        "resolvedByName": true
+      }
+    ],
+    "candidates": [
+      {
+        "name": "Dimond Probe Bakery",
+        "sector": "Food",
+        "neighborhood": "Dimond",
+        "proposedBizId": "BIZ-00302"
+      }
+    ],
+    "mismatches": [
+      {
+        "bizId": "NEW",
+        "name": "Fruitvale Summer Speed Series",
+        "reason": "a Community_Programs program — not a business"
+      }
+    ],
+    "appended": []
+  },
+  "bylinePublished": {
+    "eligible": false,
+    "articles": 0,
+    "resolved": [],
+    "unresolved": [],
+    "ambiguous": [],
+    "duplicates": 0,
+    "appended": 0,
+    "verified": null,
+    "parserNote": "type supplemental — byline credit is edition-only"
+  }
+}

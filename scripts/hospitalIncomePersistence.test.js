@@ -42,7 +42,7 @@ function make(employer) {
     HealthCause: 'SYNTHETIC TEST CAUSE', TraitProfile: '', DialState: '' };
   const ctx = { config: { cycleCount: 8002, griefDurationCycles: 3, griefHolidayDurationCycles: 5,
     griefParticipationMultiplier: 0.8, griefPublicActivityMultiplier: 0.75,
-    griefSupportMultiplier: 1.25, griefResponseChance: 0.35, judicialDismissAfterCycles: 3 },
+    griefSupportMultiplier: 1.25, griefResponseChance: 0.35, judicialDismissAfterCycles: 3, pensionShare: 0.40, pensionShareMediaCivic: 0.60 }, // engine.369: read at the top of the phase
     summary: { cycleId: 8002 }, now: 'synthetic', rng: () => 0.6,
     ledger: { headers: H.slice(), rows: [H.map(name => values[name])], dirty: false }, logRows: [],
     ss: { getSheetByName: name => name === 'Business_Ledger' ?

@@ -164,7 +164,7 @@ function ctxWith(rows, cycle) {
   const inc = p => Number(ctx.ledger.rows.find(x => x[I('POPID')] === p)[I('Income')]);
   assert('D5 stage-retired but Status Active: keeps salary (stage is not the event)', inc('R1') === 82000, inc('R1'));
   assert('D5 deceased → 0', inc('R2') === 0, inc('R2'));
-  assert('D5 retired by Status too → 0', inc('R3') === 0, inc('R3'));
+  assert('engine.369: retired by Status keeps the pension the event set (no longer zeroed)', inc('R3') === 45000, inc('R3'));
   assert('D5 retired athlete (GAME) untouched', inc('R4') === 2000000, inc('R4'));
   assert('D5 SPORTS_OVERRIDE untouched even when deceased', inc('R5') === 500000, inc('R5'));
   assert('D5 active seeded adult untouched', inc('R6') === 61000, inc('R6'));
@@ -176,11 +176,11 @@ function ctxWith(rows, cycle) {
   // engine.162 (builder 2026-09-04): money applies to every clock. A retired
   // CIVIC office-holder and a deceased MEDIA staffer are zeroed like anyone
   // else; only the sports layer (R4/R5) keeps its own door.
-  assert('D5 CIVIC retired row zeroed', inc('R12') === 0, inc('R12'));
+  assert('engine.369: a CIVIC retired row keeps its pension too', inc('R12') === 120000, inc('R12'));
   assert('D5 MEDIA deceased row zeroed', inc('R13') === 0, inc('R13'));
   assert('D5 GAME retired row still untouched — the sports layer keeps its carve-out',
     inc('R4') === 2000000, inc('R4'));
-  assert('D5 updated count: R2 + R3 + R12 + R13 zeroed + minor + fill', res.updated === 6, JSON.stringify(res));
+  assert('D5 updated count: R2 + R13 zeroed + minor + fill', res.updated === 4, JSON.stringify(res));
 }
 
 // ── D3. tracked-employer Income floor ───────────────────────────────────────

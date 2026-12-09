@@ -1,7 +1,7 @@
 # SESSION_CONTEXT — one PIN (world state outside the repo) + one NEXT line per Claude terminal: the job, its next step, any standing hold from Mike. Never what was done — that is git and the plan's changelog.
 
-**PIN:** S818 | Day 247 | Canon C119 | PROD @239 (stage 104; history: DEPLOY_HISTORY §PROD) | next live fire C120 Sun 2026-12-13
+**PIN:** S826 | Day 249 | Canon C119 | PROD @245 (stage 110; history: DEPLOY_HISTORY §PROD) | next live fire C120 Sun 2026-12-13
 
-**NEXT[research-build]:** pipeline.131 → read Cut 2 at Tue 06:15 + 18:15 (cards, wider writer list; breaks → revert bb0e979cb), then Cut 5. Builder asks in the plan §Open questions: Voices under "Widen it"; Tao Lee's card. Hold: engine.350; IA worker; engine.369; ~65 CareerStage "retired" rows.
+**NEXT[research-build]:** engine.387 → L1 read C120; agy's Task 9 dial draft to the builder, then Task 9 rows, Task 10 readers. engine.386 → reader cut on main before Mon 12-14 06:15, after p131-cut6; run the three wake pins once (unlocked). pipeline.131 → cut 6 on the 18:15 pass, then 9, 7, 8. Hold: engine.350; IA worker.
 
-**NEXT[engine-sheet]:** pipeline.129 → read Tue 12-08 (client fix) + Wed 12-09 (returning pilot), thru Sat 12-12. infrastructure.20 → Task 7 (i20-aa, plain git merge) after rb's Cut 2 first live run reads clean. Mike: rb's merge prompt; G-EC48 guard slips; guards off; D5 trial 2 = spend unlock + word; volume call. Hold: engine.116.
+**NEXT[engine-sheet]:** engine.369 Task 3 → PROD after the C120 read (smoke: payFloorHold = 37). engine.389 (e389b, all ruled) → bench after 388 (post-C121); show the hold release first. engine.380 → Task 4 on e380. engine.390 → Task 1 status read. pipeline.129 → Wed 20:30. Hold engine.116.

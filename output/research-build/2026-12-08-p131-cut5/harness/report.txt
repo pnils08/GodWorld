@@ -1,0 +1,31 @@
+buildAnthonyRecord.js: empty
+buildArtsSlice.js            carded  25 lines   77 shared  55 programs 1 +12312 B
+buildCivicSlice.js           carded  30 lines  105 shared  70 programs 0 +17363 B
+buildEconomySlice.js         carded  20 lines   60 shared  35 programs 0 +9370 B
+buildEnvironmentSlice.js     carded  25 lines  124 shared  73 programs 0 +19637 B
+buildFaithSlice.js           carded  29 lines   97 shared  72 programs 0 +16578 B
+buildFoodSlice.js            carded  36 lines  118 shared  70 programs 0 +18683 B
+buildHalRecord.js: empty
+buildHealthSlice.js          carded   6 lines   31 shared  19 programs 0 +4557 B
+buildInvestigationsSlice.js  carded  30 lines  118 shared  73 programs 0 +18961 B
+buildJaxRecordSlice.js       carded  40 lines  176 shared 103 programs 0 +27630 B
+buildLifestyleSlice.js       carded  30 lines  115 shared  75 programs 0 +17968 B
+buildLivesSlice.js           carded   4 lines    4 shared   0 programs 0 +13 B DIFF
+buildMarburySlice.js         carded   1 lines    1 shared   1 programs 0 +148 B
+buildNeighborhoodSlice.js    carded  30 lines   97 shared  53 programs 0 +14779 B
+buildOaksBeatSlice.js        carded   6 lines   46 shared  31 programs 0 +7219 B
+buildOaksGroundSlice.js      carded   6 lines   46 shared  31 programs 0 +7219 B
+buildOpinionSlice.js         carded  25 lines  110 shared  56 programs 0 +17665 B
+buildPSlayerRecord.js: empty
+buildSafetySlice.js          carded  27 lines   85 shared  61 programs 0 +14076 B
+buildSchoolsSlice.js         carded  30 lines  116 shared  55 programs 9 +17645 B
+buildTaliaRecord.js: empty
+buildTransitSlice.js         carded  21 lines   75 shared  46 programs 0 +11999 B
+buildTrendsSlice.js          carded  40 lines  154 shared  96 programs 0 +25196 B
+buildVoicesSlice.js          carded   0 lines    0 shared   0 programs 0 +17 B
+trends shared facts before 12 after 12; changed/new: 0
+packets carmen-delaine pool 56 with week 56 | W1 30 week 30 | W3 subjects 30 week 30 | W3 bytes 208358
+packets celeste-tran   pool 45 with week 45 | W1 40 week 40 | W3 subjects 40 week 40 | W3 bytes 100404
+packets elliot-graye   pool 29 with week 29 | W1 29 week 29 | W3 subjects 29 week 29 | W3 bytes 81110
+FAILS 0
+

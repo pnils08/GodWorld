@@ -1,0 +1,29 @@
+##### C120: pre120 -> post120
+fire: ok true state done ranMs 210294 lifecycle run checkpoint none persistErrors [] citizenArchive {"enabled":true,"candidates":0,"archived":0,"skipped":0,"skippedWhy":{},"remaining":1085,"highWaterBumped":false}
+   phases timed 132, not ok: []; Phase11 entries [{"phase":"Phase11-MediaIntake","ms":1490,"ok":true},{"phase":"Phase11-BusinessArchive","ms":1,"ok":true},{"phase":"Phase11-CitizenArchive","ms":1348,"ok":true},{"phase":"Phase11-MaintainLifeHistoryLog","ms":38211,"ok":true}]
+Engine_Errors 10 -> 10; new 0
+World_Config cycleCount 120; pensionShare ["pensionShare",0.4,"engine.369 share of last pay a Tier 3-4 citizen keeps as a pension at the retirement event (builder 2026-12-08: 40%)"]; pensionShareMediaCivic ["pensionShareMediaCivic",0.6,"engine.369 the same share for a MEDIA or CIVIC clock citizen (builder 2026-12-08: media and civic 60%)"]
+Engine_Run_Log ~2026-12-08T15:03:31.570Z|~done|~run: state done lifecycle run wallMs 209895 engineErrors 0 logLines 300
+   LOG Tue Dec 08 09:03:39 CST 2026 INFO: engine.369 config ready: seeded 2 row(s)
+   LOG Tue Dec 08 09:06:22 CST 2026 INFO: archiveCitizenExits_ engine.90 C120: no eligible rows
+   LOG Tue Dec 08 09:06:29 CST 2026 INFO: archiveLifeHistory: maxCycle=120, retainCycles=12, cutoff=108, totalRows=34651
+   LOG Tue Dec 08 09:06:29 CST 2026 INFO: archiveLifeHistory: 1831 rows to archive, 32820 rows to keep
+   LOG Tue Dec 08 09:06:29 CST 2026 INFO: archiveLifeHistory: Appended 1831 rows to LifeHistory_Archive (now 27513 rows)
+   LOG Tue Dec 08 09:07:00 CST 2026 INFO: archiveLifeHistory: LifeHistory_Log now has 32820 data rows
+   LOG Tue Dec 08 09:07:00 CST 2026 INFO: Archived: 1831 rows across 1 cycles (C108-C108)
+   LOG Tue Dec 08 09:07:00 CST 2026 INFO: archiveLifeHistory v1.0: COMPLETE — 1831 archived, 32820 retained
+COMMUTE (fire)      Tue Dec 08 09:03:49 CST 2026 INFO: buildCommuteFlows_ v1.1: 843/1085 commuters resolved (367 cross-hood, 476 local), 115 origin-destination pairs, 242 unresolved (172 city-wide/non-hood, 70 off-ledger, 0 dangling biz-id, 0 biz without hood)
+COMMUTE (candidate) buildCommuteFlows_ v1.1: 843/1085 commuters resolved (367 cross-hood, 476 local), 115 origin-destination pairs, 242 unresolved (172 city-wide/non-hood, 70 off-ledger, 0 dangling biz-id, 0 biz without hood)
+COMMUTE (stage105)  buildCommuteFlows_ v1.1: 843/1085 commuters resolved (367 cross-hood, 476 local), 115 origin-destination pairs, 242 unresolved (172 city-wide/non-hood, 70 off-ledger, 0 dangling biz-id, 0 biz without hood)
+   fire line == candidate prediction: true; rule-home rows {"rows":39,"withEmployerKey":38,"notStatusRetired":[]}
+Citizen_Archive rows 60 -> 60; header cols 63, FormerEmployerBizId at 55, before ArchiveReason: FormerEmployerBizId
+LifeHistory_Log C120 lines 3434; Story_Hook_Deck C120 56, CAREER_STAGNATION 2: ["Curtis Boone has not advanced in 60 years","Mireya Pinckney has not advanced in 60 years"]
+
+RETIREMENTS C120: [Retirement] lines 0 (); Status -> Retired 0 ()
+
+BASELINE RETIRED (39, Retired before C120): changes this fire 0
+   Tier 3-4 at Income 0 in pre120: 32; still 0 now: 32; Tier 1-2 Income kept: true
+   cumulative changes since pre120: 0 []
+   coworkers lines on baseline Retired this fire: 0; on anyone: 8
+   CAREER_STAGNATION naming baseline Retired: 0
+Status changes this fire: 0 []; ledger rows 1085 -> 1085

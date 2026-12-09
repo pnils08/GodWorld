@@ -218,6 +218,18 @@ What the engine reads, per franchise (A's, Oaks) per Cycle:
    Below 0.01 the aftermath is zero. The C110 title (+0.10) reads +0.085 at C111, +0.072 at C112, and is spent
    at C125 unless the A's play first — the next game week replaces it.
 
+**What a played week fires (engine.387, PROD stage 110, 2026-12-09).** A club played = its marks give `g > 0`
+(`S.sportsWeek[club].g`, `applySportsSeason.js`) — the same test game night uses. A played week fires, once each: the
+sports texture (`textureTriggers.js`), story hook (`storyHook.js`), story seed (`applyStorySeeds.js`), the TV broadcast
+suffix (`buildEveningMedia.js`), the game-night / sports-fever vibe (`buildNightLife.js`), the fast-food pick
+(`buildEveningFood.js`), and the city-event sports pools (`buildCityEvents.js`); the night's club facts ride the snapshot
+to next Cycle's ECL lines (`clubNight`, `nightClubPhase`). The phase every one of them reads is taken from the club's own
+game rows — the deepest `SeasonType` among rows with a mark (`gamePhase`, `applySportsSeason.js:371`; `playedClubPhase_`,
+`utilities/sportsWeekRecord.js:350`); `post-season` reads as `playoffs`; the season word on a non-game row (`season-state`,
+`editorial-note`) no longer sets it. A week no club played fires none of these. A `game-result` row with no `WeekRecord`
+mark counts as no game; pre-flight warns on it (`scripts/preflightInputCheck.js` `unmarkedGameRows`). The Maker override
+(`sportsAtmosphereEnabled`) keeps the declared season word.
+
 Known holes (the engine should read the feed as the operator fills it — fixes not yet built):
 - **Row order:** title vs elimination comes from the franchise's *last* row in its last game week. A
   championship write-up row entered *before* the game rows would read as an elimination.
@@ -468,6 +480,7 @@ parsers, validators, and consumers through an approved implementation plan.
 
 ## Changelog
 
+- 2026-12-09 (research-build) — engine.387: §Were there games? gains what a played week (`g > 0`) fires — texture, hook, story seed, broadcast suffix, game-night vibe, fast-food pick, city-event sports pools — at the phase of the club's own game rows' SeasonType (post-season reads as playoffs); a game-result row with no WeekRecord mark counts as no game, pre-flight warns (`unmarkedGameRows`).
 - 2026-11-07 (engine-sheet) — pipeline.102: §Roster relationship trued to the live tabs — As_Roster 26 columns (Middle restored by the builder), Oaks_Roster 18 (his per-game line, no Middle); the dashboard reads identity by header and stats by column.
 - 2026-11-06 (engine-sheet) — engine.331: rows J, K, M rewritten — moments are this Cycle's rows (no carry), 39 trigger words + aliases, hot/cold is the streak headline's decision at 5 for hooks and game night, a cold game-night set, every mood closes the players' night line, mood triggers gone.
 - 2026-10-11 (engine-sheet) — §How the feed moves city mood: what counts as a game, game-week pricing (engine.194), the season aftermath (engine.203d), and the two known holes (row order, gap week). Removed the stale "203d unbuilt" and old phase-multiplier lines — PROD `ae9278aa` no longer uses them.

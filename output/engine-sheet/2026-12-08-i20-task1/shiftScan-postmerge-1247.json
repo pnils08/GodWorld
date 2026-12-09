@@ -1,0 +1,192 @@
+{
+  "at": "2026-12-08T18:47:12.307Z",
+  "sheet": "live",
+  "tabs": {
+    "Reflection_Intake": {
+      "rows": 3523,
+      "keyCols": [
+        "Timestamp",
+        "POPID",
+        "Cycle"
+      ],
+      "shifted": 0,
+      "aligned": 0,
+      "shiftedRows": [],
+      "alignedSample": []
+    },
+    "World_Config": {
+      "rows": 361,
+      "keyCols": [],
+      "shifted": 0,
+      "aligned": 0,
+      "shiftedRows": [],
+      "alignedSample": []
+    },
+    "Simulation_Ledger": {
+      "rows": 1086,
+      "keyCols": [
+        "POPID"
+      ],
+      "shifted": 0,
+      "aligned": 0,
+      "shiftedRows": [],
+      "alignedSample": []
+    },
+    "Household_Ledger": {
+      "rows": 969,
+      "keyCols": [],
+      "shifted": 0,
+      "aligned": 0,
+      "shiftedRows": [],
+      "alignedSample": []
+    },
+    "Family_Relationships": {
+      "rows": 174,
+      "keyCols": [],
+      "shifted": 0,
+      "aligned": 0,
+      "shiftedRows": [],
+      "alignedSample": []
+    },
+    "Citizen_Media_Usage": {
+      "rows": 1592,
+      "keyCols": [
+        "Timestamp",
+        "Cycle"
+      ],
+      "shifted": 0,
+      "aligned": 14,
+      "shiftedRows": [],
+      "alignedSample": [
+        488,
+        489,
+        490,
+        491,
+        492
+      ]
+    },
+    "Initiative_Tracker": {
+      "rows": 15,
+      "keyCols": [],
+      "shifted": 0,
+      "aligned": 0,
+      "shiftedRows": [],
+      "alignedSample": []
+    },
+    "Storyline_Ledger": {
+      "rows": 129,
+      "keyCols": [],
+      "shifted": 0,
+      "aligned": 0,
+      "shiftedRows": [],
+      "alignedSample": []
+    },
+    "Spot_Picks": {
+      "rows": 3,
+      "keyCols": [
+        "Timestamp",
+        "POPID",
+        "Cycle"
+      ],
+      "shifted": 0,
+      "aligned": 0,
+      "shiftedRows": [],
+      "alignedSample": []
+    },
+    "Undocked_Feed": {
+      "rows": 111,
+      "keyCols": [
+        "Cycle",
+        "POPID"
+      ],
+      "shifted": 0,
+      "aligned": 0,
+      "shiftedRows": [],
+      "alignedSample": []
+    },
+    "Event_Content_Ledger": {
+      "rows": 1291,
+      "keyCols": [],
+      "shifted": 0,
+      "aligned": 0,
+      "shiftedRows": [],
+      "alignedSample": []
+    },
+    "Business_Ledger": {
+      "rows": 293,
+      "keyCols": [],
+      "shifted": 0,
+      "aligned": 0,
+      "shiftedRows": [],
+      "alignedSample": []
+    },
+    "Relationship_Bonds": {
+      "rows": 849,
+      "keyCols": [],
+      "shifted": 0,
+      "aligned": 0,
+      "shiftedRows": [],
+      "alignedSample": []
+    },
+    "Economic_Parameters": {
+      "rows": 331,
+      "keyCols": [],
+      "shifted": 0,
+      "aligned": 0,
+      "shiftedRows": [],
+      "alignedSample": []
+    },
+    "Neighborhood_Map": {
+      "rows": 23,
+      "keyCols": [
+        "Timestamp",
+        "Cycle"
+      ],
+      "shifted": 0,
+      "aligned": 0,
+      "shiftedRows": [],
+      "alignedSample": []
+    },
+    "Engine_Errors": {
+      "rows": 11,
+      "keyCols": [
+        "Timestamp",
+        "Cycle"
+      ],
+      "shifted": 0,
+      "aligned": 0,
+      "shiftedRows": [],
+      "alignedSample": []
+    },
+    "LifeHistory_Archive": {
+      "rows": 25682,
+      "keyCols": [
+        "Timestamp",
+        "POPID",
+        "Cycle"
+      ],
+      "shifted": 0,
+      "aligned": 977,
+      "shiftedRows": [],
+      "alignedSample": [
+        3,
+        509,
+        510,
+        511,
+        512
+      ]
+    },
+    "Advancement_Intake1": {
+      "rows": 82,
+      "keyCols": [],
+      "shifted": 0,
+      "aligned": 0,
+      "shiftedRows": [],
+      "alignedSample": []
+    }
+  },
+  "totals": {
+    "s": 0,
+    "a": 991
+  }
+}

@@ -117,7 +117,8 @@ function citizenExitDefects_(header, row, simYear) {
   if (!cs) d.push('careerStageBlank');
   else if (!CITIZEN_EXIT_CAREER_STAGE_ENUM[cs.toLowerCase()]) d.push('careerStageSpelling');
   if (g('NetWorth') === '') d.push('netWorthBlank');
-  if (g('RoleType') && !g('EmployerBizId')) d.push('employerBlankWithRole');
+  // engine.369 Cut 2: a retiree's employer key is blank by design (the job they left is FormerEmployerBizId).
+  if (g('RoleType') && !g('EmployerBizId') && cs.toLowerCase() !== 'retired') d.push('employerBlankWithRole');
   if (g('MigrationIntent')) d.push('migrationIntentSet');
   var by = Number(g('BirthYear')) || 0, age = by ? Number(simYear) - by : null;
   if (age === null || age < 0 || age > 110) d.push('birthYearOOB');

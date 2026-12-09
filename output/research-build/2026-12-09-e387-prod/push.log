@@ -1,0 +1,10 @@
+PROD pull = stage 109
+17 files changed vs stage 109; staged tree = the bench manifest (@310); manifest /root/GodWorld/output/research-build/2026-12-09-e387-prod/stage110.sha256
+deployments before:
+- AKfycbwUvd4TylktdE7AA8axRv-Hru55h78v1PlsOsIejWyAoQrUeYnKGq2ue-FJxPawCW-bgQ @244 - stage 109: engine.386 — on tax day the business tax leaves each firm's Annual_Revenue; the BUSINESS-TAX row is the sum of the firms' debits (3 files at b48da66e8)
+└─ utilities/writeIntents.js
+PROD pull-back byte-identical to /root/GodWorld/output/research-build/2026-12-09-e387-prod/stage110.sha256
+Deployed AKfycbwUvd4TylktdE7AA8axRv-Hru55h78v1PlsOsIejWyAoQrUeYnKGq2ue-FJxPawCW-bgQ @245
+deployments after:
+- AKfycbwUvd4TylktdE7AA8axRv-Hru55h78v1PlsOsIejWyAoQrUeYnKGq2ue-FJxPawCW-bgQ @245 - stage 110: engine.387 — the night tells the week: one nightlife volume and stream, sports sites fire on games the feed says were played, night facts in the snapshot for the ECL, same-house spots and dinners, per-club game lines, UNDOCKED on the TV slate, quiet holidays (17 files at 32d980d9d)
+PUSHED_AT Wed Dec  9 14:59:31 CST 2026

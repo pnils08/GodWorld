@@ -272,7 +272,8 @@ function pickCitizenTarget_(rng, ctx, vehicle) {
       var ls = deriveLifeState_({
         birthYear: iBY >= 0 ? rows[ei][iBY] : 0, simYear: simYearOf_(ctx),
         status: iStatus >= 0 ? rows[ei][iStatus] : '',
-        occupation: iRT >= 0 ? rows[ei][iRT] : '', roleType: iRT >= 0 ? rows[ei][iRT] : ''
+        occupation: iRT >= 0 ? rows[ei][iRT] : '', roleType: iRT >= 0 ? rows[ei][iRT] : '',
+        careerStage: header.indexOf('CareerStage') >= 0 ? rows[ei][header.indexOf('CareerStage')] : '' // engine.369 Cut 3
       });
       if (!ls || ls.working !== 'working') continue;
     }
@@ -301,7 +302,8 @@ function chaosCitizenTargetAt_(ctx, r) {
       simYear: simYearOf_(ctx), // engine.164
       status: iStatus >= 0 ? row[iStatus] : '',
       occupation: iRT8 >= 0 ? row[iRT8] : '',
-      roleType: iRT8 >= 0 ? row[iRT8] : ''
+      roleType: iRT8 >= 0 ? row[iRT8] : '',
+      careerStage: header.indexOf('CareerStage') >= 0 ? row[header.indexOf('CareerStage')] : '' // engine.369 Cut 3
     });
   }
   var tierRaw = iTier >= 0 ? row[iTier] : null;
@@ -512,9 +514,8 @@ function writeCitizenEvent_(ctx, target, vehicle, outcome, cycle, text) {
   // health transitions, runCareerEngine's income hit, and runHouseholdEngine's
   // hospital-strain pool all take over next phases — the crisis changes the
   // citizen's running life-state instead of just being remembered. Guard:
-  // only active/recovering/blank transition (a retiree keeps 'retired' —
-  // overwriting it would resurrect their career at discharge; they keep the
-  // texture line only). Arrest + OARI interventions surface as storyHooks.
+  // active/recovering/blank/retired transition (engine.369 Cut 3: a retiree is
+  // admitted; PriorStatus carries Retired back at discharge). Arrest + OARI interventions surface as storyHooks.
   var iStatusW = ctx.ledger.headers.indexOf('Status');
   var iStatusStartW = ctx.ledger.headers.indexOf('StatusStartCycle');
   var iHealthCauseW = ctx.ledger.headers.indexOf('HealthCause');
@@ -528,7 +529,8 @@ function writeCitizenEvent_(ctx, target, vehicle, outcome, cycle, text) {
   var hookName8 = ((iFirst >= 0 ? row[iFirst] : '') + ' ' + (iLast >= 0 ? row[iLast] : '')).toString().trim();
   var hookHood8 = iNb >= 0 ? (row[iNb] || '') : (target.neighborhood || '');
   var hospitalReceipt = null;
-  if (newStatusW && iStatusW >= 0 && (curStatusW === '' || curStatusW === 'active' || curStatusW === 'recovering')) {
+  // engine.369 Cut 3: an ambulance admits a Retired citizen too; the receipt's `from` carries Retired as PriorStatus.
+  if (newStatusW && iStatusW >= 0 && (curStatusW === '' || curStatusW === 'active' || curStatusW === 'recovering' || curStatusW === 'retired')) {
     row[iStatusW] = newStatusW;
     if (iStatusStartW >= 0) row[iStatusStartW] = cycle;
     // S325 sweep catch: HealthCause feeds citizen-facing death prose verbatim

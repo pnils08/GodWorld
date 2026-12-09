@@ -1574,6 +1574,47 @@ function generateCitizensEvents_(ctx) {
   var NIGHT_SLOT_KIND_ = { NIGHTSPOT: 'spot', NIGHTSPOTHOOD: 'spot', RESTAURANT: 'restaurant', CITYEVENT: 'event', CITYEVENTHOOD: 'event',
     SHOW: 'show', HOTSPOT: 'hotspot', HOMEHOOD: 'homehood', BROADCAST: 'broadcast', GAMEBAR: 'gamebar' };
 
+  // engine.387 (builder 2026-12-09: "Game line names it"): the bars a club's game moved this week, for $GAMEBAR.
+  // A candidate is a moved id (S.sportsWeekBars.ids, applyBusinessDynamics.js) that S.bizIdByName names — open and
+  // not closing this week, and still that name's id (two open firms with one name keep the later id) — whose parent
+  // hood (sportsWeekBars.byHood) is in the club's venue, or in no played club's venue: the bar term sums both clubs'
+  // games (sportsBarTerm_), so a bar at the other club's stadium moved for that club. The club must have played
+  // (S.sportsWeek[club].g > 0). A resident takes the bars in their own hood; a traveler takes any.
+  var gameBarIndex_ = null;
+  function gameBarCands_(club, who) {
+    var bars = S.sportsWeekBars, weeks = S.sportsWeek || {};
+    if (!club || !bars || !bars.ids || !weeks[club] || !(weeks[club].g > 0)) return [];
+    if (!gameBarIndex_) {
+      gameBarIndex_ = { name: {}, hood: {} };
+      var byName = S.bizIdByName || {};
+      for (var bn in byName) if (byName.hasOwnProperty(bn)) gameBarIndex_.name[byName[bn]] = bn;
+      var byHood = bars.byHood || {};
+      for (var bh in byHood) {
+        if (!byHood.hasOwnProperty(bh) || !byHood[bh] || !byHood[bh].ids) continue;
+        for (var bi = 0; bi < byHood[bh].ids.length; bi++) gameBarIndex_.hood[byHood[bh].ids[bi]] = bh;
+      }
+    }
+    var playedVenue = {};
+    for (var wf in weeks) {
+      if (!weeks.hasOwnProperty(wf) || !weeks[wf] || !(weeks[wf].g > 0)) continue;
+      var vn = weeks[wf].venue || [];
+      for (var vi = 0; vi < vn.length; vi++) playedVenue[vn[vi]] = true;
+    }
+    var clubVenue = weeks[club].venue || [];
+    var out = [], seen = {};
+    for (var gi = 0; gi < bars.ids.length; gi++) {
+      var id = String(bars.ids[gi] || '');
+      var nm = gameBarIndex_.name[id], hd = gameBarIndex_.hood[id];
+      if (!id || seen[id] || !nm || !hd) continue;
+      if (S.bizOpenIds && !S.bizOpenIds[id]) continue;
+      if (clubVenue.indexOf(hd) < 0 && playedVenue[hd]) continue;
+      if (!who.travels && hd !== who.home) continue;
+      seen[id] = true;
+      out.push({ name: nm, neighborhood: hd, bizId: id });
+    }
+    return out;
+  }
+
   // engine.387: one citizen's candidates for a night line's slots, keyed by kind; null when a slot the line uses
   // has none (the row then never enters the pool, so it never compose-nulls); undefined for a line with no night
   // slot. Who could have been there:
@@ -1585,8 +1626,8 @@ function generateCitizensEvents_(ctx) {
   //     cityEventAttend), when the hood rule applies to the hotspot;
   //   - a programme ($SHOW: tv + movies) or the broadcast: anyone;
   //   - $HOMEHOOD: the citizen's own Neighborhood cell, anyone with one;
-  //   - $GAMEBAR: no candidate here; a moved bar is named only through the game rows' own rule.
-  function nightSlotCands_(slots, tags, who) {
+  //   - $GAMEBAR (this Cycle's game, a sports.as / sports.oaks row; `club` from the PoolKey): gameBarCands_ below.
+  function nightSlotCands_(slots, tags, who, club) {
     var prev = eclNightPrev_ || {};
     var reach = function(h) { return (!!who.home && !!h && h === who.home) || who.travels; };
     var open = function(id) { return !id || !S.bizOpenIds || !!S.bizOpenIds[id]; };
@@ -1639,6 +1680,7 @@ function generateCitizensEvents_(ctx) {
       }
       else if (kind === 'homehood') list = who.cell ? [who.cell] : [];
       else if (kind === 'broadcast') list = strings([prev.sportsBroadcast]);
+      else if (kind === 'gamebar') list = gameBarCands_(club, who);
       if (!list.length) return null;
       cands[kind] = list;
     }
@@ -2806,42 +2848,53 @@ function generateCitizensEvents_(ctx) {
   // ATTACHED signals do; ambient "city mood" above stays flat and anonymous).
   // These lines NAME the game night. No game this cycle → empty pool, silence.
   var gameNightPool = [];
-  var gnGame = null;
   var gnFeed = S.sportsFeedEntries || [];
   // engine.204/205 §2.2: the gate is games PLAYED (S.sportsWeek[f].g > 0), not a row whose
-  // EventType says game; the row that names the night is that franchise's first game row
+  // EventType says game; the row that names a club's night is that club's first game row.
+  // engine.387 (builder 2026-12-09: "Game line names it"): every club that played has its night, each from its
+  // own first game row, its own bucket and its own streak; until engine.387 only the first such row spoke for both.
   var gnPlayed = {}, gnAny = false, gnWeeks = S.sportsWeek || {};
   for (var gwf in gnWeeks) {
     if (gnWeeks.hasOwnProperty(gwf) && gnWeeks[gwf] && gnWeeks[gwf].g > 0) { gnPlayed[gwf] = true; gnAny = true; }
   }
+  var gnGames = [];   // { club, row }, feed order
+  var gnClubSeen = {};
   for (var gnf = 0; gnAny && gnf < gnFeed.length; gnf++) {
     if (String(gnFeed[gnf].eventType || '').toLowerCase().indexOf('game') < 0) continue;
     var gnTeam = (typeof normalizeOaklandFeedTeam_ === 'function') ? normalizeOaklandFeedTeam_(gnFeed[gnf].teamsUsed) : null;
     // engine.331 (codex re-review F1): a blank, retired or unknown team is no club's night — it fell
     // through here and set the city's bucket ahead of the club that played
-    if (!gnTeam || !gnPlayed[gnTeam]) continue;
-    gnGame = gnFeed[gnf]; break;
+    if (!gnTeam || !gnPlayed[gnTeam] || gnClubSeen[gnTeam]) continue;
+    gnClubSeen[gnTeam] = true;
+    gnGames.push({ club: gnTeam, row: gnFeed[gnf] });
   }
-  if (gnGame) {
+  // engine.194: weight scales with the repriced net games share. A full
+  // per-franchise share (0.10) saturates intensity. Cap 4 — game
+  // night concentrates the town's texture, never erases the rest of life.
+  // engine.203d: a quiet franchise's aftermath rides the boost for city mood; tonight's
+  // game night weighs only the games played.
+  var gnI = Math.min(1, Math.abs(Number(S.sportsSentimentBoost || 0) -
+    Number((S.sportsAftermath && S.sportsAftermath.total) || 0)) / 0.10);
+  var gnW = Math.min(4, 1.1 * (1 + 3 * gnI));
+  // engine.331: the night's sign, in the vocabulary the fan week lines use (Sports-Win fandom +, Sports-Loss
+  // fandom −). Without it engine.299's admission gate (gradedTagFor_) found no sign and dropped every one of
+  // these lines unwritten: live LifeHistory_Log has 37–74 a Cycle at C105–C110 and none at C112–C114, though
+  // the Oaks played all three weeks. engine.387: a neutral night moves nothing, so its lines were drawn and never
+  // written; a neutral club now pushes none.
+  var gnSigned = [];
+  for (var gng = 0; gng < gnGames.length; gng++) {
     // engine.331: the week's hot/cold (the streak headline's decision) — the row's own team
-    var gnGameTeam = (typeof normalizeOaklandFeedTeam_ === 'function') ? normalizeOaklandFeedTeam_(gnGame.teamsUsed) : '';
-    var gnHotCold = (gnGameTeam && gnWeeks[gnGameTeam]) ? (gnWeeks[gnGameTeam].hotCold || '') : '';
-    var gnBucket = (typeof gameNightBucket_ === 'function') ? gameNightBucket_(gnGame, gnHotCold) : 'neutral';
-    var gnTags = ["source:sports", "gameNight", "streak:" + (gnGame.streak || '-')];
-    // engine.331: the night's sign, in the vocabulary the fan week lines use (Sports-Win fandom +, Sports-Loss
-    // fandom −). Without it engine.299's admission gate (gradedTagFor_) found no sign and dropped every one of
-    // these lines unwritten: live LifeHistory_Log has 37–74 a Cycle at C105–C110 and none at C112–C114, though
-    // the Oaks played all three weeks. A neutral night stays unsigned (it moves nothing, so it is not written).
-    if (gnBucket === 'win' || gnBucket === 'winStreak') gnTags.push("dial:fandom:up");
-    else if (gnBucket === 'loss' || gnBucket === 'coldStreak') gnTags.push("dial:fandom:down");
-    // engine.194: weight scales with the repriced net games share. A full
-    // per-franchise share (0.10) saturates intensity. Cap 4 — game
-    // night concentrates the town's texture, never erases the rest of life.
-    // engine.203d: a quiet franchise's aftermath rides the boost for city mood; tonight's
-    // game night weighs only the games played.
-    var gnI = Math.min(1, Math.abs(Number(S.sportsSentimentBoost || 0) -
-      Number((S.sportsAftermath && S.sportsAftermath.total) || 0)) / 0.10);
-    var gnW = Math.min(4, 1.1 * (1 + 3 * gnI));
+    var gnHotCold = gnWeeks[gnGames[gng].club] ? (gnWeeks[gnGames[gng].club].hotCold || '') : '';
+    var gnB = (typeof gameNightBucket_ === 'function') ? gameNightBucket_(gnGames[gng].row, gnHotCold) : 'neutral';
+    var gnSign = (gnB === 'win' || gnB === 'winStreak') ? "dial:fandom:up" :
+      ((gnB === 'loss' || gnB === 'coldStreak') ? "dial:fandom:down" : '');
+    if (gnSign) gnSigned.push({ club: gnGames[gng].club, row: gnGames[gng].row, bucket: gnB, sign: gnSign });
+  }
+  // engine.387: two clubs share one night's mass (gnW / n, n = the clubs with a signed night), so a week both
+  // played weighs what one club's night always did. Each line names its club (club:<club>) for the ripple below.
+  for (var gns = 0; gns < gnSigned.length; gns++) {
+    var gnBucket = gnSigned[gns].bucket;
+    var gnTags = ["source:sports", "gameNight", "streak:" + (gnSigned[gns].row.streak || '-'), gnSigned[gns].sign, "club:" + gnSigned[gns].club];
     // both clubs draw these: sport-neutral words (engine.331, codex diff review F2)
     var gnTexts = {
       win: [
@@ -2859,10 +2912,6 @@ function generateCitizensEvents_(ctx) {
         "turned the game off before the end and told nobody",
         "avoided the score all morning and got told anyway, twice"
       ],
-      neutral: [
-        "kept the game on low while cooking, half an ear on the score",
-        "checked the score once at a red light and put the phone away"
-      ],
       // engine.331 (builder 2026-11-06): a cold week has its own night
       coldStreak: [
         "heard the bus stop arguing over who to blame for the skid",
@@ -2871,7 +2920,7 @@ function generateCitizensEvents_(ctx) {
       ]
     }[gnBucket] || [];
     for (var gnt = 0; gnt < gnTexts.length; gnt++) {
-      gameNightPool.push(makeEntry(gnTexts[gnt], gnTags, gnW, false));
+      gameNightPool.push(makeEntry(gnTexts[gnt], gnTags, gnW / gnSigned.length, false));
     }
   }
 
@@ -3401,7 +3450,7 @@ function generateCitizensEvents_(ctx) {
   // MAIN CITIZEN LOOP
   // =========================================================================
   var logRows = [];
-  var gameNightDrawn = []; // engine.47 Hop 4: POPIDs whose day the game shaped
+  var gameNightDrawn = {}; // engine.47 Hop 4: POPIDs whose day the game shaped; engine.387: by club
 
   // engine.58 (S320): GC surfacing — load the Tier-5 waiting room once; a
   // small chance per T3/T4 ENGINE event names a GC citizen as an acquaintance.
@@ -4350,7 +4399,7 @@ function generateCitizensEvents_(ctx) {
           if (clEntry.slots.indexOf("CONTACT") >= 0 && !hasWith_(popId, citizenBonds, clEntry.tags)) continue; // cut A3: offered only where there is someone to name
           // engine.387: a night slot is offered only where this citizen has a candidate; the list rides the pooled
           // entry (never the shared ledger row), and the compose pick is made from that same list
-          var clNightCands = nightSlotCands_(clEntry.slots, clEntry.tags, nightWho);
+          var clNightCands = nightSlotCands_(clEntry.slots, clEntry.tags, nightWho, clk === "sports.as" ? "A's" : (clk === "sports.oaks" ? "Oaks" : ""));
           if (clNightCands === null) continue;
           var clTags = clEntry.grain ? mergeTags(clEntry.tags, ["grain:" + clEntry.grain]) : clEntry.tags;
           var clPooled = makeEntry(clEntry.text, mergeTags(clTags, calendarTags), clEntry.weight, false);
@@ -4684,7 +4733,7 @@ function generateCitizensEvents_(ctx) {
         HOTSPOT: clNight.hotspot || "",
         HOMEHOOD: clNight.homehood || "",
         BROADCAST: clNight.broadcast || "",
-        GAMEBAR: "",
+        GAMEBAR: clNight.gamebar ? clNight.gamebar.name : "",
         VENUE: clVenue,
         INSTITUTION: pickInstitution_(neighborhood) || "a local office",
         CONTACT: clUsedContact ? contact.name : "", // nobody to name → compose null, the slot is dropped
@@ -4721,6 +4770,7 @@ function generateCitizensEvents_(ctx) {
         if (clNight.restaurant.neighborhood) tags = mergeTags(tags, ["nh:" + clNight.restaurant.neighborhood]);
       }
       if (clNight.event && clNight.event.neighborhood) tags = mergeTags(tags, ["nh:" + clNight.event.neighborhood]);
+      if (clNight.gamebar) tags = mergeTags(tags, ["place:" + clNight.gamebar.bizId]);   // the bar the line names
     }
 
     if (entry.template) {
@@ -4948,7 +4998,16 @@ function generateCitizensEvents_(ctx) {
 
     // engine.47 Hop 4: attribution — this citizen actually drew tonight's game.
     // engine.331 (codex re-review F2): once per citizen — the Ripple counts citizen days, not lines
-    if (tags.indexOf("gameNight") >= 0 && gameNightDrawn.indexOf(String(popId)) < 0) gameNightDrawn.push(String(popId));
+    // engine.387: per club — the line's club: tag, else its A's / Oaks PoolKey; a game-night line naming no club
+    // is no club's night and joins no ripple
+    if (tags.indexOf("gameNight") >= 0) {
+      var gnDrawnClub = sportsLineTeam;
+      for (var gdt = 0; gdt < tags.length; gdt++) if (String(tags[gdt]).indexOf("club:") === 0) { gnDrawnClub = String(tags[gdt]).slice(5); break; }
+      if (gnDrawnClub) {
+        var gnDrawnList = gameNightDrawn[gnDrawnClub] || (gameNightDrawn[gnDrawnClub] = []);
+        if (gnDrawnList.indexOf(String(popId)) < 0) gnDrawnList.push(String(popId));
+      }
+    }
 
     remember(popId, lineKind, pick, chosenVenue, neighborhood, contact && contact.name, tags);
 
@@ -5034,17 +5093,21 @@ function generateCitizensEvents_(ctx) {
 
   // engine.47 Hop 4: one Ripple row — the game reached these citizens' days.
   // Same call shape as applyGameNightMoments_ (S296, shipped tested).
-  if (gameNightDrawn.length && gnGame && typeof recordRipple_ === 'function') {
+  // engine.387: one per club that played and reached anyone, each with its own game row's streak and only its
+  // own club's citizens.
+  for (var gnr = 0; gnr < gnGames.length && typeof recordRipple_ === 'function'; gnr++) {
+    var gnrDrawn = gameNightDrawn[gnGames[gnr].club] || [];
+    if (!gnrDrawn.length) continue;
     recordRipple_(ctx, {
       causeType: 'sports',
       causeId: 'Oakland_Sports_Feed.gameNight',
-      causeDetail: 'The town watched — game night shaped ' + gameNightDrawn.length + ' citizen day(s)' +
-        (gnGame.streak ? ' (streak ' + gnGame.streak + ')' : ''),
+      causeDetail: 'The town watched the ' + gnGames[gnr].club + ' — game night shaped ' + gnrDrawn.length + ' citizen day(s)' +
+        (gnGames[gnr].row.streak ? ' (streak ' + gnGames[gnr].row.streak + ')' : ''),
       effectType: 'game-night-texture',
       targetScope: 'citizen',
-      targetIds: gameNightDrawn,
+      targetIds: gnrDrawn,
       neighborhood: '',
-      magnitude: gameNightDrawn.length,
+      magnitude: gnrDrawn.length,
       duration: 1,
       sourceEngine: 'generateCitizensEvents_'
     });

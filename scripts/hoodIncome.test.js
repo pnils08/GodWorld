@@ -264,5 +264,17 @@ const P = (o) => Object.assign({ years: NaN, eduRank: null, drive: null, tier: 4
   assert('T10 idempotent draw: a second cycle at the same books pays nobody again (no change), heritage gains again', out2.paid === 0 && out2.gains === 1);
 }
 
+// engine.388 (builder 2026-12-09, G-EC54): a person's title never reads the business Sector word list.
+{
+  assert('T11 "Elder Tech Liaison" is placed by nothing: no field from the business word "tech"', sandbox.roleSectorCategory_('Elder Tech Liaison') === null && sandbox.roleFieldOf_('Elder Tech Liaison') === null);
+  const vul = sandbox.jobPayTable_().byCat['The Vulnerable'], tech = sandbox.jobPayTable_().byCat['Tech & Innovation'];
+  const p = sandbox.jobReferencePay_('Elder Tech Liaison', 'The Vulnerable', 'senior', 'POP-00308');
+  assert('T11 her price comes from her SkillTags band (The Vulnerable), not Tech', p !== null && p <= vul.max * 1.05 && p < tech.min, p + ' vs ' + JSON.stringify(vul));
+  assert('T11 untagged and unplaced = null (the caller keeps its own fallback)', sandbox.jobReferencePay_('Elder Tech Liaison', '', 'senior', 'x') === null);
+  assert('T11 the people-title table still places its words ("Registered Nurse" → Healthcare)', sandbox.roleSectorCategory_('Registered Nurse') === 'Healthcare');
+  assert('T11 a business Sector still fields through sectorCategory_ ("AI Research" → Tech & Innovation)', sandbox.sectorCategory_('AI Research', true) === 'Tech & Innovation');
+  assert('T11 a sports word in a title is still no field', sandbox.roleSectorCategory_('Shooting Guard, Oakland Oaks (Sports)') === null);
+}
+
 console.log('\n' + passed + ' passed, ' + failed + ' failed');
 process.exit(failed ? 1 : 0);

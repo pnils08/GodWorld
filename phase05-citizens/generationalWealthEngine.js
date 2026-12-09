@@ -921,7 +921,10 @@ function roleSectorCategory_(roleText) {
   // engine.307 (codex diff gate 5): sectorCategory_ fields a sports BUSINESS now; a sports word in ROLE
   // text still reads as no field, exactly as before ("Shooting Guard, Oakland Oaks (Sports)" is not retail).
   if (/sports|stadium|franchise|athletic/i.test(t)) return null;
-  return (typeof sectorCategory_ === 'function') ? sectorCategory_(t, true) : null;
+  // engine.388 (builder 2026-12-09, G-EC54): a person's title never reads the business Sector word list
+  // (sectorCategory_): its bare 'tech' priced "Elder Tech Liaison" as a tech job. Unplaced here = null; the
+  // caller falls to the citizen's SkillTags. sectorCategory_ stays for business Sectors only.
+  return null;
 }
 
 function median_(a) { if (!a || !a.length) return 0; var b = a.slice().sort(function(x, y) { return x - y; }); return b[Math.floor(b.length / 2)]; }

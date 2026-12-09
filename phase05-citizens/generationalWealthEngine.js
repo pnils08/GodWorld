@@ -1898,22 +1898,23 @@ function homeAnnualTax_(ctx, price) {
 // own price), split among its adults by net-worth share as the down payment was;
 // an adult who cannot cover a share goes to zero and up one debt level. The
 // tracked collections scale to the city hood by hood (cityHoodMultipliers_, thin
-// hoods pooled) into one PROPERTY-TAX row; business tax, when its rate is set,
-// is one BUSINESS-TAX row. Nothing is charged unless the treasury and the hood
+// hoods pooled) into one PROPERTY-TAX row. The business tax is not collected
+// here (engine.386): the business step takes it out of each firm's revenue and
+// posts its own BUSINESS-TAX row. Nothing is charged unless the treasury and the hood
 // table are both there to receive it, and never twice inside half a year.
 // No rng.
 // ════════════════════════════════════════════════════════════════════════════
-var TAX_DAY_MIN_GAP = 26; // Cycles — a moved dial or a repeated position cannot bill a household twice in a year
 function collectPropertyTax_(ss, ctx, cycle) {
   var results = { taxDay: false, households: 0, payers: 0, collected: 0, borrowed: 0, cityTotal: 0, businessTax: 0 };
   var S = ctx.summary || {};
   var cfg = cityRevenueConfig_(ctx);
-  var position = Number(S.cycleOfYear) || (((cycle - 1) % 52) + 1);
-  if (!(cfg.taxDayCyclePosition > 0) || position !== cfg.taxDayCyclePosition) return results;
+  // engine.386: position and gap are taxDayDue_ (applyInitiativeImplementationEffects.js), asked
+  // here in the order this function always asked them — position, then the treasury, then the gap.
+  if (!taxDayDue_(ctx, cycle, cfg, 0)) return results;
   var treasury = S.treasury;
   if (!treasury || !isFinite(Number(treasury.balance))) throw new Error('engine.271 tax day: no treasury this fire — nothing collected');
   var lastTax = Number(treasury.lastTaxCycle) || 0;
-  if (lastTax > 0 && cycle - lastTax < TAX_DAY_MIN_GAP) return results;
+  if (!taxDayDue_(ctx, cycle, cfg, lastTax)) return results;
   var demand = S.careJusticeDemand;
   if (!demand || !demand.hoods) throw new Error('engine.271 tax day: S.careJusticeDemand missing — no hood scale, nothing collected');
   var hhSheet = ss.getSheetByName('Household_Ledger');
@@ -2007,16 +2008,12 @@ function collectPropertyTax_(ss, ctx, cycle) {
     treasury.lastTaxCycle = cycle;
   }
 
-  if (cfg.businessTaxRate > 0) {
-    var bizSheet = ss.getSheetByName('Business_Ledger');
-    if (bizSheet) {
-      var bv = bizSheet.getDataRange().getValues();
-      var bRev = bv[0].indexOf('Annual_Revenue'), revenue = 0;
-      for (var b = 1; bRev >= 0 && b < bv.length; b++) revenue += Math.max(0, Number(bv[b][bRev]) || 0);
-      results.businessTax = Math.round(revenue * cfg.businessTaxRate);
-      postTreasuryRevenue_(ctx, 'BUSINESS-TAX', results.businessTax, 'business tax on ledger revenue');
-    }
-  }
+  // engine.386 (builder 2026-12-09: "Cut firm revenue"): the business tax is collected by the
+  // business step — applyBusinessDynamics_ takes each firm's levy out of its Annual_Revenue and
+  // posts the BUSINESS-TAX row itself (S.businessTax). This function no longer sums the ledger
+  // or posts: it carries the number for the city's tax-day line. No S.businessTax (not a
+  // business tax day, rate 0, or the business step failed) = no firm paid, nothing to say.
+  results.businessTax = S.businessTax ? (Number(S.businessTax.total) || 0) : 0;
   // The desks hear about tax day through the hook deck: one hook for the city, one
   // per hood that paid (never one per household), and — the first time only — the
   // end of the weekly allocation. A ticket raises no hook: its line is on the row.

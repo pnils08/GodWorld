@@ -1,0 +1,68 @@
+---
+title: People-Title Loose Words Plan
+created: 2026-12-09
+updated: 2026-12-09
+type: plan
+tags: [engine, draft]
+sources:
+  - output/engine-sheet/2026-12-09-g-ec54-tech-title/findings.md (G-EC54 read-only investigation, §The other layer)
+  - output/engine-sheet/2026-12-09-g-ec54-tech-title/candidates389.js → candidates389.json (C119 live, from trace.json)
+  - phase05-citizens/generationalWealthEngine.js:861-897 (ROLE_SECTOR_HINTS_, roleSectorCategory_)
+pointers:
+  - "[[../engine/ROLLOUT_PLAN]] — engine.389"
+  - "[[2026-12-09-person-title-never-reads-business-words]] — engine.388, the business-list fall-through (same pricing chain, lands first)"
+---
+
+# People-Title Loose Words Plan
+
+**Builder's words (2026-12-09):** asked "Open a separate job where you decide each title's field?" — "Yes, separate job (Recommended)". Then: "start the engine.389 plan, then we can hand them off to next session for a fresh take on it".
+
+**Goal:** every citizen job title the people-title table places lands in the field the builder rules for it, so its pay band is that field's; the rules that place titles are precise words, not fragments that catch unrelated jobs.
+
+**Rows:** engine.389 · **Owner:** engine-sheet
+
+**Status: started, not ready to build.** This is the scaffold for a fresh take next session: the reads are listed, Task 1 is the first job.
+
+## Where it stands (read 2026-12-09, C119; claims from the investigation, re-read at Task 1)
+
+- `jobReferencePay_` (`generationalWealthEngine.js:979`) prices a title: catalog exact title → `roleFieldOf_` → `roleSectorCategory_` (`:890`) = `ROLE_SECTOR_HINTS_` (`:861-889`, 15 rules, first match wins) → (engine.388 removes the business-list tail) → SkillTags.
+- The table places 313 ledger titles with a field. **84 of them carry a first SkillTag that names a different field** (`candidates389.json`): Tech & Innovation 27, Government & Civic 14, Food & Culture 8, Professional 7, Construction & Baylight 6, Faith & Community 6, Transit & Infrastructure 6, Creative & Arts 5, Small Business 3, Education 2. Many disagreements are legitimate (a Pupuseria Owner is Food & Culture whatever the tag); the screen finds candidates, it does not rule.
+- **The tag screen misses rows whose tag was stamped by the same table** (the intake and role-change doors write `roleFieldOf_` into SkillTags before pricing, `processAdvancementIntake.js:952`, `godWorldEngine2.js:1753`). The investigation's employer-field screen found those: Fire Engineer (POP-01155, Fire Dept, Tech 195,900), BART Track Maintenance Technician (POP-01215, BART, Tech 214,800). Task 1 runs both screens.
+- The tech rule (`:879`) reads `developer|programmer|software|engineer|technician|scientist|biolog|biotech|robotic|autonomous|drone|gene therapy|…|venture|capacity analyst`. Candidates it places, beyond the two above: Real Estate Developer ×2 (200,200 / 176,100), waterfront developer (Port), Climate Adaptation Engineer (EBMUD), Vertical Farm Systems Engineer, Sea Level Monitoring Technician ×3, Algae Biofuel Technician ×2, Biotech Lab Assistant (Healthcare employer), Gene Therapy Counselor, Climate Modeling / Sustainable Materials Scientist, Venture Partner ×2, Software engineer at a civic employer. The "2041-Specific" jobs (tag `2041-Specific`) are a field question in their own right.
+- Other loose words named by the investigation: "legal" (Immigrant Legal Aid Worker → Professional; the workers are at a faith / community employer), "shop" (Job-Training Workshop Coordinator → Small Business), "anchor" (Managing Partner, Anchor Build → Creative & Arts), "community" (Community College Student → Faith & Community), the sports rule's "center" (Health Center Project Director → no field), and settlement titles (Construction Engineering Trainee → Tech, Biotech Lab Assistant → Tech, Records / Mailroom Clerk → Small Business).
+- **Live pay at the next fire:** the floors that re-price working pay each fire (D3 `:816`, D4 `:1044`) only raise, and D2 fills only Income 0 (investigation; Task 1 confirms at the code). So a title moved to a lower band keeps its current pay; a title moved to a higher band can be raised at the next fire; every new pricing (hire, intake, mint, role change) uses the new band. Task 1 measures both.
+- **Pensions:** set once, never re-priced. POP-00594 and POP-00310's catch-up pensions (C121) come from this table; the builder kept them (engine.369 ruling 17). This row lands after C121, so it does not move them.
+
+## Not this row
+
+| Item | Where |
+|---|---|
+| A person's title falling through to the business word list (Cathy Skeet) | engine.388 |
+| D3 compares an unaliased catalog label to the business field | gap log G-EC55 |
+| The business word list's own rules (`sectorCategory_` on Business_Ledger sectors: 0 of 292 misread) | — |
+
+## Tasks
+
+| # | Task | Owner | Status |
+|---|------|-------|--------|
+| 1 | **The title sheet for the builder.** Re-read `ROLE_SECTOR_HINTS_` and both screens on the live state (tag disagreement + employer field; Generic_Citizens occupations and the settlement titles too). One row per distinct title: rows on the ledger, the word that placed it, field now, pay now (range), the field its own tags / employer suggest, the price under that field, and whether live pay would move at the next fire. Confirm the raise-only claim at D3/D4 and the intake tag stamp. Output in this folder's sources; the harness in `output/engine-sheet/2026-12-09-g-ec54-tech-title/harness.js` loads the full engine set (load `runCareerEngine.js` — a partial load misprices). | es | not started |
+| 2 | **Builder rulings, title by title** (sim judgment): the field for each candidate title, and the "2041-Specific" jobs as a class. | builder | not started |
+| 3 | **The build:** precise words in `ROLE_SECTOR_HINTS_` (word boundaries, phrases, rule order) and/or catalog rows (a sheet write, the builder's band) — whichever the rulings need; every title not named keeps its field (before/after dump of all 313 + Generic_Citizens + settlement titles). Worktree branch. | es | not started |
+| 4 | Suites; re-predict live pay moves at the next fire; sandbox fire on a post-C121 live sync, readback = prediction, 0 Business_Ledger changes; agy on the diff. | es | not started |
+| 5 | PROD after engine.388 (same chain; one unproven change at a time); DEPLOY_HISTORY entry and smoke note. | es | not started |
+
+## Acceptance
+
+1. Every title the builder ruled is placed in its ruled field; every other title's field is unchanged — before/after dump.
+2. Live pay moves at the first fire = the Task 4 prediction exactly; no working citizen's pay is lowered by the change (floors raise only) unless the builder rules otherwise.
+3. A new hire / intake / mint with a ruled title prices in its ruled band — harness on the deployed tree.
+
+## Open questions
+
+1. The field of each candidate title (Task 2 — asked with the Task 1 sheet, not before).
+2. The "2041-Specific" jobs (Sea Level Monitoring, Algae Biofuel, Autonomous Systems, Digital Twin, Gene Therapy, Climate Modeling …): tech pay, or their own field's?
+3. Should a title moved to a lower band also lower current pay, or only price new jobs? (Today's floors raise only.)
+
+## Changelog
+
+- 2026-12-09 (engine-sheet) — Started on the builder's word: the investigation's reads, the candidate screen (`candidates389.js`, 84 tag disagreements, 27 in Tech), five tasks. Handed to the next session for a fresh take at Task 1.

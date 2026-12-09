@@ -47,6 +47,7 @@ for (const rel of [
   'utilities/cycleModes.js', 'phase05-citizens/judicialLifecycle.js',
   'phase05-citizens/generationalWealthEngine.js',   // hospitalIncomeHit_ / setHospitalIncomeState_
   'phase05-citizens/runCivicRoleEngine.js',         // engine.286 Task 2: the promotion die's shared roll
+  'utilities/workLines.js',                         // engine.380 Task 4
   'phase05-citizens/runCareerEngine.js'
 ]) {
   vm.runInContext(fs.readFileSync(path.join(ROOT, rel), 'utf8'), w, { filename: rel });
@@ -270,7 +271,7 @@ console.log('═══ 5 — the conduct engine draws exactly as before');
       Logger: { log() {} }, safeRand_: ctx => ctx.rng, inWorldStamp_: ctx => 'C' + ctx.summary.absoluteCycle,
       queueAppendIntent_: (ctx, tab, r) => out.push(ctx.summary.absoluteCycle + '|' + r[1] + '|' + r[3] + '|' + r[4]) };
     vm.createContext(box);
-    for (const rel of ['utilities/citizenMemory.js', 'utilities/citizenDialMap.js', 'utilities/compressLifeHistory.js', 'phase01-config/advanceSimulationCalendar.js']) {
+    for (const rel of ['utilities/citizenMemory.js', 'utilities/citizenDialMap.js', 'utilities/compressLifeHistory.js', 'phase01-config/advanceSimulationCalendar.js', 'utilities/workLines.js']) {
       vm.runInContext(fs.readFileSync(path.join(ROOT, rel), 'utf8'), box, { filename: rel });
     }
     box.inWorldStamp_ = ctx => 'C' + ctx.summary.absoluteCycle;

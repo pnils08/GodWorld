@@ -449,16 +449,6 @@ function folkMemorySince_(stamp, cycle) {
   return isFinite(last) && Math.floor(last) === last && last >= 0 && last <= cycle ? cycle - last : null;
 }
 
-// engine.380: the kind of employer a ledger row carries, for the ECL `employerclass` term — biz (a Business_Ledger
-// employer of record), self (SELF_EMPLOYED), untracked (UNTRACKED), none (blank or anything else).
-function employerClassOf_(employerBizId) {
-  var e = String(employerBizId == null ? "" : employerBizId).trim();
-  if (/^BIZ-/i.test(e)) return "biz";
-  if (/^SELF_EMPLOYED$/i.test(e)) return "self";
-  if (/^UNTRACKED$/i.test(e)) return "untracked";
-  return "none";
-}
-
 function folkMemoryScopes_(memory, pop, hood, cycle, dialCell, bonds) {
   var dial = null;
   try { dial = dialCell ? JSON.parse(String(dialCell)) : null; } catch (e) {}

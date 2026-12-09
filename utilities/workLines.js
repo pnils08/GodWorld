@@ -1,0 +1,96 @@
+/**
+ * workLines.js — engine.380 Task 4 (builder 2026-12-08: "these shouldn't be vague as now we know where
+ * citizens work and when their jobs shift"). Plan: docs/plans/2026-12-09-work-lines-know-the-job.md.
+ *
+ * One rule for every engine that writes a line about a citizen's job:
+ *   - A boss / coworker / shift / paycheck line (WORK_LIFE_LINE_RE_) fits a citizen with a job at a ledger
+ *     business or an off-ledger one (employer class biz / untracked) — R1 "Ledger + off-ledger jobs".
+ *   - A self-employed citizen keeps lines about their own work, never a boss, coworkers, a shift or a
+ *     paycheck — R1.
+ *   - An adult with a job title and a blank employer keeps the lines until engine.390 sorts the 73 — R2a
+ *     (2026-12-09, "Leave them as is").
+ *   - Retired or Deceased with no current employer: none.
+ *   - A teen's first-job line ("first paycheck", "first shift") needs an employer of record — R4 "Only with
+ *     a job" (hasJobOfRecord_).
+ *
+ * Filtering a pool never adds an RNG draw: the caller still takes one roll and indexes the (possibly
+ * shorter) list, so only the citizens a line does not fit draw differently.
+ *
+ * employerClassOf_ is also the ECL `employerclass` term (generateCitizensEvents.js); Apps Script shares one
+ * global scope.
+ */
+
+// The kind of employer a ledger row carries — biz (a Business_Ledger employer of record), self
+// (SELF_EMPLOYED), untracked (UNTRACKED), none (blank or anything else).
+function employerClassOf_(employerBizId) {
+  var e = String(employerBizId == null ? "" : employerBizId).trim();
+  if (/^BIZ-/i.test(e)) return "biz";
+  if (/^SELF_EMPLOYED$/i.test(e)) return "self";
+  if (/^UNTRACKED$/i.test(e)) return "untracked";
+  return "none";
+}
+
+// The four families R1 names. "shift" only as a work shift (a time word or article before it, or
+// shift lead / shift-change); "minor shifts in workplace expectations" and a place name ("Yard Shift
+// Noodles") do not match.
+var WORK_LIFE_LINE_RE_ = /\b(?:boss(?:es)?|supervisors?|co-?workers?|colleagues?|pay ?checks?|payday|shift lead|shift-change|(?:late|early|night|first|double|long|morning|evening|extra|weekend|next|a|the|their|one)\s+shifts?)\b/i;
+
+function isWorkLifeLine_(text) {
+  return WORK_LIFE_LINE_RE_.test(String(text == null ? '' : text));
+}
+
+// R1 + R2a. age: whole years, or null when unknown (unknown keeps today's draw).
+function workLineFits_(employerBizId, roleType, status, age) {
+  var st = String(status == null ? '' : status).trim().toLowerCase();
+  if (st === 'deceased') return false;
+  var c = employerClassOf_(employerBizId);
+  if (c === 'biz' || c === 'untracked') return true;   // R1 (a Retired row still holding a job by its title keeps its key, engine.369 ruling 9)
+  if (c === 'self') return false;                       // R1: own work, no boss / coworkers / shift / paycheck
+  if (st === 'retired') return false;
+  if (age !== null && age !== undefined && age < 18) return false; // R4: a teen's job lines need a job
+  return String(roleType == null ? '' : roleType).trim() !== '';    // R2a: the titled blank-employer adult
+}
+
+// R4: an employer of record — a ledger business or an off-ledger job.
+function hasJobOfRecord_(employerBizId) {
+  var c = employerClassOf_(employerBizId);
+  return c === 'biz' || c === 'untracked';
+}
+
+// The pool a citizen draws from: whole when the work lines fit, else without them. Never empty — a pool
+// made only of work lines (none today) is returned whole rather than leave a caller indexing nothing.
+function workLinePool_(pool, fits) {
+  if (fits || !pool || !pool.length) return pool;
+  var out = [];
+  for (var i = 0; i < pool.length; i++) if (!isWorkLifeLine_(pool[i])) out.push(pool[i]);
+  return out.length ? out : pool;
+}
+
+// An employer of record by its Business_Ledger name (R6, R8), from the Phase-1 cache keyed by BIZ_ID.
+// Blank, SELF_EMPLOYED, UNTRACKED, an unknown id or no cache → ''.
+function employerNameById_(ctx, bizId) {
+  var id = String(bizId == null ? '' : bizId).trim().toUpperCase();
+  if (!/^BIZ-/.test(id) || !ctx) return '';
+  if (!ctx._workLinesBizName) {
+    var m = {};
+    var bc = ctx.cache && ctx.cache.getData ? ctx.cache.getData('Business_Ledger') : null;
+    var bv = bc && bc.values ? bc.values : [];
+    var bh = (bv[0] || []).map(function (x) { return String(x).trim(); }), bI = bh.indexOf('BIZ_ID'), bN = bh.indexOf('Name');
+    for (var r = 1; bI >= 0 && bN >= 0 && r < bv.length; r++) {
+      var bid = String(bv[r][bI] || '').trim().toUpperCase(), nm = String(bv[r][bN] || '').trim();
+      if (bid && nm) m[bid] = nm;
+    }
+    ctx._workLinesBizName = m;
+  }
+  return ctx._workLinesBizName[id] || '';
+}
+
+// R8: what a CareerState log row names as the employer — the employer of record, never the size class
+// the career state carries for its own arithmetic.
+function employerOfRecordLabel_(ctx, bizId) {
+  var c = employerClassOf_(bizId);
+  if (c === 'biz') return employerNameById_(ctx, bizId) || String(bizId).trim().toUpperCase();
+  if (c === 'self') return 'self-employed';
+  if (c === 'untracked') return 'off-ledger';
+  return 'none';
+}

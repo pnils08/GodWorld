@@ -748,7 +748,8 @@ var ADULT_START_BANDS = {
     incomeMin: 38000, incomeMax: 52000,
     roles: ['Apprentice Electrician', 'Nurse Aide', 'Office Assistant',
             'Bank Teller', 'Solar Installer', 'Carpenter Apprentice'],
-    line: 'stepped into adult life steady, first paycheck in hand'
+    line: 'stepped into adult life steady, first paycheck in hand',
+    lineSeeking: 'stepped into adult life steady' // engine.380 R6: no paycheck before a job
   },
   rough: {
     edu: 'hs-diploma',
@@ -1367,8 +1368,12 @@ function settleAdulthood_(ctx, cycle, rng) {
       row[iTags2] = fieldPick.field || settleSkillTag_(row[iRole]);
     }
 
+    // engine.380 R6 ("Name employer; fix wording", builder 2026-12-09): the line names the business that took
+    // them on; seeking work, it never says "first paycheck in hand".
+    var settledName = settledBiz ? employerNameById_(ctx, settledBiz) : '';
     row[iLife] = (life ? life + '\n' : '') +
-      stamp + ' — [Adulthood] ' + b.line + ' — ' + row[iRole] + settleFieldClause_(fieldPick) +
+      stamp + ' — [Adulthood] ' + ((!settledBiz && b.lineSeeking) ? b.lineSeeking : b.line) + ' — ' + row[iRole] +
+      (settledName ? ' at ' + settledName : '') + settleFieldClause_(fieldPick) +
       (settledBiz ? '' : ' — seeking work (no tracked opening)');
 
     results.settled++;

@@ -43,8 +43,7 @@ ok(gce.indexOf('var iEmployerBizCond = idx("EmployerBizId");') > 0 && gce.indexO
 // ── engine.380: the employer class and the $EMPLOYER slot ────────────────────
 ok(CONTENT_LEDGER_DSL_FIELDS.employerclass && CONTENT_LEDGER_DSL_FIELDS.employerclass.kind === 'enum', 'employerclass is a condition field');
 ok(parseContentConditions_('employerclass=salaried') === null, 'an unknown employer class fails the row');
-const fa = gce.indexOf('function employerClassOf_('), fb = gce.indexOf('function folkMemoryScopes_(');
-const ecl = eval('(function(){' + gce.slice(fa, fb) + '; return employerClassOf_; })()');
+const ecl = eval('(function(){' + R('utilities/workLines.js') + '; return employerClassOf_; })()'); // engine.380 Task 4: moved to the work-lines utility
 ok(ecl('BIZ-00015') === 'biz' && ecl('SELF_EMPLOYED') === 'self' && ecl('UNTRACKED') === 'untracked' && ecl('') === 'none' && ecl(null) === 'none', 'the class reads the ledger cell');
 const atc = (biz) => ({ employer: biz, employerclass: ecl(biz), lifestate: 'working' });
 const bizOnly = parseContentConditions_('lifestate=working; employerclass=biz');

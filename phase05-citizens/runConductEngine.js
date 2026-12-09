@@ -79,6 +79,7 @@ function runConductEngine_(ctx) {
   var iNeighborhood = idx('Neighborhood');
   var iBirthYear = idx('BirthYear');
   var iDialState = idx('DialState');
+  var iEmpW380 = idx('EmployerBizId'), iRoleW380 = idx('RoleType'); // engine.380: whose job a coworker line fits
 
   var S = ctx.summary;
   var econMood = S.economicMood || 50;
@@ -234,6 +235,12 @@ function runConductEngine_(ctx) {
     if (spike) commitL *= 0.6;
     var commitP = reach * commitL;
 
+    // engine.380 R1/R2a (utilities/workLines.js): a coworker line only where the job fits; one roll as before.
+    var cBy380 = Number(row[iBirthYear] || 0);
+    var fits380 = workLineFits_(iEmpW380 >= 0 ? row[iEmpW380] : '', iRoleW380 >= 0 ? row[iRoleW380] : 'job',
+      row[iStatus], cBy380 > 0 ? simYear - cBy380 : null);
+    var slipPoolC = workLinePool_(slipPool, fits380), pettyPoolC = workLinePool_(pettyPool, fits380);
+
     var resolveRoll = cRng();
     var committed = resolveRoll < commitP;
     var eventTag, pick;
@@ -249,7 +256,7 @@ function runConductEngine_(ctx) {
       var slipP = dialLadder_(conductCur.integrity, CONDUCT_SLIP_P_);
       if (resolveRoll < reach + (1 - reach) * slipP) {
         eventTag = "BoundaryCompromised";
-        pick = slipPool[Math.floor(cRng() * slipPool.length)];
+        pick = slipPoolC[Math.floor(cRng() * slipPoolC.length)];
       } else {
         eventTag = "BoundaryKept";
         pick = resistPool[Math.floor(cRng() * resistPool.length)];
@@ -268,7 +275,7 @@ function runConductEngine_(ctx) {
         pick = seriousPool[Math.floor(cRng() * seriousPool.length)];
       } else {
         eventTag = "Transgression-Petty";
-        pick = pettyPool[Math.floor(cRng() * pettyPool.length)];
+        pick = pettyPoolC[Math.floor(cRng() * pettyPoolC.length)];
       }
     }
 

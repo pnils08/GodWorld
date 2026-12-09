@@ -1,0 +1,8 @@
+◇ injected env (33) from ../../../../.config/godworld/.env // tip: ◈ encrypted .env [www.dotenvx.com]
+Edition_Coverage_Ratings bare PASS tailBlankA 0 [["S1",0,0,0,null],["S2",0,0,0,null],["S3",0,0,0,true]] 
+Edition_Coverage_Ratings AA   PASS tailBlankA 0 [["S1",0,0,0,null],["S2",0,0,0,null],["S3",0,0,0,true]] 
+Intake                 bare PASS tailBlankA 0 [["S1",0,0,0,null],["S2",0,0,0,null],["S3",0,0,0,true]] 
+Intake                 AA   PASS tailBlankA 0 [["S1",0,0,0,null],["S2",0,0,0,null],["S3",0,0,0,true]] 
+LifeHistory_Log        bare PASS tailBlankA 0 [["S1",0,0,0,null],["S2",0,0,0,null],["S3",0,0,0,true]] 
+LifeHistory_Log        AA   PASS tailBlankA 0 [["S1",0,0,0,null],["S2",0,0,0,null],["S3",0,0,0,true]] 
+tabs before 92 after 92, leftovers 0

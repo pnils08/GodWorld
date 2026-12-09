@@ -222,3 +222,24 @@ Not a defect: the duplicated Phase 7 call list in `runWorldCycleLocked_` and `ru
 
 - 2026-12-08 (grok) — Created. Code read only. No sheet, no deploy, no engine edit.
 - 2026-12-09 (research-build) — Read whole and checked at the line: two volumes (buildNightLife.js:298, cityEveningSystems.js:261); two streaming strings (S.eveningMedia.streaming vs sportsStreaming.js:311 S.streamingTrend); vibes set (buildNightLife.js:223-249) vs vibes read (generateCitizensEvents.js:2183-2186: lively / electric / celebratory / cozy / pub-crawl); texture triggers read S.sportsSeason (textureTriggers.js:60, :272-279) — the feed's deepest phase (applySportsSeason.js:102) — with no sportsAtmosphereEnabled check; dinner's Jack London fallback (buildEveningFood.js:73); the sighting venue any sector (buildEveningFamous.js:436-450); TV carry 3 / movies 2 (finalizeCycleState.js:452-453); phase07 reads UNDOCKED nowhere but mediaRoomIntake.js. Defect 8 (stale Math.random header) not seen: buildCityEvents.js:11 already says the fallback was removed. Builder's rulings: all four seams — **Same house, Game line names it, UNDOCKED on TV, Quiet holidays** — and: "this is the area to be able to really have fun and connect the world like TV. movies, going out have on a world". The texture-trigger leak, the two volumes and the two streams are fixes under existing rulings. → engine.387. New holiday event names and new vibe sentences still wait on his words.
+
+## Ideas put to the builder (research-build, 2026-12-09) — not ruled
+
+Drawn from each day's meaning on file (getSimHoliday.js; HOLIDAY_MEANING in beatSliceKit.js; sim-holiday-calendar plan 2026-10-07) and map hoods only. Format matches buildCityEvents.js pools (`{ name, neighborhood }`).
+
+- **Open Court Week** (the week the court system opened; low-key, citywide; a First Friday week): Downtown Courthouse Open House (Downtown) · Temescal Neighbors' Mediation Night (Temescal) · Fruitvale Know-Your-Rights Evening (Fruitvale) · Lake Merritt Jurors' Picnic (Lake Merritt)
+- **Second Dawn** (the week the city found its voice; the Tribune began carrying citizens' own words): Uptown Open Mic — The City Speaks (Uptown) · West Oakland Porch Stories Night (West Oakland) · Lake Merritt Letters Read Aloud (Lake Merritt) · Chinatown Storytelling Circle (Chinatown)
+- **Spring Equinox:** Rockridge Spring Planting Day (Rockridge) · Fruitvale Seed Swap (Fruitvale) · Lake Merritt Equal-Night Walk (Lake Merritt)
+- **Summer Solstice** (Lake Merritt on the calendar): Lake Merritt Longest-Day Picnic · Lake Merritt Sunset Paddle (both Lake Merritt) · Jack London Solstice Night Market (Jack London)
+- **Fall Equinox:** Temescal Harvest Table (Temescal) · Laurel Lantern Walk (Laurel) · Piedmont Ave Autumn Street Fair (Piedmont Ave)
+- **Back to School:** Fruitvale Back-to-School Block Party (Fruitvale) · East Oakland Backpack Giveaway (East Oakland) · KONO School Supply Drive (KONO)
+
+Mood sentences for the vibes the night sets with no line (citizen's next-cycle line, generateCitizensEvents.js:2182-2189 shape):
+- sports-fever — "the whole block was talking about the game last night"
+- game-night — "caught the end of the game with a room full of strangers last night" (a named club and bar replace this when engine.387's game line knows them)
+- art-scene — "wandered into a gallery opening last night and stayed longer than planned"
+- festive-spooky — "saw kids in costume on every corner last night"
+- community-pride — "felt proud of the neighborhood last night"
+- active — "the streets were full last night, everyone out doing something"
+- weather-muted — "the weather kept most people in last night"
+- quiet / tense — none new: the quiet-night volume line and the tense-safety lines already cover them.

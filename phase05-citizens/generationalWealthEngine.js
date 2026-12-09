@@ -130,13 +130,17 @@ function processGenerationalWealth_(ctx) {
   // Step 1.5 (engine.135 D3, S398): the tracked-employer floor — a citizen
   // working a Business_Ledger employer earns at least that employer's
   // stage-scaled minimum. Raise-only, Tier 3–4 only, sports layer exempt.
-  var floorResults = applyTrackedEmployerFloor_(ctx);
+  // engine.389 (builder 2026-12-09, "Hold until the title rulings"): the citizens World_Config payFloorHold names
+  // are not raised by either floor below until the cell reads none.
+  var floorHold = payFloorHold_(ctx);
+  var floorResults = applyTrackedEmployerFloor_(ctx, floorHold);
   results.employerFloorRaised = floorResults.raised;
 
   // Step 1.6 (engine.135 D4, S399): untracked / self-employed residents earn
   // at least what their job pays. Raise-only.
-  var hoodRefResults = applyUntrackedJobReference_(ctx);
+  var hoodRefResults = applyUntrackedJobReference_(ctx, floorHold);
   results.hoodReferenceRaised = hoodRefResults.raised;
+  results.floorHeld = (floorResults.held || 0) + (hoodRefResults.held || 0);
 
   // Step 1.7 (engine.96 Task 10, S413, builder-direct 2026-09-03): the owner's draw —
   // Key_Personnel is the ownership link. An off-heritage owner is paid by the
@@ -756,8 +760,30 @@ function setHospitalIncomeState_(lifeHistory, statusStart, hit) {
   return out.join('\n');
 }
 
-function applyTrackedEmployerFloor_(ctx) {
-  var out = { checked: 0, raised: 0 };
+/**
+ * engine.389 (builder 2026-12-09): World_Config payFloorHold — POPIDs, comma-separated, or none. A named citizen is
+ * not raised by D3 or D4 while named; nothing else about their pay changes (hires, cuts, role changes still price).
+ * Set for the 37 whose CareerStage went retired → senior on 12-08 (G-EC56): held at their pay until the job-title
+ * fields are ruled; engine.389's deploy sets it to none. Missing, blank or a non-POPID token throws (ADR-0015).
+ * Returns { POPID: true } (empty for none).
+ */
+function payFloorHold_(ctx) {
+  var raw = ctx && ctx.config ? ctx.config.payFloorHold : null;
+  if (raw == null || String(raw).trim() === '') throw new Error('engine.389: World_Config payFloorHold missing — set it to a POPID list or none');
+  var s = String(raw).trim(), hold = {};
+  if (s.toLowerCase() === 'none') return hold;
+  s.split(',').forEach(function (p) {
+    p = p.trim();
+    if (!p) return;
+    if (!/^POP-\d{5}$/.test(p)) throw new Error('engine.389: World_Config payFloorHold token "' + p + '" is not a POPID');
+    hold[p] = true;
+  });
+  if (!Object.keys(hold).length) throw new Error('engine.389: World_Config payFloorHold names no POPID — write none to hold nobody');
+  return hold;
+}
+
+function applyTrackedEmployerFloor_(ctx, hold) {
+  var out = { checked: 0, raised: 0, held: 0 };
   var header = ctx.ledger && ctx.ledger.headers, rows = ctx.ledger && ctx.ledger.rows;
   if (!header || !rows || !rows.length) return out;
   var idx = function(n) { return header.indexOf(n); };
@@ -821,6 +847,7 @@ function applyTrackedEmployerFloor_(ctx) {
       floor = Math.round(avg * factor);
     }
     var income = Number(row[iIncome]) || 0;
+    if (income < floor && hold && iPop >= 0 && hold[String(row[iPop]).trim()]) { out.held++; continue; } // engine.389
     if (income < floor) {
       row[iIncome] = floor;
       out.raised++;
@@ -1019,8 +1046,8 @@ function jobReferencePay_(roleText, skillTags, careerStage, seed, profile) {
  * once at or above the reference a row never moves again here — money moves
  * by events after this. Silent, like D3: a description catching up.
  */
-function applyUntrackedJobReference_(ctx) {
-  var out = { checked: 0, raised: 0 };
+function applyUntrackedJobReference_(ctx, hold) {
+  var out = { checked: 0, raised: 0, held: 0 };
   var header = ctx.ledger && ctx.ledger.headers, rows = ctx.ledger && ctx.ledger.rows;
   if (!header || !rows || !rows.length) return out;
   var idx = function(n) { return header.indexOf(n); };
@@ -1045,6 +1072,7 @@ function applyUntrackedJobReference_(ctx) {
     if (ref === null) continue;
     out.checked++;
     var income = Number(row[iIncome]) || 0;
+    if (income < ref && hold && iPop >= 0 && hold[String(row[iPop]).trim()]) { out.held++; continue; } // engine.389
     if (income < ref) { row[iIncome] = ref; out.raised++; }
   }
   if (out.raised > 0) ctx.ledger.dirty = true;

@@ -134,6 +134,7 @@ Callers needing no code change: all 44. One behaviour change: the lib now throws
 
 ## Changelog
 
+- 2026-12-09 (engine-sheet, S824, overnight) — infrastructure.22: the direct `values.append` ranges anchor on column A (`'Tab'!A:A`, the range infrastructure.20 proved on every tab incl. Edition_Coverage_Ratings): `applyGriefWorldConfig.js:111`, `applyApprovalCeilingConfig.js:184`, `ensureCitizenArchive.js:72`, `restoreCitizen.js:67` (`:61` already `A:A`), `ingestPublishedEntities.js:903,982,1122`, `rateEditionCoverage.js:771`. Correction to §The 10: `rateEditionCoverage.js` IS on a cron (`cron-saturday-run.js:2232`, Saturdays). Held: `draftContentRows.js:509` (`Event_Content_Ledger!A1`) — the spend guard blocks any command naming that script; editing it needs the builder's unlock. Parse-checked; `lib/sheets.test.js` 38, `lib.coverageAnchorRetirements.test.js` 40 pass; not run against a sheet (none of these runs before Saturday's cron).
 - 2026-12-08 (engine-sheet, S820) — Decision table completed: Simulation_Ledger, Household_Ledger, Family_Relationships, Economic_Parameters, Neighborhood_Map pass under both ranges (`decide-extra.json`); 17 of 17 lib-appended tabs.
 
 - 2026-12-08 (engine-sheet, S820) — agy re-review SHIP-WITH-FIXES folded (`d90d09ada`; blank-A batches proven in order); ready for Task 7 after research-build's 06:15 read.

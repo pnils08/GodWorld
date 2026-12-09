@@ -11,8 +11,9 @@
  *   Neighborhood_Demographics vs output/beats/prev/ — each hood's population (with the unemployed and the sick) and its movement
  *   Neighborhood_Map (this Cycle, read fail-soft) — rent, income, migration, pressure, where the hood is heading
  *   Simulation_Ledger snapshot MigrationIntent — the residents planning to leave, by name (pipeline.131 Cut 6)
- * She picks the hood and the people. Care, custody, tax and debt lines are the health, safety and business
- * seats' records; her sheet tool reads those tabs. A Cycle with nothing on the record sits her out.
+ *   Story_Hook_Deck (this Cycle, read fail-soft) — each paying hood's own tax-day line (pipeline.131 Cut 9)
+ * She picks the hood and the people. Care, custody and debt lines and the city's tax total are the health, safety
+ * and business seats' records; her sheet tool reads those tabs. A Cycle with nothing on the record sits her out.
  * Artifacts: output/slices/c{N}/maria-keen.md · output/cron-compare/neighborhood_slice_c{N}.json
  */
 'use strict';
@@ -23,7 +24,7 @@ const K = require('./beatSliceKit');
 const SEAT = {
   slug: 'maria-keen', name: 'Maria Keen', popid: 'POP-00013', desk: 'culture',
   kind: 'beat-neighborhood', domain: 'neighborhood', artifact: 'neighborhood', builder: 'buildNeighborhoodSlice.js',
-  version: 'HOOD-SLICE-9', nameRe: /maria\s*keen/i,
+  version: 'HOOD-SLICE-10', nameRe: /maria\s*keen/i,
   tabs: ['Community_Programs', 'Neighborhood_Demographics', 'LifeHistory_Log'],   // Neighborhood_Map read fail-soft below (an addition never stops her morning)
   approach: '',
   roomIsYours: '',
@@ -123,6 +124,19 @@ function build(cycle, { root, beats, profiles }) {
     if (gone.length) bits.push('planning to leave: ' + gone.join(', '));
     if (bits.length) facts.push({ text: String(m.Neighborhood).trim() + ' — ' + bits.join('; '), src: 'output/beats/Neighborhood_Map.jsonl @C' + cycle + (gone.length ? ' + simulation_ledger_snapshot MigrationIntent' : '') });
   }
+
+  // pipeline.131 Cut 9 (builder 2026-12-09, grok city-economy review §5: "Yes, neighborhood desk"): on tax day the engine
+  // writes one TAX_DAY line per paying hood (generationalWealthEngine.js, 'Tax day in <hood> — N owner households paid $X
+  // in property tax'); no seat read them. Each rides here as that hood's fact. The city line (blank Neighborhood) stays
+  // Carmen's and Jordan's. Story_Hook_Deck read fail-soft, outside `tabs` (an addition never stops her morning).
+  let hookDeck = beats.Story_Hook_Deck;
+  if (!Array.isArray(hookDeck)) {
+    try { hookDeck = fs.readFileSync(path.join(root, 'output', 'beats', 'Story_Hook_Deck.jsonl'), 'utf8').split(/\r?\n/).filter(Boolean)
+      .map(l => { try { return JSON.parse(l); } catch (_) { return null; } }).filter(Boolean); }
+    catch (_) { hookDeck = []; }
+  }
+  const hoodTax = K.receiptHookFacts(hookDeck.filter(r => String(r.Neighborhood || '').trim()), cycle, /^TAX_DAY$/, 'output/beats/Story_Hook_Deck.jsonl @C' + cycle);
+  for (const f of hoodTax.sort((a, b) => a.text.localeCompare(b.text))) facts.push(f);
 
   // a hood with residents planning to leave but no map row this Cycle (a missing or stale map file) still names them
   for (const lv of [...leaving.values()].filter(v => !v.printed).sort((a, b) => a.hood.localeCompare(b.hood))) {

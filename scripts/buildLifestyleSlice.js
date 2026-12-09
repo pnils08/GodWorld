@@ -101,8 +101,8 @@ function gameNightFacts(root, cycle, beats) {
     const who = new Set(und.map(r => String(r.POPID).trim().toUpperCase())).size;
     const hoods = tally(r => String(r.Neighborhood || '').trim());
     const kinds = tally(r => (String(r.EventTag).match(/ecl:kind:([^|]+)/) || [])[1] || 'watch');
-    out.push({ text: 'UNDOCKED night C' + cycle + ': ' + und.length + ' lines from ' + who + ' citizens — where: ' + hoods.slice(0, 5).map(([h, n]) => h + ' ' + n).join(', ') +
-      (hoods.length > 5 ? ' (and ' + (hoods.length - 5) + ' more neighborhoods)' : '') + '; doing: ' + kinds.map(([k, n]) => n + ' ' + k).join(', '),
+    out.push({ text: 'UNDOCKED night C' + cycle + ': ' + und.length + ' lines from ' + who + ' citizens — lines by neighborhood: ' + hoods.slice(0, 5).map(([h, n]) => h + ' ' + n).join(', ') +
+      (hoods.length > 5 ? ' (and ' + (hoods.length - 5) + ' more neighborhoods)' : '') + '; lines by kind: ' + kinds.map(([k, n]) => n + ' ' + k).join(', '),
       src: 'output/beats/LifeHistory_Log.jsonl @C' + cycle + ' Undocked-Audience' });
   }
   return out;

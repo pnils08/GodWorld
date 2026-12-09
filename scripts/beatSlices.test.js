@@ -825,7 +825,7 @@ try {
   const gt = gb.facts.map(f => f.text);
   ok('lifestyle: an Oaks game night lands, first sentence + fans', gt.includes('Game night C' + CYCLE + ' (Oaks): The Oaks beat Pin City at home, 101 - 99. Fans: excited.'));
   ok("lifestyle: an A's game night lands; a trade and another league's game do not", gt.includes("Game night C" + CYCLE + " (A's): The A's won 3-2 in ten. Fans: excited.") && !gt.some(x => /trade happened|Another league/.test(x)));
-  ok('lifestyle: the UNDOCKED night — lines, distinct citizens, where, doing', gt.includes('UNDOCKED night C' + CYCLE + ': 3 lines from 2 citizens — where: Pin Row 2, Pin Square 1; doing: 2 argue, 1 wager'));
+  ok('lifestyle: the UNDOCKED night — lines, distinct citizens, where, doing', gt.includes('UNDOCKED night C' + CYCLE + ': 3 lines from 2 citizens — lines by neighborhood: Pin Row 2, Pin Square 1; lines by kind: 2 argue, 1 wager'));
   fsx5.rmSync(r9, { recursive: true, force: true });
 }
 

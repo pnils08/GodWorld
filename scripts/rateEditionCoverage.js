@@ -768,7 +768,7 @@ if (outputRows.length === 0) {
 
     await client.spreadsheets.values.append({
       spreadsheetId: spreadsheetId,
-      range: "'Edition_Coverage_Ratings'!A:A", // infrastructure.22: anchor on column A (G-EC70 class)
+      range: 'Edition_Coverage_Ratings!A2',
       valueInputOption: 'RAW',
       resource: { values: outputRows }
     });

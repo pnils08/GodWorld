@@ -64,7 +64,7 @@ async function main() {
   const name = plan.action === 'restore' ? `${plan.row[h.indexOf('First')]} ${plan.row[h.indexOf('Last')]}`.trim() : `${sl[plan.slIndex + 1][h.indexOf('First')]} ${sl[plan.slIndex + 1][h.indexOf('Last')]}`.trim();
   const hood = plan.action === 'restore' ? plan.row[h.indexOf('Neighborhood')] : sl[plan.slIndex + 1][h.indexOf('Neighborhood')];
   if (titles.includes('LifeHistory_Log')) {
-    await api.spreadsheets.values.append({ spreadsheetId: SHEET, range: "'LifeHistory_Log'!A:A" /* infrastructure.22 */, valueInputOption: 'RAW', insertDataOption: 'INSERT_ROWS', requestBody: { values: [[new Date().toISOString(), POPID, name, 'Return', 'returned to Oakland (engine.90 restore, same POPID)', hood || '', CYCLE]] } });
+    await api.spreadsheets.values.append({ spreadsheetId: SHEET, range: 'LifeHistory_Log!A:G', valueInputOption: 'RAW', insertDataOption: 'INSERT_ROWS', requestBody: { values: [[new Date().toISOString(), POPID, name, 'Return', 'returned to Oakland (engine.90 restore, same POPID)', hood || '', CYCLE]] } });
   }
   // read back: exactly one Active row for the POPID
   const sl2 = await get('Simulation_Ledger');

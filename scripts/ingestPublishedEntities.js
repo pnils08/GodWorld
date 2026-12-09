@@ -900,7 +900,7 @@ async function appendIntakeRows(intakeRows, sheetsClient, sheetId) {
 
   await sheetsClient.spreadsheets.values.append({
     spreadsheetId: sheetId,
-    range: "'Intake'!A:A", // infrastructure.22: anchor on column A (G-EC70 class)
+    range: 'Intake!A1',
     valueInputOption: 'RAW',
     insertDataOption: 'INSERT_ROWS',
     requestBody: { values: values },
@@ -979,7 +979,7 @@ async function appendBusinesses(candidates, maxBizNum, sheetsClient, sheetId) {
 
   await sheetsClient.spreadsheets.values.append({
     spreadsheetId: sheetId,
-    range: "'Business_Ledger'!A:A", // infrastructure.22
+    range: 'Business_Ledger!A1',
     valueInputOption: 'RAW',
     insertDataOption: 'INSERT_ROWS',
     requestBody: { values: rowsToAppend },

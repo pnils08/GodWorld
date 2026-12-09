@@ -24,6 +24,7 @@ for (const t of ['saw minor shifts in workplace expectations', 'met Jacob King f
   'noticed the young energy around the workplace', 'felt the fresh-start energy at work', 'worked the campus job and studied on the clock when it was slow',
   'had every chance to take credit for someone\'s work and didn\'t', 'called in sick on a day they were not sick', 'sector shift', '', null,
   'noticed the district shifting toward its night shift', 'noticed the shift-change rhythm around work']) ok(!W.isWorkLifeLine_(t), 'not a work line (agy F5: the hood\'s rhythm, not their shift): ' + t);
+for (const t of ['worked the night shift and slept through lunch', 'picked up a night shift at the depot', 'came home off their night shift']) ok(W.isWorkLifeLine_(t), 'agy re-review 2: a personal night shift is a work line: ' + t);
 
 // ── who a work line fits ─────────────────────────────────────────────────────
 ok(W.workLineFits_('BIZ-00015', 'Nurse', 'Active', 40), 'R1: a ledger employer');
@@ -37,8 +38,10 @@ ok(!W.workLineFits_('', 'Retired Nurse', 'Retired', 70), 'a retiree with no curr
 ok(W.workLineFits_('BIZ-00002', 'Club Coach', 'Retired', 38), 'Retired but holding a job by title (engine.369 ruling 9): the job fits');
 ok(!W.workLineFits_('', 'Student', 'Active', 16), 'a minor with no employer: none (R4)');
 ok(!W.workLineFits_('BIZ-00015', 'Nurse', 'Deceased', 40), 'the dead: none');
-ok(!W.workLineFits_('', 'Retired Nurse', 'hospitalized', 70) && !W.workLineFits_('', 'Former Shortstop', 'detained', 50) && !W.workLineFits_('', 'ex-Teacher', 'recovering', 66), 'agy F3: a retiree in hospital or custody reads retired by title');
+ok(!W.workLineFits_('', 'Retired Nurse', 'hospitalized', 70) && !W.workLineFits_('', 'Former Shortstop', 'detained', 50) && !W.workLineFits_('', 'Retired Teacher', 'recovering', 66), 'agy F3: a retiree in hospital or custody reads retired by title');
 ok(W.workLineFits_('', 'Line Cook', 'Active', '') && W.workLineFits_('', 'Line Cook', 'Active', NaN), 'agy F3: a blank or bad age is unknown, not a minor');
+ok(W.workLineFits_('', 'Ex-Offender Reentry Counselor', 'Active', 35) && W.worksAtAll_('SELF_EMPLOYED', 'Ex-Offender Reentry Counselor', 'Active', 35), 'agy re-review 1: an Ex- working title is not retired');
+ok(!W.workLineFits_('', 'Former Shortstop, Oakland A\'s', 'Active', 38), 'a sports retiree (Former <title>, Status Active, no employer) draws no work line');
 ok(W.hasJobOfRecord_('BIZ-00001') && W.hasJobOfRecord_('untracked') && !W.hasJobOfRecord_('SELF_EMPLOYED') && !W.hasJobOfRecord_(''), 'R4: a job of record is a ledger or off-ledger employer');
 
 // ── the pool: shorter only where it does not fit, one roll either way ────────

@@ -3651,7 +3651,7 @@ function generateCitizensEvents_(ctx) {
 
     var row = rows[r];
     var tier = Number(row[iTier] || 0);
-    var mode = row[iClock] || "ENGINE";
+    var mode = String(row[iClock] || "").trim().toUpperCase() || "ENGINE"; // engine.380 (agy re-review 4): one reading of the cell for every gate and the clock term
     var popId = row[iPopID];
     var neighborhood = iNeighborhood >= 0 ? (row[iNeighborhood] || "") : "";
     // engine.214 8a Cut C: the parent hood (a child-area cell folds) — the citizen's spot key and the
@@ -4345,7 +4345,7 @@ function generateCitizensEvents_(ctx) {
         occupation: occupation,
         employer: (iEmployerBizCond >= 0 ? String(row[iEmployerBizCond] || "").trim() : ""),   // engine.350: blank fails an employer term
         employerclass: (iEmployerBizCond >= 0 ? employerClassOf_(row[iEmployerBizCond]) : ""),   // engine.380: biz / self / untracked / none; no column = blank, fails every term
-        clock: String(mode).trim().toLowerCase() || "engine",   // engine.380 R5: engine / game / civic / media; a blank or whitespace cell reads engine (agy F4)
+        clock: mode.toLowerCase(),   // engine.380 R5: engine / game / civic / media; a blank or whitespace cell reads engine (agy F4, :mode)
         tier: tier,
         heritage: (ctx._heritageTierByPop && ctx._heritageTierByPop[String(popId).trim().toUpperCase()]) || "none",
         // engine.68: fame joins the authoring surface (0 below the 25 bar)

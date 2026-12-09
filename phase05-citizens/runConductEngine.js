@@ -236,7 +236,8 @@ function runConductEngine_(ctx) {
     var commitP = reach * commitL;
 
     // engine.380 R1/R2a (utilities/workLines.js): a coworker line only where the job fits; R9: an expense report, a
-    // reimbursement form, office supplies, a sick day or an employer's accounts only for someone who works. One roll
+    // reimbursement form, office supplies or a sick day only for someone who works; an employer's accounts only with an
+    // employer (the work-life family). One roll
     // as before.
     var cBy380 = Number(row[iBirthYear] || 0), cAge380 = cBy380 > 0 ? simYear - cBy380 : null;
     var cEmp380 = iEmpW380 >= 0 ? row[iEmpW380] : '', cRole380 = iRoleW380 >= 0 ? row[iRoleW380] : 'job';

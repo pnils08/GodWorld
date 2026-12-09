@@ -13,7 +13,7 @@
  *   - A teen's first-job line ("first paycheck", "first shift") needs an employer of record — R4 "Only with
  *     a job" (hasJobOfRecord_).
  *   - A line that assumes a workplace without a boss or coworker (WORKPLACE_LINE_RE_: an expense report, a
- *     reimbursement form, office supplies, calling in sick, an employer's accounts, "at work") fits anyone who
+ *     reimbursement form, office supplies, calling in sick, "at work") fits anyone who
  *     works, the self-employed included — R9 "Anyone who works" (2026-12-09 afternoon, worksAtAll_).
  *
  * Filtering a pool never adds an RNG draw: the caller still takes one roll and indexes the (possibly
@@ -37,7 +37,7 @@ function employerClassOf_(employerBizId) {
 // the citizen's work shift (a time word or article before it, or shift lead); the hood's rhythm — "the district
 // shifting toward its night shift", "the shift-change rhythm around work" — and "minor shifts in workplace
 // expectations" or a place name ("Yard Shift Noodles") do not match.
-var WORK_LIFE_LINE_RE_ = /\b(?:boss(?:es)?|supervisors?|co-?workers?|colleagues?|pay ?checks?|payday|employer'?s accounts|shift lead|(?:late|early|first|double|long|morning|evening|extra|weekend|next|a|the|their|one)\s+shifts?(?!-))\b/i;
+var WORK_LIFE_LINE_RE_ = /\b(?:boss(?:es)?|supervisors?|co-?workers?|colleagues?|pay ?checks?|payday|employer'?s accounts|shift lead|(?:(?:a|the|their|one)\s+)?night\s+shifts?(?!-)(?<!its night shift)|(?:late|early|first|double|long|morning|evening|extra|weekend|next|a|the|their|one)\s+shifts?(?!-))\b/i;
 
 function isWorkLifeLine_(text) {
   return WORK_LIFE_LINE_RE_.test(String(text == null ? '' : text));
@@ -50,12 +50,13 @@ function isWorkplaceLine_(text) {
   return WORKPLACE_LINE_RE_.test(String(text == null ? '' : text));
 }
 
-// A retired life by its Status or its title — the retirement event writes "Retired <title>" and leaves a title that
-// already begins retired / former / ex- (generationalEventsEngine.js applyRetirementLife_), so a retiree in hospital
-// or custody (Status hospitalized / detained) still reads retired here (agy F3).
+// A retired life by its Status or its title — the retirement event writes "Retired <title>", a sports retirement
+// "Former <title>" with Status Active (applyGameNightMoments.js), so a retiree in hospital or custody (Status
+// hospitalized / detained) still reads retired here (agy F3). "Ex-" is not read: "Ex-Offender Reentry Counselor" is a
+// working title (agy re-review 1).
 function retiredLife_(roleType, status) {
   if (String(status == null ? '' : status).trim().toLowerCase() === 'retired') return true;
-  return /^\s*(?:retired|former|ex-)/i.test(String(roleType == null ? '' : roleType));
+  return /^\s*(?:retired|former)\b/i.test(String(roleType == null ? '' : roleType));
 }
 
 // R1 + R2a. age: whole years as a number, or anything else for unknown (unknown keeps today's draw).

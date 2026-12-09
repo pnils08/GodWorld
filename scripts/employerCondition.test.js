@@ -88,9 +88,9 @@ const atk = (clock, biz) => ({ lifestate: 'working', employerclass: ecl(biz || '
 ok(evalC(offField, atk('engine')) === true && evalC(offField, atk('civic')) === true && evalC(offField, atk('media')) === true, 'every working clock but the game draws');
 ok(evalC(offField, atk('game')) === false, 'an athlete does not draw the shift line (R5)');
 ok(evalC(offField, atk('engine', 'SELF_EMPLOYED')) === false && evalC(offField, atk('engine', '')) === true, 'self-employed out (R1), the titled blank-employer adult in (R2a)');
-const clockExpr = (gce.match(/\n\s*clock: (String\(mode\)\.trim\(\)\.toLowerCase\(\) \|\| "engine"),/) || [])[1];
-ok(!!clockExpr, 'the scope carries the clock');
-const clockOf = (mode) => eval(clockExpr);   // the scope's own expression, run (agy F6)
+const modeExpr = (gce.match(/\n\s*var mode = (String\(row\[iClock\] \|\| ""\)\.trim\(\)\.toUpperCase\(\) \|\| "ENGINE");/) || [])[1];
+ok(!!modeExpr && gce.indexOf('clock: mode.toLowerCase(),') > 0, 'one reading of ClockMode feeds the gates and the clock term');
+const clockOf = (cell) => { const row = [cell], iClock = 0; const mode = eval(modeExpr); return mode.toLowerCase(); }; // the generator's own expressions, run (agy F6)
 ok(clockOf('GAME') === 'game' && clockOf(' Engine ') === 'engine' && clockOf('   ') === 'engine' && clockOf('') === 'engine', 'lower case; a blank or whitespace ClockMode reads engine (agy F4)');
 ok(evalC(offField, Object.assign(atk('engine'), { clock: clockOf('   ') })) === true, 'a whitespace ClockMode citizen still draws a clock!=game row');
 

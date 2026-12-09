@@ -8,7 +8,8 @@
  * before. A sighting's venue is an evening place (the evening index), a moved one first in its hood.
  * Runs the real buildNightlife_ / buildEveningFood_ / buildEveningFamous_. "Today's draw" is
  * scripts/fixtures/eveningSameHouse.plain.json: the same builders' output, same rng, captured from the code before
- * same house (`--capture` rewrites it from commit 57bd029df, engine.387 Task 2; only ever from that code).
+ * same house (`--capture` rewrites it from commit 57bd029df, engine.387 Task 2; only ever from that code). The sighting
+ * baseline is scripts/fixtures/eveningSameHouse.famousPlain.json (`--capture-famous`, same commit, same rule).
  * Run: node scripts/eveningSameHouse.test.js
  */
 const fs = require('fs');
@@ -225,8 +226,18 @@ console.log('7. a sighting\'s venue is an evening place, a moved one first');
   const offVsNone = SEEDS.filter(seed => { const a = famousRun('Fruitvale', FV, seed, { eveningSameHouseSlots: 0 }), b = famousRun('Fruitvale', {}, seed, {});
     return JSON.stringify(a) !== JSON.stringify(b); });
   check('dial 0 with a moved id in the hood: sightings and rng draw count equal a night with no moved ids, seed for seed', offVsNone.length === 0, JSON.stringify(offVsNone));
-  const offVsThen = SEEDS.filter(seed => { const a = famousRun('Fruitvale', FV, seed, { eveningSameHouseSlots: 0 }), b = famousRun('Fruitvale', FV, seed, {}, f => /buildEveningFamous\.js$/.test(f) ? THEN(f) : NOW(f));
-    return JSON.stringify(a) !== JSON.stringify(b); });
+  // the baseline is scripts/fixtures/eveningSameHouse.famousPlain.json, captured from 57bd029df
+  // (`--capture-famous` rewrites it; only ever from that code), so a run needs no git history
+  const FAMOUS_PLAIN = path.join(__dirname, 'fixtures', 'eveningSameHouse.famousPlain.json');
+  if (process.argv.includes('--capture-famous')) {
+    const cap = { base: BASE, hood: 'Fruitvale', moved: ['BIZ-9'], plain: {} };
+    for (const seed of SEEDS) cap.plain[seed] = famousRun('Fruitvale', FV, seed, {}, f => /buildEveningFamous\.js$/.test(f) ? THEN(f) : NOW(f));
+    fs.writeFileSync(FAMOUS_PLAIN, JSON.stringify(cap, null, 1) + '\n');
+    console.log('captured ' + FAMOUS_PLAIN + ' from ' + BASE);
+    process.exit(0);
+  }
+  const FGOLD = JSON.parse(fs.readFileSync(FAMOUS_PLAIN, 'utf8'));
+  const offVsThen = SEEDS.filter(seed => JSON.stringify(famousRun('Fruitvale', FV, seed, { eveningSameHouseSlots: 0 })) !== JSON.stringify(FGOLD.plain[seed]));
   check('dial 0: sightings and rng draw count equal the code before same house (57bd029df), seed for seed', offVsThen.length === 0, JSON.stringify(offVsThen));
   const onFv = [].concat.apply([], SEEDS.map(seed => famous('Fruitvale', FV, seed, ON)));
   check('dial 1 on the same night: every Fruitvale venue is the moved BIZ-9, marked (the A/B is not vacuous)', onFv.length > 0 && onFv.every(s => s.venue && s.venue.bizId === 'BIZ-9' && s.venue.gameWeek === true));

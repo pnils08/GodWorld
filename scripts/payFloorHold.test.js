@@ -57,4 +57,9 @@ ok(inc(c, 0) === 999999 && d3.held === 0, 'a held row above its floor is not cou
 c = ctxWith({}); d3 = sb.applyTrackedEmployerFloor_(c); d4 = sb.applyUntrackedJobReference_(c);
 ok(d3.raised === 2 && d4.raised === 2, 'no hold argument = no hold');
 
+// The live entry point hands the hold to both floors (agy 2026-12-09 Q4: the unit asserts pass even if the wiring drops it)
+const gwe = fs.readFileSync(path.join(ENGINE_ROOT, 'phase05-citizens/generationalWealthEngine.js'), 'utf8');
+const body = gwe.slice(gwe.indexOf('function processGenerationalWealth_('), gwe.indexOf('function processGenerationalWealth_(') + 4000);
+ok(/var floorHold = payFloorHold_\(ctx\);/.test(body) && /applyTrackedEmployerFloor_\(ctx, floorHold\)/.test(body) && /applyUntrackedJobReference_\(ctx, floorHold\)/.test(body), 'processGenerationalWealth_ reads the cell and passes the hold to D3 and D4');
+
 console.log('payFloorHold.test.js: ' + n + '/' + n + ' passed');

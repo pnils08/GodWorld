@@ -469,7 +469,7 @@ console.log('engine.386 — the business tax leaves the firm on tax day');
     JSON.stringify([plain.revenue, taxed.revenue]));
   const fall = mod.bizDriftOne_(CFG, Object.assign({}, biz, { growth: -9, revenue: 100000 }), { streak: 0, win: 0 }, Object.assign({}, quiet, { taxLevy: 100000 }), 120);
   assert('the drift: a levy larger than the week\'s revenue takes what is there — revenue 0, never below, and parts.tax is what was taken', fall.revenue === 0 && fall.parts.tax > 0 && fall.parts.tax < 100000, JSON.stringify([fall.revenue, fall.parts.tax]));
-  assert('the drift: blank revenue stays blank under a levy', mod.bizDriftOne_(CFG, Object.assign({}, biz, { revenue: null }), { streak: 0, win: 0 }, Object.assign({}, quiet, { taxLevy: 0 }), 120).revenue === null);
+  assert('the drift: blank revenue stays blank under a levy', mod.bizDriftOne_(CFG, Object.assign({}, biz, { revenue: null }), { streak: 0, win: 0 }, Object.assign({}, quiet, { taxLevy: 10000 }), 120).revenue === null);
 
   // the pass: the same ledger on an ordinary Cycle and on tax day
   const S0 = () => ({ cycleId: 120, treasury: { balance: 1000000, cycle: 120, entries: 0, lastTaxCycle: 0, lastBusinessTaxCycle: 0 } });
@@ -515,6 +515,12 @@ console.log('engine.386 — the business tax leaves the firm on tax day');
   const all = pass(1);
   assert('rate dial at 1: no revenue goes below zero and the credit is still exactly the debits', all.vals.every((v, i) => off.vals[i][0] === '' || typeof off.vals[i][0] !== 'number' || v[0] >= Math.min(0, off.vals[i][0])) &&
     all.posts[0].amt === all.vals.reduce((t, v, i) => t + (off.vals[i][0] === '' ? 0 : off.vals[i][0] - v[0]), 0), JSON.stringify(all.vals));
+  // a firm whose week falls: at rate 1 its levy (all it had stored) is more than the drifted revenue — the clamp inside the full pass
+  const FALL = [BL_H, ['BIZ-00021', 'Falling', 'Retail', 'Temescal', 3, 30000, 1000000, -9, ''], ['BIZ-00022', 'Rising', 'Retail', 'Temescal', 3, 30000, 500000, 12, '']];
+  const fallOff = pass(0, FALL), fallOn = pass(1, FALL);
+  assert('rate dial at 1, a falling firm: its revenue is 0, not negative, and the city is credited what was there — less than the levy asked',
+    fallOff.vals[0][0] < 1000000 && fallOn.vals[0][0] === 0 && fallOn.vals[1][0] === fallOff.vals[1][0] - 500000 &&
+    fallOn.posts[0].amt === fallOff.vals[0][0] + 500000 && fallOn.posts[0].amt < 1500000, JSON.stringify([fallOff.vals, fallOn.vals, fallOn.posts[0].amt]));
   const odd = pass(0.0125);
   assert('the note prints the dial, not a fixed 1%', /paid 1\.25% of revenue/.test(odd.posts[0].note), odd.posts[0].note);
   // non-adjacent columns: the levy rides the revenue column intent

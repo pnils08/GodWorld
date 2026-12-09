@@ -532,7 +532,8 @@ function bizDriftOne_(cfg, biz, prevState, inputs, cycle) {
   var growth = Math.round(g1 * 100) / 100;
   var shipApplied = Math.round((growth - Math.round(g0 * 100) / 100) * 100) / 100;
   // engine.386: the tax-day levy comes off after the week's growth, on this one assignment — the
-  // closure floor, the hood tallies and the written cell all read the taxed number. 0 off tax day.
+  // closure floor and the written cell read the taxed number; the hood tally is handed the week's
+  // trade before tax (revenue + parts.tax, at the caller). 0 off tax day.
   // The levy never takes a firm below zero (a rate dial near 1 in a falling week): what is taken
   // is what parts.tax reports, so the city is credited exactly that.
   var revenue = biz.revenue === null ? null : Math.round(biz.revenue * (1 + growth / 100 / 52));
@@ -888,13 +889,10 @@ function applyBusinessDynamics_(ctx) {
       closures: tb.closures, businesses: tb.businesses
     };
   }
-  S.hoodBusinessMomentum = momentum;
-  S.businessDeclines = declines;   // runCareerEngine_ folds these into careerSignals.businessDeltas[id].lost
-  S.businessClosures = closures;   // archiveClosedBusinesses_ (Phase 11) reads these
-
   // engine.386: the credit, queued beside the debit. taxRate is above 0 only on a business tax
   // day with a treasury to receive it (businessTaxRateToday_); the row is the sum of the levies
   // in revCol, so the two cannot differ. S.businessTax carries the number to the city's tax-day line.
+  // Posted before anything below is published on S or queued: a throw here leaves the Cycle's business state untouched.
   if (taxRate > 0) {
     var taxRow = postTreasuryRevenue_(ctx, 'BUSINESS-TAX', taxTotal,
       taxFirms + ' firms paid ' + (Math.round(taxRate * 10000) / 100) + '% of revenue, taken from their Annual_Revenue', true);
@@ -904,6 +902,10 @@ function applyBusinessDynamics_(ctx) {
     out.taxFirms = taxFirms; out.taxTotal = taxTotal;
     Logger.log('applyBusinessDynamics_ engine.386 tax day: ' + taxFirms + ' firms paid $' + taxTotal + ' at rate ' + taxRate);
   }
+  S.hoodBusinessMomentum = momentum;
+  S.businessDeclines = declines;   // runCareerEngine_ folds these into careerSignals.businessDeltas[id].lost
+  S.businessClosures = closures;   // archiveClosedBusinesses_ (Phase 11) reads these
+
   var n = bl.length - 1;
   if (iGrow === iRev + 1) {
     var both = [];

@@ -330,17 +330,20 @@ function buildNightlife_(ctx) {
  * - NewYearsEve/Halloween: 4
  * - Championship: 3
  *
- * VIBES (v2.2):
+ * VIBES (engine.387: the 13 this function sets, in its order):
+ * - steady (default)
  * - celebratory (NYE)
  * - festive-spooky (Halloween)
- * - festive-pride (Pride)
- * - pub-crawl (St Patricks)
- * - fiesta (Cinco)
- * - reflective-festive (Día de Muertos)
  * - art-scene (First Friday)
  * - community-pride (Creation Day)
  * - sports-fever (Championship)
  * - game-night (Playoffs)
+ * - lively (volume >= 8)
+ * - active (volume >= 6)
+ * - quiet (volume <= 3)
+ * - weather-muted (weather impact >= 1.3)
+ * - tense (3+ world events)
+ * - cozy (cozy weather mood)
  *
  * ============================================================================
  */

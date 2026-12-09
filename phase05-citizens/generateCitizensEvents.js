@@ -2178,12 +2178,12 @@ function generateCitizensEvents_(ctx) {
         ["source:prevEvening", "evening:nightlife"], 1.0, false));
     }
 
-    // Nightlife vibe
+    // Nightlife vibe — engine.387: only vibes buildNightLife.js sets (electric / pub-crawl never are)
     var vibe = prev.nightlifeVibe || "normal";
-    if (vibe === "lively" || vibe === "electric" || vibe === "celebratory") {
+    if (vibe === "lively" || vibe === "celebratory") {
       pool.push(makeEntry("someone mentioned last night felt electric downtown",
         ["source:prevEvening", "evening:vibe"], 1.05, false));
-    } else if (vibe === "cozy" || vibe === "pub-crawl") {
+    } else if (vibe === "cozy") {
       pool.push(makeEntry("heard folks kept things low-key last night",
         ["source:prevEvening", "evening:vibe"], 1.0, false));
     }

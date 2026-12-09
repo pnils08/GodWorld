@@ -13,7 +13,7 @@
  *
  * v2.2 Enhancements:
  * - Full GodWorld Calendar integration (30+ holidays)
- * - Holiday-specific TV, movie, and streaming pools
+ * - Holiday-specific TV and movie pools (engine.387: streaming is S.streamingTrend)
  * - First Friday arts programming
  * - Creation Day community programming
  * - Sports season broadcast enhancements
@@ -89,12 +89,8 @@ function buildEveningMedia_(ctx) {
   var moviesComedy = ["Weekend Warriors", "Office Chaos", "Family Reunion"];
   var moviesUplifting = ["Rising Star", "Second Chance", "New Beginnings"];
 
-  // Streaming Pools
-  var streamingBase = ["documentary spike", "crime-drama rotation", "sitcom rebound"];
-  var streamingCalm = ["slow-burn drama", "nature series", "comfort comedy"];
-  var streamingChaos = ["breaking-news loop", "political commentary surge"];
-  var streamingCozy = ["comfort rewatch", "classic films", "feel-good series"];
-  var streamingBudget = ["free-tier binge", "ad-supported marathon"];
+  // engine.387: no streaming pool here — the night's stream is S.streamingTrend (sportsStreaming.js),
+  // the Riley_Digest column of record and the value citizens repeat.
 
   // ═══════════════════════════════════════════════════════════════════════════
   // HOLIDAY MEDIA POOLS (v2.2)
@@ -103,48 +99,39 @@ function buildEveningMedia_(ctx) {
   var holidayMedia = {
     "Thanksgiving": {
       tv: ["Thanksgiving Parade", "Family Feast Special", "Turkey Day Football", "Gratitude Hour"],
-      movies: ["Home for the Holidays", "Thankful Hearts", "Harvest Moon", "Family Table"],
-      streaming: "family marathon"
+      movies: ["Home for the Holidays", "Thankful Hearts", "Harvest Moon", "Family Table"]
     },
     "Holiday": {
       tv: ["Holiday Specials", "Winter Wonderland", "Classic Christmas", "Season's Greetings"],
-      movies: ["Snowfall Dreams", "Holiday Magic", "Winter's Gift", "Miracle Season"],
-      streaming: "holiday classics marathon"
+      movies: ["Snowfall Dreams", "Holiday Magic", "Winter's Gift", "Miracle Season"]
     },
     "NewYear": {
       tv: ["New Year's Day Parade", "Fresh Start Special", "Year in Review"],
-      movies: ["New Beginnings", "Fresh Chapter", "Resolution Road"],
-      streaming: "feel-good new starts"
+      movies: ["New Beginnings", "Fresh Chapter", "Resolution Road"]
     },
     "NewYearsEve": {
       tv: ["Countdown Live", "New Year's Eve Special", "Bay Area Ball Drop", "Midnight Celebration"],
-      movies: ["When the Ball Drops", "Last Night", "Midnight Kiss"],
-      streaming: "party playlist"
+      movies: ["When the Ball Drops", "Last Night", "Midnight Kiss"]
     },
     "Halloween": {
       tv: ["Halloween Horror Night", "Spooky Special", "Monster Marathon"],
-      movies: ["Shadow House", "Autumn Dark", "Trick or Terror"],
-      streaming: "horror movie marathon"
+      movies: ["Shadow House", "Autumn Dark", "Trick or Terror"]
     },
     "Valentine": {
       tv: ["Love Stories", "Romance Hour", "Valentine Special"],
-      movies: ["Heart's Desire", "Love in Oakland", "Perfect Match"],
-      streaming: "romantic comedies"
+      movies: ["Heart's Desire", "Love in Oakland", "Perfect Match"]
     },
     "Easter": {
       tv: ["Easter Special", "Spring Celebration", "Family Sunday"],
-      movies: ["Spring Awakening", "Renewal", "Family Traditions"],
-      streaming: "family films"
+      movies: ["Spring Awakening", "Renewal", "Family Traditions"]
     },
     "MothersDay": {
       tv: ["Mother's Day Special", "Mom Appreciation Hour"],
-      movies: ["A Mother's Love", "Sunday Brunch", "Mom Knows Best"],
-      streaming: "family favorites"
+      movies: ["A Mother's Love", "Sunday Brunch", "Mom Knows Best"]
     },
     "FathersDay": {
       tv: ["Father's Day Special", "Dad Appreciation Hour"],
-      movies: ["Dad's Way", "Father Figure", "Like Father"],
-      streaming: "action classics"
+      movies: ["Dad's Way", "Father Figure", "Like Father"]
     }
   };
 
@@ -153,14 +140,12 @@ function buildEveningMedia_(ctx) {
   // ═══════════════════════════════════════════════════════════════════════════
   var firstFridayTV = ["Art Walk Live", "Gallery Hour", "Oakland Arts Tonight", "First Friday Special"];
   var firstFridayMovies = ["Art of the City", "Canvas Dreams", "Gallery Night", "Creative Pulse"];
-  var firstFridayStreaming = "arts documentaries";
 
   // ═══════════════════════════════════════════════════════════════════════════
   // CREATION DAY MEDIA POOLS (v2.2)
   // ═══════════════════════════════════════════════════════════════════════════
   var creationDayTV = ["Oakland Origins", "City Founders Special", "Community Roots", "Our Oakland"];
   var creationDayMovies = ["City Born", "Foundation Stone", "Oakland Story"];
-  var creationDayStreaming = "local history documentaries";
 
   // ═══════════════════════════════════════════════════════════════════════════
   // BUILD MEDIA SELECTIONS
@@ -168,7 +153,6 @@ function buildEveningMedia_(ctx) {
 
   var tv = [];
   var movies = [];
-  var streaming = "";
   var specialProgramming = "";
 
   // ───────────────────────────────────────────────────────────────────────────
@@ -178,7 +162,6 @@ function buildEveningMedia_(ctx) {
     var hm = holidayMedia[holiday];
     tv.push(pickRandom(hm.tv));
     movies.push(pickRandom(hm.movies));
-    streaming = streaming || hm.streaming;
     specialProgramming = (S.holidayLabel || holiday) + " programming";
 
     // Major holidays get extra slots
@@ -194,7 +177,6 @@ function buildEveningMedia_(ctx) {
   if (isFirstFriday) {
     tv.push(pickRandom(firstFridayTV));
     movies.push(pickRandom(firstFridayMovies));
-    streaming = streaming || firstFridayStreaming;
     specialProgramming = specialProgramming ? specialProgramming + ", First Friday" : "First Friday arts";
   }
 
@@ -204,7 +186,6 @@ function buildEveningMedia_(ctx) {
   if (isCreationDay) {
     tv.push(pickRandom(creationDayTV));
     movies.push(pickRandom(creationDayMovies));
-    streaming = streaming || creationDayStreaming;
     specialProgramming = specialProgramming ? specialProgramming + ", Creation Day" : "Creation Day community";
   }
 
@@ -214,7 +195,6 @@ function buildEveningMedia_(ctx) {
   if (culturalActivity >= 1.4) {
     tv.push("Cultural Spotlight");
     movies.push("Art House Pick");
-    streaming = streaming || "indie film showcase";
   }
 
   // ───────────────────────────────────────────────────────────────────────────
@@ -242,7 +222,6 @@ function buildEveningMedia_(ctx) {
   // ───────────────────────────────────────────────────────────────────────────
   if (weatherMood.primaryMood === 'cozy') {
     tv.push(pickRandom(tvCozy));
-    streaming = streaming || pickRandom(streamingCozy);
   }
 
   if (weatherMood.perfectWeather) {
@@ -254,7 +233,6 @@ function buildEveningMedia_(ctx) {
   // ───────────────────────────────────────────────────────────────────────────
   if (chaos.length >= 3) {
     tv.push(pickRandom(tvChaos));
-    streaming = streaming || pickRandom(streamingChaos);
   }
 
   // ───────────────────────────────────────────────────────────────────────────
@@ -277,7 +255,6 @@ function buildEveningMedia_(ctx) {
     movies.push(pickRandom(moviesComedy));
   }
   if (econMood <= 35) {
-    streaming = streaming || pickRandom(streamingBudget);
     tv.push("Budget Living Tips");
   }
 
@@ -287,7 +264,6 @@ function buildEveningMedia_(ctx) {
   if (holiday === "none") {
     if (season === "Winter") {
       movies.push("Snowlight");
-      streaming = streaming || "comfort comedy";
       tv.push(pickRandom(tvCozy));
     }
     if (season === "Summer") {
@@ -405,7 +381,6 @@ function buildEveningMedia_(ctx) {
 
   if (tv.length === 0) tv.push(pickRandom(tvBase));
   if (movies.length === 0) movies.push(pickRandom(moviesBase));
-  if (!streaming) streaming = pickRandom(streamingBase);
 
   // v2.3: ES5 deduplication (instead of Set)
   var seenTV = {};
@@ -435,7 +410,7 @@ function buildEveningMedia_(ctx) {
   S.eveningMedia = {
     tv: tv,
     movies: movies,
-    streaming: streaming,
+    streaming: S.streamingTrend || '(none)',   // engine.387: one stream — sportsStreaming.js's, same '(none)' it writes
     sportsBroadcast: sportsShow,
     mediaInfluence: econMood <= 35 ? 'budget' : econMood >= 65 ? 'premium' : 'standard',
     // v2.2: Calendar context
@@ -460,17 +435,15 @@ function buildEveningMedia_(ctx) {
  *
  * HOLIDAY PROGRAMMING (v2.2):
  *
- * 21 holidays with custom TV, movie, and streaming pools:
+ * 21 holidays with custom TV and movie pools (engine.387: streaming is S.streamingTrend, sportsStreaming.js):
  *
  * FIRST FRIDAY:
  * - TV: Art Walk Live, Gallery Hour, Oakland Arts Tonight
  * - Movies: Art of the City, Canvas Dreams, Gallery Night
- * - Streaming: arts documentaries
  *
  * CREATION DAY:
  * - TV: Oakland Origins, City Founders Special, Community Roots
  * - Movies: City Born, Foundation Stone, Oakland Story
- * - Streaming: local history documentaries
  *
  * SPORTS SEASON:
  * - Championship: Championship Coverage, Finals Live, Title Talk
@@ -481,7 +454,6 @@ function buildEveningMedia_(ctx) {
  * CULTURAL ACTIVITY (≥1.4):
  * - TV: Cultural Spotlight
  * - Movies: Art House Pick
- * - Streaming: indie film showcase
  *
  * COMMUNITY ENGAGEMENT (≥1.4):
  * - TV: Community Stories
@@ -491,7 +463,7 @@ function buildEveningMedia_(ctx) {
  * {
  *   tv: Array<string>,
  *   movies: Array<string>,
- *   streaming: string,
+ *   streaming: string,   // S.streamingTrend (engine.387)
  *   sportsBroadcast: string,
  *   mediaInfluence: "budget" | "standard" | "premium",
  *   specialProgramming: string,

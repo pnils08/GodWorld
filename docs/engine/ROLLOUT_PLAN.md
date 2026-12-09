@@ -92,7 +92,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | pipeline.127 | Nia covers UNDOCKED whole: Acceptance 1 + 2 met (Mon 12-07 piece read 12-08). Open: Task 4, the volume call — builder's | in-progress | engine-sheet | [[../plans/2026-12-04-nia-covers-undocked-whole]] |
 | engine.369 | Retirement, a whole life: Cuts 1–3 LIVE @242; read C120 2026-12-13 (plan §Tasks). Next: build Task 3 (ruled + detailed 12-09) | in-progress | engine-sheet | [[../plans/2026-12-08-retirement-is-a-whole-life-change]] |
 | pipeline.131 | Reporters get what the sheets hold: Cuts 1-5 live. Read Cut 5 Wed 2026-12-09 06:15 + 18:15; then Cuts 6, 7, 8 land one per live day | in-progress | research-build | [[../plans/2026-12-06-reporters-get-what-the-sheets-hold]] |
-| engine.386 | Business tax leaves the firm on tax day (builder 12-09): the levy comes off its revenue; the owner's draw follows next Cycle. PROD before C120 Sun 12-13 | in-progress | research-build | [[../plans/2026-12-09-business-tax-leaves-the-firm]] |
+| engine.386 | Business tax leaves the firm on tax day: LIVE stage 109 @244. Reader cut on main before Mon 12-14 06:15. Read C120 Sun 2026-12-13, owners' draws C121 | in-progress | research-build | [[../plans/2026-12-09-business-tax-leaves-the-firm]] |
 
 ## 4. Queue — ruled, not started (ready)
 

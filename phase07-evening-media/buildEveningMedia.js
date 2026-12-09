@@ -405,6 +405,16 @@ function buildEveningMedia_(ctx) {
   }
   movies = uniqueMovies;
 
+  // engine.387 (builder 2026-12-09: "UNDOCKED on TV"): in a Cycle the show airs (an Undocked_Feed row at TargetCycle,
+  // loadUndockedFeed_; a blank Holder still airs it), UNDOCKED leads the slate, inside the three titles the snapshot
+  // carries (finalizeCycleState.js). It pushes the former third title out of the carry; team titles and the player
+  // interview, pushed last above, are the ones a busy night loses. World_Config eveningUndockedOnTv (1 on, 0 off).
+  if (S.undockedFeedEntries && S.undockedFeedEntries.length && eveningUndockedOnTv_(ctx) === 1) {
+    var undockedAt = tv.indexOf('UNDOCKED');
+    if (undockedAt >= 0) tv.splice(undockedAt, 1);
+    tv.unshift('UNDOCKED');
+  }
+
   // ═══════════════════════════════════════════════════════════════════════════
   // OUTPUT
   // ═══════════════════════════════════════════════════════════════════════════
@@ -427,6 +437,19 @@ function buildEveningMedia_(ctx) {
   };
 
   ctx.summary = S;
+}
+
+
+/**
+ * engine.387: World_Config eveningUndockedOnTv (0 or 1), seeded at 1 by ensureEngine387Config_. Read only in a Cycle
+ * the show airs; absent or not 0 / 1 stops by name (ADR-0015 §4), never a default.
+ */
+function eveningUndockedOnTv_(ctx) {
+  var raw = ctx && ctx.config ? ctx.config.eveningUndockedOnTv : undefined;
+  if (raw !== 0 && raw !== 1 && raw !== '0' && raw !== '1') {
+    throw new Error('engine.387: World_Config eveningUndockedOnTv missing or not 0/1 — ensureEngine387Config_ did not run (ADR-0015)');
+  }
+  return Number(raw);
 }
 
 

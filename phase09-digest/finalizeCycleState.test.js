@@ -269,12 +269,13 @@ function initRipple(overrides) {
     JSON.stringify(s5.cityEvents[2].tags) === JSON.stringify(['a', 'b']));
   // engine.387 review fold (grok §7): the 9KB assert above is the cycle-state blob; this is the evening blob
   // (PREV_EVENING_JSON, saveCarryForwardBlob_'s 9 KB prop). Every carried list at its cap, 40-character names, every
-  // place marked gameWeek, both clubs played: the live C119 blob was 3,634 characters.
+  // place marked gameWeek, both clubs played, and eveningSports free text at 2,000 characters (the one uncapped
+  // string: 1,505 of the live C119 blob's 3,332).
   var long = function(k) { return (k + ' ' + 'x'.repeat(40)).slice(0, 40); };
   var places = function(k, n) { var o = []; for (var i = 0; i < n; i++) o.push({ name: long(k + i), neighborhood: 'West Oakland', bizId: 'BIZ-0000' + i, gameWeek: true }); return o; };
   var full = {}; full[A] = { g: 3, gamePhase: 'championship', gameDepth: 6 }; full.Oaks = { g: 3, gamePhase: 'championship', gameDepth: 6 };
   var s6 = snap({ sportsWeek: full, nightlife: { vibe: 'sports-fever', spotDetails: places('spot', 5) }, nightlifeVolume: 10, eveningSafety: 'festive-crowded',
-    eveningFood: { trend: long('trend'), restaurantDetails: places('rest', 5), fastDetails: places('fast', 3) }, streamingTrend: long('stream'), eveningSports: long('sports'),
+    eveningFood: { trend: long('trend'), restaurantDetails: places('rest', 5), fastDetails: places('fast', 3) }, streamingTrend: long('stream'), eveningSports: 'x'.repeat(2000),
     eveningMedia: { tv: ['UNDOCKED', long('tv1'), long('tv2'), long('tv3')], movies: [long('m1'), long('m2'), long('m3')], sportsBroadcast: long('cast') },
     famousSightings: [0, 1, 2, 3].map(function(i) { return { name: long('star' + i), neighborhood: 'West Oakland', venue: { name: long('venue' + i), bizId: 'BIZ-0001' + i, gameWeek: true } }; }),
     cityEventDetails: [0, 1, 2, 3].map(function(i) { return { name: long('event' + i), neighborhood: 'West Oakland', tags: ['source:holiday', 'pool:SummerSolstice', 'holiday:SummerSolstice', 'firstFriday'] }; }),

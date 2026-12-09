@@ -41,7 +41,8 @@ ok(!W.workLineFits_('BIZ-00015', 'Nurse', 'Deceased', 40), 'the dead: none');
 ok(!W.workLineFits_('', 'Retired Nurse', 'hospitalized', 70) && !W.workLineFits_('', 'Former Shortstop', 'detained', 50) && !W.workLineFits_('', 'Retired Teacher', 'recovering', 66), 'agy F3: a retiree in hospital or custody reads retired by title');
 ok(W.workLineFits_('', 'Line Cook', 'Active', '') && W.workLineFits_('', 'Line Cook', 'Active', NaN), 'agy F3: a blank or bad age is unknown, not a minor');
 ok(W.workLineFits_('', 'Ex-Offender Reentry Counselor', 'Active', 35) && W.worksAtAll_('SELF_EMPLOYED', 'Ex-Offender Reentry Counselor', 'Active', 35), 'agy re-review 1: an Ex- working title is not retired');
-ok(!W.workLineFits_('', 'Former Shortstop, Oakland A\'s', 'Active', 38), 'a sports retiree (Former <title>, Status Active, no employer) draws no work line');
+ok(W.workLineFits_('', 'Former MUBA player, Hall of Famer', 'Active', 52) && W.worksAtAll_('SELF_EMPLOYED', 'Retired', 'Active', 52), 'R11: Status Active is trusted over a Former / Retired title (the three Hall of Famers stay in the 73; Kim Peru keeps her workplace)');
+ok(!W.workLineFits_('', 'Former MUBA player, Hall of Famer', 'hospitalized', 52), 'R11: the title is read only while Status is a hospital or custody state');
 ok(W.hasJobOfRecord_('BIZ-00001') && W.hasJobOfRecord_('untracked') && !W.hasJobOfRecord_('SELF_EMPLOYED') && !W.hasJobOfRecord_(''), 'R4: a job of record is a ledger or off-ledger employer');
 
 // ── the pool: shorter only where it does not fit, one roll either way ────────

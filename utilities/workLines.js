@@ -50,12 +50,15 @@ function isWorkplaceLine_(text) {
   return WORKPLACE_LINE_RE_.test(String(text == null ? '' : text));
 }
 
-// A retired life by its Status or its title — the retirement event writes "Retired <title>", a sports retirement
-// "Former <title>" with Status Active (applyGameNightMoments.js), so a retiree in hospital or custody (Status
-// hospitalized / detained) still reads retired here (agy F3). "Ex-" is not read: "Ex-Offender Reentry Counselor" is a
-// working title (agy re-review 1).
+// A retired life: Status Retired; or, while Status is a hospital or custody state (hospitalized / detained / ...),
+// the title the retirement event wrote ("Retired <title>" / "Former <title>") — agy F3. Status Active or blank is
+// trusted over the title (R11, builder 2026-12-09: "Yes, keep them as is" — the three "Former MUBA player, Hall of
+// Famer" rows stay in the 73, Kim Peru keeps her workplace), as deriveLifeState_ does (citizenContextBuilder.js).
+// "Ex-" is not read: "Ex-Offender Reentry Counselor" is a working title (agy re-review 1).
 function retiredLife_(roleType, status) {
-  if (String(status == null ? '' : status).trim().toLowerCase() === 'retired') return true;
+  var st = String(status == null ? '' : status).trim().toLowerCase();
+  if (st === 'retired') return true;
+  if (st === '' || st === 'active') return false;
   return /^\s*(?:retired|former)\b/i.test(String(roleType == null ? '' : roleType));
 }
 

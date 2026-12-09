@@ -243,3 +243,17 @@ Mood sentences for the vibes the night sets with no line (citizen's next-cycle l
 - active — "the streets were full last night, everyone out doing something"
 - weather-muted — "the weather kept most people in last night"
 - quiet / tense — none new: the quiet-night volume line and the tense-safety lines already cover them.
+
+## The nightlife beat must read what engine.387 adds (builder 2026-12-09: "naturally we will have to look at the nightlife media beat and make sure its getting anything we added")
+
+Sharon Okafor's lifestyle record (`scripts/buildLifestyleSlice.js`, as on branch p131-cut6) reads: the world summary's Evening Texture and What Moved rows, the Cycle's Oaks / A's game results and the UNDOCKED night tally, the carry-forward evening snapshot, and citizens' `source:prevEvening` lines ranked by `EVENING_RANK` (:39) under a 30-person cap (:40). Checked 2026-12-09 against each engine.387 output:
+
+| engine.387 output | Reaches her today? | Gap |
+|---|---|---|
+| "spent last night at {spot}" on the bar the game filled (same house) | yes — `evening:nightlife` / `nightOut` lines, ranked first | nothing marks the spot as one the game week moved (`S.sportsWeekBars` goes to the business desk's SPORTS_WEEK seed only) |
+| Game-night line naming the club and bar | facts only — the summary's game-night-texture row | the citizens' game-night lines are tagged `source:sports\|gameNight` (generateCitizensEvents.js:2716), not `source:prevEvening`, so her people list never carries them |
+| UNDOCKED episode as a TV slot | yes — "stayed in and watched {title}" is `evening:watched`, ranked | none, once the title is in the three carried |
+| Quiet-holiday city events | yes — summary city events + `cityEvent` / `cityEventAttend` lines | none |
+| New mood lines | **no in practice** — tagged `evening:vibe` (generateCitizensEvents.js:2184-2188); `vibe` is not in `EVENING_RANK`, so the lines sort last and fall past the 30-person cap on a busy night | add `vibe` to the rank |
+
+Also on the night's other readers: Mason Ortega (dinner rooms), Kai Marston (art-scene events), Celeste Tran (what the city watched) — the plan at pickup checks each the same way.

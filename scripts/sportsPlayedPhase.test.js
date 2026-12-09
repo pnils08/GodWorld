@@ -312,5 +312,61 @@ console.log('13. pre-flight: a game-result row whose club has no WeekRecord mark
     /this game counts as no game: game night, the night's sports prose and the ECL stay silent/.test(read('scripts/preflightInputCheck.js')));
 }
 
+console.log('14. the Maker override runs the Task 4 and Task 6 code (engine.387 review fold, agy F3)');
+{
+  // The override is built by the real applySportsSeason_ (S.sportsWeek {}). Each site below runs its engine.387 code:
+  // same house (eveningMovedIds_ / eveningSameHouseDraw_ / the sighting's moved-first gate), UNDOCKED on the slate,
+  // a quiet holiday on a First Friday. Game night under the override: gameNightFans.test.js item 25.
+  const golden = JSON.parse(fs.readFileSync(GOLDEN, 'utf8'));
+  const S = season([row(A, 'regular-season', 'game-result', 'H:W')], { sportsState_Oakland: 'playoffs' });
+  check('fixture: the override declares playoffs, S.sportsWeek {}', S.sportsAtmosphereEnabled === true && S.sportsSeason === 'playoffs' && show(S.sportsWeek) === '{}');
+  // Task 4: the moved ids under the override are none (no club played, so no bar moved and no lift); with no dial
+  // key on ctx.config, any read of eveningSameHouseSlots would throw
+  {
+    const sb = box(['phase07-evening-media/buildEveningFood.js', 'phase07-evening-media/buildNightLife.js', 'utilities/utilityFunctions.js', 'phase07-evening-media/buildEveningFamous.js'],
+      { decayCulturalFame_: () => {}, registerCulturalEntity_: () => {}, culturalStatusByPop_: () => ({}), hoodNamesWithScene_: () => HOODS.slice(), recordRipple_: () => true });
+    check('eveningMovedIds_ is null on the override week', sb.eveningMovedIds_(world(S)) === null);
+    const CL = [['Name', 'RoleType', 'FameCategory', 'Status', 'UniverseLinks', 'Neighborhood']];
+    for (let i = 0; i < 6; i++) CL.push(['Star ' + i, 'Actor', 'actor', 'Active', '', HOODS[i % HOODS.length]]);
+    let i = 0;
+    const ctx = { rng: () => ((++i * 0.37) % 1), config: {}, ledger: { headers: ['POPID', 'Neighborhood', 'Status'], rows: [] },
+      ss: { getSheetByName: n => n === 'Business_Ledger' ? { getLastRow: () => BL.length, getDataRange: () => ({ getValues: () => BL }) }
+        : n === 'Cultural_Ledger' ? { getLastRow: () => CL.length, getDataRange: () => ({ getValues: () => CL }) } : null }, summary: world(S) };
+    let err = '';
+    try { sb.buildNightlife_(ctx); sb.buildEveningFood_(ctx); sb.buildEveningFamous_(ctx); } catch (e) { err = e.message; }
+    const marked = [].concat(ctx.summary.nightlife ? ctx.summary.nightlife.spotDetails || [] : [], ctx.summary.eveningFood ? ctx.summary.eveningFood.restaurantDetails || [] : [],
+      (ctx.summary.famousSightings || []).map(f => f.venue || {})).filter(p => p && p.gameWeek);
+    check('night, food and sightings run with no dial key and mark no place gameWeek', !err && (ctx.summary.famousSightings || []).length > 0 && marked.length === 0, err || show(marked));
+    check('nightlife and food equal the override golden (the code before engine.387 Task 2)',
+      show(ctx.summary.nightlife) === show(golden.playoffs.nightlife) && show(ctx.summary.eveningFood) === show(golden.playoffs.food));
+  }
+  // Task 6: UNDOCKED airs in an override week; at dial 0 the slate is the golden's, at dial 1 UNDOCKED leads it
+  {
+    const aired = [{ popId: 'POP-P1', holder: 'Ada Pilot', targetCycle: CYCLE }];
+    const run = cfg => { const sb = box(['utilities/utilityFunctions.js', 'phase07-evening-media/buildEveningMedia.js']);
+      const ctx = { rng: () => 0.5, config: cfg, summary: world(S, { streamingTrend: 'documentary run', undockedFeedEntries: aired }) };
+      sb.buildEveningMedia_(ctx); return copy(ctx.summary.eveningMedia); };
+    const off = run({ eveningUndockedOnTv: 0 }), on = run({ eveningUndockedOnTv: 1 });
+    check('dial 0: the whole evening media equals the override golden', show(off) === show(golden.playoffs.media), show(off.tv));
+    check('dial 1: UNDOCKED leads the slate, the golden\'s titles follow, the rest unchanged',
+      on.tv[0] === 'UNDOCKED' && show(on.tv.slice(1)) === show(golden.playoffs.media.tv) &&
+      show(Object.assign({}, on, { tv: null })) === show(Object.assign({}, golden.playoffs.media, { tv: null })), show(on.tv));
+  }
+  // Task 6: a quiet holiday on a First Friday in an override week — its own list first, no season / clear / perfect
+  {
+    const quiet = { holiday: 'SummerSolstice', holidayPriority: 'minor', isFirstFriday: true, cycleOfYear: 26, weatherMood: { perfectWeather: true } };
+    const bad = [];
+    for (const r of [0, 0.5, 0.999]) {
+      const sb = box(['phase01-config/canonNeighborhoodLoader.js', 'phase04-events/buildCityEvents.js'], { recordRipple_: () => true });
+      const ctx = { rng: () => r, config: {}, ss: { getSheetByName: () => null }, summary: world(S, quiet) };
+      sb.buildCityEvents_(ctx);
+      const ev = ctx.summary.cityEventDetails || [];
+      const tags = [].concat(...ev.map(e => e.tags || []));
+      if (!ev.length || !(ev[0].tags || []).includes('pool:SummerSolstice') || tags.some(t => t === 'source:season' || t === 'weather:clear' || t === 'mood:perfect')) bad.push([r, ev.map(e => e.name)]);
+    }
+    check('the first city event is the Summer Solstice\'s own; no season, clear or perfect event (rng 0, 0.5, 0.999)', bad.length === 0, show(bad));
+  }
+}
+
 console.log('\n' + passed + '/' + (passed + failed) + ' passed');
 process.exit(failed ? 1 : 0);

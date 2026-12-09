@@ -253,6 +253,26 @@ if (process.argv.includes('--capture-one-club')) {
   const gnRows = queued.filter(r => r[4] === 'game-night-texture');
   check9('24 through the real recordRipple_: a week both clubs played queues two game-night-texture rows, one per club',
     gnRows.length === 2 && gnRows.some(r => /watched the A's —/.test(r[3])) && gnRows.some(r => /watched the Oaks —/.test(r[3])), JSON.stringify(gnRows.map(r => r[3])));
+
+  // engine.387 review fold (agy F3): the Maker override (World_Config sportsState_Oakland). The week is built by the real
+  // applySportsSeason_ from a feed where both clubs played and marked their games; the override leaves S.sportsWeek {},
+  // so the Task 5 code runs and finds no club that played: no game-night line, no game-night ripple, no $GAMEBAR line,
+  // with the moved bars, their names and the bar row all present.
+  const seasonOf = new Function(read('utilities/sportsWeekRecord.js') + read('phase02-world-state/applySportsSeason.js') + '\nreturn applySportsSeason_;')();
+  const FH = ['Cycle', 'SeasonType', 'EventType', 'TeamsUsed', 'NamesUsed', 'StoryAngle', 'WeekRecord', 'Streak'];
+  const fgrid = [FH, [120, 'playoffs', 'game-result', "A's", '', "A's game", 'H:L', 'L2'], [120, 'playoffs', 'game-result', 'Oaks', '', 'Oaks game', 'A:W', 'W2']];
+  const sctx = { config: { sportsState_Oakland: 'playoffs' }, summary: { cycleId: 120 },
+    ss: { getSheetByName: n => n === 'Oakland_Sports_Feed' ? { getDataRange: () => ({ getValues: () => fgrid }) } : null } };
+  seasonOf(sctx);
+  const ovS = sctx.summary;
+  const ovFeed = ovS.sportsFeedEntries && ovS.sportsFeedEntries.length ? ovS.sportsFeedEntries : bothFeed;
+  const ov = clubNight(generateCitizensEvents_, SEEDS.slice(0, 10), ovFeed, ovS.sportsWeek,
+    { ecl: ECL, hoods: HOODS, summary: barSummary({ sportsAtmosphereEnabled: ovS.sportsAtmosphereEnabled, sportsSeason: ovS.sportsSeason }) });
+  check9('25 the Maker override (fixture sanity): applySportsSeason_ declares playoffs and leaves S.sportsWeek {}',
+    ovS.sportsAtmosphereEnabled === true && ovS.sportsSeason === 'playoffs' && JSON.stringify(ovS.sportsWeek) === '{}', JSON.stringify([ovS.sportsAtmosphereEnabled, ovS.sportsSeason, ovS.sportsWeek]));
+  check9('25 under the override no game-night line, no game-night ripple and no $GAMEBAR line, though the feed marked both clubs\' games',
+    ov.night.length === 0 && ov.ripples.length === 0 && !ov.lines.some(l => /from a stool at/.test(l.text)) && ov.lines.length > 0,
+    JSON.stringify({ night: ov.night.length, ripples: ov.ripples.length, lines: ov.lines.length }));
 }
 function check9(label, cond, detail) { assert(label, cond, detail); }
 

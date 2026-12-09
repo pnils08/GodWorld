@@ -153,6 +153,15 @@ console.log('5. the dial is read only on a night with moved candidates, and stop
   const two = night(0.37, Object.assign(BARS(['BIZ-6', 'BIZ-8', 'BIZ-13']), { isFirstFriday: true }), { eveningSameHouseSlots: 2 });
   check('slots 2 on a three-spot night: two of the three are moved ids', two.spots.filter(p => p.gameWeek).length >= 2 && two.spots.length === 3, JSON.stringify(ids(two.spots)));
   check('the slots dial reads a sheet string too ("1")', night(0.37, BARS(['BIZ-6']), { eveningSameHouseSlots: '1' }).spots.some(p => p.bizId === 'BIZ-6'));
+  // engine.387 review fold (agy F4): a whitespace-only cell is a blank cell, not 0. loadConfig_ keeps '   ' as the
+  // string (parseFloat is NaN) and inspectEngine94Config_ passes it as 0 (Number('   ') === 0), so the reader is the
+  // only place it can stop by name.
+  for (const bad of ['   ', '\t', ' 1x ', 'abc']) {
+    let wm = '';
+    try { night(0.37, BARS(['BIZ-6']), { eveningSameHouseSlots: bad }); } catch (e) { wm = e.message; }
+    check('a cell of ' + JSON.stringify(bad) + ' throws by name, never reads as 0', /eveningSameHouseSlots/.test(wm), wm || 'no throw');
+  }
+  check('a padded number (" 2 ") still reads as 2', night(0.37, Object.assign(BARS(['BIZ-6', 'BIZ-8', 'BIZ-13']), { isFirstFriday: true }), { eveningSameHouseSlots: ' 2 ' }).spots.filter(p => p.gameWeek).length >= 2);
 }
 
 console.log('6. dinner has no Jack London lean when no sports zone is on record');

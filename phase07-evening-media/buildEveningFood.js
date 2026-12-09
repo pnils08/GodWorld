@@ -306,7 +306,8 @@ function eveningMovedIds_(S) {
 function eveningSameHouseSlots_(ctx) {
   var raw = ctx && ctx.config ? ctx.config.eveningSameHouseSlots : undefined;
   var n = Number(raw);
-  if (raw === '' || raw == null || typeof raw === 'boolean' || !isFinite(n) || n < 0 || n > 4 || Math.floor(n) !== n) {
+  // a whitespace-only cell is blank, not 0 (Number('   ') is 0; loadConfig_ keeps it as text) — engine.387 review fold, agy F4
+  if (raw == null || typeof raw === 'boolean' || String(raw).trim() === '' || !isFinite(n) || n < 0 || n > 4 || Math.floor(n) !== n) {
     throw new Error('engine.387: World_Config eveningSameHouseSlots missing or not a whole number 0–4 — ensureEngine387Config_ did not run (ADR-0015)');
   }
   return n;

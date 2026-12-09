@@ -12,6 +12,9 @@
  *   - Retired or Deceased with no current employer: none.
  *   - A teen's first-job line ("first paycheck", "first shift") needs an employer of record — R4 "Only with
  *     a job" (hasJobOfRecord_).
+ *   - A line that assumes a workplace without a boss or coworker (WORKPLACE_LINE_RE_: an expense report, a
+ *     reimbursement form, office supplies, calling in sick, an employer's accounts, "at work") fits anyone who
+ *     works, the self-employed included — R9 "Anyone who works" (2026-12-09 afternoon, worksAtAll_).
  *
  * Filtering a pool never adds an RNG draw: the caller still takes one roll and indexes the (possibly
  * shorter) list, so only the citizens a line does not fit draw differently.
@@ -39,6 +42,13 @@ function isWorkLifeLine_(text) {
   return WORK_LIFE_LINE_RE_.test(String(text == null ? '' : text));
 }
 
+// R9: a line that takes a workplace for granted, no boss or coworker in it.
+var WORKPLACE_LINE_RE_ = /\b(?:expense reports?|reimbursement|office supplies|call(?:s|ed)? in sick|employer'?s accounts|at work)\b/i;
+
+function isWorkplaceLine_(text) {
+  return WORKPLACE_LINE_RE_.test(String(text == null ? '' : text));
+}
+
 // R1 + R2a. age: whole years, or null when unknown (unknown keeps today's draw).
 function workLineFits_(employerBizId, roleType, status, age) {
   var st = String(status == null ? '' : status).trim().toLowerCase();
@@ -51,18 +61,31 @@ function workLineFits_(employerBizId, roleType, status, age) {
   return String(roleType == null ? '' : roleType).trim() !== '';    // R2a: the titled blank-employer adult
 }
 
+// R9: anyone who works — a work line's citizens and the self-employed.
+function worksAtAll_(employerBizId, roleType, status, age) {
+  if (workLineFits_(employerBizId, roleType, status, age)) return true;
+  return employerClassOf_(employerBizId) === 'self' && String(status == null ? '' : status).trim().toLowerCase() !== 'deceased';
+}
+
 // R4: an employer of record — a ledger business or an off-ledger job.
 function hasJobOfRecord_(employerBizId) {
   var c = employerClassOf_(employerBizId);
   return c === 'biz' || c === 'untracked';
 }
 
-// The pool a citizen draws from: whole when the work lines fit, else without them. Never empty — a pool
-// made only of work lines (none today) is returned whole rather than leave a caller indexing nothing.
-function workLinePool_(pool, fits) {
-  if (fits || !pool || !pool.length) return pool;
+// The pool a citizen draws from: whole when every line fits; else without the boss / coworker / shift /
+// paycheck lines (fits false) and, when works is false, without the workplace lines too (R9). works left out
+// follows fits. Never empty — a pool made only of cut lines (none today) is returned whole rather than leave a
+// caller indexing nothing.
+function workLinePool_(pool, fits, works) {
+  if (works === undefined) works = fits;
+  if ((fits && works) || !pool || !pool.length) return pool;
   var out = [];
-  for (var i = 0; i < pool.length; i++) if (!isWorkLifeLine_(pool[i])) out.push(pool[i]);
+  for (var i = 0; i < pool.length; i++) {
+    if (!fits && isWorkLifeLine_(pool[i])) continue;
+    if (!works && isWorkplaceLine_(pool[i])) continue;
+    out.push(pool[i]);
+  }
   return out.length ? out : pool;
 }
 

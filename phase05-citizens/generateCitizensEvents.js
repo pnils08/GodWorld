@@ -2124,8 +2124,9 @@ function generateCitizensEvents_(ctx) {
   function pickOccFlavor_(occupation, workFits) {
     var list = entities.occupation && entities.occupation[occupation];
     if (!list || !list.length) return "";
-    // engine.380 R1: a self-employed citizen's own work, never a shift / coworker / boss flavour; one roll as before
-    if (workFits === false) list = workLinePool_(list, false);
+    // engine.380 R1: a self-employed citizen's own work, never a shift / coworker / boss flavour (their workplace stays,
+    // R9); one roll as before
+    if (workFits === false) list = workLinePool_(list, false, true);
     return list[Math.floor(roll() * list.length)];
   }
 

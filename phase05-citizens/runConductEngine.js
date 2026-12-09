@@ -235,11 +235,14 @@ function runConductEngine_(ctx) {
     if (spike) commitL *= 0.6;
     var commitP = reach * commitL;
 
-    // engine.380 R1/R2a (utilities/workLines.js): a coworker line only where the job fits; one roll as before.
-    var cBy380 = Number(row[iBirthYear] || 0);
-    var fits380 = workLineFits_(iEmpW380 >= 0 ? row[iEmpW380] : '', iRoleW380 >= 0 ? row[iRoleW380] : 'job',
-      row[iStatus], cBy380 > 0 ? simYear - cBy380 : null);
-    var slipPoolC = workLinePool_(slipPool, fits380), pettyPoolC = workLinePool_(pettyPool, fits380);
+    // engine.380 R1/R2a (utilities/workLines.js): a coworker line only where the job fits; R9: an expense report, a
+    // reimbursement form, office supplies, a sick day or an employer's accounts only for someone who works. One roll
+    // as before.
+    var cBy380 = Number(row[iBirthYear] || 0), cAge380 = cBy380 > 0 ? simYear - cBy380 : null;
+    var cEmp380 = iEmpW380 >= 0 ? row[iEmpW380] : '', cRole380 = iRoleW380 >= 0 ? row[iRoleW380] : 'job';
+    var fits380 = workLineFits_(cEmp380, cRole380, row[iStatus], cAge380), works380 = worksAtAll_(cEmp380, cRole380, row[iStatus], cAge380);
+    var slipPoolC = workLinePool_(slipPool, fits380, works380), pettyPoolC = workLinePool_(pettyPool, fits380, works380);
+    var seriousPoolC = workLinePool_(seriousPool, fits380, works380), gravePoolC = workLinePool_(gravePool, fits380, works380);
 
     var resolveRoll = cRng();
     var committed = resolveRoll < commitP;
@@ -269,10 +272,10 @@ function runConductEngine_(ctx) {
       var sevRoll = cRng();
       if (sevRoll < graveP) {
         eventTag = "Transgression-Grave";
-        pick = gravePool[Math.floor(cRng() * gravePool.length)];
+        pick = gravePoolC[Math.floor(cRng() * gravePoolC.length)];
       } else if (sevRoll < graveP + seriousP) {
         eventTag = "Transgression-Serious";
-        pick = seriousPool[Math.floor(cRng() * seriousPool.length)];
+        pick = seriousPoolC[Math.floor(cRng() * seriousPoolC.length)];
       } else {
         eventTag = "Transgression-Petty";
         pick = pettyPoolC[Math.floor(cRng() * pettyPoolC.length)];

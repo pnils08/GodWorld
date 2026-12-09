@@ -1631,8 +1631,10 @@ function runCareerEngine_(ctx) {
     // (Was: bare Career / Career-FirstFriday / -CreationDay / -Holiday = drive +4, Career-Training +3.)
     // engine.380 R1/R2a: a boss / colleague / shift / paycheck line only for a citizen whose job it fits
     // (utilities/workLines.js); same one roll, so only the citizens it does not fit draw differently.
+    // R9: an "at work" line for anyone who works, the self-employed included.
     var cAge = (iBirthYear >= 0 && Number(row[iBirthYear]) > 1900) ? simYearOf_(ctx) - Number(row[iBirthYear]) : null;
-    pool = workLinePool_(pool, workLineFits_(iEmployerBizId >= 0 ? row[iEmployerBizId] : '', iRoleW380 >= 0 ? row[iRoleW380] : 'job', iStatus >= 0 ? row[iStatus] : '', cAge));
+    var cEmp = iEmployerBizId >= 0 ? row[iEmployerBizId] : '', cRole = iRoleW380 >= 0 ? row[iRoleW380] : 'job', cSt = iStatus >= 0 ? row[iStatus] : '';
+    pool = workLinePool_(pool, workLineFits_(cEmp, cRole, cSt, cAge), worksAtAll_(cEmp, cRole, cSt, cAge));
     pick = pool[Math.floor(roll() * pool.length)];
     if (trainingPool.indexOf(pick) >= 0) S.careerSignals.training += 1;
     var signed = careerTextureTag_(pick);

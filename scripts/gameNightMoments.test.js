@@ -14,7 +14,7 @@ const vm = require('vm');
 const logs = [];
 const sandbox = { Logger: { log: (m) => logs.push(String(m)) } };
 vm.createContext(sandbox);
-for (const f of ['../utilities/safeRand.js', '../utilities/sportsWeekRecord.js', '../phase02-world-state/applySportsSeason.js',
+for (const f of ['../utilities/safeRand.js', '../utilities/sportsWeekRecord.js', '../utilities/workLines.js', '../phase02-world-state/applySportsSeason.js',
   '../phase05-citizens/applyGameNightMoments.js']) {
   vm.runInContext(fs.readFileSync(path.join(__dirname, f), 'utf8'), sandbox);
 }

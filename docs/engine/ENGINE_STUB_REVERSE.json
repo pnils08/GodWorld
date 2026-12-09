@@ -1,8 +1,8 @@
 {
-  "generated": "2026-12-04",
+  "generated": "2026-12-09",
   "generator": "scripts/stubEngine.js",
   "filesScanned": 179,
-  "functionsMapped": 1841,
+  "functionsMapped": 1850,
   "sFields": {
     "absoluteCycle": {
       "writers": [
@@ -4833,6 +4833,7 @@
         "phase01-config/engine94SheetContract.js::ensureEngine338Config_",
         "phase01-config/engine94SheetContract.js::ensureEngine349Config_",
         "phase01-config/engine94SheetContract.js::ensureEngine356Config_",
+        "phase01-config/engine94SheetContract.js::ensureEngine369Config_",
         "phase01-config/engine94SheetContract.js::ensureEngine94SheetContract_",
         "phase01-config/engine94SheetContract.js::ensureEngine95Config_",
         "phase01-config/engine94SheetContract.js::ensureEngine96Config_",

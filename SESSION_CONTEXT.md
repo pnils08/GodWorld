@@ -1,6 +1,6 @@
 # SESSION_CONTEXT — one PIN (world state outside the repo) + one NEXT line per Claude terminal: the job, its next step, any standing hold from Mike. Never what was done — that is git and the plan's changelog.
 
-**PIN:** S823 | Day 249 | Canon C119 | PROD @242 (stage 107; history: DEPLOY_HISTORY §PROD) | next live fire C120 Sun 2026-12-13
+**PIN:** S824 | Day 249 | Canon C119 | PROD @243 (stage 108; history: DEPLOY_HISTORY §PROD) | next live fire C120 Sun 2026-12-13
 
 **NEXT[research-build]:** pipeline.131 → read Cut 5 Wed 12-09 06:15 + 18:15 vs plan §Live pass criteria; pass → merge p131-cut6 after 18:15. Next live day: merge p131-cut7 (agy SHIP; keep es's formerEmployerBizId read). Hold: engine.350; IA worker.
 

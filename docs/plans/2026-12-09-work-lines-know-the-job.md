@@ -74,9 +74,11 @@ pointers:
 | Review | Lane | Pointer | Result |
 |---|---|---|---|
 | Work-line read (C119) | es (Sonnet agent) | `output/engine-sheet/2026-12-09-e380/findings.md` | read-only; five claims spot-checked true |
+| Task 3 diff | agy | `output/antigravity/2026-12-09-review-e380-task3-diff.md` | SHIP-WITH-FIXES — 4 findings, all folded |
 
 ## Changelog
 
+- 2026-12-09 (engine-sheet, S824, overnight, later) — agy on the Task 3 diff SHIP-WITH-FIXES, checked and folded (1e71ac064): $EMPLOYER names from the cached Business_Ledger by BIZ_ID (a duplicate name no longer drops one; 0 live duplicates), ids upper-cased, no EmployerBizId column = blank class failing every term. Its Task 1 gap checked: 0 live rows carry employerclass, an EMPLOYER fragment or $EMPLOYER (`eclslot.js`). Noted: `employerclass!=self` is true for a blank employer (the class is `none`, never blank) — the enum's meaning, as `lifestate` has.
 - 2026-12-09 (engine-sheet, S824, overnight, later) — Task 3 (a)(b) on branch `e380`: `employerclass` term (biz / self / untracked / none) and the `$EMPLOYER` slot (Business_Ledger name of the employer of record; a row carrying it is offered only to a citizen with a named employer). No live row uses either, so no draw changes; employerCondition +7.
 - 2026-12-09 (engine-sheet, S824, overnight) — Task 1, live Event_Content_Ledger (1,290 rows, read-only): 111 active rows use work words — 0 carry an `employer` term, 5 `occupation=`, 12 `lifestate=working` only, 94 neither; most of the 94 are pools their own engines draw (lifeEvent.promotion 72 via the employer book, civicRole 7). The two es-1124 coworker rows (`with.person`, `source:occupation … with:coworker,shared:both`: "stayed late to finish the count", "took a break … out back") are live with **blank Conditions**. 98 `act:shift` / coworker rows in all, most `work.<title>` gated by `occupation=`.
 - 2026-12-09 (engine-sheet, S824, overnight, later) — Advisor: Task 3(a) exposes the employer class instead of defining `employed` (that is Q1); 3(c) moved under the builder's answer (new Q8). The one external review waits until after Task 2 — Tasks 4–5 are shaped by the answers.

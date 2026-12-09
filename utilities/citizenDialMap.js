@@ -143,6 +143,10 @@ var DIAL_MAP = {
   // bettor's record so they meet their own bet; they move nothing. Explicit {} so no content word-match reads them.
   'Casino-Bet':         {},
   'Casino-Void':        {},
+  // engine.369 Task 3 — the second named exception (builder 2026-12-09: "'Retired from <old job>, some time back' — no
+  // mood change"): the one quiet line a long-retired citizen gets at the catch-up records an old fact, not a new event.
+  // Explicit {} so the text router never reads "retired" or the old title's words ("teacher") as a nudge.
+  'Retired':            {},
   'Recovering':         { composure: 2 },
   'Recovery':           { composure: 6 },
   'Stabilized':         { composure: 5 },

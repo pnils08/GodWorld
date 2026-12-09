@@ -1,8 +1,8 @@
 {
-  "generated": "2026-12-04",
+  "generated": "2026-12-08",
   "generator": "scripts/stubEngine.js",
   "filesScanned": 179,
-  "functionsMapped": 1841,
+  "functionsMapped": 1854,
   "sFields": {
     "absoluteCycle": {
       "writers": [
@@ -3188,6 +3188,12 @@
         "phase10-persistence/buildCyclePacket.js::buildCyclePacket_"
       ]
     },
+    "retireeCatchUp": {
+      "writers": [
+        "phase04-events/generationalEventsEngine.js::runGenerationalEngine_"
+      ],
+      "readers": []
+    },
     "pendingCascades": {
       "writers": [
         "phase04-events/generationalEventsEngine.js::triggerBirthCascade_",
@@ -4833,6 +4839,7 @@
         "phase01-config/engine94SheetContract.js::ensureEngine338Config_",
         "phase01-config/engine94SheetContract.js::ensureEngine349Config_",
         "phase01-config/engine94SheetContract.js::ensureEngine356Config_",
+        "phase01-config/engine94SheetContract.js::ensureEngine369Config_",
         "phase01-config/engine94SheetContract.js::ensureEngine94SheetContract_",
         "phase01-config/engine94SheetContract.js::ensureEngine95Config_",
         "phase01-config/engine94SheetContract.js::ensureEngine96Config_",
@@ -4984,6 +4991,7 @@
         "phase04-events/generateGenericCitizenMicroEvent.js::generateGenericCitizenMicroEvents_",
         "phase04-events/generationalEventsEngine.js::applyMilestone_",
         "phase04-events/generationalEventsEngine.js::createChildRow_",
+        "phase04-events/generationalEventsEngine.js::retireeLoggedRetirements_",
         "phase05-citizens/applyGameNightMoments.js::applyGameNightMoments_",
         "phase05-citizens/bondEngine.js::appendBondLifeLine_",
         "phase05-citizens/checkForPromotions.js::checkForPromotions_",

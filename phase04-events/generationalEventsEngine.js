@@ -216,6 +216,7 @@ function runGenerationalEngine_(ctx) {
   // citizen Retired at full pay (the phase wrapper logs the error and the Cycle goes on to commit).
   pensionShareFor_(ctx, 'ENGINE');
   pensionShareFor_(ctx, 'CIVIC');
+  var catchUpDials = retireeCatchUpDials_(ctx); // engine.369 Task 3: read with the pension dials, before any row moves
   var header = ctx.ledger.headers;
   var rows = ctx.ledger.rows;
   if (!rows.length) return;
@@ -298,6 +299,19 @@ function runGenerationalEngine_(ctx) {
   };
 
   var updatedRows = {};
+
+  // engine.369 Task 3: the citizens already Retired come onto retirement terms at the one Cycle the dial names,
+  // before the event loop (so a row retired by the die this Cycle is not in it; its cells come from the event).
+  var catchUp = runRetireeCatchUp_(ctx, catchUpDials, {
+    pop: iPopID, status: iStatus, life: iLife, lastU: iLastU, first: iFirst, last: iLast, hood: iNeighborhood,
+    tier: iTier, clock: iClock, econ: idx("EconomicProfileKey"), income: iIncomeRet, employer: iEmpRet,
+    former: iFormerEmp, role: iRoleRet, stage: iStageRet, tags: iSkillTags
+  }, cycle, calendarContext);
+  for (var cu = 0; cu < catchUp.rows.length; cu++) updatedRows[catchUp.rows[cu]] = true;
+  if (catchUp.ran) {
+    ctx.summary.retireeCatchUp = catchUp.counts;
+    Logger.log('engine.369 Task 3 catch-up C' + cycle + ': ' + JSON.stringify(catchUp.counts));
+  }
 
   // ── engine.70 W-3 (S327): heat-wave health entry ─────────────────────────
   // A salient heat_wave (applyWeatherModel PART 13, Phase 2) hospitalizes 1-2
@@ -1468,6 +1482,127 @@ function applyRetirementLife_(ctx, row, tier, ix) {
   }
   if (ix.stage >= 0) row[ix.stage] = 'retired';
   return out;
+}
+
+/**
+ * engine.369 Task 3 (builder rulings 1, 2, 7, 8, 9 on 2026-12-08; 12-15 on 2026-12-09) — the citizens already
+ * Retired are brought onto the terms a retirement now carries, once, at the Cycle World_Config retireeCatchUpCycle
+ * names. For every row with Status Retired at that fire:
+ *   line      no bare Retirement line in the cell or on LifeHistory_Log and no line from this pass: one quiet
+ *             "[Retired] Retired from <old title>, some time back." ("no mood change": Retired is {} in the dial map;
+ *             the owed-wake reader keys on the bare Retirement tag only, so it wakes no one)
+ *   employer  a non-blank key moves to FormerEmployerBizId and blanks — not on a retireeKeepsJob row
+ *   title     "Retired <title>" unless it already begins retired / former / ex- — not on a retireeKeepsJob row
+ *   pension   Tier 3-4, not GAME / SPORTS_OVERRIDE: employer moved here and Income above 0 -> Income x share
+ *             (Simone Cleng, Inga Creator); Income 0 -> the old title's going rate on the row's own profile x share,
+ *             the SkillTags fallback placing a title the table cannot (ruling 14). Anything else: Income untouched.
+ *   stage     CareerStage retired
+ * Repeat-safe on a re-fire of the same Cycle: the line is in the cell, the key is already blank, Income is above 0.
+ * Reads LifeHistory_Log (two columns) at that Cycle only. Draws nothing from ctx.rng. Returns { rows: [indexes moved] }.
+ */
+function retireeCatchUpDials_(ctx) {
+  var c = ctx && ctx.config ? ctx.config : {};
+  var rawCycle = c.retireeCatchUpCycle;
+  var at = (rawCycle == null || String(rawCycle).trim() === '') ? NaN : Number(rawCycle);
+  if (isNaN(at) || at < 0 || Math.floor(at) !== at) throw new Error('engine.369: World_Config retireeCatchUpCycle missing or not a whole number — ensureEngine369Config_ did not run (ADR-0015)');
+  var rawKeep = c.retireeKeepsJob;
+  if (rawKeep == null || String(rawKeep).trim() === '') throw new Error('engine.369: World_Config retireeKeepsJob missing — ensureEngine369Config_ did not run (ADR-0015)');
+  var keep = {};
+  String(rawKeep).split(',').forEach(function (p) { p = p.trim(); if (p) keep[p] = true; });
+  return { cycle: at, keep: keep };
+}
+
+function retireeOldTitle_(title) {
+  var t = String(title == null ? '' : title).trim();
+  var prev = null;
+  while (t !== prev) { prev = t; t = t.replace(/^(retired|former|ex-)\s*/i, '').trim(); }
+  return t;
+}
+
+function retireeCatchUpLine_(title) {
+  var old = retireeOldTitle_(title);
+  return old ? 'Retired from ' + old + ', some time back.' : 'Retired some time back.';
+}
+
+// POPIDs with a bare Retirement row on LifeHistory_Log (the log keeps lines the cell has folded away).
+function retireeLoggedRetirements_(ctx) {
+  var out = {};
+  var sh = ctx.ss ? ctx.ss.getSheetByName('LifeHistory_Log') : null;
+  if (!sh) throw new Error('engine.369 Task 3: LifeHistory_Log not found — the catch-up cannot tell who already has a line');
+  var lastRow = sh.getLastRow();
+  if (lastRow < 2) return out;
+  var head = sh.getRange(1, 1, 1, sh.getLastColumn()).getValues()[0];
+  var iP = head.indexOf('POPID'), iT = head.indexOf('EventTag');
+  if (iP < 0 || iT < 0) throw new Error('engine.369 Task 3: LifeHistory_Log has no POPID / EventTag column');
+  var lo = Math.min(iP, iT), span = Math.abs(iP - iT) + 1;
+  var vals = sh.getRange(2, lo + 1, lastRow - 1, span).getValues();
+  for (var r = 0; r < vals.length; r++) {
+    var tag = String(vals[r][iT - lo] == null ? '' : vals[r][iT - lo]).trim();
+    if (/^(Retirement|Retired)$/i.test(tag)) out[String(vals[r][iP - lo]).trim()] = true;
+  }
+  return out;
+}
+
+function runRetireeCatchUp_(ctx, dials, ix, cycle, cal) {
+  var moved = [];
+  var counts = { retired: 0, lines: 0, employers: 0, titles: 0, pensions: 0, kept: 0 };
+  if (!dials.cycle || Number(cycle) !== dials.cycle) return { rows: moved, counts: counts, ran: false };
+  var rows = ctx.ledger.rows, header = ctx.ledger.headers;
+  var logged = retireeLoggedRetirements_(ctx);
+  for (var r = 0; r < rows.length; r++) {
+    var row = rows[r];
+    if (String(row[ix.status] == null ? '' : row[ix.status]).trim().toLowerCase() !== 'retired') continue;
+    counts.retired++;
+    var popId = String(row[ix.pop] || '').trim();
+    var changed = false;
+    var life = ix.life >= 0 ? String(row[ix.life] || '') : '';
+    var kept = !!dials.keep[popId];
+    if (kept) counts.kept++;
+    var titleBefore = ix.role >= 0 ? String(row[ix.role] == null ? '' : row[ix.role]).trim() : '';
+
+    // line
+    if (ix.life >= 0 && life.indexOf('[Retirement]') < 0 && life.indexOf('[Retired]') < 0 && !logged[popId]) {
+      var name = ((ix.first >= 0 ? row[ix.first] : '') + ' ' + (ix.last >= 0 ? row[ix.last] : '')).trim();
+      applyMilestone_(ctx, row, ix.life, ix.lastU, { tag: 'Retired', description: retireeCatchUpLine_(titleBefore) },
+        name, popId, ix.hood >= 0 ? row[ix.hood] : '', cycle, cal);
+      counts.lines++; changed = true;
+    }
+
+    // employer
+    var movedEmployer = false;
+    if (!kept && ix.employer >= 0 && ix.former >= 0) {
+      var key = String(row[ix.employer] == null ? '' : row[ix.employer]).trim();
+      if (key) { row[ix.former] = key; row[ix.employer] = ''; movedEmployer = true; counts.employers++; changed = true; }
+    }
+
+    // title
+    if (!kept && ix.role >= 0 && titleBefore && !/^(retired|former|ex-)/i.test(titleBefore)) {
+      row[ix.role] = 'Retired ' + titleBefore; counts.titles++; changed = true;
+    }
+
+    // pension
+    var mode = ix.clock >= 0 ? String(row[ix.clock] || '').trim().toUpperCase() : '';
+    var sports = mode === 'GAME' || (ix.econ >= 0 && String(row[ix.econ] || '').trim() === 'SPORTS_OVERRIDE');
+    var t = Number(row[ix.tier]);
+    if (ix.income >= 0 && !sports && t !== 1 && t !== 2) {
+      var income = Number(row[ix.income]) || 0;
+      var pension = null;
+      if (movedEmployer && income > 0) {
+        pension = Math.round(income * pensionShareFor_(ctx, mode));
+      } else if (income === 0) {
+        var ref = jobReferencePay_(retireeOldTitle_(titleBefore), ix.tags >= 0 ? row[ix.tags] : '', 'senior', popId,
+          payProfileFromRow_(header, row, null));
+        if (ref > 0) pension = Math.round(ref * pensionShareFor_(ctx, mode));
+      }
+      if (pension != null && pension !== income) { row[ix.income] = pension; counts.pensions++; changed = true; }
+    }
+
+    // stage
+    if (ix.stage >= 0 && String(row[ix.stage] || '').trim().toLowerCase() !== 'retired') { row[ix.stage] = 'retired'; changed = true; }
+
+    if (changed) moved.push(r);
+  }
+  return { rows: moved, counts: counts, ran: true };
 }
 
 function checkDeath_(ctx, popId, age, lifeHistory, tier, cal) {

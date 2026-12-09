@@ -1,6 +1,6 @@
 # Engine Stub Map
 
-**Generated:** 2026-12-04 by `scripts/stubEngine.js` (mechanical scan — no LLM, no memory).
+**Generated:** 2026-12-08 by `scripts/stubEngine.js` (mechanical scan — no LLM, no memory).
 
 **Purpose:** Per-function ctx footprint + sheet targets + RNG usage across every engine JS file. Regenerate with `node scripts/stubEngine.js` after any engine change.
 
@@ -117,6 +117,9 @@
   Sheets: World_Config
 
 - **ensureEngine275Config_(ss)**
+  Sheets: World_Config
+
+- **ensureEngine369Config_(ss)**
   Sheets: World_Config
 
 - **ensureEngine95Config_(ss)**
@@ -1137,7 +1140,7 @@
 
 - **runGenerationalEngine_(ctx)**
   Reads: S.cycleId, S.generationalEvents, S.holiday, S.holidayPriority, S.hospitalEvents, S.isCreationDay, S.isFirstFriday, S.month, S.season, S.sportsSeason, S.storyHooks, S.weatherEvents
-  Writes: S.generationalEvents, S.hospitalEvents, S.storyHooks
+  Writes: S.generationalEvents, S.hospitalEvents, S.retireeCatchUp, S.storyHooks
   Config: ctx.config.cycleCount
   Sheets: Household_Ledger
 
@@ -1166,6 +1169,21 @@
 - **checkPromotion_(ctx, popId, age, lifeHistory, tier, tierRole, cal)**
 
 - **checkRetirement_(ctx, popId, age, lifeHistory, tier, cal)**
+
+- **pensionShareFor_(ctx, clockMode)**
+
+- **applyRetirementLife_(ctx, row, tier, ix)**
+
+- **retireeCatchUpDials_(ctx)**
+
+- **retireeOldTitle_(title)**
+
+- **retireeCatchUpLine_(title)**
+
+- **retireeLoggedRetirements_(ctx)**
+  Sheets: LifeHistory_Log
+
+- **runRetireeCatchUp_(ctx, dials, ix, cycle, cal)**
 
 - **checkDeath_(ctx, popId, age, lifeHistory, tier, cal)**
 
@@ -1364,6 +1382,10 @@
   Writes: S.cycleActiveCitizens
   Sheets: Simulation_Ledger
   RNG: ctx.rng / safeRand_(ctx)
+
+- **mintedRetireeIncome_(ctx, occupation, seed)**
+
+- **mintedRetireeTitle_(occupation)**
 
 - **findColIndex_(headers, possibleNames)**
 
@@ -2046,6 +2068,10 @@
 - **settleSkillTag_(role)**
 
 - **catalogRoleKey_(roleText)**
+
+- **roleTagFor_(roleText)**
+
+- **isChildRole_(roleText)**
 
 - **isSettleField_(tag)**
 
@@ -3042,6 +3068,8 @@
 - **validateCampaign_(ctx, campaign, incumbentPop, officeId)**
 
 - **ledgerRowByPop_(ctx, pop)**
+
+- **civicRetag_(hit, newTitle)**
 
 - **turnoverLedger_(ctx, successorPop, title, departedPop, kind)**
 
@@ -5050,4 +5078,4 @@ _No top-level function declarations found (helper/constants file)._
 ---
 
 **Files scanned:** 179
-**Functions mapped:** 1841
+**Functions mapped:** 1854

@@ -1,0 +1,845 @@
+{
+ "counts": {
+  "retired": 41,
+  "lines": 25,
+  "employers": 37,
+  "titles": 29,
+  "pensions": 34,
+  "kept": 3,
+  "archiveRead": true
+ },
+ "rows": [
+  {
+   "pop": "POP-00114",
+   "name": "Mike Kinder",
+   "moved": {
+    "EmployerBizId": [
+     "BIZ-00005",
+     ""
+    ],
+    "FormerEmployerBizId": [
+     null,
+     "BIZ-00005"
+    ]
+   },
+   "line": null
+  },
+  {
+   "pop": "POP-00125",
+   "name": "Paul Skenes",
+   "moved": {
+    "EmployerBizId": [
+     "BIZ-00005",
+     ""
+    ],
+    "FormerEmployerBizId": [
+     null,
+     "BIZ-00005"
+    ]
+   },
+   "line": "Retired from As, some time back."
+  },
+  {
+   "pop": "POP-00126",
+   "name": "Orion Kerkering",
+   "moved": {
+    "EmployerBizId": [
+     "BIZ-00005",
+     ""
+    ],
+    "FormerEmployerBizId": [
+     null,
+     "BIZ-00005"
+    ]
+   },
+   "line": "Retired from As, some time back."
+  },
+  {
+   "pop": "POP-00128",
+   "name": "Kris Bubic",
+   "moved": {},
+   "line": "Retired from As / Bubic Burgers, some time back."
+  },
+  {
+   "pop": "POP-00129",
+   "name": "Dalton Rushing",
+   "moved": {},
+   "line": "Retired from As, Youth Baseball Coach, some time back."
+  },
+  {
+   "pop": "POP-00177",
+   "name": "Elle Lilo",
+   "moved": {
+    "Income": [
+     "0",
+     45520
+    ],
+    "EmployerBizId": [
+     "BIZ-00012",
+     ""
+    ],
+    "FormerEmployerBizId": [
+     null,
+     "BIZ-00012"
+    ],
+    "RoleType": [
+     "Harbor Tugboat Captain",
+     "Retired Harbor Tugboat Captain"
+    ]
+   },
+   "line": null
+  },
+  {
+   "pop": "POP-00188",
+   "name": "Simone Cleng",
+   "moved": {
+    "Income": [
+     "61344",
+     24538
+    ],
+    "EmployerBizId": [
+     "BIZ-00028",
+     ""
+    ],
+    "FormerEmployerBizId": [
+     null,
+     "BIZ-00028"
+    ],
+    "RoleType": [
+     "Community Organizer",
+     "Retired Community Organizer"
+    ]
+   },
+   "line": null
+  },
+  {
+   "pop": "POP-00196",
+   "name": "Inga Creator",
+   "moved": {
+    "Income": [
+     "65180",
+     26072
+    ],
+    "EmployerBizId": [
+     "SELF_EMPLOYED",
+     ""
+    ],
+    "FormerEmployerBizId": [
+     null,
+     "SELF_EMPLOYED"
+    ],
+    "RoleType": [
+     "Boutique Owner",
+     "Retired Boutique Owner"
+    ]
+   },
+   "line": null
+  },
+  {
+   "pop": "POP-00288",
+   "name": "Marcus Wright",
+   "moved": {
+    "EmployerBizId": [
+     "BIZ-00048",
+     ""
+    ],
+    "FormerEmployerBizId": [
+     null,
+     "BIZ-00048"
+    ],
+    "RoleType": [
+     "Server",
+     "Retired Server"
+    ]
+   },
+   "line": null
+  },
+  {
+   "pop": "POP-00302",
+   "name": "Toto Foto",
+   "moved": {
+    "Income": [
+     "0",
+     36120
+    ],
+    "EmployerBizId": [
+     "SELF_EMPLOYED",
+     ""
+    ],
+    "FormerEmployerBizId": [
+     null,
+     "SELF_EMPLOYED"
+    ],
+    "RoleType": [
+     "Theater Director",
+     "Retired Theater Director"
+    ]
+   },
+   "line": null
+  },
+  {
+   "pop": "POP-00308",
+   "name": "Cathy Skeet",
+   "moved": {
+    "Income": [
+     "0",
+     28360
+    ],
+    "EmployerBizId": [
+     "BIZ-00034",
+     ""
+    ],
+    "FormerEmployerBizId": [
+     null,
+     "BIZ-00034"
+    ],
+    "RoleType": [
+     "Elder Tech Liaison",
+     "Retired Elder Tech Liaison"
+    ]
+   },
+   "line": "Retired from Elder Tech Liaison, some time back."
+  },
+  {
+   "pop": "POP-00310",
+   "name": "Arnie Carter",
+   "moved": {
+    "Income": [
+     "0",
+     46120
+    ],
+    "EmployerBizId": [
+     "BIZ-00022",
+     ""
+    ],
+    "FormerEmployerBizId": [
+     null,
+     "BIZ-00022"
+    ],
+    "RoleType": [
+     "Immigrant Legal Aid Worker",
+     "Retired Immigrant Legal Aid Worker"
+    ]
+   },
+   "line": null
+  },
+  {
+   "pop": "POP-00321",
+   "name": "Jee Lei",
+   "moved": {
+    "Income": [
+     "0",
+     34920
+    ],
+    "EmployerBizId": [
+     "BIZ-00016",
+     ""
+    ],
+    "FormerEmployerBizId": [
+     null,
+     "BIZ-00016"
+    ],
+    "RoleType": [
+     "After-School Program Director",
+     "Retired After-School Program Director"
+    ]
+   },
+   "line": "Retired from After-School Program Director, some time back."
+  },
+  {
+   "pop": "POP-00336",
+   "name": "Marmol Lemon",
+   "moved": {
+    "Income": [
+     "0",
+     28400
+    ],
+    "EmployerBizId": [
+     "SELF_EMPLOYED",
+     ""
+    ],
+    "FormerEmployerBizId": [
+     null,
+     "SELF_EMPLOYED"
+    ],
+    "RoleType": [
+     "Graffiti Restoration Artist",
+     "Retired Graffiti Restoration Artist"
+    ]
+   },
+   "line": "Retired from Graffiti Restoration Artist, some time back."
+  },
+  {
+   "pop": "POP-00349",
+   "name": "Jiu Wong",
+   "moved": {
+    "Income": [
+     "0",
+     26480
+    ],
+    "EmployerBizId": [
+     "BIZ-00020",
+     ""
+    ],
+    "FormerEmployerBizId": [
+     null,
+     "BIZ-00020"
+    ],
+    "RoleType": [
+     "Carpet Installer",
+     "Retired Carpet Installer"
+    ]
+   },
+   "line": null
+  },
+  {
+   "pop": "POP-00360",
+   "name": "Lingo Kim",
+   "moved": {
+    "Income": [
+     "0",
+     24640
+    ],
+    "EmployerBizId": [
+     "SELF_EMPLOYED",
+     ""
+    ],
+    "FormerEmployerBizId": [
+     null,
+     "SELF_EMPLOYED"
+    ],
+    "RoleType": [
+     "Hair Stylist",
+     "Retired Hair Stylist"
+    ]
+   },
+   "line": null
+  },
+  {
+   "pop": "POP-00366",
+   "name": "Alicia Hernandez",
+   "moved": {
+    "Income": [
+     "0",
+     34640
+    ],
+    "EmployerBizId": [
+     "SELF_EMPLOYED",
+     ""
+    ],
+    "FormerEmployerBizId": [
+     null,
+     "SELF_EMPLOYED"
+    ],
+    "RoleType": [
+     "Coffee Roaster",
+     "Retired Coffee Roaster"
+    ]
+   },
+   "line": null
+  },
+  {
+   "pop": "POP-00440",
+   "name": "Xing Patel",
+   "moved": {
+    "Income": [
+     "0",
+     47560
+    ],
+    "EmployerBizId": [
+     "BIZ-00012",
+     ""
+    ],
+    "FormerEmployerBizId": [
+     null,
+     "BIZ-00012"
+    ],
+    "RoleType": [
+     "Ship Repair Foreman",
+     "Retired Ship Repair Foreman"
+    ]
+   },
+   "line": null
+  },
+  {
+   "pop": "POP-00442",
+   "name": "Daire Green",
+   "moved": {
+    "Income": [
+     "0",
+     36040
+    ],
+    "EmployerBizId": [
+     "BIZ-00013",
+     ""
+    ],
+    "FormerEmployerBizId": [
+     null,
+     "BIZ-00013"
+    ],
+    "RoleType": [
+     "Transit Operator (AC Transit)",
+     "Retired Transit Operator (AC Transit)"
+    ]
+   },
+   "line": "Retired from Transit Operator (AC Transit), some time back."
+  },
+  {
+   "pop": "POP-00443",
+   "name": "Ace Hill",
+   "moved": {
+    "Income": [
+     "0",
+     43600
+    ],
+    "EmployerBizId": [
+     "BIZ-00016",
+     ""
+    ],
+    "FormerEmployerBizId": [
+     null,
+     "BIZ-00016"
+    ],
+    "RoleType": [
+     "ESL Teacher",
+     "Retired ESL Teacher"
+    ]
+   },
+   "line": "Retired from ESL Teacher, some time back."
+  },
+  {
+   "pop": "POP-00448",
+   "name": "Ray Neal",
+   "moved": {
+    "Income": [
+     "0",
+     37520
+    ],
+    "EmployerBizId": [
+     "BIZ-00013",
+     ""
+    ],
+    "FormerEmployerBizId": [
+     null,
+     "BIZ-00013"
+    ],
+    "RoleType": [
+     "AC Transit Bus Operator",
+     "Retired AC Transit Bus Operator"
+    ]
+   },
+   "line": "Retired from AC Transit Bus Operator, some time back."
+  },
+  {
+   "pop": "POP-00465",
+   "name": "April Nelson",
+   "moved": {
+    "Income": [
+     "0",
+     25360
+    ],
+    "EmployerBizId": [
+     "SELF_EMPLOYED",
+     ""
+    ],
+    "FormerEmployerBizId": [
+     null,
+     "SELF_EMPLOYED"
+    ],
+    "RoleType": [
+     "Printmaker",
+     "Retired Printmaker"
+    ]
+   },
+   "line": "Retired from Printmaker, some time back."
+  },
+  {
+   "pop": "POP-00470",
+   "name": "Maren Johns",
+   "moved": {
+    "Income": [
+     "0",
+     50400
+    ],
+    "EmployerBizId": [
+     "BIZ-00015",
+     ""
+    ],
+    "FormerEmployerBizId": [
+     null,
+     "BIZ-00015"
+    ],
+    "RoleType": [
+     "Psychotherapist",
+     "Retired Psychotherapist"
+    ]
+   },
+   "line": null
+  },
+  {
+   "pop": "POP-00472",
+   "name": "Josie Wong",
+   "moved": {
+    "Income": [
+     "0",
+     44360
+    ],
+    "EmployerBizId": [
+     "BIZ-00020",
+     ""
+    ],
+    "FormerEmployerBizId": [
+     null,
+     "BIZ-00020"
+    ],
+    "RoleType": [
+     "Commercial Painter",
+     "Retired Commercial Painter"
+    ]
+   },
+   "line": null
+  },
+  {
+   "pop": "POP-00473",
+   "name": "Destiny Ochoa",
+   "moved": {
+    "Income": [
+     "0",
+     28400
+    ],
+    "EmployerBizId": [
+     "BIZ-00034",
+     ""
+    ],
+    "FormerEmployerBizId": [
+     null,
+     "BIZ-00034"
+    ],
+    "RoleType": [
+     "Disability Rights Advocate",
+     "Retired Disability Rights Advocate"
+    ]
+   },
+   "line": "Retired from Disability Rights Advocate, some time back."
+  },
+  {
+   "pop": "POP-00594",
+   "name": "Robert Corliss",
+   "moved": {
+    "Income": [
+     "0",
+     80800
+    ],
+    "EmployerBizId": [
+     "BIZ-00032",
+     ""
+    ],
+    "FormerEmployerBizId": [
+     null,
+     "BIZ-00032"
+    ]
+   },
+   "line": null
+  },
+  {
+   "pop": "POP-00668",
+   "name": "Tobias Wing",
+   "moved": {
+    "Income": [
+     "0",
+     27480
+    ],
+    "EmployerBizId": [
+     "SELF_EMPLOYED",
+     ""
+    ],
+    "FormerEmployerBizId": [
+     null,
+     "SELF_EMPLOYED"
+    ],
+    "RoleType": [
+     "Muralist",
+     "Retired Muralist"
+    ]
+   },
+   "line": "Retired from Muralist, some time back."
+  },
+  {
+   "pop": "POP-00672",
+   "name": "Waymen Brown",
+   "moved": {
+    "Income": [
+     "0",
+     34920
+    ],
+    "EmployerBizId": [
+     "SELF_EMPLOYED",
+     ""
+    ],
+    "FormerEmployerBizId": [
+     null,
+     "SELF_EMPLOYED"
+    ],
+    "RoleType": [
+     "Theater Director",
+     "Retired Theater Director"
+    ]
+   },
+   "line": "Retired from Theater Director, some time back."
+  },
+  {
+   "pop": "POP-00705",
+   "name": "Jessie Berry",
+   "moved": {
+    "Income": [
+     "0",
+     45800
+    ],
+    "EmployerBizId": [
+     "BIZ-00012",
+     ""
+    ],
+    "FormerEmployerBizId": [
+     null,
+     "BIZ-00012"
+    ],
+    "RoleType": [
+     "Harbor Tugboat Captain",
+     "Retired Harbor Tugboat Captain"
+    ]
+   },
+   "line": null
+  },
+  {
+   "pop": "POP-00727",
+   "name": "Gloria Hutchins",
+   "moved": {
+    "Income": [
+     "0",
+     35800
+    ],
+    "EmployerBizId": [
+     "UNTRACKED",
+     ""
+    ],
+    "FormerEmployerBizId": [
+     null,
+     "UNTRACKED"
+    ]
+   },
+   "line": "Retired from School Bus Driver, some time back."
+  },
+  {
+   "pop": "POP-00729",
+   "name": "Patricia Nolan",
+   "moved": {
+    "Income": [
+     "0",
+     40360
+    ],
+    "EmployerBizId": [
+     "BIZ-00015",
+     ""
+    ],
+    "FormerEmployerBizId": [
+     null,
+     "BIZ-00015"
+    ]
+   },
+   "line": "Retired from teacher, some time back."
+  },
+  {
+   "pop": "POP-00730",
+   "name": "Clarence Moody",
+   "moved": {
+    "Income": [
+     "0",
+     56080
+    ]
+   },
+   "line": "Retired from Machinist, some time back."
+  },
+  {
+   "pop": "POP-00733",
+   "name": "Dorothy Rios",
+   "moved": {
+    "Income": [
+     "0",
+     36360
+    ],
+    "EmployerBizId": [
+     "BIZ-00016",
+     ""
+    ],
+    "FormerEmployerBizId": [
+     null,
+     "BIZ-00016"
+    ]
+   },
+   "line": "Retired some time back."
+  },
+  {
+   "pop": "POP-00735",
+   "name": "Carla Edmonds",
+   "moved": {
+    "Income": [
+     "0",
+     41480
+    ],
+    "EmployerBizId": [
+     "UNTRACKED",
+     ""
+    ],
+    "FormerEmployerBizId": [
+     null,
+     "UNTRACKED"
+    ]
+   },
+   "line": "Retired from teacher, some time back."
+  },
+  {
+   "pop": "POP-00755",
+   "name": "Antoine Vermeer",
+   "moved": {},
+   "line": null
+  },
+  {
+   "pop": "POP-00819",
+   "name": "Jada Alvarez",
+   "moved": {
+    "Income": [
+     "0",
+     48200
+    ],
+    "EmployerBizId": [
+     "UNTRACKED",
+     ""
+    ],
+    "FormerEmployerBizId": [
+     null,
+     "UNTRACKED"
+    ],
+    "RoleType": [
+     "Electrician",
+     "Retired Electrician"
+    ]
+   },
+   "line": "Retired from Electrician, some time back."
+  },
+  {
+   "pop": "POP-00824",
+   "name": "Padma Hong",
+   "moved": {
+    "Income": [
+     "0",
+     23000
+    ],
+    "EmployerBizId": [
+     "UNTRACKED",
+     ""
+    ],
+    "FormerEmployerBizId": [
+     null,
+     "UNTRACKED"
+    ],
+    "RoleType": [
+     "Security Guard",
+     "Retired Security Guard"
+    ]
+   },
+   "line": "Retired from Security Guard, some time back."
+  },
+  {
+   "pop": "POP-00827",
+   "name": "Gloria Liu",
+   "moved": {
+    "Income": [
+     "0",
+     65720
+    ],
+    "EmployerBizId": [
+     "BIZ-00016",
+     ""
+    ],
+    "FormerEmployerBizId": [
+     null,
+     "BIZ-00016"
+    ],
+    "RoleType": [
+     "School Principal",
+     "Retired School Principal"
+    ]
+   },
+   "line": "Retired from School Principal, some time back."
+  },
+  {
+   "pop": "POP-00831",
+   "name": "Yvette Hwang",
+   "moved": {
+    "Income": [
+     "0",
+     36000
+    ],
+    "EmployerBizId": [
+     "SELF_EMPLOYED",
+     ""
+    ],
+    "FormerEmployerBizId": [
+     null,
+     "SELF_EMPLOYED"
+    ],
+    "RoleType": [
+     "Coffee Roaster",
+     "Retired Coffee Roaster"
+    ]
+   },
+   "line": "Retired from Coffee Roaster, some time back."
+  },
+  {
+   "pop": "POP-00846",
+   "name": "Karima Pinckney",
+   "moved": {
+    "Income": [
+     "0",
+     74760
+    ],
+    "EmployerBizId": [
+     "SELF_EMPLOYED",
+     ""
+    ],
+    "FormerEmployerBizId": [
+     null,
+     "SELF_EMPLOYED"
+    ],
+    "RoleType": [
+     "Immigration Attorney",
+     "Retired Immigration Attorney"
+    ]
+   },
+   "line": "Retired from Immigration Attorney, some time back."
+  },
+  {
+   "pop": "POP-00863",
+   "name": "Charlene Gutierrez",
+   "moved": {
+    "Income": [
+     "0",
+     49120
+    ],
+    "EmployerBizId": [
+     "BIZ-00025",
+     ""
+    ],
+    "FormerEmployerBizId": [
+     null,
+     "BIZ-00025"
+    ],
+    "RoleType": [
+     "Dental Hygienist",
+     "Retired Dental Hygienist"
+    ]
+   },
+   "line": "Retired from Dental Hygienist, some time back."
+  }
+ ]
+}

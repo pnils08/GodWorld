@@ -363,3 +363,9 @@ Bench C122 (SANDBOX 1004 @301, engine.369 Cut 2, 2026-12-08): POP-00863, Status 
 ## LEG: /city-hall (G-R)
 
 - G-R (AUTO): sanity-read FAIL-SCOPED — INIT-009, INIT-012 excluded from the write, rest applied — see output/cron-civic/gate_c119.json
+
+### G-EC54 [engine] The job price list reads any title with "tech" in it as a tech job — LOW (engine-sheet, engine.369 Task 3 bench)
+
+- **What:** `jobReferencePay_` (phase05-citizens/generationalWealthEngine.js) places a title the catalog does not hold through `roleSectorCategory_` → `sectorCategory_` (phase05-citizens/runCareerEngine.js:76-87), whose tech rule is the bare substring `tech`. "Elder Tech Liaison" (POP-00308, an elder-services role, SkillTags "The Vulnerable") prices in Tech & Innovation, band 145,000–245,000, not her field's 55,000–92,000.
+- **Seen:** engine.369 Task 3 bench C121 (SANDBOX 1004 @304): her catch-up pension 74,320, not the 28,320 her skills give. Builder 2026-12-09 kept the engine's price ("$74,360, how the engine prices her title"); her pension stays as set.
+- **Not done:** no fix in engine.369 (not this row's line). The same rule prices a working citizen with such a title. Any change to the tech rule moves working pay; it needs its own row and a count of the titles it moves.

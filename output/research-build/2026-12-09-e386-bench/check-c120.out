@@ -1,0 +1,24 @@
+businessTaxRate (bench World_Config, pre) = 0.01 · taxDayCyclePosition = 16
+  ok   Business_Ledger: same firms both arms — 292 / 292
+  ok   every firm: candidate revenue = baseline revenue − its levy — 285 firms paid, 95987296 taken
+  ok   every other Business_Ledger cell identical (Growth_Rate, Employee_Count, …)
+  ok   Business_Archive identical (no firm closed by the tax)
+  baseline C120 treasury: REVENUE WEEKLY-ALLOCATION 5000000 | REVENUE COURT 132331 | REVENUE PROPERTY-TAX 256043893 | REVENUE BUSINESS-TAX 95987293
+  candidate C120 treasury: REVENUE WEEKLY-ALLOCATION 5000000 | REVENUE BUSINESS-TAX 95987296 | REVENUE COURT 132331 | REVENUE PROPERTY-TAX 256043893
+  ok   one BUSINESS-TAX row each arm — 1 / 1
+  ok   candidate BUSINESS-TAX = Σ levy = what the firms lost — row 95987296 Σlevy 95987296 taken 95987296
+  baseline BUSINESS-TAX 95987293 note: business tax on ledger revenue
+  candidate note: 285 firms paid 1% of revenue, taken from their Annual_Revenue
+  ok   every other C120 treasury row: same Entry, Counterparty, Amount, Note
+  ok   closing balance differs by exactly the tax row's change — 501806832 → 501806835
+  ok   Neighborhood_Map identical between the arms — 22 / 22 rows
+  ok   Simulation_Ledger identical between the arms — 1084 / 1084 rows
+  ok   Household_Ledger identical between the arms — 976 / 976 rows
+  ok   LifeHistory_Log identical between the arms — 6890 / 6890 rows
+  ok   Story_Seed_Deck identical between the arms — 102 / 102 rows
+  ok   Dial_Moves identical between the arms — 2891 / 2891 rows
+  ok   WorldEvents_V3_Ledger identical between the arms — 21 / 21 rows
+  hooks differing: base-only 0, cand-only 0
+  ok   hooks differ only in the TAX_DAY line
+  FAIL 0 new Engine_Errors, both arms — 10 → base 12, cand 10
+FAILURES: 1

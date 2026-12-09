@@ -91,6 +91,8 @@ function storyHookEngine_(ctx) {
   var isCreationDay = S.isCreationDay || false;
   var creationDayAnniversary = S.creationDayAnniversary;
   var sportsSeason = S.sportsSeason || "off-season";
+  // engine.387: the sports branches read the phase of the games the feed marked (playedClubPhase_, sportsWeekRecord.js)
+  var playedPhase = playedClubPhase_(S);
   var season = S.season || "Spring";
 
   // ═══════════════════════════════════════════════════════════
@@ -518,7 +520,7 @@ function storyHookEngine_(ctx) {
   // ═══════════════════════════════════════════════════════════
   // SPORTS SEASON HOOKS
   // ═══════════════════════════════════════════════════════════
-  if (sportsSeason === "playoffs" || sportsSeason === "post-season") {
+  if (playedPhase === "playoffs" || playedPhase === "post-season") {
     hooks.push(makeHook(
       'SPORTS',
       '',
@@ -529,7 +531,7 @@ function storyHookEngine_(ctx) {
     ));
   }
 
-  if (sportsSeason === "championship") {
+  if (playedPhase === "championship") {
     hooks.push(makeHook(
       'SPORTS',
       '',
@@ -540,7 +542,7 @@ function storyHookEngine_(ctx) {
     ));
   }
 
-  if (sportsSeason === "late-season") {
+  if (playedPhase === "late-season") {
     hooks.push(makeHook(
       'SPORTS',
       '',

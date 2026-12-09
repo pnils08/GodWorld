@@ -62,6 +62,8 @@ function buildEveningMedia_(ctx) {
   var isFirstFriday = S.isFirstFriday || false;
   var isCreationDay = S.isCreationDay || false;
   var sportsSeason = S.sportsSeason || "off-season";
+  // engine.387: the sports branches read the phase of the games the feed marked (playedClubPhase_, sportsWeekRecord.js)
+  var playedPhase = playedClubPhase_(S);
 
   // Helper for random pick
   var pickRandom = function(arr) {
@@ -368,9 +370,9 @@ function buildEveningMedia_(ctx) {
   if (sports && sports !== "(none)") {
     sportsShow = "Oakland Sports Tonight";
 
-    if (sportsSeason === "championship" || sportsSeason === "world-series") {
+    if (playedPhase === "championship" || playedPhase === "world-series") {
       sportsShow = sportsShow + " - Championship Edition";
-    } else if (sportsSeason === "playoffs" || sportsSeason === "post-season") {
+    } else if (playedPhase === "playoffs" || playedPhase === "post-season") {
       sportsShow = sportsShow + " - Playoff Special";
     }
   }

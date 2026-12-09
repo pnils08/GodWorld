@@ -60,6 +60,8 @@ function buildEveningFood_(ctx) {
   var isFirstFriday = S.isFirstFriday || false;
   var isCreationDay = S.isCreationDay || false;
   var sportsSeason = S.sportsSeason || "off-season";
+  // engine.387: the sports branches read the phase of the games the feed marked (playedClubPhase_, sportsWeekRecord.js)
+  var playedPhase = playedClubPhase_(S);
   var sportsBand = (S.sportsCity && S.sportsCity.band) || "quiet";   // engine.281 (a)
 
   // ═══════════════════════════════════════════════════════════════════════════
@@ -127,7 +129,7 @@ function buildEveningFood_(ctx) {
   if (sportsBand === "top") restaurantCount = 4;
 
   var selectedRestaurants = weightedDrawWithoutReplacement_(candidates, weight, restaurantCount, rng);
-  var selectedFast = weightedDrawWithoutReplacement_(fastCandidates, {}, sportsSeason !== "off-season" ? 2 : 1, rng);
+  var selectedFast = weightedDrawWithoutReplacement_(fastCandidates, {}, playedPhase && playedPhase !== "off-season" ? 2 : 1, rng);
 
   // ═══════════════════════════════════════════════════════════════════════════
   // BUILD TREND DESCRIPTION (v2.2 - calendar-aware)
@@ -142,9 +144,9 @@ function buildEveningFood_(ctx) {
     trend = "First Friday arts district dining - gallery crowd";
   } else if (isCreationDay) {
     trend = "Creation Day community dining - local roots";
-  } else if (sportsSeason === "championship") {
+  } else if (playedPhase === "championship") {
     trend = "Championship fever dining - game day crowds";
-  } else if (sportsSeason === "playoffs") {
+  } else if (playedPhase === "playoffs") {
     trend = "Playoff tension dining - sports bar surge";
   } else if (chaos.length > 0) {
     trend = "High mobility / civic-tension food trend";

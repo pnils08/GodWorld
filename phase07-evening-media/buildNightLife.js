@@ -70,6 +70,8 @@ function buildNightlife_(ctx) {
   var isFirstFriday = S.isFirstFriday || false;
   var isCreationDay = S.isCreationDay || false;
   var sportsSeason = S.sportsSeason || "off-season";
+  // engine.387: the sports branches read the phase of the games the feed marked (playedClubPhase_, sportsWeekRecord.js)
+  var playedPhase = playedClubPhase_(S);
   // engine.281 (a): the numbers (volume, spot count) follow the week's band; the pools and
   // labels stay on the phase word (prose)
   var sportsBand = (S.sportsCity && S.sportsCity.band) || "quiet";
@@ -231,9 +233,9 @@ function buildNightlife_(ctx) {
     vibe = "art-scene";
   } else if (isCreationDay) {
     vibe = "community-pride";
-  } else if (sportsSeason === "championship") {
+  } else if (playedPhase === "championship") {
     vibe = "sports-fever";
-  } else if (sportsSeason === "playoffs") {
+  } else if (playedPhase === "playoffs") {
     vibe = "game-night";
   } else if (volume >= 8) {
     vibe = "lively";
@@ -264,7 +266,7 @@ function buildNightlife_(ctx) {
   // v2.2: Holiday movement overrides
   if (holiday === "NewYearsEve") movement = "high-energy";
   if (isFirstFriday) movement = "art-walk";
-  if (sportsSeason === "championship") movement = "fan-surge";
+  if (playedPhase === "championship") movement = "fan-surge";
 
   // ═══════════════════════════════════════════════════════════════════════════
   // OUTPUT

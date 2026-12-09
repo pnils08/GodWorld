@@ -334,9 +334,12 @@ function readOaklandFeedEntries_(ctx, currentCycle) {
  * engine.208 C3 — S.sportsWeek[franchise] from this Cycle's entries + earlier game weeks.
  * The lens is the raw SeasonType of the franchise's LAST row (the plan's sixth block); the
  * weekly result is the folded WeekRecord the reader anchored on the first game row.
+ * engine.387: gamePhase / gameDepth — the deepest canonical SeasonType across the franchise's
+ * marked game rows (weekGames > 0, folded rows included: the rows that make g); '' / 0 when none.
+ * A blank SeasonType on a game row adds nothing. playedClubPhase_ (sportsWeekRecord.js) reads it.
  */
 function deriveSportsWeekFromFeed_(entries, history, currentCycle) {
-  var out = {}, lens = {}, weekly = {}, streak = {}, lastGame = {};
+  var out = {}, lens = {}, weekly = {}, streak = {}, lastGame = {}, gamePhase = {};
   for (var i = 0; i < entries.length; i++) {
     var team = normalizeOaklandFeedTeam_(entries[i].teamsUsed);
     if (team !== "A's" && team !== 'Oaks') continue;
@@ -354,12 +357,19 @@ function deriveSportsWeekFromFeed_(entries, history, currentCycle) {
     if (entries[i].weekGames > 0 || String(entries[i].eventType || '').toLowerCase().indexOf('game') >= 0) {
       lastGame[team] = parseSportsStreak_(entries[i].streak);
     }
+    // engine.387: the phase of the games the feed marked — an unmarked game row neither plays nor sets it
+    if (entries[i].weekGames > 0 && String(entries[i].seasonType || '').trim()) {
+      var gp = canonicalSportsPhase_(entries[i].seasonType);
+      if (!gamePhase.hasOwnProperty(team) || SPORTS_PHASE_DEPTH_[gp] > SPORTS_PHASE_DEPTH_[gamePhase[team]]) gamePhase[team] = gp;
+    }
   }
   for (var t in lens) {
     if (!lens.hasOwnProperty(t)) continue;
     out[t] = buildSportsWeek_(t, weekly[t] || null, lens[t], history[t] || {}, currentCycle);
     if (streak[t]) out[t].streak = streak[t];
     out[t].lastGameRun = lastGame.hasOwnProperty(t) ? lastGame[t] : null;
+    out[t].gamePhase = gamePhase.hasOwnProperty(t) ? gamePhase[t] : '';
+    out[t].gameDepth = gamePhase.hasOwnProperty(t) ? SPORTS_PHASE_DEPTH_[gamePhase[t]] : 0;
   }
   return out;
 }

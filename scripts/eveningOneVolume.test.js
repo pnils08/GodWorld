@@ -39,7 +39,7 @@ function night(seed, over) {
   const sb = { console, Logger: { log() {} }, Math, JSON, Object, Array, String, Number, Date, isFinite, isNaN, parseFloat, parseInt,
     safeRand_: ctx => ctx.rng };
   vm.createContext(sb);
-  for (const rel of ['phase01-config/canonNeighborhoodLoader.js', 'utilities/utilityFunctions.js', 'phase06-analysis/economicRippleEngine.js',
+  for (const rel of ['utilities/sportsWeekRecord.js', 'phase01-config/canonNeighborhoodLoader.js', 'utilities/utilityFunctions.js', 'phase06-analysis/economicRippleEngine.js',
     'phase07-evening-media/buildEveningFood.js', 'phase07-evening-media/buildNightLife.js', 'phase07-evening-media/sportsStreaming.js',
     'phase07-evening-media/buildEveningMedia.js', 'phase07-evening-media/cityEveningSystems.js']) load(sb, rel);
   let i = 0;
@@ -89,7 +89,7 @@ console.log('2. one stream: EveningMedia carries S.streamingTrend');
   const S = night(0.5);
   delete S.streamingTrend;
   const sb = { Logger: { log() {} }, Math, JSON, safeRand_: ctx => ctx.rng, pickRandom_: (a, r) => a[Math.floor(r() * a.length)] };
-  vm.createContext(sb); load(sb, 'phase07-evening-media/buildEveningMedia.js');
+  vm.createContext(sb); load(sb, 'utilities/sportsWeekRecord.js'); load(sb, 'phase07-evening-media/buildEveningMedia.js');
   const c = { rng: () => 0.5, summary: S }; sb.buildEveningMedia_(c);
   check('a Cycle whose streaming step wrote nothing carries the producer\'s own "(none)"', c.summary.eveningMedia.streaming === '(none)', c.summary.eveningMedia.streaming);
 }
@@ -100,7 +100,7 @@ console.log('3. media feedback reads the one stream');
     const S = night(0.5);
     S.streamingTrend = trend;
     const m = { Logger: { log() {} }, Math, JSON, safeRand_: ctx => ctx.rng, pickRandom_: (a, r) => a[Math.floor(r() * a.length)] };
-    vm.createContext(m); load(m, 'phase07-evening-media/buildEveningMedia.js');
+    vm.createContext(m); load(m, 'utilities/sportsWeekRecord.js'); load(m, 'phase07-evening-media/buildEveningMedia.js');
     m.buildEveningMedia_({ rng: () => 0.5, summary: S });
     const sb = { Logger: { log() {} }, safeRand_: () => () => 0.5, hoodNamesWithScene_: () => [],
       ctx: { config: { cycleCount: 120 }, ss: { getSheetByName: () => null }, writeIntents: [],

@@ -65,6 +65,23 @@ function blank(v) {
   return v == null || String(v).trim() === '';
 }
 
+// engine.387: the A's / Oaks game-result rows whose club has no WeekRecord mark among `rows` (one Cycle's feed rows).
+// A mark is a cell the engine accepts with games (sportsWeekForEntry_, the engine's own validator); a `none` week or a
+// refused cell is no mark (G-EC57 above reports the refused ones). teamOf = normalizeOaklandFeedTeam_ (applySportsSeason.js).
+function unmarkedGameRows(rows, teamOf) {
+  const { sportsWeekForEntry_ } = require('../utilities/sportsWeekRecord.js');
+  const club = r => { const t = teamOf(r.TeamsUsed); return t === "A's" || t === 'Oaks' ? t : ''; };
+  const marked = {};
+  for (const r of rows) {
+    const t = club(r);
+    if (!t) continue;
+    let week = null;
+    try { week = sportsWeekForEntry_({ weekRecord: r.WeekRecord, eventType: r.EventType }); } catch (e) { week = null; }
+    if (week && week.gamesPlayed > 0) marked[t] = true;
+  }
+  return rows.filter(r => club(r) && String(r.EventType || '').trim().toLowerCase() === 'game-result' && !marked[club(r)]);
+}
+
 function parseArgCycle() {
   const arg = process.argv.find(a => a.startsWith('--cycle='));
   if (!arg) return null;
@@ -261,6 +278,22 @@ async function main() {
         for (const f of Object.keys(teamIs)) { try { sportsWeeklyResult_(entries, teamIs[f]); } catch (e) { foldRejects.push(`${f}: ${e.message}`); } }
         if (foldRejects.length) { lines.push(`[ ] Sports Feed weeks: the engine will refuse the week when it folds a franchise's rows — ${foldRejects.join('; ')}`); notReady = true; }
       }
+      // ── engine.387: played = the club's WeekRecord marks (g > 0, docs/OAKLAND_SPORTS_FEED.md:204). A game-result row
+      // of a club with no mark this Cycle is no game; game night, the night's sports prose and the ECL stay silent for it.
+      // The season's own team reader names the club. A warning: the fire runs, the week just reads as no game.
+      try {
+        const sv = { Logger: { log() {} } }; require('vm').createContext(sv);
+        require('vm').runInContext(fs.readFileSync(path.join(__dirname, '..', 'phase02-world-state', 'applySportsSeason.js'), 'utf8'), sv);
+        const unmarked = unmarkedGameRows(rows, sv.normalizeOaklandFeedTeam_);
+        if (unmarked.length > 0) {
+          lines.push(`[!] Sports Feed games: ${unmarked.length} game-result row(s) whose club has no WeekRecord mark in C${target} — ` +
+            unmarked.map(r => `row ${sheetRowOf.get(r)} (${r.TeamsUsed})`).join(', ') +
+            ` — this game counts as no game: game night, the night's sports prose and the ECL stay silent`);
+          warnings.push(`sports game rows with no WeekRecord mark (${unmarked.length})`);
+        } else {
+          lines.push('[x] Sports Feed games: every A\'s / Oaks game-result row\'s club has a WeekRecord mark this Cycle');
+        }
+      } catch (e) { lines.push(`[!] Sports Feed games: the WeekRecord-mark check could not be run — ${e.message}`); warnings.push('sports game-mark check not run'); }
       // ── G-PF26 (S407): NamesUsed resolution at pre-flight ──
       // C105 `Oakland_Sports_Feed!E212` carried two stacked defects in one cell:
       // a missing comma merging two pitchers into one token, and a misspelling
@@ -607,4 +640,4 @@ if (require.main === module) {
   main().catch(err => { console.error('[FATAL]', err.message); process.exit(2); });
 }
 
-module.exports = { classifyInitiativeRow, deriveTargetCycle, blank, BUILD_WORDS };
+module.exports = { classifyInitiativeRow, deriveTargetCycle, blank, BUILD_WORDS, unmarkedGameRows };

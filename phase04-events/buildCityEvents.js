@@ -70,9 +70,10 @@ function buildCityEvents_(ctx) {
   var holidayPriority = S.holidayPriority || "none";
   var isFirstFriday = !!S.isFirstFriday;
   var isCreationDay = !!S.isCreationDay;
-  // Sports atmosphere only when Maker-declared (S302 gate); "" matches no
-  // event branch and suppresses the sportsSeason calendar tag (L82 truthy check).
-  var sportsSeason = (S.sportsAtmosphereEnabled === true) ? (S.sportsSeason || "off-season") : "";
+  // Maker-declared atmosphere (S302 gate) keeps its word; otherwise engine.387: the phase of the games the
+  // feed marked this Cycle (playedClubPhase_, sportsWeekRecord.js). "" (no club played) matches no event branch
+  // and suppresses the sportsSeason calendar tag (the truthy check below).
+  var sportsSeason = (S.sportsAtmosphereEnabled === true) ? (S.sportsSeason || "off-season") : playedClubPhase_(S);
 
   // Build calendar tags for traceability
   var calendarTags = (function() {

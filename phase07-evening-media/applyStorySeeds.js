@@ -268,6 +268,8 @@ function applyStorySeeds_(ctx) {
   var isFirstFriday = S.isFirstFriday || false;
   var isCreationDay = S.isCreationDay || false;
   var sportsSeason = S.sportsSeason || "off-season";
+  // engine.387: the sports branches read the phase of the games the feed marked (playedClubPhase_, sportsWeekRecord.js)
+  var playedPhase = playedClubPhase_(S);
   var season = S.season || "Spring";
 
   // ═══════════════════════════════════════════════════════════════════════════
@@ -707,7 +709,7 @@ function applyStorySeeds_(ctx) {
   // SPORTS SEASON SEEDS (v3.4: Generalized phases)
   // ═══════════════════════════════════════════════════════════════════════════
 
-  var sportsPhase = getSportsPhase_(sportsSeason);
+  var sportsPhase = getSportsPhase_(playedPhase);
   var sportsVenue = manualSportVenue || 'Jack London';
 
   if (sportsPhase === 'finals') {

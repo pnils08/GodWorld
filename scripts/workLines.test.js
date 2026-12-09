@@ -65,6 +65,12 @@ const youth = R('phase05-citizens/runYouthEngine.js');
 ok(youth.indexOf('pool = workLinePool_(pool, hasJob === true);') > 0 && youth.indexOf('hasJob: iEmpY >= 0 ? hasJobOfRecord_(row[iEmpY]) : false') > 0, 'R4: youth lines read the employer of record');
 ok((youth.match(/pickYouthEvent_\([^)]*hasJob === true\)/g) || []).length === 2, 'R4: both youth callers pass the job');
 
+const gce = R('phase05-citizens/generateCitizensEvents.js');
+ok(gce.indexOf('!workLineFits_(iEmployerBizCond >= 0 ? row[iEmployerBizCond] : "", occupation, status, null));') > 0, 'evening: no overheard coworkers where the job does not fit (the noCoworkers argument)');
+ok(gce.indexOf('occupationPoolFor_(occupation, workLineFits_(iEmployerBizCond >= 0 ? row[iEmployerBizCond] : "", occupation, status, null))') > 0 && gce.indexOf('if (workFits === false) list = workLinePool_(list, false);') > 0, 'by-title work moments: a self-employed citizen draws no shift / coworker flavour');
+const flav = W.workLinePool_(['a late reservation that changed the shift', 'a regular who tipped in cash'], false);
+ok(flav.length === 1 && flav[0] === 'a regular who tipped in cash', '"changed the shift" is a work-shift flavour; the rest stays');
+
 // ── R4 end to end: a teen without a job never draws the first shift / first paycheck ─
 const Y = new Function(R('utilities/workLines.js') + R('phase05-citizens/runYouthEngine.js') + '\nreturn { pickYouthEvent_, YOUTH_TEXTURE_POOLS };')();
 for (const type of ['clubs', 'coming_of_age']) {

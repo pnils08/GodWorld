@@ -2121,9 +2121,11 @@ function generateCitizensEvents_(ctx) {
     return list[Math.floor(roll() * list.length)];
   }
 
-  function pickOccFlavor_(occupation) {
+  function pickOccFlavor_(occupation, workFits) {
     var list = entities.occupation && entities.occupation[occupation];
     if (!list || !list.length) return "";
+    // engine.380 R1: a self-employed citizen's own work, never a shift / coworker / boss flavour; one roll as before
+    if (workFits === false) list = workLinePool_(list, false);
     return list[Math.floor(roll() * list.length)];
   }
 
@@ -3067,8 +3069,8 @@ function generateCitizensEvents_(ctx) {
     mentorshipPool.push(makeEntry(mentorshipTexts[mti][0], signedBondTags_(["relationship:mentorship"], mentorshipTexts[mti][1]), 1, false));
   }
 
-  function occupationPoolFor_(occupation) {
-    var flavor = pickOccFlavor_(occupation);
+  function occupationPoolFor_(occupation, workFits) {
+    var flavor = pickOccFlavor_(occupation, workFits);
     if (!flavor) return [];
     // engine.350: the flavour's sign rides the entry; an unsigned one stays in the pool (the draw is as it
     // was) and is dropped at admission like any Work line with no sign.
@@ -3901,7 +3903,9 @@ function generateCitizensEvents_(ctx) {
     // child-area resident lives in the hood the evening's places are filed under).
     var prevEveSelf = (((iFirst >= 0 ? row[iFirst] : "") || "") + " " + ((iLast >= 0 ? row[iLast] : "") || "")).trim();
     var prevEvePool = previousEveningPool_(neighborhood, dialBands ? dialBands.mult.outabout : 1.0, prevEveSelf, citizenHood,
-      status === "retired" || (status !== "" && status !== "active" && iStageRet369 >= 0 && String(row[iStageRet369] || "").trim().toLowerCase() === "retired"));
+      status === "retired" || (status !== "" && status !== "active" && iStageRet369 >= 0 && String(row[iStageRet369] || "").trim().toLowerCase() === "retired") ||
+      // engine.380 R1/R2a (utilities/workLines.js): no coworkers to overhear without the job they work beside (minors left above)
+      !workLineFits_(iEmployerBizCond >= 0 ? row[iEmployerBizCond] : "", occupation, status, null));
     for (var pei = 0; pei < prevEvePool.length; pei++) {
       pool.push(makeEntry(prevEvePool[pei].text, mergeTags(prevEvePool[pei].tags, calendarTags), prevEvePool[pei].weight, false));
     }
@@ -4016,7 +4020,7 @@ function generateCitizensEvents_(ctx) {
     // Occupation cell holds the former job; a "busy day at work" event would
     // contradict canon. (Retirement-flavored leisure content = the depth step.)
     if (occupation && mode === "ENGINE" && status !== "retired") {
-      var op = occupationPoolFor_(occupation);
+      var op = occupationPoolFor_(occupation, workLineFits_(iEmployerBizCond >= 0 ? row[iEmployerBizCond] : "", occupation, status, null)); // engine.380
       for (var opi = 0; opi < op.length; opi++) {
         pool.push(makeEntry(op[opi].text, mergeTags(op[opi].tags, calendarTags), op[opi].weight, false));
       }

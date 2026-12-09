@@ -12,6 +12,8 @@
  *   output/world_summary_c{N}.md ## What Moved › economic-event — closures, job losses, carryovers on a food business
  *   Employment_Roster — who works at each one, in what role
  *   LifeHistory_Log (this Cycle) — each worker's own lines (two each); workers with a line from work come first
+ *   LifeHistory_Log (this Cycle, source:prevEvening, PlaceId) — who ate or spent the night at each one the night before,
+ *     marked when the game week moved it (engine.387)
  * The engine does not record which cause moved which business in a week; the move is on the record, the why is
  * not. A Cycle with nothing on the record sits him out.
  * Artifacts: output/slices/c{N}/mason-ortega.md · output/cron-compare/food_slice_c{N}.json
@@ -25,7 +27,7 @@ const { simYearFromCycle } = require('../lib/citizenDerivation');
 const SEAT = {
   slug: 'mason-ortega', name: 'Mason Ortega', popid: 'POP-00160', desk: 'culture',
   kind: 'beat-food', domain: 'food', artifact: 'food', builder: 'buildFoodSlice.js',
-  version: 'FOOD-SLICE-5', nameRe: /mason\s*ortega/i,
+  version: 'FOOD-SLICE-6', nameRe: /mason\s*ortega/i,
   tabs: ['Business_Ledger', 'Employment_Roster', 'LifeHistory_Log'],
   approach: '',
   roomIsYours: '',
@@ -93,6 +95,33 @@ function build(cycle, { root, beats, profiles }) {
 
   const life = (beats.LifeHistory_Log || []).filter(r => String(r.Cycle) === String(cycle) && String(r.EventText || '').trim());
   const bizName = new Map(food.map(b => [b.BIZ_ID, String(b.Name).trim()]));
+
+  // engine.387 Task 10 (c): who came in the night before this Cycle — per food business, the distinct citizens whose own
+  // source:prevEvening line carries its BIZ_ID as PlaceId, diners (evening:dinedOut) apart from a night out there
+  // (evening:nightOut). The game-week mark is that night's (carry_forward_c{N-1}.json places, gameWeek), never this Cycle's.
+  {
+    const night = K.carriedEvening(root, Number(cycle) - 1);
+    const gameWeek = new Set();
+    if (night) for (const k of ['restaurants', 'fastFood', 'nightSpots']) for (const pl of (night.ev[k] || [])) if (pl && pl.gameWeek === true && pl.bizId) gameWeek.add(String(pl.bizId));
+    const visits = new Map();   // BIZ_ID -> { dinedOut: Set, nightOut: Set }
+    for (const r of life) {
+      const tag = String(r.EventTag || '');
+      const place = String(r.PlaceId || '').trim();
+      const pop = String(r.POPID || '').trim().toUpperCase();
+      if (!foodIds.has(place) || !/^POP-\d+$/.test(pop) || !/(^|\|)source:prevEvening(\||$)/.test(tag)) continue;
+      const kind = /(^|\|)evening:dinedOut(\||$)/.test(tag) ? 'dinedOut' : /(^|\|)evening:nightOut(\||$)/.test(tag) ? 'nightOut' : null;
+      if (!kind) continue;
+      if (!visits.has(place)) visits.set(place, { dinedOut: new Set(), nightOut: new Set() });
+      visits.get(place)[kind].add(pop);
+    }
+    const ranked = [...visits.entries()].map(([id, v]) => ({ id, d: v.dinedOut.size, n: v.nightOut.size }))
+      .sort((a, b) => (b.d + b.n) - (a.d + a.n) || bizName.get(a.id).localeCompare(bizName.get(b.id)));
+    for (const x of ranked) {
+      const parts = [x.d && x.d + (x.d === 1 ? ' citizen' : ' citizens') + ' ate there', x.n && x.n + (x.n === 1 ? ' citizen' : ' citizens') + ' made a night of it there'].filter(Boolean);
+      facts.push({ text: 'The night before C' + cycle + ' at ' + bizName.get(x.id) + ': ' + parts.join(', ') + (gameWeek.has(x.id) ? ' (a game-week night there)' : ''),
+        src: 'output/beats/LifeHistory_Log.jsonl @C' + cycle + ' source:prevEvening PlaceId ' + x.id + (gameWeek.has(x.id) ? '; game week from ' + night.src : '') });
+    }
+  }
   const workers = (beats.Employment_Roster || [])
     .filter(w => foodIds.has(w.BIZ_ID) && /^POP-\d+$/i.test(String(w.POP_ID || '')) && !/inactive|former|left/i.test(String(w.Status || '')))
     .map(w => {

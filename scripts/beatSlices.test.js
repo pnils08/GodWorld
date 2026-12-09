@@ -744,6 +744,9 @@ try {
   const demo = (hood, a, s, e) => ({ Neighborhood: hood, Adults: String(a), Students: String(s), Seniors: String(e) });
   writeJsonl(path.join(p7, 'Neighborhood_Demographics.jsonl'), [demo('Pin Heights', 100, 10, 15), demo('Pin Flats', 50, 20, 5)]);
   fsx3.writeFileSync(path.join(p7, 'meta.json'), JSON.stringify({ cycle: CYCLE - 1 }));
+  // engine.387 Task 10 (b): titles come from the slate the engine carried for that night (carry_forward_c{N-1}.json)
+  const carry = (dir, cyc, ev) => fsx3.writeFileSync(path.join(dir, 'output', 'carry_forward_c' + cyc + '.json'), JSON.stringify({ PREV_EVENING_JSON: { json: JSON.stringify(Object.assign({ cycle: cyc }, ev)) } }));
+  carry(r7, CYCLE - 1, { tv: ['Pin Show', 'UNDOCKED'], movies: [], sportsBroadcast: 'Pin Game' });
   const tb = trends.SEAT.build(CYCLE, { root: r7, profiles: prof8, beats: {
     Cultural_Ledger: [],
     Neighborhood_Demographics: [demo('Pin Heights', 100, 10, 20), demo('Pin Flats', 53, 17, 5)],
@@ -756,6 +759,20 @@ try {
   const wf = (tb.facts.find(f => /^Who watched what/.test(f.text)) || {}).text || '';
   ok('trends: watched parse counts distinct citizens per title, both phrasings', wf === 'Who watched what, the night before C' + CYCLE + ': Pin Show 2, Pin Game 1 (citizens\' own evening lines)');
   ok('trends: one watcher per title on her list', tb.citizens.some(c => c.popid === 'POP-92001') && tb.citizens.some(c => c.popid === 'POP-92003') && !tb.citizens.some(c => c.popid === 'POP-92002'));
+  // engine.387 Task 10 (b): a mood line naming a carried title counts (the Cut 6 phrasing regex missed it); UNDOCKED counts
+  // when carried; a title the engine did not carry that night does not; no snapshot for that night, no tally.
+  const tbm = () => trends.SEAT.build(CYCLE, { root: r7, profiles: prof8, beats: { Cultural_Ledger: [], Neighborhood_Demographics: [demo('Pin Heights', 100, 10, 15)],
+    LifeHistory_Log: [
+      lh('POP-92001', 'evening:watched|nightmood:cozy', 'stayed wrapped up on the couch with Pin Show and a mug until the eyelids went heavy last night'),
+      lh('POP-92002', 'evening:watched', 'argued with the screen through UNDOCKED last night'),
+      lh('POP-92003', 'evening:watched', 'watched Not Carried last night')] } });
+  const wm = (tbm().facts.find(f => /^Who watched what/.test(f.text)) || {}).text || '';
+  ok('trends (engine.387): a $SHOW mood line and UNDOCKED count; an uncarried title does not', wm === 'Who watched what, the night before C' + CYCLE + ': Pin Show 1, UNDOCKED 1 (citizens\' own evening lines)');
+  fsx3.rmSync(path.join(r7, 'output', 'carry_forward_c' + (CYCLE - 1) + '.json'));
+  ok('trends (engine.387): no snapshot for that night, no tally', !(tbm().facts || []).some(f => /^Who watched what/.test(f.text)));
+  carry(r7, CYCLE - 2, { tv: ['Pin Show'] });   // a snapshot of another Cycle is not that night's
+  fsx3.renameSync(path.join(r7, 'output', 'carry_forward_c' + (CYCLE - 2) + '.json'), path.join(r7, 'output', 'carry_forward_c' + (CYCLE - 1) + '.json'));
+  ok('trends (engine.387): a snapshot holding another Cycle is not used', !(tbm().facts || []).some(f => /^Who watched what/.test(f.text)));
   const mv = (tb.facts.find(f => /^Movement vs C/.test(f.text)) || {}).text || '';
   ok('trends: seniors count in movement', mv === 'Movement vs C' + (CYCLE - 1) + ': Pin Heights +5 people');
   ok('trends: offsetting shifts (net 0) are not a mover', !/Pin Flats/.test(mv));
@@ -827,6 +844,62 @@ try {
   ok("lifestyle: an A's game night lands; a trade and another league's game do not", gt.includes("Game night C" + CYCLE + " (A's): The A's won 3-2 in ten. Fans: excited.") && !gt.some(x => /trade happened|Another league/.test(x)));
   ok('lifestyle: the UNDOCKED night — lines, distinct citizens, where, doing', gt.includes('UNDOCKED night C' + CYCLE + ': 3 lines from 2 citizens — lines by neighborhood: Pin Row 2, Pin Square 1; lines by kind: 2 argue, 1 wager'));
   fsx5.rmSync(r9, { recursive: true, force: true });
+}
+
+// engine.387 Task 10 (a, c, d): Sharon ranks the night's mood lines and this Cycle's game-night lines; Mason counts who came
+// into each food business the night before by PlaceId, with that night's game-week mark; Kai gets an art-scene night.
+{
+  const fsx9 = require('fs');
+  const food = require('./buildFoodSlice');
+  const r9 = fsx9.mkdtempSync(path.join(os.tmpdir(), 'godworld-e387-readers-'));
+  fsx9.mkdirSync(path.join(r9, 'output', 'beats', 'prev'), { recursive: true });
+  fsx9.writeFileSync(path.join(r9, 'output', 'world_summary_c' + CYCLE + '.md'), '# World Summary\n');
+  const ids = ['POP-93001', 'POP-93002', 'POP-93003', 'POP-93004', 'POP-93005', 'POP-93006'];
+  const prof9 = new Map(ids.map((id, i) => [id, { POPID: id, Name: 'Pin Night ' + (i + 1), RoleType: 'Clerk', Neighborhood: 'Uptown', Status: 'Active' }]));
+  const lh = (pop, tag, text, place) => ({ POPID: pop, Cycle: String(CYCLE), EventTag: 'X|' + tag, EventText: text, Neighborhood: 'Uptown', PlaceId: place || '' });
+  const carry = ev => fsx9.writeFileSync(path.join(r9, 'output', 'carry_forward_c' + (CYCLE - 1) + '.json'), JSON.stringify({ PREV_EVENING_JSON: { json: JSON.stringify(Object.assign({ cycle: CYCLE - 1 }, ev)) } }));
+
+  // (a) rank: nightOut, cityEvent, vibe, gameNight, crowd
+  const sh = lifestyle.SEAT.build(CYCLE, { root: r9, profiles: prof9, beats: { LifeHistory_Log: [
+    lh('POP-93001', 'source:prevEvening|evening:crowd', 'joined the crowd uptown last night'),
+    lh('POP-93002', 'source:sports|gameNight|club:Oaks', 'yelled at the Oaks broadcast all night'),
+    lh('POP-93003', 'source:prevEvening|evening:vibe|nightmood:quiet', 'heard nothing but one late bus last night'),
+    lh('POP-93004', 'source:prevEvening|evening:cityEvent', 'stopped by the Pin Block Party last night'),
+    lh('POP-93005', 'source:prevEvening|evening:nightOut', 'spent last night at Pin Tavern')] } });
+  ok('sharon (engine.387): nightOut, cityEvent, vibe, gameNight, crowd in that order',
+    sh.citizens.map(c => c.popid).join(',') === 'POP-93005,POP-93004,POP-93003,POP-93002,POP-93001');
+  ok('sharon (engine.387): a game-night line is labelled this Cycle\'s game night', JSON.stringify(sh.citizens.find(c => c.popid === 'POP-93002')).includes('game night C' + CYCLE + ': yelled'));
+
+  // (c) Mason: distinct citizens by PlaceId, diners apart from a night out, the game-week mark from that night
+  carry({ restaurants: [{ name: 'Pin Kitchen', neighborhood: 'Uptown', bizId: 'BIZ-93001', gameWeek: true }], nightSpots: [{ name: 'Pin Tavern', neighborhood: 'Uptown', bizId: 'BIZ-93002' }] });
+  const biz = (id, name, sector) => ({ BIZ_ID: id, Name: name, Sector: sector, Neighborhood: 'Uptown', Employee_Count: '5', Annual_Revenue: '100000', Growth_Rate: '1' });
+  const fm = food.SEAT.build(CYCLE, { root: r9, profiles: prof9, beats: { Employment_Roster: [],
+    Business_Ledger: [biz('BIZ-93001', 'Pin Kitchen', 'Restaurant'), biz('BIZ-93002', 'Pin Tavern', 'Bar'), biz('BIZ-93003', 'Pin Salon', 'Salon')],
+    LifeHistory_Log: [
+      lh('POP-93001', 'source:prevEvening|evening:dinedOut', 'had dinner at Pin Kitchen last night', 'BIZ-93001'),
+      lh('POP-93001', 'source:prevEvening|evening:dinedOut', 'had dinner at Pin Kitchen again', 'BIZ-93001'),
+      lh('POP-93002', 'source:prevEvening|evening:dinedOut', 'grabbed a bite at Pin Kitchen last night', 'BIZ-93001'),
+      lh('POP-93003', 'source:prevEvening|evening:nightOut', 'spent last night at Pin Kitchen\'s bar', 'BIZ-93001'),
+      lh('POP-93004', 'source:prevEvening|evening:nightOut', 'spent last night at Pin Tavern', 'BIZ-93002'),
+      lh('POP-93005', 'source:prevEvening|evening:dinedOut', 'had dinner at Pin Kitchen', ''),
+      lh('POP-93006', 'source:prevEvening|evening:nightOut', 'got a trim at Pin Salon', 'BIZ-93003'),
+      lh('POP-93006', 'source:occupation|evening:dinedOut', 'ate at Pin Kitchen on shift', 'BIZ-93001')] } });
+  const fk = (fm.facts.find(f => /^The night before C\d+ at Pin Kitchen/.test(f.text)) || {}).text || '';
+  const ft = (fm.facts.find(f => /^The night before C\d+ at Pin Tavern/.test(f.text)) || {}).text || '';
+  ok('mason (engine.387): diners and a night out counted by distinct citizen, game week marked', fk === 'The night before C' + CYCLE + ' at Pin Kitchen: 2 citizens ate there, 1 citizen made a night of it there (a game-week night there)');
+  ok('mason (engine.387): an unmarked place carries no game-week mark', ft === 'The night before C' + CYCLE + ' at Pin Tavern: 1 citizen made a night of it there');
+  ok('mason (engine.387): a non-food place, a blank PlaceId and a non-prevEvening line count nowhere', !fm.facts.some(f => /at Pin Salon/.test(f.text)) && !/3 citizens ate/.test(fk));
+
+  // (d) Kai: an art-scene night carries its First Friday events and the art-scene lines' citizens; another vibe, nothing
+  carry({ nightlifeVibe: 'art-scene', cityEvents: [{ name: 'Pin Gallery Walk', neighborhood: 'KONO', tags: ['source:firstFriday', 'pool:FirstFriday'] }, { name: 'Pin Block Party', neighborhood: 'Uptown', tags: ['source:season'] }] });
+  const kbeats = { Cultural_Ledger: [], Community_Programs: [], LifeHistory_Log: [lh('POP-93003', 'source:prevEvening|evening:vibe|nightmood:art-scene', 'argued about a painting for an hour last night')] };
+  const ka = arts.SEAT.build(CYCLE, { root: r9, profiles: prof9, beats: kbeats });
+  ok('kai (engine.387): an art-scene night lists its First Friday events only', (ka.facts || []).some(f => f.text === 'First Friday, the night before C' + CYCLE + ': Pin Gallery Walk (KONO)'));
+  ok('kai (engine.387): the art-scene line\'s citizen is on his list', (ka.citizens || []).some(c => c.popid === 'POP-93003'));
+  carry({ nightlifeVibe: 'quiet', cityEvents: [{ name: 'Pin Gallery Walk', neighborhood: 'KONO', tags: ['source:firstFriday'] }] });
+  const kq = arts.SEAT.build(CYCLE, { root: r9, profiles: prof9, beats: kbeats });
+  ok('kai (engine.387): another night\'s vibe adds nothing', !(kq.facts || []).some(f => /^First Friday/.test(f.text)) && !(kq.citizens || []).some(c => c.popid === 'POP-93003'));
+  fsx9.rmSync(r9, { recursive: true, force: true });
 }
 
 if (failures) { console.error('\nbeatSlices tests: ' + failures + ' FAILURE(S)'); process.exit(1); }

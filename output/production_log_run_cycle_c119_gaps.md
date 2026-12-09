@@ -344,6 +344,12 @@ Bench C122 (SANDBOX 1004 @301, engine.369 Cut 2, 2026-12-08): POP-00863, Status 
 - **Effect:** one Cycle only (next fire's refresh sums the members again); 17 of the 19 rows formed C118–C119 already equal the members' sum.
 - **Done in the slice:** Lives sums the members' current ledger incomes (`44fe8a905`, branch p131-cut6). The engine order is not changed — engine-sheet's call if wanted.
 
+### G-EC53 [build] A writer that spends its last tool call can return an empty draft — LOW (research-build, pipeline.131 Cut 2 evening read)
+
+- **What:** `openRouterToolLoop` (scripts/cron-desk-writer.js:1237-1259) runs the turn after the tool cap with no tools; a writer has no `answerLateToolCalls` (only the worker wake does), so an empty or tool-call-only reply returns '' and the seat produces no draft. The finish reason is not logged.
+- **Seen:** Angela Reyes C119 Tue 12-08 18:15 (6 of 6 calls, 69,325 in / 491 out, "OpenRouter returned empty"); earlier Hal Richmond C112 and C116, P Slayer C113, Anthony Raines C115 (fanout-*.write.results.json "produced no draft").
+- **Not done:** no fix in pipeline.131 (not this job's line). Candidate: log `finishReason`; give writers the worker's late-call answer ("tool budget exhausted — compose from what you have").
+
 ## LEG: /city-hall (G-R)
 
 - G-R (AUTO): sanity-read FAIL-SCOPED — INIT-009, INIT-012 excluded from the write, rest applied — see output/cron-civic/gate_c119.json

@@ -4,4 +4,4 @@
 
 **NEXT[research-build]:** pipeline.131 → read Cut 2 at 18:15 vs plan §Live pass criteria; pass → merge p131-cut5 (Cut 6 a live day later; Cut 7 on the builder's lib/ proof call). Push pending coordination with es. Builder asks: plan §Open questions. Hold: engine.350; IA worker; ~65 CareerStage "retired" rows.
 
-**NEXT[engine-sheet]:** engine.369 → Cuts 1–3 LIVE @242. Next: Task 3 (the 39 already retired, quiet lines; pinned to those 39). engine.380 (work lines know the job) → ready, plan first. infrastructure.22 (10 direct appends) → ready. pipeline.129 → nightly reads thru Sat 12-12. Mike: G-EC48; guards off; D5 trial 2. Hold: engine.116.
+**NEXT[engine-sheet]:** engine.369 → Cuts 1–3 LIVE @242; next Task 3 (the 39 already retired). Ready, plan first: engine.380 (work lines know the job), engine.381 (a move's logged line is the memory), infrastructure.22. G-EC51: grok's fund line open. pipeline.129 → nightly reads to Sat 12-12. Mike: G-EC48; guards off; D5 trial 2. Hold engine.116.

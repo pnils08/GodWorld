@@ -29,6 +29,7 @@ const SEAT = {
   slug: 'angela-reyes', name: 'Angela Reyes', popid: 'POP-00156', desk: 'civic',
   kind: 'beat-schools', domain: 'schools', artifact: 'schools', builder: 'buildSchoolsSlice.js',
   version: 'SCHOOLS-SLICE-4', nameRe: /angela\s*reyes/i,
+  allowPrograms: true,   // pipeline.131 Cut 5
   tabs: ['Neighborhood_Demographics', 'Business_Ledger', 'Employment_Roster', 'Community_Programs', 'LifeHistory_Log'],   // Initiative_Tracker read fail-soft (pipeline.131 Cut 3)
   approach: '',
   roomIsYours: '',

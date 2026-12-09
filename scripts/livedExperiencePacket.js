@@ -82,6 +82,23 @@ function personCard(c) {
     ...(c && Array.isArray(c.week) && c.week.length ? { week: c.week.slice() } : {}),
   };
 }
+// pipeline.131 Cut 5: the whole card for a POPID off the dump — `work` and this Cycle's `week` (the dump's own Cycle when
+// none is given). Fail-soft: no snapshot, no Business_Ledger, no LifeHistory_Log — no line, never a throw.
+let _cardProfiles = null;
+function cardForPop(pop, cycle) {
+  const work = workForPop(pop);
+  let week = [];
+  try {
+    const K = require('./beatSliceKit');
+    const root = require('path').join(__dirname, '..');
+    const cyc = cycle != null ? cycle : (K.loadJson(require('path').join(root, 'output', 'beats', 'meta.json')) || {}).cycle;
+    if (cyc != null) {
+      if (!_cardProfiles || !_cardProfiles.size) _cardProfiles = K.loadProfiles(root);
+      week = K.lifeLines(K.loadLifeIndex(root, cyc), pop, { idx: K.loadBizIndex(root), profiles: _cardProfiles, allowPrograms: false });
+    }
+  } catch (_) { week = []; }
+  return personCard({ work, week });
+}
 // The work line for a POPID straight off the snapshot (reporterPickCandidate, the W3 ledger fallback). Fail-soft: no
 // snapshot or no Business_Ledger, no line.
 function workForPop(pop) {
@@ -126,7 +143,7 @@ function candidateRows(story, slice) {
     }
   }
   // pipeline.131 Cut 2 (agy 2026-12-08 F4): the no-pool fallbacks carry the card off the snapshot like every other path
-  const carded = rows => rows.map(c => (c.work ? c : Object.assign({}, c, personCard({ work: workForPop(c.pop) }))));
+  const carded = rows => rows.map(c => (c.work || c.week ? c : Object.assign({}, c, cardForPop(c.pop, story && story.cycle))));
   if (fromStory.length) return carded(fromStory);
   return carded(neighborsFromLedger(story && story.hood, { cap: 4, story: story }));
 }
@@ -740,7 +757,7 @@ function reporterPickRefusal(pop, input) {
 
 // pipeline.111: a seat's own pick outside the record's people, as an interview candidate. No evidence row: the record
 // does not show them in the story; they answer from their own life (ownLifeInterviewPacket) and the reporter's question.
-function reporterPickCandidate(target) {
+function reporterPickCandidate(target, cycle) {
   const row = ledgerRowForPop(target && target.pop);
   if (!row || reporterPickRefusal(target.pop, null)) return null;   // agy 2026-11-25 #5.4: the W2 re-check is the whole check
   const pop = String(row.POPID).trim().toUpperCase();
@@ -749,7 +766,7 @@ function reporterPickCandidate(target) {
     profile: [name, row.RoleType, row.Neighborhood].filter(Boolean).join(' — '),
     why: 'reporter-pick', mode: 'reporter-pick', sourceKind: 'reporter-pick',
     evidence: { source: 'the reporter\'s plan', basis: clean(target.basis, 300) },
-    ...personCard({ work: workForPop(pop) }) };   // pipeline.131 Cut 2
+    ...cardForPop(pop, cycle) };   // pipeline.131 Cut 2 + 5 (agy Cut 5 F4: the packet's Cycle, not the dump's)
 }
 
 let _ledgerByPop = null;
@@ -1111,7 +1128,7 @@ function buildWritePacket({ cycle, desk, reporter, story, approach, angleInput, 
               pop: q.pop, name: q.name,
               profile: [name, row && row.RoleType, row && row.Neighborhood].filter(Boolean).join(' — '),
               src: 'packet.W2.interview',
-              ...personCard({ work: workForPop(q.pop) }),   // pipeline.131 Cut 2
+              ...cardForPop(q.pop, cycle),   // pipeline.131 Cut 2 + 5
             });
           }
           wanted.add(q.pop);
@@ -1120,7 +1137,7 @@ function buildWritePacket({ cycle, desk, reporter, story, approach, angleInput, 
           .filter(c => wide || wanted.has(c.pop))
           .map(c => ({ pop: c.pop, name: c.name, profile: c.profile,
             quotationEligible: usable.some(q => q.pop === c.pop), src: c.src || 'packet.W1.exposure',
-            // a roster seat (Voices) prints no card — no staff count — whatever path brought the subject (agy Cut 5 F1)
+            // agy Cut 5 F1: a roster seat (Voices) prints no card — no staff count, no week, no shared count — whoever the subject
             ...(wide ? personCard(c) : {}) }));   // pipeline.131 Cut 2
       })(),
       sources: usable,
@@ -1167,5 +1184,5 @@ module.exports = {
   quoteIneligibility, isAthleteRow, ledgerRowForPop, neighborsFromLedger, isProximityCandidate, isLedgerFillCandidate,
   AMBIENT_FACT,
   buildWritePacket, parseJsonObject, prompt,
-  personCard, workForPop,   // pipeline.131 Cut 2
+  personCard, workForPop, cardForPop,   // pipeline.131 Cut 2 + 5
 };

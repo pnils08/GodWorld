@@ -188,14 +188,17 @@ function build(cycle, { root, beats, profiles }) {
     if (!shared.has(t)) shared.set(t, []);
     shared.get(t).push(r);
   }
-  const top = [...shared.entries()].filter(([, rs]) => rs.length >= SHARED_MIN).sort((a, b) => b[1].length - a[1].length).slice(0, SHARED_TOP);
+  // pipeline.131 Cut 5 (G12): a shared line counts DISTINCT citizens — a citizen who drew it twice is one citizen, not two
+  const counts = K.sharedCounts(life);
+  const sharers = rs => { const c = counts.get(K.lifeLineKey(rs[0].EventText)); return c ? c.citizens : 0; };   // agy Cut 5 F7: an all-'near' line has no key
+  const top = [...shared.entries()].filter(([, rs]) => sharers(rs) >= SHARED_MIN).sort((a, b) => sharers(b[1]) - sharers(a[1])).slice(0, SHARED_TOP);
   for (const [t, rs] of top) {
     const hoods = new Set(rs.map(r => r.Neighborhood).filter(Boolean));
     // pipeline.131 Cut 1 (G17): a line every sharer carried in from the night before (source:prevEvening) says so.
     const prevNight = rs.every(r => /(^|\|)source:prevEvening(\||$)/.test(String(r.EventTag || '')));
     const when = prevNight ? 'the night before C' + cycle : 'C' + cycle;
-    facts.push({ text: rs.length + ' citizens in ' + hoods.size + ' neighborhoods, ' + when + ': ' + t, src: 'output/beats/LifeHistory_Log.jsonl @C' + cycle + ' (shared line, counted)' });
-    for (const r of rs.slice(0, 1)) add(r.POPID, 'one of ' + rs.length + ' citizens ' + (prevNight ? 'the night before this cycle' : 'this cycle') + ' who ' + t);
+    facts.push({ text: sharers(rs) + ' citizens in ' + hoods.size + ' neighborhoods, ' + when + ': ' + t, src: 'output/beats/LifeHistory_Log.jsonl @C' + cycle + ' (shared line, counted)' });
+    for (const r of rs.slice(0, 1)) add(r.POPID, 'one of ' + sharers(rs) + ' citizens ' + (prevNight ? 'the night before this cycle' : 'this cycle') + ' who ' + t);
   }
 
   // pipeline.70 seam 3: the pages. The loudest voice on each of the top three themes becomes a

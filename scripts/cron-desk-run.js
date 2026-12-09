@@ -528,7 +528,7 @@ function collectQuoteAsks(lane, persona, story, angleArt) {
   // pipeline.111: a free seat's own picks outside the record (written at W1, re-checked against the ledger here)
   if (PACKET_ACTIVE && angleArt && angleArt.freeAngle) {
     for (const c of angleArt.reporterPicks || []) {
-      const fresh = c && livedPacket.reporterPickCandidate({ pop: c.pop, basis: c.evidence && c.evidence.basis });
+      const fresh = c && livedPacket.reporterPickCandidate({ pop: c.pop, basis: c.evidence && c.evidence.basis }, angleArt && angleArt.cycle);
       if (fresh && !packetCandidates.has(fresh.pop)) packetCandidates.set(fresh.pop, fresh);
     }
   }
@@ -2464,7 +2464,7 @@ async function runAngle(assign) {
     // pipeline.111 (builder 2026-11-25: "take the restriction out, keep the cap"): a pick outside the record's people
     // rides to W2 as its own candidate, asked from their own life
     reporterPicks = ownPlan.targets.filter(t => t && t.pop && !byPop.has(t.pop))
-      .map(t => livedPacket.reporterPickCandidate(t)).filter(Boolean);
+      .map(t => livedPacket.reporterPickCandidate(t, cycle)).filter(Boolean);
     for (const c of reporterPicks) byPop.set(c.pop, c);
     if (reporterPicks.length) log('own picks outside the record: ' + reporterPicks.map(c => c.name + ' (' + c.pop + ')').join(', '));
     const pops = ownPlan.targets.map(t => t.pop);
@@ -3376,7 +3376,7 @@ async function runWrite(assign) {
       // agy pass 2 #2.2: a worker the reporter asked in the morning is on the record for W3 too — its finished answer
       // joins the manifest as that worker's quote before the writer sees the Packet.
       if (SEAT_FILE && angle && Array.isArray(angle.workerAnswers) && angle.workerAnswers.length && writePacket && writePacket.v === 'LEP/2') {
-        writePacket = livedPacketV2Module().appendWorkerQuotes(writePacket, angle.workerAnswers).packet;
+        writePacket = livedPacketV2Module().appendWorkerQuotes(writePacket, angle.workerAnswers, cycle).packet;
         log('morning worker answers → manifest: ' + angle.workerAnswers.map(a => a.name).join(', '));
       }
       fs.writeFileSync(stateFile, JSON.stringify(writePacket, null, 2));

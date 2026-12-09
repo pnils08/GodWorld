@@ -19,6 +19,7 @@ const SEAT = {
   slug: 'kai-marston', name: 'Kai Marston', popid: 'POP-00158', desk: 'culture',
   kind: 'beat-arts', domain: 'arts', artifact: 'arts', builder: 'buildArtsSlice.js',
   version: 'ARTS-SLICE-3', nameRe: /kai\s*marston/i,
+  allowPrograms: true,   // pipeline.131 Cut 5
   tabs: ['Cultural_Ledger', 'Community_Programs', 'LifeHistory_Log'],
   approach: '',
   roomIsYours: '',

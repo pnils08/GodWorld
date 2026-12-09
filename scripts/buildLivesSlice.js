@@ -35,6 +35,7 @@ const SEAT = {
   slug: 'tamsin-pruitt', name: 'Tamsin Pruitt', popid: 'POP-01210', desk: 'culture',
   kind: 'beat-lives', domain: 'lives', artifact: 'lives', builder: 'buildLivesSlice.js',
   version: 'LIVES-SLICE-3', nameRe: /tamsin\s*pruitt/i,
+  allowPrograms: true,   // pipeline.131 Cut 5: a program may be named as the room of a line (no ruling withholds it here)
   tabs: ['Lived_Events', 'LifeHistory_Log', 'Hospital_Ledger', 'Household_Ledger', 'Casino_Ledger', 'Story_Seed_Deck', 'Story_Hook_Deck'],
   approach: '',   // pipeline.111 (builder 2026-11-24): no structure or lead handed to her
   roomIsYours: '',
@@ -69,7 +70,7 @@ function plainLife(tag, text) {
   return t;
 }
 const lifeRank = tag => { for (const [re, r] of LIFE_TAGS) if (re.test(tag)) return r; return null; };
-const BOOKKEEPING = /Emerged into Tier|Added to Simulation_Ledger|Updated to Tier|Promoted to Tier|Intake at Tier|Media usage C\d|^[a-z]+=[^|]*\|[a-z]+=/i;
+const BOOKKEEPING = K.BOOKKEEPING;   // pipeline.131 Cut 5: one rule, in the kit, shared with the week
 // The words a covered kind reads as on the page — the Voices seat and the thread say them, never the key.
 const KIND_WORD = { death: 'the death in the house', hospital: 'the hospital stay', stay: 'the hospital stay', birth: 'the new child', retirement: 'the retirement', promotion: 'the promotion', household: 'the new household', casino: 'the wager', seed: 'what the Cycle\'s turn reached them with', moment: 'a moment the record kept' };
 const kindWord = k => KIND_WORD[String(k || '').toLowerCase()] || String(k || 'an event');

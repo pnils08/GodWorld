@@ -330,7 +330,7 @@ function buildWritePacket(args) {
     else packet.exposure.subjects.push({ pop: source.holderPopid, name: source.speakerName,
       profile: source.speakerName + ' — civic office holder',
       quotationEligible: true, src: source.filePath,
-      ...(packet.exposure.writerSubjects === 'quoted' ? {} : v1.personCard({ work: v1.workForPop(source.holderPopid) })) });
+      ...(packet.exposure.writerSubjects === 'quoted' ? {} : v1.cardForPop(source.holderPopid, args.cycle)) });
   }
   const factMap = new Map(packet.known.map(claim => [claim.id, claim]));
   for (const row of interviews) {
@@ -384,6 +384,9 @@ function buildWritePacket(args) {
     textureConditions: loadBearingPolicy ? clone(reviewProfile.textureConditions || []) : [],
     forbiddenClaimClasses: [],
   };
+  // pipeline.131 Cut 5 (agy F5): the card rides the manifest once — the writer is handed the packet whole, so the same
+  // week on exposure.subjects doubled it (25 KB of Celeste's 100 KB). exposure.subjects keeps who, not the card.
+  for (const subj of packet.exposure.subjects || []) { delete subj.work; delete subj.week; }
   packet.manifest.id = manifestId(packet);
   packet.limits.assert = ['manifest.approvedFacts are canon — never contradict them'];
   packet.limits.attribute = ['a named ledger citizen speaks only in manifest.approvedQuotes or their own page line; everyone else speaks in your words'];
@@ -758,7 +761,7 @@ function selectUsedToolLines(draftText, candidates, packet) {
 // pipeline.111 (builder 2026-11-23: reporters "can call on worker crons as well to answer questions"): a worker's answer
 // to the reporter's ask_worker joins the manifest as that worker's approved quote, word for word, so the gate reads it
 // as the record of what the worker said — the same standing as an interview answer.
-function appendWorkerQuotes(packet, answers) {
+function appendWorkerQuotes(packet, answers, cycle) {
   const next = clone(packet);
   const added = [];
   next.exposure = next.exposure || {};
@@ -774,9 +777,9 @@ function appendWorkerQuotes(packet, answers) {
     next.manifest.approvedQuotes.push({ id, speakerId: pop, speakerName: a.name, text, factIds: [], sourceKind: 'worker-answer', src });
     next.exposure.sources.push({ id, pop, name: a.name, quote: text, factIds: [], src, sourceKind: 'worker-answer' });
     const profile = clean(a.name + ' — ' + (a.title || 'city worker'), 300);
-    // pipeline.131 Cut 2 (agy F4); none on a roster seat's writer list (agy Cut 5 F1 — Voices: "never a count")
-    const card = next.exposure.writerSubjects === 'quoted' ? {} : v1.personCard({ work: v1.workForPop(pop) });
-    if (!next.exposure.subjects.some(x => x.pop === pop)) next.exposure.subjects.push({ pop, name: a.name, profile, quotationEligible: true, src, ...card });
+    // pipeline.131 Cut 2 (agy F4) + Cut 5: the card off the packet's Cycle; none on a roster seat's writer list (agy Cut 5 F1)
+    const card = next.exposure.writerSubjects === 'quoted' ? {} : v1.cardForPop(pop, cycle);
+    if (!next.exposure.subjects.some(x => x.pop === pop)) next.exposure.subjects.push({ pop, name: a.name, profile, quotationEligible: true, src });
     const subj = next.manifest.approvedSubjects.find(x => x.id === pop);
     if (subj) subj.quotationEligible = true;
     else next.manifest.approvedSubjects.push({ id: pop, name: a.name, profile, src, quotationEligible: true, ...card });
@@ -823,7 +826,8 @@ function auditArticle(draftText, packet) {
     ...packet.manifest.approvedSubjects.map(row => row.profile),
     // pipeline.131 Cut 2: a subject's card is on the record — its staff count and pay raise no UNAPPROVED_NUMBER
     ...packet.manifest.approvedSubjects.map(row => row.work).filter(Boolean),
-    ...packet.manifest.approvedSubjects.flatMap(row => (row.week || []).map(w => (w && w.text) || String(w || ''))).filter(Boolean),
+    ...packet.manifest.approvedSubjects.flatMap(row => (row.week || []).map(w => (w && typeof w === 'object')
+      ? [w.text, w.place, w.with, w.sharedBy].filter(Boolean).join(' — ') : String(w || ''))).filter(Boolean),
   ].join('\n');
   // pipeline.86 (agy #1): the calendar line's Y<n>C<m> digits approve no article number; the
   // Cycle claim's own number stays approved ("this cycle, C112" is the record's number).

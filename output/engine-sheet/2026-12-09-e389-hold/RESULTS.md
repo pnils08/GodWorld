@@ -14,4 +14,4 @@ Builder ruling 2026-12-09 on G-EC56: "Hold until the title rulings" — the 37 w
 | Close | synced back from live | `logs/sync-final.out` |
 | PROD | stage 108 @243, pull-back = `../2026-12-09-e389-hold-prod/stage108.sha256` = this bench manifest | `../2026-12-09-e389-hold-prod/` |
 
-Readback. C120: 36 of the 37 unchanged; POP-00341 Emilia Wurford retired by the die (Active → Retired, 74,544 → pension 29,818 — the same retirement yesterday's Task 3 bench saw); 14 of 15 predicted floor moves (POP-00239, Income 0, did not move here or on the cut3 bench — an existing harness gap on that row). The other moves are owner draws (engine.370). C121: none of the 37 moved.
+Readback. C120: 36 of the 37 unchanged; POP-00341 Emilia Wurford retired by the die (Active → Retired, 74,544 → pension 29,818 — the same retirement yesterday's Task 3 bench saw); 14 of 15 predicted floor moves (POP-00239, Income 0, did not move here or on the cut3 bench — the floor raises him and the owner's draw, which the harness does not run, puts him back to 0: he owns Mayday Movers and its books run negative; agy Q3, checked). The other moves are owner draws (engine.370). C121: none of the 37 moved.

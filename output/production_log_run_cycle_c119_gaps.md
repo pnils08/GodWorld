@@ -374,7 +374,8 @@ Bench C122 (SANDBOX 1004 @301, engine.369 Cut 2, 2026-12-08): POP-00863, Status 
 
 - **What:** D3 (`phase05-citizens/generationalWealthEngine.js:812-815`) reads the job's field with `roleFieldOf_`, which returns the catalog label as is ("Trades is Trades", `educationCareerEngine.js:1011`), and compares it to the employer's business field with no alias. A Trades worker at a construction firm reads out-of-sector and is floored by the job's own band, not the employer's average.
 - **Seen:** C119 live state, read-only: 37 Trades workers at construction firms and 9 The Vulnerable workers (`output/engine-sheet/2026-12-09-g-ec54-tech-title/findings.md`).
-- **Not done:** no fix; pay effect per row not measured. Its own row on the builder's word.
+- **Second site (agy 2026-12-09, checked):** the hire / civic-mover re-role (`phase05-citizens/runCareerEngine.js:1973`, `:2046`) compares the same unaliased label to the hiring firm's field — a catalog `Trades` worker hired by a construction firm is re-roled to the construction entry job.
+- **Not done:** no fix; pay effect per row not measured. Folded into engine.389 Task 3 (its 2041 ruling cannot land without it).
 
 ### G-EC56 [engine] The 12-08 stage edits put 60 people back under the weekly pay floors; 37 are raised at C120, unpredicted — MEDIUM (engine-sheet, engine.389 Task 1)
 

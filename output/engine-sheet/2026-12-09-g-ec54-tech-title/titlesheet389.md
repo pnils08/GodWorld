@@ -21,7 +21,7 @@ The title's own record (tag, employer, or the title read whole) places it in one
 | International Trade Consultant | Alma Lewis, Willy Wally, Moltin Tilton | "Consultant" | Professional | **Port & Labor** | 144.8k–147.9k | 109.4k–117.2k → 109.4k–114.6k | — |  | at the Port; tags and employer agree |
 | Real Estate Developer | Mika Loop, Jenna Comer | "Developer" | Tech & Innovation | **Professional** | 176.1k–200.2k | 171.7k–193.4k → 94.8k–111.1k | — |  | "developer" is the software word; both tags say Professional |
 | Climate Adaptation Engineer | Priya Nair | "Engineer" | Tech & Innovation | **Transit & Infrastructure** | 144.9k | 184.8k → 87.3k | — |  | works for the water utility; tag and employer agree |
-| Retired Estuary Power & Gas Engineer | Robert Corliss (retired) | "Engineer" | Tech & Innovation | **Transit & Infrastructure** | — | — → — | — |  | a utility engineer; pension already set, future pricing only |
+| Retired Estuary Power & Gas Engineer | Robert Corliss (retired) | "Engineer" | Tech & Innovation | **Transit & Infrastructure** | — | — → — | — |  | a utility engineer; retired — his pension is set at the C121 catch-up (ruling 17), before this lands |
 | Gene Therapy Counselor | Declan Toto | "Gene Therapy" | Tech & Innovation | **Healthcare** | 244.6k | 197k → 111.9k | — |  | a counselor at Oakland Hospital |
 | Civic Data Engineer (Oakmesh Systems) | Jeremy Wong | "Civic" | Government & Civic | **Tech & Innovation** | 175.5k | 91.7k → 188k | — |  | an engineer at a civic-tech firm; "civic" caught it |
 | waterfront developer | Everly Rainey | "developer" | Tech & Innovation | **Port & Labor** | 123.5k | 174.5k → 102.6k | — |  | works for the Port; tag and employer agree |
@@ -65,7 +65,7 @@ Tag and employer (or the title itself) disagree; the suggestion is a lean, not a
 | Biotech Lab Director (Portside Bio) | Tyler Filet, Jodi Foil, Tank Fiester | "Biotech" | Tech & Innovation | keep | 149.5k | 190.6k–204.8k | — |  | tags say Tech, the employer reads Healthcare; the Lab Assistant above goes Healthcare |
 | Maritime Safety Inspector | Timothy Leal, Lima Fila | "Inspector" | Government & Civic | keep | 107.4k–123.5k | 83.8k–84.7k | — |  | an inspector, at the Port; tags say Port & Labor |
 | Farmers Market Organizer | Remo Rodriguez | "Organizer" | Faith & Community | keep | 85.3k | 72.9k | — |  | self-employed; tag says Professional |
-| Community College Student | DeShawn Avery | "Community" | Faith & Community | **Education** | 59.2k | 59.2k → 78.3k | DeShawn 59.2k→78.3k |  | a student; "community" caught it |
+| Community College Student | DeShawn Avery | "Community" | Faith & Community | **Education** | 59.2k | 59.2k → 78.3k | DeShawn 59.2k→78.3k |  | title says student; record says mid-career, daycare profile; "community" caught it |
 | Job-Training Workshop Coordinator | Maya Cordova | "shop" | Small Business | **Faith & Community** | 53k | 54.8k → 57.2k | — |  | at a church; tag says Government & Civic; "shop" placed it |
 | Firefighter-Paramedic | Yolanda Beckford | "Paramedic" | Healthcare | **Government & Civic** | 107.2k | 86k → 72.4k | — |  | at the Fire Department; tag says Healthcare |
 

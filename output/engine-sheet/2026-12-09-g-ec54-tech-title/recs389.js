@@ -7,7 +7,7 @@ module.exports = {
   'Fire Engineer': ['fix', 'Government & Civic', 'drives the engine at the Fire Department; "engineer" caught it'],
   'BART Track Maintenance Technician': ['fix', 'Transit & Infrastructure', 'track crew at BART; "technician" caught it'],
   'Climate Adaptation Engineer': ['fix', 'Transit & Infrastructure', 'works for the water utility; tag and employer agree'],
-  'Retired Estuary Power & Gas Engineer': ['fix', 'Transit & Infrastructure', 'a utility engineer; pension already set, future pricing only'],
+  'Retired Estuary Power & Gas Engineer': ['fix', 'Transit & Infrastructure', 'a utility engineer; retired — his pension is set at the C121 catch-up (ruling 17), before this lands'],
   'Real Estate Developer': ['fix', 'Professional', '"developer" is the software word; both tags say Professional'],
   'waterfront developer': ['fix', 'Port & Labor', 'works for the Port; tag and employer agree'],
   'Biotech Lab Assistant': ['fix', 'Healthcare', 'tag and employer say Healthcare; the engine lists this title under Healthcare'],
@@ -67,7 +67,7 @@ module.exports = {
   // ── Faith & Community now ──
   'DEPUTY CHIEF OF COMMUNITY ENGAGEMENT': ['fix', 'Government & Civic', 'a Police deputy chief; "community" caught it'],
   'Deputy Director, OEWD Community Investment': ['fix', 'Government & Civic', 'a city deputy director; "community" caught it'],
-  'Community College Student': ['open', 'Education', 'a student; "community" caught it'],
+  'Community College Student': ['open', 'Education', 'title says student; record says mid-career, daycare profile; "community" caught it'],
   'Affordable Childcare Advocate': ['open', 'Small Business', 'both run daycares (their record says Childcare Provider / Daycare Owner); "advocate" placed them'],
   'Farmers Market Organizer': ['open', 'Faith & Community', 'self-employed; tag says Professional'],
   // ── Creative & Arts now ──

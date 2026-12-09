@@ -267,6 +267,22 @@ function initRipple(overrides) {
     JSON.stringify(s5.cityEvents[1].tags) === JSON.stringify(['source:firstFriday', 'pool:FirstFriday', 'holiday:SummerSolstice']) &&
     JSON.stringify(s5.cityEvents[0].tags) === JSON.stringify(['source:holiday', 'pool:SummerSolstice', 'holiday:SummerSolstice']) &&
     JSON.stringify(s5.cityEvents[2].tags) === JSON.stringify(['a', 'b']));
+  // engine.387 review fold (grok §7): the 9KB assert above is the cycle-state blob; this is the evening blob
+  // (PREV_EVENING_JSON, saveCarryForwardBlob_'s 9 KB prop). Every carried list at its cap, 40-character names, every
+  // place marked gameWeek, both clubs played: the live C119 blob was 3,634 characters.
+  var long = function(k) { return (k + ' ' + 'x'.repeat(40)).slice(0, 40); };
+  var places = function(k, n) { var o = []; for (var i = 0; i < n; i++) o.push({ name: long(k + i), neighborhood: 'West Oakland', bizId: 'BIZ-0000' + i, gameWeek: true }); return o; };
+  var full = {}; full[A] = { g: 3, gamePhase: 'championship', gameDepth: 6 }; full.Oaks = { g: 3, gamePhase: 'championship', gameDepth: 6 };
+  var s6 = snap({ sportsWeek: full, nightlife: { vibe: 'sports-fever', spotDetails: places('spot', 5) }, nightlifeVolume: 10, eveningSafety: 'festive-crowded',
+    eveningFood: { trend: long('trend'), restaurantDetails: places('rest', 5), fastDetails: places('fast', 3) }, streamingTrend: long('stream'), eveningSports: long('sports'),
+    eveningMedia: { tv: ['UNDOCKED', long('tv1'), long('tv2'), long('tv3')], movies: [long('m1'), long('m2'), long('m3')], sportsBroadcast: long('cast') },
+    famousSightings: [0, 1, 2, 3].map(function(i) { return { name: long('star' + i), neighborhood: 'West Oakland', venue: { name: long('venue' + i), bizId: 'BIZ-0001' + i, gameWeek: true } }; }),
+    cityEventDetails: [0, 1, 2, 3].map(function(i) { return { name: long('event' + i), neighborhood: 'West Oakland', tags: ['source:holiday', 'pool:SummerSolstice', 'holiday:SummerSolstice', 'firstFriday'] }; }),
+    crowdHotspots: ['West Oakland', 'Jack London', 'Downtown', 'Uptown', 'Lake Merritt', 'Temescal'],
+    crowdMap: { 'West Oakland': 9, 'Jack London': 8, Downtown: 7, Uptown: 6, 'Lake Merritt': 5 } });
+  var evLen = JSON.stringify(s6).length;
+  assert('the evening blob at every cap with the engine.387 fields is well under the 9KB prop (' + evLen + ' chars)',
+    evLen < 9000 && s6.clubNight.Oaks.played === true && s6.nightSpots.length === 3 && s6.nightSpots.every(function(p) { return p.gameWeek === true; }));
 })();
 
 console.log(failures === 0 ? '\nALL PASS' : '\n' + failures + ' FAILURE(S)');

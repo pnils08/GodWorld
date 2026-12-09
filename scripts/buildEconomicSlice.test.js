@@ -244,6 +244,7 @@ console.log('engine.386 — tax day: a revenue move names the business tax, keye
   const movedTaxed = taxed.businesses.filter(b => b.delta && b.delta.revenue);
   ok('the BUSINESS-TAX row is on the tab: every revenue move carries the tax words', movedTaxed.length === movedPlain.length && movedTaxed.every(b => /after the business tax/.test(b.delta.taxNote)));
   ok('and they print beside the move in the fact line', taxed.prewrite.anchorFacts.some(f => /revenue \$[^()]*\([^()]* vs C\d+, after the business tax the city took out of revenue on tax day this cycle\)/.test(f)));
+  ok('and in the printed slice beside the same move', /revenue \$[^()\n]*\([^()\n]* vs C\d+, after the business tax the city took out of revenue on tax day this cycle\)/.test(formatEconomicSliceMarkdown(taxed)) && !/business tax the city took/.test(formatEconomicSliceMarkdown(plain)));
   fs.rmSync(root3, { recursive: true, force: true });
 }
 

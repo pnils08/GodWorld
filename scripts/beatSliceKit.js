@@ -818,8 +818,9 @@ function optionalTabRows(root, tab) {
 }
 
 function businessTaxNote(treasuryRows, cycle) {
-  const paid = (treasuryRows || []).some(r => Number(r.Cycle) === Number(cycle) && String(r.Entry || '').toUpperCase() === 'REVENUE' &&
-    String(r.Counterparty || '').trim() === 'BUSINESS-TAX' && (num(r.Amount) || 0) > 0);
+  // the amount is read through any currency dress ("$95,987,296") and the entry through stray spaces
+  const paid = (treasuryRows || []).some(r => Number(r.Cycle) === Number(cycle) && String(r.Entry || '').trim().toUpperCase() === 'REVENUE' &&
+    String(r.Counterparty || '').trim().toUpperCase() === 'BUSINESS-TAX' && Number(String(r.Amount == null ? '' : r.Amount).replace(/[^0-9.-]/g, '')) > 0);
   return paid ? 'after the business tax the city took out of revenue on tax day this cycle' : '';
 }
 

@@ -34,18 +34,22 @@ const PEOPLE = [
   { POPID: 'SYN-S', Last: 'Skilled', RoleType: 'Retired', EmployerBizId: 'BIZ-SYN6', SkillTags: 'Education' },             // priced by skills
   { POPID: 'SYN-G', Last: 'Game', ClockMode: 'GAME', RoleType: 'Pitcher', EmployerBizId: 'BIZ-SYN7' },                    // sports: pay untouched
   { POPID: 'SYN-V', Last: 'Media', ClockMode: 'CIVIC', RoleType: 'Bus Operator', Income: 50000, EmployerBizId: 'BIZ-SYN8' }, // 60% share
+  { POPID: 'SYN-R', Last: 'Archived', RoleType: 'Carpet Installer', EmployerBizId: 'BIZ-SYN10' },                      // line only on LifeHistory_Archive
+  { POPID: 'SYN-Q', Last: 'Staged', RoleType: 'Muralist', CareerStage: 'senior', EmployerBizId: 'SELF_EMPLOYED' },       // stage not yet 'retired'
   { POPID: 'SYN-X', Last: 'Active', Status: 'Active', CareerStage: 'senior', RoleType: 'Plumber', Income: 70000, EmployerBizId: 'BIZ-SYN9' }
 ];
+const ARCHIVE = [['Timestamp', 'POPID', 'Name', 'EventTag', 'EventText', 'Neighborhood', 'Cycle'], ['Y2C40', 'SYN-R', '', 'Retirement', 'stepped back from professional life', '', 92]];
 const LOG = [['Timestamp', 'POPID', 'Name', 'EventTag', 'EventText', 'Neighborhood', 'Cycle'], ['Y3C4', 'SYN-C', '', 'Retirement', 'announced their retirement', '', 108],
   ['Y3C4', 'SYN-A', '', 'Retirement-Sports', 'texture, not a milestone', '', 108]];
-function make(cycle, cfg, rows) {
+const tab = (ctx, T) => ({ getLastRow: () => T.length, getLastColumn: () => T[0].length,
+  getRange: (r, c, nr, nc) => { ctx.logReads++; return { getValues: () => T.slice(r - 1, r - 1 + nr).map(x => x.slice(c - 1, c - 1 + nc)) }; } });
+function make(cycle, cfg, rows, noArchive) {
   let rngCalls = 0;
   const ctx = { config: Object.assign({ cycleCount: cycle, griefDurationCycles: 3, griefHolidayDurationCycles: 5, griefParticipationMultiplier: 0.8,
     griefPublicActivityMultiplier: 0.75, griefSupportMultiplier: 1.25, griefResponseChance: 0.35, judicialDismissAfterCycles: 3,
     pensionShare: 0.40, pensionShareMediaCivic: 0.60, retireeCatchUpCycle: AT, retireeKeepsJob: 'SYN-K' }, cfg || {}),
     summary: { cycleId: cycle }, now: 'synthetic', rng: () => { rngCalls++; return 0.999; }, logRows: [], logReads: 0,
-    ss: { getSheetByName: n => n === 'LifeHistory_Log' ? { getLastRow: () => LOG.length, getLastColumn: () => LOG[0].length,
-      getRange: (r, c, nr, nc) => { ctx.logReads++; return { getValues: () => LOG.slice(r - 1, r - 1 + nr).map(x => x.slice(c - 1, c - 1 + nc)) }; } } : null } };
+    ss: { getSheetByName: n => n === 'LifeHistory_Log' ? tab(ctx, LOG) : (n === 'LifeHistory_Archive' && !noArchive) ? tab(ctx, ARCHIVE) : null } };
   ctx.ledger = { headers: H.slice(), rows: rows || PEOPLE.map(p => { const v = Object.assign({}, BASE, { BirthYear: sb.simYearOf_(ctx, cycle) - 72 }, p); return H.map(n => v[n]); }), dirty: false };
   ctx.cache = { getData: n => n === 'Hospital_Ledger' ? { exists: true, values: [['AdmissionId', 'POPID', 'Name', 'Neighborhood', 'Cause', 'AdmitCycle',
     'StatusNow', 'LastTransitionCycle', 'DischargeCycle', 'Outcome', 'CyclesInCare', 'IntakeType', 'SourceSystem', 'SourceEventId', 'TransferFromId', 'PriorStatus']] }
@@ -95,10 +99,20 @@ const V = get(c1, 'SYN-V');
 check('V (CIVIC clock): 60% of last pay', V.Income === 30000, V.Income);
 const X = get(c1, 'SYN-X');
 check('X (Active): untouched', JSON.stringify(X) === JSON.stringify(B['SYN-X']));
-check('the summary counts', JSON.stringify(c1.summary.retireeCatchUp) === JSON.stringify({ retired: 10, lines: 8, employers: 8, titles: 6, pensions: 5, kept: 1 }), c1.summary.retireeCatchUp);
+check('the summary counts', JSON.stringify(c1.summary.retireeCatchUp) === JSON.stringify({ retired: 12, lines: 9, employers: 10, titles: 8, pensions: 7, kept: 1, archiveRead: true }), c1.summary.retireeCatchUp);
 check('no catch-up line reaches the Cycle\'s event list (media)', !(c1.summary.generationalEvents || []).some(e => e.tag === 'Retired'));
 check('the ledger is marked dirty', c1.ledger.dirty === true);
-check('the log is read once', c1.logReads === 2, c1.logReads); // header row + the two columns
+check('log and archive read once each', c1.logReads === 4, c1.logReads); // header row + the columns, per tab
+const R = get(c1, 'SYN-R');
+check('R: a retirement line only on LifeHistory_Archive counts — no new line; the cells still move', linesFor(c1, 'SYN-R') === 0 && R.FormerEmployerBizId === 'BIZ-SYN10' && R.RoleType === 'Retired Carpet Installer' && R.Income > 0, R);
+const Q = get(c1, 'SYN-Q');
+check('Q: a Retired row staged senior is set to stage retired', B['SYN-Q'].CareerStage === 'senior' && Q.CareerStage === 'retired', Q.CareerStage);
+const na = run(make(AT, null, null, true));
+check('no archive tab yet: the pass runs on the log alone and says so', na.summary.retireeCatchUp.archiveRead === false && linesFor(na, 'SYN-R') === 1 && na.summary.retireeCatchUp.lines === 10, na.summary.retireeCatchUp);
+const multi = run(make(AT, { retireeKeepsJob: 'SYN-T , SYN-K,SYN-V' }));
+check('a keep list of three, spaced: all three keep employer and title', ['SYN-T', 'SYN-K', 'SYN-V'].every(p => get(multi, p).EmployerBizId === B[p].EmployerBizId && get(multi, p).RoleType === B[p].RoleType) && multi.summary.retireeCatchUp.kept === 3);
+const bad = [['Key', 'Value', 'Description'], ['retireeKeepsJob', 'Bubic and Rushing', '']];
+check('the contract stops a keep list that is not POPIDs', (() => { try { sb.inspectEngine94Config_(bad, sb.ENGINE369_CONFIG_SEEDS); return false; } catch (e) { return /retireeKeepsJob/.test(e.message); } })());
 
 // ── draws nothing from the shared stream ──
 const off = run(make(AT, { retireeCatchUpCycle: 0 }));

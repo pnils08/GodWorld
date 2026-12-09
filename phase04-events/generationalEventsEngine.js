@@ -1488,7 +1488,7 @@ function applyRetirementLife_(ctx, row, tier, ix) {
  * engine.369 Task 3 (builder rulings 1, 2, 7, 8, 9 on 2026-12-08; 12-15 on 2026-12-09) — the citizens already
  * Retired are brought onto the terms a retirement now carries, once, at the Cycle World_Config retireeCatchUpCycle
  * names. For every row with Status Retired at that fire:
- *   line      no bare Retirement line in the cell or on LifeHistory_Log and no line from this pass: one quiet
+ *   line      no bare Retirement line in the cell, LifeHistory_Log or LifeHistory_Archive, and no line from this pass: one quiet
  *             "[Retired] Retired from <old title>, some time back." ("no mood change": Retired is {} in the dial map;
  *             the owed-wake reader keys on the bare Retirement tag only, so it wakes no one)
  *   employer  a non-blank key moves to FormerEmployerBizId and blanks — not on a retireeKeepsJob row
@@ -1498,7 +1498,7 @@ function applyRetirementLife_(ctx, row, tier, ix) {
  *             the SkillTags fallback placing a title the table cannot (ruling 14). Anything else: Income untouched.
  *   stage     CareerStage retired
  * Repeat-safe on a re-fire of the same Cycle: the line is in the cell, the key is already blank, Income is above 0.
- * Reads LifeHistory_Log (two columns) at that Cycle only. Draws nothing from ctx.rng. Returns { rows: [indexes moved] }.
+ * Reads LifeHistory_Log and LifeHistory_Archive (POPID through EventTag) at that Cycle only. Draws nothing from ctx.rng. Returns { rows: [indexes moved] }.
  */
 function retireeCatchUpDials_(ctx) {
   var c = ctx && ctx.config ? ctx.config : {};
@@ -1524,31 +1524,43 @@ function retireeCatchUpLine_(title) {
   return old ? 'Retired from ' + old + ', some time back.' : 'Retired some time back.';
 }
 
-// POPIDs with a bare Retirement row on LifeHistory_Log (the log keeps lines the cell has folded away).
+// POPIDs with a bare Retirement / Retired row on LifeHistory_Log or LifeHistory_Archive. The cell folds old lines
+// away and the log's Phase-11 trim (archiveLifeHistory.js, past 12,000 rows) moves every Cycle older than 12 to the
+// archive — on C119 live the archive holds the only retirement line of six of the 41 (agy review 2026-12-08 §1).
+// The log is required; the archive exists only once a trim has run, so a missing archive is read as empty and
+// counted (archiveRead false), never guessed.
 function retireeLoggedRetirements_(ctx) {
-  var out = {};
-  var sh = ctx.ss ? ctx.ss.getSheetByName('LifeHistory_Log') : null;
-  if (!sh) throw new Error('engine.369 Task 3: LifeHistory_Log not found — the catch-up cannot tell who already has a line');
-  var lastRow = sh.getLastRow();
-  if (lastRow < 2) return out;
-  var head = sh.getRange(1, 1, 1, sh.getLastColumn()).getValues()[0];
-  var iP = head.indexOf('POPID'), iT = head.indexOf('EventTag');
-  if (iP < 0 || iT < 0) throw new Error('engine.369 Task 3: LifeHistory_Log has no POPID / EventTag column');
-  var lo = Math.min(iP, iT), span = Math.abs(iP - iT) + 1;
-  var vals = sh.getRange(2, lo + 1, lastRow - 1, span).getValues();
-  for (var r = 0; r < vals.length; r++) {
-    var tag = String(vals[r][iT - lo] == null ? '' : vals[r][iT - lo]).trim();
-    if (/^(Retirement|Retired)$/i.test(tag)) out[String(vals[r][iP - lo]).trim()] = true;
+  var out = {}, read = { log: 0, archive: 0, archiveRead: false };
+  var tabs = ['LifeHistory_Log', 'LifeHistory_Archive'];
+  for (var k = 0; k < tabs.length; k++) {
+    var sh = ctx.ss ? ctx.ss.getSheetByName(tabs[k]) : null;
+    if (!sh) {
+      if (k === 0) throw new Error('engine.369 Task 3: LifeHistory_Log not found — the catch-up cannot tell who already has a line');
+      continue;
+    }
+    var lastRow = sh.getLastRow();
+    if (k === 1) read.archiveRead = true;
+    if (lastRow < 2) continue;
+    var head = sh.getRange(1, 1, 1, sh.getLastColumn()).getValues()[0];
+    var iP = head.indexOf('POPID'), iT = head.indexOf('EventTag');
+    if (iP < 0 || iT < 0) throw new Error('engine.369 Task 3: ' + tabs[k] + ' has no POPID / EventTag column');
+    var lo = Math.min(iP, iT), span = Math.abs(iP - iT) + 1;
+    var vals = sh.getRange(2, lo + 1, lastRow - 1, span).getValues();
+    for (var r = 0; r < vals.length; r++) {
+      var tag = String(vals[r][iT - lo] == null ? '' : vals[r][iT - lo]).trim();
+      if (/^(Retirement|Retired)$/i.test(tag)) { out[String(vals[r][iP - lo]).trim()] = true; if (k === 0) read.log++; else read.archive++; }
+    }
   }
-  return out;
+  return { byPop: out, read: read };
 }
 
 function runRetireeCatchUp_(ctx, dials, ix, cycle, cal) {
   var moved = [];
-  var counts = { retired: 0, lines: 0, employers: 0, titles: 0, pensions: 0, kept: 0 };
+  var counts = { retired: 0, lines: 0, employers: 0, titles: 0, pensions: 0, kept: 0, archiveRead: false };
   if (!dials.cycle || Number(cycle) !== dials.cycle) return { rows: moved, counts: counts, ran: false };
   var rows = ctx.ledger.rows, header = ctx.ledger.headers;
-  var logged = retireeLoggedRetirements_(ctx);
+  var found = retireeLoggedRetirements_(ctx), logged = found.byPop;
+  counts.archiveRead = found.read.archiveRead;
   for (var r = 0; r < rows.length; r++) {
     var row = rows[r];
     if (String(row[ix.status] == null ? '' : row[ix.status]).trim().toLowerCase() !== 'retired') continue;

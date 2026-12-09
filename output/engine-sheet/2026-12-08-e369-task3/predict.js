@@ -6,7 +6,8 @@ const W = process.argv[2] || '/root/GodWorld';
 if (process.argv[3]) process.env.GODWORLD_SHEET_ID = process.argv[3];
 const { getSheetData } = require('/root/GodWorld/lib/sheets');
 (async () => {
-  const [L, LOG, econ] = [await getSheetData('Simulation_Ledger'), await getSheetData('LifeHistory_Log'), await getSheetData('Economic_Parameters')];
+  const [L, LOG, ARC, econ] = [await getSheetData('Simulation_Ledger'), await getSheetData('LifeHistory_Log'), await getSheetData('LifeHistory_Archive'), await getSheetData('Economic_Parameters')];
+  const tab = T => ({ getLastRow: () => T.length, getLastColumn: () => T[0].length, getRange: (r, c, nr, nc) => ({ getValues: () => T.slice(r - 1, r - 1 + nr).map(x => x.slice(c - 1, c - 1 + nc)) }) });
   const sb = { Logger: { log() {} }, console, openSimSpreadsheet_: () => ({ getSheetByName: n => n === 'Economic_Parameters' ? { getDataRange: () => ({ getValues: () => econ }) } : null }) };
   vm.createContext(sb);
   for (const f of ['utilities/citizenDerivation.js', 'phase05-citizens/educationCareerEngine.js', 'phase05-citizens/generationalWealthEngine.js', 'phase04-events/generationalEventsEngine.js'])
@@ -15,8 +16,7 @@ const { getSheetData } = require('/root/GodWorld/lib/sheets');
   const rows = L.slice(1).map(r => r.slice());
   const logRows = [];
   const ctx = { config: { pensionShare: 0.4, pensionShareMediaCivic: 0.6, retireeCatchUpCycle: 121, retireeKeepsJob: 'POP-00128,POP-00129,POP-00755' }, now: 'predict', summary: { cycleId: 121 },
-    ledger: { headers: H, rows }, ss: { getSheetByName: n => n === 'LifeHistory_Log' ? { getLastRow: () => LOG.length, getLastColumn: () => LOG[0].length,
-      getRange: (r, c, nr, nc) => ({ getValues: () => LOG.slice(r - 1, r - 1 + nr).map(x => x.slice(c - 1, c - 1 + nc)) }) } : null } };
+    ledger: { headers: H, rows }, ss: { getSheetByName: n => n === 'LifeHistory_Log' ? tab(LOG) : n === 'LifeHistory_Archive' ? tab(ARC) : null } };
   sb.queueAppendIntent_ = (c, tab, row) => logRows.push(row); sb.inWorldStamp_ = () => 'Y3C17';
   const dials = sb.retireeCatchUpDials_(ctx);
   const res = sb.runRetireeCatchUp_(ctx, dials, { pop: i('POPID'), status: i('Status'), life: i('LifeHistory'), lastU: i('LastUpdated'), first: i('First'), last: i('Last'),

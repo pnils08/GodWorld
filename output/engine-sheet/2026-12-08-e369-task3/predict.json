@@ -1,11 +1,12 @@
 {
  "counts": {
   "retired": 41,
-  "lines": 31,
+  "lines": 25,
   "employers": 37,
   "titles": 29,
   "pensions": 34,
-  "kept": 3
+  "kept": 3,
+  "archiveRead": true
  },
  "rows": [
   {
@@ -21,7 +22,7 @@
      "BIZ-00005"
     ]
    },
-   "line": "Retired from Manager, Oakland A's, some time back."
+   "line": null
   },
   {
    "pop": "POP-00125",
@@ -151,7 +152,7 @@
      "Retired Server"
     ]
    },
-   "line": "Retired from Server, some time back."
+   "line": null
   },
   {
    "pop": "POP-00302",
@@ -220,7 +221,7 @@
      "Retired Immigrant Legal Aid Worker"
     ]
    },
-   "line": "Retired from Immigrant Legal Aid Worker, some time back."
+   "line": null
   },
   {
    "pop": "POP-00321",
@@ -289,7 +290,7 @@
      "Retired Carpet Installer"
     ]
    },
-   "line": "Retired from Carpet Installer, some time back."
+   "line": null
   },
   {
    "pop": "POP-00360",
@@ -496,7 +497,7 @@
      "Retired Commercial Painter"
     ]
    },
-   "line": "Retired from Commercial Painter, some time back."
+   "line": null
   },
   {
    "pop": "POP-00473",
@@ -538,7 +539,7 @@
      "BIZ-00032"
     ]
    },
-   "line": "Retired from Estuary Power & Gas Engineer, some time back."
+   "line": null
   },
   {
    "pop": "POP-00668",

@@ -257,3 +257,23 @@ Sharon Okafor's lifestyle record (`scripts/buildLifestyleSlice.js`, as on branch
 | New mood lines | **no in practice** — tagged `evening:vibe` (generateCitizensEvents.js:2184-2188); `vibe` is not in `EVENING_RANK`, so the lines sort last and fall past the 30-person cap on a busy night | add `vibe` to the rank |
 
 Also on the night's other readers: Mason Ortega (dinner rooms), Kai Marston (art-scene events), Celeste Tran (what the city watched) — the plan at pickup checks each the same way.
+
+## agy's mood lines, checked — and the ECL as their home (builder 2026-12-09: research-build's drafts "safe"; "consider the ECL to have as much variety as possible")
+
+`output/antigravity/2026-12-09-moodline-ideas.md`: 65 lines over the 13 moods the night sets, four voices each (regular, stayed home, dragged out, put out), each with a first pick.
+
+**Claims checked at the line (2026-12-09):** every placeholder is on the snapshot — crowdHotspots, nightSpots (name / neighborhood / bizId), restaurants, cityEvents, tv, movies, sportsBroadcast, eveningSports, streamingTrend, foodTrend, famousSeen (finalizeCycleState.js:407-456; live C119 PREV_EVENING_JSON keys) — confirmed. The snapshot carries no weather field — confirmed. Mood conditions (buildNightLife.js:223-249) — confirmed. `quiet` set at volume ≤ 3 while the quiet line fires at ≤ 2 (generateCitizensEvents.js:2176) — confirmed. `tense` double-voices `eveningSafety` (both set at chaos ≥ 3, cityEveningSystems.js:267) — confirmed. Live proof of grok's two-volume defect: the C119 snapshot reads `nightlifeVibe: quiet` with `nightlifeVolume: 10`.
+
+**Lines that break a rule as written (fix or drop before any load):**
+- `{eveningSports}` is the raw feed text joined with ` | ` — unusable inside a sentence (sports-fever 3, game-night 2).
+- "third-quarter call", "free throw" — basketball words on a night that may be the A's (sports-fever 1, game-night 1): aim with the ECL's `oaksplayed` / `asplayed`.
+- "saw half of {homeHood} wearing team colors" (game-night 5) — the invented citywide sports mood the atmosphere gate exists to stop.
+- "went for free sparkling water at a {homeHood} gallery" (art-scene 1) — puts a gallery in any citizen's hood; use the event's hood or a `hood=` condition.
+- "sirens rolled past the avenue for the second time" (tense 1) — invents an incident; agy itself recommends `tense` stay silent beside the safety lines.
+- Any line that puts the citizen inside `{spot}` / `{restaurant}` / `{event}` must follow the rule the engine already uses for "spent last night at" (a resident of the place's hood, or an out-and-about citizen — previousEveningPool_) and carry the place's BIZ_ID tag, so the visit is the business's too and reporters' cards can name the room.
+
+**The ECL today (live sheet, 2026-12-09):** 1,290 rows, 1,173 active lines, 38 fragments. Evening (`source:prevEvening`): **6 lines**, five pinned to Jack London or Downtown. Two of the six state a game with no condition: "left the playoff watch party with hoarse vocals and sticky shoes" and "…the crowd hums with post-game energy" — a Jack London resident can draw them in a week with no game (the same leak as the texture triggers; the `clubplayed` condition exists and is not on the rows).
+
+**What the ECL gives that code lines cannot:** a row per line with Weight and Conditions, retuned on the sheet with no deploy; the 40-draws-a-Cycle row cap that spreads mass to the long tail; conditions on who the citizen is — `fandom` (the yeller vs the annoyed diner), `oaksplayed` / `asplayed`, `hood`, `band` / `children` (the porch candy line), `retired`, `lifestate`, `wealth`, `warmth`.
+
+**What engine.387 must add for mood lines to live there:** (1) night conditions on the DSL — the mood, the volume, the safety word of the previous evening; (2) slots filled from the previous-evening snapshot — the night spot, the restaurant, the city event, the show, the busiest hood — offered only when the snapshot has one and the citizen could have been there; (3) the `outabout` dial as a condition, so the stayed-home voice goes to people who stay home. Then the lines are sheet rows: agy's passing lines first (about 55), each aimed by condition, and more added without code.

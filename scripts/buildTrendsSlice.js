@@ -171,8 +171,12 @@ function build(cycle, { root, beats, profiles }) {
     const night = K.carriedEvening(root, Number(cycle) - 1);
     const slate = night ? [...new Set([].concat(night.ev.tv || [], night.ev.movies || [], night.ev.sportsBroadcast ? [night.ev.sportsBroadcast] : [])
       .map(t => String(t || '').trim()).filter(Boolean))].sort((a, b) => b.length - a.length) : [];
-    for (const r of life.filter(r => /^POP-\d+$/i.test(String(r.POPID || '').trim()) && /(^|\|)evening:(watched|watchedSports)(\||$)/.test(String(r.EventTag || '')))) {
-      const title = slate.find(t => String(r.EventText).includes(t));
+    for (const r of life.filter(r => /^POP-\d+$/i.test(String(r.POPID || '').trim()) && /(^|\|)evening:(watched|watchedSports)(\||$)/.test(String(r.EventTag || '')) &&
+      /(^|\|)source:prevEvening(\||$)/.test(String(r.EventTag || '')))) {
+      // agy F2: whole words, case kept — a title never matches inside a longer word, and the movie "Last Night" never
+      // matches "last night". Titles in these lines are filled from the same carried slate (generateCitizensEvents.js), so an
+      // uncarried longer title holding a carried one is not a case the engine writes.
+      const title = slate.find(t => new RegExp('(^|[^A-Za-z0-9])' + t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '([^A-Za-z0-9]|$)').test(String(r.EventText)));
       if (!title) continue;
       if (!byTitle.has(title)) byTitle.set(title, []);
       byTitle.get(title).push(r);

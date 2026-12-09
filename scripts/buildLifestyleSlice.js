@@ -80,11 +80,9 @@ function gameNightLines(beats, cycle) {
 }
 
 function eveningSnapshotFacts(root, cycle) {
-  const rel = 'output/carry_forward_c' + cycle + '.json';
-  let ev;
-  try { ev = JSON.parse(JSON.parse(fs.readFileSync(path.join(root, rel), 'utf8')).PREV_EVENING_JSON.json); } catch (_) { return []; }
-  if (!ev || Number(ev.cycle) !== Number(cycle)) return [];
-  const src = rel + ' PREV_EVENING_JSON (the engine\'s evening snapshot, C' + cycle + ')';
+  const night = K.carriedEvening(root, cycle);   // this Cycle's own evening (carry_forward_c{N})
+  if (!night) return [];
+  const { ev, src } = night;
   const out = [];
   const crowds = Object.entries(ev.topCrowds || {}).filter(([h, n]) => h && Number(n) > 0);
   if (crowds.length) out.push({ text: 'Evening crowds C' + cycle + ' (crowd score by neighborhood): ' + crowds.map(([h, n]) => h + ' ' + n).join(', '), src });
@@ -147,9 +145,26 @@ function build(cycle, { root, beats, profiles }) {
   }
   const evenings = eveningLines(beats, cycle).concat(gameNightLines(beats, cycle))
     .sort((a, b) => (EVENING_RANK.indexOf(a.kind) + 1 || 99) - (EVENING_RANK.indexOf(b.kind) + 1 || 99));
+  // engine.387 Task 10 (a), agy F1: a flat rank let one bulk kind fill PEOPLE_CAP (C119: 23 city-buzz nightlife lines
+  // ahead of 28 game-night lines, none of which reached her). Each citizen keeps their highest-ranked line, then the
+  // places are dealt one per kind per round in rank order — every kind on the night's record gets a citizen, a night
+  // out in a named room still leads.
+  const byKind = new Map();
+  const seenPop = new Set();
+  for (const e of evenings) {
+    if (seenPop.has(e.popid)) continue;
+    seenPop.add(e.popid);
+    if (!byKind.has(e.kind)) byKind.set(e.kind, []);
+    byKind.get(e.kind).push(e);
+  }
+  const dealt = [];
+  for (let round = 0, more = true; more; round++) {
+    more = false;
+    for (const list of byKind.values()) if (round < list.length) { dealt.push(list[round]); more = true; }
+  }
   // pipeline.131 Cut 1 (G17): a source:prevEvening line is the night before this Cycle (the prior Cycle's evening the
   // engine carried in, PREV_EVENING_JSON), not a C<N> evening.
-  for (const e of evenings) add(e.popid, (e.kind === 'gameNight' ? 'game night C' + cycle : 'the night before C' + cycle) + ': ' + e.text);
+  for (const e of dealt) add(e.popid, (e.kind === 'gameNight' ? 'game night C' + cycle : 'the night before C' + cycle) + ': ' + e.text);
 
   if (!facts.length && !people.length) return K.emptySlice(SEAT, cycle, 'nothing on the evening record this cycle');
   return K.makeSlice(SEAT, cycle, beats, {

@@ -768,6 +768,12 @@ try {
       lh('POP-92003', 'evening:watched', 'watched Not Carried last night')] } });
   const wm = (tbm().facts.find(f => /^Who watched what/.test(f.text)) || {}).text || '';
   ok('trends (engine.387): a $SHOW mood line and UNDOCKED count; an uncarried title does not', wm === 'Who watched what, the night before C' + CYCLE + ': Pin Show 1, UNDOCKED 1 (citizens\' own evening lines)');
+  // agy F2: a title matches as whole words, case kept
+  carry(r7, CYCLE - 1, { tv: ['Art'], movies: ['Last Night'], sportsBroadcast: '' });
+  const wb = (trends.SEAT.build(CYCLE, { root: r7, profiles: prof8, beats: { Cultural_Ledger: [], Neighborhood_Demographics: [demo('Pin Heights', 100, 10, 15)],
+    LifeHistory_Log: [lh('POP-92001', 'evening:watched', 'watched Artful Hands last night'), lh('POP-92002', 'evening:watched', 'stayed in last night'),
+      lh('POP-92003', 'evening:watched', 'put Art on and dozed off last night')] } }).facts || []).find(f => /^Who watched what/.test(f.text));
+  ok('trends (agy F2): whole-word, case-kept titles', !!wb && wb.text === 'Who watched what, the night before C' + CYCLE + ': Art 1 (citizens\' own evening lines)');
   fsx3.rmSync(path.join(r7, 'output', 'carry_forward_c' + (CYCLE - 1) + '.json'));
   ok('trends (engine.387): no snapshot for that night, no tally', !(tbm().facts || []).some(f => /^Who watched what/.test(f.text)));
   carry(r7, CYCLE - 2, { tv: ['Pin Show'] });   // a snapshot of another Cycle is not that night's
@@ -869,6 +875,20 @@ try {
   ok('sharon (engine.387): nightOut, cityEvent, vibe, gameNight, crowd in that order',
     sh.citizens.map(c => c.popid).join(',') === 'POP-93005,POP-93004,POP-93003,POP-93002,POP-93001');
   ok('sharon (engine.387): a game-night line is labelled this Cycle\'s game night', JSON.stringify(sh.citizens.find(c => c.popid === 'POP-93002')).includes('game night C' + CYCLE + ': yelled'));
+
+  // agy F1: 40 city-buzz lines ranked above them do not starve the mood and game-night lines; one line per citizen, best kept
+  const many = Array.from({ length: 40 }, (_, i) => 'POP-94' + String(i).padStart(3, '0'));
+  const profMany = new Map(prof9);
+  for (const id of many) profMany.set(id, { POPID: id, Name: 'Pin Buzz ' + id, RoleType: 'Clerk', Neighborhood: 'Uptown', Status: 'Active' });
+  const shc = lifestyle.SEAT.build(CYCLE, { root: r9, profiles: profMany, beats: { LifeHistory_Log: many.map(id => lh(id, 'source:prevEvening|evening:nightlife', 'still feeling the energy from last night\'s city buzz'))
+    .concat([lh('POP-93003', 'source:prevEvening|evening:vibe|nightmood:quiet', 'heard nothing but one late bus last night'),
+      lh('POP-93002', 'source:sports|gameNight|club:Oaks', 'yelled at the Oaks broadcast all night'),
+      lh('POP-93005', 'source:prevEvening|evening:crowd', 'joined the crowd uptown last night'),
+      lh('POP-93005', 'source:prevEvening|evening:nightOut', 'spent last night at Pin Tavern')]) } });
+  const shIds = shc.citizens.map(c => c.popid);
+  ok('sharon (agy F1): mood and game-night citizens reach the list past 40 higher-ranked lines', shIds.includes('POP-93003') && shIds.includes('POP-93002'));
+  ok('sharon (agy F1): a night out in a named room still leads', shIds[0] === 'POP-93005');
+  ok('sharon (agy F1): a citizen keeps their best line only', JSON.stringify(shc.citizens.find(c => c.popid === 'POP-93005')).includes('Pin Tavern') && !JSON.stringify(shc.citizens).includes('joined the crowd uptown'));
 
   // (c) Mason: distinct citizens by PlaceId, diners apart from a night out, the game-week mark from that night
   carry({ restaurants: [{ name: 'Pin Kitchen', neighborhood: 'Uptown', bizId: 'BIZ-93001', gameWeek: true }], nightSpots: [{ name: 'Pin Tavern', neighborhood: 'Uptown', bizId: 'BIZ-93002' }] });

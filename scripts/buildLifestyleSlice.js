@@ -7,6 +7,8 @@
  * The record as the engine wrote it this Cycle, no line made the story:
  *   output/world_summary_c{N}.md  ## Evening Texture (Riley_Digest): venues, nightlife, city events, sightings, media
  *   output/world_summary_c{N}.md  ## What Moved › city-event, lifestyle-sighting, game-night-texture rows
+ *   Oakland_Sports_Feed (read fail-soft) — the Cycle's Oaks / A's game results; LifeHistory_Log Undocked-Audience — the
+ *     UNDOCKED night (builder 2026-12-08: these events land, covered as her lifestyle angle; no angle is written for her)
  *   output/carry_forward_c{N}.json PREV_EVENING_JSON — the engine's evening snapshot: crowd score by hood, evening
  *     safety and traffic, where the famous were seen (pipeline.131 Cut 6, N3)
  *   LifeHistory_Log (this Cycle, source:prevEvening) — each citizen's own line about the night before:
@@ -24,7 +26,7 @@ const K = require('./beatSliceKit');
 const SEAT = {
   slug: 'sharon-okafor', name: 'Sharon Okafor', popid: 'POP-00159', desk: 'culture',
   kind: 'beat-lifestyle', domain: 'lifestyle', artifact: 'lifestyle', builder: 'buildLifestyleSlice.js',
-  version: 'LIFESTYLE-SLICE-5', nameRe: /sharon\s*okafor/i,
+  version: 'LIFESTYLE-SLICE-6', nameRe: /sharon\s*okafor/i,
   tabs: ['LifeHistory_Log'],
   approach: '',
   roomIsYours: '',
@@ -81,6 +83,31 @@ function eveningSnapshotFacts(root, cycle) {
   return out;
 }
 
+function gameNightFacts(root, cycle, beats) {
+  let feed = beats.Oakland_Sports_Feed;
+  if (!feed) { try { feed = K.loadBeatTabs(root, cycle, ['Oakland_Sports_Feed']).Oakland_Sports_Feed; } catch (_) { feed = []; } }
+  const out = [];
+  for (const r of (feed || []).filter(r => String(r.Cycle) === String(cycle) && String(r.EventType || '').trim() === 'game-result' && /^(Oaks|A's)$/.test(String(r.TeamsUsed || '').trim()))) {
+    const first = (String(r.Notes || '').trim().match(/^.*?[.!?](?=\s|$)/) || [String(r.Notes || '').trim()])[0];
+    if (!first) continue;
+    out.push({ text: 'Game night C' + cycle + ' (' + String(r.TeamsUsed).trim() + '): ' + first + (r.FanSentiment ? ' Fans: ' + String(r.FanSentiment).trim() + '.' : ''),
+      src: 'output/beats/Oakland_Sports_Feed.jsonl @C' + cycle + ' game-result' });
+  }
+  // UNDOCKED: the citizens' own lines about the show's night — how many, where, doing what (watch / wager / argue …)
+  const und = (beats.LifeHistory_Log || []).filter(r => String(r.Cycle) === String(cycle) && /(^|\|)Undocked-Audience(\||$)/.test(String(r.EventTag || '')) &&
+    /^POP-\d+$/i.test(String(r.POPID || '').trim()));
+  if (und.length) {
+    const tally = key => { const m = new Map(); for (const r of und) { const k = key(r); if (k) m.set(k, (m.get(k) || 0) + 1); } return [...m.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])); };
+    const who = new Set(und.map(r => String(r.POPID).trim().toUpperCase())).size;
+    const hoods = tally(r => String(r.Neighborhood || '').trim());
+    const kinds = tally(r => (String(r.EventTag).match(/ecl:kind:([^|]+)/) || [])[1] || 'watch');
+    out.push({ text: 'UNDOCKED night C' + cycle + ': ' + und.length + ' lines from ' + who + ' citizens — where: ' + hoods.slice(0, 5).map(([h, n]) => h + ' ' + n).join(', ') +
+      (hoods.length > 5 ? ' (and ' + (hoods.length - 5) + ' more neighborhoods)' : '') + '; doing: ' + kinds.map(([k, n]) => n + ' ' + k).join(', '),
+      src: 'output/beats/LifeHistory_Log.jsonl @C' + cycle + ' Undocked-Audience' });
+  }
+  return out;
+}
+
 function build(cycle, { root, beats, profiles }) {
   const ws = summaryLines(root, cycle);
   const facts = [];
@@ -94,6 +121,9 @@ function build(cycle, { root, beats, profiles }) {
   // the food trend repeats the summary, and its nightlife volume / streaming trend are other fields of the same
   // name. Read fail-soft: no file, or a snapshot of another Cycle, adds nothing.
   for (const f of eveningSnapshotFacts(root, cycle)) facts.push(f);
+  // builder 2026-12-08 ("Oaks, A's, Undocked events can land but covered as lifestyle angle"): the Cycle's game nights
+  // and the UNDOCKED night land as facts; the angle is hers, none is written here. The feed is read fail-soft.
+  for (const f of gameNightFacts(root, cycle, beats)) facts.push(f);
 
   const byName = new Map();
   for (const [popid, p] of profiles) if (p && p.Name) byName.set(String(p.Name).trim(), popid);

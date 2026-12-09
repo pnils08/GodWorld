@@ -815,6 +815,17 @@ try {
   ok('lifestyle: the food trend is not repeated from the snapshot', !t.some(x => /pin trend/.test(x)));
   snap(CYCLE - 1);
   ok('lifestyle: another Cycle\'s snapshot adds nothing', !lb().facts.some(f => /PREV_EVENING_JSON/.test(f.src)));
+  // builder 2026-12-08: Oaks / A's game nights and the UNDOCKED night land as facts (her angle, none written)
+  const feedRow = (team, type, notes) => ({ Cycle: String(CYCLE), TeamsUsed: team, EventType: type, Notes: notes, FanSentiment: 'excited' });
+  const und = (pop, kind, hood) => ({ POPID: pop, Cycle: String(CYCLE), EventTag: 'Undocked-Audience|source:undocked|ecl:kind:' + kind, EventText: 'at the bar for the show', Neighborhood: hood });
+  const gb = lifestyle.SEAT.build(CYCLE, { root: r9, profiles: new Map(), beats: {
+    Oakland_Sports_Feed: [feedRow('Oaks', 'game-result', 'The Oaks beat Pin City at home, 101 - 99. More detail follows.'), feedRow("A's", 'game-result', "The A's won 3-2 in ten."),
+      feedRow("A's", 'trade-recap', 'A trade happened.'), feedRow('NBA', 'game-result', 'Another league game.')],
+    LifeHistory_Log: [und('POP-94101', 'wager', 'Pin Row'), und('POP-94102', 'argue', 'Pin Row'), und('POP-94102', 'argue', 'Pin Square')] } });
+  const gt = gb.facts.map(f => f.text);
+  ok('lifestyle: an Oaks game night lands, first sentence + fans', gt.includes('Game night C' + CYCLE + ' (Oaks): The Oaks beat Pin City at home, 101 - 99. Fans: excited.'));
+  ok("lifestyle: an A's game night lands; a trade and another league's game do not", gt.includes("Game night C" + CYCLE + " (A's): The A's won 3-2 in ten. Fans: excited.") && !gt.some(x => /trade happened|Another league/.test(x)));
+  ok('lifestyle: the UNDOCKED night — lines, distinct citizens, where, doing', gt.includes('UNDOCKED night C' + CYCLE + ': 3 lines from 2 citizens — where: Pin Row 2, Pin Square 1; doing: 2 argue, 1 wager'));
   fsx5.rmSync(r9, { recursive: true, force: true });
 }
 

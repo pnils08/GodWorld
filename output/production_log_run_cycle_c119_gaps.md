@@ -352,6 +352,13 @@ Bench C122 (SANDBOX 1004 @301, engine.369 Cut 2, 2026-12-08): POP-00863, Status 
 - **Seen:** Angela Reyes C119 Tue 12-08 18:15 (6 of 6 calls, 69,325 in / 491 out, "OpenRouter returned empty"); earlier Hal Richmond C112 and C116, P Slayer C113, Anthony Raines C115 (fanout-*.write.results.json "produced no draft").
 - **Not done:** no fix in pipeline.131 (not this job's line). Candidate: log `finishReason`; give writers the worker's late-call answer ("tool budget exhausted — compose from what you have").
 
+### G-EC52 [undocked] A pilot's handoff is lost when the summary call fails, and the client calls it "session too short" — MEDIUM
+
+- **What:** Tue 12-08 20:30 run, pilot Ricky Wilton (POP-00215, cast-5). The window stop worked (pipeline.129 Task 7: exit 0, no kill, shutdown 2.9 s, the in-flight mine returned a tool error). Then "Generating session handoff..." at 20:50:42 and "No handoff generated (session too short)" at 20:50:45 — a 20-minute, 33-call flight. Sidecar `handoffSaved: false`; no TODO.md in `output/kimi/spacemolt-phase0/commander/sessions/undocked-pop00215/`. Wu (cast-6) the same night saved both.
+- **Why it reads "too short":** `generateSessionHandoff` (`commander/src/loop.ts:446-500`) returns null on three paths — fewer than 4 messages, an empty reply, or any thrown error (the `catch` drops it; timeout is 20 s, this took 3 s) — and `commander.ts:517` logs every null as "session too short". The real cause (likely the summary model call failing or returning no text) is not in the log. Not proven which.
+- **Effect:** Wilton returns later this week with no handoff and no TODO.md — the same outcome G-EC46 / Task 7 set out to end, by a different door.
+- **Owed:** the client logs the real reason (error text, or "empty reply", or the message count) and retries the summary call once before giving up. pipeline.129 owns the client.
+
 ## LEG: /city-hall (G-R)
 
 - G-R (AUTO): sanity-read FAIL-SCOPED — INIT-009, INIT-012 excluded from the write, rest applied — see output/cron-civic/gate_c119.json

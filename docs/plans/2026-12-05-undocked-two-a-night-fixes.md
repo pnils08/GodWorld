@@ -43,6 +43,7 @@ pointers:
 |---|---|---|---|---|---|---|
 | Sun 12-06 | Rivera POP-00818 (cast-1), Diop POP-00929 (cast-2), both new | Undocked_Draw tab, TC 120 | new, BRIEF/7 | aired thru C119, leader Kimball-Ostrow; week: Rivera 10, Diop 5 | saved / saved | healthy 2/2 |
 | Mon 12-07 | Osei POP-01110 (cast-3), Samson POP-00186 (cast-4), both new | Undocked_Draw tab, TC 120 | new, BRIEF/7 | same leader; week 4 pilots (Osei 10 + 990 credits, Samson 10) | saved / **lost** — travel in flight, SIGKILL at 100 s (G-EC46) | healthy 2/2 |
+| Tue 12-08 | Wilton POP-00215 (cast-5), Wu POP-00823 (cast-6), both new | runner slots cast-5/6 (draw tab, TC 120) | new, BRIEF/7 | one leader, Kimball-Ostrow (38 rows) | **lost** / saved — Task 7's stop worked on both (window stop, exit 0, no kill, shutdown 2.9 s / 2.7 s; Wilton's in-flight mine returned a tool error at the stop); Wilton's summary call returned nothing in 3 s and the client logged it as "session too short" (G-EC52); no TODO.md in his session dir | healthy 2/2 (21:47) |
 
 Rotation (`pickPilot`: fewest flights this Cycle, then slot): Tue cast-5/6 (new), Wed Rivera + Diop return (first returning-pilot brief), Thu Osei + Samson (Samson with no TODO.md).
 
@@ -66,6 +67,8 @@ Rotation (`pickPilot`: fewest flights this Cycle, then slot): Tue cast-5/6 (new)
 | Tasks 1–3 diff | agy | `output/antigravity/2026-12-05-review-p129-tasks1-3.md` (brief `docs/for-claude-review/2026-12-05-es-brief-agy-p129-tasks1-3-diff.md`) | SHIP-WITH-FIXES. F1 (Saturday crossover candidates miss the week) verified, folded; F2 ("more points" for a newcomer) verified, folded; F4 (week Holder not backfilled) verified, folded; F3 (board lags a Sunday fire until the 20:30 recompute; the 07:30 / 12:30 Sunday wakes read the old cut) verified — builder 12-05: "Recount after the fire" → its own row, pipeline.130 (the run-cycle chain is not this row's file) |
 
 ## Changelog
+
+- 2026-12-08 (engine-sheet, S820) — Night 3 of 7 read (Tue 12-08), Task 7's first live night: both stops clean, no kill; Wilton's handoff still lost — the summary call came back empty and the client calls that "session too short" (G-EC52). Wu's saved.
 
 - 2026-12-08 (engine-sheet, S820) — Task 7 merged to the client main after agy's re-review (SHIP-WITH-FIXES, R1 folded); flies from Tue 12-08 20:30.
 

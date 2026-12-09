@@ -18,6 +18,12 @@
  * retired the chaos revenue cells that executed after this range (priority 100
  * vs 90) and replaced the week's revenue. Chaos reaches a business as a signed
  * event in the drift (chaosAtBusiness) and the ship as a carried offset.
+ * engine.386 (builder 2026-12-09: "Cut firm revenue"): on tax day the business tax
+ * comes out of that same write — every row with a BIZ_ID and stored revenue above 0
+ * ends the Cycle at its revenue less round(stored revenue x businessTaxRate), and the
+ * sum of those levies is the BUSINESS-TAX treasury row this function posts beside the
+ * range intent. One transfer: the city is credited what the firms were debited, to the
+ * dollar, or neither happens. Growth_Rate and the decline streak never see the levy.
  *
  * State: the distress streak and the success window ride the carry-forward
  * (S.businessDynamicsState → PREV_CYCLE_STATE_JSON.businessDynamics, engine.122
@@ -330,6 +336,12 @@ function bizMayorApproval_(ctx) {
 }
 
 function bizClamp_(n, lo, hi) { return Math.max(lo, Math.min(hi, n)); }
+// engine.386 — what one firm owes on tax day: the rate x its stored revenue (the sheet's number,
+// before this Cycle's growth), whole dollars. Blank or non-positive revenue owes nothing.
+function bizTaxLevy_(storedRevenue, rate) {
+  if (!(rate > 0) || storedRevenue === null || !(storedRevenue > 0)) return 0;
+  return Math.round(storedRevenue * rate);
+}
 
 // Pure: one business, one cycle. Returns { growth, revenue, drift, streak, win, disrupted, parts }.
 // engine.178 (S438): the owner's signed dial bands off Key_Personnel -> ledger DialState.
@@ -517,10 +529,13 @@ function bizDriftOne_(cfg, biz, prevState, inputs, cycle) {
   var g1 = bizClamp_(g0 + (Number(inputs.shipOffset) || 0), cfg.bizGrowthFloor, cfg.bizGrowthCeil);
   var growth = Math.round(g1 * 100) / 100;
   var shipApplied = Math.round((growth - Math.round(g0 * 100) / 100) * 100) / 100;
-  var revenue = biz.revenue === null ? null : Math.round(biz.revenue * (1 + growth / 100 / 52));
+  // engine.386: the tax-day levy comes off after the week's growth, on this one assignment — the
+  // closure floor, the hood tallies and the written cell all read the taxed number. 0 off tax day.
+  var taxLevy = Number(inputs.taxLevy) || 0;
+  var revenue = biz.revenue === null ? null : Math.round(biz.revenue * (1 + growth / 100 / 52)) - taxLevy;
   var streak = growth < 0 ? (Number(prevState.streak) || 0) + 1 : 0;
   return { growth: growth, revenue: revenue, drift: drift, streak: streak, win: win, disrupted: disrupted, cls: cls, ship: shipApplied,
-    parts: { ev: ev, vit: vitMod, pressure: pressure, shock: shock, noise: noise, ship: shipApplied - shipPrev, sports: sportsPp, settle: settle } };
+    parts: { ev: ev, vit: vitMod, pressure: pressure, shock: shock, noise: noise, ship: shipApplied - shipPrev, sports: sportsPp, settle: settle, tax: taxLevy } };
 }
 
 // engine.356 — how a hood performs, one number per hood in [-1, 1]: the weighted mean of every hood
@@ -623,6 +638,8 @@ function applyBusinessDynamics_(ctx) {
   var prev = (S.previousCycleState && S.previousCycleState.businessDynamics) || {};
   var ns = S.neighborhoodState || {};
   var mayorApproval = bizMayorApproval_(ctx);
+  // engine.386: this Cycle's business-tax rate — World_Config businessTaxRate on tax day, 0 otherwise.
+  var taxRate = businessTaxRateToday_(ctx, cycle), taxTotal = 0, taxFirms = 0;
   var chaosBiz = S.chaosBusinessFold || {};
   var chaosHood = S.chaosNeighborhoodFold || {};
   var initHood = S.initiativeNeighborhoodEffects || {};
@@ -715,7 +732,9 @@ function applyBusinessDynamics_(ctx) {
       if (stated > 0) { declines[id] = stated; out.shed += stated; }
       state[id] = [Number(ps.streak) || 0, 0, ps.closed];
       closures.push({ id: id, name: String(iNm >= 0 ? row[iNm] : id), hood: hood, sector: String(row[iSec] || ''), closedCycle: ps.closed, stated: stated });
-      revCol.push([biz.revenue === null ? row[iRev] : biz.revenue]);
+      var windLevy = bizTaxLevy_(biz.revenue, taxRate);   // engine.386: a row still on the ledger with revenue pays, as the city always summed it
+      if (windLevy) { taxTotal += windLevy; taxFirms++; }
+      revCol.push([biz.revenue === null ? row[iRev] : biz.revenue - windLevy]);
       growCol.push([cfg.bizGrowthFloor]);
       continue;
     }
@@ -748,10 +767,12 @@ function applyBusinessDynamics_(ctx) {
       mayorApproval: mayorApproval,
       ownerDriveHigh: ownerB ? dialHigh_(ownerB.drive, 2) : 0,
       ownerExpandMult: pressureBar_(ctx, 'dialOwnerDriveExpandMult'),
-      sportsWeek: barTerm   // engine.205 slice D
+      sportsWeek: barTerm,   // engine.205 slice D
+      taxLevy: bizTaxLevy_(biz.revenue, taxRate)   // engine.386
     };
     biz.stated = stated;   // engine.193 (b): the institution scope
     var d = bizDriftOne_(cfg, biz, ps, inputs, cycle);
+    if (d.parts.tax) { taxTotal += d.parts.tax; taxFirms++; }
     // G-EC50 (C111 read): the settle was computed per row and never shown, so an institution
     // that held flat (AC Transit 12.00 → 12.00) could only be inferred. One line each — the
     // settle, the capped drift and the drift's pre-vol parts, the ship — so the read is a number.
@@ -863,6 +884,18 @@ function applyBusinessDynamics_(ctx) {
   S.businessDeclines = declines;   // runCareerEngine_ folds these into careerSignals.businessDeltas[id].lost
   S.businessClosures = closures;   // archiveClosedBusinesses_ (Phase 11) reads these
 
+  // engine.386: the credit, queued beside the debit. taxRate is above 0 only on a business tax
+  // day with a treasury to receive it (businessTaxRateToday_); the row is the sum of the levies
+  // in revCol, so the two cannot differ. S.businessTax carries the number to the city's tax-day line.
+  if (taxRate > 0) {
+    var taxRow = postTreasuryRevenue_(ctx, 'BUSINESS-TAX', taxTotal,
+      taxFirms + ' firms paid ' + (Math.round(taxRate * 10000) / 100) + '% of revenue, taken from their Annual_Revenue', true);
+    if (!taxRow) throw new Error('engine.386 tax day: the BUSINESS-TAX row did not post — no revenue written this Cycle');
+    S.treasury.lastBusinessTaxCycle = cycle;
+    S.businessTax = { total: taxTotal, firms: taxFirms, rate: taxRate };
+    out.taxFirms = taxFirms; out.taxTotal = taxTotal;
+    Logger.log('applyBusinessDynamics_ engine.386 tax day: ' + taxFirms + ' firms paid $' + taxTotal + ' at rate ' + taxRate);
+  }
   var n = bl.length - 1;
   if (iGrow === iRev + 1) {
     var both = [];
@@ -998,6 +1031,7 @@ if (typeof module !== 'undefined' && module.exports) {
     bizHoodScores_: bizHoodScores_,       // engine.356
     bizIsFranchise_: bizIsFranchise_,     // engine.356
     applyBusinessDynamics_: applyBusinessDynamics_,
+    bizTaxLevy_: bizTaxLevy_,
     archiveClosedBusinesses_: archiveClosedBusinesses_,
     BIZ_ARCHIVE_HEADERS: BIZ_ARCHIVE_HEADERS,
     BIZ_CLASS_MINT_REVENUE: BIZ_CLASS_MINT_REVENUE,

@@ -75,7 +75,12 @@ function deriveLifeState_(f) {
   var roleLc = String(f.roleType || "").trim().toLowerCase();
   var occ = String(f.occupation || "").trim();
   var working;
-  if (statusNorm === "retired") working = "retired";
+  // engine.369 Cut 2: a retiree in hospital, recovering or in custody carries that Status; the title the
+  // retirement event wrote ("Retired <title>") still says they have no workplace.
+  // Cut 3: or the stage the event set — a retiree titled "Former …" / "Ex-…" has no "Retired" prefix.
+  var retiredInCare = statusNorm !== "" && statusNorm !== "active" &&
+    (/^retired\b/.test(roleLc) || /^retired\b/i.test(occ) || String(f.careerStage || "").trim().toLowerCase() === "retired");
+  if (statusNorm === "retired" || retiredInCare) working = "retired";
   else if (band === "child" || band === "teen" || roleLc === "student" || occ.toLowerCase() === "student") working = "student";
   else if (occ) working = "working";
   else working = "none";

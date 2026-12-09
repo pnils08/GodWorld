@@ -1,0 +1,40 @@
+##### C122: post121 -> post122 (simYear 2042)
+fire: ok true state checkpointed ranMs 209296 lifecycle checkpointed checkpoint {"forced":false,"saveMs":3499,"gen":"c122-1796748035354"} persistErrors n/a timing.totalMs 187670
+   phases 127, not ok []; Phase4-ChaosCars {"phase":"Phase4-ChaosCars","ms":579,"ok":true} Phase5-Bonds {"phase":"Phase5-Bonds","ms":4011,"ok":true} Phase5-Generational {"phase":"Phase5-Generational","ms":2681,"ok":true}
+a. Engine_Errors 10 -> 12; new 2; naming engine.369/bondEngine/processGCCourtship_/chaos/generational: 0
+   NEW EE: ["2026-12-08T16:40:41.511Z",122,"Phase10-Checkpoint","engine.95: Cycle 122 checkpointed at the commit boundary — gen c122-1796748035354, 201 s elapsed, save 3 s, 134 chunk(s), 5332341 chars; resume trigger 3878462042532741120 armed"]
+   NEW EE: ["2026-12-08T16:44:01.451Z",122,"Phase11-CheckpointResumed","engine.95: Cycle 122 resumed from gen c122-1796748035354 — 132 logical phases, resume 116 s"]
+   World_Config cycleCount 122; pensionShare 0.4; pensionShareMediaCivic 0.6
+b. Relationship_Bonds rows 907 -> 976; ACTIVE with a Retired side: 34 -> 36
+   new bonds this fire 69; involving a Retired POPID 2
+   NEW RETIREE BOND srjsn03a neighbor active POP-00349(Retired, age 75) x POP-00443(Retired, age 73) origin neighborhood notes "Neighbors across the Laurel–Fruitvale line."
+   NEW RETIREE BOND 2rjl82ef neighbor active POP-00360(Retired, age 72) x POP-00319(Active, age 42) origin neighborhood notes "Neighbors in Temescal."
+   existing retiree bonds that changed type/status: 1
+   CHANGED qnjjztr6 POP-00209 x POP-00321: professional/active -> friendship/active notes "Close quarters, little common ground. [Settled into professional respect C111] [Deepened into friendship C122]"
+   existing retiree bonds whose Intensity moved: 36
+c. wedding lines 2; on-ledger rows newly married 2; new ledger rows (mints) 2
+   LINE POP-00447 Wedding :: married Idalia Okonkwo; a household begins in Lake Merritt
+   LINE POP-00906 Wedding :: married Tyler Filet; a household begins in Lake Merritt
+   MARRIED POP-00447 Tyler Filet age 56 (Active) spouse POP-00906 Idalia Okonkwo age 44 on-ledger
+     on-ledger watched cells changed: none
+   MARRIED POP-00906 Idalia Okonkwo age 44 (Active) spouse POP-00447 Tyler Filet age 56 on-ledger
+     on-ledger watched cells changed: none
+   NEW ROW POP-01262 Lucia Vienta age 0: Status="Active" RoleType="student" CareerStage="student" Income=0 EmployerBizId="" FormerEmployerBizId="" MaritalStatus="youth" SpouseId="" HouseholdId="HH-0110-F014" StatusStartCycle="" Tier=4 ClockMode="ENGINE" BirthYear=2042
+     is someone's spouse: false; EconomicProfileKey "" Neighborhood "West Oakland"
+   NEW ROW POP-01263 Itzel Hong age 57: Status="Active" RoleType="Data entry specialist" CareerStage="senior" Income=80200 EmployerBizId="" FormerEmployerBizId="" MaritalStatus="single" SpouseId="" HouseholdId="" StatusStartCycle="" Tier=4 ClockMode="ENGINE" BirthYear=1985
+     is someone's spouse: false; EconomicProfileKey "" Neighborhood "Baylight District"
+   Generic_Citizens rows 456 -> 457; Status moved: ["Devon Brown age 39 occ Nurse aide: Courting","Itzel Hong age  occ Data entry specialist: Emerged"]
+d. Hospital_Ledger rows 5 -> 5; new intakes 0
+e. Retired rows watched 41 (baseline 39); Retired pre 40 post 41; watched-cell changes 5
+   POP-00355 Sammie Soft Status "Active" -> "Retired"
+   POP-00355 Sammie Soft RoleType "Community Organizer" -> "Retired Community Organizer"
+   POP-00355 Sammie Soft Income 61095 -> 24438
+   POP-00355 Sammie Soft EmployerBizId "BIZ-00028" -> ""
+   POP-00355 Sammie Soft FormerEmployerBizId "" -> "BIZ-00028"
+     POP-00355 C122 lines: ["Lifestyle-Openness-Down-S :: skipped past the song they didn't know to get to the one they did","Personal-Integrity-Down-S :: promised to cook for the gathering and brought a bought dish in their own bowl","Retirement :: transitioned into retirement"]
+   Status changes ledger-wide: 1 ["POP-00355:Active->Retired"]; ledger rows 1086 -> 1087
+f. C122 lines on a Retired citizen naming a workplace accident / coworkers / a shift / a commute: 3
+   POP-00177 PostCareer-Outabout-Up-S :: took the long morning walk that used to be a commute
+   POP-00321 Bond :: Tiu Xiong became a real friend, not just a colleague
+   POP-00831 BoundaryCompromised :: let a coworker take the blame for a small mistake
+   (same lines on anyone: 74)

@@ -568,6 +568,7 @@ function generateCitizensEvents_(ctx) {
   var iTierRole = idx("TierRole");
   var iType = idx("Type");
   var iUsage = idx("UsageCount"); // engine.32 T3 — fame seam (SL appearance counter)
+  var iStageRet369 = idx("CareerStage"); // engine.369 Cut 2: a retiree in hospital or custody
   var iStatus = idx("Status"); // engine.38 A1-cont (S277) — deceased-exclusion guard
   // S280 column-conditioned depth (Mike-direct): the ledger's family/household/
   // means columns ARE the levers — texture conditions on the citizen's actual
@@ -2091,7 +2092,7 @@ function generateCitizensEvents_(ctx) {
   // =========================================================================
   // PREVIOUS EVENING POOL (carry-forward from last cycle)
   // =========================================================================
-  function previousEveningPool_(neighborhood, outaboutMult, selfName, homeHood) {
+  function previousEveningPool_(neighborhood, outaboutMult, selfName, homeHood, noCoworkers) {
     var pool = [];
     var prev = S.previousEvening;
     if (!prev) return pool;
@@ -2169,7 +2170,8 @@ function generateCitizensEvents_(ctx) {
     if (vol >= 7) {
       pool.push(makeEntry("still feeling the energy from last night's city buzz",
         ["source:prevEvening", "evening:nightlife"], 1.1, false));
-      pool.push(makeEntry("overheard coworkers talking about last night's scene",
+      // engine.369 Cut 1: a Retired citizen has no coworkers to overhear (the work-texture gate's rule, S277).
+      if (!noCoworkers) pool.push(makeEntry("overheard coworkers talking about last night's scene",
         ["source:prevEvening", "evening:nightlife"], 1.0, false));
     } else if (vol <= 2) {
       pool.push(makeEntry("noticed the city was quieter than usual last night",
@@ -3024,6 +3026,7 @@ function generateCitizensEvents_(ctx) {
     return deriveLifeState_({
       birthYear: iBirthYear >= 0 ? Number(lr[iBirthYear]) || 0 : 0, simYear: simYear, status: iStatus >= 0 ? lr[iStatus] : "",
       occupation: iOccupation >= 0 ? String(lr[iOccupation] || "").trim() : "",
+      careerStage: (iStageRet369 >= 0 ? lr[iStageRet369] : ""), // engine.369 Cut 3
       roleType: (iTierRole >= 0 ? String(lr[iTierRole] || "") : ""),
       maritalStatus: (iMarital >= 0 ? String(lr[iMarital] || "") : ""),
       numChildren: (iNumChildren >= 0 ? lr[iNumChildren] : 0),
@@ -3490,6 +3493,7 @@ function generateCitizensEvents_(ctx) {
       simYear: simYear,
       status: status,
       occupation: occupation,
+      careerStage: (iStageRet369 >= 0 ? row[iStageRet369] : ""), // engine.369 Cut 3
       roleType: (iTierRole >= 0 ? String(row[iTierRole] || "") : ""),
       maritalStatus: (iMarital >= 0 ? String(row[iMarital] || "") : ""),
       numChildren: (iNumChildren >= 0 ? row[iNumChildren] : 0),
@@ -3688,7 +3692,8 @@ function generateCitizensEvents_(ctx) {
     // engine.356: the citizen's own name (nobody spots themselves) and their folded parent hood (a
     // child-area resident lives in the hood the evening's places are filed under).
     var prevEveSelf = (((iFirst >= 0 ? row[iFirst] : "") || "") + " " + ((iLast >= 0 ? row[iLast] : "") || "")).trim();
-    var prevEvePool = previousEveningPool_(neighborhood, dialBands ? dialBands.mult.outabout : 1.0, prevEveSelf, citizenHood);
+    var prevEvePool = previousEveningPool_(neighborhood, dialBands ? dialBands.mult.outabout : 1.0, prevEveSelf, citizenHood,
+      status === "retired" || (status !== "" && status !== "active" && iStageRet369 >= 0 && String(row[iStageRet369] || "").trim().toLowerCase() === "retired"));
     for (var pei = 0; pei < prevEvePool.length; pei++) {
       pool.push(makeEntry(prevEvePool[pei].text, mergeTags(prevEvePool[pei].tags, calendarTags), prevEvePool[pei].weight, false));
     }

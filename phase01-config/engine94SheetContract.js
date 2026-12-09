@@ -407,6 +407,25 @@ function ensureEngine275Config_(ss) {
   return { configSeeded: plan.additions.length };
 }
 
+var ENGINE369_CONFIG_SEEDS = [
+  ['pensionShare', 0.40, 'engine.369 share of last pay a Tier 3-4 citizen keeps as a pension at the retirement event (builder 2026-12-08: 40%)', 0, 1, false],
+  ['pensionShareMediaCivic', 0.60, 'engine.369 the same share for a MEDIA or CIVIC clock citizen (builder 2026-12-08: media and civic 60%)', 0, 1, false]
+];
+
+function ensureEngine369Config_(ss) {
+  if (!ss) throw new Error('engine.369 config: spreadsheet required');
+  var configSheet = ss.getSheetByName('World_Config');
+  if (!configSheet) throw new Error('engine.369 config: World_Config not found');
+  var plan = inspectEngine94Config_(configSheet.getDataRange().getValues(), ENGINE369_CONFIG_SEEDS);
+  if (plan.additions.length > 0) {
+    configSheet.getRange(configSheet.getLastRow() + 1, 1, plan.additions.length, 3).setValues(plan.additions);
+    var verified = inspectEngine94Config_(configSheet.getDataRange().getValues(), ENGINE369_CONFIG_SEEDS);
+    if (verified.additions.length > 0) throw new Error('engine.369 config: post-write verification failed');
+  }
+  Logger.log('engine.369 config ready: seeded ' + plan.additions.length + ' row(s)');
+  return { configSeeded: plan.additions.length };
+}
+
 var ENGINE95_CONFIG_SEEDS = [
   ['wallBudgetMs', 330000, 'engine.95 the Cycle budget in ms (Apps Script wall 360 s less the platform\'s own slack). The commit-boundary gate runs only when this, tailReserveMs and checkpointSaveMs are all nonzero', 0, 360000, true],
   ['tailReserveMs', 60000, 'engine.95 ms reserved for the commit tail (executor + Phase 11 + flush + close); elapsed + this within wallBudgetMs = run the tail', 0, 360000, true],

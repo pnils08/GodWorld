@@ -668,6 +668,12 @@ async function buildCard(citizen, appearances, refs) {
     } else {
       lines.push('Employer: ' + emp);
     }
+  } else if (citizen.formerEmployerBizId) {
+    // engine.369: a retiree's employer key is blank; the job they left is FormerEmployerBizId. UNTRACKED says nothing.
+    var fmr = citizen.formerEmployerBizId;
+    if (fmr === 'SELF_EMPLOYED') lines.push('Formerly: self-employed');
+    else if (bizNames[fmr]) lines.push('Formerly: ' + bizNames[fmr] + ' (' + fmr + ')');
+    else if (/^BIZ-/.test(fmr)) lines.push('Formerly: ' + fmr);
   }
 
   // Life line (engine.30) — the structured life facts the card always had
@@ -886,6 +892,7 @@ async function main() {
   // DialState is header-resolved (engine.31 adds it on deploy); absent = -1,
   // cards simply carry no Essence line until it lands.
   var dialStateIdx = rows[0].indexOf('DialState');
+  var formerEmpIdx = rows[0].indexOf('FormerEmployerBizId'); // engine.369: by header name, absent on an older sheet
   console.log('[buildCitizenCards] DialState column: ' + (dialStateIdx >= 0 ? 'present (idx ' + dialStateIdx + ')' : 'absent (pre-engine.31 — no Essence lines)'));
 
   // Cross-ledger reference maps (engine.30) — one read each.
@@ -1047,6 +1054,7 @@ async function main() {
       careerStage: careerStage,
       lastPromotionCycle: lastPromotionCycle,
       employerBizId: employerBizId,
+      formerEmployerBizId: formerEmpIdx >= 0 ? (r[formerEmpIdx] || '').trim() : '',
       bio: bio,
       gender: gender,
       dialState: dialState

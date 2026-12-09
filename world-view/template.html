@@ -2683,6 +2683,7 @@ function startVisit(d) {
   else if (d.lives && d.lives !== world.H.name) lines.push('Their week was recorded in ' + world.H.name + '.');
   if (d.from) lines.push('From ' + d.from + '.');
   if (d.emp) lines.push('Works at ' + d.emp + '.');
+  else if (d.fmr) lines.push(d.fmr === 'self-employed' ? 'Formerly self-employed.' : 'Formerly at ' + d.fmr + '.');
   if (d.runs) lines.push('Key person at ' + d.runs.map(function (x) { return x.n + ' (' + x.hood + ')'; }).join(', ') + '.');
   if (d.mods) lines.push((d.arch ? d.arch + ': ' : '') + d.mods + '.');
   $('pName').textContent = d.n; $('pMeta').textContent = ''; lines.forEach(function (l, i) { if (i) $('pMeta').appendChild(document.createElement('br')); $('pMeta').appendChild(document.createTextNode(l)); });

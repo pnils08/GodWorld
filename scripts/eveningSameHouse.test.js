@@ -169,20 +169,25 @@ console.log('6. dinner has no Jack London lean when no sports zone is on record'
 
 console.log('7. a sighting\'s venue is an evening place, a moved one first');
 {
-  function famous(hood, over, seed) {
-    const sb = box(['utilities/utilityFunctions.js', 'phase07-evening-media/buildEveningFood.js', 'phase07-evening-media/buildEveningFamous.js']);
+  // cfg: ctx.config (the dial is read only when a moved venue meets the sighting's hood); src: which code to run
+  // (THEN = 57bd029df, before same house). Returns the sightings; famousRun also returns the rng draw count.
+  function famousRun(hood, over, seed, cfg, src) {
+    const files = ['utilities/utilityFunctions.js', 'phase07-evening-media/buildEveningFood.js', 'phase07-evening-media/buildEveningFamous.js'];
+    const sb = box(files, src);
     Object.assign(sb, { decayCulturalFame_: () => {}, registerCulturalEntity_: () => {}, culturalStatusByPop_: () => ({}),
       getCoreSimNeighborhoods_: () => [hood], hoodNamesWithScene_: () => [hood], recordRipple_: () => true });
     const CL = [['Name', 'RoleType', 'FameCategory', 'Status', 'UniverseLinks', 'Neighborhood']];
     for (let i = 0; i < 6; i++) CL.push(['Star ' + i, 'Actor', 'actor', 'Active', '', hood]);
     let k = 0;
-    const ctx = { rng: () => ((++k * (seed || 0.37)) % 1), config: {}, ledger: { headers: ['POPID', 'Neighborhood', 'Status'], rows: [] },
+    const ctx = { rng: () => ((++k * (seed || 0.37)) % 1), config: cfg === undefined ? {} : cfg, ledger: { headers: ['POPID', 'Neighborhood', 'Status'], rows: [] },
       ss: { getSheetByName: n => n === 'Business_Ledger' ? { getLastRow: () => BL.length, getDataRange: () => ({ getValues: () => BL }) }
         : n === 'Cultural_Ledger' ? { getLastRow: () => CL.length, getDataRange: () => ({ getValues: () => CL }) } : null },
       summary: world(over) };
     sb.buildEveningFamous_(ctx);
-    return ctx.summary.famousSightings;
+    return { sightings: ctx.summary.famousSightings, draws: k };
   }
+  const famous = (hood, over, seed, cfg, src) => famousRun(hood, over, seed, cfg, src).sightings;
+  const ON = { eveningSameHouseSlots: 1 };
   const EVENING = { 'BIZ-1': 'Harbor Tap', 'BIZ-3': 'Dock Diner' };
   let seen = 0, bad = 0, named = 0;
   for (const seed of SEEDS) {
@@ -195,14 +200,31 @@ console.log('7. a sighting\'s venue is an evening place, a moved one first');
   }
   check('a Jack London sighting\'s venue is Harbor Tap or Dock Diner, never the law office (' + seen + ' sightings)', seen > 0 && bad === 0);
   check('the venue is named from the evening index row', named === seen);
-  const moved = [].concat.apply([], SEEDS.map(seed => famous('Jack London', BARS(['BIZ-3']), seed)));
+  const moved = [].concat.apply([], SEEDS.map(seed => famous('Jack London', BARS(['BIZ-3']), seed, ON)));
   check('a hood with a moved id takes its venue from it, marked gameWeek', moved.length > 0 && moved.every(s => s.venue && s.venue.bizId === 'BIZ-3' && s.venue.gameWeek === true), JSON.stringify(moved.slice(0, 1)));
-  const elsewhere = famous('Uptown', BARS(['BIZ-3']));
+  const elsewhere = famous('Uptown', BARS(['BIZ-3']), undefined, ON);
   check('a moved id in another hood leaves this hood\'s venue unmarked', elsewhere.length > 0 && elsewhere.every(s => s.venue && s.venue.bizId === 'BIZ-2' && !s.venue.gameWeek));
   const officeOnly = famous('Downtown', {});
   check('a hood with only non-evening rows (and fast food) takes a fast row, never the data company', officeOnly.every(s => !s.venue || s.venue.bizId === 'BIZ-7'));
   const noRow = famous('Piedmont Ave', {});
   check('a hood with no evening row takes the no-venue path', noRow.length > 0 && noRow.every(s => !s.venue));
+  // engine.387 review fold (agy F2): eveningSameHouseSlots 0 is off for the sighting too — no moved-first venue, no
+  // gameWeek mark, the same rows and the same rng draws as a night with no moved ids. Fruitvale holds only evening
+  // rows (BIZ-6 bar, BIZ-9 bar & dining), already in the evening index's order, so the Task 4 sector filter and list
+  // order are neutral there and the before-same-house code (57bd029df) is a fair baseline for the whole output.
+  const FV = BARS(['BIZ-9']);
+  const offVsNone = SEEDS.filter(seed => { const a = famousRun('Fruitvale', FV, seed, { eveningSameHouseSlots: 0 }), b = famousRun('Fruitvale', {}, seed, {});
+    return JSON.stringify(a) !== JSON.stringify(b); });
+  check('dial 0 with a moved id in the hood: sightings and rng draw count equal a night with no moved ids, seed for seed', offVsNone.length === 0, JSON.stringify(offVsNone));
+  const offVsThen = SEEDS.filter(seed => { const a = famousRun('Fruitvale', FV, seed, { eveningSameHouseSlots: 0 }), b = famousRun('Fruitvale', FV, seed, {}, f => /buildEveningFamous\.js$/.test(f) ? THEN(f) : NOW(f));
+    return JSON.stringify(a) !== JSON.stringify(b); });
+  check('dial 0: sightings and rng draw count equal the code before same house (57bd029df), seed for seed', offVsThen.length === 0, JSON.stringify(offVsThen));
+  const onFv = [].concat.apply([], SEEDS.map(seed => famous('Fruitvale', FV, seed, ON)));
+  check('dial 1 on the same night: every Fruitvale venue is the moved BIZ-9, marked (the A/B is not vacuous)', onFv.length > 0 && onFv.every(s => s.venue && s.venue.bizId === 'BIZ-9' && s.venue.gameWeek === true));
+  let fmsg = '';
+  try { famous('Fruitvale', FV, 0.37, {}); } catch (e) { fmsg = e.message; }
+  check('a moved venue in the sighting\'s hood and no eveningSameHouseSlots: throws by name', /eveningSameHouseSlots/.test(fmsg), fmsg);
+  check('no moved venue in the hood: the dial is not read', famous('Fruitvale', BARS(['BIZ-1']), 0.37, {}).length > 0);
 }
 
 console.log('8. the dials are seeded on World_Config');

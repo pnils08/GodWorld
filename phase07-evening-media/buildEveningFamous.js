@@ -496,7 +496,11 @@ function buildEveningFamous_(ctx) {
     // — the sighting is the story-worthy event, the venue is garnish. Without
     // this, hoods with no Business_Ledger venues (Laurel, Grand Lake) never
     // reached the seed deck at all.
-    var hoodVenues = movedVenuesByHood[normHood_(neighborhood)] || venuesByHood[normHood_(neighborhood)];   // engine.387: moved first
+    // engine.387: moved first, while World_Config eveningSameHouseSlots is above 0 (0 = off: the plain venue list, no
+    // gameWeek mark, the same one rng() draw). Read only when a moved venue meets this hood, as eveningSameHouseDraw_.
+    var hoodKey = normHood_(neighborhood);
+    var hoodVenues = venuesByHood[hoodKey];
+    if (movedVenuesByHood[hoodKey] && eveningSameHouseSlots_(ctx) > 0) hoodVenues = movedVenuesByHood[hoodKey];
     if (typeof recordRipple_ === 'function') {
       if (hoodVenues && hoodVenues.length) {
         var venue = hoodVenues[Math.floor(rng() * hoodVenues.length)];

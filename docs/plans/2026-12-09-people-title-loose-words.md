@@ -21,7 +21,7 @@ pointers:
 
 **Rows:** engine.389 · **Owner:** engine-sheet
 
-**Status: started, not ready to build.** This is the scaffold for a fresh take next session: the reads are listed, Task 1 is the first job.
+**Status: Task 1 done (the title sheet); Task 2, the builder's rulings, next.**
 
 ## Where it stands (read 2026-12-09, C119; claims from the investigation, re-read at Task 1)
 
@@ -45,7 +45,7 @@ pointers:
 
 | # | Task | Owner | Status |
 |---|------|-------|--------|
-| 1 | **The title sheet for the builder.** Re-read `ROLE_SECTOR_HINTS_` and both screens on the live state (tag disagreement + employer field; Generic_Citizens occupations and the settlement titles too). One row per distinct title: rows on the ledger, the word that placed it, field now, pay now (range), the field its own tags / employer suggest, the price under that field, and whether live pay would move at the next fire. Confirm the raise-only claim at D3/D4 and the intake tag stamp. Output in this folder's sources; the harness in `output/engine-sheet/2026-12-09-g-ec54-tech-title/harness.js` loads the full engine set (load `runCareerEngine.js` — a partial load misprices). | es | not started |
+| 1 | **The title sheet for the builder.** Re-read `ROLE_SECTOR_HINTS_` and both screens on the live state (tag disagreement + employer field; Generic_Citizens occupations and the settlement titles too). One row per distinct title: rows on the ledger, the word that placed it, field now, pay now (range), the field its own tags / employer suggest, the price under that field, and whether live pay would move at the next fire. Confirm the raise-only claim at D3/D4 and the intake tag stamp. Output in this folder's sources; the harness in `output/engine-sheet/2026-12-09-g-ec54-tech-title/harness.js` loads the full engine set (load `runCareerEngine.js` — a partial load misprices). | es | done 2026-12-09 — `titlesheet389.md` (79 titles, 110 people; 19 fix · 7 the 2041 class · 14 open · 39 keep; 10 entry titles) |
 | 2 | **Builder rulings, title by title** (sim judgment): the field for each candidate title, and the "2041-Specific" jobs as a class. | builder | not started |
 | 3 | **The build:** precise words in `ROLE_SECTOR_HINTS_` (word boundaries, phrases, rule order) and/or catalog rows (a sheet write, the builder's band) — whichever the rulings need; every title not named keeps its field (before/after dump of all 313 + Generic_Citizens + settlement titles). Worktree branch. | es | not started |
 | 4 | Suites; re-predict live pay moves at the next fire; sandbox fire on a post-C121 live sync, readback = prediction, 0 Business_Ledger changes; agy on the diff. | es | not started |
@@ -65,4 +65,5 @@ pointers:
 
 ## Changelog
 
+- 2026-12-09 (engine-sheet, S824) — Task 1 done: `titlesheet389.md` in the sources folder (`titlesheet389.js` → `.json`, `recs389.js` the suggestions, `sheet389.js` renders), from a fresh live read (`snap389/`, C119 + the 12-08 stage edits). Both screens run: tag 84 rows (the earlier 84, matched one for one), employer 49, together 79 titles on 110 people; the table places 233 titles on 302 rows (the "313" above was wrong). Code checks: D2 fills Income 0 only (`:665`), D3 (`:825`) and D4 (`:1048`) raise only; the intake and role-change doors stamp the table's field onto SkillTags before pricing (`processAdvancementIntake.js:952`, `godWorldEngine2.js:1753`). Harness proven against a real fire (`d4check.js`: 14 of its 15 floor moves on the cut3 bench's pre-C120 ledger match what that fire wrote). Found on the way: G-EC56 — the 12-08 stage edits put 60 people back under the floors; 37 are raised at C120 (+$1.10M), three of them titles on this sheet (`c120floors.json`). Next: Task 2, the builder's rulings.
 - 2026-12-09 (engine-sheet) — Started on the builder's word: the investigation's reads, the candidate screen (`candidates389.js`, 84 tag disagreements, 27 in Tech), five tasks. Handed to the next session for a fresh take at Task 1.

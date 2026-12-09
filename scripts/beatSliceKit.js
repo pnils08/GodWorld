@@ -488,6 +488,14 @@ function person(popid, name, role, hood, why, business) {
  * copied — a ledger POPID only, never the seat's own reporter, never Tribune staff, once each, to the cap; the reason
  * rides on the profile line every packet prints. Returns true when the citizen was taken, so a caller can try the next.
  */
+/**
+ * pipeline.131 Cut 6 (builder 2026-12-08, grok's housing-pressure review, fold #2): HousingPressure is the prosperity
+ * strain growth raises (neighborhoodTrajectoryEngine.js:29 "sustained growth raises it"). On a growing block the line
+ * says so — as what growth does, not what the number did this week (it can fall in a growth week). Never on decay/steady.
+ */
+function pressureText(pressure, trajectory) {
+  return 'housing pressure ' + pressure + (String(trajectory || '').trim().toLowerCase() === 'growth' ? ' (a growing block — growth raises this number)' : '');
+}
 function personAdder(seat, profiles, people, cap) {
   return (popid, why) => {
     const id = String(popid || '').toUpperCase();
@@ -1172,7 +1180,7 @@ function recordRef(ref) {
 }
 
 module.exports = {
-  personAdder, // pipeline.131 Cut 6
+  personAdder, pressureText, // pipeline.131 Cut 6
   STORYLINE_BEAT_SEATS, uncoveredStorylineFacts, withUncoveredStorylines, // engine.270
   ROOT, SCHEMA, FACTS_TAIL, FORBIDDEN, recordRef, // pipeline.115
   HOLIDAY_MEANING, holidayMeaning, calendarContext, // pipeline.86

@@ -115,7 +115,7 @@ function build(cycle, { root, beats, profiles }) {
     if (K.num(m.MedianRent) != null) bits.push('median rent $' + K.fmtInt(K.num(m.MedianRent)));
     if (K.num(m.MedianIncome) != null) bits.push('median income $' + K.fmtInt(K.num(m.MedianIncome)));
     if (K.num(m.MigrationFlow) != null) bits.push('migration flow ' + (K.num(m.MigrationFlow) > 0 ? '+' : '') + K.num(m.MigrationFlow));
-    if (K.num(m.HousingPressure) != null) bits.push('housing pressure ' + K.num(m.HousingPressure));
+    if (K.num(m.HousingPressure) != null) bits.push(K.pressureText(K.num(m.HousingPressure), v('NeighborhoodTrajectory')));   // builder 2026-12-08: growth's strain, said
     if (v('NeighborhoodTrajectory')) bits.push('heading: ' + v('NeighborhoodTrajectory') + (K.num(m.TrajectoryMomentum) != null ? ' (momentum ' + K.num(m.TrajectoryMomentum) + ')' : ''));
     if (v('DemographicMarker')) bits.push(v('DemographicMarker'));
     const lv = leaving.get(K.hoodKey(m.Neighborhood)); if (lv) lv.printed = true;

@@ -26,7 +26,7 @@ const CASINO = require('../phase05-citizens/casinoLedgerEngine.js');
 const SEAT = {
   slug: 'business-desk', name: 'Jordan Velez', popid: 'POP-00153', desk: 'business',
   kind: 'beat-economy', domain: 'economy', artifact: 'economy', builder: 'buildEconomySlice.js',
-  version: 'ECONOMY-SLICE-6', nameRe: /jordan\s*velez/i,
+  version: 'ECONOMY-SLICE-7', nameRe: /jordan\s*velez/i,
   tabs: ['Business_Ledger', 'Employment_Roster', 'Casino_Ledger', 'Neighborhood_Map', 'City_Treasury', 'LifeHistory_Log'],
   approach: '',
   roomIsYours: '',
@@ -157,12 +157,12 @@ function build(cycle, { root, beats, profiles }) {
       (x.de ? ' (' + (x.de > 0 ? '+' : '') + x.de + ' employees this cycle)' : ' (negative growth)') + (own.length ? '; C' + cycle + ': ' + own[0] : ''));
   }
 
-  // Each hood's money: income, rent, pressure.
+  // Each hood's money: income, rent, pressure (on a growing block, the pressure is said to be growth's strain).
   for (const h of (beats.Neighborhood_Map || []).filter(h => h.Neighborhood)) {
     const bits = [];
     if (K.num(h.MedianIncome) != null) bits.push('median income ' + money(K.num(h.MedianIncome)));
     if (K.num(h.MedianRent) != null) bits.push('median rent ' + money(K.num(h.MedianRent)));
-    if (h.HousingPressure !== '' && h.HousingPressure != null) bits.push('housing pressure ' + h.HousingPressure);
+    if (h.HousingPressure !== '' && h.HousingPressure != null) bits.push(K.pressureText(h.HousingPressure, h.NeighborhoodTrajectory || h.Trajectory));   // builder 2026-12-08: growth's strain, said
     if (h.Trajectory || h.NeighborhoodTrajectory) bits.push('trajectory ' + (h.Trajectory || h.NeighborhoodTrajectory));
     if (bits.length) facts.push({ text: String(h.Neighborhood).trim() + ': ' + bits.join(', '), src: 'output/beats/Neighborhood_Map.jsonl @C' + cycle });
   }

@@ -722,6 +722,11 @@ try {
   const na = neighborhood.SEAT.build(CYCLE, { root: r6, beats: { Community_Programs: [], Neighborhood_Demographics: [], LifeHistory_Log: [], Neighborhood_Map: [] }, profiles: prof7 });
   ok('liaison: leaving names print without a map row', na.facts.some(f => f.text === 'Downtown — planning to leave: Pin Leaver'));
   ok('liaison: an empty map says so in the note', /no Neighborhood_Map rows/.test(na.prewrite.note || ''));
+  // builder 2026-12-08 (grok fold #2): on a growing block the pressure is said to be growth's strain; not on decay
+  const mapRow = (hood, p, traj) => ({ Neighborhood: hood, Cycle: String(CYCLE), HousingPressure: String(p), NeighborhoodTrajectory: traj });
+  const nm = neighborhood.SEAT.build(CYCLE, { root: r6, beats: { Community_Programs: [], Neighborhood_Demographics: [], LifeHistory_Log: [], Neighborhood_Map: [mapRow('Pin Up', 9, 'growth'), mapRow('Pin Down', 4, 'decay')] }, profiles: prof7 });
+  ok('liaison: a growing block says growth raises the pressure number', nm.facts.some(f => f.text === 'Pin Up — housing pressure 9 (a growing block — growth raises this number); heading: growth'));
+  ok('liaison: a decaying block does not', nm.facts.some(f => f.text === 'Pin Down — housing pressure 4; heading: decay'));
   fsx2.rmSync(r6, { recursive: true, force: true });
 }
 

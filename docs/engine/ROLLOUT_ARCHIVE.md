@@ -981,6 +981,14 @@ This pass: 4 closed (pipeline.3, engine.3, infrastructure.1, infrastructure.2) �
 
 This pass: 1 rows — engine.353. (Prior passes are the dated `## S<N> Archive Pass` headers above — no hand-maintained recap.)
 
+## S820 Archive Pass (2026-12-08, research-build) — post-S819 closures sweep
+
+1 `done-pending-archive` rows swept at session-end per the archive-sweep cadence ([[rollout-rules]] §6) (move the closed bulk off Open Work; verbose detail is correct here). Each entry preserves the original ROLLOUT description + close-note verbatim. Cluster: 1 infrastructure.*.
+
+- **infrastructure.20** [engine-sheet] — Shared sheet append at column A: 'Tab'!A:A on main since 12-08 08:15; post-merge rescan 12:47 shifted 0, first live append at column A, 0 range errors **State at archive:** done-pending-archive. Pointer: [[../plans/2026-12-06-sheet-append-lands-at-column-a]]
+
+This pass: 1 rows — infrastructure.20. (Prior passes are the dated `## S<N> Archive Pass` headers above — no hand-maintained recap.)
+
 ## S819 Archive Pass (2026-12-08, research-build) — post-S818 closures sweep
 
 19 `done-pending-archive` rows swept at session-end per the archive-sweep cadence ([[rollout-rules]] §6) (move the closed bulk off Open Work; verbose detail is correct here). Each entry preserves the original ROLLOUT description + close-note verbatim. Cluster: 7 pipeline.* + 11 engine.* + 1 governance.*.

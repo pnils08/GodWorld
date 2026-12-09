@@ -231,3 +231,58 @@ cannot be edited back.
 
 **Citizen impact at C120 is unchanged from the section above.** Every tab produced before Phase 6 is identical between
 base and t12. The texture row moves only S.textureTriggers and its downstream counts.
+
+## Bisect (bench), 2026-12-09 13:09–14:32: the cause is a second texture pass after Phase 7
+
+**Correction to the two sections above:** the logged texture rows are not drawn in Phase 6.
+- `Phase8-V3Integration` (`godWorldEngine2.js:900`) re-runs `textureTriggerEngine_` (`v3Integration.js:139`), which
+  overwrites `S.textureTriggers` (`textureTriggers.js:378`).
+- `Phase10-Textures` (`godWorldEngine2.js:938`) writes that set to Texture_Trigger_Log.
+- The run record's executed order: Phase6-Textures 82, first Phase 7 85, Phase7-StorySeeds 96, Phase 8 98,
+  Phase10-Textures 118.
+- So every "draw before the hood loop" figure in this file counts the draws before the **Phase 8** pass, and Phase 7's
+  draws are included.
+
+**Arms, each fired at C120 with the same seeded feeds** (`run-bisect.sh`, `run-bisect2.sh`, `logs/rngscan-bisect.out`).
+Pairs are trusted only where the `-prefire120` snapshots are identical in all 92 tabs.
+
+| Input | Arm | Code over stage 109 | Hood loop start |
+|---|---|---|---|
+| Y | armG | `generateCitizensEvents.js` at 7b9736ee0 | 37175 |
+| Y | bisB | base | 37175 |
+| Z | armS | `applySportsSeason.js` + `sportsWeekRecord.js` | 37175 |
+| Z | t12c | all 12 Task 1–2 files (coordinator's fire) | 37168 |
+| V | armSGT | the 4 files that run before Phase 7 | 37175 |
+| V | armP7 | `sportsWeekRecord.js` + the 8 Phase-7 files | 37177 |
+| V | bisB2 | base | 37175 |
+
+**Readings:**
+- The four pre-Phase-7 files move nothing: SGT = base on identical input.
+- The Phase-7 files alone move the loop by 2 draws; all of Tasks 1–2 move it by 7 on input Z, and by 1 on the morning's
+  input W (base 37199, t12 37198).
+- The plan's Design 13 states these Phase-7 draw changes ("Tasks 1, 2, 4, 5 and 6 add or remove draws"). Two are visible
+  in the diff:
+  - Task 1 removes `buildEveningMedia`'s own streaming picks: `pickRandom(streamingCozy / Chaos / Budget / Base)`, which
+    draw whenever no earlier branch has set the stream.
+  - Task 2 changes the fast-food pick count (`buildEveningFood.js`, `playedPhase` instead of `sportsSeason`). armP7, with
+    no `gamePhase`, drew 1 fast pick against base's 2.
+  - Task 2 also changes the city-event and night branches that follow the played phase.
+- **The per-line draw ledger is not done.** P7's net +2 despite one fewer fast pick shows that more than one Phase-7
+  consumer moved. Naming each line needs a counting-rng replay of the Phase 7 chain on captured C120 state, and the repo
+  has no harness for that.
+
+**Defect?** **No defect in engine.387.** The change alters Phase-7 draws, as declared. The Temescal row moves because a
+second texture pass, already in PROD, draws after Phase 7. In a general week, whenever Tasks 1–2 change Phase 7's draw
+count, the hood-level texture rows shuffle: which hoods log "foot traffic", "dog walkers" and so on. So does every later
+`ctx.rng` consumer (Phase 8–11). Citizens' Phase 5 lives, ledgers, bonds and households do not move. In the identical-input
+pairs above, no citizen tab moved before the texture rows did.
+
+**Found along the way, already in PROD, not engine.387:** Phase 7's story seeds read the Phase-6 texture set
+(`applyStorySeeds.js:1397`), but Texture_Trigger_Log is written from the Phase-8 re-run. The seeds and the log can name
+different hood textures in the same Cycle. This is a candidate new row.
+
+**Bench after (read back):**
+- Code pulled = `stage109.sha256`, deployment @319 "bench = PROD stage 109".
+- Data equal to live except `fireGuardMinutes` (bench 0) and the Media_Briefing truncation.
+- Fire record empty, `checkpointForce` 0, cycleCount 119 (`logs/final-code5.out`, `logs/verify-final5.out`).
+- armS and armSGT checkpointed at C120 and resumed cleanly (engine.95 info rows only).

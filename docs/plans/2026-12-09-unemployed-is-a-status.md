@@ -21,7 +21,7 @@ pointers:
 
 **Rows:** engine.390 · **Owner:** engine-sheet
 
-**Status: opened 2026-12-09; plan first — nothing built, nothing written to the ledger.**
+**Status: Task 1 read done 2026-12-09; Task 2 rulings next — nothing built, nothing written to the ledger.**
 
 ## Where it stands (2026-12-09, live C119 snapshot)
 
@@ -40,7 +40,7 @@ pointers:
 
 | # | Task | Owner | Status |
 |---|------|-------|--------|
-| 1 | Read: every Status reader (the 99 checks), the layoff and hire writers, the D2/D3/D4 floors, the generators' eligibility, world-view and the desks — classify each: Unemployed counts as active, is skipped, or needs a ruling. | es | not started |
+| 1 | Read: every Status reader (the 99 checks), the layoff and hire writers, the D2/D3/D4 floors, the generators' eligibility, world-view and the desks — classify each: Unemployed counts as active, is skipped, or needs a ruling. | es | done 2026-12-09 — `output/engine-sheet/2026-12-09-e390/status-readers.md` (Sonnet agent, read-only; three rows spot-checked true at the line): 223 sites in 102 files (the 99 counted only `=== 'active'` compares) — counts-as-active 100, skip-ok 47, needs-ruling 57, breaks 19 (each an `=== 'active'` allow-list that drops a living adult, the engine.369 pattern; none throws). The hire pool reads `Status === 'Active'` (`runCareerEngine.js:1799`), so as written an Unemployed citizen is never rehired; the custody dismissal is the one layoff on a non-Active row (its PriorStatus would carry Unemployed). Rulings next (Task 2), asked with the table |
 | 2 | Builder rulings: what an unemployed week holds (looking-for-work events, pay — none, savings, a benefit?), how long, how hiring reads them; the 12 / 61 ledger change (a many-row write: explicit go). | builder | not started |
 | 3 | Build in a worktree; tests; before/after on live data. | es | not started |
 | 4 | Sandbox, agy / grok, PROD; the ledger change replayed on live on the builder's go. | es | not started |

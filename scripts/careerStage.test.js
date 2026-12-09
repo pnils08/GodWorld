@@ -258,8 +258,14 @@ function ctxWith(rows, cycle) {
 // ── engine.170: a field-change hire takes a job in the employer's field ──────
 {
   const car = fs.readFileSync(path.join(__dirname, '..', 'phase05-citizens', 'runCareerEngine.js'), 'utf8');
-  assert('engine.170 hire block re-roles into the employer field (SETTLE_ROLES_BY_FIELD[cat]) and moves the current-field tag', /var curField = roleFieldOf_\(hRow\[iRoleM\]\);[\s\S]*?SETTLE_ROLES_BY_FIELD\[cat\]\[eduRank >= 4 \? 'rich' : eduRank >= 1 \? 'solid' : 'rough'\][\s\S]*?setCurrentField_\(hRow\[iTags\], cat\)/.test(car));
-  assert('engine.170 a same-field hire keeps its role (the block is gated on curField !== cat)', /if \(curField !== cat\) \{/.test(car));
+  assert('engine.170 hire block re-roles into the employer field (SETTLE_ROLES_BY_FIELD[cat]) and moves the current-field tag', /if \(!hireRoleInField_\(hRow\[iRoleM\], pool\[hIdx\]\.tags, cat\)\) \{[\s\S]*?SETTLE_ROLES_BY_FIELD\[cat\]\[eduRank >= 4 \? 'rich' : eduRank >= 1 \? 'solid' : 'rough'\][\s\S]*?setCurrentField_\(hRow\[iTags\], cat\)/.test(car));
+  assert('engine.170 a same-field hire keeps its role (both re-role sites gate on hireRoleInField_)', /if \(!hireRoleInField_\(hRow\[iRoleM\], pool\[hIdx\]\.tags, cat\)\) \{/.test(car) && /if \(!hireRoleInField_\(cRow\[iRoleM\], cMover\.tags, cat\)\) \{/.test(car));
+  // engine.388 (grok review 2026-12-09): an unplaced title reads the citizen's SkillTags before it counts as a field change.
+  const H = sandbox.hireRoleInField_;
+  assert('engine.388 a BART conductor (title placed by nothing now) hired by a Transit employer keeps the title', typeof H === 'function' && sandbox.roleFieldOf_('BART Train Conductor') === null && H('BART Train Conductor', ['Transit & Infrastructure'], 'Transit & Infrastructure') === true);
+  assert('engine.388 the same unplaced title with tags in another field is a field change', H('BART Train Conductor', ['Healthcare'], 'Transit & Infrastructure') === false);
+  assert('engine.388 an unplaced title with no tags is a field change (as before)', H('BART Train Conductor', [], 'Transit & Infrastructure') === false);
+  assert('engine.388 a placed title is read by its own field, not its tags (a nurse tagged Transit hired by a clinic keeps the job)', H('Registered Nurse', ['Transit & Infrastructure'], 'Healthcare') === true && H('Registered Nurse', ['Healthcare'], 'Transit & Infrastructure') === false);
 }
 
 console.log('\n' + passed + ' passed, ' + failed + ' failed');

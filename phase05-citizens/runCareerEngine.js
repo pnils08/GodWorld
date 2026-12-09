@@ -146,6 +146,16 @@ function tagsInCategory_(tags, cat) {
   return (Array.isArray(tags) ? tags : String(tags || '').split('|')).indexOf(cat) >= 0;
 }
 
+// engine.388 (G-EC54, grok review 2026-12-09): does a hire's current title stand in the hiring field? The title's own
+// field when something places it; an unplaced title (a person's title no longer reads the business Sector words) falls
+// to the citizen's SkillTags, as jobReferencePay_ does — so a BART conductor hired at BART keeps the title. A field change
+// takes the entry job in the new field (engine.170); a same-field hire keeps the role.
+function hireRoleInField_(roleText, tags, cat) {
+  var f = (typeof roleFieldOf_ === 'function') ? roleFieldOf_(roleText) : null;
+  if (!f) return tagsInCategory_(tags, cat);
+  return f === cat;
+}
+
 function credentialRankOf_(row, iEdu) {
   if (!row || iEdu < 0 || typeof credentialRank_ !== 'function') return 0;
   return credentialRank_(row[iEdu]);
@@ -1970,8 +1980,7 @@ function runCareerEngine_(ctx) {
         // driver could be hired by a clinic and stay a taxi driver on the clinic's
         // payroll. A same-field hire keeps the role they have.
         if (iRoleM >= 0 && typeof roleFieldOf_ === 'function' && typeof SETTLE_ROLES_BY_FIELD !== 'undefined' && SETTLE_ROLES_BY_FIELD[cat]) {
-          var curField = roleFieldOf_(hRow[iRoleM]);
-          if (curField !== cat) {
+          if (!hireRoleInField_(hRow[iRoleM], pool[hIdx].tags, cat)) {
             var eduRank = Number(pool[hIdx].edu) || 0;
             var newRole = SETTLE_ROLES_BY_FIELD[cat][eduRank >= 4 ? 'rich' : eduRank >= 1 ? 'solid' : 'rough'];
             // engine.290: the transit entry job at BART is a train, not a bus — the floor of
@@ -2043,8 +2052,7 @@ function runCareerEngine_(ctx) {
             // above: carrying the tag isn't the same as CURRENT field — a mover
             // whose RoleType isn't in `cat` takes the entry job IN that field.
             if (iRoleM >= 0 && typeof roleFieldOf_ === 'function' && typeof SETTLE_ROLES_BY_FIELD !== 'undefined' && SETTLE_ROLES_BY_FIELD[cat]) {
-              var cCurField = roleFieldOf_(cRow[iRoleM]);
-              if (cCurField !== cat) {
+              if (!hireRoleInField_(cRow[iRoleM], cMover.tags, cat)) {
                 var cEduRank = Number(cMover.edu) || 0;
                 var cNewRole = SETTLE_ROLES_BY_FIELD[cat][cEduRank >= 4 ? 'rich' : cEduRank >= 1 ? 'solid' : 'rough'];
                 cRow[iRoleM] = cNewRole;

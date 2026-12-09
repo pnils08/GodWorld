@@ -153,6 +153,8 @@ function tagsInCategory_(tags, cat) {
 function hireRoleInField_(roleText, tags, cat) {
   var f = (typeof roleFieldOf_ === 'function') ? roleFieldOf_(roleText) : null;
   if (!f) return tagsInCategory_(tags, cat);
+  // engine.389 (G-EC55): the field a catalog label stands in — a Trades plumber hired by a builder keeps the job
+  if (typeof skillTagField_ === 'function') f = skillTagField_(f) || f;
   return f === cat;
 }
 

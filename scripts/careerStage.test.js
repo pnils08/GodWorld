@@ -265,6 +265,7 @@ function ctxWith(rows, cycle) {
   assert('engine.388 a BART conductor (title placed by nothing now) hired by a Transit employer keeps the title', typeof H === 'function' && sandbox.roleFieldOf_('BART Train Conductor') === null && H('BART Train Conductor', ['Transit & Infrastructure'], 'Transit & Infrastructure') === true);
   assert('engine.388 the same unplaced title with tags in another field is a field change', H('BART Train Conductor', ['Healthcare'], 'Transit & Infrastructure') === false);
   assert('engine.388 an unplaced title with no tags is a field change (as before)', H('BART Train Conductor', [], 'Transit & Infrastructure') === false);
+  assert('engine.389 (G-EC55) a catalog Trades title hired by a construction firm keeps the job; a 2041 title hired by a tech firm too', H('Plumber', [], 'Construction & Baylight') === true && H('Sea Level Monitoring Technician', [], 'Tech & Innovation') === true);
   assert('engine.388 a placed title is read by its own field, not its tags (a nurse tagged Transit hired by a clinic keeps the job)', H('Registered Nurse', ['Transit & Infrastructure'], 'Healthcare') === true && H('Registered Nurse', ['Healthcare'], 'Transit & Infrastructure') === false);
 }
 

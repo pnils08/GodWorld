@@ -276,5 +276,40 @@ const P = (o) => Object.assign({ years: NaN, eduRank: null, drive: null, tier: 4
   assert('T11 a sports word in a title is still no field', sandbox.roleSectorCategory_('Shooting Guard, Oakland Oaks (Sports)') === null);
 }
 
+// engine.389 (builder rulings 2026-12-09 R2/R3, G-EC55): the ruled titles land in their ruled fields; the 2041 jobs price
+// in their own band; D3's in-sector test reads the field a catalog label stands in.
+{
+  const ruled = { 'Fire Engineer': 'Government & Civic', 'BART Track Maintenance Technician': 'Transit & Infrastructure', 'Climate Adaptation Engineer': 'Transit & Infrastructure',
+    'Retired Estuary Power & Gas Engineer': 'Transit & Infrastructure', 'Real Estate Developer': 'Professional', 'waterfront developer': 'Port & Labor', 'Biotech Lab Assistant': 'Healthcare',
+    'Gene Therapy Counselor': 'Healthcare', 'Civic Data Engineer (Oakmesh Systems)': 'Tech & Innovation', 'Public Safety': 'Creative & Arts', 'International Trade Consultant': 'Port & Labor',
+    'City Clerk': 'Government & Civic', 'Owner, Claremont Table': 'Food & Culture', 'Owner, OakHouse': 'Food & Culture', 'Owner, Sunrise Cafe': 'Food & Culture', 'K-8 Teacher,Former Line cook': 'Education',
+    'DEPUTY CHIEF OF COMMUNITY ENGAGEMENT': 'Government & Civic', 'Deputy Director, OEWD Community Investment': 'Government & Civic', 'Managing Partner, Anchor Build': 'Construction & Baylight',
+    'Sea Level Monitoring Technician': '2041-Specific', 'Climate Modeling Scientist': '2041-Specific', 'Autonomous Systems Engineer': '2041-Specific', 'Vertical Farm Systems Engineer': '2041-Specific',
+    'Digital Twin Architect': '2041-Specific', 'Algae Biofuel Technician': '2041-Specific', 'Drone Fleet Coordinator': '2041-Specific',
+    'Construction Engineering Trainee': 'Construction & Baylight', 'Smart Grid Trainee': 'Transit & Infrastructure', 'Station Attendant': 'Transit & Infrastructure', 'Teaching Assistant': 'Education',
+    'Records Clerk': 'Government & Civic', 'Parks Maintenance Aide': 'Government & Civic', 'Food Bank Helper': 'Faith & Community', 'Mailroom Clerk': 'Professional', 'Sales Associate': 'Small Business',
+    'Hospital Orderly': 'Healthcare', 'Studio Assistant': 'Creative & Arts' };
+  const wrong = Object.entries(ruled).filter(([t, f]) => sandbox.roleFieldOf_(t) !== f).map(([t, f]) => t + '=' + sandbox.roleFieldOf_(t) + '≠' + f);
+  assert('T12 every ruled title lands in its ruled field (' + Object.keys(ruled).length + ')', wrong.length === 0, wrong.join('; '));
+  const prefixed = { 'Retired Records Clerk': 'Government & Civic', 'Former Records Clerk': 'Government & Civic', 'Ex-Mailroom Clerk': 'Professional', 'Retired Public Safety': 'Creative & Arts',
+    'Retired Owner, Claremont Table': 'Food & Culture', 'Retired Construction Engineering Trainee': 'Construction & Baylight', 'Retired Hospital Orderly': 'Healthcare', 'Retired Studio Assistant': 'Creative & Arts',
+    'Retired Food Bank Helper': 'Faith & Community', 'Retired K-8 Teacher,Former Line cook': 'Education', 'Retired Fire Engineer': 'Government & Civic' };
+  const wrongP = Object.entries(prefixed).filter(([t, f]) => sandbox.roleFieldOf_(t) !== f).map(([t, f]) => t + '=' + sandbox.roleFieldOf_(t) + '≠' + f);
+  assert('T12 a ruled title keeps its field under the Retired / Former / Ex- prefix the engine writes (grok review)', wrongP.length === 0, wrongP.join('; '));
+  const unruled = { 'Software engineer': 'Tech & Innovation', 'Biotech Lab Director (Portside Bio)': 'Tech & Innovation', 'Firefighter-Paramedic': 'Healthcare', 'Registered Nurse': 'Healthcare' };
+  const moved = Object.entries(unruled).filter(([t, f]) => sandbox.roleFieldOf_(t) !== f).map(([t]) => t);
+  assert('T12 titles not ruled keep their field (software engineer, the lab director, the firefighter-paramedic)', moved.length === 0, moved.join('; '));
+  const b41 = sandbox.jobPayTable_().byCat['2041-Specific'];
+  const p41 = sandbox.jobReferencePay_('Sea Level Monitoring Technician', '2041-Specific', 'senior', 'POP-00711');
+  assert('T12 a 2041 job prices in the 2041 band (R2), not Tech', p41 !== null && p41 <= b41.max * 1.05 && p41 >= b41.min * 0.95, p41 + ' vs ' + JSON.stringify(b41));
+  // D3: a Plumber (catalog label Trades) at a construction firm is in-sector — floored at the employer's average × stage.
+  const HD = ['POPID', 'Tier', 'ClockMode', 'RoleType', 'Income', 'EconomicProfileKey', 'EmployerBizId', 'CareerStage', 'Status', 'SkillTags', 'YearsInCareer', 'EducationLevel', 'LifeHistory', 'StatusStartCycle'];
+  const BZ = [['BIZ_ID', 'Name', 'Sector', 'Avg_Salary', 'Growth_Rate'], ['BIZ-99002', 'SYNTHETIC BUILDER', 'Construction', 100000, 4]];
+  const ctxD = { config: { payFloorHold: 'none' }, ledger: { headers: HD, rows: [['POP-90011', 4, 'ENGINE', 'Plumber', 125000, '', 'BIZ-99002', 'senior', 'Active', 'Trades', 20, 'trade-cert', '', '']], dirty: false },
+    ss: { getSheetByName: n => n === 'Business_Ledger' ? { getDataRange: () => ({ getValues: () => BZ.map(r => r.slice()) }) } : null } };
+  const d3 = sandbox.applyTrackedEmployerFloor_(ctxD, {});
+  assert('T12 G-EC55: a Trades plumber at a construction firm is in-sector (125,000 → 130,000, the employer average × 1.3)', ctxD.ledger.rows[0][4] === 130000 && d3.raised === 1 && !d3.outOfSector, JSON.stringify(d3) + ' ' + ctxD.ledger.rows[0][4]);
+}
+
 console.log('\n' + passed + ' passed, ' + failed + ' failed');
 process.exit(failed ? 1 : 0);

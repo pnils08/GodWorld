@@ -819,5 +819,136 @@ console.log('═══ club run scopes: a line that states a result waits for a 
   ['asseason', 'asplayed', 'oaksplayed', 'clubplayed'].forEach((f) => assert('loader accepts the ' + f + ' flag', Array.isArray(parse(f)) && parse(f)[0].op === 'flag'));
 }
 
+console.log('═══ engine.387: last night as entity slots and DSL fields (the citizen could have been there)');
+{
+  // Two carried spots in two hoods, one closed spot, one restaurant, one event, one crowd hotspot, a slate.
+  const PREV = () => ({ cycle: 99, nightlifeVibe: 'lively', nightlifeVolume: 8, eveningSafety: 'calm', crowdHotspots: ['Uptown'],
+    nightSpots: [{ name: 'Harbor Tap', neighborhood: 'Jack London', bizId: 'BIZ-1' }, { name: 'Uptown Lounge', neighborhood: 'Uptown', bizId: 'BIZ-2' },
+      { name: 'Shuttered Club', neighborhood: 'Jack London', bizId: 'BIZ-9' }],
+    restaurants: [{ name: 'Lake Table', neighborhood: 'Temescal', bizId: 'BIZ-3' }], fastFood: [],
+    cityEvents: [{ name: 'Harbor Night Market', neighborhood: 'Jack London', tags: [] }],
+    tv: ['Show A'], movies: ['Film C'], sportsBroadcast: 'Oaks at Pelicans', famousSeen: [], famousNames: [], topCrowds: {},
+    clubNight: { "A's": { played: false, phase: '' }, Oaks: { played: true, phase: 'playoffs' } }, nightClubPhase: 'playoffs' });
+  const OPEN = { 'BIZ-1': 1, 'BIZ-2': 1, 'BIZ-3': 1 };   // BIZ-9 is winding down
+  const W = '400';
+  const sig = 'dial:sociability:up,when:evening';
+  const NIGHT_ROWS = [
+    ['line', 'n.spot', '', 'had a late one at $NIGHTSPOT', W, '', 'source:prevEvening,evening:nightOut,' + sig, '', 'yes'],
+    ['line', 'n.spothood', '', 'parked in $NIGHTSPOTHOOD and walked into $NIGHTSPOT', W, 'nightvibe=lively', 'source:prevEvening,evening:nightOut,' + sig, '', 'yes'],
+    ['line', 'n.hoodonly', '', 'circled $NIGHTSPOTHOOD twice for parking', W, 'nightvibe=lively', 'source:prevEvening,evening:nightOut,' + sig, '', 'yes'],
+    ['line', 'n.rest', '', 'split a plate at $RESTAURANT', W, 'nightvibe=lively', 'source:prevEvening,evening:dinedOut,' + sig, '', 'yes'],
+    ['line', 'n.event', '', 'caught $CITYEVENT over in $CITYEVENTHOOD', W, 'nightvibe=lively', 'source:prevEvening,evening:cityEventAttend,' + sig, '', 'yes'],
+    ['line', 'n.show', '', 'stayed in with $SHOW', W, 'nightvibe=lively', 'source:prevEvening,evening:watched,' + sig, '', 'yes'],
+    ['line', 'n.hotvibe', '', 'kept away from $HOTSPOT on purpose', W, 'nightvibe=lively', 'source:prevEvening,evening:vibe,' + sig, '', 'yes'],
+    ['line', 'n.hotout', '', 'pushed through the crowd in $HOTSPOT', W, 'nightvibe=lively', 'source:prevEvening,evening:nightOut,' + sig, '', 'yes'],
+    ['line', 'n.home', '', 'walked $HOMEHOOD after dark', W, 'nightvibe=lively', 'source:prevEvening,evening:vibe,' + sig, '', 'yes'],
+    ['line', 'n.cast', '', 'had $BROADCAST on', W, 'nightvibe=lively', 'source:prevEvening,evening:watchedSports,' + sig, '', 'yes'],
+    ['line', 'n.oaksnight', '', 'heard the Oaks night went late', W, 'nightclubplayed;nightoaksplayed;nightclubphase=playoffs', 'source:prevEvening,evening:vibe,' + sig, '', 'yes'],
+    ['line', 'n.asnight', '', 'heard the A\'s night went late', W, 'nightasplayed', 'source:prevEvening,evening:vibe,' + sig, '', 'yes'],
+    ['line', 'n.outabout', '', 'stayed home and let the city go on without them', W, 'nightvibe=lively;outabout<=45', 'source:prevEvening,evening:vibe,dial:outabout:down', '', 'yes']
+  ];
+  const ROWKEYS = NIGHT_ROWS.map(r => r[1]);
+  // POP-JL* / POP-UP* / POP-TH* stay home (mult.outabout 0.9, current 40); POP-TV* travel (1.3, current 70)
+  const TRAVEL = (pop) => /^POP-TV/.test(pop);
+  const prevBands = global.getCitizenDialBands_;
+  const mult = (oa) => ({ drive: 1, sociability: 1, warmth: 1, openness: 1, composure: 1, integrity: 1, family: 1, outabout: oa, fandom: 1 });
+  global.getCitizenDialBands_ = (ctx, pop) => TRAVEL(pop) ? { mult: mult(1.3), current: fullCur_({ outabout: 70 }) } : { mult: mult(0.9), current: fullCur_({ outabout: 40 }) };
+  const hadQ = global.queueAppendIntent_, hadE = global.queueEnsureTabIntent_;
+  const telemetry = [];
+  global.queueEnsureTabIntent_ = () => {};
+  global.queueAppendIntent_ = (ctx, tab, row) => { if (tab === 'Content_Telemetry') telemetry.push(row); };
+  const HOME_OF = { JL: 'Jack London', UP: 'Uptown', TH: 'Temescal', TV: 'Temescal' };
+  function nightRun(seed, prev, ledger, opt) {
+    const rows = [];
+    for (const k of Object.keys(HOME_OF)) for (let i = 0; i < 12; i++) rows.push(makeRow('POP-' + k + i, { hood: HOME_OF[k] }));
+    const ctx = makeCtx(rows, mulberry32(seed), [LEDGER_HDR].concat(ledger || NIGHT_ROWS));
+    const log = [];
+    ctx.ss.getSheetByName = ((orig) => (name) => name === 'LifeHistory_Log' ? {
+      getLastRow: () => 1, getRange: () => ({ setValues: (v) => { v.forEach(r => log.push(r)); } }),
+      getDataRange: () => ({ getValues: () => [['POPID', 'EventTag', 'Neighborhood', 'Cycle']] }) } : orig(name))(ctx.ss.getSheetByName);
+    if (prev !== undefined) ctx.summary.previousEvening = prev;
+    ctx.summary.bizOpenIds = (opt && opt.open) || OPEN;
+    if (opt && opt.sportsWeek) ctx.summary.sportsWeek = opt.sportsWeek;
+    telemetry.length = 0;
+    generateCitizensEvents_(ctx);
+    // [now, POPID, Name, EventTag, EventText, Neighborhood, Cycle, PlaceId, WithPopId]
+    return { log: log.map(r => ({ pop: r[1], tags: String(r[3]).split('|'), text: String(r[4]), place: r[7] })), tel: telemetry[0] };
+  }
+  const SPOT = { 'Harbor Tap': { hood: 'Jack London', id: 'BIZ-1' }, 'Uptown Lounge': { hood: 'Uptown', id: 'BIZ-2' }, 'Shuttered Club': { hood: 'Jack London', id: 'BIZ-9' } };
+  const all = [], nulls = {}, draws = {};
+  for (let seed = 1; seed <= 10; seed++) {
+    const r = nightRun(seed * 977, PREV());
+    all.push.apply(all, r.log);
+    const n = JSON.parse(r.tel[7] || '{}'), d = JSON.parse(r.tel[6] || '{}');
+    for (const k of Object.keys(n)) nulls[k] = (nulls[k] || 0) + n[k];
+    for (const k of Object.keys(d)) draws[k] = (draws[k] || 0) + d[k];
+  }
+  const homeOf = (pop) => HOME_OF[pop.slice(4, 6)];
+  const lines = (re) => all.filter(l => re.test(l.text));
+  const drew = (k) => Object.keys(draws).filter(x => x.indexOf(k + '#') === 0).reduce((a, x) => a + draws[x], 0);
+  const nulled = (k) => Object.keys(nulls).filter(x => x.indexOf(k + '#') === 0).reduce((a, x) => a + nulls[x], 0);
+  const spotOf = (text) => Object.keys(SPOT).filter(n => text.indexOf(n) >= 0)[0];
+
+  const spotLines = lines(/had a late one at |walked into /);
+  const badReach = spotLines.filter(l => { const sp = SPOT[spotOf(l.text)]; return !sp || (sp.hood !== homeOf(l.pop) && !TRAVEL(l.pop)); });
+  assert('a $NIGHTSPOT line names a spot in the citizen\'s hood, or the citizen travels (' + spotLines.length + ' lines)', spotLines.length > 0 && badReach.length === 0, JSON.stringify(badReach.slice(0, 2)));
+  assert('a non-traveler outside every spot\'s hood (Temescal homebody) is never offered a spot or an event line',
+    all.filter(l => /^POP-TH/.test(l.pop) && /had a late one at |walked into |circled .* twice|caught .* over in /.test(l.text)).length === 0);
+  assert('a traveler is offered a spot outside home', spotLines.some(l => TRAVEL(l.pop) && SPOT[spotOf(l.text)].hood !== 'Temescal'));
+  const jl = spotLines.filter(l => /^POP-JL/.test(l.pop)), up = spotLines.filter(l => /^POP-UP/.test(l.pop));
+  assert('two spots in two hoods: a Jack London resident under the traveler bar binds only Harbor Tap, in the words and in PlaceId',
+    jl.length > 0 && jl.every(l => spotOf(l.text) === 'Harbor Tap' && l.place === 'BIZ-1'), JSON.stringify(jl.slice(0, 2)));
+  assert('…and an Uptown resident only Uptown Lounge (BIZ-2)', up.length > 0 && up.every(l => spotOf(l.text) === 'Uptown Lounge' && l.place === 'BIZ-2'), JSON.stringify(up.slice(0, 2)));
+  assert('a spot not in S.bizOpenIds is never bound', all.filter(l => l.text.indexOf('Shuttered Club') >= 0).length === 0);
+  const pair = lines(/^parked in (.+) and walked into (.+)$/);
+  assert('$NIGHTSPOT and $NIGHTSPOTHOOD are one pick (' + pair.length + ')', pair.length > 0 && pair.every(l => { const m = l.text.match(/^parked in (.+) and walked into (.+)$/); return SPOT[m[2]] && SPOT[m[2]].hood === m[1]; }));
+  assert('a line naming the spot carries place:<bizId> and nh:<hood>', spotLines.every(l => { const sp = SPOT[spotOf(l.text)]; return l.tags.indexOf('place:' + sp.id) >= 0 && l.tags.indexOf('nh:' + sp.hood) >= 0; }));
+  const hoodOnly = lines(/^circled .* twice for parking$/);
+  assert('a $NIGHTSPOTHOOD-only line carries nh: and no place: (' + hoodOnly.length + ')',
+    hoodOnly.length > 0 && hoodOnly.every(l => !l.place && !l.tags.some(t => t.indexOf('place:') === 0) && l.tags.some(t => t.indexOf('nh:') === 0)));
+  const rest = lines(/^split a plate at /);
+  assert('$RESTAURANT binds Lake Table with place:BIZ-3 for a Temescal resident or a traveler', rest.length > 0 &&
+    rest.every(l => /Lake Table$/.test(l.text) && l.place === 'BIZ-3' && (homeOf(l.pop) === 'Temescal' || TRAVEL(l.pop))));
+  const ev = lines(/^caught .* over in /);
+  assert('$CITYEVENT / $CITYEVENTHOOD are one pick, nh: tagged, no place:', ev.length > 0 &&
+    ev.every(l => l.text === 'caught Harbor Night Market over in Jack London' && l.tags.indexOf('nh:Jack London') >= 0 && !l.place));
+  const hotVibe = lines(/^kept away from /), hotOut = lines(/^pushed through the crowd in /);
+  assert('HOTSPOT on an evening:vibe row reaches a homebody outside the hotspot hood', hotVibe.some(l => /^POP-(JL|TH)/.test(l.pop)) && hotVibe.every(l => /Uptown on purpose$/.test(l.text)));
+  assert('HOTSPOT on an evening:nightOut row takes the hood rule (only Uptown residents or travelers)', hotOut.length > 0 && hotOut.every(l => homeOf(l.pop) === 'Uptown' || TRAVEL(l.pop)));
+  assert('$HOMEHOOD prints the citizen\'s own Neighborhood cell', lines(/^walked .* after dark$/).length > 0 && lines(/^walked .* after dark$/).every(l => l.text === 'walked ' + homeOf(l.pop) + ' after dark'));
+  assert('$SHOW and $BROADCAST bind from the carried slate', lines(/^stayed in with (Show A|Film C)$/).length > 0 && lines(/^had Oaks at Pelicans on$/).length > 0);
+  assert('outabout is a live dial term: outabout<=45 lands on homebodies only', lines(/let the city go on without them/).length > 0 && lines(/let the city go on without them/).every(l => !TRAVEL(l.pop)));
+  const slotKeys = ['n.spot', 'n.spothood', 'n.hoodonly', 'n.rest', 'n.event', 'n.show', 'n.hotvibe', 'n.hotout', 'n.home', 'n.cast'];
+  assert('each night slot binds and composes non-null (draws > 0, composeNull 0)', slotKeys.every(k => drew(k) > 0 && nulled(k) === 0),
+    JSON.stringify(slotKeys.map(k => [k, drew(k), nulled(k)])));
+  assert('no raw $TOKEN reaches the record', all.every(l => !/\$[A-Z_]+/.test(l.text)));
+  // the night flags read the snapshot's clubNight, never this Cycle's week
+  const flipped = [];
+  for (let seed = 1; seed <= 4; seed++) flipped.push.apply(flipped, nightRun(seed * 31, PREV(), null, { sportsWeek: { "A's": { g: 2, w: 2, l: 0 }, Oaks: { g: 0, w: 0, l: 0 } } }).log);
+  assert('night flags from clubNight (Oaks played last night) with this Cycle\'s S.sportsWeek set the opposite way (A\'s played, Oaks not)',
+    flipped.some(l => l.text === 'heard the Oaks night went late') && !flipped.some(l => l.text === 'heard the A\'s night went late'));
+  const noClub = PREV(); delete noClub.clubNight; delete noClub.nightClubPhase;
+  assert('a snapshot without clubNight (older than engine.387): the night-flag rows never draw',
+    [1, 2, 3].every(seed => !nightRun(seed * 53, noClub).log.some(l => /night went late/.test(l.text))));
+  const notPlayed = PREV(); notPlayed.clubNight = { "A's": { played: false, phase: '' }, Oaks: { played: false, phase: '' } };
+  assert('a snapshot with played: false: the night-flag rows never draw', [1, 2, 3].every(seed => !nightRun(seed * 59, notPlayed).log.some(l => /night went late/.test(l.text))));
+  // absent snapshot: no night row at all (the slots are unavailable, the night terms null)
+  const nightText = /had a late one|walked into|circled .* twice|split a plate|caught .* over in|stayed in with (Show A|Film C)|kept away from|pushed through the crowd|after dark$|Oaks at Pelicans|night went late|let the city go on/;
+  assert('absent previousEvening means no night row', [1, 2, 3].every(seed => !nightRun(seed * 61, null).log.some(l => nightText.test(l.text))));
+  const noPrevSlotOnly = [1, 2].map(seed => nightRun(seed * 67, null, [NIGHT_ROWS[0]]).log.map(l => l.text).join('||'));
+  const noPrevNone = [1, 2].map(seed => nightRun(seed * 67, null, []).log.map(l => l.text).join('||'));
+  assert('a $NIGHTSPOT row with no Conditions and no snapshot never enters a pool (byte-identical with it absent)', noPrevSlotOnly[0] === noPrevNone[0] && noPrevSlotOnly[1] === noPrevNone[1]);
+  // the existing last-night place lines fill PlaceId too
+  const out = nightRun(5, PREV(), []).log.concat(nightRun(6, PREV(), []).log);
+  const visit = out.filter(l => /^spent last night at Harbor Tap$/.test(l.text));
+  assert('previousEveningPool_ visit lines carry place:<bizId> beside biz: (PlaceId filled)', visit.length > 0 && visit.every(l => l.place === 'BIZ-1' && l.tags.indexOf('biz:BIZ-1') >= 0), JSON.stringify(visit.slice(0, 1)));
+  const d1 = nightRun(4242, PREV()).log.map(l => l.text + '|' + l.tags.join(',')).join('\n');
+  const d2 = nightRun(4242, PREV()).log.map(l => l.text + '|' + l.tags.join(',')).join('\n');
+  assert('night slot lines: same seed -> byte-identical', d1 === d2);
+  global.getCitizenDialBands_ = prevBands;
+  if (hadQ === undefined) delete global.queueAppendIntent_; else global.queueAppendIntent_ = hadQ;
+  if (hadE === undefined) delete global.queueEnsureTabIntent_; else global.queueEnsureTabIntent_ = hadE;
+}
+
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

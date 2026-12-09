@@ -727,10 +727,46 @@ function generateCitizensEvents_(ctx) {
     }
     undockedPilotLinesDial = Number(uplRaw);
   }
+  // engine.387 (builder 2026-12-09: "this is the area to be able to really have fun and connect the world like
+  // TV. movies, going out"): last night's places, events, programmes and crowds are entity slots, read off the
+  // carried snapshot (S.previousEvening, finalizeCycleState.js). A slot the snapshot has nothing for this Cycle is
+  // unavailable, so its rows never enter a pool. $HOMEHOOD is the citizen's own cell (checked per citizen);
+  // $GAMEBAR needs bars the game week moved (S.sportsWeekBars, applyBusinessDynamics.js).
+  var eclNightPrev_ = S.previousEvening || null;
+  var eclNightHas_ = function(list) {
+    for (var nh = 0; nh < (Array.isArray(list) ? list.length : 0); nh++) {
+      var nv = list[nh];
+      if (nv && (typeof nv === 'string' ? nv.trim() : nv.name)) return true;
+    }
+    return false;
+  };
   var eclEntityAvail_ = {
     PILOT: undockedAiringPilots.length > 0,
     PILOTROLE: undockedAiringPilotsWithRole.length > 0,
-    LEADER: !!undockedLeaderName
+    LEADER: !!undockedLeaderName,
+    NIGHTSPOT: !!eclNightPrev_ && eclNightHas_(eclNightPrev_.nightSpots),
+    NIGHTSPOTHOOD: !!eclNightPrev_ && eclNightHas_(eclNightPrev_.nightSpots),
+    RESTAURANT: !!eclNightPrev_ && eclNightHas_(eclNightPrev_.restaurants),
+    CITYEVENT: !!eclNightPrev_ && eclNightHas_(eclNightPrev_.cityEvents),
+    CITYEVENTHOOD: !!eclNightPrev_ && eclNightHas_(eclNightPrev_.cityEvents),
+    SHOW: !!eclNightPrev_ && (eclNightHas_(eclNightPrev_.tv) || eclNightHas_(eclNightPrev_.movies)),
+    HOTSPOT: !!eclNightPrev_ && eclNightHas_(eclNightPrev_.crowdHotspots),
+    HOMEHOOD: true,
+    BROADCAST: !!(eclNightPrev_ && typeof eclNightPrev_.sportsBroadcast === 'string' && eclNightPrev_.sportsBroadcast.trim()),
+    GAMEBAR: !!(S.sportsWeekBars && S.sportsWeekBars.ids && S.sportsWeekBars.ids.length)
+  };
+  // engine.387: the night's DSL fields (loadEventContentLedger.js), the same for every citizen. Each reads the
+  // snapshot; no snapshot, or a field it does not carry, is null and fails the term closed.
+  var eclNightClub_ = (eclNightPrev_ && eclNightPrev_.clubNight && typeof eclNightPrev_.clubNight === 'object') ? eclNightPrev_.clubNight : null;
+  var eclNightPlayed_ = function(club) { return !!(eclNightClub_ && eclNightClub_[club] && eclNightClub_[club].played === true); };
+  var eclNightScopes_ = {
+    nightvibe: (eclNightPrev_ && eclNightPrev_.nightlifeVibe) ? String(eclNightPrev_.nightlifeVibe) : null,
+    nightvolume: (eclNightPrev_ && eclNightPrev_.nightlifeVolume !== undefined && eclNightPrev_.nightlifeVolume !== null && eclNightPrev_.nightlifeVolume !== '') ? Number(eclNightPrev_.nightlifeVolume) : null,
+    nightsafety: (eclNightPrev_ && eclNightPrev_.eveningSafety) ? String(eclNightPrev_.eveningSafety) : null,
+    nightclubplayed: eclNightClub_ ? (eclNightPlayed_("A's") || eclNightPlayed_('Oaks')) : null,
+    nightasplayed: eclNightClub_ ? eclNightPlayed_("A's") : null,
+    nightoaksplayed: eclNightClub_ ? eclNightPlayed_('Oaks') : null,
+    nightclubphase: (eclNightPrev_ && eclNightPrev_.nightClubPhase) ? String(eclNightPrev_.nightClubPhase) : null
   };
 
   // engine.38 B1 (S283): named public figures — the bias-lite pool's target
@@ -1529,7 +1565,85 @@ function generateCitizensEvents_(ctx) {
   // blank on whole pushes). An entity slot with no value this cycle is marked
   // unavailable in eclEntityAvail_ so its rows never enter a pool (a $PILOT row
   // with no `undocked` flag would otherwise compose-null on every citizen).
-  var CONTENT_ENTITY_SLOTS = { VENUE: 1, INSTITUTION: 1, CONTACT: 1, PILOT: 1, PILOTROLE: 1, LEADER: 1, PROGRAM: 1, CONGREGATION: 1 }; // resolved code-side, not from fragments
+  var CONTENT_ENTITY_SLOTS = { VENUE: 1, INSTITUTION: 1, CONTACT: 1, PILOT: 1, PILOTROLE: 1, LEADER: 1, PROGRAM: 1, CONGREGATION: 1,
+    // engine.387: last night's slots (nightSlotCands_ below), and the bar the game week moved
+    NIGHTSPOT: 1, NIGHTSPOTHOOD: 1, RESTAURANT: 1, CITYEVENT: 1, CITYEVENTHOOD: 1, SHOW: 1, HOTSPOT: 1, HOMEHOOD: 1, BROADCAST: 1, GAMEBAR: 1 }; // resolved code-side, not from fragments
+
+  // engine.387: which candidate list each night slot binds from. A spot's name and its hood are one pick, as an
+  // event's are (PILOT / PILOTROLE share one the same way).
+  var NIGHT_SLOT_KIND_ = { NIGHTSPOT: 'spot', NIGHTSPOTHOOD: 'spot', RESTAURANT: 'restaurant', CITYEVENT: 'event', CITYEVENTHOOD: 'event',
+    SHOW: 'show', HOTSPOT: 'hotspot', HOMEHOOD: 'homehood', BROADCAST: 'broadcast', GAMEBAR: 'gamebar' };
+
+  // engine.387: one citizen's candidates for a night line's slots, keyed by kind; null when a slot the line uses
+  // has none (the row then never enters the pool, so it never compose-nulls); undefined for a line with no night
+  // slot. Who could have been there:
+  //   - a carried spot / restaurant / city event: its hood is the citizen's (`who.home`, the parent-folded hood,
+  //     as previousEveningPool_'s eOutAt) or the citizen travels (`who.travels`, mult.outabout >= 1.15); a spot or
+  //     restaurant with a BIZ_ID must be open (S.bizOpenIds, when the business phase set it). A line that prints
+  //     the hood ($NIGHTSPOTHOOD / $CITYEVENTHOOD) needs a place with one;
+  //   - a crowd hotspot (a hood): anyone, unless the row's evening kind puts the citizen out (nightOut, dinedOut,
+  //     cityEventAttend), when the hood rule applies to the hotspot;
+  //   - a programme ($SHOW: tv + movies) or the broadcast: anyone;
+  //   - $HOMEHOOD: the citizen's own Neighborhood cell, anyone with one;
+  //   - $GAMEBAR: no candidate here; a moved bar is named only through the game rows' own rule.
+  function nightSlotCands_(slots, tags, who) {
+    var prev = eclNightPrev_ || {};
+    var reach = function(h) { return (!!who.home && !!h && h === who.home) || who.travels; };
+    var open = function(id) { return !id || !S.bizOpenIds || !!S.bizOpenIds[id]; };
+    var wantHood = { spot: false, event: false };
+    var kinds = [];
+    for (var ns = 0; ns < slots.length; ns++) {
+      var k = NIGHT_SLOT_KIND_[slots[ns]];
+      if (!k) continue;
+      if (kinds.indexOf(k) < 0) kinds.push(k);
+      if (slots[ns] === 'NIGHTSPOTHOOD') wantHood.spot = true;
+      if (slots[ns] === 'CITYEVENTHOOD') wantHood.event = true;
+    }
+    if (!kinds.length) return undefined;
+    var presence = false;
+    for (var nt = 0; nt < (tags || []).length; nt++) {
+      var tg = String(tags[nt]);
+      if (tg === 'evening:nightOut' || tg === 'evening:dinedOut' || tg === 'evening:cityEventAttend') { presence = true; break; }
+    }
+    var places = function(list, needHood, needOpen) {
+      var out = [];
+      for (var pi = 0; pi < (Array.isArray(list) ? list.length : 0); pi++) {
+        var p = list[pi];
+        if (!p || typeof p !== 'object' || !p.name) continue;
+        var ph = p.neighborhood ? String(p.neighborhood) : '';
+        if (needHood && !ph) continue;
+        if (!reach(ph)) continue;
+        if (needOpen && !open(p.bizId ? String(p.bizId) : '')) continue;
+        out.push({ name: String(p.name), neighborhood: ph, bizId: p.bizId ? String(p.bizId) : '' });
+      }
+      return out;
+    };
+    var strings = function(list) {
+      var out = [];
+      for (var si = 0; si < (Array.isArray(list) ? list.length : 0); si++) {
+        var sv = (typeof list[si] === 'string') ? list[si].trim() : '';
+        if (sv && out.indexOf(sv) < 0) out.push(sv);
+      }
+      return out;
+    };
+    var cands = {};
+    for (var ki = 0; ki < kinds.length; ki++) {
+      var kind = kinds[ki], list = [];
+      if (kind === 'spot') list = places(prev.nightSpots, wantHood.spot, true);
+      else if (kind === 'restaurant') list = places(prev.restaurants, false, true);
+      else if (kind === 'event') list = places(prev.cityEvents, wantHood.event, false);
+      else if (kind === 'show') list = strings((prev.tv || []).concat(prev.movies || []));
+      else if (kind === 'hotspot') {
+        var hs = strings(prev.crowdHotspots);
+        for (var hi = 0; hi < hs.length; hi++) if (!presence || reach(hs[hi])) list.push(hs[hi]);
+      }
+      else if (kind === 'homehood') list = who.cell ? [who.cell] : [];
+      else if (kind === 'broadcast') list = strings([prev.sportsBroadcast]);
+      if (!list.length) return null;
+      cands[kind] = list;
+    }
+    return cands;
+  }
 
   // engine.79 item 7 (S357): proving-ground exclusive pools. When a pool named
   // in World_Config eclExclusivePools has enough eligible ledger lines for
@@ -2114,7 +2228,7 @@ function generateCitizensEvents_(ctx) {
     var eTags = function(kind, p) {
       var t = ["source:prevEvening", kind];
       if (p && p.neighborhood) t.push("nh:" + p.neighborhood);
-      if (p && p.bizId) t.push("biz:" + p.bizId);
+      if (p && p.bizId) { t.push("biz:" + p.bizId); t.push("place:" + p.bizId); }   // engine.387: place: fills the visit's PlaceId
       return t;
     };
     var eOutAt = function(list, kind, hereText, thereText) {
@@ -4189,8 +4303,20 @@ function generateCitizensEvents_(ctx) {
         // either fails the term closed.
         pilotpoints: undockedNightOf_(popId, "points"),
         pilotcredits: undockedNightOf_(popId, "credits"),
-        pilotcontracts: undockedNightOf_(popId, "contracts")
+        pilotcontracts: undockedNightOf_(popId, "contracts"),
+        // engine.387: last night, from the carried snapshot (never this Cycle's clubScopes), and the citizen's
+        // live out-and-about dial (who goes out, who stays in), read as warmth / drive / fandom are
+        nightvibe: eclNightScopes_.nightvibe,
+        nightvolume: eclNightScopes_.nightvolume,
+        nightsafety: eclNightScopes_.nightsafety,
+        nightclubplayed: eclNightScopes_.nightclubplayed,
+        nightasplayed: eclNightScopes_.nightasplayed,
+        nightoaksplayed: eclNightScopes_.nightoaksplayed,
+        nightclubphase: eclNightScopes_.nightclubphase,
+        outabout: dialBands ? dialBands.current.outabout : null
       };
+      // engine.387: who this citizen is to last night's places (nightSlotCands_)
+      var nightWho = { home: citizenHood || neighborhood || "", travels: !!(dialBands && dialBands.mult.outabout >= 1.15), cell: neighborhood || "" };
       for (var clk in contentLedger.lines) {
         if (!contentLedger.lines.hasOwnProperty(clk)) continue;
         if (clk.indexOf('civicRole.') === 0) continue; // engine.286 T6-5: owned by runCivicRoleEngine_
@@ -4222,11 +4348,16 @@ function generateCitizensEvents_(ctx) {
           if (clEntry.slots.indexOf("PROGRAM") >= 0 && !hoodPrograms_(neighborhood, progAskFromTags_(clEntry.tags)).length) continue;
           if (clEntry.slots.indexOf("CONGREGATION") >= 0 && !congregationFor_(popId)) continue;
           if (clEntry.slots.indexOf("CONTACT") >= 0 && !hasWith_(popId, citizenBonds, clEntry.tags)) continue; // cut A3: offered only where there is someone to name
+          // engine.387: a night slot is offered only where this citizen has a candidate; the list rides the pooled
+          // entry (never the shared ledger row), and the compose pick is made from that same list
+          var clNightCands = nightSlotCands_(clEntry.slots, clEntry.tags, nightWho);
+          if (clNightCands === null) continue;
           var clTags = clEntry.grain ? mergeTags(clEntry.tags, ["grain:" + clEntry.grain]) : clEntry.tags;
           var clPooled = makeEntry(clEntry.text, mergeTags(clTags, calendarTags), clEntry.weight, false);
           var clShare = contentDialShare_(clEntry.conditions, condScopes);
           if (clShare < 1) clPooled.dialShare = clShare; // engine.349 Task 14: read at the draw (pickWeighted_), after the pool balancing
           clPooled.ledgerLine = clEntry;      // draw-time compose hook
+          if (clNightCands) clPooled.nightCands = clNightCands;   // engine.387: this citizen's night candidates
           clPooled.ledgerScopes = condScopes; // fragment eligibility at compose
           clPooled.eclKey = eclRowKey_(clk, clEntry.text); // S329 telemetry identity
           // engine.290: the commute pool is held to one line's mass (transitCommuteMass_),
@@ -4534,7 +4665,26 @@ function generateCitizensEvents_(ctx) {
           clPilotRole = pilotRoleText_(roleByPop[clPilotPop]);
         }
       }
+      // engine.387: one pick per night kind, a roll() over this citizen's own candidates (bound at injection)
+      var clNight = {};
+      if (entry.nightCands) {
+        for (var nck in entry.nightCands) {
+          if (!entry.nightCands.hasOwnProperty(nck)) continue;
+          var ncl = entry.nightCands[nck];
+          clNight[nck] = (nck === 'homehood') ? ncl[0] : ncl[Math.floor(roll() * ncl.length)];
+        }
+      }
       var composedText = composeContentLine_(entry.ledgerLine, S.contentLedger, {
+        NIGHTSPOT: clNight.spot ? clNight.spot.name : "",
+        NIGHTSPOTHOOD: clNight.spot ? clNight.spot.neighborhood : "",
+        RESTAURANT: clNight.restaurant ? clNight.restaurant.name : "",
+        CITYEVENT: clNight.event ? clNight.event.name : "",
+        CITYEVENTHOOD: clNight.event ? clNight.event.neighborhood : "",
+        SHOW: clNight.show || "",
+        HOTSPOT: clNight.hotspot || "",
+        HOMEHOOD: clNight.homehood || "",
+        BROADCAST: clNight.broadcast || "",
+        GAMEBAR: "",
         VENUE: clVenue,
         INSTITUTION: pickInstitution_(neighborhood) || "a local office",
         CONTACT: clUsedContact ? contact.name : "", // nobody to name → compose null, the slot is dropped
@@ -4560,6 +4710,17 @@ function generateCitizensEvents_(ctx) {
       if (clUsedContact && contact.popId) { tags = withTags_(tags, contact); withNamed = true; }
       if (clProgram) tags = mergeTags(tags, ["place:" + clProgram.id]);
       if (clCongregation && clCongregation.bizId) tags = mergeTags(tags, ["place:" + clCongregation.bizId]);
+      // engine.387: place: only when the line names the business; nh: for the hood a night place sits in
+      var clNightSlots = entry.ledgerLine.slots || [];
+      if (clNight.spot) {
+        if (clNightSlots.indexOf("NIGHTSPOT") >= 0 && clNight.spot.bizId) tags = mergeTags(tags, ["place:" + clNight.spot.bizId]);
+        if (clNight.spot.neighborhood) tags = mergeTags(tags, ["nh:" + clNight.spot.neighborhood]);
+      }
+      if (clNight.restaurant) {
+        if (clNight.restaurant.bizId) tags = mergeTags(tags, ["place:" + clNight.restaurant.bizId]);
+        if (clNight.restaurant.neighborhood) tags = mergeTags(tags, ["nh:" + clNight.restaurant.neighborhood]);
+      }
+      if (clNight.event && clNight.event.neighborhood) tags = mergeTags(tags, ["nh:" + clNight.event.neighborhood]);
     }
 
     if (entry.template) {

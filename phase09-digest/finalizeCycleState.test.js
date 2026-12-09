@@ -234,5 +234,40 @@ function initRipple(overrides) {
   assert('finalizeCycleState_ carries S.approvalNeighborhoodEffects under its own key, stamped with the Cycle', snap && snap.cycle === 106 && snap.approvalNeighborhoodEffects && snap.approvalNeighborhoodEffects.Fruitvale.sentiment === 0.009);
 })();
 
+(function() {
+  console.log('7. engine.387 — the evening snapshot carries the night\'s clubs, the game week and the source tags');
+  // playedClubPhase_ is a global in Apps Script (utilities/sportsWeekRecord.js)
+  global.playedClubPhase_ = require('../utilities/sportsWeekRecord.js').playedClubPhase_;
+  function snap(over) {
+    var S = Object.assign({ cycleId: 120, nightlife: { vibe: 'game-night', spotDetails: [] }, eveningFood: {}, famousSightings: [] }, over || {});
+    var ctx = { summary: S };
+    fcs.snapshotEveningForCarryForward_(ctx);
+    return ctx.summary.eveningSnapshot;
+  }
+  var A = "A's";
+  var weeks = {}; weeks[A] = { g: 0, gamePhase: '' }; weeks.Oaks = { g: 1, gamePhase: 'post-season', gameDepth: 5 };
+  var s1 = snap({ sportsWeek: weeks });
+  assert('clubNight: the Oaks played (g > 0), post-season carried as playoffs; the A\'s did not',
+    s1.clubNight && s1.clubNight.Oaks.played === true && s1.clubNight.Oaks.phase === 'playoffs' && s1.clubNight[A].played === false && s1.clubNight[A].phase === '');
+  assert('nightClubPhase is playedClubPhase_ at Phase 9: playoffs', s1.nightClubPhase === 'playoffs');
+  var s2 = snap({ sportsWeek: (function() { var w = {}; w[A] = { g: 0, gamePhase: '' }; return w; })() });
+  assert('a week no club played: both played false, nightClubPhase \'\'', s2.clubNight[A].played === false && s2.clubNight.Oaks.played === false && s2.nightClubPhase === '');
+  var s3 = snap({ sportsAtmosphereEnabled: true, sportsSeason: 'championship', sportsWeek: {} });
+  assert('under the Maker override S.sportsWeek is {}: neither club played; nightClubPhase is the declared word',
+    s3.clubNight[A].played === false && s3.clubNight.Oaks.played === false && s3.nightClubPhase === 'championship');
+  var s4 = snap({ nightlife: { vibe: 'lively', spotDetails: [{ name: 'Harbor Tap', neighborhood: 'Jack London', bizId: 'BIZ-1', gameWeek: true }, { name: 'Uptown Lounge', neighborhood: 'Uptown', bizId: 'BIZ-2' }] },
+    eveningFood: { restaurantDetails: [{ name: 'Lake Table', neighborhood: 'Temescal', bizId: 'BIZ-3', gameWeek: true }] } });
+  assert('a place the game week moved carries gameWeek: true; one it did not carries no key',
+    s4.nightSpots[0].gameWeek === true && !('gameWeek' in s4.nightSpots[1]) && s4.restaurants[0].gameWeek === true);
+  var s5 = snap({ cityEventDetails: [
+    { name: 'Solstice Lantern Walk', neighborhood: 'Lake Merritt', tags: ['holiday:SummerSolstice', 'holidayPriority:minor', 'firstFriday', 'source:holiday', 'pool:SummerSolstice'] },
+    { name: 'Gallery Crawl', neighborhood: 'Uptown', tags: ['holiday:SummerSolstice', 'holidayPriority:minor', 'firstFriday', 'source:firstFriday', 'pool:FirstFriday'] },
+    { name: 'Plain', neighborhood: 'Downtown', tags: ['a', 'b'] }] });
+  assert('carried event tags: source:*, then pool:*, then the rest, first 3 — source:firstFriday survives the calendar tags',
+    JSON.stringify(s5.cityEvents[1].tags) === JSON.stringify(['source:firstFriday', 'pool:FirstFriday', 'holiday:SummerSolstice']) &&
+    JSON.stringify(s5.cityEvents[0].tags) === JSON.stringify(['source:holiday', 'pool:SummerSolstice', 'holiday:SummerSolstice']) &&
+    JSON.stringify(s5.cityEvents[2].tags) === JSON.stringify(['a', 'b']));
+})();
+
 console.log(failures === 0 ? '\nALL PASS' : '\n' + failures + ' FAILURE(S)');
 process.exit(failures === 0 ? 0 : 1);

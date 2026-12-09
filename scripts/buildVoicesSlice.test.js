@@ -174,6 +174,16 @@ try {
     assert.deepStrictEqual(V.workForPages([], { profiles: wp, idx: biz }), []);
     // No dump on disk (this root has no output/beats): no line, never a throw.
     assert.deepStrictEqual(V.workForPages(picked, { root, profiles: wp }), []);
+    // A bad line in the dump costs that line only (agy Cut 8 §5), never every card.
+    const K = require('./beatSliceKit');
+    const badRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'voices-badbiz-'));
+    try {
+      fs.mkdirSync(path.join(badRoot, 'output', 'beats'), { recursive: true });
+      fs.writeFileSync(path.join(badRoot, 'output', 'beats', 'Business_Ledger.jsonl'),
+        JSON.stringify(biz.get('BIZ-00001')) + '\n{not json\n' + JSON.stringify(biz.get('BIZ-00002')) + '\n');
+      assert.equal(K.loadBizIndex(badRoot).size, 2);
+      assert.equal(V.workForPages(picked, { root: badRoot, profiles: wp }).length, 2);
+    } finally { fs.rmSync(badRoot, { recursive: true, force: true }); }
   }
 } finally {
   fs.rmSync(root, { recursive: true, force: true });

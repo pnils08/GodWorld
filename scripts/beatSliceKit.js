@@ -266,7 +266,8 @@ function loadBizIndex(root = ROOT) {
   let rows = [];
   try {
     rows = fs.readFileSync(path.join(root, 'output', 'beats', 'Business_Ledger.jsonl'), 'utf8')
-      .split(/\r?\n/).filter(Boolean).map(line => JSON.parse(line));
+      .split(/\r?\n/).filter(Boolean)
+      .map(line => { try { return JSON.parse(line); } catch (_) { return null; } }).filter(Boolean);   // agy Cut 8 §5: a bad line is skipped, not the whole ledger
   } catch (_) { rows = []; }
   const idx = bizIndex(rows);
   if (idx.size) _bizIndexByRoot.set(root, idx);   // a failed or empty read is never cached: the next call reads again

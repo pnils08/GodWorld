@@ -96,6 +96,9 @@ var CONTENT_LEDGER_DSL_FIELDS = {
   // job off the ledger), none (blank). Lets a row say who it is for without listing ids; who counts as employed for a
   // given line is the row's to say (plan engine.380 Q1).
   employerclass: { kind: 'enum', values: { biz: 1, self: 1, untracked: 1, none: 1 } },
+  // engine.380 R5 ("Working trades only", builder 2026-12-09): the clock a citizen lives on (ClockMode), so a row can
+  // leave the sports layer out (clock!=game). Case-blind; a blank cell reads engine, as the generator's mode does.
+  clock:        { kind: 'enum', values: { engine: 1, game: 1, civic: 1, media: 1 } },
   tier:         { kind: 'num' },     // citizen row Tier
   heritage:     { kind: 'enum', values: { none: 1, founding: 1, established: 1, prominent: 1, dynasty: 1 } },
   // engine.68 (S325): fame joins the authoring surface — the library can aim

@@ -79,4 +79,15 @@ ok(G.hasGraduated_('Y3C2 — [Graduation] some sentence nobody listed') === true
 ok(G.hasGraduated_('') === false && G.hasGraduated_(null) === false && G.hasGraduated_('Y3C2 — [Personal-Drive-Up-S] picked up the first paycheck and stood in the bank line like an adult') === false, 'no line, no graduation');
 ok(gen.indexOf('  if (hasGraduated_(lifeHistory)) return null;') > 0 && gen.indexOf('if (lifeHistory.indexOf("[Graduation]") >= 0) return null;') < 0, 'checkGraduation_ uses the guard');
 
+// ── engine.380 R5: the clock a citizen lives on ──────────────────────────────
+ok(CONTENT_LEDGER_DSL_FIELDS.clock && CONTENT_LEDGER_DSL_FIELDS.clock.kind === 'enum', 'clock is a condition field');
+const offField = parseContentConditions_('lifestate=working; employerclass!=self; clock!=game');
+ok(offField && offField.length === 3 && offField[2].f === 'clock' && offField[2].op === '!=' && offField[2].v === 'game', 'the R5 row cell parses');
+ok(parseContentConditions_('clock=GAME') === null && parseContentConditions_('clock=sports') === null, 'clock values as written, lower case; an unknown one fails the row');
+const atk = (clock, biz) => ({ lifestate: 'working', employerclass: ecl(biz || 'BIZ-00015'), clock: clock });
+ok(evalC(offField, atk('engine')) === true && evalC(offField, atk('civic')) === true && evalC(offField, atk('media')) === true, 'every working clock but the game draws');
+ok(evalC(offField, atk('game')) === false, 'an athlete does not draw the shift line (R5)');
+ok(evalC(offField, atk('engine', 'SELF_EMPLOYED')) === false && evalC(offField, atk('engine', '')) === true, 'self-employed out (R1), the titled blank-employer adult in (R2a)');
+ok(gce.indexOf('clock: String(mode).trim().toLowerCase(),') > 0, 'the scope carries the clock, lower case');
+
 console.log('employerCondition.test.js: ' + n + ' assertions passed');

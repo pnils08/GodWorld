@@ -127,10 +127,10 @@ Verified: bench fire with a forced retirement of (a) a tracked Tier 4 renter liv
 
 ### Task 3 in detail
 
-**Live, C119 (read 2026-12-09, `output/engine-sheet/2026-12-08-e369-task3/retiredPrice.js`, `lhtag.js`):** 41 Retired rows — the 39 plus POP-00188 Simone Cleng and POP-00196 Inga Creator, Status set by research-build 12-08 (`docs/for-claude-review/2026-12-08-rb-note-es-stale-retired-settled.md`). 0 GAME clock or SPORTS_OVERRIDE; 7 Tier 1–2; `FormerEmployerBizId` blank on all 41. **The LifeHistory cell is not the record of a line:** POP-00196's C108 `Retirement` row is on LifeHistory_Log and gone from her cell (folded). By cell or log, 10 carry a retirement line and 31 carry none — the same 31 the plan named.
+**Live, C119 (read 2026-12-09, `output/engine-sheet/2026-12-08-e369-task3/retiredPrice.js`, `lhtag.js`):** 41 Retired rows — the 39 plus POP-00188 Simone Cleng and POP-00196 Inga Creator, Status set by research-build 12-08 (`docs/for-claude-review/2026-12-08-rb-note-es-stale-retired-settled.md`). 0 GAME clock or SPORTS_OVERRIDE; 7 Tier 1–2; `FormerEmployerBizId` blank on all 41. **The LifeHistory cell is not the record of a line:** POP-00196's C108 `Retirement` row is on LifeHistory_Log and gone from her cell (folded). By cell or log, 10 carry a retirement line and 31 carry none — the same 31 the plan named. **The log is not the record either:** it held 31,217 rows on C119, so the Phase-11 trim (`utilities/archiveLifeHistory.js`, past 12,000 rows) moves every Cycle older than 12 to LifeHistory_Archive at each fire; the archive holds the only retirement line of six more (POP-00114, 00288, 00310, 00349, 00472, 00594). By cell, log or archive: 16 carry one, **25 carry none** (agy diff review §1).
 
 **The pass (one fire).** In the generational phase, before the event loop, at the Cycle World_Config `retireeCatchUpCycle` names (seeded 0 = off by `ensureEngine369Config_`; set to the ship Cycle; the bench sets its own). Every row with Status Retired at that fire:
-1. **Line** — when neither the cell nor LifeHistory_Log holds a bare `Retirement` line or this pass's line: one `[Retired] Retired from <old title>, some time back.` (old title = RoleType with a leading Retired / Former / Ex- off; empty → `Retired some time back.`). Tag `Retired` is a named `{}` exception in `utilities/citizenDialMap.js` (ruling 13); the owed-wake reader keys on the bare `Retirement` tag only (`OWED_MILESTONES`), so the line wakes no one. LifeHistory_Log is read once, two columns, at this fire only.
+1. **Line** — when none of the cell, LifeHistory_Log and LifeHistory_Archive holds a bare `Retirement` line or this pass's line: one `[Retired] Retired from <old title>, some time back.` (old title = RoleType with a leading Retired / Former / Ex- off; empty → `Retired some time back.`). Tag `Retired` is a named `{}` exception in `utilities/citizenDialMap.js` (ruling 13); the owed-wake reader keys on the bare `Retirement` tag only (`OWED_MILESTONES`), so the line wakes no one. LifeHistory_Log and LifeHistory_Archive are read once each (POPID through EventTag), at this fire only; a missing archive reads as empty and the log line says so (`archiveRead`).
 2. **Employer** — a non-blank key moves to `FormerEmployerBizId` and blanks, except the rows in World_Config `retireeKeepsJob` (seeded `POP-00128,POP-00129,POP-00755`, rulings 9 and 15).
 3. **Title** — "Retired <title>" unless it already begins Retired / Former / Ex-; not on a `retireeKeepsJob` row.
 4. **Pension** — Tier 3–4, not GAME / SPORTS_OVERRIDE: a row whose employer moves in step 2 with Income above 0 → round(Income × `pensionShareFor_(clock)`) (POP-00188, POP-00196, ruling 12); a row at Income 0 → round(`jobReferencePay_(old title, SkillTags, 'senior', POPID, payProfileFromRow_)` × share) — the row's own years, credential, drive and tier, the price the wealth engine gives a working row; the SkillTags fallback prices the three titles the table cannot place (ruling 14). Tier 1–2 and any other row: Income untouched.
@@ -140,7 +140,7 @@ Verified: bench fire with a forced retirement of (a) a tracked Tier 4 renter liv
 
 **What it leaves:** a spouse minted Retired by Cut 3 before this fire is in the pass: one quiet line (true — they arrived retired), nothing else moves (no employer, Income above 0). The 60 rows research-build moved to stage `senior` are Active and outside it.
 
-**Verified:** bench fire at the pinned Cycle — 31 lines, one each, none on the 10; 34 pensions written (32 at Income 0 + 188, 196), each equal to the read-only price; employer moved on every row but the 3 kept and POP-00730 (blank); the 3 kept rows unchanged; DialState of the 31 unchanged by the line; no owed wake for the 31. Second fire at the next Cycle: 0 cells moved by the pass.
+**Verified:** bench fire at the pinned Cycle — 25 lines on the C119 prediction (re-predicted on the bench state the Cycle before), one each, none on the 16; 34 pensions written (32 at Income 0 + 188, 196), each equal to the read-only price; employer moved on every row but the 3 kept and POP-00730 (blank); the 3 kept rows unchanged; DialState of the 31 unchanged by the line; no owed wake for the 31. Second fire at the next Cycle: 0 cells moved by the pass.
 
 ## Acceptance
 
@@ -162,6 +162,7 @@ Verified: bench fire with a forced retirement of (a) a tracked Tier 4 renter liv
 | Re-review of the fold | agy | [[../../output/antigravity/2026-12-08-rereview-e369-plan]] | HOLD on Tasks 2 and 6, Task 1 clean — all seven findings checked and folded (fund, owner rule, exit check, death cascade, band fallback, office door, Former/Ex- titles); N4, N6 conceded by agy. No third round |
 
 | Cut 1 diff review | agy | [[../../output/antigravity/2026-12-08-review-e369-cut1-diff]] | SHIP-WITH-FIXES — checked claim by claim 12-08: tests fixed on the branch; the `.trim()` declined with evidence; the rest recorded (A20–A22, N7, N8) |
+| Task 3 diff review | agy | [[../../output/antigravity/2026-12-08-review-e369-task3-diff]] | SHIP-WITH-FIXES — checked 12-08: §1 true and wider (the archive, six more rows); folded `de4b84975`. §2 (catch-up lines in the C121 story seeds) not true: the lines are write intents run at Phase 10, after Phase 7 reads the log — bench readback confirms. §3 tests added (43/43) |
 | Cut 2 diff review | agy | [[../../output/antigravity/2026-12-08-review-e369-cut2-diff]] | SHIP-WITH-FIXES — each claim read at the code 12-08; engine fixes folded on the branch (`3bfc18863`) before the sandbox run; the rest recorded (A23–A27, N9–N12) |
 
 ### Agreed
@@ -270,6 +271,8 @@ Answered 2026-12-08 — see §Builder rulings above. The questions stay below as
 For his eye, not a question: the moment a retiree has a pension, their household is weighed for rent like any other — a small pension against a high rent can bring rent stress, displacement risk, and community-fund relief. Today those households are skipped because their income reads 0. This arrives with Task 2.
 
 ## Changelog
+
+- 2026-12-08 (engine-sheet) — Task 3 built on `e369-task3` (worktree `/root/GodWorld-e369t3`), agy diff review folded (`de4b84975`): the pass reads LifeHistory_Archive too; 25 lines, not 31. Sandbox run in progress.
 
 - 2026-12-09 (engine-sheet) — Task 3 detailed: live read (41 Retired; the cell drops folded lines, so the once-only test reads the log too); builder rulings 12–15; the pass pinned to one Cycle by World_Config.
 

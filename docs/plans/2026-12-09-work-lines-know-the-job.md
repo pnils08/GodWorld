@@ -21,7 +21,7 @@ pointers:
 
 **Rows:** engine.380 · **Owner:** engine-sheet
 
-**Status: Task 2 ruled (R1–R8, 2026-12-09); Task 4 builds next, the 73 blank-employer rows wait on engine.390.**
+**Status: Task 2 ruled (R1–R8, R2a, 2026-12-09); Task 4 building — the 73 keep their lines until engine.390 (R2a); live ECL write (Task 5) after the PROD push.**
 
 ## Where it stands (C119; `output/engine-sheet/2026-12-09-e380/findings.md`)
 
@@ -81,6 +81,7 @@ pointers:
 | R6 | The `[Adulthood]` line (Q6) | "Name employer; fix wording" | name the employer when placed; no "first paycheck in hand" with "seeking work" |
 | R7 | The fellowship-hall row (Q7) | "Reword as volunteering" | one live ECL row edit (Task 5), e.g. "took the spot at the back of the fellowship hall…" |
 | R8 | CareerState log `employer=` (Q8) | "The real employer" | the employer of record on the log line |
+| R2a | Until engine.390 ships, the 73 (2026-12-09 afternoon) | "Leave them as is (Recommended)" — asked: until the unemployed job lands, do the 73 keep boss, coworker and shift lines? | Task 4's gates treat a titled blank-employer adult as working (class `none` with a title passes); Task 4's before/after shows 0 line changes for the 73 |
 
 ## Reviews reconciled
 
@@ -91,6 +92,7 @@ pointers:
 
 ## Changelog
 
+- 2026-12-09 (engine-sheet, S827, afternoon) — R2a ruled (the 73 keep their lines until engine.390). Order fixed, no sim judgment: the PROD loader rejects a row whose Conditions carry a term it does not know (`loadEventContentLedger.js:33`, skip + count), so a live `employerclass` write before the code is on PROD would drop that row from C120's pool. Task 6's bench proves on bench-only planted rows; the PROD push comes first, the Task 5 live write after it. Task 4 site list reconciled to R1–R8: `bondEngine` out (R3), R5 and R7 are Task 5 sheet edits, R6 wording and R8 log employer are in. engine.387 (`e387-night`) rewrites `previousEveningPool_` and the slot binding and goes to PROD first — the `generateCitizensEvents.js` hunks are cut last, against its version.
 - 2026-12-09 (engine-sheet, S824, morning) — Builder rulings R1–R8 (table). Q2 opened engine.390 (Unemployed as a status). The external review (one, after Task 2 per the advisor) goes on the Task 4 build.
 - 2026-12-09 (engine-sheet, S824, 11:0x) — Overlap (research-build's word): engine.387 (branch `e387-night`) edits the same ECL code — `generateCitizensEvents.js` (slot binding, `previousEveningPool_`) and `loadEventContentLedger.js` (night condition terms). Whichever lands on main second rebases and re-benches; engine.387 holds SANDBOX 1004 now.
 - 2026-12-09 (engine-sheet, S824, overnight, later) — agy on the Task 3 diff SHIP-WITH-FIXES, checked and folded (1e71ac064): $EMPLOYER names from the cached Business_Ledger by BIZ_ID (a duplicate name no longer drops one; 0 live duplicates), ids upper-cased, no EmployerBizId column = blank class failing every term. Its Task 1 gap checked: 0 live rows carry employerclass, an EMPLOYER fragment or $EMPLOYER (`eclslot.js`). Noted: `employerclass!=self` is true for a blank employer (the class is `none`, never blank) — the enum's meaning, as `lifestate` has.

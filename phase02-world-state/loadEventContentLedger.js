@@ -31,6 +31,8 @@
  *     source needs its primaryFromTags branch in the SAME commit that seeds
  *     the pool — keep SOURCE_WHITELIST below in sync with that switch)
  *   - Conditions term with unknown field/op/enum      => skip + count
+ *     (an enum value may list alternatives with |; each one must be a known
+ *     value and none may be empty — engine.387)
  *   - Active = 'no'                                   => skip silently (kill
  *     switch, not an authoring error — NOT counted in skipped)
  *
@@ -165,7 +167,25 @@ var CONTENT_LEDGER_DSL_FIELDS = {
   // closed; a citizen not flying this Cycle reads null on all three.
   pilotpoints:    { kind: 'num' },
   pilotcredits:   { kind: 'num' },
-  pilotcontracts: { kind: 'num' }
+  pilotcontracts: { kind: 'num' },
+  // engine.387 (builder 2026-12-09: "consider the ECL to have as much variety as possible"): last night, as the
+  // carried snapshot holds it (S.previousEvening, finalizeCycleState.js). A source:prevEvening line speaks of the
+  // snapshot's Cycle, so these read the snapshot, never this Cycle's sports week. No snapshot, or a field it does
+  // not carry, nulls the term and the row fails closed. nightvibe = the vibe buildNightLife.js set (a carried
+  // 'normal' matches none); nightvolume = that night's volume; nightsafety = cityEveningSystems.js's safety word;
+  // nightclubplayed / nightasplayed / nightoaksplayed = a club played that night (snapshot clubNight, the feed's
+  // g > 0); nightclubphase = the phase of the games played that night (snapshot nightClubPhase).
+  nightvibe:      { kind: 'enum', values: { steady: 1, celebratory: 1, 'festive-spooky': 1, 'art-scene': 1, 'community-pride': 1,
+    'sports-fever': 1, 'game-night': 1, lively: 1, active: 1, quiet: 1, 'weather-muted': 1, tense: 1, cozy: 1 } },
+  nightvolume:    { kind: 'num' },
+  nightsafety:    { kind: 'enum', values: { calm: 1, normal: 1, cautious: 1, uneasy: 1, tense: 1, 'festive-crowded': 1, 'art-walk-energy': 1 } },
+  nightclubplayed: { kind: 'flag' },
+  nightasplayed:  { kind: 'flag' },
+  nightoaksplayed: { kind: 'flag' },
+  nightclubphase: { kind: 'enum', values: { 'off-season': 1, 'spring-training': 1, preseason: 1, 'early-season': 1, 'regular-season': 1,
+    'mid-season': 1, 'late-season': 1, 'post-season': 1, playoffs: 1, championship: 1 } },   // SPORTS_PHASE_DEPTH_'s phases (applySportsSeason.js)
+  // engine.387: the citizen's live out-and-about dial (0-100), as warmth / drive / fandom: who goes out, who stays in
+  outabout:       { kind: 'num', dial: true }
 };
 
 /**
@@ -206,7 +226,16 @@ function parseContentConditions_(raw) {
     }
     // enum / str take only equality ops
     if (op !== '=' && op !== '!=') return null;
-    if (spec.kind === 'enum' && !spec.values[valRaw]) return null;
+    if (spec.kind === 'enum') {
+      // engine.387: an enum value may list alternatives with | (band=adult|senior), as a str value may (the
+      // evaluator splits and trims them). Each trimmed alternative is checked against the field's values, case
+      // as written; an empty alternative (band=adult|, band=|adult) or a typo fails the row closed.
+      var alts = valRaw.split('|');
+      for (var ai = 0; ai < alts.length; ai++) {
+        var alt = alts[ai].trim();
+        if (!alt || !spec.values.hasOwnProperty(alt)) return null;
+      }
+    }
     terms.push({ f: field, op: op, v: valRaw });
   }
   return terms;

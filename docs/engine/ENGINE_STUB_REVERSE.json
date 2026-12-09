@@ -2,7 +2,7 @@
   "generated": "2026-12-09",
   "generator": "scripts/stubEngine.js",
   "filesScanned": 179,
-  "functionsMapped": 1850,
+  "functionsMapped": 1861,
   "sFields": {
     "absoluteCycle": {
       "writers": [
@@ -82,10 +82,10 @@
         "phase01-config/advanceSimulationCalendar.js::advanceSimulationCalendar_"
       ],
       "readers": [
+        "phase02-world-state/applyInitiativeImplementationEffects.js::taxDayDue_",
         "phase02-world-state/applySeasonWeights.js::applySeasonalWeights_",
         "phase02-world-state/applyWeatherModel.js::applyWeatherModel_",
         "phase02-world-state/calendarStorySeeds.js::applySeasonalStorySeeds_",
-        "phase05-citizens/generationalWealthEngine.js::collectPropertyTax_",
         "phase07-evening-media/storyHook.js::storyHookEngine_",
         "phase10-persistence/buildCyclePacket.js::buildCyclePacket_"
       ]
@@ -1055,8 +1055,7 @@
     },
     "nightlifeVolume": {
       "writers": [
-        "phase07-evening-media/buildNightLife.js::buildNightlife_",
-        "phase07-evening-media/cityEveningSystems.js::buildCityEveningSystems_"
+        "phase07-evening-media/buildNightLife.js::buildNightlife_"
       ],
       "readers": [
         "phase01-config/godWorldEngine2.js::runCyclePhases_",
@@ -1064,6 +1063,7 @@
         "phase03-population/deriveDemographicDrift.js::deriveDemographicDrift_",
         "phase04-events/worldEventsEngine.js::worldEventsEngine_",
         "phase07-evening-media/buildEveningFood.js::buildEveningFood_",
+        "phase07-evening-media/cityEveningSystems.js::buildCityEveningSystems_",
         "phase07-evening-media/sportsStreaming.js::buildEveningSportsAndStreaming_",
         "phase09-digest/finalizeCycleState.js::snapshotEveningForCarryForward_",
         "phase10-persistence/recordMediaLedger.js::recordMediaLedger_",
@@ -1179,7 +1179,8 @@
         "phase01-config/godWorldEngine2.js::runWorldCycleLocked_",
         "phase02-world-state/loadEventContentLedger.js::loadUndockedFeed_",
         "phase05-citizens/casinoLedgerEngine.js::processCasinoLedger_",
-        "phase05-citizens/generateCitizensEvents.js::generateCitizensEvents_"
+        "phase05-citizens/generateCitizensEvents.js::generateCitizensEvents_",
+        "phase07-evening-media/buildEveningMedia.js::buildEveningMedia_"
       ]
     },
     "worldPopulation": {
@@ -1353,7 +1354,6 @@
         "phase07-evening-media/mediaFeedbackEngine.js::runMediaFeedbackEngine_",
         "phase07-evening-media/mediaRoomIntake.js::getCurrentCalendarContext_",
         "phase07-evening-media/sportsStreaming.js::buildEveningSportsAndStreaming_",
-        "phase07-evening-media/storyHook.js::storyHookEngine_",
         "phase07-evening-media/textureTriggers.js::textureTriggerEngine_",
         "phase08-v3-chicago/applyCycleRecovery.js::applyCycleRecovery_",
         "phase08-v3-chicago/applyDomainCooldowns.js::applyDomainCooldowns_",
@@ -1367,6 +1367,7 @@
         "phase09-digest/finalizeCycleState.js::compactSeedList_",
         "phase09-digest/finalizeCycleState.js::finalizeCycleState_",
         "phase10-persistence/recordWorldEventsv25.js::recordWorldEvents25_",
+        "utilities/sportsWeekRecord.js::playedClubPhase_",
         "utilities/sportsWeekRecord.js::sportsWeeklyResult_"
       ]
     },
@@ -1715,6 +1716,8 @@
       ],
       "readers": [
         "phase01-config/godWorldEngine2.js::writeDigest_",
+        "phase07-evening-media/applyStorySeeds.js::applyStorySeeds_",
+        "phase07-evening-media/buildEveningMedia.js::buildEveningMedia_",
         "phase09-digest/finalizeCycleState.js::snapshotEveningForCarryForward_"
       ]
     },
@@ -2259,7 +2262,10 @@
         "phase06-analysis/economicRippleEngine.js::detectCalendarRipples_",
         "phase07-evening-media/cityEveningSystems.js::buildCityEveningSystems_",
         "phase08-v3-chicago/v3NeighborhoodWriter.js::saveV3NeighborhoodMap_",
-        "utilities/sportsWeekRecord.js::driftFranchiseWeight_"
+        "phase09-digest/finalizeCycleState.js::eveningClubNight_",
+        "phase09-digest/finalizeCycleState.js::snapshotEveningForCarryForward_",
+        "utilities/sportsWeekRecord.js::driftFranchiseWeight_",
+        "utilities/sportsWeekRecord.js::playedClubPhase_"
       ]
     },
     "storySeedsCarried": {
@@ -2423,7 +2429,9 @@
         "phase02-world-state/applyInitiativeImplementationEffects.js::applyInitiativeImplementationEffects_"
       ],
       "readers": [
+        "phase02-world-state/applyInitiativeImplementationEffects.js::businessTaxRateToday_",
         "phase02-world-state/applyInitiativeImplementationEffects.js::postTreasuryRevenue_",
+        "phase05-citizens/applyBusinessDynamics.js::applyBusinessDynamics_",
         "phase05-citizens/generationalWealthEngine.js::collectPropertyTax_"
       ]
     },
@@ -2460,7 +2468,8 @@
         "phase04-events/buildCityEvents.js::buildCityEvents_",
         "phase04-events/generateGameModeMicroEvents.js::generateGameModeMicroEvents_",
         "phase04-events/generateGenericCitizenMicroEvent.js::generateGenericCitizenMicroEvents_",
-        "phase05-citizens/runEducationEngine.js::runEducationEngine_"
+        "phase05-citizens/runEducationEngine.js::runEducationEngine_",
+        "utilities/sportsWeekRecord.js::playedClubPhase_"
       ]
     },
     "sportsSource": {
@@ -3312,7 +3321,8 @@
         "phase05-citizens/applyBusinessDynamics.js::applyBusinessDynamics_"
       ],
       "readers": [
-        "phase05-citizens/generateCitizensEvents.js::generateCitizensEvents_"
+        "phase05-citizens/generateCitizensEvents.js::generateCitizensEvents_",
+        "phase07-evening-media/buildEveningFood.js::eveningMovedIds_"
       ]
     },
     "businessClosures": {
@@ -3322,6 +3332,7 @@
       "readers": [
         "phase05-citizens/applyBusinessDynamics.js::archiveClosedBusinesses_",
         "phase05-citizens/applyBusinessDynamics.test.js::ctxWith",
+        "phase05-citizens/generateCitizensEvents.js::generateCitizensEvents_",
         "phase05-citizens/runCivicRoleEngine.js::civicRolePremises_"
       ]
     },
@@ -3343,6 +3354,16 @@
         "phase09-digest/finalizeCycleState.js::finalizeCycleState_"
       ]
     },
+    "businessTax": {
+      "writers": [
+        "phase05-citizens/applyBusinessDynamics.js::applyBusinessDynamics_"
+      ],
+      "readers": [
+        "phase05-citizens/applyBusinessDynamics.js::applyBusinessDynamics_",
+        "phase05-citizens/applyBusinessDynamics.test.js::ctxWith",
+        "phase05-citizens/generationalWealthEngine.js::collectPropertyTax_"
+      ]
+    },
     "hoodBusinessMomentum": {
       "writers": [
         "phase05-citizens/applyBusinessDynamics.js::applyBusinessDynamics_"
@@ -3359,7 +3380,8 @@
       ],
       "readers": [
         "phase05-citizens/applyBusinessDynamics.js::applyBusinessDynamics_",
-        "phase05-citizens/generateCitizensEvents.js::generateCitizensEvents_"
+        "phase05-citizens/generateCitizensEvents.js::generateCitizensEvents_",
+        "phase07-evening-media/buildEveningFood.js::eveningMovedIds_"
       ]
     },
     "sportsWeekBars": {
@@ -3368,7 +3390,9 @@
       ],
       "readers": [
         "phase05-citizens/applyBusinessDynamics.test.js::ctxWith",
-        "phase06-analysis/economicRippleEngine.js::detectCalendarRipples_"
+        "phase05-citizens/generateCitizensEvents.js::generateCitizensEvents_",
+        "phase06-analysis/economicRippleEngine.js::detectCalendarRipples_",
+        "phase07-evening-media/buildEveningFood.js::eveningMovedIds_"
       ]
     },
     "sportsWeekReach": {
@@ -4834,6 +4858,7 @@
         "phase01-config/engine94SheetContract.js::ensureEngine349Config_",
         "phase01-config/engine94SheetContract.js::ensureEngine356Config_",
         "phase01-config/engine94SheetContract.js::ensureEngine369Config_",
+        "phase01-config/engine94SheetContract.js::ensureEngine387Config_",
         "phase01-config/engine94SheetContract.js::ensureEngine94SheetContract_",
         "phase01-config/engine94SheetContract.js::ensureEngine95Config_",
         "phase01-config/engine94SheetContract.js::ensureEngine96Config_",
@@ -5142,7 +5167,6 @@
         "phase05-citizens/educationCareerEngine.js::buildSettleBizPool_",
         "phase05-citizens/generationalWealthEngine.js::applyOwnerDraw_",
         "phase05-citizens/generationalWealthEngine.js::applyTrackedEmployerFloor_",
-        "phase05-citizens/generationalWealthEngine.js::collectPropertyTax_",
         "phase05-citizens/generationalWealthEngine.js::updateHeritage_",
         "phase05-citizens/processAdvancementIntake.js::buildMintBizPool_",
         "phase05-citizens/processAdvancementIntake.js::buildOwnerDoorPool_",
@@ -5154,7 +5178,6 @@
         "phase05-citizens/runCareerEngine.js::runCareerEngine_",
         "phase06-analysis/economicRippleEngine.js::runEconomicRippleEngine_",
         "phase07-evening-media/buildContractSeeds.js::contractSeedBackdropIndex_",
-        "phase07-evening-media/buildEveningFamous.js::buildEveningFamous_",
         "phase07-evening-media/buildEveningFood.js::buildEveningFoodIndex_"
       ]
     },

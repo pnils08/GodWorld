@@ -341,6 +341,26 @@ function sportsRung_(lens, city) {
   return lens || 'off-season';
 }
 
+// engine.387 (builder 2026-12-09: "the events should fire based on what Oakland Sports Feed tells you the
+// games are doing"): the night's sports prose reads the phase of the games played this Cycle, not the season
+// word. Played = g > 0 (the feed's WeekRecord marks, the game-night and clubplayed test); the phase is the
+// club's gamePhase (deriveSportsWeekFromFeed_). The deepest gameDepth among clubs that played wins; '' when
+// no club played or none has a phase. post-season reads as 'playoffs' (both depth 5; the round words already
+// alias there). Under the Maker override (sportsAtmosphereEnabled) the declared word passes through unchanged.
+function playedClubPhase_(S) {
+  if (S.sportsAtmosphereEnabled === true) return S.sportsSeason;
+  var weeks = S.sportsWeek || {};
+  var best = '', bestDepth = -1;
+  for (var f in weeks) {
+    if (!weeks.hasOwnProperty(f)) continue;
+    var wk = weeks[f];
+    if (!(wk && wk.g > 0) || !wk.gamePhase) continue;
+    var d = Number(wk.gameDepth) || 0;
+    if (d > bestDepth) { bestDepth = d; best = wk.gamePhase; }
+  }
+  return best === 'post-season' ? 'playoffs' : best;
+}
+
 // engine.205 slice D (bars fill, engine.47 Hop 6): the week's signed result as one hood's
 // bars and restaurants feel it. Per franchise that played: its home games land at its own
 // venue (venueShare), its away games are watch parties in the nightlife hoods at the round's
@@ -492,6 +512,7 @@ if (typeof module !== 'undefined' && module.exports) {
     addSportsWeekIntensity_: addSportsWeekIntensity_,
     buildSportsCity_: buildSportsCity_,
     sportsBandAtLeast_: sportsBandAtLeast_,
-    sportsBarTerm_: sportsBarTerm_
+    sportsBarTerm_: sportsBarTerm_,
+    playedClubPhase_: playedClubPhase_
   };
 }

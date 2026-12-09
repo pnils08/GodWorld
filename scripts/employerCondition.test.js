@@ -49,7 +49,7 @@ const atc = (biz) => ({ employer: biz, employerclass: ecl(biz), lifestate: 'work
 const bizOnly = parseContentConditions_('lifestate=working; employerclass=biz');
 ok(evalC(bizOnly, atc('BIZ-00015')) === true && evalC(bizOnly, atc('SELF_EMPLOYED')) === false && evalC(bizOnly, atc('UNTRACKED')) === false && evalC(bizOnly, atc('')) === false, 'employerclass=biz draws only for an employer of record');
 ok(evalC(parseContentConditions_('employerclass!=none'), atc('UNTRACKED')) === true && evalC(parseContentConditions_('employerclass!=none'), atc('')) === false, 'employerclass!=none takes any job, never a blank');
-ok(/CONGREGATION: 1, EMPLOYER: 1 \}/.test(gce) && /if \(slot === "EMPLOYER" && !employerNameOf_\(scopes\.employer\)\) return false;/.test(gce) && /EMPLOYER: employerNameOf_\(entry\.ledgerScopes && entry\.ledgerScopes\.employer\)/.test(gce), '$EMPLOYER is an entity slot, offered only with a named employer, filled from the scope');
+ok(/CONGREGATION: 1, EMPLOYER: 1,/.test(gce) && /if \(slot === "EMPLOYER" && !employerNameOf_\(scopes\.employer\)\) return false;/.test(gce) && /EMPLOYER: employerNameOf_\(entry\.ledgerScopes && entry\.ledgerScopes\.employer\)/.test(gce), '$EMPLOYER is an entity slot, offered only with a named employer, filled from the scope');
 const nEnd = '    return bizNameById_[id] || "";\n  }';
 const na = gce.indexOf('  var bizNameById_ = null;'), nb = gce.indexOf(nEnd) + nEnd.length;
 ok(na > 0 && nb > na, 'employerNameOf_ found');

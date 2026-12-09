@@ -250,3 +250,4 @@ Grep here before grepping the tree. Each row: file · one-line purpose · verdic
 - [[2026-12-08-grok-world-events-ledgers]] — grok's review of the two world-event tabs: one in-memory list logged twice, type guessed from domain, faith and flavor rows feeding transit; claim-checked; proposals 1–4 ignited engine.385 (adopt in part)
 - [[2026-12-09-grok-adversarial-e386-plan]] — grok's adversarial review of the engine.386 plan (the business tax leaves the firm), with research-build's disposition per finding
 - [[2026-12-09-grok-adversarial-e387-plan]] — grok's adversarial review of the engine.387 plan (the night tells the week): 17 findings, each checked at the line and folded in the plan's Reviews reconciled
+- [[2026-12-09-grok-adversarial-e387-built-diff]] — grok's adversarial review of the engine.387 built diff (Tasks 1–6): SHIP-WITH-FIXES, each item checked at the line; fixes on branch e387-night, dispositions in the plan's Reviews reconciled

@@ -1540,13 +1540,23 @@ function generateCitizensEvents_(ctx) {
   // unavailable in eclEntityAvail_ so its rows never enter a pool (a $PILOT row
   // with no `undocked` flag would otherwise compose-null on every citizen).
   var CONTENT_ENTITY_SLOTS = { VENUE: 1, INSTITUTION: 1, CONTACT: 1, PILOT: 1, PILOTROLE: 1, LEADER: 1, PROGRAM: 1, CONGREGATION: 1, EMPLOYER: 1 };
-  // engine.380: $EMPLOYER — the citizen's employer of record by its Business_Ledger name (open businesses, S.bizIdByName
-  // inverted once). Blank, SELF_EMPLOYED, UNTRACKED or an id with no name → no value: the row is not offered to them.
+  // engine.380: $EMPLOYER — the citizen's employer of record by its Business_Ledger name, keyed by BIZ_ID from the
+  // Phase-1 cache (unique ids; agy review: inverting S.bizIdByName loses a duplicate name). Blank, SELF_EMPLOYED,
+  // UNTRACKED, an unknown id or no cache → no value: the row is not offered to them.
   var bizNameById_ = null;
   function employerNameOf_(bizId) {
-    var id = String(bizId || "").trim();
+    var id = String(bizId || "").trim().toUpperCase();
     if (!/^BIZ-/.test(id)) return "";
-    if (!bizNameById_) { bizNameById_ = {}; var bn = S.bizIdByName || {}; for (var nm in bn) if (bn[nm]) bizNameById_[String(bn[nm]).trim()] = nm; }
+    if (!bizNameById_) {
+      bizNameById_ = {};
+      var bc = ctx.cache && ctx.cache.getData ? ctx.cache.getData('Business_Ledger') : null;
+      var bv = bc && bc.values ? bc.values : [];
+      var bh = (bv[0] || []).map(function (x) { return String(x).trim(); }), bI = bh.indexOf('BIZ_ID'), bN = bh.indexOf('Name');
+      for (var bi = 1; bI >= 0 && bN >= 0 && bi < bv.length; bi++) {
+        var bid = String(bv[bi][bI] || "").trim().toUpperCase(), bnm = String(bv[bi][bN] || "").trim();
+        if (bid && bnm) bizNameById_[bid] = bnm;
+      }
+    }
     return bizNameById_[id] || "";
   } // resolved code-side, not from fragments
 
@@ -4151,7 +4161,7 @@ function generateCitizensEvents_(ctx) {
         band: lifeState ? lifeState.band : ageGroup,
         occupation: occupation,
         employer: (iEmployerBizCond >= 0 ? String(row[iEmployerBizCond] || "").trim() : ""),   // engine.350: blank fails an employer term
-        employerclass: employerClassOf_(iEmployerBizCond >= 0 ? row[iEmployerBizCond] : ""),   // engine.380: biz / self / untracked / none
+        employerclass: (iEmployerBizCond >= 0 ? employerClassOf_(row[iEmployerBizCond]) : ""),   // engine.380: biz / self / untracked / none; no column = blank, fails every term
         tier: tier,
         heritage: (ctx._heritageTierByPop && ctx._heritageTierByPop[String(popId).trim().toUpperCase()]) || "none",
         // engine.68: fame joins the authoring surface (0 below the 25 bar)

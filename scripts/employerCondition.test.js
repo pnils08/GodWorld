@@ -51,11 +51,17 @@ const bizOnly = parseContentConditions_('lifestate=working; employerclass=biz');
 ok(evalC(bizOnly, atc('BIZ-00015')) === true && evalC(bizOnly, atc('SELF_EMPLOYED')) === false && evalC(bizOnly, atc('UNTRACKED')) === false && evalC(bizOnly, atc('')) === false, 'employerclass=biz draws only for an employer of record');
 ok(evalC(parseContentConditions_('employerclass!=none'), atc('UNTRACKED')) === true && evalC(parseContentConditions_('employerclass!=none'), atc('')) === false, 'employerclass!=none takes any job, never a blank');
 ok(/CONGREGATION: 1, EMPLOYER: 1 \}/.test(gce) && /if \(slot === "EMPLOYER" && !employerNameOf_\(scopes\.employer\)\) return false;/.test(gce) && /EMPLOYER: employerNameOf_\(entry\.ledgerScopes && entry\.ledgerScopes\.employer\)/.test(gce), '$EMPLOYER is an entity slot, offered only with a named employer, filled from the scope');
-const nEnd = '  return bizNameById_[id] || "";\n  }';
+const nEnd = '    return bizNameById_[id] || "";\n  }';
 const na = gce.indexOf('  var bizNameById_ = null;'), nb = gce.indexOf(nEnd) + nEnd.length;
-const mk = (S) => eval('(function(S){' + gce.slice(na, nb) + '; return employerNameOf_; })')(S);
-const nameOf = mk({ bizIdByName: { 'Oakland Hospital': 'BIZ-00015', 'Mayday Movers': 'BIZ-00181' } });
-ok(nameOf('BIZ-00015') === 'Oakland Hospital' && nameOf('SELF_EMPLOYED') === '' && nameOf('') === '' && nameOf('BIZ-09999') === '', 'the name is the Business_Ledger name; a sentinel, blank or unnamed id gives none');
+ok(na > 0 && nb > na, 'employerNameOf_ found');
+const mk = (ctx) => eval('(function(ctx){' + gce.slice(na, nb) + '; return employerNameOf_; })')(ctx);
+const BL = [['BIZ_ID', 'Name', 'Sector'], ['BIZ-00015', 'Oakland Hospital', 'Healthcare'], ['BIZ-00181', 'Mayday Movers', 'Services'], ['BIZ-00200', 'Corner Market', 'Retail'], ['BIZ-00201', 'Corner Market', 'Retail']];
+const nameOf = mk({ cache: { getData: (t) => t === 'Business_Ledger' ? { values: BL } : null } });
+ok(nameOf('BIZ-00015') === 'Oakland Hospital' && nameOf('SELF_EMPLOYED') === '' && nameOf('UNTRACKED') === '' && nameOf('') === '' && nameOf('BIZ-09999') === '', 'the name is the Business_Ledger name; a sentinel, blank or unknown id gives none');
+ok(nameOf('biz-00015') === 'Oakland Hospital', 'a lower-case id still finds its name (agy finding 1)');
+ok(nameOf('BIZ-00200') === 'Corner Market' && nameOf('BIZ-00201') === 'Corner Market', 'two businesses with one name each keep their name (agy finding 2)');
+ok(mk({})('BIZ-00015') === '', 'no cache: no name, the row is not offered');
+ok(gce.indexOf('employerclass: (iEmployerBizCond >= 0 ? employerClassOf_(row[iEmployerBizCond]) : ""),') > 0 && evalC(parseContentConditions_('employerclass!=biz'), { employerclass: '' }) === false && evalC(parseContentConditions_('employerclass=none'), { employerclass: '' }) === false, 'no EmployerBizId column: the class is blank and every employerclass term fails (agy finding 3)');
 
 // ── a coming-of-age line is not a graduation ─────────────────────────────────
 const gen = R('phase04-events/generationalEventsEngine.js');

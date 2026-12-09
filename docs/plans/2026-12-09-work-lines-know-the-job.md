@@ -46,7 +46,7 @@ pointers:
 |---|------|-------|--------|
 | 1 | **Live ECL read** (read-only pull of Event_Content_Ledger): every active row with work words — conditions, source, tags; the es-1124 shift rows' live Conditions; the `lifestate=working` down-lines. Count against C119 recipients by employer class. Output beside the findings. | es | not started |
 | 2 | **Builder answers** to the open questions (sim judgment): who counts as employed for work-life lines; the 73 titled blank-employer adults; self-employed "colleague" bonds; the teen first paycheck; athletes on shift lines; the `[Adulthood]` line. | builder | not started |
-| 3 | **Engine, no sim judgment:** (a) an `employed` ECL flag — employer of record is a BIZ-* id and Status active — in `CONTENT_LEDGER_DSL_FIELDS` + the scope (`generateCitizensEvents.js:4107-4195`); (b) an `EMPLOYER` entity slot fed from EmployerBizId and a Business_Ledger id→name map (open businesses; blank / sentinel compose-nulls, dropping the row, `:1667`); (c) CareerState `employer=` from the record (`runCareerEngine.js:1531, :1655, :1690`; the only reader is the round-trip parse `:1132`). Suites; nothing draws differently until rows use (a)/(b). Worktree branch. | es | not started |
+| 3 | **Engine, no sim judgment:** (a) an `employerclass` ECL field — `biz` / `self` / `untracked` / `none` from EmployerBizId (Status read separately) — in `CONTENT_LEDGER_DSL_FIELDS` + the scope (`generateCitizensEvents.js:4107-4195`), so a row can carry whichever answer Q1 lands (it does not decide who counts as employed); (b) an `EMPLOYER` entity slot fed from EmployerBizId and a Business_Ledger id→name map (open businesses; blank / sentinel compose-nulls, dropping the row, `:1667`); (c) — moved to Task 4: CareerState `employer=` from the record changes what a citizen's log row says; it goes with the builder's answer to Q8. Suites; nothing draws differently until rows use (a)/(b). Worktree branch. | es | not started |
 | 4 | **Gates per Task 2:** `previousEveningPool_` coworkers (`:2174`), `occupationPoolFor_` (`:3810`), career texture workplace / colleague / shift strings (`runCareerEngine.js:~1415-1700`), conduct coworker lines (`runConductEngine.js:125-135`), game-night "at work" (`applyGameNightMoments.js:169`), youth first-job lines (`runYouthEngine.js:253,:263`), the `[Adulthood]` line (`educationCareerEngine.js:1371`), the bond wording (`bondEngine.js:2422`). Before/after on live data: who loses which line. | es | not started |
 | 5 | **Live ECL rows** (a sheet write — the builder's go): `employed` on the es-1124 shift rows and the `lifestate=working` down-lines; `$EMPLOYER` in rows the builder picks; the fellowship-hall wording. Dry-run, apply, read back. | es + builder | not started |
 | 6 | Sandbox fire on a live sync: readback = the Task 4 prediction; 0 Engine_Errors; agy / grok on the diff. PROD; DEPLOY_HISTORY and smoke note. | es | not started |
@@ -67,6 +67,7 @@ pointers:
 5. Athletes drawing the es-1124 shift lines ("stayed late to finish the count", 6 GAME-clock recipients at C119): aim them at the working trades only?
 6. The `[Adulthood]` line: name the employer once set, and drop "first paycheck in hand" when "seeking work" follows?
 7. The fellowship-hall row: reword the volunteer chore ("took the job at the back…") so it does not read as employment?
+8. The CareerState log line says `employer=small|large|public` (a dice draw, not the citizen's employer): write the employer of record there instead (your "name the employer" reading), or drop the field from the log line?
 
 ## Reviews reconciled
 
@@ -76,4 +77,5 @@ pointers:
 
 ## Changelog
 
+- 2026-12-09 (engine-sheet, S824, overnight, later) — Advisor: Task 3(a) exposes the employer class instead of defining `employed` (that is Q1); 3(c) moved under the builder's answer (new Q8). The one external review waits until after Task 2 — Tasks 4–5 are shaped by the answers.
 - 2026-12-09 (engine-sheet, S824, overnight) — Plan started from the read-only investigation (findings.md): 17 writers of work-flavored lines mapped with their gates; seven questions for the builder; Tasks 1 and 3 need no ruling.

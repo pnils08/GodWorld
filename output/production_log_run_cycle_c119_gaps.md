@@ -358,6 +358,7 @@ Bench C122 (SANDBOX 1004 @301, engine.369 Cut 2, 2026-12-08): POP-00863, Status 
 - **Why it reads "too short":** `generateSessionHandoff` (`commander/src/loop.ts:446-500`) returns null on three paths — fewer than 4 messages, an empty reply, or any thrown error (the `catch` drops it; timeout is 20 s, this took 3 s) — and `commander.ts:517` logs every null as "session too short". The real cause (likely the summary model call failing or returning no text) is not in the log. Not proven which.
 - **Effect:** Wilton returns later this week with no handoff and no TODO.md — the same outcome G-EC46 / Task 7 set out to end, by a different door.
 - **Owed:** the client logs the real reason (error text, or "empty reply", or the message count) and retries the summary call once before giving up. pipeline.129 owns the client.
+- **Fixed, pending the live read (2026-12-08 22:1x, on the builder's word "Let's fix the undocked gap g-ec52 now"):** client main `25883bc` (pipeline.129 Task 8). The cause is still unproven — the next failure will name itself in the log. First flight with it Wed 12-09 20:30.
 
 ## LEG: /city-hall (G-R)
 

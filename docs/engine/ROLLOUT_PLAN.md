@@ -20,7 +20,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | engine.328 | Ledger OriginGame column: remove it, free the column (builder 10-31). Own session first: blast radius (22 files, 11 engine refs), naming, then his go | needs-info | research-build | `docs/SIMULATION_LEDGER.md` |
 | pipeline.73 | Tamsin + Ines unattended writes: read done (Ines 10-31 Sonnet 2/4, not printed). Left: plan tasks 2–3, his: citizens' slices, minted journalists | needs-info | research-build | docs/plans/2026-10-11-media-extension.md |
 | engine.286 | Life-event dice LIVE (forced sale, own-record wake, scoreboard). His call open since 10-28: which game does the citizen's wake become a turn in (N31)? | needs-info | research-build | [[../plans/2026-10-08-engine-286-game-of-life-events]] |
-| engine.389 | People-title loose words: R1–R4 ruled 12-09, the C120 pay hold LIVE @243; waits on the builder for the 14 two-way titles (Task 2) | needs-info | engine-sheet | [[../plans/2026-12-09-people-title-loose-words]] |
+| engine.389 | People-title loose words: R1–R4 ruled 12-09, hold LIVE @243, Task 3 built on e389b (grok folded); waits on the builder for the 14 two-way titles | needs-info | engine-sheet | [[../plans/2026-12-09-people-title-loose-words]] |
 
 ## 2. Waiting on a fire — dated or organic (live-observing, blocked)
 
@@ -111,7 +111,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | engine.384 | Housing events on both records: sale, purchase, forced sale, settled-in, grant on cell and log; 'staying put' skips a mover; Who Lived It names them. Plan first | ready | engine-sheet | `docs/research/2026-12-08-grok-housing-pressure.md` §Note · `output/production_log_run_cycle_c119_gaps.md` G-EC51 |
 | engine.385 | Event rows say what they are (builder 12-08): real type on the row; faith and flavor lines off transit load; no invented hood; office packets get the line | ready | engine-sheet | `docs/research/2026-12-08-grok-world-events-ledgers.md` · `output/production_log_run_cycle_c119_gaps.md` G-EC51 |
 | engine.387 | The night tells the week (builder 12-09): same house, game line, UNDOCKED on TV, quiet holidays, mood lines in the ECL; Sharon reads each. Plan in review | ready | research-build | [[../plans/2026-12-09-the-night-tells-the-week]] |
-| engine.388 | A person's title never reads the business word list (G-EC54): built + suites on branch e388 12-09; bench on a post-C121 sync, PROD after C121 | ready | engine-sheet | [[../plans/2026-12-09-person-title-never-reads-business-words]] |
+| engine.388 | A person's title never reads the business word list (G-EC54): built on e388b, grok fold done 12-09; bench on a post-C121 sync, PROD after C121 | ready | engine-sheet | [[../plans/2026-12-09-person-title-never-reads-business-words]] |
 | pipeline.126 | Stat seats get the morning research step: Selena, Marbury, Tanya, Simon get seat files (builder 12-04). Plan not written | ready | research-build | [[../plans/2026-12-03-model-map]] |
 | pipeline.119 | Wake 1 on Haiku for Mason, Celeste, Noah (11-28, his word). Waits on his read of the Mason and Celeste test pieces; Jax and Noah's scratch day open | ready | research-build | [[../plans/2026-11-28-wake-1-model-test]] |
 | engine.367 | Who joins a congregation (builder 11-24): joining is a flat 8% on a drawn faith line; no dial says who has faith. Design the dial first | ready | engine-sheet | `docs/plans/2026-11-21-a-moment-has-a-place.md` changelog 11-24 |

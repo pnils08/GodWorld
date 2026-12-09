@@ -58,7 +58,9 @@ Cloud Shell sometimes clears installed packages. If clasp fails, run `npm instal
 
 ## Current state
 
-**Current (2026-12-09 02:59, research-build):** PROD = **stage 109 @244** (stage 108 + engine.386: the business tax leaves the firm on tax day, three files at `b48da66e8`; DEPLOY_HISTORY §PROD stage 109). Bench: SANDBOX 1004 **@319 = stage 109** (engine.387's Task 8 arms pushed and restored, 2026-12-09 14:40), data synced to live C119.
+**Current (2026-12-09 14:59, research-build):** PROD = **stage 110 @245** (stage 109 + engine.387: the night tells the week, 17 files at `32d980d9d`; DEPLOY_HISTORY §PROD stage 110). Bench: SANDBOX 1004 **@319 = stage 109** (one stage behind PROD; engine.387's arms ran there and were restored), data synced to live C119.
+
+**Previous (2026-12-09 02:59, research-build):** PROD = **stage 109 @244** (stage 108 + engine.386: the business tax leaves the firm on tax day, three files at `b48da66e8`; DEPLOY_HISTORY §PROD stage 109). Bench: SANDBOX 1004 **@319 = stage 109** (engine.387's Task 8 arms pushed and restored, 2026-12-09 14:40), data synced to live C119.
 
 **Previous (2026-12-09 01:46, engine-sheet):** PROD = **stage 108 @243** (stage 107 + engine.389's pay-floor hold; DEPLOY_HISTORY §PROD). Bench: SANDBOX 1004 **@305 = stage 108** (manifest `output/engine-sheet/2026-12-09-e389-hold/bench-pushed.sha256`), data synced back to live C119; fire record reads C121 done — `clearfire cycle=121` before the next bench fire. engine.369 Task 3 (benched @304 on stage 107, three disjoint files) stacks on stage 108 at its PROD push. Older pointers below are history.
 

@@ -91,8 +91,8 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | pipeline.127 | Nia covers UNDOCKED whole: Acceptance 1 + 2 met (Mon 12-07 piece read 12-08). Open: Task 4, the volume call — builder's | in-progress | engine-sheet | [[../plans/2026-12-04-nia-covers-undocked-whole]] |
 | engine.369 | Retirement, a whole life: Cuts 1–3 LIVE @242; Task 3 built + benched @304 (1a5d44fa5); PROD after the C120 read Sun 2026-12-13 (plan §Tasks) | in-progress | engine-sheet | [[../plans/2026-12-08-retirement-is-a-whole-life-change]] |
 | pipeline.131 | Reporters get what the sheets hold: Cuts 1-5 live; Cut 5 morning read passed 12-09. Evening read 18:15 decides Cut 6; then 9, 7, 8, one per live day | in-progress | research-build | [[../plans/2026-12-06-reporters-get-what-the-sheets-hold]] |
-| engine.386 | Business tax leaves the firm on tax day: LIVE stage 109 @244. Reader cut on main before Mon 12-14 06:15. Read C120 Sun 2026-12-13, owners' draws C121 | in-progress | research-build | [[../plans/2026-12-09-business-tax-leaves-the-firm]] |
-| engine.387 | The night tells the week: built on e387-night, bench PASS 12-09. Next: PROD push, then Task 9 rows and the readers | in-progress | research-build | [[../plans/2026-12-09-the-night-tells-the-week]] |
+| engine.386 | Business tax leaves the firm on tax day: LIVE @244. Reader cut on main before Mon 12-14 06:15. Read C120 Sun 2026-12-13, owners' draws C121 | in-progress | research-build | [[../plans/2026-12-09-business-tax-leaves-the-firm]] |
+| engine.387 | The night tells the week: LIVE @245. Read C120 Sun 2026-12-13 (L1). Then Task 9 rows (dial tags on the builder's word), Task 10 readers | in-progress | research-build | [[../plans/2026-12-09-the-night-tells-the-week]] |
 
 ## 4. Queue — ruled, not started (ready)
 

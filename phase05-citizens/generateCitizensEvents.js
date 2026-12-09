@@ -2248,6 +2248,25 @@ function generateCitizensEvents_(ctx) {
   // =========================================================================
   // PREVIOUS EVENING POOL (carry-forward from last cycle)
   // =========================================================================
+  // engine.387 review fold (agy F1, grok): was a carried place open on the night the snapshot describes (its own
+  // Cycle, prev.cycle)? A business is open on the night of Cycle X while its closedCycle is after X: in the Cycle it
+  // closes, applyBusinessDynamics_ drops it from S.bizOpenIds and no moment is placed there (applyBusinessDynamics.js
+  // :821), and every later Cycle it winds down or is archived. So: in S.bizOpenIds now → open; closing this Cycle
+  // (S.businessClosures closedCycle > prev.cycle) → open last night, the line is true; otherwise (closed at or before
+  // the snapshot's Cycle, or gone from the ledger) → not open, never named. S.bizOpenIds unset (the business phase
+  // failed) → offered, as every engine.356 place gate.
+  var eveClosedAt_ = null;
+  function evePlaceOpenThatNight_(bizId, nightCycle) {
+    var id = String(bizId || '').trim();
+    if (!id || !S.bizOpenIds || S.bizOpenIds[id]) return true;
+    if (!eveClosedAt_) {
+      eveClosedAt_ = {};
+      var ecl = S.businessClosures || [];
+      for (var eci = 0; eci < ecl.length; eci++) if (ecl[eci] && ecl[eci].id) eveClosedAt_[String(ecl[eci].id)] = Number(ecl[eci].closedCycle);
+    }
+    return eveClosedAt_.hasOwnProperty(id) && eveClosedAt_[id] > Number(nightCycle);   // NaN on either side → false (fail closed)
+  }
+
   function previousEveningPool_(neighborhood, outaboutMult, selfName, homeHood, noCoworkers) {
     var pool = [];
     var prev = S.previousEvening;
@@ -2277,6 +2296,7 @@ function generateCitizensEvents_(ctx) {
       for (var ei = 0; ei < (list || []).length; ei++) {
         var p = list[ei];
         if (!p || !p.name) continue;
+        if (p.bizId && !evePlaceOpenThatNight_(p.bizId, prev.cycle)) continue;   // engine.387 review fold: not open that night
         if (eHome && p.neighborhood && p.neighborhood === eHome) {
           pool.push(makeEntry(hereText.split("$P").join(p.name), eTags(kind, p), 2.0, false));   // split/join: a "$" in a name is not a replace pattern
         } else if (eTravels) {
@@ -2292,8 +2312,11 @@ function generateCitizensEvents_(ctx) {
       var fsn = eSeen[esi];
       if (!fsn || !fsn.name || (selfName && fsn.name === selfName)) continue;   // nobody spots themselves
       if (eHome && fsn.neighborhood && fsn.neighborhood === eHome) {
-        pool.push(makeEntry("saw " + fsn.name + (fsn.venue ? " at " + fsn.venue : " out in the neighborhood") + " last night",
-          eTags("evening:sawFamous", fsn), 1.6, false));
+        // engine.387 review fold: the sighting happened in the hood; a venue that was not open that night is dropped,
+        // and the line takes the no-venue words with no biz: / place: (the sighting is the event, the venue garnish)
+        var fsAt = (fsn.bizId && !evePlaceOpenThatNight_(fsn.bizId, prev.cycle)) ? { neighborhood: fsn.neighborhood } : fsn;
+        pool.push(makeEntry("saw " + fsn.name + (fsAt.venue ? " at " + fsAt.venue : " out in the neighborhood") + " last night",
+          eTags("evening:sawFamous", fsAt), 1.6, false));
       }
     }
     var eTitles = (prev.tv || []).concat(prev.movies || []);

@@ -869,6 +869,7 @@ console.log('═══ engine.387: last night as entity slots and DSL fields (th
     if (prev !== undefined) ctx.summary.previousEvening = prev;
     ctx.summary.bizOpenIds = (opt && opt.open) || OPEN;
     if (opt && opt.sportsWeek) ctx.summary.sportsWeek = opt.sportsWeek;
+    if (opt && opt.closures) ctx.summary.businessClosures = opt.closures;
     telemetry.length = 0;
     generateCitizensEvents_(ctx);
     // [now, POPID, Name, EventTag, EventText, Neighborhood, Cycle, PlaceId, WithPopId]
@@ -942,6 +943,22 @@ console.log('═══ engine.387: last night as entity slots and DSL fields (th
   const out = nightRun(5, PREV(), []).log.concat(nightRun(6, PREV(), []).log);
   const visit = out.filter(l => /^spent last night at Harbor Tap$/.test(l.text));
   assert('previousEveningPool_ visit lines carry place:<bizId> beside biz: (PlaceId filled)', visit.length > 0 && visit.every(l => l.place === 'BIZ-1' && l.tags.indexOf('biz:BIZ-1') >= 0), JSON.stringify(visit.slice(0, 1)));
+  // engine.387 review fold (agy F1, grok): the snapshot is the night of its own Cycle (PREV cycle 99). A business is
+  // open on the night of Cycle X while its closedCycle (S.businessClosures, applyBusinessDynamics.js) is after X: the
+  // Cycle it closes, no moment is placed there (:821). BIZ-9 closed at C97, so it was not open on C99's night and no
+  // last-night line may put the citizen there; BIZ-1 closes this Cycle (C100), so it was open last night and the line
+  // is true. The empty ledger leaves previousEveningPool_'s own lines as the only last-night lines drawn.
+  const shut = PREV(); shut.famousSeen = [{ name: 'Star Q', neighborhood: 'Jack London', venue: 'Shuttered Club', bizId: 'BIZ-9' }];
+  const CLOSURES = [{ id: 'BIZ-9', closedCycle: 97 }, { id: 'BIZ-1', closedCycle: 100 }];
+  const shutLog = [];
+  for (let seed = 1; seed <= 12; seed++) shutLog.push.apply(shutLog, nightRun(seed * 7919, shut, [], { open: { 'BIZ-2': 1, 'BIZ-3': 1 }, closures: CLOSURES }).log);
+  assert('a place closed before last night (BIZ-9 closed C97, snapshot C99) is never named or placed by a last-night line',
+    shutLog.filter(l => l.text.indexOf('Shuttered Club') >= 0 || l.place === 'BIZ-9' || l.tags.indexOf('biz:BIZ-9') >= 0).length === 0,
+    JSON.stringify(shutLog.filter(l => l.text.indexOf('Shuttered Club') >= 0).slice(0, 2)));
+  assert('a place closing this Cycle (BIZ-1, C100) was open last night: still named, PlaceId BIZ-1',
+    shutLog.some(l => l.text === 'spent last night at Harbor Tap' && l.place === 'BIZ-1'));
+  assert('a sighting at a place closed before last night keeps the sighting, without the venue or a PlaceId',
+    shutLog.some(l => l.text === 'saw Star Q out in the neighborhood last night' && !l.place));
   const d1 = nightRun(4242, PREV()).log.map(l => l.text + '|' + l.tags.join(',')).join('\n');
   const d2 = nightRun(4242, PREV()).log.map(l => l.text + '|' + l.tags.join(',')).join('\n');
   assert('night slot lines: same seed -> byte-identical', d1 === d2);

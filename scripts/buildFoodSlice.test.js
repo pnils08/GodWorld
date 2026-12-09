@@ -60,6 +60,20 @@ ok('a worker carries the row\'s age (sim year − BirthYear), never a guess', /T
 ok('only this cycle\'s lines', !JSON.stringify(s.citizens).includes('an old shift'));
 ok('no code-picked hood, no hook, no approach', s.hood === null && s.prewrite.hooks.length === 0);
 ok('an empty record sits him out', food.sitsOutWhenEmpty === true);
+// engine.386 — tax day: a food business's revenue move names the business tax, keyed on the BUSINESS-TAX treasury row
+{
+  const moved = (sl) => sl.facts.map(f => f.text).filter(t => /since C\d+: .*revenue [+-]/.test(t));
+  const before = moved(food.buildFoodSlice(CYCLE, { root, profiles }));
+  ok('no City_Treasury on disk: the revenue moves read as before, nothing breaks', before.length > 0 && !before.some(t => /business tax/.test(t)), JSON.stringify(before));
+  jsonl(path.join(beats, 'City_Treasury.jsonl'), [{ Cycle: String(CYCLE - 1), Entry: 'REVENUE', Amount: '500', Counterparty: 'BUSINESS-TAX', BalanceAfter: '500', Note: '' },
+    { Cycle: String(CYCLE), Entry: 'REVENUE', Amount: '900', Counterparty: 'COURT', BalanceAfter: '1400', Note: '' }]);
+  ok('a treasury with no BUSINESS-TAX row this Cycle (last Cycle\'s does not count): no tax words', !moved(food.buildFoodSlice(CYCLE, { root, profiles })).some(t => /business tax/.test(t)));
+  jsonl(path.join(beats, 'City_Treasury.jsonl'), [{ Cycle: String(CYCLE), Entry: 'REVENUE', Amount: '95987296', Counterparty: 'BUSINESS-TAX', BalanceAfter: '1', Note: '285 firms paid 1% of revenue' }]);
+  const after = moved(food.buildFoodSlice(CYCLE, { root, profiles }));
+  ok('the BUSINESS-TAX row is on the tab this Cycle: every revenue move says it is after the business tax', after.length === before.length &&
+    after.every(t => /revenue [+-][^,]*\(after the business tax the city took out of revenue on tax day this cycle\)/.test(t)), JSON.stringify(after));
+  fs.rmSync(path.join(beats, 'City_Treasury.jsonl'));
+}
 fs.rmSync(root, { recursive: true, force: true });
 console.log(fails ? 'buildFoodSlice tests: ' + fails + ' FAILURE(S)' : 'buildFoodSlice tests: PASS');
 process.exit(fails ? 1 : 0);

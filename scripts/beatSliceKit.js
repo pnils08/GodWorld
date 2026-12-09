@@ -804,6 +804,26 @@ const TREASURY_SOURCES = {
 };
 
 /**
+ * engine.386 — did the firms pay business tax this Cycle? On tax day the engine takes each firm's levy out of its
+ * Annual_Revenue and posts the sum as one BUSINESS-TAX revenue row, so every firm's revenue move against the prior dump
+ * carries the tax. The row is the fact (written by the step that debited the firms); the TAX_DAY hook is not — it is
+ * absent when the property side of tax day fails. Returns the words to set beside a firm's revenue move, or ''.
+ */
+/** A dump tab a seat can do without: its rows, or [] when the file is missing or unreadable (a bad line is skipped). */
+function optionalTabRows(root, tab) {
+  try {
+    return fs.readFileSync(path.join(root || ROOT, 'output', 'beats', tab + '.jsonl'), 'utf8').split(/\r?\n/).filter(Boolean)
+      .map(l => { try { return JSON.parse(l); } catch (_) { return null; } }).filter(Boolean);
+  } catch (_) { return []; }
+}
+
+function businessTaxNote(treasuryRows, cycle) {
+  const paid = (treasuryRows || []).some(r => Number(r.Cycle) === Number(cycle) && String(r.Entry || '').toUpperCase() === 'REVENUE' &&
+    String(r.Counterparty || '').trim() === 'BUSINESS-TAX' && (num(r.Amount) || 0) > 0);
+  return paid ? 'after the business tax the city took out of revenue on tax day this cycle' : '';
+}
+
+/**
  * This cycle on City_Treasury: what came in and from where, what went out and to
  * whom, and the balance. `nameOf(counterparty)` turns an initiative ID into its
  * name for the outflow line. Returns { state, facts, income, outflows, opening, closing }.
@@ -1167,6 +1187,6 @@ module.exports = {
   loadBeatTabs, loadProfiles, isMediaStaff, prevTabRows, rosterAtSectors, hooksFor, domainHooks, seedsFor,
   person, personFromProfile, figureHood, citizenTags, makeSlice, emptySlice, formatMarkdown, wire,
   // engine.254 Task 10
-  sportsSubject, money, TREASURY_SOURCES, treasuryWeek, courtCases, censusTrail, censusFacts,
+  sportsSubject, money, TREASURY_SOURCES, treasuryWeek, businessTaxNote, optionalTabRows, courtCases, censusTrail, censusFacts,
   custodyNamesByHood, careNamesByHood, receiptHookFacts, debtPattern, DEBT_CRISIS_LINE
 };

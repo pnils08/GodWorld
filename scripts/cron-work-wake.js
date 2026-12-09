@@ -161,13 +161,16 @@ const NODE_BUILDERS = {
     if (!mine.length) return null;
     const money = (v) => { const n = Number(String(v).replace(/[^0-9.-]/g, '')); return isFinite(n) && n ? '$' + (n >= 1e6 ? (n / 1e6).toFixed(1) + 'M' : Math.round(n).toLocaleString('en-US')) : null; };
     const prev = readBeats('Business_Ledger', path.join(beatsDir || BEATS_DIR, 'prev')) || [];
+    // engine.386: on tax day the engine takes each firm's business tax out of its revenue — the owner is told why it moved
+    const taxed = (readBeats('City_Treasury', beatsDir || BEATS_DIR) || []).some((t) => Number(t.Cycle) === Number(cycle) &&
+      String(t.Entry || '').toUpperCase() === 'REVENUE' && String(t.Counterparty || '').trim() === 'BUSINESS-TAX' && Number(String(t.Amount).replace(/[^0-9.-]/g, '')) > 0);
     return 'Your companies, off the city\'s business ledger this cycle:\n' + mine.map((r) => {
       const was = prev.find((p) => p.BIZ_ID === r.BIZ_ID);
       const bits = [`${r.Name} (${r.Sector}, ${r.Neighborhood})`, `${r.Employee_Count} people`];
       if (money(r.Annual_Revenue)) bits.push('revenue ' + money(r.Annual_Revenue));
       if (r.Growth_Rate !== '' && r.Growth_Rate != null) bits.push('growth ' + String(r.Growth_Rate).replace(/%$/, '') + '%');
       if (was && String(was.Employee_Count) !== String(r.Employee_Count)) bits.push('headcount was ' + was.Employee_Count + ' last cycle');
-      if (was && money(was.Annual_Revenue) && money(was.Annual_Revenue) !== money(r.Annual_Revenue)) bits.push('revenue was ' + money(was.Annual_Revenue) + ' last cycle');
+      if (was && money(was.Annual_Revenue) && money(was.Annual_Revenue) !== money(r.Annual_Revenue)) bits.push('revenue was ' + money(was.Annual_Revenue) + ' last cycle' + (taxed ? ' (the city took its business tax out of revenue this cycle — tax day)' : ''));
       return '- ' + bits.join('; ') + '.';
     }).join('\n');
   },

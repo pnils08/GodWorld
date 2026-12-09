@@ -230,6 +230,23 @@ console.log('business variant:');
   ok('md carries the new sections', /## CLOSED \/ GONE THIS CYCLE/.test(mdV3) && /## CONTRACTION WATCH/.test(mdV3) && /## THE CASINO THIS CYCLE/.test(mdV3) && /## CITY HOOKS/.test(mdV3));
 }
 
+console.log('engine.386 — tax day: a revenue move names the business tax, keyed on the BUSINESS-TAX treasury row');
+{
+  const root3 = makeRoot(CYCLE);
+  const b3 = path.join(root3, 'output', 'beats');
+  const led = fs.readFileSync(path.join(b3, 'Business_Ledger.jsonl'), 'utf8').trim().split('\n').map(l => JSON.parse(l));
+  fs.writeFileSync(path.join(b3, 'prev', 'Business_Ledger.jsonl'), led.map(r => JSON.stringify(Object.assign({}, r, { Annual_Revenue: String(Math.round(Number(r.Annual_Revenue) * 1.01)) }))).join('\n') + '\n');
+  const plain = buildEconomicSlice(CYCLE, { root: root3, coverage: new Map() });
+  const movedPlain = plain.businesses.filter(b => b.delta && b.delta.revenue);
+  ok('no BUSINESS-TAX row: revenue moves carry no tax words', movedPlain.length > 0 && movedPlain.every(b => !b.delta.taxNote) && !plain.prewrite.anchorFacts.some(f => /business tax the city took/.test(f)));
+  fs.appendFileSync(path.join(b3, 'City_Treasury.jsonl'), JSON.stringify({ Cycle: String(CYCLE), Entry: 'REVENUE', Amount: '95987296', Counterparty: 'BUSINESS-TAX', BalanceAfter: '199140647', Note: '285 firms paid 1% of revenue' }) + '\n');
+  const taxed = buildEconomicSlice(CYCLE, { root: root3, coverage: new Map() });
+  const movedTaxed = taxed.businesses.filter(b => b.delta && b.delta.revenue);
+  ok('the BUSINESS-TAX row is on the tab: every revenue move carries the tax words', movedTaxed.length === movedPlain.length && movedTaxed.every(b => /after the business tax/.test(b.delta.taxNote)));
+  ok('and they print beside the move in the fact line', taxed.prewrite.anchorFacts.some(f => /revenue \$[^()]*\([^()]* vs C\d+, after the business tax the city took out of revenue on tax day this cycle\)/.test(f)));
+  fs.rmSync(root3, { recursive: true, force: true });
+}
+
 console.log('movement: no prev/ → typed NO_PRIOR_CYCLE, archive closures still reported');
 {
   const root2 = makeRoot(CYCLE);

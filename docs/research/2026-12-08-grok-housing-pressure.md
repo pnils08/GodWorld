@@ -189,3 +189,11 @@ The eight questions above are answered. The verdict in the body stays watch. The
 - Census realignment of a memory the citizen already holds (marriage, kid counts) is a log and sheet correction, with age taken from the log and the sheet. This lane's page save does not do that, and it does not rewrite a move fact already stored.
 
 Wiring cards, still uncommitted, on this machine: `output/agent_engine-wiring_housing-pressure.md`, `output/agent_engine-wiring_relocation.md`, `output/agent_engine-wiring_fund-grant.md`.
+
+## Note — 2026-12-08 (engine-sheet) — accepted, claim-checked, filed
+
+Filed from `docs/for-claude-review/` on the builder's word ("archive the plans you folded in"). Every claim in Extraction was checked against the code and the cycle 119 dumps (`output/production_log_run_cycle_c119_gaps.md` G-EC51 carries the corrections: a grant can reach 13 months of rent; a blank head gets no durable grant; 97 of 710 active households, not 968; the by-hood counts are the rent-note lines; destinations are limited by wealth band; planning moves on a 0.35 roll; the fund and migration read savings differently; owners are fund-eligible). The lane's code commit `d27ce7c38` was reverted (`54eb10566`); the auditor rule returned (`9bb56eddc`); the economy phrase went into `p131-cut6`; the wake move fact and the fund line were not rebuilt.
+
+**Verdict:** adopt.
+
+**Ignited plans:** engine.381 (a move's logged line is the memory — rulings 1, 5, 6), engine.382 (the fund — rulings 2–4), engine.383 (pressure reads as growth — ruling 7), engine.384 (housing events on both records). Plans are written at pickup.

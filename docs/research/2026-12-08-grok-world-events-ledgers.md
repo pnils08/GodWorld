@@ -212,3 +212,9 @@ claude-mem was not reachable this session. Supermemory (`sl-godworld`) was searc
 Filled by the Claude lane that acts on it: per finding, folded `<commit>` / rejected (`<evidence>`).
 
 **Reconciled in:**
+
+## Note — 2026-12-08 (engine-sheet) — accepted in part, claim-checked, filed
+
+Filed from `docs/for-claude-review/` on the builder's word ("archive the plans you folded in"). Claims checked against the code and the cycle 119 dump (`output/production_log_run_cycle_c119_gaps.md` G-EC51: 314 of the 383 `misc-event` rows are today's switch, 69 an older one; more V3 readers than listed; `detectLedgerCompleteness.js:64-65` would fire weekly if the v2 append were retired; about 50 engine files read `S.worldEvents` in memory). The builder approved proposals 1–4 ("Yes file 1 to 4"): the real type on the row, faith and flavor lines off transit load, no invented hood for a flavor line, the office packets read `EventDescription`. Retiring the v2 tab is not accepted here.
+
+**Ignited plans:** engine.385. Plan written at pickup.

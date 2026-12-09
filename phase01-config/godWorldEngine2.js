@@ -607,6 +607,7 @@ function runWorldCycleLocked_(ss, fire) {
     ensureEngine95Config_(ss);   // engine.95 wall budget, tail reserve, checkpoint save cost (seeded 0 = gate disarmed) + bench force/fault keys, same self-arm contract
     ensureEngine369Config_(ss);  // engine.369 pension shares (0.40; 0.60 media / civic), same self-arm contract
     ensurePipeline125Config_(ss); // pipeline.125 UNDOCKED cast size, game-points Cycle K (0 = off), pilot lines from the night (0 = off), same self-arm contract
+    ensureEngine387Config_(ss);  // engine.387 same-house slots for the night's spots and dinners, UNDOCKED on the TV slate, same self-arm contract
   } catch (e) {
     Logger.log('FATAL: Cannot prepare spreadsheet: ' + e.message);
     throw e; // Cannot continue without spreadsheet

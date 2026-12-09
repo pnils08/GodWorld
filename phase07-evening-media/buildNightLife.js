@@ -216,7 +216,9 @@ function buildNightlife_(ctx) {
 
   // engine.356: a weighted draw without replacement over the ledger's nightlife rows (the food builder's
   // helper). Each spot is { bizId, name, neighborhood, sector } — every reader takes name and neighborhood.
-  var spots = weightedDrawWithoutReplacement_(candidates, weight, count, rng);
+  // engine.387 same house: the first eveningSameHouseSlots picks come from the bars the game week moved
+  // (eveningSameHouseDraw_, buildEveningFood.js); a night with none is the plain draw.
+  var spots = eveningSameHouseDraw_(ctx, candidates, weight, count, rng, eveningMovedIds_(S));
 
   // ═══════════════════════════════════════════════════════════════════════════
   // BUILD VIBE DESCRIPTION (v2.2 - calendar-aware)

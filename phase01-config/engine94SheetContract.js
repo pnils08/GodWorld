@@ -570,6 +570,30 @@ function ensurePipeline125Config_(ss) {
   return { configSeeded: plan.additions.length };
 }
 
+// engine.387 (builder 2026-12-09: "Same house", "UNDOCKED on TV"). eveningSameHouseSlots = how many of the night's
+// spots and of its dinners come first from the bars and rooms the game week moved (0 = off; readers
+// eveningSameHouseDraw_ in buildEveningFood.js, for buildNightLife.js and buildEveningFood.js); eveningUndockedOnTv =
+// 1 puts UNDOCKED first on the night's TV slate in a Cycle the show airs (0 = off; reader buildEveningMedia_). Each
+// reader throws by name on a missing or out-of-range value (ADR-0015 §4).
+var ENGINE387_CONFIG_SEEDS = [
+  ['eveningSameHouseSlots', 1, 'engine.387 how many night spots and how many dinners are drawn first from the bars and rooms the game week moved (sportsWeekBars + hoodSpots lift, open only), at the same hood weights; the rest are drawn as before. 0 = off', 0, 4, true],
+  ['eveningUndockedOnTv', 1, 'engine.387 1 = in a Cycle UNDOCKED airs (an Undocked_Feed row at TargetCycle), the title UNDOCKED leads the night\'s TV slate, inside the three titles the snapshot carries; 0 = off', 0, 1, true]
+];
+
+function ensureEngine387Config_(ss) {
+  if (!ss) throw new Error('engine.387 config: spreadsheet required');
+  var configSheet = ss.getSheetByName('World_Config');
+  if (!configSheet) throw new Error('engine.387 config: World_Config not found');
+  var plan = inspectEngine94Config_(configSheet.getDataRange().getValues(), ENGINE387_CONFIG_SEEDS);
+  if (plan.additions.length > 0) {
+    configSheet.getRange(configSheet.getLastRow() + 1, 1, plan.additions.length, 3).setValues(plan.additions);
+    var verified = inspectEngine94Config_(configSheet.getDataRange().getValues(), ENGINE387_CONFIG_SEEDS);
+    if (verified.additions.length > 0) throw new Error('engine.387 config: post-write verification failed');
+  }
+  Logger.log('engine.387 config ready: seeded ' + plan.additions.length + ' row(s)');
+  return { configSeeded: plan.additions.length };
+}
+
 // civic.51 motions (builder 2026-11-30: "how things affect their district once passed likely needs molds
 // that represents the categories … so the ripple effect is known , if this passes expect this , if this
 // fails expect this"). One row per mold, text so the whole mold reads on one line of the sheet:

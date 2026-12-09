@@ -33,38 +33,48 @@ function employerClassOf_(employerBizId) {
   return "none";
 }
 
-// The four families R1 names. "shift" only as a work shift (a time word or article before it, or
-// shift lead / shift-change); "minor shifts in workplace expectations" and a place name ("Yard Shift
-// Noodles") do not match.
-var WORK_LIFE_LINE_RE_ = /\b(?:boss(?:es)?|supervisors?|co-?workers?|colleagues?|pay ?checks?|payday|shift lead|shift-change|(?:late|early|night|first|double|long|morning|evening|extra|weekend|next|a|the|their|one)\s+shifts?)\b/i;
+// The four families R1 names, and an employer's own accounts (a line that needs an employer, agy F5). "shift" only as
+// the citizen's work shift (a time word or article before it, or shift lead); the hood's rhythm — "the district
+// shifting toward its night shift", "the shift-change rhythm around work" — and "minor shifts in workplace
+// expectations" or a place name ("Yard Shift Noodles") do not match.
+var WORK_LIFE_LINE_RE_ = /\b(?:boss(?:es)?|supervisors?|co-?workers?|colleagues?|pay ?checks?|payday|employer'?s accounts|shift lead|(?:late|early|first|double|long|morning|evening|extra|weekend|next|a|the|their|one)\s+shifts?(?!-))\b/i;
 
 function isWorkLifeLine_(text) {
   return WORK_LIFE_LINE_RE_.test(String(text == null ? '' : text));
 }
 
 // R9: a line that takes a workplace for granted, no boss or coworker in it.
-var WORKPLACE_LINE_RE_ = /\b(?:expense reports?|reimbursement|office supplies|call(?:s|ed)? in sick|employer'?s accounts|at work)\b/i;
+var WORKPLACE_LINE_RE_ = /\b(?:expense reports?|reimbursement|office supplies|call(?:s|ed)? in sick|at work)\b/i;
 
 function isWorkplaceLine_(text) {
   return WORKPLACE_LINE_RE_.test(String(text == null ? '' : text));
 }
 
-// R1 + R2a. age: whole years, or null when unknown (unknown keeps today's draw).
+// A retired life by its Status or its title — the retirement event writes "Retired <title>" and leaves a title that
+// already begins retired / former / ex- (generationalEventsEngine.js applyRetirementLife_), so a retiree in hospital
+// or custody (Status hospitalized / detained) still reads retired here (agy F3).
+function retiredLife_(roleType, status) {
+  if (String(status == null ? '' : status).trim().toLowerCase() === 'retired') return true;
+  return /^\s*(?:retired|former|ex-)/i.test(String(roleType == null ? '' : roleType));
+}
+
+// R1 + R2a. age: whole years as a number, or anything else for unknown (unknown keeps today's draw).
 function workLineFits_(employerBizId, roleType, status, age) {
   var st = String(status == null ? '' : status).trim().toLowerCase();
   if (st === 'deceased') return false;
   var c = employerClassOf_(employerBizId);
   if (c === 'biz' || c === 'untracked') return true;   // R1 (a Retired row still holding a job by its title keeps its key, engine.369 ruling 9)
   if (c === 'self') return false;                       // R1: own work, no boss / coworkers / shift / paycheck
-  if (st === 'retired') return false;
-  if (age !== null && age !== undefined && age < 18) return false; // R4: a teen's job lines need a job
+  if (retiredLife_(roleType, status)) return false;
+  if (typeof age === 'number' && isFinite(age) && age < 18) return false; // R4: a teen's job lines need a job
   return String(roleType == null ? '' : roleType).trim() !== '';    // R2a: the titled blank-employer adult
 }
 
 // R9: anyone who works — a work line's citizens and the self-employed.
 function worksAtAll_(employerBizId, roleType, status, age) {
   if (workLineFits_(employerBizId, roleType, status, age)) return true;
-  return employerClassOf_(employerBizId) === 'self' && String(status == null ? '' : status).trim().toLowerCase() !== 'deceased';
+  return employerClassOf_(employerBizId) === 'self' && String(status == null ? '' : status).trim().toLowerCase() !== 'deceased' &&
+    !retiredLife_(roleType, status); // agy F3: a retiree still carrying SELF_EMPLOYED has no workplace
 }
 
 // R4: an employer of record — a ledger business or an off-ledger job.

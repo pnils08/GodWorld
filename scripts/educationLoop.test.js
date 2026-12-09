@@ -289,8 +289,11 @@ console.log('\n8. engine.144 loops 1+2 — field-first settlement (S411):');
   check('settled one, rich band (hh 150k + sq 9 + parent masters)', res.settled === 1 && res.rich === 1);
   check('role = field × band table cell', k[col2('RoleType')] === 'Biotech Lab Assistant', k[col2('RoleType')]);
   check('SkillTags = the field, directly', k[col2('SkillTags')] === 'Healthcare');
-  check('[Adulthood] line names the cause', /\[Adulthood\] .* — Biotech Lab Assistant \(following Ada into Healthcare\)/.test(k[col2('LifeHistory')]), k[col2('LifeHistory')].split('\n').pop());
+  check('[Adulthood] line names the cause', /\[Adulthood\] .* — Biotech Lab Assistant(?: at [^(]+)? \(following Ada into Healthcare\)/.test(k[col2('LifeHistory')]), k[col2('LifeHistory')].split('\n').pop());
   check('employer is IN the field (the clinic, not City Hall / the taqueria)', k[col2('EmployerBizId')] === 'BIZ-1', k[col2('EmployerBizId')]);
+  // engine.380 R6 (agy F2/F6): the line names the business that took them on, read from the same Business_Ledger pull
+  // as the hire (this ctx has no Phase-1 cache at all), and a rich-band kid never reads "first paycheck in hand"
+  check('[Adulthood] names the employer from the hire\'s own read', / — Biotech Lab Assistant at Temescal Clinic \(following Ada into Healthcare\)/.test(k[col2('LifeHistory')]), k[col2('LifeHistory')].split('\n').pop());
   check('econ key set', k[col2('EconomicProfileKey')] === 'Medical Lab Technician');
   // same kid, hood decides (roll lands past parent + school on the Food & Culture slice)
   ctx = mkCtx([parent, kid], [0.5, 0.93, 0.5, 0.0]);

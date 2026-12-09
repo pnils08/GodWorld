@@ -19,10 +19,11 @@ for (const t of ["took credit for a coworker's idea in a small meeting", 'let a 
   'picked something up from a longtime shop after a shift', 'grabbed a quick meal before an early shift', 'walked home through familiar streets after a shift',
   'took the first shift at the corner store and came home with sore feet and cash', 'picked up the first paycheck and stood in the bank line like an adult',
   'nodded when the boss praised a report a coworker had finished', 'A supervisor at Oakland City Schools corrected them in front of a customer.',
-  'noticed the shift-change rhythm around work', 'overheard coworkers talking about last night\'s scene']) ok(W.isWorkLifeLine_(t), 'work line: ' + t);
+  'overheard coworkers talking about last night\'s scene', "moved money out of an employer's accounts and covered the trail"]) ok(W.isWorkLifeLine_(t), 'work line: ' + t);
 for (const t of ['saw minor shifts in workplace expectations', 'met Jacob King for coffee at Yard Shift Noodles and lost track of the hour',
   'noticed the young energy around the workplace', 'felt the fresh-start energy at work', 'worked the campus job and studied on the clock when it was slow',
-  'had every chance to take credit for someone\'s work and didn\'t', 'called in sick on a day they were not sick', 'sector shift', '', null]) ok(!W.isWorkLifeLine_(t), 'not a work line: ' + t);
+  'had every chance to take credit for someone\'s work and didn\'t', 'called in sick on a day they were not sick', 'sector shift', '', null,
+  'noticed the district shifting toward its night shift', 'noticed the shift-change rhythm around work']) ok(!W.isWorkLifeLine_(t), 'not a work line (agy F5: the hood\'s rhythm, not their shift): ' + t);
 
 // ── who a work line fits ─────────────────────────────────────────────────────
 ok(W.workLineFits_('BIZ-00015', 'Nurse', 'Active', 40), 'R1: a ledger employer');
@@ -36,6 +37,8 @@ ok(!W.workLineFits_('', 'Retired Nurse', 'Retired', 70), 'a retiree with no curr
 ok(W.workLineFits_('BIZ-00002', 'Club Coach', 'Retired', 38), 'Retired but holding a job by title (engine.369 ruling 9): the job fits');
 ok(!W.workLineFits_('', 'Student', 'Active', 16), 'a minor with no employer: none (R4)');
 ok(!W.workLineFits_('BIZ-00015', 'Nurse', 'Deceased', 40), 'the dead: none');
+ok(!W.workLineFits_('', 'Retired Nurse', 'hospitalized', 70) && !W.workLineFits_('', 'Former Shortstop', 'detained', 50) && !W.workLineFits_('', 'ex-Teacher', 'recovering', 66), 'agy F3: a retiree in hospital or custody reads retired by title');
+ok(W.workLineFits_('', 'Line Cook', 'Active', '') && W.workLineFits_('', 'Line Cook', 'Active', NaN), 'agy F3: a blank or bad age is unknown, not a minor');
 ok(W.hasJobOfRecord_('BIZ-00001') && W.hasJobOfRecord_('untracked') && !W.hasJobOfRecord_('SELF_EMPLOYED') && !W.hasJobOfRecord_(''), 'R4: a job of record is a ledger or off-ledger employer');
 
 // ── the pool: shorter only where it does not fit, one roll either way ────────
@@ -49,11 +52,14 @@ ok(W.workLinePool_([], false).length === 0, 'an empty pool stays empty');
 
 // ── R9 ("Anyone who works", 2026-12-09 afternoon): the workplace lines ─────────
 for (const t of ['padded an expense report over several weeks', 'rounded an expense report up and did not look at it again', 'fudged a number on a reimbursement form',
-  "took home office supplies that weren't theirs", 'called in sick on a day they were not sick', "moved money out of an employer's accounts and covered the trail",
+  "took home office supplies that weren't theirs", 'called in sick on a day they were not sick',
   "argued the team's case at work and won", 'felt the holiday slowdown at work']) ok(W.isWorkplaceLine_(t) && !W.isWorkLifeLine_(t), 'workplace line: ' + t);
 for (const t of ['kept the extra change the cashier handed back and said nothing', 'noticed the young energy around the workplace', 'wore the cap all week']) ok(!W.isWorkplaceLine_(t), 'not a workplace line: ' + t);
 ok(W.worksAtAll_('SELF_EMPLOYED', 'Plumber', 'Active', 40) && W.worksAtAll_('BIZ-00001', 'Nurse', 'Active', 40) && W.worksAtAll_('UNTRACKED', 'Barber', 'Active', 40) && W.worksAtAll_('', 'Line Cook', 'Active', 33), 'R9: ledger, off-ledger, self-employed, the titled blank-employer adult');
 ok(!W.worksAtAll_('', 'Retired Nurse', 'Retired', 70) && !W.worksAtAll_('', '', 'Active', 40) && !W.worksAtAll_('', '', 'Active', 15) && !W.worksAtAll_('SELF_EMPLOYED', 'Plumber', 'Deceased', 40), 'R9: not a retiree, not someone with no job, not a child, not the dead');
+ok(!W.worksAtAll_('SELF_EMPLOYED', 'Retired Plumber', 'Retired', 70) && !W.worksAtAll_('SELF_EMPLOYED', 'Retired Plumber', 'hospitalized', 70), 'agy F3: a retiree still carrying SELF_EMPLOYED has no workplace');
+const grave = ["moved money out of an employer's accounts and covered the trail", 'broke into a storage unit and took what they could carry'];
+ok(W.workLinePool_(grave, false, true).length === 1 && W.workLinePool_(grave, true, true) === grave, "agy F5: an employer's accounts need an employer — the self-employed do not draw it");
 const slipSelf = W.workLinePool_(conductSlip, false, true), slipNone = W.workLinePool_(conductSlip, false, false);
 ok(slipSelf.length === 4 && slipSelf.indexOf('called in sick on a day they were not sick') >= 0 && slipSelf.indexOf('rounded an expense report up and did not look at it again') >= 0, 'self-employed: no coworker line, the workplace lines stay');
 ok(slipNone.length === 2 && slipNone.join('|') === 'kept the extra change the cashier handed back and said nothing|told the landlord the check was already in the mail', 'retired / no job: neither kind');
@@ -104,5 +110,6 @@ for (const type of ['clubs', 'coming_of_age']) {
 const edu = R('phase05-citizens/educationCareerEngine.js');
 ok(edu.indexOf("lineSeeking: 'stepped into adult life steady'") > 0, 'R6: the steady band has a no-paycheck wording');
 ok(edu.indexOf("((!settledBiz && b.lineSeeking) ? b.lineSeeking : b.line)") > 0 && edu.indexOf("(settledName ? ' at ' + settledName : '')") > 0, 'R6: seeking work drops the paycheck; placed names the business');
+// (run end to end in scripts/educationLoop.test.js: the settled kid's line names the clinic from the pool's own read — agy F2/F6)
 
 console.log('workLines.test.js: ' + n + ' assertions passed');

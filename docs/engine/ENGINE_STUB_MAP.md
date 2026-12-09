@@ -1,6 +1,6 @@
 # Engine Stub Map
 
-**Generated:** 2026-12-04 by `scripts/stubEngine.js` (mechanical scan — no LLM, no memory).
+**Generated:** 2026-12-09 by `scripts/stubEngine.js` (mechanical scan — no LLM, no memory).
 
 **Purpose:** Per-function ctx footprint + sheet targets + RNG usage across every engine JS file. Regenerate with `node scripts/stubEngine.js` after any engine change.
 
@@ -117,6 +117,9 @@
   Sheets: World_Config
 
 - **ensureEngine275Config_(ss)**
+  Sheets: World_Config
+
+- **ensureEngine369Config_(ss)**
   Sheets: World_Config
 
 - **ensureEngine95Config_(ss)**
@@ -1167,6 +1170,10 @@
 
 - **checkRetirement_(ctx, popId, age, lifeHistory, tier, cal)**
 
+- **pensionShareFor_(ctx, clockMode)**
+
+- **applyRetirementLife_(ctx, row, tier, ix)**
+
 - **checkDeath_(ctx, popId, age, lifeHistory, tier, cal)**
 
 - **checkHealthEvent_(ctx, popId, age, lifeHistory, cal, neighborhood)**
@@ -1364,6 +1371,10 @@
   Writes: S.cycleActiveCitizens
   Sheets: Simulation_Ledger
   RNG: ctx.rng / safeRand_(ctx)
+
+- **mintedRetireeIncome_(ctx, occupation, seed)**
+
+- **mintedRetireeTitle_(occupation)**
 
 - **findColIndex_(headers, possibleNames)**
 
@@ -2047,6 +2058,10 @@
 
 - **catalogRoleKey_(roleText)**
 
+- **roleTagFor_(roleText)**
+
+- **isChildRole_(roleText)**
+
 - **isSettleField_(tag)**
 
 - **skillTagField_(tag)**
@@ -2200,7 +2215,10 @@
 
 - **setHospitalIncomeState_(lifeHistory, statusStart, hit)**
 
-- **applyTrackedEmployerFloor_(ctx)**
+- **payFloorHold_(ctx)**
+  Config: ctx.config.payFloorHold
+
+- **applyTrackedEmployerFloor_(ctx, hold)**
   Sheets: Business_Ledger
 
 - **extractIncomeBand_(lifeHistory)**
@@ -2217,7 +2235,7 @@
 
 - **jobReferencePay_(roleText, skillTags, careerStage, seed, profile)**
 
-- **applyUntrackedJobReference_(ctx)**
+- **applyUntrackedJobReference_(ctx, hold)**
 
 - **parseKeyPersonnelOwners_(cell)**
 
@@ -3042,6 +3060,8 @@
 - **validateCampaign_(ctx, campaign, incumbentPop, officeId)**
 
 - **ledgerRowByPop_(ctx, pop)**
+
+- **civicRetag_(hit, newTitle)**
 
 - **turnoverLedger_(ctx, successorPop, title, departedPop, kind)**
 
@@ -5050,4 +5070,4 @@ _No top-level function declarations found (helper/constants file)._
 ---
 
 **Files scanned:** 179
-**Functions mapped:** 1841
+**Functions mapped:** 1850

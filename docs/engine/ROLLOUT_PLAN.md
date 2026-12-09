@@ -20,7 +20,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | engine.328 | Ledger OriginGame column: remove it, free the column (builder 10-31). Own session first: blast radius (22 files, 11 engine refs), naming, then his go | needs-info | research-build | `docs/SIMULATION_LEDGER.md` |
 | pipeline.73 | Tamsin + Ines unattended writes: read done (Ines 10-31 Sonnet 2/4, not printed). Left: plan tasks 2–3, his: citizens' slices, minted journalists | needs-info | research-build | docs/plans/2026-10-11-media-extension.md |
 | engine.286 | Life-event dice LIVE (forced sale, own-record wake, scoreboard). His call open since 10-28: which game does the citizen's wake become a turn in (N31)? | needs-info | research-build | [[../plans/2026-10-08-engine-286-game-of-life-events]] |
-| engine.389 | People-title loose words: title sheet done 12-09 (79 titles, suggestions); waits on the builder's field per title (Task 2) | needs-info | engine-sheet | [[../plans/2026-12-09-people-title-loose-words]] |
+| engine.389 | People-title loose words: R1–R4 ruled 12-09, the C120 pay hold LIVE @243; waits on the builder for the 14 two-way titles (Task 2) | needs-info | engine-sheet | [[../plans/2026-12-09-people-title-loose-words]] |
 
 ## 2. Waiting on a fire — dated or organic (live-observing, blocked)
 

@@ -21,7 +21,18 @@ pointers:
 
 **Rows:** engine.389 · **Owner:** engine-sheet
 
-**Status: Task 1 done (the title sheet); Task 2, the builder's rulings, next.**
+**Status: Task 1 done; Task 2 partly ruled (below) — the 14 "open" titles are still the builder's; the C120 hold is LIVE (PROD stage 108).**
+
+## Builder rulings (2026-12-09, answers to the Task 1 questions, option labels verbatim)
+
+| # | Question | Ruling | What it means |
+|---|---|---|---|
+| R1 | Sunday's 37 catch-up raises from the 12-08 stage edits (G-EC56) | "Hold until the title rulings" | World_Config `payFloorHold` lists the 37; D3/D4 skip them until this row's deploy sets it to `none`, then the floors price them under the ruled fields. LIVE stage 108 @243 (DEPLOY_HISTORY §PROD) |
+| R2 | The 2041 jobs: Tech band (145–245k) or their own | "Their own 2041 range" | the seven titles in `titlesheet389.md` §The 2041 jobs price in the catalog's `2041-Specific` band (105–175k) |
+| R3 | The 19 "word caught the wrong job" titles and the 10 entry titles | "Approve all as suggested" | each to the field `recs389.js` names (fix rows) / the field the settlement list names |
+| R4 | A title moved to a lower band | "Keep current pay" | floors stay raise-only; nobody is lowered; only new pricing uses the new band |
+
+Still the builder's: the 14 titles in §The record points two ways (suggestions in `recs389.js`, kind `open`). The 39 "keep" titles keep their field.
 
 ## Where it stands (read 2026-12-09, C119; claims from the investigation, re-read at Task 1)
 
@@ -46,10 +57,11 @@ pointers:
 | # | Task | Owner | Status |
 |---|------|-------|--------|
 | 1 | **The title sheet for the builder.** Re-read `ROLE_SECTOR_HINTS_` and both screens on the live state (tag disagreement + employer field; Generic_Citizens occupations and the settlement titles too). One row per distinct title: rows on the ledger, the word that placed it, field now, pay now (range), the field its own tags / employer suggest, the price under that field, and whether live pay would move at the next fire. Confirm the raise-only claim at D3/D4 and the intake tag stamp. Output in this folder's sources; the harness in `output/engine-sheet/2026-12-09-g-ec54-tech-title/harness.js` loads the full engine set (load `runCareerEngine.js` — a partial load misprices). | es | done 2026-12-09 — `titlesheet389.md` (79 titles, 110 people; 19 fix · 7 the 2041 class · 14 open · 39 keep; 10 entry titles) |
-| 2 | **Builder rulings, title by title** (sim judgment): the field for each candidate title, and the "2041-Specific" jobs as a class. | builder | not started |
+| 0 | **The C120 hold** (R1): `payFloorHold_` + the World_Config row; benched @305 (C120/C121), PROD stage 108 @243. | es | done 2026-12-09 |
+| 2 | **Builder rulings, title by title** (sim judgment): the field for each candidate title, and the "2041-Specific" jobs as a class. | builder | R2–R4 ruled 12-09; the 14 open titles left |
 | 3 | **The build:** precise words in `ROLE_SECTOR_HINTS_` (word boundaries, phrases, rule order) and/or catalog rows (a sheet write, the builder's band) — whichever the rulings need; every title not named keeps its field (before/after dump of all 313 + Generic_Citizens + settlement titles). Worktree branch. | es | not started |
 | 4 | Suites; re-predict live pay moves at the next fire; sandbox fire on a post-C121 live sync, readback = prediction, 0 Business_Ledger changes; agy on the diff. | es | not started |
-| 5 | PROD after engine.388 (same chain; one unproven change at a time); DEPLOY_HISTORY entry and smoke note. | es | not started |
+| 5 | PROD after engine.388 (same chain; one unproven change at a time); **the same deploy sets World_Config `payFloorHold` to `none`** (R1 release; Task 4's prediction includes the 37 priced under the ruled fields); DEPLOY_HISTORY entry and smoke note. | es | not started |
 
 ## Acceptance
 
@@ -60,10 +72,12 @@ pointers:
 ## Open questions
 
 1. The field of each candidate title (Task 2 — asked with the Task 1 sheet, not before).
-2. The "2041-Specific" jobs (Sea Level Monitoring, Algae Biofuel, Autonomous Systems, Digital Twin, Gene Therapy, Climate Modeling …): tech pay, or their own field's?
-3. Should a title moved to a lower band also lower current pay, or only price new jobs? (Today's floors raise only.)
+2. ~~The "2041-Specific" jobs~~ — R2.
+3. ~~Lower current pay?~~ — R4.
+4. Task 3 check: does an exact-title rule for `2041-Specific` survive `roleFieldOf_`'s `skillTagField_` filter (it is an alias key, so yes — confirm at the build), and does D3's in-sector test then compare `2041-Specific` to the business field unaliased (G-EC55)?
 
 ## Changelog
 
+- 2026-12-09 (engine-sheet, S824) — Builder rulings R1–R4 (table above). R1 built and LIVE the same night: `payFloorHold_` (branch `e389-hold` 834f9347c, merge 082ca6e60), live World_Config row 362 (37 POPIDs, read back), bench @305 C120/C121 PASS (36 of 37 unchanged, the 37th retired by the die; 14 of 15 predicted floor moves), PROD stage 108 @243 (`output/engine-sheet/2026-12-09-e389-hold/RESULTS.md`). agy: attacking G-EC56 and the sheet (brief 2026-12-09-es-brief-agy-e389-titlesheet-gec56); the hold diff not yet reviewed.
 - 2026-12-09 (engine-sheet, S824) — Task 1 done: `titlesheet389.md` in the sources folder (`titlesheet389.js` → `.json`, `recs389.js` the suggestions, `sheet389.js` renders), from a fresh live read (`snap389/`, C119 + the 12-08 stage edits). Both screens run: tag 84 rows (the earlier 84, matched one for one), employer 49, together 79 titles on 110 people; the table places 233 titles on 302 rows (the "313" above was wrong). Code checks: D2 fills Income 0 only (`:665`), D3 (`:825`) and D4 (`:1048`) raise only; the intake and role-change doors stamp the table's field onto SkillTags before pricing (`processAdvancementIntake.js:952`, `godWorldEngine2.js:1753`). Harness proven against a real fire (`d4check.js`: 14 of its 15 floor moves on the cut3 bench's pre-C120 ledger match what that fire wrote). Found on the way: G-EC56 — the 12-08 stage edits put 60 people back under the floors; 37 are raised at C120 (+$1.10M), three of them titles on this sheet (`c120floors.json`). Next: Task 2, the builder's rulings.
 - 2026-12-09 (engine-sheet) — Started on the builder's word: the investigation's reads, the candidate screen (`candidates389.js`, 84 tag disagreements, 27 in Tech), five tasks. Handed to the next session for a fresh take at Task 1.

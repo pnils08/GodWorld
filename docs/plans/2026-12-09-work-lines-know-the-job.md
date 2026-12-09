@@ -21,7 +21,7 @@ pointers:
 
 **Rows:** engine.380 · **Owner:** engine-sheet
 
-**Status: Task 4 built on `e380` (R1–R10), agy reviewing; then bench (Task 6, planted rows), PROD, and the Task 5 live write on the builder's go.**
+**Status: Task 4 built on `e380` (R1–R10), agy review and re-review folded (`2e7c91e3b`); next bench (Task 6, planted rows), PROD, then the Task 5 live write on the builder's go.**
 
 ## Where it stands (C119; `output/engine-sheet/2026-12-09-e380/findings.md`)
 
@@ -91,7 +91,8 @@ pointers:
 |---|---|---|---|
 | Work-line read (C119) | es (Sonnet agent) | `output/engine-sheet/2026-12-09-e380/findings.md` | read-only; five claims spot-checked true |
 | Task 3 diff | agy | `output/antigravity/2026-12-09-review-e380-task3-diff.md` | SHIP-WITH-FIXES — 4 findings, all folded |
-| Task 4 diff | agy | `output/antigravity/2026-12-09-review-e380-task4-diff.md` | HOLD — 6 findings, each true at the line, folded `0077bde70` (harnesses; [Adulthood] name from the hire's own read; retiree in care by title; whitespace clock; the hood's night shift / an employer's accounts; two run tests). F6 for career / conduct / game-night stays source-checked + pure-function tests. Re-review of the fold dispatched |
+| Task 4 diff | agy | `output/antigravity/2026-12-09-review-e380-task4-diff.md` | HOLD — 6 findings, each true at the line, folded `0077bde70` (harnesses; [Adulthood] name from the hire's own read; retiree in care by title; whitespace clock; the hood's night shift / an employer's accounts; two run tests). F6 for career / conduct / game-night stays source-checked + pure-function tests. |
+| Task 4 fold | agy | `output/antigravity/2026-12-09-rereview-e380-task4-fold.md` | SHIP-WITH-FIXES — 4 new points, each true, folded `2e7c91e3b` (an Ex- working title is not retired; a personal night shift is a work line; ClockMode read once, trimmed and upper-cased; one harness). After-prediction unchanged (`after-c119.out`). Review closed: nothing left for the builder |
 
 ## Changelog
 

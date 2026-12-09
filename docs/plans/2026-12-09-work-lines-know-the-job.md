@@ -91,6 +91,7 @@ pointers:
 |---|---|---|---|
 | Work-line read (C119) | es (Sonnet agent) | `output/engine-sheet/2026-12-09-e380/findings.md` | read-only; five claims spot-checked true |
 | Task 3 diff | agy | `output/antigravity/2026-12-09-review-e380-task3-diff.md` | SHIP-WITH-FIXES — 4 findings, all folded |
+| Task 4 diff | agy | `output/antigravity/2026-12-09-review-e380-task4-diff.md` | HOLD — 6 findings, each true at the line, folded `0077bde70` (harnesses; [Adulthood] name from the hire's own read; retiree in care by title; whitespace clock; the hood's night shift / an employer's accounts; two run tests). F6 for career / conduct / game-night stays source-checked + pure-function tests. Re-review of the fold dispatched |
 
 ## Changelog
 

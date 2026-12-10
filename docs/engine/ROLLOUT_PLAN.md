@@ -94,8 +94,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 |---|------|-------|----------|---------|
 | pipeline.100 | Mags memory: talk and reflections done; store is her brain (11-09). Left: Pulse narrator as herself (Task 3), Rule 3 read first | in-progress | engine-sheet | [[../plans/2026-11-03-mags-memory-one-home]] |
 | pipeline.110 | Role citizens wake as themselves: D5 LIVE on the seat template 12-10, door-knock off. Next: agy fold re-review; read her Mon 12-14 wake | in-progress | engine-sheet | [[../plans/2026-11-10-role-citizens-wake-as-themselves]] |
-| pipeline.89 | Every journalist picks (builder 10-25: "All journalists should pick, they are AI"): every wake package gets the live tools the 3 tool seats have, the slice is a tip sheet not the assignment, Rhea is off every path; Ines first, same cut on all 28. First run 2026-10-28 | in-progress | research-build | [[../plans/2026-10-11-media-extension]] §pipeline.89 |
-| pipeline.114 | Flagged piece back to its writer: built, reverted 11-20 before live — the gate calls a real page quote fabricated. Next: the gate reads the citizen's page | in-progress | research-build | [[../plans/2026-11-20-flagged-piece-back-to-its-writer]] |
+| pipeline.114 | Flagged piece back to its writer (next, builder 12-10): first the gate finds a citizen's real page quote (Jax / Delia C119), then the send-back | in-progress | research-build | [[../plans/2026-11-20-flagged-piece-back-to-its-writer]] |
 | pipeline.131 | Reporters get what the sheets hold: Cuts 1-6 live (Cut 6 merged 12-09 19:25). Cut 6 reads Thu 12-10 06:15 / 18:15; then 9, 7, 8, one per live day | in-progress | research-build | [[../plans/2026-12-06-reporters-get-what-the-sheets-hold]] |
 | engine.394 | The sports week reads true (builder 12-10): Task 1 LIVE @250 (smoke C120 Sun 2026-12-13); next Task 3, then 2 (after Cut 7), 4, 5 | in-progress | research-build | [[../plans/2026-12-10-the-sports-week-reads-true]] |
 
@@ -104,7 +103,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | # | Item | State | Terminal | Pointer |
 |---|------|-------|----------|---------|
 | engine.350 | Faith like school (builder 12-10): a generic congregation per hood with a member count; opens and closes like a business. Task 16 plan at pickup | ready | research-build | [[../plans/2026-11-16-every-saved-word-reaches-the-dials]] |
-| pipeline.132 | Crime readers know the data set (builder 12-10): most arrests are residents Civis does not follow, not a tracking error. Plan at pickup | ready | research-build | [[../research/2026-12-09-grok-crime-system]] |
+| pipeline.132 | Crime readers know the data set (builder 12-10): most arrests are residents Civis does not follow, not a tracking error. Plan written; words wait on the builder | ready | research-build | [[../plans/2026-12-10-crime-readers-know-the-data-set]] |
 | engine.396 | Schools, public and private (builder 12-10): each child its own school score; costs scaled by hood. Plan written; prices on World_Config; Q1–Q5 to the builder | ready | research-build | [[../plans/2026-12-10-schools-public-and-private]] |
 | engine.397 | Relationship bonds (builder 12-10): engine-sheet reads agy's review against the code and builds | ready | engine-sheet | `docs/for-claude-review/2026-12-10-agy-relationship-bonds-system-review.md` |
 

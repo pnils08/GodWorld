@@ -290,4 +290,23 @@ assert.strictEqual(L.plainLife('Strain', 'the third late night this week'), 'the
 for (const t of ['Maneuver-Climb', 'Maneuver-Hold', 'Maneuver-Retreat']) assert.strictEqual(L.lifeRank(t), null, t + ' is colour, not a lead');
 assert.strictEqual(L.lifeRank('Strain'), 1);
 assert.strictEqual(L.lifeRank('Relocation-Drive-Up-M'), 0);
+
+// pipeline.131 Cut 6 (N8): a new household's passage carries the ledger's rent (rented only) and income.
+{
+  const r3 = fs.mkdtempSync(path.join(os.tmpdir(), 'lives-slice3-'));
+  const empty = { Lived_Events: [], LifeHistory_Log: [], Hospital_Ledger: [], Casino_Ledger: [], Story_Seed_Deck: [], Story_Hook_Deck: [] };
+  const hhRow = (type, members, housing, rent, income) => ({ HouseholdId: 'HH-PIN-' + members.join(''), HeadOfHousehold: members[0], HouseholdType: type, Members: JSON.stringify(members),
+    Neighborhood: 'Temescal', HousingType: housing, MonthlyRent: rent, HouseholdIncome: income, FormedCycle: String(cycle) });
+  const hs = L.buildLivesSlice(cycle, { root: r3, profiles, beats: { ...empty, Household_Ledger: [
+    hhRow('couple', ['POP-90010', 'POP-90011'], 'rented', '2509', '168700'),
+    hhRow('solo', ['POP-90012'], 'owned', '3100', '93600')] } });
+  const t = hs.facts.filter(f => f.kind === 'household').map(f => f.text);
+  assert.ok(t.includes('Test PairA and Test PairB set up a household together in Temescal, renting at $2,509 a month, on a household income of $168,700 a year (C' + cycle + ')'), t.join(' | '));
+  assert.ok(t.some(x => /^Test Solo moved into a place of their own in Temescal, a home they own, on an income of \$93,600 a year/.test(x)), 'an owned home prints no rent, only the income: ' + t.join(' | '));
+  // agy 6c F1: a row formed this Cycle can predate the owner-draw change — the members' current ledger incomes win
+  const prof2 = new Map([...profiles].map(([k, v]) => [k, k === 'POP-90010' ? { ...v, Income: '100000' } : k === 'POP-90011' ? { ...v, Income: '68000' } : v]));
+  const r4 = fs.mkdtempSync(path.join(os.tmpdir(), 'lives-slice4-'));
+  const hs2 = L.buildLivesSlice(cycle, { root: r4, profiles: prof2, beats: { ...empty, Household_Ledger: [hhRow('couple', ['POP-90010', 'POP-90011'], 'rented', '2509', '168700')].map(r => ({ ...r, HouseholdIncome: '160000' })) } });
+  assert.ok(hs2.facts.some(f => f.kind === 'household' && /on a household income of \$168,000 a year/.test(f.text)), hs2.facts.map(f => f.text).join(' | '));
+}
 console.log('buildLivesSlice.test.js OK');

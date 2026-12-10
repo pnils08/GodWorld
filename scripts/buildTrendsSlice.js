@@ -8,10 +8,8 @@
  *   Cultural_Ledger — who the city is talking about THIS cycle (MediaCount gained vs
  *     output/beats/prev/, pipeline.81), and who just appeared. Only figures linked to a
  *     ledger citizen ride (no-POPID rows are engine template names Rhea cannot verify).
- *   Neighborhood_Demographics vs output/beats/prev/ — where people are moving
- *     (adults/students deltas per hood; the drift that IS live).
- *   Story_Hook_Deck — name-matched, plus NEIGHBORHOOD_BOOM / RISING / COOLING /
- *     CITIZEN_RELOCATED / RENT_BURDEN_CRISIS by domain.
+ *   Neighborhood_Demographics vs output/beats/prev/ (last cycle only) — where people are moving (the net of
+ *     adults, students and seniors per hood).
  * pipeline.111 (builder 2026-11-22: "celeste seems to be more about what shows are trending and who is watching it and
  * where … undocked watch parties"): what Oakland is watching and doing together —
  *   output/world_summary_c{N}.md ## Evening Texture — the show slate (TV, movies, broadcast, the streaming trend)
@@ -19,8 +17,9 @@
  *     game-night watchers (the game-night-texture row's citizens, their own sports lines), and the moments the
  *     most citizens shared this week, counted
  *   the city's mood across the last three Cycles (world summary)
- * The engine ties a watcher to UNDOCKED and the A's only; no row says who watched which show (a trending page is
- * a future build). No code-written angle or hook.
+ * Who watched which show: the evening lines carried in from the night before (evening:watched / watchedSports) name
+ * the show ("stayed in and watched Art of the City last night") — counted per title, one watcher each on her list
+ * (pipeline.131 Cut 6; the old "no row says who watched which show" was stale). No code-written angle or hook.
  *   The pulse (pipeline.70 seam 3) — output/cron-compare/pulse_c{N}.json from buildPulseSlice.js:
  *     what the citizens' own pages are talking about (THE PAGES SAY) and the loudest voice on each
  *     of the top themes as a person on the record. Absent pulse = no section, a note, nothing else.
@@ -35,7 +34,7 @@ const pulseSlice = require('./buildPulseSlice');
 const SEAT = {
   slug: 'celeste-tran', name: 'Celeste Tran', popid: 'POP-00164', desk: 'wire',
   kind: 'beat-trends', domain: 'trends', artifact: 'trends', builder: 'buildTrendsSlice.js',
-  version: 'TRENDS-SLICE-7', nameRe: /celeste\s*tran/i,
+  version: 'TRENDS-SLICE-8', nameRe: /celeste\s*tran/i,
   tabs: ['Cultural_Ledger', 'Neighborhood_Demographics', 'LifeHistory_Log'],
   // + output/cron-compare/pulse_c{N}.json (pipeline.70), read soft
   approach: '',
@@ -126,7 +125,8 @@ function build(cycle, { root, beats, profiles }) {
   }
 
   // Where people are moving (the drift that is live).
-  const prev = K.prevTabRows(root, 'Neighborhood_Demographics');
+  const prevRaw = K.prevTabRows(root, 'Neighborhood_Demographics');
+  const prev = Number(prevRaw.vs) === Number(cycle) - 1 ? prevRaw : { state: 'NO_PRIOR_CYCLE', vs: null, rows: [] };   // pipeline.131 Cut 6: last cycle only
   const prevBy = new Map(prev.rows.map(r => [K.hoodKey(r.Neighborhood), r]));
   const moves = [];
   for (const r of demoRows) {
@@ -134,7 +134,10 @@ function build(cycle, { root, beats, profiles }) {
     if (!p) continue;
     const dA = K.num(r.Adults) != null && K.num(p.Adults) != null ? K.num(r.Adults) - K.num(p.Adults) : 0;
     const dS = K.num(r.Students) != null && K.num(p.Students) != null ? K.num(r.Students) - K.num(p.Students) : 0;
-    if (dA || dS) moves.push({ hood: r.Neighborhood, dA, dS, total: Math.abs(dA) + Math.abs(dS) });
+    const dE = K.num(r.Seniors) != null && K.num(p.Seniors) != null ? K.num(r.Seniors) - K.num(p.Seniors) : 0;   // Cut 6: seniors move too
+    // agy Cut 6b F2: ranked and kept on the NET change it prints — offsetting shifts never read as a top mover at "0 people"
+    const net = dA + dS + dE;
+    if (net) moves.push({ hood: r.Neighborhood, dA: dA + dE, dS, total: Math.abs(net) });
   }
   moves.sort((a, b) => b.total - a.total);
   if (moves.length) {
@@ -146,14 +149,7 @@ function build(cycle, { root, beats, profiles }) {
   }
 
   // pipeline.111: what Oakland is watching and doing together this week.
-  const add = (popid, why) => {
-    const id = String(popid || '').toUpperCase();
-    if (!/^POP-\d+$/.test(id) || id === SEAT.popid || K.isMediaStaff(profiles, id) || people.some(p => p.popid === id) || people.length >= PEOPLE_CAP) return;
-    const p = K.personFromProfile(profiles, id, why);
-    if (!p) return;
-    p.profile = p.profile + ' — ' + why;   // the reason rides where every packet prints the person
-    people.push(p);
-  };
+  const add = K.personAdder(SEAT, profiles, people, PEOPLE_CAP);   // pipeline.131 Cut 6: one kit rule (was copied here)
   const wsFile = path.join(root, 'output', 'world_summary_c' + cycle + '.md');
   const ws = fs.existsSync(wsFile) ? fs.readFileSync(wsFile, 'utf8').split('\n') : [];
   const evI = ws.findIndex(l => l.startsWith('## Evening Texture'));
@@ -165,6 +161,25 @@ function build(cycle, { root, beats, profiles }) {
   if (mood) facts.push({ text: 'City mood ' + mood.replace(/^- \*\*City sentiment:\*\*\s*/, ''), src: 'output/world_summary_c' + cycle + '.md (Riley_Digest CitySentiment)' });
 
   const life = (beats.LifeHistory_Log || []).filter(r => String(r.Cycle) === String(cycle) && String(r.EventText || '').trim());
+  // pipeline.131 Cut 6: who watched which show, the night before this Cycle — the citizens' own evening lines name it
+  {
+    const byTitle = new Map();
+    for (const r of life.filter(r => /^POP-\d+$/i.test(String(r.POPID || '').trim()) && /(^|\|)evening:(watched|watchedSports)(\||$)/.test(String(r.EventTag || '')))) {
+      const m = String(r.EventText).match(/watched (.+?) last night|had (.+?) on last night/);
+      const title = m && (m[1] || m[2]) && (m[1] || m[2]).trim();
+      if (!title) continue;
+      if (!byTitle.has(title)) byTitle.set(title, []);
+      byTitle.get(title).push(r);
+    }
+    const who = rs => new Set(rs.map(r => String(r.POPID).trim().toUpperCase())).size;   // distinct citizens (agy Cut 6b F4)
+    const titles = [...byTitle.entries()].sort((a, b) => who(b[1]) - who(a[1]) || a[0].localeCompare(b[0]));
+    if (titles.length) {
+      facts.push({ text: 'Who watched what, the night before C' + cycle + ': ' + titles.map(([t, rs]) => t + ' ' + who(rs)).join(', ') + ' (citizens\' own evening lines)',
+        src: 'output/beats/LifeHistory_Log.jsonl @C' + cycle + ' evening:watched / watchedSports' });
+      // one watcher per title — the first the list will take (C119: Oakland Sports Tonight's first watcher is Tribune staff)
+      for (const [, rs] of titles) for (const r of rs) if (add(r.POPID, 'the night before C' + cycle + ': ' + String(r.EventText).trim())) break;
+    }
+  }
   const undocked = life.filter(r => /(^|\|)Undocked-Audience(\||$)/.test(String(r.EventTag || '')));
   if (undocked.length) {
     const kinds = {};

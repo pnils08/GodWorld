@@ -12,6 +12,12 @@ pointers:
   - "[[index]] — registered"
 ---
 
+## Builder ruling (2026-12-10, verbatim)
+
+Asked who should see the reported count and the tracked / other arrest split: "the way it comes out in media is that is a tracking error , when in fact its that \"civis\" engine doesnt track every citizen , so tier 5 citizens make up for most if the crime but their life is not tracked like a tier 1-4, but as crime numbers rise the threat of crime effecting tier 1-4 increases, so the crons tend to see these as data discrepancies but its not understanding the data set"
+
+Reading: the readers (desks, chief, DA) must be told what the numbers are — Civis Systems tracks a share of the city; most arrests are residents it does not follow; that is the city, not a gap — and that rising crime raises the risk to tracked citizens. Fix the words and the split the readers get, not the engine's rarity.
+
 ## Checked at the line (research-build, 2026-12-10)
 
 Line numbers drifted since grok read the code (beatSliceKit 957/961 → 1002/1008; chaosCarsEngine 897-939 → ~954-1013; careJusticeAccounting 407 → 404; godWorldEngine2 748/2476 → 750/2481); substance unaffected. No finding fixed or tracked (ROLLOUT_PLAN / ARCHIVE, git log since 12-09). rb re-opened: beatSliceKit.js:1008, workerWake.js:69-70, updateCrimeMetrics.js:698, Care_Justice_Census C110–C119.

@@ -12,6 +12,10 @@ pointers:
   - "[[index]] — registered"
 ---
 
+## Builder ruling (2026-12-10)
+
+Which line leads a citizen's card: **"Big life events first"** — a wedding, move, birth, injury, hospital stay or arrest leads; an ordinary day only when the week had none.
+
 ## Checked at the line (research-build, 2026-12-10)
 
 Nothing under world-view/ or scripts/worldViewCheck.js changed since 12-08 on main. Tracked: world-view/README.md I3, I7, I9, I10, I13, M1, M2, N5, N6, T1; ROLLOUT infrastructure.19, engine.374. Not tracked anywhere: card rank, double body, Easter, search, hospital. rb re-opened: build.js:124-128, Hospital_Ledger dump.

@@ -12,6 +12,11 @@ pointers:
   - "[[index]] — registered"
 ---
 
+## Builder rulings (2026-12-10, verbatim)
+
+- The child's score: **"Child gets own score"** — the hood keeps its school table; each child carries their own path score.
+- Public / private: "my idea is that the world has a public system and a private system, if some specific school names branch off so be it,  but for ease on the system its essestially those 2 paths, public is a city expense, private is a citizen expense, the city and citizen expense is a scale like home values in a hood. so a family would need more money to have kids in a affluent hood, but also the affluent hood scores the school quality higher, more likely to go to college, get better jobs,"
+
 ## Checked at the line (research-build, 2026-12-10)
 
 38 claims: 34 held, 4 corrected. No finding fixed or tracked except civic.43 (board held for this review). rb re-opened: credentialBand_ (utilities/citizenMemory.js:515), the jobReferencePay_ hire calls (runCareerEngine.js:1995, :2063), educationCareerEngine.js:40-43, lib/citizenDerivation.js:232.

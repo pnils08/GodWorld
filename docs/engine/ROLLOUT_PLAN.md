@@ -8,7 +8,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 
 | # | Item | State | Terminal | Pointer |
 |---|------|-------|----------|---------|
-| engine.393 | The line library is the source, with weight: pool weights, the sports-week lines to the tab, a care/custody pool. Plan drafted; agy review, then his four calls | needs-info | engine-sheet | [[../plans/2026-12-10-ecl-is-the-source-with-weight]] |
+| engine.393 | Line library is the source, with weight: pool weights, sports-week lines to the tab, a care/custody pool. Reviewed; his four calls next | needs-info | engine-sheet | [[../plans/2026-12-10-ecl-is-the-source-with-weight]] |
 | engine.379 | Carmen Mesa's 2 mention rows held at the intake door (G-EC41). Clear-the-row fix rejected by the builder 12-07, reverted; his call next | needs-info | engine-sheet | `output/production_log_run_cycle_c119_gaps.md` |
 | engine.94 | Memory that fires: the 24 memory rows applied 12-05. Left: his challenger call (how liking the challenger pulls approval) | needs-info | engine-sheet | [[../plans/2026-07-31-citizen-memory-perception]] §Changelog |
 | civic.47 | Civic autonomy, the one plan (builder 11-01). A1 landed; F7 transit reader live (@173); M1 Mara live 11-03; the rest of the plan is open; A2 waits on his go | needs-info | research-build | [[../plans/2026-10-31-civic-autonomy]] |

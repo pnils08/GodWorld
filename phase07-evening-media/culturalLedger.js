@@ -55,6 +55,9 @@
  *   functions (trendTrajectoryFor_, mediaSpreadAfter_, cityTierFor_), run once
  *   per sighted existing row at the flush from the final score, written as
  *   cell intents (culturalFameDerived_). No direct write from this path.
+ *   engine.392 (G-EC58, builder 2026-12-10 "Yes, new job"): also once per row
+ *   whose FameScore moved with no sighting (fade, paper, floor, scandal) —
+ *   trend and tier from the final score; spread moves only on a sighting.
  *
  * v2.3/v2.4 features preserved:
  * - ES5 syntax for Google Apps Script compatibility
@@ -258,9 +261,14 @@ function flushCulturalFame_(ctx) {
     var e = acc.rows[rn];
     out.touched++;
     var fin = culturalFameFinal_(e);
-    // engine.391 D4: a row sighted this Cycle gets trend, spread and tier once, from the final score
-    if (e.help) {
-      try { culturalFameDerived_(ctx, acc, Number(rn), e, fin, directSheet); out.derived = (out.derived || 0) + 1; }
+    // engine.391 D4: a row sighted this Cycle gets trend, spread and tier once, from the final score.
+    // engine.392: so does a row whose score moved with no sighting; a row neither sighted nor moved is untouched.
+    if (e.help || fin !== e.base) {
+      try {
+        culturalFameDerived_(ctx, acc, Number(rn), e, fin, directSheet);
+        out.derived = (out.derived || 0) + 1;
+        if (!e.help) out.derivedUnsighted = (out.derivedUnsighted || 0) + 1;
+      }
       catch (eD) { out.failed.push('row ' + rn + ' derived cells: ' + eD.message); }
     }
     if (fin === e.base) continue;
@@ -299,15 +307,16 @@ function flushCulturalFame_(ctx) {
   return out;
 }
 
-// engine.391 D4 (grok fame review §3; agy F4): trend, spread and tier for a row sighted this Cycle, computed once
+// engine.391 D4 (grok fame review §3; agy F4): trend, spread and tier for a row sighted (engine.392: or moved) this Cycle, computed once
 // from the flushed final score, the pre-Cycle score and cells (acc.data), and the Cycle's MediaCount, then queued
 // as cell intents (direct only on the manual path). Spread does not rise for an engine sighting ('SystemEngine' is
 // one source). The result rides on the accumulator row (e.derived) for recordMediaLedger_, which runs before the
 // executor lands these cells.
 function culturalFameDerived_(ctx, acc, rowNum, e, fin, directSheet) {
   var src = acc.data[rowNum - 1] || [];
-  var mediaCount = Number(e.help.accum.mediaCount) || 0;
-  var source = String(e.help.source || '');
+  // engine.392: a row moved with no sighting keeps its pre-Cycle MediaCount and has no source, so its spread holds
+  var mediaCount = e.help ? (Number(e.help.accum.mediaCount) || 0) : (acc.iMedia >= 0 ? (Number(src[acc.iMedia]) || 0) : 0);
+  var source = e.help ? String(e.help.source || '') : '';
   var spreadPrev = acc.iSpread >= 0 ? (Number(src[acc.iSpread]) || 0) : 0;
   var spread = mediaSpreadAfter_(spreadPrev, source);
   var trend = trendTrajectoryFor_(e.base, fin, mediaCount, spread || 1);

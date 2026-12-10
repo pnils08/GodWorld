@@ -261,11 +261,49 @@ console.log('5. the fame accumulator and the derived cells');
   const fs1 = ctx.persist.updates.filter(u => u.kind === 'cell' && u.address.col === 12);
   check('the flush writes 30 - 2 = 28, the note names the scandal', fs1.length === 1 && fs1[0].values[0][0] === 28 && /scandal -2/.test(fs1[0].reason), JSON.stringify(fs1));
   check('the pending row finalises at paper 5 + sighting 1 - 2 = 4', pending.intent.values[0][11] === 4, pending.intent.values[0][11]);
+  // engine.392 (G-EC58): the row moved by the scandal with no sighting gets trend and tier from the final score, no spread
+  const dcells = col => ctx.persist.updates.filter(u => u.kind === 'cell' && u.address.row === 2 && u.address.col === col).map(u => u.values[0][0]);
+  const e2 = acc.rows[2];
+  check('engine.392: an unsighted scandal move 30 -> 28 writes TrendTrajectory cooling and CityTier Regional -> Local, no MediaSpread, no FirstRefSource',
+    JSON.stringify(dcells(13)) === '["cooling"]' && JSON.stringify(dcells(16)) === '["Local"]' && !dcells(15).length && !dcells(14).length &&
+    e2.derived && e2.derived.final === 28 && e2.derived.spread === 1 && ctx.summary.culturalFameFlush.derivedUnsighted === 1,
+    JSON.stringify({ t: dcells(13), tier: dcells(16), sp: dcells(15), fr: dcells(14), d: e2.derived, f: ctx.summary.culturalFameFlush }));
   check('trend: +1 stable, +5 rising, -6 falling', sb.trendTrajectoryFor_(40, 41, 3, 1) === 'stable' && sb.trendTrajectoryFor_(40, 45, 3, 1) === 'rising' && sb.trendTrajectoryFor_(40, 34, 3, 1) === 'falling');
   check('spread: an engine sighting adds nothing, a named source adds 1', sb.mediaSpreadAfter_(3, 'SystemEngine') === 3 && sb.mediaSpreadAfter_(3, 'Carmen Delaine') === 4 && sb.mediaSpreadAfter_('', '') === 0);
   check('tier: 100 fame alone = 12 points = Regional (the dead 120/200 bands are gone); 10 spread + 50 count + viral = Iconic',
     sb.cityTierFor_(100, 0, 1, 'stable') === 'Regional' && sb.cityTierFor_(100, 50, 10, 'viral') === 'Iconic');
   check('the helper files write no sheet', !/setValue|getRange/.test(read('phase07-evening-media/updateMediaSpread.js') + read('phase07-evening-media/updateTrendTrajectory.js') + read('phase03-population/updateCityTier.js')));
+}
+
+// ── 5b. engine.392 (agy F1, F2): a big unsighted move reads its own MediaCount; the media log carries the flushed pair ──
+console.log('5b. engine.392 — unsighted moves through the flush and the media log');
+{
+  const CH = ['Timestamp', 'CUL-ID', 'Name', 'RoleType', 'FameCategory', 'CulturalDomain', 'Status', 'UniverseLinks',
+    'FirstSeenCycle', 'LastSeenCycle', 'MediaCount', 'FameScore', 'TrendTrajectory', 'FirstRefSource', 'MediaSpread', 'CityTier'];
+  const data = [CH,
+    ['t', 'CUL-3', 'Row Three', 'musician', 'musician', 'Arts', 'Active', 'POP-70003', 90, 104, 25, 16, 'viral', '', 12, 'Iconic'],     // r2: Marin Tao's shape
+    ['t', 'CUL-4', 'Row Four', 'artist', 'artist', 'Arts', 'Active', 'POP-70004', 90, 110, 3, 30, 'rising', '', 2, 'Regional']];     // r3: unmoved
+  const sb = box(['utilities/writeIntents.js', 'phase07-evening-media/updateMediaSpread.js', 'phase07-evening-media/updateTrendTrajectory.js',
+    'phase03-population/updateCityTier.js', 'phase07-evening-media/culturalLedger.js', 'phase10-persistence/recordMediaLedger.js'], null, { inWorldStamp_: () => 'Y3C16' });
+  const ctx = { config: { cycleCount: 120 }, summary: { mediaIntake: { names: ['Row Three', 'Row Four'], journalist: 'Desk' } },
+    ledger: { headers: ['POPID', 'First', 'Last'], rows: [['POP-70003', 'Row', 'Three'], ['POP-70004', 'Row', 'Four']] },
+    ss: { getSheetByName: n => n === 'Media_Ledger' ? {} : n === 'Cultural_Ledger' ? { getDataRange: () => ({ getValues: () => data.map(r => r.slice()) }) } : null } };
+  sb.initializePersistContext_(ctx);
+  sb.culturalFameAccum_(ctx);
+  sb.culturalFameAddScandal_(ctx, 'POP-70003', -2);
+  sb.flushCulturalFame_(ctx);
+  const cells = col => ctx.persist.updates.filter(u => u.kind === 'cell' && u.tab === 'Cultural_Ledger' && u.address.row === 2 && u.address.col === col).map(u => u.values[0][0]);
+  check('agy F1: an unsighted 16 -> 14 on MediaCount 25 / spread 12 reads its own count — established / Global (a dropped count would give cooling / Regional)',
+    JSON.stringify(cells(13)) === '["established"]' && JSON.stringify(cells(16)) === '["Global"]' && !cells(15).length,
+    JSON.stringify({ t: cells(13), tier: cells(16), sp: cells(15) }));
+  check('agy F1: the unmoved row gets no cell', !ctx.persist.updates.some(u => u.kind === 'cell' && u.tab === 'Cultural_Ledger' && u.address.row === 3));
+  sb.recordMediaLedger_(ctx);
+  const mrows = []; ctx.persist.updates.filter(u => u.tab === 'Media_Ledger').forEach(u => (u.values || []).forEach(v => mrows.push(v)));
+  const mr = n => mrows.find(r => r[3] === n);
+  check('agy F2: the media log carries the moved row\'s flushed 14 / established / 12 / Global and the unmoved row\'s sheet 30 / rising / 2 / Regional',
+    mr('Row Three') && mr('Row Three')[6] === 14 && mr('Row Three')[7] === 'established' && mr('Row Three')[8] === 12 && mr('Row Three')[9] === 'Global' &&
+    mr('Row Four') && mr('Row Four')[6] === 30 && mr('Row Four')[7] === 'rising' && mr('Row Four')[9] === 'Regional',
+    JSON.stringify(mrows.map(r => r.slice(3, 10))));
 }
 
 // ── 6. media ledger, config, wiring ───────────────────────────────────────

@@ -6,8 +6,9 @@
  * makeSportsRecord(SEAT, opts) -> the seat's build(cycle, { root }):
  *   opts.teams     RegExp on TeamsUsed — the clubs the seat covers (the A's; or the A's and the Oaks)
  *   opts.colleagues  true: the sports pieces other Tribune seats filed this Cycle ride on the record (who wrote what)
- * Every public row of those clubs for the current and the previous Cycle, newest first, whole as the sheet holds it
- * (the morning's copy, sportsFeedLive.js; a copy over 20 h old sits the seat out). The seat's own pieces already filed
+ * Every public row of those clubs for the previous, current and next Cycle, newest first: the line, Stats, Team record,
+ * Streak, Week, Moment (EventTrigger) and Mood (PlayerMood) as the sheet holds them (the morning's copy,
+ * sportsFeedLive.js — the builder's private question rows never reach it; a copy over 20 h old sits the seat out). The seat's own pieces already filed
  * this Cycle open the record, so a second piece is another story. No row is made the story; no score, claim or method.
  */
 const fs = require('fs');
@@ -24,7 +25,16 @@ function rowText(r) {
   if (r['Team Record']) bits.push('| Team record: ' + r['Team Record']);
   if (r.Streak) bits.push('| Streak: ' + r.Streak);
   if (r.WeekRecord) bits.push('| Week: ' + r.WeekRecord);
-  return bits.filter(Boolean).join(' ').replace(/\s+/g, ' ').trim();
+  return bits.concat(momentBits(r)).filter(Boolean).join(' ').replace(/\s+/g, ' ').trim();
+}
+
+// The builder's moment word and the player's mood, as typed (engine.394 Task 3); a blank cell prints nothing.
+// Shared with buildAnthonyRecord.js, which keeps its own line (no TeamsUsed).
+function momentBits(r) {
+  const out = [];
+  if (r.EventTrigger) out.push('| Moment: ' + r.EventTrigger);
+  if (r.PlayerMood) out.push('| Mood: ' + r.PlayerMood);
+  return out;
 }
 
 // Sports pieces filed this Cycle: [{ slug, file, head }] from the staged files.
@@ -92,4 +102,4 @@ function makeSportsRecord(SEAT, opts) {
 const SPORTS_NAMES = { 'anthony-raines': 'Anthony Raines', 'p-slayer': 'P Slayer', 'hal-richmond': 'Hal Richmond', 'elliot-marbury': 'Elliot Marbury',
   'tanya-cruz': 'Tanya Cruz', 'simon-leary': 'Simon Leary', 'selena-grant': 'Selena Grant', 'talia-finch': 'Talia Finch' };
 
-module.exports = { makeSportsRecord, filedThisCycle, rowText, SPORTS_NAMES };
+module.exports = { makeSportsRecord, filedThisCycle, rowText, momentBits, SPORTS_NAMES };

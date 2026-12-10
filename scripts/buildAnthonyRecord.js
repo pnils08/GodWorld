@@ -6,7 +6,7 @@
  *
  * Replaces buildAnthonySlice.js for his seat: that builder scored every feed row, made the top score his story, wrote
  * his claim and picked two of his methods. This one hands him every public A's row of the current and the previous
- * Cycle — newest first, each whole as the sheet holds it, no row made the story — from the morning's live copy of the
+ * Cycle — newest first, each whole as the sheet holds it (Moment and Mood included, engine.394), no row made the story — from the morning's live copy of the
  * feed (sportsFeedLive.js). The season so far and the players' cards are his tools (sheet_read, dossier_read, Gridiron).
  * Rebuilt every morning (seat.live): a row added mid-week is in front of him the next morning he wakes.
  * No A's row in the window sits him out.
@@ -38,7 +38,7 @@ function rowText(r) {
   if (r['Team Record']) bits.push('| Team record: ' + r['Team Record']);
   if (r.Streak) bits.push('| Streak: ' + r.Streak);
   if (r.WeekRecord) bits.push('| Week: ' + r.WeekRecord);
-  return bits.filter(Boolean).join(' ').replace(/\s+/g, ' ').trim();
+  return bits.concat(require('./sportsRecord').momentBits(r)).filter(Boolean).join(' ').replace(/\s+/g, ' ').trim();
 }
 
 function build(cycle, { root }) {

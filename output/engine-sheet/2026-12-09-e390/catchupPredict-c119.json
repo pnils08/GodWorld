@@ -1,0 +1,170 @@
+{
+ "cycle": 119,
+ "simYear": 2042,
+ "titledBlank": 73,
+ "careerLayoffRows": 0,
+ "skipped": [
+  "POP-00508",
+  "POP-00509",
+  "POP-00510",
+  "POP-01058"
+ ],
+ "noJobTitle": [
+  [
+   "POP-00972",
+   "Waterfront Resident"
+  ]
+ ],
+ "selected": 68,
+ "retire65": [
+  [
+   "POP-01117",
+   70,
+   "IT support technician",
+   "60000"
+  ],
+  [
+   "POP-01119",
+   71,
+   "Plumber",
+   "112000"
+  ],
+  [
+   "POP-01128",
+   74,
+   "EV mechanic",
+   "60000"
+  ],
+  [
+   "POP-01200",
+   69,
+   "Hair stylist",
+   "60000"
+  ],
+  [
+   "POP-01207",
+   69,
+   "Pharmacy tech",
+   "103500"
+  ],
+  [
+   "POP-01208",
+   67,
+   "Warehouse worker",
+   "52400"
+  ],
+  [
+   "POP-01222",
+   68,
+   "Urban garden worker",
+   "60000"
+  ],
+  [
+   "POP-01229",
+   70,
+   "Pharmacy tech",
+   "60000"
+  ],
+  [
+   "POP-01230",
+   76,
+   "Transit operator",
+   "60000"
+  ],
+  [
+   "POP-01231",
+   75,
+   "Warehouse worker",
+   "56000"
+  ],
+  [
+   "POP-01234",
+   71,
+   "Transit operator",
+   "60000"
+  ]
+ ],
+ "unemployed": 57,
+ "withSkillTags": 0,
+ "source": {
+  "other": 15,
+  "promotion-wave": 53
+ },
+ "otherRows": [
+  [
+   "POP-01085",
+   "Line cook",
+   "[Compressed: 6 entries | ? → ? | Dominant:Intake,Personal,Civic Perception | Archetype:Dri"
+  ],
+  [
+   "POP-01086",
+   "Server",
+   "[Compressed: 4 entries | ? → ? | Dominant:Daily,Arrival,Background | Archetype:Drifter | A"
+  ],
+  [
+   "POP-01087",
+   "Warehouse worker",
+   "[Compressed: 8 entries | ? → ? | Dominant:Sports,Arrival,Background | Archetype:Drifter | "
+  ],
+  [
+   "POP-01090",
+   "Taxi driver",
+   "[Compressed: 6 entries | ? → ? | Dominant:Civic Perception,Arrival,Personal | Archetype:Dr"
+  ],
+  [
+   "POP-01091",
+   "Bakery worker",
+   "[Compressed: 9 entries | ? → ? | Dominant:Daily,Compressed,Holiday | Archetype:Drifter | A"
+  ],
+  [
+   "POP-01100",
+   "Taxi driver",
+   "[Compressed: 6 entries | ? → ? | Dominant:PrevEvening,Arrival,Personal | Archetype:Drifter"
+  ],
+  [
+   "POP-01101",
+   "Taxi driver",
+   "[Compressed: 8 entries | ? → ? | Dominant:Neighborhood,Arrival,Reputation | Archetype:Drif"
+  ],
+  [
+   "POP-01103",
+   "Server",
+   "[Compressed: 5 entries | ? → ? | Dominant:Arrival,Sports,Daily | Archetype:Drifter | Mods:"
+  ],
+  [
+   "POP-01104",
+   "Fleet dispatcher",
+   "[Compressed: 10 entries | ? → ? | Dominant:Daily,Neighborhood,Civic Perception | Archetype"
+  ],
+  [
+   "POP-01105",
+   "QA tester",
+   "[Compressed: 2 entries | ? → ? | Dominant:Arrival,Lifestyle | Archetype:Drifter | AsOf:c11"
+  ],
+  [
+   "POP-01116",
+   "Security guard",
+   "[Compressed: 3 entries | ? → ? | Dominant:Arrival,Lifestyle,Neighborhood | Archetype:Drift"
+  ],
+  [
+   "POP-01117",
+   "IT support technician",
+   "[Compressed: 1 entries | ? → ? | Dominant:Untagged | Archetype:Drifter | AsOf:c115] / Y3C6 —"
+  ],
+  [
+   "POP-01118",
+   "After-school program aide",
+   "[Compressed: 11 entries | ? → ? | Dominant:Civic Perception,Daily,Lifestyle | Archetype:Dr"
+  ],
+  [
+   "POP-01119",
+   "Plumber",
+   "[Compressed: 6 entries | ? → ? | Dominant:Daily,Arrival,Sports | Archetype:Drifter | AsOf:"
+  ],
+  [
+   "POP-01121",
+   "Bartender",
+   "[Compressed: 7 entries | ? → ? | Dominant:Personal,Arrival,Daily | Archetype:Drifter | AsO"
+  ]
+ ]
+}

@@ -354,7 +354,9 @@ function deriveSportsWeekFromFeed_(entries, history, currentCycle) {
     // engine.372 (agy review F1): the event library's run terms read the week's LAST game row, WeekRecord typed or
     // not — a trailing game row with a blank WeekRecord (live C110 A's, C116 Oaks) is still the last game played.
     // Its own field: streak / streakRun above (the headline, hotCold, game night) are unchanged.
-    if (entries[i].weekGames > 0 || String(entries[i].eventType || '').toLowerCase().indexOf('game') >= 0) {
+    // engine.394 (agy F1): a question row typed game-result is the builder's word to one citizen, not a game played
+    var citizenOnlyRow = (typeof isCitizenOnlyFeedEntry_ === 'function') && isCitizenOnlyFeedEntry_(entries[i]);
+    if (!citizenOnlyRow && (entries[i].weekGames > 0 || String(entries[i].eventType || '').toLowerCase().indexOf('game') >= 0)) {
       lastGame[team] = parseSportsStreak_(entries[i].streak);
     }
     // engine.387: the phase of the games the feed marked — an unmarked game row neither plays nor sets it

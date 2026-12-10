@@ -85,6 +85,27 @@ console.log('3. a Cycle with only question rows: the night is quiet');
   check('S.eveningSports is (none)', n.sports === '(none)', n.sports);
   check('S.eveningSportsDetails is null', n.details === null);
   check('no question-row name on any slate', !n.shows.some(t => Q_WORDS.test(t)));
+  const CLUB_SHOW = /A's Sports Central|A's Dynasty|Jack London Ballpark|Oakland Baseball Tonight|A's Franchise|Inside the A's|Paulson Era|A's Prospect|Coliseum to Jack London|Oakland Basketball Tonight|Hardwood Stories|NBA Oakland|Court Culture|Expansion Draft|Building a Franchise/;
+  check('no club show from a question row\'s TeamsUsed (agy F3.2)', !n.shows.some(t => CLUB_SHOW.test(t)), JSON.stringify(n.shows.filter(t => CLUB_SHOW.test(t))));
+}
+
+console.log('3b. a question row last in the feed is never the night\'s details (agy F3.1)');
+{
+  const n = night([PUB, Q_FILLED]);
+  check('S.eveningSportsDetails is the public row', n.details === PUB, n.details && n.details.storyAngle);
+}
+
+console.log('3c. the week fold: a trailing question row typed game-result does not set lastGameRun (agy F1)');
+{
+  const wsb = { Logger: { log() {} }, console };
+  vm.createContext(wsb);
+  ['utilities/setupSportsFeedValidation.js', 'utilities/sportsWeekRecord.js', 'phase02-world-state/applySportsSeason.js']
+    .forEach(f => vm.runInContext(read(f), wsb, { filename: f }));
+  const G = Object.assign({}, PUB, { seasonType: 'early-season', weekGames: 1, weekRecord: 'A:W', streak: 'W4' });
+  const Q = Object.assign({}, Q_BLANK, { seasonType: 'early-season' });   // game-result, Streak L1
+  const wk = wsb.deriveSportsWeekFromFeed_([G, Q], {}, 120);
+  const r = wk.Oaks && wk.Oaks.lastGameRun;
+  check('Oaks lastGameRun is the real game row\'s W4', !!r && r.dir === 'W' && r.n === 4, JSON.stringify(r));
 }
 
 console.log('4. a bracketed name is one person on the slate');

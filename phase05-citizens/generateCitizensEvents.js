@@ -2430,8 +2430,8 @@ function generateCitizensEvents_(ctx) {
         ["source:prevEvening", "evening:streaming"], 1.0, false));
     }
 
-    // Evening sports
-    if (prev.eveningSports) {
+    // Evening sports (engine.394 agy F2: '(none)' is sportsStreaming.js's word for no sports night; it prints no line)
+    if (prev.eveningSports && prev.eveningSports !== "(none)") {
       pool.push(makeEntry("heard folks still talking about last night's " + prev.eveningSports,
         ["source:prevEvening", "evening:sports"], 1.1, false));
     }

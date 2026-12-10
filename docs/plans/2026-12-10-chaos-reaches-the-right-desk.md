@@ -70,6 +70,8 @@ A vehicle or scope the map does not name (sweeper, a future car) falls to the ne
 |---|---|---|---|
 | grok chaos cars and story seeds review | grok | [[../research/2026-12-10-grok-chaos-cars-story-seeds]] | read-only; all 8 findings checked at the line |
 | agy plan review | agy | `output/antigravity/2026-12-10-review-e395-plan.md` | HOLD — F1–F6 checked at the line and folded |
+| agy built-diff review | agy | `output/antigravity/2026-12-10-review-e395-diff.md` | HOLD — F1 wake pin, F2 safety reader, F3 rng, F4 carry, F5 tests; each checked at the line and folded `9e8a19b7b` |
+| agy re-review of the diff fold | agy | `output/antigravity/2026-12-10-rereview-e395-diff.md` | SHIP — review cap reached |
 | agy re-review of the fold | agy | `output/antigravity/2026-12-10-rereview-e395-plan.md` | SHIP-WITH-FIXES — R1 (Maria's route), R2 (moodNegative) checked and folded; review cap reached |
 
 ### Agreed
@@ -98,6 +100,7 @@ A vehicle or scope the map does not name (sweeper, a future car) falls to the ne
 
 ## Changelog
 
+- 2026-12-10 (research-build) — agy diff review HOLD folded (`9e8a19b7b`: wake pin by dial tag; the outcome rides the EventTag `|chaosOutcome:`, the safety desk reads it; empty pools draw no rng; scene hits only in the carry; end-to-end checks, suite 35/35); re-review SHIP. Tier-1 deck mark not built — every Tier-1 hit has its deck row. Bench next.
 - 2026-12-10 (research-build) — Built on e395 (11 files): Tasks 1–7; `source:chaos` whitelisted; Tier-1 deck row needs no mark (every high-severity citizen outcome now ripples); suite 26/26, its seed / carry / seat checks fail on main's files (12 of 26); 14 related suites unchanged. Line loader dry-run clean on bench and live. Corrections: the 2026-born sweeper ticket carried no fine; the civic error lands in the run's log, not an ops report.
 - 2026-12-10 (research-build) — Task 6 lines: builder "Approve all" (179: 19 life pools x 5, 21 scene pools x 4).
 - 2026-12-10 (research-build) — Builder: "ECL is a great place for variety , agy and grok are good at providing lines"; "street sweeper seems to give tickets" — Task 6 (chaos lines and scenes from the line library) and Task 7 (the parking ticket takes the under-16 gate; live: a 2026-born citizen ticketed) added.

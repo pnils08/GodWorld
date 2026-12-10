@@ -285,7 +285,8 @@ function buildEveningMedia_(ctx) {
   // ───────────────────────────────────────────────────────────────────────────
   // SPORTS PROGRAMMING (feed-aware, v3.0)
   // ───────────────────────────────────────────────────────────────────────────
-  var feedEntries = S.sportsFeedEntries || [];
+  // engine.394: a question row is private (engine.338) — no club flag, no name on the slate
+  var feedEntries = (typeof publicSportsFeedEntries_ === 'function' ? publicSportsFeedEntries_(S.sportsFeedEntries || []) : (S.sportsFeedEntries || []));
   var hasBaseball = false;
   var hasBasketball = false;
   var hasFootball = false;
@@ -301,7 +302,9 @@ function buildEveningMedia_(ctx) {
     // Collect names from feed for personalized programming
     var names = (feedEntries[si].namesUsed || '').trim();
     if (names && names !== '-') {
-      var parts = names.split(',');
+      // engine.394: split at a comma or semicolon outside brackets — the wake's rule (lib/wakePerception.js
+      // feedRowNames): "Elias Varek (Owner, Civis Systems)" is one person (G-EC43)
+      var parts = names.split(/[,;](?![^(]*\))/);
       for (var ni = 0; ni < parts.length; ni++) {
         var n = parts[ni].trim();
         if (n && n !== '-') feedNames.push(n);

@@ -2896,7 +2896,7 @@ function generateCitizensEvents_(ctx) {
   // ATTACHED signals do; ambient "city mood" above stays flat and anonymous).
   // These lines NAME the game night. No game this cycle → empty pool, silence.
   var gameNightPool = [];
-  var gnFeed = S.sportsFeedEntries || [];
+  var gnFeed = (typeof publicSportsFeedEntries_ === 'function' ? publicSportsFeedEntries_(S.sportsFeedEntries || []) : (S.sportsFeedEntries || []));   // engine.394: a question row never names game night
   // engine.204/205 §2.2: the gate is games PLAYED (S.sportsWeek[f].g > 0), not a row whose
   // EventType says game; the row that names a club's night is that club's first game row.
   // engine.387 (builder 2026-12-09: "Game line names it"): every club that played has its night, each from its

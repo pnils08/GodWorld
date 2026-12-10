@@ -76,7 +76,8 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | engine.370 | More places: owner pay summed over every business LIVE stage 103 @238 (G-EC42). Read C120 Sun 2026-12-13: Shaw about $1.04M, one line naming both stores | live-observing | engine-sheet | — · `output/production_log_run_cycle_c119_gaps.md` §C119 reads |
 | engine.380 | Work lines know the job: LIVE @247 stage 112 + live ECL rows (12-09). Read C120 Sun 2026-12-13: check.js rule on live = 0 violations, shift lines named, no GAME | live-observing | engine-sheet | [[../plans/2026-12-09-work-lines-know-the-job]] |
 | pipeline.111 | Organic: Clerk's and Culture director's first ask (or a test ask at the spend unlock). Reporters wake as themselves, 23 of 28 LIVE | live-observing | engine-sheet | [[../plans/2026-11-21-reporters-wake-as-themselves]] |
-| engine.391 | Who the night sees: LIVE @248 + 24 ECL lines; lead to Celeste. Read C120 Sun 2026-12-13 (smoke, first setback/pillar/pilot); scandals tallied to C123 | live-observing | research-build | [[../plans/2026-12-09-who-the-night-sees]] |
+| engine.391 | Who the night sees: LIVE @248 + 24 ECL lines; lead to Celeste. Read C120 Sun 2026-12-13 (smoke, first setback/pillar/pilot), then a four-Cycle scandal tally | live-observing | research-build | [[../plans/2026-12-09-who-the-night-sees]] |
+
 ## 3. Now — being worked, one per terminal (in-progress)
 
 | # | Item | State | Terminal | Pointer |

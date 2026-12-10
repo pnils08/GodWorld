@@ -88,7 +88,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | engine.390 | Unemployed is a status: U8 lines approved 12-10. Re-bench with them planted after 369 Task 3 ships Sun 2026-12-13; PROD; live write | blocked | engine-sheet | [[../plans/2026-12-09-unemployed-is-a-status]] |
 | engine.393 | Line library with weight: built on e393, agy-reviewed, A/B identical. Bench after engine.390's PROD (after Sun 2026-12-13), then PROD switch 0 | blocked | engine-sheet | [[../plans/2026-12-10-ecl-is-the-source-with-weight]] |
 | engine.386 | Business tax leaves the firm on tax day: LIVE @244; readers on main 12-09. Read C120 Sun 2026-12-13 (engine + readers Mon), owners' draws C121 | live-observing | research-build | [[../plans/2026-12-09-business-tax-leaves-the-firm]] |
-| engine.387 | The night tells the week: LIVE @245. Read C120 Sun 2026-12-13 (L1). Then Task 9 rows (dial tags on the builder's word), Task 10 readers | blocked | research-build | [[../plans/2026-12-09-the-night-tells-the-week]] |
+| engine.387 | The night tells the week: LIVE @245. Read C120 Sun 2026-12-13 (L1). Then Task 9 rows (dial tags ruled 12-09, dials.json), Task 10 readers | blocked | research-build | [[../plans/2026-12-09-the-night-tells-the-week]] |
 
 ## 3. Now — being worked, one per terminal (in-progress)
 

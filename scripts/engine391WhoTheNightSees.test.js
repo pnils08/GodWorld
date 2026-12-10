@@ -172,25 +172,25 @@ console.log('3. the world count and the board ranking');
 // ── 4. the scandal roll ────────────────────────────────────────────────────
 console.log('4. the scandal roll');
 const SCANDAL = { scandalBaseChance: 1, scandalWeightLapse: 1, scandalWeightSetback: 3, scandalWeightBadPress: 3,
-  scandalIntegrityLow: 3, scandalIntegrityHigh: 0.3, scandalOutaboutLow: 0.75, scandalOutaboutHigh: 1.5, scandalMaxPerCycle: 2,
+  scandalIntegrityLow: 3, scandalIntegrityHigh: 0.3, scandalOutaboutLow: 0.75, scandalOutaboutHigh: 1.5,
   scandalComposureBand: 'M', scandalFameHit: -2, scandalHookSeverity: 5,
   scandalExemptPops: 'POP-00001,POP-00003,POP-00018,POP-00019,POP-00021' };
 function scandalWorld(cfg, facts, rows, ecl, posBy) {
   const fame = [];
   const sb = box(['utilities/utilityFunctions.js', 'utilities/writeIntents.js', 'utilities/citizenDialMap.js',
     'phase05-citizens/runCivicRoleEngine.js', 'phase07-evening-media/citizenScandal.js'], null,
-    { inWorldStamp_: () => 'Y3C16', culturalFameAddScandal_: (c, p, d) => { fame.push(p + ':' + d); return p === 'POP-80001'; },
+    { inWorldStamp_: () => 'Y3C16', simYearOf_: () => 2042, culturalFameAddScandal_: (c, p, d) => { fame.push(p + ':' + d); return p === 'POP-80001'; },
       getCitizenDialBands_: (c, p) => posBy && posBy[p] ? { pos: posBy[p] } : null });
   let k = 0;
   const ctx = { rng: () => { k++; return 0.5; }, now: 'NOW', config: Object.assign({}, SCANDAL, cfg),
-    ledger: { headers: ['POPID', 'First', 'Last', 'Status', 'LifeHistory', 'DialState', 'Neighborhood'], rows },
+    ledger: { headers: ['POPID', 'First', 'Last', 'Status', 'LifeHistory', 'DialState', 'Neighborhood', 'BirthYear'], rows },
     summary: { cycleId: 120, scandalFacts: facts || {}, contentLedger: { lines: ecl || {} } } };
   sb.initializePersistContext_(ctx);
   const out = sb.rollCitizenScandals_(ctx);
   return { out, ctx, S: ctx.summary, fame, draws: k, sb };
 }
 {
-  const R = (pop, status, life) => [pop, 'First' + pop.slice(-2), 'Last', status, life || '', '{}', 'Temescal'];
+  const R = (pop, status, life, by) => [pop, 'First' + pop.slice(-2), 'Last', status, life || '', '{}', 'Temescal', by || 1990];
   const off = scandalWorld({ scandalBaseChance: 0 }, { 'POP-80001': [{ kind: 'setback', text: 'x' }] }, [R('POP-80001', 'Active')]);
   check('base 0: no roll, no rng draw, nothing written', off.out.length === 0 && off.draws === 0 && off.ctx.persist.updates.length === 0);
 
@@ -201,26 +201,28 @@ function scandalWorld(cfg, facts, rows, ecl, posBy) {
     R('POP-80004', 'Deceased', ''),                                                                               // not living
     R('POP-80001', 'Active', 'Y3C16 — [Personal-Integrity-Down-S|source:x] kept quiet when the wrong person was blamed'),
     R('POP-80005', 'Active', ''),
-    R('POP-80006', 'Active', 'Y3C16 — [Daily-Integrity-Down-M] said the meeting ran late')];
+    R('POP-80006', 'Active', 'Y3C16 — [Daily-Integrity-Down-M] said the meeting ran late'),
+    R('POP-80007', 'Active', 'Y3C16 — [Personal-Integrity-Down-S] kept the change', 2025),                     // 17: a minor
+    R('POP-80008', 'Retired', 'Y3C16 — [Personal-Integrity-Down-S] kept the change', 1960)];                    // retired: eligible
   const facts = { 'POP-00001': [{ kind: 'setback', text: 'ticket' }], 'POP-80004': [{ kind: 'badpress', text: 'piece' }],
     'POP-80005': [{ kind: 'lapse', text: 'slip' }, { kind: 'badpress', text: 'the Tribune named them' }] };
   const w = scandalWorld({}, facts, rows, { 'scandal.badpress.down': [{ text: 'kept the paper face-down and still knew which paragraph it was', weight: 1 }] });
   const pops = w.out.map(x => x.pop + ':' + x.fact).join();
-  check('eligible: this Cycle\'s lapse line, recorded facts; not last Cycle, not a mail victim, not a pillar, not deceased; cap 2 in ledger order',
-    pops === 'POP-80001:lapse,POP-80005:badpress', pops);
+  check('eligible: this Cycle\'s lapse line, recorded facts; not last Cycle, not a mail victim, not a pillar, not deceased, not a minor (builder: "Adults only (18+)"); a retiree is; no weekly cap ("Drop the cap")',
+    pops === 'POP-80001:lapse,POP-80005:badpress,POP-80006:lapse,POP-80008:lapse', pops);
   const lines = w.ctx.ledger.rows.map(r => r[4]);
   check('the line: the cell gains "[Scandal-Composure-Down-M]" with the fallback lapse line',
     /Y3C16 — \[Scandal-Composure-Down-M\] found out one person already knew, and had not heard it from them$/.test(lines[4]), lines[4]);
   check('the heavier fact carries the roll (bad press over a lapse), its line from the scandal.badpress.down pool',
     /\[Scandal-Composure-Down-M\] kept the paper face-down and still knew which paragraph it was$/.test(lines[5]), lines[5]);
-  check('nobody else gets a line', [0, 1, 2, 3, 6].every(i => !/Scandal/.test(lines[i])));
+  check('nobody else gets a line', [0, 1, 2, 3, 7].every(i => !/Scandal/.test(lines[i])));
   const appends = w.ctx.persist.updates.filter(u => u.kind === 'append' && u.tab === 'LifeHistory_Log');
-  check('two LifeHistory_Log rows, tag and text as the cell', appends.length === 2 && appends[0].values[0][3] === 'Scandal-Composure-Down-M' && appends[1].values[0][1] === 'POP-80005',
+  check('one LifeHistory_Log row per hit, tag and text as the cell', appends.length === 4 && appends[0].values[0][3] === 'Scandal-Composure-Down-M' && appends[1].values[0][1] === 'POP-80005',
     JSON.stringify(appends.map(a => a.values[0])));
   const hooks = w.S.storyHooks || [];
-  check('two CITIZEN_SCANDAL leads carrying the sentence and the fact (grok §4)', hooks.length === 2 && hooks.every(h => h.hookType === 'CITIZEN_SCANDAL' && h.line && h.fact) &&
+  check('one CITIZEN_SCANDAL lead per hit, carrying the sentence and the fact (grok §4)', hooks.length === 4 && hooks.every(h => h.hookType === 'CITIZEN_SCANDAL' && h.line && h.fact) &&
     hooks[1].fact === 'the Tribune named them', JSON.stringify(hooks));
-  check('the fame term goes to each hit, -2', w.fame.join() === 'POP-80001:-2,POP-80005:-2', w.fame.join());
+  check('the fame term goes to each hit, -2', w.fame.join() === 'POP-80001:-2,POP-80005:-2,POP-80006:-2,POP-80008:-2', w.fame.join());
   check('composure fold: the tag reads composure -2 in the dial map', JSON.stringify(w.sb.nudgesForEvent_('Scandal-Composure-Down-M', 1, '')) === '{"composure":-2}',
     JSON.stringify(w.sb.nudgesForEvent_('Scandal-Composure-Down-M', 1, '')));
   check('dial multiplier: -2 → x3, 0 → x1, +2 → x0.3, -1 → x2', w.sb.scandalDialMult_(-2, 3, 0.3) === 3 && w.sb.scandalDialMult_(0, 3, 0.3) === 1 &&
@@ -290,7 +292,7 @@ console.log('6. media ledger, config seeds, wiring');
   const CON = new Function(read('phase01-config/engine94SheetContract.js') + '\nreturn { ENGINE391_CONFIG_SEEDS, inspectEngine94Config_ };')();
   const plan = CON.inspectEngine94Config_([['Key', 'Value', 'Description']], CON.ENGINE391_CONFIG_SEEDS);
   const seeded = {}; plan.additions.forEach(a => { seeded[a[0]] = a[1]; });
-  check('27 keys seed on an empty World_Config, at the approved defaults', plan.additions.length === 27 && seeded.scandalBaseChance === 0.01 &&
+  check('26 keys seed on an empty World_Config, at the approved defaults (no weekly cap)', plan.additions.length === 26 && !('scandalMaxPerCycle' in seeded) && seeded.scandalBaseChance === 0.01 &&
     seeded.famousFameTilt === 1 && seeded.famousCountMode === 'world' && seeded.scandalExemptPops === 'POP-00001,POP-00003,POP-00018,POP-00019,POP-00021', plan.additions.length);
   let mm = ''; try { CON.inspectEngine94Config_([['Key', 'Value', 'Description'], ['famousCountMin', 4, ''], ['famousCountMax', 2, '']], CON.ENGINE391_CONFIG_SEEDS); } catch (e) { mm = e.message; }
   check('agy diff F4: famousCountMin above famousCountMax stops the fire by name', /famousCountMin exceeds famousCountMax/.test(mm), mm);

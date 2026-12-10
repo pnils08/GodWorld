@@ -4,7 +4,8 @@
  * Builder 2026-12-09: "I think scandal can hit anyone but it should be weighted by dials not just random" ·
  * "We can keep the pillars out" · facts: "A lapse in their own week" + "Bad press" + "Fine, court or casino loss" ·
  * effect: "Also a set dial hit" · rate: "Let make it 2-3 a month" · lines: grok's 24, "Approve all 24 + load" ·
- * a serious charge that already raised CITIZEN_TRANSGRESSION keeps its own lead: "Both leads".
+ * a serious charge that already raised CITIZEN_TRANSGRESSION keeps its own lead: "Both leads" · no weekly limit: "Drop the
+ * cap" · "Adults only (18+)".
  *
  * Phase7-Scandal, after Phase7-Famous and before Phase7-FameFlush, at both entry points. Reads the facts Phase 4/5
  * recorded on S.scandalFacts (noteScandalFact_ at each writer) and this Cycle's graded `*-Integrity-Down-*` lines in
@@ -70,7 +71,6 @@ function rollCitizenScandals_(ctx) {
   for (var k in SCANDAL_FACT_KEYS_) if (SCANDAL_FACT_KEYS_.hasOwnProperty(k)) weights[k] = engine391Num_(ctx, SCANDAL_FACT_KEYS_[k], 0, 20);
   var intLow = engine391Num_(ctx, 'scandalIntegrityLow', 1, 10), intHigh = engine391Num_(ctx, 'scandalIntegrityHigh', 0, 1);
   var outLow = engine391Num_(ctx, 'scandalOutaboutLow', 0, 1), outHigh = engine391Num_(ctx, 'scandalOutaboutHigh', 1, 10);
-  var maxHits = engine391Num_(ctx, 'scandalMaxPerCycle', 0, 10);
   var band = engine391Str_(ctx, 'scandalComposureBand', /^[SML]$/);
   var fameHit = engine391Num_(ctx, 'scandalFameHit', -10, 0);
   var severity = engine391Num_(ctx, 'scandalHookSeverity', 1, 10);
@@ -82,25 +82,28 @@ function rollCitizenScandals_(ctx) {
   if (!L || !L.headers || !L.rows) throw new Error('engine.391 scandal: ctx.ledger not loaded');
   var h = L.headers;
   var iPop = h.indexOf('POPID'), iSt = h.indexOf('Status'), iLife = h.indexOf('LifeHistory'), iDs = h.indexOf('DialState'),
-      iF = h.indexOf('First'), iLa = h.indexOf('Last'), iNh = h.indexOf('Neighborhood');
+      iF = h.indexOf('First'), iLa = h.indexOf('Last'), iNh = h.indexOf('Neighborhood'), iBirth = h.indexOf('BirthYear');
   if (iPop < 0 || iSt < 0 || iLife < 0) throw new Error('engine.391 scandal: ledger lacks POPID / Status / LifeHistory');
 
   var stamp = inWorldStamp_(ctx);
   var thisCycle = pressureAbsCycle_(stamp + ' —');
   if (thisCycle === null) throw new Error('engine.391 scandal: in-world stamp "' + stamp + '" does not read as a Cycle');
   var cycle = S.cycleId || (ctx.config && ctx.config.cycleCount) || 0;
+  var year = (iBirth >= 0 && typeof simYearOf_ === 'function') ? simYearOf_(ctx, cycle) : null;
   var facts = S.scandalFacts || {};
   var rng = safeRand_(ctx);
   var draws = {};
   var eligible = 0, rolled = 0;
 
   for (var r = 0; r < L.rows.length; r++) {
-    if (S.citizenScandals.length >= maxHits) break;
     var row = L.rows[r];
     var pop = String(row[iPop] || '').trim().toUpperCase();
     if (!pop || exempt[pop]) continue;
     // "anyone": a living citizen in the city — Active or Retired (the night's sighting buckets admit the same pair)
     if (!/^(active|retired)$/i.test(String(row[iSt] || '').trim())) continue;
+    // builder 2026-12-09, "Adults only (18+)": the fines' own test (a BirthYear on the row and under 18 → skipped)
+    var by = iBirth >= 0 ? Number(row[iBirth]) || 0 : 0;
+    if (year && by > 0 && (year - by) < 18) continue;
     var mine = (facts[pop] || []).concat(scandalLapseLines_(row[iLife], thisCycle));
     if (!mine.length) continue;
     eligible++;

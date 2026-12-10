@@ -621,7 +621,6 @@ var ENGINE391_CONFIG_SEEDS = [
   ['scandalIntegrityHigh', 0.3, 'engine.391 chance multiplier at integrity +2', 0, 1, false],
   ['scandalOutaboutLow', 0.75, 'engine.391 chance multiplier at outabout -2', 0, 1, false],
   ['scandalOutaboutHigh', 1.5, 'engine.391 chance multiplier at outabout +2', 1, 10, false],
-  ['scandalMaxPerCycle', 2, 'engine.391 most scandals in one Cycle', 0, 10, true],
   ['scandalComposureBand', 'M', 'engine.391 the scandal line\'s composure band: S -1, M -2, L -4', 'string', /^[SML]$/],
   ['scandalFameHit', -2, 'engine.391 FameScore change on the citizen\'s fame row (none: nothing minted)', -10, 0, false],
   ['scandalHookSeverity', 5, 'engine.391 CITIZEN_SCANDAL story hook severity', 1, 10, true],

@@ -55,6 +55,7 @@ var CONTENT_LEDGER_SOURCE_WHITELIST = {
   'source:curiosity': 1, 'source:communityLife': 1,
   'source:civicRole': 1,   // engine.286 Task 6: civicRole.* pools, drawn only by runCivicRoleEngine_
   'source:casino': 1,      // engine.373: casino.* pools, drawn only by the casino (casinoLedgerEngine casinoEclText_)
+  'source:chaos': 1,       // engine.395 Task 6: chaos.* / chaosScene.* pools, drawn only by the chaos cars (chaosCarsEngine chaosEclPick_)
   'source:lifeEvent': 1,   // engine.286 Task 2: lifeEvent.* pools, drawn only by the promotion die (runCareerEngine) and the home die (generationalWealthEngine)
   // Live engine sources whose Daily fold is BY DESIGN (primaryFromTags
   // fall-through is the deliberate ambient route for these — see the S280

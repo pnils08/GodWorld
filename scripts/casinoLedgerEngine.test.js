@@ -647,5 +647,27 @@ check('issued slip settles at posted odds, not new market odds', settledPricing.
   check('125 K off settles on PointsDelta as before', slipRes(118, 3.2, 0) === E.CASINO_ST.LOSS);
 })();
 
+// engine.391 (builder 2026-12-09, "Fine, court or casino loss"): a settled loss that took most of what the bettor had
+// ([Setback]) records a setback fact; a win records none. noteScandalFact_ is the real one, as an Apps Script global.
+(function () {
+  global.noteScandalFact_ = new Function(require('fs').readFileSync(require('path').resolve(__dirname, '../phase07-evening-media/citizenScandal.js'), 'utf8') + '\nreturn noteScandalFact_;')();
+  const run = (side) => {
+    const vals = casinoValues.map(r => r.slice());
+    vals[1][headers.indexOf('Side')] = side;
+    const row = slRow.slice(); row[4] = 50;   // a $40 stake on $50 is most of what there was (bar 5%)
+    const ctx = Object.assign({}, ctxLive, { ledger: { headers: slHeaders, rows: [row], dirty: false }, persist: { updates: [] },
+      ss: { getSheetByName: n => n === 'Casino_Ledger' ? sheet(vals) : ctxLive.ss.getSheetByName(n) },
+      summary: { undockedFeedEntries: undocked, undockedPilots: {}, sportsFeedEntries: [], storyHooks: [] } });
+    runCasino_(ctx, 105);
+    return { facts: ctx.summary.scandalFacts || {}, life: String(ctx.ledger.rows[0][6]) };
+  };
+  const lost = run('neg'), won = run('pos');
+  check('engine.391: a Setback loss records one setback fact in the slip\'s words', /\[Setback\]/.test(lost.life) &&
+    lost.facts['POP-TEST-1'] && lost.facts['POP-TEST-1'].length === 1 && lost.facts['POP-TEST-1'][0].kind === 'setback' &&
+    !/\[Setback\]/.test(lost.facts['POP-TEST-1'][0].text), JSON.stringify(lost));
+  check('engine.391: a win records no fact', Object.keys(won.facts).length === 0, JSON.stringify(won.facts));
+  delete global.noteScandalFact_;
+})();
+
 if (failed) { console.error(failed + ' failed'); process.exit(1); }
 console.log('casinoLedgerEngine: ok');

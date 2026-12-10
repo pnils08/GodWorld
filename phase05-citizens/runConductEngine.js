@@ -293,6 +293,13 @@ function runConductEngine_(ctx) {
     row[iLife] = existing ? existing + "\n" + line : line;
     row[iLastUpd] = ctx.now;
 
+    // engine.391 (builder 2026-12-09): a charge is a fact a scandal can carry ("Fine, court or casino loss"); an
+    // ordinary slip that lowers integrity is "A lapse in their own week" (agy F3: BoundaryCompromised, integrity −1).
+    if (typeof noteScandalFact_ === 'function') {
+      if (eventTag.indexOf("Transgression-") === 0) noteScandalFact_(ctx.summary, row[iPopID], 'setback', pick);
+      else if (eventTag === "BoundaryCompromised") noteScandalFact_(ctx.summary, row[iPopID], 'lapse', pick);
+    }
+
     queueAppendIntent_(
       ctx,
       'LifeHistory_Log',

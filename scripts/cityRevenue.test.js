@@ -42,7 +42,8 @@ const SRC = ['../phase01-config/advanceSimulationCalendar.js', '../phase02-world
   '../phase05-citizens/civicInitiativeEngine.js', '../phase02-world-state/loadNeighborhoodState.js',
   '../phase05-citizens/generationalWealthEngine.js', '../phase05-citizens/judicialLifecycle.js',
   '../phase04-events/chaosCarsEngine.js', '../phase01-config/engine94SheetContract.js',
-  '../phase05-citizens/applyBusinessDynamics.js'].map(read).join('\n');   // engine.386: the real business step against the real treasury
+  '../phase05-citizens/applyBusinessDynamics.js',
+  '../phase07-evening-media/citizenScandal.js'].map(read).join('\n');   // engine.391: the court fine records a scandal fact   // engine.386: the real business step against the real treasury
 const E = new Function(SRC + '\nreturn { cityFine_, cityChargeNetWorth_, cityRevenueConfig_, postTreasuryRevenue_, cityHoodMultipliers_, ' +
   'readTreasuryLedger_, ENGINE271_KEYS, ENGINE271_CONFIG_SEEDS, ensureEngine271Config_, judicialSettleFine_, cityCourtRevenue_, ' +
   'chaosTicketFine_, CHAOS_TICKET_OUTCOMES, collectPropertyTax_, homeCarries_, homeAnnualTax_, HOME_PRICE_TO_RENT, HOME_CARRY_MAX, ' +
@@ -211,6 +212,15 @@ console.log('\n7. the named fine — where the case closes:');
   let r = row('P', { income: 60000, nw: 50000 });
   let f = run(r, kase());
   assert('7.1 a diverted serious case pays 10% of salary out of savings', f && f.fine === 6000 && nwOf(r) === 44000 && /\[Money\] fined \$6000 by the court — paid out of savings \[Fine J118\]/.test(lifeOf(r)), lifeOf(r));
+  {
+    const rf = row('P', { income: 60000, nw: 50000 }), cf = makeCtx([rf]);
+    E.judicialSettleFine_(cf, rf, kase(), 120, cols, CFG, 'detained');
+    const fx = (cf.summary.scandalFacts || {}).P || [];
+    assert('7.1b engine.391: a court fine records one setback fact in the fine\'s words', fx.length === 1 && fx[0].kind === 'setback' && /fined \$6000 by the court/.test(fx[0].text), JSON.stringify(fx));
+    const rn = row('P', { income: 60000, nw: 50000 }), cn = makeCtx([rn]);
+    E.judicialSettleFine_(cn, rn, kase({ Outcome: 'released' }), 120, cols, CFG, 'detained');
+    assert('7.1c engine.391: no fine, no fact', !(cn.summary.scandalFacts && cn.summary.scandalFacts.P));
+  }
   r = row('P', { income: 60000, nw: 50000 });
   f = run(r, kase({ Outcome: 'held-served', ChargeGravity: 'grave' }));
   assert('7.2 a held case pays when it is served; grave is 25%', f && f.fine === 15000 && nwOf(r) === 35000);

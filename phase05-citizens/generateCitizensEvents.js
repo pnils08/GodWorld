@@ -4427,6 +4427,7 @@ function generateCitizensEvents_(ctx) {
         if (clk.indexOf('civicRole.') === 0) continue; // engine.286 T6-5: owned by runCivicRoleEngine_
         if (clk.indexOf('lifeEvent.') === 0) continue; // engine.286 Task 2: owned by the promotion and home dice
         if (clk.indexOf('casino.') === 0) continue; // engine.373: owned by the casino (its own tokens, its own pick)
+        if (clk.indexOf('scandal.') === 0) continue; // engine.391: owned by the scandal roll (citizenScandal.js)
         var clLines = contentLedger.lines[clk];
         for (var cli = 0; cli < clLines.length; cli++) {
           var clEntry = clLines[cli];

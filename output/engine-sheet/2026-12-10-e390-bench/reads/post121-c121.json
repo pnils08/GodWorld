@@ -1,0 +1,127 @@
+{
+ "label": "post121",
+ "cycle": 121,
+ "engineErrors": {
+  "before": 10,
+  "after": 10,
+  "newRows": []
+ },
+ "runLog": {
+  "rowsThisCycle": 2,
+  "lines": [
+   "engine.369 config ready: seeded 0 row(s)",
+   "engine.390 config ready: seeded 0 row(s)",
+   "engine.369 Task 3 catch-up C121: {\\\"retired\\\":41,\\\"lines\\\":24,\\\"employers\\\":36,\\\"titles\\\":28,\\\"pensions\\\":33,\\\"kept\\\":3,\\\"archiveRead\\\":true}"
+  ]
+ },
+ "runLogHead": [
+  "Cycle",
+  "StartedAt",
+  "State",
+  "Lifecycle",
+  "Part",
+  "Parts",
+  "RecordJSON"
+ ],
+ "layoffs": [],
+ "newRows": [
+  {
+   "pop": "POP-01261",
+   "age": 0,
+   "role": "student",
+   "emp": "",
+   "status": "Active",
+   "income": 0,
+   "lastPay": "",
+   "since": "",
+   "tags": "",
+   "clock": "ENGINE"
+  },
+  {
+   "pop": "POP-01262",
+   "age": 27,
+   "role": "Painter",
+   "emp": "SELF_EMPLOYED",
+   "status": "Active",
+   "income": 57500,
+   "lastPay": "",
+   "since": "",
+   "tags": "Trades",
+   "clock": "ENGINE"
+  },
+  {
+   "pop": "POP-01263",
+   "age": 23,
+   "role": "Barista",
+   "emp": "BIZ-00176",
+   "status": "Active",
+   "income": 40700,
+   "lastPay": "",
+   "since": "",
+   "tags": "Food & Culture",
+   "clock": "ENGINE"
+  },
+  {
+   "pop": "POP-01264",
+   "age": 34,
+   "role": "Server",
+   "emp": "BIZ-00172",
+   "status": "Active",
+   "income": 51000,
+   "lastPay": "",
+   "since": "",
+   "tags": "Food & Culture",
+   "clock": "ENGINE"
+  },
+  {
+   "pop": "POP-01265",
+   "age": 64,
+   "role": "Plumber",
+   "emp": "BIZ-00060",
+   "status": "Active",
+   "income": 113400,
+   "lastPay": "",
+   "since": "",
+   "tags": "Trades",
+   "clock": "ENGINE"
+  }
+ ],
+ "newAdultsNoEmployer": [],
+ "settledToAdult": [],
+ "statusTransitions": {},
+ "hires": [],
+ "stillUnemployed": [],
+ "countsNow": {
+  "Unemployed": 0,
+  "Retired": 40,
+  "sinceMarked": 0,
+  "lastPayMarked": 0
+ },
+ "workLines": {
+  "unemployedAtFire": 0,
+  "unemployedStartedThisFire": 0,
+  "scanned": 0,
+  "hits": [],
+  "bond": []
+ },
+ "unemployedLogTags": {},
+ "logTags": {
+  "Unemployed": 0,
+  "Retired": 24,
+  "Benefit-Ended": 0,
+  "Career-Layoff": 0,
+  "Retirement": 0
+ },
+ "decks": {
+  "seedRows": 60,
+  "hookRows": 49,
+  "seed": {
+   "stillLooking": 0,
+   "retiredFrom": 0
+  },
+  "hook": {
+   "stillLooking": 0,
+   "retiredFrom": 0
+  }
+ }
+}

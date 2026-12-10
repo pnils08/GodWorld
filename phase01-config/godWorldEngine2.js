@@ -608,6 +608,7 @@ function runWorldCycleLocked_(ss, fire) {
     ensureEngine369Config_(ss);  // engine.369 pension shares (0.40; 0.60 media / civic), same self-arm contract
     ensurePipeline125Config_(ss); // pipeline.125 UNDOCKED cast size, game-points Cycle K (0 = off), pilot lines from the night (0 = off), same self-arm contract
     ensureEngine387Config_(ss);  // engine.387 same-house slots for the night's spots and dinners, UNDOCKED on the TV slate, same self-arm contract
+    ensureEngine391Config_(ss);  // engine.391 the night draw's fame tilt, pilots, world count; the scandal roll's rate, weights, dials, band, exempt pillars
   } catch (e) {
     Logger.log('FATAL: Cannot prepare spreadsheet: ' + e.message);
     throw e; // Cannot continue without spreadsheet
@@ -841,6 +842,9 @@ function runWorldCycleLocked_(ss, fire) {
   safePhaseCall_(ctx, 'Phase7-Sports', function() { buildEveningSportsAndStreaming_(ctx); });
   safePhaseCall_(ctx, 'Phase7-Food', function() { buildEveningFood_(ctx); });
   safePhaseCall_(ctx, 'Phase7-Famous', function() { buildEveningFamous_(ctx); });
+  // engine.391 D3: a dial-weighted scandal on a citizen with a fact on the record this Cycle (pillars out). Before
+  // the flush so its fame hit lands in this Cycle's one FameScore write; its own phase so a throw keeps the night.
+  safePhaseCall_(ctx, 'Phase7-Scandal', function() { rollCitizenScandals_(ctx); });
   // engine.312 R2.1(d): its own phase, so a Famous-phase throw still persists the Phase-5
   // paper credit beside its Processed marks — one FameScore intent per touched Cultural_Ledger row.
   safePhaseCall_(ctx, 'Phase7-FameFlush', function() { flushCulturalFame_(ctx); });
@@ -2567,6 +2571,9 @@ function runCyclePhases_(ctx) {
   safePhaseCall_(ctx, 'Phase7-Sports', function() { buildEveningSportsAndStreaming_(ctx); });
   safePhaseCall_(ctx, 'Phase7-Food', function() { buildEveningFood_(ctx); });
   safePhaseCall_(ctx, 'Phase7-Famous', function() { buildEveningFamous_(ctx); });
+  // engine.391 D3: a dial-weighted scandal on a citizen with a fact on the record this Cycle (pillars out). Before
+  // the flush so its fame hit lands in this Cycle's one FameScore write; its own phase so a throw keeps the night.
+  safePhaseCall_(ctx, 'Phase7-Scandal', function() { rollCitizenScandals_(ctx); });
   // engine.312 R2.1(d): its own phase, so a Famous-phase throw still persists the Phase-5
   // paper credit beside its Processed marks — one FameScore intent per touched Cultural_Ledger row.
   safePhaseCall_(ctx, 'Phase7-FameFlush', function() { flushCulturalFame_(ctx); });

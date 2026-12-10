@@ -99,6 +99,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | engine.386 | Business tax leaves the firm on tax day: LIVE @244; readers on main 12-09. Read C120 Sun 2026-12-13 (engine + readers Mon), owners' draws C121 | in-progress | research-build | [[../plans/2026-12-09-business-tax-leaves-the-firm]] |
 | engine.387 | The night tells the week: LIVE @245. Read C120 Sun 2026-12-13 (L1). Then Task 9 rows (dial tags on the builder's word), Task 10 readers | in-progress | research-build | [[../plans/2026-12-09-the-night-tells-the-week]] |
 | engine.394 | The sports week reads true (builder 12-10): Task 1 question rows off the night, bench + PROD before C120 if the sandbox frees; then Tasks 2-5 | in-progress | research-build | [[../plans/2026-12-10-the-sports-week-reads-true]] |
+| engine.395 | Chaos reaches the right desk (builder 12-10): plan filed, agy plan review next; bench after engine.394 Task 1 | in-progress | research-build | [[../plans/2026-12-10-chaos-reaches-the-right-desk]] |
 
 ## 4. Queue — ruled, not started (ready)
 

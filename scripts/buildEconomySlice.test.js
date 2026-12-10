@@ -77,6 +77,18 @@ ok('never the paper\'s staff, never a worker at a steady business', !pops.includ
 ok('no code-picked hood, no hook', s.hood === null && s.prewrite.hooks.length === 0);
 ok('an empty record sits him out', econ.sitsOutWhenEmpty === true);
 // agy 2026-11-23 #3: an empty ledger adds no sector line, so the record is empty and he sits out.
+// engine.386 — tax day: a business's revenue move names the business tax, keyed on the BUSINESS-TAX treasury row
+{
+  const moved = (sl) => sl.facts.map(f => f.text).filter(t => /since C\d+: .*revenue [+-]/.test(t));
+  const before = moved(s);
+  ok('no BUSINESS-TAX row this Cycle: revenue moves carry no tax words', before.length > 0 && !before.some(t => /business tax/.test(t)));
+  fs.appendFileSync(path.join(beats, 'City_Treasury.jsonl'), JSON.stringify({ Cycle: String(CYCLE), Entry: 'REVENUE', Amount: '95987296', Counterparty: 'BUSINESS-TAX', BalanceAfter: '232741127', Note: '285 firms paid 1% of revenue, taken from their Annual_Revenue' }) + '\n');
+  const taxed = econ.buildEconomySlice(CYCLE, { root, profiles });
+  const after = moved(taxed);
+  ok('the BUSINESS-TAX row is on the tab: every revenue move says it is after the business tax', after.length === before.length &&
+    after.every(t => /revenue [+-][^,]*\(after the business tax the city took out of revenue on tax day this cycle\)/.test(t)));
+  ok('and the row itself is on his record with its note', taxed.facts.some(f => /City treasury C\d+: revenue .*285 firms paid 1% of revenue/.test(f.text)));
+}
 for (const f of ['Business_Ledger', 'Employment_Roster', 'Casino_Ledger', 'Neighborhood_Map', 'City_Treasury', 'LifeHistory_Log']) fs.writeFileSync(path.join(beats, f + '.jsonl'), '');
 fs.unlinkSync(path.join(root, 'output', 'world_summary_c' + CYCLE + '.md'));
 ok('an empty dump builds an empty record', econ.buildEconomySlice(CYCLE, { root, profiles }).empty === true);

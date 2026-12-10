@@ -144,6 +144,16 @@ console.log('=== auto packs (pipeline.110) ===');
     { BIZ_ID: 'BIZ-2', Name: 'Someone Else Co', Sector: 'Food', Neighborhood: 'Temescal', Employee_Count: '3', Annual_Revenue: '1', Growth_Rate: '1', Key_Personnel: '' }] });
   var cb = wake.NODE_BUILDERS['own-company']({ popid: 'POP-99916' }, 107, co);
   ok(cb && /Test Systems/.test(cb) && /\$60\.3M/.test(cb) && !/Someone Else/.test(cb), 'own-company: only the rows that name him, in money he would say', cb);
+  // engine.386 — tax day: the owner is told the business tax came out of revenue, keyed on the BUSINESS-TAX treasury row
+  fs.mkdirSync(path.join(co, 'prev'));
+  fs.writeFileSync(path.join(co, 'prev', 'Business_Ledger.jsonl'), JSON.stringify({ BIZ_ID: 'BIZ-1', Employee_Count: '41', Annual_Revenue: '60900000' }) + '\n');
+  var plain = wake.NODE_BUILDERS['own-company']({ popid: 'POP-99916' }, 107, co);
+  ok(/revenue was \$60\.9M last cycle/.test(plain) && !/business tax/.test(plain), 'own-company: no treasury dump, or no BUSINESS-TAX row — the revenue line reads as before', plain);
+  fs.writeFileSync(path.join(co, 'City_Treasury.jsonl'), [{ Cycle: '106', Entry: 'REVENUE', Amount: '5', Counterparty: 'BUSINESS-TAX' }, { Cycle: '107', Entry: 'REVENUE', Amount: '9', Counterparty: 'COURT' }].map(JSON.stringify).join('\n') + '\n');
+  ok(!/business tax/.test(wake.NODE_BUILDERS['own-company']({ popid: 'POP-99916' }, 107, co)), 'own-company: another Cycle\'s BUSINESS-TAX row does not count');
+  fs.appendFileSync(path.join(co, 'City_Treasury.jsonl'), JSON.stringify({ Cycle: '107', Entry: 'REVENUE', Amount: '95987296', Counterparty: 'BUSINESS-TAX' }) + '\n');
+  var taxedCo = wake.NODE_BUILDERS['own-company']({ popid: 'POP-99916' }, 107, co);
+  ok(/revenue was \$60\.9M last cycle \(the city took its business tax out of revenue this cycle — tax day\)/.test(taxedCo), 'own-company: on tax day the owner is told why revenue moved', taxedCo);
 })();
 
 (function () {

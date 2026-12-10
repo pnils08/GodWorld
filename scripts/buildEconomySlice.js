@@ -26,7 +26,7 @@ const CASINO = require('../phase05-citizens/casinoLedgerEngine.js');
 const SEAT = {
   slug: 'business-desk', name: 'Jordan Velez', popid: 'POP-00153', desk: 'business',
   kind: 'beat-economy', domain: 'economy', artifact: 'economy', builder: 'buildEconomySlice.js',
-  version: 'ECONOMY-SLICE-7', nameRe: /jordan\s*velez/i,
+  version: 'ECONOMY-SLICE-8', nameRe: /jordan\s*velez/i,   // 8: engine.386 — a revenue move on tax day names the business tax (on Cut 6's 7)
   tabs: ['Business_Ledger', 'Employment_Roster', 'Casino_Ledger', 'Neighborhood_Map', 'City_Treasury', 'LifeHistory_Log'],
   approach: '',
   roomIsYours: '',
@@ -63,6 +63,7 @@ function build(cycle, { root, beats, profiles }) {
   const prevRaw = K.prevTabRows(root, 'Business_Ledger');
   const prev = Number(prevRaw.vs) === cyc - 1 ? prevRaw : { state: 'NO_PRIOR_CYCLE', vs: null, rows: [] };
   const prevById = new Map(prev.rows.map(b => [b.BIZ_ID, b]));
+  const taxNote = K.businessTaxNote(beats.City_Treasury, cyc);   // engine.386
   const rows = (beats.Business_Ledger || []).filter(b => b.BIZ_ID && b.Name).map(b => {
     const p = prevById.get(b.BIZ_ID);
     const rev = K.num(b.Annual_Revenue), grow = K.num(b.Growth_Rate), emp = K.num(b.Employee_Count);
@@ -102,7 +103,7 @@ function build(cycle, { root, beats, profiles }) {
     if (now.length) bits.push(now.join(', '));
     const moves = [];
     if (x.dg) moves.push('yearly growth rate ' + (x.dg > 0 ? '+' : '') + x.dg.toFixed(1) + ' pts');
-    if (x.dr) moves.push('revenue ' + (x.dr > 0 ? '+' : '') + money(x.dr));
+    if (x.dr) moves.push('revenue ' + (x.dr > 0 ? '+' : '') + money(x.dr) + (taxNote ? ' (' + taxNote + ')' : ''));
     if (x.de) moves.push((x.de > 0 ? '+' : '') + x.de + ' employees');
     if (moves.length) bits.push('since C' + prev.vs + ': ' + moves.join(', '));
     facts.push({ text: bits.join(' — '), src: 'output/beats/Business_Ledger.jsonl @C' + cycle + ' ' + x.b.BIZ_ID + (x.hasPrev ? ' vs prev/' : '') });

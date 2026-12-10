@@ -90,10 +90,12 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | civic.52 | City hall runs before the fire (builder 12-07): built, agy folded, flips at C120. Reads: Sun 12-13 no c120 after fire; 12-20 c120 before C121; then the count | in-progress | engine-sheet | [[../plans/2026-12-07-city-hall-before-the-fire]] |
 | pipeline.129 | UNDOCKED two-a-night fixes (builder 12-05): Task 7 merged 12-08. Read nightly: Tue 12-08 Task 7 live, Wed 12-09 first returning pilot; thru Sat 12-12 | in-progress | engine-sheet | [[../plans/2026-12-05-undocked-two-a-night-fixes]] |
 | pipeline.127 | Nia covers UNDOCKED whole: Acceptance 1 + 2 met (Mon 12-07 piece read 12-08). Open: Task 4, the volume call — builder's | in-progress | engine-sheet | [[../plans/2026-12-04-nia-covers-undocked-whole]] |
-| engine.369 | Retirement, a whole life: Cuts 1–3 LIVE @242; Task 3 built + benched @304 (1a5d44fa5); PROD after the C120 read Sun 2026-12-13 (plan §Tasks) | in-progress | engine-sheet | [[../plans/2026-12-08-retirement-is-a-whole-life-change]] |
+| engine.369 | Retirement, a whole life: Cuts 1–3 LIVE @242; Task 3 re-benched on stage 112 @325 PASS (968f16029); PROD after the C120 read Sun 2026-12-13 | in-progress | engine-sheet | [[../plans/2026-12-08-retirement-is-a-whole-life-change]] |
+| engine.390 | Unemployed is a status (builder 12-09). `e390` (7dfb54bd4) bench PASS @328 C120–C123; merge stage 113 + re-bench before PROD | in-progress | engine-sheet | [[../plans/2026-12-09-unemployed-is-a-status]] |
 | pipeline.131 | Reporters get what the sheets hold: Cuts 1-6 live (Cut 6 merged 12-09 19:25). Cut 6 reads Thu 12-10 06:15 / 18:15; then 9, 7, 8, one per live day | in-progress | research-build | [[../plans/2026-12-06-reporters-get-what-the-sheets-hold]] |
-| engine.386 | Business tax leaves the firm on tax day: LIVE @244. Reader cut on main before Mon 12-14 06:15. Read C120 Sun 2026-12-13, owners' draws C121 | in-progress | research-build | [[../plans/2026-12-09-business-tax-leaves-the-firm]] |
+| engine.386 | Business tax leaves the firm on tax day: LIVE @244; readers on main 12-09. Read C120 Sun 2026-12-13 (engine + readers Mon), owners' draws C121 | in-progress | research-build | [[../plans/2026-12-09-business-tax-leaves-the-firm]] |
 | engine.387 | The night tells the week: LIVE @245. Read C120 Sun 2026-12-13 (L1). Then Task 9 rows (dial tags on the builder's word), Task 10 readers | in-progress | research-build | [[../plans/2026-12-09-the-night-tells-the-week]] |
+| engine.391 | Who the night sees: weighted draw, pilots in it, world-set count, dial-weighted scandal. Next: builder OKs defaults + lines, then build | in-progress | research-build | [[../plans/2026-12-09-who-the-night-sees]] |
 
 ## 4. Queue — ruled, not started (ready)
 
@@ -101,7 +103,6 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 |---|------|-------|----------|---------|
 
 | infrastructure.19 | Oakland week flight: C119 page published with First Friday on it. Next: work list I7 | ready | engine-sheet | [[../../world-view/README]] · `output/production_log_run_cycle_c119_gaps.md` §C119 reads |
-| engine.391 | Who the night sees (builder 12-09): fame-weighted sightings, airing pilots seen, scandal by dials, the world sets the count; helper fixes. Plan at pickup | ready | research-build | [[../research/2026-12-09-grok-fame-system]] |
 | engine.378 | Leadership succession (builder 12-05): a faith house whose leader retires or dies gets a new one; nothing in the engine does it. Plan at pickup | ready | research-build | [[../plans/2026-12-06-leadership-succession]] |
 | engine.374 | Weather by neighborhood (builder 12-05): each zone its own sky and range; the climate ranges are his numbers. Plan at pickup | ready | research-build | `docs/for-claude-review/2026-12-04-grok-weather-desk-climate.md` |
 | engine.375 | A business's week is kept (builder 12-05): why it grew or shrank and its spot card, computed in applyBusinessDynamics and dropped. Plan at pickup | ready | research-build | `output/research-build/2026-12-05-grok-scene/fix-map.md` §4 |
@@ -149,4 +150,3 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | research.29 | UNDOCKED crossover: 4 Saturdays read, digest prints; 2 crossings staged, 0 printed on a 2nd desk. Move 5's desk board line (ruled 10-16) was never built | ready | research-build | [[../plans/2026-10-16-undocked-crossover-the-city-knows-its-pilots]]  |
 | run-cycle.c118 | RUN-CYCLE C118 GAP LOG — S798 (engine-sheet), 36 entries, 2 HIGH. G-EC86 cleaned on live 11-29; the gaps are governance.63 | done-pending-archive | engine-sheet | `output/production_log_run_cycle_c118_gaps.md` |
 | engine.389 | People-title loose words: every title ruled 12-09 (R5 adds five moves to e389b); bench and PROD after engine.388 (post-C121); hold release shown first | ready | engine-sheet | [[../plans/2026-12-09-people-title-loose-words]] |
-| engine.390 | Unemployed is a status (builder 12-09). Task 1 done: 223 Status reads, 57 need a ruling, 19 break; Task 2 rulings next | ready | engine-sheet | [[../plans/2026-12-09-unemployed-is-a-status]] |

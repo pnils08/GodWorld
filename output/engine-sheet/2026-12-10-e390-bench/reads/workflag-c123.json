@@ -1,0 +1,75 @@
+{
+ "cycle": 123,
+ "stillUnemployedRows": 31,
+ "hiredRows": 27,
+ "linesOnStillUnemployed": 100,
+ "flaggedStill": [
+  {
+   "pop": "POP-00880",
+   "tag": "Neighborhood-Sociability-Up-M",
+   "why": [
+    "place:BIZ"
+   ],
+   "t": "had dinner with Kenton Pearl at Piedmont Avenue Bistro",
+   "bond": false
+  },
+  {
+   "pop": "POP-00880",
+   "tag": "Neighborhood-Sociability-Up-M",
+   "why": [
+    "place:BIZ"
+   ],
+   "t": "ran into Vince Okoye at Lakeshore Market and ended up staying",
+   "bond": false
+  },
+  {
+   "pop": "POP-01088",
+   "tag": "Neighborhood-Composure-Down-S",
+   "why": [
+    "place:BIZ"
+   ],
+   "t": "waited a while at Parkedge Diner for a booth as the lakeside crowd came in",
+   "bond": false
+  },
+  {
+   "pop": "POP-01102",
+   "tag": "Neighborhood-Sociability-Up-S",
+   "why": [
+    "place:BIZ"
+   ],
+   "t": "met a friend at Glenview Cafe for coffee",
+   "bond": false
+  }
+ ],
+ "linesOnHired": 97,
+ "flaggedHired": 3,
+ "flaggedHiredSample": [
+  {
+   "pop": "POP-01233",
+   "why": [
+    "place:BIZ"
+   ],
+   "t": "ran into Miguel King at Mercado Fruitvale and ended up staying",
+   "emp": "BIZ-00021"
+  },
+  {
+   "pop": "POP-01087",
+   "why": [
+    "source:occupation",
+    "act:shift",
+    "with:coworker",
+    "place:BIZ"
+   ],
+   "t": "took a break with Mina Temp out back at Port of Oakland and came in laughing",
+   "emp": "BIZ-00012"
+  },
+  {
+   "pop": "POP-01126",
+   "why": [
+    "place:BIZ"
+   ],
+   "t": "found a quiet minute at Twelfth Avenue Market and the lingering tension of last night's ar",
+   "emp": "BIZ-00016"
+  }
+ ]
+}

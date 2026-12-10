@@ -1,64 +1,17 @@
 /**
- * updateTrendTrajectory_ v2.2
+ * trendTrajectoryFor_ v3.0 — engine.391 D4 (docs/plans/2026-12-09-who-the-night-sees.md)
  *
- * Produces a meaningful trend signal:
- * - rising
- * - surging
- * - cooling
- * - falling
- * - stable
- *
- * Based on:
- * - FameScore change
- * - MediaCount velocity
- * - Journalist spread
- *
- * Uses header-based column lookup.
- *
- * v2.2 Enhancements:
- * - ES5 syntax for Google Apps Script compatibility
- * - Defensive guards for sheet/row
+ * The trend word from the Cycle's fame change: viral / surging / rising / stable / cooling / falling /
+ * fading / established. The bands are v2.2's, unchanged. Until engine.391 it read the score and media
+ * count off the sheet and wrote the word direct in Phase 7 against a PROVISIONAL score (grok fame review
+ * §3). Pure now: prevScore = the pre-Cycle sheet score, fameScore = the flushed final, mediaCount = this
+ * Cycle's (after tonight's sightings), spread = MediaSpread. The write is the flush's, as an intent.
  */
-
-function updateTrendTrajectory_(sheet, row, fameScore) {
-  // Defensive guards
-  if (!sheet) return;
-  if (!row || row < 2) return;
-
-  // Get headers
-  var headers = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0];
-
-  // Helper function for column lookup (1-indexed for getRange)
-  function col(name) {
-    return headers.indexOf(name) + 1;
-  }
-
-  var fameCol = col('FameScore');
-  var mediaCol = col('MediaCount');
-  var trendCol = col('TrendTrajectory');
-  var spreadCol = col('MediaSpread');
-
-  // Get previous fame score
-  var prev = 0;
-  if (fameCol > 0) {
-    prev = Number(sheet.getRange(row, fameCol).getValue()) || 0;
-  }
-
-  // Get media count
-  var mediaCount = 0;
-  if (mediaCol > 0) {
-    mediaCount = Number(sheet.getRange(row, mediaCol).getValue()) || 0;
-  }
-
-  // Get spread
-  var spread = 1;
-  if (spreadCol > 0) {
-    spread = Number(sheet.getRange(row, spreadCol).getValue()) || 1;
-  }
-
-  var delta = fameScore - prev;
-
-  var trend = "stable";
+function trendTrajectoryFor_(prevScore, fameScore, mediaCount, spread) {
+  var delta = (Number(fameScore) || 0) - (Number(prevScore) || 0);
+  var mc = Number(mediaCount) || 0;
+  var sp = Number(spread) || 1;
+  var trend;
 
   // === Fame momentum ===
   if (delta >= 15) trend = "viral";
@@ -70,19 +23,16 @@ function updateTrendTrajectory_(sheet, row, fameScore) {
   else trend = "stable";
 
   // === Media reach modifications ===
-  if (spread >= 5 && delta >= 3) trend = "surging";
-  if (spread >= 8 && delta >= 5) trend = "viral";
-  if (spread >= 5 && delta <= 0) trend = "cooling";
+  if (sp >= 5 && delta >= 3) trend = "surging";
+  if (sp >= 8 && delta >= 5) trend = "viral";
+  if (sp >= 5 && delta <= 0) trend = "cooling";
 
   // === Media volume ===
-  if (mediaCount >= 15 && delta >= 2) trend = "viral";
-  else if (mediaCount >= 10 && delta >= 2) trend = "surging";
+  if (mc >= 15 && delta >= 2) trend = "viral";
+  else if (mc >= 10 && delta >= 2) trend = "surging";
 
   // === Sustained presence ===
-  if (mediaCount >= 20 && Math.abs(delta) <= 2) trend = "established";
+  if (mc >= 20 && Math.abs(delta) <= 2) trend = "established";
 
-  // === Final write ===
-  if (trendCol > 0) {
-    sheet.getRange(row, trendCol).setValue(trend);
-  }
+  return trend;
 }

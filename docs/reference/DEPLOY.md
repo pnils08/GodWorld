@@ -58,7 +58,15 @@ Cloud Shell sometimes clears installed packages. If clasp fails, run `npm instal
 
 ## Current state
 
-**Current (2026-12-09 20:32, engine-sheet):** PROD = **stage 112 @247** (stage 111 + engine.380 R5: no athlete as the coworker on a shift line, `generateCitizensEvents.js` at `d54298608`; manifest `output/engine-sheet/2026-12-09-e380-prod/stage112.sha256`; DEPLOY_HISTORY §PROD stage 112). Bench: SANDBOX 1004 **@324 = stage 111** (one behind), data synced to live C119. Next bench push bases on `stage112.sha256`.
+**Bench (2026-12-10 ~01:40, engine-sheet):** SANDBOX 1004 **@328 = PROD stage 112 + engine.390** (25 files + `utilities/unemployment.js` at `7dfb54bd4`, branch `e390`, which carries engine.369 Task 3; manifest `output/engine-sheet/2026-12-10-e390-bench/bench-pushed.sha256`); four fires C120–C123 PASS, then data synced back to live C119; fire record C123 done — `clearfire cycle=123` first. One stage behind PROD (113). Next bench push bases on `output/research-build/2026-12-10-e391-prod/stage113.sha256`.
+
+**Current (2026-12-10 00:55, research-build):** PROD = **stage 113 @248** (stage 112 + engine.391, 17 files at `ca539ce6c`; manifest `output/research-build/2026-12-10-e391-prod/stage113.sha256`; DEPLOY_HISTORY §PROD stage 113). Bench as below, then taken by engine-sheet for engine.390 (expect @328).
+
+**Previous (2026-12-10 00:43, research-build):** PROD = **stage 112 @247** (unchanged). Bench: SANDBOX 1004 **@327 = stage 112 + engine.391** (17 files at `a262be8f7`, one new — `phase07-evening-media/citizenScandal.js`; manifest `output/research-build/2026-12-10-e391-bench/bench-pushed-cand.sha256`), data synced to live C119, guard 0, fire record C120 cleared (no clearfire owed). Three C120 fires PASS (@326 PROD, @327 neutral, @327 scandals forced) — DEPLOY_HISTORY §Current sandbox. Next bench user: engine-sheet engine.390.
+
+**Previous (2026-12-09 22:19, engine-sheet):** PROD = **stage 112 @247** (unchanged). Bench: SANDBOX 1004 **@325 = stage 112 + engine.369 Task 3** (3 files at `968f16029`; manifest `output/engine-sheet/2026-12-09-e369-task3-rebench/bench-pushed.sha256`), data synced to live C119 (58-column ledger: engine.390's `UnemployedSinceCycle`, `LastPay` added empty on live 2026-12-09; one C120 fire on it PASS, `output/engine-sheet/2026-12-09-e390/cols-bench/`); fire record reads C120 done — `clearfire cycle=120` before the next bench fire. Next bench push bases on `stage112.sha256`.
+
+**Previous (2026-12-09 20:32, engine-sheet):** PROD = **stage 112 @247** (stage 111 + engine.380 R5: no athlete as the coworker on a shift line, `generateCitizensEvents.js` at `d54298608`; manifest `output/engine-sheet/2026-12-09-e380-prod/stage112.sha256`; DEPLOY_HISTORY §PROD stage 112). Bench: SANDBOX 1004 **@324 = stage 111** (one behind), data synced to live C119. Next bench push bases on `stage112.sha256`.
 
 **Previous (2026-12-09 18:37, engine-sheet):** PROD = **stage 111 @246** (stage 110 + engine.380: work lines know the job, 8 files at `b478eb422`, one of them new — `utilities/workLines.js`; manifest `output/engine-sheet/2026-12-09-e380-prod/stage111.sha256`; DEPLOY_HISTORY §PROD stage 111). Bench: SANDBOX 1004 **@322 = stage 110** (one stage behind PROD; engine.380's arms ran there and were restored), data synced to live C119. Next bench push bases on `stage111.sha256`.
 

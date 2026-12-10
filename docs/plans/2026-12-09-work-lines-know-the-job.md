@@ -74,7 +74,7 @@ pointers:
 | # | Question | Ruling | Means |
 |---|---|---|---|
 | R1 | Who draws boss / coworker / shift / paycheck lines (Q1) | "Ledger + off-ledger jobs" | `employerclass` biz or untracked; self-employed get own-work lines without a boss or coworkers |
-| R2 | The 73 titled adults with a blank employer (Q2) | "Working, workplace unknown" — then, asked how hiring treats them: superseded by **engine.390** ("Open engine.390, plan first"): the 12 with a layoff on record become Unemployed, the 61 never placed take the off-ledger marker | work lines follow R1 once engine.390 sorts the 73 |
+| R2 | The 73 titled adults with a blank employer (Q2) | "Working, workplace unknown" — then, asked how hiring treats them: superseded by **engine.390** ("Open engine.390, plan first"): the 12 with a layoff on record become Unemployed, the 61 never placed take the off-ledger marker (the 12 was a false count — engine.390 U9: the 69 arrivals become Unemployed, 4 ex-players untouched) | work lines follow R1 once engine.390 sorts the 73 |
 | R3 | "Not just a colleague" between self-employed (Q3) | "Keep as is" | no change |
 | R4 | Teen first-job lines (Q4) | "Only with a job" | youth "first paycheck" / "first shift" gate on an employer of record |
 | R5 | Athletes on the es-1124 shift lines (Q5) | "Working trades only" | the two coworker shift rows exclude the sports layer |

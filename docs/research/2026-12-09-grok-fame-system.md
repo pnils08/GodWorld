@@ -9,7 +9,7 @@ sources:
 pointers:
   - "[[../engine/ROLLOUT_PLAN]] — engine.391"
   - "[[index]] — registered"
-Ignited plans: engine.391 (plan at pickup)
+Ignited plans: engine.391 — [[../plans/2026-12-09-who-the-night-sees]] (round-2 rulings there; reading (2) superseded: pilots are seen only through the draw)
 ---
 
 ## Builder rulings (2026-12-09, verbatim, on research-build's four questions)

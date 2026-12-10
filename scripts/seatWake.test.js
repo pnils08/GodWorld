@@ -411,6 +411,19 @@ const runDeps = (root, over) => Object.assign({ root, log: () => {}, gate: gate(
   recordPosition: async () => { throw new Error('no page write in a no-write wake'); },
   queueJobStatement: () => { throw new Error('no queue in a no-write wake'); } }, over || {});
 
+// agy fold B.1/B.2 (2026-12-10): her words on Mara's record and a proposal's body are checked for figures she was never
+// handed — the gate files a proposal's purpose as problem, so that key is the one read. Fails on the statement-only check.
+test('runSeatDatawake: a figure she was not handed, in her answer to Mara or a proposal\'s purpose, is logged in figuresNotHanded', async () => workspace(async (root) => {
+  const dw = loopStub([['propose', { title: 'Loop lights', purpose: 'cuts waits 43% for 12,345 riders', category: 'transit', reach: 'district', budget: '$25M' }],
+    ['answer', { text: 'We placed 777 apprentices.' }]]);
+  const res = await civ.runSeatDatawake({ office: D5, dutyKind: 'regular', eventKeys: [] }, { cycle: 117, date: '2026-12-01', officeMap: OFFICE_MAP, noWrite: true, deps: runDeps(root, { dw }) });
+  const loose = res.record.figuresNotHanded.join(' | ');
+  assert.deepEqual(res.record.moves.map((m) => m.type).sort(), ['answer', 'propose']);
+  assert.match(loose, /43/);
+  assert.match(loose, /12,?345/);
+  assert.match(loose, /777/);
+}));
+
 test('runSeatDatawake --no-write: the record shape (seat/1, accepted and rejected moves, asks kept whole, unreadable), nothing saved', async () => workspace(async (root) => {
   const dw = loopStub([['sheet_read', { tab: 'Crime_Metrics' }], ['ask_worker', { office: 'CHIEF-POLICE', question: 'How safe is the loop?' }],
     ['propose', { title: 'Loop lights', purpose: 'dark stops', category: 'transit', reach: 'district', budget: '$25M' }], ['work', { initiativeId: 'INIT-999' }]]);

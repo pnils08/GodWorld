@@ -52,7 +52,8 @@ const LATE_CALL = 'No more tool calls this wake.';
 const CANVASSED = 'You have knocked on doors this wake already.';
 const REFLECTION_CYCLES = 3;   // the residents' words handed in the pack: this Cycle and the two before
 // A life line lived out in the neighborhood (block 4b; builder 2026-12-10, "Out in the hood only", then "Tighten it": only
-// moments tied to a place or the neighborhood scene). Pure, on the line's EventTag: a named place (place: / venue: / at:)
+// moments tied to a place or the neighborhood scene). Pure, on the line's EventTag: a place (place: / venue: name one; at: is a
+// kind of place — alone it is only ever "school", and school counts: builder 2026-12-10 "School counts", agy fold H.1)
 // keeps it; a tagged source keeps it only when the source is the street, the civic news, the hood's quality of life, First
 // Friday, a holiday or a faith service; an untagged engine line keeps it when its head is the hood's scene. The private
 // rest (home, family, reflection, identity, media, community life with no place, the hood's mood read inward) stays out.

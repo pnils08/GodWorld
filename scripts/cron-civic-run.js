@@ -4378,8 +4378,9 @@ async function runSeatDatawake(duty, o) {
   const statement = String(r.text).trim();
   let loose = [];
   // her own words on Mara's record and in a proposal are checked with the statement (agy 2026-12-10 4.3: the answer text
-  // went unchecked); a staged move's payload fields that are speech: text, title, purpose, the door question
-  const said = [statement].concat(ex.state.accepted.map((m) => m.payload || {}).flatMap((p) => ['text', 'title', 'purpose', 'note'].map((k) => p[k]).filter((v) => typeof v === 'string' && v.trim())));
+  // went unchecked); a staged move's payload fields that are speech: text, title, problem (the gate files a proposal's purpose
+  // as problem, :3605 — agy fold B.1), purpose, the door question
+  const said = [statement].concat(ex.state.accepted.map((m) => m.payload || {}).flatMap((p) => ['text', 'title', 'problem', 'purpose', 'note'].map((k) => p[k]).filter((v) => typeof v === 'string' && v.trim())));
   try { loose = [...ungroundedNumbers(w.system + '\n' + w.user + '\n' + r.trace.map(t => t.result || '').join('\n'), said, { cycle })]; } catch (_) { loose = []; }
   if (loose.length) say(office.agentDir + ' figures not in what was handed or read (logged, not gated): ' + loose.join(', '));
   const mv = { accepted: ex.state.accepted, rejected: ex.state.rejected };

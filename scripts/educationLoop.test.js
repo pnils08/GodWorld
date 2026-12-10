@@ -21,7 +21,7 @@ global.safeRand_ = function (ctx) { return ctx.rng; };
 // engine.148: the calendar file carries simYearOf_ / simYearFromCycle_ — loaded first, as the flat Apps Script namespace does
 const CAL = R('phase01-config/advanceSimulationCalendar.js') + '\n';
 
-const E = new Function(CAL + R('utilities/workLines.js') + R('phase05-citizens/educationCareerEngine.js') + '\nreturn {' +
+const E = new Function(CAL + R('utilities/workLines.js') + R('utilities/unemployment.js') /* engine.390 */ + R('phase05-citizens/educationCareerEngine.js') + '\nreturn {' +
   'processEducationCareer_, deriveEducationLevels_, deriveMinorEducationStage_, schoolStageForAge_,' +
   'canonicalEducationWrite_, eduRank_, updateCareerProgression_, EDUCATION_LEVELS,' +
   'settleField_, settleYouthCounts_, settleFieldClause_, settleAdulthood_, buildSettleBizPool_,' +
@@ -44,7 +44,7 @@ const col = (n) => H.indexOf(n);
 function row(o) { const r = H.map(() => ''); Object.keys(o).forEach(k => { r[col(k)] = o[k]; }); return r; }
 function ledger(rows) { return { headers: H.slice(), rows: rows.map(r => r.slice()), dirty: false }; }
 function ctxOf(rows, rng) {
-  return { ledger: ledger(rows), summary: { cycleId: CYCLE }, config: { cycleCount: CYCLE }, rng: rng || (() => 0.5),
+  return { ledger: ledger(rows), summary: { cycleId: CYCLE }, config: { cycleCount: CYCLE, unemploymentBenefitShare: 0.40, unemploymentBenefitCycles: 26, unemployedCatchUpCycle: 0, unemployedCatchUpSkip: 'POP-00508,POP-00509,POP-00510,POP-01058' }, /* engine.390 dials */ rng: rng || (() => 0.5),
     ss: { getSheetByName() { return null; } }, now: 'now' };
 }
 const kid = (age, edu, extra) => row(Object.assign({ POPID: 'POP-' + age, First: 'K', Last: String(age),
@@ -259,7 +259,7 @@ console.log('\n8. engine.144 loops 1+2 — field-first settlement (S411):');
   check('deterministic, exactly one rng draw', d1.field === d2.field && d1.cause === d2.cause && rc.count() === 1);
 
   // end-to-end: settleAdulthood_ on a stub ctx with a parent, a hood, and Business_Ledger
-  const H2 = H.concat(['ParentIds', 'SkillTags', 'EmployerBizId', 'DebtLevel', 'NetWorth']);
+  const H2 = H.concat(['ParentIds', 'SkillTags', 'EmployerBizId', 'DebtLevel', 'NetWorth', 'UnemployedSinceCycle', 'LastPay']); // engine.390 columns
   const col2 = (n) => H2.indexOf(n);
   const row2 = (o) => { const r = H2.map(() => ''); Object.keys(o).forEach(k => { r[col2(k)] = o[k]; }); return r; };
   const sheets = {
@@ -271,7 +271,7 @@ console.log('\n8. engine.144 loops 1+2 — field-first settlement (S411):');
   };
   const mkCtx = (rows, seq) => {
     let i = 0;
-    return { ledger: { headers: H2.slice(), rows: rows.map(r => r.slice()), dirty: false }, summary: { cycleId: CYCLE }, config: { cycleCount: CYCLE },
+    return { ledger: { headers: H2.slice(), rows: rows.map(r => r.slice()), dirty: false }, summary: { cycleId: CYCLE }, config: { cycleCount: CYCLE, unemploymentBenefitShare: 0.40, unemploymentBenefitCycles: 26, unemployedCatchUpCycle: 0, unemployedCatchUpSkip: 'POP-00508,POP-00509,POP-00510,POP-01058' }, /* engine.390 dials */
       rng: () => seq[(i++) % seq.length], now: 'now',
       ss: { getSheetByName(n) { return sheets[n] ? { getDataRange() { return { getValues() { return sheets[n].map(r => r.slice()); } }; } } : null; } } };
   };
@@ -317,7 +317,7 @@ console.log('\n9. engine.144 loop 4 — youth texture, the minors\' whole textur
   global.inWorldStamp_ = () => 'Y3C4';
   const intents = [];
   global.queueAppendIntent_ = (ctx, tab, row) => intents.push({ tab, row });
-  const Y = new Function(CAL + R('utilities/workLines.js') + R('phase05-citizens/runYouthEngine.js') + '\nreturn { runYouthEngine_, getNamedYouth_, selectYouthEventType_, pickYouthEvent_, YOUTH_TEXTURE_POOLS, YOUTH_TYPE_ORDER, YOUTH_DIAL_TAG, youthStage_ };')();
+  const Y = new Function(CAL + R('utilities/workLines.js') + R('utilities/unemployment.js') /* engine.390 */ + R('phase05-citizens/runYouthEngine.js') + '\nreturn { runYouthEngine_, getNamedYouth_, selectYouthEventType_, pickYouthEvent_, YOUTH_TEXTURE_POOLS, YOUTH_TYPE_ORDER, YOUTH_DIAL_TAG, youthStage_ };')();
   const mul = (seed) => () => { seed |= 0; seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
   const YH = ['POPID', 'First', 'Last', 'BirthYear', 'Status', 'ClockMode', 'Neighborhood', 'LifeHistory', 'LastUpdated', 'DialState'];
   const yrow = (pop, by, hood) => { const r = YH.map(() => ''); r[0] = pop; r[1] = pop; r[2] = 'T'; r[3] = by; r[4] = 'active'; r[5] = 'ENGINE'; r[6] = hood || 'Temescal'; return r; };

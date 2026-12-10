@@ -61,9 +61,10 @@ function mulberry32(seed) {
 const CAL_SRC = fs.readFileSync(path.resolve(__dirname, '../phase01-config/advanceSimulationCalendar.js'), 'utf8');
 // engine.160: hoodRentFromIncome_ (the one hood rent rule) lives beside the Phase-2 loader.
 const NS_SRC = fs.readFileSync(path.resolve(__dirname, '../phase02-world-state/loadNeighborhoodState.js'), 'utf8');
+const UN_SRC = fs.readFileSync(path.resolve(__dirname, '../utilities/unemployment.js'), 'utf8'); // engine.390
 const loadEngine = (rel, fnName) => {
   const src = fs.readFileSync(path.resolve(__dirname, rel), 'utf8');
-  return new Function(CAL_SRC + '\n' + NS_SRC + '\n' + src + '\nreturn ' + fnName + ';')();
+  return new Function(CAL_SRC + '\n' + NS_SRC + '\n' + UN_SRC + '\n' + src + '\nreturn ' + fnName + ';')();
 };
 const processNeighborhoodTrajectory_ = loadEngine('../phase05-citizens/neighborhoodTrajectoryEngine.js', 'processNeighborhoodTrajectory_');
 const hoodRentFromIncome_ = new Function(NS_SRC + '\nreturn hoodRentFromIncome_;')();
@@ -496,7 +497,7 @@ console.log('A12 owner move — sell up, buy or rent there; authored homes stay'
 {
   // The wealth engine's sale/purchase rules, loaded as the flat Apps Script namespace would see them.
   const WE_SRC = fs.readFileSync(path.resolve(__dirname, '../phase05-citizens/generationalWealthEngine.js'), 'utf8');
-  const WE = new Function(CAL_SRC + '\n' + NS_SRC + '\n' + WE_SRC + '\nreturn { planOwnerMove_, executeOwnerMove_ };')();
+  const WE = new Function(CAL_SRC + '\n' + NS_SRC + '\n' + UN_SRC + '\n' + WE_SRC + '\nreturn { planOwnerMove_, executeOwnerMove_ };')();
   global.planOwnerMove_ = WE.planOwnerMove_; global.executeOwnerMove_ = WE.executeOwnerMove_;
   const XH = SL_HEADER.concat(['NetWorth', 'LifeHistory', 'ClockMode', 'LineageId']);
   const run = (nw, income, clock, heritageRan) => {

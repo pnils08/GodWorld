@@ -147,6 +147,11 @@ var DIAL_MAP = {
   // mood change"): the one quiet line a long-retired citizen gets at the catch-up records an old fact, not a new event.
   // Explicit {} so the text router never reads "retired" or the old title's words ("teacher") as a nudge.
   'Retired':            {},
+  // engine.390 — two more held exceptions until the builder rules their moves with the looking-for-work drafts (U8):
+  // the quiet catch-up line ("Still looking for steady work.") and the line the week the benefit runs out. Explicit {}
+  // so the text router never reads "work" or "benefit" as a nudge.
+  'Unemployed':         {},
+  'Benefit-Ended':      {},
   'Recovering':         { composure: 2 },
   'Recovery':           { composure: 6 },
   'Stabilized':         { composure: 5 },

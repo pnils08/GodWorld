@@ -673,7 +673,9 @@ function runJudicialLifecycle_(ctx) {
         if (c.Outcome !== 'no-arrest' && !judicialHealthStatus_(lower) && lower !== 'deceased' &&
             lower !== 'traded' && lower !== 'inactive' && lower !== 'pending' &&
             String(row[iClock] || '').trim().toUpperCase() !== 'GAME') {
-          judicialSetStatus_(ctx, row, c.PriorStatus || 'active', cycle, iStatus, iStart);
+          // engine.390 (step 3, agy §1.1 / §1.3): the row decides, not the case's PriorStatus — an out-of-work
+          // citizen (UnemployedSinceCycle set, no employer) whose prior reads active or blank is released Unemployed.
+          judicialSetStatus_(ctx, row, restoreStatusFor_(c.PriorStatus, row, unemploymentCols_(header)) || 'active', cycle, iStatus, iStart);
         }
       } else if ((c.StatusNow === 'pending' || c.StatusNow === 'held') &&
                  !judicialHealthStatus_(lower) && lower !== 'detained' &&

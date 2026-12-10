@@ -214,6 +214,7 @@ function assessDisplacementRisk_(ctx, cycle) {
   // value). Burden uses the LIVE member income sum; ledger income is fallback.
   var iIncome = idx('Income');
   var liveIncomeByHH = {};
+  var outOfWorkHH390 = {}, iUnempSince390 = idx('UnemployedSinceCycle'); // engine.390 U13: households with an out-of-work member
   if (iHouseholdId >= 0 && iIncome >= 0) {
     for (var li = 0; li < simRows.length; li++) {
       var liRow = simRows[li];
@@ -221,6 +222,7 @@ function assessDisplacementRisk_(ctx, cycle) {
       var liHH = liRow[iHouseholdId];
       if (!liHH) continue;
       liveIncomeByHH[liHH] = (liveIncomeByHH[liHH] || 0) + (Number(liRow[iIncome]) || 0);
+      if (outOfWork_(liRow[iStatus], iUnempSince390 >= 0 ? liRow[iUnempSince390] : '')) outOfWorkHH390[liHH] = true;
     }
   }
 
@@ -255,8 +257,10 @@ function assessDisplacementRisk_(ctx, cycle) {
       if (hInfo.housingType !== 'owned' && hInfo.rent > 0) {
         var buffered = hInfo.savings >= hInfo.rent * SAVINGS_BUFFER_MONTHS;
         var annualIncome = liveIncomeByHH[householdId] || hInfo.ledgerIncome || 0;
-        if (!buffered && annualIncome > 0) {
-          var rentBurden = Math.round((hInfo.rent * 12 / annualIncome) * 100);
+        // engine.390 U13: an income of 0 is weighed (at the crisis burden) when an out-of-work member is why
+        var zeroOut390 = annualIncome === 0 && !!outOfWorkHH390[householdId];
+        if (!buffered && (annualIncome > 0 || zeroOut390)) {
+          var rentBurden = zeroOut390 ? ZERO_INCOME_RENT_BURDEN_ * 100 : Math.round((hInfo.rent * 12 / annualIncome) * 100);
           if (rentBurden > 50) risk += RISK_WEIGHTS.RENT_BURDEN_HIGH;
           if (rentBurden > 30) risk += 1;
           // engine.161: the burden itself is the cause the intent step reads —
@@ -496,7 +500,7 @@ function processSettledInCheck_(ctx, cycle) {
   for (var r = 0; r < rows.length; r++) {
     var row = rows[r];
     if (!row || !Array.isArray(row)) continue;
-    if (String(row[iStatus] || 'active').toLowerCase() !== 'active') continue;
+    if (!/^(active|unemployed)$/.test((String(row[iStatus] == null ? '' : row[iStatus]).trim() || 'active').toLowerCase())) continue; // engine.390: an Unemployed citizen is a living resident like any Active one
     var migCycle = Number(row[iMigCycle]) || 0;
     if (migCycle <= 0 || (cycle - migCycle) !== SETTLED_IN_CYCLES) continue;
 

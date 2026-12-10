@@ -41,7 +41,7 @@ const sandbox = {
 // S440b: generateGenericCitizens.js joins the harness because reel 2 now AUTHORS a
 // person from that file's shared name pools (GC_LAST_NAMES / gcInitNamePools_) —
 // in Apps Script both files share one global scope, so the test must too.
-const src = R('phase01-config/advanceSimulationCalendar.js') + '\n' + R('utilities/citizenDerivation.js') + '\n' + R('phase05-citizens/generateGenericCitizens.js') + '\n' + R('phase05-citizens/processAdvancementIntake.js');
+const src = R('phase01-config/advanceSimulationCalendar.js') + '\n' + R('utilities/citizenDerivation.js') + '\n' + R('utilities/unemployment.js') /* engine.390 */ + '\n' + R('phase05-citizens/generateGenericCitizens.js') + '\n' + R('phase05-citizens/processAdvancementIntake.js');
 const E = new Function(...Object.keys(sandbox), src + '\nreturn { checkBusinessOwnerPromotions_, buildOwnerDoorPool_, ownerDoorConfig_, processAdvancementRows_, wireBusinessOwners_, OWNER_QUEUE_COLS_, OWNER_DOOR_REQUIRED_KEYS, simYearOf_, namePools: function() { return { last: GC_LAST_NAMES, female: GC_FEMALE_FIRST_NAMES, male: GC_MALE_FIRST_NAMES }; } };')(...Object.values(sandbox));
 
 let pass = 0, fail = 0;
@@ -70,7 +70,7 @@ const ADV_H = ['First','Middle','Last','RoleType','Tier','ClockMode','CIV','MED'
 const BIZ_H = ['BIZ_ID','Name','Sector','Neighborhood','Employee_Count','Avg_Salary','Annual_Revenue','Growth_Rate','Key_Personnel'];
 const GC_H = ['First','Last','Age','BirthYear','Neighborhood','Occupation','EmergenceCount','EmergedCycle','EmergenceContext','Status','Sex','EmployerBizId'];
 const CYCLE = 106;
-const CFG = { bizOwnerMintP: 0.2, bizOwnerMaxStaff: 250, bizOwnerMinAge: 35, bizOwnerMinProfit: 0 };
+const CFG = { bizOwnerMintP: 0.2, bizOwnerMaxStaff: 250, bizOwnerMinAge: 35, bizOwnerMinProfit: 0, unemploymentBenefitShare: 0.40, unemploymentBenefitCycles: 26, unemployedCatchUpCycle: 0, unemployedCatchUpSkip: 'POP-00508,POP-00509,POP-00510,POP-01058' }; // engine.390 dials
 const BIZ = [
   ['BIZ-00056','Coastline Construction','Construction','West Oakland',221,85000,185199231,'4%',''],          // eligible — profit 166,414,231
   ['BIZ-00025','Kaiser Permanente Oakland','Healthcare','Piedmont Ave',2601,102000,1302140000,'3%',''],     // size

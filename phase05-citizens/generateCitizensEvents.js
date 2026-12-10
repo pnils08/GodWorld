@@ -569,6 +569,7 @@ function generateCitizensEvents_(ctx) {
   var iType = idx("Type");
   var iUsage = idx("UsageCount"); // engine.32 T3 — fame seam (SL appearance counter)
   var iStageRet369 = idx("CareerStage"); // engine.369 Cut 2: a retiree in hospital or custody
+  var iUnempSince390 = idx("UnemployedSinceCycle"); // engine.390: out-of-work marker (care / custody keep their own Status)
   var iStatus = idx("Status"); // engine.38 A1-cont (S277) — deceased-exclusion guard
   // S280 column-conditioned depth (Mike-direct): the ledger's family/household/
   // means columns ARE the levers — texture conditions on the citizen's actual
@@ -3239,6 +3240,7 @@ function generateCitizensEvents_(ctx) {
       birthYear: iBirthYear >= 0 ? Number(lr[iBirthYear]) || 0 : 0, simYear: simYear, status: iStatus >= 0 ? lr[iStatus] : "",
       occupation: iOccupation >= 0 ? String(lr[iOccupation] || "").trim() : "",
       careerStage: (iStageRet369 >= 0 ? lr[iStageRet369] : ""), // engine.369 Cut 3
+      unemployedSince: (iUnempSince390 >= 0 ? lr[iUnempSince390] : ""), // engine.390
       roleType: (iTierRole >= 0 ? String(lr[iTierRole] || "") : ""),
       maritalStatus: (iMarital >= 0 ? String(lr[iMarital] || "") : ""),
       numChildren: (iNumChildren >= 0 ? lr[iNumChildren] : 0),
@@ -3709,6 +3711,7 @@ function generateCitizensEvents_(ctx) {
       status: status,
       occupation: occupation,
       careerStage: (iStageRet369 >= 0 ? row[iStageRet369] : ""), // engine.369 Cut 3
+      unemployedSince: (iUnempSince390 >= 0 ? row[iUnempSince390] : ""), // engine.390
       roleType: (iTierRole >= 0 ? String(row[iTierRole] || "") : ""),
       maritalStatus: (iMarital >= 0 ? String(row[iMarital] || "") : ""),
       numChildren: (iNumChildren >= 0 ? row[iNumChildren] : 0),
@@ -3910,7 +3913,7 @@ function generateCitizensEvents_(ctx) {
     var prevEvePool = previousEveningPool_(neighborhood, dialBands ? dialBands.mult.outabout : 1.0, prevEveSelf, citizenHood,
       status === "retired" || (status !== "" && status !== "active" && iStageRet369 >= 0 && String(row[iStageRet369] || "").trim().toLowerCase() === "retired") ||
       // engine.380 R1/R2a (utilities/workLines.js): no coworkers to overhear without the job they work beside (minors left above)
-      !workLineFits_(iEmployerBizCond >= 0 ? row[iEmployerBizCond] : "", occupation, status, null));
+      !workLineFits_(iEmployerBizCond >= 0 ? row[iEmployerBizCond] : "", occupation, status, null, iUnempSince390 >= 0 ? row[iUnempSince390] : "")); // engine.390: nor out of work
     for (var pei = 0; pei < prevEvePool.length; pei++) {
       pool.push(makeEntry(prevEvePool[pei].text, mergeTags(prevEvePool[pei].tags, calendarTags), prevEvePool[pei].weight, false));
     }
@@ -4024,7 +4027,9 @@ function generateCitizensEvents_(ctx) {
     // work-texture — being retired changes what they get (Mike, S277). Their
     // Occupation cell holds the former job; a "busy day at work" event would
     // contradict canon. (Retirement-flavored leisure content = the depth step.)
-    if (occupation && mode === "ENGINE" && status !== "retired") {
+    // engine.390 (U3, agy §6.3): nor an out-of-work citizen — skipped before the pool's flavour draw, as a retiree is.
+    if (occupation && mode === "ENGINE" && status !== "retired" &&
+        !outOfWork_(status, iUnempSince390 >= 0 ? row[iUnempSince390] : "")) {
       var op = occupationPoolFor_(occupation, workLineFits_(iEmployerBizCond >= 0 ? row[iEmployerBizCond] : "", occupation, status, null)); // engine.380
       for (var opi = 0; opi < op.length; opi++) {
         pool.push(makeEntry(op[opi].text, mergeTags(op[opi].tags, calendarTags), op[opi].weight, false));

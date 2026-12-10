@@ -236,7 +236,7 @@ function processHouseholdFormation_(ctx) {
     applyDivorceEditsToHouseholds_(households, divorces); // engine.302: the reload reads the row, which the divorce left to next Cycle's reconcile
 
     // Detect household stress
-    var stressedHouseholds = detectHouseholdStress_(ss, households);
+    var stressedHouseholds = detectHouseholdStress_(ss, households, outOfWorkPopIds_(ctx.ledger && ctx.ledger.headers, ctx.ledger && ctx.ledger.rows)); // engine.390 U13
     results.rentBurdenCrisis = stressedHouseholds.filter(h => h.rentBurden >= RENT_BURDEN_CRISIS).length;
 
     // Dissolve stressed households
@@ -370,7 +370,7 @@ function formCriteriaHouseholds_(ctx, households, cycle) {
   // with families live here); Traded = departed Oakland, never forms (and is
   // slated to lose ALL events unless flipped back to Active — separate
   // iteration); pending = awaiting Mike's verification, waits.
-  var FORMS_STATUS = { active: true, retired: true, recovering: true };
+  var FORMS_STATUS = { active: true, retired: true, recovering: true, unemployed: true }; // engine.390: out of work forms and joins a household
   var iFirstC = idx('First'), iLastC = idx('Last'), iStatusC = idx('Status'),
       iBirthC = idx('BirthYear'), iNbhdC = idx('Neighborhood'),
       iMarC = idx('MaritalStatus'), iParC = idx('ParentIds'), iChC = idx('ChildrenIds'),
@@ -563,7 +563,7 @@ function loadCitizens_(ctx) {
     // stores 'Active' (capital), so the === 'active' check matched ZERO
     // rows since Week 1 and the citizens.length===0 gate silently no-oped
     // this whole engine every cycle (reconcile included).
-    if (String(citizen.status).toLowerCase() === 'active') {
+    if (/^(active|unemployed)$/.test(String(citizen.status).trim().toLowerCase())) { // engine.390: an Unemployed citizen is a living resident like any Active one
       citizens.push(citizen);
     }
   }
@@ -1401,7 +1401,7 @@ function ensureFundGrantColumns_(sheet, header) {
 // Pure planner. header/rows are the Household_Ledger grid (rows = body, index 0 =
 // sheet row 2); program is one S.initiativeDisbursement entry; hoodOf folds a raw
 // hood string. Returns the ordered grants and every exclusion counted.
-function planFundDisbursement_(header, rows, program, cycle, hoodOf, savingsOf) {
+function planFundDisbursement_(header, rows, program, cycle, hoodOf, savingsOf, outOfWorkOf) {
   var idx = function (n) { return header.indexOf(n); };
   var iId = idx('HouseholdId'), iHead = idx('HeadOfHousehold'), iHood = idx('Neighborhood'),
       iRent = idx('MonthlyRent'), iInc = idx('HouseholdIncome'), iStatus = idx('Status'), iSav = idx('HouseholdSavings'), iLG = idx('LastGrantCycle'), iMem = idx('Members');
@@ -1434,7 +1434,9 @@ function planFundDisbursement_(header, rows, program, cycle, hoodOf, savingsOf) 
     var hood = hoodOf(String(row[iHood] == null ? '' : row[iHood]).trim());
     if (!hood || hoods.indexOf(hood) < 0) { out.skipped.offHood++; continue; }
     var rent = Number(row[iRent]), income = Number(row[iInc]);
-    if (!(rent > 0) || !(income > 0)) { out.skipped.invalid++; continue; }
+    // engine.390 U13: an income of 0 is real when an out-of-work member is why — weighed at the crisis burden, not skipped
+    var zeroOut390 = rent > 0 && Number(income) === 0 && typeof outOfWorkOf === 'function' && outOfWorkOf(iMem >= 0 ? row[iMem] : '', iHead >= 0 ? row[iHead] : '');
+    if (!(rent > 0) || (!(income > 0) && !zeroOut390)) { out.skipped.invalid++; continue; }
     var savings = Number(row[iSav]); if (!isFinite(savings) || savings < 0) savings = 0;
     // bench C110/C111: a household formed THIS Cycle carries HouseholdSavings 0 until the
     // income pass derives it from member NetWorth, while its head may hold six figures —
@@ -1444,7 +1446,7 @@ function planFundDisbursement_(header, rows, program, cycle, hoodOf, savingsOf) 
       var led = savingsOf(iMem >= 0 ? row[iMem] : '', iHead >= 0 ? row[iHead] : '');
       if (isFinite(led) && led > savings) savings = led;
     }
-    var burden = rent * 12 / income;
+    var burden = zeroOut390 ? ZERO_INCOME_RENT_BURDEN_ : rent * 12 / income;
     if (savings >= rent * SAVINGS_BUFFER_MONTHS || burden < RENT_BURDEN_WARNING) { out.skipped.unflagged++; continue; }
     var last = iLG >= 0 ? Number(row[iLG]) : 0;
     if (isFinite(last) && last > 0) {
@@ -1520,6 +1522,9 @@ function applyFundDisbursementBody_(ctx, cycle, out) {
     for (var mi = 0; mi < ids.length; mi++) { var k = String(ids[mi]).trim(); if (Object.prototype.hasOwnProperty.call(nwByPop, k)) { sum += nwByPop[k]; seen = true; } }
     return seen ? sum : NaN;
   };
+  // engine.390 U13: who in the ledger is out of work, for households whose income is 0
+  var oow390 = outOfWorkPopIds_(ctx.ledger && ctx.ledger.headers, ctx.ledger && ctx.ledger.rows);
+  var outOfWorkOf390 = function (membersRaw, head) { return householdOutOfWork_(membersRaw, head, oow390); };
   var touched = false;
   for (var pi = 0; pi < programs.length; pi++) {
     var program = programs[pi];
@@ -1527,7 +1532,7 @@ function applyFundDisbursementBody_(ctx, cycle, out) {
     if (Number(program.lastDisburseCycle) === Number(cycle)) { program.status = 'already-disbursed'; out.detail.push(program.initiativeId + ': already disbursed C' + cycle); continue; }
     if (!(program.tranche > 0)) { program.status = 'no-tranche'; continue; }
     // arm the receipt columns only when a grant is about to be written
-    var plan = planFundDisbursement_(header, body, program, cycle, hoodOf, savingsOf);
+    var plan = planFundDisbursement_(header, body, program, cycle, hoodOf, savingsOf, outOfWorkOf390);
     // Receipts stamped this Cycle (a crashed earlier attempt of THIS fire, or
     // another fund's grants over overlapping hoods) exclude those rows per-row
     // in the planner — they must NOT skip the program (2026-09-23, kimi): the
@@ -1542,7 +1547,7 @@ function applyFundDisbursementBody_(ctx, cycle, out) {
       out.armed = true;
       header = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0];
       data = sheet.getDataRange().getValues(); body = data.slice(1);
-      plan = planFundDisbursement_(header, body, program, cycle, hoodOf, savingsOf);
+      plan = planFundDisbursement_(header, body, program, cycle, hoodOf, savingsOf, outOfWorkOf390);
     }
     var iSav = header.indexOf('HouseholdSavings'), iLG = header.indexOf('LastGrantCycle'), iLI = header.indexOf('LastGrantInitiativeID'), iLA = header.indexOf('LastGrantAmount');
     for (var g = 0; g < plan.grants.length; g++) {
@@ -1606,13 +1611,15 @@ function applyFundDisbursementBody_(ctx, cycle, out) {
   return out;
 }
 
-function detectHouseholdStress_(ss, households) {
+function detectHouseholdStress_(ss, households, outOfWork) {
   var stressed = [];
 
   for (var i = 0; i < households.length; i++) {
     var household = households[i];
 
-    if (household.householdIncome === 0) continue;
+    // engine.390 U13: a household at 0 is skipped as unknown — unless an out-of-work member is why; then it is weighed
+    var zeroOut390 = household.householdIncome === 0 && householdOutOfWork_(household.members, household.headOfHousehold, outOfWork);
+    if (household.householdIncome === 0 && !zeroOut390) continue;
 
     // Calculate housing burden. engine.159 (S414): MonthlyRent is the monthly
     // number for BOTH tenures — on a purchase trackHomeOwnership_ writes the
@@ -1623,7 +1630,7 @@ function detectHouseholdStress_(ss, households) {
     // bench C106–C118: 9–14 owned dissolutions per fire, every one a buyer.
     var monthlyCost = household.monthlyRent;
     var annualCost = monthlyCost * 12;
-    var rentBurden = annualCost / household.householdIncome;
+    var rentBurden = zeroOut390 ? (annualCost > 0 ? ZERO_INCOME_RENT_BURDEN_ : 0) : annualCost / household.householdIncome;
 
     // S316 savings wiring: reserves absorb the crisis — a household holding
     // SAVINGS_BUFFER_MONTHS of housing cost doesn't collapse from a burden

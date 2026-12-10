@@ -84,7 +84,7 @@ function culturalSightingBuckets_(ctx) {
       if (link.indexOf('POP-') === 0) {
         var cit = byPop[link];
         if (!cit || iLSt < 0) continue;
-        if (!/^(active|retired)$/i.test(String(cit[iLSt] || '').trim())) continue;
+        if (!/^(active|retired|unemployed)$/i.test(String(cit[iLSt] || '').trim())) continue; // engine.390: out of work is still out on the town
       }
       var home = link.indexOf('POP-') === 0 ? String(byPop[link][iNh] || '') : String(row[iHood] || '');
       buckets[key].push({ name: name, role: role, homeNeighborhood: home });
@@ -235,7 +235,7 @@ function buildEveningFamous_(ctx) {
             var cs68 = fPop68 && famousByPop[fPop68];
             if (!cs68) continue;
             var fStat68 = (fr68[_iStatus] || '').toString().trim().toLowerCase();
-            if (fStat68 !== 'active') continue;
+            if (fStat68 !== 'active' && fStat68 !== 'unemployed') continue; // engine.390
             var fName68 = ((fr68[_iFirst] || '') + ' ' + (fr68[_iLast] || '')).toString().trim();
             if (!fName68 || fName68.indexOf(' ') < 0) continue;
             REAL_PLAYERS.push({

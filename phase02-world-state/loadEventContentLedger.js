@@ -83,7 +83,7 @@ var CONTENT_LEDGER_DSL_FIELDS = {
   // a citizen IS. Values mirror deriveLifeState_ (citizenContextBuilder.js).
   // ageband stays for back-compat; band is the finer 6-band split (child/teen
   // finally addressable). Eval is case-insensitive; enum keys are canonical.
-  lifestate:    { kind: 'enum', values: { student: 1, working: 1, retired: 1, none: 1 } },
+  lifestate:    { kind: 'enum', values: { student: 1, working: 1, retired: 1, none: 1, unemployed: 1 } }, // engine.390 U8: looking-for-work rows key on lifestate=unemployed
   band:         { kind: 'enum', values: { child: 1, teen: 1, youth: 1, youngAdult: 1, adult: 1, senior: 1 } },
   occupation:   { kind: 'str' },     // citizen row Occupation (exact match, case-insensitive at eval)
   // engine.350 (builder 2026-11-18, on who draws a line about a named workplace: "Which ever it logical to

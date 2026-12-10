@@ -33,11 +33,14 @@ const sandbox = {
   Logger: { log: () => {} }, Math, JSON, Object, Array, String, Number, Date, isNaN, isFinite, parseInt, parseFloat, console, RegExp,
   safeRand_: ctx => (ctx && typeof ctx.rng === 'function') ? ctx.rng : (() => 0.6),
   inWorldStamp_: () => 'Y3C1',
+  ECONOMIC_PARAMETERS: JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'economic_parameters.json'), 'utf8')), // engine.390: the layoff tags the field from the job catalog
   queueAppendIntent_: (ctx, tab, row) => intents.push({ tab, row }),
 };
 vm.createContext(sandbox);
 for (const rel of [
   ['utilities', 'workLines.js'], // engine.380 Task 4
+  ['utilities', 'citizenDerivation.js'], // engine.390: economicParameters_ for the layoff's skill tag
+  ['utilities', 'unemployment.js'], // engine.390
   ['phase05-citizens', 'educationCareerEngine.js'],
   ['phase05-citizens', 'runCareerEngine.js'],
 ]) { const p = path.join(__dirname, '..', ...rel); vm.runInContext(fs.readFileSync(p, 'utf8'), sandbox, { filename: p }); }
@@ -61,7 +64,7 @@ assert('reconciliation rate-limited', /Math\.min\(shortfall, 2\)/.test(src));
 
 // ── fixtures ────────────────────────────────────────────────────────────────
 const H = ['POPID', 'First', 'Last', 'Neighborhood', 'RoleType', 'Status', 'Tier', 'BirthYear', 'CareerStage', 'YearsInCareer',
-  'EducationLevel', 'LastPromotionCycle', 'LifeHistory', 'LastUpdated', 'ClockMode', 'EconomicProfileKey', 'Income', 'NetWorth', 'WealthLevel', 'EmployerBizId', 'SkillTags'];
+  'EducationLevel', 'LastPromotionCycle', 'LifeHistory', 'LastUpdated', 'ClockMode', 'EconomicProfileKey', 'Income', 'NetWorth', 'WealthLevel', 'EmployerBizId', 'SkillTags', 'UnemployedSinceCycle', 'LastPay']; // engine.390 columns
 const I = n => H.indexOf(n);
 const CYCLE = 200;
 function row(o) {
@@ -78,7 +81,7 @@ function ctxWith(rows, bl, rollSeq) {
   let i = 0;
   const seq = rollSeq || [0.6];
   return {
-    ctx: { ledger: { headers: H.slice(), rows: rows.map(r => r.slice()), dirty: false }, summary: {}, config: { cycleCount: CYCLE }, now: 'C' + CYCLE,
+    ctx: { ledger: { headers: H.slice(), rows: rows.map(r => r.slice()), dirty: false }, summary: {}, config: { cycleCount: CYCLE, unemploymentBenefitShare: 0.40, unemploymentBenefitCycles: 26, unemployedCatchUpCycle: 0, unemployedCatchUpSkip: 'POP-00508,POP-00509,POP-00510,POP-01058' }, /* engine.390 dials */ now: 'C' + CYCLE,
       ss: { getSheetByName: n => n === 'Business_Ledger' ? { getDataRange: () => ({ getValues: () => bl.map(r => r.slice()) }) } : null } },
     roll: () => seq[Math.min(i++, seq.length - 1)],
   };
@@ -122,7 +125,12 @@ const bl = rows => [BLH].concat(rows);
   const out = applyEmployerSuccess_(ctx, CYCLE, roll, log, S, 1);
   const g = p => ctx.ledger.rows.find(r => r[I('POPID')] === p);
   assert('one layoff', out.layoffs === 1 && out.promotions === 0, JSON.stringify(out));
-  assert('P2 (level 1) is the victim: income ×0.84, employer cleared', Number(g('P2')[I('Income')]) === Math.round(45000 * 0.84) && g('P2')[I('EmployerBizId')] === '', g('P2')[I('Income')] + '/' + g('P2')[I('EmployerBizId')]);
+  // engine.390 (U1/U5): the benefit replaces the ×0.84 cut — 0.40 of the full 45,000, LastPay the full pay, Status Unemployed;
+  // the cut roll (0.5) is still drawn, so the stream after it is unchanged.
+  assert('P2 (level 1) is the victim: Unemployed on the benefit (0.40 × 45000), LastPay 45000, employer cleared',
+    Number(g('P2')[I('Income')]) === Math.round(45000 * 0.40) && Number(g('P2')[I('LastPay')]) === 45000 && g('P2')[I('Status')] === 'Unemployed' &&
+    g('P2')[I('EmployerBizId')] === '', // this fixture carries no FormerEmployerBizId column; the move is checked in unemployment.test.js 8.2
+    [g('P2')[I('Income')], g('P2')[I('LastPay')], g('P2')[I('Status')], g('P2')[I('EmployerBizId')]].join('/'));
   assert('Career-Layoff log row', log.length === 1 && log[0][3] === 'Career-Layoff' && /Da Dough/.test(log[0][4]), JSON.stringify(log));
   assert('businessDelta lost', S.careerSignals.businessDeltas['BIZ-1'].lost === 1 && S.careerSignals.layoffs === 1);
   assert('others keep employer + income', g('P1')[I('EmployerBizId')] === 'BIZ-1' && Number(g('P1')[I('Income')]) === 60000 && g('P3')[I('EmployerBizId')] === 'BIZ-1');
@@ -366,6 +374,7 @@ const DIE_WAKE = {};
     'utilities/cycleModes.js', 'phase05-citizens/judicialLifecycle.js', // engine.254 Task 6b: the custody dismissal pass
     'phase05-citizens/runCivicRoleEngine.js', // engine.286 Task 2: the promotion die's shared roll
     'utilities/workLines.js', // engine.380 Task 4
+    'utilities/unemployment.js', // engine.390
     'phase05-citizens/runCareerEngine.js'
   ]) {
     const filename = path.join(__dirname, '..', rel);
@@ -384,7 +393,7 @@ const DIE_WAKE = {};
     errors.length = 0; writes.length = 0;
     let draw = 0;
     const business = [BLH.slice(), (bizOver || ['BIZ-SYNTHETIC-W1', 'Synthetic W1 Business', 'Bakery', 'Temescal']).concat([stated, 50000, 100000, growth])];
-    const ctx = { mode: {}, config: Object.assign({ cycleCount: 200, judicialDismissAfterCycles: 3 }, LIFE_EVENT_OFF, cfgOver || {}), now: 'C200',
+    const ctx = { mode: {}, config: Object.assign({ cycleCount: 200, judicialDismissAfterCycles: 3, unemploymentBenefitShare: 0.40, unemploymentBenefitCycles: 26, unemployedCatchUpCycle: 0, unemployedCatchUpSkip: 'POP-00508,POP-00509,POP-00510,POP-01058' /* engine.390 dials */ }, LIFE_EVENT_OFF, cfgOver || {}), now: 'C200',
       cache: { getData: tab => tab === 'Judicial_Ledger' ? { exists: true, values: [w.JUDICIAL_CASE_FIELDS_.slice()] } : { exists: false, values: [] } },
       summary: { absoluteCycle: 200, maneuver: { byPop: maneuver || {} } },
       rng: () => draw < sequence.length ? sequence[draw++] : 0.999,
@@ -426,18 +435,18 @@ const DIE_WAKE = {};
     'Career-Layoff', { drive: -2, composure: -5 },
     ctx => ctx.summary.careerSignals.employerSuccess.layoffs === 0 && ctx.summary.careerSignals.headcountWriteBack.fired === 1);
   proveFold('W1a same-field hire reaches the cell and folds once with drive4 composure2',
-    run(fixture({ EmployerBizId: '', SkillTags: 'Food & Culture', RoleType: 'Baker' }), 100, 52, [0.999, 0.999, 0.5]),
+    run(fixture({ EmployerBizId: '', Status: 'Unemployed' /* engine.390: the pool is Status Unemployed */, SkillTags: 'Food & Culture', RoleType: 'Baker' }), 100, 52, [0.999, 0.999, 0.5]),
     'Career-Hired', { drive: 4, composure: 2 },
     ctx => ctx.summary.careerSignals.rehires.hired === 1 && ctx.summary.careerSignals.rehires.crossField === 0);
   proveFold('W1a willing field change reaches the cell and folds once with drive3 openness3',
-    run(fixture({ EmployerBizId: '', SkillTags: 'Healthcare', RoleType: 'Nurse' }), 100, 52, [0.999, 0.999, 0.5],
+    run(fixture({ EmployerBizId: '', Status: 'Unemployed' /* engine.390 */, SkillTags: 'Healthcare', RoleType: 'Nurse' }), 100, 52, [0.999, 0.999, 0.5],
       { 'SYNTHETIC-W1-CAREER': { posture: 'climb', openness: 80 } }),
     'Career-FieldChange', { drive: 3, openness: 3 },
     ctx => ctx.summary.careerSignals.rehires.hired === 1 && ctx.summary.careerSignals.rehires.crossField === 1);
 
   // engine.290 move 7 — a field-change hire into BART takes the train job, not the bus job.
   {
-    const bart = run(fixture({ EmployerBizId: '', SkillTags: 'Healthcare', RoleType: 'Nurse' }), 100, 52, [0.999, 0.999, 0.5],
+    const bart = run(fixture({ EmployerBizId: '', Status: 'Unemployed' /* engine.390 */, SkillTags: 'Healthcare', RoleType: 'Nurse' }), 100, 52, [0.999, 0.999, 0.5],
       { 'SYNTHETIC-W1-CAREER': { posture: 'climb', openness: 80 } }, null, ['BIZ-00014', 'BART Oakland Division', 'Public Transit', 'Downtown']);
     const r0 = bart.ctx.ledger.rows[0];
     const role = r0[ix('RoleType')];
@@ -528,16 +537,19 @@ const DIE_WAKE = {};
   }
 
   const latestLayoff = careerState + '\nC199 — [Career-Layoff] Synthetic prior job loss';
-  const laidOff = run(fixture({ EmployerBizId: '', SkillTags: 'Food & Culture', Income: 40000, LifeHistory: latestLayoff }), 0, 1, [0.999, 0.999]);
+  const laidOff = run(fixture({ EmployerBizId: '', Status: 'Unemployed' /* engine.390: the pool is Status Unemployed */, SkillTags: 'Food & Culture', Income: 40000, LifeHistory: latestLayoff }), 0, 1, [0.999, 0.999]);
   const selfEmployed = run(fixture({ EmployerBizId: '', SkillTags: 'Food & Culture', Income: 60000 }), 0, 1, [0.999, 0.999]);
   const rehired = run(fixture({ EmployerBizId: '', SkillTags: 'Food & Culture', Income: 60000,
     LifeHistory: latestLayoff + '\nC199 — [Career-Hired] Synthetic subsequent independent work' }), 0, 1, [0.999, 0.999]);
   const pressureCount = result => result.ctx.summary.careerSignals.rehires.pressureTagged;
   const pressureLine = result => /C200 — \[Stumble\]/.test(result.ctx.ledger.rows[0][ix('LifeHistory')]);
-  assert('W1b positive-income latest-layoff gets unemployed pressure; independent earner and later hire do not',
+  // engine.390 (U3/U4): the matcher pool is Status Unemployed — an Active citizen with a blank key (the independent earner,
+  // the one hired since) is not in it, so the pool is empty, no rehire record is written and no pressure line lands.
+  const noPool = result => result.ctx.summary.careerSignals.rehires === undefined;
+  assert('W1b an Unemployed citizen with a latest layoff gets unemployed pressure; an Active independent earner and a later hire are not in the pool',
     pressureCount(laidOff) === 1 && pressureLine(laidOff) &&
-    pressureCount(selfEmployed) === 0 && !pressureLine(selfEmployed) && pressureCount(rehired) === 0 && !pressureLine(rehired),
-    JSON.stringify({ laidOff: pressureCount(laidOff), independent: pressureCount(selfEmployed), laterHire: pressureCount(rehired) }));
+    noPool(selfEmployed) && !pressureLine(selfEmployed) && noPool(rehired) && !pressureLine(rehired),
+    JSON.stringify({ laidOff: pressureCount(laidOff), independentPool: !noPool(selfEmployed), laterHirePool: !noPool(rehired) }));
 
   // engine.201 W2 regression: reuse the full W1 career VM, never call the new helper directly.
   for (const site of ['employer-success', 'headcount-reconciliation']) {

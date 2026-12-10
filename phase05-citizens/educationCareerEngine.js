@@ -613,6 +613,10 @@ function detectCareerMobility_(ctx, cycle, rng) {
     // stale 'retired' stage is still read).
     if (status === 'retired') continue;
     if (status !== 'active' && iCareerStage >= 0 && String(row[iCareerStage] || '').trim().toLowerCase() === 'retired') continue;
+    // engine.390 (U3, agy §6.3): out of work has no promotion clock to stall on — Unemployed, or in care / custody with
+    // the marker. Their CareerMobility cell keeps the value it holds; the hook rolls they no longer draw shift the stream.
+    var iUnempSince390m = ctx.ledger.headers.indexOf('UnemployedSinceCycle');
+    if (outOfWork_(status, iUnempSince390m >= 0 ? row[iUnempSince390m] : '')) continue;
 
     var lastPromotion = iLastPromotion >= 0 ? (Number(row[iLastPromotion]) || 0) : 0;
     var careerStage = iCareerStage >= 0 ? (row[iCareerStage] || 'mid-career') : 'mid-career';
@@ -1148,10 +1152,11 @@ function credentialRank_(v) {
 }
 
 function settleAdulthood_(ctx, cycle, rng) {
-  var results = { settled: 0, rich: 0, solid: 0, rough: 0 };
+  var results = { settled: 0, rich: 0, solid: 0, rough: 0, unemployed: 0 };
   var header = ctx.ledger.headers;
   var rows = ctx.ledger.rows;
   if (!rows.length) return results;
+  var dials390 = unemploymentDials_(ctx), ux390 = unemploymentCols_(header); // engine.390: read before any row moves
   var idx = function(n) { return header.indexOf(n); };
   var iPop = idx('POPID'), iBirth = idx('BirthYear'), iLife = idx('LifeHistory'),
       iStatus = idx('Status'), iHH = idx('HouseholdId'), iSQ = idx('SchoolQuality'),
@@ -1369,6 +1374,9 @@ function settleAdulthood_(ctx, cycle, rng) {
     if (iTags2 >= 0 && !String(row[iTags2] || '').trim()) {
       row[iTags2] = fieldPick.field || settleSkillTag_(row[iRole]);
     }
+    // engine.390 (U4, builder 2026-12-09): an 18-year-old with no tracked opening starts Unemployed — the benefit off
+    // the pay just priced for the job they are looking for, in the hire pool from next Cycle.
+    if (!settledBiz) { beginUnemployment_(row, ux390, cycle, Number(row[iInc]) || 0, dials390); results.unemployed++; }
 
     // engine.380 R6 ("Name employer; fix wording", builder 2026-12-09): the line names the business that took
     // them on; seeking work, it never says "first paycheck in hand".

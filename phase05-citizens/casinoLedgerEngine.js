@@ -453,7 +453,7 @@ function casinoStake_(income, netWorth, wealthLevel, rng, posture, tilt) {
 }
 
 function casinoEligible_(status, age, income, netWorth, employerBizId, marketFamily, isPilot) {
-  if (String(status || '').toLowerCase() !== 'active') return false;
+  if (!/^(active|unemployed)$/.test(String(status || '').trim().toLowerCase())) return false; // engine.390 U7: the out of work still bet
   var st = String(status || '').toLowerCase();
   if (st === 'deceased' || st === 'traded' || st === 'pending') return false;
   if (!(Number(age) >= 18)) return false;
@@ -706,7 +706,7 @@ function undockedEligible_(row, li, ageYear) {
   if (iP < 0 || iS < 0 || iB < 0 || iH < 0) return false;
   var pid = String(row[iP] || '').trim().toUpperCase();
   if (!/^POP-\d+$/.test(pid)) return false;
-  if (String(row[iS] || '').trim() !== 'Active') return false;
+  if (!/^(Active|Unemployed)$/.test(String(row[iS] || '').trim())) return false; // engine.390 U7: in the UNDOCKED cast too
   var by = Number(row[iB]) || 0;
   if (!(by > 0) || by > ageYear - UNDOCKED_MIN_AGE) return false;
   if (!String(row[iH] || '').trim()) return false;

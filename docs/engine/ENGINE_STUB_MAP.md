@@ -1,6 +1,6 @@
 # Engine Stub Map
 
-**Generated:** 2026-12-09 by `scripts/stubEngine.js` (mechanical scan — no LLM, no memory).
+**Generated:** 2026-12-10 by `scripts/stubEngine.js` (mechanical scan — no LLM, no memory).
 
 **Purpose:** Per-function ctx footprint + sheet targets + RNG usage across every engine JS file. Regenerate with `node scripts/stubEngine.js` after any engine change.
 
@@ -120,6 +120,9 @@
   Sheets: World_Config
 
 - **ensureEngine369Config_(ss)**
+  Sheets: World_Config
+
+- **ensureEngine390Config_(ss)**
   Sheets: World_Config
 
 - **ensureEngine95Config_(ss)**
@@ -1149,7 +1152,7 @@
 
 - **runGenerationalEngine_(ctx)**
   Reads: S.cycleId, S.generationalEvents, S.holiday, S.holidayPriority, S.hospitalEvents, S.isCreationDay, S.isFirstFriday, S.month, S.season, S.sportsSeason, S.storyHooks, S.weatherEvents
-  Writes: S.generationalEvents, S.hospitalEvents, S.storyHooks
+  Writes: S.generationalEvents, S.hospitalEvents, S.retireeCatchUp, S.storyHooks
   Config: ctx.config.cycleCount
   Sheets: Household_Ledger
 
@@ -1182,6 +1185,17 @@
 - **pensionShareFor_(ctx, clockMode)**
 
 - **applyRetirementLife_(ctx, row, tier, ix)**
+
+- **retireeCatchUpDials_(ctx)**
+
+- **retireeOldTitle_(title)**
+
+- **retireeCatchUpLine_(title)**
+
+- **retireeLoggedRetirements_(ctx)**
+  Sheets: LifeHistory_Log
+
+- **runRetireeCatchUp_(ctx, dials, ix, cycle, cal)**
 
 - **checkDeath_(ctx, popId, age, lifeHistory, tier, cal)**
 
@@ -1748,6 +1762,9 @@
   Sheets: Generic_Citizens, LifeHistory_Log
   RNG: ctx.rng / safeRand_(ctx)
 
+- **placePromotedAdult390_(ctx, newRow, idxL, occ, neigh, seed, cycle, state)**
+  Reads: S.careerSignals
+
 - **selectFloorWaveRows_(ctx, gVals, gNeigh, gStat, gSex, gEmergedCycle, cycle, rng, gBirthYear, gAge)**
   Config: ctx.config.hoodCitizenFloor, ctx.config.hoodFloorPromotePerCycle
 
@@ -2138,7 +2155,7 @@
   Reads: S.biasIntents, S.bizIdByName, S.bizOpenIds, S.businessClosures, S.canonHoods, S.chaosTransit, S.citizenEventMemory, S.citizenEvents, S.cityDynamics, S.contentLedger, S.crimeByNeighborhood, S.crimeMetrics, S.cycle, S.cycleActiveCitizens, S.cycleId, S.economicMood, S.engine299, S.eventsGenerated, S.faithEvents, S.faithExposures, S.holiday, S.holidayPriority, S.hoodSpots, S.initiativeEvents, S.isCreationDay, S.isFirstFriday, S.localEntities, S.neighborhoodDynamics, S.neighborhoodState, S.neighborhoodWeather, S.previousEvening, S.season, S.sharedMoments, S.sportsAftermath, S.sportsCity, S.sportsFeedEntries, S.sportsSeason, S.sportsSeasonByTeam, S.sportsSentimentBoost, S.sportsWeek, S.sportsWeekBars, S.storyHooks, S.templateCooldowns, S.transitState, S.undockedBoard, S.undockedFeedEntries, S.undockedPilotNight, S.undockedPilots, S.weather, S.worldEvents
   Writes: S.biasIntents, S.citizenEventMemory, S.citizenEvents, S.cycleActiveCitizens, S.engine299, S.eventsGenerated, S.faithExposures, S.folkMemory, S.householdMoments, S.minorsSkippedTexture, S.sharedMoments, S.spotPicks, S.storyHooks, S.templateCooldowns
   Config: ctx.config.cycleCount, ctx.config.eclExclusiveMinLines, ctx.config.eclExclusivePools, ctx.config.folkMemoryWindow, ctx.config.gcSurfaceChance, ctx.config.hoodFloorSurfaceQuota, ctx.config.momentWhenByKind, ctx.config.rngSeed, ctx.config.undockedPilotLinesFromNight
-  Sheets: Community_Programs, Content_Telemetry, Faith_Organizations, Generic_Citizens, LifeHistory_Log, Spot_Picks
+  Sheets: Business_Ledger, Community_Programs, Content_Telemetry, Faith_Organizations, Generic_Citizens, LifeHistory_Log, Spot_Picks
   RNG: ctx.rng / safeRand_(ctx)
 
 - **pickUnderFloorGc_(ctx, pool, rng)**
@@ -2259,6 +2276,9 @@
 - **applyOwnerDraw_(ctx, cycle)**
   Config: ctx.config.ownerDrawShare
   Sheets: Business_Ledger, Heritage_Ledger, LifeHistory_Log
+
+- **endUnemploymentBenefits_(ctx, cycle, drawRows)**
+  Sheets: LifeHistory_Log
 
 - **calculateIncomeFromBand_(incomeBand, tier, rng)**
 
@@ -2414,7 +2434,7 @@
 
 - **ensureFundGrantColumns_(sheet, header)**
 
-- **planFundDisbursement_(header, rows, program, cycle, hoodOf, savingsOf)**
+- **planFundDisbursement_(header, rows, program, cycle, hoodOf, savingsOf, outOfWorkOf)**
 
 - **applyFundDisbursement_(ctx, cycle)**
 
@@ -2422,7 +2442,7 @@
   Reads: S.canonHoods, S.initiativeDisbursement
   Sheets: Household_Ledger, Initiative_Tracker, LifeHistory_Log
 
-- **detectHouseholdStress_(ss, households)**
+- **detectHouseholdStress_(ss, households, outOfWork)**
 
 - **dissolveStressedHouseholds_(ctx, stressedHouseholds, cycle, rng)**
   Sheets: Household_Ledger
@@ -2789,7 +2809,9 @@
 
 - **latestCareerMoveIsLayoff_(lifeHistory)**
 
-- **careerRecordLayoff_(ctx, row, cols, cycle, text, logRows)**
+- **runUnemployedCatchUp_(ctx, cycle, logRows)**
+
+- **careerRecordLayoff_(ctx, row, cols, cycle, text, logRows, payBefore)**
 
 - **applyCustodyDismissals_(ctx, cycle, S, logRows)**
   Reads: S.careerSignals, S.eventsGenerated
@@ -2829,7 +2851,7 @@
 
 - **runCareerEngine_(ctx)**
   Reads: S.absoluteCycle, S.businessDeclines, S.careerSignals, S.cityDynamics, S.civicOpenSlots, S.cycleId, S.demographicDrift, S.economicMood, S.engine299, S.eventsGenerated, S.holiday, S.holidayPriority, S.isCreationDay, S.isFirstFriday, S.season, S.weather, S.weatherMood, S.worldEvents
-  Writes: S.careerEvents, S.careerSignals, S.engine299, S.eventsGenerated
+  Writes: S.careerEvents, S.careerSignals, S.engine299, S.eventsGenerated, S.unemployedCatchUp
   Config: ctx.config.cycleCount, ctx.config.rngSeed
   Sheets: Business_Ledger, Initiative_Tracker, LifeHistory_Log
   RNG: ctx.rng / safeRand_(ctx)
@@ -2942,7 +2964,7 @@
 
 - **selectYouthEventType_(age, month, rng)**
 
-- **pickYouthEvent_(type, rng, ageOrStage)**
+- **pickYouthEvent_(type, rng, ageOrStage, hasJob)**
 
 - **generateYouthOutcome_(eventType, rng)**
 
@@ -5020,6 +5042,37 @@
 ### tier1EssenceEvents.js
 _No top-level function declarations found (helper/constants file)._
 
+### unemployment.js
+- **isUnemployedStatus_(status)**
+
+- **unemployedSinceOf_(cell)**
+
+- **outOfWork_(status, sinceCell)**
+
+- **unemploymentDials_(ctx)**
+
+- **unemployedCatchUpDials_(ctx)**
+
+- **unemploymentCols_(header)**
+
+- **requireUnemploymentCols_(ux, who)**
+
+- **unemployedSkillTag_(role)**
+
+- **beginUnemployment_(row, ux, cycle, payBefore, dials)**
+
+- **endUnemployment_(row, ux)**
+
+- **unemployedWageBase_(row, ux, header, popId, stage)**
+
+- **restoreStatusFor_(prior, row, ux)**
+
+- **unemployedPensionBase_(row, ux)**
+
+- **outOfWorkPopIds_(header, rows)**
+
+- **householdOutOfWork_(membersRaw, head, set)**
+
 ### utilityFunctions.js
 - **pickRandom_(arr, rng)**
 
@@ -5067,6 +5120,30 @@ _No top-level function declarations found (helper/constants file)._
 
 - **doPost(e)**
 
+### workLines.js
+- **employerClassOf_(employerBizId)**
+
+- **isWorkLifeLine_(text)**
+
+- **isWorkplaceLine_(text)**
+
+- **retiredLife_(roleType, status)**
+
+- **outOfWorkLine_(statusLower, unemployedSince)**
+
+- **workLineFits_(employerBizId, roleType, status, age, unemployedSince)**
+
+- **worksAtAll_(employerBizId, roleType, status, age, unemployedSince)**
+
+- **hasJobOfRecord_(employerBizId)**
+
+- **workLinePool_(pool, fits, works)**
+
+- **employerNameById_(ctx, bizId)**
+  Sheets: Business_Ledger
+
+- **employerOfRecordLabel_(ctx, bizId)**
+
 ### writeIntents.js
 - **initializePersistContext_(ctx)**
 
@@ -5098,5 +5175,5 @@ _No top-level function declarations found (helper/constants file)._
 
 ---
 
-**Files scanned:** 179
-**Functions mapped:** 1861
+**Files scanned:** 181
+**Functions mapped:** 1896

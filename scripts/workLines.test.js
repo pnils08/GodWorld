@@ -93,7 +93,7 @@ ok(youth.indexOf('pool = workLinePool_(pool, hasJob === true);') > 0 && youth.in
 ok((youth.match(/pickYouthEvent_\([^)]*hasJob === true\)/g) || []).length === 2, 'R4: both youth callers pass the job');
 
 const gce = R('phase05-citizens/generateCitizensEvents.js');
-ok(gce.indexOf('!workLineFits_(iEmployerBizCond >= 0 ? row[iEmployerBizCond] : "", occupation, status, null));') > 0, 'evening: no overheard coworkers where the job does not fit (the noCoworkers argument)');
+ok(gce.indexOf('!workLineFits_(iEmployerBizCond >= 0 ? row[iEmployerBizCond] : "", occupation, status, null, iUnempSince390 >= 0 ? row[iUnempSince390] : ""));') > 0, 'evening: no overheard coworkers where the job does not fit (the noCoworkers argument; engine.390: nor out of work)');
 ok(gce.indexOf('occupationPoolFor_(occupation, workLineFits_(iEmployerBizCond >= 0 ? row[iEmployerBizCond] : "", occupation, status, null))') > 0 && gce.indexOf('if (workFits === false) list = workLinePool_(list, false, true);') > 0, 'by-title work moments: a self-employed citizen draws no shift / coworker flavour');
 const flav = W.workLinePool_(['a late reservation that changed the shift', 'a regular who tipped in cash'], false);
 ok(flav.length === 1 && flav[0] === 'a regular who tipped in cash', '"changed the shift" is a work-shift flavour; the rest stays');
@@ -131,5 +131,16 @@ const edu = R('phase05-citizens/educationCareerEngine.js');
 ok(edu.indexOf("lineSeeking: 'stepped into adult life steady'") > 0, 'R6: the steady band has a no-paycheck wording');
 ok(edu.indexOf("((!settledBiz && b.lineSeeking) ? b.lineSeeking : b.line)") > 0 && edu.indexOf("(settledName ? ' at ' + settledName : '')") > 0, 'R6: seeking work drops the paycheck; placed names the business');
 // (run end to end in scripts/educationLoop.test.js: the settled kid's line names the clinic from the pool's own read — agy F2/F6)
+
+// engine.390 (U3): out of work — Status Unemployed, or in care / custody with the UnemployedSinceCycle marker — has no
+// boss, coworker, shift, paycheck or workplace, whatever the title says; a blank or unreadable marker is not out of work.
+ok(W.workLineFits_('', 'Barista', 'Unemployed', 30) === false, 'engine.390: Status Unemployed — no work-life line');
+ok(W.workLineFits_('', 'Barista', ' unemployed ', 30) === false, 'engine.390: the Status is read trimmed, any case');
+ok(W.worksAtAll_('', 'Barista', 'Unemployed', 30) === false, 'engine.390: Status Unemployed — no workplace line');
+ok(W.workLineFits_('', 'Barista', 'hospitalized', 30, 121) === false, 'engine.390: in care with the marker — no work-life line');
+ok(W.worksAtAll_('', 'Barista', 'detained', 30, '121') === false, 'engine.390: in custody with the marker (a text cell) — no workplace line');
+ok(W.workLineFits_('', 'Barista', 'hospitalized', 30, '') === true, 'engine.390: in care with no marker keeps the R2a reading (titled blank-employer adult)');
+ok(W.workLineFits_('', 'Barista', 'Active', 30, 'x') === true && W.workLineFits_('', 'Barista', 'Active', 30, 0) === true, 'engine.390: an unreadable or 0 marker is not out of work');
+ok(W.workLineFits_('BIZ-00015', 'Nurse', 'Active', 40, '') === true, 'engine.390: a ledger employer with no marker is unchanged');
 
 console.log('workLines.test.js: ' + n + ' assertions passed');

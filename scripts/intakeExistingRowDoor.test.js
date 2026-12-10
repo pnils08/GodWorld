@@ -35,7 +35,7 @@ const sandbox = {
   requireTab_: (ss, name) => ss.getSheetByName(name),
   nextPopIdLocked_: require('../utilities/popIdAllocator').nextPopIdLocked_,
 };
-const src = R('phase01-config/advanceSimulationCalendar.js') + '\n' + R('utilities/citizenDerivation.js') + '\n' + R('phase05-citizens/processAdvancementIntake.js');
+const src = R('phase01-config/advanceSimulationCalendar.js') + '\n' + R('utilities/citizenDerivation.js') + '\n' + R('utilities/unemployment.js') + '\n' + R('phase05-citizens/processAdvancementIntake.js'); // engine.390
 const E = new Function(...Object.keys(sandbox), src + '\nreturn { processAdvancementRows_, readAdvBusinessBook_ };')(...Object.values(sandbox));
 
 let pass = 0, fail = 0;
@@ -88,7 +88,7 @@ function world(advRows, opts) {
   const ctx = {
     ledger: { headers: SL.slice(), rows: ledgerRows, dirty: false },
     summary: { cycleId: CYCLE, neighborhoodState: {}, storyHooks: [], careerSignals: { businessDeltas: {} } },
-    config: { cycleCount: CYCLE }, now: 'C' + CYCLE,
+    config: { cycleCount: CYCLE, unemploymentBenefitShare: 0.40, unemploymentBenefitCycles: 26, unemployedCatchUpCycle: 0, unemployedCatchUpSkip: 'POP-00508,POP-00509,POP-00510,POP-01058' }, // engine.390 dials now: 'C' + CYCLE,
     rng: () => seq[(i++) % seq.length],
     ss: { getSheetByName: (n) => sheets[n] || null, insertSheet: (n) => { sheets[n] = mkSheet([]); return sheets[n]; } },
   };

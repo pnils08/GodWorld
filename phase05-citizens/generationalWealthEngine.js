@@ -147,6 +147,11 @@ function processGenerationalWealth_(ctx) {
   // books; a heritage owner keeps their income and collects the gains on top.
   results.ownerDraw = applyOwnerDraw_(ctx, cycle);
 
+  // Step 1.8 (engine.390, U1/U5): the benefit ends unemploymentBenefitCycles after UnemployedSinceCycle — Income 0,
+  // once, with one line. After the owner draw (re-review §2.1: the income rule runs before it and cannot know who the
+  // books pay), skipping every row the draw paid this Cycle: an owner keeps the draw (engine.369 ruling 3's reading).
+  results.benefitEnded = endUnemploymentBenefits_(ctx, cycle, results.ownerDraw && results.ownerDraw.drawRows);
+
   // engine.61 T5 (S321): capture WealthLevel before Step 2 recomputes it —
   // the diff is what mobility tracking reads at Step 5.
   var prevWealthLevels = captureWealthLevels_(ctx);
@@ -416,7 +421,8 @@ function processMoneyLoop_(ctx, cycle) {
 
   for (var r = 0; r < rows.length; r++) {
     var row = rows[r];
-    if (String(row[iStatus] || 'active').toLowerCase() !== 'active') continue;
+    var mlSt390 = (String(row[iStatus] == null ? '' : row[iStatus]).trim() || 'active').toLowerCase();
+    if (mlSt390 !== 'active' && mlSt390 !== 'unemployed') continue; // engine.390: out of work keeps the same money life (savings, debt, default)
     var by = iBirth >= 0 ? (Number(row[iBirth]) || 0) : 0;
     if (by > 0 && (simYear - by) < 18) continue; // minors hold no money loop
 
@@ -598,6 +604,7 @@ function calculateCitizenIncomes_(ctx) {
   var iClockMode = idx('ClockMode');      // engine.135 D5
   var iCareerStage = idx('CareerStage');  // engine.135 D5
   var iNbhd = idx('Neighborhood'), iRoleType = idx('RoleType'), iSkillTags = idx('SkillTags'), iPopId = idx('POPID'); // engine.135 D2
+  var iUnempSince390 = idx('UnemployedSinceCycle'); // engine.390
 
   if (iIncome < 0 || iLife < 0) return { updated: 0 };
 
@@ -637,6 +644,9 @@ function calculateCitizenIncomes_(ctx) {
       continue;
     }
     if (status === 'inactive' || status === 'retired') continue;
+    // engine.390 (U1): an out-of-work citizen's Income is the benefit (then 0, by the pass after the owner draw) —
+    // never re-priced here as a wage by the fill below. In care or custody the marker says so (Status is theirs).
+    if (outOfWork_(status, iUnempSince390 >= 0 ? row[iUnempSince390] : '')) continue;
 
     // Minors earn nothing (S318 age gate; floor raised 16→18 by S320
     // kid-age ruling). Missing BirthYear is treated as adult — same
@@ -822,8 +832,8 @@ function applyTrackedEmployerFloor_(ctx, hold) {
     var row = rows[r];
     if (!row || !Array.isArray(row)) continue;
     if (isSportsLayerRow_(row, iClock, iEcon)) continue; // engine.162: GAME only; CIVIC/MEDIA rejoined 2026-09-04
-    var status = String(row[iStatus] || 'active').toLowerCase();
-    if (status === 'deceased' || status === 'retired' || status === 'inactive') continue;
+    var status = (String(row[iStatus] == null ? '' : row[iStatus]).trim() || 'active').toLowerCase(); // engine.390: trimmed (agy §2.2)
+    if (status === 'deceased' || status === 'retired' || status === 'inactive' || status === 'unemployed') continue; // engine.390: a benefit is not a wage to floor
     if (hospitalIncomeHit_(status, row[iStatusStart], row[iLife])) continue;
     var tier = iTier >= 0 ? Number(row[iTier]) : 4;
     if (tier === 1 || tier === 2) continue;
@@ -1060,8 +1070,8 @@ function applyUntrackedJobReference_(ctx, hold) {
     var row = rows[r];
     if (!row || !Array.isArray(row)) continue;
     if (isSportsLayerRow_(row, iClock, iEcon)) continue; // engine.162: GAME only; CIVIC/MEDIA rejoined 2026-09-04
-    var status = String(row[iStatus] || 'active').toLowerCase();
-    if (status === 'deceased' || status === 'retired' || status === 'inactive') continue;
+    var status = (String(row[iStatus] == null ? '' : row[iStatus]).trim() || 'active').toLowerCase(); // engine.390: trimmed (agy §2.2)
+    if (status === 'deceased' || status === 'retired' || status === 'inactive' || status === 'unemployed') continue; // engine.390: a benefit is not a wage to floor
     if (hospitalIncomeHit_(status, row[iStatusStart], row[iLife])) continue;
     var tier = iTier >= 0 ? Number(row[iTier]) : 4;
     if (tier === 1 || tier === 2) continue;
@@ -1156,7 +1166,7 @@ function businessProfit_(rev, empCount, avgSalary) {
 
 function applyOwnerDraw_(ctx, cycle) {
   var drawShare = null;   // engine.360: read from World_Config at the first business with a profit
-  var out = { businesses: 0, owners: 0, paid: 0, gains: 0, unresolved: 0 };
+  var out = { businesses: 0, owners: 0, paid: 0, gains: 0, unresolved: 0, drawRows: [] }; // engine.390: drawRows = every row the books set a draw for this Cycle
   var header = ctx.ledger && ctx.ledger.headers, rows = ctx.ledger && ctx.ledger.rows;
   if (!header || !rows || !rows.length) return out;
   var idx = function(n) { return header.indexOf(n); };
@@ -1249,6 +1259,7 @@ function applyOwnerDraw_(ctx, cycle) {
       ownerPay.names[pk].push(bizName);
     }
   }
+  out.drawRows = ownerPay.rows.slice(); // engine.390 (re-review §2.1): the benefit-end pass skips an owner the books pay
   for (var p = 0; p < ownerPay.rows.length; p++) {
     var orw2 = ownerPay.rows[p];
     var draw = ownerPay.total[p];
@@ -1271,6 +1282,44 @@ function applyOwnerDraw_(ctx, cycle) {
     }
   }
   if (out.paid || out.gains) Logger.log('applyOwnerDraw_ engine.96 T10: ' + out.businesses + ' businesses, ' + out.owners + ' owners, ' + out.paid + ' paid, ' + out.gains + ' gains, ' + out.unresolved + ' unresolved');
+  return out;
+}
+
+/**
+ * engine.390 (U1, U5): an out-of-work citizen whose benefit has run unemploymentBenefitCycles from UnemployedSinceCycle
+ * drops to Income 0, once (the Income > 0 test), with one [Benefit-Ended] line. A blank or unreadable since-cell is
+ * not out of work (unemployedSinceOf_). Rows the owner draw paid this Cycle are skipped. Draws nothing from ctx.rng.
+ */
+function endUnemploymentBenefits_(ctx, cycle, drawRows) {
+  var out = { ended: 0, ownerKept: 0 };
+  var header = ctx.ledger && ctx.ledger.headers, rows = ctx.ledger && ctx.ledger.rows;
+  if (!header || !rows || !rows.length) return out;
+  var ux = unemploymentCols_(header);
+  if (ux.since < 0 || ux.income < 0) return out;
+  var dials = unemploymentDials_(ctx);
+  var iLife = header.indexOf('LifeHistory'), iPop = header.indexOf('POPID'), iLastU = header.indexOf('LastUpdated'),
+      iFirst = header.indexOf('First'), iLast = header.indexOf('Last'), iHood = header.indexOf('Neighborhood');
+  var paid = drawRows || [];
+  for (var r = 0; r < rows.length; r++) {
+    var row = rows[r];
+    if (!row) continue;
+    var since = unemployedSinceOf_(row[ux.since]);
+    if (!since || Number(cycle) - since < dials.cycles) continue;
+    if ((Number(row[ux.income]) || 0) <= 0) continue;
+    if (paid.indexOf(row) >= 0) { out.ownerKept++; continue; }
+    row[ux.income] = 0;
+    if (iLastU >= 0) row[iLastU] = ctx.now;
+    var text = 'The unemployment benefit ran out.';
+    if (typeof appendCareerLifeLine_ === 'function' && iLife >= 0) appendCareerLifeLine_(ctx, row, iLife, cycle, 'Benefit-Ended', text);
+    if (typeof queueAppendIntent_ === 'function') {
+      var stamp = (typeof inWorldStamp_ === 'function') ? inWorldStamp_(ctx) : ('C' + cycle);
+      queueAppendIntent_(ctx, 'LifeHistory_Log', [stamp, iPop >= 0 ? row[iPop] : '',
+        ((iFirst >= 0 ? row[iFirst] : '') + ' ' + (iLast >= 0 ? row[iLast] : '')).trim(), 'Benefit-Ended', text,
+        iHood >= 0 ? (row[iHood] || '') : '', cycle]);
+    }
+    out.ended++;
+    ctx.ledger.dirty = true;
+  }
   return out;
 }
 
@@ -1770,7 +1819,8 @@ function trackWealthMobility_(ctx, cycle, prevLevels) {
   for (var r = 0; r < rows.length; r++) {
     var row = rows[r];
     if (!row || !Array.isArray(row)) continue;
-    if (String(row[iStatus] || 'active').toLowerCase() !== 'active') continue;
+    var wmSt390 = (String(row[iStatus] == null ? '' : row[iStatus]).trim() || 'active').toLowerCase();
+    if (wmSt390 !== 'active' && wmSt390 !== 'unemployed') continue; // engine.390: a fall after a job loss is mobility too
     var by = iBirth >= 0 ? (Number(row[iBirth]) || 0) : 0;
     if (by > 0 && (simYear - by) < 18) continue; // minors: no mobility arc yet
     var prev = prevLevels[String(row[iPop]).trim()];

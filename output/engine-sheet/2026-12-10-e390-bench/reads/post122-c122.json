@@ -1,0 +1,138 @@
+{
+ "label": "post122",
+ "cycle": 122,
+ "engineErrors": {
+  "before": 10,
+  "after": 10,
+  "newRows": []
+ },
+ "runLog": {
+  "rowsThisCycle": 2,
+  "lines": [
+   "engine.369 config ready: seeded 0 row(s)",
+   "engine.390 config ready: seeded 0 row(s)",
+   "engine.390 catch-up C122: {\\\"selected\\\":68,\\\"retired\\\":11,\\\"unemployed\\\":57,\\\"skipped\\\":1}"
+  ]
+ },
+ "runLogHead": [
+  "Cycle",
+  "StartedAt",
+  "State",
+  "Lifecycle",
+  "Part",
+  "Parts",
+  "RecordJSON"
+ ],
+ "layoffs": [],
+ "newRows": [
+  {
+   "pop": "POP-01266",
+   "age": 44,
+   "role": "Owner, Bellevue Coffee Roasters",
+   "emp": "BIZ-00245",
+   "status": "Active",
+   "income": 64900,
+   "lastPay": "",
+   "since": "",
+   "tags": "Small Business",
+   "clock": "ENGINE"
+  }
+ ],
+ "newAdultsNoEmployer": [],
+ "settledToAdult": [],
+ "statusTransitions": {
+  "Active->Unemployed": 57,
+  "Active->Retired": 11
+ },
+ "hires": [],
+ "stillUnemployed": [],
+ "countsNow": {
+  "Unemployed": 57,
+  "Retired": 51,
+  "sinceMarked": 57,
+  "lastPayMarked": 57
+ },
+ "workLines": {
+  "unemployedAtFire": 0,
+  "unemployedStartedThisFire": 57,
+  "scanned": 188,
+  "hits": [],
+  "bond": []
+ },
+ "unemployedLogTags": {
+  "Daily-Family-Up-M": 1,
+  "Neighborhood-Sociability-Up-M": 5,
+  "Personal-Warmth-Down-S": 6,
+  "Sports-Fandom-Up-S": 7,
+  "Neighborhood-Sociability-Down-S": 4,
+  "Civic Perception-Openness-Up-S": 4,
+  "Daily-Composure-Up-S": 1,
+  "Background-Sociability-Up-S": 1,
+  "Civic Perception-Openness-Down-S": 2,
+  "Neighborhood-Outabout-Up-S": 5,
+  "Daily-Warmth-Down-S": 2,
+  "Civic Perception-Outabout-Up-S": 1,
+  "Background-Composure-Up-S": 5,
+  "Civic Perception-Sociability-Up-S": 4,
+  "FirstFriday-Sociability-Down-S": 1,
+  "Civic Perception-Composure-Down-S": 2,
+  "PrevEvening-Composure-Down-S": 1,
+  "Personal-Integrity-Down-S": 2,
+  "Civic Perception-Warmth-Down-S": 1,
+  "Neighborhood-Composure-Down-S": 3,
+  "Lifestyle-Openness-Down-S": 8,
+  "Micro-Event-Composure-Down-S": 3,
+  "QoL-Composure-Down-S": 2,
+  "Civic Perception-Composure-Up-S": 5,
+  "Neighborhood-Sociability-Up-S": 8,
+  "Neighborhood-Outabout-Down-S": 5,
+  "Daily-Integrity-Up-S": 1,
+  "Daily-Family-Down-S": 3,
+  "Daily-Family-Up-S": 3,
+  "Daily-Drive-Up-S": 1,
+  "Background-Warmth-Up-S": 1,
+  "Personal-Warmth-Up-S": 3,
+  "Background-Outabout-Down-S": 3,
+  "Civic Perception-Drive-Up-S": 1,
+  "Lifestyle-Openness-Up-S": 1,
+  "Background-Drive-Down-S": 1,
+  "FirstFriday-Outabout-Up-S": 2,
+  "QoL-Drive-Up-S": 1,
+  "Daily-Sociability-Up-S": 1,
+  "Daily-Warmth-Up-S": 1,
+  "Civic Perception-Sociability-Down-S": 1,
+  "Neighborhood-Drive-Up-S": 2,
+  "Media-Warmth-Down-S": 1,
+  "Personal-Openness-Down-S": 2,
+  "Daily-Composure-Down-S": 1,
+  "PrevEvening-Fandom-Up-S": 1,
+  "Personal-Composure-Down-S": 1,
+  "Micro-Event-Composure-Up-S": 1,
+  "Bond": 3,
+  "Neighborhood-Openness-Up-S": 1,
+  "Strain": 1,
+  "Education-Drive-Down-S": 1,
+  "Cultural-Openness-Up-S": 1,
+  "Background-Openness-Up-S": 2,
+  "Unemployed": 57
+ },
+ "logTags": {
+  "Unemployed": 57,
+  "Retired": 11,
+  "Benefit-Ended": 0,
+  "Career-Layoff": 0,
+  "Retirement": 0
+ },
+ "decks": {
+  "seedRows": 51,
+  "hookRows": 43,
+  "seed": {
+   "stillLooking": 0,
+   "retiredFrom": 0
+  },
+  "hook": {
+   "stillLooking": 0,
+   "retiredFrom": 0
+  }
+ }
+}

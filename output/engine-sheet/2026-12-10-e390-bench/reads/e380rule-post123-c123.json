@@ -1,0 +1,42 @@
+{
+ "label": "post123",
+ "cycle": 123,
+ "simYear": 2042,
+ "logRows": 3634,
+ "workLines": 35,
+ "kept": {
+  "biz+title": 14,
+  "untracked+title": 1
+ },
+ "violations": [
+  {
+   "pop": "POP-00635",
+   "cls": "self+title",
+   "tag": "PrevEvening-Outabout-Down-S",
+   "auth": "",
+   "t": "stayed in and watched Late Shift Live last night"
+  },
+  {
+   "pop": "POP-00745",
+   "cls": "self+title",
+   "tag": "PrevEvening-Outabout-Down-S",
+   "auth": "",
+   "t": "stayed in and watched Late Shift Live last night"
+  }
+ ],
+ "shared": [],
+ "bond": 18,
+ "careerState": {
+  "rows": 2,
+  "byEmployerKind": {
+   "self-employed": 2
+  },
+  "sizeClass": 0
+ },
+ "adulthood": [],
+ "engineErrors": 0,
+ "shiftByClock": {
+  "drawer ENGINE/biz": 19,
+  "drawer CIVIC/biz": 1
+ }
+}

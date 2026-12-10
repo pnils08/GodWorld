@@ -34,7 +34,11 @@ a-post vs b-post: 81 tabs identical, 6 equal but for time-stamp columns, 5 diffe
 - **52 scandals** = 51 lapse + 1 bad press. An independent recount from the post-fire cells (an adult Active/Retired
   non-pillar with a `*-Integrity-Down-*` or `BoundaryCompromised` line stamped Y3C16) finds 51; all 51 hit, none missed.
   The 52nd is Marin Tao, the bench hard-light plant (her week has no lapse line): the bad-press fact path works.
-- 0 violations: one scandal line per citizen; no pillar; every carrier Active; none carried one before.
+- 0 violations: one scandal line per citizen; every carrier Active; none carried one before. No pillar was hit, but no pillar
+  had a fact this week (0 lapse / setback lines on POP-00001/3/18/19/21) — the pillar exemption is not exercised (below).
+- Dial weighting did not decide anything here: the plants set scandalIntegrityHigh and scandalOutaboutLow to 1, so every
+  multiplier was ≥ 1 and chance clamped to 1. Arm (c) proves who is eligible and what a hit writes; the rate at the real
+  defaults is first read live (Task 6).
 - Every scandal text is one of the 24 loaded lines (the ECL pool, not the fallback key). Urn: lapse 51 draws over all 8
   lines, 6–7 each — no repeat until the pool was used up.
 - LifeHistory_Log: 52 `Scandal-Composure-Down-M` rows, POPIDs = the cells. No scandal text under any other tag, in the log
@@ -46,16 +50,26 @@ a-post vs b-post: 81 tabs identical, 6 equal but for time-stamp columns, 5 diffe
   have no composure row because their week's composure lines net to 0 with the scandal (Money-Composure-Up-M; two
   Composure-Up-S): the fold ran, the sum was zero.
 - Fame: Marin Tao FameScore 16 → 13 in (c) against 15 in (a) (the week's fade): the scandal's −2 on her row, nothing
-  minted for anyone without a row. **Prediction corrected:** the hard light itself did not cost −2 — for a name not yet
+  minted for anyone without a row (Cultural_Ledger row set identical in a / b / c: 57 rows, same CUL-IDs). **Prediction corrected:** the hard light itself did not cost −2 — for a name not yet
   famous it lowers UsageCount (her log: "UsageCount now 0"), the engine.118 rule; the −2 paper rate applies only to a
   famous name.
 - Night count (world mode): 3, inside [1, 5]. The draw differs from (a)/(b) (fame-weighted): Marcus Duval, Marcus Webb,
   Jordan Velez.
 
-## Not proven on the bench (empty this week; unit-proven only)
+## Acceptance 6 — trend / spread / tier by hand (`accept6.js`): PASS
+The rules transcribed (not loaded) and applied to each row SIGHTED this Cycle (LastSeenCycle 120) from its pre-fire row and
+its post-fire FameScore / MediaCount: (b) Nina Reyes, Alma Vasquez, Travis Coles; (c) Marcus Webb, Marcus Duval, Jordan
+Velez — 6 of 6 match on MediaSpread (= pre, SystemEngine), TrendTrajectory and CityTier, and each one's C120 Media_Ledger
+row carries the same four values. **Observation (not this build; gap log):** rows that change without a sighting (the
+fade's −1, and now a scandal's −2) keep last week's trend and tier — 11 in (b), 13 in (c); e.g. Marin Tao 16 → 13 still
+`viral` / `Iconic`. PROD behaves the same for fade rows ((a) and (b) differ on only the 3 sighted rows); D4 scoped the
+helpers to sighted rows.
+
+## Not proven on the bench (empty this week; unit-proven only; first live reads in Task 6)
 - **Setback facts:** no ticket fine, court fine, Transgression or Setback-sized casino loss at C120 on this data (4 casino
   losses were ordinary `Casino-Loss-*`, below `dialSetbackLossPct`, so correctly no fact). The five writers are driven
   in their own suites (`2c7571160`).
+- **Pillar exemption:** no pillar had a fact at C120.
 - **Under-18 gate:** no citizen under 18 (sim year 2042; born 2025+) had a lapse this week. Youngest hit: born 2023 (19).
 - **Pilots in the draw:** 6 pilots aired at C120; none was drawn, and the eligible pool / weights are not written to a
   sheet. Unit tests (`engine391WhoTheNightSees`) carry Acceptance 4.

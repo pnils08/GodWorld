@@ -391,3 +391,9 @@ Bench C122 (SANDBOX 1004 @301, engine.369 Cut 2, 2026-12-08): POP-00863, Status 
 - **What:** the rule in `output/engine-sheet/2026-12-09-e380-bench/check.js` (= `utilities/workLines.js` at stage 112) flagged one line a fire on the stage-112 bench, neither on an engine.369 row: C121 POP-01013, a minor with a title and no employer, "volunteered a shift at Oakland Sound Archive and stayed past it" (a volunteer shift worded as work, reaching a jobless minor); C122 POP-00547 (SELF_EMPLOYED), "stayed in and watched Late Shift Live last night" (a TV title matching the rule's "late shift" pattern — a checker false positive, not a bad line).
 - **Seen:** SANDBOX 1004 @325 (stage 112 + engine.369 Task 3), C121 / C122, `output/engine-sheet/2026-12-09-e369-task3-rebench/RESULTS.md:98-99`.
 - **Not done:** engine.380's C120 smoke expects 0 violations from code-drawn writers; the first line is ECL-drawn (which pool is unread), the second is the checker. Read both at the C120 live read before calling the smoke failed.
+
+### G-EC58 [engine] A fame row that moves without a sighting keeps last week's trend and tier — LOW (research-build, engine.391 Task 4 bench)
+
+- **What:** trend / spread / tier are computed only for rows sighted this Cycle (engine.391 D4, and the same set PROD touched before it). A row whose FameScore moves by the fade (−1) or, from engine.391 on, a scandal (−2) keeps the old TrendTrajectory and CityTier. Bench C120: 11 rows (neutral) / 13 (scandals forced), e.g. Marin Tao 16 → 13 still `viral` / `Iconic`; Benji Dillon 60 → 59 `rising`.
+- **Seen:** SANDBOX 1004 @326 / @327, `output/research-build/2026-12-10-e391-bench/RESULTS.md` §Acceptance 6, `accept6.js`.
+- **Not done:** not engine.391's scope (PROD behaves the same for fade rows). Whether a fading or scandal-hit name should read `cooling` is the builder's call; a new ROLLOUT row if he says so.

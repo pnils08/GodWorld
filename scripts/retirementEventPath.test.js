@@ -15,7 +15,7 @@ const sb = { Logger: { log() {} }, safeRand_: ctx => ctx.rng, Utilities: { forma
   queueAppendIntent_: (ctx, tab, row) => { ctx.logRows.push(row); }, inWorldStamp_: ctx => 'C' + ctx.summary.cycleId,
   ECONOMIC_PARAMETERS: JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'economic_parameters.json'), 'utf8')) };
 vm.createContext(sb);
-for (const f of ['phase01-config/advanceSimulationCalendar.js', 'utilities/citizenDerivation.js', 'phase05-citizens/educationCareerEngine.js',
+for (const f of ['phase01-config/advanceSimulationCalendar.js', 'utilities/citizenDerivation.js', 'utilities/workLines.js', 'phase05-citizens/educationCareerEngine.js',
   'phase05-citizens/runCivicRoleEngine.js', 'phase05-citizens/runCareerEngine.js', 'utilities/cycleModes.js', 'phase05-citizens/judicialLifecycle.js',
   'phase05-citizens/runHouseholdEngine.js', 'phase05-citizens/generationalWealthEngine.js', 'phase04-events/generationalEventsEngine.js',
   'utilities/citizenMemory.js', 'utilities/citizenDialMap.js', 'utilities/compressLifeHistory.js'])

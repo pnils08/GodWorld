@@ -1565,7 +1565,28 @@ function generateCitizensEvents_(ctx) {
   // blank on whole pushes). An entity slot with no value this cycle is marked
   // unavailable in eclEntityAvail_ so its rows never enter a pool (a $PILOT row
   // with no `undocked` flag would otherwise compose-null on every citizen).
-  var CONTENT_ENTITY_SLOTS = { VENUE: 1, INSTITUTION: 1, CONTACT: 1, PILOT: 1, PILOTROLE: 1, LEADER: 1, PROGRAM: 1, CONGREGATION: 1,
+  // engine.380: $EMPLOYER — the citizen's employer of record by its Business_Ledger name, keyed by BIZ_ID from the
+  // Phase-1 cache (unique ids; agy review: inverting S.bizIdByName loses a duplicate name). Blank, SELF_EMPLOYED,
+  // UNTRACKED, an unknown id or no cache → no value: the row is not offered to them. Bound at every compose, so it
+  // stays local: the generator's harnesses load this file alone.
+  var bizNameById_ = null;
+  function employerNameOf_(bizId) {
+    var id = String(bizId || "").trim().toUpperCase();
+    if (!/^BIZ-/.test(id)) return "";
+    if (!bizNameById_) {
+      bizNameById_ = {};
+      var bc = ctx.cache && ctx.cache.getData ? ctx.cache.getData('Business_Ledger') : null;
+      var bv = bc && bc.values ? bc.values : [];
+      var bh = (bv[0] || []).map(function (x) { return String(x).trim(); }), bI = bh.indexOf('BIZ_ID'), bN = bh.indexOf('Name');
+      for (var bi = 1; bI >= 0 && bN >= 0 && bi < bv.length; bi++) {
+        var bid = String(bv[bi][bI] || "").trim().toUpperCase(), bnm = String(bv[bi][bN] || "").trim();
+        if (bid && bnm) bizNameById_[bid] = bnm;
+      }
+    }
+    return bizNameById_[id] || "";
+  }
+
+  var CONTENT_ENTITY_SLOTS = { VENUE: 1, INSTITUTION: 1, CONTACT: 1, PILOT: 1, PILOTROLE: 1, LEADER: 1, PROGRAM: 1, CONGREGATION: 1, EMPLOYER: 1,
     // engine.387: last night's slots (nightSlotCands_ below), and the bar the game week moved
     NIGHTSPOT: 1, NIGHTSPOTHOOD: 1, RESTAURANT: 1, CITYEVENT: 1, CITYEVENTHOOD: 1, SHOW: 1, HOTSPOT: 1, HOMEHOOD: 1, BROADCAST: 1, GAMEBAR: 1 }; // resolved code-side, not from fragments
 
@@ -1765,6 +1786,7 @@ function generateCitizensEvents_(ctx) {
       if (CONTENT_ENTITY_SLOTS[slot]) {
         if (eclEntityAvail_[slot] === false) return false; // engine.291: no pilot / no leader this cycle
         if (slot === "LEADER" && selfPop && selfPop === undockedLeaderPop) return false; // never about the leader themselves
+        if (slot === "EMPLOYER" && !employerNameOf_(scopes.employer)) return false; // engine.380: no named employer of record
         continue;
       }
       var frags = ledger.fragments[slot];
@@ -2099,9 +2121,12 @@ function generateCitizensEvents_(ctx) {
     return list[Math.floor(roll() * list.length)];
   }
 
-  function pickOccFlavor_(occupation) {
+  function pickOccFlavor_(occupation, workFits) {
     var list = entities.occupation && entities.occupation[occupation];
     if (!list || !list.length) return "";
+    // engine.380 R1: a self-employed citizen's own work, never a shift / coworker / boss flavour (their workplace stays,
+    // R9); one roll as before
+    if (workFits === false) list = workLinePool_(list, false, true);
     return list[Math.floor(roll() * list.length)];
   }
 
@@ -3045,8 +3070,8 @@ function generateCitizensEvents_(ctx) {
     mentorshipPool.push(makeEntry(mentorshipTexts[mti][0], signedBondTags_(["relationship:mentorship"], mentorshipTexts[mti][1]), 1, false));
   }
 
-  function occupationPoolFor_(occupation) {
-    var flavor = pickOccFlavor_(occupation);
+  function occupationPoolFor_(occupation, workFits) {
+    var flavor = pickOccFlavor_(occupation, workFits);
     if (!flavor) return [];
     // engine.350: the flavour's sign rides the entry; an unsigned one stays in the pool (the draw is as it
     // was) and is dropped at admission like any Work line with no sign.
@@ -3626,7 +3651,7 @@ function generateCitizensEvents_(ctx) {
 
     var row = rows[r];
     var tier = Number(row[iTier] || 0);
-    var mode = row[iClock] || "ENGINE";
+    var mode = String(row[iClock] || "").trim().toUpperCase() || "ENGINE"; // engine.380 (agy re-review 4): one reading of the cell for every gate and the clock term
     var popId = row[iPopID];
     var neighborhood = iNeighborhood >= 0 ? (row[iNeighborhood] || "") : "";
     // engine.214 8a Cut C: the parent hood (a child-area cell folds) — the citizen's spot key and the
@@ -3879,7 +3904,9 @@ function generateCitizensEvents_(ctx) {
     // child-area resident lives in the hood the evening's places are filed under).
     var prevEveSelf = (((iFirst >= 0 ? row[iFirst] : "") || "") + " " + ((iLast >= 0 ? row[iLast] : "") || "")).trim();
     var prevEvePool = previousEveningPool_(neighborhood, dialBands ? dialBands.mult.outabout : 1.0, prevEveSelf, citizenHood,
-      status === "retired" || (status !== "" && status !== "active" && iStageRet369 >= 0 && String(row[iStageRet369] || "").trim().toLowerCase() === "retired"));
+      status === "retired" || (status !== "" && status !== "active" && iStageRet369 >= 0 && String(row[iStageRet369] || "").trim().toLowerCase() === "retired") ||
+      // engine.380 R1/R2a (utilities/workLines.js): no coworkers to overhear without the job they work beside (minors left above)
+      !workLineFits_(iEmployerBizCond >= 0 ? row[iEmployerBizCond] : "", occupation, status, null));
     for (var pei = 0; pei < prevEvePool.length; pei++) {
       pool.push(makeEntry(prevEvePool[pei].text, mergeTags(prevEvePool[pei].tags, calendarTags), prevEvePool[pei].weight, false));
     }
@@ -3994,7 +4021,7 @@ function generateCitizensEvents_(ctx) {
     // Occupation cell holds the former job; a "busy day at work" event would
     // contradict canon. (Retirement-flavored leisure content = the depth step.)
     if (occupation && mode === "ENGINE" && status !== "retired") {
-      var op = occupationPoolFor_(occupation);
+      var op = occupationPoolFor_(occupation, workLineFits_(iEmployerBizCond >= 0 ? row[iEmployerBizCond] : "", occupation, status, null)); // engine.380
       for (var opi = 0; opi < op.length; opi++) {
         pool.push(makeEntry(op[opi].text, mergeTags(op[opi].tags, calendarTags), op[opi].weight, false));
       }
@@ -4317,6 +4344,8 @@ function generateCitizensEvents_(ctx) {
         band: lifeState ? lifeState.band : ageGroup,
         occupation: occupation,
         employer: (iEmployerBizCond >= 0 ? String(row[iEmployerBizCond] || "").trim() : ""),   // engine.350: blank fails an employer term
+        employerclass: (iEmployerBizCond >= 0 ? employerClassOf_(row[iEmployerBizCond]) : ""),   // engine.380: biz / self / untracked / none; no column = blank, fails every term
+        clock: mode.toLowerCase(),   // engine.380 R5: engine / game / civic / media; a blank or whitespace cell reads engine (agy F4, :mode)
         tier: tier,
         heritage: (ctx._heritageTierByPop && ctx._heritageTierByPop[String(popId).trim().toUpperCase()]) || "none",
         // engine.68: fame joins the authoring surface (0 below the 25 bar)
@@ -4764,7 +4793,8 @@ function generateCitizensEvents_(ctx) {
         PILOTROLE: clPilotRole,
         LEADER: undockedLeaderName,
         PROGRAM: clProgram ? clProgram.name : "",
-        CONGREGATION: clCongregation ? clCongregation.name : ""
+        CONGREGATION: clCongregation ? clCongregation.name : "",
+        EMPLOYER: employerNameOf_(entry.ledgerScopes && entry.ledgerScopes.employer) // engine.380
       }, entry.ledgerScopes);
       if (composedText === null) {
         if (entry.eclKey) eclTelemetry.composeNull[entry.eclKey] = (eclTelemetry.composeNull[entry.eclKey] || 0) + 1;

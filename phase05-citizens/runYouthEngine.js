@@ -313,10 +313,13 @@ var YOUTH_TEXTURE_POOLS = {
   }
 };
 
-function pickYouthEvent_(type, rng, ageOrStage) {
+// engine.380 R4 ("Only with a job", builder 2026-12-09): a first-shift / first-paycheck line only for a youth
+// with an employer of record (hasJob true); same one roll, the shorter pool (utilities/workLines.js).
+function pickYouthEvent_(type, rng, ageOrStage, hasJob) {
   var stage = typeof ageOrStage === 'number' ? youthStage_(ageOrStage) : (ageOrStage || 'teen');
   var pools = YOUTH_TEXTURE_POOLS[stage] || YOUTH_TEXTURE_POOLS.teen;
   var pool = pools[type] || YOUTH_TEXTURE_POOLS.teen[type] || pools.academic;
+  pool = workLinePool_(pool, hasJob === true);
   return pool[Math.floor(rng() * pool.length)];
 }
 
@@ -524,7 +527,7 @@ function runYouthEngine_(ctx) {
     var tType = selectYouthEventType_(ty.age, month, rng);
     if (tQoL <= 0.35 && rng() < 0.2) tType = rng() < 0.5 ? 'resilience' : 'community_support';
     else if (tHot && rng() < 0.1) tType = 'safety_awareness';
-    var tText = pickYouthEvent_(tType, rng, ty.age);
+    var tText = pickYouthEvent_(tType, rng, ty.age, ty.hasJob === true);
     var tSign = '';
     var tPrograms = programsByHood[tHood];
     if (tPrograms && tPrograms.length && rng() < 0.2) {
@@ -677,6 +680,7 @@ function getNamedYouth_(ctx) {
   var iStatus = idx('Status');
   var iDialState = idx('DialState'); // engine.32 T5 — Drive dial -> youth-event frequency
   var iClock = idx('ClockMode'); // engine.353 (builder 2026-11-20: "Game clock is the filter")
+  var iEmpY = idx('EmployerBizId'); // engine.380 R4: a youth's job lines need an employer of record
 
   // v1.2 FIX: Require valid ID column
   if (iId < 0) {
@@ -732,6 +736,7 @@ function getNamedYouth_(ctx) {
         age: age,
         neighborhood: String(row[iNeighborhood] || ''),
         dialState: iDialState >= 0 ? String(row[iDialState] || '') : '', // engine.32 T5
+        hasJob: iEmpY >= 0 ? hasJobOfRecord_(row[iEmpY]) : false, // engine.380 R4
         source: 'named'
       });
     }
@@ -781,7 +786,7 @@ function generateYouthEventForCitizen_(youth, month, rng, qolContext, programsBy
   // Get event description
   var description = '';
   if (typeof pickYouthEvent_ === 'function') {
-    description = pickYouthEvent_(eventType, rng, youth.age); // loop 4: stage-aware vocabulary
+    description = pickYouthEvent_(eventType, rng, youth.age, youth.hasJob === true); // loop 4: stage-aware vocabulary; engine.380 R4
   } else {
     // v1.1: Fallback descriptions for new types
     if (eventType === 'resilience') {

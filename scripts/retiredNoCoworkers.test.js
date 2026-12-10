@@ -28,7 +28,8 @@ check('a loud night offers the coworker line to a worker', worker.includes(LINE)
 check('the same night does not offer it to a Retired citizen', !retiree.includes(LINE), JSON.stringify(retiree));
 check('the Retired citizen still gets the rest of the night', retiree.includes("still feeling the energy from last night's city buzz") && retiree.length === worker.length - 1, JSON.stringify(retiree));
 check('the caller passes the flag from Status, or from the stage when Status is the hospital\'s or the court\'s',
-  /previousEveningPool_\([^;]*citizenHood,\s*status === "retired" \|\| \(status !== "" && status !== "active" && iStageRet369 >= 0 && String\(row\[iStageRet369\] \|\| ""\)\.trim\(\)\.toLowerCase\(\) === "retired"\)\);/.test(src));
+  // engine.380 Task 4 adds a third arm (no coworkers where the job does not fit, utilities/workLines.js) after the two
+  /previousEveningPool_\([^;]*citizenHood,\s*status === "retired" \|\| \(status !== "" && status !== "active" && iStageRet369 >= 0 && String\(row\[iStageRet369\] \|\| ""\)\.trim\(\)\.toLowerCase\(\) === "retired"\) \|\|\s*(?:\/\/[^\n]*\n\s*)?!workLineFits_\(/.test(src));
 
 console.log('\n' + pass + '/' + (pass + fail) + ' passed');
 process.exit(fail ? 1 : 0);

@@ -91,14 +91,14 @@ A column (`PoolWeight` on every row) is rejected: it repeats per row, can disagr
 **Generator**: at injection each pooled ECL entry carries `eclPoolWeight` (`:4472` region); weight 0 → the key's rows are not pushed (weight 0 cannot be a draw mass: `:70`, `:1539`). In `balanceContentLedgerPoolWeights_`: if no key in the pool carries a weight ≠ 1, the code path is the current one, operation for operation (`ledgerTotal / keys.length`); otherwise `bucket_k = ledgerTotal × w_k / Σw` over the keys present. Meaning (engineering result): a weight is a share among library pools; the library's total against coded lines stays where it is. With K ≈ 30 eligible keys a pool at w=2 takes 2/31 of library mass (×1.94), w=3 takes 3/32 (×2.8); at ~3% a citizen-week per key that is ~6% and ~8–9%.
 - The 40-draw row cap (`:4440`) ceilings a weighted-up pool with few rows; the bench reads draws per row for any weighted pool.
 - A new always-eligible PoolKey still moves K for everyone. Byte-identity holds for the code push with nothing on the tab, not for the sheet write.
-- engine.390's eight pools: under a family row `unemployed.* w` each of the eight moves by w; folding them into one weighted pool is Builder question 2 — no change here.
+- engine.390's eight pools: under a family row `unemployed.* w` each of the eight moves by w; folding them into one weighted pool is ruled U17 (engine.390) — no change here.
 
 ### (b) Sports-week lines to the tab
 
 Files: `phase02-world-state/loadEventContentLedger.js` (`clubphase`), `phase05-citizens/generateCitizensEvents.js` (the scope; `MEDIA_POOL_SIGN_` keeps or drops its `Media-Sports` key `:1451`), `phase07-evening-media/mediaFeedbackEngine.js`, `scripts/occupationDialTags.test.js:90` (reads the tags out of `getMediaInfluencedEvent_`), the line kit.
 
 - New DSL term `clubphase` (enum, the keys of `SPORTS_PHASE_DEPTH_` — the same list as `nightclubphase`) = `canonicalSportsPhase_(S.sportsSeason)` (`applySportsSeason.js:568-578`), so a raw override string reads canonical and an unknown one reads `off-season`. A playoff week reads `playoffs` or `post-season`, a title week `championship` (aliases `:534-548`). Rows then say what the coded `if` said: `clubplayed` plus `clubphase=championship`, `clubphase=playoffs|post-season`, or `clubphase!=championship|playoffs|post-season`.
-- Three PoolKeys, at most one eligible a week: `sports.week.game`, `sports.week.playoffs`, `sports.week.championship`. Their pool weights carry the rate (Builder question 4). The Oaks or the A's play most weeks, so `sports.week.game` is one more eligible key for nearly every adult most weeks: K rises by 1 (~30 → 31) and every other pool, the eight `unemployed.*` included, loses ~3% of its share (U17's one in five reads ~one in 5.2).
+- Three PoolKeys, at most one eligible a week: `sports.week.game`, `sports.week.playoffs`, `sports.week.championship`. Their pool weights carry the rate (Builder question 1). The Oaks or the A's play most weeks, so `sports.week.game` is one more eligible key for nearly every adult most weeks: K rises by 1 (~30 → 31) and every other pool, the eight `unemployed.*` included, loses ~3% of its share (U17's one in five reads ~one in 5.2).
 - Who it is for (ruled, not asked): a coworker line `lifestate=working; employerclass=biz|untracked` (R1); a workplace line ("…to work") `lifestate=working; employerclass=biz|untracked|self` (R9). The rest have no work term. After engine.390 the titled blank-employer adults read `unemployed`, so `lifestate=working` no longer reaches them.
 - First tag `source:sports` (engineering result): every live `sports.*` row carries it; it keeps the lines off GAME-clock players (ruled engine.208 C5), leans them to fans by the fandom dial and keeps grief weighting as other sports lines. Dial tag `dial:fandom:up` as `MEDIA_POOL_SIGN_` gave them. Text drafted for word-for-word approval (Task 5).
 - The coded lists `mediaFeedbackEngine.js:560-581` and the two sports branches of `getMediaInfluencedEvent_` (`:1293-1301`, `:1337-1342`) are removed in the build. They are empty at every Phase-5 call, so no draw and no RNG roll changes. `coverageProfile.sportsHype` and `hopeFactor` (`:541-558`) stay — they feed Phase 8/9 and are not lines.
@@ -107,12 +107,12 @@ Files: `phase02-world-state/loadEventContentLedger.js` (`clubphase`), `phase05-c
 
 Files: `phase02-world-state/loadEventContentLedger.js` (`care`), `phase05-citizens/generateCitizensEvents.js` (scope, narrowing, `withIdx_`, the household moment), `phase01-config/engine94SheetContract.js` + `phase01-config/godWorldEngine2.js` (`ensureEngine393Config_`), a new suite, the line kit.
 
-- New DSL term `care` (enum `none` plus the groups Builder question 6 rules, e.g. `hospital`, `mending`, `custody`), from Status; never blank, so `care!=…` evaluates (`generateCitizensEvents.js:1735` fails a blank).
+- New DSL term `care` (enum `none` plus the groups Builder question 2 rules, e.g. `hospital`, `mending`, `custody`), from Status; never blank, so `care!=…` evaluates (`generateCitizensEvents.js:1735` fails a blank).
 - World_Config `careLinePoolsOn` (0/1), seeded 0 by `ensureEngine393Config_` beside `ensureEngine391Config_` (`godWorldEngine2.js:611`), read fail-loud. At 0 the `care` scope reads `none` for everyone and nothing below runs: the code push is byte-identical, and care rows written to the tab draw for nobody until the switch.
-- At 1, for a citizen whose `care` ≠ `none`: after the life-state gate (`:4513-4520`), before the pilot gate (`:4541`), the pool narrows to entries whose PoolKey starts `care.`. If none fit, per Builder question 7 (recommended: no line from this generator that week, counted in `S.engine393.careEmpty`). The pilot gate then finds no show tag and leaves the care pool alone (`:4555-4559`).
-- Per Builder question 8 (recommended): a care / custody citizen leaves `withIdx_.live` (`:3201`) while the switch is on — no `$CONTACT`, no bond call, no mirrored moment. This changes other citizens' candidates, so it rides the switch.
-- Pools `care.<group>` (optionally `care.<group>.<dial>` as the down / unemployed pattern); pool weights from (a) set the mix between them. The reserved grief response (`:4658-4661`) follows Builder question 7.
-- The two writes outside the pool draw: per Builder question 7, the household shared moment (`:3585-3649`) skips a care / custody member when the switch is on (recommended with Q7 (A)), and mirrored moments stop with the `withIdx_` exclusion (Q8).
+- At 1, for a citizen whose `care` ≠ `none`: after the life-state gate (`:4513-4520`), before the pilot gate (`:4541`), the pool narrows to entries whose PoolKey starts `care.`. If none fit, per Builder question 3 (recommended: no line from this generator that week, counted in `S.engine393.careEmpty`). The pilot gate then finds no show tag and leaves the care pool alone (`:4555-4559`).
+- Per Builder question 4 (recommended): a care / custody citizen leaves `withIdx_.live` (`:3201`) while the switch is on — no `$CONTACT`, no bond call, no mirrored moment. This changes other citizens' candidates, so it rides the switch.
+- Pools `care.<group>` (optionally `care.<group>.<dial>` as the down / unemployed pattern); pool weights from (a) set the mix between them. The reserved grief response (`:4658-4661`) follows Builder question 3.
+- The two writes outside the pool draw: per Builder question 3, the household shared moment (`:3585-3649`) skips a care / custody member when the switch is on (recommended with Q3 (A)), and mirrored moments stop with the `withIdx_` exclusion (Q4).
 - Scope: the Phase-5 generator. Minors (`:3718-3728`, youth engine) and the other engines that write lines (Needs proof P3) are not changed here.
 
 ### Order
@@ -124,22 +124,27 @@ Files: `phase02-world-state/loadEventContentLedger.js` (`care`), `phase05-citize
 
 ## Builder questions
 
-1. Pool weights on day one: ship with none set (every pool draws as now) and set numbers on the sheet when you want one to come up more or less — or set some now? **Recommend: none at ship; the first weights are the sports-week and care pools below.**
-2. Looking-for-work: keep the eight pools you approved (one per mood, about one week in five), or later fold them into one pool with a weight? **Recommend: keep the eight** — each moves a different part of the citizen, and the rate already matches your one in five.
-3. The sports-week lines never reach anyone today: the code that fills them runs after the week's lives are written, so the list is always empty when citizens draw. Moving them to the library makes them appear for the first time. Go? **Recommend: yes.**
-4. How often, by the kind of week: (i) a week an Oakland club played, (ii) a playoff week, (iii) a championship week. Options: same for all three / rising with the stakes. **Recommend rising: about 1 week in 33 for a fan in a game week, 1 in 17 in a playoff week, 1 in 11 in a championship week** (weights 1 / 2 / 3), leaning to fans as the other sports lines do.
-5. The words: (A) the 13 existing lines as they are; (B) the 13 reworded where needed, put to you word for word; (C) the 13 plus new ones, same approval. The three about coworkers or work go only to people who work, as you ruled for work lines. **Recommend (C): the 13 as the base plus a few per kind of week, approved word for word before the sheet write.**
-6. Who counts as in care: in a hospital bed (hospitalized, critical); under care but not in a bed (injured, serious condition, recovering); in custody (detained). Options: (A) bed and custody only; (B) all three groups, each its own pool; (C) everyone in any of them shares one pool. **Recommend (B).** Players hurt in a game follow the same rule as everyone.
-7. Does someone in care or custody draw any ordinary lines that week? (A) only their own pool — nothing if none fits, and no shared family moment that week; (B) their pool plus home, family, faith and inner-life lines; (C) the ordinary week minus going out and work. **Recommend (A)** — the admission or arrest is already on their record that week, so they do not vanish. Consequence: an out-of-work citizen in hospital stops drawing looking-for-work lines while there.
-8. Can a friend's or family member's line name someone in care or custody as company ("had coffee with …"), which also copies the moment onto that person's record? (A) no while in care, visiting lines drafted later for the care pools; (B) yes, as now. **Recommend (A).**
-9. Size and count: everyone draws 1–4 lines a week, and a stay runs up to about five weeks. (A) same 1–4 lines a week, about 10 lines per pool; (B) fewer lines a week in care (1–2), about 6 per pool; (C) same count, 20+ per pool. **Recommend (A): about 30 lines across the three pools in the first draft, approved word for word.**
+Four calls are his (asked with this plan, plain words):
+
+1. **How often, by the kind of week** (was Q4): (i) a week an Oakland club played, (ii) a playoff week, (iii) a championship week. Options: same for all three / rising with the stakes. **Recommend rising: about 1 week in 33 for a fan in a game week, 1 in 17 in a playoff week, 1 in 11 in a championship week** (pool weights 1 / 2 / 3), leaning to fans as the other sports lines do.
+2. **Who counts as in care** (was Q6): in a hospital bed (hospitalized, critical); under care but not in a bed (injured, serious condition, recovering); in custody (detained). (A) bed and custody only; (B) all three groups, each its own pool; (C) one shared pool. **Recommend (B).** Players hurt in a game follow the same rule.
+3. **Any ordinary lines in care or custody** (was Q7) — across the whole week, every engine that writes a citizen's line (the generator's pool, the household moment, and the writers P3 lists), not the generator alone: (A) only their own pool — nothing if none fits; (B) their pool plus home, family, faith and inner-life lines; (C) the ordinary week minus going out and work. **Recommend (A)** — the admission or arrest is on their record that week. Consequence: an out-of-work citizen in hospital stops drawing looking-for-work lines while there.
+4. **Others' lines naming them** (was Q8): can a friend's or family member's line name someone in care or custody as company (which also copies the moment onto their record)? (A) no while in care, visiting lines drafted later for the care pools; (B) yes, as now. **Recommend (A).**
+
+Settled without asking (engineering result or already ruled), told to him as facts:
+- Pool weights at ship: none (was Q1) — nothing set draws as today (Acceptance 1); the first weights are the sports-week and care pools after his calls.
+- The eight looking-for-work pools stay (was Q2) — ruled U17 (engine.390).
+- The sports-week lines go to the tab (was Q3) — his pick (b). Told as a fact: they have never appeared, so this adds lines; it fixes no leak.
+- The words, and how many (was Q5, Q9) — at drafting (Task 5): the 13 as the base plus new ones, about 10 a care pool, every line put to him word for word; lines a week stay 1–4.
+
+**(b) needs code only for playoff and championship weeks.** The ordinary game-week pool needs no new term: `clubplayed` (`generateCitizensEvents.js:502`) and `lifestate=working` / `employerclass` exist on PROD, so `sports.week.game` rows can be written to the tab on his word without a push. `clubphase` (and the push before the write) is needed only for the playoff / championship pools.
 
 ## Tasks
 
 | # | Task | Owner | Status |
 |---|------|-------|--------|
 | 1 | Reads for this plan (this file, §Where it stands) | es | done (this file) |
-| 2 | Builder rulings Q1–Q9, asked with this plan | es | not started |
+| 2 | Builder rulings 1–4, asked with this plan (after agy) | es | not started |
 | 3 | Build on `e393` (worktree, cut after engine.390 merges): loader `Kind=pool`, `clubphase`, `care`; generator pool weights, care narrowing, `withIdx_` exclusion behind `careLinePoolsOn`; `ensureEngine393Config_`; coded sports lists and branches removed; truth docs in the same commit (loader header, `docs/SPREADSHEET.md:48`, `docs/engine/ENGINE_COUPLING_MAP.md`, stub map) | es | not started |
 | 4 | Offline proof: Node A/B harness (the whole-generator suites, e.g. `scripts/contentLedgerCompose.test.js`) runs `generateCitizensEvents_` from main and from `e393` on one fixture (live ledger snapshot + live ECL dump, one seed) — LifeHistory output and RNG call count identical with nothing set; unit tests for the balance math, weight 0, family rows, malformed / duplicate pool rows, `clubphase`, `care`, the narrowing and its empty case; suites on the e393 tip | es | not started |
 | 5 | Line drafts for word-for-word approval (engine.390 U8 pattern): sports-week (13 base) and care pools (≥10 each), kit `output/engine-sheet/<date>-e393/lines.js` validating through the e393 loader; agy line review | es | not started |
@@ -154,7 +159,7 @@ Files: `phase02-world-state/loadEventContentLedger.js` (`care`), `phase05-citize
 1. Nothing set (no pool rows, no `clubphase` / `care` rows, `careLinePoolsOn` 0): the Task 4 A/B harness gives identical LifeHistory output and RNG call count; loader `skipped` and `contentHash` equal the PROD loader's on the live dump — proven offline (a second bench fire of a Cycle is not a controlled repeat, `docs/reference/DEPLOY.md:281`).
 2. Pool rows: `bucket_k = ledgerTotal × w_k / Σw`; library total against coded lines unchanged; weight 0 removes the key's rows; malformed, conditioned, duplicate and owner-prefix pool rows skipped and counted — unit tests.
 3. Sports-week: lines only in a week with `clubplayed` and the matching `clubphase`; coworker rows only on `lifestate=working` with employer class biz / untracked; 0 to GAME-clock citizens — bench fire on the seeded game week (bench feed = an even week in each club's last live phase, `DEPLOY.md:224`) shows `sports.week.game` draws inside a band written before the fire; playoff / championship pinned offline.
-4. Care (switch 1): 0 pool-drawn lines outside `care.*`, and 0 household or mirrored moments (as Q7 / Q8 rule), from this generator for any citizen whose Status is in the ruled groups; `care.*` lines only on those citizens; 0 `$CONTACT` / mirrored lines naming them (per Q8) — bench readback joined to Status, plus the offline suite (live carries ~1 in-care row).
+4. Care (switch 1): 0 pool-drawn lines outside `care.*`, and 0 household or mirrored moments (as Q3 / Q4 rule), from this generator for any citizen whose Status is in the ruled groups; `care.*` lines only on those citizens; 0 `$CONTACT` / mirrored lines naming them (per Q8) — bench readback joined to Status, plus the offline suite (live carries ~1 in-care row).
 5. First live fire after the write: checks 3–4 on LifeHistory_Log; weighted pools' per-row draws under the 40 cap.
 
 ## Reviews reconciled
@@ -189,17 +194,18 @@ Files: `phase02-world-state/loadEventContentLedger.js` (`care`), `phase05-citize
 | # | Concept | Origin | What it adds | Status |
 |---|---|---|---|---|
 | N1 | Family pool rows (`unemployed.*`) | es | one weight for a pool family without folding it | adopted into Task 3 |
-| N2 | Visiting lines in the care pools (a named visitor) | es | care weeks with the people who visit | held for builder (Q8) |
+| N2 | Visiting lines in the care pools (a named visitor) | es | care weeks with the people who visit | held for builder (Q4) |
 | N3 | Conditional pool weights (a weight with Conditions) | es | a pool louder for some citizens | parked (first need) |
 
 ## Open questions
 
 - May the bench plant a care or custody Status, or a playoff feed row, on the sandbox to exercise (b)/(c) in a fire — or do offline suites carry those? — blocks Task 7; for the builder.
-- An UNDOCKED pilot in hospital the same Cycle: care pool first (the design) or the flight? — Task 3; for the builder with Q7.
+- An UNDOCKED pilot in hospital the same Cycle: care pool first (the design) or the flight? — Task 3; for the builder with Q3.
 - Minors in care draw from the youth engine, untouched here — new gap row if wanted.
 - The celebrity, holiday, festival, Oakland-pride and arts media lists are empty at Phase 5 for the same reason as (b) — new gap row; not this job.
 - G-EC60 text ("live on a playoff week") needs a correction in the C119 gap log at session end — not edited by this plan.
 
 ## Changelog
 
-- 2026-12-10 (engine-sheet) — Created: three parts designed from reads; the coded sports lines found never to reach a citizen; Q1–Q9 for the builder.
+- 2026-12-11 (engine-sheet, S830) — Read in full by es; three claims checked at the line (sports lists, weight 0, ensure site). Questions cut to his four (weights at ship, the eight pools, (b) go, words and count settled); (b)'s game-week pool needs no code; Q3 covers every writer. agy review next.
+- 2026-12-10 (engine-sheet) — Created: three parts designed from reads; the coded sports lines found never to reach a citizen; Q1–Q9 drafted.

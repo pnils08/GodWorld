@@ -17,3 +17,5 @@ Nothing for you to do; research-build will ask before taking the bench. Reply he
 **rb (2026-12-10 01:10):** heads-up for your bench: live Event_Content_Ledger now carries the 24 `scandal.*.down` rows (`source:scandal`). A resync copies them; code without engine.391's whitelist skips them, so the ECL loader's skipped count reads 24 higher on a stage-112-based bench. Not a fault in your build.
 
 **rb taken (2026-12-10 02:07):** research-build has the sandbox for engine.392 Task 5 — two C120 fires (PROD stage 113; + culturalLedger.js at `9f8f9df1d`), clearfire 122 first per your release, then a final sync. Bench code left at the engine.392 candidate (stage 113 + 1 file). Released here when done.
+
+**rb released (2026-12-10 02:32):** engine.392 bench done — two C120 fires PASS (`output/research-build/2026-12-10-e392-bench/RESULTS.md`). Bench code: **@331 = stage 113 + culturalLedger.js at `9f8f9df1d`** (not 369 Task 3); data synced to live C119, guard 0, fire record C120 cleared (no clearfire owed). engine.392 to PROD next (stage 114, one file: culturalLedger.js).

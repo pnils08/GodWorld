@@ -23,7 +23,7 @@ a-post vs b-post: 81 tabs identical, 6 equal but for time-stamp columns, 5 diffe
 - **Cultural_Ledger:** 3 rows (the 3 sighted: Travis Coles, Nina Reyes, Alma Vasquez), MediaSpread only: PROD 4/8/5,
   candidate 3/7/4 = the pre-fire 3/7/4. A `SystemEngine` sighting adds no spread (D4). FameScore, MediaCount,
   LastSeenCycle, TrendTrajectory, CityTier identical.
-- **Media_Ledger:** the same 3 rows: MediaSpread as above; Alma Vasquez FameScore PROD 0 → candidate 1 = her flushed
+- **Media_Ledger:** the same 3 rows: MediaSpread as above; Alma Vasquez FameScore PROD 0 → candidate 1 = the flushed
   Cultural_Ledger score (pre 0, +1 sighting). PROD logged the pre-flush score (agy F4); the candidate logs the final one.
 - **Story_Hook_Deck:** 64 rows, HookId only (per-run ids). **Riley_Digest:** the C120 row's WorldEvents JSON, inner
   `timestamp` only.
@@ -33,7 +33,7 @@ a-post vs b-post: 81 tabs identical, 6 equal but for time-stamp columns, 5 diffe
 ## (c) the defaults, every eligible citizen hit — Acceptance 5: PASS (`check-c.js`, `fieldiff.js`)
 - **52 scandals** = 51 lapse + 1 bad press. An independent recount from the post-fire cells (an adult Active/Retired
   non-pillar with a `*-Integrity-Down-*` or `BoundaryCompromised` line stamped Y3C16) finds 51; all 51 hit, none missed.
-  The 52nd is Marin Tao, the bench hard-light plant (her week has no lapse line): the bad-press fact path works.
+  The 52nd is Marin Tao, the bench hard-light plant (their week has no lapse line): the bad-press fact path works.
 - 0 violations: one scandal line per citizen; every carrier Active; none carried one before. No pillar was hit, but no pillar
   had a fact this week (0 lapse / setback lines on POP-00001/3/18/19/21) — the pillar exemption is not exercised (below).
 - Dial weighting did not decide anything here: the plants set scandalIntegrityHigh and scandalOutaboutLow to 1, so every
@@ -49,9 +49,9 @@ a-post vs b-post: 81 tabs identical, 6 equal but for time-stamp columns, 5 diffe
   (e.g. `lines -1 (Scandal)` — the M band's −2 at the live dial-line scale). The other 3 (POP-00437, 00595, 01144)
   have no composure row because their week's composure lines net to 0 with the scandal (Money-Composure-Up-M; two
   Composure-Up-S): the fold ran, the sum was zero.
-- Fame: Marin Tao FameScore 16 → 13 in (c) against 15 in (a) (the week's fade): the scandal's −2 on her row, nothing
+- Fame: Marin Tao FameScore 16 → 13 in (c) against 15 in (a) (the week's fade): the scandal's −2 on their row, nothing
   minted for anyone without a row (Cultural_Ledger row set identical in a / b / c: 57 rows, same CUL-IDs). **Prediction corrected:** the hard light itself did not cost −2 — for a name not yet
-  famous it lowers UsageCount (her log: "UsageCount now 0"), the engine.118 rule; the −2 paper rate applies only to a
+  famous it lowers UsageCount (the log: "UsageCount now 0"), the engine.118 rule; the −2 paper rate applies only to a
   famous name.
 - Night count (world mode): 3, inside [1, 5]. The draw differs from (a)/(b) (fame-weighted): Marcus Duval, Marcus Webb,
   Jordan Velez.

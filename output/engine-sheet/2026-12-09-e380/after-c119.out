@@ -1,0 +1,19 @@
+   1 LOSES :: Background-Outabout-Down-S :: self  — "told a coworker they were already asleep when the plan for the evening came through"
+   1 LOSES :: Personal-Drive-Up-S :: none/minor  — "picked up the first paycheck and stood in the bank line like an adult"
+   1 LOSES :: Personal-Integrity-Down-S :: self  — "nodded when the boss praised a report a coworker had finished"
+   2 LOSES :: PrevEvening-Outabout-Up-S :: self  — "overheard coworkers talking about last night's scene"
+   1 keeps :: Background-Outabout-Down-S :: biz 
+  10 keeps :: Bond :: biz 
+  18 keeps :: Bond :: self 
+   1 keeps :: Career-Outabout-Up-S :: biz 
+   1 keeps :: Daily-Composure-Up-S :: untracked 
+   2 keeps :: LifeEvent-Promotion-Down-S :: biz 
+   2 keeps :: LifeEvent-Promotion-Up-S :: biz 
+   3 keeps :: Lifestyle-Openness-Down-S :: biz 
+   1 keeps :: Neighborhood-Sociability-Up-S :: none 
+   2 keeps :: Personal-Integrity-Down-S :: biz 
+   1 keeps :: Personal-Integrity-Down-S :: untracked 
+   1 keeps :: Personal-Warmth-Down-S :: biz 
+   5 keeps :: PrevEvening-Outabout-Up-S :: biz 
+   1 keeps :: PrevEvening-Outabout-Up-S :: biz/Retired 
+   1 keeps :: Sports-Win :: biz 

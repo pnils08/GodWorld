@@ -483,6 +483,30 @@ function person(popid, name, role, hood, why, business) {
     why: why || 'on the beat record this cycle'
   };
 }
+/**
+ * pipeline.131 Cut 6: the one "add a citizen to this seat's list" rule the arts, lifestyle and trends builders each
+ * copied — a ledger POPID only, never the seat's own reporter, never Tribune staff, once each, to the cap; the reason
+ * rides on the profile line every packet prints. Returns true when the citizen was taken, so a caller can try the next.
+ */
+/**
+ * pipeline.131 Cut 6 (builder 2026-12-08, grok's housing-pressure review, fold #2): HousingPressure is the prosperity
+ * strain growth raises (neighborhoodTrajectoryEngine.js:29 "sustained growth raises it"). On a growing block the line
+ * says so — as what growth does, not what the number did this week (it can fall in a growth week). Never on decay/steady.
+ */
+function pressureText(pressure, trajectory) {
+  return 'housing pressure ' + pressure + (String(trajectory || '').trim().toLowerCase() === 'growth' ? ' (a growing block — growth raises this number)' : '');
+}
+function personAdder(seat, profiles, people, cap) {
+  return (popid, why) => {
+    const id = String(popid || '').toUpperCase();
+    if (!/^POP-\d+$/.test(id) || id === seat.popid || isMediaStaff(profiles, id) || people.some(p => p.popid === id) || people.length >= cap) return false;
+    const p = personFromProfile(profiles, id, why);
+    if (!p) return false;
+    p.profile = p.profile + ' — ' + why;
+    people.push(p);
+    return true;
+  };
+}
 function personFromProfile(profiles, popid, why, hoodFallback) {
   const p = profiles.get(String(popid).toUpperCase());
   if (!p) return null;
@@ -802,6 +826,27 @@ const TREASURY_SOURCES = {
   'BUSINESS-TAX': 'business tax',
   'GENERAL-FUND': 'the general fund'
 };
+
+/**
+ * engine.386 — did the firms pay business tax this Cycle? On tax day the engine takes each firm's levy out of its
+ * Annual_Revenue and posts the sum as one BUSINESS-TAX revenue row, so every firm's revenue move against the prior dump
+ * carries the tax. The row is the fact (written by the step that debited the firms); the TAX_DAY hook is not — it is
+ * absent when the property side of tax day fails. Returns the words to set beside a firm's revenue move, or ''.
+ */
+/** A dump tab a seat can do without: its rows, or [] when the file is missing or unreadable (a bad line is skipped). */
+function optionalTabRows(root, tab) {
+  try {
+    return fs.readFileSync(path.join(root || ROOT, 'output', 'beats', tab + '.jsonl'), 'utf8').split(/\r?\n/).filter(Boolean)
+      .map(l => { try { return JSON.parse(l); } catch (_) { return null; } }).filter(Boolean);
+  } catch (_) { return []; }
+}
+
+function businessTaxNote(treasuryRows, cycle) {
+  // the amount is read through any currency dress ("$95,987,296") and the entry through stray spaces
+  const paid = (treasuryRows || []).some(r => Number(r.Cycle) === Number(cycle) && String(r.Entry || '').trim().toUpperCase() === 'REVENUE' &&
+    String(r.Counterparty || '').trim().toUpperCase() === 'BUSINESS-TAX' && Number(String(r.Amount == null ? '' : r.Amount).replace(/[^0-9.-]/g, '')) > 0);
+  return paid ? 'after the business tax the city took out of revenue on tax day this cycle' : '';
+}
 
 /**
  * This cycle on City_Treasury: what came in and from where, what went out and to
@@ -1156,6 +1201,7 @@ function recordRef(ref) {
 }
 
 module.exports = {
+  personAdder, pressureText, // pipeline.131 Cut 6
   STORYLINE_BEAT_SEATS, uncoveredStorylineFacts, withUncoveredStorylines, // engine.270
   ROOT, SCHEMA, FACTS_TAIL, FORBIDDEN, recordRef, // pipeline.115
   HOLIDAY_MEANING, holidayMeaning, calendarContext, // pipeline.86
@@ -1167,6 +1213,6 @@ module.exports = {
   loadBeatTabs, loadProfiles, isMediaStaff, prevTabRows, rosterAtSectors, hooksFor, domainHooks, seedsFor,
   person, personFromProfile, figureHood, citizenTags, makeSlice, emptySlice, formatMarkdown, wire,
   // engine.254 Task 10
-  sportsSubject, money, TREASURY_SOURCES, treasuryWeek, courtCases, censusTrail, censusFacts,
+  sportsSubject, money, TREASURY_SOURCES, treasuryWeek, businessTaxNote, optionalTabRows, courtCases, censusTrail, censusFacts,
   custodyNamesByHood, careNamesByHood, receiptHookFacts, debtPattern, DEBT_CRISIS_LINE
 };

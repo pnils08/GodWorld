@@ -21,7 +21,7 @@ global.safeRand_ = function (ctx) { return ctx.rng; };
 // engine.148: the calendar file carries simYearOf_ / simYearFromCycle_ — loaded first, as the flat Apps Script namespace does
 const CAL = R('phase01-config/advanceSimulationCalendar.js') + '\n';
 
-const E = new Function(CAL + R('phase05-citizens/educationCareerEngine.js') + '\nreturn {' +
+const E = new Function(CAL + R('utilities/workLines.js') + R('phase05-citizens/educationCareerEngine.js') + '\nreturn {' +
   'processEducationCareer_, deriveEducationLevels_, deriveMinorEducationStage_, schoolStageForAge_,' +
   'canonicalEducationWrite_, eduRank_, updateCareerProgression_, EDUCATION_LEVELS,' +
   'settleField_, settleYouthCounts_, settleFieldClause_, settleAdulthood_, buildSettleBizPool_,' +
@@ -289,8 +289,11 @@ console.log('\n8. engine.144 loops 1+2 — field-first settlement (S411):');
   check('settled one, rich band (hh 150k + sq 9 + parent masters)', res.settled === 1 && res.rich === 1);
   check('role = field × band table cell', k[col2('RoleType')] === 'Biotech Lab Assistant', k[col2('RoleType')]);
   check('SkillTags = the field, directly', k[col2('SkillTags')] === 'Healthcare');
-  check('[Adulthood] line names the cause', /\[Adulthood\] .* — Biotech Lab Assistant \(following Ada into Healthcare\)/.test(k[col2('LifeHistory')]), k[col2('LifeHistory')].split('\n').pop());
+  check('[Adulthood] line names the cause', /\[Adulthood\] .* — Biotech Lab Assistant(?: at [^(]+)? \(following Ada into Healthcare\)/.test(k[col2('LifeHistory')]), k[col2('LifeHistory')].split('\n').pop());
   check('employer is IN the field (the clinic, not City Hall / the taqueria)', k[col2('EmployerBizId')] === 'BIZ-1', k[col2('EmployerBizId')]);
+  // engine.380 R6 (agy F2/F6): the line names the business that took them on, read from the same Business_Ledger pull
+  // as the hire (this ctx has no Phase-1 cache at all), and a rich-band kid never reads "first paycheck in hand"
+  check('[Adulthood] names the employer from the hire\'s own read', / — Biotech Lab Assistant at Temescal Clinic \(following Ada into Healthcare\)/.test(k[col2('LifeHistory')]), k[col2('LifeHistory')].split('\n').pop());
   check('econ key set', k[col2('EconomicProfileKey')] === 'Medical Lab Technician');
   // same kid, hood decides (roll lands past parent + school on the Food & Culture slice)
   ctx = mkCtx([parent, kid], [0.5, 0.93, 0.5, 0.0]);
@@ -314,7 +317,7 @@ console.log('\n9. engine.144 loop 4 — youth texture, the minors\' whole textur
   global.inWorldStamp_ = () => 'Y3C4';
   const intents = [];
   global.queueAppendIntent_ = (ctx, tab, row) => intents.push({ tab, row });
-  const Y = new Function(CAL + R('phase05-citizens/runYouthEngine.js') + '\nreturn { runYouthEngine_, getNamedYouth_, selectYouthEventType_, pickYouthEvent_, YOUTH_TEXTURE_POOLS, YOUTH_TYPE_ORDER, YOUTH_DIAL_TAG, youthStage_ };')();
+  const Y = new Function(CAL + R('utilities/workLines.js') + R('phase05-citizens/runYouthEngine.js') + '\nreturn { runYouthEngine_, getNamedYouth_, selectYouthEventType_, pickYouthEvent_, YOUTH_TEXTURE_POOLS, YOUTH_TYPE_ORDER, YOUTH_DIAL_TAG, youthStage_ };')();
   const mul = (seed) => () => { seed |= 0; seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
   const YH = ['POPID', 'First', 'Last', 'BirthYear', 'Status', 'ClockMode', 'Neighborhood', 'LifeHistory', 'LastUpdated', 'DialState'];
   const yrow = (pop, by, hood) => { const r = YH.map(() => ''); r[0] = pop; r[1] = pop; r[2] = 'T'; r[3] = by; r[4] = 'active'; r[5] = 'ENGINE'; r[6] = hood || 'Temescal'; return r; };

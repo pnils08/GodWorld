@@ -1,0 +1,37 @@
+{
+ "label": "post121",
+ "cycle": 121,
+ "simYear": 2042,
+ "logRows": 3472,
+ "workLines": 46,
+ "kept": {
+  "biz+title": 16,
+  "untracked+title": 4,
+  "none+title": 2,
+  "biz+title/minor": 1
+ },
+ "violations": [
+  {
+   "pop": "POP-01013",
+   "cls": "none+title/minor",
+   "tag": "Civic-Warmth-Up-S",
+   "auth": "",
+   "t": "volunteered a shift at Oakland Sound Archive and stayed past it"
+  }
+ ],
+ "shared": [],
+ "bond": 22,
+ "careerState": {
+  "rows": 2,
+  "byEmployerKind": {
+   "named": 2
+  },
+  "sizeClass": 0
+ },
+ "adulthood": [],
+ "engineErrors": 2,
+ "shiftByClock": {
+  "drawer CIVIC/biz": 2,
+  "drawer ENGINE/biz": 20
+ }
+}

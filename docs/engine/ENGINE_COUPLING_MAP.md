@@ -186,6 +186,7 @@ Reads `careerSignals` + migration + world/citizen events → economic ripples �
 - **Layer 2 (the full weighting stack, full-read):** per-citizen pool assembled from ~20 sources (base/seasonal/weather-v3.5-microclimate/chaos/sentiment/econ/holiday/firstFriday/creationDay/sports/occupation/fame/age/alliance/rivalry/mentorship/arc/continuity/prevEvening/nbhdState/faith), then each entry's weight is multiplied by: **(a)** archetype weights (`getArchetypeWeights_` — Connector +alliance/neighborhood, Striver +work/rivalry, etc.), **(b)** dial-band mult per tag category (relationship→sociability, occupation→drive, neighborhood/prevEvening→outabout, continuity→low-composure-dwells, fame→sociability), **(c)** a continuity penalty (×0.85 if a tag is both in TopTags and recent-primary). Then an anti-repeat filter against `mem.recentTexts` (last 5), then `pickWeighted_`. Template entries route through a **tone-aware slotter** (`buildTemplateEvent_`: plain/noir/bright/tense/tender by traits+QoL, venue/institution/contact slots, 20% motif injection, 3-cycle cooldown). So selection is deeply individuated; the *text* is still template/pool, not bespoke prose.
 - **Lightweight memory/continuity:** `S.citizenEventMemory.byPopId` tracks recentTexts/recentPrimary/unresolved threads (rivalry/alliance/arc) with probabilistic decay — feeds the continuity pool + anti-repeat + penalty.
 - **Couplings out:** `recordPulse_` (engine.33) — public-footprint events move the neighborhood pulse → folded at Phase-8 `v3NeighborhoodWriter` into `Neighborhood_Map` (citizen→neighborhood edge); pushes `activeSetObj`→`cycleActiveCitizens` (→ Bond Engine). **Writes:** col-O (`inWorldStamp_`) + `LastUpdated = ctx.now` (wall-clock, same residual as generational) + a **direct batched `lifeLog.setValues`** to LifeHistory_Log (not write-intents — like education; a second in-cycle direct-write site). No structural-column mutation.
+- **engine.387 night reads (2026-12-09):** reads `S.previousEvening` (`eclNightPrev_` :735): `nightlifeVibe`, `nightlifeVolume`, `eveningSafety`, `clubNight` (`{A's|Oaks: {played, phase}}`), `nightClubPhase` → `eclNightScopes_` :762-770 → every citizen's `condScopes` :4381 (`nightvibe` / `nightvolume` / `nightsafety` / `nightclubplayed` / `nightasplayed` / `nightoaksplayed` / `nightclubphase`, null when the snapshot lacks the field; never `clubScopes`); `nightSpots`, `restaurants`, `cityEvents`, `tv`, `movies`, `crowdHotspots`, `sportsBroadcast` → ECL entity slots NIGHTSPOT…BROADCAST (`CONTENT_ENTITY_SLOTS` :1568, per-citizen lists `nightSlotCands_` :1630, one `roll()` per kind at compose :4741, `place:` / `nh:` tags). Also reads `S.sportsWeekBars` + `S.sportsWeek[club].g` / `.venue` + `S.bizIdByName` + `S.bizOpenIds` (`gameBarCands_` :1584, $GAMEBAR) and `S.businessClosures` (`evePlaceOpenThatNight_` :2259 — a carried place closed at or before the snapshot's Cycle is never named). Game night (`gnGames` :2883): one night per club that played, from that club's first game row, mass split `gnW / n`, a neutral club pushes none, `club:<club>` tag, one `recordRipple_` per club (`gameNightDrawn` keyed by club). No new top-level `S` field.
 
 ### Mode-routed generators — who serves the citizens the stakes engines skip (gates VERIFIED)
 The ~25% excluded from the ENGINE-mode stakes engines are **routed to mode-specific generators, not unwired:**
@@ -208,6 +209,7 @@ The external-misfortune counterpart to conduct's internal agency — both write 
 - **`worldEventsEngine.js` — FULL-READ:** the city-event **bus producer**. Generates 1–6 domain-tagged events/cycle (`baseCount` recovery/holiday/chaos-aware, cap 6 × `eventSuppression`) from weighted category pools (BUSINESS/SAFETY/HEALTH/WEATHER/CELEBRITY/CIVIC/INFRASTRUCTURE/TRAFFIC/SPORTS + holiday-specific). `domainAllowed_` gate drops suppressed (cooldown) domains; cross-cycle dedup reads `WorldEvents_Ledger` (last 5 cycles); severity low/med/high from chaos/shock/sentiment/weather/drift. Sports playoff/championship flavor **gated to Maker override** (`sportsSource==='config-override'`). Output → `S.worldEvents` — the global bus every Phase 4–5 engine reads as `chaos` (probability input), economicRipple text-matches into ripples, and citizensEvents fans out. Persisted to `WorldEvents_Ledger` at Phase 10.
 - **`faithEventsEngine.js` — FULL-READ:** iterates **16 faith orgs** (no citizen gate); per org rolls holy_day/regular_service/community_program/outreach/crisis_response (probs season/sentiment/congregation-size-modulated) + city-wide interfaith; **capped 5/cycle** (priority: crisis>holy_day>interfaith>program). Crisis detected from `S.worldEvents` keywords + sentiment<−0.5. **`recordPulse_`** moves each org's hood (`Faith` sent+1 / `Faith-Crisis` sent−3) → Phase-8 `v3NeighborhoodWriter` → `Neighborhood_Map`. Writes `Faith_Ledger` (`batchRecordFaithEvents_`), feeds `S.faithEvents.events` (same-cycle citizen fan-out via `faithPool_`) + appends `S.worldEvents`. Story signals → Phase 6 (Elliot Graye desk).
 - **`buildCityEvents.js` — FULL-READ:** city-event producer feeding the T8 fan-out. Weight-accumulation pool (`poolByName`, weights *combine* across sources) from holiday/firstFriday/creationDay/sports/cultural/community/season/weather/weatherMood/chaos/sentiment/economy/nightlife/publicSpace pools → **weighted-sample-without-replacement**. Count **3 + (40% +1) = 3–4/cycle** (engine.38 A4 raised from 1–2 to feed T8; calendar `Math.max` ceiling → 4 major-holiday/FF, 5 championship/Pride/Art+Soul). Output `S.cityEvents`/`cityEventDetails`/`cityEventsCalendarContext` (no per-citizen gate); carried to prev-evening → next-cycle `generateCitizensEvents.previousEveningPool_` fan-out (outabout-gated). **Footer drift caught:** the file's own reference comment still says "base 1–2."
+  - **engine.387 (2026-12-09):** `sportsSeason` = `playedClubPhase_(S)` (:164; the Maker override keeps `S.sportsSeason`), so the sports pools open only in a week a club played, at the phase of its game rows (:558-566; championship count floor 5 :697). `QUIET_HOLIDAY_EVENTS` (:44) gives the six quiet holidays lists of their own; `holidayHasOwnEvents_` (:518) keeps the season / clear-weather / perfect-weather pools out only for a holiday with a non-empty list; a quiet holiday on a First Friday draws its first event from its own list (:741-746). Carried tags: `eveningCarryEventTags_` (`finalizeCycleState.js:391`) orders source, pool, rest before the slice of 3.
 
 ### `bondEngine.js` (Phase 5) — FULL-READ, the bond consumer + relationship↔bonds loop
 - **Inputs:** `ensureBondEngineData_` populates `cycleActiveCitizens` (from `citizenEvents`/`storySeeds`/`eventArcs`/`worldEvents`, name-resolved) + `citizenLookup` (Citizen_Directory, else SL fallback via ctx.ledger). Needs ≥2 active citizens. Bonds live in `ctx.summary.relationshipBonds` (master state, loaded by `bondPersistence` Phase5-LoadBonds).
@@ -517,6 +519,7 @@ GenericMicroEvents → GameModeMicroEvents → (ensure ledgers/bonds) → LoadBo
 - **Layer 2:** Calculates `S.sportsSentimentBoost`. Emits sports ripples to `recordRipple_`.
 - **Cross-sheet:** Reads static team schedules. Drives cluster sentiment (via `applyCityDynamics_`).
 - **Full-read catches:** Engine.45 T3a fixes a bug where `sportsSentimentBoost` previously landed on a dead sentiment property instead of `finalCity.sentiment`.
+- **engine.387 (2026-12-09):** writes `S.sportsWeek[club].gamePhase` / `.gameDepth` in `deriveSportsWeekFromFeed_` (:371-372) — the deepest canonical SeasonType across the club's rows with `weekGames > 0`; `''` / 0 when none; a blank SeasonType adds nothing. `playedClubPhase_(S)` (`utilities/sportsWeekRecord.js:350`) reads it: deepest `gameDepth` among clubs with `g > 0`, post-season → `playoffs`, `''` when no club played; the Maker override (`S.sportsAtmosphereEnabled`) passes `S.sportsSeason` through. Readers: `buildCityEvents.js:164`, `buildNightLife.js:74`, `buildEveningFood.js:67`, `buildEveningMedia.js:66`, `buildMediaPacket.js:94`, `textureTriggers.js:62`, `storyHook.js:94`, `applyStorySeeds.js:272`, `finalizeCycleState.js:505` (the played phase, not `S.sportsSeason`).
 
 ### `applySeasonWeights.js` (applySeasonWeights_, Phase 2) — FULL-READ
 - **Gate:** Requires `S.season`.
@@ -536,9 +539,10 @@ GenericMicroEvents → GameModeMicroEvents → (ensure ledgers/bonds) → LoadBo
 - **Gate:** Runs unconditionally to parse the external event ledger.
 - **Layer 1:** Maps raw row data into structured `S.eventContent` objects. Strict fail-closed row parsing drops malformed data.
 - **Layer 2:** Populates event pools for civic, cultural, and corporate events.
-- **Cross-sheet:** Reads `Event_Ledger` tab.
+- **Cross-sheet:** Reads `Event_Content_Ledger` (`loadEventContentLedger.js:254`) and `Undocked_Feed` (:398).
 - **Full-read catches:** Built to prevent authoring errors in the ledger from crashing downstream simulation systems.
 - **Club run terms (2026-11-29, engine.372):** `asstreak` / `oaksstreak` (num: the club's run after its last game row this Cycle, W3 → 3, L2 → −2, no game → 0); flags `clubwon`, `asseason` (A's SeasonType this Cycle not off-season, from `S.sportsSeasonByTeam`), `asplayed`, `oaksplayed`, `clubplayed`. Read from `S.sportsWeek[team].streakRun` (Phase 2 `markSportsStreakHeadline_`) by `clubStreakScopes_` in `generateCitizensEvents.js`, once per Cycle, into every citizen's `condScopes`. A library line that states a result waits for a week that has it.
+- **Night terms (2026-12-09, engine.387):** enum values take `|` alternatives (`loadEventContentLedger.js:224`); fields `nightvibe`, `nightvolume`, `nightsafety`, `nightclubplayed`, `nightasplayed`, `nightoaksplayed`, `nightclubphase`, `outabout` (:173-183). The night fields read last night's `S.previousEvening` snapshot in `generateCitizensEvents.js` (`eclNightScopes_`), not this Cycle's `S.sportsWeek`; `outabout` = the citizen's live dial (`dialBands.current.outabout`).
 
 ### `applyCityDynamics.js` (applyCityDynamics_, Phase 2) — FULL-READ
 - **Gate:** Consumes outputs from weather, sports, editions, and holidays.
@@ -710,6 +714,7 @@ GenericMicroEvents → GameModeMicroEvents → (ensure ledgers/bonds) → LoadBo
 - **Layer 2:** Depends heavily on cultural ledger stats.
 - **Cross-sheet:** Reads cultural fame tables.
 - **Full-read catches:** None.
+- **engine.387 (2026-12-09):** the sighting venue comes from the evening index (`buildEveningFoodIndex_`: nightlife, restaurants, fast rows; :440), not any Business_Ledger row; reads `S.sportsWeekBars` / `S.hoodSpots` / `S.bizOpenIds` via `eveningMovedIds_` and World_Config `eveningSameHouseSlots` (:503, only when a moved venue meets the hood); a moved venue carries `gameWeek: true` into the sighting.
 
 ### `domainTracker.js` (domainTracker_, Phase 7) — FULL-READ
 - **Gate:** `ctx.summary.worldEvents`, `ctx.summary.eventArcs`, Calendar context
@@ -724,6 +729,7 @@ GenericMicroEvents → GameModeMicroEvents → (ensure ledgers/bonds) → LoadBo
 - **Layer 2:** Generates final world atmosphere metrics for media rendering.
 - **Cross-sheet:** None.
 - **Full-read catches:** None.
+- **engine.387 (2026-12-09):** no longer writes `S.nightlifeVolume`; its 0–10 score is local (crowd map, `volumeScore`, :260). `S.nightlifeVolume` is written once, by `buildNightLife.js:302`, and read by `buildEveningFood.js:55`, `sportsStreaming.js:79`, `buildMediaPacket.js:316`, carried by `finalizeCycleState.js:441`.
 
 ### `textureTriggers.js` (textureTriggers_, Phase 7) — FULL-READ
 - **Gate:** `ctx.summary` variables + `ctx.rng`
@@ -731,6 +737,7 @@ GenericMicroEvents → GameModeMicroEvents → (ensure ledgers/bonds) → LoadBo
 - **Layer 2:** Pure functional logic; appends texture trigger arrays.
 - **Cross-sheet:** None directly (modifies `ctx.summary`).
 - **Full-read catches:** None.
+- **engine.387 (2026-12-09):** sports branches read `playedClubPhase_(S)` (:62), not `S.sportsSeason`.
 
 ### `sportsStreaming.js` (sportsStreaming_, Phase 7) — FULL-READ
 - **Gate:** `ctx.summary` variables
@@ -745,6 +752,7 @@ GenericMicroEvents → GameModeMicroEvents → (ensure ledgers/bonds) → LoadBo
 - **Layer 2:** N/A.
 - **Cross-sheet:** Connects multiple sub-systems inside `ctx.summary`. Does not interact directly with GAS spreadsheet API.
 - **Full-read catches:** None.
+- **engine.387 (2026-12-09):** sports branches read `playedClubPhase_(S)` (:272); `S.streamingTrend` `'(none)'` prints no seed.
 
 ### `buildContractSeeds.js` (buildContractSeeds_, Phase 7) — FULL-READ
 - **Gate:** `ctx`, `ctx.summary.rippleEvents`, `ctx.ss`
@@ -759,6 +767,7 @@ GenericMicroEvents → GameModeMicroEvents → (ensure ledgers/bonds) → LoadBo
 - **Layer 2:** Assembles the packet purely from `ctx.summary` properties, acting as a data-to-presentation layer.
 - **Cross-sheet:** No direct GAS spreadsheet interaction.
 - **Full-read catches:** None.
+- **engine.387 (2026-12-09):** season lines read `playedClubPhase_(s)` (:94).
 
 ### `updateMediaSpread.js` (updateMediaSpread_, Phase 7) — FULL-READ
 - **Gate:** `sheet`, `row`, `journalistName`.
@@ -794,6 +803,7 @@ GenericMicroEvents → GameModeMicroEvents → (ensure ledgers/bonds) → LoadBo
 - **Layer 2:** N/A.
 - **Cross-sheet:** Reads and updates `ctx.summary`. `buildEveningFood.js` v2.5 (engine.134) also READS `Business_Ledger` (fail-soft) — dining names are ledger rows, never a pool.
 - **Full-read catches:** None.
+- **engine.387 (2026-12-09):** all three read `playedClubPhase_(S)` (`buildEveningFood.js:67`, `buildEveningMedia.js:66`, `buildNightLife.js:74`). Same house: `eveningMovedIds_` (`buildEveningFood.js:284`) reads `S.sportsWeekBars.ids` + `S.hoodSpots[*][*].lift`, less ids not in `S.bizOpenIds`; `eveningSameHouseDraw_` (:323) draws the first World_Config `eveningSameHouseSlots` picks (0 = off) from them in `buildNightLife.js:221` and `buildEveningFood.js:134`, marking `gameWeek: true`. `buildEveningFood.js:78`: no sports-zone lean when `S.sportsZones` is empty (was Jack London). `buildEveningMedia.js:412`: reads `S.undockedFeedEntries` + World_Config `eveningUndockedOnTv` → UNDOCKED first on `tv`; `streaming` = `S.streamingTrend || '(none)'` (:425; the local pools are gone). `S.nightlifeVolume` is `buildNightLife.js:302`'s alone.
 
 ### `mediaFeedbackEngine.js` / `storyHook.js` / `parseMediaRoomMarkdown.js` (Phase 7) — FULL-READ
 - **Gate:** Media artifacts, `ctx.summary`
@@ -801,6 +811,7 @@ GenericMicroEvents → GameModeMicroEvents → (ensure ledgers/bonds) → LoadBo
 - **Layer 2:** N/A.
 - **Cross-sheet:** Bridges raw text artifacts with `ctx.summary` structures.
 - **Full-read catches:** None.
+- **engine.387 (2026-12-09):** `storyHook.js` sports hooks read `playedClubPhase_(S)` (:94).
 
 ## Phase 08: V3 Chicago Satellite
 ### `chicagoSatellite.js` (chicagoSatellite_, Phase 8) — FULL-READ
@@ -894,6 +905,7 @@ GenericMicroEvents → GameModeMicroEvents → (ensure ledgers/bonds) → LoadBo
 - **Layer 2:** N/A.
 - **Cross-sheet:** Uses Apps Script `PropertiesService` to serialize state for next-cycle read (`PREV_EVENING_JSON`, `PREV_CYCLE_STATE_JSON`), persisting things like `weatherFrontTracking`, `crisisArcs`, and `economicRipples`.
 - **Full-read catches:** No full sheet reads; operates purely in memory on `ctx.summary`.
+- **engine.387 (2026-12-09):** snapshot (`PREV_EVENING_JSON`) adds `clubNight` (`eveningClubNight_` :409, from `S.sportsWeek[club].g` / `.gamePhase`; both clubs unplayed under the Maker override) and `nightClubPhase` (`playedClubPhase_(S)`, :504-505); `eveningCarryPlaces_` (:371) carries `gameWeek` on a spot or restaurant the game week moved; carried city-event tags go through `eveningCarryEventTags_` (:391). `generateCitizensEvents.js` reads them next Cycle.
 
 ### `continuityNotesParser.js` (continuityNotesParser_, Phase 11) — FULL-READ
 - **Gate:** Manual trigger (`parseContinuityNotes()`). Only executes if the `Raw_Continuity_Paste` sheet exists.

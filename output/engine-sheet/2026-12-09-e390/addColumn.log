@@ -1,0 +1,16 @@
+TARGET live = Simulation_Narrative (APPLY) 
+before: ledger 56 cols, archive 63 cols, contract holds: true
+plan: ledger header BE1 = UnemployedSinceCycle ; archive insert a column at BE and header BE1 = UnemployedSinceCycle
+after: ledger 57 cols (last: UnemployedSinceCycle), archive 64 cols, contract holds: true | archive rows 60 with an ArchiveReason: 60 with a value in the new column: 0
+TARGET live = Simulation_Narrative (APPLY) 
+before: ledger 57 cols, archive 64 cols, contract holds: true
+plan: ledger header BF1 = LastPay ; archive insert a column at BF and header BF1 = LastPay
+after: ledger 58 cols (last: LastPay), archive 65 cols, contract holds: true | archive rows 60 with an ArchiveReason: 60 with a value in the new column: 0
+TARGET bench = Sandox_104_c109-live_Simulation_Narrative (APPLY) 
+before: ledger 56 cols, archive 63 cols, contract holds: true
+plan: ledger header BE1 = UnemployedSinceCycle ; archive insert a column at BE and header BE1 = UnemployedSinceCycle
+after: ledger 57 cols (last: UnemployedSinceCycle), archive 64 cols, contract holds: true | archive rows 60 with an ArchiveReason: 60 with a value in the new column: 0
+TARGET bench = Sandox_104_c109-live_Simulation_Narrative (APPLY) 
+before: ledger 57 cols, archive 64 cols, contract holds: true
+plan: ledger header BF1 = LastPay ; archive insert a column at BF and header BF1 = LastPay
+after: ledger 58 cols (last: LastPay), archive 65 cols, contract holds: true | archive rows 60 with an ArchiveReason: 60 with a value in the new column: 0

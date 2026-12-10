@@ -464,6 +464,7 @@ function applyGameNightMoments_(ctx) {
   var iPop = idx('POPID'), iFirst = idx('First'), iLast = idx('Last');
   var iLife = idx('LifeHistory'), iStatus = idx('Status'), iNbhd = idx('Neighborhood');
   var iClock = idx('ClockMode'), iEmployer = idx('EmployerBizId'), iRole = idx('RoleType'), iDial = idx('DialState');
+  var iBirth380 = idx('BirthYear'); // engine.380 R9: a minor fan has no workplace
   var iLastU = (idx('LastUpdated') >= 0) ? idx('LastUpdated') : idx('Last Updated');
   // engine.333: the milestone cells
   var iEcon = idx('EconomicProfileKey'), iBio = idx('CitizenBio'), iStatusStart = idx('StatusStartCycle'), iHealthCause = idx('HealthCause');
@@ -623,7 +624,11 @@ function applyGameNightMoments_(ctx) {
         if (!teams.hasOwnProperty(tm) || !signed[tm]) continue;
         var cls = signed[tm];
         var who = isStaff ? 'staff' : 'fan';
-        write(rr, SPORTS_WEEK_TAG_[cls], sportLineFor_(pick(SPORTS_WEEK_POOLS[who][cls]), tm),
+        // engine.380 R9 ("Anyone who works"): a fan who does not work never argues the team's case at work; one roll.
+        var weekPool = isStaff ? SPORTS_WEEK_POOLS[who][cls]
+          : workLinePool_(SPORTS_WEEK_POOLS[who][cls], true, worksAtAll_(iEmployer >= 0 ? row2[iEmployer] : '', iRole >= 0 ? row2[iRole] : '',
+              iStatus >= 0 ? row2[iStatus] : '', (iBirth380 >= 0 && Number(row2[iBirth380]) > 1900) ? simYearOf_(ctx) - Number(row2[iBirth380]) : null));
+        write(rr, SPORTS_WEEK_TAG_[cls], sportLineFor_(pick(weekPool), tm),
           SPORTS_WEEK_TAG_[cls] + '|source:sports|' + who + 'Week|team:' + tm + '|week:' + cls);
         counts[who]++;
         if (!reach[tm]) reach[tm] = { staff: 0, fan: 0 };

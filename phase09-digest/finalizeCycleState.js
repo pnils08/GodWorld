@@ -376,11 +376,44 @@ function eveningCarryPlaces_(details, n) {
     if (!d) continue;
     var name = (typeof d === 'string') ? d : d.name;
     if (!name) continue;
-    out.push({
+    var place = {
       name: String(name),
       neighborhood: (typeof d === 'object' && d.neighborhood) ? String(d.neighborhood) : '',
       bizId: (typeof d === 'object' && d.bizId) ? String(d.bizId) : ''
-    });
+    };
+    if (typeof d === 'object' && d.gameWeek === true) place.gameWeek = true;   // engine.387: a bar or room the game week moved
+    out.push(place);
+  }
+  return out;
+}
+
+/** engine.387: a carried city event's tags, source:* first, then pool:*, then the rest, first n — so source:firstFriday survives a holiday First Friday's calendar tags. */
+function eveningCarryEventTags_(tags, n) {
+  var list = Array.isArray(tags) ? tags : [];
+  var src = [], pool = [], rest = [];
+  for (var i = 0; i < list.length; i++) {
+    var t = String(list[i]);
+    if (t.indexOf('source:') === 0) src.push(t);
+    else if (t.indexOf('pool:') === 0) pool.push(t);
+    else rest.push(t);
+  }
+  return src.concat(pool, rest).slice(0, n);
+}
+
+/**
+ * engine.387: the night's clubs, as next Cycle's DSL reads them (nightclubplayed / nightasplayed /
+ * nightoaksplayed / nightclubphase). played = the feed's own games test, S.sportsWeek[club].g > 0;
+ * phase = the SeasonType of the club's marked game rows (gamePhase, Phase 2), post-season read as playoffs.
+ * Under the Maker override S.sportsWeek is {}, so neither club played.
+ */
+function eveningClubNight_(S) {
+  var weeks = S.sportsWeek || {};
+  var out = {};
+  var clubs = ["A's", 'Oaks'];
+  for (var i = 0; i < clubs.length; i++) {
+    var wk = weeks[clubs[i]];
+    var phase = (wk && wk.gamePhase) ? String(wk.gamePhase) : '';
+    out[clubs[i]] = { played: !!(wk && wk.g > 0), phase: phase === 'post-season' ? 'playoffs' : phase };
   }
   return out;
 }
@@ -436,7 +469,7 @@ function snapshotEveningForCarryForward_(ctx) {
       snapshot.cityEvents.push({
         name: ce.name,
         neighborhood: ce.neighborhood || '',
-        tags: (ce.tags || []).slice(0, 3)
+        tags: eveningCarryEventTags_(ce.tags, 3)   // engine.387: source, pool, rest
       });
     }
   }
@@ -464,6 +497,12 @@ function snapshotEveningForCarryForward_(ctx) {
       });
     }
   }
+
+  // engine.387 (builder 2026-12-09: "the events should fire based on what Oakland Sports Feed tells you the
+  // games are doing"): the night's club facts. A source:prevEvening line describes this snapshot's Cycle, so
+  // it reads these, never next Cycle's own S.sportsWeek.
+  snapshot.clubNight = eveningClubNight_(S);
+  snapshot.nightClubPhase = playedClubPhase_(S);
 
   // Compact crowd: top 4 neighborhoods with scores
   var crowdMap = S.crowdMap || {};
@@ -1051,6 +1090,10 @@ function compactInitiativeRipples_(ripples, cycle) {
 if (typeof module !== 'undefined' && module.exports) {
   module.exports = {
     finalizeCycleState_: finalizeCycleState_,
+    snapshotEveningForCarryForward_: snapshotEveningForCarryForward_,
+    eveningCarryPlaces_: eveningCarryPlaces_,
+    eveningCarryEventTags_: eveningCarryEventTags_,
+    eveningClubNight_: eveningClubNight_,
     compactEconomicRipples_: compactEconomicRipples_,
     compactInitiativeRipples_: compactInitiativeRipples_,
     compactCrimeSpikes_: compactCrimeSpikes_,

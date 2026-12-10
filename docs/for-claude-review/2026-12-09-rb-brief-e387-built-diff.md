@@ -1,0 +1,20 @@
+# agy + grok brief — built diff, engine.387 the night tells the week (research-build, 2026-12-09)
+
+**Read-only. Do not edit, stage or commit any file except your one output file. Do not run any cron, wake, clasp or sheet-writing script. Running the Node tests named below in `/root/gw-e387` is fine.**
+- agy writes `output/antigravity/2026-12-09-review-e387-built-diff.md`
+- grok writes `docs/for-claude-review/2026-12-09-grok-adversarial-e387-built-diff.md`
+
+The plan you both reviewed is folded (`docs/plans/2026-12-09-the-night-tells-the-week.md`, §Reviews reconciled lists what was done with each of your findings). Tasks 1–6 are built on branch `e387-night`, worktree `/root/gw-e387`, not on main, not deployed. The diff: `git -C /root/gw-e387 diff 5ba1a017b HEAD -- phase01-config phase02-world-state phase04-events phase05-citizens phase07-evening-media phase09-digest utilities scripts/preflightInputCheck.js scripts/buildWorldSummary.js` (engine code), and the same range over `scripts/*.test.js` for the tests. Commits: `git -C /root/gw-e387 log --oneline 5ba1a017b..HEAD`.
+
+## Attack these
+
+1. **Trick code and weak tests.** An assert that cannot fail, a fixture that never runs the changed branch, a test that restates the implementation, a silent fallback (`|| ''`, `|| []`, a try/catch that swallows) on an input the plan calls required. The builder says `scripts/fixtures/sportsPlayedPhase.override.json` did not change in Tasks 3–6 because it never runs that code — is the Maker-override path (`sportsAtmosphereEnabled === true`) therefore unpinned for Tasks 4–6?
+2. **A life line that lies.** Any path where a citizen's line names a business that is closed or closing this Cycle, a place they were not at, a club that did not play, a show that did not air, or a hood the spot is not in. The slots: `$NIGHTSPOT $NIGHTSPOTHOOD $RESTAURANT $CITYEVENT $CITYEVENTHOOD $SHOW $HOTSPOT $HOMEHOOD $BROADCAST $GAMEBAR` in `phase05-citizens/generateCitizensEvents.js`; the `place:` tag rule (only when the line names the business). The builder reports the older last-night visit lines can still name a carried place that closes this Cycle — find the line and say what a citizen would read.
+3. **The played test.** `playedClubPhase_` (`utilities/sportsWeekRecord.js`), `gamePhase` / `gameDepth` (`phase02-world-state/applySportsSeason.js` `deriveSportsWeekFromFeed_`), and each site that reads it. A feed shape (blank SeasonType on a game row, two clubs at different phases, a folded row, an unknown phase word → `SPORTS_PHASE_DEPTH_[x]` undefined) that gives a wrong phase or a NaN compare.
+4. **Rng and order.** Task 1 removed the streaming draws from `buildEveningMedia.js`; Tasks 4–6 add picks. Every new draw on the function's seeded rng, none on Math.random; any draw whose count now depends on a config dial in a way that shifts unrelated outputs when the dial is off (`eveningSameHouseSlots` 0, `eveningUndockedOnTv` 0 must reproduce the pre-Task behaviour — do they?).
+5. **Dials.** `eveningSameHouseSlots`, `eveningUndockedOnTv`: seeded where (`ENGINE387_CONFIG_SEEDS`, the ensure call in `phase01-config/godWorldEngine2.js`), read where, what happens on a missing or malformed cell, on both entry points and on a checkpoint resume.
+6. **Quiet holidays.** `phase04-events/buildCityEvents.js`: each of the six draws from its own list, the season pool stays skipped, a quiet holiday on a First Friday draws its first event from its own list, `source:` stays first in the tags. A calendar position where it does not.
+7. **Snapshot.** `phase09-digest/finalizeCycleState.js`: `clubNight`, `nightClubPhase`, `gameWeek` — size against the carry cap, what a resume or an old snapshot without these fields gives the next Cycle's DSL (a `nightclubplayed` row must not fire on a snapshot that lacks the field).
+8. Anything the plan's Tasks 1–6 name that the diff does not do, and anything the diff does that no task names.
+
+Each finding: file:line in `/root/gw-e387`, the breaking input, and whether it changes what a citizen lives or only a number or a doc. Verdict SHIP / SHIP-WITH-FIXES / HOLD. Mark anything you did not open as unverified.

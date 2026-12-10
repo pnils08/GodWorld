@@ -24,3 +24,14 @@ Builder's go 2026-12-10 ("Run both now") + spend unlock. C119 state, deepseek-v4
 2. **The door-knock was offered and not used.** 0 doors; acceptance for cut 2 unproven. With the week's question a paperwork question, nothing in her pack pulls her to the street.
 3. **Speech, not gated (known, recorded 12-01):** "the D5 contribution goes to the City Clerk this cycle" — a promise no move files.
 4. Trial 2's OARI ask has no log line — **settled (es, at the line):** it was her 7th read; `seatWake.js:42` READS_PER_WAKE = 6 (memory_recall, record_read ×2, sheet_read ×2, ask_worker CLERK = 6), so the seat executor refused it before `workerAsk.askExecutor` (`workerAsk.js:96-104`, which logs every ask it runs). Her "I didn't get a clean answer back" is true. Budget working, no fault.
+
+## agy's read (`output/antigravity/2026-12-10-review-p110-d5-trial2.md`, NOT-YET) — every claim checked at the line by es
+| # | Claim | At the line | Disposition |
+|---|---|---|---|
+| 1 | Neither run wrote anything (incl. `logs/`) | write sites below `cron-civic-run.js:4400` early return; `citizenVoice` record:false | confirmed |
+| 4.1 | es's "no fault" on the OARI ask is wrong: `ask_worker` says "Up to 2 asks" (`workerAsk.js:44`) but shares the 6-read pool and is refused first (`seatWake.js:454`) — her 2nd ask never ran, and she told the record she asked OARI | confirmed; **es's read corrected: a fault, contract mismatch** | fix A: asks off the read pool, own cap of 2; loop cap raised to match |
+| 4.2 | "She checks before she claims" overclaims for trial 2 (the OARI line) | confirmed | read corrected |
+| 4.3 | figures check reads her statement only, not her answer / propose text (`cron-civic-run.js:4380`) | confirmed | fix B |
+| 2 | 0 doors was her choice: offered, described, budget unspent | confirmed (`seatWake.js:403-407`, 6 of 15 calls used) | builder's call: the week's pack has nothing on the street |
+| 2.1 | canvass description promises "filed"; it returns the doors' answers (`seatWake.js:405` vs `:479`) | confirmed | fix |
+| C | `loadOrRebuild` runs before the no-write branch and can write the tracker file if it is missing (`:4452`) | confirmed | fix |

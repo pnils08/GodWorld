@@ -98,6 +98,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | pipeline.131 | Reporters get what the sheets hold: Cuts 1-6 live (Cut 6 merged 12-09 19:25). Cut 6 reads Thu 12-10 06:15 / 18:15; then 9, 7, 8, one per live day | in-progress | research-build | [[../plans/2026-12-06-reporters-get-what-the-sheets-hold]] |
 | engine.386 | Business tax leaves the firm on tax day: LIVE @244; readers on main 12-09. Read C120 Sun 2026-12-13 (engine + readers Mon), owners' draws C121 | in-progress | research-build | [[../plans/2026-12-09-business-tax-leaves-the-firm]] |
 | engine.387 | The night tells the week: LIVE @245. Read C120 Sun 2026-12-13 (L1). Then Task 9 rows (dial tags on the builder's word), Task 10 readers | in-progress | research-build | [[../plans/2026-12-09-the-night-tells-the-week]] |
+| engine.394 | The sports week reads true (builder 12-10): Task 1 question rows off the night, bench + PROD before C120 if the sandbox frees; then Tasks 2-5 | in-progress | research-build | [[../plans/2026-12-10-the-sports-week-reads-true]] |
 
 ## 4. Queue — ruled, not started (ready)
 

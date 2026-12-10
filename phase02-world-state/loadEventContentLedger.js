@@ -19,7 +19,7 @@
  *   per-citizen in phase05 — never re-parse strings across 900+ rows).
  *
  * Fail-closed row rules (S289 critique — a typo must NARROW, never widen):
- *   - Kind not line|fragment                          => skip + count
+ *   - Kind not line|fragment|pool                     => skip + count
  *   - line without PoolKey / fragment without Slot    => skip + count
  *   - fragment whose Text carries a $SLOT token       => skip + count
  *     (a fragment fills a slot, it cannot open one: the composer replaces
@@ -33,6 +33,14 @@
  *   - Conditions term with unknown field/op/enum      => skip + count
  *     (an enum value may list alternatives with |; each one must be a known
  *     value and none may be empty — engine.387)
+ *   - Kind=pool (engine.393 (a)): a PoolKey's draw weight, Text blank. Skip + count
+ *     on: Weight blank / 0 / not a finite number > 0; a non-blank Conditions cell;
+ *     a PoolKey that is neither exact nor a family `<prefix>.*`; an owner prefix
+ *     (civicRole. lifeEvent. casino. scandal.) or occupation.transit, exact or
+ *     covered by a family; two rows for the same exact key or the same family
+ *     (both skip, the key stays at 1). Out: S.contentLedger.poolWeights =
+ *     { exact: {key: w}, family: [{prefix, w}] } (longest prefix first); folded
+ *     into contentHash only when one is kept.
  *   - Active = 'no'                                   => skip silently (kill
  *     switch, not an authoring error — NOT counted in skipped)
  *
@@ -191,7 +199,15 @@ var CONTENT_LEDGER_DSL_FIELDS = {
   nightclubphase: { kind: 'enum', values: { 'off-season': 1, 'spring-training': 1, preseason: 1, 'early-season': 1, 'regular-season': 1,
     'mid-season': 1, 'late-season': 1, 'post-season': 1, playoffs: 1, championship: 1 } },   // SPORTS_PHASE_DEPTH_'s phases (applySportsSeason.js)
   // engine.387: the citizen's live out-and-about dial (0-100), as warmth / drive / fandom: who goes out, who stays in
-  outabout:       { kind: 'num', dial: true }
+  outabout:       { kind: 'num', dial: true },
+  // engine.393 (b) (builder 2026-12-10 W1): this Cycle's sports phase, canonical (canonicalSportsPhase_ of
+  // S.sportsSeason, the deeper club), read once a Cycle by the generator — so a row can say playoff week or title week
+  // the way the coded sports-week lists did. clubplayed still says whether a game was on.
+  clubphase:      { kind: 'enum', values: { 'off-season': 1, 'spring-training': 1, preseason: 1, 'early-season': 1, 'regular-season': 1,
+    'mid-season': 1, 'late-season': 1, 'post-season': 1, playoffs: 1, championship: 1 } },   // SPORTS_PHASE_DEPTH_'s phases (applySportsSeason.js)
+  // engine.393 (c) (W2): the citizen's care group (careGroupOf_, utilities/careRule.js) — none while careLinePoolsOn
+  // is 0. A care.* row carries a positive care=<group> term, never != (at 0 everyone reads none).
+  care:           { kind: 'enum', values: { none: 1, hospital: 1, mending: 1, custody: 1 } }
 };
 
 /**
@@ -257,6 +273,44 @@ function contentLedgerHashStep_(h, s) {
   return h;
 }
 
+// engine.393 (a): pool-weight rows. The owner prefixes are drawn by their own engines (the generator skips them) and
+// the commute pool's odds are its gate's (transitCommuteMass_) — a pool row never sets them (plan §Design (a)).
+var CONTENT_LEDGER_POOL_OWNED_ = ['civicRole.', 'lifeEvent.', 'casino.', 'scandal.'];
+var CONTENT_LEDGER_POOL_TRANSIT_ = 'occupation.transit';
+var CONTENT_LEDGER_POOL_EXACT_RE_ = /^[A-Za-z0-9_-]+(\.[A-Za-z0-9_-]+)*$/;
+var CONTENT_LEDGER_POOL_FAMILY_RE_ = /^[A-Za-z0-9_-]+(\.[A-Za-z0-9_-]+)*\.\*$/;
+
+/** A pool row's key: { exact: key } | { prefix: 'a.b.' } | null (malformed or owned). */
+function contentLedgerPoolRowKey_(poolKey) {
+  var k = String(poolKey || '');
+  var o;
+  if (CONTENT_LEDGER_POOL_EXACT_RE_.test(k)) {
+    if (k === CONTENT_LEDGER_POOL_TRANSIT_) return null;
+    for (o = 0; o < CONTENT_LEDGER_POOL_OWNED_.length; o++) if (k.indexOf(CONTENT_LEDGER_POOL_OWNED_[o]) === 0) return null;
+    return { exact: k };
+  }
+  if (CONTENT_LEDGER_POOL_FAMILY_RE_.test(k)) {
+    var prefix = k.slice(0, -1);   // 'unemployed.*' -> 'unemployed.'
+    // a family that covers an owned prefix or the commute pool (occupation.*, civicRole.*) is refused
+    if (CONTENT_LEDGER_POOL_TRANSIT_.indexOf(prefix) === 0) return null;
+    for (o = 0; o < CONTENT_LEDGER_POOL_OWNED_.length; o++) {
+      var own = CONTENT_LEDGER_POOL_OWNED_[o];
+      if (own.indexOf(prefix) === 0 || prefix.indexOf(own) === 0) return null;
+    }
+    return { prefix: prefix };
+  }
+  return null;
+}
+
+/** The pool weight a loaded PoolKey draws at (1 with none): an exact row, else the longest family prefix. */
+function contentLedgerPoolWeightOf_(poolWeights, poolKey) {
+  if (!poolWeights) return 1;
+  if (poolWeights.exact && poolWeights.exact.hasOwnProperty(poolKey)) return poolWeights.exact[poolKey];
+  var fam = poolWeights.family || [];
+  for (var i = 0; i < fam.length; i++) if (String(poolKey).indexOf(fam[i].prefix) === 0) return fam[i].w;
+  return 1;
+}
+
 function loadEventContentLedger_(ctx) {
   var S = ctx.summary || (ctx.summary = {});
   S.contentLedger = { lines: {}, fragments: {}, skipped: 0, contentHash: '' };
@@ -287,6 +341,7 @@ function loadEventContentLedger_(ctx) {
 
   var rows = values.slice(1);
   var loadedLines = 0, loadedFragments = 0;
+  var poolRows = {}, poolOrder = [];   // engine.393 (a)
 
   for (var r = 0; r < rows.length; r++) {
     var row = rows[r];
@@ -296,6 +351,15 @@ function loadEventContentLedger_(ctx) {
 
     if (cell(row, iActive).toLowerCase() === 'no') continue;  // kill switch, not an error
 
+    if (kind === 'pool') {   // engine.393 (a): buffered; folded after the duplicate check (agy RF2)
+      var pwRaw = cell(row, iWeight), pw = Number(pwRaw);
+      var pk = contentLedgerPoolRowKey_(cell(row, iPool));
+      if (pwRaw === '' || !isFinite(pw) || !(pw > 0) || cell(row, iCond) !== '' || !pk) { S.contentLedger.skipped++; continue; }
+      var pid = pk.exact ? 'x|' + pk.exact : 'f|' + pk.prefix;
+      if (!poolRows[pid]) { poolRows[pid] = { key: pk, w: pw, n: 0 }; poolOrder.push(pid); }
+      poolRows[pid].n++;
+      continue;
+    }
     if (kind !== 'line' && kind !== 'fragment') { S.contentLedger.skipped++; continue; }
     if (!text) { S.contentLedger.skipped++; continue; }
 
@@ -344,6 +408,22 @@ function loadEventContentLedger_(ctx) {
       loadedFragments++;
     }
   }
+
+  // engine.393 (a): pool weights. A key or family named twice keeps neither (both rows count as skipped). Families
+  // longest prefix first, so the most specific one wins. Hashed in tab order, only when a row is kept — with no
+  // pool rows the hash is the line-and-fragment hash of before.
+  var poolWeights = { exact: {}, family: [] }, poolKept = 0;
+  for (var po = 0; po < poolOrder.length; po++) {
+    var pr = poolRows[poolOrder[po]];
+    if (pr.n > 1) { S.contentLedger.skipped += pr.n; continue; }
+    if (pr.key.exact) poolWeights.exact[pr.key.exact] = pr.w;
+    else poolWeights.family.push({ prefix: pr.key.prefix, w: pr.w });
+    contentHash = contentLedgerHashStep_(contentHash, 'pool|' + (pr.key.exact || pr.key.prefix + '*') + '|' + pr.w);
+    poolKept++;
+  }
+  poolWeights.family.sort(function (a, b) { return b.prefix.length - a.prefix.length; });
+  if (poolKept) S.contentLedger.poolWeights = poolWeights;
+  S.contentLedger.poolWeightCount = poolKept;
 
   S.contentLedger.lineCount = loadedLines;
   S.contentLedger.fragmentCount = loadedFragments;

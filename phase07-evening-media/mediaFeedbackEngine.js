@@ -556,30 +556,9 @@ function analyzeEntertainmentSignals_(ctx) {
     effects.coverageProfile.sportsHype = sportsHype;
     effects.hopeFactor += hopeBoost;
 
-    // v2.1: Sports event pools based on season
-    if (cal.sportsSeason === 'championship') {
-      effects.eventPools.sports = [
-        "couldn't escape the championship coverage",
-        "felt the whole city buzzing about the championship",
-        "joined the citywide championship watch party energy",
-        "got caught up in championship fever",
-        "wore team colors to work for the big game"
-      ];
-    } else if (cal.sportsSeason === 'playoffs') {
-      effects.eventPools.sports = [
-        "watched the playoff game with neighbors",
-        "felt the playoff tension around the city",
-        "discussed playoff scenarios with coworkers",
-        "got swept up in playoff excitement"
-      ];
-    } else {
-      effects.eventPools.sports = [
-        "watched the game with friends",
-        "got caught up in sports excitement",
-        "discussed the game with coworkers",
-        "felt the city's sports energy"
-      ];
-    }
+    // engine.393 (b): the sports-week lines live on Event_Content_Ledger (sports.week.game / .playoffs /
+    // .championship, clubphase). The coded lists filled here were read only at Phase 5, before this Phase-8 step
+    // ran, so they never reached a citizen (plan §Where it stands).
   }
 }
 
@@ -1290,17 +1269,6 @@ function getMediaInfluencedEvent_(ctx) {
     };
   }
 
-  // Sports during playoffs/championship
-  var sportsPool = pools.sports || [];
-  if (sportsPool.length > 0 && (cal.sportsSeason === 'playoffs' || cal.sportsSeason === 'championship')) {
-    if (rng() < 0.5) {
-      return {
-        text: sportsPool[Math.floor(rng() * sportsPool.length)],
-        tag: 'Media-Sports'
-      };
-    }
-  }
-
   // Original logic
   var crisisPool = pools.crisis || [];
   if (effects.crisisSaturation > 0.6 && crisisPool.length > 0 && rng() < 0.4) {
@@ -1331,13 +1299,6 @@ function getMediaInfluencedEvent_(ctx) {
     return {
       text: celebrityPool[Math.floor(rng() * celebrityPool.length)],
       tag: 'Media-Celebrity'
-    };
-  }
-
-  if (sportsPool.length > 0 && rng() < 0.2) {
-    return {
-      text: sportsPool[Math.floor(rng() * sportsPool.length)],
-      tag: 'Media-Sports'
     };
   }
 

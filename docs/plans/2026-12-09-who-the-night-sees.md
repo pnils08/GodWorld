@@ -40,8 +40,8 @@ pointers:
 - The eligible set is today's: base actors, musicians and `athletePool`, plus each condition's category adds (holiday, First Friday, Creation Day, rung legends, culture, engagement, chaos journalists, sentiment, weather, econ, season). Deduped by name as now. The copies stop mattering, which they already don't (grok §1).
 - **New:** airing pilots (`S.undockedPilots`, Phase 2) are added as `{ name, role: 'UNDOCKED pilot', homeNeighborhood, pop }`, with the name from `ctx.ledger` by POPID. Only active ledger citizens are added. `classifyRole('UNDOCKED pilot')` is `unknown`, so a pilot row minted by a sighting never joins the bucket pool on its own. A pilot is in the night again only by airing again or by reaching the fame bar.
 - **Weight per person:**
-  - `1 + famousFameTilt × FameScore/100`. The FameScore comes from the committed cultural row: by POPID through `culturalTargetIdxByPop_` when known, else by exact name, else 0.
-  - A pilot's weight is multiplied by `1 + famousPilotLeaderLean × (N − rank)/(N − 1)`, where rank is the pilot's place on the engine's own board (`S.undockedBoard.points`, then `totals`, then POPID — the order `loadUndockedFeed_` uses). The engine cannot read `output/spacemolt-show/standings.json`, so the board in `S` is the standings.
+  - `1 + famousFameTilt × FameScore/100`. The FameScore comes from the committed cultural row: by POPID through `culturalTargetIdxByPop_`, else by exact name, else 0. Every pool push site carries `pop` (agy F1): the bucket rows' `UniverseLinks` (`buildEveningFamous.js:80,90`), and the ledger POPID on legends, players and the fame-bar add (`:193`, `:216`, `:241`). A ledger name (First + Last) often differs from the cultural row's Name.
+  - A pilot's weight is multiplied by `1 + famousPilotLeaderLean × (N − rank)/(N − 1)`, where rank is the pilot's place on the engine's own board. The engine cannot read `output/spacemolt-show/standings.json`, so the board in `S` is the standings. `loadUndockedFeed_` stores its full order as `S.undockedBoard.ranking`, built from the same comparator it uses for the leader, including the K-branch rise tiebreak. That tiebreak's `boardRise` is a local variable today (`loadEventContentLedger.js:464`, `:531-552`; agy F2). With N ≤ 1, the lone pilot takes the leader's weight `1 + famousPilotLeaderLean` (no 0/0).
 - **Pick:** weighted, without replacement (a new `pickWeightedSet_` beside `pickRandomSet_` in `utilities/utilityFunctions.js`).
 - **Neutral setting:** `famousFameTilt = 0`, `famousPilotWeight = 0` (pilots not added) and `famousCountMode = ladder` call `pickRandomSet_` exactly as today, so the sandbox has a byte-equal baseline.
 
@@ -59,7 +59,14 @@ pointers:
 - **Where it runs:** after `Phase7-Famous` and before `Phase7-FameFlush`, at both entry points (`godWorldEngine2.js:842-846` and `:2568-2572`). It runs there so its −2 reaches the accumulator before the flush, and it reads every Phase 5 fact.
 - **Eligible:** an active ledger citizen not on `scandalExemptPops` (World_Config, the five pillars POP-00001/00003/00018/00019/00021, verified against the snapshot 2026-12-09) with at least one fact this Cycle. Facts come from this Cycle's lines in the citizen's `LifeHistory` cell on `ctx.ledger`:
   - **lapse:** a graded tag `*-Integrity-Down-*`. About 55 people a week (C118: 56, C119: 52).
-  - **setback:** `Setback` (a ticket from `chaosCarsEngine.js`, a casino loss at or over the setback bar from `casinoLedgerEngine.js:1119-1122`) or `Transgression-*` (a court case opened, `chaosCarsEngine.js:43`). 1–5 a week.
+  - **lapse** also includes `BoundaryCompromised` (an ordinary non-criminal slip, integrity −1, `runConductEngine.js:262`, `citizenDialMap.js:266`). It lowers integrity, which is the builder's "lapse in their own week" (agy F3).
+  - **setback:** recorded by the writer, not matched from text. A blanket `Setback` match would catch mail-truck victims (`lost_package`, `mail_theft_reported`, `chaosCarsConfig.js:264-265`; agy F3). Each writer calls one helper, `noteScandalFact_(S, pop, 'setback', text)`, which fills `S.scandalFacts`:
+    - the ticket fine, `chaosTicketFine_` (`chaosCarsEngine.js:50`, the ticket and parking_ticket outcomes);
+    - the casino setback branch (`casinoLedgerEngine.js:1118-1123`);
+    - the court fine (`judicialLifecycle.js:444`, `:490`, written as `[Money]`);
+    - a citizen `Transgression-*` hit (`chaosCarsEngine.js:43`).
+
+    All of these run in Phase 4 or 5, before Phase 7. Last two weeks' cells: 1–2 Setback and 5 Money lines a week.
   - **bad press:** the citizen's POPID on a new `S.hardLightPops`, which Phase 5 `processMediaUsage_` (`processAdvancementIntake.js:482`) fills from this Cycle's negative-light rows.
 - **Chance:** `scandalBaseChance × weight(fact) × integrityMult × outaboutMult`, where:
   - `weight(fact)` is the heaviest of `scandalWeightLapse` / `scandalWeightSetback` / `scandalWeightBadPress`.
@@ -69,7 +76,7 @@ pointers:
 - **A hit:**
   - **Life line:** on the cell and on `LifeHistory_Log` (the `appendBondLifeLine_` pattern, `bondEngine.js:2177`), tag `Scandal-Composure-Down-<scandalComposureBand>`. That is the set dial hit: graded form, `BAND_DELTA` S1/M2/L4, `citizenDialMap.js:350-351`. The text comes from a short pool per fact kind (draft below), and the line names no build words.
   - **Newsroom lead:** `S.storyHooks` gets `CITIZEN_SCANDAL` (severity `scandalHookSeverity`, POPID, hood, fact kind, the fact line's own text).
-  - **Fame:** when the citizen has a cultural row (`culturalTargetIdxByPop_`), a new `scandal` term of `scandalFameHit` (−2) goes on the accumulator. `culturalFameFinal_` sums it and the flush note names it. With no row, nothing is minted.
+  - **Fame:** when the citizen has a cultural row (`culturalTargetIdxByPop_`), a new `scandal` term of `scandalFameHit` (−2) goes on the accumulator. `culturalFameFinal_` sums it and the flush note names it. A row being created this Cycle (`acc.pending` by `pc.pop`) takes it too: `pc.scandal`, summed in `culturalFamePendingFinal_` (agy F5). With no row, nothing is minted.
   - **Record:** `S.citizenScandals = [{pop, fact, chance}]` and one log line.
 - **Line pool draft (needs the builder's OK on the words):**
   - lapse: "found out the whole block had heard about it before they'd told anyone"
@@ -83,7 +90,8 @@ pointers:
 - Trend reads the pre-Cycle score and MediaCount from the accumulator's `data`, not a re-read of the sheet.
 - Spread does not rise for a `SystemEngine` sighting (one source). A named source still adds 1.
 - The dead 120 / 200 fame bands come out of `updateCityTier.js:43-44` (ceiling 100).
-- `recordMediaLedger_` takes the score from the flushed accumulator (`ctx._culturalFame`) and finds the row the registrar found (POPID target first, then exact name).
+- The after-flush pass stores `{ final, trend, spread, tier }` on the accumulator row. `recordMediaLedger_` (Phase 10, before the executor, `godWorldEngine2.js:950` vs `:971`) reads all four from `ctx._culturalFame`, not from the sheet, which would still hold last Cycle's values (agy F4). It finds the row the registrar found: the POPID target first, then exact name.
+- `scripts/sportsWeekCity.test.js:578-637` asserts that the helpers run inside `registerCulturalEntity_`. It is rewritten to assert one after-flush pass per sighted row.
 - grok §4 (the status map fails soft while the score fails closed) is held: New concepts N1.
 
 ### World_Config keys (`ensureEngine391Config_`, `engine94SheetContract.js`)
@@ -139,6 +147,7 @@ pointers:
 | Review | Lane | Pointer | Result |
 |---|---|---|---|
 | grok fame system review | grok | [[../research/2026-12-09-grok-fame-system]] | read-only; adopted with rulings |
+| agy plan review | agy | `output/antigravity/2026-12-09-review-e391-plan.md` | SHIP-WITH-FIXES; F1–F5 verified at the line, folded |
 
 ### Agreed
 
@@ -148,12 +157,18 @@ pointers:
 | A2 | Keep +1 sighting, paper rates, ceiling, fade | grok · builder 2026-10-23 | grok §What to build |
 | A3 | Scandal rests on a fact already recorded; no invented charge | grok · builder round 2 | grok §Scandal |
 | A4 | Helpers read a provisional score and write direct; dead 120/200 bands; SystemEngine inflates spread; media ledger copies last Cycle's score by first name | grok · rb (checked) | grok §3 |
+| A5 | Pool entries carry no `pop`; weight lookup misses ledger-name ≠ cultural-name rows | agy F1 · rb (checked `buildEveningFamous.js:90,193,216,241`) | review §F1 |
+| A6 | `boardRise` is local, so rank must come from the loader; N=1 divides by zero | agy F2 · rb (checked `loadEventContentLedger.js:464,531-552`) | review §F2 |
+| A7 | `Setback` catches mail-theft victims; court fines are `[Money]`; `BoundaryCompromised` is a lapse | agy F3 · rb (checked `chaosCarsConfig.js:264-265`, `judicialLifecycle.js:444,490`, `runConductEngine.js:262`) | review §F3 |
+| A8 | Media ledger reads trend/spread/tier before the executor lands them | agy F4 · rb (checked `godWorldEngine2.js:950,971`) | review §F4 |
+| A9 | Pending-create rows miss the scandal term | agy F5 · rb (checked `culturalLedger.js:289-295`) | review §F5 |
+| A10 | Neutral draws no extra rng; facts are stamped and written before Phase 7; the scandal tag folds the same Cycle in Phase 9; readers are unaffected; calibration at 0.004 ≈ 1/month (so 0.01 ≈ 2.5/month) | agy (clean checks) · rb (spot-checked pressureAbsCycle_ and the fold path) | review §1,4,5,6,9 |
 
 ### Needs proof
 
 | # | Claim | Proof |
 |---|---|---|
-| P1 | The Phase-7 scandal line folds into composure the same Cycle as Phase-5 lines (Phase 9 compressor reads the cell) | bench fire (c) `Dial_Moves` row |
+| P1 | The Phase-7 scandal line folds into composure the same Cycle (agy: Phase 9 reads `ctx.ledger.rows` in memory, `compressLifeHistory.js:503`) | bench fire (c) `Dial_Moves` row |
 
 ### New concepts
 
@@ -168,3 +183,4 @@ pointers:
 - 2026-12-09 (research-build) — Plan written at pickup from the grok review and two rounds of builder rulings; D1–D4, keys, calibration on C118/C119.
 - 2026-12-09 (research-build) — Builder revised the scandal rate to "2-3 a month": scandalBaseChance 0.004 → 0.01 (≈0.6 a week on C118/C119).
 - 2026-12-09 (research-build) — Builder approved the defaults table; scandal lines and an ECL pool home sent to grok-rb.
+- 2026-12-09 (research-build) — agy plan review SHIP-WITH-FIXES folded: pop on every pool entry, board ranking from the loader + N≤1 guard, setback facts recorded by their writers (court fines and BoundaryCompromised in, mail-theft victims out), media ledger reads the flushed helpers, scandal term on pending creates.

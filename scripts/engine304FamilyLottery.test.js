@@ -656,6 +656,21 @@ t('engine.329: the hard-light line names the hard row\'s piece, not the last row
   assert.ok(/sports_c113/.test(life2) && !/civic_c113/.test(life2), 'the first hard row sticks: ' + life2);
   eq(w2.ctx.ledger.rows[0][c2('UsageCount')], 1);
 });
+t('engine.391: a hard-light naming records one bad-press fact per hard row; a kind or neutral one none', () => {
+  const E3 = new Function(...Object.keys(sandbox2), src('phase01-config/advanceSimulationCalendar.js') + '\n' + src('utilities/citizenDerivation.js') + '\n' +
+    src('phase05-citizens/processAdvancementIntake.js') + '\n' + src('phase07-evening-media/citizenScandal.js') + '\nreturn { processMediaUsage_ };')(...Object.values(sandbox2));
+  const d = darrin(); d[c2('UsageCount')] = 3; d[c2('LifeHistory')] = '';
+  const w = world2([d], [famRow()]);
+  w.sheets.Citizen_Media_Usage = mkSheet([USAGE_H.slice(),
+    usageRow({ Cycle: '113', CitizenName: 'Darrin Davis', UsageType: 'mentioned', Context: 'sports_c113_p-slayer', Sentiment: 'negative' }),
+    usageRow({ Cycle: '113', CitizenName: 'Darrin Davis', UsageType: 'mentioned', Context: 'civic_c113_carmen-delaine' })]);
+  w.ctx.ss.getSheetByName = n => w.sheets[n] || null;
+  E3.processMediaUsage_(w.ctx, 'C' + C2, C2);
+  const fx = (w.ctx.summary.scandalFacts || {})[String(d[c2('POPID')]).toUpperCase()] || [];
+  eq(fx.length, 1);
+  eq(fx[0].kind, 'badpress');
+  assert.ok(/^named in a hard light \(/.test(fx[0].text) && /sports_c113/.test(fx[0].text) && !/civic_c113/.test(fx[0].text), fx[0].text);
+});
 t('decay, Intake routing and the citizen-context readers skip it', () => {
   const pa = src('phase05-citizens/processAdvancementIntake.js'), mr = src('phase07-evening-media/mediaRoomIntake.js'), cb = src('phase05-citizens/citizenContextBuilder.js');
   assert.ok(/if \(iUType >= 0 && isFamilyUsage_\(uv\[ur\]\[iUType\]\)\) continue;/.test(pa));

@@ -1,0 +1,15 @@
+# agy brief — attack the built diff: unemployed is a status (engine.390; engine-sheet, 2026-12-10)
+
+**Read-only. Write only `output/antigravity/2026-12-10-review-e390-diff.md`.** No scripts, no sheet reads, no tests, no network.
+
+The diff: worktree `/root/GodWorld-e390`, branch `e390`: `git -C /root/GodWorld-e390 diff 33e602ad1^ d8cf45a96 -- phase01-config phase02-world-state phase04-events phase05-citizens phase07-evening-media utilities scripts world-view` (two commits on top of a merge of `e369-task3`; read their messages). Plan: `docs/plans/2026-12-09-unemployed-is-a-status.md` — §Builder rulings U1–U16 are the builder's and not up for review; §Task 3 in detail is the design you reviewed twice (your reviews: `output/antigravity/2026-12-09-review-e390-plan.md`, `…-rereview-e390-plan.md`). Start with `utilities/unemployment.js` (new).
+
+Attack, each against the code at the branch's lines:
+1. **Did the build carry out the design?** Each step of §Task 3 (1–12) against the code that claims it. Anything designed and not built, or built differently.
+2. **Ordering inside one fire.** Phase 5 order (`phase01-config/godWorldEngine2.js` ~743-776 and the second entry point): the catch-up runs first in `runCareerEngine_`; layoffs, the matcher, the reconcile; Generational (the retirement die, discharge); Judicial (release); HouseholdFormation (U13); GenerationalWealth (income rule, floors, owner draw, `endUnemploymentBenefits_` after it, the money loop); EducationCareer (settle). Find a same-Cycle sequence that leaves a row with Status and the two columns disagreeing (Unemployed with a blank `UnemployedSinceCycle`; Active with a marker; Retired with a marker; an employer and the marker).
+3. **The writers.** `careerRecordLayoff_` and its three callers (`runCareerEngine.js` custody dismissal, `careerApplyLayoff_`, the headcount reconcile): pay before any cut, the draws kept. `beginUnemployment_`, `endUnemployment_`, `beginNoSeatArrival_` (U16), `runUnemployedCatchUp_`, `placePromotedAdult390_` (`checkForPromotions.js`), the intake mint's seeking branch and `pickMintEmployer_` (U12), the existing-row door, `settleAdulthood_`.
+4. **Every reader that should have changed and did not.** grep Status `active` compares across phase* utilities lib scripts world-view dashboard (the Task 1 table `output/engine-sheet/2026-12-09-e390/status-readers.md` is the list). A reader that drops an Unemployed citizen from life, or treats one as working.
+5. **Silent fallbacks / weakened tests.** Any `typeof … === 'function'` guard that hides a missing helper on live; any dial read that does not throw; any test whose expected value was changed (listed in the first commit message) where the new value is not what the ruling says.
+6. **Live numbers**: the catch-up on C119 (`output/engine-sheet/2026-12-09-e390/catchupPredict-c119.json`: 68 = 11 retire + 57 Unemployed; POP-00972 left) — anything else on the live ledger it would catch (`output/simulation_ledger_snapshot.jsonl`).
+
+Each finding: file:line, the input, what breaks. Verdict: SHIP / SHIP-WITH-FIXES / HOLD.

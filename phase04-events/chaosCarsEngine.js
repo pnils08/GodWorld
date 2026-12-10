@@ -465,6 +465,13 @@ function writeCitizenEvent_(ctx, target, vehicle, outcome, cycle, text) {
   var existing = (iLife >= 0 && row[iLife]) ? row[iLife].toString() : '';
   if (iLife >= 0) row[iLife] = existing ? existing + '\n' + line : line;
 
+  // engine.391 (builder 2026-12-09, "Fine, court or casino loss"): a ticket or a charge on the record this Cycle can
+  // carry a scandal. Recorded here, by outcome, not matched later from the [Setback] text — a mail-truck victim's
+  // Setback is no fact against them (agy F3).
+  if (CHAOS_TICKET_OUTCOMES[outcome.outcome] || String(dialTag).indexOf('Transgression-') === 0) {
+    if (typeof noteScandalFact_ === 'function') noteScandalFact_(ctx.summary, iPop >= 0 ? row[iPop] : target.popId, 'setback', text);
+  }
+
   // engine.271 (builder 2026-10-02: "I'd assign a fine to tickets"): a ticket costs
   // money — a share of salary, capped (cityFine_ level 'ticket'), out of NetWorth by
   // the money loop's shock rule, and into the treasury as it was paid. Arithmetic

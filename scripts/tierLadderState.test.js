@@ -18,6 +18,8 @@ const sandbox = {
 const vm = require('vm');
 const clCells = [];
 const cl = vm.createContext({ Logger: { log() {} }, Math, String, Number, Array, Object, JSON });
+// engine.392: a row moved with no sighting now gets trend / tier at the flush — load the pure helpers it calls, as the engine's global scope has them
+['phase07-evening-media/updateMediaSpread.js', 'phase07-evening-media/updateTrendTrajectory.js', 'phase03-population/updateCityTier.js'].forEach(f => vm.runInContext(R(f), cl));
 vm.runInContext(R('phase07-evening-media/culturalLedger.js'), cl);
 cl.queueCellIntent_ = (ctx, tab, r, c, v) => clCells.push([tab, r, c, v]);
 sandbox.paperFameDelta_ = cl.paperFameDelta_;

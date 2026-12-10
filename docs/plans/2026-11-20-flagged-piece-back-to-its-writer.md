@@ -53,7 +53,7 @@ pointers:
 
 ## Builder's call
 
-- Only gate-flagged pieces go back, or also a piece that passes the gate with a grade below full (C116: "the piece's purpose failed 8 of 47")?
+- Ruled 2026-12-10: **"Flagged only"** — only gate-flagged pieces go back; a below-full grade rides the writer's page as today.
 
 ## Reviews reconciled
 
@@ -77,6 +77,7 @@ pointers:
 
 ## Changelog
 
+- 2026-12-10 (research-build) — Builder's call ruled: "Flagged only". Next: the gate finds a citizen's real page quote (Jax / Delia C119), then the send-back returns.
 - 2026-11-20 (research-build) — Reverted (the build commit): the gate flagged a real quote from Wilson Shepard's page and the fix cut it. Builder: "never checked if it was wrong". Next: the gate reads the citizen's page.
 - 2026-11-20 (research-build) — Shell run on Tamsin's flagged C116 piece: sent back with its one finding, the fix passed the gate 0 findings, 3/3; ≈ $0.20. A round on a Sonnet seat is ~$0.18, not the ~$0.06 average.
 - 2026-11-20 (research-build) — Tasks 1–5 built, flagged pieces only (the builder's call still open); tests 349/349; live from Fri 18:15. A write run takes ~7 min, Discord 18:45: a few rounds still land.

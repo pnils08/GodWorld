@@ -2953,7 +2953,7 @@ function generateCitizensEvents_(ctx) {
       ],
       winStreak: [
         "heard strangers at the bus stop talking streak numbers like family business",
-        "wore the cap to work and got three nods before the first coffee",
+        "wore the cap on the morning walk and got three nods before the first coffee",   // engine.390 (builder 2026-12-10): was "to work" — reached the out of work and the retired
         "watched the kids on the corner re-enact the play twice, arguing the call both times"
       ],
       loss: [

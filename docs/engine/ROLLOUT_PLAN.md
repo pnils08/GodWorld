@@ -74,6 +74,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | engine.214 | Shut spots skipped LIVE stage 102. C119: no forced closure. Organic: the first spot shut by chaos | live-observing | engine-sheet | [[../plans/2026-10-10-engine-214-mood-per-hood]] · `output/production_log_run_cycle_c119_gaps.md` §C119 reads |
 | governance.63 | Run-cycle serves the crons: C119 new order and Chaos_Cars read clean; FAITH row not yet (the faith seat's C118 piece held at the gate). Read C120 Sun 2026-12-13 | live-observing | engine-sheet | [[../plans/2026-11-29-run-cycle-serves-the-crons]] · `output/production_log_run_cycle_c119_gaps.md` §C119 reads |
 | engine.370 | More places: owner pay summed over every business LIVE stage 103 @238 (G-EC42). Read C120 Sun 2026-12-13: Shaw about $1.04M, one line naming both stores | live-observing | engine-sheet | — · `output/production_log_run_cycle_c119_gaps.md` §C119 reads |
+| engine.380 | Work lines know the job: LIVE @247 stage 112 + live ECL rows (12-09). Read C120 Sun 2026-12-13: check.js rule on live = 0 violations, shift lines named, no GAME | live-observing | engine-sheet | [[../plans/2026-12-09-work-lines-know-the-job]] |
 | pipeline.111 | Organic: Clerk's and Culture director's first ask (or a test ask at the spend unlock). Reporters wake as themselves, 23 of 28 LIVE | live-observing | engine-sheet | [[../plans/2026-11-21-reporters-wake-as-themselves]] |
 ## 3. Now — being worked, one per terminal (in-progress)
 
@@ -90,7 +91,6 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | pipeline.129 | UNDOCKED two-a-night fixes (builder 12-05): Task 7 merged 12-08. Read nightly: Tue 12-08 Task 7 live, Wed 12-09 first returning pilot; thru Sat 12-12 | in-progress | engine-sheet | [[../plans/2026-12-05-undocked-two-a-night-fixes]] |
 | pipeline.127 | Nia covers UNDOCKED whole: Acceptance 1 + 2 met (Mon 12-07 piece read 12-08). Open: Task 4, the volume call — builder's | in-progress | engine-sheet | [[../plans/2026-12-04-nia-covers-undocked-whole]] |
 | engine.369 | Retirement, a whole life: Cuts 1–3 LIVE @242; Task 3 built + benched @304 (1a5d44fa5); PROD after the C120 read Sun 2026-12-13 (plan §Tasks) | in-progress | engine-sheet | [[../plans/2026-12-08-retirement-is-a-whole-life-change]] |
-| engine.380 | Work lines know the job: code LIVE @246 stage 111 (R1–R11); next the Task 5 live ECL write on his go, then the C120 rule read | in-progress | engine-sheet | [[../plans/2026-12-09-work-lines-know-the-job]] |
 | pipeline.131 | Reporters get what the sheets hold: Cuts 1-6 live (Cut 6 merged 12-09 19:25). Cut 6 reads Thu 12-10 06:15 / 18:15; then 9, 7, 8, one per live day | in-progress | research-build | [[../plans/2026-12-06-reporters-get-what-the-sheets-hold]] |
 | engine.386 | Business tax leaves the firm on tax day: LIVE @244. Reader cut on main before Mon 12-14 06:15. Read C120 Sun 2026-12-13, owners' draws C121 | in-progress | research-build | [[../plans/2026-12-09-business-tax-leaves-the-firm]] |
 | engine.387 | The night tells the week: LIVE @245. Read C120 Sun 2026-12-13 (L1). Then Task 9 rows (dial tags on the builder's word), Task 10 readers | in-progress | research-build | [[../plans/2026-12-09-the-night-tells-the-week]] |
@@ -101,6 +101,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 |---|------|-------|----------|---------|
 
 | infrastructure.19 | Oakland week flight: C119 page published with First Friday on it. Next: work list I7 | ready | engine-sheet | [[../../world-view/README]] · `output/production_log_run_cycle_c119_gaps.md` §C119 reads |
+| engine.391 | Who the night sees (builder 12-09): fame-weighted sightings, airing pilots seen, scandal by dials, the world sets the count; helper fixes. Plan at pickup | ready | research-build | [[../research/2026-12-09-grok-fame-system]] |
 | engine.378 | Leadership succession (builder 12-05): a faith house whose leader retires or dies gets a new one; nothing in the engine does it. Plan at pickup | ready | research-build | [[../plans/2026-12-06-leadership-succession]] |
 | engine.374 | Weather by neighborhood (builder 12-05): each zone its own sky and range; the climate ranges are his numbers. Plan at pickup | ready | research-build | `docs/for-claude-review/2026-12-04-grok-weather-desk-climate.md` |
 | engine.375 | A business's week is kept (builder 12-05): why it grew or shrank and its spot card, computed in applyBusinessDynamics and dropped. Plan at pickup | ready | research-build | `output/research-build/2026-12-05-grok-scene/fix-map.md` §4 |

@@ -1,3 +1,37 @@
+---
+title: grok review — fame, the night draw, and a scandal chance
+created: 2026-12-09
+type: research
+verdict: adopt
+tags: [engine, fame, evening, research]
+sources:
+  - grok lane, commit c114c7f9d (read-only review of the live tree, just before engine.387's PROD push)
+pointers:
+  - "[[../engine/ROLLOUT_PLAN]] — engine.391"
+  - "[[index]] — registered"
+Ignited plans: engine.391 (plan at pickup)
+---
+
+## Builder rulings (2026-12-09, verbatim, on research-build's four questions)
+
+1. Should better-known citizens be seen out more often? — **"Better known citizens should have more impact being seen, maybe a slight increase"**
+2. Should an UNDOCKED pilot whose episode airs count as seen (+1)? — **"Yes but maybe more the leaders on the standings"**
+3. Scandal for famous citizens outside office? — **"I think scandal can hit anyone but it should be weighted by dials not just random"**
+4. Should the number of sightings vary (some weeks one or none)? — **"Yeah the world should impact how many are seen . Team hot streaks, holidays , booming hoods ,"**
+
+Readings carried to the plan (research-build; each is the builder's words above, not a new call):
+- (1) A fame-weighted draw with a slight tilt — base weight plus a small share of FameScore; an unknown still draws. The sighting stays +1 (engine.312 ruling of 2026-10-23 unchanged).
+- (2) An airing pilot is a sighting (+1, `LastSeenCycle`), and the draw leans toward the UNDOCKED standings leaders (`output/spacemolt-show/standings.json` is the standings the show prints).
+- (3) Scandal is not limited to the fame bar or to office: any citizen can draw it; the chance is set by their dials (integrity first, the way the office roll scales by integrity), not a flat roll. The office roll (`updateCivicApprovalRatings.js`) stays as is. grok's "the fact underneath has to already exist / invent no charge" stands as the build rule. The Five Goods pillars are exempt — builder 2026-12-09: **"We can keep the pillars out"**.
+- (4) The sighting count follows the world: a team on a hot streak, a holiday, booming hoods (Neighborhood_Map trajectory), on top of what already raises it; quiet weeks can fall below 2.
+- Every multiplier and rate is a World_Config dial (builder 2026-11-21: dials on World_Config, never in code).
+
+## Checked at the line (research-build, 2026-12-09)
+
+All load-bearing claims hold on main after engine.387 (line numbers in the review are pre-387 where generateCitizensEvents.js and buildEveningFamous.js moved): uniform `pickRandomSet_` (`utilities/utilityFunctions.js:37-51`) after the name dedupe (`buildEveningFamous.js:397`); count ladder 2/3/4 (`:404-411`); FAME_WATCH `min(0.10, fame/400)` (now `generateCitizensEvents.js:4933`); the dead 120 / 200 bands (`utilities/updateCityTier.js:43-44`); spread +1 per call with journalist `SystemEngine` (`buildEveningFamous.js:563`); helpers called on the provisional score (`culturalLedger.js:627-629`); `Phase10-MediaLedger` before `Phase10-ExecuteIntents` (`godWorldEngine2.js:950`, `:971`); office-only scandal filter (`updateCivicApprovalRatings.js:743`); README fame line out of date (`README.md:20`). engine.387 changed which venue a sighting names, not who is drawn or how fame moves — no overlap.
+
+---
+
 # grok review — fame, the night draw, and a scandal chance (2026-12-09)
 
 Read-only. Live tree only (`phase*`, `utilities`, `schemas`, `README.md`). No sheet read, no cycle, no wiring card. Caller order is the two entry points in `phase01-config/godWorldEngine2.js`.

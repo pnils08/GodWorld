@@ -3193,7 +3193,7 @@ function generateCitizensEvents_(ctx) {
   var withIdx_ = null;
   function loadWithIdx_() {
     if (withIdx_) return withIdx_;
-    withIdx_ = { live: Object.create(null), byBiz: Object.create(null), byHh: Object.create(null), bizOf: Object.create(null), hhOf: Object.create(null), rowOf: Object.create(null), minor: Object.create(null) };
+    withIdx_ = { live: Object.create(null), byBiz: Object.create(null), byHh: Object.create(null), bizOf: Object.create(null), hhOf: Object.create(null), rowOf: Object.create(null), minor: Object.create(null), game: Object.create(null) };
     for (var wr = 0; wr < rows.length; wr++) {
       var wPop = String(rows[wr][iPopID] || "").trim().toUpperCase();
       if (!wPop || !nameByPop[wPop]) continue;
@@ -3203,6 +3203,7 @@ function generateCitizensEvents_(ctx) {
       withIdx_.rowOf[wPop] = wr;
       var wBy = iBirthYear >= 0 ? Number(rows[wr][iBirthYear]) || 0 : 0;
       if (wBy > 1900 && simYear - wBy < 18) withIdx_.minor[wPop] = 1;
+      if (iClock >= 0 && String(rows[wr][iClock] || "").trim().toUpperCase() === "GAME") withIdx_.game[wPop] = 1; // engine.380 R5
       var wBiz = iEmployerBizCond >= 0 ? String(rows[wr][iEmployerBizCond] || "").trim() : "";
       // a coworker is someone working there now: a retired person's row can still carry the employer it left
       // (bench 2026-11-25: a retiree named on a shift line; their record rightly refused the twin)
@@ -3261,6 +3262,9 @@ function generateCitizensEvents_(ctx) {
       if (!pop || pop === self || !ix.live[pop]) return;
       if (ix.minor[pop] && !minorFitsLine_(pop, lineTags)) return;
       if (!kind) return;
+      // engine.380 R5 ("Working trades only"): an athlete is never the coworker on a shift line — the partner gets the
+      // line too (shared:both), and the drawer's own clock is the row's `clock!=game` term
+      if (kind === 'coworker' && ix.game[pop] && lineTags && lineTags.indexOf('act:shift') >= 0) return;
       if (askKinds.length ? askKinds.indexOf(kind) < 0 : kind === 'rival') return;
       if (!out.by[kind]) { out.by[kind] = []; out.kinds.push(kind); }
       if (out.by[kind].indexOf(pop) < 0) out.by[kind].push(pop);

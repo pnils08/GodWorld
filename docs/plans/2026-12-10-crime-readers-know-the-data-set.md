@@ -125,4 +125,5 @@ Not in this job — engine side (phase03/04/05/07/10, utilities). Each is a new 
 
 ## Changelog
 
+- 2026-12-10 (research-build) — **Builder rulings, verbatim.** Words: "Correct , Civis systems has full undisclosed access to a data set  of citizens to micro trends while maintaining the city as a macro as data, Civis proprietary algorithms uses that mix to not overload the energy grid". Threat: **"Add a victim path"** → new engine row. Reported count: **"Save it"** → new engine row. Wording: "Whatever fits the answer to 1 as this is how civis systems works , it’s not meant to share every citizens intimate details , it tracks 1:448 and treats each micro tracked citizens as the weight of 448, so when a media or council says only 3 bodies are in the hospital , civis systems tracks that closer to 1500". The 1:448 ratio is already the engine's own (engine94SheetContract.js:221). Task 1's draft is revised to carry the weight and goes back to him word for word.
 - 2026-12-10 (research-build) — Created from grok's crime review and the 12-10 ruling; every fact re-read at the line on the C119 dump; Q1 (victim path) found; engine-side items listed out of scope.

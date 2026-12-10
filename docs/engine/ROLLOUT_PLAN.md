@@ -102,6 +102,8 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 
 | # | Item | State | Terminal | Pointer |
 |---|------|-------|----------|---------|
+| engine.398 | Crime has victims (builder 12-10): a tracked citizen can be a crime victim, more often as the hood's crime rises. Plan at pickup | ready | research-build | [[../plans/2026-12-10-crime-readers-know-the-data-set]] |
+| engine.399 | Save the reported crime count (builder 12-10): the count and rate computed each Cycle reach the sheet for the chief and the desk. Plan at pickup | ready | research-build | [[../plans/2026-12-10-crime-readers-know-the-data-set]] |
 | engine.350 | Faith like school (builder 12-10): a generic congregation per hood with a member count; opens and closes like a business. Task 16 plan at pickup | ready | research-build | [[../plans/2026-11-16-every-saved-word-reaches-the-dials]] |
 | pipeline.132 | Crime readers know the data set (builder 12-10): most arrests are residents Civis does not follow, not a tracking error. Plan written; words wait on the builder | ready | research-build | [[../plans/2026-12-10-crime-readers-know-the-data-set]] |
 | engine.396 | Schools, public and private (builder 12-10): each child its own school score; costs scaled by hood. Plan written; prices on World_Config; Q1–Q5 to the builder | ready | research-build | [[../plans/2026-12-10-schools-public-and-private]] |

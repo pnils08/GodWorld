@@ -981,7 +981,7 @@ This pass: 4 closed (pipeline.3, engine.3, infrastructure.1, infrastructure.2) �
 
 This pass: 1 rows — engine.353. (Prior passes are the dated `## S<N> Archive Pass` headers above — no hand-maintained recap.)
 
-## S834 Archive Pass (2026-12-10, research-build) — post-S833 closures sweep
+## S834 Archive Pass (2026-12-10, engine-sheet) — post-S833 closures sweep
 
 1 `done-pending-archive` rows swept at session-end per the archive-sweep cadence ([[rollout-rules]] §6) (move the closed bulk off Open Work; verbose detail is correct here). Each entry preserves the original ROLLOUT description + close-note verbatim. Cluster: 1 pipeline.*.
 
@@ -989,7 +989,7 @@ This pass: 1 rows — engine.353. (Prior passes are the dated `## S<N> Archive P
 
 This pass: 1 rows — pipeline.89. (Prior passes are the dated `## S<N> Archive Pass` headers above — no hand-maintained recap.)
 
-## S834 Archive Pass (2026-12-10, research-build) — post-S833 closures sweep
+## S834 Archive Pass (2026-12-10, engine-sheet) — post-S833 closures sweep
 
 1 `done-pending-archive` rows swept at session-end per the archive-sweep cadence ([[rollout-rules]] §6) (move the closed bulk off Open Work; verbose detail is correct here). Each entry preserves the original ROLLOUT description + close-note verbatim. Cluster: 1 pipeline.*.
 
@@ -997,7 +997,7 @@ This pass: 1 rows — pipeline.89. (Prior passes are the dated `## S<N> Archive 
 
 This pass: 1 rows — pipeline.118. (Prior passes are the dated `## S<N> Archive Pass` headers above — no hand-maintained recap.)
 
-## S834 Archive Pass (2026-12-10, research-build) — post-S833 closures sweep
+## S834 Archive Pass (2026-12-10, engine-sheet) — post-S833 closures sweep
 
 1 `done-pending-archive` rows swept at session-end per the archive-sweep cadence ([[rollout-rules]] §6) (move the closed bulk off Open Work; verbose detail is correct here). Each entry preserves the original ROLLOUT description + close-note verbatim. Cluster: 1 pipeline.*.
 

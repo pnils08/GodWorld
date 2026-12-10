@@ -1,8 +1,8 @@
 {
   "generated": "2026-12-10",
   "generator": "scripts/stubEngine.js",
-  "filesScanned": 182,
-  "functionsMapped": 1912,
+  "filesScanned": 183,
+  "functionsMapped": 1918,
   "sFields": {
     "absoluteCycle": {
       "writers": [
@@ -923,6 +923,28 @@
         "phase01-config/godWorldEngine2.js::runWorldCycleLocked_"
       ],
       "readers": []
+    },
+    "careRule": {
+      "writers": [
+        "utilities/careRule.js::loadCareRule_"
+      ],
+      "readers": [
+        "phase01-config/godWorldEngine2.js::runCyclePhases_",
+        "phase01-config/godWorldEngine2.js::runWorldCycleLocked_",
+        "phase04-events/generateGameModeMicroEvents.js::generateGameModeMicroEvents_",
+        "phase04-events/generateGenericCitizenMicroEvent.js::generateGenericCitizenMicroEvents_",
+        "phase05-citizens/applyGameNightMoments.js::applyGameNightMoments_",
+        "phase05-citizens/generateCitizensEvents.js::generateCitizensEvents_",
+        "phase05-citizens/generateCivicModeEvents.js::generateCivicModeEvents_",
+        "phase05-citizens/generateMediaModeEvents.js::generateMediaModeEvents_",
+        "phase05-citizens/maneuverEngine.js::runManeuverEngine_",
+        "phase05-citizens/runCareerEngine.js::runCareerEngine_",
+        "phase05-citizens/runConductEngine.js::runConductEngine_",
+        "phase05-citizens/runEducationEngine.js::runEducationEngine_",
+        "phase05-citizens/runHouseholdEngine.js::runHouseholdEngine_",
+        "phase05-citizens/runNeighborhoodEngine.js::runNeighborhoodEngine_",
+        "phase05-citizens/runRelationshipEngine.js::runRelationshipEngine_"
+      ]
     },
     "citizenEvents": {
       "writers": [
@@ -3751,6 +3773,14 @@
         "phase05-citizens/generateCitizensEvents.js::generateCitizensEvents_"
       ]
     },
+    "engine393": {
+      "writers": [
+        "phase05-citizens/generateCitizensEvents.js::generateCitizensEvents_"
+      ],
+      "readers": [
+        "phase05-citizens/generateCitizensEvents.js::generateCitizensEvents_"
+      ]
+    },
     "folkMemory": {
       "writers": [
         "phase05-citizens/generateCitizensEvents.js::generateCitizensEvents_"
@@ -4918,6 +4948,7 @@
         "phase01-config/engine94SheetContract.js::ensureEngine387Config_",
         "phase01-config/engine94SheetContract.js::ensureEngine390Config_",
         "phase01-config/engine94SheetContract.js::ensureEngine391Config_",
+        "phase01-config/engine94SheetContract.js::ensureEngine393Config_",
         "phase01-config/engine94SheetContract.js::ensureEngine94SheetContract_",
         "phase01-config/engine94SheetContract.js::ensureEngine95Config_",
         "phase01-config/engine94SheetContract.js::ensureEngine96Config_",

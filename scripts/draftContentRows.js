@@ -365,7 +365,8 @@ function loaderAccepts(candidate, activeFlag) {
   row[8] = 'yes';
   loadEventContentLedger_(ctx);
   const L = ctx.summary.contentLedger;
-  return L.skipped === 0 && (L.lineCount + L.fragmentCount) === 1;
+  // engine.393 (a): a Kind=pool row (a PoolKey's draw weight) is accepted as one kept pool weight
+  return L.skipped === 0 && ((L.lineCount + L.fragmentCount) === 1 || (L.lineCount + L.fragmentCount === 0 && L.poolWeightCount === 1));
 }
 
 const norm = s => String(s || '').toLowerCase().replace(/[^a-z0-9 ]/g, '').replace(/\s+/g, ' ').trim();

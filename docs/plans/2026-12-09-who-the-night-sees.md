@@ -27,6 +27,9 @@ pointers:
 - What a scandal does: **"Also a set dial hit"**: a life line + newsroom lead + −2 fame on a fame row + a fixed composure knock set on World_Config.
 - Airing pilots: **"Only through the draw"**: airing pilots enter the night draw weighted by standing (leaders most likely); +1 only when drawn. This replaces the research doc's reading (2) "an airing pilot is a sighting".
 - How often: **"About 1 a month"** citywide, then revised the same day: **"Let make it 2-3 a month"**.
+- Defaults table: **"Numbers look good"**.
+- Lines: grok's 24 (8 per kind, `docs/for-claude-review/2026-12-09-grok-e391-scandal-lines.md` §3) — **"Approve all 24 + load"** (24 rows onto Event_Content_Ledger, dry run then read back). The first line of each kind is also the hardcoded fallback.
+- A serious or grave offense that already raised `CITIZEN_TRANSGRESSION` the same week as a scandal: **"Both leads"** (the safety desk gets the offense, the scandal lead gets how the city took it).
 
 **Standing rules carried (not reopened):** a sighting is +1, paper +5/+1/−2 on the six print types, ceiling 100, Famous at usage 25 with the 25 floor, the fade keys on `LastSeenCycle` (engine.312, builder 2026-10-23/25). Every rate is a World_Config dial (builder 2026-11-21). The office scandal roll (`updateCivicApprovalRatings.js`) stays as is. A scandal invents no charge, victim or crime; it rests on a fact already on the citizen's record this Cycle.
 
@@ -125,7 +128,8 @@ pointers:
 
 | # | Task | Owner | Status |
 |---|------|-------|--------|
-| 1 | **Builder sign-off on the defaults table and the three line drafts** (sim values; each is his). Defaults approved 2026-12-09 ("Numbers look good"); lines → grok-rb with the ECL-home question (builder: "have grok-rb check scandal lines next and if ECL is a good place for that to have variety") | rb / grok | in progress |
+| 1 | **Builder sign-off on the defaults table and the lines** — defaults "Numbers look good"; grok's 24 lines "Approve all 24 + load"; double lead "Both leads" (all 2026-12-09) | rb / grok | done |
+| 2a | **Load the 24 scandal lines** onto Event_Content_Ledger: script `output/research-build/<date>-e391-ecl/apply.js` (dry by default, `--apply`, read back), rows `line \| scandal.<kind>.down \|  \| <text> \| 1 \|  \| source:scandal \|  \| yes`. Lands after the whitelist and generator skip are LIVE (a row loaded first would be dropped at load or drawn by the generator) | rb | not started |
 | 2 | **Build D1–D4 in worktree `/root/GodWorld-e391` (branch `e391`).** Files: `buildEveningFamous.js`, `utilities/utilityFunctions.js`, new `citizenScandal.js`, `culturalLedger.js`, the three helpers, `recordMediaLedger.js`, `processAdvancementIntake.js` (`S.hardLightPops`), `godWorldEngine2.js` (two `Phase7-Scandal` calls), `engine94SheetContract.js` (keys; `e369-task3` also edits this file, so the merge is one hunk). Unit suites: weighted pick (neutral = `pickRandomSet_` sequence), count ladder vs world, scandal eligibility/pillars/cap/chance, accumulator `scandal` term, helpers once after flush | rb | not started |
 | 3 | **One agy review** of plan + diff (builder 2026-12-09: agy is the adversarial reviewer). Every claim, including clean ones, checked at the line and folded here; at most one re-review of the fold | rb / agy | not started |
 | 4 | **Sandbox proof** (shared SANDBOX 1004; engine-sheet's engine.369 Task 3 re-bench goes first; tell engine-sheet; one unproven change in flight). From one live sync, three fires at the same Cycle with a resync between: (a) PROD code; (b) the candidate at neutral settings, which must equal (a) on `S.famousSightings`, every FameScore and every life line, with helper cells differing only as D4 computes them; (c) the candidate at the defaults with the bench-only `scandalBaseChance = 1`, `scandalMaxPerCycle = 2`, which must give 2 scandals, no pillar, each with its line, `Dial_Moves` composure −2, the hook and −2 on any fame row, plus a count inside `[min,max]` and a pilot in the eligible log. 0 new Engine_Errors | rb | not started |
@@ -187,3 +191,4 @@ pointers:
 - 2026-12-09 (research-build) — Builder approved the defaults table; scandal lines and an ECL pool home sent to grok-rb.
 - 2026-12-09 (research-build) — agy plan review SHIP-WITH-FIXES folded: pop on every pool entry, board ranking from the loader + N≤1 guard, setback facts recorded by their writers (court fines and BoundaryCompromised in, mail-theft victims out), media ledger reads the flushed helpers, scandal term on pending creates.
 - 2026-12-09 (research-build) — grok scandal-lines read folded: ECL home (pools, generator skip, whitelist, fallback), hook carries the sentence. 24 rewritten lines and the double-lead question to the builder.
+- 2026-12-09 (research-build) — Builder: grok's 24 lines approved and to be loaded; both leads kept. Task 1 done; Task 2a (sheet load after PROD) added.

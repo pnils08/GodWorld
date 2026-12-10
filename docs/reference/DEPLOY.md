@@ -58,7 +58,7 @@ Cloud Shell sometimes clears installed packages. If clasp fails, run `npm instal
 
 ## Current state
 
-**Bench (2026-12-10 ~10:00, research-build):** SANDBOX 1004 taken for engine.395 (chaos reaches the right desk): arm (a) PROD stage 115 C120, arm (b) + 8 files at `9e8a19b7b` C120 + C121, the 179 approved chaos lines planted on the bench Event_Content_Ledger each arm; final sync back to live C119. Kit `output/research-build/2026-12-10-e395-bench/`.
+**Current (2026-12-10 10:41, research-build):** PROD = **stage 116 @251** (stage 115 + engine.395, 8 files at `eaa89d007`; manifest `output/research-build/2026-12-10-e395-prod/stage116.sha256`; DEPLOY_HISTORY §PROD stage 116). The builder's 179 chaos lines on live Event_Content_Ledger (rows 1318–1496, read back exact). Bench SANDBOX 1004 = stage 116's tree, data synced to live C119, fire record C120/C121 cleared. Next bench user: engine-sheet engine.390 (after the 369 Task 3 push, Sun 2026-12-13).
 
 **Current (2026-12-10 09:04, research-build):** PROD = **stage 115 @250** (stage 114 + engine.394 Task 1, 6 files at `50f6669c5`; manifest `output/research-build/2026-12-10-e394-prod/stage115.sha256`; DEPLOY_HISTORY §PROD stage 115). Bench SANDBOX 1004 = stage 115's tree (the e394 candidate), data synced to live C119, guard 0, fire record C120 cleared. Next bench user: engine-sheet engine.390 (after the 369 Task 3 push, Sun 2026-12-13); research-build engine.395 when built.
 

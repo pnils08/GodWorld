@@ -676,7 +676,7 @@ function buildEveningFamous_(ctx) {
 // engine.391 — who the night sees (docs/plans/2026-12-09-who-the-night-sees.md)
 // ═══════════════════════════════════════════════════════════════════════════
 
-// The committed Cultural_Ledger scores, once per ctx: byPop = engine.313's target row (the highest-FameScore row
+// The committed Cultural_Ledger scores, once per ctx (read in nightFameOf_ in the registrar's order): byPop = engine.313's target row (the highest-FameScore row
 // linked to the POPID that is not a dynasty or an institution, ties to the earlier row — culturalTargetIdxByPop_),
 // byName = the first row of that exact Name. Read-only; no rng.
 function nightFameIndex_(ctx) {
@@ -702,10 +702,12 @@ function nightFameIndex_(ctx) {
   return idx;
 }
 
+// The registrar's sighting order (registerCulturalEntity_, engine.313): exact Name first, then the POPID target row —
+// so the row whose fame weighs the draw is the row the sighting credits (agy diff review F1).
 function nightFameOf_(idx, ent) {
+  if (idx.byName.hasOwnProperty(ent.name)) return Math.max(0, Math.min(100, idx.byName[ent.name]));
   var pop = String(ent.pop || '').trim().toUpperCase();
   if (pop && idx.byPop.hasOwnProperty(pop)) return Math.max(0, Math.min(100, idx.byPop[pop]));
-  if (idx.byName.hasOwnProperty(ent.name)) return Math.max(0, Math.min(100, idx.byName[ent.name]));
   return 0;
 }
 

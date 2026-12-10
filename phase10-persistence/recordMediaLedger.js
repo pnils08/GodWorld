@@ -82,14 +82,14 @@ function recordMediaLedger_(ctx) {
       var iTier = culColIndex('CityTier');
       var iNeighborhood = culColIndex('Neighborhood');
 
-      // engine.391 D4 (grok fame review §3): the row the registrar finds — the citizen's target row by POPID
-      // (culturalTargetIdxByPop_), else the first exact Name — not the first exact Name alone.
+      // engine.391 D4 (grok fame review §3; agy diff review F1): the row the registrar finds, in its order — the
+      // first exact Name, else the citizen's target row by POPID (culturalTargetIdxByPop_) — not the Name alone.
       var hit = -1;
-      var namePop = typeof resolveLedgerPopId_ === 'function' ? resolveLedgerPopId_(ctx, nameUsed) : '';
-      if (namePop && typeof culturalTargetIdxByPop_ === 'function') hit = culturalTargetIdxByPop_(culVals, namePop);
-      for (var i = 1; hit < 0 && i < culVals.length; i++) {
-        if (iName >= 0 && culVals[i][iName] === nameUsed) hit = i;
+      for (var i = 1; i < culVals.length; i++) {
+        if (iName >= 0 && culVals[i][iName] === nameUsed) { hit = i; break; }
       }
+      var namePop = (hit < 0 && typeof resolveLedgerPopId_ === 'function') ? resolveLedgerPopId_(ctx, nameUsed) : '';
+      if (namePop && typeof culturalTargetIdxByPop_ === 'function') hit = culturalTargetIdxByPop_(culVals, namePop);
       if (hit > 0) {
         fameCategory = iFameCat >= 0 ? culVals[hit][iFameCat] : '';
         domain = iDomain >= 0 ? culVals[hit][iDomain] : '';

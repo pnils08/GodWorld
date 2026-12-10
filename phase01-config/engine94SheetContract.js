@@ -1152,6 +1152,9 @@ function inspectEngine94Config_(values, seedList) {
     existing.push({ key: spec[0], rowNumber: current.rowNumber, value: value });
     normalized[spec[0]] = value;
   }
+  if (normalized.famousCountMin != null && normalized.famousCountMax != null && normalized.famousCountMin > normalized.famousCountMax) {
+    throw new Error('engine.94 Sheet contract: famousCountMin exceeds famousCountMax');   // engine.391 (agy diff review F4)
+  }
   if (normalized.approvalCeilingBaseChance > normalized.approvalCeilingMaxChance) {
     throw new Error('engine.94 Sheet contract: approvalCeilingBaseChance exceeds approvalCeilingMaxChance');
   }

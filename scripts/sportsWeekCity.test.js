@@ -575,7 +575,7 @@ console.log('engine.313 — synthetic, non-canon: one citizen, one fame row (rea
   const row = (id, name, role, cat, pop, fame) => ['C100', id, name, role, cat, cat === 'dynasty' ? 'Community' : 'Arts', 'Active', pop,
     100, 100, 3, fame, 'stable', '', 1, 'Local', '', '', '', ''];
   let ids = 0;
-  const logs = [], helperCalls = [];
+  const logs = [], helperCalls = [], helperFinals = [];
   const rsb = vm.createContext({ Logger: { log: m => logs.push(String(m)) }, Math, String, Number, Array, Object, JSON, Date,
     safeRand_: () => () => 0.5, getCoreSimNeighborhoods_: () => ['Downtown'], sportsRung_: () => '', hoodNamesWithScene_: () => [],
     shortId_: () => 'syn' + (++ids), inWorldStamp_: () => 'C113' });
@@ -585,7 +585,11 @@ console.log('engine.313 — synthetic, non-canon: one citizen, one fame row (rea
   // from the final score, and queued as intents — no direct helper write inside the registrar any more
   {
     const real = rsb.culturalFameDerived_;
-    rsb.culturalFameDerived_ = function (ctx, acc, rowNum) { helperCalls.push('derived@' + rowNum); return real.apply(null, arguments); };
+    rsb.culturalFameDerived_ = function (ctx, acc, rowNum, e, fin) {
+      helperCalls.push('derived@' + rowNum);
+      helperFinals.push(rowNum + ':' + fin + ':' + e.help.accum.mediaCount);   // agy diff F3: the final score and the Cycle's count
+      return real.apply(null, arguments);
+    };
   }
   const LEDGER = [['POP-99101', 'Synthia', 'Arden'], ['POP-99102', 'Synthor', 'Bell']];
   // a fresh Cycle per run: mutable fake tab (the helpers write it direct), fresh ctx (resolver cache, registry, intents)
@@ -599,7 +603,7 @@ console.log('engine.313 — synthetic, non-canon: one citizen, one fame row (rea
   const run = (rows, calls, ledger, extra) => {
     const { v, sheet } = mkSheet(rows);
     rsb.ensureCulturalLedger_ = () => sheet;
-    logs.length = 0; helperCalls.length = 0;
+    logs.length = 0; helperCalls.length = 0; helperFinals.length = 0;
     const ctx = { summary: Object.assign({ cycleId: 113, economicMood: 50 }, extra || {}), config: {}, ss: { getSheetByName: () => sheet },
       ledger: { headers: ['POPID', 'First', 'Last'], rows: ledger || LEDGER } };
     const returned = [];
@@ -608,7 +612,7 @@ console.log('engine.313 — synthetic, non-canon: one citizen, one fame row (rea
     rsb.flushCulturalFame_(ctx);   // engine.312: Phase7-FameFlush writes the one FameScore per row
     const ups = ctx.persist.updates;
     return { ctx, v, returned, noFameBeforeFlush, ups, cells: ups.filter(u => u.kind === 'cell'), appends: ups.filter(u => u.kind === 'append'),
-      keys: Object.keys(ctx.summary.culturalRegistry), helpers: helperCalls.slice(), logs: logs.slice() };
+      keys: Object.keys(ctx.summary.culturalRegistry), helpers: helperCalls.slice(), finals: helperFinals.slice(), logs: logs.slice() };
   };
   const onCol = (res, col) => res.cells.filter(u => u.address.col === C(col));
   const rowsHit = res => [...new Set(res.cells.map(u => u.address.row))].join();
@@ -631,7 +635,7 @@ console.log('engine.313 — synthetic, non-canon: one citizen, one fame row (rea
       fsI[0].values[0][0] === 47 && b.noFameBeforeFlush && onCol(b, 'LastSeenCycle').length === 1 && b.returned.every(x => x === 'CUL-SYN002') && rowsHit(b) === '2',
       JSON.stringify({ keys: b.keys, ap: b.appends.length, mc: mc.map(u => u.values[0][0]), fame: fsI.map(u => u.values[0][0]), rows: rowsHit(b) }));
     check('engine.313: … and the derived cells are computed once on that row (' + order[0][0] + ' first)',
-      b.helpers.join() === 'derived@2', b.helpers.join());
+      b.helpers.join() === 'derived@2' && b.finals.join() === '2:47:5', b.helpers.join() + ' ' + b.finals.join());
   }
 
   // F1 — the selected row is the write target; no rescan by label

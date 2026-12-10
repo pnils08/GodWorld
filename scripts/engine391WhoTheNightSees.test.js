@@ -105,6 +105,12 @@ console.log('2. fame by POPID, the tilt, pilots by standing');
   const idx = sb.nightFameIndex_(ctx);
   check('agy F1: a ledger name that differs from the cultural Name finds the row by POPID (60, not the dynasty 95)',
     sb.nightFameOf_(idx, { name: 'Synthia Arden', pop: 'POP-90003' }) === 60);
+  {
+    const CL2 = CL.concat([['Synthia Arden', 'Painter', 'artist', 'Active', '', 'Temescal', 12]]);
+    const idx2 = sb.nightFameIndex_({ ss: { getSheetByName: () => ({ getLastRow: () => CL2.length, getDataRange: () => ({ getValues: () => CL2 }) }) } });
+    check('agy diff F1: an exact-Name row wins over the POPID row, as the registrar\'s sighting resolves (12, not 60)',
+      sb.nightFameOf_(idx2, { name: 'Synthia Arden', pop: 'POP-90003' }) === 12);
+  }
   check('no POPID: exact name; unknown: 0', sb.nightFameOf_(idx, { name: 'Star High' }) === 100 && sb.nightFameOf_(idx, { name: 'Nobody' }) === 0);
   const one = Object.assign({}, WORLD, { famousCountBase: 1, famousCountMin: 1, famousCountMax: 1, famousCountBoomHood: 0 });
   let hi = 0, lo = 0;
@@ -275,12 +281,19 @@ console.log('6. media ledger, config seeds, wiring');
   const row = ap && ap.values && ap.values[0];
   check('agy F4 + grok §3: the media log finds the row by POPID and carries the flushed 46 / rising / Regional',
     row && row[3] === 'Synthia Arden' && row[6] === 46 && row[7] === 'rising' && row[9] === 'Regional', JSON.stringify(row && row.slice(0, 11)));
+  cul.push(['Synthia Arden', 'artist', 'Arts', 9, 'stable', 1, 'Local', 'Temescal', '', 'Painter']);
+  ctx.persist = null; sb.initializePersistContext_(ctx); ctx._nameCache = null;
+  sb.recordMediaLedger_(ctx);
+  const row2 = (ctx.persist.updates.find(u => u.tab === 'Media_Ledger') || {}).values[0];
+  check('agy diff F1: with an exact-Name row present, the media log takes it, as the registrar does (9)', row2 && row2[6] === 9, JSON.stringify(row2 && row2.slice(0, 8)));
 
   const CON = new Function(read('phase01-config/engine94SheetContract.js') + '\nreturn { ENGINE391_CONFIG_SEEDS, inspectEngine94Config_ };')();
   const plan = CON.inspectEngine94Config_([['Key', 'Value', 'Description']], CON.ENGINE391_CONFIG_SEEDS);
   const seeded = {}; plan.additions.forEach(a => { seeded[a[0]] = a[1]; });
   check('27 keys seed on an empty World_Config, at the approved defaults', plan.additions.length === 27 && seeded.scandalBaseChance === 0.01 &&
     seeded.famousFameTilt === 1 && seeded.famousCountMode === 'world' && seeded.scandalExemptPops === 'POP-00001,POP-00003,POP-00018,POP-00019,POP-00021', plan.additions.length);
+  let mm = ''; try { CON.inspectEngine94Config_([['Key', 'Value', 'Description'], ['famousCountMin', 4, ''], ['famousCountMax', 2, '']], CON.ENGINE391_CONFIG_SEEDS); } catch (e) { mm = e.message; }
+  check('agy diff F4: famousCountMin above famousCountMax stops the fire by name', /famousCountMin exceeds famousCountMax/.test(mm), mm);
   let bad = ''; try { CON.inspectEngine94Config_([['Key', 'Value', 'Description'], ['scandalComposureBand', 'X', '']], CON.ENGINE391_CONFIG_SEEDS); } catch (e) { bad = e.message; }
   check('a band that is not S/M/L stops the fire by name', /scandalComposureBand/.test(bad), bad);
 

@@ -735,7 +735,9 @@ async function runPrep() {
   // SKILL.md Step 2/3 — this is the deterministic-cron port of that rule; the
   // SKILL.md itself carries disable-model-invocation:true and does not run on
   // this path, so the check has to live here too or it never fires headless).
-  const chaosHits = await chaosCascade.readTier1Hits(cycle).catch(() => []);
+  // engine.395 Task 5 (grok §5): a failed read is an error in the log and the ops report, not a quiet week; the packets
+  // still go out as they would with no hit (no engine words into city hall).
+  const chaosHits = await chaosCascade.readTier1Hits(cycle).catch((e) => { log('ERROR: chaos cascade read failed — Tier-1 hits unknown this run: ' + (e && e.message)); return []; });
   if (chaosHits.length) log('chaos cascade: ' + chaosHits.length + ' Tier-1 hit(s) this cycle — prepending to every packet');
 
   fs.mkdirSync(PACKETS, { recursive: true });

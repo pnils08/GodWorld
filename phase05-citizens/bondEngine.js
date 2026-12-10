@@ -405,22 +405,8 @@ function ensureBondEngineData_(ctx) {
     }
     if (citizenEvents.length > 0) diagnostics.sources.push('citizenEvents');
 
-    // Source 2: storySeeds
-    var storySeeds = S.storySeeds || [];
-    for (var j = 0; j < storySeeds.length; j++) {
-      var seed = storySeeds[j];
-      if (!seed) continue;
-      var seedCitizens = seed.citizens || seed.involvedCitizens || [];
-      for (var k = 0; k < seedCitizens.length; k++) {
-        var c = seedCitizens[k];
-        var cName = typeof c === 'string' ? c : (c.name || c.id || '');
-        var resolvedC = resolveCitizenName_(ctx, cName);
-        if (resolvedC && ctx.summary.cycleActiveCitizens.indexOf(resolvedC) === -1) {
-          ctx.summary.cycleActiveCitizens.push(resolvedC);
-        }
-      }
-    }
-    if (storySeeds.length > 0) diagnostics.sources.push('storySeeds');
+    // Source 2 (storySeeds) removed — engine.395 Task 4 (grok §6, agy F4): Phase 7 writes S.storySeeds after this
+    // phase, so the read was always []; the carry holds no citizen list.
 
     // Source 3: eventArcs
     var eventArcs = S.eventArcs || ctx.v3Arcs || [];

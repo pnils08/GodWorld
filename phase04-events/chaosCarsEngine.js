@@ -34,8 +34,55 @@ var CHAOS_RIPPLE_OUTCOMES = {
   medical_emergency: true,
   workplace_accident: true,
   arrested: true,
-  substance_intervention: true
+  substance_intervention: true,
+  // engine.395 (builder 2026-12-10: "Named OARI de-escalation"): the scene the safety desk's words were written for;
+  // a named mail theft gives the map's "a person / others -> lives" line its producer.
+  deescalated: true,
+  mail_theft_reported: true
 };
+
+// engine.395 Task 1 (builder 2026-12-10, "It's by vehicle and by who it hit"; the map "Draft as shown"): the desk a
+// chaos lead goes to — who it hit first, then the vehicle. buildContractSeeds_ turns the desk into the deck row's
+// Domain / Desk; scripts/seedRecord.js routes each to its seat.
+function chaosDesk_(vehicleName, scope) {
+  if (scope === 'business' || scope === 'port') return 'business';
+  if (vehicleName === 'cop_car' || vehicleName === 'oari_van') return 'safety';
+  if (vehicleName === 'ambulance') return 'health';
+  if (scope === 'citizen') return 'lives';
+  if (vehicleName === 'bart_train') return 'transit';
+  if (vehicleName === 'ice_cream_truck') return 'culture';
+  return 'neighborhood';
+}
+
+// engine.395 Task 1 (builder 2026-12-10, "Bad hits still drag"): an explicit sign per hit, set where the hit is
+// known — the ripple magnitude is an unsigned tag and severity does not track sign (agy R2). A negative hit carries
+// to next Cycle's mood as SAFETY whatever its desk (finalizeCycleState.js compactContractSeeds_).
+var CHAOS_RELIEF_OUTCOMES = { block_party_catalyst: true, deescalated: true, substance_intervention: true, power_outage_restored: true };
+function chaosMoodNegative_(scope, outcome) {
+  if (scope === 'business') return (Number(outcome.bizEvent) || 0) < 0;
+  return !CHAOS_RELIEF_OUTCOMES[outcome.outcome];
+}
+
+// engine.395 Task 6 (builder 2026-12-10: "ECL is a great place for variety"; the 179 lines "Approve all"): a hit
+// citizen's own line from chaos.<vehicle>.<outcome>, a story scene from chaosScene.<vehicle>.<outcome>, each an
+// Event_Content_Ledger urn (runCivicRoleEngine.js eclUrnPick_, one urn map per Cycle). An empty pool, or a run
+// without the urn (a Node suite), speaks the old line.
+function chaosEclPick_(ctx, rng, family, vehicleName, outcomeName, fallback) {
+  if (typeof eclUrnPick_ !== 'function') return fallback;
+  var S = ctx.summary;
+  S.chaosEclDraws = S.chaosEclDraws || {};
+  return eclUrnPick_(rng, S, family + '.' + vehicleName, outcomeName, '', S.chaosEclDraws, [fallback],
+    'hardcoded.' + family + '.' + vehicleName + '.' + outcomeName);
+}
+
+// engine.395 Task 3d (builder 2026-12-10: "Repeat hits"): the same outcome in the same hood the Cycle before says
+// so. Last Cycle's hits ride the carry-forward (finalizeCycleState.js chaosLastHits, compact "<hood>|<outcome>").
+function chaosHitAgain_(S, cycle, hood, outcomeName) {
+  var prev = S.previousCycleState && S.previousCycleState.chaosLastHits;
+  if (!prev || Number(prev.c) !== cycle - 1 || !prev.hits || !hood) return false;
+  return prev.hits.indexOf(String(hood) + '|' + outcomeName) >= 0;
+}
+var CHAOS_AGAIN_SUFFIX = ' (again — the same here a week ago)';
 
 // engine.254 Task 5 — the five health states (care outranks custody, R4) and the
 // charge gravity an arrest outcome's dial tag carries (R3 held length).
@@ -143,6 +190,7 @@ var CHAOS_OUTCOME_GATES = {
   workplace_accident:  function (ls) { return ls.working === 'working'; },
   arrested:            function (ls) { return !ls.isMinor; },
   ticket:              function (ls) { return ls.age === null || ls.age >= 16; },
+  parking_ticket:      function (ls) { return ls.age === null || ls.age >= 16; }, // engine.395 Task 7: the sweeper's ticket, the same rule
   pulled_over_warning: function (ls) { return ls.age === null || ls.age >= 16; },
   // S325 acceptance catch: C102-104 fresh-bench run put a substance
   // intervention on a 4-year-old. OARI treats adults; de-escalation teen+.
@@ -661,7 +709,11 @@ function readChaosNeighborhoodStore_(ctx) {
       json = PropertiesService.getScriptProperties().getProperty(CHAOS_NBHD_STORE_KEY);
     }
     return json ? JSON.parse(json) : {};
-  } catch (e) { return {}; }
+  } catch (e) {
+    // engine.395 Task 5 (grok §7): an unreadable store is a fault, not a block that healed — say so, then carry on empty
+    if (typeof logEngineError_ === 'function') logEngineError_(ctx, 'Phase4-ChaosNbhdStore', new Error('engine.395: chaos neighborhood store unreadable — last Cycles\' residuals dropped: ' + e.message));
+    return {};
+  }
 }
 
 function writeChaosNeighborhoodStore_(fold, ctx) {
@@ -676,7 +728,10 @@ function writeChaosNeighborhoodStore_(fold, ctx) {
     } else {
       PropertiesService.getScriptProperties().setProperty(CHAOS_NBHD_STORE_KEY, json);
     }
-  } catch (e) { /* best-effort persistence; a write failure just resets the residual */ }
+  } catch (e) {
+    // engine.395 Task 5: a failed save loses next Cycle's residuals — an error row, not silence
+    if (typeof logEngineError_ === 'function') logEngineError_(ctx, 'Phase4-ChaosNbhdStore', new Error('engine.395: chaos neighborhood store not saved: ' + e.message));
+  }
 }
 
 function resolveChaosNeighborhoodFold_(ctx) {
@@ -756,6 +811,12 @@ function runChaosEvent_(ctx, rng, cycle, vehicle, scope, target, friction, label
   }
 
   var text = chaosEventText_(vehicle, outcome, target, scope);
+  // engine.395 Task 6: the citizen's own line and the story scene from the line library
+  if (scope === 'citizen') text = chaosEclPick_(ctx, rng, 'chaos', vehicle.name, outcome.outcome, text);
+  var scene = outcome.narrativeSeed ? chaosEclPick_(ctx, rng, 'chaosScene', vehicle.name, outcome.outcome, outcome.narrativeSeed) : '';
+  var hitHood = target.neighborhood || '';
+  var again = !!scene && chaosHitAgain_(ctx.summary, cycle, hitHood, outcome.outcome);
+  if (hitHood) { ctx.summary.chaosHitsThisCycle = ctx.summary.chaosHitsThisCycle || []; ctx.summary.chaosHitsThisCycle.push(hitHood + '|' + outcome.outcome); }
 
   // Tier-1 cascade flag (T5.1): citizen-scope + Tier-1 + high-severity outcome.
   var consequenceFloorFired = false;
@@ -789,7 +850,7 @@ function runChaosEvent_(ctx, rng, cycle, vehicle, scope, target, friction, label
     primaryMetric: primaryMetric,
     metricMagnitude: primaryMagnitude,
     consequenceFloorFired: consequenceFloorFired,
-    narrativeSeed: outcome.narrativeSeed || '',
+    narrativeSeed: scene,
     coverageContribution: outcome.coverageContribution === true
   };
   if (typeof writeChaosCarsRow_ === 'function') writeChaosCarsRow_(ctx, payload);
@@ -833,14 +894,16 @@ function runChaosEvent_(ctx, rng, cycle, vehicle, scope, target, friction, label
     recordRipple_(ctx, {
       causeType: 'chaos-event',
       causeId: payload.eventId,
-      causeDetail: payload.narrativeSeed || text,
+      causeDetail: (payload.narrativeSeed || text) + (again ? CHAOS_AGAIN_SUFFIX : ''),
       effectType: outcome.outcome,
       targetScope: 'citizen',
       targetIds: [target.popId],
       neighborhood: target.neighborhood || '',
       magnitude: 0.05,
       duration: 1,
-      sourceEngine: 'chaosCarsEngine'
+      sourceEngine: 'chaosCarsEngine',
+      chaosDesk: chaosDesk_(vehicle.name, 'citizen'),
+      moodNegative: chaosMoodNegative_('citizen', outcome)
     });
   }
 
@@ -855,14 +918,16 @@ function runChaosEvent_(ctx, rng, cycle, vehicle, scope, target, friction, label
     recordRipple_(ctx, {
       causeType: 'chaos-event',
       causeId: payload.eventId,
-      causeDetail: payload.narrativeSeed,
+      causeDetail: payload.narrativeSeed + (again ? CHAOS_AGAIN_SUFFIX : ''),
       effectType: outcome.outcome,
       targetScope: scope,
       targetIds: scope === 'business' ? [target.bizId] : [],
       neighborhood: target.neighborhood || '',
-      magnitude: 0.05,
+      magnitude: Number(outcome.rippleMagnitude) > 0 ? Number(outcome.rippleMagnitude) : 0.05, // engine.395: the block party is texture (0.02)
       duration: 1,
-      sourceEngine: 'chaosCarsEngine'
+      sourceEngine: 'chaosCarsEngine',
+      chaosDesk: chaosDesk_(vehicle.name, scope),
+      moodNegative: chaosMoodNegative_(scope, outcome)
     });
   }
 }
@@ -1114,7 +1179,7 @@ function runChaosShip_(ctx, rng, cycle, configs) {
   var w = Math.max(1, Math.round(Number(oc.weeks) || 1));
   ep = {
     eventId: 'ship-c' + cycle, outcome: oc.outcome, startCycle: cycle, weeks: w,
-    peakPp: Number(oc.peakPp) || 0, factor: chaosShipFactor_(0, w), phase: 'start'
+    peakPp: Number(oc.peakPp) || 0, factor: chaosShipFactor_(0, w), phase: 'start', narrativeSeed: oc.narrativeSeed || ''
   };
   S.chaosShip = ep;
 
@@ -1147,6 +1212,19 @@ function chaosShipWorldEvent_(ctx, cycle, ep, vehicle, starting) {
     description: desc, impactScore: Math.min(40, Math.round(Math.abs(ep.peakPp) * 2.5)),
     source: 'ENGINE', timestamp: ctx.now, vehicle: vehicle.name, shipEventId: ep.eventId
   });
+  // engine.395 Task 3b (builder 2026-12-10: "The ship in port"): a business lead at both ends of the episode —
+  // the arrival in the line library's scene (else its authored line), the leaving in the world event's own words.
+  if (typeof recordRipple_ === 'function') {
+    var shipLine = (starting && typeof ctx.rng === 'function')
+      ? chaosEclPick_(ctx, ctx.rng, 'chaosScene', vehicle.name, ep.outcome, ep.narrativeSeed || desc)
+      : desc;
+    recordRipple_(ctx, {
+      causeType: 'chaos-event', causeId: ep.eventId + (starting ? '' : '-end'), causeDetail: shipLine,
+      effectType: ep.outcome, targetScope: 'port', targetIds: ['Port of Oakland'], neighborhood: 'Jack London',
+      magnitude: 0.05, duration: 1, sourceEngine: 'chaosCarsEngine',
+      chaosDesk: 'business', moodNegative: !!(starting && ep.peakPp < 0)
+    });
+  }
 }
 
 // Human-facing event text for col O / LifeHistory_Log / desk packets.
@@ -1166,6 +1244,7 @@ function writeChaosFrictionLog_(ctx, cycle, friction) {
 
 if (typeof module !== 'undefined' && module.exports) {
   module.exports = {
+    chaosDesk_: chaosDesk_, chaosMoodNegative_: chaosMoodNegative_, chaosEclPick_: chaosEclPick_, chaosHitAgain_: chaosHitAgain_, // engine.395
     CHAOS_MIN_EVENTS: CHAOS_MIN_EVENTS,
     CHAOS_MAX_EVENTS: CHAOS_MAX_EVENTS,
     pickEventCount_: pickEventCount_,

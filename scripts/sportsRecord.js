@@ -31,9 +31,11 @@ function rowText(r) {
 // The builder's moment word and the player's mood, as typed (engine.394 Task 3); a blank cell prints nothing.
 // Shared with buildAnthonyRecord.js, which keeps its own line (no TeamsUsed).
 function momentBits(r) {
+  // blank, '-' and 'none' are no word — the engine's reading (applySportsSeason.js engine.331 classifier; agy 12-10)
+  const word = (v) => { const t = String(v == null ? '' : v).trim(); return /^(-|none)?$/i.test(t) ? '' : t; };
   const out = [];
-  if (r.EventTrigger) out.push('| Moment: ' + r.EventTrigger);
-  if (r.PlayerMood) out.push('| Player mood: ' + r.PlayerMood);
+  if (word(r.EventTrigger)) out.push('| Moment: ' + word(r.EventTrigger));
+  if (word(r.PlayerMood)) out.push('| Player mood: ' + word(r.PlayerMood));
   return out;
 }
 

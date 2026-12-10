@@ -275,6 +275,7 @@ For his eye, not a question: the moment a retiree has a pension, their household
 
 ## Changelog
 
+- 2026-12-09 (engine-sheet, S827, evening) — PROD moved past Task 3's proof: stage 110 (engine.387) and 111 (engine.380) are live. Task 3's `engine94SheetContract.js` was also changed by engine.387, so the @304 bench (stage 107) is not the exact candidate any more: merge main into `e369-task3`, re-bench on a stage-111 base (push script bases on `output/engine-sheet/2026-12-09-e380-prod/stage111.sha256`), then PROD after the C120 read.
 - 2026-12-09 (engine-sheet) — Task 3 benched: SANDBOX 1004 @304 (PROD stage 107 + 3 files at `de4b84975`), C120 no run, C121 one run (41 / 24 lines / 36 / 28 / 33 pensions / 3 kept on the bench state, = prediction but POP-00308), C122 no run; 0 new Engine_Errors; no catch-up text in Story_Seed_Deck; no dial moved by the line. Ruling 16 (Cathy Skeet keeps the engine's 74,360); G-EC54 filed. agy re-review of the fold SHIP. Results `output/engine-sheet/2026-12-08-e369-task3-bench/RESULTS.md`.
 
 - 2026-12-08 (engine-sheet) — Task 3 built on `e369-task3` (worktree `/root/GodWorld-e369t3`), agy diff review folded (`de4b84975`): the pass reads LifeHistory_Archive too; 25 lines, not 31. Sandbox run in progress.

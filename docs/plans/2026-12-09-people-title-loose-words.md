@@ -80,6 +80,7 @@ Every candidate title is ruled (R2, R3, R5, R6). The 39 "keep" titles and the ni
 
 ## Changelog
 
+- 2026-12-09 (engine-sheet, S827, evening) — engine.380 (live stage 111) changed `runCareerEngine.js`, which this branch also edits: merge main into the branch before its bench; the bench bases on `output/engine-sheet/2026-12-09-e380-prod/stage111.sha256`.
 - 2026-12-09 (engine-sheet, S824, overnight, later) — grok folds done on branch **`e389b`** (on `e388b`; supersedes `e389`): 3661cacf1 — anchored rules take the Retired / Former / Ex- prefix; the G-EC55 alias moved into `hireRoleInField_`. Dump e388b vs e389b: the same 27 ruled titles, 0 Generic, 0 businesses, 4 next-fire rows; T12 +1 (11 prefixed titles). The 'Owed next' items (1) and (2) below are done; (3) stands.
 - 2026-12-09 (engine-sheet, S824, 12:5x) — R5 built on `e389b`: the five moves as phrases; dump e388b vs e389b: 32 ruled titles, 0 Generic, 0 businesses, 7 next-fire Income rows, all raises (POP-00328, 00457, 00728 new). Next: Task 4 after C121 (re-predict incl. the 37 released).
 - 2026-12-09 (engine-sheet, S824, morning) — R5 and R6 ruled. Next: add R5's five moves as phrases (with the Retired / Former / Ex- prefix) on `e389b`, re-dump e388b vs e389b, then Task 4 after C121.

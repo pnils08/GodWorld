@@ -371,7 +371,7 @@ function businessFactLine(b, maxStaff) {
   if (b.avgSalary != null && b.avgSalary > 0) bits.push('the employer\'s average pay $' + Math.round(b.avgSalary).toLocaleString('en-US') + ' a year');
   if (b.growthRate != null) bits.push('growth ' + pct(b.growthRate));
   if (b.annualRevenue != null && b.delta && b.delta.revenue) {
-    bits.push('revenue ' + fmtMoney(b.annualRevenue) + ' (' + fmtDelta(b.delta.revenue) + ' vs C' + b.delta.vsCycle + ')');
+    bits.push('revenue ' + fmtMoney(b.annualRevenue) + ' (' + fmtDelta(b.delta.revenue) + ' vs C' + b.delta.vsCycle + (b.delta.taxNote ? ', ' + b.delta.taxNote : '') + ')');
   }
   if (b.keyPersonnel) bits.push('key personnel: ' + b.keyPersonnel);
   const staff = b.staff.slice(0, maxStaff).map(s => s.name + (s.role ? ' (' + s.role + ')' : ''));
@@ -406,13 +406,15 @@ function buildEconomicSlice(cycle, opts) {
   // moved. Typed NO_PRIOR_CYCLE until the first rotation exists.
   const prev = loadPrevTab(root, 'Business_Ledger');
   const prevById = new Map(prev.rows.map(r => [r.BIZ_ID, r]));
+  const taxNote = require('./beatSliceKit').businessTaxNote(beats.City_Treasury, cyc);   // the kit requires this file — required here, at call time
   for (const b of all) {
     const pr = prevById.get(b.bizId);
     if (!pr) continue;
     const dEmp = b.employeeCount != null && num(pr.Employee_Count) != null ? b.employeeCount - num(pr.Employee_Count) : null;
     const dRev = b.annualRevenue != null && num(pr.Annual_Revenue) != null ? b.annualRevenue - num(pr.Annual_Revenue) : null;
     const dGro = b.growthRate != null && num(pr.Growth_Rate) != null ? b.growthRate - num(pr.Growth_Rate) : null;
-    if (dEmp || dRev || dGro) b.delta = { vsCycle: prev.vs, employees: dEmp, revenue: dRev, growth: dGro };
+    // engine.386: on a Cycle with a BUSINESS-TAX row every firm's revenue move carries its levy — the move says so
+    if (dEmp || dRev || dGro) b.delta = { vsCycle: prev.vs, employees: dEmp, revenue: dRev, growth: dGro, taxNote: dRev ? taxNote : '' };
   }
 
   // Closures: this cycle's Business_Archive rows (engine.96 Phase 11), plus
@@ -702,7 +704,7 @@ function formatEconomicSliceMarkdown(slice) {
       (b.employeeCount != null ? ' · ' + b.employeeCount + ' employees' +
         (b.delta && b.delta.employees ? ' (' + (b.delta.employees > 0 ? '+' : '') + b.delta.employees + ' vs C' + b.delta.vsCycle + ')' : '') : '') +
       (b.growthRate != null ? ' · growth ' + pct(b.growthRate) : '') +
-      (b.annualRevenue != null && b.delta && b.delta.revenue ? ' · revenue ' + fmtMoney(b.annualRevenue) + ' (' + fmtDelta(b.delta.revenue) + ' vs C' + b.delta.vsCycle + ')' : '') +
+      (b.annualRevenue != null && b.delta && b.delta.revenue ? ' · revenue ' + fmtMoney(b.annualRevenue) + ' (' + fmtDelta(b.delta.revenue) + ' vs C' + b.delta.vsCycle + (b.delta.taxNote ? ', ' + b.delta.taxNote : '') + ')' : '') +
       (b.keyPersonnel ? ' · key personnel: ' + b.keyPersonnel : ''));
     for (const s of b.staff.slice(0, 4)) L.push('  - ' + s.name + (s.role ? ' — ' + s.role : ''));
     if (b.staff.length > 4) L.push('  - +' + (b.staff.length - 4) + ' more on the roster');

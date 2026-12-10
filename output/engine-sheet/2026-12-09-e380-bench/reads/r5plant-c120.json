@@ -1,0 +1,30 @@
+{
+ "label": "plant",
+ "cycle": 120,
+ "simYear": 2042,
+ "logRows": 3468,
+ "workLines": 55,
+ "kept": {
+  "biz+title": 23,
+  "biz+title/Retired": 1,
+  "untracked+title": 2,
+  "none+title": 1
+ },
+ "violations": [],
+ "shared": [],
+ "bond": 28,
+ "careerState": {
+  "rows": 1,
+  "byEmployerKind": {
+   "named": 1
+  },
+  "sizeClass": 0
+ },
+ "adulthood": [],
+ "engineErrors": 0,
+ "shiftByClock": {
+  "drawer CIVIC/biz": 11,
+  "drawer ENGINE/biz": 16,
+  "drawer MEDIA/biz": 1
+ }
+}

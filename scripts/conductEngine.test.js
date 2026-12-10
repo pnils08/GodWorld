@@ -47,7 +47,7 @@ global.safeRand_ = () => rngImpl;
 
 // engine.164: only the calendar's two sim-year functions ride into this sandbox (the whole file would shadow the stubs above)
 const simYearSrc_ = () => { const s = fs.readFileSync(path.resolve(__dirname, '../phase01-config/advanceSimulationCalendar.js'), 'utf8'); return s.match(/function simYearFromCycle_[\s\S]*?\n}\n/)[0] + s.match(/function simYearOf_[\s\S]*?\n}\n/)[0]; };
-const src = simYearSrc_() + fs.readFileSync(path.resolve(__dirname, '../phase05-citizens/runConductEngine.js'), 'utf8');
+const src = simYearSrc_() + fs.readFileSync(path.resolve(__dirname, '../utilities/workLines.js'), 'utf8') + fs.readFileSync(path.resolve(__dirname, '../phase05-citizens/runConductEngine.js'), 'utf8');
 const runConductEngine_ = new Function(src + '\nreturn runConductEngine_;')();
 
 let passed = 0, failed = 0;
@@ -310,6 +310,31 @@ console.log('═══ T7 Section 4 — caps, write path, dial-loop closure');
       alive.draws === 3 && alive.events === 1 && alive.life.includes('[BoundaryCompromised]') && alive.dirty,
       JSON.stringify(alive));
   }
+}
+
+console.log('═══ engine.380 — whose job a moral test assumes (R1, R2a, R9, R11), run on real EmployerBizId / RoleType / Status columns');
+{
+  const WL = new Function(fs.readFileSync(path.resolve(__dirname, '../utilities/workLines.js'), 'utf8') + ';return { isWorkLifeLine_, isWorkplaceLine_ };')();
+  const H2 = HEADERS.concat(['EmployerBizId', 'RoleType', 'Status']);
+  // many single-citizen Cycles at low integrity (every pool reached), one job kind each
+  const draw = (emp, role, status) => {
+    const seen = { work: 0, place: 0, total: 0 };
+    for (let i = 0; i < 4000; i++) {
+      rngImpl = mulberry32(i + 380);
+      const row = makeRow('POP-W' + i, dialState({ integrity: 8, composure: 20 })).concat([emp, role, status]);
+      const ctx = makeCtx([row]); ctx.ledger.headers = H2.slice();
+      runConductEngine_(ctx);
+      for (const ev of (ctx.summary.conductEvents || [])) { seen.total++; if (WL.isWorkLifeLine_(ev.event)) seen.work++; if (WL.isWorkplaceLine_(ev.event)) seen.place++; }
+    }
+    return seen;
+  };
+  const biz = draw('BIZ-00015', 'Nurse', 'Active'), unt = draw('UNTRACKED', 'Barber', 'Active'), blank = draw('', 'Line Cook', 'Active');
+  const self = draw('SELF_EMPLOYED', 'Plumber', 'Active'), ret = draw('', 'Retired Nurse', 'Retired'), none = draw('', '', 'Active');
+  const hof = draw('', 'Former MUBA player, Hall of Famer', 'Active'), inCare = draw('', 'Retired Nurse', 'hospitalized');
+  assert('380.1 kept side draws them: ledger, off-ledger, the titled blank-employer adult (R2a) and an Active "Former" title (R11)',
+    [biz, unt, blank, hof].every(x => x.work > 0 && x.place > 0), JSON.stringify({ biz, unt, blank, hof }));
+  assert('380.2 self-employed: no coworker or employer\'s-accounts line, the workplace lines stay (R1, R9)', self.total > 0 && self.work === 0 && self.place > 0, JSON.stringify(self));
+  assert('380.3 retired, in care, or no job: neither kind (R9, agy F3)', [ret, inCare, none].every(x => x.total > 0 && x.work === 0 && x.place === 0), JSON.stringify({ ret, inCare, none }));
 }
 
 console.log(`\n${passed} passed, ${failed} failed`);

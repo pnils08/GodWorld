@@ -90,6 +90,8 @@ function buildMediaPacket_(ctx) {
   // Sports Season
   var sportsSeason = s.sportsSeason || 'off-season';
   pkt.push('Sports Season: ' + sportsSeason);
+  // engine.387: the season lines below read the phase of the games the feed marked (playedClubPhase_)
+  var playedPhase = playedClubPhase_(s);
   
   // ─────────────────────────────────────────────────────────────────────────
   // WEATHER CONTEXT
@@ -366,10 +368,10 @@ function buildMediaPacket_(ctx) {
   if (isCreationDay) {
     pkt.push('CREATION DAY - Oakland history & heritage angle');
   }
-  if (sportsSeason === 'championship') {
+  if (playedPhase === 'championship') {
     pkt.push('CHAMPIONSHIP SEASON - sports fever citywide');
   }
-  if (sportsSeason === 'playoffs') {
+  if (playedPhase === 'playoffs') {
     pkt.push('PLAYOFF SEASON - heightened sports attention');
   }
   pkt.push('');

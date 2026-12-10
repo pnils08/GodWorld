@@ -430,27 +430,30 @@ function buildEveningFamous_(ctx) {
   function normHood_(h) {
     return String(h || '').trim().toLowerCase();
   }
-  var venuesByHood = {};
-  try {
-    var vbs = ctx.ss && typeof ctx.ss.getSheetByName === 'function' ? ctx.ss.getSheetByName('Business_Ledger') : null;
-    if (vbs && vbs.getLastRow() > 1) {
-      var vv = vbs.getDataRange().getValues();
-      var vh = vv[0];
-      var iVid = vh.indexOf('BIZ_ID');
-      var iVname = vh.indexOf('Name');
-      var iVhood = vh.indexOf('Neighborhood');
-      if (iVid >= 0 && iVname >= 0 && iVhood >= 0) {
-        for (var vr = 1; vr < vv.length; vr++) {
-          var vhood = normHood_(vv[vr][iVhood]);
-          var vname = String(vv[vr][iVname] || '').trim();
-          if (!vhood || !vname) continue;
-          if (!venuesByHood[vhood]) venuesByHood[vhood] = [];
-          venuesByHood[vhood].push({ bizId: String(vv[vr][iVid] || ''), name: vname });
-        }
+  // engine.387 (builder 2026-12-09: "Same house"): a sighting is an evening out, so the venue is an evening place —
+  // a nightlife, restaurant or fast row of the evening index (buildEveningFoodIndex_, buildEveningFood.js; fail-soft
+  // there), named from that row and keyed by its own hood. A hood with a bar or room the game week moved
+  // (eveningMovedIds_, matched by BIZ_ID) takes its venue from those, marked gameWeek. A hood with no evening row
+  // takes the no-venue path. Until engine.387 any Business_Ledger row of the hood, any sector, could be the venue.
+  var venuesByHood = {}, movedVenuesByHood = {};
+  var venueIndex = buildEveningFoodIndex_(ctx);
+  var venueMoved = eveningMovedIds_(S);
+  var venueSeen = {};
+  var venueLists = [venueIndex.nightlife, venueIndex.restaurants, venueIndex.fast];
+  for (var vl = 0; vl < venueLists.length; vl++) {
+    for (var vr = 0; vr < venueLists[vl].length; vr++) {
+      var vrow = venueLists[vl][vr];
+      var vhood = normHood_(vrow.neighborhood);
+      var vkey = (vrow.bizId || vrow.name) + '|' + vhood;
+      if (!vhood || !vrow.name || venueSeen[vkey]) continue;
+      venueSeen[vkey] = true;
+      if (!venuesByHood[vhood]) venuesByHood[vhood] = [];
+      venuesByHood[vhood].push({ bizId: vrow.bizId, name: vrow.name });
+      if (venueMoved && vrow.bizId && venueMoved[vrow.bizId]) {
+        if (!movedVenuesByHood[vhood]) movedVenuesByHood[vhood] = [];
+        movedVenuesByHood[vhood].push({ bizId: vrow.bizId, name: vrow.name, gameWeek: true });
       }
     }
-  } catch (venueErr) {
-    try { Logger.log('buildEveningFamous_ venue read failed (fail-soft): ' + venueErr); } catch (ig) {}
   }
 
   var famousWithLocations = [];
@@ -493,11 +496,16 @@ function buildEveningFamous_(ctx) {
     // — the sighting is the story-worthy event, the venue is garnish. Without
     // this, hoods with no Business_Ledger venues (Laurel, Grand Lake) never
     // reached the seed deck at all.
-    var hoodVenues = venuesByHood[normHood_(neighborhood)];
+    // engine.387: moved first, while World_Config eveningSameHouseSlots is above 0 (0 = off: the plain venue list, no
+    // gameWeek mark, the same one rng() draw). Read only when a moved venue meets this hood, as eveningSameHouseDraw_.
+    var hoodKey = normHood_(neighborhood);
+    var hoodVenues = venuesByHood[hoodKey];
+    if (movedVenuesByHood[hoodKey] && eveningSameHouseSlots_(ctx) > 0) hoodVenues = movedVenuesByHood[hoodKey];
     if (typeof recordRipple_ === 'function') {
       if (hoodVenues && hoodVenues.length) {
         var venue = hoodVenues[Math.floor(rng() * hoodVenues.length)];
         sighting.venue = { bizId: venue.bizId, name: venue.name };
+        if (venue.gameWeek) sighting.venue.gameWeek = true;
         recordRipple_(ctx, {
           causeType: 'lifestyle-sighting',
           causeId: ent.name,

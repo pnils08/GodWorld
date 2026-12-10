@@ -34,7 +34,7 @@ const K = require('./beatSliceKit');
 const SEAT = {
   slug: 'tamsin-pruitt', name: 'Tamsin Pruitt', popid: 'POP-01210', desk: 'culture',
   kind: 'beat-lives', domain: 'lives', artifact: 'lives', builder: 'buildLivesSlice.js',
-  version: 'LIVES-SLICE-3', nameRe: /tamsin\s*pruitt/i,
+  version: 'LIVES-SLICE-4', nameRe: /tamsin\s*pruitt/i,
   allowPrograms: true,   // pipeline.131 Cut 5: a program may be named as the room of a line (no ruling withholds it here)
   tabs: ['Lived_Events', 'LifeHistory_Log', 'Hospital_Ledger', 'Household_Ledger', 'Casino_Ledger', 'Story_Seed_Deck', 'Story_Hook_Deck'],
   approach: '',   // pipeline.111 (builder 2026-11-24): no structure or lead handed to her
@@ -102,6 +102,16 @@ function slotWord(slot) {
   const base = m ? m[1] : String(slot || '');
   const tail = !m || !m[2] ? '' : m[2] === '-tension' ? ', a question they carry' : ', a question they settled';
   return (SLOT_WORD[base] || 'the ' + base + ' page') + tail;
+}
+
+// pipeline.131 Cut 6 (agy 6c F1): the engine's HouseholdIncome is the sum of its members' Income, refreshed each Cycle —
+// but a row formed this Cycle is written before Phase5-GenerationalWealth moves an owner's draw (C119: HH-0119-F003
+// $27,536,280 vs the ledger's $27,628,950; HH-0119-F006 $96,000 vs $95,896, the line the owner's own log names). The
+// members' current ledger incomes, summed, when every member has one; else the row.
+function householdIncome(h, members, profiles) {
+  const incs = members.map(m => K.num((profiles.get(m) || {}).Income));
+  if (members.length && incs.every(n => n != null)) return incs.reduce((a, n) => a + n, 0);
+  return K.num(h.HouseholdIncome);
 }
 
 function coveredPath(root) { return path.join(root, 'output', 'cron-compare', 'lives_covered.json'); }
@@ -311,7 +321,8 @@ function build(cycle, { root, beats, profiles }) {
     const pop = free.includes(head) ? head : free[0];
     for (const m of free) seenPop.add(m);
     households.push({ id, pop, members, free, named: members.map(m => nameOf(m)).filter(Boolean), unnamed: members.filter(m => !nameOf(m)).length,
-      housing: String(h.HousingType || '').trim().toLowerCase(), hood: String(h.Neighborhood || '').trim() || null });
+      housing: String(h.HousingType || '').trim().toLowerCase(), hood: String(h.Neighborhood || '').trim() || null,
+      rent: K.num(h.MonthlyRent), income: householdIncome(h, members, profiles) });   // pipeline.131 Cut 6 (N8): the ledger's own money on the move
     if (households.length >= PER_DAY.households) break;
   }
 
@@ -441,7 +452,12 @@ function build(cycle, { root, beats, profiles }) {
   for (const h of households) {
     const who = h.named.join(' and ') + (h.unnamed ? ' and ' + (h.unnamed > 1 ? h.unnamed + ' others' : 'one other') : '');
     const what = h.members.length > 1 ? 'set up a household together' : 'moved into a place of their own';
-    const how = h.housing === 'rented' ? ', renting' : h.housing === 'owned' ? ', a home they own' : '';
+    // pipeline.131 Cut 6 (N8): the rent only on a rented home (an owned row's MonthlyRent is not what they pay);
+    // the household income whenever the row has one. Absent or zero prints nothing.
+    const usd = n => '$' + Math.round(n).toLocaleString('en-US');
+    const rent = h.housing === 'rented' && h.rent > 0 ? ' at ' + usd(h.rent) + ' a month' : '';
+    const income = h.income > 0 ? (h.members.length > 1 ? ', on a household income of ' : ', on an income of ') + usd(h.income) + ' a year' : '';
+    const how = (h.housing === 'rented' ? ', renting' + rent : h.housing === 'owned' ? ', a home they own' : '') + income;
     for (const m of h.free) addPerson(m, what + ' this Cycle', h.hood);
     passage({ text: who + ' ' + what + (h.hood ? ' in ' + h.hood : '') + how + ' (C' + cycle + ')', src: 'output/beats/Household_Ledger.jsonl @C' + cycle, id: h.id, kind: 'household', popid: h.pop },
       { name: nameOf(h.pop), skipTexts: [], includeStay: false, dropOwn: false });

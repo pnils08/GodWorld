@@ -14,7 +14,7 @@ const vm = require('vm');
 const logs = [];
 const sandbox = { Logger: { log: (m) => logs.push(String(m)) } };
 vm.createContext(sandbox);
-for (const f of ['../utilities/safeRand.js', '../utilities/sportsWeekRecord.js', '../phase02-world-state/applySportsSeason.js',
+for (const f of ['../utilities/safeRand.js', '../utilities/sportsWeekRecord.js', '../utilities/workLines.js', '../phase02-world-state/applySportsSeason.js',
   '../phase05-citizens/applyGameNightMoments.js']) {
   vm.runInContext(fs.readFileSync(path.join(__dirname, f), 'utf8'), sandbox);
 }
@@ -509,6 +509,28 @@ assert.strictEqual(rowOf(r7h, 'POP-00001')[c7('ClockMode')], 'GAME');
   assert.strictEqual(wk.streak, 'W3', 'headline streak still reads weekGames rows only');
   const asOff = derive([{ teamsUsed: "A's", eventType: 'rumor', streak: '', seasonType: 'off-season' }])["A's"];
   assert.strictEqual(asOff.lastGameRun, null, 'an off-season week with no game row has no run');
+}
+
+// engine.380 R9 ("Anyone who works"): the fan week line "argued the team's case at work" — run on real EmployerBizId /
+// RoleType / Status / BirthYear columns over many seeds. Kept: a ledger job, an off-ledger one, self-employed, the titled
+// blank-employer adult, an Active "Former" title (R11). Cut: retired, in care with a Retired title, no job, a minor.
+{
+  const H380 = headers.concat(['BirthYear']);
+  const kinds = { biz: ['BIZ-00015', 'Nurse', 'Active', 1990], unt: ['UNTRACKED', 'Barber', 'Active', 1990], self: ['SELF_EMPLOYED', 'Plumber', 'Active', 1990],
+    blank: ['', 'Line Cook', 'Active', 1990], hof: ['', 'Former MUBA player, Hall of Famer', 'Active', 1985],
+    ret: ['', 'Retired Nurse', 'Retired', 1960], care: ['', 'Retired Nurse', 'hospitalized', 1960], none: ['', '', 'Active', 1990], minor: ['', '', 'Active', 2027] };
+  const atWork = {}, lines = {};
+  sandbox.simYearOf_ = () => 2042; // the calendar's (advanceSimulationCalendar.js); a 2027 BirthYear is 15
+  for (let s = 1; s <= 120; s++) {
+    const rows = Object.keys(kinds).map((k) => ['POP-' + k, k, 'Fan', '', kinds[k][2], 'Jack London', '', 'ENGINE', kinds[k][0], kinds[k][1], FAN(80, 'as'), kinds[k][3]]);
+    const logSheet = { getLastRow: () => 1, getRange: () => ({ setValues: (v) => { v.forEach((x) => { const k = String(x[1]).slice(4); lines[k] = (lines[k] || 0) + 1; if (/at work/.test(x[4])) atWork[k] = (atWork[k] || 0) + 1; }); } }) };
+    let seed = s;
+    sandbox.applyGameNightMoments_({ summary: { sportsFeedEntries: [{ eventType: 'game-result', teamsUsed: "A's", namesUsed: 'Nobody Here (SS)', streak: 'W2' }], sportsWeek: { "A's": week('WIN') }, cycleId: 110, simYear: 2042 }, ledger: { headers: H380, rows, dirty: false },
+      ss: { getSheetByName: (n) => (n === 'LifeHistory_Log' ? logSheet : null) }, config: { cycleCount: 110 }, now: 'NOW',
+      rng: () => { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; } });
+  }
+  ['biz', 'unt', 'self', 'blank', 'hof'].forEach((k) => assert.ok(atWork[k] > 0, 'R9 kept: ' + k + ' argues at work sometimes ' + JSON.stringify(atWork)));
+  ['ret', 'care', 'none', 'minor'].forEach((k) => assert.ok(lines[k] > 0 && !atWork[k], 'R9 cut: ' + k + ' draws fan lines, never at work ' + JSON.stringify({ atWork, lines })));
 }
 
 console.log('gameNightMoments.test.js: all assertions passed');

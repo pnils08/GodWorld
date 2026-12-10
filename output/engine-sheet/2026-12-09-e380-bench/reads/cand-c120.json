@@ -1,0 +1,59 @@
+{
+ "label": "cand",
+ "cycle": 120,
+ "simYear": 2042,
+ "logRows": 3439,
+ "workLines": 56,
+ "kept": {
+  "biz+title": 24,
+  "untracked+title": 1,
+  "none+title": 1
+ },
+ "violations": [
+  {
+   "pop": "POP-00284",
+   "cls": "self+title",
+   "tag": "Personal-Integrity-Down-S",
+   "auth": "auth:rb-1117",
+   "t": "nodded when the boss praised a report a coworker had finished"
+  },
+  {
+   "pop": "POP-00364",
+   "cls": "self+title",
+   "tag": "Lifestyle-Openness-Down-S",
+   "auth": "auth:rb-1117",
+   "t": "steered the talk back to the same complaint after a coworker offered a fix"
+  },
+  {
+   "pop": "POP-00536",
+   "cls": "self+title",
+   "tag": "Personal-Integrity-Down-S",
+   "auth": "auth:rb-1117",
+   "t": "nodded when the boss praised a report a coworker had finished"
+  },
+  {
+   "pop": "POP-00541",
+   "cls": "self+title",
+   "tag": "Lifestyle-Openness-Down-S",
+   "auth": "auth:rb-1117",
+   "t": "steered the talk back to the same complaint after a coworker offered a fix"
+  }
+ ],
+ "shared": [],
+ "bond": 26,
+ "careerState": {
+  "rows": 1,
+  "byEmployerKind": {
+   "named": 1
+  },
+  "sizeClass": 0
+ },
+ "adulthood": [],
+ "engineErrors": 0,
+ "shiftByClock": {
+  "drawer GAME/biz": 4,
+  "drawer CIVIC/biz": 5,
+  "drawer ENGINE/biz": 16,
+  "drawer MEDIA/biz": 1
+ }
+}

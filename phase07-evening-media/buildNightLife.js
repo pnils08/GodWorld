@@ -70,8 +70,10 @@ function buildNightlife_(ctx) {
   var isFirstFriday = S.isFirstFriday || false;
   var isCreationDay = S.isCreationDay || false;
   var sportsSeason = S.sportsSeason || "off-season";
-  // engine.281 (a): the numbers (volume, spot count) follow the week's band; the pools and
-  // labels stay on the phase word (prose)
+  // engine.387: the sports branches read the phase of the games the feed marked (playedClubPhase_, sportsWeekRecord.js)
+  var playedPhase = playedClubPhase_(S);
+  // engine.281 (a): the numbers (volume, spot count) follow the week's band; the vibe and
+  // movement labels follow the played phase above (engine.387)
   var sportsBand = (S.sportsCity && S.sportsCity.band) || "quiet";
 
   // ═══════════════════════════════════════════════════════════════════════════
@@ -214,7 +216,9 @@ function buildNightlife_(ctx) {
 
   // engine.356: a weighted draw without replacement over the ledger's nightlife rows (the food builder's
   // helper). Each spot is { bizId, name, neighborhood, sector } — every reader takes name and neighborhood.
-  var spots = weightedDrawWithoutReplacement_(candidates, weight, count, rng);
+  // engine.387 same house: the first eveningSameHouseSlots picks come from the bars the game week moved
+  // (eveningSameHouseDraw_, buildEveningFood.js); a night with none is the plain draw.
+  var spots = eveningSameHouseDraw_(ctx, candidates, weight, count, rng, eveningMovedIds_(S));
 
   // ═══════════════════════════════════════════════════════════════════════════
   // BUILD VIBE DESCRIPTION (v2.2 - calendar-aware)
@@ -231,9 +235,9 @@ function buildNightlife_(ctx) {
     vibe = "art-scene";
   } else if (isCreationDay) {
     vibe = "community-pride";
-  } else if (sportsSeason === "championship") {
+  } else if (playedPhase === "championship") {
     vibe = "sports-fever";
-  } else if (sportsSeason === "playoffs") {
+  } else if (playedPhase === "playoffs") {
     vibe = "game-night";
   } else if (volume >= 8) {
     vibe = "lively";
@@ -264,7 +268,7 @@ function buildNightlife_(ctx) {
   // v2.2: Holiday movement overrides
   if (holiday === "NewYearsEve") movement = "high-energy";
   if (isFirstFriday) movement = "art-walk";
-  if (sportsSeason === "championship") movement = "fan-surge";
+  if (playedPhase === "championship") movement = "fan-surge";
 
   // ═══════════════════════════════════════════════════════════════════════════
   // OUTPUT
@@ -330,17 +334,20 @@ function buildNightlife_(ctx) {
  * - NewYearsEve/Halloween: 4
  * - Championship: 3
  *
- * VIBES (v2.2):
+ * VIBES (engine.387: the 13 this function sets, in its order):
+ * - steady (default)
  * - celebratory (NYE)
  * - festive-spooky (Halloween)
- * - festive-pride (Pride)
- * - pub-crawl (St Patricks)
- * - fiesta (Cinco)
- * - reflective-festive (Día de Muertos)
  * - art-scene (First Friday)
  * - community-pride (Creation Day)
  * - sports-fever (Championship)
  * - game-night (Playoffs)
+ * - lively (volume >= 8)
+ * - active (volume >= 6)
+ * - quiet (volume <= 3)
+ * - weather-muted (weather impact >= 1.3)
+ * - tense (3+ world events)
+ * - cozy (cozy weather mood)
  *
  * ============================================================================
  */

@@ -1,0 +1,68 @@
+{
+ "label": "selftest-live119",
+ "cycle": 119,
+ "simYear": 2042,
+ "logRows": 3399,
+ "workLines": 55,
+ "kept": {
+  "biz+title": 17,
+  "biz+title/Retired": 1,
+  "untracked+title": 2,
+  "none+title": 1,
+  "biz+title/injured": 1
+ },
+ "violations": [
+  {
+   "pop": "POP-00263",
+   "cls": "self+title",
+   "tag": "Personal-Integrity-Down-S",
+   "auth": "auth:rb-1117",
+   "t": "nodded when the boss praised a report a coworker had finished"
+  },
+  {
+   "pop": "POP-00437",
+   "cls": "self+title",
+   "tag": "PrevEvening-Outabout-Up-S",
+   "auth": "",
+   "t": "overheard coworkers talking about last night's scene"
+  },
+  {
+   "pop": "POP-00513",
+   "cls": "self+title",
+   "tag": "PrevEvening-Outabout-Up-S",
+   "auth": "",
+   "t": "overheard coworkers talking about last night's scene"
+  },
+  {
+   "pop": "POP-00716",
+   "cls": "self+title",
+   "tag": "Background-Outabout-Down-S",
+   "auth": "auth:rb-1117",
+   "t": "told a coworker they were already asleep when the plan for the evening came through"
+  },
+  {
+   "pop": "POP-01002",
+   "cls": "none+title/minor",
+   "tag": "Personal-Drive-Up-S",
+   "auth": "",
+   "t": "picked up the first paycheck and stood in the bank line like an adult"
+  }
+ ],
+ "shared": [],
+ "bond": 28,
+ "careerState": {
+  "rows": 3,
+  "byEmployerKind": {
+   "SIZE-CLASS": 3
+  },
+  "sizeClass": 3
+ },
+ "adulthood": [],
+ "engineErrors": 0,
+ "shiftByClock": {
+  "drawer GAME/untracked": 1,
+  "drawer GAME/biz": 5,
+  "drawer ENGINE/biz": 27,
+  "drawer CIVIC/biz": 1
+ }
+}

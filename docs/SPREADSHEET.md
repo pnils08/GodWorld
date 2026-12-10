@@ -125,6 +125,14 @@ Seeded at open by `ensurePipeline125Config_` (`engine94SheetContract.js`, same s
 | `undockedGamePointsFrom` | 0 | 0–100000 int | `loadUndockedFeed_`, casino `points_ou` settle | K = the first TargetCycle scored in game points; 0 = off. From Cycle K the board breaks a points tie by credits, then first to reach the score, then POPID. A points over/under placed before K settles on the share scale (`PointsShare`). |
 | `undockedPilotLinesFromNight` | 0 | 0–1 int | `generateCitizensEvents_` pilot pool | 1 = a pilot airing this Cycle draws only `ecl:kind:pilot` rows (which can read `pilotpoints` / `pilotcredits` / `pilotcontracts`); 0 = any `source:undocked` row, as before. |
 
+### `World_Config` care line pools (engine.393)
+
+Seeded at open by `ensureEngine393Config_` (`engine94SheetContract.js`, same self-arm contract); read once a Cycle by `loadCareRule_` (`utilities/careRule.js`, `Phase2-CareRule`), fail-loud.
+
+| Key | Default | Range | Read by | Meaning |
+|---|---|---|---|---|
+| `careLinePoolsOn` | 0 | 0–1 int | `loadCareRule_` → `S.careRule`; `careGroupOf_` in the generator and the week's moment writers | 1 = a citizen in hospital (hospitalized, critical), mending (injured, serious-condition, recovering) or custody (detained) draws only their own `care.<group>` Event_Content_Ledger lines, the other moment writers skip them, and nobody else's line names them; 0 = off, every citizen reads `care=none`. Set to 1 only after the care rows are on the tab. |
+
 ### Approval ceiling state and calibration (engine.94)
 
 The sustained-high-approval ceiling uses eight required `World_Config` rows. Missing, nonnumeric, or out-of-range values fail loud; code owns streak/lifecycle invariants while Sheet values own calibration.

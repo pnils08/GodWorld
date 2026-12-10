@@ -105,7 +105,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 
 | # | Item | State | Terminal | Pointer |
 |---|------|-------|----------|---------|
-| engine.393 | Line library is the source, with weight: pool weights, sports-week lines to the tab, a care/custody pool. Ruled W1–W4 12-11; build cuts after engine.390 merges | ready | engine-sheet | [[../plans/2026-12-10-ecl-is-the-source-with-weight]] |
+| engine.393 | Line library is the source, with weight: pool weights, sports-week and care pools; 72 lines approved 12-10. Build cuts after engine.390 merges | ready | engine-sheet | [[../plans/2026-12-10-ecl-is-the-source-with-weight]] |
 
 | infrastructure.19 | Oakland week flight: C119 page published with First Friday on it. Next: work list I7 | ready | engine-sheet | [[../../world-view/README]] · `output/production_log_run_cycle_c119_gaps.md` §C119 reads |
 | engine.378 | Leadership succession (builder 12-05): a faith house whose leader retires or dies gets a new one; nothing in the engine does it. Plan at pickup | ready | research-build | [[../plans/2026-12-06-leadership-succession]] |

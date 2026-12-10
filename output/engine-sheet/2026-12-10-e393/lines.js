@@ -1,5 +1,6 @@
 // engine.393 Task 5 — line drafts for the builder word for word: the sports-week pools (W1) and the care pools (W2, W3).
 //
+// APPROVED word for word by the builder 2026-12-10 ("Approve as drafted"; #25 "Fan version" — 'kept the championship coverage on in every room').
 // DRAFTS ONLY. No sheet write from this file: no loader knows `clubphase` or `care` until the e393 build (plan §Order:
 // the code push first, rows after). This kit validates every row through the e390 loader (the newest loader: it knows
 // lifestate=unemployed) with the two new terms taken off, and checks those two terms' values against the plan's enums
@@ -71,7 +72,7 @@ const SPORTS = [
   [23, 'sports.week.playoffs', 'called an old friend just to talk about the playoffs', PLAY, '', ''],
   [24, 'sports.week.playoffs', 'looked up who the other side was before the playoff game', PLAY, '', ''],
 
-  [25, 'sports.week.championship', 'could not escape the championship coverage', CHAMP, '', 'couldn\'t escape the championship coverage'],
+  [25, 'sports.week.championship', 'kept the championship coverage on in every room', CHAMP, '', 'couldn\'t escape the championship coverage'],
   [26, 'sports.week.championship', 'felt the whole city buzzing about the championship', CHAMP, '', 'felt the whole city buzzing about the championship'],
   [27, 'sports.week.championship', 'joined a street-corner watch party for the championship game', CHAMP, 'when:evening', 'joined the citywide championship watch party energy'],
   [28, 'sports.week.championship', 'heard championship talk at every counter all week', CHAMP, '', 'got caught up in championship fever'],

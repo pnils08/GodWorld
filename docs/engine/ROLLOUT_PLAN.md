@@ -76,6 +76,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | engine.370 | More places: owner pay summed over every business LIVE stage 103 @238 (G-EC42). Read C120 Sun 2026-12-13: Shaw about $1.04M, one line naming both stores | live-observing | engine-sheet | — · `output/production_log_run_cycle_c119_gaps.md` §C119 reads |
 | engine.380 | Work lines know the job: LIVE @247 stage 112 + live ECL rows (12-09). Read C120 Sun 2026-12-13: check.js rule on live = 0 violations, shift lines named, no GAME | live-observing | engine-sheet | [[../plans/2026-12-09-work-lines-know-the-job]] |
 | pipeline.111 | Organic: Clerk's and Culture director's first ask (or a test ask at the spend unlock). Reporters wake as themselves, 23 of 28 LIVE | live-observing | engine-sheet | [[../plans/2026-11-21-reporters-wake-as-themselves]] |
+| engine.391 | Who the night sees: LIVE @248 + 24 ECL lines; lead to Celeste. Read C120 Sun 2026-12-13 (smoke, first setback/pillar/pilot); scandals tallied to C123 | live-observing | research-build | [[../plans/2026-12-09-who-the-night-sees]] |
 ## 3. Now — being worked, one per terminal (in-progress)
 
 | # | Item | State | Terminal | Pointer |
@@ -95,7 +96,6 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | pipeline.131 | Reporters get what the sheets hold: Cuts 1-6 live (Cut 6 merged 12-09 19:25). Cut 6 reads Thu 12-10 06:15 / 18:15; then 9, 7, 8, one per live day | in-progress | research-build | [[../plans/2026-12-06-reporters-get-what-the-sheets-hold]] |
 | engine.386 | Business tax leaves the firm on tax day: LIVE @244; readers on main 12-09. Read C120 Sun 2026-12-13 (engine + readers Mon), owners' draws C121 | in-progress | research-build | [[../plans/2026-12-09-business-tax-leaves-the-firm]] |
 | engine.387 | The night tells the week: LIVE @245. Read C120 Sun 2026-12-13 (L1). Then Task 9 rows (dial tags on the builder's word), Task 10 readers | in-progress | research-build | [[../plans/2026-12-09-the-night-tells-the-week]] |
-| engine.391 | Who the night sees: weighted draw, pilots in it, world-set count, dial-weighted scandal. Next: builder OKs defaults + lines, then build | in-progress | research-build | [[../plans/2026-12-09-who-the-night-sees]] |
 
 ## 4. Queue — ruled, not started (ready)
 

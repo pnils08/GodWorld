@@ -14,6 +14,8 @@ pointers:
 
 # City Hall Before the Fire Plan
 
+> **Status 2026-12-10: city hall is ACTIVE — monitored, built and debugged (builder). The 12-07 "nothing more is built on city hall" is superseded (§Builder rulings).**
+
 **Builder's words (2026-12-07):** "City hall runs before the cycle , always has"; "I fired 119 today and city hall ran off c118 data , city hall is always a cycle behind the rest sof the sim"; "How can the city fall run after the fire ? The engine didn't take that in so what is the media covering"; "Worse it's using last cycle data with council wakes that ran a city hall and all the data they see all week is not reflective of what the current city hall did , so they ran a city hall the sim doesn't have any data to support"; "So every cycle that did this is contamination and cs t stay as it's damaging Godwrold"; "No copy no replication of this , no way I'm paying for that"; "Ok I think this goes back to c103". Proposed to him in that session and not yet answered: run-cycle holds the fire until that week's city hall has written; the start-after-the-fire trigger removed.
 
 **Goal:** the city hall that reads Cycle K's results runs at the end of week K, after the week's office work and before fire K+1, so the fire runs its decisions and nobody in week K+1 sees a decision the engine has not run; then the C103–C119 after-the-fire weeks are counted for the builder's delete ruling.
@@ -57,6 +59,7 @@ Must be live before the C120 fire (Sun 2026-12-13), or the tick launches the aft
 - 2026-12-07 — Contamination: "No keeping contamination is an awful idea"; "No copy no replication"; scope "back to c103" — the count comes first, the delete ruling after.
 
 - 2026-12-07 — "To me it's / Propose / Vote / Pass/fail / I don't pay any attention to city hall"; "you built an over complicated system that has not ran with my sim yet". Nothing more is built on city hall.
+- **2026-12-10 — SUPERSEDES the 12-07 line above. City hall is ACTIVE: being monitored, built and debugged.** Builder: "Bring city hall back"; "All five, now" (the five city hall crons back on 12-10); "make sure the current notes are that city hall is active and being monitored and built and debugged". Work on city hall is open again; Task 9 and the Task 8 count stand as written until he rules on them.
 
 ## Engineering calls (builder 2026-12-07 on Q1–Q4: "Idk I’m lost" ×3; on the floor: "Idk city hall been garbage the whole time, it’s a separate sim that has nothing to do with my world")
 

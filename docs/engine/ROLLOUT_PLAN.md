@@ -20,6 +20,8 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | engine.328 | Ledger OriginGame column: remove it, free the column (builder 10-31). Own session first: blast radius (22 files, 11 engine refs), naming, then his go | needs-info | research-build | `docs/SIMULATION_LEDGER.md` |
 | pipeline.73 | Tamsin + Ines unattended writes: read done (Ines 10-31 Sonnet 2/4, not printed). Left: plan tasks 2–3, his: citizens' slices, minted journalists | needs-info | research-build | docs/plans/2026-10-11-media-extension.md |
 | engine.286 | Life-event dice LIVE (forced sale, own-record wake, scoreboard). His call open since 10-28: which game does the citizen's wake become a turn in (N31)? | needs-info | research-build | [[../plans/2026-10-08-engine-286-game-of-life-events]] |
+| pipeline.118 | City feed (builder 11-26): seeds lead 14 seat records (11-27). Open, his: the note a sports row carries — no engine row has one | needs-info | research-build | [[../plans/2026-11-26-city-feed]] |
+| engine.350 | Lines move a dial by what they say: Task 15 LIVE (stage 63). Task 16 (faith like school) unbuilt, held by the builder | needs-info | research-build | [[../plans/2026-11-16-every-saved-word-reaches-the-dials]] |
 
 ## 2. Waiting on a fire — dated or organic (live-observing, blocked)
 
@@ -85,6 +87,8 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | engine.369 | Retirement, a whole life: Task 3 re-benched on stage 113 @329 PASS (d7b465f73); PROD after the C120 read Sun 2026-12-13, before C121 | blocked | engine-sheet | [[../plans/2026-12-08-retirement-is-a-whole-life-change]] |
 | engine.390 | Unemployed is a status: U8 lines approved 12-10. Re-bench with them planted after 369 Task 3 ships Sun 2026-12-13; PROD; live write | blocked | engine-sheet | [[../plans/2026-12-09-unemployed-is-a-status]] |
 | engine.393 | Line library with weight: built on e393, agy-reviewed, A/B identical. Bench after engine.390's PROD (after Sun 2026-12-13), then PROD switch 0 | blocked | engine-sheet | [[../plans/2026-12-10-ecl-is-the-source-with-weight]] |
+| engine.386 | Business tax leaves the firm on tax day: LIVE @244; readers on main 12-09. Read C120 Sun 2026-12-13 (engine + readers Mon), owners' draws C121 | live-observing | research-build | [[../plans/2026-12-09-business-tax-leaves-the-firm]] |
+| engine.387 | The night tells the week: LIVE @245. Read C120 Sun 2026-12-13 (L1). Then Task 9 rows (dial tags on the builder's word), Task 10 readers | blocked | research-build | [[../plans/2026-12-09-the-night-tells-the-week]] |
 
 ## 3. Now — being worked, one per terminal (in-progress)
 
@@ -92,13 +96,9 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 |---|------|-------|----------|---------|
 | pipeline.100 | Mags memory: talk and reflections done; store is her brain (11-09). Left: Pulse narrator as herself (Task 3), Rule 3 read first | in-progress | engine-sheet | [[../plans/2026-11-03-mags-memory-one-home]] |
 | pipeline.110 | Role citizens wake as themselves. T11: door-knock suites green 12-08; C119 directive committed. Next: D5 trial 2 + no-write door-knock, his spend unlock + word | in-progress | engine-sheet | [[../plans/2026-11-10-role-citizens-wake-as-themselves]] |
-| pipeline.118 | City feed (builder 11-26): seeds lead 14 seat records (11-27). Open, his: the note a sports row carries — no engine row has one | in-progress | research-build | [[../plans/2026-11-26-city-feed]] |
 | pipeline.89 | Every journalist picks (builder 10-25: "All journalists should pick, they are AI"): every wake package gets the live tools the 3 tool seats have, the slice is a tip sheet not the assignment, Rhea is off every path; Ines first, same cut on all 28. First run 2026-10-28 | in-progress | research-build | [[../plans/2026-10-11-media-extension]] §pipeline.89 |
-| engine.350 | Lines move a dial by what they say: Task 15 LIVE (stage 63). Task 16 (faith like school) unbuilt, held by the builder | in-progress | research-build | [[../plans/2026-11-16-every-saved-word-reaches-the-dials]] |
 | pipeline.114 | Flagged piece back to its writer: built, reverted 11-20 before live — the gate calls a real page quote fabricated. Next: the gate reads the citizen's page | in-progress | research-build | [[../plans/2026-11-20-flagged-piece-back-to-its-writer]] |
 | pipeline.131 | Reporters get what the sheets hold: Cuts 1-6 live (Cut 6 merged 12-09 19:25). Cut 6 reads Thu 12-10 06:15 / 18:15; then 9, 7, 8, one per live day | in-progress | research-build | [[../plans/2026-12-06-reporters-get-what-the-sheets-hold]] |
-| engine.386 | Business tax leaves the firm on tax day: LIVE @244; readers on main 12-09. Read C120 Sun 2026-12-13 (engine + readers Mon), owners' draws C121 | in-progress | research-build | [[../plans/2026-12-09-business-tax-leaves-the-firm]] |
-| engine.387 | The night tells the week: LIVE @245. Read C120 Sun 2026-12-13 (L1). Then Task 9 rows (dial tags on the builder's word), Task 10 readers | in-progress | research-build | [[../plans/2026-12-09-the-night-tells-the-week]] |
 | engine.394 | The sports week reads true (builder 12-10): Task 1 LIVE @250 (smoke C120 Sun 2026-12-13); next Task 3, then 2 (after Cut 7), 4, 5 | in-progress | research-build | [[../plans/2026-12-10-the-sports-week-reads-true]] |
 
 ## 4. Queue — ruled, not started (ready)

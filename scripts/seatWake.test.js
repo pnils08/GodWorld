@@ -110,7 +110,7 @@ test('the wake: sheet line, blank, job + record duty, memory — no persona, fac
   assert.equal(sys[4], 'From your own memory:');
   assert.ok(!/OPP|Progressive|faction|persona|IDENTITY/i.test(w.system));
   assert.deepEqual(w.blocks.map((b) => b.title), ['Your approval', 'East Oakland, Cycle 117', 'Its people', 'What East Oakland\'s residents put on the record',
-    'What the city runs in your district', 'The council floor', 'What you have done and said on the record']);
+    'What East Oakland\'s residents lived out in the neighborhood, Cycle 117', 'What the city runs in your district', 'The council floor', 'What you have done and said on the record']);
   assert.ok(w.user.endsWith('\n\nCycle 117, a working day in your seat. Your reply goes on the record as your statement, exactly as you give it.'));
   // every block is a record she can open whole
   assert.deepEqual(Object.keys(w.records), w.blocks.map((b) => b.title));
@@ -156,7 +156,7 @@ test('block 4, the residents\' words: her hood\'s residents (child areas folded)
 
 test('block 5, what the city runs there: tracker rows naming her hoods (child areas folded), every column; the treasury\'s D5 expenses', async () => workspace(async (root) => {
   const w = await sw.buildWake({ officeId: 'COUNCIL-D5', cycle: 117, officeMap: OFFICE_MAP, gate: gate(), deps: deps(root) });
-  const t = w.blocks[4].text;
+  const t = w.blocks[5].text;
   assert.match(t, /InitiativeID: INIT-003\nName: East Oakland Transit Loop/);
   assert.match(t, /InitiativeID: INIT-020/);   // Coliseum folds to East Oakland
   assert.ok(!/INIT-004|INIT-021/.test(t));
@@ -165,11 +165,11 @@ test('block 5, what the city runs there: tracker rows naming her hoods (child ar
 
 test('block 6, the floor: closed — the eight categories and their bands; open — the motions waiting, each kind\'s line, the city\'s money', async () => workspace(async (root) => {
   const closed = await sw.buildWake({ officeId: 'COUNCIL-D5', cycle: 117, officeMap: OFFICE_MAP, gate: gate(), deps: deps(root) });
-  const c = closed.blocks[5].text.split('\n');
+  const c = closed.blocks[6].text.split('\n');
   assert.equal(c.length, 9);
   assert.equal(c[1], '- health — clinics, care: $5M–$100M');
   const open = await sw.buildWake({ officeId: 'COUNCIL-D5', cycle: 117, officeMap: OFFICE_MAP, gate: gate({ moldCfg: MOLDS }), deps: deps(root) });
-  const t = open.blocks[5].text;
+  const t = open.blocks[6].text;
   assert.match(t, /^Motions waiting on a vote:\nInitiativeID: INIT-020/);
   assert.ok(!/INIT-021/.test(t));
   assert.match(t, /The kinds a motion is brought as \(5 YES votes of nine pass a motion\):\n- event — \$2M from the treasury, runs 2 Cycles\./);
@@ -183,7 +183,7 @@ test('block 7, Mara\'s question: only while one is open to her — her ask and h
   const w = await sw.buildWake({ officeId: 'COUNCIL-D5', cycle: 117, officeMap: OFFICE_MAP, gate: gate({ confrontations: [CONF] }), deps: deps(root) });
   const b = w.blocks.find((x) => x.title === 'Mara\'s question to you');
   assert.equal(b.text, 'What is the plan for the loop? It stalled.');
-  assert.equal(w.blocks.indexOf(b), 6);
+  assert.equal(w.blocks.indexOf(b), 7);
 }));
 
 test('block 8, her record: her moves by POPID folded last-line-wins with each status, her ballots with each motion\'s Status, her last statement', async () => workspace(async (root) => {
@@ -196,13 +196,13 @@ test('block 8, her record: her moves by POPID folded last-line-wins with each st
   fs.writeFileSync(path.join(root, 'output', 'cron-civic', 'datawake', 'civic-office-council-d5_2026-11-25.json'),
     JSON.stringify({ template: 'seat/1', finishReason: 'stop', cycle: 116, statement: 'The loop comes first.' }));
   const w = await sw.buildWake({ officeId: 'COUNCIL-D5', cycle: 117, officeMap: OFFICE_MAP, date: '2026-12-01', gate: gate(), deps: deps(root) });
-  const t = w.blocks[6].text;
+  const t = w.blocks[7].text;
   assert.ok(!/2026-/.test(t), 'Cycles only, never a calendar date');
   assert.match(t, /^Your moves:\n- Cycle 116, work: initiativeId: INIT-003 — applied \(LastWorkCycle 117\)\n\nYour ballots:\n/);
   assert.ok(!/INIT-9/.test(t));
   assert.match(t, /- INIT-020 "Coliseum Night Market": YES \(Status: pending-vote\)\n- INIT-021 "Old Park": NO \(Status: passed\)/);
   assert.match(t, /Your last statement on the record \(Cycle 116\):\nThe loop comes first\.$/);
-  const fresh = await workspace(async (r2) => (await sw.buildWake({ officeId: 'COUNCIL-D5', cycle: 117, officeMap: OFFICE_MAP, gate: gate(), deps: deps(r2, { sheets: { getSheetAsObjects: async (tab) => (tab === 'Initiative_Tracker' ? [] : TABS[tab] || []) } }) })).blocks[6].text);
+  const fresh = await workspace(async (r2) => (await sw.buildWake({ officeId: 'COUNCIL-D5', cycle: 117, officeMap: OFFICE_MAP, gate: gate(), deps: deps(r2, { sheets: { getSheetAsObjects: async (tab) => (tab === 'Initiative_Tracker' ? [] : TABS[tab] || []) } }) })).blocks[7].text);
   assert.equal(fresh, 'Your moves:\nnone yet\n\nYour ballots:\nnone yet\n\nYour last statement on the record:\nnone yet');
 }));
 
@@ -264,6 +264,40 @@ test('call_vote and renew: offered only when the gate would take a row; the enum
   } finally { require('./civicPetitions').countPetition = realCount; }
 }));
 
+// ---- block 4b, what her residents lived out in the neighborhood (builder 2026-12-10: "Out in the hood only", "Tighten it") ----
+test('outInTheHood: a named place, a street / civic / scene source, or an untagged scene line; the private rest stays out', () => {
+  const yes = ['Daily-Family-Up-M|source:familyLife|act:game|at:field|place:PRG-003', 'Neighborhood-Sociability-Up-M|source:communityLife|venue:local|place:BIZ-00221',
+    'Neighborhood-Composure-Down-S|source:neighborhood|act:walk', 'Civic Perception-Openness-Down-S|source:civicNews', 'Neighborhood-Outabout-Down-S', 'Neighborhood-Openness-Up-S',
+    'Daily-Composure-Up-S|source:familyLife|act:service|place:BIZ-00078', 'FirstFriday-Openness-Up-S', 'Strain', 'Friction'];
+  const no = ['Personal-Integrity-Down-S|source:identity', 'Background-Outabout-Down-S|source:homeLife', 'Daily-Family-Down-S|source:familyLife',
+    'Neighborhood-Sociability-Down-S|source:communityLife|grain:citizen', 'Neighborhood-Openness-Up-M|source:communityLife|with:colleague',
+    'Neighborhood-Composure-Down-S|source:nbhdState', 'Media-Composure-Down-S|source:media', 'Sports-Win|source:sports', 'Bond', 'Background-Warmth-Up-S',
+    'Relationship-Sociability-Up-S', 'NeighborhoodWatch', '', null, undefined];
+  for (const t of yes) assert.equal(sw.outInTheHood(t), true, t);
+  for (const t of no) assert.equal(sw.outInTheHood(t), false, String(t));
+});
+
+test('block 4b: this Cycle\'s out-in-the-hood lines of her residents (child areas folded), named; office holders, other hoods, other Cycles and private lines out', async () => workspace(async (root) => {
+  const life = [
+    { POPID: 'POP-00900', Cycle: '117', EventTag: 'Neighborhood-Outabout-Down-S', EventText: 'noticed the Foothill shops closing up earlier' },
+    { POPID: 'POP-00901', Cycle: '117', EventTag: 'X|source:familyLife|place:PRG-003', EventText: 'stood at the fence for a Saturday game [rivalry active]' },
+    { POPID: 'POP-00900', Cycle: '117', EventTag: 'X|source:homeLife', EventText: 'a private moment' },
+    { POPID: 'POP-00900', Cycle: '116', EventTag: 'Neighborhood-Outabout-Down-S', EventText: 'last week' },
+    { POPID: 'POP-00902', Cycle: '117', EventTag: 'Neighborhood-Outabout-Down-S', EventText: 'Fruitvale scene' },
+    { POPID: 'POP-00043', Cycle: '117', EventTag: 'Neighborhood-Outabout-Down-S', EventText: 'her own walk' },
+    { POPID: 'POP-00900', Cycle: '117', EventTag: 'Neighborhood-Outabout-Down-S', EventText: 'noticed the Foothill shops closing up earlier' }];
+  const dd = deps(root, { sheets: { getSheetAsObjects: async (tab) => (tab === 'LifeHistory_Log' ? life : TABS[tab] || []) } });
+  const w = await sw.buildWake({ officeId: 'COUNCIL-D5', cycle: 117, officeMap: OFFICE_MAP, gate: gate(), deps: dd });
+  const b = w.blocks.find((x) => x.title === 'What East Oakland\'s residents lived out in the neighborhood, Cycle 117');
+  assert.equal(b.text, '- Ada Reyes (POP-00900): noticed the Foothill shops closing up earlier\n- Ben Ortiz (POP-00901): stood at the fence for a Saturday game');
+  const none = await sw.buildWake({ officeId: 'COUNCIL-D5', cycle: 117, officeMap: OFFICE_MAP, gate: gate(), deps: deps(root) });
+  assert.equal(none.blocks.find((x) => /lived out/.test(x.title)).text, 'none this Cycle');
+  const broken = deps(root, { sheets: { getSheetAsObjects: async (tab) => { if (tab === 'LifeHistory_Log') throw new Error('quota'); return TABS[tab] || []; } } });
+  const wb = await sw.buildWake({ officeId: 'COUNCIL-D5', cycle: 117, officeMap: OFFICE_MAP, gate: gate(), deps: broken });
+  assert.equal(wb.blocks.find((x) => /lived out/.test(x.title)).text, 'unreadable (LifeHistory_Log could not be read: quota)');
+  assert.ok(wb.unreadable.some((u) => /lived out/.test(u)));
+}));
+
 // ---- the executor: moves checked when called, verdict at once; reads and moves on their own allowances ----
 test('the executor: a move is checked when called and its verdict returned at once; accepted moves are staged, not written', async () => {
   const reads = [];
@@ -276,10 +310,13 @@ test('the executor: a move is checked when called and its verdict returned at on
   assert.deepEqual(ex.state.accepted.map((a) => a.type), ['propose', 'answer']);
   assert.equal(ex.state.accepted[1].payload.confrontationId, CONF.id);   // the answer binds itself
   assert.equal(ex.state.rejected.length, 1);
-  for (let i = 0; i < 5; i++) assert.equal(await ex.exec('sheet_read', { tab: 'Crime_Metrics' }), 'rows');
-  assert.equal(await ex.exec('ask_worker', { office: 'CHIEF-POLICE', question: 'q' }), 'Chief answered:\nwhole answer');
+  // reads and asks on their own allowances (trial 2 2026-12-10, agy 4.1): six reads spent, an ask still goes to the worker
+  for (let i = 0; i < 6; i++) assert.equal(await ex.exec('sheet_read', { tab: 'Crime_Metrics' }), 'rows');
   assert.equal(await ex.exec('record_read', { record: 'x' }), 'Your reads for this wake are spent.');
-  assert.equal(reads.length, 5);
+  assert.equal(await ex.exec('ask_worker', { office: 'CHIEF-POLICE', question: 'q' }), 'Chief answered:\nwhole answer');
+  assert.equal(reads.length, 6);
+  assert.equal(ex.state.reads, 6);
+  assert.equal(sw.LOOP_CALLS, (sw.READS_PER_WAKE + sw.ASKS_PER_WAKE) * 2 + sw.MOVES_PER_WAKE);
 });
 
 test('the executor: a second call-vote on one row in one wake is refused, as the gate refuses it across wakes', async () => {
@@ -473,11 +510,11 @@ test('her moves: no moves folder is none yet; a listed file that cannot be read,
     const dir = path.join(root, 'output', 'cron-civic', 'moves');
     fs.writeFileSync(path.join(dir, 'moves_c115.jsonl'), '{torn\n');
     const w = await sw.buildWake({ officeId: 'COUNCIL-D5', cycle: 117, officeMap: OFFICE_MAP, gate: gate(), deps: deps(root) });
-    assert.match(w.blocks[6].text, /^Your moves:\nunavailable \(your move record could not be read: Cycle 115 \(the file is damaged\)\)\n/);
+    assert.match(w.blocks[7].text, /^Your moves:\nunavailable \(your move record could not be read: Cycle 115 \(the file is damaged\)\)\n/);
     assert.ok(w.unreadable.includes('What you have done and said on the record: your move record could not be read in full: Cycle 115 (the file is damaged)'));
     fs.writeFileSync(path.join(dir, 'moves_c116.jsonl'), JSON.stringify({ moveId: 'MV-1', cycle: 116, popid: 'POP-00043', type: 'work', payload: { initiativeId: 'INIT-003' }, status: 'pending' }) + '\n');
     const w2 = await sw.buildWake({ officeId: 'COUNCIL-D5', cycle: 117, officeMap: OFFICE_MAP, gate: gate(), deps: deps(root) });
-    assert.match(w2.blocks[6].text, /work: initiativeId: INIT-003 — pending\n\(your move record could not be read in full: Cycle 115 \(the file is damaged\)\)/);
+    assert.match(w2.blocks[7].text, /work: initiativeId: INIT-003 — pending\n\(your move record could not be read in full: Cycle 115 \(the file is damaged\)\)/);
   });
 });
 
@@ -487,7 +524,7 @@ test('child areas that cannot be read: the residents block is unreadable and the
   const res = w.blocks.find((b) => /residents put on the record/.test(b.title)).text;
   assert.equal(res, 'unreadable (the neighborhood map\'s child areas could not be read, so a resident of a child area cannot be placed in a neighborhood)');
   assert.match(w.blocks[1].text, /^\(the neighborhood map's child areas could not be read\)\n/);
-  assert.match(w.blocks[4].text, /^\(the neighborhood map's child areas could not be read: a row naming only a child area of yours is not placed here\)\n/);
+  assert.match(w.blocks[5].text, /^\(the neighborhood map's child areas could not be read: a row naming only a child area of yours is not placed here\)\n/);
   for (const t of ['East Oakland, Cycle 117', 'What the city runs in your district']) assert.ok(w.unreadable.includes(t + ': the neighborhood map\'s child areas could not be read'), t);
   assert.ok(w.unreadable.some((u) => /^What East Oakland's residents put on the record: unreadable/.test(u)));
 }));
@@ -495,7 +532,7 @@ test('child areas that cannot be read: the residents block is unreadable and the
 test('a Ballots cell that will not parse is named in her ballots, not passed over', async () => workspace(async (root) => {
   const torn = { getSheetAsObjects: async (tab) => (tab === 'Initiative_Tracker' ? TABS.Initiative_Tracker.concat([{ InitiativeID: 'INIT-022', Name: 'Torn', Type: 'motion', Status: 'passed', AffectedNeighborhoods: 'Dimond', Ballots: '{"COUNCIL-D5":"YE' }]) : (TABS[tab] || []).map((r) => Object.assign({}, r))) };
   const w = await sw.buildWake({ officeId: 'COUNCIL-D5', cycle: 117, officeMap: OFFICE_MAP, gate: gate(), deps: deps(root, { sheets: torn }) });
-  assert.match(w.blocks[6].text, /\n- INIT-022: ballots could not be read\n/);
+  assert.match(w.blocks[7].text, /\n- INIT-022: ballots could not be read\n/);
   assert.ok(w.unreadable.includes('What you have done and said on the record: INIT-022: ballots could not be read'));
 }));
 

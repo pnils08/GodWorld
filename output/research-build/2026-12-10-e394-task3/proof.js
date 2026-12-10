@@ -14,7 +14,7 @@ for (const cyc of [119, 120]) for (const f of seats) {
     if (x.src !== y.src) { bad++; console.log('SRC', f, x.src, y.src); return; }
     const m = x.src.match(/row (\d+)/); const r = m && feed.rows.find((q) => q.row === Number(m[1]));
     let exp = x.text;
-    if (r) { const t = [r.EventTrigger ? '| Moment: ' + r.EventTrigger : '', r.PlayerMood ? '| Mood: ' + r.PlayerMood : ''].filter(Boolean).join(' ');
+    if (r) { const t = [r.EventTrigger ? '| Moment: ' + r.EventTrigger : '', r.PlayerMood ? '| Player mood: ' + r.PlayerMood : ''].filter(Boolean).join(' ');
       if (t) { exp = (x.text + ' ' + t).replace(/\s+/g, ' ').trim(); added++; } if (r.EventTrigger) withMoment++; if (r.PlayerMood) withMood++; }
     if (exp !== y.text) { bad++; console.log('TEXT', f, cyc, x.src, '\n  old', x.text, '\n  new', y.text); }
   });

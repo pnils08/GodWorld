@@ -58,7 +58,9 @@ Cloud Shell sometimes clears installed packages. If clasp fails, run `npm instal
 
 ## Current state
 
-**Current (2026-12-09 14:59, research-build):** PROD = **stage 110 @245** (stage 109 + engine.387: the night tells the week, 17 files at `32d980d9d`; DEPLOY_HISTORY §PROD stage 110). Bench: SANDBOX 1004 **@319 = stage 109** (one stage behind PROD; engine.387's arms ran there and were restored), data synced to live C119.
+**Current (2026-12-09 18:37, engine-sheet):** PROD = **stage 111 @246** (stage 110 + engine.380: work lines know the job, 8 files at `b478eb422`, one of them new — `utilities/workLines.js`; manifest `output/engine-sheet/2026-12-09-e380-prod/stage111.sha256`; DEPLOY_HISTORY §PROD stage 111). Bench: SANDBOX 1004 **@322 = stage 110** (one stage behind PROD; engine.380's arms ran there and were restored), data synced to live C119. Next bench push bases on `stage111.sha256`.
+
+**Previous (2026-12-09 14:59, research-build):** PROD = **stage 110 @245** (stage 109 + engine.387: the night tells the week, 17 files at `32d980d9d`; DEPLOY_HISTORY §PROD stage 110). Bench: SANDBOX 1004 **@319 = stage 109** (one stage behind PROD; engine.387's arms ran there and were restored), data synced to live C119.
 
 **Previous (2026-12-09 02:59, research-build):** PROD = **stage 109 @244** (stage 108 + engine.386: the business tax leaves the firm on tax day, three files at `b48da66e8`; DEPLOY_HISTORY §PROD stage 109). Bench: SANDBOX 1004 **@319 = stage 109** (engine.387's Task 8 arms pushed and restored, 2026-12-09 14:40), data synced to live C119.
 

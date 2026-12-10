@@ -75,6 +75,7 @@ Per CLAUDE.md ("Technical decisions Mike can't evaluate are figured out and show
 
 ## Changelog
 
+- 2026-12-10 (engine-sheet, S834) — City hall crons back on, builder "Bring city hall back" / "All five, now": datawake Mon–Thu 05:45, chain Sun 14:30 + 21:00, status Sun 15:00, hourly tick — uncommented as they were (backup `output/engine-sheet/2026-12-10-t11-trial2/crontab-before-city-hall-return.txt`). The civic.52 code governs from disk: Acceptance 1 is read Sun 12-13, 2 Sun 12-20.
 - 2026-12-07 (engine-sheet, S820) — Task 9 dropped, Task 8 kept (the count after the two Sunday reads). Builder: "No clue how this sim works , so whatever you want".
 
 - 2026-12-07 (engine-sheet, S819) — agy re-review HOLD folded (F1, F2, F4); F3 suites owed on the test unlock. Builder: "Just run it before a cycle , I'm failing to see what needs a plan".

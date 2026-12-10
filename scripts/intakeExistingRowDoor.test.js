@@ -55,7 +55,7 @@ function mkSheet(rows) {
   });
   return s;
 }
-const SL = ['POPID','First','MaidenName','Last','OriginGame','UNI (y/n)','MED (y/n)','CIV (y/n)','ClockMode','Tier','RoleType','Status','BirthYear','OrginCity','LifeHistory','SpouseId','LastUpdated','TraitProfile','UsageCount','Neighborhood','HouseholdId','MaritalStatus','NumChildren','ParentIds','ChildrenIds','WealthLevel','Income','InheritanceReceived','NetWorth','SavingsRate','DebtLevel','EducationLevel','SchoolQuality','CareerStage','YearsInCareer','CareerMobility','LastPromotionCycle','DisplacementRisk','MigrationIntent','MigrationReason','MigrationDestination','MigratedCycle','ReturnedCycle','EconomicProfileKey','EmployerBizId','CitizenBio','Gender','DialState','SMPageId','MemoryRegisters','StatusStartCycle','HealthCause','LineageId','SkillTags','Famous'];
+const SL = ['POPID','First','MaidenName','Last','OriginGame','UNI (y/n)','MED (y/n)','CIV (y/n)','ClockMode','Tier','RoleType','Status','BirthYear','OrginCity','LifeHistory','SpouseId','LastUpdated','TraitProfile','UsageCount','Neighborhood','HouseholdId','MaritalStatus','NumChildren','ParentIds','ChildrenIds','WealthLevel','Income','InheritanceReceived','NetWorth','SavingsRate','DebtLevel','EducationLevel','SchoolQuality','CareerStage','YearsInCareer','CareerMobility','LastPromotionCycle','DisplacementRisk','MigrationIntent','MigrationReason','MigrationDestination','MigratedCycle','ReturnedCycle','EconomicProfileKey','EmployerBizId','CitizenBio','Gender','DialState','SMPageId','MemoryRegisters','StatusStartCycle','HealthCause','LineageId','SkillTags','Famous','FormerEmployerBizId','UnemployedSinceCycle','LastPay']; // engine.369 / engine.390 columns, as the live ledger
 const col = (n) => SL.indexOf(n);
 const slRow = (o) => { const r = SL.map(() => ''); Object.keys(o).forEach(k => { r[col(k)] = o[k]; }); return r; };
 // the live tab's 22 columns (schemas/SCHEMA_HEADERS.md)
@@ -275,6 +275,22 @@ function run(w) { intents.length = 0; cellIntents.length = 0; logs.length = 0; r
   });
   check('no `Sports` category anywhere in the catalog', !E9.some(x => x.category === 'Sports'));
   check('every title is unique', new Set(E9.map(x => x.role)).size === E9.length);
+}
+
+// ── engine.390 (agy §3.2): the door hands an out-of-work row a job — the hire ends the status, the wage is a wage
+{
+  const out = slRow({ POPID: 'POP-00950', First: 'Lena', Last: 'Okafor', Tier: 4, ClockMode: 'ENGINE', Status: 'Unemployed', BirthYear: 1992, Neighborhood: 'Temescal',
+    RoleType: 'Junior Accountant', EmployerBizId: '', FormerEmployerBizId: 'BIZ-00060', EconomicProfileKey: 'Accountant / CPA', Income: 30000, LastPay: 75000,
+    UnemployedSinceCycle: 100, SkillTags: 'Professional', CareerStage: 'early' });
+  const w = world([advRow({ First: 'Lena', Last: 'Okafor', EmployerBizId: 'BIZ-00070' })], { extraRows: [out] });
+  run(w);
+  const r = rowOf(w, 'POP-00950');
+  check('engine.390: the named employer is written', r[col('EmployerBizId')] === 'BIZ-00070', r[col('EmployerBizId')]);
+  check('engine.390: Status Unemployed -> Active, both columns cleared, the former employer kept',
+    r[col('Status')] === 'Active' && r[col('UnemployedSinceCycle')] === '' && r[col('LastPay')] === '' && r[col('FormerEmployerBizId')] === 'BIZ-00060',
+    [r[col('Status')], r[col('UnemployedSinceCycle')], r[col('LastPay')], r[col('FormerEmployerBizId')]].join('/'));
+  check('engine.390: the wage is not the 30,000 benefit', Number(r[col('Income')]) > 30000, r[col('Income')]);
+  check('engine.390: the line names the status change', lineFor(w, 'POP-00950').some(t => /Status Unemployed -> Active/.test(t)), JSON.stringify(lineFor(w, 'POP-00950')));
 }
 
 console.log(`intakeExistingRowDoor: ${pass} passed, ${fail} failed`);

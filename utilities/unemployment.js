@@ -119,12 +119,14 @@ function unemployedWageBase_(row, ux, header, popId, stage) {
 
 // The Status a hospital discharge or a custody release writes back (step 3, agy §1.1 / §1.3): an out-of-work
 // citizen whose prior Status reads active or blank goes back to Unemployed, not Active.
+// The row decides both ways (advisor 2026-12-10): a prior Unemployed whose row now holds an employer and no marker (hired
+// at the intake door while in care or custody) goes back Active, not Unemployed.
 function restoreStatusFor_(prior, row, ux) {
   var p = String(prior == null ? '' : prior).trim().toLowerCase();
-  if ((p === '' || p === 'active') && ux.since >= 0 && unemployedSinceOf_(row[ux.since]) > 0 &&
-      (ux.employer < 0 || !String(row[ux.employer] == null ? '' : row[ux.employer]).trim())) {
-    return 'Unemployed';
-  }
+  var marked = ux.since >= 0 && unemployedSinceOf_(row[ux.since]) > 0;
+  var employed = ux.employer >= 0 && !!String(row[ux.employer] == null ? '' : row[ux.employer]).trim();
+  if ((p === '' || p === 'active') && marked && !employed) return 'Unemployed';
+  if (p === 'unemployed' && !marked && employed) return 'Active';
   return prior;
 }
 
@@ -163,4 +165,33 @@ function householdOutOfWork_(membersRaw, head, set) {
     if (set[String(k).trim()]) return true;
   }
   return false;
+}
+
+/**
+ * U4 / U12 / U15 / U16 (builder 2026-12-10, "Arrive Retired"): an adult who arrives with no open seat. Under 65 they
+ * begin unemployment off the pay their job was priced at. 65 and over arrive Retired — the hire pool stops at 64 and the
+ * retirement roll starts at 68, so a benefit would run out with no door out (the U11 reasoning): Status Retired and
+ * applyRetirementLife_ (pension = the share of the priced pay, else the title's going rate at a senior stage — an intake
+ * mint at a retired stage is not priced), "Retired <title>", stage retired, one quiet [Retired] "Retired from <title>."
+ * line in the cell (Retired is {} in the dial map; owes no wake). Returns 'retired' or 'unemployed'.
+ */
+function beginNoSeatArrival_(ctx, row, header, cycle, payBefore, dials, age) {
+  var ux = unemploymentCols_(header);
+  if (!(Number(age) >= 65)) { beginUnemployment_(row, ux, cycle, payBefore, dials); return 'unemployed'; }
+  var h = function (n) { return header.indexOf(n); };
+  var ix = { income: ux.income, employer: ux.employer, former: ux.former, role: ux.role, stage: h('CareerStage'),
+             clock: h('ClockMode'), econ: h('EconomicProfileKey') };
+  var role = ux.role >= 0 ? String(row[ux.role] == null ? '' : row[ux.role]).trim() : '';
+  var base = Number(payBefore) || 0;
+  if (!(base > 0) && typeof jobReferencePay_ === 'function') {
+    var prof = (typeof payProfileFromRow_ === 'function') ? payProfileFromRow_(header, row, null) : null;
+    var ref = jobReferencePay_(role, ux.tags >= 0 ? row[ux.tags] : '', 'senior', h('POPID') >= 0 ? row[h('POPID')] : '', prof);
+    if (ref > 0) base = ref;
+  }
+  if (ux.income >= 0) row[ux.income] = base;
+  if (ux.status >= 0) row[ux.status] = 'Retired';
+  applyRetirementLife_(ctx, row, h('Tier') >= 0 ? row[h('Tier')] : 4, ix);
+  var iLife = h('LifeHistory');
+  if (iLife >= 0 && typeof appendCareerLifeLine_ === 'function') appendCareerLifeLine_(ctx, row, iLife, cycle, 'Retired', role ? 'Retired from ' + role + '.' : 'Retired.');
+  return 'retired';
 }

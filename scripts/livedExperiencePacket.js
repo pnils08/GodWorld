@@ -749,7 +749,7 @@ const ATHLETE_ROLE_RE = /\b(?:athlete|player|pitcher|catcher|fielder|shortstop|b
 function reporterPickRefusal(pop, input) {
   const row = ledgerRowForPop(pop);
   if (!row) return 'target is not a ledger citizen';
-  if (String(row.Status || '').toLowerCase() !== 'active') return 'target is not an active citizen';
+  if (!/^(active|unemployed)$/.test(String(row.Status || '').trim().toLowerCase())) return 'target is not an active citizen'; // engine.390 U7: out of work is still a citizen to interview
   if (String(input && input.actor && input.actor.id || '').toUpperCase() === String(pop).toUpperCase()) return 'target is the reporter';
   if (/^y/i.test(String(row['MED (y/n)'] || '').trim())) return 'target is Tribune staff';
   return null;
@@ -794,7 +794,7 @@ function neighborsFromLedger(hood, opts) {
   const exclude = new Set((opts && opts.exclude || []).map(x => String(x).toUpperCase()));
   ledgerRowForPop('POP-00001');
   const rows = [...(_ledgerByPop || new Map()).values()].filter(r => {
-    if (String(r.Status || '').toLowerCase() !== 'active') return false;
+    if (!/^(active|unemployed)$/.test(String(r.Status || '').trim().toLowerCase())) return false; // engine.390 U7
     const pop = String(r.POPID || '').trim().toUpperCase();
     return isLedgerPop(pop) && !exclude.has(pop);
   });

@@ -1762,7 +1762,7 @@
   Sheets: Generic_Citizens, LifeHistory_Log
   RNG: ctx.rng / safeRand_(ctx)
 
-- **placePromotedAdult390_(ctx, newRow, idxL, occ, neigh, seed, cycle, state)**
+- **placePromotedAdult390_(ctx, newRow, idxL, occ, neigh, seed, cycle, state, age)**
   Reads: S.careerSignals
 
 - **selectFloorWaveRows_(ctx, gVals, gNeigh, gStat, gSex, gEmergedCycle, cycle, rng, gBirthYear, gAge)**
@@ -5073,6 +5073,8 @@ _No top-level function declarations found (helper/constants file)._
 
 - **householdOutOfWork_(membersRaw, head, set)**
 
+- **beginNoSeatArrival_(ctx, row, header, cycle, payBefore, dials, age)**
+
 ### utilityFunctions.js
 - **pickRandom_(arr, rng)**
 
@@ -5176,4 +5178,4 @@ _No top-level function declarations found (helper/constants file)._
 ---
 
 **Files scanned:** 181
-**Functions mapped:** 1896
+**Functions mapped:** 1897

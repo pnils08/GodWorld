@@ -1376,7 +1376,7 @@ function settleAdulthood_(ctx, cycle, rng) {
     }
     // engine.390 (U4, builder 2026-12-09): an 18-year-old with no tracked opening starts Unemployed — the benefit off
     // the pay just priced for the job they are looking for, in the hire pool from next Cycle.
-    if (!settledBiz) { beginUnemployment_(row, ux390, cycle, Number(row[iInc]) || 0, dials390); results.unemployed++; }
+    if (!settledBiz && iEmployer >= 0 && !String(row[iEmployer] == null ? '' : row[iEmployer]).trim()) { beginUnemployment_(row, ux390, cycle, Number(row[iInc]) || 0, dials390); results.unemployed++; }
 
     // engine.380 R6 ("Name employer; fix wording", builder 2026-12-09): the line names the business that took
     // them on; seeking work, it never says "first paycheck in hand".

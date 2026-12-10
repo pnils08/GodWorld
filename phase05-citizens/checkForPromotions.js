@@ -416,10 +416,6 @@ function checkForPromotions_(ctx) {
     setL('MaritalStatus', age < 18 ? 'youth' : 'single'); // engine.302: a minor is youth
     var gcSex = gSex >= 0 ? String(row[gSex] || '').toLowerCase() : '';
     setL('Gender', (gcSex === 'male' || gcSex === 'female') ? gcSex : deriveGender_(dSeed, neigh));
-    // engine.390 U15 (builder 2026-12-09, "Look for an opening like any newcomer"): this door wrote a title and a priced
-    // Income and never an employer — 55 on the ledger, every one blank. An adult is placed by the intake mint's rule:
-    // hired where their field has room, else Unemployed off the pay just priced, in the hire pool from next Cycle.
-    if (age >= 18) placePromotedAdult390_(ctx, newRow, idxL, occ, neigh, dSeed, cycle, place390);
 
     // ═══════════════════════════════════════════════════════════════════════
     // WORLD-AWARE LIFEHISTORY CONTEXT (v2.2)
@@ -494,6 +490,11 @@ function checkForPromotions_(ctx) {
     // Phase 10 consolidated commit auto-extends the sheet (setValues beyond
     // current bounds writes new rows). No separate append intent (impl #18).
     // ═══════════════════════════════════════════════════════════════════════
+    // engine.390 U15 (builder 2026-12-09, "Look for an opening like any newcomer"): this door wrote a title and a priced
+    // Income and never an employer — 55 on the ledger, every one blank. An adult is placed by the intake mint's rule:
+    // hired where their field has room, else Unemployed off the pay just priced (U16: 65+ arrive Retired, their line
+    // after the arrival line — so this runs once the LifeHistory cell is written).
+    if (age >= 18) placePromotedAdult390_(ctx, newRow, idxL, occ, neigh, dSeed, cycle, place390, age);
     ctx.ledger.rows.push(newRow);
     ctx.ledger.dirty = true;
 
@@ -650,7 +651,7 @@ function checkForPromotions_(ctx) {
  * EmployerBizId, a headcount signal, the field tag. SELF_EMPLOYED / UNTRACKED (a self-employed title, a title with no
  * field): the marker. No open seat: beginUnemployment_ off the row's Income. state carries the pool across one fire.
  */
-function placePromotedAdult390_(ctx, newRow, idxL, occ, neigh, seed, cycle, state) {
+function placePromotedAdult390_(ctx, newRow, idxL, occ, neigh, seed, cycle, state, age) {
   var iEmp = idxL('EmployerBizId'), iStat = idxL('Status'), iTags = idxL('SkillTags'), iInc = idxL('Income');
   if (iEmp < 0) return null;
   if (state.pool === undefined) {
@@ -684,7 +685,7 @@ function placePromotedAdult390_(ctx, newRow, idxL, occ, neigh, seed, cycle, stat
   } else if (pick.sentinel) {
     newRow[iEmp] = pick.sentinel;
   } else if (pick.seeking) {
-    beginUnemployment_(newRow, unemploymentCols_(ctx.ledger.headers), cycle, iInc >= 0 ? (Number(newRow[iInc]) || 0) : 0, state.dials);
+    beginNoSeatArrival_(ctx, newRow, ctx.ledger.headers, cycle, iInc >= 0 ? (Number(newRow[iInc]) || 0) : 0, state.dials, age); // U16: 65+ arrive Retired
   }
   if (iTags >= 0 && !String(newRow[iTags] || '').trim()) {
     var f = (typeof roleFieldOf_ === 'function') ? roleFieldOf_(occ) : null;

@@ -1319,10 +1319,12 @@ function processAdvancementRowsBody_(ctx, now, cycle, log) {
         } else if (mintSentinel) {
           newRow[lEmployerBiz] = mintSentinel; // self-employed, or employed off the tracked ledger — no slot, no headcount signal
         } else if (mintSeeking) {
-          if (lLifeHistory >= 0) newRow[lLifeHistory] += ' Seeking work (no tracked opening for ' + newRoleType + ').';
-          // engine.390 (U4 / U12, builder 2026-12-09): an adult who arrives with no open seat starts Unemployed — the
-          // benefit off the pay just priced for the job they are looking for, in the hire pool from next Cycle.
-          if (age >= 18) beginUnemployment_(newRow, unemploymentCols_(ledgerHeaders), cycle, lIncomeN >= 0 ? (Number(newRow[lIncomeN]) || 0) : 0, dials390a);
+          // engine.390 (U4 / U12 / U16): an adult who arrives with no open seat starts Unemployed — the benefit off the pay
+          // just priced for the job they are looking for, in the hire pool from next Cycle; 65 and over arrive Retired.
+          // Not a GAME mint: a player with no readable ledger is the sports layer's, never a benefit (advisor 2026-12-10).
+          var noSeat390 = (age >= 18 && String(clockMode || '').trim().toUpperCase() !== 'GAME') ?
+            beginNoSeatArrival_(ctx, newRow, ledgerHeaders, cycle, lIncomeN >= 0 ? (Number(newRow[lIncomeN]) || 0) : 0, dials390a, age) : '';
+          if (lLifeHistory >= 0 && noSeat390 !== 'retired') newRow[lLifeHistory] += ' Seeking work (no tracked opening for ' + newRoleType + ').';
         }
       }
       // S336 Task 7: stamp the field tag so the rehire matcher can route this

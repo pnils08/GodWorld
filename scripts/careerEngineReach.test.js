@@ -326,5 +326,29 @@ console.log('═══ 6 — engine.307: the real rehire matcher at a sports org
     JSON.stringify(writes.filter(x => /Career-/.test(String(x.row[3]))).map(x => x.row[1] + ' ' + x.row[4])));
 })();
 
+// ---------------------------------------------------------------------------
+console.log('═══ 7 — engine.390: the real matcher hires the Unemployed (U4), prices the wage off LastPay (agy §3.1), ends the status');
+(function () {
+  const SBL = [BL[0], ['BIZ-SPORT', 'Oakland Athletics', 'Sports Franchise', 'Baylight District', 520, 3342924, 50000000, 50]];
+  const base = (id, o) => row(Object.assign({ POPID: id, EmployerBizId: '', SkillTags: 'Small Business', RoleType: 'Retail Clerk', LifeHistory: SEED_LINE }, o));
+  const rows = [
+    base('U-LAST', { Status: 'Unemployed', Income: 20000, LastPay: 50000, UnemployedSinceCycle: 190 }),   // on the benefit since C190
+    base('U-TODAY', { Status: 'Unemployed', Income: 8000, LastPay: 20000, UnemployedSinceCycle: 201 }),   // laid off this Cycle
+    base('A-BLANK', { Status: 'Active', Income: 30000 }),                                                // Active, blank key: not the pool
+  ];
+  writes.length = 0; errors.length = 0;
+  const ctx = makeCtx(rows, 201, mulberry32(390));
+  ctx.ss = { getSheetByName: tab => tab === 'Business_Ledger' ? { getDataRange: () => ({ getValues: () => SBL.map(r => r.slice()) }) } : null };
+  w.runCareerEngine_(ctx);
+  const g = (id, c) => ctx.ledger.rows.find(r => r[I('POPID')] === id)[I(c)];
+  const inc = Number(g('U-LAST', 'Income'));
+  assert('7.1 the Unemployed citizen is hired, Status Active, both columns cleared',
+    g('U-LAST', 'EmployerBizId') === 'BIZ-SPORT' && g('U-LAST', 'Status') === 'Active' && g('U-LAST', 'UnemployedSinceCycle') === '' && g('U-LAST', 'LastPay') === '',
+    [g('U-LAST', 'EmployerBizId'), g('U-LAST', 'Status'), g('U-LAST', 'UnemployedSinceCycle'), g('U-LAST', 'LastPay')].join('/'));
+  assert('7.2 the wage is LastPay × the same-field 1.05–1.10, never the 20,000 benefit', inc >= 52500 && inc <= 55000, inc);
+  assert('7.3 a citizen laid off this Cycle sits it out (unemployment is a lived state)', g('U-TODAY', 'EmployerBizId') === '' && g('U-TODAY', 'Status') === 'Unemployed');
+  assert('7.4 an Active citizen with a blank key is not in the pool', g('A-BLANK', 'EmployerBizId') === '' && g('A-BLANK', 'Status') === 'Active');
+})();
+
 console.log('\n' + passed + ' passed, ' + failed + ' failed');
 process.exit(failed ? 1 : 0);

@@ -266,6 +266,7 @@ function runUnemployedCatchUp_(ctx, cycle, logRows) {
   var dials = unemployedCatchUpDials_(ctx);
   if (!dials.cycle || Number(cycle) !== dials.cycle) return null;
   var benefit = unemploymentDials_(ctx);
+  pensionShareFor_(ctx, 'ENGINE'); // the 65+ retire through applyRetirementLife_: its dial is read before any row moves
   var header = ctx.ledger.headers, rows = ctx.ledger.rows;
   var h = function (n) { return header.indexOf(n); };
   var ux = unemploymentCols_(header);
@@ -285,6 +286,11 @@ function runUnemployedCatchUp_(ctx, cycle, logRows) {
     if (String(row[ux.employer] == null ? '' : row[ux.employer]).trim() !== '') continue;
     var role = String(row[ux.role] == null ? '' : row[ux.role]).trim();
     if (!role || noJob.test(role)) continue;
+    // the sports layer and the stars are not this ruling's (advisor 2026-12-10): Tier 1-2, SPORTS_OVERRIDE, a Former / Ex- title
+    var tierC = ix.tier >= 0 ? Number(row[ix.tier]) : 4;
+    if (tierC === 1 || tierC === 2) continue;
+    if (ix.econ >= 0 && String(row[ix.econ] == null ? '' : row[ix.econ]).trim() === 'SPORTS_OVERRIDE') continue;
+    if (/^(former|ex-)/i.test(role)) continue;
     var by = ix.birth >= 0 ? (Number(row[ix.birth]) || 0) : 0;
     if (!(by > 0)) continue;              // no age on the row: not placed by this pass
     var age = simYear - by;

@@ -22,7 +22,8 @@ vm.createContext(sb);
 for (const f of ['phase01-config/advanceSimulationCalendar.js', 'utilities/citizenDerivation.js', 'utilities/unemployment.js',
   'utilities/workLines.js', 'phase05-citizens/educationCareerEngine.js', 'phase05-citizens/runCareerEngine.js',
   'phase05-citizens/generationalWealthEngine.js', 'phase04-events/generationalEventsEngine.js', 'utilities/archiveCitizenExits.js',
-  'phase05-citizens/citizenContextBuilder.js', 'utilities/citizenDialMap.js']) {
+  'phase05-citizens/citizenContextBuilder.js', 'utilities/citizenDialMap.js', 'phase05-citizens/householdFormationEngine.js',
+  'phase05-citizens/processAdvancementIntake.js', 'phase05-citizens/checkForPromotions.js']) {
   vm.runInContext(R(f), sb, { filename: f });
 }
 const U = sb;
@@ -181,6 +182,53 @@ console.log('\n8. a layoff (agy §1.2: off the pay before any cut; the roll stil
   const before = JSON.stringify(ctxNo.ledger.rows[0]);
   try { U.careerApplyLayoff_(ctxNo, ctxNo.summary, ctxNo.ledger.rows[0], c, 121, roll, 't', [], 'BIZ-1'); } catch (e) { threwL = e.message; }
   check('8.5 a missing dial throws before the row moves (ADR-0015)', /unemploymentBenefitShare/.test(threwL) && JSON.stringify(ctxNo.ledger.rows[0]) === before, threwL);
+}
+
+console.log('\n9. a $0 household with an out-of-work member is weighed (U13)');
+{
+  const oow = U.outOfWorkPopIds_(HEADER, [row({ POPID: 'POP-40', Status: 'Unemployed', UnemployedSinceCycle: 90 }), row({ POPID: 'POP-41', Status: 'Active' })]);
+  check('9.1 the out-of-work set holds the Unemployed member only', oow['POP-40'] === true && !oow['POP-41']);
+  const hhOut = { householdIncome: 0, monthlyRent: 2000, householdSavings: 0, members: ['POP-40'], headOfHousehold: 'POP-40' };
+  const hhUnknown = { householdIncome: 0, monthlyRent: 2000, householdSavings: 0, members: ['POP-41'], headOfHousehold: 'POP-41' };
+  const st = U.detectHouseholdStress_(null, [hhOut, hhUnknown], oow);
+  check('9.2 rent stress: the out-of-work $0 household is in crisis; a $0 household with no such member is still skipped as unknown',
+    st.length === 1 && st[0].household === hhOut && st[0].severity === 'crisis', st.map(x => x.severity));
+  const FH = ['HouseholdId', 'HeadOfHousehold', 'Neighborhood', 'MonthlyRent', 'HouseholdIncome', 'Status', 'HouseholdSavings', 'LastGrantCycle', 'Members', 'LastGrantInitiativeID', 'LastGrantAmount'];
+  const frows = [['HH-1', 'POP-40', 'Fruitvale', 2000, 0, 'active', 0, '', '["POP-40"]', '', ''], ['HH-2', 'POP-41', 'Fruitvale', 2000, 0, 'active', 0, '', '["POP-41"]', '', '']];
+  const prog = { hoods: ['Fruitvale'], tranche: 100000, grantCapMonths: 3, grantHeadroomMonths: 1, cooldownCycles: 4, initiativeId: 'INIT-T' };
+  const hoodOf = h => h;
+  const plan = U.planFundDisbursement_(FH, frows, prog, 121, hoodOf, null, (m, h) => U.householdOutOfWork_(m, h, oow));
+  check('9.3 fund relief: the out-of-work $0 household gets a grant; the unknown one is skipped as invalid',
+    plan.grants.length === 1 && plan.grants[0].householdId === 'HH-1' && plan.skipped.invalid === 1, { grants: plan.grants.map(g => g.householdId), skipped: plan.skipped });
+  const planOld = U.planFundDisbursement_(FH, frows, prog, 121, hoodOf, null);
+  check('9.4 with no out-of-work lookup both are skipped, as before', planOld.grants.length === 0 && planOld.skipped.invalid === 2);
+}
+
+console.log('\n10. arriving with no seat: the promotion door (U15, U16)');
+{
+  const BLX = [['BIZ_ID', 'Name', 'Sector', 'Neighborhood', 'Employee_Count'], ['BIZ-DINER', 'Test Diner', 'Restaurant', 'Temescal', 5]];
+  const mk = (rows, cycle) => { const c = wctx(rows, cycle); c.summary.careerSignals = { businessDeltas: {} };
+    c.ss = { getSheetByName: n => n === 'Business_Ledger' ? { getDataRange: () => ({ getValues: () => BLX.map(r => r.slice()) }) } : null }; return c; };
+  const idxL = n => HEADER.indexOf(n);
+  const staff = [0, 1, 2, 3].map(i => row({ POPID: 'S' + i, Status: 'Active', EmployerBizId: 'BIZ-DINER' }));
+  const st1 = { pool: undefined, tracked: {}, dials: { share: 0.4, cycles: 26 } };
+  const roomRow = row({ POPID: 'P1', Status: 'Active', RoleType: 'Line Cook', Income: 50000, LifeHistory: 'Arrived.' });
+  const ctxP = mk(staff.concat([roomRow]), 121);
+  const p1 = U.placePromotedAdult390_(ctxP, roomRow, idxL, 'Line Cook', 'Temescal', 's1', 121, st1, 30);
+  check('10.1 a seat in the field: hired at the diner, a headcount signal, the field tag, Status Active', p1.bizId === 'BIZ-DINER' && roomRow[H('EmployerBizId')] === 'BIZ-DINER' &&
+    roomRow[H('Status')] === 'Active' && ctxP.summary.careerSignals.businessDeltas['BIZ-DINER'].gained === 1 && roomRow[H('SkillTags')] === 'Food & Culture', roomRow);
+  const fullRow = row({ POPID: 'P2', Status: 'Active', RoleType: 'Line Cook', Income: 50000, LifeHistory: 'Arrived.' });
+  U.placePromotedAdult390_(ctxP, fullRow, idxL, 'Line Cook', 'Temescal', 's2', 121, st1, 30);
+  check('10.2 the diner now full (4 staff + 1 just hired = 5): the next cook arrives Unemployed on 40% of the priced pay',
+    fullRow[H('Status')] === 'Unemployed' && fullRow[H('Income')] === 20000 && fullRow[H('LastPay')] === 50000 && fullRow[H('EmployerBizId')] === '', fullRow);
+  const oldRow = row({ POPID: 'P3', Status: 'Active', RoleType: 'Line Cook', Income: 50000, Tier: 4, ClockMode: 'ENGINE', LifeHistory: 'Arrived.' });
+  U.placePromotedAdult390_(ctxP, oldRow, idxL, 'Line Cook', 'Temescal', 's3', 121, st1, 67);
+  check('10.3 U16: 65 and over with no seat arrive Retired — pension 40% of the priced pay, "Retired Line Cook", stage retired, one quiet [Retired] line after the arrival line',
+    oldRow[H('Status')] === 'Retired' && oldRow[H('Income')] === 20000 && oldRow[H('RoleType')] === 'Retired Line Cook' && oldRow[H('CareerStage')] === 'retired' &&
+    /^Arrived\.\n.*\[Retired\] Retired from Line Cook\.$/.test(oldRow[H('LifeHistory')]) && oldRow[H('UnemployedSinceCycle')] === '', oldRow);
+  const selfRow = row({ POPID: 'P4', Status: 'Active', RoleType: 'Independent Consultant', Income: 40000 });
+  const p4 = U.placePromotedAdult390_(ctxP, selfRow, idxL, 'Independent Consultant', 'Temescal', 's4', 121, st1, 30);
+  check('10.4 a self-employed title keeps the marker and its pay; not Unemployed', p4.sentinel === 'SELF_EMPLOYED' && selfRow[H('EmployerBizId')] === 'SELF_EMPLOYED' && selfRow[H('Status')] === 'Active', p4);
 }
 
 console.log('\nunemployment.test.js: ' + pass + ' passed, ' + fail + ' failed');

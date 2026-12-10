@@ -1,3 +1,40 @@
+---
+title: grok review — sports ledgers, from the sheet to the paper
+created: 2026-12-09
+updated: 2026-12-10
+type: research
+verdict: adopt
+tags: [engine, sports, newsroom, research]
+sources:
+  - grok lane, commit 0c5febbe4 (read-only review of the live tree; moved here from docs/for-claude-review/ 2026-12-10)
+pointers:
+  - "[[../engine/ROLLOUT_PLAN]] — engine.394"
+  - "[[index]] — registered"
+Ignited plans: engine.394 — [[../plans/2026-12-10-the-sports-week-reads-true]]
+---
+
+## Builder rulings (2026-12-10, verbatim, on research-build's three questions)
+
+1. What the city knows about sports (the one line every wake carries) — **"Both clubs"**.
+2. Which store is the record for a player's number (feed notes, As_Roster / Oaks_Roster, the cards / TrueSource mirror) — **"This needs to be cleaned up so new true source cards and ledgers all agree ,"**
+3. A job for the fixes — **"Yes, question fix first"** (the question leak proven and live before the C120 fire, Sun 2026-12-13, if the sandbox allows).
+
+Not put to the builder (research-build's reading, each on an existing ruling): finding 1 enforces engine.338 ("a question is private until he answers", 2026-11-08); finding 4 trues the form text to engine.194's game-week price (October) — no column is wired back; finding 7 is a comment.
+
+## Checked at the line (research-build, 2026-12-10)
+
+| # | grok claim | Verdict | Evidence |
+|---|---|---|---|
+| 1 | A question row reaches the night | **held, worse than stated** | `sportsStreaming.js:41-68` joins every entry's StoryAngle (else TeamsUsed — EventType — Notes); question rows stay on `S.sportsFeedEntries` (`applySportsSeason.js:266-271`). grok's input had a blank angle; live, all 8 question rows (C116–C119) carry a filled StoryAngle, so the angle itself leaks. Live: Riley_Digest C118 Sports cell holds "Why would the A's want Leo Valdez when they have Jose Colon?" and `output/carry_forward_c118.json` carries it (the C119 citizen pool `generateCitizensEvents.js:2434` could draw it; 0 LifeHistory_Log lines did). Not in any world summary, slice or edition. Second prev-evening reader grok missed: `generateGenericCitizenMicroEvent.js:310` (a fixed sentence, no row text). |
+| 1b | (new) a question row can set a club's game-night tone | held | live C116 Oaks question row has EventType `game-result`; the game-night pickers take the first `game` row of a club that played (`generateCitizensEvents.js:2909`, `runHouseholdEngine.js:532`) and read its Streak / PlayerMood (`applyGameNightMoments.js:109-112`). WeekRecord blank on all 8, so no week folded from one. |
+| 2 | The night splits a bracketed name | held | `buildEveningMedia.js:304` `split(',')` vs `lib/wakePerception.js:193` bracket-aware split. Live TV slate C116–C119: no question-row name drawn by chance; titles carry position tags ("Dillon Brooks (SF) — Player Profile"). |
+| 3 | The city line is A's only | held | `lib/wakePerception.js:327-337` filter `/a's/i`; its comment ("Oaks rows carry no record") is false at C119 (Oaks 15-4, W4). |
+| 4 | The form's column notes describe a retired price | held | `setupSportsFeedValidation.js:275-293` (HomeNeighborhood transit / crowd, FanSentiment ±, MediaProfile ×0.8/×1.5, EconomicFootprint) vs `feedTeamShare_` `applySportsSeason.js:1173-1179`; `updateTransitMetrics.js:21-23` header contradicts `:24-26` and `:413`. Nuance: `parseEconomicFootprint_`, `parseCommunityInvestment_`, `parseFranchiseStability_` have no caller at all, not even the test; the other three only in `sportsFeedParser.test.js`. `docs/index.md:113` says twenty columns. `world-view/build.js:699` still reads HomeNeighborhood; live hood cells include KONO and San Antonio (not map hoods). |
+| 5 | The live sports record drops the moment word | held | `sportsRecord.js:20-27` `rowText` (no EventTrigger / PlayerMood); `buildOaksBeatSlice.js:53` prints the trigger from the Cycle dump; world summary sports section prints StoryAngle, no WeekRecord / EventTrigger. |
+| 6 | Three stat stores, unsynced | held, plus one | `cron-desk-writer.js:961-977` card then mirror; `buildMarburySlice.js:5-9` mirror; `gridiron.js:153-157` Oaks_Roster. Plus: the Anthony / Marbury / Ariana bags say "use As_Roster line stats only" (`cron-desk-writer.js:87-88, :165, :171`) while `SHEET_READ_ALLOWLIST` (`:937-939`) has no As_Roster. |
+| 7 | World-summary comment describes a removed bug | held | `buildWorldSummary.js:149-157` vs `applySportsSeason.js:76-104` (feed week → deepest phase) and `:145` (empty → off-season); file header `:12` says "unknown". |
+| — | "What is aligned" | held on the points opened | question off the hook table (`feedMoments_` `:1089`); casino reads only TeamsUsed + Team Record off an entry (`casinoLedgerEngine.js:1205-1215`); transit reads the week, not HomeNeighborhood (`updateTransitMetrics.js:413`). |
+
 # grok review — sports ledgers, from the sheet to the paper (2026-12-09)
 
 Read-only. Live tree only (`phase*`, `utilities`, `scripts`, `lib`, `dashboard`). Legacy snapshots were not treated as running code. No sheet read, no cycle, no wiring card. The Cycle 119 examples are the local beat dump `output/beats/Oakland_Sports_Feed.jsonl` (`output/beats/meta.json` says cycle 119, 313 feed rows). Private `question` rows are already stripped from that dump, so it cannot show whether one is sitting on the sheet.

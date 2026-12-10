@@ -583,6 +583,32 @@ try {
     return /^Test New Chef .*gained 1 mention this cycle \(1 total\)/.test(x.facts[0].text) && !x.facts.some(f => /Test Rising Musician/.test(f.text)) &&
       !q.facts.some(f => /gained/.test(f.text));
   })());
+  // engine.391 (builder 2026-12-10): the CITIZEN_SCANDAL lead rides on Celeste's record; the citizen joins her people by a unique name
+  ok('celeste: this Cycle\'s scandal lead is a fact and its citizen a person; a stale or other hook is not', (() => {
+    const hk = path.join(output, 'beats', 'Story_Hook_Deck.jsonl');
+    const had = fs.existsSync(hk) ? fs.readFileSync(hk, 'utf8') : null;
+    const line = 'Test Seasonal Resident — let a question go by rather than learn how much was known (on the record this week: said they had called when the thought alone had been enough)';
+    writeJsonl(hk, [
+      { Cycle: String(CYCLE), HookType: 'CITIZEN_SCANDAL', Neighborhood: 'Laurel', HookText: line },
+      { Cycle: String(CYCLE - 1), HookType: 'CITIZEN_SCANDAL', Neighborhood: 'Laurel', HookText: 'Test Queue Patient — STALE (on the record this week: x)' },
+      { Cycle: String(CYCLE), HookType: 'CITIZEN_SCANDAL', Neighborhood: 'Nowhere', HookText: 'Nobody On The Ledger — kept their coat on (on the record this week: y)' },
+      { Cycle: String(CYCLE), HookType: 'CITIZEN_TRANSGRESSION', Neighborhood: 'Laurel', HookText: 'an offense line' }
+    ]);
+    const x = trends.buildTrendsSlice(CYCLE, { root });
+    if (had === null) fs.rmSync(hk); else fs.writeFileSync(hk, had);
+    const sc = x.facts.filter(f => /CITIZEN_SCANDAL/.test(f.src));
+    const p = x.citizens.find(c => c.popid === 'POP-90004');
+    return sc.length === 2 && sc.some(f => f.text === line) && !x.facts.some(f => /STALE|an offense line/.test(f.text)) &&
+      !!p && /the talk of the week, C\d+: let a question go by/.test(p.profile) && !x.citizens.some(c => c.popid === 'POP-90007');
+  })());
+  ok('celeste: no hook deck on disk — no scandal fact, no throw', (() => {
+    const hk = path.join(output, 'beats', 'Story_Hook_Deck.jsonl');
+    const had = fs.existsSync(hk) ? fs.readFileSync(hk, 'utf8') : null;
+    if (had !== null) fs.rmSync(hk);
+    const x = trends.buildTrendsSlice(CYCLE, { root });
+    if (had !== null) fs.writeFileSync(hk, had);
+    return !x.facts.some(f => /CITIZEN_SCANDAL/.test(f.src));
+  })());
   ok('celeste: a stale or same-cycle prev/ is not last week (codex 2026-10-16) — no measured gain, never "quiet"', (() => {
     const pd = path.join(output, 'beats', 'prev');
     const run = (vs, rows) => {

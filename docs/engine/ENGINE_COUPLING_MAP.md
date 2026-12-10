@@ -582,9 +582,9 @@ GenericMicroEvents → GameModeMicroEvents → (ensure ledgers/bonds) → LoadBo
 
 ### `updateCityTier.js` (cityTierFor_, pure) — engine.391
 - **Gate:** none; a pure function `cityTierFor_(fameScore, mediaCount, spread, trend)` → Local / Regional / National / Global / Iconic. Not a phase; the file name is historical (it never ran in Phase 3).
-- **Caller:** `culturalFameDerived_` (`culturalLedger.js`) after `Phase7-FameFlush`, once per Cultural_Ledger row sighted this Cycle, from the final score; `recordMediaLedger_` copies the result.
+- **Caller:** `culturalFameDerived_` (`culturalLedger.js`) after `Phase7-FameFlush`, once per Cultural_Ledger row sighted this Cycle or whose FameScore moved (engine.392), from the final score; `recordMediaLedger_` copies the result.
 - **Cross-sheet:** none — the tier lands as a Cultural_Ledger cell intent (Phase 10). Fame bands 20/40/80 (ceiling 100; the dead 120/200 bands removed engine.391).
-- **Full-read catches:** a row whose fame moves without a sighting (fade, scandal) keeps last Cycle's tier (G-EC58).
+- **Full-read catches:** a row neither sighted nor moved keeps its last tier (engine.392 N1).
 
 ### `finalizeWorldPopulation.js` (finalizeWorldPopulation_, Phase 3) — FULL-READ
 - **Gate:** Final step of Phase 3 demographic calculations.
@@ -776,15 +776,15 @@ GenericMicroEvents → GameModeMicroEvents → (ensure ledgers/bonds) → LoadBo
 
 ### `updateMediaSpread.js` (mediaSpreadAfter_, pure) — engine.391
 - **Gate:** none; `mediaSpreadAfter_(currentSpread, source)` → current + 1 for a named source, unchanged for `SystemEngine` or blank.
-- **Caller:** `culturalFameDerived_` (`culturalLedger.js`), after the flush, per sighted row.
+- **Caller:** `culturalFameDerived_` (`culturalLedger.js`), after the flush, per sighted row (a moved unsighted row passes no source, so its spread holds — engine.392).
 - **Cross-sheet:** none (was a direct `setValue` carve-out until engine.391; off SHEETS_MANIFEST §9).
 - **Full-read catches:** a named-source sighting after an engine sighting the same Cycle keeps `SystemEngine` (engine.391 N4; no such caller today).
 
 ### `updateTrendTrajectory.js` (trendTrajectoryFor_, pure) — engine.391
 - **Gate:** none; `trendTrajectoryFor_(prevScore, fameScore, mediaCount, spread)` → viral / surging / rising / established / stable / cooling / falling / fading, from the Cycle's fame delta, spread and MediaCount.
-- **Caller:** `culturalFameDerived_` (`culturalLedger.js`), after the flush, per sighted row; prevScore is the accumulator's pre-Cycle score, not a sheet re-read.
+- **Caller:** `culturalFameDerived_` (`culturalLedger.js`), after the flush, per sighted or moved row (engine.392); an unsighted row reads its pre-Cycle MediaCount; prevScore is the accumulator's pre-Cycle score, not a sheet re-read.
 - **Cross-sheet:** none (was a direct carve-out until engine.391).
-- **Full-read catches:** unsighted rows keep last Cycle's trend (G-EC58).
+- **Full-read catches:** a row neither sighted nor moved keeps its last trend (engine.392 N1); `ascending` is a word no longer produced (N4).
 
 ### `mediaRoomIntake.js` (mediaRoomIntake_, Phase 7) — FULL-READ
 - **Gate:** `ctx`, `ctx.ss`, `ctx.summary`, Raw text.

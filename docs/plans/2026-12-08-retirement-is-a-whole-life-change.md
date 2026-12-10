@@ -275,6 +275,8 @@ For his eye, not a question: the moment a retiree has a pension, their household
 
 ## Changelog
 
+- 2026-12-10 (engine-sheet, S828) — re-bench on stage 113 PASS: @329 = stage 113 + 3 files at `d7b465f73`; C121 counts = prediction, 200/200 cells, ruled pensions held, 0 new Engine_Errors. PROD candidate; ships after the C120 read, before C121. `output/engine-sheet/2026-12-10-e369-task3-s113/RESULTS.md`.
+
 - 2026-12-10 (engine-sheet, S828) — engine.391 merged to main (`ca539ce6c`), PROD next as stage 113; it also edits `engine94SheetContract.js`. Task 3's PROD candidate is stage 113 + the 3 files: merge main into `e369-task3`, re-bench on the stage-113 manifest before the C121 fire.
 
 - 2026-12-09 (engine-sheet, S828) — Task 3 re-benched on stage 112: SANDBOX 1004 @325 = stage 112 + 3 files at `968f16029`; C120 no run, C121 one run (checkpointed and resumed, engine.95), C122 no run; counts = prediction, 200/200 cells, POP-00308 74,360 / 00594 80,800 / 00310 46,120 held; no pension overwritten by the stage-109 owner draw; engine.380 rule: 0 hits on blanked rows (one minor's volunteer shift, one TV title — not pass rows). Engine_Errors +2, both engine.95 checkpoint markers. Bench data synced back to live C119; code left at the candidate. PROD after the C120 read.

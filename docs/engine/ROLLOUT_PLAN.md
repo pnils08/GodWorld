@@ -20,8 +20,6 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | engine.328 | Ledger OriginGame column: remove it, free the column (builder 10-31). Own session first: blast radius (22 files, 11 engine refs), naming, then his go | needs-info | research-build | `docs/SIMULATION_LEDGER.md` |
 | pipeline.73 | Tamsin + Ines unattended writes: read done (Ines 10-31 Sonnet 2/4, not printed). Left: plan tasks 2–3, his: citizens' slices, minted journalists | needs-info | research-build | docs/plans/2026-10-11-media-extension.md |
 | engine.286 | Life-event dice LIVE (forced sale, own-record wake, scoreboard). His call open since 10-28: which game does the citizen's wake become a turn in (N31)? | needs-info | research-build | [[../plans/2026-10-08-engine-286-game-of-life-events]] |
-| pipeline.118 | City feed (builder 11-26): seeds lead 14 seat records (11-27). Open, his: the note a sports row carries — no engine row has one | needs-info | research-build | [[../plans/2026-11-26-city-feed]] |
-| engine.350 | Lines move a dial by what they say: Task 15 LIVE (stage 63). Task 16 (faith like school) unbuilt, held by the builder | needs-info | research-build | [[../plans/2026-11-16-every-saved-word-reaches-the-dials]] |
 
 ## 2. Waiting on a fire — dated or organic (live-observing, blocked)
 
@@ -105,8 +103,12 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 
 | # | Item | State | Terminal | Pointer |
 |---|------|-------|----------|---------|
+| engine.350 | Faith like school (builder 12-10): a generic congregation per hood with a member count; opens and closes like a business. Task 16 plan at pickup | ready | research-build | [[../plans/2026-11-16-every-saved-word-reaches-the-dials]] |
+| pipeline.132 | Crime readers know the data set (builder 12-10): most arrests are residents Civis does not follow, not a tracking error. Plan at pickup | ready | research-build | [[../research/2026-12-09-grok-crime-system]] |
+| engine.396 | Schools, public and private (builder 12-10): each child its own school score; costs scaled by hood. Plan at pickup; prices on World_Config | ready | research-build | [[../research/2026-12-10-grok-school-system]] |
+| engine.397 | Relationship bonds (builder 12-10): engine-sheet reads agy's review against the code and builds | ready | engine-sheet | `docs/for-claude-review/2026-12-10-agy-relationship-bonds-system-review.md` |
 
-| infrastructure.19 | Oakland week flight: C119 page published with First Friday on it. Next: work list I7 | ready | engine-sheet | [[../../world-view/README]] · `output/production_log_run_cycle_c119_gaps.md` §C119 reads |
+| infrastructure.19 | Oakland week flight: C119 page published. Next: big life events lead a citizen's card (builder 12-10), then work list I7 | ready | engine-sheet | [[../research/2026-12-10-grok-world-view]] · [[../../world-view/README]] · `output/production_log_run_cycle_c119_gaps.md` §C119 reads |
 | engine.378 | Leadership succession (builder 12-05): a faith house whose leader retires or dies gets a new one; nothing in the engine does it. Plan at pickup | ready | research-build | [[../plans/2026-12-06-leadership-succession]] |
 | engine.374 | Weather by neighborhood (builder 12-05): each zone its own sky and range; the climate ranges are his numbers. Plan at pickup | ready | research-build | `docs/for-claude-review/2026-12-04-grok-weather-desk-climate.md` |
 | engine.375 | A business's week is kept (builder 12-05): why it grew or shrank and its spot card, computed in applyBusinessDynamics and dropped. Plan at pickup | ready | research-build | `output/research-build/2026-12-05-grok-scene/fix-map.md` §4 |

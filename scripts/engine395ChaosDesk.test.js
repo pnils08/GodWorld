@@ -132,5 +132,57 @@ console.log('7. again');
   check('another hood, or two weeks later, is not', !eng.chaosHitAgain_(S, 120, 'Temescal', 'transformer_blowout') && !eng.chaosHitAgain_(S, 121, 'Fruitvale', 'transformer_blowout'));
 }
 
+console.log('8. end to end: a real hit, the ship, the store, the loader (agy diff F5)');
+{
+  const mulberry = a => () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  const ripples = [], errs = [], rows = [];
+  global.recordRipple_ = (ctx, r) => ripples.push(r);
+  global.logEngineError_ = (ctx, where, e) => errs.push(where + ': ' + e.message);
+  global.writeChaosCarsRow_ = (ctx, p) => rows.push(p);
+  global.validateOutcome = cfg.validateOutcome;
+  const mk = () => ({ summary: { cycleId: 120, chaosCarsEvents: [], tier1ChaosEvents: [], worldEvents: [],
+    previousCycleState: { chaosLastHits: { c: 119, hits: ['Fruitvale|major_blaze_contained'] } } } });
+  // a fire on a hood: roll seeds until the blaze (the scene outcome) comes up
+  let got = null;
+  for (let seed = 1; seed < 400 && !got; seed++) {
+    ripples.length = 0; const rr = mulberry(seed);
+    const ctx = mk();
+    eng.runChaosEvent_(ctx, rr, 120, veh('fire_engine'), 'neighborhood', { neighborhood: 'Fruitvale' }, [], 't');
+    if (ripples.length && ripples[0].effectType === 'major_blaze_contained') got = { r: ripples[0], ctx };
+  }
+  check('a blaze on a hood ripples to the neighborhood desk, a bad hit', got && got.r.chaosDesk === 'neighborhood' && got.r.moodNegative === true, got && JSON.stringify(got.r));
+  check('the same blaze a week after the last says again', got && /\(again — the same here a week ago\)$/.test(got.r.causeDetail), got && got.r.causeDetail);
+  check('and it is remembered for next week', got && JSON.stringify(got.ctx.summary.chaosHitsThisCycle) === '["Fruitvale|major_blaze_contained"]');
+  let party = null;
+  for (let seed = 1; seed < 400 && !party; seed++) {
+    ripples.length = 0; const rr = mulberry(seed);
+    eng.runChaosEvent_(mk(), rr, 120, veh('ice_cream_truck'), 'neighborhood', { neighborhood: 'Temescal' }, [], 't');
+    if (ripples.length) party = ripples[0];
+  }
+  check('the block party ripples as culture texture (0.02), a good hit', party && party.effectType === 'block_party_catalyst' && party.chaosDesk === 'culture' && party.magnitude === 0.02 && party.moodNegative === false, party && JSON.stringify(party));
+  ripples.length = 0;
+  const sctx = mk(); let y = 7; const sr2 = () => { y = (y * 16807) % 2147483647; return y / 2147483647; };
+  eng.chaosShipWorldEvent_(sctx, 120, { eventId: 'ship-c120', outcome: 'berth_delay', weeks: 3, peakPp: -4, narrativeSeed: 'SHIP SCENE' }, veh('cargo_ship'), true, sr2);
+  eng.chaosShipWorldEvent_(sctx, 123, { eventId: 'ship-c120', outcome: 'berth_delay', weeks: 3, peakPp: -4, narrativeSeed: 'SHIP SCENE' }, veh('cargo_ship'), false, sr2);
+  check('the ship ripples at both ends, business desk; arrival bad, leaving not', ripples.length === 2 && ripples.every(r => r.chaosDesk === 'business') &&
+    ripples[0].moodNegative === true && ripples[1].moodNegative === false && ripples[0].causeDetail === 'SHIP SCENE' && /is over/.test(ripples[1].causeDetail), JSON.stringify(ripples.map(r => [r.causeDetail.slice(0, 30), r.moodNegative])));
+  errs.length = 0;
+  global.PropertiesService = { getScriptProperties: () => ({ getProperty: () => '{not json', setProperty: () => { throw new Error('quota'); } }) };
+  check('an unreadable block memory is an error row, then empty', JSON.stringify(eng.readChaosNeighborhoodStore_({})) === '{}' && errs.some(e => /unreadable/.test(e)), JSON.stringify(errs));
+  eng.writeChaosNeighborhoodStore_({ Fruitvale: { Sentiment: -0.1 } }, {});
+  check('a failed save is an error row', errs.some(e => /not saved/.test(e)), JSON.stringify(errs));
+  delete global.PropertiesService;
+  // the loader takes a source:chaos row
+  const lsb = { console, Logger: { log() {} }, Math, JSON, Object, Array, String, Number };
+  vm.createContext(lsb); vm.runInContext(fs.readFileSync(path.join(ROOT, 'phase02-world-state/loadEventContentLedger.js'), 'utf8'), lsb);
+  const H = ['Kind', 'PoolKey', 'Slot', 'Text', 'Weight', 'Conditions', 'Tags', 'Grain', 'Active'];
+  const lctx = { summary: {}, ss: { getSheetByName: n => n === 'Event_Content_Ledger' ? { getDataRange: () => ({ getValues: () => [H, ['line', 'chaos.cop_car.ticket', '', 'paid it', 1, '', 'source:chaos', '', 'yes']] }) } : null } };
+  lsb.loadEventContentLedger_(lctx);
+  check('the library loads a source:chaos row', (lctx.summary.contentLedger.lines['chaos.cop_car.ticket'] || []).length === 1 && lctx.summary.contentLedger.skipped === 0);
+  // the generator keeps the chaos pools out of the everyday draw
+  const gen = fs.readFileSync(path.join(ROOT, 'phase05-citizens/generateCitizensEvents.js'), 'utf8');
+  check('the generator skips chaos. and chaosScene. pools (the scandal skip list)', /clk\.indexOf\('chaos\.'\) === 0 \|\| clk\.indexOf\('chaosScene\.'\) === 0\) continue/.test(gen));
+}
+
 console.log('\n' + passed + ' passed, ' + failed + ' failed');
 process.exit(failed ? 1 : 0);

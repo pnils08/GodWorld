@@ -70,6 +70,8 @@ function chaosMoodNegative_(scope, outcome) {
 function chaosEclPick_(ctx, rng, family, vehicleName, outcomeName, fallback) {
   if (typeof eclUrnPick_ !== 'function') return fallback;
   var S = ctx.summary;
+  // agy diff F3: an empty or unloaded pool speaks the old line and draws nothing (the rng stream stays PROD's)
+  if (typeof eclPoolLines_ === 'function' && !eclPoolLines_(S, family + '.' + vehicleName + '.' + outcomeName).length) return fallback;
   S.chaosEclDraws = S.chaosEclDraws || {};
   return eclUrnPick_(rng, S, family + '.' + vehicleName, outcomeName, '', S.chaosEclDraws, [fallback],
     'hardcoded.' + family + '.' + vehicleName + '.' + outcomeName);
@@ -647,7 +649,9 @@ function writeCitizenEvent_(ctx, target, vehicle, outcome, cycle, text) {
   // (+ chaos:wary/chaos:trauma when this hit triggered a fresh break — legible provenance).
   // (PrimaryTag is the real DIAL_MAP tag; chaos_cars + vehicle are provenance.)
   var name = ((iFirst >= 0 ? row[iFirst] : '') + ' ' + (iLast >= 0 ? row[iLast] : '')).toString().trim();
-  var eventTag = dialTag + '|chaos_cars|' + vehicle.name + chaosReactionTag;
+  // engine.395 (agy diff F2): the outcome rides the tag — the life line's words now vary (Task 6), so a reader that
+  // asks what happened (the safety desk's lived residents) reads chaosOutcome:<outcome>, never the text
+  var eventTag = dialTag + '|chaos_cars|' + vehicle.name + '|chaosOutcome:' + outcome.outcome + chaosReactionTag;
   queueAppendIntent_(ctx, 'LifeHistory_Log',
     [inWorldStamp_(ctx), (iPop >= 0 ? row[iPop] : target.popId), name, eventTag, text,
       (iNb >= 0 ? (row[iNb] || '') : target.neighborhood), cycle],
@@ -816,7 +820,11 @@ function runChaosEvent_(ctx, rng, cycle, vehicle, scope, target, friction, label
   var scene = outcome.narrativeSeed ? chaosEclPick_(ctx, rng, 'chaosScene', vehicle.name, outcome.outcome, outcome.narrativeSeed) : '';
   var hitHood = target.neighborhood || '';
   var again = !!scene && chaosHitAgain_(ctx.summary, cycle, hitHood, outcome.outcome);
-  if (hitHood) { ctx.summary.chaosHitsThisCycle = ctx.summary.chaosHitsThisCycle || []; ctx.summary.chaosHitsThisCycle.push(hitHood + '|' + outcome.outcome); }
+  if (hitHood && scene) { // agy diff F4: only a hit that can be a lead is remembered, once
+    var hk = hitHood + '|' + outcome.outcome;
+    ctx.summary.chaosHitsThisCycle = ctx.summary.chaosHitsThisCycle || [];
+    if (ctx.summary.chaosHitsThisCycle.indexOf(hk) < 0) ctx.summary.chaosHitsThisCycle.push(hk);
+  }
 
   // Tier-1 cascade flag (T5.1): citizen-scope + Tier-1 + high-severity outcome.
   var consequenceFloorFired = false;
@@ -1191,13 +1199,13 @@ function runChaosShip_(ctx, rng, cycle, configs) {
   };
   if (typeof writeChaosCarsRow_ === 'function') writeChaosCarsRow_(ctx, payload);
   S.chaosCarsEvents.push(payload);
-  chaosShipWorldEvent_(ctx, cycle, ep, vehicle, true);
+  chaosShipWorldEvent_(ctx, cycle, ep, vehicle, true, rng);
   return ep;
 }
 
 // The ship is the BUSINESS desk's story at both ends: the week it arrives and the week it
 // lets go (engine.190 pattern — a closure is a BUSINESS world event).
-function chaosShipWorldEvent_(ctx, cycle, ep, vehicle, starting) {
+function chaosShipWorldEvent_(ctx, cycle, ep, vehicle, starting, rng) {
   var S = ctx.summary;
   S.worldEvents = S.worldEvents || [];
   var readable = ep.outcome.replace(/_/g, ' ');
@@ -1215,9 +1223,9 @@ function chaosShipWorldEvent_(ctx, cycle, ep, vehicle, starting) {
   // engine.395 Task 3b (builder 2026-12-10: "The ship in port"): a business lead at both ends of the episode —
   // the arrival in the line library's scene (else its authored line), the leaving in the world event's own words.
   if (typeof recordRipple_ === 'function') {
-    var shipLine = (starting && typeof ctx.rng === 'function')
-      ? chaosEclPick_(ctx, ctx.rng, 'chaosScene', vehicle.name, ep.outcome, ep.narrativeSeed || desc)
-      : desc;
+    var shipLine = !starting ? desc
+      : (typeof rng === 'function') ? chaosEclPick_(ctx, rng, 'chaosScene', vehicle.name, ep.outcome, ep.narrativeSeed || desc)
+      : (ep.narrativeSeed || desc); // agy diff F3: the caller's rng
     recordRipple_(ctx, {
       causeType: 'chaos-event', causeId: ep.eventId + (starting ? '' : '-end'), causeDetail: shipLine,
       effectType: ep.outcome, targetScope: 'port', targetIds: ['Port of Oakland'], neighborhood: 'Jack London',
@@ -1244,6 +1252,7 @@ function writeChaosFrictionLog_(ctx, cycle, friction) {
 
 if (typeof module !== 'undefined' && module.exports) {
   module.exports = {
+    chaosShipWorldEvent_: chaosShipWorldEvent_, readChaosNeighborhoodStore_: readChaosNeighborhoodStore_, writeChaosNeighborhoodStore_: writeChaosNeighborhoodStore_,
     chaosDesk_: chaosDesk_, chaosMoodNegative_: chaosMoodNegative_, chaosEclPick_: chaosEclPick_, chaosHitAgain_: chaosHitAgain_, // engine.395
     CHAOS_MIN_EVENTS: CHAOS_MIN_EVENTS,
     CHAOS_MAX_EVENTS: CHAOS_MAX_EVENTS,

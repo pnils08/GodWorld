@@ -62,7 +62,7 @@ const ctx = makeCtx();
 eng.writeCitizenEvent_(ctx, target, vehicle, outcomeLow, 100, 'got a ticket');
 assert('hit1 -> DialState written', ctx.ledger.rows[0][5].length > 0);
 assert('hit1 -> chaosExposure count 1', dialOf(ctx).chaosExposure.count === 1, ctx.ledger.rows[0][5]);
-assert('hit1 -> eventTag has no break tag', lastEventTag() === 'Setback|chaos_cars|tow_truck', lastEventTag());
+assert('hit1 -> eventTag has no break tag', lastEventTag() === 'Setback|chaos_cars|tow_truck|chaosOutcome:ticket' /* engine.395: the outcome rides the tag */, lastEventTag());
 assert('hit1 -> col-O carries the dial tag', /\[Setback\]/.test(ctx.ledger.rows[0][4]));
 
 // ── hit 2 (next cycle, SAME ctx row = persistence): escalates to wary ─────────

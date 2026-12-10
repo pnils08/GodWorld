@@ -153,6 +153,7 @@ pointers:
 |---|---|---|---|
 | grok fame system review | grok | [[../research/2026-12-09-grok-fame-system]] | read-only; adopted with rulings |
 | agy plan review | agy | `output/antigravity/2026-12-09-review-e391-plan.md` | SHIP-WITH-FIXES; F1–F5 verified at the line, folded |
+| agy built-diff review | agy | `output/antigravity/2026-12-09-review-e391-diff.md` | SHIP-WITH-FIXES; F1/F3/F4 verified and folded (`e391` fold commit), F2 held (N4); doctrine report on the cap (N5) |
 | grok scandal lines + ECL home | grok | `docs/for-claude-review/2026-12-09-grok-e391-scandal-lines.md` | drafts fail on scale/scene; ECL yes with generator skip + whitelist; 24 lines drafted (to the builder) |
 
 ### Agreed
@@ -169,6 +170,8 @@ pointers:
 | A8 | Media ledger reads trend/spread/tier before the executor lands them | agy F4 · rb (checked `godWorldEngine2.js:950,971`) | review §F4 |
 | A9 | Pending-create rows miss the scandal term | agy F5 · rb (checked `culturalLedger.js:289-295`) | review §F5 |
 | A11 | ECL pool per kind on `eclUrnPick_`, unbanded; generator skip `scandal.`; `source:scandal` whitelisted; one hardcoded fallback per kind; hook carries the sentence | grok · rb (checked `generateCitizensEvents.js:4427-4429`, `loadEventContentLedger.js:47-69`, `runCivicRoleEngine.js:241-243`) | grok §2, §4 |
+| A12 | One lookup order everywhere: the draw weight and the media log resolve a name as the registrar's sighting does (exact Name, then POPID target) | agy diff F1 · rb (checked `culturalLedger.js:547-561`) | diff review §F1 |
+| A13 | min > max stops the fire; the two-sighting test pins final score and count | agy diff F3/F4 · rb | diff review §F3, §F4 |
 | A10 | Neutral draws no extra rng; facts are stamped and written before Phase 7; the scandal tag folds the same Cycle in Phase 9; readers are unaffected; calibration at 0.004 ≈ 1/month (so 0.01 ≈ 2.5/month) | agy (clean checks) · rb (spot-checked pressureAbsCycle_ and the fold path) | review §1,4,5,6,9 |
 
 ### Needs proof
@@ -184,6 +187,9 @@ pointers:
 | N1 | Status map / sighting buckets fail soft while the score fails closed | held: no reported failure; a throw there would also stop recognition lines | grok §4 |
 | N2 | Sighting location weights (home 0.5, stadium 0.6/0.4) as World_Config | held: not ruled | grok §What to build |
 | N3 | A TV/movie title credits a citizen only when a row names them | held: no row names a cast today | grok §Television |
+| N4 | A named source sighting a row after the engine the same Cycle keeps the engine's 'SystemEngine' source on the derived pass (spread, FirstRefSource) | held: no caller registers a sighting with a named source today (`buildEveningFamous.js` is the only sighting caller) | agy diff §F2 |
+| N5 | `scandalMaxPerCycle` is a cap on a world output (SIM DOCTRINE #1). At 0.01 uncapped C118 2.70/month, C119 2.45/month; the cap clips the 2–3% weeks with 3+, and in ledger order (low POPIDs first) | to the builder | agy diff §9 |
+| N6 | 16–17-year-olds can carry a lapse or a Transgression (conduct engine age gate 16); fines skip under-18. 0 minors with a fact at C118–C119 | to the builder | rb 2026-12-09 snapshot count |
 
 ## Changelog
 
@@ -194,3 +200,4 @@ pointers:
 - 2026-12-09 (research-build) — grok scandal-lines read folded: ECL home (pools, generator skip, whitelist, fallback), hook carries the sentence. 24 rewritten lines and the double-lead question to the builder.
 - 2026-12-09 (research-build) — Builder: grok's 24 lines approved and to be loaded; both leads kept. Task 1 done; Task 2a (sheet load after PROD) added.
 - 2026-12-09 (research-build) — Built on `e391` (`3abfdd559`, `2c7571160`): facts on `S.scandalFacts` via `noteScandalFact_` at five writers (not `S.hardLightPops`); retirees eligible; fame lookup `nightFameIndex_`; bench neutral keys must be planted. Advisor-checked; agy diff review next.
+- 2026-12-09 (research-build) — agy diff review SHIP-WITH-FIXES: F1/F3/F4 folded on `e391`, F2 held (N4); the cap (N5) and minors (N6) to the builder. Full suite: no new failure from the change (5 worktree-only env failures, none load a changed file).

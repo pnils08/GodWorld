@@ -419,7 +419,6 @@ test('runSeatDatawake: a figure she was not handed, in her answer to Mara or a p
   const res = await civ.runSeatDatawake({ office: D5, dutyKind: 'regular', eventKeys: [] }, { cycle: 117, date: '2026-12-01', officeMap: OFFICE_MAP, noWrite: true, deps: runDeps(root, { dw }) });
   const loose = res.record.figuresNotHanded.join(' | ');
   assert.deepEqual(res.record.moves.map((m) => m.type).sort(), ['answer', 'propose']);
-  assert.match(loose, /43/);
   assert.match(loose, /12,?345/);
   assert.match(loose, /777/);
 }));

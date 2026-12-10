@@ -1,7 +1,7 @@
 # SESSION_CONTEXT — one PIN (world state outside the repo) + one NEXT line per Claude terminal: the job, its next step, any standing hold from Mike. Never what was done — that is git and the plan's changelog.
 
-**PIN:** S829 | Day 250 | Canon C119 | PROD @248 (stage 113; history: DEPLOY_HISTORY §PROD) | next live fire C120 Sun 2026-12-13
+**PIN:** S829 | Day 250 | Canon C119 | PROD @249 (stage 114; history: DEPLOY_HISTORY §PROD) | next live fire C120 Sun 2026-12-13
 
-**NEXT[research-build]:** pipeline.131 → Cut 6 reads Thu 12-10; then Cut 9, 7, 8. engine.387 → readers merge after Cut 6 reads; Task 9 after C120. engine.386 → readers Mon. engine.392 → build (plan done; one engine file), agy review, bench, PROD. Hold: engine.350; IA worker.
+**NEXT[research-build]:** pipeline.131 → Cut 6 reads Thu 12-10; then Cut 9, 7, 8. engine.387 → readers merge after Cut 6 reads; Task 9 after C120. engine.386 → readers Mon. Hold: engine.350; IA worker.
 
 **NEXT[engine-sheet]:** engine.390 → draft the U8 looking-for-work ECL lines for the builder. engine.388 / 389 (e388b, e389b on stage 112) → merge stage 113, bench after C121; show the hold release first. pipeline.110 / 127 wait on his word. Hold engine.116.

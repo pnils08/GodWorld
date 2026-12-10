@@ -396,10 +396,16 @@ Bench C122 (SANDBOX 1004 @301, engine.369 Cut 2, 2026-12-08): POP-00863, Status 
 
 - **What:** trend / spread / tier are computed only for rows sighted this Cycle (engine.391 D4, and the same set PROD touched before it). A row whose FameScore moves by the fade (−1) or, from engine.391 on, a scandal (−2) keeps the old TrendTrajectory and CityTier. Bench C120: 11 rows (neutral) / 13 (scandals forced), e.g. Marin Tao 16 → 13 still `viral` / `Iconic`; Benji Dillon 60 → 59 `rising`.
 - **Seen:** SANDBOX 1004 @326 / @327, `output/research-build/2026-12-10-e391-bench/RESULTS.md` §Acceptance 6, `accept6.js`.
-- **Ruled 2026-12-10:** "Yes, new job" — any week a name's fame moves, trend and tier are recomputed. A new ROLLOUT row (filed when the ROLLOUT commit gate clears; engine-sheet's open engine.390 row edit blocks it).
+- **Closed 2026-12-10:** engine.392 LIVE stage 114 @249 (`53467fae3`); first live read C120. **Ruled 2026-12-10:** "Yes, new job" — any week a name's fame moves, trend and tier are recomputed. A new ROLLOUT row (filed when the ROLLOUT commit gate clears; engine-sheet's open engine.390 row edit blocks it).
 
 ### G-EC59 [engine] A citizen in hospital or custody draws the ordinary week's lines — LOW (engine-sheet, engine.390 U8 agy review)
 
 - **What:** the Phase-5 generator skips only deceased / traded / pending (`phase05-citizens/generateCitizensEvents.js:3693`); `deriveLifeState_` gives a hospitalized or detained row its ordinary life state (working by occupation; engine.390: `unemployed` when the row carries `UnemployedSinceCycle`), and the content-ledger DSL has no status term, so such a citizen can draw "walked the whole shopping strip…" or a work shift line while in a hospital bed or a cell. Not new with engine.390: every life-state line reaches them today.
 - **Seen:** agy 2026-12-10 (`output/antigravity/2026-12-10-review-e390-u8-lines.md` F1.2), checked at the line. Live C119: Status other than Active / Retired / Unemployed on 1 row (`injured`).
 - **Not done:** no fix in engine.390 (the U8 lines ship as written; the gap is every pool's). A fix — a status term in the DSL, or the generator offering a care / custody pool instead — needs its own row on the builder's word.
+
+### G-EC60 [engine] The news climate's sports lines speak of coworkers and work with no work check — LOW (engine-sheet, engine.390 U8 sweep)
+
+- **What:** `mediaFeedbackEngine.js` sports pools (~558-580: "wore team colors to work for the big game", "discussed playoff scenarios with coworkers", "discussed the game with coworkers") reach a citizen through `getMediaInfluencedEvent_` → `generateCitizensEvents.js:4308-4314` with no `workLineFits_` / `worksAtAll_` check — an out-of-work citizen (engine.390 U3), a retiree or the self-employed (engine.380 R1) can draw them. "to work" is outside `utilities/workLines.js`'s two rules, so engine.380's check would not see the first.
+- **Seen:** the engine.390 U8 sweep of coded line pools (2026-12-10). Live LifeHistory_Log: 0 draws of the three in its window (the pools fill only on a sports-hype week) — dormant now, live on a playoff or championship week.
+- **Not done:** not in engine.390 (dormant; a gate at the push and a reword of the "to work" line are engine.380's class). Needs its own fix on the builder's word before the clubs' next playoff week.

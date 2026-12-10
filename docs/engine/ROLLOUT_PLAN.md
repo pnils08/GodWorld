@@ -77,6 +77,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | engine.380 | Work lines know the job: LIVE @247 stage 112 + live ECL rows (12-09). Read C120 Sun 2026-12-13: check.js rule on live = 0 violations, shift lines named, no GAME | live-observing | engine-sheet | [[../plans/2026-12-09-work-lines-know-the-job]] |
 | pipeline.111 | Organic: Clerk's and Culture director's first ask (or a test ask at the spend unlock). Reporters wake as themselves, 23 of 28 LIVE | live-observing | engine-sheet | [[../plans/2026-11-21-reporters-wake-as-themselves]] |
 | engine.391 | Who the night sees: LIVE @248 + 24 ECL lines; lead to Celeste. Read C120 Sun 2026-12-13 (smoke, first setback/pillar/pilot), then a four-Cycle scandal tally | live-observing | research-build | [[../plans/2026-12-09-who-the-night-sees]] |
+| engine.392 | Fame moves refresh trend and tier: LIVE @249. Read C120 Sun 2026-12-13 (unsighted moved rows = the rule, spread held) | live-observing | research-build | [[../plans/2026-12-10-fame-moves-refresh-trend-and-tier]] |
 | civic.51 | Organic: floor switch ON 12-07; city hall crons stay off (builder on restoring them: "Who cares"), so nothing votes until they run | live-observing | engine-sheet | [[../plans/2026-11-27-initiatives-propose-vote-pass-fail]] |
 | civic.52 | City hall runs before the fire (builder 12-07): built, agy folded, flips at C120. Reads: Sun 12-13 no c120 after fire; 12-20 c120 before C121; then the count | live-observing | engine-sheet | [[../plans/2026-12-07-city-hall-before-the-fire]] |
 | pipeline.129 | UNDOCKED two-a-night fixes (builder 12-05): Task 7 merged 12-08; Wed 12-09 read done. Read nightly through Sat 2026-12-12 | live-observing | engine-sheet | [[../plans/2026-12-05-undocked-two-a-night-fixes]] |
@@ -102,7 +103,6 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 
 | # | Item | State | Terminal | Pointer |
 |---|------|-------|----------|---------|
-| engine.392 | Fame moves refresh trend and tier: any week a name's fame moves, its trend and tier recompute (G-EC58). Plan done; build next | ready | research-build | [[../plans/2026-12-10-fame-moves-refresh-trend-and-tier]] |
 
 | infrastructure.19 | Oakland week flight: C119 page published with First Friday on it. Next: work list I7 | ready | engine-sheet | [[../../world-view/README]] · `output/production_log_run_cycle_c119_gaps.md` §C119 reads |
 | engine.378 | Leadership succession (builder 12-05): a faith house whose leader retires or dies gets a new one; nothing in the engine does it. Plan at pickup | ready | research-build | [[../plans/2026-12-06-leadership-succession]] |

@@ -130,8 +130,8 @@ Arm (c), which carries the scandal: Marin Tao 16 → 13 reads `cooling` / `Natio
 | 3 | **Truth docs, same commit:** `docs/engine/SHEETS_MANIFEST.md` :53 (D4 sentence) and :203 (§9: "a sighted or moved row"); `docs/engine/ENGINE_COUPLING_MAP.md` :585, :779, :785, and :787 (drop the G-EC58 catch). No function is added, so run `/stub-engine` only as a check | rb | done 2026-12-10 in `9f8f9df1d` (stub maps unchanged) |
 | 4 | **One agy review** (builder 2026-12-10: agy is the adversarial reviewer) of plan + diff; every finding checked at the line and folded here; at most one re-review | rb / agy | done 2026-12-10 — SHIP-WITH-FIXES, folded (§Reviews reconciled) |
 | 5 | **Sandbox proof** on the shared SANDBOX 1004, with one unproven change in flight. engine-sheet's engine.390 re-bench (it "needs a merge with stage 113", `9c1c919f7`) is told first and sequenced. From one live sync, fire two arms at the next unfired Cycle C<N> with a resync between: (a) the code at the top of DEPLOY_HISTORY §PROD at that time, and (b) that code + Task 1. No plants: the change draws no rng, so the night, the scandals and every FameScore must match. Compare with `tabdiff.js` a-post vs b-post. A new `accept-g58.js`, modelled on `accept6.js`, transcribes the rules (not loaded). It takes the prediction set from arm (a)'s own pre/post: rows with LastSeenCycle ≠ N and FameScore post ≠ pre. Expected diff: only those rows' TrendTrajectory and CityTier, each equal to the transcribed rule from (pre score, post score, MediaCount, MediaSpread), plus Media_Ledger rows whose name resolves to one of them, plus the known noise (Story_Hook_Deck HookId, Riley_Digest inner timestamp, World_Config lastRun, time columns). MediaSpread, FirstRefSource, FameScore, MediaCount and LastSeenCycle are byte-equal. Every unsighted, unmoved row is byte-equal. The `derivedUnsighted` count in the log equals the prediction-set size. 0 new Engine_Errors | rb | done 2026-12-10 — @330 vs @331 at C120 PASS, 0 new errors: 12 unsighted moved rows (all fade) = the rule, 45 others byte-equal, every FameScore / spread / count equal; 4 live-drift input cells carried inert (`output/research-build/2026-12-10-e392-bench/RESULTS.md`) |
-| 6 | **PROD `clasp push`** (standing go) with the smoke note; DEPLOY_HISTORY §PROD; the gap log's G-EC58 closed with the commit | rb | not started |
-| 7 | **Live read**, first Cycle after the push: rerun `accept-g58.js` on live pre/post dumps. Every moved unsighted row equals the rule; unmoved rows are unchanged; 0 Engine_Errors | rb | not started |
+| 6 | **PROD `clasp push`** (standing go) with the smoke note; DEPLOY_HISTORY §PROD; the gap log's G-EC58 closed with the commit | rb | done 2026-12-10 — PROD stage 114 @249 (`53467fae3`), pull-back = the bench manifest; G-EC58 closed |
+| 7 | **Live read**, first Cycle after the push: rerun `accept-g58.js` on live pre/post dumps. Every moved unsighted row equals the rule; unmoved rows are unchanged; 0 Engine_Errors | rb | C120 Sun 2026-12-13 |
 
 ## Acceptance
 
@@ -189,6 +189,8 @@ Arm (c), which carries the scandal: Marin Tao 16 → 13 reads `cooling` / `Natio
 None. The code answers each of the six questions above; no sim judgment is owed to the builder.
 
 ## Changelog
+
+- 2026-12-10 (research-build) — Task 5 bench PASS; merged `53467fae3`; PROD stage 114 @249. Task 7 at C120.
 
 - 2026-12-10 (research-build) — Built on `e392` (`9f8f9df1d`, one engine file + suites). agy SHIP-WITH-FIXES folded: F1/F2 test cases (mutation of the MediaCount read now fails 2), F4.3 failure-path assertion, F3 in `accept-g58.js` (pre-fire rows only, move causes logged), F4.1–2 prose. Bench Task 5 running on the unchanged engine file.
 

@@ -4,4 +4,4 @@
 
 **NEXT[research-build]:** pipeline.131 → Cut 6 evening read Thu 12-10 18:15; pass → Cut 9 lands before C120; then 7, 8. engine.394 → Task 3 built (e394-task3, agy SHIP) merges after the 18:15 write; then 4, 5, 2 (after Cut 7). grok crime / school / world-view checked and ruled 12-10 — new rows wait on the builder's pick. Hold: IA worker.
 
-**NEXT[engine-sheet]:** engine.388 / 389 (e388b, e389b on stage 114) → bench after C121; show the hold release first. pipeline.110 → D5 live on the seat template (12-10); read her Mon 12-14 wake + agy fold re-review. City hall crons back on 12-10. Hold engine.116.
+**NEXT[engine-sheet]:** engine.388 / 389 (e388b, e389b) → bench after C121; show the hold release first. pipeline.110 → resend agy fold re-review (p110-d5-fold-rereview brief; quota back ~Sat 12-12 17:30), then read D5's Mon 12-14 wake. Hold engine.116.

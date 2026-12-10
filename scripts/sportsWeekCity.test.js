@@ -978,7 +978,7 @@ console.log('engine.312 — synthetic, non-canon: fame from the paper (real cita
     try { fsb.flushCulturalFame_(r2.ctx); } catch (e) { msg = e.message; }
     fsb.queueCellIntent_ = realQ;
     check('engine.312 (gate 1 §2): one row\'s intent fails → the flush still writes the others, then throws naming the row and the score it was owed',
-      /row 3 owed 100 \(was 99\)/.test(msg) && byRow(r2.ctx) === '2:43,5:0', msg + ' | ' + byRow(r2.ctx));
+      /row 3 owed 100 \(was 99\)/.test(msg) && /row 3 derived cells/.test(msg) && byRow(r2.ctx) === '2:43,5:0', msg + ' | ' + byRow(r2.ctx));   // engine.392: r3 99 -> 100 is a move, so its derived cells are owed too
     const r3 = world();
     r3.cul.v[0][C('FameScore') - 1] = 'Fame';
     let msg3 = '';

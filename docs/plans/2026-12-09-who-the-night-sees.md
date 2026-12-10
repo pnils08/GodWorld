@@ -117,7 +117,7 @@ pointers:
 
 | # | Task | Owner | Status |
 |---|------|-------|--------|
-| 1 | **Builder sign-off on the defaults table and the three line drafts** (sim values; each is his) | rb | not started |
+| 1 | **Builder sign-off on the defaults table and the three line drafts** (sim values; each is his). Defaults approved 2026-12-09 ("Numbers look good"); lines → grok-rb with the ECL-home question (builder: "have grok-rb check scandal lines next and if ECL is a good place for that to have variety") | rb / grok | in progress |
 | 2 | **Build D1–D4 in worktree `/root/GodWorld-e391` (branch `e391`).** Files: `buildEveningFamous.js`, `utilities/utilityFunctions.js`, new `citizenScandal.js`, `culturalLedger.js`, the three helpers, `recordMediaLedger.js`, `processAdvancementIntake.js` (`S.hardLightPops`), `godWorldEngine2.js` (two `Phase7-Scandal` calls), `engine94SheetContract.js` (keys; `e369-task3` also edits this file, so the merge is one hunk). Unit suites: weighted pick (neutral = `pickRandomSet_` sequence), count ladder vs world, scandal eligibility/pillars/cap/chance, accumulator `scandal` term, helpers once after flush | rb | not started |
 | 3 | **One agy review** of plan + diff (builder 2026-12-09: agy is the adversarial reviewer). Every claim, including clean ones, checked at the line and folded here; at most one re-review of the fold | rb / agy | not started |
 | 4 | **Sandbox proof** (shared SANDBOX 1004; engine-sheet's engine.369 Task 3 re-bench goes first; tell engine-sheet; one unproven change in flight). From one live sync, three fires at the same Cycle with a resync between: (a) PROD code; (b) the candidate at neutral settings, which must equal (a) on `S.famousSightings`, every FameScore and every life line, with helper cells differing only as D4 computes them; (c) the candidate at the defaults with the bench-only `scandalBaseChance = 1`, `scandalMaxPerCycle = 2`, which must give 2 scandals, no pillar, each with its line, `Dial_Moves` composure −2, the hook and −2 on any fame row, plus a count inside `[min,max]` and a pilot in the eligible log. 0 new Engine_Errors | rb | not started |
@@ -167,3 +167,4 @@ pointers:
 
 - 2026-12-09 (research-build) — Plan written at pickup from the grok review and two rounds of builder rulings; D1–D4, keys, calibration on C118/C119.
 - 2026-12-09 (research-build) — Builder revised the scandal rate to "2-3 a month": scandalBaseChance 0.004 → 0.01 (≈0.6 a week on C118/C119).
+- 2026-12-09 (research-build) — Builder approved the defaults table; scandal lines and an ECL pool home sent to grok-rb.

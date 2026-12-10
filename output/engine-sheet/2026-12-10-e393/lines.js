@@ -56,11 +56,11 @@ const SPORTS = [
   [9,  'sports.week.game', 'followed the game in quick glances between tasks at work', GAME + '; ' + WORKPLACE, '', ''],
   [10, 'sports.week.game', 'sent a running commentary on the game to the family group chat', GAME, '', ''],
   [11, 'sports.week.game', 'replayed the best moment of the game in their head on the walk home', GAME, '', ''],
-  [12, 'sports.week.game', 'talked the game over with a neighbor across the fence', GAME, '', ''],
+  [12, 'sports.week.game', 'talked the game over with a neighbor on the front steps', GAME, '', ''],
 
   [13, 'sports.week.playoffs', 'watched the playoff game with neighbors crowded around one screen', PLAY, 'when:evening', 'watched the playoff game with neighbors'],
   [14, 'sports.week.playoffs', 'felt playoff nerves everywhere, from the bus to the checkout line', PLAY, '', 'felt the playoff tension around the city'],
-  [15, 'sports.week.playoffs', 'worked out playoff scenarios with coworkers on the back of a receipt', PLAY + '; ' + COWORK, '', 'discussed playoff scenarios with coworkers'],
+  [15, 'sports.week.playoffs', 'worked out playoff scenarios with coworkers on a napkin', PLAY + '; ' + COWORK, '', 'discussed playoff scenarios with coworkers'],
   [16, 'sports.week.playoffs', 'got swept up in playoff week and did not mind one bit', PLAY, '', 'got swept up in playoff excitement'],
   [17, 'sports.week.playoffs', 'slept badly the night before the playoff game and blamed the team for it', PLAY, '', ''],
   [18, 'sports.week.playoffs', 'wore the same shirt as the last game, just in case', PLAY, '', ''],
@@ -69,46 +69,46 @@ const SPORTS = [
   [21, 'sports.week.playoffs', 'checked the playoff score at work every chance they got', PLAY + '; ' + WORKPLACE, '', ''],
   [22, 'sports.week.playoffs', 'could not sit down for the last few minutes of the playoff game', PLAY, '', ''],
   [23, 'sports.week.playoffs', 'called an old friend just to talk about the playoffs', PLAY, '', ''],
-  [24, 'sports.week.playoffs', 'learned the other side\'s lineup by heart before the playoff game', PLAY, '', ''],
+  [24, 'sports.week.playoffs', 'looked up who the other side was before the playoff game', PLAY, '', ''],
 
   [25, 'sports.week.championship', 'could not escape the championship coverage', CHAMP, '', 'couldn\'t escape the championship coverage'],
   [26, 'sports.week.championship', 'felt the whole city buzzing about the championship', CHAMP, '', 'felt the whole city buzzing about the championship'],
   [27, 'sports.week.championship', 'joined a street-corner watch party for the championship game', CHAMP, 'when:evening', 'joined the citywide championship watch party energy'],
-  [28, 'sports.week.championship', 'got caught up in championship fever like everyone else', CHAMP, '', 'got caught up in championship fever'],
+  [28, 'sports.week.championship', 'heard championship talk at every counter all week', CHAMP, '', 'got caught up in championship fever'],
   [29, 'sports.week.championship', 'wore team colors to work for the big game', CHAMP + '; ' + WORKPLACE, 'when:morning', 'wore team colors to work for the big game'],
   [30, 'sports.week.championship', 'saved the paper from championship week in a drawer', CHAMP, '', ''],
-  [31, 'sports.week.championship', 'teared up at the anthem before the championship game', CHAMP, '', ''],
+  [31, 'sports.week.championship', 'found a spot with a good screen well before the championship game', CHAMP, '', ''],
   [32, 'sports.week.championship', 'called family out of town just to say they were watching the championship too', CHAMP, '', ''],
-  [33, 'sports.week.championship', 'paid too much for a championship shirt and wore it out of the store', CHAMP + '; wealth>=4', '', ''],
+  [33, 'sports.week.championship', 'picked up a team shirt for championship week', CHAMP + '; wealth>=4', '', ''],
   [34, 'sports.week.championship', 'counted down to the championship game with coworkers on the break-room whiteboard', CHAMP + '; ' + COWORK, '', ''],
-  [35, 'sports.week.championship', 'could barely eat before the championship game', CHAMP, '', ''],
+  [35, 'sports.week.championship', 'kept drifting back to the championship game all day', CHAMP, '', ''],
   [36, 'sports.week.championship', 'stayed up long after the championship game, too wound up to sleep', CHAMP, 'when:night', '']
 ];
 
 // [n, group, dial, up|down, text, source, extra conditions, extra tags]
 const R = 'source:reflection', ID = 'source:identity', CU = 'source:curiosity', FL = 'source:familyLife', HL = 'source:homeLife';
 const CARE = [
-  [37, 'hospital', 'composure', 'up',   'found a slow, steady breath and held on to it through a long night', R, '', ''],
+  [37, 'hospital', 'composure', 'up',   'felt the panic ease a little each time the night nurse checked in', R, '', ''],
   [38, 'hospital', 'composure', 'down', 'lost track of the days between the beeps of the monitors', R, '', ''],
-  [39, 'hospital', 'family',    'up',   'thought about everyone at home and held on for them', FL, '', ''],
-  [40, 'hospital', 'family',    'down', 'did not want anyone at home to see them like this', FL, '', ''],
-  [41, 'hospital', 'drive',     'up',   'set one small goal each morning, even if it was only sitting up', R, '', 'when:morning'],
+  [39, 'hospital', 'family',    'up',   'held on to the thought of family through the worst of it', FL, '', ''],
+  [40, 'hospital', 'family',    'down', 'did not want family to see them like this', FL, '', ''],
+  [41, 'hospital', 'drive',     'up',   'fought to stay awake a little longer each day', R, '', ''],
   [42, 'hospital', 'drive',     'down', 'slept through most of the week and did not fight it', R, '', 'act:rest'],
-  [43, 'hospital', 'warmth',    'up',   'thanked the night nurse by name before the shift changed', R, '', 'when:night'],
+  [43, 'hospital', 'warmth',    'up',   'squeezed a nurse\'s hand to say thank you', R, '', ''],
   [44, 'hospital', 'warmth',    'down', 'turned toward the wall when the room got too busy', R, '', ''],
-  [45, 'hospital', 'openness',  'up',   'listened to the stories from the next bed and asked for more', CU, '', ''],
-  [46, 'hospital', 'openness',  'down', 'kept the curtain drawn and the television off', CU, '', ''],
-  [47, 'hospital', 'integrity', 'up',   'told the doctors the truth about how they felt, every time they asked', ID, '', ''],
-  [48, 'hospital', 'integrity', 'down', 'said they were fine every time someone asked, and was not', ID, '', ''],
+  [45, 'hospital', 'openness',  'up',   'let the hum of the hospital carry their thoughts somewhere far away', CU, '', ''],
+  [46, 'hospital', 'openness',  'down', 'shut out everything beyond the edge of the bed', CU, '', ''],
+  [47, 'hospital', 'integrity', 'up',   'was honest with the doctors about how bad it was, in whatever way they could', ID, '', ''],
+  [48, 'hospital', 'integrity', 'down', 'tried to look stronger than they felt whenever the doctors came by', ID, '', ''],
 
   [49, 'mending', 'composure', 'up',   'counted the small wins this week and wrote them down', R, '', ''],
   [50, 'mending', 'composure', 'down', 'got short with themselves over how long simple things took now', R, '', ''],
-  [51, 'mending', 'drive',     'up',   'did the exercises they were given, then did them again', R, '', ''],
-  [52, 'mending', 'drive',     'down', 'let the exercises slide for a day, and then another', R, '', ''],
+  [51, 'mending', 'drive',     'up',   'got up and dressed every day, even on the slow ones', R, '', ''],
+  [52, 'mending', 'drive',     'down', 'stayed in the same clothes two days running', R, '', ''],
   [53, 'mending', 'family',    'up',   'leaned on their partner more this week than they would like to admit', FL, 'married', ''],
   [54, 'mending', 'family',    'down', 'kept the hard days from their partner', FL, 'married', ''],
   [55, 'mending', 'warmth',    'up',   'accepted help without arguing about it, for once', R, '', ''],
-  [56, 'mending', 'warmth',    'down', 'waved off every offer of help and regretted it by evening', R, '', 'when:evening'],
+  [56, 'mending', 'warmth',    'down', 'waved off every offer of help and was the worse for it', R, '', ''],
   [57, 'mending', 'openness',  'up',   'finally opened a book that had sat on the shelf for years', CU, '', ''],
   [58, 'mending', 'openness',  'down', 'watched the same show every afternoon without really seeing it', CU, '', 'when:afternoon'],
   [59, 'mending', 'integrity', 'up',   'followed the doctor\'s instructions to the letter, even the dull ones', ID, '', ''],
@@ -116,15 +116,15 @@ const CARE = [
 
   [61, 'custody', 'composure', 'up',   'found a corner of quiet and kept their breathing slow', R, '', ''],
   [62, 'custody', 'composure', 'down', 'slept badly under lights that never fully went off', R, '', 'when:night'],
-  [63, 'custody', 'family',    'up',   'wrote a letter home in their head, every line of it', FL, '', ''],
-  [64, 'custody', 'family',    'down', 'put off calling home, and regretted it by nightfall', FL, '', ''],
-  [65, 'custody', 'drive',     'up',   'did push-ups at first light to keep the hours from winning', R, '', 'when:morning'],
+  [63, 'custody', 'family',    'up',   'wrote a letter to family in their head, every line of it', FL, '', ''],
+  [64, 'custody', 'family',    'down', 'put off calling family another day', FL, '', ''],
+  [65, 'custody', 'drive',     'up',   'paced the room at first light to keep the hours from winning', R, '', 'when:morning'],
   [66, 'custody', 'drive',     'down', 'lay on the bunk and let the hours go by', R, '', 'act:rest'],
   [67, 'custody', 'sociability', 'up', 'traded stories with the person on the next bunk to pass the time', R, '', ''],
   [68, 'custody', 'sociability', 'down', 'kept to themselves and spoke only when spoken to', R, '', ''],
   [69, 'custody', 'warmth',    'up',   'gave half a tray to someone who looked hungrier', R, '', ''],
   [70, 'custody', 'warmth',    'down', 'snapped at a guard over nothing and felt worse for it', R, '', ''],
-  [71, 'custody', 'integrity', 'up',   'told it straight every time they were asked', ID, '', ''],
+  [71, 'custody', 'integrity', 'up',   'gave straight answers whenever they were questioned', ID, '', ''],
   [72, 'custody', 'integrity', 'down', 'said as little as they could get away with', ID, '', '']
 ];
 
@@ -148,6 +148,7 @@ eval(fs.readFileSync(W + 'phase02-world-state/loadEventContentLedger.js', 'utf8'
 eval(fs.readFileSync(W + 'phase05-citizens/citizenContextBuilder.js', 'utf8').replace(/^function buildCitizenContext[\s\S]*$/m, ''));
 const DM = require(W + 'utilities/citizenDialMap.js');
 const GEN = fs.readFileSync(W + 'phase05-citizens/generateCitizensEvents.js', 'utf8');
+const nudgesForEvent_ = DM.nudgesForEvent_, gradedTag_ = DM.gradedTag_ || function () { return ''; };   // agy F4.1: bound, so kindMovesNothing_ reads the real map
 function grab(name) { const a = GEN.indexOf('  function ' + name + '('); if (a < 0) throw new Error('no ' + name); let d = 0, i = GEN.indexOf('{', a);
   for (; i < GEN.length; i++) { if (GEN[i] === '{') d++; else if (GEN[i] === '}') { d--; if (!d) break; } } return GEN.slice(a, i + 1); }
 function grabVar(name) { const a = GEN.indexOf('  var ' + name + ' ='); if (a < 0) throw new Error('no ' + name); return GEN.slice(a, GEN.indexOf('};', a) + 2); }

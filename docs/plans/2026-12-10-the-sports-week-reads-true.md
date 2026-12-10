@@ -37,7 +37,7 @@ pointers:
 
 | # | Task | Owner | Status |
 |---|------|-------|--------|
-| 1 | **Question rows off the night and game night (engine).** One predicate beside the list it reads, `isCitizenOnlyFeedEntry_(e)` in utilities/setupSportsFeedValidation.js (true when `e.eventTrigger` is in `EVENT_TRIGGER_CITIZEN_ONLY`; the reader already canonicalised the word, G1). Skipped by: sportsStreaming.js (the sentence and `eveningSportsDetails`), buildEveningMedia.js (team flags and names), generateCitizensEvents.js and runHouseholdEngine.js game-night pickers. Same commit: buildEveningMedia.js splits NamesUsed at a comma or semicolon outside brackets (the wake's rule, wakePerception.js:193). Untouched: applyGameNightMoments_ (writes the question), the phase / lens / casino / transit reads (G8), past digest and carry-forward rows (engine output stands, rule 4). Proof: a suite on the four readers with a question row first in the feed (blank and filled angle, EventType game-result, bracketed name) — each fails on main; then the bench: C120 fire PROD vs candidate on live-synced state with two planted question rows → Riley_Digest Sports and the carry-forward hold no question text, no question name on the slate, the question line still on the citizen, every other tab equal but the predicted cells; 0 new Engine_Errors. PROD before the C120 fire if the sandbox frees in time (engine-sheet holds it for engine.390 / 369); else the first push after. | rb | not started |
+| 1 | **Question rows off the night and game night (engine).** One predicate beside the list it reads, `isCitizenOnlyFeedEntry_(e)` in utilities/setupSportsFeedValidation.js (true when `e.eventTrigger` is in `EVENT_TRIGGER_CITIZEN_ONLY`; the reader already canonicalised the word, G1). Skipped by: sportsStreaming.js (the sentence and `eveningSportsDetails`), buildEveningMedia.js (team flags and names), generateCitizensEvents.js and runHouseholdEngine.js game-night pickers. Same commit: buildEveningMedia.js splits NamesUsed at a comma or semicolon outside brackets (the wake's rule, wakePerception.js:193). Untouched: applyGameNightMoments_ (writes the question), the phase / lens / casino / transit reads (G8), past digest and carry-forward rows (engine output stands, rule 4). Proof: a suite on the four readers with a question row first in the feed (blank and filled angle, EventType game-result, bracketed name) — each fails on main; then the bench: C120 fire PROD vs candidate on live-synced state with two planted question rows → Riley_Digest Sports and the carry-forward hold no question text, no question name on the slate, the question line still on the citizen, every other tab equal but the predicted cells; 0 new Engine_Errors. PROD before the C120 fire if the sandbox frees in time (engine-sheet holds it for engine.390 / 369); else the first push after. | rb | built on branch e394 (`14d84c829` + agy fold): suite 15/15 (9 fail on main's code), 13 related suites green; agy SHIP-WITH-FIXES folded; bench: plant a question row first (game-result, opposite Streak / mood) and one last (blank angle) — read Riley_Digest S, carry-forward, slate, the asked citizen's line, game-night buckets, lastGameRun; sandbox slot asked of engine-sheet |
 | 2 | **The city line names both clubs (lib, after Cut 7 lands — same file).** `loadSportsSlice` (wakePerception.js:317-338): the newest Cycle's public rows per club, A's and Oaks each its own sentence ("The Oaks are 15-4 (W4). <richest note>"), a club with no row this Cycle says nothing; record only when it reads N-N. Comment trued. Proof: offline on the live feed C116–C119 (both / one club); a dry wake. Suites: wakePerception.test.js. | rb | not started |
 | 3 | **The live sports seats get the moment word.** sportsRecord.js `rowText` adds `Moment: <EventTrigger>` and `Mood: <PlayerMood>` when set (question rows never reach it: publicFeedRows); header :9 trued. Selena's clock (dump vs morning copy) is recorded, not changed. Proof: rebuild the four records (Anthony, Hal, P Slayer, Talia) on the C119 morning copy; diff = only those two fields. Lands outside 06:15–18:15. | rb | not started |
 | 4 | **The form and the docs say the price the engine charges.** setupSportsFeedValidation.js notes for HomeNeighborhood, FanSentiment, EconomicFootprint, MediaProfile, Team Record: city mood is the week's signed result at its round's reach, clamped (engine.194); those cells go to the newsroom and move no dial; HomeNeighborhood is not a transit hood or the crowd. docs/OAKLAND_SPORTS_FEED.md body and docs/index.md:113 (nineteen columns); comments at updateTransitMetrics.js:21-23, applySportsSeason.js:12, buildWorldSummary.js:149-157. The three never-called parsers removed; the three the replay test pins stay. Proof: setup run on the bench writes the new notes; suites. | rb | not started |
@@ -54,7 +54,7 @@ pointers:
 ## Pre-mortem
 
 1. **"Skipping question rows changes nothing else."** A question row typed as `game-result` was the first game row a picker saw; skipping it moves the pick to the next game row — that is the fix, and the bench shows it. Attack: the bench plants one, and the suite pins it.
-2. **"The predicate exists where every caller runs."** Apps Script shares one global scope, but Node suites load files one by one. Attack: every caller guards `typeof isCitizenOnlyFeedEntry_ === 'function'` and falls back to the inline word test; each suite loads the validation file.
+2. **"The predicate exists where every caller runs."** Apps Script shares one global scope, but Node suites load files one by one. Attack: every caller guards `typeof publicSportsFeedEntries_ === 'function'`; the fallback is the list unchanged (pass-through — Apps Script always loads the utilities file, which ships in every stage manifest); the engine.394 suite loads it (agy F4).
 3. **"Before Sunday."** The sandbox is shared and one unproven change rides at a time. Attack: ask engine-sheet for the slot by note; if it does not free, Task 1 ships after C120 and the C120 night may carry a question typed this week — said to the builder.
 
 ## Reviews reconciled
@@ -62,12 +62,17 @@ pointers:
 | Review | Lane | Pointer | Result |
 |---|---|---|---|
 | grok sports ledgers review | grok | [[../research/2026-12-09-grok-sports-system]] | read-only; checked at the line |
+| agy plan + Task 1 diff review | agy | `output/antigravity/2026-12-10-review-e394-task1.md` | SHIP-WITH-FIXES — F1–F4 checked at the line and folded |
 
 ### Agreed
 
 | # | Item | Held by | Sources |
 |---|---|---|---|
 | A1 | Findings 1–7 hold at the line; finding 1 leaks through a filled StoryAngle, not only a blank one | grok · rb | research §Checked at the line |
+| A2 | F1: a trailing question row typed game-result set the club's `lastGameRun` (the event library's run terms) — skipped | agy · rb | applySportsSeason.js:357-359; generateCitizensEvents.js:485 |
+| A3 | F2: '(none)' became "heard folks still talking about last night's (none)" (pre-existing on any no-feed week; 0 live lines) — guarded like the streaming line | agy · rb | generateCitizensEvents.js:2428, :2434 |
+| A4 | F3: three test gaps — pinned (details with a question row last, club shows, lastGameRun); the two game-night pickers stay bench-proven | agy · rb | engine394QuestionOffTheNight.test.js §3, 3b, 3c |
+| A5 | F4: the fallback is pass-through, not the inline test the pre-mortem said — plan text trued | agy · rb | plan §Pre-mortem 2 |
 
 ### Needs proof
 
@@ -84,4 +89,6 @@ pointers:
 
 ## Changelog
 
+- 2026-12-10 (research-build) — agy SHIP-WITH-FIXES (F1 lastGameRun, F2 '(none)' line, F3 pins, F4 fallback wording) folded on e394.
+- 2026-12-10 (research-build) — Task 1 built on e394 (`14d84c829`); agy brief sent; sandbox slot note to engine-sheet.
 - 2026-12-10 (research-build) — Created from grok's sports review, every claim checked at the line; builder rulings "Both clubs", stores agree, "Yes, question fix first".

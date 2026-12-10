@@ -1,3 +1,39 @@
+---
+title: grok review — chaos cars and story seeds
+created: 2026-12-10
+updated: 2026-12-10
+type: research
+verdict: adopt
+tags: [engine, chaos, newsroom, research]
+sources:
+  - grok lane, commit 5677f2c31 (read-only review of the live tree; moved here from docs/for-claude-review/ 2026-12-10)
+pointers:
+  - "[[../engine/ROLLOUT_PLAN]] — engine.395"
+  - "[[index]] — registered"
+Ignited plans: engine.395 — [[../plans/2026-12-10-chaos-reaches-the-right-desk]]
+---
+
+## Builder rulings (2026-12-10, verbatim)
+
+1. Arrest / medical emergency / workplace accident / de-escalation on a neighborhood roll — **"They are designed to hit citizens , hoods , business"**. Reading: the scopes stay as built; grok's change 1 (person-only outcomes) is not taken.
+2. The cop car lowering CrimeIndex on every outcome, an arrest included — **"The idea is chaos"**. Reading: stays as built; grok's change 2 is not taken.
+3. Which desk a chaos story goes to — **"It's by vehicle and by who it hit and I'm pretty sure this is incorrect to say they all go safety only"**. Checked at his challenge: the vehicles do hit all three scopes, and the weekly chaos table reaches safety (police, OARI, fire, ticket, theft), health (ambulance) and transit (train) by vehicle (`buildSafetySlice.js:108-118`, `beatSliceKit.js:95`, `buildTransitSlice.js:121`); the story-lead path is the one that files every chaos lead SAFETY / civic — Story_Seed_Deck C101–C119: 17 chaos rows over 11 scenes (ambulance, train, fire, PG&E ×2, garbage, mail ×2, inspector, cop, OARI), every one SAFETY / civic (`buildContractSeeds.js:100`, `:116-122`). Then, on the drafted map: **"Draft as shown"** — who it hit first, then the vehicle (plan Task 1).
+4. Which unseen events become stories — **"Named OARI de-escalation, The ship in port, Ice-cream block party, Repeat hits"** (all four).
+5. The job — **"Yes, new job"** (engine.395, queued behind engine.394 Task 1 on the sandbox).
+
+## Checked at the line (research-build, 2026-12-10)
+
+| # | grok claim | Verdict | Evidence |
+|---|---|---|---|
+| 1 | A neighborhood roll can land a person's outcome; the cop car lowers CrimeIndex on an arrest | held (ruled as design, above) | `chaosCarsConfig.js:179-188`, `:388-395` (`chaosOutcomePool_` keeps an outcome with no `scopes`); citizen-only gates `chaosCarsEngine.js:150-164`; C119 world summary :405 `cop_car \| arrested \| neighborhood West Oakland \| CrimeIndex \| -0.15 \| FALSE`; seed `24ab2f3a` |
+| 2 | The person's printed line is their first line of the week; the bystander label says "reached" when no one was | held | `buildContractSeeds.js:323-331` (no `chaos-event` hint), `:357-365` (`events[0]`); `seedRecord.js:104-113` label; `24ab2f3a` CitizenEvents: pantry boxes, a bike shop, music, a meeting |
+| 3 | Every chaos lead is SAFETY / civic; Rachel's route takes any SAFETY row on domain alone | held for the lead path (see ruling 3) | `buildContractSeeds.js:100`, `:116-122`, `:743-745`; `seedRecord.js:88-90` (domain OR why); deck tally above |
+| 4 | A named de-escalation and a named mail theft make no ripple | held | `chaosCarsEngine.js:33-38` (four outcomes), `chaosCarsConfig.js:223-226` |
+| 5 | The Tier-1 seed lands on the list the paper does not read; the civic cascade swallows a failed read | held | `applyStorySeeds.js:1332-1346` (ACCOUNTABILITY, citywide, priority 9.5); `cron-civic-run.js:738` `.catch(() => [])`; 0 TRUE floor cells in the C1xx summaries |
+| 6 | One hit is two mood seeds; Phase 3 crime and the bond engine read an empty list | held | `finalizeCycleState.js:849-879` (compactStorySeeds_ carries chaos; compactContractSeeds_ excludes only coverage-reaction); `S.storySeeds` first assigned at `applyStorySeeds.js:1492` (Phase 7, `godWorldEngine2.js:862`) after Phase 3 `:698` and Phase 5 bonds `:770` (`updateCrimeMetrics.js:168`, `bondEngine.js:409`) |
+| 7 | A failed neighborhood-residual read or write is silent | held | `chaosCarsEngine.js:651-679` (`catch → {}`, write catch empty) |
+| 8 | Train: life line this week, platforms next; only four delays carried | held (the carry is engine.290's design; recorded, not changed) | `finalizeCycleState.js:36-39`; `updateTransitMetrics.js:203-206`; `buildTransitSlice.js:135` |
+
 # grok review — chaos cars and story seeds (2026-12-10)
 
 Read-only. Live tree only. No sheet read, no cycle, no wiring card. Cycle examples are the world summaries and the seed dump already on disk.

@@ -714,7 +714,13 @@ GenericMicroEvents → GameModeMicroEvents → (ensure ledgers/bonds) → LoadBo
 - **Layer 2:** Depends heavily on cultural ledger stats.
 - **Cross-sheet:** Reads cultural fame tables.
 - **Full-read catches:** None.
+- **engine.391 (2026-12-09):** every pool entry carries `pop`; the pick is weighted (`pickWeightedSet_`, `1 + famousFameTilt × FameScore/100` from `nightFameIndex_`, the committed Cultural_Ledger by POPID then Name) unless every weight is 1 (`pickRandomSet_`, today's stream); airing pilots (`S.undockedPilots`) join at `famousPilotWeight` × the standing lean over `S.undockedBoard.ranking` (Phase 2); `famousCountMode world` reads `S.sportsWeek[club].hotCold`, `S.neighborhoodTrajectory` (Phase 5: growth, momentum ≥ 8), holiday / First Friday / rung / world events / weather (`nightWorldCount_`); writes `S.famousDrawLog`, `S.famousCountInputs`.
 - **engine.387 (2026-12-09):** the sighting venue comes from the evening index (`buildEveningFoodIndex_`: nightlife, restaurants, fast rows; :440), not any Business_Ledger row; reads `S.sportsWeekBars` / `S.hoodSpots` / `S.bizOpenIds` via `eveningMovedIds_` and World_Config `eveningSameHouseSlots` (:503, only when a moved venue meets the hood); a moved venue carries `gameWeek: true` into the sighting.
+
+### `citizenScandal.js` (rollCitizenScandals_, Phase7-Scandal) — engine.391
+- **Gate:** World_Config `scandalBaseChance` > 0 (0 = returns before any rng draw).
+- **Reads:** `S.scandalFacts` (written in Phase 4/5 by `noteScandalFact_` at `chaosCarsEngine.js` tickets and charges, `casinoLedgerEngine.js` Setback losses, `judicialLifecycle.js` court fines, `runConductEngine.js` Transgression / BoundaryCompromised, `processAdvancementIntake.js` negative-light namings); this Cycle's `*-Integrity-Down-*` lines in `ctx.ledger` LifeHistory; DialState via `getCitizenDialBands_` (integrity, outabout); `S.contentLedger.lines['scandal.<kind>.down']` via `eclUrnPick_`.
+- **Writes:** a `[Scandal-Composure-Down-<band>]` line on the cell + a LifeHistory_Log append intent; `S.storyHooks` CITIZEN_SCANDAL; `culturalFameAddScandal_` on the fame accumulator (before `Phase7-FameFlush`); `S.citizenScandals`, `S.citizenScandalRoll`.
 
 ### `domainTracker.js` (domainTracker_, Phase 7) — FULL-READ
 - **Gate:** `ctx.summary.worldEvents`, `ctx.summary.eventArcs`, Calendar context

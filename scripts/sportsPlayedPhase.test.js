@@ -329,7 +329,8 @@ console.log('14. the Maker override runs the Task 4 and Task 6 code (engine.387 
     const CL = [['Name', 'RoleType', 'FameCategory', 'Status', 'UniverseLinks', 'Neighborhood']];
     for (let i = 0; i < 6; i++) CL.push(['Star ' + i, 'Actor', 'actor', 'Active', '', HOODS[i % HOODS.length]]);
     let i = 0;
-    const ctx = { rng: () => ((++i * 0.37) % 1), config: {}, ledger: { headers: ['POPID', 'Neighborhood', 'Status'], rows: [] },
+    // engine.391: the night draw's keys at neutral (this case is about the same-house dial, which stays absent)
+    const ctx = { rng: () => ((++i * 0.37) % 1), config: { famousFameTilt: 0, famousPilotWeight: 0, famousCountMode: 'ladder' }, ledger: { headers: ['POPID', 'Neighborhood', 'Status'], rows: [] },
       ss: { getSheetByName: n => n === 'Business_Ledger' ? { getLastRow: () => BL.length, getDataRange: () => ({ getValues: () => BL }) }
         : n === 'Cultural_Ledger' ? { getLastRow: () => CL.length, getDataRange: () => ({ getValues: () => CL }) } : null }, summary: world(S) };
     let err = '';

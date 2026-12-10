@@ -143,6 +143,9 @@
 - **ensureEngine387Config_(ss)**
   Sheets: World_Config
 
+- **ensureEngine391Config_(ss)**
+  Sheets: World_Config
+
 - **civicStandStart_(ctx)**
   Config: ctx.config.civicStandStartCycle
 
@@ -851,7 +854,7 @@
   Sheets: World_Drift_Report, World_Population
 
 ### updateCityTier.js
-- **updateCityTier_(sheet, row, fameScore, mediaCount)**
+- **cityTierFor_(fameScore, mediaCount, spread, trend)**
 
 ### updateCrimeMetrics.js
 - **updateCrimeMetrics_Phase3_(ctx)**
@@ -2138,7 +2141,7 @@
   Reads: S.biasIntents, S.bizIdByName, S.bizOpenIds, S.businessClosures, S.canonHoods, S.chaosTransit, S.citizenEventMemory, S.citizenEvents, S.cityDynamics, S.contentLedger, S.crimeByNeighborhood, S.crimeMetrics, S.cycle, S.cycleActiveCitizens, S.cycleId, S.economicMood, S.engine299, S.eventsGenerated, S.faithEvents, S.faithExposures, S.holiday, S.holidayPriority, S.hoodSpots, S.initiativeEvents, S.isCreationDay, S.isFirstFriday, S.localEntities, S.neighborhoodDynamics, S.neighborhoodState, S.neighborhoodWeather, S.previousEvening, S.season, S.sharedMoments, S.sportsAftermath, S.sportsCity, S.sportsFeedEntries, S.sportsSeason, S.sportsSeasonByTeam, S.sportsSentimentBoost, S.sportsWeek, S.sportsWeekBars, S.storyHooks, S.templateCooldowns, S.transitState, S.undockedBoard, S.undockedFeedEntries, S.undockedPilotNight, S.undockedPilots, S.weather, S.worldEvents
   Writes: S.biasIntents, S.citizenEventMemory, S.citizenEvents, S.cycleActiveCitizens, S.engine299, S.eventsGenerated, S.faithExposures, S.folkMemory, S.householdMoments, S.minorsSkippedTexture, S.sharedMoments, S.spotPicks, S.storyHooks, S.templateCooldowns
   Config: ctx.config.cycleCount, ctx.config.eclExclusiveMinLines, ctx.config.eclExclusivePools, ctx.config.folkMemoryWindow, ctx.config.gcSurfaceChance, ctx.config.hoodFloorSurfaceQuota, ctx.config.momentWhenByKind, ctx.config.rngSeed, ctx.config.undockedPilotLinesFromNight
-  Sheets: Community_Programs, Content_Telemetry, Faith_Organizations, Generic_Citizens, LifeHistory_Log, Spot_Picks
+  Sheets: Business_Ledger, Community_Programs, Content_Telemetry, Faith_Organizations, Generic_Citizens, LifeHistory_Log, Spot_Picks
   RNG: ctx.rng / safeRand_(ctx)
 
 - **pickUnderFloorGc_(ctx, pool, rng)**
@@ -2942,7 +2945,7 @@
 
 - **selectYouthEventType_(age, month, rng)**
 
-- **pickYouthEvent_(type, rng, ageOrStage)**
+- **pickYouthEvent_(type, rng, ageOrStage, hasJob)**
 
 - **generateYouthOutcome_(eventType, rng)**
 
@@ -3339,10 +3342,24 @@
   Sheets: Cultural_Ledger
 
 - **buildEveningFamous_(ctx)**
-  Reads: S.cityDynamics, S.cycleId, S.economicMood, S.eveningSports, S.famousPeople, S.holiday, S.holidayPriority, S.isCreationDay, S.isFirstFriday, S.season, S.sportsCity, S.sportsSeason, S.sportsZones, S.weather, S.weatherMood, S.worldEvents
-  Writes: S.famousPeople, S.famousSightings, S.famousSightingsContext
+  Reads: S.cityDynamics, S.cycleId, S.economicMood, S.eveningSports, S.famousPeople, S.holiday, S.holidayPriority, S.isCreationDay, S.isFirstFriday, S.season, S.sportsCity, S.sportsSeason, S.sportsZones, S.undockedPilots, S.weather, S.weatherMood, S.worldEvents
+  Writes: S.famousDrawLog, S.famousPeople, S.famousSightings, S.famousSightingsContext
   Config: ctx.config.cycleCount
   RNG: ctx.rng / safeRand_(ctx)
+
+- **nightFameIndex_(ctx)**
+  Sheets: Cultural_Ledger
+
+- **nightFameOf_(idx, ent)**
+
+- **nightPilotMultipliers_(S, airing, lean)**
+  Reads: S.undockedBoard
+
+- **nightPilotEntries_(ctx, airing)**
+
+- **nightWorldCount_(ctx, S, rng, w)**
+  Reads: S.neighborhoodTrajectory, S.sportsWeek
+  Writes: S.famousCountInputs
 
 - **pickAthleteSightingHood_(S, rng)**
   Reads: S.sportsZones
@@ -3392,6 +3409,22 @@
   Writes: S.nightlife, S.nightlifeVolume
   RNG: ctx.rng / safeRand_(ctx)
 
+### citizenScandal.js
+- **noteScandalFact_(S, popId, kind, text)**
+  Reads: S.scandalFacts
+  Writes: S.scandalFacts
+
+- **scandalDialMult_(pos, low, high)**
+
+- **scandalLapseLines_(cell, thisCycle)**
+
+- **rollCitizenScandals_(ctx)**
+  Reads: S.citizenScandalRoll, S.citizenScandals, S.cycleId, S.scandalFacts, S.storyHooks
+  Writes: S.citizenScandalRoll, S.citizenScandals, S.storyHooks
+  Config: ctx.config.cycleCount
+  Sheets: LifeHistory_Log
+  RNG: ctx.rng / safeRand_(ctx)
+
 ### cityEveningSystems.js
 - **buildCityEveningSystems_(ctx)**
   Reads: S.canonHoods, S.cityDynamics, S.cityEventDetails, S.cityEvents, S.civicLoad, S.crowdHotspots, S.economicMood, S.eveningSports, S.holiday, S.holidayPriority, S.isCreationDay, S.isFirstFriday, S.neighborhoodDynamics, S.neighborhoodEconomies, S.neighborhoodState, S.nightlife, S.nightlifeVolume, S.season, S.shockFlag, S.sportsCity, S.sportsNeighborhoodEffects, S.sportsSeason, S.sportsWeek, S.sportsZones, S.weather, S.weatherMood, S.worldEvents
@@ -3416,9 +3449,14 @@
 
 - **culturalFameMarkFloor_(ctx, popId)**
 
+- **culturalFameAddScandal_(ctx, popId, delta)**
+
 - **flushCulturalFame_(ctx)**
   Reads: S.paperFameByPop
   Writes: S.culturalFameFlush
+  Sheets: Cultural_Ledger
+
+- **culturalFameDerived_(ctx, acc, rowNum, e, fin, directSheet)**
   Sheets: Cultural_Ledger
 
 - **culturalLedgerSheetDirect_(ctx)**
@@ -3644,10 +3682,10 @@
   RNG: ctx.rng / safeRand_(ctx)
 
 ### updateMediaSpread.js
-- **updateMediaSpread_(sheet, row, journalistName)**
+- **mediaSpreadAfter_(currentSpread, source)**
 
 ### updateTrendTrajectory.js
-- **updateTrendTrajectory_(sheet, row, fameScore)**
+- **trendTrajectoryFor_(prevScore, fameScore, mediaCount, spread)**
 
 ## Phase 8: V3 Chicago (`phase08-v3-chicago/`)
 
@@ -5025,6 +5063,12 @@ _No top-level function declarations found (helper/constants file)._
 
 - **pickRandomSet_(arr, count, rng)**
 
+- **pickWeightedSet_(arr, weights, count, rng)**
+
+- **engine391Num_(ctx, key, min, max)**
+
+- **engine391Str_(ctx, key, shape)**
+
 - **maybePick_(arr, rng)**
 
 - **shortId_()**
@@ -5067,6 +5111,28 @@ _No top-level function declarations found (helper/constants file)._
 
 - **doPost(e)**
 
+### workLines.js
+- **employerClassOf_(employerBizId)**
+
+- **isWorkLifeLine_(text)**
+
+- **isWorkplaceLine_(text)**
+
+- **retiredLife_(roleType, status)**
+
+- **workLineFits_(employerBizId, roleType, status, age)**
+
+- **worksAtAll_(employerBizId, roleType, status, age)**
+
+- **hasJobOfRecord_(employerBizId)**
+
+- **workLinePool_(pool, fits, works)**
+
+- **employerNameById_(ctx, bizId)**
+  Sheets: Business_Ledger
+
+- **employerOfRecordLabel_(ctx, bizId)**
+
 ### writeIntents.js
 - **initializePersistContext_(ctx)**
 
@@ -5098,5 +5164,5 @@ _No top-level function declarations found (helper/constants file)._
 
 ---
 
-**Files scanned:** 179
-**Functions mapped:** 1861
+**Files scanned:** 181
+**Functions mapped:** 1886

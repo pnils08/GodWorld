@@ -82,16 +82,29 @@ function recordMediaLedger_(ctx) {
       var iTier = culColIndex('CityTier');
       var iNeighborhood = culColIndex('Neighborhood');
 
-      for (var i = 1; i < culVals.length; i++) {
-        if (iName >= 0 && culVals[i][iName] === nameUsed) {
-          fameCategory = iFameCat >= 0 ? culVals[i][iFameCat] : '';
-          domain = iDomain >= 0 ? culVals[i][iDomain] : '';
-          fameScore = iFameScore >= 0 ? culVals[i][iFameScore] : '';
-          trend = iTrend >= 0 ? culVals[i][iTrend] : '';
-          spread = iSpread >= 0 ? culVals[i][iSpread] : '';
-          tier = iTier >= 0 ? culVals[i][iTier] : '';
-          culNeighborhood = iNeighborhood >= 0 ? culVals[i][iNeighborhood] : '';
-          break;
+      // engine.391 D4 (grok fame review §3): the row the registrar finds — the citizen's target row by POPID
+      // (culturalTargetIdxByPop_), else the first exact Name — not the first exact Name alone.
+      var hit = -1;
+      var namePop = typeof resolveLedgerPopId_ === 'function' ? resolveLedgerPopId_(ctx, nameUsed) : '';
+      if (namePop && typeof culturalTargetIdxByPop_ === 'function') hit = culturalTargetIdxByPop_(culVals, namePop);
+      for (var i = 1; hit < 0 && i < culVals.length; i++) {
+        if (iName >= 0 && culVals[i][iName] === nameUsed) hit = i;
+      }
+      if (hit > 0) {
+        fameCategory = iFameCat >= 0 ? culVals[hit][iFameCat] : '';
+        domain = iDomain >= 0 ? culVals[hit][iDomain] : '';
+        fameScore = iFameScore >= 0 ? culVals[hit][iFameScore] : '';
+        trend = iTrend >= 0 ? culVals[hit][iTrend] : '';
+        spread = iSpread >= 0 ? culVals[hit][iSpread] : '';
+        tier = iTier >= 0 ? culVals[hit][iTier] : '';
+        culNeighborhood = iNeighborhood >= 0 ? culVals[hit][iNeighborhood] : '';
+        // engine.391 (agy F4): this runs before Phase10-ExecuteIntents, so the sheet still holds last Cycle's
+        // values for a row the Cycle touched — take the flushed score and the derived cells off the accumulator.
+        var famAcc = ctx._culturalFame;
+        var famRow = famAcc && famAcc.rows ? famAcc.rows[hit + 1] : null;
+        if (famRow && typeof culturalFameFinal_ === 'function') {
+          fameScore = culturalFameFinal_(famRow);
+          if (famRow.derived) { trend = famRow.derived.trend; spread = famRow.derived.spread; tier = famRow.derived.tier; }
         }
       }
     }

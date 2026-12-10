@@ -65,7 +65,10 @@ var CONTENT_LEDGER_SOURCE_WHITELIST = {
   // research.27 2.3 (S376): the show. Whitelisted in the SAME commit as its
   // primaryFromTags branch (pilot rows Reputation, audience rows Personal), per the rule above — without both,
   // an authored UNDOCKED row would be rejected at load and nobody would know why.
-  'source:undocked': 1
+  'source:undocked': 1,
+  // engine.391: scandal.* pools, drawn only by the scandal roll (citizenScandal.js, the shared ECL urn); the
+  // Phase-5 generator skips the prefix (generateCitizensEvents.js), so no citizen without a fact draws one.
+  'source:scandal': 1
 };
 
 // Conditions micro-DSL (S289 resolver table — vocab locked to code enums).
@@ -393,7 +396,10 @@ function loadUndockedFeed_(ctx) {
   // Phase-5 $LEADER entity slot; a Holder cell can be blank on the feed, so the
   // reader resolves the name from the ledger and falls back to leaderHolder.
   S.undockedBoard = { leaderPopId: '', leaderHolder: '', leaderPoints: null, leaderCredits: null,
-    points: {}, totals: {}, cycleTotals: {}, cycleUnread: {} };
+    points: {}, totals: {}, cycleTotals: {}, cycleUnread: {}, ranking: [] };
+  // engine.391 (agy F2): ranking = every board POPID, best first, by the same comparator that names the leader below
+  // (before K: points, credits, POPID; from K: points, credits, first to reach the score, POPID). Read by the night
+  // draw's standing lean (buildEveningFamous.js nightPilotMultipliers_).
   // engine.373 D1: cycleTotals[pop][TargetCycle] = that aired Cycle's PointsDelta total (the casino's house line on a
   // pilot's points); cycleUnread[pop][TargetCycle] = true when any night of it is not read yet. Order-free.
   // pipeline.125: S.undockedPilotNight[pop] = { points, credits, contracts, nights } over this Cycle's airing rows
@@ -550,6 +556,19 @@ function loadUndockedFeed_(ctx) {
       }
     }
   }
+
+  var kOn = gameFrom > 0 && cycle >= gameFrom;
+  var riseRank = function (p) {
+    return (S.undockedBoard.points[p] > 0 && boardRise[p] != null) ? boardRise[p] : Infinity;
+  };
+  S.undockedBoard.ranking = boardPops.slice().sort(function (a, b) {
+    var pa = S.undockedBoard.points[a], pb = S.undockedBoard.points[b];
+    if (pa !== pb) return pb - pa;
+    var ta = S.undockedBoard.totals[a], tb = S.undockedBoard.totals[b];
+    if (ta !== tb) return tb - ta;
+    if (kOn) { var ra = riseRank(a), rb = riseRank(b); if (ra !== rb) return ra < rb ? -1 : 1; }
+    return a < b ? -1 : (a > b ? 1 : 0);
+  });
 
   if (S.undockedFeedEntries.length) {
     Logger.log('loadUndockedFeed_: ' + S.undockedFeedEntries.length +

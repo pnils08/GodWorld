@@ -17,7 +17,7 @@ GodWorld runs an **11-phase cycle engine** that simulates city life and outputs 
 - **World Events** — 5-20 events per cycle across 8 categories (CIVIC, CRIME, HEALTH, ECONOMIC, CULTURE, SPORTS, CHAOS, CELEBRATION)
 - **17 Oakland Neighborhoods** — Each with mood, local events, demographics, rent/income drift, and housing pressure
 - **Media Feedback Loop** — `mediaFeedbackEngine.js` turns coverage into sentiment pressure, anxiety/hope factors, per-neighborhood perception shifts, and arc amplification. Post-publish, `rateEditionCoverage.js` + `applyTrackerUpdates.js` + sports-feed triggers write back into the engine; entities named in print are promoted to canon (`ingestPublishedEntities.js`)
-- **Fame System** — FameScore, MediaMentions, and FameTrend tracked per citizen; usage in editions drives tier advancement
+- **Fame System** — edition usage (UsageCount) on the citizen drives tier advancement and the permanent Famous mark at 25; FameScore (0–100: print +5/+1/−2, each sighting +1, a scandal −2, quiet fade) lives on the citizen's Cultural_Ledger row; the night draws its sightings by fame and by what the week holds
 - **Video Game Integration** — MLB The Show and NBA 2K athletes tracked as citizens
 - **Chicago Bureau** — Bulls coverage via the Bay Tribune's Chicago bureau. Note: the Chicago satellite sim is dormant (citizen generation disabled S229; pool frozen at ~124 rows)
 

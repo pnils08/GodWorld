@@ -189,7 +189,9 @@ console.log('7. a sighting\'s venue is an evening place, a moved one first');
     const CL = [['Name', 'RoleType', 'FameCategory', 'Status', 'UniverseLinks', 'Neighborhood']];
     for (let i = 0; i < 6; i++) CL.push(['Star ' + i, 'Actor', 'actor', 'Active', '', hood]);
     let k = 0;
-    const ctx = { rng: () => ((++k * (seed || 0.37)) % 1), config: cfg === undefined ? {} : cfg, ledger: { headers: ['POPID', 'Neighborhood', 'Status'], rows: [] },
+    // engine.391: the night draw's keys at their neutral setting (today's draw, same random stream) on every run
+    const E391_NEUTRAL = { famousFameTilt: 0, famousPilotWeight: 0, famousCountMode: 'ladder' };
+    const ctx = { rng: () => ((++k * (seed || 0.37)) % 1), config: Object.assign({}, E391_NEUTRAL, cfg === undefined ? {} : cfg), ledger: { headers: ['POPID', 'Neighborhood', 'Status'], rows: [] },
       ss: { getSheetByName: n => n === 'Business_Ledger' ? { getLastRow: () => BL.length, getDataRange: () => ({ getValues: () => BL }) }
         : n === 'Cultural_Ledger' ? { getLastRow: () => CL.length, getDataRange: () => ({ getValues: () => CL }) } : null },
       summary: world(over) };

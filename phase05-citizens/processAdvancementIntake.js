@@ -522,6 +522,8 @@ function processMediaUsage_(ctx, now, cycle) {
           // engine.118: a famous name cannot shrink — the hard light moves FameScore instead (engine.312: −2 by the paper credit below)
           var newUsage = hardLight ? (isFamous ? currentUsage : Math.max(0, currentUsage - 1)) : currentUsage + 1;
           if (hardLight) results.hardLight = (results.hardLight || 0) + 1;
+          // engine.391 (builder 2026-12-09, "Bad press"): this Cycle's negative-light naming is a fact a scandal can carry
+          if (hardLight && lPopIdCol >= 0 && typeof noteScandalFact_ === 'function') noteScandalFact_(ctx.summary, ledgerRows[lr][lPopIdCol], 'badpress', context || usageType);
 
           var currentTier = ledgerUpdates[lr] ? ledgerUpdates[lr].tier :
                            (lTierCol >= 0 ? (Number(ledgerRows[lr][lTierCol]) || 4) : 4);

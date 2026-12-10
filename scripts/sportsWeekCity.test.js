@@ -453,8 +453,12 @@ console.log('7. engine.281 (a2) — sportsRung_ and the ladder sites');
       getCoreSimNeighborhoods_: () => ['Temescal', 'Downtown'], hoodNamesWithScene_: () => [], normHood_: h => h,
       culturalStatusByPop_: () => ({}), recordRipple_: () => {}, registerCulturalEntity_: () => {} });
     load(sb, 'phase07-evening-media/buildEveningFamous.js');
+    // engine.391: the config readers, then the stub pick again (utilityFunctions.js defines the real pickRandomSet_)
+    load(sb, 'utilities/utilityFunctions.js');
+    sb.pickRandomSet_ = (uniq) => { picked = uniq; throw new Error('STOP-AT-PICK'); };
     const headers = ['POPID', 'First', 'Last', 'Tier', 'ClockMode', 'Status', 'OriginGame', 'Neighborhood', 'TraitProfile', 'RoleType'];
-    const ctx = { summary: { cycleId: 112, sportsSeason: 'championship' }, config: {}, ledger: { headers, rows } };
+    const ctx = { summary: { cycleId: 112, sportsSeason: 'championship' },
+      config: { famousFameTilt: 0, famousPilotWeight: 0, famousCountMode: 'ladder' }, ledger: { headers, rows } };
     try { sb.buildEveningFamous_(ctx); } catch (e) { if (!/STOP-AT-PICK/.test(e.message)) throw e; }
     return picked || [];
   };
@@ -503,7 +507,9 @@ console.log('engine.297 — synthetic, non-canon Cultural_Ledger buckets');
   sb.registerCulturalEntity_ = (ctx, n) => registered.push(n);
   load(sb, 'phase07-evening-media/buildEveningFood.js');   // engine.387: the sighting venue reads the evening index (buildEveningFoodIndex_ / eveningMovedIds_)
   load(sb, 'phase07-evening-media/buildEveningFamous.js');
-  const make = data => ({ rng: () => 0.5, config: {}, summary: { cycleId: 112, season: 'Summer',
+  // engine.391: the config readers (utilityFunctions.js), then the stub pick again; the night keys at neutral
+  { const stubPick = sb.pickRandomSet_; load(sb, 'utilities/utilityFunctions.js'); sb.pickRandomSet_ = stubPick; }
+  const make = data => ({ rng: () => 0.5, config: { famousFameTilt: 0, famousPilotWeight: 0, famousCountMode: 'ladder' }, summary: { cycleId: 112, season: 'Summer',
     sportsCity: { band: 'top' }, sportsSeason: 'championship', isCreationDay: true, isFirstFriday: true,
     holiday: 'Thanksgiving', worldEvents: ['synthetic'], economicMood: 70,
     cityDynamics: { sentiment: 0.5, culturalActivity: 1.5, communityEngagement: 1.5 } },
@@ -575,9 +581,11 @@ console.log('engine.313 — synthetic, non-canon: one citizen, one fame row (rea
     shortId_: () => 'syn' + (++ids), inWorldStamp_: () => 'C113' });
   ['utilities/writeIntents.js', 'phase07-evening-media/updateMediaSpread.js', 'phase07-evening-media/updateTrendTrajectory.js',
     'phase03-population/updateCityTier.js', 'phase07-evening-media/culturalLedger.js'].forEach(f => load(rsb, f));
-  for (const fn of ['updateMediaSpread_', 'updateTrendTrajectory_', 'updateCityTier_']) {
-    const real = rsb[fn];
-    rsb[fn] = function (sheet, r) { helperCalls.push(fn + '@' + r); return real.apply(null, arguments); };
+  // engine.391 D4: trend / spread / tier are computed once per sighted row at the flush (culturalFameDerived_),
+  // from the final score, and queued as intents — no direct helper write inside the registrar any more
+  {
+    const real = rsb.culturalFameDerived_;
+    rsb.culturalFameDerived_ = function (ctx, acc, rowNum) { helperCalls.push('derived@' + rowNum); return real.apply(null, arguments); };
   }
   const LEDGER = [['POP-99101', 'Synthia', 'Arden'], ['POP-99102', 'Synthor', 'Bell']];
   // a fresh Cycle per run: mutable fake tab (the helpers write it direct), fresh ctx (resolver cache, registry, intents)
@@ -611,8 +619,8 @@ console.log('engine.313 — synthetic, non-canon: one citizen, one fame row (rea
   check('engine.313: CUL-ID, Name and UniverseLinks are never written; the row keeps its own FameCategory / CulturalDomain',
     !a.cells.some(u => [C('CUL-ID'), C('Name'), C('UniverseLinks'), C('FameCategory'), C('CulturalDomain')].includes(u.address.col)) &&
     a.v[1][C('Name') - 1] === 'Muralist Synthia Arden' && a.v[1][C('FameCategory') - 1] === 'artist');
-  check('engine.313: each direct helper runs once, on that row; the resolution is logged',
-    a.helpers.join() === 'updateMediaSpread_@2,updateTrendTrajectory_@2,updateCityTier_@2' && a.logs.some(l => /engine\.313/.test(l) && /CUL-SYN001/.test(l)),
+  check('engine.313: the derived cells are computed once, on that row, at the flush (engine.391 D4); the resolution is logged',
+    a.helpers.join() === 'derived@2' && a.logs.some(l => /engine\.313/.test(l) && /CUL-SYN001/.test(l)),
     a.helpers.join() + ' | ' + a.logs.join(' / '));
 
   for (const order of [[['Synthia Arden', 'artist'], ['Muralist Synthia Arden', 'artist']], [['Muralist Synthia Arden', 'artist'], ['Synthia Arden', 'artist']]]) {
@@ -622,8 +630,8 @@ console.log('engine.313 — synthetic, non-canon: one citizen, one fame row (rea
       b.keys.join() === 'row:2' && b.appends.length === 0 && mc.length === 1 && mc[0].values[0][0] === 5 && fsI.length === 1 &&
       fsI[0].values[0][0] === 47 && b.noFameBeforeFlush && onCol(b, 'LastSeenCycle').length === 1 && b.returned.every(x => x === 'CUL-SYN002') && rowsHit(b) === '2',
       JSON.stringify({ keys: b.keys, ap: b.appends.length, mc: mc.map(u => u.values[0][0]), fame: fsI.map(u => u.values[0][0]), rows: rowsHit(b) }));
-    check('engine.313: … and the helpers run once on that row (' + order[0][0] + ' first)',
-      b.helpers.join() === 'updateMediaSpread_@2,updateTrendTrajectory_@2,updateCityTier_@2', b.helpers.join());
+    check('engine.313: … and the derived cells are computed once on that row (' + order[0][0] + ' first)',
+      b.helpers.join() === 'derived@2', b.helpers.join());
   }
 
   // F1 — the selected row is the write target; no rescan by label
@@ -634,7 +642,7 @@ console.log('engine.313 — synthetic, non-canon: one citizen, one fame row (rea
     c1.returned.join() === 'CUL-SYN010,CUL-SYN011' && c1.keys.sort().join() === 'row:2,row:3' &&
     onCol(c1, 'MediaCount').map(u => u.address.row + ':' + u.values[0][0]).join() === '2:4,3:4' && c1.appends.length === 0 &&
     onCol(c1, 'FameScore').map(u => u.address.row + ':' + u.values[0][0]).join() === '2:6,3:41' &&
-    c1.helpers.join() === 'updateMediaSpread_@2,updateTrendTrajectory_@2,updateCityTier_@2,updateMediaSpread_@3,updateTrendTrajectory_@3,updateCityTier_@3',
+    c1.helpers.join() === 'derived@2,derived@3',
     JSON.stringify({ r: c1.returned, keys: c1.keys, mc: onCol(c1, 'MediaCount').map(u => u.address.row + ':' + u.values[0][0]),
       fs: onCol(c1, 'FameScore').map(u => u.address.row + ':' + u.values[0][0]), h: c1.helpers }));
   const c2 = run([row('CUL-SYN020', 'Photographer Synthia Arden', 'Photographer', 'artist', 'POP-99101', 10),
@@ -701,9 +709,10 @@ console.log('engine.313 — synthetic, non-canon: one citizen, one fame row (rea
       'phase03-population/updateCityTier.js', 'phase07-evening-media/culturalLedger.js',
       'phase07-evening-media/buildEveningFood.js',   // engine.387: the sighting venue reads the evening index
       'phase07-evening-media/buildEveningFamous.js'].forEach(f => load(bsb, f));
+    { const stubPick = bsb.pickRandomSet_; load(bsb, 'utilities/utilityFunctions.js'); bsb.pickRandomSet_ = stubPick; }   // engine.391 config readers
     bsb.decayCulturalFame_ = () => {};
     bsb.ensureCulturalLedger_ = () => sheet;
-    const ctx = { rng: () => 0.5, config: {}, summary: { cycleId: 113, economicMood: 50, isFirstFriday: true },
+    const ctx = { rng: () => 0.5, config: { famousFameTilt: 0, famousPilotWeight: 0, famousCountMode: 'ladder' }, summary: { cycleId: 113, economicMood: 50, isFirstFriday: true },
       ss: { getSheetByName: n => n === 'Cultural_Ledger' ? sheet : null },
       ledger: { headers: ['POPID', 'First', 'Last', 'Tier', 'ClockMode', 'Status', 'OriginGame', 'Neighborhood', 'TraitProfile', 'RoleType'],
         rows: [['POP-99101', 'Synthia', 'Arden', 3, 'ENGINE', 'Active', '', 'Downtown', '', '']] } };
@@ -861,8 +870,9 @@ console.log('engine.312 — synthetic, non-canon: fame from the paper (real cita
   check('engine.312 (R2.1 d): a Famous-phase throw → the flush still writes the paper (r2 40 +3 −1 = 42, r3 → 100, r5 → 0)',
     byRow(f.ctx) === '2:42,3:100,5:0', byRow(f.ctx));
   const src2 = fs.readFileSync(path.join(ROOT, 'phase01-config/godWorldEngine2.js'), 'utf8');
-  const order = src2.match(/safePhaseCall_\(ctx, 'Phase7-Famous'[^\n]*\n(?:\s*\/\/[^\n]*\n)*\s*safePhaseCall_\(ctx, 'Phase7-FameFlush', function\(\) \{ flushCulturalFame_\(ctx\); \}\);/g) || [];
-  check('engine.312 (R2.1 d): Phase7-FameFlush is its own phase right after Phase7-Famous at both entry points', order.length === 2, String(order.length));
+  // engine.391 D3: Phase7-Scandal sits between them (its fame hit lands in the same flush); nothing else may
+  const order = src2.match(/safePhaseCall_\(ctx, 'Phase7-Famous'[^\n]*\n(?:\s*\/\/[^\n]*\n)*\s*safePhaseCall_\(ctx, 'Phase7-Scandal', function\(\) \{ rollCitizenScandals_\(ctx\); \}\);\n(?:\s*\/\/[^\n]*\n)*\s*safePhaseCall_\(ctx, 'Phase7-FameFlush', function\(\) \{ flushCulturalFame_\(ctx\); \}\);/g) || [];
+  check('engine.312 (R2.1 d) + engine.391: Phase7-FameFlush is its own phase right after Phase7-Famous and Phase7-Scandal at both entry points', order.length === 2, String(order.length));
 
   // ── caller orders on one existing row: roster then sighting, sighting then roster → +1 and one set of sighting marks either way ──
   for (const seq of [['roster', 'sighting'], ['sighting', 'roster']]) {

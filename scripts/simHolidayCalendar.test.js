@@ -306,4 +306,117 @@ test('hook, civic-load factor and evening programming print the label (runtime)'
   assert.strictEqual(eve.summary.eveningMedia.specialProgramming, 'Christmas programming');
 });
 
+// ── engine.387 (builder 2026-12-09: "Quiet holidays"): each quiet day draws from its own list ──
+const QUIET = { 6: 'OpenCourtWeek', 27: 'SecondDawn', 12: 'SpringEquinox', 26: 'SummerSolstice', 38: 'FallEquinox', 33: 'BackToSchool' };
+function cityBox() {
+  const sb = { console, Logger: { log() {} }, Math, JSON, Object, Array, String, Number, Date, RegExp, Error, isFinite, isNaN, parseFloat, parseInt,
+    safeRand_: ctx => ctx.rng, recordRipple_: () => true };
+  vm.createContext(sb);
+  for (const rel of ['utilities/sportsWeekRecord.js', 'phase01-config/canonNeighborhoodLoader.js', 'phase04-events/buildCityEvents.js']) {
+    vm.runInContext(fs.readFileSync(path.join(root, rel), 'utf8'), sb, { filename: rel });
+  }
+  return sb;
+}
+function cityNight(sb, position, rng, over) {
+  const row = holidays.SIM_HOLIDAYS[position];
+  const S = Object.assign({ cycleId: 120, absoluteCycle: 120, season: 'Spring', weather: { type: 'clear', impact: 1 }, weatherMood: { perfectWeather: true },
+    worldEvents: [], cityDynamics: { sentiment: 0, publicSpaces: 1, culturalActivity: 1, communityEngagement: 1, nightlife: 1 }, economicMood: 50,
+    holiday: row ? row.name : 'none', holidayPriority: row ? row.priority : 'none', isFirstFriday: holidays.isFirstFridayCycle_(position),
+    isCreationDay: false, sportsWeek: {}, neighborhoodDynamics: {} }, over || {});
+  const ctx = { rng, config: {}, ss: { getSheetByName: () => null }, summary: S };
+  sb.buildCityEvents_(ctx);
+  return ctx.summary;
+}
+function mulberry32(seed) {
+  return function () { seed |= 0; seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+}
+const tagsOf = S => [].concat(...S.cityEventDetails.map(e => e.tags || []));
+const SEASONAL = t => t === 'source:season' || t === 'weather:clear' || t === 'mood:perfect';
+
+test('engine.387: each quiet holiday draws from its own list (pinned rng), and no season / clear / perfect event on any draw', () => {
+  const sb = cityBox();
+  for (const [position, name] of Object.entries(QUIET)) {
+    const pinned = cityNight(sb, Number(position), () => 0);
+    assert(pinned.cityEventDetails.some(e => (e.tags || []).includes('pool:' + name) && (e.tags || []).includes('source:holiday')), name + ': ' + JSON.stringify(pinned.cityEvents));
+    for (let seed = 1; seed <= 40; seed++) {
+      const S = cityNight(sb, Number(position), mulberry32(seed * 101 + Number(position)));
+      assert(!tagsOf(S).some(SEASONAL), name + ' drew a season / clear / perfect event: ' + JSON.stringify(S.cityEventDetails.filter(e => e.tags.some(SEASONAL)).map(e => e.name)));
+    }
+  }
+});
+
+test('engine.387: the six lists hold the 68 checked names, each hood on Neighborhood_Map, the oakland days at weight 2', () => {
+  const sb = cityBox();
+  const lists = sb.QUIET_HOLIDAY_EVENTS;
+  assert.deepStrictEqual(Object.keys(lists).sort(), Object.values(QUIET).sort());
+  const all = [].concat(...Object.values(lists));
+  assert.strictEqual(all.length, 68);
+  assert.strictEqual(new Set(all.map(e => e.name)).size, 68, 'a repeated title');
+  const hoods = new Set(fs.readFileSync(path.join(root, 'output/beats/Neighborhood_Map.jsonl'), 'utf8').trim().split('\n').map(l => JSON.parse(l).Neighborhood));
+  const off = all.filter(e => !hoods.has(e.neighborhood));
+  assert.deepStrictEqual(off, [], 'hoods off the map');
+  for (const trimmed of ['Dimond Voice Quilt', 'Dimond Pie Contest', 'Rockridge Herb Swap', 'Laurel Rain-Barrel Painting']) {
+    assert(all.some(e => e.name === trimmed), 'trimmed form missing: ' + trimmed);
+  }
+  // the weight convention, read off the pool the draw sees: an event's weight is its list's
+  for (const [position, name] of Object.entries(QUIET)) {
+    const S = cityNight(sb, Number(position), () => 0);
+    const own = S.cityEventDetails.filter(e => e.tags.includes('pool:' + name));
+    const want = holidays.SIM_HOLIDAYS[position].priority === 'oakland' ? 2 : 1;
+    assert(own.length && own.every(e => e.weight === want), name + ' weight ' + JSON.stringify(own.map(e => e.weight)));
+  }
+});
+
+test('engine.387: a quiet holiday on a First Friday (6, 26, 38) draws its first event from its own list; the carry keeps source:firstFriday', () => {
+  const sb = cityBox();
+  global.Logger = global.Logger || { log() {} };
+  global.playedClubPhase_ = require('../utilities/sportsWeekRecord.js').playedClubPhase_;
+  const { snapshotEveningForCarryForward_ } = require('../phase09-digest/finalizeCycleState.js');
+  for (const position of [6, 26, 38]) {
+    const name = QUIET[position];
+    assert(holidays.isFirstFridayCycle_(position), position + ' is a First Friday');
+    // 0.999 takes the pool's last entries (First Friday's, weight 3, added after the holiday's): without the reserved
+    // draw the first event would be a First Friday one
+    const S = cityNight(sb, position, () => 0.999);
+    assert(S.cityEventDetails[0].tags.includes('pool:' + name), name + ' first: ' + JSON.stringify(S.cityEventDetails[0]));
+    assert(S.cityEventDetails.slice(1).some(e => e.tags.includes('source:firstFriday')), name + ': no First Friday event drawn');
+    for (let seed = 1; seed <= 30; seed++) {
+      const R = cityNight(sb, position, mulberry32(seed * 7 + position));
+      assert(R.cityEventDetails[0].tags.includes('pool:' + name), name + ' seed ' + seed + ' first: ' + R.cityEventDetails[0].name);
+    }
+    const ctx = { summary: Object.assign(S, { nightlife: { vibe: 'art-scene', spotDetails: [] }, eveningFood: {}, famousSightings: [] }) };
+    snapshotEveningForCarryForward_(ctx);
+    const carried = ctx.summary.eveningSnapshot.cityEvents;
+    assert(carried[0].tags[0] === 'source:holiday' && carried[0].tags[1] === 'pool:' + name, JSON.stringify(carried[0]));
+    const ff = carried.filter(e => S.cityEventDetails.find(d => d.name === e.name).tags.includes('source:firstFriday'));
+    assert(ff.length && ff.every(e => e.tags[0] === 'source:firstFriday'), 'carried First Friday tags: ' + JSON.stringify(carried));
+  }
+});
+
+test('engine.387: a quiet holiday given an empty list is not a thinner week — season, clear and perfect pools run', () => {
+  const sb = cityBox();
+  sb.QUIET_HOLIDAY_EVENTS.SpringEquinox = [];
+  const seen = new Set();
+  let minCount = Infinity;
+  for (let seed = 1; seed <= 60; seed++) {
+    const S = cityNight(sb, 12, mulberry32(seed * 13));
+    tagsOf(S).forEach(t => seen.add(t));
+    minCount = Math.min(minCount, S.cityEventDetails.length);
+    assert(!tagsOf(S).includes('pool:SpringEquinox'));
+  }
+  assert(seen.has('source:season') && seen.has('weather:clear') && seen.has('mood:perfect'), JSON.stringify([...seen]));
+  const sbNone = cityBox();
+  let noneFloor = Infinity;
+  for (let seed = 1; seed <= 60; seed++) noneFloor = Math.min(noneFloor, cityNight(sbNone, 13, mulberry32(seed * 13)).cityEventDetails.length);
+  assert(minCount >= noneFloor && noneFloor === 3, minCount + ' vs a none week\'s ' + noneFloor);
+  // the named holidays that had lists before keep the season pool out
+  for (const position of [7, 15, 19, 25, 44, 47, 51, 52, 1]) {
+    for (let seed = 1; seed <= 10; seed++) {
+      const S = cityNight(cityBox(), position, mulberry32(seed * 3 + position));
+      assert(!tagsOf(S).some(SEASONAL), holidays.SIM_HOLIDAYS[position].name + ' drew a season / clear / perfect event');
+    }
+  }
+});
+
 console.log(passed + ' tests passed');

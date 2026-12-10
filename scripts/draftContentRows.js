@@ -507,7 +507,7 @@ async function main() {
 
   if (report.written.length) {
     await api.spreadsheets.values.append({
-      spreadsheetId: args.sheetId, range: 'Event_Content_Ledger!A1',
+      spreadsheetId: args.sheetId, range: "'Event_Content_Ledger'!A:A", // infrastructure.22: anchor on column A (G-EC70 class; the tab proven 2026-12-08)
       valueInputOption: 'RAW',
       requestBody: { values: report.written.map(c => [c.kind, c.poolKey, c.slot, c.text, c.weight, c.conditions, c.tags, c.grain, args.active]) }
     });

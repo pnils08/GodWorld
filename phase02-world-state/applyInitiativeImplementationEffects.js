@@ -1013,7 +1013,8 @@ function applyInitiativeImplementationEffects_(ctx) {
     }
     S.treasury = { balance: Math.round(treasury.balance), cycle: treasury.cycle,
       entries: treasury.entries.length, underfunded: treasury.underfunded,
-      lastTaxCycle: treasury.lastTaxCycle || 0 }; // engine.271: later phases post revenue against this balance
+      lastTaxCycle: treasury.lastTaxCycle || 0, // engine.271: later phases post revenue against this balance
+      lastBusinessTaxCycle: treasury.lastBusinessTaxCycle || 0 }; // engine.386
   }
   S.civicStanding = standingSlice;
   S.civicUpkeep = { cycle: implCycle, rows: upkeepSlice,
@@ -1301,7 +1302,7 @@ var TREASURY_HEADERS_ = ['Cycle', 'Entry', 'Amount', 'Counterparty', 'BalanceAft
 
 /** Read the ledger: balance, and which counterparties were ever appropriated. Pure over rows. */
 function readTreasuryLedger_(rows) {
-  var out = { balance: 0, empty: true, appropriated: {}, revenueCycles: {}, taxLanded: false, lastTaxCycle: 0 };
+  var out = { balance: 0, empty: true, appropriated: {}, revenueCycles: {}, taxLanded: false, lastTaxCycle: 0, lastBusinessTaxCycle: 0 };
   if (!rows || rows.length < 2) return out;
   var h = rows[0];
   var iC = h.indexOf('Cycle'), iE = h.indexOf('Entry'), iP = h.indexOf('Counterparty'), iB = h.indexOf('BalanceAfter');
@@ -1323,6 +1324,12 @@ function readTreasuryLedger_(rows) {
     if (e === 'REVENUE' && cp === 'PROPERTY-TAX') {
       out.taxLanded = true;
       out.lastTaxCycle = Math.max(out.lastTaxCycle, Number(rows[r][iC]) || 0);
+    }
+    // engine.386: the business tax is collected by the business step, not inside the property-tax
+    // call, so it keeps its own last Cycle — a property tax day that failed and is retried on a
+    // moved dial must not bill the firms a second time.
+    if (e === 'REVENUE' && cp === 'BUSINESS-TAX') {
+      out.lastBusinessTaxCycle = Math.max(out.lastBusinessTaxCycle, Number(rows[r][iC]) || 0);
     }
   }
   return out;
@@ -1352,6 +1359,37 @@ function cityRevenueConfig_(ctx) {
     out[k] = v;
   }
   return out;
+}
+
+// engine.386 — tax day, asked the same way by both collectors. The week of the sim year is
+// World_Config taxDayCyclePosition (0 = never); `lastCycle` is the last Cycle this payer class
+// was billed (property: S.treasury.lastTaxCycle; business: S.treasury.lastBusinessTaxCycle) —
+// inside TAX_DAY_MIN_GAP Cycles of it nobody is billed again (a moved dial or a repeated
+// position cannot bill twice in a year).
+var TAX_DAY_MIN_GAP = 26;
+function taxDayDue_(ctx, cycle, cfg, lastCycle) {
+  var S = (ctx && ctx.summary) || {};
+  var position = Number(S.cycleOfYear) || (((cycle - 1) % 52) + 1);
+  if (!(cfg.taxDayCyclePosition > 0) || position !== cfg.taxDayCyclePosition) return false;
+  var last = Number(lastCycle) || 0;
+  return !(last > 0 && cycle - last < TAX_DAY_MIN_GAP);
+}
+
+// The business-tax rate the business step applies this Cycle: World_Config businessTaxRate on
+// tax day, 0 on every other Cycle. A tax day with no treasury charges no firm — the city has
+// nowhere to book the money — and says so in Engine_Errors.
+function businessTaxRateToday_(ctx, cycle) {
+  var cfg = cityRevenueConfig_(ctx);
+  if (!(cfg.businessTaxRate > 0)) return 0;
+  var t = ctx && ctx.summary ? ctx.summary.treasury : null;
+  if (!taxDayDue_(ctx, cycle, cfg, t ? t.lastBusinessTaxCycle : 0)) return 0;
+  if (!t || !isFinite(Number(t.balance))) {
+    var lost = new Error('engine.386 tax day: no treasury this fire — no firm charged business tax');
+    if (typeof logEngineError_ === 'function') logEngineError_(ctx, 'BusinessTax', lost);
+    else if (typeof Logger !== 'undefined') Logger.log(lost.message);
+    return 0;
+  }
+  return cfg.businessTaxRate;
 }
 
 // A fine in dollars: yearly income x the level's rate, capped. Levels: ticket,

@@ -1,0 +1,27 @@
+HELD MOVED POP-00341 74544 → 29818 | Active → Retired | Tea House Owner → Retired Tea House Owner | SELF_EMPLOYED →  | senior → retired
+held 37: Income moved 1
+all Income moves 35 | predicted floor moves seen 14 of 15
+  other POP-00048 | 185128 | 185607 | Active→Active | Corporate Accountant
+  other POP-00169 | 94050 | 94098 | Active→Active | Flower Shop Owner
+  other POP-00341 | 74544 | 29818 | Active→Retired | Tea House Owner → Retired Tea House Owner
+  other POP-01092 | 84906815 | 84999845 | Active→Active | Managing Partner, Coastline Co
+  other POP-01095 | 36102694 | 36140344 | Active→Active | Managing Partner, Northgate Co
+  other POP-01096 | 27628950 | 27712812 | Active→Active | Principal, Oakland Tech Collec
+  other POP-01097 | 19022914 | 19067458 | Active→Active | Principal, Pacific Standard Ar
+  other POP-01098 | 13248005 | 13289591 | Active→Active | Principal, Ridgeline Studio
+  other POP-01099 | 8241179 | 8253780 | Active→Active | Principal, Coliseum District D
+  other POP-01106 | 1035185 | 1041263 | Active→Active | Founder, Ridgeline Ventures
+  other POP-01107 | 199017 | 202287 | Active→Active | Co-Founder, Gridiron Analytics
+  other POP-01108 | 199017 | 202287 | Active→Active | Co-Founder, Gridiron Analytics
+  other POP-01109 | 1776619 | 1806997 | Active→Active | Founder, Oakmesh Systems
+  other POP-01110 | 2437683 | 2446999 | Active→Active | Founder, Portside Bio
+  other POP-01111 | 337944 | 341615 | Active→Active | Founder, Tenth Street Digital
+  other POP-01134 | 642692 | 644018 | Active→Active | Owner, Claremont Table
+  other POP-01248 | 116203 | 116442 | Active→Active | Owner, Seventh Street Rail Sup
+  other POP-01249 | 360927 | 361114 | Active→Active | Owner, Marquee Grocer
+  other POP-01258 | 991689 | 996111 | Active→Active | Owner, Blue Lantern Bar
+  other POP-01259 | 95896 | 1036968 | Active→Active | Founder, SpeedyBurger
+  other POP-01260 | 78000 | 951571 | Active→Active | Owner, OakHouse
+  predicted, not moved: POP-00239
+run log ~120 no wealth line
+Engine_Errors rows 10

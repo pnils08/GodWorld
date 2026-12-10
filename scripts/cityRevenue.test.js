@@ -20,6 +20,10 @@ global.safeRand_ = (ctx) => ctx.rng;
 const appends = [];
 global.queueAppendIntent_ = (ctx, tab, row, reason, domain, priority) => { appends.push({ tab, row, reason, domain, priority }); };
 global.queueCellIntent_ = () => {};
+const ranges = [];   // engine.386: the business step's Business_Ledger range intent
+global.queueRangeIntent_ = (ctx, tab, r, c, values, reason, domain, priority) => { ranges.push({ tab, r, c, values, priority }); };
+global.queueEnsureTabIntent_ = () => {};
+global.MINT_GAME_TEAMS_ = [];
 global.recordRipple_ = () => {};
 global.recordHookRipple_ = () => {};
 global.requireTab_ = (ss, n) => ss.getSheetByName(n);
@@ -37,10 +41,12 @@ global.nudgesForEvent_ = M.nudgesForEvent_; global.nudgesForReflection_ = M.nudg
 const SRC = ['../phase01-config/advanceSimulationCalendar.js', '../phase02-world-state/applyInitiativeImplementationEffects.js',
   '../phase05-citizens/civicInitiativeEngine.js', '../phase02-world-state/loadNeighborhoodState.js',
   '../phase05-citizens/generationalWealthEngine.js', '../phase05-citizens/judicialLifecycle.js',
-  '../phase04-events/chaosCarsEngine.js', '../phase01-config/engine94SheetContract.js'].map(read).join('\n');
+  '../phase04-events/chaosCarsEngine.js', '../phase01-config/engine94SheetContract.js',
+  '../phase05-citizens/applyBusinessDynamics.js'].map(read).join('\n');   // engine.386: the real business step against the real treasury
 const E = new Function(SRC + '\nreturn { cityFine_, cityChargeNetWorth_, cityRevenueConfig_, postTreasuryRevenue_, cityHoodMultipliers_, ' +
   'readTreasuryLedger_, ENGINE271_KEYS, ENGINE271_CONFIG_SEEDS, ensureEngine271Config_, judicialSettleFine_, cityCourtRevenue_, ' +
-  'chaosTicketFine_, CHAOS_TICKET_OUTCOMES, collectPropertyTax_, homeCarries_, homeAnnualTax_, HOME_PRICE_TO_RENT, HOME_CARRY_MAX };')();
+  'chaosTicketFine_, CHAOS_TICKET_OUTCOMES, collectPropertyTax_, homeCarries_, homeAnnualTax_, HOME_PRICE_TO_RENT, HOME_CARRY_MAX, ' +
+  'taxDayDue_, businessTaxRateToday_, TAX_DAY_MIN_GAP, applyBusinessDynamics_, ENGINE96_CONFIG_SEEDS, ENGINE356_CONFIG_SEEDS, ENGINE178_CONFIG_SEEDS };')();
 
 let passed = 0, failed = 0;
 function assert(label, cond, detail) {
@@ -74,7 +80,8 @@ function makeCtx(rows, o) {
     ledger: { headers: HEAD.slice(), rows: rows, dirty: false },
     summary: {
       simYear: 2042, cycleOfYear: o.position != null ? o.position : 16,
-      treasury: o.noTreasury ? undefined : { balance: o.balance != null ? o.balance : 1000000, cycle: o.cycle || 120, entries: 0, lastTaxCycle: o.lastTax || 0 },
+      treasury: o.noTreasury ? undefined : { balance: o.balance != null ? o.balance : 1000000, cycle: o.cycle || 120, entries: 0, lastTaxCycle: o.lastTax || 0, lastBusinessTaxCycle: o.lastBizTax || 0 },
+      businessTax: o.businessTax,
       careJusticeDemand: o.noDemand ? undefined : { hoods: o.demand || {
         Rockridge: { judicialIntakes: 2, ratePopulation: 19000, trackedResidents: 95 },
         Downtown: { judicialIntakes: 3, ratePopulation: 24000, trackedResidents: 80 },
@@ -308,7 +315,7 @@ console.log('\n10. tax day:');
   assert('10.11b a tax day that collects nothing still posts its row — the day is on the tab', res.taxDay && res.collected === 0 && treasuryRows().length === 1 && treasuryRows()[0][3] === 'PROPERTY-TAX' && treasuryRows()[0][2] === 0 && w.ctx.summary.treasury.lastTaxCycle === 120);
 
   // hooks: the desks hear about tax day through the deck
-  w = world({ business: [['BIZ_ID', 'Name', 'Annual_Revenue'], ['B1', 'x', 4000000]], cfg: { businessTaxRate: 0.01 } });
+  w = world({ business: [['BIZ_ID', 'Name', 'Annual_Revenue'], ['B1', 'x', 4000000]], cfg: { businessTaxRate: 0.01 }, businessTax: { total: 40000, firms: 1, rate: 0.01 } });
   res = E.collectPropertyTax_(w.ctx.ss, w.ctx, 120);
   let hk = w.ctx.summary.storyHooks || [];
   const cityHook = hk.filter(x => x.hookType === 'TAX_DAY' && x.neighborhood === '');
@@ -344,13 +351,83 @@ console.log('\n10. tax day:');
   w = world({ hoodState: { Rockridge: { medianRent: 4000 }, Downtown: { medianRent: 3000 } } });
   E.collectPropertyTax_(w.ctx.ss, w.ctx, 120);
   assert('10.20 a hood off the map is taxed on the price the house was bought at', nwOf(byPop(w, 'B1')) === 0 && /paid \$9000/.test(lifeOf(byPop(w, 'B1'))), lifeOf(byPop(w, 'B1')));
+  // engine.386: the business tax is the business step's — this function never sums the ledger or posts it
   const BZ = [['BIZ_ID', 'Name', 'Annual_Revenue'], ['B1', 'x', 4000000], ['B2', 'y', 6000000], ['B3', 'z', '']];
-  w = world({ business: BZ });
-  res = E.collectPropertyTax_(w.ctx.ss, w.ctx, 120);
-  assert('10.21 business tax at rate 0: no row', res.businessTax === 0 && treasuryRows().length === 1);
   w = world({ business: BZ, cfg: { businessTaxRate: 0.01 } });
   res = E.collectPropertyTax_(w.ctx.ss, w.ctx, 120);
-  assert('10.22 with a rate, business tax is that share of ledger revenue, unscaled, in its own row', res.businessTax === 100000 && treasuryRows().length === 2 && treasuryRows()[1][3] === 'BUSINESS-TAX' && treasuryRows()[1][2] === 100000);
+  assert('10.21 a rate and a ledger but no business step this fire: no BUSINESS-TAX row, no number, no clause in the city line', res.businessTax === 0 && treasuryRows().length === 1 &&
+    treasuryRows()[0][3] === 'PROPERTY-TAX' && !/business tax/.test((w.ctx.summary.storyHooks || [])[0].text));
+  w = world({ business: BZ, cfg: { businessTaxRate: 0.01 }, businessTax: { total: 100000, firms: 2, rate: 0.01 } });
+  res = E.collectPropertyTax_(w.ctx.ss, w.ctx, 120);
+  assert('10.22 the business step collected: the number rides the result and the city line; this function still posts no BUSINESS-TAX row', res.businessTax === 100000 && treasuryRows().length === 1 &&
+    /and \$100K in business tax/.test((w.ctx.summary.storyHooks || [])[0].text), JSON.stringify(treasuryRows()));
+})();
+
+console.log('\n10b. engine.386 — the business tax leaves the firm (the real business step, the real treasury):');
+(function () {
+  const ctxAt = (o) => ({ config: Object.assign({}, CFG, o.cfg || {}), summary: { cycleOfYear: o.position, treasury: o.treasury } });
+  const TR = (o) => Object.assign({ balance: 1000, cycle: 120, entries: 0, lastTaxCycle: 0, lastBusinessTaxCycle: 0 }, o || {});
+  assert('10b.1 tax day is the dial\'s week of the year; 0 = never; inside 26 Cycles of the last one it is not due', E.TAX_DAY_MIN_GAP === 26 &&
+    E.taxDayDue_(ctxAt({ position: 16 }), 120, CFG, 0) === true && E.taxDayDue_(ctxAt({ position: 15 }), 119, CFG, 0) === false &&
+    E.taxDayDue_(ctxAt({ position: 16 }), 120, Object.assign({}, CFG, { taxDayCyclePosition: 0 }), 0) === false &&
+    E.taxDayDue_(ctxAt({ position: 16 }), 120, CFG, 110) === false && E.taxDayDue_(ctxAt({ position: 16 }), 120, CFG, 94) === true &&
+    E.taxDayDue_({ summary: {} }, 120, CFG, 0) === true);
+  const on = { businessTaxRate: 0.01 };
+  assert('10b.2 the business rate today: the dial on tax day, 0 on any other Cycle, 0 with the rate off', E.businessTaxRateToday_(ctxAt({ position: 16, cfg: on, treasury: TR() }), 120) === 0.01 &&
+    E.businessTaxRateToday_(ctxAt({ position: 15, cfg: on, treasury: TR() }), 119) === 0 && E.businessTaxRateToday_(ctxAt({ position: 16, treasury: TR() }), 120) === 0);
+  assert('10b.3 the firms have their own last tax Cycle: billed inside half a year → not again; a property tax day inside half a year does not stand in for it',
+    E.businessTaxRateToday_(ctxAt({ position: 16, cfg: on, treasury: TR({ lastBusinessTaxCycle: 110 }) }), 120) === 0 &&
+    E.businessTaxRateToday_(ctxAt({ position: 16, cfg: on, treasury: TR({ lastTaxCycle: 110 }) }), 120) === 0.01);
+  errors.length = 0;
+  assert('10b.4 tax day with no treasury: no firm is charged, and Engine_Errors says so', E.businessTaxRateToday_(ctxAt({ position: 16, cfg: on }), 120) === 0 &&
+    errors.length === 1 && /no treasury this fire — no firm charged business tax/.test(errors[0].message), JSON.stringify(errors));
+  errors.length = 0;
+  assert('10b.5 no treasury on an ordinary Cycle is not an error', E.businessTaxRateToday_(ctxAt({ position: 15, cfg: on }), 119) === 0 && errors.length === 0);
+  const TH = ['Cycle', 'Entry', 'Amount', 'Counterparty', 'BalanceAfter', 'Note'];
+  const led = E.readTreasuryLedger_([TH, [68, 'REVENUE', 5, 'PROPERTY-TAX', 5, ''], [120, 'REVENUE', 9, 'BUSINESS-TAX', 14, ''], [120, 'REVENUE', 1, 'COURT', 15, '']]);
+  assert('10b.6 the ledger read keeps the two apart: a BUSINESS-TAX row sets the firms\' last Cycle, never the households\'', led.lastBusinessTaxCycle === 120 && led.lastTaxCycle === 68 && led.balance === 15);
+  assert('10b.7 a ledger with no BUSINESS-TAX row: the firms have never been billed', E.readTreasuryLedger_([TH, [68, 'REVENUE', 5, 'PROPERTY-TAX', 5, '']]).lastBusinessTaxCycle === 0);
+
+  // end to end: the business step, then tax day, on one fire
+  const BCFG = {};
+  [E.ENGINE96_CONFIG_SEEDS, E.ENGINE356_CONFIG_SEEDS, E.ENGINE178_CONFIG_SEEDS].forEach(t => t.forEach(r => { BCFG[r[0]] = r[1]; }));
+  const BH = ['BIZ_ID', 'Name', 'Sector', 'Neighborhood', 'Employee_Count', 'Avg_Salary', 'Annual_Revenue', 'Growth_Rate', 'Key_Personnel'];
+  const FIRMS = [BH, ['B1', 'x', 'Retail', 'Rockridge', 4, 40000, 4000000, 2, ''], ['B2', 'y', 'Tech', 'Downtown', 9, 90000, 6000050, 3, ''], ['B3', 'z', 'Retail', 'Rockridge', 2, 30000, '', 1, '']];
+  const HH = ['HouseholdId', 'HeadOfHousehold', 'HouseholdType', 'Members', 'Neighborhood', 'HousingType', 'MonthlyRent', 'HousingCost', 'HouseholdIncome', 'FormedCycle', 'DissolvedCycle', 'Status'];
+  const HHX = [HH, ['H1', 'A1', 'family', JSON.stringify(['A1']), 'Rockridge', 'owned', 5000, 900000, 200000, 90, '', 'active']];
+  const fire = (o) => {
+    o = o || {};
+    const rows = [row('A1', { nw: 300000, hood: 'Rockridge' })];
+    const ctx = makeCtx(rows, Object.assign({ households: HHX, business: FIRMS, cfg: Object.assign({}, BCFG, { businessTaxRate: 0.01 }) }, o));
+    ctx.summary.cycleId = o.cycleNo || 120; ranges.length = 0;
+    const out = E.applyBusinessDynamics_(ctx);
+    let tax = null, threw = '';
+    try { tax = E.collectPropertyTax_(ctx.ss, ctx, o.cycleNo || 120); } catch (e) { threw = e.message; }
+    return { ctx, out, tax, threw, vals: ranges.length ? ranges[0].values : null, tr: treasuryRows() };
+  };
+  const base = fire({ cfg: Object.assign({}, BCFG, { businessTaxRate: 0 }) });
+  const f = fire();
+  const paid = base.vals.reduce((t, v, i) => t + (v[0] === '' ? 0 : v[0] - f.vals[i][0]), 0);
+  assert('10b.8 one fire: each firm with revenue ends 1% of its stored revenue lower than with the rate off; growth untouched', base.vals[0][0] - f.vals[0][0] === 40000 && base.vals[1][0] - f.vals[1][0] === 60001 &&
+    f.vals[2][0] === '' && f.vals.every((v, i) => v[1] === base.vals[i][1]), JSON.stringify([base.vals, f.vals]));
+  const bt = f.tr.filter(r => r[3] === 'BUSINESS-TAX');
+  assert('10b.9 one BUSINESS-TAX row, equal to what the firms paid, ahead of PROPERTY-TAX; the balance carries both', bt.length === 1 && bt[0][2] === paid && paid === 100001 &&
+    f.tr.map(r => r[3]).join() === 'BUSINESS-TAX,PROPERTY-TAX' && f.tr[0][4] === 1000000 + paid && f.tr[1][4] === 1000000 + paid + f.tr[1][2], JSON.stringify(f.tr));
+  assert('10b.10 the city\'s tax-day line carries the firms\' number; both sides stamp their own Cycle', f.tax.businessTax === paid && /and \$100K in business tax/.test(f.ctx.summary.storyHooks[0].text) &&
+    f.ctx.summary.treasury.lastBusinessTaxCycle === 120 && f.ctx.summary.treasury.lastTaxCycle === 120, f.ctx.summary.storyHooks[0].text);
+  assert('10b.11 rate off: no BUSINESS-TAX row, no clause', base.tr.map(r => r[3]).join() === 'PROPERTY-TAX' && !/business tax/.test(base.ctx.summary.storyHooks[0].text));
+  const pf = fire({ noDemand: true });
+  assert('10b.12 the property side throws on tax day (no hood table): the firms have still paid and the city was still credited, to the dollar', /careJusticeDemand missing/.test(pf.threw) &&
+    pf.tr.length === 1 && pf.tr[0][3] === 'BUSINESS-TAX' && pf.tr[0][2] === 100001 && base.vals[0][0] - pf.vals[0][0] === 40000 && pf.ctx.summary.treasury.lastBusinessTaxCycle === 120 && pf.ctx.summary.treasury.lastTaxCycle === 0);
+  const retry = fire({ cycleNo: 125, position: 21, cycle: 125, lastBizTax: 120, cfg: Object.assign({}, BCFG, { businessTaxRate: 0.01, taxDayCyclePosition: 21 }) });
+  const retryBase = fire({ cycleNo: 125, position: 21, cycle: 125, lastBizTax: 120, cfg: Object.assign({}, BCFG, { businessTaxRate: 0, taxDayCyclePosition: 21 }) });
+  assert('10b.13 the dial moved to retry the households five Cycles on: they pay, the firms are not billed twice', retry.tax.taxDay === true && retry.tr.map(r => r[3]).join() === 'PROPERTY-TAX' &&
+    JSON.stringify(retry.vals) === JSON.stringify(retryBase.vals) && retry.ctx.summary.businessTax === undefined, JSON.stringify(retry.tr));
+  const off = fire({ cycleNo: 119, position: 15, cycle: 119 });
+  const offBase = fire({ cycleNo: 119, position: 15, cycle: 119, cfg: Object.assign({}, BCFG, { businessTaxRate: 0 }) });
+  assert('10b.14 any other week the business step writes what it wrote before the tax existed', JSON.stringify(off.vals) === JSON.stringify(offBase.vals) && off.tr.length === 0 && off.ctx.summary.businessTax === undefined);
+  const nt = fire({ noTreasury: true });
+  assert('10b.15 tax day with no treasury: no firm is debited, nothing is posted', JSON.stringify(nt.vals) === JSON.stringify(base.vals) && nt.tr.length === 0 && nt.ctx.summary.businessTax === undefined && /no treasury/.test(nt.threw));
 })();
 
 console.log('\n11. the tax in the price of owning:');

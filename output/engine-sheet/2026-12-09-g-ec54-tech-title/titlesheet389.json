@@ -1,0 +1,4279 @@
+{
+ "taken": "C119 live, snap389 2026-12-09 01:03 CST",
+ "tablePlacedTitles": 233,
+ "tablePlacedRows": 302,
+ "candidates": 79,
+ "bands": {
+  "Port & Labor": {
+   "min": 82000,
+   "med": 105000,
+   "max": 130000
+  },
+  "Construction & Baylight": {
+   "min": 88000,
+   "med": 110000,
+   "max": 140000
+  },
+  "Transit & Infrastructure": {
+   "min": 68000,
+   "med": 85000,
+   "max": 105000
+  },
+  "Healthcare": {
+   "min": 88000,
+   "med": 112000,
+   "max": 135000
+  },
+  "Education": {
+   "min": 72000,
+   "med": 95000,
+   "max": 125000
+  },
+  "Tech & Innovation": {
+   "min": 145000,
+   "med": 192000,
+   "max": 245000
+  },
+  "Small Business": {
+   "min": 42000,
+   "med": 62000,
+   "max": 98000
+  },
+  "Creative & Arts": {
+   "min": 38000,
+   "med": 58000,
+   "max": 92000
+  },
+  "Professional": {
+   "min": 72000,
+   "med": 122000,
+   "max": 155000
+  },
+  "Government & Civic": {
+   "min": 72000,
+   "med": 88000,
+   "max": 112000
+  },
+  "Faith & Community": {
+   "min": 52000,
+   "med": 68000,
+   "max": 85000
+  },
+  "2041-Specific": {
+   "min": 105000,
+   "med": 138000,
+   "max": 175000
+  },
+  "Trades": {
+   "min": 68000,
+   "med": 88000,
+   "max": 112000
+  },
+  "Food & Culture": {
+   "min": 45000,
+   "med": 75000,
+   "max": 110000
+  },
+  "The Vulnerable": {
+   "min": 55000,
+   "med": 72000,
+   "max": 90000
+  }
+ },
+ "sheet": [
+  {
+   "title": "Pianist, Philanthropist",
+   "word": "Pianist",
+   "rule": 10,
+   "fieldNow": "Creative & Arts",
+   "people": [
+    {
+     "pop": "POP-00002",
+     "name": "Amara Keane",
+     "status": "Active",
+     "tier": "3",
+     "clock": "ENGINE",
+     "stage": "mid-career",
+     "income": 180599,
+     "tags": "Professional",
+     "emp": "SELF_EMPLOYED",
+     "empName": "",
+     "empSector": "",
+     "empField": null,
+     "priceNow": 68100,
+     "nextFireNow": 180599
+    }
+   ],
+   "options": [
+    {
+     "field": "Professional",
+     "why": [
+      "tag POP-00002"
+     ],
+     "people": [
+      {
+       "pop": "POP-00002",
+       "price": 110100,
+       "nextFireNow": 180599,
+       "nextFireUnder": 180599,
+       "moves": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Casino Manager",
+   "word": "Casino",
+   "rule": 14,
+   "fieldNow": "Small Business",
+   "people": [
+    {
+     "pop": "POP-00027",
+     "name": "Philly Rodriguez",
+     "status": "Active",
+     "tier": "3",
+     "clock": "ENGINE",
+     "stage": "mid-career",
+     "income": 200000,
+     "tags": "Small Business",
+     "emp": "BIZ-00100",
+     "empName": "Oakland Casino Town",
+     "empSector": "Nightlife & Entertainment",
+     "empField": "Creative & Arts",
+     "priceNow": 74500,
+     "nextFireNow": 200000
+    }
+   ],
+   "options": [
+    {
+     "field": "Creative & Arts",
+     "why": [
+      "employer POP-00027"
+     ],
+     "people": [
+      {
+       "pop": "POP-00027",
+       "price": 66800,
+       "nextFireNow": 200000,
+       "nextFireUnder": 200000,
+       "moves": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Chief Legal Counsel",
+   "word": "Legal",
+   "rule": 6,
+   "fieldNow": "Professional",
+   "people": [
+    {
+     "pop": "POP-00039",
+     "name": "Simone Ellis",
+     "status": "Active",
+     "tier": "4",
+     "clock": "CIVIC",
+     "stage": "senior",
+     "income": 174308,
+     "tags": "Government & Civic",
+     "emp": "BIZ-00017",
+     "empName": "City of Oakland",
+     "empSector": "Municipal Government",
+     "empField": "Government & Civic",
+     "priceNow": 133000,
+     "nextFireNow": 174308
+    }
+   ],
+   "options": [
+    {
+     "field": "Government & Civic",
+     "why": [
+      "tag POP-00039",
+      "employer POP-00039"
+     ],
+     "people": [
+      {
+       "pop": "POP-00039",
+       "price": 104900,
+       "nextFireNow": 174308,
+       "nextFireUnder": 174308,
+       "moves": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Director, Baylight Redevelopment Authority",
+   "word": "Redevelopment",
+   "rule": 3,
+   "fieldNow": "Government & Civic",
+   "people": [
+    {
+     "pop": "POP-00041",
+     "name": "Keisha Ramos",
+     "status": "Active",
+     "tier": "2",
+     "clock": "CIVIC",
+     "stage": "mid-career",
+     "income": 164685,
+     "tags": "Government & Civic",
+     "emp": "BIZ-00020",
+     "empName": "Baylight Construction Authority",
+     "empSector": "Construction",
+     "empField": "Construction & Baylight",
+     "priceNow": 88200,
+     "nextFireNow": 164685
+    }
+   ],
+   "options": [
+    {
+     "field": "Construction & Baylight",
+     "why": [
+      "employer POP-00041"
+     ],
+     "people": [
+      {
+       "pop": "POP-00041",
+       "price": 109200,
+       "nextFireNow": 164685,
+       "nextFireUnder": 164685,
+       "moves": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Public Safety",
+   "word": "Public Safety",
+   "rule": 3,
+   "fieldNow": "Government & Civic",
+   "people": [
+    {
+     "pop": "POP-00057",
+     "name": "Rachel Torres",
+     "status": "Active",
+     "tier": "2",
+     "clock": "MEDIA",
+     "stage": "mid-career",
+     "income": 109000,
+     "tags": "Creative & Arts",
+     "emp": "BIZ-00018",
+     "empName": "Bay Tribune",
+     "empSector": "Media & Journalism",
+     "empField": "Creative & Arts",
+     "priceNow": 99800,
+     "nextFireNow": 109000
+    }
+   ],
+   "options": [
+    {
+     "field": "Creative & Arts",
+     "why": [
+      "tag POP-00057",
+      "employer POP-00057"
+     ],
+     "people": [
+      {
+       "pop": "POP-00057",
+       "price": 75700,
+       "nextFireNow": 109000,
+       "nextFireUnder": 109000,
+       "moves": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Landscape Architect",
+   "word": "Landscap",
+   "rule": 9,
+   "fieldNow": "Construction & Baylight",
+   "people": [
+    {
+     "pop": "POP-00132",
+     "name": "Tobias Jurko",
+     "status": "Active",
+     "tier": "4",
+     "clock": "ENGINE",
+     "stage": "senior",
+     "income": 123200,
+     "tags": "Professional",
+     "emp": "BIZ-00089",
+     "empName": "Atlas Bay Architects",
+     "empSector": "Architecture",
+     "empField": "Creative & Arts",
+     "priceNow": 118000,
+     "nextFireNow": 123300
+    }
+   ],
+   "options": [
+    {
+     "field": "Professional",
+     "why": [
+      "tag POP-00132"
+     ],
+     "people": [
+      {
+       "pop": "POP-00132",
+       "price": 115100,
+       "nextFireNow": 123300,
+       "nextFireUnder": 123400,
+       "moves": true
+      }
+     ]
+    },
+    {
+     "field": "Creative & Arts",
+     "why": [
+      "employer POP-00132"
+     ],
+     "people": [
+      {
+       "pop": "POP-00132",
+       "price": 71400,
+       "nextFireNow": 123300,
+       "nextFireUnder": 143000,
+       "moves": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Sea Level Monitoring Technician",
+   "word": "Technician",
+   "rule": 5,
+   "fieldNow": "Tech & Innovation",
+   "people": [
+    {
+     "pop": "POP-00135",
+     "name": "Mina Linas",
+     "status": "Active",
+     "tier": "4",
+     "clock": "ENGINE",
+     "stage": "mid-career",
+     "income": 166251,
+     "tags": "2041-Specific",
+     "emp": "BIZ-00002",
+     "empName": "DigitalOcean",
+     "empSector": "Cloud Infrastructure",
+     "empField": "Tech & Innovation",
+     "priceNow": 193300,
+     "nextFireNow": 166251
+    },
+    {
+     "pop": "POP-00195",
+     "name": "Lonzo Jailon",
+     "status": "Active",
+     "tier": "4",
+     "clock": "ENGINE",
+     "stage": "senior",
+     "income": 285600,
+     "tags": "2041-Specific",
+     "emp": "UNTRACKED",
+     "empName": "",
+     "empSector": "",
+     "empField": null,
+     "priceNow": 194800,
+     "nextFireNow": 285600
+    },
+    {
+     "pop": "POP-00711",
+     "name": "Xavier Robinson",
+     "status": "Active",
+     "tier": "4",
+     "clock": "ENGINE",
+     "stage": "senior",
+     "income": 95887,
+     "tags": "2041-Specific",
+     "emp": "UNTRACKED",
+     "empName": "",
+     "empSector": "",
+     "empField": null,
+     "priceNow": 199300,
+     "nextFireNow": 199300
+    }
+   ],
+   "options": [
+    {
+     "field": "2041-Specific",
+     "why": [
+      "tag POP-00135",
+      "tag POP-00195",
+      "tag POP-00711"
+     ],
+     "people": [
+      {
+       "pop": "POP-00135",
+       "price": 138800,
+       "nextFireNow": 166251,
+       "nextFireUnder": 166251,
+       "moves": false
+      },
+      {
+       "pop": "POP-00195",
+       "price": 140000,
+       "nextFireNow": 285600,
+       "nextFireUnder": 285600,
+       "moves": false
+      },
+      {
+       "pop": "POP-00711",
+       "price": 143000,
+       "nextFireNow": 199300,
+       "nextFireUnder": 143000,
+       "moves": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "DEPUTY CHIEF OF COMMUNITY ENGAGEMENT",
+   "word": "COMMUNITY",
+   "rule": 13,
+   "fieldNow": "Faith & Community",
+   "people": [
+    {
+     "pop": "POP-00138",
+     "name": "Leonard Briggs",
+     "status": "Active",
+     "tier": "3",
+     "clock": "CIVIC",
+     "stage": "mid-career",
+     "income": 100000,
+     "tags": "Government & Civic",
+     "emp": "BIZ-00024",
+     "empName": "Oakland Police Department",
+     "empSector": "Public Safety",
+     "empField": "Government & Civic",
+     "priceNow": 74700,
+     "nextFireNow": 100000
+    }
+   ],
+   "options": [
+    {
+     "field": "Government & Civic",
+     "why": [
+      "tag POP-00138",
+      "employer POP-00138"
+     ],
+     "people": [
+      {
+       "pop": "POP-00138",
+       "price": 97200,
+       "nextFireNow": 100000,
+       "nextFireUnder": 100000,
+       "moves": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "DISTRICT ATTORNEY",
+   "word": "DISTRICT ATTORNEY",
+   "rule": 3,
+   "fieldNow": "Government & Civic",
+   "people": [
+    {
+     "pop": "POP-00143",
+     "name": "Clarissa Dane",
+     "status": "Active",
+     "tier": "2",
+     "clock": "CIVIC",
+     "stage": "mid-career",
+     "income": 200000,
+     "tags": "Government & Civic",
+     "emp": "BIZ-00022",
+     "empName": "Alameda County Courts",
+     "empSector": "Legal & Judicial",
+     "empField": "Professional",
+     "priceNow": 97300,
+     "nextFireNow": 200000
+    }
+   ],
+   "options": [
+    {
+     "field": "Professional",
+     "why": [
+      "employer POP-00143"
+     ],
+     "people": [
+      {
+       "pop": "POP-00143",
+       "price": 123000,
+       "nextFireNow": 200000,
+       "nextFireUnder": 200000,
+       "moves": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "ASSISTANT DISTRICT ATTORNEY (Major Crimes)",
+   "word": "DISTRICT ATTORNEY",
+   "rule": 3,
+   "fieldNow": "Government & Civic",
+   "people": [
+    {
+     "pop": "POP-00144",
+     "name": "Ethan D’Souza",
+     "status": "Active",
+     "tier": "4",
+     "clock": "CIVIC",
+     "stage": "mid-career",
+     "income": 134572,
+     "tags": "Government & Civic",
+     "emp": "BIZ-00022",
+     "empName": "Alameda County Courts",
+     "empSector": "Legal & Judicial",
+     "empField": "Professional",
+     "priceNow": 105900,
+     "nextFireNow": 134572
+    }
+   ],
+   "options": [
+    {
+     "field": "Professional",
+     "why": [
+      "employer POP-00144"
+     ],
+     "people": [
+      {
+       "pop": "POP-00144",
+       "price": 134200,
+       "nextFireNow": 134572,
+       "nextFireUnder": 134572,
+       "moves": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "ASSISTANT DISTRICT ATTORNEY (Community Safety)",
+   "word": "DISTRICT ATTORNEY",
+   "rule": 3,
+   "fieldNow": "Government & Civic",
+   "people": [
+    {
+     "pop": "POP-00145",
+     "name": "Janelle Rourke",
+     "status": "Active",
+     "tier": "4",
+     "clock": "CIVIC",
+     "stage": "early-career",
+     "income": 100000,
+     "tags": "Government & Civic",
+     "emp": "BIZ-00022",
+     "empName": "Alameda County Courts",
+     "empSector": "Legal & Judicial",
+     "empField": "Professional",
+     "priceNow": 95100,
+     "nextFireNow": 100000
+    }
+   ],
+   "options": [
+    {
+     "field": "Professional",
+     "why": [
+      "employer POP-00145"
+     ],
+     "people": [
+      {
+       "pop": "POP-00145",
+       "price": 113700,
+       "nextFireNow": 100000,
+       "nextFireUnder": 100000,
+       "moves": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "DEPUTY PUBLIC DEFENDER",
+   "word": "PUBLIC DEFENDER",
+   "rule": 3,
+   "fieldNow": "Government & Civic",
+   "people": [
+    {
+     "pop": "POP-00147",
+     "name": "Marisol Guzman",
+     "status": "Active",
+     "tier": "4",
+     "clock": "CIVIC",
+     "stage": "mid-career",
+     "income": 139807,
+     "tags": "Government & Civic",
+     "emp": "BIZ-00022",
+     "empName": "Alameda County Courts",
+     "empSector": "Legal & Judicial",
+     "empField": "Professional",
+     "priceNow": 96300,
+     "nextFireNow": 139807
+    }
+   ],
+   "options": [
+    {
+     "field": "Professional",
+     "why": [
+      "employer POP-00147"
+     ],
+     "people": [
+      {
+       "pop": "POP-00147",
+       "price": 120400,
+       "nextFireNow": 139807,
+       "nextFireUnder": 139807,
+       "moves": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Biotech Lab Assistant",
+   "word": "Biotech",
+   "rule": 5,
+   "fieldNow": "Tech & Innovation",
+   "people": [
+    {
+     "pop": "POP-00168",
+     "name": "Ariana Lee",
+     "status": "Active",
+     "tier": "4",
+     "clock": "ENGINE",
+     "stage": "mid-career",
+     "income": 180119,
+     "tags": "Healthcare",
+     "emp": "BIZ-00010",
+     "empName": "Portside Bio",
+     "empSector": "Biotech",
+     "empField": "Healthcare",
+     "priceNow": 187800,
+     "nextFireNow": 180119
+    }
+   ],
+   "options": [
+    {
+     "field": "Healthcare",
+     "why": [
+      "tag POP-00168",
+      "employer POP-00168"
+     ],
+     "people": [
+      {
+       "pop": "POP-00168",
+       "price": 108000,
+       "nextFireNow": 180119,
+       "nextFireUnder": 180119,
+       "moves": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Immigrant Legal Aid Worker",
+   "word": "Legal",
+   "rule": 6,
+   "fieldNow": "Professional",
+   "people": [
+    {
+     "pop": "POP-00173",
+     "name": "Kaila Braun",
+     "status": "Active",
+     "tier": "4",
+     "clock": "ENGINE",
+     "stage": "senior",
+     "income": 123500,
+     "tags": "Faith & Community",
+     "emp": "BIZ-00022",
+     "empName": "Alameda County Courts",
+     "empSector": "Legal & Judicial",
+     "empField": "Professional",
+     "priceNow": 109500,
+     "nextFireNow": 123500
+    },
+    {
+     "pop": "POP-00310",
+     "name": "Arnie Carter",
+     "status": "Retired",
+     "tier": "4",
+     "clock": "ENGINE",
+     "stage": "retired",
+     "income": 0,
+     "tags": "Faith & Community",
+     "emp": "BIZ-00022",
+     "empName": "Alameda County Courts",
+     "empSector": "Legal & Judicial",
+     "empField": "Professional",
+     "priceNow": null,
+     "nextFireNow": 0
+    },
+    {
+     "pop": "POP-00361",
+     "name": "Jason Flower",
+     "status": "Active",
+     "tier": "4",
+     "clock": "ENGINE",
+     "stage": "senior",
+     "income": 123500,
+     "tags": "Faith & Community",
+     "emp": "BIZ-00022",
+     "empName": "Alameda County Courts",
+     "empSector": "Legal & Judicial",
+     "empField": "Professional",
+     "priceNow": 98000,
+     "nextFireNow": 123500
+    }
+   ],
+   "options": [
+    {
+     "field": "Faith & Community",
+     "why": [
+      "tag POP-00173",
+      "tag POP-00310",
+      "tag POP-00361"
+     ],
+     "people": [
+      {
+       "pop": "POP-00173",
+       "price": 69900,
+       "nextFireNow": 123500,
+       "nextFireUnder": 123500,
+       "moves": false
+      },
+      {
+       "pop": "POP-00310",
+       "price": null,
+       "nextFireNow": 0,
+       "nextFireUnder": 0,
+       "moves": false
+      },
+      {
+       "pop": "POP-00361",
+       "price": 66800,
+       "nextFireNow": 123500,
+       "nextFireUnder": 123500,
+       "moves": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Solar Panel Installation Lead",
+   "word": "Solar",
+   "rule": 9,
+   "fieldNow": "Construction & Baylight",
+   "people": [
+    {
+     "pop": "POP-00176",
+     "name": "Talmon Lint",
+     "status": "Active",
+     "tier": "4",
+     "clock": "ENGINE",
+     "stage": "senior",
+     "income": 88992,
+     "tags": "Trades",
+     "emp": "BIZ-00020",
+     "empName": "Baylight Construction Authority",
+     "empSector": "Construction",
+     "empField": "Construction & Baylight",
+     "priceNow": 110100,
+     "nextFireNow": 88992
+    },
+    {
+     "pop": "POP-00185",
+     "name": "Lila Patty",
+     "status": "Active",
+     "tier": "4",
+     "clock": "ENGINE",
+     "stage": "senior",
+     "income": 88139,
+     "tags": "Trades",
+     "emp": "BIZ-00020",
+     "empName": "Baylight Construction Authority",
+     "empSector": "Construction",
+     "empField": "Construction & Baylight",
+     "priceNow": 118700,
+     "nextFireNow": 88139
+    }
+   ],
+   "options": [
+    {
+     "field": "Trades",
+     "why": [
+      "tag POP-00176",
+      "tag POP-00185"
+     ],
+     "people": [
+      {
+       "pop": "POP-00176",
+       "price": 87000,
+       "nextFireNow": 88992,
+       "nextFireUnder": 88992,
+       "moves": false
+      },
+      {
+       "pop": "POP-00185",
+       "price": 93700,
+       "nextFireNow": 88139,
+       "nextFireUnder": 88139,
+       "moves": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Climate Modeling Scientist",
+   "word": "Scientist",
+   "rule": 5,
+   "fieldNow": "Tech & Innovation",
+   "people": [
+    {
+     "pop": "POP-00178",
+     "name": "Tobi Sobi",
+     "status": "Active",
+     "tier": "4",
+     "clock": "ENGINE",
+     "stage": "senior",
+     "income": 284100,
+     "tags": "2041-Specific",
+     "emp": "SELF_EMPLOYED",
+     "empName": "",
+     "empSector": "",
+     "empField": null,
+     "priceNow": 209600,
+     "nextFireNow": 284100
+    },
+    {
+     "pop": "POP-00363",
+     "name": "Rayon Dart",
+     "status": "Active",
+     "tier": "4",
+     "clock": "ENGINE",
+     "stage": "senior",
+     "income": 268900,
+     "tags": "2041-Specific",
+     "emp": "SELF_EMPLOYED",
+     "empName": "",
+     "empSector": "",
+     "empField": null,
+     "priceNow": 204000,
+     "nextFireNow": 268900
+    }
+   ],
+   "options": [
+    {
+     "field": "2041-Specific",
+     "why": [
+      "tag POP-00178",
+      "tag POP-00363"
+     ],
+     "people": [
+      {
+       "pop": "POP-00178",
+       "price": 150300,
+       "nextFireNow": 284100,
+       "nextFireUnder": 284100,
+       "moves": false
+      },
+      {
+       "pop": "POP-00363",
+       "price": 146300,
+       "nextFireNow": 268900,
+       "nextFireUnder": 268900,
+       "moves": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Juvenile Probation Officer",
+   "word": "Probation",
+   "rule": 3,
+   "fieldNow": "Government & Civic",
+   "people": [
+    {
+     "pop": "POP-00179",
+     "name": "Leo Leonard",
+     "status": "Active",
+     "tier": "4",
+     "clock": "ENGINE",
+     "stage": "mid-career",
+     "income": 95928,
+     "tags": "Government & Civic",
+     "emp": "BIZ-00022",
+     "empName": "Alameda County Courts",
+     "empSector": "Legal & Judicial",
+     "empField": "Professional",
+     "priceNow": 93000,
+     "nextFireNow": 95928
+    }
+   ],
+   "options": [
+    {
+     "field": "Professional",
+     "why": [
+      "employer POP-00179"
+     ],
+     "people": [
+      {
+       "pop": "POP-00179",
+       "price": 107400,
+       "nextFireNow": 95928,
+       "nextFireUnder": 95928,
+       "moves": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Ex-Offender Reentry Counselor",
+   "word": "Reentry",
+   "rule": 3,
+   "fieldNow": "Government & Civic",
+   "people": [
+    {
+     "pop": "POP-00190",
+     "name": "Jackson Sift",
+     "status": "Active",
+     "tier": "4",
+     "clock": "ENGINE",
+     "stage": "senior",
+     "income": 93600,
+     "tags": "The Vulnerable",
+     "emp": "BIZ-00034",
+     "empName": "Oakland Housing Authority",
+     "empSector": "Housing & Social Services",
+     "empField": "Government & Civic",
+     "priceNow": 98900,
+     "nextFireNow": 93600
+    },
+    {
+     "pop": "POP-00327",
+     "name": "Bambi Wart",
+     "status": "Active",
+     "tier": "4",
+     "clock": "ENGINE",
+     "stage": "senior",
+     "income": 93600,
+     "tags": "The Vulnerable",
+     "emp": "BIZ-00034",
+     "empName": "Oakland Housing Authority",
+     "empSector": "Housing & Social Services",
+     "empField": "Government & Civic",
+     "priceNow": 101400,
+     "nextFireNow": 93600
+    },
+    {
+     "pop": "POP-00441",
+     "name": "Soriya Rodriguez",
+     "status": "Active",
+     "tier": "3",
+     "clock": "ENGINE",
+     "stage": "senior",
+     "income": 93600,
+     "tags": "The Vulnerable",
+     "emp": "BIZ-00034",
+     "empName": "Oakland Housing Authority",
+     "empSector": "Housing & Social Services",
+     "empField": "Government & Civic",
+     "priceNow": 99100,
+     "nextFireNow": 93600
+    }
+   ],
+   "options": [
+    {
+     "field": "The Vulnerable",
+     "why": [
+      "tag POP-00190",
+      "tag POP-00327",
+      "tag POP-00441"
+     ],
+     "people": [
+      {
+       "pop": "POP-00190",
+       "price": 78500,
+       "nextFireNow": 93600,
+       "nextFireUnder": 93600,
+       "moves": false
+      },
+      {
+       "pop": "POP-00327",
+       "price": 80700,
+       "nextFireNow": 93600,
+       "nextFireUnder": 93600,
+       "moves": false
+      },
+      {
+       "pop": "POP-00441",
+       "price": 78900,
+       "nextFireNow": 93600,
+       "nextFireUnder": 93600,
+       "moves": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "K-8 Teacher,Former Line cook",
+   "word": "cook",
+   "rule": 8,
+   "fieldNow": "Food & Culture",
+   "people": [
+    {
+     "pop": "POP-00198",
+     "name": "Rick Walker",
+     "status": "Active",
+     "tier": "1",
+     "clock": "ENGINE",
+     "stage": "senior",
+     "income": 99869,
+     "tags": "Education|Food & Culture",
+     "emp": "BIZ-00016",
+     "empName": "Oakland City Schools",
+     "empSector": "Education",
+     "empField": "Education",
+     "priceNow": 92100,
+     "nextFireNow": 99869
+    }
+   ],
+   "options": [
+    {
+     "field": "Education",
+     "why": [
+      "tag POP-00198",
+      "employer POP-00198"
+     ],
+     "people": [
+      {
+       "pop": "POP-00198",
+       "price": 102200,
+       "nextFireNow": 99869,
+       "nextFireUnder": 99869,
+       "moves": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "International Trade Consultant",
+   "word": "Consultant",
+   "rule": 6,
+   "fieldNow": "Professional",
+   "people": [
+    {
+     "pop": "POP-00304",
+     "name": "Alma Lewis",
+     "status": "Active",
+     "tier": "4",
+     "clock": "ENGINE",
+     "stage": "senior",
+     "income": 146525,
+     "tags": "Port & Labor",
+     "emp": "BIZ-00012",
+     "empName": "Port of Oakland",
+     "empSector": "Port & Logistics",
+     "empField": "Port & Labor",
+     "priceNow": 109400,
+     "nextFireNow": 146525
+    },
+    {
+     "pop": "POP-00654",
+     "name": "Willy Wally",
+     "status": "Active",
+     "tier": "4",
+     "clock": "ENGINE",
+     "stage": "senior",
+     "income": 147865,
+     "tags": "Port & Labor",
+     "emp": "BIZ-00012",
+     "empName": "Port of Oakland",
+     "empSector": "Port & Logistics",
+     "empField": "Port & Labor",
+     "priceNow": 111500,
+     "nextFireNow": 147865
+    },
+    {
+     "pop": "POP-00681",
+     "name": "Moltin Tilton",
+     "status": "Active",
+     "tier": "4",
+     "clock": "ENGINE",
+     "stage": "senior",
+     "income": 144847,
+     "tags": "Port & Labor",
+     "emp": "BIZ-00012",
+     "empName": "Port of Oakland",
+     "empSector": "Port & Logistics",
+     "empField": "Port & Labor",
+     "priceNow": 117200,
+     "nextFireNow": 144847
+    }
+   ],
+   "options": [
+    {
+     "field": "Port & Labor",
+     "why": [
+      "tag POP-00304",
+      "employer POP-00304",
+      "tag POP-00654",
+      "employer POP-00654",
+      "tag POP-00681",
+      "employer POP-00681"
+     ],
+     "people": [
+      {
+       "pop": "POP-00304",
+       "price": 109400,
+       "nextFireNow": 146525,
+       "nextFireUnder": 146525,
+       "moves": false
+      },
+      {
+       "pop": "POP-00654",
+       "price": 111200,
+       "nextFireNow": 147865,
+       "nextFireUnder": 147865,
+       "moves": false
+      },
+      {
+       "pop": "POP-00681",
+       "price": 114600,
+       "nextFireNow": 144847,
+       "nextFireUnder": 144847,
+       "moves": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Real Estate Developer",
+   "word": "Developer",
+   "rule": 5,
+   "fieldNow": "Tech & Innovation",
+   "people": [
+    {
+     "pop": "POP-00306",
+     "name": "Mika Loop",
+     "status": "Active",
+     "tier": "4",
+     "clock": "ENGINE",
+     "stage": "senior",
+     "income": 200200,
+     "tags": "Professional",
+     "emp": "SELF_EMPLOYED",
+     "empName": "",
+     "empSector": "",
+     "empField": null,
+     "priceNow": 193400,
+     "nextFireNow": 200200
+    },
+    {
+     "pop": "POP-00476",
+     "name": "Jenna Comer",
+     "status": "Active",
+     "tier": "4",
+     "clock": "ENGINE",
+     "stage": "mid-career",
+     "income": 176100,
+     "tags": "Professional",
+     "emp": "SELF_EMPLOYED",
+     "empName": "",
+     "empSector": "",
+     "empField": null,
+     "priceNow": 171700,
+     "nextFireNow": 176100
+    }
+   ],
+   "options": [
+    {
+     "field": "Professional",
+     "why": [
+      "tag POP-00306",
+      "tag POP-00476"
+     ],
+     "people": [
+      {
+       "pop": "POP-00306",
+       "price": 111100,
+       "nextFireNow": 200200,
+       "nextFireUnder": 200200,
+       "moves": false
+      },
+      {
+       "pop": "POP-00476",
+       "price": 94800,
+       "nextFireNow": 176100,
+       "nextFireUnder": 176100,
+       "moves": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Emergency Management Coordinator",
+   "word": "Emergency Management",
+   "rule": 3,
+   "fieldNow": "Government & Civic",
+   "people": [
+    {
+     "pop": "POP-00318",
+     "name": "Carter Harris",
+     "status": "Active",
+     "tier": "4",
+     "clock": "ENGINE",
+     "stage": "senior",
+     "income": 93600,
+     "tags": "The Vulnerable",
+     "emp": "BIZ-00034",
+     "empName": "Oakland Housing Authority",
+     "empSector": "Housing & Social Services",
+     "empField": "Government & Civic",
+     "priceNow": 91300,
+     "nextFireNow": 93600
+    },
+    {
+     "pop": "POP-00337",
+     "name": "Iris Baron",
+     "status": "Active",
+     "tier": "4",
+     "clock": "ENGINE",
+     "stage": "mid-career",
+     "income": 93600,
+     "tags": "The Vulnerable",
+     "emp": "BIZ-00034",
+     "empName": "Oakland Housing Authority",
+     "empSector": "Housing & Social Services",
+     "empField": "Government & Civic",
+     "priceNow": 86800,
+     "nextFireNow": 93600
+    },
+    {
+     "pop": "POP-00359",
+     "name": "Soira Flesher",
+     "status": "Active",
+     "tier": "4",
+     "clock": "ENGINE",
+     "stage": "senior",
+     "income": 59160,
+     "tags": "The Vulnerable",
+     "emp": "BIZ-00034",
+     "empName": "Oakland Housing Authority",
+     "empSector": "Housing & Social Services",
+     "empField": "Government & Civic",
+     "priceNow": 89000,
+     "nextFireNow": 93600
+    }
+   ],
+   "options": [
+    {
+     "field": "The Vulnerable",
+     "why": [
+      "tag POP-00318",
+      "tag POP-00337",
+      "tag POP-00359"
+     ],
+     "people": [
+      {
+       "pop": "POP-00318",
+       "price": 72000,
+       "nextFireNow": 93600,
+       "nextFireUnder": 93600,
+       "moves": false
+      },
+      {
+       "pop": "POP-00337",
+       "price": 68200,
+       "nextFireNow": 93600,
+       "nextFireUnder": 93600,
+       "moves": false
+      },
+      {
+       "pop": "POP-00359",
+       "price": 70100,
+       "nextFireNow": 93600,
+       "nextFireUnder": 70400,
+       "moves": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Autonomous Systems Engineer",
+   "word": "Autonomous",
+   "rule": 5,
+   "fieldNow": "Tech & Innovation",
+   "people": [
+    {
+     "pop": "POP-00320",
+     "name": "Cee Lee",
+     "status": "Active",
+     "tier": "4",
+     "clock": "ENGINE",
+     "stage": "senior",
+     "income": 261100,
+     "tags": "2041-Specific",
+     "emp": "UNTRACKED",
+     "empName": "",
+     "empSector": "",
+     "empField": null,
+     "priceNow": 200200,
+     "nextFireNow": 261100
+    },
+    {
+     "pop": "POP-00453",
+     "name": "Thomas Farrot",
+     "status": "Active",
+     "tier": "3",
+     "clock": "ENGINE",
+     "stage": "senior",
+     "income": 292200,
+     "tags": "2041-Specific",
+     "emp": "UNTRACKED",
+     "empName": "",
+     "empSector": "",
+     "empField": null,
+     "priceNow": 212700,
+     "nextFireNow": 292200
+    },
+    {
+     "pop": "POP-00661",
+     "name": "Bianca Crook",
+     "status": "Active",
+     "tier": "4",
+     "clock": "ENGINE",
+     "stage": "senior",
+     "income": 261000,
+     "tags": "2041-Specific",
+     "emp": "UNTRACKED",
+     "empName": "",
+     "empSector": "",
+     "empField": null,
+     "priceNow": 182000,
+     "nextFireNow": 261000
+    }
+   ],
+   "options": [
+    {
+     "field": "2041-Specific",
+     "why": [
+      "tag POP-00320",
+      "tag POP-00453",
+      "tag POP-00661"
+     ],
+     "people": [
+      {
+       "pop": "POP-00320",
+       "price": 143500,
+       "nextFireNow": 261100,
+       "nextFireUnder": 261100,
+       "moves": false
+      },
+      {
+       "pop": "POP-00453",
+       "price": 152500,
+       "nextFireNow": 292200,
+       "nextFireUnder": 292200,
+       "moves": false
+      },
+      {
+       "pop": "POP-00661",
+       "price": 130800,
+       "nextFireNow": 261000,
+       "nextFireUnder": 261000,
+       "moves": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Upholstery Shop Owner",
+   "word": "Upholster",
+   "rule": 9,
+   "fieldNow": "Construction & Baylight",
+   "people": [
+    {
+     "pop": "POP-00323",
+     "name": "Cooper Erazmo",
+     "status": "Active",
+     "tier": "4",
+     "clock": "ENGINE",
+     "stage": "senior",
+     "income": 120000,
+     "tags": "Small Business",
+     "emp": "SELF_EMPLOYED",
+     "empName": "",
+     "empSector": "",
+     "empField": null,
+     "priceNow": 120000,
+     "nextFireNow": 120000
+    },
+    {
+     "pop": "POP-00451",
+     "name": "Andie Topez",
+     "status": "Active",
+     "tier": "4",
+     "clock": "ENGINE",
+     "stage": "senior",
+     "income": 116700,
+     "tags": "Small Business",
+     "emp": "SELF_EMPLOYED",
+     "empName": "",
+     "empSector": "",
+     "empField": null,
+     "priceNow": 116700,
+     "nextFireNow": 116700
+    }
+   ],
+   "options": [
+    {
+     "field": "Small Business",
+     "why": [
+      "tag POP-00323",
+      "tag POP-00451"
+     ],
+     "people": [
+      {
+       "pop": "POP-00323",
+       "price": 82200,
+       "nextFireNow": 120000,
+       "nextFireUnder": 120000,
+       "moves": false
+      },
+      {
+       "pop": "POP-00451",
+       "price": 78900,
+       "nextFireNow": 116700,
+       "nextFireUnder": 116700,
+       "moves": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Vertical Farm Systems Engineer",
+   "word": "Engineer",
+   "rule": 5,
+   "fieldNow": "Tech & Innovation",
+   "people": [
+    {
+     "pop": "POP-00326",
+     "name": "Eva Langoria",
+     "status": "Active",
+     "tier": "4",
+     "clock": "ENGINE",
+     "stage": "senior",
+     "income": 130571,
+     "tags": "2041-Specific",
+     "emp": "BIZ-00031",
+     "empName": "East Bay Regional Parks",
+     "empSector": "Public Services",
+     "empField": "Government & Civic",
+     "priceNow": 202000,
+     "nextFireNow": 130571
+    }
+   ],
+   "options": [
+    {
+     "field": "2041-Specific",
+     "why": [
+      "tag POP-00326"
+     ],
+     "people": [
+      {
+       "pop": "POP-00326",
+       "price": 145000,
+       "nextFireNow": 130571,
+       "nextFireUnder": 130571,
+       "moves": false
+      }
+     ]
+    },
+    {
+     "field": "Government & Civic",
+     "why": [
+      "employer POP-00326"
+     ],
+     "people": [
+      {
+       "pop": "POP-00326",
+       "price": 97200,
+       "nextFireNow": 130571,
+       "nextFireUnder": 130571,
+       "moves": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Affordable Childcare Advocate",
+   "word": "Advocate",
+   "rule": 13,
+   "fieldNow": "Faith & Community",
+   "people": [
+    {
+     "pop": "POP-00328",
+     "name": "Javier Trenton",
+     "status": "Active",
+     "tier": "4",
+     "clock": "ENGINE",
+     "stage": "mid-career",
+     "income": 65800,
+     "tags": "Small Business",
+     "emp": "SELF_EMPLOYED",
+     "empName": "",
+     "empSector": "",
+     "empField": null,
+     "priceNow": 65800,
+     "nextFireNow": 65800
+    },
+    {
+     "pop": "POP-00457",
+     "name": "Chole Kim",
+     "status": "Active",
+     "tier": "4",
+     "clock": "ENGINE",
+     "stage": "senior",
+     "income": 40551,
+     "tags": "Small Business",
+     "emp": "SELF_EMPLOYED",
+     "empName": "",
+     "empSector": "",
+     "empField": null,
+     "priceNow": 73000,
+     "nextFireNow": 73000
+    }
+   ],
+   "options": [
+    {
+     "field": "Small Business",
+     "why": [
+      "tag POP-00328",
+      "tag POP-00457"
+     ],
+     "people": [
+      {
+       "pop": "POP-00328",
+       "price": 69000,
+       "nextFireNow": 65800,
+       "nextFireUnder": 69000,
+       "moves": true
+      },
+      {
+       "pop": "POP-00457",
+       "price": 78700,
+       "nextFireNow": 73000,
+       "nextFireUnder": 78700,
+       "moves": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Pupuseria Owner",
+   "word": "Pupuser",
+   "rule": 8,
+   "fieldNow": "Food & Culture",
+   "people": [
+    {
+     "pop": "POP-00339",
+     "name": "Kaila Nguyen",
+     "status": "Active",
+     "tier": "4",
+     "clock": "ENGINE",
+     "stage": "senior",
+     "income": 78918,
+     "tags": "Small Business",
+     "emp": "SELF_EMPLOYED",
+     "empName": "",
+     "empSector": "",
+     "empField": null,
+     "priceNow": 99700,
+     "nextFireNow": 99700
+    }
+   ],
+   "options": [
+    {
+     "field": "Small Business",
+     "why": [
+      "tag POP-00339"
+     ],
+     "people": [
+      {
+       "pop": "POP-00339",
+       "price": 89300,
+       "nextFireNow": 99700,
+       "nextFireUnder": 89300,
+       "moves": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Sustainable Materials Scientist",
+   "word": "Scientist",
+   "rule": 5,
+   "fieldNow": "Tech & Innovation",
+   "people": [
+    {
+     "pop": "POP-00340",
+     "name": "Jimmie Joseph",
+     "status": "Active",
+     "tier": "4",
+     "clock": "ENGINE",
+     "stage": "senior",
+     "income": 121541,
+     "tags": "Professional",
+     "emp": "SELF_EMPLOYED",
+     "empName": "",
+     "empSector": "",
+     "empField": null,
+     "priceNow": 215400,
+     "nextFireNow": 215400
+    },
+    {
+     "pop": "POP-00665",
+     "name": "Art Scott",
+     "status": "Active",
+     "tier": "4",
+     "clock": "ENGINE",
+     "stage": "senior",
+     "income": 258900,
+     "tags": "Professional",
+     "emp": "SELF_EMPLOYED",
+     "empName": "",
+     "empSector": "",
+     "empField": null,
+     "priceNow": 202600,
+     "nextFireNow": 258900
+    }
+   ],
+   "options": [
+    {
+     "field": "Professional",
+     "why": [
+      "tag POP-00340",
+      "tag POP-00665"
+     ],
+     "people": [
+      {
+       "pop": "POP-00340",
+       "price": 129900,
+       "nextFireNow": 215400,
+       "nextFireUnder": 129900,
+       "moves": true
+      },
+      {
+       "pop": "POP-00665",
+       "price": 121400,
+       "nextFireNow": 258900,
+       "nextFireUnder": 258900,
+       "moves": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Refugee Resettlement Case Worker",
+   "word": "Case Worker",
+   "rule": 3,
+   "fieldNow": "Government & Civic",
+   "people": [
+    {
+     "pop": "POP-00343",
+     "name": "Iman Horton",
+     "status": "Active",
+     "tier": "4",
+     "clock": "ENGINE",
+     "stage": "senior",
+     "income": 75400,
+     "tags": "Faith & Community",
+     "emp": "BIZ-00028",
+     "empName": "West Oakland Community Center",
+     "empSector": "Community Services",
+     "empField": "Faith & Community",
+     "priceNow": 86200,
+     "nextFireNow": 75400
+    },
+    {
+     "pop": "POP-00439",
+     "name": "Timmie Hall",
+     "status": "Active",
+     "tier": "3",
+     "clock": "ENGINE",
+     "stage": "senior",
+     "income": 75400,
+     "tags": "Faith & Community",
+     "emp": "BIZ-00028",
+     "empName": "West Oakland Community Center",
+     "empSector": "Community Services",
+     "empField": "Faith & Community",
+     "priceNow": 88200,
+     "nextFireNow": 75400
+    },
+    {
+     "pop": "POP-00494",
+     "name": "Weston Herrin",
+     "status": "Active",
+     "tier": "3",
+     "clock": "ENGINE",
+     "stage": "mid-career",
+     "income": 64489,
+     "tags": "Faith & Community",
+     "emp": "BIZ-00028",
+     "empName": "West Oakland Community Center",
+     "empSector": "Community Services",
+     "empField": "Faith & Community",
+     "priceNow": 83800,
+     "nextFireNow": 64489
+    }
+   ],
+   "options": [
+    {
+     "field": "Faith & Community",
+     "why": [
+      "tag POP-00343",
+      "employer POP-00343",
+      "tag POP-00439",
+      "employer POP-00439",
+      "tag POP-00494",
+      "employer POP-00494"
+     ],
+     "people": [
+      {
+       "pop": "POP-00343",
+       "price": 65100,
+       "nextFireNow": 75400,
+       "nextFireUnder": 75400,
+       "moves": false
+      },
+      {
+       "pop": "POP-00439",
+       "price": 67100,
+       "nextFireNow": 75400,
+       "nextFireUnder": 75400,
+       "moves": false
+      },
+      {
+       "pop": "POP-00494",
+       "price": 63600,
+       "nextFireNow": 64489,
+       "nextFireUnder": 64489,
+       "moves": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Venture Partner (Ridgeline Ventures)",
+   "word": "Venture",
+   "rule": 5,
+   "fieldNow": "Tech & Innovation",
+   "people": [
+    {
+     "pop": "POP-00345",
+     "name": "Bonnie Brown",
+     "status": "Active",
+     "tier": "4",
+     "clock": "ENGINE",
+     "stage": "senior",
+     "income": 273000,
+     "tags": "Professional",
+     "emp": "BIZ-00007",
+     "empName": "Ridgeline Ventures",
+     "empSector": "Venture Capital",
+     "empField": "Tech & Innovation",
+     "priceNow": 185100,
+     "nextFireNow": 273000
+    },
+    {
+     "pop": "POP-00466",
+     "name": "Juliette Park",
+     "status": "Active",
+     "tier": "4",
+     "clock": "ENGINE",
+     "stage": "senior",
+     "income": 273000,
+     "tags": "Professional",
+     "emp": "BIZ-00007",
+     "empName": "Ridgeline Ventures",
+     "empSector": "Venture Capital",
+     "empField": "Tech & Innovation",
+     "priceNow": 184500,
+     "nextFireNow": 273000
+    }
+   ],
+   "options": [
+    {
+     "field": "Professional",
+     "why": [
+      "tag POP-00345",
+      "tag POP-00466"
+     ],
+     "people": [
+      {
+       "pop": "POP-00345",
+       "price": 105700,
+       "nextFireNow": 273000,
+       "nextFireUnder": 273000,
+       "moves": false
+      },
+      {
+       "pop": "POP-00466",
+       "price": 105300,
+       "nextFireNow": 273000,
+       "nextFireUnder": 273000,
+       "moves": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Housing Policy Analyst",
+   "word": "Housing Policy",
+   "rule": 3,
+   "fieldNow": "Government & Civic",
+   "people": [
+    {
+     "pop": "POP-00351",
+     "name": "Ryan Stark",
+     "status": "Active",
+     "tier": "4",
+     "clock": "ENGINE",
+     "stage": "senior",
+     "income": 121725,
+     "tags": "Professional",
+     "emp": "SELF_EMPLOYED",
+     "empName": "",
+     "empSector": "",
+     "empField": null,
+     "priceNow": 95700,
+     "nextFireNow": 121725
+    }
+   ],
+   "options": [
+    {
+     "field": "Professional",
+     "why": [
+      "tag POP-00351"
+     ],
+     "people": [
+      {
+       "pop": "POP-00351",
+       "price": 120200,
+       "nextFireNow": 121725,
+       "nextFireUnder": 121725,
+       "moves": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Music Venue Operator",
+   "word": "Music Venue",
+   "rule": 10,
+   "fieldNow": "Creative & Arts",
+   "people": [
+    {
+     "pop": "POP-00438",
+     "name": "Charolette Flores",
+     "status": "Active",
+     "tier": "4",
+     "clock": "ENGINE",
+     "stage": "senior",
+     "income": 82506,
+     "tags": "Professional",
+     "emp": "SELF_EMPLOYED",
+     "empName": "",
+     "empSector": "",
+     "empField": null,
+     "priceNow": 68300,
+     "nextFireNow": 82506
+    }
+   ],
+   "options": [
+    {
+     "field": "Professional",
+     "why": [
+      "tag POP-00438"
+     ],
+     "people": [
+      {
+       "pop": "POP-00438",
+       "price": 110400,
+       "nextFireNow": 82506,
+       "nextFireUnder": 110400,
+       "moves": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Digital Twin Architect",
+   "word": "Digital Twin",
+   "rule": 5,
+   "fieldNow": "Tech & Innovation",
+   "people": [
+    {
+     "pop": "POP-00445",
+     "name": "Sam Fazio",
+     "status": "Active",
+     "tier": "3",
+     "clock": "ENGINE",
+     "stage": "senior",
+     "income": 299000,
+     "tags": "2041-Specific",
+     "emp": "BIZ-00052",
+     "empName": "Civis Systems",
+     "empSector": "Urban Systems Intelligence Firm",
+     "empField": "Tech & Innovation",
+     "priceNow": 197800,
+     "nextFireNow": 299000
+    },
+    {
+     "pop": "POP-00482",
+     "name": "Catherine Santos",
+     "status": "Active",
+     "tier": "4",
+     "clock": "ENGINE",
+     "stage": "mid-career",
+     "income": 230000,
+     "tags": "2041-Specific",
+     "emp": "BIZ-00052",
+     "empName": "Civis Systems",
+     "empSector": "Urban Systems Intelligence Firm",
+     "empField": "Tech & Innovation",
+     "priceNow": 198800,
+     "nextFireNow": 230000
+    }
+   ],
+   "options": [
+    {
+     "field": "2041-Specific",
+     "why": [
+      "tag POP-00445",
+      "tag POP-00482"
+     ],
+     "people": [
+      {
+       "pop": "POP-00445",
+       "price": 141800,
+       "nextFireNow": 299000,
+       "nextFireUnder": 299000,
+       "moves": false
+      },
+      {
+       "pop": "POP-00482",
+       "price": 142800,
+       "nextFireNow": 230000,
+       "nextFireUnder": 230000,
+       "moves": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Biotech Lab Director (Portside Bio)",
+   "word": "Biotech",
+   "rule": 5,
+   "fieldNow": "Tech & Innovation",
+   "people": [
+    {
+     "pop": "POP-00447",
+     "name": "Tyler Filet",
+     "status": "Active",
+     "tier": "4",
+     "clock": "ENGINE",
+     "stage": "senior",
+     "income": 149500,
+     "tags": "Tech & Innovation",
+     "emp": "BIZ-00010",
+     "empName": "Portside Bio",
+     "empSector": "Biotech",
+     "empField": "Healthcare",
+     "priceNow": 204800,
+     "nextFireNow": 149500
+    },
+    {
+     "pop": "POP-00452",
+     "name": "Jodi Foil",
+     "status": "Active",
+     "tier": "4",
+     "clock": "ENGINE",
+     "stage": "mid-career",
+     "income": 149500,
+     "tags": "Tech & Innovation",
+     "emp": "BIZ-00010",
+     "empName": "Portside Bio",
+     "empSector": "Biotech",
+     "empField": "Healthcare",
+     "priceNow": 190600,
+     "nextFireNow": 149500
+    },
+    {
+     "pop": "POP-00669",
+     "name": "Tank Fiester",
+     "status": "Active",
+     "tier": "4",
+     "clock": "ENGINE",
+     "stage": "senior",
+     "income": 149500,
+     "tags": "Tech & Innovation",
+     "emp": "BIZ-00010",
+     "empName": "Portside Bio",
+     "empSector": "Biotech",
+     "empField": "Healthcare",
+     "priceNow": 197700,
+     "nextFireNow": 149500
+    }
+   ],
+   "options": [
+    {
+     "field": "Healthcare",
+     "why": [
+      "employer POP-00447",
+      "employer POP-00452",
+      "employer POP-00669"
+     ],
+     "people": [
+      {
+       "pop": "POP-00447",
+       "price": 116300,
+       "nextFireNow": 149500,
+       "nextFireUnder": 149500,
+       "moves": false
+      },
+      {
+       "pop": "POP-00452",
+       "price": 108800,
+       "nextFireNow": 149500,
+       "nextFireUnder": 149500,
+       "moves": false
+      },
+      {
+       "pop": "POP-00669",
+       "price": 112400,
+       "nextFireNow": 149500,
+       "nextFireUnder": 149500,
+       "moves": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Commercial Painter",
+   "word": "Painter",
+   "rule": 9,
+   "fieldNow": "Construction & Baylight",
+   "people": [
+    {
+     "pop": "POP-00472",
+     "name": "Josie Wong",
+     "status": "Retired",
+     "tier": "4",
+     "clock": "ENGINE",
+     "stage": "retired",
+     "income": 0,
+     "tags": "Trades",
+     "emp": "BIZ-00020",
+     "empName": "Baylight Construction Authority",
+     "empSector": "Construction",
+     "empField": "Construction & Baylight",
+     "priceNow": null,
+     "nextFireNow": 0
+    }
+   ],
+   "options": [
+    {
+     "field": "Trades",
+     "why": [
+      "tag POP-00472"
+     ],
+     "people": [
+      {
+       "pop": "POP-00472",
+       "price": null,
+       "nextFireNow": 0,
+       "nextFireUnder": 0,
+       "moves": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Maritime Safety Inspector",
+   "word": "Inspector",
+   "rule": 3,
+   "fieldNow": "Government & Civic",
+   "people": [
+    {
+     "pop": "POP-00477",
+     "name": "Timothy Leal",
+     "status": "Active",
+     "tier": "4",
+     "clock": "ENGINE",
+     "stage": "mid-career",
+     "income": 107362,
+     "tags": "Port & Labor",
+     "emp": "BIZ-00012",
+     "empName": "Port of Oakland",
+     "empSector": "Port & Logistics",
+     "empField": "Port & Labor",
+     "priceNow": 84700,
+     "nextFireNow": 107362
+    },
+    {
+     "pop": "POP-00493",
+     "name": "Lima Fila",
+     "status": "Active",
+     "tier": "4",
+     "clock": "ENGINE",
+     "stage": "senior",
+     "income": 123500,
+     "tags": "Port & Labor",
+     "emp": "BIZ-00012",
+     "empName": "Port of Oakland",
+     "empSector": "Port & Logistics",
+     "empField": "Port & Labor",
+     "priceNow": 83800,
+     "nextFireNow": 123500
+    }
+   ],
+   "options": [
+    {
+     "field": "Port & Labor",
+     "why": [
+      "tag POP-00477",
+      "employer POP-00477",
+      "tag POP-00493",
+      "employer POP-00493"
+     ],
+     "people": [
+      {
+       "pop": "POP-00477",
+       "price": 102000,
+       "nextFireNow": 107362,
+       "nextFireUnder": 107362,
+       "moves": false
+      },
+      {
+       "pop": "POP-00493",
+       "price": 101000,
+       "nextFireNow": 123500,
+       "nextFireUnder": 123500,
+       "moves": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Farmers Market Organizer",
+   "word": "Organizer",
+   "rule": 13,
+   "fieldNow": "Faith & Community",
+   "people": [
+    {
+     "pop": "POP-00486",
+     "name": "Remo Rodriguez",
+     "status": "Active",
+     "tier": "4",
+     "clock": "ENGINE",
+     "stage": "senior",
+     "income": 85257,
+     "tags": "Professional",
+     "emp": "SELF_EMPLOYED",
+     "empName": "",
+     "empSector": "",
+     "empField": null,
+     "priceNow": 72900,
+     "nextFireNow": 85257
+    }
+   ],
+   "options": [
+    {
+     "field": "Professional",
+     "why": [
+      "tag POP-00486"
+     ],
+     "people": [
+      {
+       "pop": "POP-00486",
+       "price": 113000,
+       "nextFireNow": 85257,
+       "nextFireUnder": 113000,
+       "moves": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Fish Market Owner",
+   "word": "Fish Market",
+   "rule": 8,
+   "fieldNow": "Food & Culture",
+   "people": [
+    {
+     "pop": "POP-00487",
+     "name": "Jimar Garcia",
+     "status": "Active",
+     "tier": "3",
+     "clock": "ENGINE",
+     "stage": "senior",
+     "income": 93598,
+     "tags": "Port & Labor",
+     "emp": "SELF_EMPLOYED",
+     "empName": "",
+     "empSector": "",
+     "empField": null,
+     "priceNow": 92300,
+     "nextFireNow": 93598
+    }
+   ],
+   "options": [
+    {
+     "field": "Port & Labor",
+     "why": [
+      "tag POP-00487"
+     ],
+     "people": [
+      {
+       "pop": "POP-00487",
+       "price": 115600,
+       "nextFireNow": 93598,
+       "nextFireUnder": 115600,
+       "moves": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Grocery Store Owner",
+   "word": "Grocery",
+   "rule": 8,
+   "fieldNow": "Food & Culture",
+   "people": [
+    {
+     "pop": "POP-00520",
+     "name": "Derwin Train",
+     "status": "Active",
+     "tier": "3",
+     "clock": "ENGINE",
+     "stage": "senior",
+     "income": 101149,
+     "tags": "Trades",
+     "emp": "SELF_EMPLOYED",
+     "empName": "",
+     "empSector": "",
+     "empField": null,
+     "priceNow": 90100,
+     "nextFireNow": 101149
+    }
+   ],
+   "options": [
+    {
+     "field": "Trades",
+     "why": [
+      "tag POP-00520"
+     ],
+     "people": [
+      {
+       "pop": "POP-00520",
+       "price": 94100,
+       "nextFireNow": 101149,
+       "nextFireUnder": 101149,
+       "moves": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Climate Adaptation Engineer",
+   "word": "Engineer",
+   "rule": 5,
+   "fieldNow": "Tech & Innovation",
+   "people": [
+    {
+     "pop": "POP-00531",
+     "name": "Priya Nair",
+     "status": "Active",
+     "tier": "4",
+     "clock": "ENGINE",
+     "stage": "mid-career",
+     "income": 144923,
+     "tags": "Transit & Infrastructure",
+     "emp": "BIZ-00019",
+     "empName": "EBMUD",
+     "empSector": "Utilities",
+     "empField": "Transit & Infrastructure",
+     "priceNow": 184800,
+     "nextFireNow": 144923
+    }
+   ],
+   "options": [
+    {
+     "field": "Transit & Infrastructure",
+     "why": [
+      "tag POP-00531",
+      "employer POP-00531"
+     ],
+     "people": [
+      {
+       "pop": "POP-00531",
+       "price": 87300,
+       "nextFireNow": 144923,
+       "nextFireUnder": 144923,
+       "moves": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Writer",
+   "word": "Writer",
+   "rule": 10,
+   "fieldNow": "Creative & Arts",
+   "people": [
+    {
+     "pop": "POP-00589",
+     "name": "Michael Creighton",
+     "status": "Active",
+     "tier": "4",
+     "clock": "ENGINE",
+     "stage": "senior",
+     "income": 81600,
+     "tags": "",
+     "emp": "BIZ-00030",
+     "empName": "Oakland Tech Collective",
+     "empSector": "Coworking / Tech Hub",
+     "empField": "Tech & Innovation",
+     "priceNow": 76000,
+     "nextFireNow": 81600
+    }
+   ],
+   "options": [
+    {
+     "field": "Tech & Innovation",
+     "why": [
+      "employer POP-00589"
+     ],
+     "people": [
+      {
+       "pop": "POP-00589",
+       "price": 206700,
+       "nextFireNow": 81600,
+       "nextFireUnder": 136500,
+       "moves": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Retired Estuary Power & Gas Engineer",
+   "word": "Engineer",
+   "rule": 5,
+   "fieldNow": "Tech & Innovation",
+   "people": [
+    {
+     "pop": "POP-00594",
+     "name": "Robert Corliss",
+     "status": "Retired",
+     "tier": "3",
+     "clock": "ENGINE",
+     "stage": "retired",
+     "income": 0,
+     "tags": "Transit & Infrastructure",
+     "emp": "BIZ-00032",
+     "empName": "Estuary Power & Gas",
+     "empSector": "Utilities",
+     "empField": "Transit & Infrastructure",
+     "priceNow": null,
+     "nextFireNow": 0
+    }
+   ],
+   "options": [
+    {
+     "field": "Transit & Infrastructure",
+     "why": [
+      "tag POP-00594",
+      "employer POP-00594"
+     ],
+     "people": [
+      {
+       "pop": "POP-00594",
+       "price": null,
+       "nextFireNow": 0,
+       "nextFireUnder": 0,
+       "moves": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Capacity Analyst, DigitalOcean",
+   "word": "Capacity Analyst",
+   "rule": 5,
+   "fieldNow": "Tech & Innovation",
+   "people": [
+    {
+     "pop": "POP-00595",
+     "name": "Sarah Corliss",
+     "status": "Active",
+     "tier": "3",
+     "clock": "ENGINE",
+     "stage": "entry-level",
+     "income": 153677,
+     "tags": "Professional",
+     "emp": "BIZ-00002",
+     "empName": "DigitalOcean",
+     "empSector": "Cloud Infrastructure",
+     "empField": "Tech & Innovation",
+     "priceNow": 173300,
+     "nextFireNow": 153677
+    }
+   ],
+   "options": [
+    {
+     "field": "Professional",
+     "why": [
+      "tag POP-00595"
+     ],
+     "people": [
+      {
+       "pop": "POP-00595",
+       "price": 96400,
+       "nextFireNow": 153677,
+       "nextFireUnder": 153677,
+       "moves": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Restaurant Owner",
+   "word": "Restaurant",
+   "rule": 8,
+   "fieldNow": "Food & Culture",
+   "people": [
+    {
+     "pop": "POP-00625",
+     "name": "Gregory Cho",
+     "status": "Active",
+     "tier": "4",
+     "clock": "ENGINE",
+     "stage": "senior",
+     "income": 118189,
+     "tags": "Small Business",
+     "emp": "SELF_EMPLOYED",
+     "empName": "",
+     "empSector": "",
+     "empField": null,
+     "priceNow": 86600,
+     "nextFireNow": 118189
+    },
+    {
+     "pop": "POP-00952",
+     "name": "Roberto Iglesias",
+     "status": "Active",
+     "tier": "4",
+     "clock": "ENGINE",
+     "stage": "mid-career",
+     "income": 63700,
+     "tags": "Food & Culture",
+     "emp": "SELF_EMPLOYED",
+     "empName": "",
+     "empSector": "",
+     "empField": null,
+     "priceNow": 63700,
+     "nextFireNow": 63700
+    },
+    {
+     "pop": "POP-00956",
+     "name": "Miguel Santos",
+     "status": "Active",
+     "tier": "4",
+     "clock": "ENGINE",
+     "stage": "senior",
+     "income": 74800,
+     "tags": "Food & Culture",
+     "emp": "SELF_EMPLOYED",
+     "empName": "",
+     "empSector": "",
+     "empField": null,
+     "priceNow": 74800,
+     "nextFireNow": 74800
+    }
+   ],
+   "options": [
+    {
+     "field": "Small Business",
+     "why": [
+      "tag POP-00625"
+     ],
+     "people": [
+      {
+       "pop": "POP-00625",
+       "price": 77700,
+       "nextFireNow": 118189,
+       "nextFireUnder": 118189,
+       "moves": false
+      },
+      {
+       "pop": "POP-00952",
+       "price": 58000,
+       "nextFireNow": 63700,
+       "nextFireUnder": 63700,
+       "moves": false
+      },
+      {
+       "pop": "POP-00956",
+       "price": 67600,
+       "nextFireNow": 74800,
+       "nextFireUnder": 74800,
+       "moves": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Artist/Muralist",
+   "word": "Artist",
+   "rule": 10,
+   "fieldNow": "Creative & Arts",
+   "people": [
+    {
+     "pop": "POP-00634",
+     "name": "Dame Reed",
+     "status": "Active",
+     "tier": "4",
+     "clock": "ENGINE",
+     "stage": "mid-career",
+     "income": 123500,
+     "tags": "Port & Labor",
+     "emp": "SELF_EMPLOYED",
+     "empName": "",
+     "empSector": "",
+     "empField": null,
+     "priceNow": 61600,
+     "nextFireNow": 123500
+    }
+   ],
+   "options": [
+    {
+     "field": "Port & Labor",
+     "why": [
+      "tag POP-00634"
+     ],
+     "people": [
+      {
+       "pop": "POP-00634",
+       "price": 106400,
+       "nextFireNow": 123500,
+       "nextFireUnder": 123500,
+       "moves": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Gallery Owner/Curator",
+   "word": "Gallery",
+   "rule": 10,
+   "fieldNow": "Creative & Arts",
+   "people": [
+    {
+     "pop": "POP-00635",
+     "name": "Mei Chen",
+     "status": "Active",
+     "tier": "3",
+     "clock": "ENGINE",
+     "stage": "senior",
+     "income": 114400,
+     "tags": "Government & Civic",
+     "emp": "SELF_EMPLOYED",
+     "empName": "",
+     "empSector": "",
+     "empField": null,
+     "priceNow": 67900,
+     "nextFireNow": 114400
+    }
+   ],
+   "options": [
+    {
+     "field": "Government & Civic",
+     "why": [
+      "tag POP-00635"
+     ],
+     "people": [
+      {
+       "pop": "POP-00635",
+       "price": 92000,
+       "nextFireNow": 114400,
+       "nextFireUnder": 114400,
+       "moves": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Vietnamese Pho Shop Owner",
+   "word": "Pho ",
+   "rule": 8,
+   "fieldNow": "Food & Culture",
+   "people": [
+    {
+     "pop": "POP-00696",
+     "name": "Soleil Kapoor",
+     "status": "Active",
+     "tier": "4",
+     "clock": "ENGINE",
+     "stage": "senior",
+     "income": 89699,
+     "tags": "Small Business",
+     "emp": "SELF_EMPLOYED",
+     "empName": "",
+     "empSector": "",
+     "empField": null,
+     "priceNow": 86700,
+     "nextFireNow": 89699
+    }
+   ],
+   "options": [
+    {
+     "field": "Small Business",
+     "why": [
+      "tag POP-00696"
+     ],
+     "people": [
+      {
+       "pop": "POP-00696",
+       "price": 77900,
+       "nextFireNow": 89699,
+       "nextFireUnder": 89699,
+       "moves": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Gene Therapy Counselor",
+   "word": "Gene Therapy",
+   "rule": 5,
+   "fieldNow": "Tech & Innovation",
+   "people": [
+    {
+     "pop": "POP-00697",
+     "name": "Declan Toto",
+     "status": "Active",
+     "tier": "4",
+     "clock": "ENGINE",
+     "stage": "mid-career",
+     "income": 244636,
+     "tags": "2041-Specific",
+     "emp": "BIZ-00015",
+     "empName": "Oakland Hospital",
+     "empSector": "Healthcare",
+     "empField": "Healthcare",
+     "priceNow": 197000,
+     "nextFireNow": 244636
+    }
+   ],
+   "options": [
+    {
+     "field": "2041-Specific",
+     "why": [
+      "tag POP-00697"
+     ],
+     "people": [
+      {
+       "pop": "POP-00697",
+       "price": 141300,
+       "nextFireNow": 244636,
+       "nextFireUnder": 244636,
+       "moves": false
+      }
+     ]
+    },
+    {
+     "field": "Healthcare",
+     "why": [
+      "employer POP-00697"
+     ],
+     "people": [
+      {
+       "pop": "POP-00697",
+       "price": 111900,
+       "nextFireNow": 244636,
+       "nextFireUnder": 244636,
+       "moves": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Algae Biofuel Technician",
+   "word": "Technician",
+   "rule": 5,
+   "fieldNow": "Tech & Innovation",
+   "people": [
+    {
+     "pop": "POP-00702",
+     "name": "Tiu Kim",
+     "status": "Active",
+     "tier": "4",
+     "clock": "ENGINE",
+     "stage": "senior",
+     "income": 98963,
+     "tags": "2041-Specific",
+     "emp": "UNTRACKED",
+     "empName": "",
+     "empSector": "",
+     "empField": null,
+     "priceNow": 199800,
+     "nextFireNow": 199800
+    },
+    {
+     "pop": "POP-00707",
+     "name": "Markenie Tian",
+     "status": "Active",
+     "tier": "3",
+     "clock": "ENGINE",
+     "stage": "senior",
+     "income": 267700,
+     "tags": "2041-Specific",
+     "emp": "UNTRACKED",
+     "empName": "",
+     "empSector": "",
+     "empField": null,
+     "priceNow": 194600,
+     "nextFireNow": 267700
+    }
+   ],
+   "options": [
+    {
+     "field": "2041-Specific",
+     "why": [
+      "tag POP-00702",
+      "tag POP-00707"
+     ],
+     "people": [
+      {
+       "pop": "POP-00702",
+       "price": 143400,
+       "nextFireNow": 199800,
+       "nextFireUnder": 143400,
+       "moves": true
+      },
+      {
+       "pop": "POP-00707",
+       "price": 139600,
+       "nextFireNow": 267700,
+       "nextFireUnder": 267700,
+       "moves": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Civic Data Engineer (Oakmesh Systems)",
+   "word": "Civic",
+   "rule": 3,
+   "fieldNow": "Government & Civic",
+   "people": [
+    {
+     "pop": "POP-00712",
+     "name": "Jeremy Wong",
+     "status": "Active",
+     "tier": "4",
+     "clock": "ENGINE",
+     "stage": "mid-career",
+     "income": 175500,
+     "tags": "Tech & Innovation",
+     "emp": "BIZ-00009",
+     "empName": "Oakmesh Systems",
+     "empSector": "Civic Tech",
+     "empField": "Tech & Innovation",
+     "priceNow": 91700,
+     "nextFireNow": 175500
+    }
+   ],
+   "options": [
+    {
+     "field": "Tech & Innovation",
+     "why": [
+      "tag POP-00712",
+      "employer POP-00712"
+     ],
+     "people": [
+      {
+       "pop": "POP-00712",
+       "price": 188000,
+       "nextFireNow": 175500,
+       "nextFireUnder": 175500,
+       "moves": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Dim Sum Restaurant Owner",
+   "word": "Dim Sum",
+   "rule": 8,
+   "fieldNow": "Food & Culture",
+   "people": [
+    {
+     "pop": "POP-00726",
+     "name": "Vivian Fong",
+     "status": "Active",
+     "tier": "4",
+     "clock": "ENGINE",
+     "stage": "mid-career",
+     "income": 88481,
+     "tags": "Small Business",
+     "emp": "SELF_EMPLOYED",
+     "empName": "",
+     "empSector": "",
+     "empField": null,
+     "priceNow": 68600,
+     "nextFireNow": 88481
+    },
+    {
+     "pop": "POP-00738",
+     "name": "Vivian Tse",
+     "status": "Active",
+     "tier": "4",
+     "clock": "ENGINE",
+     "stage": "mid-career",
+     "income": 88175,
+     "tags": "Small Business",
+     "emp": "SELF_EMPLOYED",
+     "empName": "",
+     "empSector": "",
+     "empField": null,
+     "priceNow": 67300,
+     "nextFireNow": 88175
+    }
+   ],
+   "options": [
+    {
+     "field": "Small Business",
+     "why": [
+      "tag POP-00726",
+      "tag POP-00738"
+     ],
+     "people": [
+      {
+       "pop": "POP-00726",
+       "price": 62200,
+       "nextFireNow": 88481,
+       "nextFireUnder": 88481,
+       "moves": false
+      },
+      {
+       "pop": "POP-00738",
+       "price": 61200,
+       "nextFireNow": 88175,
+       "nextFireUnder": 88175,
+       "moves": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Retired School Bus Driver",
+   "word": "Bus",
+   "rule": 12,
+   "fieldNow": "Transit & Infrastructure",
+   "people": [
+    {
+     "pop": "POP-00727",
+     "name": "Gloria Hutchins",
+     "status": "Retired",
+     "tier": "4",
+     "clock": "ENGINE",
+     "stage": "retired",
+     "income": 0,
+     "tags": "Faith & Community",
+     "emp": "UNTRACKED",
+     "empName": "",
+     "empSector": "",
+     "empField": null,
+     "priceNow": null,
+     "nextFireNow": 0
+    }
+   ],
+   "options": [
+    {
+     "field": "Faith & Community",
+     "why": [
+      "tag POP-00727"
+     ],
+     "people": [
+      {
+       "pop": "POP-00727",
+       "price": null,
+       "nextFireNow": 0,
+       "nextFireUnder": 0,
+       "moves": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Community College Student",
+   "word": "Community",
+   "rule": 13,
+   "fieldNow": "Faith & Community",
+   "people": [
+    {
+     "pop": "POP-00728",
+     "name": "DeShawn Avery",
+     "status": "Active",
+     "tier": "4",
+     "clock": "ENGINE",
+     "stage": "mid-career",
+     "income": 59200,
+     "tags": "Small Business",
+     "emp": "SELF_EMPLOYED",
+     "empName": "",
+     "empSector": "",
+     "empField": null,
+     "priceNow": 59200,
+     "nextFireNow": 59200
+    }
+   ],
+   "options": [
+    {
+     "field": "Small Business",
+     "why": [
+      "tag POP-00728"
+     ],
+     "people": [
+      {
+       "pop": "POP-00728",
+       "price": 57000,
+       "nextFireNow": 59200,
+       "nextFireUnder": 59200,
+       "moves": false
+      }
+     ]
+    },
+    {
+     "field": "Education",
+     "why": [
+      "suggested"
+     ],
+     "people": [
+      {
+       "pop": "POP-00728",
+       "price": 78300,
+       "nextFireNow": 59200,
+       "nextFireUnder": 78300,
+       "moves": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Retired teacher",
+   "word": "teacher",
+   "rule": 11,
+   "fieldNow": "Education",
+   "people": [
+    {
+     "pop": "POP-00729",
+     "name": "Patricia Nolan",
+     "status": "Retired",
+     "tier": "4",
+     "clock": "ENGINE",
+     "stage": "retired",
+     "income": 0,
+     "tags": "Healthcare",
+     "emp": "BIZ-00015",
+     "empName": "Oakland Hospital",
+     "empSector": "Healthcare",
+     "empField": "Healthcare",
+     "priceNow": null,
+     "nextFireNow": 0
+    }
+   ],
+   "options": [
+    {
+     "field": "Healthcare",
+     "why": [
+      "tag POP-00729",
+      "employer POP-00729"
+     ],
+     "people": [
+      {
+       "pop": "POP-00729",
+       "price": null,
+       "nextFireNow": 0,
+       "nextFireUnder": 0,
+       "moves": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "retired teacher",
+   "word": "teacher",
+   "rule": 11,
+   "fieldNow": "Education",
+   "people": [
+    {
+     "pop": "POP-00735",
+     "name": "Carla Edmonds",
+     "status": "Retired",
+     "tier": "4",
+     "clock": "ENGINE",
+     "stage": "retired",
+     "income": 0,
+     "tags": "The Vulnerable",
+     "emp": "UNTRACKED",
+     "empName": "",
+     "empSector": "",
+     "empField": null,
+     "priceNow": null,
+     "nextFireNow": 0
+    }
+   ],
+   "options": [
+    {
+     "field": "The Vulnerable",
+     "why": [
+      "tag POP-00735"
+     ],
+     "people": [
+      {
+       "pop": "POP-00735",
+       "price": null,
+       "nextFireNow": 0,
+       "nextFireUnder": 0,
+       "moves": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "small business owner",
+   "word": "small business",
+   "rule": 14,
+   "fieldNow": "Small Business",
+   "people": [
+    {
+     "pop": "POP-00736",
+     "name": "Vincent Cho",
+     "status": "Active",
+     "tier": "4",
+     "clock": "ENGINE",
+     "stage": "mid-career",
+     "income": 94349,
+     "tags": "Creative & Arts",
+     "emp": "SELF_EMPLOYED",
+     "empName": "",
+     "empSector": "",
+     "empField": null,
+     "priceNow": 64200,
+     "nextFireNow": 94349
+    }
+   ],
+   "options": [
+    {
+     "field": "Creative & Arts",
+     "why": [
+      "tag POP-00736"
+     ],
+     "people": [
+      {
+       "pop": "POP-00736",
+       "price": 56500,
+       "nextFireNow": 94349,
+       "nextFireUnder": 94349,
+       "moves": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "waterfront developer",
+   "word": "developer",
+   "rule": 5,
+   "fieldNow": "Tech & Innovation",
+   "people": [
+    {
+     "pop": "POP-00737",
+     "name": "Everly Rainey",
+     "status": "Active",
+     "tier": "4",
+     "clock": "ENGINE",
+     "stage": "senior",
+     "income": 123500,
+     "tags": "Port & Labor",
+     "emp": "BIZ-00012",
+     "empName": "Port of Oakland",
+     "empSector": "Port & Logistics",
+     "empField": "Port & Labor",
+     "priceNow": 174500,
+     "nextFireNow": 123500
+    }
+   ],
+   "options": [
+    {
+     "field": "Port & Labor",
+     "why": [
+      "tag POP-00737",
+      "employer POP-00737"
+     ],
+     "people": [
+      {
+       "pop": "POP-00737",
+       "price": 102600,
+       "nextFireNow": 123500,
+       "nextFireUnder": 123500,
+       "moves": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Podcast Host / Line Cook",
+   "word": "Podcast",
+   "rule": 2,
+   "fieldNow": "Creative & Arts",
+   "people": [
+    {
+     "pop": "POP-00744",
+     "name": "Tomas Renteria",
+     "status": "Active",
+     "tier": "2",
+     "clock": "MEDIA",
+     "stage": "mid-career",
+     "income": 0,
+     "tags": "",
+     "emp": "BIZ-00044",
+     "empName": "Harborline Grill",
+     "empSector": "Restaurant & Dining",
+     "empField": "Food & Culture",
+     "priceNow": 58100,
+     "nextFireNow": 0
+    }
+   ],
+   "options": [
+    {
+     "field": "Food & Culture",
+     "why": [
+      "employer POP-00744"
+     ],
+     "people": [
+      {
+       "pop": "POP-00744",
+       "price": 72400,
+       "nextFireNow": 0,
+       "nextFireUnder": 0,
+       "moves": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Software engineer",
+   "word": "Software",
+   "rule": 5,
+   "fieldNow": "Tech & Innovation",
+   "people": [
+    {
+     "pop": "POP-00748",
+     "name": "Vince Okoye",
+     "status": "Active",
+     "tier": "4",
+     "clock": "ENGINE",
+     "stage": "entry-level",
+     "income": 115577,
+     "tags": "Government & Civic",
+     "emp": "BIZ-00030",
+     "empName": "Oakland Tech Collective",
+     "empSector": "Coworking / Tech Hub",
+     "empField": "Tech & Innovation",
+     "priceNow": 166700,
+     "nextFireNow": 115577
+    }
+   ],
+   "options": [
+    {
+     "field": "Government & Civic",
+     "why": [
+      "tag POP-00748"
+     ],
+     "people": [
+      {
+       "pop": "POP-00748",
+       "price": 82900,
+       "nextFireNow": 115577,
+       "nextFireUnder": 115577,
+       "moves": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Deputy Director, OEWD Community Investment",
+   "word": "Community",
+   "rule": 13,
+   "fieldNow": "Faith & Community",
+   "people": [
+    {
+     "pop": "POP-00750",
+     "name": "Sandra Liu",
+     "status": "Active",
+     "tier": "4",
+     "clock": "CIVIC",
+     "stage": "senior",
+     "income": 114400,
+     "tags": "Government & Civic",
+     "emp": "BIZ-00017",
+     "empName": "City of Oakland",
+     "empSector": "Municipal Government",
+     "empField": "Government & Civic",
+     "priceNow": 76700,
+     "nextFireNow": 114400
+    }
+   ],
+   "options": [
+    {
+     "field": "Government & Civic",
+     "why": [
+      "tag POP-00750",
+      "employer POP-00750"
+     ],
+     "people": [
+      {
+       "pop": "POP-00750",
+       "price": 100200,
+       "nextFireNow": 114400,
+       "nextFireUnder": 114400,
+       "moves": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "OEWD Program Director",
+   "word": "Program Director",
+   "rule": 3,
+   "fieldNow": "Government & Civic",
+   "people": [
+    {
+     "pop": "POP-00790",
+     "name": "Marcus Webb",
+     "status": "Active",
+     "tier": "3",
+     "clock": "CIVIC",
+     "stage": "mid-career",
+     "income": 120000,
+     "tags": "Government & Civic",
+     "emp": "BIZ-00094",
+     "empName": "West Oakland Stabilization Fund",
+     "empSector": "Community Development",
+     "empField": "Faith & Community",
+     "priceNow": 93400,
+     "nextFireNow": 120000
+    }
+   ],
+   "options": [
+    {
+     "field": "Faith & Community",
+     "why": [
+      "employer POP-00790"
+     ],
+     "people": [
+      {
+       "pop": "POP-00790",
+       "price": 71500,
+       "nextFireNow": 120000,
+       "nextFireUnder": 120000,
+       "moves": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Transit Hub Planning Lead",
+   "word": "Transit",
+   "rule": 12,
+   "fieldNow": "Transit & Infrastructure",
+   "people": [
+    {
+     "pop": "POP-00791",
+     "name": "Elena Soria Dominguez",
+     "status": "Active",
+     "tier": "3",
+     "clock": "CIVIC",
+     "stage": "mid-career",
+     "income": 100000,
+     "tags": "Government & Civic",
+     "emp": "BIZ-00096",
+     "empName": "Fruitvale Transit Hub Authority",
+     "empSector": "Transit & Infrastructure",
+     "empField": "Transit & Infrastructure",
+     "priceNow": 95200,
+     "nextFireNow": 100000
+    }
+   ],
+   "options": [
+    {
+     "field": "Government & Civic",
+     "why": [
+      "tag POP-00791"
+     ],
+     "people": [
+      {
+       "pop": "POP-00791",
+       "price": 99400,
+       "nextFireNow": 100000,
+       "nextFireUnder": 100000,
+       "moves": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Owner, Sunrise Cafe",
+   "word": "Owner",
+   "rule": 14,
+   "fieldNow": "Small Business",
+   "people": [
+    {
+     "pop": "POP-00794",
+     "name": "Irene Fay",
+     "status": "Active",
+     "tier": "2",
+     "clock": "ENGINE",
+     "stage": "student",
+     "income": 34700,
+     "tags": "Food & Culture",
+     "emp": "BIZ-00130",
+     "empName": "Sunrise Cafe",
+     "empSector": "Cafe / dining",
+     "empField": "Food & Culture",
+     "priceNow": null,
+     "nextFireNow": 34700
+    }
+   ],
+   "options": [
+    {
+     "field": "Food & Culture",
+     "why": [
+      "tag POP-00794",
+      "employer POP-00794"
+     ],
+     "people": [
+      {
+       "pop": "POP-00794",
+       "price": null,
+       "nextFireNow": 34700,
+       "nextFireUnder": 34700,
+       "moves": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Drone Fleet Coordinator",
+   "word": "Drone",
+   "rule": 5,
+   "fieldNow": "Tech & Innovation",
+   "people": [
+    {
+     "pop": "POP-00801",
+     "name": "Maurice Franklin",
+     "status": "Active",
+     "tier": "3",
+     "clock": "ENGINE",
+     "stage": "mid-career",
+     "income": 230000,
+     "tags": "2041-Specific",
+     "emp": "BIZ-00052",
+     "empName": "Civis Systems",
+     "empSector": "Urban Systems Intelligence Firm",
+     "empField": "Tech & Innovation",
+     "priceNow": 172300,
+     "nextFireNow": 230000
+    }
+   ],
+   "options": [
+    {
+     "field": "2041-Specific",
+     "why": [
+      "tag POP-00801"
+     ],
+     "people": [
+      {
+       "pop": "POP-00801",
+       "price": 124200,
+       "nextFireNow": 230000,
+       "nextFireUnder": 230000,
+       "moves": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Bart Transit PR",
+   "word": "Transit",
+   "rule": 12,
+   "fieldNow": "Transit & Infrastructure",
+   "people": [
+    {
+     "pop": "POP-01039",
+     "name": "Ximena Mehta",
+     "status": "Active",
+     "tier": "4",
+     "clock": "ENGINE",
+     "stage": "entry-level",
+     "income": 64565,
+     "tags": "Government & Civic",
+     "emp": "BIZ-00014",
+     "empName": "BART Oakland Division",
+     "empSector": "Public Transit",
+     "empField": "Transit & Infrastructure",
+     "priceNow": 67100,
+     "nextFireNow": 64565
+    }
+   ],
+   "options": [
+    {
+     "field": "Government & Civic",
+     "why": [
+      "tag POP-01039"
+     ],
+     "people": [
+      {
+       "pop": "POP-01039",
+       "price": 71100,
+       "nextFireNow": 64565,
+       "nextFireUnder": 64565,
+       "moves": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Job-Training Workshop Coordinator",
+   "word": "shop",
+   "rule": 14,
+   "fieldNow": "Small Business",
+   "people": [
+    {
+     "pop": "POP-01048",
+     "name": "Maya Cordova",
+     "status": "Active",
+     "tier": "3",
+     "clock": "ENGINE",
+     "stage": "entry-level",
+     "income": 53000,
+     "tags": "Government & Civic",
+     "emp": "BIZ-00093",
+     "empName": "Telegraph Presbyterian Fellowship",
+     "empSector": "Church",
+     "empField": "Faith & Community",
+     "priceNow": 54800,
+     "nextFireNow": 53000
+    }
+   ],
+   "options": [
+    {
+     "field": "Government & Civic",
+     "why": [
+      "tag POP-01048"
+     ],
+     "people": [
+      {
+       "pop": "POP-01048",
+       "price": 76100,
+       "nextFireNow": 53000,
+       "nextFireUnder": 53000,
+       "moves": false
+      }
+     ]
+    },
+    {
+     "field": "Faith & Community",
+     "why": [
+      "employer POP-01048"
+     ],
+     "people": [
+      {
+       "pop": "POP-01048",
+       "price": 57200,
+       "nextFireNow": 53000,
+       "nextFireUnder": 53000,
+       "moves": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CBA Compliance Monitor, Fruitvale Transit Hub",
+   "word": "Transit",
+   "rule": 12,
+   "fieldNow": "Transit & Infrastructure",
+   "people": [
+    {
+     "pop": "POP-01053",
+     "name": "Rosario Medina",
+     "status": "Active",
+     "tier": "4",
+     "clock": "CIVIC",
+     "stage": "mid-career",
+     "income": 92000,
+     "tags": "Government & Civic",
+     "emp": "BIZ-00096",
+     "empName": "Fruitvale Transit Hub Authority",
+     "empSector": "Transit & Infrastructure",
+     "empField": "Transit & Infrastructure",
+     "priceNow": 70800,
+     "nextFireNow": 92000
+    }
+   ],
+   "options": [
+    {
+     "field": "Government & Civic",
+     "why": [
+      "tag POP-01053"
+     ],
+     "people": [
+      {
+       "pop": "POP-01053",
+       "price": 73100,
+       "nextFireNow": 92000,
+       "nextFireUnder": 92000,
+       "moves": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Transit Hub D3 Intake Liaison",
+   "word": "Transit",
+   "rule": 12,
+   "fieldNow": "Transit & Infrastructure",
+   "people": [
+    {
+     "pop": "POP-01054",
+     "name": "Delia Vargas-Ruiz",
+     "status": "Active",
+     "tier": "4",
+     "clock": "CIVIC",
+     "stage": "early-career",
+     "income": 78000,
+     "tags": "Government & Civic",
+     "emp": "BIZ-00096",
+     "empName": "Fruitvale Transit Hub Authority",
+     "empSector": "Transit & Infrastructure",
+     "empField": "Transit & Infrastructure",
+     "priceNow": 72700,
+     "nextFireNow": 78000
+    }
+   ],
+   "options": [
+    {
+     "field": "Government & Civic",
+     "why": [
+      "tag POP-01054"
+     ],
+     "people": [
+      {
+       "pop": "POP-01054",
+       "price": 75000,
+       "nextFireNow": 78000,
+       "nextFireUnder": 78000,
+       "moves": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Transit Hub D5 Intake Liaison",
+   "word": "Transit",
+   "rule": 12,
+   "fieldNow": "Transit & Infrastructure",
+   "people": [
+    {
+     "pop": "POP-01055",
+     "name": "Jerome Pittman",
+     "status": "Active",
+     "tier": "4",
+     "clock": "CIVIC",
+     "stage": "early-career",
+     "income": 78000,
+     "tags": "Government & Civic",
+     "emp": "BIZ-00096",
+     "empName": "Fruitvale Transit Hub Authority",
+     "empSector": "Transit & Infrastructure",
+     "empField": "Transit & Infrastructure",
+     "priceNow": 74500,
+     "nextFireNow": 78000
+    }
+   ],
+   "options": [
+    {
+     "field": "Government & Civic",
+     "why": [
+      "tag POP-01055"
+     ],
+     "people": [
+      {
+       "pop": "POP-01055",
+       "price": 76900,
+       "nextFireNow": 78000,
+       "nextFireUnder": 78000,
+       "moves": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Managing Partner, Anchor Build",
+   "word": "Anchor",
+   "rule": 2,
+   "fieldNow": "Creative & Arts",
+   "people": [
+    {
+     "pop": "POP-01093",
+     "name": "Marguerite Salcedo",
+     "status": "Active",
+     "tier": "3",
+     "clock": "ENGINE",
+     "stage": "mid-career",
+     "income": 67175412,
+     "tags": "Small Business",
+     "emp": "BIZ-00057",
+     "empName": "Anchor Build",
+     "empSector": "Construction",
+     "empField": "Construction & Baylight",
+     "priceNow": 70700,
+     "nextFireNow": 67175412
+    }
+   ],
+   "options": [
+    {
+     "field": "Small Business",
+     "why": [
+      "tag POP-01093"
+     ],
+     "people": [
+      {
+       "pop": "POP-01093",
+       "price": 78700,
+       "nextFireNow": 67175412,
+       "nextFireUnder": 67175412,
+       "moves": false
+      }
+     ]
+    },
+    {
+     "field": "Construction & Baylight",
+     "why": [
+      "employer POP-01093"
+     ],
+     "people": [
+      {
+       "pop": "POP-01093",
+       "price": 117300,
+       "nextFireNow": 67175412,
+       "nextFireUnder": 67175412,
+       "moves": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Owner, Claremont Table",
+   "word": "Owner",
+   "rule": 14,
+   "fieldNow": "Small Business",
+   "people": [
+    {
+     "pop": "POP-01134",
+     "name": "Camila Osman",
+     "status": "Active",
+     "tier": "4",
+     "clock": "ENGINE",
+     "stage": "senior",
+     "income": 642692,
+     "tags": "Small Business",
+     "emp": "BIZ-00169",
+     "empName": "Claremont Table",
+     "empSector": "Restaurant & Dining",
+     "empField": "Food & Culture",
+     "priceNow": 74300,
+     "nextFireNow": 642692
+    }
+   ],
+   "options": [
+    {
+     "field": "Food & Culture",
+     "why": [
+      "employer POP-01134"
+     ],
+     "people": [
+      {
+       "pop": "POP-01134",
+       "price": 82600,
+       "nextFireNow": 642692,
+       "nextFireUnder": 642692,
+       "moves": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Fire Engineer",
+   "word": "Engineer",
+   "rule": 5,
+   "fieldNow": "Tech & Innovation",
+   "people": [
+    {
+     "pop": "POP-01155",
+     "name": "Teodoro Villalpando",
+     "status": "Active",
+     "tier": "4",
+     "clock": "ENGINE",
+     "stage": "mid-career",
+     "income": 195900,
+     "tags": "Tech & Innovation",
+     "emp": "BIZ-00023",
+     "empName": "Oakland Fire Department",
+     "empSector": "Public Safety",
+     "empField": "Government & Civic",
+     "priceNow": 156300,
+     "nextFireNow": 195900
+    }
+   ],
+   "options": [
+    {
+     "field": "Government & Civic",
+     "why": [
+      "employer POP-01155"
+     ],
+     "people": [
+      {
+       "pop": "POP-01155",
+       "price": 77700,
+       "nextFireNow": 195900,
+       "nextFireUnder": 195900,
+       "moves": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Firefighter-Paramedic",
+   "word": "Paramedic",
+   "rule": 7,
+   "fieldNow": "Healthcare",
+   "people": [
+    {
+     "pop": "POP-01160",
+     "name": "Yolanda Beckford",
+     "status": "Active",
+     "tier": "4",
+     "clock": "ENGINE",
+     "stage": "mid-career",
+     "income": 107200,
+     "tags": "Healthcare",
+     "emp": "BIZ-00023",
+     "empName": "Oakland Fire Department",
+     "empSector": "Public Safety",
+     "empField": "Government & Civic",
+     "priceNow": 86000,
+     "nextFireNow": 107200
+    }
+   ],
+   "options": [
+    {
+     "field": "Government & Civic",
+     "why": [
+      "employer POP-01160"
+     ],
+     "people": [
+      {
+       "pop": "POP-01160",
+       "price": 72400,
+       "nextFireNow": 107200,
+       "nextFireUnder": 107200,
+       "moves": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Crisis Clinician",
+   "word": "Clinician",
+   "rule": 7,
+   "fieldNow": "Healthcare",
+   "people": [
+    {
+     "pop": "POP-01165",
+     "name": "Imani Delacroix",
+     "status": "Active",
+     "tier": "4",
+     "clock": "ENGINE",
+     "stage": "mid-career",
+     "income": 103500,
+     "tags": "Healthcare",
+     "emp": "BIZ-00095",
+     "empName": "Oakland Alternative Response Initiative",
+     "empSector": "Public Safety / Crisis Response",
+     "empField": "Government & Civic",
+     "priceNow": 100800,
+     "nextFireNow": 103500
+    },
+    {
+     "pop": "POP-01166",
+     "name": "Patrick Asante",
+     "status": "Active",
+     "tier": "4",
+     "clock": "ENGINE",
+     "stage": "mid-career",
+     "income": 111100,
+     "tags": "Healthcare",
+     "emp": "BIZ-00095",
+     "empName": "Oakland Alternative Response Initiative",
+     "empSector": "Public Safety / Crisis Response",
+     "empField": "Government & Civic",
+     "priceNow": 91600,
+     "nextFireNow": 111100
+    },
+    {
+     "pop": "POP-01167",
+     "name": "Lena Marchetti",
+     "status": "Active",
+     "tier": "4",
+     "clock": "ENGINE",
+     "stage": "mid-career",
+     "income": 101900,
+     "tags": "Healthcare",
+     "emp": "BIZ-00095",
+     "empName": "Oakland Alternative Response Initiative",
+     "empSector": "Public Safety / Crisis Response",
+     "empField": "Government & Civic",
+     "priceNow": 110500,
+     "nextFireNow": 101900
+    }
+   ],
+   "options": [
+    {
+     "field": "Government & Civic",
+     "why": [
+      "employer POP-01165",
+      "employer POP-01166",
+      "employer POP-01167"
+     ],
+     "people": [
+      {
+       "pop": "POP-01165",
+       "price": 84900,
+       "nextFireNow": 103500,
+       "nextFireUnder": 103500,
+       "moves": false
+      },
+      {
+       "pop": "POP-01166",
+       "price": 77000,
+       "nextFireNow": 111100,
+       "nextFireUnder": 111100,
+       "moves": false
+      },
+      {
+       "pop": "POP-01167",
+       "price": 93200,
+       "nextFireNow": 101900,
+       "nextFireUnder": 101900,
+       "moves": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "School Nurse",
+   "word": "Nurse",
+   "rule": 7,
+   "fieldNow": "Healthcare",
+   "people": [
+    {
+     "pop": "POP-01194",
+     "name": "Solveig Anand",
+     "status": "Active",
+     "tier": "4",
+     "clock": "ENGINE",
+     "stage": "mid-career",
+     "income": 110700,
+     "tags": "Healthcare",
+     "emp": "BIZ-00016",
+     "empName": "Oakland City Schools",
+     "empSector": "Education",
+     "empField": "Education",
+     "priceNow": 95700,
+     "nextFireNow": 110700
+    }
+   ],
+   "options": [
+    {
+     "field": "Education",
+     "why": [
+      "employer POP-01194"
+     ],
+     "people": [
+      {
+       "pop": "POP-01194",
+       "price": 80400,
+       "nextFireNow": 110700,
+       "nextFireUnder": 110700,
+       "moves": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "BART Track Maintenance Technician",
+   "word": "Technician",
+   "rule": 5,
+   "fieldNow": "Tech & Innovation",
+   "people": [
+    {
+     "pop": "POP-01215",
+     "name": "Tomás Villaseñor",
+     "status": "Active",
+     "tier": "4",
+     "clock": "ENGINE",
+     "stage": "senior",
+     "income": 214800,
+     "tags": "Tech & Innovation",
+     "emp": "BIZ-00014",
+     "empName": "BART Oakland Division",
+     "empSector": "Public Transit",
+     "empField": "Transit & Infrastructure",
+     "priceNow": 193400,
+     "nextFireNow": 214800
+    }
+   ],
+   "options": [
+    {
+     "field": "Transit & Infrastructure",
+     "why": [
+      "employer POP-01215"
+     ],
+     "people": [
+      {
+       "pop": "POP-01215",
+       "price": 90400,
+       "nextFireNow": 214800,
+       "nextFireUnder": 214800,
+       "moves": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "City Clerk",
+   "word": "Clerk",
+   "rule": 14,
+   "fieldNow": "Small Business",
+   "people": [
+    {
+     "pop": "POP-01253",
+     "name": "Odessa Arceneaux",
+     "status": "Active",
+     "tier": "4",
+     "clock": "CIVIC",
+     "stage": "mid-career",
+     "income": 64100,
+     "tags": "Small Business",
+     "emp": "BIZ-00017",
+     "empName": "City of Oakland",
+     "empSector": "Municipal Government",
+     "empField": "Government & Civic",
+     "priceNow": 58600,
+     "nextFireNow": 64100
+    }
+   ],
+   "options": [
+    {
+     "field": "Government & Civic",
+     "why": [
+      "employer POP-01253"
+     ],
+     "people": [
+      {
+       "pop": "POP-01253",
+       "price": 79300,
+       "nextFireNow": 64100,
+       "nextFireUnder": 88000,
+       "moves": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Owner, Blue Lantern Bar",
+   "word": "Owner",
+   "rule": 14,
+   "fieldNow": "Small Business",
+   "people": [
+    {
+     "pop": "POP-01258",
+     "name": "Oscar Ruiz",
+     "status": "Active",
+     "tier": "4",
+     "clock": "ENGINE",
+     "stage": "mid-career",
+     "income": 991689,
+     "tags": "Small Business",
+     "emp": "BIZ-00036",
+     "empName": "Blue Lantern Bar",
+     "empSector": "Nightlife & Entertainment",
+     "empField": "Creative & Arts",
+     "priceNow": 61000,
+     "nextFireNow": 991689
+    }
+   ],
+   "options": [
+    {
+     "field": "Creative & Arts",
+     "why": [
+      "employer POP-01258"
+     ],
+     "people": [
+      {
+       "pop": "POP-01258",
+       "price": 53600,
+       "nextFireNow": 991689,
+       "nextFireUnder": 991689,
+       "moves": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Owner, OakHouse",
+   "word": "Owner",
+   "rule": 14,
+   "fieldNow": "Small Business",
+   "people": [
+    {
+     "pop": "POP-01260",
+     "name": "Tara Kowalski",
+     "status": "Active",
+     "tier": "4",
+     "clock": "ENGINE",
+     "stage": "senior",
+     "income": 78000,
+     "tags": "Small Business",
+     "emp": "BIZ-00043",
+     "empName": "OakHouse",
+     "empSector": "Restaurant & Dining",
+     "empField": "Food & Culture",
+     "priceNow": 73900,
+     "nextFireNow": 78000
+    }
+   ],
+   "options": [
+    {
+     "field": "Food & Culture",
+     "why": [
+      "employer POP-01260"
+     ],
+     "people": [
+      {
+       "pop": "POP-01260",
+       "price": 82000,
+       "nextFireNow": 78000,
+       "nextFireUnder": 107900,
+       "moves": true
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "generic": [
+  {
+   "occ": "Founder, Ridgeline Ventures",
+   "word": "Venture",
+   "field": "Tech & Innovation",
+   "n": 1,
+   "emps": {
+    "Tech & Innovation": 1
+   }
+  }
+ ],
+ "settle": [
+  {
+   "listedUnder": "Construction & Baylight",
+   "band": "rich",
+   "title": "Construction Engineering Trainee",
+   "placedBy": "people table \"Engineer\"",
+   "placed": "Tech & Innovation",
+   "priceNow": 160400,
+   "priceUnderListed": 96500
+  },
+  {
+   "listedUnder": "Healthcare",
+   "band": "rich",
+   "title": "Biotech Lab Assistant",
+   "placedBy": "people table \"Biotech\"",
+   "placed": "Tech & Innovation",
+   "priceNow": 160800,
+   "priceUnderListed": 96300
+  },
+  {
+   "listedUnder": "Transit & Infrastructure",
+   "band": "rich",
+   "title": "Smart Grid Trainee",
+   "placedBy": "business list / none",
+   "placed": null,
+   "priceNow": null,
+   "priceUnderListed": 74100
+  },
+  {
+   "listedUnder": "Transit & Infrastructure",
+   "band": "rough",
+   "title": "Station Attendant",
+   "placedBy": "business list / none",
+   "placed": null,
+   "priceNow": null,
+   "priceUnderListed": 68300
+  },
+  {
+   "listedUnder": "Education",
+   "band": "rich",
+   "title": "Teaching Assistant",
+   "placedBy": "business list / none",
+   "placed": null,
+   "priceNow": null,
+   "priceUnderListed": 77600
+  },
+  {
+   "listedUnder": "Government & Civic",
+   "band": "solid",
+   "title": "Records Clerk",
+   "placedBy": "people table \"Clerk\"",
+   "placed": "Small Business",
+   "priceNow": 46300,
+   "priceUnderListed": 74300
+  },
+  {
+   "listedUnder": "Government & Civic",
+   "band": "rough",
+   "title": "Parks Maintenance Aide",
+   "placedBy": "business list / none",
+   "placed": null,
+   "priceNow": null,
+   "priceUnderListed": 72400
+  },
+  {
+   "listedUnder": "Faith & Community",
+   "band": "rough",
+   "title": "Food Bank Helper",
+   "placedBy": "business list / none",
+   "placed": "Food & Culture",
+   "priceNow": 51600,
+   "priceUnderListed": 55700
+  },
+  {
+   "listedUnder": "Professional",
+   "band": "rough",
+   "title": "Mailroom Clerk",
+   "placedBy": "people table \"Clerk\"",
+   "placed": "Small Business",
+   "priceNow": 46800,
+   "priceUnderListed": 79000
+  },
+  {
+   "listedUnder": "Small Business",
+   "band": "solid",
+   "title": "Sales Associate",
+   "placedBy": "business list / none",
+   "placed": null,
+   "priceNow": null,
+   "priceUnderListed": 45700
+  }
+ ]
+}

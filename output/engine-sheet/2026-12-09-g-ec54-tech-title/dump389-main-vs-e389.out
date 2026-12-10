@@ -1,0 +1,69 @@
+LEDGER titles whose field or price moves: 47
+  Former Designated Hitter, Oakland A's Legend | Creative & Arts → null | POP-00001 75400 → null
+  A's Marketing Director | Food & Culture → null | POP-00030 87700 → 114100
+  Public Safety | Government & Civic → Creative & Arts | POP-00057 99800 → 75700
+  Sea Level Monitoring Technician | Tech & Innovation → 2041-Specific | POP-00135 193300 → 138800; POP-00195 194800 → 140000; POP-00711 199300 → 143000
+  DEPUTY CHIEF OF COMMUNITY ENGAGEMENT | Faith & Community → Government & Civic | POP-00138 74700 → 97200
+  Biotech Lab Assistant | Tech & Innovation → Healthcare | POP-00168 187800 → 108000
+  Climate Modeling Scientist | Tech & Innovation → 2041-Specific | POP-00178 209600 → 150300; POP-00363 204000 → 146300
+  K-8 Teacher,Former Line cook | Food & Culture → Education | POP-00198 92100 → 102200
+  International Trade Consultant | Professional → Port & Labor | POP-00304 109400 → 109400; POP-00654 111500 → 111200; POP-00681 117200 → 114600
+  Real Estate Developer | Tech & Innovation → Professional | POP-00306 193400 → 111100; POP-00476 171700 → 94800
+  Elder Tech Liaison | Tech & Innovation → null | POP-00308 null → null
+  Grade Schooler | Education → null | POP-00316 null → null; POP-00743 null → null
+  Autonomous Systems Engineer | Tech & Innovation → 2041-Specific | POP-00320 200200 → 143500; POP-00453 212700 → 152500; POP-00661 182000 → 130800
+  Vertical Farm Systems Engineer | Tech & Innovation → 2041-Specific | POP-00326 202000 → 145000
+  Translation Services Provider | Small Business → null | POP-00354 76900 → 111200
+  Digital Twin Architect | Tech & Innovation → 2041-Specific | POP-00445 197800 → 141800; POP-00482 198800 → 142800
+  Climate Adaptation Engineer | Tech & Innovation → Transit & Infrastructure | POP-00531 184800 → 87300
+  Deputy Health Officer, Alameda County | Healthcare → null | POP-00554 110100 → 92800
+  Retired Estuary Power & Gas Engineer | Tech & Innovation → Transit & Infrastructure | POP-00594 null → null
+  Smart City Infrastructure Planner | Transit & Infrastructure → null | POP-00683 96400 → 150700
+  Gene Therapy Counselor | Tech & Innovation → Healthcare | POP-00697 197000 → 111900
+  Algae Biofuel Technician | Tech & Innovation → 2041-Specific | POP-00702 199800 → 143400; POP-00707 194600 → 139600
+  Civic Data Engineer (Oakmesh Systems) | Government & Civic → Tech & Innovation | POP-00712 91700 → 188000
+  waterfront developer | Tech & Innovation → Port & Labor | POP-00737 174500 → 102600
+  Deputy Director, OEWD Community Investment | Faith & Community → Government & Civic | POP-00750 76700 → 100200
+  Owner, Sunrise Cafe | Small Business → Food & Culture | POP-00794 null → null
+  Drone Fleet Coordinator | Tech & Innovation → 2041-Specific | POP-00801 172300 → 124200
+  Healthcare Director, Atlas Bay Architects | Healthcare → null | POP-01049 100100 → 100100
+  Managing Partner, Coastline Construction | Construction & Baylight → null | POP-01092 124900 → 88000
+  Managing Partner, Anchor Build | Creative & Arts → Construction & Baylight | POP-01093 70700 → 117300
+  Managing Partner, Foothill Builders | Construction & Baylight → null | POP-01094 126600 → 87700
+  Managing Partner, Northgate Construction | Construction & Baylight → null | POP-01095 109400 → 72700
+  Principal, Oakland Tech Collective | Tech & Innovation → null | POP-01096 193900 → 193900
+  Principal, Pacific Standard Architecture | Creative & Arts → null | POP-01097 69300 → 69300
+  Principal, Ridgeline Studio | Creative & Arts → null | POP-01098 69600 → 77900
+  Principal, Coliseum District Development | Small Business → null | POP-01099 81700 → 81700
+  Co-Founder, Gridiron Analytics | Tech & Innovation → null | POP-01107 192700 → 192700; POP-01108 194400 → 194400
+  Owner, Claremont Table | Small Business → Food & Culture | POP-01134 74300 → 82600
+  Fire Engineer | Tech & Innovation → Government & Civic | POP-01155 156300 → 77700
+  Chief Medical Officer | Healthcare → null | POP-01171 105100 → 105100
+  Superintendent of Schools | Education → null | POP-01183 108200 → 108200
+  Special Education Director | Education → null | POP-01187 86400 → 86400
+  BART Train Conductor | Transit & Infrastructure → null | POP-01212 80500 → 80500
+  BART Train Operator | Transit & Infrastructure → null | POP-01213 85600 → 85600
+  BART Track Maintenance Technician | Tech & Innovation → Transit & Infrastructure | POP-01215 193400 → 90400
+  City Clerk | Small Business → Government & Civic | POP-01253 58600 → 79300
+  Owner, OakHouse | Small Business → Food & Culture | POP-01260 73900 → 82000
+GENERIC occupations moved: 1 Co-Founder, Gridiron Analytics: Tech & Innovation → null
+  SETTLE Construction Engineering Trainee (listed Construction & Baylight) Tech & Innovation → Construction & Baylight | 160400 → 96500
+  SETTLE Biotech Lab Assistant (listed Healthcare) Tech & Innovation → Healthcare | 160800 → 96300
+  SETTLE Smart Grid Trainee (listed Transit & Infrastructure) null → Transit & Infrastructure | null → 74100
+  SETTLE Station Attendant (listed Transit & Infrastructure) null → Transit & Infrastructure | null → 68300
+  SETTLE Teaching Assistant (listed Education) null → Education | null → 77600
+  SETTLE Records Clerk (listed Government & Civic) Small Business → Government & Civic | 46300 → 74300
+  SETTLE Parks Maintenance Aide (listed Government & Civic) null → Government & Civic | null → 72400
+  SETTLE Food Bank Helper (listed Faith & Community) Food & Culture → Faith & Community | 51600 → 55700
+  SETTLE Mailroom Clerk (listed Professional) Small Business → Professional | 46800 → 79000
+  SETTLE Sales Associate (listed Small Business) null → Small Business | null → 45700
+SETTLE roles still off their listed field: none
+BUSINESS fields changed: 0
+FLOORS (hold none) A D3 {"checked":485,"raised":22,"held":0,"outOfSector":117} D4 {"checked":278,"raised":30,"held":0} | B D3 {"checked":485,"raised":24,"held":0,"outOfSector":58} D4 {"checked":278,"raised":32,"held":0}
+next-fire Income differs A vs B: 6
+  POP-00354 Translation Services Provider | A 76900 B 111200 (now 76900)
+  POP-00683 Smart City Infrastructure Planner | A 130600 B 150700 (now 130600)
+  POP-00702 Algae Biofuel Technician | A 199800 B 143400 (now 98963)
+  POP-00711 Sea Level Monitoring Technician | A 199300 B 143000 (now 95887)
+  POP-01253 City Clerk | A 64100 B 88000 (now 64100)
+  POP-01260 Owner, OakHouse | A 78000 B 107900 (now 78000)

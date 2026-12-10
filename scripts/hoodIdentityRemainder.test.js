@@ -98,6 +98,7 @@ console.log('═══ Task 5 — evening food names come from the Business_Ledg
   const mk = (rows, summary, seed) => {
     const sb = { Logger: { log() {} }, Math, Object, Array, Number, String, JSON, RegExp, safeRand_: () => makeRng(seed || 3) };
     vm.createContext(sb);
+    load(sb, 'utilities/sportsWeekRecord.js');   // engine.387: playedClubPhase_
     load(sb, 'phase07-evening-media/buildEveningFood.js');
     const ctx = { ss: ssOf(rows), summary: Object.assign({ nightlifeVolume: 5, economicMood: 50 }, summary || {}) };
     sb.buildEveningFood_(ctx);
@@ -127,7 +128,7 @@ console.log('═══ Task 5 — evening food names come from the Business_Ledg
   // First Friday lean is ledger-derived (employerCharacter), not a hood literal
   const ff = mk(BL, { isFirstFriday: true, neighborhoodState: { KONO: { employerCharacter: 'arts' } } }, 9);
   check('T5h First Friday adds the nightlife rows and still stays on the ledger', ff.restaurants.every(n => ledgerNames.has(n)) && ff.restaurants.length === 3);
-  const noBL = (() => { const sb = { Logger: { log() {} }, Math, Object, Array, Number, String, JSON, RegExp, safeRand_: () => makeRng(1) }; vm.createContext(sb); load(sb, 'phase07-evening-media/buildEveningFood.js'); const ctx = { ss: { getSheetByName: () => { throw new Error('boom'); } }, summary: {} }; sb.buildEveningFood_(ctx); return ctx.summary.eveningFood; })();
+  const noBL = (() => { const sb = { Logger: { log() {} }, Math, Object, Array, Number, String, JSON, RegExp, safeRand_: () => makeRng(1) }; vm.createContext(sb); load(sb, 'utilities/sportsWeekRecord.js'); load(sb, 'phase07-evening-media/buildEveningFood.js'); const ctx = { ss: { getSheetByName: () => { throw new Error('boom'); } }, summary: {} }; sb.buildEveningFood_(ctx); return ctx.summary.eveningFood; })();
   check('T5i ledger read failure is fail-soft (empty lists, shape intact)', noBL && noBL.restaurants.length === 0 && Array.isArray(noBL.fast));
 }
 

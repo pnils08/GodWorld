@@ -39,7 +39,7 @@ sources:
 
 **Verdict:** watch — the night already uses the ledger and last night already reaches citizens. The seams below are real. A plan starts when the builder names which seam. Re-opening `sportsAtmosphereEnabled` so the city invents championship parades is set aside: that flag is forced off on every feed cycle on purpose.
 
-**Ignited plans:** none. Desk-side leftovers from the 2026-12-04 scene notes are already indexed in `output/research-build/2026-12-05-grok-scene/fix-map.md` and sit under pipeline.131. This note is the producer those desks read. It does not reopen the desk cards.
+**Ignited plans:** [[../plans/2026-12-09-the-night-tells-the-week]] (engine.387). Desk-side leftovers from the 2026-12-04 scene notes are already indexed in `output/research-build/2026-12-05-grok-scene/fix-map.md` and sit under pipeline.131. This note is the producer those desks read. It does not reopen the desk cards.
 
 ## How the night is built
 
@@ -221,3 +221,79 @@ Not a defect: the duplicated Phase 7 call list in `runWorldCycleLocked_` and `ru
 ## Changelog
 
 - 2026-12-08 (grok) — Created. Code read only. No sheet, no deploy, no engine edit.
+- 2026-12-09 (research-build) — Read whole and checked at the line: two volumes (buildNightLife.js:298, cityEveningSystems.js:261); two streaming strings (S.eveningMedia.streaming vs sportsStreaming.js:311 S.streamingTrend); vibes set (buildNightLife.js:223-249) vs vibes read (generateCitizensEvents.js:2183-2186: lively / electric / celebratory / cozy / pub-crawl); texture triggers read S.sportsSeason (textureTriggers.js:60, :272-279) — the feed's deepest phase (applySportsSeason.js:102) — with no sportsAtmosphereEnabled check; dinner's Jack London fallback (buildEveningFood.js:73); the sighting venue any sector (buildEveningFamous.js:436-450); TV carry 3 / movies 2 (finalizeCycleState.js:452-453); phase07 reads UNDOCKED nowhere but mediaRoomIntake.js. Defect 8 (stale Math.random header) not seen: buildCityEvents.js:11 already says the fallback was removed. Builder's rulings: all four seams — **Same house, Game line names it, UNDOCKED on TV, Quiet holidays** — and: "this is the area to be able to really have fun and connect the world like TV. movies, going out have on a world". The texture-trigger leak, the two volumes and the two streams are fixes under existing rulings. → engine.387. New holiday event names and new vibe sentences still wait on his words.
+
+## Ideas put to the builder (research-build, 2026-12-09) — not ruled
+
+Drawn from each day's meaning on file (getSimHoliday.js; HOLIDAY_MEANING in beatSliceKit.js; sim-holiday-calendar plan 2026-10-07) and map hoods only. Format matches buildCityEvents.js pools (`{ name, neighborhood }`).
+
+- **Open Court Week** (the week the court system opened; low-key, citywide; a First Friday week): Downtown Courthouse Open House (Downtown) · Temescal Neighbors' Mediation Night (Temescal) · Fruitvale Know-Your-Rights Evening (Fruitvale) · Lake Merritt Jurors' Picnic (Lake Merritt)
+- **Second Dawn** (the week the city found its voice; the Tribune began carrying citizens' own words): Uptown Open Mic — The City Speaks (Uptown) · West Oakland Porch Stories Night (West Oakland) · Lake Merritt Letters Read Aloud (Lake Merritt) · Chinatown Storytelling Circle (Chinatown)
+- **Spring Equinox:** Rockridge Spring Planting Day (Rockridge) · Fruitvale Seed Swap (Fruitvale) · Lake Merritt Equal-Night Walk (Lake Merritt)
+- **Summer Solstice** (Lake Merritt on the calendar): Lake Merritt Longest-Day Picnic · Lake Merritt Sunset Paddle (both Lake Merritt) · Jack London Solstice Night Market (Jack London)
+- **Fall Equinox:** Temescal Harvest Table (Temescal) · Laurel Lantern Walk (Laurel) · Piedmont Ave Autumn Street Fair (Piedmont Ave)
+- **Back to School:** Fruitvale Back-to-School Block Party (Fruitvale) · East Oakland Backpack Giveaway (East Oakland) · KONO School Supply Drive (KONO)
+
+Mood sentences for the vibes the night sets with no line (citizen's next-cycle line, generateCitizensEvents.js:2182-2189 shape):
+- sports-fever — "the whole block was talking about the game last night"
+- game-night — "caught the end of the game with a room full of strangers last night" (a named club and bar replace this when engine.387's game line knows them)
+- art-scene — "wandered into a gallery opening last night and stayed longer than planned"
+- festive-spooky — "saw kids in costume on every corner last night"
+- community-pride — "felt proud of the neighborhood last night"
+- active — "the streets were full last night, everyone out doing something"
+- weather-muted — "the weather kept most people in last night"
+- quiet / tense — none new: the quiet-night volume line and the tense-safety lines already cover them.
+
+## The nightlife beat must read what engine.387 adds (builder 2026-12-09: "naturally we will have to look at the nightlife media beat and make sure its getting anything we added")
+
+Sharon Okafor's lifestyle record (`scripts/buildLifestyleSlice.js`, as on branch p131-cut6) reads: the world summary's Evening Texture and What Moved rows, the Cycle's Oaks / A's game results and the UNDOCKED night tally, the carry-forward evening snapshot, and citizens' `source:prevEvening` lines ranked by `EVENING_RANK` (:39) under a 30-person cap (:40). Checked 2026-12-09 against each engine.387 output:
+
+| engine.387 output | Reaches her today? | Gap |
+|---|---|---|
+| "spent last night at {spot}" on the bar the game filled (same house) | yes — `evening:nightlife` / `nightOut` lines, ranked first | nothing marks the spot as one the game week moved (`S.sportsWeekBars` goes to the business desk's SPORTS_WEEK seed only) |
+| Game-night line naming the club and bar | facts only — the summary's game-night-texture row | the citizens' game-night lines are tagged `source:sports\|gameNight` (generateCitizensEvents.js:2716), not `source:prevEvening`, so her people list never carries them |
+| UNDOCKED episode as a TV slot | yes — "stayed in and watched {title}" is `evening:watched`, ranked | none, once the title is in the three carried |
+| Quiet-holiday city events | yes — summary city events + `cityEvent` / `cityEventAttend` lines | none |
+| New mood lines | **no in practice** — tagged `evening:vibe` (generateCitizensEvents.js:2184-2188); `vibe` is not in `EVENING_RANK`, so the lines sort last and fall past the 30-person cap on a busy night | add `vibe` to the rank |
+
+Also on the night's other readers: Mason Ortega (dinner rooms), Kai Marston (art-scene events), Celeste Tran (what the city watched) — the plan at pickup checks each the same way.
+
+## agy's mood lines, checked — and the ECL as their home (builder 2026-12-09: research-build's drafts "safe"; "consider the ECL to have as much variety as possible")
+
+`output/antigravity/2026-12-09-moodline-ideas.md`: 65 lines over the 13 moods the night sets, four voices each (regular, stayed home, dragged out, put out), each with a first pick.
+
+**Claims checked at the line (2026-12-09):** every placeholder is on the snapshot — crowdHotspots, nightSpots (name / neighborhood / bizId), restaurants, cityEvents, tv, movies, sportsBroadcast, eveningSports, streamingTrend, foodTrend, famousSeen (finalizeCycleState.js:407-456; live C119 PREV_EVENING_JSON keys) — confirmed. The snapshot carries no weather field — confirmed. Mood conditions (buildNightLife.js:223-249) — confirmed. `quiet` set at volume ≤ 3 while the quiet line fires at ≤ 2 (generateCitizensEvents.js:2176) — confirmed. `tense` double-voices `eveningSafety` (both set at chaos ≥ 3, cityEveningSystems.js:267) — confirmed. Live proof of grok's two-volume defect: the C119 snapshot reads `nightlifeVibe: quiet` with `nightlifeVolume: 10`.
+
+**Lines that break a rule as written (fix or drop before any load):**
+- `{eveningSports}` is the raw feed text joined with ` | ` — unusable inside a sentence (sports-fever 3, game-night 2).
+- "third-quarter call", "free throw" — basketball words on a night that may be the A's (sports-fever 1, game-night 1): aim with the ECL's `oaksplayed` / `asplayed`.
+- "saw half of {homeHood} wearing team colors" (game-night 5) — the invented citywide sports mood the atmosphere gate exists to stop.
+- "went for free sparkling water at a {homeHood} gallery" (art-scene 1) — puts a gallery in any citizen's hood; use the event's hood or a `hood=` condition.
+- "sirens rolled past the avenue for the second time" (tense 1) — invents an incident; agy itself recommends `tense` stay silent beside the safety lines.
+- Any line that puts the citizen inside `{spot}` / `{restaurant}` / `{event}` must follow the rule the engine already uses for "spent last night at" (a resident of the place's hood, or an out-and-about citizen — previousEveningPool_) and carry the place's BIZ_ID tag, so the visit is the business's too and reporters' cards can name the room.
+
+**The ECL today (live sheet, 2026-12-09):** 1,290 rows, 1,173 active lines, 38 fragments. Evening (`source:prevEvening`): **6 lines**, five pinned to Jack London or Downtown. Two of the six state a game with no condition: "left the playoff watch party with hoarse vocals and sticky shoes" and "…the crowd hums with post-game energy" — a Jack London resident can draw them in a week with no game (the same leak as the texture triggers; the `clubplayed` condition exists and is not on the rows).
+
+**What the ECL gives that code lines cannot:** a row per line with Weight and Conditions, retuned on the sheet with no deploy; the 40-draws-a-Cycle row cap that spreads mass to the long tail; conditions on who the citizen is — `fandom` (the yeller vs the annoyed diner), `oaksplayed` / `asplayed`, `hood`, `band` / `children` (the porch candy line), `retired`, `lifestate`, `wealth`, `warmth`.
+
+**What engine.387 must add for mood lines to live there:** (1) night conditions on the DSL — the mood, the volume, the safety word of the previous evening; (2) slots filled from the previous-evening snapshot — the night spot, the restaurant, the city event, the show, the busiest hood — offered only when the snapshot has one and the citizen could have been there; (3) the `outabout` dial as a condition, so the stayed-home voice goes to people who stay home. Then the lines are sheet rows: agy's passing lines first (about 55), each aimed by condition, and more added without code.
+
+**Builder 2026-12-09 on the two unconditioned game lines: "switch them both off for now and add to the plan to fire on conditions".** Done on the live Event_Content_Ledger: rows 335 (`evening.jackLondon`, "left the playoff watch party…") and 1166 (`evening.nightlife`, "…post-game energy") Active yes → no, read back (`output/research-build/2026-12-09-ecl-game-lines/apply.js`). engine.387 turns them back on behind conditions: the post-game line on `clubplayed`; the playoff line needs a condition the DSL does not have yet (the club's season phase is playoffs — `asseason` only says "not off-season") — add it with the night conditions.
+
+## grok's adversarial check (2026-12-09), each claim opened — what engine.387's plan takes
+
+`docs/research/2026-12-09-grok-adversarial-economy-evening.md` §4-5. Defect 8 not real — agreed both ways. Holds at the line, added to the job's scope:
+
+- **Invented sports prose still ungated in three more places** (the ruling in `applySportsSeason.js:40-46, :90-96, :129-130`: invented prose stays behind `sportsAtmosphereEnabled`; a number rising on a recorded game is the city answering a fact): the texture triggers run to `textureTriggers.js:284` (playoff buzz, pennant race — the earlier citation stopped at :279); `storyHook.js:93, :521-549` pushes "Championship stakes. Fan fever, watch parties" and "Pennant race heating up" off the phase word; `buildEveningMedia.js:395-398` titles the broadcast "Championship Edition" / "Playoff Special" off the phase word, and citizens repeat that title next Cycle. Texture rows are not only a log — a worker wake can be handed the Reason and the world view reads the tab.
+- **sports-fever / game-night moods** are set off the phase word alone (`buildNightLife.js:234-237`). Under the builder's 12-09 word on the two library lines ("fire on conditions"): a citizen line for those moods is offered only in a week the club played (`oaksplayed` / `asplayed`, and the playoff condition the DSL still lacks) — never off the phase word.
+- **The media packet hides the slate:** `buildMediaPacket.js:300-316` prints streaming, sports, sightings, restaurants, events, nightlife — no TV or movie title (0 reads of either in the file). UNDOCKED on the TV list must also reach whatever reads the night; check the packet's readers at pickup.
+- **Quiet holidays, the code half:** `buildCityEvents.js:464` adds the season pool only when `holiday === "none"`, and `:478` blocks the clear-weather pool on the same test — a holiday with no list of its own adds nothing and blocks both. Opening them needs no new titles.
+- **Same house, two more:** dinner falls back to Jack London when no game zone is set (`buildEveningFood.js:73`); a sighting's venue is any Business_Ledger row in the hood, any sector (`buildEveningFamous.js:443-448`).
+
+**Builder 2026-12-09 on the sports sites above (verbatim):** "on sports the oakland sports feed is where "playoffs", "championship" , "off-season" are maintained, the events should fire based on what Oakland Sports Feed tells you the games are doing". research-build's reading, to be re-read against these words at plan time: the three sites and the two moods are not defects for firing on a feed season word — the feed is the authority; what the job fixes is an event firing when the feed does not say so (one citywide word for two clubs on separate calendars, a week the club did not play, a feed-silent week). This supersedes "gate them behind `sportsAtmosphereEnabled`" in the list above and the code comment at `applySportsSeason.js:129`.
+
+- 2026-12-09 (research-build, S823) — **Builder rulings, verbatim:** "Agys mood lines (55) are approved , no need to present the holiday events names, agy probably good at that , as you presented to me already  were good , GodWorld centric not real world Oakland , and you will be working this plans over night". Read: the ~55 of agy's 65 mood lines that passed research-build's rule check (`output/antigravity/2026-12-09-moodline-ideas.md`; the six that break a rule stay out) go into the Event_Content_Ledger as written; the quiet-holiday event names are not brought back for a pick — agy drafts them, GodWorld-centric (this sim's sheets and canon, nothing from real-world Oakland), research-build checks each against the rules before it lands. engine.387 is worked overnight after engine.386.
+
+## Quiet-holiday event names — checked, ready for the pools (2026-12-09)
+
+`output/antigravity/2026-12-09-quiet-holiday-events.md`: 48 events, 8 per day, for OpenCourtWeek, SecondDawn, SpringEquinox, SummerSolstice, FallEquinox, BackToSchool. Checked by script and by eye: all 48 neighborhoods are on Neighborhood_Map (22 of 22 hoods host at least two); 0 repeat a title in `phase04-events/buildCityEvents.js` or research-build's 20; every title 3–7 words and opens with its hood; no business, person, organization, team or real-world venue in a title; none mimic civic paperwork. Geography words checked against `docs/canon/INSTITUTIONS.md` hood entries (the sim's own description of each hood): Brooklyn and Baylight "Waterfront" and Glenview "Hillside" are on record (`:366`, `:388`); four are not and are trimmed — **Dimond Voice Quilt** (was "Dimond Valley…"), **Dimond Pie Contest** (was "Dimond Orchard…"), **Rockridge Herb Swap** (was "Rockridge Terraced…"), **Laurel Rain-Barrel Painting** (was "Laurel Valley…"). With research-build's 20 (the builder 12-09: "as you presented to me already were good") the six pools hold 68 names; the plan loads them as `{ name, neighborhood }`. Correction to this note's paths: `buildCityEvents.js` is in `phase04-events/`, not `phase07-evening-media/`.

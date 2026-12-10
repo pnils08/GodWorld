@@ -40,6 +40,28 @@ ok(evalC(parseContentConditions_('wealth>=7'), at('')) === true, 'the old cell (
 // the scope carries the ledger's own column
 ok(gce.indexOf('var iEmployerBizCond = idx("EmployerBizId");') > 0 && gce.indexOf('employer: (iEmployerBizCond >= 0 ? String(row[iEmployerBizCond] || "").trim() : ""),') > 0, 'the scope reads EmployerBizId off the citizen row');
 
+// ── engine.380: the employer class and the $EMPLOYER slot ────────────────────
+ok(CONTENT_LEDGER_DSL_FIELDS.employerclass && CONTENT_LEDGER_DSL_FIELDS.employerclass.kind === 'enum', 'employerclass is a condition field');
+ok(parseContentConditions_('employerclass=salaried') === null, 'an unknown employer class fails the row');
+const ecl = eval('(function(){' + R('utilities/workLines.js') + '; return employerClassOf_; })()'); // engine.380 Task 4: moved to the work-lines utility
+ok(ecl('BIZ-00015') === 'biz' && ecl('SELF_EMPLOYED') === 'self' && ecl('UNTRACKED') === 'untracked' && ecl('') === 'none' && ecl(null) === 'none', 'the class reads the ledger cell');
+const atc = (biz) => ({ employer: biz, employerclass: ecl(biz), lifestate: 'working' });
+const bizOnly = parseContentConditions_('lifestate=working; employerclass=biz');
+ok(evalC(bizOnly, atc('BIZ-00015')) === true && evalC(bizOnly, atc('SELF_EMPLOYED')) === false && evalC(bizOnly, atc('UNTRACKED')) === false && evalC(bizOnly, atc('')) === false, 'employerclass=biz draws only for an employer of record');
+ok(evalC(parseContentConditions_('employerclass!=none'), atc('UNTRACKED')) === true && evalC(parseContentConditions_('employerclass!=none'), atc('')) === false, 'employerclass!=none takes any job, never a blank');
+ok(/CONGREGATION: 1, EMPLOYER: 1,/.test(gce) && /if \(slot === "EMPLOYER" && !employerNameOf_\(scopes\.employer\)\) return false;/.test(gce) && /EMPLOYER: employerNameOf_\(entry\.ledgerScopes && entry\.ledgerScopes\.employer\)/.test(gce), '$EMPLOYER is an entity slot, offered only with a named employer, filled from the scope');
+const nEnd = '    return bizNameById_[id] || "";\n  }';
+const na = gce.indexOf('  var bizNameById_ = null;'), nb = gce.indexOf(nEnd) + nEnd.length;
+ok(na > 0 && nb > na, 'employerNameOf_ found');
+const mk = (ctx) => eval('(function(ctx){' + gce.slice(na, nb) + '; return employerNameOf_; })')(ctx);
+const BL = [['BIZ_ID', 'Name', 'Sector'], ['BIZ-00015', 'Oakland Hospital', 'Healthcare'], ['BIZ-00181', 'Mayday Movers', 'Services'], ['BIZ-00200', 'Corner Market', 'Retail'], ['BIZ-00201', 'Corner Market', 'Retail']];
+const nameOf = mk({ cache: { getData: (t) => t === 'Business_Ledger' ? { values: BL } : null } });
+ok(nameOf('BIZ-00015') === 'Oakland Hospital' && nameOf('SELF_EMPLOYED') === '' && nameOf('UNTRACKED') === '' && nameOf('') === '' && nameOf('BIZ-09999') === '', 'the name is the Business_Ledger name; a sentinel, blank or unknown id gives none');
+ok(nameOf('biz-00015') === 'Oakland Hospital', 'a lower-case id still finds its name (agy finding 1)');
+ok(nameOf('BIZ-00200') === 'Corner Market' && nameOf('BIZ-00201') === 'Corner Market', 'two businesses with one name each keep their name (agy finding 2)');
+ok(mk({})('BIZ-00015') === '', 'no cache: no name, the row is not offered');
+ok(gce.indexOf('employerclass: (iEmployerBizCond >= 0 ? employerClassOf_(row[iEmployerBizCond]) : ""),') > 0 && evalC(parseContentConditions_('employerclass!=biz'), { employerclass: '' }) === false && evalC(parseContentConditions_('employerclass=none'), { employerclass: '' }) === false, 'no EmployerBizId column: the class is blank and every employerclass term fails (agy finding 3)');
+
 // ── a coming-of-age line is not a graduation ─────────────────────────────────
 const gen = R('phase04-events/generationalEventsEngine.js');
 const ga = gen.indexOf('var COMING_OF_AGE_NOT_GRADUATION_ = ['), gb = gen.indexOf('function checkGraduation_(');
@@ -56,5 +78,20 @@ ok(G.hasGraduated_('Y3C2 — [Graduation] sat for the senior portrait and did no
 ok(G.hasGraduated_('Y3C2 — [Graduation] some sentence nobody listed') === true, 'any other [Graduation] line counts, as before');
 ok(G.hasGraduated_('') === false && G.hasGraduated_(null) === false && G.hasGraduated_('Y3C2 — [Personal-Drive-Up-S] picked up the first paycheck and stood in the bank line like an adult') === false, 'no line, no graduation');
 ok(gen.indexOf('  if (hasGraduated_(lifeHistory)) return null;') > 0 && gen.indexOf('if (lifeHistory.indexOf("[Graduation]") >= 0) return null;') < 0, 'checkGraduation_ uses the guard');
+
+// ── engine.380 R5: the clock a citizen lives on ──────────────────────────────
+ok(CONTENT_LEDGER_DSL_FIELDS.clock && CONTENT_LEDGER_DSL_FIELDS.clock.kind === 'enum', 'clock is a condition field');
+const offField = parseContentConditions_('lifestate=working; employerclass!=self; clock!=game');
+ok(offField && offField.length === 3 && offField[2].f === 'clock' && offField[2].op === '!=' && offField[2].v === 'game', 'the R5 row cell parses');
+ok(parseContentConditions_('clock=GAME') === null && parseContentConditions_('clock=sports') === null, 'clock values as written, lower case; an unknown one fails the row');
+const atk = (clock, biz) => ({ lifestate: 'working', employerclass: ecl(biz || 'BIZ-00015'), clock: clock });
+ok(evalC(offField, atk('engine')) === true && evalC(offField, atk('civic')) === true && evalC(offField, atk('media')) === true, 'every working clock but the game draws');
+ok(evalC(offField, atk('game')) === false, 'an athlete does not draw the shift line (R5)');
+ok(evalC(offField, atk('engine', 'SELF_EMPLOYED')) === false && evalC(offField, atk('engine', '')) === true, 'self-employed out (R1), the titled blank-employer adult in (R2a)');
+const modeExpr = (gce.match(/\n\s*var mode = (String\(row\[iClock\] \|\| ""\)\.trim\(\)\.toUpperCase\(\) \|\| "ENGINE");/) || [])[1];
+ok(!!modeExpr && gce.indexOf('clock: mode.toLowerCase(),') > 0, 'one reading of ClockMode feeds the gates and the clock term');
+const clockOf = (cell) => { const row = [cell], iClock = 0; const mode = eval(modeExpr); return mode.toLowerCase(); }; // the generator's own expressions, run (agy F6)
+ok(clockOf('GAME') === 'game' && clockOf(' Engine ') === 'engine' && clockOf('   ') === 'engine' && clockOf('') === 'engine', 'lower case; a blank or whitespace ClockMode reads engine (agy F4)');
+ok(evalC(offField, Object.assign(atk('engine'), { clock: clockOf('   ') })) === true, 'a whitespace ClockMode citizen still draws a clock!=game row');
 
 console.log('employerCondition.test.js: ' + n + ' assertions passed');

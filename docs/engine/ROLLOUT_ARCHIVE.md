@@ -981,6 +981,14 @@ This pass: 4 closed (pipeline.3, engine.3, infrastructure.1, infrastructure.2) �
 
 This pass: 1 rows — engine.353. (Prior passes are the dated `## S<N> Archive Pass` headers above — no hand-maintained recap.)
 
+## S825 Archive Pass (2026-12-09, research-build) — post-S824 closures sweep
+
+1 `done-pending-archive` rows swept at session-end per the archive-sweep cadence ([[rollout-rules]] §6) (move the closed bulk off Open Work; verbose detail is correct here). Each entry preserves the original ROLLOUT description + close-note verbatim. Cluster: 1 infrastructure.*.
+
+- **infrastructure.22** [engine-sheet] — Column-A fix on the 10 direct appends: all 9 sites anchored (one was already), every tab proven on the sandbox; done 12-09 **State at archive:** done-pending-archive. Pointer: [[../plans/2026-12-06-sheet-append-lands-at-column-a]] §Not this row
+
+This pass: 1 rows — infrastructure.22. (Prior passes are the dated `## S<N> Archive Pass` headers above — no hand-maintained recap.)
+
 ## S820 Archive Pass (2026-12-08, research-build) — post-S819 closures sweep
 
 1 `done-pending-archive` rows swept at session-end per the archive-sweep cadence ([[rollout-rules]] §6) (move the closed bulk off Open Work; verbose detail is correct here). Each entry preserves the original ROLLOUT description + close-note verbatim. Cluster: 1 infrastructure.*.

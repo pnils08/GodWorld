@@ -36,6 +36,94 @@
 // canonical impl lives in phase07-evening-media/textureTriggers.js,
 // resolved via Apps Script flat namespace.
 
+// engine.387 (builder 2026-12-09: "Quiet holidays"): the six days that had no list of their own. Each skipped the season
+// pool (as every named holiday does) with nothing in its place, so the week read thinner than an ordinary one and no
+// title said which day it was. Names: research-build's 20 (builder 2026-12-09: "as you presented to me already were
+// good") and agy's 48, four geography words trimmed against the hoods' canon entries — docs/research/
+// 2026-12-08-grok-evening-media-phase7.md §Quiet-holiday event names. Every hood is on Neighborhood_Map.
+var QUIET_HOLIDAY_EVENTS = {
+  OpenCourtWeek: [
+    { name: "Downtown Courthouse Open House", neighborhood: "Downtown" },
+    { name: "Temescal Neighbors' Mediation Night", neighborhood: "Temescal" },
+    { name: "Fruitvale Know-Your-Rights Evening", neighborhood: "Fruitvale" },
+    { name: "Lake Merritt Jurors' Picnic", neighborhood: "Lake Merritt" },
+    { name: "Downtown Steps Lantern Gathering", neighborhood: "Downtown" },
+    { name: "Grand Lake Porch Bench Talks", neighborhood: "Grand Lake" },
+    { name: "Eastlake Open-Table Supper", neighborhood: "Eastlake" },
+    { name: "San Antonio Chalk Gavel Games", neighborhood: "San Antonio" },
+    { name: "Uptown Midnight Debate Salon", neighborhood: "Uptown" },
+    { name: "Glenview Hillside Bell Walk", neighborhood: "Glenview" },
+    { name: "Adams Point Scale-and-Bread Swap", neighborhood: "Adams Point" },
+    { name: "Baylight District Waterfront Oath Walk", neighborhood: "Baylight District" }
+  ],
+  SecondDawn: [
+    { name: "Uptown Open Mic — The City Speaks", neighborhood: "Uptown" },
+    { name: "West Oakland Porch Stories Night", neighborhood: "West Oakland" },
+    { name: "Lake Merritt Letters Read Aloud", neighborhood: "Lake Merritt" },
+    { name: "Chinatown Storytelling Circle", neighborhood: "Chinatown" },
+    { name: "Downtown Broadside Printing Fair", neighborhood: "Downtown" },
+    { name: "West Oakland Stoop Chorus Night", neighborhood: "West Oakland" },
+    { name: "Chinatown Paper Crane Wishes", neighborhood: "Chinatown" },
+    { name: "Uptown Late-Night Letter Exchange", neighborhood: "Uptown" },
+    { name: "Brooklyn Waterfront Echo Choir", neighborhood: "Brooklyn" },
+    { name: "Dimond Voice Quilt", neighborhood: "Dimond" },
+    { name: "Ivy Hill Whispering Fence Walk", neighborhood: "Ivy Hill" },
+    { name: "Temescal Midnight Vinyl Listening", neighborhood: "Temescal" }
+  ],
+  SpringEquinox: [
+    { name: "Rockridge Spring Planting Day", neighborhood: "Rockridge" },
+    { name: "Fruitvale Seed Swap", neighborhood: "Fruitvale" },
+    { name: "Lake Merritt Equal-Night Walk", neighborhood: "Lake Merritt" },
+    { name: "Rockridge Herb Swap", neighborhood: "Rockridge" },
+    { name: "Fruitvale Equinox Kite Afternoon", neighborhood: "Fruitvale" },
+    { name: "KONO Dusk Shadow-Chalk Walk", neighborhood: "KONO" },
+    { name: "Piedmont Ave Window-Box Parade", neighborhood: "Piedmont Ave" },
+    { name: "Laurel Rain-Barrel Painting", neighborhood: "Laurel" },
+    { name: "East Oakland Spring Bell Ride", neighborhood: "East Oakland" },
+    { name: "San Antonio Equal-Hour Supper", neighborhood: "San Antonio" },
+    { name: "Uptown Midnight Greenhouse Jazz", neighborhood: "Uptown" }
+  ],
+  SummerSolstice: [
+    { name: "Lake Merritt Longest-Day Picnic", neighborhood: "Lake Merritt" },
+    { name: "Lake Merritt Sunset Paddle", neighborhood: "Lake Merritt" },
+    { name: "Jack London Solstice Night Market", neighborhood: "Jack London" },
+    { name: "Lake Merritt Dawn Rowing Parade", neighborhood: "Lake Merritt" },
+    { name: "Lake Merritt Longest-Shadow Sundial", neighborhood: "Lake Merritt" },
+    { name: "Lake Merritt Twilight Candle Boats", neighborhood: "Lake Merritt" },
+    { name: "Jack London Solstice Pier Dance", neighborhood: "Jack London" },
+    { name: "Grand Lake Lemonade Stand Circuit", neighborhood: "Grand Lake" },
+    { name: "Eastlake Dusk Drum Circle", neighborhood: "Eastlake" },
+    { name: "Brooklyn Waterfront Hammock Afternoon", neighborhood: "Brooklyn" },
+    { name: "Baylight District Golden-Hour Promenade", neighborhood: "Baylight District" }
+  ],
+  FallEquinox: [
+    { name: "Temescal Harvest Table", neighborhood: "Temescal" },
+    { name: "Laurel Lantern Walk", neighborhood: "Laurel" },
+    { name: "Piedmont Ave Autumn Street Fair", neighborhood: "Piedmont Ave" },
+    { name: "Temescal Cider Press Afternoon", neighborhood: "Temescal" },
+    { name: "Rockridge Sweater Swap Social", neighborhood: "Rockridge" },
+    { name: "Adams Point Dusk Moth Watch", neighborhood: "Adams Point" },
+    { name: "Glenview Hillside Soup Crawl", neighborhood: "Glenview" },
+    { name: "Dimond Pie Contest", neighborhood: "Dimond" },
+    { name: "Ivy Hill Candlelit Stoop Readings", neighborhood: "Ivy Hill" },
+    { name: "Jack London Amber-Light Dock Walk", neighborhood: "Jack London" },
+    { name: "Lake Merritt Leaf-Boat Regatta", neighborhood: "Lake Merritt" }
+  ],
+  BackToSchool: [
+    { name: "Fruitvale Back-to-School Block Party", neighborhood: "Fruitvale" },
+    { name: "East Oakland Backpack Giveaway", neighborhood: "East Oakland" },
+    { name: "KONO School Supply Drive", neighborhood: "KONO" },
+    { name: "Laurel Chalkboard Stoop Morning", neighborhood: "Laurel" },
+    { name: "Fruitvale Shoe-Polish and Ribbon Fair", neighborhood: "Fruitvale" },
+    { name: "East Oakland Crossing-Guard Salute", neighborhood: "East Oakland" },
+    { name: "KONO Notebook Cover Print Night", neighborhood: "KONO" },
+    { name: "Piedmont Ave Bookbag Tag Workshop", neighborhood: "Piedmont Ave" },
+    { name: "West Oakland First-Bell Porch Concert", neighborhood: "West Oakland" },
+    { name: "Chinatown Cedar-Pencil Study Night", neighborhood: "Chinatown" },
+    { name: "Downtown Pencil-and-Map Table", neighborhood: "Downtown" }
+  ]
+};
+
 function buildCityEvents_(ctx) {
   var S = ctx.summary || (ctx.summary = {});
 
@@ -70,9 +158,10 @@ function buildCityEvents_(ctx) {
   var holidayPriority = S.holidayPriority || "none";
   var isFirstFriday = !!S.isFirstFriday;
   var isCreationDay = !!S.isCreationDay;
-  // Sports atmosphere only when Maker-declared (S302 gate); "" matches no
-  // event branch and suppresses the sportsSeason calendar tag (L82 truthy check).
-  var sportsSeason = (S.sportsAtmosphereEnabled === true) ? (S.sportsSeason || "off-season") : "";
+  // Maker-declared atmosphere (S302 gate) keeps its word; otherwise engine.387: the phase of the games the
+  // feed marked this Cycle (playedClubPhase_, sportsWeekRecord.js). "" (no club played) matches no event branch
+  // and suppresses the sportsSeason calendar tag (the truthy check below).
+  var sportsSeason = (S.sportsAtmosphereEnabled === true) ? (S.sportsSeason || "off-season") : playedClubPhase_(S);
 
   // Build calendar tags for traceability
   var calendarTags = (function() {
@@ -412,6 +501,26 @@ function buildCityEvents_(ctx) {
     { name: "Fruitvale Community Action Day", neighborhood: "Fruitvale" }
   ];
 
+  // engine.387: a named holiday with a list of its own keeps the season, clear-weather and perfect-weather pools
+  // out, as before; a holiday with no list (or an empty one) is not a thinner week — those pools run, as on a
+  // day with no holiday. Every holiday in SIM_HOLIDAYS has a list.
+  var QUIET_HOLIDAY_POOL = {
+    OpenCourtWeek: { weight: 2, tags: ["source:holiday", "pool:OpenCourtWeek"] },
+    SecondDawn: { weight: 2, tags: ["source:holiday", "pool:SecondDawn"] },
+    SpringEquinox: { weight: 1, tags: ["source:holiday", "pool:SpringEquinox"] },
+    SummerSolstice: { weight: 1, tags: ["source:holiday", "pool:SummerSolstice"] },
+    FallEquinox: { weight: 1, tags: ["source:holiday", "pool:FallEquinox"] },
+    BackToSchool: { weight: 1, tags: ["source:holiday", "pool:BackToSchool"] }
+  };
+  var HOLIDAY_EVENT_LISTS = { Thanksgiving: THANKSGIVING_EVENTS, Holiday: HOLIDAY_EVENTS, NewYearsEve: NEW_YEARS_EVE_EVENTS,
+    NewYear: NEW_YEAR_EVENTS, Valentine: VALENTINE_EVENTS, Easter: EASTER_EVENTS, MothersDay: MOTHERS_DAY_EVENTS,
+    FathersDay: FATHERS_DAY_EVENTS, Halloween: HALLOWEEN_EVENTS, CreationDay: CREATION_DAY_EVENTS };
+  function holidayHasOwnEvents_(h) {
+    var list = HOLIDAY_EVENT_LISTS.hasOwnProperty(h) ? HOLIDAY_EVENT_LISTS[h] : (QUIET_HOLIDAY_EVENTS.hasOwnProperty(h) ? QUIET_HOLIDAY_EVENTS[h] : null);
+    return !!(list && list.length);
+  }
+  var holidayOwnEvents = holidayHasOwnEvents_(holiday);
+
   // ═══════════════════════════════════════════════════════════════════════════
   // BUILD SELECTION POOL (weights preserved via addEvents_)
   // ═══════════════════════════════════════════════════════════════════════════
@@ -428,6 +537,10 @@ function buildCityEvents_(ctx) {
   if (holiday === "MothersDay") addEvents_(MOTHERS_DAY_EVENTS, 1, ["source:holiday", "pool:MothersDay"]);
   if (holiday === "FathersDay") addEvents_(FATHERS_DAY_EVENTS, 1, ["source:holiday", "pool:FathersDay"]);
   if (holiday === "Halloween") addEvents_(HALLOWEEN_EVENTS, 2, ["source:holiday", "pool:Halloween"]);
+  // engine.387: the quiet holidays, at the file's convention — 2 for the oakland days, 1 for the minor ones
+  if (QUIET_HOLIDAY_POOL.hasOwnProperty(holiday)) {
+    addEvents_(QUIET_HOLIDAY_EVENTS[holiday], QUIET_HOLIDAY_POOL[holiday].weight, QUIET_HOLIDAY_POOL[holiday].tags);
+  }
 
   // ───────────────────────────────────────────────────────────────────────────
   // FIRST FRIDAY
@@ -459,9 +572,9 @@ function buildCityEvents_(ctx) {
   if (communityEngagement >= 1.4) addEvents_(HIGH_ENGAGEMENT_EVENTS, 1, ["source:community"]);
 
   // ───────────────────────────────────────────────────────────────────────────
-  // SEASON (if no holiday override)
+  // SEASON (if no holiday override; engine.387: a holiday with its own events)
   // ───────────────────────────────────────────────────────────────────────────
-  if (holiday === "none") {
+  if (!holidayOwnEvents) {
     if (season === "Spring") addEvents_(SPRING, 1, ["source:season", "season:Spring"]);
     if (season === "Summer") addEvents_(SUMMER, 1, ["source:season", "season:Summer"]);
     if (season === "Fall") addEvents_(FALL, 1, ["source:season", "season:Fall"]);
@@ -475,12 +588,12 @@ function buildCityEvents_(ctx) {
     addEvents_(FOG_EVENTS, 1, ["source:weather", "weather:fog"]);
   } else if (weather.impact >= 1.3 || weather.type === "rain") {
     addEvents_(RAIN_EVENTS, 1, ["source:weather", "weather:rain"]);
-  } else if (holiday === "none") {
+  } else if (!holidayOwnEvents) {
     addEvents_(CLEAR_EVENTS, 1, ["source:weather", "weather:clear"]);
   }
 
   if (weatherMood.primaryMood === "cozy") addEvents_(COZY_EVENTS, 1, ["source:weatherMood", "mood:cozy"]);
-  if (weatherMood.perfectWeather && holiday === "none") addEvents_(PERFECT_WEATHER, 1, ["source:weatherMood", "mood:perfect"]);
+  if (weatherMood.perfectWeather && !holidayOwnEvents) addEvents_(PERFECT_WEATHER, 1, ["source:weatherMood", "mood:perfect"]);
 
   // ───────────────────────────────────────────────────────────────────────────
   // CHAOS / SENTIMENT / ECONOMY / NIGHTLIFE / PUBLIC SPACE
@@ -622,7 +735,21 @@ function buildCityEvents_(ctx) {
     return chosen;
   }
 
-  var selected = weightedSampleWithoutReplacement_(pool, count);
+  // engine.387: a quiet holiday on a First Friday (OpenCourtWeek 6, SummerSolstice 26, FallEquinox 38) adds both pools,
+  // and First Friday's weight-3 list could fill the three events the snapshot carries; the first event is drawn from
+  // the holiday's own list (one weighted draw), the rest from the full pool. Any other night draws as before.
+  var selected;
+  if (isFirstFriday && QUIET_HOLIDAY_POOL.hasOwnProperty(holiday) && holidayOwnEvents) {
+    var ownTag = QUIET_HOLIDAY_POOL[holiday].tags[1];
+    var ownPool = [];
+    for (var opi = 0; opi < pool.length; opi++) if (pool[opi].tags.indexOf(ownTag) >= 0) ownPool.push(pool[opi]);
+    selected = weightedSampleWithoutReplacement_(ownPool, 1);
+    var restPool = [];
+    for (var rpi = 0; rpi < pool.length; rpi++) if (!selected.length || pool[rpi].name !== selected[0].name) restPool.push(pool[rpi]);
+    selected = selected.concat(weightedSampleWithoutReplacement_(restPool, count - selected.length));
+  } else {
+    selected = weightedSampleWithoutReplacement_(pool, count);
+  }
 
   // ═══════════════════════════════════════════════════════════════════════════
   // OUTPUT (compatible + richer details)

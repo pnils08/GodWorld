@@ -249,7 +249,6 @@ function runManeuverEngine_(ctx) {
     var pop = String(row[iPop] || '').trim();
     if (!pop) continue;
     if (iStatus >= 0 && String(row[iStatus] || 'active').toLowerCase() === 'deceased') continue;
-    if (typeof careGroupOf_ === 'function' && careGroupOf_((iStatus >= 0 ? row[iStatus] : ''), ctx.summary && ctx.summary.careRule) !== 'none') continue; // engine.393 W3: in care or custody, only their own lines this week
     if (iClock >= 0 && String(row[iClock] || '').toUpperCase() === 'GAME') continue; // the sports layer is Paulson's
     if (ageYear !== null && iBirth >= 0) {
       var by = Number(row[iBirth]) || 0;
@@ -306,6 +305,9 @@ function runManeuverEngine_(ctx) {
     // hold entered from the default is silence; hold entered from climb/retreat is a settling
     var speak = decided.posture !== 'hold' || (prev && prevPosture !== 'hold');
     if (!speak) continue;
+    // engine.393 W3 (agy diff F2/F3): in care or custody the posture still steers the money and home rolls
+    // (S.maneuver.byPop) and is remembered; only the line waits
+    if (typeof careGroupOf_ === 'function' && careGroupOf_((iStatus >= 0 ? row[iStatus] : ''), ctx.summary && ctx.summary.careRule) !== 'none') continue;
 
     var text = maneuverLine_(decided.posture, goal, decided.reason);
     var lineOut = stamp + ' — ' + text;

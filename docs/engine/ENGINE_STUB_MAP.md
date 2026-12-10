@@ -1402,7 +1402,7 @@
   Writes: S.pendingConfrontations, S.relationshipBonds
 
 - **ensureBondEngineData_(ctx)**
-  Reads: S.citizenEvents, S.cycleActiveCitizens, S.eventArcs, S.storySeeds, S.worldEvents
+  Reads: S.careRule, S.citizenEvents, S.cycleActiveCitizens, S.eventArcs, S.storySeeds, S.worldEvents
   Writes: S.cycleActiveCitizens
   Sheets: Simulation_Ledger
   RNG: ctx.rng / safeRand_(ctx)

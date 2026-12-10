@@ -4703,7 +4703,7 @@ function generateCitizensEvents_(ctx) {
       var griefDef = GRIEF_RESPONSE_POOL_[Math.floor(roll() * GRIEF_RESPONSE_POOL_.length)];
       reservedGriefEntry = makeEntry(griefDef.text, mergeTags(griefDef.tags, calendarTags), 1, false);
     }
-    if (careGrp393 !== 'none') reservedGriefEntry = null;   // engine.393 W3: in care, only their own lines (the roll stays, so the stream does)
+    if (careGrp393 !== 'none') reservedGriefEntry = null;   // engine.393 W3: in care, only their own lines (the roll is taken; an empty care pool left above, before it)
 
     // engine.38 A1-cont (S277): emit a random 1..N atmospheric events for this
     // citizen (was exactly 1). cycleSeen hard-blocks duplicate text within the
@@ -4713,7 +4713,7 @@ function generateCitizensEvents_(ctx) {
     // at the original level to keep this a minimal, reviewable diff.
     var eventCount = 1 + Math.floor(roll() * ATMOSPHERIC_MAX_EVENTS); // 1..N
     var bondCalls = bondCallsFor_(popId, citizenBonds);   // engine.356: the moments this citizen's bonds call, on top
-    if (careGrp393 !== 'none') bondCalls = [];   // engine.393 W3/W4: no bond moment while in care (the calls were rolled, so the stream holds)
+    if (careGrp393 !== 'none') bondCalls = [];   // engine.393 W3/W4: no bond moment while in care (the calls are rolled first)
     var cycleSeen = (mirroredSeen_[popIdNorm] || []).slice();   // a moment already on this record from someone else's week is not drawn again
     var emittedAny = false;
     for (var ev = 0; ev < eventCount + bondCalls.length; ev++) {

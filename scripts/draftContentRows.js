@@ -344,7 +344,7 @@ async function draftOpenRouter(facts, ledgerProfile) {
   if (!Array.isArray(arr)) throw new Error('model output not an array');
   return arr.map(c => ({
     kind: String(c.kind || ''), poolKey: String(c.poolKey || ''), slot: String(c.slot || ''),
-    text: String(c.text || ''), weight: Number(c.weight) || 1,
+    text: String(c.text || ''), weight: String(c.kind || '').trim().toLowerCase() === 'pool' ? (c.weight == null ? '' : c.weight) : (Number(c.weight) || 1),   // engine.393 (agy diff F5): a pool weight goes to the loader as written (blank / 0 reject)
     conditions: String(c.conditions || ''), tags: String(c.tags || ''), grain: String(c.grain || '')
   }));
 }

@@ -11,7 +11,9 @@
  * W4 "No, not while in care": nobody else's line names them while the switch is on.
  *
  * S.careRule = { on: true|false } is read once a Cycle from World_Config careLinePoolsOn (Phase2-CareRule,
- * loadCareRule_); a missing or malformed key throws by name (ADR-0015). A writer reads only S.careRule through
+ * loadCareRule_); a missing or malformed key throws by name (ADR-0015). On a live fire ensureEngine393Config_ has
+ * already stopped the open on an invalid value; a throw here (a dry run or replay on a sheet that never fired) is
+ * logged to Engine_Errors by safePhaseCall_ and the rule stays off — today's week, never a half-on one. A writer reads only S.careRule through
  * careGroupOf_: an unset S.careRule (a harness that never ran Phase 2) reads off, so the writers' suites need no
  * new config. At off every citizen reads 'none' and nothing changes.
  *
@@ -44,6 +46,7 @@ function loadCareRule_(ctx) {
   var S = ctx.summary || (ctx.summary = {});
   S.careRule = { on: false };
   var raw = ctx && ctx.config ? ctx.config.careLinePoolsOn : undefined;
+  if (typeof raw === 'string') raw = raw.trim();   // agy diff F1: '   ' is missing, never 0
   var n = Number(raw);
   if (raw === undefined || raw === null || raw === '' || typeof raw === 'boolean' || (n !== 0 && n !== 1)) {
     throw new Error('engine.393: World_Config careLinePoolsOn missing or not 0/1 (' + raw + ') — ensureEngine393Config_ did not run (ADR-0015)');

@@ -128,5 +128,14 @@ check('Phase2-CareRule at both entry points, ensure in the open', (ge.match(/'Ph
 const sc = fs.readFileSync(path.join(root, 'phase01-config/engine94SheetContract.js'), 'utf8');
 check('careLinePoolsOn seeded 0, integer 0..1', /\['careLinePoolsOn', 0, '[^']*(\\'[^']*)*', 0, 1, true\]/.test(sc));
 
+// agy diff review (2026-12-10) folds
+check('loadCareRule_: whitespace is missing, not 0 (F1)', rule({ careLinePoolsOn: '   ' }) === 'threw' && rule({ careLinePoolsOn: ' 1 ' }) === true);
+check('ensureEngine393Config_ throws on an invalid value (F1)', /function ensureEngine393Config_[\s\S]{0,900}if \(plan\.invalid && plan\.invalid\.length > 0\) throw new Error\('engine\.393 config invalid/.test(sc));
+const bsrc = fs.readFileSync(path.join(root, 'phase05-citizens/bondEngine.js'), 'utf8');
+check('bond formation pool leaves out a citizen in care (F2)', /Status: status/.test(bsrc) && /careGroupOf_\(ctx\._bondNameLookup\[resolvedName\]\.Status, ctx\.summary && ctx\.summary\.careRule\) !== 'none'\) continue;/.test(bsrc));
+const msrc = fs.readFileSync(path.join(root, 'phase05-citizens/maneuverEngine.js'), 'utf8');
+const mByPop = msrc.indexOf('result.byPop[pop] = entry;'), mSpeak = msrc.indexOf('if (!speak) continue;'), mCare = msrc.indexOf('careGroupOf_(', msrc.indexOf('function runManeuverEngine_'));
+check('maneuver keeps the posture for money/home rolls; only the line waits (F3)', mByPop > 0 && mSpeak > mByPop && mCare > mSpeak && (msrc.match(/careGroupOf_\(/g) || []).length === 1);
+
 console.log('\n' + pass + ' passed, ' + fail + ' failed');
 process.exit(fail ? 1 : 0);

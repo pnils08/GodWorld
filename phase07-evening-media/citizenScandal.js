@@ -99,7 +99,8 @@ function rollCitizenScandals_(ctx) {
     var row = L.rows[r];
     var pop = String(row[iPop] || '').trim().toUpperCase();
     if (!pop || exempt[pop]) continue;
-    if (String(row[iSt] || '').trim().toLowerCase() !== 'active') continue;
+    // "anyone": a living citizen in the city — Active or Retired (the night's sighting buckets admit the same pair)
+    if (!/^(active|retired)$/i.test(String(row[iSt] || '').trim())) continue;
     var mine = (facts[pop] || []).concat(scandalLapseLines_(row[iLife], thisCycle));
     if (!mine.length) continue;
     eligible++;

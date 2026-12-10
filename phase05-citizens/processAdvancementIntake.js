@@ -523,7 +523,8 @@ function processMediaUsage_(ctx, now, cycle) {
           var newUsage = hardLight ? (isFamous ? currentUsage : Math.max(0, currentUsage - 1)) : currentUsage + 1;
           if (hardLight) results.hardLight = (results.hardLight || 0) + 1;
           // engine.391 (builder 2026-12-09, "Bad press"): this Cycle's negative-light naming is a fact a scandal can carry
-          if (hardLight && lPopIdCol >= 0 && typeof noteScandalFact_ === 'function') noteScandalFact_(ctx.summary, ledgerRows[lr][lPopIdCol], 'badpress', context || usageType);
+          if (hardLight && lPopIdCol >= 0 && typeof noteScandalFact_ === 'function') noteScandalFact_(ctx.summary, ledgerRows[lr][lPopIdCol], 'badpress',
+            'named in a hard light (' + (((typeof describeUsageContext_ === 'function') ? describeUsageContext_(context) : context) || 'the paper') + ')');   // the hard-light line's own words (engine.152 / pipeline.99)
 
           var currentTier = ledgerUpdates[lr] ? ledgerUpdates[lr].tier :
                            (lTierCol >= 0 ? (Number(ledgerRows[lr][lTierCol]) || 4) : 4);

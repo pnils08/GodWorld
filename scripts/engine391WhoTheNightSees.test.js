@@ -192,7 +192,7 @@ function scandalWorld(cfg, facts, rows, ecl, posBy) {
     R('POP-80002', 'Active', 'Y3C15 — [Personal-Integrity-Down-S|source:x] left the tool in the drawer'),       // last Cycle's lapse: not eligible
     R('POP-80003', 'Active', 'Y3C16 — [Setback] lost package on the porch'),                                     // a mail victim: no fact
     R('POP-00001', 'Active', 'Y3C16 — [Personal-Integrity-Down-S] kept the change'),                              // a pillar: exempt
-    R('POP-80004', 'Retired', ''),                                                                                // not active
+    R('POP-80004', 'Deceased', ''),                                                                               // not living
     R('POP-80001', 'Active', 'Y3C16 — [Personal-Integrity-Down-S|source:x] kept quiet when the wrong person was blamed'),
     R('POP-80005', 'Active', ''),
     R('POP-80006', 'Active', 'Y3C16 — [Daily-Integrity-Down-M] said the meeting ran late')];
@@ -200,7 +200,7 @@ function scandalWorld(cfg, facts, rows, ecl, posBy) {
     'POP-80005': [{ kind: 'lapse', text: 'slip' }, { kind: 'badpress', text: 'the Tribune named them' }] };
   const w = scandalWorld({}, facts, rows, { 'scandal.badpress.down': [{ text: 'kept the paper face-down and still knew which paragraph it was', weight: 1 }] });
   const pops = w.out.map(x => x.pop + ':' + x.fact).join();
-  check('eligible: this Cycle\'s lapse line, recorded facts; not last Cycle, not a mail victim, not a pillar, not retired; cap 2 in ledger order',
+  check('eligible: this Cycle\'s lapse line, recorded facts; not last Cycle, not a mail victim, not a pillar, not deceased; cap 2 in ledger order',
     pops === 'POP-80001:lapse,POP-80005:badpress', pops);
   const lines = w.ctx.ledger.rows.map(r => r[4]);
   check('the line: the cell gains "[Scandal-Composure-Down-M]" with the fallback lapse line',

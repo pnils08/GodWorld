@@ -1,0 +1,21 @@
+AIM = BENCH (script read the bench marker)
+== sync from live
+  verify Relationship_Bond_Archive: bench 3212 rows vs live 3212 — OK
+Read-back verified. PropertiesService unchanged; verify the copied carry ring and any ghost recovery on the first fire.
+{"fireGuardMinutes":"0","cycleCountFormatted":"119","cycleCountIsNumber":true}
+door: {"target":"bench","http":200,"ok":true,"record":{"cycle":122,"startedMs":1796877655292,"state":"done","finishedMs":1796877865352},"raw":"{\"cycle\":122,\"startedMs\":1796877655292,\"state\":\"done\",\
+clearfire 122: {"ok":true,"cleared":{"cycle":122,"state":"done"}}
+clearcheckpoint: {"ok":true,"cleared":null,"triggersDeleted":0}
+-- pause 75 s (read quota)
+{"label":"pre","cycleCount":"119","ledgerCols":58,"last2":["UnemployedSinceCycle","LastPay"],"archiveCols":65,"contract":true,"newColsFilledRows":0,"archiveRows":60,"archivedThisCycle":[],"engineErrors":10,"eeLast":[["2026-11-16T00:43:01.004Z","116","Phase1-FireGuard"],["2026-11-22T23:53:08.382Z","","wd-cards-daemon"]]}
+target 1tByPpT8QIgJppabjpEdAqPlTjcq2RBSkL_QDrGk8YcA "Sandox_104_c109-live_Simulation_Narrative"
+sandbox cycleCount 119 → seeding for fire C120
+appended 4 to Edition_Coverage_Ratings; marked rows on the tab now 4
+appended 22 to Citizen_Media_Usage; marked rows on the tab now 22
+appended 1 to Oakland_Sports_Feed; marked rows on the tab now 1
+bench cycleCount 119
+fire C120 rc=0 "verdict": "PASS" "wallS": 263 
+{"label":"post","cycleCount":"120","ledgerCols":58,"last2":["UnemployedSinceCycle","LastPay"],"archiveCols":65,"contract":true,"newColsFilledRows":0,"archiveRows":61,"archivedThisCycle":[{"pop":"POP-00846","reason":"deceased","exitCycle":"120","unemp":"","lastPay":"","former":""}],"engineErrors":10,"eeLast":[["2026-11-16T00:43:01.004Z","116","Phase1-FireGuard"],["2026-11-22T23:53:08.382Z","","wd-cards-daemon"]]}
+== final sync from live
+Read-back verified. PropertiesService unchanged; verify the copied carry ring and any ghost recovery on the first fire.
+fire rc 0

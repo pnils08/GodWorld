@@ -58,7 +58,7 @@ Cloud Shell sometimes clears installed packages. If clasp fails, run `npm instal
 
 ## Current state
 
-**Current (2026-12-09 22:19, engine-sheet):** PROD = **stage 112 @247** (unchanged). Bench: SANDBOX 1004 **@325 = stage 112 + engine.369 Task 3** (3 files at `968f16029`; manifest `output/engine-sheet/2026-12-09-e369-task3-rebench/bench-pushed.sha256`), data synced to live C119; fire record reads C122 done — `clearfire cycle=122` before the next bench fire. Next bench push bases on `stage112.sha256`.
+**Current (2026-12-09 22:19, engine-sheet):** PROD = **stage 112 @247** (unchanged). Bench: SANDBOX 1004 **@325 = stage 112 + engine.369 Task 3** (3 files at `968f16029`; manifest `output/engine-sheet/2026-12-09-e369-task3-rebench/bench-pushed.sha256`), data synced to live C119 (58-column ledger: engine.390's `UnemployedSinceCycle`, `LastPay` added empty on live 2026-12-09; one C120 fire on it PASS, `output/engine-sheet/2026-12-09-e390/cols-bench/`); fire record reads C120 done — `clearfire cycle=120` before the next bench fire. Next bench push bases on `stage112.sha256`.
 
 **Previous (2026-12-09 20:32, engine-sheet):** PROD = **stage 112 @247** (stage 111 + engine.380 R5: no athlete as the coworker on a shift line, `generateCitizensEvents.js` at `d54298608`; manifest `output/engine-sheet/2026-12-09-e380-prod/stage112.sha256`; DEPLOY_HISTORY §PROD stage 112). Bench: SANDBOX 1004 **@324 = stage 111** (one behind), data synced to live C119. Next bench push bases on `stage112.sha256`.
 

@@ -111,8 +111,13 @@ check('5.5 a blank marker is not Cycle 0: nothing ends', e5[H('Income')] === 240
 const lineCount = (e1[H('LifeHistory')].match(/Benefit-Ended/g) || []).length;
 U.endUnemploymentBenefits_(wctx([e1], 122), 122, []);
 check('5.6 once: the next Cycle writes no second line (Income is already 0)', lineCount === 1 && (e1[H('LifeHistory')].match(/Benefit-Ended/g) || []).length === 1);
-check('5.7 the line moves composure -3 (builder 2026-12-10, U18)', /'Benefit-Ended':\s*\{\s*composure:\s*-3\s*\}/.test(R('utilities/citizenDialMap.js')) &&
-  /'Unemployed':\s*\{\}/.test(R('utilities/citizenDialMap.js')));
+{ // 5.7 through the resolver the generator's dial fold uses (not a read of the source): tag + the line's own text
+  const DM = require(require('path').join(__dirname, '..', 'utilities', 'citizenDialMap.js'));
+  const be = DM.nudgesForEvent_('Benefit-Ended', 1, 'The unemployment benefit ran out.');
+  const un = DM.nudgesForEvent_('Unemployed', 1, 'Still looking for steady work.');
+  check('5.7 [Benefit-Ended] moves composure -3 and nothing else; [Unemployed] moves nothing (builder 2026-12-10, U18/U19)',
+    JSON.stringify(be) === '{"composure":-3}' && JSON.stringify(un) === '{}', { be: be, un: un });
+}
 
 console.log('\n6. life state and the exit check');
 const ls = (o) => U.deriveLifeState_(Object.assign({ simYear: 2042, birthYear: 1990, occupation: 'Barista', roleType: 'Barista' }, o));

@@ -95,7 +95,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | # | Item | State | Terminal | Pointer |
 |---|------|-------|----------|---------|
 | pipeline.100 | Mags memory: talk and reflections done; store is her brain (11-09). Left: Pulse narrator as herself (Task 3), Rule 3 read first | in-progress | engine-sheet | [[../plans/2026-11-03-mags-memory-one-home]] |
-| pipeline.110 | Role citizens wake as themselves: D5 LIVE on the seat template 12-10, door-knock off. Next: agy fold re-review; read her Mon 12-14 wake | in-progress | engine-sheet | [[../plans/2026-11-10-role-citizens-wake-as-themselves]] |
+| pipeline.110 | Role citizens wake as themselves: D5 LIVE on the seat template 12-10, door-knock off. agy fold re-review folded 12-10. Next: read her Mon 12-14 wake | in-progress | engine-sheet | [[../plans/2026-11-10-role-citizens-wake-as-themselves]] |
 | pipeline.114 | Flagged piece back to its writer (next, builder 12-10): first the gate finds a citizen's real page quote (Jax / Delia C119), then the send-back | in-progress | research-build | [[../plans/2026-11-20-flagged-piece-back-to-its-writer]] |
 | pipeline.131 | Reporters get what the sheets hold: Cuts 1-6 live (Cut 6 merged 12-09 19:25). Cut 6 reads Thu 12-10 06:15 / 18:15; then 9, 7, 8, one per live day | in-progress | research-build | [[../plans/2026-12-06-reporters-get-what-the-sheets-hold]] |
 | engine.394 | The sports week reads true (builder 12-10): Task 1 LIVE @250 (smoke C120 Sun 2026-12-13); next Task 3, then 2 (after Cut 7), 4, 5 | in-progress | research-build | [[../plans/2026-12-10-the-sports-week-reads-true]] |

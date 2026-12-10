@@ -21,7 +21,7 @@ pointers:
 
 **Rows:** engine.380 · **Owner:** engine-sheet
 
-**Status: code LIVE PROD stage 111 @246 (2026-12-09 18:37); Task 5 (live ECL write) waits on the builder's go; C120 read = the rule check on live.**
+**Status: code LIVE PROD stage 112 @247 (2026-12-09 20:32; stage 111 18:37 + the R5 partner fix); Task 5 (live ECL write) waits on the builder's go; C120 read = the rule check on live.**
 
 ## Where it stands (C119; `output/engine-sheet/2026-12-09-e380/findings.md`)
 
@@ -97,6 +97,7 @@ pointers:
 
 ## Changelog
 
+- 2026-12-09 (engine-sheet, S827, evening, later) — R5 completed: the es-1124 rows are `shared:both`, so the coworker named gets the line too and `clock!=game` on the row could not keep athletes off it (live C118 example). The coworker pick skips a GAME-clock row on an `act:shift` line (`d54298608`); test runs the generator's own code (fails on 111). Bench @323 PASS (no athlete pairing that fire; no regression). PROD stage 112 @247, merged `42fad4567`.
 - 2026-12-09 (engine-sheet, S827, evening) — Task 6 bench PASS, three arms (`RESULTS.md`); per-writer counts base vs cand show drift, no collapse. PROD stage 111 @246; merged to main. Task 5 next: the builder sees the 15 edits and the three new wordings (the two `$EMPLOYER` twins, the fellowship-hall row) before the live write. Noted for him: every C120 shift-line recipient held a ledger employer, so the unnamed rows drew 0 — in practice the named twin is the shift line.
 - 2026-12-09 (engine-sheet, S827, evening) — R11 ruled and built (`d7d82f861`). The stream claim corrected: every pool is cut before its one roll, so the draw count at the pick is unchanged, but in the generator a different pick can spend a different number of later draws (template slots, venue / institution fills, `:4826-4845`), so citizens after an unfit one can draw differently — the commits' and agy brief's "only the citizens a line does not fit draw differently" is too strong; the bench acceptance is rule-based. engine.390 Task 1 done (its plan). Bench designed (Task 6), not started.
 - 2026-12-09 (engine-sheet, S827, afternoon) — R9 and R10 ruled. Task 4 built on `e380` after engine.387 landed on main (stage 110 @245; merged, one conflict in the entity-slot list resolved by keeping both). `employerNameOf_` stays local to the generator (bound at every compose; 38 harnesses load the file alone); `employerClassOf_` moved to the utility. No content-ledger field told an athlete apart, so R5 adds a `clock` term. Live ECL scan (`eclwork.js` / `.out`): 24 active rows read as work-life text — a code-side text gate on the ECL was rejected because it would cut the retiree's old-coworker call and volunteer shift; those rows get per-row conditions (Task 5). Suites green except `employerSuccess` 86/2 (a worktree quirk: the wake-perception lib requires the main checkout's lib by absolute path, so the test's stub misses; 88/0 on main, lib unchanged). agy on the diff: `docs/for-claude-review/2026-12-09-es-brief-agy-e380-task4-diff.md`.

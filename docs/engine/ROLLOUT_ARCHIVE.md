@@ -981,6 +981,14 @@ This pass: 4 closed (pipeline.3, engine.3, infrastructure.1, infrastructure.2) �
 
 This pass: 1 rows — engine.353. (Prior passes are the dated `## S<N> Archive Pass` headers above — no hand-maintained recap.)
 
+## S834 Archive Pass (2026-12-10, research-build) — post-S833 closures sweep
+
+1 `done-pending-archive` rows swept at session-end per the archive-sweep cadence ([[rollout-rules]] §6) (move the closed bulk off Open Work; verbose detail is correct here). Each entry preserves the original ROLLOUT description + close-note verbatim. Cluster: 1 pipeline.*.
+
+- **pipeline.127** [engine-sheet] — Nia covers UNDOCKED whole: Acceptance 1 + 2 met; Task 4 volume ruled 12-10 "Keep it as is" **State at archive:** done-pending-archive. Pointer: [[../archive/plans/2026-12-04-nia-covers-undocked-whole]]
+
+This pass: 1 rows — pipeline.127. (Prior passes are the dated `## S<N> Archive Pass` headers above — no hand-maintained recap.)
+
 ## S825 Archive Pass (2026-12-09, research-build) — post-S824 closures sweep
 
 1 `done-pending-archive` rows swept at session-end per the archive-sweep cadence ([[rollout-rules]] §6) (move the closed bulk off Open Work; verbose detail is correct here). Each entry preserves the original ROLLOUT description + close-note verbatim. Cluster: 1 infrastructure.*.

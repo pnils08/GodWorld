@@ -231,5 +231,24 @@ console.log('\n10. arriving with no seat: the promotion door (U15, U16)');
   check('10.4 a self-employed title keeps the marker and its pay; not Unemployed', p4.sentinel === 'SELF_EMPLOYED' && selfRow[H('EmployerBizId')] === 'SELF_EMPLOYED' && selfRow[H('Status')] === 'Active', p4);
 }
 
+console.log('\n11. agy diff review folds');
+{
+  const nr = row({ POPID: 'P9', Status: 'Active', RoleType: 'Photo Assistant', Tier: 4, ClockMode: 'MEDIA', Income: '', LifeHistory: 'Promoted.' });
+  const out = U.beginNoSeatArrival_(wctx([nr], 121), nr, HEADER, 121, 0, { share: 0.4, cycles: 26 }, 70);
+  check('11.1 U16 (agy §4): a 65+ intake arrival whose title the table cannot price at a retired stage still gets a pension, not 0',
+    out === 'retired' && nr[H('Status')] === 'Retired' && Number(nr[H('Income')]) > 0 && nr[H('RoleType')] === 'Retired Photo Assistant', nr);
+  const rr = row({ Status: 'hospitalized', UnemployedSinceCycle: 110, EmployerBizId: '' });
+  check('11.2 a lower-case prior "unemployed" comes back capitalised (agy §3)', U.restoreStatusFor_('unemployed', rr, ux) === 'Unemployed');
+  const W = require(path.resolve(__dirname, '..', 'lib', 'wakePerception.js'));
+  const rec = W.renderOwnRecord({ record: { tier: 4, income: 24000, outOfWork: true } });
+  const rec0 = W.renderOwnRecord({ record: { tier: 4, income: 0, outOfWork: true } });
+  const recW = W.renderOwnRecord({ record: { tier: 4, income: 24000 } });
+  check('11.4 the identity line says out of work and looking; a worker\'s record is unchanged',
+    /a Plumber out of work and looking, living in Temescal/.test(W.identityLine({ name: 'Bo Kim', age: 40, occ: 'Plumber', nh: 'Temescal', outOfWork: true })) &&
+    /Income \$24,000 a year\./.test(recW), recW);
+  check('11.3 a woken out-of-work citizen is told so: the income is the benefit, then that it ran out (agy §1)',
+    /Out of work; an unemployment benefit of \$24,000 a year\./.test(rec) && /benefit has run out/.test(rec0), rec + ' | ' + rec0);
+}
+
 console.log('\nunemployment.test.js: ' + pass + ' passed, ' + fail + ' failed');
 process.exit(fail ? 1 : 0);

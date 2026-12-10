@@ -776,7 +776,7 @@ async function neighborhoodRead(input, deps) {
   if (ledger) {
     const people = ledger.filter((r) => same(r.Neighborhood) && !/deceased|archived/i.test(String(r.Status || '')));
     parts.push('Residents on the city\'s ledger who live there (' + people.length + '):\n' + (people.length
-      ? table(people.map((r) => ({ Name: r.Name || [r.First, r.Last].filter(Boolean).join(' '), Role: r.RoleType, Born: r.BirthYear })), ['Name', 'Role', 'Born']) : 'none'));
+      ? table(people.map((r) => ({ Name: r.Name || [r.First, r.Last].filter(Boolean).join(' '), Role: r.RoleType + (/^unemployed$/i.test(String(r.Status || '').trim()) ? ' (out of work)' : ''), Born: r.BirthYear })), ['Name', 'Role', 'Born']) : 'none')); // engine.390
   }
   return capLines(parts.join('\n\n'), RECORD_CAP);
 }

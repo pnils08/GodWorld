@@ -655,7 +655,7 @@ function placePromotedAdult390_(ctx, newRow, idxL, occ, neigh, seed, cycle, stat
   var iEmp = idxL('EmployerBizId'), iStat = idxL('Status'), iTags = idxL('SkillTags'), iInc = idxL('Income');
   if (iEmp < 0) return null;
   if (state.pool === undefined) {
-    state.pool = (typeof buildMintBizPool_ === 'function' && ctx.ss) ? buildMintBizPool_(ctx.ss) : null;
+    state.pool = ctx.ss ? buildMintBizPool_(ctx.ss) : null; // processAdvancementIntake.js (shared scope); missing = a thrown error, never a silent no-op (agy diff §5.2)
     state.tracked = {};
     var rows = ctx.ledger.rows;
     if (state.pool && iStat >= 0) {
@@ -673,7 +673,7 @@ function placePromotedAdult390_(ctx, newRow, idxL, occ, neigh, seed, cycle, stat
     var st = pool.statedById[bid];
     return st !== null && st !== undefined && st > (tracked[bid] || 0);
   };
-  var pick = (typeof pickMintEmployer_ === 'function') ? pickMintEmployer_(occ, neigh, 'ENGINE', seed, pool, hasRoom) : { bizId: '', sentinel: '', seeking: false };
+  var pick = pickMintEmployer_(occ, neigh, 'ENGINE', seed, pool, hasRoom);
   if (pick.bizId) {
     newRow[iEmp] = pick.bizId;
     tracked[pick.bizId] = (tracked[pick.bizId] || 0) + 1;

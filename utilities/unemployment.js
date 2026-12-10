@@ -126,7 +126,7 @@ function restoreStatusFor_(prior, row, ux) {
   var marked = ux.since >= 0 && unemployedSinceOf_(row[ux.since]) > 0;
   var employed = ux.employer >= 0 && !!String(row[ux.employer] == null ? '' : row[ux.employer]).trim();
   if ((p === '' || p === 'active') && marked && !employed) return 'Unemployed';
-  if (p === 'unemployed' && !marked && employed) return 'Active';
+  if (p === 'unemployed') return (!marked && employed) ? 'Active' : 'Unemployed'; // written capitalised (agy diff §3)
   return prior;
 }
 
@@ -183,15 +183,20 @@ function beginNoSeatArrival_(ctx, row, header, cycle, payBefore, dials, age) {
              clock: h('ClockMode'), econ: h('EconomicProfileKey') };
   var role = ux.role >= 0 ? String(row[ux.role] == null ? '' : row[ux.role]).trim() : '';
   var base = Number(payBefore) || 0;
-  if (!(base > 0) && typeof jobReferencePay_ === 'function') {
-    var prof = (typeof payProfileFromRow_ === 'function') ? payProfileFromRow_(header, row, null) : null;
-    var ref = jobReferencePay_(role, ux.tags >= 0 ? row[ux.tags] : '', 'senior', h('POPID') >= 0 ? row[h('POPID')] : '', prof);
+  if (!(base > 0)) {
+    // the title's going rate at a senior stage, with its catalog field as the tag when the row has none yet (agy diff §4:
+    // the mint stamps SkillTags after this); a title the table cannot place takes the role catalog's fallback, as the
+    // promotion door prices it (lookupIncome_)
+    var tags = (ux.tags >= 0 && String(row[ux.tags] == null ? '' : row[ux.tags]).trim()) ? row[ux.tags] : unemployedSkillTag_(role);
+    var prof = payProfileFromRow_(header, row, null);
+    var ref = jobReferencePay_(role, tags, 'senior', h('POPID') >= 0 ? row[h('POPID')] : '', prof);
     if (ref > 0) base = ref;
+    else base = Number(lookupIncome_(role)) || 0;
   }
   if (ux.income >= 0) row[ux.income] = base;
   if (ux.status >= 0) row[ux.status] = 'Retired';
   applyRetirementLife_(ctx, row, h('Tier') >= 0 ? row[h('Tier')] : 4, ix);
   var iLife = h('LifeHistory');
-  if (iLife >= 0 && typeof appendCareerLifeLine_ === 'function') appendCareerLifeLine_(ctx, row, iLife, cycle, 'Retired', role ? 'Retired from ' + role + '.' : 'Retired.');
+  if (iLife >= 0) appendCareerLifeLine_(ctx, row, iLife, cycle, 'Retired', role ? 'Retired from ' + role + '.' : 'Retired.');
   return 'retired';
 }

@@ -121,6 +121,7 @@ function processGenerationalWealth_(ctx) {
     homesPurchased: 0
   };
 
+  unemploymentDials_(ctx); // engine.390 (agy diff §5.1): read before any row moves — the benefit-end pass below reads them
   // Step 1: Calculate citizen income from career data
   // v14.2: Now skips seeded citizens (income set by applyEconomicProfiles.js,
   // adjusted by Career Engine transitions). Only recalculates for unseeded citizens.

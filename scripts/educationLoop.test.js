@@ -308,6 +308,11 @@ console.log('\n8. engine.144 loops 1+2 — field-first settlement (S411):');
   res = E.settleAdulthood_(ctx, CYCLE, ctx.rng); k = ctx.ledger.rows[0];
   check('no source → legacy band role, no clause', res.settled === 1 && k[col2('RoleType')] !== '' && !/following|school years|neighborhood's trade/.test(k[col2('LifeHistory')]), k[col2('LifeHistory')].split('\n').pop());
   check('legacy tag still stamped from the role', k[col2('SkillTags')] !== '');
+  // engine.390 (U4): no tracked opening -> the 18-year-old starts Unemployed on the benefit off the pay just priced
+  check('engine.390: no seat -> Status Unemployed, LastPay the priced pay, the benefit 40% of it, the marker this Cycle, counted',
+    k[col2('Status')] === 'Unemployed' && Number(k[col2('LastPay')]) > 0 && Number(k[col2('Income')]) === Math.round(Number(k[col2('LastPay')]) * 0.40) &&
+    Number(k[col2('UnemployedSinceCycle')]) === CYCLE && res.unemployed === 1 && k[col2('EmployerBizId')] === '',
+    [k[col2('Status')], k[col2('Income')], k[col2('LastPay')], k[col2('UnemployedSinceCycle')], res.unemployed].join('/'));
   delete global.sectorCategory_; delete global.deriveDebtLevel_; delete global.deriveNetWorth_;
 }
 

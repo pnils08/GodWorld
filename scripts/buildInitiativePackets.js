@@ -533,7 +533,7 @@ async function main() {
     ? initRaw.slice(1).map(r => toObj(initRaw[0], r)).filter(r => r.InitiativeID)
     : [];
   const citizens = simRaw.length > 1
-    ? simRaw.slice(1).map(r => toObj(simRaw[0], r)).filter(r => r.POPID && (r.Status === 'active' || r.Status === 'Active'))
+    ? simRaw.slice(1).map(r => toObj(simRaw[0], r)).filter(r => r.POPID && /^(active|unemployed)$/i.test(String(r.Status || '').trim())) // engine.390 U7
     : [];
   const civicOfficers = civicRaw.length > 1
     ? civicRaw.slice(1).map(r => toObj(civicRaw[0], r)).filter(r => r.OfficeId)

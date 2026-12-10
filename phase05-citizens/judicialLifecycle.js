@@ -600,6 +600,12 @@ function runJudicialLifecycle_(ctx) {
         String(receipt.priorStatus || '').trim().toLowerCase() !== 'retired') {
       receipt.priorStatus = 'Retired';
     }
+    // engine.390 (step 3): so does a citizen laid off between the arrest and this phase — the case row on disk says
+    // Unemployed (release reads the row through restoreStatusFor_ either way)
+    if (citizen[receipt.popId] && /^(|active)$/.test(String(receipt.priorStatus || '').trim().toLowerCase()) &&
+        restoreStatusFor_(receipt.priorStatus, citizen[receipt.popId], unemploymentCols_(header)) === 'Unemployed') {
+      receipt.priorStatus = 'Unemployed';
+    }
     if (Number(receipt.cycle) === cycle && receipt.neighborhood) {
       trackedIntakesByHood[receipt.neighborhood] = (trackedIntakesByHood[receipt.neighborhood] || 0) + 1;
     }

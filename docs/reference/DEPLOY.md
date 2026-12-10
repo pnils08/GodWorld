@@ -58,7 +58,7 @@ Cloud Shell sometimes clears installed packages. If clasp fails, run `npm instal
 
 ## Current state
 
-**Bench (2026-12-10 ~05:25, research-build):** SANDBOX 1004 taken for engine.394 Task 1 (question rows off the night): arm (a) PROD stage 114, arm (b) + 6 files at `ade27402b` (branch e394), each a C120 fire from a fresh live sync with three bench-only feed plants; final sync back to live C119. Kit `output/research-build/2026-12-10-e394-bench/`. engine-sheet's next bench (engine.390 re-bench) is after the 369 Task 3 PROD push, Sun 2026-12-13.
+**Current (2026-12-10 09:04, research-build):** PROD = **stage 115 @250** (stage 114 + engine.394 Task 1, 6 files at `50f6669c5`; manifest `output/research-build/2026-12-10-e394-prod/stage115.sha256`; DEPLOY_HISTORY §PROD stage 115). Bench SANDBOX 1004 = stage 115's tree (the e394 candidate), data synced to live C119, guard 0, fire record C120 cleared. Next bench user: engine-sheet engine.390 (after the 369 Task 3 push, Sun 2026-12-13); research-build engine.395 when built.
 
 **Bench (2026-12-10 ~02:30, engine-sheet):** SANDBOX 1004 **@329 = PROD stage 113 + engine.369 Task 3** (3 files at `d7b465f73`; manifest `output/engine-sheet/2026-12-10-e369-task3-s113/bench-pushed.sha256`) — the Task 3 PROD candidate; C120–C122 PASS, data synced back to live C119 (guard 60 after the sync); fire record C122 done — `clearfire cycle=122` first.
 

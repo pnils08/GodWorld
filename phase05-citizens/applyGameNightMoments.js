@@ -608,6 +608,8 @@ function applyGameNightMoments_(ctx) {
   if (anySigned) {
     for (var rr = 0; rr < rows.length; rr++) {
       if (!living(rr)) continue;
+      // the named player's own injury lines (section 1) stay; the staff and fan week skips a citizen in care or custody
+      if (typeof careGroupOf_ === 'function' && careGroupOf_((iStatus >= 0 ? rows[rr][iStatus] : ''), ctx.summary && ctx.summary.careRule) !== 'none') continue; // engine.393 W3: in care or custody, only their own lines this week
       var row2 = rows[rr];
       var isStaff = iClock >= 0 && String(row2[iClock] || '').toUpperCase() === 'GAME';
       var teams = {};

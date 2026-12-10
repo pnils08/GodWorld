@@ -249,6 +249,7 @@ function runManeuverEngine_(ctx) {
     var pop = String(row[iPop] || '').trim();
     if (!pop) continue;
     if (iStatus >= 0 && String(row[iStatus] || 'active').toLowerCase() === 'deceased') continue;
+    if (typeof careGroupOf_ === 'function' && careGroupOf_((iStatus >= 0 ? row[iStatus] : ''), ctx.summary && ctx.summary.careRule) !== 'none') continue; // engine.393 W3: in care or custody, only their own lines this week
     if (iClock >= 0 && String(row[iClock] || '').toUpperCase() === 'GAME') continue; // the sports layer is Paulson's
     if (ageYear !== null && iBirth >= 0) {
       var by = Number(row[iBirth]) || 0;

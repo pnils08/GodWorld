@@ -499,6 +499,7 @@ function generateGameModeMicroEvents_(ctx) {
     if (mode !== "GAME") continue;
     if (status === "inactive" || status === "deceased" || status === "retired" ||
         status === "traded" || status === "pending") continue; // engine.64c: no game-mode texture for gone players
+    if (typeof careGroupOf_ === 'function' && careGroupOf_(status, ctx.summary && ctx.summary.careRule) !== 'none') continue; // engine.393 W3: in care or custody, only their own lines this week
     if (!first || first === last) continue;
     if (!popId) continue;
 

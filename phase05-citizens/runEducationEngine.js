@@ -478,6 +478,7 @@ function runEducationEngine_(ctx) {
     if (iStatus >= 0) {
       var eduStatus = (row[iStatus] || "").toString().trim().toLowerCase();
       if (eduStatus === "deceased" || eduStatus === "inactive" || eduStatus === "traded" || eduStatus === "pending") continue;
+      if (typeof careGroupOf_ === 'function' && careGroupOf_(eduStatus, ctx.summary && ctx.summary.careRule) !== 'none') continue; // engine.393 W3: in care or custody, only their own lines this week
     }
 
     var birthYear = Number(row[iBirth] || 0);

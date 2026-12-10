@@ -520,6 +520,7 @@ function runNeighborhoodEngine_(ctx) {
     if (iStatus >= 0) {
       var nbStatus = (row[iStatus] || '').toString().trim().toLowerCase();
       if (nbStatus === 'deceased' || nbStatus === 'inactive' || nbStatus === 'traded' || nbStatus === 'pending') continue;
+      if (typeof careGroupOf_ === 'function' && careGroupOf_(nbStatus, ctx.summary && ctx.summary.careRule) !== 'none') continue; // engine.393 W3: in care or custody, only their own lines this week
     }
 
     // ═══════════════════════════════════════════════════════════════════════

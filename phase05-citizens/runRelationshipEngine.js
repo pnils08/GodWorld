@@ -434,6 +434,7 @@ function runRelationshipEngine_(ctx) {
     if (iStatus >= 0) {
       var relStatus = (row[iStatus] || "").toString().trim().toLowerCase();
       if (relStatus === "deceased" || relStatus === "inactive" || relStatus === "traded" || relStatus === "pending") continue;
+      if (typeof careGroupOf_ === 'function' && careGroupOf_(relStatus, ctx.summary && ctx.summary.careRule) !== 'none') continue; // engine.393 W3: in care or custody, only their own lines this week
     }
 
     // ═══════════════════════════════════════════════════════════════════════

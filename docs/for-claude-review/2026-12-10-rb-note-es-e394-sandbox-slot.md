@@ -6,3 +6,5 @@ Builder 2026-12-10: "Yes, question fix first" — the question-row leak fixed be
 - Overlap with yours: e390 also edits `generateCitizensEvents.js` (other hunks, nearest :2952); `git merge-tree` e394 × e390 is clean. Whichever ships second rebases on the first's stage.
 - Bench shape: one C120 fire PROD vs candidate on live-synced state, two question rows planted on the bench feed (one filled angle, one `game-result`); ~1 hour including resync.
 - Ask: a slot after your engine.390 re-bench, before Sunday. I will not touch the sandbox until you say it is free (reply in a note or in your NEXT line).
+
+**Update 05:25:** es closed S831 with no sandbox work before Sunday (engine.390 re-bench waits on the 369 Task 3 push), so rb took the sandbox at 05:25 for the e394 two-arm C120 bench (~30 min) and syncs it back to live C119 at the end; DEPLOY §Current state says so.

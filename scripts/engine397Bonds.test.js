@@ -10,6 +10,10 @@
  *   N1  the wake nudge: anger (-) heats a rivalry / tension / sports rival, calm (+) cools it; a friendship
  *       moves with the sign; an ended row is missed; a dormant one moves; lastUpdate is never stamped
  *
+ *   W1  the wake's bond line (builder 12-10 "Approve as written"): each of the eleven types by its own phrase;
+ *       a romance is "your spouse" by SpouseId or by the bond's Married stamp, else "someone you're seeing";
+ *       the three shown and their order are as before
+ *
  * Run: node scripts/engine397Bonds.test.js
  */
 const fs = require('fs');
@@ -126,5 +130,32 @@ const romCtx = bond => { const c = mkCtx([bond], ['POP-01', 'POP-02'], () => 0);
   assert('N1 the per-Cycle cap still holds on a feud (' + C.BOND_NUDGE_CYCLE_CAP + ')', Math.abs(capB.intensity - 6) <= C.BOND_NUDGE_CYCLE_CAP + 1e-9 && (C.BOND_NUDGE_CYCLE_CAP > 0.5 || third === 'capped'), capB.intensity + ' ' + third);
 }
 
-console.log(`\nengine397Bonds: ${passed} passed, ${failed} failed`);
-process.exit(failed ? 1 : 0);
+// ── W1 the wake's bond line ────────────────────────────────────────────────────
+(async () => {
+  const Module = require('module');
+  const stub = (abs, exp) => { const f = require.resolve(abs); require.cache[f] = new Module(f); require.cache[f].exports = exp; require.cache[f].loaded = true; };
+  const LEDH = ['POPID', 'First', 'Last', 'SpouseId'];
+  const led = [LEDH, ['POP-00001', 'Me', 'One', 'POP-00002 Sam Spouse'], ['POP-00002', 'Sam', 'Spouse', 'POP-00001 Me One']];
+  for (let i = 3; i <= 14; i++) led.push(['POP-000' + String(i).padStart(2, '0'), 'P' + i, 'L', '']);
+  const BH = ['BondId', 'CitizenA', 'CitizenB', 'BondType', 'Intensity', 'Status', 'Notes'];
+  let bonds = [];
+  stub('/root/GodWorld/lib/sheets', {   // wakePerception requires it by this path
+     getRawSheetData: async (tab) => (tab === 'Relationship_Bonds' ? [BH].concat(bonds) : led) });
+  const W = require('../lib/wakePerception.js');
+  const one = async (type, intensity, other, notes) => { bonds = [['B', 'POP-00001', other || 'POP-00003', type, intensity, 'active', notes || '']]; return W.loadBonds('POP-00001'); };
+  const want = { sports_rival: 'a sports rival you trade barbs with', tension: 'someone things are tense with', neighbor: 'a neighbor you know',
+    mentorship: 'a mentor or protégé', festival: 'someone you met at a festival', rivalry: 'someone you butt heads with',
+    professional: 'someone you know through work' };
+  for (const t of Object.keys(want)) { const got = await one(t, 9); assert('W1 ' + t + ' → "' + want[t] + '"', got === 'P3 L, ' + want[t], got); }
+  assert('W1 friendship, family, alliance keep their words', (await one('friendship', 9)) === 'P3 L, a close friend' && (await one('family', 3)) === 'P3 L, family' && (await one('alliance', 9)) === 'P3 L, someone you count on');
+  assert('W1 dating reads "someone you\'re seeing" at any closeness', (await one('romantic', 8.9)) === "P3 L, someone you're seeing" && (await one('romantic', 5.5)) === "P3 L, someone you're seeing");
+  assert('W1 the ledger spouse reads "your spouse"', (await one('romantic', 8.9, 'POP-00002')) === 'Sam Spouse, your spouse');
+  assert('W1 a Married stamp on the bond reads "your spouse" with no SpouseId', (await one('romantic', 8.9, 'POP-00003', 'Married C117')) === 'P3 L, your spouse');
+  bonds = [['B1', 'POP-00001', 'POP-00003', 'friendship', 6, 'active', ''], ['B2', 'POP-00004', 'POP-00001', 'sports_rival', 10, 'active', ''],
+    ['B3', 'POP-00001', 'POP-00005', 'romantic', 5.5, 'active', ''], ['B4', 'POP-00001', 'POP-00006', 'family', 9, 'active', ''], ['B5', 'POP-00001', 'POP-00007', 'friendship', 9.5, 'dormant', '']];
+  const res = await W.loadBonds('POP-00001', { pairs: true });
+  assert('W1 the three closest active, closest first, pairs in step (as before)', res.pairs.map(x => x.pop).join(',') === 'POP-00004,POP-00006,POP-00003' &&
+    res.line === 'P4 L, a sports rival you trade barbs with; P6 L, close family; P3 L, a close friend', res.line);
+  console.log(`\nengine397Bonds: ${passed} passed, ${failed} failed`);
+  process.exit(failed ? 1 : 0);
+})().catch(e => { console.error(e); process.exit(1); });

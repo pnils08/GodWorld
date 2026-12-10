@@ -82,7 +82,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | civic.52 | City hall runs before the fire (builder 12-07): built, agy folded, flips at C120. Reads: Sun 12-13 no c120 after fire; 12-20 c120 before C121; then the count | live-observing | engine-sheet | [[../plans/2026-12-07-city-hall-before-the-fire]] |
 | pipeline.129 | UNDOCKED two-a-night fixes (builder 12-05): Task 7 merged 12-08; Wed 12-09 read done. Read nightly through Sat 2026-12-12 | live-observing | engine-sheet | [[../plans/2026-12-05-undocked-two-a-night-fixes]] |
 | engine.369 | Retirement, a whole life: Task 3 re-benched on stage 113 @329 PASS (d7b465f73); PROD after the C120 read Sun 2026-12-13, before C121 | blocked | engine-sheet | [[../plans/2026-12-08-retirement-is-a-whole-life-change]] |
-| engine.390 | Unemployed is a status: bench PASS @328, stage 113 merged (52d674219); re-bench after 369 Task 3 ships Sun 2026-12-13 | blocked | engine-sheet | [[../plans/2026-12-09-unemployed-is-a-status]] |
+| engine.390 | Unemployed is a status: U8 lines approved 12-10. Re-bench with them planted after 369 Task 3 ships Sun 2026-12-13; PROD; live write | blocked | engine-sheet | [[../plans/2026-12-09-unemployed-is-a-status]] |
 
 ## 3. Now — being worked, one per terminal (in-progress)
 

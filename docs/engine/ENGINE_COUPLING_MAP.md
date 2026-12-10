@@ -580,12 +580,11 @@ GenericMicroEvents → GameModeMicroEvents → (ensure ledgers/bonds) → LoadBo
 - **Cross-sheet:** Consumes `S.neighborhoodDynamics` (especially economy and sentiment) to drive demographic churn.
 - **Full-read catches:** Uses `queueCellIntent_` to stage writes for the `City_Demographics` sheet via Persistence Seams.
 
-### `updateCityTier.js` (updateCityTier_, Phase 3) — FULL-READ
-- **Gate:** Evaluates total population and rolling economic/sentiment averages.
-- **Layer 1:** Checks if the city has crossed tier thresholds (e.g. Town -> City -> Metropolis).
-- **Layer 2:** Sets `S.cityTier` and modifies base capacity limits (transit, road, venue).
-- **Cross-sheet:** Writes back to `GodWorld_Config` if a tier change occurs.
-- **Full-read catches:** Tier changes trigger a cascade of capacity re-evaluations in the next cycle.
+### `updateCityTier.js` (cityTierFor_, pure) — engine.391
+- **Gate:** none; a pure function `cityTierFor_(fameScore, mediaCount, spread, trend)` → Local / Regional / National / Global / Iconic. Not a phase; the file name is historical (it never ran in Phase 3).
+- **Caller:** `culturalFameDerived_` (`culturalLedger.js`) after `Phase7-FameFlush`, once per Cultural_Ledger row sighted this Cycle, from the final score; `recordMediaLedger_` copies the result.
+- **Cross-sheet:** none — the tier lands as a Cultural_Ledger cell intent (Phase 10). Fame bands 20/40/80 (ceiling 100; the dead 120/200 bands removed engine.391).
+- **Full-read catches:** a row whose fame moves without a sighting (fade, scandal) keeps last Cycle's tier (G-EC58).
 
 ### `finalizeWorldPopulation.js` (finalizeWorldPopulation_, Phase 3) — FULL-READ
 - **Gate:** Final step of Phase 3 demographic calculations.
@@ -775,19 +774,17 @@ GenericMicroEvents → GameModeMicroEvents → (ensure ledgers/bonds) → LoadBo
 - **Full-read catches:** None.
 - **engine.387 (2026-12-09):** season lines read `playedClubPhase_(s)` (:94).
 
-### `updateMediaSpread.js` (updateMediaSpread_, Phase 7) — FULL-READ
-- **Gate:** `sheet`, `row`, `journalistName`.
-- **Layer 1:** Modifies the specified row in the sheet to increment `MediaSpread` and record `FirstRefSource`.
-- **Layer 2:** Header-based column lookup.
-- **Cross-sheet:** **High integration with GAS**. Direct mutation of Google Sheets cells via `sheet.getRange(row, col).setValue(...)`.
-- **Full-read catches:** None.
+### `updateMediaSpread.js` (mediaSpreadAfter_, pure) — engine.391
+- **Gate:** none; `mediaSpreadAfter_(currentSpread, source)` → current + 1 for a named source, unchanged for `SystemEngine` or blank.
+- **Caller:** `culturalFameDerived_` (`culturalLedger.js`), after the flush, per sighted row.
+- **Cross-sheet:** none (was a direct `setValue` carve-out until engine.391; off SHEETS_MANIFEST §9).
+- **Full-read catches:** a named-source sighting after an engine sighting the same Cycle keeps `SystemEngine` (engine.391 N4; no such caller today).
 
-### `updateTrendTrajectory.js` (updateTrendTrajectory_, Phase 7) — FULL-READ
-- **Gate:** `sheet`, `row`, `fameScore`.
-- **Layer 1:** Modifies the specified row to record a new `TrendTrajectory` ("viral", "surging", "stable", etc.) based on `fameScore` deltas, `MediaCount`, and `MediaSpread`.
-- **Layer 2:** Header-based column lookup.
-- **Cross-sheet:** **High integration with GAS**. Direct mutation of Google Sheets cells via `sheet.getRange()`.
-- **Full-read catches:** None.
+### `updateTrendTrajectory.js` (trendTrajectoryFor_, pure) — engine.391
+- **Gate:** none; `trendTrajectoryFor_(prevScore, fameScore, mediaCount, spread)` → viral / surging / rising / established / stable / cooling / falling / fading, from the Cycle's fame delta, spread and MediaCount.
+- **Caller:** `culturalFameDerived_` (`culturalLedger.js`), after the flush, per sighted row; prevScore is the accumulator's pre-Cycle score, not a sheet re-read.
+- **Cross-sheet:** none (was a direct carve-out until engine.391).
+- **Full-read catches:** unsighted rows keep last Cycle's trend (G-EC58).
 
 ### `mediaRoomIntake.js` (mediaRoomIntake_, Phase 7) — FULL-READ
 - **Gate:** `ctx`, `ctx.ss`, `ctx.summary`, Raw text.

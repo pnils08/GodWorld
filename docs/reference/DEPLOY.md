@@ -58,7 +58,9 @@ Cloud Shell sometimes clears installed packages. If clasp fails, run `npm instal
 
 ## Current state
 
-**Current (2026-12-10 00:43, research-build):** PROD = **stage 112 @247** (unchanged). Bench: SANDBOX 1004 **@327 = stage 112 + engine.391** (17 files at `a262be8f7`, one new — `phase07-evening-media/citizenScandal.js`; manifest `output/research-build/2026-12-10-e391-bench/bench-pushed-cand.sha256`), data synced to live C119, guard 0, fire record C120 cleared (no clearfire owed). Three C120 fires PASS (@326 PROD, @327 neutral, @327 scandals forced) — DEPLOY_HISTORY §Current sandbox. Next bench user: engine-sheet engine.390.
+**Current (2026-12-10 00:55, research-build):** PROD = **stage 113 @248** (stage 112 + engine.391, 17 files at `ca539ce6c`; manifest `output/research-build/2026-12-10-e391-prod/stage113.sha256`; DEPLOY_HISTORY §PROD stage 113). Bench as below, then taken by engine-sheet for engine.390 (expect @328).
+
+**Previous (2026-12-10 00:43, research-build):** PROD = **stage 112 @247** (unchanged). Bench: SANDBOX 1004 **@327 = stage 112 + engine.391** (17 files at `a262be8f7`, one new — `phase07-evening-media/citizenScandal.js`; manifest `output/research-build/2026-12-10-e391-bench/bench-pushed-cand.sha256`), data synced to live C119, guard 0, fire record C120 cleared (no clearfire owed). Three C120 fires PASS (@326 PROD, @327 neutral, @327 scandals forced) — DEPLOY_HISTORY §Current sandbox. Next bench user: engine-sheet engine.390.
 
 **Previous (2026-12-09 22:19, engine-sheet):** PROD = **stage 112 @247** (unchanged). Bench: SANDBOX 1004 **@325 = stage 112 + engine.369 Task 3** (3 files at `968f16029`; manifest `output/engine-sheet/2026-12-09-e369-task3-rebench/bench-pushed.sha256`), data synced to live C119 (58-column ledger: engine.390's `UnemployedSinceCycle`, `LastPay` added empty on live 2026-12-09; one C120 fire on it PASS, `output/engine-sheet/2026-12-09-e390/cols-bench/`); fire record reads C120 done — `clearfire cycle=120` before the next bench fire. Next bench push bases on `stage112.sha256`.
 

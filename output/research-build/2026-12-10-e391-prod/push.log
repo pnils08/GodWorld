@@ -1,0 +1,10 @@
+PROD pull = stage 112
+16 files changed + 1 new vs stage 112; staged tree = the bench manifest (@327); manifest /root/GodWorld/output/research-build/2026-12-10-e391-prod/stage113.sha256
+deployments before:
+- AKfycbwUvd4TylktdE7AA8axRv-Hru55h78v1PlsOsIejWyAoQrUeYnKGq2ue-FJxPawCW-bgQ @247 - stage 112: engine.380 R5 — an athlete is never the coworker named on a shift line (generateCitizensEvents.js at d54298608)
+└─ utilities/writeIntents.js
+PROD pull-back byte-identical to /root/GodWorld/output/research-build/2026-12-10-e391-prod/stage113.sha256
+Deployed AKfycbwUvd4TylktdE7AA8axRv-Hru55h78v1PlsOsIejWyAoQrUeYnKGq2ue-FJxPawCW-bgQ @248
+deployments after:
+- AKfycbwUvd4TylktdE7AA8axRv-Hru55h78v1PlsOsIejWyAoQrUeYnKGq2ue-FJxPawCW-bgQ @248 - stage 113: engine.391 — who the night sees: fame-weighted night draw, airing pilots in it, the world sets the count, a dial-weighted scandal on a fact already on the record (pillars and minors out), fame helpers from the flushed score (17 files at ca539ce6c)
+PUSHED_AT Thu Dec 10 00:55:11 CST 2026

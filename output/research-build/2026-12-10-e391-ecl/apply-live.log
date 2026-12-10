@@ -1,0 +1,4 @@
+TARGET live 1-0GNeCzqrDmmOy1wOScryzdRd82syq0Z_wZ7dTH8Bjk "Simulation_Narrative" (WRITE)
+parsed 3 x 8 from grok §3; line 1 of each = the engine fallback; no slot tokens
+PREFLIGHT loader: rows 1292 -> 1316; skipped 1 -> 1; pools scandal.lapse.down=8 scandal.setback.down=8 scandal.badpress.down=8
+READ BACK rows 1294-1317: exact; loader on the tab: skipped 1; pools scandal.lapse.down=8 scandal.setback.down=8 scandal.badpress.down=8

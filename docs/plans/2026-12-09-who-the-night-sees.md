@@ -64,7 +64,7 @@ pointers:
     - the ticket fine, `chaosTicketFine_` (`chaosCarsEngine.js:50`, the ticket and parking_ticket outcomes);
     - the casino setback branch (`casinoLedgerEngine.js:1118-1123`);
     - the court fine (`judicialLifecycle.js:444`, `:490`, written as `[Money]`);
-    - a citizen `Transgression-*` hit (`chaosCarsEngine.js:43`).
+    - a citizen `Transgression-*` line (`runConductEngine.js:274-282`; chaos-car charges map through `chaosCarsEngine.js:43`).
 
     All of these run in Phase 4 or 5, before Phase 7. Last two weeks' cells: 1–2 Setback and 5 Money lines a week.
   - **bad press:** the citizen's POPID on a new `S.hardLightPops`, which Phase 5 `processMediaUsage_` (`processAdvancementIntake.js:482`) fills from this Cycle's negative-light rows.
@@ -74,8 +74,8 @@ pointers:
   - One roll per eligible citizen, ledger order, at most `scandalMaxPerCycle`. At `scandalBaseChance = 0` the step returns before any `rng()` draw, so the neutral fire's random stream stays the same as PROD's.
   - A line counts as this Cycle's by its in-world stamp, read with the stamp-to-Cycle reader the pressure code already uses (`pressureAbsCycle_`, `citizenDialMap.js`). The build confirms that reader on Phase-5 graded, Setback and Transgression lines, using a fixture copied from C119 cells.
 - **A hit:**
-  - **Life line:** on the cell and on `LifeHistory_Log` (the `appendBondLifeLine_` pattern, `bondEngine.js:2177`), tag `Scandal-Composure-Down-<scandalComposureBand>`. That is the set dial hit: graded form, `BAND_DELTA` S1/M2/L4, `citizenDialMap.js:350-351`. The text comes from a short pool per fact kind (draft below), and the line names no build words.
-  - **Newsroom lead:** `S.storyHooks` gets `CITIZEN_SCANDAL` (severity `scandalHookSeverity`, POPID, hood, fact kind, the fact line's own text).
+  - **Life line:** on the cell and on `LifeHistory_Log` (the `appendBondLifeLine_` pattern, `bondEngine.js:2177`), tag `Scandal-Composure-Down-<scandalComposureBand>`. That is the set dial hit: graded form, `BAND_DELTA` S1/M2/L4, `citizenDialMap.js:350-351`. The text is drawn from the Event_Content_Ledger (grok 2026-12-09, builder asked whether the ECL gives variety). It uses the shared urn `eclUrnPick_(rng, S, 'scandal.<kind>', 'down', '', draws, [fallback], 'hardcoded.scandal.<kind>')` (`runCivicRoleEngine.js:259-294`), with one pool per kind: `scandal.lapse.down`, `scandal.setback.down`, `scandal.badpress.down`. The pools carry no band, because the band is config. Lines are slot-free and unconditioned, since the picker drops both (`:241-243`); the chance already carries the dials. One line per kind is hardcoded as the fallback (an empty urn with no fallback throws, `:280-292`). In the same change: the generator skips `scandal.` (`generateCitizensEvents.js:4427-4429`, beside `civicRole.` / `lifeEvent.` / `casino.`), so no citizen without a fact draws one, and `source:scandal` joins `CONTENT_LEDGER_SOURCE_WHITELIST` (`loadEventContentLedger.js:47-69`).
+  - **Newsroom lead:** `S.storyHooks` gets `CITIZEN_SCANDAL` (severity `scandalHookSeverity`, POPID, hood, fact kind, the scandal sentence and the fact line's own text — grok §4: the fact is why, the sentence is what the city saw).
   - **Fame:** when the citizen has a cultural row (`culturalTargetIdxByPop_`), a new `scandal` term of `scandalFameHit` (−2) goes on the accumulator. `culturalFameFinal_` sums it and the flush note names it. A row being created this Cycle (`acc.pending` by `pc.pop`) takes it too: `pc.scandal`, summed in `culturalFamePendingFinal_` (agy F5). With no row, nothing is minted.
   - **Record:** `S.citizenScandals = [{pop, fact, chance}]` and one log line.
 - **Line pool draft (needs the builder's OK on the words):**
@@ -148,6 +148,7 @@ pointers:
 |---|---|---|---|
 | grok fame system review | grok | [[../research/2026-12-09-grok-fame-system]] | read-only; adopted with rulings |
 | agy plan review | agy | `output/antigravity/2026-12-09-review-e391-plan.md` | SHIP-WITH-FIXES; F1–F5 verified at the line, folded |
+| grok scandal lines + ECL home | grok | `docs/for-claude-review/2026-12-09-grok-e391-scandal-lines.md` | drafts fail on scale/scene; ECL yes with generator skip + whitelist; 24 lines drafted (to the builder) |
 
 ### Agreed
 
@@ -162,6 +163,7 @@ pointers:
 | A7 | `Setback` catches mail-theft victims; court fines are `[Money]`; `BoundaryCompromised` is a lapse | agy F3 · rb (checked `chaosCarsConfig.js:264-265`, `judicialLifecycle.js:444,490`, `runConductEngine.js:262`) | review §F3 |
 | A8 | Media ledger reads trend/spread/tier before the executor lands them | agy F4 · rb (checked `godWorldEngine2.js:950,971`) | review §F4 |
 | A9 | Pending-create rows miss the scandal term | agy F5 · rb (checked `culturalLedger.js:289-295`) | review §F5 |
+| A11 | ECL pool per kind on `eclUrnPick_`, unbanded; generator skip `scandal.`; `source:scandal` whitelisted; one hardcoded fallback per kind; hook carries the sentence | grok · rb (checked `generateCitizensEvents.js:4427-4429`, `loadEventContentLedger.js:47-69`, `runCivicRoleEngine.js:241-243`) | grok §2, §4 |
 | A10 | Neutral draws no extra rng; facts are stamped and written before Phase 7; the scandal tag folds the same Cycle in Phase 9; readers are unaffected; calibration at 0.004 ≈ 1/month (so 0.01 ≈ 2.5/month) | agy (clean checks) · rb (spot-checked pressureAbsCycle_ and the fold path) | review §1,4,5,6,9 |
 
 ### Needs proof
@@ -184,3 +186,4 @@ pointers:
 - 2026-12-09 (research-build) — Builder revised the scandal rate to "2-3 a month": scandalBaseChance 0.004 → 0.01 (≈0.6 a week on C118/C119).
 - 2026-12-09 (research-build) — Builder approved the defaults table; scandal lines and an ECL pool home sent to grok-rb.
 - 2026-12-09 (research-build) — agy plan review SHIP-WITH-FIXES folded: pop on every pool entry, board ranking from the loader + N≤1 guard, setback facts recorded by their writers (court fines and BoundaryCompromised in, mail-theft victims out), media ledger reads the flushed helpers, scandal term on pending creates.
+- 2026-12-09 (research-build) — grok scandal-lines read folded: ECL home (pools, generator skip, whitelist, fallback), hook carries the sentence. 24 rewritten lines and the double-lead question to the builder.

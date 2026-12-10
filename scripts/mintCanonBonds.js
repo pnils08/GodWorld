@@ -67,7 +67,14 @@ const BOND_TYPES = [
 // bondEngine.js maintenance auto-retypes these. A canon claim using one is
 // warned, not rejected — the drift may be the intended next beat, but it has to
 // be a decision rather than a surprise.
-const AUTO_RETYPE_TYPES = { tension: 'escalates to rivalry at intensity >= 6; settles to professional at <= 2 after 3 cycles' };
+const AUTO_RETYPE_TYPES = {
+  tension: 'escalates to rivalry at intensity >= 6; settles to professional at <= 2 after 3 cycles',
+  // engine.397: the deepening engine.302 added (bondEngine.js updateExistingBonds_). A friendship's turn to
+  // romance is a rare, gated roll — not warned on every friendship claim.
+  neighbor: 'deepens to friendship at bondDeepenAt (6) in a week both lived',
+  professional: 'deepens to friendship at bondDeepenAt (6) in a week both lived',
+  festival: 'deepens to friendship at bondDeepenAt (6) in a week both lived',
+};
 
 // phase08-v3-chicago/v3DomainWriter.js DOMAIN_TRACKER_DOMAINS.
 const DOMAIN_TAGS = [
@@ -83,8 +90,9 @@ const BOND_HEADERS = [
   'HolidayPriority', 'FirstFriday', 'CreationDay', 'SportsSeason',
 ];
 
-// A citizen who cannot form a bond. Mirrors bondEngine.js:468.
-const NON_BONDING_STATUS = new Set(['deceased', 'retired', 'inactive', 'traded', 'pending']);
+// A citizen who cannot form a bond. Mirrors bondEngine.js:482 — engine.369 Cut 3 (builder 2026-12-06: bonds
+// "Yes, like any adult") put a Retired citizen back in the engine's lookup; engine.397 lets canon bond one too.
+const NON_BONDING_STATUS = new Set(['deceased', 'inactive', 'traded', 'pending']);
 
 // ---------------------------------------------------------------------------
 // Pure helpers (exported for tests)

@@ -5,7 +5,12 @@ const path = require('path');
 
 const REPO_ROOT = path.join(__dirname, '..');
 
+// engine.397: dormant, resolved and severed are the bond engine's own not-live statuses (BOND_STATUS); the
+// graph served all 36 dormant C119 bonds as live edges.
 const INACTIVE_STATUSES = new Set([
+  'dormant',
+  'resolved',
+  'severed',
   'inactive',
   'terminated',
   'dissolved',

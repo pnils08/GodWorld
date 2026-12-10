@@ -1810,6 +1810,7 @@ function generateBondSummary_(ctx) {
     sportsRival: 0,     // v2.2
     friendships: 0,     // engine.302: bonds deepen into friendship; counted beside the types they came from
     romantic: 0,        // engine.302
+    family: 0,          // engine.397: 80 active at C119, counted nowhere
     pendingConfrontations: confrontations.length,
     highIntensityBonds: 0,
     hottestBonds: [],
@@ -1836,6 +1837,7 @@ function generateBondSummary_(ctx) {
     if (b.bondType === BOND_TYPES.SPORTS_RIVAL) summary.sportsRival++;
     if (b.bondType === BOND_TYPES.FRIENDSHIP) summary.friendships++;
     if (b.bondType === BOND_TYPES.ROMANTIC) summary.romantic++;
+    if (b.bondType === BOND_TYPES.FAMILY) summary.family++;
     if (b.intensity >= 7) summary.highIntensityBonds++;
   }
 
@@ -3309,9 +3311,11 @@ function diagnoseBondEngine() {
     Logger.log('Relationship_Bonds: ' + (bondData.length - 1) + ' rows');
 
     // v2.2: Count bond types
+    // engine.397: BondType by header — index 5 is Status
+    var typeCol = bondData[0].indexOf('BondType');
     var typeCounts = {};
     for (var i = 1; i < bondData.length; i++) {
-      var type = bondData[i][5] || 'unknown';
+      var type = (typeCol >= 0 ? bondData[i][typeCol] : '') || 'unknown';
       typeCounts[type] = (typeCounts[type] || 0) + 1;
     }
     Logger.log('Bond types: ' + JSON.stringify(typeCounts));
@@ -3319,7 +3323,8 @@ function diagnoseBondEngine() {
     Logger.log('Relationship_Bonds: NOT FOUND');
   }
 
-  // Check for citizens with domain tags
+  // Check for citizens with domain tags (engine.397: dirSheet was never declared — a ReferenceError)
+  var dirSheet = ss.getSheetByName('Simulation_Ledger');
   if (dirSheet) {
     var headers = dirSheet.getDataRange().getValues()[0];
     var hasUNI = headers.indexOf('UNI') >= 0;

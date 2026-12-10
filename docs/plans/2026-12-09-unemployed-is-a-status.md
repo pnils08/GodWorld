@@ -21,7 +21,7 @@ pointers:
 
 **Rows:** engine.390 · **Owner:** engine-sheet
 
-**Status: rulings U1–U16; Task 3 BUILT on branch `e390` (worktree `/root/GodWorld-e390`, `d8cf45a96`, on `e369-task3`) — not benched, nothing on PROD; agy diff review next; the bench queues behind engine.391. Live: only the two empty columns.**
+**Status (2026-12-10): rulings U1–U22. Built on `e390` (worktree `/root/GodWorld-e390`); bench PASS @328 on stage 112; merged with stage 113 + 369 Task 3 (`52d674219`); U8 lines, dial entries and the cap reword ruled and on `e390` / the kit (`output/engine-sheet/2026-12-10-e390-u8/`). Owed: re-bench after 369 Task 3 ships (predictions `rebench-predictions.md`), PROD, then the live write (`lines.js --target live --apply`). Live: only the two empty columns.**
 
 ## Where it stands (2026-12-09, live C119 snapshot)
 
@@ -135,7 +135,7 @@ agy findings folded on its reading, not yet re-read at the line by this lane. Ea
 
 ## Changelog
 
-- 2026-12-10 (engine-sheet, S830) — U8: drafts as a kit; U17–U19 ruled; `Benefit-Ended` composure −3 on `e390`; agy HOLD folded (18 lines, six live fixes, G-EC59); re-review SHIP-WITH-FIXES folded. U20–U22: the 18 lines, the six at-work rows and the cap line approved; cap line reworded on `e390`. Owed: plant on the re-bench, PROD, live write.
+- 2026-12-10 (engine-sheet, S830) — U8: drafts as a kit; U17–U19 ruled; `Benefit-Ended` composure −3 on `e390`; agy HOLD folded (18 lines, six live fixes, G-EC59); re-review SHIP-WITH-FIXES folded. U20–U22: the 18 lines, the six at-work rows and the cap line approved; cap line reworded on `e390`. Owed: plant on the re-bench, PROD, live write. Kit re-runnable after a cut-off write (fixes already made are kept). Suites on the `e390` tip (337 the spend guard allows, by exit code): 8 fail — 4 fail on main too (`mags.searchDisk`, `wakePerception`, `wakeHealthPerception`, `worldViewCheck`), 4 only in the worktree (`employerSuccess` and `notebooklmSourceInventory` read main-checkout paths, `undockedMintAccount` reads main's untracked creds, `engine391WhoTheNightSees` needs main's 3d02147e1 repin — comes in with the re-bench merge). G-EC60 logged (news-climate sports lines say coworkers / to work with no work check; dormant, 0 live draws).
 
 - 2026-12-10 (engine-sheet, S828) — stage 113 (engine.391) and 369 Task 3 (`d7b465f73`) merged into `e390` (`52d674219`), no engine conflicts; 128 suites, the three known failures. Re-bench owed on the stage 369 Task 3 ships as.
 

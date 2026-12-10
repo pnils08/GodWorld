@@ -88,9 +88,12 @@ const HDR = ['Kind', 'PoolKey', 'Slot', 'Text', 'Weight', 'Conditions', 'Tags', 
 function applyFixes(tab) {   // tab: header + rows as on the sheet (row n = index n-1); returns a copy with the FIXES written
   return tab.map((r, i) => { const f = FIXES.find(x => x[0] === i + 1); return f ? r.slice(0, 5).concat([f[4]]).concat(r.slice(6)) : r; });
 }
-function checkFixRows(tab) {  // each FIX row is the row as read, or throw
-  for (const [row, pk, head, from] of FIXES) { const r = tab[row - 1] || [];
-    if (String(r[1]) !== pk || String(r[3]).indexOf(head) !== 0 || String(r[5] == null ? '' : r[5]).trim() !== from) throw new Error('row ' + row + ' is not the fix row as read: ' + JSON.stringify(r)); }
+function checkFixRows(tab) {  // each FIX row is the row as read, or already fixed; returns the rows still to edit
+  const todo = [];
+  for (const f of FIXES) { const [row, pk, head, from, to] = f, r = tab[row - 1] || [], cond = String(r[5] == null ? '' : r[5]).trim();
+    if (String(r[1]) !== pk || String(r[3]).indexOf(head) !== 0 || (cond !== from && cond !== to)) throw new Error('row ' + row + ' is not the fix row as read: ' + JSON.stringify(r));
+    if (cond === from) todo.push(f); }
+  return todo;
 }
 
 function validate() {
@@ -162,16 +165,17 @@ async function sheet(target, apply) {
   const tab = await read();
   if (JSON.stringify(tab[0].slice(0, 9).map(String)) !== JSON.stringify(HDR)) throw new Error('header ' + JSON.stringify(tab[0]));
   if (tab.some((r, i) => i > 0 && /^unemployed\./.test(String(r[1] || '')))) throw new Error('unemployed.* rows already on the tab — never a second load');
-  checkFixRows(tab);
+  const todo = checkFixRows(tab);   // a re-run after a cut-off write: the edits already made are kept, the append runs once
+  console.log('FIXES to write: ' + todo.length + ' of ' + FIXES.length + (todo.length < FIXES.length ? ' (the rest already fixed)' : ''));
   const add = rows();
   const b = loadTab(tab), a = loadTab(applyFixes(tab).concat(add));
   console.log('PREFLIGHT e390 loader: lines ' + b.lineCount + ' -> ' + a.lineCount + ' (want +' + N + '); skipped ' + b.skipped + ' -> ' + a.skipped);
   if (a.lineCount !== b.lineCount + N || a.skipped !== b.skipped) throw new Error('preflight failed');
   if (!apply) return;
   const start = tab.length + 1;
-  const receipt = { at: new Date().toISOString(), target, title, fixes: FIXES.map(f => ({ row: f[0], before: f[3], after: f[4] })), appendedRows: [start, start + N - 1] };
+  const receipt = { at: new Date().toISOString(), target, title, fixes: todo.map(f => ({ row: f[0], before: f[3], after: f[4] })), appendedRows: [start, start + N - 1] };
   fs.writeFileSync(path.join(__dirname, 'write-receipt-' + target + '.json'), JSON.stringify(receipt, null, 1));
-  for (const f of FIXES) await client.spreadsheets.values.update({ spreadsheetId: id, range: 'Event_Content_Ledger!F' + f[0], valueInputOption: 'RAW', requestBody: { values: [[f[4]]] } });
+  for (const f of todo) await client.spreadsheets.values.update({ spreadsheetId: id, range: 'Event_Content_Ledger!F' + f[0], valueInputOption: 'RAW', requestBody: { values: [[f[4]]] } });
   await client.spreadsheets.values.update({ spreadsheetId: id, range: 'Event_Content_Ledger!A' + start + ':I' + (start + N - 1), valueInputOption: 'RAW', requestBody: { values: add } });
   const back = await read();
   const got = back.slice(start - 1, start - 1 + N).map(r => r.slice(0, 9).map(String).join('|'));

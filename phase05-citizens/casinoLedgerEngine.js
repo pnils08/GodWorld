@@ -1125,6 +1125,10 @@ function processCasinoLedger_(ctx, cycle) {
         var line = stamp + ' — ' + lineTag;
         citizen.row[iLife] = citizen.row[iLife] ? citizen.row[iLife] + '\n' + line : line;
       }
+      // engine.391 (builder 2026-12-09, "Fine, court or casino loss"): a Setback loss is a fact a scandal can carry
+      if (lineTag && lineTag.indexOf('[Setback]') === 0) {
+        if (typeof noteScandalFact_ === 'function') noteScandalFact_(S, w.popId, 'setback', lineTag.replace(/^\[Setback\]\s*/, ''));
+      }
       ctx.ledger.dirty = true;
 
       if (hhVals && hhSavCol >= 0 && hhIdCol >= 0 && w.householdId) {

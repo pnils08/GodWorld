@@ -51,6 +51,56 @@ function pickRandomSet_(arr, count, rng) {
   return result;
 }
 
+// engine.391 (builder 2026-12-09: "Better known citizens should have more impact being seen, maybe a slight
+// increase"): draw `count` entries without replacement, each by its share of the remaining weight. One rng() per
+// pick, as pickRandomSet_. A non-finite or negative weight is a caller bug and throws; an all-zero remainder
+// stops the draw short (no entry has a chance left).
+function pickWeightedSet_(arr, weights, count, rng) {
+  if (typeof rng !== 'function') throw new Error('pickWeightedSet_: rng parameter required');
+  if (!arr || !arr.length) return [];
+  if (!weights || weights.length !== arr.length) throw new Error('pickWeightedSet_: one weight per entry required');
+  var items = arr.slice(), w = [];
+  for (var i = 0; i < weights.length; i++) {
+    var x = Number(weights[i]);
+    if (!isFinite(x) || x < 0) throw new Error('pickWeightedSet_: bad weight ' + weights[i] + ' at ' + i);
+    w.push(x);
+  }
+  var out = [];
+  while (out.length < count && items.length) {
+    var total = 0;
+    for (var t = 0; t < w.length; t++) total += w[t];
+    if (!(total > 0)) break;
+    var roll = rng() * total, pick = w.length - 1;
+    for (var k = 0; k < w.length; k++) {
+      roll -= w[k];
+      if (roll < 0) { pick = k; break; }
+    }
+    out.push(items[pick]);
+    items.splice(pick, 1);
+    w.splice(pick, 1);
+  }
+  return out;
+}
+
+// engine.391: World_Config reads for the night draw and the scandal roll. Seeded by ensureEngine391Config_ at
+// open; a missing or out-of-range value stops the phase by name (ADR-0015 §4), never a default.
+function engine391Num_(ctx, key, min, max) {
+  var raw = ctx && ctx.config ? ctx.config[key] : undefined;
+  var n = Number(raw);
+  if (raw === undefined || raw === null || raw === '' || typeof raw === 'boolean' || !isFinite(n) || n < min || n > max) {
+    throw new Error('engine.391: World_Config ' + key + ' missing or outside ' + min + '..' + max + ' (' + raw + ') — ensureEngine391Config_ did not run (ADR-0015)');
+  }
+  return n;
+}
+function engine391Str_(ctx, key, shape) {
+  var raw = ctx && ctx.config ? ctx.config[key] : undefined;
+  var s = typeof raw === 'string' ? raw.trim() : '';
+  if (!s || (shape && !shape.test(s))) {
+    throw new Error('engine.391: World_Config ' + key + ' missing or not its shape (' + raw + ') — ensureEngine391Config_ did not run (ADR-0015)');
+  }
+  return s;
+}
+
 function maybePick_(arr, rng) {
   if (typeof rng !== 'function') throw new Error('maybePick_: rng parameter required (Phase 40.3 Path 1)');
   if (rng() < 0.5) return null;

@@ -21,7 +21,7 @@ pointers:
 
 **Rows:** engine.390 · **Owner:** engine-sheet
 
-**Status: Task 2 rulings U1–U14 given 2026-12-09 (S828); Task 3 designed, agy review + re-review folded (no third round); the two columns added empty on live and bench 2026-12-09; build next — nothing built, nothing written to the ledger.**
+**Status: rulings U1–U16; Task 3 BUILT on branch `e390` (worktree `/root/GodWorld-e390`, `d8cf45a96`, on `e369-task3`) — not benched, nothing on PROD; agy diff review next; the bench queues behind engine.391. Live: only the two empty columns.**
 
 ## Where it stands (2026-12-09, live C119 snapshot)
 
@@ -54,6 +54,7 @@ pointers:
 | U13 | agy §2.3: a $0-income household is skipped as unknown by rent stress, displacement and fund relief (`householdFormationEngine.js:1437, 1615`, `migrationTrackingEngine.js:258`) | "Weigh them: full stress, can get relief (Recommended)" | a household whose $0 is an Unemployed member's (benefit ended) is weighed at income 0: stress, displacement risk, fund relief eligible |
 | U14 | agy re-review §2.6: the 11 retiring at the switch — a full `[Retirement]` (cascade, owed wake; 6 wakes a Cycle) or a quiet line | "Quiet line, like the earlier catch-up (Recommended)" | one `[Retired]` "Retired from <old title>." (the engine.369 Task 3 tag, `{}` in the dial map); no cascade, no owed wake |
 | U15 | All 68 selected rows came through `checkForPromotions_` (53 by their migration-wave line, 15 by their first log row `Promotion` "Emerged into Tier-4 …", C106–C108; `output/engine-sheet/2026-12-09-e390/promotionSource15.js`), which writes a title and priced Income and never an employer or SkillTags — about six a Cycle, 55 on the ledger, 0 with an employer | "Look for an opening like any newcomer (Recommended)" | the promotion writer (`checkForPromotions.js:330-495`, both entry points `godWorldEngine2.js:760, :2488`) places an adult by the intake mint's rule (`pickMintEmployer_`): hired if their field has room, else `beginUnemployment_` with the priced pay; SkillTags stamped |
+| U16 | Advisor 2026-12-10: a 65+ newcomer (promotion door or intake mint) with no open seat would sit Unemployed with no door out (hire pool 18-64, retirement roll from 68) | "Arrive Retired (Recommended)" (2026-12-10) | `beginNoSeatArrival_`: 65+ with no seat arrive Retired — pension the share of the priced pay (else the title's senior rate), "Retired <title>", one quiet `[Retired]` line; with a seat they work |
 
 The 18 BREAKS rows (Task 1 table) are not asked: each is an `active` allow-list that drops a living adult, one answer — Unemployed counts like Active there. The custody-dismissal write (Task 1 `runCareerEngine.js:337`) is a code question, not asked: the dismissal sets the case's PriorStatus to Unemployed so release writes it back, never the live Status mid-case.
 
@@ -63,8 +64,8 @@ The 18 BREAKS rows (Task 1 table) are not asked: each is an `active` allow-list 
 |---|------|-------|--------|
 | 1 | Read: every Status reader (the 99 checks), the layoff and hire writers, the D2/D3/D4 floors, the generators' eligibility, world-view and the desks — classify each: Unemployed counts as active, is skipped, or needs a ruling. | es | done 2026-12-09 — `output/engine-sheet/2026-12-09-e390/status-readers.md` (Sonnet agent, read-only; three rows spot-checked true at the line): 223 sites in 102 files (the 99 counted only `=== 'active'` compares) — counts-as-active 100, skip-ok 47, needs-ruling 57, breaks 19 (each an `=== 'active'` allow-list that drops a living adult, the engine.369 pattern; none throws). The hire pool reads `Status === 'Active'` (`runCareerEngine.js:1799`), so as written an Unemployed citizen is never rehired; the custody dismissal is the one layoff on a non-Active row (its PriorStatus would carry Unemployed). Rulings next (Task 2), asked with the table |
 | 2 | Builder rulings: what an unemployed week holds (looking-for-work events, pay — none, savings, a benefit?), how long, how hiring reads them; the 12 / 61 ledger change (a many-row write: explicit go). | builder | done 2026-12-09 — U1–U10 (§Builder rulings); the 12 / 61 split was a false count, corrected to 69 + 4 |
-| 3 | Build in a worktree; tests; before/after on live data. | es | not started |
-| 4 | Sandbox, agy / grok, PROD; the ledger change replayed on live on the builder's go. | es | not started |
+| 3 | Build in a worktree; tests; before/after on live data. | es | built 2026-12-10 on `e390` (`33e602ad1`, `d8cf45a96`): engine (25 files + `utilities/unemployment.js`), Node readers (U7: casino, UNDOCKED draw, `cron-desk-run`, `newsroomSourcing`, `livedExperiencePacket`, Jax slice, civic voice packets, the auditor; `applyEconomicProfiles` / `linkCitizensToEmployers` skip; `cascadeAudit` counts; world-view "Looking for work.") — the media, city-hall and audit pipeline files are this row's for these lines. Tests: `scripts/unemployment.test.js` 59/59 + four suites extended; 119 suites, the three failing also fail on main or only in the worktree. Live outcome read: `output/engine-sheet/2026-12-09-e390/openings-c119.json` |
+| 4 | Sandbox, agy / grok, PROD; the ledger change replayed on live on the builder's go. | es | **bench PASS 2026-12-10** — SANDBOX 1004 @328 (stage 112 + `e390` at `7dfb54bd4`), C120–C123: the catch-up at C122 = the prediction (68 / 11 retire / 57 Unemployed / 1 skipped; 544/544 cells); C123 27 of the 57 hired (all Active, columns cleared, wage ≥ LastPay × 1.05; 13 lifted further by the D3 employer floor), 30 on the benefit; one layoff (POP-00880) matched every cell; 0 work lines on an Unemployed row; quiet lines in no deck; 0 new Engine_Errors; 369 Task 3 at C121 as before. Not exercised: no-seat arrivals (U4/U12/U15/U16) — offline tests only. `output/engine-sheet/2026-12-10-e390-bench/RESULTS.md`. PROD: merge main (stage 113, engine.391) into `e390`, re-bench on `stage113.sha256` (after 369 Task 3 ships) |
 
 ## Task 3 in detail (design 2026-12-09 S828; agy HOLD folded the same night — §Reviews reconciled)
 
@@ -89,6 +90,8 @@ Every number a World_Config dial seeded by `ensureEngine390Config_` (the engine.
 
 ## Needs proof
 
+Settled at the build (2026-12-10): P2 (door leaves pay when `rePrice` is null — fallback to LastPay built and tested), P5 (`:654` and `:663` both), P6 (exit check), P7 (all 57 titles place; `p7roleField.js`), P8 (no map existed — `drawRows` added). Open: P1 and the two restore writers are tested at the helper only (`restoreStatusFor_`, both ways), not through `judicialLifecycle` / the discharge; P3, P4 by the suites.
+
 agy findings folded on its reading, not yet re-read at the line by this lane. Each is settled at the cut that touches it.
 
 | # | Claim (agy) | Proof that settles it |
@@ -109,6 +112,7 @@ agy findings folded on its reading, not yet re-read at the line by this lane. Ea
 | Status readers | es (Sonnet agent) | `output/engine-sheet/2026-12-09-e390/status-readers.md` | read-only |
 | Plan review | agy | [[../../output/antigravity/2026-12-09-review-e390-plan]] · brief `docs/for-claude-review/2026-12-09-es-brief-agy-e390-plan.md` | HOLD — checked 12-09: §1.2 (`:375-379`, `:2218` cut first), §4.2 (`pickMintEmployer_` no-room → `UNTRACKED`), §5.1 (69 selected, 0 with SkillTags, 11 aged 65+), §9 (`:1961` is `collectPropertyTax_`; home roll `trackHomeOwnership_` `:2098`) confirmed at the code / snapshot; 0 of the 69 on Business_Ledger. Sim calls → U11–U13; the rest folded into §Task 3 (steps 2–11). §1.1 / §1.3: the fold drops PriorStatus as the carrier altogether (step 3). |
 | Re-review of the fold | agy | [[../../output/antigravity/2026-12-09-rereview-e390-plan]] | HOLD — six fold defects, each checked at the code 12-09 (`:127` before `:148`; `np` at `:1995`; `hospitalPriorStatusForDischarge_(ctx, popId)`; four `deriveLifeState_` callers) and fixed in place in steps 2, 3, 4, 6, 8, 9, 10; the catch-up retirees' line put to the builder (U14). No third round |
+| Built diff review | agy | [[../../output/antigravity/2026-12-10-review-e390-diff]] · brief `docs/for-claude-review/2026-12-10-es-brief-agy-e390-built-diff.md` | SHIP-WITH-FIXES — six findings, each read at the code 2026-12-10 and folded on `e390` (`7dfb54bd4`): woken citizens told they are out of work (the wake library and the worker hood list), the initiative packets (missed by the Task 1 table), the judicial receipt upgrade + capitalised restore, the U16 pension for an unpriced title, wealth dials up front, no silent guards in the promotion door; tests added. agy confirmed the catch-up count (68 = 11 + 57) on the snapshot. Re-review not sent: the bench is the next proof |
 
 ## Acceptance
 
@@ -123,9 +127,13 @@ agy findings folded on its reading, not yet re-read at the line by this lane. Ea
 
 ## Changelog
 
+- 2026-12-10 (engine-sheet, S828) — bench PASS @328 C120–C123 (Task 4 row). PROD needs a merge with stage 113 and a re-bench.
+
 - 2026-12-09 (engine-sheet, S828) — Task 2: rulings U1–U10. The "12 laid off" was "Playoff" matching "layoff" (0 `Career-Layoff` rows for the 73 in log or archive); the 73 = 53 migration wave + 16 arrivals (→ Unemployed at the switch, U9) + 4 ex-players (untouched, U10). Task 3 designed (§Task 3 in detail); agy plan review next.
 - 2026-12-09 (engine-sheet, S828) — agy plan review HOLD — the claims named in §Reviews reconciled read at the code, the rest folded on agy's reading and listed in §Needs proof; sim calls ruled U11 (the 11 aged 65+ retire at the switch), U12 (no open seat → Unemployed), U13 ($0 households weighed); the rest folded (one helper off the pre-cut pay, restores read the row, rehire priced as a wage, owner keeps the draw, skill tags stamped, catch-up 11 / 57 / 1). Re-review next.
 - 2026-12-09 (engine-sheet, S828) — agy re-review HOLD: six fold defects, each checked at the code and fixed in place (benefit end after the owner draw, field-first skill tags, base before the cross-field price, blank prior Status, the hospital caller and the four life-state callers pass the column); U14 quiet line for the 11. Design closed; build waits on the two-column go.
+- 2026-12-10 (engine-sheet, S828) — builder "Go": built on `e390` (on `e369-task3`); advisor fold; U16. Live outcome read in §Tasks row 3 (`openings-c119.json`).
+- 2026-12-10 (engine-sheet, S828) — agy built-diff review SHIP-WITH-FIXES folded (`7dfb54bd4`). Owed before PROD: bench after engine.391; restores through their writers; wake suites (spend guard); U8 drafts; World_Config key docs.
 - 2026-12-09 (engine-sheet, S828) — U15: the catch-up rows all came through the promotion door, still open (~6 a Cycle); it now looks for an opening and falls to Unemployed. Live re-read: 68 selected = 11 retire + 57 Unemployed (POP-00972 left). §Needs proof added (P1–P8).
 - 2026-12-09 (engine-sheet, S828, night) — the 58-column ledger fired once on the bench: SANDBOX 1004 @325 (stage 112 + engine.369 Task 3), synced from live (BE/BF present), C120 PASS 263 s, Engine_Errors 10 → 10; ledger 58 / archive 65, archive contract holds before and after; the Cycle's one exit (POP-00846, deceased) archived with its reason under `ArchiveReason`, the two new cells blank; 0 rows with a value in either new column. Bench synced back to live C119. Log `output/engine-sheet/2026-12-09-e390/cols-bench/`.
 - 2026-12-09 (engine-sheet, S828) — builder: "Yes, add both". `UnemployedSinceCycle` (BE) and `LastPay` (BF) added empty to live and bench ledger + Citizen_Archive; contract holds; SCHEMA_HEADERS regenerated, SIMULATION_LEDGER rows added.

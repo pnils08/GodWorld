@@ -117,6 +117,26 @@ console.log('═══ T7 Section 1 — inert pre-deploy + eligibility gates');
   assert('1.3 non-T3/4 -> skipped', (t5ctx.summary.conductEvents || []).length === 0);
 }
 
+console.log('═══ engine.391 — a charge or a slip is a fact a scandal can carry');
+{
+  const run391 = new Function(src + fs.readFileSync(path.resolve(__dirname, '../phase07-evening-media/citizenScandal.js'), 'utf8') + '\nreturn runConductEngine_;')();
+  const seen = { setback: 0, lapse: 0, wrong: 0 };
+  for (const integ of [10, 40, 60]) {
+    for (let i = 0; i < 1500; i++) {
+      rngImpl = mulberry32(i + 391);
+      const ctx = makeCtx([makeRow('POP-S' + i, dialState({ integrity: integ }))]);
+      run391(ctx);
+      const ev = (ctx.summary.conductEvents || [])[0];
+      const fx = (ctx.summary.scandalFacts || {})['POP-S' + i] || [];
+      const want = !ev ? null : (/^Transgression-/.test(ev.tag) ? 'setback' : (ev.tag === 'BoundaryCompromised' ? 'lapse' : null));
+      if (want === null ? fx.length !== 0 : (fx.length !== 1 || fx[0].kind !== want)) seen.wrong++;
+      else if (want) seen[want]++;
+    }
+  }
+  assert('391.1 every Transgression records a setback fact, every BoundaryCompromised a lapse, every kept / resisted test none',
+    seen.wrong === 0 && seen.setback > 0 && seen.lapse > 0, JSON.stringify(seen));
+}
+
 console.log('═══ T7 Section 2 — the integrity ladder (commit odds + severity, measured)');
 {
   const saint = trials(6000, dialState({ integrity: 90 }));

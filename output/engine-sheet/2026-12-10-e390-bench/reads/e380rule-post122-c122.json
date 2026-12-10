@@ -1,0 +1,78 @@
+{
+ "label": "post122",
+ "cycle": 122,
+ "simYear": 2042,
+ "logRows": 3540,
+ "workLines": 54,
+ "kept": {
+  "biz+title": 12,
+  "untracked+title": 3
+ },
+ "violations": [
+  {
+   "pop": "POP-00209",
+   "cls": "self+title",
+   "tag": "PrevEvening-Outabout-Down-S",
+   "auth": "",
+   "t": "stayed in and watched Late Shift Live last night"
+  },
+  {
+   "pop": "POP-00290",
+   "cls": "self+title",
+   "tag": "PrevEvening-Outabout-Down-S",
+   "auth": "",
+   "t": "stayed in and watched Late Shift Live last night"
+  },
+  {
+   "pop": "POP-00339",
+   "cls": "self+title",
+   "tag": "PrevEvening-Outabout-Down-S",
+   "auth": "",
+   "t": "stayed in and watched Late Shift Live last night"
+  },
+  {
+   "pop": "POP-00632",
+   "cls": "self+title",
+   "tag": "PrevEvening-Outabout-Down-S",
+   "auth": "",
+   "t": "stayed in and watched Late Shift Live last night"
+  },
+  {
+   "pop": "POP-00668",
+   "cls": "none+title/Retired",
+   "tag": "Personal-Integrity-Down-S",
+   "auth": "auth:rb-1117",
+   "t": "signed up for the shift and sent word the night before that they could not come"
+  },
+  {
+   "pop": "POP-00883",
+   "cls": "self+title",
+   "tag": "PrevEvening-Outabout-Down-S",
+   "auth": "",
+   "t": "stayed in and watched Late Shift Live last night"
+  },
+  {
+   "pop": "POP-00986",
+   "cls": "none+title/minor",
+   "tag": "Civic-Warmth-Up-S",
+   "auth": "",
+   "t": "volunteered a shift at Elders in Place Program and stayed past it"
+  }
+ ],
+ "shared": [],
+ "bond": 32,
+ "careerState": {
+  "rows": 2,
+  "byEmployerKind": {
+   "self-employed": 2
+  },
+  "sizeClass": 0
+ },
+ "adulthood": [],
+ "engineErrors": 0,
+ "shiftByClock": {
+  "drawer MEDIA/biz": 2,
+  "drawer ENGINE/biz": 26,
+  "drawer CIVIC/biz": 2
+ }
+}

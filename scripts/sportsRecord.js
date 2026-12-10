@@ -7,7 +7,7 @@
  *   opts.teams     RegExp on TeamsUsed — the clubs the seat covers (the A's; or the A's and the Oaks)
  *   opts.colleagues  true: the sports pieces other Tribune seats filed this Cycle ride on the record (who wrote what)
  * Every public row of those clubs for the previous, current and next Cycle, newest first: the line, Stats, Team record,
- * Streak, Week, Moment (EventTrigger) and Mood (PlayerMood) as the sheet holds them (the morning's copy,
+ * Streak, Week, Moment (EventTrigger) and Player mood (PlayerMood) as the sheet holds them (the morning's copy,
  * sportsFeedLive.js — the builder's private question rows never reach it; a copy over 20 h old sits the seat out). The seat's own pieces already filed
  * this Cycle open the record, so a second piece is another story. No row is made the story; no score, claim or method.
  */
@@ -33,7 +33,7 @@ function rowText(r) {
 function momentBits(r) {
   const out = [];
   if (r.EventTrigger) out.push('| Moment: ' + r.EventTrigger);
-  if (r.PlayerMood) out.push('| Mood: ' + r.PlayerMood);
+  if (r.PlayerMood) out.push('| Player mood: ' + r.PlayerMood);
   return out;
 }
 

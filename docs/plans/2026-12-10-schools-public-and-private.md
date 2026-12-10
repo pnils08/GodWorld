@@ -163,14 +163,21 @@ pointers:
 
 ## Open questions
 
+**Builder rulings (2026-12-10, verbatim) — Task 2 is redesigned against these before build:**
+- Q1 (who pays, how often): "If we use networth as the sole driver in a hood we can determine what tracked kids on the ledgers belong to what system , starting a median of what’s middle class line , under it public and schools are apart of your hood tax rate, over it private and you paying the hoods private school rate per child,  this will ultimately be apart of the “move” math. You wouldn’t necessarily move up if that mean rent and your kid goes from private to public . Also eventually we need to move to quarterly taxes and expenses, this way the economy becomes a quarterly tax and expenses per hood system , and tuition would be an expense , public school is a hood tax". Reading: the path is decided by household NetWorth against a hood middle-class line (median-based; the line is a dial); under it public, paid inside the hood's tax rate; over it private at the hood's private rate per child; the school cost enters the move decision; quarterly taxes and expenses per hood is a later, separate economy row (not this plan).
+- Q2 (what stops a child finishing K–8): **"Hard family times"** — a small chance when the household hits money trouble, a death, or a mid-year move; odds on World_Config.
+- Q4 (city spend): **"Raises funding"** — public school money feeds the hood's school Funding that quality follows.
+- Q3 and Q5 stay open (Q5's proposal: no campus; the existing ladder awards a master's 22–28; no private bill past 18).
+
 - Q1 — How often does a family pay and the city book: once a year on a set week (the tax-day shape), every Cycle, or once per level (K, 6, 9)? — blocks Task 2.
 - Q2 — What in this city stops a child finishing K–8? No cause exists in code (the only dropouts are the 15% coin at 18 and the blank-adult fill), and the stage was made pure age on purpose (G20) — a writer reverses that. Without a cause, 1 is never written. May 1 count against a child at 18, or only add nothing? — blocks Task 4.
 - Q3 — A child private for part of the way: today's path number (the cell snaps — a child private one year reads the full 10), or the years-weighted mix? — `privateSchoolYearlyCost` stays 0 until ruled.
 - Q4 — Does the city's public spend raise the hood's school Funding (and so quality), or is it only a line on the books? — Task 2 books the line only.
-- Q5 — Where does a master's happen? Proposal from canon only: no place; the existing ladder awards it 22–28, a line may name UC Berkeley as an out-of-city credential; the private bill stops at 18. Does he want a campus or a college-years bill? — none blocked.
+- Q5 — Where does a master's happen? Proposal from canon only: no place; the existing ladder awards it 22–28; the private bill stops at 18. Does he want a campus or a college-years bill? — none blocked.
 
 **Not opened:** `credentialBand_`, `citizenDerivation.js:232`, Discord / dashboard / worldEvents / storyHook readers, Heritage_Ledger, the slice's people source, the economy slice's treasury lines.
 
 ## Changelog
 
+- 2026-12-10 (research-build) — Builder ruled Q1 (NetWorth vs a hood middle-class line decides the path; public inside the hood tax, private at the hood rate per child; school cost in the move math; quarterly per-hood taxes later), Q2 (hard family times), Q4 (raises funding). Task 2 to be redesigned; the UC Berkeley mention struck (real-world).
 - 2026-12-10 (research-build) — Created from the grok map, re-opened at the line; birthday draw replayed on the snapshot; Employment_Roster finding corrected (ledger-derived file).

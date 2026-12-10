@@ -1,19 +1,33 @@
 ---
-title: School system — what is wired, and the public/private path
+title: grok review — school system, what is wired and the public/private path
 created: 2026-12-10
 updated: 2026-12-10
 type: research
-tags: [research, engine, education, civic, media, active]
+verdict: watch
+tags: [engine, education, civic, research]
 sources:
-  - builder 2026-12-10 (this session) — universal type, public free, private priced, quality 10 and 1 into the job
-  - builder 2026-10-07, quoted in docs/plans/2026-10-04-school-board.md §Builder's words — deep review before the board is seated
-  - docs/engine/ROLLOUT_PLAN.md civic.43
-  - docs/canon/INSTITUTIONS.md §Education
-  - output/beats dump on disk, Neighborhood_Demographics LastUpdated 119 (not a live sheet read)
+  - grok lane, read-only review (moved here from docs/for-claude-review/ 2026-12-10)
+  - research-build check at the line 2026-12-10 (Sonnet checker per claim; rb re-opened the corrections and the load-bearing lines)
 pointers:
-  - "[[../plans/2026-10-04-school-board]] — civic.43, T2 held for this review"
-  - "[[../engine/ROLLOUT_PLAN]] — civic.43"
+  - "[[index]] — registered"
 ---
+
+## Checked at the line (research-build, 2026-12-10)
+
+38 claims: 34 held, 4 corrected. No finding fixed or tracked except civic.43 (board held for this review). rb re-opened: credentialBand_ (utilities/citizenMemory.js:515), the jobReferencePay_ hire calls (runCareerEngine.js:1995, :2063), educationCareerEngine.js:40-43, lib/citizenDerivation.js:232.
+
+| # | grok claim | Verdict | Evidence |
+|---|---|---|---|
+| — | Hood school table drift, funding bands, Students stock, crisis hooks, birthday draw, later graduation, stage restamp, hire / promotion / layoff, savings, courtship, displacement, board, media surfaces, no tuition (claims 1-16, 18, 20-24, 26-32, 34-38) | held | checker table, cited lines within 1-2 of grok's |
+| 2 | Quality moves ≤ 0.1 a Cycle | held, understated — a fifth term `cfg.pull*(fundingLevel-q)` can exceed 0.1 | updateNeighborhoodDemographics.js fn :706 |
+| 5 | Funding values are seed bands | held except Rockridge 15000 (not in the seed list; source unverified) | backfillNeighborhoodEducation.js:53-57 |
+| 16 | Blank adult rolls 85/10/5 | held, narrower — ages 22+; 18-21 roll 80 diploma / 20 dropout | educationCareerEngine.js:241-308 |
+| 17 | A child stage scores 0 on all three ordinals | **corrected** — `credentialBand_` maps 'high school' to −1 | utilities/citizenMemory.js:515 |
+| 19 | 32 district staff "tracked on the roster dump" | held, stale source — Employment_Roster is a March copy; the ledger snapshot agrees (32 Active + 4 Retired on BIZ-00016) | output/simulation_ledger_snapshot.jsonl |
+| 25 | "Credential does not move the paycheck until something else happens" | **corrected, wider** — the credential prices pay at hire, unpriced fill, out-of-sector floor and intake | runCareerEngine.js:1995, :2063; generationalWealthEngine.js:682, :842; processAdvancementIntake.js:974, :1047, :1208 |
+| 33 | Doctorate's only writer is the blank-cell MED flag | **corrected** — intake mints draw EducationLevel by frequency and can draw doctorate | lib/citizenDerivation.js:232-270 |
+
+**New (checker):** `updateMinorSchoolQuality_` has no GAME-clock skip (a player-minor with a household gets a stamp; educationCareerEngine.js:678-724); Angela's slice lists Employment_Roster in `tabs` (buildSchoolsSlice.js:27, stale tab); the comment at educationCareerEngine.js:668-677 (backfill at quality ≥ 7) is stale after drift; district leaders on hs-diploma (engine.144: education is a cause, not a door).
 
 # School system — what is wired, and the public/private path
 

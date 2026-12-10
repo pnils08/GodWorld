@@ -1,3 +1,42 @@
+---
+title: grok review — world-view / city view
+created: 2026-12-10
+updated: 2026-12-10
+type: research
+verdict: watch
+tags: [world-view, research]
+sources:
+  - grok lane, read-only review (moved here from docs/for-claude-review/ 2026-12-10)
+  - research-build check at the line 2026-12-10 (Sonnet checker per claim; rb re-opened the corrections and the load-bearing lines)
+pointers:
+  - "[[index]] — registered"
+---
+
+## Checked at the line (research-build, 2026-12-10)
+
+Nothing under world-view/ or scripts/worldViewCheck.js changed since 12-08 on main. Tracked: world-view/README.md I3, I7, I9, I10, I13, M1, M2, N5, N6, T1; ROLLOUT infrastructure.19, engine.374. Not tracked anywhere: card rank, double body, Easter, search, hospital. rb re-opened: build.js:124-128, Hospital_Ledger dump.
+
+| # | grok claim | Verdict | Evidence |
+|---|---|---|---|
+| 1 | Card keeps the lowest rank; Wedding / Bond / Daily-Family are the rank-6 default; rank-9 classes lose | **held, worse** — 712 of 1,034 cards lead at rank 6 by log order (stable sort, no coded rule) | build.js:125-127; `kindOf` run on C119 |
+| 1d | Sports-Injured painted "the game" | held | build.js:23 |
+| 1e | Isabel Lopes' wedding is her sixth line | held; four Wedding lines in the week | C119 dump |
+| 1f | Harry Hayward has five Sports-Injured lines | **wrong** — 2; three are AJ Dybantsa's | C119 dump |
+| 2 | A mover is drawn on two streets; the check stays green | held — three people this week | worldViewCheck.js:299, :316-318 |
+| 2b | A link resolves to the last street written | held, narrower — notice links only; the hash takes the first match | template.html:1796 |
+| 3 | Easter on all 22 streets, no Scenes weight, nothing drawn | held — the Scenes gate is deliberate (build.js:401) | Neighborhood_Map; build.js:416-417 |
+| 4a | Hospital_Ledger unread, patients walk the street | held, misleading — Lived_Events `hospital` rows become a street notice | build.js:708-726 |
+| 4b | Yu Zen, Deacon Seymour, Maurice Franklin still admitted | **wrong** — discharged C109 / C107 / C111, recovered; StatusNow `active` is the pre-engine.364 value | Hospital_Ledger dump; buildCyclePacket.js:821-823 |
+| 4c-e | Only Harry is open; Oakland Hospital (City-wide) has no door; Judicial_Ledger empty, Care_Justice_Census 216 rows C119 | held | build.js:772-773 |
+| 5 | 697 of 1,160 timed lines name no place; 174 "off this street" | held, mislabelled — 91 of the 174 are programs, 79 on the person's own street; every program is marked `el` and has no spot | build.js:248; template.html:1270-1293 |
+| 5b-d | 0.14 / 0.3 set-off; "nobody crosses" comment stale; ties end across the road | held | life-people.js:317-319, :212; template.html:1228 |
+| 6 | Search on name / role / street, 60 hits; pace / words / sound behind ⋯ | held; a person link already exists in the URL hash | template.html:1535, 1795-1825, 206-217 |
+| — | 140 cap should name the dropped | **wrong** — already in notShown; max this week 130 | build.js:235 |
+| — | "Read the exported station list" | not available — ensureTransitMetrics.js exports nothing | build.js:374, :753 |
+| — | Aligned section (Dial_Moves 2,912 rows, Casino 78, seeds 53, ship Math.random) | held | checker counts |
+
+**New (checker):** loose lines repeat on both of a mover's streets (build.js:126); Hospital_Ledger StatusNow still `active` on three closed pre-364 rows (a data fact; readers must trust DischargeCycle — buildHealthSlice.js:103-109 does).
+
 # grok review — world-view / city view (2026-12-10)
 
 Read-only. The page is `world-view/` (`build.js` plus `template.html` and the life modules). Counts below are from the C119 beat dump and the ledger snapshot on disk. No sheet read, no cycle, no browser, no `worldViewCheck.js` run, no wiring card.

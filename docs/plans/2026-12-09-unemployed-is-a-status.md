@@ -117,6 +117,7 @@ agy findings folded on its reading, not yet re-read at the line by this lane. Ea
 | Re-review of the fold | agy | [[../../output/antigravity/2026-12-09-rereview-e390-plan]] | HOLD — six fold defects, each checked at the code 12-09 (`:127` before `:148`; `np` at `:1995`; `hospitalPriorStatusForDischarge_(ctx, popId)`; four `deriveLifeState_` callers) and fixed in place in steps 2, 3, 4, 6, 8, 9, 10; the catch-up retirees' line put to the builder (U14). No third round |
 | Built diff review | agy | [[../../output/antigravity/2026-12-10-review-e390-diff]] · brief `docs/for-claude-review/2026-12-10-es-brief-agy-e390-built-diff.md` | SHIP-WITH-FIXES — six findings, each read at the code 2026-12-10 and folded on `e390` (`7dfb54bd4`): woken citizens told they are out of work (the wake library and the worker hood list), the initiative packets (missed by the Task 1 table), the judicial receipt upgrade + capitalised restore, the U16 pension for an unpriced title, wealth dials up front, no silent guards in the promotion door; tests added. agy confirmed the catch-up count (68 = 11 + 57) on the snapshot. Re-review not sent: the bench is the next proof |
 | U8 lines | agy | [[../../output/antigravity/2026-12-10-review-e390-u8-lines]] · brief `docs/for-claude-review/2026-12-10-es-brief-agy-e390-u8-lines.md` | HOLD — checked at the line and the tab: two lines false for an 18-year-old with no seat, one false past the benefit, the kids line's ages, a repeat of live `down.drive`, the family pool one-sided by shape, four more live at-work rows `reach.js` missed (undocked, wealth), the rate wording. All folded; F1.2 (hospital / custody draw ordinary lines — every pool's, not new) logged G-EC59. Re-review sent |
+| U8 fold re-review | agy | [[../../output/antigravity/2026-12-10-rereview-e390-u8-lines]] | SHIP-WITH-FIXES — the fold verified; three checked and folded: the parent pair to ages 26–50 (a 19-year-old's one baby, a 54-year-old's empty house), the warmth-down line no longer a second "told someone it was fine" beside the coded line, a stale comment. No third round |
 
 ## Acceptance
 
@@ -131,7 +132,7 @@ agy findings folded on its reading, not yet re-read at the line by this lane. Ea
 
 ## Changelog
 
-- 2026-12-10 (engine-sheet, S830) — U8: drafts as a kit; U17–U19 ruled; `Benefit-Ended` composure −3 on `e390`; agy HOLD folded (18 lines, six live fixes, G-EC59); re-review sent.
+- 2026-12-10 (engine-sheet, S830) — U8: drafts as a kit; U17–U19 ruled; `Benefit-Ended` composure −3 on `e390`; agy HOLD folded (18 lines, six live fixes, G-EC59); re-review SHIP-WITH-FIXES folded. The words to the builder next.
 
 - 2026-12-10 (engine-sheet, S828) — stage 113 (engine.391) and 369 Task 3 (`d7b465f73`) merged into `e390` (`52d674219`), no engine conflicts; 128 suites, the three known failures. Re-bench owed on the stage 369 Task 3 ships as.
 

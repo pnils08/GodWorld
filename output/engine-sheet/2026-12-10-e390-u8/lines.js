@@ -1,4 +1,4 @@
-// engine.390 U8 — the looking-for-work lines (drafts, for the builder word for word) and the one live row they need fixed.
+// engine.390 U8 — the looking-for-work lines (drafts, for the builder word for word) and the six live at-work rows they need fixed.
 //
 // Shape (the down-lines pattern, scripts/downLinesEclPool.js): one PoolKey a dial, `unemployed.<dial>`, an up and a down
 // line in each (family: an up and a down for the married, an up and a down for parents, so each shape draws both ways —
@@ -27,7 +27,7 @@ const AUTH = 'auth:es-1210';
 const U = 'lifestate=unemployed';
 
 // [dial, up|down, text, source, extra conditions, extra tags]
-const MARRIED = 'married', PARENT = 'children>=1; age<=55';
+const MARRIED = 'married', PARENT = 'children>=1; age>=26; age<=50'   // kids at home: family.parenting's school-age and teen bands (agy re-review 1);
 const LINES = [
   ['composure', 'up',   'cooked a week of dinners from one big pot and called it a win', 'source:economy', '', ''],
   ['composure', 'down', 'got a polite no by email an hour after the interview and read it three times', 'source:reflection', '', ''],
@@ -36,7 +36,7 @@ const LINES = [
   ['sociability', 'up', 'asked around at the corner store and came home with the name of someone hiring', 'source:communityLife', '', ''],
   ['sociability', 'down', 'kept the visit with the neighbors short so no one would ask about work', 'source:communityLife', '', ''],
   ['warmth',    'up',   'spent a free afternoon helping an older neighbor fix a loose porch step', 'source:reflection', '', 'when:afternoon'],
-  ['warmth',    'down', 'told a friend everything was fine and changed the subject before they could ask more', 'source:reflection', '', ''],
+  ['warmth',    'down', 'half-listened to a friend\'s good news and felt worse for it afterward', 'source:reflection', '', ''],
   ['family',    'up',   'took a long walk with their partner, the first in months there was time for', 'source:familyLife', MARRIED, ''],
   ['family',    'down', 'snapped at their partner over something small and knew it was the search talking', 'source:familyLife', MARRIED, 'when:evening'],
   ['family',    'up',   'was home when the family came in and heard about everyone\'s day, for once', 'source:familyLife', PARENT, 'when:evening'],
@@ -127,7 +127,7 @@ function validate() {
     const up = el.filter(e => e.tags.some(t => /^dial:[a-z]+:up$/.test(t))).length;
     if (up * 2 !== el.length) fail.push(pk + ' uneven for ' + JSON.stringify(sc) + ': ' + up + ' up of ' + el.length);
     if (pk === 'unemployed.family') {
-      const expect = (sc.married ? 2 : 0) + (sc.children >= 1 && sc.age <= 55 ? 2 : 0);
+      const expect = (sc.married ? 2 : 0) + (sc.children >= 1 && sc.age >= 26 && sc.age <= 50 ? 2 : 0);
       if (el.length !== expect) fail.push('family rows for ' + JSON.stringify(sc) + ': ' + el.length + ', want ' + expect);
     }
   }

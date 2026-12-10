@@ -1,0 +1,168 @@
+---
+title: Who the Night Sees Plan
+created: 2026-12-09
+updated: 2026-12-09
+type: plan
+tags: [engine, fame, evening, draft]
+sources:
+  - docs/research/2026-12-09-grok-fame-system.md (grok review + builder rulings round 1, checked at the line)
+  - builder rulings round 2, 2026-12-09 (research-build S828, four picks, quoted below)
+  - phase07-evening-media/buildEveningFamous.js, culturalLedger.js, updateTrendTrajectory.js, updateMediaSpread.js; phase03-population/updateCityTier.js; phase05-citizens/updateCivicApprovalRatings.js; phase02-world-state/loadEventContentLedger.js
+pointers:
+  - "[[../engine/ROLLOUT_PLAN]] — engine.391"
+  - "[[../research/2026-12-09-grok-fame-system]] — the review this builds from"
+  - "[[2026-12-09-the-night-tells-the-week]] — engine.387, same night file (venue only; no overlap with who is drawn)"
+---
+
+# Who the Night Sees Plan
+
+**Builder's words (2026-12-09, round 1, on grok's fame review):**
+1. "Better known citizens should have more impact being seen, maybe a slight increase"
+2. "Yes but maybe more the leaders on the standings"
+3. "I think scandal can hit anyone but it should be weighted by dials not just random" · "We can keep the pillars out"
+4. "Yeah the world should impact how many are seen . Team hot streaks, holidays , booming hoods ,"
+
+**Builder's words (2026-12-09, round 2, picks on research-build's four questions):**
+- Which facts carry a scandal: **"A lapse in their own week" + "Bad press" + "Fine, court or casino loss"** (all three).
+- What a scandal does: **"Also a set dial hit"**: a life line + newsroom lead + −2 fame on a fame row + a fixed composure knock set on World_Config.
+- Airing pilots: **"Only through the draw"**: airing pilots enter the night draw weighted by standing (leaders most likely); +1 only when drawn. This replaces the research doc's reading (2) "an airing pilot is a sighting".
+- How often: **"About 1 a month"** citywide.
+
+**Standing rules carried (not reopened):** a sighting is +1, paper +5/+1/−2 on the six print types, ceiling 100, Famous at usage 25 with the 25 floor, the fade keys on `LastSeenCycle` (engine.312, builder 2026-10-23/25). Every rate is a World_Config dial (builder 2026-11-21). The office scandal roll (`updateCivicApprovalRatings.js`) stays as is. A scandal invents no charge, victim or crime; it rests on a fact already on the citizen's record this Cycle.
+
+**Goal:** the night draws by fame and the world, airing pilots can be seen, any citizen with a fact on the record can draw a dial-weighted scandal (pillars out), and the fame helpers write from the flushed score. All of it proven on the sandbox and live.
+
+**Rows:** engine.391 · **Owner:** research-build
+
+## Design
+
+### D1. One weighted draw (`buildEveningFamous.js:259-415`)
+- The eligible set is today's: base actors, musicians and `athletePool`, plus each condition's category adds (holiday, First Friday, Creation Day, rung legends, culture, engagement, chaos journalists, sentiment, weather, econ, season). Deduped by name as now. The copies stop mattering, which they already don't (grok §1).
+- **New:** airing pilots (`S.undockedPilots`, Phase 2) are added as `{ name, role: 'UNDOCKED pilot', homeNeighborhood, pop }`, with the name from `ctx.ledger` by POPID. Only active ledger citizens are added. `classifyRole('UNDOCKED pilot')` is `unknown`, so a pilot row minted by a sighting never joins the bucket pool on its own. A pilot is in the night again only by airing again or by reaching the fame bar.
+- **Weight per person:**
+  - `1 + famousFameTilt × FameScore/100`. The FameScore comes from the committed cultural row: by POPID through `culturalTargetIdxByPop_` when known, else by exact name, else 0.
+  - A pilot's weight is multiplied by `1 + famousPilotLeaderLean × (N − rank)/(N − 1)`, where rank is the pilot's place on the engine's own board (`S.undockedBoard.points`, then `totals`, then POPID — the order `loadUndockedFeed_` uses). The engine cannot read `output/spacemolt-show/standings.json`, so the board in `S` is the standings.
+- **Pick:** weighted, without replacement (a new `pickWeightedSet_` beside `pickRandomSet_` in `utilities/utilityFunctions.js`).
+- **Neutral setting:** `famousFameTilt = 0`, `famousPilotWeight = 0` (pilots not added) and `famousCountMode = ladder` call `pickRandomSet_` exactly as today, so the sandbox has a byte-equal baseline.
+
+### D2. The world sets the count (`:404-411`)
+- `famousCountMode = world`:
+  - Expected = `famousCountBase`, plus `famousCountHotStreak` for each club whose `S.sportsWeek[club].hotCold === 'hot'` (engine.206/331's 5-game bar).
+  - Plus `famousCountHoliday` when `holidayPriority` is `major` or `oakland`. Plus `famousCountFirstFriday`. Plus `famousCountChampionship` on the championship rung.
+  - Plus `famousCountBoomHood` × the number of booming hoods. A booming hood is the engine's own NEIGHBORHOOD_BOOM bar: trajectory `growth` and momentum ≥ 8 (`neighborhoodTrajectoryEngine.js`, `S.neighborhoodTrajectory`, Phase 5, set before Phase 7 at both entry points).
+  - Plus `famousCountChaos` when the week has world events. Plus `famousCountWeather` at weather impact ≥ 1.4.
+  - The count is the whole part of the expected value, plus 1 on `rng() <` the remainder, clamped to `[famousCountMin, famousCountMax]`.
+- `ladder` is today's code, unchanged.
+- Readers of `S.famousSightings` / `S.famousPeople` (`applyStorySeeds.js:1440`, `finalizeCycleState.js:436`, `buildMediaPacket.js:306,384,427`, `mediaFeedbackEngine.js:597`, `godWorldEngine2.js:2115`) all take a short list, checked 2026-12-09.
+
+### D3. Scandal (new `phase07-evening-media/citizenScandal.js`, phase `Phase7-Scandal`)
+- **Where it runs:** after `Phase7-Famous` and before `Phase7-FameFlush`, at both entry points (`godWorldEngine2.js:842-846` and `:2568-2572`). It runs there so its −2 reaches the accumulator before the flush, and it reads every Phase 5 fact.
+- **Eligible:** an active ledger citizen not on `scandalExemptPops` (World_Config, the five pillars POP-00001/00003/00018/00019/00021, verified against the snapshot 2026-12-09) with at least one fact this Cycle. Facts come from this Cycle's lines in the citizen's `LifeHistory` cell on `ctx.ledger`:
+  - **lapse:** a graded tag `*-Integrity-Down-*`. About 55 people a week (C118: 56, C119: 52).
+  - **setback:** `Setback` (a ticket from `chaosCarsEngine.js`, a casino loss at or over the setback bar from `casinoLedgerEngine.js:1119-1122`) or `Transgression-*` (a court case opened, `chaosCarsEngine.js:43`). 1–5 a week.
+  - **bad press:** the citizen's POPID on a new `S.hardLightPops`, which Phase 5 `processMediaUsage_` (`processAdvancementIntake.js:482`) fills from this Cycle's negative-light rows.
+- **Chance:** `scandalBaseChance × weight(fact) × integrityMult × outaboutMult`, where:
+  - `weight(fact)` is the heaviest of `scandalWeightLapse` / `scandalWeightSetback` / `scandalWeightBadPress`.
+  - Each dial multiplier is a straight line on the signed position (`getCitizenDialBands_(...).pos`, −2..+2), as in the office roll (`updateCivicApprovalRatings.js:996-1003`): `scandalIntegrityLow` at −2, `scandalIntegrityHigh` at +2, `scandalOutaboutLow`/`High` the same way.
+  - One roll per eligible citizen, ledger order, at most `scandalMaxPerCycle`. At `scandalBaseChance = 0` the step returns before any `rng()` draw, so the neutral fire's random stream stays the same as PROD's.
+  - A line counts as this Cycle's by its in-world stamp, read with the stamp-to-Cycle reader the pressure code already uses (`pressureAbsCycle_`, `citizenDialMap.js`). The build confirms that reader on Phase-5 graded, Setback and Transgression lines, using a fixture copied from C119 cells.
+- **A hit:**
+  - **Life line:** on the cell and on `LifeHistory_Log` (the `appendBondLifeLine_` pattern, `bondEngine.js:2177`), tag `Scandal-Composure-Down-<scandalComposureBand>`. That is the set dial hit: graded form, `BAND_DELTA` S1/M2/L4, `citizenDialMap.js:350-351`. The text comes from a short pool per fact kind (draft below), and the line names no build words.
+  - **Newsroom lead:** `S.storyHooks` gets `CITIZEN_SCANDAL` (severity `scandalHookSeverity`, POPID, hood, fact kind, the fact line's own text).
+  - **Fame:** when the citizen has a cultural row (`culturalTargetIdxByPop_`), a new `scandal` term of `scandalFameHit` (−2) goes on the accumulator. `culturalFameFinal_` sums it and the flush note names it. With no row, nothing is minted.
+  - **Record:** `S.citizenScandals = [{pop, fact, chance}]` and one log line.
+- **Line pool draft (needs the builder's OK on the words):**
+  - lapse: "found out the whole block had heard about it before they'd told anyone"
+  - setback: "heard their own name in a conversation at the counter and walked back out"
+  - bad press: "had three people bring up the Tribune piece before lunch"
+- **Calibration (C118/C119 lines + snapshot dials, 2026-12-09):** with the weights 1/3/3 and dial multipliers ×3/×0.3 (integrity) and ×0.75/×1.5 (outabout), the weighted sum is about 57–64 a week. `scandalBaseChance = 0.004` gives about 0.25 a week, which is about one a month. A low-integrity citizen with a setback runs about 3.6%. A high-integrity lapse runs about 0.1%.
+
+### D4. Helpers from the flushed score (`culturalLedger.js:619-629`, the three helper files, `recordMediaLedger.js`)
+- `helpExisting_` stops writing the sheet. It records the row instead.
+- After the flush, each sighted row gets trend, spread and tier computed once from the final score and written as cell intents. They come off the `SHEETS_MANIFEST.md` §9 carve-out table.
+- Trend reads the pre-Cycle score and MediaCount from the accumulator's `data`, not a re-read of the sheet.
+- Spread does not rise for a `SystemEngine` sighting (one source). A named source still adds 1.
+- The dead 120 / 200 fame bands come out of `updateCityTier.js:43-44` (ceiling 100).
+- `recordMediaLedger_` takes the score from the flushed accumulator (`ctx._culturalFame`) and finds the row the registrar found (POPID target first, then exact name).
+- grok §4 (the status map fails soft while the score fails closed) is held: New concepts N1.
+
+### World_Config keys (`ensureEngine391Config_`, `engine94SheetContract.js`)
+
+| Key | Default | Neutral | What it does at the default |
+|---|---|---|---|
+| famousFameTilt | 1 | 0 | fame 60 is drawn 1.6× as often as fame 0 |
+| famousPilotWeight | 1 | 0 | airing pilots join the draw at weight 1 |
+| famousPilotLeaderLean | 1 | — | the board leader 2×, last place 1× |
+| famousCountMode | world | ladder | |
+| famousCountBase | 1.5 | — | a quiet off-season week with 6 booming hoods: expected 2.1, so 2 most weeks, 3 one week in ten |
+| famousCountHotStreak | 1 | — | per club on a hot streak |
+| famousCountHoliday | 1 | — | major or Oakland holiday |
+| famousCountFirstFriday | 1 | — | |
+| famousCountChampionship | 2 | — | |
+| famousCountBoomHood | 0.1 | — | per booming hood (6 at C119) |
+| famousCountChaos | 0.5 | — | |
+| famousCountWeather | 0.5 | — | |
+| famousCountMin / Max | 1 / 5 | — | a week with no booming hoods and nothing on: 1 or 2 |
+| scandalBaseChance | 0.004 | 0 | about one scandal a month |
+| scandalWeightLapse / Setback / BadPress | 1 / 3 / 3 | — | |
+| scandalIntegrityLow / High | 3 / 0.3 | — | integrity 10 triples the chance; 90 cuts it to under a third |
+| scandalOutaboutLow / High | 0.75 / 1.5 | — | out more, talked about more |
+| scandalMaxPerCycle | 2 | — | |
+| scandalComposureBand | M | — | composure −2 |
+| scandalFameHit | −2 | — | |
+| scandalHookSeverity | 5 | — | |
+| scandalExemptPops | the five pillars | — | |
+
+## Tasks
+
+| # | Task | Owner | Status |
+|---|------|-------|--------|
+| 1 | **Builder sign-off on the defaults table and the three line drafts** (sim values; each is his) | rb | not started |
+| 2 | **Build D1–D4 in worktree `/root/GodWorld-e391` (branch `e391`).** Files: `buildEveningFamous.js`, `utilities/utilityFunctions.js`, new `citizenScandal.js`, `culturalLedger.js`, the three helpers, `recordMediaLedger.js`, `processAdvancementIntake.js` (`S.hardLightPops`), `godWorldEngine2.js` (two `Phase7-Scandal` calls), `engine94SheetContract.js` (keys; `e369-task3` also edits this file, so the merge is one hunk). Unit suites: weighted pick (neutral = `pickRandomSet_` sequence), count ladder vs world, scandal eligibility/pillars/cap/chance, accumulator `scandal` term, helpers once after flush | rb | not started |
+| 3 | **One agy review** of plan + diff (builder 2026-12-09: agy is the adversarial reviewer). Every claim, including clean ones, checked at the line and folded here; at most one re-review of the fold | rb / agy | not started |
+| 4 | **Sandbox proof** (shared SANDBOX 1004; engine-sheet's engine.369 Task 3 re-bench goes first; tell engine-sheet; one unproven change in flight). From one live sync, three fires at the same Cycle with a resync between: (a) PROD code; (b) the candidate at neutral settings, which must equal (a) on `S.famousSightings`, every FameScore and every life line, with helper cells differing only as D4 computes them; (c) the candidate at the defaults with the bench-only `scandalBaseChance = 1`, `scandalMaxPerCycle = 2`, which must give 2 scandals, no pillar, each with its line, `Dial_Moves` composure −2, the hook and −2 on any fame row, plus a count inside `[min,max]` and a pilot in the eligible log. 0 new Engine_Errors | rb | not started |
+| 5 | **PROD `clasp push`** with the smoke note, DEPLOY_HISTORY, `/stub-engine`, `SHEETS_MANIFEST.md` (helpers off §9), `ENGINE_COUPLING_MAP.md`, `README.md:20` fame line | rb | not started |
+| 6 | **Live reads.** First Cycle after the push: the count against D2's inputs, weights logged, helper cells equal to the flushed score; scandals tallied over four Cycles against about one | rb | not started |
+
+## Acceptance
+
+1. At neutral settings, the night is today's night: bench fire (b) equals (a). Proven by Task 4.
+2. At the defaults, a higher-fame entry is drawn more often. Proven by a unit test over 10,000 seeded draws: the observed ratio is within 5% of the weight ratio.
+3. The count follows D2's inputs and stays within min/max. Proven by unit tests plus the bench log of the inputs.
+4. An airing pilot can be drawn, leaders weighted higher. A pilot not airing is not added. Proven by unit tests and the bench eligible log.
+5. A scandal lands only on a citizen with a fact this Cycle, never a pillar, at most the cap. It writes a line, composure −2, the hook and −2 fame on a row, and mints no cultural row. Proven by bench fire (c) readback.
+6. Trend, spread and tier are written once, after the flush, from the final score. `SystemEngine` adds no spread. Proven by bench readback against hand computation.
+7. About one scandal a month live. Proven by the Task 6 four-Cycle tally (C<N>..C<N+3>).
+
+## Reviews reconciled
+
+| Review | Lane | Pointer | Result |
+|---|---|---|---|
+| grok fame system review | grok | [[../research/2026-12-09-grok-fame-system]] | read-only; adopted with rulings |
+
+### Agreed
+
+| # | Item | Held by | Sources |
+|---|---|---|---|
+| A1 | The draw is uniform after dedupe; copies change nothing | grok · rb (checked) | grok §1; `buildEveningFamous.js:392-415` |
+| A2 | Keep +1 sighting, paper rates, ceiling, fade | grok · builder 2026-10-23 | grok §What to build |
+| A3 | Scandal rests on a fact already recorded; no invented charge | grok · builder round 2 | grok §Scandal |
+| A4 | Helpers read a provisional score and write direct; dead 120/200 bands; SystemEngine inflates spread; media ledger copies last Cycle's score by first name | grok · rb (checked) | grok §3 |
+
+### Needs proof
+
+| # | Claim | Proof |
+|---|---|---|
+| P1 | The Phase-7 scandal line folds into composure the same Cycle as Phase-5 lines (Phase 9 compressor reads the cell) | bench fire (c) `Dial_Moves` row |
+
+### New concepts
+
+| # | Item | Status | Source |
+|---|---|---|---|
+| N1 | Status map / sighting buckets fail soft while the score fails closed | held: no reported failure; a throw there would also stop recognition lines | grok §4 |
+| N2 | Sighting location weights (home 0.5, stadium 0.6/0.4) as World_Config | held: not ruled | grok §What to build |
+| N3 | A TV/movie title credits a citizen only when a row names them | held: no row names a cast today | grok §Television |
+
+## Changelog
+
+- 2026-12-09 (research-build) — Plan written at pickup from the grok review and two rounds of builder rulings; D1–D4, keys, calibration on C118/C119.

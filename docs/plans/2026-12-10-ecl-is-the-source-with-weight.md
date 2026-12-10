@@ -1,9 +1,9 @@
 ---
 title: ECL Is the Source With Weight Plan
 created: 2026-12-10
-updated: 2026-12-10
+updated: 2026-12-11
 type: plan
-tags: [engine, draft]
+tags: [engine, active]
 sources:
   - phase02-world-state/loadEventContentLedger.js (loader, DSL, fail-closed rules)
   - phase05-citizens/generateCitizensEvents.js (pool injection, balancing, gates, draw)
@@ -133,6 +133,15 @@ Four calls are his (asked with this plan, plain words):
 3. **Any ordinary lines in care or custody** (was Q7) — across the whole week, every engine that writes a citizen's line (the generator's pool, the household moment, and the writers P3 lists), not the generator alone: (A) only their own pool — nothing if none fits; (B) their pool plus home, family, faith and inner-life lines; (C) the ordinary week minus going out and work. **Recommend (A)** — the admission or arrest is on their record that week. Cost told plainly: (A) touches about 20 writers through one shared check; (B) and (C) touch the same writers, each keeping some lines. Under every option: money and ties still move (a bet settles, rent pressure, a bond's shift) and their fact lines still write — only the week's moments stop; an UNDOCKED pilot in care does not fly that week (recommended) — or flies; a child in care keeps the youth week this cut (the generator never draws for a minor). Consequence: an out-of-work citizen in hospital stops drawing looking-for-work lines while there.
 4. **Others' lines naming them** (was Q8): can a friend's or family member's line name someone in care or custody as company? Under Q3 (A) the copy onto their own record stops either way; this asks only whether the friend's line may name them. (A) no while in care, visiting lines drafted later for the care pools; (B) yes, as now. **Recommend (A).**
 
+**Ruled 2026-12-11 (builder, AskUserQuestion, all four as recommended):**
+
+| # | Asked | His answer | Read as |
+|---|---|---|---|
+| W1 | Q1 sports week: how often, for whom | "Rising, fans more (Recommended)" | pool weights `sports.week.game` 1, `.playoffs` 2, `.championship` 3; each row a soft `fandom>=50` term (none at 40, whole at 60); coworker / workplace rows by R1 / R9 |
+| W2 | Q2 who counts as in care | "Three groups (Recommended)" | `care` = `hospital` (hospitalized, critical), `mending` (injured, serious-condition, recovering), `custody` (detained); GAME-clock players by the same rule |
+| W3 | Q3 ordinary moments in care | "Only their own lines (Recommended)" | (A) across every writer in (c) through `careGroupOf_`; money and ties still move with their fact lines; an UNDOCKED pilot in care does not fly; minors keep the youth week this cut |
+| W4 | Q4 others' lines naming them | "No, not while in care (Recommended)" | out of `withIdx_.live` while the switch is on; visiting lines drafted later for the care pools |
+
 Settled without asking (engineering result or already ruled), told to him as facts:
 - Pool weights at ship: none (was Q1) — nothing set draws as today (Acceptance 1); the first weights are the sports-week and care pools after his calls.
 - The eight looking-for-work pools stay (was Q2) — ruled U17 (engine.390).
@@ -146,7 +155,7 @@ Settled without asking (engineering result or already ruled), told to him as fac
 | # | Task | Owner | Status |
 |---|------|-------|--------|
 | 1 | Reads for this plan (this file, §Where it stands) | es | done (this file) |
-| 2 | Builder rulings 1–4, asked with this plan (after agy) | es | not started |
+| 2 | Builder rulings 1–4 | builder | done 2026-12-11 — W1–W4 (§Builder questions) |
 | 3 | Build on `e393` (worktree, cut after engine.390 merges): loader `Kind=pool`, `clubphase`, `care`; generator pool weights, care narrowing, `withIdx_` exclusion behind `careLinePoolsOn`; `careGroupOf_` + `S.careRule` (read once a Cycle in Phase 2) and the writers Builder question 3 rules; `ensureEngine393Config_`; the 8 generator harnesses given `careLinePoolsOn` and `canonicalSportsPhase_` (agy F2.1/F2.2: `contentLedgerCompose`, `griefPeriod`, `codedPoolDownSide`, `unlivedEcho`, `citizensEventsFame.t3`, `engine299Graded`, `gameNightFans`, `testNeighborhoodLoop`, `coverageReport`); `scripts/draftContentRows.js:368` `loaderAccepts` and `repairContentLedgerCivicTags.js` accept `Kind=pool`; `deadBranchScan.js:289` exempts `care.*` (agy F1.2); coded sports lists and branches removed; truth docs in the same commit (loader header, `docs/SPREADSHEET.md:48`, `docs/engine/ENGINE_COUPLING_MAP.md`, stub map) | es | not started |
 | 4 | Offline proof: **build** a Node A/B harness (none exists — agy F1.3: every generator suite loads one file on 3–40 synthetic rows) and a fixture (ledger snapshot + `ecl-live.json`), loading the full Apps Script surface the generator reads; it runs `generateCitizensEvents_` from main and from `e393` on one fixture (live ledger snapshot + live ECL dump, one seed) — LifeHistory output and RNG call count identical with nothing set; unit tests for the balance math, weight 0 / blank rejected, family rows, malformed / duplicate pool rows, `clubphase`, `care`, the narrowing and its empty case; suites on the e393 tip | es | not started |
 | 5 | Line drafts for word-for-word approval (engine.390 U8 pattern): sports-week (13 base) and care pools (≥10 each), kit `output/engine-sheet/<date>-e393/lines.js` validating through the e393 loader; agy line review | es | not started |
@@ -211,6 +220,7 @@ Settled without asking (engineering result or already ruled), told to him as fac
 
 ## Changelog
 
+- 2026-12-11 (engine-sheet, S830, overnight) — W1–W4 ruled, all as recommended. Next: Task 3 build on `e393`, cut after engine.390 merges to main.
 - 2026-12-11 (engine-sheet, S830, overnight) — agy re-review HOLD fixed in place (weight > 0, S.careRule, minors, Q1/Q3/Q4 wording); the four calls to the builder next.
 - 2026-12-11 (engine-sheet, S830, overnight) — agy HOLD folded (see Reviews reconciled); Q3 now carries the ~20-writer cost; Q1 the fan lean.
 - 2026-12-11 (engine-sheet, S830) — Read in full by es; three claims checked at the line (sports lists, weight 0, ensure site). Questions cut to his four (weights at ship, the eight pools, (b) go, words and count settled); (b)'s game-week pool needs no code; Q3 covers every writer. agy review next.

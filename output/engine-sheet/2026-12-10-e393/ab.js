@@ -47,7 +47,11 @@ function arm(W, careOn, plant) {
   const sports = read('phase02-world-state/applySportsSeason.js');
   const canon = sports.match(/var SPORTS_PHASE_ALIASES_ = \{[\s\S]*?\n\};\n/)[0] + sports.match(/var SPORTS_PHASE_DEPTH_ = \{[\s\S]*?\n\};\n/)[0] + sports.match(/function canonicalSportsPhase_[\s\S]*?\n}\n/)[0];
   const src = read('utilities/sportsWeekRecord.js') + simYear + canon + read('utilities/workLines.js') + read('utilities/unemployment.js') +
-    read('utilities/careRule.js').replace(/if \(typeof module[\s\S]*$/, '') + read('phase05-citizens/generateCitizensEvents.js');
+    read('utilities/careRule.js').replace(/if \(typeof module[\s\S]*$/, '') +
+    // agy diff F4: the life-state gate (deriveLifeState_ / isEventEligible_ / eventClassFromTags_) and the media reader
+    // (getMediaInfluencedEvent_, the file this build edits) ride in both arms, as Apps Script's one scope has them
+    read('phase05-citizens/citizenContextBuilder.js') + read('phase07-evening-media/mediaFeedbackEngine.js') +
+    read('phase05-citizens/generateCitizensEvents.js');
   const gen = new Function(src + '\nreturn generateCitizensEvents_;')();
   const loader = new Function(read('phase02-world-state/loadEventContentLedger.js') + '\nreturn loadEventContentLedger_;')();
 
@@ -71,7 +75,8 @@ function arm(W, careOn, plant) {
   global.queueAppendIntent_ = (c, sheet, vals) => { logs.push([sheet, JSON.stringify(vals)]); };
   global.queueBatchAppendIntent_ = (c, sheet, vals) => { logs.push([sheet, JSON.stringify(vals)]); };
   gen(ctx);
-  return { rows, calls, logs, intents: JSON.stringify(ctx.writeIntents), S: ctx.summary };
+  return { rows, calls, logs, intents: JSON.stringify(ctx.writeIntents), S: ctx.summary,
+    lifeGate: /function deriveLifeState_/.test(src) && /function isEventEligible_/.test(src), media: /function getMediaInfluencedEvent_/.test(src) };
 }
 
 const PLANT = (rows) => {   // three adults into care, one each group (bench-only plants, never a sheet)
@@ -97,6 +102,7 @@ if (!CARE) {
   console.log('LifeHistory cells differing ' + lifeDiff + ' | other cells differing ' + cellDiff + (first ? ' (first: ' + first + ')' : ''));
   console.log('log appends base ' + a.logs.length + ' cand ' + b.logs.length + ' identical ' + (JSON.stringify(a.logs) === JSON.stringify(b.logs)));
   console.log('write intents identical ' + (a.intents === b.intents));
+  console.log('life-state gate loaded: base ' + a.lifeGate + ' cand ' + b.lifeGate + ' | media reader loaded: base ' + a.media + ' cand ' + b.media);
   const same = a.calls === b.calls && lifeDiff === 0 && cellDiff === 0 && JSON.stringify(a.logs) === JSON.stringify(b.logs) && a.intents === b.intents;
   console.log(same ? 'IDENTICAL' : 'DIFFERENT');
   process.exit(same ? 0 : 1);

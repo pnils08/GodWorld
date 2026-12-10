@@ -104,6 +104,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 
 | # | Item | State | Terminal | Pointer |
 |---|------|-------|----------|---------|
+| engine.400 | Crime record true-up (builder 12-10): own crime counts, incidents by kind, fines by severity, short weeks marked; dead crime helpers out. Plan at pickup | ready | research-build | [[../research/2026-12-09-grok-crime-system]] |
 | engine.398 | Crime has victims (builder 12-10): a tracked citizen can be a crime victim, more often as the hood's crime rises. Plan at pickup | ready | research-build | [[../plans/2026-12-10-crime-readers-know-the-data-set]] |
 | engine.399 | Save the reported crime count (builder 12-10): the count and rate computed each Cycle reach the sheet for the chief and the desk. Plan at pickup | ready | research-build | [[../plans/2026-12-10-crime-readers-know-the-data-set]] |
 | engine.350 | Faith like school (builder 12-10): a generic congregation per hood with a member count; opens and closes like a business. Task 16 plan at pickup | ready | research-build | [[../plans/2026-11-16-every-saved-word-reaches-the-dials]] |

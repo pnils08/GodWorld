@@ -18,6 +18,15 @@ Asked who should see the reported count and the tracked / other arrest split: "t
 
 Reading: the readers (desks, chief, DA) must be told what the numbers are — Civis Systems tracks a share of the city; most arrests are residents it does not follow; that is the city, not a gap — and that rising crime raises the risk to tracked citizens. Fix the words and the split the readers get, not the engine's rarity.
 
+
+Later the same day, on the open questions:
+- A tracked citizen's own crime (a moral test turned crime): **"Count it"** — it adds to the hood's incidents and can become a charge and a court case (today it moves only the map's CrimeIndex and files a hook).
+- Arrest base: **"All crime"** — no change; arrests stay drawn from all incidents (the 09-29 rarity stands).
+- Incident kinds: **"Split by kind"** — property, violent, disorder.
+- Fines and the census: **"Fines by severity"** and **"Mark short weeks"** — a cleared unnamed charge is priced by its kind's severity, not all minor; a week the model came up short shows on the census row.
+- Also ruled earlier today: a victim path (engine.398), save the reported count (engine.399); how Civis's measurement reaches readers is a design session (pipeline.133).
+These four ride one engine row, engine.400, with the dead-helper and stale-header cleanup.
+
 ## Checked at the line (research-build, 2026-12-10)
 
 Line numbers drifted since grok read the code (beatSliceKit 957/961 → 1002/1008; chaosCarsEngine 897-939 → ~954-1013; careJusticeAccounting 407 → 404; godWorldEngine2 748/2476 → 750/2481); substance unaffected. No finding fixed or tracked (ROLLOUT_PLAN / ARCHIVE, git log since 12-09). rb re-opened: beatSliceKit.js:1008, workerWake.js:69-70, updateCrimeMetrics.js:698, Care_Justice_Census C110–C119.

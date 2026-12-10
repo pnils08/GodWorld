@@ -111,8 +111,8 @@ check('5.5 a blank marker is not Cycle 0: nothing ends', e5[H('Income')] === 240
 const lineCount = (e1[H('LifeHistory')].match(/Benefit-Ended/g) || []).length;
 U.endUnemploymentBenefits_(wctx([e1], 122), 122, []);
 check('5.6 once: the next Cycle writes no second line (Income is already 0)', lineCount === 1 && (e1[H('LifeHistory')].match(/Benefit-Ended/g) || []).length === 1);
-check('5.7 the line moves no dial ({} in the dial map, held until U8)', JSON.stringify(sb.CITIZEN_DIAL_MAP ? sb.CITIZEN_DIAL_MAP['Benefit-Ended'] : (sb.DIAL_MAP || {})['Benefit-Ended']) === '{}' ||
-  /'Benefit-Ended':\s*\{\}/.test(R('utilities/citizenDialMap.js')));
+check('5.7 the line moves composure -3 (builder 2026-12-10, U18)', /'Benefit-Ended':\s*\{\s*composure:\s*-3\s*\}/.test(R('utilities/citizenDialMap.js')) &&
+  /'Unemployed':\s*\{\}/.test(R('utilities/citizenDialMap.js')));
 
 console.log('\n6. life state and the exit check');
 const ls = (o) => U.deriveLifeState_(Object.assign({ simYear: 2042, birthYear: 1990, occupation: 'Barista', roleType: 'Barista' }, o));

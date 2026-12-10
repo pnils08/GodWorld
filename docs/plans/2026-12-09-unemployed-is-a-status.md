@@ -127,6 +127,8 @@ agy findings folded on its reading, not yet re-read at the line by this lane. Ea
 
 ## Changelog
 
+- 2026-12-10 (engine-sheet, S828) — stage 113 (engine.391) and 369 Task 3 (`d7b465f73`) merged into `e390` (`52d674219`), no engine conflicts; 128 suites, the three known failures. Re-bench owed on the stage 369 Task 3 ships as.
+
 - 2026-12-10 (engine-sheet, S828) — bench PASS @328 C120–C123 (Task 4 row). PROD needs a merge with stage 113 and a re-bench.
 
 - 2026-12-09 (engine-sheet, S828) — Task 2: rulings U1–U10. The "12 laid off" was "Playoff" matching "layoff" (0 `Career-Layoff` rows for the 73 in log or archive); the 73 = 53 migration wave + 16 arrivals (→ Unemployed at the switch, U9) + 4 ex-players (untouched, U10). Task 3 designed (§Task 3 in detail); agy plan review next.

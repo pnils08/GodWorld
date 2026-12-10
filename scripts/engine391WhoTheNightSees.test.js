@@ -18,7 +18,9 @@ const vm = require('vm');
 const cp = require('child_process');
 const ROOT = path.join(__dirname, '..');
 const read = rel => fs.readFileSync(path.join(ROOT, rel), 'utf8');
-const readMain = rel => cp.execSync('git show main:' + rel, { cwd: ROOT, maxBuffer: 1 << 26 }).toString();
+// the baseline is main as it stood before engine.391 merged (ca539ce6c^1 = PROD stage 112's tree); 'main' itself now carries 391
+const BASE_REF = 'ca539ce6c^1';
+const readMain = rel => cp.execSync('git show ' + BASE_REF + ':' + rel, { cwd: ROOT, maxBuffer: 1 << 26 }).toString();
 
 let passed = 0, failed = 0;
 function check(name, cond, detail) {

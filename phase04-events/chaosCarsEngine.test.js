@@ -660,6 +660,28 @@ console.log('engine.290: the chaos train');
   assert('290-21 runChaosCarsEngine_ publishes S.chaosTransit {cycle, hits[]}', full.summary.chaosTransit && Array.isArray(full.summary.chaosTransit.hits) && full.summary.chaosTransit.cycle === 99);
 }
 
+// engine.391 (agy F3): a ticket on a citizen is a fact a scandal can carry; a mail-truck victim's Setback is not.
+// noteScandalFact_ is the real one (citizenScandal.js), as an Apps Script global.
+{
+  global.noteScandalFact_ = new Function(require('fs').readFileSync(require('path').join(__dirname, '..', 'phase07-evening-media', 'citizenScandal.js'), 'utf8') + '\nreturn noteScandalFact_;')();
+  const oldLoader = global.loadChaosCarsConfig_;
+  const one = (outcome, tag) => {
+    global.loadChaosCarsConfig_ = () => [{ name: 'synthetic_e391', displayName: 'Synthetic', scopes: ['citizen'], baseFrequencyWeight: 1,
+      episodic: false, textureOutcomes: [{ outcome, weight: 1, severity: 'low', lifeHistoryTag: tag }], metricImpacts: [] }];
+    reset();
+    const c = makeCtx(7);
+    let n = 0; c.rng = () => { n++; return n === 1 ? 0 : 0.5; };
+    eng.runChaosCarsEngine_(c);
+    return c.summary.scandalFacts || {};
+  };
+  const ticket = one('ticket', 'Setback'), lost = one('lost_package', 'Setback');
+  global.loadChaosCarsConfig_ = oldLoader;
+  const tk = Object.keys(ticket);
+  assert('engine.391: a ticket records a setback fact on the ticketed citizen', tk.length > 0 && tk.every(p => ticket[p].every(f => f.kind === 'setback')), JSON.stringify(ticket));
+  assert('engine.391 (agy F3): a lost package (a Setback, the citizen the victim) records no fact', Object.keys(lost).length === 0, JSON.stringify(lost));
+  delete global.noteScandalFact_;
+}
+
 console.log('\n' + '─'.repeat(60));
 if (failed === 0) { console.log(`✓ all ${passed} assertions passed`); process.exit(0); }
 else { console.error(`✗ ${failed}/${passed + failed} failed`); process.exit(1); }

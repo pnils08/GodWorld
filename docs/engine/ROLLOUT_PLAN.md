@@ -105,7 +105,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 |---|------|-------|----------|---------|
 | engine.350 | Faith like school (builder 12-10): a generic congregation per hood with a member count; opens and closes like a business. Task 16 plan at pickup | ready | research-build | [[../plans/2026-11-16-every-saved-word-reaches-the-dials]] |
 | pipeline.132 | Crime readers know the data set (builder 12-10): most arrests are residents Civis does not follow, not a tracking error. Plan at pickup | ready | research-build | [[../research/2026-12-09-grok-crime-system]] |
-| engine.396 | Schools, public and private (builder 12-10): each child its own school score; costs scaled by hood. Plan at pickup; prices on World_Config | ready | research-build | [[../research/2026-12-10-grok-school-system]] |
+| engine.396 | Schools, public and private (builder 12-10): each child its own school score; costs scaled by hood. Plan written; prices on World_Config; Q1–Q5 to the builder | ready | research-build | [[../plans/2026-12-10-schools-public-and-private]] |
 | engine.397 | Relationship bonds (builder 12-10): engine-sheet reads agy's review against the code and builds | ready | engine-sheet | `docs/for-claude-review/2026-12-10-agy-relationship-bonds-system-review.md` |
 
 | infrastructure.19 | Oakland week flight: C119 page published. Next: big life events lead a citizen's card (builder 12-10), then work list I7 | ready | engine-sheet | [[../research/2026-12-10-grok-world-view]] · [[../../world-view/README]] · `output/production_log_run_cycle_c119_gaps.md` §C119 reads |

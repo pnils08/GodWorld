@@ -32,7 +32,7 @@ pointers:
 | 25 | "Credential does not move the paycheck until something else happens" | **corrected, wider** — the credential prices pay at hire, unpriced fill, out-of-sector floor and intake | runCareerEngine.js:1995, :2063; generationalWealthEngine.js:682, :842; processAdvancementIntake.js:974, :1047, :1208 |
 | 33 | Doctorate's only writer is the blank-cell MED flag | **corrected** — intake mints draw EducationLevel by frequency and can draw doctorate | lib/citizenDerivation.js:232-270 |
 
-**New (checker):** `updateMinorSchoolQuality_` has no GAME-clock skip (a player-minor with a household gets a stamp; educationCareerEngine.js:678-724); Angela's slice lists Employment_Roster in `tabs` (buildSchoolsSlice.js:27, stale tab); the comment at educationCareerEngine.js:668-677 (backfill at quality ≥ 7) is stale after drift; district leaders on hs-diploma (engine.144: education is a cause, not a door).
+**New (checker):** `updateMinorSchoolQuality_` has no GAME-clock skip (a player-minor with a household gets a stamp; educationCareerEngine.js:678-724); Angela's slice lists Employment_Roster in `tabs` (buildSchoolsSlice.js:27) — **not stale**: that dump is built from Simulation_Ledger.EmployerBizId (dumpBeatTabs.js:109-110; corrected by the engine.396 plan 2026-12-10); the comment at educationCareerEngine.js:668-677 (backfill at quality ≥ 7) is stale after drift; district leaders on hs-diploma (engine.144: education is a cause, not a door).
 
 # School system — what is wired, and the public/private path
 

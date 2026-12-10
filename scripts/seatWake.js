@@ -21,8 +21,9 @@ const W = require('./workerWake');
 const { getNeighborhoodsForDistricts } = require('../lib/districtMap');
 const { isJobDaypart } = require('../lib/jobStatementRows');
 
-// The seats that wake on this template. Empty in cut 1 — COUNCIL-D5 goes in only on the builder's word.
-const SEAT_LIVE = new Set();
+// The seats that wake on this template. COUNCIL-D5 on the builder's word 2026-12-10 ("New setup", with city hall's crons
+// back on: "All five, now"); the other eight stay on their persona files.
+const SEAT_LIVE = new Set(['COUNCIL-D5']);
 const isSeatLive = (officeId) => SEAT_LIVE.has(String(officeId || ''));
 const SEAT_RE = /^COUNCIL-D([1-9])$/;
 // cut 2 — the door-knock's own switch (builder 2026-12-01: "yes you can build the canvass as a door knock"). Empty: no seat

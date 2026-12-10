@@ -26,7 +26,7 @@ pointers:
 - Which facts carry a scandal: **"A lapse in their own week" + "Bad press" + "Fine, court or casino loss"** (all three).
 - What a scandal does: **"Also a set dial hit"**: a life line + newsroom lead + −2 fame on a fame row + a fixed composure knock set on World_Config.
 - Airing pilots: **"Only through the draw"**: airing pilots enter the night draw weighted by standing (leaders most likely); +1 only when drawn. This replaces the research doc's reading (2) "an airing pilot is a sighting".
-- How often: **"About 1 a month"** citywide.
+- How often: **"About 1 a month"** citywide, then revised the same day: **"Let make it 2-3 a month"**.
 
 **Standing rules carried (not reopened):** a sighting is +1, paper +5/+1/−2 on the six print types, ceiling 100, Famous at usage 25 with the 25 floor, the fade keys on `LastSeenCycle` (engine.312, builder 2026-10-23/25). Every rate is a World_Config dial (builder 2026-11-21). The office scandal roll (`updateCivicApprovalRatings.js`) stays as is. A scandal invents no charge, victim or crime; it rests on a fact already on the citizen's record this Cycle.
 
@@ -75,7 +75,7 @@ pointers:
   - lapse: "found out the whole block had heard about it before they'd told anyone"
   - setback: "heard their own name in a conversation at the counter and walked back out"
   - bad press: "had three people bring up the Tribune piece before lunch"
-- **Calibration (C118/C119 lines + snapshot dials, 2026-12-09):** with the weights 1/3/3 and dial multipliers ×3/×0.3 (integrity) and ×0.75/×1.5 (outabout), the weighted sum is about 57–64 a week. `scandalBaseChance = 0.004` gives about 0.25 a week, which is about one a month. A low-integrity citizen with a setback runs about 3.6%. A high-integrity lapse runs about 0.1%.
+- **Calibration (C118/C119 lines + snapshot dials, 2026-12-09):** with the weights 1/3/3 and dial multipliers ×3/×0.3 (integrity) and ×0.75/×1.5 (outabout), the weighted sum is about 57–64 a week. `scandalBaseChance = 0.01` gives about 0.6 a week, which is 2–3 a month (builder: "2-3 a month"). A low-integrity citizen with a setback runs about 9%. A high-integrity lapse runs about 0.3%.
 
 ### D4. Helpers from the flushed score (`culturalLedger.js:619-629`, the three helper files, `recordMediaLedger.js`)
 - `helpExisting_` stops writing the sheet. It records the row instead.
@@ -103,7 +103,7 @@ pointers:
 | famousCountChaos | 0.5 | — | |
 | famousCountWeather | 0.5 | — | |
 | famousCountMin / Max | 1 / 5 | — | a week with no booming hoods and nothing on: 1 or 2 |
-| scandalBaseChance | 0.004 | 0 | about one scandal a month |
+| scandalBaseChance | 0.01 | 0 | 2–3 scandals a month |
 | scandalWeightLapse / Setback / BadPress | 1 / 3 / 3 | — | |
 | scandalIntegrityLow / High | 3 / 0.3 | — | integrity 10 triples the chance; 90 cuts it to under a third |
 | scandalOutaboutLow / High | 0.75 / 1.5 | — | out more, talked about more |
@@ -122,7 +122,7 @@ pointers:
 | 3 | **One agy review** of plan + diff (builder 2026-12-09: agy is the adversarial reviewer). Every claim, including clean ones, checked at the line and folded here; at most one re-review of the fold | rb / agy | not started |
 | 4 | **Sandbox proof** (shared SANDBOX 1004; engine-sheet's engine.369 Task 3 re-bench goes first; tell engine-sheet; one unproven change in flight). From one live sync, three fires at the same Cycle with a resync between: (a) PROD code; (b) the candidate at neutral settings, which must equal (a) on `S.famousSightings`, every FameScore and every life line, with helper cells differing only as D4 computes them; (c) the candidate at the defaults with the bench-only `scandalBaseChance = 1`, `scandalMaxPerCycle = 2`, which must give 2 scandals, no pillar, each with its line, `Dial_Moves` composure −2, the hook and −2 on any fame row, plus a count inside `[min,max]` and a pilot in the eligible log. 0 new Engine_Errors | rb | not started |
 | 5 | **PROD `clasp push`** with the smoke note, DEPLOY_HISTORY, `/stub-engine`, `SHEETS_MANIFEST.md` (helpers off §9), `ENGINE_COUPLING_MAP.md`, `README.md:20` fame line | rb | not started |
-| 6 | **Live reads.** First Cycle after the push: the count against D2's inputs, weights logged, helper cells equal to the flushed score; scandals tallied over four Cycles against about one | rb | not started |
+| 6 | **Live reads.** First Cycle after the push: the count against D2's inputs, weights logged, helper cells equal to the flushed score; scandals tallied over four Cycles against 2–3 | rb | not started |
 
 ## Acceptance
 
@@ -132,7 +132,7 @@ pointers:
 4. An airing pilot can be drawn, leaders weighted higher. A pilot not airing is not added. Proven by unit tests and the bench eligible log.
 5. A scandal lands only on a citizen with a fact this Cycle, never a pillar, at most the cap. It writes a line, composure −2, the hook and −2 fame on a row, and mints no cultural row. Proven by bench fire (c) readback.
 6. Trend, spread and tier are written once, after the flush, from the final score. `SystemEngine` adds no spread. Proven by bench readback against hand computation.
-7. About one scandal a month live. Proven by the Task 6 four-Cycle tally (C<N>..C<N+3>).
+7. 2–3 scandals a month live. Proven by the Task 6 four-Cycle tally (C<N>..C<N+3>).
 
 ## Reviews reconciled
 
@@ -166,3 +166,4 @@ pointers:
 ## Changelog
 
 - 2026-12-09 (research-build) — Plan written at pickup from the grok review and two rounds of builder rulings; D1–D4, keys, calibration on C118/C119.
+- 2026-12-09 (research-build) — Builder revised the scandal rate to "2-3 a month": scandalBaseChance 0.004 → 0.01 (≈0.6 a week on C118/C119).

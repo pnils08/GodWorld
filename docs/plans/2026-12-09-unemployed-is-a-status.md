@@ -21,7 +21,7 @@ pointers:
 
 **Rows:** engine.390 · **Owner:** engine-sheet
 
-**Status: Task 2 rulings U1–U14 given 2026-12-09 (S828); Task 3 designed, agy review + re-review folded (no third round); build next, after Open question 1 (the two columns) — nothing built, nothing written to the ledger.**
+**Status: Task 2 rulings U1–U14 given 2026-12-09 (S828); Task 3 designed, agy review + re-review folded (no third round); the two columns added empty on live and bench 2026-12-09; build next — nothing built, nothing written to the ledger.**
 
 ## Where it stands (2026-12-09, live C119 snapshot)
 
@@ -102,7 +102,7 @@ Every number a World_Config dial seeded by `ensureEngine390Config_` (the engine.
 
 ## Open questions
 
-1. **Two new empty columns on the live ledger and Citizen_Archive** (`UnemployedSinceCycle`, `LastPay`), added early as engine.369 added `FormerEmployerBizId`, so the sandbox keeps them through resyncs. A schema change; the builder's go.
+1. ~~Two new empty columns~~ — **answered "Yes, add both" 2026-12-09; added empty on live and bench the same night** (ledger BE `UnemployedSinceCycle`, BF `LastPay`; Citizen_Archive the same before ArchiveReason; archive contract holds; 0 data cells; script + rollback `output/engine-sheet/2026-12-09-e390/addColumn.js`, log `addColumn.log`). Was: **Two new empty columns on the live ledger and Citizen_Archive** (`UnemployedSinceCycle`, `LastPay`), added early as engine.369 added `FormerEmployerBizId`, so the sandbox keeps them through resyncs. A schema change; the builder's go.
 2. The U8 event drafts (word for word), with the `[Unemployed]` and `[Benefit-Ended]` dial entries.
 
 ## Changelog
@@ -110,5 +110,6 @@ Every number a World_Config dial seeded by `ensureEngine390Config_` (the engine.
 - 2026-12-09 (engine-sheet, S828) — Task 2: rulings U1–U10. The "12 laid off" was "Playoff" matching "layoff" (0 `Career-Layoff` rows for the 73 in log or archive); the 73 = 53 migration wave + 16 arrivals (→ Unemployed at the switch, U9) + 4 ex-players (untouched, U10). Task 3 designed (§Task 3 in detail); agy plan review next.
 - 2026-12-09 (engine-sheet, S828) — agy plan review HOLD, every claim checked; sim calls ruled U11 (the 11 aged 65+ retire at the switch), U12 (no open seat → Unemployed), U13 ($0 households weighed); the rest folded (one helper off the pre-cut pay, restores read the row, rehire priced as a wage, owner keeps the draw, skill tags stamped, catch-up 11 / 57 / 1). Re-review next.
 - 2026-12-09 (engine-sheet, S828) — agy re-review HOLD: six fold defects, each checked at the code and fixed in place (benefit end after the owner draw, field-first skill tags, base before the cross-field price, blank prior Status, the hospital caller and the four life-state callers pass the column); U14 quiet line for the 11. Design closed; build waits on the two-column go.
+- 2026-12-09 (engine-sheet, S828) — builder: "Yes, add both". `UnemployedSinceCycle` (BE) and `LastPay` (BF) added empty to live and bench ledger + Citizen_Archive; contract holds; SCHEMA_HEADERS regenerated, SIMULATION_LEDGER rows added.
 
 - 2026-12-09 (engine-sheet, S824) — Opened on the builder's word from engine.380's Q2; facts read on live C119 (73 = 12 laid off + 61 never placed).

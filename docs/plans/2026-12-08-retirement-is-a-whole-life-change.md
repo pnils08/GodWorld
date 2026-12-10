@@ -158,7 +158,7 @@ Verified: bench fire with a forced retirement of (a) a tracked Tier 4 renter liv
 | The read-only map | es (Opus agent) | `output/engine-sheet/2026-12-06-e369-retirement-paths/findings.md` | read-only |
 | Employer-key readers | es (Sonnet agent) | `output/engine-sheet/2026-12-08-e369-plan/employer-key-readers.md` | read-only |
 | What engine.377 finished and holds | rb | cross-lane message 2026-12-08 04:00 CST; fix-map `:198-204` | read-only |
-| Plan review | agy | [[../../output/antigravity/2026-12-08-review-e369-plan]] · brief `docs/for-claude-review/2026-12-08-es-brief-agy-e369-plan.md` | HOLD — every claim checked against the code 12-08; folded below |
+| Plan review | agy | [[../../output/antigravity/2026-12-08-review-e369-plan]] · brief `docs/archive/for-claude-review/2026-12-08-es-brief-agy-e369-plan.md` | HOLD — every claim checked against the code 12-08; folded below |
 | Re-review of the fold | agy | [[../../output/antigravity/2026-12-08-rereview-e369-plan]] | HOLD on Tasks 2 and 6, Task 1 clean — all seven findings checked and folded (fund, owner rule, exit check, death cascade, band fallback, office door, Former/Ex- titles); N4, N6 conceded by agy. No third round |
 
 | Cut 1 diff review | agy | [[../../output/antigravity/2026-12-08-review-e369-cut1-diff]] | SHIP-WITH-FIXES — checked claim by claim 12-08: tests fixed on the branch; the `.trim()` declined with evidence; the rest recorded (A20–A22, N7, N8) |

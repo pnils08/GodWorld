@@ -261,6 +261,13 @@ console.log('5. the fame accumulator and the derived cells');
   const fs1 = ctx.persist.updates.filter(u => u.kind === 'cell' && u.address.col === 12);
   check('the flush writes 30 - 2 = 28, the note names the scandal', fs1.length === 1 && fs1[0].values[0][0] === 28 && /scandal -2/.test(fs1[0].reason), JSON.stringify(fs1));
   check('the pending row finalises at paper 5 + sighting 1 - 2 = 4', pending.intent.values[0][11] === 4, pending.intent.values[0][11]);
+  // engine.392 (G-EC58): the row moved by the scandal with no sighting gets trend and tier from the final score, no spread
+  const dcells = col => ctx.persist.updates.filter(u => u.kind === 'cell' && u.address.row === 2 && u.address.col === col).map(u => u.values[0][0]);
+  const e2 = acc.rows[2];
+  check('engine.392: an unsighted scandal move 30 -> 28 writes TrendTrajectory cooling and CityTier Regional -> Local, no MediaSpread, no FirstRefSource',
+    JSON.stringify(dcells(13)) === '["cooling"]' && JSON.stringify(dcells(16)) === '["Local"]' && !dcells(15).length && !dcells(14).length &&
+    e2.derived && e2.derived.final === 28 && e2.derived.spread === 1 && ctx.summary.culturalFameFlush.derivedUnsighted === 1,
+    JSON.stringify({ t: dcells(13), tier: dcells(16), sp: dcells(15), fr: dcells(14), d: e2.derived, f: ctx.summary.culturalFameFlush }));
   check('trend: +1 stable, +5 rising, -6 falling', sb.trendTrajectoryFor_(40, 41, 3, 1) === 'stable' && sb.trendTrajectoryFor_(40, 45, 3, 1) === 'rising' && sb.trendTrajectoryFor_(40, 34, 3, 1) === 'falling');
   check('spread: an engine sighting adds nothing, a named source adds 1', sb.mediaSpreadAfter_(3, 'SystemEngine') === 3 && sb.mediaSpreadAfter_(3, 'Carmen Delaine') === 4 && sb.mediaSpreadAfter_('', '') === 0);
   check('tier: 100 fame alone = 12 points = Regional (the dead 120/200 bands are gone); 10 spread + 50 count + viral = Iconic',

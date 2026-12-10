@@ -17,6 +17,7 @@
  *     game-night watchers (the game-night-texture row's citizens, their own sports lines), and the moments the
  *     most citizens shared this week, counted
  *   the city's mood across the last three Cycles (world summary)
+ *   Story_Hook_Deck (this Cycle, read fail-soft) — who the city is talking about: each CITIZEN_SCANDAL lead (engine.391)
  * Who watched which show: the evening lines carried in from the night before (evening:watched / watchedSports) name
  * the show ("stayed in and watched Art of the City last night") — counted per title, one watcher each on her list
  * (pipeline.131 Cut 6; the old "no row says who watched which show" was stale). No code-written angle or hook.
@@ -227,6 +228,28 @@ function build(cycle, { root, beats, profiles }) {
       if (v.popid === SEAT.popid || K.isMediaStaff(profiles, v.popid) || people.some(p => p.popid === v.popid) || people.length >= PEOPLE_CAP) continue;   // agy 2026-11-23 #5
       const p = K.personFromProfile(profiles, v.popid, 'has been saying it on their own page — ' + t.label + ', C' + v.cycle + ': “' + v.excerpt + '”', v.hood);
       if (p) people.push(p);
+    }
+  }
+
+  // engine.391 (builder 2026-12-10: the scandal lead goes to Celeste Tran): the engine's CITIZEN_SCANDAL hook names the
+  // citizen, the line the city saw and the fact on their record ("<Name> — <sentence> (on the record this week: <fact>)",
+  // phase07-evening-media/citizenScandal.js). Each rides as a fact; the citizen joins her people when the name resolves to
+  // exactly one profile (the deck carries no POPID). Story_Hook_Deck read fail-soft, outside `tabs` (the Cut 9 pattern).
+  let hookDeck = beats.Story_Hook_Deck;
+  if (!Array.isArray(hookDeck)) {
+    try { hookDeck = fs.readFileSync(path.join(root, 'output', 'beats', 'Story_Hook_Deck.jsonl'), 'utf8').split(/\r?\n/).filter(Boolean)
+      .map(l => { try { return JSON.parse(l); } catch (_) { return null; } }).filter(Boolean); }
+    catch (_) { hookDeck = []; }
+  }
+  const scandals = K.receiptHookFacts(hookDeck, cycle, /^CITIZEN_SCANDAL$/, 'output/beats/Story_Hook_Deck.jsonl @C' + cycle);
+  if (scandals.length) {
+    const byName = new Map();
+    for (const [pop, p] of profiles) { const n = String(p.Name || '').trim().toLowerCase(); if (n) byName.set(n, byName.has(n) ? null : pop); }
+    for (const f of scandals.sort((a, b) => a.text.localeCompare(b.text))) {
+      facts.push(f);
+      const m = f.text.match(/^(.+?) — (.+?) \(on the record this week: /);
+      const pop = m ? byName.get(m[1].trim().toLowerCase()) : null;
+      if (pop) add(pop, 'the talk of the week, C' + cycle + ': ' + m[2]);
     }
   }
 

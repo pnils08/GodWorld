@@ -130,12 +130,19 @@ check('careLinePoolsOn seeded 0, integer 0..1', /\['careLinePoolsOn', 0, '[^']*(
 
 // agy diff review (2026-12-10) folds
 check('loadCareRule_: whitespace is missing, not 0 (F1)', rule({ careLinePoolsOn: '   ' }) === 'threw' && rule({ careLinePoolsOn: ' 1 ' }) === true);
-check('ensureEngine393Config_ throws on an invalid value (F1)', /function ensureEngine393Config_[\s\S]{0,900}if \(plan\.invalid && plan\.invalid\.length > 0\) throw new Error\('engine\.393 config invalid/.test(sc));
+// F1 re-review: run the real ensure on a fake World_Config — a cell of spaces, 2, 'yes' stop the open; 0 / 1 pass
+{
+  const ens = new Function('var Logger = { log: function () {} };\n' + sc + '\nreturn ensureEngine393Config_;')();
+  const ss = (v) => ({ getSheetByName: () => ({ getDataRange: () => ({ getValues: () => [['Key', 'Value', 'Description'], ['careLinePoolsOn', v, 'd']] }), getLastRow: () => 2, getRange: () => ({ setValues() {} }) }) });
+  const runs = (v) => { try { ens(ss(v)); return true; } catch (e) { return false; } };
+  check('ensureEngine393Config_: 0 and 1 open; spaces, 2, yes, blank stop the open (F1)', runs(0) && runs(1) && !runs('   ') && !runs(2) && !runs('yes') && !runs(''));
+}
 const bsrc = fs.readFileSync(path.join(root, 'phase05-citizens/bondEngine.js'), 'utf8');
 check('bond formation pool leaves out a citizen in care (F2)', /Status: status/.test(bsrc) && /careGroupOf_\(ctx\._bondNameLookup\[resolvedName\]\.Status, ctx\.summary && ctx\.summary\.careRule\) !== 'none'\) continue;/.test(bsrc));
 const msrc = fs.readFileSync(path.join(root, 'phase05-citizens/maneuverEngine.js'), 'utf8');
 const mByPop = msrc.indexOf('result.byPop[pop] = entry;'), mSpeak = msrc.indexOf('if (!speak) continue;'), mCare = msrc.indexOf('careGroupOf_(', msrc.indexOf('function runManeuverEngine_'));
-check('maneuver keeps the posture for money/home rolls; only the line waits (F3)', mByPop > 0 && mSpeak > mByPop && mCare > mSpeak && (msrc.match(/careGroupOf_\(/g) || []).length === 1);
+const mMem = msrc.indexOf('dialObj.maneuver = { p: decided.posture');
+check('maneuver: posture in byPop for money/home rolls; in care no memory write and no line (F3)', mByPop > 0 && mCare > mByPop && mCare < mMem && /if \(!changed \|\| inCare393\)/.test(msrc) && (msrc.match(/careGroupOf_\(/g) || []).length === 1);
 
 console.log('\n' + pass + ' passed, ' + fail + ' failed');
 process.exit(fail ? 1 : 0);

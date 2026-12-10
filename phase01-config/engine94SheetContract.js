@@ -682,8 +682,15 @@ function ensureEngine393Config_(ss) {
     var verified = inspectEngine94Config_(configSheet.getDataRange().getValues(), ENGINE393_CONFIG_SEEDS);
     if (verified.additions.length > 0) throw new Error('engine.393 config: post-write verification failed');
   }
-  // agy diff F1: a value outside 0/1 stops the fire at open, as engine.209 / engine.290 do — never a silent off
-  if (plan.invalid && plan.invalid.length > 0) throw new Error('engine.393 config invalid: ' + plan.invalid.join('; '));
+  // agy diff F1 + re-review: inspectEngine94Config_ throws by name on a value outside 0/1, but reads a cell of spaces
+  // as 0 (Number('   ')). That shared reader is left as it is (every ensure reads through it); this key's own cell is
+  // checked here, so a blank-looking switch stops the fire at open — never a silent off at Phase2-CareRule.
+  var cfgVals = configSheet.getDataRange().getValues();
+  for (var cv = 1; cv < cfgVals.length; cv++) {
+    if (String(cfgVals[cv][0] || '').trim() !== 'careLinePoolsOn') continue;
+    var cvRaw = cfgVals[cv][1];
+    if (typeof cvRaw === 'string' && cvRaw.trim() === '') throw new Error('engine.393 config: World_Config careLinePoolsOn is blank (0 or 1)');
+  }
   Logger.log('engine.393 config ready: seeded ' + plan.additions.length + ' row(s)');
   return { configSeeded: plan.additions.length };
 }

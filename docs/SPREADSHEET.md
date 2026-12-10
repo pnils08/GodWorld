@@ -127,7 +127,7 @@ Seeded at open by `ensurePipeline125Config_` (`engine94SheetContract.js`, same s
 
 ### `World_Config` care line pools (engine.393)
 
-Seeded at open by `ensureEngine393Config_` (`engine94SheetContract.js`, same self-arm contract); read once a Cycle by `loadCareRule_` (`utilities/careRule.js`, `Phase2-CareRule`). A value outside 0/1 stops a live fire at open (`ensureEngine393Config_`); a missing key on a dry run or replay logs to Engine_Errors and the rule stays off.
+Seeded at open by `ensureEngine393Config_` (`engine94SheetContract.js`, same self-arm contract); read once a Cycle by `loadCareRule_` (`utilities/careRule.js`, `Phase2-CareRule`). A value outside 0/1 or a blank cell stops a live fire at open (`ensureEngine393Config_`); a missing key on a dry run or replay logs to Engine_Errors and the rule stays off.
 
 | Key | Default | Range | Read by | Meaning |
 |---|---|---|---|---|

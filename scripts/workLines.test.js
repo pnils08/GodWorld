@@ -98,6 +98,22 @@ ok(gce.indexOf('occupationPoolFor_(occupation, workLineFits_(iEmployerBizCond >=
 const flav = W.workLinePool_(['a late reservation that changed the shift', 'a regular who tipped in cash'], false);
 ok(flav.length === 1 && flav[0] === 'a regular who tipped in cash', '"changed the shift" is a work-shift flavour; the rest stays');
 
+// ── R5: an athlete is never the coworker on a shift line (the partner gets the line too) — the generator's own index and
+// candidate code, sliced out of the file and run on a three-row ledger at one employer ───────────────────────────
+{
+  const g = R('phase05-citizens/generateCitizensEvents.js');
+  const a5 = g.indexOf('  var withIdx_ = null;'), b5 = g.indexOf('  function hasWith_(popId, bonds, tags) {');
+  ok(a5 > 0 && b5 > a5, 'with-index block found');
+  const H5 = ['POPID', 'Status', 'BirthYear', 'EmployerBizId', 'ClockMode', 'HouseholdId'];
+  const rows = [['POP-C1', 'Active', 1990, 'BIZ-00005', 'ENGINE', ''], ['POP-C2', 'Active', 1985, 'BIZ-00005', 'GAME', ''], ['POP-C3', 'Active', 1992, 'BIZ-00005', 'ENGINE', '']];
+  const cands = new Function('rows', 'nameByPop', 'simYear', 'iPopID', 'iStatus', 'iBirthYear', 'iEmployerBizCond', 'iClock', 'iHousehold', 'iOccupation', 'iStageRet369', 'iTierRole', 'iMarital', 'iNumChildren', 'iWealth',
+    g.slice(a5, b5) + '; return withCandidates_;')(rows, { 'POP-C1': 'Cal One', 'POP-C2': 'Gil Two', 'POP-C3': 'Cy Three' }, 2042, 0, 1, 2, 3, 4, 5, -1, -1, -1, -1, -1, -1);
+  const shift = cands('POP-C1', [], ['coworker'], ['source:occupation', 'act:shift', 'with:coworker', 'shared:both']);
+  const lunch = cands('POP-C1', [], ['coworker'], ['source:occupation', 'with:coworker']);
+  ok(JSON.stringify(shift.by.coworker) === '["POP-C3"]', 'a shift line: the athlete is not a coworker to name ' + JSON.stringify(shift.by));
+  ok(JSON.stringify(lunch.by.coworker) === '["POP-C2","POP-C3"]', 'any other coworker line still names the athlete ' + JSON.stringify(lunch.by));
+}
+
 // ── R4 end to end: a teen without a job never draws the first shift / first paycheck ─
 const Y = new Function(R('utilities/workLines.js') + R('phase05-citizens/runYouthEngine.js') + '\nreturn { pickYouthEvent_, YOUTH_TEXTURE_POOLS };')();
 for (const type of ['clubs', 'coming_of_age']) {

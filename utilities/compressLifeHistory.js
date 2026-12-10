@@ -463,6 +463,14 @@ function nudgeBondIntensity_(bonds, totals, fromPop, toPop, delta, cycle) {
     var ba = String(bond.citizenA || '').trim().toUpperCase();
     var bb = String(bond.citizenB || '').trim().toUpperCase();
     if (!((ba === a && bb === b) || (ba === b && bb === a))) continue;
+    // engine.397: a status the engine does not tick (anything but active / dormant) takes no nudge. A
+    // dormant bond does: a warm thought is how it climbs back to 3, where updateExistingBonds_ wakes it.
+    var st397 = String(bond.status || 'active').trim().toLowerCase();
+    if (st397 !== 'active' && st397 !== 'dormant') return 'missed';
+    // engine.397 (builder 2026-12-10: "Anger heats, calm cools"): on a feud the number is heat, not
+    // closeness — an angry thought raises it, a calm one lowers it. Before, anger cooled a rivalry.
+    var ty397 = String(bond.bondType || '').trim().toLowerCase();
+    if (ty397 === 'rivalry' || ty397 === 'tension' || ty397 === 'sports_rival') delta = -delta;
     var used = totals[key] || 0;
     var room = BOND_NUDGE_CYCLE_CAP - Math.abs(used);
     if (room <= 0) return 'capped';
@@ -470,7 +478,8 @@ function nudgeBondIntensity_(bonds, totals, fromPop, toPop, delta, cycle) {
     var cur = Number(bond.intensity);
     if (!isFinite(cur)) cur = 5;
     bond.intensity = Math.max(BOND_INTENSITY_MIN, Math.min(BOND_INTENSITY_MAX, Math.round((cur + applied) * 100) / 100));
-    bond.lastUpdate = cycle;
+    // engine.397: no lastUpdate stamp. A stamp appends a Relationship_Bond_Ledger row at Phase10-Bonds
+    // (saveV3BondsToLedger_), and a quarter-point is under the 2.0 the bond engine logs (v2.7).
     totals[key] = used + applied;
     return 'nudged';
   }

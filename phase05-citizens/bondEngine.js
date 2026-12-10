@@ -271,7 +271,8 @@ function getBondKey_(citizenA, citizenB) {
 var BOND_DIAL_KEYS_ = ['bondWeeklyRival', 'bondWeeklySportsRival', 'bondWeeklyAlliance', 'bondWeeklyMentor', 'bondWeeklyFestival',
   'bondWeeklyFriend', 'bondWeeklyUpkeep', 'bondFadeOneAbsent', 'bondFadeBothAbsent', 'bondEncounterChance', 'bondDeepenAt',
   'bondRomanceAt', 'bondRomanceChance', 'bondRomanceStepChance', 'bondRomanceStepChanceApart', 'bondRomanceStep', 'bondMarriageAt',
-  'bondFromMomentCoworker', 'bondFromMomentHousemate'];
+  'bondFromMomentCoworker', 'bondFromMomentHousemate',
+  'bondRomanceCarry'];   // engine.397
 var BOND_DIALS_ = null;
 function loadBondDials_(ctx) {
   var cfg = (ctx && ctx.config) || {}, out = {}, bad = [];
@@ -976,7 +977,12 @@ function updateExistingBonds_(ctx) {
     // some rivalries"): crossing paths with a rival is not upkeep — a rival bond fades in a week the two did
     // not both live, moment or not.
     var momentHolds = hadMoment && !(bond.bondType === BOND_TYPES.RIVALRY || bond.bondType === BOND_TYPES.TENSION || bond.bondType === BOND_TYPES.SPORTS_RIVAL);
-    if (!(aActive && bActive) && !momentHolds) {
+    // engine.397 (builder ruling 12, 2026-10-19, on the off-record courtship: "System needs a boost if life"):
+    // a GC: partner is never in the active pool, so this fade took bondFadeOneAbsent every week she lived
+    // against a 10% chance of one step — the one live courtship fell 5.5 -> 3.5 over C115-C119 and none
+    // could reach bondMarriageAt. In a week she lived, an off-record romance does not fade for his absence.
+    var offRecordHeld397 = aActive && bond.bondType === BOND_TYPES.ROMANTIC && String(bond.citizenB || '').indexOf('GC:') === 0;
+    if (!(aActive && bActive) && !momentHolds && !offRecordHeld397) {
       var fadeRate = (aActive || bActive) ? bondDial_('bondFadeOneAbsent') : bondDial_('bondFadeBothAbsent');
       intensity -= fadeRate * (2 - bondWarmthFactor_(ctx, bond.citizenA, bond.citizenB));
     }
@@ -2497,6 +2503,17 @@ function processRomanceAndMarriage_(ctx) {
         bothCanCourt && ageOk && oppositeSex &&
         rng() < bondDial_('bondRomanceChance') * tierFactor * pairFitness * bondFamilyFactor_(ctx, bond.citizenA, bond.citizenB)) {
       bond.bondType = BOND_TYPES.ROMANTIC;
+      // engine.397 (builder 2026-12-10, on courtship length: "10 cycles  is a bit long for and 1 cycle is
+      // acceptable but maybe shouldn't be the norm ?" -> "About a month"): a new romance keeps only a share
+      // of the closeness the friendship held above the dating line (World_Config bondRomanceCarry; 1 = all
+      // of it, the rule before). Until now the friendship's number carried whole, so a pair at or past
+      // bondMarriageAt wed the next Cycle (C118 "more than friends", C119 married). No timer: the dice in
+      // the step below still set the pace (engine.66e).
+      var carry397 = bondDial_('bondRomanceCarry');
+      if (carry397 < 1) {
+        var at397 = bondDial_('bondRomanceAt');
+        bond.intensity = Math.round((at397 + (Number(bond.intensity) - at397) * carry397) * 100) / 100;
+      }
       bond.notes = 'Grew from friendship (C' + cycle + ')';
       bond.lastUpdate = cycle;
       appendBondLifeLine_(ctx, A.idx, 'Bond', 'something shifted with ' + B.name + ' — more than friends now', cycle);

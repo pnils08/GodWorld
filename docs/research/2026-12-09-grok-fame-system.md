@@ -22,7 +22,7 @@ Ignited plans: engine.391 (plan at pickup)
 Readings carried to the plan (research-build; each is the builder's words above, not a new call):
 - (1) A fame-weighted draw with a slight tilt — base weight plus a small share of FameScore; an unknown still draws. The sighting stays +1 (engine.312 ruling of 2026-10-23 unchanged).
 - (2) An airing pilot is a sighting (+1, `LastSeenCycle`), and the draw leans toward the UNDOCKED standings leaders (`output/spacemolt-show/standings.json` is the standings the show prints).
-- (3) Scandal is not limited to the fame bar or to office: any citizen can draw it; the chance is set by their dials (integrity first, the way the office roll scales by integrity), not a flat roll. The office roll (`updateCivicApprovalRatings.js`) stays as is. grok's "the fact underneath has to already exist / invent no charge" stands as the build rule. Whether the Five Goods pillars are exempt was not answered — ask at plan time.
+- (3) Scandal is not limited to the fame bar or to office: any citizen can draw it; the chance is set by their dials (integrity first, the way the office roll scales by integrity), not a flat roll. The office roll (`updateCivicApprovalRatings.js`) stays as is. grok's "the fact underneath has to already exist / invent no charge" stands as the build rule. The Five Goods pillars are exempt — builder 2026-12-09: **"We can keep the pillars out"**.
 - (4) The sighting count follows the world: a team on a hot streak, a holiday, booming hoods (Neighborhood_Map trajectory), on top of what already raises it; quiet weeks can fall below 2.
 - Every multiplier and rate is a World_Config dial (builder 2026-11-21: dials on World_Config, never in code).
 

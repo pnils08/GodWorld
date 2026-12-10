@@ -397,3 +397,9 @@ Bench C122 (SANDBOX 1004 @301, engine.369 Cut 2, 2026-12-08): POP-00863, Status 
 - **What:** trend / spread / tier are computed only for rows sighted this Cycle (engine.391 D4, and the same set PROD touched before it). A row whose FameScore moves by the fade (−1) or, from engine.391 on, a scandal (−2) keeps the old TrendTrajectory and CityTier. Bench C120: 11 rows (neutral) / 13 (scandals forced), e.g. Marin Tao 16 → 13 still `viral` / `Iconic`; Benji Dillon 60 → 59 `rising`.
 - **Seen:** SANDBOX 1004 @326 / @327, `output/research-build/2026-12-10-e391-bench/RESULTS.md` §Acceptance 6, `accept6.js`.
 - **Ruled 2026-12-10:** "Yes, new job" — any week a name's fame moves, trend and tier are recomputed. A new ROLLOUT row (filed when the ROLLOUT commit gate clears; engine-sheet's open engine.390 row edit blocks it).
+
+### G-EC59 [engine] A citizen in hospital or custody draws the ordinary week's lines — LOW (engine-sheet, engine.390 U8 agy review)
+
+- **What:** the Phase-5 generator skips only deceased / traded / pending (`phase05-citizens/generateCitizensEvents.js:3693`); `deriveLifeState_` gives a hospitalized or detained row its ordinary life state (working by occupation; engine.390: `unemployed` when the row carries `UnemployedSinceCycle`), and the content-ledger DSL has no status term, so such a citizen can draw "walked the whole shopping strip…" or a work shift line while in a hospital bed or a cell. Not new with engine.390: every life-state line reaches them today.
+- **Seen:** agy 2026-12-10 (`output/antigravity/2026-12-10-review-e390-u8-lines.md` F1.2), checked at the line. Live C119: Status other than Active / Retired / Unemployed on 1 row (`injured`).
+- **Not done:** no fix in engine.390 (the U8 lines ship as written; the gap is every pool's). A fix — a status term in the DSL, or the generator offering a care / custody pool instead — needs its own row on the builder's word.

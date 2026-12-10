@@ -1,0 +1,38 @@
+{
+ "label": "post122",
+ "cycle": 122,
+ "simYear": 2042,
+ "logRows": 3485,
+ "workLines": 56,
+ "kept": {
+  "biz+title": 12,
+  "untracked+title": 2,
+  "none+title": 1
+ },
+ "violations": [
+  {
+   "pop": "POP-00981",
+   "cls": "none+title/minor",
+   "tag": "Civic-Warmth-Up-S",
+   "auth": "",
+   "t": "volunteered a shift at Elders in Place Program and stayed past it"
+  }
+ ],
+ "shared": [],
+ "bond": 40,
+ "careerState": {
+  "rows": 2,
+  "byEmployerKind": {
+   "named": 1,
+   "self-employed": 1
+  },
+  "sizeClass": 0
+ },
+ "adulthood": [],
+ "engineErrors": 0,
+ "shiftByClock": {
+  "drawer MEDIA/biz": 2,
+  "drawer CIVIC/biz": 2,
+  "drawer ENGINE/biz": 22
+ }
+}

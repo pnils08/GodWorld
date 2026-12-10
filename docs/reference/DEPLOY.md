@@ -58,6 +58,8 @@ Cloud Shell sometimes clears installed packages. If clasp fails, run `npm instal
 
 ## Current state
 
+**Bench (2026-12-10 ~02:30, engine-sheet):** SANDBOX 1004 **@329 = PROD stage 113 + engine.369 Task 3** (3 files at `d7b465f73`; manifest `output/engine-sheet/2026-12-10-e369-task3-s113/bench-pushed.sha256`) — the Task 3 PROD candidate; C120–C122 PASS, data synced back to live C119 (guard 60 after the sync); fire record C122 done — `clearfire cycle=122` first.
+
 **Bench (2026-12-10 ~01:40, engine-sheet):** SANDBOX 1004 **@328 = PROD stage 112 + engine.390** (25 files + `utilities/unemployment.js` at `7dfb54bd4`, branch `e390`, which carries engine.369 Task 3; manifest `output/engine-sheet/2026-12-10-e390-bench/bench-pushed.sha256`); four fires C120–C123 PASS, then data synced back to live C119; fire record C123 done — `clearfire cycle=123` first. One stage behind PROD (113). Next bench push bases on `output/research-build/2026-12-10-e391-prod/stage113.sha256`.
 
 **Current (2026-12-10 00:55, research-build):** PROD = **stage 113 @248** (stage 112 + engine.391, 17 files at `ca539ce6c`; manifest `output/research-build/2026-12-10-e391-prod/stage113.sha256`; DEPLOY_HISTORY §PROD stage 113). Bench as below, then taken by engine-sheet for engine.390 (expect @328).

@@ -505,3 +505,11 @@ test('last night, a fine, council work and city money are each the record\'s own
   failsWith(/^money .*1 City_Treasury rows this cycle, 0 at/, f => { hall(f); f.sources.treasury = [{ Cycle: String(f.build.data.cycle), Entry: 'REVENUE', Amount: '5', Counterparty: 'SYNTHETIC', BalanceAfter: '5', Note: 'SYNTHETIC' }]; f.second = structuredClone(f.build); });
   failsWith(/^money .*row 1 is not the treasury's/, f => { hall(f); f.sources.treasury = [{ Cycle: String(f.build.data.cycle), Entry: 'REVENUE', Amount: '5', Counterparty: 'SYNTHETIC', BalanceAfter: '5', Note: 'SYNTHETIC' }]; f.hood.biz[0].offices.money = { rows: [{ amt: 9, cp: 'SYNTHETIC', note: 'SYNTHETIC' }], bal: 5 }; f.second = structuredClone(f.build); });
 });
+
+test('in the paper is a printed piece that names them, headline and byline as the index has them', () => {
+  const piece = f => ({ title: 'SYNTHETIC headline', byline: 'SYNTHETIC Writer', cycle: f.build.data.cycle, published: true, citizens: [{ popid: f.person.id }] });
+  { const f = fixture(); f.sources.articles = [piece(f)]; f.person.paper = [{ c: f.build.data.cycle, t: 'SYNTHETIC headline', by: 'SYNTHETIC Writer' }]; f.second = structuredClone(f.build); assert.deepEqual(check(f), []); }
+  failsWith(/^paper .*1 printed piece\(s\) name them, 0 on the page/, f => { f.sources.articles = [piece(f)]; });
+  failsWith(/^paper .*0 printed piece\(s\) name them, 1 on the page/, f => { f.sources.articles = [Object.assign(piece(f), { published: false })]; f.person.paper = [{ c: f.build.data.cycle, t: 'SYNTHETIC headline', by: 'SYNTHETIC Writer' }]; f.second = structuredClone(f.build); });
+  failsWith(/^paper .*no printed piece names them with this headline/, f => { f.sources.articles = [piece(f)]; f.person.paper = [{ c: f.build.data.cycle, t: 'SYNTHETIC other', by: 'SYNTHETIC Writer' }]; f.second = structuredClone(f.build); });
+});

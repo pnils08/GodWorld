@@ -42,6 +42,7 @@ function readSources(root) {
     casino: fs.existsSync(path.join(beats, 'Casino_Ledger.jsonl')) ? readRows(path.join(beats, 'Casino_Ledger.jsonl')) : [],
     offices: fs.existsSync(path.join(beats, 'Civic_Office_Ledger.jsonl')) ? readRows(path.join(beats, 'Civic_Office_Ledger.jsonl')) : [],
     hospital: fs.existsSync(path.join(beats, 'Hospital_Ledger.jsonl')) ? readRows(path.join(beats, 'Hospital_Ledger.jsonl')) : [],
+    articles: (() => { try { return fs.readFileSync(path.join(root, 'archive/ARTICLE_INDEX.jsonl'), 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l)); } catch (e) { return []; } })(),
     treasury: fs.existsSync(path.join(beats, 'City_Treasury.jsonl')) ? readRows(path.join(beats, 'City_Treasury.jsonl')) : [],
     ledger: readRows(path.join(root, 'output/simulation_ledger_snapshot.jsonl')),
     canon: fs.readFileSync(path.join(root, 'docs/canon/INSTITUTIONS.md'), 'utf8'),
@@ -201,6 +202,16 @@ function checkWorldView(build, sources, engine, secondBuild, reports = []) {
         const owe = tres.filter(r => Number(r.Amount) > 0 && (/POP-\d+/.exec(String(r.Note || '')) || [])[0] === p.id).map(r => 'Paid the city ' + money(Number(r.Amount)) + ': ' + noPop(r.Note) + ', week ' + cyc + '.');
         if (JSON.stringify(p.paid || []) !== JSON.stringify(owe)) fail('paid', `${h.name}/${p.id}`, `City_Treasury gives ${owe.length} line(s) naming them, the page has ${JSON.stringify(p.paid || []).slice(0, 90)}`); });
     });
+    // In the paper: a person's `paper` lines are the printed pieces (published: true) of this cycle or the one before
+    // that name them in the article index — cycle, headline and byline as the index has them, each piece once.
+    const printed = (sources.articles || []).filter(a => a && a.published === true && (a.cycle === +cyc || a.cycle === +cyc - 1) && String(a.title || '').trim());
+    let inPaper = 0;
+    build.data.hoods.forEach(h => (h.people || []).forEach(p => {
+      const want = printed.filter(a => (a.citizens || []).some(c => c && c.popid === p.id)), got = p.paper || [], left = want.slice(); if (got.length) inPaper++;
+      if (got.length !== want.length) fail('paper', `${h.name}/${p.id}`, `${want.length} printed piece(s) name them, ${got.length} on the page`);
+      for (const g of got) { const i = left.findIndex(a => a.cycle === g.c && String(a.title).trim() === g.t && String(a.byline || '').trim() === (g.by || '')); if (i < 0) fail('paper', `${h.name}/${p.id}`, `no printed piece names them with this headline: ${String(g.t).slice(0, 60)}`); else left.splice(i, 1); }
+    }));
+    if (inPaper) reports.push('in the paper: ' + inPaper + ' people');
     if (seen.size) reports.push('last night: ' + seen.size + ' businesses named');
     // City hall: `worked` is each seat an Initiative_Tracker row names as working it this cycle (LastWorkCycle, LastWorkSeat:
     // civic-office-council-d<N> the District N seat, civic-office-mayor the mayor), holder from the offices row; `money`

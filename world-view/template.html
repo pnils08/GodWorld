@@ -1553,9 +1553,9 @@ function go(idx, startAt, who, toBlk) {
     if (startAt) world.z = 10 - (10 - world.gz) * startAt;
     yaw = 0; pitch = 0; step(0); draw();
     last = performance.now(); clock0 = last; slow = 0;
-    try { history.replaceState(null, '', '#' + (who && !homeId && who.note == null ? 'who-' + slug(who.n) + '-' + String(who.id || '').replace(/\D/g, '') : slug(world.H.name) + (blk ? '-homes' : ''))); } catch (e) {}
+    try { history.replaceState(null, '', '#' + (who && !homeId && who.note == null && who.biz == null ? 'who-' + slug(who.n) + '-' + String(who.id || '').replace(/\D/g, '') : slug(world.H.name) + (blk ? '-homes' : ''))); } catch (e) {}
     $('fade').classList.remove('on'); busy = false;
-    if (homeId) openHome(homeId); else if (who && who.note != null) { if (world.notes[who.note]) startNote(world.notes[who.note], true); } else if (who) startVisit(who);
+    if (who && who.biz != null) { startBiz(who.biz); if (who.inside) goInside(who.biz); } else if (homeId) openHome(homeId); else if (who && who.note != null) { if (world.notes[who.note]) startNote(world.notes[who.note], true); } else if (who) startVisit(who);
     if (DBG && DBG.ride != null && world.H.chaos && world.H.chaos[DBG.ride]) startChaos(world.H.chaos[DBG.ride]);
     if (queued) { var q = queued; queued = null; go(q[0], q[1], q[2], q[3]); }
   }, world ? 400 : 0);
@@ -1911,6 +1911,7 @@ function startBiz(bi) {
   else if (plc && plc.half > 0) { var ps = plc.s || 1; v = { s: ps, z: plc.z, cx: -ps * (WALK - 1.2), cy: 3, cz: plc.z + plc.half + 6, lx: ps * (WALK + (wide ? 10 : 5)), ly: wide ? 7 : 5, lz: plc.z + (wide ? ps * 6 : plc.half * 0.4) }; }
   else v = { s: 1, z: -W.L * 0.3, cx: 0, cy: 3.2, cz: -W.L * 0.3 + 16, lx: wide ? 4 : 0, ly: 2.5, lz: -W.L * 0.3 - 10 };
   bizView = v; document.body.classList.add('visit'); CARDS.forEach(function (s) { setCard(s, null); });
+  try { history.replaceState(null, '', '#place-' + String(b.id || '').replace(/\D/g, '')); } catch (e) {}
   var body = $('pBody'), lines = [b.s + ' \u00B7 ' + W.H.name];
   lines.push(b.e.toLocaleString('en-US') + (b.e === 1 ? ' person works' : ' people work') + ' here by the ledger\u2019s count.');
   if (b.pay != null) lines.push('Average pay ' + money(b.pay) + ' a year.');
@@ -2767,6 +2768,7 @@ function startVisit(d) {
   if (d.day) { section(body, 'Through the day'); var dl = mk('ul'); d.day.forEach(function (m) { var li = mk('li'), dot = mk('i'); dot.style.background = KIND.p; li.appendChild(dot); li.appendChild(mk('span', DAY_WORD[m.w] + ': ' + m.x)); if (m.bc) li.appendChild(mk('span', ' · ' + calledNote(m), 'quiet')); dl.appendChild(li); }); body.appendChild(dl); }
   if (d.bets) { section(body, 'Bets'); var bu = mk('ul'); d.bets.forEach(function (bx) { bu.appendChild(mk('li', bx)); }); body.appendChild(bu); }
   if (d.paid) { section(body, 'Paid to the city'); var pu = mk('ul'); d.paid.forEach(function (px) { pu.appendChild(mk('li', px)); }); body.appendChild(pu); }
+  if (d.paper) { section(body, 'In the paper'); var au = mk('ul'); d.paper.forEach(function (a) { var li = mk('li'); li.appendChild(mk('span', 'Week ' + a.c + '  ', 'quiet')); li.appendChild(mk('span', '\u201C' + a.t + '\u201D')); if (a.by) li.appendChild(mk('span', '  ' + a.by, 'quiet')); au.appendChild(li); }); body.appendChild(au); }
   if (d.said) { section(body, 'In their words'); saidBlock(body, d.said); (d.saidMore || []).forEach(function (sd) { saidBlock(body, sd); }); }
   // the people the sim holds a tie to: strongest first, each with the tie in the wake's own words, where they are
   // this week, the engine's note on the bond when it carries one, and the pair's latest saved conversation
@@ -2815,7 +2817,9 @@ $('bBack').addEventListener('click', function () { endVisit(false); });
 setPlay(playing);
 // a link can open on one place: #west-oakland, or #west-oakland-at-40 to start 40% of the way down its street
 function fromHash() {
-  var h = (location.hash || '').slice(1), w = h.match(/^who-(.+)$/);
+  var h = (location.hash || '').slice(1), w = h.match(/^who-(.+)$/), pl = h.match(/^place-(\d+)(-inside)?$/);
+  // #place-00041 opens that business where it stands; #place-00041-inside goes into its room (work list M2)
+  if (pl) for (var ph = 0; ph < DATA.hoods.length; ph++) for (var pb = 0; pb < DATA.hoods[ph].biz.length; pb++) if (String(DATA.hoods[ph].biz[pb].id || '').replace(/\D/g, '') === pl[1]) return [ph, 0, null, false, pb, !!pl[2]];
   if (w) { for (var e = 0; e < ALLP.length; e++) if (slug(ALLP[e].d.n) + '-' + String(ALLP[e].d.id || '').replace(/\D/g, '') === w[1]) return [ALLP[e].h, 0, ALLP[e].d]; for (e = 0; e < ALLP.length; e++) if (slug(ALLP[e].d.n) === w[1]) return [ALLP[e].h, 0, ALLP[e].d]; }
   var m = h.match(/^(.*)-at-(\d+)$/), at = 0; if (m) { h = m[1]; at = Math.min(99, +m[2]) / 100; }
   for (var k = 0; k < DATA.hoods.length; k++) if (slug(DATA.hoods[k].name) === h) return [k, at];
@@ -2823,8 +2827,8 @@ function fromHash() {
   var hb = h.match(/^(.*)-homes$/); if (hb) for (k = 0; k < DATA.hoods.length; k++) if (slug(DATA.hoods[k].name) === hb[1] && DATA.hoods[k].block) return [k, at, null, true];
   return [0, 0];
 }
-function start() { var f = fromHash(); clock0 = performance.now(); go(f[0], f[1], f[2], f[3]); requestAnimationFrame(loop); }
-window.addEventListener('hashchange', function () { var f = fromHash(); if (f[2]) { if (!visiting || visiting.d !== f[2]) go(f[0], 0, f[2]); } else if (f[0] !== cur || f[1] || !!f[3] !== blk) go(f[0], f[1], null, !!f[3]); else if (visiting || bizView) endVisit(false); });
+function start() { var f = fromHash(); clock0 = performance.now(); go(f[0], f[1], f[4] != null ? { biz: f[4], inside: f[5] } : f[2], f[3]); requestAnimationFrame(loop); }
+window.addEventListener('hashchange', function () { var f = fromHash(); if (f[4] != null) { if (f[0] !== cur) go(f[0], 0, { biz: f[4], inside: f[5] }); else { startBiz(f[4]); if (f[5]) goInside(f[4]); } } else if (f[2]) { if (!visiting || visiting.d !== f[2]) go(f[0], 0, f[2]); } else if (f[0] !== cur || f[1] || !!f[3] !== blk) go(f[0], f[1], null, !!f[3]); else if (visiting || bizView) endVisit(false); });
 if (document.fonts && document.fonts.ready) { var done = false, kick = function () { if (!done) { done = true; start(); } }; document.fonts.ready.then(kick); setTimeout(kick, 1500); } else start();
 })();
 </script>

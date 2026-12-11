@@ -55,6 +55,19 @@ const { chromium } = require('playwright');
   out.day0 = await dayRead();
   await pg.evaluate(() => document.querySelectorAll('#dayBar button')[2].click()); await pg.waitForTimeout(1500); out.dayHeld = await dayRead();
   await pg.evaluate(() => document.querySelectorAll('#dayBar button')[2].click()); await pg.waitForTimeout(1500); out.dayRuns = await dayRead();
+  // a friend across the road, seen to arrive (work list N17): the look-test knob takes every chance to go over, the
+  // clock is stepped with nothing drawn (__wv.tick) until someone who set off for a friend has crossed and met them, or
+  // the pass down the street ends. The busiest streets, each part of the day, until one does.
+  { const order = WV.hoods.map(h => [slugOf(h.name), h.people.length]).sort((x, y) => y[1] - x[1]).slice(0, 6).map(x => x[0]); out.tie = { setOff: 0, runs: 0 };
+    for (const hood of order) { for (const part of [0, 1, 2]) {
+      const tp = await b.newPage({ viewport: { width: 420, height: 800 } }); tp.on('pageerror', e => errs.push('PAGEERR ' + e.message));
+      await tp.addInitScript(pt => { window.WV_DEBUG = { tie: true, manual: true, part: pt }; }, part);
+      await tp.goto('file://' + require('path').resolve(process.argv[2]) + '#' + hood, { waitUntil: 'load' }); await tp.waitForTimeout(3500);
+      const r = await tp.evaluate(() => { let n = 0, ok = true; while (n < 2400 && ok && !(window.__wvTieMet >= 1)) { for (let i = 0; i < 100 && ok; i++) ok = __wv.tick(0.05); n += 100; }
+        return { sim: n * 0.05, over: window.__wvTieOver || 0, crossed: (window.__wvX || []).filter(x => x[2] === 'tie').length, met: window.__wvTieMet || 0 }; });
+      await tp.close(); out.tie.runs++; out.tie.setOff += r.over;
+      if (r.met && r.crossed) { out.tie.met = hood + ', ' + ['morning', 'afternoon', 'evening'][part] + ': ' + r.over + ' set off, ' + r.crossed + ' over the stripes, ' + r.met + ' met, in ' + r.sim + ' s of street time'; break; } }
+      if (out.tie.met) break; } }
   const hallAll = out.hall; if (out.hall.length > 300) out.hall = out.hall.slice(0, 120) + ' … ' + out.hall.slice(out.hall.search(/worked this week/i), out.hall.search(/worked this week/i) + 520);
   console.log(JSON.stringify(out, null, 1)); console.log(errs.slice(0, 8).join('\n') || 'no page errors');
   await b.close();
@@ -80,6 +93,7 @@ const { chromium } = require('playwright');
   if (!/Back to the front of/.test(out.room)) bad.push('a link into a room did not go inside');
   if (!T.paper) skipped.push('nobody on a street is in a printed piece'); else if (!/Week \d+/.test(out.paper)) bad.push('a person named in a printed piece does not show it');
   if (!T.hall || !T.hall.bets) skipped.push('nobody on city hall\'s street has a slip'); else if (!/\$\d/.test(out.bets)) bad.push('a bettor\'s page did not show their slip');
+  if (out.tie.met) console.log('a friend across the road: ' + out.tie.met); else if (!out.tie.setOff) skipped.push('nobody had a friend across the road on the six busiest streets'); else bad.push(out.tie.setOff + ' set off across the road for a friend on the six busiest streets and none was seen to arrive');
   if (skipped.length) console.log('skipped (the week has no such row): ' + skipped.join('; '));
   if (bad.length) { console.error('SMOKE FAIL ' + bad.join('; ')); process.exit(1); }
   console.log('SMOKE PASS');

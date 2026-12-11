@@ -65,7 +65,7 @@ pointers:
 | 6 | The hood hook (`neighborhoodTrajectoryEngine.js:454-463`): no "stretching to stay" on a growing hood; a growing hood's pressure reads as the boom (words his, one line; NEIGHBORHOOD_BOOM already carries momentum 8+). The planning hooks (MASS_EXODUS, FORCED_MIGRATION `:1050-1080`) lose the generic income-fit words. No decay case live: nothing written for it | es | built on e381 `87c18729d`: the clause removed (no new words); MASS_EXODUS / FORCED_MIGRATION removed (Task 7 left them counting a flag) — bench owed
 | 7 | The hood's pressure stops being a reason any one resident plans to leave: drop the `Math.floor(pressure / 2)` term from DisplacementRisk (`migrationTrackingEngine.js:247`); the risk is the household's own rent, schooling and age. A growing hood's pressure is not a crisis channel (`generateCrisisBuckets.js:321-325`). Who plans and who moves changes: bench count before / after | es | built on e381 `87c18729d` (+ the settled-in verdict judges every move on the hood's direction; the Neighborhood_Map read for the term is gone) — bench owed
 | 8 | The word sweep (agent files, packets, texture, drafter, wake memory, gap-log check) | es | dropped — builder 12-11, shown the seventeen line changes: "Idk seems like over the top pattern matching to me". Stays on branch e381, not landed. The cause is the engine's mechanism (Tasks 1, 6, 7) |
-| 4 | Bench the three engine files on SANDBOX, live-synced, (a) PROD stage 120 vs (b) e381 `83577367a`, one C120 fire each (`output/engine-sheet/2026-12-11-e381-bench/run.sh`, dry run clean); PROD. Ruling 1 proven by the unit test (after Task 7 a planner past the bar is rare; Elle's shape now moves by the misfit lane, unflagged). No file overlap with e369-task3 / e397; e390 / e393 touch other hunks of the migration file. Queued behind research-build's e396-nopay PROD and e396-billline bench (sandbox shared) | es | scripts ready — waiting on the sandbox |
+| 4 | Bench the three engine files on SANDBOX 1004: (a) PROD stage 120 @346 vs (b) e381 `83577367a` @347, one C120 fire each from the same live sync | es | done 2026-12-11 — both PASS (163 s / 184 s), 0 new Engine_Errors. Planning-to-leave 22 → 21 (a) vs 22 → 1 (b); DisplacementRisk max 8 (a) vs 3 (b); MASS_EXODUS 2 (a) vs 0 (b); the five pressure hooks lose 'households stretching to stay'; premise lines on the deck/seeds 14 (a) vs 0 (b); every C120 move 'opportunity' in both arms (the movers differ: fewer planning rolls shift the draw). `output/engine-sheet/2026-12-11-e381-bench/RESULTS-compare.txt`. PROD on the builder's word |
 | 5 | Row's "on the page?": answered by his 12-08 words — the logged line is the memory; no page record (grok's wake-time sentence and page write stay out, G-EC51) | es | done (no build) |
 
 ## Acceptance
@@ -111,6 +111,8 @@ pointers:
 | C2 | The planning hook ("planning a move from X toward a better household-income fit", `:1054`) is the same family of words | es read | folded into Task 6 (builder 12-11 "shouldn't be used as a generic") |
 
 ## Changelog
+
+- 2026-12-11 (engine-sheet) — Bench PASS both arms: flagged-to-leave 22 → 1, exodus hooks 2 → 0, premise lines to reporters 14 → 0, no new errors. To the builder for PROD.
 
 - 2026-12-11 (engine-sheet) — Builder on the seventeen word changes: "over the top pattern matching" — Task 8 dropped, not landed. Engine part (Tasks 1, 6, 7) benching now. His "Nothing about what I said is a cue to stop working" recorded; memory trued.
 

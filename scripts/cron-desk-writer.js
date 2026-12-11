@@ -211,6 +211,9 @@ const CALL_TIMEOUT_MS = parseInt(arg('--call-timeout', '180000'), 10);
 // instead of the full 40k world_summary blob (the firehose that made C101 desks
 // self-filter). Additive — absent = the proven full-summary path, unchanged.
 const STATE_FILE = arg('--state-file', null);
+// pipeline.114: the desk sent this piece back — a note (lib/sentBack.js noteOf) with the piece as filed, every finding
+// and the grade. The writer reads it after the assignment and files the whole piece again.
+const SENT_BACK_FILE = arg('--sent-back', null);
 // A records seat (wake package `sourcing: "records"`) writing a Packet with no
 // approved quote: the shared "open on a person in a scene" brief would stop the
 // write or make the writer invent the scene (Carmen C109 bench: "peeling paint,
@@ -1698,7 +1701,12 @@ async function main() {
       return JSON.stringify(p, null, 2);
     } catch (_) { return worldState; }
   };
-  const kickoff = TEST_SEAT ? 'Cycle ' + cycle + '.\n\n' + seatPacket() : STATE_FILE
+  // pipeline.114: the desk's note on a piece it sent back — the piece as filed, every finding, the grade. It follows
+  // the packet on both prompts: 24 of the 28 live seats wake on the seat prompt (2026-12-10), which the first build
+  // (2026-11-20) never handed the note.
+  const sentBackBlock = SENT_BACK_FILE
+    ? '\n\n' + require('../lib/sentBack').writerBlock(JSON.parse(fs.readFileSync(path.resolve(ROOT, SENT_BACK_FILE), 'utf8'))) : '';
+  const kickoff = TEST_SEAT ? 'Cycle ' + cycle + '.\n\n' + seatPacket() + sentBackBlock : STATE_FILE
     ? 'Current cycle: ' + cycle + '. Write the ' + DESK + ' section for THIS cycle from YOUR LANE below — ' +
       'build only from the storylines it names and the citizen quotes it supplies; find your own angle. Do not ' +
       'invent events, players, or officials the lane does not name. Use your reporters\' voices per your SKILL. ' +
@@ -1748,7 +1756,7 @@ async function main() {
       'Ignore the stale desk workspace. Research EFFICIENTLY via the pointers — do not re-search the same source.\n\n' +
       priorArcKickoff +
       strictSourceKickoff +
-      worldState
+      worldState + sentBackBlock
     : 'Current cycle: ' + cycle + '. Write the ' + DESK + ' section for THIS cycle. The current world state is ' +
       'below — build your section from the EVENTS in it (do not invent events, players, or officials the state ' +
       'does not name). Read your IDENTITY/LENS/RULES + canon files for voice and rules, and use search_world for ' +

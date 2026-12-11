@@ -30,12 +30,17 @@ pointers:
 
 **Builder's words (2026-12-11),** to the drafted money-move words: "Most citizens are moving up and all stories tell me they got displaced, what is causing housing pressure ? If a citizens Mives up I don’t want to hear so cry baby bullshit about they budget". The drafted words are not taken.
 
+**Builder's words (2026-12-11),** asked whether to take the booming-hood hook (engine.383) into this job: "Yes fix it , it’s either booming or decaying , unless their is disoolacemt happening it shouldn’t be used as a generic". engine.383's hook half is folded here; its initiative-ease half stays on engine.383.
+
 ## Where the displacement story comes from (read 2026-12-11, after his words)
 
 - **The movers' own lines mostly say moving up** (46 of 73 since C112). The displacement story reaches the paper from the hood, not the move.
 - **Housing pressure is the boom.** `neighborhoodTrajectoryEngine.js:234-276`: a growth hood adds +0.5 a Cycle (+1 at momentum 7+), steady −0.5, decay −1; each arriving household +0.1, each leaving one −0.05 (`migrationTrackingEngine.js:100-101`); only a passed housing motion takes it down; capped at 10. C119: Downtown, Jack London, Uptown, Fruitvale at 10, West Oakland 8.5 — all growth.
 - **The boom is read as hardship in two places.** (a) The hook `HOUSING_PRESSURE_HIGH` (`neighborhoodTrajectoryEngine.js:454-463`) writes "rents climbing, households stretching to stay" for every hood at 8+, every Cycle (31 in the C119 deck); it reaches `world_summary_c119`, the texture report ("Rents are high, and households are stretching to stay", Jack London) and Maria Keen's slice. (b) Pressure 10 adds +5 to every resident's DisplacementRisk (`migrationTrackingEngine.js:247`); with no college (+2) and over 65 (+1) a resident with no rent trouble at all "plans to leave", and the move logs as a cost move (Elle Lilo).
-- (a) is engine.383's line (ruling 7: "no 'stretching to stay' on a growing block").
+- (a) is engine.383's line (ruling 7: "no 'stretching to stay' on a growing block"), folded here on his word.
+- **Who is "planning to leave" at C119 (22 units):** 20 sit in the four hoods at pressure 10, every one at risk exactly 8 = pressure +5, no college +2, over 65 +1 — 11 with no household rent row, 8 holding a year of rent in savings, 1 under half their income in rent. One unit (Lake Merritt, HH-0119-F006) pays over half its income in rent — the one real squeeze. The two generic hooks built on them: MASS_EXODUS ("8 residents in Fruitvale planning to leave for a better household-income fit", 2 a Cycle C116–C119) and FORCED_MIGRATION (risk 9+, none since C111). RENT_BURDEN_CRISIS (a real household over half its income) fires about once a Cycle.
+- **The civic packets count the same score:** `buildInitiativePackets.js:345`, `buildCivicVoicePackets.js:167` count every resident with DisplacementRisk > 0 as "at displacement risk".
+- **Crisis arcs:** housing pressure is a strain channel (`generateCrisisBuckets.js:321-325`, onset at 2 channels); on the live ledger it named one arc ever (C114 Downtown, transit + housing — the second channel it needed).
 
 ## What the code and the live record say (read 2026-12-11)
 
@@ -53,6 +58,7 @@ pointers:
 | 1 | Ruling 1 (`migrationTrackingEngine.js` reason block): a planning unit whose income clears the move-up bar (`unit.income >= current.income × misfitRatio`, the misfit lane's own test) takes the opportunity reason, the misfit lane's phrase ("moving up from X" when the destination is richer, "leaving X for a better fit" when not) and its tag (Drive-Up / Composure-Up); the check sits above the displaced branch. Who moves and where are unchanged (same lane odds, same destination scorer). The lane comment at `:545-546` trued to what the scorer does. Unit test with Elle's numbers | es | not started |
 | 2 | Ruling 6: the cost and displaced phrases in plain words, the builder's word for word. The hook description follows (same phrase). Old lines stay as written | es | held — drafted words not taken (builder 12-11); no budget talk on a move up |
 | 3 | The memory chain (his 12-08 words): `Relocation-*` joins `SALIENT_TAG` in `lib/wakePerception.js`, so a move holds one of the three salient slots until three newer milestone-class lines push it out. Node only, live on commit. Unit test on `lifeTailPlain` with a mover's real cell | es | not started |
+| 6 | The hood hook (`neighborhoodTrajectoryEngine.js:454-463`): no "stretching to stay" on a growing hood; a growing hood's pressure reads as the boom (words his, one line; NEIGHBORHOOD_BOOM already carries momentum 8+). The planning hooks (MASS_EXODUS, FORCED_MIGRATION `:1050-1080`) lose the generic income-fit words. No decay case live: nothing written for it | es | not started — after call 1
 | 4 | Bench Tasks 1–2 on SANDBOX, live-synced, PROD vs candidate, with a planted planning unit that clears the bar; PROD. Queued after engine.369 Task 3, engine.390, engine.393 and engine.397 (after Sun 2026-12-13) | es | not started |
 | 5 | Row's "on the page?": answered by his 12-08 words — the logged line is the memory; no page record (grok's wake-time sentence and page write stay out, G-EC51) | es | done (no build) |
 
@@ -64,9 +70,8 @@ pointers:
 
 ## Open calls (the builder's)
 
-1. The words for a move made for the money (Task 2). Drafted inside the income-fit doctrine, for his yes or his own words:
-   - cost: "moved from Uptown to Chinatown — moving somewhere the rent fits the budget"
-   - displaced (risk 9+): "moved from Downtown to East Oakland — Downtown's rents climbed past what the household earns"
+1. The boom stops counting as anyone's reason to leave: the hood's pressure comes out of each resident's DisplacementRisk (`migrationTrackingEngine.js:247`), so "planning to leave" comes from the household's own rent (and schooling and age on top), the generic MASS_EXODUS count shrinks to real squeezes, and a growing hood's pressure is not a crisis channel. Changes who plans and who moves — one picture to him (before / after on the C119 count).
+- Not taken (2026-12-11): the drafted budget wording for a money move.
 
 ## Reviews reconciled
 
@@ -92,9 +97,11 @@ pointers:
 | # | Idea | Source | Disposition |
 |---|---|---|---|
 | C1 | A planning homeowner is skipped outright (`:725`), so an owner who could move up never does | es read 2026-12-11 | held — gap log, not this row (changes who moves) |
-| C2 | The planning hook ("planning a move from X toward a better household-income fit", `:1054`) is the same family of words | es read | held — goes with Task 2 only on his word |
+| C2 | The planning hook ("planning a move from X toward a better household-income fit", `:1054`) is the same family of words | es read | folded into Task 6 (builder 12-11 "shouldn't be used as a generic") |
 
 ## Changelog
+
+- 2026-12-11 (engine-sheet) — Builder: fix the boom hook here ("either booming or decaying"). engine.383 hook half folded (Task 6). Counted: 20 of 22 planners are the boom + age + schooling, 1 real squeeze. Call 1 (the boom out of personal risk) to him.
 
 - 2026-12-11 (engine-sheet) — Builder on the drafted words: most move up, the stories say displaced, no budget talk on a move up; asked what causes housing pressure. Read: pressure is the boom; the hood hook and the risk score read it as hardship. Words not taken.
 

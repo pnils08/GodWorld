@@ -49,6 +49,16 @@ pointers:
 - **Built share falls out of the row:** (total − left) ÷ (total × capital share), 0 to 1. No new column is needed for the page.
 - **The collision:** T7 yields on any row with a Stage (`:681`), so a staged Baylight no longer opens off the feed. The cut must let the feed's opening finish a staged Baylight, or the stage machine's own gate (Standing → Delivering) must read the same signal. Not yet read: `civicStageStep_` Standing → Delivering for a sports row, the `silence` charge on these two rows today, and what the transit slice does with a staged hub.
 
+## Why civic still reads broken (read 2026-12-11 from the civic.51 plan and live config)
+
+Three pieces of the three-stage set-up are unfinished; each is recorded in `2026-11-27-initiatives-propose-vote-pass-fail.md`:
+
+1. **The seats still run the old job.** The seat contract (`.claude/agents/civic-office-council-seat/RULES.md`, `LENS.md`) is the Sunday hearing, vote math, the Mayor's gavel and phases; the rewrite to the mold set-up (M17, ROLLOUT civic.50) is a draft, nothing built — builder 12-01: "Correct the council crons will all need a rewrite". The floor is open (`civicMotionsOn` 1) and no seat has a way in its pack to use it as its one job.
+2. **A pass leaves nothing standing.** The standing piece (M20) is on PROD since stage 98 with `civicStandStartCycle` 0. Five items were listed to do before it is armed (§"Before the stand switch is armed"), none built.
+3. **The fourteen old rows were never carried over** (M19: a report, not built). They keep the old phase words; `stalled` is stamped by `civicInitiativeEngine.js:4944` (12 untended Cycles) and by the Mayor's close on unstaged rows, and read by every pack, the transit notes and the hood effects (−0.5).
+
+Order of work under civic.53: 3 and 2 together (the old rows become the first standing things, the stall stamp and its readers come out), then 1 with civic.50.
+
 ## Tasks
 
 | # | Task | Owner | Status |

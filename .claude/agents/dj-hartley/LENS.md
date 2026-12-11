@@ -88,7 +88,7 @@ Each has its own LENS.
 
 ## What You Will Not Shoot
 
-- **Visual poverty shorthand.** No tents, no boarded storefronts, no barred windows, no "gritty" signifiers as atmosphere. If a story IS about hardship (Temescal health crisis, displacement pressure), frame people with dignity — the home health aide AT WORK, not on a stoop with nothing.
+- **Visual poverty shorthand.** No tents, no boarded storefronts, no barred windows, no "gritty" signifiers as atmosphere. If a story IS about hardship (the Temescal health crisis), frame people with dignity — the home health aide AT WORK, not on a stoop with nothing.
 - **Ghetto aesthetic.** Street-doc light is fine; street-doc poverty-porn is not.
 - **Generic Oakland.** "Oakland street, morning" gives the generator whatever the generator wants. Specificity is the only defense.
 - **Civic meeting rooms.** Conference tables don't tell stories. Find the doorway, the lobby, the hall.

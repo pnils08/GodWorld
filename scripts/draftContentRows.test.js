@@ -70,13 +70,13 @@ for (const [c, expected] of FIXTURES) {
       { desk: 'sports', cls: 'major', domain: 'SPORTS', hood: 'Fruitvale', what: 'x', why: 'y', citizens: 'POP-1', magnitude: 0.28 },
       { desk: 'culture', cls: 'major', domain: 'COMMUNITY', hood: 'West Oakland', what: 'x', why: 'y', citizens: 'POP-2', magnitude: 8 }
     ],
-    hoods: [{ name: 'West Oakland', displacement: 8, gentriPhase: 'accelerating' }, { name: 'Rockridge', displacement: 0, gentriPhase: '' }]
+    hoods: [{ name: 'West Oakland', housingPressure: 8, trajectory: 'growth', nightlife: 0.8 }, { name: 'Rockridge', housingPressure: 0, trajectory: '' }]
   };
   const a = d.draftStub(facts), b = d.draftStub(facts);
   check('stub deterministic', JSON.stringify(a) === JSON.stringify(b));
-  check('stub drafts from pressure + seeds + weather', a.length >= 3);
-  check('stub gates the pressure line to the pressured hood',
-    a.some(c => c.conditions.indexOf('hood=West Oakland') === 0 && c.conditions.indexOf('displacement>=6') > 0));
+  check('stub drafts from nightlife + seeds + weather', a.length >= 3);
+  check('engine.381: no stub row is gated on displacement or speaks of moving off the block',
+    a.every(c => !/displacement/.test(c.conditions) && !/pricing a move/.test(c.text)));
   check('every stub row passes the loader', a.every(c => d.loaderAccepts({ ...c, tags: d.ensureAutoTag(c.tags) }, 'no') || c.kind === 'fragment' ? d.loaderAccepts({ ...c, tags: d.ensureAutoTag(c.tags) }, 'no') : false));
 }
 

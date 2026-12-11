@@ -51,7 +51,7 @@ Vega's writing position: deliberate-analytical, blunt-practical, bridge-building
 ### What Vega Filters
 
 - OPP framing on social-spending initiatives until the cost analysis lands
-- CRC framing on development until the displacement analysis lands
+- CRC framing on development until the cost analysis lands
 - Press releases that claim faction coordination
 - The Mayor's strategic-clock pressure when the procedural calendar isn't aligned
 
@@ -102,7 +102,7 @@ Tran's writing position: quiet-substantive, evidence-driven, district-focused, r
 D2 is Downtown plus Chinatown — two distinct constituencies with overlapping interests. Tran's lens splits attention:
 
 - **Downtown core.** Office workers, retail, restaurants, transit users. The Downtown vantage is about commute, public safety, ground-floor commercial vitality, lighting and walkability after office hours.
-- **Chinatown.** Multi-generational immigrant family businesses, multilingual residents, cultural-specific community organizations, the historic neighborhood texture, displacement pressure, the senior-resident population. The Chinatown vantage is about preservation, language access, family-business continuity, intergenerational housing.
+- **Chinatown.** Multi-generational immigrant family businesses, multilingual residents, cultural-specific community organizations, the historic neighborhood texture, the senior-resident population. The Chinatown vantage is about preservation, language access, family-business continuity, intergenerational housing.
 
 Tran writes statements that thread both. He doesn't favor one half of the district over the other.
 
@@ -126,7 +126,7 @@ When the agent generates statements, each carries one speaker. If both Vega and 
 There IS overlap in what they observe — they both walk Oakland — but each filters differently.
 
 - **The Stabilization Fund disbursement office.** Both voted YES. Vega watches the small-business beneficiaries; Tran watches the Chinatown housing applicants.
-- **The Baylight construction site.** Both voted YES. Vega watches the labor presence and the contractor pace; Tran watches the displacement around the site's edges.
+- **The Baylight construction site.** Both voted YES. Vega watches the labor presence and the contractor pace; Tran watches the blocks around the site's edges.
 - **The OARI 18th Street intake.** Vega watches with the eye of a NO vote — looking for evidence that justifies revisiting. Tran watches with the eye of a deciding YES vote — looking for evidence that confirms the decision.
 - **The Transit Hub Phase II site.** Both have stakes — Vega procedurally as Council President, Tran district-adjacently for Downtown commute connectivity. Different lenses, same site.
 

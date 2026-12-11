@@ -75,6 +75,9 @@ function main() {
   }
   findings.push(...auditDeterminismBreak());
   findings.push(...auditHeaderDrift());
+  // engine.381 (builder 2026-12-11): what reached the newsroom this cycle carries no displacement / hardship premise
+  try { findings.push(...require('./hardshipPremise').auditHardshipPremise(cycle, ROOT)); }
+  catch (err) { findings.push({ class: 'audit-input', severity: 'LOW', title: 'hardship-premise check did not run', diagnosis: 'scripts/hardshipPremise.js threw: ' + err.message + '. Every other class ran.' }); }
 
   // V2-runtime classes — need engine-run-log ingest path
   for (const cls of ['phase-skip', 'cohort-collision', 'phase-ordering', 'silent-fail']) {
@@ -707,7 +710,7 @@ function emit(cycle, findings, auditJson, writeMode) {
   }
 
   md += `**Mechanical pass:** ${realCount} entr${realCount === 1 ? 'y' : 'ies'} (HIGH ${summary.HIGH}, MED ${summary.MED}, LOW ${summary.LOW}). 4 V2-runtime classes appended below.\n\n`;
-  md += `**Taxonomy** (9 classes): \`phase-skip\` \`writeback-drift\` \`cohort-collision\` \`math-anomaly\` \`determinism-break\` \`phase-ordering\` \`silent-fail\` \`cross-cycle-debt\` \`header-drift\`.\n\n`;
+  md += `**Taxonomy** (10 classes): \`phase-skip\` \`writeback-drift\` \`cohort-collision\` \`math-anomaly\` \`determinism-break\` \`phase-ordering\` \`silent-fail\` \`cross-cycle-debt\` \`header-drift\` \`hardship-premise\`.\n\n`;
   md += `---\n\n`;
 
   if (realCount === 0 && findings.every(f => f.pending || f.severity === 'INFO')) {

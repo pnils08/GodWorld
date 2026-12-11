@@ -1,0 +1,62 @@
+---
+title: Baylight and Fruitvale Move Plan
+created: 2026-12-11
+updated: 2026-12-11
+type: plan
+tags: [civic, engine, draft]
+sources:
+  - output/beats/Initiative_Tracker.jsonl, City_Treasury.jsonl, Oakland_Sports_Feed.jsonl (C119 dump)
+  - phase02-world-state/applyInitiativeImplementationEffects.js (spend gates :806-845, planInitiativeSpend_ :1213, T7 :662-680)
+  - lib/initiativePhaseContract.js LEGACY_STAGE_CONVERSION (:358-367)
+  - docs/plans/2026-11-27-initiatives-propose-vote-pass-fail.md §M19, §M20
+pointers:
+  - "[[../engine/ROLLOUT_PLAN]] — civic.53 (this plan), civic.54 (the clerk's filings, his call first)"
+  - "[[2026-11-27-initiatives-propose-vote-pass-fail]] — M20: a pass leaves a thing; Baylight closes when the first franchise plays there"
+  - "[[../../world-view/README]] — work list I10, the stadiums rise"
+---
+
+# Baylight and Fruitvale Move Plan
+
+**Builder's words (2026-12-11),** to two questions put to him — (1) should the clerk's folder become real, filings an initiative needs to move a stage, or stay color as ruled 11-29; (2) should Baylight and Fruitvale get a stage so they draw their money week by week: "1. Yes they are looking for the paperwork I guess , 2. Yes As New stadium supposed to be ready for opening day. We I'm Spring , these needs to start moving along"
+
+**Goal:** Baylight and the Fruitvale Transit Hub spend their money and move toward done by the engine's own clock, the A's stadium ready for opening day, and the page reads how far each is built from that record.
+
+**Rows:** civic.53 · **Owner:** engine-sheet
+
+## What the code and the live week say (read 2026-12-11)
+
+- Baylight (INIT-006): passed C83 6-3, signed; phase `construction-active`; Stage blank; $2.1B total, $2.1B left, never drawn; last worked C115. Fruitvale Transit Hub Phase II (INIT-003): passed (C86), MayoralAction `none`; phase `stalled`; Stage blank; $230M / $230M, never drawn.
+- A row spends only when voted and signed, Stage `Standing` or `Delivering`, and in a build or run phase (`applyInitiativeImplementationEffects.js:806-845`). A build's week is `total × capitalShare ÷ buildCycles × tend` (`planInitiativeSpend_`); `buildCycles` is `civicBuildCycles_<domain>` on World_Config, 0–52, build domains only (`civicInitiativeEngine.js:4430`).
+- Both were left with no Stage on purpose at the C108 conversion: Baylight because the feed owns its phase — the Phase-2 correction (T7) turns it `operational` when a franchise's home is Baylight in the feed, and T7 yields on any row with a Stage (civic wake plan ruling 24); Fruitvale by the C111 canon repair (authorized at C86, kept off the stage machine so a rerun cannot send it back to petition).
+- Baylight is outside the city treasury: the opening line reads "Baylight apart — its own tax-increment district" and every treasury path skips it (`isBaylightInitiative_`, `:318-323`, `:562`, `:604`).
+- M20 (ruled 2026-12-01): Baylight "is being built and adds bumps while in that but once done it's a entire hood"; done = the first franchise plays there. The M19 report listed INIT-003 among nine rows that left nothing and may close; this ruling moves it instead.
+- The feed's clock: last season spring training C82–C84, Opening Day C88 ("As win Opening Day vs Angels 8-1"). A's rows read off-season C111–C119. A year on from C88 is C140. C117 front-office row: the A's "open next season at Civis Systems Field"; C102: the Oaks stadium "ready after allstar weekend".
+- The page draws both stadiums part-built at a fixed share (`world-view/places.js`); no record gives a share (work list I10).
+
+## Tasks
+
+| # | Task | Owner | Status |
+|---|------|-------|--------|
+| 1 | Reads before a cut: wiring cards for `applyInitiativeImplementationEffects_` and `civicStageStep_`; what T7 loses when INIT-006 carries a Stage and what replaces it; the live `civicBuildCycles_sports` and `civicBuildCycles_transit` (both are build domains, `civicInitiativeEngine.js:4426`; the dial tops out at 52 Cycles); where a Baylight draw posts with the treasury skipping it; the tend rule on a row no seat has worked since C115; what the approval charge on an unstaged row (`silence`) does to these two today | es | not started |
+| 2 | Put the open calls below to the builder with the numbers from Task 1 | es | not started |
+| 3 | Build on a worktree branch: the two rows staged by the engine's own conversion path (no hand edit of the tracker), the draw, the built share on the row, T7 kept or replaced; every new number a World_Config dial | es | not started |
+| 4 | Bench on SANDBOX, live-synced, PROD vs candidate; PROD | es | not started |
+| 5 | The page reads the built share for both stadiums and the hub (work list I10) | es | not started |
+
+## Open calls (the builder's)
+
+1. Opening day: the feed decides when the season opens. Is the stadium done on the Cycle the feed's first home game lands, whenever that is, or on a set Cycle (a year on from C88 is C140)?
+2. The Oaks building: same rule, on its own date ("after allstar weekend")?
+3. Fruitvale: what is done for the hub — it opens as a place on the map — and by when? The Mayor has not signed it; a draw needs a signed row.
+4. Baylight's money stays apart from the city's general fund, as today?
+5. Does the build need the seats' work to keep pace (tend), or does it run on its clock once moving?
+
+## Acceptance
+
+1. Each fire after PROD, both rows' money left drops by the week's draw and the row carries the Cycle — proven by a live readback.
+2. The A's stadium reads done by the feed's opening day — proven on the bench with a planted season-open row.
+3. The page's stadiums and the hub stand at the share the row gives — page check on the Cycle's dump.
+
+## Changelog
+
+- 2026-12-11 (engine-sheet) — Opened on the builder's word. Live rows, spend gates, the conversion table, T7 and the feed's clock read; nothing built. Five calls open. The clerk's filings are civic.54, his call first.

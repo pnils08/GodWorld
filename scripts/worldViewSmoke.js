@@ -11,6 +11,14 @@ const { chromium } = require('playwright');
   await pg.goto('file://' + require('path').resolve(process.argv[2]), { waitUntil: 'load' });
   await pg.waitForTimeout(6000);
   const out = {};
+  // what this week's data has to show (the same build the page was made from): a target is picked from it, and a
+  // check whose rows the week does not have is skipped with a line, not failed
+  const WV = require('../world-view/build.js'), slugOf = t => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''), skipped = [];
+  const T = { hall: null, link: null, paper: null };
+  WV.hoods.forEach(h => { const placed = bi => h.lay.parcels.some(q => q.b === bi);
+    h.biz.forEach((x, bi) => { if (x.offices && !T.hall) T.hall = { hood: slugOf(h.name), worked: !!x.offices.worked, money: !!x.offices.money, bets: h.people.some(q => q.bets) };
+      if (placed(bi) && (!T.link || (x.night && !T.link.night))) T.link = { n: x.n, hood: h.name, num: String(x.id).replace(/\D/g, ''), night: !!x.night }; });
+    h.people.forEach(q => { if (q.paper && !T.paper) T.paper = slugOf(q.n) + '-' + String(q.id).replace(/\D/g, ''); }); });
   out.hint = await pg.evaluate(() => [document.getElementById('hint').textContent, (document.getElementById('top') || {}).innerText || ''].join(' || ').slice(0, 300));
   await pg.click('#bPeople'); 
   for (const q of ['married', 'POP-00325', 'OakHouse', 'isabel', 'zzzqqq', '']) {
@@ -30,15 +38,15 @@ const { chromium } = require('playwright');
   // city hall lists its seats; someone with a slip this week has it on their page (a second page, with the look-test handle)
   { let dp = await b.newPage({ viewport: { width: 420, height: 800 } }); dp.on('pageerror', e => errs.push('PAGEERR ' + e.message));
     await dp.addInitScript(() => { window.WV_DEBUG = {}; });
-    await dp.goto('file://' + require('path').resolve(process.argv[2]) + '#downtown', { waitUntil: 'load' }); await dp.waitForTimeout(4000);
+    await dp.goto('file://' + require('path').resolve(process.argv[2]) + '#' + (T.hall ? T.hall.hood : 'downtown'), { waitUntil: 'load' }); await dp.waitForTimeout(4000);
     out.hall = await dp.evaluate(() => { const H = __wv.world.H, bi = H.biz.findIndex(x => x.offices); if (bi < 0) return 'no city hall on Downtown'; __wv.biz(bi); return document.getElementById('pName').textContent + ' | ' + document.getElementById('pBody').innerText.replace(/\n+/g, ' / ').slice(0, 2400); });
     out.bets = await dp.evaluate(() => { const d = __wv.world.H.people.find(p => p.bets); if (!d) return 'nobody on Downtown has a slip'; __wv.visit(d.id); return d.n + ' | ' + (/Bets\s*([^]*?)(In their words|This week|$)/i.exec(document.getElementById('pBody').innerText) || ['', ''])[1].replace(/\n+/g, ' / ').slice(0, 200); });
     // a link straight to a business, and into its room (M2); someone named in a printed piece has it on their page
-    await dp.close(); dp = await b.newPage({ viewport: { width: 420, height: 800 } }); dp.on('pageerror', e => errs.push('PAGEERR ' + e.message)); await dp.addInitScript(() => { window.WV_DEBUG = {}; }); await dp.goto('file://' + require('path').resolve(process.argv[2]) + '#place-00041', { waitUntil: 'load' }); await dp.waitForTimeout(4000);
+    await dp.close(); dp = await b.newPage({ viewport: { width: 420, height: 800 } }); dp.on('pageerror', e => errs.push('PAGEERR ' + e.message)); await dp.addInitScript(() => { window.WV_DEBUG = {}; }); await dp.goto('file://' + require('path').resolve(process.argv[2]) + '#place-' + T.link.num, { waitUntil: 'load' }); await dp.waitForTimeout(4000);
     out.link = await dp.evaluate(() => document.getElementById('pName').textContent + ' | ' + __wv.world.H.name + ' | ' + location.hash + ' | ' + (/Last night[^]*?(?=Key people|$)/i.exec(document.getElementById('pBody').innerText) || [''])[0].replace(/\n+/g, ' / ').slice(0, 160));
-    await dp.close(); dp = await b.newPage({ viewport: { width: 420, height: 800 } }); dp.on('pageerror', e => errs.push('PAGEERR ' + e.message)); await dp.addInitScript(() => { window.WV_DEBUG = {}; }); await dp.goto('file://' + require('path').resolve(process.argv[2]) + '#place-00041-inside', { waitUntil: 'load' }); await dp.waitForTimeout(4000);
+    await dp.close(); dp = await b.newPage({ viewport: { width: 420, height: 800 } }); dp.on('pageerror', e => errs.push('PAGEERR ' + e.message)); await dp.addInitScript(() => { window.WV_DEBUG = {}; }); await dp.goto('file://' + require('path').resolve(process.argv[2]) + '#place-' + T.link.num + '-inside', { waitUntil: 'load' }); await dp.waitForTimeout(4000);
     out.room = await dp.evaluate(() => document.getElementById('pBody').innerText.replace(/\n+/g, ' / ').slice(0, 90));
-    await dp.close(); dp = await b.newPage({ viewport: { width: 420, height: 800 } }); dp.on('pageerror', e => errs.push('PAGEERR ' + e.message)); await dp.addInitScript(() => { window.WV_DEBUG = {}; }); await dp.goto('file://' + require('path').resolve(process.argv[2]) + '#who-' + (process.env.WV_PAPER || 'teodoro-villalpando'), { waitUntil: 'load' }); await dp.waitForTimeout(4000);
+    await dp.close(); dp = await b.newPage({ viewport: { width: 420, height: 800 } }); dp.on('pageerror', e => errs.push('PAGEERR ' + e.message)); await dp.addInitScript(() => { window.WV_DEBUG = {}; }); await dp.goto('file://' + require('path').resolve(process.argv[2]) + '#who-' + (T.paper || 'nobody'), { waitUntil: 'load' }); await dp.waitForTimeout(4000);
     out.paper = await dp.evaluate(() => document.getElementById('pName').textContent + ' | ' + (/In the paper\s*([^]*?)(In their words|This week|$)/i.exec(document.getElementById('pBody').innerText) || ['', ''])[1].replace(/\n+/g, ' / ').slice(0, 200));
     await dp.close(); }
   // the day on the street: three parts under the facts; a tap holds one, a second tap lets the day run
@@ -62,11 +70,14 @@ const { chromium } = require('playwright');
   if (/held/.test(out.dayRuns[2])) bad.push('a second tap did not let the day run');
   const outOf = t => Number((/(\d+) out/.exec(t) || [])[1]); if (!(outOf(out.day0[2]) > 0 && outOf(out.dayHeld[2]) > 0 && outOf(out.day0[2]) !== outOf(out.dayHeld[2]))) bad.push('morning and evening have the same people out on Lake Merritt');
   if (!/Elected.*Mayor.*Council.*District 1.*Appointed \(\d+\)/i.test(hallAll)) bad.push('city hall did not list its seats, elected first');
-  if (!/Worked this week.*District \d.*City money this week.*In \$[\d,]+.*The city holds \$/i.test(hallAll)) bad.push('city hall did not show the week\'s council work and money');
-  if (!/^Green & Gold Tavern \| Jack London \| #place-00041 \| Last night/i.test(out.link)) bad.push('a link to a business did not open it');
+  if (!T.hall || !T.hall.worked) skipped.push('no seat worked an initiative this week'); else if (!/Worked this week.*(District \d|Mayor)/i.test(hallAll)) bad.push('city hall did not show the week\'s council work');
+  if (!T.hall || !T.hall.money) skipped.push('no treasury row this week'); else if (!/City money this week.*(In|Out) \$[\d,]+.*The city holds \$/i.test(hallAll)) bad.push('city hall did not show the week\'s money');
+  if (out.link.indexOf(T.link.n + ' | ' + T.link.hood + ' | #place-' + T.link.num + ' |') !== 0) bad.push('a link to a business did not open it');
+  if (!T.link.night) skipped.push('no business was named in a night line'); else if (!/\| Last night/i.test(out.link)) bad.push('a business named in a night line does not list who was there');
   if (!/Back to the front of/.test(out.room)) bad.push('a link into a room did not go inside');
-  if (!/Week \d+/.test(out.paper)) bad.push('a person named in a printed piece does not show it');
-  if (!/\$\d/.test(out.bets)) bad.push('a bettor\'s page did not show their slip');
+  if (!T.paper) skipped.push('nobody on a street is in a printed piece'); else if (!/Week \d+/.test(out.paper)) bad.push('a person named in a printed piece does not show it');
+  if (!T.hall || !T.hall.bets) skipped.push('nobody on city hall\'s street has a slip'); else if (!/\$\d/.test(out.bets)) bad.push('a bettor\'s page did not show their slip');
+  if (skipped.length) console.log('skipped (the week has no such row): ' + skipped.join('; '));
   if (bad.length) { console.error('SMOKE FAIL ' + bad.join('; ')); process.exit(1); }
   console.log('SMOKE PASS');
 })().catch(e => { console.error('SMOKE FAIL', e.message); process.exit(1); });

@@ -51,7 +51,9 @@ function kindOf(tag, text) {
 }
 
 if (!(Number(CYCLE) > 0)) { throw new Error('world-view: output/beats/meta.json has no valid cycle'); }
-const isEvent = r => String(r.Cycle) === CYCLE && r.EventText && !/^CareerState/.test(r.EventTag || '');
+// A `Question` line is words put to one citizen, private to them (engine.338: applyGameNightMoments.js writes the
+// question as the line) — it is not something they did, and is on no card, page, room or count here.
+const isEvent = r => String(r.Cycle) === CYCLE && r.EventText && !/^(CareerState|Question(\||$))/.test(r.EventTag || '');
 const lifeAll = rd('LifeHistory_Log').filter(isEvent);
 const life = lifeAll.filter(r => r.Neighborhood);
 const biz = rd('Business_Ledger');
@@ -173,13 +175,13 @@ const noPop = t => String(t || '').replace(/,?\s*POP-\d+/g, '').trim();
 treasuryRows.forEach(r => { const m = /POP-\d+/.exec(String(r.Note || '')); if (!m || !(Number(r.Amount) > 0)) return; if (!paidOf.has(m[0])) paidOf.set(m[0], []); paidOf.get(m[0]).push('Paid the city $' + Math.round(Number(r.Amount)).toLocaleString('en-US') + ': ' + noPop(r.Note) + ', week ' + CYCLE + '.'); });
 // In the paper (work list I12, builder 2026-11-29 "all sounds cool to me"): a printed piece (archive/ARTICLE_INDEX.jsonl
 // published: true) of this cycle or the one before that names a citizen is on their page — week, headline and byline
-// as the index has them, nothing of the piece itself. A piece that passed the gate and was not printed is not "in the paper".
+// as the index has them, nothing of the piece itself. An id the index attached to another name is not this person. A piece that passed the gate and was not printed is not "in the paper".
 const paperOf = new Map();
 try {
   fs.readFileSync(path.join(__dirname, '..', 'archive', 'ARTICLE_INDEX.jsonl'), 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l))
     .filter(a => a.published === true && (a.cycle === +CYCLE || a.cycle === +CYCLE - 1) && String(a.title || '').trim())
     .sort((a, b) => b.cycle - a.cycle)
-    .forEach(a => { const seen = new Set(); (a.citizens || []).forEach(c => { const id = String((c && c.popid) || '').trim(); if (!/^POP-\d+$/.test(id) || seen.has(id)) return; seen.add(id); if (!paperOf.has(id)) paperOf.set(id, []); const e = { c: a.cycle, t: String(a.title).trim() }; if (String(a.byline || '').trim()) e.by = String(a.byline).trim(); paperOf.get(id).push(e); }); });
+    .forEach(a => { const seen = new Set(); (a.citizens || []).forEach(c => { const id = String((c && c.popid) || '').trim(); if (!/^POP-\d+$/.test(id) || seen.has(id)) return; if (nameOfEarly(id) !== String(c.name || '').trim()) { console.warn('world-view: the article index gives ' + id + ' the name "' + c.name + '", the ledger "' + nameOfEarly(id) + '"; not listed in the paper'); return; } seen.add(id); if (!paperOf.has(id)) paperOf.set(id, []); const e = { c: a.cycle, t: String(a.title).trim() }; if (String(a.byline || '').trim()) e.by = String(a.byline).trim(); paperOf.get(id).push(e); }); });
 } catch (e) { console.warn('world-view: the article index was not read (' + e.message + '); no "in the paper" lines'); }
 function who(id) {
   const L = ledger.get(id), o = {};

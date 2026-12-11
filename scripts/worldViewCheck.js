@@ -207,7 +207,7 @@ function checkWorldView(build, sources, engine, secondBuild, reports = []) {
     const printed = (sources.articles || []).filter(a => a && a.published === true && (a.cycle === +cyc || a.cycle === +cyc - 1) && String(a.title || '').trim());
     let inPaper = 0;
     build.data.hoods.forEach(h => (h.people || []).forEach(p => {
-      const want = printed.filter(a => (a.citizens || []).some(c => c && c.popid === p.id)), got = p.paper || [], left = want.slice(); if (got.length) inPaper++;
+      const want = printed.filter(a => (a.citizens || []).some(c => c && c.popid === p.id && String(c.name || '').trim() === p.n)), got = p.paper || [], left = want.slice(); if (got.length) inPaper++;
       if (got.length !== want.length) fail('paper', `${h.name}/${p.id}`, `${want.length} printed piece(s) name them, ${got.length} on the page`);
       for (const g of got) { const i = left.findIndex(a => a.cycle === g.c && String(a.title).trim() === g.t && String(a.byline || '').trim() === (g.by || '')); if (i < 0) fail('paper', `${h.name}/${p.id}`, `no printed piece names them with this headline: ${String(g.t).slice(0, 60)}`); else left.splice(i, 1); }
     }));
@@ -307,7 +307,7 @@ function checkWorldView(build, sources, engine, secondBuild, reports = []) {
     }
   }
   const households = index(sources.households, 'HouseholdId', 'Household_Ledger');
-  const life = arr(sources.life, 'LifeHistory_Log').filter(r => String(r.Cycle) === String(build.CYCLE) && r.EventText && !/^CareerState/.test(r.EventTag || ''));
+  const life = arr(sources.life, 'LifeHistory_Log').filter(r => String(r.Cycle) === String(build.CYCLE) && r.EventText && !/^(CareerState|Question(\||$))/.test(r.EventTag || ''));
   const reflections = arr(sources.reflections, 'Reflection_Intake');
   const byPerson = new Map(), byReflection = new Map(), shownPeople = new Set();
   for (const row of life) {
@@ -661,7 +661,7 @@ function checkWorldView(build, sources, engine, secondBuild, reports = []) {
     const PARTS = ['morning', 'afternoon', 'evening'], WORDS = /^(employer|their-home|congregation)$/;
     const facts = r => { const t = String(r.EventTag || '').split('|'), tag = pre => { const x = t.find(y => y.indexOf(pre) === 0); return x ? x.slice(pre.length).trim() : ''; };
       return { bc: t.indexOf('bond:called') >= 0, wk: tag('with:'), sh: t.indexOf('shared:both') >= 0, w: PARTS.indexOf(tag('when:')), x: r.EventText, pl: String(r.PlaceId || '').trim() || t.filter(y => y.indexOf('place:') === 0).map(y => y.slice(6).trim()).find(y => y && !WORDS.test(y)) || '', wi: String(r.WithPopId || '').trim() || tag('contactPopId:') }; };
-    const timed = new Map(); for (const r of arr(sources.life, 'LifeHistory_Log')) { if (String(r.Cycle) !== String(build.CYCLE) || !r.EventText || /^CareerState/.test(r.EventTag || '')) continue; const f = facts(r); if (f.w < 0) continue; f.hood = String(r.Neighborhood || '').trim(); if (!timed.has(r.POPID)) timed.set(r.POPID, []); timed.get(r.POPID).push(f); }
+    const timed = new Map(); for (const r of arr(sources.life, 'LifeHistory_Log')) { if (String(r.Cycle) !== String(build.CYCLE) || !r.EventText || /^(CareerState|Question(\||$))/.test(r.EventTag || '')) continue; const f = facts(r); if (f.w < 0) continue; f.hood = String(r.Neighborhood || '').trim(); if (!timed.has(r.POPID)) timed.set(r.POPID, []); timed.get(r.POPID).push(f); }
     // One body (2026-12-10): a person stands on one street and their day is every timed row of theirs this cycle,
     // whichever street the row names (a mover's week on the old street travels with them to the new one).
     let n = 0, walked = 0;
@@ -681,7 +681,7 @@ function checkWorldView(build, sources, engine, secondBuild, reports = []) {
     // inside a business (2026-11-27): every line the page puts inside a business is a row of this Cycle that names
     // that business, on that person's record, word for word, in the row's own part and with the row's own person;
     // parts run morning, afternoon, evening, then untimed; and every row naming a business on a street is inside it.
-    const placed = new Map(); for (const r of arr(sources.life, 'LifeHistory_Log')) { if (String(r.Cycle) !== String(build.CYCLE) || !r.EventText || /^CareerState/.test(r.EventTag || '') || !r.POPID) continue; const f = facts(r); if (!f.pl) continue; if (!placed.has(f.pl)) placed.set(f.pl, []); placed.get(f.pl).push(Object.assign({ id: r.POPID, rn: String(r.Name || '') }, f)); }
+    const placed = new Map(); for (const r of arr(sources.life, 'LifeHistory_Log')) { if (String(r.Cycle) !== String(build.CYCLE) || !r.EventText || /^(CareerState|Question(\||$))/.test(r.EventTag || '') || !r.POPID) continue; const f = facts(r); if (!f.pl) continue; if (!placed.has(f.pl)) placed.set(f.pl, []); placed.get(f.pl).push(Object.assign({ id: r.POPID, rn: String(r.Name || '') }, f)); }
     let inN = 0, inB = 0;
     // (homes and community programs too, 2026-11-28: data.inHome by household id, data.inProg by hood|name with its Program_ID)
     const inHome = build.data?.inHome || {}, inProg = build.data?.inProg || {};

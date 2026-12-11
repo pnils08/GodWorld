@@ -631,6 +631,7 @@ console.log('engine.381 A — a planner past the move-up bar reads moving up');
   assert('engine.381: ...logged opportunity, never cost or displaced', up.reason === 'opportunity', JSON.stringify(up));
   assert('engine.381: ...with the move-up line and tag', /^Relocation-(Drive|Composure)-Up-M$/.test(up.tag || '') && /moving up from Middleton|leaving Middleton for a better fit/.test(up.text || '') && !/housing costs|income fit favored/.test(up.text || ''), JSON.stringify(up));
   assert('engine.381: a planner under the bar is unchanged (cost line, Composure-Down)', down.reason === 'cost' && /Composure-Down/.test(down.tag || '') && /housing costs/.test(down.text || ''), JSON.stringify(down));
+}
 // ═══ engine.381: the week's moves as one count line for the beat ═══
 console.log('engine.381 — MIGRATION_WEEK: the week\'s moves counted, richer vs cheaper by the destination');
 {

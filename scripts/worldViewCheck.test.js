@@ -507,9 +507,13 @@ test('last night, a fine, council work and city money are each the record\'s own
 });
 
 test('in the paper is a printed piece that names them, headline and byline as the index has them', () => {
-  const piece = f => ({ title: 'SYNTHETIC headline', byline: 'SYNTHETIC Writer', cycle: f.build.data.cycle, published: true, citizens: [{ popid: f.person.id }] });
+  const piece = f => ({ title: 'SYNTHETIC headline', byline: 'SYNTHETIC Writer', cycle: f.build.data.cycle, published: true, citizens: [{ popid: f.person.id, name: f.person.n }] });
   { const f = fixture(); f.sources.articles = [piece(f)]; f.person.paper = [{ c: f.build.data.cycle, t: 'SYNTHETIC headline', by: 'SYNTHETIC Writer' }]; f.second = structuredClone(f.build); assert.deepEqual(check(f), []); }
   failsWith(/^paper .*1 printed piece\(s\) name them, 0 on the page/, f => { f.sources.articles = [piece(f)]; });
   failsWith(/^paper .*0 printed piece\(s\) name them, 1 on the page/, f => { f.sources.articles = [Object.assign(piece(f), { published: false })]; f.person.paper = [{ c: f.build.data.cycle, t: 'SYNTHETIC headline', by: 'SYNTHETIC Writer' }]; f.second = structuredClone(f.build); });
   failsWith(/^paper .*no printed piece names them with this headline/, f => { f.sources.articles = [piece(f)]; f.person.paper = [{ c: f.build.data.cycle, t: 'SYNTHETIC other', by: 'SYNTHETIC Writer' }]; f.second = structuredClone(f.build); });
+});
+
+test('an article index id attached to another name is not that person in the paper', () => {
+  failsWith(/^paper .*0 printed piece\(s\) name them, 1 on the page/, f => { f.sources.articles = [{ title: 'SYNTHETIC headline', byline: 'SYNTHETIC Writer', cycle: f.build.data.cycle, published: true, citizens: [{ popid: f.person.id, name: 'SYNTHETIC Someone Else' }] }]; f.person.paper = [{ c: f.build.data.cycle, t: 'SYNTHETIC headline', by: 'SYNTHETIC Writer' }]; f.second = structuredClone(f.build); });
 });

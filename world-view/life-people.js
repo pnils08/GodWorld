@@ -169,7 +169,7 @@ LIFE.people = function (k, list) {
   function theirs(ln, p) { return ln.A === p ? ln.b : ln.a; } // the one of the other household the tie is with
   // where p stands to talk to q: a pace off along the street, further when a household is standing on that side
   function standoff(p, q) { var side = p.z >= q.z ? 1 : -1; return side * (0.95 + (side > 0 ? (q.size ? 1.9 : 0) : (p.size ? 1.9 : 0))); }
-  function hush(p, ln) { if (p.st !== 2) p.xing = null; p.link = ln; p.errand = null; p.at = null; if (p.st === 1) p.tz = p.z + p.dir * 0.35; else p.until = simT + 60; } // come to a stop and wait
+  function hush(p, ln) { if (window.WV_DEBUG && p.errand && p.errand.kind === 'tie') { if (p.errand.ln === ln && p.errand.over && p.s === other(ln, p).s) window.__wvTieMet = (window.__wvTieMet || 0) + 1; else (window.__wvTieWhy = window.__wvTieWhy || []).push(p.errand.ln === ln ? 'talk with the friend before the road' : 'stopped for someone else'); } if (p.st !== 2) p.xing = null; p.link = ln; p.errand = null; p.at = null; if (p.st === 1) p.tz = p.z + p.dir * 0.35; else p.until = simT + 60; } // come to a stop and wait
   function gather(ln) { ln.st = 2; ln.t0 = simT; hush(ln.A, ln); hush(ln.B, ln); }
   function begin(ln) {
     ln.st = 3; ln.t0 = simT; ln.until = simT + 6 + 14 * ln.w + R2() * 6; if (ln.t.keep) ln.until = Infinity; ln.speak = R2() < 0.5 ? 0 : 1; ln.turnAt = 0;
@@ -256,13 +256,14 @@ LIFE.people = function (k, list) {
   }
   function arrive(p, why) {
     if (p.xing && p.xing.ph === 0 && !p.link && Math.abs(p.z - p.xing.z) < 2.2) { p.xing.ph = 1; p.xing.t = simT + 0.7 + R2() * 0.8; p.st = 2; p.v = 0; p.yawT = p.s * Math.PI / 2; return; } // at the crossing: wait at the kerb
-    if (p.xing) { p.xing = null; p.errand = null; } p.st = 0; if (dbg && !p.link && !free(p, p.z, Math.abs(p.x))) dbg.push((why || 'arrived') + ' onto someone at t=' + simT.toFixed(1) + ' #' + p.i + ' z' + p.z.toFixed(2) + ' x' + Math.abs(p.x).toFixed(2) + ' tz' + p.tz.toFixed(2) + ' v' + p.v.toFixed(2));
+    if (p.xing) { if (window.WV_DEBUG && p.errand && p.errand.kind === 'tie') (window.__wvTieWhy = window.__wvTieWhy || []).push('dropped at the crossing ph' + p.xing.ph + ' ' + (why || '') + ' dz' + Math.abs(p.z - p.xing.z).toFixed(1) + (p.link ? ' linked' : '')); p.xing = null; p.errand = null; } p.st = 0; if (dbg && !p.link && !free(p, p.z, Math.abs(p.x))) dbg.push((why || 'arrived') + ' onto someone at t=' + simT.toFixed(1) + ' #' + p.i + ' z' + p.z.toFixed(2) + ' x' + Math.abs(p.x).toFixed(2) + ' tz' + p.tz.toFixed(2) + ' v' + p.v.toFixed(2));
     if (p.link) { p.until = simT + 60; if (p.link.st === 1 && p.link.seeker === p) p.link.st = 2; return; } // come to see someone, or stopped for them
     if (p.errand) { // at their door, or outside their work: stand a while, facing it
       var er = p.errand; p.errand = null;
       if (er.kind === 'tie') { // over the road to someone they know: go up to them if they are still free, as on one pavement
         var tq = other(er.ln, p);
-        if (er.ln.st === 0 && !er.ln.bad && tq.s === p.s && !tq.link && !tq.hold && tq.st !== 2 && !boss(tq).off && Math.abs(tq.z - p.z) < 40) { if (window.WV_DEBUG) window.__wvTie = (window.__wvTie || 0) + 1; er.ln.st = 1; er.ln.seeker = p; er.ln.t0 = simT; p.link = er.ln; p.tz = clamp(tq.z + standoff(p, tq), zMin, zMax); p.laneT = clamp(Math.abs(tq.x), LO, HI); p.dir = p.tz > p.z ? 1 : -1; p.yawT = heading(p); p.st = 1; return; }
+        if (er.ln.st === 0 && !er.ln.bad && tq.s === p.s && !tq.link && !tq.hold && tq.st !== 2 && !boss(tq).off && Math.abs(tq.z - p.z) < 40) { if (window.WV_DEBUG) { window.__wvTie = (window.__wvTie || 0) + 1; if (er.over) window.__wvTieMet = (window.__wvTieMet || 0) + 1; } er.ln.st = 1; er.ln.seeker = p; er.ln.t0 = simT; p.link = er.ln; p.tz = clamp(tq.z + standoff(p, tq), zMin, zMax); p.laneT = clamp(Math.abs(tq.x), LO, HI); p.dir = p.tz > p.z ? 1 : -1; p.yawT = heading(p); p.st = 1; return; }
+        if (window.WV_DEBUG) (window.__wvTieWhy = window.__wvTieWhy || []).push([er.ln.st, tq.s === p.s ? 'side' : 'OTHER-SIDE', tq.link ? 'busy' : '', tq.hold ? 'hold' : '', tq.st, boss(tq).off ? 'off' : '', Math.round(Math.abs(tq.z - p.z))].join(' '));
         settle(p, false); return;
       }
       if (Math.abs(p.z - er.z) < 2.5) { p.at = er; p.yawT = -p.s * Math.PI / 2 + (R2() - 0.5) * 0.3; p.until = simT + 8 + R2() * 14; return; }
@@ -315,7 +316,7 @@ LIFE.people = function (k, list) {
     if (p.spots) { p.routeAll = p.route || null; p.routeBy = [0, 1, 2].map(function (w) { var rt = p.spots.filter(function (sp) { return sp.kind === 'moment' && sp.w === w; }); return rt.length ? rt : null; }); }
   });
   function outIn(p, w) { var u = UNIT[p.i]; return w < 0 || !u || u.keep || !u.timed || !!u.has[w]; }
-  function goOff(p) { if (p.link) endTalk(p.link, 15); p.shun = null; p.brisk = 1; p.errand = null; p.at = null; p.xing = null; p.off = true; p.offT = simT; p.parked = false; }
+  function goOff(p) { if (window.WV_DEBUG && p.errand && p.errand.kind === 'tie') (window.__wvTieWhy = window.__wvTieWhy || []).push('went in for the part of day'); if (p.link) endTalk(p.link, 15); p.shun = null; p.brisk = 1; p.errand = null; p.at = null; p.xing = null; p.off = true; p.offT = simT; p.parked = false; }
   function comeOn(p) { if (p.parked) p.z = p.zKeep; p.off = false; p.parked = false; p.onT = simT; p.errand = null; p.st = 0; p.v = 0; p.tz = p.z; p.until = simT + 1 + R2() * 4; }
   function fadeOf(p) { var b = p.lead || p; return b.off ? Math.max(0, 1 - (simT - b.offT)) : b.onT != null ? Math.min(1, simT - b.onT) : 1; }
   k.setPart = function (w) {
@@ -331,21 +332,24 @@ LIFE.people = function (k, list) {
   k.outNow = function () { var c = 0; list.forEach(function (p) { if (!boss(p).off && !boss(p).offWant) c++; }); return c; };
   function depart(p) {
     var lo = Math.max(zMin, p.z0 - p.amp), hi = Math.min(zMax, p.z0 + p.amp), tz, lane, tries = 0;
+    if (window.WV_DEBUG && p.errand && p.errand.kind === 'tie') (window.__wvTieWhy = window.__wvTieWhy || []).push('set off again elsewhere'); 
     p.at = null; p.errand = null;
     // someone they know is on the street: now and then, go over (the nearer and the closer the tie, the likelier)
-    if (p.links && !p.link && !p.hold && simT >= (p.meetCool || 0) && R2() < 0.45) {
+    var REACH_OVER = (window.WV_DEBUG && window.WV_DEBUG.reach) || 60; // how far along the street a friend across the road is gone over to
+    var FT = window.WV_DEBUG && window.WV_DEBUG.tie; // look-test: every chance to go over is taken, a friend across the road first
+    if (p.links && !p.link && !p.hold && simT >= (p.meetCool || 0) && (R2() < 0.45 || FT)) {
       var best = null, bs = 0;
       p.links.forEach(function (ln) {
         if (ln.bad || ln.st !== 0 || simT < ln.cool) return;
         // (a friend across the road is walked over to as well, by the crossings, half as readily — builder 2026-12-10)
-        var q = other(ln, p), dd = Math.abs(q.z - p.z), across = q.s !== p.s; if ((across && !canCross(p)) || q.st === 2 || q.hold || q.link || boss(q).off || dd > 60 || (!across && dd < 2.5)) return;
-        var sc = ln.w / (1 + dd / 20) * (0.5 + R2()) * (across ? 0.5 : 1); if (sc > bs) { bs = sc; best = ln; }
+        var q = other(ln, p), dd = Math.abs(q.z - p.z), across = q.s !== p.s; if (q.errand && q.errand.kind === 'tie' && q.errand.ln === ln) return; /* they are already on their way over to me */ if ((across && !canCross(p)) || (FT && across && q.st !== 0) || q.st === 2 || q.hold || q.link || boss(q).off || dd > (FT ? 1e4 : across ? REACH_OVER : 60) || (!across && dd < 2.5)) return;
+        var sc = ln.w / (1 + dd / 20) * (0.5 + R2()) * (across ? (FT ? 50 : 0.5) : 1); if (sc > bs) { bs = sc; best = ln; }
       });
       if (best) {
         var bq = other(best, p);
         if (bq.s !== p.s) { // across: to the nearest crossing on the way, over, then to where they are (arrive() takes it from there)
           var fz = clamp(bq.z + standoff(p, bq), zMin, zMax), fcz = XS[0], fcb = 1e9; XS.forEach(function (z) { var c = Math.abs(z - p.z) + Math.abs(z - fz); if (c < fcb) { fcb = c; fcz = z; } });
-          p.errand = { kind: 'tie', s: bq.s, z: fz, ln: best }; p.shop = false; p.xing = { ph: 0, z: fcz }; p.tz = clamp(fcz - p.s * (0.2 + R2() * 0.8), zMin, zMax); p.laneT = LO;
+          p.errand = { kind: 'tie', s: bq.s, z: fz, ln: best, over: 1 }; if (FT && bq.st === 0) bq.until = simT + 150; /* look-test: the friend stays where they stand */ if (window.WV_DEBUG) window.__wvTieOver = (window.__wvTieOver || 0) + 1; p.shop = false; p.xing = { ph: 0, z: fcz }; p.tz = clamp(fcz - p.s * (0.2 + R2() * 0.8), zMin, zMax); p.laneT = LO;
           p.dir = p.tz > p.z ? 1 : -1; p.yawT = heading(p); p.st = 1; if (Math.abs(p.tz - p.z) < 0.3) arrive(p);
           return;
         }

@@ -179,7 +179,7 @@ Nothing else is touched in this job.
 
 ## Changelog
 
-- 2026-12-11 (engine-sheet, S848) — C approved and live (merged to main; Node side). A + the week count re-benching on stage 121 (PROD moved to 121 during the stage-120 pair; that pair: A PASS, POP-00457 Fruitvale → Piedmont Ave in both arms, 'moving up from Fruitvale', Drive-Up, opportunity in b; ledger differs on that row only beyond CitizenBio drift). The week count (MIGRATION_WEEK deck line) approved to build, built on `e381-count`; agy diff review sent. D and E held behind the housing-pressure design.
+- 2026-12-11 (engine-sheet, S848) — C approved and live (merged to main; Node side). A + the week count re-benching on stage 121 (PROD moved to 121 during the stage-120 pair; that pair: A PASS, POP-00457 Fruitvale → Piedmont Ave in both arms, 'moving up from Fruitvale', Drive-Up, opportunity in b; ledger a vs b: that row's LifeHistory / MigrationReason / DialState / MemoryRegisters plus 91 CitizenBio cells — whether those were pre-fire drift was not checked before the full snapshots were overwritten; the stage-121 run settles it). The week count (MIGRATION_WEEK deck line) approved to build, built on `e381-count`; agy diff review sent. D and E held behind the housing-pressure design.
 
 - 2026-12-11 (engine-sheet, S848) — A approved. Cut alone from main on `e381-a` (the reason-block hunk of `698cdff87` and its four move asserts; two fail on main). Planted-pair bench of A alone on SANDBOX 1004 started. B–E held, each to be shown alone.
 

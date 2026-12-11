@@ -82,6 +82,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | pipeline.111 | Organic: Clerk's and Culture director's first ask (or a test ask at the spend unlock). Reporters wake as themselves, 23 of 28 LIVE | live-observing | engine-sheet | [[../plans/2026-11-21-reporters-wake-as-themselves]] |
 | engine.391 | Who the night sees: LIVE @248 + 24 ECL lines; lead to Celeste. Read C120 Sun 2026-12-13 (smoke, first setback/pillar/pilot), then a four-Cycle scandal tally | live-observing | research-build | [[../plans/2026-12-09-who-the-night-sees]] |
 | engine.392 | Fame moves refresh trend and tier: LIVE @249. Read C120 Sun 2026-12-13 (unsighted moved rows = the rule, spread held) | live-observing | research-build | [[../plans/2026-12-10-fame-moves-refresh-trend-and-tier]] |
+| engine.402 | New player at his roster salary, placed by the move's pick: LIVE @256; Valdez queued. Read C120 Sun 2026-12-13 (his mint, hood, log line) | live-observing | research-build | [[../plans/2026-12-11-a-new-player-arrives-at-his-salary]] |
 | civic.51 | Floor ON 12-07, crons back 12-10; C119 closed with the floor empty (14 ticks, no call). Read C120 Sun 2026-12-13: the floor's first week, then close | live-observing | engine-sheet | [[../plans/2026-11-27-initiatives-propose-vote-pass-fail]] |
 | civic.52 | City hall ACTIVE, monitored + debugged (builder 12-10); runs before the fire. Reads: Sun 12-13 no c120 after fire; 12-20 c120 before C121 | live-observing | engine-sheet | [[../plans/2026-12-07-city-hall-before-the-fire]] |
 | pipeline.129 | UNDOCKED two-a-night fixes (builder 12-05): Task 7 merged 12-08; Wed 12-09 read done. Read nightly through Sat 2026-12-12 | live-observing | engine-sheet | [[../plans/2026-12-05-undocked-two-a-night-fixes]] |
@@ -100,14 +101,13 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | engine.397 | Relationship bonds: wake wording LIVE 12-10; fix pack built on e397 (J1–J7 ruled). Bench after Sun 2026-12-13, behind e390 / e393; then PROD | in-progress | engine-sheet | [[../plans/2026-12-10-relationship-bonds-fix-and-deepen]] |
 | pipeline.114 | Flagged piece back to its writer: merged 12-10, code-checked findings only. Read the first live round and Jax's next gated piece | in-progress | research-build | [[../plans/2026-11-20-flagged-piece-back-to-its-writer]] |
 | pipeline.131 | Reporters get what the sheets hold: Cuts 1-6 and 9 live (Cut 9 merged 12-10; first tax day C120). Next Cut 7, then 8, one per live day | in-progress | research-build | [[../plans/2026-12-06-reporters-get-what-the-sheets-hold]] |
-| engine.394 | The sports week reads true: Task 1 LIVE @250 (smoke C120); Task 5 cut built on e394-task5, not landed; next 2 (after Cut 7), 4 | in-progress | research-build | [[../plans/2026-12-10-the-sports-week-reads-true]] |
-| engine.381 | Moves without drama: proposal benched 12-11; nothing approved | in-progress | engine-sheet | [[../plans/2026-12-11-a-move-is-the-memory]] · G-EC51 |
+| engine.394 | The sports week reads true: Task 1 LIVE @250 (smoke C120); Task 5 card swap live 12-11; stance and package lines open; next 2 (after Cut 7), 4 | in-progress | research-build | [[../plans/2026-12-10-the-sports-week-reads-true]] |
+| engine.381 | Moves without drama: A approved 12-11 (a leaver who earns up logs moving up), A-alone bench running, then PROD; B–E held, shown one at a time | in-progress | engine-sheet | [[../plans/2026-12-11-a-move-is-the-memory]] · G-EC51 |
 
 ## 4. Queue — ruled, not started (ready)
 
 | # | Item | State | Terminal | Pointer |
 |---|------|-------|----------|---------|
-| engine.402 | A new citizen is minted at their real salary and placed by it (builder 12-11); the $100k base only when none is known. Valdez waits on it. Plan owed | ready | research-build | [[../plans/2026-12-10-the-sports-week-reads-true]] §Changelog 12-11 |
 | engine.400 | Crime record true-up (builder 12-10): own crime counts, incidents by kind, fines by severity, short weeks marked; dead crime helpers out. Plan at pickup | ready | research-build | [[../research/2026-12-09-grok-crime-system]] |
 | engine.398 | Crime has victims (builder 12-10): a tracked citizen can be a crime victim, more often as the hood's crime rises. Plan at pickup | ready | research-build | [[../plans/2026-12-10-crime-readers-know-the-data-set]] |
 | engine.399 | Save the reported crime count (builder 12-10): the count and rate computed each Cycle reach the sheet for the chief and the desk. Plan at pickup | ready | research-build | [[../plans/2026-12-10-crime-readers-know-the-data-set]] |
@@ -133,6 +133,7 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | engine.352 | Authored citizens' sheet rows and June essence entries read against what he wrote of them (builder 11-17): 43. Read first; each row changes on his word | ready | research-build | `output/production_log_run_cycle_c116_gaps.md` G-EC56 |
 | engine.348 | Workers' records the engine does not yet produce (builder 11-16), e.g. the fire chief's one record. Own session after the worker template | ready | engine-sheet | [[../research/2026-11-15-worker-records-all-tabs]] |
 | civic.50 | Council seats act beyond initiatives (builder 11-14): every move they hold works through one, canvass sets nothing. Design is the builder's; plan at pickup | ready | engine-sheet | [[../reference/AGENT_BOOT_TEMPLATES]] §2 The gap |
+| civic.55 | The mayor acts in the game (builder 12-11): no act on record, C119 statements all paperwork. Build what she does for team and city, not a deletion. Plan first | ready | engine-sheet | `output/civic-voice/mayor_open_c119.json` · `utilities/setupCivicLedgerColumns.js:11` |
 | engine.342 | Media grading plays into the sim (builder 11-14): approval reads one press number for all seats, not how the paper covered each seat. Plan at pickup | ready | engine-sheet | [[../reference/AGENT_BOOT_TEMPLATES]] §2 What moves approval |
 | engine.343 | Street direction scale (builder 11-15): decay is scored against the city average, not a street's own weeks; a notch only when it got worse. Plan at pickup | ready | research-build | `output/production_log_run_cycle_c115_gaps.md` G-EC67, G-EC68 |
 | engine.344 | Bond tab loose ends (builder 11-15): a bond written with a bare name when two citizens share it; two carry a status the engine lacks. Plan at pickup | ready | research-build | `output/production_log_run_cycle_c115_gaps.md` G-EC69, G-EC70 |

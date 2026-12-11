@@ -2,6 +2,6 @@
 
 **PIN:** S844 | Day 252 | Canon C119 | PROD @255 (stage 120; history: DEPLOY_HISTORY §PROD) | next live fire C120 Sun 2026-12-13
 
-**NEXT[research-build]:** pipeline.114 → read 12-11 18:15 write. pipeline.131 → Cut 7, 8. engine.394 → Task 5, 4, 2. Hold: engine.396 (builder 12-11: "Nothing about schools should be touched" — no bench, no push, no live write; branches stay off main). Hold: IA worker.
+**NEXT[research-build]:** pipeline.114 → read 12-11 18:15 write. pipeline.131 → Cut 7, 8. engine.394 → Task 5, 4, 2. Hold: engine.396 (schools untouched). Hold: IA worker.
 
 **NEXT[engine-sheet]:** engine.381 → plan §Order of work: bench the money rule (output/engine-sheet/2026-12-11-e381-bench/rerun3.sh), counts to him, PROD on his go, then the council lens (G-EC64). infrastructure.19 → C120 page check. engine.397 → bench after Sun 12-13. pipeline.110 → read Mon 12-14.

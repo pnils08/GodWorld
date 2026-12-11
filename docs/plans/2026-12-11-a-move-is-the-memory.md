@@ -135,6 +135,7 @@ Nothing else is touched in this job.
 | Review | Lane | Pointer | Result |
 |---|---|---|---|
 | Plan read (5 questions) | agy | `output/antigravity/2026-12-11-review-e381-plan.md` | SHIP-WITH-FIXES — folded: F1.1 (money-only bar), F1.3 (DialState in Acceptance; settled-in moot — every move judged on direction), F2.1 (N1 reworded), F2.3 (graded regex), F4 (drafts already not taken). Rejected with evidence: F3.1 — Elle's Simulation_Ledger Income read $246,097 in every snapshot C115–C117 (`git show 5445df800`, `aa9ee867d`), the engine's own `unit.income`; she is ruling 1's case. Held: F2.2, F2.4, Q5.6 (New concepts) |
+| A + B built diff | agy | `output/antigravity/2026-12-11-review-e381-two-diff.md` | SHIP — every claim checked against the code (scope of the five values, owned planners skipped at `:725`, settled-in now judges a planner-who-earns-up on the hood's direction, no reader of the removed hook, packet preview slots shift). Two test gaps noted, not blocking: the risk-9 precedence and the lateral branch (the code order puts the earns-up check first) |
 | Housing-pressure review and the builder's eight rulings | grok | [[../research/2026-12-08-grok-housing-pressure]] §Note | read-only — claim-checked 12-08 (G-EC51) |
 
 ### Agreed
@@ -162,7 +163,7 @@ Nothing else is touched in this job.
 
 ## Changelog
 
-- 2026-12-11 (engine-sheet, S847) — A shown alone (Elle Lilo before / after); approved. B shown; not yet ruled. agy diff read of A + B sent (`docs/for-claude-review/2026-12-11-es-brief-agy-e381-two-diff.md`).
+- 2026-12-11 (engine-sheet, S847) — A shown alone (Elle Lilo before / after); approved. B shown twice, no yes given; carried on ruling 7 and the 12-11 words that rents don't climb (the line names rents climbing). agy A + B diff read: SHIP. Re-bench of the final cut both arms fresh; then a planted pair (six flagged rows raised past the bar, bench only) for A's acceptance. agy diff read of A + B sent (`docs/for-claude-review/2026-12-11-es-brief-agy-e381-two-diff.md`).
 
 - 2026-12-11 (engine-sheet, S845) — This session's notes removed on instruction. What stands as fact: nothing was approved this session, for PROD or as a ruling. Two commits were added to e381-engine without approval (`52d9da4eb`, `aabca78a7`) and benched (arms b4, b5, both PASS); they are parked, not candidates. Live move code as read: up = income >= 1.5x hood median, 15% a week, no flag; down = only through the planning flag (rent >= half of income, or the score >= 8), 35% a week; a forced sale moves nobody; a flagged owner is skipped. Sandbox code put back to stage 120.
 

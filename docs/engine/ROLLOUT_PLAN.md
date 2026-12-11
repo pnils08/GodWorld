@@ -101,8 +101,9 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | engine.397 | Relationship bonds: wake wording LIVE 12-10; fix pack built on e397 (J1–J7 ruled). Bench after Sun 2026-12-13, behind e390 / e393; then PROD | in-progress | engine-sheet | [[../plans/2026-12-10-relationship-bonds-fix-and-deepen]] |
 | pipeline.114 | Flagged piece back to its writer: merged 12-10, code-checked findings only. Read the first live round and Jax's next gated piece | in-progress | research-build | [[../plans/2026-11-20-flagged-piece-back-to-its-writer]] |
 | pipeline.131 | Reporters get what the sheets hold: Cuts 1-6 and 9 live (Cut 9 merged 12-10; first tax day C120). Next Cut 7, then 8, one per live day | in-progress | research-build | [[../plans/2026-12-06-reporters-get-what-the-sheets-hold]] |
-| engine.394 | The sports week reads true: Task 1 LIVE @250 (smoke C120); Task 5 card swap live 12-11; stance and package lines open; next 2 (after Cut 7), 4 | in-progress | research-build | [[../plans/2026-12-10-the-sports-week-reads-true]] |
-| engine.381 | Moves without drama: A approved 12-11 (a leaver who earns up logs moving up), A-alone bench running, then PROD; B–E held, shown one at a time | in-progress | engine-sheet | [[../plans/2026-12-11-a-move-is-the-memory]] · G-EC51 |
+| engine.394 | The sports week reads true: Task 1 LIVE @250, card swap live; stance lines not approved; 2 built (lands after Cut 7); 4 bench | in-progress | research-build | [[../plans/2026-12-10-the-sports-week-reads-true]] |
+| engine.375 | A business's week is kept: why it grew or shrank, on its own row. Plan written 12-11; two calls for Mike first | in-progress | research-build | [[../plans/2026-12-11-a-business-week-is-kept]] |
+| engine.381 | Moves without drama: A + week count LIVE @257, C live; smoke C120 Sun 2026-12-13. Next: housing pressure from tracked data (design first) | in-progress | engine-sheet | [[../plans/2026-12-11-a-move-is-the-memory]] · G-EC51 |
 
 ## 4. Queue — ruled, not started (ready)
 
@@ -117,7 +118,6 @@ Every job, one line each: what it is and what it waits on or its next step. Hist
 | civic.53 | One system (builder 12-11): all 14 old initiatives onto propose / vote / pass-fail, the old machine off. Baylight is built. Next: the carry-over cut, row by row | ready | engine-sheet | [[../plans/2026-12-11-baylight-and-fruitvale-move]] |
 | engine.378 | Leadership succession (builder 12-05): a faith house whose leader retires or dies gets a new one; nothing in the engine does it. Plan at pickup | ready | research-build | [[../plans/2026-12-06-leadership-succession]] |
 | engine.374 | Weather by neighborhood (builder 12-05): each zone its own sky and range; the climate ranges are his numbers. Plan at pickup | ready | research-build | `docs/for-claude-review/2026-12-04-grok-weather-desk-climate.md` |
-| engine.375 | A business's week is kept (builder 12-05): why it grew or shrank and its spot card, computed in applyBusinessDynamics and dropped. Plan at pickup | ready | research-build | `output/research-build/2026-12-05-grok-scene/fix-map.md` §4 |
 | engine.376 | Crime and hospital detail kept (builder 12-05): cleared-case count behind the clearance rate; why every hospital intake draws illness. Plan at pickup | ready | research-build | `output/research-build/2026-12-05-grok-scene/fix-map.md` §7 |
 | engine.382 | The fund reaches who it is for (12-08, rulings 3–4): priced-out test; off-ledger dollars on record (ruling 2 moot after engine.381). Plan first | ready | engine-sheet | `docs/research/2026-12-08-grok-housing-pressure.md` §Note · G-EC51 |
 | engine.383 | Pressure eases while an initiative is in motion (12-08, ruling 7), no made-up rate. Hook half folded into engine.381 (12-11). Plan first | ready | engine-sheet | `docs/research/2026-12-08-grok-housing-pressure.md` §Note · G-EC51 |

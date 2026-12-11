@@ -56,6 +56,12 @@ pointers:
 | G20 | Stage-from-age was built on purpose (engine.143: "a description of where they are, not a dice promotion"; "No new column"). | docs/archive/plans/2026-08-31-education-loop.md:25, :103, :160 |
 | G21 | Standing rules: no sweeping or constant fills on Simulation_Ledger, diffs only; a column that never moves is scenery. | brainSearch `rule` hits 2026-09-24 (sl-rules) |
 | G22 | Line drift vs the research: the second hire pricing call is runCareerEngine.js:2064 (research :2063), the intake call processAdvancementIntake.js:1209 (research :1208). | grep 2026-12-10 |
+| G23 | The path join, on the stamp's own keys (child's `HouseholdId` → Household_Ledger row → `Members` adults' NetWorth summed, the tax-day `combined`): 39 children 5–17 (non-GAME) in 38 families; 17 families (18 children) sit over their hood's median household NetWorth, 21 under; 3 families hold no adult (NetWorth 0 → public). `HouseholdSavings` is not this number (differs on 683 of 706 active households). Two over-line families are in hoods with 5 and 6 households (Brooklyn, San Antonio); Rockridge's 3 families are all under (Hillside has no tracked pupil). | output/research-build/2026-12-11-e396-design/families.txt (path2.js) |
+| G24 | A private bill of $10k / $20k / $40k per child at a city-median hood: $207k / $413k / $826k across the 17 families; 0 / 0 / 1 family falls under its line after paying; none borrows. | same |
+| G25 | `Funding` moves quality only relative to the city's median Funding (`fundRel`); a raise every hood shares moves nothing. Neighborhood_Demographics is written whole-row in Phase 3 after the drift; `S.treasury` is open from Phase 2 — the public spend can post beside the drift, where Students and Funding are in hand. | updateNeighborhoodDemographics.js:323, :724-737; ensureNeighborhoodDemographics.js:329-350; godWorldEngine2.js:678, :699 |
+| G26 | **Live: hoods at high HousingPressure lose school quality at the step cap every Cycle.** C118→C119: Downtown −0.08, West Oakland −0.09, Fruitvale −0.09, Jack London −0.08, Uptown −0.09, Grand Lake −0.09 (pressure 6.5–10; city median 0). 52 Cycles through the real function with C119 pressure and crime held: West Oakland 7.73 → 4.71, Downtown 7.04 → 4.47, Uptown 6.85 → 4.03, Rockridge 8.29 → 7.29. A public child's score is this number. Gap log G-EC62. | output/beats/prev vs output/beats Neighborhood_Demographics; output/research-build/2026-12-11-e396-design/drift-52.txt (drift.js) |
+| G27 | The same replay with Funding set from city spend at year start: flat per child (every hood 13000) — Rockridge 5.77, low-rent hoods up ~1.2; full rent-scaled — five high-rent hoods at 10, seven low-rent hoods 3.3–3.9; half rent-scaled between. Pressure hoods fall under every mapping. | drift-52.txt |
+| G28 | The 18 draw's once-only mark is `EconomicProfileKey` (the `[Adulthood]` line is compressed away); hire, employer and pay are written only inside that draw. `CareerStage` 'student' is stamped on every under-22. Active non-GAME 18–28: 61 (33 `hs-diploma`, 9 `bachelors`, 7 `associates`, 4 `masters`, 3 `trade-cert`, 2 `some-college`, 2 `doctorate`, 1 `hs-dropout`); 12 hold a [Graduation] line. 8 children turn 18 within two years. | educationCareerEngine.js:1196-1228, :1304-1306; checkForPromotions.js:385; families.txt |
 
 ## Design
 
@@ -178,10 +184,20 @@ pointers:
 - Q4 — Does the city's public spend raise the hood's school Funding (and so quality), or is it only a line on the books? — Task 2 books the line only.
 - Q5 — Where does a master's happen? Proposal from canon only: no place; the existing ladder awards it 22–28; the private bill stops at 18. Does he want a campus or a college-years bill? — none blocked.
 
+**Design findings for the Task 2 redesign and Task 5 (2026-12-11) — nothing built; the calls marked ► are the builder's:**
+- Fixed by the code, no call: the path is decided for every family against one reading of the hood lines before anyone is charged (row order must not move a line); a treasury shortfall is prorated across hoods, never first-come; the public spend posts from Phase 3 beside the drift (G25), the private bill and the `SchoolPath` write stay in Phase 5; the hood line reads every active household with an adult, GAME rows included as tax day does (a median shrugs one outlier).
+- ► How city money becomes hood Funding (G25, G27): a shared raise is inert; flat, half or full rent-scaled each redraw the hood table.
+- ► The pressure fall (G26): boom hoods' schools drop a tenth a Cycle today, before any of this ships.
+- ► Thin hoods (G23): a hood with under N households — its own median, or the city's.
+- ► The bill week: once a year on a set week is the plan's carry-over, not his words.
+- ► `SchoolPath` header on Household_Ledger.
+- ► Task 5: 26 / 52 / 104 Cycles — running total or per step; does an enrolled student hold a job and pay; where Oakland Private College and the private grade / high school sit (canon: Laurel holds the sole campus); do today's 61 adults 18–28 keep the old [Graduation] (G28).
+
 **Not opened:** `credentialBand_`, `citizenDerivation.js:232`, Discord / dashboard / worldEvents / storyHook readers, Heritage_Ledger, the slice's people source, the economy slice's treasury lines.
 
 ## Changelog
 
+- 2026-12-11 (research-build) — Design read for the Task 2 redesign and Task 5, at the line and on the C119 data (G23–G28; proofs output/research-build/2026-12-11-e396-design/). Found live: pressure hoods' school quality falls at the cap each Cycle (G26, G-EC62). Calls put to the builder (§Open questions, 2026-12-11 block); no design written past what the code fixes.
 - 2026-12-10 (research-build) — Builder confirmed enrollment by the birthday draw + parents' work and the K–12 line for private college ("That's sounds right"). Task 5 (college years) added; Q5 closed.
 - 2026-12-10 (research-build) — Builder on Q5: named public and private schools and colleges; college free; 26 / 52 / 104 Cycles for associates / bachelor's / master's. Follow-ups asked.
 - 2026-12-10 (research-build) — Builder ruled the Q1 follow-ups (each hood's own median NetWorth line; city books the public spend now, feeding Funding; move math later) and Q3 (snap). Task 2 redesign proceeds on these.

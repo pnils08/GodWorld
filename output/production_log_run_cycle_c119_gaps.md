@@ -415,3 +415,10 @@ Bench C122 (SANDBOX 1004 @301, engine.369 Cut 2, 2026-12-08): POP-00863, Status 
 - **What:** `generateCitizensEvents.js:4617` multiplies a `source:sports` entry's weight by the citizen's fandom dial (engine.208: "fandom is the selector"), then `balanceContentLedgerPoolWeights_` (`:66-106`, called `:4712`) gives each PoolKey the same mass and shares it inside the key by row weight — a factor every row in a key carries cancels. Every live `sports.*` pool is all `source:sports`, so a fan and a non-fan draw those pools at the same odds. The coded sports lines outside the library still lean.
 - **Seen:** agy 2026-12-11 (`output/antigravity/2026-12-11-review-e393-plan.md` F6.1), read at the line by es.
 - **Not done:** engine.393 Builder question 1 carries the lean for the new sports-week pools (a fandom term on the rows); the live `sports.*` pools need the same, or the balance a per-key dial factor — the builder's word.
+
+### G-EC62 [engine] Hoods under housing pressure lose school quality at the step cap every Cycle — MEDIUM (research-build, engine.396 design read)
+
+- **What:** `driftNeighborhoodEducation_` (updateNeighborhoodDemographics.js:706-757) charges quality `−(housingPressure − city median)/5`; the city median pressure is 0 and the growth hoods sit at 6.5–10, so the cause alone is −1.3 to −2 against a ±0.1 step cap — the cap is the fall. No funding or crime term offsets it.
+- **Seen:** live C118→C119 SchoolQualityIndex: Downtown 7.12→7.04, West Oakland 7.82→7.73, Fruitvale 7.11→7.02, Jack London 7.22→7.14, Uptown 6.94→6.85, Grand Lake 7.00→6.91. 52 Cycles through the real function, C119 pressure and crime held: West Oakland 4.71, Downtown 4.47, Jack London 4.50, Uptown 4.03, Grand Lake 4.05, Fruitvale 4.09 (`output/research-build/2026-12-11-e396-design/drift-52.txt`). Each minor's `SchoolQuality` copies it; the 18 draw adds nothing under 6.
+- **Not done:** no change. Whether growth pressure should cost a hood its schools, and how hard, is the builder's (put to him with engine.396, 2026-12-11).
+

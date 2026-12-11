@@ -1,0 +1,117 @@
+---
+title: Relationship Bonds Fix and Deepen Plan
+created: 2026-12-10
+updated: 2026-12-10
+type: plan
+tags: [engine, draft]
+sources:
+  - docs/for-claude-review/2026-12-10-agy-relationship-bonds-system-review.md (agy, HOLD; every claim checked at the line below)
+  - phase05-citizens/bondEngine.js, bondPersistence.js, runRelationshipEngine.js
+  - utilities/compressLifeHistory.js (nudgeBondIntensity_), lib/wakePerception.js (BOND_PHRASE, loadBonds)
+  - scripts/buildCitizenBondGraph.js, scripts/mintCanonBonds.js
+  - phase01-config/engine94SheetContract.js:859-880 (the bond dials)
+  - output/beats/Relationship_Bonds.jsonl (C119, 848 rows)
+pointers:
+  - "[[../engine/ROLLOUT_PLAN]] — engine.397"
+  - "[[2026-11-21-a-moment-has-a-place]] — engine.356: shared moments, the bond dials, builder 11-24 'Marriage at 10 weeks is good'"
+  - "engine.344 (research-build): the two bare-name rows and the two `ended` rows — not built here"
+---
+
+# Relationship Bonds Fix and Deepen Plan
+
+**Builder's words (2026-12-10):** "world-view assign to es, and es will do agy relationship bond review and build" (relayed in rb's note; confirmed in session: picked "Relationship bonds").
+On courtship length, asked whether a new romance should start at the dating level (about ten weeks to marriage): "10 cycles  is a bit long for and 1 cycle is acceptable but maybe shouldn’t be the norm ?"
+Earlier (2026-11-24, engine.356): "Marriage at 10 weeks is good".
+
+**Goal:** the bond system does what its own rules say — a romance has a courtship, an off-record courtship can mature, a wake's word about a person moves the bond the right way, a cron is told truly who each person is to it, a feud can end — and the deeper work (breakups, dials in who matches, bond lines on the line library) is cut into tasks that each wait on a ruling.
+
+**Rows:** engine.397 · **Owner:** engine-sheet
+
+## Tasks
+
+| # | Task | Owner | Status |
+|---|------|-------|--------|
+| 1 | Check every agy claim at the line | es | done — §Reviews reconciled |
+| 2 | Courtship: a friendship that turns romantic gets a courtship of the ruled length (dial on World_Config), `bondEngine.js:2493-2531`. J1 ruled: dial `bondRomanceCarry` 0.5 (1 = today) | es | built on e397 `e5dddaf63` — bench owed (Task 9) |
+| 3 | Off-record courtship no longer fades for the partner's absence (`bondEngine.js` fade block ~:984): it loses 0.5 a week (`bondFadeOneAbsent`) against a 10% chance of +0.25 (`bondRomanceStepChanceApart`), so it can never reach 8. Engineering fix under builder ruling 12 (2026-10-19: GC courtship "System needs a boost if life") | es | built on e397 `e5dddaf63` — bench owed |
+| 4 | Wake-to-bond nudge (`compressLifeHistory.js:455-478`): active bonds only; no `lastUpdate` stamp on a ±0.25 nudge; on a feud the sign flips (J2 ruled) | es | built on e397 `e5dddaf63` — bench owed. A dormant bond still takes a nudge (a warm thought is how it climbs back to 3 and wakes); only a status the engine does not tick is skipped |
+| 5 | Wake wording (`lib/wakePerception.js:376-431`): a phrase for every bond type; dating is not "partner in life"; the three shown are not only the three strongest. Wording ruled (J4). Node only: live on commit in the 24/7 wakes, so words approved first, then a dry run through the real wake script. Eight callers take the `{pairs}` return (citizen-wake, citizen-exchange ×2, citizenVoice ×2, personaProvider, discord-reflection, bondTargetMatch): changing which three are shown changes who a wake can name as a bond target | es | done `79bc54183` — live on main; wording only, which three are shown unchanged (changing it changes who a wake can name: a builder call, not taken). Read on live rows for seven citizens |
+| 6 | A feud can end (`resolveRivalry_` has no caller; `pendingConfrontations` has no reader). J3 ruled: outcome weights on World_Config, neutral = no ending | es | designed, not built — §Task 6 design; waits on J5, J6 |
+| 7 | Dead reads: `allianceBenefits` is computed after its one reader (`godWorldEngine2.js:736` vs `:770`); arcs carried from earlier Cycles are not loaded until Phase 8. Decide per item: move, read last Cycle's, or remove | es | not started — the alliance boost has never been applied; switching it on is a new live effect (J7) |
+| 8 | Small drift: bond graph serves `dormant` as live (`buildCitizenBondGraph.js:8-22`); `mintCanonBonds.js:87` still refuses `retired`, `:70` retype list short; `generateBondSummary_` omits family; `diagnoseBondEngine` reads the wrong column and an undeclared name; Reflection_Intake row 1 has 8 headers for 11 written columns | es | built on e397 `e8b87ea9d` (graph, canon-bond script: Node, live at the merge; summary, diagnose: bench). Reflection_Intake header left: `lib/wakePerception.js:1508` pins the 8-cell row |
+| 9 | Bench Tasks 2–4, 6–7 on SANDBOX, live-synced, PROD vs candidate; PROD. After Sun 2026-12-13 (engine.369 Task 3, engine.390 and engine.393 are queued on the sandbox first) | es | not started |
+| 10 | Deeper, each its own cut and ruling: breakups; a strained marriage counts toward divorce, a bitter split leaves a tension; the six unused dials in who meets, clicks, clashes, mentors; `bond.*` pools on Event_Content_Ledger (lines: grok drafts, agy checks, builder approves word for word); city-view tie words | es | held — rulings first |
+
+## Builder calls (ruled 2026-12-10, option labels verbatim)
+
+- J1 → "About a month (Recommended)" — offered as: a new romance keeps half of the closeness the friendship had above the dating line; closest friends roughly 2 to 4 weeks, ordinary friends 6 to 8; a one-week wedding only on the rare lucky week; the number on the settings sheet.
+- J2 → "Anger heats, calm cools (Recommended)" — for rivalries, tensions and sports rivals the direction flips; friendships and family stay.
+- J3 → "Yes, by the pair's dials (Recommended)" — after a confrontation composure and warmth weigh the outcome: most carry on, some truce, some cut off for good, rarely allies; a line on both lives, the newsroom can see it; chances on the settings sheet.
+- J4 → "Approve as written" — sports rival 'a sports rival you trade barbs with'; tension 'someone things are tense with'; neighbor 'a neighbor you know'; mentor 'a mentor or protégé'; festival 'someone you met at a festival'; dating 'someone you're seeing'; married 'your spouse'.
+
+
+| # | Call | Evidence |
+|---|---|---|
+| J1 | How long a courtship usually runs, and how rare the one-week wedding is | Recounted on the C119 dump: 421 active friendships, 219 at or past the marriage line (8). Of the 27 between an unmarried man and woman, 12 are at 8+: a flip there weds the next Cycle. Live: Ezekiel Campbell and Grace Yamamoto, "more than friends" C118, married C119. Flips below 8 grow 0 to 0.5 a week (7.16→7.41, 7.41→7.91, 6.6→6.6). Standing: engine.66e (builder) "romance moves by CHANCE, not schedule … no timeline everyone is forced to walk" (`bondEngine.js:836-841`) — so no minimum-time rule; the lever is where a new romance starts, a World_Config dial whose neutral value is today |
+| J2 | A citizen's angry thought about a rival: does it heat the feud or cool it | Today it cools it (−0.25) and a calm thought heats it (+0.25), `compressLifeHistory.js:471` |
+| J3 | Should a feud be able to end after a confrontation (truce, clean cut, rarely allies), weighted by the pair's dials | Recounted: 33 of 53 rivalries at 10 (41 at 8+), 4 of 6 sports rivals at 10; 54 of the 65 feud rows carry a confrontation note; the ending code exists and is never called. Builder 11-24: "lower it so we don't get eveyone hating each other but it's ok to have some rivalries" |
+| J4 | The words a cron hears for a sports rival, a tension, a neighbor, a mentor, a festival acquaintance, someone they are dating | Today five types fall to "someone close to you" / "someone you know"; dating at 5+ reads "your partner in life" |
+
+## Task 6 design (es 2026-12-10; nothing built)
+
+Read: `checkConfrontationTriggers_` (`bondEngine.js:1662`) fires at 8+, takes 2 off, rests 6 Cycles (`CONFRONT_ADAPT`); a rivalry or a tension gains 1.5 in every week both lived (`bondWeeklyRival`). `resolveRivalry_` (`:2010`) as written cannot be called as is:
+- **Truce** sets a tension at 3 — which gains 1.5 a shared week and is a rivalry again at 6, two weeks on. A truce needs its own rule: a bond carrying the truce note takes no weekly feud growth; it moves only by crossed paths (+0.1) and the two citizens' own thoughts (the J2 nudge), and settles to professional at 2 as any tension does.
+- **Cut off** sets `severed` — which the loader skips next Cycle (`bondPersistence.js:191`), so the Phase 10 replace drops the row and the pair can meet again as strangers. "For good" needs the row kept: read every reader of `S.relationshipBonds` for a status check before the loader keeps severed rows.
+- **Allies** sets an alliance at 6: works as written.
+- The roll: after a confrontation, `rng() < bondFeudEndChance x pair factor` (composure + warmth of both, `bondDialPos_`), then the outcome by three shares. `bondFeudEndChance` 0 = no roll, no draw (today). A line on both lives (tag `Bond`), a FEUD_ENDED story hook.
+
+## Acceptance
+
+1. A friendship that turns romantic on the bench marries no sooner than the ruled courtship allows, except at the ruled rare rate — proven by a bench fire with planted close friendships.
+2. The live off-record courtship (POP-01233) stops losing closeness in a week she lived — bench fire, row read.
+3. An `ended` row is not nudged; a ±0.25 nudge appends no history row — bench fire with planted Reflection_Intake rows.
+4. A cron's bond line names a sports rival, a tension and a dating partner by their own phrase — `loadBonds` run against live rows.
+5. With nothing ruled changed, every other bond row is equal PROD vs candidate.
+
+## Reviews reconciled
+
+| Review | Lane | Pointer | Result |
+|---|---|---|---|
+| Bond system end to end | agy | `docs/for-claude-review/2026-12-10-agy-relationship-bonds-system-review.md` | HOLD — P1 1–5 and P2 6, 8 true at the line; P2 7 overstated; §3 design held for rulings |
+
+### Agreed
+
+| # | Item | Held by | Sources |
+|---|---|---|---|
+| A1 | Flip keeps closeness; marriage the next Cycle at ≥8. Live: BOND-BC715A61 8.05, BOND-3209495C 8.88, both flipped C119 | agy · es | review §2 P1.1; `bondEngine.js:2493-2531` |
+| A2 | The `GC:` courtship row fell 5.5 → 3.5 over C115–C119 | agy · es | review §2 P1.2; C119 dump row 4us7um5g |
+| A3 | Nudge has no bond-type sign, no status check, stamps `lastUpdate` | agy · es | review §2 P1.3; `compressLifeHistory.js:455-478`, `:850-860` |
+| A4 | Seven phrases for eleven types; fallback "someone close to you"; top three by closeness only | agy · es | review §2 P1.4; `wakePerception.js:376-386`, `:420`, `:424` |
+| A5 | `resolveRivalry_` zero callers; `pendingConfrontations` read only for a count | agy · es | review §2 P1.5; grep over phase*, utilities, scripts, lib, dashboard |
+| A6 | `allianceBenefits` written at Phase5-Bonds, read only at Phase5-Relationships, which runs first | agy · es | review §2 P2.6; `runRelationshipEngine.js:681`, `bondEngine.js:1772` |
+| A7 | Loader skips only resolved / severed (2 `ended` rows load); graph's inactive list lacks dormant; mint script refuses retired; summary omits family; diagnose reads index 5 and `dirSheet`; intake dump has 8 headers | agy · es | review §2 P2.8; `bondPersistence.js:191`, `buildCitizenBondGraph.js:8-22`, `mintCanonBonds.js:70,87`, `bondEngine.js:1794-1800`, `:3297-3306` |
+
+### Needs proof
+
+| # | Item | Proof |
+|---|---|---|
+| N1 | agy P2.7 "every Phase 5 read of eventArcs sees []" — overstated: Phase 3 (`generateCrisisBuckets.js:450,493`) and Phase 4 (`generationalEventsEngine.js:1732-1791`) push this Cycle's new arcs before Phase 5. What Phase 5 misses is arcs carried from earlier Cycles (`v3preLoader.js:234`, Phase 8) | a bench fire logging `S.eventArcs.length` at Phase5-Bonds |
+| N3 | agy §3 premises not yet checked: the bond engine reads 3 of 9 dials; the line library exposes 4 dial fields and one bond flag; about 12 coded contact lines | read at Task 10 pickup |
+| N4 | Task 8 items read but not traced: that a `lastUpdate` stamp appends a history row (`saveV3BondsToLedger_`); that retired citizens bonding is on PROD; the live Reflection_Intake header (the dump shows 8) and what owns it | read before each cut |
+| N2 | Why the `GC:` partner counts as absent (agy: never in the active pool) — the fall is on the row; the cause is read, not yet traced to the pool builder | wiring card for the active pool before the cut |
+
+### New concepts
+
+| # | Item | Status |
+|---|---|---|
+| C1 | Six unused dials in meeting, chemistry, clashes, mentorship (review §3.1) | held — Task 10 |
+| C2 | Breakups; relational strain toward divorce; bitter split leaves a tension (§3.2) | held — Task 10 |
+| C3 | `bond.*` pools, five more dials and four relational flags on the line library (§3.3) | held — Task 10 |
+| C4 | Exchanges fire on a fresh confrontation or new courtship; city-view cues (§3.4) | held — Task 10 |
+
+## Changelog
+
+- 2026-12-10 (engine-sheet, S836) — Built: Tasks 2-4 and 8 on e397 (engine397Bonds 37/37; the 75 suites loading these files as main); Task 5 live on main. Task 6 designed: truce and cut-off cannot run as `resolveRivalry_` wrote them. Open: J5 numbers, J6 lines, J7 alliance boost.
+- 2026-12-10 (engine-sheet, S836) — Builder ruled J1–J4 (labels verbatim above). Queue note: e390 and e393 (own branches, ahead on the sandbox) also edit bondEngine.js, wakePerception.js and godWorldEngine2.js — e397 lands after them, merged with main in its worktree.
+- 2026-12-10 (engine-sheet, S836, later) — Advisor read: counts recounted from the C119 dump (J1, J3 evidence corrected); engine.66e found — no timer, the lever is where a romance starts; Task 3 rests on ruling 12; Task 5's callers listed; N3, N4 added. Cuts go in a worktree; every ruled change is a dial neutral at today's value.
+- 2026-12-10 (engine-sheet, S836) — Opened. Row claimed on the builder's pick. Claims checked at the line: seven true, one overstated (N1). Four builder calls open (J1–J4). Nothing built.

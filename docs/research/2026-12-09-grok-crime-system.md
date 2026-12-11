@@ -1,3 +1,55 @@
+---
+title: grok review — crime system, what the world can track
+created: 2026-12-09
+updated: 2026-12-10
+type: research
+verdict: watch
+tags: [engine, crime, justice, newsroom, research]
+sources:
+  - grok lane, read-only review (moved here from docs/for-claude-review/ 2026-12-10)
+  - research-build check at the line 2026-12-10 (Sonnet checker per claim; rb re-opened the corrections and the load-bearing lines)
+pointers:
+  - "[[index]] — registered"
+---
+
+## Builder ruling (2026-12-10, verbatim)
+
+Asked who should see the reported count and the tracked / other arrest split: "the way it comes out in media is that is a tracking error , when in fact its that \"civis\" engine doesnt track every citizen , so tier 5 citizens make up for most if the crime but their life is not tracked like a tier 1-4, but as crime numbers rise the threat of crime effecting tier 1-4 increases, so the crons tend to see these as data discrepancies but its not understanding the data set"
+
+Reading: the readers (desks, chief, DA) must be told what the numbers are — Civis Systems tracks a share of the city; most arrests are residents it does not follow; that is the city, not a gap — and that rising crime raises the risk to tracked citizens. Fix the words and the split the readers get, not the engine's rarity.
+
+
+Later the same day, on the open questions:
+- A tracked citizen's own crime (a moral test turned crime): **"Count it"** — it adds to the hood's incidents and can become a charge and a court case (today it moves only the map's CrimeIndex and files a hook).
+- Arrest base: **"All crime"** — no change; arrests stay drawn from all incidents (the 09-29 rarity stands).
+- Incident kinds: **"Split by kind"** — property, violent, disorder.
+- Fines and the census: **"Fines by severity"** and **"Mark short weeks"** — a cleared unnamed charge is priced by its kind's severity, not all minor; a week the model came up short shows on the census row.
+- Also ruled earlier today: a victim path (engine.398), save the reported count (engine.399); how Civis's measurement reaches readers is a design session (pipeline.133).
+These four ride one engine row, engine.400, with the dead-helper and stale-header cleanup.
+
+## Checked at the line (research-build, 2026-12-10)
+
+Line numbers drifted since grok read the code (beatSliceKit 957/961 → 1002/1008; chaosCarsEngine 897-939 → ~954-1013; careJusticeAccounting 407 → 404; godWorldEngine2 748/2476 → 750/2481); substance unaffected. No finding fixed or tracked (ROLLOUT_PLAN / ARCHIVE, git log since 12-09). rb re-opened: beatSliceKit.js:1008, workerWake.js:69-70, updateCrimeMetrics.js:698, Care_Justice_Census C110–C119.
+
+| # | grok claim | Verdict | Evidence |
+|---|---|---|---|
+| 1 | Hood safety line says "none tracked" when tracked is 0 | **held** — hood lines only; the city line already splits tracked / other | beatSliceKit.js:1002, :1008; city :1029 |
+| 1b | Lost write is a separate case | held, nuance — it has its own words only when occupancy > 0 | beatSliceKit.js:1008 |
+| 2 | Chief's / DA's census block omits Tracked / OtherResidentIntakes; city table uses TotalIntakes | held | workerWake.js:343, :403 |
+| 2c | highLow drops a column unless every hood is numeric, so Hotspot vanishes | **held, worse** — Hotspot is blank on 21 of 22 hoods by design (ensureCrimeMetrics.js:37), so it never shows | workerWake.js:69-70 |
+| 3 | Reporting rate and reported count computed, then dropped; incidentCount is the true count; charges run on it | held | updateCrimeMetrics.js:682-710; careJusticeService.js:265-281 |
+| 3c | Story seeds see the gap; packet and world summary do not | held | applyStorySeeds.js:826-837; buildCyclePacket.js:518-544; buildWorldSummary.js:397 |
+| 3d | Missing context reads as a calm city | held; `||` also swallows a real 0 (not shown to occur) | applyStorySeeds.js:255-259 |
+| 4 | Unnamed arrests fined as minor at hood median; hood with no median skipped silently | held | judicialLifecycle.js:500-524, :519, :707 |
+| 4c | Safety slice joins COURT-NAMED only; chief's filter takes COURT | held | beatSliceKit.js:910; workerWake.js:412 |
+| 5 | A short model zeroes "other" and revises total up, log line only | held — by design (care-and-justice-system.md:486) | careJusticeService.js:349-363 |
+| 6 | Moral-test crime adds nothing to incidents / court; cap 3 | **held, incomplete** — it does move the map's CrimeIndex (pulse fold, runConductEngine.js:351 → neighborhoodPulseMap.js:50-52) and Serious / Grave files a safety hook (:332-345) | runConductEngine.js:92 |
+| 6b | Named arrests from the cop-car binomial on tracked share | held; grok omits the World_Config exposure dial (`p = share * dial`) | chaosCarsEngine.js:1005-1009 |
+| 7 | Dead helpers: getCrimeProfile_, getHighCrimeNeighborhoods_, seedCrimeMetricsFromProfiles_ (0 callers); conduct header "inert until DialState deploys" stale; 0 → 0.35 / 8 fallbacks unreachable under the clamps | held | ensureCrimeMetrics.js:425, :547, :579-586, ~227; runConductEngine.js:44 |
+| 8 | Second phase-runner copy at godWorldEngine2.js:2476 | resolved — dry-run / replay only (`runCyclePhases_`) | godWorldEngine2.js:2481 |
+
+**New (checker, rb confirmed the first):** tracked arrests are 0 in every hood, every Cycle C110–C119 (Care_Justice_Census), Judicial_Ledger empty — "none tracked" is every hood line every week. That is the 2026-09-29 ruling's rarity ("so we don't end up arresting everyone", care-and-justice-system.md:534), ~1 named arrest per 15 Cycles at dial 1.0.
+
 # grok review — crime system, what the world can track (2026-12-09)
 
 Read-only. Live tree only (`phase*`, `utilities`, `scripts`). Legacy snapshots were not treated as running code. No sheet read, no cycle, no wiring card.

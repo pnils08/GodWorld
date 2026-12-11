@@ -16,10 +16,19 @@ const civ = require('./cron-civic-run');
 const D5 = { officeId: 'COUNCIL-D5', agentDir: 'civic-office-council-d5', district: 'D5', popid: 'POP-00043', holder: 'Janae Rivers' };
 const sha = (x) => crypto.createHash('sha256').update(typeof x === 'string' ? x : JSON.stringify(x)).digest('hex');
 
-test('the switch ships empty', () => {
-  assert.equal(seatWake.SEAT_LIVE.size, 0);
-  assert.equal(seatWake.isSeatLive('COUNCIL-D5'), false);
+// builder 2026-12-10 ("New setup"): COUNCIL-D5 is on the switch, the other eight seats are not. The inert checks below run
+// with the switch emptied for their span (off()): what a seat not on the list gets is what every seat got before.
+test('the switch: COUNCIL-D5 only, the door-knock off', () => {
+  assert.deepEqual([...seatWake.SEAT_LIVE], ['COUNCIL-D5']);
+  for (let i = 1; i <= 9; i++) assert.equal(seatWake.isSeatLive('COUNCIL-D' + i), i === 5);
+  assert.equal(seatWake.isSeatLive('MAYOR-01'), false);
+  assert.equal(seatWake.CANVASS_LIVE.size, 0);
 });
+async function off(fn) {
+  const was = [...seatWake.SEAT_LIVE];
+  seatWake.SEAT_LIVE.clear();
+  try { return await fn(); } finally { was.forEach((x) => seatWake.SEAT_LIVE.add(x)); }
+}
 
 // ---- the move gate: a seat's legacy moves get the verdicts they got before (no seat-template flag) ----
 test('inert: validateDatawakeMoves on a seat\'s legacy moves — same verdicts; the one deliberate change: a program already filed this week is refused (builder 2026-12-01)', () => {
@@ -120,7 +129,7 @@ test('inert: askWorker hands a reporter\'s question over as "<name>, Bay Tribune
 });
 
 // ---- the Thursday work wake: COUNCIL-D5's office pack, as before ----
-test('inert: autoPackages still makes COUNCIL-D5\'s Thursday office pack', () => {
+test('inert: autoPackages still makes COUNCIL-D5\'s Thursday office pack', () => off(() => {
   const ww = require('./cron-work-wake');
   const agents = fs.mkdtempSync(path.join(os.tmpdir(), 'seat-inert-agents-'));
   try {
@@ -136,10 +145,19 @@ test('inert: autoPackages still makes COUNCIL-D5\'s Thursday office pack', () =>
     assert.equal(p.office, 'COUNCIL-D5');
     assert.deepEqual(p.dataNodes, ['office-week', 'civic-office']);
   } finally { fs.rmSync(agents, { recursive: true, force: true }); }
+}));
+test('live: with COUNCIL-D5 on the switch, autoPackages makes her no Thursday pack (her weekday turn is the seat wake)', () => {
+  const ww = require('./cron-work-wake');
+  const agents = fs.mkdtempSync(path.join(os.tmpdir(), 'seat-live-agents-'));
+  try {
+    const map = { offices: [Object.assign({ title: 'City Council District 5', faction: 'OPP' }, D5)], projects: [] };
+    const ledger = [{ POPID: 'POP-00043', Name: 'Janae Rivers', ClockMode: 'CIVIC', RoleType: 'Council Member', DialState: '' }];
+    assert.deepEqual(Object.keys(ww.autoPackages(117, {}, { ledger, officeMap: map, named: new Set(), agentsDir: agents })), []);
+  } finally { fs.rmSync(agents, { recursive: true, force: true }); }
 });
 
 // ---- the floor: every seat opens with its own persona files, as before ----
-test('inert: civicFloor asks every seat with its persona files as the system turn', async () => {
+test('inert: civicFloor asks every seat with its persona files as the system turn', () => off(async () => {
   const floor = require('./civicFloor');
   const lib = require('../lib/civicMolds');
   const seats = []; for (let i = 1; i <= 9; i++) seats.push({ officeId: 'COUNCIL-D' + i, holder: 'Holder ' + i, district: 'D' + i, agentDir: 'civic-office-council-d' + i, model: 'm' + i });
@@ -162,10 +180,10 @@ test('inert: civicFloor asks every seat with its persona files as the system tur
     assert.equal(r.items, 1);
     for (let i = 1; i <= 9; i++) assert.equal(systems['m' + i], 'persona:civic-office-council-d' + i);
   } finally { fs.rmSync(root, { recursive: true, force: true }); }
-});
+}));
 
 // ---- runDatawake's rota and its route: the seats on the elected rota, the workers on theirs, nobody on the seat template ----
-test('inert: the datawake rota — the ten elected seats on their rota, none on the workers\' rota, none routed to the seat template', () => {
+test('inert: the datawake rota — the ten elected seats on their rota, none on the workers\' rota, none routed to the seat template', () => off(() => {
   const map = JSON.parse(fs.readFileSync(path.join(__dirname, 'civic-office-map.json'), 'utf8'));
   const elected = civ.datawakeRota(map, 999).map((o) => o.officeId).sort();
   assert.deepEqual(elected, ['COUNCIL-D1', 'COUNCIL-D2', 'COUNCIL-D3', 'COUNCIL-D4', 'COUNCIL-D5', 'COUNCIL-D6', 'COUNCIL-D7', 'COUNCIL-D8', 'COUNCIL-D9', 'MAYOR-01']);
@@ -176,4 +194,9 @@ test('inert: the datawake rota — the ten elected seats on their rota, none on 
     for (const o of civ.datawakeRota(map, 999)) assert.equal(civ.datawakeRoute(o.officeId), 'legacy', o.officeId);
     for (const o of civ.workerRota(map, 999)) assert.equal(civ.datawakeRoute(o.officeId), 'worker', o.officeId);
   }
+}));
+test('live: with COUNCIL-D5 on the switch, she alone routes to the seat template; the rota itself is unchanged', () => {
+  const map = JSON.parse(fs.readFileSync(path.join(__dirname, 'civic-office-map.json'), 'utf8'));
+  assert.equal(civ.datawakeRota(map, 999).length, 10);
+  for (const o of civ.datawakeRota(map, 999)) assert.equal(civ.datawakeRoute(o.officeId), o.officeId === 'COUNCIL-D5' ? 'seat' : 'legacy', o.officeId);
 });

@@ -4377,7 +4377,11 @@ async function runSeatDatawake(duty, o) {
   if (!r) throw new Error('model reply unavailable after trying ' + chain.length + ' model(s): ' + chain.join(', '));
   const statement = String(r.text).trim();
   let loose = [];
-  try { loose = [...ungroundedNumbers(w.system + '\n' + w.user + '\n' + r.trace.map(t => t.result || '').join('\n'), [statement], { cycle })]; } catch (_) { loose = []; }
+  // her own words on Mara's record and in a proposal are checked with the statement (agy 2026-12-10 4.3: the answer text
+  // went unchecked); a staged move's payload fields that are speech: text, title, problem (the gate files a proposal's purpose
+  // as problem, :3605 — agy fold B.1), purpose, the door question
+  const said = [statement].concat(ex.state.accepted.map((m) => m.payload || {}).flatMap((p) => ['text', 'title', 'problem', 'purpose', 'note'].map((k) => p[k]).filter((v) => typeof v === 'string' && v.trim())));
+  try { loose = [...ungroundedNumbers(w.system + '\n' + w.user + '\n' + r.trace.map(t => t.result || '').join('\n'), said, { cycle })]; } catch (_) { loose = []; }
   if (loose.length) say(office.agentDir + ' figures not in what was handed or read (logged, not gated): ' + loose.join(', '));
   const mv = { accepted: ex.state.accepted, rejected: ex.state.rejected };
   for (const rj of mv.rejected) say('[datawake] MOVE REJECTED ' + office.agentDir + ' — ' + rj.reason + ' :: ' + JSON.stringify(rj.move).slice(0, 160));
@@ -4399,7 +4403,10 @@ async function runSeatDatawake(duty, o) {
   rec.decisionSchema = 'legacy';
   if (o.noWrite) {
     console.log('\n--- ' + office.holder + ', ' + office.title + ' (' + answeredModel + ') — NO-WRITE: nothing saved ---');
-    console.log('tools: ' + (rec.toolTrace.length ? rec.toolTrace.map(t => t.tool + '(' + JSON.stringify(t.input) + ')').join('; ') : 'none'));
+    // each call with what came back (agy 2026-12-10 4.2: a refused call printed the same as one that ran): a short reply
+    // (a refusal, "filed") whole, a worker's answer to 300 chars, any other read by its size
+    const back = (t) => { const x = String(t.result == null ? '' : t.result); return x.length <= 120 ? x : (t.tool === 'ask_worker' ? x.slice(0, 300) + '…' : x.length + ' chars'); };
+    console.log('tools:' + (r.trace.length ? '\n' + r.trace.map(t => '  ' + t.tool + '(' + JSON.stringify(t.input) + ') → ' + back(t)).join('\n') : ' none'));
     console.log('moves: ' + (mv.accepted.length ? JSON.stringify(mv.accepted) : 'none') + (mv.rejected.length ? ' / rejected ' + JSON.stringify(mv.rejected) : ''));
     console.log('figures not handed or read: ' + (loose.length ? loose.join(', ') : 'none'));
     for (const k of rec.canvass || []) console.log('doors (' + k.hood + ', nothing written): ' + JSON.stringify(k));
@@ -4449,7 +4456,6 @@ async function runDatawake() {
     return;
   }
   const officeMap = mustJson(path.join(ROOT, 'scripts', 'civic-office-map.json'), 'office map');
-  const tracker = trackerSnapshot.loadOrRebuild(cycle);
   const audit = mustJson(path.join(ROOT, 'output', 'engine_audit_c' + cycle + '.json'), 'engine audit');
   const briefsFile = readJson(path.join(ROOT, 'output', 'baseline_briefs_c' + cycle + '.json')) || {};
   const briefs = briefsFile.briefs || [];
@@ -4547,6 +4553,9 @@ async function runDatawake() {
     return;
   }
 
+  // the tracker snapshot is rebuilt from the audit when missing — a write, so it sits below --dry-run and --no-write, which
+  // save nothing (agy 2026-12-10 C); the real run keeps the rebuild
+  trackerSnapshot.loadOrRebuild(cycle);
   fs.mkdirSync(DATAWAKE_DIR, { recursive: true });
   const results = [];
   for (const duty of rotaEntries) {

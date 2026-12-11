@@ -441,7 +441,30 @@ try {
     return m.citizens.some(c => c.popid === 'POP-90001' && /pointed a stranger to the new shop/.test(c.profile)) &&
       pops.includes('POP-90007') && !pops.includes('POP-90002') && !pops.includes('POP-90003') && !pops.includes('POP-00013') && !pops.includes('POP-90008');
   })());
-  ok('maria: no code-picked hood, no hook, no custody/care/tax/debt line', m.hood === null && m.prewrite.hooks.length === 0 && !m.facts.some(f => /custody|in care at the close|Tax day|debt/.test(f.text)));
+  ok('maria: no code-picked hood, no hook, no custody/care/debt line, no city tax total', m.hood === null && m.prewrite.hooks.length === 0 && !m.facts.some(f => /custody|in care at the close|debt|Tax day —/.test(f.text)));
+  // pipeline.131 Cut 9 (builder 2026-12-09): each paying hood's own tax-day line rides as that hood's fact; the stale Cycle's does not
+  ok('maria: a paying hood\'s tax-day line', (() => {
+    const hk = path.join(output, 'beats', 'Story_Hook_Deck.jsonl');
+    const had = fs.existsSync(hk) ? fs.readFileSync(hk, 'utf8') : null;
+    writeJsonl(hk, [
+      { Cycle: String(CYCLE), HookType: 'TAX_DAY', Neighborhood: '', HookText: 'Tax day — the city took in $1M' },
+      { Cycle: String(CYCLE), HookType: 'TAX_DAY', Neighborhood: 'Downtown', HookText: 'Tax day in Downtown — 9 owner households paid $71,800 in property tax' },
+      { Cycle: String(CYCLE - 1), HookType: 'TAX_DAY', Neighborhood: 'Fruitvale', HookText: 'Tax day in Fruitvale — STALE' },
+      { Cycle: String(CYCLE), HookType: 'DEBT_CRISIS', Neighborhood: 'Downtown', HookText: 'a debt line' }
+    ]);
+    const x = neighborhood.buildNeighborhoodSlice(CYCLE, { root });
+    if (had === null) fs.rmSync(hk); else fs.writeFileSync(hk, had);
+    const tax = x.facts.filter(f => /^Tax day/.test(f.text));
+    return tax.length === 1 && tax[0].text === 'Tax day in Downtown — 9 owner households paid $71,800 in property tax' && /Story_Hook_Deck\.jsonl @C\d+ TAX_DAY Downtown/.test(tax[0].src);
+  })());
+  ok('maria: no hook deck on disk — no tax line, no throw', (() => {
+    const hk = path.join(output, 'beats', 'Story_Hook_Deck.jsonl');
+    const had = fs.existsSync(hk) ? fs.readFileSync(hk, 'utf8') : null;
+    if (had !== null) fs.rmSync(hk);
+    const x = neighborhood.buildNeighborhoodSlice(CYCLE, { root });
+    if (had !== null) fs.writeFileSync(hk, had);
+    return !x.empty && !x.facts.some(f => /^Tax day/.test(f.text));
+  })());
   ok('maria: hood population movement vs prev/', (() => {
     const pd = path.join(output, 'beats', 'prev');
     fs.mkdirSync(pd, { recursive: true });

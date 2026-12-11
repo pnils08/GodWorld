@@ -90,6 +90,7 @@ pointers:
 
 ## Changelog
 
+- 2026-12-10 (research-build) — Task 3 merged to main after the 18:15 write (main merged into e394-task3, proof rerun on the 12-10 06:15 copy: 90 rows gain the fields, 0 bad; sports suites pass). First live records Fri 12-11 morning.
 - 2026-12-10 (research-build) — Task 3 built on e394-task3 and proven offline; builder: "Player mood"; agy SHIP, notes folded; lands after the 18:15 write.
 - 2026-12-10 (research-build) — Task 1 benched (two C120 arms PASS) and LIVE stage 115 @250, 09:04.
 - 2026-12-10 (research-build) — agy SHIP-WITH-FIXES (F1 lastGameRun, F2 '(none)' line, F3 pins, F4 fallback wording) folded on e394.

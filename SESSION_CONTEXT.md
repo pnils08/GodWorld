@@ -4,4 +4,4 @@
 
 **NEXT[research-build]:** pipeline.131 → Cut 6 evening read Thu 12-10 18:15; pass → Cut 9 lands before C120; then 7, 8. engine.394 → merge e394-task3 (agy SHIP) after the 18:15 write; then 4, 5, 2 (after Cut 7). pipeline.114 next (gate finds a real page quote first). engine.396 → redesign Task 2 on the 12-10 rulings. Hold: IA worker.
 
-**NEXT[engine-sheet]:** pipeline.110 → read D5's Mon 12-14 wake (her first on the seat template; city hall active). engine.388 / 389 (e388b, e389b) → bench after C121; show the hold release first. Hold engine.116.
+**NEXT[engine-sheet]:** engine.397 → builder's word on the ally-lift strength, then bench e397 after Sun 12-13 behind e390 / e393; wake dry run owed under his unlock. pipeline.110 → read D5's Mon 12-14 wake. engine.388 / 389 → bench after C121; show the hold release first. Hold engine.116.

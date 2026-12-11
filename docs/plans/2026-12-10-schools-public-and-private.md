@@ -245,6 +245,7 @@ pointers:
 **Not opened:** `credentialBand_`, `citizenDerivation.js:232`, Discord / dashboard / worldEvents / storyHook readers, Heritage_Ledger, the slice's people source, the economy slice's treasury lines.
 
 - **Builder, 2026-12-11 (S843), shown the two-block table (quiet hoods / pressure hoods; today, a year on as built, a year on with home prices setting it), verbatim:** "Idk what this is tbh ,". **Parked.** Not re-asked, not retuned, nothing built. The hood-to-school link stays as live (stage 120, every school-money dial off; quality drifts as before). The next attempt does not lead with a table of numbers.
+- **Builder, same exchange, after a plain retelling (the school score, home prices setting it, the 8.7-to-6.1 gap), verbatim:** "Idk private school costs money , is a household had to pay for the house , the tax and for tuition , sonic becomes a "affordability" thing , not sure what using home price is doing". rb's reading, NOT ruled: his home-price line ("what citizens pay for school based on what homes cost in the hood") is about the money side — what a family pays — and the quality side may not come from home price at all. Parked with the link; not re-asked.
 
 ## Changelog
 

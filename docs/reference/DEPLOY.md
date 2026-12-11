@@ -58,6 +58,8 @@ Cloud Shell sometimes clears installed packages. If clasp fails, run `npm instal
 
 ## Current state
 
+**Bench (2026-12-11 ~15:40, research-build, engine.402) — IN USE:** SANDBOX 1004 taken after es freed it at 15:16. Three arms: a = PROD stage 120 + Valdez's intake row planted; b = stage 120 + engine.402 (2 files at `53c0372bf`) + the same plant; c = b's state one Cycle on (C121). Final sync back to live C119 at the end; bench code left at the candidate. Scripts and logs `output/research-build/2026-12-11-e402-bench/`.
+
 **Bench (2026-12-11 15:16, engine-sheet, engine.381 A + B):** SANDBOX 1004 code **@358 = PROD stage 120** (restored, pull-back = `output/engine-sheet/2026-12-11-e381-two/bench-pushed-base.sha256`), data synced to live C119, guard 0, fire record C120 cleared. Arms a3/b3 (neutral) and a4/b4 (six flagged rows' Income planted past the bar, bench only) PASS, 0 new Engine_Errors from the candidate (`RESULTS-compare-final.txt`, `RESULTS-compare-plant.txt`). Free for the next user.
 
 **Bench (2026-12-11 11:38, engine-sheet, engine.381 — run stopped by the builder):** SANDBOX 1004 code **@347 = PROD stage 120 + engine.381's three engine files at `83577367a`** (manifest `output/engine-sheet/2026-12-11-e381-bench/bench-pushed-cand.sha256`). Arm a (PROD @346) fired C120 PASS 163 s, 0 new Engine_Errors. Arm b never fired: the run was stopped as its live resync began (`logs/sync-b.out` holds only the env line). Bench data = arm a's post-C120 state, fire record C120 done; research-build's e396-nopay run before it also ended without its final sync. **Next bench user: resync from live, `clearfire cycle=120`, guard 0, then push their own base.**

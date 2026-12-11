@@ -105,6 +105,7 @@ Order of work under civic.53: 3 and 2 together (the old rows become the first st
 
 ## Changelog
 
+- 2026-12-11 (engine-sheet) — Next step offered (design all fourteen rows onto the motion footing, numbers to him first): builder "Idk" — parked; nothing designed or built. Pick up only on his word.
 - 2026-12-11 (engine-sheet) — The hub's signature money put to the builder (paid already / city pays now / after tax day): "Idk" — parked; signature unwritten.
 - 2026-12-11 (engine-sheet) — Task 3 read: the stand switch alone changes nothing for either row (blank Stage; stand-up is motion-only; M19 unbuilt). Found: the Stage cell is shared with the old machine; signing the hub triggers a one-time $230M charge (underfunded at C120); a standing Baylight would never open off the feed and could bill the general fund. To the builder.
 - 2026-12-11 (engine-sheet) — Builder: one system — no old row stays on old code. Scope is all fourteen rows, not two; Baylight is built and lived in.

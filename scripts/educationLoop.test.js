@@ -524,7 +524,7 @@ console.log('14. not finishing K–8 — "Hard family times" (engine.396 Task 4)
   check('a quiet week: no draw, the reading moves on', draws === 0 && ss.tabs.School_Roll[1][3] === CYCLE + 1 && at(w, 'KID', 'SchoolQuality') === 7.25);
   put(w, 'MOM', 'DebtLevel', 2);
   fire(ss, w, CYCLE + 2, 1, 0);
-  check('money trouble (a member\'s DebtLevel rose): one draw; a hit writes the number, the mark and the line', draws === 1 && at(w, 'KID', 'SchoolQuality') === 1 && ss.tabs.School_Roll.find(r => r[0] === 'KID')[4] === CYCLE + 2 && /did not finish the school years — money trouble at home$/.test(at(w, 'KID', 'LifeHistory')));
+  check('money trouble (a member\'s DebtLevel rose): one draw; a hit writes the number, the mark and the line', draws === 1 && at(w, 'KID', 'SchoolQuality') === 1 && ss.tabs.School_Roll.find(r => r[0] === 'KID')[4] === CYCLE + 2 && /did not finish the school years — the year the household took on debt$/.test(at(w, 'KID', 'LifeHistory')));
   put(w, 'KID', 'Neighborhood', 'Rockridge'); put(w, 'KID', 'SchoolQuality', 9);
   fire(ss, w, CYCLE + 3, 1, 0);
   check('the mark is the truth: the cell is put back to the number, never rolled again', draws === 1 && at(w, 'KID', 'SchoolQuality') === 1);

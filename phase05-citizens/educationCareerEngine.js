@@ -752,7 +752,7 @@ function hardFamilyWeek_(rec, hoodNow, rowByPop, iStatus, iDebt) {
   }
   return money ? 'money' : null;
 }
-var MISSED_K8_WORDS_ = { move: 'a move in the middle of the year', death: 'a death in the family', money: 'money trouble at home' };
+var MISSED_K8_WORDS_ = { move: 'a move in the middle of the year', death: 'a death in the family', money: 'the year the household took on debt' };
 // Returns { marks: {POPID: true}, hardWeeks, missed }. The marks come off the tab whatever the chance is.
 function missedK8Pass_(ss, ctx, cycle, rng, chance) {
   var roll = readSchoolRoll_(ss);

@@ -1373,11 +1373,13 @@ function pickNames() {
   CARDS.forEach(function (s, i) { if (s.p && (i >= max || s.p.f < 0.8 || s.p.dist > (walking && s.p !== pinned ? 13 : 34))) { if (s.p === pinned) pinned = null; setCard(s, null); } else if (s.p) setWith(s); });
   var taken = CARDS.filter(function (s) { return s.p; }).map(function (s) { return s.p; });
   var free = CARDS.filter(function (s, i) { return i < max && !s.p; });
+  // someone with a big life event this week gets their card as the flight reaches them, cards on or off (once a pass)
+  if (!cardsOn && !pinned && !walking) { var bigp = world.people.filter(function (p) { return p.d.pr < 0 && !p.seen && p.f > 7 && p.f < 24; }).sort(function (a, b) { return a.d.pr - b.d.pr || a.f - b.f; })[0]; if (bigp) { bigp.seen = true; pinned = bigp; } }
   if (free.length && !cardsOn) { if (pinned && taken.indexOf(pinned) < 0) { taken.push(pinned); setCard(free.shift(), pinned); } }
   else if (free.length) {
     var c = walking
       ? world.people.filter(function (p) { return p.f > 1 && p.dist < 10 && taken.indexOf(p) < 0; }).sort(function (a, b) { return a.dist - b.dist; })
-      : world.people.filter(function (p) { return p.f > 7 && p.f < 24 && taken.indexOf(p) < 0 && !p.seen && (!world.sdNow || Math.abs(world.sdNow) < 0.5 || p.x * world.sdNow > 0); }).sort(function (a, b) { return (b.meet || b.at ? 1 : 0) - (a.meet || a.at ? 1 : 0) || (words ? (b.d.said ? 1 : 0) - (a.d.said ? 1 : 0) : 0) || a.d.pr - b.d.pr || a.f - b.f; });
+      : world.people.filter(function (p) { return p.f > 7 && p.f < 24 && taken.indexOf(p) < 0 && !p.seen && (!world.sdNow || Math.abs(world.sdNow) < 0.5 || p.x * world.sdNow > 0); }).sort(function (a, b) { return (a.d.pr < 0 ? a.d.pr : 0) - (b.d.pr < 0 ? b.d.pr : 0) || (b.meet || b.at ? 1 : 0) - (a.meet || a.at ? 1 : 0) || (words ? (b.d.said ? 1 : 0) - (a.d.said ? 1 : 0) : 0) || a.d.pr - b.d.pr || a.f - b.f; });
     for (var i = 0; i < c.length && free.length; i++) {
       var p = c[i]; if (!walking && taken.some(function (q) { return Math.abs(q.z - p.z) < (q.s === p.s ? 11 : 5); })) continue;
       p.seen = true; taken.push(p); setCard(free.shift(), p);
@@ -1444,6 +1446,16 @@ function facts() {
   bits.forEach(function (bit, bi) { if (bi) fx.appendChild(document.createTextNode(' \u00B7 ')); bit.forEach(function (part, pi) { if (pi % 2 === 0 && part !== '') { var bEl = document.createElement('b'); bEl.textContent = String(part); fx.appendChild(bEl); } else if (part !== '') fx.appendChild(document.createTextNode(String(part))); }); });
   fx.appendChild(document.createTextNode('.'));
   if (H.nums) { var nb = document.createElement('button'); nb.type = 'button'; nb.className = 'nums'; nb.textContent = 'The street\u2019s numbers'; nb.addEventListener('click', startNums); fx.appendChild(document.createTextNode(' ')); fx.appendChild(nb); }
+  // The street opens on its sharpest fact of the week (builder 2026-12-10: "Open on the sharp fact"): the person whose
+  // card leads with a big life event (build.js kindOf, rank under 0), the biggest first — their name and the engine's
+  // line, said under the street's facts; tap it for their page. A street with none opens as before.
+  var sharp = H.isBlock ? [] : H.people.filter(function (d) { return d.pr < 0; }).sort(function (a, b) { return a.pr - b.pr; });
+  if (sharp.length) {
+    var sb = document.createElement('button'); sb.type = 'button'; sb.className = 'nums sharp'; sb.textContent = sharp[0].n + ' \u2014 ' + sharp[0].x;
+    sb.addEventListener('click', function () { startVisit(sharp[0]); });
+    fx.appendChild(document.createElement('br')); fx.appendChild(document.createTextNode('This week: ')); fx.appendChild(sb);
+    if (sharp.length > 1) fx.appendChild(document.createTextNode(' \u00B7 and ' + (sharp.length - 1) + ' more with a big week here'));
+  }
   var loose = looseNotes();
   if (loose.length) { var wb = document.createElement('button'); wb.type = 'button'; wb.className = 'nums'; wb.textContent = 'This week here (' + loose.length + ')'; wb.addEventListener('click', startWeek); fx.appendChild(document.createTextNode(' \u00B7 ')); fx.appendChild(wb); }
 }

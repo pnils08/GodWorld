@@ -23,6 +23,10 @@ const { chromium } = require('playwright');
   await pg.evaluate(() => document.querySelector('#peopleList li button').click()); await pg.waitForTimeout(5000);
   out.person = await pg.evaluate(() => [document.getElementById('person').hidden, document.getElementById('pName').textContent, document.getElementById('pMeta').innerText.slice(0, 400), location.hash]);
   out.top = await pg.evaluate(() => Array.from(document.querySelectorAll('#top *')).map(e => e.childElementCount ? '' : e.textContent).filter(Boolean).join(' | ').slice(0, 300));
+  // a street with a big life event opens on it: the line under the facts, and a tap opens that person
+  await pg.goto('file://' + require('path').resolve(process.argv[2]) + '#fruitvale', { waitUntil: 'load' }); await pg.reload({ waitUntil: 'load' }); await pg.waitForTimeout(5000);
+  out.sharp = await pg.evaluate(() => { const b = document.querySelector('#facts button.sharp'); return b ? b.textContent : ''; });
+  if (out.sharp) { await pg.evaluate(() => document.querySelector('#facts button.sharp').click()); await pg.waitForTimeout(1500); out.sharpOpens = await pg.evaluate(() => [document.getElementById('person').hidden, document.getElementById('pName').textContent]); }
   console.log(JSON.stringify(out, null, 1)); console.log(errs.slice(0, 8).join('\n') || 'no page errors');
   await b.close();
   const bad = [];
@@ -31,6 +35,7 @@ const { chromium } = require('playwright');
   if (out['q:zzzqqq'][2] !== 0) bad.push('a nonsense search listed someone');
   if (!(out.more[1] > out['q:'][2])) bad.push('Show more did not lengthen the list');
   if (out.person[0] || !out.person[1]) bad.push('a person did not open from the list');
+  if (process.argv[3] === '--sharp' && !(out.sharp && out.sharpOpens && !out.sharpOpens[0] && out.sharp.indexOf(out.sharpOpens[1]) === 0)) bad.push('Fruitvale did not open on its big event, or the line did not open its person');
   if (bad.length) { console.error('SMOKE FAIL ' + bad.join('; ')); process.exit(1); }
   console.log('SMOKE PASS');
 })().catch(e => { console.error('SMOKE FAIL', e.message); process.exit(1); });

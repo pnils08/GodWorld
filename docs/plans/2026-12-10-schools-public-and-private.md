@@ -244,7 +244,11 @@ pointers:
 
 **Not opened:** `credentialBand_`, `citizenDerivation.js:232`, Discord / dashboard / worldEvents / storyHook readers, Heritage_Ledger, the slice's people source, the economy slice's treasury lines.
 
+- **Builder, 2026-12-11 (S843), shown the two-block table (quiet hoods / pressure hoods; today, a year on as built, a year on with home prices setting it), verbatim:** "Idk what this is tbh ,". **Parked.** Not re-asked, not retuned, nothing built. The hood-to-school link stays as live (stage 120, every school-money dial off; quality drifts as before). The next attempt does not lead with a table of numbers.
+
 ## Changelog
+
+- 2026-12-11 (research-build S843) — Builder: "Idk what this is tbh ," on the school-link table — the link parked, his words recorded.
 
 - 2026-12-11 (research-build S843) — agy's school-link review checked at the line; agy's target replayed as written (holds only with a frozen centre); the home-value candidate replayed with pressure as today and put to the builder as one picture. Nothing built.
 

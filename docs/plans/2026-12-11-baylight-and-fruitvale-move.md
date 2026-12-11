@@ -95,6 +95,8 @@ Order of work under civic.53: 3 and 2 together (the old rows become the first st
 4. Baylight's money stays apart from the city's general fund, as today?
 5. Does the build need the seats' work to keep pace (tend), or does it run on its clock once moving?
 
+**Parked (2026-12-11):** whether recording the hub's C86 signature charges the city its $230M (now, or after the C120 tax day) or counts as funded before the books opened (PREFUNDED). Asked with the three choices; builder: "Idk". Parked, not re-asked in the same form; the signature stays unwritten and nothing in the cut writes it until he rules.
+
 ## Acceptance
 
 1. Each fire after PROD, both rows' money left drops by the week's draw and the row carries the Cycle — proven by a live readback.
@@ -103,6 +105,7 @@ Order of work under civic.53: 3 and 2 together (the old rows become the first st
 
 ## Changelog
 
+- 2026-12-11 (engine-sheet) — The hub's signature money put to the builder (paid already / city pays now / after tax day): "Idk" — parked; signature unwritten.
 - 2026-12-11 (engine-sheet) — Task 3 read: the stand switch alone changes nothing for either row (blank Stage; stand-up is motion-only; M19 unbuilt). Found: the Stage cell is shared with the old machine; signing the hub triggers a one-time $230M charge (underfunded at C120); a standing Baylight would never open off the feed and could bill the general fund. To the builder.
 - 2026-12-11 (engine-sheet) — Builder: one system — no old row stays on old code. Scope is all fourteen rows, not two; Baylight is built and lived in.
 - 2026-12-11 (engine-sheet) — Builder: three-stage rollout is the set-up, the hub is already a transit stop, sign it, clerk stays color. The old-machine staging (Task 3 as written) dropped; Task 3 is now the read of M19 / M20 against these two rows. civic.54 closed.

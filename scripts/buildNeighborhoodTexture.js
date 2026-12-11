@@ -117,8 +117,8 @@ function seedSourceLines(seed) {
     let m = part.match(/^(.+?) moved from (.+?) to (.+?)(?: — (.*))?$/);
     if (m) {
       const who = /household/i.test(m[1]) ? 'a household' : 'someone new';
-      // engine.381 (builder 2026-12-11): no pushed-out tail — an old "priced out" move line reads as the move only.
-      out.push(`${who} moved onto the block from ${m[2]}`);
+      const tail = /priced out/i.test(m[4] || '') ? ', after rents pushed them out of ' + m[2] : '';
+      out.push(`${who} moved onto the block from ${m[2]}${tail}`);
       continue;
     }
     // Initiative phase line: "<Name> is <phase> — ongoing <domain> effects in <hoods>".

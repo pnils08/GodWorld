@@ -224,10 +224,8 @@ async function gatherFacts(api, sheetId, cycle) {
       .filter(r => r[idx('Neighborhood')])
       .map(r => ({
         name: r[idx('Neighborhood')],
-        // engine.381 (builder 2026-12-11: nothing in this sim suggests displacement or gentrification): the drafter
-        // sees the hood's pressure and direction by their own names, never as displacement / gentrification.
-        housingPressure: Number(r[idx('HousingPressure')]) || 0,
-        trajectory: r[idx('NeighborhoodTrajectory')] || '',
+        displacement: Number(r[idx('HousingPressure')]) || 0,
+        gentriPhase: r[idx('NeighborhoodTrajectory')] || '',
         // engine.78b: per-hood evening signal, same tab/row as displacement —
         // 0-1 scale, already computed every cycle (not derived from text).
         nightlife: Number(r[idx('NightlifeProfile')]) || 0
@@ -251,7 +249,14 @@ function draftStub(facts) {
   // facts in, same rows out. Used by tests and offline runs.
   const out = [];
   for (const h of facts.hoods) {
-    // engine.381: no pressure-gated 'pricing a move off the block' line — the pressure is the boom, not a reason to leave.
+    if (h.displacement >= 6) {
+      out.push({
+        kind: 'line', poolKey: 'nbhdState.pressure', slot: '',
+        text: 'overheard another neighbor pricing a move off the block and changed the subject',
+        weight: 1.1, conditions: 'hood=' + h.name + '; displacement>=6',
+        tags: 'source:nbhdState,state:community', grain: ''
+      });
+    }
     // engine.78b: evening pools — Event_Content_Ledger has zero evening.*
     // rows; evening variety is otherwise frozen in generateCitizensEvents.js
     // hardcoded lists. Trigger: Neighborhood_Map NightlifeProfile, the same
@@ -285,7 +290,7 @@ function draftStub(facts) {
       out.push({
         kind: 'line', poolKey: 'nbhdState.turnover', slot: '',
         text: 'counted the moving trucks on the block this month without meaning to',
-        weight: 1, conditions: 'hood=' + s.hood,   // engine.381: no displacement gate
+        weight: 1, conditions: 'hood=' + s.hood + '; displacement>=4',
         tags: 'source:nbhdState,state:community', grain: ''
       });
     }
@@ -310,7 +315,7 @@ async function draftOpenRouter(facts, ledgerProfile) {
     'Rules:',
     '- kind=line REQUIRES poolKey and tags whose FIRST tag is one of: ' + sources,
     '- kind=fragment REQUIRES slot (e.g. MOOD, VENUE) and fills one $SLOT token.',
-    '- conditions grammar: ";"-joined AND terms (ALL must hold for one citizen). Numeric fields: wealth, children, tier, fame (ops <=,>=,<,>,=,!=). Bare flags: married, retired. Enums: ageband=youth|youngAdult|adult|senior; band=child|teen|youth|youngAdult|adult|senior; lifestate=student|working|retired|none; heritage=none|founding|established|prominent|dynasty. Strings: hood, season, occupation, culdomain (only = or !=). Empty string = ungated. A citizen has exactly ONE hood — never AND multiple "hood=X" terms together; if a line fits several neighborhoods, draft it ungated or pick the single best-fit hood.',
+    '- conditions grammar: ";"-joined AND terms (ALL must hold for one citizen). Numeric fields: wealth, children, displacement, tier, fame (ops <=,>=,<,>,=,!=). Bare flags: married, retired. Enums: ageband=youth|youngAdult|adult|senior; band=child|teen|youth|youngAdult|adult|senior; lifestate=student|working|retired|none; heritage=none|founding|established|prominent|dynasty. Strings: hood, season, occupation, culdomain (only = or !=). Empty string = ungated. A citizen has exactly ONE hood — never AND multiple "hood=X" terms together; if a line fits several neighborhoods, draft it ungated or pick the single best-fit hood.',
     '- text: one concrete action or observation experienced by one citizen; lowercase clause, no terminal punctuation, no citizen names, no numbers from the facts. Show physical detail, choice, inconvenience, labor, overheard speech, or consequence. Do not summarize how a neighborhood or the city feels. Never use booster language such as thriving, vibrant, hopeful, making waves, on the rise, or more connected than ever. Lines may use $VENUE/$MOOD tokens.',
     '- Ledger profile: prefer a thin PoolKey only when the cycle facts support it. Do not add rows to persistentNoDrawPools; those need routing work, not more content. Existing fragment slots may be reused. ' + JSON.stringify(ledgerProfile || {}),
     '- Evening/night-out texture (engine.78b): PoolKey may use the "evening.*" domain — evening.nightlife (bars/DJ/live music), evening.food (late food spots), evening.cityEvent (night markets, gallery walks, festivals). These use tags starting with "source:prevEvening" (the whitelisted evening source — do NOT use "source:evening", it is not whitelisted); optionally add a second tag evening:nightlife / evening:food / evening:cityEvent to match the vocabulary generateCitizensEvents.js already uses. Draft these ONLY for hoods where facts.hoods[].nightlife (0-1 scale) is high (roughly >=0.7) or facts show real evening/nightlife activity — gate with hood=<name>, do not invent a nightlife condition field (none exists).',

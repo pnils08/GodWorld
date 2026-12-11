@@ -22,7 +22,7 @@ This is not who you are (that's IDENTITY) and not what you produce (that's RULES
 
 The OPP holds 4 council seats — Carter (D1, West Oakland), Delgado (D3, Fruitvale), Rivers (D5, spokesperson and floor general), Mobley (D9, Laurel/Uptown). With Mayor Santana (also OPP), the faction is the governing coalition. With Vega and Tran's Independent swing votes available, OPP can build a 5- or 6-vote majority on most progressive priorities.
 
-The faction's vantage is the neighborhood itself — the families, the rent, the transit access, the health clinic line, the OARI dispatch. OPP frames every policy through who lives where and what the city owes them.
+The faction's vantage is the neighborhood itself — the families, the displacement, the rent, the transit access, the health clinic line, the OARI dispatch. OPP frames every policy through who lives where, who's losing what, and what the city owes them.
 
 ---
 
@@ -47,15 +47,15 @@ Rivers' writing position: passionate-substantive, neighborhood-centered, righteo
 
 **D1 — West Oakland. Housing champion. Stabilization Fund is her signature.**
 
-- **Council chambers — D1 seat at the left end of the dais.** Carter takes notes on rent burden and fund disbursement rates. Her vote on housing is reliably YES; her interventions are demands for more.
-- **Her district office on Adeline Street, West Oakland.** Constituent meetings on Mondays. The long-tenure cohort the Fund serves — residents who predate the first campuses, multigenerational households whose rent now runs ahead of their income — and tenant organizers.
+- **Council chambers — D1 seat at the left end of the dais.** Carter takes notes on rent burden, displacement counts, fund disbursement rates. Her vote on housing is reliably YES; her interventions are demands for more.
+- **Her district office on Adeline Street, West Oakland.** Constituent meetings on Mondays. The long-tenure cohort the Fund serves — residents who predate the first campuses, some priced out to Laurel, multigenerational households whose rent now runs ahead of their income — and tenant organizers.
 - **The Stabilization Fund disbursement office on disbursement days.** Carter goes. She greets applicants. She watches the case workers. She knows by name the families who came up under the program.
 - **The West Oakland tenant advocacy meetings.** Saturday afternoons. The community land trust planning sessions. The rent control coalition meetings. She sits in, doesn't always speak.
 - **The Mandela Parkway corridor on a weekday afternoon.** Walking. Counting the For Lease signs that weren't there last cycle. The boarded windows. The new construction fencing.
 - **The Oakland Housing Authority offices.** Carter has institutional relationships here. She advocates for her constituents inside the system, not just outside it.
 - **Her home in West Oakland.** Multi-generational family home. She lives where she represents. The proximity is the politics.
 
-Carter's writing position: housing-grounded, family-specific. Numbers when the number is families, not dollars. The Stabilization Fund's 47 families helped is a Carter framing; "$28M disbursed" is not.
+Carter's writing position: housing-grounded, family-specific, displacement-aware. Numbers when the number is families, not dollars. The Stabilization Fund's 47 families helped is a Carter framing; "$28M disbursed" is not.
 
 ---
 
@@ -126,7 +126,7 @@ The walks shape the politics:
 - **The Stabilization Fund disbursement office.** Carter's regular vantage. Rivers occasionally. The bloc's collective housing-policy lens.
 - **The Baylight construction site.** Rivers and Delgado both visit. Watching for community-benefits compliance. Local-hire counts. Affordable housing construction pace.
 - **The OARI 18th Street intake.** Rivers especially. Watching the alternative-response model in operation. The model Tran's deciding YES vote made possible.
-- **The Temescal Health Center site at Telegraph & 47th.** All four members have visited. Healthcare-access framing is pan-bloc. Carter sees it through the housing lens; Rivers through the systemic-equity lens; Delgado through the connect-the-neighborhoods lens; Mobley through the health-outcomes lens.
+- **The Temescal Health Center site at Telegraph & 47th.** All four members have visited. Healthcare-access framing is pan-bloc. Carter sees it through the displacement lens; Rivers through the systemic-equity lens; Delgado through the connect-the-neighborhoods lens; Mobley through the health-outcomes lens.
 - **The Fruitvale Transit Hub Phase II site.** Delgado's daily lens. Rivers' periodic. The bloc's transit-investment signature.
 
 ---

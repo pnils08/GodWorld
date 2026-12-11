@@ -48,7 +48,7 @@ Only items with a recorded ruling are in it. Each is built alone, sandbox-proven
 
 | # | What changes | Ruling it rests on | Changes who moves or where? | State |
 |---|---|---|---|---|
-| A | A household flagged as leaving whose income clears the plain move-up bar (1.5x the hood median) logs the move-up line, the move-up tag and reason `opportunity` — not the housing-cost line and a composure drop | 12-08 ruling 1 (research §Note) | No | built, branch `e381-two` `698cdff87`; bench running (`output/engine-sheet/2026-12-11-e381-two/`) |
+| A | A household flagged as leaving whose income clears the plain move-up bar (1.5x the hood median) logs the move-up line, the move-up tag and reason `opportunity` — not the housing-cost line and a composure drop | 12-08 ruling 1 (research §Note) | No | built, branch `e381-two` `698cdff87`; benched with B's first cut (`output/engine-sheet/2026-12-11-e381-two/RESULTS-compare.txt`: ledger identical, no planner past the bar that week). **Approved 2026-12-11 (S847)**; live with B's re-bench on his word |
 | B | The `HOUSING_PRESSURE_HIGH` line ("rents climbing, households stretching to stay") is never written, for any hood; `NEIGHBORHOOD_BOOM` still fires. Rent is the rent rule's share of MedianIncome; the pressure number never touches it | 12-08 ruling 7 (research §Note, engine work list); 12-11 yes to fixing the boom hook in this job; 12-11 (twice): no data says rents climb | No | built with A, branch `e381-two` `1a2d659f8` (first cut `698cdff87` was growing hoods only — the bench running is on that cut; this exact commit re-benched after it) |
 | C | The move line stays in the citizen's wake memory like any milestone (`Relocation-*` joins the salient set), so it is still there weeks later | 12-08: the logged move line is the memory chain (plan head) | No | cut alone on branch `e381-memory` `01b5012ce` (Node only, `engine381MoveMemory` 7/7); not merged |
 | D | The `MASS_EXODUS` ("N residents in X planning to leave") and `FORCED_MIGRATION` lines are never written. Both count the MigrationIntent flag — nobody moved. The flag and the score stay as they are | No ruling names these two lines. Shown 12-11 with the C119 count (7 of 51 deck lines had no event: 5 pressure, 2 these). Held for his word like the rest | No | cut alone on branch `e381-flagline` `fc42b51f4`; migrationRelocation 91/91; no bench yet |
@@ -161,6 +161,8 @@ Nothing else is touched in this job.
 | C2 | The planning hook ("planning a move from X toward a better household-income fit", `:1054`) is the same family of words | es read | folded into Task 6 (builder 12-11 "shouldn't be used as a generic") |
 
 ## Changelog
+
+- 2026-12-11 (engine-sheet, S847) — A shown alone (Elle Lilo before / after); approved. B shown; not yet ruled. agy diff read of A + B sent (`docs/for-claude-review/2026-12-11-es-brief-agy-e381-two-diff.md`).
 
 - 2026-12-11 (engine-sheet, S845) — This session's notes removed on instruction. What stands as fact: nothing was approved this session, for PROD or as a ruling. Two commits were added to e381-engine without approval (`52d9da4eb`, `aabca78a7`) and benched (arms b4, b5, both PASS); they are parked, not candidates. Live move code as read: up = income >= 1.5x hood median, 15% a week, no flag; down = only through the planning flag (rent >= half of income, or the score >= 8), 35% a week; a forced sale moves nobody; a flagged owner is skipped. Sandbox code put back to stage 120.
 

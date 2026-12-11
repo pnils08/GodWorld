@@ -66,7 +66,7 @@ pointers:
 
 ## Design (rewritten 2026-12-11 on the 12-10 / 12-11 rulings; the 12-10 draft is in git)
 
-**The child's score ("Child gets own score", "Snap").** No new ledger column. Each Cycle the stamp (G1) writes the child's path number: public → the hood index (+ heritage, as today); private → `privateSchoolQuality`. A GAME-clock row is skipped. The first restamp after deploy is the only backfill.
+**The child's score ("Child gets own score", "Snap"; trued 2026-12-11 on "Private doesn't mean a 10").** No new ledger column. Each Cycle the stamp (G1) writes the hood index (+ heritage, as today) for every child, public or private; a marked missed-K–8 child carries `schoolMissedK8Quality`. The private 10 is the end of the private path — Oakland Private College reads 10 while enrolled (Task 5). A GAME-clock row is skipped. `privateSchoolQuality` retired (branch e396-billline).
 
 **The school quarter ("Quarterly now").** School money moves on the Cycles where the week of the sim year minus `schoolQuarterOffset` divides by `schoolQuarterCycles` (seed 13; 0 = never). Yearly dials are charged a quarter at a time. A last-billed Cycle on `S.treasury` (public) and the newest `SchoolPath` write (private) stop a moved dial billing twice inside half a quarter — the `TAX_DAY_MIN_GAP` shape.
 
@@ -74,7 +74,7 @@ pointers:
 
 **Private money (Phase 5).** Per private household, each school quarter: Σ children 5–17 × `privateSchoolYearlyCost` ÷ 4 × the hood's rent ratio (hood MedianRent ÷ the city's median MedianRent, G9), charged to the adults by net-worth share through `cityChargeNetWorth_`, WealthLevel re-derived, minors skipped. Leaves the household; no treasury line. `SchoolPath` written `private` / blank on Household_Ledger by `ensureSchoolPathColumn_` + an own-tab write (header ruled "Yes, add it"). The bill line names a private-system place in the family's hood when one exists (Hillside in Rockridge; the Chinatown, San Antonio and Laurel places), else "a private school".
 
-**Public money (Phase 3, beside the drift — G25; "City books it now", "Raises funding", "Scaled by home values").** On the school quarter, before `driftNeighborhoodEducation_`: each hood's bill = its `Students` × `publicSchoolYearlyCostPerChild` ÷ 4 × its rent ratio; one `EXPENSE` row `PUBLIC-SCHOOLS` through a new `postTreasuryExpense_` (pays what the treasury holds, never under 0; a shortfall is prorated across hoods by bill and written to the row note and Engine_Errors). The hood's `Funding` is set to what the city paid per student at a yearly rate (dial × ratio × the share paid). Between quarters a delivering education initiative still compounds its +2 % a Cycle on that figure; the next quarter sets it again. With `publicSchoolYearlyCostPerChild` 0 nothing posts and Funding is untouched (today). A fire with no treasury, or a quarter on which nothing was paid, also leaves Funding untouched — never a 0. **Ruled 2026-12-11 on G29:** "Hold it, with a floor" — the funding level the drift pulls toward (`fundingLevel`) never reads under `schoolFundingFloor`; and "Yes, size counts" — `schoolFullFundingPerChild` is the fully-funded mark: the drift reads each hood's Funding against that mark × the city's median rent ratio's worth instead of against the other hoods' median, so paying more lifts every hood and a short treasury sags every hood. With the mark unset (0) the drift reads the city median, as today.
+**Public money — retired 2026-12-11** ("No one said to have city actually pay and we already decided it was part of tax"). The city posts nothing for public school; public school is inside the hood's tax (the quarterly per-hood tax row is later, his word). Hood `Funding` moves only as before (a delivering education initiative). `postPublicSchools_`, `postTreasuryExpense_` and the `publicSchoolYearlyCostPerChild` seed retire on branch e396-nopay; the live row (value 0) stays until his go on a row delete. The drift's weights, floor and fully-funded mark stay as dials at today's behaviour; a passed school motion's lift stays. The 12-11 rulings on the payment ("City books it now", "Scaled by home values", "Hold it, with a floor", "Yes, size counts") are superseded by this one.
 
 **What moves a hood's schools ("Both").** The drift's three weights move to World_Config at today's values: `schoolPressureWeight` 0.2 (the ÷5), `schoolFundingWeight` 2, `schoolInitiativeWeight` 10. A passed school motion lifts school quality in its hoods while it runs: the `civicMoldStand_school` mold gains a `schoolQuality` effect (the channel lands on a key the hood's effect object already carries — applyInitiativeImplementationEffects.js:531-541; to prove at the cut), sized by the mold cell.
 
@@ -100,9 +100,9 @@ pointers:
 | Dial | Seed | What it does |
 |---|---|---|
 | `schoolQuarterCycles` / `schoolQuarterOffset` | 13 / 0 | the school quarter; cycles 0 = school money never moves |
-| `privateSchoolYearlyCost` | 0 (off) | per child per year at a city-median hood; 0 = no family is billed and none is marked private |
-| `publicSchoolYearlyCostPerChild` | 0 (off) | the city's per-student yearly spend at a city-median hood; becomes hood Funding |
-| `privateSchoolQuality` | 10 (builder's word) | the private path's score |
+| `privateSchoolYearlyCost` | 0 (off); live 13000 since 2026-12-11 | per child per year at a city-median hood; 0 = no family is billed and none is marked private |
+| `schoolPrivateBizIds` | the five paid places | the private system's places; the bill line names the family's hood's place |
+| ~~`publicSchoolYearlyCostPerChild`~~ / ~~`privateSchoolQuality`~~ | retired 2026-12-11 | no city payment; private does not mean a 10 |
 | `schoolMissedK8Quality` / `schoolMissedK8Chance` | 1 (builder's word) / 0 (off) | the score and the odds of a missed K–8 on a hard family Cycle |
 | `schoolPressureWeight` / `schoolFundingWeight` / `schoolInitiativeWeight` | 0.2 / 2 / 10 | today's drift weights |
 | `schoolFundingFloor` | 1 (today: no floor above the scale's own) | the lowest funding level money alone can pull a hood's schools toward |
@@ -131,7 +131,7 @@ pointers:
 ## Acceptance
 
 1. After Task 1 PROD, no GAME-clock minor is restamped (suite — none is on the ledger 2026-12-11); every other minor's score equals today's until a family is private — bench 2026-12-11 (identical ledgers), then the next live fire.
-2. After Task 2 with the builder's numbers, on a school quarter: a family over its hood's line pays a quarter and its children read `privateSchoolQuality`; a family at or under stays public; City_Treasury carries one PUBLIC-SCHOOLS row and each hood's Funding reads what was paid — bench, then the first live school quarter.
+2. On a school quarter (first live: C130): a family over its hood's line pays a quarter scaled by its hood's rent, every adult carries the bill line naming the hood's private place; a family at or under stays public; every child reads the hood; no PUBLIC-SCHOOLS row, Funding untouched by school money — bench, then C130.
 3. With the drift weights at seed the hood table moves exactly as today; at his numbers the 52-Cycle table he was shown is what the bench quarter starts — offline, then bench.
 4. A child settled at 18 after the switch draws with their own path's score; with `collegeYearsOn`, an enrolled 18-year-old is on `College_Roll`, a private student holds no job until the row closes, and each credential lands on its Cycle — bench, then the first live 18.
 5. Angela's slice prints the path counts and the quarter's costs — the slice after the first live school quarter.
@@ -261,6 +261,8 @@ pointers:
 - **Builder, same session, verbatim:** "But who cares you adding the entirely wrong thing" · shown the four additions (private quarter bill, the parents' bill line, missed K–8, the hood-following score) and asked which: **"It's fine you can Do you're own school System"**.
 
 ## Changelog
+
+- 2026-12-11 (research-build) — Builder handed the school design to rb ("build it however you want"). Body trued to the system as it will stand: no city payment, private pays and reads the hood, the 10 at private college; K–8 money cause reworded to the row's own terms ("the year the household took on debt").
 
 - 2026-12-11 (research-build S843) — The city's school payment retired (branch e396-nopay, benching); the private bill line built to his picks (branch e396-billline); grok brief for the words written, grok not signed in.
 

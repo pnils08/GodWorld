@@ -8,7 +8,7 @@
 set -euo pipefail
 MODE=${1:?base|cand}; DRY=${2:-}
 CLASP=/root/GodWorld/node_modules/.bin/clasp
-WT=/root/GodWorld-e381; COMMIT=83577367a; MAINREF=main
+WT=/root/GodWorld-e381; COMMIT=c945d19c0; MAINREF=main
 NEWFILE=__none__
 PROD_ID=1hL59VnByrXfWdz6EKZZQ1ss8DH1PFfDT9vVDvmjqHY_pwLyTB_N1iKW5
 BENCH_ID=1gbJmGeDilxIhe25TC8SrSei89uJTEgVYgN2aOClEHHKJiykADzPVAIC2
@@ -18,7 +18,7 @@ STAGE=$OUT/stage120.sha256
 MAN=$OUT/bench-pushed-$MODE.sha256
 case $MODE in
   base) DESC="bench = PROD stage 120 (engine.381 arm a), 2026-12-11" ;;
-  cand) DESC="bench = stage 120 + engine.381 no hardship premise (3 files at $COMMIT), arm b" ;;
+  cand) DESC="bench = stage 120 + engine.381 no hardship premise (3 files at $COMMIT), arm b3" ;;
   *) echo "mode"; exit 1 ;;
 esac
 FILES=""; [ "$MODE" = cand ] && FILES=$(git -C $WT diff --name-only $MAINREF $COMMIT -- 'phase*' utilities schemas | grep -v '\.test\.js$' | grep -v '\.md$' | sort | tr '\n' ' ')
@@ -44,10 +44,10 @@ DIFFS=$( { diff <(sort -k2 "$STAGE") <(sort -k2 "$MAN") || true; } | grep '^>' |
 [ "$(echo $DIFFS)" = "$(echo $FILES)" ] || { echo "differing files [$DIFFS] != [$FILES] — stop"; exit 1; }
 echo "staged differs from stage120 in exactly $(echo $FILES | wc -w) files: [$DIFFS]"
 if [ "$MODE" = cand ]; then
-  grep -qF "var earnsUp" "$W/stage/phase05-citizens/migrationTrackingEngine.js" || { echo "cand marker missing — stop"; exit 1; }
-  echo "cand marker ok (earnsUp)"
+  grep -qF "'moving down from '" "$W/stage/phase05-citizens/migrationTrackingEngine.js" || { echo "cand marker missing — stop"; exit 1; }
+  echo "cand marker ok (moving down)"
 else
-  ! grep -qF "var earnsUp" "$W/stage/phase05-citizens/migrationTrackingEngine.js" || { echo "base carries engine.381 — stop"; exit 1; }
+  ! grep -qF "'moving down from '" "$W/stage/phase05-citizens/migrationTrackingEngine.js" || { echo "base carries engine.381 — stop"; exit 1; }
 fi
 echo "manifest written: $MAN ($(wc -l < "$MAN") files)"
 if [ "$DRY" = "--dry-run" ]; then echo "dry run: stopping before the push"; exit 0; fi

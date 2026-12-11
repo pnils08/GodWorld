@@ -63,7 +63,7 @@ pointers:
 
 ## Order of work (set 2026-12-11, after the builder: "Just over reacting with no plan")
 
-1. Sandbox: the money-rule candidate (Tasks 1, 6, 7, 9 on e381) one C120 fire against arm a (PROD stage 120); the counts to the builder — who moved up, who fell back, what reached the story decks. No live change.
+1. Sandbox: the candidate (Tasks 1, 2, 6, 7 on e381 `c945d19c0`; Task 9 dropped) one C120 fire against arm a (PROD stage 120); the counts to the builder — who moved up, who fell back, what reached the story decks. No live change.
 2. His go: PROD before C120 (Sun 2026-12-13), or it stays off.
 3. Then G-EC64 / civic.50: the scripted lens out of the OPP and IND council files, line by line to him before it lands.
 Nothing else is touched in this job.
@@ -79,7 +79,7 @@ Nothing else is touched in this job.
 | 7 | The hood's pressure stops being a reason any one resident plans to leave: drop the `Math.floor(pressure / 2)` term from DisplacementRisk (`migrationTrackingEngine.js:247`); the risk is the household's own rent, schooling and age. A growing hood's pressure is not a crisis channel (`generateCrisisBuckets.js:321-325`). Who plans and who moves changes: bench count before / after | es | built on e381 `87c18729d` (+ the settled-in verdict judges every move on the hood's direction; the Neighborhood_Map read for the term is gone) — bench owed
 | 8 | The word sweep (agent files, packets, texture, drafter, wake memory, gap-log check) | es | dropped — builder 12-11, shown the seventeen line changes: "Idk seems like over the top pattern matching to me". Stays on branch e381, not landed. The cause is the engine's mechanism (Tasks 1, 6, 7) |
 | 4 | Bench the three engine files on SANDBOX 1004: (a) PROD stage 120 @346 vs (b) e381 `83577367a` @347, one C120 fire each from the same live sync | es | done 2026-12-11 — both PASS (163 s / 184 s), 0 new Engine_Errors. Planning-to-leave 22 → 21 (a) vs 22 → 1 (b); DisplacementRisk max 8 (a) vs 3 (b); MASS_EXODUS 2 (a) vs 0 (b); the five pressure hooks lose 'households stretching to stay'; premise lines on the deck/seeds 14 (a) vs 0 (b); every C120 move 'opportunity' in both arms (the movers differ: fewer planning rolls shift the draw). `output/engine-sheet/2026-12-11-e381-bench/RESULTS-compare.txt`. PROD on the builder's word |
-| 9 | The board-game move rule (builder 12-11): up when income >= 1.5x the hood median, back when a renter's rent is over 40% of income with under a year saved; no roll, no openness gate, no posture factor, no planning flag deciding a move | es | built on e381 `3351b27fa` — migrationRelocation 102/102, maneuverEngine 47/47; bench (order of work 1) |
+| 9 | The board-game move rule (instant moves on money) | es | dropped — builder 12-11, shown the counts (98 up over two weeks, 5 back): "Now eveyone will move like crazy and that's worse". Reverted on e381 (`c945d19c0`); moves keep today's pace |
 | 5 | Row's "on the page?": answered by his 12-08 words — the logged line is the memory; no page record (grok's wake-time sentence and page write stay out, G-EC51) | es | done (no build) |
 
 ## Acceptance
@@ -125,6 +125,8 @@ Nothing else is touched in this job.
 | C2 | The planning hook ("planning a move from X toward a better household-income fit", `:1054`) is the same family of words | es read | folded into Task 6 (builder 12-11 "shouldn't be used as a generic") |
 
 ## Changelog
+
+- 2026-12-11 (engine-sheet) — Money rule (Task 9) dropped on his word ("everyone will move like crazy"); reverted on the branch. Candidate = moving up / moving down lines, no boom flag, no exodus / pressure hooks, today's move pace.
 
 - 2026-12-11 (engine-sheet) — Builder: the move rule — everyone is looking to move; funds → up as soon as they have them; lose money → fall back; a board game; covered as a data point, not a problem. Task 9 (the board-game move rule) opened from it.
 

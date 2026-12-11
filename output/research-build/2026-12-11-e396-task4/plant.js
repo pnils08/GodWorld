@@ -34,6 +34,17 @@ const HEADER = ['POPID', 'Neighborhood', 'HouseholdSeen', 'SeenCycle', 'MissedK8
     console.log('roll rows', roll.length - 1, 'marked', roll.slice(1).filter(r => Number(r[4]) > 0).length);
     return;
   }
+  if (mode === 'chance') { // arm d: the chance on and NO tab — the engine has to create School_Roll itself
+    if (tab) throw new Error('School_Roll is on the sandbox — clean first');
+    const wc0 = await get('World_Config!A1:C700');
+    if (wc0.some(r => String(r[0]).trim() === 'schoolMissedK8Chance')) throw new Error('schoolMissedK8Chance already on the tab');
+    console.log('World_Config row ' + (wc0.length + 1) + ': schoolMissedK8Chance = 1' + (apply ? ' (WRITE)' : ' (dry)'));
+    if (!apply) return;
+    await client.spreadsheets.values.update({ spreadsheetId: BENCH, range: 'World_Config!A' + (wc0.length + 1) + ':C' + (wc0.length + 1), valueInputOption: 'RAW', requestBody: { values: [['schoolMissedK8Chance', 1, 'E396-BENCH NON-CANON plant (engine.396 Task 4)']] } });
+    const wb0 = await get('World_Config!A1:C700');
+    console.log(wb0.some(r => r[0] === 'schoolMissedK8Chance' && r[1] === 1) ? 'READ BACK planted the chance only, no tab' : 'PLANT FAILED'); return;
+  }
+  if (mode === 'rollread') { const roll = tab ? await get('School_Roll!A1:E200') : null; console.log(roll ? 'School_Roll made by the engine: header ' + JSON.stringify(roll[0]) + ', ' + (roll.length - 1) + ' readings, marked ' + roll.slice(1).filter(r => Number(r[4]) > 0).length + ', all SeenCycle 120: ' + roll.slice(1).every(r => Number(r[3]) === 120) : 'NO School_Roll tab'); return; }
   if (mode !== 'trial') throw new Error('mode trial|check|clean');
   const wc = await get('World_Config!A1:C700');
   if (wc.some(r => String(r[0]).trim() === 'schoolMissedK8Chance')) throw new Error('schoolMissedK8Chance already on the tab');

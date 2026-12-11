@@ -1,8 +1,8 @@
-◇ injected env (33) from ../.config/godworld/.env // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+◇ injected env (33) from ../.config/godworld/.env // tip: ◈ secrets for agents [www.dotenvx.com]
 source (LIVE): Simulation_Narrative — 91 tabs
 dest (BENCH):  Sandox_104_c109-live_Simulation_Narrative — 93 tabs
 tabs to sync: 91 | missing on bench (will create): 0
-bench-only tabs (untouched): Spot_Diag, School_Roll
+bench-only tabs (untouched): School_Roll, Spot_Diag
 read 99606 rows across 91 tabs from live
 sanitized 11 oversized cell(s) (>49900 chars, values-API cap)
 bench tabs cleared (1 batch call)

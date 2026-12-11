@@ -15,3 +15,8 @@ Branch `e396` (worktree /root/GodWorld-e396, `861f4f405`), plan `docs/plans/2026
 - More required dials in fixtures: anything that runs `updateNeighborhoodDemographics_` / the school drift needs `SCHOOL_DIALS` (scripts/schoolDrift.test.js); anything that calls `updateMinorSchoolQuality_` needs `privateSchoolYearlyCost`, `schoolMissedK8Quality`, `schoolMissedK8Chance` as well (`DIALS` + `K8_DIALS` in scripts/educationLoop.test.js), and the stamp now takes the Cycle rng as a fourth argument.
 - **engine.390 and the college step:** engine.396 Task 5 (a private-college student holds no job) is held until engine.390 is on PROD — that student is exactly the row your catch-up sweep and `outOfWork_` read. When 390 lands, rb cuts Task 5 on top and names the student in the predicate; nothing for you to change now.
 
+## Update 04:50 — base on stage 120; a bench finding that touches your lazy tabs
+
+- PROD is **stage 120 @255** (`output/research-build/2026-12-11-e396-task4c/stage120.sha256`); the sandbox is at the same tree, @343. Stage 120 = stage 119 + a fix to `educationCareerEngine.js` (and one dial description).
+- **Gap G-EC63 (output/production_log_run_cycle_c119_gaps.md):** on the sandbox a tab created inside a Cycle came up empty and every later save timed out — the Cycle did not land. Three fires of three: `ss.insertSheet` in Phase 5 twice, and `queueEnsureTabIntent_` (the Phase-10 ensure) once. With the tab made beforehand through the Sheets API the same code passed. Your branches' new tabs, if any, should be made before the fire, not by the first Cycle. Why creation stalls, and whether live does the same, is not read — it wants its own row.
+

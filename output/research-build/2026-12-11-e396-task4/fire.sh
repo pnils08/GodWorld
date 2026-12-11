@@ -17,6 +17,7 @@ CC=$(cd $ES && node 2026-12-05-gec101-bench/read.js cycle 2>/dev/null | grep -v 
 node scripts/seedSandboxFeeds.js --sheet-id 1tByPpT8QIgJppabjpEdAqPlTjcq2RBSkL_QDrGk8YcA --apply 2>&1 | grep -v "injected env" > $L/seed-$ARM.log
 grep -E "^(target|sandbox|appended|Oakland|  )" $L/seed-$ARM.log | cut -c1-200
 grep -q "C$N" $L/seed-$ARM.log || { echo "seed did not target C$N — stop"; exit 1; }
+if [ "$ARM" = d ]; then node $D/plant.js chance --apply 2>&1 | grep -v "injected env" | tee $L/plant-$ARM.log | tail -1; grep -q "^READ BACK" $L/plant-$ARM.log || { echo "plant failed — stop"; exit 1; }; fi
 if [ "$ARM" = c ]; then node $D/plant.js trial --apply 2>&1 | grep -v "injected env" | tee $L/plant-$ARM.log | tail -1; grep -q "^READ BACK" $L/plant-$ARM.log || { echo "plant failed — stop"; exit 1; }; fi
 node $D/snap.js $ARM-pre 2>&1 | grep -v "injected env"
 while [ $(( $(date +%s) - PUSHED_AT )) -lt 335 ]; do timeout 10 tail -f /dev/null; done
@@ -31,5 +32,6 @@ if grep -q '"lifecycle": "checkpointed"' $L/fire-$ARM.out; then
 fi
 timeout 45 tail -f /dev/null
 node $D/snap.js $ARM-post 2>&1 | grep -v "injected env"
+if [ "$ARM" = d ]; then node $D/plant.js rollread 2>&1 | grep -v "injected env" | tee $L/check-$ARM.log; fi
 if [ "$ARM" = c ]; then node $D/plant.js check 2>&1 | grep -v "injected env" | tee $L/check-$ARM.log; fi
 echo "== arm $ARM done $(date)"

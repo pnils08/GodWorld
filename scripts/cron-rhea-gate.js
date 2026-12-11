@@ -476,12 +476,17 @@ function pageLinesFromManifest(manifest, deps) {
 function foldQuoteText(s) {
   return String(s || '').replace(/[\u2018\u2019\u02BC]/g, "'").replace(/[\u201C\u201D]/g, '"').replace(/\s+/g, ' ').trim();
 }
+// Double-quoted spans, and single-quoted ones that open and close off a letter (an apostrophe inside a word is not a
+// quote mark). The closing punctuation mark is the reporter's, not the citizen's words ("…stays shuttered." against a
+// page that ends "…stays shuttered?" — Jax C118, Daniela Kapoor).
 function quotedSpans(claim) {
   const out = [];
-  const re = /"([^"]+)"/g;
   const c = foldQuoteText(claim);
-  let m;
-  while ((m = re.exec(c))) { const q = m[1].trim(); if (q.length >= 20) out.push(q); }
+  const res = [/"([^"]+)"/g, /(?<![A-Za-z])'((?:[^']|'(?=[A-Za-z]))+)'(?![A-Za-z])/g];
+  for (const re of res) {
+    let m;
+    while ((m = re.exec(c))) { const q = m[1].trim().replace(/[.,;:!?]+$/, '').trim(); if (q.length >= 20 && out.indexOf(q) < 0) out.push(q); }
+  }
   return out;
 }
 const SPEECH_FINDING_RE = /fabricat|interview record|invented (speech|quote)|put in (his|her|their) mouth|not in (his|her|their) record/i;

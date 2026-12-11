@@ -202,6 +202,15 @@ assert.ok(faithPrompt.user.includes('canon name on the right is not an invention
   f = flag();
   assert.equal(g.clearOwnPageSpeech([f], all.slice(1)).length, 0, 'a page the draft was not shown clears nothing');
   assert.equal(g.clearOwnPageSpeech([flag()], []).length, 0);
+  // single quotes, an apostrophe inside the words, the reporter's full stop where the page has a question mark (Jax C118)
+  const kp = [{ customId: 'cp-POP-90014-c998-PRESS-tension', popId: 'POP-90014', name: 'Testa Kapoor', text: "Is it enough that I still feel like I'm moving out there while the city outside stays shuttered?" }];
+  f = { severity: 'high', claim: "Teacher Testa Kapoor lives there. She told the paper she still feels like she's 'moving out there while the city outside stays shuttered.'",
+    issue: 'Direct quote attributed to named ledger citizen Testa Kapoor (POP-90014) does not appear in the verified interview record or citizen page lines for this cycle (Class 1: Fabricated Speech).' };
+  assert.equal(g.clearOwnPageSpeech([f], kp).length, 1, 'single-quoted span, closing mark set aside');
+  f = { severity: 'high', claim: "Testa Kapoor said: 'I still feel like I'm moving out there while the city outside stays shuttered'", issue: 'fabricated speech' };
+  assert.equal(g.clearOwnPageSpeech([f], kp).length, 1, 'an apostrophe inside the quoted words does not end the span');
+  f = { severity: 'high', claim: "Testa Kapoor's neighbours' cars were 'parked out there while the city outside stays shuttered'", issue: 'fabricated speech' };
+  assert.equal(g.clearOwnPageSpeech([f], kp).length, 0);
 }
   // the claude backend prompt carries them too (agy #3b)
   const claudePrompt = g.buildPrompt(999, 'draft.md', 'world.md', null, null,
